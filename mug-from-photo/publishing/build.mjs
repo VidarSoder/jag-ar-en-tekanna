@@ -30,19 +30,21 @@ execFileSync("npx", ["-y", ESBUILD, join(APP, "src/main.js"), join(APP, "src/pip
 const css = execFileSync("npx", ["-y", ESBUILD, join(APP, "src/style.css"), "--minify", "--log-level=warning"]).toString().trim();
 let html = readFileSync(join(APP, "index.html"), "utf8")
   .replace(/^\s*<link rel="modulepreload"[^>]*>\n/gm, "")
-  .replace('<link rel="stylesheet" href="src/style.css">', `<style>${css}</style>`)
+  .replace('<link rel="stylesheet" href="src/style.css">', `<style>${css.replaceAll("../fonts/", "fonts/")}</style>`)
   .replace('<script type="module" src="src/main.js"></script>', '<script type="module" src="main.js"></script>');
 if (site) html = html.replace('content="og.png"', `content="${new URL("og.png", site)}"`);
 writeFileSync(join(DIST, "index.html"), html);
 
 cpSync(join(APP, "vendor/manifold-3d@3.5.4/manifold.wasm"), join(DIST, "manifold.wasm"));
-for (const f of ["models", "examples", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.png", "manifest.webmanifest"]) {
+for (const f of ["models", "examples", "fonts", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.png", "manifest.webmanifest"]) {
   cpSync(join(APP, f), join(DIST, f), { recursive: true, filter: (p) => !p.endsWith(".DS_Store") && !p.endsWith("manifest.json") });
 }
 writeFileSync(join(DIST, "_headers"), `/models/*
   Cache-Control: public, max-age=604800
 /manifold.wasm
   Cache-Control: public, max-age=604800
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
 /examples/*
   Cache-Control: public, max-age=604800
 /*

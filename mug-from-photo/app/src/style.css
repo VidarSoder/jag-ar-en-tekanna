@@ -2,8 +2,15 @@
    Neutral surfaces, one ink colour, system type. Every box has its size before anything
    loads, so nothing moves; animations only touch transform and opacity. */
 
+/* The display face: Instrument Serif (OFL), self-hosted and cut down (publishing/make-fonts.sh).
+   `optional`: if it is not there for the first paint, the fallback stays, so text never jumps. */
+@font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-regular.woff2") format("woff2"); font-display: optional; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url("../fonts/instrument-serif-italic.woff2") format("woff2"); font-display: optional; }
+
 :root {
-  --bg: #f3f2ef; --surface: #fff; --stage: #e8e7e3; --stage-hi: #f8f7f4;
+  --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --bg: #f4efe8; --surface: #fffdfa; --stage: #ebe3d8; --stage-hi: #fffaf3;
+  --glow-a: rgb(229 67 47 / 0.13); --glow-b: rgb(64 170 130 / 0.10); --floor: rgb(120 80 40 / 0.10); --edge: rgb(255 255 255 / 0.55);
   --ink: #161615; --muted: #686763; --line: rgb(0 0 0 / 0.08); --soft: rgb(0 0 0 / 0.045);
   --on-ink: #fff; --ok: #157347; --warn: #9a5b00; --bad: #b42318;
   --radius: 20px; --gap: 12px; --card: clamp(84px, 10vw, 140px);
@@ -13,7 +20,8 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121211; --surface: #1c1c1b; --stage: #1d1d1b; --stage-hi: #2b2b28;
+    --bg: #110f0e; --surface: #1d1a18; --stage: #181513; --stage-hi: #2c2622;
+    --glow-a: rgb(229 67 47 / 0.16); --glow-b: rgb(64 170 130 / 0.09); --floor: rgb(0 0 0 / 0.35); --edge: rgb(255 255 255 / 0.05);
     --ink: #f1f0ec; --muted: #a09f99; --line: rgb(255 255 255 / 0.09); --soft: rgb(255 255 255 / 0.06);
     --on-ink: #121211; --ok: #4cc38a; --warn: #f0b24a; --bad: #ff8a7a;
   }
@@ -22,13 +30,14 @@
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; }
 body {
-  background: var(--bg); color: var(--ink);
+  background: radial-gradient(60vw 50vh at 0% 0%, var(--glow-a), transparent 70%), radial-gradient(50vw 45vh at 100% 0%, var(--glow-b), transparent 70%), var(--bg);
+  color: var(--ink);
   display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--gap);
   padding: var(--gap) calc(var(--gap) + env(safe-area-inset-right)) calc(var(--gap) + env(safe-area-inset-bottom)) calc(var(--gap) + env(safe-area-inset-left));
   height: 100dvh; overflow: hidden;
 }
 button, input { font: inherit; color: inherit; }
-h1 { font-size: 16px; font-weight: 650; letter-spacing: -0.01em; white-space: nowrap; }
+h1 { font: 400 26px/1 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
@@ -36,7 +45,7 @@ a { color: inherit; }
 
 .top { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); padding: 0 4px; }
 .quote { display: grid; justify-items: end; gap: 1px; margin: 0; text-align: right; }
-.quote p { font-size: 15px; font-style: italic; font-weight: 600; letter-spacing: -0.01em; }
+.quote p { font: italic 400 21px/1.1 var(--display); letter-spacing: -0.005em; }
 .quote cite { font-size: 12px; font-style: normal; color: var(--muted); }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .brand p { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -56,7 +65,10 @@ a { color: inherit; }
 
 /* --- the stage, with the result bar along its foot -------------------------------- */
 
-.work { display: grid; grid-template-rows: minmax(0, 1fr) auto; border-radius: var(--radius); background: radial-gradient(120% 90% at 50% 35%, var(--stage-hi), var(--stage)); overflow: hidden; min-height: 0; }
+.work { display: grid; grid-template-rows: minmax(0, 1fr) auto; border-radius: var(--radius); overflow: hidden; min-height: 0;
+  /* A lit centre falling off into a table-like floor, with soft inner shading. */
+  background: radial-gradient(75% 60% at 50% 36%, var(--stage-hi), transparent 72%), linear-gradient(180deg, transparent 55%, var(--floor) 100%), var(--stage);
+  box-shadow: inset 0 1px 0 var(--edge), inset 0 0 0 1px var(--line), 0 24px 60px -32px rgb(70 40 20 / 0.35); }
 .stage { display: grid; grid-template-rows: minmax(0, 1fr) 72px; min-height: 0; }
 .view { position: relative; min-height: 0; container: view / size; }
 #viewer { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
@@ -113,7 +125,7 @@ a { color: inherit; }
 /* What it will print as: the size, large, and how long it took. */
 .spec { position: absolute; left: 20px; top: 16px; display: grid; gap: 2px; opacity: 0; transform: translateY(-4px); transition: opacity 0.4s, transform 0.4s; pointer-events: none; }
 .spec.on { opacity: 1; transform: none; }
-.spec strong { font-size: clamp(18px, 2vw, 24px); font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.spec strong { font: 400 clamp(26px, 2.6vw, 34px)/1.05 var(--display); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .spec span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* Above a docked photo: do it again, or pick another. They glide in, one after the other. */
@@ -184,7 +196,7 @@ dialog form { margin-top: 16px; text-align: right; }
   body { height: auto; min-height: 100dvh; overflow: visible; grid-template-rows: auto auto; align-content: start; }
   .work { grid-template-rows: auto auto; }
   .brand p { display: none; }
-  .quote p { font-size: 13px; }
+  .quote p { font-size: 17px; }
   .stage { height: clamp(360px, 112vw, 72svh); }
   .bar { grid-template-columns: minmax(0, 1fr); }
   .files .btn { flex: 1; }
