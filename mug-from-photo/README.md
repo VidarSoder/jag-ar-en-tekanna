@@ -46,7 +46,7 @@ mug-from-photo/
 │       ├── main.js             the page: a click starts a generation, shown step by step
 │       ├── style.css
 │       ├── description/        mug/1: the schema, validation, and 8 example shapes
-│       ├── capture/            photo in, upright (EXIF), at reading and texture sizes
+│       ├── capture/            photo in, upright (EXIF), at reading and texture sizes (in the worker)
 │       ├── pipeline/           the background worker (read, build, shade, prepare drawing) and its client
 │       ├── reading/            photo → mug/1
 │       │   ├── read-mug.js         the app's read: the model's cut-out, then the reader's own as fallback

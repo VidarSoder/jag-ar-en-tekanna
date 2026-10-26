@@ -1,5 +1,6 @@
 // Talk to the worker: each job is a promise, with progress reported along the way. The
-// worker starts on first use (or warm()), so the page itself loads without it.
+// worker starts on first use (or warm()), so the page itself loads without it. Photos
+// stay in the worker: the page gets an id and a bitmap to show.
 
 let worker = null;
 const pending = new Map();
@@ -7,8 +8,10 @@ let nextId = 0;
 
 export function warm() {
   if (worker) return;
-  // The worker's name carries the site's root, so it finds the model wherever it is bundled.
-  worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module", name: new URL(".", document.baseURI).href });
+  // The worker's name carries the site's root (the page's folder, unless a
+  // <meta name="app-root"> says otherwise), so it finds the model wherever it is bundled.
+  const root = new URL(document.querySelector('meta[name="app-root"]')?.content ?? ".", document.baseURI).href;
+  worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module", name: root });
   worker.onmessage = ({ data }) => {
     const job = pending.get(data.id);
     if (!job) return;
@@ -19,26 +22,28 @@ export function warm() {
   };
 }
 
-function run(job, onProgress, transfer = []) {
+function run(job, onProgress) {
   warm();
   const id = ++nextId;
   return new Promise((resolve, reject) => {
     pending.set(id, { resolve, reject, onProgress });
-    worker.postMessage({ ...job, id }, transfer);
+    worker.postMessage({ ...job, id });
   });
 }
 
-export async function readInWorker(image, onProgress) {
-  const copy = new Uint8ClampedArray(image.data);
-  const { reading } = await run({ type: "read", image: { width: image.width, height: image.height, data: copy } }, onProgress, [copy.buffer]);
+// source: a File or a URL. Returns { id, width, height (the reading size), shown (ImageBitmap) }.
+export async function photoInWorker(source) {
+  const { photo } = await run({ type: "photo", source });
+  return photo;
+}
+
+export async function readInWorker(photo, onProgress) {
+  const { reading } = await run({ type: "read", photo: photo.id }, onProgress);
   return reading;
 }
 
-// photo (optional): the full-size pixels { width, height, data } and the reading, for the
-// print texture. Its pixels are handed over to the worker, not copied.
-export async function buildInWorker(mug, longestMm, onProgress, photo = null) {
-  const job = { type: "build", mug, longestMm };
-  if (photo) Object.assign(job, { photo: photo.pixels, reading: photo.reading });
-  const { solid, mesh, print } = await run(job, onProgress, photo ? [photo.pixels.data.buffer] : []);
+// With a photo and its reading, the print texture is projected from it too.
+export async function buildInWorker(mug, longestMm, onProgress, { photo = null, reading = null } = {}) {
+  const { solid, mesh, print } = await run({ type: "build", mug, longestMm, photo: photo?.id, reading }, onProgress);
   return { solid, mesh, print };
 }

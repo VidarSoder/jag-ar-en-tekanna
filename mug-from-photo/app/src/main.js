@@ -3,8 +3,7 @@
 // over it, and dissolves as the 3D mug prints up from the table. Everything heavy runs in
 // the worker; the page only draws.
 
-import { loadPhoto } from "./capture/load-photo.js";
-import { readInWorker, buildInWorker, warm } from "./pipeline/client.js";
+import { photoInWorker, readInWorker, buildInWorker, warm } from "./pipeline/client.js";
 import { drawOutline } from "./reading/body-fit.js";
 import { to3mf, toStl, toGlb } from "./building/export.js";
 import { createViewer } from "./building/viewer.js";
@@ -13,8 +12,8 @@ const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const num = (v, digits = 0) => v.toLocaleString("sv-SE", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 const stage = $("stage"), viewEl = stage.querySelector(".view"), frame = $("frame");
-let comparing = false;
-let last = null;         // the last photo, { source, name }, for "Gör om"   // the photo beside the model, rather than docked in the corner
+let comparing = false;   // the photo beside the model, rather than docked in the corner
+let last = null;         // the last photo, { source, name }, for "Gör om"
 // WebGL starts when the first mug is shown, not while the page loads.
 let viewer = null;
 const view3d = () => (viewer ??= createViewer($("viewer"), { tint: getComputedStyle(document.body).color.match(/\d+/g).slice(0, 3).map((v) => v / 255).concat(0.9) }));
@@ -44,16 +43,16 @@ async function fromPhoto(source, name) {
   const started = performance.now();
   $("notice").hidden = true;
   stage.classList.add("busy");
-  const photo = await loadPhoto(source);
+  const photo = await photoInWorker(source);
   if (stale()) return;
   showPhotoOnStage(photo);
   progress("read", 0);
-  const reading = await readInWorker(photo.work, (s, f) => !stale() && progress(s, f));
+  const reading = await readInWorker(photo, (s, f) => !stale() && progress(s, f));
   if (stale()) return;
   if (reading.status !== "mug") {
     $("status").classList.remove("on");
     $("photo").hidden = true;
-    setComparing(false, false);
+    setComparing(false);
     clearResult();
     notice(reading.message);
     return;
@@ -61,7 +60,7 @@ async function fromPhoto(source, name) {
   traceOnPhoto(reading);
   const view = { tilt: Math.asin(reading.camera.sinTilt), side: reading.camera.handleSide || 1 };
   const built = buildInWorker(reading.mug, size(), (s, f) => !stale() && progress(s, f),
-    { pixels: { width: photo.full.width, height: photo.full.height, data: photo.full.data }, reading: { mug: reading.mug, camera: reading.camera } });
+    { photo, reading: { mug: reading.mug, camera: reading.camera } });
   const { solid, mesh, print } = await built;
   const took = performance.now() - started;
   await wait(Math.max(0, 900 - (performance.now() - started))); // let the trace finish drawing
@@ -72,7 +71,7 @@ async function fromPhoto(source, name) {
 
 async function reveal(gen) {
   const { solid, mesh, mug, print, view } = current;
-  if (!comparing) flip(() => viewEl.classList.add("docked")); // the photo shrinks into the corner
+  if (!comparing) place({ docked: true }); // the photo shrinks into the corner slot
   frame.disabled = false;
   stage.classList.remove("busy");
   stage.classList.add("has-mug");
@@ -116,20 +115,26 @@ function notice(text) {
 
 // --- the photo on the stage -----------------------------------------------------------
 
+// The new photo goes in while its layer is hidden: something appearing is not a layout
+// shift, but a visible box changing its proportions would be.
 function showPhotoOnStage(photo) {
   const layer = $("photo");
-  layer.hidden = false;
+  layer.hidden = true;
   viewEl.classList.remove("docked");
   frame.disabled = true;
+  frame.style.transition = "none";
   frame.style.transform = "";
   frame.classList.remove("traced");
   frame.querySelector("canvas")?.remove();
-  frame.prepend(photo.full.canvas);
-  frame.style.setProperty("--ar", (photo.work.width / photo.work.height).toFixed(4));
+  const canvas = Object.assign(document.createElement("canvas"), { width: photo.shown.width, height: photo.shown.height });
+  canvas.getContext("bitmaprenderer").transferFromImageBitmap(photo.shown);
+  frame.prepend(canvas);
+  frame.style.setProperty("--ar", (photo.width / photo.height).toFixed(4));
   const svg = $("trace");
-  svg.setAttribute("viewBox", `0 0 ${photo.work.width} ${photo.work.height}`);
+  svg.setAttribute("viewBox", `0 0 ${photo.width} ${photo.height}`);
   svg.setAttribute("preserveAspectRatio", "none");
   svg.replaceChildren();
+  layer.hidden = false;
 }
 
 // Trace the fitted mug over the photo: the body's outline, the handle, the axis.
@@ -184,26 +189,47 @@ function smoothPoints(pts, per = 10) {
 
 // --- the photo's places: large, docked in the corner, or beside the model -------------
 
-// Change where the photo sits, and animate it there from where it was: measure, change,
-// measure, then one transform from the old box to the new (only transform is animated).
-function flip(change) {
+// Where the photo sits. Its layout box never moves on its own: large is its place in the
+// layout, docked is a transform onto the corner slot (transforms are not layout shifts).
+// Comparing does move the box, but only on a click. Each change animates from where the
+// photo was, as one transform.
+function place({ docked = false, compare = false }) {
   const before = frame.getBoundingClientRect();
-  change();
-  const after = frame.getBoundingClientRect();
-  if (!after.width || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  viewEl.classList.toggle("compare", compare);
+  viewEl.classList.toggle("docked", docked);
   frame.style.transition = "none";
-  frame.style.transform = `translate(${before.left - after.left}px, ${before.top - after.top}px) scale(${before.width / after.width})`;
+  frame.style.transform = "";
+  const natural = frame.getBoundingClientRect();
+  const end = docked ? dockedTransform(natural) : "";
+  if (!natural.width || matchMedia("(prefers-reduced-motion: reduce)").matches) { frame.style.transform = end; return; }
+  frame.style.transform = `translate(${before.left - natural.left}px, ${before.top - natural.top}px) scale(${before.width / natural.width})`;
   frame.getBoundingClientRect();
   frame.style.transition = "transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)";
-  frame.style.transform = "";
+  frame.style.transform = end;
 }
 
-function setComparing(on, animate = true) {
+// Scale the photo into the slot, against its bottom-left corner. --s lets the card's ring
+// and corners stay the same on screen whatever the scale.
+function dockedTransform(natural) {
+  const slot = viewEl.querySelector(".slot").getBoundingClientRect();
+  const s = Math.min(slot.width / natural.width, slot.height / natural.height);
+  frame.style.setProperty("--s", s.toFixed(4));
+  return `translate(${slot.left - natural.left}px, ${slot.bottom - natural.height * s - natural.top}px) scale(${s})`;
+}
+
+// Keep a docked photo on its slot when the stage changes size.
+new ResizeObserver(() => {
+  if (!viewEl.classList.contains("docked")) return;
+  frame.style.transition = "none";
+  frame.style.transform = "";
+  frame.style.transform = dockedTransform(frame.getBoundingClientRect());
+}).observe(viewEl);
+
+function setComparing(on) {
   comparing = on;
   frame.setAttribute("aria-pressed", String(on));
   frame.setAttribute("aria-label", on ? "Lägg tillbaka fotot i hörnet" : "Jämför med fotot");
-  const change = () => { viewEl.classList.toggle("compare", on); viewEl.classList.toggle("docked", !on && stage.classList.contains("has-mug")); };
-  animate ? flip(change) : change();
+  place({ compare: on, docked: !on && stage.classList.contains("has-mug") });
 }
 
 // One line: the size it will print at and how long it took; a dot and a word or two for
@@ -274,4 +300,4 @@ async function png({ width, height, data }) {
 
 // Once the page has loaded: start the worker (it fetches the model and the geometry
 // engine) and show the first example.
-addEventListener("load", () => (window.requestIdleCallback ?? setTimeout)(() => { warm(); examples[0].click(); }));
+addEventListener("load", () => (window.requestIdleCallback ?? setTimeout)(() => { warm(); view3d(); examples[0].click(); }));

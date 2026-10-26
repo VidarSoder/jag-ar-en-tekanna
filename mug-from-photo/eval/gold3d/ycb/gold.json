@@ -1,5 +1,5 @@
 {
- "about": "YCB mug (025_mug) photos from a calibrated rig: masks from the rig, true camera tilt from the calibration, true profile from the mesh. Handle side is not scored (the handle turns with the turntable and is often hidden).",
+ "about": "YCB mug (025_mug) photos from a calibrated rig: masks from the teacher model (BiRefNet-lite), checked by eye; the rig's own masks are too rough, true camera tilt from the calibration, true profile from the mesh. Handle side is not scored (the handle turns with the turntable and is often hidden).",
  "source": "https://registry.opendata.aws/ycb-benchmarks",
  "license": "CC BY 4.0",
  "credit": "Calli et al., The YCB Object and Model Set (Yale, CMU, Berkeley)",

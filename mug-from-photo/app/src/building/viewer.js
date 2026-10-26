@@ -60,18 +60,25 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   const gl = canvas.getContext("webgl2", { antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: false });
   if (!gl) throw new Error("WebGL 2 saknas");
+  // Shaders compile in the background (KHR_parallel_shader_compile): nothing asks for the
+  // result until the first mug is shown, so creating the viewer early never blocks the page.
+  gl.getExtension("KHR_parallel_shader_compile");
   const mugProgram = program(gl, MUG_VS, MUG_FS), flatProgram = program(gl, FLAT_VS, FLAT_FS);
-  const u = uniforms(gl, mugProgram), f = uniforms(gl, flatProgram);
+  let u = null, f = null, quad = null, ring = null;
+  const ringPts = [];
+  for (let i = 0; i <= 96; i++) { const a = (i / 96) * 2 * Math.PI; ringPts.push(Math.cos(a), Math.sin(a), 0, Math.cos(a), Math.sin(a), 1); }
+  const init = () => {
+    if (u) return;
+    linked(gl, mugProgram); linked(gl, flatProgram);
+    u = uniforms(gl, mugProgram); f = uniforms(gl, flatProgram);
+    // Unit shapes: a quad for the table, a ring (inner and outer edge) for printing.
+    quad = vao(gl, flatProgram, { q: [new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]), 3] });
+    ring = vao(gl, flatProgram, { q: [new Float32Array(ringPts), 3] });
+  };
   gl.enable(gl.DEPTH_TEST);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
-
-  // Unit shapes: a quad for the table, a ring (inner and outer edge) for printing.
-  const quad = vao(gl, flatProgram, { q: [new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]), 3] });
-  const ringPts = [];
-  for (let i = 0; i <= 96; i++) { const a = (i / 96) * 2 * Math.PI; ringPts.push(Math.cos(a), Math.sin(a), 0, Math.cos(a), Math.sin(a), 1); }
-  const ring = vao(gl, flatProgram, { q: [new Float32Array(ringPts), 3] });
 
   let mug = null;            // { vao, count, colors, shadowTex, printTex, baseR, extent, z, radius(h) }
   let clipZ = 1e9, ringAt = null;
@@ -183,6 +190,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
     // mesh: from render-mesh.js; print: { width, height, data } or null (keep: the last one).
     // from: { tilt (radians), side (+1 handle right, -1 left) }, where the photo was taken from.
     show(mesh, solid, model, print, from = { tilt: 0.35, side: 1 }, { animate = true } = {}) {
+      init();
       if (mug) { gl.deleteVertexArray(mug.vao); mug.buffers.forEach((b) => gl.deleteBuffer(b)); gl.deleteTexture(mug.shadowTex); }
       const keepPrint = print === undefined ? mug?.printTex : (mug?.printTex && gl.deleteTexture(mug.printTex), null);
       const { x, y, z } = solid.report.sizeMm;
@@ -230,18 +238,23 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   };
 }
 
+// Compile and link, without waiting for the result (see linked).
 function program(gl, vs, fs) {
   const p = gl.createProgram();
-  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+  p.shaders = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([type, src]) => {
     const s = gl.createShader(type);
     gl.shaderSource(s, src);
     gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
     gl.attachShader(p, s);
-  }
+    return s;
+  });
   gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
   return p;
+}
+
+function linked(gl, p) {
+  if (gl.getProgramParameter(p, gl.LINK_STATUS)) return;
+  throw new Error(p.shaders.map((s) => gl.getShaderInfoLog(s)).join("\n") + gl.getProgramInfoLog(p));
 }
 
 function uniforms(gl, p) {
