@@ -191,14 +191,13 @@ body.dragging .work { box-shadow: inset 0 0 0 2px var(--ink); }
 .files .btn { min-width: 64px; }
 
 
-/* --- the footer: both pages, a ketchup band with a faint mustard mug pattern ---------- */
+/* --- the footer: both pages, part of the background: a hairline, quiet links with icons --- */
 
-.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; padding: 11px 18px; border-radius: 16px; color: #fff3e2; font-size: 13px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 32 32'%3E%3Cpath d='M9 10h11v9a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM20 13h1.5a3 3 0 0 1 0 6H20' fill='none' stroke='%23f2c14e' stroke-opacity='.22' stroke-width='1.6'/%3E%3C/svg%3E"), linear-gradient(100deg, #c93a26, var(--ketchup) 55%, #e0583a); }
-.foot nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.foot a { color: inherit; font-weight: 600; text-decoration: none; }
-.foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.foot p { opacity: 0.85; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 12px 6px 4px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.foot a { display: inline-flex; align-items: center; gap: 7px; color: inherit; text-decoration: none; font-weight: 550; }
+.foot a:hover, .foot a:focus-visible { color: var(--ink); }
+.foot svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* --- phones: the page scrolls, the stage is near square, the bar wraps -------------- */
 

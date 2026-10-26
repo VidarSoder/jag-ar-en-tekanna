@@ -190,9 +190,9 @@ ${FOOTER}
 // The footer both pages share.
 export const FOOTER = `<footer class="foot">
   <nav aria-label="Mer">
-    <a href="./">Gör en mugg</a>
-    <a href="hur-funkar-det.html">Hur funkar det</a>
-    <a href="hur-funkar-det.html#kallor">Fotokällor</a>
+    <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h11v7a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 9.5h1.5a2.5 2.5 0 0 1 0 5H16"/></svg>Gör en mugg</a>
+    <a href="hur-funkar-det.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/></svg>Hur funkar det</a>
+    <a href="hur-funkar-det.html#kallor"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 15.5l4.5-4 4 3.5 3-2.5 5.5 4.5"/><circle cx="15.5" cy="9.5" r="1.3"/></svg>Fotokällor</a>
   </nav>
   <p>SeeMugg. Fotot lämnar aldrig din dator.</p>
 </footer>`;
