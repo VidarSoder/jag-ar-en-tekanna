@@ -188,6 +188,46 @@ and every UI text in Swedish.
     top-down views.
   - Synthetic scenes from seed 2000 on include views up to 83° for this.
 
+## Architecture review, 2026-10-26: the right tool for each step
+
+The focus is now a fast 3D mug that looks great in the browser, not printing. Every model
+we use should be tuned to this one job. Stage by stage:
+
+- **Cut-out.** A small student network is right. Its teacher is not: a generic
+  salient-object model (BiRefNet-lite) whose masks were wrong about half the time on
+  Commons photos.
+  - Next: fine-tune the teacher on mugs: LVIS human masks, exact synthetic masks and the
+    accepted labels.
+  - Then relabel thousands of photos with it and distil the student from that.
+- **Reading shape and camera.** The hand-written analysis-by-synthesis fit is too slow
+  (2–3 s) and brittle: thin handles, top-down views, shadows.
+  - Next: learn it. The same small network predicts mug/1 directly: profile, tilt, handle
+    path and thickness, handle side, and mug or not mug.
+  - It is trained on the synthetic scenes (`scenes.jsonl` has the exact truth), the YCB
+    and GSO scans, and the real gold set.
+  - The fit stays at most as an optional final polish.
+- **Building.** manifold (529 kB of WebAssembly) exists to make a watertight solid for
+  printing.
+  - Next: generate the render mesh directly (lathe plus handle tube), in milliseconds,
+    and drop manifold from the page.
+- **Shading.** Per-vertex ray-marched occlusion takes 0.7–2.4 s.
+  - Next: occlusion worked out from the lathe profile, or in the shader, in milliseconds.
+- **Print, viewer, label review.** Right as they are: projection through the camera, our
+  own WebGL viewer, and the DeepSeek review (verified by eye both ways).
+- **Training stack.** PyTorch on MPS is slow for depthwise convolutions.
+  - Benchmark MLX.
+  - Use a rented GPU for the heavy teacher fine-tune.
+- **Not chosen:** general image-to-3D models (TripoSR, Stable Fast 3D, TRELLIS). They are
+  hundreds of MB, need a GPU and make generic meshes, so at most they are offline teachers.
+
+Target: photo to 3D in under 0.3 s in the browser, about 1 MB in total.
+
+Order:
+1. Direct render mesh and fast occlusion (pure speed, no accuracy risk).
+2. The learned reading on synthetic truth, judged on the YCB and GSO truth and the gold set.
+3. A fine-tuned teacher, relabelling, and the student distilled from it.
+4. Shrink and quantise.
+
 ## How we'll know it works
 
 Following ristad's harness:
