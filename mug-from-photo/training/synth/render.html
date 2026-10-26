@@ -10,8 +10,13 @@
   let render = null;
   const base64 = async (blob) => { const b = new Uint8Array(await blob.arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
   window.start = async (list) => {
-    const photos = await Promise.all(list.map(async ({ url, background }) => {
-      const bitmap = await createImageBitmap(await (await fetch(url)).blob());
+    // A few at a time, with a retry: a burst of hundreds of requests makes the simple
+    // local server drop some.
+    const fetchBitmap = async (url) => { for (let i = 0; ; i++) { try { return await createImageBitmap(await (await fetch(url)).blob()); } catch (e) { if (i >= 2) throw e; await new Promise((r) => setTimeout(r, 300)); } } };
+    const bitmaps = [];
+    for (let i = 0; i < list.length; i += 8) bitmaps.push(...await Promise.all(list.slice(i, i + 8).map(({ url }) => fetchBitmap(url))));
+    const photos = list.map(({ background }, i) => {
+      const bitmap = bitmaps[i];
       let tex = null;
       return { bitmap, background, texture: (gl) => {
         if (tex) return tex;
@@ -23,7 +28,7 @@
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
         return tex;
       } };
-    }));
+    });
     render = await createRenderer(document.getElementById("c"), photos);
     return photos.length;
   };
