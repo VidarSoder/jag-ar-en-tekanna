@@ -32,32 +32,21 @@ h1 { font-size: 16px; font-weight: 650; letter-spacing: -0.01em; white-space: no
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-/* --- top bar ---------------------------------------------------------------------- */
+/* --- top bar: just the name ------------------------------------------------------- */
 
-.top { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); padding: 0 4px; }
+.top { display: flex; align-items: center; gap: var(--gap); padding: 0 4px; }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .brand p { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .logo { width: 34px; height: 34px; flex: none; }
 .logo rect { fill: var(--ink); }
 .logo path { fill: none; stroke: var(--on-ink); stroke-width: 2; stroke-linejoin: round; }
-.actions { display: flex; align-items: center; gap: 8px; flex: none; }
-
-.size { display: flex; align-items: center; height: 38px; padding: 0 3px 0 14px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; }
-.size > span:first-child { color: var(--muted); margin-right: 4px; }
-.size input { width: 3.3ch; border: 0; background: none; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; appearance: textfield; -moz-appearance: textfield; }
-.size input::-webkit-inner-spin-button { display: none; }
-.size .unit { margin: 0 4px 0 3px; color: var(--muted); }
-.size button { width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; cursor: pointer; font-size: 17px; line-height: 1; }
-.size button:hover { background: var(--soft); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; transition: transform 0.12s; }
 .btn:active { transform: scale(0.97); }
 .btn.primary { background: var(--ink); color: var(--on-ink); box-shadow: none; }
 .btn:disabled { opacity: 0.35; cursor: default; transform: none; }
-.btn.small { height: 32px; padding: 0 12px; font-size: 13px; font-weight: 550; }
-.upload { position: relative; }
-.upload input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
-.upload:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* --- the stage, with the result bar along its foot -------------------------------- */
 
@@ -85,7 +74,7 @@ a { color: inherit; }
 .notice[hidden] { display: none; }
 
 /* The photo: large while it is read (scanned, then traced); then it docks as a small card
-   in the top-left corner over the model, and a click expands it beside the model to
+   in the bottom-left slot over the model, and a click expands it beside the model to
    compare. It fits its box at its own proportions (--ar); moving between the three places
    is one transform (main.js, flip). */
 .photo { position: absolute; inset: 60px 24px 28px; display: grid; place-items: center; pointer-events: none; container-type: size; }
@@ -108,8 +97,17 @@ a { color: inherit; }
 .spec strong { font-size: clamp(18px, 2vw, 24px); font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .spec span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
+/* Above a docked photo: do it again, or pick another. They glide in, one after the other. */
+.photo-actions { position: absolute; left: 14px; bottom: calc(14px + var(--card) + 10px); display: flex; gap: 8px; pointer-events: none; }
+.round { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px rgb(0 0 0 / 0.12), inset 0 0 0 1px var(--line); cursor: pointer; opacity: 0; transform: translateY(8px) scale(0.9); transition: opacity 0.22s, transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.round + .round { transition-delay: 0.05s; }
+.round svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.round:hover svg { transform: scale(1.08); }
+.docked:not(.compare) .round { opacity: 1; transform: none; pointer-events: auto; }
+.busy .round { opacity: 0; transform: translateY(8px) scale(0.9); pointer-events: none; }
+
 /* The corner slot is always there: an upload target until a photo docks into it. */
-.slot { position: absolute; left: 14px; bottom: 14px; width: var(--card); height: var(--card); display: grid; place-content: center; justify-items: center; gap: 4px; border-radius: 12px; border: 1.5px dashed color-mix(in srgb, var(--ink) 22%, transparent); color: var(--muted); font-size: 12px; text-align: center; cursor: pointer; transition: opacity 0.3s, border-color 0.2s; }
+.slot { position: absolute; left: 14px; bottom: 14px; width: var(--card); height: var(--card); display: grid; place-content: center; justify-items: center; gap: 4px; padding: 0; border-radius: 12px; border: 1.5px dashed color-mix(in srgb, var(--ink) 22%, transparent); background: none; color: var(--muted); font-size: 12px; text-align: center; cursor: pointer; transition: opacity 0.3s, border-color 0.2s; }
 .slot:hover { border-color: var(--ink); color: var(--ink); }
 .slot svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .docked .slot, .compare .slot { opacity: 0; pointer-events: none; }
@@ -142,9 +140,6 @@ body.dragging .work { box-shadow: inset 0 0 0 2px var(--ink); }
 .verdict.fail::before { background: var(--bad); }
 .files { display: flex; gap: 6px; }
 .files .btn { min-width: 64px; }
-.btn.ghost { gap: 6px; margin-right: 6px; background: none; }
-.btn.ghost svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.btn.ghost:not(:disabled):hover svg { transform: rotate(60deg); transition: transform 0.3s; }
 
 dialog { margin: auto; max-width: min(520px, calc(100% - 32px)); padding: 22px 24px; border: 0; border-radius: 16px; background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgb(0 0 0 / 0.25); font-size: 14px; }
 dialog::backdrop { background: rgb(0 0 0 / 0.35); }
@@ -158,11 +153,7 @@ dialog form { margin-top: 16px; text-align: right; }
 @media (max-width: 639px) {
   body { height: auto; min-height: 100dvh; overflow: visible; grid-template-rows: auto auto; align-content: start; }
   .work { grid-template-rows: auto auto; }
-  .top { flex-wrap: wrap; row-gap: 10px; padding: 0; }
   .brand p { display: none; }
-  .actions { width: 100%; }
-  .size { flex: 1; justify-content: space-between; }
-  .upload { flex: 1; }
   .stage { height: clamp(360px, 112vw, 72svh); }
   .bar { grid-template-columns: minmax(0, 1fr); }
   .files .btn { flex: 1; }

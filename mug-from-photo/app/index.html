@@ -36,19 +36,6 @@
       <p>Ett foto in, en utskrivbar 3D-mugg ut. Allt sker i din webbläsare.</p>
     </div>
   </div>
-  <div class="actions">
-    <div class="size" role="group" aria-labelledby="size-label">
-      <span id="size-label">Storlek</span>
-      <button type="button" id="smaller" aria-label="Mindre">−</button>
-      <input id="size" type="number" inputmode="numeric" value="80" min="30" max="250" step="5" aria-labelledby="size-label">
-      <span class="unit">mm</span>
-      <button type="button" id="larger" aria-label="Större">+</button>
-    </div>
-    <label class="btn primary upload">
-      <input type="file" id="file" accept="image/*">
-      Välj foto
-    </label>
-  </div>
 </header>
 
 <main class="work">
@@ -56,7 +43,12 @@
     <div class="view">
       <canvas id="viewer" aria-label="3D-modellen. Dra för att vrida, scrolla eller nyp för att zooma."></canvas>
       <p class="spec" id="spec"><strong id="dims"></strong><span id="time"></span></p>
-      <label class="slot" for="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lägg till foto</label>
+      <input type="file" id="file" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true">
+      <button type="button" class="slot pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lägg till foto</button>
+      <div class="photo-actions" role="group" aria-label="Fotot">
+        <button type="button" class="round" id="again" disabled aria-label="Gör om från samma foto" title="Gör om"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button>
+        <button type="button" class="round pick" aria-label="Välj ett nytt foto" title="Nytt foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg></button>
+      </div>
       <div class="photo" id="photo" hidden><button type="button" class="frame" id="frame" aria-label="Jämför med fotot" aria-pressed="false" disabled><svg id="trace" aria-hidden="true"></svg></button></div>
       <p class="empty" id="empty">Släpp ett foto av en mugg här, eller välj ett nedan.</p>
       <div class="status" id="status" aria-live="polite"><span id="status-text">Läser fotot</span><span class="pct" id="status-pct">0 %</span><i><b id="status-bar"></b></i></div>
@@ -79,7 +71,6 @@
   <section class="bar" aria-label="Resultat">
     <p class="verdict" id="verdict"></p>
     <div class="files" role="group" aria-label="Ladda ner">
-      <button type="button" class="btn ghost" id="again" disabled title="Gör om från samma foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Gör om</button>
       <button type="button" class="btn primary" id="dl-3mf" disabled>3MF</button>
       <button type="button" class="btn" id="dl-stl" disabled>STL</button>
       <button type="button" class="btn" id="dl-glb" disabled>GLB</button>

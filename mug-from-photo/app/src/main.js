@@ -59,7 +59,7 @@ async function fromPhoto(source, name) {
   }
   traceOnPhoto(reading);
   const view = { tilt: Math.asin(reading.camera.sinTilt), side: reading.camera.handleSide || 1 };
-  const built = buildInWorker(reading.mug, size(), (s, f) => !stale() && progress(s, f),
+  const built = buildInWorker(reading.mug, SIZE_MM, (s, f) => !stale() && progress(s, f),
     { photo, reading: { mug: reading.mug, camera: reading.camera } });
   const { solid, mesh, print } = await built;
   const took = performance.now() - started;
@@ -90,21 +90,7 @@ async function reveal(gen) {
   window.ready = true; // for publishing/capture.mjs
 }
 
-let sizeTimer = 0;
-function rebuildAtNewSize() {
-  clearTimeout(sizeTimer);
-  sizeTimer = setTimeout(async () => {
-    if (!current) return;
-    const gen = ++generation;
-    const { solid, mesh } = await buildInWorker(current.mug, size(), () => {});
-    if (gen !== generation) return;
-    Object.assign(current, { solid, mesh });
-    view3d().show(mesh, solid, current.mug, undefined, current.view, { animate: false });
-    showReport(solid);
-  }, 250);
-}
-
-const size = () => Math.min(Math.max(Number($("size").value) || 80, 30), 250);
+const SIZE_MM = 80; // the longest side when printed; the files can be scaled in any slicer
 const seconds = (ms) => `${num(ms / 1000, 1)} s`;
 
 function notice(text) {
@@ -261,7 +247,7 @@ const select = (button) => examples.forEach((b) => b.setAttribute("aria-pressed"
 for (const b of examples) b.onclick = () => { select(b); run(() => fromPhoto(b.dataset.photo, b.dataset.photo.split("/").pop())); };
 
 const upload = (f) => { if (f) { select(null); run(() => fromPhoto(f, f.name)); } };
-$("file").onchange = (e) => upload(e.target.files[0]);
+$("file").onchange = (e) => { upload(e.target.files[0]); e.target.value = ""; };
 addEventListener("dragover", (e) => { e.preventDefault(); document.body.classList.add("dragging"); });
 addEventListener("dragleave", () => document.body.classList.remove("dragging"));
 addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.remove("dragging"); upload(e.dataTransfer.files[0]); });
@@ -271,10 +257,7 @@ frame.onclick = () => setComparing(!comparing);
 $("again").onclick = () => last && run(() => fromPhoto(last.source, last.name));
 $("credits-open").onclick = () => $("credits").showModal();
 
-const step = (d) => { $("size").value = size() + d; rebuildAtNewSize(); };
-$("smaller").onclick = () => step(-5);
-$("larger").onclick = () => step(5);
-$("size").onchange = rebuildAtNewSize;
+for (const b of document.querySelectorAll(".pick")) b.onclick = () => $("file").click();
 
 $("dl-3mf").onclick = () => save(to3mf(current.solid, current.mug), "3mf", "model/3mf");
 $("dl-stl").onclick = () => save(toStl(current.solid), "stl", "model/stl");
@@ -287,7 +270,7 @@ function run(task) {
 function save(bytes, ext, type) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([bytes], { type }));
-  a.download = `${(current.name || "mugg").replace(/\.[^.]+$/, "")}-${size()}mm.${ext}`;
+  a.download = `${(current.name || "mugg").replace(/\.[^.]+$/, "")}-${SIZE_MM}mm.${ext}`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
