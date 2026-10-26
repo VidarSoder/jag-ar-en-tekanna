@@ -16,10 +16,15 @@ training/
 ├── model.py               the network: MobileNetV3-Small encoder (ImageNet, BSD-3) + a small decoder, ~0.2 M parameters
 ├── collect-photos.py      openly licensed photos from Wikimedia Commons (never the gold ones): mugs -> data/real/,
 │                          --set backgrounds (tables, counters, cafés, no mugs) -> data/backgrounds/
+├── collect-openverse.py   more mug photos from Openverse (Flickr, Commons, museums), searched with photo-queries.json;
+│                          licences and links from Openverse itself -> data/openverse/, openverse-manifest.json
+├── photo-queries.json     the search queries, written by DeepSeek (labeling/suggest-queries.py)
 ├── collect-lvis.py        mug photos with masks drawn by people: LVIS v1 on COCO photos with a usable licence,
 │                          each cropped around one mug -> data/lvis/, lvis-manifest.json
 ├── labeling/              the second opinion on every mask and the final say per photo:
 │   ├── deepseek.py            DeepSeek v4.1 flash through opencode (a tool-less agent); every call in the token ledger
+│   ├── suggest-queries.py     DeepSeek writes varied search queries (it never supplies licences or links)
+│   ├── screen.py              DeepSeek's first look at a new photo: one whole mug, a usable view? -> screens.jsonl
 │   ├── review.py              photo beside its outlined mask -> a fixed JSON verdict per mask -> reviews.jsonl
 │   ├── build-labels.py        manifests + checks + reviews + decisions by eye (decisions.jsonl) -> ../labels.jsonl
 │   └── opencode/              the review agent's configuration

@@ -64,10 +64,12 @@ def _record(mid, sid, data, purpose):
 
 
 def ask(question, image, purpose, timeout=300):
-    """Returns (answer text, [ledger tokens per model request], cost in USD as opencode reported it)."""
-    out = subprocess.run([OPENCODE, "run", "--agent", AGENT, "-m", MODEL, "--format", "json", "-f", str(image), question],
+    """image: a file to show, or None. Returns (answer text, [ledger tokens per model
+    request], cost in USD as opencode reported it)."""
+    attach = ["-f", str(image)] if image else []
+    out = subprocess.run([OPENCODE, "run", "--agent", AGENT, "-m", MODEL, "--format", "json", *attach, question],
                          cwd=HERE / "opencode", env={**os.environ, "PWD": str(HERE / "opencode")},  # opencode finds its config from PWD
-                         capture_output=True, text=True, timeout=timeout)
+                         stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)  # opencode reads stdin when it is not a terminal
     text, session = [], None
     for line in out.stdout.splitlines():
         try:
