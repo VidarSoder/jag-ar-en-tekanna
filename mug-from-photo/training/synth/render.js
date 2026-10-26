@@ -1,0 +1,342 @@
+// Draw a synthetic scene (scene.js) with WebGL: a photo behind, the mug in the middle built
+// by the app's own builder (so it is a real mug/1 solid, with baked occlusion), things
+// around it and in front, soft shadows under them. A second pass draws only "is it the
+// middle mug" into an exact mask: the visible pixels of that mug and nothing else.
+
+import Manifold from "../../app/vendor/manifold-3d@3.5.4/manifold.js";
+import { buildSolid } from "../../app/src/building/solid.js";
+import { bakeOcclusion } from "../../app/src/building/occlusion.js";
+import { renderMesh } from "../../app/src/building/render-mesh.js";
+import { randomMug, randomScene, rng } from "./scene.js";
+
+const LIT_VS = `#version 300 es
+in vec3 p;in vec3 n;in vec2 uv;in float light;in float region;
+uniform mat4 vp,model;
+out vec3 wp;out vec3 wn;out vec2 tuv;out float ao;flat out int reg;
+void main(){vec4 w=model*vec4(p,1.);wp=w.xyz;wn=mat3(model)*n;tuv=uv;ao=light;reg=int(region+.5);gl_Position=vp*w;}`;
+
+const LIT_FS = `#version 300 es
+precision highp float;precision highp int;
+in vec3 wp;in vec3 wn;in vec2 tuv;in float ao;flat in int reg;
+uniform vec3 eye,L,lightColour,colors[4];uniform float ambient,gloss;uniform int mode;uniform sampler2D tex;
+out vec4 o;
+vec3 lin(vec3 c){return pow(c,vec3(2.2));}
+void main(){
+  if(mode==1){o=vec4(1.);return;}
+  if(mode==2){o=vec4(0.,0.,0.,1.);return;}
+  vec3 base=reg==0?lin(texture(tex,tuv).rgb):colors[reg];
+  vec3 N=normalize(wn);if(!gl_FrontFacing)N=-N;
+  vec3 V=normalize(eye-wp),H=normalize(L+V);
+  float nl=max(dot(N,L),0.),F=.04+.96*pow(1.-max(dot(N,V),0.),5.);
+  vec3 hemi=mix(vec3(.3,.27,.24),vec3(.62,.66,.72),N.z*.5+.5)*ambient;
+  vec3 r=reflect(-V,N);
+  vec3 env=mix(vec3(.16,.15,.14),vec3(.95,.96,1.),smoothstep(-.35,.85,r.z))*.5+3.*smoothstep(.93,.97,dot(r,L));
+  vec3 c=base*(lightColour*nl+hemi)*ao*(1.-F*gloss)+(env*F+lightColour*pow(max(dot(N,H),0.),200.)*nl)*gloss*mix(.3,1.,ao);
+  o=vec4(pow(c/(1.+c*.25),vec3(1./2.2)),1.);}`;
+
+const FLAT_VS = `#version 300 es
+in vec2 q;uniform mat4 vp;uniform vec4 place;uniform int screen;out vec2 g;
+void main(){g=q;gl_Position=screen==1?vec4(q,0.,1.):vp*vec4(q*place.w+place.xy,place.z,1.);}`;
+
+const FLAT_FS = `#version 300 es
+precision highp float;precision highp int;
+in vec2 g;uniform int screen;uniform sampler2D tex;uniform vec4 crop;uniform float blur,shadow;out vec4 o;
+void main(){
+  if(screen==1){o=vec4(texture(tex,crop.xy+(g*.5+.5)*crop.zw,blur).rgb,1.);return;}
+  float a=shadow*(1.-smoothstep(.3,1.,length(g)));o=vec4(0.,0.,0.,a);}`;
+
+// photos: [{ bitmap, background, texture(gl) }]: the mug photos for printed motifs, the
+// background ones (no mugs in them) behind.
+export async function createRenderer(canvas, photos) {
+  const backgrounds = photos.filter((p) => p.background), prints = photos.filter((p) => !p.background);
+  const gl = canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true, premultipliedAlpha: false });
+  const lit = program(gl, LIT_VS, LIT_FS), flat = program(gl, FLAT_VS, FLAT_FS);
+  const u = uniforms(gl, lit), f = uniforms(gl, flat);
+  const wasm = await Manifold(); wasm.setup();
+  const quad = vao(gl, flat, { q: [new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), 2] });
+  const meshes = new Map(); // mug seed -> { vao, count, mug, H, radius }
+  const idTarget = gl.createFramebuffer(), idColour = gl.createRenderbuffer(), idDepth = gl.createRenderbuffer();
+
+  const mugMesh = (seed) => {
+    if (meshes.has(seed)) return meshes.get(seed);
+    const mug = randomMug(rng(seed));
+    const solid = buildSolid(wasm, mug, { longestMm: 80 });
+    const mesh = renderMesh({ ...solid, ao: bakeOcclusion(solid.positions, solid.indices, solid.shape, () => {}) });
+    const entry = { vao: vao(gl, lit, { p: [mesh.position, 3], n: [mesh.normal, 3], uv: [mesh.uv, 2], light: [mesh.light, 1], region: [mesh.region, 1] }),
+      count: mesh.position.length / 3, mug, H: solid.report.sizeMm.z, radius: Math.max(solid.report.sizeMm.x, solid.report.sizeMm.y) / 2 };
+    meshes.set(seed, entry);
+    if (meshes.size > 80) { const [old] = meshes.keys(); gl.deleteVertexArray(meshes.get(old).vao); meshes.delete(old); }
+    return entry;
+  };
+  const shapes = new Map(); // kind -> geometry, made once
+  const shape = (kind) => shapes.get(kind) ?? shapes.set(kind, makeShape(gl, lit, kind)).get(kind);
+
+  return function render(seed, size) {
+    const scene = randomScene(seed), r = rng(seed ^ 0x5bd1e995);
+    canvas.width = canvas.height = size;
+    const target = mugMesh(scene.mug.seed), H = target.H;
+    const { camera: c, light } = scene;
+    const centre = [0, 0, H * 0.48];
+    const dist = (H * 0.62) / (c.fill * Math.tan(c.fov / 2)) + target.radius;
+    const eye = [centre[0] + dist * Math.sin(c.azimuth) * Math.cos(c.tilt), centre[1] - dist * Math.cos(c.azimuth) * Math.cos(c.tilt), centre[2] + dist * Math.sin(c.tilt)];
+    const vp = multiply(multiply(shifted(perspective(c.fov, 1, dist * 0.05, dist * 8), c.shift), rollZ(c.roll)), lookAt(eye, centre));
+    const L = normalize([Math.cos(light.azimuth) * Math.cos(light.elevation), Math.sin(light.azimuth) * Math.cos(light.elevation), Math.sin(light.elevation)]);
+    const lightColour = [1 + light.warmth, 1, 1 - light.warmth].map((v) => v * light.strength);
+
+    // What to draw: the middle mug, then the things around and in front.
+    const draws = [{ geometry: target, model: identity(), colors: target.mug.surface, decoration: scene.mug.decoration, target: true, footprint: target.radius }];
+    const toCamera = normalize([eye[0], eye[1], 0]), across = [-toCamera[1], toCamera[0], 0];
+    for (const t of scene.things) {
+      const at = t.front ? [toCamera[0] * t.near * H * 1.4 + across[0] * t.along * H, toCamera[1] * t.near * H * 1.4 + across[1] * t.along * H] : [t.at[0] * H, t.at[1] * H];
+      if (t.kind === "mug") {
+        const other = mugMesh(t.seed);
+        const s = (t.size * H) / other.H;
+        draws.push({ geometry: other, model: place(at, s, t.turn), colors: other.mug.surface, decoration: t.decoration, footprint: other.radius * s });
+      } else {
+        const g = shape(t.kind), s = t.size * H;
+        draws.push({ geometry: g, model: place(at, s, t.turn), colors: { outside: t.decoration.colours[0], inside: t.decoration.colours[1], rim: t.decoration.colours[1], handle: t.decoration.colours[2] }, decoration: t.decoration, footprint: g.radius * s });
+      }
+    }
+
+    gl.viewport(0, 0, size, size);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.clearColor(0, 0, 0, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    // The photo behind, a crop of one of the real photos (away from its mug), or a gradient.
+    gl.disable(gl.DEPTH_TEST);
+    gl.useProgram(flat);
+    const bg = background(gl, scene.background, backgrounds, r);
+    gl.uniform1i(f.screen, 1);
+    gl.uniform4f(f.crop, ...bg.crop);
+    gl.uniform1f(f.blur, scene.background.blur);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, bg.texture); gl.uniform1i(f.tex, 0);
+    gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    // Soft shadows on the table under everything, offset away from the light.
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.uniform1i(f.screen, 0);
+    gl.uniformMatrix4fv(f.vp, false, vp);
+    gl.uniform1f(f.shadow, light.shadow + 0.15);
+    for (const d of draws) {
+      const off = 0.35 * d.footprint / Math.tan(light.elevation);
+      gl.uniform4f(f.place, d.model[12] - L[0] * off, d.model[13] - L[1] * off, 0.05, d.footprint * 1.35);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    gl.disable(gl.BLEND);
+    // The objects, lit.
+    gl.enable(gl.DEPTH_TEST);
+    gl.useProgram(lit);
+    gl.uniformMatrix4fv(u.vp, false, vp);
+    gl.uniform3fv(u.eye, eye); gl.uniform3fv(u.L, L); gl.uniform3fv(u.lightColour, lightColour);
+    gl.uniform1f(u.ambient, light.ambient);
+    gl.uniform1i(u.mode, 0);
+    const textures = [];
+    for (const d of draws) {
+      const tex = decorationTexture(gl, d.decoration, d.colors.outside, prints);
+      textures.push(tex);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(u.tex, 0);
+      gl.uniform3fv(u["colors[0]"], ["outside", "inside", "rim", "handle"].flatMap((k) => linear(d.colors[k])));
+      gl.uniform1f(u.gloss, d.decoration.glossy);
+      gl.uniformMatrix4fv(u.model, false, d.model);
+      gl.bindVertexArray(d.geometry.vao); gl.drawArrays(gl.TRIANGLES, 0, d.count ?? d.geometry.count);
+    }
+    const rgb = new Uint8Array(size * size * 4);
+    gl.readPixels(0, 0, size, size, gl.RGBA, gl.UNSIGNED_BYTE, rgb);
+
+    // The mask: the same scene, the middle mug white and everything else black, depth-tested,
+    // so what covers the mug is not mug.
+    gl.bindFramebuffer(gl.FRAMEBUFFER, idTarget);
+    gl.bindRenderbuffer(gl.RENDERBUFFER, idColour); gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, size, size);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, idColour);
+    gl.bindRenderbuffer(gl.RENDERBUFFER, idDepth); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, size, size);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, idDepth);
+    // First the mug alone (how much of it there is), then everything (how much shows).
+    const count = () => { const px = new Uint8Array(size * size * 4); gl.readPixels(0, 0, size, size, gl.RGBA, gl.UNSIGNED_BYTE, px); let n = 0; for (let i = 0; i < px.length; i += 4) n += px[i] > 127; return n; };
+    gl.clearColor(0, 0, 0, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniform1i(u.mode, 1);
+    gl.uniformMatrix4fv(u.model, false, draws[0].model);
+    gl.bindVertexArray(target.vao); gl.drawArrays(gl.TRIANGLES, 0, target.count);
+    const whole = count();
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    for (const d of draws) {
+      gl.uniform1i(u.mode, d.target ? 1 : 2);
+      gl.uniformMatrix4fv(u.model, false, d.model);
+      gl.bindVertexArray(d.geometry.vao); gl.drawArrays(gl.TRIANGLES, 0, d.count ?? d.geometry.count);
+    }
+    const ids = new Uint8Array(size * size * 4);
+    gl.readPixels(0, 0, size, size, gl.RGBA, gl.UNSIGNED_BYTE, ids);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    textures.forEach((t) => gl.deleteTexture(t));
+    if (bg.own) gl.deleteTexture(bg.texture);
+
+    // Flip to rows top-first, finish like a camera (exposure, vignette, noise), and the mask.
+    const image = new ImageData(size, size), mask = new Uint8Array(size * size);
+    const { noise, exposure, vignette } = scene.finish, gain = 2 ** exposure;
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const src = ((size - 1 - y) * size + x) * 4, dst = (y * size + x) * 4;
+      const dx = x / size - 0.5, dy = y / size - 0.5, v = 1 - vignette * (dx * dx + dy * dy) * 2;
+      for (let k = 0; k < 3; k++) image.data[dst + k] = rgb[src + k] * gain * v + (r.next() - 0.5) * 510 * noise;
+      image.data[dst + 3] = 255;
+      mask[y * size + x] = ids[src] > 127 ? 1 : 0;
+    }
+    const visible = mask.reduce((a, b) => a + b, 0) / (size * size);
+    const hidden = whole ? 1 - (visible * size * size) / whole : 1;
+    return { image, mask, quality: scene.finish.jpeg, meta: { seed, mug: target.mug, camera: { tilt: c.tilt, azimuth: c.azimuth, fov: c.fov }, visible, hidden: +hidden.toFixed(3), things: scene.things.length, front: scene.things.some((t) => t.front) } };
+  };
+}
+
+// --- textures --------------------------------------------------------------------------
+
+function canvasTexture(gl, source, repeat) {
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return t;
+}
+
+// The outside's decoration as a texture (u around the mug, v from the rim down).
+function decorationTexture(gl, d, base, photos) {
+  const c = new OffscreenCanvas(512, 256), g = c.getContext("2d");
+  g.fillStyle = base; g.fillRect(0, 0, 512, 256);
+  const [a, b] = d.colours;
+  if (d.kind === "stripes") {
+    g.save(); g.translate(256, 128); g.rotate(d.angle); g.translate(-400, -400);
+    for (let i = 0; i < d.count * 3; i++) if (i % 2) { g.fillStyle = i % 4 === 1 ? a : b; g.fillRect(0, (800 / (d.count * 3)) * i, 800, 800 / (d.count * 3)); }
+    g.restore();
+  } else if (d.kind === "dots") {
+    g.fillStyle = a;
+    for (let y = 0; y < d.count; y++) for (let x = 0; x < d.count * 2; x++) { g.beginPath(); g.arc((x + 0.5 + (y % 2) * 0.5) * (512 / (d.count * 2)), (y + 0.5) * (256 / d.count), 64 / d.count, 0, 7); g.fill(); }
+  } else if (d.kind === "band") {
+    g.fillStyle = a; g.fillRect(0, 256 * (0.2 + 0.4 * d.crop[0]), 512, 256 * (0.08 + 0.2 * d.crop[1]));
+  } else if (d.kind === "picture" && photos.length) {
+    const p = photos[Math.floor(d.photo * photos.length)].bitmap, s = d.crop[2];
+    const w = p.width * s * 0.6, h = p.height * s * 0.6, x = (p.width - w) * d.crop[0], y = (p.height - h) * d.crop[1];
+    const across = 512 * (0.3 + 0.5 * d.crop[2]);
+    g.drawImage(p, x, y, w, h, 256 - across / 2, 30, across, 196);
+  }
+  return canvasTexture(gl, c, true);
+}
+
+// The background: a crop of a background photo (tables, counters, cafés), sometimes blurred
+// like a shallow focus; or, sometimes, a plain gradient (a studio sweep).
+function background(gl, bg, photos, r) {
+  if (!bg.procedural && photos.length) {
+    const p = photos[Math.floor(bg.photo * photos.length)], s = bg.crop[2];
+    return { texture: p.texture(gl), crop: [r.next() * (1 - s), r.next() * (1 - s), s, s], own: false };
+  }
+  const c = new OffscreenCanvas(64, 64), g = c.getContext("2d"), grad = g.createLinearGradient(0, 0, 0, 64);
+  grad.addColorStop(0, bg.colours[0]); grad.addColorStop(1, bg.colours[1]);
+  g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
+  return { texture: canvasTexture(gl, c, false), crop: [0, 0, 1, 1], own: true };
+}
+
+// --- simple things: lathed (glass, bottle, fruit, plate), a box, a spoon ---------------------
+
+function makeShape(gl, program, kind) {
+  const lathe = (pts) => { // pts: [radius, height] from the bottom up, in units of the thing's size
+    const seg = 48, pos = [], nrm = [], uv = [];
+    for (let i = 0; i < pts.length - 1; i++) for (let j = 0; j < seg; j++) {
+      const quad = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]];
+      for (const [a, b] of quad) {
+        const t = (b / seg) * 2 * Math.PI, [rr, z] = pts[a], [r0, z0] = pts[Math.max(a - 1, 0)], [r1, z1] = pts[Math.min(a + 1, pts.length - 1)];
+        pos.push(rr * Math.cos(t), rr * Math.sin(t), z);
+        const dz = z1 - z0, dr = r1 - r0, l = Math.hypot(dz, dr) || 1;
+        nrm.push((dz / l) * Math.cos(t), (dz / l) * Math.sin(t), -dr / l);
+        uv.push(b / seg, 1 - z / pts[pts.length - 1][1]);
+      }
+    }
+    return { pos, nrm, uv, radius: Math.max(...pts.map((p) => p[0])) };
+  };
+  const box = (sx, sy, sz) => {
+    const pos = [], nrm = [], uv = [];
+    const faces = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, -1, 0], [0, 0, 1]], [[0, 1, 0], [-1, 0, 0], [0, 0, 1]], [[0, -1, 0], [1, 0, 0], [0, 0, 1]], [[0, 0, 1], [1, 0, 0], [0, 1, 0]]];
+    for (const [n, a, b] of faces) for (const [i, j] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) {
+      const p = [0, 1, 2].map((k) => (n[k] * 0.5 + a[k] * (i - 0.5) + b[k] * (j - 0.5)) * [sx, sy, sz][k] + (k === 2 ? sz / 2 : 0));
+      pos.push(...p); nrm.push(...n); uv.push(i, 1 - j);
+    }
+    return { pos, nrm, uv, radius: Math.hypot(sx, sy) / 2 };
+  };
+  const g = {
+    glass: () => lathe([[0.3, 0], [0.32, 0.05], [0.36, 1]]),
+    bottle: () => lathe([[0.22, 0], [0.24, 0.05], [0.24, 1.1], [0.1, 1.45], [0.08, 1.7]]),
+    fruit: () => lathe(Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * Math.PI; return [Math.sin(a) * 0.38 + 0.001, 0.38 - Math.cos(a) * 0.38]; })),
+    plate: () => lathe([[0.001, 0], [0.5, 0.01], [0.75, 0.06], [0.76, 0.08]]),
+    box: () => box(0.9, 0.6, 1.1),
+    spoon: () => box(0.12, 1.4, 0.04),
+  }[kind]();
+  const n = g.pos.length / 3;
+  return { vao: vao(gl, program, { p: [new Float32Array(g.pos), 3], n: [new Float32Array(g.nrm), 3], uv: [new Float32Array(g.uv), 2], light: [new Float32Array(n).fill(1), 1], region: [new Float32Array(n), 1] }), count: n, radius: g.radius };
+}
+
+// --- GL and matrix helpers ---------------------------------------------------------------
+
+function program(gl, vs, fs) {
+  const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}
+
+function uniforms(gl, p) {
+  const out = {};
+  for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) {
+    const { name } = gl.getActiveUniform(p, i);
+    out[name] = gl.getUniformLocation(p, name);
+  }
+  return out;
+}
+
+function vao(gl, p, attributes) {
+  const v = gl.createVertexArray();
+  gl.bindVertexArray(v);
+  for (const [name, [data, size]] of Object.entries(attributes)) {
+    const loc = gl.getAttribLocation(p, name);
+    if (loc < 0) continue;
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+  }
+  gl.bindVertexArray(null);
+  return v;
+}
+
+const linear = (hex) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2);
+const normalize = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
+const identity = () => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+const place = ([x, y], s, turn) => new Float32Array([s * Math.cos(turn), s * Math.sin(turn), 0, 0, -s * Math.sin(turn), s * Math.cos(turn), 0, 0, 0, 0, s, 0, x, y, 0, 1]);
+const rollZ = (a) => new Float32Array([Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+
+function perspective(fovy, aspect, near, far) {
+  const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+  return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+}
+
+// A lens shift: moves the whole picture (and so the mug) off the centre, as framing does.
+function shifted(m, [sx, sy]) {
+  const out = new Float32Array(m);
+  out[8] = -sx * 2; out[9] = -sy * 2;
+  return out;
+}
+
+function lookAt(eye, target) {
+  const sub = (a, b) => a.map((v, i) => v - b[i]), cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const z = normalize(sub(eye, target)), x = normalize(cross([0, 0, 1], z)), y = cross(z, x);
+  return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]);
+}
+
+function multiply(a, b) {
+  const out = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; out[c * 4 + r] = s; }
+  return out;
+}

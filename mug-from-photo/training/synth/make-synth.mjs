@@ -1,0 +1,83 @@
+// Make synthetic training photos: render.html in headless Chrome (GPU when it can), batch
+// after batch, into training/data/synth/: photos/<id>.jpg, masks/<id>.png (the middle mug's
+// visible pixels, exact) and scenes.jsonl (each scene's mug/1, camera, what is around).
+// Seeds are consecutive, so a run can be continued with --start.
+//
+//   node mug-from-photo/training/synth/make-synth.mjs [--count 2000] [--start 0] [--size 384]
+
+import { spawn } from "node:child_process";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const PART = join(HERE, "..", ".."), DATA = join(HERE, "..", "data");
+const arg = (name, fallback) => (process.argv.includes(name) ? Number(process.argv[process.argv.indexOf(name) + 1]) : fallback);
+const COUNT = arg("--count", 2000), START = arg("--start", 0), SIZE = arg("--size", 384), BATCH = 16;
+const OUT = join(DATA, "synth");
+for (const d of ["photos", "masks"]) mkdirSync(join(OUT, d), { recursive: true });
+
+// Photos: the mug photos for printed motifs, the background set (collect-photos.py --set
+// backgrounds: tables, counters, cafés, no mugs) behind the mugs.
+const listed = (manifestFile, folder, background) => {
+  const path = join(HERE, "..", manifestFile);
+  if (!existsSync(path)) return [];
+  return JSON.parse(readFileSync(path, "utf8")).filter((e) => existsSync(join(DATA, folder, `${e.id}.jpg`)))
+    .map((e) => ({ url: `/training/data/${folder}/${e.id}.jpg`, background }));
+};
+const photos = [...listed("real-manifest.json", "real", false), ...listed("backgrounds-manifest.json", "backgrounds", true)];
+
+// Serve the part's folder, start Chrome, open the page.
+const port = 8800 + Math.floor(Math.random() * 100);
+const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1", "--directory", PART], { stdio: "ignore" });
+const chrome = spawn(process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", ["--headless=new", `--remote-debugging-port=${port + 100}`,
+  `--user-data-dir=${mkdtempSync(join(tmpdir(), "synth-"))}`, "--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "about:blank"], { stdio: "ignore" });
+const stop = () => { chrome.kill(); server.kill(); };
+process.on("exit", stop);
+
+try {
+  let target;
+  for (let i = 0; i < 150 && !target; i++) {
+    await new Promise((r) => setTimeout(r, 200));
+    target = await fetch(`http://127.0.0.1:${port + 100}/json/list`).then((r) => r.json()).then((l) => l.find((t) => t.type === "page")).catch(() => null);
+  }
+  if (!target) throw new Error("Chrome did not start within 30 s");
+  const ws = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((r) => ws.addEventListener("open", r, { once: true }));
+  let id = 0;
+  const waiting = new Map();
+  ws.addEventListener("message", ({ data }) => { const m = JSON.parse(data); waiting.get(m.id)?.(m); waiting.delete(m.id); });
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    waiting.set(++id, (m) => (m.error ? reject(new Error(m.error.message)) : resolve(m.result)));
+    ws.send(JSON.stringify({ id, method, params }));
+  });
+  const evaluate = async (expression) => {
+    const { result, exceptionDetails } = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+    if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
+    return result.value;
+  };
+  await send("Page.navigate", { url: `http://127.0.0.1:${port}/training/synth/render.html` });
+  for (let i = 0; !(await evaluate("window.ready === true").catch(() => false)); i++) {
+    if (i > 100) throw new Error("render.html never became ready");
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  console.log(`${await evaluate(`start(${JSON.stringify(photos)})`)} photos (${photos.filter((p) => p.background).length} backgrounds); renderer: ${await evaluate("(() => { const g = document.createElement('canvas').getContext('webgl2'); const d = g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : '?'; })()")}`);
+
+  const started = Date.now();
+  for (let from = START; from < START + COUNT; from += BATCH) {
+    const seeds = Array.from({ length: Math.min(BATCH, START + COUNT - from) }, (_, i) => from + i);
+    for (const s of await evaluate(`batch(${JSON.stringify(seeds)}, ${SIZE})`)) {
+      const name = `s${String(s.seed).padStart(6, "0")}`;
+      writeFileSync(join(OUT, "photos", `${name}.jpg`), Buffer.from(s.jpg, "base64"));
+      writeFileSync(join(OUT, "masks", `${name}.png`), Buffer.from(s.png, "base64"));
+      appendFileSync(join(OUT, "scenes.jsonl"), JSON.stringify({ id: name, ...s.meta }) + "\n");
+    }
+    const done = from + seeds.length - START, rate = done / ((Date.now() - started) / 1000);
+    process.stdout.write(`\r${done}/${COUNT}  ${rate.toFixed(1)}/s  `);
+  }
+  console.log(`\n${readdirSync(join(OUT, "photos")).length} synthetic photos in ${OUT}`);
+  ws.close();
+} finally {
+  stop();
+}

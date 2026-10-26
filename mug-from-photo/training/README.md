@@ -14,12 +14,20 @@ Training runs here, on the Mac (Apple M3, PyTorch on MPS). Every run goes throug
 training/
 ├── README.md
 ├── model.py               the network: MobileNetV3-Small encoder (ImageNet, BSD-3) + a small decoder, ~0.2 M parameters
-├── collect-photos.py      openly licensed mug photos from Wikimedia Commons (never the gold ones) -> data/real/
+├── collect-photos.py      openly licensed photos from Wikimedia Commons (never the gold ones): mugs -> data/real/,
+│                          --set backgrounds (tables, counters, cafés, no mugs) -> data/backgrounds/
 ├── real-manifest.json     every collected photo: source, licence, credit (in git; the photos are not)
+├── backgrounds-manifest.json   the same for the background photos
 ├── label-teacher.py       the teacher (BiRefNet-lite via rembg, MIT) labels each photo -> data/real-masks/, real-labels.json
 ├── real-labels.json       the teacher's statistics per photo, and a flag for likely junk
 ├── real-review.json       photos excluded after review, with the reason
-├── train-cutout.py        training on MPS, scored on the gold set (never trained on) -> runs/<name>/
+├── synth/                 synthetic photos with exact labels: the middle mug among clutter, partly covered
+│   ├── scene.js               random scenes from a seed: a mug/1 mug, decoration, things around and in front, camera, light
+│   ├── render.js              WebGL: draws a scene (the app's own builder makes the mugs) and the exact mask
+│   ├── render.html            the page make-synth.mjs drives
+│   ├── make-synth.mjs         headless Chrome (GPU) -> data/synth/: photos, masks, scenes.jsonl (each scene's truth)
+│   └── review-sheet.py        a contact sheet with the masks outlined, to check by eye
+├── train-cutout.py        training on MPS, real and synthetic photos mixed, scored on the gold set (never trained on) -> runs/<name>/
 ├── predict-gold.py        a run's cut-outs of the gold photos, for eval/run-gold.mjs --cutout-dir
 ├── export-js.py           a run -> app/models/cutout/ (layers as JSON, weights as float32) + a test reference
 ├── data/                  photos and masks (not in git)
@@ -33,7 +41,9 @@ training/
 uv venv mug-from-photo/training/.venv --python 3.12
 uv pip install --python mug-from-photo/training/.venv/bin/python "rembg[cpu]" torch torchvision onnx
 python3 mug-from-photo/training/collect-photos.py --limit 600
+python3 mug-from-photo/training/collect-photos.py --set backgrounds --limit 500
 mug-from-photo/training/.venv/bin/python mug-from-photo/training/label-teacher.py
+node mug-from-photo/training/synth/make-synth.mjs --count 4000
 time-tracking/bin/timelog run --activity "mug-from-photo: training <name>" -- \
   mug-from-photo/training/.venv/bin/python mug-from-photo/training/train-cutout.py --name <name>
 mug-from-photo/training/.venv/bin/python mug-from-photo/training/predict-gold.py <name>

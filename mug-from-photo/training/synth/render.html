@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="sv">
+<head><meta charset="utf-8"><title>Syntetiska foton</title></head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+  // Driven by make-synth.mjs: start(photos) once, then batch(seeds, size) for each batch.
+  // Returns base64 JPEG photos and PNG masks with each scene's description.
+  import { createRenderer } from "./render.js";
+  let render = null;
+  const base64 = async (blob) => { const b = new Uint8Array(await blob.arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
+  window.start = async (list) => {
+    const photos = await Promise.all(list.map(async ({ url, background }) => {
+      const bitmap = await createImageBitmap(await (await fetch(url)).blob());
+      let tex = null;
+      return { bitmap, background, texture: (gl) => {
+        if (tex) return tex;
+        tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bitmap);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        return tex;
+      } };
+    }));
+    render = await createRenderer(document.getElementById("c"), photos);
+    return photos.length;
+  };
+  window.batch = async (seeds, size) => {
+    const out = [];
+    for (const seed of seeds) {
+      const { image, mask, quality, meta } = render(seed, size);
+      const photo = new OffscreenCanvas(size, size); photo.getContext("2d").putImageData(image, 0, 0);
+      const m = new ImageData(size, size); for (let i = 0; i < mask.length; i++) m.data.set([mask[i] * 255, mask[i] * 255, mask[i] * 255, 255], i * 4);
+      const mc = new OffscreenCanvas(size, size); mc.getContext("2d").putImageData(m, 0, 0);
+      out.push({ seed, jpg: await base64(await photo.convertToBlob({ type: "image/jpeg", quality })), png: await base64(await mc.convertToBlob({ type: "image/png" })), meta });
+    }
+    return out;
+  };
+  window.ready = true;
+</script>
+</body>
+</html>

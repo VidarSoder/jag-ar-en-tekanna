@@ -1,9 +1,11 @@
 """Train the cut-out model on this Mac (MPS), scored on the gold set it never trains on.
 
-Data: the collected photos with the teacher's masks (minus the excluded ones), letterboxed
-once into uint8 arrays that live on the GPU. Every batch is augmented on the GPU: random
-scale and crop, flips, colour jitter, blur, and with some probability the mug is pasted
-onto a generated background (copy-paste), so the model learns the mug, not the setting.
+Data: the collected photos with the teacher's masks (minus the excluded ones), and the
+synthetic photos (synth/: exact masks of the middle mug among clutter and occluders),
+letterboxed once into uint8 arrays that live on the GPU. Every batch is a mix of both
+(--synth-share), augmented on the GPU: random scale and crop, flips, colour jitter, blur;
+real photos are also sometimes pasted onto a generated background (copy-paste), so the
+model learns the mug, not the setting. Synthetic ones never are: their clutter is the point.
 
 Each run writes runs/<name>/: model.pt (best on gold), model.onnx, metrics.json with the
 gold IoU over time and the time spent per stage. Run it through the time log:
@@ -129,6 +131,8 @@ def main():
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--lr", type=float, default=3e-3)
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--synth-share", type=float, default=0.5, help="share of each batch from the synthetic photos")
+    ap.add_argument("--max-hidden", type=float, default=0.4, help="leave out synthetic mugs covered more than this")
     args = ap.parse_args()
     timings, t0 = {}, time.time()
     torch.manual_seed(args.seed)
@@ -140,11 +144,18 @@ def main():
     manifest = [e for e in json.loads((HERE / "real-manifest.json").read_text())
                 if e["id"] not in review and (HERE / "data" / "real-masks" / f"{e['id']}.png").exists()]
     images, masks = load(manifest, lambda e: HERE / "data" / "real" / f"{e['id']}.jpg", lambda e: HERE / "data" / "real-masks" / f"{e['id']}.png", PREP)
+    synth_dir = HERE / "data" / "synth"
+    scenes = [json.loads(l) for l in (synth_dir / "scenes.jsonl").read_text().splitlines()] if (synth_dir / "scenes.jsonl").exists() else []
+    scenes = [sc for sc in scenes if sc.get("hidden", 0) <= args.max_hidden and sc["visible"] > 0.01]
+    simages, smasks = load(scenes, lambda sc: synth_dir / "photos" / f"{sc['id']}.jpg", lambda sc: synth_dir / "masks" / f"{sc['id']}.png", PREP) if scenes else (None, None)
     gold = json.loads((GOLD / "gold.json").read_text())["mugs"]
     gimages, gmasks = load(gold, lambda g: GOLD / g["photo"], lambda g: GOLD / "masks" / f"{g['id']}.png", INPUT)
     images, masks, gimages, gmasks = images.to(dev), masks.to(dev), gimages.to(dev), gmasks.to(dev)
+    if scenes:
+        simages, smasks = simages.to(dev), smasks.to(dev)
+    n_synth = round(args.batch * args.synth_share) if scenes else 0
     timings["data"] = round(time.time() - t0, 1)
-    print(f"{len(manifest)} training photos, {len(gold)} gold; data ready in {timings['data']} s on {dev}", flush=True)
+    print(f"{len(manifest)} training photos, {len(scenes)} synthetic ({n_synth} per batch), {len(gold)} gold; data ready in {timings['data']} s on {dev}", flush=True)
 
     net = CutoutNet().to(dev).to(memory_format=torch.channels_last)
     opt = torch.optim.AdamW(net.parameters(), lr=args.lr, weight_decay=1e-4)
@@ -153,8 +164,12 @@ def main():
     history, best = [], -1.0
     t_train = time.time()
     for step in range(1, args.steps + 1):
-        idx = torch.randint(0, images.shape[0], (args.batch,), device=dev, generator=gen)
+        idx = torch.randint(0, images.shape[0], (args.batch - n_synth,), device=dev, generator=gen)
         x, m = augment(images[idx], masks[idx], gen)
+        if n_synth:
+            sidx = torch.randint(0, simages.shape[0], (n_synth,), device=dev, generator=gen)
+            xs, ms = augment(simages[sidx], smasks[sidx], gen, paste_prob=0)
+            x, m = torch.cat([x, xs]), torch.cat([m, ms])
         loss = loss_fn(net(x.contiguous(memory_format=torch.channels_last)), m)
         opt.zero_grad(set_to_none=True)
         loss.backward()
@@ -177,7 +192,7 @@ def main():
     timings["export"] = round(time.time() - t_export, 1)
     timings["total"] = round(time.time() - t0, 1)
     per_gold = dict(zip([g["id"] for g in gold], [round(float(v), 4) for v in gold_iou(net.to(dev), gimages, gmasks)]))
-    metrics = {"name": args.name, "args": vars(args), "trainingPhotos": len(manifest), "bestGoldIou": round(best, 4), "perGold": per_gold,
+    metrics = {"name": args.name, "args": vars(args), "trainingPhotos": len(manifest), "syntheticPhotos": len(scenes), "bestGoldIou": round(best, 4), "perGold": per_gold,
                "history": history, "timings": timings, "onnxBytes": (run / "model.onnx").stat().st_size, "device": str(dev)}
     (run / "metrics.json").write_text(json.dumps(metrics, indent=1))
     print(f"best gold IoU {100 * best:.1f}%  onnx {metrics['onnxBytes'] / 1e6:.2f} MB  timings {timings}")
