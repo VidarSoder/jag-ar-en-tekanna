@@ -35,6 +35,7 @@ mug-from-photo/
 ├── README.md
 ├── docs/
 │   ├── gameplan.md             approach, phases, budgets, how we'll know it works
+│   ├── handoff.md              where the work stands and what is next: start here when picking it up
 │   └── muminmamma.png          a render
 ├── dev-server.py               local server: no caching, gzip; app/ or (--dist) the build
 ├── app/                        the static site: open index.html through any web server
