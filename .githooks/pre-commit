@@ -1,0 +1,6 @@
+#!/bin/sh
+# Every commit carries the ledger up to date and verified.
+set -e
+python3 bin/tokenledger sync --quiet
+python3 bin/tokenledger verify --quiet
+git add audit/token-ledger.jsonl

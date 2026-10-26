@@ -1,0 +1,298 @@
+import argparse
+import collections
+import csv
+import glob
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import uuid
+
+from . import claude_code, normalize
+from .ledger import Ledger, LedgerError, canonical, latest_by_key, verify
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_LEDGER = os.path.join("audit", "token-ledger.jsonl")
+COLUMNS = ("requests", "input", "cache_creation_input", "cache_read_input", "output", "reasoning", "total")
+
+
+def renormalize(entry):
+    rule = entry.get("normalizer")
+    return normalize.normalize(rule, entry["raw_usage"]) if rule in normalize.RULES else None
+
+
+def load_verified(ledger):
+    entries = ledger.entries()
+    problems = verify(entries, renormalize)
+    if problems:
+        raise LedgerError("ledger failed verification, refusing to append:\n  " + "\n  ".join(problems))
+    return entries
+
+
+def updates_for(found, latest):
+    """Ledger records for usage not yet recorded, or recorded before its final count was known."""
+    out = []
+    for rec in sorted(found.values(), key=lambda r: (r.get("occurred_at") or "", r["key"])):
+        cur = latest.get(rec["key"])
+        if cur is None:
+            out.append(rec)
+        elif rec["tokens"] != cur["tokens"] and rec["tokens"]["output"] > cur["tokens"]["output"]:
+            out.append({**rec, "kind": "amend", "amends": cur["seq"]})
+    return out
+
+
+def transcript_paths(repo_root, include):
+    paths = claude_code.project_transcripts(repo_root)
+    for p in include:
+        if os.path.isdir(p):
+            paths += glob.glob(os.path.join(glob.escape(p), "**", "*.jsonl"), recursive=True)
+        elif os.path.isfile(p):
+            paths.append(p)
+    return sorted(set(paths))
+
+
+def sync(ledger, repo_root, include=()):
+    with ledger.locked():
+        entries = load_verified(ledger)
+        state = ledger.state(entries)
+        found = claude_code.collect(transcript_paths(repo_root, include))
+        new = updates_for(found, state["latest"])
+        ledger.append(new, state)
+    return new
+
+
+def cmd_sync(args, ledger):
+    new = sync(ledger, args.repo, args.include)
+    if not args.quiet:
+        amends = sum(1 for r in new if r["kind"] == "amend")
+        print(f"recorded {len(new) - amends} new request(s), {amends} amendment(s)")
+
+
+def cmd_hook(args, ledger):
+    """Claude Code hook entry point (Stop, SubagentStop, SessionEnd)."""
+    try:
+        payload = json.load(sys.stdin)
+    except ValueError:
+        payload = {}
+    include = [p for p in [payload.get("transcript_path")] if p]
+    sync(ledger, args.repo, include)
+
+
+def cmd_record(args, ledger):
+    if args.usage_json is not None:
+        raw = json.loads(args.usage_json)
+        rule = args.normalizer or (args.provider if args.provider in normalize.RULES else "generic")
+    else:
+        raw = {f: getattr(args, f) for f in ("input", "output", "cache_creation_input", "cache_read_input", "reasoning")}
+        rule = "generic"
+    key = args.key or (f"{args.provider}:{args.request_id}" if args.request_id else f"{args.provider}:manual:{uuid.uuid4()}")
+    rec = {
+        "kind": "usage",
+        "key": key,
+        "provider": args.provider,
+        "model": args.model,
+        "occurred_at": args.occurred_at,
+        "request_id": args.request_id,
+        "tokens": normalize.normalize(rule, raw),
+        "raw_usage": raw,
+        "normalizer": rule,
+        "source": {"tool": args.tool, "note": args.note},
+    }
+    with ledger.locked():
+        entries = load_verified(ledger)
+        state = ledger.state(entries)
+        if key in state["latest"]:
+            if not args.amend:
+                raise LedgerError(f"{key} is already recorded (pass --amend to supersede it)")
+            rec.update(kind="amend", amends=state["latest"][key]["seq"])
+        ledger.append([rec], state)
+    print(f"recorded {key}: {canonical(rec['tokens'])}")
+
+
+def check_against_transcripts(entries, repo_root, include):
+    """Cross-check the ledger with whatever transcripts are still on disk."""
+    problems, unavailable, files = [], 0, {}
+    latest = latest_by_key(entries)
+    found = claude_code.collect(transcript_paths(repo_root, include))
+    for key, rec in found.items():
+        cur = latest.get(key)
+        if cur is None:
+            problems.append(f"{key}: in transcript {rec['evidence']['file']} but not in ledger (run sync)")
+        elif cur["tokens"] != rec["tokens"]:
+            problems.append(f"{key}: ledger says {cur['tokens']}, transcript says {rec['tokens']}")
+    for e in entries:
+        ev = e.get("evidence")
+        if not ev:
+            continue
+        path = ev["file"] if os.path.isabs(ev["file"]) else os.path.join(claude_code.PROJECTS_DIR, ev["file"])
+        if path not in files:
+            try:
+                with open(path, "rb") as f:
+                    files[path] = f.read().split(b"\n")
+            except OSError:
+                files[path] = None
+        lines = files[path]
+        if lines is None:
+            unavailable += 1
+            continue
+        line = lines[ev["line"] - 1] if 0 < ev["line"] <= len(lines) else b""
+        if hashlib.sha256(line).hexdigest() != ev["sha256"]:
+            problems.append(f"entry {e['seq']}: evidence line {ev['file']}:{ev['line']} no longer matches its hash")
+    return problems, unavailable
+
+
+def cmd_verify(args, ledger):
+    entries = ledger.entries()
+    problems = verify(entries, renormalize)
+    unavailable = 0
+    if args.transcripts:
+        extra, unavailable = check_against_transcripts(entries, args.repo, args.include)
+        problems += extra
+    for p in problems:
+        print("FAIL", p)
+    if not args.quiet or problems:
+        head = entries[-1]["hash"] if entries else "(empty)"
+        print(f"{len(entries)} entries, head {head}")
+        if args.transcripts:
+            print(f"{unavailable} entries whose transcript is no longer on disk (not checked against evidence)")
+        print("OK" if not problems else f"{len(problems)} problem(s)")
+    return 1 if problems else 0
+
+
+def group_key(entry, by):
+    if by == "model":
+        return (entry["provider"], entry["model"])
+    if by == "day":
+        return ((entry.get("occurred_at") or entry["recorded_at"])[:10], entry["provider"], entry["model"])
+    if by == "session":
+        return ((entry.get("source") or {}).get("session_id") or "-", entry["provider"], entry["model"])
+    return ((entry.get("source") or {}).get("tool") or "-", entry["provider"], entry["model"])
+
+
+def cmd_report(args, ledger):
+    entries = load_verified(ledger)
+    rows = collections.defaultdict(lambda: dict.fromkeys(COLUMNS, 0))
+    for e in latest_by_key(entries).values():
+        when = e.get("occurred_at") or e["recorded_at"]
+        if (args.since and when < args.since) or (args.until and when >= args.until):
+            continue
+        row, t = rows[group_key(e, args.by)], e["tokens"]
+        row["requests"] += 1
+        for f in COLUMNS[1:-1]:
+            row[f] += t[f]
+        row["total"] += t["input"] + t["cache_creation_input"] + t["cache_read_input"] + t["output"]
+    labels = {"model": ["provider", "model"], "day": ["day", "provider", "model"],
+              "session": ["session", "provider", "model"], "source": ["tool", "provider", "model"]}[args.by]
+    table = [dict(zip(labels, k), **v) for k, v in sorted(rows.items())]
+    total = dict.fromkeys(labels, ""); total[labels[0]] = "TOTAL"
+    for f in COLUMNS:
+        total[f] = sum(r[f] for r in table)
+    if args.format == "json":
+        print(json.dumps({"rows": table, "total": total, "ledger_head": entries[-1]["hash"] if entries else None}, indent=2))
+    elif args.format == "csv":
+        w = csv.DictWriter(sys.stdout, fieldnames=labels + list(COLUMNS))
+        w.writeheader(); w.writerows(table + [total])
+    else:
+        cols = labels + list(COLUMNS)
+        cells = [[str(r[c]) if c in labels else f"{r[c]:,}" for c in cols] for r in table + [total]]
+        widths = [max(len(c), *(len(row[i]) for row in cells)) for i, c in enumerate(cols)]
+        fmt = lambda row: "  ".join(v.ljust(w) if i < len(labels) else v.rjust(w) for i, (v, w) in enumerate(zip(row, widths)))
+        print(fmt(cols)); print(fmt(["-" * w for w in widths]))
+        for row in cells[:-1]:
+            print(fmt(row))
+        print(fmt(["-" * w for w in widths])); print(fmt(cells[-1]))
+        print("\ntotal = input + cache_creation_input + cache_read_input + output (reasoning is part of output)")
+
+
+def cmd_merge_driver(args, ledger):
+    """git merge driver: keep our chain and re-chain any usage only the other branch recorded."""
+    ours, theirs = Ledger(args.ours), Ledger(args.theirs)
+    ours_entries, theirs_entries = load_verified(ours), load_verified(theirs)
+    if not ours_entries:
+        with open(args.ours, "w", encoding="utf-8") as f:
+            f.writelines(canonical(e) + "\n" for e in theirs_entries)
+        return 0
+    state = ours.state(ours_entries)
+    new = []
+    for e in theirs_entries:
+        if e["kind"] == "genesis":
+            continue
+        cur = state["latest"].get(e["key"])
+        if cur is not None and (e["tokens"] == cur["tokens"] or e["tokens"]["output"] <= cur["tokens"]["output"]):
+            continue
+        rec = {k: v for k, v in e.items() if k not in ("v", "seq", "prev", "hash", "amends")}
+        rec["merged_from"] = {"seq": e["seq"], "hash": e["hash"]}
+        rec["kind"] = "usage" if cur is None else "amend"
+        if cur is not None:
+            rec["amends"] = cur["seq"]
+        new.append(rec)
+        state["latest"][e["key"]] = {**rec, "seq": state["next_seq"] + len(new) - 1}
+    ours.append(new, ours.state(ours_entries))
+    return 0
+
+
+def cmd_install(args, ledger):
+    git = lambda *a: subprocess.run(["git", "-C", args.repo, *a], check=True)
+    git("config", "core.hooksPath", ".githooks")
+    git("config", "merge.tokenledger.name", "token ledger union with re-chaining")
+    git("config", "merge.tokenledger.driver", "python3 bin/tokenledger merge-driver %O %A %B")
+    print("git hooks and merge driver installed")
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="tokenledger", description="Auditable token usage ledger")
+    p.add_argument("--repo", default=REPO_ROOT, help="project root (default: this checkout)")
+    p.add_argument("--ledger", help=f"ledger file (default: <repo>/{DEFAULT_LEDGER})")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("sync", help="record usage from this project's Claude Code transcripts")
+    s.add_argument("--include", action="append", default=[], help="extra transcript file or directory")
+    s.add_argument("--quiet", action="store_true")
+    s.set_defaults(fn=cmd_sync)
+
+    s = sub.add_parser("hook", help="Claude Code hook entry point (reads hook JSON on stdin)")
+    s.set_defaults(fn=cmd_hook)
+
+    s = sub.add_parser("record", help="record usage from any other provider or tool")
+    s.add_argument("--provider", required=True, help="e.g. anthropic, openai, google, mistral")
+    s.add_argument("--model", required=True, help="exact model id as returned by the provider")
+    s.add_argument("--usage-json", help="the provider's usage object, verbatim")
+    s.add_argument("--normalizer", choices=sorted(normalize.RULES), help="rule for --usage-json (default: by provider)")
+    for f in ("input", "output", "cache-creation-input", "cache-read-input", "reasoning"):
+        s.add_argument(f"--{f}", type=int, default=0)
+    s.add_argument("--request-id", help="provider request id; used as the dedupe key")
+    s.add_argument("--key", help="explicit dedupe key")
+    s.add_argument("--occurred-at", help="ISO 8601 UTC time of the request")
+    s.add_argument("--tool", default="manual", help="what made the request")
+    s.add_argument("--note")
+    s.add_argument("--amend", action="store_true", help="supersede an existing entry with the same key")
+    s.set_defaults(fn=cmd_record)
+
+    s = sub.add_parser("verify", help="check the hash chain and every entry")
+    s.add_argument("--transcripts", action="store_true", help="also cross-check transcripts still on disk")
+    s.add_argument("--include", action="append", default=[])
+    s.add_argument("--quiet", action="store_true")
+    s.set_defaults(fn=cmd_verify)
+
+    s = sub.add_parser("report", help="token totals per model")
+    s.add_argument("--by", choices=["model", "day", "session", "source"], default="model")
+    s.add_argument("--since", help="ISO date/time, inclusive")
+    s.add_argument("--until", help="ISO date/time, exclusive")
+    s.add_argument("--format", choices=["table", "json", "csv"], default="table")
+    s.set_defaults(fn=cmd_report)
+
+    s = sub.add_parser("merge-driver", help=argparse.SUPPRESS)
+    s.add_argument("base"); s.add_argument("ours"); s.add_argument("theirs")
+    s.set_defaults(fn=cmd_merge_driver)
+
+    s = sub.add_parser("install", help="enable the git pre-commit hook and ledger merge driver")
+    s.set_defaults(fn=cmd_install)
+
+    args = p.parse_args(argv)
+    ledger = Ledger(args.ledger or os.path.join(args.repo, DEFAULT_LEDGER))
+    try:
+        return args.fn(args, ledger) or 0
+    except (LedgerError, ValueError) as e:
+        print(f"tokenledger: {e}", file=sys.stderr)
+        return 1
