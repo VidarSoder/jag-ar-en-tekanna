@@ -35,6 +35,16 @@ into on its own.
 - Technical details that aren't Swedish (e.g. a validator's field path) never reach
   the UI; log them to the console instead.
 
+## Frontend: no layout shift
+
+- Nothing on a page ever moves because something loaded, appeared or changed. Every
+  box has its final size and place in the HTML and CSS before any script runs; content
+  that comes later fills a space already reserved for it, or is positioned over the
+  layout (absolute or fixed) so it cannot push anything.
+- Animations change only `transform` and `opacity`.
+- Lighthouse's Cumulative Layout Shift is 0 on every screen size we design for (wide,
+  tall, phone). A change that makes it anything else is not done.
+
 ## Token accounting
 
 The project's first requirement is an exact, auditable record of every token
