@@ -84,6 +84,19 @@ export function randomScene(seed) {
     things: [],
     finish: { noise: r.range(0, 0.04), exposure: r.range(-0.35, 0.3), vignette: r.range(0, 0.35), jpeg: r.range(0.6, 0.95) },
   };
+  // From seed 4000 on, a quarter of the scenes are studio shots: a seamless white or pale
+  // grey backdrop, usually with a white or pale mug: white on white is where the first
+  // models lost the mug. (A separate random stream, so earlier seeds stay as they were.)
+  if (seed >= 4000) {
+    const s = rng(seed ^ 0x9e3779b9);
+    if (s.chance(0.25)) {
+      const paper = (lo, hi) => { const v = s.range(lo, hi); return hex([v, v * s.range(0.98, 1), v * s.range(0.95, 1)]); };
+      Object.assign(scene.background, { procedural: true, blur: 0, colours: [paper(0.86, 1), paper(0.72, 0.92)] });
+      scene.studio = true;
+      if (s.chance(0.7)) scene.mug.pale = paper(0.84, 0.98);
+      if (s.chance(0.6)) scene.mug.decoration.kind = "plain";
+    }
+  }
   // Beside and behind: other mugs (never the one to find), glasses, boxes, fruit, plates;
   // never in the sector between the camera and the mug (that is what "front" is for).
   const towardCamera = Math.atan2(-Math.cos(scene.camera.azimuth), Math.sin(scene.camera.azimuth));

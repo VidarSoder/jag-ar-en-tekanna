@@ -45,6 +45,19 @@ into on its own.
 - Lighthouse's Cumulative Layout Shift is 0 on every screen size we design for (wide,
   tall, phone). A change that makes it anything else is not done.
 
+## The "Hur funkar det" page stays true
+
+- `mug-from-photo/app/hur-funkar-det.html` explains how the app works and states its
+  numbers: what the shipped model was trained on, steps, passes, the data pool, reviews,
+  results and sizes. The numbers are never typed by hand: `mug-from-photo/publishing/make-about.mjs`
+  computes them from the records (model, training run, labels, reviews, harness history,
+  shipped files) and writes the page.
+- Any change to the shipped model, the training data or labels, the harness results, or
+  the shipped files' sizes regenerates the page in the same commit. A change of technique
+  (model, training, reading, building, viewing) updates the page's text too.
+- `mug-from-photo/tests/about.test.mjs` fails when the published numbers differ from the
+  records. A commit with that test failing is not done.
+
 ## Token accounting
 
 The project's first requirement is an exact, auditable record of every token

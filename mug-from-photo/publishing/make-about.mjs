@@ -1,0 +1,203 @@
+// The "Hur funkar det" page (app/hur-funkar-det.html): how SeeMugg works, with every number
+// taken from the repository's own records, never typed by hand: the shipped model and its
+// training run, the labels and their reviews, the harness history, the shipped files'
+// sizes. Static HTML, no script. CLAUDE.md requires it to be current, and
+// tests/about.test.mjs fails when its numbers no longer match the records.
+//
+//   node mug-from-photo/publishing/make-about.mjs
+
+import { readFileSync, readdirSync, statSync, writeFileSync, existsSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const PART = join(dirname(fileURLToPath(import.meta.url)), "..");
+const APP = join(PART, "app"), TRAINING = join(PART, "training"), EVAL = join(PART, "eval");
+const json = (p) => JSON.parse(readFileSync(p, "utf8"));
+const jsonl = (p) => (existsSync(p) ? readFileSync(p, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
+const files = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? files(join(dir, f)) : [join(dir, f)])).filter((f) => !f.endsWith(".DS_Store"));
+const size = (paths) => paths.reduce((s, p) => ({ raw: s.raw + statSync(p).size, gz: s.gz + gzipSync(readFileSync(p), { level: 9 }).length }), { raw: 0, gz: 0 });
+
+export function compute() {
+  const model = json(join(APP, "models/cutout/model.json"));
+  const modelBytes = statSync(join(APP, "models/cutout/model.bin")).size;
+  const run = json(join(TRAINING, "runs", model.run, "metrics.json"));
+  const steps = run.args.steps, batch = run.args.batch, share = run.args.synth_share ?? 0;
+  const real = run.trainingPhotos, synth = run.syntheticPhotos ?? 0;
+  const labels = jsonl(join(TRAINING, "labels.jsonl"));
+  const count = (source, status) => labels.filter((r) => r.source === source && (!status || r.status === status)).length;
+  const reviews = jsonl(join(TRAINING, "labeling/reviews.jsonl"));
+  const history = jsonl(join(EVAL, "history.jsonl"));
+  const latest = (series) => history.filter((h) => h.series === series).at(-1) ?? null;
+  const app = latest("app"), ycb = latest("app@ycb");
+  const synthMade = existsSync(join(TRAINING, "synth-made.json")) ? json(join(TRAINING, "synth-made.json")).photos : 0;
+  return {
+    model: { run: model.run, input: model.input, parameters: Math.round(modelBytes / 4), bytes: modelBytes },
+    training: { steps, batch, learningRate: run.args.lr, realPhotos: real, syntheticPhotos: synth, syntheticShare: share,
+      realPasses: real ? +((steps * batch * (1 - share)) / real).toFixed(0) : 0, syntheticPasses: synth ? +((steps * batch * share) / synth).toFixed(1) : 0,
+      seconds: Math.round(run.timings.train), device: run.device, goldIou: run.bestGoldIou },
+    labels: { commons: { all: count("real"), accepted: count("real", "accepted"), rejected: count("real", "rejected") },
+      lvis: { all: count("lvis"), accepted: count("lvis", "accepted"), rejected: count("lvis", "rejected") } },
+    pool: { real: count("real", "accepted") + count("lvis", "accepted"), synthetic: synthMade },
+    reviews: { count: reviews.length, usd: +reviews.reduce((s, r) => s + (r.cost_usd || 0), 0).toFixed(2), model: "DeepSeek v4.1 flash" },
+    gold: { photos: json(join(EVAL, "gold/gold.json")).mugs.length, rig: json(join(EVAL, "gold3d/ycb/gold.json")).mugs.length,
+      meshes: readdirSync(join(EVAL, "gold3d")).filter((f) => f.endsWith(".json")).length },
+    results: app && { read: app.read, of: app.mugs, iou: app.meanIou, ms: app.meanMs },
+    rig: ycb && { read: ycb.read, of: ycb.mugs - (ycb.refusals ?? 0), refused: ycb.refusalsRight ?? 0, refusals: ycb.refusals ?? 0 },
+    sizes: {
+      code: size(files(join(APP, "src"))),
+      model: size([join(APP, "models/cutout/model.bin"), join(APP, "models/cutout/model.json")]),
+      geometry: size([join(APP, "vendor/manifold-3d@3.5.4/manifold.wasm"), join(APP, "vendor/manifold-3d@3.5.4/manifold.js")]),
+      fonts: size(files(join(APP, "fonts")).filter((f) => f.endsWith(".woff2"))),
+      examples: size(files(join(APP, "examples/photos"))),
+    },
+  };
+}
+
+const sv = (v, d = 0) => v.toLocaleString("sv-SE", { minimumFractionDigits: d, maximumFractionDigits: d });
+const kb = (b) => `${sv(b / 1024)} kB`;
+const pct = (v) => `${sv(100 * v, 1)} %`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+export function render(n) {
+  const examples = json(join(APP, "examples/manifest.json"));
+  const minutes = Math.round(n.training.seconds / 60);
+  const stat = (value, label) => `<div class="stat"><b>${value}</b><span>${label}</span></div>`;
+  const step = (no, title, body, chips) => `<li class="step"><span class="no">${no}</span><div><h3>${title}</h3><p>${body}</p><p class="chips">${chips.map((c) => `<span>${c}</span>`).join("")}</p></div></li>`;
+  const row = (cells, head) => `<tr>${cells.map((c, i) => (head || i === 0 ? `<th${head ? ' scope="col"' : ' scope="row"'}>${c}</th>` : `<td>${c}</td>`)).join("")}</tr>`;
+  return `<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hur funkar det – SeeMugg</title>
+<meta name="description" content="Hur SeeMugg gör en utskrivbar 3D-mugg av ett foto: modellen, träningen, siffrorna och källorna.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/about.css">
+<script type="application/json" id="numbers">${JSON.stringify(n)}</script>
+</head>
+<body class="about">
+<header class="top">
+  <a class="brand" href="./">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path class="cup" d="M9 10h11v9a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM20 13h1.5a3 3 0 0 1 0 6H20"/><circle class="eye" cx="12.7" cy="15.2" r="1.15"/><circle class="eye" cx="16.3" cy="15.2" r="1.15"/><path class="zig" d="M12.6 19.3h3.8"/></svg>
+    <div><span class="name">SeeMugg</span><p>Inte hotdog. Ett foto in, en utskrivbar 3D-mugg ut, allt i din webbläsare.</p></div>
+  </a>
+  <blockquote class="quote"><p>”Mugg. Inte mugg.”</p><cite>fritt efter Jian-Yang</cite></blockquote>
+</header>
+
+<main class="doc">
+  <section class="hero">
+    <p class="kicker">Hur funkar det</p>
+    <h1>Från ett foto till en mugg du kan skriva ut, på några sekunder, utan att fotot lämnar datorn.</h1>
+    <p class="lede">Allt sker i webbläsaren: en liten tränad modell skär ut muggen, en passning läser formen och kameravinkeln, och en geometrimotor bygger en sluten, utskrivbar modell. Här är hur, och med vilka siffror.</p>
+    <div class="stats">
+      ${stat(sv(n.pool.real + n.pool.synthetic), "granskade bilder att lära från")}
+      ${stat(sv(n.training.steps), "träningssteg")}
+      ${stat(kb(n.model.bytes), "modellens storlek")}
+      ${n.results ? stat(pct(n.results.iou), "träffsäkerhet på guldmuggarna") : ""}
+    </div>
+  </section>
+
+  <section>
+    <h2>Steg för steg</h2>
+    <ol class="steps">
+      ${step(1, "Fotot", "Fotot avkodas i en bakgrundstråd (en web worker), rätt vänt, i två storlekar: en liten att läsa och en större för trycket. Sidan själv gör nästan inget, så den hackar aldrig.", ["web worker", "ImageBitmap"])}
+      ${step(2, "Utskärningen", `En egen liten modell markerar muggens pixlar: en MobileNetV3-Small-kodare med en lätt avkodare, ${sv(n.model.parameters)} parametrar, ${sv(n.model.input)} × ${sv(n.model.input)} pixlar in. Den körs i vanlig JavaScript, utan något ramverk, så den laddar på ${kb(n.model.bytes)} och funkar offline.`, ["MobileNetV3-Small", `${sv(n.model.parameters)} parametrar`, `${kb(n.model.bytes)}`, "ren JavaScript"])}
+      ${step(3, "Formen", "Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten; vinkeln söks på ett grovt rutnät och förfinas med gyllene snittet.", ["analys genom syntes", "16 profilpunkter", "gyllene snittet"])}
+      ${step(4, "Handtaget", "Handtaget passas som en jämn kurva med tjocklek, mot pixlarna bredvid kroppen, så att också tunna och vikta handtag blir hela.", ["parametrisk kurva"])}
+      ${step(5, "Den utskrivbara modellen", "Kroppen svarvas fram och handtaget sveps längs sin kurva, och de slås ihop till en enda tät kropp med manifold (en geometrimotor i WebAssembly). Väggar, botten och handtag förtjockas där de är för tunna för en skrivare, och en kontroll säger om något behöver stöd.", ["manifold-3d", "WebAssembly", "3MF · STL · GLB"])}
+      ${step(6, "Visningen", "Muggen ritas med WebGL direkt: glasyr, inbakad skuggning (strålar mot muggens exakta form), en mjuk skugga på bordet och fotots tryck runt om. Inget 3D-bibliotek, så sidan är liten och snabb.", ["WebGL 2", "inbakad skuggning", "egna shaders"])}
+    </ol>
+  </section>
+
+  <section>
+    <h2>Träningen</h2>
+    <p>Det här finns att träna på, och modellen tränas här, på en Mac (Apple M3, PyTorch på ${esc(n.training.device.toUpperCase())}). Varje bild som används är granskad, och varje körning loggas med tid.</p>
+    <table>
+      ${row(["", "Antal", "Om"], true)}
+      ${row(["Riktiga foton, Wikimedia Commons", `${sv(n.labels.commons.accepted)} av ${sv(n.labels.commons.all)}`, "Fritt licensierade. En lärarmodell (BiRefNet) ritar masken; sedan granskas den."])}
+      ${row(["Riktiga foton, LVIS", `${sv(n.labels.lvis.accepted)} av ${sv(n.labels.lvis.all)}`, "Muggar ritade av människor (LVIS, CC BY 4.0) på foton med fri licens."])}
+      ${row(["Syntetiska foton", sv(n.pool.synthetic), "Renderade muggar med exakta masker, bland saker och delvis skymda, mot riktiga bakgrunder och i studio."])}
+      ${row(["Granskningar", `${sv(n.reviews.count)} (${sv(n.reviews.usd, 2)} USD)`, `${esc(n.reviews.model)} tittar på varje mask och säger ja eller nej; alla anrop bokförs.`])}
+    </table>
+    <p>Modellen som appen använder nu, och vad just den tränades på:</p>
+    <table>
+      ${row(["Inställning", "Värde"], true)}
+      ${row(["Modell i appen", esc(n.model.run)])}
+      ${row(["Tränad på", `${sv(n.training.realPhotos)} riktiga${n.training.syntheticPhotos ? ` och ${sv(n.training.syntheticPhotos)} syntetiska` : ""} foton`])}
+      ${row(["Träningssteg × batch", `${sv(n.training.steps)} × ${sv(n.training.batch)}`])}
+      ${row(["Varv genom de riktiga fotona", sv(n.training.realPasses)])}
+      ${n.training.syntheticPhotos ? row(["Varv genom de syntetiska", sv(n.training.syntheticPasses, 1)]) : ""}
+      ${row(["Inlärningstakt", sv(n.training.learningRate, 3)])}
+      ${row(["Träningstid", `${sv(minutes)} min`])}
+      ${row(["Förstärkning", "skala, beskärning, spegling, färg, oskärpa, brus, mugg på ny bakgrund"])}
+    </table>
+  </section>
+
+  <section>
+    <h2>Hur bra är det?</h2>
+    <p>Vi mäter mot guldmuggar: ${sv(n.gold.photos)} riktiga foton med kontrollerade masker, och ${sv(n.gold.rig)} foton från en kalibrerad rigg där formen och kameravinkeln är exakt kända (${sv(n.gold.meshes)} 3D-skannade muggar). En ny modell tas bara in om den blir bättre.</p>
+    <div class="stats">
+      ${n.results ? stat(`${sv(n.results.read)} av ${sv(n.results.of)}`, "guldmuggar lästa") : ""}
+      ${n.results ? stat(pct(n.results.iou), "överlapp med facit (IoU)") : ""}
+      ${n.rig ? stat(`${sv(n.rig.read)} av ${sv(n.rig.of)}`, "riggfoton från sidan lästa") : ""}
+    </div>
+  </section>
+
+  <section>
+    <h2>Storlek</h2>
+    <table>
+      ${row(["Del", "På disk", "Komprimerad"], true)}
+      ${row(["All kod (sidan och bakgrundstråden)", kb(n.sizes.code.raw), kb(n.sizes.code.gz)])}
+      ${row(["Utskärningsmodellen", kb(n.sizes.model.raw), kb(n.sizes.model.gz)])}
+      ${row(["Geometrimotorn (manifold, WebAssembly)", kb(n.sizes.geometry.raw), kb(n.sizes.geometry.gz)])}
+      ${row(["Typsnitt (Instrument Serif)", kb(n.sizes.fonts.raw), kb(n.sizes.fonts.gz)])}
+      ${row(["Exempelfoton", kb(n.sizes.examples.raw), kb(n.sizes.examples.gz)])}
+    </table>
+  </section>
+
+  <section id="kallor">
+    <h2>Källor och licenser</h2>
+    <h3>Exempelfotona</h3>
+    <ul class="sources">
+      ${examples.map((p) => `<li><a href="${esc(p.source)}" rel="noopener" target="_blank">${esc(p.label)}</a>: ${esc(p.credit)}, ${esc(p.license)}</li>`).join("\n      ")}
+    </ul>
+    <p class="note">Mumin-illustrationer © Moomin Characters; visas här bara för lokal testning.</p>
+    <h3>Träning och mätning</h3>
+    <ul class="sources">
+      <li>Foton från <a href="https://commons.wikimedia.org" rel="noopener" target="_blank">Wikimedia Commons</a> (CC0, public domain, CC BY, CC BY-SA), med källa per foto.</li>
+      <li><a href="https://www.lvisdataset.org" rel="noopener" target="_blank">LVIS</a> (CC BY 4.0) på <a href="https://cocodataset.org" rel="noopener" target="_blank">COCO</a>-foton från Flickr med fri licens.</li>
+      <li><a href="https://www.ycbbenchmarks.com" rel="noopener" target="_blank">YCB</a> och <a href="https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/" rel="noopener" target="_blank">Google Scanned Objects</a> (CC BY 4.0): 3D-skannade muggar och riggfoton.</li>
+    </ul>
+    <h3>Byggt med</h3>
+    <ul class="sources">
+      <li><a href="https://github.com/elalish/manifold" rel="noopener" target="_blank">manifold</a> (Apache-2.0), <a href="https://github.com/Instrument/instrument-serif" rel="noopener" target="_blank">Instrument Serif</a> (SIL OFL 1.1), PyTorch och torchvision (BSD-3) för träningen.</li>
+    </ul>
+  </section>
+</main>
+${FOOTER}
+</body>
+</html>
+`;
+}
+
+// The footer both pages share.
+export const FOOTER = `<footer class="foot">
+  <nav aria-label="Mer">
+    <a href="./">Gör en mugg</a>
+    <a href="hur-funkar-det.html">Hur funkar det</a>
+    <a href="hur-funkar-det.html#kallor">Fotokällor</a>
+  </nav>
+  <p>SeeMugg. Fotot lämnar aldrig din dator.</p>
+</footer>`;
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  writeFileSync(join(APP, "hur-funkar-det.html"), render(compute()));
+  console.log("app/hur-funkar-det.html");
+}

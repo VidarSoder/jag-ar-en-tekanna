@@ -27,13 +27,16 @@ execFileSync("npx", ["-y", ESBUILD, join(APP, "src/main.js"), join(APP, "src/pip
   "--bundle", "--minify", "--format=esm", "--target=es2022", "--platform=browser", "--external:node:*",
   "--legal-comments=none", "--entry-names=[name]", `--outdir=${DIST}`, "--log-level=warning"], { stdio: "inherit" });
 
-const css = execFileSync("npx", ["-y", ESBUILD, join(APP, "src/style.css"), "--minify", "--log-level=warning"]).toString().trim();
-let html = readFileSync(join(APP, "index.html"), "utf8")
-  .replace(/^\s*<link rel="modulepreload"[^>]*>\n/gm, "")
-  .replace('<link rel="stylesheet" href="src/style.css">', `<style>${css.replaceAll("../fonts/", "fonts/")}</style>`)
-  .replace('<script type="module" src="src/main.js"></script>', '<script type="module" src="main.js"></script>');
-if (site) html = html.replace('content="og.png"', `content="${new URL("og.png", site)}"`);
-writeFileSync(join(DIST, "index.html"), html);
+// Both pages: their stylesheets inlined (minified), the page script pointed at its bundle.
+const minified = (file) => execFileSync("npx", ["-y", ESBUILD, join(APP, file), "--minify", "--log-level=warning"]).toString().trim().replaceAll("../fonts/", "fonts/");
+for (const page of ["index.html", "hur-funkar-det.html"]) {
+  let html = readFileSync(join(APP, page), "utf8")
+    .replace(/^\s*<link rel="modulepreload"[^>]*>\n/gm, "")
+    .replace(/<link rel="stylesheet" href="(src\/[a-z]+\.css)">\n?/g, (_, file) => `<style>${minified(file)}</style>`)
+    .replace('<script type="module" src="src/main.js"></script>', '<script type="module" src="main.js"></script>');
+  if (site) html = html.replace('content="og.png"', `content="${new URL("og.png", site)}"`);
+  writeFileSync(join(DIST, page), html);
+}
 
 cpSync(join(APP, "vendor/manifold-3d@3.5.4/manifold.wasm"), join(DIST, "manifold.wasm"));
 for (const f of ["models", "examples", "fonts", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.png", "manifest.webmanifest"]) {

@@ -31,13 +31,13 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand">
+  <a class="brand" href="./">
     <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path class="cup" d="M9 10h11v9a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM20 13h1.5a3 3 0 0 1 0 6H20"/><circle class="eye" cx="12.7" cy="15.2" r="1.15"/><circle class="eye" cx="16.3" cy="15.2" r="1.15"/><path class="zig" d="M12.6 19.3h3.8"/></svg>
     <div>
-      <h1>SeeMugg</h1>
+      <h1 class="name">SeeMugg</h1>
       <p>Inte hotdog. Ett foto in, en utskrivbar 3D-mugg ut, allt i din webbläsare.</p>
     </div>
-  </div>
+  </a>
   <blockquote class="quote"><p>”Mugg. Inte mugg.”</p><cite>fritt efter Jian-Yang</cite></blockquote>
 </header>
 
@@ -49,8 +49,8 @@
       <input type="file" id="file" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true">
       <button type="button" class="slot pick"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lägg till foto</span><span class="loading"><i class="spinner" aria-hidden="true"></i>Laddar…</span></button>
       <div class="photo-actions" role="group" aria-label="Fotot">
-        <button type="button" class="pill" id="again" disabled title="Gör om modellen från samma foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Gör om</button>
-        <button type="button" class="pill pick" title="Välj ett nytt foto att göra en mugg av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg>Nytt foto</button>
+        <button type="button" class="pill" id="again" disabled data-tip="Gör om modellen från samma foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Gör om</button>
+        <button type="button" class="pill pick" data-tip="Välj ett nytt foto att göra en mugg av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg>Nytt foto</button>
       </div>
       <div class="photo" id="photo" hidden><button type="button" class="frame" id="frame" aria-label="Jämför med fotot" aria-pressed="false" disabled><svg id="trace" aria-hidden="true"></svg></button></div>
       <p class="empty" id="empty">Släpp ett foto av en mugg här, eller välj ett nedan.</p>
@@ -58,7 +58,6 @@
       <div class="notice" id="notice" role="alert" hidden><strong>Ingen mugg att göra av det här fotot</strong><span id="notice-text"></span><small>Bäst blir det med muggen från sidan, handtaget åt vänster eller höger.</small></div>
       <p class="hint">Dra för att vrida</p>
       <p class="stamp" id="stamp" aria-live="polite"><b></b><span></span></p>
-      <button type="button" class="credits-link" id="credits-open">Fotokällor</button>
     </div>
     <div class="dock" role="group" aria-label="Exempelfoton">
       <button type="button" class="ex" data-photo="examples/photos/moomin-stripes.webp" aria-label="Muminmugg, ränder"><img src="examples/thumbs/moomin-stripes.webp" alt="" width="48" height="48"></button>
@@ -81,22 +80,14 @@
     </div>
   </section>
 </main>
-<dialog id="credits">
-  <h2>Fotokällor</h2>
-  <p>Exempelfoton från Wikimedia Commons:</p>
-  <ul>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Rosehage_kopp_cropped.jpg" rel="noopener" target="_blank">Muminmugg, ränder</a>: Angellsen, CC BY-SA 4.0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Muumipeikko_nurmenvihre%C3%A4_cropped.jpg" rel="noopener" target="_blank">Muminmugg, Mumintrollet</a>: OulunPooki5131, CC BY-SA 4.0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Enamel_mug_from_the_Tashkent_Porcelain_Factory.jpg" rel="noopener" target="_blank">Emaljmugg med tryck</a>: Joostik, CC0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Enamel_mug.jpg" rel="noopener" target="_blank">Vit emaljmugg</a>: knoe, CC BY 3.0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Mug_(AM_2007.78.7-1).jpg" rel="noopener" target="_blank">Emaljmugg, blå bakgrund</a>: upphovsperson anges inte på Commons, CC BY 4.0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-1).jpg" rel="noopener" target="_blank">Metallmugg, handtag till höger</a>: upphovsperson anges inte på Commons, CC BY 4.0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-2).jpg" rel="noopener" target="_blank">Metallmugg, handtag till vänster</a>: upphovsperson anges inte på Commons, CC BY 4.0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Mug,_drinking_(AM_2004.125.1-4).jpg" rel="noopener" target="_blank">Avsmalnande metallmugg</a>: upphovsperson anges inte på Commons, CC BY 4.0</li>
-  </ul>
-  <p>Mumin-illustrationer © Moomin Characters; visas här bara för lokal testning.</p>
-  <form method="dialog"><button class="btn">Stäng</button></form>
-</dialog>
+<footer class="foot">
+  <nav aria-label="Mer">
+    <a href="./">Gör en mugg</a>
+    <a href="hur-funkar-det.html">Hur funkar det</a>
+    <a href="hur-funkar-det.html#kallor">Fotokällor</a>
+  </nav>
+  <p>SeeMugg. Fotot lämnar aldrig din dator.</p>
+</footer>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>

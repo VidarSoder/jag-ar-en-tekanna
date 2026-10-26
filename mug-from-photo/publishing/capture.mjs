@@ -2,7 +2,8 @@
 // over the DevTools protocol, with no packages. Used for the share image and icons.
 //
 //   node mug-from-photo/publishing/capture.mjs <url> <out.png> [width] [height] [scale]
-//   (SCHEME=light or dark to pick the colour scheme; THEN="<js>" to run once ready, e.g. a click)
+//   (SCHEME=light or dark to pick the colour scheme; THEN="<js>" to run once ready, e.g. a click;
+//   NOWAIT=1 for pages that never set window.ready: just wait for them to load)
 
 import { spawn } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
@@ -37,7 +38,7 @@ try {
   await send("Page.navigate", { url });
   const started = Date.now();
   for (;;) {
-    const { result } = await send("Runtime.evaluate", { expression: "window.ready === true", returnByValue: true });
+    const { result } = await send("Runtime.evaluate", { expression: process.env.NOWAIT ? "document.readyState === 'complete'" : "window.ready === true", returnByValue: true });
     if (result.value) break;
     if (Date.now() - started > 300000) throw new Error("the page never became ready");
     await new Promise((r) => setTimeout(r, 500));

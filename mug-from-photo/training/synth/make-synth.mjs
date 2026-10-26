@@ -76,7 +76,10 @@ try {
     const done = from + seeds.length - START, rate = done / ((Date.now() - started) / 1000);
     process.stdout.write(`\r${done}/${COUNT}  ${rate.toFixed(1)}/s  `);
   }
-  console.log(`\n${readdirSync(join(OUT, "photos")).length} synthetic photos in ${OUT}`);
+  const made = readdirSync(join(OUT, "photos")).length;
+  // How many exist, in git (the photos are not), for the "Hur funkar det" page.
+  writeFileSync(join(HERE, "..", "synth-made.json"), JSON.stringify({ photos: made, size: SIZE, note: "synthetic photos in data/synth, counted by make-synth.mjs" }, null, 1) + "\n");
+  console.log(`\n${made} synthetic photos in ${OUT}`);
   ws.close();
 } finally {
   stop();

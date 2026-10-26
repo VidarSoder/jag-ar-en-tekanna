@@ -269,7 +269,6 @@ addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.re
 frame.onclick = () => setComparing(!comparing);
 
 $("again").onclick = () => last && run(() => fromPhoto(last.source, last.name));
-$("credits-open").onclick = () => $("credits").showModal();
 
 for (const b of document.querySelectorAll(".pick")) b.onclick = () => $("file").click();
 

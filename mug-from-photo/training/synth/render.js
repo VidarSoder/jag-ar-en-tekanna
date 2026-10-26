@@ -84,7 +84,8 @@ export async function createRenderer(canvas, photos) {
     const lightColour = [1 + light.warmth, 1, 1 - light.warmth].map((v) => v * light.strength);
 
     // What to draw: the middle mug, then the things around and in front.
-    const draws = [{ geometry: target, model: identity(), colors: target.mug.surface, decoration: scene.mug.decoration, target: true, footprint: target.radius }];
+    const surface = scene.mug.pale ? { outside: scene.mug.pale, inside: scene.mug.pale, rim: scene.mug.pale, handle: scene.mug.pale } : target.mug.surface;
+    const draws = [{ geometry: target, model: identity(), colors: surface, decoration: scene.mug.decoration, target: true, footprint: target.radius }];
     const toCamera = normalize([eye[0], eye[1], 0]), across = [-toCamera[1], toCamera[0], 0];
     for (const t of scene.things) {
       const at = t.front ? [toCamera[0] * t.near * H * 1.4 + across[0] * t.along * H, toCamera[1] * t.near * H * 1.4 + across[1] * t.along * H] : [t.at[0] * H, t.at[1] * H];
@@ -181,7 +182,7 @@ export async function createRenderer(canvas, photos) {
     }
     const visible = mask.reduce((a, b) => a + b, 0) / (size * size);
     const hidden = whole ? 1 - (visible * size * size) / whole : 1;
-    return { image, mask, quality: scene.finish.jpeg, meta: { seed, mug: target.mug, camera: { tilt: c.tilt, azimuth: c.azimuth, fov: c.fov }, visible, hidden: +hidden.toFixed(3), things: scene.things.length, front: scene.things.some((t) => t.front) } };
+    return { image, mask, quality: scene.finish.jpeg, meta: { seed, studio: !!scene.studio, mug: target.mug, camera: { tilt: c.tilt, azimuth: c.azimuth, fov: c.fov }, visible, hidden: +hidden.toFixed(3), things: scene.things.length, front: scene.things.some((t) => t.front) } };
   };
 }
 

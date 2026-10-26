@@ -1,0 +1,137 @@
+{
+ "name": "v2a-synth",
+ "args": {
+  "name": "v2a-synth",
+  "steps": 3000,
+  "batch": 32,
+  "lr": 0.003,
+  "seed": 7,
+  "synth_share": 0.5,
+  "max_hidden": 0.4
+ },
+ "trainingPhotos": 236,
+ "syntheticPhotos": 1863,
+ "heldOutSynthetic": 99,
+ "bestGoldIou": 0.9403,
+ "perGold": {
+  "brown-square-handle": 0.9589,
+  "tiki-relief": 0.9626,
+  "brown-relief": 0.978,
+  "yellow-tall": 0.9754,
+  "mustard-tall": 0.9618,
+  "silver-tapered": 0.9169,
+  "blue-floral": 0.9177,
+  "pink-floral": 0.9486,
+  "bird-floral": 0.9181,
+  "reed-floral": 0.9379,
+  "pink-ruler": 0.9203,
+  "enamel-blue-rim": 0.9629,
+  "ibm": 0.6538,
+  "blue-onion": 0.8942,
+  "white-on-white": 0.9662,
+  "white-signature": 0.959,
+  "moomin-stripes-a": 0.9712,
+  "moomin-stripes-b": 0.9707,
+  "pale-blue-table": 0.9649,
+  "diner-dark": 0.9171,
+  "raa-dark": 0.9691,
+  "diner-shadow": 0.9578,
+  "white-wood": 0.9776,
+  "blue-high-angle": 0.9686,
+  "white-high-angle": 0.9777
+ },
+ "history": [
+  {
+   "step": 250,
+   "loss": 0.3182,
+   "goldIou": 0.8175,
+   "heldOutSynthIou": 0.7091,
+   "seconds": 315.3
+  },
+  {
+   "step": 500,
+   "loss": 0.1593,
+   "goldIou": 0.89,
+   "heldOutSynthIou": 0.869,
+   "seconds": 659.6
+  },
+  {
+   "step": 750,
+   "loss": 0.109,
+   "goldIou": 0.9137,
+   "heldOutSynthIou": 0.9076,
+   "seconds": 983.5
+  },
+  {
+   "step": 1000,
+   "loss": 0.1458,
+   "goldIou": 0.8913,
+   "heldOutSynthIou": 0.8887,
+   "seconds": 1311.3
+  },
+  {
+   "step": 1250,
+   "loss": 0.0576,
+   "goldIou": 0.9315,
+   "heldOutSynthIou": 0.9273,
+   "seconds": 2365.4
+  },
+  {
+   "step": 1500,
+   "loss": 0.0647,
+   "goldIou": 0.9353,
+   "heldOutSynthIou": 0.9413,
+   "seconds": 3028.3
+  },
+  {
+   "step": 1750,
+   "loss": 0.056,
+   "goldIou": 0.9047,
+   "heldOutSynthIou": 0.9421,
+   "seconds": 3744.1
+  },
+  {
+   "step": 2000,
+   "loss": 0.054,
+   "goldIou": 0.9401,
+   "heldOutSynthIou": 0.9483,
+   "seconds": 4654.7
+  },
+  {
+   "step": 2250,
+   "loss": 0.0509,
+   "goldIou": 0.9403,
+   "heldOutSynthIou": 0.9571,
+   "seconds": 5725.5
+  },
+  {
+   "step": 2500,
+   "loss": 0.0579,
+   "goldIou": 0.9392,
+   "heldOutSynthIou": 0.9647,
+   "seconds": 6324.2
+  },
+  {
+   "step": 2750,
+   "loss": 0.0589,
+   "goldIou": 0.9357,
+   "heldOutSynthIou": 0.9651,
+   "seconds": 7743.1
+  },
+  {
+   "step": 3000,
+   "loss": 0.0459,
+   "goldIou": 0.937,
+   "heldOutSynthIou": 0.9645,
+   "seconds": 8185.4
+  }
+ ],
+ "timings": {
+  "data": 26.9,
+  "train": 8185.4,
+  "export": 5.8,
+  "total": 8218.7
+ },
+ "onnxBytes": 831743,
+ "device": "mps"
+}
