@@ -72,7 +72,9 @@ export function randomDecoration(r) {
 // The scene: the mug in the middle, things around and in front, the camera and the light.
 export function randomScene(seed) {
   const r = rng(seed);
-  const tilt = r.chance(0.12) ? r.range(0.45, 0.75) : r.range(0, 0.42); // mostly from the side, sometimes higher
+  // Mostly from the side, sometimes higher, now and then from (almost) straight above: the
+  // cut-out must find the mug there too, and the reading must learn to turn those away.
+  const tilt = r.chance(0.1) ? r.range(0.75, 1.45) : r.chance(0.13) ? r.range(0.45, 0.75) : r.range(0, 0.42);
   const scene = {
     seed,
     camera: { tilt, azimuth: r.range(0, 2 * Math.PI), fov: r.range(0.38, 0.95), fill: r.range(0.42, 0.85), shift: [r.range(-0.12, 0.12), r.range(-0.1, 0.1)], roll: r.range(-0.06, 0.06) },

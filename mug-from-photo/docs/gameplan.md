@@ -173,6 +173,21 @@ because every later number depends on it.
 Running alongside: page speed (the reader in a worker is already off the main thread),
 and every UI text in Swedish.
 
+**Status, 2026-10-26 evening.**
+- Done:
+  - 1, the harness: 25 real gold mugs, plus 23 YCB rig photos with exact 3D truth.
+  - 2, the synthetic engine, in `training/synth/`. It renders mugs among clutter and
+    occluders, with exact masks and each scene's truth.
+  - 3, a first cut-out model, adopted at 86.6% mean IoU on the gold set.
+- In progress: cut-out v2, trained on real teacher masks plus synthetic photos.
+- Found on the YCB set: the reader does not turn away views from (almost) straight
+  above. It reads them as squat side views (0 of 3 refused, tilt off by 58–82°). A
+  hand-made ellipse test does not separate them (the handle muddies it).
+  - The fix is to learn the reading. Step 5 grows into a small model that predicts tilt
+    and profile from the synthetic truth (`scenes.jsonl` has both), and refuses
+    top-down views.
+  - Synthetic scenes from seed 2000 on include views up to 83° for this.
+
 ## How we'll know it works
 
 Following ristad's harness:

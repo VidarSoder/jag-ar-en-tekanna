@@ -60,24 +60,19 @@ def load(entries, photo_of, mask_of, size, clean=False):
 
 
 def backgrounds(n, size, device, gen):
-    """Generated backgrounds: smooth gradients, stripes and grain in random colours."""
+    """Generated backgrounds, the whole batch at once: smooth gradients in random colours,
+    some with stripes (tiles, boards) or a wood-like grain, all with a little grain."""
+    rand = lambda *shape: torch.rand(*shape, device=device, generator=gen)
     yy, xx = torch.meshgrid(torch.linspace(0, 1, size, device=device), torch.linspace(0, 1, size, device=device), indexing="ij")
-    out = []
-    for _ in range(n):
-        c1, c2 = torch.rand(3, 1, 1, device=device, generator=gen), torch.rand(3, 1, 1, device=device, generator=gen)
-        a = torch.rand(1, device=device, generator=gen) * math.pi
-        t = (xx * torch.cos(a) + yy * torch.sin(a)).clamp(0, 1)
-        img = c1 * (1 - t) + c2 * t
-        kind = torch.randint(0, 3, (1,), generator=gen, device=device).item()
-        if kind == 1:  # stripes, like tiles or boards
-            f = 4 + 20 * torch.rand(1, device=device, generator=gen)
-            img = img * (0.85 + 0.15 * torch.sign(torch.sin(f * math.pi * (xx if torch.rand(1, generator=gen, device=device) < 0.5 else yy))))
-        elif kind == 2:  # wood-like grain
-            f = 30 + 80 * torch.rand(1, device=device, generator=gen)
-            img = img * (0.85 + 0.15 * torch.sin(f * yy + 3 * torch.sin(6 * xx)))
-        img = img + 0.04 * torch.randn(img.shape, device=device, generator=gen)
-        out.append(img.clamp(0, 1))
-    return torch.stack(out)
+    c1, c2, a = rand(n, 3, 1, 1), rand(n, 3, 1, 1), rand(n, 1, 1, 1) * math.pi
+    t = (xx * torch.cos(a) + yy * torch.sin(a)).clamp(0, 1)
+    img = c1 * (1 - t) + c2 * t
+    kind = torch.randint(0, 3, (n, 1, 1, 1), device=device, generator=gen)
+    along = torch.where(rand(n, 1, 1, 1) < 0.5, xx, yy)
+    stripes = 0.85 + 0.15 * torch.sign(torch.sin((4 + 20 * rand(n, 1, 1, 1)) * math.pi * along))
+    grain = 0.85 + 0.15 * torch.sin((30 + 80 * rand(n, 1, 1, 1)) * yy + 3 * torch.sin(6 * xx))
+    img = img * torch.where(kind == 1, stripes, torch.where(kind == 2, grain, torch.ones_like(grain)))
+    return (img + 0.04 * torch.randn(img.shape, device=device, generator=gen)).clamp(0, 1)
 
 
 def augment(images, masks, gen, paste_prob=0.5):
