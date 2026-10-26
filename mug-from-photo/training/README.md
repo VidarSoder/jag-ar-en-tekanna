@@ -27,6 +27,7 @@ training/
 │                          needs-look / unreviewed) and why. Training uses accepted ones only.
 ├── real-manifest.json     every collected photo: source, licence, credit (in git; the photos are not)
 ├── backgrounds-manifest.json   the same for the background photos
+├── synth-made.json        how many synthetic photos exist (written by synth/make-synth.mjs)
 ├── label-teacher.py       the teacher (BiRefNet-lite via rembg, MIT) labels each photo -> data/real-masks/, real-labels.json
 ├── real-labels.json       the teacher's statistics per photo, and a flag for likely junk
 ├── real-review.json       photos excluded after review, with the reason

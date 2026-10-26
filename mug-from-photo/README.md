@@ -40,6 +40,8 @@ mug-from-photo/
 ├── dev-server.py               local server: no caching, gzip; app/ or (--dist) the build
 ├── app/                        the static site: open index.html through any web server
 │   ├── index.html              every text and box is here before any script runs
+│   ├── hur-funkar-det.html     how it works, with the numbers (made by publishing/make-about.mjs; never by hand)
+│   ├── fonts/                  Instrument Serif (OFL), cut down (publishing/make-fonts.sh)
 │   ├── icon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, manifest.webmanifest
 │   ├── og.png                  the share image (made by publishing/make-icons.sh)
 │   ├── examples/               example photos and thumbnails, WebP (Wikimedia Commons, credited in manifest.json)
@@ -47,7 +49,8 @@ mug-from-photo/
 │   ├── vendor/                 pinned manifold-3d 3.5.4, with SHA256SUMS
 │   └── src/
 │       ├── main.js             the page: a click starts a generation, shown step by step
-│       ├── style.css
+│       ├── style.css               both pages: palette, header, footer, the stage
+│       ├── about.css               the Hur funkar det page
 │       ├── description/        mug/1: the schema, validation, and 8 example shapes
 │       ├── capture/            photo in, upright (EXIF), at reading and texture sizes (in the worker)
 │       ├── pipeline/           the background worker (read, build, shade, prepare drawing) and its client
@@ -69,6 +72,8 @@ mug-from-photo/
 │   ├── build.mjs               app/ -> dist/: two minified bundles, CSS inlined, cache headers
 │   ├── make-examples.py        example photos to WebP plus thumbnails
 │   ├── make-icons.sh           favicon, app icons and the share image
+│   ├── make-fonts.sh           the display font, cut down to the characters we use
+│   ├── make-about.mjs          the Hur funkar det page from the records (tests/about.test.mjs keeps it true)
 │   ├── share-card.html         the share image's layout, with a mug rendered by the app
 │   └── capture.mjs             screenshot a page in headless Chrome when it is ready
 ├── eval/

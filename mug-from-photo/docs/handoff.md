@@ -13,9 +13,11 @@ first. Everything below is committed on `main` (not pushed).
   `--dist` server, mobile and `--preset=desktop`.
 - Screenshots at exact sizes: `node mug-from-photo/publishing/capture.mjs <url> <out.png> <w> <h> [scale]`
   (`SCHEME=light|dark`, `THEN="<js>"`).
-- Asked for and not done yet: a slim **footer** at the bottom with the photo sources (now
-  a "Fotokällor" link and dialog in the stage's top-right) and room for more links later.
-  It must not shift the layout and must keep the no-scroll fit on wide and tall screens.
+- Two pages share the header (logo links home) and a footer band: `index.html` and
+  `hur-funkar-det.html`. The second is generated: `node mug-from-photo/publishing/make-about.mjs`
+  after any change to the model, data, labels, results or shipped files (a hard rule;
+  `tests/about.test.mjs` fails otherwise). Note `training/synth-made.json` changes when a
+  synthetic batch finishes, so regenerate then.
 
 ## Speed (in progress)
 
