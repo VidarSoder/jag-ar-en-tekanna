@@ -1,0 +1,198 @@
+// Fit the body to the photo's outline by analysis-by-synthesis.
+//
+// Seen from a camera tilted down by φ, each height z of the body is an ellipse centred on
+// row baseY − z·H·cos φ, with half-axes r(z) and r(z)·sin φ. The outline is the union of
+// those ellipses, so a row's edge is not simply the radius at one height: on a tapered or
+// bellied mug, wider ellipses above reach down past narrower ones. This module draws the
+// outline a guess would make, compares it with the photo's, and corrects the guess.
+//
+// Perspective: a camera close to the mug looks down more steeply at the base than at the
+// rim. drawOutline can model that (tilt varying with height, φ(z) = φ + persp·(½ − z)),
+// but the search doesn't fit it yet: on real photos it didn't help and cost 3–5× the time.
+
+import { PROFILE_POINTS, radiusAt } from "../description/mug.js";
+
+const SLICES = 64;
+
+// What the outline of a guess looks like: half-width per row, and the lowest and highest
+// outline point per column offset (in pixels from the axis).
+// `rows` are evenly spaced (consecutive, or every n-th row for the coarse search).
+export const tiltAt = (tilt, persp, z) => tilt + (persp || 0) * (0.5 - z);
+
+export function drawOutline({ tilt, persp = 0, baseY, heightPx, profile }, rows, columns) {
+  const cos = Math.cos(tilt);
+  const width = new Float64Array(rows.length);
+  const bottom = new Float64Array(columns.length).fill(-Infinity);
+  const top = new Float64Array(columns.length).fill(Infinity);
+  const first = rows[0], stride = rows.length > 1 ? rows[1] - rows[0] : 1;
+  for (let k = 0; k <= SLICES; k++) {
+    const z = k / SLICES, r = radiusAt(profile, z) * heightPx, yc = baseY - z * heightPx * cos, b = r * Math.sin(tiltAt(tilt, persp, z));
+    // Each slice also covers the rows halfway to the next, so no row falls between slices.
+    const gap = (heightPx * cos) / SLICES / 2;
+    const reach = Math.max(b, 0.5 * stride, gap);
+    const lo = Math.max(Math.ceil((yc - reach - first) / stride), 0), hi = Math.min(Math.floor((yc + reach - first) / stride), rows.length - 1);
+    for (let i = lo; i <= hi; i++) {
+      const d = rows[i] - yc;
+      const w = Math.abs(d) <= Math.max(gap, 0.5 * stride) || b < 0.5 * stride ? r : r * Math.sqrt(Math.max(1 - (d / b) ** 2, 0));
+      if (w > width[i]) width[i] = w;
+    }
+    columns.forEach((x, i) => {
+      if (Math.abs(x) <= r) {
+        const s = b * Math.sqrt(1 - (x / r) ** 2);
+        if (yc + s > bottom[i]) bottom[i] = yc + s;
+        if (yc - s < top[i]) top[i] = yc - s;
+      }
+    });
+  }
+  return { width, bottom, top };
+}
+
+// observed: { rows, edge (half-width per row, 0 where empty), columns, bottom (per column), topAt(x),
+//             top (the outline's highest row), lowest (its lowest point on the axis), rimR, baseR (first guesses) }
+//
+// Searched: the tilt, and how far below the outline's top the rim's centre row sits
+// (`drop`, as a share of the rim ellipse's half-height). The rim row is searched rather
+// than derived, because a narrow rim over a wide belly misleads any estimate from the
+// top rows. Coarse grid first, then refined around the best.
+export function fitBody(observed, trace = null, onProgress = () => {}) {
+  const evaluate = (tilt, drop, persp = 0, obs = observed, steps = 8) => {
+    const cos = Math.cos(tilt), sinBase = Math.sin(tiltAt(tilt, persp, 0)), sinRim = Math.sin(tiltAt(tilt, persp, 1));
+    // The base and rim rows depend on the base and rim radii, which the profile corrections
+    // change, so all of them are updated together on every step until they settle.
+    let baseR = obs.baseR, rimR = obs.rimR, guess = null;
+    for (let step = 0; step < steps; step++) {
+      const baseY = obs.lowest - baseR * sinBase;
+      const rimY = obs.top + drop * rimR * sinRim;
+      const heightPx = Math.max((baseY - rimY) / cos, 5);
+      guess = correctProfile({ tilt, persp, baseY, heightPx, profile: guess ? guess.profile : initialProfile(obs, baseY, rimY, heightPx) }, obs);
+      baseR = guess.profile[0] * heightPx;
+      rimR = guess.profile[PROFILE_POINTS - 1] * heightPx;
+    }
+    const error = outlineError(guess, obs);
+    if (trace) trace.push([(tilt * 180) / Math.PI, drop, error, persp]);
+    return { guess, error, tilt, drop, persp };
+  };
+  // For a tilt, the best rim row (golden-section search over `drop`); then the best tilt,
+  // on a coarse grid and refined the same way around the winner.
+  const atTilt = (deg, persp = 0, tolerance = 0.01) => golden((drop) => evaluate((deg * Math.PI) / 180, drop, persp), 0, 1.3, tolerance);
+  let best = null;
+  for (let deg = 0; deg <= 52; deg += 4) {
+    onProgress((deg / 52) * 0.7);
+    const r = atTilt(deg);
+    if (!best || r.error < best.error) best = { ...r, deg };
+  }
+  const consider = (r) => { if (r.error < best.error) best = r; };
+  consider(golden((deg) => ({ ...atTilt(deg), deg }), Math.max(best.deg - 4, 0), best.deg + 4, 0.08));
+  onProgress(1);
+  return { ...best.guess, error: best.error };
+}
+
+// Minimise f over [lo, hi] (f returns { error, ... }); assumes one valley in the interval.
+function golden(f, lo, hi, tolerance) {
+  const ratio = (Math.sqrt(5) - 1) / 2;
+  let a = lo, b = hi, c = b - ratio * (b - a), d = a + ratio * (b - a);
+  let fc = f(c), fd = f(d), best = fc.error < fd.error ? fc : fd;
+  while (b - a > tolerance) {
+    if (fc.error < fd.error) { b = d; d = c; fd = fc; c = b - ratio * (b - a); fc = f(c); }
+    else { a = c; c = d; fc = fd; d = a + ratio * (b - a); fd = f(d); }
+    for (const r of [fc, fd]) if (r.error < best.error) best = r;
+  }
+  return best;
+}
+
+function initialProfile(observed, baseY, rimY, heightPx) {
+  return Array.from({ length: PROFILE_POINTS }, (_, i) => {
+    const y = baseY - (i / (PROFILE_POINTS - 1)) * (baseY - rimY);
+    return Math.max(lookup(observed.rows, observed.edge, y) / heightPx, 0.05);
+  });
+}
+
+// Scale each profile point by how much too wide or narrow the drawn outline is around its row.
+// Each point is scaled by how much too wide or narrow the drawing is around its row
+// (a median over nearby rows, so a ragged cut-out doesn't jolt it), then the profile is
+// smoothed: real mug walls don't zigzag between 16 points.
+function correctProfile(guess, observed) {
+  const { width } = drawOutline(guess, observed.rows, []);
+  const cos = Math.cos(guess.tilt);
+  const band = Math.max(1, Math.round((guess.heightPx * cos) / (PROFILE_POINTS - 1) / 3));
+  const scaled = guess.profile.map((p, i) => {
+    const y = guess.baseY - (i / (PROFILE_POINTS - 1)) * guess.heightPx * cos;
+    const ratios = [];
+    for (let dy = -band; dy <= band; dy++) {
+      const drawn = lookup(observed.rows, width, y + dy), seen = lookup(observed.rows, observed.edge, y + dy);
+      if (drawn > 0.5 && seen > 0.5) ratios.push(seen / drawn);
+    }
+    return ratios.length ? Math.min(Math.max(p * median(ratios), 0.05), 1.2) : p;
+  });
+  return { ...guess, profile: smooth(scaled, SMOOTHING) };
+}
+
+// Penalised least squares: the profile closest to `values` with small second differences,
+// (I + λ·DᵀD) p = values, solved directly (16 unknowns).
+const SMOOTHING = 0.6;
+let smoother = null;
+function smooth(values, lambda) {
+  smoother ??= smoothingMatrix(values.length, lambda);
+  return smoother.map((row) => row.reduce((s, m, j) => s + m * values[j], 0));
+}
+
+// The inverse of (I + λ·DᵀD), computed once: every smoothing is then one product.
+function smoothingMatrix(n, lambda) {
+  return Array.from({ length: n }, (_, j) => solve(n, lambda, Array.from({ length: n }, (_, i) => (i === j ? 1 : 0))))
+    .reduce((rows, column, j) => { column.forEach((v, i) => { (rows[i] ??= [])[j] = v; }); return rows; }, []);
+}
+
+function solve(n, lambda, values) {
+  const A = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));
+  for (let k = 1; k < n - 1; k++) {
+    const d = { [k - 1]: 1, [k]: -2, [k + 1]: 1 };
+    for (const i of [k - 1, k, k + 1]) for (const j of [k - 1, k, k + 1]) A[i][j] += lambda * d[i] * d[j];
+  }
+  const b = values.slice();
+  for (let c = 0; c < n; c++) {
+    let pivot = c;
+    for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[pivot][c])) pivot = r;
+    [A[c], A[pivot]] = [A[pivot], A[c]]; [b[c], b[pivot]] = [b[pivot], b[c]];
+    for (let r = c + 1; r < n; r++) {
+      const f = A[r][c] / A[c][c];
+      for (let k = c; k < n; k++) A[r][k] -= f * A[c][k];
+      b[r] -= f * b[c];
+    }
+  }
+  const p = new Array(n);
+  for (let r = n - 1; r >= 0; r--) {
+    let s = b[r];
+    for (let k = r + 1; k < n; k++) s -= A[r][k] * p[k];
+    p[r] = s / A[r][r];
+  }
+  return p;
+}
+
+// Mean squared distance between the drawn and the seen outline: side edges per row, the
+// bottom per column, and the top near the rim's sides (where the rim ellipse shows).
+function outlineError(guess, observed) {
+  const rimR = guess.profile[PROFILE_POINTS - 1] * guess.heightPx;
+  const sides = [0.86, 0.9, 0.94, 0.98].map((f) => f * rimR);
+  const { width, bottom, top } = drawOutline(guess, observed.rows, [...observed.columns, ...sides]);
+  let e = 0, n = 0;
+  observed.rows.forEach((_, i) => { e += (width[i] - observed.edge[i]) ** 2; n++; });
+  observed.columns.forEach((_, i) => {
+    if (Number.isFinite(bottom[i])) { e += (bottom[i] - observed.bottom[i]) ** 2; n++; } else { e += 100; n++; }
+  });
+  sides.forEach((x, j) => {
+    const i = observed.columns.length + j;
+    if (Number.isFinite(top[i])) { e += 4 * (top[i] - observed.topAt(x)) ** 2; n += 4; }
+  });
+  return e / Math.max(n, 1);
+}
+
+function median(values) {
+  const s = values.slice().sort((a, b) => a - b);
+  return s[Math.floor(s.length / 2)];
+}
+
+function lookup(rows, values, y) {
+  const stride = rows.length > 1 ? rows[1] - rows[0] : 1;
+  const i = Math.round((y - rows[0]) / stride);
+  return i >= 0 && i < rows.length ? values[i] : 0;
+}

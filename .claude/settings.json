@@ -9,8 +9,12 @@
         "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/token-accounting/bin/tokenledger\" guard", "timeout": 10 }]
       }
     ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/time-tracking/bin/timelog\" hook turn-start", "timeout": 10 }] }
+    ],
     "Stop": [
-      { "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/token-accounting/bin/tokenledger\" hook", "timeout": 30 }] }
+      { "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/token-accounting/bin/tokenledger\" hook", "timeout": 30 }] },
+      { "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/time-tracking/bin/timelog\" hook turn-end", "timeout": 10 }] }
     ],
     "SubagentStop": [
       { "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/token-accounting/bin/tokenledger\" hook", "timeout": 30 }] }

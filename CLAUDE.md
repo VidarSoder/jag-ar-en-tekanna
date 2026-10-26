@@ -24,6 +24,17 @@ into on its own.
 
 `.githooks/check-structure` enforces the root rules on every commit and in CI.
 
+## Language
+
+- All UI is in Swedish, always: every text a user can see on a page (headings,
+  labels, buttons, progress, messages, errors, check results, example names,
+  alt texts and aria labels). Numbers are formatted the Swedish way (decimal comma,
+  `toLocaleString("sv-SE")`).
+- The repository's main `README.md` is written in Swedish.
+- Code, comments, the parts' own docs and commit messages stay in English.
+- Technical details that aren't Swedish (e.g. a validator's field path) never reach
+  the UI; log them to the console instead.
+
 ## Token accounting
 
 The project's first requirement is an exact, auditable record of every token
@@ -50,3 +61,14 @@ Always:
   plus `verify-history` if you committed. A failure blocks the work.
 - Commit only through the normal hooks. They check structure, sync and verify
   the ledger, and add the `Token-*` trailers.
+
+## Time tracking
+
+Where the time goes is tracked in `time-tracking/records/time-log.jsonl`
+([time-tracking/README.md](time-tracking/README.md)).
+- Claude turns are timed automatically by hooks.
+- Set the activity when the work changes: `time-tracking/bin/timelog activity "<part>: <what>"`.
+- Every training, rendering or evaluation run goes through
+  `time-tracking/bin/timelog run --activity "<part>: <what>" -- <command>`, so its
+  wall time is logged even if it fails.
+- Never edit or delete entries in the time log.

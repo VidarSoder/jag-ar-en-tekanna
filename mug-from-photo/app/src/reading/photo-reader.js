@@ -1,0 +1,497 @@
+// Photo -> mug/1, without machine learning: the baseline the trained model must beat.
+//
+// Works on a side view of an upright mug against a background that differs from it in
+// colour. Steps: learn the background's colours from the image border, cut the mug out,
+// find its axis and which side the handle is on, measure the camera's angle from how much
+// the rim and base curve, then read the profile, the handle and the colours.
+// Never throws: the result says "mug", "reject" or "error", with a reason.
+
+import { validate } from "../description/mug.js";
+import { drawOutline, fitBody } from "./body-fit.js";
+import { fitHandle, handleCurve } from "./handle-fit.js";
+
+const WORK_SIZE = 512;  // longest side the photo is read at
+
+// options: { onProgress(fraction 0–1), trace }
+export function readPhoto(image, { onProgress = () => {}, trace = null } = {}) {
+  const started = performance.now();
+  try {
+    const result = read(image, trace, onProgress);
+    result.readMs = performance.now() - started;
+    return result;
+  } catch (err) {
+    console.error(err);
+    return { status: "error", message: "kunde inte läsa fotot", detail: err.message, readMs: performance.now() - started };
+  }
+}
+
+// How badly the best fitted mug may explain the outline (RMS, as a share of the mug's
+// height) before the photo is turned away as not a side view of one mug.
+const MAX_FIT_RMS = 0.02;
+// The widest radius a side view may have, relative to the height (mugs here: 0.25–0.6).
+const MAX_WIDTH = 0.72;
+
+function read(image, trace, onProgress) {
+  const { width: W, height: Hh, data } = image;
+  const lab = toLab(data, W * Hh);
+  const background = borderClusters(lab, W, Hh);
+  const distance = new Float32Array(W * Hh);
+  for (let i = 0; i < W * Hh; i++) distance[i] = nearest(lab, i, background);
+  const threshold = Math.max(otsu(distance), 7);
+
+  // Two ways to cut the mug out, each read in full; the reading whose fitted mug explains
+  // its outline best wins. By colour: what differs from the background's colours. By
+  // edges: flood the background in from the border until it meets an edge, which also
+  // works for a white mug on a white table.
+  const candidates = [
+    ["colour", () => {
+      const fg = new Uint8Array(W * Hh);
+      for (let i = 0; i < W * Hh; i++) fg[i] = distance[i] > threshold ? 1 : 0;
+      return { fg, holes: [] };
+    }],
+    ["edges", () => floodBackground(lab, distance, threshold, W, Hh)],
+  ];
+  const results = [];
+  for (const [n, [method, cut]] of candidates.entries()) {
+    const share = (f) => onProgress((n + f) / candidates.length);
+    share(0.05);
+    const { fg, holes } = cut();
+    share(0.15);
+    const r = interpret({ fg, holes, data, W, Hh, trace, onFit: (f) => share(0.15 + 0.85 * f) });
+    r.method = method;
+    results.push(r);
+  }
+  const mugs = results.filter((r) => r.status === "mug").sort((a, b) => a.fitRms - b.fitRms);
+  if (!mugs.length) return results.find((r) => r.mask) ?? results[0];
+  // The body fit doesn't look at the handle, so among readings that fit about as well,
+  // one that found a handle wins: the other cut most likely lost it.
+  const close = mugs.filter((r) => r.fitRms <= mugs[0].fitRms * 1.3);
+  const best = close.find((r) => r.mug.handle) ?? mugs[0];
+  best.candidates = results.map((r) => ({ method: r.method, status: r.status, fitRms: r.fitRms, handleSide: r.camera?.handleSide, lead: r.handleLead, message: r.message }));
+  if (Math.max(...best.mug.body.profile) > MAX_WIDTH) {
+    return { ...reject("det här ser för brett och platt ut för en mugg sedd från sidan: är fotot taget uppifrån?"), mask: best.mask };
+  }
+  if (best.fitRms > MAX_FIT_RMS) {
+    return { ...reject(`det här ser inte ut som en mugg sedd från sidan (närmaste muggform missar konturen med ${(100 * best.fitRms).toLocaleString("sv-SE", { maximumFractionDigits: 1 })} % av höjden)`), mask: best.mask };
+  }
+  return best;
+}
+
+function interpret({ fg, holes, data, W, Hh, trace, onFit }) {
+  const mug = mainComponent(close3(fg, W, Hh), W, Hh);
+  if (!mug) return reject("ingen mugg hittades: inget sticker ut från bakgrunden");
+  fillSmallHoles(mug.mask, W, Hh, mug.area * 0.003);
+  if (mug.area < W * Hh * 0.02) return reject("ingen mugg hittades: det största föremålet är för litet");
+  if (mug.bordersTouched >= 3) return reject("kunde inte skilja muggen från bakgrunden: prova en enklare bakgrund");
+
+  const m = mug.mask;
+  const rows = [];
+  for (let y = 0; y < Hh; y++) {
+    let left = -1, right = -1;
+    for (let x = 0; x < W; x++) if (m[y * W + x]) { if (left < 0) left = x; right = x; }
+    rows.push(left < 0 ? null : [left, right]);
+  }
+  const top = rows.findIndex(Boolean), bottom = Hh - 1 - [...rows].reverse().findIndex(Boolean);
+  const tall = bottom - top;
+  if (tall < 40) return reject("muggen är för liten i fotot");
+
+  // Axis: the middle of the silhouette just under the rim and just above the base, where handles don't reach.
+  const mids = [];
+  for (const [a, b] of [[0.04, 0.12], [0.86, 0.95]]) {
+    for (let y = Math.round(top + a * tall); y <= top + b * tall; y++) if (rows[y]) mids.push((rows[y][0] + rows[y][1]) / 2);
+  }
+  const axis = median(mids);
+
+  // Handle side: the side that clearly sticks out further than the other over a good
+  // stretch of rows (a thin wire handle covers too few rows to move a median).
+  const diffs = [];
+  for (let y = Math.round(top + 0.15 * tall); y <= top + 0.85 * tall; y++) {
+    if (rows[y]) diffs.push((rows[y][1] - axis) - (axis - rows[y][0]));
+  }
+  diffs.sort((a, b) => a - b);
+  const outRight = diffs[Math.floor(0.85 * (diffs.length - 1))], outLeft = -diffs[Math.floor(0.15 * (diffs.length - 1))];
+  const lead = outRight > outLeft ? outRight : -outLeft;
+  const handleSide = Math.abs(lead) < 0.06 * tall ? 0 : Math.sign(lead); // +1 right, -1 left, 0 none seen
+  const plainSide = handleSide === 1 ? -1 : 1;
+  const edges = Float32Array.from(rows, (r) => (r ? (plainSide === 1 ? r[1] - axis : axis - r[0]) : 0));
+  const edge = (y) => edges[Math.round(y)] ?? 0;
+  // Background enclosed by the mug (the edge cut fills it in): beside the body, it is the
+  // hole through the handle, so it goes back to being background.
+  for (const hole of holes) {
+    if (handleSide && handleSide * (hole.cx - axis) > edge(hole.cy)) for (const i of hole.pixels) m[i] = 0;
+  }
+
+  // The camera's tilt, from the base. Seen from above, the base is the lower half of an
+  // ellipse, bottom(x) = baseY + b·√(1 − x²/R²), and the bottom outline is always solid,
+  // so a least-squares line through many columns gives baseY and b precisely. (The rim is
+  // less reliable: a light inside is often cut away with a light background.)
+  const columnTop = (x) => { for (let y = top; y <= bottom; y++) if (m[y * W + Math.round(x)]) return y; return top; };
+  const columnBottom = (x) => { for (let y = bottom; y >= top; y--) if (m[y * W + Math.round(x)]) return y; return bottom; };
+  const rimR = median(range(top + 0.03 * tall, top + 0.08 * tall).map(edge));
+  const baseR = median(range(bottom - 0.08 * tall, bottom - 0.03 * tall).map(edge));
+  // Then fit the body to the whole outline (body-fit.js): the profile and the tilt together.
+  // Pixel edges sit half a pixel outside the pixel centres.
+  const widest = Math.max(...range(top, bottom).map(edge));
+  // Rows a little below the outline are compared too (as empty), so a guess that draws
+  // where there is nothing is penalised. Not above it: with a light inside cut away, the
+  // back of the rim can be missing from the outline even though the mug is there.
+  const margin = Math.round(0.1 * tall);
+  const observed = { rows: range(top, bottom + margin), columns: [], bottom: [] };
+  observed.edge = observed.rows.map((y) => (y >= 0 && y < Hh && rows[y] ? edge(y) + 0.5 : 0));
+  for (let x = 0; x <= 0.95 * widest; x += 1) {
+    observed.columns.push(x); observed.bottom.push(columnBottom(axis + plainSide * x) + 0.5);
+  }
+  // A first guess at the rim's radius from rows just under it; the fit corrects it.
+  const rimGuess = Math.max(...range(top + 0.06 * tall, top + 0.16 * tall).map(edge));
+  Object.assign(observed, {
+    topAt: (x) => columnTop(axis + plainSide * x) - 0.5,
+    top: Math.min(...range(0, 20).map((i) => columnTop(axis + plainSide * (i / 20) * rimGuess))) - 0.5,
+    lowest: columnBottom(axis) + 0.5, baseR: baseR + 0.5, rimR: rimGuess + 0.5,
+  });
+  if (trace) trace.observed = observed;
+  const fit = fitBody(observed, trace, onFit);
+  const sinTilt = Math.sin(fit.tilt), cosTilt = Math.cos(fit.tilt);
+  const { baseY, heightPx } = fit;
+  const rimY = baseY - heightPx * cosTilt;
+  const rimB = rimR * sinTilt;
+  const rowAt = (h) => baseY - h * (baseY - rimY);
+  const profile = fit.profile.map(round);
+
+  // The fitted body's own outline per row: what sticks out beyond it on the handle side is
+  // the handle (the raw edge is too narrow near the rim and base, where ellipses taper).
+  const fitted = drawOutline(fit, range(0, Hh - 1), []).width;
+  const bodyWidth = (y) => fitted[Math.min(Math.max(Math.round(y), 0), Hh - 1)];
+  const handle = handleSide ? readHandle({ m, data, W, Hh, rows, axis, handleSide, bodyWidth, rimY, baseY, heightPx }) : null;
+  const colours = readColours({ data, m, W, axis, plainSide, edge, rimY, rimB, rimR, top, tall, handlePixels: handle?.pixels, handleColour: handle?.colour });
+
+  const description = {
+    schema: "mug/1",
+    body: { profile, wall: 0.04, floor: 0.07, lip: "rounded", foot: { recess: 0, ring: 1 } },
+    handle: handle?.description ?? null,
+    surface: { ...colours, print: null },
+  };
+  const errors = validate(description);
+  if (errors.length) return { ...reject("kunde inte tolka det här som en mugg"), detail: errors[0], mask: m };
+  return {
+    status: "mug",
+    fitRms: Math.sqrt(fit.error) / heightPx,
+    message: handleSide ? `handtaget till ${handleSide > 0 ? "höger" : "vänster"}` : "inget handtag syns från den här sidan",
+    mug: description,
+    camera: { axis, rimY, baseY, heightPx, sinTilt, cosTilt, persp: fit.persp, handleSide, width: W, height: Hh },
+    handleLead: lead / tall,
+    mask: m,
+  };
+}
+
+function reject(message) {
+  return { status: "reject", message };
+}
+
+// --- the handle -------------------------------------------------------------------------
+
+function readHandle({ m, data, W, Hh, rows, axis, handleSide, bodyWidth, rimY, baseY, heightPx }) {
+  // Handle pixels: mug pixels on the handle side beyond the fitted body at that row.
+  const bodyR = bodyWidth;
+  const pixels = new Uint8Array(W * Hh);
+  let count = 0;
+  for (let y = 0; y < Hh; y++) {
+    if (!rows[y]) continue;
+    const limit = axis + handleSide * (bodyR(y) + 2);
+    for (let x = 0; x < W; x++) {
+      if (m[y * W + x] && (handleSide > 0 ? x > limit : x < limit)) { pixels[y * W + x] = 1; count++; }
+    }
+  }
+  if (count < 30) return null;
+
+  // A first guess from the pixels: where they meet the body, how far they reach.
+  const hOf = (y) => (baseY - y) / (baseY - rimY);
+  let joinTop = Infinity, joinBottom = -Infinity, top = Infinity, bottom = -Infinity, reachPx = 0;
+  for (let i = 0; i < W * Hh; i++) if (pixels[i]) {
+    const x = i % W, y = (i - x) / W, out = handleSide * (x - axis) - bodyR(y);
+    top = Math.min(top, y); bottom = Math.max(bottom, y); reachPx = Math.max(reachPx, out);
+    if (out < 5) { joinTop = Math.min(joinTop, y); joinBottom = Math.max(joinBottom, y); }
+  }
+  const start = {
+    top: clamp(hOf(Number.isFinite(joinTop) ? joinTop : top), 0.15, 0.97), bottom: clamp(hOf(Number.isFinite(joinBottom) ? joinBottom : bottom), 0.03, 0.85),
+    reach: reachPx / heightPx * 0.85, square: 0.3, lean: 0, thick: 0.06,
+  };
+  const { params, mismatch } = fitHandle({
+    pixels, W, H: Hh, scale: heightPx, start,
+    toImage: ([out, h]) => { const y = baseY - h * (baseY - rimY); return [axis + handleSide * (bodyR(y) + out * heightPx), y]; },
+    inBody: (x, y) => handleSide * (x - axis) <= bodyR(y) + 2,
+  });
+  if (mismatch > 0.85) return null; // nothing handle-like on that side
+
+  // The handle's colour along its fitted centre line: the cut-out can include table or
+  // background around a thin handle, the centre line can't.
+  const toImage = ([out, h]) => { const y = baseY - h * (baseY - rimY); return [axis + handleSide * (bodyR(y) + out * heightPx), y]; };
+  const rs = [], gs = [], bs = [];
+  for (const point of handleCurve(params, 40).slice(4, -4)) {
+    const [x, y] = toImage(point).map(Math.round);
+    if (x >= 0 && y >= 0 && x < W && y < Hh) { const i = (y * W + x) * 4; rs.push(data[i]); gs.push(data[i + 1]); bs.push(data[i + 2]); }
+  }
+  const colour = rs.length > 5 ? hex(median(rs), median(gs), median(bs)) : null;
+  const path = handleCurve(params, 5).map(([out, h], i, all) => [i === 0 || i === all.length - 1 ? 0 : round(out), round(clamp(h, 0.03, 0.97))]);
+  return {
+    pixels,
+    fit: { ...params, mismatch },
+    colour,
+    description: {
+      kind: params.square > 0.6 ? "d" : params.reach < 0.22 ? "ear" : "c",
+      path,
+      thickness: round(params.thick),
+      width: round(clamp(params.thick * 1.35, 0.04, 0.35)),
+    },
+  };
+}
+
+// --- colours ----------------------------------------------------------------------------
+
+function readColours({ data, m, W, axis, plainSide, edge, rimY, rimB, rimR, top, tall, handlePixels, handleColour }) {
+  const pick = (test) => {
+    const rs = [], gs = [], bs = [];
+    for (let y = Math.round(top); y < top + tall; y++) {
+      for (let x = 0; x < W; x++) {
+        const i = y * W + x;
+        if (m[i] && test(x, y, i)) { rs.push(data[i * 4]); gs.push(data[i * 4 + 1]); bs.push(data[i * 4 + 2]); }
+      }
+    }
+    return rs.length > 20 ? hex(median(rs), median(gs), median(bs)) : null;
+  };
+  const outside = pick((x, y) => y > top + 0.2 * tall && y < top + 0.85 * tall && plainSide * (x - axis) > 0 && plainSide * (x - axis) < 0.8 * edge(y)) ?? "#dddddd";
+  const inside = rimB > 3
+    ? pick((x, y) => y < rimY && y > rimY - rimB * 0.7 && Math.abs(x - axis) < rimR * 0.6) ?? outside
+    : outside;
+  const handle = handleColour ?? (handlePixels ? pick((x, y, i) => handlePixels[i]) ?? outside : outside);
+  // The lip is nearly always glazed like the inside, which carries over the rim.
+  return { outside, inside, rim: inside, handle };
+}
+
+// --- image helpers ----------------------------------------------------------------------
+
+export function fitToWorkSize(width, height) {
+  const s = Math.min(1, WORK_SIZE / Math.max(width, height));
+  return [Math.round(width * s), Math.round(height * s)];
+}
+
+function toLab(data, n) {
+  const lab = new Float32Array(n * 3);
+  const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  for (let i = 0; i < n; i++) {
+    const r = lin(data[i * 4]), g = lin(data[i * 4 + 1]), b = lin(data[i * 4 + 2]);
+    const x = f((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.9505);
+    const y = f(0.2126 * r + 0.7152 * g + 0.0722 * b);
+    const z = f((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.089);
+    lab[i * 3] = 116 * y - 16; lab[i * 3 + 1] = 500 * (x - y); lab[i * 3 + 2] = 200 * (y - z);
+  }
+  return lab;
+}
+
+// The background's main colours: k-means over a frame of border pixels.
+function borderClusters(lab, W, H, k = 4) {
+  const samples = [];
+  const take = (x, y) => samples.push([lab[(y * W + x) * 3], lab[(y * W + x) * 3 + 1], lab[(y * W + x) * 3 + 2]]);
+  const band = Math.max(2, Math.round(Math.min(W, H) * 0.02));
+  for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) {
+    if (x < band || y < band || x >= W - band || y >= H - band) take(x, y);
+  }
+  samples.sort((a, b) => a[0] - b[0]);
+  let centres = Array.from({ length: k }, (_, i) => samples[Math.floor(((i + 0.5) * samples.length) / k)].slice());
+  for (let iter = 0; iter < 8; iter++) {
+    const sums = centres.map(() => [0, 0, 0, 0]);
+    for (const s of samples) {
+      let best = 0, bd = Infinity;
+      centres.forEach((c, j) => { const d = (s[0] - c[0]) ** 2 + (s[1] - c[1]) ** 2 + (s[2] - c[2]) ** 2; if (d < bd) { bd = d; best = j; } });
+      const t = sums[best]; t[0] += s[0]; t[1] += s[1]; t[2] += s[2]; t[3]++;
+    }
+    centres = sums.map((t, j) => (t[3] ? [t[0] / t[3], t[1] / t[3], t[2] / t[3]] : centres[j]));
+  }
+  return centres;
+}
+
+// Distance to the nearest background colour; lightness counts half, so shadows stay background.
+function nearest(lab, i, centres) {
+  let best = Infinity;
+  for (const c of centres) {
+    const d = Math.hypot((lab[i * 3] - c[0]) * 0.5, lab[i * 3 + 1] - c[1], lab[i * 3 + 2] - c[2]);
+    if (d < best) best = d;
+  }
+  return best;
+}
+
+function otsu(values) {
+  const bins = 256, max = Math.min(Math.max(...sampleEvery(values, 7)), 120) || 1;
+  const hist = new Float64Array(bins);
+  for (const v of values) hist[Math.min(bins - 1, Math.floor((v / max) * (bins - 1)))]++;
+  const total = values.length;
+  let sum = 0;
+  for (let i = 0; i < bins; i++) sum += i * hist[i];
+  let sumB = 0, wB = 0, best = 0, threshold = 0;
+  for (let i = 0; i < bins; i++) {
+    wB += hist[i]; if (!wB) continue;
+    const wF = total - wB; if (!wF) break;
+    sumB += i * hist[i];
+    const between = wB * wF * (sumB / wB - (sum - sumB) / wF) ** 2;
+    if (between > best) { best = between; threshold = i; }
+  }
+  return (threshold / (bins - 1)) * max;
+}
+
+// Morphological closing (grow by a pixel, then shrink): joins a thin handle that the cut
+// broke into pieces, without eating thin parts the way an opening would.
+function close3(mask, W, H) {
+  const pass = (src, keep) => {
+    const out = new Uint8Array(W * H);
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      let n = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) n += src[(y + dy) * W + x + dx];
+      out[y * W + x] = keep(n) ? 1 : 0;
+    }
+    return out;
+  };
+  return pass(pass(mask, (n) => n > 0), (n) => n === 9);
+}
+
+// Flood the background in from the border through pixels that look like background and
+// aren't on an edge. What the flood doesn't reach is the mug (and anything it encloses).
+function floodBackground(lab, distance, threshold, W, H) {
+  const grad = new Float32Array(W * H);
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    let g = 0;
+    for (let c = 0; c < 3; c++) {
+      const at = (dx, dy) => lab[((y + dy) * W + x + dx) * 3 + c];
+      const gx = at(1, -1) + 2 * at(1, 0) + at(1, 1) - at(-1, -1) - 2 * at(-1, 0) - at(-1, 1);
+      const gy = at(-1, 1) + 2 * at(0, 1) + at(1, 1) - at(-1, -1) - 2 * at(0, -1) - at(1, -1);
+      g += (c === 0 ? 0.5 : 1) * Math.hypot(gx, gy);
+    }
+    grad[y * W + x] = g;
+  }
+  const edgeLimit = Math.max(12, percentile(grad, 0.8));
+  const passable = (i) => distance[i] < threshold * 1.5 && grad[i] < edgeLimit;
+  const reached = new Uint8Array(W * H), stack = [];
+  for (let x = 0; x < W; x++) for (const y of [0, H - 1]) stack.push(y * W + x);
+  for (let y = 0; y < H; y++) for (const x of [0, W - 1]) stack.push(y * W + x);
+  while (stack.length) {
+    const i = stack.pop();
+    if (reached[i] || !passable(i)) continue;
+    reached[i] = 1;
+    const x = i % W;
+    if (x > 0) stack.push(i - 1);
+    if (x < W - 1) stack.push(i + 1);
+    if (i >= W) stack.push(i - W);
+    if (i < W * (H - 1)) stack.push(i + W);
+  }
+  const fg = new Uint8Array(W * H);
+  for (let i = 0; i < W * H; i++) fg[i] = reached[i] ? 0 : 1;
+
+  // Enclosed patches that look like background: candidates for the hole through a handle.
+  const holes = [], seen = new Uint8Array(W * H);
+  for (let start = 0; start < W * H; start++) {
+    if (reached[start] || seen[start] || !passable(start)) continue;
+    const pixels = [], s = [start];
+    seen[start] = 1;
+    while (s.length) {
+      const i = s.pop(), x = i % W;
+      pixels.push(i);
+      for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) {
+        if (j >= 0 && j < W * H && !reached[j] && !seen[j] && passable(j)) { seen[j] = 1; s.push(j); }
+      }
+    }
+    if (pixels.length >= 30) {
+      let cx = 0, cy = 0;
+      for (const i of pixels) { cx += i % W; cy += Math.floor(i / W); }
+      holes.push({ pixels, cx: cx / pixels.length, cy: cy / pixels.length });
+    }
+  }
+  return { fg, holes };
+}
+
+function percentile(values, q) {
+  const s = Float32Array.from(sampleEvery(values, 5)).sort();
+  return s[Math.floor(q * (s.length - 1))];
+}
+
+// The connected object nearest the photo's centre, weighted by size.
+function mainComponent(mask, W, H) {
+  const label = new Int32Array(W * H).fill(-1);
+  let best = null;
+  const stack = [];
+  for (let start = 0; start < W * H; start++) {
+    if (!mask[start] || label[start] >= 0) continue;
+    const id = start;
+    let area = 0, central = 0, minX = W, maxX = 0, minY = H, maxY = 0;
+    stack.push(start); label[start] = id;
+    while (stack.length) {
+      const i = stack.pop(), x = i % W, y = (i - x) / W;
+      area++;
+      if (x > W * 0.25 && x < W * 0.75 && y > H * 0.25 && y < H * 0.75) central++;
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+      for (const j of [i - 1, i + 1, i - W, i + W]) {
+        if (j >= 0 && j < W * H && mask[j] && label[j] < 0 && Math.abs((j % W) - x) <= 1) { label[j] = id; stack.push(j); }
+      }
+    }
+    const score = area + 3 * central;
+    if (!best || score > best.score) {
+      best = { id, area, score, bordersTouched: [minX <= 1, maxX >= W - 2, minY <= 1, maxY >= H - 2].filter(Boolean).length };
+    }
+  }
+  if (!best) return null;
+  const out = new Uint8Array(W * H);
+  for (let i = 0; i < W * H; i++) if (label[i] === best.id) out[i] = 1;
+  return { mask: out, area: best.area, bordersTouched: best.bordersTouched };
+}
+
+function fillSmallHoles(mask, W, H, maxArea) {
+  const seen = new Uint8Array(W * H);
+  for (let start = 0; start < W * H; start++) {
+    if (mask[start] || seen[start]) continue;
+    const region = [start], stack = [start];
+    seen[start] = 1;
+    let touchesBorder = false;
+    while (stack.length) {
+      const i = stack.pop(), x = i % W, y = (i - x) / W;
+      if (x === 0 || y === 0 || x === W - 1 || y === H - 1) touchesBorder = true;
+      for (const j of [i - 1, i + 1, i - W, i + W]) {
+        if (j >= 0 && j < W * H && !mask[j] && !seen[j] && Math.abs((j % W) - x) <= 1) { seen[j] = 1; stack.push(j); region.push(j); }
+      }
+    }
+    if (!touchesBorder && region.length <= maxArea) for (const i of region) mask[i] = 1;
+  }
+}
+
+function range(a, b) {
+  const out = [];
+  for (let y = Math.round(a); y <= Math.round(b); y++) out.push(y);
+  return out;
+}
+
+// Least-squares y = a + b·x; returns [a, b].
+function fitLine(xs, ys) {
+  const n = xs.length, mx = xs.reduce((s, v) => s + v, 0) / n, my = ys.reduce((s, v) => s + v, 0) / n;
+  let sxy = 0, sxx = 0;
+  for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; }
+  const b = sxx ? sxy / sxx : 0;
+  return [my - b * mx, b];
+}
+
+function median(values) {
+  if (!values.length) return 0;
+  const s = Float64Array.from(values).sort();
+  return s[Math.floor(s.length / 2)];
+}
+
+function sampleEvery(values, step) {
+  const out = [];
+  for (let i = 0; i < values.length; i += step) out.push(values[i]);
+  return out;
+}
+
+function pickEvenly(items, n) {
+  if (items.length <= n) return items;
+  return Array.from({ length: n }, (_, i) => items[Math.round((i * (items.length - 1)) / (n - 1))]);
+}
+
+const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+const round = (v) => Math.round(v * 10000) / 10000;
+const hex = (r, g, b) => "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");

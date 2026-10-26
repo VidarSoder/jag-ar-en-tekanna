@@ -29,3 +29,22 @@ jobs:
           git config --global user.name ci
           git config --global user.email ci@example.invalid
           python3 -m unittest discover -s token-accounting/tests -t token-accounting
+
+  time-tracking:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests
+        run: python3 -m unittest discover -s time-tracking/tests -t time-tracking
+
+  mug-from-photo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Vendored libraries match their checksums
+        run: cd mug-from-photo/app/vendor && sha256sum -c SHA256SUMS
+      - name: Building and reading tests
+        run: node --test mug-from-photo/tests/

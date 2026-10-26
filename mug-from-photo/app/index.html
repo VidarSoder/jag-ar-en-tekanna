@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mugg från foto</title>
+  <link rel="stylesheet" href="src/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three@0.186.1/three.module.js",
+        "three/addons/": "./vendor/three@0.186.1/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1>Mugg från foto</h1>
+        <p>Ett foto från sidan in, en utskrivbar 3D-mugg ut. Inget lämnar din webbläsare.</p>
+      </div>
+    </div>
+    <div class="bar-actions">
+      <label class="size">Utskriftsstorlek <input type="number" id="size" value="80" min="30" max="250" step="5"> mm</label>
+      <label class="button primary" id="drop">
+        <input type="file" id="file" accept="image/*">
+        Ladda upp ett foto
+      </label>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="stage" id="stage" aria-label="3D-modell">
+      <div class="viewer" id="viewer"></div>
+      <div class="photo-layer" id="photo-layer" hidden>
+        <div class="photo-frame" id="photo-frame">
+          <div class="scan" aria-hidden="true"></div>
+          <svg id="trace" aria-hidden="true"></svg>
+        </div>
+      </div>
+      <div class="progress" id="progress" hidden>
+        <div class="progress-head"><span id="progress-label">Läser fotot</span><span id="progress-pct">0 %</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <ol class="steps" id="steps">
+          <li data-step="read">Läs</li>
+          <li data-step="build">Bygg</li>
+          <li data-step="shade">Skugga</li>
+          <li data-step="print">Skriv ut</li>
+        </ol>
+      </div>
+      <div class="notice" id="notice" hidden></div>
+      <div class="hint" id="hint">Dra för att vrida · scrolla för att zooma</div>
+    </section>
+
+    <aside class="side">
+      <section class="card">
+        <h2>Från fotot</h2>
+        <canvas id="overlay" aria-label="Fotot med konturen som lästes"></canvas>
+        <p class="reading" id="message">Välj ett foto nedan, eller ladda upp ett eget.</p>
+        <dl class="facts" id="facts"></dl>
+      </section>
+      <section class="card">
+        <h2>Utskrift</h2>
+        <ul class="checks" id="checks"></ul>
+        <div class="downloads">
+          <button id="dl-3mf" class="button primary" disabled>3MF</button>
+          <button id="dl-stl" class="button" disabled>STL</button>
+          <button id="dl-glb" class="button" disabled>GLB</button>
+        </div>
+        <details>
+          <summary>Beskrivning (mug/1)</summary>
+          <pre id="json"></pre>
+        </details>
+      </section>
+    </aside>
+  </main>
+
+  <section class="strip" aria-label="Exempel">
+    <div class="strip-group">
+      <h2>Prova ett foto</h2>
+      <div class="photos" id="photos"></div>
+    </div>
+    <div class="strip-group shapes-group">
+      <h2>Eller en form</h2>
+      <div class="shapes" id="shapes"></div>
+    </div>
+    <details class="credits">
+      <summary>Fotokällor</summary>
+      <div class="credits-list" id="credits"></div>
+    </details>
+  </section>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
