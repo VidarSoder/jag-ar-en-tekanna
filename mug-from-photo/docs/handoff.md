@@ -81,3 +81,26 @@ Measured per stage (machine under heavy load, so absolute numbers are high): cut
   Next: screen the Openverse photos, mask the usable ones (teacher), review, build labels.
 - Cut-out v2b (reviewed labels + synthetic) was training; score it with `predict-gold.py`
   and `eval/run-gold.mjs --cutout-dir`, export only if it beats the shipped model.
+
+## The night of 2026-10-26/27
+
+- `training/overnight.sh` runs the night (started 00:32, log `training/data/night.log`,
+  CPU side `training/data/night-cpu.log`). It adopts and commits nothing; each result is
+  scored for a look in the morning.
+- The evening's runs were stopped at midnight: the teacher labeller had grown to 12 GB and
+  with two trainings beside it the Mac was 27 GB into swap and stalled. The teacher now
+  runs in a fresh process per 25 photos; trainings take an even sample of the synthetic
+  photos (`--max-scenes 10000`, `--max-synth 8000`). Run one GPU training at a time.
+- reading-r1 (best checkpoint before the stop, input 224, no side classes) on the YCB rig
+  photos: tilt ±3.1° (hand-written fit ±9.2°), profile 9.5% (9.3%), views from above seen
+  as such 3/3 (0/3). Trained on synthetic photos only. This is the case for wiring the
+  learned reading into the app.
+- v2b-reviewed was stopped at its best checkpoint (step 1500, gold IoU 93.9%); the night
+  scores it end to end.
+- Order tonight: 12000 synthetic photos with the new mug families (seeds 6000–17999),
+  their targets, reading-r2 (12000 steps), scored on YCB; beside it the teacher and
+  DeepSeek review on the 295 screened Openverse photos; then cut-out v3-night on every
+  accepted label; then the 345 real photos still without a mask.
+- Morning: compare r1/r2 (`runs/*/ycb.json`) and v2b/v3 (`eval/history.jsonl`); export the
+  best cut-out (`export-js.py`) only if it beats the shipped one; wire the reading model in
+  place of `fitBody`; run `publishing/make-about.mjs` (the script does) and commit.
