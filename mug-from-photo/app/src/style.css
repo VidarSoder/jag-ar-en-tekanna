@@ -28,7 +28,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; }
-html, body { height: 100%; }
+html, body { height: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
 body {
   background: radial-gradient(60vw 50vh at 0% 0%, var(--glow-a), transparent 70%), radial-gradient(50vw 45vh at 100% 0%, var(--glow-b), transparent 70%), var(--bg);
   color: var(--ink);
@@ -197,7 +197,16 @@ dialog form { margin-top: 16px; text-align: right; }
   .work { grid-template-rows: auto auto; }
   .brand p { display: none; }
   .quote p { font-size: 17px; }
-  .stage { height: clamp(360px, 112vw, 72svh); }
+  .stage { height: clamp(380px, 118vw, 74svh); }
+  /* The examples always fit: eight equal cells across, no sideways strip. */
+  .dock { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; padding: 0 12px 12px; overflow: visible; }
+  .ex { width: auto; height: auto; aspect-ratio: 1; padding: 1px; border-radius: 10px; }
+  .ex img { width: 100%; height: 100%; border-radius: 9px; }
+  /* The model is drawn below the size, never under it. */
+  #viewer { top: 64px; height: calc(100% - 64px - 56px); }
+  /* The photo's two buttons stand beside its card, not above it, so they stay off the model. */
+  .photo-actions { flex-direction: column; left: calc(14px + var(--card) + 10px); bottom: 14px; }
+  .spec strong { font-size: 26px; }
   .bar { grid-template-columns: minmax(0, 1fr); }
   .files .btn { flex: 1; }
 }
