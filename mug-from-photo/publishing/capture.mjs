@@ -44,8 +44,8 @@ try {
     await new Promise((r) => setTimeout(r, 500));
   }
   if (process.env.THEN) {
-    await send("Runtime.evaluate", { expression: process.env.THEN });
-    await new Promise((r) => setTimeout(r, 1500));
+    await send("Runtime.evaluate", { expression: process.env.THEN, awaitPromise: true });
+    await new Promise((r) => setTimeout(r, Number(process.env.THEN_WAIT ?? 1500))); // THEN_WAIT ms, to let it settle
   }
   const { data } = await send("Page.captureScreenshot", { format: "png" });
   writeFileSync(out, Buffer.from(data, "base64"));

@@ -61,12 +61,13 @@ async function fromPhoto(source, name) {
     return;
   }
   traceOnPhoto(reading);
+  const readAt = performance.now();
   const view = { tilt: Math.asin(reading.camera.sinTilt), side: reading.camera.handleSide || 1 };
   const built = buildInWorker(reading.mug, SIZE_MM, (s, f) => !stale() && progress(s, f),
     { photo, reading: { mug: reading.mug, camera: reading.camera } });
   const { solid, mesh, print } = await built;
   const took = performance.now() - started;
-  await wait(Math.max(0, 900 - (performance.now() - started))); // let the trace finish drawing
+  await wait(Math.max(0, 700 - (performance.now() - readAt))); // the verdict's moment: the stamp, the outline drawing
   if (stale()) return;
   current = { mug: reading.mug, solid, mesh, print, name, view, took };
   await reveal(gen);
@@ -78,6 +79,7 @@ async function reveal(gen) {
   frame.disabled = false;
   stage.classList.remove("busy");
   stage.classList.add("has-mug");
+  $("stamp").classList.remove("show"); // the verdict has had its moment: the mug takes over
   const done = view3d().show(mesh, solid, mug, print, view);
   progressDone(); // the mug is on screen: the bar is done
   showReport(solid);
