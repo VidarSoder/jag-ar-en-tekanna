@@ -1,17 +1,12 @@
 // The heavy work, off the page's main thread so the animations stay smooth: cutting the
-// mug out (the trained model), reading the photo, building the solid, baking its
-// shading, preparing what the viewer draws. Reports progress as it goes.
+// mug out (the trained model), reading the photo, building the mesh with its shading and
+// the print. Reports progress as it goes.
 
-import Manifold from "../../vendor/manifold-3d@3.5.4/manifold.js";
 import { readMug } from "../reading/read-mug.js";
 import { createCutoutNet } from "../reading/cutout-net.js";
-import { buildSolid } from "../building/solid.js";
-import { bakeOcclusion } from "../building/occlusion.js";
-import { renderMesh } from "../building/render-mesh.js";
+import { buildMesh } from "../building/mesh.js";
 import { projectPrint } from "../building/print-texture.js";
 import { loadPhoto } from "../capture/load-photo.js";
-
-const wasm = Manifold().then((m) => { m.setup(); return m; });
 
 // The cut-out model (models/cutout, from training/export-js.py). If it can't be loaded the
 // reader falls back to its own colour and edge cut-outs.
@@ -46,15 +41,11 @@ onmessage = async ({ data: job }) => {
       send({ type: "read", reading }, reading.mask ? [reading.mask.buffer] : []);
     } else if (job.type === "build") {
       progress("build")(0);
-      const solid = buildSolid(await wasm, job.mug, { longestMm: job.longestMm });
-      progress("build")(1);
-      const ao = bakeOcclusion(solid.positions, solid.indices, solid.shape, progress("shade"));
-      const mesh = renderMesh({ ...solid, ao });
+      const { mesh, report } = buildMesh(job.mug, { longestMm: job.longestMm });
       const print = job.photo ? projectPrint(photos.get(job.photo).full, job.reading) : null;
       progress("shade")(1);
-      const { shape, ...plain } = solid; // shape holds functions, which can't be sent
-      const buffers = [plain.positions, plain.indices, plain.regions, mesh.position, mesh.normal, mesh.uv, mesh.light, mesh.region, mesh.shadow.data, print?.data];
-      send({ type: "built", solid: plain, mesh, print }, buffers.filter(Boolean).map((a) => a.buffer));
+      const buffers = [mesh.position, mesh.normal, mesh.uv, mesh.light, mesh.region, mesh.shadow.data, print?.data];
+      send({ type: "built", solid: { report }, mesh, print }, buffers.filter(Boolean).map((a) => a.buffer));
     }
   } catch (err) {
     send({ type: "error", message: err.message });

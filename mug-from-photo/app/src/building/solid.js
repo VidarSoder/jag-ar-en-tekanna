@@ -109,7 +109,7 @@ function buildAtScale(wasm, mug, s) {
 
 // The closed outline in the (radius, z) plane that revolves into the body, and the
 // outline of the cup's inside, used to keep the handle's ends out of it.
-function bodyProfile({ H, R, inner, wall, floor, lip }) {
+export function bodyProfile({ H, R, inner, wall, floor, lip }) {
   const chamfer = 0.4;   // softens the bottom edge and offsets "elephant's foot" on the first layers
   const rimRadius = lip === "rounded" ? (R(H) - inner(H)) / 2 : 0;
   const top = H - rimRadius;
@@ -162,7 +162,7 @@ function counterClockwise(points) {
 }
 
 // A closed tube along the handle path, in the XZ plane on the +X side, ends sunk into the wall.
-function handleTube({ path, s, R, wall, thickness, width }) {
+export function handleTube({ path, s, R, wall, thickness, width }) {
   const pts = path.map(([out, h]) => [R(h * s) + out * s, h * s]);
   const sink = (p) => [p[0] - wall * 0.5 - 0.5, p[1]];
   const control = [sink(pts[0]), ...pts, sink(pts[pts.length - 1])];

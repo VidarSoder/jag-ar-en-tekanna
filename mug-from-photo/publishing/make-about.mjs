@@ -47,7 +47,6 @@ export function compute() {
     sizes: {
       code: size(files(join(APP, "src"))),
       model: size([join(APP, "models/cutout/model.bin"), join(APP, "models/cutout/model.json")]),
-      geometry: size([join(APP, "vendor/manifold-3d@3.5.4/manifold.wasm"), join(APP, "vendor/manifold-3d@3.5.4/manifold.js")]),
       fonts: size(files(join(APP, "fonts")).filter((f) => f.endsWith(".woff2"))),
       examples: size(files(join(APP, "examples/photos"))),
     },
@@ -111,7 +110,7 @@ export function render(n) {
       ${step(2, "Utskärningen", `En egen liten modell markerar muggens pixlar: en MobileNetV3-Small-kodare med en lätt avkodare, ${sv(n.model.parameters)} parametrar, ${sv(n.model.input)} × ${sv(n.model.input)} pixlar in. Den körs i vanlig JavaScript, utan något ramverk, så den laddar på ${kb(n.model.bytes)} och funkar offline.`, ["MobileNetV3-Small", `${sv(n.model.parameters)} parametrar`, `${kb(n.model.bytes)}`, "ren JavaScript"])}
       ${step(3, "Formen", "Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten; vinkeln söks på ett grovt rutnät och förfinas med gyllene snittet.", ["analys genom syntes", "16 profilpunkter", "gyllene snittet"])}
       ${step(4, "Handtaget", "Handtaget passas som en jämn kurva med tjocklek, mot pixlarna bredvid kroppen, så att också tunna och vikta handtag blir hela.", ["parametrisk kurva"])}
-      ${step(5, "3D-modellen", "Kroppen svarvas fram ur profilen och handtaget sveps längs sin kurva, och de slås ihop till en enda tät kropp med manifold (en geometrimotor i WebAssembly). Den går att ladda ner som GLB.", ["manifold-3d", "WebAssembly", "GLB"])}
+      ${step(5, "3D-modellen", "Kroppens tvärsnitt svarvas runt axeln och handtaget sveps som ett rör längs sin kurva, direkt till det som ritas, på några hundradels sekunder. Skuggningen räknas en gång längs profilen (kroppen är rund) och delas runt om. Den går att ladda ner som GLB.", ["svarvad yta", "skuggning längs profilen", "GLB"])}
       ${step(6, "Visningen", "Muggen ritas med WebGL direkt: glasyr, inbakad skuggning (strålar mot muggens exakta form), en mjuk skugga på bordet och fotots tryck runt om. Inget 3D-bibliotek, så sidan är liten och snabb.", ["WebGL 2", "inbakad skuggning", "egna shaders"])}
     </ol>
   </section>
@@ -156,7 +155,6 @@ export function render(n) {
       ${row(["Del", "På disk", "Komprimerad"], true)}
       ${row(["All kod (sidan och bakgrundstråden)", kb(n.sizes.code.raw), kb(n.sizes.code.gz)])}
       ${row(["Utskärningsmodellen", kb(n.sizes.model.raw), kb(n.sizes.model.gz)])}
-      ${row(["Geometrimotorn (manifold, WebAssembly)", kb(n.sizes.geometry.raw), kb(n.sizes.geometry.gz)])}
       ${row(["Typsnitt (Instrument Serif)", kb(n.sizes.fonts.raw), kb(n.sizes.fonts.gz)])}
       ${row(["Exempelfoton", kb(n.sizes.examples.raw), kb(n.sizes.examples.gz)])}
     </table>
@@ -177,7 +175,7 @@ export function render(n) {
     </ul>
     <h3>Byggt med</h3>
     <ul class="sources">
-      <li><a href="https://github.com/elalish/manifold" rel="noopener" target="_blank">manifold</a> (Apache-2.0), <a href="https://github.com/Instrument/instrument-serif" rel="noopener" target="_blank">Instrument Serif</a> (SIL OFL 1.1), PyTorch och torchvision (BSD-3) för träningen.</li>
+      <li><a href="https://github.com/Instrument/instrument-serif" rel="noopener" target="_blank">Instrument Serif</a> (SIL OFL 1.1), PyTorch och torchvision (BSD-3) för träningen.</li>
     </ul>
   </section>
 </main>

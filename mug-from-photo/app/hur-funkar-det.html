@@ -13,7 +13,7 @@
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="src/style.css">
 <link rel="stylesheet" href="src/about.css">
-<script type="application/json" id="numbers">{"model":{"run":"v1-pipeline","input":256,"parameters":201377,"bytes":805508},"training":{"steps":2000,"batch":32,"learningRate":0.003,"realPhotos":93,"syntheticPhotos":0,"syntheticShare":0,"realPasses":688,"syntheticPasses":0,"seconds":5267,"device":"mps","goldIou":0.9504},"labels":{"commons":{"all":253,"accepted":129,"rejected":114},"lvis":{"all":97,"accepted":85,"rejected":12}},"pool":{"real":214,"synthetic":4320},"reviews":{"count":344,"usd":0.75,"model":"DeepSeek v4.1 flash"},"gold":{"photos":25,"rig":23,"meshes":5},"results":{"read":24,"of":25,"iou":0.8656,"ms":1058},"rig":{"read":12,"of":13,"refused":0,"refusals":3},"sizes":{"code":{"raw":153179,"gz":57140},"model":{"raw":811356,"gz":756678},"geometry":{"raw":623841,"gz":224899},"fonts":{"raw":38800,"gz":38844},"examples":{"raw":553496,"gz":553417}}}</script>
+<script type="application/json" id="numbers">{"model":{"run":"v1-pipeline","input":256,"parameters":201377,"bytes":805508},"training":{"steps":2000,"batch":32,"learningRate":0.003,"realPhotos":93,"syntheticPhotos":0,"syntheticShare":0,"realPasses":688,"syntheticPasses":0,"seconds":5267,"device":"mps","goldIou":0.9504},"labels":{"commons":{"all":253,"accepted":129,"rejected":114},"lvis":{"all":97,"accepted":85,"rejected":12}},"pool":{"real":214,"synthetic":4320},"reviews":{"count":344,"usd":0.75,"model":"DeepSeek v4.1 flash"},"gold":{"photos":25,"rig":23,"meshes":5},"results":{"read":24,"of":25,"iou":0.8656,"ms":1058},"rig":{"read":12,"of":13,"refused":0,"refusals":3},"sizes":{"code":{"raw":157979,"gz":59083},"model":{"raw":811356,"gz":756678},"fonts":{"raw":38800,"gz":38844},"examples":{"raw":553496,"gz":553417}}}</script>
 </head>
 <body class="about">
 <header class="top">
@@ -44,7 +44,7 @@
       <li class="step"><span class="no">2</span><div><h3>Utskärningen</h3><p>En egen liten modell markerar muggens pixlar: en MobileNetV3-Small-kodare med en lätt avkodare, 201 377 parametrar, 256 × 256 pixlar in. Den körs i vanlig JavaScript, utan något ramverk, så den laddar på 787 kB och funkar offline.</p><p class="chips"><span>MobileNetV3-Small</span><span>201 377 parametrar</span><span>787 kB</span><span>ren JavaScript</span></p></div></li>
       <li class="step"><span class="no">3</span><div><h3>Formen</h3><p>Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten; vinkeln söks på ett grovt rutnät och förfinas med gyllene snittet.</p><p class="chips"><span>analys genom syntes</span><span>16 profilpunkter</span><span>gyllene snittet</span></p></div></li>
       <li class="step"><span class="no">4</span><div><h3>Handtaget</h3><p>Handtaget passas som en jämn kurva med tjocklek, mot pixlarna bredvid kroppen, så att också tunna och vikta handtag blir hela.</p><p class="chips"><span>parametrisk kurva</span></p></div></li>
-      <li class="step"><span class="no">5</span><div><h3>3D-modellen</h3><p>Kroppen svarvas fram ur profilen och handtaget sveps längs sin kurva, och de slås ihop till en enda tät kropp med manifold (en geometrimotor i WebAssembly). Den går att ladda ner som GLB.</p><p class="chips"><span>manifold-3d</span><span>WebAssembly</span><span>GLB</span></p></div></li>
+      <li class="step"><span class="no">5</span><div><h3>3D-modellen</h3><p>Kroppens tvärsnitt svarvas runt axeln och handtaget sveps som ett rör längs sin kurva, direkt till det som ritas, på några hundradels sekunder. Skuggningen räknas en gång längs profilen (kroppen är rund) och delas runt om. Den går att ladda ner som GLB.</p><p class="chips"><span>svarvad yta</span><span>skuggning längs profilen</span><span>GLB</span></p></div></li>
       <li class="step"><span class="no">6</span><div><h3>Visningen</h3><p>Muggen ritas med WebGL direkt: glasyr, inbakad skuggning (strålar mot muggens exakta form), en mjuk skugga på bordet och fotots tryck runt om. Inget 3D-bibliotek, så sidan är liten och snabb.</p><p class="chips"><span>WebGL 2</span><span>inbakad skuggning</span><span>egna shaders</span></p></div></li>
     </ol>
   </section>
@@ -87,9 +87,8 @@
     <h2>Storlek</h2>
     <table>
       <tr><th scope="col">Del</th><th scope="col">På disk</th><th scope="col">Komprimerad</th></tr>
-      <tr><th scope="row">All kod (sidan och bakgrundstråden)</th><td>150 kB</td><td>56 kB</td></tr>
+      <tr><th scope="row">All kod (sidan och bakgrundstråden)</th><td>154 kB</td><td>58 kB</td></tr>
       <tr><th scope="row">Utskärningsmodellen</th><td>792 kB</td><td>739 kB</td></tr>
-      <tr><th scope="row">Geometrimotorn (manifold, WebAssembly)</th><td>609 kB</td><td>220 kB</td></tr>
       <tr><th scope="row">Typsnitt (Instrument Serif)</th><td>38 kB</td><td>38 kB</td></tr>
       <tr><th scope="row">Exempelfoton</th><td>541 kB</td><td>540 kB</td></tr>
     </table>
@@ -117,7 +116,7 @@
     </ul>
     <h3>Byggt med</h3>
     <ul class="sources">
-      <li><a href="https://github.com/elalish/manifold" rel="noopener" target="_blank">manifold</a> (Apache-2.0), <a href="https://github.com/Instrument/instrument-serif" rel="noopener" target="_blank">Instrument Serif</a> (SIL OFL 1.1), PyTorch och torchvision (BSD-3) för träningen.</li>
+      <li><a href="https://github.com/Instrument/instrument-serif" rel="noopener" target="_blank">Instrument Serif</a> (SIL OFL 1.1), PyTorch och torchvision (BSD-3) för träningen.</li>
     </ul>
   </section>
 </main>

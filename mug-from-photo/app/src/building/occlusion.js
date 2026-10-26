@@ -20,8 +20,13 @@ const DIRECTIONS = Array.from({ length: RAYS }, (_, i) => {
 });
 
 export function bakeOcclusion(positions, indices, shape, onProgress = () => {}) {
+  return occlusionAt(positions, vertexNormals(positions, indices), shape, onProgress);
+}
+
+// The same for any points with their normals (flat xyz arrays): mesh.js asks only for one
+// line of the body's profile and the handle's own vertices.
+export function occlusionAt(positions, normals, shape, onProgress = () => {}) {
   const n = positions.length / 3;
-  const normals = vertexNormals(positions, indices);
   const occupied = occupancy(shape);
   const ao = new Float32Array(n);
   const reach = shape.H * 0.9;
@@ -89,7 +94,7 @@ function occupancy({ H, R, inner, floor, handle }) {
   };
 }
 
-function vertexNormals(p, idx) {
+export function vertexNormals(p, idx) {
   const n = new Float32Array(p.length);
   for (let i = 0; i < idx.length; i += 3) {
     const [a, b, c] = [idx[i] * 3, idx[i + 1] * 3, idx[i + 2] * 3];

@@ -21,8 +21,7 @@ rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST);
 
 // Two bundles: main.js (the page) and worker.js (everything heavy). client.js finds the
-// worker at ./worker.js next to the page's bundle, and the worker finds manifold.wasm next
-// to itself.
+// worker at ./worker.js next to the page's bundle.
 execFileSync("npx", ["-y", ESBUILD, join(APP, "src/main.js"), join(APP, "src/pipeline/worker.js"),
   "--bundle", "--minify", "--format=esm", "--target=es2022", "--platform=browser", "--external:node:*",
   "--legal-comments=none", "--entry-names=[name]", `--outdir=${DIST}`, "--log-level=warning"], { stdio: "inherit" });
@@ -38,13 +37,10 @@ for (const page of ["index.html", "hur-funkar-det.html"]) {
   writeFileSync(join(DIST, page), html);
 }
 
-cpSync(join(APP, "vendor/manifold-3d@3.5.4/manifold.wasm"), join(DIST, "manifold.wasm"));
 for (const f of ["models", "examples", "fonts", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.png", "manifest.webmanifest"]) {
   cpSync(join(APP, f), join(DIST, f), { recursive: true, filter: (p) => !p.endsWith(".DS_Store") && !p.endsWith("manifest.json") });
 }
 writeFileSync(join(DIST, "_headers"), `/models/*
-  Cache-Control: public, max-age=604800
-/manifold.wasm
   Cache-Control: public, max-age=604800
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
