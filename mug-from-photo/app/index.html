@@ -49,15 +49,15 @@
       <input type="file" id="file" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true">
       <button type="button" class="slot pick"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lägg till foto</span><span class="loading"><i class="spinner" aria-hidden="true"></i>Laddar…</span></button>
       <div class="photo-actions" role="group" aria-label="Fotot">
-        <button type="button" class="pill" id="again" disabled data-tip="Gör om modellen från samma foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Gör om</button>
-        <button type="button" class="pill pick" data-tip="Välj ett nytt foto att göra en mugg av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg>Nytt foto</button>
+        <button type="button" class="pill" id="again" aria-disabled="true" data-tip="Välj ett foto först, så kan du göra om det"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Gör om</button>
+        <button type="button" class="pill pick" aria-disabled="true" data-tip="Lägg först till ett foto i rutan nedanför"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg>Nytt foto</button>
       </div>
       <div class="photo" id="photo" hidden><button type="button" class="frame" id="frame" aria-label="Jämför med fotot" aria-pressed="false" disabled><svg id="trace" aria-hidden="true"></svg></button></div>
       <p class="empty" id="empty">Släpp ett foto av en mugg här, eller välj ett nedan.</p>
       <div class="status" id="status" aria-live="polite"><span id="status-text">Läser fotot</span><span class="pct" id="status-pct">0 %</span><i><b id="status-bar"></b></i></div>
       <div class="notice" id="notice" role="alert" hidden><strong>Ingen mugg att göra av det här fotot</strong><span id="notice-text"></span><small>Bäst blir det med muggen från sidan, handtaget åt vänster eller höger.</small></div>
       <p class="hint">Dra för att vrida</p>
-      <button type="button" class="pill save" id="save" disabled data-tip="Ladda ner 3D-modellen (GLB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v11M7 11l5 5 5-5M5 19h14"/></svg>Ladda ner 3D</button>
+      <button type="button" class="pill save" id="save" aria-disabled="true" data-tip="Det finns ingen mugg att ladda ner än"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v11M7 11l5 5 5-5M5 19h14"/></svg>Ladda ner 3D</button>
       <p class="stamp" id="stamp" aria-live="polite"><b></b><span></span></p>
     </div>
     <div class="dock" role="group" aria-label="Exempelfoton">

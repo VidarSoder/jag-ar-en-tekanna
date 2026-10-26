@@ -129,20 +129,19 @@ a { color: inherit; }
 .spec strong { font: 400 clamp(26px, 2.6vw, 34px)/1.05 var(--display); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .spec span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-/* Above a docked photo: do it again, or pick another. They glide in, one after the other. */
-.photo-actions { position: absolute; left: 14px; bottom: calc(14px + var(--card) + 10px); display: flex; gap: 8px; pointer-events: none; }
-.pill { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px 0 10px; border: 0; border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 2px 8px rgb(0 0 0 / 0.12), inset 0 0 0 1px var(--line); cursor: pointer; opacity: 0; transform: translateY(8px) scale(0.9); transition: opacity 0.22s, transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
-.pill + .pill { transition-delay: 0.05s; }
+/* Above the photo's slot: do it again, or pick another. */
+.photo-actions { position: absolute; left: 14px; bottom: calc(14px + var(--card) + 10px); display: flex; gap: 8px; }
+.pill { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px 0 10px; border: 0; border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 2px 8px rgb(0 0 0 / 0.12), inset 0 0 0 1px var(--line); cursor: pointer; transition: opacity 0.2s; }
 .pill svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-/* Hover and focus are instant: only the entrance is animated. */
-.pill:hover, .pill:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 4px 14px rgb(0 0 0 / 0.22); outline: none; }
-.docked:not(.compare) .pill { opacity: 1; transform: none; pointer-events: auto; }
-/* The download, bottom right, there once a mug is. */
+/* Always there. Hover and focus are instant. Inactive ones are dimmed and only explain:
+   their tooltip says what has to happen first. */
+.pill:not([aria-disabled="true"]):hover, .pill:not([aria-disabled="true"]):focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 4px 14px rgb(0 0 0 / 0.22); outline: none; }
+.pill:not([aria-disabled="true"]):active { transform: scale(0.96); }
+.pill[aria-disabled="true"] { color: color-mix(in srgb, var(--ink) 40%, transparent); background: color-mix(in srgb, var(--surface) 55%, transparent); box-shadow: inset 0 0 0 1px var(--line); cursor: not-allowed; } /* muted colours, not opacity: the tooltip must stay crisp */
+.compare .photo-actions { opacity: 0; pointer-events: none; }
+/* The download, bottom right, always there (inactive until there is a mug). */
 .save { position: absolute; right: 14px; bottom: 14px; }
-.has-mug:not(.busy) .save { opacity: 1; transform: none; pointer-events: auto; }
 .save[data-tip]::after { left: auto; right: 0; }
-.docked:not(.compare) .pill:active { transform: scale(0.96); transition-duration: 0.08s; }
-.busy .pill { opacity: 0; transform: translateY(8px) scale(0.9); pointer-events: none; }
 
 /* Tooltips: a small dark card that pops in at once on hover or keyboard focus, outside
    the layout (absolute), so it can never push anything. */

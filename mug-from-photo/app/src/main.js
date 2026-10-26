@@ -22,8 +22,9 @@ let generation = 0;      // a newer click makes older work stale
 
 // --- progress -------------------------------------------------------------------------
 
-const LABELS = { read: "Läser fotot", build: "Bygger modellen", shade: "Skuggar", print: "Skriver ut" };
-const SPANS = { read: [0, 0.55], build: [0.55, 0.66], shade: [0.66, 0.88], print: [0.88, 1] };
+// Two steps: reading the photo, then building the 3D mug. Done when the mug is on screen.
+const LABELS = { read: "Läser fotot", build: "Bygger 3D-modellen", shade: "Bygger 3D-modellen", done: "Klar" };
+const SPANS = { read: [0, 0.7], build: [0.7, 0.8], shade: [0.8, 1], done: [1, 1] };
 function progress(stageName, fraction) {
   const [a, b] = SPANS[stageName];
   const total = a + (b - a) * Math.min(Math.max(fraction, 0), 1);
@@ -32,7 +33,7 @@ function progress(stageName, fraction) {
   $("status-pct").textContent = `${Math.round(total * 100)} %`;
   $("status-bar").style.transform = `scaleX(${total.toFixed(3)})`;
 }
-const progressDone = () => { progress("print", 1); setTimeout(() => $("status").classList.remove("on"), 400); };
+const progressDone = () => { progress("done", 1); setTimeout(() => $("status").classList.remove("on"), 200); };
 
 // --- generating -----------------------------------------------------------------------
 
@@ -43,6 +44,7 @@ async function fromPhoto(source, name) {
   const started = performance.now();
   $("notice").hidden = true;
   stage.classList.add("busy");
+  setActions("busy");
   const photo = await photoInWorker(source);
   if (stale()) return;
   showPhotoOnStage(photo);
@@ -76,18 +78,10 @@ async function reveal(gen) {
   frame.disabled = false;
   stage.classList.remove("busy");
   stage.classList.add("has-mug");
-  const t0 = performance.now();
-  const tick = () => {
-    if (gen !== generation) return;
-    const f = (performance.now() - t0) / 2600;
-    progress("print", f);
-    if (f < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
   const done = view3d().show(mesh, solid, mug, print, view);
+  progressDone(); // the mug is on screen: the bar is done
   showReport(solid);
   await done;
-  if (gen === generation) progressDone();
   window.ready = true; // for publishing/capture.mjs
 }
 
@@ -236,12 +230,12 @@ function setComparing(on) {
 function showReport() {
   $("speed").textContent = current?.took ? seconds(current.took) : "";
   $("spec").classList.add("on");
-  for (const id of ["save", "again"]) $(id).disabled = false;
+  setActions("ready");
 }
 
 function clearResult() {
   $("spec").classList.remove("on");
-  $("save").disabled = true;
+  setActions(last ? "ready-photo" : "empty");
 }
 
 // --- wiring ---------------------------------------------------------------------------
@@ -258,14 +252,30 @@ addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.re
 
 frame.onclick = () => setComparing(!comparing);
 
-$("again").onclick = () => last && run(() => fromPhoto(last.source, last.name));
+// The photo's buttons and the download are always there. When one can't be used it says why
+// (aria-disabled keeps it hoverable and focusable, so the explanation can show).
+const TIPS = {
+  again: { on: "Gör om modellen från samma foto", empty: "Välj ett foto först, så kan du göra om det", busy: "Vänta, muggen byggs" },
+  pick: { on: "Välj ett nytt foto att göra en mugg av", empty: "Lägg först till ett foto i rutan nedanför", busy: "Vänta, muggen byggs" },
+  save: { on: "Ladda ner 3D-modellen (GLB)", empty: "Det finns ingen mugg att ladda ner än", busy: "Vänta, muggen byggs" },
+};
+function setActions(state) {
+  const set = (el, key, on) => { el.setAttribute("aria-disabled", String(!on)); el.dataset.tip = TIPS[key][on ? "on" : state === "busy" ? "busy" : "empty"]; };
+  set($("again"), "again", state === "ready" || state === "ready-photo");
+  set(document.querySelector(".pill.pick"), "pick", state !== "busy" && state !== "empty");
+  set($("save"), "save", state === "ready");
+}
+const usable = (el) => el.getAttribute("aria-disabled") !== "true";
+setActions("empty");
 
-for (const b of document.querySelectorAll(".pick")) b.onclick = () => $("file").click();
+$("again").onclick = () => usable($("again")) && last && run(() => fromPhoto(last.source, last.name));
 
-$("save").onclick = async () => save(toGlb(current.mesh, current.mug, current.print && await png(current.print)), "glb", "model/gltf-binary");
+for (const b of document.querySelectorAll(".pick")) b.onclick = () => usable(b) && $("file").click();
+
+$("save").onclick = async () => usable($("save")) && save(toGlb(current.mesh, current.mug, current.print && await png(current.print)), "glb", "model/gltf-binary");
 
 function run(task) {
-  task().catch((err) => { console.error(err); $("status").classList.remove("on"); $("photo").hidden = true; notice("något gick fel. Försök igen, eller prova ett annat foto"); });
+  task().catch((err) => { console.error(err); $("status").classList.remove("on"); $("photo").hidden = true; setActions(last ? "ready-photo" : "empty"); notice("något gick fel. Försök igen, eller prova ett annat foto"); });
 }
 
 function save(bytes, ext, type) {
