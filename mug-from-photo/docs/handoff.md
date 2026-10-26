@@ -64,3 +64,20 @@ Measured per stage (machine under heavy load, so absolute numbers are high): cut
   synthetic. Then a smaller student model for speed.
 - Known reader weakness: top-down views are not refused (0/3 on YCB). Plan: learn tilt
   from the synthetic truth (`scenes.jsonl` has mug/1 and camera per photo).
+
+## Update, 2026-10-26 late evening
+
+- Printing is no longer the focus: no print files or checks in the page; the headline is
+  the seconds from photo to 3D, with one "Ladda ner 3D" (GLB).
+- Architecture review in `docs/gameplan.md`. Step 1 done: `app/src/building/mesh.js`
+  builds the render mesh directly (no manifold in the page), 3–6x faster.
+- Step 2 in progress: the learned reading model, `training/train-reading.py`, trained on
+  exact synthetic targets (`training/synth/targets.mjs`). Run `reading-r1` was started;
+  its metrics land in `training/runs/reading-r1/metrics.json`. Next: score it on the YCB
+  rig photos (true tilt and profile) and the gold set, then wire it into the app instead
+  of `fitBody` (keep the colour sampling from the reader).
+- DeepSeek scouting: `labeling/suggest-queries.py` (80 queries in `photo-queries.json`),
+  `collect-openverse.py` (licences from Openverse), `labeling/screen.py` (first look).
+  Next: screen the Openverse photos, mask the usable ones (teacher), review, build labels.
+- Cut-out v2b (reviewed labels + synthetic) was training; score it with `predict-gold.py`
+  and `eval/run-gold.mjs --cutout-dir`, export only if it beats the shipped model.
