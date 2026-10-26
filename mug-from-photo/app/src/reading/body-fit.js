@@ -36,13 +36,14 @@ export function drawOutline({ tilt, persp = 0, baseY, heightPx, profile }, rows,
       const w = Math.abs(d) <= Math.max(gap, 0.5 * stride) || b < 0.5 * stride ? r : r * Math.sqrt(Math.max(1 - (d / b) ** 2, 0));
       if (w > width[i]) width[i] = w;
     }
-    columns.forEach((x, i) => {
+    for (let i = 0; i < columns.length; i++) {
+      const x = columns[i];
       if (Math.abs(x) <= r) {
         const s = b * Math.sqrt(1 - (x / r) ** 2);
         if (yc + s > bottom[i]) bottom[i] = yc + s;
         if (yc - s < top[i]) top[i] = yc - s;
       }
-    });
+    }
   }
   return { width, bottom, top };
 }
@@ -73,7 +74,8 @@ export function fitBody(observed, trace = null, onProgress = () => {}) {
     return { guess, error, tilt, drop, persp };
   };
   // For a tilt, the best rim row (golden-section search over `drop`); then the best tilt,
-  // on a coarse grid and refined the same way around the winner.
+  // on a coarse grid and refined the same way around the winner. (Cheaper searches, on a
+  // thinned outline or with fewer correction steps, picked worse tilts on the gold set.)
   const atTilt = (deg, persp = 0, tolerance = 0.01) => golden((drop) => evaluate((deg * Math.PI) / 180, drop, persp), 0, 1.3, tolerance);
   let best = null;
   for (let deg = 0; deg <= 52; deg += 4) {
@@ -186,8 +188,16 @@ function outlineError(guess, observed) {
   return e / Math.max(n, 1);
 }
 
+// The middle value (the upper of the two for an even count). An insertion sort on a copy:
+// the lists are short, and this runs thousands of times per fit.
 function median(values) {
-  const s = values.slice().sort((a, b) => a - b);
+  const s = values.slice();
+  for (let i = 1; i < s.length; i++) {
+    const v = s[i];
+    let j = i - 1;
+    while (j >= 0 && s[j] > v) { s[j + 1] = s[j]; j--; }
+    s[j + 1] = v;
+  }
   return s[Math.floor(s.length / 2)];
 }
 

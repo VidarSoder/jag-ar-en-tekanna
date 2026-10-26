@@ -1,0 +1,64 @@
+# Handoff: where the work stands (2026-10-26, evening)
+
+For whoever picks this up next (person or AI). Read `CLAUDE.md` (hard rules: token
+ledger, Swedish UI, no layout shift, folder structure, time log) and `docs/gameplan.md`
+first. Everything below is committed on `main` (not pushed).
+
+## The app (SeeMugg)
+
+- Static site in `app/`; build for shipping with `node mug-from-photo/publishing/build.mjs`
+  (-> `dist/`). Serve locally: `python3 mug-from-photo/dev-server.py 8765` (`--dist` for the build).
+- Lighthouse on the build: desktop 100/100/100/100, mobile performance 70–99 depending on
+  machine load, CLS 0 (a hard rule). Check with `npx -y lighthouse@12.8.2` against the
+  `--dist` server, mobile and `--preset=desktop`.
+- Screenshots at exact sizes: `node mug-from-photo/publishing/capture.mjs <url> <out.png> <w> <h> [scale]`
+  (`SCHEME=light|dark`, `THEN="<js>"`).
+- Asked for and not done yet: a slim **footer** at the bottom with the photo sources (now
+  a "Fotokällor" link and dialog in the stage's top-right) and room for more links later.
+  It must not shift the layout and must keep the no-scroll fit on wide and tall screens.
+
+## Speed (in progress)
+
+Measured per stage (machine under heavy load, so absolute numbers are high): cut-out
+1.2–2 s, body fit 2.5–2.9 s, solid build 1–1.4 s, occlusion bake 0.7–2.4 s, render mesh
+0.2–0.8 s, print 0.2 s. Learned:
+- Cheaper fit searches (thinned outline, fewer correction steps, looser tolerance) picked
+  worse tilts: gold-cutout read 17–19/25 instead of 24/25. Only exact speedups are safe.
+- Done (exact, harness unchanged at 24/25, 91.3% with `--gold-cutout`): no per-call
+  closure in `drawOutline`, insertion-sort `median`, allocation-free handle cost.
+- Next, all exact: build the solid once instead of twice (`buildSolid` rebuilds to fix the
+  scale; scale the result instead), run the 14 tilt candidates of the fit in parallel
+  workers, start the reveal before the occlusion bake finishes (stream it in), and a
+  smaller cut-out model (below). Always check with `node mug-from-photo/eval/run-gold.mjs --gold-cutout`
+  and `--app`; `/private/tmp/.../stages.mjs`-style timing per stage helps.
+
+## Training data and labels
+
+- `training/labels.jsonl`: one record per real photo with status. At handoff: real 129
+  accepted / 114 rejected / 4 needs-look / ~6 unreviewed; LVIS 85 accepted / 12 rejected.
+  Rebuild with `training/labeling/build-labels.py`.
+- DeepSeek v4.1 flash (opencode go, agent `label-review`, no tools) reviews every mask:
+  `training/labeling/review.py --source real|lvis`. Verified by eye: 12/12 rejects and
+  12/12 accepts right. Every call goes into the token ledger (`deepseek.py`; run
+  `python3 mug-from-photo/training/labeling/deepseek.py` to reconcile anything missed).
+  Costs about 0.0017 USD per photo; most output tokens are reasoning (could be turned down).
+- Teacher labelling (`training/label-teacher.py`, BiRefNet-lite on CPU) was at 255 of 627
+  photos; rerun it to continue, then `review.py --source real` and `build-labels.py`.
+- Many rejects are salvageable (e.g. keep only the mug piece of a mug + croissant mask,
+  then review again).
+- LVIS: `training/collect-lvis.py` (97 usable mugs with a permissive licence).
+- Synthetic: 4000 photos in `training/data/synth` (`training/synth/make-synth.mjs`), seeds
+  2000+ include top-down views. Backgrounds: `collect-photos.py --set backgrounds` (541).
+- Data folders are not in git; manifests are, and everything can be fetched again.
+
+## Models
+
+- Shipped: v1-pipeline (`app/models/cutout`), app path 24/25 read, 86.6% mean IoU.
+- v2a-synth (real teacher masks before the review + 2000 synthetic) was at step 2750/3000:
+  gold IoU 93.6%, held-out synthetic 96.5%. Not yet scored end to end. To score:
+  `training/predict-gold.py v2a-synth`, then `eval/run-gold.mjs --cutout-dir ...`; export
+  with `training/export-js.py v2a-synth` only if it beats v1 on the harness (`--app` after export).
+- Next: v2b on accepted labels only (training now reads `labels.jsonl`) + all 4000
+  synthetic. Then a smaller student model for speed.
+- Known reader weakness: top-down views are not refused (0/3 on YCB). Plan: learn tilt
+  from the synthetic truth (`scenes.jsonl` has mug/1 and camera per photo).

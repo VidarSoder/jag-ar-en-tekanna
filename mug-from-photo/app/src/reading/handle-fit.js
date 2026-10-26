@@ -37,19 +37,21 @@ export function fitHandle({ pixels, W, H, toImage, inBody, scale, start }) {
     canvas.fill(0);
     const r = (p.thick * scale) / 2, r2 = r * r;
     // Stamp discs along the curve close enough together that a thin handle stays solid.
-    const pts = handleCurve(p).map(toImage), stamps = [];
-    for (let k = 0; k < pts.length - 1; k++) {
-      const [ax, ay] = pts[k], [bx, by] = pts[k + 1], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / Math.max(r * 0.6, 0.7)));
-      for (let j = 0; j < n; j++) stamps.push([ax + ((bx - ax) * j) / n, ay + ((by - ay) * j) / n]);
-    }
-    stamps.push(pts[pts.length - 1]);
-    for (const [cx, cy] of stamps) {
+    const pts = handleCurve(p).map(toImage);
+    const stamp = (cx, cy) => {
       for (let y = Math.max(Math.floor(cy - r), by0); y <= Math.min(Math.ceil(cy + r), by1); y++) {
+        const dy = y - cy, row = (y - by0) * bw - bx0;
         for (let x = Math.max(Math.floor(cx - r), bx0); x <= Math.min(Math.ceil(cx + r), bx1); x++) {
-          if ((x - cx) ** 2 + (y - cy) ** 2 <= r2) canvas[(y - by0) * bw + (x - bx0)] = 1;
+          const dx = x - cx;
+          if (dx * dx + dy * dy <= r2) canvas[row + x] = 1;
         }
       }
+    };
+    for (let k = 0; k < pts.length - 1; k++) {
+      const [ax, ay] = pts[k], [bx, by] = pts[k + 1], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / Math.max(r * 0.6, 0.7)));
+      for (let j = 0; j < n; j++) stamp(ax + ((bx - ax) * j) / n, ay + ((by - ay) * j) / n);
     }
+    stamp(...pts[pts.length - 1]);
     let wrong = 0;
     for (let y = by0; y <= by1; y++) for (let x = bx0; x <= bx1; x++) {
       const i = (y - by0) * bw + (x - bx0);
