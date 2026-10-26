@@ -138,6 +138,22 @@ class GuardTests(unittest.TestCase):
             self.assertFalse(self.blocked("Bash", command=cmd), cmd)
         self.assertFalse(self.blocked("Edit", file_path="/r/tokenledger/cli.py"))
 
+    def test_gt_in_quoted_text_or_heredoc_body_is_not_a_redirect(self):
+        ledger = "token-accounting/records/token-ledger.jsonl"
+        for cmd in [f'git add {ledger} && git commit -m "x" -m "Co-Authored-By: C <noreply@example.com>"',
+                    f"git add {ledger} && git commit -m 'a -> b'",
+                    f"git add {ledger} && git commit -F - <<'EOF'\nCo-Authored-By: C <noreply@example.com>\nEOF",
+                    f'git add {ledger} && git commit -m "it\'s \\"quoted\\" > not a redirect"']:
+            self.assertFalse(self.blocked("Bash", command=cmd), cmd)
+
+    def test_real_redirects_around_quotes_and_in_nested_shells_still_blocked(self):
+        ledger = "token-accounting/records/token-ledger.jsonl"
+        for cmd in [f'echo x > "{ledger}"', f"echo '>' >> {ledger}",
+                    f"cat <<'EOF' > {ledger}\nx\nEOF",
+                    f'bash -c "echo x > {ledger}"', f"sh -c 'printf x >> {ledger}'",
+                    f'eval "echo x > {ledger}"', f'git commit -m "{ledger}" && python3 -c "open(1)"']:
+            self.assertTrue(self.blocked("Bash", command=cmd), cmd)
+
 
 if __name__ == "__main__":
     unittest.main()
