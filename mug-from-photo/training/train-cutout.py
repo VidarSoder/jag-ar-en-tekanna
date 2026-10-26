@@ -24,6 +24,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from PIL import Image
+from scipy import ndimage
 
 from model import INPUT, CutoutNet
 
@@ -43,11 +44,18 @@ def letterbox(img, size, fill=None):
     return np.pad(arr, pads, mode="constant", constant_values=fill) if fill is not None else np.pad(arr, pads, mode="edge")
 
 
-def load(entries, photo_of, mask_of, size):
+def largest_piece(mask):
+    """The teacher marks whatever stands out; the mug is its largest piece."""
+    labels, n = ndimage.label(mask)
+    return mask if n < 2 else labels == (np.argmax(np.bincount(labels.ravel())[1:]) + 1)
+
+
+def load(entries, photo_of, mask_of, size, clean=False):
     images, masks = [], []
     for e in entries:
         images.append(letterbox(Image.open(photo_of(e)).convert("RGB"), size))
-        masks.append(letterbox(Image.open(mask_of(e)).convert("L"), size, fill=0) > 127)
+        mask = letterbox(Image.open(mask_of(e)).convert("L"), size, fill=0) > 127
+        masks.append(largest_piece(mask) if clean else mask)
     return torch.from_numpy(np.stack(images)).permute(0, 3, 1, 2).contiguous(), torch.from_numpy(np.stack(masks)).unsqueeze(1).contiguous()
 
 
@@ -143,16 +151,24 @@ def main():
     review = json.loads((HERE / "real-review.json").read_text()) if (HERE / "real-review.json").exists() else {}
     manifest = [e for e in json.loads((HERE / "real-manifest.json").read_text())
                 if e["id"] not in review and (HERE / "data" / "real-masks" / f"{e['id']}.png").exists()]
-    images, masks = load(manifest, lambda e: HERE / "data" / "real" / f"{e['id']}.jpg", lambda e: HERE / "data" / "real-masks" / f"{e['id']}.png", PREP)
+    images, masks = load(manifest, lambda e: HERE / "data" / "real" / f"{e['id']}.jpg", lambda e: HERE / "data" / "real-masks" / f"{e['id']}.png", PREP, clean=True)
     synth_dir = HERE / "data" / "synth"
     scenes = [json.loads(l) for l in (synth_dir / "scenes.jsonl").read_text().splitlines()] if (synth_dir / "scenes.jsonl").exists() else []
     scenes = [sc for sc in scenes if sc.get("hidden", 0) <= args.max_hidden and sc["visible"] > 0.01]
-    simages, smasks = load(scenes, lambda sc: synth_dir / "photos" / f"{sc['id']}.jpg", lambda sc: synth_dir / "masks" / f"{sc['id']}.png", PREP) if scenes else (None, None)
+    # Every 20th synthetic photo is held out: a check on clutter and occluders, which the
+    # real gold set hardly has. (Gold still decides the best checkpoint.)
+    held = [sc for sc in scenes if sc["seed"] % 20 == 0]
+    scenes = [sc for sc in scenes if sc["seed"] % 20 != 0]
+    synth_file = (lambda sc: synth_dir / "photos" / f"{sc['id']}.jpg"), (lambda sc: synth_dir / "masks" / f"{sc['id']}.png")
+    simages, smasks = load(scenes, *synth_file, PREP) if scenes else (None, None)
+    vimages, vmasks = load(held, *synth_file, INPUT) if held else (None, None)
     gold = json.loads((GOLD / "gold.json").read_text())["mugs"]
     gimages, gmasks = load(gold, lambda g: GOLD / g["photo"], lambda g: GOLD / "masks" / f"{g['id']}.png", INPUT)
     images, masks, gimages, gmasks = images.to(dev), masks.to(dev), gimages.to(dev), gmasks.to(dev)
     if scenes:
         simages, smasks = simages.to(dev), smasks.to(dev)
+    if held:
+        vimages, vmasks = vimages.to(dev), vmasks.to(dev)
     n_synth = round(args.batch * args.synth_share) if scenes else 0
     timings["data"] = round(time.time() - t0, 1)
     print(f"{len(manifest)} training photos, {len(scenes)} synthetic ({n_synth} per batch), {len(gold)} gold; data ready in {timings['data']} s on {dev}", flush=True)
@@ -178,8 +194,9 @@ def main():
         if step % 250 == 0 or step == args.steps:
             ious = gold_iou(net, gimages, gmasks)
             mean = float(ious.mean())
-            history.append({"step": step, "loss": round(float(loss), 4), "goldIou": round(mean, 4), "seconds": round(time.time() - t_train, 1)})
-            print(f"step {step:5d}  loss {float(loss):.3f}  gold IoU {100 * mean:.1f}%  ({time.time() - t_train:.0f} s)", flush=True)
+            held_iou = float(gold_iou(net, vimages, vmasks).mean()) if held else None
+            history.append({"step": step, "loss": round(float(loss), 4), "goldIou": round(mean, 4), "heldOutSynthIou": held_iou and round(held_iou, 4), "seconds": round(time.time() - t_train, 1)})
+            print(f"step {step:5d}  loss {float(loss):.3f}  gold IoU {100 * mean:.1f}%" + (f"  held-out synthetic {100 * held_iou:.1f}%" if held else "") + f"  ({time.time() - t_train:.0f} s)", flush=True)
             if mean > best:
                 best = mean
                 torch.save(net.state_dict(), run / "model.pt")
@@ -192,7 +209,7 @@ def main():
     timings["export"] = round(time.time() - t_export, 1)
     timings["total"] = round(time.time() - t0, 1)
     per_gold = dict(zip([g["id"] for g in gold], [round(float(v), 4) for v in gold_iou(net.to(dev), gimages, gmasks)]))
-    metrics = {"name": args.name, "args": vars(args), "trainingPhotos": len(manifest), "syntheticPhotos": len(scenes), "bestGoldIou": round(best, 4), "perGold": per_gold,
+    metrics = {"name": args.name, "args": vars(args), "trainingPhotos": len(manifest), "syntheticPhotos": len(scenes), "heldOutSynthetic": len(held), "bestGoldIou": round(best, 4), "perGold": per_gold,
                "history": history, "timings": timings, "onnxBytes": (run / "model.onnx").stat().st_size, "device": str(dev)}
     (run / "metrics.json").write_text(json.dumps(metrics, indent=1))
     print(f"best gold IoU {100 * best:.1f}%  onnx {metrics['onnxBytes'] / 1e6:.2f} MB  timings {timings}")
