@@ -9,17 +9,13 @@ import subprocess
 import sys
 import uuid
 
-from . import claude_code, normalize
+from . import claude_code, guard, normalize, policy
 from .ledger import Ledger, LedgerError, canonical, latest_by_key, verify
+from .normalize import renormalize
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_LEDGER = os.path.join("audit", "token-ledger.jsonl")
 COLUMNS = ("requests", "input", "cache_creation_input", "cache_read_input", "output", "reasoning", "total")
-
-
-def renormalize(entry):
-    rule = entry.get("normalizer")
-    return normalize.normalize(rule, entry["raw_usage"]) if rule in normalize.RULES else None
 
 
 def load_verified(ledger):
@@ -232,12 +228,80 @@ def cmd_merge_driver(args, ledger):
     return 0
 
 
+GIT_CONFIG = {
+    "core.hooksPath": ".githooks",
+    "merge.tokenledger.name": "token ledger union with re-chaining",
+    "merge.tokenledger.driver": "python3 bin/tokenledger merge-driver %O %A %B",
+}
+
+
 def cmd_install(args, ledger):
-    git = lambda *a: subprocess.run(["git", "-C", args.repo, *a], check=True)
-    git("config", "core.hooksPath", ".githooks")
-    git("config", "merge.tokenledger.name", "token ledger union with re-chaining")
-    git("config", "merge.tokenledger.driver", "python3 bin/tokenledger merge-driver %O %A %B")
-    print("git hooks and merge driver installed")
+    for key, value in GIT_CONFIG.items():
+        subprocess.run(["git", "-C", args.repo, "config", "--local", key, value], check=True)
+    if not args.quiet:
+        print("git hooks and merge driver installed")
+
+
+def cmd_commit_msg(args, ledger):
+    policy.write_commit_msg(args.file, args.repo)
+
+
+def cmd_verify_history(args, ledger):
+    problems, checked = policy.verify_history(args.repo, args.rev)
+    for p in problems:
+        print("FAIL", p)
+    print(f"{checked} commit(s) checked under {policy.POLICY_PATH}")
+    print("OK" if not problems else f"{len(problems)} problem(s)")
+    return 1 if problems else 0
+
+
+def doctor_problems(repo):
+    problems = []
+    for key, value in GIT_CONFIG.items():
+        p = subprocess.run(["git", "-C", repo, "config", "--get", key], capture_output=True, text=True)
+        if p.stdout.strip() != value:
+            problems.append(f"git config {key} is {p.stdout.strip() or 'unset'!r}, expected {value!r}")
+    for hook in ("pre-commit", "commit-msg"):
+        if not os.access(os.path.join(repo, ".githooks", hook), os.X_OK):
+            problems.append(f".githooks/{hook} is missing or not executable")
+    if not os.path.exists(os.path.join(repo, policy.POLICY_PATH)):
+        problems.append(f"{policy.POLICY_PATH} is missing")
+    return problems
+
+
+def cmd_doctor(args, ledger):
+    """Check this clone is set up to record and attest usage; --fix repairs what it can."""
+    problems = doctor_problems(args.repo)
+    if problems and args.fix:
+        args.quiet = True
+        cmd_install(args, ledger)
+        for hook in ("pre-commit", "commit-msg"):
+            path = os.path.join(args.repo, ".githooks", hook)
+            if os.path.exists(path):
+                os.chmod(path, 0o755)
+        fixed = len(problems)
+        problems = doctor_problems(args.repo)
+        print(f"token ledger: repaired setup ({fixed - len(problems)} issue(s) fixed)")
+    try:
+        problems += [f"ledger: {p}" for p in verify(ledger.entries(), renormalize)]
+    except LedgerError as e:
+        problems.append(f"ledger: {e}")
+    for p in problems:
+        print(f"token ledger: {p}")
+    return 1 if problems else 0
+
+
+def cmd_guard(args, ledger):
+    """Claude Code PreToolUse hook: exit 2 blocks the tool call and shows the reason to the agent."""
+    try:
+        payload = json.load(sys.stdin)
+    except ValueError:
+        return 0
+    reason = guard.check(payload)
+    if reason:
+        print(f"Blocked by this project's token ledger rules (see CLAUDE.md): {reason}", file=sys.stderr)
+        return 2
+    return 0
 
 
 def main(argv=None):
@@ -286,8 +350,24 @@ def main(argv=None):
     s.add_argument("base"); s.add_argument("ours"); s.add_argument("theirs")
     s.set_defaults(fn=cmd_merge_driver)
 
-    s = sub.add_parser("install", help="enable the git pre-commit hook and ledger merge driver")
+    s = sub.add_parser("install", help="enable the git hooks and ledger merge driver for this clone")
+    s.add_argument("--quiet", action="store_true")
     s.set_defaults(fn=cmd_install)
+
+    s = sub.add_parser("verify-history", help="check every commit against the hard rules in audit/policy.json")
+    s.add_argument("--rev", default="HEAD")
+    s.set_defaults(fn=cmd_verify_history)
+
+    s = sub.add_parser("doctor", help="check this clone's setup")
+    s.add_argument("--fix", action="store_true")
+    s.set_defaults(fn=cmd_doctor)
+
+    s = sub.add_parser("commit-msg", help=argparse.SUPPRESS)
+    s.add_argument("file")
+    s.set_defaults(fn=cmd_commit_msg)
+
+    s = sub.add_parser("guard", help=argparse.SUPPRESS)
+    s.set_defaults(fn=cmd_guard)
 
     args = p.parse_args(argv)
     ledger = Ledger(args.ledger or os.path.join(args.repo, DEFAULT_LEDGER))

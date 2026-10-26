@@ -59,3 +59,9 @@ RULES = {"anthropic": anthropic, "openai": openai, "generic": generic}
 
 def normalize(rule, usage):
     return RULES[rule](usage or {})
+
+
+def renormalize(entry):
+    """Re-derive an entry's tokens from its raw_usage, or None if its rule is unknown."""
+    rule = entry.get("normalizer")
+    return normalize(rule, entry["raw_usage"]) if rule in RULES else None

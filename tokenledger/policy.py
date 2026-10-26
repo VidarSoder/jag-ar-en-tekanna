@@ -1,0 +1,140 @@
+"""Hard rules every commit must satisfy once `audit/policy.json` is in the tree.
+
+From the first commit that contains the policy file, every descendant commit must:
+
+  C1  keep the policy file
+  C2  contain the full monitoring setup (ledger, git hooks, Claude Code hooks, merge driver)
+  C3  contain a ledger that passes `verify`
+  C4  contain a ledger that only appends to its first parent's ledger, byte for byte,
+      and keeps every request recorded on any other parent
+  C5  carry commit trailers that state the ledger head, entry count, and the
+      cumulative tokens per provider/model, exactly matching the ledger in that commit
+
+`verify_history` checks all of these over the whole git history.
+"""
+
+import subprocess
+
+from .ledger import TOKEN_FIELDS, LedgerError, latest_by_key, parse, verify
+from .normalize import renormalize
+
+LEDGER_PATH = "audit/token-ledger.jsonl"
+POLICY_PATH = "audit/policy.json"
+TRAILER_PREFIXES = ("Token-Ledger-", "Token-Usage:")
+
+# File -> snippets it must contain for the setup to count as in place (C2).
+REQUIRED_SETUP = {
+    LEDGER_PATH: [],
+    ".gitattributes": ["audit/token-ledger.jsonl merge=tokenledger"],
+    ".githooks/pre-commit": ["tokenledger sync", "tokenledger verify"],
+    ".githooks/commit-msg": ["tokenledger commit-msg"],
+    ".claude/settings.json": ['"Stop"', '"SubagentStop"', '"SessionEnd"', '"SessionStart"', '"PreToolUse"',
+                              'tokenledger\\" hook', 'tokenledger\\" guard', 'tokenledger\\" doctor'],
+    "bin/tokenledger": ["tokenledger.cli"],
+}
+
+
+def git(repo, *args, check=True, input=None):
+    p = subprocess.run(["git", "-C", repo, *args], capture_output=True, input=input)
+    if check and p.returncode != 0:
+        raise LedgerError(f"git {' '.join(args)} failed: {p.stderr.decode(errors='replace').strip()}")
+    return p.stdout if p.returncode == 0 else None
+
+
+def totals_by_model(entries):
+    rows = {}
+    for e in latest_by_key(entries).values():
+        row = rows.setdefault(f"{e['provider']}/{e['model']}", dict.fromkeys(("requests",) + TOKEN_FIELDS, 0))
+        row["requests"] += 1
+        for f in TOKEN_FIELDS:
+            row[f] += e["tokens"][f]
+    return rows
+
+
+def expected_trailers(entries):
+    lines = [f"Token-Ledger-Head: {entries[-1]['hash'] if entries else 'none'}",
+             f"Token-Ledger-Entries: {len(entries)}"]
+    for model, row in sorted(totals_by_model(entries).items()):
+        lines.append(f"Token-Usage: {model} " + " ".join(f"{k}={v}" for k, v in row.items()))
+    return lines
+
+
+def token_trailers(repo, message):
+    """The Token-* trailer lines of a commit message."""
+    out = git(repo, "interpret-trailers", "--parse", "--no-divider", input=message)
+    return [l for l in out.decode().splitlines() if l.startswith(TRAILER_PREFIXES)]
+
+
+def write_commit_msg(msg_path, repo):
+    """commit-msg hook: replace any Token-* trailers with ones matching the staged ledger (C5)."""
+    if git(repo, "cat-file", "-e", f":{POLICY_PATH}", check=False) is None:
+        return  # policy not in force for this commit
+    data = git(repo, "show", f":{LEDGER_PATH}", check=False)
+    if data is None:
+        raise LedgerError(f"{LEDGER_PATH} is not staged; the policy requires it in every commit")
+    entries = parse(data, LEDGER_PATH)
+    problems = verify(entries, renormalize)
+    if problems:
+        raise LedgerError("staged ledger fails verification:\n  " + "\n  ".join(problems))
+    with open(msg_path, encoding="utf-8") as f:
+        kept = [l for l in f.read().splitlines() if not l.startswith(TRAILER_PREFIXES)]
+    message = "\n".join(kept).rstrip("\n") + "\n"
+    args = ["interpret-trailers", "--if-exists", "add", "--where", "end"]
+    for t in expected_trailers(entries):
+        args += ["--trailer", t]
+    with open(msg_path, "wb") as f:
+        f.write(git(repo, *args, input=message.encode()))
+
+
+def setup_problems(repo, commit):
+    problems = []
+    for path, snippets in REQUIRED_SETUP.items():
+        blob = git(repo, "show", f"{commit}:{path}", check=False)
+        if blob is None:
+            problems.append(f"missing {path}")
+            continue
+        text = blob.decode(errors="replace")
+        problems += [f"{path} does not contain {s}" for s in snippets if s not in text]
+    return problems
+
+
+def verify_history(repo, rev="HEAD"):
+    """Check C1-C5 for every commit reachable from rev. Returns (problems, commits checked under policy)."""
+    graph = git(repo, "rev-list", "--reverse", "--topo-order", "--parents", rev).decode().splitlines()
+    ledgers, enforced, problems, checked = {}, {}, [], 0
+    for row in graph:
+        commit, *parents = row.split()
+        short = commit[:10]
+        data = git(repo, "show", f"{commit}:{LEDGER_PATH}", check=False)
+        ledgers[commit] = data
+        enforced[commit] = git(repo, "cat-file", "-e", f"{commit}:{POLICY_PATH}", check=False) is not None
+        if any(enforced[p] for p in parents) and not enforced[commit]:
+            problems.append(f"{short}: removes {POLICY_PATH} (C1)")
+        if data is None:
+            if any(ledgers[p] is not None for p in parents):
+                problems.append(f"{short}: removes {LEDGER_PATH}")
+            continue
+
+        try:
+            entries = parse(data, f"{short}:{LEDGER_PATH}")
+        except LedgerError as e:
+            problems.append(f"{short}: {e} (C3)")
+            continue
+        problems += [f"{short}: {p} (C3)" for p in verify(entries, renormalize)]
+        if parents and ledgers[parents[0]] is not None and not data.startswith(ledgers[parents[0]]):
+            problems.append(f"{short}: ledger is not an append-only extension of its parent's (C4)")
+        keys = set(latest_by_key(entries))
+        for p in parents[1:]:
+            if ledgers[p] is not None:
+                missing = set(latest_by_key(parse(ledgers[p]))) - keys
+                if missing:
+                    problems.append(f"{short}: drops {len(missing)} request(s) recorded on merged parent {p[:10]} (C4)")
+
+        if not enforced[commit]:
+            continue
+        checked += 1
+        problems += [f"{short}: {p} (C2)" for p in setup_problems(repo, commit)]
+        message = git(repo, "show", "-s", "--format=%B", commit)
+        if token_trailers(repo, message) != expected_trailers(entries):
+            problems.append(f"{short}: Token-* trailers missing or do not match the ledger in this commit (C5)")
+    return problems, checked

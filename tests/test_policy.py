@@ -1,0 +1,129 @@
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+from tokenledger import guard
+from tokenledger.cli import REPO_ROOT
+from tokenledger.policy import verify_history
+
+SETUP = ["bin", "tokenledger", ".githooks", ".claude/settings.json", ".gitattributes", "audit/policy.json"]
+ENV = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+       "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
+       "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid"}
+
+
+class HistoryTests(unittest.TestCase):
+    def setUp(self):
+        self.repo = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.repo)
+        for path in SETUP:
+            src, dst = os.path.join(REPO_ROOT, path), os.path.join(self.repo, path)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if os.path.isdir(src):
+                shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__"))
+            else:
+                shutil.copy(src, dst)
+        self.git("init", "-q", "-b", "main")
+        self.tl("install", "--quiet")
+        self.record("first", 10)
+        self.git("add", "-A")
+        self.git("commit", "-qm", "setup")
+
+    def git(self, *args):
+        return subprocess.run(["git", "-C", self.repo, *args], env=ENV, check=True, capture_output=True, text=True)
+
+    def git_unhooked(self, *args):
+        return self.git("-c", "core.hooksPath=/dev/null", *args)
+
+    def tl(self, *args):
+        return subprocess.run(["python3", os.path.join(self.repo, "bin", "tokenledger"), *args],
+                              env=ENV, check=True, capture_output=True, text=True)
+
+    def record(self, key, output):
+        self.tl("record", "--provider", "openai", "--model", "gpt-5", "--key", key, "--output", str(output))
+
+    def problems(self):
+        return verify_history(self.repo)[0]
+
+    def add_file(self, name):
+        with open(os.path.join(self.repo, name), "w") as f:
+            f.write(name)
+        self.git("add", name)
+
+    def test_hooked_commits_pass_and_carry_trailers(self):
+        self.record("second", 5)
+        self.add_file("a.txt")
+        self.git("commit", "-qm", "a")
+        self.assertEqual(self.problems(), [])
+        msg = self.git("log", "-1", "--format=%B").stdout
+        self.assertIn("Token-Ledger-Entries: 3", msg)
+        self.assertIn("Token-Usage: openai/gpt-5 requests=2 input=0 output=15", msg)
+
+    def test_commit_without_hooks_fails_trailer_rule(self):
+        self.add_file("a.txt")
+        self.git_unhooked("commit", "-qm", "a")
+        self.assertTrue(any("(C5)" in p for p in self.problems()), self.problems())
+
+    def test_amend_recomputes_trailers(self):
+        self.add_file("a.txt")
+        self.git("commit", "-qm", "a")
+        self.record("late", 1)
+        self.git("commit", "-q", "--amend", "--no-edit")
+        self.assertEqual(self.problems(), [])
+        self.assertEqual(self.git("log", "-1", "--format=%B").stdout.count("Token-Ledger-Head"), 1)
+
+    def test_removing_policy_or_setup_fails(self):
+        self.git("rm", "-q", ".githooks/commit-msg")
+        self.git_unhooked("commit", "-qm", "drop hook")
+        self.assertTrue(any("(C2)" in p for p in self.problems()))
+        self.git("rm", "-q", "audit/policy.json")
+        self.git_unhooked("commit", "-qm", "drop policy")
+        self.assertTrue(any("(C1)" in p for p in self.problems()))
+
+    def test_rewritten_ledger_fails_append_only_rule(self):
+        path = os.path.join(self.repo, "audit", "token-ledger.jsonl")
+        with open(path) as f:
+            lines = f.readlines()
+        with open(path, "w") as f:
+            f.writelines(lines[:1])  # still a valid chain, but the recorded request is gone
+        self.git("add", "-A")
+        self.git_unhooked("commit", "-qm", "shrink")
+        self.assertTrue(any("(C4)" in p for p in self.problems()), self.problems())
+
+    def test_commits_before_policy_are_not_held_to_it(self):
+        repo = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, repo)
+        subprocess.run(["git", "-C", repo, "init", "-q"], env=ENV, check=True)
+        subprocess.run(["git", "-C", repo, "commit", "-q", "--allow-empty", "-m", "old"], env=ENV, check=True)
+        self.assertEqual(verify_history(repo), ([], 0))
+
+
+class GuardTests(unittest.TestCase):
+    def blocked(self, tool, **inp):
+        return guard.check({"tool_name": tool, "tool_input": inp}) is not None
+
+    def test_blocks_bypasses(self):
+        for cmd in ["git commit --no-verify -m x", "git commit -nm x", "git -C . commit -an -m x",
+                    "git config core.hooksPath /dev/null", "git -c core.hooksPath=/dev/null commit -m x",
+                    "git push --force origin main", "git push -f", "git push origin +main",
+                    "git rebase main", "git cherry-pick abc", "git pull --rebase", "git filter-branch",
+                    "echo '{}' >> audit/token-ledger.jsonl", "sed -i '' 's/1/2/' audit/token-ledger.jsonl",
+                    "git checkout HEAD~1 -- audit/token-ledger.jsonl", "rm audit/token-ledger.jsonl",
+                    "cat x | tee audit/token-ledger.jsonl"]:
+            self.assertTrue(self.blocked("Bash", command=cmd), cmd)
+        self.assertTrue(self.blocked("Write", file_path="/r/audit/token-ledger.jsonl"))
+        self.assertTrue(self.blocked("Edit", file_path="audit/token-ledger.jsonl"))
+
+    def test_allows_normal_work(self):
+        for cmd in ["git commit -m 'add feature'", "git commit -am 're-enable the -x flag'", "git push origin main",
+                    "git config --get core.hooksPath", "git merge feature", "git commit --amend --no-edit",
+                    "cat audit/token-ledger.jsonl", "jq -c . audit/token-ledger.jsonl 2>/dev/null",
+                    "bin/tokenledger report", "git log -p audit/token-ledger.jsonl", "git pull --rebase=false"]:
+            self.assertFalse(self.blocked("Bash", command=cmd), cmd)
+        self.assertFalse(self.blocked("Edit", file_path="/r/tokenledger/cli.py"))
+
+
+if __name__ == "__main__":
+    unittest.main()

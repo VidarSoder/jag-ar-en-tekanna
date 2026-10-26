@@ -55,17 +55,8 @@ class Ledger:
     def entries(self):
         if not os.path.exists(self.path):
             return []
-        out = []
         with open(self.path, "rb") as f:
-            data = f.read()
-        if data and not data.endswith(b"\n"):
-            raise LedgerError(f"{self.path}: last line is incomplete (no trailing newline)")
-        for n, line in enumerate(data.splitlines(), 1):
-            try:
-                out.append(json.loads(line))
-            except ValueError as e:
-                raise LedgerError(f"{self.path}:{n}: not valid JSON: {e}")
-        return out
+            return parse(f.read(), self.path)
 
     def state(self, entries=None):
         """Latest entry per usage key, plus where the chain ends."""
@@ -96,6 +87,18 @@ class Ledger:
             f.flush()
             os.fsync(f.fileno())
         return len(lines)
+
+
+def parse(data, name="ledger"):
+    if data and not data.endswith(b"\n"):
+        raise LedgerError(f"{name}: last line is incomplete (no trailing newline)")
+    out = []
+    for n, line in enumerate(data.split(b"\n")[:-1], 1):
+        try:
+            out.append(json.loads(line))
+        except ValueError as e:
+            raise LedgerError(f"{name}:{n}: not valid JSON: {e}")
+    return out
 
 
 def latest_by_key(entries):
@@ -150,6 +153,9 @@ def verify(entries, renormalize=None):
             v = tokens.get(field)
             if not isinstance(v, int) or isinstance(v, bool) or v < 0:
                 problems.append(f"{where}: tokens.{field} must be a non-negative integer, got {v!r}")
+        if isinstance(tokens.get("reasoning"), int) and isinstance(tokens.get("output"), int) \
+                and tokens["reasoning"] > tokens["output"]:
+            problems.append(f"{where}: reasoning tokens exceed output tokens (reasoning is a subset of output)")
         for field in ("key", "provider", "model"):
             if not e.get(field):
                 problems.append(f"{where}: missing {field}")

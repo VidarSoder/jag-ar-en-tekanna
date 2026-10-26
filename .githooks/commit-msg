@@ -1,0 +1,3 @@
+#!/bin/sh
+# Every commit states the ledger head and cumulative tokens per model, matching its own ledger.
+exec python3 bin/tokenledger commit-msg "$1"

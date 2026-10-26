@@ -8,6 +8,60 @@ the code, so git history is also the history of the ledger.
 This document is written so that someone who does not trust this project's
 tooling can check the ledger on their own.
 
+## Hard rules
+
+These rules are normative. "Must" means a violation makes the record invalid,
+and the tooling fails loudly rather than working around it.
+
+### Counting rules
+
+| # | Rule | Enforced by |
+|---|---|---|
+| R1 | One model request is one ledger key: provider + the provider's own response or request id. It is counted exactly once, however many times or places it appears. | dedupe on `key`; `verify` rejects a second `usage` entry for a key |
+| R2 | Token counts must be the numbers the provider reported for that request. They are never estimated, rounded, tokenized locally, or produced by a model. | `raw_usage` stored verbatim; `verify` re-derives `tokens` from it |
+| R3 | The final count is used: for streamed responses, the last report. An earlier partial count is superseded by an `amend` entry, never edited. | `sync`; amends only ever raise a count |
+| R4 | The model is the exact model id the provider reported in the response (e.g. `claude-opus-5-5`), not an alias or the model that was requested. | taken from the response (`message.model`); `verify` rejects entries without one |
+| R5 | Usage is attributed to the model that served it. Subagents, advisors and helpers count under their own model, never their parent's. | one entry per response, each with its own `model` |
+| R6 | Categories are kept apart: `input`, `cache_creation_input`, `cache_read_input`, `output`, and `reasoning`, which is a subset of `output` and never added to totals. Total = input + cache_creation_input + cache_read_input + output. | normalizers; `verify` rejects reasoning > output |
+| R7 | Records that involved no model call (Claude Code's `<synthetic>` messages) are not usage. | `claude_code.NON_API_MODELS` |
+| R8 | Every model call made by this project, through any tool or provider, must be recorded. Claude Code is recorded automatically; project code must call `tokenledger.record_usage(...)` with each response; anything else uses `bin/tokenledger record`. | Claude Code hooks; `verify --transcripts` reports anything missing; CLAUDE.md for agents |
+| R9 | The ledger is append-only. Nothing in it is changed or removed; corrections are new `amend` entries. | hash chain; `verify`; C4 below |
+
+### Commit rules
+
+From the first commit that contains [`audit/policy.json`](audit/policy.json),
+every commit on every branch must satisfy these. `bin/tokenledger verify-history`
+checks the whole history, and CI runs it on every push and pull request.
+
+| # | Rule |
+|---|---|
+| C1 | The commit keeps `audit/policy.json`. Once in force, the policy cannot be switched off by deleting it. |
+| C2 | The commit contains the full monitoring setup: the ledger, `.githooks/pre-commit` and `.githooks/commit-msg`, the `SessionStart`, `PreToolUse`, `Stop`, `SubagentStop` and `SessionEnd` hooks in `.claude/settings.json`, and the ledger merge driver in `.gitattributes`. |
+| C3 | The ledger in the commit passes `verify`. |
+| C4 | The ledger in the commit is its first parent's ledger plus appended lines, byte for byte. A merge keeps every request recorded on every parent. |
+| C5 | The commit message ends with trailers matching the ledger in that commit, written by the `commit-msg` hook: |
+
+```
+Token-Ledger-Head: <hash of the last ledger entry>
+Token-Ledger-Entries: <number of entries>
+Token-Usage: <provider>/<model> requests=… input=… output=… cache_creation_input=… cache_read_input=… reasoning=…
+```
+
+There is one `Token-Usage` line per provider/model, with cumulative totals as of
+that commit. The difference between two commits' trailers is the usage between them.
+
+What follows from C4 and C5: commits are integrated with `git merge` (locally,
+where the hooks and merge driver run), not rebased, cherry-picked or squashed.
+Replayed commits keep trailers that no longer match their ledger. GitHub's
+merge, squash and rebase buttons also create commits without the hooks, so
+merge pull requests locally and push. Turn on branch protection for `main`
+with the `token-ledger` check required, so a non-compliant push is visible
+and blocked from protected branches.
+
+Agents working in this repo also run under a `PreToolUse` guard
+(`tokenledger/guard.py`). It refuses edits to the ledger, `--no-verify`,
+hooks-path changes, force pushes and history rewrites before they happen.
+
 ## What is recorded, and when
 
 | Source | How it gets in | When |
