@@ -25,14 +25,26 @@ function glaze(r) {
 }
 
 // A mug/1 body and handle across the shapes mugs come in.
-export function randomMug(r) {
-  const family = r.pick(["straight", "straight", "tapered", "flared", "bellied", "footed", "short", "tall", "barrel"]);
-  const base = family === "tall" ? r.range(0.24, 0.34) : family === "short" ? r.range(0.48, 0.66) : r.range(0.34, 0.5);
-  const top = { straight: base * r.range(0.97, 1.04), tapered: base * r.range(0.82, 0.94), flared: base * r.range(1.1, 1.35), bellied: base, footed: base * r.range(1.05, 1.3), short: base * r.range(0.95, 1.15), tall: base * r.range(0.95, 1.1), barrel: base * r.range(0.9, 1) }[family];
-  const belly = family === "bellied" ? r.range(0.06, 0.14) : family === "barrel" ? r.range(0.04, 0.08) : 0;
+// version 2 (scenes from seed 6000 on) adds conical, tulip, espresso, tankard and wide (soup)
+// mugs; version 1 stays exactly as it was, so earlier scenes rebuild the same.
+const FAMILIES = {
+  1: ["straight", "straight", "tapered", "flared", "bellied", "footed", "short", "tall", "barrel"],
+  2: ["straight", "tapered", "flared", "bellied", "footed", "short", "tall", "barrel", "conical", "tulip", "espresso", "tankard", "wide"],
+};
+
+export function randomMug(r, version = 1) {
+  const family = r.pick(FAMILIES[version]);
+  const base = family === "tall" ? r.range(0.24, 0.34) : family === "short" ? r.range(0.48, 0.66) : family === "conical" ? r.range(0.26, 0.36)
+    : family === "espresso" ? r.range(0.45, 0.6) : family === "wide" ? r.range(0.55, 0.75) : family === "tankard" ? r.range(0.36, 0.46) : r.range(0.34, 0.5);
+  // Every entry draws, in this order, so version 1 makes exactly the draws it always did.
+  const tops = { straight: base * r.range(0.97, 1.04), tapered: base * r.range(0.82, 0.94), flared: base * r.range(1.1, 1.35), bellied: base, footed: base * r.range(1.05, 1.3), short: base * r.range(0.95, 1.15), tall: base * r.range(0.95, 1.1), barrel: base * r.range(0.9, 1) };
+  if (version >= 2) Object.assign(tops, { conical: base * r.range(1.4, 1.8), tulip: base * r.range(1.2, 1.4), espresso: base * r.range(1, 1.2), tankard: base * r.range(0.95, 1), wide: base * r.range(1.05, 1.2) });
+  const top = tops[family];
+  const belly = family === "bellied" ? r.range(0.06, 0.14) : family === "barrel" ? r.range(0.04, 0.08) : family === "tulip" ? r.range(0.05, 0.1) : 0;
   const profile = Array.from({ length: PROFILE_POINTS }, (_, i) => {
     const t = i / (PROFILE_POINTS - 1);
-    let radius = base + (top - base) * t + belly * Math.sin(Math.PI * t);
+    const rise = family === "tulip" ? t ** 1.6 : t;
+    let radius = base + (top - base) * rise + belly * Math.sin(Math.PI * t);
     if (family === "footed" && t < 0.15) radius *= 0.72 + 0.28 * (t / 0.15);
     if (i === 0) radius -= r.range(0.005, 0.03); // the softened base edge
     return +radius.toFixed(4);
@@ -49,7 +61,7 @@ export function randomMug(r) {
   const mug = {
     schema: "mug/1",
     body: { profile, wall: +r.range(0.025, 0.06).toFixed(4), floor: +r.range(0.04, 0.09).toFixed(4), lip: r.pick(["flat", "rounded"]), foot: { recess: 0, ring: 1 } },
-    handle: r.chance(0.94) ? { kind, path, thickness: +r.range(0.05, 0.11).toFixed(4), width: +r.range(0.07, 0.14).toFixed(4) } : null,
+    handle: r.chance(0.94) ? { kind, path, thickness: +(family === "tankard" ? r.range(0.09, 0.14) : r.range(0.05, 0.11)).toFixed(4), width: +r.range(0.07, 0.14).toFixed(4) } : null,
     surface: { outside, inside: r.chance(0.6) ? glaze(r) : outside, rim: r.chance(0.2) ? glaze(r) : outside, handle: r.chance(0.85) ? outside : glaze(r), print: null },
   };
   const errors = validate(mug);
@@ -80,7 +92,7 @@ export function randomScene(seed) {
     camera: { tilt, azimuth: r.range(0, 2 * Math.PI), fov: r.range(0.38, 0.95), fill: r.range(0.42, 0.85), shift: [r.range(-0.12, 0.12), r.range(-0.1, 0.1)], roll: r.range(-0.06, 0.06) },
     light: { azimuth: r.range(0, 2 * Math.PI), elevation: r.range(0.3, 1.2), strength: r.range(0.6, 1.6), warmth: r.range(-0.15, 0.2), ambient: r.range(0.35, 0.9), shadow: r.range(0.1, 0.45) },
     background: { photo: r.next(), crop: [r.next(), r.next(), r.range(0.25, 0.8)], blur: r.chance(0.5) ? r.range(1, 6) : 0, procedural: r.chance(0.25), colours: [glaze(r), glaze(r)] },
-    mug: { seed: r.int(0, 1e9), decoration: randomDecoration(r) },
+    mug: { seed: r.int(0, 1e9), version: seed >= 6000 ? 2 : 1, decoration: randomDecoration(r) },
     things: [],
     finish: { noise: r.range(0, 0.04), exposure: r.range(-0.35, 0.3), vignette: r.range(0, 0.35), jpeg: r.range(0.6, 0.95) },
   };

@@ -17,7 +17,7 @@ const SYNTH = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "synth
 const out = [];
 for (const line of readFileSync(join(SYNTH, "scenes.jsonl"), "utf8").split("\n").filter(Boolean)) {
   const meta = JSON.parse(line), scene = randomScene(meta.seed);
-  const mug = randomMug(rng(scene.mug.seed));
+  const mug = randomMug(rng(scene.mug.seed), scene.mug.version);
   const { sizeMm } = buildMesh(mug, { longestMm: 80, shade: false }).report;
   const H = sizeMm.z, { vp } = cameraOf(scene.camera, H, Math.max(sizeMm.x, sizeMm.y) / 2);
   const c = scene.camera;

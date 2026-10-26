@@ -58,14 +58,15 @@ export async function createRenderer(canvas, photos) {
   const meshes = new Map(); // mug seed -> { vao, count, mug, H, radius }
   const idTarget = gl.createFramebuffer(), idColour = gl.createRenderbuffer(), idDepth = gl.createRenderbuffer();
 
-  const mugMesh = (seed) => {
-    if (meshes.has(seed)) return meshes.get(seed);
-    const mug = randomMug(rng(seed));
+  const mugMesh = (seed, version = 1) => {
+    const key = `${seed}:${version}`;
+    if (meshes.has(key)) return meshes.get(key);
+    const mug = randomMug(rng(seed), version);
     const solid = buildSolid(wasm, mug, { longestMm: 80 });
     const mesh = renderMesh({ ...solid, ao: bakeOcclusion(solid.positions, solid.indices, solid.shape, () => {}) });
     const entry = { vao: vao(gl, lit, { p: [mesh.position, 3], n: [mesh.normal, 3], uv: [mesh.uv, 2], light: [mesh.light, 1], region: [mesh.region, 1] }),
       count: mesh.position.length / 3, mug, H: solid.report.sizeMm.z, radius: Math.max(solid.report.sizeMm.x, solid.report.sizeMm.y) / 2 };
-    meshes.set(seed, entry);
+    meshes.set(key, entry);
     if (meshes.size > 80) { const [old] = meshes.keys(); gl.deleteVertexArray(meshes.get(old).vao); meshes.delete(old); }
     return entry;
   };
@@ -75,7 +76,7 @@ export async function createRenderer(canvas, photos) {
   return function render(seed, size) {
     const scene = randomScene(seed), r = rng(seed ^ 0x5bd1e995);
     canvas.width = canvas.height = size;
-    const target = mugMesh(scene.mug.seed), H = target.H;
+    const target = mugMesh(scene.mug.seed, scene.mug.version), H = target.H;
     const { camera: c, light } = scene;
     const { eye, vp } = cameraOf(c, H, target.radius);
     const L = normalize([Math.cos(light.azimuth) * Math.cos(light.elevation), Math.sin(light.azimuth) * Math.cos(light.elevation), Math.sin(light.elevation)]);
@@ -88,7 +89,7 @@ export async function createRenderer(canvas, photos) {
     for (const t of scene.things) {
       const at = t.front ? [toCamera[0] * t.near * H * 1.4 + across[0] * t.along * H, toCamera[1] * t.near * H * 1.4 + across[1] * t.along * H] : [t.at[0] * H, t.at[1] * H];
       if (t.kind === "mug") {
-        const other = mugMesh(t.seed);
+        const other = mugMesh(t.seed, scene.mug.version);
         const s = (t.size * H) / other.H;
         draws.push({ geometry: other, model: place(at, s, t.turn), colors: other.mug.surface, decoration: t.decoration, footprint: other.radius * s });
       } else {

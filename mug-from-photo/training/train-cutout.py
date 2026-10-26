@@ -136,6 +136,7 @@ def main():
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--synth-share", type=float, default=0.5, help="share of each batch from the synthetic photos")
     ap.add_argument("--max-hidden", type=float, default=0.4, help="leave out synthetic mugs covered more than this")
+    ap.add_argument("--max-synth", type=int, default=8000, help="an even sample of the synthetic photos, so they fit in memory")
     args = ap.parse_args()
     timings, t0 = {}, time.time()
     torch.manual_seed(args.seed)
@@ -151,6 +152,8 @@ def main():
     synth_dir = HERE / "data" / "synth"
     scenes = [json.loads(l) for l in (synth_dir / "scenes.jsonl").read_text().splitlines()] if (synth_dir / "scenes.jsonl").exists() else []
     scenes = [sc for sc in scenes if sc.get("hidden", 0) <= args.max_hidden and sc["visible"] > 0.01]
+    if len(scenes) > args.max_synth:
+        scenes = [scenes[round(i * len(scenes) / args.max_synth)] for i in range(args.max_synth)]
     # Every 20th synthetic photo is held out: a check on clutter and occluders, which the
     # real gold set hardly has. (Gold still decides the best checkpoint.)
     held = [sc for sc in scenes if sc["seed"] % 20 == 0]

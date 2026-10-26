@@ -25,6 +25,7 @@ training/
 │   ├── deepseek.py            DeepSeek v4.1 flash through opencode (a tool-less agent); every call in the token ledger
 │   ├── suggest-queries.py     DeepSeek writes varied search queries (it never supplies licences or links)
 │   ├── screen.py              DeepSeek's first look at a new photo: one whole mug, a usable view? -> screens.jsonl
+│   ├── screens.jsonl          those answers, with tokens and cost per call
 │   ├── review.py              photo beside its outlined mask -> a fixed JSON verdict per mask -> reviews.jsonl
 │   ├── build-labels.py        manifests + checks + reviews + decisions by eye (decisions.jsonl) -> ../labels.jsonl
 │   └── opencode/              the review agent's configuration
@@ -33,7 +34,8 @@ training/
 ├── real-manifest.json     every collected photo: source, licence, credit (in git; the photos are not)
 ├── backgrounds-manifest.json   the same for the background photos
 ├── synth-made.json        how many synthetic photos exist (written by synth/make-synth.mjs)
-├── label-teacher.py       the teacher (BiRefNet-lite via rembg, MIT) labels each photo -> data/real-masks/, real-labels.json
+├── label-teacher.py       the teacher (BiRefNet-lite via rembg, MIT) labels each photo -> data/real-masks/, real-labels.json;
+│                          --source openverse: the screened-usable Openverse photos -> data/openverse-masks/
 ├── real-labels.json       the teacher's statistics per photo, and a flag for likely junk
 ├── real-review.json       photos excluded after review, with the reason
 ├── synth/                 synthetic photos with exact labels: the middle mug among clutter, partly covered
@@ -46,8 +48,10 @@ training/
 │   └── review-sheet.py        a contact sheet with the masks outlined, to check by eye
 ├── train-reading.py       the reading model: photo + mask -> tilt, base/rim points, profile, handle (side, curve,
 │                          size), wall, in one pass; trained on the synthetic truth (synth/targets.mjs)
+├── eval-reading.py        a reading run scored on the YCB rig photos (exact tilt and profile) -> runs/<name>/ycb.json
 ├── train-cutout.py        training on MPS, real and synthetic photos mixed, scored on the gold set (never trained on) -> runs/<name>/
 ├── predict-gold.py        a run's cut-outs of the gold photos, for eval/run-gold.mjs --cutout-dir
+├── overnight.sh           a night's work in order: more synthetic photos, reading r2, labels, cut-out v3, all scored
 ├── export-js.py           a run -> app/models/cutout/ (layers as JSON, weights as float32) + a test reference
 ├── data/                  photos and masks (not in git)
 ├── models/                the teacher's weights (not in git)

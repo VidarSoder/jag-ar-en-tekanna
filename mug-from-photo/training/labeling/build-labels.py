@@ -28,8 +28,8 @@ OUT = TRAINING / "labels.jsonl"
 SOURCES = {
     "real": ("real-manifest.json", "real/{id}.jpg", "real-masks/{id}.png", "teacher: BiRefNet-lite (rembg)"),
     "lvis": ("lvis-manifest.json", "lvis/photos/{id}.jpg", "lvis/masks/{id}.png", "people: LVIS v1 polygons"),
+    "openverse": ("openverse-manifest.json", "openverse/{id}.jpg", "openverse-masks/{id}.png", "teacher: BiRefNet-lite (rembg)"),
 }
-TEACHER_FLAGS = TRAINING / "real-labels.json"
 
 
 def jsonl(path):
@@ -41,7 +41,7 @@ def main():
     for r in jsonl(HERE / "reviews.jsonl"):
         reviews[(r["source"], r["id"], r["mask"])] = r  # the latest review of each mask
     decisions = {(d["source"], d["id"]): d for d in jsonl(HERE / "decisions.jsonl")}
-    flags = json.loads(TEACHER_FLAGS.read_text()) if TEACHER_FLAGS.exists() else {}
+    flags = {src: json.loads((TRAINING / f"{src}-labels.json").read_text()) for src in ("real", "openverse") if (TRAINING / f"{src}-labels.json").exists()}
     records = []
     for source, (manifest, photo, mask, mask_from) in SOURCES.items():
         if not (TRAINING / manifest).exists():
@@ -53,7 +53,7 @@ def main():
             digest = hashlib.sha256((DATA / m).read_bytes()).hexdigest()[:16]
             review = reviews.get((source, e["id"], digest))
             answer = (review or {}).get("answer") or {}
-            auto = (flags.get(e["id"]) or {}).get("flag") if source == "real" else None
+            auto = (flags.get(source, {}).get(e["id"]) or {}).get("flag")
             decision = decisions.get((source, e["id"]))
             if decision:
                 status, reason = decision["status"], f"by eye ({decision.get('by', '?')}): {decision['reason']}"

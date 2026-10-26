@@ -42,6 +42,7 @@ Answer with this JSON object and nothing else:
 # Where each source keeps its photos and masks.
 SOURCES = {
     "real": (TRAINING / "real-manifest.json", lambda e: TRAINING / "data" / "real" / f"{e['id']}.jpg", lambda e: TRAINING / "data" / "real-masks" / f"{e['id']}.png"),
+    "openverse": (TRAINING / "openverse-manifest.json", lambda e: TRAINING / "data" / "openverse" / f"{e['id']}.jpg", lambda e: TRAINING / "data" / "openverse-masks" / f"{e['id']}.png"),
     "lvis": (TRAINING / "lvis-manifest.json", lambda e: TRAINING / "data" / "lvis" / "photos" / f"{e['id']}.jpg", lambda e: TRAINING / "data" / "lvis" / "masks" / f"{e['id']}.png"),
 }
 

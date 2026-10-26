@@ -27,7 +27,7 @@ from torchvision.models import MobileNet_V3_Small_Weights, mobilenet_v3_small
 
 HERE = Path(__file__).resolve().parent
 SYNTH = HERE / "data" / "synth"
-INPUT = 224
+INPUT = 256
 PATH_POINTS = 6
 
 
@@ -50,9 +50,16 @@ def target_vector(t):
     return np.array(v, dtype=np.float32)
 
 
-N_OUT = 1 + 4 + 16 + 1 + 3 + 2 * PATH_POINTS + 2
+N_TARGET = 1 + 4 + 16 + 1 + 3 + 2 * PATH_POINTS + 2
+N_OUT = N_TARGET + 4  # plus the handle's side as a class: none, left, right, front or back
 SLICES = {"tilt": slice(0, 1), "points": slice(1, 5), "profile": slice(5, 21), "wall": slice(21, 22), "has": slice(22, 23),
-          "dir": slice(23, 25), "path": slice(25, 25 + 2 * PATH_POINTS), "size": slice(25 + 2 * PATH_POINTS, N_OUT)}
+          "dir": slice(23, 25), "path": slice(25, 25 + 2 * PATH_POINTS), "size": slice(25 + 2 * PATH_POINTS, N_TARGET), "side": slice(N_TARGET, N_OUT)}
+
+
+def side_class(y):
+    """0 no handle, 1 left, 2 right, 3 towards or away from the camera (cos of its direction near 0)."""
+    cos = y[:, 23]
+    return torch.where(y[:, 22] < 0.5, 0, torch.where(cos < -0.3, 1, torch.where(cos > 0.3, 2, 3)))
 
 
 class ReadingNet(nn.Module):
@@ -146,6 +153,7 @@ def loss_fn(out, y):
     l = l + F.smooth_l1_loss(part(out, "profile"), part(y, "profile"), beta=0.01) * 4
     l = l + F.smooth_l1_loss(part(out, "wall"), part(y, "wall"), beta=0.01)
     l = l + F.binary_cross_entropy_with_logits(out[:, 22].contiguous(), has)
+    l = l + F.cross_entropy(part(out, "side"), side_class(y)) * 2
     hm = has.unsqueeze(1)
     for k, w in (("dir", 2), ("path", 3), ("size", 2)):
         l = l + (F.smooth_l1_loss(part(out, k), part(y, k), beta=0.01, reduction="none") * hm).sum() / hm.sum().clamp(min=1) / (SLICES[k].stop - SLICES[k].start) * w
@@ -163,9 +171,7 @@ def evaluate(net, x, m, y, gen):
         errs["tilt_deg"].append((o[:, 0] - yb[:, 0]).abs() * 180 / math.pi)
         errs["points"].append((o[:, 1:5] - yb[:, 1:5]).abs().mean(1))
         errs["profile"].append(((o[:, 5:21] - yb[:, 5:21]).abs() / yb[:, 5:21].clamp(min=0.05)).mean(1))
-        has = yb[:, 22] > 0.5
-        side = (torch.sign(o[:, 23]) == torch.sign(yb[:, 23])) | (yb[:, 23].abs() < 0.3)
-        errs["side"].append(side[has].float())
+        errs["side"].append((o[:, SLICES["side"]].argmax(1) == side_class(yb)).float())
     net.train()
     return {k: round(float(torch.cat(v).mean()), 4) for k, v in errs.items()}
 
@@ -178,7 +184,11 @@ def main():
     ap.add_argument("--lr", type=float, default=2e-3)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--max-hidden", type=float, default=0.35)
+    ap.add_argument("--input", type=int, default=256, help="input size in pixels")
+    ap.add_argument("--max-scenes", type=int, default=10000, help="an even sample of the scenes, so they fit in memory")
     args = ap.parse_args()
+    global INPUT
+    INPUT = args.input
     torch.manual_seed(args.seed)
     dev = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
     run = HERE / "runs" / args.name
@@ -186,6 +196,8 @@ def main():
     t0 = time.time()
     targets = [json.loads(l) for l in (SYNTH / "targets.jsonl").read_text().splitlines()]
     targets = [t for t in targets if t["hidden"] <= args.max_hidden]
+    if len(targets) > args.max_scenes:
+        targets = [targets[round(i * len(targets) / args.max_scenes)] for i in range(args.max_scenes)]
     held = [t for t in targets if int(t["id"][1:]) % 20 == 0]
     train = [t for t in targets if int(t["id"][1:]) % 20 != 0]
     x, m, y = (a.to(dev) for a in load(train))
@@ -208,7 +220,7 @@ def main():
         if step % 500 == 0 or step == args.steps:
             e = evaluate(net, hx, hm, hy, gen)
             history.append({"step": step, "loss": round(float(loss), 4), **e, "seconds": round(time.time() - t_train)})
-            print(f"step {step:5d}  loss {float(loss):.3f}  tilt ±{e['tilt_deg']:.1f}°  points {100 * e['points']:.1f}%  profile {100 * e['profile']:.1f}%  handle side {100 * e['side']:.0f}%  ({time.time() - t_train:.0f} s)", flush=True)
+            print(f"step {step:5d}  loss {float(loss):.3f}  tilt ±{e['tilt_deg']:.1f}°  points {100 * e['points']:.1f}%  profile {100 * e['profile']:.1f}%  handle side (none/left/right/front-back) {100 * e['side']:.0f}%  ({time.time() - t_train:.0f} s)", flush=True)
             if best is None or e["tilt_deg"] + 100 * e["profile"] < best:
                 best = e["tilt_deg"] + 100 * e["profile"]
                 torch.save(net.state_dict(), run / "model.pt")
