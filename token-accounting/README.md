@@ -1,0 +1,80 @@
+# Token accounting
+
+Records every model request made on this project (exact token counts per
+category, the exact model id, and the provider's request id) in an
+append-only, hash-chained ledger that a third party can verify.
+
+## Start here
+
+| I want to… | Read |
+|---|---|
+| know the rules every commit and every agent must follow | [docs/rules.md](docs/rules.md) |
+| understand an entry in the ledger | [docs/ledger-format.md](docs/ledger-format.md) |
+| check the ledger without trusting this code | [docs/third-party-verification.md](docs/third-party-verification.md) |
+| see how usage gets recorded | [How recording works](#how-recording-works), below |
+
+## Layout
+
+```
+token-accounting/
+├── README.md                  this file
+├── policy.json                switches the commit rules on (removing it is itself a violation)
+├── records/
+│   └── token-ledger.jsonl     the ledger: one hash-chained JSON entry per line
+├── bin/
+│   └── tokenledger            command-line entry point
+├── tokenledger/               the Python package (standard library only)
+│   ├── cli.py                 commands: sync, record, report, verify, verify-history, doctor, …
+│   ├── ledger.py              the hash chain: append, parse, verify
+│   ├── providers.py           maps each provider's usage object to the common token fields
+│   ├── layout.py              where every file lives
+│   ├── sources/
+│   │   └── claude_code.py     reads usage from Claude Code session transcripts
+│   └── enforcement/
+│       ├── commit_rules.py    per-commit rules C1–C5, commit trailers, verify-history
+│       └── agent_guard.py     blocks agent tool calls that would bypass the ledger
+├── docs/                      rules, ledger format, third-party verification
+└── tests/
+```
+
+Wiring outside this folder, kept at the locations the tools require:
+
+| File | Does |
+|---|---|
+| `.claude/settings.json` | Claude Code hooks: record usage after every turn and subagent, run the agent guard, check setup at session start |
+| `.githooks/pre-commit` | sync and verify the ledger, stage it |
+| `.githooks/commit-msg` | add the `Token-*` trailers |
+| `.gitattributes` | merge driver for the ledger |
+| `.github/workflows/checks.yml` | CI: `verify`, `verify-history`, tests |
+
+## Commands
+
+```bash
+token-accounting/bin/tokenledger report                 # tokens per provider/model
+token-accounting/bin/tokenledger report --by day        # or: session, source; --format json|csv
+token-accounting/bin/tokenledger verify --transcripts   # integrity, and completeness vs transcripts on disk
+token-accounting/bin/tokenledger verify-history         # every commit follows the rules
+token-accounting/bin/tokenledger doctor --fix           # repair this clone's git setup
+python3 -m unittest discover -s token-accounting/tests -t token-accounting
+```
+
+## How recording works
+
+| Source | How it gets in | When |
+|---|---|---|
+| Claude Code sessions in this repo (main agent and subagents, any model) | hooks in `.claude/settings.json` run `tokenledger hook` | after every turn (`Stop`), every subagent (`SubagentStop`), and at `SessionEnd` |
+| Same, as a backstop | `.githooks/pre-commit` runs `sync` + `verify` | every commit |
+| Code in this project that calls a model | `tokenledger.record_usage(provider, model, usage, request_id=...)` | right after each call |
+| Anything else | `tokenledger record --provider … --model … --usage-json '…'` | when the call is made |
+
+Claude Code transcripts are read from `~/.claude/projects/<encoded repo path>*/`,
+which covers sessions started in this repo and in worktrees inside it. Two
+quirks of those transcripts are handled explicitly:
+
+- One API response is written as several lines sharing one message id, and only
+  the last carries the final output count. The ledger keeps the final count.
+- Resumed or forked sessions copy earlier messages into new files. A message id
+  is counted once, however many files it appears in.
+
+Lines with model `<synthetic>` are made locally by Claude Code without a model
+call, and are not usage.

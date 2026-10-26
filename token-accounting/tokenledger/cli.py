@@ -9,12 +9,14 @@ import subprocess
 import sys
 import uuid
 
-from . import claude_code, guard, normalize, policy
+from . import layout, providers
+from .enforcement import agent_guard, commit_rules
+from .sources import claude_code
 from .ledger import Ledger, LedgerError, canonical, latest_by_key, verify
-from .normalize import renormalize
+from .providers import renormalize
 
-REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_LEDGER = os.path.join("audit", "token-ledger.jsonl")
+REPO_ROOT = layout.REPO_ROOT
+DEFAULT_LEDGER = layout.LEDGER_PATH
 COLUMNS = ("requests", "input", "cache_creation_input", "cache_read_input", "output", "reasoning", "total")
 
 
@@ -78,7 +80,7 @@ def cmd_hook(args, ledger):
 def cmd_record(args, ledger):
     if args.usage_json is not None:
         raw = json.loads(args.usage_json)
-        rule = args.normalizer or (args.provider if args.provider in normalize.RULES else "generic")
+        rule = args.normalizer or (args.provider if args.provider in providers.RULES else "generic")
     else:
         raw = {f: getattr(args, f) for f in ("input", "output", "cache_creation_input", "cache_read_input", "reasoning")}
         rule = "generic"
@@ -90,7 +92,7 @@ def cmd_record(args, ledger):
         "model": args.model,
         "occurred_at": args.occurred_at,
         "request_id": args.request_id,
-        "tokens": normalize.normalize(rule, raw),
+        "tokens": providers.normalize(rule, raw),
         "raw_usage": raw,
         "normalizer": rule,
         "source": {"tool": args.tool, "note": args.note},
@@ -231,7 +233,7 @@ def cmd_merge_driver(args, ledger):
 GIT_CONFIG = {
     "core.hooksPath": ".githooks",
     "merge.tokenledger.name": "token ledger union with re-chaining",
-    "merge.tokenledger.driver": "python3 bin/tokenledger merge-driver %O %A %B",
+    "merge.tokenledger.driver": f"python3 {layout.CLI_PATH} merge-driver %O %A %B",
 }
 
 
@@ -243,14 +245,14 @@ def cmd_install(args, ledger):
 
 
 def cmd_commit_msg(args, ledger):
-    policy.write_commit_msg(args.file, args.repo)
+    commit_rules.write_commit_msg(args.file, args.repo)
 
 
 def cmd_verify_history(args, ledger):
-    problems, checked = policy.verify_history(args.repo, args.rev)
+    problems, checked = commit_rules.verify_history(args.repo, args.rev)
     for p in problems:
         print("FAIL", p)
-    print(f"{checked} commit(s) checked under {policy.POLICY_PATH}")
+    print(f"{checked} commit(s) checked under the commit rules")
     print("OK" if not problems else f"{len(problems)} problem(s)")
     return 1 if problems else 0
 
@@ -264,8 +266,8 @@ def doctor_problems(repo):
     for hook in ("pre-commit", "commit-msg"):
         if not os.access(os.path.join(repo, ".githooks", hook), os.X_OK):
             problems.append(f".githooks/{hook} is missing or not executable")
-    if not os.path.exists(os.path.join(repo, policy.POLICY_PATH)):
-        problems.append(f"{policy.POLICY_PATH} is missing")
+    if not os.path.exists(os.path.join(repo, layout.POLICY_PATH)):
+        problems.append(f"{layout.POLICY_PATH} is missing")
     return problems
 
 
@@ -297,7 +299,7 @@ def cmd_guard(args, ledger):
         payload = json.load(sys.stdin)
     except ValueError:
         return 0
-    reason = guard.check(payload)
+    reason = agent_guard.check(payload)
     if reason:
         print(f"Blocked by this project's token ledger rules (see CLAUDE.md): {reason}", file=sys.stderr)
         return 2
@@ -322,7 +324,7 @@ def main(argv=None):
     s.add_argument("--provider", required=True, help="e.g. anthropic, openai, google, mistral")
     s.add_argument("--model", required=True, help="exact model id as returned by the provider")
     s.add_argument("--usage-json", help="the provider's usage object, verbatim")
-    s.add_argument("--normalizer", choices=sorted(normalize.RULES), help="rule for --usage-json (default: by provider)")
+    s.add_argument("--normalizer", choices=sorted(providers.RULES), help="rule for --usage-json (default: by provider)")
     for f in ("input", "output", "cache-creation-input", "cache-read-input", "reasoning"):
         s.add_argument(f"--{f}", type=int, default=0)
     s.add_argument("--request-id", help="provider request id; used as the dedupe key")
@@ -354,7 +356,7 @@ def main(argv=None):
     s.add_argument("--quiet", action="store_true")
     s.set_defaults(fn=cmd_install)
 
-    s = sub.add_parser("verify-history", help="check every commit against the hard rules in audit/policy.json")
+    s = sub.add_parser("verify-history", help="check every commit against the hard rules (docs/rules.md)")
     s.add_argument("--rev", default="HEAD")
     s.set_defaults(fn=cmd_verify_history)
 

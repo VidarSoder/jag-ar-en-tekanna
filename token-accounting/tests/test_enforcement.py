@@ -4,11 +4,12 @@ import subprocess
 import tempfile
 import unittest
 
-from tokenledger import guard
 from tokenledger.cli import REPO_ROOT
-from tokenledger.policy import verify_history
+from tokenledger.enforcement import agent_guard
+from tokenledger.enforcement.commit_rules import verify_history
 
-SETUP = ["bin", "tokenledger", ".githooks", ".claude/settings.json", ".gitattributes", "audit/policy.json"]
+SETUP = ["token-accounting/bin", "token-accounting/tokenledger", "token-accounting/policy.json",
+         "token-accounting/README.md", ".githooks", ".claude/settings.json", ".gitattributes"]
 ENV = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
        "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
        "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid"}
@@ -38,7 +39,7 @@ class HistoryTests(unittest.TestCase):
         return self.git("-c", "core.hooksPath=/dev/null", *args)
 
     def tl(self, *args):
-        return subprocess.run(["python3", os.path.join(self.repo, "bin", "tokenledger"), *args],
+        return subprocess.run(["python3", os.path.join(self.repo, "token-accounting", "bin", "tokenledger"), *args],
                               env=ENV, check=True, capture_output=True, text=True)
 
     def record(self, key, output):
@@ -47,10 +48,23 @@ class HistoryTests(unittest.TestCase):
     def problems(self):
         return verify_history(self.repo)[0]
 
-    def add_file(self, name):
-        with open(os.path.join(self.repo, name), "w") as f:
+    def add_file(self, name, folder="token-accounting"):
+        path = os.path.join(folder, name)
+        with open(os.path.join(self.repo, path), "w") as f:
             f.write(name)
-        self.git("add", name)
+        self.git("add", path)
+
+    def test_structure_rule_blocks_files_at_root_and_unreadable_folders(self):
+        for name, folder in [("stray.py", ""), ("README.md", "My_Part")]:
+            os.makedirs(os.path.join(self.repo, folder), exist_ok=True)
+            self.add_file(name, folder)
+            with self.assertRaises(subprocess.CalledProcessError) as err:
+                self.git("commit", "-qm", "x")
+            self.assertIn("structure:", err.exception.stderr)
+            self.git("rm", "-q", "--cached", os.path.join(folder, name))
+        os.makedirs(os.path.join(self.repo, "billing"))
+        self.add_file("README.md", "billing")
+        self.git("commit", "-qm", "billing part")
 
     def test_hooked_commits_pass_and_carry_trailers(self):
         self.record("second", 5)
@@ -78,12 +92,12 @@ class HistoryTests(unittest.TestCase):
         self.git("rm", "-q", ".githooks/commit-msg")
         self.git_unhooked("commit", "-qm", "drop hook")
         self.assertTrue(any("(C2)" in p for p in self.problems()))
-        self.git("rm", "-q", "audit/policy.json")
+        self.git("rm", "-q", "token-accounting/policy.json")
         self.git_unhooked("commit", "-qm", "drop policy")
         self.assertTrue(any("(C1)" in p for p in self.problems()))
 
     def test_rewritten_ledger_fails_append_only_rule(self):
-        path = os.path.join(self.repo, "audit", "token-ledger.jsonl")
+        path = os.path.join(self.repo, "token-accounting", "records", "token-ledger.jsonl")
         with open(path) as f:
             lines = f.readlines()
         with open(path, "w") as f:
@@ -102,7 +116,7 @@ class HistoryTests(unittest.TestCase):
 
 class GuardTests(unittest.TestCase):
     def blocked(self, tool, **inp):
-        return guard.check({"tool_name": tool, "tool_input": inp}) is not None
+        return agent_guard.check({"tool_name": tool, "tool_input": inp}) is not None
 
     def test_blocks_bypasses(self):
         for cmd in ["git commit --no-verify -m x", "git commit -nm x", "git -C . commit -an -m x",
@@ -120,7 +134,7 @@ class GuardTests(unittest.TestCase):
         for cmd in ["git commit -m 'add feature'", "git commit -am 're-enable the -x flag'", "git push origin main",
                     "git config --get core.hooksPath", "git merge feature", "git commit --amend --no-edit",
                     "cat audit/token-ledger.jsonl", "jq -c . audit/token-ledger.jsonl 2>/dev/null",
-                    "bin/tokenledger report", "git log -p audit/token-ledger.jsonl", "git pull --rebase=false"]:
+                    "token-accounting/bin/tokenledger report", "git mv audit/token-ledger.jsonl records/", "git log -p audit/token-ledger.jsonl", "git pull --rebase=false"]:
             self.assertFalse(self.blocked("Bash", command=cmd), cmd)
         self.assertFalse(self.blocked("Edit", file_path="/r/tokenledger/cli.py"))
 

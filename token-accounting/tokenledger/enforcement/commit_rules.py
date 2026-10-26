@@ -1,6 +1,8 @@
-"""Hard rules every commit must satisfy once `audit/policy.json` is in the tree.
+"""Hard rules every commit must satisfy once the policy file is in the tree.
 
-From the first commit that contains the policy file, every descendant commit must:
+From the first commit that contains the policy file (token-accounting/policy.json,
+or audit/policy.json before the move into token-accounting/), every descendant
+commit must:
 
   C1  keep the policy file
   C2  contain the full monitoring setup (ledger, git hooks, Claude Code hooks, merge driver)
@@ -15,23 +17,35 @@ From the first commit that contains the policy file, every descendant commit mus
 
 import subprocess
 
-from .ledger import TOKEN_FIELDS, LedgerError, latest_by_key, parse, verify
-from .normalize import renormalize
+from .. import layout
+from ..ledger import TOKEN_FIELDS, LedgerError, latest_by_key, parse, verify
+from ..providers import renormalize
 
-LEDGER_PATH = "audit/token-ledger.jsonl"
-POLICY_PATH = "audit/policy.json"
 TRAILER_PREFIXES = ("Token-Ledger-", "Token-Usage:")
+CLAUDE_HOOKS = ['"Stop"', '"SubagentStop"', '"SessionEnd"', '"SessionStart"', '"PreToolUse"',
+                'tokenledger\\" hook', 'tokenledger\\" guard', 'tokenledger\\" doctor']
+GIT_HOOKS = {".githooks/pre-commit": ["tokenledger sync", "tokenledger verify"],
+             ".githooks/commit-msg": ["tokenledger commit-msg"]}
 
-# File -> snippets it must contain for the setup to count as in place (C2).
-REQUIRED_SETUP = {
-    LEDGER_PATH: [],
-    ".gitattributes": ["audit/token-ledger.jsonl merge=tokenledger"],
-    ".githooks/pre-commit": ["tokenledger sync", "tokenledger verify"],
-    ".githooks/commit-msg": ["tokenledger commit-msg"],
-    ".claude/settings.json": ['"Stop"', '"SubagentStop"', '"SessionEnd"', '"SessionStart"', '"PreToolUse"',
-                              'tokenledger\\" hook', 'tokenledger\\" guard', 'tokenledger\\" doctor'],
-    "bin/tokenledger": ["tokenledger.cli"],
-}
+# Every layout the setup has had, newest first. A commit is held to the layout its
+# policy file is found in, so commits from before a reorganization stay valid.
+# `setup` maps file -> snippets it must contain for the setup to count as in place (C2).
+LAYOUTS = [
+    {
+        "ledger": layout.LEDGER_PATH,
+        "policy": layout.POLICY_PATH,
+        "setup": {layout.LEDGER_PATH: [], layout.CLI_PATH: ["tokenledger.cli"],
+                  ".gitattributes": [f"{layout.LEDGER_PATH} merge=tokenledger"],
+                  ".claude/settings.json": CLAUDE_HOOKS, **GIT_HOOKS},
+    },
+    {   # before everything moved into token-accounting/
+        "ledger": "audit/token-ledger.jsonl",
+        "policy": "audit/policy.json",
+        "setup": {"audit/token-ledger.jsonl": [], "bin/tokenledger": ["tokenledger.cli"],
+                  ".gitattributes": ["audit/token-ledger.jsonl merge=tokenledger"],
+                  ".claude/settings.json": CLAUDE_HOOKS, **GIT_HOOKS},
+    },
+]
 
 
 def git(repo, *args, check=True, input=None):
@@ -39,6 +53,23 @@ def git(repo, *args, check=True, input=None):
     if check and p.returncode != 0:
         raise LedgerError(f"git {' '.join(args)} failed: {p.stderr.decode(errors='replace').strip()}")
     return p.stdout if p.returncode == 0 else None
+
+
+def find_layout(repo, rev):
+    """The layout whose policy file is in `rev` ("" means the index), or None if no policy is in force."""
+    for lay in LAYOUTS:
+        if git(repo, "cat-file", "-e", f"{rev}:{lay['policy']}", check=False) is not None:
+            return lay
+    return None
+
+
+def find_ledger(repo, rev):
+    """The ledger's bytes in `rev` ("" means the index), wherever that commit kept it, or None."""
+    for lay in LAYOUTS:
+        data = git(repo, "show", f"{rev}:{lay['ledger']}", check=False)
+        if data is not None:
+            return data
+    return None
 
 
 def totals_by_model(entries):
@@ -67,12 +98,13 @@ def token_trailers(repo, message):
 
 def write_commit_msg(msg_path, repo):
     """commit-msg hook: replace any Token-* trailers with ones matching the staged ledger (C5)."""
-    if git(repo, "cat-file", "-e", f":{POLICY_PATH}", check=False) is None:
+    lay = find_layout(repo, "")
+    if lay is None:
         return  # policy not in force for this commit
-    data = git(repo, "show", f":{LEDGER_PATH}", check=False)
+    data = git(repo, "show", f":{lay['ledger']}", check=False)
     if data is None:
-        raise LedgerError(f"{LEDGER_PATH} is not staged; the policy requires it in every commit")
-    entries = parse(data, LEDGER_PATH)
+        raise LedgerError(f"{lay['ledger']} is not staged; the policy requires it in every commit")
+    entries = parse(data, lay["ledger"])
     problems = verify(entries, renormalize)
     if problems:
         raise LedgerError("staged ledger fails verification:\n  " + "\n  ".join(problems))
@@ -86,9 +118,9 @@ def write_commit_msg(msg_path, repo):
         f.write(git(repo, *args, input=message.encode()))
 
 
-def setup_problems(repo, commit):
+def setup_problems(repo, commit, lay):
     problems = []
-    for path, snippets in REQUIRED_SETUP.items():
+    for path, snippets in lay["setup"].items():
         blob = git(repo, "show", f"{commit}:{path}", check=False)
         if blob is None:
             problems.append(f"missing {path}")
@@ -105,18 +137,18 @@ def verify_history(repo, rev="HEAD"):
     for row in graph:
         commit, *parents = row.split()
         short = commit[:10]
-        data = git(repo, "show", f"{commit}:{LEDGER_PATH}", check=False)
-        ledgers[commit] = data
-        enforced[commit] = git(repo, "cat-file", "-e", f"{commit}:{POLICY_PATH}", check=False) is not None
+        data = ledgers[commit] = find_ledger(repo, commit)
+        lay = find_layout(repo, commit)
+        enforced[commit] = lay is not None
         if any(enforced[p] for p in parents) and not enforced[commit]:
-            problems.append(f"{short}: removes {POLICY_PATH} (C1)")
+            problems.append(f"{short}: removes the policy file (C1)")
         if data is None:
             if any(ledgers[p] is not None for p in parents):
-                problems.append(f"{short}: removes {LEDGER_PATH}")
+                problems.append(f"{short}: removes the ledger")
             continue
 
         try:
-            entries = parse(data, f"{short}:{LEDGER_PATH}")
+            entries = parse(data, f"{short}:ledger")
         except LedgerError as e:
             problems.append(f"{short}: {e} (C3)")
             continue
@@ -133,7 +165,7 @@ def verify_history(repo, rev="HEAD"):
         if not enforced[commit]:
             continue
         checked += 1
-        problems += [f"{short}: {p} (C2)" for p in setup_problems(repo, commit)]
+        problems += [f"{short}: {p} (C2)" for p in setup_problems(repo, commit, lay)]
         message = git(repo, "show", "-s", "--format=%B", commit)
         if token_trailers(repo, message) != expected_trailers(entries):
             problems.append(f"{short}: Token-* trailers missing or do not match the ledger in this commit (C5)")

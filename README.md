@@ -1,39 +1,28 @@
 # Jag är en tekanna
 
-## Token usage ledger
+## Parts
 
-Every model request made on this project is recorded (token counts per
-category, exact model id, provider request id) in
-[`audit/token-ledger.jsonl`](audit/token-ledger.jsonl), an append-only,
-hash-chained log. See [AUDIT.md](AUDIT.md) for the hard rules, the format, and
-how a third party can verify it. [CLAUDE.md](CLAUDE.md) holds the same rules for agents.
+| Folder | What it is |
+|---|---|
+| [`token-accounting/`](token-accounting/README.md) | Exact, auditable record of every token spent on this project and which model spent it |
 
-Every commit must keep the monitoring set up and carry `Token-*` trailers
-matching its ledger. `bin/tokenledger verify-history` checks this for the whole
-history, and CI runs it on every push.
+Each part has its own README with its layout and commands. The rules for how
+the repository is organized and how tokens are accounted for are in
+[CLAUDE.md](CLAUDE.md).
 
-Setup, once per clone:
+## Repository wiring
 
-```bash
-bin/tokenledger install
-```
+| Path | Does |
+|---|---|
+| `.claude/settings.json` | Claude Code hooks (token recording, agent guard, setup check) |
+| `.githooks/` | git hooks: structure check, ledger sync and verify, commit trailers |
+| `.github/workflows/checks.yml` | CI: structure check, token-accounting checks, tests |
+| `.gitattributes` | merge driver for the token ledger |
 
-Day to day:
-
-```bash
-bin/tokenledger report               # tokens per model
-bin/tokenledger report --by day      # or: session, source; --format json|csv
-bin/tokenledger verify --transcripts # check integrity and completeness
-bin/tokenledger verify-history       # check every commit follows the rules
-```
-
-Claude Code sessions are recorded automatically via the hooks in
-`.claude/settings.json`. For any other model or provider:
+## Setup, once per clone
 
 ```bash
-bin/tokenledger record --provider openai --model gpt-5 --request-id <id> --usage-json '<usage object>'
+token-accounting/bin/tokenledger install
 ```
 
-or from Python: `tokenledger.record_usage(provider, model, usage, request_id=...)`.
-
-Only the Python 3 standard library is used. Tests: `python3 -m unittest discover tests`.
+Claude Code sessions do this automatically at session start.

@@ -1,0 +1,19 @@
+#!/bin/sh
+# Hard rule (CLAUDE.md, "Folder structure"): the repo root holds only project-wide files
+# and tool wiring; every part of the project lives in its own kebab-case folder with a README.md.
+# Checks what is staged, so it runs before every commit and in CI.
+
+fail=0
+for entry in $(git ls-files | cut -d/ -f1 | sort -u); do
+  case "$entry" in
+    README.md | CLAUDE.md | .claude | .githooks | .github | .gitattributes | .gitignore) continue ;;
+  esac
+  if ! git ls-files --error-unmatch "$entry/README.md" >/dev/null 2>&1; then
+    echo "structure: '$entry' is at the repo root; put it in a part's folder, or make it a folder with a README.md" >&2
+    fail=1
+  elif ! echo "$entry" | grep -Eq '^[a-z0-9]+(-[a-z0-9]+)*$'; then
+    echo "structure: folder '$entry' must be named in kebab-case (e.g. token-accounting)" >&2
+    fail=1
+  fi
+done
+exit $fail

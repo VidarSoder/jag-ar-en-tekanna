@@ -112,7 +112,7 @@ def genesis_record():
         "note": (
             "Token usage ledger. One JSON entry per line, hash-chained with SHA-256 over "
             "canonical JSON (sorted keys, no whitespace, UTF-8) excluding the 'hash' field. "
-            "See AUDIT.md for field definitions and verification steps."
+            "See token-accounting/docs/ledger-format.md for field definitions and verification steps."
         ),
         "token_fields": list(TOKEN_FIELDS),
     }

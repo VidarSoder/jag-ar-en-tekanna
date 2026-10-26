@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "enforced": true,
+  "rules": "token-accounting/docs/rules.md",
+  "note": "From the first commit containing this file, every commit must pass `token-accounting/bin/tokenledger verify-history`. Removing this file is itself a violation."
+}

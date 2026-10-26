@@ -18,7 +18,7 @@ import json
 import os
 import re
 
-from . import normalize
+from .. import providers
 
 PROJECTS_DIR = os.path.expanduser("~/.claude/projects")
 # Records Claude Code makes up locally (e.g. interruption notices) without calling a model.
@@ -72,7 +72,7 @@ def read_file(path, projects_dir=None):
                 "occurred_at": r.get("timestamp"),
                 "request_id": r.get("requestId"),
                 "message_id": msg_id,
-                "tokens": normalize.anthropic(usage),
+                "tokens": providers.anthropic(usage),
                 "raw_usage": usage,
                 "normalizer": "anthropic",
                 "source": {

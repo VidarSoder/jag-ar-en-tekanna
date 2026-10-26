@@ -10,7 +10,7 @@ For code in this project that calls a model directly, record every response:
 import os
 import uuid
 
-from . import normalize
+from . import providers
 from .ledger import Ledger, LedgerError
 
 __all__ = ["record_usage", "Ledger", "LedgerError"]
@@ -21,7 +21,7 @@ def record_usage(provider, model, usage, request_id=None, normalizer=None, occur
     """Append one model response's usage to the ledger and return its normalized tokens."""
     from .cli import DEFAULT_LEDGER, REPO_ROOT, load_verified
 
-    rule = normalizer or (provider if provider in normalize.RULES else "generic")
+    rule = normalizer or (provider if provider in providers.RULES else "generic")
     rec = {
         "kind": "usage",
         "key": f"{provider}:{request_id}" if request_id else f"{provider}:app:{uuid.uuid4()}",
@@ -29,7 +29,7 @@ def record_usage(provider, model, usage, request_id=None, normalizer=None, occur
         "model": model,
         "occurred_at": occurred_at,
         "request_id": request_id,
-        "tokens": normalize.normalize(rule, usage),
+        "tokens": providers.normalize(rule, usage),
         "raw_usage": usage,
         "normalizer": rule,
         "source": {"tool": tool},

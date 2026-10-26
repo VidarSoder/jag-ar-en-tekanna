@@ -1,0 +1,60 @@
+# Ledger format (schema v1)
+
+[`records/token-ledger.jsonl`](../records/token-ledger.jsonl) has one JSON object
+per line. Entries are never changed; new ones are only appended.
+
+## Fields on every entry
+
+| Field | Meaning |
+|---|---|
+| `v` | schema version (1) |
+| `seq` | 0, 1, 2, … with no gaps |
+| `prev` | `hash` of the previous entry (64 zeros for entry 0) |
+| `hash` | SHA-256 of this entry's canonical JSON with the `hash` field removed |
+| `recorded_at` | UTC time the entry was written |
+| `kind` | `genesis` (entry 0 only), `usage`, or `amend` |
+
+The genesis entry's `note` points to `AUDIT.md`, which is where these documents
+were before they moved into `token-accounting/docs/`. The entry can't change,
+so the note stays.
+
+## Fields on `usage` and `amend` entries
+
+| Field | Meaning |
+|---|---|
+| `key` | dedupe key, e.g. `anthropic:msg_…`; each key has exactly one `usage` entry |
+| `provider`, `model` | who served the request, and the exact model id they reported |
+| `occurred_at` | when the request happened, as reported by the source |
+| `request_id`, `message_id` | provider identifiers, usable to reconcile with provider billing |
+| `tokens` | normalized counts, see below |
+| `raw_usage` | the provider's usage object, verbatim |
+| `normalizer` | the rule in `providers.py` (`anthropic`, `openai`, `generic`) that turned `raw_usage` into `tokens` |
+| `source` | what made the request: `claude-code` with version, session id and subagent id; or a tool name |
+| `evidence` | for transcript entries: file (relative to `~/.claude/projects`), line number, and SHA-256 of that exact line |
+| `amends` | (`amend` only) `seq` of the entry it supersedes; the newest entry per key is the one in force |
+| `merged_from` | (only after a branch merge) `seq` and `hash` of the entry on the other branch it came from |
+
+## Token fields
+
+All are non-negative integers.
+
+| Field | Counts |
+|---|---|
+| `input` | uncached input tokens |
+| `cache_creation_input` | input tokens written to a prompt cache |
+| `cache_read_input` | input tokens read from a prompt cache |
+| `output` | output tokens, *including* reasoning/thinking |
+| `reasoning` | reasoning/thinking tokens, a subset of `output`; never add it to a total |
+
+Total tokens processed = `input + cache_creation_input + cache_read_input + output`.
+Providers price these categories differently, so reports keep them apart.
+
+An `amend` is written only when a later read of the same request shows a larger
+final count (e.g. the ledger was synced while a response was still streaming).
+
+## Branches and merges
+
+Each branch's ledger is its own valid chain. The merge driver (registered by
+`tokenledger install`) keeps our side's chain unchanged and appends any request
+only the other side recorded, re-chained, with `merged_from` pointing to the
+original entry. The original entries stay in that branch's history.

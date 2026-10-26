@@ -1,11 +1,18 @@
-name: token-ledger
+name: checks
 
 on:
   push:
   pull_request:
 
 jobs:
-  verify:
+  structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Folder structure rules (CLAUDE.md)
+        run: .githooks/check-structure
+
+  token-accounting:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,11 +21,11 @@ jobs:
           # For pull requests, check the branch's own commits, not GitHub's synthetic merge commit.
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Ledger integrity
-        run: python3 bin/tokenledger verify
+        run: python3 token-accounting/bin/tokenledger verify
       - name: Every commit follows the hard rules
-        run: python3 bin/tokenledger verify-history
+        run: python3 token-accounting/bin/tokenledger verify-history
       - name: Tests
         run: |
           git config --global user.name ci
           git config --global user.email ci@example.invalid
-          python3 -m unittest discover tests
+          python3 -m unittest discover -s token-accounting/tests -t token-accounting

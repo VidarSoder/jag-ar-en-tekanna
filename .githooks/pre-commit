@@ -1,6 +1,8 @@
 #!/bin/sh
-# Every commit carries the ledger up to date and verified.
+# Repo-wide pre-commit. Every part of the project that needs a commit-time check adds it here.
 set -e
-python3 bin/tokenledger sync --quiet
-python3 bin/tokenledger verify --quiet
-git add audit/token-ledger.jsonl
+.githooks/check-structure
+# token-accounting: every commit carries the ledger up to date and verified.
+python3 token-accounting/bin/tokenledger sync --quiet
+python3 token-accounting/bin/tokenledger verify --quiet
+git add token-accounting/records/token-ledger.jsonl

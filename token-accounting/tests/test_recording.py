@@ -6,9 +6,10 @@ import shutil
 import tempfile
 import unittest
 
-from tokenledger import claude_code, normalize, record_usage
+from tokenledger import providers, record_usage
 from tokenledger.cli import cmd_merge_driver, main, updates_for
 from tokenledger.ledger import Ledger, LedgerError, canonical, verify
+from tokenledger.sources import claude_code
 
 
 def assistant(msg_id, output, model="claude-opus-5-5", ts="2026-10-26T10:00:00Z", **extra):
@@ -173,10 +174,10 @@ class OtherProviderTests(Base):
     def test_openai_usage_normalized(self):
         usage = {"prompt_tokens": 1000, "completion_tokens": 300,
                  "prompt_tokens_details": {"cached_tokens": 600}, "completion_tokens_details": {"reasoning_tokens": 200}}
-        self.assertEqual(normalize.openai(usage),
+        self.assertEqual(providers.openai(usage),
                          {"input": 400, "output": 300, "cache_creation_input": 0, "cache_read_input": 600, "reasoning": 200})
         responses_api = {"input_tokens": 50, "output_tokens": 9, "input_tokens_details": {"cached_tokens": 0}}
-        self.assertEqual(normalize.openai(responses_api)["input"], 50)
+        self.assertEqual(providers.openai(responses_api)["input"], 50)
 
     def test_record_cli_and_duplicate_key_refused(self):
         code, _ = self.run_cli("record", "--provider", "openai", "--model", "gpt-5", "--request-id", "r1",
