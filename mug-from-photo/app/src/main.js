@@ -49,6 +49,7 @@ async function fromPhoto(source, name) {
   progress("read", 0);
   const reading = await readInWorker(photo, (s, f) => !stale() && progress(s, f));
   if (stale()) return;
+  stamp(reading.status === "mug");
   if (reading.status !== "mug") {
     $("status").classList.remove("on");
     $("photo").hidden = true;
@@ -92,6 +93,19 @@ async function reveal(gen) {
 
 const SIZE_MM = 80; // the longest side when printed; the files can be scaled in any slicer
 const seconds = (ms) => `${num(ms / 1000, 1)} s`;
+
+// Mugg! or Inte mugg!, for a moment.
+let stampTimer = 0;
+function stamp(yes) {
+  const el = $("stamp");
+  el.className = `stamp ${yes ? "yes" : "no"}`;
+  el.querySelector("b").textContent = yes ? "✓" : "✕";
+  el.querySelector("span").textContent = yes ? "Mugg!" : "Inte mugg!";
+  el.getBoundingClientRect();
+  el.classList.add("show");
+  clearTimeout(stampTimer);
+  stampTimer = setTimeout(() => el.classList.remove("show"), yes ? 1600 : 2600);
+}
 
 function notice(text) {
   $("notice-text").textContent = `${text[0].toUpperCase()}${text.slice(1)}.`;

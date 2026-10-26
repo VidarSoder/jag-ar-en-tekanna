@@ -1,4 +1,6 @@
-# Mug from photo
+# Mug from photo (SeeMugg)
+
+The app is called **SeeMugg**: mug or not mug, in the spirit of a certain hot dog app.
 
 One side-on photo of a mug in, a 3D model out that can be **3D printed** at a good
 size. It is built, shown and kept entirely in the browser, as a static site with no

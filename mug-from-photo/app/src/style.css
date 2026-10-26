@@ -38,8 +38,10 @@ a { color: inherit; }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .brand p { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .logo { width: 34px; height: 34px; flex: none; }
-.logo rect { fill: var(--ink); }
-.logo path { fill: none; stroke: var(--on-ink); stroke-width: 2; stroke-linejoin: round; }
+.logo rect { fill: #e5432f; } /* ketchup and mustard: SeeMugg, not hotdog */
+.logo path { fill: none; stroke: #ffd447; stroke-linecap: round; stroke-linejoin: round; }
+.logo .cup { stroke-width: 2.2; }
+.logo .zig { stroke-width: 1.6; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; transition: transform 0.12s; }
 .btn:active { transform: scale(0.97); }
@@ -55,6 +57,9 @@ a { color: inherit; }
 .view { position: relative; min-height: 0; container: view / size; }
 #viewer { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 #viewer:active { cursor: grabbing; }
+/* While a new photo is read, the last mug and its size step back. */
+#viewer, .spec { transition: opacity 0.3s; }
+.busy #viewer, .busy .spec.on { opacity: 0; }
 
 .empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); pointer-events: none; transition: opacity 0.3s; }
 .busy .empty, .has-mug .empty { opacity: 0; }
@@ -65,6 +70,7 @@ a { color: inherit; }
 
 .status { position: absolute; left: 50%; top: 14px; width: 210px; display: grid; grid-template-columns: minmax(0, 1fr) 4.5ch; column-gap: 10px; align-items: center; padding: 7px 12px 8px; border-radius: 12px; background: var(--surface); box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), inset 0 0 0 1px var(--line); font-size: 13px; font-weight: 550; opacity: 0; transform: translate(-50%, -4px); transition: opacity 0.25s, transform 0.25s; pointer-events: none; }
 .status.on { opacity: 1; transform: translate(-50%, 0); }
+.status > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .status .pct { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
 .status i { grid-column: 1 / -1; height: 2px; margin-top: 6px; border-radius: 2px; background: var(--soft); overflow: hidden; }
 .status b { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); transition: transform 0.2s linear; }
@@ -77,7 +83,7 @@ a { color: inherit; }
    in the bottom-left slot over the model, and a click expands it beside the model to
    compare. It fits its box at its own proportions (--ar); moving between the three places
    is one transform (main.js, flip). */
-.photo { position: absolute; inset: 60px 24px 28px; display: grid; place-items: center; pointer-events: none; container-type: size; }
+.photo { position: absolute; inset: 60px 24px 28px calc(var(--card) + 32px); display: grid; place-items: center; pointer-events: none; container-type: size; }
 .photo[hidden] { display: none; }
 .frame { position: relative; display: block; width: min(100cqw, 100cqh * var(--ar, 1)); aspect-ratio: var(--ar, 1); padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: none; box-shadow: 0 10px 40px rgb(0 0 0 / 0.14); transform-origin: 0 0; }
 .frame:disabled { cursor: default; }
@@ -90,6 +96,15 @@ a { color: inherit; }
 #trace path.draw { animation: draw 0.9s cubic-bezier(0.6, 0, 0.2, 1) forwards; }
 #trace .axis { stroke-dasharray: 4 5 !important; stroke-width: 1; opacity: 0.6; animation: none !important; stroke-dashoffset: 0 !important; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* The verdict, as in the app that told hot dogs from not hot dogs: Mugg! or Inte mugg!. */
+.stamp { position: absolute; left: 50%; top: 62px; display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 6px; border-radius: 999px; color: #fff; font-size: 17px; font-weight: 750; letter-spacing: -0.01em; box-shadow: 0 6px 20px rgb(0 0 0 / 0.2); opacity: 0; transform: translate(-50%, -10px) scale(0.7); transition: opacity 0.2s, transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1); pointer-events: none; z-index: 2; }
+.stamp.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.stamp.yes { background: #1a7f37; } /* dark enough for white text (4.5:1) */
+.stamp.no { background: #c42b1c; }
+.stamp b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; font-size: 15px; }
+.stamp.yes b { color: #1a7f37; }
+.stamp.no b { color: #c42b1c; }
 
 /* What it will print as: the size, large, and how long it took. */
 .spec { position: absolute; left: 20px; top: 16px; display: grid; gap: 2px; opacity: 0; transform: translateY(-4px); transition: opacity 0.4s, transform 0.4s; pointer-events: none; }
@@ -109,7 +124,12 @@ a { color: inherit; }
 /* The corner slot is always there: an upload target until a photo docks into it. */
 .slot { position: absolute; left: 14px; bottom: 14px; width: var(--card); height: var(--card); display: grid; place-content: center; justify-items: center; gap: 4px; padding: 0; border-radius: 12px; border: 1.5px dashed color-mix(in srgb, var(--ink) 22%, transparent); background: none; color: var(--muted); font-size: 12px; text-align: center; cursor: pointer; transition: opacity 0.3s, border-color 0.2s; }
 .slot:hover { border-color: var(--ink); color: var(--ink); }
+.slot span { display: grid; justify-items: center; gap: 4px; }
 .slot svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.slot .loading, .busy .slot .idle { display: none; }
+.busy .slot .loading { display: grid; }
+.spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
 .docked .slot, .compare .slot { opacity: 0; pointer-events: none; }
 .docked .frame, .compare .frame { pointer-events: auto; cursor: zoom-in; }
 .docked .frame { border-radius: calc(10px / var(--s, 1)); box-shadow: 0 0 0 calc(3px / var(--s, 1)) var(--surface), 0 calc(8px / var(--s, 1)) calc(24px / var(--s, 1)) rgb(0 0 0 / 0.18); }
@@ -118,6 +138,10 @@ a { color: inherit; }
 .compare .frame { cursor: zoom-out; }
 .compare .photo { inset: 76px calc(50% + 8px) 28px 24px; }
 .compare #viewer { left: 50%; width: 50%; }
+/* The photo being read keeps clear of the slot: beside it on wide stages, above it on tall ones. */
+@container view (max-aspect-ratio: 1/1) {
+  .photo { inset: 60px 24px calc(var(--card) + 28px); }
+}
 @container view (max-aspect-ratio: 1/1) {
   .compare .photo { inset: 76px 24px calc(50% + 8px); }
   .compare #viewer { left: 0; width: 100%; top: 50%; height: 50%; }
