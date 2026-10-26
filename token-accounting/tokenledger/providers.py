@@ -43,6 +43,22 @@ def openai(usage):
     }
 
 
+def opencode(usage):
+    """opencode's per-step `tokens` (a step-finish part, or the assistant message it is
+    stored on). Its `input` already excludes the cache, and its `output` excludes the
+    reasoning, which is billed on top: the recorded cost equals input, output + reasoning,
+    and cache read/write at their rates, e.g. deepseek-v4.1-flash on 2026-10-26."""
+    cache = usage.get("cache") or {}
+    reasoning = _int(usage.get("reasoning"))
+    return {
+        "input": _int(usage.get("input")),
+        "output": _int(usage.get("output")) + reasoning,
+        "cache_creation_input": _int(cache.get("write")),
+        "cache_read_input": _int(cache.get("read")),
+        "reasoning": reasoning,
+    }
+
+
 def generic(usage):
     """For providers without a dedicated rule: usage already uses the common field names."""
     return {
@@ -54,7 +70,7 @@ def generic(usage):
     }
 
 
-RULES = {"anthropic": anthropic, "openai": openai, "generic": generic}
+RULES = {"anthropic": anthropic, "openai": openai, "opencode": opencode, "generic": generic}
 
 
 def normalize(rule, usage):

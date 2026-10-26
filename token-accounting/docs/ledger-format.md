@@ -28,7 +28,7 @@ so the note stays.
 | `request_id`, `message_id` | provider identifiers, usable to reconcile with provider billing |
 | `tokens` | normalized counts, see below |
 | `raw_usage` | the provider's usage object, verbatim |
-| `normalizer` | the rule in `providers.py` (`anthropic`, `openai`, `generic`) that turned `raw_usage` into `tokens` |
+| `normalizer` | the rule in `providers.py` (`anthropic`, `openai`, `opencode`, `generic`) that turned `raw_usage` into `tokens` |
 | `source` | what made the request: `claude-code` with version, session id and subagent id; or a tool name |
 | `evidence` | for transcript entries: file (relative to `~/.claude/projects`), line number, and SHA-256 of that exact line |
 | `amends` | (`amend` only) `seq` of the entry it supersedes; the newest entry per key is the one in force |
@@ -58,3 +58,16 @@ Each branch's ledger is its own valid chain. The merge driver (registered by
 `tokenledger install`) keeps our side's chain unchanged and appends any request
 only the other side recorded, re-chained, with `merged_from` pointing to the
 original entry. The original entries stay in that branch's history.
+
+## Calls made through opencode (e.g. DeepSeek)
+
+opencode reports each model request as a step: a `step-finish` part with `tokens`
+(`input`, `output`, `reasoning`, `cache.read`, `cache.write`) and a `cost`. One step is
+one model request, so its part id is the `request_id` (key `<provider>:<part id>`), and
+`provider` / `model` are opencode's provider and model ids for it (e.g. `opencode-go` /
+`deepseek-v4.1-flash`, as stored with the assistant message in opencode's database).
+opencode does not keep the gateway's own response model id, so this is the closest record
+there is. Its `input` excludes the cache and its `output` excludes the reasoning, which is
+billed on top; the `opencode` rule adds the reasoning into `output`, checked against the
+recorded cost. `source.tool` says what the call was for, and `source.note` (when recorded
+by hand) the session and message ids and the cost.
