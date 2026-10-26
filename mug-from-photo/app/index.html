@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SeeMugg – inte hotdog</title>
-<meta name="description" content="SeeMugg: inte hotdog. Gör en utskrivbar 3D-mugg av ett foto, direkt i webbläsaren. Fotot lämnar aldrig din dator.">
+<meta name="description" content="SeeMugg: inte hotdog. Gör en 3D-mugg av ett foto på ett par sekunder, direkt i webbläsaren. Fotot lämnar aldrig din dator.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f3f2ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SeeMugg – inte hotdog">
-<meta property="og:description" content="Mugg eller inte mugg? Ett foto in, en utskrivbar 3D-mugg ut. Direkt i webbläsaren, fotot lämnar aldrig din dator.">
+<meta property="og:description" content="Mugg eller inte mugg? Ett foto in, en 3D-mugg ut på ett par sekunder. Direkt i webbläsaren, fotot lämnar aldrig din dator.">
 <meta property="og:image" content="og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
     <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path class="cup" d="M9 10h11v9a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM20 13h1.5a3 3 0 0 1 0 6H20"/><circle class="eye" cx="12.7" cy="15.2" r="1.15"/><circle class="eye" cx="16.3" cy="15.2" r="1.15"/><path class="zig" d="M12.6 19.3h3.8"/></svg>
     <div>
       <h1 class="name">SeeMugg</h1>
-      <p>Inte hotdog. Ett foto in, en utskrivbar 3D-mugg ut, allt i din webbläsare.</p>
+      <p>Inte hotdog. Ett foto in, en 3D-mugg ut, allt i din webbläsare.</p>
     </div>
   </a>
   <blockquote class="quote"><p>”Mugg. Inte mugg.”</p><cite>fritt efter Jian-Yang</cite></blockquote>
@@ -45,7 +45,7 @@
   <section class="stage" id="stage" aria-label="3D-modellen">
     <div class="view">
       <canvas id="viewer" aria-label="3D-modellen. Dra för att vrida, scrolla eller nyp för att zooma."></canvas>
-      <p class="spec" id="spec"><strong id="dims"></strong><span id="time"></span></p>
+      <p class="spec" id="spec"><strong id="speed"></strong><span>från foto till 3D</span></p>
       <input type="file" id="file" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true">
       <button type="button" class="slot pick"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lägg till foto</span><span class="loading"><i class="spinner" aria-hidden="true"></i>Laddar…</span></button>
       <div class="photo-actions" role="group" aria-label="Fotot">
@@ -57,6 +57,7 @@
       <div class="status" id="status" aria-live="polite"><span id="status-text">Läser fotot</span><span class="pct" id="status-pct">0 %</span><i><b id="status-bar"></b></i></div>
       <div class="notice" id="notice" role="alert" hidden><strong>Ingen mugg att göra av det här fotot</strong><span id="notice-text"></span><small>Bäst blir det med muggen från sidan, handtaget åt vänster eller höger.</small></div>
       <p class="hint">Dra för att vrida</p>
+      <button type="button" class="pill save" id="save" disabled data-tip="Ladda ner 3D-modellen (GLB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v11M7 11l5 5 5-5M5 19h14"/></svg>Ladda ner 3D</button>
       <p class="stamp" id="stamp" aria-live="polite"><b></b><span></span></p>
     </div>
     <div class="dock" role="group" aria-label="Exempelfoton">
@@ -68,15 +69,6 @@
       <button type="button" class="ex" data-photo="examples/photos/metal-handle-right.webp" aria-label="Metallmugg, handtag till höger"><img src="examples/thumbs/metal-handle-right.webp" alt="" width="48" height="48"></button>
       <button type="button" class="ex" data-photo="examples/photos/metal-handle-left.webp" aria-label="Metallmugg, handtag till vänster"><img src="examples/thumbs/metal-handle-left.webp" alt="" width="48" height="48"></button>
       <button type="button" class="ex" data-photo="examples/photos/metal-tapered.webp" aria-label="Avsmalnande metallmugg"><img src="examples/thumbs/metal-tapered.webp" alt="" width="48" height="48"></button>
-    </div>
-  </section>
-
-  <section class="bar" aria-label="Resultat">
-    <p class="verdict" id="verdict"></p>
-    <div class="files" role="group" aria-label="Ladda ner">
-      <button type="button" class="btn primary" id="dl-3mf" disabled>3MF</button>
-      <button type="button" class="btn" id="dl-stl" disabled>STL</button>
-      <button type="button" class="btn" id="dl-glb" disabled>GLB</button>
     </div>
   </section>
 </main>

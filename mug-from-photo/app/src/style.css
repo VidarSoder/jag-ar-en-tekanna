@@ -68,7 +68,7 @@ a { color: inherit; }
 
 /* --- the stage, with the result bar along its foot -------------------------------- */
 
-.work { display: grid; grid-template-rows: minmax(0, 1fr) auto; border-radius: var(--radius); overflow: hidden; min-height: 0;
+.work { display: grid; grid-template-rows: minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; min-height: 0;
   /* A lit centre falling off into a table-like floor, with soft inner shading. */
   background: radial-gradient(75% 60% at 50% 36%, var(--stage-hi), transparent 72%), linear-gradient(180deg, transparent 55%, var(--floor) 100%), var(--stage);
   box-shadow: inset 0 1px 0 var(--edge), inset 0 0 0 1px var(--line), 0 24px 60px -32px rgb(70 40 20 / 0.35); }
@@ -123,7 +123,7 @@ a { color: inherit; }
 .stamp.yes b { color: #1a7f37; }
 .stamp.no b { color: #c42b1c; }
 
-/* What it will print as: the size, large, and how long it took. */
+/* How fast: the seconds from photo to 3D, large. */
 .spec { position: absolute; left: 20px; top: 16px; display: grid; gap: 2px; opacity: 0; transform: translateY(-4px); transition: opacity 0.4s, transform 0.4s; pointer-events: none; }
 .spec.on { opacity: 1; transform: none; }
 .spec strong { font: 400 clamp(26px, 2.6vw, 34px)/1.05 var(--display); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
@@ -137,6 +137,10 @@ a { color: inherit; }
 /* Hover and focus are instant: only the entrance is animated. */
 .pill:hover, .pill:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 4px 14px rgb(0 0 0 / 0.22); outline: none; }
 .docked:not(.compare) .pill { opacity: 1; transform: none; pointer-events: auto; }
+/* The download, bottom right, there once a mug is. */
+.save { position: absolute; right: 14px; bottom: 14px; }
+.has-mug:not(.busy) .save { opacity: 1; transform: none; pointer-events: auto; }
+.save[data-tip]::after { left: auto; right: 0; }
 .docked:not(.compare) .pill:active { transform: scale(0.96); transition-duration: 0.08s; }
 .busy .pill { opacity: 0; transform: translateY(8px) scale(0.9); pointer-events: none; }
 
@@ -179,18 +183,6 @@ a { color: inherit; }
 .ex[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
 body.dragging .work { box-shadow: inset 0 0 0 2px var(--ink); }
 
-/* The result: what the photo became, in one line, and the files. */
-.bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 14px 12px 20px; background: var(--surface); box-shadow: 0 -1px 0 var(--line); }
-.verdict { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); white-space: nowrap; }
-.verdict:empty::before { background: color-mix(in srgb, var(--ink) 20%, transparent); }
-.verdict:empty::after { content: "Väntar på en mugg"; }
-.verdict::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex: none; }
-.verdict.warn::before { background: var(--warn); }
-.verdict.fail::before { background: var(--bad); }
-.files { display: flex; gap: 6px; }
-.files .btn { min-width: 64px; }
-
-
 /* --- the footer: both pages, part of the background: a hairline, quiet links with icons --- */
 
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 12px 6px 4px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
@@ -215,9 +207,10 @@ body.dragging .work { box-shadow: inset 0 0 0 2px var(--ink); }
   #viewer { top: 64px; height: calc(100% - 64px - 56px); }
   /* The photo's two buttons stand beside its card, not above it, so they stay off the model. */
   .photo-actions { left: calc(14px + var(--card) + 10px); bottom: 14px; }
+  /* No room for three along the bottom: the download goes top right, where the hint was. */
+  .save { top: 12px; bottom: auto; }
+  .hint { display: none; }
   .spec strong { font-size: 26px; }
-  .bar { grid-template-columns: minmax(0, 1fr); }
-  .files .btn { flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

@@ -6,7 +6,7 @@
 |---|---|
 | [`token-accounting/`](token-accounting/README.md) | En exakt, granskningsbar logg över varje token som används i projektet och vilken modell som använde den |
 | [`time-tracking/`](time-tracking/README.md) | Vart tiden går: varje Claude-tur, varje tidtagen körning (träning, rendering, utvärdering) och manuella poster |
-| [`mug-from-photo/`](mug-from-photo/README.md) | **SeeMugg** (inte hotdog): ett foto av en mugg in, en utskrivbar 3D-modell ut, byggd och sparad i webbläsaren |
+| [`mug-from-photo/`](mug-from-photo/README.md) | **SeeMugg** (inte hotdog): ett foto av en mugg in, en 3D-mugg ut på ett par sekunder, i webbläsaren |
 
 Varje del har en egen README med sin struktur och sina kommandon. Reglerna för hur
 repot är organiserat, hur tokens redovisas och vilket språk som gäller finns i

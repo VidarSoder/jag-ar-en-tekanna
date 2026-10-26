@@ -5,7 +5,7 @@
 
 import { photoInWorker, readInWorker, buildInWorker, warm } from "./pipeline/client.js";
 import { drawOutline } from "./reading/body-fit.js";
-import { to3mf, toStl, toGlb } from "./building/export.js";
+import { toGlb } from "./building/export.js";
 import { createViewer } from "./building/viewer.js";
 
 const $ = (id) => document.getElementById(id);
@@ -91,7 +91,7 @@ async function reveal(gen) {
   window.ready = true; // for publishing/capture.mjs
 }
 
-const SIZE_MM = 80; // the longest side when printed; the files can be scaled in any slicer
+const SIZE_MM = 80; // the model's size in millimetres (its longest side)
 const seconds = (ms) => `${num(ms / 1000, 1)} s`;
 
 // Mugg! or Inte mugg!, for a moment.
@@ -232,26 +232,16 @@ function setComparing(on) {
   place({ compare: on, docked: !on && stage.classList.contains("has-mug") });
 }
 
-// One line: the size it will print at and how long it took; a dot and a word or two for
-// whether it prints as it is (the whole check on hover).
-function showReport(solid) {
-  const r = solid.report, { x, y, z } = r.sizeMm;
-  $("dims").textContent = `${num(x)} × ${num(y)} × ${num(z)} mm`;
-  $("time").textContent = current?.took ? `Klar på ${seconds(current.took)}` : "";
+// How fast it was, large; the download, once there is something to download.
+function showReport() {
+  $("speed").textContent = current?.took ? seconds(current.took) : "";
   $("spec").classList.add("on");
-  const worst = r.checks.find((c) => c.level === "fail") ?? r.checks.find((c) => c.level === "warn");
-  const verdict = $("verdict");
-  verdict.className = `verdict ${worst?.level ?? "ok"}`;
-  const short = worst ? worst.detail.split(": ").pop() : "redo att skriva ut";
-  verdict.textContent = `${short[0].toUpperCase()}${short.slice(1)}`;
-  verdict.title = [...r.checks.map((c) => c.detail), ...r.adjustments].join("\n");
-  for (const id of ["dl-3mf", "dl-stl", "dl-glb", "again"]) $(id).disabled = false;
+  for (const id of ["save", "again"]) $(id).disabled = false;
 }
 
 function clearResult() {
   $("spec").classList.remove("on");
-  $("verdict").textContent = "";
-  for (const id of ["dl-3mf", "dl-stl", "dl-glb"]) $(id).disabled = true;
+  $("save").disabled = true;
 }
 
 // --- wiring ---------------------------------------------------------------------------
@@ -272,9 +262,7 @@ $("again").onclick = () => last && run(() => fromPhoto(last.source, last.name));
 
 for (const b of document.querySelectorAll(".pick")) b.onclick = () => $("file").click();
 
-$("dl-3mf").onclick = () => save(to3mf(current.solid, current.mug), "3mf", "model/3mf");
-$("dl-stl").onclick = () => save(toStl(current.solid), "stl", "model/stl");
-$("dl-glb").onclick = async () => save(toGlb(current.mesh, current.mug, current.print && await png(current.print)), "glb", "model/gltf-binary");
+$("save").onclick = async () => save(toGlb(current.mesh, current.mug, current.print && await png(current.print)), "glb", "model/gltf-binary");
 
 function run(task) {
   task().catch((err) => { console.error(err); $("status").classList.remove("on"); $("photo").hidden = true; notice("något gick fel. Försök igen, eller prova ett annat foto"); });
@@ -283,7 +271,7 @@ function run(task) {
 function save(bytes, ext, type) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([bytes], { type }));
-  a.download = `${(current.name || "mugg").replace(/\.[^.]+$/, "")}-${SIZE_MM}mm.${ext}`;
+  a.download = `${(current.name || "mugg").replace(/\.[^.]+$/, "")}.${ext}`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

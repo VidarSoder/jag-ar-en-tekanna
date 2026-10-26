@@ -71,7 +71,7 @@ export function render(n) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hur funkar det – SeeMugg</title>
-<meta name="description" content="Hur SeeMugg gör en utskrivbar 3D-mugg av ett foto: modellen, träningen, siffrorna och källorna.">
+<meta name="description" content="Hur SeeMugg gör en 3D-mugg av ett foto på ett par sekunder: modellerna, träningen, siffrorna och källorna.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -86,7 +86,7 @@ export function render(n) {
 <header class="top">
   <a class="brand" href="./">
     <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path class="cup" d="M9 10h11v9a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM20 13h1.5a3 3 0 0 1 0 6H20"/><circle class="eye" cx="12.7" cy="15.2" r="1.15"/><circle class="eye" cx="16.3" cy="15.2" r="1.15"/><path class="zig" d="M12.6 19.3h3.8"/></svg>
-    <div><span class="name">SeeMugg</span><p>Inte hotdog. Ett foto in, en utskrivbar 3D-mugg ut, allt i din webbläsare.</p></div>
+    <div><span class="name">SeeMugg</span><p>Inte hotdog. Ett foto in, en 3D-mugg ut, allt i din webbläsare.</p></div>
   </a>
   <blockquote class="quote"><p>”Mugg. Inte mugg.”</p><cite>fritt efter Jian-Yang</cite></blockquote>
 </header>
@@ -94,8 +94,8 @@ export function render(n) {
 <main class="doc">
   <section class="hero">
     <p class="kicker">Hur funkar det</p>
-    <h1>Från ett foto till en mugg du kan skriva ut, på några sekunder, utan att fotot lämnar datorn.</h1>
-    <p class="lede">Allt sker i webbläsaren: en liten tränad modell skär ut muggen, en passning läser formen och kameravinkeln, och en geometrimotor bygger en sluten, utskrivbar modell. Här är hur, och med vilka siffror.</p>
+    <h1>Från ett foto till en 3D-mugg på ett par sekunder, utan att fotot lämnar datorn.</h1>
+    <p class="lede">Allt sker i webbläsaren: en liten tränad modell skär ut muggen, en passning läser formen och kameravinkeln, och muggen byggs och ritas i 3D med fotots tryck runt om. Här är hur, och med vilka siffror.</p>
     <div class="stats">
       ${stat(sv(n.pool.real + n.pool.synthetic), "granskade bilder att lära från")}
       ${stat(sv(n.training.steps), "träningssteg")}
@@ -111,7 +111,7 @@ export function render(n) {
       ${step(2, "Utskärningen", `En egen liten modell markerar muggens pixlar: en MobileNetV3-Small-kodare med en lätt avkodare, ${sv(n.model.parameters)} parametrar, ${sv(n.model.input)} × ${sv(n.model.input)} pixlar in. Den körs i vanlig JavaScript, utan något ramverk, så den laddar på ${kb(n.model.bytes)} och funkar offline.`, ["MobileNetV3-Small", `${sv(n.model.parameters)} parametrar`, `${kb(n.model.bytes)}`, "ren JavaScript"])}
       ${step(3, "Formen", "Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten; vinkeln söks på ett grovt rutnät och förfinas med gyllene snittet.", ["analys genom syntes", "16 profilpunkter", "gyllene snittet"])}
       ${step(4, "Handtaget", "Handtaget passas som en jämn kurva med tjocklek, mot pixlarna bredvid kroppen, så att också tunna och vikta handtag blir hela.", ["parametrisk kurva"])}
-      ${step(5, "Den utskrivbara modellen", "Kroppen svarvas fram och handtaget sveps längs sin kurva, och de slås ihop till en enda tät kropp med manifold (en geometrimotor i WebAssembly). Väggar, botten och handtag förtjockas där de är för tunna för en skrivare, och en kontroll säger om något behöver stöd.", ["manifold-3d", "WebAssembly", "3MF · STL · GLB"])}
+      ${step(5, "3D-modellen", "Kroppen svarvas fram ur profilen och handtaget sveps längs sin kurva, och de slås ihop till en enda tät kropp med manifold (en geometrimotor i WebAssembly). Den går att ladda ner som GLB.", ["manifold-3d", "WebAssembly", "GLB"])}
       ${step(6, "Visningen", "Muggen ritas med WebGL direkt: glasyr, inbakad skuggning (strålar mot muggens exakta form), en mjuk skugga på bordet och fotots tryck runt om. Inget 3D-bibliotek, så sidan är liten och snabb.", ["WebGL 2", "inbakad skuggning", "egna shaders"])}
     </ol>
   </section>

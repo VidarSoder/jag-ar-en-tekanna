@@ -6,10 +6,11 @@ One side-on photo of a mug in, a 3D model out that can be **3D printed** at a go
 size. It is built, shown and kept entirely in the browser, as a static site with no
 server and no network calls.
 
-Status: **first version.**
-- The photo is read without machine learning (the baseline the trained model must beat).
-- Every model is built as one watertight, printable solid, and shown as a glazed mug on
-  a table: baked ambient occlusion, soft shadows, the photo's print wrapped around.
+Status: **working, being sharpened.** The focus is a fast 3D mug that looks great in the
+browser (not 3D printing).
+- A small trained model cuts the mug out; the reader fits its shape and camera.
+- The mug is shown glazed on a table: baked ambient occlusion, soft shadows, the photo's
+  print wrapped around. It can be downloaded as GLB.
 - Generating is shown step by step: the photo appears, is scanned and traced, and the
   mug prints up out of it.
 - Downloads: 3MF, STL and GLB.
@@ -60,7 +61,7 @@ mug-from-photo/
 │       │   ├── cutout-net.js       the trained cut-out model, run in plain JavaScript
 │       │   ├── body-fit.js         fit profile and camera tilt to the outline (analysis by synthesis)
 │       │   └── handle-fit.js       fit a smooth parametric handle to the handle's pixels
-│       └── building/           mug/1 → printable solid and what you see
+│       └── building/           mug/1 → 3D solid and what you see
 │           ├── solid.js            revolve the body, sweep the handle, union (manifold), print scale
 │           ├── printability.js     the print checks: walls, floor, handle, overhangs, finger gap, bed
 │           ├── export.js           3MF and STL (byte-for-byte reproducible), GLB with the print
