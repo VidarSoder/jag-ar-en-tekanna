@@ -1,0 +1,54 @@
+// Build the site for shipping: app/ -> dist/, ready for any static host (Cloudflare Pages,
+// GitHub Pages). The page and the worker are each bundled and minified into one file
+// (esbuild), the stylesheet is inlined into the page, and the rest is copied as it is.
+// `_headers` tells Cloudflare Pages to cache the big, rarely changing files for a long time.
+//
+//   node mug-from-photo/publishing/build.mjs [--site https://example.com/]
+//
+// --site makes the share image's address absolute, which link previews need.
+
+import { execFileSync } from "node:child_process";
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const APP = join(HERE, "..", "app"), DIST = join(HERE, "..", "dist");
+const ESBUILD = "esbuild@0.28.2";
+const site = process.argv.includes("--site") ? process.argv[process.argv.indexOf("--site") + 1] : null;
+
+rmSync(DIST, { recursive: true, force: true });
+mkdirSync(DIST);
+
+// Two bundles: main.js (the page) and worker.js (everything heavy). client.js finds the
+// worker at ./worker.js next to the page's bundle, and the worker finds manifold.wasm next
+// to itself.
+execFileSync("npx", ["-y", ESBUILD, join(APP, "src/main.js"), join(APP, "src/pipeline/worker.js"),
+  "--bundle", "--minify", "--format=esm", "--target=es2022", "--platform=browser", "--external:node:*",
+  "--legal-comments=none", "--entry-names=[name]", `--outdir=${DIST}`, "--log-level=warning"], { stdio: "inherit" });
+
+const css = execFileSync("npx", ["-y", ESBUILD, join(APP, "src/style.css"), "--minify", "--log-level=warning"]).toString().trim();
+let html = readFileSync(join(APP, "index.html"), "utf8")
+  .replace(/^\s*<link rel="modulepreload"[^>]*>\n/gm, "")
+  .replace('<link rel="stylesheet" href="src/style.css">', `<style>${css}</style>`)
+  .replace('<script type="module" src="src/main.js"></script>', '<script type="module" src="main.js"></script>');
+if (site) html = html.replace('content="og.png"', `content="${new URL("og.png", site)}"`);
+writeFileSync(join(DIST, "index.html"), html);
+
+cpSync(join(APP, "vendor/manifold-3d@3.5.4/manifold.wasm"), join(DIST, "manifold.wasm"));
+for (const f of ["models", "examples", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.png", "manifest.webmanifest"]) {
+  cpSync(join(APP, f), join(DIST, f), { recursive: true, filter: (p) => !p.endsWith(".DS_Store") && !p.endsWith("manifest.json") });
+}
+writeFileSync(join(DIST, "_headers"), `/models/*
+  Cache-Control: public, max-age=604800
+/manifold.wasm
+  Cache-Control: public, max-age=604800
+/examples/*
+  Cache-Control: public, max-age=604800
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+`);
+
+const sizes = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? sizes(join(dir, f)) : [[join(dir, f).slice(DIST.length + 1), statSync(join(dir, f)).size]]));
+for (const [f, n] of sizes(DIST).filter(([f]) => !f.startsWith("examples/"))) console.log(`${String(Math.round(n / 1024)).padStart(5)} KB  ${f}`);

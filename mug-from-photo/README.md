@@ -22,8 +22,9 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory mug-from-photo/app
 ```
 
 Then open <http://127.0.0.1:8765>. Pick an example photo, upload your own, or drop one
-anywhere on the page. The `app/` folder is the whole site, so it can be published as
-it is (GitHub Pages or any static host).
+anywhere on the page. The `app/` folder is the whole site and runs as it is; for shipping,
+`publishing/build.mjs` bundles and minifies it into `dist/` (any static host: Cloudflare
+Pages, GitHub Pages). `python3 dev-server.py` serves `app/` locally, `--dist` the build.
 
 ## Layout
 
@@ -33,29 +34,48 @@ mug-from-photo/
 ├── docs/
 │   ├── gameplan.md             approach, phases, budgets, how we'll know it works
 │   └── muminmamma.png          a render
+├── dev-server.py               local server: no caching, gzip; app/ or (--dist) the build
 ├── app/                        the static site: open index.html through any web server
-│   ├── index.html
-│   ├── examples/               example photos (Wikimedia Commons, credited in manifest.json)
-│   ├── vendor/                 pinned three.js 0.186.1 and manifold-3d 3.5.4, with SHA256SUMS
+│   ├── index.html              every text and box is here before any script runs
+│   ├── icon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, manifest.webmanifest
+│   ├── og.png                  the share image (made by publishing/make-icons.sh)
+│   ├── examples/               example photos and thumbnails, WebP (Wikimedia Commons, credited in manifest.json)
+│   ├── models/cutout/          the trained cut-out model (training/export-js.py)
+│   ├── vendor/                 pinned manifold-3d 3.5.4, with SHA256SUMS
 │   └── src/
 │       ├── main.js             the page: a click starts a generation, shown step by step
 │       ├── style.css
 │       ├── description/        mug/1: the schema, validation, and 8 example shapes
 │       ├── capture/            photo in, upright (EXIF), at reading and texture sizes
-│       ├── pipeline/           the background worker (read, build, shade) and its client
+│       ├── pipeline/           the background worker (read, build, shade, prepare drawing) and its client
 │       ├── reading/            photo → mug/1
+│       │   ├── read-mug.js         the app's read: the model's cut-out, then the reader's own as fallback
 │       │   ├── photo-reader.js     cut the mug out, find axis and handle side, read colours, the gates
+│       │   ├── cutout-net.js       the trained cut-out model, run in plain JavaScript
 │       │   ├── body-fit.js         fit profile and camera tilt to the outline (analysis by synthesis)
 │       │   └── handle-fit.js       fit a smooth parametric handle to the handle's pixels
 │       └── building/           mug/1 → printable solid and what you see
 │           ├── solid.js            revolve the body, sweep the handle, union (manifold), print scale
 │           ├── printability.js     the print checks: walls, floor, handle, overhangs, finger gap, bed
-│           ├── export.js           3MF and STL, byte-for-byte reproducible
+│           ├── export.js           3MF and STL (byte-for-byte reproducible), GLB with the print
 │           ├── occlusion.js        ambient occlusion baked per vertex from the exact shape
 │           ├── print-texture.js    the photo projected back onto the mug, back mirrored (display only)
-│           └── viewer.js           three.js scene: glaze, shadows, the print-up reveal
-├── eval/run-photos.mjs         read every example photo and report (and draw overlays)
-└── tests/                      node --test: building and reading
+│           ├── render-mesh.js      what the viewer draws: creased normals, print coordinates, the table shadow
+│           └── viewer.js           WebGL 2 directly: glaze, shadow, the print-up reveal, orbit
+├── publishing/
+│   ├── build.mjs               app/ -> dist/: two minified bundles, CSS inlined, cache headers
+│   ├── make-examples.py        example photos to WebP plus thumbnails
+│   ├── make-icons.sh           favicon, app icons and the share image
+│   ├── share-card.html         the share image's layout, with a mug rendered by the app
+│   └── capture.mjs             screenshot a page in headless Chrome when it is ready
+├── eval/
+│   ├── gold/                   the gold mugs: photos, verified masks, gold.json (sources, licences, review)
+│   ├── gold3d/                 mugs with exact 3D truth (YCB, Google Scanned Objects): measured shapes, rig photos
+│   ├── run-gold.mjs            the harness: our fitted mug over the photo, scored against the gold
+│   ├── history.jsonl           every recorded harness run, for the adoption rule
+│   └── run-photos.mjs          read the app's example photos and report
+├── training/                   the cut-out model: data, teacher labels, training on the Mac (own README)
+└── tests/                      node --test: building, reading, the JavaScript model
 ```
 
 ## How it works
@@ -88,8 +108,14 @@ mug-from-photo/
 
 ## Precision, today
 
+Measured with the gold set: 25 openly licensed photos (17 plain backgrounds, 8 real
+settings, 2 Moomin) with verified silhouettes. The harness renders our fitted mug
+through our fitted camera and scores it against the gold silhouette.
+
 | | Result |
 |---|---|
+| Gold set, full reader | 12 of 25 read, mean IoU 40.7% (a photo turned away scores 0) |
+| Gold set, fit from the gold cut-out | 24 of 25 read, mean IoU 91.3%, boundary 0.5–1% on most: **the cut-out is the bottleneck** |
 | Drawn test mugs (8 shapes, tilts 0–25°, handle either side) | profile within 0.1–1.3% of the rim radius on average, tilt within 1.5°, handle attachments within 0.1 of the height |
 | Example photos | 6 of 9 single-mug side views read: both Moomin mugs and four metal or enamel mugs, 5 of them with their handle (the sixth runs off the frame). Several mugs and a top view are turned away |
 | Not yet | white on white, folded wire handles, perspective (the model assumes a distant camera) |
@@ -99,5 +125,6 @@ mug-from-photo/
 
 ```bash
 node --test mug-from-photo/tests/*.test.mjs   # building and reading tests
-node mug-from-photo/eval/run-photos.mjs    # read the example photos (needs ImageMagick); --candidates, --overlays <dir>
+node mug-from-photo/eval/run-gold.mjs --overlays   # score against the gold set (needs ImageMagick); --record, --gold-cutout, --cutout-dir
+node mug-from-photo/eval/run-photos.mjs    # read the example photos; --candidates, --overlays <dir>
 ```

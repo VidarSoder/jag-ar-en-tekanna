@@ -1,97 +1,107 @@
 <!doctype html>
 <html lang="sv">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mugg från foto</title>
-  <link rel="stylesheet" href="src/style.css">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "./vendor/three@0.186.1/three.module.js",
-        "three/addons/": "./vendor/three@0.186.1/addons/"
-      }
-    }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mugg från foto</title>
+<meta name="description" content="Gör en utskrivbar 3D-mugg av ett foto, direkt i webbläsaren. Fotot lämnar aldrig din dator.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f2ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mugg från foto">
+<meta property="og:description" content="Ett foto in, en utskrivbar 3D-mugg ut. Direkt i webbläsaren, fotot lämnar aldrig din dator.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="En emaljmugg med tryck, gjord till en 3D-modell från ett foto">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="src/style.css">
+<link rel="modulepreload" href="src/main.js">
+<link rel="modulepreload" href="src/building/viewer.js">
+<link rel="modulepreload" href="src/pipeline/client.js">
+<link rel="modulepreload" href="src/capture/load-photo.js">
 </head>
 <body>
-  <header class="bar">
-    <div class="brand">
-      <span class="mark" aria-hidden="true"></span>
-      <div>
-        <h1>Mugg från foto</h1>
-        <p>Ett foto från sidan in, en utskrivbar 3D-mugg ut. Inget lämnar din webbläsare.</p>
-      </div>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M9 10h11v9a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM20 13h1.5a3 3 0 0 1 0 6H20"/></svg>
+    <div>
+      <h1>Mugg från foto</h1>
+      <p>Ett foto in, en utskrivbar 3D-mugg ut. Allt sker i din webbläsare.</p>
     </div>
-    <div class="bar-actions">
-      <label class="size">Utskriftsstorlek <input type="number" id="size" value="80" min="30" max="250" step="5"> mm</label>
-      <label class="button primary" id="drop">
-        <input type="file" id="file" accept="image/*">
-        Ladda upp ett foto
-      </label>
+  </div>
+  <div class="actions">
+    <div class="size" role="group" aria-labelledby="size-label">
+      <span id="size-label">Storlek</span>
+      <button type="button" id="smaller" aria-label="Mindre">−</button>
+      <input id="size" type="number" inputmode="numeric" value="80" min="30" max="250" step="5" aria-labelledby="size-label">
+      <span class="unit">mm</span>
+      <button type="button" id="larger" aria-label="Större">+</button>
     </div>
-  </header>
+    <label class="btn primary upload">
+      <input type="file" id="file" accept="image/*">
+      Välj foto
+    </label>
+  </div>
+</header>
 
-  <main class="workspace">
-    <section class="stage" id="stage" aria-label="3D-modell">
-      <div class="viewer" id="viewer"></div>
-      <div class="photo-layer" id="photo-layer" hidden>
-        <div class="photo-frame" id="photo-frame">
-          <div class="scan" aria-hidden="true"></div>
-          <svg id="trace" aria-hidden="true"></svg>
-        </div>
-      </div>
-      <div class="progress" id="progress" hidden>
-        <div class="progress-head"><span id="progress-label">Läser fotot</span><span id="progress-pct">0 %</span></div>
-        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-        <ol class="steps" id="steps">
-          <li data-step="read">Läs</li>
-          <li data-step="build">Bygg</li>
-          <li data-step="shade">Skugga</li>
-          <li data-step="print">Skriv ut</li>
-        </ol>
-      </div>
-      <div class="notice" id="notice" hidden></div>
-      <div class="hint" id="hint">Dra för att vrida · scrolla för att zooma</div>
-    </section>
-
-    <aside class="side">
-      <section class="card">
-        <h2>Från fotot</h2>
-        <canvas id="overlay" aria-label="Fotot med konturen som lästes"></canvas>
-        <p class="reading" id="message">Välj ett foto nedan, eller ladda upp ett eget.</p>
-        <dl class="facts" id="facts"></dl>
-      </section>
-      <section class="card">
-        <h2>Utskrift</h2>
-        <ul class="checks" id="checks"></ul>
-        <div class="downloads">
-          <button id="dl-3mf" class="button primary" disabled>3MF</button>
-          <button id="dl-stl" class="button" disabled>STL</button>
-          <button id="dl-glb" class="button" disabled>GLB</button>
-        </div>
-        <details>
-          <summary>Beskrivning (mug/1)</summary>
-          <pre id="json"></pre>
-        </details>
-      </section>
-    </aside>
-  </main>
-
-  <section class="strip" aria-label="Exempel">
-    <div class="strip-group">
-      <h2>Prova ett foto</h2>
-      <div class="photos" id="photos"></div>
+<main class="work">
+  <section class="stage" id="stage" aria-label="3D-modellen">
+    <div class="view">
+      <canvas id="viewer" aria-label="3D-modellen. Dra för att vrida, scrolla eller nyp för att zooma."></canvas>
+      <p class="spec" id="spec"><strong id="dims"></strong><span id="time"></span></p>
+      <label class="slot" for="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lägg till foto</label>
+      <div class="photo" id="photo" hidden><button type="button" class="frame" id="frame" aria-label="Jämför med fotot" aria-pressed="false" disabled><svg id="trace" aria-hidden="true"></svg></button></div>
+      <p class="empty" id="empty">Släpp ett foto av en mugg här, eller välj ett nedan.</p>
+      <div class="status" id="status" aria-live="polite"><span id="status-text">Läser fotot</span><span class="pct" id="status-pct">0 %</span><i><b id="status-bar"></b></i></div>
+      <div class="notice" id="notice" role="alert" hidden><strong>Ingen mugg att göra av det här fotot</strong><span id="notice-text"></span><small>Bäst blir det med muggen från sidan, handtaget åt vänster eller höger.</small></div>
+      <p class="hint">Dra för att vrida</p>
+      <button type="button" class="credits-link" id="credits-open">Fotokällor</button>
     </div>
-    <div class="strip-group shapes-group">
-      <h2>Eller en form</h2>
-      <div class="shapes" id="shapes"></div>
+    <div class="dock" role="group" aria-label="Exempelfoton">
+      <button type="button" class="ex" data-photo="examples/photos/moomin-stripes.webp" aria-label="Muminmugg, ränder"><img src="examples/thumbs/moomin-stripes.webp" alt="" width="48" height="48"></button>
+      <button type="button" class="ex" data-photo="examples/photos/moomin-grass-green.webp" aria-label="Muminmugg, Mumintrollet"><img src="examples/thumbs/moomin-grass-green.webp" alt="" width="48" height="48"></button>
+      <button type="button" class="ex" data-photo="examples/photos/enamel-girl-lamb.webp" aria-label="Emaljmugg med tryck"><img src="examples/thumbs/enamel-girl-lamb.webp" alt="" width="48" height="48"></button>
+      <button type="button" class="ex" data-photo="examples/photos/enamel-white.webp" aria-label="Vit emaljmugg"><img src="examples/thumbs/enamel-white.webp" alt="" width="48" height="48"></button>
+      <button type="button" class="ex" data-photo="examples/photos/enamel-blue-background.webp" aria-label="Emaljmugg, blå bakgrund"><img src="examples/thumbs/enamel-blue-background.webp" alt="" width="48" height="48"></button>
+      <button type="button" class="ex" data-photo="examples/photos/metal-handle-right.webp" aria-label="Metallmugg, handtag till höger"><img src="examples/thumbs/metal-handle-right.webp" alt="" width="48" height="48"></button>
+      <button type="button" class="ex" data-photo="examples/photos/metal-handle-left.webp" aria-label="Metallmugg, handtag till vänster"><img src="examples/thumbs/metal-handle-left.webp" alt="" width="48" height="48"></button>
+      <button type="button" class="ex" data-photo="examples/photos/metal-tapered.webp" aria-label="Avsmalnande metallmugg"><img src="examples/thumbs/metal-tapered.webp" alt="" width="48" height="48"></button>
     </div>
-    <details class="credits">
-      <summary>Fotokällor</summary>
-      <div class="credits-list" id="credits"></div>
-    </details>
   </section>
-  <script type="module" src="src/main.js"></script>
+
+  <section class="bar" aria-label="Resultat">
+    <p class="verdict" id="verdict"></p>
+    <div class="files" role="group" aria-label="Ladda ner">
+      <button type="button" class="btn ghost" id="again" disabled title="Gör om från samma foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Gör om</button>
+      <button type="button" class="btn primary" id="dl-3mf" disabled>3MF</button>
+      <button type="button" class="btn" id="dl-stl" disabled>STL</button>
+      <button type="button" class="btn" id="dl-glb" disabled>GLB</button>
+    </div>
+  </section>
+</main>
+<dialog id="credits">
+  <h2>Fotokällor</h2>
+  <p>Exempelfoton från Wikimedia Commons:</p>
+  <ul>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Rosehage_kopp_cropped.jpg" rel="noopener" target="_blank">Muminmugg, ränder</a>: Angellsen, CC BY-SA 4.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Muumipeikko_nurmenvihre%C3%A4_cropped.jpg" rel="noopener" target="_blank">Muminmugg, Mumintrollet</a>: OulunPooki5131, CC BY-SA 4.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Enamel_mug_from_the_Tashkent_Porcelain_Factory.jpg" rel="noopener" target="_blank">Emaljmugg med tryck</a>: Joostik, CC0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Enamel_mug.jpg" rel="noopener" target="_blank">Vit emaljmugg</a>: knoe, CC BY 3.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mug_(AM_2007.78.7-1).jpg" rel="noopener" target="_blank">Emaljmugg, blå bakgrund</a>: upphovsperson anges inte på Commons, CC BY 4.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-1).jpg" rel="noopener" target="_blank">Metallmugg, handtag till höger</a>: upphovsperson anges inte på Commons, CC BY 4.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-2).jpg" rel="noopener" target="_blank">Metallmugg, handtag till vänster</a>: upphovsperson anges inte på Commons, CC BY 4.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mug,_drinking_(AM_2004.125.1-4).jpg" rel="noopener" target="_blank">Avsmalnande metallmugg</a>: upphovsperson anges inte på Commons, CC BY 4.0</li>
+  </ul>
+  <p>Mumin-illustrationer © Moomin Characters; visas här bara för lokal testning.</p>
+  <form method="dialog"><button class="btn">Stäng</button></form>
+</dialog>
+<script type="module" src="src/main.js"></script>
 </body>
 </html>

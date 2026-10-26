@@ -1,159 +1,131 @@
 // The page: a click or an upload starts a generation, shown step by step on the stage.
 // The photo appears, is scanned while the worker reads it, gets the fitted outline traced
-// over it, and dissolves as the 3D mug prints up from the table.
+// over it, and dissolves as the 3D mug prints up from the table. Everything heavy runs in
+// the worker; the page only draws.
 
-import { EXAMPLES } from "./description/examples.js";
-import { radiusAt } from "./description/mug.js";
 import { loadPhoto } from "./capture/load-photo.js";
-import { readInWorker, buildInWorker } from "./pipeline/client.js";
+import { readInWorker, buildInWorker, warm } from "./pipeline/client.js";
 import { drawOutline } from "./reading/body-fit.js";
-import { projectPrint } from "./building/print-texture.js";
-import { to3mf, toStl } from "./building/export.js";
+import { to3mf, toStl, toGlb } from "./building/export.js";
 import { createViewer } from "./building/viewer.js";
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const viewer = createViewer($("viewer"));
-let current = null;      // { mug, solid, name, print, view }
+const num = (v, digits = 0) => v.toLocaleString("sv-SE", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const stage = $("stage"), viewEl = stage.querySelector(".view"), frame = $("frame");
+let comparing = false;
+let last = null;         // the last photo, { source, name }, for "Gör om"   // the photo beside the model, rather than docked in the corner
+// WebGL starts when the first mug is shown, not while the page loads.
+let viewer = null;
+const view3d = () => (viewer ??= createViewer($("viewer"), { tint: getComputedStyle(document.body).color.match(/\d+/g).slice(0, 3).map((v) => v / 255).concat(0.9) }));
+let current = null;      // { mug, solid, mesh, print, name, view }
 let generation = 0;      // a newer click makes older work stale
 
 // --- progress -------------------------------------------------------------------------
 
-const LABELS = { read: "Läser fotot", build: "Bygger en utskrivbar modell", shade: "Skuggar", print: "Skriver ut" };
-const SHAPE_NAMES = { "moomin-0.3l": "Mumin 0,3 l", latte: "Latte", bellied: "Bukig", espresso: "Espresso", "enamel-camp": "Emalj", "tapered-tall": "Hög och smal", footed: "På fot", beaker: "Bägare" };
-const num = (v, digits = 0) => v.toLocaleString("sv-SE", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-let spans = {};
-function progressStart(withPhoto) {
-  spans = withPhoto
-    ? { read: [0, 0.55], build: [0.55, 0.66], shade: [0.66, 0.88], print: [0.88, 1] }
-    : { build: [0, 0.2], shade: [0.2, 0.75], print: [0.75, 1] };
-  for (const li of $("steps").children) {
-    li.hidden = !(li.dataset.step in spans);
-    li.className = "";
-  }
-  $("progress").hidden = false;
-  progressSet(Object.keys(spans)[0], 0);
-}
-function progressSet(stage, fraction) {
-  const [a, b] = spans[stage] ?? [0, 1];
+const LABELS = { read: "Läser fotot", build: "Bygger modellen", shade: "Skuggar", print: "Skriver ut" };
+const SPANS = { read: [0, 0.55], build: [0.55, 0.66], shade: [0.66, 0.88], print: [0.88, 1] };
+function progress(stageName, fraction) {
+  const [a, b] = SPANS[stageName];
   const total = a + (b - a) * Math.min(Math.max(fraction, 0), 1);
-  $("progress-fill").style.width = `${(total * 100).toFixed(1)}%`;
-  $("progress-pct").textContent = `${Math.round(total * 100)} %`;
-  $("progress-label").textContent = LABELS[stage];
-  const order = Object.keys(spans);
-  for (const li of $("steps").children) {
-    const i = order.indexOf(li.dataset.step), at = order.indexOf(stage);
-    li.className = i < at ? "done" : i === at ? "active" : "";
-  }
+  $("status").classList.add("on");
+  $("status-text").textContent = LABELS[stageName];
+  $("status-pct").textContent = `${Math.round(total * 100)} %`;
+  $("status-bar").style.transform = `scaleX(${total.toFixed(3)})`;
 }
-function progressEnd() {
-  $("progress-fill").style.width = "100%";
-  $("progress-pct").textContent = "100 %";
-  for (const li of $("steps").children) li.className = "done";
-  setTimeout(() => { $("progress").hidden = true; }, 500);
-}
+const progressDone = () => { progress("print", 1); setTimeout(() => $("status").classList.remove("on"), 400); };
 
 // --- generating -----------------------------------------------------------------------
 
 async function fromPhoto(source, name) {
+  last = { source, name };
   const gen = ++generation;
   const stale = () => gen !== generation;
+  const started = performance.now();
   $("notice").hidden = true;
-  $("stage").classList.add("busy");
+  stage.classList.add("busy");
   const photo = await loadPhoto(source);
   if (stale()) return;
   showPhotoOnStage(photo);
-  progressStart(true);
-  const reading = await readInWorker(photo.work, (stage, f) => !stale() && progressSet(stage, f));
+  progress("read", 0);
+  const reading = await readInWorker(photo.work, (s, f) => !stale() && progress(s, f));
   if (stale()) return;
-  describeReading(photo, reading);
   if (reading.status !== "mug") {
-    $("progress").hidden = true;
+    $("status").classList.remove("on");
+    $("photo").hidden = true;
+    setComparing(false, false);
+    clearResult();
     notice(reading.message);
     return;
   }
-
   traceOnPhoto(reading);
   const view = { tilt: Math.asin(reading.camera.sinTilt), side: reading.camera.handleSide || 1 };
-  const print = projectPrint(photo, reading);
-  const [solid] = await Promise.all([
-    buildInWorker(reading.mug, size(), (stage, f) => !stale() && progressSet(stage, f)),
-    wait(1100), // let the trace finish drawing
-  ]);
+  const built = buildInWorker(reading.mug, size(), (s, f) => !stale() && progress(s, f),
+    { pixels: { width: photo.full.width, height: photo.full.height, data: photo.full.data }, reading: { mug: reading.mug, camera: reading.camera } });
+  const { solid, mesh, print } = await built;
+  const took = performance.now() - started;
+  await wait(Math.max(0, 900 - (performance.now() - started))); // let the trace finish drawing
   if (stale()) return;
-  await reveal(solid, reading.mug, print, view, name, gen);
+  current = { mug: reading.mug, solid, mesh, print, name, view, took };
+  await reveal(gen);
 }
 
-async function fromShape(name) {
-  const gen = ++generation;
-  $("notice").hidden = true;
-  $("photo-layer").hidden = true;
-  $("stage").classList.add("busy");
-  const mug = EXAMPLES[name];
-  $("overlay").getContext("2d").clearRect(0, 0, $("overlay").width, $("overlay").height);
-  $("message").className = "reading";
-  $("message").textContent = "En exempelform, inte läst från ett foto.";
-  $("facts").replaceChildren();
-  progressStart(false);
-  const solid = await buildInWorker(mug, size(), (stage, f) => gen === generation && progressSet(stage, f));
-  if (gen !== generation) return;
-  await reveal(solid, mug, null, { tilt: 0.3, side: 1 }, name, gen);
-}
-
-async function reveal(solid, mug, print, view, name, gen) {
-  current = { mug, solid, name, print, view };
-  $("photo-layer").classList.add("leaving");
-  $("stage").classList.remove("busy");
-  const started = performance.now();
+async function reveal(gen) {
+  const { solid, mesh, mug, print, view } = current;
+  if (!comparing) flip(() => viewEl.classList.add("docked")); // the photo shrinks into the corner
+  frame.disabled = false;
+  stage.classList.remove("busy");
+  stage.classList.add("has-mug");
+  const t0 = performance.now();
   const tick = () => {
-    if (gen !== generation || $("progress").hidden) return;
-    progressSet("print", (performance.now() - started) / 2600);
-    if (performance.now() - started < 2600) requestAnimationFrame(tick);
+    if (gen !== generation) return;
+    const f = (performance.now() - t0) / 2600;
+    progress("print", f);
+    if (f < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
-  const done = viewer.show(solid, mug, print, view);
-  setTimeout(() => { if (gen === generation) { $("photo-layer").hidden = true; $("photo-layer").classList.remove("leaving"); } }, 900);
+  const done = view3d().show(mesh, solid, mug, print, view);
   showReport(solid);
   await done;
-  if (gen === generation) progressEnd();
+  if (gen === generation) progressDone();
+  window.ready = true; // for publishing/capture.mjs
 }
 
-async function rebuildAtNewSize() {
-  if (!current) return;
-  const gen = ++generation;
-  const solid = await buildInWorker(current.mug, size(), () => {});
-  if (gen !== generation) return;
-  current.solid = solid;
-  viewer.show(solid, current.mug, current.print, current.view, { animate: false });
-  showReport(solid);
+let sizeTimer = 0;
+function rebuildAtNewSize() {
+  clearTimeout(sizeTimer);
+  sizeTimer = setTimeout(async () => {
+    if (!current) return;
+    const gen = ++generation;
+    const { solid, mesh } = await buildInWorker(current.mug, size(), () => {});
+    if (gen !== generation) return;
+    Object.assign(current, { solid, mesh });
+    view3d().show(mesh, solid, current.mug, undefined, current.view, { animate: false });
+    showReport(solid);
+  }, 250);
 }
 
-const size = () => Number($("size").value) || 80;
+const size = () => Math.min(Math.max(Number($("size").value) || 80, 30), 250);
+const seconds = (ms) => `${num(ms / 1000, 1)} s`;
 
 function notice(text) {
-  const n = $("notice");
-  n.innerHTML = "";
-  n.append(Object.assign(document.createElement("strong"), { textContent: "Kunde inte göra en mugg av det här fotot" }), text,
-    Object.assign(document.createElement("div"), { className: "tip", textContent: "Fungerar bäst med muggen från sidan, handtaget åt vänster eller höger, mot en enfärgad bakgrund." }));
-  n.hidden = false;
-  $("stage").classList.remove("busy");
+  $("notice-text").textContent = `${text[0].toUpperCase()}${text.slice(1)}.`;
+  $("notice").hidden = false;
+  stage.classList.remove("busy");
 }
 
 // --- the photo on the stage -----------------------------------------------------------
 
 function showPhotoOnStage(photo) {
-  const layer = $("photo-layer"), frame = $("photo-frame");
+  const layer = $("photo");
   layer.hidden = false;
-  layer.classList.remove("leaving");
+  viewEl.classList.remove("docked");
+  frame.disabled = true;
+  frame.style.transform = "";
   frame.classList.remove("traced");
   frame.querySelector("canvas")?.remove();
-  const c = photo.full.canvas;
-  frame.prepend(c);
-  frame.style.aspectRatio = `${photo.work.width} / ${photo.work.height}`;
-  const box = layer.getBoundingClientRect(), pad = 28, bottom = 110;
-  const scale = Math.min((box.width - 2 * pad) / photo.work.width, (box.height - pad - bottom) / photo.work.height);
-  frame.style.width = `${photo.work.width * scale}px`;
-  frame.style.height = `${photo.work.height * scale}px`;
+  frame.prepend(photo.full.canvas);
+  frame.style.setProperty("--ar", (photo.work.width / photo.work.height).toFixed(4));
   const svg = $("trace");
   svg.setAttribute("viewBox", `0 0 ${photo.work.width} ${photo.work.height}`);
   svg.setAttribute("preserveAspectRatio", "none");
@@ -163,15 +135,14 @@ function showPhotoOnStage(photo) {
 // Trace the fitted mug over the photo: the body's outline, the handle, the axis.
 function traceOnPhoto(reading) {
   const { camera: c, mug } = reading;
-  const svg = $("trace"), frame = $("photo-frame");
+  const svg = $("trace");
   const tilt = Math.asin(c.sinTilt);
   const top = Math.floor(c.baseY - c.heightPx * c.cosTilt - c.heightPx * c.sinTilt), bottom = Math.ceil(c.baseY + c.heightPx * c.sinTilt);
   const rows = []; for (let y = Math.max(top, 0); y <= bottom; y++) rows.push(y);
   const { width } = drawOutline({ tilt, persp: c.persp, baseY: c.baseY, heightPx: c.heightPx, profile: mug.body.profile }, rows, []);
   const right = [], left = [];
   rows.forEach((y, i) => { if (width[i] > 0.5) { right.push([c.axis + width[i], y]); left.push([c.axis - width[i], y]); } });
-  const body = [...right, ...left.reverse()];
-  const paths = [pathOf(body, true)];
+  const paths = [pathOf([...right, ...left.reverse()], true)];
   if (mug.handle) {
     const w = (y) => width[Math.min(Math.max(Math.round(y) - rows[0], 0), rows.length - 1)];
     const rimY = c.baseY - c.heightPx * c.cosTilt;
@@ -211,96 +182,96 @@ function smoothPoints(pts, per = 10) {
   return out;
 }
 
-// --- the side panel -------------------------------------------------------------------
+// --- the photo's places: large, docked in the corner, or beside the model -------------
 
-function describeReading(photo, reading) {
-  const canvas = $("overlay"), { width: W, height: H } = photo.work;
-  canvas.width = W; canvas.height = H;
-  const ctx = canvas.getContext("2d");
-  ctx.drawImage(photo.work.canvas, 0, 0);
-  if (reading.mask) {
-    const img = ctx.getImageData(0, 0, W, H), m = reading.mask;
-    const colour = reading.status === "mug" ? [60, 210, 160, 255] : [235, 90, 80, 255];
-    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
-      const i = y * W + x;
-      if (m[i] && (!m[i - 1] || !m[i + 1] || !m[i - W] || !m[i + W])) img.data.set(colour, i * 4);
-    }
-    ctx.putImageData(img, 0, 0);
-  }
-  const msg = $("message");
-  msg.className = `reading ${reading.status}`;
-  msg.textContent = reading.status === "mug" ? `Läst som en mugg, ${reading.message}.` : `${reading.message[0].toUpperCase()}${reading.message.slice(1)}.`;
-  const facts = reading.status === "mug" ? [
-    ["Kameravinkel", `${num((Math.asin(reading.camera.sinTilt) * 180) / Math.PI, 1)}°`],
-    ["Handtag", reading.mug.handle ? `${reading.mug.handle.kind.toUpperCase()}-format, ${reading.camera.handleSide > 0 ? "höger" : "vänster"}` : "syns inte"],
-    ["Formpassning", `inom ${num(100 * reading.fitRms, 1)} % av höjden`],
-    ["Läst på", `${num(reading.readMs)} ms (${reading.method === "colour" ? "färg" : "kanter"})`],
-  ] : [["Läst på", `${num(reading.readMs)} ms`]];
-  $("facts").replaceChildren(...facts.flatMap(([k, v]) => [Object.assign(document.createElement("dt"), { textContent: k }), Object.assign(document.createElement("dd"), { textContent: v })]));
+// Change where the photo sits, and animate it there from where it was: measure, change,
+// measure, then one transform from the old box to the new (only transform is animated).
+function flip(change) {
+  const before = frame.getBoundingClientRect();
+  change();
+  const after = frame.getBoundingClientRect();
+  if (!after.width || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  frame.style.transition = "none";
+  frame.style.transform = `translate(${before.left - after.left}px, ${before.top - after.top}px) scale(${before.width / after.width})`;
+  frame.getBoundingClientRect();
+  frame.style.transition = "transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)";
+  frame.style.transform = "";
 }
 
+function setComparing(on, animate = true) {
+  comparing = on;
+  frame.setAttribute("aria-pressed", String(on));
+  frame.setAttribute("aria-label", on ? "Lägg tillbaka fotot i hörnet" : "Jämför med fotot");
+  const change = () => { viewEl.classList.toggle("compare", on); viewEl.classList.toggle("docked", !on && stage.classList.contains("has-mug")); };
+  animate ? flip(change) : change();
+}
+
+// One line: the size it will print at and how long it took; a dot and a word or two for
+// whether it prints as it is (the whole check on hover).
 function showReport(solid) {
   const r = solid.report, { x, y, z } = r.sizeMm;
-  const items = [
-    ...r.checks.map((c) => [c.level, c.detail]),
-    ["note", `${num(x)} × ${num(y)} × ${num(z)} mm, ${num(r.volumeMm3 / 1000, 1)} cm³ material`],
-    ...r.adjustments.map((a) => ["note", a]),
-  ];
-  $("checks").replaceChildren(...items.map(([level, text]) => Object.assign(document.createElement("li"), { className: level, textContent: text })));
-  $("json").textContent = JSON.stringify(current.mug, null, 1);
-  for (const id of ["dl-3mf", "dl-stl", "dl-glb"]) $(id).disabled = false;
+  $("dims").textContent = `${num(x)} × ${num(y)} × ${num(z)} mm`;
+  $("time").textContent = current?.took ? `Klar på ${seconds(current.took)}` : "";
+  $("spec").classList.add("on");
+  const worst = r.checks.find((c) => c.level === "fail") ?? r.checks.find((c) => c.level === "warn");
+  const verdict = $("verdict");
+  verdict.className = `verdict ${worst?.level ?? "ok"}`;
+  const short = worst ? worst.detail.split(": ").pop() : "redo att skriva ut";
+  verdict.textContent = `${short[0].toUpperCase()}${short.slice(1)}`;
+  verdict.title = [...r.checks.map((c) => c.detail), ...r.adjustments].join("\n");
+  for (const id of ["dl-3mf", "dl-stl", "dl-glb", "again"]) $(id).disabled = false;
+}
+
+function clearResult() {
+  $("spec").classList.remove("on");
+  $("verdict").textContent = "";
+  for (const id of ["dl-3mf", "dl-stl", "dl-glb"]) $(id).disabled = true;
 }
 
 // --- wiring ---------------------------------------------------------------------------
 
-function select(button) {
-  for (const b of document.querySelectorAll(".photos button, .shapes button")) b.setAttribute("aria-pressed", String(b === button));
-}
+const examples = [...document.querySelectorAll(".ex")];
+const select = (button) => examples.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+for (const b of examples) b.onclick = () => { select(b); run(() => fromPhoto(b.dataset.photo, b.dataset.photo.split("/").pop())); };
 
-async function init() {
-  const manifest = await (await fetch("examples/manifest.json")).json();
-  $("photos").replaceChildren(...manifest.map((p) => {
-    const b = document.createElement("button");
-    b.title = `${p.label} (${p.expect})`;
-    if (!p.expect.startsWith("läses")) b.classList.add("dim");
-    b.append(Object.assign(document.createElement("img"), { src: `examples/${p.file}`, alt: p.label }));
-    b.onclick = () => { select(b); run(() => fromPhoto(`examples/${p.file}`, p.id)); };
-    return b;
-  }));
-  $("shapes").replaceChildren(...Object.keys(EXAMPLES).map((name) => {
-    const b = Object.assign(document.createElement("button"), { textContent: SHAPE_NAMES[name] ?? name });
-    b.onclick = () => { select(b); run(() => fromShape(name)); };
-    return b;
-  }));
-  $("credits").innerHTML = "<p>Exempelfoton från Wikimedia Commons:</p><ul>" + manifest.map((p) =>
-    `<li><a href="${p.source}" target="_blank" rel="noopener">${escape(p.label)}</a>: ${escape(p.credit)}, ${escape(p.license)}</li>`).join("") +
-    "</ul><p>Mumin-illustrationer © Moomin Characters; visas här bara för lokal testning.</p>";
+const upload = (f) => { if (f) { select(null); run(() => fromPhoto(f, f.name)); } };
+$("file").onchange = (e) => upload(e.target.files[0]);
+addEventListener("dragover", (e) => { e.preventDefault(); document.body.classList.add("dragging"); });
+addEventListener("dragleave", () => document.body.classList.remove("dragging"));
+addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.remove("dragging"); upload(e.dataTransfer.files[0]); });
 
-  const upload = (f) => { if (f) { select(null); run(() => fromPhoto(f, f.name)); } };
-  $("file").onchange = (e) => upload(e.target.files[0]);
-  addEventListener("dragover", (e) => { e.preventDefault(); document.body.classList.add("dragging"); });
-  addEventListener("dragleave", () => document.body.classList.remove("dragging"));
-  addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.remove("dragging"); upload(e.dataTransfer.files[0]); });
-  $("size").onchange = () => run(rebuildAtNewSize);
-  $("dl-3mf").onclick = () => save(to3mf(current.solid, current.mug), "3mf", "model/3mf");
-  $("dl-stl").onclick = () => save(toStl(current.solid), "stl", "model/stl");
-  $("dl-glb").onclick = async () => save(new Uint8Array(await viewer.glb()), "glb", "model/gltf-binary");
+frame.onclick = () => setComparing(!comparing);
 
-  $("photos").querySelector("button")?.click();
-}
+$("again").onclick = () => last && run(() => fromPhoto(last.source, last.name));
+$("credits-open").onclick = () => $("credits").showModal();
+
+const step = (d) => { $("size").value = size() + d; rebuildAtNewSize(); };
+$("smaller").onclick = () => step(-5);
+$("larger").onclick = () => step(5);
+$("size").onchange = rebuildAtNewSize;
+
+$("dl-3mf").onclick = () => save(to3mf(current.solid, current.mug), "3mf", "model/3mf");
+$("dl-stl").onclick = () => save(toStl(current.solid), "stl", "model/stl");
+$("dl-glb").onclick = async () => save(toGlb(current.mesh, current.mug, current.print && await png(current.print)), "glb", "model/gltf-binary");
 
 function run(task) {
-  task().catch((err) => { console.error(err); $("progress").hidden = true; notice("Något gick fel. Försök igen, eller prova ett annat foto."); });
+  task().catch((err) => { console.error(err); $("status").classList.remove("on"); $("photo").hidden = true; notice("något gick fel. Försök igen, eller prova ett annat foto"); });
 }
 
 function save(bytes, ext, type) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([bytes], { type }));
-  a.download = `${(current.name || "mug").replace(/\.[^.]+$/, "")}-${size()}mm.${ext}`;
+  a.download = `${(current.name || "mugg").replace(/\.[^.]+$/, "")}-${size()}mm.${ext}`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-const escape = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+async function png({ width, height, data }) {
+  const c = new OffscreenCanvas(width, height);
+  c.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(data.buffer, data.byteOffset, data.byteLength), width, height), 0, 0);
+  return new Uint8Array(await (await c.convertToBlob({ type: "image/png" })).arrayBuffer());
+}
 
-init().catch((err) => { console.error(err); notice("Sidan kunde inte starta."); });
+// Once the page has loaded: start the worker (it fetches the model and the geometry
+// engine) and show the first example.
+addEventListener("load", () => (window.requestIdleCallback ?? setTimeout)(() => { warm(); examples[0].click(); }));

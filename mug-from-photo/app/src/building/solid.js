@@ -71,6 +71,7 @@ function buildAtScale(wasm, mug, s) {
     const thickness = atLeast("handtagets tjocklek", mug.handle.thickness * s, MINIMUMS.handleThickness);
     const width = atLeast("handtagets bredd", mug.handle.width * s, MINIMUMS.handleWidth);
     const tube = handleTube({ path: mug.handle.path, s, R, wall, thickness, width });
+    if (tube.eased) adjustments.push("handtagets snävaste böj mjukad för utskrift");
     let handle = keep(keep(new Manifold(new wasm.Mesh({ numProp: 3, vertProperties: tube.positions, triVerts: tube.indices }))).asOriginal());
     if (handle.volume() < 0) throw new Error("handtagsröret är inverterat");
     ids.handle = handle.originalID();
@@ -165,9 +166,18 @@ function handleTube({ path, s, R, wall, thickness, width }) {
   const pts = path.map(([out, h]) => [R(h * s) + out * s, h * s]);
   const sink = (p) => [p[0] - wall * 0.5 - 0.5, p[1]];
   const control = [sink(pts[0]), ...pts, sink(pts[pts.length - 1])];
-  const centre = sampleCatmullRom(control, TUBE_STEPS);
+  let centre = sampleCatmullRom(control, TUBE_STEPS);
 
+  // The tube folds into itself where the centre line bends tighter than its half-thickness
+  // (usually where an end turns into the wall): ease the line there until it doesn't.
   const a = thickness / 2, b = width / 2;
+  const bend = (c) => { let m = Infinity; for (let i = 1; i < c.length - 1; i++) m = Math.min(m, circumradius(c[i - 1], c[i], c[i + 1])); return m; };
+  let eased = false;
+  for (let pass = 0; pass < 200 && bend(centre) < a * 1.05; pass++) {
+    centre = centre.map((p, i) => (i === 0 || i === centre.length - 1 ? p
+      : circumradius(centre[i - 1], p, centre[i + 1]) < a * 1.5 ? [0, 1].map((k) => 0.5 * p[k] + 0.25 * (centre[i - 1][k] + centre[i + 1][k])) : p));
+    eased = true;
+  }
   const positions = [], indices = [];
   const rings = centre.length;
   for (let i = 0; i < rings; i++) {
@@ -200,11 +210,11 @@ function handleTube({ path, s, R, wall, thickness, width }) {
 
   // How tightly the centre line bends (the tube folds into itself below its half-thickness)
   // and how far the handle stands off the body (the finger gap), both in mm.
-  let minBendRadius = Infinity, clearance = 0;
-  for (let i = 1; i < rings - 1; i++) minBendRadius = Math.min(minBendRadius, circumradius(centre[i - 1], centre[i], centre[i + 1]));
+  const minBendRadius = bend(centre);
+  let clearance = 0;
   for (const [x, z] of centre) clearance = Math.max(clearance, x - R(z) - a);
   if (minBendRadius < a * 1.05) throw new Error(`handtaget böjer snävare (${mm(minBendRadius, 1)} mm) än sin halva tjocklek (${mm(a, 1)} mm)`);
-  return { positions: pos, indices: idx, centre, minBendRadius, clearance };
+  return { positions: pos, indices: idx, centre, minBendRadius, clearance, eased };
 }
 
 function sampleCatmullRom(points, steps) {

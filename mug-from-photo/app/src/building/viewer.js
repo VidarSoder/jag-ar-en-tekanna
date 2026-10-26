@@ -1,221 +1,309 @@
-// The built solid in a three.js scene that tries to look like a real mug on a table:
-// glazed ceramic, baked ambient occlusion (dark inside, contact at the base), soft
-// shadows, the photo's print on the outside. A new mug "prints" up from the table, seen
-// first from the photo's own angle, then turns slowly until you take over.
+// The mug on a table, drawn with WebGL directly: glazed ceramic under a warm key light and
+// a soft studio, baked ambient occlusion, a soft shadow, the photo's print on the outside.
+// A new mug "prints" up from the table, seen first from the photo's own angle, then turns
+// slowly until you take over. It draws only while something moves. (A general 3D library
+// is ~700 KB for what is three small shaders here.)
 
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/OrbitControls.js";
-import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
-import { GLTFExporter } from "three/addons/GLTFExporter.js";
-import { toCreasedNormals } from "three/addons/BufferGeometryUtils.js";
 import { radiusAt } from "../description/mug.js";
-import { REGIONS } from "./solid.js";
+import { LIGHT } from "./render-mesh.js";
 
-const ACCENT = new THREE.Color("#6fd3b5");
+const MUG_VS = `#version 300 es
+in vec3 p;in vec3 n;in vec2 uv;in float light;in float region;
+uniform mat4 vp;
+out vec3 wp;out vec3 wn;out vec2 tuv;out float ao;flat out int reg;
+void main(){wp=p;wn=n;tuv=uv;ao=light;reg=int(region+.5);gl_Position=vp*vec4(p,1.);}`;
+
+const MUG_FS = `#version 300 es
+precision highp float;
+in vec3 wp;in vec3 wn;in vec2 tuv;in float ao;flat in int reg;
+uniform vec3 eye,L,colors[4];uniform float clipZ;uniform bool hasPrint;uniform sampler2D print;
+out vec4 o;
+vec3 lin(vec3 c){return pow(c,vec3(2.2));}
+vec3 env(vec3 r){
+  vec3 c=mix(vec3(.16,.15,.14),vec3(.95,.96,1.),smoothstep(-.35,.85,r.z))*.5;
+  c+=3.5*smoothstep(.92,.97,dot(r,normalize(vec3(-.55,-.55,.62))));
+  c+=1.4*smoothstep(.88,.95,dot(r,normalize(vec3(.85,-.25,.3))));
+  return c;}
+vec3 tone(vec3 c){
+  float x=min(c.r,min(c.g,c.b));float f=x<.08?x-6.25*x*x:.04;c-=f;
+  float p=max(c.r,max(c.g,c.b));if(p<.76)return c;
+  float d=.24;float q=1.-d*d/(p+d-.76);float g=1./(.15*(p-q)+1.);return mix(c*q/p,vec3(q),1.-g);}
+void main(){
+  if(wp.z>clipZ)discard;
+  vec3 base=hasPrint&&reg==0?lin(texture(print,tuv).rgb):colors[reg];
+  if(!gl_FrontFacing){o=vec4(pow(tone(base*.3),vec3(1./2.2)),1.);return;}
+  vec3 N=normalize(wn),V=normalize(eye-wp),H=normalize(L+V);
+  float nl=max(dot(N,L),0.),F=.04+.96*pow(1.-max(dot(N,V),0.),5.);
+  vec3 hemi=mix(vec3(.3,.27,.24),vec3(.6,.64,.7),N.z*.5+.5);
+  vec3 diff=base*(vec3(1.3,1.22,1.1)*nl+hemi)*ao;
+  vec3 spec=(env(reflect(-V,N))*F+vec3(1.4)*pow(max(dot(N,H),0.),220.)*nl)*mix(.3,1.,ao);
+  o=vec4(pow(tone(diff*(1.-F)+spec),vec3(1./2.2)),1.);}`;
+
+// The table (its shadow and the contact under the base) and the printing ring.
+const FLAT_VS = `#version 300 es
+in vec3 q;uniform mat4 vp;uniform vec4 place;out vec2 g;
+void main(){g=q.xy;gl_Position=vp*vec4(q.xy*(place.w+q.z)+place.xy,place.z,1.);}`;
+
+const FLAT_FS = `#version 300 es
+precision highp float;
+in vec2 g;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;uniform vec4 tint;out vec4 o;
+void main(){
+  if(mode==1){o=tint;return;}
+  float r=length(g)*extent;
+  float a=texture(shadow,g*.5+.5).r*.2+.32*(1.-smoothstep(baseR*.55,baseR*1.2,r));
+  a*=1.-smoothstep(.75,1.,length(g));
+  o=vec4(0.,0.,0.,a);}`;
+
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-export function createViewer(container) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
-  renderer.localClippingEnabled = true;
-  container.appendChild(renderer.domElement);
+export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
+  const gl = canvas.getContext("webgl2", { antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: false });
+  if (!gl) throw new Error("WebGL 2 saknas");
+  const mugProgram = program(gl, MUG_VS, MUG_FS), flatProgram = program(gl, FLAT_VS, FLAT_FS);
+  const u = uniforms(gl, mugProgram), f = uniforms(gl, flatProgram);
+  gl.enable(gl.DEPTH_TEST);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
 
-  const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
-  scene.environmentIntensity = 0.9;
+  // Unit shapes: a quad for the table, a ring (inner and outer edge) for printing.
+  const quad = vao(gl, flatProgram, { q: [new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]), 3] });
+  const ringPts = [];
+  for (let i = 0; i <= 96; i++) { const a = (i / 96) * 2 * Math.PI; ringPts.push(Math.cos(a), Math.sin(a), 0, Math.cos(a), Math.sin(a), 1); }
+  const ring = vao(gl, flatProgram, { q: [new Float32Array(ringPts), 3] });
 
-  const key = new THREE.DirectionalLight("#fff6ea", 1.6);
-  key.position.set(-120, 220, 160);
-  key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
-  key.shadow.radius = 6;
-  key.shadow.bias = -0.0004;
-  key.shadow.normalBias = 0.6;
-  Object.assign(key.shadow.camera, { left: -120, right: 120, top: 120, bottom: -120, near: 10, far: 600 });
-  scene.add(key);
+  let mug = null;            // { vao, count, colors, shadowTex, printTex, baseR, extent, z, radius(h) }
+  let clipZ = 1e9, ringAt = null;
+  const view = { theta: 0, phi: 0.4, dist: 300, target: [0, 0, 30], min: 80, max: 900, spin: 0 };
+  let vel = { theta: 0, phi: 0 }, reveal = null, frame = 0, last = 0;
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.ShadowMaterial({ opacity: 0.16 }));
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
-  scene.add(ground);
-  const contact = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshBasicMaterial({ map: contactTexture(), transparent: true, depthWrite: false }));
-  contact.rotation.x = -Math.PI / 2;
-  contact.position.y = 0.05;
-  scene.add(contact);
+  const draw = () => {
+    frame = 0;
+    const now = performance.now(), dt = Math.min(now - (last || now), 50);
+    last = now;
+    if (reveal) reveal(now);
+    if (!reveal && !dragging) {
+      view.theta += vel.theta + view.spin * dt; view.phi = clampPhi(view.phi + vel.phi);
+      vel.theta *= 0.9; vel.phi *= 0.9;
+      if (Math.abs(vel.theta) < 1e-5) vel.theta = 0;
+      if (Math.abs(vel.phi) < 1e-5) vel.phi = 0;
+    }
+    const w = canvas.width, h = canvas.height;
+    gl.viewport(0, 0, w, h);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (mug) {
+      const { theta, phi, dist, target } = view;
+      const eye = [target[0] + dist * Math.sin(theta) * Math.cos(phi), target[1] - dist * Math.cos(theta) * Math.cos(phi), target[2] + dist * Math.sin(phi)];
+      const vp = multiply(perspective((28 * Math.PI) / 180, w / Math.max(h, 1), dist * 0.1, dist * 4), lookAt(eye, target));
 
-  const camera = new THREE.PerspectiveCamera(28, 1, 1, 3000);
-  camera.position.set(0, 90, 300);
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.minDistance = 80;
-  controls.maxDistance = 900;
-  controls.maxPolarAngle = Math.PI * 0.495; // never under the table
-  controls.addEventListener("start", () => { controls.autoRotate = false; });
+      gl.useProgram(flatProgram);
+      gl.uniformMatrix4fv(f.vp, false, vp);
+      gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND);
+      gl.uniform1i(f.mode, 0);
+      gl.uniform4f(f.place, 0, 0, 0, mug.extent);
+      gl.uniform1f(f.extent, mug.extent); gl.uniform1f(f.baseR, mug.baseR);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, mug.shadowTex); gl.uniform1i(f.shadow, 1);
+      gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
 
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 8, 160), new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0 }));
-  ring.rotation.x = Math.PI / 2;
-  scene.add(ring);
-  const clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+      gl.useProgram(mugProgram);
+      gl.uniformMatrix4fv(u.vp, false, vp);
+      gl.uniform3fv(u.eye, eye); gl.uniform3fv(u.L, LIGHT); gl.uniform3fv(u["colors[0]"], mug.colors);
+      gl.uniform1f(u.clipZ, clipZ);
+      gl.uniform1i(u.hasPrint, mug.printTex ? 1 : 0);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mug.printTex); gl.uniform1i(u.print, 0);
+      gl.bindVertexArray(mug.vao); gl.drawArrays(gl.TRIANGLES, 0, mug.count);
 
-  let mesh = null, reveal = null;
-  const resize = () => {
-    const { clientWidth: w, clientHeight: h } = container;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / Math.max(h, 1);
-    camera.updateProjectionMatrix();
+      if (ringAt && ringAt.alpha > 0) {
+        gl.useProgram(flatProgram);
+        gl.enable(gl.BLEND);
+        gl.uniform1i(f.mode, 1);
+        gl.uniform4f(f.place, 0, 0, ringAt.z, ringAt.r);
+        gl.uniform4f(f.tint, ...tint.slice(0, 3).map((c) => c * ringAt.alpha * tint[3]), ringAt.alpha * tint[3]);
+        gl.bindVertexArray(ring); gl.drawArrays(gl.TRIANGLE_STRIP, 0, ringPts.length / 3);
+        gl.disable(gl.BLEND);
+      }
+    }
+    if (reveal || dragging || view.spin || vel.theta || vel.phi) kick(); else last = 0;
   };
-  new ResizeObserver(resize).observe(container);
-  resize();
+  const kick = () => { if (!frame && visible) frame = requestAnimationFrame(draw); };
 
-  renderer.setAnimationLoop((now) => {
-    if (reveal) reveal.step(now);
-    controls.update();
-    renderer.render(scene, camera);
+  // Sizing, and pausing while the stage is off screen.
+  let visible = true;
+  new ResizeObserver(() => {
+    const dpr = Math.min(devicePixelRatio, 2);
+    canvas.width = Math.round(canvas.clientWidth * dpr);
+    canvas.height = Math.round(canvas.clientHeight * dpr);
+    if (mug) fit();
+    kick();
+  }).observe(canvas);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }).observe(canvas);
+
+  // Orbit: drag to turn, wheel or pinch to zoom.
+  const clampPhi = (p) => Math.min(Math.max(p, 0.03), 1.45);
+  const pointers = new Map();
+  let dragging = false, pinch = 0;
+  canvas.addEventListener("pointerdown", (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    dragging = true; view.spin = 0; vel = { theta: 0, phi: 0 };
+    kick();
   });
+  canvas.addEventListener("pointermove", (e) => {
+    const last = pointers.get(e.pointerId);
+    if (!last || reveal) return;
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (pinch) zoom(pinch / d);
+      pinch = d;
+      return;
+    }
+    vel = { theta: -(e.clientX - last[0]) * 0.008, phi: (e.clientY - last[1]) * 0.008 };
+    view.theta += vel.theta; view.phi = clampPhi(view.phi + vel.phi);
+    kick();
+  });
+  const up = (e) => { pointers.delete(e.pointerId); pinch = 0; dragging = pointers.size > 0; kick(); };
+  canvas.addEventListener("pointerup", up);
+  canvas.addEventListener("pointercancel", up);
+  canvas.addEventListener("wheel", (e) => { e.preventDefault(); zoom(Math.exp(e.deltaY * 0.001)); }, { passive: false });
+  const zoom = (k) => { view.dist = Math.min(Math.max(view.dist * k, view.min), view.max); view.spin = 0; kick(); };
+
+  // Far enough that the whole mug fits, whichever way the stage is narrower.
+  let size = 80;
+  const fit = () => {
+    const vfov = (28 * Math.PI) / 180, hfov = 2 * Math.atan(Math.tan(vfov / 2) * canvas.width / Math.max(canvas.height, 1));
+    view.dist = (size * 0.62) / Math.tan(Math.min(vfov, hfov) / 2) + size * 0.5;
+    view.min = view.dist * 0.4; view.max = view.dist * 3;
+  };
 
   return {
-    // view: { tilt (radians), side (+1 handle right, -1 left) } — where the photo was taken from.
-    show(solid, mug, printCanvas, view = { tilt: 0.35, side: 1 }, { animate = true } = {}) {
-      if (mesh) { mesh.geometry.dispose(); mesh.material.forEach((m) => { m.map?.dispose(); m.dispose(); }); scene.remove(mesh); }
-      mesh = new THREE.Mesh(geometryOf(solid), materialsOf(mug, printCanvas));
-      mesh.rotation.x = -Math.PI / 2; // the solid is Z-up (printing); three.js is Y-up
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      scene.add(mesh);
-
+    // mesh: from render-mesh.js; print: { width, height, data } or null (keep: the last one).
+    // from: { tilt (radians), side (+1 handle right, -1 left) }, where the photo was taken from.
+    show(mesh, solid, model, print, from = { tilt: 0.35, side: 1 }, { animate = true } = {}) {
+      if (mug) { gl.deleteVertexArray(mug.vao); mug.buffers.forEach((b) => gl.deleteBuffer(b)); gl.deleteTexture(mug.shadowTex); }
+      const keepPrint = print === undefined ? mug?.printTex : (mug?.printTex && gl.deleteTexture(mug.printTex), null);
       const { x, y, z } = solid.report.sizeMm;
-      const size = Math.max(x, y, z);
-      contact.scale.setScalar(Math.max(x, y) * 0.62);
-      controls.target.set(0, z * 0.48, 0);
-      // Far enough that the whole mug fits, whichever way the stage is narrower.
-      const vfov = (camera.fov * Math.PI) / 180, hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
-      const distance = (size * 0.62) / Math.tan(Math.min(vfov, hfov) / 2) + size * 0.5;
-      // Start where the photo was taken from: the handle on the same side, the same tilt.
-      const from = new THREE.Spherical(distance, Math.PI / 2 - view.tilt, view.side >= 0 ? 0 : Math.PI);
-      const to = new THREE.Spherical(distance, Math.PI / 2 - 0.42, from.theta + 0.75);
-      const radiusAtHeight = (h) => radiusAt(mug.body.profile, Math.min(Math.max(h / z, 0), 1)) * solid.report.scale;
+      const buffers = [];
+      mug = {
+        vao: vao(gl, mugProgram, { p: [mesh.position, 3], n: [mesh.normal, 3], uv: [mesh.uv, 2], light: [mesh.light, 1], region: [mesh.region, 1] }, buffers),
+        buffers, count: mesh.position.length / 3,
+        colors: new Float32Array(["outside", "inside", "rim", "handle"].flatMap((r) => hexToLinear(model.surface[r]))),
+        shadowTex: texture(gl, mesh.shadow.size, mesh.shadow.size, mesh.shadow.data, gl.R8, gl.RED, false),
+        printTex: print ? texture(gl, print.width, print.height, print.data, gl.RGBA8, gl.RGBA, true, aniso) : keepPrint ?? null,
+        extent: mesh.shadow.extent, baseR: radiusAt(model.body.profile, 0) * solid.report.scale, z,
+      };
+      size = Math.max(x, y, z);
+      view.target = [0, 0, z * 0.48];
+      fit();
+      const radius = (h) => radiusAt(model.body.profile, Math.min(Math.max(h / z, 0), 1)) * solid.report.scale;
+      const start = { theta: from.side >= 0 ? 0 : Math.PI, phi: from.tilt };
+      const end = { theta: start.theta + 0.75, phi: 0.42 };
+      const spin = still.matches ? 0 : 0.00012; // radians per millisecond
 
-      if (!animate) {
-        reveal = null;
-        setMaterialsClip(mesh, null);
-        ring.material.opacity = 0;
-        camera.position.setFromSpherical(to).add(controls.target);
-        controls.autoRotate = true;
-        controls.autoRotateSpeed = 0.6;
+      if (!animate || still.matches) {
+        reveal = null; clipZ = 1e9; ringAt = null;
+        if (animate) Object.assign(view, end);
+        view.spin = spin;
+        kick();
         return Promise.resolve();
       }
-      setMaterialsClip(mesh, clip);
-      controls.autoRotate = false;
-      camera.position.setFromSpherical(from).add(controls.target);
+      Object.assign(view, start);
+      view.spin = 0;
+      vel = { theta: 0, phi: 0 };
       return new Promise((resolve) => {
-        const start = performance.now(), printMs = 1500, turnMs = 1700;
-        reveal = {
-          step(now) {
-            const t = Math.min((now - start) / printMs, 1), h = ease(t) * (z + 0.5);
-            clip.constant = h;
-            const r = radiusAtHeight(h);
-            ring.scale.setScalar(r + 0.6);
-            ring.position.y = h;
-            ring.material.opacity = t < 1 ? 0.95 : Math.max(0, 0.95 - (now - start - printMs) / 300);
-            const u = Math.min(Math.max((now - start - printMs * 0.55) / turnMs, 0), 1), e = ease(u);
-            const s = new THREE.Spherical(distance, from.phi + (to.phi - from.phi) * e, from.theta + (to.theta - from.theta) * e);
-            camera.position.setFromSpherical(s).add(controls.target);
-            if (u >= 1 && t >= 1) {
-              setMaterialsClip(mesh, null);
-              ring.material.opacity = 0;
-              reveal = null;
-              controls.autoRotate = true;
-              controls.autoRotateSpeed = 0.6;
-              resolve();
-            }
-          },
+        const t0 = performance.now(), printMs = 1500, turnMs = 1700;
+        reveal = (now) => {
+          const t = Math.min((now - t0) / printMs, 1), h = ease(t) * (z + 0.5);
+          clipZ = h;
+          ringAt = { z: h, r: radius(h) + 0.4, alpha: t < 1 ? 1 : Math.max(0, 1 - (now - t0 - printMs) / 300) };
+          const e = ease(Math.min(Math.max((now - t0 - printMs * 0.55) / turnMs, 0), 1));
+          view.theta = start.theta + (end.theta - start.theta) * e;
+          view.phi = start.phi + (end.phi - start.phi) * e;
+          if (e >= 1 && t >= 1) { reveal = null; clipZ = 1e9; ringAt = null; view.spin = spin; resolve(); }
         };
+        kick();
       });
-    },
-    async glb() {
-      return new Promise((resolve, reject) => new GLTFExporter().parse(mesh, resolve, reject, { binary: true }));
     },
   };
 }
 
-function setMaterialsClip(mesh, plane) {
-  for (const m of mesh.material) {
-    m.clippingPlanes = plane ? [plane] : [];
-    m.side = plane ? THREE.DoubleSide : THREE.FrontSide; // the cut shows the wall, not a hole
-    m.needsUpdate = true;
+function program(gl, vs, fs) {
+  const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    gl.attachShader(p, s);
   }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
 }
 
-function geometryOf(solid) {
-  const { positions, indices, regions, ao } = solid;
-  const order = [...regions.keys()].sort((a, b) => regions[a] - regions[b] || a - b);
-  const pos = new Float32Array(order.length * 9), uv = new Float32Array(order.length * 6), shade = new Float32Array(order.length * 9);
-  const H = solid.report.sizeMm.z;
-  order.forEach((t, n) => {
-    const us = [];
-    for (let k = 0; k < 3; k++) {
-      const vi = indices[t * 3 + k], v = vi * 3;
-      pos.set([positions[v], positions[v + 1], positions[v + 2]], n * 9 + k * 3);
-      // Ambient occlusion as a vertex tint: strong inside the cup (that is where depth
-      // shows), gentle outside so the print's whites stay white.
-      const a = ao ? ao[vi] : 1;
-      const light = regions[t] === 1 ? 0.16 + 0.84 * a ** 1.15 : 1 - 0.45 * (1 - a) ** 1.3;
-      shade.fill(light, n * 9 + k * 3, n * 9 + k * 3 + 3);
-      us.push((Math.atan2(positions[v + 1], positions[v]) / (2 * Math.PI) + 1) % 1);
-      uv[n * 6 + k * 2 + 1] = positions[v + 2] / H;
-    }
-    if (Math.max(...us) - Math.min(...us) > 0.5) for (let k = 0; k < 3; k++) if (us[k] < 0.5) us[k] += 1; // across the seam
-    us.forEach((u, k) => { uv[n * 6 + k * 2] = u; });
-  });
-  let g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-  g.setAttribute("color", new THREE.BufferAttribute(shade, 3));
-  let start = 0;
-  for (let r = 0; r < REGIONS.length; r++) {
-    const count = order.filter((t) => regions[t] === r).length;
-    if (count) g.addGroup(start * 3, count * 3, r);
-    start += count;
+function uniforms(gl, p) {
+  const out = {};
+  for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) {
+    const { name } = gl.getActiveUniform(p, i);
+    out[name.replace(/\[0\]$/, "")] = out[name] = gl.getUniformLocation(p, name);
   }
-  g = toCreasedNormals(g, (35 * Math.PI) / 180);
-  return g;
+  return out;
 }
 
-// Glazed ceramic: a smooth clear coat over a slightly rougher base.
-function materialsOf(mug, printCanvas) {
-  return REGIONS.map((region) => {
-    const material = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(mug.surface[region]),
-      roughness: 0.42, metalness: 0, clearcoat: 0.75, clearcoatRoughness: 0.08, ior: 1.5, specularIntensity: 0.45,
-      vertexColors: true,
-    });
-    if (region === "outside" && printCanvas) {
-      const map = new THREE.CanvasTexture(printCanvas);
-      map.colorSpace = THREE.SRGBColorSpace;
-      map.wrapS = THREE.RepeatWrapping;
-      map.anisotropy = 8;
-      material.map = map;
-      material.color.set("#ffffff");
-    }
-    return material;
-  });
+function vao(gl, p, attributes, buffers = []) {
+  const v = gl.createVertexArray();
+  gl.bindVertexArray(v);
+  for (const [name, [data, size]] of Object.entries(attributes)) {
+    const loc = gl.getAttribLocation(p, name);
+    if (loc < 0) continue;
+    const b = gl.createBuffer();
+    buffers.push(b);
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+  }
+  gl.bindVertexArray(null);
+  return v;
 }
 
-function contactTexture() {
-  const c = document.createElement("canvas");
-  c.width = c.height = 128;
-  const g = c.getContext("2d");
-  const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grad.addColorStop(0, "rgba(0,0,0,0.42)");
-  grad.addColorStop(0.5, "rgba(0,0,0,0.16)");
-  grad.addColorStop(1, "rgba(0,0,0,0)");
-  g.fillStyle = grad;
-  g.fillRect(0, 0, 128, 128);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
+function texture(gl, w, h, data, internal, format, mips, aniso) {
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, format, gl.UNSIGNED_BYTE, data);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, mips ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  if (mips) gl.generateMipmap(gl.TEXTURE_2D);
+  if (mips && aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
   return t;
+}
+
+const hexToLinear = (hex) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2);
+
+function perspective(fovy, aspect, near, far) {
+  const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+  return [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0];
+}
+
+function lookAt(eye, target) {
+  const sub = (a, b) => a.map((v, i) => v - b[i]), norm = (a) => { const l = Math.hypot(...a); return a.map((v) => v / l); };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const z = norm(sub(eye, target)), x = norm(cross([0, 0, 1], z)), y = cross(z, x);
+  return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, eye), -dot(y, eye), -dot(z, eye), 1];
+}
+
+function multiply(a, b) {
+  const out = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+    let s = 0;
+    for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k];
+    out[c * 4 + r] = s;
+  }
+  return out;
 }

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Delningsbild</title>
+<!-- The share image (Open Graph / Twitter), 1200×630: a real mug made by the app from an
+     example photo. Rendered to app/og.png by make-icons.sh through capture.mjs. -->
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: radial-gradient(90% 120% at 75% 40%, #fbfaf8, #ebe9e4); color: #161615;
+    font: 16px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; display: grid; grid-template-columns: 560px 1fr; }
+  .text { padding: 84px 0 72px 84px; display: flex; flex-direction: column; }
+  .logo { width: 72px; height: 72px; }
+  .logo rect { fill: #161615; } .logo path { fill: none; stroke: #fff; stroke-width: 2; }
+  h1 { margin-top: 44px; font-size: 76px; font-weight: 700; letter-spacing: -0.035em; line-height: 0.98; }
+  p { margin-top: 24px; font-size: 30px; color: #5d5c58; letter-spacing: -0.01em; max-width: 440px; }
+  .from { margin-top: auto; display: flex; align-items: center; gap: 18px; font-size: 22px; color: #5d5c58; }
+  .from img { width: 92px; height: 92px; border-radius: 18px; object-fit: cover; box-shadow: 0 6px 20px rgb(0 0 0 / 0.12); }
+  canvas { width: 640px; height: 630px; display: block; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M9 10h11v9a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM20 13h1.5a3 3 0 0 1 0 6H20"/></svg>
+    <h1>Mugg från foto</h1>
+    <p>Ett foto in, en utskrivbar 3D-mugg ut. Direkt i webbläsaren.</p>
+    <div class="from"><img id="photo" alt=""><span>→ 3D-modell, klar för utskrift</span></div>
+  </div>
+  <canvas id="viewer"></canvas>
+  <script type="module">
+    import { loadPhoto } from "../app/src/capture/load-photo.js";
+    import { readInWorker, buildInWorker } from "../app/src/pipeline/client.js";
+    import { createViewer } from "../app/src/building/viewer.js";
+    const source = new URLSearchParams(location.search).get("photo") ?? "../app/examples/photos/enamel-girl-lamb.webp";
+    document.getElementById("photo").src = source;
+    const viewer = createViewer(document.getElementById("viewer"), { tint: [0.09, 0.09, 0.08, 0.9] });
+    const photo = await loadPhoto(source);
+    const reading = await readInWorker(photo.work, () => {});
+    const { solid, mesh, print } = await buildInWorker(reading.mug, 80, () => {},
+      { pixels: { width: photo.full.width, height: photo.full.height, data: photo.full.data }, reading: { mug: reading.mug, camera: reading.camera } });
+    await viewer.show(mesh, solid, reading.mug, print, { tilt: Math.asin(reading.camera.sinTilt), side: reading.camera.handleSide || 1 });
+    window.ready = true;
+  </script>
+</body>
+</html>

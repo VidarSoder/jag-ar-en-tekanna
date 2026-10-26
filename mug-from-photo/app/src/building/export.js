@@ -2,6 +2,7 @@
 // fixed number formatting, no timestamps.
 //   3MF: the format for printing (keeps the solid watertight, millimetres, region colours)
 //   STL: for slicers that still want it
+//   GLB: for viewing elsewhere (glTF, metres, Y up), with the print as a texture
 
 import { REGIONS } from "./solid.js";
 
@@ -54,6 +55,58 @@ export function toStl(solid) {
 
 // A ZIP with stored (uncompressed) entries and a fixed 1980-01-01 timestamp, so the
 // same files always give the same bytes.
+// mesh: from render-mesh.js; png: the print texture as PNG bytes, or null.
+export function toGlb(mesh, mug, png) {
+  const n = mesh.position.length / 3;
+  const pos = new Float32Array(n * 3), nrm = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < n; i++) {
+    const [x, y, z] = mesh.position.subarray(3 * i, 3 * i + 3), [a, b, c] = mesh.normal.subarray(3 * i, 3 * i + 3);
+    const p = [x / 1000, z / 1000, -y / 1000]; // millimetres, Z up -> metres, Y up
+    pos.set(p, 3 * i);
+    nrm.set([a, c, -b], 3 * i);
+    col.fill(mesh.light[i], 3 * i, 3 * i + 3); // the baked occlusion
+    for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], p[k]); hi[k] = Math.max(hi[k], p[k]); }
+  }
+  // One primitive per region, each with its own index list.
+  const lists = REGIONS.map(() => []);
+  for (let i = 0; i < n; i++) lists[mesh.region[i]].push(i);
+  const views = [], accessors = [];
+  const add = (bytes, target) => { views.push({ bytes, target }); return views.length - 1; };
+  accessors.push({ bufferView: add(pos, 34962), componentType: 5126, count: n, type: "VEC3", min: lo, max: hi });
+  for (const [array, type] of [[nrm, "VEC3"], [mesh.uv, "VEC2"], [col, "VEC3"]]) accessors.push({ bufferView: add(array, 34962), componentType: 5126, count: n, type });
+  const primitives = [];
+  lists.forEach((list, r) => {
+    if (!list.length) return;
+    accessors.push({ bufferView: add(Uint32Array.from(list), 34963), componentType: 5125, count: list.length, type: "SCALAR" });
+    primitives.push({ attributes: { POSITION: 0, NORMAL: 1, TEXCOORD_0: 2, COLOR_0: 3 }, indices: accessors.length - 1, material: r });
+  });
+  const linear = (hex) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2).concat(1);
+  const materials = REGIONS.map((r) => ({ name: r, pbrMetallicRoughness: { baseColorFactor: r === "outside" && png ? [1, 1, 1, 1] : linear(mug.surface[r]), metallicFactor: 0, roughnessFactor: 0.35 } }));
+  const gltf = { asset: { version: "2.0", generator: "mug-from-photo" }, scene: 0, scenes: [{ nodes: [0] }], nodes: [{ mesh: 0 }], meshes: [{ primitives }], materials, accessors };
+  if (png) {
+    gltf.images = [{ bufferView: add(png, undefined), mimeType: "image/png" }];
+    gltf.samplers = [{ wrapS: 10497, wrapT: 33071 }];
+    gltf.textures = [{ source: 0, sampler: 0 }];
+    materials[0].pbrMetallicRoughness.baseColorTexture = { index: 0 };
+  }
+  let offset = 0;
+  gltf.bufferViews = views.map(({ bytes, target }) => {
+    const view = { buffer: 0, byteOffset: offset, byteLength: bytes.byteLength, ...(target ? { target } : {}) };
+    offset += Math.ceil(bytes.byteLength / 4) * 4;
+    return view;
+  });
+  gltf.buffers = [{ byteLength: offset }];
+  const text = JSON.stringify(gltf), json = enc.encode(text.padEnd(Math.ceil(text.length / 4) * 4, " "));
+  const out = new Uint8Array(12 + 8 + json.length + 8 + offset), dv = new DataView(out.buffer);
+  dv.setUint32(0, 0x46546c67, true); dv.setUint32(4, 2, true); dv.setUint32(8, out.length, true);
+  dv.setUint32(12, json.length, true); dv.setUint32(16, 0x4e4f534a, true); out.set(json, 20);
+  const bin = 20 + json.length;
+  dv.setUint32(bin, offset, true); dv.setUint32(bin + 4, 0x004e4942, true);
+  views.forEach(({ bytes }, i) => out.set(new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength), bin + 8 + gltf.bufferViews[i].byteOffset));
+  return out;
+}
+
 function zip(files) {
   const parts = [], central = [];
   let offset = 0;

@@ -1,101 +1,74 @@
 [
   {
     "id": "moomin-stripes",
-    "file": "photos/moomin-stripes.jpg",
+    "file": "photos/moomin-stripes.webp",
     "label": "Muminmugg, ränder",
-    "expect": "läses",
     "credit": "Angellsen",
     "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Rosehage_kopp_cropped.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Rosehage_kopp_cropped.jpg",
+    "thumb": "thumbs/moomin-stripes.webp"
   },
   {
     "id": "metal-handle-right",
-    "file": "photos/metal-handle-right.jpg",
+    "file": "photos/metal-handle-right.webp",
     "label": "Metallmugg, handtag till höger",
-    "expect": "läses",
     "credit": "upphovsperson anges inte på Commons",
     "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-1).jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-1).jpg",
+    "thumb": "thumbs/metal-handle-right.webp"
   },
   {
     "id": "moomin-grass-green",
-    "file": "photos/moomin-grass-green.jpg",
+    "file": "photos/moomin-grass-green.webp",
     "label": "Muminmugg, Mumintrollet",
-    "expect": "läses (handtaget utanför bild)",
     "credit": "OulunPooki5131",
     "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Muumipeikko_nurmenvihre%C3%A4_cropped.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Muumipeikko_nurmenvihre%C3%A4_cropped.jpg",
+    "thumb": "thumbs/moomin-grass-green.webp"
   },
   {
     "id": "enamel-blue-background",
-    "file": "photos/enamel-blue-background.jpg",
+    "file": "photos/enamel-blue-background.webp",
     "label": "Emaljmugg, blå bakgrund",
-    "expect": "läses",
     "credit": "upphovsperson anges inte på Commons",
     "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_2007.78.7-1).jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_2007.78.7-1).jpg",
+    "thumb": "thumbs/enamel-blue-background.webp"
   },
   {
     "id": "metal-handle-left",
-    "file": "photos/metal-handle-left.jpg",
+    "file": "photos/metal-handle-left.webp",
     "label": "Metallmugg, handtag till vänster",
-    "expect": "läses",
     "credit": "upphovsperson anges inte på Commons",
     "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-2).jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-2).jpg",
+    "thumb": "thumbs/metal-handle-left.webp"
   },
   {
     "id": "metal-tapered",
-    "file": "photos/metal-tapered.jpg",
+    "file": "photos/metal-tapered.webp",
     "label": "Avsmalnande metallmugg",
-    "expect": "läses",
     "credit": "upphovsperson anges inte på Commons",
     "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Mug,_drinking_(AM_2004.125.1-4).jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Mug,_drinking_(AM_2004.125.1-4).jpg",
+    "thumb": "thumbs/metal-tapered.webp"
   },
   {
     "id": "enamel-girl-lamb",
-    "file": "photos/enamel-girl-lamb.jpg",
+    "file": "photos/enamel-girl-lamb.webp",
     "label": "Emaljmugg med tryck",
-    "expect": "inte än: vitt mot vitt",
     "credit": "Joostik",
     "license": "CC0",
-    "source": "https://commons.wikimedia.org/wiki/File:Enamel_mug_from_the_Tashkent_Porcelain_Factory.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Enamel_mug_from_the_Tashkent_Porcelain_Factory.jpg",
+    "thumb": "thumbs/enamel-girl-lamb.webp"
   },
   {
     "id": "enamel-white",
-    "file": "photos/enamel-white.jpg",
+    "file": "photos/enamel-white.webp",
     "label": "Vit emaljmugg",
-    "expect": "inte än: vitt mot vitt",
     "credit": "knoe",
     "license": "CC BY 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Enamel_mug.jpg"
-  },
-  {
-    "id": "aluminium-folded-handle",
-    "file": "photos/aluminium-folded-handle.jpg",
-    "label": "Aluminiummugg, vikt handtag",
-    "expect": "inte än: handtaget",
-    "credit": "Monstapix",
-    "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Soviet_aluminum_mug.jpg"
-  },
-  {
-    "id": "several-mugs",
-    "file": "photos/several-mugs.jpg",
-    "label": "Flera muggar",
-    "expect": "avvisas: flera muggar",
-    "credit": "森正洋デザイン研究所 (Mori Masahiro Design Studio, LLC.)",
-    "license": "CC BY 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:1982_Mug_Masahiro-Mori.jpg"
-  },
-  {
-    "id": "from-above",
-    "file": "photos/from-above.jpg",
-    "label": "Mugg sedd uppifrån",
-    "expect": "avvisas: inte från sidan",
-    "credit": "upphovsperson anges inte på Commons",
-    "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-4).jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Enamel_mug.jpg",
+    "thumb": "thumbs/enamel-white.webp"
   }
 ]

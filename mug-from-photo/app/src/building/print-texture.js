@@ -2,22 +2,21 @@
 // for the viewer (u = angle around the mug, 0 at the handle; v = height). The back is the
 // front mirrored; near the outline, where the photo is too foreshortened to use, it
 // fades to the outside colour. Display only: print files carry the region colours.
+// Plain pixels in and out, so it runs in the worker.
 
 import { radiusAt } from "../description/mug.js";
 import { tiltAt } from "../reading/body-fit.js";
 
 const TEX_W = 1024, TEX_H = 512;
 
+// photo: the full-size pixels { width, height, data }. Returns { width, height, data } (RGBA).
 export function projectPrint(photo, reading) {
   const { mug, camera } = reading;
   const { axis, baseY, heightPx, sinTilt, cosTilt, handleSide, width: W } = camera;
-  const k = photo.full.width / W;                // reading pixels -> full-size pixels
+  const k = photo.width / W;                     // reading pixels -> full-size pixels
   const facing = handleSide || 1;                 // which side of the mug faced the camera
-  const fw = photo.full.width, fh = photo.full.height, src = photo.full.data;
-  const canvas = document.createElement("canvas");
-  canvas.width = TEX_W; canvas.height = TEX_H;
-  const ctx = canvas.getContext("2d");
-  const out = ctx.createImageData(TEX_W, TEX_H);
+  const fw = photo.width, fh = photo.height, src = photo.data;
+  const out = { width: TEX_W, height: TEX_H, data: new Uint8Array(TEX_W * TEX_H * 4) };
   const base = hexToRgb(mug.surface.outside);
 
   for (let ty = 0; ty < TEX_H; ty++) {
@@ -46,8 +45,7 @@ export function projectPrint(photo, reading) {
       out.data[o + 3] = 255;
     }
   }
-  ctx.putImageData(out, 0, 0);
-  return canvas;
+  return out;
 }
 
 function sample(data, w, h, x, y) {

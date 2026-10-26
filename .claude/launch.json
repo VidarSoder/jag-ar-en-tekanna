@@ -4,7 +4,7 @@
     {
       "name": "mug-from-photo",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "mug-from-photo/app"],
+      "runtimeArgs": ["mug-from-photo/dev-server.py", "8765"],
       "port": 8765
     }
   ]
