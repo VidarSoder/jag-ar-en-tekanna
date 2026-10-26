@@ -1,6 +1,6 @@
 """Train the cut-out model on this Mac (MPS), scored on the gold set it never trains on.
 
-Data: the collected photos with the teacher's masks (minus the excluded ones), and the
+Data: the accepted real photos (labels.jsonl: teacher or LVIS masks, each reviewed), and the
 synthetic photos (synth/: exact masks of the middle mug among clutter and occluders),
 letterboxed once into uint8 arrays that live on the GPU. Every batch is a mix of both
 (--synth-share), augmented on the GPU: random scale and crop, flips, colour jitter, blur;
@@ -50,12 +50,12 @@ def largest_piece(mask):
     return mask if n < 2 else labels == (np.argmax(np.bincount(labels.ravel())[1:]) + 1)
 
 
-def load(entries, photo_of, mask_of, size, clean=False):
+def load(entries, photo_of, mask_of, size, clean=lambda e: False):
     images, masks = [], []
     for e in entries:
         images.append(letterbox(Image.open(photo_of(e)).convert("RGB"), size))
         mask = letterbox(Image.open(mask_of(e)).convert("L"), size, fill=0) > 127
-        masks.append(largest_piece(mask) if clean else mask)
+        masks.append(largest_piece(mask) if clean(e) else mask)
     return torch.from_numpy(np.stack(images)).permute(0, 3, 1, 2).contiguous(), torch.from_numpy(np.stack(masks)).unsqueeze(1).contiguous()
 
 
@@ -143,10 +143,11 @@ def main():
     run = HERE / "runs" / args.name
     run.mkdir(parents=True, exist_ok=True)
 
-    review = json.loads((HERE / "real-review.json").read_text()) if (HERE / "real-review.json").exists() else {}
-    manifest = [e for e in json.loads((HERE / "real-manifest.json").read_text())
-                if e["id"] not in review and (HERE / "data" / "real-masks" / f"{e['id']}.png").exists()]
-    images, masks = load(manifest, lambda e: HERE / "data" / "real" / f"{e['id']}.jpg", lambda e: HERE / "data" / "real-masks" / f"{e['id']}.png", PREP, clean=True)
+    # The real photos: every accepted label (labeling/build-labels.py), whatever its source.
+    labels = [json.loads(l) for l in (HERE / "labels.jsonl").read_text().splitlines() if l.strip()]
+    manifest = [r for r in labels if r["status"] == "accepted"]
+    images, masks = load(manifest, lambda r: HERE / "data" / r["photo"], lambda r: HERE / "data" / r["mask"], PREP,
+                         clean=lambda r: r["mask_from"].startswith("teacher"))
     synth_dir = HERE / "data" / "synth"
     scenes = [json.loads(l) for l in (synth_dir / "scenes.jsonl").read_text().splitlines()] if (synth_dir / "scenes.jsonl").exists() else []
     scenes = [sc for sc in scenes if sc.get("hidden", 0) <= args.max_hidden and sc["visible"] > 0.01]

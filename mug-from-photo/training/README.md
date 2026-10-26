@@ -16,6 +16,15 @@ training/
 ├── model.py               the network: MobileNetV3-Small encoder (ImageNet, BSD-3) + a small decoder, ~0.2 M parameters
 ├── collect-photos.py      openly licensed photos from Wikimedia Commons (never the gold ones): mugs -> data/real/,
 │                          --set backgrounds (tables, counters, cafés, no mugs) -> data/backgrounds/
+├── collect-lvis.py        mug photos with masks drawn by people: LVIS v1 on COCO photos with a usable licence,
+│                          each cropped around one mug -> data/lvis/, lvis-manifest.json
+├── labeling/              the second opinion on every mask and the final say per photo:
+│   ├── deepseek.py            DeepSeek v4.1 flash through opencode (a tool-less agent); every call in the token ledger
+│   ├── review.py              photo beside its outlined mask -> a fixed JSON verdict per mask -> reviews.jsonl
+│   ├── build-labels.py        manifests + checks + reviews + decisions by eye (decisions.jsonl) -> ../labels.jsonl
+│   └── opencode/              the review agent's configuration
+├── labels.jsonl           every training photo: source, licence, mask origin, review, status (accepted / rejected /
+│                          needs-look / unreviewed) and why. Training uses accepted ones only.
 ├── real-manifest.json     every collected photo: source, licence, credit (in git; the photos are not)
 ├── backgrounds-manifest.json   the same for the background photos
 ├── label-teacher.py       the teacher (BiRefNet-lite via rembg, MIT) labels each photo -> data/real-masks/, real-labels.json
@@ -43,6 +52,9 @@ uv pip install --python mug-from-photo/training/.venv/bin/python "rembg[cpu]" to
 python3 mug-from-photo/training/collect-photos.py --limit 600
 python3 mug-from-photo/training/collect-photos.py --set backgrounds --limit 500
 mug-from-photo/training/.venv/bin/python mug-from-photo/training/label-teacher.py
+mug-from-photo/training/.venv/bin/python mug-from-photo/training/collect-lvis.py
+mug-from-photo/training/.venv/bin/python mug-from-photo/training/labeling/review.py --source real   # and --source lvis
+mug-from-photo/training/.venv/bin/python mug-from-photo/training/labeling/build-labels.py
 node mug-from-photo/training/synth/make-synth.mjs --count 4000
 time-tracking/bin/timelog run --activity "mug-from-photo: training <name>" -- \
   mug-from-photo/training/.venv/bin/python mug-from-photo/training/train-cutout.py --name <name>
