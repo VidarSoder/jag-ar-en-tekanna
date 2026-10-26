@@ -98,6 +98,6 @@ mug-from-photo/
 ## Commands
 
 ```bash
-node --test mug-from-photo/tests/          # building and reading tests
+node --test mug-from-photo/tests/*.test.mjs   # building and reading tests
 node mug-from-photo/eval/run-photos.mjs    # read the example photos (needs ImageMagick); --candidates, --overlays <dir>
 ```

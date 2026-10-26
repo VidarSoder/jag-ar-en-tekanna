@@ -47,4 +47,4 @@ jobs:
       - name: Vendored libraries match their checksums
         run: cd mug-from-photo/app/vendor && sha256sum -c SHA256SUMS
       - name: Building and reading tests
-        run: node --test mug-from-photo/tests/
+        run: node --test mug-from-photo/tests/*.test.mjs
