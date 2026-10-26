@@ -1,0 +1,813 @@
+{
+ "about": "YCB mug (025_mug) photos from a calibrated rig: masks from the rig, true camera tilt from the calibration, true profile from the mesh. Handle side is not scored (the handle turns with the turntable and is often hidden).",
+ "source": "https://registry.opendata.aws/ycb-benchmarks",
+ "license": "CC BY 4.0",
+ "credit": "Calli et al., The YCB Object and Model Set (Yale, CMU, Berkeley)",
+ "mugs": [
+  {
+   "id": "ycb-n1-000",
+   "photo": "photos/ycb-n1-000.jpg",
+   "mask": "masks/ycb-n1-000.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N1"
+   ],
+   "truth": {
+    "tilt_deg": 16.81,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n1-045",
+   "photo": "photos/ycb-n1-045.jpg",
+   "mask": "masks/ycb-n1-045.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N1"
+   ],
+   "truth": {
+    "tilt_deg": 16.81,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n1-090",
+   "photo": "photos/ycb-n1-090.jpg",
+   "mask": "masks/ycb-n1-090.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N1"
+   ],
+   "truth": {
+    "tilt_deg": 16.81,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n1-135",
+   "photo": "photos/ycb-n1-135.jpg",
+   "mask": "masks/ycb-n1-135.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N1"
+   ],
+   "truth": {
+    "tilt_deg": 16.81,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n1-180",
+   "photo": "photos/ycb-n1-180.jpg",
+   "mask": "masks/ycb-n1-180.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N1"
+   ],
+   "truth": {
+    "tilt_deg": 16.81,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n1-225",
+   "photo": "photos/ycb-n1-225.jpg",
+   "mask": "masks/ycb-n1-225.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N1"
+   ],
+   "truth": {
+    "tilt_deg": 16.81,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n1-270",
+   "photo": "photos/ycb-n1-270.jpg",
+   "mask": "masks/ycb-n1-270.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N1"
+   ],
+   "truth": {
+    "tilt_deg": 16.81,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n1-315",
+   "photo": "photos/ycb-n1-315.jpg",
+   "mask": "masks/ycb-n1-315.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N1"
+   ],
+   "truth": {
+    "tilt_deg": 16.81,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n2-000",
+   "photo": "photos/ycb-n2-000.jpg",
+   "mask": "masks/ycb-n2-000.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N2"
+   ],
+   "truth": {
+    "tilt_deg": 38.57,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n2-045",
+   "photo": "photos/ycb-n2-045.jpg",
+   "mask": "masks/ycb-n2-045.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N2"
+   ],
+   "truth": {
+    "tilt_deg": 38.57,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n2-090",
+   "photo": "photos/ycb-n2-090.jpg",
+   "mask": "masks/ycb-n2-090.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N2"
+   ],
+   "truth": {
+    "tilt_deg": 38.57,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n2-135",
+   "photo": "photos/ycb-n2-135.jpg",
+   "mask": "masks/ycb-n2-135.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N2"
+   ],
+   "truth": {
+    "tilt_deg": 38.57,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n2-180",
+   "photo": "photos/ycb-n2-180.jpg",
+   "mask": "masks/ycb-n2-180.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N2"
+   ],
+   "truth": {
+    "tilt_deg": 38.57,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n2-225",
+   "photo": "photos/ycb-n2-225.jpg",
+   "mask": "masks/ycb-n2-225.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N2"
+   ],
+   "truth": {
+    "tilt_deg": 38.57,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n2-270",
+   "photo": "photos/ycb-n2-270.jpg",
+   "mask": "masks/ycb-n2-270.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N2"
+   ],
+   "truth": {
+    "tilt_deg": 38.57,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n2-315",
+   "photo": "photos/ycb-n2-315.jpg",
+   "mask": "masks/ycb-n2-315.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "read",
+   "tags": [
+    "ycb",
+    "N2"
+   ],
+   "truth": {
+    "tilt_deg": 38.57,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n3-000",
+   "photo": "photos/ycb-n3-000.jpg",
+   "mask": "masks/ycb-n3-000.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "edge",
+   "tags": [
+    "ycb",
+    "N3"
+   ],
+   "truth": {
+    "tilt_deg": 59.32,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n3-090",
+   "photo": "photos/ycb-n3-090.jpg",
+   "mask": "masks/ycb-n3-090.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "edge",
+   "tags": [
+    "ycb",
+    "N3"
+   ],
+   "truth": {
+    "tilt_deg": 59.32,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n3-180",
+   "photo": "photos/ycb-n3-180.jpg",
+   "mask": "masks/ycb-n3-180.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "edge",
+   "tags": [
+    "ycb",
+    "N3"
+   ],
+   "truth": {
+    "tilt_deg": 59.32,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n3-270",
+   "photo": "photos/ycb-n3-270.jpg",
+   "mask": "masks/ycb-n3-270.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "edge",
+   "tags": [
+    "ycb",
+    "N3"
+   ],
+   "truth": {
+    "tilt_deg": 59.32,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n4-000",
+   "photo": "photos/ycb-n4-000.jpg",
+   "mask": "masks/ycb-n4-000.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "refuse",
+   "tags": [
+    "ycb",
+    "N4"
+   ],
+   "truth": {
+    "tilt_deg": 78.66,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n4-180",
+   "photo": "photos/ycb-n4-180.jpg",
+   "mask": "masks/ycb-n4-180.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "refuse",
+   "tags": [
+    "ycb",
+    "N4"
+   ],
+   "truth": {
+    "tilt_deg": 78.66,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  },
+  {
+   "id": "ycb-n5-000",
+   "photo": "photos/ycb-n5-000.jpg",
+   "mask": "masks/ycb-n5-000.png",
+   "background": "rig",
+   "handle": null,
+   "expect": "refuse",
+   "tags": [
+    "ycb",
+    "N5"
+   ],
+   "truth": {
+    "tilt_deg": 84.06,
+    "profile": [
+     0.4647,
+     0.4949,
+     0.4977,
+     0.4996,
+     0.4998,
+     0.5008,
+     0.5013,
+     0.5026,
+     0.5027,
+     0.5022,
+     0.5031,
+     0.5028,
+     0.5025,
+     0.5031,
+     0.5034,
+     0.5696
+    ],
+    "height_mm": 81.3,
+    "max_diameter_mm": 92.63
+   }
+  }
+ ]
+}

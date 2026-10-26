@@ -1,0 +1,63 @@
+{
+ "id": "ycb-025-mug",
+ "source_mesh": "training/data/3d/ycb/025_mug/google_16k/textured.obj",
+ "units": "mm",
+ "height_mm": 81.3,
+ "rim_diameter_mm": 92.63,
+ "base_diameter_mm": 75.57,
+ "max_diameter_mm": 92.63,
+ "width_with_handle_mm": 116.8,
+ "profile_mm": [
+  37.79,
+  40.24,
+  40.46,
+  40.62,
+  40.64,
+  40.72,
+  40.76,
+  40.86,
+  40.87,
+  40.83,
+  40.91,
+  40.88,
+  40.86,
+  40.9,
+  40.93,
+  46.31
+ ],
+ "profile": [
+  0.4647,
+  0.4949,
+  0.4977,
+  0.4996,
+  0.4998,
+  0.5008,
+  0.5013,
+  0.5026,
+  0.5027,
+  0.5022,
+  0.5031,
+  0.5028,
+  0.5025,
+  0.5031,
+  0.5034,
+  0.5696
+ ],
+ "handle": {
+  "reach_mm": 70.49,
+  "top_h": 0.8467,
+  "bottom_h": 0.16,
+  "direction_deg": -92.9
+ },
+ "axis": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "roundness": 0.0086,
+ "name": "YCB 025_mug",
+ "source": "https://registry.opendata.aws/ycb-benchmarks",
+ "license": "CC BY 4.0",
+ "credit": "Calli et al., The YCB Object and Model Set (Yale, CMU, Berkeley)",
+ "mesh": "google_16k"
+}

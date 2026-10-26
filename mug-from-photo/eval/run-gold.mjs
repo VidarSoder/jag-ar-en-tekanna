@@ -1,10 +1,15 @@
 // The results harness: read every gold mug, render the mug we built through the camera we
 // fitted, line it up over the photo and score it against the gold silhouette.
 //
-//   node mug-from-photo/eval/run-gold.mjs [--overlays] [--gold-cutout] [--note "what changed"] [--record] [ids...]
+//   node mug-from-photo/eval/run-gold.mjs [--overlays] [--app | --gold-cutout | --cutout-dir <dir>] [--set ycb] [--note "what changed"] [--record] [ids...]
+//
+// --app reads exactly as the page does (read-mug.js: the shipped model in app/models/cutout,
+// run in JavaScript, then the reader). This is the score that matters.
 //
 // --gold-cutout reads from the gold mask instead of cutting the mug out: it measures the
 // shape fit alone, separate from how well the mug is cut out (recorded as its own series).
+// --cutout-dir reads from cut-outs made elsewhere (e.g. a trained model, one <id>.png per
+// mug): the end-to-end score of that cut-out with our fit (its own series too).
 //
 // Scores per mug:
 //   iou       overlap / union of our silhouette and the gold one (ignore regions skipped)
@@ -20,14 +25,25 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readPhoto, readWithCutout, fitToWorkSize } from "../app/src/reading/photo-reader.js";
+import { readMug } from "../app/src/reading/read-mug.js";
+import { createCutoutNet } from "../app/src/reading/cutout-net.js";
 import { drawOutline } from "../app/src/reading/body-fit.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const GOLD = join(HERE, "gold");
+// --set ycb: the YCB photos with exact 3D truth (gold3d/ycb), otherwise the main gold set.
+const SET = process.argv.includes("--set") ? process.argv[process.argv.indexOf("--set") + 1] : "main";
+const GOLD = SET === "main" ? join(HERE, "gold") : join(HERE, "gold3d", SET);
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
-const only = args.filter((a, i) => !a.startsWith("--") && !["--note"].includes(args[i - 1]));
+const only = args.filter((a, i) => !a.startsWith("--") && !["--note", "--cutout-dir", "--set"].includes(args[i - 1]));
+const cutoutDir = option("--cutout-dir");
+const SERIES = (flag("--gold-cutout") ? "fit-on-gold-cutout" : cutoutDir ? `cutout:${cutoutDir.split("/").pop()}` : flag("--app") ? "app" : "full") + (SET === "main" ? "" : `@${SET}`);
+const appNet = flag("--app") ? (() => {
+  const model = join(HERE, "..", "app", "models", "cutout");
+  const bin = readFileSync(join(model, "model.bin"));
+  return createCutoutNet(JSON.parse(readFileSync(join(model, "model.json"), "utf8")), new Float32Array(bin.buffer, bin.byteOffset, bin.length / 4));
+})() : null;
 const { mugs } = JSON.parse(readFileSync(join(GOLD, "gold.json"), "utf8"));
 
 function decode(path, w, h, gray = false) {
@@ -134,39 +150,61 @@ for (const g of mugs) {
   const [w0, h0] = execFileSync("magick", ["identify", "-auto-orient", "-format", "%w %h", photo]).toString().split(" ").map(Number);
   const [W, H] = fitToWorkSize(w0, h0);
   const rgba = decode(photo, W, H);
-  const gold = Uint8Array.from(decode(join(GOLD, "masks", `${g.id}.png`), W, H, true), (v) => (v > 127 ? 1 : 0));
+  const gold = Uint8Array.from(decode(join(GOLD, g.mask ?? join("masks", `${g.id}.png`)), W, H, true), (v) => (v > 127 ? 1 : 0));
   const skip = new Uint8Array(W * H);
   for (const [x0, y0, x1, y1] of g.ignore ?? []) for (let y = Math.floor(y0 * H); y < y1 * H; y++) for (let x = Math.floor(x0 * W); x < x1 * W; x++) skip[y * W + x] = 1;
-  const reading = flag("--gold-cutout") ? readWithCutout({ width: W, height: H, data: rgba }, gold) : readPhoto({ width: W, height: H, data: rgba });
-  let result = { id: g.id, background: g.background, status: reading.status, ms: Math.round(reading.readMs), iou: 0, boundary: 1, handle: false };
+  const image = { width: W, height: H, data: rgba };
+  const reading = flag("--gold-cutout") ? readWithCutout(image, gold)
+    : cutoutDir ? readWithCutout(image, Uint8Array.from(decode(join(cutoutDir, `${g.id}.png`), W, H, true), (v) => (v > 127 ? 1 : 0)))
+    : appNet ? readMug(image, appNet)
+    : readPhoto(image);
+  const expect = g.expect ?? "read";
+  let result = { id: g.id, background: g.background, expect, status: reading.status, ms: Math.round(reading.readMs), iou: 0, boundary: 1, handle: false,
+    correct: expect === "refuse" ? reading.status !== "mug" : expect === "read" ? reading.status === "mug" : null };
   if (reading.status === "mug") {
     const ours = renderSilhouette(reading, W, H);
     const s = score(ours, gold, skip, W, H);
     const side = reading.camera.handleSide > 0 ? "right" : reading.camera.handleSide < 0 ? "left" : "none";
-    result = { ...result, ...s, handle: side === g.handle, side };
+    result = { ...result, ...s, handle: g.handle === null ? null : side === g.handle, side };
+    if (g.truth) {
+      // Exact 3D truth: the camera's tilt, the profile and the width-to-height ratio.
+      const p = reading.mug.body.profile, t = g.truth.profile, rim = Math.max(...t);
+      result.tiltErr = Math.abs((Math.asin(reading.camera.sinTilt) * 180) / Math.PI - g.truth.tilt_deg);
+      result.profileErr = p.reduce((a, v, i) => a + Math.abs(v - t[i]), 0) / p.length / rim;
+      result.ratioErr = Math.abs(Math.max(...p) / Math.max(...t) - 1);
+    }
     if (flag("--overlays")) overlay(join(outDir, g.id), rgba, ours, gold, W, H);
   } else if (flag("--overlays")) {
     overlay(join(outDir, g.id), rgba, new Uint8Array(W * H), gold, W, H);
   }
   rows.push(result);
   const pct = (v) => `${(100 * v).toFixed(1)}%`.padStart(6);
-  console.log(`${g.id.padEnd(20)} ${result.status.padEnd(6)} iou ${pct(result.iou)}  boundary ${pct(result.boundary)}  handle ${result.handle ? "ok " : "NO "} ${String(result.ms).padStart(5)} ms  ${reading.status === "mug" ? "" : reading.message}`);
+  const truthText = result.tiltErr !== undefined ? `  tilt ±${result.tiltErr.toFixed(1)}°  profile ${pct(result.profileErr)}  width/height ${pct(result.ratioErr)}` : "";
+  const expectText = expect === "read" ? "" : `  [${expect}: ${result.correct === null ? "edge case" : result.correct ? "right" : "WRONG"}]`;
+  console.log(`${g.id.padEnd(20)} ${result.status.padEnd(6)} iou ${pct(result.iou)}  boundary ${pct(result.boundary)}  handle ${result.handle === null ? "-  " : result.handle ? "ok " : "NO "} ${String(result.ms).padStart(5)} ms${appNet ? `  ${(reading.method ?? "-").padEnd(6)}` : ""}${truthText}${expectText}  ${reading.status === "mug" ? "" : reading.message}`);
 }
 
 const mean = (k, rs = rows) => rs.reduce((s, r) => s + r[k], 0) / Math.max(rs.length, 1);
+// Scored on the mugs that should be read; refusals are checked separately.
+const toRead = rows.filter((r) => r.expect === "read");
+const withTruth = toRead.filter((r) => r.tiltErr !== undefined);
 const summary = {
-  run, series: flag("--gold-cutout") ? "fit-on-gold-cutout" : "full", note: option("--note") ?? "", commit: execFileSync("git", ["rev-parse", "--short", "HEAD"]).toString().trim(),
-  mugs: rows.length, read: rows.filter((r) => r.status === "mug").length, meanIou: +mean("iou").toFixed(4),
+  run, series: SERIES, note: option("--note") ?? "", commit: execFileSync("git", ["rev-parse", "--short", "HEAD"]).toString().trim(),
+  mugs: toRead.length, read: toRead.filter((r) => r.status === "mug").length, meanIou: +mean("iou", toRead).toFixed(4),
+  refusalsRight: rows.filter((r) => r.expect === "refuse" && r.correct).length, refusals: rows.filter((r) => r.expect === "refuse").length,
   meanIouPlain: +mean("iou", rows.filter((r) => r.background === "plain")).toFixed(4), meanIouReal: +mean("iou", rows.filter((r) => r.background === "real")).toFixed(4),
-  meanBoundary: +mean("boundary").toFixed(4), handleRight: rows.filter((r) => r.handle).length, meanMs: Math.round(mean("ms")),
+  meanBoundary: +mean("boundary", toRead).toFixed(4), handleRight: rows.filter((r) => r.handle).length, meanMs: Math.round(mean("ms")),
+  ...(withTruth.length ? { meanTiltErr: +mean("tiltErr", withTruth).toFixed(2), meanProfileErr: +mean("profileErr", withTruth).toFixed(4), meanRatioErr: +mean("ratioErr", withTruth).toFixed(4) } : {}),
 };
+if (summary.meanTiltErr !== undefined) console.log(`\n3D truth (${withTruth.length} read): tilt ±${summary.meanTiltErr}°  profile ${(100 * summary.meanProfileErr).toFixed(1)}%  width/height ${(100 * summary.meanRatioErr).toFixed(1)}%`);
+if (summary.refusals) console.log(`refused correctly: ${summary.refusalsRight}/${summary.refusals}`);
 console.log(`\nread ${summary.read}/${summary.mugs}  mean IoU ${(100 * summary.meanIou).toFixed(1)}% (plain ${(100 * summary.meanIouPlain).toFixed(1)}%, real ${(100 * summary.meanIouReal).toFixed(1)}%)  boundary ${(100 * summary.meanBoundary).toFixed(1)}%  handle side ${summary.handleRight}/${summary.mugs}  ${summary.meanMs} ms`);
 
 const history = join(HERE, "history.jsonl");
 if (!only.length && existsSync(history)) {
   const past = readFileSync(history, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));
-  const series = flag("--gold-cutout") ? "fit-on-gold-cutout" : "full";
-  const best = past.filter((p) => (p.series ?? "full") === series).reduce((a, b) => (!a || b.meanIou > a.meanIou ? b : a), null);
+  const comparable = (p) => (p.series ?? "full").replace(/^(cutout:[^@]*|app)/, "full") === SERIES.replace(/^(cutout:[^@]*|app)/, "full");
+  const best = past.filter(comparable).reduce((a, b) => (!a || b.meanIou > a.meanIou ? b : a), null);
   if (best) {
     const better = summary.meanIou > best.meanIou && summary.read >= best.read && summary.handleRight >= best.handleRight;
     console.log(`best so far: ${(100 * best.meanIou).toFixed(1)}% (${best.run}, "${best.note}") -> ${better ? "ADOPT: strictly better" : "do not adopt"}`);

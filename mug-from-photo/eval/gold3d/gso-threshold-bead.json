@@ -1,0 +1,62 @@
+{
+ "id": "gso-threshold-bead",
+ "source_mesh": "training/data/3d/gso/Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White/meshes/model.obj",
+ "units": "mm",
+ "height_mm": 114.62,
+ "rim_diameter_mm": 95.23,
+ "base_diameter_mm": 56.95,
+ "max_diameter_mm": 96.31,
+ "width_with_handle_mm": 130.46,
+ "profile_mm": [
+  28.47,
+  34.02,
+  37.84,
+  40.57,
+  42.55,
+  44.48,
+  45.88,
+  46.69,
+  47.17,
+  47.63,
+  48.16,
+  47.98,
+  47.95,
+  47.61,
+  42.73,
+  47.61
+ ],
+ "profile": [
+  0.2484,
+  0.2968,
+  0.3301,
+  0.354,
+  0.3713,
+  0.3881,
+  0.4003,
+  0.4073,
+  0.4115,
+  0.4155,
+  0.4201,
+  0.4186,
+  0.4183,
+  0.4154,
+  0.3728,
+  0.4154
+ ],
+ "handle": {
+  "reach_mm": 82.3,
+  "top_h": 0.95,
+  "bottom_h": 0.1491,
+  "direction_deg": 89.5
+ },
+ "axis": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "roundness": 0.0043,
+ "name": "Threshold Porcelain Coffee Mug All Over Bead White",
+ "source": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White",
+ "license": "CC BY 4.0",
+ "credit": "Google Research, Scanned Objects"
+}

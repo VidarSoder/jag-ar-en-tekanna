@@ -1,0 +1,63 @@
+{
+ "id": "gso-cole-blue",
+ "source_mesh": "training/data/3d/gso/Cole_Hardware_Mug_Classic_Blue/meshes/model.obj",
+ "units": "mm",
+ "height_mm": 94.77,
+ "rim_diameter_mm": 124.82,
+ "base_diameter_mm": 71.11,
+ "max_diameter_mm": 126.5,
+ "width_with_handle_mm": 165.29,
+ "profile_mm": [
+  35.56,
+  44.16,
+  52.28,
+  57.34,
+  60.18,
+  61.8,
+  62.21,
+  61.98,
+  62.15,
+  63.25,
+  62.19,
+  56.03,
+  59.07,
+  56.7,
+  58.47,
+  62.41
+ ],
+ "profile": [
+  0.3752,
+  0.466,
+  0.5517,
+  0.6051,
+  0.6351,
+  0.6521,
+  0.6564,
+  0.654,
+  0.6558,
+  0.6674,
+  0.6563,
+  0.5912,
+  0.6233,
+  0.5983,
+  0.617,
+  0.6586
+ ],
+ "handle": {
+  "reach_mm": 102.04,
+  "top_h": 0.9389,
+  "bottom_h": 0.2287,
+  "direction_deg": -85.6
+ },
+ "axis": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "roundness": 0.3219,
+ "name": "Cole Hardware Mug Classic Blue",
+ "source": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Cole_Hardware_Mug_Classic_Blue",
+ "license": "CC BY 4.0",
+ "credit": "Google Research, Scanned Objects",
+ "note": "paneled body: not a surface of revolution, profile approximate"
+}

@@ -26,7 +26,7 @@ for (const p of manifest) {
   const r = readPhoto(image);
   const tilt = r.camera ? ((Math.asin(r.camera.sinTilt) * 180) / Math.PI).toFixed(1) + "°" : "";
   const handle = r.mug?.handle ? `handle ${r.mug.handle.kind}` : r.mug ? "no handle" : "";
-  console.log(`${p.id.padEnd(24)} ${r.status.padEnd(6)} ${tilt.padStart(6)} ${handle.padEnd(10)} ${String(r.readMs?.toFixed(0)).padStart(4)} ms  ${r.message}  [${p.expect}]`);
+  console.log(`${p.id.padEnd(24)} ${r.status.padEnd(6)} ${tilt.padStart(6)} ${handle.padEnd(10)} ${String(r.readMs?.toFixed(0)).padStart(4)} ms  ${r.message}`);
   if (process.argv.includes("--candidates") && r.candidates) {
     for (const c of r.candidates) console.log(`    ${c.method.padEnd(7)} ${c.status.padEnd(6)} rms ${c.fitRms ? (100 * c.fitRms).toFixed(2) + "%" : "-"} handle ${c.handleSide} lead ${c.lead?.toFixed(3)}  ${c.message}`);
   }

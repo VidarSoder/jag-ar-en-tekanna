@@ -1,0 +1,63 @@
+{
+ "id": "gso-room-essentials",
+ "source_mesh": "training/data/3d/gso/Room_Essentials_Mug_White_Yellow/meshes/model.obj",
+ "units": "mm",
+ "height_mm": 104.79,
+ "rim_diameter_mm": 101.88,
+ "base_diameter_mm": 56.8,
+ "max_diameter_mm": 101.88,
+ "width_with_handle_mm": 137.94,
+ "profile_mm": [
+  28.4,
+  28.42,
+  38.74,
+  35.22,
+  36.32,
+  37.22,
+  37.85,
+  38.66,
+  39.45,
+  40.16,
+  40.79,
+  41.32,
+  48.61,
+  49.49,
+  45.35,
+  50.94
+ ],
+ "profile": [
+  0.271,
+  0.2712,
+  0.3697,
+  0.3361,
+  0.3466,
+  0.3551,
+  0.3612,
+  0.3689,
+  0.3765,
+  0.3833,
+  0.3892,
+  0.3943,
+  0.4639,
+  0.4723,
+  0.4327,
+  0.4861
+ ],
+ "handle": {
+  "reach_mm": 87.0,
+  "top_h": 0.9599,
+  "bottom_h": 0.0486,
+  "direction_deg": -78.6
+ },
+ "axis": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "roundness": 0.247,
+ "name": "Room Essentials Mug White Yellow",
+ "source": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Room_Essentials_Mug_White_Yellow",
+ "license": "CC BY 4.0",
+ "credit": "Google Research, Scanned Objects",
+ "note": "square handle and slightly faceted body: profile approximate"
+}

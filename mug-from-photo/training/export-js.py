@@ -1,0 +1,114 @@
+"""Export a trained cut-out model for the browser: the layers as JSON (batch norm folded
+into the convolutions) and the weights as one float32 file, read by
+app/src/reading/cutout-net.js. Also writes a reference input and output, so a test can
+check that the JavaScript gives the same answer as PyTorch.
+
+    mug-from-photo/training/.venv/bin/python mug-from-photo/training/export-js.py <run name>
+"""
+
+import base64
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn as nn
+from torchvision.ops.misc import Conv2dNormActivation, SqueezeExcitation
+
+from model import CutoutNet
+
+HERE = Path(__file__).resolve().parent
+APP_MODEL = HERE.parent / "app" / "models" / "cutout"
+REFERENCE = HERE.parent / "tests" / "fixtures" / "cutout-reference.json"
+
+
+class Writer:
+    def __init__(self):
+        self.chunks, self.offset = [], 0
+
+    def add(self, array):
+        a = np.ascontiguousarray(array, dtype=np.float32).ravel()
+        self.chunks.append(a)
+        start, self.offset = self.offset, self.offset + a.size
+        return [start, a.size]
+
+
+def act_name(module):
+    if isinstance(module, nn.Hardswish):
+        return "hardswish"
+    if isinstance(module, nn.ReLU):
+        return "relu"
+    return None
+
+
+def conv_bn(conv, bn, act, w):
+    """A convolution with its batch norm folded in."""
+    weight = conv.weight.detach().double()
+    bias = conv.bias.detach().double() if conv.bias is not None else torch.zeros(conv.out_channels, dtype=torch.float64)
+    if bn is not None:
+        scale = bn.weight.detach().double() / torch.sqrt(bn.running_var.double() + bn.eps)
+        weight = weight * scale.view(-1, 1, 1, 1)
+        bias = (bias - bn.running_mean.double()) * scale + bn.bias.detach().double()
+    return {"op": "conv", "k": conv.kernel_size[0], "stride": conv.stride[0], "pad": conv.padding[0], "groups": conv.groups,
+            "cin": conv.in_channels, "cout": conv.out_channels, "act": act, "w": w.add(weight.numpy()), "b": w.add(bias.numpy())}
+
+
+def layer(module, w):
+    if isinstance(module, Conv2dNormActivation):
+        parts = list(module)
+        return conv_bn(parts[0], parts[1] if len(parts) > 1 else None, act_name(parts[2]) if len(parts) > 2 else None, w)
+    if isinstance(module, SqueezeExcitation):
+        return {"op": "se", "c": module.fc1.in_channels, "sq": module.fc1.out_channels,
+                "w1": w.add(module.fc1.weight.detach().numpy()), "b1": w.add(module.fc1.bias.detach().numpy()),
+                "w2": w.add(module.fc2.weight.detach().numpy()), "b2": w.add(module.fc2.bias.detach().numpy())}
+    raise TypeError(type(module))
+
+
+def stage(seq, w):
+    blocks = []
+    for blk in seq:
+        if hasattr(blk, "block"):
+            blocks.append({"residual": bool(blk.use_res_connect), "layers": [layer(m, w) for m in blk.block]})
+        else:
+            blocks.append({"residual": False, "layers": [layer(blk, w)]})
+    return blocks
+
+
+def separable(seq, w):
+    return [conv_bn(seq[0], seq[1], "relu", w), conv_bn(seq[3], seq[4], "relu", w)]
+
+
+def main():
+    name = sys.argv[1]
+    net = CutoutNet(pretrained=False)
+    net.load_state_dict(torch.load(HERE / "runs" / name / "model.pt", map_location="cpu"))
+    net.eval()
+    w = Writer()
+    graph = {
+        "format": "cutout-net/1", "run": name, "input": 256,
+        "mean": net.mean.view(-1).tolist(), "std": net.std.view(-1).tolist(),
+        "encoder": {"s2": stage(net.s2, w), "s4": stage(net.s4, w), "s8": stage(net.s8, w), "s16": stage(net.s16, w)},
+        "decoder": {"up16": separable(net.up16, w), "up8": separable(net.up8, w), "up4": separable(net.up4, w), "up2": separable(net.up2, w)},
+        "head": conv_bn(net.head, None, None, w),
+    }
+    APP_MODEL.mkdir(parents=True, exist_ok=True)
+    (APP_MODEL / "model.json").write_text(json.dumps(graph))
+    np.concatenate(w.chunks).astype("<f4").tofile(APP_MODEL / "model.bin")
+
+    # A reference: a small fixed input and PyTorch's output, for the JavaScript test.
+    g = torch.Generator().manual_seed(1)
+    x = torch.rand(1, 3, 64, 64, generator=g)
+    with torch.no_grad():
+        y = net(x)
+    REFERENCE.parent.mkdir(parents=True, exist_ok=True)
+    REFERENCE.write_text(json.dumps({
+        "run": name, "shape": [3, 64, 64],
+        "input": base64.b64encode(x.numpy().astype("<f4").tobytes()).decode(),
+        "logits": base64.b64encode(y.numpy().astype("<f4").tobytes()).decode(),
+    }))
+    print(f"{APP_MODEL / 'model.bin'}: {(APP_MODEL / 'model.bin').stat().st_size / 1e6:.2f} MB")
+
+
+if __name__ == "__main__":
+    main()

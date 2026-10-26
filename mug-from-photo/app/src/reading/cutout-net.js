@@ -1,0 +1,159 @@
+// The cut-out model, run in plain JavaScript: marks which pixels are mug.
+//
+// The network (training/model.py) is small and uses only a few operations, so this file
+// runs it directly instead of shipping a general model runtime (~10 MB for ~1 MB of
+// weights). The layers come from model.json and the weights from model.bin, both written
+// by training/export-js.py; tests/cutout-net.test.mjs checks this gives PyTorch's answer.
+// Tensors are { c, h, w, data: Float32Array } in channel, row, column order.
+
+export function createCutoutNet(graph, weights) {
+  const W = (ref) => weights.subarray(ref[0], ref[0] + ref[1]);
+
+  const runLayer = (t, l) => (l.op === "conv" ? conv(t, l, W(l.w), W(l.b)) : squeezeExcite(t, l, W));
+  const runStage = (t, blocks) => {
+    for (const b of blocks) {
+      let y = t;
+      for (const l of b.layers) y = runLayer(y, l);
+      if (b.residual) for (let i = 0; i < y.data.length; i++) y.data[i] += t.data[i];
+      t = y;
+    }
+    return t;
+  };
+  const runSeparable = (t, [dw, pw]) => conv(conv(t, dw, W(dw.w), W(dw.b)), pw, W(pw.w), W(pw.b));
+
+  return {
+    input: graph.input,
+    // rgb: Float32Array, 3×H×W in 0..1. Returns the logits, H×W.
+    run(rgb, h, w) {
+      const x = { c: 3, h, w, data: new Float32Array(rgb.length) };
+      for (let c = 0; c < 3; c++) for (let i = 0; i < h * w; i++) x.data[c * h * w + i] = (rgb[c * h * w + i] - graph.mean[c]) / graph.std[c];
+      const e = graph.encoder, d = graph.decoder;
+      const f2 = runStage(x, e.s2), f4 = runStage(f2, e.s4), f8 = runStage(f4, e.s8), f16 = runStage(f8, e.s16);
+      let y = runSeparable(f16, d.up16);
+      y = runSeparable(concat(resize(y, f8.h, f8.w), f8), d.up8);
+      y = runSeparable(concat(resize(y, f4.h, f4.w), f4), d.up4);
+      y = runSeparable(concat(resize(y, f2.h, f2.w), f2), d.up2);
+      const head = graph.head;
+      return resize(conv(y, head, W(head.w), W(head.b)), h, w).data;
+    },
+  };
+}
+
+function conv(t, l, w, b) {
+  const { k, stride: s, pad: p, groups, cout } = l;
+  const h = Math.floor((t.h + 2 * p - k) / s) + 1, wd = Math.floor((t.w + 2 * p - k) / s) + 1, n = h * wd;
+  const out = new Float32Array(cout * n);
+  const cin = t.c, cinPerGroup = cin / groups, coutPerGroup = cout / groups, src = t.data, plane = t.h * t.w;
+  if (k === 1 && s === 1 && groups === 1) {
+    // 1×1: a matrix product over channels, four output channels per pass over the input
+    let o = 0;
+    for (; o + 4 <= cout; o += 4) {
+      const d0 = o * n, d1 = d0 + n, d2 = d1 + n, d3 = d2 + n;
+      out.fill(b[o], d0, d1); out.fill(b[o + 1], d1, d2); out.fill(b[o + 2], d2, d3); out.fill(b[o + 3], d3, d3 + n);
+      for (let c = 0; c < cin; c++) {
+        const w0 = w[o * cin + c], w1 = w[(o + 1) * cin + c], w2 = w[(o + 2) * cin + c], w3 = w[(o + 3) * cin + c], sp = c * n;
+        for (let i = 0; i < n; i++) {
+          const v = src[sp + i];
+          out[d0 + i] += w0 * v; out[d1 + i] += w1 * v; out[d2 + i] += w2 * v; out[d3 + i] += w3 * v;
+        }
+      }
+    }
+    for (; o < cout; o++) {
+      const dst = o * n;
+      out.fill(b[o], dst, dst + n);
+      for (let c = 0; c < cin; c++) { const wv = w[o * cin + c], sp = c * n; for (let i = 0; i < n; i++) out[dst + i] += wv * src[sp + i]; }
+    }
+  } else {
+    // k×k: add each kernel tap's shifted input to the output; the valid columns are worked out
+    // once per tap, so the inner loop has no bounds checks
+    for (let o = 0; o < cout; o++) {
+      const g = Math.floor(o / coutPerGroup), dst = o * n;
+      out.fill(b[o], dst, dst + n);
+      for (let ci = 0; ci < cinPerGroup; ci++) {
+        const sp = (g * cinPerGroup + ci) * plane, wbase = (o * cinPerGroup + ci) * k * k;
+        for (let ky = 0; ky < k; ky++) {
+          const y0 = Math.max(0, Math.ceil((p - ky) / s)), y1 = Math.min(h - 1, Math.floor((t.h - 1 + p - ky) / s));
+          for (let kx = 0; kx < k; kx++) {
+            const wv = w[wbase + ky * k + kx], x0 = Math.max(0, Math.ceil((p - kx) / s)), x1 = Math.min(wd - 1, Math.floor((t.w - 1 + p - kx) / s));
+            for (let y = y0; y <= y1; y++) {
+              const row = dst + y * wd, srow = sp + (y * s - p + ky) * t.w - p + kx;
+              if (s === 1) for (let x = x0; x <= x1; x++) out[row + x] += wv * src[srow + x];
+              else for (let x = x0; x <= x1; x++) out[row + x] += wv * src[srow + x * s];
+            }
+          }
+        }
+      }
+    }
+  }
+  if (l.act === "relu") for (let i = 0; i < out.length; i++) out[i] = out[i] > 0 ? out[i] : 0;
+  else if (l.act === "hardswish") for (let i = 0; i < out.length; i++) { const v = out[i]; out[i] = v <= -3 ? 0 : v >= 3 ? v : v * (v + 3) / 6; }
+  return { c: cout, h, w: wd, data: out };
+}
+
+// Squeeze-and-excitation: a per-channel weight from the channel means, applied in place.
+function squeezeExcite(t, l, W) {
+  const n = t.h * t.w, w1 = W(l.w1), b1 = W(l.b1), w2 = W(l.w2), b2 = W(l.b2), data = t.data;
+  const mean = new Float32Array(t.c);
+  for (let c = 0; c < t.c; c++) { let s = 0; for (let i = c * n, e = i + n; i < e; i++) s += data[i]; mean[c] = s / n; }
+  const mid = new Float32Array(l.sq);
+  for (let j = 0; j < l.sq; j++) { let s = b1[j]; for (let c = 0; c < t.c; c++) s += w1[j * t.c + c] * mean[c]; mid[j] = Math.max(s, 0); }
+  for (let c = 0; c < t.c; c++) {
+    let s = b2[c];
+    for (let j = 0; j < l.sq; j++) s += w2[c * l.sq + j] * mid[j];
+    const scale = Math.min(Math.max(s + 3, 0), 6) / 6;
+    for (let i = c * n, e = i + n; i < e; i++) data[i] *= scale;
+  }
+  return t;
+}
+
+// Bilinear resize, the same as PyTorch's interpolate(mode="bilinear", align_corners=False).
+function resize(t, h, w) {
+  if (t.h === h && t.w === w) return t;
+  const out = new Float32Array(t.c * h * w), sy = t.h / h, sx = t.w / w;
+  for (let y = 0; y < h; y++) {
+    const fy = Math.max((y + 0.5) * sy - 0.5, 0), y0 = Math.min(Math.floor(fy), t.h - 1), y1 = Math.min(y0 + 1, t.h - 1), ay = fy - y0;
+    for (let x = 0; x < w; x++) {
+      const fx = Math.max((x + 0.5) * sx - 0.5, 0), x0 = Math.min(Math.floor(fx), t.w - 1), x1 = Math.min(x0 + 1, t.w - 1), ax = fx - x0;
+      for (let c = 0; c < t.c; c++) {
+        const p = c * t.h * t.w;
+        const top = t.data[p + y0 * t.w + x0] * (1 - ax) + t.data[p + y0 * t.w + x1] * ax;
+        const bottom = t.data[p + y1 * t.w + x0] * (1 - ax) + t.data[p + y1 * t.w + x1] * ax;
+        out[(c * h + y) * w + x] = top * (1 - ay) + bottom * ay;
+      }
+    }
+  }
+  return { c: t.c, h, w, data: out };
+}
+
+function concat(a, b) {
+  const data = new Float32Array(a.data.length + b.data.length);
+  data.set(a.data, 0);
+  data.set(b.data, a.data.length);
+  return { c: a.c + b.c, h: a.h, w: a.w, data };
+}
+
+// Cut the mug out of a photo (RGBA pixels, any size): letterbox to the model's input with
+// the edge pixels repeated (as in training), run, undo the letterbox. Returns 0/1 per pixel.
+export function cutOut(net, { width: W, height: H, data }) {
+  const N = net.input, s = N / Math.max(W, H), nw = Math.max(1, Math.round(W * s)), nh = Math.max(1, Math.round(H * s));
+  const px = Math.floor((N - nw) / 2), py = Math.floor((N - nh) / 2);
+  const rgb = new Float32Array(3 * N * N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    // sample the photo at this letterboxed pixel (edge-clamped), bilinear
+    const fx = Math.min(Math.max((x - px + 0.5) / s - 0.5, 0), W - 1), fy = Math.min(Math.max((y - py + 0.5) / s - 0.5, 0), H - 1);
+    const x0 = Math.floor(fx), y0 = Math.floor(fy), x1 = Math.min(x0 + 1, W - 1), y1 = Math.min(y0 + 1, H - 1), ax = fx - x0, ay = fy - y0;
+    for (let c = 0; c < 3; c++) {
+      const v = (data[(y0 * W + x0) * 4 + c] * (1 - ax) + data[(y0 * W + x1) * 4 + c] * ax) * (1 - ay) + (data[(y1 * W + x0) * 4 + c] * (1 - ax) + data[(y1 * W + x1) * 4 + c] * ax) * ay;
+      rgb[c * N * N + y * N + x] = v / 255;
+    }
+  }
+  const logits = net.run(rgb, N, N);
+  const mask = new Uint8Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const lx = Math.min(Math.max((x + 0.5) * s - 0.5 + px, 0), N - 1), ly = Math.min(Math.max((y + 0.5) * s - 0.5 + py, 0), N - 1);
+    const x0 = Math.floor(lx), y0 = Math.floor(ly), x1 = Math.min(x0 + 1, N - 1), y1 = Math.min(y0 + 1, N - 1), ax = lx - x0, ay = ly - y0;
+    const v = (logits[y0 * N + x0] * (1 - ax) + logits[y0 * N + x1] * ax) * (1 - ay) + (logits[y1 * N + x0] * (1 - ax) + logits[y1 * N + x1] * ax) * ay;
+    mask[y * W + x] = v > 0 ? 1 : 0;
+  }
+  return mask;
+}

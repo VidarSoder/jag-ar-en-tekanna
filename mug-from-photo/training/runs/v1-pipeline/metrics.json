@@ -1,0 +1,97 @@
+{
+ "name": "v1-pipeline",
+ "args": {
+  "name": "v1-pipeline",
+  "steps": 2000,
+  "batch": 32,
+  "lr": 0.003,
+  "seed": 7
+ },
+ "trainingPhotos": 93,
+ "bestGoldIou": 0.9504,
+ "perGold": {
+  "brown-square-handle": 0.9439,
+  "tiki-relief": 0.9802,
+  "brown-relief": 0.9779,
+  "yellow-tall": 0.9759,
+  "mustard-tall": 0.9655,
+  "silver-tapered": 0.9738,
+  "blue-floral": 0.9191,
+  "pink-floral": 0.9359,
+  "bird-floral": 0.9415,
+  "reed-floral": 0.9227,
+  "pink-ruler": 0.9441,
+  "enamel-blue-rim": 0.9646,
+  "ibm": 0.9603,
+  "blue-onion": 0.9247,
+  "white-on-white": 0.8914,
+  "white-signature": 0.9674,
+  "moomin-stripes-a": 0.9645,
+  "moomin-stripes-b": 0.9624,
+  "pale-blue-table": 0.969,
+  "diner-dark": 0.8361,
+  "raa-dark": 0.9629,
+  "diner-shadow": 0.9677,
+  "white-wood": 0.96,
+  "blue-high-angle": 0.9721,
+  "white-high-angle": 0.9755
+ },
+ "history": [
+  {
+   "step": 250,
+   "loss": 0.1064,
+   "goldIou": 0.6965,
+   "seconds": 550.4
+  },
+  {
+   "step": 500,
+   "loss": 0.0826,
+   "goldIou": 0.9131,
+   "seconds": 897.3
+  },
+  {
+   "step": 750,
+   "loss": 0.061,
+   "goldIou": 0.9314,
+   "seconds": 1304.3
+  },
+  {
+   "step": 1000,
+   "loss": 0.0508,
+   "goldIou": 0.9295,
+   "seconds": 1822.2
+  },
+  {
+   "step": 1250,
+   "loss": 0.0477,
+   "goldIou": 0.929,
+   "seconds": 2513.3
+  },
+  {
+   "step": 1500,
+   "loss": 0.0353,
+   "goldIou": 0.9504,
+   "seconds": 3859.8
+  },
+  {
+   "step": 1750,
+   "loss": 0.036,
+   "goldIou": 0.9444,
+   "seconds": 4647.4
+  },
+  {
+   "step": 2000,
+   "loss": 0.0417,
+   "goldIou": 0.9445,
+   "seconds": 5267.3
+  }
+ ],
+ "timings": {
+  "data": 3.1,
+  "train": 5267.3,
+  "export": 4.6,
+  "total": 5276.2
+ },
+ "onnxBytes": 831743,
+ "device": "mps"
+}
