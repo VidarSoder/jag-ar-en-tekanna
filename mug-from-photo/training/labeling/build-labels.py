@@ -1,0 +1,80 @@
+"""Every training photo's label in one place: training/labels.jsonl (in git), rebuilt from
+the sources' manifests, the masks' automatic checks, the DeepSeek reviews (reviews.jsonl)
+and decisions made by eye (decisions.jsonl, which always win). Training uses only photos
+whose status is `accepted`.
+
+Status, in order:
+  decided by eye   decisions.jsonl says so (accepted or rejected, with the reason)
+  unreviewed       no review of this exact mask yet
+  rejected         the review says the outline is wrong, is not one mug, or it is not a mug
+  needs-look       the review says exact, but the automatic checks flag it: look by eye
+  accepted         the review says exact or small errors (several mugs in the photo is
+                   fine, and useful, as long as exactly one is outlined)
+
+    mug-from-photo/training/.venv/bin/python mug-from-photo/training/labeling/build-labels.py
+"""
+
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+TRAINING = HERE.parent
+DATA = TRAINING / "data"
+OUT = TRAINING / "labels.jsonl"
+
+# source -> (manifest, photo path, mask path, where the masks come from), paths relative to training/data
+SOURCES = {
+    "real": ("real-manifest.json", "real/{id}.jpg", "real-masks/{id}.png", "teacher: BiRefNet-lite (rembg)"),
+    "lvis": ("lvis-manifest.json", "lvis/photos/{id}.jpg", "lvis/masks/{id}.png", "people: LVIS v1 polygons"),
+}
+TEACHER_FLAGS = TRAINING / "real-labels.json"
+
+
+def jsonl(path):
+    return [json.loads(l) for l in path.read_text().splitlines() if l.strip()] if path.exists() else []
+
+
+def main():
+    reviews = {}
+    for r in jsonl(HERE / "reviews.jsonl"):
+        reviews[(r["source"], r["id"], r["mask"])] = r  # the latest review of each mask
+    decisions = {(d["source"], d["id"]): d for d in jsonl(HERE / "decisions.jsonl")}
+    flags = json.loads(TEACHER_FLAGS.read_text()) if TEACHER_FLAGS.exists() else {}
+    records = []
+    for source, (manifest, photo, mask, mask_from) in SOURCES.items():
+        if not (TRAINING / manifest).exists():
+            continue
+        for e in json.loads((TRAINING / manifest).read_text()):
+            p, m = photo.format(id=e["id"]), mask.format(id=e["id"])
+            if not (DATA / p).exists() or not (DATA / m).exists():
+                continue
+            digest = hashlib.sha256((DATA / m).read_bytes()).hexdigest()[:16]
+            review = reviews.get((source, e["id"], digest))
+            answer = (review or {}).get("answer") or {}
+            auto = (flags.get(e["id"]) or {}).get("flag") if source == "real" else None
+            decision = decisions.get((source, e["id"]))
+            if decision:
+                status, reason = decision["status"], f"by eye ({decision.get('by', '?')}): {decision['reason']}"
+            elif not review:
+                status, reason = "unreviewed", "no review of this mask yet"
+            elif not answer:
+                status, reason = "needs-look", "the review's answer could not be read"
+            elif answer.get("outline") == "wrong" or answer.get("outlined_is_one_mug") is False or "not a mug" in answer.get("problems", []):
+                status, reason = "rejected", "; ".join(answer.get("problems") or []) or answer.get("note") or "outline wrong"
+            elif auto and answer.get("outline") == "exact":
+                status, reason = "needs-look", f"review says exact, automatic check says {auto}"
+            else:
+                status, reason = "accepted", answer.get("outline", "")
+            records.append({"source": source, "id": e["id"], "photo": p, "mask": m, "mask_hash": digest, "mask_from": mask_from,
+                            "licence": e.get("license"), "credit": e.get("credit"), "url": e.get("source"),
+                            "auto_flag": auto, "review": answer or None, "status": status, "reason": reason})
+    OUT.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records))
+    counts = Counter((r["source"], r["status"]) for r in records)
+    for (source, status), n in sorted(counts.items()):
+        print(f"{source:5s} {status:11s} {n}")
+
+
+if __name__ == "__main__":
+    main()

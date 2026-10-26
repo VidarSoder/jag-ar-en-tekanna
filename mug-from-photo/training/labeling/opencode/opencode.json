@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "label-review": {
+      "description": "Looks at one training photo and answers in JSON. No tools.",
+      "mode": "primary",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "prompt": "You check training data for a model that cuts a mug out of a photo. You get one image and a question. Answer with one JSON object only, no other text.",
+      "tools": { "*": false }
+    }
+  }
+}
