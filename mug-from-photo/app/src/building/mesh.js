@@ -12,23 +12,24 @@ import { renderMesh } from "./render-mesh.js";
 
 const SEGMENTS = 96; // around the axis
 
-export function buildMesh(mug, { longestMm = 80 } = {}) {
+// shade: false skips the occlusion (for callers that only need the geometry or size).
+export function buildMesh(mug, { longestMm = 80, shade = true } = {}) {
   const errors = validate(mug);
   if (errors.length) throw new Error(`inte en giltig mug/1-beskrivning:\n  ${errors.join("\n  ")}`);
   // The handle's curve can bulge past its control points: measure, and if the size is
   // off, build once more at the corrected scale (cheap here).
-  let s = printScale(mug, longestMm), built = geometry(mug, s);
+  let s = printScale(mug, longestMm), built = geometry(mug, s, shade);
   const longest = (b) => Math.max(b.size.x, b.size.y, b.size.z);
   if (Math.abs(longest(built) - longestMm) > 0.05) {
     s *= longestMm / longest(built);
-    built = geometry(mug, s);
+    built = geometry(mug, s, shade);
   }
   const { positions, indices, regions, ao, size } = built;
   const report = { sizeMm: size, scale: s, triangles: indices.length / 3 };
-  return { mesh: renderMesh({ positions, indices, regions, ao, report }), report };
+  return { mesh: shade ? renderMesh({ positions, indices, regions, ao, report }) : null, report };
 }
 
-function geometry(mug, s) {
+function geometry(mug, s, shade) {
   const H = s, wall = mug.body.wall * s, floor = mug.body.floor * s;
   const R = (z) => radiusAt(mug.body.profile, z / H) * s;
   const slope = (z) => (R(Math.min(z + 0.01, H)) - R(Math.max(z - 0.01, 0))) / (Math.min(z + 0.01, H) - Math.max(z - 0.01, 0));
@@ -78,10 +79,12 @@ function geometry(mug, s) {
     for (let t = 0; t < tube.indices.length / 3; t++) regions.push(3);
   }
   const shape = { H, R, inner, floor, handle: handle && { centre: handle.centre, a: handle.a, b: handle.b } };
-  const lineAo = occlusionAt(Float32Array.from(lineP), Float32Array.from(lineN), shape);
-  const ao = new Float32Array(positions.length / 3);
-  for (let i = 0; i < n; i++) ao.fill(lineAo[i], i * SEGMENTS, (i + 1) * SEGMENTS);
-  if (handle) ao.set(occlusionAt(handle.tube.positions, vertexNormals(handle.tube.positions, handle.tube.indices), shape), bodyVerts);
+  const ao = new Float32Array(positions.length / 3).fill(1);
+  if (shade) {
+    const lineAo = occlusionAt(Float32Array.from(lineP), Float32Array.from(lineN), shape);
+    for (let i = 0; i < n; i++) ao.fill(lineAo[i], i * SEGMENTS, (i + 1) * SEGMENTS);
+    if (handle) ao.set(occlusionAt(handle.tube.positions, vertexNormals(handle.tube.positions, handle.tube.indices), shape), bodyVerts);
+  }
 
   const P = Float32Array.from(positions);
   return { positions: P, indices: Uint32Array.from(indices), regions: Uint8Array.from(regions), ao, size: bounds(P) };

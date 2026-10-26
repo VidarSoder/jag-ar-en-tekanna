@@ -1,0 +1,222 @@
+"""Train the reading model on this Mac (MPS): photo + cut-out mask in, the mug and its camera
+out, in one pass, where the hand-written fit (app/src/reading/body-fit.js) takes seconds.
+
+Learned from the synthetic photos, whose truth is exact (synth/targets.mjs): the camera
+tilt, where the mug's base and rim centres are in the image, the 16-point profile, whether
+there is a handle, its direction relative to the camera, its curve (6 points), thickness and
+width, and the wall. Every 20th scene is held out. Masks are damaged on purpose (eroded,
+dilated, holed, a shadow-like blob added) so it reads through an imperfect cut-out; crops
+and mirroring move the target points with the image.
+
+    time-tracking/bin/timelog run --activity "mug-from-photo: training reading <name>" -- \\
+      mug-from-photo/training/.venv/bin/python mug-from-photo/training/train-reading.py --name <name> [--steps 6000]
+"""
+
+import argparse
+import json
+import math
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from PIL import Image
+from torchvision.models import MobileNet_V3_Small_Weights, mobilenet_v3_small
+
+HERE = Path(__file__).resolve().parent
+SYNTH = HERE / "data" / "synth"
+INPUT = 224
+PATH_POINTS = 6
+
+
+def resample_path(path):
+    """A handle path (4–6 [out, h] points, top to bottom) as PATH_POINTS points, evenly spaced along it."""
+    p = np.array(path, dtype=np.float32)
+    d = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+    t = np.linspace(0, d[-1], PATH_POINTS)
+    return np.stack([np.interp(t, d, p[:, 0]), np.interp(t, d, p[:, 1])], 1)
+
+
+def target_vector(t):
+    """Everything to learn, flat: [tilt, base x,y, rim x,y, profile 16, wall, handle?, cos, sin, path 12, thickness, width]."""
+    m, h = t["mug"], t["mug"].get("handle")
+    v = [t["tilt"], *t["base"], *t["rim"], *m["body"]["profile"], m["body"]["wall"]]
+    if h:
+        v += [1.0, *t["handle"], *resample_path(h["path"]).ravel(), h["thickness"], h["width"]]
+    else:
+        v += [0.0, 0.0, 0.0] + [0.0] * (2 * PATH_POINTS) + [0.0, 0.0]
+    return np.array(v, dtype=np.float32)
+
+
+N_OUT = 1 + 4 + 16 + 1 + 3 + 2 * PATH_POINTS + 2
+SLICES = {"tilt": slice(0, 1), "points": slice(1, 5), "profile": slice(5, 21), "wall": slice(21, 22), "has": slice(22, 23),
+          "dir": slice(23, 25), "path": slice(25, 25 + 2 * PATH_POINTS), "size": slice(25 + 2 * PATH_POINTS, N_OUT)}
+
+
+class ReadingNet(nn.Module):
+    """MobileNetV3-Small (ImageNet weights, BSD-3) with a fourth input channel for the mask, and a small head."""
+
+    def __init__(self, pretrained=True):
+        super().__init__()
+        net = mobilenet_v3_small(weights=MobileNet_V3_Small_Weights.IMAGENET1K_V1 if pretrained else None)
+        first = net.features[0][0]
+        conv = nn.Conv2d(4, first.out_channels, first.kernel_size, first.stride, first.padding, bias=False)
+        with torch.no_grad():
+            conv.weight[:, :3] = first.weight
+            conv.weight[:, 3:] = 0
+        net.features[0][0] = conv
+        self.features = net.features
+        self.head = nn.Sequential(nn.Linear(576, 256), nn.Hardswish(), nn.Dropout(0.1), nn.Linear(256, N_OUT))
+        self.register_buffer("mean", torch.tensor([0.485, 0.456, 0.406, 0.5]).view(1, 4, 1, 1))
+        self.register_buffer("std", torch.tensor([0.229, 0.224, 0.225, 0.5]).view(1, 4, 1, 1))
+
+    def forward(self, x):  # x: N×4×H×W in 0..1 (RGB, mask)
+        f = self.features((x - self.mean) / self.std)
+        return self.head(F.adaptive_avg_pool2d(f, 1).flatten(1))
+
+
+def load(entries):
+    imgs, masks = [], []
+    for e in entries:
+        imgs.append(np.array(Image.open(SYNTH / "photos" / f"{e['id']}.jpg").convert("RGB").resize((INPUT + 32, INPUT + 32), Image.BILINEAR)))
+        masks.append(np.array(Image.open(SYNTH / "masks" / f"{e['id']}.png").convert("L").resize((INPUT + 32, INPUT + 32), Image.NEAREST)) > 127)
+    x = torch.from_numpy(np.stack(imgs)).permute(0, 3, 1, 2).contiguous()
+    m = torch.from_numpy(np.stack(masks)).unsqueeze(1).contiguous()
+    y = torch.from_numpy(np.stack([target_vector(e) for e in entries]))
+    return x, m, y
+
+
+def damage(m, gen):
+    """Make an exact mask look like a model's: thinner or fatter edges, holes, a shadow-like blob."""
+    n, dev = m.shape[0], m.device
+    r = torch.rand(n, 4, device=dev, generator=gen)
+    k = 3 + 2 * torch.randint(0, 3, (1,), device=dev, generator=gen).item()
+    fat = F.max_pool2d(m, k, 1, k // 2)
+    thin = -F.max_pool2d(-m, k, 1, k // 2)
+    m = torch.where((r[:, 0] < 0.25).view(-1, 1, 1, 1), fat, torch.where((r[:, 0] > 0.75).view(-1, 1, 1, 1), thin, m))
+    H = m.shape[-1]
+    yy, xx = torch.meshgrid(torch.arange(H, device=dev), torch.arange(H, device=dev), indexing="ij")
+    cy, cx, rad = torch.rand(n, 1, 1, device=dev, generator=gen) * H, torch.rand(n, 1, 1, device=dev, generator=gen) * H, 4 + torch.rand(n, 1, 1, device=dev, generator=gen) * H * 0.12
+    blob = (((yy - cy) ** 2 + (xx - cx) ** 2) < rad ** 2).float().unsqueeze(1)
+    m = torch.where((r[:, 1] < 0.2).view(-1, 1, 1, 1), m * (1 - blob), m)            # a hole
+    m = torch.where((r[:, 2] < 0.15).view(-1, 1, 1, 1), torch.maximum(m, blob), m)    # an extra blob
+    return m
+
+
+def batch(x, m, y, idx, gen, train=True):
+    """Crop (and mirror) photo, mask and targets together; INPUT×INPUT out."""
+    xb, mb, yb = x[idx].float() / 255, m[idx].float(), y[idx].clone()
+    n, S = xb.shape[0], xb.shape[-1]
+    if train:
+        s = INPUT + (torch.rand(n, generator=gen, device=xb.device) * (S - INPUT)).long()
+        ox = (torch.rand(n, generator=gen, device=xb.device) * (S - s + 1)).long()
+        oy = (torch.rand(n, generator=gen, device=xb.device) * (S - s + 1)).long()
+    else:
+        s = torch.full((n,), S, device=xb.device); ox = oy = torch.zeros(n, dtype=torch.long, device=xb.device)
+    theta = torch.zeros(n, 2, 3, device=xb.device)
+    theta[:, 0, 0] = s / S; theta[:, 1, 1] = s / S
+    theta[:, 0, 2] = (2 * ox + s) / S - 1; theta[:, 1, 2] = (2 * oy + s) / S - 1
+    flip = (torch.rand(n, generator=gen, device=xb.device) < 0.5) if train else torch.zeros(n, dtype=torch.bool, device=xb.device)
+    theta[:, 0, 0] = torch.where(flip, -theta[:, 0, 0], theta[:, 0, 0])
+    grid = F.affine_grid(theta, (n, 4, INPUT, INPUT), align_corners=False)
+    xb = F.grid_sample(xb, grid, align_corners=False)
+    mb = (F.grid_sample(mb, grid, align_corners=False) > 0.5).float()
+    # the image points follow the crop (and the mirror)
+    for k in (1, 3):
+        px = (yb[:, k] * S - ox) / s
+        yb[:, k] = torch.where(flip, 1 - px, px)
+        yb[:, k + 1] = (yb[:, k + 1] * S - oy) / s
+    yb[:, 23] = torch.where(flip, -yb[:, 23], yb[:, 23])  # the handle's side swaps; towards the camera stays
+    if train:
+        mb = damage(mb, gen)
+        b = 0.75 + 0.5 * torch.rand(n, 1, 1, 1, generator=gen, device=xb.device)
+        xb = (xb * b).clamp(0, 1)
+    return torch.cat([xb, mb], 1), yb
+
+
+def loss_fn(out, y):
+    # MPS wants contiguous inputs for these losses
+    out, y = out.contiguous(), y.contiguous()
+    part = lambda t, k: t[:, SLICES[k]].contiguous()
+    has = y[:, 22].contiguous()
+    l = F.smooth_l1_loss(part(out, "tilt"), part(y, "tilt"), beta=0.02) * 4
+    l = l + F.smooth_l1_loss(part(out, "points"), part(y, "points"), beta=0.01) * 4
+    l = l + F.smooth_l1_loss(part(out, "profile"), part(y, "profile"), beta=0.01) * 4
+    l = l + F.smooth_l1_loss(part(out, "wall"), part(y, "wall"), beta=0.01)
+    l = l + F.binary_cross_entropy_with_logits(out[:, 22].contiguous(), has)
+    hm = has.unsqueeze(1)
+    for k, w in (("dir", 2), ("path", 3), ("size", 2)):
+        l = l + (F.smooth_l1_loss(part(out, k), part(y, k), beta=0.01, reduction="none") * hm).sum() / hm.sum().clamp(min=1) / (SLICES[k].stop - SLICES[k].start) * w
+    return l
+
+
+@torch.no_grad()
+def evaluate(net, x, m, y, gen):
+    net.eval()
+    errs = {"tilt_deg": [], "points": [], "profile": [], "side": []}
+    for i in range(0, x.shape[0], 64):
+        idx = torch.arange(i, min(i + 64, x.shape[0]), device=x.device)
+        xb, yb = batch(x, m, y, idx, gen, train=False)
+        o = net(xb)
+        errs["tilt_deg"].append((o[:, 0] - yb[:, 0]).abs() * 180 / math.pi)
+        errs["points"].append((o[:, 1:5] - yb[:, 1:5]).abs().mean(1))
+        errs["profile"].append(((o[:, 5:21] - yb[:, 5:21]).abs() / yb[:, 5:21].clamp(min=0.05)).mean(1))
+        has = yb[:, 22] > 0.5
+        side = (torch.sign(o[:, 23]) == torch.sign(yb[:, 23])) | (yb[:, 23].abs() < 0.3)
+        errs["side"].append(side[has].float())
+    net.train()
+    return {k: round(float(torch.cat(v).mean()), 4) for k, v in errs.items()}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--name", required=True)
+    ap.add_argument("--steps", type=int, default=6000)
+    ap.add_argument("--batch", type=int, default=48)
+    ap.add_argument("--lr", type=float, default=2e-3)
+    ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--max-hidden", type=float, default=0.35)
+    args = ap.parse_args()
+    torch.manual_seed(args.seed)
+    dev = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+    run = HERE / "runs" / args.name
+    run.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    targets = [json.loads(l) for l in (SYNTH / "targets.jsonl").read_text().splitlines()]
+    targets = [t for t in targets if t["hidden"] <= args.max_hidden]
+    held = [t for t in targets if int(t["id"][1:]) % 20 == 0]
+    train = [t for t in targets if int(t["id"][1:]) % 20 != 0]
+    x, m, y = (a.to(dev) for a in load(train))
+    hx, hm, hy = (a.to(dev) for a in load(held))
+    print(f"{len(train)} training scenes, {len(held)} held out; data ready in {time.time() - t0:.0f} s on {dev}", flush=True)
+
+    net = ReadingNet().to(dev)
+    opt = torch.optim.AdamW(net.parameters(), lr=args.lr, weight_decay=1e-4)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=args.lr, total_steps=args.steps, pct_start=0.08)
+    gen = torch.Generator(device=dev).manual_seed(args.seed)
+    history, best, t_train = [], None, time.time()
+    for step in range(1, args.steps + 1):
+        idx = torch.randint(0, x.shape[0], (args.batch,), device=dev, generator=gen)
+        xb, yb = batch(x, m, y, idx, gen)
+        loss = loss_fn(net(xb), yb)
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        opt.step()
+        sched.step()
+        if step % 500 == 0 or step == args.steps:
+            e = evaluate(net, hx, hm, hy, gen)
+            history.append({"step": step, "loss": round(float(loss), 4), **e, "seconds": round(time.time() - t_train)})
+            print(f"step {step:5d}  loss {float(loss):.3f}  tilt ±{e['tilt_deg']:.1f}°  points {100 * e['points']:.1f}%  profile {100 * e['profile']:.1f}%  handle side {100 * e['side']:.0f}%  ({time.time() - t_train:.0f} s)", flush=True)
+            if best is None or e["tilt_deg"] + 100 * e["profile"] < best:
+                best = e["tilt_deg"] + 100 * e["profile"]
+                torch.save(net.state_dict(), run / "model.pt")
+    metrics = {"name": args.name, "kind": "reading", "args": vars(args), "trainingScenes": len(train), "heldOut": len(held), "history": history,
+               "seconds": round(time.time() - t0), "device": str(dev), "parameters": sum(p.numel() for p in net.parameters())}
+    (run / "metrics.json").write_text(json.dumps(metrics, indent=1))
+    print("done", metrics["parameters"], "parameters")
+
+
+if __name__ == "__main__":
+    main()

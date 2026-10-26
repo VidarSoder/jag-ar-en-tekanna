@@ -41,7 +41,11 @@ training/
 │   ├── render.js              WebGL: draws a scene (the app's own builder makes the mugs) and the exact mask
 │   ├── render.html            the page make-synth.mjs drives
 │   ├── make-synth.mjs         headless Chrome (GPU) -> data/synth/: photos, masks, scenes.jsonl (each scene's truth)
+│   ├── camera.js              the synthetic camera, shared by the renderer and the targets
+│   ├── targets.mjs            each scene's exact reading targets (tilt, base/rim in the image, mug/1) -> targets.jsonl
 │   └── review-sheet.py        a contact sheet with the masks outlined, to check by eye
+├── train-reading.py       the reading model: photo + mask -> tilt, base/rim points, profile, handle (side, curve,
+│                          size), wall, in one pass; trained on the synthetic truth (synth/targets.mjs)
 ├── train-cutout.py        training on MPS, real and synthetic photos mixed, scored on the gold set (never trained on) -> runs/<name>/
 ├── predict-gold.py        a run's cut-outs of the gold photos, for eval/run-gold.mjs --cutout-dir
 ├── export-js.py           a run -> app/models/cutout/ (layers as JSON, weights as float32) + a test reference

@@ -8,6 +8,7 @@ import { buildSolid } from "../../app/src/building/solid.js";
 import { bakeOcclusion } from "../../app/src/building/occlusion.js";
 import { renderMesh } from "../../app/src/building/render-mesh.js";
 import { randomMug, randomScene, rng } from "./scene.js";
+import { cameraOf, identity, normalize, place } from "./camera.js";
 
 const LIT_VS = `#version 300 es
 in vec3 p;in vec3 n;in vec2 uv;in float light;in float region;
@@ -76,10 +77,7 @@ export async function createRenderer(canvas, photos) {
     canvas.width = canvas.height = size;
     const target = mugMesh(scene.mug.seed), H = target.H;
     const { camera: c, light } = scene;
-    const centre = [0, 0, H * 0.48];
-    const dist = (H * 0.62) / (c.fill * Math.tan(c.fov / 2)) + target.radius;
-    const eye = [centre[0] + dist * Math.sin(c.azimuth) * Math.cos(c.tilt), centre[1] - dist * Math.cos(c.azimuth) * Math.cos(c.tilt), centre[2] + dist * Math.sin(c.tilt)];
-    const vp = multiply(multiply(shifted(perspective(c.fov, 1, dist * 0.05, dist * 8), c.shift), rollZ(c.roll)), lookAt(eye, centre));
+    const { eye, vp } = cameraOf(c, H, target.radius);
     const L = normalize([Math.cos(light.azimuth) * Math.cos(light.elevation), Math.sin(light.azimuth) * Math.cos(light.elevation), Math.sin(light.elevation)]);
     const lightColour = [1 + light.warmth, 1, 1 - light.warmth].map((v) => v * light.strength);
 
@@ -312,32 +310,3 @@ function vao(gl, p, attributes) {
 }
 
 const linear = (hex) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2);
-const normalize = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
-const identity = () => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
-const place = ([x, y], s, turn) => new Float32Array([s * Math.cos(turn), s * Math.sin(turn), 0, 0, -s * Math.sin(turn), s * Math.cos(turn), 0, 0, 0, 0, s, 0, x, y, 0, 1]);
-const rollZ = (a) => new Float32Array([Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
-
-function perspective(fovy, aspect, near, far) {
-  const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
-  return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
-}
-
-// A lens shift: moves the whole picture (and so the mug) off the centre, as framing does.
-function shifted(m, [sx, sy]) {
-  const out = new Float32Array(m);
-  out[8] = -sx * 2; out[9] = -sy * 2;
-  return out;
-}
-
-function lookAt(eye, target) {
-  const sub = (a, b) => a.map((v, i) => v - b[i]), cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-  const z = normalize(sub(eye, target)), x = normalize(cross([0, 0, 1], z)), y = cross(z, x);
-  return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]);
-}
-
-function multiply(a, b) {
-  const out = new Float32Array(16);
-  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; out[c * 4 + r] = s; }
-  return out;
-}
