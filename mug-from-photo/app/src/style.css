@@ -34,7 +34,10 @@ a { color: inherit; }
 
 /* --- top bar: just the name ------------------------------------------------------- */
 
-.top { display: flex; align-items: center; gap: var(--gap); padding: 0 4px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); padding: 0 4px; }
+.quote { display: grid; justify-items: end; gap: 1px; margin: 0; text-align: right; }
+.quote p { font-size: 15px; font-style: italic; font-weight: 600; letter-spacing: -0.01em; }
+.quote cite { font-size: 12px; font-style: normal; color: var(--muted); }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .brand p { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .logo { width: 34px; height: 34px; flex: none; }
@@ -42,6 +45,7 @@ a { color: inherit; }
 .logo path { fill: none; stroke: #ffd447; stroke-linecap: round; stroke-linejoin: round; }
 .logo .cup { stroke-width: 2.2; }
 .logo .zig { stroke-width: 1.6; }
+.logo .eye { fill: #ffd447; stroke: none; } /* a deadpan face, after a certain app maker */
 
 .btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; transition: transform 0.12s; }
 .btn:active { transform: scale(0.97); }
@@ -114,12 +118,14 @@ a { color: inherit; }
 
 /* Above a docked photo: do it again, or pick another. They glide in, one after the other. */
 .photo-actions { position: absolute; left: 14px; bottom: calc(14px + var(--card) + 10px); display: flex; gap: 8px; pointer-events: none; }
-.round { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px rgb(0 0 0 / 0.12), inset 0 0 0 1px var(--line); cursor: pointer; opacity: 0; transform: translateY(8px) scale(0.9); transition: opacity 0.22s, transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
-.round + .round { transition-delay: 0.05s; }
-.round svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.round:hover svg { transform: scale(1.08); }
-.docked:not(.compare) .round { opacity: 1; transform: none; pointer-events: auto; }
-.busy .round { opacity: 0; transform: translateY(8px) scale(0.9); pointer-events: none; }
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px 0 10px; border: 0; border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 2px 8px rgb(0 0 0 / 0.12), inset 0 0 0 1px var(--line); cursor: pointer; opacity: 0; transform: translateY(8px) scale(0.9); transition: opacity 0.22s, transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.pill + .pill { transition-delay: 0.05s; }
+.pill svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* Hover and focus are instant: only the entrance is animated. */
+.pill:hover, .pill:focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 4px 14px rgb(0 0 0 / 0.22); outline: none; }
+.docked:not(.compare) .pill { opacity: 1; transform: none; pointer-events: auto; }
+.docked:not(.compare) .pill:active { transform: scale(0.96); transition-duration: 0.08s; }
+.busy .pill { opacity: 0; transform: translateY(8px) scale(0.9); pointer-events: none; }
 
 /* The corner slot is always there: an upload target until a photo docks into it. */
 .slot { position: absolute; left: 14px; bottom: 14px; width: var(--card); height: var(--card); display: grid; place-content: center; justify-items: center; gap: 4px; padding: 0; border-radius: 12px; border: 1.5px dashed color-mix(in srgb, var(--ink) 22%, transparent); background: none; color: var(--muted); font-size: 12px; text-align: center; cursor: pointer; transition: opacity 0.3s, border-color 0.2s; }
@@ -178,6 +184,7 @@ dialog form { margin-top: 16px; text-align: right; }
   body { height: auto; min-height: 100dvh; overflow: visible; grid-template-rows: auto auto; align-content: start; }
   .work { grid-template-rows: auto auto; }
   .brand p { display: none; }
+  .quote p { font-size: 13px; }
   .stage { height: clamp(360px, 112vw, 72svh); }
   .bar { grid-template-columns: minmax(0, 1fr); }
   .files .btn { flex: 1; }
