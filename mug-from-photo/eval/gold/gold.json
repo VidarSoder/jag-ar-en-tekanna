@@ -1,0 +1,350 @@
+{
+ "about": "Gold mugs: openly licensed photos, each with a verified silhouette mask (masks/) and the handle side. Masks start from a teacher model (make-masks.py) and are checked by eye; fixes are listed per photo.",
+ "removed": {
+  "faience-right": "glass: no opaque outline",
+  "green-diner": "bottom cut off by the frame",
+  "black-business": "rim cut off by the frame"
+ },
+ "mugs": [
+  {
+   "id": "brown-square-handle",
+   "photo": "photos/brown-square-handle.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [],
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_1630-2).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Handcraft Pottery Limited; O C Stephens (New Zealander, b.1896, d.1980)",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "tiki-relief",
+   "photo": "photos/tiki-relief.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [
+    "relief"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_16454-1).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Orzel Industries Ltd",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "brown-relief",
+   "photo": "photos/brown-relief.jpg",
+   "background": "plain",
+   "handle": "left",
+   "tags": [
+    "relief"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_16454-3).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Orzel Industries Ltd",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "yellow-tall",
+   "photo": "photos/yellow-tall.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [],
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_1821-1).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Crown Lynn Potteries Ltd",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "mustard-tall",
+   "photo": "photos/mustard-tall.jpg",
+   "background": "plain",
+   "handle": "left",
+   "tags": [],
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_1821-3).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Crown Lynn Potteries Ltd",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "silver-tapered",
+   "photo": "photos/silver-tapered.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [
+    "reflective"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_1992.3-1).jpg",
+   "license": "CC BY 4.0",
+   "credit": "B Petersen & Co",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "blue-floral",
+   "photo": "photos/blue-floral.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [
+    "white-on-white"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_2014.19.24-1).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Crown Lynn Potteries Ltd",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "pink-floral",
+   "photo": "photos/pink-floral.jpg",
+   "background": "plain",
+   "handle": "left",
+   "tags": [
+    "white-on-white"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_2014.19.37-2).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Crown Lynn Potteries Ltd",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "bird-floral",
+   "photo": "photos/bird-floral.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [
+    "white-on-white"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_2014.19.40-1).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Crown Lynn Potteries Ltd",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "reed-floral",
+   "photo": "photos/reed-floral.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [
+    "white-on-white"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_2014.19.41-1).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Crown Lynn Potteries Ltd",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "pink-ruler",
+   "photo": "photos/pink-ruler.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [
+    "ruler"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_614971-1).jpg",
+   "license": "CC BY 4.0",
+   "credit": "upphovsperson anges inte",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "enamel-blue-rim",
+   "photo": "photos/enamel-blue-rim.jpg",
+   "background": "plain",
+   "handle": "left",
+   "tags": [],
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_2007.78.7-1).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Unknown authorUnknown author",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "ibm",
+   "photo": "photos/ibm.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [
+    "white-on-white"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:IBM_merchandising_coffee_mug_with_company_logo.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Pittigrilli",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "blue-onion",
+   "photo": "photos/blue-onion.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [
+    "white-on-white"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Kronester_Kaffeebecher,_Indisch_Blau_(2020-04-28_Sp).JPG",
+   "license": "CC BY-SA 2.0 de",
+   "credit": "Lothar Spurzem",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "white-on-white",
+   "photo": "photos/white-on-white.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [
+    "white-on-white"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Used_coffee_mug_(4356081928).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Niki Odolphie",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "white-signature",
+   "photo": "photos/white-signature.jpg",
+   "background": "plain",
+   "handle": "left",
+   "tags": [
+    "white-on-white"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:My_new_favorite_coffee_mug_(6177000733).jpg",
+   "license": "CC BY 2.0",
+   "credit": "William Neuheisel from DC, US",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "moomin-stripes-a",
+   "photo": "photos/moomin-stripes-a.jpg",
+   "background": "real",
+   "handle": "right",
+   "tags": [
+    "moomin"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Rosehage_kopp.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Angellsen",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "moomin-stripes-b",
+   "photo": "photos/moomin-stripes-b.jpg",
+   "background": "real",
+   "handle": "left",
+   "tags": [
+    "moomin"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Rosehage_kopp2.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Angellsen",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "pale-blue-table",
+   "photo": "photos/pale-blue-table.jpg",
+   "background": "real",
+   "handle": "left",
+   "tags": [],
+   "source": "https://commons.wikimedia.org/wiki/File:-2019-09-16_Denby_%CE%84Azure%CE%84_Coffee_mug_(1).JPG",
+   "license": "CC BY-SA 4.0",
+   "credit": "Kolforn (Kolforn) I'd appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the Wik",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "diner-dark",
+   "photo": "photos/diner-dark.jpg",
+   "background": "real",
+   "handle": "right",
+   "tags": [],
+   "source": "https://commons.wikimedia.org/wiki/File:Coffee_Mug_on_table_with_creamer.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Adam S. Keck",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked; a creamer pot in front of the base: cut out and not scored",
+   "ignore": [
+    [
+     0.53,
+     0.63,
+     0.81,
+     0.84
+    ]
+   ]
+  },
+  {
+   "id": "raa-dark",
+   "photo": "photos/raa-dark.jpg",
+   "background": "real",
+   "handle": "right",
+   "tags": [],
+   "source": "https://commons.wikimedia.org/wiki/File:Coffee_mug.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Jackie Taffinder",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "diner-shadow",
+   "photo": "photos/diner-shadow.jpg",
+   "background": "real",
+   "handle": "right",
+   "tags": [],
+   "source": "https://commons.wikimedia.org/wiki/File:Coffee_mug_on_table.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Adam S. Keck",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "white-wood",
+   "photo": "photos/white-wood.jpg",
+   "background": "real",
+   "handle": "right",
+   "tags": [],
+   "source": "https://commons.wikimedia.org/wiki/File:PlainMug.jpg",
+   "license": "Public domain",
+   "credit": "Henning Makholm at English Wikipedia",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "blue-high-angle",
+   "photo": "photos/blue-high-angle.jpg",
+   "background": "real",
+   "handle": "right",
+   "tags": [
+    "high-angle"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Vintage_CORNING_Coffee_Mug.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Quercus acuta",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  },
+  {
+   "id": "white-high-angle",
+   "photo": "photos/white-high-angle.jpg",
+   "background": "real",
+   "handle": "right",
+   "tags": [
+    "high-angle"
+   ],
+   "source": "https://commons.wikimedia.org/wiki/File:Vintage_VICTOR_Coffee_Mug.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Quercus acuta",
+   "fixes": [],
+   "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  }
+ ]
+}

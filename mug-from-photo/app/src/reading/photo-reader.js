@@ -61,6 +61,28 @@ function read(image, trace, onProgress) {
     r.method = method;
     results.push(r);
   }
+  return choose(results);
+}
+
+// Read from a cut-out made elsewhere (a trained segmenter, or the gold mask in the
+// harness): the same reading and gates, without the colour and edge cut-outs.
+export function readWithCutout(image, mask, { onProgress = () => {} } = {}) {
+  const started = performance.now();
+  try {
+    const r = interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress });
+    r.method = "given";
+    const result = choose([r]);
+    result.readMs = performance.now() - started;
+    return result;
+  } catch (err) {
+    console.error(err);
+    return { status: "error", message: "kunde inte läsa fotot", detail: err.message, readMs: performance.now() - started };
+  }
+}
+
+// Pick the best of the readings, then the gates: too wide to be a side view, or no mug
+// shape that explains the outline well enough.
+function choose(results) {
   const mugs = results.filter((r) => r.status === "mug").sort((a, b) => a.fitRms - b.fitRms);
   if (!mugs.length) return results.find((r) => r.mask) ?? results[0];
   // The body fit doesn't look at the handle, so among readings that fit about as well,
