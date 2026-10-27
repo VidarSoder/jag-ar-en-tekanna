@@ -57,6 +57,10 @@ onmessage = async ({ data: job }) => {
       reading.cutBackend = mask ? "webgpu" : "javascript";
       console.info(`cut-out: ${reading.cutBackend}, ${Math.round(reading.cutMs ?? 0)} ms`);
       send({ type: "read", reading }, reading.mask ? [reading.mask.buffer] : []);
+    } else if (job.type === "print") {
+      // The print as a flat texture, only for a download (GLB): the viewer projects the photo itself.
+      const print = projectPrint(photos.get(job.photo).full, job.reading);
+      send({ type: "print", print }, [print.data.buffer]);
     } else if (job.type === "build") {
       progress("build")(0);
       const { mesh, report } = buildMesh(job.mug, { longestMm: job.longestMm });

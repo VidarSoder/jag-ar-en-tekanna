@@ -3,7 +3,7 @@
 // over it, and dissolves as the 3D mug prints up from the table. Everything heavy runs in
 // the worker; the page only draws.
 
-import { photoInWorker, readInWorker, buildInWorker, warm } from "./pipeline/client.js";
+import { photoInWorker, readInWorker, buildInWorker, printInWorker, warm } from "./pipeline/client.js";
 import { drawOutline } from "./reading/body-fit.js";
 import { toGlb } from "./building/export.js";
 import { createViewer } from "./building/viewer.js";
@@ -48,6 +48,7 @@ async function fromPhoto(source, name) {
   const photo = await photoInWorker(source);
   const decodedAt = performance.now();
   if (stale()) return;
+  const image = await createImageBitmap(photo.shown); // the viewer's copy: the stage's own is handed to its canvas
   showPhotoOnStage(photo);
   progress("read", 0);
   const reading = await readInWorker(photo, (s, f) => !stale() && progress(s, f));
@@ -64,14 +65,13 @@ async function fromPhoto(source, name) {
   traceOnPhoto(reading);
   const readAt = performance.now();
   const view = { tilt: Math.asin(reading.camera.sinTilt), side: reading.camera.handleSide || 1 };
-  const built = buildInWorker(reading.mug, SIZE_MM, (s, f) => !stale() && progress(s, f),
-    { photo, reading: { mug: reading.mug, camera: reading.camera } });
-  const { solid, mesh, print } = await built;
+  const { solid, mesh } = await buildInWorker(reading.mug, SIZE_MM, (s, f) => !stale() && progress(s, f));
+  const print = { image, camera: reading.camera, profile: reading.mug.body.profile }; // projected by the viewer
   const took = performance.now() - started;
   console.info(`photo -> 3D: decode ${Math.round(decodedAt - started)} ms, read ${Math.round(readAt - decodedAt)} ms (cut-out ${Math.round(reading.cutMs ?? 0)} ms, ${reading.cutBackend}), build ${Math.round(performance.now() - readAt)} ms`);
   await wait(Math.max(0, 400 - (performance.now() - readAt))); // the verdict's moment: the stamp, the outline drawing
   if (stale()) return;
-  current = { mug: reading.mug, solid, mesh, print, name, view, took };
+  current = { mug: reading.mug, solid, mesh, print, name, view, took, photo, reading: { mug: reading.mug, camera: reading.camera } };
   await reveal(gen);
 }
 
@@ -276,16 +276,31 @@ $("again").onclick = () => usable($("again")) && last && run(() => fromPhoto(las
 
 for (const b of document.querySelectorAll(".pick")) b.onclick = () => usable(b) && $("file").click();
 
-$("save").onclick = async () => usable($("save")) && save(toGlb(current.mesh, current.mug, current.print && await png(current.print)), "glb", "model/gltf-binary");
+// The download: the button opens its menu (on a tap; hover and focus open it too), and each
+// choice saves a GLB, with the photo's print as a texture or with the glaze colours only.
+const saveMenu = $("save-menu");
+const openSaveMenu = (open) => { saveMenu.classList.toggle("open", open); $("save").setAttribute("aria-expanded", String(open)); };
+$("save").onclick = () => usable($("save")) && openSaveMenu(!saveMenu.classList.contains("open"));
+for (const choice of saveMenu.querySelectorAll("[data-texture]")) {
+  choice.onclick = async () => {
+    openSaveMenu(false);
+    choice.blur();
+    const textured = choice.dataset.texture === "yes";
+    if (textured) current.texture ??= await printInWorker(current.photo, current.reading); // the print as a flat texture, made now
+    save(toGlb(current.mesh, current.mug, textured ? await png(current.texture) : null), "glb", "model/gltf-binary", textured ? "" : "-utan-textur");
+  };
+}
+addEventListener("pointerdown", (e) => !saveMenu.contains(e.target) && openSaveMenu(false));
+addEventListener("keydown", (e) => e.key === "Escape" && openSaveMenu(false));
 
 function run(task) {
   task().catch((err) => { console.error(err); $("status").classList.remove("on"); $("photo").hidden = true; setActions(last ? "ready-photo" : "empty"); notice("något gick fel. Försök igen, eller prova ett annat foto"); });
 }
 
-function save(bytes, ext, type) {
+function save(bytes, ext, type, suffix = "") {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([bytes], { type }));
-  a.download = `${(current.name || "mugg").replace(/\.[^.]+$/, "")}.${ext}`;
+  a.download = `${(current.name || "mugg").replace(/\.[^.]+$/, "")}${suffix}.${ext}`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -306,7 +321,7 @@ async function prewarm() {
   try {
     const photo = await photoInWorker(examples[0].dataset.photo);
     const reading = untouched() ? await readInWorker(photo, () => {}) : null;
-    if (untouched() && reading?.status === "mug") await buildInWorker(reading.mug, SIZE_MM, () => {}, { photo, reading: { mug: reading.mug, camera: reading.camera } });
+    if (untouched() && reading?.status === "mug") await buildInWorker(reading.mug, SIZE_MM, () => {});
   } catch (err) {
     console.warn("warm-up skipped", err);
   }

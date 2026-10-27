@@ -1,5 +1,7 @@
 // The mug on a table, drawn with WebGL directly: glazed ceramic under a warm key light and
 // a soft studio, baked ambient occlusion, a soft shadow, the photo's print on the outside.
+// The print is projected from the photo while drawing (the same projection as
+// print-texture.js, per pixel), so nothing has to be worked out before the mug appears.
 // A new mug "prints" up from the table, seen first from the photo's own angle, then turns
 // slowly until you take over. It draws only while something moves. (A general 3D library
 // is ~700 KB for what is three small shaders here.)
@@ -16,9 +18,25 @@ void main(){wp=p;wn=n;tuv=uv;ao=light;reg=int(region+.5);gl_Position=vp*vec4(p,1
 const MUG_FS = `#version 300 es
 precision highp float;
 in vec3 wp;in vec3 wn;in vec2 tuv;in float ao;flat in int reg;
-uniform vec3 eye,L,colors[4];uniform float clipZ;uniform bool hasPrint;uniform sampler2D print;
+uniform vec3 eye,L,colors[4];uniform float clipZ;uniform int printMode;uniform sampler2D print;
+uniform float prof[16];uniform vec4 camA,camB;uniform vec2 photoSize;
 out vec4 o;
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
+// mug.js's radiusAt: Catmull-Rom through the 16 profile radii.
+float radiusAt(float t){
+  float x=clamp(t,0.,1.)*15.;int i=min(int(floor(x)),14);float u=x-float(i);
+  float p0=prof[max(i-1,0)],p1=prof[i],p2=prof[min(i+1,15)],p3=prof[min(i+2,15)];
+  return .5*(2.*p1+(-p0+p2)*u+(2.*p0-5.*p1+4.*p2-p3)*u*u+(-p0+3.*p1-3.*p2+p3)*u*u*u);}
+// print-texture.js's projection: the point at this angle and height, through the fitted
+// camera (camA: axis, baseY, heightPx, cos tilt; camB: tilt, perspective, facing side), the
+// last trusted strip stretched near the outline (SAFE), the back mirrored from the front.
+vec3 projected(){
+  float a=tuv.x*6.2831853,z=1.-tuv.y;
+  float r=radiusAt(z)*camA.z,sinHere=sin(camB.x+camB.y*(.5-z));
+  float s=max(abs(sin(a)),.35),cosA=(cos(a)>=0.?1.:-1.)*sqrt(1.-s*s);
+  float x=camA.x+camB.z*r*cosA,y=camA.y-z*camA.z*camA.w+r*s*sinHere;
+  if(x<0.||y<0.||x>=photoSize.x-1.||y>=photoSize.y-1.)return colors[0];
+  return lin(texture(print,vec2(x,y)/photoSize).rgb);}
 vec3 env(vec3 r){
   vec3 c=mix(vec3(.16,.15,.14),vec3(.95,.96,1.),smoothstep(-.35,.85,r.z))*.5;
   c+=3.5*smoothstep(.92,.97,dot(r,normalize(vec3(-.55,-.55,.62))));
@@ -30,7 +48,7 @@ vec3 tone(vec3 c){
   float d=.24;float q=1.-d*d/(p+d-.76);float g=1./(.15*(p-q)+1.);return mix(c*q/p,vec3(q),1.-g);}
 void main(){
   if(wp.z>clipZ)discard;
-  vec3 base=hasPrint&&reg==0?lin(texture(print,tuv).rgb):colors[reg];
+  vec3 base=reg!=0||printMode==0?colors[reg]:printMode==2?projected():lin(texture(print,tuv).rgb);
   if(!gl_FrontFacing){o=vec4(pow(tone(base*.3),vec3(1./2.2)),1.);return;}
   vec3 N=normalize(wn),V=normalize(eye-wp),H=normalize(L+V);
   float nl=max(dot(N,L),0.),F=.04+.96*pow(1.-max(dot(N,V),0.),5.);
@@ -119,7 +137,14 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       gl.uniformMatrix4fv(u.vp, false, vp);
       gl.uniform3fv(u.eye, eye); gl.uniform3fv(u.L, LIGHT); gl.uniform3fv(u["colors[0]"], mug.colors);
       gl.uniform1f(u.clipZ, clipZ);
-      gl.uniform1i(u.hasPrint, mug.printTex ? 1 : 0);
+      gl.uniform1i(u.printMode, mug.printTex ? mug.printMode : 0);
+      if (mug.printMode === 2) {
+        const c = mug.projection.camera;
+        gl.uniform1fv(u.prof, mug.projection.profile);
+        gl.uniform4f(u.camA, c.axis, c.baseY, c.heightPx, c.cosTilt);
+        gl.uniform4f(u.camB, Math.asin(c.sinTilt), c.persp || 0, c.handleSide || 1, 0);
+        gl.uniform2f(u.photoSize, c.width, c.height);
+      }
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mug.printTex); gl.uniform1i(u.print, 0);
       gl.bindVertexArray(mug.vao); gl.drawArrays(gl.TRIANGLES, 0, mug.count);
 
@@ -187,12 +212,14 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   };
 
   return {
-    // mesh: from render-mesh.js; print: { width, height, data } or null (keep: the last one).
+    // mesh: from render-mesh.js; print: the photo to project, { image (an ImageBitmap of the
+    // whole photo), camera, profile } (the reading's), or a ready texture { width, height,
+    // data } (print-texture.js), or null; undefined keeps the last one.
     // from: { tilt (radians), side (+1 handle right, -1 left) }, where the photo was taken from.
     show(mesh, solid, model, print, from = { tilt: 0.35, side: 1 }, { animate = true } = {}) {
       init();
       if (mug) { gl.deleteVertexArray(mug.vao); mug.buffers.forEach((b) => gl.deleteBuffer(b)); gl.deleteTexture(mug.shadowTex); }
-      const keepPrint = print === undefined ? mug?.printTex : (mug?.printTex && gl.deleteTexture(mug.printTex), null);
+      const keep = print === undefined ? mug : (mug?.printTex && gl.deleteTexture(mug.printTex), null);
       const { x, y, z } = solid.report.sizeMm;
       const buffers = [];
       mug = {
@@ -200,7 +227,8 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
         buffers, count: mesh.position.length / 3,
         colors: new Float32Array(["outside", "inside", "rim", "handle"].flatMap((r) => hexToLinear(model.surface[r]))),
         shadowTex: texture(gl, mesh.shadow.size, mesh.shadow.size, mesh.shadow.data, gl.R8, gl.RED, false),
-        printTex: print ? texture(gl, print.width, print.height, print.data, gl.RGBA8, gl.RGBA, true, aniso) : keepPrint ?? null,
+        printTex: print?.image ? photoTexture(gl, print.image, aniso) : print ? texture(gl, print.width, print.height, print.data, gl.RGBA8, gl.RGBA, true, aniso) : keep?.printTex ?? null,
+        printMode: print?.image ? 2 : print ? 1 : keep?.printMode ?? 0, projection: print?.image ? print : keep?.projection ?? null,
         extent: mesh.shadow.extent, baseR: radiusAt(model.body.profile, 0) * solid.report.scale, z,
       };
       size = Math.max(x, y, z);
@@ -281,6 +309,21 @@ function vao(gl, p, attributes, buffers = []) {
   }
   gl.bindVertexArray(null);
   return v;
+}
+
+// The photo itself, for the projection: rows from the top, mipmapped (it is seen smaller than
+// it is), clamped at the edges.
+function photoTexture(gl, image, aniso) {
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  for (const wrap of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, wrap, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+  return t;
 }
 
 function texture(gl, w, h, data, internal, format, mips, aniso) {

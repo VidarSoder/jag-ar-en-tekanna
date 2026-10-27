@@ -42,7 +42,14 @@ export async function readInWorker(photo, onProgress) {
   return reading;
 }
 
-// With a photo and its reading, the print texture is projected from it too.
+// The print as a flat texture { width, height, data } (for a download).
+export async function printInWorker(photo, reading) {
+  const { print } = await run({ type: "print", photo: photo.id, reading });
+  return print;
+}
+
+// With a photo and its reading, the print texture is projected from it too (the share card;
+// the page lets the viewer project the photo while drawing instead).
 export async function buildInWorker(mug, longestMm, onProgress, { photo = null, reading = null } = {}) {
   const { solid, mesh, print } = await run({ type: "build", mug, longestMm, photo: photo?.id, reading }, onProgress);
   return { solid, mesh, print };
