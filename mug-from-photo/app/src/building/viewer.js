@@ -222,12 +222,12 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       view.spin = 0;
       vel = { theta: 0, phi: 0 };
       return new Promise((resolve) => {
-        const t0 = performance.now(), printMs = 1500, turnMs = 1700;
+        const t0 = performance.now(), printMs = 900, turnMs = 1200;
         reveal = (now) => {
           const t = Math.min((now - t0) / printMs, 1), h = ease(t) * (z + 0.5);
           clipZ = h;
           ringAt = { z: h, r: radius(h) + 0.4, alpha: t < 1 ? 1 : Math.max(0, 1 - (now - t0 - printMs) / 300) };
-          const e = ease(Math.min(Math.max((now - t0 - printMs * 0.55) / turnMs, 0), 1));
+          const e = ease(Math.min(Math.max((now - t0 - printMs * 0.3) / turnMs, 0), 1));
           view.theta = start.theta + (end.theta - start.theta) * e;
           view.phi = start.phi + (end.phi - start.phi) * e;
           if (e >= 1 && t >= 1) { reveal = null; clipZ = 1e9; ringAt = null; view.spin = spin; resolve(); }

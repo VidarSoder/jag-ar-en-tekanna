@@ -116,6 +116,66 @@ const section = (id, title, count, intro, body) => {
   sections.push(`<section id="${id}"><h2>${title} <span class="count">${sv(count)}</span></h2><p class="intro">${intro}</p>${body}</section>`);
 };
 
+// The hand-made reference mugs (eval/handmade): each measured by hand from its photo and
+// built in 3D; how the app does on them comes from scoring/baseline.json. Their notes are in
+// English, so only the numbers and a Swedish line on why each was picked are shown.
+const HANDMADE = join(PART, "eval/handmade");
+const WHY = {
+  "moomin-stripes-a": "Appens första exempel: en Arabia-muminmugg med kända mått och ett platt, öronformat vitt handtag.",
+  "moomin-grass-green": "Appens andra muminexempel: samma Arabia-mugg, nära kamera i kanthöjd.",
+  ibm: "Hög rak kropp, kantigt D-handtag, kameran i nivå med muggen.",
+  "white-signature": "Kraftigt utsvängd (konisk) kropp, nära kamera.",
+  "mustard-tall": "Bukig äggform på en smal rund fot, bandhandtag.",
+  "diner-shadow": "Dinermugg: midja, tjock vägg och kant, kraftigt D-handtag, stora hålkälar.",
+  "enamel-blue-rim": "Emaljmugg: tunn plåtvägg, rullad blå kant, bandhandtag, snett tagen.",
+  "brown-square-handle": "Fyrkantigt handtag: platt arm, stång, tjockt block och en svans under.",
+  "blue-high-angle": "Hög kamera och handtaget vridet mot kameran.",
+  "white-on-white": "Liten tulpankopp (espresso eller cappuccino), runt tjockt C-handtag.",
+};
+const baseline = json(join(HANDMADE, "scoring/baseline.json"));
+const appOn = new Map(baseline.mugs.map((m) => [m.id, m]));
+const handmade = json(join(HANDMADE, "mugs/mugs.json")).mugs.map((m) => m.id).filter((id) => existsSync(join(HANDMADE, "mugs", id, "reference.json")));
+const ratio = (v) => `${sv(v, 2)}×`;
+const S = baseline.summary;
+section("referens", "Handgjorda referensmuggar", handmade.length,
+  `Tio riktiga muggar, uppmätta för hand ur sina foton och byggda i 3D med riktig vägg, kant, fot och handtag: facit för vad appen borde göra. Appen läser ${sv(S.read)} av ${sv(S.mugs)}; överlapp med fotots mask ${pct(S.meanIou)} (referensernas egen ${pct(S.meanRefIou)}), vinkelfel ±${sv(S.meanTiltError, 1)}°, profilfel ${pct(S.meanProfileError)}, handtagets kurva fel med ${pct(S.meanHandlePathError)} av höjden, tjocklek ${ratio(S.meanHandleThicknessRatio)} och bredd ${ratio(S.meanHandleWidthRatio)} referensens.`,
+  handmade.map((id) => {
+    const dir = join(HANDMADE, "mugs", id), ref = json(join(dir, "reference.json")), check = json(join(dir, "check.json")), a = appOn.get(id);
+    const box = (img, ratio, alt) => `<div class="img" style="aspect-ratio:${ratio}"><img data-src="${esc(img)}" alt="${esc(alt)}" decoding="async"></div>`;
+    const tilt = ref.camera.elevationDeg, side = ref.camera.azimuthDeg ?? 90;
+    const app = !a ? ["Appen", "ingen mätning"] : a.status !== "mug" ? ["Appen", "avvisade fotot"] : null;
+    const rows = app ? [app] : [
+      ["Appen", `läste muggen, IoU ${pct(a.iou)}`],
+      ["Mot referensen", pct(a.iouVsReference)],
+      ["Vinkel", `${sv(a.tilt.app, 1)}° (facit ${sv(a.tilt.ref, 1)}°)`],
+      ["Profilfel", pct(a.profile.error)],
+      ["Avsmalning", `${sv(a.profile.appTaper, 2)} (facit ${sv(a.profile.refTaper, 2)})`],
+      ["Handtag", a.handle?.side === "ok" ? "rätt sida" : a.handle?.side === undefined ? "–" : "fel sida"],
+      ...(a.handle?.pathError != null ? [["Handtagets kurva", `fel ${pct(a.handle.pathError)}`],
+        ["Handtagets tjocklek", `${ratio(a.handle.thickness.ratio)} facit`], ["Handtagets bredd", `${ratio(a.handle.width.ratio)} facit`]] : []),
+      ...(a.colour ? [["Färgfel (ΔE) ute / handtag", `${sv(a.colour.outside.deltaE, 1)} / ${sv(a.colour.handle.deltaE, 1)}`]] : []),
+    ];
+    return `<article class="ref" id="ref-${esc(id)}">
+  <h3>${esc(id)}</h3>
+  <p class="intro">${esc(WHY[id] ?? "")}</p>
+  <div class="ref-views">
+    <figure>${box(thumb(join(PART, ref.photo.file), `ref-photo-${id}.jpg`, 240), "3 / 4", `${id}: fotot`)}<figcaption>Fotot</figcaption></figure>
+    <figure>${box(thumb(join(dir, "overlay.png"), `ref-overlay-${id}.jpg`, 240), "3 / 4", `${id}: referensens kanter över fotot`)}<figcaption>Referensen över fotot (magenta), maskens kontur (grön)</figcaption></figure>
+    <figure class="three" data-glb="${esc(rel(join(dir, "model.glb")))}" data-orbit="${(90 - side).toFixed(1)}deg ${(90 - tilt).toFixed(1)}deg auto" data-name="${esc(id)}">${box(thumb(join(dir, "turntable.png"), `ref-turn-${id}.jpg`, 300), "2 / 1", `${id}: modellen från åtta håll`)}<figcaption>Modellen <button class="show3d" type="button">Visa i 3D</button> <a href="${esc(rel(join(dir, "model.glb")))}" download>GLB</a></figcaption></figure>
+    <figure class="span">${box(thumb(join(dir, "compare.png"), `ref-compare-${id}.jpg`, 200), "924 / 408", `${id}: jämförelse`)}<figcaption>Foto | referensen genom den uppmätta kameran | silhuetter (grå båda, magenta bara modellen, grön bara fotot)</figcaption></figure>
+  </div>
+  <dl class="ref-numbers">
+    <dt>Referensens IoU mot masken</dt><dd>${pct(check.iou)}</dd>
+    <dt>Höjd</dt><dd>${sv(check.heightMm)} mm</dd>
+    <dt>Trianglar</dt><dd>${sv(check.triangles)}</dd>
+    <dt>Kamerans vinkel (uppmätt)</dt><dd>${sv(tilt, 1)}°</dd>
+    ${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("\n    ")}
+    <dt>Osäkerheter noterade</dt><dd>${sv((ref.doubts ?? []).length)}</dd>
+  </dl>
+  <p class="source">${esc(licence(ref.photo.license))}, ${esc(credit(ref.photo.credit))}, <a href="${esc(ref.photo.source)}" rel="noopener" target="_blank">källa</a></p>
+</article>`;
+  }).join("\n"));
+
 // Real photos, per source and verdict, each with the review image DeepSeek saw.
 const counts = {};
 for (const [source, name, intro] of SOURCES) {
@@ -156,11 +216,22 @@ section("bakgrunder", "Bakgrunder", backgrounds.length, "Riktiga foton utan mugg
 
 // The gold sets.
 const gold = json(join(PART, "eval/gold/gold.json")).mugs;
+// The newest harness run saved with its printout (run-gold.mjs --app --overlays | tee eval/out/<run>/harness.txt).
+const outDir = join(PART, "eval/out");
+const goldRun = readdirSync(outDir).filter((d) => existsSync(join(outDir, d, "harness.txt"))).sort().at(-1);
+const harness = goldRun ? readFileSync(join(outDir, goldRun, "harness.txt"), "utf8") : "";
+const perGold = new Map([...harness.matchAll(/^(\S+)\s+(mug|reject|refuse|error)\s+iou\s+([\d.]+)%\s+boundary\s+([\d.]+)%\s+handle (ok|NO|-)/gm)].map((m) => [m[1], { status: m[2], iou: +m[3] / 100, handle: m[5] }]));
+const goldSummary = harness.match(/read (\d+)\/(\d+)\s+mean IoU ([\d.]+)%/);
 const BG = { plain: "enkel bakgrund", real: "riktig miljö", rig: "rigg" };
 const HANDLE = { left: "handtag vänster", right: "handtag höger" };
-section("guld", "Guldmuggarna", gold.length, "Riktiga foton med kontrollerade masker (grön kontur): facit som varje ändring mäts mot.",
-  grid(gold.map((g) => tile({ img: thumb(join(PART, "eval/gold", g.photo), `gold-${g.id}.jpg`, 200, join(PART, "eval/gold", g.mask ?? `masks/${g.id}.png`)), ratio: "3 / 4", title: g.id, href: g.source,
-    lines: [`${BG[g.background] ?? "–"}, ${HANDLE[g.handle] ?? "inget handtag syns"}`, `${esc(licence(g.license))}, ${esc(credit(g.credit))}`] }))));
+section("guld", "Guldmuggarna", gold.length, `Riktiga foton med kontrollerade masker: facit som varje ändring mäts mot. ${goldSummary ? `Appen läser just nu <b>${sv(+goldSummary[1])} av ${sv(+goldSummary[2])}</b>, med <b>${sv(+goldSummary[3], 1)} %</b> överlapp (IoU) i snitt (mätt ${esc(new Date(goldRun.replace(/T(\d+)-(\d+)-(\d+)-\d+Z$/, "T$1:$2:$3Z")).toLocaleString("sv-SE", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Stockholm" }))}). Grön kontur: facit; magenta: muggen appen byggde.` : ""}`,
+  grid(gold.map((g) => {
+    const r = perGold.get(g.id), overlay = goldRun && join(outDir, goldRun, `${g.id}.png`);
+    const img = overlay && existsSync(overlay) ? thumb(overlay, `gold-app-${g.id}.jpg`, 240) : thumb(join(PART, "eval/gold", g.photo), `gold-${g.id}.jpg`, 200, join(PART, "eval/gold", g.mask ?? `masks/${g.id}.png`));
+    const result = !r ? "ingen mätning" : r.status === "mug" ? `läst, IoU ${pct(r.iou)}, handtag ${r.handle === "ok" ? "rätt" : r.handle === "-" ? "–" : "fel"}` : "avvisad";
+    return tile({ img, ratio: "3 / 4", title: g.id, href: g.source, tone: r ? (r.status !== "mug" ? "rejected" : r.iou >= 0.9 ? "accepted" : r.iou < 0.8 ? "rejected" : "needs-look") : "",
+      lines: [`<b class="result">${result}</b>`, `${BG[g.background] ?? "–"}, ${HANDLE[g.handle] ?? "inget handtag syns"}`, `${esc(licence(g.license))}, ${esc(credit(g.credit))}`] });
+  })));
 
 const ycb = json(join(PART, "eval/gold3d/ycb/gold.json"));
 const EXPECT = { read: "ska läsas", refuse: "ska avvisas", edge: "gränsfall" };
@@ -266,6 +337,22 @@ details .tile { background: var(--bg); }
 .tile .img { width: 100%; background: #0000000d; display: flex; }
 .tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .paged { display: grid; gap: 10px; }
+.ref { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 0 0 14px; }
+.ref h3 { margin: 0 0 2px; font-size: 17px; }
+.ref-views { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px; margin: 10px 0; }
+.ref-views figure { margin: 0; min-width: 0; }
+.ref-views .span { grid-column: 1 / -1; }
+.ref-views .img { background: #0000000d; border-radius: 8px; overflow: hidden; display: flex; }
+.ref-views img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.ref-views model-viewer { width: 100%; height: 100%; display: block; --poster-color: transparent; }
+.ref-views figcaption { font-size: 12px; color: var(--muted); padding-top: 4px; }
+.ref-views figcaption a, .ref .source a { color: var(--accent); }
+.show3d { font: inherit; font-size: 12px; padding: 2px 10px; border-radius: 99px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.ref-numbers { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); display: grid; gap: 2px 18px; }
+.ref-numbers dt { grid-column: auto; }
+.ref .source { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.result { color: var(--ink); }
+@media (max-width: 720px) { .ref-views { grid-template-columns: 1fr 1fr; } .ref-views .three { grid-column: 1 / -1; } }
 .more { justify-self: center; font: inherit; font-size: 14px; padding: 8px 18px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
 .more span { color: var(--muted); }
 .tile figcaption { padding: 6px 8px 8px; font-size: 12px; display: grid; gap: 1px; color: var(--muted); overflow-wrap: anywhere; }
@@ -314,6 +401,35 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: "300px 0px" });
 const watch = (root) => root.querySelectorAll("img[data-src]:not([src])").forEach((img) => io.observe(img));
 watch(document);
+// A reference mug in 3D: <model-viewer> (pinned) is loaded on the first click; the viewer
+// takes the turntable picture's place in the same box, from the photo's side. One at a time.
+let viewerLoaded = null, open = null;
+const close3d = () => {
+  if (!open) return;
+  open.box.replaceChildren(open.picture);
+  open.button.textContent = "Visa i 3D";
+  open = null;
+};
+document.addEventListener("click", async (event) => {
+  const show = event.target.closest("button.show3d");
+  if (!show) return;
+  const figure = show.closest("figure.three"), box = figure.querySelector(".img");
+  if (open && open.figure === figure) return close3d();
+  close3d();
+  viewerLoaded ??= new Promise((resolve, reject) => {
+    const script = Object.assign(document.createElement("script"), { type: "module", src: "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js" });
+    script.onload = resolve; script.onerror = reject;
+    document.head.append(script);
+  });
+  show.textContent = "Laddar …";
+  await viewerLoaded;
+  const viewer = document.createElement("model-viewer");
+  Object.entries({ src: figure.dataset.glb, alt: figure.dataset.name + " i 3D", "camera-controls": "", "touch-action": "pan-y", "environment-image": "neutral",
+    "shadow-intensity": "1", exposure: "1", "camera-orbit": figure.dataset.orbit, "interaction-prompt": "none" }).forEach(([k, v]) => viewer.setAttribute(k, v));
+  open = { figure, box, button: show, picture: box.firstElementChild };
+  box.replaceChildren(viewer);
+  show.textContent = "Visa bilden";
+});
 document.addEventListener("click", (event) => {
   const button = event.target.closest("button.more");
   if (!button) return;

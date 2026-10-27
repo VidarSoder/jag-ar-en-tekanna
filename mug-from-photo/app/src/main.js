@@ -46,6 +46,7 @@ async function fromPhoto(source, name) {
   stage.classList.add("busy");
   setActions("busy");
   const photo = await photoInWorker(source);
+  const decodedAt = performance.now();
   if (stale()) return;
   showPhotoOnStage(photo);
   progress("read", 0);
@@ -67,7 +68,8 @@ async function fromPhoto(source, name) {
     { photo, reading: { mug: reading.mug, camera: reading.camera } });
   const { solid, mesh, print } = await built;
   const took = performance.now() - started;
-  await wait(Math.max(0, 700 - (performance.now() - readAt))); // the verdict's moment: the stamp, the outline drawing
+  console.info(`photo -> 3D: decode ${Math.round(decodedAt - started)} ms, read ${Math.round(readAt - decodedAt)} ms (cut-out ${Math.round(reading.cutMs ?? 0)} ms, ${reading.cutBackend}), build ${Math.round(performance.now() - readAt)} ms`);
+  await wait(Math.max(0, 400 - (performance.now() - readAt))); // the verdict's moment: the stamp, the outline drawing
   if (stale()) return;
   current = { mug: reading.mug, solid, mesh, print, name, view, took };
   await reveal(gen);
