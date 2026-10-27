@@ -225,6 +225,7 @@ function outlineError(guess, observed) {
   let e = 0, n = 0;
   observed.rows.forEach((_, i) => { if (!observed.hidden?.[i]) { e += (width[i] - observed.edge[i]) ** 2; n++; } });
   observed.columns.forEach((_, i) => {
+    if (observed.hiddenColumns?.[i]) return;
     if (Number.isFinite(bottom[i])) { e += (bottom[i] - observed.bottom[i]) ** 2; n++; } else { e += 100; n++; }
   });
   sides.forEach((x, j) => {

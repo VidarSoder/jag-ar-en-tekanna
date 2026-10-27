@@ -220,12 +220,13 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null }) 
   for (let x = 0; x <= 0.95 * widest; x += 1) {
     observed.columns.push(x); observed.bottom.push(columnBottom(axis + plainSide * x) + 0.5);
   }
+  observed.hiddenColumns = hiddenColumns(observed, tall);
   // A first guess at the rim's radius from rows just under it; the fit corrects it.
   const rimGuess = Math.max(...range(top + 0.06 * tall, top + 0.16 * tall).map(edge));
   Object.assign(observed, {
     tops: Float32Array.from({ length: W }, (_, x) => columnTop(x) - 0.5), axis, plainSide,
     top: Math.min(...range(0, 20).map((i) => columnTop(axis + plainSide * (i / 20) * rimGuess))) - 0.5,
-    lowest: columnBottom(axis) + 0.5, baseR: baseR + 0.5, rimR: rimGuess + 0.5,
+    lowest: observed.bottom[0], baseR: baseR + 0.5, rimR: rimGuess + 0.5,
   });
   if (trace) trace.observed = observed;
   const fit = straightWalls(yield fitJobs(observed, hint));
@@ -435,6 +436,26 @@ function hiddenRows(observed, top, tall) {
     if (i >= first && i <= last && Math.abs(observed.edge[i] - medians[i]) > limit) hidden[i] = 1;
   });
   hidden.forEach((h, i) => { if (h) observed.edge[i] = medians[i]; });
+  return hidden;
+}
+
+// The same for the bottom outline, column by column (from the axis outward). A cup's bottom
+// is a smooth curve, so a column whose bottom is far from the median of the columns around
+// it is a notch (the cut-out missed a patch of print there, or something stands in front)
+// or a bulge (a shadow). And the base ellipse is lowest at the axis and only rises outward,
+// so a column whose bottom is clearly higher than one further out is a notch too, however wide (a
+// median cannot see one wider than its window). Such columns get the value they should
+// have and are left out of the fit.
+function hiddenColumns(observed, tall) {
+  const n = observed.columns.length, reach = Math.max(2, Math.round(0.08 * n)), limit = 0.04 * tall;
+  const hidden = new Uint8Array(n);
+  const medians = observed.bottom.map((_, i) => median(observed.bottom.slice(Math.max(0, i - reach), Math.min(n, i + reach + 1))));
+  observed.bottom.forEach((b, i) => { if (Math.abs(b - medians[i]) > limit) { hidden[i] = 1; observed.bottom[i] = medians[i]; } });
+  let lowestOut = -Infinity;
+  for (let i = n - 1; i >= 0; i--) {
+    if (observed.bottom[i] < lowestOut - 0.015 * tall) { hidden[i] = 1; observed.bottom[i] = lowestOut; }
+    lowestOut = Math.max(lowestOut, observed.bottom[i]);
+  }
   return hidden;
 }
 

@@ -13,6 +13,10 @@
 // --reading takes the shape and camera from a learned reading model instead of the fit
 // (training/predict-reading.py writes the file): its own series, per model and cut-out.
 // --app --learned runs the learned tilt exactly as the page does (its own series).
+// --reading-model <dir> (with --app --learned) does the same for the reading model
+// (training/export-reading.py <run> --out <dir>).
+// --cutout-model <dir> (with --app) uses an exported cut-out model from <dir> instead of the
+// shipped one (training/export-js.py <run> --out <dir>): a trial, in its own series.
 // --hint gives the fit the learned tilt instead (the same file): photos seen from above are
 // turned away, and the fit only polishes within ±--window degrees (default 8) of the tilt.
 // --occlude paints a yellow band, like a tape measure, in front of each mug (across one side,
@@ -46,21 +50,21 @@ const GOLD = SET === "main" ? join(HERE, "gold") : join(HERE, "gold3d", SET);
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
-const only = args.filter((a, i) => !a.startsWith("--") && !["--note", "--cutout-dir", "--set", "--reading", "--hint", "--window"].includes(args[i - 1]));
+const only = args.filter((a, i) => !a.startsWith("--") && !["--note", "--cutout-dir", "--cutout-model", "--reading-model", "--set", "--reading", "--hint", "--window"].includes(args[i - 1]));
 const cutoutDir = option("--cutout-dir");
 const learned = option("--reading") ? JSON.parse(readFileSync(option("--reading"), "utf8")) : null;
 const hints = option("--hint") ? JSON.parse(readFileSync(option("--hint"), "utf8")) : null;
 const hintFor = (id) => (hints ? { tilt: hints.mugs[id].tilt, window: Number(option("--window") ?? 8) } : null);
-const SERIES = (hints ? `hint:${hints.run}±${option("--window") ?? 8}:` : "") + (learned ? `reading:${learned.run}:${learned.cutout === "gold" ? "gold" : learned.cutout.split("/").pop()}` : (flag("--gold-cutout") ? "fit-on-gold-cutout" : cutoutDir ? `cutout:${cutoutDir.split("/").pop()}` : flag("--app") ? (flag("--learned") ? "app+learned" : "app") : "full")) + (flag("--occlude") ? ":occluded" : "") + (SET === "main" ? "" : `@${SET}`);
+const SERIES = (hints ? `hint:${hints.run}±${option("--window") ?? 8}:` : "") + (learned ? `reading:${learned.run}:${learned.cutout === "gold" ? "gold" : learned.cutout.split("/").pop()}` : (flag("--gold-cutout") ? "fit-on-gold-cutout" : cutoutDir ? `cutout:${cutoutDir.split("/").pop()}` : flag("--app") ? (flag("--learned") ? "app+learned" + (option("--reading-model") ? `:${JSON.parse(readFileSync(join(option("--reading-model"), "model.json"), "utf8")).run}` : "") : "app") + (option("--cutout-model") ? `:${JSON.parse(readFileSync(join(option("--cutout-model"), "model.json"), "utf8")).run}` : "") : "full")) + (flag("--occlude") ? ":occluded" : "") + (SET === "main" ? "" : `@${SET}`);
 // --learned (with --app): the learned reading's tilt as the fit's start, exactly as the page
 // does it, with the exported model (app/models/reading) run in JavaScript.
 const learnedNet = flag("--learned") ? (() => {
-  const model = join(HERE, "..", "app", "models", "reading");
+  const model = option("--reading-model") ?? join(HERE, "..", "app", "models", "reading");
   const graph = JSON.parse(readFileSync(join(model, "model.json"), "utf8")), bin = readFileSync(join(model, "model.bin"));
   return { graph, net: createReadingNet(graph, readingWeights(graph, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.length))) };
 })() : null;
 const appNet = flag("--app") ? (() => {
-  const model = join(HERE, "..", "app", "models", "cutout");
+  const model = option("--cutout-model") ?? join(HERE, "..", "app", "models", "cutout");
   const bin = readFileSync(join(model, "model.bin"));
   return createCutoutNet(JSON.parse(readFileSync(join(model, "model.json"), "utf8")), new Float32Array(bin.buffer, bin.byteOffset, bin.length / 4));
 })() : null;

@@ -37,13 +37,15 @@ import { imageSize } from "../viewing/images.js";
 import { IDS, HANDMADE, PART, loadRef, loadPhoto, scaledCamera, iou } from "../measuring/context.js";
 
 const args = process.argv.slice(2);
-const ids = args.filter((a) => !a.startsWith("--")).length ? args.filter((a) => !a.startsWith("--")) : IDS;
+const named = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--reading-model");
+const ids = named.length ? named : IDS;
 const model = join(PART, "app", "models", "cutout");
 const bin = readFileSync(join(model, "model.bin"));
 const net = createCutoutNet(JSON.parse(readFileSync(join(model, "model.json"), "utf8")), new Float32Array(bin.buffer, bin.byteOffset, bin.length / 4));
-// --learned: the learned reading's tilt as the fit's start, as the page does it (app/models/reading).
+// --learned: the learned reading's tilt as the fit's start, as the page does it (app/models/reading,
+// or --reading-model <dir>: a trial from training/export-reading.py <run> --out <dir>).
 const learned = args.includes("--learned") ? (() => {
-  const dir = join(PART, "app", "models", "reading"), graph = JSON.parse(readFileSync(join(dir, "model.json"), "utf8")), b = readFileSync(join(dir, "model.bin"));
+  const dir = args.includes("--reading-model") ? args[args.indexOf("--reading-model") + 1] : join(PART, "app", "models", "reading"), graph = JSON.parse(readFileSync(join(dir, "model.json"), "utf8")), b = readFileSync(join(dir, "model.bin"));
   return { graph, net: createReadingNet(graph, readingWeights(graph, b.buffer.slice(b.byteOffset, b.byteOffset + b.length))) };
 })() : null;
 
