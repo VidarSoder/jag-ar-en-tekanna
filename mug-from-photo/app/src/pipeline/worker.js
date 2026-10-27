@@ -3,6 +3,7 @@
 // the print. Reports progress as it goes.
 
 import { readMug } from "../reading/read-mug.js";
+import { readPhoto, readWithCutoutAsync } from "../reading/photo-reader.js";
 import { createCutoutNet, cutOutAsync } from "../reading/cutout-net.js";
 import { createCutoutGpu, createReadingGpu } from "../reading/cutout-gpu.js";
 import { readingInput, readingResult, readingWeights } from "../reading/reading-net.js";
@@ -50,6 +51,27 @@ cutoutNet.then(async () => {
   }
 });
 
+// The body fits of a photo are independent (the free shape and a straight wall per camera
+// distance): a few fit workers run them side by side. Where a worker can't start workers,
+// they run here one after another, with the same answers.
+const fitPool = (() => {
+  try {
+    const size = Math.max(1, Math.min(5, (navigator.hardwareConcurrency || 2) - 1));
+    const workers = Array.from({ length: size }, () => new Worker(new URL("./fit-worker.js", import.meta.url), { type: "module" }));
+    const waiting = new Map();
+    let next = 0;
+    for (const w of workers) w.onmessage = ({ data }) => { const p = waiting.get(data.id); waiting.delete(data.id); data.error ? p.reject(new Error(data.error)) : p.resolve(data.fit); };
+    return (jobs) => Promise.all(jobs.map((job, k) => new Promise((resolve, reject) => {
+      const id = ++next;
+      waiting.set(id, { resolve, reject });
+      workers[k % size].postMessage({ id, job });
+    })));
+  } catch (err) {
+    console.warn("no fit workers, the fits run one after another", err);
+    return null;
+  }
+})();
+
 // The photos the page has asked about, by id; only the last few are kept.
 const photos = new Map();
 
@@ -77,7 +99,17 @@ onmessage = async ({ data: job }) => {
         const started = performance.now();
         try { hint = readingResult(readingGraph, await readingNet.run(readingInput(readingGraph.input, work, mask)), work); hintMs = performance.now() - started; } catch (err) { console.warn("reading model failed", err); readingNet = null; }
       }
-      const reading = readMug(work, net, { onProgress: progress("read"), mask, hint });
+      // With the model's cut-out and a fit pool, the fits run side by side; otherwise as before.
+      let reading = null;
+      if (mask && fitPool) {
+        progress("read")(0.3);
+        reading = await readWithCutoutAsync(work, mask, fitPool, { hint });
+        if (reading.status !== "mug" && !reading.fromAbove) { // the reader's own cut-outs, as readMug does
+          const own = readPhoto(work, { onProgress: (f) => progress("read")(0.9 + 0.1 * f) });
+          if (own.status === "mug") reading = own;
+        }
+      }
+      reading ??= readMug(work, net, { onProgress: progress("read"), mask, hint });
       if (hint) console.info(`learned tilt: ${((hint.tilt * 180) / Math.PI).toFixed(1)}°, ${Math.round(hintMs)} ms`);
       if (mask) reading.cutMs = cutMs;
       reading.cutBackend = mask ? "webgpu" : "javascript";

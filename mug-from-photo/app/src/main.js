@@ -146,7 +146,7 @@ function traceOnPhoto(reading) {
   const tilt = Math.asin(c.sinTilt);
   const top = Math.floor(c.baseY - c.heightPx * c.cosTilt - c.heightPx * c.sinTilt), bottom = Math.ceil(c.baseY + c.heightPx * c.sinTilt);
   const rows = []; for (let y = Math.max(top, 0); y <= bottom; y++) rows.push(y);
-  const { width } = drawOutline({ tilt, persp: c.persp, baseY: c.baseY, heightPx: c.heightPx, profile: mug.body.profile }, rows, []);
+  const { width } = drawOutline({ tilt, persp: c.persp, near: c.near || 0, baseY: c.baseY, heightPx: c.heightPx, profile: mug.body.profile }, rows, []);
   const right = [], left = [];
   rows.forEach((y, i) => { if (width[i] > 0.5) { right.push([c.axis + width[i], y]); left.push([c.axis - width[i], y]); } });
   const paths = [pathOf([...right, ...left.reverse()], true)];

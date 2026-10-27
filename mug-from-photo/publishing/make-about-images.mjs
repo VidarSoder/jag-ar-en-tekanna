@@ -75,7 +75,7 @@ save("2-cutout", cut);
 // 3. The shape: the fitted body's outline, the axis, the rim and base ellipses.
 const rows = Array.from({ length: H }, (_, y) => y);
 const tilt = Math.asin(c.sinTilt);
-const { width } = drawOutline({ tilt, persp: c.persp, baseY: c.baseY, heightPx: c.heightPx, profile: mug.body.profile }, rows, []);
+const { width } = drawOutline({ tilt, persp: c.persp, near: c.near || 0, baseY: c.baseY, heightPx: c.heightPx, profile: mug.body.profile }, rows, []);
 const shape = dimmed(0.45);
 const left = [], right = [];
 for (let y = 0; y < H; y++) if (width[y] > 0) { left.push([c.axis - width[y], y]); right.push([c.axis + width[y], y]); }

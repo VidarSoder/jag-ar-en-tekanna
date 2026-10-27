@@ -28,13 +28,14 @@ float radiusAt(float t){
   float p0=prof[max(i-1,0)],p1=prof[i],p2=prof[min(i+1,15)],p3=prof[min(i+2,15)];
   return .5*(2.*p1+(-p0+p2)*u+(2.*p0-5.*p1+4.*p2-p3)*u*u+(-p0+3.*p1-3.*p2+p3)*u*u*u);}
 // print-texture.js's projection: the point at this angle and height, through the fitted
-// camera (camA: axis, baseY, heightPx, cos tilt; camB: tilt, perspective, facing side), the
+// camera (camA: axis, baseY, heightPx, cos tilt; camB: tilt, perspective, facing side, how near), the
 // last trusted strip stretched near the outline (SAFE), the back mirrored from the front.
 vec3 projected(){
   float a=tuv.x*6.2831853,z=1.-tuv.y;
-  float r=radiusAt(z)*camA.z,sinHere=sin(camB.x+camB.y*(.5-z));
+  float st=sin(camB.x),m=1./(1.-camB.w*(z-.5)*st),m0=1./(1.+camB.w*.5*st);
+  float r=radiusAt(z)*camA.z*m,sinHere=sin(camB.x+camB.y*(.5-z));
   float s=max(abs(sin(a)),.35),cosA=(cos(a)>=0.?1.:-1.)*sqrt(1.-s*s);
-  float x=camA.x+camB.z*r*cosA,y=camA.y-z*camA.z*camA.w+r*s*sinHere;
+  float x=camA.x+camB.z*r*cosA,y=camA.y-camA.z*camA.w*((z-.5)*m+.5*m0)+r*s*sinHere;
   if(x<0.||y<0.||x>=photoSize.x-1.||y>=photoSize.y-1.)return colors[0];
   return lin(texture(print,vec2(x,y)/photoSize).rgb);}
 vec3 env(vec3 r){
@@ -145,7 +146,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
         const c = mug.projection.camera;
         gl.uniform1fv(u.prof, mug.projection.profile);
         gl.uniform4f(u.camA, c.axis, c.baseY, c.heightPx, c.cosTilt);
-        gl.uniform4f(u.camB, Math.asin(c.sinTilt), c.persp || 0, c.handleSide || 1, 0);
+        gl.uniform4f(u.camB, Math.asin(c.sinTilt), c.persp || 0, c.handleSide || 1, c.near || 0);
         gl.uniform2f(u.photoSize, c.width, c.height);
       }
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mug.printTex); gl.uniform1i(u.print, 0);

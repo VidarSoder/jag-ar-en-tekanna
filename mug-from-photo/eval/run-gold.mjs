@@ -73,7 +73,7 @@ export function renderSilhouette(reading, W, H) {
   const sil = new Uint8Array(W * H);
   const c = reading.camera, mug = reading.mug;
   const rows = Array.from({ length: H }, (_, y) => y);
-  const { width } = drawOutline({ tilt: Math.asin(c.sinTilt), persp: c.persp, baseY: c.baseY, heightPx: c.heightPx, profile: mug.body.profile }, rows, []);
+  const { width } = drawOutline({ tilt: Math.asin(c.sinTilt), persp: c.persp, near: c.near || 0, baseY: c.baseY, heightPx: c.heightPx, profile: mug.body.profile }, rows, []);
   for (let y = 0; y < H; y++) {
     if (width[y] <= 0) continue;
     for (let x = Math.max(0, Math.ceil(c.axis - width[y] - 0.5)); x <= Math.min(W - 1, Math.floor(c.axis + width[y] - 0.5)); x++) sil[y * W + x] = 1;

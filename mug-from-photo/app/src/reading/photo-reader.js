@@ -7,7 +7,7 @@
 // Never throws: the result says "mug", "reject" or "error", with a reason.
 
 import { validate } from "../description/mug.js";
-import { drawOutline, fitBody } from "./body-fit.js";
+import { drawOutline, fitBody, riseAt } from "./body-fit.js";
 import { fitHandle, handleCurve } from "./handle-fit.js";
 
 const WORK_SIZE = 512;  // longest side the photo is read at
@@ -34,10 +34,10 @@ const MAX_WIDTH = 0.72;
 // the YCB rig photos it reads side views at 9–44°, the borderline ones at 59–64° and those
 // from above at 69–74°.
 const FROM_ABOVE = (65 * Math.PI) / 180;
-// Straight walls (straightWalls): the perspective strengths tried (radians of extra tilt
-// from the middle to the base and back to the rim), and how much worse the outline may fit
-// for a straight wall (as a share of the free fit's RMS error).
-const STRAIGHT_PERSP = [0, 0.15, 0.3, 0.45], STRAIGHT_COST = 1.35;
+// Straight walls (straightWalls): how close the camera may be (1 / its distance in mug
+// heights: far away, 4, 2.2 and 1.5 heights; a phone close-up is ~1.5–2), and how much
+// worse the outline may fit for a straight wall (as a share of the free fit's RMS error).
+const STRAIGHT_CLOSENESS = [0, 0.25, 0.45, 0.65], STRAIGHT_COST = 1.35;
 
 function read(image, trace, onProgress) {
   const { width: W, height: Hh, data } = image;
@@ -96,6 +96,30 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
   }
 }
 
+// readWithCutout with the fits run by fitAll (jobs -> a promise of their results, in order),
+// e.g. in parallel workers. The same reading as readWithCutout.
+export async function readWithCutoutAsync(image, mask, fitAll, { hint = null } = {}) {
+  const started = performance.now();
+  try {
+    if (hint && hint.tilt > FROM_ABOVE) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att muggens profil syns"), fromAbove: true, readMs: performance.now() - started };
+    const read = async (h) => {
+      const steps = interpretSteps({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: () => {}, hint: h });
+      let step = steps.next();
+      while (!step.done) step = steps.next(await fitAll(step.value));
+      const r = step.value;
+      r.method = h ? "hinted" : "given";
+      return choose([r]);
+    };
+    let result = await read(hint);
+    if (hint && result.status !== "mug") result = await read(null);
+    result.readMs = performance.now() - started;
+    return result;
+  } catch (err) {
+    console.error(err);
+    return { status: "error", message: "kunde inte läsa fotot", detail: err.message, readMs: performance.now() - started };
+  }
+}
+
 // Pick the best of the readings, then the gates: too wide to be a side view, or no mug
 // shape that explains the outline well enough.
 function choose(results) {
@@ -115,7 +139,21 @@ function choose(results) {
   return best;
 }
 
-function interpret({ fg, holes, data, W, Hh, trace, onFit, hint = null }) {
+// The reading, in two halves around the body fit: interpretSteps yields the fit jobs (the free
+// shape and the straight walls, independent of each other) and goes on with their results.
+// interpret runs the jobs here, one after another; readWithCutoutAsync can run them in
+// parallel elsewhere (the worker's fit pool). Same jobs, same answers.
+export const fitJobs = (observed, hint) => [{ observed, hint, shape: {} }, ...STRAIGHT_CLOSENESS.map((closeness) => ({ observed, hint, shape: { straight: true, closeness } }))];
+const runFits = (jobs, trace, onFit) => jobs.map((j, k) => fitBody(j.observed, trace, k ? () => {} : onFit, j.hint, j.shape));
+
+function interpret(args) {
+  const steps = interpretSteps(args);
+  let step = steps.next();
+  while (!step.done) step = steps.next(runFits(step.value, args.trace, args.onFit));
+  return step.value;
+}
+
+function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null }) {
   const mug = mainComponent(close3(fg, W, Hh), W, Hh);
   if (!mug) return reject("ingen mugg hittades: inget sticker ut från bakgrunden");
   fillSmallHoles(mug.mask, W, Hh, mug.area * 0.003);
@@ -182,16 +220,15 @@ function interpret({ fg, holes, data, W, Hh, trace, onFit, hint = null }) {
   // A first guess at the rim's radius from rows just under it; the fit corrects it.
   const rimGuess = Math.max(...range(top + 0.06 * tall, top + 0.16 * tall).map(edge));
   Object.assign(observed, {
-    topAt: (x) => columnTop(axis + plainSide * x) - 0.5,
+    tops: Float32Array.from({ length: W }, (_, x) => columnTop(x) - 0.5), axis, plainSide,
     top: Math.min(...range(0, 20).map((i) => columnTop(axis + plainSide * (i / 20) * rimGuess))) - 0.5,
     lowest: columnBottom(axis) + 0.5, baseR: baseR + 0.5, rimR: rimGuess + 0.5,
   });
   if (trace) trace.observed = observed;
-  const searched = fitBody(observed, trace, onFit, hint);
-  const fit = straightWalls(searched, observed, trace, hint);
+  const fit = straightWalls(yield fitJobs(observed, hint));
   const sinTilt = Math.sin(fit.tilt), cosTilt = Math.cos(fit.tilt);
   const { baseY, heightPx } = fit;
-  const rimY = baseY - heightPx * cosTilt;
+  const rimY = baseY - riseAt(fit.tilt, fit.near, heightPx, 1);
   const rimB = rimR * sinTilt;
   const rowAt = (h) => baseY - h * (baseY - rimY);
   const profile = fit.profile.map(round);
@@ -216,7 +253,7 @@ function interpret({ fg, holes, data, W, Hh, trace, onFit, hint = null }) {
     fitRms: Math.sqrt(fit.error) / heightPx,
     message: handleSide ? `handtaget till ${handleSide > 0 ? "höger" : "vänster"}` : "inget handtag syns från den här sidan",
     mug: description,
-    camera: { axis, rimY, baseY, heightPx, sinTilt, cosTilt, persp: fit.persp, handleSide, width: W, height: Hh },
+    camera: { axis, rimY, baseY, heightPx, sinTilt, cosTilt, persp: fit.persp, near: fit.near || 0, handleSide, width: W, height: Hh },
     handleLead: lead / tall,
     mask: m,
   };
@@ -225,15 +262,13 @@ function interpret({ fg, holes, data, W, Hh, trace, onFit, hint = null }) {
 // Most mugs have straight walls, but a fit that may shape the wall freely bends it inward
 // at the base (a V where the mug is a straight cone or cylinder): from a close camera the
 // base ellipse looks rounder than the rim's, and narrowing the base is the free fit's way
-// to draw that. So a straight wall is fitted too, with a few perspective strengths (the
-// tilt steepening toward the base), and wins when it explains the outline nearly as well.
+// to draw that. So a straight wall is fitted too, from a few camera distances (perspective:
+// the tilt steepening toward the base, the rim nearer the lens looking bigger), and wins when
+// it explains the outline nearly as well.
 // Bellied, tulip and barrel mugs fit clearly worse straight and keep their free shape.
-function straightWalls(free, observed, trace, hint) {
-  let best = null;
-  for (const persp of STRAIGHT_PERSP) {
-    const r = fitBody(observed, trace, () => {}, hint, { straight: true, persp });
-    if (!best || r.error < best.error) best = r;
-  }
+// fits: the free fit, then a straight wall per camera distance (fitJobs).
+function straightWalls([free, ...straight]) {
+  const best = straight.reduce((a, b) => (b.error < a.error ? b : a));
   // ...and while it still passes the gate (a straight wall must never turn a mug away).
   return best.error <= free.error * STRAIGHT_COST ** 2 && Math.sqrt(best.error) / best.heightPx < MAX_FIT_RMS * 0.9 ? best : free;
 }

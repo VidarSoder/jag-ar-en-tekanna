@@ -20,9 +20,9 @@ const site = process.argv.includes("--site") ? process.argv[process.argv.indexOf
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST);
 
-// Two bundles: main.js (the page) and worker.js (everything heavy). client.js finds the
-// worker at ./worker.js next to the page's bundle.
-execFileSync("npx", ["-y", ESBUILD, join(APP, "src/main.js"), join(APP, "src/pipeline/worker.js"),
+// Three bundles: main.js (the page), worker.js (everything heavy) and fit-worker.js (the body
+// fits worker.js runs side by side). Each finds the next at ./<name>.js beside it.
+execFileSync("npx", ["-y", ESBUILD, join(APP, "src/main.js"), join(APP, "src/pipeline/worker.js"), join(APP, "src/pipeline/fit-worker.js"),
   "--bundle", "--minify", "--format=esm", "--target=es2022", "--platform=browser", "--external:node:*",
   "--legal-comments=none", "--entry-names=[name]", `--outdir=${DIST}`, "--log-level=warning"], { stdio: "inherit" });
 

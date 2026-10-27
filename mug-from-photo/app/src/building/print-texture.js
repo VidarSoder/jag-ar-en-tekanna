@@ -7,7 +7,7 @@
 // Plain pixels in and out, so it runs in the worker.
 
 import { radiusAt } from "../description/mug.js";
-import { tiltAt } from "../reading/body-fit.js";
+import { nearScale, riseAt, tiltAt } from "../reading/body-fit.js";
 
 const TEX_W = 1024, TEX_H = 512;
 const SAFE = 0.35; // how far from the outline the photo is trusted, as |sin| of the angle from the handle's plane
@@ -24,7 +24,9 @@ export function projectPrint(photo, reading) {
 
   for (let ty = 0; ty < TEX_H; ty++) {
     const z = 1 - (ty + 0.5) / TEX_H;
-    const r = radiusAt(mug.body.profile, z) * heightPx;
+    const tilt = Math.asin(sinTilt), near = camera.near || 0;
+    const r = radiusAt(mug.body.profile, z) * heightPx * nearScale(tilt, near, z); // as seen: nearer the lens, bigger
+    const rise = riseAt(tilt, near, heightPx, z);
     const sinHere = Math.sin(tiltAt(Math.asin(sinTilt), camera.persp, z)); // perspective: steeper at the base
     for (let tx = 0; tx < TEX_W; tx++) {
       const a = ((tx + 0.5) / TEX_W) * 2 * Math.PI;
@@ -36,7 +38,7 @@ export function projectPrint(photo, reading) {
       {
         const s = Math.max(seen, SAFE), cosA = (Math.sign(Math.cos(a)) || 1) * Math.sqrt(1 - s * s);
         const x = axis + facing * r * cosA;
-        const y = baseY - z * heightPx * cosTilt + r * s * sinHere;
+        const y = baseY - rise + r * s * sinHere;
         // The fitted surface says where the mug is; the cut-out mask can miss parts of the
         // print that look like the background (a white figure against a pale wall).
         if (x >= 0 && y >= 0 && x < W - 1 && y < reading.camera.height - 1) {

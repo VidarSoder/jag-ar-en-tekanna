@@ -35,7 +35,7 @@ import { nelderMead } from "./nelder-mead.js";
 const args = process.argv.slice(2);
 const id = args[0];
 const opt = (name, d) => (args.includes(name) ? Number(args[args.indexOf(name) + 1]) : d);
-const steps = args.slice(1).filter((a, i, all) => !a.startsWith("--") && !["--res", "--iter", "--rounds", "--radius", "--distance"].includes(all[i - 1]));
+const steps = args.slice(1).filter((a, i, all) => !a.startsWith("--") && !["--res", "--iter", "--rounds", "--radius", "--distance", "--base-radius"].includes(all[i - 1]));
 const ref = loadRef(id);
 const ctx = loadPhoto(ref, 1);
 const k = opt("--res", 640) / Math.max(...ctx.full);
@@ -99,6 +99,9 @@ async function fitCylinder() {
   const R0 = fixed ?? ref.body.outer.reduce((a, p) => a + p[0], 0) / ref.body.outer.length;
   // --cone: a straight but sloped wall (two radii, base and rim), still no bend.
   const cone = args.includes("--cone");
+  // --base-radius Rb fixes the wall's radius at the base too (a known size): only the base
+  // rounding and the camera are fitted.
+  const fixedB = args.includes("--base-radius") ? Number(args[args.indexOf("--base-radius") + 1]) : null;
   const R0b = ref.body.outer.find((p) => p[1] >= 0.15)?.[0] ?? ref.body.outer[0][0];
   const shape = (R, e, Rb = R) => {
     const r = JSON.parse(JSON.stringify(ref));
@@ -107,9 +110,9 @@ async function fitCylinder() {
     if (r.handle) for (const i of [0, r.handle.path.length - 1]) r.handle.path[i][0] = Rb + (R - Rb) * r.handle.path[i][1];
     return r;
   };
-  const pack = (c) => [c.elevationDeg, Math.log(c.scale), c.target[0], c.target[1], c.rollDeg ?? 0, 1 / (c.distance ?? 1e9), ...(pp ? c.principal : []), ...(cone ? [R0b - 0.1 * (ref.body.outer.at(-1)[0] - R0b)] : []), ...(fixed ? [] : [cone ? ref.body.outer.at(-1)[0] : R0]), Math.log(ref.body.base.edge ?? 0.03)];
+  const pack = (c) => [c.elevationDeg, Math.log(c.scale), c.target[0], c.target[1], c.rollDeg ?? 0, 1 / (c.distance ?? 1e9), ...(pp ? c.principal : []), ...(cone && fixedB === null ? [R0b - 0.1 * (ref.body.outer.at(-1)[0] - R0b)] : []), ...(fixed ? [] : [cone ? ref.body.outer.at(-1)[0] : R0]), Math.log(ref.body.base.edge ?? 0.03)];
   const unpack = (x) => {
-    const n = x.length, e = Math.exp(x[n - 1]), R = fixed ?? x[n - 2], Rb = cone ? x[fixed ? n - 2 : n - 3] : R;
+    const n = x.length, e = Math.exp(x[n - 1]), R = fixed ?? x[n - 2], Rb = !cone ? R : fixedB ?? x[fixed ? n - 2 : n - 3];
     return { Rb, cam: { ...c0, elevationDeg: x[0], scale: Math.exp(x[1]), target: [x[2], x[3]], rollDeg: x[4], distance: x[5] > 1e-4 ? 1 / x[5] : null, ...(pp ? { principal: [x[6], x[7]] } : {}) }, R, e };
   };
   const cost = async (x) => {
@@ -125,7 +128,7 @@ async function fitCylinder() {
   // Nelder-Mead wants a synchronous f: evaluate through a small cache filled in a loop.
   const x0 = pack(c0);
   const px = 1 / k;
-  const steps = [1.5, 0.02, 4 * px, 4 * px, 0.6, fixD ? 0 : 0.03, ...(pp ? [60, 60] : []), ...(cone ? [0.01] : []), ...(fixed ? [] : [0.01]), 0.3];
+  const steps = [1.5, 0.02, 4 * px, 4 * px, 0.6, fixD ? 0 : 0.03, ...(pp ? [60, 60] : []), ...(cone && fixedB === null ? [0.01] : []), ...(fixed ? [] : [0.01]), 0.3];
   let best = { x: x0, value: await cost(x0) };
   const before = 1 - best.value;
   for (const sc of [1, 0.4, 0.15]) best = await nelderMeadAsync(cost, best.x, steps.map((v) => v * sc), opt("--iter", 160));

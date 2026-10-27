@@ -168,6 +168,25 @@ contour sit on the photo in all three (check pictures in eval/out/handmade/). If
 mugs are cylinders after all, the photos carry a distortion this camera model doesn't have
 (e.g. a wide-angle lens's own distortion); that is the remaining doubt.
 
+**Catalog size tried as well (second review).** A seller lists the Moomin mug as 8 cm high,
+8 cm across the top and 7 cm across the bottom (base/rim about 0.84-0.875, against 0.72 in
+our straight sloped wall). The body was fixed to that (81 mm tall, 83 or 80 mm rim, 70 mm
+base, straight wall; only the base rounding free) and the camera fitted freely (distance,
+tilt, focal length, roll, position; the optical axis off centre for the crop), from several
+starting distances (1.3-3.5 heights):
+
+| mug | now (straight sloped wall) | catalog-size body, best | its camera | base rounding it needs |
+|---|---|---|---|---|
+| moomin-stripes-a | 97.5 % | 95.4-95.8 % (rim 83, 80 or free) | 2.0-3.9 heights, tilt 20-27 | 0.16-0.19 (13-15 mm) |
+| moomin-grass-green | 98.3 % | 97.3 % | 2.3 heights, tilt 1 | 0.10 (8 mm) |
+
+For stripes-a the catalog body fits clearly worse, and only by rounding the base over the
+lowest fifth of the mug: the photo's straight left edge leans in more than a 70 mm base seen
+from 2-4 heights away allows. For grass-green it is close (97.3 % with a plausible 8 mm
+rounding and a phone-like 19 cm camera). The references were left as they are; the
+catalog-size fits were kept aside for review. A pinhole camera is all the model has: a phone
+lens's own distortion is not modelled and may be the difference.
+
 ## Baseline: the app against the references (2026-10-27, `scoring/baseline.json`)
 
 The page's own reading (read-mug.js, shipped cut-out model, the reader's working size):

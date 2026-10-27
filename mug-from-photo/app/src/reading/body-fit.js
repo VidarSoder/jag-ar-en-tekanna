@@ -7,8 +7,10 @@
 // outline a guess would make, compares it with the photo's, and corrects the guess.
 //
 // Perspective: a camera close to the mug looks down more steeply at the base than at the
-// rim. drawOutline can model that (tilt varying with height, φ(z) = φ + persp·(½ − z)),
-// but the search doesn't fit it yet: on real photos it didn't help and cost 3–5× the time.
+// rim, and the parts nearer the lens look bigger and further apart. drawOutline models both:
+// the tilt varying with height, φ(z) = φ + persp·(½ − z), and a pinhole's magnification of
+// each slice (nearScale, riseAt). The free search leaves them at 0 (they made no outline
+// better); the straight-wall search sets both from how close the camera is (shape.closeness).
 
 import { PROFILE_POINTS, radiusAt } from "../description/mug.js";
 
@@ -18,17 +20,24 @@ const SLICES = 64;
 // outline point per column offset (in pixels from the axis).
 // `rows` are evenly spaced (consecutive, or every n-th row for the coarse search).
 export const tiltAt = (tilt, persp, z) => tilt + (persp || 0) * (0.5 - z);
+// A close camera (near: the mug's height / the camera's distance), looking down by tilt: a
+// slice at height z is nearer the lens by (z − ½)·sin tilt mug heights, so it is magnified
+// by this much, in its width and in its distance from the base row (a pinhole camera).
+export const nearScale = (tilt, near, z) => (near ? 1 / (1 - near * (z - 0.5) * Math.sin(tilt)) : 1);
+// Where height z lands, in rows above the base row.
+export const riseAt = (tilt, near, heightPx, z) => heightPx * Math.cos(tilt) * ((z - 0.5) * nearScale(tilt, near, z) + 0.5 * nearScale(tilt, near, 0));
 
-export function drawOutline({ tilt, persp = 0, baseY, heightPx, profile }, rows, columns) {
+export function drawOutline({ tilt, persp = 0, near = 0, baseY, heightPx, profile }, rows, columns) {
   const cos = Math.cos(tilt);
   const width = new Float64Array(rows.length);
   const bottom = new Float64Array(columns.length).fill(-Infinity);
   const top = new Float64Array(columns.length).fill(Infinity);
   const first = rows[0], stride = rows.length > 1 ? rows[1] - rows[0] : 1;
   for (let k = 0; k <= SLICES; k++) {
-    const z = k / SLICES, r = radiusAt(profile, z) * heightPx, yc = baseY - z * heightPx * cos, b = r * Math.sin(tiltAt(tilt, persp, z));
+    const z = k / SLICES, m = nearScale(tilt, near, z), r = radiusAt(profile, z) * heightPx * m;
+    const yc = baseY - riseAt(tilt, near, heightPx, z), b = r * Math.sin(tiltAt(tilt, persp, z));
     // Each slice also covers the rows halfway to the next, so no row falls between slices.
-    const gap = (heightPx * cos) / SLICES / 2;
+    const gap = (heightPx * cos * m) / SLICES / 2;
     const reach = Math.max(b, 0.5 * stride, gap);
     const lo = Math.max(Math.ceil((yc - reach - first) / stride), 0), hi = Math.min(Math.floor((yc + reach - first) / stride), rows.length - 1);
     for (let i = lo; i <= hi; i++) {
@@ -48,7 +57,9 @@ export function drawOutline({ tilt, persp = 0, baseY, heightPx, profile }, rows,
   return { width, bottom, top };
 }
 
-// observed: { rows, edge (half-width per row, 0 where empty), columns, bottom (per column), topAt(x),
+// observed (plain data, so a fit can run in another worker): { rows, edge (half-width per row,
+//           0 where empty), columns, bottom (per column), tops (the outline's top row per image
+//           column) with axis and plainSide (topAt below reads it at a distance from the axis),
 //             top (the outline's highest row), lowest (its lowest point on the axis), rimR, baseR (first guesses) }
 //
 // Searched: the tilt, and how far below the outline's top the rim's centre row sits
@@ -59,12 +70,14 @@ export function drawOutline({ tilt, persp = 0, baseY, heightPx, profile }, rows,
 // With a hint (the learned reading's tilt, in radians), the coarse grid is skipped: only
 // tilts within ±hint.window degrees of it are searched, a polish rather than a search.
 //
-// shape.straight: the wall is held to a straight line (with a small rounding at the base),
-// and shape.persp is the perspective to search with (the tilt steepening toward the base,
-// as from a close camera). photo-reader.js tries this beside the free shape.
+// shape.straight: the wall is held to a straight line (with a small rounding at the base).
+// shape.closeness: 1 / the camera's distance in mug heights; a close camera looking down
+// by φ sees the tilt steepen toward the base (persp ≈ closeness·cos φ) and the rim, nearer
+// the lens, magnified (nearScale). photo-reader.js tries these beside the free shape.
 export function fitBody(observed, trace = null, onProgress = () => {}, hint = null, shape = {}) {
-  const straight = !!shape.straight, P = shape.persp ?? 0;
-  const evaluate = (tilt, drop, persp = 0, obs = observed, steps = 8) => {
+  const straight = !!shape.straight, C = shape.closeness ?? 0;
+  const evaluate = (tilt, drop, persp = C * Math.cos(tilt), obs = observed, steps = 8) => {
+    const near = C, scale = (z) => nearScale(tilt, near, z);
     const cos = Math.cos(tilt), sinBase = Math.sin(tiltAt(tilt, persp, 0)), sinRim = Math.sin(tiltAt(tilt, persp, 1));
     // The base and rim rows depend on the base and rim radii, which the profile corrections
     // change, so all of them are updated together on every step until they settle.
@@ -72,11 +85,12 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
     for (let step = 0; step < steps; step++) {
       const baseY = obs.lowest - baseR * sinBase;
       const rimY = obs.top + drop * rimR * sinRim;
-      const heightPx = Math.max((baseY - rimY) / cos, 5);
-      guess = correctProfile({ tilt, persp, baseY, heightPx, profile: guess ? guess.profile : initialProfile(obs, baseY, rimY, heightPx) }, obs);
+      const heightPx = Math.max((baseY - rimY) / (cos * (scale(1) + scale(0)) / 2), 5);
+      const start = () => initialProfile(obs, baseY, rimY, heightPx).map((r, i) => r / scale(i / (PROFILE_POINTS - 1)));
+      guess = correctProfile({ tilt, persp, near, baseY, heightPx, profile: guess ? guess.profile : start() }, obs);
       if (straight) guess.profile = straightProfile(guess.profile);
-      baseR = guess.profile[0] * heightPx;
-      rimR = guess.profile[PROFILE_POINTS - 1] * heightPx;
+      baseR = guess.profile[0] * heightPx * scale(0); // as seen
+      rimR = guess.profile[PROFILE_POINTS - 1] * heightPx * scale(1);
     }
     const error = outlineError(guess, obs);
     if (trace) trace.push([(tilt * 180) / Math.PI, drop, error, persp]);
@@ -85,7 +99,7 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
   // For a tilt, the best rim row (golden-section search over `drop`); then the best tilt,
   // on a coarse grid and refined the same way around the winner. (Cheaper searches, on a
   // thinned outline or with fewer correction steps, picked worse tilts on the gold set.)
-  const atTilt = (deg, persp = P, tolerance = 0.01) => golden((drop) => evaluate((deg * Math.PI) / 180, drop, persp), 0, 1.3, tolerance);
+  const atTilt = (deg, persp, tolerance = 0.01) => golden((drop) => evaluate((deg * Math.PI) / 180, drop, persp), 0, 1.3, tolerance);
   if (hint) {
     const deg = (hint.tilt * 180) / Math.PI, window = hint.window ?? 8;
     const polished = golden((d) => ({ ...atTilt(d), deg: d }), Math.max(deg - window, 0), Math.min(deg + window, 60), hint.tolerance ?? 0.08);
@@ -104,15 +118,18 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
   return { ...best.guess, error: best.error };
 }
 
-// The straight wall nearest a profile: a least-squares line through all its radii, with
-// the base edge rounded in a little (BASE_ROUND of the radius there), as real mugs are.
-const BASE_ROUND = 0.04;
+// The straight wall nearest a profile: a least-squares line through the wall above the
+// bottom fifth, and below it a rounded heel that follows the profile but stays within the
+// wall and at most HEEL narrower than it (a Teema mug is 8 cm across at the rim and 7 at the
+// foot, most of that in the rounding at the bottom).
+const HEEL = 0.22, HEEL_POINTS = 3;
 function straightProfile(profile) {
-  const n = profile.length - 1, mz = 0.5, mr = profile.reduce((a, b) => a + b) / profile.length;
+  const n = profile.length - 1, wall = profile.slice(HEEL_POINTS), zs = wall.map((_, k) => (k + HEEL_POINTS) / n);
+  const mz = zs.reduce((a, b) => a + b) / zs.length, mr = wall.reduce((a, b) => a + b) / wall.length;
   let num = 0, den = 0;
-  profile.forEach((r, i) => { num += (i / n - mz) * (r - mr); den += (i / n - mz) ** 2; });
-  const slope = num / den;
-  return profile.map((_, i) => (mr + slope * (i / n - mz)) * (i === 0 ? 1 - BASE_ROUND : 1));
+  zs.forEach((z, k) => { num += (z - mz) * (wall[k] - mr); den += (z - mz) ** 2; });
+  const line = (z) => mr + (num / den) * (z - mz);
+  return profile.map((r, i) => (i < HEEL_POINTS ? Math.min(Math.max(r, line(i / n) * (1 - HEEL)), line(i / n)) : line(i / n)));
 }
 
 // Minimise f over [lo, hi] (f returns { error, ... }); assumes one valley in the interval.
@@ -144,7 +161,7 @@ function correctProfile(guess, observed) {
   const cos = Math.cos(guess.tilt);
   const band = Math.max(1, Math.round((guess.heightPx * cos) / (PROFILE_POINTS - 1) / 3));
   const scaled = guess.profile.map((p, i) => {
-    const y = guess.baseY - (i / (PROFILE_POINTS - 1)) * guess.heightPx * cos;
+    const y = guess.baseY - riseAt(guess.tilt, guess.near, guess.heightPx, i / (PROFILE_POINTS - 1));
     const ratios = [];
     for (let dy = -band; dy <= band; dy++) {
       const drawn = lookup(observed.rows, width, y + dy), seen = lookup(observed.rows, observed.edge, y + dy);
@@ -196,10 +213,13 @@ function solve(n, lambda, values) {
   return p;
 }
 
+// The outline's top at a distance x from the axis, on the side without the handle.
+const topAt = (o, x) => o.tops[Math.min(Math.max(Math.round(o.axis + o.plainSide * x), 0), o.tops.length - 1)];
+
 // Mean squared distance between the drawn and the seen outline: side edges per row, the
 // bottom per column, and the top near the rim's sides (where the rim ellipse shows).
 function outlineError(guess, observed) {
-  const rimR = guess.profile[PROFILE_POINTS - 1] * guess.heightPx;
+  const rimR = guess.profile[PROFILE_POINTS - 1] * guess.heightPx * nearScale(guess.tilt, guess.near, 1);
   const sides = [0.86, 0.9, 0.94, 0.98].map((f) => f * rimR);
   const { width, bottom, top } = drawOutline(guess, observed.rows, [...observed.columns, ...sides]);
   let e = 0, n = 0;
@@ -209,7 +229,7 @@ function outlineError(guess, observed) {
   });
   sides.forEach((x, j) => {
     const i = observed.columns.length + j;
-    if (Number.isFinite(top[i])) { e += 4 * (top[i] - observed.topAt(x)) ** 2; n += 4; }
+    if (Number.isFinite(top[i])) { e += 4 * (top[i] - topAt(observed, x)) ** 2; n += 4; }
   });
   return e / Math.max(n, 1);
 }
