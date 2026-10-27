@@ -3,13 +3,16 @@
 // the print. Reports progress as it goes.
 
 import { readMug } from "../reading/read-mug.js";
-import { createCutoutNet } from "../reading/cutout-net.js";
+import { createCutoutNet, cutOutAsync } from "../reading/cutout-net.js";
+import { createCutoutGpu } from "../reading/cutout-gpu.js";
 import { buildMesh } from "../building/mesh.js";
 import { projectPrint } from "../building/print-texture.js";
 import { loadPhoto } from "../capture/load-photo.js";
 
-// The cut-out model (models/cutout, from training/export-js.py). If it can't be loaded the
-// reader falls back to its own colour and edge cut-outs.
+// The cut-out model (models/cutout, from training/export-js.py), in JavaScript and, where
+// the browser has WebGPU, on the GPU too. If it can't be loaded the reader falls back to its
+// own colour and edge cut-outs.
+let gpuNet = null;
 const cutoutNet = (async () => {
   try {
     const base = new URL("models/cutout/", self.name); // the site's root, from client.js
@@ -17,7 +20,11 @@ const cutoutNet = (async () => {
       fetch(new URL("model.json", base)).then((r) => r.json()),
       fetch(new URL("model.bin", base)).then((r) => r.arrayBuffer()),
     ]);
-    return createCutoutNet(graph, new Float32Array(bin));
+    const weights = new Float32Array(bin);
+    gpuNet = await createCutoutGpu(graph, weights);
+    // Compile the shaders now, on a blank picture, so the first photo doesn't wait for it.
+    gpuNet?.run(new Float32Array(3 * graph.input * graph.input)).catch(() => { gpuNet = null; });
+    return createCutoutNet(graph, weights);
   } catch (err) {
     console.warn("cut-out model unavailable, using the reader's own cut-outs", err);
     return null;
@@ -37,7 +44,18 @@ onmessage = async ({ data: job }) => {
       for (const old of [...photos.keys()].slice(0, -3)) photos.delete(old);
       send({ type: "photo", photo: { id: job.id, width: work.width, height: work.height, shown } }, [shown]);
     } else if (job.type === "read") {
-      const reading = readMug(photos.get(job.photo).work, await cutoutNet, { onProgress: progress("read") });
+      const work = photos.get(job.photo).work, net = await cutoutNet;
+      // The cut-out on the GPU when there is one; if that fails, JavaScript from then on.
+      let mask = null, cutMs = 0;
+      if (gpuNet?.lost) gpuNet = null;
+      if (gpuNet) {
+        const started = performance.now();
+        try { mask = await cutOutAsync(gpuNet, work); cutMs = performance.now() - started; } catch (err) { console.warn("WebGPU cut-out failed, using JavaScript", err); gpuNet = null; }
+      }
+      const reading = readMug(work, net, { onProgress: progress("read"), mask });
+      if (mask) reading.cutMs = cutMs;
+      reading.cutBackend = mask ? "webgpu" : "javascript";
+      console.info(`cut-out: ${reading.cutBackend}, ${Math.round(reading.cutMs ?? 0)} ms`);
       send({ type: "read", reading }, reading.mask ? [reading.mask.buffer] : []);
     } else if (job.type === "build") {
       progress("build")(0);

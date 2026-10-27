@@ -134,8 +134,19 @@ function concat(a, b) {
 
 // Cut the mug out of a photo (RGBA pixels, any size): letterbox to the model's input with
 // the edge pixels repeated (as in training), run, undo the letterbox. Returns 0/1 per pixel.
-export function cutOut(net, { width: W, height: H, data }) {
-  const N = net.input, s = N / Math.max(W, H), nw = Math.max(1, Math.round(W * s)), nh = Math.max(1, Math.round(H * s));
+export function cutOut(net, image) {
+  const box = letterbox(net.input, image);
+  return unletterbox(net.run(box.rgb, box.N, box.N), box, image);
+}
+
+// The same with a model that answers later (cutout-gpu.js), or either kind.
+export async function cutOutAsync(net, image) {
+  const box = letterbox(net.input, image);
+  return unletterbox(await net.run(box.rgb, box.N, box.N), box, image);
+}
+
+function letterbox(N, { width: W, height: H, data }) {
+  const s = N / Math.max(W, H), nw = Math.max(1, Math.round(W * s)), nh = Math.max(1, Math.round(H * s));
   const px = Math.floor((N - nw) / 2), py = Math.floor((N - nh) / 2);
   const rgb = new Float32Array(3 * N * N);
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
@@ -147,7 +158,10 @@ export function cutOut(net, { width: W, height: H, data }) {
       rgb[c * N * N + y * N + x] = v / 255;
     }
   }
-  const logits = net.run(rgb, N, N);
+  return { N, s, px, py, rgb };
+}
+
+function unletterbox(logits, { N, s, px, py }, { width: W, height: H }) {
   const mask = new Uint8Array(W * H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const lx = Math.min(Math.max((x + 0.5) * s - 0.5 + px, 0), N - 1), ly = Math.min(Math.max((y + 0.5) * s - 0.5 + py, 0), N - 1);

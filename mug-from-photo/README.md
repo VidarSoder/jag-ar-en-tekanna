@@ -60,6 +60,7 @@ mug-from-photo/
 │       │   ├── read-mug.js         the app's read: the model's cut-out, then the reader's own as fallback
 │       │   ├── photo-reader.js     cut the mug out, find axis and handle side, read colours, the gates
 │       │   ├── cutout-net.js       the trained cut-out model, run in plain JavaScript
+│       │   ├── cutout-gpu.js       the same model on the GPU (WebGPU compute shaders), used where the browser has it
 │       │   ├── body-fit.js         fit profile and camera tilt to the outline (analysis by synthesis)
 │       │   └── handle-fit.js       fit a smooth parametric handle to the handle's pixels
 │       └── building/           mug/1 → 3D solid and what you see
@@ -88,7 +89,8 @@ mug-from-photo/
 │   └── run-photos.mjs          read the app's example photos and report
 ├── catalog/                    kinds of mugs, makers and real products with sourced sizes, in a set format (own README)
 ├── training/                   the cut-out model: data, teacher labels, training on the Mac (own README)
-└── tests/                      node --test: building, reading, the JavaScript model
+└── tests/                      node --test: building, reading, the JavaScript model; browser/: pages to open in each
+                                browser (cutout-gpu.html: WebGPU against JavaScript, serve mug-from-photo/ on 8790)
 ```
 
 ## How it works

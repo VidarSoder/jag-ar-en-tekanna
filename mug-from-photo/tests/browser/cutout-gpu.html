@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- The cut-out model in this browser: WebGPU (app/src/reading/cutout-gpu.js) against the
+     JavaScript version every browser can run, on the app's example photos. Open it in each
+     browser to check: the masks must agree, and the page says how fast each one is.
+     Serve mug-from-photo/ (launch config "mug-sources", port 8790) and open
+     /tests/browser/cutout-gpu.html. -->
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utskärningsmodellen i den här webbläsaren</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f1ea; --ink: #2a211b; --line: #0002; --ok: #1a7f37; --bad: #c42b1c; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1b1714; --ink: #f2e9df; --line: #fff2; } }
+  body { margin: 0; padding: 24px 16px; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { margin: 0 0 14px; }
+  #verdict { min-height: 1.5em; font-weight: 650; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-top: 1px solid var(--line); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.7; }
+  td { min-width: 4ch; }
+  small { opacity: 0.7; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Utskärningsmodellen i den här webbläsaren</h1>
+  <p id="browser"><small>Kollar webbläsaren…</small></p>
+  <p id="verdict">Kör…</p>
+  <table>
+    <thead><tr><th>Exempel</th><th>Lika pixlar</th><th>Största skillnad</th><th>JavaScript</th><th>WebGPU</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<script type="module">
+import { createCutoutNet, cutOut, cutOutAsync } from "../../app/src/reading/cutout-net.js";
+import { createCutoutGpu } from "../../app/src/reading/cutout-gpu.js";
+
+const $ = (id) => document.getElementById(id);
+const ms = (v) => `${Math.round(v).toLocaleString("sv-SE")} ms`;
+$("browser").innerHTML = `<small>${navigator.userAgent.replace(/[<>&]/g, "")}</small><br>WebGPU: ${navigator.gpu ? "finns" : "finns inte"}`;
+
+const app = new URL("../../app/", import.meta.url);
+const [graph, bin, examples] = await Promise.all([
+  fetch(new URL("models/cutout/model.json", app)).then((r) => r.json()),
+  fetch(new URL("models/cutout/model.bin", app)).then((r) => r.arrayBuffer()),
+  fetch(new URL("examples/manifest.json", app)).then((r) => r.json()),
+]);
+const weights = new Float32Array(bin);
+const cpu = createCutoutNet(graph, weights), gpu = await createCutoutGpu(graph, weights);
+if (gpu) await gpu.run(new Float32Array(3 * graph.input * graph.input)); // compile first
+
+let worst = 100;
+for (const e of examples) {
+  const img = await createImageBitmap(await fetch(new URL(`examples/${e.file}`, app)).then((r) => r.blob()));
+  const s = 512 / Math.max(img.width, img.height), w = Math.round(img.width * s), h = Math.round(img.height * s); // the app's reading size
+  const canvas = new OffscreenCanvas(w, h), ctx = canvas.getContext("2d");
+  ctx.drawImage(img, 0, 0, w, h);
+  const image = { width: w, height: h, data: ctx.getImageData(0, 0, w, h).data };
+  let t = performance.now();
+  const a = cutOut(cpu, image);
+  const cpuMs = performance.now() - t;
+  let cells = `<td>${e.label}</td>`;
+  if (gpu) {
+    const times = [];
+    let b;
+    for (let k = 0; k < 3; k++) { t = performance.now(); b = await cutOutAsync(gpu, image); times.push(performance.now() - t); }
+    let same = 0;
+    for (let i = 0; i < a.length; i++) same += a[i] === b[i];
+    const agree = (100 * same) / a.length;
+    worst = Math.min(worst, agree);
+    const box = new Float32Array(3 * graph.input * graph.input).map((_, i) => ((i * 2654435761) % 997) / 997);
+    const la = cpu.run(box, graph.input, graph.input), lb = await gpu.run(box);
+    let diff = 0;
+    for (let i = 0; i < la.length; i++) diff = Math.max(diff, Math.abs(la[i] - lb[i]));
+    cells += `<td class="${agree >= 99.9 ? "ok" : "bad"}">${agree.toLocaleString("sv-SE", { maximumFractionDigits: 3 })} %</td><td>${diff.toExponential(1).replace(".", ",")}</td><td>${ms(cpuMs)}</td><td>${ms(Math.min(...times))}</td>`;
+    console.log(e.id, { agree, diff, cpuMs, gpuMs: times });
+  } else {
+    cells += `<td>–</td><td>–</td><td>${ms(cpuMs)}</td><td>–</td>`;
+  }
+  $("rows").insertAdjacentHTML("beforeend", `<tr>${cells}</tr>`);
+}
+$("verdict").innerHTML = !gpu
+  ? `<span class="ok">Ingen WebGPU här: appen använder JavaScript-versionen, som fungerar.</span>`
+  : worst >= 99.9
+    ? `<span class="ok">WebGPU fungerar och ger samma utskärning som JavaScript.</span>`
+    : `<span class="bad">WebGPU ger en annan utskärning än JavaScript (som minst ${worst.toLocaleString("sv-SE", { maximumFractionDigits: 3 })} % lika pixlar).</span>`;
+window.done = true;
+</script>
+</body>
+</html>
