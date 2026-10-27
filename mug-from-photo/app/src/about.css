@@ -31,6 +31,7 @@ body.about > .top { max-width: var(--page); margin: 0 auto 8px; }
 .doc th, .doc td { padding: 11px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
 .doc tr:first-child th { border-top: 0; font-size: 12px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .doc th[scope="row"] { font-weight: 600; }
+.doc th small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted); }
 .doc td { font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--ink) 85%, transparent); }
 
 .sources { padding-left: 18px; display: grid; gap: 6px; font-size: 14px; line-height: 1.5; }
@@ -40,5 +41,5 @@ body.about > .foot { max-width: var(--page); margin: 0 auto; }
 @media (max-width: 639px) {
   .doc { gap: 40px; padding-top: 12px; }
   .step { grid-template-columns: 36px minmax(0, 1fr); padding: 14px; }
-  .doc th, .doc td { padding: 9px 10px; }
+  .doc th, .doc td { padding: 9px 8px; }
 }

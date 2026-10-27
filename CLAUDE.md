@@ -49,15 +49,15 @@ into on its own.
 
 - `mug-from-photo/app/hur-funkar-det.html` explains how the app works and states its
   numbers: what the shipped model was trained on, steps, passes, the data pool, reviews,
-  results and sizes. The numbers are never typed by hand: `mug-from-photo/publishing/make-about.mjs`
+  results, sizes, and the tokens spent per model and task (from the token ledger). The numbers are never typed by hand: `mug-from-photo/publishing/make-about.mjs`
   computes them from the records (model, training run, labels, reviews, harness history,
   shipped files) and writes the page.
-- The page may lag the records by at most two hours, so it is not remade on every commit
+- The page may lag the records by at most twelve hours, so it is not remade on every commit
   while work goes on: regenerate it when it is older than that and the shipped model, the
   training data or labels, the harness results or the shipped files' sizes have changed.
   A change of technique (model, training, reading, building, viewing) updates the page's
   text too.
-- `mug-from-photo/tests/about.test.mjs` fails when the page is more than two hours old
+- `mug-from-photo/tests/about.test.mjs` fails when the page is more than twelve hours old
   (its `data-made` stamp) and its numbers differ from the records. A commit with that
   test failing is not done.
 

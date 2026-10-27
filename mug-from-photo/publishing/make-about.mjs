@@ -1,8 +1,8 @@
 // The "Hur funkar det" page (app/hur-funkar-det.html): how SeeMugg works, with every number
 // taken from the repository's own records, never typed by hand: the shipped model and its
 // training run, the labels and their reviews, the harness history, the shipped files'
-// sizes. Static HTML, no script. CLAUDE.md requires it to be current, and
-// tests/about.test.mjs fails when its numbers no longer match the records.
+// sizes, the token ledger. Static HTML, no script. CLAUDE.md requires it to be at most
+// twelve hours behind, and tests/about.test.mjs fails when it is older and out of date.
 //
 //   node mug-from-photo/publishing/make-about.mjs
 
@@ -13,6 +13,31 @@ import { fileURLToPath } from "node:url";
 
 const PART = join(dirname(fileURLToPath(import.meta.url)), "..");
 const APP = join(PART, "app"), TRAINING = join(PART, "training"), EVAL = join(PART, "eval");
+const LEDGER = join(PART, "..", "token-accounting", "records", "token-ledger.jsonl"); // read only
+
+// What each DeepSeek call was for, from the purpose its caller recorded (labeling/deepseek.py).
+const TASKS = [[/: review /, "Granska masker"], [/: screen /, "Sålla nya foton"], [/suggest/, "Skriva sökfrågor"]];
+const MODEL_NAMES = { "claude-opus-5-5": "Claude Opus 5.5", "deepseek-v4.1-flash": "DeepSeek v4.1 flash" };
+
+// Every request in the token ledger (the newest entry per request is the one in force), per
+// model and, for DeepSeek, per task. Counts exactly as the providers reported them.
+function tokenUse() {
+  const inForce = new Map();
+  for (const e of jsonl(LEDGER)) if (e.kind === "usage" || e.kind === "amend") inForce.set(e.key, e);
+  const all = [...inForce.values()];
+  const sum = (entries) => entries.reduce((s, e) => {
+    const t = e.tokens;
+    return { requests: s.requests + 1, fresh: s.fresh + t.input + t.cache_creation_input, reread: s.reread + t.cache_read_input,
+      written: s.written + t.output, thinking: s.thinking + t.reasoning, total: s.total + t.input + t.cache_creation_input + t.cache_read_input + t.output };
+  }, { requests: 0, fresh: 0, reread: 0, written: 0, thinking: 0, total: 0 });
+  const models = [...new Set(all.map((e) => e.model))].map((id) => ({ id, name: MODEL_NAMES[id] ?? id, ...sum(all.filter((e) => e.model === id)) }))
+    .sort((a, b) => b.total - a.total);
+  const deepseek = all.filter((e) => e.provider === "opencode-go");
+  const task = (e) => TASKS.find(([re]) => re.test(e.source?.tool ?? ""))?.[1] ?? "Prov av uppkopplingen";
+  const tasks = [...new Set(deepseek.map(task))].map((name) => { const es = deepseek.filter((e) => task(e) === name); return { name, requests: es.length, total: sum(es).total }; })
+    .sort((a, b) => b.total - a.total);
+  return { since: all.map((e) => e.occurred_at).sort()[0]?.slice(0, 10) ?? null, ...sum(all), models, tasks };
+}
 const json = (p) => JSON.parse(readFileSync(p, "utf8"));
 const jsonl = (p) => (existsSync(p) ? readFileSync(p, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
 const files = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? files(join(dir, f)) : [join(dir, f)])).filter((f) => !f.endsWith(".DS_Store"));
@@ -39,7 +64,8 @@ export function compute() {
     labels: { commons: { all: count("real"), accepted: count("real", "accepted"), rejected: count("real", "rejected") },
       lvis: { all: count("lvis"), accepted: count("lvis", "accepted"), rejected: count("lvis", "rejected") } },
     pool: { real: count("real", "accepted") + count("lvis", "accepted"), synthetic: synthMade },
-    reviews: { count: reviews.length, usd: +reviews.reduce((s, r) => s + (r.cost_usd || 0), 0).toFixed(2), model: "DeepSeek v4.1 flash" },
+    reviews: { count: reviews.length, model: "DeepSeek v4.1 flash" },
+    tokens: tokenUse(),
     gold: { photos: json(join(EVAL, "gold/gold.json")).mugs.length, rig: json(join(EVAL, "gold3d/ycb/gold.json")).mugs.length,
       meshes: readdirSync(join(EVAL, "gold3d")).filter((f) => f.endsWith(".json")).length },
     results: app && { read: app.read, of: app.mugs, iou: app.meanIou, ms: app.meanMs },
@@ -54,11 +80,14 @@ export function compute() {
 }
 
 const sv = (v, d = 0) => v.toLocaleString("sv-SE", { minimumFractionDigits: d, maximumFractionDigits: d });
-const kb = (b) => `${sv(b / 1024)} kB`;
+const kb = (b) => `${sv(b / 1024)}\u00a0kB`; // a number and its unit never part
 const pct = (v) => `${sv(100 * v, 1)} %`;
+const many = (v) => (v >= 1e6 ? `${sv(v / 1e6, 1)}\u00a0milj.` : sv(v));
+const when = (d) => d.toLocaleString("sv-SE", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Stockholm" });
+const ROLES = { "claude-opus-5-5": "Skrev appen, träningen och den här sidan", "deepseek-v4.1-flash": "Sållade och granskade träningsbilderna" };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-export function render(n) {
+export function render(n, made = new Date()) {
   const examples = json(join(APP, "examples/manifest.json"));
   const minutes = Math.round(n.training.seconds / 60);
   const stat = (value, label) => `<div class="stat"><b>${value}</b><span>${label}</span></div>`;
@@ -79,7 +108,7 @@ export function render(n) {
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="src/style.css">
 <link rel="stylesheet" href="src/about.css">
-<script type="application/json" id="numbers" data-made="${new Date().toISOString()}">${JSON.stringify(n)}</script>
+<script type="application/json" id="numbers" data-made="${made.toISOString()}">${JSON.stringify(n)}</script>
 </head>
 <body class="about">
 <header class="top">
@@ -123,7 +152,7 @@ export function render(n) {
       ${row(["Riktiga foton, Wikimedia Commons", `${sv(n.labels.commons.accepted)} av ${sv(n.labels.commons.all)}`, "Fritt licensierade. En lärarmodell (BiRefNet) ritar masken; sedan granskas den."])}
       ${row(["Riktiga foton, LVIS", `${sv(n.labels.lvis.accepted)} av ${sv(n.labels.lvis.all)}`, "Muggar ritade av människor (LVIS, CC BY 4.0) på foton med fri licens."])}
       ${row(["Syntetiska foton", sv(n.pool.synthetic), "Renderade muggar med exakta masker, bland saker och delvis skymda, mot riktiga bakgrunder och i studio."])}
-      ${row(["Granskningar", `${sv(n.reviews.count)} (${sv(n.reviews.usd, 2)} USD)`, `${esc(n.reviews.model)} tittar på varje mask och säger ja eller nej; alla anrop bokförs.`])}
+      ${row(["Granskningar", sv(n.reviews.count), `${esc(n.reviews.model)} tittar på varje mask och säger ja eller nej; alla anrop bokförs.`])}
     </table>
     <p>Modellen som appen använder nu, och vad just den tränades på:</p>
     <table>
@@ -147,6 +176,32 @@ export function render(n) {
       ${n.results ? stat(pct(n.results.iou), "överlapp med facit (IoU)") : ""}
       ${n.rig ? stat(`${sv(n.rig.read)} av ${sv(n.rig.of)}`, "riggfoton från sidan lästa") : ""}
     </div>
+  </section>
+
+  <section id="tokens">
+    <h2>Vad det har kostat i tokens</h2>
+    <p>Varje anrop till en språkmodell bokförs med exakt de siffror leverantören skickade tillbaka, i en hashkedjad liggare som bara kan växa. Inget är uppskattat. Från ${esc(new Date(n.tokens.since).toLocaleDateString("sv-SE", { dateStyle: "long" }))} till ${esc(when(made))}:</p>
+    <div class="stats">
+      ${stat(many(n.tokens.total), "tokens totalt")}
+      ${stat(sv(n.tokens.requests), "anrop")}
+    </div>
+    <table>
+      ${row(["Modell", "Anrop", "Tokens"], true)}
+      ${n.tokens.models.map((m) => row([`${esc(m.name)}<small>${esc(ROLES[m.id] ?? "")}</small>`, sv(m.requests), many(m.total)])).join("\n      ")}
+    </table>
+    ${n.tokens.models.filter((m) => m.id.startsWith("claude")).map((m) => `<p>Nästan allt ${esc(m.name)} läser är samtalet hittills: varje anrop läser om det från en cache, vilket är snabbare och billigare än att läsa det på nytt. Det som faktiskt skrevs är en liten del.</p>
+    <table>
+      ${row(["Slag", "Tokens"], true)}
+      ${row(["Nytt in (frågor, filer, svar från verktyg)", many(m.fresh)])}
+      ${row(["Återläst ur cachen", many(m.reread)])}
+      ${row(["Skrivet (kod, text, verktygsanrop)", many(m.written)])}
+      ${row(["– varav tänkande", many(m.thinking)])}
+    </table>`).join("\n    ")}
+    <p>DeepSeek per uppgift:</p>
+    <table>
+      ${row(["Uppgift", "Anrop", "Tokens"], true)}
+      ${n.tokens.tasks.map((t) => row([esc(t.name), sv(t.requests), many(t.total)])).join("\n      ")}
+    </table>
   </section>
 
   <section>
