@@ -3,7 +3,8 @@
 // to the side, glasses, boxes, fruit, plates — some of them in front of it. Pure data:
 // render.js draws it.
 
-import { PROFILE_POINTS, validate } from "../../app/src/description/mug.js";
+import { PROFILE_POINTS, RANGES, validate } from "../../app/src/description/mug.js";
+import KINDS from "./kinds-v3.json" with { type: "json" };
 
 export function rng(seed) {
   let a = seed >>> 0;
@@ -33,6 +34,7 @@ const FAMILIES = {
 };
 
 export function randomMug(r, version = 1) {
+  if (version >= 3) return kindMug(r);
   const family = r.pick(FAMILIES[version]);
   const base = family === "tall" ? r.range(0.24, 0.34) : family === "short" ? r.range(0.48, 0.66) : family === "conical" ? r.range(0.26, 0.36)
     : family === "espresso" ? r.range(0.45, 0.6) : family === "wide" ? r.range(0.55, 0.75) : family === "tankard" ? r.range(0.36, 0.46) : r.range(0.34, 0.5);
@@ -50,13 +52,7 @@ export function randomMug(r, version = 1) {
     return +radius.toFixed(4);
   });
   const kind = r.pick(["c", "c", "d", "ear", "loop", "square"]);
-  const hiAt = r.range(0.72, 0.9), loAt = r.range(0.15, 0.4), reach = r.range(0.14, 0.34);
-  const n = r.int(4, 6), path = [];
-  for (let i = 0; i < n; i++) {
-    const t = i / (n - 1), h = hiAt + (loAt - hiAt) * t;
-    const shape = kind === "square" ? Math.min(1, Math.sin(Math.PI * t) * 1.6) : kind === "d" ? Math.sin(Math.PI * t) ** 0.6 : kind === "ear" ? Math.sin(Math.PI * t ** 0.8) : Math.sin(Math.PI * t);
-    path.push([i === 0 || i === n - 1 ? 0 : +(reach * shape).toFixed(4), +h.toFixed(4)]);
-  }
+  const path = handlePath(r, kind);
   const outside = glaze(r);
   const mug = {
     schema: "mug/1",
@@ -66,6 +62,78 @@ export function randomMug(r, version = 1) {
   };
   const errors = validate(mug);
   if (errors.length) throw new Error(errors.join("; "));
+  return mug;
+}
+
+// A handle's path for its kind: attachments, reach, and the curve between them.
+function handlePath(r, kind, reachRange = [0.14, 0.34]) {
+  const hiAt = r.range(0.72, 0.9), loAt = r.range(0.15, 0.4), reach = r.range(...reachRange);
+  const n = r.int(4, 6), path = [];
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1), h = hiAt + (loAt - hiAt) * t;
+    const shape = kind === "square" ? Math.min(1, Math.sin(Math.PI * t) * 1.6) : kind === "d" ? Math.sin(Math.PI * t) ** 0.6 : kind === "ear" ? Math.sin(Math.PI * t ** 0.8) : Math.sin(Math.PI * t);
+    path.push([i === 0 || i === n - 1 ? 0 : +(reach * shape).toFixed(4), +h.toFixed(4)]);
+  }
+  return path;
+}
+
+// Version 3 (scenes from seed 18000 on): the mug is a kind from the catalog (catalog/types.json,
+// frozen in kinds-v3.json), drawn at that kind's proportions: height to rim, rim to base, where it
+// is widest, its rim, base, walls and handle. Its first draw is the kind (kindOf), so the
+// targets can name it. Kinds flatter than mug/1 allows (a radius over RANGES.radius of the
+// height: hira chawan, sierra cups) are drawn as flat as allowed.
+export const kindOf = (r) => r.pick(KINDS.kinds);
+const MUG1_HANDLE = { c: "c", d: "d", ear: "ear", ring: "loop", square: "square", knuckle: "c", wire: "c", "folding-wire": "c", "finger-hole": "ear", holder: "d" };
+const WALL = { thin: [0.012, 0.025], medium: [0.025, 0.05], thick: [0.05, 0.08], double: [0.05, 0.08] };
+
+function kindMug(r) {
+  const k = kindOf(r);
+  const minHeightToRim = 1 / (2 * RANGES.radius[1] * 0.95);
+  const heightToRim = Math.max(r.range(...k.heightToRim), minHeightToRim), rimToBase = r.range(...k.rimToBase);
+  const top = 1 / (2 * heightToRim), base = top / rimToBase;
+  const widest = k.widestAt ? r.range(...k.widestAt) : r.range(0.35, 0.55), bulge = r.range(0.05, 0.12) * top;
+  const bump = (t) => Math.exp(-(((t - widest) / 0.28) ** 2)) - Math.exp(-((widest / 0.28) ** 2)) * (1 - t); // 0 at the base
+  const shape = (t) => {
+    const line = base + (top - base) * t;
+    switch (k.family) {
+      case "trumpet": return base + (top - base) * t * t;
+      case "bell": case "bowl": case "footed-bowl": return base + (top - base) * (1 - (1 - t) ** 2.2);
+      case "barrel": return line + bulge * Math.sin(Math.PI * t);
+      case "belly": case "tulip": return line + bulge * 1.6 * bump(t);
+      case "egg": return base + (top * 1.08 - base) * Math.sin((Math.min(t / 0.85, 1) * Math.PI) / 2) - top * 0.08 * Math.max(0, (t - 0.85) / 0.15) ** 2;
+      case "waisted": return line - bulge * Math.sin(Math.PI * t);
+      default: return line; // cylinder, can, flared, tapered, conical
+    }
+  };
+  const softBase = k.family === "can" ? r.range(0.06, 0.12) : r.range(0.005, 0.03);
+  const profile = Array.from({ length: PROFILE_POINTS }, (_, i) => {
+    const t = i / (PROFILE_POINTS - 1);
+    let radius = shape(t);
+    if (k.family === "can" && t < 0.14) radius -= softBase * top * (1 - t / 0.14) ** 2;
+    if (i === 0 && k.family !== "can") radius -= softBase;
+    return +Math.min(Math.max(radius, RANGES.radius[0] + 0.01), RANGES.radius[1]).toFixed(4);
+  });
+  const narrowest = Math.min(...profile);
+  const [w0, w1] = WALL[r.pick(k.wall)];
+  const wall = +Math.min(r.range(w0, w1), narrowest / 1.6).toFixed(4);
+  const baseKind = r.pick(k.base), rimKind = r.pick(k.rim);
+  const foot = baseKind === "foot-ring" || baseKind === "stem" ? { recess: +r.range(0.02, 0.05).toFixed(4), ring: +r.range(0.55, 0.85).toFixed(4) }
+    : baseKind === "recessed" ? { recess: +r.range(0.008, 0.025).toFixed(4), ring: +r.range(0.85, 1).toFixed(4) } : { recess: 0, ring: 1 };
+  const handleKind = r.pick(k.handle.kinds), count = r.int(k.handle.count[0], k.handle.count[1]);
+  const kind = MUG1_HANDLE[handleKind];
+  const wire = ["wire", "folding-wire"].includes(handleKind);
+  const path = kind ? handlePath(r, kind, handleKind === "ring" ? [0.08, 0.16] : [0.14, 0.34]) : null;
+  const thickness = +(wire ? r.range(0.02, 0.035) : handleKind === "finger-hole" ? r.range(0.12, 0.2) : r.range(0.05, 0.11)).toFixed(4);
+  const outside = glaze(r);
+  const mug = {
+    schema: "mug/1",
+    body: { profile, wall, floor: +r.range(0.04, 0.09).toFixed(4), lip: ["rolled-bead", "lipped", "turned-in", "pinched"].includes(rimKind) ? "rounded" : r.pick(["flat", "rounded"]), foot },
+    handle: kind && count > 0 ? { kind, path, thickness, width: +Math.max(r.range(0.07, 0.14), wire ? 0.03 : 0).toFixed(4) * (wire ? 0.4 : 1) } : null,
+    surface: { outside, inside: r.chance(0.6) ? glaze(r) : outside, rim: r.chance(0.2) ? glaze(r) : outside, handle: r.chance(0.85) ? outside : glaze(r), print: null },
+  };
+  if (mug.handle) mug.handle.width = +Math.min(Math.max(mug.handle.width, RANGES.handleWidth[0]), RANGES.handleWidth[1]).toFixed(4);
+  const errors = validate(mug);
+  if (errors.length) throw new Error(`${k.id}: ${errors.join("; ")}`);
   return mug;
 }
 
@@ -92,7 +160,7 @@ export function randomScene(seed) {
     camera: { tilt, azimuth: r.range(0, 2 * Math.PI), fov: r.range(0.38, 0.95), fill: r.range(0.42, 0.85), shift: [r.range(-0.12, 0.12), r.range(-0.1, 0.1)], roll: r.range(-0.06, 0.06) },
     light: { azimuth: r.range(0, 2 * Math.PI), elevation: r.range(0.3, 1.2), strength: r.range(0.6, 1.6), warmth: r.range(-0.15, 0.2), ambient: r.range(0.35, 0.9), shadow: r.range(0.1, 0.45) },
     background: { photo: r.next(), crop: [r.next(), r.next(), r.range(0.25, 0.8)], blur: r.chance(0.5) ? r.range(1, 6) : 0, procedural: r.chance(0.25), colours: [glaze(r), glaze(r)] },
-    mug: { seed: r.int(0, 1e9), version: seed >= 6000 ? 2 : 1, decoration: randomDecoration(r) },
+    mug: { seed: r.int(0, 1e9), version: seed >= 18000 ? 3 : seed >= 6000 ? 2 : 1, decoration: randomDecoration(r) },
     things: [],
     finish: { noise: r.range(0, 0.04), exposure: r.range(-0.35, 0.3), vignette: r.range(0, 0.35), jpeg: r.range(0.6, 0.95) },
   };

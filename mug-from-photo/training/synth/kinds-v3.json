@@ -1,0 +1,1997 @@
+{
+ "about": "catalog/types.json as of synthetic version 3 (freeze-kinds.mjs); never edited",
+ "kinds": [
+  {
+   "id": "espresso-cup",
+   "family": "egg",
+   "heightToRim": [
+    0.8,
+    1.1
+   ],
+   "rimToBase": [
+    1.4,
+    2
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring",
+    "flat",
+    "rounded"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ring"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "thick"
+   ]
+  },
+  {
+   "id": "cappuccino-cup",
+   "family": "bell",
+   "heightToRim": [
+    0.6,
+    0.85
+   ],
+   "rimToBase": [
+    1.6,
+    2.2
+   ],
+   "widestAt": null,
+   "rim": [
+    "flared",
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ring"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium",
+    "thick"
+   ]
+  },
+  {
+   "id": "flat-white-tulip",
+   "family": "tulip",
+   "heightToRim": [
+    0.8,
+    1
+   ],
+   "rimToBase": [
+    1.3,
+    1.7
+   ],
+   "widestAt": [
+    0.3,
+    0.5
+   ],
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "thick"
+   ]
+  },
+  {
+   "id": "latte-cup",
+   "family": "conical",
+   "heightToRim": [
+    0.6,
+    0.8
+   ],
+   "rimToBase": [
+    1.8,
+    2.4
+   ],
+   "widestAt": null,
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "latte-glass",
+   "family": "cylinder",
+   "heightToRim": [
+    1.6,
+    2.1
+   ],
+   "rimToBase": [
+    1,
+    1.15
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none",
+     "c"
+    ],
+    "count": [
+     0,
+     1
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "cortado-glass",
+   "family": "flared",
+   "heightToRim": [
+    1,
+    1.1
+   ],
+   "rimToBase": [
+    1.35,
+    1.45
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "cafe-au-lait-bowl",
+   "family": "bowl",
+   "heightToRim": [
+    0.5,
+    0.7
+   ],
+   "rimToBase": [
+    1.8,
+    2.6
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight",
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "turkish-coffee-cup",
+   "family": "tulip",
+   "heightToRim": [
+    0.9,
+    1.1
+   ],
+   "rimToBase": [
+    1.2,
+    1.5
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight",
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ring",
+     "none",
+     "holder"
+    ],
+    "count": [
+     0,
+     1
+    ]
+   },
+   "wall": [
+    "thin",
+    "medium"
+   ]
+  },
+  {
+   "id": "arabic-finjan",
+   "family": "flared",
+   "heightToRim": [
+    0.6,
+    0.85
+   ],
+   "rimToBase": [
+    1.5,
+    2
+   ],
+   "widestAt": null,
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "foot-ring",
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "paper-cup",
+   "family": "conical",
+   "heightToRim": [
+    1.2,
+    1.6
+   ],
+   "rimToBase": [
+    1.3,
+    1.5
+   ],
+   "widestAt": null,
+   "rim": [
+    "rolled-bead"
+   ],
+   "base": [
+    "recessed"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "keep-cup",
+   "family": "flared",
+   "heightToRim": [
+    1.1,
+    1.5
+   ],
+   "rimToBase": [
+    1.2,
+    1.4
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "thin",
+    "medium"
+   ]
+  },
+  {
+   "id": "cupping-bowl",
+   "family": "bowl",
+   "heightToRim": [
+    0.55,
+    0.75
+   ],
+   "rimToBase": [
+    1.6,
+    2.2
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "straight-mug",
+   "family": "cylinder",
+   "heightToRim": [
+    1,
+    1.35
+   ],
+   "rimToBase": [
+    1,
+    1.08
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "recessed",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d",
+     "ear",
+     "square"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "can-mug",
+   "family": "can",
+   "heightToRim": [
+    0.9,
+    1.05
+   ],
+   "rimToBase": [
+    1,
+    1.1
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "rounded",
+    "recessed"
+   ],
+   "handle": {
+    "kinds": [
+     "ear",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "tapered-mug",
+   "family": "tapered",
+   "heightToRim": [
+    1.2,
+    1.5
+   ],
+   "rimToBase": [
+    0.75,
+    0.92
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "flared-mug",
+   "family": "flared",
+   "heightToRim": [
+    0.95,
+    1.25
+   ],
+   "rimToBase": [
+    1.1,
+    1.35
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight",
+    "flared"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d",
+     "ear"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "conical-mug",
+   "family": "conical",
+   "heightToRim": [
+    0.85,
+    1.2
+   ],
+   "rimToBase": [
+    1.5,
+    2.2
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "bellied-mug",
+   "family": "belly",
+   "heightToRim": [
+    1,
+    1.3
+   ],
+   "rimToBase": [
+    0.9,
+    1.15
+   ],
+   "widestAt": [
+    0.25,
+    0.5
+   ],
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "tulip-mug",
+   "family": "tulip",
+   "heightToRim": [
+    1.05,
+    1.3
+   ],
+   "rimToBase": [
+    1.1,
+    1.4
+   ],
+   "widestAt": [
+    0.2,
+    0.4
+   ],
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "foot-ring",
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ear"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "barrel-mug",
+   "family": "barrel",
+   "heightToRim": [
+    1.1,
+    1.4
+   ],
+   "rimToBase": [
+    0.95,
+    1.1
+   ],
+   "widestAt": [
+    0.4,
+    0.6
+   ],
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "footed-mug",
+   "family": "flared",
+   "heightToRim": [
+    1.05,
+    1.4
+   ],
+   "rimToBase": [
+    1.2,
+    1.6
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight",
+    "flared"
+   ],
+   "base": [
+    "foot-ring",
+    "stem"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ear"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "tall-mug",
+   "family": "cylinder",
+   "heightToRim": [
+    1.4,
+    1.9
+   ],
+   "rimToBase": [
+    1,
+    1.2
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "jumbo-mug",
+   "family": "cylinder",
+   "heightToRim": [
+    0.7,
+    0.95
+   ],
+   "rimToBase": [
+    1,
+    1.3
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight",
+    "flared"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium",
+    "thick"
+   ]
+  },
+  {
+   "id": "diner-mug",
+   "family": "belly",
+   "heightToRim": [
+    1,
+    1.2
+   ],
+   "rimToBase": [
+    0.95,
+    1.1
+   ],
+   "widestAt": [
+    0.3,
+    0.5
+   ],
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring",
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "d",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "thick"
+   ]
+  },
+  {
+   "id": "stacking-mug",
+   "family": "flared",
+   "heightToRim": [
+    0.85,
+    1.05
+   ],
+   "rimToBase": [
+    1.2,
+    1.4
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ear"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "childrens-mug",
+   "family": "cylinder",
+   "heightToRim": [
+    0.9,
+    1.2
+   ],
+   "rimToBase": [
+    1,
+    1.2
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ear"
+    ],
+    "count": [
+     1,
+     2
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "teacup",
+   "family": "bell",
+   "heightToRim": [
+    0.6,
+    0.8
+   ],
+   "rimToBase": [
+    1.8,
+    2.3
+   ],
+   "widestAt": null,
+   "rim": [
+    "flared",
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "ring",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "teacup-bute",
+   "family": "bell",
+   "heightToRim": [
+    0.65,
+    0.8
+   ],
+   "rimToBase": [
+    1.6,
+    2
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "ring",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "teacup-london",
+   "family": "belly",
+   "heightToRim": [
+    0.6,
+    0.75
+   ],
+   "rimToBase": [
+    1.6,
+    2
+   ],
+   "widestAt": [
+    0.25,
+    0.4
+   ],
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "ring",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "teacup-peony",
+   "family": "bowl",
+   "heightToRim": [
+    0.5,
+    0.62
+   ],
+   "rimToBase": [
+    1.9,
+    2.4
+   ],
+   "widestAt": null,
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "ring",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "coffee-can",
+   "family": "cylinder",
+   "heightToRim": [
+    0.95,
+    1.1
+   ],
+   "rimToBase": [
+    1,
+    1.05
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring",
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "ring",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "thin",
+    "medium"
+   ]
+  },
+  {
+   "id": "turkish-tea-glass",
+   "family": "waisted",
+   "heightToRim": [
+    1.6,
+    2
+   ],
+   "rimToBase": [
+    1.1,
+    1.4
+   ],
+   "widestAt": null,
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "russian-tea-glass",
+   "family": "cylinder",
+   "heightToRim": [
+    1.3,
+    1.5
+   ],
+   "rimToBase": [
+    1,
+    1.1
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "holder"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "moroccan-tea-glass",
+   "family": "flared",
+   "heightToRim": [
+    1.3,
+    1.6
+   ],
+   "rimToBase": [
+    1.15,
+    1.4
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "kulhad",
+   "family": "tapered",
+   "heightToRim": [
+    1,
+    1.4
+   ],
+   "rimToBase": [
+    0.75,
+    0.95
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "chawan-hira",
+   "family": "footed-bowl",
+   "heightToRim": [
+    0.3,
+    0.45
+   ],
+   "rimToBase": [
+    2.5,
+    3.5
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "medium",
+    "thick"
+   ]
+  },
+  {
+   "id": "chawan-tsutsu",
+   "family": "cylinder",
+   "heightToRim": [
+    0.8,
+    1
+   ],
+   "rimToBase": [
+    1.2,
+    1.6
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "thick"
+   ]
+  },
+  {
+   "id": "chawan-tenmoku",
+   "family": "conical",
+   "heightToRim": [
+    0.5,
+    0.65
+   ],
+   "rimToBase": [
+    2.8,
+    3.6
+   ],
+   "widestAt": null,
+   "rim": [
+    "pinched"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "chawan-ido",
+   "family": "conical",
+   "heightToRim": [
+    0.5,
+    0.65
+   ],
+   "rimToBase": [
+    2.6,
+    3.4
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "yunomi",
+   "family": "cylinder",
+   "heightToRim": [
+    1.1,
+    1.4
+   ],
+   "rimToBase": [
+    1,
+    1.15
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring",
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "guinomi",
+   "family": "bowl",
+   "heightToRim": [
+    0.7,
+    0.9
+   ],
+   "rimToBase": [
+    1.3,
+    1.8
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "ochoko",
+   "family": "bowl",
+   "heightToRim": [
+    0.6,
+    0.85
+   ],
+   "rimToBase": [
+    1.4,
+    1.9
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight",
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "thin",
+    "medium"
+   ]
+  },
+  {
+   "id": "soba-choko",
+   "family": "flared",
+   "heightToRim": [
+    0.75,
+    0.9
+   ],
+   "rimToBase": [
+    1.2,
+    1.4
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "gaiwan",
+   "family": "bell",
+   "heightToRim": [
+    0.6,
+    0.75
+   ],
+   "rimToBase": [
+    1.8,
+    2.4
+   ],
+   "widestAt": null,
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "gongfu-cup",
+   "family": "bell",
+   "heightToRim": [
+    0.55,
+    0.85
+   ],
+   "rimToBase": [
+    1.5,
+    2.2
+   ],
+   "widestAt": null,
+   "rim": [
+    "flared",
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "tankard",
+   "family": "tapered",
+   "heightToRim": [
+    1.3,
+    1.7
+   ],
+   "rimToBase": [
+    0.75,
+    0.9
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "d",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "stein",
+   "family": "cylinder",
+   "heightToRim": [
+    1.6,
+    2.5
+   ],
+   "rimToBase": [
+    0.9,
+    1.1
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium",
+    "thick"
+   ]
+  },
+  {
+   "id": "dimpled-beer-mug",
+   "family": "barrel",
+   "heightToRim": [
+    1.35,
+    1.6
+   ],
+   "rimToBase": [
+    0.95,
+    1.1
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "thick"
+   ]
+  },
+  {
+   "id": "tyg",
+   "family": "cylinder",
+   "heightToRim": [
+    1.1,
+    1.5
+   ],
+   "rimToBase": [
+    0.9,
+    1.1
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c"
+    ],
+    "count": [
+     2,
+     4
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "quaich",
+   "family": "bowl",
+   "heightToRim": [
+    0.3,
+    0.5
+   ],
+   "rimToBase": [
+    1.4,
+    2
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring",
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "flat-lug"
+    ],
+    "count": [
+     2,
+     2
+    ]
+   },
+   "wall": [
+    "thin",
+    "medium"
+   ]
+  },
+  {
+   "id": "mate-gourd",
+   "family": "belly",
+   "heightToRim": [
+    1.2,
+    1.8
+   ],
+   "rimToBase": [
+    0.5,
+    0.8
+   ],
+   "widestAt": [
+    0.3,
+    0.5
+   ],
+   "rim": [
+    "turned-in",
+    "straight"
+   ],
+   "base": [
+    "rounded",
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "shaving-mug",
+   "family": "cylinder",
+   "heightToRim": [
+    0.9,
+    1.2
+   ],
+   "rimToBase": [
+    0.9,
+    1.1
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium"
+   ]
+  },
+  {
+   "id": "moustache-cup",
+   "family": "bell",
+   "heightToRim": [
+    0.7,
+    1.1
+   ],
+   "rimToBase": [
+    1.3,
+    2
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ring"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "kuksa",
+   "family": "bowl",
+   "heightToRim": [
+    0.55,
+    0.8
+   ],
+   "rimToBase": [
+    1.2,
+    1.6
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "rounded"
+   ],
+   "handle": {
+    "kinds": [
+     "finger-hole"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "thick"
+   ]
+  },
+  {
+   "id": "enamel-camp-mug",
+   "family": "cylinder",
+   "heightToRim": [
+    0.8,
+    1.05
+   ],
+   "rimToBase": [
+    1,
+    1.1
+   ],
+   "widestAt": null,
+   "rim": [
+    "rolled-bead"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "wire"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "sierra-cup",
+   "family": "bowl",
+   "heightToRim": [
+    0.35,
+    0.45
+   ],
+   "rimToBase": [
+    1.6,
+    2
+   ],
+   "widestAt": null,
+   "rim": [
+    "rolled-bead"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "wire"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "titanium-mug",
+   "family": "cylinder",
+   "heightToRim": [
+    0.9,
+    1.3
+   ],
+   "rimToBase": [
+    1,
+    1.05
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight",
+    "rolled-bead"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "folding-wire"
+    ],
+    "count": [
+     1,
+     2
+    ]
+   },
+   "wall": [
+    "thin"
+   ]
+  },
+  {
+   "id": "travel-tumbler",
+   "family": "flared",
+   "heightToRim": [
+    2,
+    2.8
+   ],
+   "rimToBase": [
+    1.2,
+    1.4
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none",
+     "c"
+    ],
+    "count": [
+     0,
+     1
+    ]
+   },
+   "wall": [
+    "double"
+   ]
+  },
+  {
+   "id": "insulated-camp-mug",
+   "family": "cylinder",
+   "heightToRim": [
+    0.95,
+    1.2
+   ],
+   "rimToBase": [
+    1,
+    1.15
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "double"
+   ]
+  },
+  {
+   "id": "no-spill-mug",
+   "family": "tapered",
+   "heightToRim": [
+    1,
+    1.3
+   ],
+   "rimToBase": [
+    0.55,
+    0.75
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "wide"
+   ],
+   "handle": {
+    "kinds": [
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": [
+    "medium",
+    "double"
+   ]
+  },
+  {
+   "id": "double-wall-glass",
+   "family": "egg",
+   "heightToRim": [
+    0.9,
+    1.4
+   ],
+   "rimToBase": [
+    1,
+    1.4
+   ],
+   "widestAt": null,
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none",
+     "c"
+    ],
+    "count": [
+     0,
+     1
+    ]
+   },
+   "wall": [
+    "double"
+   ]
+  }
+ ]
+}

@@ -42,6 +42,9 @@ training/
 ├── real-review.json       photos excluded after review, with the reason
 ├── synth/                 synthetic photos with exact labels: the middle mug among clutter, partly covered
 │   ├── scene.js               random scenes from a seed: a mug/1 mug, decoration, things around and in front, camera, light
+│   ├── kinds-v3.json          the catalog's kinds (../../catalog/types.json), frozen for version 3 (seeds 18000 on):
+│   │                          each mug is drawn as a real kind at its proportions; written once by freeze-kinds.mjs
+│   ├── freeze-kinds.mjs       catalog -> kinds-v3.json (only for a new generator version, never to update one)
 │   ├── render.js              WebGL: draws a scene (the app's own builder makes the mugs) and the exact mask
 │   ├── render.html            the page make-synth.mjs drives
 │   ├── make-synth.mjs         headless Chrome (GPU) -> data/synth/: photos, masks, scenes.jsonl (each scene's truth)
