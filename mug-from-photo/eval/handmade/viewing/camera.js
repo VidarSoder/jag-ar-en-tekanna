@@ -16,6 +16,10 @@
 //                  camera only). Without it the camera looks straight at the target; with it the
 //                  target sits off the optical axis, which skews ellipses as in a real off-centre
 //                  shot (the photo uncropped: the image centre)
+//   k1, k2         radial lens distortion (Brown), a perspective camera only: a point at
+//                  normalised distance r from the optical axis (r = 1 is one focal length off
+//                  axis) lands at r (1 + k1 r² + k2 r⁴). Both 0 (or absent): a pure pinhole.
+//                  Negative k1 is barrel distortion (phone main cameras: |k1| below ~0.3)
 // }
 
 const rad = (d) => (d * Math.PI) / 180;
@@ -48,12 +52,15 @@ export function makeCamera(cam) {
   const T = [0, th, 0];
   const C = D ? add(T, scale(dir, D)) : T;
   const [u0, v0] = pp, s = cam.scale;
+  const k1 = cam.k1 ?? 0, k2 = cam.k2 ?? 0;
   const project = (x, y, z) => {
     const v = [x - C[0], y - C[1], z - C[2]];
     const xc = dot(v, right), yc = dot(v, up), zc = dot(v, fwd);
     if (!D) return [u0 + s * xc, v0 - s * yc, zc];
     const k = (s * D) / zc;
-    return [u0 + k * xc, v0 - k * yc, zc];
+    if (!k1 && !k2) return [u0 + k * xc, v0 - k * yc, zc];
+    const xn = xc / zc, yn = yc / zc, r2 = xn * xn + yn * yn, d = 1 + k1 * r2 + k2 * r2 * r2;
+    return [u0 + k * xc * d, v0 - k * yc * d, zc];
   };
   return { project, right, up, forward: fwd, position: D ? C : null, view: dir, orthographic: !D, cam };
 }

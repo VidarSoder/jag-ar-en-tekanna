@@ -4,29 +4,29 @@
     "schema": "mug/1",
     "body": {
       "profile": [
-        0.3705,
-        0.3799,
-        0.3894,
-        0.3988,
-        0.4083,
-        0.4177,
-        0.4272,
-        0.4367,
-        0.4461,
-        0.4556,
-        0.465,
-        0.4745,
-        0.4839,
-        0.4934,
-        0.5028,
+        0.432,
+        0.4374,
+        0.4427,
+        0.4481,
+        0.4534,
+        0.4588,
+        0.4641,
+        0.4695,
+        0.4748,
+        0.4802,
+        0.4855,
+        0.4909,
+        0.4962,
+        0.5016,
+        0.5069,
         0.5123
       ],
-      "wall": 0.0348,
+      "wall": 0.036,
       "floor": 0.075,
       "lip": "rounded",
       "foot": {
         "recess": 0.015,
-        "ring": 0.135
+        "ring": 0.1157
       }
     },
     "handle": {
@@ -34,30 +34,30 @@
       "path": [
         [
           0,
-          0.818
+          0.8227
         ],
         [
-          0.1856,
-          0.8284
+          0.177,
+          0.8263
         ],
         [
-          0.3196,
-          0.6796
+          0.302,
+          0.6855
         ],
         [
-          0.3062,
-          0.4968
+          0.2964,
+          0.5055
         ],
         [
-          0.1832,
-          0.3725
+          0.1774,
+          0.377
         ],
         [
           0,
-          0.3443
+          0.345
         ]
       ],
-      "thickness": 0.0919,
+      "thickness": 0.0868,
       "width": 0.1528
     },
     "surface": {
@@ -70,12 +70,12 @@
   },
   "lost": [
     "wall thickness varies with height; mug/1 has one value",
-    "base edge radius 0.08613: mug/1's builder uses a fixed chamfer",
+    "base edge radius 0.1: mug/1's builder uses a fixed chamfer",
     "colour bands (stripes): mug/1 has one outside colour",
     "unglazed base colour",
     "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
     "handle thickness and width vary along the handle: mug/1 has one of each",
     "handle fillets into the wall",
-    "camera: perspective (distance 5.7 heights); the app assumes a distant camera"
+    "camera: perspective (distance 3.6 heights); the app assumes a distant camera"
   ]
 }

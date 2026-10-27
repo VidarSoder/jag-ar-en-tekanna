@@ -14,37 +14,40 @@
   "realSize": {
     "heightMm": 81,
     "rimDiameterMm": 83,
+    "baseDiameterMm": 70,
     "widthWithHandleMm": 112,
-    "basis": "Arabia Moomin 0.3 l on Iittala's Teema shape (catalog/products.json: arabia-moomin-mug-0-3l, iittala-teema-mug-0-3l): 81 mm tall, 83 mm across the rim, 110-112 mm with the handle, 254 g"
+    "basis": "1stdibs (8 / 8 top / 7 bottom cm) and Iittala Teema 0.3 l / Finnish Design Shop (8.1 cm, 8.3 cm, 11 cm with handle); catalog/products.json"
   },
   "camera": {
-    "elevationDeg": -1.97529,
-    "azimuthDeg": 95.45794,
-    "rollDeg": -1.65958,
-    "distance": 2.531,
-    "scale": 692.55244,
+    "elevationDeg": 1.12436,
+    "azimuthDeg": 95.04422,
+    "rollDeg": -1.85858,
+    "distance": 2.29481,
+    "scale": 659.78119,
     "target": [
-      376.29259,
-      518.47094
+      366.65201,
+      523.80847
     ],
     "targetHeight": 0.5,
     "principal": [
-      609.02017,
-      377.22927
-    ]
+      431.6505,
+      767.96607
+    ],
+    "k1": 0.01486,
+    "k2": 0.02275
   },
   "body": {
     "outer": [
       [
-        0.37046,
+        0.432,
         0
       ],
       [
-        0.41774,
+        0.45877,
         0.33333
       ],
       [
-        0.46502,
+        0.48553,
         0.66667
       ],
       [
@@ -59,7 +62,7 @@
       ],
       [
         1,
-        0.02753
+        0.03
       ]
     ],
     "lip": {
@@ -67,7 +70,7 @@
       "squareness": 2.4
     },
     "base": {
-      "edge": 0.08613,
+      "edge": 0.1,
       "footWidth": 0.05,
       "recess": 0.015,
       "footEdge": 0.012
@@ -81,52 +84,52 @@
     "kind": "ear",
     "path": [
       [
-        0.48729,
-        0.82368
+        0.50002,
+        0.84711
       ],
       [
-        0.66414,
-        0.87717
+        0.65943,
+        0.88229
       ],
       [
-        0.78409,
-        0.78657
+        0.78111,
+        0.78796
       ],
       [
-        0.80813,
-        0.72332
+        0.80381,
+        0.73875
       ],
       [
-        0.8201,
-        0.58001
+        0.82813,
+        0.57795
       ],
       [
-        0.71218,
-        0.38542
+        0.72315,
+        0.38965
       ],
       [
-        0.4175,
-        0.33163
+        0.45973,
+        0.34529
       ]
     ],
     "section": [
       {
         "s": 0,
-        "thickness": 0.06877,
+        "thickness": 0.06102,
         "width": 0.16,
         "outer": 2.6,
         "inner": 3
       },
       {
         "s": 0.5,
-        "thickness": 0.06741,
+        "thickness": 0.05995,
         "width": 0.15,
         "outer": 2.6,
         "inner": 3
       },
       {
         "s": 1,
-        "thickness": 0.05957,
+        "thickness": 0.06239,
         "width": 0.16,
         "outer": 2.6,
         "inner": 3
@@ -214,12 +217,13 @@
     }
   },
   "notes": [
-    "Body redone 2026-10-27 (review: 'a Moomin cup doesn't bend in'): a straight wall (a cone: radius 0.370 at the base, 0.512 at the rim, 83 mm on 81 mm as Teema's spec) with a rounded base edge and a slightly rounded lip; no curve in the wall. A true cylinder was tried and cannot fit either photo: best IoU 90.5 % (stripes-a; camera distance swept 1.2-20 heights, the fit drove the base rounding to 0.2 to fake the narrowing) and 90.9 % (grass-green), against 97.5 % and 98.3 % for the straight sloped wall. Perspective cannot make a cylinder look this tapered: the rim is 1.55 times as wide as the base in stripes-a, which would need the rim about 0.5 heights from the lens; in grass-green the camera is level with the mug's middle, so there is no up-down perspective at all, and the edges lean the same way.",
-    "Body and handle section shared with moomin-stripes-a; camera (2.5 heights, principal point free: a crop) and handle path fitted here; the shared straight-walled body fits this photo better (98.3 %) than the earlier free profile did (97.8 %).",
+    "Body adopted from the catalog sizes (user's decision, 2026-10-27): 81 mm tall, 83 mm across the rim, 70 mm across the bottom, straight wall, base rounding 8 mm (0.10, what a Teema has), lip 2.4 mm, wall 3.4 mm; shared by both Moomin references. Sources: 1stdibs, Arabia Moomin Snorkmaiden mug ('form-design by Kaj Franck, from his Teema series'; height 8 cm, diameter top 8 cm, bottom 7 cm: https://www.1stdibs.com/furniture/dining-entertaining/tableware/arabia-moomin-snorkmaiden-mug/id-f_35885632); Iittala Teema 0.3 l and Finnish Design Shop / Finmug: 8.1 cm high, 8.3 cm across, 11-11.2 cm with the handle (catalog/products.json: arabia-moomin-mug-0-3l, iittala-teema-mug-0-3l). The camera was fitted to this body with radial lens distortion (Brown k1, k2) and a free optical axis.",
+    "Camera: 2.3 heights (19 cm), tilt 1.1 degrees, k1 0.015, k2 0.023 (almost none), optical axis [432, 768] (the photo is a crop).",
+    "Free-profile fit before: 97.8 %; straight sloped wall: 98.3 %; this catalog body: 97.5 %.",
     "Mask drawn for this reference (no gold mask): colour segmentation, print holes filled, the base edge cut by hand along the white base band; checked by eye."
   ],
   "doubts": [
-    "The handle's in-plane thickness fitted here (0.06-0.07) is thinner than on moomin-stripes-a (0.08-0.10).",
+    "The handle's in-plane thickness fitted here (0.06) is thinner than on moomin-stripes-a (0.07-0.10).",
     "The mask may miss up to ~8 px of the shaded white lip at the top left.",
     "Inside not visible: white assumed."
   ]

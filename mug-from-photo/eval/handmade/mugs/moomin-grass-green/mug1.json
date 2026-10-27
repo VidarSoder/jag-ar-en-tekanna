@@ -4,29 +4,29 @@
     "schema": "mug/1",
     "body": {
       "profile": [
-        0.3705,
-        0.3799,
-        0.3894,
-        0.3988,
-        0.4083,
-        0.4177,
-        0.4272,
-        0.4367,
-        0.4461,
-        0.4556,
-        0.465,
-        0.4745,
-        0.4839,
-        0.4934,
-        0.5028,
+        0.432,
+        0.4374,
+        0.4427,
+        0.4481,
+        0.4534,
+        0.4588,
+        0.4641,
+        0.4695,
+        0.4748,
+        0.4802,
+        0.4855,
+        0.4909,
+        0.4962,
+        0.5016,
+        0.5069,
         0.5123
       ],
-      "wall": 0.0348,
+      "wall": 0.036,
       "floor": 0.075,
       "lip": "rounded",
       "foot": {
         "recess": 0.015,
-        "ring": 0.135
+        "ring": 0.1157
       }
     },
     "handle": {
@@ -34,30 +34,30 @@
       "path": [
         [
           0,
-          0.8239
+          0.8473
         ],
         [
-          0.199,
-          0.8674
+          0.1957,
+          0.8657
         ],
         [
-          0.3444,
-          0.6979
+          0.3261,
+          0.7027
         ],
         [
-          0.35,
-          0.4894
+          0.3332,
+          0.5037
         ],
         [
-          0.2119,
-          0.3535
+          0.2025,
+          0.3649
         ],
         [
           0,
-          0.3317
+          0.3453
         ]
       ],
-      "thickness": 0.0665,
+      "thickness": 0.0604,
       "width": 0.1528
     },
     "surface": {
@@ -70,13 +70,13 @@
   },
   "lost": [
     "wall thickness varies with height; mug/1 has one value",
-    "base edge radius 0.08613: mug/1's builder uses a fixed chamfer",
+    "base edge radius 0.1: mug/1's builder uses a fixed chamfer",
     "colour bands (stripes): mug/1 has one outside colour",
     "unglazed base colour",
     "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
     "handle thickness and width vary along the handle: mug/1 has one of each",
     "handle fillets into the wall",
     "camera: the handle is turned -5° toward the camera; the app assumes it is square to the view",
-    "camera: perspective (distance 2.5 heights); the app assumes a distant camera"
+    "camera: perspective (distance 2.3 heights); the app assumes a distant camera"
   ]
 }
