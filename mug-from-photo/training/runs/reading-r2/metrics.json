@@ -1,0 +1,237 @@
+{
+ "name": "reading-r2",
+ "kind": "reading",
+ "args": {
+  "name": "reading-r2",
+  "steps": 12000,
+  "batch": 48,
+  "lr": 0.002,
+  "seed": 7,
+  "max_hidden": 0.35,
+  "input": 256,
+  "max_scenes": 10000
+ },
+ "trainingScenes": 5949,
+ "heldOut": 315,
+ "history": [
+  {
+   "step": 500,
+   "loss": 3.7631,
+   "tilt_deg": 7.7997,
+   "points": 0.0551,
+   "profile": 0.1926,
+   "side": 0.6698,
+   "seconds": 1432
+  },
+  {
+   "step": 1000,
+   "loss": 3.5796,
+   "tilt_deg": 6.0069,
+   "points": 0.0485,
+   "profile": 0.1385,
+   "side": 0.673,
+   "seconds": 2768
+  },
+  {
+   "step": 1500,
+   "loss": 2.5157,
+   "tilt_deg": 6.3816,
+   "points": 0.0487,
+   "profile": 0.1418,
+   "side": 0.673,
+   "seconds": 3295
+  },
+  {
+   "step": 2000,
+   "loss": 2.8897,
+   "tilt_deg": 6.1742,
+   "points": 0.0477,
+   "profile": 0.1317,
+   "side": 0.6444,
+   "seconds": 3720
+  },
+  {
+   "step": 2500,
+   "loss": 2.2077,
+   "tilt_deg": 5.8981,
+   "points": 0.0431,
+   "profile": 0.1378,
+   "side": 0.6603,
+   "seconds": 4145
+  },
+  {
+   "step": 3000,
+   "loss": 2.4158,
+   "tilt_deg": 6.3091,
+   "points": 0.0408,
+   "profile": 0.1233,
+   "side": 0.6254,
+   "seconds": 4932
+  },
+  {
+   "step": 3500,
+   "loss": 1.7222,
+   "tilt_deg": 6.1838,
+   "points": 0.0414,
+   "profile": 0.1248,
+   "side": 0.6381,
+   "seconds": 5685
+  },
+  {
+   "step": 4000,
+   "loss": 1.406,
+   "tilt_deg": 5.9603,
+   "points": 0.0405,
+   "profile": 0.1252,
+   "side": 0.6317,
+   "seconds": 6384
+  },
+  {
+   "step": 4500,
+   "loss": 1.1249,
+   "tilt_deg": 6.2011,
+   "points": 0.0378,
+   "profile": 0.1364,
+   "side": 0.6032,
+   "seconds": 6915
+  },
+  {
+   "step": 5000,
+   "loss": 1.3923,
+   "tilt_deg": 5.9202,
+   "points": 0.0372,
+   "profile": 0.1218,
+   "side": 0.6508,
+   "seconds": 7541
+  },
+  {
+   "step": 5500,
+   "loss": 1.0522,
+   "tilt_deg": 6.2293,
+   "points": 0.0384,
+   "profile": 0.1208,
+   "side": 0.6159,
+   "seconds": 8165
+  },
+  {
+   "step": 6000,
+   "loss": 0.8433,
+   "tilt_deg": 5.9883,
+   "points": 0.0365,
+   "profile": 0.1156,
+   "side": 0.6667,
+   "seconds": 8613
+  },
+  {
+   "step": 6500,
+   "loss": 1.5828,
+   "tilt_deg": 5.9133,
+   "points": 0.0365,
+   "profile": 0.1142,
+   "side": 0.6508,
+   "seconds": 9059
+  },
+  {
+   "step": 7000,
+   "loss": 1.0476,
+   "tilt_deg": 6.0242,
+   "points": 0.0369,
+   "profile": 0.1152,
+   "side": 0.654,
+   "seconds": 9438
+  },
+  {
+   "step": 7500,
+   "loss": 0.7553,
+   "tilt_deg": 6.115,
+   "points": 0.0366,
+   "profile": 0.1153,
+   "side": 0.6444,
+   "seconds": 9873
+  },
+  {
+   "step": 8000,
+   "loss": 0.6462,
+   "tilt_deg": 5.9354,
+   "points": 0.0346,
+   "profile": 0.1109,
+   "side": 0.6635,
+   "seconds": 10345
+  },
+  {
+   "step": 8500,
+   "loss": 0.7522,
+   "tilt_deg": 5.7136,
+   "points": 0.035,
+   "profile": 0.1102,
+   "side": 0.654,
+   "seconds": 10940
+  },
+  {
+   "step": 9000,
+   "loss": 0.6103,
+   "tilt_deg": 6.0272,
+   "points": 0.0342,
+   "profile": 0.1113,
+   "side": 0.6635,
+   "seconds": 11520
+  },
+  {
+   "step": 9500,
+   "loss": 0.6377,
+   "tilt_deg": 5.9905,
+   "points": 0.0342,
+   "profile": 0.1102,
+   "side": 0.6635,
+   "seconds": 11989
+  },
+  {
+   "step": 10000,
+   "loss": 0.6181,
+   "tilt_deg": 5.7356,
+   "points": 0.0338,
+   "profile": 0.1132,
+   "side": 0.6698,
+   "seconds": 12514
+  },
+  {
+   "step": 10500,
+   "loss": 0.7038,
+   "tilt_deg": 5.8708,
+   "points": 0.0338,
+   "profile": 0.1114,
+   "side": 0.6635,
+   "seconds": 13001
+  },
+  {
+   "step": 11000,
+   "loss": 0.6363,
+   "tilt_deg": 5.7518,
+   "points": 0.0335,
+   "profile": 0.1115,
+   "side": 0.673,
+   "seconds": 13476
+  },
+  {
+   "step": 11500,
+   "loss": 0.6568,
+   "tilt_deg": 5.7445,
+   "points": 0.0334,
+   "profile": 0.1111,
+   "side": 0.6762,
+   "seconds": 13972
+  },
+  {
+   "step": 12000,
+   "loss": 0.5326,
+   "tilt_deg": 5.7711,
+   "points": 0.0335,
+   "profile": 0.1115,
+   "side": 0.6762,
+   "seconds": 14392
+  }
+ ],
+ "seconds": 14469,
+ "device": "mps",
+ "parameters": 1085915
+}

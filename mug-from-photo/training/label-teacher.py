@@ -1,4 +1,4 @@
-"""Label the training photos with the teacher (BiRefNet-lite via rembg), and flag likely junk.
+"""Label the training photos with the teacher (BiRefNet-lite, MIT), and flag likely junk.
 
 For each photo in real-manifest.json without a mask yet: the teacher's mask to
 data/real-masks/, and statistics to real-labels.json: the mask's share of the frame, its
@@ -11,25 +11,41 @@ real-review.json. (Separate files, so collecting and labelling can run at the sa
 --source openverse labels only the Openverse photos DeepSeek's screening marked usable
 (labeling/screen.py), into data/openverse-masks/ and openverse-labels.json.
 
-The teacher's runtime keeps memory it does not give back (12 GB after ~280 photos), so a
-fresh process labels each BATCH photos; photos are scaled to at most 2048 px first (the
-teacher looks at 1024 px), and the mask back to the photo's size.
+The teacher runs in PyTorch on the GPU (MPS, half precision): ~9 s a photo in 0.5 GB. On
+the CPU (onnxruntime via rembg) it needed ~12 GB a photo and swapped; its masks and these
+agree to 99%+ IoU. Weights: ZhengPeng7/BiRefNet_lite, in models/hf (HF_HOME), used offline.
 """
 
 import json
 import os
-import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-BATCH = 25
-os.environ.setdefault("U2NET_HOME", str(HERE / "models"))
+os.environ.setdefault("HF_HOME", str(HERE / "models" / "hf"))
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
 
 import numpy as np  # noqa: E402
+import torch  # noqa: E402
 from PIL import Image  # noqa: E402
-from rembg import new_session, remove  # noqa: E402
 from scipy import ndimage  # noqa: E402
+from transformers import AutoModelForImageSegmentation  # noqa: E402
+
+MEAN, STD = torch.tensor([0.485, 0.456, 0.406]).view(3, 1, 1), torch.tensor([0.229, 0.224, 0.225]).view(3, 1, 1)
+
+
+def teacher():
+    net = AutoModelForImageSegmentation.from_pretrained("ZhengPeng7/BiRefNet_lite", trust_remote_code=True)
+    return net.to("mps").eval().half()
+
+
+def mask_of(net, photo):
+    """The teacher sees the photo at 1024 x 1024; its mask is scaled back to the photo's size."""
+    x = (torch.from_numpy(np.array(photo.resize((1024, 1024), Image.BILINEAR))).permute(2, 0, 1).float() / 255 - MEAN) / STD
+    with torch.no_grad():
+        prob = net(x[None].to("mps").half())[-1].sigmoid().float().cpu()[0, 0].numpy()
+    alpha = Image.fromarray((prob * 255).astype(np.uint8)).resize(photo.size, Image.BILINEAR)
+    return alpha.point(lambda v: 255 if v >= 128 else 0).convert("L")
 
 
 def stats(mask):
@@ -54,10 +70,6 @@ def flag(s):
 
 
 def main():
-    if "--batch" not in sys.argv:
-        while subprocess.run([sys.executable, __file__, *sys.argv[1:], "--batch"]).returncode == 3:
-            pass
-        return
     source = sys.argv[sys.argv.index("--source") + 1] if "--source" in sys.argv else "real"
     folder = {"real": "real", "openverse": "openverse"}[source]
     manifest = json.loads((HERE / f"{source}-manifest.json").read_text())
@@ -69,20 +81,12 @@ def main():
     labels = json.loads(labels_path.read_text()) if labels_path.exists() else {}
     masks = HERE / "data" / f"{folder}-masks"
     masks.mkdir(parents=True, exist_ok=True)
-    session = new_session("birefnet-general-lite")
-    made = 0
+    net = teacher()
     for i, m in enumerate(manifest):
         out = masks / f"{m['id']}.png"
         if not out.exists():
-            if made == BATCH:  # more to do: the parent starts a fresh process
-                labels_path.write_text(json.dumps(labels, indent=1))
-                sys.exit(3)
-            made += 1
             photo = Image.open(HERE / "data" / folder / f"{m['id']}.jpg").convert("RGB")
-            small = photo.copy()
-            small.thumbnail((2048, 2048))
-            alpha = remove(small, session=session, only_mask=True).resize(photo.size, Image.BILINEAR)
-            alpha.point(lambda v: 255 if v >= 128 else 0).convert("L").save(out, optimize=True)
+            mask_of(net, photo).save(out, optimize=True)
         if m["id"] not in labels:
             s = stats(np.array(Image.open(out)) > 127)
             labels[m["id"]] = {"teacher": s, "flag": flag(s)}

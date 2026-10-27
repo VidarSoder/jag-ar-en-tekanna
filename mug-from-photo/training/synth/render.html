@@ -35,7 +35,9 @@
   window.batch = async (seeds, size) => {
     const out = [];
     for (const seed of seeds) {
-      const { image, mask, quality, meta } = render(seed, size);
+      let drawn;
+      try { drawn = render(seed, size); } catch (err) { out.push({ seed, skipped: String(err.message ?? err) }); continue; } // a mug the builder refuses
+      const { image, mask, quality, meta } = drawn;
       const photo = new OffscreenCanvas(size, size); photo.getContext("2d").putImageData(image, 0, 0);
       const m = new ImageData(size, size); for (let i = 0; i < mask.length; i++) m.data.set([mask[i] * 255, mask[i] * 255, mask[i] * 255, 255], i * 4);
       const mc = new OffscreenCanvas(size, size); mc.getContext("2d").putImageData(m, 0, 0);

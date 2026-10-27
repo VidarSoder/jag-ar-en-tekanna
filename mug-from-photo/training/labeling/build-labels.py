@@ -26,9 +26,9 @@ OUT = TRAINING / "labels.jsonl"
 
 # source -> (manifest, photo path, mask path, where the masks come from), paths relative to training/data
 SOURCES = {
-    "real": ("real-manifest.json", "real/{id}.jpg", "real-masks/{id}.png", "teacher: BiRefNet-lite (rembg)"),
+    "real": ("real-manifest.json", "real/{id}.jpg", "real-masks/{id}.png", "teacher: BiRefNet-lite"),
     "lvis": ("lvis-manifest.json", "lvis/photos/{id}.jpg", "lvis/masks/{id}.png", "people: LVIS v1 polygons"),
-    "openverse": ("openverse-manifest.json", "openverse/{id}.jpg", "openverse-masks/{id}.png", "teacher: BiRefNet-lite (rembg)"),
+    "openverse": ("openverse-manifest.json", "openverse/{id}.jpg", "openverse-masks/{id}.png", "teacher: BiRefNet-lite"),
 }
 
 

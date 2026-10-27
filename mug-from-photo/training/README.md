@@ -34,7 +34,7 @@ training/
 ├── real-manifest.json     every collected photo: source, licence, credit (in git; the photos are not)
 ├── backgrounds-manifest.json   the same for the background photos
 ├── synth-made.json        how many synthetic photos exist (written by synth/make-synth.mjs)
-├── label-teacher.py       the teacher (BiRefNet-lite via rembg, MIT) labels each photo -> data/real-masks/, real-labels.json;
+├── label-teacher.py       the teacher (BiRefNet-lite, MIT, on MPS) labels each photo -> data/real-masks/, real-labels.json;
 │                          --source openverse: the screened-usable Openverse photos -> data/openverse-masks/
 ├── real-labels.json       the teacher's statistics per photo, and a flag for likely junk
 ├── real-review.json       photos excluded after review, with the reason
@@ -55,14 +55,14 @@ training/
 ├── export-js.py           a run -> app/models/cutout/ (layers as JSON, weights as float32) + a test reference
 ├── data/                  photos and masks (not in git)
 ├── models/                the teacher's weights (not in git)
-└── .venv/                 Python environment: rembg, onnxruntime, torch, torchvision (not in git)
+└── .venv/                 Python environment: torch, torchvision, transformers (the teacher), onnx (not in git)
 ```
 
 ## Running it
 
 ```bash
 uv venv mug-from-photo/training/.venv --python 3.12
-uv pip install --python mug-from-photo/training/.venv/bin/python "rembg[cpu]" torch torchvision onnx
+uv pip install --python mug-from-photo/training/.venv/bin/python torch torchvision onnx transformers timm kornia einops
 python3 mug-from-photo/training/collect-photos.py --limit 600
 python3 mug-from-photo/training/collect-photos.py --set backgrounds --limit 500
 mug-from-photo/training/.venv/bin/python mug-from-photo/training/label-teacher.py

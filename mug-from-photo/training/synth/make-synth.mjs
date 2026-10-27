@@ -65,9 +65,11 @@ try {
   console.log(`${await evaluate(`start(${JSON.stringify(photos)})`)} photos (${photos.filter((p) => p.background).length} backgrounds); renderer: ${await evaluate("(() => { const g = document.createElement('canvas').getContext('webgl2'); const d = g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : '?'; })()")}`);
 
   const started = Date.now();
+  let skipped = 0;
   for (let from = START; from < START + COUNT; from += BATCH) {
     const seeds = Array.from({ length: Math.min(BATCH, START + COUNT - from) }, (_, i) => from + i);
     for (const s of await evaluate(`batch(${JSON.stringify(seeds)}, ${SIZE})`)) {
+      if (s.skipped) { skipped++; console.log(`\nseed ${s.seed} skipped: ${s.skipped}`); continue; } // the same seed is always skipped
       const name = `s${String(s.seed).padStart(6, "0")}`;
       writeFileSync(join(OUT, "photos", `${name}.jpg`), Buffer.from(s.jpg, "base64"));
       writeFileSync(join(OUT, "masks", `${name}.png`), Buffer.from(s.png, "base64"));
@@ -79,7 +81,7 @@ try {
   const made = readdirSync(join(OUT, "photos")).length;
   // How many exist, in git (the photos are not), for the "Hur funkar det" page.
   writeFileSync(join(HERE, "..", "synth-made.json"), JSON.stringify({ photos: made, size: SIZE, note: "synthetic photos in data/synth, counted by make-synth.mjs" }, null, 1) + "\n");
-  console.log(`\n${made} synthetic photos in ${OUT}`);
+  console.log(`\n${made} synthetic photos in ${OUT} (${skipped} seeds skipped: mugs the builder refuses)`);
   ws.close();
 } finally {
   stop();
