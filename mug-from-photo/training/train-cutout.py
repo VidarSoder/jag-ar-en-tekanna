@@ -6,6 +6,18 @@ letterboxed once into uint8 arrays that live on the GPU. Every batch is a mix of
 (--synth-share), augmented on the GPU: random scale and crop, flips, colour jitter, blur;
 real photos are also sometimes pasted onto a generated background (copy-paste), so the
 model learns the mug, not the setting. Synthetic ones never are: their clutter is the point.
+With --occlude, a share of each batch also gets something painted in front of the mug (a
+tape measure, a spoon or pen, fingers, a patch of another photo), and those pixels leave the
+target: the model learns to mark the mug it can see, so the reader can tell where something
+covers it. Every check then also scores the gold set with a tape-like band in front
+(as eval/run-gold.mjs --occlude does); the best checkpoint is the best on both.
+--init starts from a trained run's weights (a fine-tune) instead of ImageNet's.
+
+Steady and resumable: every 100 steps the whole state (weights, optimiser, schedule, random
+generator, step, best so far, history) goes to runs/<name>/checkpoint.pt, written to a
+temporary file first so a crash mid-save cannot spoil it; --resume carries on from there. A
+heartbeat line every 50 steps gives seconds per step and memory, so a stall shows
+(supervise.py watches it and restarts from the checkpoint).
 
 Each run writes runs/<name>/: model.pt (best on gold), model.onnx, metrics.json with the
 gold IoU over time and the time spent per stage. Run it through the time log:
@@ -17,6 +29,8 @@ gold IoU over time and the time spent per stage. Run it through the time log:
 import argparse
 import json
 import math
+import os
+import resource
 import time
 from pathlib import Path
 
@@ -75,7 +89,7 @@ def backgrounds(n, size, device, gen):
     return (img + 0.04 * torch.randn(img.shape, device=device, generator=gen)).clamp(0, 1)
 
 
-def augment(images, masks, gen, paste_prob=0.5):
+def augment(images, masks, gen, paste_prob=0.5, occlude_share=0.0):
     """images uint8 N×3×PREP×PREP, masks bool N×1×PREP×PREP, on the GPU -> float batch at INPUT."""
     n, dev = images.shape[0], images.device
     x, m = images.float() / 255, masks.float()
@@ -93,6 +107,8 @@ def augment(images, masks, gen, paste_prob=0.5):
     bg = backgrounds(n, INPUT, dev, gen)
     soft = F.avg_pool2d(m, 3, 1, 1)
     x = paste * (x * soft + bg * (1 - soft)) + (1 - paste) * x
+    if occlude_share:
+        x, m = occlude(x, m, gen, occlude_share)
     # colour jitter: brightness, contrast, saturation, a colour cast
     b = 0.75 + 0.5 * torch.rand(n, 1, 1, 1, device=dev, generator=gen)
     c = 0.7 + 0.6 * torch.rand(n, 1, 1, 1, device=dev, generator=gen)
@@ -106,6 +122,78 @@ def augment(images, masks, gen, paste_prob=0.5):
         x = F.avg_pool2d(x, 3, 1, 1)
     x = (x + 0.02 * torch.randn(x.shape, device=dev, generator=gen)).clamp(0, 1)
     return x, m
+
+
+def occlude(x, m, gen, share):
+    """Paint one thing in front of the mug in `share` of the batch; returns the photo and the
+    mask of what is still visible. x float N×3×S×S in 0–1, m float N×1×S×S. The thing crosses
+    the mug: a band (a tape measure: yellow with ticks, or a plain colour) or a thin rod
+    (spoon, pen: a metal gradient or a colour) at an angle, reaching in from one side part way
+    or all the way across; or a blob (fingers: skin tones). One in three is textured with a
+    patch of another photo in the batch instead. Never more than half the mug is covered."""
+    n, _, S, _ = x.shape
+    dev = x.device
+    rand = lambda *shape: torch.rand(*shape, device=dev, generator=gen)  # noqa: E731
+    yy, xx = torch.meshgrid(torch.arange(S, device=dev, dtype=torch.float32), torch.arange(S, device=dev, dtype=torch.float32), indexing="ij")
+    area = m.sum((1, 2, 3)).clamp(min=1)
+    cx, cy = (m[:, 0] * xx).sum((1, 2)) / area, (m[:, 0] * yy).sum((1, 2)) / area
+    R = torch.sqrt(area / math.pi)
+    v = lambda t: t.view(n, 1, 1)  # noqa: E731
+    kind = torch.randint(0, 3, (n,), device=dev, generator=gen)  # 0 band, 1 rod, 2 blob
+    # bands lie near level, rods at any angle
+    a = torch.where(kind == 0, (rand(n) - 0.5) * 0.8, rand(n) * math.pi)
+    side = torch.where(rand(n) < 0.5, -1.0, 1.0)
+    ux, uy = torch.cos(a) * side, torch.sin(a) * side
+    px, py = xx - v(cx), yy - v(cy)
+    along, across = px * v(ux) + py * v(uy), -px * v(uy) + py * v(ux)
+    half = torch.where(kind == 0, 0.08 + 0.12 * rand(n), 0.03 + 0.06 * rand(n)) * R
+    offset = (rand(n) - 0.5) * 1.6 * R
+    reach = torch.where(rand(n) < 0.4, 3 * R, (-0.4 + 1.6 * rand(n)) * R)  # how far across it gets
+    line = ((across - v(offset)).abs() < v(half)) & (along > v(-4 * R)) & (along < v(reach))
+    # a blob near the mug's edge, as wide as two or three fingers
+    d = rand(n) * 2 * math.pi
+    bx, by = cx + torch.cos(d) * R * (0.7 + 0.5 * rand(n)), cy + torch.sin(d) * R * (0.7 + 0.5 * rand(n))
+    ra, rb, ang = R * (0.25 + 0.3 * rand(n)), R * (0.15 + 0.15 * rand(n)), rand(n) * math.pi
+    qx, qy = xx - v(bx), yy - v(by)
+    e1, e2 = qx * v(torch.cos(ang)) + qy * v(torch.sin(ang)), -qx * v(torch.sin(ang)) + qy * v(torch.cos(ang))
+    blob = (e1 / v(ra)) ** 2 + (e2 / v(rb)) ** 2 < 1
+    occ = torch.where(v(kind == 2), blob, line).unsqueeze(1).float()
+    covered = (occ * m).sum((1, 2, 3)) / area
+    occ = occ * ((rand(n) < share) & (covered > 0.01) & (covered < 0.5)).float().view(n, 1, 1, 1)
+    # what it looks like
+    base = rand(n, 3, 1, 1)
+    tape = torch.tensor([0.93, 0.78, 0.16], device=dev).view(1, 3, 1, 1) * (1 - 0.45 * ((along.unsqueeze(1) % 9) < 1).float())
+    metal = (0.55 + 0.35 * torch.cos(across.unsqueeze(1) / v(half).unsqueeze(1).clamp(min=1) * 2.5)) * torch.ones(1, 3, 1, 1, device=dev)
+    skin = torch.stack([0.55 + 0.4 * rand(n), 0.38 + 0.3 * rand(n), 0.28 + 0.25 * rand(n)], 1).view(n, 3, 1, 1)
+    look = torch.where(v(kind == 0).unsqueeze(1), torch.where((rand(n) < 0.5).view(n, 1, 1, 1), tape, base),
+                       torch.where(v(kind == 1).unsqueeze(1), torch.where((rand(n) < 0.6).view(n, 1, 1, 1), metal, base), skin))
+    look = torch.where((rand(n) < 0.33).view(n, 1, 1, 1), x.roll(1, 0).flip(3), look)
+    look = (look * (0.85 + 0.15 * torch.cos(along.unsqueeze(1) * 0.05)) + 0.03 * torch.randn(x.shape, device=dev, generator=gen)).clamp(0, 1)
+    soft = F.avg_pool2d(occ, 3, 1, 1)
+    return x * (1 - soft) + look * soft, m * (1 - occ)
+
+
+def gold_band(images, masks):
+    """The gold photos with the harness's band (eval/run-gold.mjs --occlude): 8 % of the mug's
+    height, 55 % of the way down, from beyond its left side to 65 % across, tape yellow.
+    uint8 images and bool masks in, the same out, the masks without the band."""
+    images, masks = images.clone(), masks.clone()
+    for i in range(images.shape[0]):
+        ys, xs = torch.nonzero(masks[i, 0], as_tuple=True)
+        y0, y1, x0, x1 = int(ys.min()), int(ys.max()), int(xs.min()), int(xs.max())
+        h, w = y1 - y0, x1 - x0
+        top = round(y0 + 0.55 * h)
+        rows, cols = slice(top, round(top + 0.08 * h)), slice(max(0, round(x0 - 0.3 * w)), round(x0 + 0.65 * w))
+        images[i, :, rows, cols] = torch.tensor([236, 200, 40], dtype=images.dtype, device=images.device).view(3, 1, 1)
+        masks[i, :, rows, cols] = False
+    return images, masks
+
+
+def save(obj, path):
+    """Write to a temporary file, then rename: a crash mid-save leaves the old file whole."""
+    tmp = path.with_suffix(".tmp")
+    torch.save(obj, tmp)
+    os.replace(tmp, path)
 
 
 def loss_fn(logits, target):
@@ -137,6 +225,9 @@ def main():
     ap.add_argument("--synth-share", type=float, default=0.5, help="share of each batch from the synthetic photos")
     ap.add_argument("--max-hidden", type=float, default=0.4, help="leave out synthetic mugs covered more than this")
     ap.add_argument("--max-synth", type=int, default=8000, help="an even sample of the synthetic photos, so they fit in memory")
+    ap.add_argument("--occlude", type=float, default=0.0, help="share of each batch with something painted in front of the mug")
+    ap.add_argument("--init", default="", help="start from this run's weights (runs/<name>/model.pt)")
+    ap.add_argument("--resume", action="store_true", help="carry on from runs/<name>/checkpoint.pt if there is one")
     args = ap.parse_args()
     timings, t0 = {}, time.time()
     torch.manual_seed(args.seed)
@@ -164,6 +255,7 @@ def main():
     gold = json.loads((GOLD / "gold.json").read_text())["mugs"]
     gimages, gmasks = load(gold, lambda g: GOLD / g["photo"], lambda g: GOLD / "masks" / f"{g['id']}.png", INPUT)
     images, masks, gimages, gmasks = images.to(dev), masks.to(dev), gimages.to(dev), gmasks.to(dev)
+    oimages, omasks = gold_band(gimages, gmasks)
     if scenes:
         simages, smasks = simages.to(dev), smasks.to(dev)
     if held:
@@ -172,18 +264,28 @@ def main():
     timings["data"] = round(time.time() - t0, 1)
     print(f"{len(manifest)} training photos, {len(scenes)} synthetic ({n_synth} per batch), {len(gold)} gold; data ready in {timings['data']} s on {dev}", flush=True)
 
-    net = CutoutNet().to(dev).to(memory_format=torch.channels_last)
+    net = CutoutNet()
+    if args.init:
+        net.load_state_dict(torch.load(HERE / "runs" / args.init / "model.pt", map_location="cpu"))
+    net = net.to(dev).to(memory_format=torch.channels_last)
     opt = torch.optim.AdamW(net.parameters(), lr=args.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=args.lr, total_steps=args.steps, pct_start=0.1)
     gen = torch.Generator(device=dev).manual_seed(args.seed)
-    history, best = [], -1.0
-    t_train = time.time()
-    for step in range(1, args.steps + 1):
+    history, best, best_gold, first, spent = [], -1.0, -1.0, 1, 0.0
+    checkpoint = run / "checkpoint.pt"
+    if args.resume and checkpoint.exists():
+        c = torch.load(checkpoint, map_location="cpu", weights_only=False)
+        net.load_state_dict(c["net"]); opt.load_state_dict(c["opt"]); sched.load_state_dict(c["sched"])
+        gen.set_state(c["gen"])
+        history, best, best_gold, first, spent = c["history"], c["best"], c["best_gold"], c["step"] + 1, c["seconds"]
+        print(f"resumed at step {first} (best so far {100 * best:.1f}%)", flush=True)
+    t_train, t_beat = time.time() - spent, time.time()
+    for step in range(first, args.steps + 1):
         idx = torch.randint(0, images.shape[0], (args.batch - n_synth,), device=dev, generator=gen)
-        x, m = augment(images[idx], masks[idx], gen)
+        x, m = augment(images[idx], masks[idx], gen, occlude_share=args.occlude)
         if n_synth:
             sidx = torch.randint(0, simages.shape[0], (n_synth,), device=dev, generator=gen)
-            xs, ms = augment(simages[sidx], smasks[sidx], gen, paste_prob=0)
+            xs, ms = augment(simages[sidx], smasks[sidx], gen, paste_prob=0, occlude_share=args.occlude)
             x, m = torch.cat([x, xs]), torch.cat([m, ms])
         loss = loss_fn(net(x.contiguous(memory_format=torch.channels_last)), m)
         opt.zero_grad(set_to_none=True)
@@ -193,12 +295,23 @@ def main():
         if step % 250 == 0 or step == args.steps:
             ious = gold_iou(net, gimages, gmasks)
             mean = float(ious.mean())
+            banded = float(gold_iou(net, oimages, omasks).mean())
             held_iou = float(gold_iou(net, vimages, vmasks).mean()) if held else None
-            history.append({"step": step, "loss": round(float(loss), 4), "goldIou": round(mean, 4), "heldOutSynthIou": held_iou and round(held_iou, 4), "seconds": round(time.time() - t_train, 1)})
-            print(f"step {step:5d}  loss {float(loss):.3f}  gold IoU {100 * mean:.1f}%" + (f"  held-out synthetic {100 * held_iou:.1f}%" if held else "") + f"  ({time.time() - t_train:.0f} s)", flush=True)
-            if mean > best:
-                best = mean
-                torch.save(net.state_dict(), run / "model.pt")
+            history.append({"step": step, "loss": round(float(loss), 4), "goldIou": round(mean, 4), "goldBandIou": round(banded, 4), "heldOutSynthIou": held_iou and round(held_iou, 4), "seconds": round(time.time() - t_train, 1)})
+            print(f"step {step:5d}  loss {float(loss):.3f}  gold IoU {100 * mean:.1f}%  with a band {100 * banded:.1f}%" + (f"  held-out synthetic {100 * held_iou:.1f}%" if held else "") + f"  ({time.time() - t_train:.0f} s)", flush=True)
+            # the best on plain gold, or with --occlude on plain gold and gold with a band together
+            score = (mean + banded) / 2 if args.occlude else mean
+            if score > best:
+                best, best_gold = score, mean
+                save(net.state_dict(), run / "model.pt")
+        if step % 50 == 0:
+            mps = torch.mps.current_allocated_memory() / 1e9 if dev.type == "mps" else 0
+            print(f"  step {step:5d}  {(time.time() - t_beat) / 50:.2f} s/step  loss {float(loss):.3f}  "
+                  f"memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e9:.1f} GB peak, {mps:.1f} GB on the GPU", flush=True)
+            t_beat = time.time()
+        if step % 100 == 0 or step == args.steps:
+            save({"net": net.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "gen": gen.get_state(), "step": step,
+                  "history": history, "best": best, "best_gold": best_gold, "seconds": time.time() - t_train}, checkpoint)
     timings["train"] = round(time.time() - t_train, 1)
 
     t_export = time.time()
@@ -208,10 +321,10 @@ def main():
     timings["export"] = round(time.time() - t_export, 1)
     timings["total"] = round(time.time() - t0, 1)
     per_gold = dict(zip([g["id"] for g in gold], [round(float(v), 4) for v in gold_iou(net.to(dev), gimages, gmasks)]))
-    metrics = {"name": args.name, "args": vars(args), "trainingPhotos": len(manifest), "syntheticPhotos": len(scenes), "heldOutSynthetic": len(held), "bestGoldIou": round(best, 4), "perGold": per_gold,
+    metrics = {"name": args.name, "args": vars(args), "trainingPhotos": len(manifest), "syntheticPhotos": len(scenes), "heldOutSynthetic": len(held), "bestGoldIou": round(best_gold, 4), "bestScore": round(best, 4), "bestScoreIs": "mean of gold and gold with a band" if args.occlude else "gold IoU", "perGold": per_gold,
                "history": history, "timings": timings, "onnxBytes": (run / "model.onnx").stat().st_size, "device": str(dev)}
     (run / "metrics.json").write_text(json.dumps(metrics, indent=1))
-    print(f"best gold IoU {100 * best:.1f}%  onnx {metrics['onnxBytes'] / 1e6:.2f} MB  timings {timings}")
+    print(f"best {'gold + band' if args.occlude else 'gold IoU'} {100 * best:.1f}%  onnx {metrics['onnxBytes'] / 1e6:.2f} MB  timings {timings}")
 
 
 if __name__ == "__main__":

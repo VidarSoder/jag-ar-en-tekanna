@@ -169,3 +169,21 @@ accepted), ten hand-made reference mugs (the Moomins at Teema's real size, with 
 - Synthetic v3 targets were rebuilt (`synth/targets.mjs` skips the 19 mugs the builder
   refuses): 12639 photos with targets. reading r3 still waits for cut-out v4, which crawls
   (the Mac swaps: 750 of 4000 steps in 2.7 h).
+
+### Late evening: training that keeps going, and a cut-out that sees past things in front
+
+- Cut-out v4 was stopped at 20:37: it had been swapping since 15:30 (75 min of CPU in 8 h).
+  Its best checkpoint (step 500, gold IoU 92.4%) is in `training/runs/v4/`, not scored yet.
+- One training on the GPU at a time, and nothing else on it: even a small test beside reading
+  r3 pushed the Mac back into swap (16 GB RAM; MPS memory is wired).
+- `train-cutout.py` saves its whole state every 100 steps (`runs/<name>/checkpoint.pt`, not in
+  git) and `--resume` carries on; a heartbeat every 50 steps gives s/step and memory.
+  `training/supervise.py` restarts a run from its checkpoint when it crashes or its log stalls.
+- `train-cutout.py --occlude 0.35` paints a tape, rod, fingers or a patch in front of the mug
+  and takes those pixels out of the target; it also scores gold with the harness's band.
+  `--init <run>` fine-tunes. `export-js.py <run> --out <dir>` exports a trial without touching
+  the shipped model; `run-gold.mjs --app --cutout-model <dir>` scores it.
+- Queued after r3 (`training/data/occlude-queue.log`): a crash test of `--resume`, then
+  v5-occlude (v1-pipeline fine-tuned with things in front, 1500 steps), its trial export, and
+  the app path scored with and without the band. Adopt it (`export-js.py v5-occlude`) only if
+  it is better with the band and no worse without.

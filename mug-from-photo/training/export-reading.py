@@ -6,7 +6,10 @@ input channel (the cut-out mask), a global average, and two fully connected laye
 JSON names where each output sits (tilt, base and rim points, profile, handle). Also writes a
 reference input and output for the test.
 
-    mug-from-photo/training/.venv/bin/python mug-from-photo/training/export-reading.py <run name>
+    mug-from-photo/training/.venv/bin/python mug-from-photo/training/export-reading.py <run name> [--out <dir>]
+
+--out writes the model somewhere else (a trial, scored with eval/run-gold.mjs --app --learned
+--reading-model <dir>) and leaves the shipped model and the test's reference alone.
 """
 
 import base64
@@ -41,6 +44,7 @@ def linear(module, act, w):
 
 def main():
     name = sys.argv[1]
+    out = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else APP_MODEL
     run = HERE / "runs" / name
     metrics = run / "metrics.json"
     size = json.loads(metrics.read_text())["args"].get("input", 224) if metrics.exists() else 224
@@ -58,9 +62,12 @@ def main():
         "head": [linear(net.head[0], "hardswish", w), linear(net.head[3], None, w)],
         "outputs": slices,
     }
-    APP_MODEL.mkdir(parents=True, exist_ok=True)
-    (APP_MODEL / "model.json").write_text(json.dumps(graph))
-    np.concatenate(w.chunks).astype("<f2").tofile(APP_MODEL / "model.bin")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "model.json").write_text(json.dumps(graph))
+    np.concatenate(w.chunks).astype("<f2").tofile(out / "model.bin")
+    if out != APP_MODEL:
+        print(f"{out / 'model.bin'}: {(out / 'model.bin').stat().st_size / 1e6:.2f} MB, {tr.N_OUT} outputs (a trial: the shipped model is unchanged)")
+        return
 
     g = torch.Generator().manual_seed(1)
     x = torch.rand(1, 4, 96, 96, generator=g)

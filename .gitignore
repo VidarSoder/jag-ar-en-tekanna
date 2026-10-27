@@ -11,3 +11,7 @@ mug-from-photo/dist/
 
 # hand-made reference mugs: the check pictures are made again by eval/handmade/make-mug.mjs
 mug-from-photo/eval/handmade/mugs/*/*.png
+
+# training checkpoints (train-cutout.py --resume): large and remade by every run
+mug-from-photo/training/runs/*/checkpoint.pt
+mug-from-photo/training/runs/*/*.tmp

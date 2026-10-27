@@ -3,7 +3,10 @@ into the convolutions) and the weights as one float32 file, read by
 app/src/reading/cutout-net.js. Also writes a reference input and output, so a test can
 check that the JavaScript gives the same answer as PyTorch.
 
-    mug-from-photo/training/.venv/bin/python mug-from-photo/training/export-js.py <run name>
+    mug-from-photo/training/.venv/bin/python mug-from-photo/training/export-js.py <run name> [--out <dir>]
+
+--out writes the model somewhere else (a trial, scored with eval/run-gold.mjs --app
+--cutout-model <dir>) and leaves the shipped model and the test's reference alone.
 """
 
 import base64
@@ -81,6 +84,7 @@ def separable(seq, w):
 
 def main():
     name = sys.argv[1]
+    out = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else APP_MODEL
     net = CutoutNet(pretrained=False)
     net.load_state_dict(torch.load(HERE / "runs" / name / "model.pt", map_location="cpu"))
     net.eval()
@@ -92,9 +96,12 @@ def main():
         "decoder": {"up16": separable(net.up16, w), "up8": separable(net.up8, w), "up4": separable(net.up4, w), "up2": separable(net.up2, w)},
         "head": conv_bn(net.head, None, None, w),
     }
-    APP_MODEL.mkdir(parents=True, exist_ok=True)
-    (APP_MODEL / "model.json").write_text(json.dumps(graph))
-    np.concatenate(w.chunks).astype("<f4").tofile(APP_MODEL / "model.bin")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "model.json").write_text(json.dumps(graph))
+    np.concatenate(w.chunks).astype("<f4").tofile(out / "model.bin")
+    if out != APP_MODEL:
+        print(f"{out / 'model.bin'}: {(out / 'model.bin').stat().st_size / 1e6:.2f} MB (a trial: the shipped model is unchanged)")
+        return
 
     # A reference: a small fixed input and PyTorch's output, for the JavaScript test.
     g = torch.Generator().manual_seed(1)
