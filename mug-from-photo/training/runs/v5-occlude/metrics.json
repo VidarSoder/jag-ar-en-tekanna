@@ -1,0 +1,107 @@
+{
+ "name": "v5-occlude",
+ "args": {
+  "name": "v5-occlude",
+  "steps": 1500,
+  "batch": 32,
+  "lr": 0.001,
+  "seed": 7,
+  "synth_share": 0.5,
+  "max_hidden": 0.4,
+  "max_synth": 4000,
+  "occlude": 0.35,
+  "init": "v1-pipeline",
+  "resume": false
+ },
+ "trainingPhotos": 376,
+ "syntheticPhotos": 3807,
+ "heldOutSynthetic": 193,
+ "bestGoldIou": 0.9591,
+ "bestScore": 0.9297,
+ "bestScoreIs": "mean of gold and gold with a band",
+ "perGold": {
+  "brown-square-handle": 0.9461,
+  "tiki-relief": 0.9812,
+  "brown-relief": 0.9823,
+  "yellow-tall": 0.9733,
+  "mustard-tall": 0.9549,
+  "silver-tapered": 0.966,
+  "blue-floral": 0.9223,
+  "pink-floral": 0.9312,
+  "bird-floral": 0.9313,
+  "reed-floral": 0.9352,
+  "pink-ruler": 0.9465,
+  "enamel-blue-rim": 0.9608,
+  "ibm": 0.9785,
+  "blue-onion": 0.9581,
+  "white-on-white": 0.9576,
+  "white-signature": 0.9658,
+  "moomin-stripes-a": 0.9696,
+  "moomin-stripes-b": 0.96,
+  "pale-blue-table": 0.9646,
+  "diner-dark": 0.9448,
+  "raa-dark": 0.9718,
+  "diner-shadow": 0.9688,
+  "white-wood": 0.9656,
+  "blue-high-angle": 0.9625,
+  "white-high-angle": 0.9784
+ },
+ "history": [
+  {
+   "step": 250,
+   "loss": 0.1662,
+   "goldIou": 0.9466,
+   "goldBandIou": 0.8777,
+   "heldOutSynthIou": 0.8647,
+   "seconds": 328.9
+  },
+  {
+   "step": 500,
+   "loss": 0.1007,
+   "goldIou": 0.951,
+   "goldBandIou": 0.8915,
+   "heldOutSynthIou": 0.9111,
+   "seconds": 694.1
+  },
+  {
+   "step": 750,
+   "loss": 0.0664,
+   "goldIou": 0.9598,
+   "goldBandIou": 0.8972,
+   "heldOutSynthIou": 0.9192,
+   "seconds": 1147.9
+  },
+  {
+   "step": 1000,
+   "loss": 0.0667,
+   "goldIou": 0.9541,
+   "goldBandIou": 0.8994,
+   "heldOutSynthIou": 0.9215,
+   "seconds": 1602.7
+  },
+  {
+   "step": 1250,
+   "loss": 0.0794,
+   "goldIou": 0.9591,
+   "goldBandIou": 0.9003,
+   "heldOutSynthIou": 0.9261,
+   "seconds": 2132.4
+  },
+  {
+   "step": 1500,
+   "loss": 0.083,
+   "goldIou": 0.9579,
+   "goldBandIou": 0.8995,
+   "heldOutSynthIou": 0.9258,
+   "seconds": 2558.1
+  }
+ ],
+ "timings": {
+  "data": 36.8,
+  "train": 2558.2,
+  "export": 1.2,
+  "total": 2596.5
+ },
+ "onnxBytes": 831743,
+ "device": "mps"
+}
