@@ -13,7 +13,7 @@
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="src/style.css">
 <link rel="stylesheet" href="src/about.css">
-<script type="application/json" id="numbers" data-made="2026-10-27T11:49:05.623Z">{"model":{"run":"v1-pipeline","input":256,"parameters":201377,"bytes":805508},"training":{"steps":2000,"batch":32,"learningRate":0.003,"realPhotos":93,"syntheticPhotos":0,"syntheticShare":0,"realPasses":688,"syntheticPasses":0,"seconds":5267,"device":"mps","goldIou":0.9504},"labels":{"commons":{"all":627,"accepted":287,"rejected":336},"lvis":{"all":97,"accepted":51,"rejected":46},"openverse":{"all":295,"accepted":73,"rejected":218}},"pool":{"real":411,"synthetic":6000},"reading":[{"run":"reading-r1","steps":null,"tilt":3.14,"profile":0.0946,"above":3,"aboveOf":3},{"run":"reading-r2","steps":12000,"tilt":3.6,"profile":0.1672,"above":3,"aboveOf":3}],"variants":[{"series":"app","label":"Appen idag: utskärningsmodellen, sedan passningen","read":24,"of":25,"iou":0.8656},{"series":"cutout:cutouts-v1-pipeline","label":"Utskärningsmodell v1-pipeline, sedan passningen","read":21,"of":25,"iou":0.7794},{"series":"cutout:cutouts-v2a-synth","label":"Utskärningsmodell v2a-synth, sedan passningen","read":21,"of":25,"iou":0.7838},{"series":"cutout:cutouts-v2b-reviewed","label":"Utskärningsmodell v2b-reviewed, sedan passningen","read":21,"of":25,"iou":0.7722},{"series":"hint:reading-r1±8:cutout:cutouts-v1-pipeline","label":"Utskärning v1-pipeline, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":21,"of":25,"iou":0.7815},{"series":"fit-on-gold-cutout","label":"Passningen på facitmasken","read":24,"of":25,"iou":0.9132},{"series":"hint:reading-r1±8:fit-on-gold-cutout","label":"Facitmasken, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":24,"of":25,"iou":0.915},{"series":"reading:reading-r1:gold","label":"Facitmasken, läsmodellen reading-r1 ensam (ingen passning)","read":24,"of":25,"iou":0.7266},{"series":"full","label":"Utan modell: egna utskärningar efter färg och kanter","read":12,"of":25,"iou":0.4066}],"reviews":{"count":1018,"model":"DeepSeek v4.1 flash"},"steps":{"example":{"id":"metal-handle-right","label":"Metallmugg, handtag till höger","credit":"upphovsperson anges inte på Commons","license":"CC BY 4.0","source":"https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-1).jpg"},"photo":{"original":[960,1019],"read":[482,512]},"cutout":{"pixels":73653,"of":246784},"shape":{"tiltDeg":10.6,"profilePoints":16,"fitRms":0.0088},"handle":{"kind":"ear","points":6},"model":{"triangles":36024,"sizeMm":{"x":80,"y":64.8,"z":66.5}}},"backbone":{"name":"MobileNetV3-Small","weights":"IMAGENET1K_V1","recipe":"https://github.com/pytorch/vision/tree/main/references/classification#mobilenetv3-large--small","original":{"parameters":2542856,"fileMB":9.829,"gflops":0.057,"classes":1000,"input":224,"imagenetTop1":67.668,"stages":13},"cutout":{"parameters":204105,"encoderParameters":190520,"decoderParameters":13585,"stagesKept":9,"input":256,"outputs":"one value per pixel: mug or not"}},"tokens":{"since":"2026-10-26","requests":3498,"fresh":5972948,"reread":713963886,"written":4984523,"thinking":3605459,"total":724921357,"models":[{"id":"claude-opus-5-5","name":"Claude Opus 5.5","requests":1883,"fresh":5071495,"reread":713651694,"written":1997132,"thinking":708210,"total":720720321},{"id":"deepseek-v4.1-flash","name":"DeepSeek v4.1 flash","requests":1615,"fresh":901453,"reread":312192,"written":2987391,"thinking":2897249,"total":4201036}],"tasks":[{"name":"Granska masker","requests":1018,"total":3430556},{"name":"Sålla nya foton","requests":593,"total":759302},{"name":"Prov av uppkopplingen","requests":3,"total":6853},{"name":"Skriva sökfrågor","requests":1,"total":4325}]},"gold":{"photos":25,"rig":23,"meshes":5},"results":{"read":24,"of":25,"iou":0.8656,"ms":1058},"rig":{"read":12,"of":13,"refused":0,"refusals":3},"sizes":{"code":{"raw":179245,"gz":66803},"model":{"raw":811356,"gz":756678},"fonts":{"raw":38800,"gz":38844},"examples":{"raw":553496,"gz":553417}}}</script>
+<script type="application/json" id="numbers" data-made="2026-10-27T12:43:53.323Z">{"model":{"run":"v1-pipeline","input":256,"parameters":201377,"bytes":805508},"training":{"steps":2000,"batch":32,"learningRate":0.003,"realPhotos":93,"syntheticPhotos":0,"syntheticShare":0,"realPasses":688,"syntheticPasses":0,"seconds":5267,"device":"mps","goldIou":0.9504},"labels":{"commons":{"all":627,"accepted":287,"rejected":336},"lvis":{"all":97,"accepted":51,"rejected":46},"openverse":{"all":295,"accepted":73,"rejected":218}},"pool":{"real":411,"synthetic":6000},"reading":[{"run":"reading-r1","steps":null,"tilt":3.14,"profile":0.0946,"above":3,"aboveOf":3},{"run":"reading-r2","steps":12000,"tilt":3.6,"profile":0.1672,"above":3,"aboveOf":3}],"variants":[{"series":"app","label":"Appen idag: utskärningsmodellen, sedan passningen","read":24,"of":25,"iou":0.8656},{"series":"cutout:cutouts-v1-pipeline","label":"Utskärningsmodell v1-pipeline, sedan passningen","read":21,"of":25,"iou":0.7794},{"series":"cutout:cutouts-v2a-synth","label":"Utskärningsmodell v2a-synth, sedan passningen","read":21,"of":25,"iou":0.7838},{"series":"cutout:cutouts-v2b-reviewed","label":"Utskärningsmodell v2b-reviewed, sedan passningen","read":21,"of":25,"iou":0.7722},{"series":"hint:reading-r1±8:cutout:cutouts-v1-pipeline","label":"Utskärning v1-pipeline, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":21,"of":25,"iou":0.7815},{"series":"fit-on-gold-cutout","label":"Passningen på facitmasken","read":24,"of":25,"iou":0.9132},{"series":"hint:reading-r1±8:fit-on-gold-cutout","label":"Facitmasken, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":24,"of":25,"iou":0.915},{"series":"reading:reading-r1:gold","label":"Facitmasken, läsmodellen reading-r1 ensam (ingen passning)","read":24,"of":25,"iou":0.7266},{"series":"full","label":"Utan modell: egna utskärningar efter färg och kanter","read":12,"of":25,"iou":0.4066}],"reviews":{"count":1018,"model":"DeepSeek v4.1 flash"},"steps":{"example":{"id":"metal-handle-right","label":"Metallmugg, handtag till höger","credit":"upphovsperson anges inte på Commons","license":"CC BY 4.0","source":"https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-1).jpg"},"photo":{"original":[960,1019],"read":[482,512]},"cutout":{"pixels":73653,"of":246784},"shape":{"tiltDeg":10.6,"profilePoints":16,"fitRms":0.0088},"handle":{"kind":"ear","points":6},"model":{"triangles":36024,"sizeMm":{"x":80,"y":64.8,"z":66.5}}},"backbone":{"name":"MobileNetV3-Small","weights":"IMAGENET1K_V1","recipe":"https://github.com/pytorch/vision/tree/main/references/classification#mobilenetv3-large--small","original":{"parameters":2542856,"fileMB":9.829,"gflops":0.057,"classes":1000,"input":224,"imagenetTop1":67.668,"stages":13},"cutout":{"parameters":204105,"encoderParameters":190520,"decoderParameters":13585,"stagesKept":9,"input":256,"outputs":"one value per pixel: mug or not"}},"tokens":{"since":"2026-10-26","requests":3581,"fresh":6814356,"reread":764075382,"written":5087056,"thinking":3643530,"total":775976794,"models":[{"id":"claude-opus-5-5","name":"Claude Opus 5.5","requests":1966,"fresh":5912903,"reread":763763190,"written":2099665,"thinking":746281,"total":771775758},{"id":"deepseek-v4.1-flash","name":"DeepSeek v4.1 flash","requests":1615,"fresh":901453,"reread":312192,"written":2987391,"thinking":2897249,"total":4201036}],"tasks":[{"name":"Granska masker","requests":1018,"total":3430556},{"name":"Sålla nya foton","requests":593,"total":759302},{"name":"Prov av uppkopplingen","requests":3,"total":6853},{"name":"Skriva sökfrågor","requests":1,"total":4325}]},"gold":{"photos":25,"rig":23,"meshes":5},"results":{"read":24,"of":25,"iou":0.8656,"ms":1058},"rig":{"read":12,"of":13,"refused":0,"refusals":3},"sizes":{"code":{"raw":197112,"gz":72849},"model":{"raw":811356,"gz":756678},"fonts":{"raw":38800,"gz":38844},"examples":{"raw":553496,"gz":553417}}}</script>
 </head>
 <body class="about">
 <header class="top">
@@ -21,7 +21,7 @@
     <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path class="cup" d="M9 10h11v9a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM20 13h1.5a3 3 0 0 1 0 6H20"/><circle class="eye" cx="12.7" cy="15.2" r="1.15"/><circle class="eye" cx="16.3" cy="15.2" r="1.15"/><path class="zig" d="M12.6 19.3h3.8"/></svg>
     <div>
       <span class="name">SeeMugg</span>
-      <p class="motto">”Mugg. Inte mugg.” <cite>fritt efter Jian-Yang</cite></p>
+      <p class="motto">Mugg eller inte mugg – det är frågan.</p>
     </div>
   </a>
   <nav class="menu" aria-label="Meny">
@@ -120,23 +120,23 @@
 
   <section id="tokens">
     <h2>Vad det har kostat i tokens</h2>
-    <p>Varje anrop till en språkmodell bokförs med exakt de siffror leverantören skickade tillbaka, i en hashkedjad liggare som bara kan växa. Inget är uppskattat. Från 26 oktober 2026 till 27 oktober 2026 kl. 12:49:</p>
+    <p>Varje anrop till en språkmodell bokförs med exakt de siffror leverantören skickade tillbaka, i en hashkedjad liggare som bara kan växa. Inget är uppskattat. Från 26 oktober 2026 till 27 oktober 2026 kl. 13:43:</p>
     <div class="stats">
-      <div class="stat"><b>724,9 milj.</b><span>tokens totalt</span></div>
-      <div class="stat"><b>3 498</b><span>anrop</span></div>
+      <div class="stat"><b>776,0 milj.</b><span>tokens totalt</span></div>
+      <div class="stat"><b>3 581</b><span>anrop</span></div>
     </div>
     <table>
       <tr><th scope="col">Modell</th><th scope="col">Anrop</th><th scope="col">Tokens</th></tr>
-      <tr><th scope="row">Claude Opus 5.5<small>Skrev appen, träningen och den här sidan</small></th><td>1 883</td><td>720,7 milj.</td></tr>
+      <tr><th scope="row">Claude Opus 5.5<small>Skrev appen, träningen och den här sidan</small></th><td>1 966</td><td>771,8 milj.</td></tr>
       <tr><th scope="row">DeepSeek v4.1 flash<small>Sållade och granskade träningsbilderna</small></th><td>1 615</td><td>4,2 milj.</td></tr>
     </table>
     <p>Nästan allt Claude Opus 5.5 läser är samtalet hittills: varje anrop läser om det från en cache, vilket är snabbare och billigare än att läsa det på nytt. Det som faktiskt skrevs är en liten del.</p>
     <table>
       <tr><th scope="col">Slag</th><th scope="col">Tokens</th></tr>
-      <tr><th scope="row">Nytt in (frågor, filer, svar från verktyg)</th><td>5,1 milj.</td></tr>
-      <tr><th scope="row">Återläst ur cachen</th><td>713,7 milj.</td></tr>
-      <tr><th scope="row">Skrivet (kod, text, verktygsanrop)</th><td>2,0 milj.</td></tr>
-      <tr><th scope="row">– varav tänkande</th><td>708 210</td></tr>
+      <tr><th scope="row">Nytt in (frågor, filer, svar från verktyg)</th><td>5,9 milj.</td></tr>
+      <tr><th scope="row">Återläst ur cachen</th><td>763,8 milj.</td></tr>
+      <tr><th scope="row">Skrivet (kod, text, verktygsanrop)</th><td>2,1 milj.</td></tr>
+      <tr><th scope="row">– varav tänkande</th><td>746 281</td></tr>
     </table>
     <p>DeepSeek per uppgift:</p>
     <table>
@@ -152,7 +152,7 @@
     <h2>Storlek</h2>
     <table>
       <tr><th scope="col">Del</th><th scope="col">På disk</th><th scope="col">Komprimerad</th></tr>
-      <tr><th scope="row">All kod (sidan och bakgrundstråden)</th><td>175 kB</td><td>65 kB</td></tr>
+      <tr><th scope="row">All kod (sidan och bakgrundstråden)</th><td>192 kB</td><td>71 kB</td></tr>
       <tr><th scope="row">Utskärningsmodellen</th><td>792 kB</td><td>739 kB</td></tr>
       <tr><th scope="row">Typsnitt (Instrument Serif)</th><td>38 kB</td><td>38 kB</td></tr>
       <tr><th scope="row">Exempelfoton</th><td>541 kB</td><td>540 kB</td></tr>
@@ -187,9 +187,15 @@
   </section>
 </main>
 <footer class="foot">
-  <p class="foot-name"><svg class="mini" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M9 10h11v9a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM20 13h1.5a3 3 0 0 1 0 6H20"/></svg>SeeMugg</p>
-  <p class="local"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Allt sker i din webbläsare. Fotot lämnar aldrig din dator.</p>
-  <a class="refs" href="hur-funkar-det.html#kallor">Källor och licenser</a>
+  <ul class="facts">
+    <li>Från foto till 3D på under 3,5&nbsp;MB</li>
+    <li>Tränad på öppen data</li>
+    <li>Fotot lämnar aldrig din dator</li>
+  </ul>
+  <nav class="links" aria-label="Mer">
+    <a href="https://github.com/VidarSoder/jag-ar-en-tekanna" rel="noopener" target="_blank"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Källkod på GitHub</a>
+    <a href="hur-funkar-det.html#kallor">Källor och licenser</a>
+  </nav>
 </footer>
 </body>
 </html>
