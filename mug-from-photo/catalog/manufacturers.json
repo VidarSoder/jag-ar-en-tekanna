@@ -1,0 +1,532 @@
+{
+  "about": "Makers of mugs and cups. Every fact comes from a cited page; unknown is null. Written by research sessions; see README.md.",
+  "manufacturers": [
+    {
+      "id": "iittala",
+      "name": "Iittala",
+      "country": "FI",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "porcelain",
+        "glass"
+      ],
+      "website": "https://iittala.com",
+      "knownFor": [
+        "Teema",
+        "Taika",
+        "Origo"
+      ],
+      "sources": [
+        {
+          "url": "https://iittala.com/en-gb/products/teema-mug-0-3l-light-lilac",
+          "what": "website, materials (Vitro Porcelain), Teema"
+        }
+      ]
+    },
+    {
+      "id": "arabia",
+      "name": "Arabia",
+      "country": "FI",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "porcelain"
+      ],
+      "website": "https://www.moominarabia.com",
+      "knownFor": [
+        "Moomin",
+        "24h",
+        "Paratiisi"
+      ],
+      "sources": [
+        {
+          "url": "https://www.moominarabia.com/products/moomin-mug-0-3l-moominpappa-grey",
+          "what": "website, Moomin mugs 0.3 l and 0.4 l"
+        }
+      ]
+    },
+    {
+      "id": "rorstrand",
+      "name": "Rörstrand",
+      "country": "SE",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "porcelain"
+      ],
+      "website": "https://rorstrand.com",
+      "knownFor": [
+        "Swedish Grace",
+        "Ostindia",
+        "Mon Amie"
+      ],
+      "sources": [
+        {
+          "url": "https://royaldesign.com/eu/swedish-grace-mug-30-cl",
+          "what": "Swedish Grace mug, porcelain"
+        }
+      ]
+    },
+    {
+      "id": "hoganas-keramik",
+      "name": "Höganäs Keramik",
+      "country": "SE",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "stoneware"
+      ],
+      "website": null,
+      "knownFor": [
+        "Daga"
+      ],
+      "sources": [
+        {
+          "url": "https://royaldesign.com/us/hoganas-keramik-daga-mug-30-cl",
+          "what": "Daga mug, stoneware; sold under the Rörstrand brand on this page"
+        }
+      ]
+    },
+    {
+      "id": "libbey",
+      "name": "Libbey",
+      "country": "US",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "glass"
+      ],
+      "website": "https://shop.libbey.com",
+      "knownFor": [
+        "Gibraltar"
+      ],
+      "sources": [
+        {
+          "url": "https://chefstoys.com/products/libbey-15248-gibraltar-rocks-glass-4-1-2-oz-case-of-36-26919",
+          "what": "Gibraltar, glass, made in the USA"
+        }
+      ]
+    },
+    {
+      "id": "emma-bridgewater",
+      "name": "Emma Bridgewater",
+      "country": "GB",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "earthenware"
+      ],
+      "website": "https://www.emmabridgewater.co.uk",
+      "knownFor": [
+        "1/2 Pint Mug",
+        "Toast & Marmalade"
+      ],
+      "sources": [
+        {
+          "url": "https://www.emmabridgewater.co.uk/products/poinsettia-1-2-pint-mug",
+          "what": "earthenware, 1/2 pint mug"
+        }
+      ]
+    },
+    {
+      "id": "kinto",
+      "name": "Kinto",
+      "country": "JP",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "porcelain",
+        "glass",
+        "borosilicate-glass",
+        "stainless-steel",
+        "plastic"
+      ],
+      "website": "https://www.kinto-usa.com",
+      "knownFor": [
+        "MUI",
+        "CAST",
+        "KRONOS",
+        "TO GO TUMBLER",
+        "BONBO"
+      ],
+      "sources": [
+        {
+          "url": "https://www.kinto-usa.com/products/21178",
+          "what": "MUI porcelain made in Japan; CAST and KRONOS heat-resistant glass; TO GO TUMBLER stainless steel"
+        }
+      ]
+    },
+    {
+      "id": "hario",
+      "name": "Hario",
+      "country": "JP",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "borosilicate-glass",
+        "porcelain"
+      ],
+      "website": "https://www.hario-usa.com",
+      "knownFor": [
+        "Barrel glass mug",
+        "Can glass mug",
+        "NOTE"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hario-usa.com/products/can-glass-mug",
+          "what": "heatproof glass mugs"
+        }
+      ]
+    },
+    {
+      "id": "duralex",
+      "name": "Duralex",
+      "country": "FR",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "glass"
+      ],
+      "website": "https://www.duralex.com",
+      "knownFor": [
+        "Picardie",
+        "Gigogne"
+      ],
+      "sources": [
+        {
+          "url": "https://www.duralex.com/products/gigogne-transparent-tasse-tasses-mugs",
+          "what": "website, tempered glass, 'Origine France Garantie'"
+        }
+      ]
+    },
+    {
+      "id": "bormioli-rocco",
+      "name": "Bormioli Rocco",
+      "country": "IT",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "glass"
+      ],
+      "website": null,
+      "knownFor": [
+        "Oslo",
+        "Easy Bar"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ipib.it/en/table-complements/glasses-and-jugs/collection-oslo-and-caffeino/tempered-cappuccino-glass-oslo-bormioli-rocco-cl.-22/",
+          "what": "Oslo cappuccino glass, tempered glass"
+        },
+        {
+          "url": "https://www.webstaurantstore.com/bormioli-rocco-easy-bar-from-steelite-international-10-75-oz-glass-coffee-cup-case/5764931Q244.html",
+          "what": "Easy Bar, sold via Steelite International in the US"
+        }
+      ]
+    },
+    {
+      "id": "dart",
+      "name": "Dart Container (Solo)",
+      "country": "US",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "paper"
+      ],
+      "website": null,
+      "knownFor": [
+        "Solo hot cups",
+        "ThermoGuard"
+      ],
+      "sources": [
+        {
+          "url": "https://www.webstaurantstore.com/dart-solo-378w-2050-8-oz-white-single-sided-poly-paper-hot-cup-case/760378W.html",
+          "what": "Solo 378W paper hot cup"
+        }
+      ]
+    },
+    {
+      "id": "english-pewter-company",
+      "name": "English Pewter Company",
+      "country": "GB",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "pewter"
+      ],
+      "website": null,
+      "knownFor": [
+        "Old London tankard"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sign-maker.co.uk/old-london--pewter-tankard---brass-trim-44483-p.asp",
+          "what": "brand of the Old London pewter tankard"
+        }
+      ]
+    },
+    {
+      "id": "munktiki",
+      "name": "Munktiki",
+      "country": "US",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "stoneware"
+      ],
+      "website": "https://munktiki.com",
+      "knownFor": [
+        "tiki mugs"
+      ],
+      "sources": [
+        {
+          "url": "https://thesearchfortiki.com/tiki-mug/pohaku-poo-munktiki-limited-edition/",
+          "what": "Pohaku Po'o tiki mug, 'Munktiki 2006'"
+        }
+      ]
+    },
+    {
+      "id": "oktoberfest-munich",
+      "name": "Oktoberfest (official merchandise, Munich)",
+      "country": "DE",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "stoneware"
+      ],
+      "website": "https://shop.oktoberfest.de",
+      "knownFor": [
+        "Wiesn beer stein"
+      ],
+      "sources": [
+        {
+          "url": "https://shop.oktoberfest.de/en/Wiesn-Beer-Stein-Halbe-2025",
+          "what": "official beer stein, stoneware"
+        }
+      ]
+    },
+    {
+      "id": "riess",
+      "name": "Riess",
+      "country": "AT",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "enamel-steel"
+      ],
+      "website": "https://www.riess.at",
+      "knownFor": [
+        "Bunt Pastell",
+        "enamel mugs"
+      ],
+      "sources": [
+        {
+          "url": "https://www.riess.at/en-GB/product/0221006-mug-3-8-l",
+          "what": "enamel mug, website"
+        }
+      ]
+    },
+    {
+      "id": "falcon-enamelware",
+      "name": "Falcon Enamelware",
+      "country": "GB",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "enamel-steel"
+      ],
+      "website": "https://falconenamelware.com",
+      "knownFor": [
+        "Mug",
+        "Tumbler"
+      ],
+      "sources": [
+        {
+          "url": "https://falconenamelware.com/products/enamel-mug",
+          "what": "enamel mug"
+        }
+      ]
+    },
+    {
+      "id": "snow-peak",
+      "name": "Snow Peak",
+      "country": "JP",
+      "founded": 1958,
+      "owner": null,
+      "materials": [
+        "titanium",
+        "stainless-steel"
+      ],
+      "website": "https://snowpeak.com",
+      "knownFor": [
+        "Ti-Single 450",
+        "Ti-Double 450",
+        "Titanium Sake Cup"
+      ],
+      "sources": [
+        {
+          "url": "https://www.careofcarl.com/en/snow-peak-sake-cup-titanium",
+          "what": "'Mountaineer Yukio Yamai founded Snow Peak in 1958'"
+        },
+        {
+          "url": "https://snowpeak.com/products/ti-single-450-cup",
+          "what": "website, titanium cups"
+        }
+      ]
+    },
+    {
+      "id": "stanley",
+      "name": "Stanley",
+      "country": "US",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "stainless-steel"
+      ],
+      "website": "https://www.stanley1913.com",
+      "knownFor": [
+        "Classic Legendary Camp Mug",
+        "Stay-Hot Camp Mug"
+      ],
+      "sources": [
+        {
+          "url": "https://eu.stanley1913.com/products/classic-legendary-camp-mug-0-35-l",
+          "what": "camp mug, 18/8 stainless steel"
+        }
+      ]
+    },
+    {
+      "id": "ikea",
+      "name": "IKEA",
+      "country": "SE",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "stoneware",
+        "porcelain"
+      ],
+      "website": "https://www.ikea.com",
+      "knownFor": [
+        "DINERA",
+        "FÄRGRIK",
+        "IKEA 365+",
+        "STRIMMIG",
+        "VÄRDERA"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ikea.com/gb/en/p/dinera-mug-dark-grey-30362820/",
+          "what": "website; stoneware and feldspar porcelain mugs"
+        }
+      ]
+    },
+    {
+      "id": "wedgwood",
+      "name": "Wedgwood",
+      "country": "GB",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "bone-china"
+      ],
+      "website": "https://www.wedgwood.com",
+      "knownFor": [
+        "Wild Strawberry",
+        "Gio",
+        "Wonderlust"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wedgwood.com/en-gb/products/wild-strawberry-mug",
+          "what": "website, fine bone china"
+        }
+      ]
+    },
+    {
+      "id": "portmeirion",
+      "name": "Portmeirion",
+      "country": "GB",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "earthenware"
+      ],
+      "website": "https://www.portmeirion.co.uk",
+      "knownFor": [
+        "Botanic Garden"
+      ],
+      "sources": [
+        {
+          "url": "https://www.portmeirion.co.uk/botanic-garden-meadow-tulip-mug-azalea",
+          "what": "website, earthenware, 'Country of Manufacture: United Kingdom'"
+        }
+      ]
+    },
+    {
+      "id": "royal-doulton",
+      "name": "Royal Doulton",
+      "country": "GB",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "porcelain"
+      ],
+      "website": "https://www.royaldoulton.com",
+      "knownFor": [
+        "Coffee Studio",
+        "Pacific"
+      ],
+      "sources": [
+        {
+          "url": "https://www.royaldoulton.com/en-gb/products/coffee-studio-mug-grande",
+          "what": "website, porcelain mugs"
+        }
+      ]
+    },
+    {
+      "id": "gustavsberg",
+      "name": "Gustavsbergs Porslinsfabrik",
+      "country": "SE",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "bone-china"
+      ],
+      "website": null,
+      "knownFor": [
+        "Berså",
+        "Ribb"
+      ],
+      "sources": [
+        {
+          "url": "https://www.nordicnest.com/brands/gustavsbergs-porslinsfabrik/bersa-teacup-with-saucer-35-cl/",
+          "what": "Berså and Ribb cups, bone china (current production)"
+        }
+      ]
+    },
+    {
+      "id": "porsgrund",
+      "name": "Porsgrunds Porselænsfabrik",
+      "country": "NO",
+      "founded": null,
+      "owner": null,
+      "materials": [
+        "porcelain"
+      ],
+      "website": "https://www.porsgrund.com",
+      "knownFor": [
+        "Ellie",
+        "Spire",
+        "Natur"
+      ],
+      "sources": [
+        {
+          "url": "https://www.porsgrund.com/products/spire-gull-krus-28-cl",
+          "what": "website, porcelain"
+        }
+      ]
+    }
+  ]
+}

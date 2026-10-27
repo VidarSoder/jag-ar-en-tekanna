@@ -1,0 +1,2150 @@
+{
+  "about": "Real mugs and cups, one entry per size. Every number was read on the cited page (inch and US fl oz values converted exactly: 1 in = 25.4 mm, 1 US fl oz = 29.5735 ml, rounded to 0.1); unknown is null. 'type' is our classification of the product into types.json. A page's 'length' or 'depth' is never taken as rim diameter; it is kept in notes.",
+  "products": [
+    {
+      "id": "arabia-moomin-mug-0-3l",
+      "manufacturer": "arabia",
+      "name": "Moomin mug 0.3 l",
+      "line": "Moomin",
+      "shape": "Teema",
+      "designer": "Kaj Franck",
+      "year": null,
+      "type": "straight-mug",
+      "material": "porcelain",
+      "handle": "ear",
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 300,
+        "heightMm": 81,
+        "rimDiameterMm": 83,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 112,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://finmug.fi/en/products/moomin-mug-ancestor",
+          "what": "height, diameter, width, capacity, designer"
+        },
+        {
+          "url": "https://finmug.fi/en/products/muumimuki-rauha",
+          "what": "same size for the 1996-2002 Peace mug"
+        }
+      ],
+      "notes": "Finmug gives 'H: 8.1 cm, W: 11.2 cm, Ø: 8.3 cm, Volume 0.3L (2.6dl)' for both the Ancestor (2016-) and the Peace (1996-2002) mug; the 2.6 dl is presumably a practical fill and is not used. The brief quoted 8.0-8.1 cm and 11 cm with handle; the page says 8.1 and 11.2. Graphic designer Tove Slotte. Iittala's Teema 0.3 l (same shape) gives width 11.0 cm, height 8.1 cm, length 8.3 cm."
+    },
+    {
+      "id": "iittala-teema-mug-0-3l",
+      "manufacturer": "iittala",
+      "name": "Teema mug 0.3 l",
+      "line": "Teema",
+      "shape": null,
+      "designer": "Kaj Franck",
+      "year": 1952,
+      "type": "straight-mug",
+      "material": "porcelain",
+      "handle": "ear",
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 300,
+        "heightMm": 81,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 110,
+        "weightG": 254
+      },
+      "sources": [
+        {
+          "url": "https://iittala.com/en-gb/products/teema-mug-0-3l-light-lilac",
+          "what": "height, width, length, weight, volume, designer, year"
+        }
+      ],
+      "notes": "Page: 'Width 11.0 cm Height 8.1 cm Length 8.3 cm Weight 0.254 kg Volume 0.3 L', 'Designer Kaj Franck Since 1952', Vitro Porcelain. Width is with handle; length 8.3 cm is the body front to back (finmug gives Ø 8.3 cm for the Moomin mug on this shape)."
+    },
+    {
+      "id": "iittala-teema-mug-0-4l",
+      "manufacturer": "iittala",
+      "name": "Teema mug 0.4 l",
+      "line": "Teema",
+      "shape": null,
+      "designer": "Kaj Franck",
+      "year": 1952,
+      "type": "straight-mug",
+      "material": "porcelain",
+      "handle": "ear",
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 400,
+        "heightMm": 89,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 120,
+        "weightG": 335
+      },
+      "sources": [
+        {
+          "url": "https://iittala.com/en-gb/products/teema-mug-0-4l-white",
+          "what": "height, width, length, weight, volume, designer, year"
+        }
+      ],
+      "notes": "Page: 'Width 12.0 cm Height 8.9 cm Length 9.4 cm Weight 0.335 kg Volume 0.4 L'. Length 9.4 cm is the body front to back. The Moomin 0.4 l mugs use this shape."
+    },
+    {
+      "id": "iittala-teema-cup-0-22l",
+      "manufacturer": "iittala",
+      "name": "Teema cup 0.22 l",
+      "line": "Teema",
+      "shape": null,
+      "designer": "Kaj Franck",
+      "year": 1952,
+      "type": "teacup",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 220,
+        "heightMm": 61,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 105,
+        "weightG": 198
+      },
+      "sources": [
+        {
+          "url": "https://iittala.com/en-gb/products/teema-cup-0-22-l-white",
+          "what": "height, width, length, weight, volume"
+        }
+      ],
+      "notes": "Page: 'Width 10.5 cm Height 6.1 cm Length 8.0 cm Weight 0.198 kg Volume 0.22 L'. Length 8.0 cm is the body front to back."
+    },
+    {
+      "id": "iittala-teema-cup-0-4l",
+      "manufacturer": "iittala",
+      "name": "Teema cup 0.4 l",
+      "line": "Teema",
+      "shape": null,
+      "designer": "Kaj Franck",
+      "year": 1952,
+      "type": "latte-cup",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 400,
+        "heightMm": 77,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 128,
+        "weightG": 360
+      },
+      "sources": [
+        {
+          "url": "https://iittala.com/en-gb/products/teema-cup-0-4-l-white",
+          "what": "height, width, length, weight; capacity from the product name"
+        }
+      ],
+      "notes": "Page: 'Width 12.8 cm Height 7.7 cm Length 10.1 cm Weight 0.36 kg'; the 0.4 l is the product name ('Teema cup 0,4 L'). Length 10.1 cm is the body front to back. A wide cup with saucer, classed here as latte-cup."
+    },
+    {
+      "id": "iittala-teema-espresso-cup-0-1l",
+      "manufacturer": "iittala",
+      "name": "Teema espresso cup 0.1 l",
+      "line": "Teema",
+      "shape": null,
+      "designer": "Kaj Franck",
+      "year": 1952,
+      "type": "espresso-cup",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 100,
+        "heightMm": 55,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 85,
+        "weightG": 130
+      },
+      "sources": [
+        {
+          "url": "https://iittala.com/en-gb/products/teema-espresso-cup-0-1-l-white",
+          "what": "height, width, length, weight; capacity from the product name"
+        }
+      ],
+      "notes": "Page: 'Width 8.5 cm Height 5.5 cm Length 6.7 cm Weight 0.13 kg'; 0.1 l is the product name. Length 6.7 cm is the body front to back."
+    },
+    {
+      "id": "iittala-taika-mug-0-4l",
+      "manufacturer": "iittala",
+      "name": "Taika mug 0.4 l",
+      "line": "Taika",
+      "shape": null,
+      "designer": "Klaus Haapaniemi",
+      "year": 2006,
+      "type": "tall-mug",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 400,
+        "heightMm": 116,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 120,
+        "weightG": 358
+      },
+      "sources": [
+        {
+          "url": "https://iittala.com/en-gb/products/taika-mug-0-4l-white",
+          "what": "height, width, length, weight, volume, designer, year"
+        }
+      ],
+      "notes": "Page: 'Width 12.0 cm Height 11.6 cm Length 9.1 cm Weight 0.358 kg Volume 0.4 L', 'Designer Klaus Haapaniemi Since 2006' (the decoration; the shape is by Heikki Orvola per the Taika 0.3 l pages). Length 9.1 cm is the body front to back."
+    },
+    {
+      "id": "iittala-taika-mug-0-3l",
+      "manufacturer": "iittala",
+      "name": "Taika mug 0.3 l",
+      "line": "Taika",
+      "shape": null,
+      "designer": "Klaus Haapaniemi",
+      "year": 2006,
+      "type": "tall-mug",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 300,
+        "heightMm": 100,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 102,
+        "weightG": 243
+      },
+      "sources": [
+        {
+          "url": "https://iittala.com/en-gb/products/taika-mug-0-3l-white",
+          "what": "height, width, length, weight, volume"
+        }
+      ],
+      "notes": "Page: 'Width 10.2 cm Height 10.0 cm Length 7.7 cm Weight 0.243 kg Volume 0.3 L'. Length 7.7 cm is the body front to back."
+    },
+    {
+      "id": "iittala-taika-espresso-cup-0-1l",
+      "manufacturer": "iittala",
+      "name": "Taika espresso cup 0.1 l",
+      "line": "Taika",
+      "shape": null,
+      "designer": "Klaus Haapaniemi",
+      "year": 2006,
+      "type": "espresso-cup",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 100,
+        "heightMm": 62,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 80,
+        "weightG": 124
+      },
+      "sources": [
+        {
+          "url": "https://iittala.com/en-gb/products/taika-espresso-cup-0-1l-white",
+          "what": "height, width, length, weight, volume"
+        }
+      ],
+      "notes": "Page: 'Width 8.0 cm Height 6.2 cm Length 6.0 cm Weight 0.124 kg Volume 0.1 L'. Length 6.0 cm is the body front to back."
+    },
+    {
+      "id": "iittala-taika-cappuccino-cup-0-2l",
+      "manufacturer": "iittala",
+      "name": "Taika coffee/cappuccino cup 0.2 l",
+      "line": "Taika",
+      "shape": null,
+      "designer": "Klaus Haapaniemi",
+      "year": 2006,
+      "type": "cappuccino-cup",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 200,
+        "heightMm": 66,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 110,
+        "weightG": 198
+      },
+      "sources": [
+        {
+          "url": "https://iittala.com/en-gb/products/taika-coffee-cappuccino-cup-0-2l-white",
+          "what": "height, width, length, weight, volume"
+        }
+      ],
+      "notes": "Page: 'Width 11.0 cm Height 6.6 cm Length 9.1 cm Weight 0.198 kg Volume 0.2 L'. Length 9.1 cm is the body front to back."
+    },
+    {
+      "id": "iittala-origo-mug-0-4l",
+      "manufacturer": "iittala",
+      "name": "Origo mug 0.4 l",
+      "line": "Origo",
+      "shape": null,
+      "designer": "Alfredo Häberli",
+      "year": 1999,
+      "type": "straight-mug",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 400,
+        "heightMm": 95,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 120,
+        "weightG": 272
+      },
+      "sources": [
+        {
+          "url": "https://iittala.com/en-gb/products/origo-mug-0-4l-beige",
+          "what": "height, width, length, weight, volume, designer, year"
+        }
+      ],
+      "notes": "Page: 'Width 12.0 cm Height 9.5 cm Length 9.3 cm Weight 0.272 kg Volume 0.4 L', 'Designer Alfredo Häberli Since 1999'. Length 9.3 cm is the body front to back."
+    },
+    {
+      "id": "rorstrand-swedish-grace-mug-30cl",
+      "manufacturer": "rorstrand",
+      "name": "Swedish Grace mug 30 cl",
+      "line": "Swedish Grace",
+      "shape": null,
+      "designer": "Adelborg/Törnell/Barolo",
+      "year": null,
+      "type": "straight-mug",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 300,
+        "heightMm": 90,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 115,
+        "weightG": 202
+      },
+      "sources": [
+        {
+          "url": "https://royaldesign.com/eu/swedish-grace-mug-30-cl",
+          "what": "capacity, height, width, length, weight, designer"
+        }
+      ],
+      "notes": "Royal Design: volume 30.0 cl, height 9 cm / 90 mm, width 115 mm, length 90 mm, weight 202 g, designer 'Adelborg/Törnell/Barolo', item 322194. Length 90 mm is the body front to back. The page says made in India in one place and Indonesia in another. Type is our classification."
+    },
+    {
+      "id": "hoganas-keramik-daga-mug-30cl",
+      "manufacturer": "hoganas-keramik",
+      "name": "Daga mug 30 cl",
+      "line": "Daga",
+      "shape": null,
+      "designer": "Alexandra Nilasdotter",
+      "year": null,
+      "type": "tall-mug",
+      "material": "stoneware",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 300,
+        "heightMm": 110,
+        "rimDiameterMm": 85,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://royaldesign.com/us/hoganas-keramik-daga-mug-30-cl",
+          "what": "capacity, height, diameter, designer"
+        }
+      ],
+      "notes": "Royal Design: 30 cl, height 11 cm, diameter 8.5 cm, stoneware, item 336286. Whether it has a handle is not stated."
+    },
+    {
+      "id": "libbey-gibraltar-cortado-4-5oz",
+      "manufacturer": "libbey",
+      "name": "Gibraltar cortado / rocks glass 4.5 oz (15248)",
+      "line": "Gibraltar",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "cortado-glass",
+      "material": "glass",
+      "handle": "none",
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 133.1,
+        "heightMm": 79.4,
+        "rimDiameterMm": 76.2,
+        "baseDiameterMm": 54.0,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://greatinfusions.com/gibraltar-glass-cortado-4-5oz/",
+          "what": "capacity, height, top and base diameter"
+        },
+        {
+          "url": "https://chefstoys.com/products/libbey-15248-gibraltar-rocks-glass-4-1-2-oz-case-of-36-26919",
+          "what": "same values as Libbey 15248 rocks glass"
+        }
+      ],
+      "notes": "Both pages: 4 1/2 oz, height 3 1/8 in, top diameter 3 in, bottom diameter 2 1/8 in (US fl oz and inches, converted). Sold as a cortado glass and as the 15248 rocks glass; DuraTuff tempered glass."
+    },
+    {
+      "id": "emma-bridgewater-half-pint-mug",
+      "manufacturer": "emma-bridgewater",
+      "name": "1/2 Pint Mug",
+      "line": "1/2 Pint Mug",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "straight-mug",
+      "material": "earthenware",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 300,
+        "heightMm": 90,
+        "rimDiameterMm": 80,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 120,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.emmabridgewater.co.uk/products/poinsettia-1-2-pint-mug",
+          "what": "height, width, diameter, capacity"
+        }
+      ],
+      "notes": "Page: 'Height 9cm Width 12cm Diameter 8cm Capacity 300ml', product code 1PNT040002 (Poinsettia decoration). Type is our classification."
+    },
+    {
+      "id": "emma-bridgewater-2-pint-mug",
+      "manufacturer": "emma-bridgewater",
+      "name": "2 Pint Mug",
+      "line": "2 Pint Mug",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "jumbo-mug",
+      "material": "earthenware",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 1135,
+        "heightMm": 129,
+        "rimDiameterMm": 119,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 172,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.emmabridgewater.co.uk/products/black-toast-2-pint-mug",
+          "what": "height, width, diameter, capacity"
+        }
+      ],
+      "notes": "Page: 'Height 12.9cm Width 17.2cm Diameter 11.9cm Capacity 1135ml', product code 1BLT010007 (Black Toast)."
+    },
+    {
+      "id": "emma-bridgewater-small-mug",
+      "manufacturer": "emma-bridgewater",
+      "name": "Small Mug",
+      "line": "Small Mug",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "straight-mug",
+      "material": "earthenware",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 175,
+        "heightMm": 70,
+        "rimDiameterMm": 70,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 100,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.emmabridgewater.co.uk/products/holly-small-mug-2",
+          "what": "height, width, diameter, capacity"
+        }
+      ],
+      "notes": "Page: 'Height 7cm Width 10cm Diameter 7cm Capacity 175ml', product code 1HLY020001 (Holly)."
+    },
+    {
+      "id": "emma-bridgewater-large-mug",
+      "manufacturer": "emma-bridgewater",
+      "name": "Large Mug",
+      "line": "Large Mug",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "straight-mug",
+      "material": "earthenware",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 470,
+        "heightMm": 105,
+        "rimDiameterMm": 90,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 140,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.emmabridgewater.co.uk/products/christmas-joy-large-mug",
+          "what": "height, width, diameter, capacity"
+        }
+      ],
+      "notes": "Page: 'Height 10.5cm Width 14cm Diameter 9cm Capacity 470ml', product code 1CJD010003 (Christmas Joy)."
+    },
+    {
+      "id": "emma-bridgewater-cocoa-mug",
+      "manufacturer": "emma-bridgewater",
+      "name": "Cocoa Mug",
+      "line": "Cocoa Mug",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "tall-mug",
+      "material": "earthenware",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 430,
+        "heightMm": 130,
+        "rimDiameterMm": 100,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 140,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.emmabridgewater.co.uk/products/christmas-joy-cocoa-mug-3",
+          "what": "height, width, diameter, capacity"
+        }
+      ],
+      "notes": "Page: 'Height 13cm Width 14cm Diameter 10cm Capacity 430ml', product code 1CJD010010 (Christmas Joy). Type is our classification."
+    },
+    {
+      "id": "kinto-mui-cup-90ml",
+      "manufacturer": "kinto",
+      "name": "MUI cup & saucer 90 ml",
+      "line": "MUI",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "espresso-cup",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 90,
+        "heightMm": 55,
+        "rimDiameterMm": 65,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 85,
+        "weightG": 235
+      },
+      "sources": [
+        {
+          "url": "https://www.kinto-usa.com/products/21180",
+          "what": "diameter, height, width, capacity, weight (product description)"
+        }
+      ],
+      "notes": "Page: '[Cup] φ65 x H55 x W85 mm / 90 ml approximately 235 g'. Made in Japan."
+    },
+    {
+      "id": "kinto-mui-mug-260ml",
+      "manufacturer": "kinto",
+      "name": "MUI mug 260 ml",
+      "line": "MUI",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "straight-mug",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 260,
+        "heightMm": 85,
+        "rimDiameterMm": 85,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 110,
+        "weightG": 275
+      },
+      "sources": [
+        {
+          "url": "https://www.kinto-usa.com/products/21178",
+          "what": "diameter, height, width, capacity, weight (product description)"
+        }
+      ],
+      "notes": "Page: 'φ85 x H85 x W110 mm / 260 ml approximately 275g'. Type is our classification."
+    },
+    {
+      "id": "kinto-cast-double-wall-rock-glass-250ml",
+      "manufacturer": "kinto",
+      "name": "CAST double wall rock glass 250 ml",
+      "line": "CAST",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "double-wall-glass",
+      "material": "borosilicate-glass",
+      "handle": "none",
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 250,
+        "heightMm": 80,
+        "rimDiameterMm": 90,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.kinto-usa.com/products/21430",
+          "what": "diameter, height, capacity (product description)"
+        }
+      ],
+      "notes": "Page: 'φ90 x H80 mm / 250 ml', heat-resistant glass (maximum temperature differential 120 °C), made in China."
+    },
+    {
+      "id": "kinto-kronos-double-wall-coffee-cup-250ml",
+      "manufacturer": "kinto",
+      "name": "KRONOS double wall coffee cup 250 ml",
+      "line": "KRONOS",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "double-wall-glass",
+      "material": "borosilicate-glass",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 250,
+        "heightMm": 100,
+        "rimDiameterMm": 70,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 85,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.kinto-usa.com/products/23107",
+          "what": "diameter, height, width, capacity (product title and description)"
+        }
+      ],
+      "notes": "Page: 'φ70 x H100 x W85 mm / 250 ml', heat-resistant glass."
+    },
+    {
+      "id": "kinto-to-go-tumbler-240ml",
+      "manufacturer": "kinto",
+      "name": "TO GO TUMBLER 240 ml with plug",
+      "line": "TO GO TUMBLER",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "travel-tumbler",
+      "material": "stainless-steel",
+      "handle": "none",
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 240,
+        "heightMm": 119.4,
+        "rimDiameterMm": 86.4,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": 181.4
+      },
+      "sources": [
+        {
+          "url": "https://www.kinto-usa.com/products/20431",
+          "what": "diameter, height, capacity, weight (product description)"
+        }
+      ],
+      "notes": "Page: 'φ3.4 x H4.7 in / 8 oz Approx. 0.4 lb', 'Capacity: 240ml/8oz', 18-8 stainless steel (inches and pounds converted; height includes the plug lid, diameter is the body)."
+    },
+    {
+      "id": "kinto-bonbo-straw-cup-200ml",
+      "manufacturer": "kinto",
+      "name": "BONBO straw cup 200 ml",
+      "line": "BONBO",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "childrens-mug",
+      "material": "plastic",
+      "handle": "none",
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 240,
+        "heightMm": 80,
+        "rimDiameterMm": 72,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": 70
+      },
+      "sources": [
+        {
+          "url": "https://www.kinto-usa.com/products/26380",
+          "what": "cup diameter, height, capacity, weight (product description)"
+        }
+      ],
+      "notes": "Page: '[Set] W76 x D74 x H123 mm / 200 ml | Approx. 90g [Cup] φ72 x H80 mm / 240 ml | Approx. 70g'. Sizes are the cup alone (240 ml brimful); sold as 200 ml with lid and straw. Copolyester. Children's cup with no handle."
+    },
+    {
+      "id": "kinto-cast-tea-cup-220ml",
+      "manufacturer": "kinto",
+      "name": "CAST tea cup 220 ml",
+      "line": "CAST",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "teacup",
+      "material": "borosilicate-glass",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 220,
+        "heightMm": 50,
+        "rimDiameterMm": 105,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 120,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.kinto-usa.com/products/8437",
+          "what": "diameter, height, width, capacity (product description)"
+        }
+      ],
+      "notes": "Page: 'φ105 x H50 x W120 mm / 220 ml', heat-resistant glass."
+    },
+    {
+      "id": "kinto-foris-mug-360ml",
+      "manufacturer": "kinto",
+      "name": "FORIS mug 360 ml",
+      "line": "FORIS",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "enamel-camp-mug",
+      "material": "enamel-steel",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 360,
+        "heightMm": 86.4,
+        "rimDiameterMm": 91.4,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 116.8,
+        "weightG": 136.1
+      },
+      "sources": [
+        {
+          "url": "https://www.kinto-usa.com/products/20669",
+          "what": "diameter, height, width, capacity, weight (product title and description)"
+        }
+      ],
+      "notes": "Page: 'φ3.6 x H3.4 x W4.6 in / 12.2 oz Approx. 0.3lb', 'Stainless steel (enamel coating)': enamel on stainless steel, not on carbon steel (inches and pounds converted; capacity from the title 360ml)."
+    },
+    {
+      "id": "hario-barrel-glass-mug-620ml",
+      "manufacturer": "hario",
+      "name": "\"Barrel\" glass mug HGB-620",
+      "line": null,
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "barrel-mug",
+      "material": "borosilicate-glass",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 620,
+        "heightMm": 103,
+        "rimDiameterMm": 87,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 130,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.hario-usa.com/products/barrel-glass-mug-hr-hgb-620-m",
+          "what": "size, diameter, capacity (product description)"
+        }
+      ],
+      "notes": "Page: 'Size: W 130× D 98× H 103mm Φ87mm Full capacity: 620 Milliliters'. D 98 mm is the body front to back (widest), Φ 87 mm taken as the rim. Heatproof glass, barrel-stave relief."
+    },
+    {
+      "id": "hario-can-glass-mug-450ml",
+      "manufacturer": "hario",
+      "name": "\"Can\" glass mug HGK-450",
+      "line": null,
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "tall-mug",
+      "material": "borosilicate-glass",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 450,
+        "heightMm": 132,
+        "rimDiameterMm": 66,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 107,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.hario-usa.com/products/can-glass-mug",
+          "what": "size, diameter, capacity (product description)"
+        }
+      ],
+      "notes": "Page: 'Size: W107×D73×H132mm Φ66mm Capacity: Full capacity 450 Milliliters'. Tall can-shaped glass with a handle; D 73 mm is the widest body depth."
+    },
+    {
+      "id": "hario-note-ceramic-mug-360ml",
+      "manufacturer": "hario",
+      "name": "NOTE ceramic mug NMG-360",
+      "line": "NOTE",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "bellied-mug",
+      "material": "porcelain",
+      "handle": null,
+      "rim": "turned-in",
+      "base": null,
+      "size": {
+        "capacityMl": 360,
+        "heightMm": 81,
+        "rimDiameterMm": 80,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 124,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.hario-usa.com/products/note-ceramic-mug",
+          "what": "size, diameter, capacity, shape (product description)"
+        }
+      ],
+      "notes": "Page: 'Size:W 124× D 95× H 81mm Φ80mm Full Capacity: 360 Milliliters Materials: Ceramic Made in Japan'; 'narrows toward the rim ... like a wine glass'. D 95 mm is the widest body. Material on the page is 'Ceramic'; porcelain is our nearest pick."
+    },
+    {
+      "id": "hario-glass-tea-cup-saucer-230ml",
+      "manufacturer": "hario",
+      "name": "Tea cup & saucer TCSN-1T",
+      "line": null,
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "teacup",
+      "material": "borosilicate-glass",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 230,
+        "heightMm": 55,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 115,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.hario-usa.com/products/tea-cup-saucer",
+          "what": "size, capacity (product description)"
+        }
+      ],
+      "notes": "Page: 'Size: W115 × D93 × H55mm Full Capacity: 230 Milliliters', heatproof (borosilicate) glass. D 93 mm is the body front to back (likely the rim)."
+    },
+    {
+      "id": "duralex-picardie-tumbler-25cl",
+      "manufacturer": "duralex",
+      "name": "Picardie water glass 25 cl",
+      "line": "Picardie",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "cortado-glass",
+      "material": "glass",
+      "handle": "none",
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 250,
+        "heightMm": 90,
+        "rimDiameterMm": 87,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.duralex.com/en/products/picardie-verre-a-eau-gris-25-cl-lot-de-4",
+          "what": "diameter, height; capacity from the product name"
+        }
+      ],
+      "notes": "Duralex: 'Diamètre : 8.7 cm Height: 9.0 cm', 'Water glass - Grey - 25cl'. A faceted tumbler; no tumbler type exists, cortado-glass is the nearest (it is widely used for coffee) but it is larger than a cortado."
+    },
+    {
+      "id": "duralex-gigogne-glass-22cl",
+      "manufacturer": "duralex",
+      "name": "Gigogne glass 22 cl",
+      "line": "Gigogne",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "cortado-glass",
+      "material": "glass",
+      "handle": "none",
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 220,
+        "heightMm": 77,
+        "rimDiameterMm": 80,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.duralex.com/products/le-gigogne-verre-transparent-22cl-lot-de-6",
+          "what": "diameter, height; capacity from the product name"
+        }
+      ],
+      "notes": "Duralex: 'Diamètre : 8.0 cm Hauteur : 7.7 cm', 'Verre transparent 22cl'. Stacking tumbler, tempered glass."
+    },
+    {
+      "id": "duralex-gigogne-cup-22cl",
+      "manufacturer": "duralex",
+      "name": "Gigogne cup 22 cl",
+      "line": "Gigogne",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "stacking-mug",
+      "material": "glass",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 220,
+        "heightMm": 75,
+        "rimDiameterMm": 82,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.duralex.com/products/gigogne-transparent-tasse-tasses-mugs",
+          "what": "diameter, height; capacity from the product name"
+        }
+      ],
+      "notes": "Duralex: 'Diamètre : 8.2 cm Hauteur : 7.5 cm', 'Tasse en verre transparent 22 cl', 'Tasse avec anse' (cup with handle). Gigogne means nesting/stacking."
+    },
+    {
+      "id": "bormioli-rocco-oslo-cappuccino-glass-22cl",
+      "manufacturer": "bormioli-rocco",
+      "name": "Oslo tempered cappuccino glass 22 cl",
+      "line": "Oslo",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "latte-glass",
+      "material": "glass",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 220,
+        "heightMm": 96,
+        "rimDiameterMm": 82,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ipib.it/en/table-complements/glasses-and-jugs/collection-oslo-and-caffeino/tempered-cappuccino-glass-oslo-bormioli-rocco-cl.-22/",
+          "what": "diameter, height, capacity"
+        }
+      ],
+      "notes": "IPIB: 'Diam. cm. 8,2 - h. cm. 9,6 Capacity: cl. 22', tempered glass with a steel handle. Sold for cappuccino, macchiato, tea."
+    },
+    {
+      "id": "bormioli-rocco-easy-bar-coffee-cup-10-75oz",
+      "manufacturer": "bormioli-rocco",
+      "name": "Easy Bar glass coffee cup 10.75 oz (4931Q244)",
+      "line": "Easy Bar",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "cappuccino-cup",
+      "material": "glass",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 317.9,
+        "heightMm": 95.2,
+        "rimDiameterMm": 92.1,
+        "baseDiameterMm": 47.6,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.webstaurantstore.com/bormioli-rocco-easy-bar-from-steelite-international-10-75-oz-glass-coffee-cup-case/5764931Q244.html",
+          "what": "height, top, bottom and maximum diameter, capacity"
+        }
+      ],
+      "notes": "WebstaurantStore: 'Height 3 3/4 Inches Bottom Diameter 1 7/8 Inches Maximum Diameter 4 3/4 Inches Top Diameter 3 5/8 Inches Capacity 10.75 oz', with handle, fully tempered (US units converted). Maximum diameter 120.7 mm is below the rim: a bellied cup."
+    },
+    {
+      "id": "libbey-irish-coffee-glass-8-5oz",
+      "manufacturer": "libbey",
+      "name": "Irish coffee mug 8.5 oz (5295)",
+      "line": null,
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "irish-coffee-glass",
+      "material": "glass",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 251.4,
+        "heightMm": 149.2,
+        "rimDiameterMm": 79.4,
+        "baseDiameterMm": 69.8,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.webstaurantstore.com/libbey-5295-8-5-oz-irish-glass-coffee-mug-case/5515295.html",
+          "what": "height, top, bottom and maximum diameter, capacity"
+        }
+      ],
+      "notes": "WebstaurantStore: 'Height 5 7/8 Inches Bottom Diameter 2 3/4 Inches Maximum Diameter 4 1/8 Inches Top Diameter 3 1/8 Inches Capacity 8.5 oz', with handle (US units converted). Maximum diameter 104.8 mm is the bowl; the base is the foot."
+    },
+    {
+      "id": "libbey-dimple-beer-mug-19-25oz",
+      "manufacturer": "libbey",
+      "name": "Dimple beer mug 19.25 oz (5355)",
+      "line": null,
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "dimpled-beer-mug",
+      "material": "glass",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 569.3,
+        "heightMm": 123.8,
+        "rimDiameterMm": 92.1,
+        "baseDiameterMm": 69.8,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.webstaurantstore.com/libbey-5355-19-25-oz-dimple-stein-case/5515355.html",
+          "what": "height, top, bottom and maximum diameter, capacity"
+        }
+      ],
+      "notes": "WebstaurantStore: 'Height 4 7/8 Inches Bottom Diameter 2 3/4 Inches Maximum Diameter 5 3/8 Inches Top Diameter 3 5/8 Inches Capacity 19.25 oz', with handle (US units converted). Maximum diameter 136.5 mm is the bellied body."
+    },
+    {
+      "id": "dart-solo-378w-paper-hot-cup-8oz",
+      "manufacturer": "dart",
+      "name": "Solo 378W-2050 paper hot cup 8 oz",
+      "line": "Solo",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "paper-cup",
+      "material": "paper",
+      "handle": "none",
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 236.6,
+        "heightMm": 95.2,
+        "rimDiameterMm": 79.4,
+        "baseDiameterMm": 50.8,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.webstaurantstore.com/dart-solo-378w-2050-8-oz-white-single-sided-poly-paper-hot-cup-case/760378W.html",
+          "what": "height, top and bottom diameter, capacity"
+        }
+      ],
+      "notes": "WebstaurantStore: 'Height 3 3/4 Inches Bottom Diameter 2 Inches Top Diameter 3 1/8 Inches Capacity 8 oz', single wall poly coated paper (US units converted)."
+    },
+    {
+      "id": "dart-thermoguard-dwtg8w-8oz",
+      "manufacturer": "dart",
+      "name": "ThermoGuard DWTG8W double wall paper hot cup 8 oz",
+      "line": "ThermoGuard",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "paper-cup",
+      "material": "paper",
+      "handle": "none",
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 236.6,
+        "heightMm": 95.2,
+        "rimDiameterMm": 79.4,
+        "baseDiameterMm": 55.6,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.webstaurantstore.com/dart-dwtg8w-thermoguard-8-oz-insulated-white-paper-hot-cup-case/760DWTG8W.html",
+          "what": "height, top and bottom diameter, capacity"
+        }
+      ],
+      "notes": "WebstaurantStore: 'Top Diameter: 3 1/8 Inches Bottom Diameter: 2 3/16 Inches Height: 3 3/4 Inches Capacity: 8 oz', double wall insulated (US units converted)."
+    },
+    {
+      "id": "english-pewter-company-old-london-tankard-1-pint",
+      "manufacturer": "english-pewter-company",
+      "name": "Old London pewter tankard 1 pint (PCEP025)",
+      "line": "Old London",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "tankard",
+      "material": "pewter",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 568.3,
+        "heightMm": 130,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": 300
+      },
+      "sources": [
+        {
+          "url": "https://www.sign-maker.co.uk/old-london--pewter-tankard---brass-trim-44483-p.asp",
+          "what": "capacity, height, weight, brand"
+        }
+      ],
+      "notes": "Page: 'Dimensions: 1 Pint - 130mm tall', 'Weight 0.3kg' (likely shipping weight), brass lip and base. 1 imperial pint = 568.26 ml."
+    },
+    {
+      "id": "munktiki-pohaku-poo-tiki-mug",
+      "manufacturer": "munktiki",
+      "name": "Pohaku Po'o tiki mug",
+      "line": null,
+      "shape": null,
+      "designer": null,
+      "year": 2006,
+      "type": "tiki-mug",
+      "material": "stoneware",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 709.8,
+        "heightMm": 190.5,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://thesearchfortiki.com/tiki-mug/pohaku-poo-munktiki-limited-edition/",
+          "what": "height, width, capacity"
+        }
+      ],
+      "notes": "Collector page: 'Material: Ceramic Shape: Highball Dimensions: 3¼” wide x 7½” tall Capacity Size: 24 fl. oz.', marked 'Munktiki 2006'. Width 82.6 mm is not stated as a rim diameter. Ceramic: stoneware is our nearest pick."
+    },
+    {
+      "id": "oktoberfest-wiesn-beer-stein-halbe-0-5l",
+      "manufacturer": "oktoberfest-munich",
+      "name": "Wiesn beer stein Halbe 0.5 l (2025)",
+      "line": null,
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "stein",
+      "material": "stoneware",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 500,
+        "heightMm": 129,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": 700
+      },
+      "sources": [
+        {
+          "url": "https://shop.oktoberfest.de/en/Wiesn-Beer-Stein-Halbe-2025",
+          "what": "height, weight, capacity, material"
+        }
+      ],
+      "notes": "Page: 'Height: 129 mm Weight: 0.7 kg Stoneware 85 mm 0,5 Liter' (85 mm is unlabelled, probably the diameter)."
+    },
+    {
+      "id": "oktoberfest-beer-stein-1l-2025",
+      "manufacturer": "oktoberfest-munich",
+      "name": "Oktoberfest beer stein 1 l (2025)",
+      "line": null,
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "stein",
+      "material": "stoneware",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 1000,
+        "heightMm": 210,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": 1150
+      },
+      "sources": [
+        {
+          "url": "https://shop.oktoberfest.de/en/Oktoberfest-Beer-Stein-2025",
+          "what": "height, weight, capacity, material"
+        }
+      ],
+      "notes": "Page: 'Height: 210 mm Weight: 1.15 kg Stoneware 105 mm 1 Liter' (105 mm is unlabelled, probably the diameter)."
+    },
+    {
+      "id": "riess-mug-3-8l",
+      "manufacturer": "riess",
+      "name": "Mug 3/8 l (0221-006)",
+      "line": "Bunt Pastell",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "enamel-camp-mug",
+      "material": "enamel-steel",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 375,
+        "heightMm": null,
+        "rimDiameterMm": 80,
+        "baseDiameterMm": 72,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.riess.at/en-GB/product/0221006-mug-3-8-l",
+          "what": "inner diameter, contact surface diameter, depth, volume"
+        }
+      ],
+      "notes": "Riess: 'Contact surface diameter: 7.2cm Inner diameter: 8cm Depth: 8.6cm Volume: 0.375l'. Rim is the inner diameter; 8.6 cm is the inner depth, not the outside height. Sizes in the range: ø 8, 8, 9, 11."
+    },
+    {
+      "id": "falcon-enamel-mug-350ml",
+      "manufacturer": "falcon-enamelware",
+      "name": "Mug 350 ml",
+      "line": null,
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "enamel-camp-mug",
+      "material": "enamel-steel",
+      "handle": null,
+      "rim": "rolled-bead",
+      "base": null,
+      "size": {
+        "capacityMl": 350,
+        "heightMm": 80,
+        "rimDiameterMm": 80,
+        "baseDiameterMm": 80,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://falconenamelware.com/products/enamel-mug",
+          "what": "height, rim and base diameter, capacity (product description)"
+        }
+      ],
+      "notes": "Falcon: 'Height: 8cm Rim Diameter: 8cm Base Diameter: 8cm Capacity: 350ml'. Rolled rim from the 'White with Blue rim' finish is our reading."
+    },
+    {
+      "id": "falcon-enamel-espresso-cup-150ml",
+      "manufacturer": "falcon-enamelware",
+      "name": "Espresso cup 150 ml",
+      "line": null,
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "espresso-cup",
+      "material": "enamel-steel",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 150,
+        "heightMm": 60,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://falconenamelware.com/products/espresso-cup",
+          "what": "height, capacity (product description)"
+        }
+      ],
+      "notes": "Falcon: 'Espresso Cups are 6 cm tall and hold 150 ml.'"
+    },
+    {
+      "id": "snow-peak-ti-single-450",
+      "manufacturer": "snow-peak",
+      "name": "Titanium single wall mug 450 (MG-043)",
+      "line": "Ti-Single",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "titanium-mug",
+      "material": "titanium",
+      "handle": "folding-wire",
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 450,
+        "heightMm": 91.4,
+        "rimDiameterMm": 83.8,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": 70
+      },
+      "sources": [
+        {
+          "url": "https://www.evo.com/products/227285-snow-peak-450ml-titanium-single-walled-mug",
+          "what": "diameter, height, capacity, weight"
+        },
+        {
+          "url": "https://hinata.me/item/6508",
+          "what": "model MG-043R, weight 70 g, capacity 450 ml"
+        }
+      ],
+      "notes": "evo: 'Dimensions: Diameter 3.3\" x Height 3.6\"', 'Capacity: 15.2oz Weight: 2.4oz', 'Foldable Handles' (inches converted; 15.2 US fl oz = 449.5 ml, the name says 450 ml). hinata gives 重さ 70g (evo's 2.4 oz is 68 g) and 材質 ステンレス, which contradicts the titanium on every other page."
+    },
+    {
+      "id": "snow-peak-ti-double-450",
+      "manufacturer": "snow-peak",
+      "name": "Ti-Double 450 mug",
+      "line": "Ti-Double",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "titanium-mug",
+      "material": "titanium",
+      "handle": "c",
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 450,
+        "heightMm": 91,
+        "rimDiameterMm": 94,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": 104
+      },
+      "sources": [
+        {
+          "url": "https://garagegrowngear.com/products/ti-double-450-mug-by-snow-peak",
+          "what": "capacity, diameter, height, weight"
+        }
+      ],
+      "notes": "Garage Grown Gear: 'Capacity: 15.2fl oz | 450ml Dimensions: 3.7\" Dia x 3.6\"H | 9.4cm x 9.1cm Weight: 4.6oz | 104g'. Double wall. Other retailers give somewhat different diameter and height (not verified here). Handle kind not stated."
+    },
+    {
+      "id": "snow-peak-titanium-sake-cup",
+      "manufacturer": "snow-peak",
+      "name": "Titanium sake cup (TW-020)",
+      "line": null,
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "guinomi",
+      "material": "titanium",
+      "handle": "none",
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 54.7,
+        "heightMm": 43,
+        "rimDiameterMm": 58,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": 25
+      },
+      "sources": [
+        {
+          "url": "https://ascentoutdoors.com/products/snow-peak-titanium-sake-double-wall-cup",
+          "what": "capacity, weight"
+        },
+        {
+          "url": "https://www.careofcarl.com/en/snow-peak-sake-cup-titanium",
+          "what": "diameter, height"
+        },
+        {
+          "url": "https://www.lamnia.com/en/p/115642/camping-and-outdoors/snow-peak-titanium-sake-cup",
+          "what": "dimensions 58 x 43 mm, weight 25 g"
+        }
+      ],
+      "notes": "Ascent: 'WEIGHT : 0.8 oz (25 g) SIZE : D 0.3\" H 1.7\" CAPACITY : 1.85 fl oz' (D 0.3\" is an error); Care of Carl: 'Diameter: 5.8cm. Height: 4.3cm'; Lamnia: 'Dimensions: 58×43(h)mm', 25 g. Double wall, vacuum sealed."
+    },
+    {
+      "id": "stanley-classic-legendary-camp-mug-0-35l",
+      "manufacturer": "stanley",
+      "name": "Classic Legendary Camp Mug 0.35 l",
+      "line": "Classic",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "insulated-camp-mug",
+      "material": "stainless-steel",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 350,
+        "heightMm": 120,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": 290
+      },
+      "sources": [
+        {
+          "url": "https://eu.stanley1913.com/products/classic-legendary-camp-mug-0-35-l",
+          "what": "height, width, length, weight; capacity from the product name"
+        }
+      ],
+      "notes": "Stanley EU: 'Weight: 290g Dimensions: 120 H x 99 W x 108 L mm', double-wall vacuum insulation, Tritan drink-through lid (height likely includes the lid). Page title now reads 'Everyday Camp Mug | 0.35L'. Which of W 99 / L 108 includes the handle is not stated."
+    },
+    {
+      "id": "ikea-dinera-mug-30cl",
+      "manufacturer": "ikea",
+      "name": "DINERA mug 30 cl",
+      "line": "DINERA",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "straight-mug",
+      "material": "stoneware",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 300,
+        "heightMm": 90,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.com/gb/en/p/dinera-mug-dark-grey-30362820/",
+          "what": "height, volume"
+        }
+      ],
+      "notes": "IKEA: 'Height 9 cm Volume 30 cl', stoneware. (The 'Package details' sizes are the box.) Type is our classification."
+    },
+    {
+      "id": "ikea-fargrik-mug-25cl",
+      "manufacturer": "ikea",
+      "name": "FÄRGRIK mug 25 cl",
+      "line": "FÄRGRIK",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "straight-mug",
+      "material": "stoneware",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 250,
+        "heightMm": 100,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.com/gb/en/p/faergrik-mug-stoneware-white-60143992/",
+          "what": "height, volume"
+        },
+        {
+          "url": "https://www.ikea.com/us/en/p/faergrik-mug-stoneware-white-60143992/",
+          "what": "height 4 in, 8.5 oz"
+        }
+      ],
+      "notes": "IKEA UK: 'Height 10 cm Volume 25 cl'; IKEA US: 'Height 4 \" Volume 8.5 oz' (= 101.6 mm, 251.4 ml). Type is our classification."
+    },
+    {
+      "id": "ikea-365-mug-36cl",
+      "manufacturer": "ikea",
+      "name": "IKEA 365+ mug 36 cl",
+      "line": "IKEA 365+",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "straight-mug",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 360,
+        "heightMm": 80,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.com/gb/en/p/ikea-365-mug-white-80278367/",
+          "what": "height, volume"
+        }
+      ],
+      "notes": "IKEA: 'Height 8 cm Volume 36 cl', feldspar porcelain; also sold as 24 cl. Type is our classification."
+    },
+    {
+      "id": "ikea-strimmig-mug-36cl",
+      "manufacturer": "ikea",
+      "name": "STRIMMIG mug 36 cl",
+      "line": "STRIMMIG",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "straight-mug",
+      "material": "stoneware",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 360,
+        "heightMm": 80,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.com/gb/en/p/strimmig-mug-stoneware-pale-grey-green-20569897/",
+          "what": "height, volume"
+        }
+      ],
+      "notes": "IKEA: 'Height 8 cm Volume 36 cl', stoneware. Type is our classification."
+    },
+    {
+      "id": "ikea-vardera-mug-30cl",
+      "manufacturer": "ikea",
+      "name": "VÄRDERA mug 30 cl",
+      "line": "VÄRDERA",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "tall-mug",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 300,
+        "heightMm": 110,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.com/gb/en/p/vaerdera-mug-white-10277366/",
+          "what": "height, volume"
+        }
+      ],
+      "notes": "IKEA: 'Height 11 cm Volume 30 cl', feldspar porcelain; also sold as 17 cl. Type is our classification (tall for its volume)."
+    },
+    {
+      "id": "wedgwood-gio-mug",
+      "manufacturer": "wedgwood",
+      "name": "Gio mug",
+      "line": "Gio",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "straight-mug",
+      "material": "bone-china",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 293,
+        "heightMm": 88.8,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": 241
+      },
+      "sources": [
+        {
+          "url": "https://www.wedgwood.com/en-gb/products/gio-mug",
+          "what": "height, length, weight, volume"
+        }
+      ],
+      "notes": "Wedgwood: 'Height 8.88 cm Length 10.1 cm Weight 241.0 g Volume 293.0 mL', fine bone china. Length is likely with handle."
+    },
+    {
+      "id": "wedgwood-wild-strawberry-mug",
+      "manufacturer": "wedgwood",
+      "name": "Wild Strawberry Gold mug",
+      "line": "Wild Strawberry",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "straight-mug",
+      "material": "bone-china",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 326,
+        "heightMm": 87.3,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": 258
+      },
+      "sources": [
+        {
+          "url": "https://www.wedgwood.com/en-gb/products/wild-strawberry-mug",
+          "what": "width, height, weight, volume"
+        }
+      ],
+      "notes": "Wedgwood: 'Width 8.6 cm Height 8.73 cm Weight 258.0 g Volume 326.0 mL', fine bone china. Width 8.6 cm is probably the body without handle (not stated)."
+    },
+    {
+      "id": "wedgwood-wonderlust-waterlily-mug",
+      "manufacturer": "wedgwood",
+      "name": "Wonderlust Waterlily mug",
+      "line": "Wonderlust",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "straight-mug",
+      "material": "bone-china",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 210,
+        "heightMm": 82.2,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": 206
+      },
+      "sources": [
+        {
+          "url": "https://www.wedgwood.com/en-gb/products/wonderlust-waterlily-mug",
+          "what": "width, height, length, weight, volume"
+        }
+      ],
+      "notes": "Wedgwood: 'Width 7.33 cm Height 8.22 cm Length 7.33 cm Weight 206.0 g Volume 210.0 mL', fine bone china. Width = length 7.33 cm suggests the body only."
+    },
+    {
+      "id": "wedgwood-wild-strawberry-teacup-leigh",
+      "manufacturer": "wedgwood",
+      "name": "Wild Strawberry Gold teacup & saucer, Leigh",
+      "line": "Wild Strawberry",
+      "shape": "Leigh",
+      "designer": null,
+      "year": null,
+      "type": "teacup",
+      "material": "bone-china",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 174,
+        "heightMm": 75.4,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": 317
+      },
+      "sources": [
+        {
+          "url": "https://www.wedgwood.com/en-gb/products/wild-strawberry-teacup-saucer-leigh",
+          "what": "height, length, weight, volume"
+        }
+      ],
+      "notes": "Wedgwood: 'Height 7.54 cm Length 14.75 cm Weight 317.0 g Volume 174.0 mL'. Height and weight are probably cup on saucer; length 14.75 cm is probably the saucer."
+    },
+    {
+      "id": "wedgwood-wild-strawberry-coffee-cup",
+      "manufacturer": "wedgwood",
+      "name": "Wild Strawberry Gold coffee cup & saucer",
+      "line": "Wild Strawberry",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "teacup",
+      "material": "bone-china",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 162,
+        "heightMm": 73,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": 270
+      },
+      "sources": [
+        {
+          "url": "https://www.wedgwood.com/en-gb/products/wild-strawberry-coffee-cup-saucer",
+          "what": "height, length, weight, volume"
+        }
+      ],
+      "notes": "Wedgwood: 'Height 7.3 cm Length 14.1 cm Weight 270.0 g Volume 162.0 mL'. Height and weight probably with saucer. Classed as teacup (no plain coffee-cup type)."
+    },
+    {
+      "id": "portmeirion-botanic-garden-tulip-mug",
+      "manufacturer": "portmeirion",
+      "name": "Botanic Garden Meadow tulip mug",
+      "line": "Botanic Garden",
+      "shape": "Tulip",
+      "designer": null,
+      "year": null,
+      "type": "tulip-mug",
+      "material": "earthenware",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 320,
+        "heightMm": 105,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 117,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.portmeirion.co.uk/botanic-garden-meadow-tulip-mug-azalea",
+          "what": "height, width, depth, volume"
+        },
+        {
+          "url": "https://www.portmeirion.co.uk/portmeirion-botanic-garden-set-of-6-tulip-beaker",
+          "what": "same height, width and depth for the tulip beaker"
+        }
+      ],
+      "notes": "Portmeirion: 'Height: 10.5cm Width: 11.7cm Depth: 8.3cm Volume: 320ml', earthenware made in the UK. Depth 8.3 cm is the body front to back."
+    },
+    {
+      "id": "portmeirion-botanic-garden-latte-mug",
+      "manufacturer": "portmeirion",
+      "name": "Botanic Garden latte mug",
+      "line": "Botanic Garden",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "latte-cup",
+      "material": "earthenware",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 372,
+        "heightMm": 86,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 125,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.portmeirion.co.uk/botanic-garden-christmas-holly-latte-mug",
+          "what": "height, width, depth, volume"
+        }
+      ],
+      "notes": "Portmeirion: 'Height: 8.6 cm Width: 12.5 cm Depth: 9.7 cm Volume: 372 ml'. Depth 9.7 cm is the body front to back. A wide mug sold as 'latte mug'."
+    },
+    {
+      "id": "portmeirion-botanic-garden-teacup",
+      "manufacturer": "portmeirion",
+      "name": "Botanic Garden teacup & saucer",
+      "line": "Botanic Garden",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "teacup",
+      "material": "earthenware",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 200,
+        "heightMm": 70,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.portmeirion.co.uk/portmeirion-botanic-garden-teacup-and-saucer-new-motifs-set-of-6",
+          "what": "height, width, depth, volume"
+        }
+      ],
+      "notes": "Portmeirion: 'Height: 7cm Width: 15.2cm Depth: 15.2cm Volume: 200ml' (set of 6 cups and saucers; 15.2 cm is the saucer; height probably cup on saucer)."
+    },
+    {
+      "id": "royal-doulton-coffee-studio-mug-grande",
+      "manufacturer": "royal-doulton",
+      "name": "Coffee Studio mug grande",
+      "line": "Coffee Studio",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "tall-mug",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 500,
+        "heightMm": 110,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 134,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.royaldoulton.com/en-gb/products/coffee-studio-mug-grande",
+          "what": "width, height, length, volume"
+        }
+      ],
+      "notes": "Royal Doulton: 'Width 10.2 cm Height 11.0 cm Length 13.4 cm Volume 500.0 mL', article 40032916. Length taken as with handle; width 10.2 cm is the body."
+    },
+    {
+      "id": "royal-doulton-pacific-mug",
+      "manufacturer": "royal-doulton",
+      "name": "Pacific Blue Splash mug",
+      "line": "Pacific",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "straight-mug",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 400,
+        "heightMm": 90,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 136,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.royaldoulton.com/en-gb/products/pacific-blue-splash-mug",
+          "what": "width, height, length, volume"
+        }
+      ],
+      "notes": "Royal Doulton: 'Width 10.2 cm Height 9.0 cm Length 13.6 cm Volume 400.0 mL', article 40009471. Length taken as with handle; width 10.2 cm is the body."
+    },
+    {
+      "id": "gustavsberg-bersa-teacup-35cl",
+      "manufacturer": "gustavsberg",
+      "name": "Berså teacup with saucer 35 cl",
+      "line": "Berså",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "teacup",
+      "material": "bone-china",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 350,
+        "heightMm": 62,
+        "rimDiameterMm": 100,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.nordicnest.com/brands/gustavsbergs-porslinsfabrik/bersa-teacup-with-saucer-35-cl/",
+          "what": "height, diameter, volume"
+        }
+      ],
+      "notes": "Nordic Nest: 'Teacup: Height 6.2 cm, Ø10 cm, volume 35 cl Tefat: Ø17 cm', bone china."
+    },
+    {
+      "id": "gustavsberg-bersa-coffee-cup-15cl",
+      "manufacturer": "gustavsberg",
+      "name": "Berså coffee cup with saucer 15 cl",
+      "line": "Berså",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "teacup",
+      "material": "bone-china",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 150,
+        "heightMm": null,
+        "rimDiameterMm": 85,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.nordicnest.com/brands/gustavsbergs-porslinsfabrik/bersa-coffee-set/",
+          "what": "diameter, volume"
+        }
+      ],
+      "notes": "Nordic Nest: 'Cup: Ø 8.5 cm, volume 15 cl. Saucer: Ø 14 cm.' Height not given."
+    },
+    {
+      "id": "gustavsberg-ribb-coffee-cup-15cl",
+      "manufacturer": "gustavsberg",
+      "name": "Ribb coffee cup with saucer 15 cl",
+      "line": "Ribb",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "teacup",
+      "material": "bone-china",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 150,
+        "heightMm": null,
+        "rimDiameterMm": 80,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.nordicnest.com/brands/gustavsbergs-porslinsfabrik/ribb-coffee-set/",
+          "what": "diameter, volume"
+        }
+      ],
+      "notes": "Nordic Nest: 'Cup: Ø 8 cm, volume 15 cl. Saucer: Ø 13 cm.' Current Ribb (Spisa Ribb heritage) in bone china. Height not given."
+    },
+    {
+      "id": "gustavsberg-ribb-teacup-22cl",
+      "manufacturer": "gustavsberg",
+      "name": "Ribb teacup with saucer 22 cl",
+      "line": "Ribb",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "teacup",
+      "material": "bone-china",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 220,
+        "heightMm": null,
+        "rimDiameterMm": 105,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.nordicnest.com/brands/gustavsbergs-porslinsfabrik/ribb-tea-set/",
+          "what": "diameter, volume"
+        }
+      ],
+      "notes": "Nordic Nest: 'Cup: Ø 10.5 cm, volume 22 cl. Saucer: Ø 15 cm.' Height not given."
+    },
+    {
+      "id": "porsgrund-spire-mug-28cl",
+      "manufacturer": "porsgrund",
+      "name": "Spire mug 28 cl (gold rim)",
+      "line": "Spire",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "straight-mug",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 280,
+        "heightMm": 96,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": 108,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.porsgrund.com/products/spire-gull-krus-28-cl",
+          "what": "height, width, length; capacity from the product name"
+        }
+      ],
+      "notes": "Porsgrund: 'Høyde 96 mm Bredde 82 mm Lengde 108 mm', 'SPIRE GULL KRUS 28 CL'. Length taken as with handle; width 82 mm is the body."
+    },
+    {
+      "id": "porsgrund-ellie-mug-33cl",
+      "manufacturer": "porsgrund",
+      "name": "Ellie mug with handle 33 cl",
+      "line": "Ellie",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "straight-mug",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 330,
+        "heightMm": 100,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.porsgrund.com/products/krus-med-hank-33-cl-nougat",
+          "what": "height, width, length; capacity from the product name"
+        }
+      ],
+      "notes": "Porsgrund: 'Høyde 100 mm Bredde 83 mm Lengde 83 mm' for a mug with handle (krus med hank); width and length 83 mm look like the body only."
+    },
+    {
+      "id": "porsgrund-natur-mug-28cl",
+      "manufacturer": "porsgrund",
+      "name": "Natur lys granitt mug 28 cl",
+      "line": "Natur",
+      "shape": null,
+      "designer": null,
+      "year": null,
+      "type": "straight-mug",
+      "material": "porcelain",
+      "handle": null,
+      "rim": null,
+      "base": null,
+      "size": {
+        "capacityMl": 280,
+        "heightMm": 67,
+        "rimDiameterMm": null,
+        "baseDiameterMm": null,
+        "widthWithHandleMm": null,
+        "weightG": null
+      },
+      "sources": [
+        {
+          "url": "https://www.porsgrund.com/products/natur-lys-granitt-krus-28-cl",
+          "what": "height, width, length; capacity from the product name"
+        }
+      ],
+      "notes": "Porsgrund: 'Høyde 67 mm Bredde 81 mm Lengde 81 mm', 'Kruset rommer 28 cl og har en robust hank'. Width = length 81 mm look like the body only."
+    }
+  ]
+}

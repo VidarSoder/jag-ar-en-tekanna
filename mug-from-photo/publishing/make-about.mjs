@@ -149,9 +149,15 @@ export function render(n, made = new Date()) {
 <header class="top">
   <a class="brand" href="./">
     <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path class="cup" d="M9 10h11v9a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM20 13h1.5a3 3 0 0 1 0 6H20"/><circle class="eye" cx="12.7" cy="15.2" r="1.15"/><circle class="eye" cx="16.3" cy="15.2" r="1.15"/><path class="zig" d="M12.6 19.3h3.8"/></svg>
-    <div><span class="name">SeeMugg</span><p>Inte hotdog. Ett foto in, en 3D-mugg ut, allt i din webbläsare.</p></div>
+    <div>
+      <span class="name">SeeMugg</span>
+      <p class="motto">”Mugg. Inte mugg.” <cite>fritt efter Jian-Yang</cite></p>
+    </div>
   </a>
-  <blockquote class="quote"><p>”Mugg. Inte mugg.”</p><cite>fritt efter Jian-Yang</cite></blockquote>
+  <nav class="menu" aria-label="Meny">
+    <a href="./">Gör en mugg</a>
+    <a href="hur-funkar-det.html" aria-current="page">Hur funkar det</a>
+  </nav>
 </header>
 
 <main class="doc">
@@ -297,12 +303,9 @@ ${FOOTER}
 
 // The footer both pages share.
 export const FOOTER = `<footer class="foot">
-  <nav aria-label="Mer">
-    <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h11v7a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 9.5h1.5a2.5 2.5 0 0 1 0 5H16"/></svg>Gör en mugg</a>
-    <a href="hur-funkar-det.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/></svg>Hur funkar det</a>
-    <a href="hur-funkar-det.html#kallor"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 15.5l4.5-4 4 3.5 3-2.5 5.5 4.5"/><circle cx="15.5" cy="9.5" r="1.3"/></svg>Fotokällor</a>
-  </nav>
-  <p>SeeMugg. Fotot lämnar aldrig din dator.</p>
+  <p class="foot-name"><svg class="mini" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M9 10h11v9a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM20 13h1.5a3 3 0 0 1 0 6H20"/></svg>SeeMugg</p>
+  <p class="local"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Allt sker i din webbläsare. Fotot lämnar aldrig din dator.</p>
+  <a class="refs" href="hur-funkar-det.html#kallor">Källor och licenser</a>
 </footer>`;
 
 if (import.meta.url === `file://${process.argv[1]}`) {
