@@ -3,7 +3,7 @@
 // over it, and dissolves as the 3D mug prints up from the table. Everything heavy runs in
 // the worker; the page only draws.
 
-import { photoInWorker, readInWorker, buildInWorker, printInWorker, warm } from "./pipeline/client.js";
+import { photoInWorker, readInWorker, buildInWorker, printInWorker, shadeInWorker, warm } from "./pipeline/client.js";
 import { drawOutline } from "./reading/body-fit.js";
 import { toGlb } from "./building/export.js";
 import { createViewer } from "./building/viewer.js";
@@ -65,14 +65,18 @@ async function fromPhoto(source, name) {
   traceOnPhoto(reading);
   const readAt = performance.now();
   const view = { tilt: Math.asin(reading.camera.sinTilt), side: reading.camera.handleSide || 1 };
-  const { solid, mesh } = await buildInWorker(reading.mug, SIZE_MM, (s, f) => !stale() && progress(s, f));
+  const { solid, mesh } = await buildInWorker(reading.mug, SIZE_MM, (s, f) => !stale() && progress(s, f), { plain: true });
   const print = { image, camera: reading.camera, profile: reading.mug.body.profile }; // projected by the viewer
   const took = performance.now() - started;
   console.info(`photo -> 3D: decode ${Math.round(decodedAt - started)} ms, read ${Math.round(readAt - decodedAt)} ms (cut-out ${Math.round(reading.cutMs ?? 0)} ms, ${reading.cutBackend}), build ${Math.round(performance.now() - readAt)} ms`);
   await wait(Math.max(0, 400 - (performance.now() - readAt))); // the verdict's moment: the stamp, the outline drawing
   if (stale()) return;
   current = { mug: reading.mug, solid, mesh, print, name, view, took, photo, reading: { mug: reading.mug, camera: reading.camera } };
-  await reveal(gen);
+  const revealed = reveal(gen);
+  // The baked shading, worked out while the mug prints up, then faded in (and kept for the download).
+  const light = await shadeInWorker(reading.mug, SIZE_MM);
+  if (!stale()) { mesh.light = light; view3d().shade(light); }
+  await revealed;
 }
 
 async function reveal(gen) {
@@ -321,7 +325,8 @@ async function prewarm() {
   try {
     const photo = await photoInWorker(examples[0].dataset.photo);
     const reading = untouched() ? await readInWorker(photo, () => {}) : null;
-    if (untouched() && reading?.status === "mug") await buildInWorker(reading.mug, SIZE_MM, () => {});
+    if (untouched() && reading?.status === "mug") await buildInWorker(reading.mug, SIZE_MM, () => {}, { plain: true });
+    if (untouched() && reading?.status === "mug") await shadeInWorker(reading.mug, SIZE_MM);
   } catch (err) {
     console.warn("warm-up skipped", err);
   }

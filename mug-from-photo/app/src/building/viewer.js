@@ -11,9 +11,9 @@ import { LIGHT } from "./render-mesh.js";
 
 const MUG_VS = `#version 300 es
 in vec3 p;in vec3 n;in vec2 uv;in float light;in float region;
-uniform mat4 vp;
+uniform mat4 vp;uniform float aoFade;
 out vec3 wp;out vec3 wn;out vec2 tuv;out float ao;flat out int reg;
-void main(){wp=p;wn=n;tuv=uv;ao=light;reg=int(region+.5);gl_Position=vp*vec4(p,1.);}`;
+void main(){wp=p;wn=n;tuv=uv;ao=mix(1.,light,aoFade);reg=int(region+.5);gl_Position=vp*vec4(p,1.);}`;
 
 const MUG_FS = `#version 300 es
 precision highp float;
@@ -135,6 +135,9 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
 
       gl.useProgram(mugProgram);
       gl.uniformMatrix4fv(u.vp, false, vp);
+      const fade = shading ? Math.min((performance.now() - shading) / 450, 1) : 1;
+      if (fade >= 1) shading = 0;
+      gl.uniform1f(u.aoFade, fade);
       gl.uniform3fv(u.eye, eye); gl.uniform3fv(u.L, LIGHT); gl.uniform3fv(u["colors[0]"], mug.colors);
       gl.uniform1f(u.clipZ, clipZ);
       gl.uniform1i(u.printMode, mug.printTex ? mug.printMode : 0);
@@ -158,9 +161,10 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
         gl.disable(gl.BLEND);
       }
     }
-    if (reveal || dragging || view.spin || vel.theta || vel.phi) kick(); else last = 0;
+    if (reveal || shading || dragging || view.spin || vel.theta || vel.phi) kick(); else last = 0;
   };
   const kick = () => { if (!frame && visible) frame = requestAnimationFrame(draw); };
+  let shading = 0; // when the baked shading arrived (it fades in), 0 when settled
 
   // Sizing, and pausing while the stage is off screen.
   let visible = true;
@@ -216,8 +220,17 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
     // whole photo), camera, profile } (the reading's), or a ready texture { width, height,
     // data } (print-texture.js), or null; undefined keeps the last one.
     // from: { tilt (radians), side (+1 handle right, -1 left) }, where the photo was taken from.
+    // The baked shading for the mug on show (built plain), faded in: its light per vertex.
+    shade(light) {
+      if (!mug) return;
+      gl.bindBuffer(gl.ARRAY_BUFFER, mug.buffers.light);
+      gl.bufferData(gl.ARRAY_BUFFER, light, gl.STATIC_DRAW);
+      shading = performance.now();
+      kick();
+    },
     show(mesh, solid, model, print, from = { tilt: 0.35, side: 1 }, { animate = true } = {}) {
       init();
+      shading = 0;
       if (mug) { gl.deleteVertexArray(mug.vao); mug.buffers.forEach((b) => gl.deleteBuffer(b)); gl.deleteTexture(mug.shadowTex); }
       const keep = print === undefined ? mug : (mug?.printTex && gl.deleteTexture(mug.printTex), null);
       const { x, y, z } = solid.report.sizeMm;
@@ -302,6 +315,7 @@ function vao(gl, p, attributes, buffers = []) {
     if (loc < 0) continue;
     const b = gl.createBuffer();
     buffers.push(b);
+    buffers[name] = b;
     gl.bindBuffer(gl.ARRAY_BUFFER, b);
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
     gl.enableVertexAttribArray(loc);

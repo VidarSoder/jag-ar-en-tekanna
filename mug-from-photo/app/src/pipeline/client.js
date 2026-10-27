@@ -42,6 +42,12 @@ export async function readInWorker(photo, onProgress) {
   return reading;
 }
 
+// The baked shading for a mesh built plain: its light per vertex (render-mesh.js).
+export async function shadeInWorker(mug, longestMm) {
+  const { light } = await run({ type: "shade", mug, longestMm });
+  return light;
+}
+
 // The print as a flat texture { width, height, data } (for a download).
 export async function printInWorker(photo, reading) {
   const { print } = await run({ type: "print", photo: photo.id, reading });
@@ -50,7 +56,8 @@ export async function printInWorker(photo, reading) {
 
 // With a photo and its reading, the print texture is projected from it too (the share card;
 // the page lets the viewer project the photo while drawing instead).
-export async function buildInWorker(mug, longestMm, onProgress, { photo = null, reading = null } = {}) {
-  const { solid, mesh, print } = await run({ type: "build", mug, longestMm, photo: photo?.id, reading }, onProgress);
+// plain: without the baked shading (shadeInWorker brings it after the mug is shown).
+export async function buildInWorker(mug, longestMm, onProgress, { photo = null, reading = null, plain = false } = {}) {
+  const { solid, mesh, print } = await run({ type: "build", mug, longestMm, photo: photo?.id, reading, plain }, onProgress);
   return { solid, mesh, print };
 }

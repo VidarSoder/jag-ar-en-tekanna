@@ -13,7 +13,8 @@ import { renderMesh } from "./render-mesh.js";
 const SEGMENTS = 96; // around the axis
 
 // shade: false skips the occlusion (for callers that only need the geometry or size).
-export function buildMesh(mug, { longestMm = 80, shade = true } = {}) {
+// plain: without shading, still the mesh to draw (shown at once; the shading follows).
+export function buildMesh(mug, { longestMm = 80, shade = true, plain = false } = {}) {
   const errors = validate(mug);
   if (errors.length) throw new Error(`inte en giltig mug/1-beskrivning:\n  ${errors.join("\n  ")}`);
   // The handle's curve can bulge past its control points: measure, and if the size is
@@ -26,7 +27,7 @@ export function buildMesh(mug, { longestMm = 80, shade = true } = {}) {
   }
   const { positions, indices, regions, ao, size } = built;
   const report = { sizeMm: size, scale: s, triangles: indices.length / 3 };
-  return { mesh: shade ? renderMesh({ positions, indices, regions, ao, report }) : null, report };
+  return { mesh: shade || plain ? renderMesh({ positions, indices, regions, ao: shade ? ao : null, report }) : null, report };
 }
 
 function geometry(mug, s, shade) {

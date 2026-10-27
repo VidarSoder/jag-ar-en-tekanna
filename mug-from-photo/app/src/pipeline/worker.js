@@ -61,9 +61,13 @@ onmessage = async ({ data: job }) => {
       // The print as a flat texture, only for a download (GLB): the viewer projects the photo itself.
       const print = projectPrint(photos.get(job.photo).full, job.reading);
       send({ type: "print", print }, [print.data.buffer]);
+    } else if (job.type === "shade") {
+      // The baked shading for a mesh already shown plain: only its light per vertex.
+      const { mesh } = buildMesh(job.mug, { longestMm: job.longestMm });
+      send({ type: "shaded", light: mesh.light }, [mesh.light.buffer]);
     } else if (job.type === "build") {
       progress("build")(0);
-      const { mesh, report } = buildMesh(job.mug, { longestMm: job.longestMm });
+      const { mesh, report } = buildMesh(job.mug, { longestMm: job.longestMm, shade: !job.plain, plain: job.plain });
       const print = job.photo ? projectPrint(photos.get(job.photo).full, job.reading) : null;
       progress("shade")(1);
       const buffers = [mesh.position, mesh.normal, mesh.uv, mesh.light, mesh.region, mesh.shadow.data, print?.data];
