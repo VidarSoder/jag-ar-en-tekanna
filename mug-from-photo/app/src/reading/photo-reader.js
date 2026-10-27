@@ -30,6 +30,10 @@ export function readPhoto(image, { onProgress = () => {}, trace = null } = {}) {
 const MAX_FIT_RMS = 0.02;
 // The widest radius a side view may have, relative to the height (mugs here: 0.25–0.6).
 const MAX_WIDTH = 0.72;
+// When the learned reading has seen a side view (it turns views from above away itself), wide
+// low cups are allowed: latte and cappuccino cups, teacups, café-au-lait bowls, down to a
+// height of half the rim (catalog/types.json).
+const MAX_WIDTH_SIDE_VIEW = 1.0;
 // The learned reading's tilt above which a photo counts as taken from above (radians). On
 // the YCB rig photos it reads side views at 9–44°, the borderline ones at 59–64° and those
 // from above at 69–74°.
@@ -83,7 +87,7 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
     const read = (h) => {
       const r = interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress, hint: h });
       r.method = h ? "hinted" : "given";
-      return choose([r]);
+      return choose([r], { sideView: !!hint }); // a hint here is a side view: one from above was turned away
     };
     // A polish that finds no mug (the best tilt lay outside the window) gets the full search.
     let result = read(hint);
@@ -108,7 +112,7 @@ export async function readWithCutoutAsync(image, mask, fitAll, { hint = null } =
       while (!step.done) step = steps.next(await fitAll(step.value));
       const r = step.value;
       r.method = h ? "hinted" : "given";
-      return choose([r]);
+      return choose([r], { sideView: !!hint }); // a hint here is a side view: one from above was turned away
     };
     let result = await read(hint);
     if (hint && result.status !== "mug") result = await read(null);
@@ -122,7 +126,7 @@ export async function readWithCutoutAsync(image, mask, fitAll, { hint = null } =
 
 // Pick the best of the readings, then the gates: too wide to be a side view, or no mug
 // shape that explains the outline well enough.
-function choose(results) {
+function choose(results, { sideView = false } = {}) {
   const mugs = results.filter((r) => r.status === "mug").sort((a, b) => a.fitRms - b.fitRms);
   if (!mugs.length) return results.find((r) => r.mask) ?? results[0];
   // The body fit doesn't look at the handle, so among readings that fit about as well,
@@ -130,7 +134,7 @@ function choose(results) {
   const close = mugs.filter((r) => r.fitRms <= mugs[0].fitRms * 1.3);
   const best = close.find((r) => r.mug.handle) ?? mugs[0];
   best.candidates = results.map((r) => ({ method: r.method, status: r.status, fitRms: r.fitRms, handleSide: r.camera?.handleSide, lead: r.handleLead, message: r.message }));
-  if (Math.max(...best.mug.body.profile) > MAX_WIDTH) {
+  if (Math.max(...best.mug.body.profile) > (sideView ? MAX_WIDTH_SIDE_VIEW : MAX_WIDTH)) {
     return { ...reject("det här ser för brett och platt ut för en kopp sedd från sidan: är fotot taget uppifrån?"), mask: best.mask };
   }
   if (best.fitRms > MAX_FIT_RMS) {
