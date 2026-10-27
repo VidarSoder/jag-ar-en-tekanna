@@ -28,6 +28,8 @@ training/
 │   ├── screens.jsonl          those answers, with tokens and cost per call
 │   ├── review.py              photo beside its outlined mask -> a fixed JSON verdict per mask -> reviews.jsonl
 │   ├── build-labels.py        manifests + checks + reviews + decisions by eye (decisions.jsonl) -> ../labels.jsonl
+│   ├── decisions.jsonl        rejections made by eye, with the reason (they override the review); the rules
+│   │                          for what is accepted are in build-labels.py
 │   └── opencode/              the review agent's configuration
 ├── labels.jsonl           every training photo: source, licence, mask origin, review, status (accepted / rejected /
 │                          needs-look / unreviewed) and why. Training uses accepted ones only.
@@ -54,6 +56,9 @@ training/
 ├── predict-gold.py        a run's cut-outs of the gold photos, for eval/run-gold.mjs --cutout-dir
 ├── overnight.sh           a night's work in order: more synthetic photos, reading r2, labels, cut-out v3, all scored
 ├── export-js.py           a run -> app/models/cutout/ (layers as JSON, weights as float32) + a test reference
+├── make-sources-gallery.mjs  a local page of every source (photos per source and verdict, synthetic, backgrounds,
+│                          gold sets, examples, models) -> data/sources-gallery/; serve mug-from-photo/ on 8790
+│                          (launch config "mug-sources"), open /training/data/sources-gallery/
 ├── data/                  photos and masks (not in git)
 ├── models/                the teacher's weights (not in git)
 └── .venv/                 Python environment: torch, torchvision, transformers (the teacher), onnx (not in git)

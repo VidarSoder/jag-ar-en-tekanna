@@ -6,10 +6,19 @@ whose status is `accepted`.
 Status, in order:
   decided by eye   decisions.jsonl says so (accepted or rejected, with the reason)
   unreviewed       no review of this exact mask yet
-  rejected         the review says the outline is wrong, is not one mug, or it is not a mug
+  rejected         the review says the outline is wrong, is not one mug, or it is not a mug;
+                   or a photo we could not build a proper mug from (the rules below)
   needs-look       the review says exact, but the automatic checks flag it: look by eye
-  accepted         the review says exact or small errors (several mugs in the photo is
-                   fine, and useful, as long as exactly one is outlined)
+  accepted         the review says exact, or small errors with no problem named (several
+                   mugs in the photo is fine, and useful, as long as exactly one is outlined)
+
+The rules (2026-10-27, after a look at all 590 accepted by eye; 112 by-eye rejections in
+decisions.jsonl): a label is accepted only if a whole mug can be built from it.
+  - seen from the side or from above at an angle: straight down or from below shows no profile
+  - no problem named by the review: a missing piece of body or handle, another object, a
+    saucer, background, a shadow or the frame cutting the mug all teach wrong pixels
+  - the mask stays clear of the frame: touching three or four edges, or filling it, means
+    the mug is cut off
 
     mug-from-photo/training/.venv/bin/python mug-from-photo/training/labeling/build-labels.py
 """
@@ -30,6 +39,10 @@ SOURCES = {
     "lvis": ("lvis-manifest.json", "lvis/photos/{id}.jpg", "lvis/masks/{id}.png", "people: LVIS v1 polygons"),
     "openverse": ("openverse-manifest.json", "openverse/{id}.jpg", "openverse-masks/{id}.png", "teacher: BiRefNet-lite"),
 }
+
+
+UNBUILDABLE_VIEWS = {"straight down", "below"}
+CUT_OFF_FLAGS = {"touches 3 edges", "touches 4 edges", "fills the frame"}
 
 
 def jsonl(path):
@@ -63,6 +76,12 @@ def main():
                 status, reason = "needs-look", "the review's answer could not be read"
             elif answer.get("outline") == "wrong" or answer.get("outlined_is_one_mug") is False or "not a mug" in answer.get("problems", []):
                 status, reason = "rejected", "; ".join(answer.get("problems") or []) or answer.get("note") or "outline wrong"
+            elif answer.get("view") in UNBUILDABLE_VIEWS:
+                status, reason = "rejected", f"seen {answer['view']}: no profile to build from"
+            elif answer.get("problems"):
+                status, reason = "rejected", "; ".join(answer["problems"])
+            elif auto in CUT_OFF_FLAGS:
+                status, reason = "rejected", f"cut off: {auto}"
             elif auto and answer.get("outline") == "exact":
                 status, reason = "needs-look", f"review says exact, automatic check says {auto}"
             else:

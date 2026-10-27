@@ -256,15 +256,7 @@ function readHandle({ m, data, W, Hh, rows, axis, handleSide, bodyWidth, rimY, b
   });
   if (mismatch > 0.85) return null; // nothing handle-like on that side
 
-  // The handle's colour along its fitted centre line: the cut-out can include table or
-  // background around a thin handle, the centre line can't.
-  const toImage = ([out, h]) => { const y = baseY - h * (baseY - rimY); return [axis + handleSide * (bodyR(y) + out * heightPx), y]; };
-  const rs = [], gs = [], bs = [];
-  for (const point of handleCurve(params, 40).slice(4, -4)) {
-    const [x, y] = toImage(point).map(Math.round);
-    if (x >= 0 && y >= 0 && x < W && y < Hh) { const i = (y * W + x) * 4; rs.push(data[i]); gs.push(data[i + 1]); bs.push(data[i + 2]); }
-  }
-  const colour = rs.length > 5 ? hex(median(rs), median(gs), median(bs)) : null;
+  const colour = handleColour({ data, W, Hh, pixels, curve: handleCurve(params, 40).slice(4, -4), toImage: ([out, h]) => { const y = baseY - h * (baseY - rimY); return [axis + handleSide * (bodyR(y) + out * heightPx), y]; }, r: (params.thick * heightPx) / 2 });
   const path = handleCurve(params, 5).map(([out, h], i, all) => [i === 0 || i === all.length - 1 ? 0 : round(out), round(clamp(h, 0.03, 0.97))]);
   return {
     pixels,
@@ -277,6 +269,26 @@ function readHandle({ m, data, W, Hh, rows, axis, handleSide, bodyWidth, rimY, b
       width: round(clamp(params.thick * 1.35, 0.04, 0.35)),
     },
   };
+}
+
+// The handle's colour: from the cut-out's pixels inside the fitted handle (not the table or
+// background a ragged cut-out adds around it), and from their lit part. A glazed handle's
+// underside is in shade and mirrors the table, and its top has highlights: the band from
+// the middle to the 85th percentile of brightness is the glaze itself.
+function handleColour({ data, W, Hh, pixels, curve, toImage, r }) {
+  const seen = new Set();
+  const reach = Math.max(r * 0.8, 1);
+  for (const point of curve) {
+    const [cx, cy] = toImage(point);
+    for (let y = Math.floor(cy - reach); y <= cy + reach; y++) for (let x = Math.floor(cx - reach); x <= cx + reach; x++) {
+      if (x >= 0 && y >= 0 && x < W && y < Hh && pixels[y * W + x] && (x - cx) ** 2 + (y - cy) ** 2 <= reach * reach) seen.add(y * W + x);
+    }
+  }
+  if (seen.size < 12) return null;
+  const lit = [...seen].map((i) => [data[i * 4], data[i * 4 + 1], data[i * 4 + 2]])
+    .sort((a, b) => a[0] * 0.3 + a[1] * 0.59 + a[2] * 0.11 - (b[0] * 0.3 + b[1] * 0.59 + b[2] * 0.11));
+  const band = lit.slice(Math.floor(lit.length * 0.5), Math.ceil(lit.length * 0.85));
+  return hex(...[0, 1, 2].map((k) => median(band.map((c) => c[k]))));
 }
 
 // --- colours ----------------------------------------------------------------------------
@@ -296,7 +308,12 @@ function readColours({ data, m, W, axis, plainSide, edge, rimY, rimB, rimR, top,
   const inside = rimB > 3
     ? pick((x, y) => y < rimY && y > rimY - rimB * 0.7 && Math.abs(x - axis) < rimR * 0.6) ?? outside
     : outside;
-  const handle = handleColour ?? (handlePixels ? pick((x, y, i) => handlePixels[i]) ?? outside : outside);
+  const seen = handleColour ?? (handlePixels ? pick((x, y, i) => handlePixels[i]) ?? outside : outside);
+  // A handle is nearly always glazed like the inside or the outside. A thin handle's few
+  // pixels are easily shaded or mirror the table, so a colour near one of those glazes is
+  // taken to be it; one far from both is the handle's own.
+  const near = [inside, outside].map((c) => [c, colourDistance(c, seen)]).sort((a, b) => a[1] - b[1]);
+  const handle = near[0][1] < GLAZE_NEAR && near[0][1] < 0.75 * near[1][1] ? near[0][0] : seen;
   // The lip is nearly always glazed like the inside, which carries over the rim.
   return { outside, inside, rim: inside, handle };
 }
@@ -528,4 +545,8 @@ function pickEvenly(items, n) {
 
 const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
 const round = (v) => Math.round(v * 10000) / 10000;
+// How far a handle's measured colour may be from a glaze (RGB distance, 0–441) and still be
+// taken as that glaze: the Moomin handles' shaded white reads about 60 from the inside's.
+const GLAZE_NEAR = 75;
+const colourDistance = (a, b) => Math.hypot(...[1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)));
 const hex = (r, g, b) => "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");

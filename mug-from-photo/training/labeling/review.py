@@ -27,9 +27,14 @@ from deepseek import answer_json, ask  # noqa: E402
 REVIEWS = HERE / "reviews.jsonl"
 CACHE = TRAINING / "data" / "review-images"
 PROBLEMS = ["includes another object", "includes a saucer or plate", "includes background", "misses the handle", "misses part of the body",
-            "includes a reflection or shadow", "the mug is cut off by the frame", "not a mug", "more than one mug outlined"]
+            "includes a reflection or shadow", "the mug is cut off by the frame", "not a mug", "more than one mug outlined",
+            "partly hidden behind something", "has a lid or two handles", "fills the hole in the handle"]
 QUESTION = f"""Left: a photo. Right: the same photo with the region a cut-out model should learn outlined in green (outside it is dimmed).
 The region should be exactly one mug: its body and its handle, nothing else (not a saucer, spoon, hand, other mug, shadow or background).
+A mug here is a drinking mug or cup: a jug, pitcher, vase, bowl, goblet, glass, figure or character jug is "not a mug", and so is a drawing or painting of one.
+The whole mug must be visible: name any part cut off by the frame or hidden behind something.
+Look closely at dark areas: a shadow on the wall or table beside the mug is not the mug, and the hole through the handle must stay open, even when it is in shade.
+"view": "side" or "above at an angle" only if the body's profile is clearly visible; looking into the mug from above is "straight down".
 Answer with this JSON object and nothing else:
 {{"mugs_in_photo": <number of mugs you can see>,
   "outlined_is_one_mug": <true|false>,
