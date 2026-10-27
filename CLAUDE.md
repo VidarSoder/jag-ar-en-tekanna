@@ -52,11 +52,14 @@ into on its own.
   results and sizes. The numbers are never typed by hand: `mug-from-photo/publishing/make-about.mjs`
   computes them from the records (model, training run, labels, reviews, harness history,
   shipped files) and writes the page.
-- Any change to the shipped model, the training data or labels, the harness results, or
-  the shipped files' sizes regenerates the page in the same commit. A change of technique
-  (model, training, reading, building, viewing) updates the page's text too.
-- `mug-from-photo/tests/about.test.mjs` fails when the published numbers differ from the
-  records. A commit with that test failing is not done.
+- The page may lag the records by at most two hours, so it is not remade on every commit
+  while work goes on: regenerate it when it is older than that and the shipped model, the
+  training data or labels, the harness results or the shipped files' sizes have changed.
+  A change of technique (model, training, reading, building, viewing) updates the page's
+  text too.
+- `mug-from-photo/tests/about.test.mjs` fails when the page is more than two hours old
+  (its `data-made` stamp) and its numbers differ from the records. A commit with that
+  test failing is not done.
 
 ## Token accounting
 

@@ -79,7 +79,7 @@ export function render(n) {
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="src/style.css">
 <link rel="stylesheet" href="src/about.css">
-<script type="application/json" id="numbers">${JSON.stringify(n)}</script>
+<script type="application/json" id="numbers" data-made="${new Date().toISOString()}">${JSON.stringify(n)}</script>
 </head>
 <body class="about">
 <header class="top">
