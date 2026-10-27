@@ -34,6 +34,10 @@ const MAX_WIDTH = 0.72;
 // the YCB rig photos it reads side views at 9–44°, the borderline ones at 59–64° and those
 // from above at 69–74°.
 const FROM_ABOVE = (65 * Math.PI) / 180;
+// Straight walls (straightWalls): the perspective strengths tried (radians of extra tilt
+// from the middle to the base and back to the rim), and how much worse the outline may fit
+// for a straight wall (as a share of the free fit's RMS error).
+const STRAIGHT_PERSP = [0, 0.15, 0.3, 0.45], STRAIGHT_COST = 1.35;
 
 function read(image, trace, onProgress) {
   const { width: W, height: Hh, data } = image;
@@ -183,7 +187,8 @@ function interpret({ fg, holes, data, W, Hh, trace, onFit, hint = null }) {
     lowest: columnBottom(axis) + 0.5, baseR: baseR + 0.5, rimR: rimGuess + 0.5,
   });
   if (trace) trace.observed = observed;
-  const fit = fitBody(observed, trace, onFit, hint);
+  const searched = fitBody(observed, trace, onFit, hint);
+  const fit = straightWalls(searched, observed, trace, hint);
   const sinTilt = Math.sin(fit.tilt), cosTilt = Math.cos(fit.tilt);
   const { baseY, heightPx } = fit;
   const rimY = baseY - heightPx * cosTilt;
@@ -215,6 +220,22 @@ function interpret({ fg, holes, data, W, Hh, trace, onFit, hint = null }) {
     handleLead: lead / tall,
     mask: m,
   };
+}
+
+// Most mugs have straight walls, but a fit that may shape the wall freely bends it inward
+// at the base (a V where the mug is a straight cone or cylinder): from a close camera the
+// base ellipse looks rounder than the rim's, and narrowing the base is the free fit's way
+// to draw that. So a straight wall is fitted too, with a few perspective strengths (the
+// tilt steepening toward the base), and wins when it explains the outline nearly as well.
+// Bellied, tulip and barrel mugs fit clearly worse straight and keep their free shape.
+function straightWalls(free, observed, trace, hint) {
+  let best = null;
+  for (const persp of STRAIGHT_PERSP) {
+    const r = fitBody(observed, trace, () => {}, hint, { straight: true, persp });
+    if (!best || r.error < best.error) best = r;
+  }
+  // ...and while it still passes the gate (a straight wall must never turn a mug away).
+  return best.error <= free.error * STRAIGHT_COST ** 2 && Math.sqrt(best.error) / best.heightPx < MAX_FIT_RMS * 0.9 ? best : free;
 }
 
 function reject(message) {

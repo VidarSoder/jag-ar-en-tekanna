@@ -32,12 +32,13 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 // Paths as the page (data/sources-gallery/index.html) sees them, served from the part's folder.
 const rel = (abs) => "../../../" + abs.slice(PART.length + 1);
 
-// --- thumbnails (made once, kept) -------------------------------------------------------
+// --- thumbnails (made once, kept until their source or mask changes) -----------------------
 
 const jobs = [];
 const thumb = (src, name, height = 200, mask = null) => {
   const out = join(THUMBS, name);
-  if (!existsSync(out) && existsSync(src)) jobs.push(async () => {
+  const stale = !existsSync(out) || [src, mask].some((f) => f && existsSync(f) && statSync(f).mtimeMs > statSync(out).mtimeMs);
+  if (stale && existsSync(src)) jobs.push(async () => {
     if (!mask || !existsSync(mask)) return run("magick", [src, "-auto-orient", "-resize", `x${height}`, "-strip", "-quality", "70", out]);
     // The photo with its mask's outline in green, as on the review sheets.
     const tmp = out + ".base.png";

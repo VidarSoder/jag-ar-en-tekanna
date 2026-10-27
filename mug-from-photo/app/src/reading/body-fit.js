@@ -58,7 +58,12 @@ export function drawOutline({ tilt, persp = 0, baseY, heightPx, profile }, rows,
 //
 // With a hint (the learned reading's tilt, in radians), the coarse grid is skipped: only
 // tilts within ±hint.window degrees of it are searched, a polish rather than a search.
-export function fitBody(observed, trace = null, onProgress = () => {}, hint = null) {
+//
+// shape.straight: the wall is held to a straight line (with a small rounding at the base),
+// and shape.persp is the perspective to search with (the tilt steepening toward the base,
+// as from a close camera). photo-reader.js tries this beside the free shape.
+export function fitBody(observed, trace = null, onProgress = () => {}, hint = null, shape = {}) {
+  const straight = !!shape.straight, P = shape.persp ?? 0;
   const evaluate = (tilt, drop, persp = 0, obs = observed, steps = 8) => {
     const cos = Math.cos(tilt), sinBase = Math.sin(tiltAt(tilt, persp, 0)), sinRim = Math.sin(tiltAt(tilt, persp, 1));
     // The base and rim rows depend on the base and rim radii, which the profile corrections
@@ -69,6 +74,7 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
       const rimY = obs.top + drop * rimR * sinRim;
       const heightPx = Math.max((baseY - rimY) / cos, 5);
       guess = correctProfile({ tilt, persp, baseY, heightPx, profile: guess ? guess.profile : initialProfile(obs, baseY, rimY, heightPx) }, obs);
+      if (straight) guess.profile = straightProfile(guess.profile);
       baseR = guess.profile[0] * heightPx;
       rimR = guess.profile[PROFILE_POINTS - 1] * heightPx;
     }
@@ -79,7 +85,7 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
   // For a tilt, the best rim row (golden-section search over `drop`); then the best tilt,
   // on a coarse grid and refined the same way around the winner. (Cheaper searches, on a
   // thinned outline or with fewer correction steps, picked worse tilts on the gold set.)
-  const atTilt = (deg, persp = 0, tolerance = 0.01) => golden((drop) => evaluate((deg * Math.PI) / 180, drop, persp), 0, 1.3, tolerance);
+  const atTilt = (deg, persp = P, tolerance = 0.01) => golden((drop) => evaluate((deg * Math.PI) / 180, drop, persp), 0, 1.3, tolerance);
   if (hint) {
     const deg = (hint.tilt * 180) / Math.PI, window = hint.window ?? 8;
     const polished = golden((d) => ({ ...atTilt(d), deg: d }), Math.max(deg - window, 0), Math.min(deg + window, 60), hint.tolerance ?? 0.08);
@@ -96,6 +102,17 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
   consider(golden((deg) => ({ ...atTilt(deg), deg }), Math.max(best.deg - 4, 0), best.deg + 4, 0.08));
   onProgress(1);
   return { ...best.guess, error: best.error };
+}
+
+// The straight wall nearest a profile: a least-squares line through all its radii, with
+// the base edge rounded in a little (BASE_ROUND of the radius there), as real mugs are.
+const BASE_ROUND = 0.04;
+function straightProfile(profile) {
+  const n = profile.length - 1, mz = 0.5, mr = profile.reduce((a, b) => a + b) / profile.length;
+  let num = 0, den = 0;
+  profile.forEach((r, i) => { num += (i / n - mz) * (r - mr); den += (i / n - mz) ** 2; });
+  const slope = num / den;
+  return profile.map((_, i) => (mr + slope * (i / n - mz)) * (i === 0 ? 1 - BASE_ROUND : 1));
 }
 
 // Minimise f over [lo, hi] (f returns { error, ... }); assumes one valley in the interval.
