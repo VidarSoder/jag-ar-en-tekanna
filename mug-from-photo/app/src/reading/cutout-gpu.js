@@ -99,20 +99,48 @@ fn index(id: vec3u) -> u32 { return id.x + id.y * 65535u * 64u; }
 
 const ACT = { relu: 1, hardswish: 2 };
 
-export async function createCutoutGpu(graph, weights) {
+// One device for every model on the page (the cut-out and the reading model).
+let devicePromise = null;
+const gpuDevice = () => (devicePromise ??= (async () => {
+  const adapter = await globalThis.navigator?.gpu?.requestAdapter();
+  return adapter ? adapter.requestDevice() : null;
+})());
+
+export function createCutoutGpu(graph, weights) {
+  return create("the cut-out model", graph, weights, (net) => {
+    const N = graph.input, input = net.tensor(3, N, N), e = graph.encoder, d = graph.decoder;
+    const f2 = net.stage(input, e.s2), f4 = net.stage(f2, e.s4), f8 = net.stage(f4, e.s8), f16 = net.stage(f8, e.s16);
+    let y = net.separable(f16, d.up16);
+    y = net.separable(net.resizeConcat(y, f8, f8.h, f8.w), d.up8);
+    y = net.separable(net.resizeConcat(y, f4, f4.h, f4.w), d.up4);
+    y = net.separable(net.resizeConcat(y, f2, f2.h, f2.w), d.up2);
+    return { input, output: net.resizeConcat(net.conv(y, graph.head), null, N, N) };
+  });
+}
+
+// The reading model (reading-net.js): MobileNetV3-Small's stages, the mean of each channel,
+// and two fully connected layers (each a 1×1 convolution of a 1×1 picture).
+export function createReadingGpu(graph, weights) {
+  return create("the reading model", graph, weights, (net) => {
+    const S = graph.input, input = net.tensor(4, S, S);
+    let v = net.pool(net.stage(input, graph.features));
+    for (const l of graph.head) v = net.conv(v, { k: 1, stride: 1, pad: 0, groups: 1, cin: l.cin, cout: l.cout, act: l.act, w: l.w, b: l.b });
+    return { input, output: v };
+  });
+}
+
+async function create(what, graph, weights, describe) {
   try {
-    const adapter = await globalThis.navigator?.gpu?.requestAdapter();
-    if (!adapter) return null;
-    const device = await adapter.requestDevice();
-    return build(device, graph, weights);
+    const device = await gpuDevice();
+    return device ? build(device, graph, weights, describe) : null;
   } catch (err) {
-    console.warn("WebGPU unavailable for the cut-out model, using JavaScript", err);
+    console.warn(`WebGPU unavailable for ${what}, using JavaScript`, err);
     return null;
   }
 }
 
-function build(device, graph, weights) {
-  const N = graph.input, STORAGE = GPUBufferUsage.STORAGE;
+function build(device, graph, weights, describe) {
+  const STORAGE = GPUBufferUsage.STORAGE;
   const module = device.createShaderModule({ code: SHADERS });
   const layout = device.createBindGroupLayout({
     entries: [
@@ -167,35 +195,36 @@ function build(device, graph, weights) {
     pass("resizeConcat", out.c * h * w, [a.c, a.h, a.w, h, w, b ? b.c : 0], out.buf, a.buf, b ? b.buf : empty);
     return out;
   };
+  // The mean of each channel: a 1×1 picture.
+  const pool = (t) => {
+    const out = tensor(t.c, 1, 1);
+    pass("seMean", t.c, [t.c, t.h * t.w], out.buf, t.buf);
+    return out;
+  };
 
-  const input = tensor(3, N, N);
-  const e = graph.encoder, d = graph.decoder;
-  const f2 = stage(input, e.s2), f4 = stage(f2, e.s4), f8 = stage(f4, e.s8), f16 = stage(f8, e.s16);
-  let y = separable(f16, d.up16);
-  y = separable(resizeConcat(y, f8, f8.h, f8.w), d.up8);
-  y = separable(resizeConcat(y, f4, f4.h, f4.w), d.up4);
-  y = separable(resizeConcat(y, f2, f2.h, f2.w), d.up2);
-  const logits = resizeConcat(conv(y, graph.head), null, N, N);
-  const readback = device.createBuffer({ size: N * N * 4, usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST });
-  const normalised = new Float32Array(3 * N * N);
+  const { input, output } = describe({ tensor, conv, stage, separable, resizeConcat, pool });
+  const plane = input.h * input.w, count = output.c * output.h * output.w;
+  const readback = device.createBuffer({ size: count * 4, usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST });
+  const normalised = new Float32Array(input.c * plane);
   let busy = Promise.resolve(), lost = false;
   device.lost.then((info) => { lost = true; console.warn("WebGPU device lost", info.message); });
 
   return {
-    input: N,
+    input: input.h,
     backend: "webgpu",
     get lost() { return lost; },
-    // rgb: Float32Array, 3×N×N in 0..1. Resolves to the logits, N×N (as cutout-net.js's run).
-    run(rgb) {
+    // x: Float32Array, channels×N×N in 0..1. Resolves to the outputs (the cut-out's logits,
+    // N×N, as cutout-net.js's run; or the reading model's values, as reading-net.js's run).
+    run(x) {
       const job = busy.then(async () => {
         if (lost) throw new Error("WebGPU device lost");
-        for (let c = 0; c < 3; c++) for (let i = 0, o = c * N * N; i < N * N; i++) normalised[o + i] = (rgb[o + i] - graph.mean[c]) / graph.std[c];
+        for (let c = 0; c < input.c; c++) for (let i = 0, o = c * plane; i < plane; i++) normalised[o + i] = (x[o + i] - graph.mean[c]) / graph.std[c];
         device.queue.writeBuffer(input.buf, 0, normalised);
         const encoder = device.createCommandEncoder();
         const compute = encoder.beginComputePass();
         for (const p of passes) { compute.setPipeline(p.pipeline); compute.setBindGroup(0, p.bind); compute.dispatchWorkgroups(p.x, p.y); }
         compute.end();
-        encoder.copyBufferToBuffer(logits.buf, 0, readback, 0, N * N * 4);
+        encoder.copyBufferToBuffer(output.buf, 0, readback, 0, count * 4);
         device.queue.submit([encoder.finish()]);
         await readback.mapAsync(GPUMapMode.READ);
         const out = new Float32Array(readback.getMappedRange()).slice();

@@ -39,6 +39,9 @@ export function createCutoutNet(graph, weights) {
   };
 }
 
+// The layers, for the reading model (reading-net.js), which is built from the same ones.
+export const layers = { conv: (t, l, w, b) => conv(t, l, w, b), squeezeExcite: (t, l, W) => squeezeExcite(t, l, W) };
+
 function conv(t, l, w, b) {
   const { k, stride: s, pad: p, groups, cout } = l;
   const h = Math.floor((t.h + 2 * p - k) / s) + 1, wd = Math.floor((t.w + 2 * p - k) / s) + 1, n = h * wd;

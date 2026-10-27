@@ -4,7 +4,8 @@
 
 import { readMug } from "../reading/read-mug.js";
 import { createCutoutNet, cutOutAsync } from "../reading/cutout-net.js";
-import { createCutoutGpu } from "../reading/cutout-gpu.js";
+import { createCutoutGpu, createReadingGpu } from "../reading/cutout-gpu.js";
+import { readingInput, readingResult, readingWeights } from "../reading/reading-net.js";
 import { buildMesh } from "../building/mesh.js";
 import { projectPrint } from "../building/print-texture.js";
 import { loadPhoto } from "../capture/load-photo.js";
@@ -31,6 +32,24 @@ const cutoutNet = (async () => {
   }
 })();
 
+// The learned reading model (models/reading, training/export-reading.py), on the GPU only:
+// its tilt is the fit's starting point. Loaded after the cut-out model; until then, and
+// without WebGPU, the fit searches every tilt as before.
+let readingNet = null, readingGraph = null;
+cutoutNet.then(async () => {
+  if (!gpuNet) return;
+  try {
+    const base = new URL("models/reading/", self.name);
+    const [graph, bin] = await Promise.all([fetch(new URL("model.json", base)).then((r) => r.json()), fetch(new URL("model.bin", base)).then((r) => r.arrayBuffer())]);
+    readingGraph = graph;
+    readingNet = await createReadingGpu(graph, readingWeights(graph, bin));
+    await readingNet?.run(new Float32Array(4 * graph.input * graph.input)); // compile now, unseen
+  } catch (err) {
+    console.warn("reading model unavailable, the fit searches every tilt", err);
+    readingNet = null;
+  }
+});
+
 // The photos the page has asked about, by id; only the last few are kept.
 const photos = new Map();
 
@@ -52,7 +71,14 @@ onmessage = async ({ data: job }) => {
         const started = performance.now();
         try { mask = await cutOutAsync(gpuNet, work); cutMs = performance.now() - started; } catch (err) { console.warn("WebGPU cut-out failed, using JavaScript", err); gpuNet = null; }
       }
-      const reading = readMug(work, net, { onProgress: progress("read"), mask });
+      // The learned tilt for the fit, from the photo and its cut-out, when the model is there.
+      let hint = null, hintMs = 0;
+      if (mask && readingNet && !readingNet.lost) {
+        const started = performance.now();
+        try { hint = readingResult(readingGraph, await readingNet.run(readingInput(readingGraph.input, work, mask)), work); hintMs = performance.now() - started; } catch (err) { console.warn("reading model failed", err); readingNet = null; }
+      }
+      const reading = readMug(work, net, { onProgress: progress("read"), mask, hint });
+      if (hint) console.info(`learned tilt: ${((hint.tilt * 180) / Math.PI).toFixed(1)}°, ${Math.round(hintMs)} ms`);
       if (mask) reading.cutMs = cutMs;
       reading.cutBackend = mask ? "webgpu" : "javascript";
       console.info(`cut-out: ${reading.cutBackend}, ${Math.round(reading.cutMs ?? 0)} ms`);

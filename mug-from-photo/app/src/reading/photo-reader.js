@@ -75,7 +75,7 @@ function read(image, trace, onProgress) {
 export function readWithCutout(image, mask, { onProgress = () => {}, hint = null } = {}) {
   const started = performance.now();
   try {
-    if (hint && hint.tilt > FROM_ABOVE) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att muggens profil syns"), readMs: performance.now() - started };
+    if (hint && hint.tilt > FROM_ABOVE) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att muggens profil syns"), fromAbove: true, readMs: performance.now() - started };
     const read = (h) => {
       const r = interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress, hint: h });
       r.method = h ? "hinted" : "given";

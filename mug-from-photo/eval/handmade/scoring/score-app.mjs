@@ -15,14 +15,16 @@
 //   iou         the app's silhouette (drawn as run-gold.mjs draws it) against the photo's
 //               mask, and against our reference model's silhouette
 //
-//   node mug-from-photo/eval/handmade/scoring/score-app.mjs [ids...] [--record]
-// --record writes scoring/baseline.json (the run, per mug and the means).
+//   node mug-from-photo/eval/handmade/scoring/score-app.mjs [ids...] [--learned] [--record]
+// --learned uses the learned tilt as the fit's start, as the page does; --record writes
+// scoring/baseline.json (the run, per mug and the means).
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { readMug } from "../../../app/src/reading/read-mug.js";
-import { createCutoutNet } from "../../../app/src/reading/cutout-net.js";
+import { createCutoutNet, cutOut } from "../../../app/src/reading/cutout-net.js";
+import { createReadingNet, readingInput, readingResult, readingWeights } from "../../../app/src/reading/reading-net.js";
 import { fitToWorkSize } from "../../../app/src/reading/photo-reader.js";
 import { drawOutline } from "../../../app/src/reading/body-fit.js";
 import { radiusAt } from "../../../app/src/description/mug.js";
@@ -39,6 +41,11 @@ const ids = args.filter((a) => !a.startsWith("--")).length ? args.filter((a) => 
 const model = join(PART, "app", "models", "cutout");
 const bin = readFileSync(join(model, "model.bin"));
 const net = createCutoutNet(JSON.parse(readFileSync(join(model, "model.json"), "utf8")), new Float32Array(bin.buffer, bin.byteOffset, bin.length / 4));
+// --learned: the learned reading's tilt as the fit's start, as the page does it (app/models/reading).
+const learned = args.includes("--learned") ? (() => {
+  const dir = join(PART, "app", "models", "reading"), graph = JSON.parse(readFileSync(join(dir, "model.json"), "utf8")), b = readFileSync(join(dir, "model.bin"));
+  return { graph, net: createReadingNet(graph, readingWeights(graph, b.buffer.slice(b.byteOffset, b.byteOffset + b.length))) };
+})() : null;
 
 const rows = [];
 for (const id of ids) {
@@ -46,7 +53,11 @@ for (const id of ids) {
   const size = imageSize(join(PART, ref.photo.file));
   const [W, H] = fitToWorkSize(...size);
   const photo = loadPhoto(ref, W / size[0]);
-  const reading = readMug({ width: W, height: H, data: photo.rgba }, net);
+  const image = { width: W, height: H, data: photo.rgba };
+  const reading = learned ? (() => {
+    const mask = cutOut(net, image);
+    return readMug(image, net, { mask, hint: readingResult(learned.graph, learned.net.run(readingInput(learned.graph.input, image, mask)), image) });
+  })() : readMug(image, net);
   const row = { id, status: reading.status, method: reading.method ?? null, ms: Math.round(reading.readMs ?? 0) };
   // The reference, at the working size.
   const refModel = await buildReference(ref, { union: false, segments: 96, tolerance: 5e-4, handleSteps: 120, handleSides: 24 });

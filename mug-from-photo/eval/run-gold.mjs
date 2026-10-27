@@ -12,6 +12,7 @@
 // mug): the end-to-end score of that cut-out with our fit (its own series too).
 // --reading takes the shape and camera from a learned reading model instead of the fit
 // (training/predict-reading.py writes the file): its own series, per model and cut-out.
+// --app --learned runs the learned tilt exactly as the page does (its own series).
 // --hint gives the fit the learned tilt instead (the same file): photos seen from above are
 // turned away, and the fit only polishes within ±--window degrees (default 8) of the tilt.
 //
@@ -30,8 +31,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readPhoto, readWithCutout, fitToWorkSize } from "../app/src/reading/photo-reader.js";
 import { readMug } from "../app/src/reading/read-mug.js";
-import { createCutoutNet } from "../app/src/reading/cutout-net.js";
+import { createCutoutNet, cutOut } from "../app/src/reading/cutout-net.js";
 import { drawOutline } from "../app/src/reading/body-fit.js";
+import { createReadingNet, readingInput, readingResult, readingWeights } from "../app/src/reading/reading-net.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 // --set ycb: the YCB photos with exact 3D truth (gold3d/ycb), otherwise the main gold set.
@@ -45,7 +47,14 @@ const cutoutDir = option("--cutout-dir");
 const learned = option("--reading") ? JSON.parse(readFileSync(option("--reading"), "utf8")) : null;
 const hints = option("--hint") ? JSON.parse(readFileSync(option("--hint"), "utf8")) : null;
 const hintFor = (id) => (hints ? { tilt: hints.mugs[id].tilt, window: Number(option("--window") ?? 8) } : null);
-const SERIES = (hints ? `hint:${hints.run}±${option("--window") ?? 8}:` : "") + (learned ? `reading:${learned.run}:${learned.cutout === "gold" ? "gold" : learned.cutout.split("/").pop()}` : (flag("--gold-cutout") ? "fit-on-gold-cutout" : cutoutDir ? `cutout:${cutoutDir.split("/").pop()}` : flag("--app") ? "app" : "full")) + (SET === "main" ? "" : `@${SET}`);
+const SERIES = (hints ? `hint:${hints.run}±${option("--window") ?? 8}:` : "") + (learned ? `reading:${learned.run}:${learned.cutout === "gold" ? "gold" : learned.cutout.split("/").pop()}` : (flag("--gold-cutout") ? "fit-on-gold-cutout" : cutoutDir ? `cutout:${cutoutDir.split("/").pop()}` : flag("--app") ? (flag("--learned") ? "app+learned" : "app") : "full")) + (SET === "main" ? "" : `@${SET}`);
+// --learned (with --app): the learned reading's tilt as the fit's start, exactly as the page
+// does it, with the exported model (app/models/reading) run in JavaScript.
+const learnedNet = flag("--learned") ? (() => {
+  const model = join(HERE, "..", "app", "models", "reading");
+  const graph = JSON.parse(readFileSync(join(model, "model.json"), "utf8")), bin = readFileSync(join(model, "model.bin"));
+  return { graph, net: createReadingNet(graph, readingWeights(graph, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.length))) };
+})() : null;
 const appNet = flag("--app") ? (() => {
   const model = join(HERE, "..", "app", "models", "cutout");
   const bin = readFileSync(join(model, "model.bin"));
@@ -181,6 +190,11 @@ for (const g of mugs) {
   const reading = learned ? learnedReading(learned.mugs[g.id], W, H)
     : flag("--gold-cutout") ? readWithCutout(image, gold, { hint: hintFor(g.id) })
     : cutoutDir ? readWithCutout(image, Uint8Array.from(decode(join(cutoutDir, `${g.id}.png`), W, H, true), (v) => (v > 127 ? 1 : 0)), { hint: hintFor(g.id) })
+    : appNet && learnedNet ? (() => {
+      const mask = cutOut(appNet, image);
+      const hint = readingResult(learnedNet.graph, learnedNet.net.run(readingInput(learnedNet.graph.input, image, mask)), image);
+      return readMug(image, appNet, { mask, hint });
+    })()
     : appNet ? readMug(image, appNet)
     : readPhoto(image);
   const expect = g.expect ?? "read";
