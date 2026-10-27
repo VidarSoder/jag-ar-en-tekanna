@@ -1,7 +1,7 @@
 // The results harness: read every gold mug, render the mug we built through the camera we
 // fitted, line it up over the photo and score it against the gold silhouette.
 //
-//   node mug-from-photo/eval/run-gold.mjs [--overlays] [--app | --gold-cutout | --cutout-dir <dir>] [--set ycb] [--note "what changed"] [--record] [ids...]
+//   node mug-from-photo/eval/run-gold.mjs [--overlays] [--app | --gold-cutout | --cutout-dir <dir> | --reading <file>] [--hint <file> [--window <deg>]] [--set ycb] [--note "what changed"] [--record] [ids...]
 //
 // --app reads exactly as the page does (read-mug.js: the shipped model in app/models/cutout,
 // run in JavaScript, then the reader). This is the score that matters.
@@ -10,6 +10,10 @@
 // shape fit alone, separate from how well the mug is cut out (recorded as its own series).
 // --cutout-dir reads from cut-outs made elsewhere (e.g. a trained model, one <id>.png per
 // mug): the end-to-end score of that cut-out with our fit (its own series too).
+// --reading takes the shape and camera from a learned reading model instead of the fit
+// (training/predict-reading.py writes the file): its own series, per model and cut-out.
+// --hint gives the fit the learned tilt instead (the same file): photos seen from above are
+// turned away, and the fit only polishes within ±--window degrees (default 8) of the tilt.
 //
 // Scores per mug:
 //   iou       overlap / union of our silhouette and the gold one (ignore regions skipped)
@@ -36,9 +40,12 @@ const GOLD = SET === "main" ? join(HERE, "gold") : join(HERE, "gold3d", SET);
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
-const only = args.filter((a, i) => !a.startsWith("--") && !["--note", "--cutout-dir", "--set"].includes(args[i - 1]));
+const only = args.filter((a, i) => !a.startsWith("--") && !["--note", "--cutout-dir", "--set", "--reading", "--hint", "--window"].includes(args[i - 1]));
 const cutoutDir = option("--cutout-dir");
-const SERIES = (flag("--gold-cutout") ? "fit-on-gold-cutout" : cutoutDir ? `cutout:${cutoutDir.split("/").pop()}` : flag("--app") ? "app" : "full") + (SET === "main" ? "" : `@${SET}`);
+const learned = option("--reading") ? JSON.parse(readFileSync(option("--reading"), "utf8")) : null;
+const hints = option("--hint") ? JSON.parse(readFileSync(option("--hint"), "utf8")) : null;
+const hintFor = (id) => (hints ? { tilt: hints.mugs[id].tilt, window: Number(option("--window") ?? 8) } : null);
+const SERIES = (hints ? `hint:${hints.run}±${option("--window") ?? 8}:` : "") + (learned ? `reading:${learned.run}:${learned.cutout === "gold" ? "gold" : learned.cutout.split("/").pop()}` : (flag("--gold-cutout") ? "fit-on-gold-cutout" : cutoutDir ? `cutout:${cutoutDir.split("/").pop()}` : flag("--app") ? "app" : "full")) + (SET === "main" ? "" : `@${SET}`);
 const appNet = flag("--app") ? (() => {
   const model = join(HERE, "..", "app", "models", "cutout");
   const bin = readFileSync(join(model, "model.bin"));
@@ -73,6 +80,23 @@ export function renderSilhouette(reading, W, H) {
     }
   }
   return sil;
+}
+
+// A learned reading as the reader's result: the camera from the base and rim centres and
+// the tilt (a distant camera, no roll), the mug from the profile and handle. Seen from
+// above (tilt over 50°) is turned away, as the reader does.
+function learnedReading(p, W, H) {
+  const tilt = Math.min(Math.max(p.tilt, 0), Math.PI / 2 - 0.01);
+  if (tilt > (50 * Math.PI) / 180) return { status: "refuse", message: "seen from above", readMs: p.ms };
+  const [bx, baseY] = [p.base[0] * W, p.base[1] * H], [rx, rimY] = [p.rim[0] * W, p.rim[1] * H];
+  const side = p.side ?? (p.handle < 0.5 ? "none" : p.dir[0] < -0.3 ? "left" : p.dir[0] > 0.3 ? "right" : "front");
+  const handleSide = side === "left" ? -1 : side === "right" ? 1 : 0;
+  const handle = p.handle >= 0.5 ? { path: p.path, thickness: p.thickness, width: p.width } : null;
+  return {
+    status: "mug", readMs: p.ms, method: "learned",
+    mug: { body: { profile: p.profile.map((r) => Math.max(r, 0)), wall: p.wall }, handle },
+    camera: { axis: (bx + rx) / 2, rimY, baseY, heightPx: (baseY - rimY) / Math.cos(tilt), sinTilt: Math.sin(tilt), cosTilt: Math.cos(tilt), persp: 0, handleSide, width: W, height: H },
+  };
 }
 
 function catmull(pts, per) {
@@ -154,8 +178,9 @@ for (const g of mugs) {
   const skip = new Uint8Array(W * H);
   for (const [x0, y0, x1, y1] of g.ignore ?? []) for (let y = Math.floor(y0 * H); y < y1 * H; y++) for (let x = Math.floor(x0 * W); x < x1 * W; x++) skip[y * W + x] = 1;
   const image = { width: W, height: H, data: rgba };
-  const reading = flag("--gold-cutout") ? readWithCutout(image, gold)
-    : cutoutDir ? readWithCutout(image, Uint8Array.from(decode(join(cutoutDir, `${g.id}.png`), W, H, true), (v) => (v > 127 ? 1 : 0)))
+  const reading = learned ? learnedReading(learned.mugs[g.id], W, H)
+    : flag("--gold-cutout") ? readWithCutout(image, gold, { hint: hintFor(g.id) })
+    : cutoutDir ? readWithCutout(image, Uint8Array.from(decode(join(cutoutDir, `${g.id}.png`), W, H, true), (v) => (v > 127 ? 1 : 0)), { hint: hintFor(g.id) })
     : appNet ? readMug(image, appNet)
     : readPhoto(image);
   const expect = g.expect ?? "read";

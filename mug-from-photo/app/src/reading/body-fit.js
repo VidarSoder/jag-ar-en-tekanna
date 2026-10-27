@@ -55,7 +55,10 @@ export function drawOutline({ tilt, persp = 0, baseY, heightPx, profile }, rows,
 // (`drop`, as a share of the rim ellipse's half-height). The rim row is searched rather
 // than derived, because a narrow rim over a wide belly misleads any estimate from the
 // top rows. Coarse grid first, then refined around the best.
-export function fitBody(observed, trace = null, onProgress = () => {}) {
+//
+// With a hint (the learned reading's tilt, in radians), the coarse grid is skipped: only
+// tilts within ±hint.window degrees of it are searched, a polish rather than a search.
+export function fitBody(observed, trace = null, onProgress = () => {}, hint = null) {
   const evaluate = (tilt, drop, persp = 0, obs = observed, steps = 8) => {
     const cos = Math.cos(tilt), sinBase = Math.sin(tiltAt(tilt, persp, 0)), sinRim = Math.sin(tiltAt(tilt, persp, 1));
     // The base and rim rows depend on the base and rim radii, which the profile corrections
@@ -77,6 +80,12 @@ export function fitBody(observed, trace = null, onProgress = () => {}) {
   // on a coarse grid and refined the same way around the winner. (Cheaper searches, on a
   // thinned outline or with fewer correction steps, picked worse tilts on the gold set.)
   const atTilt = (deg, persp = 0, tolerance = 0.01) => golden((drop) => evaluate((deg * Math.PI) / 180, drop, persp), 0, 1.3, tolerance);
+  if (hint) {
+    const deg = (hint.tilt * 180) / Math.PI, window = hint.window ?? 8;
+    const polished = golden((d) => ({ ...atTilt(d), deg: d }), Math.max(deg - window, 0), Math.min(deg + window, 60), hint.tolerance ?? 0.08);
+    onProgress(1);
+    return { ...polished.guess, error: polished.error };
+  }
   let best = null;
   for (let deg = 0; deg <= 52; deg += 4) {
     onProgress((deg / 52) * 0.7);

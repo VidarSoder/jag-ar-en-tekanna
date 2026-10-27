@@ -49,6 +49,7 @@ training/
 ├── train-reading.py       the reading model: photo + mask -> tilt, base/rim points, profile, handle (side, curve,
 │                          size), wall, in one pass; trained on the synthetic truth (synth/targets.mjs)
 ├── eval-reading.py        a reading run scored on the YCB rig photos (exact tilt and profile) -> runs/<name>/ycb.json
+├── predict-reading.py     a reading run's readings of the gold photos, for eval/run-gold.mjs --reading or --hint
 ├── train-cutout.py        training on MPS, real and synthetic photos mixed, scored on the gold set (never trained on) -> runs/<name>/
 ├── predict-gold.py        a run's cut-outs of the gold photos, for eval/run-gold.mjs --cutout-dir
 ├── overnight.sh           a night's work in order: more synthetic photos, reading r2, labels, cut-out v3, all scored

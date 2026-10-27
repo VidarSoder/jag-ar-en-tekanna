@@ -30,6 +30,10 @@ export function readPhoto(image, { onProgress = () => {}, trace = null } = {}) {
 const MAX_FIT_RMS = 0.02;
 // The widest radius a side view may have, relative to the height (mugs here: 0.25–0.6).
 const MAX_WIDTH = 0.72;
+// The learned reading's tilt above which a photo counts as taken from above (radians). On
+// the YCB rig photos it reads side views at 9–44°, the borderline ones at 59–64° and those
+// from above at 69–74°.
+const FROM_ABOVE = (65 * Math.PI) / 180;
 
 function read(image, trace, onProgress) {
   const { width: W, height: Hh, data } = image;
@@ -66,12 +70,20 @@ function read(image, trace, onProgress) {
 
 // Read from a cut-out made elsewhere (a trained segmenter, or the gold mask in the
 // harness): the same reading and gates, without the colour and edge cut-outs.
-export function readWithCutout(image, mask, { onProgress = () => {} } = {}) {
+// `hint`: the learned reading's tilt ({ tilt, window }): a photo it sees from above is
+// turned away, otherwise the body fit only polishes around that tilt (body-fit.js).
+export function readWithCutout(image, mask, { onProgress = () => {}, hint = null } = {}) {
   const started = performance.now();
   try {
-    const r = interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress });
-    r.method = "given";
-    const result = choose([r]);
+    if (hint && hint.tilt > FROM_ABOVE) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att muggens profil syns"), readMs: performance.now() - started };
+    const read = (h) => {
+      const r = interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress, hint: h });
+      r.method = h ? "hinted" : "given";
+      return choose([r]);
+    };
+    // A polish that finds no mug (the best tilt lay outside the window) gets the full search.
+    let result = read(hint);
+    if (hint && result.status !== "mug") result = read(null);
     result.readMs = performance.now() - started;
     return result;
   } catch (err) {
@@ -99,7 +111,7 @@ function choose(results) {
   return best;
 }
 
-function interpret({ fg, holes, data, W, Hh, trace, onFit }) {
+function interpret({ fg, holes, data, W, Hh, trace, onFit, hint = null }) {
   const mug = mainComponent(close3(fg, W, Hh), W, Hh);
   if (!mug) return reject("ingen mugg hittades: inget sticker ut från bakgrunden");
   fillSmallHoles(mug.mask, W, Hh, mug.area * 0.003);
@@ -171,7 +183,7 @@ function interpret({ fg, holes, data, W, Hh, trace, onFit }) {
     lowest: columnBottom(axis) + 0.5, baseR: baseR + 0.5, rimR: rimGuess + 0.5,
   });
   if (trace) trace.observed = observed;
-  const fit = fitBody(observed, trace, onFit);
+  const fit = fitBody(observed, trace, onFit, hint);
   const sinTilt = Math.sin(fit.tilt), cosTilt = Math.cos(fit.tilt);
   const { baseY, heightPx } = fit;
   const rimY = baseY - heightPx * cosTilt;
