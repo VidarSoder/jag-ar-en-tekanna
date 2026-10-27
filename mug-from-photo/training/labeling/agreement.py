@@ -25,7 +25,7 @@ TRAINING = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TRAINING))
 from model import INPUT, CutoutNet  # noqa: E402
 
-SOURCES = {"openimages": ("openimages-manifest.json", "openimages", "openimages-masks")}
+SOURCES = {"openimages": ("openimages-manifest.json", "openimages", "openimages-masks"), "lvis": ("lvis-manifest.json", "lvis/photos", "lvis/masks")}
 
 
 def largest(mask):

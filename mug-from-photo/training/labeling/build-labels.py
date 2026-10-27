@@ -66,7 +66,7 @@ def main():
     for r in jsonl(HERE / "reviews.jsonl"):
         reviews[(r["source"], r["id"], r["mask"])] = r  # the latest review of each mask
     decisions = {(d["source"], d["id"]): d for d in jsonl(HERE / "decisions.jsonl")}
-    flags = {src: json.loads((TRAINING / f"{src}-labels.json").read_text()) for src in ("real", "openverse", "own", "openimages") if (TRAINING / f"{src}-labels.json").exists()}
+    flags = {src: json.loads((TRAINING / f"{src}-labels.json").read_text()) for src in ("real", "openverse", "own", "openimages", "lvis") if (TRAINING / f"{src}-labels.json").exists()}
     records = []
     for source, (manifest, photo, mask, mask_from) in SOURCES.items():
         if not (TRAINING / manifest).exists():

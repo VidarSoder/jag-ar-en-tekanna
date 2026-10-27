@@ -1,0 +1,2135 @@
+{
+ "l27027": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8642,
+   "onlyTheirs": 0.0398,
+   "onlyOurs": 0.0421,
+   "share": 0.2164
+  }
+ },
+ "l35720": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8594,
+   "onlyTheirs": 0.1006,
+   "onlyOurs": 0.0038,
+   "share": 0.2653
+  }
+ },
+ "l51318": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4749,
+   "onlyTheirs": 0.0866,
+   "onlyOurs": 0.6451,
+   "share": 0.2097
+  }
+ },
+ "l74910": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.0435,
+   "onlyTheirs": 0.8568,
+   "onlyOurs": 2.1961,
+   "share": 0.0963
+  }
+ },
+ "l106691": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9747,
+   "onlyTheirs": 0.0059,
+   "onlyOurs": 0.0016,
+   "share": 0.2777
+  }
+ },
+ "l113312": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.429,
+   "onlyTheirs": 0.0011,
+   "onlyOurs": 1.2847,
+   "share": 0.1803
+  }
+ },
+ "l113313": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7822,
+   "onlyTheirs": 0.0081,
+   "onlyOurs": 0.1186,
+   "share": 0.2002
+  }
+ },
+ "l151198": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5116,
+   "onlyTheirs": 0.0014,
+   "onlyOurs": 0.8877,
+   "share": 0.1922
+  }
+ },
+ "l170633": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6249,
+   "onlyTheirs": 0.0591,
+   "onlyOurs": 0.3416,
+   "share": 0.2384
+  }
+ },
+ "l174957": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.898,
+   "onlyTheirs": 0.0429,
+   "onlyOurs": 0.0286,
+   "share": 0.2436
+  }
+ },
+ "l191639": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7788,
+   "onlyTheirs": 0.0796,
+   "onlyOurs": 0.1015,
+   "share": 0.2528
+  }
+ },
+ "l191640": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8491,
+   "onlyTheirs": 0.1182,
+   "onlyOurs": 0.0044,
+   "share": 0.2349
+  }
+ },
+ "l213292": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.1191,
+   "onlyTheirs": 0.3882,
+   "onlyOurs": 0.0455,
+   "share": 0.1476
+  }
+ },
+ "l221107": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9697,
+   "onlyTheirs": 0.0078,
+   "onlyOurs": 0.0037,
+   "share": 0.2112
+  }
+ },
+ "l221108": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8448,
+   "onlyTheirs": 0.1241,
+   "onlyOurs": 0.0109,
+   "share": 0.2363
+  }
+ },
+ "l221109": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9347,
+   "onlyTheirs": 0.0179,
+   "onlyOurs": 0.0087,
+   "share": 0.2279
+  }
+ },
+ "l255874": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.892,
+   "onlyTheirs": 0.0739,
+   "onlyOurs": 0.0084,
+   "share": 0.2116
+  }
+ },
+ "l257650": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8506,
+   "onlyTheirs": 0.0493,
+   "onlyOurs": 0.0524,
+   "share": 0.1866
+  }
+ },
+ "l281931": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9592,
+   "onlyTheirs": 0.0149,
+   "onlyOurs": 0.0086,
+   "share": 0.282
+  }
+ },
+ "l291721": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9025,
+   "onlyTheirs": 0.0767,
+   "onlyOurs": 0.0014,
+   "share": 0.2113
+  }
+ },
+ "l297088": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9034,
+   "onlyTheirs": 0.0222,
+   "onlyOurs": 0.0431,
+   "share": 0.3011
+  }
+ },
+ "l297089": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6952,
+   "onlyTheirs": 0.0026,
+   "onlyOurs": 0.185,
+   "share": 0.2653
+  }
+ },
+ "l297090": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.837,
+   "onlyTheirs": 0.0226,
+   "onlyOurs": 0.0663,
+   "share": 0.2529
+  }
+ },
+ "l319231": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9087,
+   "onlyTheirs": 0.0538,
+   "onlyOurs": 0.0039,
+   "share": 0.3279
+  }
+ },
+ "l363366": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7048,
+   "onlyTheirs": 0.074,
+   "onlyOurs": 0.277,
+   "share": 0.1461
+  }
+ },
+ "l371430": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9,
+   "onlyTheirs": 0.0011,
+   "onlyOurs": 0.0883,
+   "share": 0.2037
+  }
+ },
+ "l373791": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7983,
+   "onlyTheirs": 0.0134,
+   "onlyOurs": 0.1291,
+   "share": 0.1619
+  }
+ },
+ "l373794": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7759,
+   "onlyTheirs": 0.0975,
+   "onlyOurs": 0.1085,
+   "share": 0.2143
+  }
+ },
+ "l456718": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9227,
+   "onlyTheirs": 0.0472,
+   "onlyOurs": 0.0017,
+   "share": 0.2352
+  }
+ },
+ "l463231": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9007,
+   "onlyTheirs": 0.0686,
+   "onlyOurs": 0.0047,
+   "share": 0.2641
+  }
+ },
+ "l474995": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4564,
+   "onlyTheirs": 0.1122,
+   "onlyOurs": 0.4725,
+   "share": 0.1901
+  }
+ },
+ "l482608": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7857,
+   "onlyTheirs": 0.0833,
+   "onlyOurs": 0.0946,
+   "share": 0.212
+  }
+ },
+ "l489930": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6366,
+   "onlyTheirs": 0.0551,
+   "onlyOurs": 0.3537,
+   "share": 0.2222
+  }
+ },
+ "l489931": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5216,
+   "onlyTheirs": 0.0738,
+   "onlyOurs": 0.6966,
+   "share": 0.1662
+  }
+ },
+ "l489933": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8077,
+   "onlyTheirs": 0.0346,
+   "onlyOurs": 0.1565,
+   "share": 0.218
+  }
+ },
+ "l500888": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.455,
+   "onlyTheirs": 0.0797,
+   "onlyOurs": 0.8656,
+   "share": 0.1806
+  }
+ },
+ "l550034": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4526,
+   "onlyTheirs": 0.0043,
+   "onlyOurs": 1.1069,
+   "share": 0.1464
+  }
+ },
+ "l555286": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6663,
+   "onlyTheirs": 0.0082,
+   "onlyOurs": 0.4148,
+   "share": 0.1628
+  }
+ },
+ "l564205": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7718,
+   "onlyTheirs": 0.0823,
+   "onlyOurs": 0.0982,
+   "share": 0.3763
+  }
+ },
+ "l579600": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8682,
+   "onlyTheirs": 0.0424,
+   "onlyOurs": 0.0172,
+   "share": 0.1585
+  }
+ },
+ "l579601": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4032,
+   "onlyTheirs": 0.2579,
+   "onlyOurs": 0.6651,
+   "share": 0.1373
+  }
+ },
+ "l583016": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8937,
+   "onlyTheirs": 0.0594,
+   "onlyOurs": 0.0105,
+   "share": 0.264
+  }
+ },
+ "l587074": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9799,
+   "onlyTheirs": 0.0048,
+   "onlyOurs": 0.0012,
+   "share": 0.2506
+  }
+ },
+ "l629005": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9371,
+   "onlyTheirs": 0.0311,
+   "onlyOurs": 0.0043,
+   "share": 0.2076
+  }
+ },
+ "l632203": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8015,
+   "onlyTheirs": 0.048,
+   "onlyOurs": 0.076,
+   "share": 0.1982
+  }
+ },
+ "l640107": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8452,
+   "onlyTheirs": 0.0101,
+   "onlyOurs": 0.1111,
+   "share": 0.2359
+  }
+ },
+ "l682981": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9572,
+   "onlyTheirs": 0.0057,
+   "onlyOurs": 0.0065,
+   "share": 0.2726
+  }
+ },
+ "l682982": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.533,
+   "onlyTheirs": 0.0879,
+   "onlyOurs": 0.5964,
+   "share": 0.1726
+  }
+ },
+ "l700052": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6018,
+   "onlyTheirs": 0.0247,
+   "onlyOurs": 0.3774,
+   "share": 0.1588
+  }
+ },
+ "l700053": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6828,
+   "onlyTheirs": 0.0961,
+   "onlyOurs": 0.3004,
+   "share": 0.2159
+  }
+ },
+ "l706942": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4253,
+   "onlyTheirs": 0.1378,
+   "onlyOurs": 0.8759,
+   "share": 0.2044
+  }
+ },
+ "l706945": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8871,
+   "onlyTheirs": 0.0814,
+   "onlyOurs": 0.0084,
+   "share": 0.2009
+  }
+ },
+ "l713974": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8895,
+   "onlyTheirs": 0.0497,
+   "onlyOurs": 0.0222,
+   "share": 0.3276
+  }
+ },
+ "l731726": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4924,
+   "onlyTheirs": 0.0224,
+   "onlyOurs": 0.7496,
+   "share": 0.1805
+  }
+ },
+ "l743168": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4294,
+   "onlyTheirs": 0.0015,
+   "onlyOurs": 1.3168,
+   "share": 0.1644
+  }
+ },
+ "l763881": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5014,
+   "onlyTheirs": 0.0241,
+   "onlyOurs": 0.7986,
+   "share": 0.1582
+  }
+ },
+ "l832451": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9305,
+   "onlyTheirs": 0.0027,
+   "onlyOurs": 0.035,
+   "share": 0.2616
+  }
+ },
+ "l848728": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8741,
+   "onlyTheirs": 0.0841,
+   "onlyOurs": 0.0042,
+   "share": 0.2195
+  }
+ },
+ "l854592": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9304,
+   "onlyTheirs": 0.0227,
+   "onlyOurs": 0.0125,
+   "share": 0.261
+  }
+ },
+ "l864506": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4548,
+   "onlyTheirs": 0.0185,
+   "onlyOurs": 0.5304,
+   "share": 0.1832
+  }
+ },
+ "l864507": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.2325,
+   "onlyTheirs": 0.1296,
+   "onlyOurs": 2.4963,
+   "share": 0.0939
+  }
+ },
+ "l867903": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8964,
+   "onlyTheirs": 0.0657,
+   "onlyOurs": 0.0132,
+   "share": 0.2477
+  }
+ },
+ "l920336": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.1118,
+   "onlyTheirs": 0.1837,
+   "onlyOurs": 4.8769,
+   "share": 0.0604
+  }
+ },
+ "l920338": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8548,
+   "onlyTheirs": 0.0013,
+   "onlyOurs": 0.1086,
+   "share": 0.2671
+  }
+ },
+ "l926668": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9262,
+   "onlyTheirs": 0.0279,
+   "onlyOurs": 0.0077,
+   "share": 0.2372
+  }
+ },
+ "l945251": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.2563,
+   "onlyTheirs": 0.5583,
+   "onlyOurs": 0.2148,
+   "share": 0.1118
+  }
+ },
+ "l950812": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9117,
+   "onlyTheirs": 0.0534,
+   "onlyOurs": 0.009,
+   "share": 0.2472
+  }
+ },
+ "l969900": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8331,
+   "onlyTheirs": 0.1018,
+   "onlyOurs": 0.0016,
+   "share": 0.1786
+  }
+ },
+ "l976139": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4953,
+   "onlyTheirs": 0.2838,
+   "onlyOurs": 0.128,
+   "share": 0.225
+  }
+ },
+ "l976140": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.3726,
+   "onlyTheirs": 0.0482,
+   "onlyOurs": 0.6589,
+   "share": 0.2188
+  }
+ },
+ "l976141": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7197,
+   "onlyTheirs": 0.0712,
+   "onlyOurs": 0.1207,
+   "share": 0.2309
+  }
+ },
+ "l981174": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9357,
+   "onlyTheirs": 0.0081,
+   "onlyOurs": 0.0155,
+   "share": 0.2062
+  }
+ },
+ "l1025367": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7157,
+   "onlyTheirs": 0.0022,
+   "onlyOurs": 0.3379,
+   "share": 0.2121
+  }
+ },
+ "l1025369": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9771,
+   "onlyTheirs": 0.0027,
+   "onlyOurs": 0.0012,
+   "share": 0.169
+  }
+ },
+ "l1025371": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.2872,
+   "onlyTheirs": 0.2576,
+   "onlyOurs": 0.8824,
+   "share": 0.202
+  }
+ },
+ "l1025715": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8845,
+   "onlyTheirs": 0.0134,
+   "onlyOurs": 0.062,
+   "share": 0.6024
+  }
+ },
+ "l1045864": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9302,
+   "onlyTheirs": 0.0112,
+   "onlyOurs": 0.0151,
+   "share": 0.2551
+  }
+ },
+ "l1057551": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9683,
+   "onlyTheirs": 0.0033,
+   "onlyOurs": 0.0058,
+   "share": 0.2036
+  }
+ },
+ "l1069995": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9219,
+   "onlyTheirs": 0.0252,
+   "onlyOurs": 0.0044,
+   "share": 0.2332
+  }
+ },
+ "l1149500": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9524,
+   "onlyTheirs": 0.0047,
+   "onlyOurs": 0.0081,
+   "share": 0.2477
+  }
+ },
+ "l1153032": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9257,
+   "onlyTheirs": 0.0369,
+   "onlyOurs": 0.0062,
+   "share": 0.2469
+  }
+ },
+ "l1158711": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6932,
+   "onlyTheirs": 0.1183,
+   "onlyOurs": 0.2208,
+   "share": 0.1846
+  }
+ },
+ "l1170867": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8613,
+   "onlyTheirs": 0.0876,
+   "onlyOurs": 0.0049,
+   "share": 0.2326
+  }
+ },
+ "l2407": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9105,
+   "onlyTheirs": 0.0151,
+   "onlyOurs": 0.0252,
+   "share": 0.2299
+  }
+ },
+ "l15210": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9237,
+   "onlyTheirs": 0.002,
+   "onlyOurs": 0.028,
+   "share": 0.2394
+  }
+ },
+ "l34653": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6227,
+   "onlyTheirs": 0.1296,
+   "onlyOurs": 0.3312,
+   "share": 0.2276
+  }
+ },
+ "l43508": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8397,
+   "onlyTheirs": 0.0427,
+   "onlyOurs": 0.0295,
+   "share": 0.1852
+  }
+ },
+ "l52301": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.0013,
+   "onlyTheirs": 0.5174,
+   "onlyOurs": 2.5004,
+   "share": 0.0645
+  }
+ },
+ "l81986": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.3361,
+   "onlyTheirs": 0.662,
+   "onlyOurs": 0.003,
+   "share": 0.2648
+  }
+ },
+ "l110555": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9033,
+   "onlyTheirs": 0.0613,
+   "onlyOurs": 0.0028,
+   "share": 0.2653
+  }
+ },
+ "l145171": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.2296,
+   "onlyTheirs": 0.6769,
+   "onlyOurs": 0.2972,
+   "share": 0.2544
+  }
+ },
+ "l179951": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9536,
+   "onlyTheirs": 0.0027,
+   "onlyOurs": 0.0107,
+   "share": 0.2136
+  }
+ },
+ "l193436": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5515,
+   "onlyTheirs": 0.006,
+   "onlyOurs": 0.7883,
+   "share": 0.2477
+  }
+ },
+ "l193437": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5859,
+   "onlyTheirs": 0.0009,
+   "onlyOurs": 0.3829,
+   "share": 0.2013
+  }
+ },
+ "l205469": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6838,
+   "onlyTheirs": 0.142,
+   "onlyOurs": 0.1242,
+   "share": 0.1825
+  }
+ },
+ "l205471": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7372,
+   "onlyTheirs": 0.202,
+   "onlyOurs": 0.0297,
+   "share": 0.2032
+  }
+ },
+ "l237760": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9326,
+   "onlyTheirs": 0.0211,
+   "onlyOurs": 0.0236,
+   "share": 0.2677
+  }
+ },
+ "l27023": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.0604,
+   "onlyTheirs": 0.4745,
+   "onlyOurs": 5.4436,
+   "share": 0.0504
+  }
+ },
+ "l27025": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8759,
+   "onlyTheirs": 0.0335,
+   "onlyOurs": 0.0368,
+   "share": 0.2158
+  }
+ },
+ "l363338": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6902,
+   "onlyTheirs": 0.0535,
+   "onlyOurs": 0.2366,
+   "share": 0.2361
+  }
+ },
+ "l363339": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6677,
+   "onlyTheirs": 0.0723,
+   "onlyOurs": 0.3261,
+   "share": 0.1517
+  }
+ },
+ "l373757": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7971,
+   "onlyTheirs": 0.0134,
+   "onlyOurs": 0.1303,
+   "share": 0.1617
+  }
+ },
+ "l373763": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4648,
+   "onlyTheirs": 0.0087,
+   "onlyOurs": 1.0362,
+   "share": 0.1675
+  }
+ },
+ "l373772": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7758,
+   "onlyTheirs": 0.107,
+   "onlyOurs": 0.1068,
+   "share": 0.2168
+  }
+ },
+ "l275980": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6373,
+   "onlyTheirs": 0.2151,
+   "onlyOurs": 0.01,
+   "share": 0.238
+  }
+ },
+ "l51316": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.465,
+   "onlyTheirs": 0.083,
+   "onlyOurs": 0.691,
+   "share": 0.208
+  }
+ },
+ "l80704": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8185,
+   "onlyTheirs": 0.006,
+   "onlyOurs": 0.1121,
+   "share": 0.2759
+  }
+ },
+ "l96234": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5745,
+   "onlyTheirs": 0.0274,
+   "onlyOurs": 0.5556,
+   "share": 0.217
+  }
+ },
+ "l118219": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.2063,
+   "onlyTheirs": 0.0975,
+   "onlyOurs": 1.5001,
+   "share": 0.0898
+  }
+ },
+ "l826363": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.2713,
+   "onlyTheirs": 0.0035,
+   "onlyOurs": 2.2057,
+   "share": 0.0861
+  }
+ },
+ "l826364": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5158,
+   "onlyTheirs": 0.0262,
+   "onlyOurs": 0.7659,
+   "share": 0.2855
+  }
+ },
+ "l22947": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9369,
+   "onlyTheirs": 0.0011,
+   "onlyOurs": 0.0324,
+   "share": 0.1999
+  }
+ },
+ "l639904": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9134,
+   "onlyTheirs": 0.0548,
+   "onlyOurs": 0.003,
+   "share": 0.2872
+  }
+ },
+ "l1093634": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6029,
+   "onlyTheirs": 0.0412,
+   "onlyOurs": 0.5674,
+   "share": 0.2042
+  }
+ },
+ "l979051": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.3622,
+   "onlyTheirs": 0.0027,
+   "onlyOurs": 1.6969,
+   "share": 0.2169
+  }
+ },
+ "l851752": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7613,
+   "onlyTheirs": 0.0184,
+   "onlyOurs": 0.2661,
+   "share": 0.1675
+  }
+ },
+ "l4176": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.306,
+   "onlyTheirs": 0.0,
+   "onlyOurs": 2.2586,
+   "share": 0.1657
+  }
+ },
+ "l66301": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.574,
+   "onlyTheirs": 0.0225,
+   "onlyOurs": 0.468,
+   "share": 0.269
+  }
+ },
+ "l4925": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.1547,
+   "onlyTheirs": 0.016,
+   "onlyOurs": 5.3145,
+   "share": 0.1274
+  }
+ },
+ "l4926": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.2451,
+   "onlyTheirs": 0.1672,
+   "onlyOurs": 2.2689,
+   "share": 0.1465
+  }
+ },
+ "l4927": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.543,
+   "onlyTheirs": 0.0035,
+   "onlyOurs": 0.4118,
+   "share": 0.2472
+  }
+ },
+ "l4928": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9209,
+   "onlyTheirs": 0.0113,
+   "onlyOurs": 0.0211,
+   "share": 0.1928
+  }
+ },
+ "l457792": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.0029,
+   "onlyTheirs": 0.9913,
+   "onlyOurs": 1.323,
+   "share": 0.1223
+  }
+ },
+ "l563484": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5156,
+   "onlyTheirs": 0.0033,
+   "onlyOurs": 0.8979,
+   "share": 0.2175
+  }
+ },
+ "l163077": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.0607,
+   "onlyTheirs": 0.1085,
+   "onlyOurs": 13.0183,
+   "share": 0.0316
+  }
+ },
+ "l163078": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6985,
+   "onlyTheirs": 0.0117,
+   "onlyOurs": 0.2165,
+   "share": 0.1884
+  }
+ },
+ "l230790": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.402,
+   "onlyTheirs": 0.0454,
+   "onlyOurs": 0.8154,
+   "share": 0.1115
+  }
+ },
+ "l398520": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.3483,
+   "onlyTheirs": 0.0485,
+   "onlyOurs": 1.5604,
+   "share": 0.1879
+  }
+ },
+ "l398521": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4035,
+   "onlyTheirs": 0.2175,
+   "onlyOurs": 0.7703,
+   "share": 0.1911
+  }
+ },
+ "l398267": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8258,
+   "onlyTheirs": 0.0011,
+   "onlyOurs": 0.1866,
+   "share": 0.2124
+  }
+ },
+ "l925513": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.2933,
+   "onlyTheirs": 0.1521,
+   "onlyOurs": 1.817,
+   "share": 0.1266
+  }
+ },
+ "l326704": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6341,
+   "onlyTheirs": 0.0075,
+   "onlyOurs": 0.5556,
+   "share": 0.2743
+  }
+ },
+ "l987874": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.449,
+   "onlyTheirs": 0.0273,
+   "onlyOurs": 1.0405,
+   "share": 0.1624
+  }
+ },
+ "l987875": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.2587,
+   "onlyTheirs": 0.1666,
+   "onlyOurs": 2.1777,
+   "share": 0.0864
+  }
+ },
+ "l29843": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.2912,
+   "onlyTheirs": 0.493,
+   "onlyOurs": 0.4927,
+   "share": 0.1388
+  }
+ },
+ "l469320": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7678,
+   "onlyTheirs": 0.0053,
+   "onlyOurs": 0.2331,
+   "share": 0.231
+  }
+ },
+ "l469321": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7264,
+   "onlyTheirs": 0.0133,
+   "onlyOurs": 0.3069,
+   "share": 0.2502
+  }
+ },
+ "l215032": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7295,
+   "onlyTheirs": 0.077,
+   "onlyOurs": 0.0939,
+   "share": 0.1502
+  }
+ },
+ "l717209": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.918,
+   "onlyTheirs": 0.034,
+   "onlyOurs": 0.0079,
+   "share": 0.2137
+  }
+ },
+ "l79484": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5036,
+   "onlyTheirs": 0.0009,
+   "onlyOurs": 0.9251,
+   "share": 0.244
+  }
+ },
+ "l79485": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9026,
+   "onlyTheirs": 0.0048,
+   "onlyOurs": 0.047,
+   "share": 0.17
+  }
+ },
+ "l109409": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4042,
+   "onlyTheirs": 0.2944,
+   "onlyOurs": 0.1997,
+   "share": 0.0984
+  }
+ },
+ "l1065116": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.289,
+   "onlyTheirs": 0.0965,
+   "onlyOurs": 2.0089,
+   "share": 0.1532
+  }
+ },
+ "l55915": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8759,
+   "onlyTheirs": 0.0464,
+   "onlyOurs": 0.0306,
+   "share": 0.2158
+  }
+ },
+ "l55917": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.484,
+   "onlyTheirs": 0.0458,
+   "onlyOurs": 0.7572,
+   "share": 0.1266
+  }
+ },
+ "l55918": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.2538,
+   "onlyTheirs": 0.1892,
+   "onlyOurs": 1.4361,
+   "share": 0.1157
+  }
+ },
+ "l55919": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.0,
+   "onlyTheirs": 1.0,
+   "onlyOurs": 0.8333,
+   "share": 0.1612
+  }
+ },
+ "l755563": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8144,
+   "onlyTheirs": 0.1418,
+   "onlyOurs": 0.0126,
+   "share": 0.267
+  }
+ },
+ "l959555": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9748,
+   "onlyTheirs": 0.0035,
+   "onlyOurs": 0.0061,
+   "share": 0.2076
+  }
+ },
+ "l736830": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.405,
+   "onlyTheirs": 0.0003,
+   "onlyOurs": 1.0764,
+   "share": 0.1452
+  }
+ },
+ "l736832": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.0506,
+   "onlyTheirs": 0.8069,
+   "onlyOurs": 2.8187,
+   "share": 0.0857
+  }
+ },
+ "l1173492": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8254,
+   "onlyTheirs": 0.0032,
+   "onlyOurs": 0.0819,
+   "share": 0.2119
+  }
+ },
+ "l1173493": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5887,
+   "onlyTheirs": 0.0042,
+   "onlyOurs": 0.5178,
+   "share": 0.2313
+  }
+ },
+ "l1173494": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6238,
+   "onlyTheirs": 0.0221,
+   "onlyOurs": 0.4365,
+   "share": 0.2116
+  }
+ },
+ "l613550": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6685,
+   "onlyTheirs": 0.0018,
+   "onlyOurs": 0.4769,
+   "share": 0.1763
+  }
+ },
+ "l118664": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.097,
+   "onlyTheirs": 0.5601,
+   "onlyOurs": 2.1929,
+   "share": 0.1077
+  }
+ },
+ "l693542": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9492,
+   "onlyTheirs": 0.0031,
+   "onlyOurs": 0.0326,
+   "share": 0.1761
+  }
+ },
+ "l693543": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4889,
+   "onlyTheirs": 0.0185,
+   "onlyOurs": 0.9586,
+   "share": 0.1933
+  }
+ },
+ "l242977": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8308,
+   "onlyTheirs": 0.0071,
+   "onlyOurs": 0.1214,
+   "share": 0.2535
+  }
+ },
+ "l242979": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.821,
+   "onlyTheirs": 0.0204,
+   "onlyOurs": 0.1167,
+   "share": 0.184
+  }
+ },
+ "l691778": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4712,
+   "onlyTheirs": 0.2892,
+   "onlyOurs": 0.3353,
+   "share": 0.2218
+  }
+ },
+ "l1069530": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9282,
+   "onlyTheirs": 0.0047,
+   "onlyOurs": 0.0494,
+   "share": 0.2681
+  }
+ },
+ "l563940": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.765,
+   "onlyTheirs": 0.0181,
+   "onlyOurs": 0.2198,
+   "share": 0.1529
+  }
+ },
+ "l140808": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9534,
+   "onlyTheirs": 0.0141,
+   "onlyOurs": 0.0002,
+   "share": 0.1845
+  }
+ },
+ "l814623": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.3398,
+   "onlyTheirs": 0.271,
+   "onlyOurs": 1.0345,
+   "share": 0.2077
+  }
+ },
+ "l638949": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.734,
+   "onlyTheirs": 0.0268,
+   "onlyOurs": 0.0783,
+   "share": 0.1998
+  }
+ },
+ "l514196": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6744,
+   "onlyTheirs": 0.0981,
+   "onlyOurs": 0.0349,
+   "share": 0.1822
+  }
+ },
+ "l17165": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.0045,
+   "onlyTheirs": 0.9928,
+   "onlyOurs": 0.6114,
+   "share": 0.1275
+  }
+ },
+ "l659498": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6743,
+   "onlyTheirs": 0.278,
+   "onlyOurs": 0.0063,
+   "share": 0.1848
+  }
+ },
+ "l467346": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9749,
+   "onlyTheirs": 0.0021,
+   "onlyOurs": 0.0029,
+   "share": 0.1804
+  }
+ },
+ "l372187": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9392,
+   "onlyTheirs": 0.0289,
+   "onlyOurs": 0.0096,
+   "share": 0.1454
+  }
+ },
+ "l372190": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8813,
+   "onlyTheirs": 0.0291,
+   "onlyOurs": 0.0448,
+   "share": 0.1512
+  }
+ },
+ "l372191": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6331,
+   "onlyTheirs": 0.0657,
+   "onlyOurs": 0.3691,
+   "share": 0.2199
+  }
+ },
+ "l372192": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9543,
+   "onlyTheirs": 0.005,
+   "onlyOurs": 0.0148,
+   "share": 0.1864
+  }
+ },
+ "l1045334": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7873,
+   "onlyTheirs": 0.1289,
+   "onlyOurs": 0.0463,
+   "share": 0.1514
+  }
+ },
+ "l1045335": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5772,
+   "onlyTheirs": 0.0135,
+   "onlyOurs": 0.4849,
+   "share": 0.1554
+  }
+ },
+ "l122664": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6883,
+   "onlyTheirs": 0.0087,
+   "onlyOurs": 0.318,
+   "share": 0.2225
+  }
+ },
+ "l1102817": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8446,
+   "onlyTheirs": 0.0993,
+   "onlyOurs": 0.0241,
+   "share": 0.1445
+  }
+ },
+ "l1102818": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8989,
+   "onlyTheirs": 0.0418,
+   "onlyOurs": 0.0154,
+   "share": 0.1479
+  }
+ },
+ "l23836": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9306,
+   "onlyTheirs": 0.0222,
+   "onlyOurs": 0.008,
+   "share": 0.1745
+  }
+ },
+ "l23838": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6623,
+   "onlyTheirs": 0.0088,
+   "onlyOurs": 0.3575,
+   "share": 0.1639
+  }
+ },
+ "l39032": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.2306,
+   "onlyTheirs": 0.1318,
+   "onlyOurs": 2.0438,
+   "share": 0.0756
+  }
+ },
+ "l283892": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6,
+   "onlyTheirs": 0.2581,
+   "onlyOurs": 0.0595,
+   "share": 0.1156
+  }
+ },
+ "l273816": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9366,
+   "onlyTheirs": 0.0282,
+   "onlyOurs": 0.0032,
+   "share": 0.1515
+  }
+ },
+ "l187356": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8656,
+   "onlyTheirs": 0.1044,
+   "onlyOurs": 0.0013,
+   "share": 0.1649
+  }
+ },
+ "l62510": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6565,
+   "onlyTheirs": 0.0137,
+   "onlyOurs": 0.2923,
+   "share": 0.249
+  }
+ },
+ "l1018046": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8129,
+   "onlyTheirs": 0.1153,
+   "onlyOurs": 0.0271,
+   "share": 0.1297
+  }
+ },
+ "l1018049": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.1889,
+   "onlyTheirs": 0.4195,
+   "onlyOurs": 0.9696,
+   "share": 0.1441
+  }
+ },
+ "l1198844": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9596,
+   "onlyTheirs": 0.0133,
+   "onlyOurs": 0.0007,
+   "share": 0.2414
+  }
+ },
+ "l1077426": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.881,
+   "onlyTheirs": 0.0518,
+   "onlyOurs": 0.0018,
+   "share": 0.1249
+  }
+ },
+ "l57471": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7833,
+   "onlyTheirs": 0.0294,
+   "onlyOurs": 0.1699,
+   "share": 0.1866
+  }
+ },
+ "l745008": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.0833,
+   "onlyTheirs": 0.9164,
+   "onlyOurs": 0.0,
+   "share": 0.1496
+  }
+ },
+ "l686059": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5626,
+   "onlyTheirs": 0.0021,
+   "onlyOurs": 0.4147,
+   "share": 0.1867
+  }
+ },
+ "l135266": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8937,
+   "onlyTheirs": 0.0835,
+   "onlyOurs": 0.0057,
+   "share": 0.1948
+  }
+ },
+ "l905766": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5614,
+   "onlyTheirs": 0.0025,
+   "onlyOurs": 0.492,
+   "share": 0.1611
+  }
+ },
+ "l362188": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.89,
+   "onlyTheirs": 0.0082,
+   "onlyOurs": 0.0526,
+   "share": 0.1906
+  }
+ },
+ "l1083108": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.0,
+   "onlyTheirs": 1.0,
+   "onlyOurs": 2.2275,
+   "share": 0.0855
+  }
+ },
+ "l78": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.2957,
+   "onlyTheirs": 0.0718,
+   "onlyOurs": 2.0142,
+   "share": 0.1425
+  }
+ },
+ "l822198": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7798,
+   "onlyTheirs": 0.1654,
+   "onlyOurs": 0.0095,
+   "share": 0.1535
+  }
+ },
+ "l1135358": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6451,
+   "onlyTheirs": 0.0336,
+   "onlyOurs": 0.2294,
+   "share": 0.2016
+  }
+ },
+ "l439369": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5569,
+   "onlyTheirs": 0.2331,
+   "onlyOurs": 0.2558,
+   "share": 0.2308
+  }
+ },
+ "l1040286": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5301,
+   "onlyTheirs": 0.1553,
+   "onlyOurs": 0.2312,
+   "share": 0.2217
+  }
+ },
+ "l1244259": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.3451,
+   "onlyTheirs": 0.0061,
+   "onlyOurs": 0.9816,
+   "share": 0.1995
+  }
+ },
+ "l310130": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6854,
+   "onlyTheirs": 0.1517,
+   "onlyOurs": 0.1391,
+   "share": 0.2252
+  }
+ },
+ "l511850": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4385,
+   "onlyTheirs": 0.5504,
+   "onlyOurs": 0.0,
+   "share": 0.2024
+  }
+ },
+ "l1237839": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4811,
+   "onlyTheirs": 0.0662,
+   "onlyOurs": 0.7425,
+   "share": 0.23
+  }
+ },
+ "l1153013": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9687,
+   "onlyTheirs": 0.0073,
+   "onlyOurs": 0.0049,
+   "share": 0.2381
+  }
+ },
+ "l243506": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.5414,
+   "onlyTheirs": 0.0258,
+   "onlyOurs": 0.7095,
+   "share": 0.1949
+  }
+ },
+ "l1142150": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.1237,
+   "onlyTheirs": 0.8763,
+   "onlyOurs": 0.0,
+   "share": 0.1957
+  }
+ },
+ "l146386": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7798,
+   "onlyTheirs": 0.1205,
+   "onlyOurs": 0.0293,
+   "share": 0.1447
+  }
+ },
+ "l613982": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7781,
+   "onlyTheirs": 0.1851,
+   "onlyOurs": 0.0018,
+   "share": 0.1342
+  }
+ },
+ "l1085630": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9397,
+   "onlyTheirs": 0.0214,
+   "onlyOurs": 0.0043,
+   "share": 0.1611
+  }
+ },
+ "l139926": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.968,
+   "onlyTheirs": 0.0064,
+   "onlyOurs": 0.0071,
+   "share": 0.2865
+  }
+ },
+ "l259465": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9149,
+   "onlyTheirs": 0.0016,
+   "onlyOurs": 0.0478,
+   "share": 0.2534
+  }
+ },
+ "l259466": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9228,
+   "onlyTheirs": 0.0035,
+   "onlyOurs": 0.0319,
+   "share": 0.2518
+  }
+ },
+ "l496633": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6706,
+   "onlyTheirs": 0.012,
+   "onlyOurs": 0.3965,
+   "share": 0.1423
+  }
+ },
+ "l913072": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6778,
+   "onlyTheirs": 0.1094,
+   "onlyOurs": 0.2134,
+   "share": 0.1603
+  }
+ },
+ "l511132": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.4453,
+   "onlyTheirs": 0.0164,
+   "onlyOurs": 0.8865,
+   "share": 0.2233
+  }
+ },
+ "l511133": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9212,
+   "onlyTheirs": 0.0198,
+   "onlyOurs": 0.0058,
+   "share": 0.1642
+  }
+ },
+ "l118983": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.372,
+   "onlyTheirs": 0.3036,
+   "onlyOurs": 0.6128,
+   "share": 0.16
+  }
+ },
+ "l384293": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6842,
+   "onlyTheirs": 0.0111,
+   "onlyOurs": 0.3755,
+   "share": 0.1857
+  }
+ },
+ "l360011": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8419,
+   "onlyTheirs": 0.0152,
+   "onlyOurs": 0.0496,
+   "share": 0.197
+  }
+ },
+ "l595430": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6373,
+   "onlyTheirs": 0.0638,
+   "onlyOurs": 0.2256,
+   "share": 0.1875
+  }
+ },
+ "l1209754": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.3483,
+   "onlyTheirs": 0.247,
+   "onlyOurs": 0.7504,
+   "share": 0.0967
+  }
+ },
+ "l133121": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.857,
+   "onlyTheirs": 0.0201,
+   "onlyOurs": 0.0418,
+   "share": 0.2313
+  }
+ },
+ "l455576": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.0437,
+   "onlyTheirs": 0.7968,
+   "onlyOurs": 0.0248,
+   "share": 0.0794
+  }
+ },
+ "l90675": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7713,
+   "onlyTheirs": 0.2065,
+   "onlyOurs": 0.0041,
+   "share": 0.2045
+  }
+ },
+ "l1035165": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9301,
+   "onlyTheirs": 0.0071,
+   "onlyOurs": 0.0143,
+   "share": 0.23
+  }
+ },
+ "l1090109": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6791,
+   "onlyTheirs": 0.0008,
+   "onlyOurs": 0.2472,
+   "share": 0.2188
+  }
+ },
+ "l764474": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.3852,
+   "onlyTheirs": 0.1351,
+   "onlyOurs": 1.1428,
+   "share": 0.1027
+  }
+ },
+ "l112581": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.7826,
+   "onlyTheirs": 0.0658,
+   "onlyOurs": 0.081,
+   "share": 0.6261
+  }
+ },
+ "l512250": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.9344,
+   "onlyTheirs": 0.0165,
+   "onlyOurs": 0.0209,
+   "share": 0.2769
+  }
+ },
+ "l571452": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8204,
+   "onlyTheirs": 0.037,
+   "onlyOurs": 0.1017,
+   "share": 0.2001
+  }
+ },
+ "l571454": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8343,
+   "onlyTheirs": 0.0062,
+   "onlyOurs": 0.0815,
+   "share": 0.2256
+  }
+ },
+ "l571455": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.6343,
+   "onlyTheirs": 0.0006,
+   "onlyOurs": 0.5474,
+   "share": 0.2476
+  }
+ },
+ "l321345": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.8066,
+   "onlyTheirs": 0.1144,
+   "onlyOurs": 0.0682,
+   "share": 0.1639
+  }
+ },
+ "l10193": {
+  "agreement": {
+   "run": "v5-occlude",
+   "iou": 0.2228,
+   "onlyTheirs": 0.0529,
+   "onlyOurs": 2.8354,
+   "share": 0.0819
+  }
+ }
+}
