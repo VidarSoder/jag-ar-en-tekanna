@@ -13,7 +13,7 @@
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="src/style.css">
 <link rel="stylesheet" href="src/about.css">
-<script type="application/json" id="numbers">{"model":{"run":"v1-pipeline","input":256,"parameters":201377,"bytes":805508},"training":{"steps":2000,"batch":32,"learningRate":0.003,"realPhotos":93,"syntheticPhotos":0,"syntheticShare":0,"realPasses":688,"syntheticPasses":0,"seconds":5267,"device":"mps","goldIou":0.9504},"labels":{"commons":{"all":253,"accepted":129,"rejected":114},"lvis":{"all":97,"accepted":85,"rejected":12}},"pool":{"real":214,"synthetic":6000},"reviews":{"count":344,"usd":0.75,"model":"DeepSeek v4.1 flash"},"gold":{"photos":25,"rig":23,"meshes":5},"results":{"read":24,"of":25,"iou":0.8656,"ms":1058},"rig":{"read":12,"of":13,"refused":0,"refusals":3},"sizes":{"code":{"raw":159541,"gz":59694},"model":{"raw":811356,"gz":756678},"fonts":{"raw":38800,"gz":38844},"examples":{"raw":553496,"gz":553417}}}</script>
+<script type="application/json" id="numbers">{"model":{"run":"v1-pipeline","input":256,"parameters":201377,"bytes":805508},"training":{"steps":2000,"batch":32,"learningRate":0.003,"realPhotos":93,"syntheticPhotos":0,"syntheticShare":0,"realPasses":688,"syntheticPasses":0,"seconds":5267,"device":"mps","goldIou":0.9504},"labels":{"commons":{"all":282,"accepted":129,"rejected":114},"lvis":{"all":97,"accepted":85,"rejected":12}},"pool":{"real":214,"synthetic":6000},"reviews":{"count":638,"usd":1.15,"model":"DeepSeek v4.1 flash"},"gold":{"photos":25,"rig":23,"meshes":5},"results":{"read":24,"of":25,"iou":0.8656,"ms":1058},"rig":{"read":12,"of":13,"refused":0,"refusals":3},"sizes":{"code":{"raw":160141,"gz":59885},"model":{"raw":811356,"gz":756678},"fonts":{"raw":38800,"gz":38844},"examples":{"raw":553496,"gz":553417}}}</script>
 </head>
 <body class="about">
 <header class="top">
@@ -54,10 +54,10 @@
     <p>Det här finns att träna på, och modellen tränas här, på en Mac (Apple M3, PyTorch på MPS). Varje bild som används är granskad, och varje körning loggas med tid.</p>
     <table>
       <tr><th scope="col"></th><th scope="col">Antal</th><th scope="col">Om</th></tr>
-      <tr><th scope="row">Riktiga foton, Wikimedia Commons</th><td>129 av 253</td><td>Fritt licensierade. En lärarmodell (BiRefNet) ritar masken; sedan granskas den.</td></tr>
+      <tr><th scope="row">Riktiga foton, Wikimedia Commons</th><td>129 av 282</td><td>Fritt licensierade. En lärarmodell (BiRefNet) ritar masken; sedan granskas den.</td></tr>
       <tr><th scope="row">Riktiga foton, LVIS</th><td>85 av 97</td><td>Muggar ritade av människor (LVIS, CC BY 4.0) på foton med fri licens.</td></tr>
       <tr><th scope="row">Syntetiska foton</th><td>6 000</td><td>Renderade muggar med exakta masker, bland saker och delvis skymda, mot riktiga bakgrunder och i studio.</td></tr>
-      <tr><th scope="row">Granskningar</th><td>344 (0,75 USD)</td><td>DeepSeek v4.1 flash tittar på varje mask och säger ja eller nej; alla anrop bokförs.</td></tr>
+      <tr><th scope="row">Granskningar</th><td>638 (1,15 USD)</td><td>DeepSeek v4.1 flash tittar på varje mask och säger ja eller nej; alla anrop bokförs.</td></tr>
     </table>
     <p>Modellen som appen använder nu, och vad just den tränades på:</p>
     <table>
