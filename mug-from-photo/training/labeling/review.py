@@ -4,7 +4,7 @@ JSON form. Reviews are appended to reviews.jsonl (in git), each tied to the exac
 saw (a hash), with its request ids, tokens and cost, so a changed mask is reviewed again
 and every answer can be traced to the calls that made it.
 
-    mug-from-photo/training/.venv/bin/python mug-from-photo/training/labeling/review.py --source real [--limit 20] [--workers 4]
+    mug-from-photo/training/.venv/bin/python mug-from-photo/training/labeling/review.py --source real [--limit 20] [--workers 4] [--again accepted,needs-look]
 """
 
 import argparse
@@ -29,6 +29,11 @@ CACHE = TRAINING / "data" / "review-images"
 PROBLEMS = ["includes another object", "includes a saucer or plate", "includes background", "misses the handle", "misses part of the body",
             "includes a reflection or shadow", "the mug is cut off by the frame", "not a mug", "more than one mug outlined",
             "partly hidden behind something", "has a lid or two handles", "fills the hole in the handle"]
+# The kinds of mug a photo can show, from the catalog (catalog/types.json): each review names one,
+# so the training photos can be balanced by kind and the reader can assume a kind's shape.
+TYPES = json.loads((TRAINING.parent / "catalog" / "types.json").read_text())["types"]
+TYPE_LIST = "\n".join(f"- {t['id']}: {' '.join(t['description'].split()[:14])}" for t in TYPES)
+PROMPT_VERSION = "2026-10-27 with type"
 QUESTION = f"""Left: a photo. Right: the same photo with the region a cut-out model should learn outlined in green (outside it is dimmed).
 The region should be exactly one mug: its body and its handle, nothing else (not a saucer, spoon, hand, other mug, shadow or background).
 A mug here is a drinking mug or cup: a jug, pitcher, vase, bowl, goblet, glass, figure or character jug is "not a mug", and so is a drawing or painting of one.
@@ -42,7 +47,10 @@ Answer with this JSON object and nothing else:
   "problems": [<any of: {", ".join(json.dumps(p) for p in PROBLEMS)}>],
   "view": "side" | "above at an angle" | "straight down" | "below",
   "handle": "left" | "right" | "behind or in front" | "none",
-  "note": "<at most 12 words>"}}"""
+  "type": "<the kind of the outlined mug: one id from the list below, or \"other\">",
+  "note": "<at most 12 words>"}}
+Kinds (id: what it looks like):
+{TYPE_LIST}"""
 
 # Where each source keeps its photos and masks.
 SOURCES = {
@@ -73,12 +81,15 @@ def main():
     ap.add_argument("--source", choices=sorted(SOURCES), required=True)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--again", default="", help="review again the photos whose label has one of these statuses (comma-separated, from ../labels.jsonl), even if this mask was reviewed")
     args = ap.parse_args()
+    again = set(filter(None, args.again.split(",")))
+    relabel = {r["id"] for r in map(json.loads, (TRAINING / "labels.jsonl").read_text().splitlines()) if r["source"] == args.source and r["status"] in again} if again else set()
     manifest_path, photo_of, mask_of = SOURCES[args.source]
     done = {(r["source"], r["id"], r["mask"]) for r in map(json.loads, REVIEWS.read_text().splitlines())} if REVIEWS.exists() else set()
     todo = []
     for e in json.loads(manifest_path.read_text()):
-        if photo_of(e).exists() and mask_of(e).exists() and (args.source, e["id"], mask_hash(mask_of(e))) not in done:
+        if photo_of(e).exists() and mask_of(e).exists() and (e["id"] in relabel or (args.source, e["id"], mask_hash(mask_of(e))) not in done):
             todo.append(e)
     todo = todo[: args.limit or None]
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -88,7 +99,7 @@ def main():
         image = CACHE / f"{args.source}-{e['id']}.jpg"
         review_image(photo_of(e), mask_of(e), image)
         text, steps, cost = ask(QUESTION, image, f"review {args.source}/{e['id']}")
-        rec = {"source": args.source, "id": e["id"], "mask": mask_hash(mask_of(e)), "model": "opencode-go/deepseek-v4.1-flash",
+        rec = {"source": args.source, "id": e["id"], "mask": mask_hash(mask_of(e)), "model": "opencode-go/deepseek-v4.1-flash", "prompt": PROMPT_VERSION,
                "answer": answer_json(text), "raw": None if answer_json(text) else text[:400],
                "tokens": [sum(s[k] for s in steps) for k in ("input", "cache_read_input", "output")], "cost_usd": round(cost, 8)}
         with lock:

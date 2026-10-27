@@ -61,6 +61,7 @@ const PROBLEM = {
   "includes another object": "med ett annat föremål", "includes a saucer or plate": "med fat eller tallrik", "includes background": "med bakgrund",
   "misses the handle": "missar handtaget", "misses part of the body": "missar en del av kroppen", "includes a reflection or shadow": "med spegling eller skugga",
   "the mug is cut off by the frame": "avskuren av bildkanten", "not a mug": "inte en mugg", "more than one mug outlined": "fler än en mugg",
+  "partly hidden behind something": "delvis skymd", "has a lid or two handles": "lock eller två handtag", "fills the hole in the handle": "fyller hålet i handtaget",
 };
 const unknown = new Set();
 const reasonText = (reason) => reason.split("; ").map((r) => {
@@ -74,6 +75,8 @@ const reasonText = (reason) => reason.split("; ").map((r) => {
 const credit = (c) => (!c || c === "unknown" ? "okänd" : c.startsWith("the photographer on Flickr") ? "fotograf på Flickr (via COCO)" : c);
 const licence = (l) => (l === "Public domain" ? "fri från upphovsrätt" : l);
 const VIEW = { side: "från sidan", "above at an angle": "snett ovanifrån", "straight down": "rakt uppifrån", below: "underifrån" };
+// Each kind of mug by its Swedish name (catalog/types.json), for the label's type.
+const TYPE_NAME = Object.fromEntries(json(join(PART, "catalog", "types.json")).types.map((t) => [t.id, t.nameSv]));
 function screenText(a) {
   if (!a) return "inget svar";
   const why = [];
@@ -188,7 +191,7 @@ for (const [source, name, intro] of SOURCES) {
     const img = existsSync(sheet) ? thumb(sheet, `${source}-${r.id}.jpg`, 150) : thumb(join(DATA, r.photo), `${source}-${r.id}.jpg`, 150, join(DATA, r.mask));
     const a = reviewed.get(r.id)?.answer;
     return tile({ img, ratio: "2 / 1", wide: true, title: r.id, href: r.url, tone: status,
-      lines: [`${STATUS[status]}: ${esc(reasonText(r.reason ?? ""))}`, a ? `DeepSeek: kontur ${esc(OUTLINE[a.outline] ?? a.outline)}, ${esc(VIEW[a.view] ?? "–")}` : "", `${esc(licence(r.licence))}, ${esc(credit(r.credit))}`].filter(Boolean) });
+      lines: [`${STATUS[status]}: ${esc(reasonText(r.reason ?? ""))}`, r.type ? `Typ: ${esc(TYPE_NAME[r.type] ?? r.type)}` : "", a ? `DeepSeek: kontur ${esc(OUTLINE[a.outline] ?? a.outline)}, ${esc(VIEW[a.view] ?? "–")}` : "", `${esc(licence(r.licence))}, ${esc(credit(r.credit))}`].filter(Boolean) });
   })))).join("\n");
   section(source, `Riktiga foton: ${name}`, rows.length, `${intro} Varje bild visar fotot och, till höger, masken som granskades.`, body);
 }

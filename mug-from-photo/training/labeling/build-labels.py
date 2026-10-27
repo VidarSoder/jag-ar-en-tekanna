@@ -45,6 +45,9 @@ UNBUILDABLE_VIEWS = {"straight down", "below"}
 CUT_OFF_FLAGS = {"touches 3 edges", "touches 4 edges", "fills the frame"}
 
 
+TYPE_IDS = {t["id"] for t in json.loads((TRAINING.parent / "catalog" / "types.json").read_text())["types"]}
+
+
 def jsonl(path):
     return [json.loads(l) for l in path.read_text().splitlines() if l.strip()] if path.exists() else []
 
@@ -88,7 +91,8 @@ def main():
                 status, reason = "accepted", answer.get("outline", "")
             records.append({"source": source, "id": e["id"], "photo": p, "mask": m, "mask_hash": digest, "mask_from": mask_from,
                             "licence": e.get("license"), "credit": e.get("credit"), "url": e.get("source"),
-                            "auto_flag": auto, "review": answer or None, "status": status, "reason": reason})
+                            "auto_flag": auto, "review": answer or None, "status": status, "reason": reason,
+                            "type": answer.get("type") if answer.get("type") in TYPE_IDS else None})
     OUT.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records))
     counts = Counter((r["source"], r["status"]) for r in records)
     for (source, status), n in sorted(counts.items()):
