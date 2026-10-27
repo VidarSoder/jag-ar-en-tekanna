@@ -21,12 +21,15 @@ training/
 ├── photo-queries.json     the search queries, written by DeepSeek (labeling/suggest-queries.py)
 ├── collect-lvis.py        mug photos with masks drawn by people: LVIS v1 on COCO photos with a usable licence,
 │                          each cropped around one mug -> data/lvis/, lvis-manifest.json
+├── collect-openimages.py  cups with masks drawn by people: Open Images v7 (CC BY 2.0 photos), read from the
+│                          owner's MugData copy on the external disk -> data/openimages/, openimages-manifest.json
 ├── labeling/              the second opinion on every mask and the final say per photo:
 │   ├── deepseek.py            DeepSeek v4.1 flash through opencode (a tool-less agent); every call in the token ledger
 │   ├── suggest-queries.py     DeepSeek writes varied search queries (it never supplies licences or links)
 │   ├── screen.py              DeepSeek's first look at a new photo: one whole mug, a usable view? -> screens.jsonl
 │   ├── screens.jsonl          those answers, with tokens and cost per call
 │   ├── review.py              photo beside its outlined mask -> a fixed JSON verdict per mask -> reviews.jsonl
+│   ├── agreement.py           a token-free check of people's masks against the cut-out model -> <source>-labels.json
 │   ├── kind_references.py     what review.py names the kind against: the outline's measured proportions and
 │   │                          the catalog's kinds with shape ranges, handles, sizes and real products
 │   ├── build-labels.py        manifests + checks + reviews + decisions by eye (decisions.jsonl) -> ../labels.jsonl

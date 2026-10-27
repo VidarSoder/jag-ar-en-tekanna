@@ -100,6 +100,7 @@ const SOURCES = [
   ["real", "Wikimedia Commons", "Fritt licensierade foton från Wikimedia Commons. Masken är ritad av lärarmodellen (BiRefNet lite) och granskad av DeepSeek."],
   ["openverse", "Openverse", "Foton hittade med sökfrågor som DeepSeek skrev, sållade av DeepSeek, maskade av lärarmodellen och granskade."],
   ["own", "Egna foton", "Ägarens egna foton av koppar hemma (metadata borttagen), några med måttband för referensmåtten. Masken är ritad av lärarmodellen och granskad av DeepSeek."],
+  ["openimages", "Open Images", "Koppar vars mask är ritad av människor (Open Images v7, CC BY 4.0) på Flickr-foton med CC BY 2.0. Godtagna när masken inte har någon bit som utskärningsmodellen saknar."],
   ["lvis", "LVIS", "Muggar vars mask är ritad av människor (LVIS, CC BY 4.0) på COCO-foton från Flickr med fri licens."],
 ];
 

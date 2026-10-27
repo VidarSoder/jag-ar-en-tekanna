@@ -10,6 +10,11 @@ Status, in order:
   rejected         the review says the outline is wrong, is not one mug, or it is not a mug;
                    or a photo we could not build a proper mug from (the rules below)
   needs-look       the review says exact, but the automatic checks flag it: look by eye
+  by agreement     (masks drawn by people, Open Images, not reviewed) accepted when the person's
+                   mask has no piece the cut-out model lacks (over 2 % of the cup: most often a
+                   filled-in handle hole) and the cup is 3-85 % of the crop; otherwise rejected.
+                   The model's extra pieces don't count: they are its own mistakes (saucers,
+                   plates), which is what these photos teach it (labeling/agreement.py).
   accepted         the review says exact, or small errors with no problem named (several
                    mugs in the photo is fine, and useful, as long as exactly one is outlined)
 
@@ -40,7 +45,9 @@ SOURCES = {
     "lvis": ("lvis-manifest.json", "lvis/photos/{id}.jpg", "lvis/masks/{id}.png", "people: LVIS v1 polygons"),
     "openverse": ("openverse-manifest.json", "openverse/{id}.jpg", "openverse-masks/{id}.png", "teacher: BiRefNet-lite"),
     "own": ("own-manifest.json", "own/{id}.jpg", "own-masks/{id}.png", "teacher: BiRefNet-lite"),
+    "openimages": ("openimages-manifest.json", "openimages/{id}.jpg", "openimages-masks/{id}.png", "people: Open Images v7 (CC BY 4.0)"),
 }
+AGREE_ONLY_THEIRS, AGREE_SHARE = 0.02, (0.03, 0.85)
 
 
 UNBUILDABLE_VIEWS = {"straight down", "below"}
@@ -59,7 +66,7 @@ def main():
     for r in jsonl(HERE / "reviews.jsonl"):
         reviews[(r["source"], r["id"], r["mask"])] = r  # the latest review of each mask
     decisions = {(d["source"], d["id"]): d for d in jsonl(HERE / "decisions.jsonl")}
-    flags = {src: json.loads((TRAINING / f"{src}-labels.json").read_text()) for src in ("real", "openverse", "own") if (TRAINING / f"{src}-labels.json").exists()}
+    flags = {src: json.loads((TRAINING / f"{src}-labels.json").read_text()) for src in ("real", "openverse", "own", "openimages") if (TRAINING / f"{src}-labels.json").exists()}
     records = []
     for source, (manifest, photo, mask, mask_from) in SOURCES.items():
         if not (TRAINING / manifest).exists():
@@ -75,6 +82,12 @@ def main():
             decision = decisions.get((source, e["id"]))
             if decision and decision.get("status"):
                 status, reason = decision["status"], f"by eye ({decision.get('by', '?')}): {decision['reason']}"
+            elif not review and (agree := (flags.get(source, {}).get(e["id"]) or {}).get("agreement")):
+                fine = agree["onlyTheirs"] <= AGREE_ONLY_THEIRS and AGREE_SHARE[0] <= agree["share"] <= AGREE_SHARE[1]
+                status = "accepted" if fine else "rejected"
+                reason = (f"agrees with the cut-out model {agree['run']} (no piece it lacks)" if fine else
+                          f"the mask has a piece the cut-out model lacks ({100 * agree['onlyTheirs']:.0f} % of the cup)" if agree["onlyTheirs"] > AGREE_ONLY_THEIRS
+                          else f"the cup is {100 * agree['share']:.0f} % of the crop")
             elif not review:
                 status, reason = "unreviewed", "no review of this mask yet"
             elif not answer:
