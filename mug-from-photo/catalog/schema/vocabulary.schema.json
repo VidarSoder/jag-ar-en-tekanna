@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vocabulary.schema.json",
+  "title": "The words the catalog describes mugs with",
+  "description": "Every enumerated value in the catalog (types, products, manufacturers) comes from here, each with what it means. The synthetic generator, the review form and the reader use the same words.",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "kebab-case, ascii" },
+    "range": {
+      "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }], "minItems": 2, "maxItems": 2,
+      "description": "[least, most], inclusive"
+    },
+    "source": {
+      "type": "object", "required": ["url", "what"], "additionalProperties": false,
+      "properties": { "url": { "type": "string", "pattern": "^https?://" }, "what": { "type": "string", "description": "which values this source gives" } }
+    },
+    "group": {
+      "oneOf": [
+        { "const": "everyday", "description": "mugs for any hot drink" },
+        { "const": "coffee", "description": "cups made for a coffee drink" },
+        { "const": "tea", "description": "Western, Middle Eastern and South Asian tea cups and glasses" },
+        { "const": "east-asian", "description": "Japanese, Chinese and Korean tea and sake ware" },
+        { "const": "beer", "description": "tankards, steins and beer mugs" },
+        { "const": "specialty", "description": "unusual or historic forms" },
+        { "const": "outdoor-travel", "description": "camping, hiking and to-go" }
+      ]
+    },
+    "profile": {
+      "description": "The body's outline from the base up to the rim, as a family.",
+      "oneOf": [
+        { "const": "cylinder", "description": "straight walls" },
+        { "const": "can", "description": "a cylinder with rounded edges at the base" },
+        { "const": "flared", "description": "gently wider toward the rim" },
+        { "const": "tapered", "description": "narrower toward the rim than at the base" },
+        { "const": "conical", "description": "a deep V: much wider at the rim than at the base" },
+        { "const": "trumpet", "description": "a flare that curves outward toward the rim" },
+        { "const": "bell", "description": "a dome-like bowl that flares at the rim" },
+        { "const": "barrel", "description": "widest in the middle, narrower at both ends" },
+        { "const": "belly", "description": "a round belly low down, narrower above" },
+        { "const": "tulip", "description": "a round belly that narrows toward a slightly flared rim" },
+        { "const": "egg", "description": "rounded, narrow at the base, widest near the top" },
+        { "const": "waisted", "description": "narrower in the middle than at the base or rim" },
+        { "const": "bowl", "description": "wider than tall, open" },
+        { "const": "footed-bowl", "description": "a bowl on a foot ring" },
+        { "const": "stemmed", "description": "a bowl on a stem and foot" },
+        { "const": "sculpted", "description": "not a surface of revolution (faces, figures)" }
+      ]
+    },
+    "rim": {
+      "oneOf": [
+        { "const": "straight", "description": "the wall ends square or softly rounded" },
+        { "const": "flared", "description": "the last part of the wall turns outward" },
+        { "const": "rolled-bead", "description": "a rolled edge, thicker than the wall (enamel and metal mugs)" },
+        { "const": "lipped", "description": "a lip or ledge around the rim" },
+        { "const": "turned-in", "description": "the rim turns inward" },
+        { "const": "pinched", "description": "a narrow waist just under the rim (tenmoku)" }
+      ]
+    },
+    "base": {
+      "oneOf": [
+        { "const": "flat", "description": "stands on its whole underside" },
+        { "const": "recessed", "description": "a shallow recess under a flat ring" },
+        { "const": "foot-ring", "description": "a distinct foot ring, narrower than the body" },
+        { "const": "stem", "description": "a stem and foot" },
+        { "const": "rounded", "description": "a rounded underside on a small flat" },
+        { "const": "wide", "description": "a flared base wider than the body (no-spill)" }
+      ]
+    },
+    "handle": {
+      "oneOf": [
+        { "const": "none", "description": "no handle" },
+        { "const": "c", "description": "a round C loop" },
+        { "const": "d", "description": "a D: a straight back with rounded corners" },
+        { "const": "ear", "description": "a flattened ear shape, leaning out and down (Teema, Moomin)" },
+        { "const": "ring", "description": "a small closed ring, one finger (teacups)" },
+        { "const": "knuckle", "description": "a loop with a spur or thumb rest" },
+        { "const": "square", "description": "angular corners" },
+        { "const": "flat-lug", "description": "a flat tab sticking out, no hole (quaich, porringer)" },
+        { "const": "wire", "description": "a thin bent wire or rod (enamel, sierra cups)" },
+        { "const": "folding-wire", "description": "wire handles that fold against the body (titanium)" },
+        { "const": "finger-hole", "description": "a solid handle with finger holes (kuksa)" },
+        { "const": "holder", "description": "an external holder around a handleless glass (podstakannik, zarf)" }
+      ]
+    },
+    "wall": {
+      "oneOf": [
+        { "const": "thin", "description": "under about 3 mm (bone china, glass, metal)" },
+        { "const": "medium", "description": "about 3–6 mm" },
+        { "const": "thick", "description": "over about 6 mm (stoneware, espresso cups)" },
+        { "const": "double", "description": "two walls with a gap (insulated, double-wall glass)" }
+      ]
+    },
+    "material": {
+      "oneOf": [
+        { "const": "porcelain" }, { "const": "bone-china" }, { "const": "stoneware" }, { "const": "earthenware" },
+        { "const": "enamel-steel" }, { "const": "stainless-steel" }, { "const": "titanium" }, { "const": "glass" },
+        { "const": "borosilicate-glass" }, { "const": "clay", "description": "unglazed fired clay" }, { "const": "wood" },
+        { "const": "paper" }, { "const": "plastic" }, { "const": "pewter" }, { "const": "silver" }, { "const": "gourd" }
+      ]
+    },
+    "feature": {
+      "oneOf": [
+        { "const": "lid" }, { "const": "faceted", "description": "flat facets around the body" },
+        { "const": "dimpled", "description": "rows of dimples" }, { "const": "ribbed", "description": "vertical or horizontal ribs" },
+        { "const": "relief", "description": "raised decoration" }, { "const": "sculpted", "description": "a face or figure" },
+        { "const": "saucer", "description": "usually comes with a saucer" }, { "const": "holder" },
+        { "const": "transparent" }, { "const": "double-wall" }, { "const": "moustache-guard" },
+        { "const": "soap-shelf", "description": "a shelf or compartment inside (shaving mugs)" },
+        { "const": "spout" }
+      ]
+    },
+    "scope": {
+      "description": "What SeeMugg should do with a photo of this type.",
+      "oneOf": [
+        { "const": "build", "description": "a mug we build; it belongs in training and scoring" },
+        { "const": "approximate", "description": "built as the nearest mug/1 shape, with what is lost named in mug1.missing" },
+        { "const": "refuse", "description": "not a mug for us (turned away), but known, so the gate learns it" }
+      ]
+    },
+    "gap": {
+      "description": "What mug/1 (app/src/description/mug.js) cannot express yet.",
+      "oneOf": [
+        { "const": "rim-shape", "description": "lip is only flat or rounded: no flare, bead, ledge or pinch" },
+        { "const": "stem", "description": "no stem" },
+        { "const": "handle-kind", "description": "this handle kind is not one of c, d, ear, loop, square" },
+        { "const": "second-handle", "description": "only one handle" },
+        { "const": "lid" },
+        { "const": "facets" }, { "const": "dimples" }, { "const": "relief" },
+        { "const": "double-wall" },
+        { "const": "transparency", "description": "glass: no refraction or see-through" },
+        { "const": "holder" },
+        { "const": "non-round", "description": "not a surface of revolution" },
+        { "const": "saucer" },
+        { "const": "real-size", "description": "mugs are scaled to 80 mm; the type's real size is lost" }
+      ]
+    },
+    "synthFamily": {
+      "description": "The family in training/synth/scene.js that draws this type, if any.",
+      "oneOf": [
+        { "const": "straight" }, { "const": "tapered" }, { "const": "flared" }, { "const": "bellied" }, { "const": "footed" },
+        { "const": "short" }, { "const": "tall" }, { "const": "barrel" }, { "const": "conical" }, { "const": "tulip" },
+        { "const": "espresso" }, { "const": "tankard" }, { "const": "wide" }
+      ]
+    }
+  }
+}

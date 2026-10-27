@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manufacturer.schema.json",
+  "title": "A maker of mugs and cups",
+  "description": "Every fact sourced; unknown is null.",
+  "type": "object",
+  "required": ["id", "name", "country", "founded", "owner", "materials", "website", "knownFor", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "vocabulary.schema.json#/$defs/id" },
+    "name": { "type": "string" },
+    "country": { "type": "string", "pattern": "^[A-Z]{2}$", "description": "ISO 3166-1 alpha-2" },
+    "founded": { "type": ["integer", "null"] },
+    "owner": { "type": ["string", "null"], "description": "the current parent company, if any" },
+    "materials": { "type": "array", "items": { "$ref": "vocabulary.schema.json#/$defs/material" } },
+    "website": { "type": ["string", "null"], "pattern": "^https?://" },
+    "knownFor": { "type": "array", "items": { "type": "string" }, "description": "lines or series with mugs or cups" },
+    "sources": { "type": "array", "minItems": 1, "items": { "$ref": "vocabulary.schema.json#/$defs/source" } }
+  }
+}

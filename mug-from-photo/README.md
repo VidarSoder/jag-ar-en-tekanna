@@ -84,6 +84,7 @@ mug-from-photo/
 │   ├── run-gold.mjs            the harness: our fitted mug over the photo, scored against the gold
 │   ├── history.jsonl           every recorded harness run, for the adoption rule
 │   └── run-photos.mjs          read the app's example photos and report
+├── catalog/                    kinds of mugs, makers and real products with sourced sizes, in a set format (own README)
 ├── training/                   the cut-out model: data, teacher labels, training on the Mac (own README)
 └── tests/                      node --test: building, reading, the JavaScript model
 ```

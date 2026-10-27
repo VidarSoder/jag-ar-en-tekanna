@@ -1,0 +1,4533 @@
+{
+ "about": "Kinds of mugs and cups: shape, handle, rim, base, walls, materials and typical sizes. Schema: schema/type.schema.json. Ranges with basis 'estimate' are typical values to be checked against the sourced products (validate.mjs reports products outside their type's range).",
+ "types": [
+  {
+   "id": "espresso-cup",
+   "name": "Espresso cup (demitasse)",
+   "nameSv": "Espressokopp",
+   "aliases": [
+    "demitasse"
+   ],
+   "group": "coffee",
+   "description": "A small, thick-walled, egg-shaped or tapered bowl, wider at the rim, with a small C handle.",
+   "profile": {
+    "family": "egg",
+    "heightToRim": [
+     0.8,
+     1.1
+    ],
+    "rimToBase": [
+     1.4,
+     2.0
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring",
+    "flat",
+    "rounded"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ring"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thick"
+    ],
+    "mm": [
+     4,
+     7
+    ]
+   },
+   "materials": [
+    "porcelain",
+    "stoneware",
+    "glass"
+   ],
+   "features": [
+    "saucer"
+   ],
+   "size": {
+    "heightMm": [
+     50,
+     65
+    ],
+    "rimDiameterMm": [
+     55,
+     70
+    ],
+    "capacityMl": [
+     60,
+     90
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "espresso",
+   "sources": []
+  },
+  {
+   "id": "cappuccino-cup",
+   "name": "Cappuccino cup",
+   "nameSv": "Cappuccinokopp",
+   "aliases": [],
+   "group": "coffee",
+   "description": "A wide, dome or bell shaped bowl with a flared rim.",
+   "profile": {
+    "family": "bell",
+    "heightToRim": [
+     0.6,
+     0.85
+    ],
+    "rimToBase": [
+     1.6,
+     2.2
+    ]
+   },
+   "rim": [
+    "flared",
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ring"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium",
+     "thick"
+    ]
+   },
+   "materials": [
+    "porcelain"
+   ],
+   "features": [
+    "saucer"
+   ],
+   "size": {
+    "heightMm": [
+     60,
+     75
+    ],
+    "rimDiameterMm": [
+     85,
+     100
+    ],
+    "capacityMl": [
+     150,
+     200
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "rim-shape"
+    ]
+   },
+   "synthFamily": "wide",
+   "sources": []
+  },
+  {
+   "id": "flat-white-tulip",
+   "name": "Flat white tulip cup",
+   "nameSv": "Tulpankopp (flat white)",
+   "aliases": [],
+   "group": "coffee",
+   "description": "A round belly low down that narrows toward a slightly flared rim.",
+   "profile": {
+    "family": "tulip",
+    "heightToRim": [
+     0.8,
+     1.0
+    ],
+    "rimToBase": [
+     1.3,
+     1.7
+    ],
+    "widestAt": [
+     0.3,
+     0.5
+    ]
+   },
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thick"
+    ]
+   },
+   "materials": [
+    "porcelain"
+   ],
+   "features": [
+    "saucer"
+   ],
+   "size": {
+    "heightMm": [
+     65,
+     80
+    ],
+    "rimDiameterMm": [
+     75,
+     90
+    ],
+    "capacityMl": [
+     150,
+     180
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "rim-shape"
+    ]
+   },
+   "synthFamily": "tulip",
+   "sources": []
+  },
+  {
+   "id": "latte-cup",
+   "name": "Latte cup",
+   "nameSv": "Lattekopp",
+   "aliases": [],
+   "group": "coffee",
+   "description": "A wide, deep, strongly flared bowl.",
+   "profile": {
+    "family": "conical",
+    "heightToRim": [
+     0.6,
+     0.8
+    ],
+    "rimToBase": [
+     1.8,
+     2.4
+    ]
+   },
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "porcelain"
+   ],
+   "features": [
+    "saucer"
+   ],
+   "size": {
+    "heightMm": [
+     70,
+     90
+    ],
+    "rimDiameterMm": [
+     100,
+     120
+    ],
+    "capacityMl": [
+     250,
+     350
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "rim-shape"
+    ]
+   },
+   "synthFamily": "wide",
+   "sources": []
+  },
+  {
+   "id": "latte-glass",
+   "name": "Latte glass",
+   "nameSv": "Latteglas",
+   "aliases": [],
+   "group": "coffee",
+   "description": "A tall glass cylinder, often without a handle.",
+   "profile": {
+    "family": "cylinder",
+    "heightToRim": [
+     1.6,
+     2.1
+    ],
+    "rimToBase": [
+     1.0,
+     1.15
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none",
+     "c"
+    ],
+    "count": [
+     0,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "glass"
+   ],
+   "features": [
+    "transparent"
+   ],
+   "size": {
+    "heightMm": [
+     120,
+     150
+    ],
+    "rimDiameterMm": [
+     65,
+     80
+    ],
+    "capacityMl": [
+     250,
+     350
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "transparency"
+    ]
+   },
+   "synthFamily": "tall",
+   "sources": []
+  },
+  {
+   "id": "cortado-glass",
+   "name": "Cortado glass (Gibraltar)",
+   "nameSv": "Cortadoglas (Gibraltar)",
+   "aliases": [
+    "Gibraltar glass"
+   ],
+   "group": "coffee",
+   "description": "A tapered glass tumbler, wider at the top, with a faceted lower half.",
+   "profile": {
+    "family": "flared",
+    "heightToRim": [
+     1.0,
+     1.1
+    ],
+    "rimToBase": [
+     1.35,
+     1.45
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "glass"
+   ],
+   "features": [
+    "transparent",
+    "faceted"
+   ],
+   "size": {
+    "heightMm": [
+     78,
+     81
+    ],
+    "rimDiameterMm": [
+     75,
+     77
+    ],
+    "capacityMl": [
+     130,
+     135
+    ],
+    "basis": "source"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "transparency",
+     "facets"
+    ]
+   },
+   "synthFamily": "flared",
+   "sources": [
+    {
+     "url": "https://greatinfusions.com/gibraltar-glass-cortado-4-5oz/",
+     "what": "Libbey Gibraltar 4.5 oz: 3⅛ in tall, 3 in at the top, 2⅛ in at the base"
+    }
+   ]
+  },
+  {
+   "id": "cafe-au-lait-bowl",
+   "name": "Café au lait bowl (bol)",
+   "nameSv": "Café au lait-skål",
+   "aliases": [
+    "bol"
+   ],
+   "group": "coffee",
+   "description": "A handleless hemisphere bowl on a small foot.",
+   "profile": {
+    "family": "bowl",
+    "heightToRim": [
+     0.5,
+     0.7
+    ],
+    "rimToBase": [
+     1.8,
+     2.6
+    ]
+   },
+   "rim": [
+    "straight",
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "porcelain",
+    "earthenware"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     70,
+     90
+    ],
+    "rimDiameterMm": [
+     120,
+     140
+    ],
+    "capacityMl": [
+     400,
+     600
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "wide",
+   "sources": []
+  },
+  {
+   "id": "irish-coffee-glass",
+   "name": "Irish coffee glass",
+   "nameSv": "Irish coffee-glas",
+   "aliases": [],
+   "group": "coffee",
+   "description": "A tulip bowl on a stem and foot, sometimes with a handle.",
+   "profile": {
+    "family": "stemmed",
+    "heightToRim": [
+     1.5,
+     2.0
+    ],
+    "rimToBase": [
+     1.0,
+     1.4
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "stem"
+   ],
+   "handle": {
+    "kinds": [
+     "none",
+     "c"
+    ],
+    "count": [
+     0,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "glass"
+   ],
+   "features": [
+    "transparent"
+   ],
+   "size": {
+    "heightMm": [
+     130,
+     160
+    ],
+    "rimDiameterMm": [
+     75,
+     90
+    ],
+    "capacityMl": [
+     200,
+     260
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "no",
+    "missing": [
+     "stem",
+     "transparency"
+    ]
+   },
+   "synthFamily": null,
+   "sources": []
+  },
+  {
+   "id": "turkish-coffee-cup",
+   "name": "Turkish coffee cup (fincan)",
+   "nameSv": "Turkisk kaffekopp (fincan)",
+   "aliases": [
+    "fincan"
+   ],
+   "group": "coffee",
+   "description": "A small cylinder or tulip, with a small handle or set in a metal holder (zarf).",
+   "profile": {
+    "family": "tulip",
+    "heightToRim": [
+     0.9,
+     1.1
+    ],
+    "rimToBase": [
+     1.2,
+     1.5
+    ]
+   },
+   "rim": [
+    "straight",
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ring",
+     "none",
+     "holder"
+    ],
+    "count": [
+     0,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin",
+     "medium"
+    ]
+   },
+   "materials": [
+    "porcelain"
+   ],
+   "features": [
+    "saucer",
+    "holder"
+   ],
+   "size": {
+    "heightMm": [
+     55,
+     65
+    ],
+    "rimDiameterMm": [
+     55,
+     65
+    ],
+    "capacityMl": [
+     60,
+     90
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "holder"
+    ]
+   },
+   "synthFamily": "espresso",
+   "sources": []
+  },
+  {
+   "id": "arabic-finjan",
+   "name": "Arabic coffee cup (finjan)",
+   "nameSv": "Arabisk kaffekopp (finjan)",
+   "aliases": [
+    "finjan",
+    "dallah cup"
+   ],
+   "group": "coffee",
+   "description": "A tiny handleless flared cup.",
+   "profile": {
+    "family": "flared",
+    "heightToRim": [
+     0.6,
+     0.85
+    ],
+    "rimToBase": [
+     1.5,
+     2.0
+    ]
+   },
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "foot-ring",
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "porcelain"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     40,
+     50
+    ],
+    "rimDiameterMm": [
+     55,
+     70
+    ],
+    "capacityMl": [
+     40,
+     80
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "espresso",
+   "sources": []
+  },
+  {
+   "id": "paper-cup",
+   "name": "Paper cup",
+   "nameSv": "Pappersmugg",
+   "aliases": [
+    "takeaway cup"
+   ],
+   "group": "coffee",
+   "description": "A cone that widens toward a rolled rim, often with a plastic lid.",
+   "profile": {
+    "family": "conical",
+    "heightToRim": [
+     1.2,
+     1.6
+    ],
+    "rimToBase": [
+     1.3,
+     1.5
+    ]
+   },
+   "rim": [
+    "rolled-bead"
+   ],
+   "base": [
+    "recessed"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "paper"
+   ],
+   "features": [
+    "lid"
+   ],
+   "size": {
+    "heightMm": [
+     90,
+     140
+    ],
+    "rimDiameterMm": [
+     70,
+     90
+    ],
+    "capacityMl": [
+     200,
+     450
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "rim-shape"
+    ]
+   },
+   "synthFamily": "conical",
+   "sources": []
+  },
+  {
+   "id": "keep-cup",
+   "name": "Reusable to-go cup",
+   "nameSv": "Återanvändbar take away-mugg",
+   "aliases": [
+    "KeepCup"
+   ],
+   "group": "coffee",
+   "description": "A tumbler that widens toward the top, with a lid.",
+   "profile": {
+    "family": "flared",
+    "heightToRim": [
+     1.1,
+     1.5
+    ],
+    "rimToBase": [
+     1.2,
+     1.4
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin",
+     "medium"
+    ]
+   },
+   "materials": [
+    "plastic",
+    "glass"
+   ],
+   "features": [
+    "lid"
+   ],
+   "size": {
+    "heightMm": [
+     90,
+     120
+    ],
+    "rimDiameterMm": [
+     75,
+     90
+    ],
+    "capacityMl": [
+     230,
+     450
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "lid"
+    ]
+   },
+   "synthFamily": "flared",
+   "sources": []
+  },
+  {
+   "id": "cupping-bowl",
+   "name": "Cupping bowl",
+   "nameSv": "Cuppingskål",
+   "aliases": [],
+   "group": "coffee",
+   "description": "A low, wide, handleless bowl for tasting coffee.",
+   "profile": {
+    "family": "bowl",
+    "heightToRim": [
+     0.55,
+     0.75
+    ],
+    "rimToBase": [
+     1.6,
+     2.2
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "porcelain"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     55,
+     70
+    ],
+    "rimDiameterMm": [
+     90,
+     110
+    ],
+    "capacityMl": [
+     200,
+     250
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "wide",
+   "sources": []
+  },
+  {
+   "id": "straight-mug",
+   "name": "Straight mug",
+   "nameSv": "Rak mugg",
+   "aliases": [
+    "coffee mug",
+    "standard mug"
+   ],
+   "group": "everyday",
+   "description": "Straight walls, taller than wide, one handle: the standard mug.",
+   "profile": {
+    "family": "cylinder",
+    "heightToRim": [
+     1.0,
+     1.35
+    ],
+    "rimToBase": [
+     1.0,
+     1.08
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "recessed",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d",
+     "ear",
+     "square"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ],
+    "mm": [
+     3,
+     6
+    ]
+   },
+   "materials": [
+    "porcelain",
+    "stoneware",
+    "earthenware"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     85,
+     110
+    ],
+    "rimDiameterMm": [
+     75,
+     90
+    ],
+    "capacityMl": [
+     280,
+     400
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "straight",
+   "sources": []
+  },
+  {
+   "id": "can-mug",
+   "name": "Can mug (Teema, Moomin)",
+   "nameSv": "Cylindermugg (Teema, Mumin)",
+   "aliases": [
+    "Teema mug",
+    "Moomin mug"
+   ],
+   "group": "everyday",
+   "description": "A near-straight cylinder about as tall as wide, with rounded edges at the base and an ear handle; the Moomin mugs are on this shape.",
+   "profile": {
+    "family": "can",
+    "heightToRim": [
+     0.9,
+     1.05
+    ],
+    "rimToBase": [
+     1.0,
+     1.1
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "rounded",
+    "recessed"
+   ],
+   "handle": {
+    "kinds": [
+     "ear",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "porcelain"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     75,
+     95
+    ],
+    "rimDiameterMm": [
+     80,
+     95
+    ],
+    "capacityMl": [
+     250,
+     400
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "short",
+   "sources": [
+    {
+     "url": "https://finmug.fi/en/products/moomin-mug-ancestor",
+     "what": "Moomin mug on Teema: 8.0–8.1 cm tall, 8.3 cm wide, 11 cm with the handle, 0.3 l"
+    }
+   ]
+  },
+  {
+   "id": "tapered-mug",
+   "name": "Tapered mug",
+   "nameSv": "Avsmalnande mugg",
+   "aliases": [],
+   "group": "everyday",
+   "description": "Narrower at the rim than at the base.",
+   "profile": {
+    "family": "tapered",
+    "heightToRim": [
+     1.2,
+     1.5
+    ],
+    "rimToBase": [
+     0.75,
+     0.92
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "stoneware",
+    "porcelain"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     90,
+     120
+    ],
+    "rimDiameterMm": [
+     70,
+     85
+    ],
+    "capacityMl": [
+     300,
+     400
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "tapered",
+   "sources": []
+  },
+  {
+   "id": "flared-mug",
+   "name": "Flared mug",
+   "nameSv": "Utsvängd mugg",
+   "aliases": [],
+   "group": "everyday",
+   "description": "Gently wider toward the rim.",
+   "profile": {
+    "family": "flared",
+    "heightToRim": [
+     0.95,
+     1.25
+    ],
+    "rimToBase": [
+     1.1,
+     1.35
+    ]
+   },
+   "rim": [
+    "straight",
+    "flared"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d",
+     "ear"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "porcelain",
+    "stoneware"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     90,
+     110
+    ],
+    "rimDiameterMm": [
+     85,
+     100
+    ],
+    "capacityMl": [
+     300,
+     400
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "flared",
+   "sources": []
+  },
+  {
+   "id": "conical-mug",
+   "name": "Conical mug",
+   "nameSv": "Konisk mugg",
+   "aliases": [],
+   "group": "everyday",
+   "description": "A deep V: much wider at the rim than at the small base.",
+   "profile": {
+    "family": "conical",
+    "heightToRim": [
+     0.85,
+     1.2
+    ],
+    "rimToBase": [
+     1.5,
+     2.2
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "porcelain",
+    "stoneware"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     90,
+     110
+    ],
+    "rimDiameterMm": [
+     90,
+     110
+    ],
+    "capacityMl": [
+     300,
+     400
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "conical",
+   "sources": []
+  },
+  {
+   "id": "bellied-mug",
+   "name": "Bellied mug",
+   "nameSv": "Bukig mugg",
+   "aliases": [],
+   "group": "everyday",
+   "description": "A round belly in the lower half, narrower at the rim.",
+   "profile": {
+    "family": "belly",
+    "heightToRim": [
+     1.0,
+     1.3
+    ],
+    "rimToBase": [
+     0.9,
+     1.15
+    ],
+    "widestAt": [
+     0.25,
+     0.5
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "stoneware",
+    "porcelain"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     85,
+     105
+    ],
+    "rimDiameterMm": [
+     75,
+     90
+    ],
+    "capacityMl": [
+     300,
+     400
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "bellied",
+   "sources": []
+  },
+  {
+   "id": "tulip-mug",
+   "name": "Tulip mug",
+   "nameSv": "Tulpanmugg",
+   "aliases": [],
+   "group": "everyday",
+   "description": "A belly low down narrowing toward a flared rim.",
+   "profile": {
+    "family": "tulip",
+    "heightToRim": [
+     1.05,
+     1.3
+    ],
+    "rimToBase": [
+     1.1,
+     1.4
+    ],
+    "widestAt": [
+     0.2,
+     0.4
+    ]
+   },
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "foot-ring",
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ear"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "porcelain"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     90,
+     115
+    ],
+    "rimDiameterMm": [
+     80,
+     95
+    ],
+    "capacityMl": [
+     300,
+     400
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "rim-shape"
+    ]
+   },
+   "synthFamily": "tulip",
+   "sources": []
+  },
+  {
+   "id": "barrel-mug",
+   "name": "Barrel mug",
+   "nameSv": "Tunnformad mugg",
+   "aliases": [],
+   "group": "everyday",
+   "description": "Widest in the middle, narrower at the base and the rim.",
+   "profile": {
+    "family": "barrel",
+    "heightToRim": [
+     1.1,
+     1.4
+    ],
+    "rimToBase": [
+     0.95,
+     1.1
+    ],
+    "widestAt": [
+     0.4,
+     0.6
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "stoneware",
+    "porcelain"
+   ],
+   "features": [
+    "ribbed"
+   ],
+   "size": {
+    "heightMm": [
+     90,
+     115
+    ],
+    "rimDiameterMm": [
+     70,
+     85
+    ],
+    "capacityMl": [
+     300,
+     450
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "barrel",
+   "sources": []
+  },
+  {
+   "id": "footed-mug",
+   "name": "Footed mug",
+   "nameSv": "Mugg på fot",
+   "aliases": [],
+   "group": "everyday",
+   "description": "A flared or straight body on a distinct foot.",
+   "profile": {
+    "family": "flared",
+    "heightToRim": [
+     1.05,
+     1.4
+    ],
+    "rimToBase": [
+     1.2,
+     1.6
+    ]
+   },
+   "rim": [
+    "straight",
+    "flared"
+   ],
+   "base": [
+    "foot-ring",
+    "stem"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ear"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "porcelain",
+    "stoneware"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     95,
+     125
+    ],
+    "rimDiameterMm": [
+     80,
+     95
+    ],
+    "capacityMl": [
+     300,
+     400
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "footed",
+   "sources": []
+  },
+  {
+   "id": "tall-mug",
+   "name": "Tall mug (latte mug)",
+   "nameSv": "Hög mugg (lattemugg)",
+   "aliases": [],
+   "group": "everyday",
+   "description": "Much taller than wide, straight or slightly flared.",
+   "profile": {
+    "family": "cylinder",
+    "heightToRim": [
+     1.4,
+     1.9
+    ],
+    "rimToBase": [
+     1.0,
+     1.2
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "porcelain",
+    "stoneware"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     120,
+     150
+    ],
+    "rimDiameterMm": [
+     75,
+     90
+    ],
+    "capacityMl": [
+     400,
+     500
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "tall",
+   "sources": []
+  },
+  {
+   "id": "jumbo-mug",
+   "name": "Jumbo or soup mug",
+   "nameSv": "Jumbomugg (soppmugg)",
+   "aliases": [
+    "soup mug"
+   ],
+   "group": "everyday",
+   "description": "Wide and deep, wider than tall.",
+   "profile": {
+    "family": "cylinder",
+    "heightToRim": [
+     0.7,
+     0.95
+    ],
+    "rimToBase": [
+     1.0,
+     1.3
+    ]
+   },
+   "rim": [
+    "straight",
+    "flared"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium",
+     "thick"
+    ]
+   },
+   "materials": [
+    "stoneware",
+    "porcelain"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     90,
+     110
+    ],
+    "rimDiameterMm": [
+     110,
+     130
+    ],
+    "capacityMl": [
+     500,
+     750
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "wide",
+   "sources": []
+  },
+  {
+   "id": "diner-mug",
+   "name": "Diner mug",
+   "nameSv": "Dinermugg",
+   "aliases": [],
+   "group": "everyday",
+   "description": "A heavy, thick-walled mug with a slight belly and a D or C handle.",
+   "profile": {
+    "family": "belly",
+    "heightToRim": [
+     1.0,
+     1.2
+    ],
+    "rimToBase": [
+     0.95,
+     1.1
+    ],
+    "widestAt": [
+     0.3,
+     0.5
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring",
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "d",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thick"
+    ],
+    "mm": [
+     6,
+     9
+    ]
+   },
+   "materials": [
+    "stoneware",
+    "porcelain"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     85,
+     100
+    ],
+    "rimDiameterMm": [
+     80,
+     90
+    ],
+    "capacityMl": [
+     300,
+     350
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "bellied",
+   "sources": []
+  },
+  {
+   "id": "stacking-mug",
+   "name": "Stacking mug",
+   "nameSv": "Stapelbar mugg",
+   "aliases": [],
+   "group": "everyday",
+   "description": "Gently wider at the rim so mugs nest, often with a small handle near the top.",
+   "profile": {
+    "family": "flared",
+    "heightToRim": [
+     0.85,
+     1.05
+    ],
+    "rimToBase": [
+     1.2,
+     1.4
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ear"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "porcelain"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     80,
+     95
+    ],
+    "rimDiameterMm": [
+     85,
+     95
+    ],
+    "capacityMl": [
+     250,
+     350
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "flared",
+   "sources": []
+  },
+  {
+   "id": "childrens-mug",
+   "name": "Children's mug",
+   "nameSv": "Barnmugg",
+   "aliases": [],
+   "group": "everyday",
+   "description": "A small, sturdy mug, often with two handles.",
+   "profile": {
+    "family": "cylinder",
+    "heightToRim": [
+     0.9,
+     1.2
+    ],
+    "rimToBase": [
+     1.0,
+     1.2
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ear"
+    ],
+    "count": [
+     1,
+     2
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "plastic",
+    "porcelain",
+    "enamel-steel"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     70,
+     85
+    ],
+    "rimDiameterMm": [
+     70,
+     80
+    ],
+    "capacityMl": [
+     180,
+     250
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "second-handle"
+    ]
+   },
+   "synthFamily": "short",
+   "sources": []
+  },
+  {
+   "id": "teacup",
+   "name": "Teacup",
+   "nameSv": "Tekopp",
+   "aliases": [],
+   "group": "tea",
+   "description": "A shallow, flared, thin bowl on a foot ring, with a ring handle.",
+   "profile": {
+    "family": "bell",
+    "heightToRim": [
+     0.6,
+     0.8
+    ],
+    "rimToBase": [
+     1.8,
+     2.3
+    ]
+   },
+   "rim": [
+    "flared",
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "ring",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ],
+    "mm": [
+     2,
+     3
+    ]
+   },
+   "materials": [
+    "bone-china",
+    "porcelain"
+   ],
+   "features": [
+    "saucer"
+   ],
+   "size": {
+    "heightMm": [
+     55,
+     75
+    ],
+    "rimDiameterMm": [
+     85,
+     100
+    ],
+    "capacityMl": [
+     180,
+     250
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "rim-shape"
+    ]
+   },
+   "synthFamily": "wide",
+   "sources": []
+  },
+  {
+   "id": "teacup-bute",
+   "name": "Bute teacup",
+   "nameSv": "Tekopp, Bute",
+   "aliases": [],
+   "group": "tea",
+   "description": "A round-bodied historic English teacup.",
+   "profile": {
+    "family": "bell",
+    "heightToRim": [
+     0.65,
+     0.8
+    ],
+    "rimToBase": [
+     1.6,
+     2.0
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "ring",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "bone-china",
+    "porcelain"
+   ],
+   "features": [
+    "saucer"
+   ],
+   "size": {
+    "heightMm": [
+     55,
+     65
+    ],
+    "rimDiameterMm": [
+     85,
+     95
+    ],
+    "capacityMl": [
+     180,
+     220
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "wide",
+   "sources": []
+  },
+  {
+   "id": "teacup-london",
+   "name": "London shape teacup",
+   "nameSv": "Tekopp, London",
+   "aliases": [],
+   "group": "tea",
+   "description": "A teacup with an angular shoulder low on the bowl.",
+   "profile": {
+    "family": "belly",
+    "heightToRim": [
+     0.6,
+     0.75
+    ],
+    "rimToBase": [
+     1.6,
+     2.0
+    ],
+    "widestAt": [
+     0.25,
+     0.4
+    ]
+   },
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "ring",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "bone-china",
+    "porcelain"
+   ],
+   "features": [
+    "saucer"
+   ],
+   "size": {
+    "heightMm": [
+     55,
+     65
+    ],
+    "rimDiameterMm": [
+     90,
+     100
+    ],
+    "capacityMl": [
+     180,
+     220
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "rim-shape"
+    ]
+   },
+   "synthFamily": "wide",
+   "sources": []
+  },
+  {
+   "id": "teacup-peony",
+   "name": "Peony shape teacup",
+   "nameSv": "Tekopp, Peony",
+   "aliases": [],
+   "group": "tea",
+   "description": "A low, wide teacup with a fluted, flared rim.",
+   "profile": {
+    "family": "bowl",
+    "heightToRim": [
+     0.5,
+     0.62
+    ],
+    "rimToBase": [
+     1.9,
+     2.4
+    ]
+   },
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "ring",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "bone-china"
+   ],
+   "features": [
+    "saucer"
+   ],
+   "size": {
+    "heightMm": [
+     50,
+     60
+    ],
+    "rimDiameterMm": [
+     100,
+     110
+    ],
+    "capacityMl": [
+     180,
+     220
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "rim-shape"
+    ]
+   },
+   "synthFamily": "wide",
+   "sources": []
+  },
+  {
+   "id": "coffee-can",
+   "name": "Coffee can",
+   "nameSv": "Kaffeburk (coffee can)",
+   "aliases": [],
+   "group": "tea",
+   "description": "A small straight cylinder, about as tall as it is wide.",
+   "profile": {
+    "family": "cylinder",
+    "heightToRim": [
+     0.95,
+     1.1
+    ],
+    "rimToBase": [
+     1.0,
+     1.05
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring",
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "ring",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin",
+     "medium"
+    ]
+   },
+   "materials": [
+    "porcelain",
+    "bone-china"
+   ],
+   "features": [
+    "saucer"
+   ],
+   "size": {
+    "heightMm": [
+     60,
+     70
+    ],
+    "rimDiameterMm": [
+     60,
+     70
+    ],
+    "capacityMl": [
+     150,
+     200
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "short",
+   "sources": []
+  },
+  {
+   "id": "turkish-tea-glass",
+   "name": "Turkish tea glass",
+   "nameSv": "Turkiskt teglas",
+   "aliases": [
+    "ince belli"
+   ],
+   "group": "tea",
+   "description": "A small tulip glass with a narrow waist.",
+   "profile": {
+    "family": "waisted",
+    "heightToRim": [
+     1.6,
+     2.0
+    ],
+    "rimToBase": [
+     1.1,
+     1.4
+    ]
+   },
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "glass"
+   ],
+   "features": [
+    "transparent"
+   ],
+   "size": {
+    "heightMm": [
+     90,
+     100
+    ],
+    "rimDiameterMm": [
+     50,
+     60
+    ],
+    "capacityMl": [
+     100,
+     125
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "transparency"
+    ]
+   },
+   "synthFamily": null,
+   "sources": []
+  },
+  {
+   "id": "russian-tea-glass",
+   "name": "Russian tea glass in a holder",
+   "nameSv": "Ryskt teglas i hållare",
+   "aliases": [
+    "podstakannik"
+   ],
+   "group": "tea",
+   "description": "A faceted glass cylinder in a metal holder with a handle (podstakannik).",
+   "profile": {
+    "family": "cylinder",
+    "heightToRim": [
+     1.3,
+     1.5
+    ],
+    "rimToBase": [
+     1.0,
+     1.1
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "holder"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "glass"
+   ],
+   "features": [
+    "faceted",
+    "holder",
+    "transparent"
+   ],
+   "size": {
+    "heightMm": [
+     95,
+     110
+    ],
+    "rimDiameterMm": [
+     70,
+     75
+    ],
+    "capacityMl": [
+     200,
+     250
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "holder",
+     "facets",
+     "transparency"
+    ]
+   },
+   "synthFamily": "straight",
+   "sources": []
+  },
+  {
+   "id": "moroccan-tea-glass",
+   "name": "Moroccan tea glass",
+   "nameSv": "Marockanskt teglas",
+   "aliases": [],
+   "group": "tea",
+   "description": "A small tapered tumbler, wider at the top, often decorated.",
+   "profile": {
+    "family": "flared",
+    "heightToRim": [
+     1.3,
+     1.6
+    ],
+    "rimToBase": [
+     1.15,
+     1.4
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "glass"
+   ],
+   "features": [
+    "transparent"
+   ],
+   "size": {
+    "heightMm": [
+     80,
+     100
+    ],
+    "rimDiameterMm": [
+     55,
+     70
+    ],
+    "capacityMl": [
+     100,
+     180
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "transparency"
+    ]
+   },
+   "synthFamily": "flared",
+   "sources": []
+  },
+  {
+   "id": "kulhad",
+   "name": "Kulhad",
+   "nameSv": "Kulhad (lerkopp)",
+   "aliases": [],
+   "group": "tea",
+   "description": "An unglazed clay cup, narrower at the rim than at the base, or barrel-shaped.",
+   "profile": {
+    "family": "tapered",
+    "heightToRim": [
+     1.0,
+     1.4
+    ],
+    "rimToBase": [
+     0.75,
+     0.95
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "clay"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     60,
+     90
+    ],
+    "rimDiameterMm": [
+     50,
+     70
+    ],
+    "capacityMl": [
+     80,
+     200
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "tapered",
+   "sources": []
+  },
+  {
+   "id": "chawan-hira",
+   "name": "Chawan, hira (flat)",
+   "nameSv": "Chawan, hira",
+   "aliases": [],
+   "group": "east-asian",
+   "description": "A wide, shallow tea bowl on a foot ring.",
+   "profile": {
+    "family": "footed-bowl",
+    "heightToRim": [
+     0.3,
+     0.45
+    ],
+    "rimToBase": [
+     2.5,
+     3.5
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium",
+     "thick"
+    ]
+   },
+   "materials": [
+    "stoneware"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     50,
+     65
+    ],
+    "rimDiameterMm": [
+     140,
+     160
+    ],
+    "capacityMl": [
+     300,
+     500
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "wide",
+   "sources": []
+  },
+  {
+   "id": "chawan-tsutsu",
+   "name": "Chawan, tsutsu (cylinder)",
+   "nameSv": "Chawan, tsutsu",
+   "aliases": [],
+   "group": "east-asian",
+   "description": "A tall, cylindrical tea bowl on a foot ring.",
+   "profile": {
+    "family": "cylinder",
+    "heightToRim": [
+     0.8,
+     1.0
+    ],
+    "rimToBase": [
+     1.2,
+     1.6
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thick"
+    ]
+   },
+   "materials": [
+    "stoneware"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     85,
+     100
+    ],
+    "rimDiameterMm": [
+     95,
+     110
+    ],
+    "capacityMl": [
+     300,
+     450
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "short",
+   "sources": []
+  },
+  {
+   "id": "chawan-tenmoku",
+   "name": "Chawan, tenmoku",
+   "nameSv": "Chawan, tenmoku",
+   "aliases": [],
+   "group": "east-asian",
+   "description": "A V-shaped cone with a pinched lip on a small foot.",
+   "profile": {
+    "family": "conical",
+    "heightToRim": [
+     0.5,
+     0.65
+    ],
+    "rimToBase": [
+     2.8,
+     3.6
+    ]
+   },
+   "rim": [
+    "pinched"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "stoneware"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     65,
+     75
+    ],
+    "rimDiameterMm": [
+     115,
+     125
+    ],
+    "capacityMl": [
+     250,
+     350
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "rim-shape"
+    ]
+   },
+   "synthFamily": "conical",
+   "sources": []
+  },
+  {
+   "id": "chawan-ido",
+   "name": "Chawan, ido",
+   "nameSv": "Chawan, ido",
+   "aliases": [],
+   "group": "east-asian",
+   "description": "A deep cone on a tall foot.",
+   "profile": {
+    "family": "conical",
+    "heightToRim": [
+     0.5,
+     0.65
+    ],
+    "rimToBase": [
+     2.6,
+     3.4
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "stoneware"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     80,
+     95
+    ],
+    "rimDiameterMm": [
+     140,
+     160
+    ],
+    "capacityMl": [
+     500,
+     700
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "conical",
+   "sources": []
+  },
+  {
+   "id": "yunomi",
+   "name": "Yunomi",
+   "nameSv": "Yunomi",
+   "aliases": [],
+   "group": "east-asian",
+   "description": "A tea cup taller than wide with straight walls and no handle.",
+   "profile": {
+    "family": "cylinder",
+    "heightToRim": [
+     1.1,
+     1.4
+    ],
+    "rimToBase": [
+     1.0,
+     1.15
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring",
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "stoneware",
+    "porcelain"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     80,
+     100
+    ],
+    "rimDiameterMm": [
+     65,
+     80
+    ],
+    "capacityMl": [
+     150,
+     250
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "straight",
+   "sources": []
+  },
+  {
+   "id": "guinomi",
+   "name": "Guinomi",
+   "nameSv": "Guinomi (sakekopp)",
+   "aliases": [],
+   "group": "east-asian",
+   "description": "A small sake cup, a bowl or short cylinder.",
+   "profile": {
+    "family": "bowl",
+    "heightToRim": [
+     0.7,
+     0.9
+    ],
+    "rimToBase": [
+     1.3,
+     1.8
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "stoneware",
+    "porcelain"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     40,
+     55
+    ],
+    "rimDiameterMm": [
+     55,
+     70
+    ],
+    "capacityMl": [
+     50,
+     90
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "espresso",
+   "sources": []
+  },
+  {
+   "id": "ochoko",
+   "name": "Ochoko",
+   "nameSv": "Ochoko (sakekopp)",
+   "aliases": [],
+   "group": "east-asian",
+   "description": "A very small sake cup.",
+   "profile": {
+    "family": "bowl",
+    "heightToRim": [
+     0.6,
+     0.85
+    ],
+    "rimToBase": [
+     1.4,
+     1.9
+    ]
+   },
+   "rim": [
+    "straight",
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin",
+     "medium"
+    ]
+   },
+   "materials": [
+    "porcelain"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     30,
+     45
+    ],
+    "rimDiameterMm": [
+     45,
+     60
+    ],
+    "capacityMl": [
+     30,
+     60
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "espresso",
+   "sources": []
+  },
+  {
+   "id": "soba-choko",
+   "name": "Soba-choko",
+   "nameSv": "Soba-choko",
+   "aliases": [],
+   "group": "east-asian",
+   "description": "A handleless cup with straight sides widening toward the rim.",
+   "profile": {
+    "family": "flared",
+    "heightToRim": [
+     0.75,
+     0.9
+    ],
+    "rimToBase": [
+     1.2,
+     1.4
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "porcelain"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     60,
+     70
+    ],
+    "rimDiameterMm": [
+     80,
+     90
+    ],
+    "capacityMl": [
+     180,
+     250
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "flared",
+   "sources": []
+  },
+  {
+   "id": "gaiwan",
+   "name": "Gaiwan",
+   "nameSv": "Gaiwan",
+   "aliases": [],
+   "group": "east-asian",
+   "description": "A flared bowl with a lid and an outward-curling lip, on a saucer.",
+   "profile": {
+    "family": "bell",
+    "heightToRim": [
+     0.6,
+     0.75
+    ],
+    "rimToBase": [
+     1.8,
+     2.4
+    ]
+   },
+   "rim": [
+    "flared"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "porcelain",
+    "glass"
+   ],
+   "features": [
+    "lid",
+    "saucer"
+   ],
+   "size": {
+    "heightMm": [
+     55,
+     65
+    ],
+    "rimDiameterMm": [
+     85,
+     100
+    ],
+    "capacityMl": [
+     100,
+     150
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "lid",
+     "rim-shape",
+     "saucer"
+    ]
+   },
+   "synthFamily": "wide",
+   "sources": []
+  },
+  {
+   "id": "gongfu-cup",
+   "name": "Gongfu tea cup",
+   "nameSv": "Gongfu-kopp",
+   "aliases": [],
+   "group": "east-asian",
+   "description": "A tiny flared, lotus or bell shaped cup.",
+   "profile": {
+    "family": "bell",
+    "heightToRim": [
+     0.55,
+     0.85
+    ],
+    "rimToBase": [
+     1.5,
+     2.2
+    ]
+   },
+   "rim": [
+    "flared",
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "porcelain"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     30,
+     45
+    ],
+    "rimDiameterMm": [
+     50,
+     65
+    ],
+    "capacityMl": [
+     30,
+     60
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "espresso",
+   "sources": []
+  },
+  {
+   "id": "tankard",
+   "name": "Tankard",
+   "nameSv": "Tankard (sejdel)",
+   "aliases": [],
+   "group": "beer",
+   "description": "Wider at the base than at the rim, with a big D handle.",
+   "profile": {
+    "family": "tapered",
+    "heightToRim": [
+     1.3,
+     1.7
+    ],
+    "rimToBase": [
+     0.75,
+     0.9
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "d",
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "pewter",
+    "glass",
+    "stoneware",
+    "silver"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     110,
+     150
+    ],
+    "rimDiameterMm": [
+     75,
+     95
+    ],
+    "capacityMl": [
+     400,
+     600
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "tankard",
+   "sources": []
+  },
+  {
+   "id": "stein",
+   "name": "Stein",
+   "nameSv": "Ölstop",
+   "aliases": [],
+   "group": "beer",
+   "description": "A tall cylinder or barrel, often with a hinged lid and relief decoration.",
+   "profile": {
+    "family": "cylinder",
+    "heightToRim": [
+     1.6,
+     2.5
+    ],
+    "rimToBase": [
+     0.9,
+     1.1
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium",
+     "thick"
+    ]
+   },
+   "materials": [
+    "stoneware",
+    "glass",
+    "pewter"
+   ],
+   "features": [
+    "lid",
+    "relief"
+   ],
+   "size": {
+    "heightMm": [
+     150,
+     250
+    ],
+    "rimDiameterMm": [
+     80,
+     100
+    ],
+    "capacityMl": [
+     500,
+     1000
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "lid",
+     "relief"
+    ]
+   },
+   "synthFamily": "tall",
+   "sources": []
+  },
+  {
+   "id": "dimpled-beer-mug",
+   "name": "Dimpled beer mug",
+   "nameSv": "Ölkrus med gropar",
+   "aliases": [],
+   "group": "beer",
+   "description": "A heavy glass barrel with rows of dimples and a D handle.",
+   "profile": {
+    "family": "barrel",
+    "heightToRim": [
+     1.35,
+     1.6
+    ],
+    "rimToBase": [
+     0.95,
+     1.1
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thick"
+    ]
+   },
+   "materials": [
+    "glass"
+   ],
+   "features": [
+    "dimpled",
+    "transparent"
+   ],
+   "size": {
+    "heightMm": [
+     125,
+     140
+    ],
+    "rimDiameterMm": [
+     85,
+     95
+    ],
+    "capacityMl": [
+     500,
+     570
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "dimples",
+     "transparency"
+    ]
+   },
+   "synthFamily": "barrel",
+   "sources": []
+  },
+  {
+   "id": "tyg",
+   "name": "Tyg",
+   "nameSv": "Tyg (flerhänklad mugg)",
+   "aliases": [],
+   "group": "specialty",
+   "description": "A mug with several handles, for sharing.",
+   "profile": {
+    "family": "cylinder",
+    "heightToRim": [
+     1.1,
+     1.5
+    ],
+    "rimToBase": [
+     0.9,
+     1.1
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c"
+    ],
+    "count": [
+     2,
+     4
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "earthenware"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     120,
+     170
+    ],
+    "rimDiameterMm": [
+     90,
+     120
+    ],
+    "capacityMl": [
+     500,
+     1000
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "second-handle"
+    ]
+   },
+   "synthFamily": "straight",
+   "sources": []
+  },
+  {
+   "id": "quaich",
+   "name": "Quaich",
+   "nameSv": "Quaich",
+   "aliases": [],
+   "group": "specialty",
+   "description": "A shallow two-handled bowl with flat ear-like lugs.",
+   "profile": {
+    "family": "bowl",
+    "heightToRim": [
+     0.3,
+     0.5
+    ],
+    "rimToBase": [
+     1.4,
+     2.0
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring",
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "flat-lug"
+    ],
+    "count": [
+     2,
+     2
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin",
+     "medium"
+    ]
+   },
+   "materials": [
+    "silver",
+    "pewter",
+    "wood"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     30,
+     50
+    ],
+    "rimDiameterMm": [
+     80,
+     120
+    ],
+    "capacityMl": [
+     100,
+     250
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "second-handle",
+     "handle-kind"
+    ]
+   },
+   "synthFamily": "wide",
+   "sources": []
+  },
+  {
+   "id": "mate-gourd",
+   "name": "Mate gourd",
+   "nameSv": "Matekalebass",
+   "aliases": [],
+   "group": "specialty",
+   "description": "Round with a narrow mouth, drunk from with a metal straw.",
+   "profile": {
+    "family": "belly",
+    "heightToRim": [
+     1.2,
+     1.8
+    ],
+    "rimToBase": [
+     0.5,
+     0.8
+    ],
+    "widestAt": [
+     0.3,
+     0.5
+    ]
+   },
+   "rim": [
+    "turned-in",
+    "straight"
+   ],
+   "base": [
+    "rounded",
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none"
+    ],
+    "count": [
+     0,
+     0
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "gourd",
+    "wood",
+    "stoneware"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     80,
+     110
+    ],
+    "rimDiameterMm": [
+     40,
+     60
+    ],
+    "capacityMl": [
+     150,
+     300
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "rim-shape"
+    ]
+   },
+   "synthFamily": null,
+   "sources": []
+  },
+  {
+   "id": "tiki-mug",
+   "name": "Tiki mug",
+   "nameSv": "Tikimugg",
+   "aliases": [],
+   "group": "specialty",
+   "description": "A sculpted mug, usually a tall face or figure, sometimes with a handle.",
+   "profile": {
+    "family": "sculpted",
+    "heightToRim": [
+     1.6,
+     2.6
+    ],
+    "rimToBase": [
+     0.8,
+     1.2
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none",
+     "c"
+    ],
+    "count": [
+     0,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "stoneware",
+    "earthenware"
+   ],
+   "features": [
+    "sculpted",
+    "relief"
+   ],
+   "size": {
+    "heightMm": [
+     130,
+     200
+    ],
+    "rimDiameterMm": [
+     70,
+     90
+    ],
+    "capacityMl": [
+     300,
+     600
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "no",
+    "missing": [
+     "non-round",
+     "relief"
+    ]
+   },
+   "synthFamily": null,
+   "sources": []
+  },
+  {
+   "id": "shaving-mug",
+   "name": "Shaving mug",
+   "nameSv": "Rakmugg",
+   "aliases": [],
+   "group": "specialty",
+   "description": "A mug with a soap shelf or compartment inside, sometimes a brush rest.",
+   "profile": {
+    "family": "cylinder",
+    "heightToRim": [
+     0.9,
+     1.2
+    ],
+    "rimToBase": [
+     0.9,
+     1.1
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "porcelain",
+    "earthenware"
+   ],
+   "features": [
+    "soap-shelf"
+   ],
+   "size": {
+    "heightMm": [
+     80,
+     100
+    ],
+    "rimDiameterMm": [
+     80,
+     95
+    ],
+    "capacityMl": [
+     250,
+     400
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": []
+   },
+   "synthFamily": "straight",
+   "sources": []
+  },
+  {
+   "id": "character-jug",
+   "name": "Character or Toby jug",
+   "nameSv": "Figurkanna (Toby jug)",
+   "aliases": [
+    "Toby jug"
+   ],
+   "group": "specialty",
+   "description": "A jug or mug sculpted as a face or seated figure.",
+   "profile": {
+    "family": "sculpted",
+    "heightToRim": [
+     0.9,
+     1.4
+    ],
+    "rimToBase": [
+     0.8,
+     1.2
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium"
+    ]
+   },
+   "materials": [
+    "earthenware",
+    "porcelain"
+   ],
+   "features": [
+    "sculpted",
+    "spout"
+   ],
+   "size": {
+    "heightMm": [
+     60,
+     250
+    ],
+    "rimDiameterMm": [
+     50,
+     150
+    ],
+    "capacityMl": [
+     50,
+     1000
+    ],
+    "basis": "estimate"
+   },
+   "scope": "refuse",
+   "mug1": {
+    "fits": "no",
+    "missing": [
+     "non-round"
+    ]
+   },
+   "synthFamily": null,
+   "sources": []
+  },
+  {
+   "id": "moustache-cup",
+   "name": "Moustache cup",
+   "nameSv": "Mustaschkopp",
+   "aliases": [],
+   "group": "specialty",
+   "description": "A teacup or mug with a ledge inside the rim that keeps a moustache dry.",
+   "profile": {
+    "family": "bell",
+    "heightToRim": [
+     0.7,
+     1.1
+    ],
+    "rimToBase": [
+     1.3,
+     2.0
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "foot-ring"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "ring"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "porcelain",
+    "bone-china"
+   ],
+   "features": [
+    "moustache-guard",
+    "saucer"
+   ],
+   "size": {
+    "heightMm": [
+     60,
+     95
+    ],
+    "rimDiameterMm": [
+     80,
+     100
+    ],
+    "capacityMl": [
+     200,
+     300
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "partly",
+    "missing": []
+   },
+   "synthFamily": "wide",
+   "sources": []
+  },
+  {
+   "id": "kuksa",
+   "name": "Kuksa",
+   "nameSv": "Kåsa (kuksa)",
+   "aliases": [
+    "kåsa",
+    "guksi"
+   ],
+   "group": "outdoor-travel",
+   "description": "A carved wooden bowl with a solid flat handle that has finger holes.",
+   "profile": {
+    "family": "bowl",
+    "heightToRim": [
+     0.55,
+     0.8
+    ],
+    "rimToBase": [
+     1.2,
+     1.6
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat",
+    "rounded"
+   ],
+   "handle": {
+    "kinds": [
+     "finger-hole"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thick"
+    ]
+   },
+   "materials": [
+    "wood",
+    "plastic"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     50,
+     70
+    ],
+    "rimDiameterMm": [
+     80,
+     110
+    ],
+    "capacityMl": [
+     150,
+     300
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "handle-kind",
+     "non-round"
+    ]
+   },
+   "synthFamily": null,
+   "sources": []
+  },
+  {
+   "id": "enamel-camp-mug",
+   "name": "Enamel camp mug",
+   "nameSv": "Emaljmugg",
+   "aliases": [],
+   "group": "outdoor-travel",
+   "description": "A steel cylinder with a rolled rim and a flat strip or wire handle, enamelled.",
+   "profile": {
+    "family": "cylinder",
+    "heightToRim": [
+     0.8,
+     1.05
+    ],
+    "rimToBase": [
+     1.0,
+     1.1
+    ]
+   },
+   "rim": [
+    "rolled-bead"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "wire"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ],
+    "mm": [
+     0.8,
+     1.5
+    ]
+   },
+   "materials": [
+    "enamel-steel"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     70,
+     90
+    ],
+    "rimDiameterMm": [
+     80,
+     95
+    ],
+    "capacityMl": [
+     300,
+     400
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "rim-shape"
+    ]
+   },
+   "synthFamily": "short",
+   "sources": []
+  },
+  {
+   "id": "sierra-cup",
+   "name": "Sierra cup",
+   "nameSv": "Sierracup",
+   "aliases": [],
+   "group": "outdoor-travel",
+   "description": "A shallow flared steel bowl with a wire handle.",
+   "profile": {
+    "family": "bowl",
+    "heightToRim": [
+     0.35,
+     0.45
+    ],
+    "rimToBase": [
+     1.6,
+     2.0
+    ]
+   },
+   "rim": [
+    "rolled-bead"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "wire"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "stainless-steel",
+    "titanium"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     40,
+     50
+    ],
+    "rimDiameterMm": [
+     110,
+     125
+    ],
+    "capacityMl": [
+     250,
+     350
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "handle-kind",
+     "rim-shape"
+    ]
+   },
+   "synthFamily": "wide",
+   "sources": []
+  },
+  {
+   "id": "titanium-mug",
+   "name": "Titanium camp mug",
+   "nameSv": "Titanmugg",
+   "aliases": [],
+   "group": "outdoor-travel",
+   "description": "A thin cylinder with folding wire handles.",
+   "profile": {
+    "family": "cylinder",
+    "heightToRim": [
+     0.9,
+     1.3
+    ],
+    "rimToBase": [
+     1.0,
+     1.05
+    ]
+   },
+   "rim": [
+    "straight",
+    "rolled-bead"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "folding-wire"
+    ],
+    "count": [
+     1,
+     2
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "thin"
+    ]
+   },
+   "materials": [
+    "titanium"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     80,
+     110
+    ],
+    "rimDiameterMm": [
+     75,
+     95
+    ],
+    "capacityMl": [
+     300,
+     600
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "handle-kind"
+    ]
+   },
+   "synthFamily": "straight",
+   "sources": []
+  },
+  {
+   "id": "travel-tumbler",
+   "name": "Travel tumbler",
+   "nameSv": "Termosmugg",
+   "aliases": [],
+   "group": "outdoor-travel",
+   "description": "Tall, narrowing toward the bottom to fit cup holders, with a lid.",
+   "profile": {
+    "family": "flared",
+    "heightToRim": [
+     2.0,
+     2.8
+    ],
+    "rimToBase": [
+     1.2,
+     1.4
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none",
+     "c"
+    ],
+    "count": [
+     0,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "double"
+    ]
+   },
+   "materials": [
+    "stainless-steel",
+    "plastic"
+   ],
+   "features": [
+    "lid",
+    "double-wall"
+   ],
+   "size": {
+    "heightMm": [
+     170,
+     220
+    ],
+    "rimDiameterMm": [
+     75,
+     90
+    ],
+    "capacityMl": [
+     350,
+     600
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "lid",
+     "double-wall"
+    ]
+   },
+   "synthFamily": "tall",
+   "sources": []
+  },
+  {
+   "id": "insulated-camp-mug",
+   "name": "Insulated camp mug",
+   "nameSv": "Isolerad campingmugg",
+   "aliases": [],
+   "group": "outdoor-travel",
+   "description": "A wide double-walled steel cylinder with a handle and a lid.",
+   "profile": {
+    "family": "cylinder",
+    "heightToRim": [
+     0.95,
+     1.2
+    ],
+    "rimToBase": [
+     1.0,
+     1.15
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "c",
+     "d"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "double"
+    ]
+   },
+   "materials": [
+    "stainless-steel"
+   ],
+   "features": [
+    "double-wall",
+    "lid"
+   ],
+   "size": {
+    "heightMm": [
+     95,
+     110
+    ],
+    "rimDiameterMm": [
+     85,
+     100
+    ],
+    "capacityMl": [
+     300,
+     500
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "double-wall",
+     "lid"
+    ]
+   },
+   "synthFamily": "straight",
+   "sources": []
+  },
+  {
+   "id": "no-spill-mug",
+   "name": "No-spill mug",
+   "nameSv": "Spillfri mugg",
+   "aliases": [
+    "captain's mug",
+    "ship's mug"
+   ],
+   "group": "outdoor-travel",
+   "description": "A mug with a very wide base, much wider than the rim.",
+   "profile": {
+    "family": "tapered",
+    "heightToRim": [
+     1.0,
+     1.3
+    ],
+    "rimToBase": [
+     0.55,
+     0.75
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "wide"
+   ],
+   "handle": {
+    "kinds": [
+     "c"
+    ],
+    "count": [
+     1,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "medium",
+     "double"
+    ]
+   },
+   "materials": [
+    "stainless-steel",
+    "stoneware"
+   ],
+   "features": [],
+   "size": {
+    "heightMm": [
+     90,
+     110
+    ],
+    "rimDiameterMm": [
+     75,
+     90
+    ],
+    "capacityMl": [
+     300,
+     400
+    ],
+    "basis": "estimate"
+   },
+   "scope": "build",
+   "mug1": {
+    "fits": "yes",
+    "missing": []
+   },
+   "synthFamily": "tapered",
+   "sources": []
+  },
+  {
+   "id": "double-wall-glass",
+   "name": "Double-wall glass",
+   "nameSv": "Dubbelväggat glas",
+   "aliases": [],
+   "group": "outdoor-travel",
+   "description": "Two walls of borosilicate glass; the drink seems to float.",
+   "profile": {
+    "family": "egg",
+    "heightToRim": [
+     0.9,
+     1.4
+    ],
+    "rimToBase": [
+     1.0,
+     1.4
+    ]
+   },
+   "rim": [
+    "straight"
+   ],
+   "base": [
+    "flat"
+   ],
+   "handle": {
+    "kinds": [
+     "none",
+     "c"
+    ],
+    "count": [
+     0,
+     1
+    ]
+   },
+   "wall": {
+    "kinds": [
+     "double"
+    ]
+   },
+   "materials": [
+    "borosilicate-glass"
+   ],
+   "features": [
+    "double-wall",
+    "transparent"
+   ],
+   "size": {
+    "heightMm": [
+     80,
+     130
+    ],
+    "rimDiameterMm": [
+     70,
+     95
+    ],
+    "capacityMl": [
+     80,
+     450
+    ],
+    "basis": "estimate"
+   },
+   "scope": "approximate",
+   "mug1": {
+    "fits": "partly",
+    "missing": [
+     "transparency",
+     "double-wall"
+    ]
+   },
+   "synthFamily": null,
+   "sources": []
+  }
+ ]
+}

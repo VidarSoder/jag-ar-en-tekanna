@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "product.schema.json",
+  "title": "A real mug or cup that is (or was) sold",
+  "description": "One entry per size. Every number comes from a cited source; unknown is null. These are the real proportions the generator and the scoring are checked against.",
+  "type": "object",
+  "required": ["id", "manufacturer", "name", "line", "shape", "designer", "year", "type", "material", "handle", "rim", "base", "size", "sources", "notes"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "vocabulary.schema.json#/$defs/id" },
+    "manufacturer": { "$ref": "vocabulary.schema.json#/$defs/id", "description": "an id in manufacturers.json" },
+    "name": { "type": "string" },
+    "line": { "type": ["string", "null"] },
+    "shape": { "type": ["string", "null"], "description": "the underlying shape, when the line is a decoration on it (Moomin on Teema)" },
+    "designer": { "type": ["string", "null"] },
+    "year": { "type": ["integer", "null"] },
+    "type": { "$ref": "vocabulary.schema.json#/$defs/id", "description": "an id in types.json" },
+    "material": { "$ref": "vocabulary.schema.json#/$defs/material" },
+    "handle": { "oneOf": [{ "$ref": "vocabulary.schema.json#/$defs/handle" }, { "type": "null" }] },
+    "rim": { "oneOf": [{ "$ref": "vocabulary.schema.json#/$defs/rim" }, { "type": "null" }] },
+    "base": { "oneOf": [{ "$ref": "vocabulary.schema.json#/$defs/base" }, { "type": "null" }] },
+    "size": {
+      "type": "object", "required": ["capacityMl", "heightMm", "rimDiameterMm", "baseDiameterMm", "widthWithHandleMm", "weightG"], "additionalProperties": false,
+      "properties": {
+        "capacityMl": { "type": ["number", "null"], "minimum": 5, "maximum": 2000 },
+        "heightMm": { "type": ["number", "null"], "minimum": 15, "maximum": 300 },
+        "rimDiameterMm": { "type": ["number", "null"], "minimum": 20, "maximum": 250 },
+        "baseDiameterMm": { "type": ["number", "null"], "minimum": 10, "maximum": 250 },
+        "widthWithHandleMm": { "type": ["number", "null"], "minimum": 20, "maximum": 350 },
+        "weightG": { "type": ["number", "null"], "minimum": 5, "maximum": 3000 }
+      }
+    },
+    "sources": { "type": "array", "minItems": 1, "items": { "$ref": "vocabulary.schema.json#/$defs/source" } },
+    "notes": { "type": "string" }
+  }
+}
