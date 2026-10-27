@@ -1,0 +1,177 @@
+// Score the app's reading of each reference photo against the hand-made reference: the
+// photo is read exactly as the page reads it (read-mug.js with the shipped cut-out model,
+// at the reader's working size, as eval/run-gold.mjs --app does), and every stage is
+// compared with the reference:
+//
+//   tilt        |app tilt − reference camera elevation|, degrees
+//   profile     mean |app radius − reference radius| over the height, as a share of the
+//               reference rim radius (run-gold.mjs's definition); and the taper: the app's
+//               base/rim radius ratio against the reference's (below 1: more V-shaped)
+//   width       |app widest / reference widest − 1| (both relative to height)
+//   handle      side ("ok", "wrong side", "none seen"); mean distance between the two centre lines (both ways, in mug
+//               heights); top and bottom joint heights; reach (furthest from the axis);
+//               thickness and width as ratios app / reference (mid-handle)
+//   colour      CIE76 ΔE between the app's and the reference glaze colours per surface
+//   iou         the app's silhouette (drawn as run-gold.mjs draws it) against the photo's
+//               mask, and against our reference model's silhouette
+//
+//   node mug-from-photo/eval/handmade/scoring/score-app.mjs [ids...] [--record]
+// --record writes scoring/baseline.json (the run, per mug and the means).
+
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { execFileSync } from "node:child_process";
+import { readMug } from "../../../app/src/reading/read-mug.js";
+import { createCutoutNet } from "../../../app/src/reading/cutout-net.js";
+import { fitToWorkSize } from "../../../app/src/reading/photo-reader.js";
+import { drawOutline } from "../../../app/src/reading/body-fit.js";
+import { radiusAt } from "../../../app/src/description/mug.js";
+import { buildReference } from "../building/model.js";
+import { outerRadius, along } from "../building/reference.js";
+import { centreLine } from "../building/to-mug1.js";
+import { centripetal } from "../building/handle.js";
+import { rasterize, silhouette } from "../viewing/raster.js";
+import { imageSize } from "../viewing/images.js";
+import { IDS, HANDMADE, PART, loadRef, loadPhoto, scaledCamera, iou } from "../measuring/context.js";
+
+const args = process.argv.slice(2);
+const ids = args.filter((a) => !a.startsWith("--")).length ? args.filter((a) => !a.startsWith("--")) : IDS;
+const model = join(PART, "app", "models", "cutout");
+const bin = readFileSync(join(model, "model.bin"));
+const net = createCutoutNet(JSON.parse(readFileSync(join(model, "model.json"), "utf8")), new Float32Array(bin.buffer, bin.byteOffset, bin.length / 4));
+
+const rows = [];
+for (const id of ids) {
+  const ref = loadRef(id);
+  const size = imageSize(join(PART, ref.photo.file));
+  const [W, H] = fitToWorkSize(...size);
+  const photo = loadPhoto(ref, W / size[0]);
+  const reading = readMug({ width: W, height: H, data: photo.rgba }, net);
+  const row = { id, status: reading.status, method: reading.method ?? null, ms: Math.round(reading.readMs ?? 0) };
+  // The reference, at the working size.
+  const refModel = await buildReference(ref, { union: false, segments: 96, tolerance: 5e-4, handleSteps: 120, handleSides: 24 });
+  const refSil = silhouette(rasterize(refModel, scaledCamera(ref.camera, photo.scale), W, H));
+  row.refIou = photo.mask ? +iou(refSil, photo.mask, photo.skip).toFixed(4) : null;
+  if (reading.status !== "mug") {
+    row.message = reading.message;
+    row.iou = 0;
+    rows.push(row);
+    console.log(`${id.padEnd(20)} ${reading.status}: ${reading.message}`);
+    continue;
+  }
+  const app = reading.mug, cam = reading.camera;
+  const R = outerRadius(ref.body);
+  // Tilt.
+  const appTilt = (Math.asin(cam.sinTilt) * 180) / Math.PI;
+  row.tilt = { app: +appTilt.toFixed(2), ref: +ref.camera.elevationDeg.toFixed(2), error: +Math.abs(appTilt - ref.camera.elevationDeg).toFixed(2) };
+  // Profile.
+  const rim = R(1);
+  let sum = 0, n = 0, signed = 0;
+  for (let i = 0; i <= 60; i++) { const t = i / 60, d = radiusAt(app.body.profile, t) - R(t); sum += Math.abs(d); signed += d; n++; }
+  const appWidest = Math.max(...Array.from({ length: 61 }, (_, i) => radiusAt(app.body.profile, i / 60)));
+  const refWidest = Math.max(...Array.from({ length: 61 }, (_, i) => R(i / 60)));
+  row.profile = {
+    error: +(sum / n / rim).toFixed(4), bias: +(signed / n / rim).toFixed(4),
+    appTaper: +(app.body.profile[0] / app.body.profile[15]).toFixed(3), refTaper: +(R(0) / R(1)).toFixed(3),
+    widthError: +Math.abs(appWidest / refWidest - 1).toFixed(4),
+    app: app.body.profile, ref: Array.from({ length: 16 }, (_, i) => +R(i / 15).toFixed(4)),
+  };
+  // Handle.
+  const refSide = Math.sin((ref.camera.azimuthDeg * Math.PI) / 180) >= 0 ? 1 : -1;
+  if (ref.handle) {
+    row.handle = { side: cam.handleSide === refSide ? "ok" : cam.handleSide === 0 ? "none seen" : "wrong side" };
+    if (app.handle) {
+      const appLine = centripetal(app.handle.path.map(([out, h]) => [radiusAt(app.body.profile, h) + out, h]), 12);
+      const { pts } = centreLine(ref);
+      const refLine = pts.map(([, p]) => p);
+      const near = (p, line) => Math.min(...line.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1])));
+      const chamfer = (appLine.reduce((s, p) => s + near(p, refLine), 0) / appLine.length + refLine.reduce((s, p) => s + near(p, appLine), 0) / refLine.length) / 2;
+      const refMid = (name) => { let v = 0; for (let i = 0; i <= 12; i++) v += along(ref.handle.section, name)(0.2 + (0.6 * i) / 12) / 13; return v; };
+      row.handle = {
+        ...row.handle,
+        pathError: +chamfer.toFixed(4),
+        topJoint: { app: app.handle.path[0][1], ref: +ref.handle.path[0][1].toFixed(3) },
+        bottomJoint: { app: app.handle.path.at(-1)[1], ref: +ref.handle.path.at(-1)[1].toFixed(3) },
+        reach: { app: +Math.max(...appLine.map((p) => p[0])).toFixed(3), ref: +Math.max(...refLine.map((p) => p[0])).toFixed(3) },
+        thickness: { app: app.handle.thickness, ref: +refMid("thickness").toFixed(4), ratio: +(app.handle.thickness / refMid("thickness")).toFixed(3) },
+        width: { app: app.handle.width, ref: +refMid("width").toFixed(4), ratio: +(app.handle.width / refMid("width")).toFixed(3) },
+        kind: { app: app.handle.kind, ref: ref.handle.kind },
+      };
+    } else row.handle.missing = true;
+  }
+  // Colours.
+  row.colour = {};
+  for (const k of ["outside", "inside", "rim", "handle"]) row.colour[k] = { app: app.surface[k], ref: ref.surface[k], deltaE: +deltaE(app.surface[k], ref.surface[k]).toFixed(1) };
+  // Silhouettes.
+  const appSil = appSilhouette(reading, W, H);
+  row.iou = photo.mask ? +iou(appSil, photo.mask, photo.skip).toFixed(4) : null;
+  row.iouVsReference = +iou(appSil, refSil, photo.skip).toFixed(4);
+  rows.push(row);
+  const pct = (v) => (v === null || v === undefined ? "  -  " : `${(100 * v).toFixed(1)}%`);
+  console.log(`${id.padEnd(20)} tilt ${row.tilt.app.toFixed(1)}° vs ${row.tilt.ref.toFixed(1)}° (±${row.tilt.error.toFixed(1)})  profile ${pct(row.profile.error)} taper ${row.profile.appTaper} vs ${row.profile.refTaper}  ` +
+    `handle ${row.handle?.side ?? "-"}${row.handle?.pathError !== undefined ? ` path ${row.handle.pathError.toFixed(3)} thick ×${row.handle.thickness.ratio} width ×${row.handle.width.ratio}` : ""}  ` +
+    `ΔE out ${row.colour.outside.deltaE} in ${row.colour.inside.deltaE} handle ${row.colour.handle.deltaE}  IoU ${pct(row.iou)} (ref ${pct(row.refIou)}, vs ref ${pct(row.iouVsReference)})`);
+}
+
+const read = rows.filter((r) => r.status === "mug");
+const mean = (f, rs = read) => { const v = rs.map(f).filter((x) => typeof x === "number"); return v.length ? +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(4) : null; };
+const summary = {
+  mugs: rows.length, read: read.length,
+  meanIou: mean((r) => r.iou, rows), meanRefIou: mean((r) => r.refIou, rows), meanIouVsReference: mean((r) => r.iouVsReference),
+  meanTiltError: mean((r) => r.tilt.error), meanProfileError: mean((r) => r.profile.error), meanProfileBias: mean((r) => r.profile.bias),
+  meanTaper: { app: mean((r) => r.profile.appTaper), ref: mean((r) => r.profile.refTaper) },
+  handleSideRight: read.filter((r) => r.handle?.side === "ok").length,
+  meanHandlePathError: mean((r) => r.handle?.pathError), meanHandleThicknessRatio: mean((r) => r.handle?.thickness?.ratio), meanHandleWidthRatio: mean((r) => r.handle?.width?.ratio),
+  meanDeltaE: { outside: mean((r) => r.colour.outside.deltaE), inside: mean((r) => r.colour.inside.deltaE), rim: mean((r) => r.colour.rim.deltaE), handle: mean((r) => r.colour.handle.deltaE) },
+};
+console.log("\n" + JSON.stringify(summary));
+if (args.includes("--record")) {
+  const commit = execFileSync("git", ["rev-parse", "--short", "HEAD"]).toString().trim();
+  writeFileSync(join(HANDMADE, "scoring", "baseline.json"), JSON.stringify({ about: "The app's reading (read-mug.js, shipped cut-out model) scored against the hand-made references: scoring/score-app.mjs --record.", run: new Date().toISOString(), commit, summary, mugs: rows }, null, 1) + "\n");
+}
+
+// The app's silhouette as eval/run-gold.mjs draws it (renderSilhouette there; that script
+// runs on import, so its few lines are mirrored here): the fitted body as the reader's own
+// union of ellipses, plus the handle stroked along its path.
+function appSilhouette(reading, W, H) {
+  const sil = new Uint8Array(W * H);
+  const c = reading.camera, mug = reading.mug;
+  const { width } = drawOutline({ tilt: Math.asin(c.sinTilt), persp: c.persp, baseY: c.baseY, heightPx: c.heightPx, profile: mug.body.profile }, Array.from({ length: H }, (_, y) => y), []);
+  for (let y = 0; y < H; y++) {
+    if (width[y] <= 0) continue;
+    for (let x = Math.max(0, Math.ceil(c.axis - width[y] - 0.5)); x <= Math.min(W - 1, Math.floor(c.axis + width[y] - 0.5)); x++) sil[y * W + x] = 1;
+  }
+  if (mug.handle) {
+    const rimY = c.baseY - c.heightPx * c.cosTilt, w = (y) => width[Math.min(Math.max(Math.round(y), 0), H - 1)];
+    const pts = mug.handle.path.map(([out, h]) => { const y = c.baseY - h * (c.baseY - rimY); return [c.axis + c.handleSide * (w(y) + out * c.heightPx), y]; });
+    const r = (mug.handle.thickness * c.heightPx) / 2;
+    for (const [x0, y0] of uniformCatmull(pts, 24)) {
+      for (let y = Math.floor(y0 - r); y <= y0 + r; y++) for (let x = Math.floor(x0 - r); x <= x0 + r; x++) {
+        if (x >= 0 && y >= 0 && x < W && y < H && (x - x0) ** 2 + (y - y0) ** 2 <= r * r) sil[y * W + x] = 1;
+      }
+    }
+  }
+  return sil;
+}
+
+function uniformCatmull(pts, per) {
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(i - 1, 0)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(i + 2, pts.length - 1)];
+    for (let j = 0; j < per; j++) {
+      const t = j / per, t2 = t * t, t3 = t2 * t;
+      out.push([0, 1].map((k) => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3)));
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+
+function lab(hex) {
+  const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255));
+  const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const x = f((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.9505), y = f(0.2126 * r + 0.7152 * g + 0.0722 * b), z = f((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.089);
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+}
+function deltaE(a, b) { const p = lab(a), q = lab(b); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); }

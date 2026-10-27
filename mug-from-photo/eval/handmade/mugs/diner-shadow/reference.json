@@ -1,0 +1,203 @@
+{
+  "schema": "mug-ref/1",
+  "id": "diner-shadow",
+  "why": "The classic diner mug: waisted body that flares at foot and lip, thick walls and lip, a chunky D handle with heavy fillets. Real setting with hard shadow.",
+  "photo": {
+    "file": "eval/gold/photos/diner-shadow.jpg",
+    "mask": "eval/gold/masks/diner-shadow.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          616,
+          683
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Coffee_mug_on_table.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Adam S. Keck",
+    "set": "eval/gold (verified mask)"
+  },
+  "camera": {
+    "elevationDeg": 20.11452,
+    "azimuthDeg": 90,
+    "rollDeg": -1.15742,
+    "distance": 8.53057,
+    "scale": 729.02407,
+    "target": [
+      611.8163,
+      936.35298
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.38813,
+        0
+      ],
+      [
+        0.43623,
+        0.05
+      ],
+      [
+        0.43608,
+        0.15
+      ],
+      [
+        0.42012,
+        0.3
+      ],
+      [
+        0.41571,
+        0.5
+      ],
+      [
+        0.4283,
+        0.7
+      ],
+      [
+        0.4435,
+        0.85
+      ],
+      [
+        0.46002,
+        0.95
+      ],
+      [
+        0.43915,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.07
+      ],
+      [
+        1,
+        0.06155
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.04,
+      "footWidth": 0.06,
+      "recess": 0.03,
+      "footEdge": 0.015
+    },
+    "floor": {
+      "height": 0.12,
+      "fillet": 0.08
+    }
+  },
+  "handle": {
+    "kind": "d",
+    "path": [
+      [
+        0.42728,
+        0.68771
+      ],
+      [
+        0.62402,
+        0.66194
+      ],
+      [
+        0.6711,
+        0.62205
+      ],
+      [
+        0.71742,
+        0.57223
+      ],
+      [
+        0.71939,
+        0.44285
+      ],
+      [
+        0.59248,
+        0.29962
+      ],
+      [
+        0.43005,
+        0.2191
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.15112,
+        "width": 0.14,
+        "outer": 2.6,
+        "inner": 2.8
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.09319,
+        "width": 0.13,
+        "outer": 2.6,
+        "inner": 2.8
+      },
+      {
+        "s": 1,
+        "thickness": 0.14155,
+        "width": 0.14,
+        "outer": 2.6,
+        "inner": 2.8
+      }
+    ],
+    "fillet": {
+      "top": 0.03,
+      "bottom": 0.03
+    }
+  },
+  "surface": {
+    "outside": "#9ba48d",
+    "inside": "#909475",
+    "rim": "#909475",
+    "handle": "#9ba48d",
+    "base": "#9ba48d",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            370,
+            930
+          ],
+          "r": 15
+        },
+        {
+          "name": "inside",
+          "at": [
+            620,
+            580
+          ],
+          "r": 12
+        },
+        {
+          "name": "handle (shaded)",
+          "at": [
+            1130,
+            850
+          ],
+          "r": 6
+        }
+      ],
+      "note": "Warm, dim light: the glaze reads as a grey green; the real diner glaze is a pale celadon white. Handle in shade (#605a39): same glaze as the body."
+    }
+  },
+  "notes": [
+    "Wall 0.07 at the base, 0.062 at the lip (from the inner-rim mark); heavy fillets; the handle thickens to 0.14-0.15 at both joints (fitted)."
+  ],
+  "doubts": [
+    "The photo is dim and warm: colours read grey-green; the real glaze is likely a paler celadon.",
+    "Handle width (0.13-0.14) assumed."
+  ]
+}

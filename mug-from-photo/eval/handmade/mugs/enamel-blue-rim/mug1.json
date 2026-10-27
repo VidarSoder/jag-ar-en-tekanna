@@ -1,0 +1,80 @@
+{
+  "about": "The closest mug/1 to the reference enamel-blue-rim (building/to-mug1.js). 'lost': what mug/1 cannot hold.",
+  "mug": {
+    "schema": "mug/1",
+    "body": {
+      "profile": [
+        0.5667,
+        0.5611,
+        0.5674,
+        0.5703,
+        0.5716,
+        0.5714,
+        0.5695,
+        0.5675,
+        0.5675,
+        0.5694,
+        0.5713,
+        0.5705,
+        0.564,
+        0.5576,
+        0.5639,
+        0.5964
+      ],
+      "wall": 0.01,
+      "floor": 0.015,
+      "lip": "rounded",
+      "foot": {
+        "recess": 0,
+        "ring": 1
+      }
+    },
+    "handle": {
+      "kind": "loop",
+      "path": [
+        [
+          0,
+          0.8889
+        ],
+        [
+          0.199,
+          0.8951
+        ],
+        [
+          0.323,
+          0.7797
+        ],
+        [
+          0.3045,
+          0.5985
+        ],
+        [
+          0.1799,
+          0.4628
+        ],
+        [
+          0,
+          0.3862
+        ]
+      ],
+      "thickness": 0.095,
+      "width": 0.03
+    },
+    "surface": {
+      "outside": "#e4e5fa",
+      "inside": "#dedef0",
+      "rim": "#29398a",
+      "handle": "#d9daf3",
+      "print": null
+    }
+  },
+  "lost": [
+    "wall 0.0080 is thinner than mug/1 allows (0.01)",
+    "rolled bead rim (enamel): mug/1 has only flat or rounded lips",
+    "base edge radius 0.06: mug/1's builder uses a fixed chamfer",
+    "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
+    "handle thickness and width vary along the handle: mug/1 has one of each",
+    "handle fillets into the wall",
+    "camera: perspective (distance 9.0 heights); the app assumes a distant camera"
+  ]
+}

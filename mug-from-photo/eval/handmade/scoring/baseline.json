@@ -1,0 +1,995 @@
+{
+ "about": "The app's reading (read-mug.js, shipped cut-out model) scored against the hand-made references: scoring/score-app.mjs --record.",
+ "run": "2026-10-27T11:05:53.061Z",
+ "commit": "d063ba4",
+ "summary": {
+  "mugs": 10,
+  "read": 9,
+  "meanIou": 0.828,
+  "meanRefIou": 0.9778,
+  "meanIouVsReference": 0.915,
+  "meanTiltError": 7.2833,
+  "meanProfileError": 0.0989,
+  "meanProfileBias": 0.0171,
+  "meanTaper": {
+   "app": 0.6961,
+   "ref": 0.7174
+  },
+  "handleSideRight": 9,
+  "meanHandlePathError": 0.0728,
+  "meanHandleThicknessRatio": 1.1514,
+  "meanHandleWidthRatio": 1.6464,
+  "meanDeltaE": {
+   "outside": 9.1444,
+   "inside": 25.5667,
+   "rim": 32.9111,
+   "handle": 14.6
+  }
+ },
+ "mugs": [
+  {
+   "id": "moomin-stripes-a",
+   "status": "mug",
+   "method": "given",
+   "ms": 806,
+   "refIou": 0.9856,
+   "tilt": {
+    "app": 15.97,
+    "ref": 16.58,
+    "error": 0.61
+   },
+   "profile": {
+    "error": 0.0534,
+    "bias": -0.0534,
+    "appTaper": 0.512,
+    "refTaper": 0.641,
+    "widthError": 0.0238,
+    "app": [
+     0.2636,
+     0.3146,
+     0.3483,
+     0.3591,
+     0.3608,
+     0.3728,
+     0.4012,
+     0.4231,
+     0.4402,
+     0.4543,
+     0.4675,
+     0.4818,
+     0.4931,
+     0.5021,
+     0.509,
+     0.5146
+    ],
+    "ref": [
+     0.3306,
+     0.3598,
+     0.3876,
+     0.3953,
+     0.4093,
+     0.423,
+     0.4356,
+     0.4476,
+     0.4588,
+     0.4697,
+     0.4823,
+     0.4939,
+     0.5039,
+     0.5117,
+     0.525,
+     0.5158
+    ]
+   },
+   "handle": {
+    "side": "ok",
+    "pathError": 0.0265,
+    "topJoint": {
+     "app": 0.8589,
+     "ref": 0.828
+    },
+    "bottomJoint": {
+     "app": 0.388,
+     "ref": 0.347
+    },
+    "reach": {
+     "app": 0.773,
+     "ref": 0.796
+    },
+    "thickness": {
+     "app": 0.1025,
+     "ref": 0.0962,
+     "ratio": 1.065
+    },
+    "width": {
+     "app": 0.1384,
+     "ref": 0.1528,
+     "ratio": 0.906
+    },
+    "kind": {
+     "app": "c",
+     "ref": "ear"
+    }
+   },
+   "colour": {
+    "outside": {
+     "app": "#8d6974",
+     "ref": "#b35b51",
+     "deltaE": 29.3
+    },
+    "inside": {
+     "app": "#daccbe",
+     "ref": "#d7cabe",
+     "deltaE": 1.3
+    },
+    "rim": {
+     "app": "#daccbe",
+     "ref": "#d7cabe",
+     "deltaE": 1.3
+    },
+    "handle": {
+     "app": "#daccbe",
+     "ref": "#d7cabe",
+     "deltaE": 1.3
+    }
+   },
+   "iou": 0.9537,
+   "iouVsReference": 0.9533
+  },
+  {
+   "id": "moomin-grass-green",
+   "status": "mug",
+   "method": "edges",
+   "ms": 2598,
+   "refIou": 0.9779,
+   "tilt": {
+    "app": 17.41,
+    "ref": -3.49,
+    "error": 20.91
+   },
+   "profile": {
+    "error": 0.061,
+    "bias": -0.0473,
+    "appTaper": 0.823,
+    "refTaper": 0.641,
+    "widthError": 0.1293,
+    "app": [
+     0.3778,
+     0.3836,
+     0.3896,
+     0.3961,
+     0.4036,
+     0.4105,
+     0.4168,
+     0.423,
+     0.4288,
+     0.4349,
+     0.4409,
+     0.4469,
+     0.4522,
+     0.4561,
+     0.4581,
+     0.459
+    ],
+    "ref": [
+     0.3306,
+     0.3598,
+     0.3876,
+     0.3953,
+     0.4093,
+     0.423,
+     0.4356,
+     0.4476,
+     0.4588,
+     0.4697,
+     0.4823,
+     0.4939,
+     0.5039,
+     0.5117,
+     0.525,
+     0.5158
+    ]
+   },
+   "handle": {
+    "side": "ok",
+    "missing": true
+   },
+   "colour": {
+    "outside": {
+     "app": "#b8d486",
+     "ref": "#bfdd88",
+     "deltaE": 4.4
+    },
+    "inside": {
+     "app": "#140c0b",
+     "ref": "#f2f4f5",
+     "deltaE": 92.2
+    },
+    "rim": {
+     "app": "#140c0b",
+     "ref": "#f2f4f5",
+     "deltaE": 92.2
+    },
+    "handle": {
+     "app": "#b8d486",
+     "ref": "#f2f4f5",
+     "deltaE": 44.8
+    }
+   },
+   "iou": 0.836,
+   "iouVsReference": 0.8303
+  },
+  {
+   "id": "ibm",
+   "status": "reject",
+   "method": null,
+   "ms": 3258,
+   "refIou": 0.9715,
+   "message": "det här ser inte ut som en mugg sedd från sidan (närmaste muggform missar konturen med 4,5 % av höjden)",
+   "iou": 0
+  },
+  {
+   "id": "white-signature",
+   "status": "mug",
+   "method": "given",
+   "ms": 1447,
+   "refIou": 0.9819,
+   "tilt": {
+    "app": 2.46,
+    "ref": 4.46,
+    "error": 1.99
+   },
+   "profile": {
+    "error": 0.038,
+    "bias": -0.0379,
+    "appTaper": 0.62,
+    "refTaper": 0.775,
+    "widthError": 0.0139,
+    "app": [
+     0.2689,
+     0.2993,
+     0.317,
+     0.3246,
+     0.328,
+     0.3307,
+     0.3344,
+     0.3407,
+     0.35,
+     0.361,
+     0.3717,
+     0.3826,
+     0.3961,
+     0.4114,
+     0.4243,
+     0.4334
+    ],
+    "ref": [
+     0.3407,
+     0.3397,
+     0.3437,
+     0.3483,
+     0.35,
+     0.351,
+     0.3534,
+     0.3579,
+     0.3638,
+     0.3708,
+     0.3787,
+     0.3877,
+     0.3982,
+     0.4109,
+     0.4252,
+     0.4395
+    ]
+   },
+   "handle": {
+    "side": "ok",
+    "pathError": 0.057,
+    "topJoint": {
+     "app": 0.895,
+     "ref": 0.812
+    },
+    "bottomJoint": {
+     "app": 0.3883,
+     "ref": 0.255
+    },
+    "reach": {
+     "app": 0.638,
+     "ref": 0.712
+    },
+    "thickness": {
+     "app": 0.07,
+     "ref": 0.0804,
+     "ratio": 0.87
+    },
+    "width": {
+     "app": 0.0945,
+     "ref": 0.0928,
+     "ratio": 1.018
+    },
+    "kind": {
+     "app": "c",
+     "ref": "ear"
+    }
+   },
+   "colour": {
+    "outside": {
+     "app": "#c8cbd2",
+     "ref": "#c8cbd2",
+     "deltaE": 0
+    },
+    "inside": {
+     "app": "#bcbbc0",
+     "ref": "#c8cbd2",
+     "deltaE": 5.8
+    },
+    "rim": {
+     "app": "#bcbbc0",
+     "ref": "#c2c1c6",
+     "deltaE": 2.2
+    },
+    "handle": {
+     "app": "#bcbbc0",
+     "ref": "#c8cbd2",
+     "deltaE": 5.8
+    }
+   },
+   "iou": 0.9443,
+   "iouVsReference": 0.9437
+  },
+  {
+   "id": "mustard-tall",
+   "status": "mug",
+   "method": "given",
+   "ms": 1179,
+   "refIou": 0.9803,
+   "tilt": {
+    "app": 15.12,
+    "ref": 18.16,
+    "error": 3.04
+   },
+   "profile": {
+    "error": 0.0476,
+    "bias": 0.0452,
+    "appTaper": 0.531,
+    "refTaper": 0.521,
+    "widthError": 0.0368,
+    "app": [
+     0.1963,
+     0.2446,
+     0.2876,
+     0.3213,
+     0.3467,
+     0.3648,
+     0.3746,
+     0.3775,
+     0.3776,
+     0.3771,
+     0.3768,
+     0.3768,
+     0.3766,
+     0.3754,
+     0.3727,
+     0.3694
+    ],
+    "ref": [
+     0.17,
+     0.2508,
+     0.2834,
+     0.3179,
+     0.3413,
+     0.3555,
+     0.3628,
+     0.3644,
+     0.3643,
+     0.3639,
+     0.3613,
+     0.3561,
+     0.3509,
+     0.347,
+     0.3388,
+     0.3264
+    ]
+   },
+   "handle": {
+    "side": "ok",
+    "pathError": 0.0187,
+    "topJoint": {
+     "app": 0.8244,
+     "ref": 0.793
+    },
+    "bottomJoint": {
+     "app": 0.1613,
+     "ref": 0.167
+    },
+    "reach": {
+     "app": 0.616,
+     "ref": 0.587
+    },
+    "thickness": {
+     "app": 0.085,
+     "ref": 0.0663,
+     "ratio": 1.282
+    },
+    "width": {
+     "app": 0.1148,
+     "ref": 0.09,
+     "ratio": 1.276
+    },
+    "kind": {
+     "app": "d",
+     "ref": "square"
+    }
+   },
+   "colour": {
+    "outside": {
+     "app": "#b28d2a",
+     "ref": "#af8927",
+     "deltaE": 1.6
+    },
+    "inside": {
+     "app": "#9e7d42",
+     "ref": "#9e7f43",
+     "deltaE": 1.2
+    },
+    "rim": {
+     "app": "#9e7d42",
+     "ref": "#a28245",
+     "deltaE": 2.1
+    },
+    "handle": {
+     "app": "#654d19",
+     "ref": "#af8927",
+     "deltaE": 32.6
+    }
+   },
+   "iou": 0.9527,
+   "iouVsReference": 0.9585
+  },
+  {
+   "id": "diner-shadow",
+   "status": "mug",
+   "method": "given",
+   "ms": 1396,
+   "refIou": 0.982,
+   "tilt": {
+    "app": 8.46,
+    "ref": 20.11,
+    "error": 11.66
+   },
+   "profile": {
+    "error": 0.2043,
+    "bias": -0.2043,
+    "appTaper": 0.406,
+    "refTaper": 0.884,
+    "widthError": 0.1743,
+    "app": [
+     0.1272,
+     0.247,
+     0.3245,
+     0.3604,
+     0.3676,
+     0.3609,
+     0.3528,
+     0.3486,
+     0.3476,
+     0.3494,
+     0.3553,
+     0.3655,
+     0.3757,
+     0.3789,
+     0.3599,
+     0.3131
+    ],
+    "ref": [
+     0.3881,
+     0.4362,
+     0.4361,
+     0.4326,
+     0.4234,
+     0.4183,
+     0.4163,
+     0.4157,
+     0.4163,
+     0.42,
+     0.4255,
+     0.4311,
+     0.4375,
+     0.4463,
+     0.4591,
+     0.4391
+    ]
+   },
+   "handle": {
+    "side": "ok",
+    "pathError": 0.0865,
+    "topJoint": {
+     "app": 0.7,
+     "ref": 0.688
+    },
+    "bottomJoint": {
+     "app": 0.3368,
+     "ref": 0.219
+    },
+    "reach": {
+     "app": 0.61,
+     "ref": 0.729
+    },
+    "thickness": {
+     "app": 0.1025,
+     "ref": 0.1081,
+     "ratio": 0.948
+    },
+    "width": {
+     "app": 0.1384,
+     "ref": 0.1328,
+     "ratio": 1.042
+    },
+    "kind": {
+     "app": "c",
+     "ref": "d"
+    }
+   },
+   "colour": {
+    "outside": {
+     "app": "#4d5243",
+     "ref": "#9ba48d",
+     "deltaE": 32.3
+    },
+    "inside": {
+     "app": "#94977d",
+     "ref": "#909475",
+     "deltaE": 3.2
+    },
+    "rim": {
+     "app": "#94977d",
+     "ref": "#909475",
+     "deltaE": 3.2
+    },
+    "handle": {
+     "app": "#4d5243",
+     "ref": "#9ba48d",
+     "deltaE": 32.3
+    }
+   },
+   "iou": 0.9404,
+   "iouVsReference": 0.9413
+  },
+  {
+   "id": "enamel-blue-rim",
+   "status": "mug",
+   "method": "given",
+   "ms": 1091,
+   "refIou": 0.9867,
+   "tilt": {
+    "app": 29.98,
+    "ref": 28.17,
+    "error": 1.81
+   },
+   "profile": {
+    "error": 0.0436,
+    "bias": 0.0436,
+    "appTaper": 0.922,
+    "refTaper": 0.95,
+    "widthError": 0.0439,
+    "app": [
+     0.5742,
+     0.5809,
+     0.5862,
+     0.5892,
+     0.5911,
+     0.5917,
+     0.5917,
+     0.5917,
+     0.5925,
+     0.5944,
+     0.5964,
+     0.5986,
+     0.6,
+     0.6012,
+     0.6081,
+     0.6226
+    ],
+    "ref": [
+     0.5667,
+     0.5611,
+     0.5674,
+     0.5703,
+     0.5716,
+     0.5714,
+     0.5695,
+     0.5675,
+     0.5675,
+     0.5694,
+     0.5713,
+     0.5705,
+     0.564,
+     0.5576,
+     0.5639,
+     0.5964
+    ]
+   },
+   "handle": {
+    "side": "ok",
+    "pathError": 0.0364,
+    "topJoint": {
+     "app": 0.925,
+     "ref": 0.889
+    },
+    "bottomJoint": {
+     "app": 0.3773,
+     "ref": 0.386
+    },
+    "reach": {
+     "app": 0.943,
+     "ref": 0.909
+    },
+    "thickness": {
+     "app": 0.1113,
+     "ref": 0.095,
+     "ratio": 1.172
+    },
+    "width": {
+     "app": 0.1502,
+     "ref": 0.028,
+     "ratio": 5.364
+    },
+    "kind": {
+     "app": "c",
+     "ref": "loop"
+    }
+   },
+   "colour": {
+    "outside": {
+     "app": "#dbdbee",
+     "ref": "#e4e5fa",
+     "deltaE": 3.7
+    },
+    "inside": {
+     "app": "#dddcef",
+     "ref": "#dedef0",
+     "deltaE": 0.9
+    },
+    "rim": {
+     "app": "#dddcef",
+     "ref": "#29398a",
+     "deltaE": 74.1
+    },
+    "handle": {
+     "app": "#dbdbee",
+     "ref": "#d9daf3",
+     "deltaE": 3.2
+    }
+   },
+   "iou": 0.9535,
+   "iouVsReference": 0.9573
+  },
+  {
+   "id": "brown-square-handle",
+   "status": "mug",
+   "method": "given",
+   "ms": 632,
+   "refIou": 0.9685,
+   "tilt": {
+    "app": 19.57,
+    "ref": 4.56,
+    "error": 15.01
+   },
+   "profile": {
+    "error": 0.3865,
+    "bias": 0.3865,
+    "appTaper": 1.023,
+    "refTaper": 0.666,
+    "widthError": 0.3268,
+    "app": [
+     0.6424,
+     0.6534,
+     0.6609,
+     0.6646,
+     0.6671,
+     0.6682,
+     0.669,
+     0.6692,
+     0.6659,
+     0.6614,
+     0.6587,
+     0.6569,
+     0.6533,
+     0.6472,
+     0.6385,
+     0.6282
+    ],
+    "ref": [
+     0.3005,
+     0.4406,
+     0.4871,
+     0.5008,
+     0.5044,
+     0.5043,
+     0.5032,
+     0.502,
+     0.5015,
+     0.5003,
+     0.4978,
+     0.4941,
+     0.4895,
+     0.4834,
+     0.4704,
+     0.4509
+    ]
+   },
+   "handle": {
+    "side": "ok",
+    "pathError": 0.1152,
+    "topJoint": {
+     "app": 0.97,
+     "ref": 0.916
+    },
+    "bottomJoint": {
+     "app": 0.1575,
+     "ref": 0.336
+    },
+    "reach": {
+     "app": 0.926,
+     "ref": 0.778
+    },
+    "thickness": {
+     "app": 0.1375,
+     "ref": 0.0992,
+     "ratio": 1.386
+    },
+    "width": {
+     "app": 0.1856,
+     "ref": 0.11,
+     "ratio": 1.687
+    },
+    "kind": {
+     "app": "d",
+     "ref": "square"
+    }
+   },
+   "colour": {
+    "outside": {
+     "app": "#744b2b",
+     "ref": "#7b471e",
+     "deltaE": 8.7
+    },
+    "inside": {
+     "app": "#b89461",
+     "ref": "#dfcc84",
+     "deltaE": 22.1
+    },
+    "rim": {
+     "app": "#b89461",
+     "ref": "#dfcc84",
+     "deltaE": 22.1
+    },
+    "handle": {
+     "app": "#744b2b",
+     "ref": "#8c5d3a",
+     "deltaE": 8.3
+    }
+   },
+   "iou": 0.8912,
+   "iouVsReference": 0.8707
+  },
+  {
+   "id": "blue-high-angle",
+   "status": "mug",
+   "method": "given",
+   "ms": 951,
+   "refIou": 0.968,
+   "tilt": {
+    "app": 43.44,
+    "ref": 35.59,
+    "error": 7.84
+   },
+   "profile": {
+    "error": 0.0304,
+    "bias": 0.0304,
+    "appTaper": 0.793,
+    "refTaper": 0.792,
+    "widthError": 0.0175,
+    "app": [
+     0.3861,
+     0.3905,
+     0.3941,
+     0.3973,
+     0.4029,
+     0.4109,
+     0.4192,
+     0.4258,
+     0.431,
+     0.4361,
+     0.4416,
+     0.4473,
+     0.4536,
+     0.4607,
+     0.4728,
+     0.4868
+    ],
+    "ref": [
+     0.3789,
+     0.3626,
+     0.3696,
+     0.3789,
+     0.3871,
+     0.3954,
+     0.4032,
+     0.4099,
+     0.4161,
+     0.4226,
+     0.4291,
+     0.4359,
+     0.4441,
+     0.4546,
+     0.4665,
+     0.4784
+    ]
+   },
+   "handle": {
+    "side": "ok",
+    "pathError": 0.1405,
+    "topJoint": {
+     "app": 0.6415,
+     "ref": 0.724
+    },
+    "bottomJoint": {
+     "app": 0.03,
+     "ref": 0.105
+    },
+    "reach": {
+     "app": 0.657,
+     "ref": 0.849
+    },
+    "thickness": {
+     "app": 0.0913,
+     "ref": 0.0739,
+     "ratio": 1.235
+    },
+    "width": {
+     "app": 0.1232,
+     "ref": 0.1676,
+     "ratio": 0.735
+    },
+    "kind": {
+     "app": "c",
+     "ref": "d"
+    }
+   },
+   "colour": {
+    "outside": {
+     "app": "#cbe8ed",
+     "ref": "#ceecf1",
+     "deltaE": 1.4
+    },
+    "inside": {
+     "app": "#150707",
+     "ref": "#d2edf1",
+     "deltaE": 90.1
+    },
+    "rim": {
+     "app": "#150707",
+     "ref": "#ceecf1",
+     "deltaE": 89.8
+    },
+    "handle": {
+     "app": "#cbe8ed",
+     "ref": "#ceecf1",
+     "deltaE": 1.4
+    }
+   },
+   "iou": 0.9228,
+   "iouVsReference": 0.9044
+  },
+  {
+   "id": "white-on-white",
+   "status": "mug",
+   "method": "given",
+   "ms": 1431,
+   "refIou": 0.976,
+   "tilt": {
+    "app": 30.07,
+    "ref": 27.39,
+    "error": 2.68
+   },
+   "profile": {
+    "error": 0.0249,
+    "bias": -0.0089,
+    "appTaper": 0.635,
+    "refTaper": 0.587,
+    "widthError": 0.0298,
+    "app": [
+     0.3104,
+     0.3425,
+     0.3682,
+     0.3877,
+     0.4052,
+     0.4216,
+     0.4355,
+     0.4462,
+     0.4544,
+     0.4591,
+     0.4632,
+     0.468,
+     0.4746,
+     0.4805,
+     0.4851,
+     0.4888
+    ],
+    "ref": [
+     0.293,
+     0.3203,
+     0.3545,
+     0.3788,
+     0.4008,
+     0.42,
+     0.4362,
+     0.449,
+     0.4599,
+     0.47,
+     0.4791,
+     0.4889,
+     0.5001,
+     0.5037,
+     0.5016,
+     0.4988
+    ]
+   },
+   "handle": {
+    "side": "ok",
+    "pathError": 0.1018,
+    "topJoint": {
+     "app": 0.58,
+     "ref": 0.774
+    },
+    "bottomJoint": {
+     "app": 0.2194,
+     "ref": 0.254
+    },
+    "reach": {
+     "app": 0.848,
+     "ref": 0.899
+    },
+    "thickness": {
+     "app": 0.1325,
+     "ref": 0.1057,
+     "ratio": 1.253
+    },
+    "width": {
+     "app": 0.1789,
+     "ref": 0.1565,
+     "ratio": 1.143
+    },
+    "kind": {
+     "app": "d",
+     "ref": "c"
+    }
+   },
+   "colour": {
+    "outside": {
+     "app": "#d9d4dd",
+     "ref": "#d6d3dc",
+     "deltaE": 0.9
+    },
+    "inside": {
+     "app": "#dac3af",
+     "ref": "#dcd4d4",
+     "deltaE": 13.3
+    },
+    "rim": {
+     "app": "#dac3af",
+     "ref": "#dbcec8",
+     "deltaE": 9.2
+    },
+    "handle": {
+     "app": "#d9d4dd",
+     "ref": "#ddd8df",
+     "deltaE": 1.7
+    }
+   },
+   "iou": 0.8852,
+   "iouVsReference": 0.8756
+  }
+ ]
+}

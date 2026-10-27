@@ -1,0 +1,79 @@
+{
+  "about": "The closest mug/1 to the reference mustard-tall (building/to-mug1.js). 'lost': what mug/1 cannot hold.",
+  "mug": {
+    "schema": "mug/1",
+    "body": {
+      "profile": [
+        0.17,
+        0.2508,
+        0.2834,
+        0.3179,
+        0.3413,
+        0.3555,
+        0.3628,
+        0.3644,
+        0.3643,
+        0.3639,
+        0.3613,
+        0.3561,
+        0.3509,
+        0.347,
+        0.3388,
+        0.3264
+      ],
+      "wall": 0.0326,
+      "floor": 0.09,
+      "lip": "rounded",
+      "foot": {
+        "recess": 0.015,
+        "ring": 0.2353
+      }
+    },
+    "handle": {
+      "kind": "square",
+      "path": [
+        [
+          0,
+          0.7935
+        ],
+        [
+          0.2029,
+          0.7859
+        ],
+        [
+          0.222,
+          0.5831
+        ],
+        [
+          0.2145,
+          0.3742
+        ],
+        [
+          0.195,
+          0.1797
+        ],
+        [
+          0,
+          0.1671
+        ]
+      ],
+      "thickness": 0.0663,
+      "width": 0.09
+    },
+    "surface": {
+      "outside": "#af8927",
+      "inside": "#9e7f43",
+      "rim": "#a28245",
+      "handle": "#af8927",
+      "print": null
+    }
+  },
+  "lost": [
+    "wall thickness varies with height; mug/1 has one value",
+    "base edge radius 0.02: mug/1's builder uses a fixed chamfer",
+    "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
+    "handle thickness and width vary along the handle: mug/1 has one of each",
+    "handle fillets into the wall",
+    "camera: perspective (distance 2.7 heights); the app assumes a distant camera"
+  ]
+}

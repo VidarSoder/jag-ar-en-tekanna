@@ -84,6 +84,8 @@ mug-from-photo/
 │   ├── gold/                   the gold mugs: photos, verified masks, gold.json (sources, licences, review)
 │   ├── gold3d/                 mugs with exact 3D truth (YCB, Google Scanned Objects): measured shapes, rig photos;
 │   │                           refine-ycb-masks.py: teacher masks kept where the rig's mask agrees
+│   ├── handmade/               ten hand-measured reference mugs (mug-ref/1, GLB, overlays) and the app scored
+│   │                           against them: the source of truth for shape, handle and colour (own README)
 │   ├── run-gold.mjs            the harness: our fitted mug over the photo, scored against the gold
 │   ├── history.jsonl           every recorded harness run, for the adoption rule
 │   └── run-photos.mjs          read the app's example photos and report

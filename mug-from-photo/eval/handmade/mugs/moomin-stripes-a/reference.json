@@ -1,0 +1,300 @@
+{
+  "schema": "mug-ref/1",
+  "id": "moomin-stripes-a",
+  "why": "The app's first example (app/examples/moomin-stripes is a crop of this photo): an Arabia Moomin 0.3 l mug, known real size (80 x 80 mm), a tapered porcelain body and the flattened ear-shaped white handle the app draws as a thin wire. Seen a little from above, handle right, real setting.",
+  "photo": {
+    "file": "eval/gold/photos/moomin-stripes-a.jpg",
+    "mask": "eval/gold/masks/moomin-stripes-a.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          682,
+          613
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Rosehage_kopp.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Angellsen",
+    "set": "eval/gold (verified mask)"
+  },
+  "realSize": {
+    "heightMm": 80,
+    "rimDiameterMm": 80,
+    "basis": "Arabia Moomin mug 0.3 l: 80 mm tall, 80 mm across (maker's figures); measured rim \u00d8/height 1.03"
+  },
+  "camera": {
+    "elevationDeg": 16.58413,
+    "azimuthDeg": 90,
+    "rollDeg": -0.87643,
+    "distance": 9.95527,
+    "scale": 648.61914,
+    "target": [
+      677.60025,
+      843.31098
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.33062,
+        0
+      ],
+      [
+        0.34991,
+        0.05
+      ],
+      [
+        0.37932,
+        0.1
+      ],
+      [
+        0.39532,
+        0.2
+      ],
+      [
+        0.41637,
+        0.3
+      ],
+      [
+        0.43561,
+        0.4
+      ],
+      [
+        0.45336,
+        0.5
+      ],
+      [
+        0.46973,
+        0.6
+      ],
+      [
+        0.48843,
+        0.7
+      ],
+      [
+        0.50391,
+        0.8
+      ],
+      [
+        0.51641,
+        0.9
+      ],
+      [
+        0.52715,
+        0.95
+      ],
+      [
+        0.51581,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.04
+      ],
+      [
+        1,
+        0.03
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.4
+    },
+    "base": {
+      "edge": 0.03,
+      "footWidth": 0.06,
+      "recess": 0.025,
+      "footEdge": 0.012
+    },
+    "floor": {
+      "height": 0.08,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "ear",
+    "path": [
+      [
+        0.50738,
+        0.82812
+      ],
+      [
+        0.64684,
+        0.84215
+      ],
+      [
+        0.74312,
+        0.77636
+      ],
+      [
+        0.79537,
+        0.66371
+      ],
+      [
+        0.76055,
+        0.51279
+      ],
+      [
+        0.63034,
+        0.38349
+      ],
+      [
+        0.42555,
+        0.34663
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.07624,
+        "width": 0.16,
+        "outer": 2.6,
+        "inner": 3
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.09924,
+        "width": 0.15,
+        "outer": 2.6,
+        "inner": 3
+      },
+      {
+        "s": 1,
+        "thickness": 0.1009,
+        "width": 0.16,
+        "outer": 2.6,
+        "inner": 3
+      }
+    ],
+    "fillet": {
+      "top": 0.015,
+      "bottom": 0.015
+    }
+  },
+  "surface": {
+    "outside": "#b35b51",
+    "inside": "#d7cabe",
+    "rim": "#d7cabe",
+    "handle": "#d7cabe",
+    "base": "#d7cabe",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "inside",
+          "at": [
+            680,
+            520
+          ],
+          "r": 20
+        },
+        {
+          "name": "rim",
+          "at": [
+            680,
+            607
+          ],
+          "r": 3
+        },
+        {
+          "name": "blue",
+          "at": [
+            480,
+            630
+          ],
+          "r": 8
+        },
+        {
+          "name": "pink",
+          "at": [
+            480,
+            700
+          ],
+          "r": 8
+        },
+        {
+          "name": "blue2",
+          "at": [
+            480,
+            780
+          ],
+          "r": 8
+        },
+        {
+          "name": "pink2",
+          "at": [
+            480,
+            850
+          ],
+          "r": 8
+        },
+        {
+          "name": "red",
+          "at": [
+            480,
+            920
+          ],
+          "r": 8
+        }
+      ],
+      "note": "Decorated (Arabia print over white): the stripes are surface.bands, read up a column of the photo through the model (h of each pixel's surface point); the lower bands are behind the print and read from the shaded right side, brightened to match. outside = the red, the largest share of the height. White glaze inside, lip and handle; the handle's own pixels are shaded or mirror the table, so it takes the inside's white (same glaze)."
+    },
+    "bands": [
+      {
+        "from": 0,
+        "to": 0.22,
+        "colour": "#94392b"
+      },
+      {
+        "from": 0.22,
+        "to": 0.4,
+        "colour": "#a8584a"
+      },
+      {
+        "from": 0.4,
+        "to": 0.505,
+        "colour": "#b35b51"
+      },
+      {
+        "from": 0.505,
+        "to": 0.605,
+        "colour": "#b37e70"
+      },
+      {
+        "from": 0.605,
+        "to": 0.735,
+        "colour": "#686a7f"
+      },
+      {
+        "from": 0.735,
+        "to": 0.845,
+        "colour": "#ae7c71"
+      },
+      {
+        "from": 0.845,
+        "to": 0.975,
+        "colour": "#596a88"
+      },
+      {
+        "from": 0.975,
+        "to": 1.01,
+        "colour": "#e7dbcc"
+      }
+    ]
+  },
+  "notes": [
+    "Measured: camera (perspective, 10 heights away) and outer profile from the gold outline; the lip from the hand mark on the rim's inner front edge [682, 613]; handle path and in-plane thickness from the outline; stripes read up a column of the photo through the model.",
+    "Checked by eye on the overlay: the model's inner and outer rim ellipses sit on the photo's lip, the handle hole matches, outline within ~2 px."
+  ],
+  "doubts": [
+    "Wall at the rim: the mark alone gave 1.2 mm (0.012), implausible for Arabia porcelain; set to 0.03 (2.4 mm) because the 17 px white band at the front is lip plus an unprinted band below it.",
+    "Handle width across its plane (0.15-0.16, a flattened ear) is estimated from the top face seen at 16 degrees, not fitted.",
+    "Floor, foot ring and recess are not visible: typical values."
+  ]
+}

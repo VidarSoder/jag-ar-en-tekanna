@@ -1,0 +1,45 @@
+{
+  "about": "The ten hand-made reference mugs: which photo, and why each was picked. Details per mug in <id>/reference.json.",
+  "mugs": [
+    {
+      "id": "moomin-stripes-a",
+      "why": "The app's first example (app/examples/moomin-stripes is a crop of this photo): an Arabia Moomin 0.3 l mug, known real size (80 x 80 mm), a tapered porcelain body and the flattened ear-shaped white handle the app draws as a thin wire. Seen a little from above, handle right, real setting."
+    },
+    {
+      "id": "moomin-grass-green",
+      "why": "The other Moomin example in the app: the same Arabia blank, close up, camera at rim height with strong perspective. Built from the same measured body as moomin-stripes-a, so it checks that shape from a second photo. No gold mask: one was drawn for it (mask.png)."
+    },
+    {
+      "id": "ibm",
+      "why": "Tall straight mug (height 1.4 x the rim's diameter) with an angular D handle that leaves the body low, level camera, white on white."
+    },
+    {
+      "id": "white-signature",
+      "why": "Strongly flared (conical) body, handle left and turned a little toward the camera, a close camera (strong perspective). The kind of V shape the app produces everywhere, but real here."
+    },
+    {
+      "id": "mustard-tall",
+      "why": "Bellied, egg-shaped body with a round narrow base, a flat-strap square-ish handle on the left, seen from slightly above with a close camera."
+    },
+    {
+      "id": "diner-shadow",
+      "why": "The classic diner mug: waisted body that flares at foot and lip, thick walls and lip, a chunky D handle with heavy fillets. Real setting with hard shadow."
+    },
+    {
+      "id": "enamel-blue-rim",
+      "why": "Enamel camping mug: wider than tall, sheet-metal wall (under 1 mm), rolled bead rim in blue, a handle made of a strip with rolled edges, handle left, seen from about 28 degrees above."
+    },
+    {
+      "id": "brown-square-handle",
+      "why": "Square, angular handle: a slab arm at the rim, a straight bar, a thick block below and the bar running on past it. Rounded-bottom body, level camera."
+    },
+    {
+      "id": "blue-high-angle",
+      "why": "High camera angle (about 36 degrees), a near-cylindrical Corning mug with a big D handle turned toward the camera; tests tilt and handle turn."
+    },
+    {
+      "id": "white-on-white",
+      "why": "Small tulip cup (espresso/cappuccino shape): round bottom on a small foot, thick rounded lip, a fat round C handle turned toward the camera, seen from about 27 degrees above. The nearest to a small espresso cup in the photos we hold with licences."
+    }
+  ]
+}

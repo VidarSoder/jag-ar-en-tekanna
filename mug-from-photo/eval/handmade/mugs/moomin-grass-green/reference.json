@@ -1,0 +1,260 @@
+{
+  "schema": "mug-ref/1",
+  "id": "moomin-grass-green",
+  "why": "The other Moomin example in the app: the same Arabia blank, close up, camera at rim height with strong perspective. Built from the same measured body as moomin-stripes-a, so it checks that shape from a second photo. No gold mask: one was drawn for it (mask.png).",
+  "photo": {
+    "file": "app/examples/photos/moomin-grass-green.webp",
+    "mask": "eval/handmade/mugs/moomin-grass-green/mask.png",
+    "marks": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Muumipeikko_nurmenvihre%C3%A4_cropped.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "OulunPooki5131",
+    "set": "app/examples (mask drawn for this reference)"
+  },
+  "realSize": {
+    "heightMm": 80,
+    "rimDiameterMm": 80,
+    "basis": "Arabia Moomin mug 0.3 l: 80 mm tall, 80 mm across (maker's figures); same blank as moomin-stripes-a"
+  },
+  "camera": {
+    "elevationDeg": -3.49041,
+    "azimuthDeg": 91.68587,
+    "rollDeg": -2.59182,
+    "distance": 2.9782,
+    "scale": 689.2275,
+    "target": [
+      384.19764,
+      514.24869
+    ],
+    "targetHeight": 0.5,
+    "principal": [
+      568.85531,
+      209.93649
+    ]
+  },
+  "body": {
+    "outer": [
+      [
+        0.33062,
+        0
+      ],
+      [
+        0.34991,
+        0.05
+      ],
+      [
+        0.37932,
+        0.1
+      ],
+      [
+        0.39532,
+        0.2
+      ],
+      [
+        0.41637,
+        0.3
+      ],
+      [
+        0.43561,
+        0.4
+      ],
+      [
+        0.45336,
+        0.5
+      ],
+      [
+        0.46973,
+        0.6
+      ],
+      [
+        0.48843,
+        0.7
+      ],
+      [
+        0.50391,
+        0.8
+      ],
+      [
+        0.51641,
+        0.9
+      ],
+      [
+        0.52715,
+        0.95
+      ],
+      [
+        0.51581,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.04
+      ],
+      [
+        1,
+        0.03
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.4
+    },
+    "base": {
+      "edge": 0.03,
+      "footWidth": 0.06,
+      "recess": 0.025,
+      "footEdge": 0.012
+    },
+    "floor": {
+      "height": 0.08,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "ear",
+    "path": [
+      [
+        0.50756,
+        0.82964
+      ],
+      [
+        0.64894,
+        0.86681
+      ],
+      [
+        0.75495,
+        0.78483
+      ],
+      [
+        0.78136,
+        0.7177
+      ],
+      [
+        0.7908,
+        0.57213
+      ],
+      [
+        0.70016,
+        0.39692
+      ],
+      [
+        0.42255,
+        0.33117
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.06222,
+        "width": 0.16,
+        "outer": 2.6,
+        "inner": 3
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.07671,
+        "width": 0.15,
+        "outer": 2.6,
+        "inner": 3
+      },
+      {
+        "s": 1,
+        "thickness": 0.0576,
+        "width": 0.16,
+        "outer": 2.6,
+        "inner": 3
+      }
+    ],
+    "fillet": {
+      "top": 0.015,
+      "bottom": 0.015
+    }
+  },
+  "surface": {
+    "outside": "#bfdd88",
+    "inside": "#f2f4f5",
+    "rim": "#f2f4f5",
+    "handle": "#f2f4f5",
+    "base": "#f2f4f5",
+    "finish": "gloss",
+    "bands": [
+      {
+        "from": 0,
+        "to": 0.035,
+        "colour": "#e8f0e4"
+      },
+      {
+        "from": 0.035,
+        "to": 0.3,
+        "colour": "#9bbb65"
+      },
+      {
+        "from": 0.3,
+        "to": 0.975,
+        "colour": "#bfdd88"
+      },
+      {
+        "from": 0.975,
+        "to": 1.01,
+        "colour": "#f2f4f5"
+      }
+    ],
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "green",
+          "at": [
+            500,
+            200
+          ],
+          "r": 15
+        },
+        {
+          "name": "green (lower print)",
+          "at": [
+            120,
+            500
+          ],
+          "r": 12
+        },
+        {
+          "name": "white (Moomin figure = the white glaze)",
+          "at": [
+            300,
+            560
+          ],
+          "r": 12
+        },
+        {
+          "name": "handle (shaded)",
+          "at": [
+            905,
+            420
+          ],
+          "r": 6
+        },
+        {
+          "name": "base band",
+          "at": [
+            400,
+            893
+          ],
+          "r": 3
+        }
+      ],
+      "note": "Decorated (Arabia print): outside = the light green ground; bands approximate the picture (darker grass below, white bands at lip and base). The handle reads #c3c2bb in its shade; it is the white glaze seen in the Moomin figure (#f2f4f5). Inside not visible."
+    }
+  },
+  "notes": [
+    "The body and handle shape are those measured on moomin-stripes-a (same Arabia blank); only the camera (perspective, 3 heights, principal point free: the photo is a crop) and the handle path were fitted here.",
+    "Mask drawn for this reference (no gold mask): colour segmentation against the wood, print holes filled, the base edge cut by hand along the white base band; checked by eye."
+  ],
+  "doubts": [
+    "The handle's in-plane thickness fitted here (0.06-0.08) is thinner than on moomin-stripes-a (0.08-0.10): the handle's thickness is uncertain by about 15 %.",
+    "The mask may miss up to ~8 px of the shaded white lip at the top left.",
+    "Inside not visible: white assumed."
+  ]
+}

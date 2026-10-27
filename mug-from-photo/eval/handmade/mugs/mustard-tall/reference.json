@@ -1,0 +1,230 @@
+{
+  "schema": "mug-ref/1",
+  "id": "mustard-tall",
+  "why": "Bellied, egg-shaped body with a round narrow base, a flat-strap square-ish handle on the left, seen from slightly above with a close camera.",
+  "photo": {
+    "file": "eval/gold/photos/mustard-tall.jpg",
+    "mask": "eval/gold/masks/mustard-tall.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          685,
+          548
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_1821-3).jpg",
+    "license": "CC BY 4.0",
+    "credit": "Crown Lynn Potteries Ltd",
+    "set": "eval/gold (verified mask)"
+  },
+  "camera": {
+    "elevationDeg": 18.15993,
+    "azimuthDeg": -90,
+    "rollDeg": 0.05476,
+    "distance": 2.67511,
+    "scale": 915.08441,
+    "target": [
+      685.32237,
+      954.4094
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.17,
+        0
+      ],
+      [
+        0.20796,
+        0.02
+      ],
+      [
+        0.24034,
+        0.05
+      ],
+      [
+        0.26531,
+        0.1
+      ],
+      [
+        0.31786,
+        0.2
+      ],
+      [
+        0.34941,
+        0.3
+      ],
+      [
+        0.36437,
+        0.45
+      ],
+      [
+        0.36393,
+        0.6
+      ],
+      [
+        0.35088,
+        0.8
+      ],
+      [
+        0.34386,
+        0.9
+      ],
+      [
+        0.32643,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.04
+      ],
+      [
+        1,
+        0.02519
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.02,
+      "footWidth": 0.04,
+      "recess": 0.015,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.09,
+      "fillet": 0.08
+    }
+  },
+  "handle": {
+    "kind": "square",
+    "path": [
+      [
+        0.35135,
+        0.79319
+      ],
+      [
+        0.4587,
+        0.8053
+      ],
+      [
+        0.5462,
+        0.79419
+      ],
+      [
+        0.56959,
+        0.74469
+      ],
+      [
+        0.58359,
+        0.43818
+      ],
+      [
+        0.53522,
+        0.23245
+      ],
+      [
+        0.48357,
+        0.16563
+      ],
+      [
+        0.30219,
+        0.1674
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.09602,
+        "width": 0.09,
+        "outer": 3,
+        "inner": 3
+      },
+      {
+        "s": 0.25,
+        "thickness": 0.06776,
+        "width": 0.09,
+        "outer": 3,
+        "inner": 3
+      },
+      {
+        "s": 0.75,
+        "thickness": 0.06423,
+        "width": 0.09,
+        "outer": 3,
+        "inner": 3
+      },
+      {
+        "s": 1,
+        "thickness": 0.07884,
+        "width": 0.09,
+        "outer": 3,
+        "inner": 3
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.02
+    }
+  },
+  "surface": {
+    "outside": "#af8927",
+    "inside": "#9e7f43",
+    "rim": "#a28245",
+    "handle": "#af8927",
+    "base": "#af8927",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            790,
+            900
+          ],
+          "r": 20
+        },
+        {
+          "name": "inside",
+          "at": [
+            680,
+            500
+          ],
+          "r": 10
+        },
+        {
+          "name": "rim",
+          "at": [
+            680,
+            550
+          ],
+          "r": 2
+        },
+        {
+          "name": "handle (shaded)",
+          "at": [
+            150,
+            900
+          ],
+          "r": 6
+        }
+      ],
+      "note": "The handle reads #6b5212 in its shade; same yellow glaze as the body."
+    }
+  },
+  "notes": [
+    "Close camera (2.7 heights): the tilt is 18 degrees at mid-height but about 7 at the rim and 27 at the base; lip from the inner-rim mark."
+  ],
+  "doubts": [
+    "Strap handle width across its plane (0.09) assumed.",
+    "The narrow round base's underside is not visible."
+  ]
+}

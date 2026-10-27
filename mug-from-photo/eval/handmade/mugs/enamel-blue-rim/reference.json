@@ -1,0 +1,211 @@
+{
+  "schema": "mug-ref/1",
+  "id": "enamel-blue-rim",
+  "why": "Enamel camping mug: wider than tall, sheet-metal wall (under 1 mm), rolled bead rim in blue, a handle made of a strip with rolled edges, handle left, seen from about 28 degrees above.",
+  "photo": {
+    "file": "eval/gold/photos/enamel-blue-rim.jpg",
+    "mask": "eval/gold/masks/enamel-blue-rim.png",
+    "marks": [
+      {
+        "what": "rim-front",
+        "at": [
+          750,
+          487
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_2007.78.7-1).jpg",
+    "license": "CC BY 4.0",
+    "credit": "Unknown authorUnknown author",
+    "set": "eval/gold (verified mask)"
+  },
+  "camera": {
+    "elevationDeg": 28.16925,
+    "azimuthDeg": -90,
+    "rollDeg": 1.23459,
+    "distance": 8.99062,
+    "scale": 685.38502,
+    "target": [
+      748.41599,
+      594.95998
+    ],
+    "targetHeight": 0.5,
+    "principal": [
+      610.62537,
+      478.3265
+    ]
+  },
+  "body": {
+    "outer": [
+      [
+        0.56671,
+        0
+      ],
+      [
+        0.55768,
+        0.03
+      ],
+      [
+        0.56528,
+        0.1
+      ],
+      [
+        0.57172,
+        0.3
+      ],
+      [
+        0.56719,
+        0.5
+      ],
+      [
+        0.57158,
+        0.7
+      ],
+      [
+        0.55652,
+        0.9
+      ],
+      [
+        0.5964,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.008
+      ],
+      [
+        1,
+        0.008
+      ]
+    ],
+    "lip": {
+      "shape": "rolled",
+      "bead": 0.018
+    },
+    "base": {
+      "edge": 0.06,
+      "recess": 0
+    },
+    "floor": {
+      "height": 0.012,
+      "fillet": 0.05
+    }
+  },
+  "handle": {
+    "kind": "loop",
+    "path": [
+      [
+        0.56701,
+        0.88894
+      ],
+      [
+        0.81304,
+        0.87976
+      ],
+      [
+        0.90455,
+        0.73901
+      ],
+      [
+        0.9048,
+        0.68372
+      ],
+      [
+        0.84091,
+        0.54514
+      ],
+      [
+        0.68792,
+        0.42598
+      ],
+      [
+        0.57602,
+        0.38584
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.10101,
+        "width": 0.028,
+        "outer": 3,
+        "inner": 3
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.09025,
+        "width": 0.028,
+        "outer": 3,
+        "inner": 3
+      },
+      {
+        "s": 1,
+        "thickness": 0.11318,
+        "width": 0.028,
+        "outer": 3,
+        "inner": 3
+      }
+    ],
+    "fillet": {
+      "top": 0.005,
+      "bottom": 0.005
+    }
+  },
+  "surface": {
+    "outside": "#e4e5fa",
+    "inside": "#dedef0",
+    "rim": "#29398a",
+    "handle": "#d9daf3",
+    "base": "#e4e5fa",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            766,
+            678
+          ],
+          "r": 20
+        },
+        {
+          "name": "inside",
+          "at": [
+            766,
+            266
+          ],
+          "r": 20
+        },
+        {
+          "name": "rim",
+          "at": [
+            766,
+            478
+          ],
+          "r": 3
+        },
+        {
+          "name": "handle",
+          "at": [
+            113,
+            478
+          ],
+          "r": 5
+        }
+      ],
+      "note": "White enamel lit by the blue backdrop (a blue cast); the rolled rim is dark blue enamel, chipped to black iron in places."
+    }
+  },
+  "notes": [
+    "Sheet-metal wall (0.008), rolled bead rim (radius 0.018); the off-centre shot skews the rim ellipse, so the camera's principal point was fitted ([607, 441]).",
+    "The handle is a strip with rolled edges: modelled as a flat section 0.09-0.11 in its plane and 0.028 across.",
+    "The base radius was first pushed out by the outline fit (a false flare at h = 0); set back by hand and refitted."
+  ],
+  "doubts": [
+    "The real rim is dented and chipped (not modelled).",
+    "The strip handle's true section (two rolled edges with a groove between) is simplified to a flat superellipse."
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "schema": "mug-ref/1",
+  "id": "white-signature",
+  "why": "Strongly flared (conical) body, handle left and turned a little toward the camera, a close camera (strong perspective). The kind of V shape the app produces everywhere, but real here.",
+  "photo": {
+    "file": "eval/gold/photos/white-signature.jpg",
+    "mask": "eval/gold/masks/white-signature.png",
+    "marks": [],
+    "source": "https://commons.wikimedia.org/wiki/File:My_new_favorite_coffee_mug_(6177000733).jpg",
+    "license": "CC BY 2.0",
+    "credit": "William Neuheisel from DC, US",
+    "set": "eval/gold (verified mask)"
+  },
+  "camera": {
+    "elevationDeg": 4.45713,
+    "azimuthDeg": -95.31419,
+    "rollDeg": -1.32168,
+    "distance": 3.04267,
+    "scale": 962.14164,
+    "target": [
+      742.08092,
+      708.18166
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.34072,
+        0
+      ],
+      [
+        0.3395,
+        0.05
+      ],
+      [
+        0.34825,
+        0.2
+      ],
+      [
+        0.35338,
+        0.4
+      ],
+      [
+        0.37084,
+        0.6
+      ],
+      [
+        0.39819,
+        0.8
+      ],
+      [
+        0.43949,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.04
+      ],
+      [
+        1,
+        0.03
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.04,
+      "footWidth": 0.05,
+      "recess": 0.02,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.07,
+      "fillet": 0.05
+    }
+  },
+  "handle": {
+    "kind": "ear",
+    "path": [
+      [
+        0.40024,
+        0.8117
+      ],
+      [
+        0.51097,
+        0.89541
+      ],
+      [
+        0.66571,
+        0.82849
+      ],
+      [
+        0.71162,
+        0.7028
+      ],
+      [
+        0.61299,
+        0.51612
+      ],
+      [
+        0.42917,
+        0.35101
+      ],
+      [
+        0.3498,
+        0.25532
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.08509,
+        "width": 0.1,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.08024,
+        "width": 0.09,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 1,
+        "thickness": 0.07679,
+        "width": 0.1,
+        "outer": 2.4,
+        "inner": 2.6
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.025
+    }
+  },
+  "surface": {
+    "outside": "#c8cbd2",
+    "inside": "#c8cbd2",
+    "rim": "#c2c1c6",
+    "handle": "#c8cbd2",
+    "base": "#c8cbd2",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            850,
+            900
+          ],
+          "r": 20
+        },
+        {
+          "name": "rim",
+          "at": [
+            700,
+            200
+          ],
+          "r": 3
+        },
+        {
+          "name": "handle (shaded)",
+          "at": [
+            110,
+            500
+          ],
+          "r": 8
+        }
+      ],
+      "note": "Inside not visible. The handle reads #848383 in its own shade; same white glaze as the body."
+    }
+  },
+  "notes": [
+    "Close camera (3 heights), handle left and turned 5 degrees toward the camera; profile and handle from the gold outline."
+  ],
+  "doubts": [
+    "Rim seen nearly edge-on: lip and wall thickness not measurable, typical values.",
+    "Handle width not visible (0.09-0.10 assumed). The gold signature print is not modelled."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "about": "The closest mug/1 to the reference moomin-stripes-a (building/to-mug1.js). 'lost': what mug/1 cannot hold.",
+  "mug": {
+    "schema": "mug/1",
+    "body": {
+      "profile": [
+        0.3306,
+        0.3598,
+        0.3876,
+        0.3953,
+        0.4093,
+        0.423,
+        0.4356,
+        0.4476,
+        0.4588,
+        0.4697,
+        0.4823,
+        0.4939,
+        0.5039,
+        0.5117,
+        0.525,
+        0.5158
+      ],
+      "wall": 0.035,
+      "floor": 0.08,
+      "lip": "rounded",
+      "foot": {
+        "recess": 0.025,
+        "ring": 0.1815
+      }
+    },
+    "handle": {
+      "kind": "ear",
+      "path": [
+        [
+          0,
+          0.8281
+        ],
+        [
+          0.1815,
+          0.824
+        ],
+        [
+          0.3101,
+          0.6743
+        ],
+        [
+          0.2975,
+          0.4955
+        ],
+        [
+          0.1791,
+          0.3744
+        ],
+        [
+          0,
+          0.3466
+        ]
+      ],
+      "thickness": 0.0962,
+      "width": 0.1528
+    },
+    "surface": {
+      "outside": "#b35b51",
+      "inside": "#d7cabe",
+      "rim": "#d7cabe",
+      "handle": "#d7cabe",
+      "print": null
+    }
+  },
+  "lost": [
+    "wall thickness varies with height; mug/1 has one value",
+    "base edge radius 0.03: mug/1's builder uses a fixed chamfer",
+    "colour bands (stripes): mug/1 has one outside colour",
+    "unglazed base colour",
+    "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
+    "handle thickness and width vary along the handle: mug/1 has one of each",
+    "handle fillets into the wall",
+    "camera: perspective (distance 10.0 heights); the app assumes a distant camera"
+  ]
+}

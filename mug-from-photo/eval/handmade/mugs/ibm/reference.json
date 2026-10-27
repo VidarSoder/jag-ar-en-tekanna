@@ -1,0 +1,191 @@
+{
+  "schema": "mug-ref/1",
+  "id": "ibm",
+  "why": "Tall straight mug (height 1.4 x the rim's diameter) with an angular D handle that leaves the body low, level camera, white on white.",
+  "photo": {
+    "file": "eval/gold/photos/ibm.jpg",
+    "mask": "eval/gold/masks/ibm.png",
+    "marks": [],
+    "source": "https://commons.wikimedia.org/wiki/File:IBM_merchandising_coffee_mug_with_company_logo.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Pittigrilli",
+    "set": "eval/gold (verified mask)"
+  },
+  "camera": {
+    "elevationDeg": 1.65649,
+    "azimuthDeg": 90,
+    "rollDeg": -0.56256,
+    "distance": 6694.43907,
+    "scale": 1043.38795,
+    "target": [
+      555.31074,
+      582.83059
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.35415,
+        0
+      ],
+      [
+        0.35302,
+        0.1
+      ],
+      [
+        0.3587,
+        0.3
+      ],
+      [
+        0.36045,
+        0.5
+      ],
+      [
+        0.35848,
+        0.7
+      ],
+      [
+        0.36027,
+        0.9
+      ],
+      [
+        0.34678,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.045
+      ],
+      [
+        1,
+        0.04
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.4
+    },
+    "base": {
+      "edge": 0.02,
+      "footWidth": 0.05,
+      "recess": 0.02,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.07,
+      "fillet": 0.05
+    }
+  },
+  "handle": {
+    "kind": "d",
+    "path": [
+      [
+        0.35879,
+        0.75337
+      ],
+      [
+        0.43123,
+        0.81845
+      ],
+      [
+        0.62361,
+        0.78196
+      ],
+      [
+        0.63626,
+        0.6816
+      ],
+      [
+        0.61707,
+        0.36778
+      ],
+      [
+        0.55727,
+        0.20752
+      ],
+      [
+        0.44035,
+        0.13047
+      ],
+      [
+        0.35304,
+        0.09149
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.09567,
+        "width": 0.11,
+        "outer": 3,
+        "inner": 3
+      },
+      {
+        "s": 0.4,
+        "thickness": 0.07374,
+        "width": 0.11,
+        "outer": 3,
+        "inner": 3
+      },
+      {
+        "s": 1,
+        "thickness": 0.08674,
+        "width": 0.11,
+        "outer": 3,
+        "inner": 3
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.02
+    }
+  },
+  "surface": {
+    "outside": "#bbbcb6",
+    "inside": "#bbbcb6",
+    "rim": "#c9cbc1",
+    "handle": "#bfbfb1",
+    "base": "#bbbcb6",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            400,
+            867
+          ],
+          "r": 15
+        },
+        {
+          "name": "rim",
+          "at": [
+            533,
+            60
+          ],
+          "r": 3
+        },
+        {
+          "name": "handle",
+          "at": [
+            1240,
+            533
+          ],
+          "r": 6
+        }
+      ],
+      "note": "Inside not visible (level camera): taken as the outside's glaze."
+    }
+  },
+  "notes": [
+    "Level camera (1.7 degrees); profile and handle from the gold outline."
+  ],
+  "doubts": [
+    "The base sits in bubble wrap: the mask's bottom follows the wrap, so the model's base (h = 0) is where the wrap cuts it; the real mug is up to ~3 % taller.",
+    "Handle width across its plane (0.11) and the inside are not visible: assumed."
+  ]
+}

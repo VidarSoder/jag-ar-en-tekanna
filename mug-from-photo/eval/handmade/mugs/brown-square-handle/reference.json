@@ -1,0 +1,277 @@
+{
+  "schema": "mug-ref/1",
+  "id": "brown-square-handle",
+  "why": "Square, angular handle: a slab arm at the rim, a straight bar, a thick block below and the bar running on past it. Rounded-bottom body, level camera.",
+  "photo": {
+    "file": "eval/gold/photos/brown-square-handle.jpg",
+    "mask": "eval/gold/masks/brown-square-handle.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          536,
+          622
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_1630-2).jpg",
+    "license": "CC BY 4.0",
+    "credit": "Handcraft Pottery Limited; O C Stephens (New Zealander, b.1896, d.1980)",
+    "set": "eval/gold (verified mask)"
+  },
+  "camera": {
+    "elevationDeg": 4.5567,
+    "azimuthDeg": 90,
+    "rollDeg": 0.02064,
+    "distance": 17.58817,
+    "scale": 831.26246,
+    "target": [
+      538.00508,
+      1006.72869
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.30047,
+        0
+      ],
+      [
+        0.39025,
+        0.03
+      ],
+      [
+        0.43287,
+        0.06
+      ],
+      [
+        0.47089,
+        0.1
+      ],
+      [
+        0.5008,
+        0.2
+      ],
+      [
+        0.50454,
+        0.3
+      ],
+      [
+        0.50225,
+        0.45
+      ],
+      [
+        0.5003,
+        0.6
+      ],
+      [
+        0.49289,
+        0.75
+      ],
+      [
+        0.47821,
+        0.9
+      ],
+      [
+        0.4509,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.05
+      ],
+      [
+        1,
+        0.04
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.4
+    },
+    "base": {
+      "edge": 0.03,
+      "footWidth": 0.05,
+      "recess": 0.02,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.08,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "square",
+    "path": [
+      [
+        0.47518,
+        0.91573
+      ],
+      [
+        0.61848,
+        0.91766
+      ],
+      [
+        0.72831,
+        0.92027
+      ],
+      [
+        0.76382,
+        0.88584
+      ],
+      [
+        0.77611,
+        0.79958
+      ],
+      [
+        0.77616,
+        0.60639
+      ],
+      [
+        0.77161,
+        0.41967
+      ],
+      [
+        0.74511,
+        0.34751
+      ],
+      [
+        0.68799,
+        0.32445
+      ],
+      [
+        0.60225,
+        0.33228
+      ],
+      [
+        0.50436,
+        0.33609
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.11016,
+        "width": 0.11,
+        "outer": 4,
+        "inner": 4
+      },
+      {
+        "s": 0.3,
+        "thickness": 0.10311,
+        "width": 0.11,
+        "outer": 4,
+        "inner": 4
+      },
+      {
+        "s": 0.55,
+        "thickness": 0.09572,
+        "width": 0.11,
+        "outer": 4,
+        "inner": 4
+      },
+      {
+        "s": 1,
+        "thickness": 0.09981,
+        "width": 0.11,
+        "outer": 4,
+        "inner": 4
+      }
+    ],
+    "fillet": {
+      "top": 0.015,
+      "bottom": 0.015
+    },
+    "spurs": [
+      {
+        "path": [
+          [
+            0.4,
+            0.335
+          ],
+          [
+            0.6,
+            0.335
+          ],
+          [
+            0.775,
+            0.335
+          ]
+        ],
+        "thickness": 0.232,
+        "width": 0.11,
+        "outer": 6,
+        "inner": 6,
+        "endRound": 0.01
+      },
+      {
+        "path": [
+          [
+            0.768,
+            0.4
+          ],
+          [
+            0.765,
+            0.25
+          ],
+          [
+            0.76,
+            0.105
+          ]
+        ],
+        "thickness": 0.095,
+        "width": 0.11,
+        "outer": 4,
+        "inner": 4
+      }
+    ]
+  },
+  "surface": {
+    "outside": "#7b471e",
+    "inside": "#dfcc84",
+    "rim": "#dfcc84",
+    "handle": "#8c5d3a",
+    "base": "#7b471e",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            360,
+            820
+          ],
+          "r": 20
+        },
+        {
+          "name": "inside",
+          "at": [
+            560,
+            590
+          ],
+          "r": 4
+        },
+        {
+          "name": "handle",
+          "at": [
+            1170,
+            920
+          ],
+          "r": 6
+        }
+      ],
+      "note": "Brown outside, cream glaze inside and over the lip (seen at the rim and the chip)."
+    }
+  },
+  "notes": [
+    "Square handle: a swept main tube (slab arm at the rim, bar) plus two spurs: the thick block joining bar and body (0.23 tall) and the bar's tail running on below it."
+  ],
+  "doubts": [
+    "The handle's width across its plane (0.11) is assumed.",
+    "The chip at the rim is not modelled."
+  ]
+}

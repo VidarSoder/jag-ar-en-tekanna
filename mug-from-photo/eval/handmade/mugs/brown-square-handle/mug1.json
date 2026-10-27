@@ -1,0 +1,80 @@
+{
+  "about": "The closest mug/1 to the reference brown-square-handle (building/to-mug1.js). 'lost': what mug/1 cannot hold.",
+  "mug": {
+    "schema": "mug/1",
+    "body": {
+      "profile": [
+        0.3005,
+        0.4406,
+        0.4871,
+        0.5008,
+        0.5044,
+        0.5043,
+        0.5032,
+        0.502,
+        0.5015,
+        0.5003,
+        0.4978,
+        0.4941,
+        0.4895,
+        0.4834,
+        0.4704,
+        0.4509
+      ],
+      "wall": 0.045,
+      "floor": 0.08,
+      "lip": "rounded",
+      "foot": {
+        "recess": 0.02,
+        "ring": 0.1664
+      }
+    },
+    "handle": {
+      "kind": "square",
+      "path": [
+        [
+          0,
+          0.9159
+        ],
+        [
+          0.2202,
+          0.924
+        ],
+        [
+          0.2852,
+          0.7534
+        ],
+        [
+          0.2752,
+          0.5332
+        ],
+        [
+          0.2168,
+          0.3325
+        ],
+        [
+          0,
+          0.3361
+        ]
+      ],
+      "thickness": 0.0992,
+      "width": 0.11
+    },
+    "surface": {
+      "outside": "#7b471e",
+      "inside": "#dfcc84",
+      "rim": "#dfcc84",
+      "handle": "#8c5d3a",
+      "print": null
+    }
+  },
+  "lost": [
+    "wall thickness varies with height; mug/1 has one value",
+    "base edge radius 0.03: mug/1's builder uses a fixed chamfer",
+    "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
+    "handle thickness and width vary along the handle: mug/1 has one of each",
+    "handle fillets into the wall",
+    "handle path: 11 points, mug/1 holds 4-8 (resampled to 6)",
+    "camera: perspective (distance 17.6 heights); the app assumes a distant camera"
+  ]
+}

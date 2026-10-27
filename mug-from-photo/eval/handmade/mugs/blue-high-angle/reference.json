@@ -1,0 +1,204 @@
+{
+  "schema": "mug-ref/1",
+  "id": "blue-high-angle",
+  "why": "High camera angle (about 36 degrees), a near-cylindrical Corning mug with a big D handle turned toward the camera; tests tilt and handle turn.",
+  "photo": {
+    "file": "eval/gold/photos/blue-high-angle.jpg",
+    "mask": "eval/gold/masks/blue-high-angle.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          600,
+          408
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Vintage_CORNING_Coffee_Mug.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Quercus acuta",
+    "set": "eval/gold (verified mask)"
+  },
+  "camera": {
+    "elevationDeg": 35.59193,
+    "azimuthDeg": 57.06416,
+    "rollDeg": -0.55016,
+    "distance": null,
+    "scale": 622.20142,
+    "target": [
+      595.40935,
+      494.07744
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.37886,
+        0
+      ],
+      [
+        0.36218,
+        0.05
+      ],
+      [
+        0.37894,
+        0.2
+      ],
+      [
+        0.40321,
+        0.4
+      ],
+      [
+        0.42256,
+        0.6
+      ],
+      [
+        0.44405,
+        0.8
+      ],
+      [
+        0.47843,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.05
+      ],
+      [
+        1,
+        0.05895
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.04,
+      "footWidth": 0.05,
+      "recess": 0.02,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.08,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "d",
+    "path": [
+      [
+        0.43768,
+        0.72377
+      ],
+      [
+        0.66054,
+        0.84902
+      ],
+      [
+        0.78987,
+        0.78809
+      ],
+      [
+        0.84948,
+        0.61222
+      ],
+      [
+        0.75451,
+        0.35449
+      ],
+      [
+        0.52628,
+        0.20164
+      ],
+      [
+        0.38715,
+        0.10451
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.12258,
+        "width": 0.17741,
+        "outer": 2.6,
+        "inner": 3
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.05938,
+        "width": 0.16376,
+        "outer": 2.6,
+        "inner": 3
+      },
+      {
+        "s": 1,
+        "thickness": 0.09972,
+        "width": 0.17741,
+        "outer": 2.6,
+        "inner": 3
+      }
+    ],
+    "fillet": {
+      "top": 0.03,
+      "bottom": 0.03
+    }
+  },
+  "surface": {
+    "outside": "#ceecf1",
+    "inside": "#d2edf1",
+    "rim": "#ceecf1",
+    "handle": "#ceecf1",
+    "base": "#ceecf1",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            550,
+            550
+          ],
+          "r": 20
+        },
+        {
+          "name": "inside",
+          "at": [
+            600,
+            130
+          ],
+          "r": 8
+        },
+        {
+          "name": "rim (shaded)",
+          "at": [
+            600,
+            440
+          ],
+          "r": 3
+        },
+        {
+          "name": "handle (shaded)",
+          "at": [
+            995,
+            470
+          ],
+          "r": 6
+        }
+      ],
+      "note": "One pale blue glaze throughout; the lip's front and the handle's sides read darker only from shading."
+    }
+  },
+  "notes": [
+    "Camera about 36 degrees above; the fit preferred a distant (orthographic) camera; handle turned about 33 degrees toward the camera (azimuth 57).",
+    "The base radius was first pushed out by the outline fit (a false flare at h = 0, from rows where the base ellipse runs flat); set back by hand and refitted."
+  ],
+  "doubts": [
+    "The handle's broad flat top, which widens into the wall below the rim, is only approximated by a swept tube with one cross-section (the weakest part of this model).",
+    "The inside is full of coffee: the inside colour is read from the strip above the coffee."
+  ]
+}

@@ -8,3 +8,6 @@ mug-from-photo/eval/out/
 mug-from-photo/training/data/
 mug-from-photo/dist/
 .DS_Store
+
+# hand-made reference mugs: the check pictures are made again by eval/handmade/make-mug.mjs
+mug-from-photo/eval/handmade/mugs/*/*.png
