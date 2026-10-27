@@ -100,7 +100,14 @@ a { color: inherit; }
    in the bottom-left slot over the model, and a click expands it beside the model to
    compare. It fits its box at its own proportions (--ar); moving between the three places
    is one transform (main.js, flip). */
-.photo { position: absolute; inset: 60px 24px 28px calc(var(--card) + 32px); display: grid; place-items: center; pointer-events: none; container-type: size; }
+/* Its box is fixed and kept clear of every control: on wide stages between two equal side
+   rails (the left one holds the slot and its two buttons, the right one the download), so
+   it stays centred; on tall stages above the bottom row. The photo fits inside at its own
+   proportions and can never grow past it. The controls are drawn above it (z-index), so
+   even the flight into the corner passes under the buttons, not over them. */
+.view { --rail: max(var(--card), 198px); }
+.photo { position: absolute; inset: 64px calc(14px + var(--rail) + 16px) 24px; display: grid; place-items: center; pointer-events: none; container-type: size; z-index: 1; }
+.slot, .photo-actions, .save, .status, .notice, .hint, .spec { z-index: 2; }
 .photo[hidden] { display: none; }
 .frame { position: relative; display: block; width: min(100cqw, 100cqh * var(--ar, 1)); aspect-ratio: var(--ar, 1); padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: none; box-shadow: 0 10px 40px rgb(0 0 0 / 0.14); transform-origin: 0 0; }
 .frame:disabled { cursor: default; }
@@ -116,7 +123,7 @@ a { color: inherit; }
 
 /* The verdict, as in the app that told hot dogs from not hot dogs: Mugg! or Inte mugg!, stamped
    onto the upper part of the photo, well clear of the progress bar and the message card. */
-.stamp { position: absolute; left: 50%; top: 30%; display: flex; align-items: center; gap: 9px; padding: 7px 18px 7px 7px; border-radius: 999px; color: #fff; font-size: 19px; font-weight: 750; letter-spacing: -0.01em; box-shadow: 0 10px 28px rgb(0 0 0 / 0.25), 0 0 0 4px rgb(255 255 255 / 0.85); opacity: 0; transform: translate(-50%, -50%) rotate(-7deg) scale(1.35); transition: opacity 0.18s, transform 0.32s cubic-bezier(0.2, 1.3, 0.4, 1); pointer-events: none; z-index: 2; }
+.stamp { position: absolute; left: 50%; top: 30%; display: flex; align-items: center; gap: 9px; padding: 7px 18px 7px 7px; border-radius: 999px; color: #fff; font-size: 19px; font-weight: 750; letter-spacing: -0.01em; box-shadow: 0 10px 28px rgb(0 0 0 / 0.25), 0 0 0 4px rgb(255 255 255 / 0.85); opacity: 0; transform: translate(-50%, -50%) rotate(-7deg) scale(1.35); transition: opacity 0.18s, transform 0.32s cubic-bezier(0.2, 1.3, 0.4, 1); pointer-events: none; z-index: 3; }
 .stamp.show { opacity: 1; transform: translate(-50%, -50%) rotate(-7deg) scale(1); }
 .stamp.yes { background: #1a7f37; } /* dark enough for white text (4.5:1) */
 .stamp.no { background: #c42b1c; }
@@ -125,9 +132,12 @@ a { color: inherit; }
 .stamp.no b { color: #c42b1c; }
 
 /* How fast: the seconds from photo to 3D, large. */
-.spec { position: absolute; left: 20px; top: 16px; display: grid; gap: 2px; opacity: 0; transform: translateY(-4px); transition: opacity 0.4s, transform 0.4s; pointer-events: none; }
+.spec { position: absolute; left: 20px; top: 16px; display: grid; gap: 2px; opacity: 0; transform: translateY(-4px); transition: opacity 0.4s 0.25s, transform 0.4s 0.25s; pointer-events: none; }
 .spec.on { opacity: 1; transform: none; }
-.view:has(.status.on) .spec { opacity: 0; } /* the loading bar and the seconds never show at once */
+/* The loading bar and the seconds never show at once (on phones they share a place): the
+   seconds leave at once and the bar comes just after; the seconds return once it has gone. */
+.view:has(.status.on) .spec, .busy .spec.on { opacity: 0; transition: opacity 0.1s, transform 0.1s; }
+.status.on { transition-delay: 0.1s; }
 .spec strong { font: 400 clamp(26px, 2.6vw, 34px)/1.05 var(--display); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .spec span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
@@ -168,9 +178,11 @@ a { color: inherit; }
 .compare .frame { cursor: zoom-out; }
 .compare .photo { inset: 76px calc(50% + 8px) 28px 24px; }
 .compare #viewer { left: 50%; width: 50%; }
-/* The photo being read keeps clear of the slot: beside it on wide stages, above it on tall ones. */
-@container view (max-aspect-ratio: 1/1) {
-  .photo { inset: 60px 24px calc(var(--card) + 28px); }
+/* Tall and near-square stages: the photo's two buttons stand beside its slot, and the photo
+   above that row. (Below 4:3 this gives a near-square photo more room than the side rails.) */
+@container view (max-aspect-ratio: 4/3) {
+  .photo { inset: 64px 24px calc(14px + var(--card) + 16px); }
+  .photo-actions { left: calc(14px + var(--card) + 10px); bottom: 14px; }
 }
 @container view (max-aspect-ratio: 1/1) {
   .compare .photo { inset: 76px 24px calc(50% + 8px); }

@@ -23,6 +23,16 @@
         "mug-from-photo"
       ],
       "port": 8790
+    },
+    {
+      "name": "mug-from-photo-dist",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "mug-from-photo/dev-server.py",
+        "8766",
+        "--dist"
+      ],
+      "port": 8766
     }
   ]
 }
