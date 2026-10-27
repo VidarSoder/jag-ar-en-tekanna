@@ -117,3 +117,30 @@ Measured per stage (machine under heavy load, so absolute numbers are high): cut
 - Restarted 08:02 (`training/data/night3.log`), GPU jobs one at a time: teacher on the
   rest of Openverse and the real photos (~1 h), DeepSeek reviews beside it, cut-out v3,
   synthetic photos 6736–17999, reading r3. Expect it done in the afternoon.
+
+## 2026-10-27 afternoon: where it stands
+
+Running unattended (each detached in its own session, logs in `training/data/`):
+- `v4.log`: cut-out v4 on the 411 cleaned labels (4000 steps; slow, the Mac swaps). It scores
+  itself on the gold set at the end (`eval/run-gold.mjs --cutout-dir ... --record`). Adopt it
+  (`export-js.py v4`) only if it beats v1 on the harness, then check `--app`.
+- `synth-v3.log`: 6000 synthetic photos drawn as the catalog's kinds (seeds 18000-23999), then
+  `synth/targets.mjs`.
+- `reading-r3.log`: waits for both, then trains reading r3 (kind output, real photos for kind
+  and handle side) and scores it on YCB (`eval-reading.py`).
+
+Next, in order:
+1. When r3 is done: export it (`export-reading.py reading-r3`), check its profile on the ten
+   reference mugs (the Moomin first: the learned model read it at 0.79/0.89/0.94 of the rim where
+   the real mug is 0.84/0.87/0.93, while the fit reads 0.51; but r1 was badly wrong on
+   white-signature), and if reliable let its profile shape straight-walled mugs in the reader,
+   checked on gold (`run-gold.mjs --app --learned`), YCB and `eval/handmade/scoring/score-app.mjs --learned`.
+2. Measure the speed of the fit pool (five fits side by side) once the GPU is free.
+3. Re-run Lighthouse once (the user wants it at most daily, or before shipping).
+
+Done today (all pushed; live at https://kopp-e2j.pages.dev via Cloudflare Pages, project
+"kopp", building on every push to main): WebGPU cut-out and reading model, print in the
+shader, shading after the mug appears, learned tilt as the fit's start, straight walls with a
+heel, pinhole perspective, parallel fits, the page's new header/menu/footer and download menu,
+the catalog (64 types, 24 makers, 73 sourced products), labels re-reviewed with types (372
+accepted), ten hand-made reference mugs (the Moomins at Teema's real size, with lens distortion).
