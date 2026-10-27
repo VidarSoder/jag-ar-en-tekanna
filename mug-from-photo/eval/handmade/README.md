@@ -30,7 +30,7 @@ eval/handmade/
 ├── measuring/              the hand measurement tools
 │   ├── grid.mjs                a photo crop with a labelled pixel grid (and the mask's outline) to read positions off
 │   ├── colours.mjs             glaze colours from hand-picked spots (--show draws them on the photo)
-│   ├── fit.mjs                 refines camera, profile, lip and handle against the verified mask; check picture
+│   ├── fit.mjs                 refines camera, profile (or a straight wall: cylinder/cone), lip and handle against the mask
 │   ├── nelder-mead.js          the optimiser fit.mjs uses
 │   └── context.js              loading a reference with its photo and mask; IoU
 ├── scoring/
@@ -65,15 +65,15 @@ Wrap long runs in `time-tracking/bin/timelog run --activity "mug-from-photo: han
 
 | id | why | photo | handle | IoU |
 |---|---|---|---|---|
-| moomin-stripes-a | the app's first example; Arabia Moomin 0.3 l (known 80 x 80 mm); ear-shaped flattened white handle | gold | right | 98.6 % |
-| moomin-grass-green | the app's other Moomin example; same Arabia blank, close camera at rim height | app example, mask drawn here | right | 97.8 % |
+| moomin-stripes-a | the app's first example; Arabia Moomin 0.3 l on Iittala's Teema shape (81 mm tall, 83 mm rim, 110-112 mm with handle); ear-shaped flattened white handle | gold | right | 97.5 % |
+| moomin-grass-green | the app's other Moomin example; same Arabia blank and the same measured body, close camera at mid-height | app example, mask drawn here | right | 98.3 % |
 | ibm | tall straight body, angular D handle, level camera | gold | right | 97.1 % |
 | white-signature | strongly flared (conical) body, close camera | gold | left | 98.2 % |
 | mustard-tall | bellied egg body on a narrow round base, strap handle | gold | left | 98.1 % |
 | diner-shadow | diner mug: waisted, thick wall and lip, chunky D handle, heavy fillets | gold | right | 98.2 % |
 | enamel-blue-rim | enamel camping mug: sheet wall, rolled blue bead rim, strip handle, off-centre shot | gold | left | 98.7 % |
 | brown-square-handle | square handle: slab arm, bar, thick block and a tail below it | gold | right | 96.8 % |
-| blue-high-angle | high camera (36 degrees), handle turned 33 degrees toward the camera | gold | right | 96.8 % |
+| blue-high-angle | high camera (36 degrees), handle turned 33 degrees toward the camera | gold | right | 96.9 % |
 | white-on-white | small tulip (espresso/cappuccino) cup, round fat C handle | gold | right | 97.5 % |
 
 IoU: our model rendered through the measured camera at the photo's full size, against the
@@ -112,8 +112,9 @@ white-on-white is the nearest shape.
    in shade and is visibly the same glaze as another, e.g. most handles, it takes that glaze).
    Every choice and its spot is in `surface.seen` and the reference's `notes` and `doubts`.
 
-Real size: only the Arabia Moomin mug's is known (80 x 80 mm; we measure rim diameter /
-height 1.03). The other GLBs are scaled to 100 mm tall.
+Real size: only the Moomin mugs' is known (Teema 0.3 l, catalog/products.json: 81 mm tall,
+83 mm rim, 110-112 mm with the handle; our model gives 109 mm with the handle). The other GLBs
+are scaled to 100 mm tall.
 
 ## The mug-ref/1 format (superset of mug/1)
 
@@ -140,27 +141,54 @@ handle's turn, roll, principal point) and hand marks.
 - the camera: perspective (5 of 10 photos are close shots, 2.7-10 heights away), a handle
   turned toward the camera (3 of 10, by 21-33 degrees), an off-centre principal point.
 
+## Straight walls: the two Moomins and blue-high-angle (redone after review, 2026-10-27)
+
+Review of the 3D models: a Moomin cup "doesn't bend in", it is Teema's straight shape, and
+blue-high-angle is probably a cylinder made odd by the high camera. The first models had a
+free profile (13 and 7 points) that curved in toward the base. `fit.mjs cylinder` now fits a
+straight-walled body (one radius, base edge rounding, lip) together with the camera, so the
+camera's distance and tilt have to explain the outline; `--cone` lets the straight wall slope.
+
+| mug | free profile (before) | true cylinder, best | straight sloped wall (now) | camera now |
+|---|---|---|---|---|
+| moomin-stripes-a | 98.6 % | 90.5 % (rim fixed at Teema's 83 mm; distance swept 1.2-20 heights; the fit pushed the base rounding to 0.2 to fake the narrowing) | 97.5 % | tilt 17.9, 5.7 heights away |
+| moomin-grass-green | 97.8 % | 90.9 % | 98.3 % (the same body) | tilt -2.0, 2.5 heights away, principal point free (a crop) |
+| blue-high-angle | 96.8 % | 94.0 % (free camera chose 20 heights; 93.9 % or less held at 1.2-6) | 96.9 % | tilt 35.6, distant |
+
+A true cylinder cannot fit any of the three, so they were not forced into one. Perspective
+cannot make a cylinder look this tapered: in moomin-stripes-a the rim is 1.55 times as wide
+as the base, which would need the rim about half a mug height from the lens (and a much
+rounder rim ellipse than the photo's); in moomin-grass-green the camera sits level with the
+mug's middle, so there is no up-down perspective at all, and the edges still lean the same
+way. So the bodies are now straight but sloped: no bend anywhere, a rounded base edge
+(Moomin 0.086, 7 mm), a slightly rounded lip (Moomin 2.2 mm at the rim from the inner-rim
+mark, 3.4 mm lower down from Teema's 254 g). Moomin: 60 mm across at the base, 83 mm at the
+rim; blue-high-angle: base/rim 0.76. By eye, the rim's inner and outer ellipses and the base
+contour sit on the photo in all three (check pictures in eval/out/handmade/). If the real
+mugs are cylinders after all, the photos carry a distortion this camera model doesn't have
+(e.g. a wide-angle lens's own distortion); that is the remaining doubt.
+
 ## Baseline: the app against the references (2026-10-27, `scoring/baseline.json`)
 
 The page's own reading (read-mug.js, shipped cut-out model, the reader's working size):
 
 | id | read | tilt app / ref | profile err | taper (base/rim) app / ref | handle path err | thick x | width x | ΔE out / in / handle | IoU vs mask (ref's) |
 |---|---|---|---|---|---|---|---|---|---|
-| moomin-stripes-a | yes | 16.0 / 16.6 | 5.3 % | 0.51 / 0.64 | 0.026 | 1.07 | 0.91 | 29 / 1 / 1 | 95.4 % (98.6) |
-| moomin-grass-green | yes, no handle | 17.4 / -3.5 | 6.1 % | 0.82 / 0.64 | - | - | - | 4 / 92 / 45 | 83.6 % (97.8) |
+| moomin-stripes-a | yes | 16.0 / 17.9 | 5.0 % | 0.51 / 0.72 | 0.027 | 1.12 | 0.91 | 29 / 1 / 1 | 95.4 % (97.5) |
+| moomin-grass-green | yes, no handle | 17.4 / -2.0 | 3.6 % | 0.82 / 0.72 | - | - | - | 4 / 92 / 45 | 83.6 % (98.3) |
 | ibm | refused | - | - | - | - | - | - | - | 0 (97.1) |
 | white-signature | yes | 2.5 / 4.5 | 3.8 % | 0.62 / 0.78 | 0.057 | 0.87 | 1.02 | 0 / 6 / 6 | 94.4 % (98.2) |
 | mustard-tall | yes | 15.1 / 18.2 | 4.8 % | 0.53 / 0.52 | 0.019 | 1.28 | 1.28 | 2 / 1 / 33 | 95.3 % (98.1) |
 | diner-shadow | yes | 8.5 / 20.1 | 20.4 % | 0.41 / 0.88 | 0.086 | 0.95 | 1.04 | 32 / 3 / 32 | 94.0 % (98.2) |
 | enamel-blue-rim | yes | 30.0 / 28.2 | 4.4 % | 0.92 / 0.95 | 0.036 | 1.17 | 5.36 | 4 / 1 / 3 | 95.3 % (98.7) |
 | brown-square-handle | yes | 19.6 / 4.6 | 38.6 % | 1.02 / 0.67 | 0.115 | 1.39 | 1.69 | 9 / 22 / 8 | 89.1 % (96.8) |
-| blue-high-angle | yes | 43.4 / 35.6 | 3.0 % | 0.79 / 0.79 | 0.141 | 1.24 | 0.74 | 1 / 90 / 1 | 92.3 % (96.8) |
+| blue-high-angle | yes | 43.4 / 35.6 | 1.5 % | 0.79 / 0.76 | 0.142 | 1.24 | 0.75 | 1 / 90 / 1 | 92.3 % (96.9) |
 | white-on-white | yes | 30.1 / 27.4 | 2.5 % | 0.64 / 0.59 | 0.102 | 1.25 | 1.14 | 1 / 13 / 2 | 88.5 % (97.5) |
 
-Means over the 9 read: tilt error 7.3 degrees, profile error 9.9 % of the rim radius, handle
-path 0.073 of the height, thickness x1.15, width x1.65, ΔE outside 9 / inside 26 / rim 33 /
-handle 15; silhouette IoU 82.8 % over all ten (the references: 97.8 %), app vs reference
-silhouette 91.5 %. Profile error and taper compare the shapes in the mug's own units, so a
+Means over the 9 read: tilt error 7.3 degrees, profile error 9.4 % of the rim radius, handle
+path 0.073 of the height, thickness x1.16, width x1.65, ΔE outside 9 / inside 26 / rim 33 /
+handle 15; silhouette IoU 82.8 % over all ten (the references: 97.7 %), app vs reference
+silhouette 91.6 %. Profile error and taper compare the shapes in the mug's own units, so a
 wrong tilt that the outline hides (diner, brown) shows up here even when the IoU looks fine.
 
 ## Residual doubts (per mug in each reference's `doubts`)

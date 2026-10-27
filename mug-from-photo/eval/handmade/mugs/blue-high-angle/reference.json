@@ -20,45 +20,33 @@
     "set": "eval/gold (verified mask)"
   },
   "camera": {
-    "elevationDeg": 35.59193,
-    "azimuthDeg": 57.06416,
-    "rollDeg": -0.55016,
-    "distance": null,
-    "scale": 622.20142,
+    "elevationDeg": 35.59734,
+    "azimuthDeg": 56.94022,
+    "rollDeg": -0.31688,
+    "distance": 9934.39653,
+    "scale": 619.13907,
     "target": [
-      595.40935,
-      494.07744
+      596.52447,
+      494.35425
     ],
     "targetHeight": 0.5
   },
   "body": {
     "outer": [
       [
-        0.37886,
+        0.36398,
         0
       ],
       [
-        0.36218,
-        0.05
+        0.40282,
+        0.33333
       ],
       [
-        0.37894,
-        0.2
+        0.44167,
+        0.66667
       ],
       [
-        0.40321,
-        0.4
-      ],
-      [
-        0.42256,
-        0.6
-      ],
-      [
-        0.44405,
-        0.8
-      ],
-      [
-        0.47843,
+        0.48052,
         1
       ]
     ],
@@ -69,7 +57,7 @@
       ],
       [
         1,
-        0.05895
+        0.07263
       ]
     ],
     "lip": {
@@ -77,7 +65,7 @@
       "squareness": 2.2
     },
     "base": {
-      "edge": 0.04,
+      "edge": 0.00502,
       "footWidth": 0.05,
       "recess": 0.02,
       "footEdge": 0.01
@@ -91,53 +79,53 @@
     "kind": "d",
     "path": [
       [
-        0.43768,
-        0.72377
+        0.44821,
+        0.72283
       ],
       [
-        0.66054,
-        0.84902
+        0.65549,
+        0.85051
       ],
       [
-        0.78987,
-        0.78809
+        0.78952,
+        0.78736
       ],
       [
-        0.84948,
-        0.61222
+        0.84987,
+        0.62278
       ],
       [
-        0.75451,
-        0.35449
+        0.7542,
+        0.35495
       ],
       [
-        0.52628,
-        0.20164
+        0.52934,
+        0.20267
       ],
       [
-        0.38715,
-        0.10451
+        0.37865,
+        0.12591
       ]
     ],
     "section": [
       {
         "s": 0,
-        "thickness": 0.12258,
-        "width": 0.17741,
+        "thickness": 0.12053,
+        "width": 0.17464,
         "outer": 2.6,
         "inner": 3
       },
       {
         "s": 0.5,
-        "thickness": 0.05938,
-        "width": 0.16376,
+        "thickness": 0.06059,
+        "width": 0.1612,
         "outer": 2.6,
         "inner": 3
       },
       {
         "s": 1,
-        "thickness": 0.09972,
-        "width": 0.17741,
+        "thickness": 0.0922,
+        "width": 0.17464,
         "outer": 2.6,
         "inner": 3
       }
@@ -194,11 +182,12 @@
     }
   },
   "notes": [
-    "Camera about 36 degrees above; the fit preferred a distant (orthographic) camera; handle turned about 33 degrees toward the camera (azimuth 57).",
-    "The base radius was first pushed out by the outline fit (a false flare at h = 0, from rows where the base ellipse runs flat); set back by hand and refitted."
+    "Body redone 2026-10-27 (review: 'probably a cylinder; the high camera makes it look odd'): constrained to a straight wall. A true cylinder cannot explain the outline: best IoU 94.0 % with the camera free (it chose 20 heights away) and 93.9 % or less with the distance held at 1.2-6 heights, against 96.9 % for a straight sloped wall (radius 0.364 at the base, 0.481 at the rim) seen by a distant camera. Up close from 36 degrees above, the rim would also have to look much rounder than the photo's rim ellipse.",
+    "Camera about 36 degrees above, distant; handle turned about 33 degrees toward the camera (azimuth 57); lip from the inner-rim mark (0.073)."
   ],
   "doubts": [
-    "The handle's broad flat top, which widens into the wall below the rim, is only approximated by a swept tube with one cross-section (the weakest part of this model).",
+    "The photo says the body tapers (base/rim 0.76); if the real mug is a cylinder, the photo has distortion this camera model doesn't have (a wide-angle lens' own distortion).",
+    "The handle's broad flat top, which widens into the wall below the rim, is only approximated by a swept tube.",
     "The inside is full of coffee: the inside colour is read from the strip above the coffee."
   ]
 }

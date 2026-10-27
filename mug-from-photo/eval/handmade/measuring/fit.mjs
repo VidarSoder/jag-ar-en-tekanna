@@ -13,6 +13,8 @@
 //              handle's side; --azimuth also turns the handle toward or away from the camera,
 //              --width scales its width: only seen from well above or turned)
 //   lip        the wall's thickness at the rim, from the inner-rim-front mark
+//   cylinder   a straight-walled body (one radius, base edge rounding) with the camera fitted to
+//              explain the outline (perspective); --radius R fixes the radius (known size)
 // --principal lets the camera's optical axis sit off the mug (off-centre shots).
 // --write saves the reference; --check writes eval/out/handmade/<id>.png (photo, outlines: green the
 // verified mask, magenta our model's outline, rim and handle edges).
@@ -33,7 +35,7 @@ import { nelderMead } from "./nelder-mead.js";
 const args = process.argv.slice(2);
 const id = args[0];
 const opt = (name, d) => (args.includes(name) ? Number(args[args.indexOf(name) + 1]) : d);
-const steps = args.slice(1).filter((a, i, all) => !a.startsWith("--") && !["--res", "--iter", "--rounds"].includes(all[i - 1]));
+const steps = args.slice(1).filter((a, i, all) => !a.startsWith("--") && !["--res", "--iter", "--rounds", "--radius", "--distance"].includes(all[i - 1]));
 const ref = loadRef(id);
 const ctx = loadPhoto(ref, 1);
 const k = opt("--res", 640) / Math.max(...ctx.full);
@@ -80,6 +82,81 @@ async function fitCamera(persp) {
   }
   ref.camera = unpack(best.x);
   console.log(`camera${persp ? "+persp" : ""}: IoU ${(100 * before).toFixed(2)}% -> ${(100 * (1 - best.value)).toFixed(2)}%  tilt ${ref.camera.elevationDeg.toFixed(2)}°  scale ${ref.camera.scale.toFixed(1)}  roll ${ref.camera.rollDeg.toFixed(2)}°  distance ${ref.camera.distance?.toFixed(2) ?? "∞"}${ref.camera.principal ? `  principal [${ref.camera.principal.map((v) => v.toFixed(0)).join(", ")}]` : ""}`);
+}
+
+// A cylinder: the body is a straight wall of one radius (only the base's edge rounding and
+// the lip may deviate), and the camera (tilt, distance, position, roll) must explain the
+// outline. Fitted together on silhouette IoU (+ hand marks). --radius R fixes the radius
+// (a known real size); otherwise it is fitted too. Handle joints follow the wall.
+async function fitCylinder() {
+  const fixed = args.includes("--radius") ? Number(args[args.indexOf("--radius") + 1]) : null;
+  const pp = args.includes("--principal");
+  const c0 = ref.camera;
+  if (pp && !c0.principal) c0.principal = [ctx.full[0] / 2, ctx.full[1] / 2];
+  // --distance D starts (and with --fix-distance keeps) the camera D mug heights away.
+  if (args.includes("--distance")) c0.distance = Number(args[args.indexOf("--distance") + 1]);
+  const fixD = args.includes("--fix-distance");
+  const R0 = fixed ?? ref.body.outer.reduce((a, p) => a + p[0], 0) / ref.body.outer.length;
+  // --cone: a straight but sloped wall (two radii, base and rim), still no bend.
+  const cone = args.includes("--cone");
+  const R0b = ref.body.outer.find((p) => p[1] >= 0.15)?.[0] ?? ref.body.outer[0][0];
+  const shape = (R, e, Rb = R) => {
+    const r = JSON.parse(JSON.stringify(ref));
+    r.body.outer = [0, 1 / 3, 2 / 3, 1].map((h) => [Rb + (R - Rb) * h, h]);
+    r.body.base = { ...r.body.base, edge: e };
+    if (r.handle) for (const i of [0, r.handle.path.length - 1]) r.handle.path[i][0] = Rb + (R - Rb) * r.handle.path[i][1];
+    return r;
+  };
+  const pack = (c) => [c.elevationDeg, Math.log(c.scale), c.target[0], c.target[1], c.rollDeg ?? 0, 1 / (c.distance ?? 1e9), ...(pp ? c.principal : []), ...(cone ? [R0b - 0.1 * (ref.body.outer.at(-1)[0] - R0b)] : []), ...(fixed ? [] : [cone ? ref.body.outer.at(-1)[0] : R0]), Math.log(ref.body.base.edge ?? 0.03)];
+  const unpack = (x) => {
+    const n = x.length, e = Math.exp(x[n - 1]), R = fixed ?? x[n - 2], Rb = cone ? x[fixed ? n - 2 : n - 3] : R;
+    return { Rb, cam: { ...c0, elevationDeg: x[0], scale: Math.exp(x[1]), target: [x[2], x[3]], rollDeg: x[4], distance: x[5] > 1e-4 ? 1 / x[5] : null, ...(pp ? { principal: [x[6], x[7]] } : {}) }, R, e };
+  };
+  const cost = async (x) => {
+    const u = unpack(x);
+    if (x[5] < 0 || u.e < 0.004 || u.e > 0.2) return 1;
+    const r = shape(u.R, u.e, u.Rb);
+    const mesh = await buildReference(r, FAST);
+    const saved = ref.body; ref.body = r.body;
+    const pen = markPenalty(u.cam);
+    ref.body = saved;
+    return 1 - score(mesh, u.cam) + pen;
+  };
+  // Nelder-Mead wants a synchronous f: evaluate through a small cache filled in a loop.
+  const x0 = pack(c0);
+  const px = 1 / k;
+  const steps = [1.5, 0.02, 4 * px, 4 * px, 0.6, fixD ? 0 : 0.03, ...(pp ? [60, 60] : []), ...(cone ? [0.01] : []), ...(fixed ? [] : [0.01]), 0.3];
+  let best = { x: x0, value: await cost(x0) };
+  const before = 1 - best.value;
+  for (const sc of [1, 0.4, 0.15]) best = await nelderMeadAsync(cost, best.x, steps.map((v) => v * sc), opt("--iter", 160));
+  const u = unpack(best.x);
+  Object.assign(ref, shape(u.R, u.e, u.Rb));
+  ref.camera = u.cam;
+  console.log(`${cone ? "cone" : "cylinder"}: IoU ${(100 * before).toFixed(2)}% -> ${(100 * (1 - best.value)).toFixed(2)}%  radius ${u.R.toFixed(4)}${fixed ? " (fixed)" : ""}${cone ? `  base radius ${u.Rb.toFixed(4)}` : ""}  base edge ${u.e.toFixed(4)}  tilt ${u.cam.elevationDeg.toFixed(2)}°  distance ${u.cam.distance?.toFixed(2) ?? "∞"}  roll ${u.cam.rollDeg.toFixed(2)}°${u.cam.principal ? `  principal [${u.cam.principal.map((v) => v.toFixed(0)).join(", ")}]` : ""}`);
+}
+
+async function nelderMeadAsync(f, x0, steps, iterations) {
+  const n = x0.length;
+  let simplex = [x0.slice(), ...x0.map((_, i) => { const x = x0.slice(); x[i] += steps[i]; return x; })];
+  let values = [];
+  for (const x of simplex) values.push(await f(x));
+  for (let it = 0; it < iterations; it++) {
+    const order = values.map((v, i) => i).sort((a, b) => values[a] - values[b]);
+    simplex = order.map((i) => simplex[i]); values = order.map((i) => values[i]);
+    if (Math.abs(values[n] - values[0]) < 1e-6) break;
+    const c = Array.from({ length: n }, (_, j) => simplex.slice(0, n).reduce((s, x) => s + x[j], 0) / n);
+    const along = (t) => c.map((v, j) => v + t * (simplex[n][j] - v));
+    const xr = along(-1), fr = await f(xr);
+    if (fr < values[0]) { const xe = along(-2), fe = await f(xe); [simplex[n], values[n]] = fe < fr ? [xe, fe] : [xr, fr]; }
+    else if (fr < values[n - 1]) [simplex[n], values[n]] = [xr, fr];
+    else {
+      const xc = fr < values[n] ? along(-0.5) : along(0.5), fc = await f(xc);
+      if (fc < Math.min(fr, values[n])) [simplex[n], values[n]] = [xc, fc];
+      else for (let i = 1; i <= n; i++) { simplex[i] = simplex[i].map((v, j) => simplex[0][j] + 0.5 * (v - simplex[0][j])); values[i] = await f(simplex[i]); }
+    }
+  }
+  const b = values.indexOf(Math.min(...values));
+  return { x: simplex[b], value: values[b] };
 }
 
 async function fitProfile(rounds = 4) {
@@ -212,6 +289,7 @@ function fitLip() {
 
 for (const s of steps) {
   if (s === "lip") fitLip();
+  else if (s === "cylinder") await fitCylinder();
   else if (s === "camera") await fitCamera(false);
   else if (s === "persp") await fitCamera(true);
   else if (s === "profile") await fitProfile(opt("--rounds", 4));

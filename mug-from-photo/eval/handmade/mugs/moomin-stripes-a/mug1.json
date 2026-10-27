@@ -4,29 +4,29 @@
     "schema": "mug/1",
     "body": {
       "profile": [
-        0.3306,
-        0.3598,
-        0.3876,
-        0.3953,
-        0.4093,
-        0.423,
-        0.4356,
-        0.4476,
-        0.4588,
-        0.4697,
-        0.4823,
-        0.4939,
-        0.5039,
-        0.5117,
-        0.525,
-        0.5158
+        0.3705,
+        0.3799,
+        0.3894,
+        0.3988,
+        0.4083,
+        0.4177,
+        0.4272,
+        0.4367,
+        0.4461,
+        0.4556,
+        0.465,
+        0.4745,
+        0.4839,
+        0.4934,
+        0.5028,
+        0.5123
       ],
-      "wall": 0.035,
-      "floor": 0.08,
+      "wall": 0.0348,
+      "floor": 0.075,
       "lip": "rounded",
       "foot": {
-        "recess": 0.025,
-        "ring": 0.1815
+        "recess": 0.015,
+        "ring": 0.135
       }
     },
     "handle": {
@@ -34,30 +34,30 @@
       "path": [
         [
           0,
-          0.8281
+          0.818
         ],
         [
-          0.1815,
-          0.824
+          0.1856,
+          0.8284
         ],
         [
-          0.3101,
-          0.6743
+          0.3196,
+          0.6796
         ],
         [
-          0.2975,
-          0.4955
+          0.3062,
+          0.4968
         ],
         [
-          0.1791,
-          0.3744
+          0.1832,
+          0.3725
         ],
         [
           0,
-          0.3466
+          0.3443
         ]
       ],
-      "thickness": 0.0962,
+      "thickness": 0.0919,
       "width": 0.1528
     },
     "surface": {
@@ -70,12 +70,12 @@
   },
   "lost": [
     "wall thickness varies with height; mug/1 has one value",
-    "base edge radius 0.03: mug/1's builder uses a fixed chamfer",
+    "base edge radius 0.08613: mug/1's builder uses a fixed chamfer",
     "colour bands (stripes): mug/1 has one outside colour",
     "unglazed base colour",
     "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
     "handle thickness and width vary along the handle: mug/1 has one of each",
     "handle fillets into the wall",
-    "camera: perspective (distance 10.0 heights); the app assumes a distant camera"
+    "camera: perspective (distance 5.7 heights); the app assumes a distant camera"
   ]
 }

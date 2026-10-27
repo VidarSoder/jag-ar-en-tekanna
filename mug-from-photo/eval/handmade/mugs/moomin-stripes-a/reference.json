@@ -20,85 +20,50 @@
     "set": "eval/gold (verified mask)"
   },
   "realSize": {
-    "heightMm": 80,
-    "rimDiameterMm": 80,
-    "basis": "Arabia Moomin mug 0.3 l: 80 mm tall, 80 mm across (maker's figures); measured rim \u00d8/height 1.03"
+    "heightMm": 81,
+    "rimDiameterMm": 83,
+    "widthWithHandleMm": 112,
+    "basis": "Arabia Moomin 0.3 l on Iittala's Teema shape (catalog/products.json: arabia-moomin-mug-0-3l, iittala-teema-mug-0-3l): 81 mm tall, 83 mm across the rim, 110-112 mm with the handle, 254 g"
   },
   "camera": {
-    "elevationDeg": 16.58413,
+    "elevationDeg": 17.87468,
     "azimuthDeg": 90,
-    "rollDeg": -0.87643,
-    "distance": 9.95527,
-    "scale": 648.61914,
+    "rollDeg": -0.94278,
+    "distance": 5.69866,
+    "scale": 654.34218,
     "target": [
-      677.60025,
-      843.31098
+      676.05494,
+      842.06802
     ],
     "targetHeight": 0.5
   },
   "body": {
     "outer": [
       [
-        0.33062,
+        0.37046,
         0
       ],
       [
-        0.34991,
-        0.05
+        0.41774,
+        0.33333
       ],
       [
-        0.37932,
-        0.1
+        0.46502,
+        0.66667
       ],
       [
-        0.39532,
-        0.2
-      ],
-      [
-        0.41637,
-        0.3
-      ],
-      [
-        0.43561,
-        0.4
-      ],
-      [
-        0.45336,
-        0.5
-      ],
-      [
-        0.46973,
-        0.6
-      ],
-      [
-        0.48843,
-        0.7
-      ],
-      [
-        0.50391,
-        0.8
-      ],
-      [
-        0.51641,
-        0.9
-      ],
-      [
-        0.52715,
-        0.95
-      ],
-      [
-        0.51581,
+        0.5123,
         1
       ]
     ],
     "wall": [
       [
         0,
-        0.04
+        0.042
       ],
       [
         1,
-        0.03
+        0.02753
       ]
     ],
     "lip": {
@@ -106,13 +71,13 @@
       "squareness": 2.4
     },
     "base": {
-      "edge": 0.03,
-      "footWidth": 0.06,
-      "recess": 0.025,
+      "edge": 0.08613,
+      "footWidth": 0.05,
+      "recess": 0.015,
       "footEdge": 0.012
     },
     "floor": {
-      "height": 0.08,
+      "height": 0.075,
       "fillet": 0.06
     }
   },
@@ -120,52 +85,52 @@
     "kind": "ear",
     "path": [
       [
-        0.50738,
-        0.82812
+        0.48649,
+        0.81804
       ],
       [
-        0.64684,
-        0.84215
+        0.65548,
+        0.83581
       ],
       [
-        0.74312,
-        0.77636
+        0.73497,
+        0.77165
       ],
       [
-        0.79537,
-        0.66371
+        0.78658,
+        0.67886
       ],
       [
-        0.76055,
-        0.51279
+        0.76318,
+        0.52569
       ],
       [
-        0.63034,
-        0.38349
+        0.63323,
+        0.38446
       ],
       [
-        0.42555,
-        0.34663
+        0.41929,
+        0.34429
       ]
     ],
     "section": [
       {
         "s": 0,
-        "thickness": 0.07624,
+        "thickness": 0.07999,
         "width": 0.16,
         "outer": 2.6,
         "inner": 3
       },
       {
         "s": 0.5,
-        "thickness": 0.09924,
+        "thickness": 0.09296,
         "width": 0.15,
         "outer": 2.6,
         "inner": 3
       },
       {
         "s": 1,
-        "thickness": 0.1009,
+        "thickness": 0.09836,
         "width": 0.16,
         "outer": 2.6,
         "inner": 3
@@ -289,12 +254,13 @@
     ]
   },
   "notes": [
-    "Measured: camera (perspective, 10 heights away) and outer profile from the gold outline; the lip from the hand mark on the rim's inner front edge [682, 613]; handle path and in-plane thickness from the outline; stripes read up a column of the photo through the model.",
-    "Checked by eye on the overlay: the model's inner and outer rim ellipses sit on the photo's lip, the handle hole matches, outline within ~2 px."
+    "Body redone 2026-10-27 (review: 'a Moomin cup doesn't bend in'): a straight wall (a cone: radius 0.370 at the base, 0.512 at the rim, 83 mm on 81 mm as Teema's spec) with a rounded base edge and a slightly rounded lip; no curve in the wall. A true cylinder was tried and cannot fit either photo: best IoU 90.5 % (stripes-a; camera distance swept 1.2-20 heights, the fit drove the base rounding to 0.2 to fake the narrowing) and 90.9 % (grass-green), against 97.5 % and 98.3 % for the straight sloped wall. Perspective cannot make a cylinder look this tapered: the rim is 1.55 times as wide as the base in stripes-a, which would need the rim about 0.5 heights from the lens; in grass-green the camera is level with the mug's middle, so there is no up-down perspective at all, and the edges lean the same way.",
+    "Camera fitted with the body: tilt 17.9 degrees, 5.7 heights away. Lip from the inner-rim mark (wall 0.0275 at the rim, 2.2 mm; 0.042 = 3.4 mm lower down, from Teema's 254 g weight).",
+    "Width with handle: 0.787 + half the handle's thickness from the axis = 109 mm with the rim radius, against 110-112 mm in the specs."
   ],
   "doubts": [
-    "Wall at the rim: the mark alone gave 1.2 mm (0.012), implausible for Arabia porcelain; set to 0.03 (2.4 mm) because the 17 px white band at the front is lip plus an unprinted band below it.",
-    "Handle width across its plane (0.15-0.16, a flattened ear) is estimated from the top face seen at 16 degrees, not fitted.",
-    "Floor, foot ring and recess are not visible: typical values."
+    "The handle's in-plane thickness differs between the two Moomin photos (0.08-0.10 here, 0.06-0.07 in grass-green).",
+    "Handle width across its plane (0.15-0.16) estimated from the top face, not fitted.",
+    "Base edge radius 0.086 (7 mm) and the foot ring are fitted/assumed from the outline only."
   ]
 }
