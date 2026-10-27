@@ -8,6 +8,11 @@ width, and the wall. Every 20th scene is held out. Masks are damaged on purpose 
 dilated, holed, a shadow-like blob added) so it reads through an imperfect cut-out; crops
 and mirroring move the target points with the image.
 
+It also names the mug's kind (the catalog's types, catalog/types.json, or "other"): from the
+synthetic photos drawn as a kind (version 3, synth/kinds-v3.json) and from the real photos'
+labels (labels.jsonl: accepted photos with their reviewed type). Real photos have no exact
+shape, so they teach only the kind and the handle's side (--real-share of each batch).
+
     time-tracking/bin/timelog run --activity "mug-from-photo: training reading <name>" -- \\
       mug-from-photo/training/.venv/bin/python mug-from-photo/training/train-reading.py --name <name> [--steps 6000]
 """
@@ -51,9 +56,17 @@ def target_vector(t):
 
 
 N_TARGET = 1 + 4 + 16 + 1 + 3 + 2 * PATH_POINTS + 2
-N_OUT = N_TARGET + 4  # plus the handle's side as a class: none, left, right, front or back
+# The kinds, in the catalog's order, and "other" last.
+KINDS = [t["id"] for t in json.loads((HERE.parent / "catalog" / "types.json").read_text())["types"]] + ["other"]
+N_KIND = len(KINDS)
+N_OUT = N_TARGET + 4 + N_KIND  # plus the handle's side as a class (none, left, right, front or back), and the kind
 SLICES = {"tilt": slice(0, 1), "points": slice(1, 5), "profile": slice(5, 21), "wall": slice(21, 22), "has": slice(22, 23),
-          "dir": slice(23, 25), "path": slice(25, 25 + 2 * PATH_POINTS), "size": slice(25 + 2 * PATH_POINTS, N_TARGET), "side": slice(N_TARGET, N_OUT)}
+          "dir": slice(23, 25), "path": slice(25, 25 + 2 * PATH_POINTS), "size": slice(25 + 2 * PATH_POINTS, N_TARGET),
+          "side": slice(N_TARGET, N_TARGET + 4), "kind": slice(N_TARGET + 4, N_OUT)}
+# Three columns after the targets: the kind's index (-1 unknown), 1 for a real photo (no exact
+# shape), and a real photo's handle side as a class (-1 unknown).
+KIND, REAL, REAL_SIDE = N_TARGET, N_TARGET + 1, N_TARGET + 2
+REVIEW_SIDE = {"none": 0, "left": 1, "right": 2, "behind or in front": 3}
 
 
 def side_class(y):
@@ -84,6 +97,10 @@ class ReadingNet(nn.Module):
         return self.head(F.adaptive_avg_pool2d(f, 1).flatten(1))
 
 
+def with_extra(v, kind, real, side):
+    return np.concatenate([v, np.array([kind, real, side], dtype=np.float32)])
+
+
 def load(entries):
     imgs, masks = [], []
     for e in entries:
@@ -91,8 +108,34 @@ def load(entries):
         masks.append(np.array(Image.open(SYNTH / "masks" / f"{e['id']}.png").convert("L").resize((INPUT + 32, INPUT + 32), Image.NEAREST)) > 127)
     x = torch.from_numpy(np.stack(imgs)).permute(0, 3, 1, 2).contiguous()
     m = torch.from_numpy(np.stack(masks)).unsqueeze(1).contiguous()
-    y = torch.from_numpy(np.stack([target_vector(e) for e in entries]))
+    y = torch.from_numpy(np.stack([with_extra(target_vector(e), KINDS.index(e["kind"]) if e.get("kind") in KINDS else -1, 0, -1) for e in entries]))
     return x, m, y
+
+
+def square(im, fill):
+    """Pad to a square around the middle, as the page and eval-reading.py do."""
+    w, h = im.size
+    s = max(w, h)
+    out = Image.new(im.mode, (s, s), fill)
+    out.paste(im, ((s - w) // 2, (s - h) // 2))
+    return out
+
+
+def load_real(labels):
+    """The accepted real photos with their masks; targets only the kind and the handle's side."""
+    imgs, masks, ys = [], [], []
+    for r in labels:
+        photo = Image.open(HERE / "data" / r["photo"]).convert("RGB")
+        mask = Image.open(HERE / "data" / r["mask"]).convert("L").resize(photo.size, Image.NEAREST)
+        fill = tuple(int(v) for v in np.array(photo).reshape(-1, 3).mean(0))
+        imgs.append(np.array(square(photo, fill).resize((INPUT + 32, INPUT + 32), Image.BILINEAR)))
+        masks.append(np.array(square(mask, 0).resize((INPUT + 32, INPUT + 32), Image.NEAREST)) > 127)
+        kind = r.get("type") if r.get("type") in KINDS else ("other" if (r.get("review") or {}).get("type") == "other" else None)
+        side = REVIEW_SIDE.get((r.get("review") or {}).get("handle"), -1)
+        ys.append(with_extra(np.zeros(N_TARGET, np.float32), KINDS.index(kind) if kind else -1, 1, side))
+    x = torch.from_numpy(np.stack(imgs)).permute(0, 3, 1, 2).contiguous()
+    m = torch.from_numpy(np.stack(masks)).unsqueeze(1).contiguous()
+    return x, m, torch.from_numpy(np.stack(ys))
 
 
 def damage(m, gen):
@@ -136,6 +179,8 @@ def batch(x, m, y, idx, gen, train=True):
         yb[:, k] = torch.where(flip, 1 - px, px)
         yb[:, k + 1] = (yb[:, k + 1] * S - oy) / s
     yb[:, 23] = torch.where(flip, -yb[:, 23], yb[:, 23])  # the handle's side swaps; towards the camera stays
+    rs = yb[:, REAL_SIDE]
+    yb[:, REAL_SIDE] = torch.where(flip & (rs == 1), 2.0, torch.where(flip & (rs == 2), 1.0, rs))  # and a real photo's
     if train:
         mb = damage(mb, gen)
         b = 0.75 + 0.5 * torch.rand(n, 1, 1, 1, generator=gen, device=xb.device)
@@ -147,14 +192,20 @@ def loss_fn(out, y):
     # MPS wants contiguous inputs for these losses
     out, y = out.contiguous(), y.contiguous()
     part = lambda t, k: t[:, SLICES[k]].contiguous()
+    synth = (y[:, REAL] < 0.5).float()  # the exact shape is known only for synthetic photos
+    n = synth.sum().clamp(min=1)
+    sm = synth.unsqueeze(1)
+    geo = lambda k, beta: (F.smooth_l1_loss(part(out, k), part(y, k), beta=beta, reduction="none") * sm).sum() / n / (SLICES[k].stop - SLICES[k].start)
     has = y[:, 22].contiguous()
-    l = F.smooth_l1_loss(part(out, "tilt"), part(y, "tilt"), beta=0.02) * 4
-    l = l + F.smooth_l1_loss(part(out, "points"), part(y, "points"), beta=0.01) * 4
-    l = l + F.smooth_l1_loss(part(out, "profile"), part(y, "profile"), beta=0.01) * 4
-    l = l + F.smooth_l1_loss(part(out, "wall"), part(y, "wall"), beta=0.01)
-    l = l + F.binary_cross_entropy_with_logits(out[:, 22].contiguous(), has)
-    l = l + F.cross_entropy(part(out, "side"), side_class(y)) * 2
-    hm = has.unsqueeze(1)
+    l = geo("tilt", 0.02) * 4 + geo("points", 0.01) * 4 + geo("profile", 0.01) * 4 + geo("wall", 0.01)
+    l = l + (F.binary_cross_entropy_with_logits(out[:, 22].contiguous(), has, reduction="none") * synth).sum() / n
+    side = torch.where(synth > 0.5, side_class(y), y[:, REAL_SIDE].long())
+    if (side >= 0).any():
+        l = l + F.cross_entropy(part(out, "side"), side, ignore_index=-1) * 2
+    kind = y[:, KIND].long()
+    if (kind >= 0).any():
+        l = l + F.cross_entropy(part(out, "kind"), kind, ignore_index=-1)
+    hm = (has * synth).unsqueeze(1)
     for k, w in (("dir", 2), ("path", 3), ("size", 2)):
         l = l + (F.smooth_l1_loss(part(out, k), part(y, k), beta=0.01, reduction="none") * hm).sum() / hm.sum().clamp(min=1) / (SLICES[k].stop - SLICES[k].start) * w
     return l
@@ -163,7 +214,7 @@ def loss_fn(out, y):
 @torch.no_grad()
 def evaluate(net, x, m, y, gen):
     net.eval()
-    errs = {"tilt_deg": [], "points": [], "profile": [], "side": []}
+    errs = {"tilt_deg": [], "points": [], "profile": [], "side": [], "kind": []}
     for i in range(0, x.shape[0], 64):
         idx = torch.arange(i, min(i + 64, x.shape[0]), device=x.device)
         xb, yb = batch(x, m, y, idx, gen, train=False)
@@ -172,8 +223,27 @@ def evaluate(net, x, m, y, gen):
         errs["points"].append((o[:, 1:5] - yb[:, 1:5]).abs().mean(1))
         errs["profile"].append(((o[:, 5:21] - yb[:, 5:21]).abs() / yb[:, 5:21].clamp(min=0.05)).mean(1))
         errs["side"].append((o[:, SLICES["side"]].argmax(1) == side_class(yb)).float())
+        known = yb[:, KIND] >= 0
+        if known.any():
+            errs["kind"].append((o[known][:, SLICES["kind"]].argmax(1) == yb[known][:, KIND].long()).float())
     net.train()
-    return {k: round(float(torch.cat(v).mean()), 4) for k, v in errs.items()}
+    return {k: round(float(torch.cat(v).mean()), 4) if v else None for k, v in errs.items()}
+
+
+@torch.no_grad()
+def evaluate_real(net, x, m, y, gen):
+    """Held-out real photos: how often the kind and the handle's side are right."""
+    net.eval()
+    kinds, sides = [], []
+    for i in range(0, x.shape[0], 64):
+        idx = torch.arange(i, min(i + 64, x.shape[0]), device=x.device)
+        xb, yb = batch(x, m, y, idx, gen, train=False)
+        o = net(xb)
+        k, s = yb[:, KIND] >= 0, yb[:, REAL_SIDE] >= 0
+        kinds.append((o[k][:, SLICES["kind"]].argmax(1) == yb[k][:, KIND].long()).float())
+        sides.append((o[s][:, SLICES["side"]].argmax(1) == yb[s][:, REAL_SIDE].long()).float())
+    net.train()
+    return {"realKind": round(float(torch.cat(kinds).mean()), 4), "realSide": round(float(torch.cat(sides).mean()), 4)}
 
 
 def main():
@@ -186,6 +256,8 @@ def main():
     ap.add_argument("--max-hidden", type=float, default=0.35)
     ap.add_argument("--input", type=int, default=256, help="input size in pixels")
     ap.add_argument("--max-scenes", type=int, default=10000, help="an even sample of the scenes, so they fit in memory")
+    ap.add_argument("--real-share", type=float, default=0.25, help="share of each batch from the real photos (kind and handle side only)")
+    ap.add_argument("--kinds-share", type=float, default=0.5, help="share of the synthetic sample drawn from the catalog-kind scenes (version 3)")
     args = ap.parse_args()
     global INPUT
     INPUT = args.input
@@ -196,13 +268,25 @@ def main():
     t0 = time.time()
     targets = [json.loads(l) for l in (SYNTH / "targets.jsonl").read_text().splitlines()]
     targets = [t for t in targets if t["hidden"] <= args.max_hidden]
-    if len(targets) > args.max_scenes:
-        targets = [targets[round(i * len(targets) / args.max_scenes)] for i in range(args.max_scenes)]
+    even = lambda ts, k: ts if len(ts) <= k else [ts[round(i * len(ts) / k)] for i in range(k)]
+    kinds, rest = [t for t in targets if t.get("kind")], [t for t in targets if not t.get("kind")]
+    if kinds:  # the catalog-kind scenes first, up to their share; the rest from the earlier families
+        k = min(len(kinds), round(args.max_scenes * args.kinds_share))
+        targets = even(kinds, k) + even(rest, args.max_scenes - k)
+    else:
+        targets = even(targets, args.max_scenes)
     held = [t for t in targets if int(t["id"][1:]) % 20 == 0]
     train = [t for t in targets if int(t["id"][1:]) % 20 != 0]
     x, m, y = (a.to(dev) for a in load(train))
     hx, hm, hy = (a.to(dev) for a in load(held))
-    print(f"{len(train)} training scenes, {len(held)} held out; data ready in {time.time() - t0:.0f} s on {dev}", flush=True)
+    labels = [json.loads(l) for l in (HERE / "labels.jsonl").read_text().splitlines()]
+    real = [r for r in labels if r["status"] == "accepted"]
+    real_train = [r for i, r in enumerate(real) if i % 10]
+    real_held = [r for i, r in enumerate(real) if not i % 10]
+    rx, rm, ry = (a.to(dev) for a in load_real(real_train)) if args.real_share and real_train else (None, None, None)
+    rhx, rhm, rhy = (a.to(dev) for a in load_real(real_held)) if args.real_share and real_held else (None, None, None)
+    print(f"{len(train)} training scenes ({sum(1 for t in train if t.get('kind'))} of catalog kinds), {len(held)} held out; "
+          f"{len(real_train)} real photos, {len(real_held)} held out; data ready in {time.time() - t0:.0f} s on {dev}", flush=True)
 
     net = ReadingNet().to(dev)
     opt = torch.optim.AdamW(net.parameters(), lr=args.lr, weight_decay=1e-4)
@@ -210,8 +294,12 @@ def main():
     gen = torch.Generator(device=dev).manual_seed(args.seed)
     history, best, t_train = [], None, time.time()
     for step in range(1, args.steps + 1):
-        idx = torch.randint(0, x.shape[0], (args.batch,), device=dev, generator=gen)
+        n_real = round(args.batch * args.real_share) if rx is not None else 0
+        idx = torch.randint(0, x.shape[0], (args.batch - n_real,), device=dev, generator=gen)
         xb, yb = batch(x, m, y, idx, gen)
+        if n_real:
+            rxb, ryb = batch(rx, rm, ry, torch.randint(0, rx.shape[0], (n_real,), device=dev, generator=gen), gen)
+            xb, yb = torch.cat([xb, rxb]), torch.cat([yb, ryb])
         loss = loss_fn(net(xb), yb)
         opt.zero_grad(set_to_none=True)
         loss.backward()
@@ -219,8 +307,10 @@ def main():
         sched.step()
         if step % 500 == 0 or step == args.steps:
             e = evaluate(net, hx, hm, hy, gen)
+            if rhx is not None:
+                e.update(evaluate_real(net, rhx, rhm, rhy, gen))
             history.append({"step": step, "loss": round(float(loss), 4), **e, "seconds": round(time.time() - t_train)})
-            print(f"step {step:5d}  loss {float(loss):.3f}  tilt ±{e['tilt_deg']:.1f}°  points {100 * e['points']:.1f}%  profile {100 * e['profile']:.1f}%  handle side (none/left/right/front-back) {100 * e['side']:.0f}%  ({time.time() - t_train:.0f} s)", flush=True)
+            print(f"step {step:5d}  loss {float(loss):.3f}  tilt ±{e['tilt_deg']:.1f}°  points {100 * e['points']:.1f}%  profile {100 * e['profile']:.1f}%  handle side {100 * e['side']:.0f}%  kind {100 * (e['kind'] or 0):.0f}%  real: kind {100 * e.get('realKind', 0):.0f}%, side {100 * e.get('realSide', 0):.0f}%  ({time.time() - t_train:.0f} s)", flush=True)
             if best is None or e["tilt_deg"] + 100 * e["profile"] < best:
                 best = e["tilt_deg"] + 100 * e["profile"]
                 torch.save(net.state_dict(), run / "model.pt")
