@@ -294,6 +294,20 @@ async function png({ width, height, data }) {
   return new Uint8Array(await (await c.convertToBlob({ type: "image/png" })).arrayBuffer());
 }
 
-// Once the page has loaded: start the worker (it fetches the model and the geometry
-// engine) and show the first example.
-addEventListener("load", () => (window.requestIdleCallback ?? setTimeout)(() => { warm(); view3d(); examples[0].click(); }));
+// Once the page has loaded and is idle: start the worker and the viewer, then run the first
+// example through the whole pipeline once, unseen (decode, cut out, read, build, print), so
+// the GPU's shaders are compiled and the code is warm before anyone picks a photo. Nothing
+// is shown: the page opens empty and the first mug asked for comes quickly. A photo picked
+// meanwhile takes over (the warm-up stops at its next step).
+async function prewarm() {
+  const untouched = () => generation === 0;
+  try {
+    const photo = await photoInWorker(examples[0].dataset.photo);
+    const reading = untouched() ? await readInWorker(photo, () => {}) : null;
+    if (untouched() && reading?.status === "mug") await buildInWorker(reading.mug, SIZE_MM, () => {}, { photo, reading: { mug: reading.mug, camera: reading.camera } });
+  } catch (err) {
+    console.warn("warm-up skipped", err);
+  }
+  window.ready = true; // for publishing/capture.mjs
+}
+addEventListener("load", () => (window.requestIdleCallback ?? setTimeout)(() => { warm(); view3d(); prewarm(); }));
