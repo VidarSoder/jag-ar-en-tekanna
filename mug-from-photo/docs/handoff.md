@@ -187,3 +187,31 @@ accepted), ten hand-made reference mugs (the Moomins at Teema's real size, with 
   v5-occlude (v1-pipeline fine-tuned with things in front, 1500 steps), its trial export, and
   the app path scored with and without the band. Adopt it (`export-js.py v5-occlude`) only if
   it is better with the band and no worse without.
+
+## The night of 2026-10-27/28: results
+
+Adopted and pushed (each strictly better by the harness rule, all tests passing):
+- Light look only (no dark palette).
+- Bottom notches (photo-reader.js hiddenColumns): app path 25/25, 90.3% (from 24/25, 86.7%).
+- Wide low cups allowed after a learned side view (MAX_WIDTH_SIDE_VIEW): gold unchanged.
+- Cut-out v5-occlude (v1 fine-tuned with things in front): gold 25/25 93.5%, with a band
+  92.8% (shipped: 81.4%), YCB 15/16 85.5%, all 15 references read at 93.2%.
+
+Tried and not adopted (the numbers said no):
+- Reading r3: gold 86.8% vs r1's 90.3%; its learned tilt on the references is worse than r1's
+  (the green Moomin 62° where the truth is 1°).
+- The rim kept at 75% of the widest (fixes the aubergine cup, but gold 88.7%, YCB 12/16); at
+  60% it changes nothing measurable.
+- Smoothing the photo shrink in the browser (imageSmoothingQuality "high"): the green Moomin then
+  reads from the model's mask, with its handle, but folds into a jar; unmeasurable in node
+  (the harness decodes with ImageMagick), so not shipped.
+- Typing kinds with DeepSeek against catalog references: not better on real photos.
+
+Known problems, in order:
+1. The learned tilt is badly off for close, nearly level photos: the green Moomin reads 33°
+   (truth 1.1°), so its fit falls back and it shows without a handle (browser) or as a jar.
+   More synthetic photos from close and level cameras for the next reading model.
+2. The browser shrinks photos differently from the harness (canvas vs ImageMagick): make the
+   harness decode like the page, then revisit the smoothing.
+3. Profile error on the references rose with v5 (11.5% from 9.9%).
+4. The owner's cups: measurements asked for (heights first); own-beige's cut-out spills.
