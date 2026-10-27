@@ -67,5 +67,5 @@ test("a blank photo is rejected with a reason", () => {
   const W = 200, data = new Uint8ClampedArray(W * W * 4).fill(200);
   const result = readPhoto({ width: W, height: W, data });
   assert.equal(result.status, "reject");
-  assert.match(result.message, /ingen mugg/);
+  assert.match(result.message, /ingen kopp/);
 });

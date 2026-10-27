@@ -124,7 +124,7 @@ export function render(n, made = new Date()) {
         ${row(["", "Originalet", "Vår modell"], true)}
         ${row(["Parametrar", sv(bb.original.parameters), `${sv(n.model.parameters)} <small>${pct(n.model.parameters / bb.original.parameters)} av originalet</small>`])}
         ${row(["Storlek", `${sv(bb.original.fileMB, 1)}\u00a0MB`, kb(n.model.bytes)])}
-        ${row(["Svarar på", `vilken av ${sv(bb.original.classes)} saker ett foto visar`, "mugg eller inte, för varje pixel"])}
+        ${row(["Svarar på", `vilken av ${sv(bb.original.classes)} saker ett foto visar`, "kopp eller inte, för varje pixel"])}
         ${row(["Bild in", `${sv(bb.original.input)} × ${sv(bb.original.input)}`, `${sv(bb.cutout.input)} × ${sv(bb.cutout.input)}`])}
         ${row(["Lager", `${sv(bb.original.stages)} steg och en klassificerare`, `de ${sv(bb.cutout.stagesKept)} första stegen och en egen avkodare (${sv(bb.cutout.decoderParameters)} parametrar)`])}
       </table>`;
@@ -134,7 +134,7 @@ export function render(n, made = new Date()) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hur funkar det – SeeMugg</title>
-<meta name="description" content="Hur SeeMugg gör en 3D-mugg av ett foto på ett par sekunder: modellerna, träningen, siffrorna och källorna.">
+<meta name="description" content="Hur SeeMugg gör en 3D-kopp av ett foto på ett par sekunder: modellerna, träningen, siffrorna och källorna.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -151,11 +151,11 @@ export function render(n, made = new Date()) {
     <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path class="cup" d="M9 10h11v9a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM20 13h1.5a3 3 0 0 1 0 6H20"/><circle class="eye" cx="12.7" cy="15.2" r="1.15"/><circle class="eye" cx="16.3" cy="15.2" r="1.15"/><path class="zig" d="M12.6 19.3h3.8"/></svg>
     <div>
       <span class="name">SeeMugg</span>
-      <p class="motto">Mugg eller inte mugg – det är frågan.</p>
+      <p class="motto">Kopp eller inte kopp – det är frågan.</p>
     </div>
   </a>
   <nav class="menu" aria-label="Meny">
-    <a href="./">Gör en mugg</a>
+    <a href="./">Gör en kopp</a>
     <a href="hur-funkar-det.html" aria-current="page">Hur funkar det</a>
   </nav>
 </header>
@@ -163,8 +163,8 @@ export function render(n, made = new Date()) {
 <main class="doc">
   <section class="hero">
     <p class="kicker">Hur funkar det</p>
-    <h1>Från ett foto till en 3D-mugg på ett par sekunder, utan att fotot lämnar datorn.</h1>
-    <p class="lede">Allt sker i webbläsaren: en liten tränad modell skär ut muggen, en passning läser formen och kameravinkeln, och muggen byggs och ritas i 3D med fotots tryck runt om. Här är hur, och med vilka siffror.</p>
+    <h1>Från ett foto till en 3D-kopp på ett par sekunder, utan att fotot lämnar datorn.</h1>
+    <p class="lede">Allt sker i webbläsaren: en liten tränad modell skär ut koppen, en passning läser formen och kameravinkeln, och koppen byggs och ritas i 3D med fotots tryck runt om. Här är hur, och med vilka siffror.</p>
     <div class="stats">
       ${stat(sv(n.pool.real + n.pool.synthetic), "granskade bilder att lära från")}
       ${stat(sv(n.training.steps), "träningssteg")}
@@ -178,16 +178,16 @@ export function render(n, made = new Date()) {
     <ol class="steps">
       ${step(1, "Fotot", "Fotot avkodas i en bakgrundstråd (en web worker), rätt vänt, i två storlekar: en liten att läsa och en större för trycket. Sidan själv gör nästan inget, så den hackar aldrig.", ["web worker", "ImageBitmap"],
         pic("1-photo.webp", "Exempelfotot: en metallmugg med handtaget till höger"), `${sv(st.photo.original[0])} × ${sv(st.photo.original[1])} pixlar in, läses i ${sv(st.photo.read[0])} × ${sv(st.photo.read[1])}.`)}
-      ${step(2, "Utskärningen", `En egen liten modell markerar muggens pixlar. Den börjar som MobileNetV3-Small, ett nätverk som lärt sig känna igen ${sv(bb.original.classes)} sorters saker på foton. Vi behåller bara dess första steg, sätter på en egen lätt avkodare och tränar om alltihop på muggar: från ${sv(bb.original.classes)} svar till ett enda, mugg eller inte, för varje pixel. Den körs på grafikkortet med WebGPU där webbläsaren har det, på några hundradels sekunder, och annars i vanlig JavaScript med exakt samma svar. Utan något ramverk, och den funkar offline.`, ["MobileNetV3-Small", `${sv(n.model.parameters)} parametrar`, `${kb(n.model.bytes)}`, "WebGPU", "JavaScript som reserv"],
-        pic("2-cutout.webp", "Samma foto där allt utom muggen är nedtonat, med utskärningens kant inritad"), `${sv(st.cutout.pixels)} av ${sv(st.cutout.of)} pixlar är mugg (${pct(st.cutout.pixels / st.cutout.of)}).`, versus)}
-      ${step(3, "Formen", "Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten. En tränad läsmodell (MobileNetV3-Small, på grafikkortet) gissar först kamerans vinkel i ett svep, så passningen bara behöver putsa runt den, och den känner igen foton tagna uppifrån. Passningen prövar både en fri form och en rak vägg sedd genom en kamera nära muggen, där kanten ser större ut än botten. De körs sida vid sida, och den raka väggen vinner när den förklarar konturen nästan lika bra: de flesta muggar böjer inte in mot botten.", ["analys genom syntes", "16 profilpunkter", "läsmodell på WebGPU", "raka väggar", "perspektiv", "passningar sida vid sida"],
-        pic("3-shape.webp", "Den passade konturen, kanten och botten som ellipser, axeln och de 16 profilpunkterna över fotot"), `Kameran lutar ${sv(st.shape.tiltDeg, 1)}°. Den passade muggens kontur ligger i snitt ${sv(100 * st.shape.fitRms, 1)} % av höjden från fotots.`)}
+      ${step(2, "Utskärningen", `En egen liten modell markerar koppens pixlar. Den börjar som MobileNetV3-Small, ett nätverk som lärt sig känna igen ${sv(bb.original.classes)} sorters saker på foton. Vi behåller bara dess första steg, sätter på en egen lätt avkodare och tränar om alltihop på koppar: från ${sv(bb.original.classes)} svar till ett enda, kopp eller inte, för varje pixel. Den körs på grafikkortet med WebGPU där webbläsaren har det, på några hundradels sekunder, och annars i vanlig JavaScript med exakt samma svar. Utan något ramverk, och den funkar offline.`, ["MobileNetV3-Small", `${sv(n.model.parameters)} parametrar`, `${kb(n.model.bytes)}`, "WebGPU", "JavaScript som reserv"],
+        pic("2-cutout.webp", "Samma foto där allt utom koppen är nedtonat, med utskärningens kant inritad"), `${sv(st.cutout.pixels)} av ${sv(st.cutout.of)} pixlar är kopp (${pct(st.cutout.pixels / st.cutout.of)}).`, versus)}
+      ${step(3, "Formen", "Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten. En tränad läsmodell (MobileNetV3-Small, på grafikkortet) gissar först kamerans vinkel i ett svep, så passningen bara behöver putsa runt den, och den känner igen foton tagna uppifrån. Passningen prövar både en fri form och en rak vägg sedd genom en kamera nära koppen, där kanten ser större ut än botten. De körs sida vid sida, och den raka väggen vinner när den förklarar konturen nästan lika bra: de flesta koppar böjer inte in mot botten.", ["analys genom syntes", "16 profilpunkter", "läsmodell på WebGPU", "raka väggar", "perspektiv", "passningar sida vid sida"],
+        pic("3-shape.webp", "Den passade konturen, kanten och botten som ellipser, axeln och de 16 profilpunkterna över fotot"), `Kameran lutar ${sv(st.shape.tiltDeg, 1)}°. Den passade koppens kontur ligger i snitt ${sv(100 * st.shape.fitRms, 1)} % av höjden från fotots.`)}
       ${step(4, "Handtaget", "Handtaget passas som en jämn kurva med tjocklek, mot pixlarna bredvid kroppen, så att också tunna och vikta handtag blir hela.", ["parametrisk kurva"],
         pic("4-handle.webp", "Handtagets pixlar och kurvan som passats till dem"), st.handle ? `Ett handtag format som ${HANDLES[st.handle.kind] ?? st.handle.kind}, beskrivet med ${sv(st.handle.points)} punkter.` : "")}
       ${step(5, "3D-modellen", "Kroppens tvärsnitt svarvas runt axeln och handtaget sveps som ett rör längs sin kurva, direkt till det som ritas, på några hundradels sekunder. Skuggningen räknas en gång längs profilen (kroppen är rund) och delas runt om. Den går att ladda ner som GLB.", ["svarvad yta", "skuggning längs profilen", "GLB"],
-        pic("5-model.webp", "Den byggda 3D-muggen utan glasyr och tryck, sedd från fotots vinkel"), `${sv(st.model.triangles)} trianglar, ${sv(st.model.sizeMm.x)} × ${sv(st.model.sizeMm.y)} × ${sv(st.model.sizeMm.z)} mm.`)}
-      ${step(6, "Visningen", "Muggen ritas med WebGL direkt: glasyr, inbakad skuggning (strålar mot muggens exakta form), en mjuk skugga på bordet och fotots tryck runt om. Inget 3D-bibliotek, så sidan är liten och snabb.", ["WebGL 2", "inbakad skuggning", "egna shaders"],
-        pic("6-view.webp", "Den färdiga muggen i appen, med glasyr, skugga och fotots tryck"), "")}
+        pic("5-model.webp", "Den byggda 3D-koppen utan glasyr och tryck, sedd från fotots vinkel"), `${sv(st.model.triangles)} trianglar, ${sv(st.model.sizeMm.x)} × ${sv(st.model.sizeMm.y)} × ${sv(st.model.sizeMm.z)} mm.`)}
+      ${step(6, "Visningen", "Muggen ritas med WebGL direkt: glasyr, inbakad skuggning (strålar mot koppens exakta form), en mjuk skugga på bordet och fotots tryck runt om. Inget 3D-bibliotek, så sidan är liten och snabb.", ["WebGL 2", "inbakad skuggning", "egna shaders"],
+        pic("6-view.webp", "Den färdiga koppen i appen, med glasyr, skugga och fotots tryck"), "")}
     </ol>
     <p class="note">Exempelfoto: <a href="${esc(st.example.source)}" rel="noopener" target="_blank">${esc(st.example.label)}</a>, ${esc(st.example.credit)}, ${esc(st.example.license)}.</p>
   </section>
@@ -200,7 +200,7 @@ export function render(n, made = new Date()) {
       ${row(["Riktiga foton, Wikimedia Commons", `${sv(n.labels.commons.accepted)} av ${sv(n.labels.commons.all)}`, "Fritt licensierade. En lärarmodell (BiRefNet) ritar masken; sedan granskas den."])}
       ${row(["Riktiga foton, Openverse", `${sv(n.labels.openverse.accepted)} av ${sv(n.labels.openverse.all)}`, "Hittade med sökfrågor som DeepSeek skrev, sållade och maskade som ovan; licens per foto."])}
       ${row(["Riktiga foton, LVIS", `${sv(n.labels.lvis.accepted)} av ${sv(n.labels.lvis.all)}`, "Muggar ritade av människor (LVIS, CC BY 4.0) på foton med fri licens."])}
-      ${row(["Syntetiska foton", sv(n.pool.synthetic), "Renderade muggar med exakta masker, bland saker och delvis skymda, mot riktiga bakgrunder och i studio."])}
+      ${row(["Syntetiska foton", sv(n.pool.synthetic), "Renderade koppar med exakta masker, bland saker och delvis skymda, mot riktiga bakgrunder och i studio."])}
       ${row(["Granskningar", sv(n.reviews.count), `${esc(n.reviews.model)} tittar på varje mask och säger ja eller nej; alla anrop bokförs.`])}
     </table>
     <p>Modellen som appen använder nu, och vad just den tränades på:</p>
@@ -213,7 +213,7 @@ export function render(n, made = new Date()) {
       ${n.training.syntheticPhotos ? row(["Varv genom de syntetiska", sv(n.training.syntheticPasses, 1)]) : ""}
       ${row(["Inlärningstakt", sv(n.training.learningRate, 3)])}
       ${row(["Träningstid", `${sv(minutes)} min`])}
-      ${row(["Förstärkning", "skala, beskärning, spegling, färg, oskärpa, brus, mugg på ny bakgrund"])}
+      ${row(["Förstärkning", "skala, beskärning, spegling, färg, oskärpa, brus, kopp på ny bakgrund"])}
     </table>
     <h3>Läsmodellen</h3>
     <p>Läsmodellen lär sig formen och kameran ur de syntetiska fotona, där svaret är exakt känt: vinkeln, var botten och kanten hamnar i bilden, profilen och handtagets kurva. Masken den får skadas med flit under träningen, så att den klarar en ofullständig utskärning. Den prövas på riggfotona, där vinkel och form är uppmätta. Som jämförelse missar passningen vinkeln med ±9,2° och profilen med 9,3 % där, och känner inte igen något foto taget uppifrån.</p>

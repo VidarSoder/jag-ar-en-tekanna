@@ -144,3 +144,28 @@ shader, shading after the mug appears, learned tilt as the fit's start, straight
 heel, pinhole perspective, parallel fits, the page's new header/menu/footer and download menu,
 the catalog (64 types, 24 makers, 73 sourced products), labels re-reviewed with types (372
 accepted), ten hand-made reference mugs (the Moomins at Teema's real size, with lens distortion).
+
+## 2026-10-27 evening: own cups, kopp, occlusion
+
+- The page says "kopp" (a cup with or without a handle is a kopp); the name stays SeeMugg. An
+  iPhone HEIC that the browser cannot decode (Chrome, Firefox) gets a Swedish message saying
+  how to get a JPEG; Safari decodes HEIC itself. A real decoder (libheif, LGPL, ~350 KB
+  gzipped, loaded only for HEIC) was not added: it needs the owner's go-ahead.
+- Phones: the background no longer repeats on pages taller than the screen (html takes the
+  page's height, the glow is no-repeat).
+- New training source "own" (`training/own-manifest.json`): 14 iPhone photos of the owner's
+  cups, metadata stripped, in `data/own/` (not in git). 8007-8011 are side views; 8012-8020
+  have a tape measure across the cup (mostly from above) and are there for the reference
+  measurements. The teacher joined the cups to the kitchen tap behind them;
+  `label-teacher.py` now keeps the cup's piece for this source (`main_piece`).
+- The review names the kind against references (`labeling/kind_references.py`): the catalog's
+  kinds with shape ranges, handles, sizes and real products, and the outline's measured
+  handle hole and side bulge. Trial 1 (with a measured rim/base ratio) turned straight mugs
+  conical; the ratio is left out now. Trials go to a separate file (`review.py --out`).
+- Occlusion: `eval/run-gold.mjs --occlude` paints a tape-like band in front of each gold mug.
+  Before the fix the fit read 7/25 (the rows under the band broke the outline). The reader
+  now marks rows whose edge jumps from the median of the rows around it as hidden
+  (`photo-reader.js hiddenRows`) and the fit leaves them out.
+- Synthetic v3 targets were rebuilt (`synth/targets.mjs` skips the 19 mugs the builder
+  refuses): 12639 photos with targets. reading r3 still waits for cut-out v4, which crawls
+  (the Mac swaps: 750 of 4000 steps in 2.7 h).

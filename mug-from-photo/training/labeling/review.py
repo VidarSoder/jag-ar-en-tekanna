@@ -5,6 +5,7 @@ saw (a hash), with its request ids, tokens and cost, so a changed mask is review
 and every answer can be traced to the calls that made it.
 
     mug-from-photo/training/.venv/bin/python mug-from-photo/training/labeling/review.py --source real [--limit 20] [--workers 4] [--again accepted,needs-look]
+        [--ids r0001,r0002] [--out trial.jsonl]
 """
 
 import argparse
@@ -23,6 +24,7 @@ HERE = Path(__file__).resolve().parent
 TRAINING = HERE.parent
 sys.path.insert(0, str(HERE))
 from deepseek import answer_json, ask  # noqa: E402
+from kind_references import facts_text, kinds_table, shape_facts  # noqa: E402
 
 REVIEWS = HERE / "reviews.jsonl"
 CACHE = TRAINING / "data" / "review-images"
@@ -32,11 +34,13 @@ PROBLEMS = ["includes another object", "includes a saucer or plate", "includes b
 # The kinds of mug a photo can show, from the catalog (catalog/types.json): each review names one,
 # so the training photos can be balanced by kind and the reader can assume a kind's shape.
 TYPES = json.loads((TRAINING.parent / "catalog" / "types.json").read_text())["types"]
-TYPE_LIST = "\n".join(f"- {t['id']}: {' '.join(t['description'].split()[:14])}" for t in TYPES)
-PROMPT_VERSION = "2026-10-27 with type"
+# Each kind with its shape ranges, handle, size and real products (kind_references.py), and per
+# photo the outline's measured proportions: the reviewer names the kind by comparing, not guessing.
+KINDS = kinds_table()
+PROMPT_VERSION = "2026-10-27 kinds with references"
 QUESTION = f"""Left: a photo. Right: the same photo with the region a cut-out model should learn outlined in green (outside it is dimmed).
-The region should be exactly one mug: its body and its handle, nothing else (not a saucer, spoon, hand, other mug, shadow or background).
-A mug here is a drinking mug or cup: a jug, pitcher, vase, bowl, goblet, glass, figure or character jug is "not a mug", and so is a drawing or painting of one.
+The region should be exactly one mug: its body and its handle if it has one, nothing else (not a saucer, spoon, hand, other mug, shadow or background).
+A mug here is a drinking mug or cup, with or without a handle (a handleless cup is a mug; its "handle" is "none", and that is not "misses the handle"): a jug, pitcher, vase, bowl, goblet, glass, figure or character jug is "not a mug", and so is a drawing or painting of one.
 The whole mug must be visible: name any part cut off by the frame or hidden behind something.
 Look closely at dark areas: a shadow on the wall or table beside the mug is not the mug, and the hole through the handle must stay open, even when it is in shade.
 "view": "side" or "above at an angle" only if the body's profile is clearly visible; looking into the mug from above is "straight down".
@@ -49,13 +53,18 @@ Answer with this JSON object and nothing else:
   "handle": "left" | "right" | "behind or in front" | "none",
   "type": "<the kind of the outlined mug: one id from the list below, or \"other\">",
   "note": "<at most 12 words>"}}
-Kinds (id: what it looks like):
-{TYPE_LIST}"""
+To name the kind, compare rather than guess: first the handle (a handleless cup is never a kind that always has one), then
+the proportions (the measured ones below are as the photo shows them; real ones are close for a side view), then the
+material and the size of things around it. The ranges and the real products below are the references.
+Kinds (id: description; shape family, real height/rim and rim/base ranges; handle; size; materials; real products):
+{KINDS}
+{{facts}}"""
 
 # Where each source keeps its photos and masks.
 SOURCES = {
     "real": (TRAINING / "real-manifest.json", lambda e: TRAINING / "data" / "real" / f"{e['id']}.jpg", lambda e: TRAINING / "data" / "real-masks" / f"{e['id']}.png"),
     "openverse": (TRAINING / "openverse-manifest.json", lambda e: TRAINING / "data" / "openverse" / f"{e['id']}.jpg", lambda e: TRAINING / "data" / "openverse-masks" / f"{e['id']}.png"),
+    "own": (TRAINING / "own-manifest.json", lambda e: TRAINING / "data" / "own" / f"{e['id']}.jpg", lambda e: TRAINING / "data" / "own-masks" / f"{e['id']}.png"),
     "lvis": (TRAINING / "lvis-manifest.json", lambda e: TRAINING / "data" / "lvis" / "photos" / f"{e['id']}.jpg", lambda e: TRAINING / "data" / "lvis" / "masks" / f"{e['id']}.png"),
 }
 
@@ -81,6 +90,8 @@ def main():
     ap.add_argument("--source", choices=sorted(SOURCES), required=True)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--out", type=Path, default=REVIEWS, help="where the reviews go: another file for a trial of a new question (default reviews.jsonl)")
+    ap.add_argument("--ids", default="", help="only these photos (comma-separated ids)")
     ap.add_argument("--again", default="", help="review again the photos whose label has one of these statuses (comma-separated, from ../labels.jsonl), even if this mask was reviewed")
     args = ap.parse_args()
     again = set(filter(None, args.again.split(",")))
@@ -91,6 +102,8 @@ def main():
     for e in json.loads(manifest_path.read_text()):
         if photo_of(e).exists() and mask_of(e).exists() and (e["id"] in relabel or (args.source, e["id"], mask_hash(mask_of(e))) not in done):
             todo.append(e)
+    if args.ids:
+        todo = [e for e in json.loads(manifest_path.read_text()) if e["id"] in set(args.ids.split(","))]
     todo = todo[: args.limit or None]
     CACHE.mkdir(parents=True, exist_ok=True)
     lock, totals = threading.Lock(), {"n": 0, "cost": 0.0, "tokens": 0}
@@ -98,12 +111,13 @@ def main():
     def one(e):
         image = CACHE / f"{args.source}-{e['id']}.jpg"
         review_image(photo_of(e), mask_of(e), image)
-        text, steps, cost = ask(QUESTION, image, f"review {args.source}/{e['id']}")
+        facts = shape_facts(np.array(Image.open(mask_of(e))) > 127)
+        text, steps, cost = ask(QUESTION.replace("{facts}", facts_text(facts)), image, f"review {args.source}/{e['id']}")
         rec = {"source": args.source, "id": e["id"], "mask": mask_hash(mask_of(e)), "model": "opencode-go/deepseek-v4.1-flash", "prompt": PROMPT_VERSION,
-               "answer": answer_json(text), "raw": None if answer_json(text) else text[:400],
+               "facts": facts, "answer": answer_json(text), "raw": None if answer_json(text) else text[:400],
                "tokens": [sum(s[k] for s in steps) for k in ("input", "cache_read_input", "output")], "cost_usd": round(cost, 8)}
         with lock:
-            with REVIEWS.open("a") as f:
+            with args.out.open("a") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             totals["n"] += 1; totals["cost"] += cost; totals["tokens"] += sum(rec["tokens"])
             print(f"{totals['n']}/{len(todo)} {e['id']}: {rec['answer'] and rec['answer'].get('outline')} {rec['answer'] and rec['answer'].get('problems')}", flush=True)

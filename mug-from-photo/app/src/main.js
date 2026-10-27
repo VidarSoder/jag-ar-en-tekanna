@@ -102,14 +102,18 @@ function stamp(yes) {
   const el = $("stamp");
   el.className = `stamp ${yes ? "yes" : "no"}`;
   el.querySelector("b").textContent = yes ? "✓" : "✕";
-  el.querySelector("span").textContent = yes ? "Mugg!" : "Inte mugg!";
+  el.querySelector("span").textContent = yes ? "Kopp!" : "Inte kopp!";
   el.getBoundingClientRect();
   el.classList.add("show");
   clearTimeout(stampTimer);
   stampTimer = setTimeout(() => el.classList.remove("show"), yes ? 1600 : 2600);
 }
 
-function notice(text) {
+// A failed reading says why; a photo that would not open (`opened` false) gets its own title
+// and no tip about how to photograph the cup.
+function notice(text, opened = true) {
+  $("notice-title").textContent = opened ? "Ingen kopp att göra av det här fotot" : "Fotot gick inte att öppna";
+  $("notice-tip").hidden = !opened;
   $("notice-text").textContent = `${text[0].toUpperCase()}${text.slice(1)}.`;
   $("notice").hidden = false;
   stage.classList.remove("busy");
@@ -263,9 +267,9 @@ frame.onclick = () => setComparing(!comparing);
 // The photo's buttons and the download are always there. When one can't be used it says why
 // (aria-disabled keeps it hoverable and focusable, so the explanation can show).
 const TIPS = {
-  again: { on: "Gör om modellen från samma foto", empty: "Välj ett foto först, så kan du göra om det", busy: "Vänta, muggen byggs" },
-  pick: { on: "Välj ett nytt foto att göra en mugg av", empty: "Lägg först till ett foto i rutan nedanför", busy: "Vänta, muggen byggs" },
-  save: { on: "Ladda ner 3D-modellen (GLB)", empty: "Det finns ingen mugg att ladda ner än", busy: "Vänta, muggen byggs" },
+  again: { on: "Gör om modellen från samma foto", empty: "Välj ett foto först, så kan du göra om det", busy: "Vänta, koppen byggs" },
+  pick: { on: "Välj ett nytt foto att göra en kopp av", empty: "Lägg först till ett foto i rutan nedanför", busy: "Vänta, koppen byggs" },
+  save: { on: "Ladda ner 3D-modellen (GLB)", empty: "Det finns ingen kopp att ladda ner än", busy: "Vänta, koppen byggs" },
 };
 function setActions(state) {
   const set = (el, key, on) => { el.setAttribute("aria-disabled", String(!on)); el.dataset.tip = TIPS[key][on ? "on" : state === "busy" ? "busy" : "empty"]; };
@@ -297,14 +301,17 @@ for (const choice of saveMenu.querySelectorAll("[data-texture]")) {
 addEventListener("pointerdown", (e) => !saveMenu.contains(e.target) && openSaveMenu(false));
 addEventListener("keydown", (e) => e.key === "Escape" && openSaveMenu(false));
 
+// capture/load-photo.js fails with "unreadable-heic" when the browser cannot decode the photo.
+const HEIC_HELP = "den här webbläsaren kan inte öppna iPhones HEIC-bilder. Öppna sidan i Safari, eller spara fotot som JPEG först (på iPhone: Inställningar → Kamera → Format → Mest kompatibelt)";
+
 function run(task) {
-  task().catch((err) => { console.error(err); $("status").classList.remove("on"); $("photo").hidden = true; setActions(last ? "ready-photo" : "empty"); notice("något gick fel. Försök igen, eller prova ett annat foto"); });
+  task().catch((err) => { console.error(err); $("status").classList.remove("on"); $("photo").hidden = true; setActions(last ? "ready-photo" : "empty"); notice(err.message === "unreadable-heic" ? HEIC_HELP : "något gick fel. Försök igen, eller prova ett annat foto", false); });
 }
 
 function save(bytes, ext, type, suffix = "") {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([bytes], { type }));
-  a.download = `${(current.name || "mugg").replace(/\.[^.]+$/, "")}${suffix}.${ext}`;
+  a.download = `${(current.name || "kopp").replace(/\.[^.]+$/, "")}${suffix}.${ext}`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

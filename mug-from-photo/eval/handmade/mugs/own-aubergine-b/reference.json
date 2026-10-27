@@ -1,0 +1,191 @@
+{
+  "schema": "mug-ref/1",
+  "id": "own-aubergine-b",
+  "why": "Second side view (IMG_8010) of the aubergine cup in own-aubergine-a; same body, its own camera and handle fit.",
+  "photo": {
+    "file": "eval/handmade/own/photos/IMG_8010.jpg",
+    "mask": "eval/handmade/own/masks/IMG_8010.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          350,
+          325
+        ]
+      }
+    ],
+    "set": "the owner's own photos (eval/handmade/own), mask made here",
+    "license": "the owner's own photo, for this project",
+    "credit": "the project owner"
+  },
+  "realSize": {
+    "heightMm": 96.3,
+    "rimDiameterMm": 113,
+    "basis": "rim and foot measured by the owner with a tape; height derived from the fitted body (rim \u00d8 / height 1.173)"
+  },
+  "measured": [
+    {
+      "what": "rim outer diameter",
+      "mm": 113,
+      "plusMinus": 3,
+      "source": "measured by the owner, tape in photo IMG_8019",
+      "read": "cm scale 11.25-11.4 cm at the far edge (inch 4.47 in = 11.4 cm); the hook overhangs the near rim by about 3 mm; the rim is slightly wavy"
+    },
+    {
+      "what": "foot diameter (cream unglazed base)",
+      "mm": 65,
+      "plusMinus": 3,
+      "source": "measured by the owner, tape in photo IMG_8020",
+      "read": "cm scale 6.3-6.6 cm"
+    }
+  ],
+  "camera": {
+    "elevationDeg": 25.01894,
+    "azimuthDeg": -91.01284,
+    "rollDeg": -1.23277,
+    "distance": 7.07542,
+    "scale": 280.44807,
+    "target": [
+      345.38104,
+      389.52795
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.412,
+        0
+      ],
+      [
+        0.36004,
+        0.05
+      ],
+      [
+        0.3188,
+        0.15
+      ],
+      [
+        0.42862,
+        0.3
+      ],
+      [
+        0.49401,
+        0.5
+      ],
+      [
+        0.54983,
+        0.7
+      ],
+      [
+        0.57809,
+        0.85
+      ],
+      [
+        0.58665,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.045
+      ],
+      [
+        1,
+        0.03
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.09,
+      "footWidth": 0.05,
+      "recess": 0.015,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.08,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "c",
+    "path": [
+      [
+        0.57503,
+        0.82735
+      ],
+      [
+        0.76833,
+        0.83871
+      ],
+      [
+        0.85769,
+        0.79706
+      ],
+      [
+        0.90093,
+        0.68707
+      ],
+      [
+        0.75644,
+        0.5137
+      ],
+      [
+        0.44975,
+        0.34698
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.10745,
+        "width": 0.12,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.09417,
+        "width": 0.1104,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 1,
+        "thickness": 0.10594,
+        "width": 0.12,
+        "outer": 2.4,
+        "inner": 2.6
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.02
+    }
+  },
+  "surface": {
+    "outside": "#3d3236",
+    "inside": "#ddd2bb",
+    "rim": "#ddd2bb",
+    "handle": "#3d3236",
+    "base": "#e3d8c0",
+    "finish": "gloss",
+    "seen": {
+      "how": "lit glaze in the photos (measuring/colours.mjs and region medians), white-balanced against the counter where it was lit; by eye where too dim",
+      "note": "Glossy dark aubergine outside and handle, cream glaze inside and over the lip, cream unglazed base (read in IMG_8020); the side view is dim and warm."
+    }
+  },
+  "notes": [
+    "Body shared with own-aubergine-a; camera (tilt 25 degrees, 7.1 heights) and handle path fitted here."
+  ],
+  "doubts": [
+    "The side view puts the lower body narrower than the 65 mm foot measured from below; the model's step-out foot reconciles them but may not be the real shape. Diameter just above the foot would settle it.",
+    "Height (97.4 mm) is derived, not measured.",
+    "The mask's base edge is in dark shadow (hand-cut).",
+    "Handle width across its plane (12 mm at this scale) assumed."
+  ]
+}

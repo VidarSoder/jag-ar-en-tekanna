@@ -73,8 +73,8 @@ const reasonText = (reason) => reason.split("; ").map((r) => {
   unknown.add(r);
   return "annat skäl";
 }).join(", ");
-const credit = (c) => (!c || c === "unknown" ? "okänd" : c.startsWith("the photographer on Flickr") ? "fotograf på Flickr (via COCO)" : c);
-const licence = (l) => (l === "Public domain" ? "fri från upphovsrätt" : l);
+const credit = (c) => (!c || c === "unknown" ? "okänd" : c.startsWith("the photographer on Flickr") ? "fotograf på Flickr (via COCO)" : c.replace("(the project's owner)", "(projektets ägare)"));
+const licence = (l) => (l === "Public domain" ? "fri från upphovsrätt" : l === "own photo, all rights reserved" ? "eget foto, alla rättigheter förbehållna" : l);
 const VIEW = { side: "från sidan", "above at an angle": "snett ovanifrån", "straight down": "rakt uppifrån", below: "underifrån" };
 // Each kind of mug by its Swedish name (catalog/types.json), for the label's type.
 const TYPE_NAME = Object.fromEntries(json(join(PART, "catalog", "types.json")).types.map((t) => [t.id, t.nameSv]));
@@ -99,6 +99,7 @@ const latest = (series) => history.filter((h) => h.series === series).at(-1) ?? 
 const SOURCES = [
   ["real", "Wikimedia Commons", "Fritt licensierade foton från Wikimedia Commons. Masken är ritad av lärarmodellen (BiRefNet lite) och granskad av DeepSeek."],
   ["openverse", "Openverse", "Foton hittade med sökfrågor som DeepSeek skrev, sållade av DeepSeek, maskade av lärarmodellen och granskade."],
+  ["own", "Egna foton", "Ägarens egna foton av koppar hemma (metadata borttagen), några med måttband för referensmåtten. Masken är ritad av lärarmodellen och granskad av DeepSeek."],
   ["lvis", "LVIS", "Muggar vars mask är ritad av människor (LVIS, CC BY 4.0) på COCO-foton från Flickr med fri licens."],
 ];
 

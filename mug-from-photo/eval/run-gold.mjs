@@ -15,6 +15,10 @@
 // --app --learned runs the learned tilt exactly as the page does (its own series).
 // --hint gives the fit the learned tilt instead (the same file): photos seen from above are
 // turned away, and the fit only polishes within ±--window degrees (default 8) of the tilt.
+// --occlude paints a yellow band, like a tape measure, in front of each mug (across one side,
+// part way down) and scores against the whole gold silhouette: does the shape hold when
+// something is in front? With --gold-cutout the cut-out is the gold mask minus the band.
+// Its own series (":occluded").
 //
 // Scores per mug:
 //   iou       overlap / union of our silhouette and the gold one (ignore regions skipped)
@@ -47,7 +51,7 @@ const cutoutDir = option("--cutout-dir");
 const learned = option("--reading") ? JSON.parse(readFileSync(option("--reading"), "utf8")) : null;
 const hints = option("--hint") ? JSON.parse(readFileSync(option("--hint"), "utf8")) : null;
 const hintFor = (id) => (hints ? { tilt: hints.mugs[id].tilt, window: Number(option("--window") ?? 8) } : null);
-const SERIES = (hints ? `hint:${hints.run}±${option("--window") ?? 8}:` : "") + (learned ? `reading:${learned.run}:${learned.cutout === "gold" ? "gold" : learned.cutout.split("/").pop()}` : (flag("--gold-cutout") ? "fit-on-gold-cutout" : cutoutDir ? `cutout:${cutoutDir.split("/").pop()}` : flag("--app") ? (flag("--learned") ? "app+learned" : "app") : "full")) + (SET === "main" ? "" : `@${SET}`);
+const SERIES = (hints ? `hint:${hints.run}±${option("--window") ?? 8}:` : "") + (learned ? `reading:${learned.run}:${learned.cutout === "gold" ? "gold" : learned.cutout.split("/").pop()}` : (flag("--gold-cutout") ? "fit-on-gold-cutout" : cutoutDir ? `cutout:${cutoutDir.split("/").pop()}` : flag("--app") ? (flag("--learned") ? "app+learned" : "app") : "full")) + (flag("--occlude") ? ":occluded" : "") + (SET === "main" ? "" : `@${SET}`);
 // --learned (with --app): the learned reading's tilt as the fit's start, exactly as the page
 // does it, with the exported model (app/models/reading) run in JavaScript.
 const learnedNet = flag("--learned") ? (() => {
@@ -160,6 +164,22 @@ function score(ours, gold, skip, W, H) {
   return { iou: union ? inter / union : 0, boundary: n ? sum / n / Math.max(bottom - top, 1) : 1 };
 }
 
+// A band 8 % of the mug's height, 55 % of the way down, from beyond its left side to 65 % across
+// it, painted tape yellow over the photo. Returns the band's pixels.
+function occlude(rgba, gold, W, H) {
+  let x0 = W, x1 = 0, y0 = H, y1 = 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (gold[y * W + x]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const w = x1 - x0, h = y1 - y0, band = new Uint8Array(W * H);
+  const top = Math.round(y0 + 0.55 * h), bottom = Math.round(top + 0.08 * h);
+  for (let y = Math.max(0, top); y < Math.min(H, bottom); y++) {
+    for (let x = Math.max(0, Math.round(x0 - 0.3 * w)); x < Math.min(W, Math.round(x0 + 0.65 * w)); x++) {
+      const i = y * W + x, shade = (x % 9 === 0 ? 0.55 : 1);  // tick marks
+      band[i] = 1; rgba[4 * i] = 236 * shade; rgba[4 * i + 1] = 200 * shade; rgba[4 * i + 2] = 40 * shade;
+    }
+  }
+  return band;
+}
+
 function overlay(path, rgba, ours, gold, W, H) {
   const out = Buffer.from(rgba);
   const edge = (m, i) => m[i] && (!m[i - 1] || !m[i + 1] || !m[i - W] || !m[i + W]);
@@ -186,9 +206,11 @@ for (const g of mugs) {
   const gold = Uint8Array.from(decode(join(GOLD, g.mask ?? join("masks", `${g.id}.png`)), W, H, true), (v) => (v > 127 ? 1 : 0));
   const skip = new Uint8Array(W * H);
   for (const [x0, y0, x1, y1] of g.ignore ?? []) for (let y = Math.floor(y0 * H); y < y1 * H; y++) for (let x = Math.floor(x0 * W); x < x1 * W; x++) skip[y * W + x] = 1;
+  const band = flag("--occlude") ? occlude(rgba, gold, W, H) : null;
+  const visible = band ? Uint8Array.from(gold, (v, i) => v & (1 - band[i])) : gold;
   const image = { width: W, height: H, data: rgba };
   const reading = learned ? learnedReading(learned.mugs[g.id], W, H)
-    : flag("--gold-cutout") ? readWithCutout(image, gold, { hint: hintFor(g.id) })
+    : flag("--gold-cutout") ? readWithCutout(image, visible, { hint: hintFor(g.id) })
     : cutoutDir ? readWithCutout(image, Uint8Array.from(decode(join(cutoutDir, `${g.id}.png`), W, H, true), (v) => (v > 127 ? 1 : 0)), { hint: hintFor(g.id) })
     : appNet && learnedNet ? (() => {
       const mask = cutOut(appNet, image);

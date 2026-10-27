@@ -1,0 +1,80 @@
+{
+  "about": "The closest mug/1 to the reference own-aubergine-b (building/to-mug1.js). 'lost': what mug/1 cannot hold.",
+  "mug": {
+    "schema": "mug/1",
+    "body": {
+      "profile": [
+        0.412,
+        0.3486,
+        0.3202,
+        0.3414,
+        0.4041,
+        0.4443,
+        0.467,
+        0.4846,
+        0.5041,
+        0.5237,
+        0.5417,
+        0.5574,
+        0.5706,
+        0.5799,
+        0.5839,
+        0.5867
+      ],
+      "wall": 0.0375,
+      "floor": 0.08,
+      "lip": "rounded",
+      "foot": {
+        "recess": 0.015,
+        "ring": 0.1214
+      }
+    },
+    "handle": {
+      "kind": "c",
+      "path": [
+        [
+          0,
+          0.8273
+        ],
+        [
+          0.1978,
+          0.8375
+        ],
+        [
+          0.3513,
+          0.703
+        ],
+        [
+          0.2856,
+          0.545
+        ],
+        [
+          0.1571,
+          0.4277
+        ],
+        [
+          0,
+          0.347
+        ]
+      ],
+      "thickness": 0.0977,
+      "width": 0.1131
+    },
+    "surface": {
+      "outside": "#3d3236",
+      "inside": "#ddd2bb",
+      "rim": "#ddd2bb",
+      "handle": "#3d3236",
+      "print": null
+    }
+  },
+  "lost": [
+    "wall thickness varies with height; mug/1 has one value",
+    "base edge radius 0.09: mug/1's builder uses a fixed chamfer",
+    "unglazed base colour",
+    "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
+    "handle thickness and width vary along the handle: mug/1 has one of each",
+    "handle fillets into the wall",
+    "camera: perspective (distance 7.1 heights); the app assumes a distant camera"
+  ]
+}

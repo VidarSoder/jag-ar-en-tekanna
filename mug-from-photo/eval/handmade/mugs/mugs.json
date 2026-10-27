@@ -1,5 +1,5 @@
 {
-  "about": "The ten hand-made reference mugs: which photo, and why each was picked. Details per mug in <id>/reference.json.",
+  "about": "The hand-made reference mugs: which photo, and why each was picked. own-*: the owner's own cups, with tape-measured sizes. Details per mug in <id>/reference.json.",
   "mugs": [
     {
       "id": "moomin-stripes-a",
@@ -40,6 +40,26 @@
     {
       "id": "white-on-white",
       "why": "Small tulip cup (espresso/cappuccino shape): round bottom on a small foot, thick rounded lip, a fat round C handle turned toward the camera, seen from about 27 degrees above. The nearest to a small espresso cup in the photos we hold with licences."
+    },
+    {
+      "id": "own-beige",
+      "why": "The owner's own wide, low tan stoneware cup with a C handle: first reference with tape-measured sizes (rim, foot ring, handle reach); low camera at about 23 degrees."
+    },
+    {
+      "id": "own-blue-band",
+      "why": "The owner's own cream stoneware cup with a blue-black sgraffito band and dark rim, bellied with a flared lip, C handle right; rim and foot measured by tape."
+    },
+    {
+      "id": "own-aubergine-a",
+      "why": "The owner's own dark aubergine cup, egg-shaped and narrowing to a small foot, slightly wavy rim, cream inside, C handle left; rim and foot measured by tape. Two side views (a, b) share one body."
+    },
+    {
+      "id": "own-aubergine-b",
+      "why": "Second side view (IMG_8010) of the aubergine cup in own-aubergine-a; same body, its own camera and handle fit."
+    },
+    {
+      "id": "own-swedish-grace",
+      "why": "The owner's own pale blue ribbed handleless cup widening to the rim (looks like R\u00f6rstrand Swedish Grace); no handle, ribbed porcelain; sizes from the catalog, not measured."
     }
   ]
 }

@@ -1,0 +1,218 @@
+{
+  "schema": "mug-ref/1",
+  "id": "own-blue-band",
+  "why": "The owner's own cream stoneware cup with a blue-black sgraffito band and dark rim, bellied with a flared lip, C handle right; rim and foot measured by tape.",
+  "photo": {
+    "file": "eval/handmade/own/photos/IMG_8009.jpg",
+    "mask": "eval/handmade/own/masks/IMG_8009.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          300,
+          323
+        ]
+      }
+    ],
+    "set": "the owner's own photos (eval/handmade/own), mask made here",
+    "license": "the owner's own photo, for this project",
+    "credit": "the project owner"
+  },
+  "realSize": {
+    "heightMm": 74.3,
+    "rimDiameterMm": 93,
+    "basis": "rim and foot measured by the owner with a tape; height derived from the fitted body (rim \u00d8 / height 1.252)"
+  },
+  "measured": [
+    {
+      "what": "rim outer diameter",
+      "mm": 93,
+      "plusMinus": 2,
+      "source": "measured by the owner, tape in photo IMG_8016",
+      "read": "cm scale 9.3 cm at the far rim's outer edge (inch 3.7 in = 9.4 cm); hook over the near rim"
+    },
+    {
+      "what": "flat foot diameter (unglazed base it stands on)",
+      "mm": 51,
+      "plusMinus": 3,
+      "source": "measured by the owner, tape in photo IMG_8018",
+      "read": "cm scale: right edge of the base disc at 5.5 cm along a chord above the centre; the disc's width in the photo at the tape's scale is 5.0-5.1 cm"
+    },
+    {
+      "what": "lower body width just above the table",
+      "mm": 69,
+      "plusMinus": 5,
+      "source": "measured by the owner, tape in photo IMG_8017",
+      "read": "cm scale 2.4 to 9.3 cm; the tape lies in front of the cup, so parallax understates it"
+    }
+  ],
+  "camera": {
+    "elevationDeg": 25.92565,
+    "azimuthDeg": 90,
+    "rollDeg": 0.14954,
+    "distance": 5.9003,
+    "scale": 229.67126,
+    "target": [
+      300.93203,
+      369.65832
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.432,
+        0
+      ],
+      [
+        0.372,
+        0.06
+      ],
+      [
+        0.422,
+        0.15
+      ],
+      [
+        0.528,
+        0.3
+      ],
+      [
+        0.566,
+        0.45
+      ],
+      [
+        0.578,
+        0.6
+      ],
+      [
+        0.541,
+        0.75
+      ],
+      [
+        0.624,
+        0.88
+      ],
+      [
+        0.626,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.045
+      ],
+      [
+        1,
+        0.035
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.09,
+      "footWidth": 0.05,
+      "recess": 0.015,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.08,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "c",
+    "path": [
+      [
+        0.59475,
+        0.83723
+      ],
+      [
+        0.65935,
+        0.8655
+      ],
+      [
+        0.86833,
+        0.77824
+      ],
+      [
+        0.90667,
+        0.58161
+      ],
+      [
+        0.75779,
+        0.3675
+      ],
+      [
+        0.5899,
+        0.24658
+      ],
+      [
+        0.47202,
+        0.22053
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.05715,
+        "width": 0.09,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.08784,
+        "width": 0.0828,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 1,
+        "thickness": 0.12979,
+        "width": 0.09,
+        "outer": 2.4,
+        "inner": 2.6
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.02
+    }
+  },
+  "surface": {
+    "outside": "#cfc6ae",
+    "inside": "#cfc6ae",
+    "rim": "#1c2230",
+    "handle": "#cfc6ae",
+    "base": "#d8ceb8",
+    "finish": "satin",
+    "bands": [
+      {
+        "from": 0.58,
+        "to": 0.87,
+        "colour": "#2f3a48"
+      },
+      {
+        "from": 0.95,
+        "to": 1.01,
+        "colour": "#1c2230"
+      }
+    ],
+    "seen": {
+      "how": "lit glaze in the photos (measuring/colours.mjs and region medians), white-balanced against the counter where it was lit; by eye where too dim",
+      "note": "Cream speckled stoneware (read in the lit interior of IMG_8016), a slate blue-black band with scratched pattern (not modelled) and a dark blue-black rim; the side view is too dim to read them directly."
+    }
+  },
+  "notes": [
+    "Base radius fixed to the tape's foot (51 mm) plus a 0.09 rounding; the outline then asks for a slight waist just above the foot (a trimmed foot ring), IoU 96.9 % (the same as the free fit; a smooth lower body without the waist: 89.7 %).",
+    "Camera: tilt 26 degrees, 5.9 heights (~44 cm) away."
+  ],
+  "doubts": [
+    "Height (74.2 mm) is derived, not measured.",
+    "The band's heights are read by eye from IMG_8009.",
+    "Handle width across its plane (9 mm at this scale) assumed."
+  ]
+}

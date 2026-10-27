@@ -18,7 +18,13 @@ const out = [];
 for (const line of readFileSync(join(SYNTH, "scenes.jsonl"), "utf8").split("\n").filter(Boolean)) {
   const meta = JSON.parse(line), scene = randomScene(meta.seed);
   const mug = randomMug(rng(scene.mug.seed), scene.mug.version);
-  const { sizeMm } = buildMesh(mug, { longestMm: 80, shade: false }).report;
+  let sizeMm;
+  try {
+    ({ sizeMm } = buildMesh(mug, { longestMm: 80, shade: false }).report);
+  } catch (err) { // a mug the builder refuses at this size: its photo gets no targets, so no training
+    console.warn(`${meta.id} skipped: ${err.message}`);
+    continue;
+  }
   const H = sizeMm.z, { vp } = cameraOf(scene.camera, H, Math.max(sizeMm.x, sizeMm.y) / 2);
   const c = scene.camera;
   out.push(JSON.stringify({ id: meta.id, tilt: c.tilt, handle: mug.handle ? [Math.cos(c.azimuth), Math.sin(c.azimuth)] : null, roll: c.roll, fov: c.fov,

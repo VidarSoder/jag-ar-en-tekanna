@@ -165,7 +165,7 @@ function correctProfile(guess, observed) {
     const ratios = [];
     for (let dy = -band; dy <= band; dy++) {
       const drawn = lookup(observed.rows, width, y + dy), seen = lookup(observed.rows, observed.edge, y + dy);
-      if (drawn > 0.5 && seen > 0.5) ratios.push(seen / drawn);
+      if (drawn > 0.5 && seen > 0.5 && !lookup(observed.rows, observed.hidden ?? [], y + dy)) ratios.push(seen / drawn);
     }
     return ratios.length ? Math.min(Math.max(p * median(ratios), 0.05), 1.2) : p;
   });
@@ -223,7 +223,7 @@ function outlineError(guess, observed) {
   const sides = [0.86, 0.9, 0.94, 0.98].map((f) => f * rimR);
   const { width, bottom, top } = drawOutline(guess, observed.rows, [...observed.columns, ...sides]);
   let e = 0, n = 0;
-  observed.rows.forEach((_, i) => { e += (width[i] - observed.edge[i]) ** 2; n++; });
+  observed.rows.forEach((_, i) => { if (!observed.hidden?.[i]) { e += (width[i] - observed.edge[i]) ** 2; n++; } });
   observed.columns.forEach((_, i) => {
     if (Number.isFinite(bottom[i])) { e += (bottom[i] - observed.bottom[i]) ** 2; n++; } else { e += 100; n++; }
   });

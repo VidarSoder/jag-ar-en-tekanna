@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SeeMugg – ett foto in, en 3D-mugg ut</title>
-<meta name="description" content="SeeMugg: gör en 3D-mugg av ett foto på ett par sekunder, direkt i webbläsaren. Fotot lämnar aldrig din dator.">
+<title>SeeMugg – ett foto in, en 3D-kopp ut</title>
+<meta name="description" content="SeeMugg: gör en 3D-kopp av ett foto på ett par sekunder, direkt i webbläsaren. Fotot lämnar aldrig din dator.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f3f2ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
@@ -13,12 +13,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SeeMugg – ett foto in, en 3D-mugg ut">
-<meta property="og:description" content="Mugg eller inte mugg? Ett foto in, en 3D-mugg ut på ett par sekunder. Direkt i webbläsaren, fotot lämnar aldrig din dator.">
+<meta property="og:title" content="SeeMugg – ett foto in, en 3D-kopp ut">
+<meta property="og:description" content="Kopp eller inte kopp? Ett foto in, en 3D-kopp ut på ett par sekunder. Direkt i webbläsaren, fotot lämnar aldrig din dator.">
 <meta property="og:image" content="og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SeeMugg: en mugg gjord till en 3D-modell från ett foto, stämplad Mugg!">
+<meta property="og:image:alt" content="SeeMugg: en kopp gjord till en 3D-modell från ett foto, stämplad Kopp!">
 <meta property="og:locale" content="sv_SE">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,11 +35,11 @@
     <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path class="cup" d="M9 10h11v9a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM20 13h1.5a3 3 0 0 1 0 6H20"/><circle class="eye" cx="12.7" cy="15.2" r="1.15"/><circle class="eye" cx="16.3" cy="15.2" r="1.15"/><path class="zig" d="M12.6 19.3h3.8"/></svg>
     <div>
       <h1 class="name">SeeMugg</h1>
-      <p class="motto">Mugg eller inte mugg – det är frågan.</p>
+      <p class="motto">Kopp eller inte kopp – det är frågan.</p>
     </div>
   </a>
   <nav class="menu" aria-label="Meny">
-    <a href="./" aria-current="page">Gör en mugg</a>
+    <a href="./" aria-current="page">Gör en kopp</a>
     <a href="hur-funkar-det.html">Hur funkar det</a>
   </nav>
 </header>
@@ -56,15 +56,15 @@
         <button type="button" class="pill pick" aria-disabled="true" data-tip="Lägg först till ett foto i rutan nedanför"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg>Nytt foto</button>
       </div>
       <div class="photo" id="photo" hidden><button type="button" class="frame" id="frame" aria-label="Jämför med fotot" aria-pressed="false" disabled><svg id="trace" aria-hidden="true"></svg></button></div>
-      <p class="empty" id="empty">Släpp ett foto av en mugg här, eller välj ett nedan.</p>
+      <p class="empty" id="empty">Släpp ett foto av en kopp här, eller välj ett nedan.</p>
       <div class="status" id="status" aria-live="polite"><span id="status-text">Läser fotot</span><span class="pct" id="status-pct">0 %</span><i><b id="status-bar"></b></i></div>
-      <div class="notice" id="notice" role="alert" hidden><strong>Ingen mugg att göra av det här fotot</strong><span id="notice-text"></span><small>Bäst blir det med muggen från sidan, handtaget åt vänster eller höger.</small></div>
+      <div class="notice" id="notice" role="alert" hidden><strong id="notice-title">Ingen kopp att göra av det här fotot</strong><span id="notice-text"></span><small id="notice-tip">Bäst blir det med koppen från sidan. Har den ett handtag, låt det synas åt vänster eller höger.</small></div>
       <p class="hint">Dra för att vrida</p>
       <div class="save" id="save-menu">
-        <button type="button" class="pill" id="save" aria-disabled="true" aria-haspopup="menu" aria-expanded="false" data-tip="Det finns ingen mugg att ladda ner än"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v11M7 11l5 5 5-5M5 19h14"/></svg>Ladda ner 3D</button>
+        <button type="button" class="pill" id="save" aria-disabled="true" aria-haspopup="menu" aria-expanded="false" data-tip="Det finns ingen kopp att ladda ner än"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v11M7 11l5 5 5-5M5 19h14"/></svg>Ladda ner 3D</button>
         <div class="save-options" role="menu" aria-label="Ladda ner 3D">
           <div class="card">
-            <button type="button" role="menuitem" data-texture="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 15.5l4.5-4 4 3.5 3-2.5 5.5 4.5"/><circle cx="15.5" cy="9.5" r="1.3"/></svg><span>Ladda ner med textur<small>Fotots tryck runt muggen</small></span></button>
+            <button type="button" role="menuitem" data-texture="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 15.5l4.5-4 4 3.5 3-2.5 5.5 4.5"/><circle cx="15.5" cy="9.5" r="1.3"/></svg><span>Ladda ner med textur<small>Fotots tryck runt koppen</small></span></button>
             <button type="button" role="menuitem" data-texture="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.5-6 5.5-10z"/></svg><span>Ladda ner utan textur<small>Bara glasyrens färger</small></span></button>
             <p>GLB, för 3D-program och webbsidor</p>
           </div>

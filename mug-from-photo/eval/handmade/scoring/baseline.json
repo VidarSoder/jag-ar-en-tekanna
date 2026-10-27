@@ -1,29 +1,29 @@
 {
  "about": "The app's reading (read-mug.js, shipped cut-out model) scored against the hand-made references: scoring/score-app.mjs --record.",
- "run": "2026-10-27T14:46:50.731Z",
- "commit": "2644f06",
+ "run": "2026-10-27T19:09:55.035Z",
+ "commit": "217f9f0",
  "summary": {
-  "mugs": 10,
-  "read": 9,
-  "meanIou": 0.8307,
-  "meanRefIou": 0.9758,
-  "meanIouVsReference": 0.916,
-  "meanTiltError": 6.4611,
-  "meanProfileError": 0.1035,
-  "meanProfileBias": -0.0033,
+  "mugs": 15,
+  "read": 13,
+  "meanIou": 0.8079,
+  "meanRefIou": 0.9738,
+  "meanIouVsReference": 0.9271,
+  "meanTiltError": 7.65,
+  "meanProfileError": 0.0988,
+  "meanProfileBias": -0.0172,
   "meanTaper": {
-   "app": 0.7318,
-   "ref": 0.7584
+   "app": 0.7955,
+   "ref": 0.7235
   },
-  "handleSideRight": 9,
-  "meanHandlePathError": 0.0761,
-  "meanHandleThicknessRatio": 1.1581,
-  "meanHandleWidthRatio": 1.675,
+  "handleSideRight": 12,
+  "meanHandlePathError": 0.0722,
+  "meanHandleThicknessRatio": 1.1427,
+  "meanHandleWidthRatio": 1.5945,
   "meanDeltaE": {
-   "outside": 9.1444,
-   "inside": 22.9333,
-   "rim": 30.3889,
-   "handle": 15.8556
+   "outside": 15.5923,
+   "inside": 29.8462,
+   "rim": 33.5692,
+   "handle": 19.8538
   }
  },
  "mugs": [
@@ -31,7 +31,7 @@
    "id": "moomin-stripes-a",
    "status": "mug",
    "method": "hinted",
-   "ms": 7275,
+   "ms": 2097,
    "refIou": 0.9667,
    "tilt": {
     "app": 15.96,
@@ -140,7 +140,7 @@
    "id": "moomin-grass-green",
    "status": "mug",
    "method": "edges",
-   "ms": 16543,
+   "ms": 4293,
    "refIou": 0.975,
    "tilt": {
     "app": 17.81,
@@ -223,16 +223,16 @@
    "id": "ibm",
    "status": "reject",
    "method": null,
-   "ms": 7326,
+   "ms": 4077,
    "refIou": 0.9715,
-   "message": "det här ser inte ut som en mugg sedd från sidan (närmaste muggform missar konturen med 4,5 % av höjden)",
+   "message": "det här ser inte ut som en kopp sedd från sidan (närmaste koppform missar konturen med 4,5 % av höjden)",
    "iou": 0
   },
   {
    "id": "white-signature",
    "status": "mug",
    "method": "hinted",
-   "ms": 948,
+   "ms": 3112,
    "refIou": 0.9819,
    "tilt": {
     "app": 1.39,
@@ -341,7 +341,7 @@
    "id": "mustard-tall",
    "status": "mug",
    "method": "hinted",
-   "ms": 625,
+   "ms": 1107,
    "refIou": 0.9803,
    "tilt": {
     "app": 14.44,
@@ -450,7 +450,7 @@
    "id": "diner-shadow",
    "status": "mug",
    "method": "given",
-   "ms": 751,
+   "ms": 1830,
    "refIou": 0.982,
    "tilt": {
     "app": 8.46,
@@ -559,7 +559,7 @@
    "id": "enamel-blue-rim",
    "status": "mug",
    "method": "hinted",
-   "ms": 1009,
+   "ms": 2747,
    "refIou": 0.9867,
    "tilt": {
     "app": 29.64,
@@ -668,7 +668,7 @@
    "id": "brown-square-handle",
    "status": "mug",
    "method": "hinted",
-   "ms": 1661,
+   "ms": 1652,
    "refIou": 0.9685,
    "tilt": {
     "app": 13.67,
@@ -777,7 +777,7 @@
    "id": "blue-high-angle",
    "status": "mug",
    "method": "hinted",
-   "ms": 2119,
+   "ms": 1467,
    "refIou": 0.969,
    "tilt": {
     "app": 41.52,
@@ -886,7 +886,7 @@
    "id": "white-on-white",
    "status": "mug",
    "method": "hinted",
-   "ms": 991,
+   "ms": 4091,
    "refIou": 0.976,
    "tilt": {
     "app": 30.08,
@@ -990,6 +990,421 @@
    },
    "iou": 0.8863,
    "iouVsReference": 0.8769
+  },
+  {
+   "id": "own-beige",
+   "status": "reject",
+   "method": null,
+   "ms": 2753,
+   "refIou": 0.9715,
+   "message": "det här ser för brett och platt ut för en kopp sedd från sidan: är fotot taget uppifrån?",
+   "iou": 0
+  },
+  {
+   "id": "own-blue-band",
+   "status": "mug",
+   "method": "given",
+   "ms": 4222,
+   "refIou": 0.9693,
+   "tilt": {
+    "app": 7.96,
+    "ref": 25.93,
+    "error": 17.96
+   },
+   "profile": {
+    "error": 0.1161,
+    "bias": -0.1079,
+    "appTaper": 0.536,
+    "refTaper": 0.69,
+    "widthError": 0.0713,
+    "app": [
+     0.1826,
+     0.2888,
+     0.37,
+     0.4248,
+     0.4611,
+     0.486,
+     0.5005,
+     0.5068,
+     0.5091,
+     0.5164,
+     0.5382,
+     0.5696,
+     0.581,
+     0.5536,
+     0.4712,
+     0.3408
+    ],
+    "ref": [
+     0.432,
+     0.3725,
+     0.4105,
+     0.4582,
+     0.5086,
+     0.5415,
+     0.5578,
+     0.5686,
+     0.5757,
+     0.578,
+     0.5626,
+     0.5423,
+     0.5678,
+     0.621,
+     0.6256,
+     0.626
+    ]
+   },
+   "handle": {
+    "side": "ok",
+    "pathError": 0.084,
+    "topJoint": {
+     "app": 0.73,
+     "ref": 0.837
+    },
+    "bottomJoint": {
+     "app": 0.2023,
+     "ref": 0.221
+    },
+    "reach": {
+     "app": 0.798,
+     "ref": 0.912
+    },
+    "thickness": {
+     "app": 0.095,
+     "ref": 0.0894,
+     "ratio": 1.062
+    },
+    "width": {
+     "app": 0.1283,
+     "ref": 0.0848,
+     "ratio": 1.513
+    },
+    "kind": {
+     "app": "c",
+     "ref": "c"
+    }
+   },
+   "colour": {
+    "outside": {
+     "app": "#4a3d27",
+     "ref": "#cfc6ae",
+     "deltaE": 53.6
+    },
+    "inside": {
+     "app": "#534935",
+     "ref": "#cfc6ae",
+     "deltaE": 48.6
+    },
+    "rim": {
+     "app": "#534935",
+     "ref": "#1c2230",
+     "deltaE": 29.9
+    },
+    "handle": {
+     "app": "#534935",
+     "ref": "#cfc6ae",
+     "deltaE": 48.6
+    }
+   },
+   "iou": 0.9459,
+   "iouVsReference": 0.9597
+  },
+  {
+   "id": "own-aubergine-a",
+   "status": "mug",
+   "method": "given",
+   "ms": 3118,
+   "refIou": 0.9596,
+   "tilt": {
+    "app": 10.4,
+    "ref": 24.05,
+    "error": 13.65
+   },
+   "profile": {
+    "error": 0.1412,
+    "bias": -0.1412,
+    "appTaper": 2.307,
+    "refTaper": 0.702,
+    "widthError": 0.0859,
+    "app": [
+     0.2201,
+     0.2488,
+     0.2826,
+     0.3221,
+     0.3608,
+     0.3953,
+     0.4258,
+     0.4522,
+     0.475,
+     0.4982,
+     0.521,
+     0.5362,
+     0.5239,
+     0.4606,
+     0.3158,
+     0.0954
+    ],
+    "ref": [
+     0.412,
+     0.3486,
+     0.3202,
+     0.3414,
+     0.4041,
+     0.4443,
+     0.467,
+     0.4846,
+     0.5041,
+     0.5237,
+     0.5417,
+     0.5574,
+     0.5706,
+     0.5799,
+     0.5839,
+     0.5867
+    ]
+   },
+   "handle": {
+    "side": "ok",
+    "pathError": 0.0805,
+    "topJoint": {
+     "app": 0.7337,
+     "ref": 0.839
+    },
+    "bottomJoint": {
+     "app": 0.333,
+     "ref": 0.305
+    },
+    "reach": {
+     "app": 0.776,
+     "ref": 0.904
+    },
+    "thickness": {
+     "app": 0.1,
+     "ref": 0.0986,
+     "ratio": 1.015
+    },
+    "width": {
+     "app": 0.135,
+     "ref": 0.1131,
+     "ratio": 1.194
+    },
+    "kind": {
+     "app": "c",
+     "ref": "c"
+    }
+   },
+   "colour": {
+    "outside": {
+     "app": "#2c2722",
+     "ref": "#3d3236",
+     "deltaE": 9
+    },
+    "inside": {
+     "app": "#896756",
+     "ref": "#ddd2bb",
+     "deltaE": 39.6
+    },
+    "rim": {
+     "app": "#896756",
+     "ref": "#ddd2bb",
+     "deltaE": 39.6
+    },
+    "handle": {
+     "app": "#2c2722",
+     "ref": "#3d3236",
+     "deltaE": 9
+    }
+   },
+   "iou": 0.9486,
+   "iouVsReference": 0.9335
+  },
+  {
+   "id": "own-aubergine-b",
+   "status": "mug",
+   "method": "hinted",
+   "ms": 792,
+   "refIou": 0.9607,
+   "tilt": {
+    "app": 25.34,
+    "ref": 25.02,
+    "error": 0.32
+   },
+   "profile": {
+    "error": 0.0307,
+    "bias": 0,
+    "appTaper": 0.431,
+    "refTaper": 0.702,
+    "widthError": 0.0061,
+    "app": [
+     0.2546,
+     0.2991,
+     0.341,
+     0.3785,
+     0.4133,
+     0.4446,
+     0.4714,
+     0.4946,
+     0.5144,
+     0.5325,
+     0.5498,
+     0.5659,
+     0.5781,
+     0.5862,
+     0.5892,
+     0.5902
+    ],
+    "ref": [
+     0.412,
+     0.3486,
+     0.3202,
+     0.3414,
+     0.4041,
+     0.4443,
+     0.467,
+     0.4846,
+     0.5041,
+     0.5237,
+     0.5417,
+     0.5574,
+     0.5706,
+     0.5799,
+     0.5839,
+     0.5867
+    ]
+   },
+   "handle": {
+    "side": "ok",
+    "pathError": 0.0206,
+    "topJoint": {
+     "app": 0.88,
+     "ref": 0.827
+    },
+    "bottomJoint": {
+     "app": 0.3375,
+     "ref": 0.347
+    },
+    "reach": {
+     "app": 0.932,
+     "ref": 0.902
+    },
+    "thickness": {
+     "app": 0.12,
+     "ref": 0.0977,
+     "ratio": 1.228
+    },
+    "width": {
+     "app": 0.162,
+     "ref": 0.1131,
+     "ratio": 1.432
+    },
+    "kind": {
+     "app": "c",
+     "ref": "c"
+    }
+   },
+   "colour": {
+    "outside": {
+     "app": "#332d27",
+     "ref": "#3d3236",
+     "deltaE": 7.7
+    },
+    "inside": {
+     "app": "#8d7956",
+     "ref": "#ddd2bb",
+     "deltaE": 34
+    },
+    "rim": {
+     "app": "#8d7956",
+     "ref": "#ddd2bb",
+     "deltaE": 34
+    },
+    "handle": {
+     "app": "#332d27",
+     "ref": "#3d3236",
+     "deltaE": 7.7
+    }
+   },
+   "iou": 0.9423,
+   "iouVsReference": 0.9391
+  },
+  {
+   "id": "own-swedish-grace",
+   "status": "mug",
+   "method": "hinted",
+   "ms": 857,
+   "refIou": 0.989,
+   "tilt": {
+    "app": 21.56,
+    "ref": 30.93,
+    "error": 9.37
+   },
+   "profile": {
+    "error": 0.0649,
+    "bias": 0.055,
+    "appTaper": 0.482,
+    "refTaper": 0.485,
+    "widthError": 0.1672,
+    "app": [
+     0.2901,
+     0.3175,
+     0.3466,
+     0.3945,
+     0.4118,
+     0.429,
+     0.4462,
+     0.4635,
+     0.4807,
+     0.4979,
+     0.5152,
+     0.5324,
+     0.5496,
+     0.5669,
+     0.5841,
+     0.6013
+    ],
+    "ref": [
+     0.25,
+     0.3385,
+     0.3668,
+     0.3914,
+     0.4122,
+     0.428,
+     0.4391,
+     0.4479,
+     0.4568,
+     0.4648,
+     0.4721,
+     0.4791,
+     0.4849,
+     0.4916,
+     0.5017,
+     0.5152
+    ]
+   },
+   "colour": {
+    "outside": {
+     "app": "#4c473a",
+     "ref": "#b9c6c8",
+     "deltaE": 50.1
+    },
+    "inside": {
+     "app": "#3a372c",
+     "ref": "#c3cdce",
+     "deltaE": 59.4
+    },
+    "rim": {
+     "app": "#3a372c",
+     "ref": "#c3cdce",
+     "deltaE": 59.4
+    },
+    "handle": {
+     "app": "#4c473a",
+     "ref": "#b9c6c8",
+     "deltaE": 50.1
+    }
+   },
+   "iou": 0.9744,
+   "iouVsReference": 0.9757
   }
  ]
 }

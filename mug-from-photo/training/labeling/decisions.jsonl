@@ -111,3 +111,9 @@
 {"source": "lvis", "id": "l81986", "status": "rejected", "reason": "the mask is wrong: misses or adds a large part", "by": "Claude Opus 5.5, by eye, 2026-10-27"}
 {"source": "openverse", "id": "v0201", "status": "rejected", "reason": "the mask is wrong: misses or adds a large part", "by": "Claude Opus 5.5, by eye, 2026-10-27"}
 {"source": "real", "id": "r0002", "status": "rejected", "reason": "the mask is wrong: includes the shadow behind the rim and fills the hole in the handle", "by": "Claude Opus 5.5, by eye, 2026-10-27 (pointed out by the user)"}
+{"source": "own", "id": "own-8017", "status": "rejected", "reason": "the mask includes the tape measure in front and the hand holding it (the review said exact)", "by": "Claude Opus 5.5, by eye, 2026-10-27"}
+{"source": "own", "id": "own-8007", "type": "soba-choko", "reason": "kind: a handleless ribbed cup widening to the rim (Swedish Grace style)", "by": "Claude Opus 5.5, by eye, 2026-10-27"}
+{"source": "own", "id": "own-8008", "type": "conical-mug", "reason": "kind: wide rim narrowing to a small base, C handle; the same cup as own-8010", "by": "Claude Opus 5.5, by eye, 2026-10-27"}
+{"source": "own", "id": "own-8010", "type": "conical-mug", "reason": "kind: the same cup as own-8008", "by": "Claude Opus 5.5, by eye, 2026-10-27"}
+{"source": "own", "id": "own-8009", "type": "flat-white-tulip", "reason": "kind: round low belly narrowing up to a flared dark rim, C handle", "by": "Claude Opus 5.5, by eye, 2026-10-27"}
+{"source": "own", "id": "own-8011", "type": "flared-mug", "reason": "kind: wide, gently widening to the rim, lower than wide, C handle", "by": "Claude Opus 5.5, by eye, 2026-10-27"}

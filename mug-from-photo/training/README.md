@@ -27,6 +27,8 @@ training/
 │   ├── screen.py              DeepSeek's first look at a new photo: one whole mug, a usable view? -> screens.jsonl
 │   ├── screens.jsonl          those answers, with tokens and cost per call
 │   ├── review.py              photo beside its outlined mask -> a fixed JSON verdict per mask -> reviews.jsonl
+│   ├── kind_references.py     what review.py names the kind against: the outline's measured proportions and
+│   │                          the catalog's kinds with shape ranges, handles, sizes and real products
 │   ├── build-labels.py        manifests + checks + reviews + decisions by eye (decisions.jsonl) -> ../labels.jsonl
 │   ├── decisions.jsonl        rejections made by eye, with the reason (they override the review); the rules
 │   │                          for what is accepted are in build-labels.py
@@ -35,6 +37,8 @@ training/
 │                          needs-look / unreviewed) and why. Training uses accepted ones only.
 ├── real-manifest.json     every collected photo: source, licence, credit (in git; the photos are not)
 ├── backgrounds-manifest.json   the same for the background photos
+├── own-manifest.json      the owner's own cup photos (iPhone, metadata stripped; the tape-measure ones
+│                          are for the reference measurements too) -> data/own/, masks by label-teacher.py --source own
 ├── synth-made.json        how many synthetic photos exist (written by synth/make-synth.mjs)
 ├── label-teacher.py       the teacher (BiRefNet-lite, MIT, on MPS) labels each photo -> data/real-masks/, real-labels.json;
 │                          --source openverse: the screened-usable Openverse photos -> data/openverse-masks/

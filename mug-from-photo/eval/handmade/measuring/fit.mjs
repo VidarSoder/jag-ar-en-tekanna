@@ -13,6 +13,7 @@
 //              handle's side; --azimuth also turns the handle toward or away from the camera,
 //              --width scales its width: only seen from well above or turned)
 //   lip        the wall's thickness at the rim, from the inner-rim-front mark
+//   (--keep-base keeps the profile's base radius, e.g. one set from a tape measurement)
 //   cylinder   a straight-walled body (one radius, base edge rounding) with the camera fitted to
 //              explain the outline (perspective); --radius R fixes the radius (known size)
 // --principal lets the camera's optical axis sit off the mug (off-centre shots).
@@ -71,17 +72,29 @@ async function fitCamera(persp) {
   const c0 = ref.camera;
   const pp = args.includes("--principal");
   if (pp && !c0.principal) c0.principal = [ctx.full[0] / 2, ctx.full[1] / 2];
-  const pack = (c) => [c.elevationDeg, Math.log(c.scale), c.target[0], c.target[1], c.rollDeg ?? 0, ...(persp ? [1 / (c.distance ?? 1e9)] : []), ...(pp ? c.principal : [])];
-  const unpack = (x) => ({ ...c0, elevationDeg: x[0], scale: Math.exp(x[1]), target: [x[2], x[3]], rollDeg: x[4], ...(persp ? { distance: x[5] > 1e-4 ? 1 / x[5] : null } : {}), ...(pp ? { principal: x.slice(-2) } : {}) });
+  const dk = persp && args.includes("--distortion");
+  const pack = (c) => [c.elevationDeg, Math.log(c.scale), c.target[0], c.target[1], c.rollDeg ?? 0, ...(persp ? [1 / (c.distance ?? 1e9)] : []), ...(pp ? c.principal : []), ...(dk ? [c.k1 ?? 0, c.k2 ?? 0] : [])];
+  const unpack = (x) => {
+    const c = { ...c0, elevationDeg: x[0], scale: Math.exp(x[1]), target: [x[2], x[3]], rollDeg: x[4], ...(persp ? { distance: x[5] > 1e-4 ? 1 / x[5] : null } : {}) };
+    let i = persp ? 6 : 5;
+    if (pp) { c.principal = [x[i], x[i + 1]]; i += 2; }
+    if (dk) { c.k1 = x[i]; c.k2 = x[i + 1]; }
+    return c;
+  };
   const before = score(mesh, c0);
-  const f = (x) => (persp && x[5] < 0 ? 1 + x[5] * -10 : 1 - score(mesh, unpack(x)) + markPenalty(unpack(x)));
+  const f = (x) => {
+    if (persp && x[5] < 0) return 1 + x[5] * -10;
+    const c = unpack(x);
+    if (dk && (Math.abs(c.k1) > 0.3 || Math.abs(c.k2) > 0.3)) return 1;
+    return 1 - score(mesh, c) + markPenalty(c);
+  };
   const px = 1 / k;
   let best = { x: pack(c0), value: f(pack(c0)) };
   for (const scaleStep of [1, 0.4]) {
-    best = nelderMead(f, best.x, [1.5 * scaleStep, 0.02 * scaleStep, 4 * px * scaleStep, 4 * px * scaleStep, 0.6 * scaleStep, ...(persp ? [0.03 * scaleStep] : []), ...(pp ? [60 * scaleStep, 60 * scaleStep] : [])], { iterations: opt("--iter", 160) });
+    best = nelderMead(f, best.x, [1.5 * scaleStep, 0.02 * scaleStep, 4 * px * scaleStep, 4 * px * scaleStep, 0.6 * scaleStep, ...(persp ? [0.03 * scaleStep] : []), ...(pp ? [60 * scaleStep, 60 * scaleStep] : []), ...(dk ? [0.05 * scaleStep, 0.05 * scaleStep] : [])], { iterations: opt("--iter", 160) });
   }
   ref.camera = unpack(best.x);
-  console.log(`camera${persp ? "+persp" : ""}: IoU ${(100 * before).toFixed(2)}% -> ${(100 * (1 - best.value)).toFixed(2)}%  tilt ${ref.camera.elevationDeg.toFixed(2)}°  scale ${ref.camera.scale.toFixed(1)}  roll ${ref.camera.rollDeg.toFixed(2)}°  distance ${ref.camera.distance?.toFixed(2) ?? "∞"}${ref.camera.principal ? `  principal [${ref.camera.principal.map((v) => v.toFixed(0)).join(", ")}]` : ""}`);
+  console.log(`camera${persp ? "+persp" : ""}: IoU ${(100 * before).toFixed(2)}% -> ${(100 * (1 - best.value)).toFixed(2)}%  tilt ${ref.camera.elevationDeg.toFixed(2)}°  scale ${ref.camera.scale.toFixed(1)}  roll ${ref.camera.rollDeg.toFixed(2)}°  distance ${ref.camera.distance?.toFixed(2) ?? "∞"}${dk ? `  k1 ${ref.camera.k1.toFixed(3)} k2 ${ref.camera.k2.toFixed(3)}` : ""}${ref.camera.principal ? `  principal [${ref.camera.principal.map((v) => v.toFixed(0)).join(", ")}]` : ""}`);
 }
 
 // A cylinder: the body is a straight wall of one radius (only the base's edge rounding and
@@ -217,7 +230,8 @@ async function fitProfile(rounds = 4) {
       }
       return sw > 2 ? sv / sw : 0;
     });
-    pts.forEach((p, j) => { p[0] += 0.8 * moves[j]; });
+    // --keep-base: the base radius is known (measured by tape), only the wall above it moves.
+    pts.forEach((p, j) => { if (!(j === 0 && args.includes("--keep-base"))) p[0] += 0.8 * moves[j]; });
     console.log(`profile ${round + 1}: mean edge error ${(errSum / Math.max(errN, 1) / work.scale).toFixed(2)} px (photo), IoU ${(100 * iou(sil, mask, work.skip)).toFixed(2)}%, moves ${moves.map((m) => (m * 1000).toFixed(1)).join(" ")} (‰ of height)`);
   }
 }

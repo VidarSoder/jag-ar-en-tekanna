@@ -1,0 +1,120 @@
+{
+  "schema": "mug-ref/1",
+  "id": "own-swedish-grace",
+  "why": "The owner's own pale blue ribbed handleless cup widening to the rim (looks like R\u00f6rstrand Swedish Grace); no handle, ribbed porcelain; sizes from the catalog, not measured.",
+  "photo": {
+    "file": "eval/handmade/own/photos/IMG_8007.jpg",
+    "mask": "eval/handmade/own/masks/IMG_8007.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          330,
+          333
+        ]
+      }
+    ],
+    "set": "the owner's own photos (eval/handmade/own), mask made here",
+    "license": "the owner's own photo, for this project",
+    "credit": "the project owner"
+  },
+  "realSize": {
+    "heightMm": 90,
+    "rimDiameterMm": 92.7,
+    "basis": "catalog/products.json rorstrand-swedish-grace-mug-30cl (Royal Design: height 90 mm, length 90 mm); rim from the fitted rim \u00d8 / height 1.03"
+  },
+  "measured": [],
+  "camera": {
+    "elevationDeg": 30.9259,
+    "azimuthDeg": 90,
+    "rollDeg": -0.35863,
+    "distance": 2.57261,
+    "scale": 252.18803,
+    "target": [
+      326.45718,
+      389.7302
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.25,
+        0
+      ],
+      [
+        0.32444,
+        0.05
+      ],
+      [
+        0.37271,
+        0.15
+      ],
+      [
+        0.42076,
+        0.3
+      ],
+      [
+        0.45236,
+        0.5
+      ],
+      [
+        0.47577,
+        0.7
+      ],
+      [
+        0.49597,
+        0.9
+      ],
+      [
+        0.51518,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.035
+      ],
+      [
+        1,
+        0.022
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.03,
+      "footWidth": 0.05,
+      "recess": 0.015,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.08,
+      "fillet": 0.06
+    }
+  },
+  "handle": null,
+  "surface": {
+    "outside": "#b9c6c8",
+    "inside": "#c3cdce",
+    "rim": "#c3cdce",
+    "handle": "#b9c6c8",
+    "base": "#d8d4cc",
+    "finish": "satin",
+    "seen": {
+      "how": "lit glaze in the photos (measuring/colours.mjs and region medians), white-balanced against the counter where it was lit; by eye where too dim",
+      "note": "Pale ice blue-grey glaze; the photo is too dim and warm to read it (seen #625c50): colour set by eye."
+    }
+  },
+  "notes": [
+    "Free outline fit: IoU 98.9 %; camera tilt 31 degrees, 2.6 heights (~23 cm) away. The ribs are not modelled.",
+    "The fitted rim \u00d8 / height (1.03) matches the catalog's 90 mm high, 90 mm long."
+  ],
+  "doubts": [
+    "Identified as Swedish Grace by eye; the catalog entry lists width 115 mm, which does not fit a round handleless cup.",
+    "No tape photo: height and rim not measured."
+  ]
+}

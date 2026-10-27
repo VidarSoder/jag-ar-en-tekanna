@@ -79,7 +79,7 @@ function read(image, trace, onProgress) {
 export function readWithCutout(image, mask, { onProgress = () => {}, hint = null } = {}) {
   const started = performance.now();
   try {
-    if (hint && hint.tilt > FROM_ABOVE) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att muggens profil syns"), fromAbove: true, readMs: performance.now() - started };
+    if (hint && hint.tilt > FROM_ABOVE) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
     const read = (h) => {
       const r = interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress, hint: h });
       r.method = h ? "hinted" : "given";
@@ -101,7 +101,7 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
 export async function readWithCutoutAsync(image, mask, fitAll, { hint = null } = {}) {
   const started = performance.now();
   try {
-    if (hint && hint.tilt > FROM_ABOVE) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att muggens profil syns"), fromAbove: true, readMs: performance.now() - started };
+    if (hint && hint.tilt > FROM_ABOVE) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
     const read = async (h) => {
       const steps = interpretSteps({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: () => {}, hint: h });
       let step = steps.next();
@@ -131,10 +131,10 @@ function choose(results) {
   const best = close.find((r) => r.mug.handle) ?? mugs[0];
   best.candidates = results.map((r) => ({ method: r.method, status: r.status, fitRms: r.fitRms, handleSide: r.camera?.handleSide, lead: r.handleLead, message: r.message }));
   if (Math.max(...best.mug.body.profile) > MAX_WIDTH) {
-    return { ...reject("det här ser för brett och platt ut för en mugg sedd från sidan: är fotot taget uppifrån?"), mask: best.mask };
+    return { ...reject("det här ser för brett och platt ut för en kopp sedd från sidan: är fotot taget uppifrån?"), mask: best.mask };
   }
   if (best.fitRms > MAX_FIT_RMS) {
-    return { ...reject(`det här ser inte ut som en mugg sedd från sidan (närmaste muggform missar konturen med ${(100 * best.fitRms).toLocaleString("sv-SE", { maximumFractionDigits: 1 })} % av höjden)`), mask: best.mask };
+    return { ...reject(`det här ser inte ut som en kopp sedd från sidan (närmaste koppform missar konturen med ${(100 * best.fitRms).toLocaleString("sv-SE", { maximumFractionDigits: 1 })} % av höjden)`), mask: best.mask };
   }
   return best;
 }
@@ -155,10 +155,10 @@ function interpret(args) {
 
 function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null }) {
   const mug = mainComponent(close3(fg, W, Hh), W, Hh);
-  if (!mug) return reject("ingen mugg hittades: inget sticker ut från bakgrunden");
+  if (!mug) return reject("ingen kopp hittades: inget sticker ut från bakgrunden");
   fillSmallHoles(mug.mask, W, Hh, mug.area * 0.003);
-  if (mug.area < W * Hh * 0.02) return reject("ingen mugg hittades: det största föremålet är för litet");
-  if (mug.bordersTouched >= 3) return reject("kunde inte skilja muggen från bakgrunden: prova en enklare bakgrund");
+  if (mug.area < W * Hh * 0.02) return reject("ingen kopp hittades: det största föremålet är för litet");
+  if (mug.bordersTouched >= 3) return reject("kunde inte skilja koppen från bakgrunden: prova en enklare bakgrund");
 
   const m = mug.mask;
   const rows = [];
@@ -169,7 +169,7 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null }) 
   }
   const top = rows.findIndex(Boolean), bottom = Hh - 1 - [...rows].reverse().findIndex(Boolean);
   const tall = bottom - top;
-  if (tall < 40) return reject("muggen är för liten i fotot");
+  if (tall < 40) return reject("koppen är för liten i fotot");
 
   // Axis: the middle of the silhouette just under the rim and just above the base, where handles don't reach.
   const mids = [];
@@ -207,13 +207,16 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null }) 
   const baseR = median(range(bottom - 0.08 * tall, bottom - 0.03 * tall).map(edge));
   // Then fit the body to the whole outline (body-fit.js): the profile and the tilt together.
   // Pixel edges sit half a pixel outside the pixel centres.
-  const widest = Math.max(...range(top, bottom).map(edge));
   // Rows a little below the outline are compared too (as empty), so a guess that draws
   // where there is nothing is penalised. Not above it: with a light inside cut away, the
   // back of the rim can be missing from the outline even though the mug is there.
   const margin = Math.round(0.1 * tall);
   const observed = { rows: range(top, bottom + margin), columns: [], bottom: [] };
   observed.edge = observed.rows.map((y) => (y >= 0 && y < Hh && rows[y] ? edge(y) + 0.5 : 0));
+  observed.hidden = hiddenRows(observed, top, tall);
+  // The widest the body gets, from the rows left after hidden ones: something in front that
+  // juts out sideways must not stretch the bottom's columns past the mug.
+  const widest = Math.max(...observed.edge) - 0.5;
   for (let x = 0; x <= 0.95 * widest; x += 1) {
     observed.columns.push(x); observed.bottom.push(columnBottom(axis + plainSide * x) + 0.5);
   }
@@ -247,7 +250,7 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null }) 
     surface: { ...colours, print: null },
   };
   const errors = validate(description);
-  if (errors.length) return { ...reject("kunde inte tolka det här som en mugg"), detail: errors[0], mask: m };
+  if (errors.length) return { ...reject("kunde inte tolka det här som en kopp"), detail: errors[0], mask: m };
   return {
     status: "mug",
     fitRms: Math.sqrt(fit.error) / heightPx,
@@ -415,6 +418,24 @@ function borderClusters(lab, W, H, k = 4) {
     centres = sums.map((t, j) => (t[3] ? [t[0] / t[3], t[1] / t[3], t[2] / t[3]] : centres[j]));
   }
   return centres;
+}
+
+// Rows where something in front of the mug (a tape measure, a spoon, a hand) bites into or
+// bulges out of its outline: a mug's wall is smooth, so a row whose edge is far from the
+// median of the rows around it is not the wall. Those rows get the median instead, and are
+// marked so the fit leaves them out; the shape comes from the rows above and below. The rim
+// and the base, where the edge rightly turns fast, are never marked.
+function hiddenRows(observed, top, tall) {
+  const reach = Math.max(2, Math.round(0.1 * tall)), limit = 0.06 * tall;
+  const hidden = new Uint8Array(observed.rows.length);
+  const first = Math.round(0.08 * tall), last = Math.round(0.92 * tall);
+  const near = (i) => observed.edge.slice(Math.max(first, i - reach), Math.min(last, i + reach) + 1);
+  const medians = observed.rows.map((_, i) => (i >= first && i <= last ? median(near(i)) : 0));
+  observed.rows.forEach((y, i) => {
+    if (i >= first && i <= last && Math.abs(observed.edge[i] - medians[i]) > limit) hidden[i] = 1;
+  });
+  hidden.forEach((h, i) => { if (h) observed.edge[i] = medians[i]; });
+  return hidden;
 }
 
 // Distance to the nearest background colour; lightness counts half, so shadows stay background.

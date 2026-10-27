@@ -32,7 +32,7 @@ export function checkPrintability(report, { R, inner, H, hasHandle }) {
     add("handle", thickness >= MINIMUMS.handleThickness && width >= MINIMUMS.handleWidth,
         `handtag ${mm(thickness)} × ${mm(width)} mm`, `handtaget ${mm(thickness)} × ${mm(width)} mm är för tunt`);
     add("finger-gap", clearance >= FINGER_GAP, `fingergrepp ${mm(clearance)} mm`,
-        `fingergrepp ${mm(clearance)} mm: ett finger får inte plats, går bra för en prydnadsmugg`, "warn");
+        `fingergrepp ${mm(clearance)} mm: ett finger får inte plats, går bra för en prydnadskopp`, "warn");
   }
 
   let outerAngle = 0, innerAngle = 0;

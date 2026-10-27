@@ -5,6 +5,7 @@ whose status is `accepted`.
 
 Status, in order:
   decided by eye   decisions.jsonl says so (accepted or rejected, with the reason)
+                   (a decision may instead give only the kind, "type", which then wins over the review's)
   unreviewed       no review of this exact mask yet
   rejected         the review says the outline is wrong, is not one mug, or it is not a mug;
                    or a photo we could not build a proper mug from (the rules below)
@@ -38,6 +39,7 @@ SOURCES = {
     "real": ("real-manifest.json", "real/{id}.jpg", "real-masks/{id}.png", "teacher: BiRefNet-lite"),
     "lvis": ("lvis-manifest.json", "lvis/photos/{id}.jpg", "lvis/masks/{id}.png", "people: LVIS v1 polygons"),
     "openverse": ("openverse-manifest.json", "openverse/{id}.jpg", "openverse-masks/{id}.png", "teacher: BiRefNet-lite"),
+    "own": ("own-manifest.json", "own/{id}.jpg", "own-masks/{id}.png", "teacher: BiRefNet-lite"),
 }
 
 
@@ -57,7 +59,7 @@ def main():
     for r in jsonl(HERE / "reviews.jsonl"):
         reviews[(r["source"], r["id"], r["mask"])] = r  # the latest review of each mask
     decisions = {(d["source"], d["id"]): d for d in jsonl(HERE / "decisions.jsonl")}
-    flags = {src: json.loads((TRAINING / f"{src}-labels.json").read_text()) for src in ("real", "openverse") if (TRAINING / f"{src}-labels.json").exists()}
+    flags = {src: json.loads((TRAINING / f"{src}-labels.json").read_text()) for src in ("real", "openverse", "own") if (TRAINING / f"{src}-labels.json").exists()}
     records = []
     for source, (manifest, photo, mask, mask_from) in SOURCES.items():
         if not (TRAINING / manifest).exists():
@@ -71,7 +73,7 @@ def main():
             answer = (review or {}).get("answer") or {}
             auto = (flags.get(source, {}).get(e["id"]) or {}).get("flag")
             decision = decisions.get((source, e["id"]))
-            if decision:
+            if decision and decision.get("status"):
                 status, reason = decision["status"], f"by eye ({decision.get('by', '?')}): {decision['reason']}"
             elif not review:
                 status, reason = "unreviewed", "no review of this mask yet"
@@ -92,7 +94,8 @@ def main():
             records.append({"source": source, "id": e["id"], "photo": p, "mask": m, "mask_hash": digest, "mask_from": mask_from,
                             "licence": e.get("license"), "credit": e.get("credit"), "url": e.get("source"),
                             "auto_flag": auto, "review": answer or None, "status": status, "reason": reason,
-                            "type": answer.get("type") if answer.get("type") in TYPE_IDS else None})
+                            # a decision by eye may set only the kind, and that wins over the review's
+                            "type": (decision or {}).get("type") or (answer.get("type") if answer.get("type") in TYPE_IDS else None)})
     OUT.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records))
     counts = Counter((r["source"], r["status"]) for r in records)
     for (source, status), n in sorted(counts.items()):

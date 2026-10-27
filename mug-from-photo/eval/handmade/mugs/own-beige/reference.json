@@ -1,0 +1,209 @@
+{
+  "schema": "mug-ref/1",
+  "id": "own-beige",
+  "why": "The owner's own wide, low tan stoneware cup with a C handle: first reference with tape-measured sizes (rim, foot ring, handle reach); low camera at about 23 degrees.",
+  "photo": {
+    "file": "eval/handmade/own/photos/IMG_8011.jpg",
+    "mask": "eval/handmade/own/masks/IMG_8011.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          350,
+          352
+        ]
+      }
+    ],
+    "set": "the owner's own photos (eval/handmade/own), mask made here",
+    "license": "the owner's own photo, for this project",
+    "credit": "the project owner"
+  },
+  "realSize": {
+    "heightMm": 88.6,
+    "rimDiameterMm": 120,
+    "basis": "rim and foot ring measured by the owner with a tape; height derived from the fitted body (rim \u00d8 / height 1.354)"
+  },
+  "measured": [
+    {
+      "what": "rim outer diameter",
+      "mm": 120,
+      "plusMinus": 2,
+      "source": "measured by the owner, tape in photo IMG_8012",
+      "read": "cm scale: the far outer edge at 11.97-12.0 cm (inch scale 4.7-4.75 in); hook over the near rim; tape through the centre"
+    },
+    {
+      "what": "foot ring outer diameter (unglazed white ring it stands on)",
+      "mm": 74,
+      "plusMinus": 3,
+      "source": "measured by the owner, tape in photo IMG_8013",
+      "read": "cm scale 7.5-7.6 cm at the tape (inch about 3.0 in); the ring's ellipse in the photo gives 7.2 cm; hook tip position uncertain"
+    },
+    {
+      "what": "handle end beyond the rim's outer edge",
+      "mm": 28,
+      "plusMinus": 2,
+      "source": "measured by the owner, tape in photo IMG_8015",
+      "read": "cm scale 2.8 cm, hook against the rim's outer edge"
+    },
+    {
+      "what": "handle end beyond the wall at the handle's top joint",
+      "mm": 33,
+      "plusMinus": 2,
+      "source": "measured by the owner, tape in photo IMG_8014",
+      "read": "cm scale 3.3 cm, hook against the wall at the handle root"
+    }
+  ],
+  "camera": {
+    "elevationDeg": 23.16049,
+    "azimuthDeg": -90,
+    "rollDeg": -0.30579,
+    "distance": 9.26683,
+    "scale": 252.24188,
+    "target": [
+      350.18829,
+      404.59656
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.4981,
+        0
+      ],
+      [
+        0.47391,
+        0.05
+      ],
+      [
+        0.50386,
+        0.15
+      ],
+      [
+        0.60839,
+        0.3
+      ],
+      [
+        0.65382,
+        0.5
+      ],
+      [
+        0.68236,
+        0.7
+      ],
+      [
+        0.7137,
+        0.9
+      ],
+      [
+        0.67683,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.045
+      ],
+      [
+        1,
+        0.034
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.09,
+      "footWidth": 0.05,
+      "recess": 0.015,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.08,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "c",
+    "path": [
+      [
+        0.69171,
+        0.80286
+      ],
+      [
+        0.74696,
+        0.75038
+      ],
+      [
+        0.92658,
+        0.66943
+      ],
+      [
+        0.98395,
+        0.50078
+      ],
+      [
+        0.83912,
+        0.33718
+      ],
+      [
+        0.68005,
+        0.32114
+      ],
+      [
+        0.61767,
+        0.34305
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.09919,
+        "width": 0.11,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.1051,
+        "width": 0.1012,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 1,
+        "thickness": 0.1484,
+        "width": 0.11,
+        "outer": 2.4,
+        "inner": 2.6
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.02
+    }
+  },
+  "surface": {
+    "outside": "#8b704f",
+    "inside": "#8b704f",
+    "rim": "#8b704f",
+    "handle": "#8b704f",
+    "base": "#e0d6c4",
+    "finish": "matte",
+    "seen": {
+      "how": "lit glaze in the photos (measuring/colours.mjs and region medians), white-balanced against the counter where it was lit; by eye where too dim",
+      "note": "Matte tan glaze inside and out, unglazed white foot ring. The photos are dim and warm: the lit glaze (#86663f in IMG_8011) was white-balanced against the lit counter in the same photo."
+    }
+  },
+  "notes": [
+    "Base radius fixed to the tape's foot ring (74 mm) plus a 0.09 base rounding; the free outline fit had put the foot at 60 mm (IoU 95.8 %); with the tape value it fits better (97.1 %).",
+    "Camera fitted: tilt 23 degrees, 9.3 heights (~82 cm) away; the inner front edge of the rim marked by hand at [350, 352]."
+  ],
+  "doubts": [
+    "The model's handle reaches 34 mm beyond the rim; the tape says 28 mm (IMG_8015) or 33 mm from the wall (IMG_8014): handle reach uncertain by ~5 mm.",
+    "Height (88.6 mm) is derived, not measured.",
+    "Handle width across its plane (11 mm at this scale) is assumed."
+  ]
+}

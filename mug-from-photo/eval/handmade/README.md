@@ -1,6 +1,7 @@
 # Hand-made reference mugs
 
-Ten real mugs from photos we hold with known licences, each measured by hand from its photo
+Ten real mugs from photos we hold with known licences (plus five of the owner's own cups with
+tape-measured sizes, below), each measured by hand from its photo
 and built as a careful 3D model: the source of truth for what SeeMugg should produce. They are
 used to
 
@@ -36,8 +37,11 @@ eval/handmade/
 ├── scoring/
 │   ├── score-app.mjs           the app's reading (read-mug.js, shipped cut-out model) against the references
 │   └── baseline.json           the recorded baseline (score-app.mjs --record)
+├── own/                    the owner's own cups (photographed at home, 900 px, metadata stripped)
+│   ├── photos/                 the side views IMG_8007-8011 (the tape photos are not in git)
+│   └── masks/                  their silhouettes, made here (cut-out model, refined by colour, hand cuts at the base)
 └── mugs/
-    ├── mugs.json               the ten ids and why each was picked
+    ├── mugs.json               every id and why each was picked (ten from photos, five own-* cups)
     └── <id>/
         ├── reference.json      the measured description (mug-ref/1) with its camera, notes and doubts
         ├── mug1.json           the closest mug/1 and what was lost in it
@@ -81,6 +85,43 @@ verified mask (check.json). The full reasons are in `mugs/mugs.json` and each re
 No true espresso cup with a usable licence and a clean side view was among the photos we
 hold (the accepted training photos with espresso cups are top views with saucers);
 white-on-white is the nearest shape.
+
+## The owner's own cups (own-*, 2026-10-27)
+
+The first references with real measured sizes: the owner's cups, photographed at home, with a
+tape measure on top-down photos (cm scale read; inch scale as a cross-check). No photo shows
+a height: it is derived from the fitted body (rim diameter / height) and the measured rim.
+The side views' masks were made here (own/masks): the shipped cut-out model's mask, refined
+by colour at double resolution, opened, and cut by hand where it ran into the dish rack or the
+cutting board, and along the base in the shadow (checked on gridded crops).
+
+| id | photo | tape (cm scale) | derived | IoU | camera |
+|---|---|---|---|---|---|
+| own-beige | IMG_8011 | rim 120 mm (±2, IMG_8012); foot ring 74 mm (±3, IMG_8013); handle end 28 mm beyond the rim (IMG_8015), 33 mm beyond the wall at the handle root (IMG_8014) | height 88.6 mm | 97.1 % | tilt 23, 9.3 heights |
+| own-blue-band | IMG_8009 | rim 93 mm (±2, IMG_8016); foot 51 mm (±3, IMG_8018); lower body ~69 mm (IMG_8017, parallax) | height 74.3 mm | 96.9 % | tilt 26, 5.9 heights |
+| own-aubergine-a | IMG_8008 | rim 113 mm (±3, IMG_8019); foot 65 mm (±3, IMG_8020) | height 96.3 mm | 96.0 % | tilt 24, 5.6 heights |
+| own-aubergine-b | IMG_8010 | same cup, same body | | 96.1 % | tilt 25, 7.1 heights |
+| own-swedish-grace | IMG_8007 | none; catalog (Rörstrand Swedish Grace 30 cl: 90 mm high, 90 mm long) | rim 92.7 mm | 98.9 % | tilt 31, 2.6 heights |
+
+The measured foot was held fixed (with a 0.09 base rounding) and the camera and the rest of
+the profile fitted around it. For the beige cup that fits better than the outline alone
+(97.1 % against 95.8 %: the outline fit had put the foot at 60 mm). For the blue-band and
+aubergine cups the side view wants the lower body narrower than the measured foot: the
+models pinch in just above the foot (a foot that steps out). This is the one open conflict
+between tape and photo. The inner front edge of each rim was marked by hand (photo.marks);
+without it the camera's tilt came out 5-10 degrees too low. Lens distortion was not fitted
+(iPhone photos are corrected; a free k1 ran to its bound and only absorbed shape errors).
+Colours: the photos are dim and warm; the glazes were read where lit and white-balanced
+against the lit counter, or from the better-lit top views, or by eye (Swedish Grace), so the
+app's colour scores against these five mostly measure the light, not the reader.
+
+Open questions for the owner (each would make a reference exact):
+- every cup: the height, table to rim;
+- beige: the handle's outer end to the rim's outer edge again, straight out from the side (28 or 33 mm?), and the handle's thickness and width;
+- blue-band and aubergine: the diameter just above the foot (does the foot step out?), and the widest diameter of the belly;
+- aubergine: the rim again with the hook hooked over the rim (the hook overhung by ~3 mm);
+- Swedish Grace: rim diameter and height, and whether it is the Rörstrand Swedish Grace mug (the catalog lists width 115 mm);
+- handles: thickness and width at the middle.
 
 ## How the measurements were made
 
@@ -222,11 +263,16 @@ learned tilt as the fit's start as the page now does: `score-app.mjs --learned -
 | brown-square-handle | yes | 13.7 / 4.6 | 32.7 % | 1.09 / 0.67 | 0.092 | 1.22 | 1.49 | 9 / 4 / 8 | 92.3 % (96.9) |
 | blue-high-angle | yes | 41.5 / 35.6 | 4.0 % | 0.91 / 0.76 | 0.160 | 1.28 | 0.77 | 1 / 87 / 1 | 92.4 % (96.9) |
 | white-on-white | yes | 30.1 / 27.4 | 2.5 % | 0.64 / 0.59 | 0.103 | 1.22 | 1.11 | 1 / 13 / 2 | 88.6 % (97.6) |
+| own-beige | refused | - | - | - | - | - | - | - | 0 (97.2) |
+| own-blue-band | yes | 8.0 / 25.9 | 11.6 % | 0.54 / 0.69 | 0.084 | 1.06 | 1.51 | 54 / 49 / 49 | 94.6 % (96.9) |
+| own-aubergine-a | yes | 10.4 / 24.1 | 14.1 % | 2.31 / 0.70 | 0.081 | 1.01 | 1.19 | 9 / 40 / 9 | 94.9 % (96.0) |
+| own-aubergine-b | yes | 25.3 / 25.0 | 3.1 % | 0.43 / 0.70 | 0.021 | 1.23 | 1.43 | 8 / 34 / 8 | 94.2 % (96.1) |
+| own-swedish-grace | yes | 21.6 / 30.9 | 6.5 % | 0.48 / 0.48 | - | - | - | 50 / 59 / 50 | 97.4 % (98.9) |
 
-Means over the 9 read: tilt error 6.5 degrees, profile error 10.3 % of the rim radius, handle
-path 0.076 of the height, thickness x1.16, width x1.68, ΔE outside 9 / inside 23 / rim 30 /
-handle 16; silhouette IoU 83.1 % over all ten (the references: 97.6 %), app vs reference
-silhouette 91.6 %. Profile error and taper compare the shapes in the mug's own units, so a
+Means over the 13 read (of 15): tilt error 7.7 degrees, profile error 9.9 % of the rim radius, handle
+path 0.072 of the height, thickness x1.14, width x1.59, ΔE outside 16 / inside 30 / rim 34 /
+handle 20; silhouette IoU 80.8 % over all 15 (the references: 97.4 %), app vs reference
+silhouette 92.7 %. Profile error and taper compare the shapes in the mug's own units, so a
 wrong tilt that the outline hides (diner, brown) shows up here even when the IoU looks fine.
 
 ## Residual doubts (per mug in each reference's `doubts`)
