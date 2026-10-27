@@ -1,13 +1,16 @@
 // The photo projected back onto the mug's outside, through the fitted camera: a texture
 // for the viewer (u = angle around the mug, 0 at the handle; v = height). The back is the
-// front mirrored; near the outline, where the photo is too foreshortened to use, it
-// fades to the outside colour. Display only: print files carry the region colours.
+// front mirrored. Near the outline the photo is too foreshortened to trust, and just
+// beyond the fitted edge it shows the background and the handle's joints: there the last
+// trusted strip (SAFE) is stretched to the side, so no background or handle is painted on.
+// Display only: print files carry the region colours.
 // Plain pixels in and out, so it runs in the worker.
 
 import { radiusAt } from "../description/mug.js";
 import { tiltAt } from "../reading/body-fit.js";
 
 const TEX_W = 1024, TEX_H = 512;
+const SAFE = 0.35; // how far from the outline the photo is trusted, as |sin| of the angle from the handle's plane
 
 // photo: the full-size pixels { width, height, data }. Returns { width, height, data } (RGBA).
 export function projectPrint(photo, reading) {
@@ -30,14 +33,15 @@ export function projectPrint(photo, reading) {
       const toward = Math.abs(Math.sin(a)) * (Math.sign(-facing * Math.sin(a)) || 1);
       const seen = Math.abs(toward);               // 1 = facing the camera (or its mirror), 0 = at the outline
       let rgb = base, weight = 0;
-      if (seen > 0.08) {
-        const x = axis + facing * r * Math.cos(a);
-        const y = baseY - z * heightPx * cosTilt + r * seen * sinHere;
+      {
+        const s = Math.max(seen, SAFE), cosA = (Math.sign(Math.cos(a)) || 1) * Math.sqrt(1 - s * s);
+        const x = axis + facing * r * cosA;
+        const y = baseY - z * heightPx * cosTilt + r * s * sinHere;
         // The fitted surface says where the mug is; the cut-out mask can miss parts of the
         // print that look like the background (a white figure against a pale wall).
         if (x >= 0 && y >= 0 && x < W - 1 && y < reading.camera.height - 1) {
           rgb = sample(src, fw, fh, x * k, y * k);
-          weight = Math.min(1, (seen - 0.08) / 0.25);
+          weight = 1;
         }
       }
       const o = (ty * TEX_W + tx) * 4;

@@ -1,0 +1,40 @@
+{
+ "example": {
+  "id": "metal-handle-right",
+  "label": "Metallmugg, handtag till höger",
+  "credit": "upphovsperson anges inte på Commons",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-1).jpg"
+ },
+ "photo": {
+  "original": [
+   960,
+   1019
+  ],
+  "read": [
+   482,
+   512
+  ]
+ },
+ "cutout": {
+  "pixels": 73653,
+  "of": 246784
+ },
+ "shape": {
+  "tiltDeg": 10.6,
+  "profilePoints": 16,
+  "fitRms": 0.0088
+ },
+ "handle": {
+  "kind": "ear",
+  "points": 6
+ },
+ "model": {
+  "triangles": 36024,
+  "sizeMm": {
+   "x": 80,
+   "y": 64.8,
+   "z": 66.5
+  }
+ }
+}

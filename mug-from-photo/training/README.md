@@ -57,6 +57,8 @@ training/
 ├── predict-reading.py     a reading run's readings of the gold photos, for eval/run-gold.mjs --reading or --hint
 ├── train-cutout.py        training on MPS, real and synthetic photos mixed, scored on the gold set (never trained on) -> runs/<name>/
 ├── predict-gold.py        a run's cut-outs of the gold photos, for eval/run-gold.mjs --cutout-dir
+├── describe-backbone.py   MobileNetV3-Small as torchvision describes it, against our cut-out model -> backbone.json
+├── backbone.json          those numbers, for the Hur funkar det page
 ├── overnight.sh           a night's work in order: more synthetic photos, reading r2, labels, cut-out v3, all scored
 ├── export-js.py           a run -> app/models/cutout/ (layers as JSON, weights as float32) + a test reference
 ├── make-sources-gallery.mjs  a local page of every source (photos per source and verdict, synthetic, backgrounds,

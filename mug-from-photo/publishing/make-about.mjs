@@ -86,6 +86,8 @@ export function compute() {
       return { series, label: series.replace(pattern, label), read: h.read, of: h.mugs, iou: h.meanIou };
     })),
     reviews: { count: reviews.length, model: "DeepSeek v4.1 flash" },
+    steps: json(join(APP, "about/steps.json")),
+    backbone: json(join(TRAINING, "backbone.json")),
     tokens: tokenUse(),
     gold: { photos: json(join(EVAL, "gold/gold.json")).mugs.length, rig: json(join(EVAL, "gold3d/ycb/gold.json")).mugs.length,
       meshes: readdirSync(join(EVAL, "gold3d")).filter((f) => f.endsWith(".json")).length },
@@ -112,8 +114,20 @@ export function render(n, made = new Date()) {
   const examples = json(join(APP, "examples/manifest.json"));
   const minutes = Math.round(n.training.seconds / 60);
   const stat = (value, label) => `<div class="stat"><b>${value}</b><span>${label}</span></div>`;
-  const step = (no, title, body, chips) => `<li class="step"><span class="no">${no}</span><div><h3>${title}</h3><p>${body}</p><p class="chips">${chips.map((c) => `<span>${c}</span>`).join("")}</p></div></li>`;
   const row = (cells, head) => `<tr>${cells.map((c, i) => (head || i === 0 ? `<th${head ? ' scope="col"' : ' scope="row"'}>${c}</th>` : `<td>${c}</td>`)).join("")}</tr>`;
+  // Each step: its picture (from publishing/make-about-images.mjs, one example read as the app
+  // reads it), what happens, and that example's numbers at this step.
+  const pic = (file, alt) => { const [w, h] = /^[1-4]-/.test(file) ? n.steps.photo.read : [520, 520]; return `<img src="about/${file}" alt="${esc(alt)}" width="${w}" height="${h}" decoding="async">`; };
+  const step = (no, title, body, chips, image, fact, extra = "") => `<li class="step"><figure class="shot">${image}</figure><div><h3><span class="no">${no}</span>${title}</h3><p>${body}</p>${fact ? `<p class="fact">${fact}</p>` : ""}${extra}<p class="chips">${chips.map((c) => `<span>${c}</span>`).join("")}</p></div></li>`;
+  const st = n.steps, bb = n.backbone, HANDLES = { c: "C-format", d: "D-format", ear: "öra", loop: "ögla", square: "kantigt" };
+  const versus = `<table class="versus">
+        ${row(["", "Originalet", "Vår modell"], true)}
+        ${row(["Parametrar", sv(bb.original.parameters), `${sv(n.model.parameters)} <small>${pct(n.model.parameters / bb.original.parameters)} av originalet</small>`])}
+        ${row(["Storlek", `${sv(bb.original.fileMB, 1)}\u00a0MB`, kb(n.model.bytes)])}
+        ${row(["Svarar på", `vilken av ${sv(bb.original.classes)} saker ett foto visar`, "mugg eller inte, för varje pixel"])}
+        ${row(["Bild in", `${sv(bb.original.input)} × ${sv(bb.original.input)}`, `${sv(bb.cutout.input)} × ${sv(bb.cutout.input)}`])}
+        ${row(["Lager", `${sv(bb.original.stages)} steg och en klassificerare`, `de ${sv(bb.cutout.stagesKept)} första stegen och en egen avkodare (${sv(bb.cutout.decoderParameters)} parametrar)`])}
+      </table>`;
   return `<!doctype html>
 <html lang="sv">
 <head>
@@ -156,13 +170,20 @@ export function render(n, made = new Date()) {
   <section>
     <h2>Steg för steg</h2>
     <ol class="steps">
-      ${step(1, "Fotot", "Fotot avkodas i en bakgrundstråd (en web worker), rätt vänt, i två storlekar: en liten att läsa och en större för trycket. Sidan själv gör nästan inget, så den hackar aldrig.", ["web worker", "ImageBitmap"])}
-      ${step(2, "Utskärningen", `En egen liten modell markerar muggens pixlar: en MobileNetV3-Small-kodare med en lätt avkodare, ${sv(n.model.parameters)} parametrar, ${sv(n.model.input)} × ${sv(n.model.input)} pixlar in. Den körs i vanlig JavaScript, utan något ramverk, så den laddar på ${kb(n.model.bytes)} och funkar offline.`, ["MobileNetV3-Small", `${sv(n.model.parameters)} parametrar`, `${kb(n.model.bytes)}`, "ren JavaScript"])}
-      ${step(3, "Formen", "Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten; vinkeln söks på ett grovt rutnät och förfinas med gyllene snittet. På väg in: en tränad läsmodell (MobileNetV3-Small) som gissar vinkel, profil och handtag i ett svep, så att passningen bara behöver putsa, och som känner igen foton tagna uppifrån.", ["analys genom syntes", "16 profilpunkter", "gyllene snittet", "läsmodell (testas)"])}
-      ${step(4, "Handtaget", "Handtaget passas som en jämn kurva med tjocklek, mot pixlarna bredvid kroppen, så att också tunna och vikta handtag blir hela.", ["parametrisk kurva"])}
-      ${step(5, "3D-modellen", "Kroppens tvärsnitt svarvas runt axeln och handtaget sveps som ett rör längs sin kurva, direkt till det som ritas, på några hundradels sekunder. Skuggningen räknas en gång längs profilen (kroppen är rund) och delas runt om. Den går att ladda ner som GLB.", ["svarvad yta", "skuggning längs profilen", "GLB"])}
-      ${step(6, "Visningen", "Muggen ritas med WebGL direkt: glasyr, inbakad skuggning (strålar mot muggens exakta form), en mjuk skugga på bordet och fotots tryck runt om. Inget 3D-bibliotek, så sidan är liten och snabb.", ["WebGL 2", "inbakad skuggning", "egna shaders"])}
+      ${step(1, "Fotot", "Fotot avkodas i en bakgrundstråd (en web worker), rätt vänt, i två storlekar: en liten att läsa och en större för trycket. Sidan själv gör nästan inget, så den hackar aldrig.", ["web worker", "ImageBitmap"],
+        pic("1-photo.webp", "Exempelfotot: en metallmugg med handtaget till höger"), `${sv(st.photo.original[0])} × ${sv(st.photo.original[1])} pixlar in, läses i ${sv(st.photo.read[0])} × ${sv(st.photo.read[1])}.`)}
+      ${step(2, "Utskärningen", `En egen liten modell markerar muggens pixlar. Den börjar som MobileNetV3-Small, ett nätverk som lärt sig känna igen ${sv(bb.original.classes)} sorters saker på foton. Vi behåller bara dess första steg, sätter på en egen lätt avkodare och tränar om alltihop på muggar: från ${sv(bb.original.classes)} svar till ett enda, mugg eller inte, för varje pixel. Den körs i vanlig JavaScript, utan något ramverk, och funkar offline.`, ["MobileNetV3-Small", `${sv(n.model.parameters)} parametrar`, `${kb(n.model.bytes)}`, "ren JavaScript"],
+        pic("2-cutout.webp", "Samma foto där allt utom muggen är nedtonat, med utskärningens kant inritad"), `${sv(st.cutout.pixels)} av ${sv(st.cutout.of)} pixlar är mugg (${pct(st.cutout.pixels / st.cutout.of)}).`, versus)}
+      ${step(3, "Formen", "Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten; vinkeln söks på ett grovt rutnät och förfinas med gyllene snittet. På väg in: en tränad läsmodell (MobileNetV3-Small) som gissar vinkel, profil och handtag i ett svep, så att passningen bara behöver putsa, och som känner igen foton tagna uppifrån.", ["analys genom syntes", "16 profilpunkter", "gyllene snittet", "läsmodell (testas)"],
+        pic("3-shape.webp", "Den passade konturen, kanten och botten som ellipser, axeln och de 16 profilpunkterna över fotot"), `Kameran lutar ${sv(st.shape.tiltDeg, 1)}°. Den passade muggens kontur ligger i snitt ${sv(100 * st.shape.fitRms, 1)} % av höjden från fotots.`)}
+      ${step(4, "Handtaget", "Handtaget passas som en jämn kurva med tjocklek, mot pixlarna bredvid kroppen, så att också tunna och vikta handtag blir hela.", ["parametrisk kurva"],
+        pic("4-handle.webp", "Handtagets pixlar och kurvan som passats till dem"), st.handle ? `Ett handtag format som ${HANDLES[st.handle.kind] ?? st.handle.kind}, beskrivet med ${sv(st.handle.points)} punkter.` : "")}
+      ${step(5, "3D-modellen", "Kroppens tvärsnitt svarvas runt axeln och handtaget sveps som ett rör längs sin kurva, direkt till det som ritas, på några hundradels sekunder. Skuggningen räknas en gång längs profilen (kroppen är rund) och delas runt om. Den går att ladda ner som GLB.", ["svarvad yta", "skuggning längs profilen", "GLB"],
+        pic("5-model.webp", "Den byggda 3D-muggen utan glasyr och tryck, sedd från fotots vinkel"), `${sv(st.model.triangles)} trianglar, ${sv(st.model.sizeMm.x)} × ${sv(st.model.sizeMm.y)} × ${sv(st.model.sizeMm.z)} mm.`)}
+      ${step(6, "Visningen", "Muggen ritas med WebGL direkt: glasyr, inbakad skuggning (strålar mot muggens exakta form), en mjuk skugga på bordet och fotots tryck runt om. Inget 3D-bibliotek, så sidan är liten och snabb.", ["WebGL 2", "inbakad skuggning", "egna shaders"],
+        pic("6-view.webp", "Den färdiga muggen i appen, med glasyr, skugga och fotots tryck"), "")}
     </ol>
+    <p class="note">Exempelfoto: <a href="${esc(st.example.source)}" rel="noopener" target="_blank">${esc(st.example.label)}</a>, ${esc(st.example.credit)}, ${esc(st.example.license)}.</p>
   </section>
 
   <section>

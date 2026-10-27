@@ -37,7 +37,7 @@ for (const page of ["index.html", "hur-funkar-det.html"]) {
   writeFileSync(join(DIST, page), html);
 }
 
-for (const f of ["models", "examples", "fonts", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.png", "manifest.webmanifest"]) {
+for (const f of ["models", "examples", "about", "fonts", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.png", "manifest.webmanifest"]) {
   cpSync(join(APP, f), join(DIST, f), { recursive: true, filter: (p) => !p.endsWith(".DS_Store") && !p.endsWith("manifest.json") });
 }
 writeFileSync(join(DIST, "_headers"), `/models/*

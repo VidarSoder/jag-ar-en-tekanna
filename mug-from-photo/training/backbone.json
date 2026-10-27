@@ -1,0 +1,22 @@
+{
+ "name": "MobileNetV3-Small",
+ "weights": "IMAGENET1K_V1",
+ "recipe": "https://github.com/pytorch/vision/tree/main/references/classification#mobilenetv3-large--small",
+ "original": {
+  "parameters": 2542856,
+  "fileMB": 9.829,
+  "gflops": 0.057,
+  "classes": 1000,
+  "input": 224,
+  "imagenetTop1": 67.668,
+  "stages": 13
+ },
+ "cutout": {
+  "parameters": 204105,
+  "encoderParameters": 190520,
+  "decoderParameters": 13585,
+  "stagesKept": 9,
+  "input": 256,
+  "outputs": "one value per pixel: mug or not"
+ }
+}
