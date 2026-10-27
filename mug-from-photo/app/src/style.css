@@ -15,17 +15,9 @@
   --ink: #1f1a17; --muted: #6b6159; --line: rgb(0 0 0 / 0.08); --soft: rgb(0 0 0 / 0.045);
   --on-ink: #fff; --ok: #157347; --warn: #9a5b00; --bad: #b42318;
   --radius: 20px; --gap: 12px; --page: 1280px; /* everything sits in one centred column at most this wide */ --card: clamp(84px, 10vw, 140px);
-  color-scheme: light dark;
+  color-scheme: light; /* always light: it reads calmer and more finished than the dark version did */
   font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #12100e; --surface: #1d1a17; --stage: #181512; --stage-hi: #2c2621;
-    --glow-a: rgb(229 67 47 / 0.16); --glow-b: rgb(64 170 130 / 0.09); --floor: rgb(0 0 0 / 0.35); --edge: rgb(255 255 255 / 0.05);
-    --ink: #f3ece3; --muted: #a59a8e; --line: rgb(255 255 255 / 0.09); --soft: rgb(255 255 255 / 0.06);
-    --on-ink: #121211; --ok: #4cc38a; --warn: #f0b24a; --bad: #ff8a7a;
-  }
 }
 
 * { box-sizing: border-box; margin: 0; }
