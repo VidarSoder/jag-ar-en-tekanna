@@ -38,6 +38,18 @@ function tokenUse() {
     .sort((a, b) => b.total - a.total);
   return { since: all.map((e) => e.occurred_at).sort()[0]?.slice(0, 10) ?? null, ...sum(all), models, tasks };
 }
+// Every way of reading the gold photos that the harness has scored (eval/history.jsonl), in
+// Swedish, in the order shown: the latest run of each series.
+const VARIANTS = [
+  [/^app$/, "Appen idag: utskärningsmodellen, sedan passningen"],
+  [/^cutout:cutouts-(.+)$/, "Utskärningsmodell $1, sedan passningen"],
+  [/^hint:(.+)±(\d+):cutout:cutouts-(.+)$/, "Utskärning $3, läsmodellen $1 gissar vinkeln, passningen putsar (±$2°)"],
+  [/^fit-on-gold-cutout$/, "Passningen på facitmasken"],
+  [/^hint:(.+)±(\d+):fit-on-gold-cutout$/, "Facitmasken, läsmodellen $1 gissar vinkeln, passningen putsar (±$2°)"],
+  [/^reading:(.+):gold$/, "Facitmasken, läsmodellen $1 ensam (ingen passning)"],
+  [/^full$/, "Utan modell: egna utskärningar efter färg och kanter"],
+];
+
 const json = (p) => JSON.parse(readFileSync(p, "utf8"));
 const jsonl = (p) => (existsSync(p) ? readFileSync(p, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
 const files = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? files(join(dir, f)) : [join(dir, f)])).filter((f) => !f.endsWith(".DS_Store"));
@@ -62,8 +74,17 @@ export function compute() {
       realPasses: real ? +((steps * batch * (1 - share)) / real).toFixed(0) : 0, syntheticPasses: synth ? +((steps * batch * share) / synth).toFixed(1) : 0,
       seconds: Math.round(run.timings.train), device: run.device, goldIou: run.bestGoldIou },
     labels: { commons: { all: count("real"), accepted: count("real", "accepted"), rejected: count("real", "rejected") },
-      lvis: { all: count("lvis"), accepted: count("lvis", "accepted"), rejected: count("lvis", "rejected") } },
-    pool: { real: count("real", "accepted") + count("lvis", "accepted"), synthetic: synthMade },
+      lvis: { all: count("lvis"), accepted: count("lvis", "accepted"), rejected: count("lvis", "rejected") },
+      openverse: { all: count("openverse"), accepted: count("openverse", "accepted"), rejected: count("openverse", "rejected") } },
+    pool: { real: count("real", "accepted") + count("lvis", "accepted") + count("openverse", "accepted"), synthetic: synthMade },
+    reading: readdirSync(join(TRAINING, "runs")).filter((r) => r.startsWith("reading-") && existsSync(join(TRAINING, "runs", r, "ycb.json"))).sort().map((r) => {
+      const y = json(join(TRAINING, "runs", r, "ycb.json")), m = join(TRAINING, "runs", r, "metrics.json");
+      return { run: r, steps: existsSync(m) ? json(m).args.steps : null, tilt: y.tiltError, profile: y.profileError, above: y.fromAboveSeenAsAbove, aboveOf: y.fromAbove };
+    }),
+    variants: VARIANTS.flatMap(([pattern, label]) => [...new Set(history.map((r) => r.series ?? "full").filter((s) => pattern.test(s)))].map((series) => {
+      const h = history.filter((r) => (r.series ?? "full") === series).at(-1);
+      return { series, label: series.replace(pattern, label), read: h.read, of: h.mugs, iou: h.meanIou };
+    })),
     reviews: { count: reviews.length, model: "DeepSeek v4.1 flash" },
     tokens: tokenUse(),
     gold: { photos: json(join(EVAL, "gold/gold.json")).mugs.length, rig: json(join(EVAL, "gold3d/ycb/gold.json")).mugs.length,
@@ -137,7 +158,7 @@ export function render(n, made = new Date()) {
     <ol class="steps">
       ${step(1, "Fotot", "Fotot avkodas i en bakgrundstråd (en web worker), rätt vänt, i två storlekar: en liten att läsa och en större för trycket. Sidan själv gör nästan inget, så den hackar aldrig.", ["web worker", "ImageBitmap"])}
       ${step(2, "Utskärningen", `En egen liten modell markerar muggens pixlar: en MobileNetV3-Small-kodare med en lätt avkodare, ${sv(n.model.parameters)} parametrar, ${sv(n.model.input)} × ${sv(n.model.input)} pixlar in. Den körs i vanlig JavaScript, utan något ramverk, så den laddar på ${kb(n.model.bytes)} och funkar offline.`, ["MobileNetV3-Small", `${sv(n.model.parameters)} parametrar`, `${kb(n.model.bytes)}`, "ren JavaScript"])}
-      ${step(3, "Formen", "Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten; vinkeln söks på ett grovt rutnät och förfinas med gyllene snittet.", ["analys genom syntes", "16 profilpunkter", "gyllene snittet"])}
+      ${step(3, "Formen", "Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten; vinkeln söks på ett grovt rutnät och förfinas med gyllene snittet. På väg in: en tränad läsmodell (MobileNetV3-Small) som gissar vinkel, profil och handtag i ett svep, så att passningen bara behöver putsa, och som känner igen foton tagna uppifrån.", ["analys genom syntes", "16 profilpunkter", "gyllene snittet", "läsmodell (testas)"])}
       ${step(4, "Handtaget", "Handtaget passas som en jämn kurva med tjocklek, mot pixlarna bredvid kroppen, så att också tunna och vikta handtag blir hela.", ["parametrisk kurva"])}
       ${step(5, "3D-modellen", "Kroppens tvärsnitt svarvas runt axeln och handtaget sveps som ett rör längs sin kurva, direkt till det som ritas, på några hundradels sekunder. Skuggningen räknas en gång längs profilen (kroppen är rund) och delas runt om. Den går att ladda ner som GLB.", ["svarvad yta", "skuggning längs profilen", "GLB"])}
       ${step(6, "Visningen", "Muggen ritas med WebGL direkt: glasyr, inbakad skuggning (strålar mot muggens exakta form), en mjuk skugga på bordet och fotots tryck runt om. Inget 3D-bibliotek, så sidan är liten och snabb.", ["WebGL 2", "inbakad skuggning", "egna shaders"])}
@@ -150,6 +171,7 @@ export function render(n, made = new Date()) {
     <table>
       ${row(["", "Antal", "Om"], true)}
       ${row(["Riktiga foton, Wikimedia Commons", `${sv(n.labels.commons.accepted)} av ${sv(n.labels.commons.all)}`, "Fritt licensierade. En lärarmodell (BiRefNet) ritar masken; sedan granskas den."])}
+      ${row(["Riktiga foton, Openverse", `${sv(n.labels.openverse.accepted)} av ${sv(n.labels.openverse.all)}`, "Hittade med sökfrågor som DeepSeek skrev, sållade och maskade som ovan; licens per foto."])}
       ${row(["Riktiga foton, LVIS", `${sv(n.labels.lvis.accepted)} av ${sv(n.labels.lvis.all)}`, "Muggar ritade av människor (LVIS, CC BY 4.0) på foton med fri licens."])}
       ${row(["Syntetiska foton", sv(n.pool.synthetic), "Renderade muggar med exakta masker, bland saker och delvis skymda, mot riktiga bakgrunder och i studio."])}
       ${row(["Granskningar", sv(n.reviews.count), `${esc(n.reviews.model)} tittar på varje mask och säger ja eller nej; alla anrop bokförs.`])}
@@ -166,6 +188,12 @@ export function render(n, made = new Date()) {
       ${row(["Träningstid", `${sv(minutes)} min`])}
       ${row(["Förstärkning", "skala, beskärning, spegling, färg, oskärpa, brus, mugg på ny bakgrund"])}
     </table>
+    <h3>Läsmodellen</h3>
+    <p>Läsmodellen lär sig formen och kameran ur de syntetiska fotona, där svaret är exakt känt: vinkeln, var botten och kanten hamnar i bilden, profilen och handtagets kurva. Masken den får skadas med flit under träningen, så att den klarar en ofullständig utskärning. Den prövas på riggfotona, där vinkel och form är uppmätta. Som jämförelse missar passningen vinkeln med ±9,2° och profilen med 9,3 % där, och känner inte igen något foto taget uppifrån.</p>
+    <table>
+      ${row(["Körning", "Vinkelfel", "Profilfel", "Uppifrån"], true)}
+      ${n.reading.map((r) => row([`${esc(r.run.replace(/^reading-/, ""))}${r.steps ? `<small>${sv(r.steps)} steg</small>` : ""}`, `±${sv(r.tilt, 1)}°`, pct(r.profile), `${sv(r.above)} av ${sv(r.aboveOf)}`])).join("\n      ")}
+    </table>
   </section>
 
   <section>
@@ -176,6 +204,11 @@ export function render(n, made = new Date()) {
       ${n.results ? stat(pct(n.results.iou), "överlapp med facit (IoU)") : ""}
       ${n.rig ? stat(`${sv(n.rig.read)} av ${sv(n.rig.of)}`, "riggfoton från sidan lästa") : ""}
     </div>
+    <p>Allt vi har prövat på guldmuggarna, senaste mätningen av varje. Facitmasken visar hur bra formläsningen är när utskärningen är perfekt; skillnaden mot appen är vad utskärningen kostar.</p>
+    <table>
+      ${row(["Sätt att läsa", "Lästa", "IoU"], true)}
+      ${n.variants.map((v) => row([esc(v.label), `${sv(v.read)} av ${sv(v.of)}`, pct(v.iou)])).join("\n      ")}
+    </table>
   </section>
 
   <section id="tokens">
@@ -225,12 +258,13 @@ export function render(n, made = new Date()) {
     <h3>Träning och mätning</h3>
     <ul class="sources">
       <li>Foton från <a href="https://commons.wikimedia.org" rel="noopener" target="_blank">Wikimedia Commons</a> (CC0, public domain, CC BY, CC BY-SA), med källa per foto.</li>
+      <li>Foton via <a href="https://openverse.org" rel="noopener" target="_blank">Openverse</a>, med licens och källa per foto.</li>
       <li><a href="https://www.lvisdataset.org" rel="noopener" target="_blank">LVIS</a> (CC BY 4.0) på <a href="https://cocodataset.org" rel="noopener" target="_blank">COCO</a>-foton från Flickr med fri licens.</li>
       <li><a href="https://www.ycbbenchmarks.com" rel="noopener" target="_blank">YCB</a> och <a href="https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/" rel="noopener" target="_blank">Google Scanned Objects</a> (CC BY 4.0): 3D-skannade muggar och riggfoton.</li>
     </ul>
     <h3>Byggt med</h3>
     <ul class="sources">
-      <li><a href="https://github.com/Instrument/instrument-serif" rel="noopener" target="_blank">Instrument Serif</a> (SIL OFL 1.1), PyTorch och torchvision (BSD-3) för träningen.</li>
+      <li><a href="https://github.com/Instrument/instrument-serif" rel="noopener" target="_blank">Instrument Serif</a> (SIL OFL 1.1), PyTorch och torchvision (BSD-3) för träningen, MobileNetV3-Small (ImageNet-vikter, BSD-3) i båda modellerna, BiRefNet lite (MIT) som lärare för maskerna.</li>
     </ul>
   </section>
 </main>
