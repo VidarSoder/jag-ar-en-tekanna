@@ -104,3 +104,16 @@ Measured per stage (machine under heavy load, so absolute numbers are high): cut
 - Morning: compare r1/r2 (`runs/*/ycb.json`) and v2b/v3 (`eval/history.jsonl`); export the
   best cut-out (`export-js.py`) only if it beats the shipped one; wire the reading model in
   place of `fitBody`; run `publishing/make-about.mjs` (the script does) and commit.
+
+### What the night actually did, and the restart (2026-10-27 08:02)
+
+- Done: reading-r2 (12000 steps, 4 h) — on YCB tilt ±3.6°, profile 16.7%: worse than
+  r1 (±3.1°, 9.5%). It saw only 384 photos of the new mug families, because the renders
+  stopped on a handle the builder refuses; such seeds are now skipped. v2b-reviewed scored
+  21/25 at 77.2% (shipped: 86.6%): not adopted.
+- Not done: the teacher on the CPU needed ~12 GB a photo and swapped (~3 min a photo), so
+  only 130 of the 295 Openverse photos got masks, and the GPU waited 2.7 h for them. The
+  teacher now runs on MPS (~7 s a photo, 0.5 GB).
+- Restarted 08:02 (`training/data/night3.log`), GPU jobs one at a time: teacher on the
+  rest of Openverse and the real photos (~1 h), DeepSeek reviews beside it, cut-out v3,
+  synthetic photos 6736–17999, reading r3. Expect it done in the afternoon.
