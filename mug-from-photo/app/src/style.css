@@ -97,10 +97,12 @@ a { color: inherit; }
 .notice[hidden] { display: none; }
 /* Sending the photo of a failed reading: there from the start (the card never grows), the
    button a fixed width so its changing words move nothing. */
-.notice-share { display: grid; justify-items: center; gap: 8px; margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; }
+.notice-share { margin-top: 2px; }
 .notice-share[hidden] { display: none; }
-.notice-share .pill { width: 15.5em; justify-content: center; }
-.notice-share small { font-size: 12px; line-height: 1.4; }
+.notice-share small { font-size: 12px; line-height: 1.6; }
+/* The send link: a fixed width, its words changing in place, so nothing around it moves. */
+.notice-share .link { display: inline-block; width: 6.8em; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--ink); text-align: left; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.notice-share .link[aria-disabled="true"] { opacity: 0.55; cursor: default; text-decoration: none; }
 .notice-share a { color: inherit; text-underline-offset: 2px; }
 .notice-share .pill[aria-disabled="true"] { opacity: 0.55; cursor: default; }
 

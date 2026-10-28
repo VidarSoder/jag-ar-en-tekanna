@@ -120,7 +120,7 @@ function notice(text, opened = true, shareable = false) {
   $("notice-tip").hidden = !opened;
   $("notice-text").hidden = opened; // why a photo gave no cup is for the report, not the card; a photo that won't open gets its advice
   $("notice-share").hidden = !shareable; // set before the card shows: it never grows while seen
-  if (shareable) { $("share-photo").textContent = "Skicka fotot till oss"; $("share-photo").setAttribute("aria-disabled", "true"); }
+  if (shareable) { $("share-photo").textContent = "Skicka fotot"; $("share-photo").setAttribute("aria-disabled", "true"); }
   $("notice-text").textContent = `${text[0].toUpperCase()}${text.slice(1)}.`;
   $("notice").hidden = false;
   stage.classList.remove("busy");
@@ -133,13 +133,13 @@ function offerPhoto(sent, bitmap, gen) {
   button.onclick = null;
   sent.then((ticket) => {
     if (gen !== generation) return;
-    if (!ticket) { button.textContent = "Kan inte skicka just nu"; return; }
+    if (!ticket) { button.textContent = "Går inte nu"; return; }
     button.setAttribute("aria-disabled", "false");
     button.onclick = async () => {
       if (button.getAttribute("aria-disabled") === "true") return;
       button.setAttribute("aria-disabled", "true");
-      button.textContent = "Skickar fotot …";
-      button.textContent = (await sendPhoto(ticket, bitmap)) ? "Tack, fotot är skickat" : "Fotot gick inte att skicka";
+      button.textContent = "Skickar …";
+      button.textContent = (await sendPhoto(ticket, bitmap)) ? "Tack!" : "Gick inte";
     };
   });
 }

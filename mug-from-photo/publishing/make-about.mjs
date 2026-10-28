@@ -432,7 +432,7 @@ export const FOOTER = `<footer class="foot">
   <ul class="facts">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7zM12 12l7.5-4.3M12 12v8.5M12 12L4.5 7.7"/></svg>Från foto till 3D på under 3,5&nbsp;MB</li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6c2.8-1.2 5.6-1 8.5 1 2.9-2 5.7-2.2 8.5-1v12.5c-2.8-1.2-5.6-1-8.5 1-2.9-2-5.7-2.2-8.5-1zM12 7v12.5"/></svg>Tränad på öppen data</li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="11" width="13" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>Allt görs på din dator. Fotot skickas bara om du själv ber om det</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="11" width="13" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>Allt skapande sker lokalt</li>
   </ul>
   <p class="mark" aria-hidden="true"><svg viewBox="0 0 32 28"><path d="M22.3 12.6h1.2a3.3 3.3 0 0 1 0 6.6h-1.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.3 9.8l1.3 10.6a2.9 2.9 0 0 0 2.9 2.6h6a2.9 2.9 0 0 0 2.9-2.6l1.3-10.6z" fill="currentColor"/><ellipse cx="15.5" cy="9.8" rx="7.4" ry="3.4" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.4"/><circle cx="17.6" cy="10.1" r="1.8" fill="currentColor"/></svg><span>SeeKopp</span></p>
   <nav class="links" aria-label="Mer">
