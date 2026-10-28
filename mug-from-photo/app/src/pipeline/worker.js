@@ -18,6 +18,10 @@ import { loadPhoto } from "../capture/load-photo.js";
 // own colour and edge cut-outs.
 let gpuNet = null;
 let cutoutRun = null, readingRun = null; // the models' training runs, for error reports
+// The photo's own camera data (capture/exif.js) is read and sent with error reports, but the
+// reading does not use it yet: on the owner's measured cups it helped one shape and hurt two
+// (eval/handmade/scoring/score-app.mjs --camera). On once that settles.
+const READ_WITH_CAMERA = false;
 let manifold = null; // the WebAssembly union, loaded on the first print download
 const cutoutNet = (async () => {
   try {
@@ -86,12 +90,13 @@ onmessage = async ({ data: job }) => {
   const progress = (stage) => (fraction) => send({ type: "progress", stage, fraction });
   try {
     if (job.type === "photo") {
-      const { work, full, shown } = await loadPhoto(job.source, self.name);
-      photos.set(job.id, { work, full });
+      const { work, full, shown, camera } = await loadPhoto(job.source, self.name);
+      photos.set(job.id, { work, full, camera });
       for (const old of [...photos.keys()].slice(0, -3)) photos.delete(old);
       send({ type: "photo", photo: { id: job.id, width: work.width, height: work.height, shown } }, [shown]);
     } else if (job.type === "read") {
-      const work = photos.get(job.photo).work, net = await cutoutNet;
+      const { work, camera: said } = photos.get(job.photo), net = await cutoutNet;
+      const camera = READ_WITH_CAMERA ? said : null;
       // The cut-out on the GPU when there is one; if that fails, JavaScript from then on.
       let mask = null, cutMs = 0;
       if (gpuNet?.lost) gpuNet = null;
@@ -109,17 +114,19 @@ onmessage = async ({ data: job }) => {
       let reading = null;
       if (mask && fitPool) {
         progress("read")(0.3);
-        reading = await readWithCutoutAsync(work, mask, fitPool, { hint });
+        reading = await readWithCutoutAsync(work, mask, fitPool, { hint, camera });
         if (reading.status !== "mug" && !reading.fromAbove && cutoutShare(mask, work.width, work.height) >= MIN_CUTOUT_FOR_OWN) { // the reader's own cut-outs, as readMug does
           const own = readPhoto(work, { onProgress: (f) => progress("read")(0.9 + 0.1 * f) });
           if (own.status === "mug") reading = own;
         }
       }
-      reading ??= readMug(work, net, { onProgress: progress("read"), mask, hint });
+      reading ??= readMug(work, net, { onProgress: progress("read"), mask, hint, camera });
       if (hint) console.info(`learned tilt: ${((hint.tilt * 180) / Math.PI).toFixed(1)}°, ${Math.round(hintMs)} ms`);
       if (mask) reading.cutMs = cutMs;
       reading.models = { cutout: mask ? cutoutRun : null, reading: hint ? readingRun : null };
       if (hint) reading.hintTilt = Math.round((hint.tilt * 1800) / Math.PI) / 10;
+      if (said) reading.camera35 = Math.round(said.focal * 43.27); // the lens, when the photo says it (for the error report)
+      if (said?.pitch != null) reading.cameraPitch = Math.round((said.pitch * 1800) / Math.PI) / 10; // the phone's own tilt (iPhone)
       if (mask) reading.cutShare = cutoutShare(mask, work.width, work.height);
       reading.cutBackend = mask ? "webgpu" : "javascript";
       console.info(`cut-out: ${reading.cutBackend}, ${Math.round(reading.cutMs ?? 0)} ms`);

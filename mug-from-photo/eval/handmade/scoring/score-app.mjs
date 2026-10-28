@@ -19,12 +19,15 @@
 // --learned uses the learned tilt as the fit's start, as the page does; --record writes
 // scoring/baseline.json (the run, per mug and the means); --overlays draws each photo with the mask's
 // (green), the reference's (cyan) and the app's (magenta) outlines and the rim's front edge (yellow) into eval/out/references/. --browser-decode shrinks the photos
-// as the page does (eval/browser-decode.mjs) instead of with ImageMagick.
+// as the page does (eval/browser-decode.mjs) instead of with ImageMagick. --camera reads with the
+// camera data the reference keeps from its original photo (photo.camera: focal length and, from an
+// iPhone, the tilt), as the page does with a photo that has it.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { readMug } from "../../../app/src/reading/read-mug.js";
+import { trustedCamera } from "../../../app/src/capture/load-photo.js";
 import { createCutoutNet, cutOut } from "../../../app/src/reading/cutout-net.js";
 import { createReadingNet, readingInput, readingResult, readingWeights } from "../../../app/src/reading/reading-net.js";
 import { fitToWorkSize } from "../../../app/src/reading/photo-reader.js";
@@ -61,10 +64,11 @@ for (const id of ids) {
   const photo = loadPhoto(ref, W / size[0], [W, H]);
   if (args.includes("--browser-decode")) photo.rgba = browserRgba(join(PART, ref.photo.file), ids.map((i) => join(PART, loadRef(i).photo.file))).data;
   const image = { width: W, height: H, data: photo.rgba };
+  const camera = args.includes("--camera") && ref.photo.camera ? trustedCamera(ref.photo.camera, W, H) : null;
   const reading = learned ? (() => {
     const mask = cutOut(net, image);
-    return readMug(image, net, { mask, hint: readingResult(learned.graph, learned.net.run(readingInput(learned.graph.input, image, mask)), image) });
-  })() : readMug(image, net);
+    return readMug(image, net, { mask, camera, hint: readingResult(learned.graph, learned.net.run(readingInput(learned.graph.input, image, mask)), image) });
+  })() : readMug(image, net, { camera });
   const row = { id, status: reading.status, method: reading.method ?? null, ms: Math.round(reading.readMs ?? 0) };
   // The reference, at the working size.
   const refModel = await buildReference(ref, { union: false, segments: 96, tolerance: 5e-4, handleSteps: 120, handleSides: 24 });

@@ -21,7 +21,7 @@ export async function reportFailure({ kind, reading = null, error = null, photo 
     models: reading?.models ?? null,
     reading: reading && {
       status: reading.status, method: reading.method, fitRms: round(reading.fitRms), fromAbove: !!reading.fromAbove,
-      hintTilt: reading.hintTilt ?? undefined, cutBackend: reading.cutBackend, cutShare: round(reading.cutShare, 3),
+      hintTilt: reading.hintTilt ?? undefined, cameraPitch: reading.cameraPitch ?? undefined, camera35: reading.camera35 ?? undefined, cutBackend: reading.cutBackend, cutShare: round(reading.cutShare, 3),
       candidates: reading.candidates?.slice(0, 8).map((c) => ({ method: c.method, status: c.status, fitRms: round(c.fitRms), side: c.handleSide, message: c.message?.slice(0, 160) })),
       tilt: reading.camera ? deg(Math.asin(reading.camera.sinTilt)) : undefined,
     },

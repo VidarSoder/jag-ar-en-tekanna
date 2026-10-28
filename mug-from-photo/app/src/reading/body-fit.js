@@ -74,14 +74,23 @@ export function drawOutline({ tilt, persp = 0, near = 0, baseY, heightPx, profil
 // tilts within ±hint.window degrees of it are searched, a polish rather than a search.
 //
 // shape.straight: the wall is held to a straight line (with a small rounding at the base).
-// shape.closeness: 1 / the camera's distance in mug heights; a close camera looking down
+// shape.focal: the lens's focal length in pixels, when the photo says it (camera data): the
+// closeness is then measured, not tried. shape.closeness: 1 / the camera's distance in mug heights; a close camera looking down
 // by φ sees the tilt steepen toward the base (persp ≈ closeness·cos φ) and the rim, nearer
 // the lens, magnified (nearScale). photo-reader.js tries these beside the free shape.
 export function fitBody(observed, trace = null, onProgress = () => {}, hint = null, shape = {}) {
-  const straight = !!shape.straight, C = shape.closeness ?? 0;
-  const evaluate = (tilt, drop, persp = C * Math.cos(tilt), obs = observed, steps = 8) => {
-    const near = C, scale = (z) => nearScale(tilt, near, z);
-    const cos = Math.cos(tilt), sinBase = Math.sin(tiltAt(tilt, persp, 0)), sinRim = Math.sin(tiltAt(tilt, persp, 1));
+  const straight = !!shape.straight, focal = shape.focal ?? 0;
+  const evaluate = (tilt, drop, perspGiven, obs = observed, steps = 8) => {
+    // shape.focal (the lens's focal length in pixels, from the photo's own data): closeness is
+    // then no guess but the mug's height over it, worked out again as the height settles.
+    let C = focal ? Math.min((obs.lowest - obs.top) / Math.max(Math.cos(tilt), 0.3) / focal, 1) : shape.closeness ?? 0;
+    const cos = Math.cos(tilt);
+    let near, scale, persp, sinBase, sinRim;
+    const camera = () => {
+      near = C; scale = (z) => nearScale(tilt, near, z); persp = perspGiven ?? C * cos;
+      sinBase = Math.sin(tiltAt(tilt, persp, 0)); sinRim = Math.sin(tiltAt(tilt, persp, 1));
+    };
+    camera();
     // The base and rim rows depend on the base and rim radii, which the profile corrections
     // change, so all of them are updated together on every step until they settle.
     let baseR = obs.baseR, rimR = obs.rimR, guess = null;
@@ -94,6 +103,7 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
       if (straight) guess.profile = straightProfile(guess.profile);
       baseR = guess.profile[0] * heightPx * scale(0); // as seen
       rimR = guess.profile[PROFILE_POINTS - 1] * heightPx * scale(1);
+      if (focal) { C = Math.min(heightPx / focal, 1); camera(); }
     }
     const outline = outlineError(guess, obs);
     // The rim's front edge, where the photo shows it (rim-edge.js): the lip's inner edge, half a

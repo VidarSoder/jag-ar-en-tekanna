@@ -16,7 +16,8 @@
     ],
     "set": "the owner's own photos (eval/handmade/own), mask made here",
     "license": "the owner's own photo, for this project",
-    "credit": "the project owner"
+    "credit": "the project owner",
+    "camera": {"focal35":24,"width":4032,"height":3024,"gravity":[0.00558,-0.84764,-0.51984],"source":"the original IMG_8007.HEIC: its focal length, size and Apple acceleration vector (app/src/capture/exif.js); nothing else from the file"}
   },
   "realSize": {
     "heightMm": 90,

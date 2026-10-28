@@ -91,18 +91,21 @@ function read(image, trace, onProgress) {
 // harness): the same reading and gates, without the colour and edge cut-outs.
 // `hint`: the learned reading's tilt ({ tilt, window }): a photo it sees from above is
 // turned away, otherwise the body fit only polishes around that tilt (body-fit.js).
-export function readWithCutout(image, mask, { onProgress = () => {}, hint = null } = {}) {
+// `camera`: what the photo's own data says (load-photo.js trustedCamera): read with it first;
+// if that finds no mug, the reading goes on as without it.
+export function readWithCutout(image, mask, { onProgress = () => {}, hint = null, camera = null } = {}) {
   const started = performance.now();
   try {
-    if (hint && hint.tilt > FROM_ABOVE) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
+    if (aboveBy(hint, camera, mask, image)) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
     // Read once per way of finding the axis (AXES); the reading that fits best is kept.
-    const read = (h) => {
-      const rs = AXES.map((axisFrom) => interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress, hint: h, axisFrom }));
-      for (const r of rs) r.method = h ? "hinted" : "given";
-      return choose(byAxis(rs), { sideView: !!hint }); // a hint here is a side view: one from above was turned away
+    const read = (h, cam = null) => {
+      const rs = AXES.map((axisFrom) => interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress, hint: h, camera: cam, axisFrom }));
+      for (const r of rs) r.method = cam ? "camera" : h ? "hinted" : "given";
+      return choose(byAxis(rs), { sideView: !!(hint || cam) }); // a hint here is a side view: one from above was turned away
     };
     // A polish that finds no mug (the best tilt lay outside the window) gets the full search.
-    let result = read(hint);
+    let result = camera ? read(hint, camera) : { status: "reject" };
+    if (result.status !== "mug") result = read(hint);
     if (hint && result.status !== "mug") result = read(null);
     result.readMs = performance.now() - started;
     return result;
@@ -114,13 +117,13 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
 
 // readWithCutout with the fits run by fitAll (jobs -> a promise of their results, in order),
 // e.g. in parallel workers. The same reading as readWithCutout.
-export async function readWithCutoutAsync(image, mask, fitAll, { hint = null } = {}) {
+export async function readWithCutoutAsync(image, mask, fitAll, { hint = null, camera = null } = {}) {
   const started = performance.now();
   try {
-    if (hint && hint.tilt > FROM_ABOVE) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
+    if (aboveBy(hint, camera, mask, image)) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
     // The readings per axis run side by side: their fit jobs go to fitAll together.
-    const read = async (h) => {
-      const readings = AXES.map((axisFrom) => interpretSteps({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: () => {}, hint: h, axisFrom }));
+    const read = async (h, cam = null) => {
+      const readings = AXES.map((axisFrom) => interpretSteps({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: () => {}, hint: h, camera: cam, axisFrom }));
       let steps = readings.map((r) => r.next());
       while (steps.some((s) => !s.done)) {
         const jobs = steps.map((s) => (s.done ? [] : s.value)), fits = await fitAll(jobs.flat());
@@ -128,10 +131,11 @@ export async function readWithCutoutAsync(image, mask, fitAll, { hint = null } =
         steps = steps.map((s, i) => (s.done ? s : readings[i].next(fits.slice(k, (k += jobs[i].length)))));
       }
       const rs = steps.map((s) => s.value);
-      for (const r of rs) r.method = h ? "hinted" : "given";
-      return choose(byAxis(rs), { sideView: !!hint }); // a hint here is a side view: one from above was turned away
+      for (const r of rs) r.method = cam ? "camera" : h ? "hinted" : "given";
+      return choose(byAxis(rs), { sideView: !!(hint || cam) }); // a hint here is a side view: one from above was turned away
     };
-    let result = await read(hint);
+    let result = camera ? await read(hint, camera) : { status: "reject" };
+    if (result.status !== "mug") result = await read(hint);
     if (hint && result.status !== "mug") result = await read(null);
     result.readMs = performance.now() - started;
     return result;
@@ -186,7 +190,7 @@ function interpret(args) {
   return step.value;
 }
 
-function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null, axisFrom = "ends" }) {
+function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null, camera = null, axisFrom = "ends" }) {
   const mug = mainComponent(close3(fg, W, Hh), W, Hh);
   if (!mug) return reject("ingen kopp hittades: inget sticker ut från bakgrunden");
   fillSmallHoles(mug.mask, W, Hh, mug.area * 0.003);
@@ -271,6 +275,14 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null, ax
     top: Math.min(...range(0, 20).map((i) => columnTop(axis + plainSide * (i / 20) * rimGuess))) - 0.5,
     lowest: observed.bottom[0], baseR: baseR + 0.5, rimR: rimGuess + 0.5,
   });
+  // With the camera's own data the closeness is known (the focal length) and, from an iPhone,
+  // the tilt to a few degrees: one straight wall instead of four guessed distances, searched
+  // near the camera's tilt where there is one (else near the learned guess, or everywhere).
+  let focal = 0;
+  if (camera) {
+    focal = camera.focal * Math.hypot(W, Hh);
+    if (camera.pitch !== null) hint = { tilt: cameraTilt(camera, (observed.top + observed.lowest) / 2, W, Hh), window: CAMERA_WINDOW };
+  }
   // The rim's front edge inside the outline (rim-edge.js): it pins the tilt at the rim.
   // A logo or a coffee line makes edges too, so it is only looked for within the learned
   // tilt's window (a search over every tilt found the signature on white-signature).
@@ -278,7 +290,7 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null, ax
   const front = hint ? rimFront(toLab(data, W * Hh), m, W, Hh, { axis, top: observed.top + 0.5, rimR: rimGuess, tilts: [hint.tilt - span, hint.tilt + span] }) : null;
   if (front) observed.front = { ...front, rimR: rimGuess };
   if (trace) trace.observed = observed;
-  const fit = straightWalls(yield fitJobs(observed, hint));
+  const fit = straightWalls(yield (camera ? [{ observed, hint, shape: { focal } }, { observed, hint, shape: { straight: true, focal } }] : fitJobs(observed, hint)));
   const sinTilt = Math.sin(fit.tilt), cosTilt = Math.cos(fit.tilt);
   const { baseY, heightPx } = fit;
   const rimY = baseY - riseAt(fit.tilt, fit.near, heightPx, 1);
@@ -317,6 +329,23 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null, ax
     handleLead: lead / tall,
     mask: m,
   };
+}
+
+// The camera's tilt where it sees a row: how far the phone was tipped down, plus how far below
+// the picture's centre the row is, as an angle through the lens (a whole picture, so the
+// centre is the lens's).
+const CAMERA_WINDOW = 5; // degrees either side: the phone's sensor and the mug's middle are that good
+const cameraTilt = (camera, row, W, Hh) => camera.pitch + Math.atan((row - Hh / 2) / (camera.focal * Math.hypot(W, Hh)));
+
+// A photo from above is turned away: by the camera's own data where there is some, as it is
+// better than the learned guess, else by the learned reading's tilt.
+function aboveBy(hint, camera, mask, { width: W, height: Hh }) {
+  if (camera?.pitch != null) {
+    let first = -1, last = -1;
+    for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) if (mask[y * W + x]) { if (first < 0) first = y; last = y; break; }
+    return first >= 0 && cameraTilt(camera, (first + last) / 2, W, Hh) > FROM_ABOVE;
+  }
+  return !!hint && hint.tilt > FROM_ABOVE;
 }
 
 // Most mugs have straight walls, but a fit that may shape the wall freely bends it inward
