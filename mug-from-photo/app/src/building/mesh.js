@@ -86,7 +86,7 @@ function geometry(mug, s, shade) {
     const lineAo = smoothInside(occlusionAt(Float32Array.from(lineP), Float32Array.from(lineN), shape, undefined, LINE_RAYS), outline, (r, z) => r < R(z) - wall / 2);
     for (let i = 0; i < n; i++) ao.fill(lineAo[i], i * SEGMENTS, (i + 1) * SEGMENTS);
     if (handle) {
-      ao.set(occlusionAt(handle.tube.positions, vertexNormals(handle.tube.positions, handle.tube.indices), shape), bodyVerts);
+      ao.set(smoothOverMesh(occlusionAt(handle.tube.positions, vertexNormals(handle.tube.positions, handle.tube.indices), shape), handle.tube.indices), bodyVerts);
       shadeByHandle(ao, outline, lineN, shape, (r, z) => r >= R(z) - wall / 2);
     }
   }
@@ -113,6 +113,21 @@ function smoothInside(lineAo, outline, isInside) {
     out[i] = sum / weight;
   }
   return out;
+}
+
+// The handle's occlusion, a few rays per vertex, is blotchy vertex to vertex: averaged with
+// its neighbours on the tube, twice, it is the soft shade it should be.
+function smoothOverMesh(values, indices, passes = 2) {
+  let v = values;
+  for (let pass = 0; pass < passes; pass++) {
+    const sum = Float32Array.from(v), count = new Float32Array(v.length).fill(1);
+    for (let t = 0; t < indices.length; t += 3) for (let k = 0; k < 3; k++) {
+      const a = indices[t + k], b = indices[t + (k + 1) % 3];
+      sum[a] += v[b]; count[a]++; sum[b] += v[a]; count[b]++;
+    }
+    v = sum.map((x, i) => x / count[i]);
+  }
+  return v;
 }
 
 // The body's occlusion is shared round the axis, so it cannot know the handle: near it, each

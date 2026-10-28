@@ -1,9 +1,6 @@
-// The mug on a table, drawn with WebGL directly: glazed ceramic under a warm key light and
-// a soft studio, baked ambient occlusion, a soft shadow, the photo's print on the outside.
-// Each part is shaded for what it is: a clear glaze over the wall and the print, mirroring
-// the studio's lights in long, slightly wavering highlights; a lip that catches a line of
-// light; an inside with the rim's shadow across it and the far wall in its glaze; a foot
-// ring of bare clay; and the narrow dark where the mug meets the table.
+// The mug on a table, drawn with WebGL directly: a calm, satin ceramic in one soft light,
+// baked ambient occlusion, a soft shadow, the photo's print on the outside. The print and the
+// colours read from the photo carry the look; the shading stays quiet under them.
 // The print is projected from the photo while drawing (the same projection as
 // print-texture.js, per pixel), so nothing has to be worked out before the mug appears.
 // A new mug "prints" up from the table, seen first from the photo's own angle, then turns
@@ -11,7 +8,6 @@
 // is ~700 KB for what is three small shaders here.)
 
 import { radiusAt } from "../description/mug.js";
-import { LIGHT } from "./render-mesh.js";
 
 const MUG_VS = `#version 300 es
 in vec3 p;in vec3 n;in vec2 uv;in float light;in float region;
@@ -26,18 +22,13 @@ uniform vec3 eye,L,colors[4];uniform float clipZ,height,mouth;uniform int printM
 uniform float prof[16];uniform vec4 camA,camB;uniform vec2 photoSize;
 out vec4 o;
 // Lengths in millimetres (height: the mug's; mouth: the opening's inner radius), colours linear.
-const vec3 KEY=vec3(1.3,1.22,1.1);                        // the key light, warm, from L (above, front left)
-const vec3 SKY=vec3(.6,.64,.7),GROUND=vec3(.3,.27,.24);   // the studio's soft light from above and below
-const vec3 TABLE=vec3(.33,.29,.25);                       // the table, as mirrored low in the glaze
-const float KEY_PANEL=5.,TOP_LIGHT=3.;                    // the key light's tall softbox and one overhead, as mirrored
-const vec2 STRIP=vec2(.96,-.28);const float STRIP_LIGHT=6.; // a strip light to the right, slightly in front
-const float F0=.04;                                       // glaze is glass: 4 % mirrored head-on
-const float GLOSS_BLUR=.025;                              // how soft its mirror image is: nearly sharp
-const float WOBBLE=.03;                                   // how far the glaze's surface leans from the shape
-const float WRAP=.12;                                     // light wrapping past the terminator
-const float LIP_ROUND=.8;                                 // a flat lip's edges are shaded round over this depth
-const float FOOT=1.3;                                     // the bare foot ring's height
-const vec3 CLAY=vec3(.46,.4,.33);                         // fired stoneware, unglazed
+// A calm, satin ceramic: the photo's print and colours are the look, and the light only says
+// where the form turns. The light (L) comes from just over the viewer's shoulder, so the side
+// facing you comes out much as it was read, and the form shows towards the edges.
+const vec3 LIT=vec3(1.05,1.04,1.02);                       // the side towards the light, barely warm
+const vec3 SHADE=vec3(.55,.56,.6);                         // the side away from it, a touch cooler, never dark
+const float WRAP=.7;                                       // how far the light wraps round: broad, soft shading
+const float SHEEN=.03;                                     // a satin glaze's faint, broad sheen
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 // mug.js's radiusAt: Catmull-Rom through the 16 profile radii.
 float radiusAt(float t){
@@ -57,53 +48,16 @@ vec3 projected(){
   // Towards the outline the photo sees the wall edge-on (shade, the handle's joint, its gap):
   // the print fades into the glaze there instead of being smeared round the side.
   return mix(colors[0],lin(texture(print,vec2(x,y)/photoSize).rgb),smoothstep(.22,.45,abs(sin(a))));}
-// Smooth value noise over space, 0..1: the glaze's slow waves and the bare clay's grain.
-float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-float noise(vec3 x){
-  vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
-  return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
-             mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
-vec3 noise3(vec3 x){return vec3(noise(x),noise(x+7.31),noise(x+13.7))-.5;}
-// A fired glaze is not quite the shape under it: it runs and settles in slow waves, longer
-// down the wall than round it. It shows only in what the glaze mirrors, so this leans only
-// the normal the reflection uses.
-vec3 glazeNormal(vec3 N){
-  vec3 q=wp*vec3(.12,.12,.05),w=noise3(q);
-  return normalize(N+2.*WOBBLE*(w-N*dot(w,N)));}
-// A tall light standing round the mug, seen from it in direction dir (a unit vector on the
-// table), width its half-width (as a sine), from below the table's edge up to top: the
-// lights that draw the long highlights down a glazed wall.
-float panel(vec3 r,vec2 dir,float width,float top,float blur){
-  vec2 h=r.xy/max(length(r.xy),1e-4);float side=abs(h.x*dir.y-h.y*dir.x);
-  return step(0.,dot(h,dir))*(1.-smoothstep(width,width+.02+blur,side))
-        *smoothstep(-.85-blur,-.7,r.z)*(1.-smoothstep(top,top+.05+blur,r.z));}
-// The studio as the glaze mirrors it (r: a direction; blur: how soft, wider for a rough surface
-// or a pixel that spans much of the room): a dim warm room, lighter overhead, the table below
-// the horizon, a softbox overhead (the rim's highlight) and two tall panels, a broad one on
-// the key light's side and a narrow strip on the right, so a wall seen from above still
-// mirrors a light down each side, as in a product photo.
-vec3 studio(vec3 r,float blur){
-  vec3 c=mix(vec3(.09,.08,.075),vec3(.62,.64,.68),smoothstep(-.1,.9,r.z));
-  c=mix(TABLE,c,smoothstep(-blur,blur,r.z+.03));
-  c+=TOP_LIGHT*smoothstep(.8,.9+blur,r.z);
-  c+=KEY_PANEL*panel(r,normalize(L.xy),.2,.75,blur);
-  c+=STRIP_LIGHT*panel(r,STRIP,.05,.6,blur+.015);
-  return c;}
 // Inside the cup a ray from here either leaves through the mouth or meets the wall across:
 // the height where it meets the wall (taken as the mouth's cylinder), above the rim if it gets out.
 float wallHit(vec3 d){
   vec2 p=wp.xy;float rc=max(mouth,length(p)+.05),a=dot(d.xy,d.xy),b=dot(p,d.xy),c=dot(p,p)-rc*rc;
   return wp.z+d.z*(-b+sqrt(max(b*b-a*c,0.)))/max(a,1e-5);}
-// What the glaze inside mirrors: the studio through the mouth, else the wall across, darker
-// the deeper it is; the rim draws the edge between them.
-vec3 insideMirror(vec3 r,vec3 base,float blur){
-  float z=wallHit(r),free=smoothstep(height-.4,height+.4+blur*20.,z);
-  vec3 wall=base*(.03+.55*pow(clamp(z/height,0.,1.),3.));
-  return mix(wall,studio(r,blur),free);}
+// Only the brightest values are rolled off (the shoulder of Khronos' PBR Neutral, without its
+// toe): below that a colour stays as it was read from the photo.
 vec3 tone(vec3 c){
-  float x=min(c.r,min(c.g,c.b));float f=x<.08?x-6.25*x*x:.04;c-=f;
-  float p=max(c.r,max(c.g,c.b));if(p<.76)return c;
-  float d=.24;float q=1.-d*d/(p+d-.76);float g=1./(.15*(p-q)+1.);return mix(c*q/p,vec3(q),1.-g);}
+  float p=max(c.r,max(c.g,c.b));if(p<.8)return c;
+  float d=.2;float q=1.-d*d/(p+d-.8);float g=1./(.15*(p-q)+1.);return mix(c*q/p,vec3(q),1.-g);}
 void main(){
   if(wp.z>clipZ)discard;
   vec3 base=reg!=0||printMode==0?colors[reg]:printMode==2?projected():lin(texture(print,tuv).rgb);
@@ -115,32 +69,19 @@ void main(){
   if(reg==1){
     float t=wp.z/height,slope=(radiusAt(t+.004)-radiusAt(t-.004))/.008;
     vec3 S=normalize(vec3(-normalize(wp.xy+1e-5),slope));N=normalize(mix(N,S,smoothstep(.95,.99,dot(N,S))));}
-  // The lip: a flat one's edges are knife-sharp in the mesh; shaded as if rounded, they catch
-  // a line of light like a real glazed lip.
-  N=normalize(N+vec3(0,0,1.6*smoothstep(height-LIP_ROUND,height,wp.z)*(1.-abs(N.z))));
-  // The foot: a ring of bare clay where the glaze was wiped off for the kiln, its edge a little
-  // wavy, with the glaze a touch thicker (darker) where it stops.
-  float bare=0.;
-  if(reg==0&&wp.z<FOOT+2.){
-    float edge=FOOT+.5*(noise(vec3(wp.xy*.45,0.))-.5);
-    bare=1.-smoothstep(edge-.12,edge+.12,wp.z);
-    float bead=smoothstep(edge,edge+.25,wp.z)*(1.-smoothstep(edge+.25,edge+1.2,wp.z));
-    vec3 clay=CLAY*mix(.85,1.15,dot(colors[0],vec3(.3,.59,.11)))*(.9+.2*noise(wp*1.7));
-    base=mix(base*(1.-.14*bead),clay,bare);}
-  // Light: the warm key, wrapped a little round the terminator (fired clay is not quite
-  // opaque), and the studio's soft light. Inside the cup the key is cut off by the rim: the
-  // rim's shadow falls across the inside, soft as from a softbox, softer the deeper it falls.
-  float pen=.6+.3*(height-wp.z),lit=reg==1?smoothstep(height-pen,height+pen,wallHit(L)):1.;
-  float wrap=max((dot(N,L)+WRAP)/(1.+WRAP),0.);
-  vec3 hemi=mix(GROUND,SKY,N.z*.5+.5);
-  vec3 diff=base*(KEY*wrap*lit*(reg==1?mix(.55,1.,ao):ao)+hemi*ao);
-  // The glaze over it all (the print sits under it): a near mirror of the studio, its share
-  // growing towards the edges (Fresnel). Bare clay reflects almost nothing.
-  vec3 G=glazeNormal(N),R=reflect(-V,G);
-  float F=(F0+(1.-F0)*pow(1.-max(dot(G,V),0.),5.))*(1.-.92*bare);
-  float blur=GLOSS_BLUR+bare*.5+length(fwidth(R))*.6;
-  vec3 spec=(reg==1?insideMirror(R,base,blur):studio(R,blur))*F*mix(.35,1.,ao);
-  o=vec4(pow(tone(diff*(1.-F)+spec),vec3(1./2.2)),1.);}`;
+  // Light: one soft light wrapped far round the form, from the shade's cool grey to just over
+  // the colour itself, and the baked occlusion (gentle outside). The inside is a hollow: a
+  // little darker than the outside from the rim down, more so towards the floor, and the rim
+  // keeps some of the light off the wall nearest it, softly.
+  float d=clamp((dot(N,L)+WRAP)/(1.+WRAP),0.,1.),occ=ao;
+  if(reg==1){
+    float pen=1.+.4*(height-wp.z);
+    d*=mix(.4,1.,smoothstep(height-pen,height+pen,wallHit(L)));
+    occ=mix(.4,1.,(ao-.16)/.84)*mix(.9,.62,smoothstep(0.,.55*height,height-wp.z));}
+  vec3 c=base*mix(SHADE,LIT,d)*occ;
+  // A satin glaze: a faint, broad sheen towards the light, nothing that sits on the print.
+  c+=SHEEN*pow(max(dot(N,normalize(L+V)),0.),12.)*occ;
+  o=vec4(pow(tone(c),vec3(1./2.2)),1.);}`;
 
 // The table (its shadow and the contact under the base) and the printing ring.
 const FLAT_VS = `#version 300 es
@@ -153,9 +94,7 @@ in vec2 g;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;u
 void main(){
   if(mode==1){o=tint;return;}
   float r=length(g)*extent;
-  // The cast shadow, the soft dark under the base, and a narrow crease where the foot meets
-  // the table (what makes a mug sit on it rather than float).
-  float a=texture(shadow,g*.5+.5).r*.2+.32*(1.-smoothstep(baseR*.55,baseR*1.2,r))+.22*(1.-smoothstep(baseR*.97,baseR*1.05,r));
+  float a=texture(shadow,g*.5+.5).r*.2+.32*(1.-smoothstep(baseR*.55,baseR*1.2,r));
   a*=1.-smoothstep(.75,1.,length(g));
   o=vec4(0.,0.,0.,a);}`;
 
@@ -226,7 +165,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       const fade = shading ? Math.min((performance.now() - shading) / 450, 1) : 1;
       if (fade >= 1) shading = 0;
       gl.uniform1f(u.aoFade, fade);
-      gl.uniform3fv(u.eye, eye); gl.uniform3fv(u.L, LIGHT); gl.uniform3fv(u["colors[0]"], mug.colors);
+      gl.uniform3fv(u.eye, eye); gl.uniform3fv(u.L, keyLight(eye, target)); gl.uniform3fv(u["colors[0]"], mug.colors);
       gl.uniform1f(u.clipZ, clipZ); gl.uniform1f(u.height, mug.z); gl.uniform1f(u.mouth, mug.mouth);
       gl.uniform1i(u.printMode, showPrint && mug.printTex ? mug.printMode : 0);
       gl.uniform1fv(u.prof, mug.projection?.profile ?? mug.profile); // the same mug's, the one the photo was fitted with
@@ -455,6 +394,16 @@ function perspective(fovy, aspect, near, far) {
   const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
   return [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0];
 }
+
+// The light the mug is shaded with comes from over the viewer's left shoulder and turns with
+// the view, so whatever side faces you shows the photo's colours as they were (the table's
+// soft shadow stays where render-mesh.js cast it, from its LIGHT).
+function keyLight(eye, target) {
+  const back = norm3(eye.map((v, i) => v - target[i])), right = norm3([-back[1], back[0], 0]);
+  return norm3(back.map((v, i) => v + KEY_UP * (i === 2 ? 1 : 0) - KEY_LEFT * right[i]));
+}
+const KEY_UP = 0.55, KEY_LEFT = 0.45; // how far above and to the left of the view
+const norm3 = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); };
 
 function lookAt(eye, target) {
   const sub = (a, b) => a.map((v, i) => v - b[i]), norm = (a) => { const l = Math.hypot(...a); return a.map((v) => v / l); };
