@@ -410,7 +410,7 @@ function handleColour({ data, W, Hh, pixels, curve, toImage, r }) {
 // --- colours ----------------------------------------------------------------------------
 
 function readColours({ data, m, W, axis, plainSide, edge, rimY, rimB, rimR, top, tall, handlePixels, handleColour }) {
-  const pick = (test) => {
+  const pick = (test, mode = null) => {
     const rs = [], gs = [], bs = [];
     for (let y = Math.round(top); y < top + tall; y++) {
       for (let x = 0; x < W; x++) {
@@ -418,12 +418,17 @@ function readColours({ data, m, W, axis, plainSide, edge, rimY, rimB, rimR, top,
         if (m[i] && test(x, y, i)) { rs.push(data[i * 4]); gs.push(data[i * 4 + 1]); bs.push(data[i * 4 + 2]); }
       }
     }
-    return rs.length > 20 ? hex(median(rs), median(gs), median(bs)) : null;
+    if (rs.length <= 20) return null;
+    return mode ? glazeOf(rs, gs, bs, mode === "inside") : hex(median(rs), median(gs), median(bs));
   };
-  const outside = pick((x, y) => y > top + 0.2 * tall && y < top + 0.85 * tall && plainSide * (x - axis) > 0 && plainSide * (x - axis) < 0.8 * edge(y)) ?? "#dddddd";
-  const inside = rimB > 3
-    ? pick((x, y) => y < rimY && y > rimY - rimB * 0.7 && Math.abs(x - axis) < rimR * 0.6) ?? outside
-    : outside;
+  const outside = pick((x, y) => y > top + 0.2 * tall && y < top + 0.85 * tall && plainSide * (x - axis) > 0 && plainSide * (x - axis) < 0.8 * edge(y), "outside") ?? "#dddddd";
+  // The inside: the inner wall just under the back of the lip (60-95 % of the way up from the
+  // opening's centre), not the middle of the opening, where coffee or tea is; a dark lip there
+  // is left out when there is enough lighter wall (glazeOf).
+  // Most mugs are white or nearly so inside: that is the inside when the opening is not seen
+  // (a level photo), or when all the band shows is near-black (coffee to the brim, a dark lip).
+  const seenInside = rimB > 3 ? pick((x, y) => y < rimY - rimB * 0.6 && y > rimY - rimB * 0.95 && Math.abs(x - axis) < rimR * 0.5, "inside") : null;
+  const inside = seenInside && lightness(seenInside) >= 30 ? seenInside : INSIDE_DEFAULT;
   const seen = handleColour ?? (handlePixels ? pick((x, y, i) => handlePixels[i]) ?? outside : outside);
   // A handle is nearly always glazed like the inside or the outside. A thin handle's few
   // pixels are easily shaded or mirror the table, so a colour near one of those glazes is
@@ -432,6 +437,35 @@ function readColours({ data, m, W, axis, plainSide, edge, rimY, rimB, rimR, top,
   const handle = near[0][1] < GLAZE_NEAR && near[0][1] < 0.75 * near[1][1] ? near[0][0] : seen;
   // The lip is nearly always glazed like the inside, which carries over the rim.
   return { outside, inside, rim: inside, handle };
+}
+
+// A glaze's colour from the pixels sampled on it: its hue and strength from the median of all
+// of them (a print's other colours do not take over), its lightness from the lit part of the
+// pixels of that hue (their 70th percentile: a median of all is the glaze in shade too, which
+// turns a white mug grey, and a white print must not pale a green glaze). For the inside,
+// near-black (coffee, tea, a dark lip) is left out when at least a third is lighter.
+function glazeOf(rs, gs, bs, inside) {
+  let ks = rs.map((_, k) => k);
+  const lab = rs.map((r, k) => toLab(Uint8ClampedArray.of(r, gs[k], bs[k], 255), 1));
+  if (inside) {
+    const light = ks.filter((k) => lab[k][0] >= 30);
+    if (light.length >= ks.length / 3) ks = light;
+  }
+  const [Lm, am, bm] = toLab(Uint8ClampedArray.of(median(ks.map((k) => rs[k])), median(ks.map((k) => gs[k])), median(ks.map((k) => bs[k])), 255), 1);
+  const alike = ks.filter((k) => Math.hypot(lab[k][1] - am, lab[k][2] - bm) < 12).map((k) => lab[k][0]).sort((x, y) => x - y);
+  return fromLab(alike.length >= 20 ? Math.max(Lm, alike[Math.floor(0.7 * alike.length)]) : Lm, am, bm);
+}
+
+const INSIDE_DEFAULT = "#f1ede6"; // a warm off-white, the inside of most mugs
+const lightness = (hexColour) => toLab(Uint8ClampedArray.of(...[1, 3, 5].map((i) => parseInt(hexColour.slice(i, i + 2), 16)), 255), 1)[0];
+
+// CIELAB (D65) -> "#rrggbb".
+function fromLab(L, A, B) {
+  const fy = (L + 16) / 116, fx = fy + A / 500, fz = fy - B / 200;
+  const inv = (t) => (t ** 3 > 0.008856 ? t ** 3 : (t - 16 / 116) / 7.787);
+  const X = 0.9505 * inv(fx), Y = inv(fy), Z = 1.089 * inv(fz);
+  const gamma = (c) => 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+  return hex(...[3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.204 * Y + 1.057 * Z].map((c) => Math.min(255, Math.max(0, gamma(Math.max(c, 0))))));
 }
 
 // --- image helpers ----------------------------------------------------------------------

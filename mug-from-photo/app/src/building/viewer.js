@@ -29,7 +29,7 @@ float radiusAt(float t){
   return .5*(2.*p1+(-p0+p2)*u+(2.*p0-5.*p1+4.*p2-p3)*u*u+(-p0+3.*p1-3.*p2+p3)*u*u*u);}
 // print-texture.js's projection: the point at this angle and height, through the fitted
 // camera (camA: axis, baseY, heightPx, cos tilt; camB: tilt, perspective, facing side, how near), the
-// last trusted strip stretched near the outline (SAFE), the back mirrored from the front.
+// print fading into the glaze near the outline, the back mirrored from the front.
 vec3 projected(){
   float a=tuv.x*6.2831853,z=1.-tuv.y;
   float st=sin(camB.x),m=1./(1.-camB.w*(z-.5)*st),m0=1./(1.+camB.w*.5*st);
@@ -37,7 +37,9 @@ vec3 projected(){
   float s=max(abs(sin(a)),.35),cosA=(cos(a)>=0.?1.:-1.)*sqrt(1.-s*s);
   float x=camA.x+camB.z*r*cosA,y=camA.y-camA.z*camA.w*((z-.5)*m+.5*m0)+r*s*sinHere;
   if(x<0.||y<0.||x>=photoSize.x-1.||y>=photoSize.y-1.)return colors[0];
-  return lin(texture(print,vec2(x,y)/photoSize).rgb);}
+  // Towards the outline the photo sees the wall edge-on (shade, the handle's joint, its gap):
+  // the print fades into the glaze there instead of being smeared round the side.
+  return mix(colors[0],lin(texture(print,vec2(x,y)/photoSize).rgb),smoothstep(.22,.45,abs(sin(a))));}
 vec3 env(vec3 r){
   vec3 c=mix(vec3(.16,.15,.14),vec3(.95,.96,1.),smoothstep(-.35,.85,r.z))*.5;
   c+=3.5*smoothstep(.92,.97,dot(r,normalize(vec3(-.55,-.55,.62))));

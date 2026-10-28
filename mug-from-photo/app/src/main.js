@@ -6,6 +6,7 @@
 import { photoInWorker, readInWorker, buildInWorker, printInWorker, shadeInWorker, solidInWorker, warm } from "./pipeline/client.js";
 import { drawOutline } from "./reading/body-fit.js";
 import { toGlb } from "./building/export.js";
+import { handleZone } from "./building/print-texture.js";
 import { createViewer } from "./building/viewer.js";
 
 const $ = (id) => document.getElementById(id);
@@ -66,7 +67,7 @@ async function fromPhoto(source, name) {
   const readAt = performance.now();
   const view = { tilt: Math.asin(reading.camera.sinTilt), side: reading.camera.handleSide || 1 };
   const { solid, mesh } = await buildInWorker(reading.mug, SIZE_MM, (s, f) => !stale() && progress(s, f), { plain: true });
-  const print = { image, camera: reading.camera, profile: reading.mug.body.profile }; // projected by the viewer
+  const print = { image: await withoutHandle(image, reading), camera: reading.camera, profile: reading.mug.body.profile }; // projected by the viewer
   const took = performance.now() - started;
   console.info(`photo -> 3D: decode ${Math.round(decodedAt - started)} ms, read ${Math.round(readAt - decodedAt)} ms (cut-out ${Math.round(reading.cutMs ?? 0)} ms, ${reading.cutBackend}), build ${Math.round(performance.now() - readAt)} ms`);
   await wait(Math.max(0, 400 - (performance.now() - readAt))); // the verdict's moment: the stamp, the outline drawing
@@ -176,6 +177,30 @@ function traceOnPhoto(reading) {
     p.classList.add("draw");
   }
   frame.classList.add("traced");
+}
+
+// The photo for the print with the handle's zone (print-texture.js handleZone) filled from
+// the other side of the mug, mirrored across its axis, with a soft edge: where the handle
+// stands in front of the body, the body gets the same glaze in the same light, not the handle
+// and its shade.
+async function withoutHandle(image, reading) {
+  const zone = handleZone(reading);
+  if (!zone) return image;
+  const k = image.width / reading.camera.width, W = image.width, H = image.height;
+  const patch = new OffscreenCanvas(W, H), p = patch.getContext("2d");
+  p.filter = `blur(${Math.max(2, zone.width * k * 0.15)}px)`;
+  p.lineWidth = zone.width * k; p.lineJoin = p.lineCap = "round";
+  p.beginPath();
+  zone.points.forEach(([x, y], i) => (i ? p.lineTo(x * k, y * k) : p.moveTo(x * k, y * k)));
+  p.closePath(); p.fill(); p.stroke();
+  p.filter = "none";
+  p.globalCompositeOperation = "source-in";
+  p.setTransform(-1, 0, 0, 1, 2 * reading.camera.axis * k, 0);
+  p.drawImage(image, 0, 0);
+  const canvas = new OffscreenCanvas(W, H), g = canvas.getContext("2d");
+  g.drawImage(image, 0, 0);
+  g.drawImage(patch, 0, 0);
+  return createImageBitmap(canvas);
 }
 
 const pathOf = (pts, closed) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ") + (closed ? " Z" : "");
