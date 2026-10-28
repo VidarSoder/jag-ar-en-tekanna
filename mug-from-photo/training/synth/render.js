@@ -7,6 +7,7 @@ import Manifold from "../../app/vendor/manifold-3d@3.5.4/manifold.js";
 import { buildSolid } from "../../app/src/building/solid.js";
 import { bakeOcclusion } from "../../app/src/building/occlusion.js";
 import { renderMesh } from "../../app/src/building/render-mesh.js";
+import { radiusAt } from "../../app/src/description/mug.js";
 import { randomMug, randomScene, rng } from "./scene.js";
 import { cameraOf, identity, normalize, place } from "./camera.js";
 
@@ -98,6 +99,38 @@ export async function createRenderer(canvas, photos) {
         const g = shape(t.kind), s = t.size * H;
         draws.push({ geometry: g, model: place(at, s, t.turn), colors: { outside: t.decoration.colours[0], inside: t.decoration.colours[1], rim: t.decoration.colours[1], handle: t.decoration.colours[2] }, decoration: t.decoration, footprint: g.radius * s });
       }
+    }
+
+    // Saucer, coffee, hand (scene.js, from seed 36000). The mug/1 handle points along +x.
+    const plain = (c, glossy = 0.8) => ({ kind: "plain", colours: [c, c, c], count: 1, angle: 0, photo: 0, crop: [0, 0, 1], glossy });
+    const solidOf = (c) => ({ outside: c, inside: c, rim: c, handle: c });
+    const tr = (m, x, y, z) => { m[12] += x; m[13] += y; m[14] += z; return m; };
+    // A shape turned about its height (z), laid down to point along angle a on the table, at (x, y, z).
+    const lay = (s, a, x, y, z) => new Float32Array([0, 0, -s, 0, -s * Math.sin(a), s * Math.cos(a), 0, 0, s * Math.cos(a), s * Math.sin(a), 0, 0, x, y, z, 1]);
+    const mugR = target.radius;
+    if (scene.saucer) {
+      const s = scene.saucer.size * mugR;
+      draws.push({ geometry: shape("saucer"), model: tr(place([0, 0], s, 0), 0, 0, -0.012 * H), colors: solidOf(scene.saucer.colour), decoration: plain(scene.saucer.colour, scene.saucer.glossy), footprint: s * 0.6 });
+    }
+    if (scene.liquid) {
+      const m = target.mug, z = scene.liquid.level;
+      const r = (radiusAt(m.body.profile, z) - m.body.wall * 1.1) * H;
+      if (r > 0) draws.push({ geometry: shape("disc"), model: tr(place([0, 0], r, 0), 0, 0, z * H), colors: solidOf(scene.liquid.colour), decoration: plain(scene.liquid.colour, 0.9), target: true, footprint: 0 });
+    }
+    if (scene.hand && target.mug.handle) {
+      const h = scene.hand, path = target.mug.handle.path, k = H; // the path is in mug heights
+      const reach = Math.max(...path.map(([o]) => o)), zs = path.map(([, z]) => z);
+      const top = Math.max(...zs), bottom = Math.min(...zs), out = radiusAt(target.mug.body.profile, (top + bottom) / 2) * k;
+      const skin = solidOf(h.skin), deco = plain(h.skin, 0.25), finger = shape("finger");
+      for (let f = 0; f < h.fingers; f++) {
+        const z = (bottom + (top - bottom) * (0.25 + (0.5 * (f + 0.5)) / h.fingers)) * k;
+        // a finger along y, through the handle's loop
+        draws.push({ geometry: finger, model: lay(0.15 * k, Math.PI / 2, out + reach * k * h.grip, -0.22 * k, z), colors: skin, decoration: deco, footprint: 0 });
+      }
+      draws.push({ geometry: finger, model: lay(0.15 * k, 0.3, out + reach * k * 0.3, 0.02 * k, top * k + 0.08 * k), colors: skin, decoration: deco, footprint: 0 });
+      const palm = place([0, 0], 0.9 * k, h.arm * 0.3);
+      draws.push({ geometry: shape("palm"), model: tr(palm, out + reach * k + 0.15 * k, 0.1 * k, ((top + bottom) / 2 - 0.35) * k), colors: skin, decoration: deco, footprint: 0 });
+      draws.push({ geometry: shape("arm"), model: lay(1.4 * k, h.arm, out + reach * k + 0.25 * k, 0.1 * k, ((top + bottom) / 2 - 0.05) * k), colors: skin, decoration: deco, footprint: 0 });
     }
 
     gl.viewport(0, 0, size, size);
@@ -307,6 +340,13 @@ function makeShape(gl, program, kind) {
     plate: () => lathe([[0.001, 0], [0.5, 0.01], [0.75, 0.06], [0.76, 0.08]]),
     box: () => box(0.9, 0.6, 1.1),
     spoon: () => box(0.12, 1.4, 0.04),
+    // A saucer (its well holds the cup's foot), a liquid's surface, and a stylised hand:
+    // fingers (a capsule along its height, laid down by the scene), a palm, a forearm.
+    saucer: () => lathe([[0.001, 0], [0.32, 0.005], [0.36, 0.02], [0.33, 0.03], [0.45, 0.035], [0.5, 0.06], [0.52, 0.07]]),
+    disc: () => lathe([[0.001, 0], [1, 0], [1, 0.002]]),
+    finger: () => lathe(Array.from({ length: 11 }, (_, i) => { const a = (i / 10) * Math.PI; return [Math.max(0.001, Math.sin(Math.min(a * 3, Math.PI / 2)) * Math.sin(Math.min((Math.PI - a) * 3, Math.PI / 2)) * 0.5), (1 - Math.cos(a)) * 2.2]; })),
+    palm: () => box(0.25, 0.75, 0.7),
+    arm: () => lathe([[0.001, 0], [0.2, 0.02], [0.22, 1.6], [0.001, 1.62]]),
   }[kind]();
   const n = g.pos.length / 3;
   return { vao: vao(gl, program, { p: [new Float32Array(g.pos), 3], n: [new Float32Array(g.nrm), 3], uv: [new Float32Array(g.uv), 2], light: [new Float32Array(n).fill(1), 1], region: [new Float32Array(n), 1] }), count: n, radius: g.radius };

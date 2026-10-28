@@ -201,6 +201,18 @@ export function randomScene(seed) {
     if (d.chance(1 / 3)) scene.wallShadow = { back: d.range(0.3, 1.5), up: d.range(0.03, 0.3), side: d.range(-0.25, 0.25), size: d.range(0.95, 1.25), dark: d.range(0.5, 0.92) };
     if (d.chance(1 / 3)) scene.mirror = { strength: d.range(0.15, 0.5) };
   }
+  // From seed 36000 on, what real cup photos have and the scenes did not: a saucer under the
+  // cup (not cup), coffee or tea in it (inside the cup, so cup), a hand holding the handle (not
+  // cup). Real photos' labels mixed up exactly these. (Its own random stream.)
+  if (seed >= 36000) {
+    const e = rng(seed ^ 0x165667b1);
+    if (e.chance(0.25)) scene.saucer = { size: e.range(1.35, 1.9), colour: e.chance(0.6) ? hex([0.93, 0.92, 0.9].map((v) => v * e.range(0.9, 1.02))) : glaze(e), glossy: e.range(0.4, 0.95) };
+    if (e.chance(0.45)) {
+      const drink = e.pick([[0.17, 0.1, 0.06], [0.24, 0.14, 0.08], [0.45, 0.27, 0.12], [0.62, 0.44, 0.27], [0.78, 0.62, 0.42]]);
+      scene.liquid = { level: e.range(0.55, 0.93), colour: hex(drink.map((v) => v * e.range(0.85, 1.15))) };
+    }
+    if (e.chance(0.2)) scene.hand = { skin: hex(e.pick([[0.96, 0.8, 0.69], [0.87, 0.66, 0.52], [0.72, 0.5, 0.36], [0.5, 0.33, 0.22], [0.33, 0.21, 0.14]]).map((v) => v * e.range(0.92, 1.05))), fingers: e.int(2, 4), grip: e.range(0.2, 0.8), arm: e.range(-0.6, 0.6) };
+  }
   // From seed 4000 on, a quarter of the scenes are studio shots: a seamless white or pale
   // grey backdrop, usually with a white or pale mug: white on white is where the first
   // models lost the mug. (A separate random stream, so earlier seeds stay as they were.)

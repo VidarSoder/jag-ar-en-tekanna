@@ -51,7 +51,8 @@ training/
 │   ├── scene.js               random scenes from a seed: a mug/1 mug, decoration, things around and in front, camera, light
 │   │                          (from seed 24000 a third are close phone shots; from 28000 half the mugs have a real cup's
 │   │                          wall from profile-bank.json; from 32000 a third have the mug's shadow on a wall behind
-│   │                          and a third its reflection in a glossy table, neither in the mask)
+│   │                          and a third its reflection in a glossy table, neither in the mask; from 36000 a saucer under the cup (a quarter,
+│   │                          not cup), coffee or tea in it (45 %, cup) and a hand holding the handle (a fifth, not cup))
 │   ├── kinds-v3.json          the catalog's kinds (../../catalog/types.json), frozen for version 3 (seeds 18000 on):
 │   │                          each mug is drawn as a real kind at its proportions; written once by freeze-kinds.mjs
 │   ├── freeze-kinds.mjs       catalog -> kinds-v3.json (only for a new generator version, never to update one)

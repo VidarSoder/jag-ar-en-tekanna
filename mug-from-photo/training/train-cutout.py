@@ -225,6 +225,7 @@ def main():
     ap.add_argument("--synth-share", type=float, default=0.5, help="share of each batch from the synthetic photos")
     ap.add_argument("--max-hidden", type=float, default=0.4, help="leave out synthetic mugs covered more than this")
     ap.add_argument("--max-synth", type=int, default=8000, help="an even sample of the synthetic photos, so they fit in memory")
+    ap.add_argument("--labels", default="labels.jsonl", help="the real photos' labels (in training/); only status accepted is used")
     ap.add_argument("--recent-from", type=int, default=32000, help="the first seed --recent-share draws from")
     ap.add_argument("--recent-share", type=float, default=0.0, help="share of the synthetic sample from seeds at --recent-from and later")
     ap.add_argument("--occlude", type=float, default=0.0, help="share of each batch with something painted in front of the mug")
@@ -238,7 +239,7 @@ def main():
     run.mkdir(parents=True, exist_ok=True)
 
     # The real photos: every accepted label (labeling/build-labels.py), whatever its source.
-    labels = [json.loads(l) for l in (HERE / "labels.jsonl").read_text().splitlines() if l.strip()]
+    labels = [json.loads(l) for l in (HERE / args.labels).read_text().splitlines() if l.strip()]
     manifest = [r for r in labels if r["status"] == "accepted"]
     images, masks = load(manifest, lambda r: HERE / "data" / r["photo"], lambda r: HERE / "data" / r["mask"], PREP,
                          clean=lambda r: r["mask_from"].startswith("teacher"))
