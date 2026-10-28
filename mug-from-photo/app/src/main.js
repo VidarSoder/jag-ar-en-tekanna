@@ -9,6 +9,7 @@ import { toGlb } from "./building/export.js";
 import { handleZone } from "./building/print-texture.js";
 import { createViewer } from "./building/viewer.js";
 import { reportFailure, sendPhoto } from "./reporting/report.js";
+import { shareCup, undoShare } from "./reporting/share.js";
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -75,7 +76,8 @@ async function fromPhoto(source, name) {
   console.info(`photo -> 3D: decode ${Math.round(decodedAt - started)} ms, read ${Math.round(readAt - decodedAt)} ms (cut-out ${Math.round(reading.cutMs ?? 0)} ms, ${reading.cutBackend}), build ${Math.round(performance.now() - readAt)} ms`);
   await wait(Math.max(0, 400 - (performance.now() - readAt))); // the verdict's moment: the stamp, the outline drawing
   if (stale()) return;
-  current = { mug: reading.mug, solid, mesh, print, name, view, took, photo, reading: { mug: reading.mug, camera: reading.camera } };
+  current = { mug: reading.mug, solid, mesh, print, name, view, took, photo, image, made: new Date().toISOString(), models: reading.models, reading: { mug: reading.mug, camera: reading.camera } };
+  setShare("ask"); $("share-card").hidden = true;
   const revealed = reveal(gen);
   // The baked shading, worked out while the mug prints up, then faded in (and kept for the download).
   const light = await shadeInWorker(reading.mug, SIZE_MM);
@@ -321,6 +323,7 @@ const TIPS = {
   pick: { on: "Välj ett nytt foto att göra en kopp av", empty: "Lägg först till ett foto i rutan nedanför", busy: "Vänta, koppen byggs" },
   save: { on: "Ladda ner 3D-modellen", empty: "Det finns ingen kopp att ladda ner än", busy: "Vänta, koppen byggs" },
   print: { on: "Dölj fotots tryck: bara modellen", off: "Visa fotots tryck på koppen", empty: "Det finns ingen kopp än", busy: "Vänta, koppen byggs" },
+  share: { on: "Dela koppen till galleriet", empty: "Det finns ingen kopp än", busy: "Vänta, koppen byggs" },
 };
 function setActions(state) {
   const set = (el, key, on) => { el.setAttribute("aria-disabled", String(!on)); el.dataset.tip = TIPS[key][on ? "on" : state === "busy" ? "busy" : "empty"]; };
@@ -328,6 +331,8 @@ function setActions(state) {
   set(document.querySelector(".pill.pick"), "pick", state !== "busy" && state !== "empty");
   set($("save"), "save", state === "ready");
   set($("print-toggle"), "print", state === "ready");
+  set($("share"), "share", state === "ready");
+  if (state !== "ready") $("share-card").hidden = true;
   if (state === "ready") printTip();
 }
 // The print on or off in the viewer (kept for the next mug; nothing is stored).
@@ -341,6 +346,43 @@ printToggle.onclick = () => {
   printTip();
 };
 const usable = (el) => el.getAttribute("aria-disabled") !== "true";
+
+// Sharing the cup to the gallery to come (reporting/share.js), only when asked: the card says
+// what is kept; after sharing it can be undone at once. Every state has texts of about the same
+// length, and the card keeps its size (no layout shift).
+const SHARE = {
+  ask: ["Visa upp din kopp?", "Den kan få en plats på hyllan i SeeKopps kommande galleri, bland alla andras koppar. Vi sparar en mindre bild av fotot, en bild av 3D-koppen och dagens datum.", "Dela koppen", "Inte nu"],
+  sending: ["Visa upp din kopp?", "Den kan få en plats på hyllan i SeeKopps kommande galleri, bland alla andras koppar. Vi sparar en mindre bild av fotot, en bild av 3D-koppen och dagens datum.", "Delar …", "Inte nu"],
+  done: ["Tack! Nu står den på hyllan.", "Din kopp kan visas i galleriet när det öppnar. Ångrar du dig går det bra nu: då tas fotot, bilden och koppen bort direkt.", "Ångra", "Stäng"],
+  undone: ["Borttagen.", "Inget av det sparas längre. Vill du visa upp koppen ändå går det att dela den igen, när du vill.", "Dela igen", "Stäng"],
+  failed: ["Det gick inte att dela just nu.", "Något gick fel på vägen, och inget har sparats. Försök gärna igen om en liten stund.", "Försök igen", "Stäng"],
+};
+let shareState = "ask", ticket = null;
+function setShare(state) {
+  shareState = state;
+  const [title, text, yes, no] = SHARE[state];
+  $("share-title").textContent = title; $("share-text").textContent = text;
+  $("share-yes").textContent = yes; $("share-no").textContent = no;
+  $("share-yes").setAttribute("aria-disabled", String(state === "sending"));
+}
+$("share").onclick = () => {
+  if (!usable($("share")) || !current) return;
+  $("notice").hidden = true;
+  $("share-card").hidden = !$("share-card").hidden;
+};
+$("share-no").onclick = () => { $("share-card").hidden = true; };
+$("share-yes").onclick = async () => {
+  if (!current || shareState === "sending") return;
+  if (shareState === "done") {
+    if (ticket && (await undoShare(ticket))) { ticket = null; setShare("undone"); }
+    return;
+  }
+  const shown = current;
+  setShare("sending");
+  const picture = await view3d().snapshot();
+  ticket = await shareCup({ mug: shown.mug, made: shown.made, models: shown.models, photo: shown.image, picture });
+  if (shown === current) setShare(ticket ? "done" : "failed");
+};
 setActions("empty");
 
 $("again").onclick = () => usable($("again")) && last && run(() => fromPhoto(last.source, last.name));

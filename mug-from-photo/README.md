@@ -76,7 +76,8 @@ mug-from-photo/
 │           ├── render-mesh.js      what the viewer draws: creased normals, print coordinates, the table shadow
 │           └── viewer.js           WebGL 2 directly: glaze, shadow, the print-up reveal, orbit
 │       └── reporting/
-│           └── report.js           a failed reading's report, and its photo only when the person sends it
+│           ├── report.js           a failed reading's report, and its photo only when the person sends it
+│           └── share.js            a cup shared to the gallery: smaller photo, 3D picture, description, date
 ├── publishing/
 │   ├── build.mjs               app/ -> dist/: minified bundles, CSS inlined, the reports' _worker.js,
 │   │                           cache and security headers (a strict content security policy)
@@ -100,8 +101,8 @@ mug-from-photo/
 │   └── run-photos.mjs          read the app's example photos and report
 ├── catalog/                    kinds of mugs, makers and real products with sourced sizes, in a set format (own README)
 ├── training/                   the cut-out model: data, teacher labels, training on the Mac (own README)
-├── reporting/                  failed readings reported to Cloudflare (Workers KV), photos only when sent, both deleted
-│                               after 90 days; the server side and a download script (own README)
+├── reporting/                  what people send (Workers KV): failed readings (photos only when sent, deleted after
+│                               90 days) and cups shared to the gallery; the server side and a download script (own README)
 └── tests/                      node --test: building, reading, the JavaScript model; browser/: pages to open in each
                                 browser (cutout-gpu.html: WebGPU against JavaScript, serve mug-from-photo/ on 8790)
 ```

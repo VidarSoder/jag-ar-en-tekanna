@@ -255,6 +255,12 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       shading = performance.now();
       kick();
     },
+    // The view as it is now, as a picture (for sharing): drawn once more and taken at once,
+    // before the browser clears the canvas.
+    snapshot() {
+      draw();
+      return createImageBitmap(canvas);
+    },
     // The photo's print on or off: off shows the model in its glaze colours only.
     setPrint(on) {
       showPrint = on;
