@@ -17,6 +17,7 @@ import { loadPhoto } from "../capture/load-photo.js";
 // the browser has WebGPU, on the GPU too. If it can't be loaded the reader falls back to its
 // own colour and edge cut-outs.
 let gpuNet = null;
+let cutoutRun = null, readingRun = null; // the models' training runs, for error reports
 let manifold = null; // the WebAssembly union, loaded on the first print download
 const cutoutNet = (async () => {
   try {
@@ -26,6 +27,7 @@ const cutoutNet = (async () => {
       fetch(new URL("model.bin", base)).then((r) => r.arrayBuffer()),
     ]);
     const weights = new Float32Array(bin);
+    cutoutRun = graph.run ?? null;
     gpuNet = await createCutoutGpu(graph, weights);
     // Compile the shaders now, on a blank picture, so the first photo doesn't wait for it.
     gpuNet?.run(new Float32Array(3 * graph.input * graph.input)).catch(() => { gpuNet = null; });
@@ -46,6 +48,7 @@ cutoutNet.then(async () => {
     const base = new URL("models/reading/", self.name);
     const [graph, bin] = await Promise.all([fetch(new URL("model.json", base)).then((r) => r.json()), fetch(new URL("model.bin", base)).then((r) => r.arrayBuffer())]);
     readingGraph = graph;
+    readingRun = graph.run ?? null;
     readingNet = await createReadingGpu(graph, readingWeights(graph, bin));
     await readingNet?.run(new Float32Array(4 * graph.input * graph.input)); // compile now, unseen
   } catch (err) {
@@ -115,6 +118,9 @@ onmessage = async ({ data: job }) => {
       reading ??= readMug(work, net, { onProgress: progress("read"), mask, hint });
       if (hint) console.info(`learned tilt: ${((hint.tilt * 180) / Math.PI).toFixed(1)}°, ${Math.round(hintMs)} ms`);
       if (mask) reading.cutMs = cutMs;
+      reading.models = { cutout: mask ? cutoutRun : null, reading: hint ? readingRun : null };
+      if (hint) reading.hintTilt = Math.round((hint.tilt * 1800) / Math.PI) / 10;
+      if (mask) reading.cutShare = cutoutShare(mask, work.width, work.height);
       reading.cutBackend = mask ? "webgpu" : "javascript";
       console.info(`cut-out: ${reading.cutBackend}, ${Math.round(reading.cutMs ?? 0)} ms`);
       send({ type: "read", reading }, reading.mask ? [reading.mask.buffer] : []);
