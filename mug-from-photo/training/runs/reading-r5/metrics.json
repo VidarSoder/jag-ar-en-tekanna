@@ -1,0 +1,107 @@
+{
+ "name": "reading-r5",
+ "kind": "reading",
+ "args": {
+  "name": "reading-r5",
+  "steps": 4000,
+  "batch": 48,
+  "lr": 0.0005,
+  "seed": 7,
+  "max_hidden": 0.35,
+  "input": 224,
+  "max_scenes": 10000,
+  "real_share": 0.0,
+  "kinds_share": 0.5,
+  "bank_share": 0.25,
+  "close_share": 0.25,
+  "init": "reading-r1",
+  "resume": false
+ },
+ "trainingScenes": 9495,
+ "heldOut": 505,
+ "history": [
+  {
+   "step": 500,
+   "loss": 0.7948,
+   "tilt_deg": 3.929,
+   "points": 0.0204,
+   "profile": 0.081,
+   "side": null,
+   "kind": null,
+   "seconds": 393
+  },
+  {
+   "step": 1000,
+   "loss": 0.8621,
+   "tilt_deg": 3.1007,
+   "points": 0.0205,
+   "profile": 0.0803,
+   "side": null,
+   "kind": null,
+   "seconds": 785
+  },
+  {
+   "step": 1500,
+   "loss": 1.0526,
+   "tilt_deg": 3.1449,
+   "points": 0.0196,
+   "profile": 0.0787,
+   "side": null,
+   "kind": null,
+   "seconds": 1169
+  },
+  {
+   "step": 2000,
+   "loss": 0.9425,
+   "tilt_deg": 3.0155,
+   "points": 0.0186,
+   "profile": 0.0715,
+   "side": null,
+   "kind": null,
+   "seconds": 1568
+  },
+  {
+   "step": 2500,
+   "loss": 0.6296,
+   "tilt_deg": 2.9795,
+   "points": 0.018,
+   "profile": 0.0716,
+   "side": null,
+   "kind": null,
+   "seconds": 1943
+  },
+  {
+   "step": 3000,
+   "loss": 0.8135,
+   "tilt_deg": 2.8047,
+   "points": 0.0175,
+   "profile": 0.0707,
+   "side": null,
+   "kind": null,
+   "seconds": 2315
+  },
+  {
+   "step": 3500,
+   "loss": 0.8251,
+   "tilt_deg": 2.7992,
+   "points": 0.0175,
+   "profile": 0.0696,
+   "side": null,
+   "kind": null,
+   "seconds": 2707
+  },
+  {
+   "step": 4000,
+   "loss": 0.8866,
+   "tilt_deg": 2.7959,
+   "points": 0.0173,
+   "profile": 0.0698,
+   "side": null,
+   "kind": null,
+   "seconds": 3094
+  }
+ ],
+ "seconds": 3134,
+ "device": "mps",
+ "parameters": 1084887
+}

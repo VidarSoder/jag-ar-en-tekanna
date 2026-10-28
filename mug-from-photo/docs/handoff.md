@@ -217,8 +217,14 @@ Tried and not adopted (the numbers said no):
   reads the green Moomin at 3° (truth 1°), though its profile is still 25 % off (taper 1.04 vs
   0.84). So its 33° is most likely the browser's photo decoding, not missing close shots (not
   yet proven: problem 2 below would show it), and problem 2 comes first.
-- The profile bank (302 real wall profiles, training/synth/profile-bank.json) is in but not yet
-  used by the synthetic scenes.
+- Reading r5 (r1 fine-tuned 4000 steps; 25 % scenes whose cup wall comes from the profile bank,
+  302 real wall profiles from open-licence meshes, used by half the scenes from seed 28000, and
+  25 % close shots), scored with the new shrink against r1: gold 25/25 93.5% vs 93.4%, YCB 15/16
+  85.2% both, references 93.0% vs 92.9%, but reference tilt error 5.6° vs 5.4°. The gold gain is
+  one photo (pink-ruler) where r5's hint is rejected and the fit's own tilt wins; the gold mean
+  stays under the best recorded (93.5%), and the green Moomin is unchanged (fit 3.1°, profile
+  25 % off). Not adopted. Held-out synthetic tilt did improve (±2.8° vs r4's ±3.0°), so the bank
+  scenes teach the synthetic task but not the real photos yet.
 
 Adopted at 05:00: the page shrinks the photo as the training photos were shrunk (PIL's bilinear,
 app/src/capture/shrink.js) instead of with the canvas, and the harnesses shrink it the same way
@@ -236,3 +242,15 @@ Known problems, in order:
 2. (Fixed: the page and the harness shrink photos the same way now.)
 3. Profile error on the references rose with v5 (11.5% from 9.9%).
 4. The owner's cups: measurements asked for (heights first); own-beige's cut-out spills.
+
+MugData (/Volumes/SSD/MugData), gone through again: in use are the LVIS masks on COCO photos with a
+usable licence (collect-lvis.py), Open Images masks (v7, not adopted), and the CC BY / MIT meshes
+(Objaverse CC BY, Toys4K, GSO) for the profile bank. Left out: ShapeNetPart and IKEA
+(non-commercial only), mug-grasp-renders (no licence), share-alike and NC Objaverse meshes. The
+photo-only sets (ABO, CommonCatalog CC BY, Megalith, PD12M) have no masks; they would need masks
+drawn (by the teacher, then reviewed) before they can train the cut-out, and v7 suggests more real
+photos alone do not move the gold set.
+
+Next, by what tonight showed: the reading model is not where real photos go wrong any more; the
+fit's profile is (references 12.1% off, the green Moomin's taper 1.04 vs 0.84). Look at the
+profile fit on the references before training another reading model.

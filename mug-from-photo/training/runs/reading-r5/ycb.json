@@ -1,0 +1,194 @@
+{
+ "run": "reading-r5",
+ "sideViews": 16,
+ "tiltError": 2.71,
+ "profileError": 0.0713,
+ "fromAboveSeenAsAbove": 3,
+ "fromAbove": 3,
+ "rows": [
+  {
+   "id": "ycb-n1-000",
+   "expect": "read",
+   "tilt": 16.2,
+   "truthTilt": 16.81,
+   "tiltError": 0.6,
+   "profileError": 0.0338
+  },
+  {
+   "id": "ycb-n1-045",
+   "expect": "read",
+   "tilt": 16.4,
+   "truthTilt": 16.81,
+   "tiltError": 0.4,
+   "profileError": 0.0395
+  },
+  {
+   "id": "ycb-n1-090",
+   "expect": "read",
+   "tilt": 19.6,
+   "truthTilt": 16.81,
+   "tiltError": 2.8,
+   "profileError": 0.0618
+  },
+  {
+   "id": "ycb-n1-135",
+   "expect": "read",
+   "tilt": 16.7,
+   "truthTilt": 16.81,
+   "tiltError": 0.2,
+   "profileError": 0.0786
+  },
+  {
+   "id": "ycb-n1-180",
+   "expect": "read",
+   "tilt": 13.4,
+   "truthTilt": 16.81,
+   "tiltError": 3.5,
+   "profileError": 0.0664
+  },
+  {
+   "id": "ycb-n1-225",
+   "expect": "read",
+   "tilt": 16.5,
+   "truthTilt": 16.81,
+   "tiltError": 0.3,
+   "profileError": 0.0488
+  },
+  {
+   "id": "ycb-n1-270",
+   "expect": "read",
+   "tilt": 17.6,
+   "truthTilt": 16.81,
+   "tiltError": 0.8,
+   "profileError": 0.0332
+  },
+  {
+   "id": "ycb-n1-315",
+   "expect": "read",
+   "tilt": 13.9,
+   "truthTilt": 16.81,
+   "tiltError": 2.9,
+   "profileError": 0.0572
+  },
+  {
+   "id": "ycb-n2-000",
+   "expect": "read",
+   "tilt": 42.9,
+   "truthTilt": 38.57,
+   "tiltError": 4.3,
+   "profileError": 0.106
+  },
+  {
+   "id": "ycb-n2-045",
+   "expect": "read",
+   "tilt": 48.3,
+   "truthTilt": 38.57,
+   "tiltError": 9.7,
+   "profileError": 0.1227
+  },
+  {
+   "id": "ycb-n2-090",
+   "expect": "read",
+   "tilt": 39.6,
+   "truthTilt": 38.57,
+   "tiltError": 1.0,
+   "profileError": 0.0537
+  },
+  {
+   "id": "ycb-n2-135",
+   "expect": "read",
+   "tilt": 40.1,
+   "truthTilt": 38.57,
+   "tiltError": 1.6,
+   "profileError": 0.0441
+  },
+  {
+   "id": "ycb-n2-180",
+   "expect": "read",
+   "tilt": 45.7,
+   "truthTilt": 38.57,
+   "tiltError": 7.1,
+   "profileError": 0.1151
+  },
+  {
+   "id": "ycb-n2-225",
+   "expect": "read",
+   "tilt": 43.2,
+   "truthTilt": 38.57,
+   "tiltError": 4.6,
+   "profileError": 0.0642
+  },
+  {
+   "id": "ycb-n2-270",
+   "expect": "read",
+   "tilt": 40.7,
+   "truthTilt": 38.57,
+   "tiltError": 2.1,
+   "profileError": 0.0998
+  },
+  {
+   "id": "ycb-n2-315",
+   "expect": "read",
+   "tilt": 40.0,
+   "truthTilt": 38.57,
+   "tiltError": 1.5,
+   "profileError": 0.1157
+  },
+  {
+   "id": "ycb-n3-000",
+   "expect": "edge",
+   "tilt": 62.3,
+   "truthTilt": 59.32,
+   "tiltError": 3.0,
+   "profileError": 0.2636
+  },
+  {
+   "id": "ycb-n3-090",
+   "expect": "edge",
+   "tilt": 67.2,
+   "truthTilt": 59.32,
+   "tiltError": 7.9,
+   "profileError": 0.3124
+  },
+  {
+   "id": "ycb-n3-180",
+   "expect": "edge",
+   "tilt": 64.9,
+   "truthTilt": 59.32,
+   "tiltError": 5.6,
+   "profileError": 0.2384
+  },
+  {
+   "id": "ycb-n3-270",
+   "expect": "edge",
+   "tilt": 62.3,
+   "truthTilt": 59.32,
+   "tiltError": 3.0,
+   "profileError": 0.4442
+  },
+  {
+   "id": "ycb-n4-000",
+   "expect": "refuse",
+   "tilt": 73.2,
+   "truthTilt": 78.66,
+   "tiltError": 5.4,
+   "profileError": 0.2196
+  },
+  {
+   "id": "ycb-n4-180",
+   "expect": "refuse",
+   "tilt": 76.8,
+   "truthTilt": 78.66,
+   "tiltError": 1.8,
+   "profileError": 0.2046
+  },
+  {
+   "id": "ycb-n5-000",
+   "expect": "refuse",
+   "tilt": 76.1,
+   "truthTilt": 84.06,
+   "tiltError": 8.0,
+   "profileError": 0.2021
+  }
+ ]
+}
