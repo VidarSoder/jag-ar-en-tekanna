@@ -58,6 +58,7 @@ Commands (from the repository root; rendering is CPU only):
 ```bash
 node mug-from-photo/eval/handmade/make-mug.mjs [ids...]            # rebuild outputs (~3 min a mug under load)
 node mug-from-photo/eval/handmade/scoring/score-app.mjs [--record]  # score the app's reading
+node mug-from-photo/eval/handmade/scoring/score-app.mjs --learned --overlays [ids...]  # + outlines: mask green, reference cyan, app magenta -> eval/out/references/
 node mug-from-photo/eval/handmade/measuring/fit.mjs <id> [steps] [--write] [--check]
 node mug-from-photo/eval/handmade/measuring/grid.mjs <photo> <out.png> x0 y0 x1 y1 --step 10 --zoom 3 --mask <mask>
 node mug-from-photo/eval/handmade/measuring/colours.mjs <id> name:x,y,r ... --show <out.png>

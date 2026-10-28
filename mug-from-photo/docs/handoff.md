@@ -251,6 +251,28 @@ photo-only sets (ABO, CommonCatalog CC BY, Megalith, PD12M) have no masks; they 
 drawn (by the teacher, then reviewed) before they can train the cut-out, and v7 suggests more real
 photos alone do not move the gold set.
 
-Next, by what tonight showed: the reading model is not where real photos go wrong any more; the
-fit's profile is (references 12.1% off, the green Moomin's taper 1.04 vs 0.84). Look at the
-profile fit on the references before training another reading model.
+## 2026-10-28 morning: the profile on the references, cup by cup
+
+The reference scorer had a bug: it read a photo at its own rounded size (diner-shadow 340×511)
+while telling the reader the work size (340×512), so the reader saw one row of garbage; diner-
+shadow's profile error was 19.9% from that alone (now 3.5%). Fixed (context.js loadPhoto takes the
+exact size); the corrected baseline is profile error 11.0%, tilt error 5.0°. score-app.mjs now also
+records the fitted camera per cup and draws outlines with --overlays (eval/out/references/).
+
+What is left, by cause (the app's and the reference's outlines both match the mask on most):
+- own-beige, own-blue-band, own-aubergine-a (14-20%): the outline cannot tell height from width;
+  the fit's height is 14% short with the same outline. The references know better from the rim's
+  front edge (the lip seen against the inside), which the reader never looks at. Reading that
+  edge is the next real step: it fixes the rim ellipse, so the tilt and the height.
+- brown-square-handle (37%): the square handle's straight bar is taken as the body's wall; the
+  body reaches under the handle and fills its hole.
+- moomin-grass-green (25%): the cup touches the top of the frame; the learned tilt (33°, truth 1°)
+  fails, and the full search runs.
+- own-swedish-grace (15%): the learned tilt is right (26°, truth 31°), but that fit misses the
+  outline by 2.2%, over the gate; the full search then finds 1.4° with a pinched rim that passes.
+- ibm (10%): about right in shape; r/h 1.1× (tilt 6° vs 2°).
+
+Tried, not kept: perspective (closeness 0.15-0.45) in the free fit: no better outline and no
+better profiles (some collapse to a pinched rim). The learned profile as a prior on tilt and rim
+row: 11.0% -> 10.5% at its strongest, but ibm 10 -> 20% and mustard 4.5 -> 9%: the learned
+profile alone is 14.0% off (good on the cups the fit gets wrong, bad on tall cylinders).

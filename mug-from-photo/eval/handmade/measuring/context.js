@@ -23,10 +23,12 @@ export function saveRef(id, ref) {
 }
 
 // The photo and mask at a working scale (1 = the photo's own size).
-export function loadPhoto(ref, scale = 1) {
+// size: the exact working size, when it is not simply the photo's times scale (the reader's
+// fitToWorkSize rounds each side on its own).
+export function loadPhoto(ref, scale = 1, size = null) {
   const photo = join(PART, ref.photo.file);
   const [w0, h0] = imageSize(photo);
-  const W = Math.round(w0 * scale), H = Math.round(h0 * scale);
+  const [W, H] = size ?? [Math.round(w0 * scale), Math.round(h0 * scale)];
   const maskFile = join(PART, ref.photo.mask);
   const mask = existsSync(maskFile) ? readMask(maskFile, W, H) : null;
   const skip = new Uint8Array(W * H);

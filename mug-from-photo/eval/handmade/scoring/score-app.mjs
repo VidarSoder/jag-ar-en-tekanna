@@ -17,10 +17,11 @@
 //
 //   node mug-from-photo/eval/handmade/scoring/score-app.mjs [ids...] [--learned] [--record]
 // --learned uses the learned tilt as the fit's start, as the page does; --record writes
-// scoring/baseline.json (the run, per mug and the means). --browser-decode shrinks the photos
+// scoring/baseline.json (the run, per mug and the means); --overlays draws each photo with the mask's
+// (green), the reference's (cyan) and the app's (magenta) outlines into eval/out/references/. --browser-decode shrinks the photos
 // as the page does (eval/browser-decode.mjs) instead of with ImageMagick.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { readMug } from "../../../app/src/reading/read-mug.js";
@@ -35,7 +36,7 @@ import { outerRadius, along } from "../building/reference.js";
 import { centreLine } from "../building/to-mug1.js";
 import { centripetal } from "../building/handle.js";
 import { rasterize, silhouette } from "../viewing/raster.js";
-import { imageSize } from "../viewing/images.js";
+import { imageSize, writePng } from "../viewing/images.js";
 import { IDS, HANDMADE, PART, loadRef, loadPhoto, scaledCamera, iou } from "../measuring/context.js";
 
 const args = process.argv.slice(2);
@@ -56,7 +57,7 @@ for (const id of ids) {
   const ref = loadRef(id);
   const size = imageSize(join(PART, ref.photo.file));
   const [W, H] = fitToWorkSize(...size);
-  const photo = loadPhoto(ref, W / size[0]);
+  const photo = loadPhoto(ref, W / size[0], [W, H]);
   if (args.includes("--browser-decode")) photo.rgba = browserRgba(join(PART, ref.photo.file), ids.map((i) => join(PART, loadRef(i).photo.file))).data;
   const image = { width: W, height: H, data: photo.rgba };
   const reading = learned ? (() => {
@@ -80,6 +81,7 @@ for (const id of ids) {
   // Tilt.
   const appTilt = (Math.asin(cam.sinTilt) * 180) / Math.PI;
   row.tilt = { app: +appTilt.toFixed(2), ref: +ref.camera.elevationDeg.toFixed(2), error: +Math.abs(appTilt - ref.camera.elevationDeg).toFixed(2) };
+  row.camera = { near: +(cam.near || 0).toFixed(3), persp: +(cam.persp || 0).toFixed(3), heightPx: +cam.heightPx.toFixed(1), rimY: +cam.rimY.toFixed(1), baseY: +cam.baseY.toFixed(1) };
   // Profile.
   const rim = R(1);
   let sum = 0, n = 0, signed = 0;
@@ -122,6 +124,18 @@ for (const id of ids) {
   const appSil = appSilhouette(reading, W, H);
   row.iou = photo.mask ? +iou(appSil, photo.mask, photo.skip).toFixed(4) : null;
   row.iouVsReference = +iou(appSil, refSil, photo.skip).toFixed(4);
+  if (args.includes("--overlays")) {
+    // The photo with three outlines: the mask (green), our reference model (cyan), the app (magenta).
+    const out = Uint8ClampedArray.from(photo.rgba), edge = (m, i) => m[i] && (!m[i - 1] || !m[i + 1] || !m[i - W] || !m[i + W]);
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const i = y * W + x;
+      if (photo.mask && edge(photo.mask, i)) out.set([40, 230, 120, 255], i * 4);
+      if (edge(refSil, i)) out.set([40, 200, 255, 255], i * 4);
+      if (edge(appSil, i)) out.set([255, 60, 220, 255], i * 4);
+    }
+    mkdirSync(join(PART, "eval", "out", "references"), { recursive: true });
+    writePng(join(PART, "eval", "out", "references", `${id}.png`), out, W, H);
+  }
   rows.push(row);
   const pct = (v) => (v === null || v === undefined ? "  -  " : `${(100 * v).toFixed(1)}%`);
   console.log(`${id.padEnd(20)} tilt ${row.tilt.app.toFixed(1)}° vs ${row.tilt.ref.toFixed(1)}° (±${row.tilt.error.toFixed(1)})  profile ${pct(row.profile.error)} taper ${row.profile.appTaper} vs ${row.profile.refTaper}  ` +
