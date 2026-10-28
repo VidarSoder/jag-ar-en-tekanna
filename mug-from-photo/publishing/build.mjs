@@ -5,7 +5,7 @@
 //
 //   node mug-from-photo/publishing/build.mjs [--site https://example.com/]
 //
-// --site makes the share image's address absolute, which link previews need.
+// The share tags carry the live site's full URLs (previews need them); --site puts another domain there.
 
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -16,6 +16,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const APP = join(HERE, "..", "app"), DIST = join(HERE, "..", "dist");
 const ESBUILD = "esbuild@0.28.2";
 const site = process.argv.includes("--site") ? process.argv[process.argv.indexOf("--site") + 1] : null;
+const SITE = "https://kopp-e2j.pages.dev/"; // the live site, written into the pages' share tags
 
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST);
@@ -33,13 +34,13 @@ for (const page of ["index.html", "hur-funkar-det.html"]) {
     .replace(/^\s*<link rel="modulepreload"[^>]*>\n/gm, "")
     .replace(/<link rel="stylesheet" href="(src\/[a-z]+\.css)">\n?/g, (_, file) => `<style>${minified(file)}</style>`)
     .replace('<script type="module" src="src/main.js"></script>', '<script type="module" src="main.js"></script>');
-  if (site) html = html.replace('content="og.png"', `content="${new URL("og.png", site)}"`);
+  if (site) html = html.replaceAll(SITE, new URL(site).href); // the share tags' absolute URLs, on another domain
   writeFileSync(join(DIST, page), html);
 }
 
 // Manifold (WebAssembly) is not bundled: the worker loads it on the first print download.
 cpSync(join(APP, "vendor/manifold-3d@3.5.4"), join(DIST, "vendor/manifold-3d@3.5.4"), { recursive: true, filter: (p) => !p.endsWith(".DS_Store") });
-for (const f of ["models", "examples", "about", "fonts", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.png", "manifest.webmanifest"]) {
+for (const f of ["models", "examples", "about", "fonts", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.jpg", "manifest.webmanifest"]) {
   cpSync(join(APP, f), join(DIST, f), { recursive: true, filter: (p) => !p.endsWith(".DS_Store") && !p.endsWith("manifest.json") });
 }
 writeFileSync(join(DIST, "_headers"), `/vendor/*

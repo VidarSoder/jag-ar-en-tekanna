@@ -1,6 +1,6 @@
-# Mug from photo (SeeMugg)
+# Mug from photo (SeeKopp)
 
-The app is called **SeeMugg**: mug or not mug, in the spirit of a certain hot dog app.
+The app is called **SeeKopp** (first SeeMugg): kopp eller inte kopp, in the spirit of a certain hot dog app. Its mark is a cup whose opening is an eye.
 
 One side-on photo of a mug in, a 3D model out that can be **3D printed** at a good
 size. It is built, shown and kept entirely in the browser, as a static site with no
@@ -44,7 +44,7 @@ mug-from-photo/
 │   ├── hur-funkar-det.html     how it works, with the numbers (made by publishing/make-about.mjs; never by hand)
 │   ├── fonts/                  Instrument Serif (OFL), cut down (publishing/make-fonts.sh)
 │   ├── icon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, manifest.webmanifest
-│   ├── og.png                  the share image (made by publishing/make-icons.sh)
+│   ├── og.jpg                  the share image, 1200×630 (made by publishing/make-icons.sh)
 │   ├── examples/               example photos and thumbnails, WebP (Wikimedia Commons, credited in manifest.json)
 │   ├── about/                  the Hur funkar det page's step pictures and their numbers (publishing/make-about-images.mjs)
 │   ├── models/cutout/          the trained cut-out model (training/export-js.py)

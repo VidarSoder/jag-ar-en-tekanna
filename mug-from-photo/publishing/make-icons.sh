@@ -4,7 +4,7 @@
 #   favicon.ico            16 + 32 px, for browsers and tools that ask for /favicon.ico
 #   apple-touch-icon.png   180 px, for the home screen on iOS
 #   icon-192.png, icon-512.png   for the web app manifest
-#   og.png                 1200×630 share image, a real mug rendered by the app (share-card.html)
+#   og.jpg                 1200×630 share image, a real mug rendered by the app (share-card.html)
 # Needs ImageMagick, rsvg-convert (librsvg) and Google Chrome.
 #
 #   bash mug-from-photo/publishing/make-icons.sh
@@ -13,7 +13,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 APP="$HERE/../app"
 
 cat > "$APP/icon.svg" <<'SVG'
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e5432f"/><path d="M9 10h11v9a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM20 13h1.5a3 3 0 0 1 0 6H20" fill="none" stroke="#ffd447" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12.7" cy="15.2" r="1.15" fill="#ffd447"/><circle cx="16.3" cy="15.2" r="1.15" fill="#ffd447"/><path d="M12.6 19.3h3.8" stroke="#ffd447" stroke-width="1.6" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e5432f"/><path d="M21.3 14.6h1.2a3.3 3.3 0 0 1 0 6.6h-1.9" fill="none" stroke="#ffd447" stroke-width="2.4" stroke-linecap="round"/><path d="M7.3 11.8l1.3 10.6a2.9 2.9 0 0 0 2.9 2.6h6a2.9 2.9 0 0 0 2.9-2.6l1.3-10.6z" fill="#ffd447"/><ellipse cx="14.5" cy="11.8" rx="7.4" ry="3.4" fill="#fffaf0"/><circle cx="16.6" cy="12.1" r="2" fill="#1d1916"/><circle cx="17.3" cy="11.4" r="0.6" fill="#fffaf0"/></svg>
 SVG
 
 for size in 16 32 180 192 512; do
@@ -32,5 +32,6 @@ server=$!
 trap 'kill $server' EXIT
 sleep 1
 SCHEME=light node "$HERE/capture.mjs" "http://127.0.0.1:$port/publishing/share-card.html" "$HERE/.og.png" 1200 630 1
-magick "$HERE/.og.png" -strip -quality 92 "$APP/og.png" && rm "$HERE/.og.png"
-ls -l "$APP"/icon.svg "$APP"/favicon.ico "$APP"/apple-touch-icon.png "$APP"/icon-*.png "$APP"/og.png
+# JPEG, small enough for every preview (WhatsApp skips images over ~300 kB).
+magick "$HERE/.og.png" -strip -sampling-factor 4:2:0 -quality 84 "$APP/og.jpg" && rm "$HERE/.og.png"
+ls -l "$APP"/icon.svg "$APP"/favicon.ico "$APP"/apple-touch-icon.png "$APP"/icon-*.png "$APP"/og.jpg

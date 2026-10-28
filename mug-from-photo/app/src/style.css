@@ -42,20 +42,14 @@ a { color: inherit; }
 /* The menu: plain words, the current page underlined in ketchup, as a printed page would. */
 .menu { display: flex; gap: 26px; padding-right: 6px; }
 .menu a { position: relative; padding: 6px 0; font-size: 15px; font-weight: 500; letter-spacing: 0.005em; text-decoration: none; color: var(--muted); white-space: nowrap; transition: color 0.15s; }
-.menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--ketchup); transform: scaleX(0); transform-origin: left; transition: transform 0.2s ease; }
 .menu a:hover, .menu a:focus-visible { color: var(--ink); outline: none; }
-.menu a:hover::after, .menu a:focus-visible::after { transform: scaleX(0.4); }
 .menu a[aria-current="page"] { color: var(--ink); }
-.menu a[aria-current="page"]::after { transform: none; }
+.menu a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--ketchup); }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; color: inherit; text-decoration: none; }
-.brand:hover .logo { transform: rotate(-6deg); }
-.logo { transition: transform 0.15s; }
-.logo { width: 34px; height: 34px; flex: none; }
-.logo rect { fill: #e5432f; } /* ketchup and mustard: SeeMugg, not hotdog */
-.logo path { fill: none; stroke: #ffd447; stroke-linecap: round; stroke-linejoin: round; }
-.logo .cup { stroke-width: 2.2; }
-.logo .zig { stroke-width: 1.6; }
-.logo .eye { fill: #ffd447; stroke: none; } /* a deadpan face, after a certain app maker */
+.logo { width: 34px; height: 34px; flex: none; } /* ketchup and mustard; the cup's opening is an eye */
+.logo .look { transition: transform 0.2s ease; }
+.brand:hover .logo .look { transform: translateX(-2.6px); } /* it glances back at you */
+.name em { font-style: italic; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; transition: transform 0.12s; }
 .btn:active { transform: scale(0.97); }
@@ -233,7 +227,6 @@ body.dragging .work { box-shadow: inset 0 0 0 2px var(--ink); }
 .foot a:hover, .foot a:focus-visible { color: var(--ink); }
 .mark { display: grid; justify-items: center; gap: 2px; color: color-mix(in srgb, var(--muted) 70%, transparent); }
 .mark svg { width: 30px; height: 26px; opacity: 1; stroke-width: 1.4; }
-.mark .steam { opacity: 0.6; }
 .mark span { font: italic 400 15px/1 var(--display); letter-spacing: 0.01em; }
 
 /* --- phones: the page scrolls, the stage is near square, the bar wraps -------------- */

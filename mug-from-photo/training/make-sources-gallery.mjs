@@ -316,7 +316,7 @@ writeFileSync(join(OUT, "index.html"), `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Källorna – SeeMugg</title>
+<title>Källorna – SeeKopp</title>
 <meta name="color-scheme" content="light dark">
 <style>
 :root { --bg: #f6f3ee; --panel: #fffdf9; --ink: #1f1b16; --muted: #6d655b; --line: #e3ddd3; --accent: #b4532a;
@@ -395,7 +395,7 @@ dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
-<header><h1>Källorna</h1><p>Allt SeeMugg lär sig av och mäts mot, ur manifesten och protokollen. Uppdaterad ${esc(made)}.</p></header>
+<header><h1>Källorna</h1><p>Allt SeeKopp lär sig av och mäts mot, ur manifesten och protokollen. Uppdaterad ${esc(made)}.</p></header>
 <nav><div>${nav.join("")}</div></nav>
 <main>
 ${sections.join("\n")}
