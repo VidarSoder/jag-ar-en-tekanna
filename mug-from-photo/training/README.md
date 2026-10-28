@@ -83,8 +83,11 @@ training/
 ├── eval-reading.py        a reading run scored on the YCB rig photos (exact tilt and profile) -> runs/<name>/ycb.json
 ├── predict-reading.py     a reading run's readings of the gold photos, for eval/run-gold.mjs --reading or --hint
 ├── train-cutout.py        training on MPS, real and synthetic photos mixed, scored on the gold set (never trained on) -> runs/<name>/
+│                          --handles <weight>: a second output, the handle's pixels, learnt from synth handles/
 │                          --occlude: things painted in front of the mug; --init: fine-tune a run; --resume: from its checkpoint
-├── supervise.py           keeps a long run going: restarts it from its checkpoint when it crashes or its log stalls
+├── supervise.py           keeps any long run going (training, rendering, labelling): restarts it when it crashes, its log
+│                          stalls, or with --progress when its progress mark stops changing (a run that loops); the log's
+│                          last [supervise] line says done or giving up
 ├── predict-gold.py        a run's cut-outs of the gold photos, for eval/run-gold.mjs --cutout-dir
 ├── describe-backbone.py   MobileNetV3-Small as torchvision describes it, against our cut-out model -> backbone.json
 ├── backbone.json          those numbers, for the Hur funkar det page

@@ -3,11 +3,14 @@
 // visible pixels, exact), handles/<id>.png (the handle's part of that mask) and scenes.jsonl
 // (each scene's mug/1, camera, what is around). Seeds are consecutive, so a run can be
 // continued with --start. --handles-only redraws scenes already made for their handle masks
-// alone (the same seed draws the same scene), checking that the mask comes out the same.
+// alone (the same seed draws the same scene), checking that the mask comes out the same (to
+// 0.5 % of its pixels: the builder has changed a little since the early seeds were drawn); it
+// skips scenes that have one, so a stopped pass carries on where it was. --step draws every
+// step-th seed only.
 //
-//   node mug-from-photo/training/synth/make-synth.mjs [--count 2000] [--start 0] [--size 384] [--handles-only]
+//   node mug-from-photo/training/synth/make-synth.mjs [--count 2000] [--start 0] [--step 1] [--size 384] [--handles-only]
 
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -16,7 +19,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PART = join(HERE, "..", ".."), DATA = join(HERE, "..", "data");
 const arg = (name, fallback) => (process.argv.includes(name) ? Number(process.argv[process.argv.indexOf(name) + 1]) : fallback);
-const COUNT = arg("--count", 2000), START = arg("--start", 0), SIZE = arg("--size", 384), BATCH = 16;
+const COUNT = arg("--count", 2000), START = arg("--start", 0), STEP = arg("--step", 1), SIZE = arg("--size", 384), BATCH = 16;
 const OUT = join(DATA, "synth"), HANDLES_ONLY = process.argv.includes("--handles-only");
 for (const d of ["photos", "masks", "handles"]) mkdirSync(join(OUT, d), { recursive: true });
 
@@ -68,26 +71,37 @@ try {
 
   const started = Date.now();
   let skipped = 0, differ = 0;
-  for (let from = START; from < START + COUNT; from += BATCH) {
-    const seeds = Array.from({ length: Math.min(BATCH, START + COUNT - from) }, (_, i) => from + i);
+  const nearlySame = (file, png) => {
+  const count = (args, input) => Number(execFileSync("magick", args, { input }).toString().trim());
+  const area = count([file, "-format", "%[fx:mean*w*h]", "info:"]);
+  // compare writes the differing pixel count to stderr and exits 1 when there are any
+  let differing;
+  try { differing = Number(execFileSync("magick", ["compare", "-metric", "AE", file, "png:-", "null:"], { input: png, stdio: ["pipe", "pipe", "pipe"] }).toString() || 0); }
+  catch (err) { differing = parseFloat(err.stderr.toString()); }
+  return Number.isFinite(differing) && differing <= 0.005 * area;
+};
+const name = (seed) => `s${String(seed).padStart(6, "0")}`;
+  const todo = Array.from({ length: Math.ceil(COUNT / STEP) }, (_, i) => START + i * STEP)
+    .filter((seed) => !HANDLES_ONLY || (existsSync(join(OUT, "masks", `${name(seed)}.png`)) && !existsSync(join(OUT, "handles", `${name(seed)}.png`))));
+  for (let at = 0; at < todo.length; at += BATCH) {
+    const seeds = todo.slice(at, at + BATCH);
     for (const s of await evaluate(`batch(${JSON.stringify(seeds)}, ${SIZE})`)) {
       if (s.skipped) { skipped++; console.log(`\nseed ${s.seed} skipped: ${s.skipped}`); continue; } // the same seed is always skipped
-      const name = `s${String(s.seed).padStart(6, "0")}`;
+      const id = name(s.seed);
       if (HANDLES_ONLY) {
-        // Only scenes already made, and only when the redrawn mask is the one on disk.
-        const was = join(OUT, "masks", `${name}.png`);
-        if (!existsSync(was)) continue;
-        if (!readFileSync(was).equals(Buffer.from(s.png, "base64"))) { differ++; continue; }
-        writeFileSync(join(OUT, "handles", `${name}.png`), Buffer.from(s.handlePng, "base64"));
+        // Only when the redrawn mask is the one on disk, or nearly (counted by ImageMagick).
+        const was = join(OUT, "masks", `${id}.png`), redrawn = Buffer.from(s.png, "base64");
+        if (!readFileSync(was).equals(redrawn) && !nearlySame(was, redrawn)) { differ++; continue; }
+        writeFileSync(join(OUT, "handles", `${id}.png`), Buffer.from(s.handlePng, "base64"));
         continue;
       }
-      writeFileSync(join(OUT, "photos", `${name}.jpg`), Buffer.from(s.jpg, "base64"));
-      writeFileSync(join(OUT, "masks", `${name}.png`), Buffer.from(s.png, "base64"));
-      writeFileSync(join(OUT, "handles", `${name}.png`), Buffer.from(s.handlePng, "base64"));
-      appendFileSync(join(OUT, "scenes.jsonl"), JSON.stringify({ id: name, ...s.meta }) + "\n");
+      writeFileSync(join(OUT, "photos", `${id}.jpg`), Buffer.from(s.jpg, "base64"));
+      writeFileSync(join(OUT, "masks", `${id}.png`), Buffer.from(s.png, "base64"));
+      writeFileSync(join(OUT, "handles", `${id}.png`), Buffer.from(s.handlePng, "base64"));
+      appendFileSync(join(OUT, "scenes.jsonl"), JSON.stringify({ id, ...s.meta }) + "\n");
     }
-    const done = from + seeds.length - START, rate = done / ((Date.now() - started) / 1000);
-    process.stdout.write(`\r${done}/${COUNT}  ${rate.toFixed(1)}/s  `);
+    const done = at + seeds.length, rate = done / ((Date.now() - started) / 1000);
+    process.stdout.write(`\r${done}/${todo.length}  ${rate.toFixed(1)}/s  `);
   }
   if (HANDLES_ONLY) {
     console.log(`\n${readdirSync(join(OUT, "handles")).length} handle masks in ${OUT}/handles (${differ} scenes drew a different mask than the one made, so got none)`);

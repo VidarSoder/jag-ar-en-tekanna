@@ -7,6 +7,10 @@ each add the encoder's matching features (stride 8, 4, 2) through depthwise-sepa
 convolutions, ending at half the input resolution; the logits are upsampled to full size.
 Both are the same kinds of layers, so the page's runners (cutout-net.js, cutout-gpu.js) run
 either. A run's backbone is in its metrics.json (load_run).
+
+parts=2 adds a second output, the handle's pixels (trained on the synthetic scenes, where the
+handle is known exactly): the first stays the whole cup, so a runner that reads only the first
+plane reads such a model as before.
 """
 
 import torch
@@ -36,7 +40,7 @@ BACKBONES = {
 
 
 class CutoutNet(nn.Module):
-    def __init__(self, pretrained=True, backbone="mnv3s"):
+    def __init__(self, pretrained=True, backbone="mnv3s", parts=1):
         super().__init__()
         build, weights, (e2, e4, e8, e16), (c2, c4, c8, c16), (d16, d8, d4, d2) = BACKBONES[backbone]
         features = build(weights=weights if pretrained else None).features
@@ -45,7 +49,7 @@ class CutoutNet(nn.Module):
         self.up8 = separable(d16 + c8, d8)
         self.up4 = separable(d8 + c4, d4)
         self.up2 = separable(d4 + c2, d2)
-        self.head = nn.Conv2d(d2, 1, 1)
+        self.head = nn.Conv2d(d2, parts, 1)
         self.register_buffer("mean", torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1))
         self.register_buffer("std", torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1))
 
@@ -66,8 +70,8 @@ def load_run(run, map_location="cpu"):
     """A trained run's model (runs/<name>/), with the backbone it was trained with."""
     run = Path(run)
     metrics = run / "metrics.json"
-    backbone = (json.loads(metrics.read_text())["args"].get("backbone") if metrics.exists() else None) or "mnv3s"
-    net = CutoutNet(pretrained=False, backbone=backbone)
+    args = json.loads(metrics.read_text())["args"] if metrics.exists() else {}
+    net = CutoutNet(pretrained=False, backbone=args.get("backbone") or "mnv3s", parts=2 if args.get("handles") else 1)
     net.load_state_dict(torch.load(run / "model.pt", map_location=map_location))
     return net
 
