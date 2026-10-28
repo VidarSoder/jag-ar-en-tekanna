@@ -212,6 +212,10 @@ Tried and not adopted (the numbers said no):
   v7 blue-floral, "not a cup"), which costs about 4 points of the mean. Without it v7's band is
   92.3%, still not better. More real photos with drawn masks did not move the clean gold set.
   (The v7 commit message guesses the occluded share fell; it did not: it is set per batch.)
+- Reading r4 (r1 fine-tuned 4000 steps, 30 % close phone shots): gold 25/25 93.5% and YCB 15/16
+  85.5%, the same as r1 to the decimal; reference tilt error 4.2° (r1 3.8°). In node, r1 already
+  reads the green Moomin at 3° (truth 1°): its 33° is the browser's photo decoding, not close
+  shots, so problem 2 below comes first.
 - The profile bank (302 real wall profiles, training/synth/profile-bank.json) is in but not yet
   used by the synthetic scenes.
 
