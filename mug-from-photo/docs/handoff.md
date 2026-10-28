@@ -1,4 +1,4 @@
-# Handoff: where the work stands (2026-10-28, late afternoon)
+# Handoff: where the work stands (2026-10-29, night)
 
 For whoever picks this up next (person or AI). Read `CLAUDE.md` (hard rules: token ledger,
 Swedish UI, no layout shift, folder structure, time log, the about page stays true) first.
@@ -30,6 +30,44 @@ with the right shape, handle and colours. In order:
 6. **Look at the error reports** (`reporting/download.mjs`) often: every failure is a test case.
 7. **Gallery**: shares are kept (`galleri/` in KV); a gallery page comes after the owner has
    looked through them.
+
+## The night of 2026-10-28/29
+
+**Done tonight:** the axis whose body spills less onto the background wins either way round
+(gold 94.4 %, band 93.1 %, YCB 86.5 %); every long run under `training/supervise.py`, which now
+also catches a run that loops (`--progress`) or crawls (`--min-rate`); synthetic scenes draw the
+handle's mask (`synth/handles/`), and `train-cutout.py --handles` learns it as a second output;
+a **wide gold set** (`gold.json` `wide`, `run-gold.mjs --set wide`): 25 cups the main set lacks,
+the app reads 20, mean IoU 66.8 %. Its lessons, in order: **cups on saucers** (46-69 %, the
+saucer cut out with the cup: new scenes from seed 44000 have saucers in 60 %), glass (28-75 %),
+a top-down photo, a squat teacup, a double handle and a knob handle are turned away.
+
+**Running on their own** (scripts outside the repo, logs say where they are):
+- The Pro, `~/seemugg/night-queue4.sh` (log `night-queue.log`): v14L (large, the 4462 two-teacher
+  labels) -> v15h / v15hL (handle output, half the synthetic sample from seed 36000) -> v16hL /
+  v16h (6000 steps, all handle masks) -> v17hL-saucers (on the M3's new saucer scenes) -> v16L
+  (8000 steps, no handle output). v14 (small) finished at gold + band 92.8 %, below Koppsax-5's
+  93.0 %: not shipped.
+- The M3, `~/seekopp-night/m3-night2.sh` (log `m3-night.log`): the handle-mask pass over seeds
+  4000-43999 (every second one; old seeds whose mask no longer redraws the same get none), pushed
+  to the Pro every 15 minutes; then new scenes 44000-47999 rendered and sent over.
+- v13L stopped at step 3750 on the M3 (swapping); its best model (step 3000: gold 97.0 %, band
+  93.2 %) is `runs/v13L-teachers/model.pt`, without metrics.json (export with `--backbone mnv3l`).
+
+**In the morning:** score every finished run (gold, band, YCB, wide, references, measured cups,
+examples gate) and ship only what wins everywhere; then make the reader use the handle output
+(body = cut-out minus handle: both sides of the body fit, the axis from the body alone, the
+handle fitted to its own pixels).
+
+**For the owner:**
+- Toys4K, one source of `profile-bank.json`'s walls, asks that its data not be distributed and
+  states no licence. Keep the derived profiles, drop them, or ask the authors?
+- The M3's internal disk was full: large data now lives on `/Volumes/SSD` behind symlinks
+  (`training/data/{lvis,mugdata,3d,openimages,...}`, the Hugging Face model store). Training
+  needs the SSD mounted.
+- Data sources found (licences checked): OmniObject3D (CC BY, real-scale scans and iPhone video
+  of 80+ cups), Objectron cups (2204 videos with metric boxes), PACO (real photos with handle
+  part masks), PartNet / OakInk / Objaverse mugs with separate handles.
 
 ## Now (2026-10-28)
 
