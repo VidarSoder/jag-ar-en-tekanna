@@ -295,13 +295,26 @@ const TIPS = {
   again: { on: "Gör om modellen från samma foto", empty: "Välj ett foto först, så kan du göra om det", busy: "Vänta, koppen byggs" },
   pick: { on: "Välj ett nytt foto att göra en kopp av", empty: "Lägg först till ett foto i rutan nedanför", busy: "Vänta, koppen byggs" },
   save: { on: "Ladda ner 3D-modellen", empty: "Det finns ingen kopp att ladda ner än", busy: "Vänta, koppen byggs" },
+  print: { on: "Dölj fotots tryck: bara modellen", off: "Visa fotots tryck på koppen", empty: "Det finns ingen kopp än", busy: "Vänta, koppen byggs" },
 };
 function setActions(state) {
   const set = (el, key, on) => { el.setAttribute("aria-disabled", String(!on)); el.dataset.tip = TIPS[key][on ? "on" : state === "busy" ? "busy" : "empty"]; };
   set($("again"), "again", state === "ready" || state === "ready-photo");
   set(document.querySelector(".pill.pick"), "pick", state !== "busy" && state !== "empty");
   set($("save"), "save", state === "ready");
+  set($("print-toggle"), "print", state === "ready");
+  if (state === "ready") printTip();
 }
+// The print on or off in the viewer (kept for the next mug; nothing is stored).
+const printToggle = $("print-toggle");
+const printTip = () => { printToggle.dataset.tip = TIPS.print[printToggle.getAttribute("aria-pressed") === "true" ? "on" : "off"]; };
+printToggle.onclick = () => {
+  if (!usable(printToggle)) return;
+  const on = printToggle.getAttribute("aria-pressed") !== "true";
+  printToggle.setAttribute("aria-pressed", String(on));
+  view3d().setPrint(on);
+  printTip();
+};
 const usable = (el) => el.getAttribute("aria-disabled") !== "true";
 setActions("empty");
 

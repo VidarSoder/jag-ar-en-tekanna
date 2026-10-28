@@ -102,6 +102,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
 
   let mug = null;            // { vao, count, colors, shadowTex, printTex, baseR, extent, z, radius(h) }
+  let showPrint = true;      // the photo's print on the mug, or its glaze colours only (setPrint)
   let clipZ = 1e9, ringAt = null;
   const view = { theta: 0, phi: 0.4, dist: 300, target: [0, 0, 30], min: 80, max: 900, spin: 0 };
   let vel = { theta: 0, phi: 0 }, reveal = null, frame = 0, last = 0;
@@ -143,7 +144,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       gl.uniform1f(u.aoFade, fade);
       gl.uniform3fv(u.eye, eye); gl.uniform3fv(u.L, LIGHT); gl.uniform3fv(u["colors[0]"], mug.colors);
       gl.uniform1f(u.clipZ, clipZ);
-      gl.uniform1i(u.printMode, mug.printTex ? mug.printMode : 0);
+      gl.uniform1i(u.printMode, showPrint && mug.printTex ? mug.printMode : 0);
       if (mug.printMode === 2) {
         const c = mug.projection.camera;
         gl.uniform1fv(u.prof, mug.projection.profile);
@@ -229,6 +230,11 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       gl.bindBuffer(gl.ARRAY_BUFFER, mug.buffers.light);
       gl.bufferData(gl.ARRAY_BUFFER, light, gl.STATIC_DRAW);
       shading = performance.now();
+      kick();
+    },
+    // The photo's print on or off: off shows the model in its glaze colours only.
+    setPrint(on) {
+      showPrint = on;
       kick();
     },
     show(mesh, solid, model, print, from = { tilt: 0.35, side: 1 }, { animate = true } = {}) {
