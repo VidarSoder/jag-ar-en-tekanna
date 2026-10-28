@@ -17,7 +17,7 @@ const LEDGER = join(PART, "..", "token-accounting", "records", "token-ledger.jso
 
 // What each DeepSeek call was for, from the purpose its caller recorded (labeling/deepseek.py).
 const TASKS = [[/: review /, "Granska masker"], [/: screen /, "Sålla nya foton"], [/suggest/, "Skriva sökfrågor"]];
-const MODEL_NAMES = { "claude-opus-5-5": "Claude Opus 5.5", "deepseek-v4.1-flash": "DeepSeek v4.1 flash" };
+const MODEL_NAMES = { "claude-opus-5-5": "Claude Opus 5.5", "claude-sonnet-5-5": "Claude Sonnet 5.5", "deepseek-v4.1-flash": "DeepSeek v4.1 flash" };
 
 // Every request in the token ledger (the newest entry per request is the one in force), per
 // model and, for DeepSeek, per task. Counts exactly as the providers reported them.
@@ -139,11 +139,21 @@ const many = (v) => (v >= 1e6 ? `${sv(v / 1e6, 1)}\u00a0milj.` : sv(v));
 const when = (d) => d.toLocaleString("sv-SE", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Stockholm" });
 const ROLES = { "claude-opus-5-5": "Skrev appen, träningen och den här sidan", "deepseek-v4.1-flash": "Sållade och granskade träningsbilderna" };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// A number that rolls into place like an odometer when it comes into view (about.css .odo,
+// app/src/about.js): each digit a column of 0–9 twice over, moved only with transform, over an
+// invisible copy of the final digit that gives it its width. The plain text is there for screen
+// readers and copying; without script or with reduced motion the number simply shows.
+const ROLL = Array.from({ length: 20 }, (_, i) => i % 10).join("\n");
+const odo = (text) => {
+  let k = 0;
+  const chars = [...text].map((ch) => (/\d/.test(ch) ? `<span class="dg" style="--i:${10 + Number(ch)};--k:${k++}"><span class="ph">${ch}</span><span class="st">${ROLL}</span></span>` : esc(ch))).join("");
+  return `<span class="odo"><span class="sr">${esc(text)}</span><span aria-hidden="true">${chars}</span></span>`;
+};
 
 export function render(n, made = new Date()) {
   const examples = json(join(APP, "examples/manifest.json"));
   const minutes = Math.round(n.training.seconds / 60);
-  const stat = (value, label) => `<div class="stat"><b>${value}</b><span>${label}</span></div>`;
+  const stat = (value, label) => `<div class="stat"><b>${odo(value)}</b><span>${label}</span></div>`;
   const row = (cells, head) => `<tr>${cells.map((c, i) => (head || i === 0 ? `<th${head ? ' scope="col"' : ' scope="row"'}>${c}</th>` : `<td>${c}</td>`)).join("")}</tr>`;
   // Each step: its picture (from publishing/make-about-images.mjs, one example read as the app
   // reads it), what happens, and that example's numbers at this step.
@@ -151,7 +161,7 @@ export function render(n, made = new Date()) {
   const step = (no, title, summary, more, chips, image, fact, extra = "") => `<li class="step reveal"><figure class="shot">${image}</figure><div><h3><span class="no">${no}</span>${title}</h3><p class="sum">${summary}</p>${fact ? `<p class="fact">${fact}</p>` : ""}<div class="chips">${chips.map((c) => `<span>${c}</span>`).join("")}</div>${more ? `<details><summary>Så går det till</summary><p>${more}</p>${extra}</details>` : extra}</div></li>`;
   // A horizontal bar for each item, its length a share of the largest (set in the HTML, so it
   // takes its place before anything loads; only its growing in is animated).
-  const bars = (items, unit = (v) => sv(v)) => { const max = Math.max(...items.map((i) => i.value)); return `<div class="bars">${items.map((i) => `<div class="bar reveal"><span class="label">${i.label}${i.note ? `<small>${i.note}</small>` : ""}</span><span class="track"><span class="fill" style="width:${(100 * i.value / max).toFixed(1)}%"></span></span><b>${unit(i.value)}</b></div>`).join("")}</div>`; };
+  const bars = (items, unit = (v) => sv(v)) => { const max = Math.max(...items.map((i) => i.value)); return `<div class="bars">${items.map((i) => `<div class="bar reveal"><span class="label">${i.label}${i.note ? `<small>${i.note}</small>` : ""}</span><span class="track"><span class="fill" style="width:${(100 * i.value / max).toFixed(1)}%"></span></span><b>${odo(unit(i.value))}</b></div>`).join("")}</div>`; };
   // Two bars per row, one per measure (kinds: { key, name, unit }), each scaled to its own
   // largest value; the row marked `in` is the one the app uses.
   // How much a reading model was trained: pictures seen (steps × batch) and hours, the rendered
@@ -160,9 +170,9 @@ export function render(n, made = new Date()) {
     [r.steps && r.batch ? `${sv(r.steps * r.batch)} bilder sedda` : "", r.seconds ? `${sv(r.seconds / 3600, 1)} h träning` : ""].filter(Boolean).join(" · "),
     [r.scenes ? `ur ${sv(r.scenes)} renderade scener` : "", r.init ? `vidare från ${esc(nick(r.init))}` : ""].filter(Boolean).join(", "),
   ].filter(Boolean);
-  const pairs = (items, kinds) => { const max = Object.fromEntries(kinds.map((k) => [k.key, Math.max(...items.map((i) => i[k.key]))])); return `<div class="bars">${items.map((i) => `<div class="pair reveal${i.in ? " in" : ""}"><span class="label">${i.label}${i.in ? ` <em>i appen</em>` : ""}${(i.notes ?? []).map((t) => `<small>${t}</small>`).join("")}</span><div class="two">${kinds.map((k) => `<span class="what">${k.name}</span><span class="track"><span class="fill" style="width:${(100 * i[k.key] / max[k.key]).toFixed(1)}%"></span></span><b>${k.unit(i[k.key])}</b>`).join("")}</div></div>`).join("")}</div>`; };
+  const pairs = (items, kinds) => { const max = Object.fromEntries(kinds.map((k) => [k.key, Math.max(...items.map((i) => i[k.key]))])); return `<div class="bars">${items.map((i) => `<div class="pair reveal${i.in ? " in" : ""}"><span class="label">${i.label}${i.in ? ` <em>i appen</em>` : ""}${(i.notes ?? []).map((t) => `<small>${t}</small>`).join("")}</span><div class="two">${kinds.map((k) => `<span class="what">${k.name}</span><span class="track"><span class="fill" style="width:${(100 * i[k.key] / max[k.key]).toFixed(1)}%"></span></span><b>${odo(k.unit(i[k.key]))}</b>`).join("")}</div></div>`).join("")}</div>`; };
   // A stacked bar: each part's width its share of the whole, with a legend.
-  const stack = (parts) => { const all = parts.reduce((a, p) => a + p.value, 0); return `<div class="stack reveal" role="img" aria-label="${parts.map((p) => `${p.label}: ${sv(p.value)}`).join(", ")}"><div class="segments">${parts.map((p, i) => `<span class="seg s${i}" style="width:${(100 * p.value / all).toFixed(2)}%"></span>`).join("")}</div><ul class="legend">${parts.map((p, i) => `<li><i class="s${i}"></i><b>${p.text ?? sv(p.value)}</b> ${p.label}</li>`).join("")}</ul></div>`; };
+  const stack = (parts) => { const all = parts.reduce((a, p) => a + p.value, 0); return `<div class="stack reveal" role="img" aria-label="${parts.map((p) => `${p.label}: ${sv(p.value)}`).join(", ")}"><div class="segments">${parts.map((p, i) => `<span class="seg s${i}" style="width:${(100 * p.value / all).toFixed(2)}%"></span>`).join("")}</div><ul class="legend">${parts.map((p, i) => `<li><i class="s${i}"></i><b>${odo(p.text ?? sv(p.value))}</b> ${p.label}</li>`).join("")}</ul></div>`; };
   const chapter = (no, id, title, line) => `<header class="chapter c${no} reveal" id="${id}"><span class="big">${no}</span><div><p class="kicker">Del ${no} av 3</p><h2>${title}</h2><p>${line}</p></div></header>`;
   const st = n.steps, bb = n.backbone, HANDLES = { c: "C-format", d: "D-format", ear: "öra", loop: "ögla", square: "kantigt" };
   const versus = `<table class="versus">
@@ -173,7 +183,7 @@ export function render(n, made = new Date()) {
         ${row(["Bild in", `${sv(bb.original.input)} × ${sv(bb.original.input)}`, `${sv(bb.cutout.input)} × ${sv(bb.cutout.input)}`])}
         ${row(["Lager", `${sv(bb.original.stages)} steg och en klassificerare`, `de ${sv(bb.cutout.stagesKept)} första stegen och en egen avkodare (${sv(bb.cutout.decoderParameters)} parametrar)`])}
       </table>`;
-  return `<!doctype html>
+  const page = `<!doctype html>
 <html lang="sv">
 <head>
 <meta charset="utf-8">
@@ -202,6 +212,7 @@ export function render(n, made = new Date()) {
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="src/style.css">
 <link rel="stylesheet" href="src/about.css">
+<script>document.documentElement.classList.add("js")</script>
 <script type="application/json" id="numbers" data-made="${made.toISOString()}">${JSON.stringify(n)}</script>
 </head>
 <body class="about">
@@ -293,9 +304,9 @@ export function render(n, made = new Date()) {
 
   <section class="part p3">
     ${chapter(3, "hur-bra", "Hur bra den är", "Hur stor del av koppens kontur som hamnar rätt, och hur det har gått uppåt.")}
-    ${n.results ? `<div class="score reveal"><b>${pct(n.results.iou)}</b><span>av koppens kontur hamnar rätt på våra testfoton, och ${sv(n.results.read)} av ${sv(n.results.of)} blir en kopp.${n.rig ? ` På foton där formen är uppmätt blir ${sv(n.rig.read)} av ${sv(n.rig.of)} en kopp.` : ""}</span></div>` : ""}
+    ${n.results ? `<div class="score reveal"><b>${odo(pct(n.results.iou))}</b><span>av koppens kontur hamnar rätt på våra testfoton, och ${sv(n.results.read)} av ${sv(n.results.of)} blir en kopp.${n.rig ? ` På foton där formen är uppmätt blir ${sv(n.rig.read)} av ${sv(n.rig.of)} en kopp.` : ""}</span></div>` : ""}
     <div class="climb reveal" role="img" aria-label="${n.climb.map((c) => `${c.label || c.date}: ${pct(c.iou)}`).join(", ")}">
-      ${n.climb.map((c) => { const lo = Math.min(...n.climb.map((x) => x.iou)) - 0.04, hi = Math.max(...n.climb.map((x) => x.iou)); return `<div class="col"><span class="v">${pct(c.iou)}</span><span class="track"><span class="fill" style="height:${(100 * (c.iou - lo) / (hi - lo)).toFixed(1)}%"></span></span><span class="t">${esc(c.label)}<small>${esc(new Date(c.date).toLocaleDateString("sv-SE", { day: "numeric", month: "short" }))}</small></span></div>`; }).join("")}
+      ${n.climb.map((c) => { const lo = Math.min(...n.climb.map((x) => x.iou)) - 0.04, hi = Math.max(...n.climb.map((x) => x.iou)); return `<div class="col"><span class="v">${odo(pct(c.iou))}</span><span class="track"><span class="fill" style="height:${(100 * (c.iou - lo) / (hi - lo)).toFixed(1)}%"></span></span><span class="t">${esc(c.label)}<small>${esc(new Date(c.date).toLocaleDateString("sv-SE", { day: "numeric", month: "short" }))}</small></span></div>`; }).join("")}
     </div>
     <details class="more"><summary>Hur mäter vi?</summary>
     <p>Vi har ${sv(n.gold.photos)} riktiga testfoton där koppens kontur är ritad och kontrollerad för hand, och ${sv(n.gold.rig)} foton från en kalibrerad rigg där koppens form och kamerans vinkel är exakt uppmätta (${sv(n.gold.meshes)} 3D-skannade muggar). Procenten är överlappet mellan konturen appen ritar och den kontrollerade (IoU): hur mycket som är rätt av allt som någon av dem säger är kopp. En ny modell eller ett nytt sätt tas bara in om siffrorna blir bättre.</p>
@@ -316,7 +327,7 @@ export function render(n, made = new Date()) {
       ${stat(many(n.tokens.total), "tokens totalt")}
       ${stat(sv(n.tokens.requests), "anrop")}
     </div>
-    ${bars(n.tokens.models.map((m) => ({ label: esc(m.name), note: `${esc(ROLES[m.id] ?? "")}, ${sv(m.requests)} anrop`, value: m.total })), many)}
+    ${bars(n.tokens.models.map((m) => ({ label: esc(m.name), note: [ROLES[m.id] && esc(ROLES[m.id]), `${sv(m.requests)} anrop`].filter(Boolean).join(", "), value: m.total })), many)}
     <details class="more"><summary>Tokens i detalj</summary>
     ${n.tokens.models.filter((m) => m.id.startsWith("claude")).map((m) => `<p>Nästan allt ${esc(m.name)} läser är samtalet hittills: varje anrop läser om det från en cache, vilket är snabbare och billigare än att läsa det på nytt. Det som faktiskt skrevs är en liten del.</p>
     <table>
@@ -335,10 +346,27 @@ export function render(n, made = new Date()) {
   </section>
 
 </main>
+<!--rail-->
 ${FOOTER}
+<script>${readFileSync(join(APP, "src/about.js"), "utf8").trim()}</script>
 </body>
 </html>
 `;
+  // The rail beside the page on wide screens (placed by about.js): the parts, drawn as long as
+  // they are, and where you are. Length is shown, never stated as reading time.
+  const parts = [...page.matchAll(/<section class="part p(\d)">([\s\S]*?)<\/section>/g)].map(([, no, body]) => {
+    const [, id, title] = body.match(/id="([^"]+)"><span class="big">\d<\/span><div><p class="kicker">[^<]*<\/p><h2>([^<]*)<\/h2>/);
+    return { no, id, title };
+  });
+  const rail = `<nav class="rail" aria-label="Delar på sidan">
+  <p class="rail-head"><b class="rail-pct">0 %</b><span>av sidan läst</span></p>
+  <div class="rail-track">
+    <span class="rail-view"></span>
+    ${parts.map((p) => `<a class="rail-part c${p.no}" href="#${p.id}"><span class="seg"><i></i></span><span class="lbl"><span class="no">${p.no}</span>${esc(p.title)}<small class="at"></small></span></a>`).join("\n    ")}
+    <span class="rail-dot"></span>
+  </div>
+</nav>`;
+  return page.replace("<!--rail-->", rail);
 }
 
 // The licences page (app/licenser.html, reached from the footer): privacy, and where every
@@ -390,6 +418,8 @@ export function renderLicences(n, made = new Date()) {
     .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Källor och licenser – SeeKopp">')
     .replace(/<script type="application\/json" id="numbers"[^>]*>[\s\S]*?<\/script>\n/, "")
     .replace(' aria-current="page"', "")
+    .replace(/<nav class="rail"[\s\S]*?<\/nav>\n/, "") // the rail and its script are the about page's own
+    .replace(/<script>\/\/ The "Hur funkar det" page's only script[\s\S]*?<\/script>\n/, "")
     .replace(/<main class="doc">[\s\S]*<\/main>/, main);
 }
 
