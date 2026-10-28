@@ -228,6 +228,8 @@ def main():
     ap.add_argument("--labels", default="labels.jsonl", help="the real photos' labels (in training/); only status accepted is used")
     ap.add_argument("--recent-from", type=int, default=32000, help="the first seed --recent-share draws from")
     ap.add_argument("--recent-share", type=float, default=0.0, help="share of the synthetic sample from seeds at --recent-from and later")
+    ap.add_argument("--contiguous", action="store_true", help="keep tensors in the plain layout: on macOS 14 (the MacBook Pro) MPS gets "
+                    "the channels-last backward pass wrong, by up to 10^5 in the decoder, and the run collapses")
     ap.add_argument("--occlude", type=float, default=0.0, help="share of each batch with something painted in front of the mug")
     ap.add_argument("--init", default="", help="start from this run's weights (runs/<name>/model.pt)")
     ap.add_argument("--resume", action="store_true", help="carry on from runs/<name>/checkpoint.pt if there is one")
@@ -275,7 +277,8 @@ def main():
     net = CutoutNet()
     if args.init:
         net.load_state_dict(torch.load(HERE / "runs" / args.init / "model.pt", map_location="cpu"))
-    net = net.to(dev).to(memory_format=torch.channels_last)
+    layout = torch.contiguous_format if args.contiguous else torch.channels_last
+    net = net.to(dev).to(memory_format=layout)
     opt = torch.optim.AdamW(net.parameters(), lr=args.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=args.lr, total_steps=args.steps, pct_start=0.1)
     gen = torch.Generator(device=dev).manual_seed(args.seed)
@@ -295,7 +298,7 @@ def main():
             sidx = torch.randint(0, simages.shape[0], (n_synth,), device=dev, generator=gen)
             xs, ms = augment(simages[sidx], smasks[sidx], gen, paste_prob=0, occlude_share=args.occlude)
             x, m = torch.cat([x, xs]), torch.cat([m, ms])
-        loss = loss_fn(net(x.contiguous(memory_format=torch.channels_last)), m)
+        loss = loss_fn(net(x.contiguous(memory_format=layout)), m)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()

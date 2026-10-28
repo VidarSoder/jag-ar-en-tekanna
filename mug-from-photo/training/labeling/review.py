@@ -66,6 +66,9 @@ SOURCES = {
     "openverse": (TRAINING / "openverse-manifest.json", lambda e: TRAINING / "data" / "openverse" / f"{e['id']}.jpg", lambda e: TRAINING / "data" / "openverse-masks" / f"{e['id']}.png"),
     "own": (TRAINING / "own-manifest.json", lambda e: TRAINING / "data" / "own" / f"{e['id']}.jpg", lambda e: TRAINING / "data" / "own-masks" / f"{e['id']}.png"),
     "lvis": (TRAINING / "lvis-manifest.json", lambda e: TRAINING / "data" / "lvis" / "photos" / f"{e['id']}.jpg", lambda e: TRAINING / "data" / "lvis" / "masks" / f"{e['id']}.png"),
+    # Labelled by the two teachers (labeling/combine-teachers.py): their combined masks.
+    "openimages": (TRAINING / "openimages-manifest.json", lambda e: TRAINING / "data" / "openimages" / f"{e['id']}.jpg", lambda e: TRAINING / "data" / "relabel" / "combined" / f"{e['id']}.png"),
+    "mugdata": (TRAINING / "mugdata-manifest.json", lambda e: TRAINING / "data" / "mugdata" / f"{e['id']}.jpg", lambda e: TRAINING / "data" / "relabel" / "combined" / f"{e['id']}.png"),
 }
 
 

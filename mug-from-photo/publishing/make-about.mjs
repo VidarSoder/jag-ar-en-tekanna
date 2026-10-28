@@ -398,6 +398,7 @@ export function renderLicences(n, made = new Date()) {
       <li>Foton från <a href="https://commons.wikimedia.org" rel="noopener" target="_blank">Wikimedia Commons</a> (CC0, public domain, CC BY, CC BY-SA), med källa per foto.</li>
       <li>Foton via <a href="https://openverse.org" rel="noopener" target="_blank">Openverse</a>, med licens och källa per foto.</li>
       <li><a href="https://www.lvisdataset.org" rel="noopener" target="_blank">LVIS</a> (CC BY 4.0) på <a href="https://cocodataset.org" rel="noopener" target="_blank">COCO</a>-foton från Flickr med fri licens.</li>
+      <li>Fler foton från COCO och Open Images, med Flickr-licens per foto (några bara för icke-kommersiellt bruk), där maskerna ritats av SAM 3 och BiRefNet.</li>
       <li><a href="https://storage.googleapis.com/openimages/web/index.html" rel="noopener" target="_blank">Open Images</a> (masker CC BY 4.0, foton CC BY 2.0 från Flickr, med fotograf per foto).</li>
       <li>Foton från <a href="https://huggingface.co/datasets/Spawning/PD12M" rel="noopener" target="_blank">PD12M</a> och Megalith (CC0 och public domain), CommonCatalog (CC BY) och <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html" rel="noopener" target="_blank">Amazon Berkeley Objects</a> (CC BY 4.0, © Amazon.com).</li>
       <li>Koppväggar uppmätta på 3D-modeller från Objaverse (CC BY), Toys4K (MIT) och Google Scanned Objects (CC BY 4.0).</li>
@@ -406,7 +407,7 @@ export function renderLicences(n, made = new Date()) {
     <h3>Byggt med</h3>
     <ul class="sources">
       <li>I sidan: <a href="https://github.com/Instrument/instrument-serif" rel="noopener" target="_blank">Instrument Serif</a> (SIL OFL 1.1), <a href="https://github.com/elalish/manifold" rel="noopener" target="_blank">manifold</a> (Apache 2.0, för utskriftsfilerna) och modellerna, byggda på MobileNetV3-Small (ImageNet-vikter, BSD-3).</li>
-      <li>För träningen: PyTorch och torchvision (BSD-3), timm (Apache 2.0), BiRefNet (MIT) som lärare för maskerna, och DeepSeek som granskar dem.</li>
+      <li>För träningen: PyTorch och torchvision (BSD-3), timm (Apache 2.0), BiRefNet (MIT) och SAM 3 (Metas SAM-licens) som lärare för maskerna, och DeepSeek som granskar dem.</li>
       <li>Allt med licens och länk samlas också i <code>mug-from-photo/LICENSES.md</code> i källkoden.</li>
     </ul>
   </section>

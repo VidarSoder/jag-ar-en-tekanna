@@ -23,6 +23,11 @@ training/
 │                          each cropped around one mug -> data/lvis/, lvis-manifest.json
 ├── collect-openimages.py  cups with masks drawn by people: Open Images v7 (CC BY 2.0 photos), read from the
 │                          owner's MugData copy on the external disk -> data/openimages/, openimages-manifest.json
+├── collect-mugdata.py     the owner's MugData photos without masks (CC0, public domain, CC BY), metadata
+│                          stripped -> data/mugdata/, mugdata-manifest.json, for the two teachers to label
+├── teachers-labels.json   the two teachers' agreement per Open Images and MugData photo (on the MacBook Pro:
+│                          BiRefNet-lite kept inside SAM 3's cup); masks in data/relabel/{combined,sam3,lite}/
+├── labels-teachers.jsonl  the training list with the teachers' masks, made by labeling/merge-teachers.py
 ├── labeling/              the second opinion on every mask and the final say per photo:
 │   ├── deepseek.py            DeepSeek v4.1 flash through opencode (a tool-less agent); every call in the token ledger
 │   ├── suggest-queries.py     DeepSeek writes varied search queries (it never supplies licences or links)
@@ -35,7 +40,13 @@ training/
 │   ├── build-labels.py        manifests + checks + reviews + decisions by eye (decisions.jsonl) -> ../labels.jsonl
 │   ├── decisions.jsonl        rejections made by eye, with the reason (they override the review); the rules
 │   │                          for what is accepted are in build-labels.py
-│   └── opencode/              the review agent's configuration
+│   ├── opencode/              the review agent's configuration
+│   ├── shape-check.mjs        each teacher mask through the app's own reader (tilt hint, fit, gates) -> shapes/
+│   ├── shapes/                which masks the reader takes as a cup, and why the others are turned away
+│   ├── teachers-decisions.json  which mask (combined, sam3, lite) or reject, per photo the teachers disagree on
+│   ├── combine-teachers.py    the two teachers' masks into one: lite's edge inside SAM 3's cup, the opening filled
+│   └── merge-teachers.py      labels.jsonl + teachers' masks + decisions, less what the reader turns away
+│                              -> ../labels-teachers.jsonl
 ├── labels.jsonl           every training photo: source, licence, mask origin, review, status (accepted / rejected /
 │                          needs-look / unreviewed) and why. Training uses accepted ones only.
 ├── real-manifest.json     every collected photo: source, licence, credit (in git; the photos are not)
