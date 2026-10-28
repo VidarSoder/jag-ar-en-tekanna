@@ -78,6 +78,8 @@ export function drawOutline({ tilt, persp = 0, near = 0, baseY, heightPx, profil
 // closeness is then measured, not tried. shape.closeness: 1 / the camera's distance in mug heights; a close camera looking down
 // by φ sees the tilt steepen toward the base (persp ≈ closeness·cos φ) and the rim, nearer
 // the lens, magnified (nearScale). photo-reader.js tries these beside the free shape.
+const HINT_STEP = 2; // degrees between the tilts first tried inside a hint's window
+const FRONT_TRUST = 1.3; // how much worse (squared outline error) the rim's front edge may make the fit
 export function fitBody(observed, trace = null, onProgress = () => {}, hint = null, shape = {}) {
   const straight = !!shape.straight, focal = shape.focal ?? 0;
   const evaluate = (tilt, drop, perspGiven, obs = observed, steps = 8) => {
@@ -121,10 +123,29 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
   // thinned outline or with fewer correction steps, picked worse tilts on the gold set.)
   const atTilt = (deg, persp, tolerance = 0.01) => golden((drop) => evaluate((deg * Math.PI) / 180, drop, persp), 0, 1.3, tolerance);
   if (hint) {
+    // Every HINT_STEP degrees across the window first, then refined around the best: the error
+    // need not have one valley in a window this wide (a mug at eye level in a cluttered cupboard
+    // settled at 20° where 12° fits best, with the learned guess at 14°).
     const deg = (hint.tilt * 180) / Math.PI, window = hint.window ?? 8;
-    const polished = golden((d) => ({ ...atTilt(d), deg: d }), Math.max(deg - window, 0), Math.min(deg + window, 60), hint.tolerance ?? 0.08);
+    const lo = Math.max(deg - window, 0), hi = Math.min(deg + window, 60);
+    let best = null, bestOutline = null;
+    for (let d = lo; d <= hi + 1e-9; d += HINT_STEP) {
+      const r = { ...atTilt(d), deg: d };
+      if (!best || r.error < best.error) best = r;
+      if (!bestOutline || r.outline < bestOutline.outline) bestOutline = r;
+    }
+    onProgress(0.6);
+    const refine = (from, key) => {
+      const r = golden((d) => { const t = atTilt(d); return { ...t, deg: d, error: t[key] }; }, Math.max(from.deg - HINT_STEP, lo), Math.min(from.deg + HINT_STEP, hi), hint.tolerance ?? 0.08);
+      return r[key] < from[key] ? r : from;
+    };
+    // The rim's front edge only settles near-ties: where following it fits the outline clearly
+    // worse than the outline's own best, the edge found is not the rim's (a mug at eye level shows
+    // none, and a stripe or the background passed for it), and the outline decides.
+    let winner = refine(best, "error");
+    if (winner.outline > FRONT_TRUST * bestOutline.outline) winner = refine(bestOutline, "outline");
     onProgress(1);
-    return { ...polished.guess, error: polished.outline };
+    return { ...winner.guess, error: winner.outline };
   }
   let best = null;
   for (let deg = 0; deg <= 52; deg += 4) {

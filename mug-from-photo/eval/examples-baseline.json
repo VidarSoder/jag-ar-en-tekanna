@@ -1,6 +1,6 @@
 {
  "about": "The shipped reading of the page's example photos (eval/run-photos.mjs --record).",
- "made": "2026-10-28T16:47:42.345Z",
+ "made": "2026-10-28T17:14:15.774Z",
  "cutout": "v5-occlude",
  "reading": "reading-r1",
  "examples": {
@@ -24,7 +24,7 @@
    "status": "mug",
    "tilt": 13.7,
    "taper": 0.532,
-   "aspect": 1.121,
+   "aspect": 1.122,
    "side": "right",
    "fitRms": 0.82
   },
@@ -46,17 +46,17 @@
   },
   "print-dark-background": {
    "status": "mug",
-   "tilt": 34.1,
-   "taper": 0.857,
-   "aspect": 0.915,
+   "tilt": 34.3,
+   "taper": 0.858,
+   "aspect": 0.914,
    "side": "right",
-   "fitRms": 1.44
+   "fitRms": 1.45
   },
   "enamel-blue-background": {
    "status": "mug",
-   "tilt": 30.8,
-   "taper": 1.049,
-   "aspect": 1.277,
+   "tilt": 30.9,
+   "taper": 1.05,
+   "aspect": 1.276,
    "side": "left",
    "fitRms": 1.36
   },
@@ -70,27 +70,27 @@
   },
   "metal-handle-right": {
    "status": "mug",
-   "tilt": 5.1,
-   "taper": 0.764,
-   "aspect": 0.929,
+   "tilt": 3.9,
+   "taper": 0.928,
+   "aspect": 0.879,
    "side": "right",
-   "fitRms": 1.04
+   "fitRms": 0.73
   },
   "white-from-above": {
    "status": "mug",
-   "tilt": 42.1,
+   "tilt": 42,
    "taper": 0.817,
    "aspect": 1.075,
    "side": "right",
-   "fitRms": 1.25
+   "fitRms": 1.26
   },
   "metal-handle-left": {
    "status": "mug",
-   "tilt": 8.4,
-   "taper": 1.017,
-   "aspect": 0.899,
+   "tilt": 4,
+   "taper": 1.001,
+   "aspect": 0.874,
    "side": "left",
-   "fitRms": 1.25
+   "fitRms": 1.3
   },
   "white-tall-wood": {
    "status": "mug",
@@ -102,11 +102,11 @@
   },
   "metal-tapered": {
    "status": "mug",
-   "tilt": 18.6,
-   "taper": 0.638,
-   "aspect": 1.207,
+   "tilt": 18.4,
+   "taper": 0.621,
+   "aspect": 1.163,
    "side": "right",
-   "fitRms": 1.09
+   "fitRms": 1.29
   },
   "white-handle-left": {
    "status": "mug",
