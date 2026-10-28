@@ -1,0 +1,120 @@
+{
+ "about": "The shipped reading of the page's example photos (eval/run-photos.mjs --record).",
+ "made": "2026-10-28T16:47:42.345Z",
+ "cutout": "v5-occlude",
+ "reading": "reading-r1",
+ "examples": {
+  "moomin-stripes": {
+   "status": "mug",
+   "tilt": 27.3,
+   "taper": 0.861,
+   "aspect": 1.033,
+   "side": "right",
+   "fitRms": 0.72
+  },
+  "moomin-grass-green": {
+   "status": "mug",
+   "tilt": 0,
+   "taper": 1.179,
+   "aspect": 0.784,
+   "side": "right",
+   "fitRms": 1.14
+  },
+  "enamel-girl-lamb": {
+   "status": "mug",
+   "tilt": 13.7,
+   "taper": 0.532,
+   "aspect": 1.121,
+   "side": "right",
+   "fitRms": 0.82
+  },
+  "white-on-white": {
+   "status": "mug",
+   "tilt": 37.4,
+   "taper": 0.709,
+   "aspect": 1.046,
+   "side": "right",
+   "fitRms": 1.02
+  },
+  "enamel-white": {
+   "status": "mug",
+   "tilt": 13.8,
+   "taper": 0.733,
+   "aspect": 1.124,
+   "side": "right",
+   "fitRms": 1.65
+  },
+  "print-dark-background": {
+   "status": "mug",
+   "tilt": 34.1,
+   "taper": 0.857,
+   "aspect": 0.915,
+   "side": "right",
+   "fitRms": 1.44
+  },
+  "enamel-blue-background": {
+   "status": "mug",
+   "tilt": 30.8,
+   "taper": 1.049,
+   "aspect": 1.277,
+   "side": "left",
+   "fitRms": 1.36
+  },
+  "diner-hard-shadow": {
+   "status": "mug",
+   "tilt": 19.1,
+   "taper": 0.751,
+   "aspect": 0.861,
+   "side": "right",
+   "fitRms": 1.68
+  },
+  "metal-handle-right": {
+   "status": "mug",
+   "tilt": 5.1,
+   "taper": 0.764,
+   "aspect": 0.929,
+   "side": "right",
+   "fitRms": 1.04
+  },
+  "white-from-above": {
+   "status": "mug",
+   "tilt": 42.1,
+   "taper": 0.817,
+   "aspect": 1.075,
+   "side": "right",
+   "fitRms": 1.25
+  },
+  "metal-handle-left": {
+   "status": "mug",
+   "tilt": 8.4,
+   "taper": 1.017,
+   "aspect": 0.899,
+   "side": "left",
+   "fitRms": 1.25
+  },
+  "white-tall-wood": {
+   "status": "mug",
+   "tilt": 22.2,
+   "taper": 0.823,
+   "aspect": 0.822,
+   "side": "right",
+   "fitRms": 0.58
+  },
+  "metal-tapered": {
+   "status": "mug",
+   "tilt": 18.6,
+   "taper": 0.638,
+   "aspect": 1.207,
+   "side": "right",
+   "fitRms": 1.09
+  },
+  "white-handle-left": {
+   "status": "mug",
+   "tilt": 11.5,
+   "taper": 0.683,
+   "aspect": 0.922,
+   "side": "left",
+   "fitRms": 1.47
+  }
+ }
+}
