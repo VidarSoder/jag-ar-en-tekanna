@@ -70,6 +70,7 @@ training/
 │   ├── render.js              WebGL: draws a scene (the app's own builder makes the mugs) and the exact mask
 │   ├── render.html            the page make-synth.mjs drives
 │   ├── make-synth.mjs         headless Chrome (GPU) -> data/synth/: photos, masks, scenes.jsonl (each scene's truth)
+│   │                          and handles/ (the handle's part of each mask); --handles-only adds them to scenes already made
 │   ├── camera.js              the synthetic camera, shared by the renderer and the targets
 │   ├── targets.mjs            each scene's exact reading targets (tilt, base/rim in the image, mug/1) -> targets.jsonl
 │   ├── review-sheet.py        a contact sheet with the masks outlined, to check by eye

@@ -24,7 +24,7 @@ uniform vec3 eye,L,lightColour,colors[4];uniform float ambient,gloss;uniform int
 out vec4 o;
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 void main(){
-  if(mode==1){o=vec4(1.);return;}
+  if(mode==1){o=reg==3?vec4(1.,0.,0.,1.):vec4(1.);return;} // the mask pass: the handle red, the rest white
   if(mode==2){o=vec4(0.,0.,0.,1.);return;}
   vec3 base=reg==0?lin(texture(tex,tuv).rgb):colors[reg];
   vec3 N=normalize(wn);if(!gl_FrontFacing)N=-N;
@@ -239,8 +239,9 @@ export async function createRenderer(canvas, photos) {
     textures.forEach((t) => gl.deleteTexture(t));
     if (bg.own) gl.deleteTexture(bg.texture);
 
-    // Flip to rows top-first, finish like a camera (exposure, vignette, noise), and the mask.
-    const image = new ImageData(size, size), mask = new Uint8Array(size * size);
+    // Flip to rows top-first, finish like a camera (exposure, vignette, noise), the mask, and
+    // the handle's part of it (drawn red in the mask pass).
+    const image = new ImageData(size, size), mask = new Uint8Array(size * size), handle = new Uint8Array(size * size);
     const { noise, exposure, vignette } = scene.finish, gain = 2 ** exposure;
     for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
       const src = ((size - 1 - y) * size + x) * 4, dst = (y * size + x) * 4;
@@ -248,10 +249,11 @@ export async function createRenderer(canvas, photos) {
       for (let k = 0; k < 3; k++) image.data[dst + k] = rgb[src + k] * gain * v + (r.next() - 0.5) * 510 * noise;
       image.data[dst + 3] = 255;
       mask[y * size + x] = ids[src] > 127 ? 1 : 0;
+      handle[y * size + x] = ids[src] > 127 && ids[src + 1] < 128 ? 1 : 0;
     }
     const visible = mask.reduce((a, b) => a + b, 0) / (size * size);
     const hidden = whole ? 1 - (visible * size * size) / whole : 1;
-    return { image, mask, quality: scene.finish.jpeg, meta: { seed, studio: !!scene.studio, mug: target.mug, camera: { tilt: c.tilt, azimuth: c.azimuth, fov: c.fov }, visible, hidden: +hidden.toFixed(3), things: scene.things.length, front: scene.things.some((t) => t.front) } };
+    return { image, mask, handle, quality: scene.finish.jpeg, meta: { seed, studio: !!scene.studio, mug: target.mug, camera: { tilt: c.tilt, azimuth: c.azimuth, fov: c.fov }, visible, hidden: +hidden.toFixed(3), things: scene.things.length, front: scene.things.some((t) => t.front) } };
   };
 }
 

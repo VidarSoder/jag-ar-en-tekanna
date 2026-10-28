@@ -5,7 +5,7 @@
 <canvas id="c"></canvas>
 <script type="module">
   // Driven by make-synth.mjs: start(photos) once, then batch(seeds, size) for each batch.
-  // Returns base64 JPEG photos and PNG masks with each scene's description.
+  // Returns base64 JPEG photos, PNG masks and handle masks with each scene's description.
   import { createRenderer } from "./render.js";
   let render = null;
   const base64 = async (blob) => { const b = new Uint8Array(await blob.arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
@@ -37,11 +37,14 @@
     for (const seed of seeds) {
       let drawn;
       try { drawn = render(seed, size); } catch (err) { out.push({ seed, skipped: String(err.message ?? err) }); continue; } // a mug the builder refuses
-      const { image, mask, quality, meta } = drawn;
+      const { image, mask, handle, quality, meta } = drawn;
       const photo = new OffscreenCanvas(size, size); photo.getContext("2d").putImageData(image, 0, 0);
-      const m = new ImageData(size, size); for (let i = 0; i < mask.length; i++) m.data.set([mask[i] * 255, mask[i] * 255, mask[i] * 255, 255], i * 4);
-      const mc = new OffscreenCanvas(size, size); mc.getContext("2d").putImageData(m, 0, 0);
-      out.push({ seed, jpg: await base64(await photo.convertToBlob({ type: "image/jpeg", quality })), png: await base64(await mc.convertToBlob({ type: "image/png" })), meta });
+      const png = async (bits) => {
+        const m = new ImageData(size, size); for (let i = 0; i < bits.length; i++) m.data.set([bits[i] * 255, bits[i] * 255, bits[i] * 255, 255], i * 4);
+        const mc = new OffscreenCanvas(size, size); mc.getContext("2d").putImageData(m, 0, 0);
+        return base64(await mc.convertToBlob({ type: "image/png" }));
+      };
+      out.push({ seed, jpg: await base64(await photo.convertToBlob({ type: "image/jpeg", quality })), png: await png(mask), handlePng: await png(handle), meta });
     }
     return out;
   };

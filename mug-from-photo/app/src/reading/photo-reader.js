@@ -145,11 +145,14 @@ export async function readWithCutoutAsync(image, mask, fitAll, { hint = null, ca
   }
 }
 
-// The readings per axis (AXES), for choose: one round the handle's hole that spills clearly
-// less onto background than the ends' one is the right axis, even if the outline's error says
-// otherwise (that error looks at the side without the handle, which a wrong axis widens).
+// The readings per axis (AXES), for choose: the one that spills clearly less onto background
+// than the other is the right axis, even if the outline's error says otherwise (that error
+// looks at the side without the handle, which a wrong axis widens). Either way round: the
+// hole's rows can also mislead, where the handle's arms hug the body (pale-blue-table).
 function byAxis([ends, hole]) {
-  if (ends.status === "mug" && hole.status === "mug" && ends.spill > 0.02 && hole.spill < 0.5 * ends.spill) return [hole];
+  if (ends.status !== "mug" || hole.status !== "mug") return [ends, hole];
+  if (ends.spill > 0.02 && hole.spill < 0.5 * ends.spill) return [hole];
+  if (hole.spill > 0.02 && ends.spill < 0.5 * hole.spill) return [ends];
   return [ends, hole];
 }
 
@@ -162,7 +165,7 @@ function choose(results, { sideView = false } = {}) {
   // one that found a handle wins: the other cut most likely lost it.
   const close = mugs.filter((r) => r.fitRms <= mugs[0].fitRms * 1.3);
   const best = close.find((r) => r.mug.handle) ?? mugs[0];
-  best.candidates = results.map((r) => ({ method: r.method, status: r.status, fitRms: r.fitRms, handleSide: r.camera?.handleSide, lead: r.handleLead, message: r.message }));
+  best.candidates = results.map((r) => ({ method: r.method, status: r.status, fitRms: r.fitRms, spill: r.spill, axis: r.camera?.axis, handleSide: r.camera?.handleSide, lead: r.handleLead, message: r.message }));
   const p = best.mug.body.profile;
   if (p[0] > MAX_TAPER * p[PROFILE_POINTS_LAST]) {
     return { ...reject("det här ser inte ut som en kopp: botten blir mycket bredare än kanten"), mask: best.mask };

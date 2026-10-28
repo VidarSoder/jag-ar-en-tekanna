@@ -1,9 +1,11 @@
 // Make synthetic training photos: render.html in headless Chrome (GPU when it can), batch
 // after batch, into training/data/synth/: photos/<id>.jpg, masks/<id>.png (the middle mug's
-// visible pixels, exact) and scenes.jsonl (each scene's mug/1, camera, what is around).
-// Seeds are consecutive, so a run can be continued with --start.
+// visible pixels, exact), handles/<id>.png (the handle's part of that mask) and scenes.jsonl
+// (each scene's mug/1, camera, what is around). Seeds are consecutive, so a run can be
+// continued with --start. --handles-only redraws scenes already made for their handle masks
+// alone (the same seed draws the same scene), checking that the mask comes out the same.
 //
-//   node mug-from-photo/training/synth/make-synth.mjs [--count 2000] [--start 0] [--size 384]
+//   node mug-from-photo/training/synth/make-synth.mjs [--count 2000] [--start 0] [--size 384] [--handles-only]
 
 import { spawn } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -15,8 +17,8 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const PART = join(HERE, "..", ".."), DATA = join(HERE, "..", "data");
 const arg = (name, fallback) => (process.argv.includes(name) ? Number(process.argv[process.argv.indexOf(name) + 1]) : fallback);
 const COUNT = arg("--count", 2000), START = arg("--start", 0), SIZE = arg("--size", 384), BATCH = 16;
-const OUT = join(DATA, "synth");
-for (const d of ["photos", "masks"]) mkdirSync(join(OUT, d), { recursive: true });
+const OUT = join(DATA, "synth"), HANDLES_ONLY = process.argv.includes("--handles-only");
+for (const d of ["photos", "masks", "handles"]) mkdirSync(join(OUT, d), { recursive: true });
 
 // Photos: the mug photos for printed motifs, the background set (collect-photos.py --set
 // backgrounds: tables, counters, cafés, no mugs) behind the mugs.
@@ -65,18 +67,31 @@ try {
   console.log(`${await evaluate(`start(${JSON.stringify(photos)})`)} photos (${photos.filter((p) => p.background).length} backgrounds); renderer: ${await evaluate("(() => { const g = document.createElement('canvas').getContext('webgl2'); const d = g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : '?'; })()")}`);
 
   const started = Date.now();
-  let skipped = 0;
+  let skipped = 0, differ = 0;
   for (let from = START; from < START + COUNT; from += BATCH) {
     const seeds = Array.from({ length: Math.min(BATCH, START + COUNT - from) }, (_, i) => from + i);
     for (const s of await evaluate(`batch(${JSON.stringify(seeds)}, ${SIZE})`)) {
       if (s.skipped) { skipped++; console.log(`\nseed ${s.seed} skipped: ${s.skipped}`); continue; } // the same seed is always skipped
       const name = `s${String(s.seed).padStart(6, "0")}`;
+      if (HANDLES_ONLY) {
+        // Only scenes already made, and only when the redrawn mask is the one on disk.
+        const was = join(OUT, "masks", `${name}.png`);
+        if (!existsSync(was)) continue;
+        if (!readFileSync(was).equals(Buffer.from(s.png, "base64"))) { differ++; continue; }
+        writeFileSync(join(OUT, "handles", `${name}.png`), Buffer.from(s.handlePng, "base64"));
+        continue;
+      }
       writeFileSync(join(OUT, "photos", `${name}.jpg`), Buffer.from(s.jpg, "base64"));
       writeFileSync(join(OUT, "masks", `${name}.png`), Buffer.from(s.png, "base64"));
+      writeFileSync(join(OUT, "handles", `${name}.png`), Buffer.from(s.handlePng, "base64"));
       appendFileSync(join(OUT, "scenes.jsonl"), JSON.stringify({ id: name, ...s.meta }) + "\n");
     }
     const done = from + seeds.length - START, rate = done / ((Date.now() - started) / 1000);
     process.stdout.write(`\r${done}/${COUNT}  ${rate.toFixed(1)}/s  `);
+  }
+  if (HANDLES_ONLY) {
+    console.log(`\n${readdirSync(join(OUT, "handles")).length} handle masks in ${OUT}/handles (${differ} scenes drew a different mask than the one made, so got none)`);
+    process.exit(0);
   }
   const made = readdirSync(join(OUT, "photos")).length;
   // How many exist, in git (the photos are not), for the "Hur funkar det" page.
