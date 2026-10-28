@@ -1,4 +1,69 @@
-# Handoff: where the work stands (2026-10-26, evening)
+# Handoff: where the work stands (2026-10-28, late afternoon)
+
+For whoever picks this up next (person or AI). Read `CLAUDE.md` (hard rules: token ledger,
+Swedish UI, no layout shift, folder structure, time log, the about page stays true) first.
+Everything below is on `main` and pushed; the live site deploys from `main`
+(Cloudflare Pages project `kopp`, https://kopp-e2j.pages.dev, every branch gets a preview).
+
+## Now (2026-10-28)
+
+**Shipped today:** the about page in three parts with a reading rail and rolling numbers;
+glazed-ceramic shading (`viewer.js`); handle tubes that stay out of the cup (`solid.js`
+`handleTube`: square ends sunk to mid-wall, ends clear of rim and base, ends moved off a stepped
+wall with the handle following, 8-point paths); a smooth fitted heel on the straight-wall shape
+instead of a stepped foot (`body-fit.js` `straightProfile`; gold 94.2 %, band 92.8 %, YCB 85.7 %,
+references 94.2 %, tilt 4.09°, profile 8.2 %); error reports to Cloudflare (below); strict
+security headers.
+
+**Error reports** (`reporting/`, own README): a failed reading sends a report without the photo
+(reason, app commit, model runs, the reading's numbers, timings, browser); the error card offers
+to send the photo. Stored in Workers KV `seekopp-fel` (bound as `REPORTS`), both deleted after
+90 days. Hardened: same-site only, whitelisted fields, 16 kB cap, real-JPEG check, one-time token
+per photo within 30 min, 20 reports / 4 photos per sender and hour (salted hash, secret
+`RATE_SALT` on the project), 25 photos a day for the site, nothing can be read back. Download:
+`node mug-from-photo/reporting/download.mjs` (into `reporting/inbox/`, git-ignored). R2 is not
+enabled on the account (it needs the dashboard), which is why KV is used.
+
+**The browser pane** cannot start the app's workers on a new local origin (reading stalls at
+21 %): test the built site on `python3 mug-from-photo/dev-server.py 8766 --dist` (works) or on
+the branch preview over https. It is not the security headers.
+
+**Masks from two teachers** (`training/labeling/combine-teachers.py`, `shape-check.mjs`,
+`merge-teachers.py`): BiRefNet-lite's edge inside SAM 3's cup, the cup's opening filled, the
+handle gap kept; flagged when lite misses part of SAM 3's cup; each mask run through the app's
+reader, and what it turns away (from above, wrong object, cut off) left out. -> 2218 training
+photos in `training/labels-teachers.jsonl`. The DeepSeek reviewer's weekly quota is used up
+(shared with another project) until about 2026-11-01.
+
+**MacBook Pro** (`ssh -o BatchMode=yes vidarsoderquist@vidars-macbook-pro`, project in
+`~/seemugg/mug-from-photo`, venv `~/seemugg/venv`): trains at 0.29 s/step, but only with
+`train-cutout.py --contiguous` (MPS on macOS 14 gets the channels-last backward pass wrong and
+the run collapses). Leave the owner's julhus jobs alone. Running now: both teachers on 6825 more
+Open Images and COCO photos (`~/seemugg/relabel2-queue.sh`; then combine here, shape-check,
+merge, and train). Pause the teachers (`kill -STOP`) while a training runs: sharing the GPU took
+a training from 0.4 to 20 s a step.
+
+**Cut-outs tried today, not shipped:** v10-scenes (new saucer/coffee/hand scenes): gold 89.9 %,
+worse except YCB 87.8 %; v11-control (the same without them) and v12-teachers (the new labels)
+were being scored at the time of writing (`training/data/<run>-scores/`). v10 read the green
+Moomin's shape much better (profile 15 % vs 25 %): keep that cup as a check.
+
+**Next:**
+1. Score v11 and v12; ship v12 if it beats the shipped v5-occlude on gold, band, YCB and the
+   references without losing the green Moomin.
+2. Messy backgrounds (the owner's Le Creuset photos, kept in the session scratchpad, not in
+   git): the cut-out is right, the fit fails. In a photo from above a white piece of the cup
+   behind sticks to the rim and the fit stretches the rim up to it (clean the mask of pieces
+   joined by a thin neck); at rim level the hinted golden search lands on a local minimum
+   (20° where 12° fits best: search a grid within the window first). Koppkik guesses about 14°
+   for both: it needs close phone shots in cluttered cupboards in its training.
+3. Handles: thickness is about 12 % too thick on the references; tilted views read the
+   handle's top surface as thickness.
+4. Reading model with tilt bins and confidence; material types (enamel rim, metal) for the shader.
+
+---
+
+# Earlier: where the work stood (2026-10-26, evening)
 
 For whoever picks this up next (person or AI). Read `CLAUDE.md` (hard rules: token
 ledger, Swedish UI, no layout shift, folder structure, time log) and `docs/gameplan.md`
