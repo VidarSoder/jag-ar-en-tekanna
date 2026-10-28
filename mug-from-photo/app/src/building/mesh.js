@@ -11,6 +11,7 @@ import { occlusionAt, vertexNormals } from "./occlusion.js";
 import { renderMesh } from "./render-mesh.js";
 
 const SEGMENTS = 96; // around the axis
+const LINE_RAYS = 96; // rays per point of the body's profile line (shared round the axis, so cheap)
 
 // shade: false skips the occlusion (for callers that only need the geometry or size).
 // plain: without shading, still the mesh to draw (shown at once; the shading follows).
@@ -82,13 +83,62 @@ function geometry(mug, s, shade) {
   const shape = { H, R, inner, floor, handle: handle && { centre: handle.centre, a: handle.a, b: handle.b } };
   const ao = new Float32Array(positions.length / 3).fill(1);
   if (shade) {
-    const lineAo = occlusionAt(Float32Array.from(lineP), Float32Array.from(lineN), shape);
+    const lineAo = smoothInside(occlusionAt(Float32Array.from(lineP), Float32Array.from(lineN), shape, undefined, LINE_RAYS), outline, (r, z) => r < R(z) - wall / 2);
     for (let i = 0; i < n; i++) ao.fill(lineAo[i], i * SEGMENTS, (i + 1) * SEGMENTS);
-    if (handle) ao.set(occlusionAt(handle.tube.positions, vertexNormals(handle.tube.positions, handle.tube.indices), shape), bodyVerts);
+    if (handle) {
+      ao.set(occlusionAt(handle.tube.positions, vertexNormals(handle.tube.positions, handle.tube.indices), shape), bodyVerts);
+      shadeByHandle(ao, outline, lineN, shape, (r, z) => r >= R(z) - wall / 2);
+    }
   }
 
   const P = Float32Array.from(positions);
   return { positions: P, indices: Uint32Array.from(indices), regions: Uint8Array.from(regions), ao, size: bounds(P) };
+}
+
+// The inner wall is the outer one offset inwards, and its slope kinks a little where the
+// profile's pieces meet; the occlusion, which follows the normal, steps there and shows as
+// faint rings down the inside. Smoothed along the profile over neighbours that are inside
+// too (never across the lip).
+function smoothInside(lineAo, outline, isInside) {
+  const n = outline.length, out = Float32Array.from(lineAo), reach = 4;
+  for (let i = 0; i < n; i++) {
+    if (!isInside(...outline[i])) continue;
+    let sum = 0, weight = 0;
+    for (let k = -reach; k <= reach; k++) {
+      const j = i + k;
+      if (j < 0 || j >= n || !isInside(...outline[j])) continue;
+      const w = reach + 1 - Math.abs(k);
+      sum += lineAo[j] * w; weight += w;
+    }
+    out[i] = sum / weight;
+  }
+  return out;
+}
+
+// The body's occlusion is shared round the axis, so it cannot know the handle: near it, each
+// outer vertex loses the share of sky the handle takes (its joints, the wall inside the loop),
+// counted with the same rays with and without the handle, so nothing else changes and no
+// seam shows where this stops. The handle stands at angle 0 (+x); past HANDLE_REACH round
+// from it, or a fifth of the height above or below it, it hides too little sky to show.
+const HANDLE_REACH = (40 * Math.PI) / 180;
+function shadeByHandle(ao, outline, lineN, shape, isOuter) {
+  const points = [], normals = [], at = [];
+  const zs = shape.handle.centre.map((c) => c[1]), margin = shape.H * 0.2;
+  const low = Math.min(...zs) - margin, high = Math.max(...zs) + margin;
+  outline.forEach(([r, z], i) => {
+    if (!isOuter(r, z) || z < low || z > high) return;
+    const radial = -lineN[3 * i], up = lineN[3 * i + 2]; // lineN is on the −x side
+    for (let j = 0; j < SEGMENTS; j++) {
+      const a = (2 * Math.PI * j) / SEGMENTS;
+      if (Math.min(a, 2 * Math.PI - a) > HANDLE_REACH) continue;
+      points.push(r * Math.cos(a), r * Math.sin(a), z);
+      normals.push(radial * Math.cos(a), radial * Math.sin(a), up);
+      at.push(i * SEGMENTS + j);
+    }
+  });
+  const P = Float32Array.from(points), N = Float32Array.from(normals);
+  const withHandle = occlusionAt(P, N, shape), without = occlusionAt(P, N, { ...shape, handle: null });
+  at.forEach((v, k) => { ao[v] = Math.max(0, ao[v] - Math.max(0, without[k] - withHandle[k])); });
 }
 
 function bounds(p) {

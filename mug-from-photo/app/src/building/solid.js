@@ -163,20 +163,48 @@ function counterClockwise(points) {
 
 // A closed tube along the handle path, in the XZ plane on the +X side, ends sunk into the wall.
 export function handleTube({ path, s, R, wall, thickness, width }) {
-  const pts = path.map(([out, h]) => [R(h * s) + out * s, h * s]);
-  const sink = (p) => [p[0] - wall * 0.5 - 0.5, p[1]];
-  const control = [sink(pts[0]), ...pts, sink(pts[pts.length - 1])];
-  let centre = sampleCatmullRom(control, TUBE_STEPS);
+  const a = thickness / 2, b = width / 2;
+  // Each end keeps the tube's half-thickness clear of the base and the rim, and no part of the
+  // handle goes below the table. An end where the wall steps in or out within its thickness
+  // (a foot, a shoulder) moves along the wall, towards the middle, to where it is even:
+  // across a step the tube's far side was inside the cup.
+  const steep = (z) => Math.abs(R(Math.min(z + a, s)) - R(Math.max(z - a, 0))) > wall;
+  const end = (z, towards) => {
+    z = Math.min(Math.max(z, a + 1), s - a - 1);
+    for (let k = 0; k < 60 && steep(z) && z + towards * 0.5 > a + 1 && z + towards * 0.5 < s - a - 1; k++) z += towards * 0.5;
+    return z;
+  };
+  // The rest of the handle follows an end that moved, less and less towards its middle, so it
+  // keeps its shape instead of hooking back to the new joint.
+  const n = path.length - 1, top = end(path[0][1] * s, -1) - path[0][1] * s, bottom = end(path[n][1] * s, 1) - path[n][1] * s;
+  const pts = path.map(([out, h], i) => {
+    const z = Math.max(h * s + top * Math.max(0, 1 - (2 * i) / n) + bottom * Math.max(0, (2 * i) / n - 1), a);
+    return [R(z) + out * s, z];
+  });
+  // Each end leaves the wall square to it for a half-thickness, then follows the path: where it
+  // met the wall at a slant, its round cross-section reached through the wall into the cup.
+  // The end itself sits mid-wall, never deeper than the inside wall anywhere across its
+  // thickness (a flaring wall is closer to it above or below).
+  const inner = (z) => { const k = R(Math.min(z + 0.5, s)) - R(Math.max(z - 0.5, 0)); return R(z) - wall * Math.sqrt(1 + k * k); };
+  const sink = ([, z]) => [Math.min(R(z) - 0.3, Math.max(inner(z - a), inner(z), inner(z + a)) + wall * 0.5), z];
+  const first = pts[0], last = pts[pts.length - 1];
 
   // The tube folds into itself where the centre line bends tighter than its half-thickness
-  // (usually where an end turns into the wall): ease the line there until it doesn't.
-  const a = thickness / 2, b = width / 2;
+  // (usually where an end turns into the wall): ease the line there until it doesn't. A thick
+  // handle in a small loop has no room to leave the wall square: then a shorter square start,
+  // and at last the slanted one.
   const bend = (c) => { let m = Infinity; for (let i = 1; i < c.length - 1; i++) m = Math.min(m, circumradius(c[i - 1], c[i], c[i + 1])); return m; };
-  let eased = false;
-  for (let pass = 0; pass < 200 && bend(centre) < a * 1.05; pass++) {
-    centre = centre.map((p, i) => (i === 0 || i === centre.length - 1 ? p
-      : circumradius(centre[i - 1], p, centre[i + 1]) < a * 1.5 ? [0, 1].map((k) => 0.5 * p[k] + 0.25 * (centre[i - 1][k] + centre[i + 1][k])) : p));
-    eased = true;
+  let centre, eased = false;
+  for (const stub of [a, a / 2, 0]) {
+    const square = ([, z]) => [R(z) + stub, z];
+    centre = sampleCatmullRom([sink(first), square(first), ...pts.slice(1, -1), square(last), sink(last)], TUBE_STEPS);
+    eased = false;
+    for (let pass = 0; pass < 200 && bend(centre) < a * 1.05; pass++) {
+      centre = centre.map((p, i) => (i === 0 || i === centre.length - 1 ? p
+        : circumradius(centre[i - 1], p, centre[i + 1]) < a * 1.5 ? [0, 1].map((k) => 0.5 * p[k] + 0.25 * (centre[i - 1][k] + centre[i + 1][k])) : p));
+      eased = true;
+    }
+    if (bend(centre) >= a * 1.05) break;
   }
   const positions = [], indices = [];
   const rings = centre.length;

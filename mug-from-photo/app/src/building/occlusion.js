@@ -13,19 +13,23 @@ const STEPS = (() => {
 
 // Fixed directions, cosine-weighted over the hemisphere around +Z (a Fibonacci spiral),
 // so the result is the same on every run.
-const DIRECTIONS = Array.from({ length: RAYS }, (_, i) => {
-  const u = (i + 0.5) / RAYS, phi = i * Math.PI * (3 - Math.sqrt(5));
+const directions = (rays) => Array.from({ length: rays }, (_, i) => {
+  const u = (i + 0.5) / rays, phi = i * Math.PI * (3 - Math.sqrt(5));
   const r = Math.sqrt(u), z = Math.sqrt(1 - u);
   return [r * Math.cos(phi), r * Math.sin(phi), z];
 });
+const DIRECTIONS = directions(RAYS);
 
 export function bakeOcclusion(positions, indices, shape, onProgress = () => {}) {
   return occlusionAt(positions, vertexNormals(positions, indices), shape, onProgress);
 }
 
 // The same for any points with their normals (flat xyz arrays): mesh.js asks only for one
-// line of the body's profile and the handle's own vertices.
-export function occlusionAt(positions, normals, shape, onProgress = () => {}) {
+// line of the body's profile and the handle's own vertices. rays: more for a few points
+// that are shared round the whole body (with few, the occlusion falls in steps down the
+// inner wall, which show as rings).
+export function occlusionAt(positions, normals, shape, onProgress = () => {}, rays = RAYS) {
+  const dirs = rays === RAYS ? DIRECTIONS : directions(rays);
   const n = positions.length / 3;
   const occupied = occupancy(shape);
   const ao = new Float32Array(n);
@@ -36,7 +40,7 @@ export function occlusionAt(positions, normals, shape, onProgress = () => {}) {
     const nrm = [normals[v * 3], normals[v * 3 + 1], normals[v * 3 + 2]];
     const [t1, t2] = basis(nrm);
     let open = 0;
-    for (const [dx, dy, dz] of DIRECTIONS) {
+    for (const [dx, dy, dz] of dirs) {
       const d = [t1[0] * dx + t2[0] * dy + nrm[0] * dz, t1[1] * dx + t2[1] * dy + nrm[1] * dz, t1[2] * dx + t2[2] * dy + nrm[2] * dz];
       let blocked = false;
       for (const s of STEPS) {
@@ -45,7 +49,7 @@ export function occlusionAt(positions, normals, shape, onProgress = () => {}) {
       }
       if (!blocked) open++;
     }
-    ao[v] = open / RAYS;
+    ao[v] = open / dirs.length;
   }
   return ao;
 }

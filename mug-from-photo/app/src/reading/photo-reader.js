@@ -373,7 +373,8 @@ function readHandle({ m, data, W, Hh, rows, axis, handleSide, bodyWidth, rimY, b
   if (mismatch > 0.85) return null; // nothing handle-like on that side
 
   const colour = handleColour({ data, W, Hh, pixels, curve: handleCurve(params, 40).slice(4, -4), toImage: ([out, h]) => { const y = baseY - h * (baseY - rimY); return [axis + handleSide * (bodyR(y) + out * heightPx), y]; }, r: (params.thick * heightPx) / 2 });
-  const path = handleCurve(params, 5).map(([out, h], i, all) => [i === 0 || i === all.length - 1 ? 0 : round(out), round(clamp(h, 0.03, 0.97))]);
+  // Eight points, the most a mug/1 path holds: with fewer the 3D tube lost the handle's corners and lean.
+  const path = handleCurve(params, 7).map(([out, h], i, all) => [i === 0 || i === all.length - 1 ? 0 : round(out), round(clamp(h, 0.03, 0.97))]);
   return {
     pixels,
     fit: { ...params, mismatch },
