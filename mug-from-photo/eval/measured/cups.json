@@ -1,0 +1,99 @@
+{
+ "about": "Cups the owner measured with a tape (rim and base outer diameters, height), and photos of them taken with an iPhone: a test of the shapes read from real phone photos. The photos are stripped JPEGs; photo.camera keeps only the focal length, size and Apple acceleration vector from each original, nothing else.",
+ "measuredBy": "the project owner, 2026-10-28, tape photos IMG_8033-8052 (not kept); read by eye: rim and base at the outer edge, height with the tape beside the cup at rim level",
+ "cups": [
+  {
+   "id": "hkliving-tumbler",
+   "what": "hkliving green and brown stoneware tumbler, no handle",
+   "heightMm": 136,
+   "rimMm": 114,
+   "baseMm": 74,
+   "plusMinusMm": {
+    "height": 2,
+    "rim": 4,
+    "base": 3
+   },
+   "photos": [
+    {
+     "file": "photos/IMG_8023.jpg",
+     "camera": {
+      "focal35": 24,
+      "width": 5712,
+      "height": 4284,
+      "gravity": [
+       -0.01734,
+       -0.59444,
+       -0.79848
+      ]
+     }
+    },
+    {
+     "file": "photos/IMG_8024.jpg",
+     "camera": {
+      "focal35": 24,
+      "width": 4032,
+      "height": 3024,
+      "gravity": [
+       -0.02339,
+       -0.80841,
+       -0.58422
+      ]
+     }
+    },
+    {
+     "file": "photos/IMG_8036.jpg",
+     "camera": {
+      "focal35": 24,
+      "width": 4032,
+      "height": 3024,
+      "gravity": [
+       -0.08057,
+       -0.71463,
+       -0.66837
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "moomin-e",
+   "what": "Arabia Moomin mug with a large E (Little My), C handle",
+   "heightMm": 97,
+   "rimMm": 95,
+   "baseMm": 74,
+   "plusMinusMm": {
+    "height": 3,
+    "rim": 3,
+    "base": 3
+   },
+   "photos": [
+    {
+     "file": "photos/IMG_8042.jpg",
+     "camera": {
+      "focal35": 24,
+      "width": 4032,
+      "height": 3024,
+      "gravity": [
+       -0.06145,
+       -0.86086,
+       -0.51458
+      ]
+     }
+    },
+    {
+     "file": "photos/IMG_8052.jpg",
+     "camera": {
+      "focal35": 24,
+      "width": 4032,
+      "height": 3024,
+      "gravity": [
+       -0.02761,
+       -0.80681,
+       -0.56991
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -100,7 +100,9 @@ mug-from-photo/
 │   ├── history.jsonl           every recorded harness run, for the adoption rule
 │   ├── run-photos.mjs          the page's example photos read as the page does, against examples-baseline.json:
 │   │                           a gate for new models (flags verdicts, handle sides, tapers, tilts that moved)
-│   └── examples-baseline.json  the shipped models' reading of the examples (run-photos.mjs --record)
+│   ├── examples-baseline.json  the shipped models' reading of the examples (run-photos.mjs --record)
+│   └── measured/               the owner's cups measured with a tape, with iPhone photos of them (camera data kept):
+│                               score.mjs reads them and compares the proportions, with and without --camera
 ├── catalog/                    kinds of mugs, makers and real products with sourced sizes, in a set format (own README)
 ├── training/                   the cut-out model: data, teacher labels, training on the Mac (own README)
 ├── reporting/                  what people send (Workers KV): failed readings (photos only when sent, deleted after

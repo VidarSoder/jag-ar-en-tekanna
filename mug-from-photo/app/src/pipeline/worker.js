@@ -18,10 +18,11 @@ import { loadPhoto } from "../capture/load-photo.js";
 // own colour and edge cut-outs.
 let gpuNet = null;
 let cutoutRun = null, readingRun = null; // the models' training runs, for error reports
-// The photo's own camera data (capture/exif.js) is read and sent with error reports, but the
-// reading does not use it yet: on the owner's measured cups it helped one shape and hurt two
-// (eval/handmade/scoring/score-app.mjs --camera). On once that settles.
-const READ_WITH_CAMERA = false;
+// The photo's own camera data (capture/exif.js): the focal length gives the camera's distance
+// and, from an iPhone, the phone's tilt gives the angle. On the owner's tape-measured cups
+// (eval/measured/score.mjs --camera) it cut the error in how the cup narrows to its base from
+// 0.19 to 0.07. Without trusted data the reading is as before.
+const READ_WITH_CAMERA = true;
 let manifold = null; // the WebAssembly union, loaded on the first print download
 const cutoutNet = (async () => {
   try {

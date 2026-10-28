@@ -70,7 +70,7 @@ function buildAtScale(wasm, mug, s) {
   if (mug.handle) {
     const thickness = atLeast("handtagets tjocklek", mug.handle.thickness * s, MINIMUMS.handleThickness);
     const width = atLeast("handtagets bredd", mug.handle.width * s, MINIMUMS.handleWidth);
-    const tube = handleTube({ path: mug.handle.path, s, R, wall, thickness, width });
+    const tube = handleTube({ path: mug.handle.path, s, R, wall, thickness, width, strict: true });
     if (tube.eased) adjustments.push("handtagets snävaste böj mjukad för utskrift");
     let handle = keep(keep(new Manifold(new wasm.Mesh({ numProp: 3, vertProperties: tube.positions, triVerts: tube.indices }))).asOriginal());
     if (handle.volume() < 0) throw new Error("handtagsröret är inverterat");
@@ -162,7 +162,9 @@ function counterClockwise(points) {
 }
 
 // A closed tube along the handle path, in the XZ plane on the +X side, ends sunk into the wall.
-export function handleTube({ path, s, R, wall, thickness, width }) {
+// strict (the print solid): a bend tighter than the tube's half-thickness is an error, as the tube
+// would cross itself; for drawing it is drawn as it is (a cup is never refused for its handle).
+export function handleTube({ path, s, R, wall, thickness, width, strict = false }) {
   const a = thickness / 2, b = width / 2;
   // Each end keeps the tube's half-thickness clear of the base and the rim, and no part of the
   // handle goes below the table. An end where the wall steps in or out within its thickness
@@ -241,7 +243,7 @@ export function handleTube({ path, s, R, wall, thickness, width }) {
   const minBendRadius = bend(centre);
   let clearance = 0;
   for (const [x, z] of centre) clearance = Math.max(clearance, x - R(z) - a);
-  if (minBendRadius < a * 1.05) throw new Error(`handtaget böjer snävare (${mm(minBendRadius, 1)} mm) än sin halva tjocklek (${mm(a, 1)} mm)`);
+  if (strict && minBendRadius < a * 1.05) throw new Error(`handtaget böjer snävare (${mm(minBendRadius, 1)} mm) än sin halva tjocklek (${mm(a, 1)} mm)`);
   return { positions: pos, indices: idx, centre, minBendRadius, clearance, eased };
 }
 
