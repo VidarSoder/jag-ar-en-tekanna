@@ -8,6 +8,8 @@ import { createCutoutNet, cutOutAsync } from "../reading/cutout-net.js";
 import { createCutoutGpu, createReadingGpu } from "../reading/cutout-gpu.js";
 import { readingInput, readingResult, readingWeights } from "../reading/reading-net.js";
 import { buildMesh } from "../building/mesh.js";
+import { buildSolid } from "../building/solid.js";
+import { to3mf, toStl } from "../building/export.js";
 import { projectPrint } from "../building/print-texture.js";
 import { loadPhoto } from "../capture/load-photo.js";
 
@@ -15,6 +17,7 @@ import { loadPhoto } from "../capture/load-photo.js";
 // the browser has WebGPU, on the GPU too. If it can't be loaded the reader falls back to its
 // own colour and edge cut-outs.
 let gpuNet = null;
+let manifold = null; // the WebAssembly union, loaded on the first print download
 const cutoutNet = (async () => {
   try {
     const base = new URL("models/cutout/", self.name); // the site's root, from client.js
@@ -123,6 +126,13 @@ onmessage = async ({ data: job }) => {
       // The baked shading for a mesh already shown plain: only its light per vertex.
       const { mesh } = buildMesh(job.mug, { longestMm: job.longestMm });
       send({ type: "shaded", light: mesh.light }, [mesh.light.buffer]);
+    } else if (job.type === "solid") {
+      // A print file: body and handle unioned into one sealed solid (solid.js, with manifold),
+      // as 3MF or STL. Manifold (~0.6 MB) loads on the first print download, never before.
+      manifold ??= import(new URL("vendor/manifold-3d@3.5.4/manifold.js", self.name).href).then(async (m) => { const wasm = await m.default(); wasm.setup(); return wasm; });
+      const solid = buildSolid(await manifold, job.mug, { longestMm: job.longestMm });
+      const bytes = job.format === "3mf" ? to3mf(solid, job.mug) : toStl(solid);
+      send({ type: "solid", bytes, report: { sizeMm: solid.report.sizeMm, triangles: solid.report.triangles, genus: solid.report.genus } }, [bytes.buffer]);
     } else if (job.type === "build") {
       progress("build")(0);
       const { mesh, report } = buildMesh(job.mug, { longestMm: job.longestMm, shade: !job.plain, plain: job.plain });

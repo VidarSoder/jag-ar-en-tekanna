@@ -61,3 +61,9 @@ export async function buildInWorker(mug, longestMm, onProgress, { photo = null, 
   const { solid, mesh, print } = await run({ type: "build", mug, longestMm, photo: photo?.id, reading, plain }, onProgress);
   return { solid, mesh, print };
 }
+
+// A print file (3MF or STL) of one sealed solid, the mug's longest side longestMm.
+export async function solidInWorker(mug, longestMm, format) {
+  const { bytes } = await run({ type: "solid", mug, longestMm, format });
+  return bytes;
+}

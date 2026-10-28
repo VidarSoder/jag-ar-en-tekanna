@@ -37,10 +37,14 @@ for (const page of ["index.html", "hur-funkar-det.html"]) {
   writeFileSync(join(DIST, page), html);
 }
 
+// Manifold (WebAssembly) is not bundled: the worker loads it on the first print download.
+cpSync(join(APP, "vendor/manifold-3d@3.5.4"), join(DIST, "vendor/manifold-3d@3.5.4"), { recursive: true, filter: (p) => !p.endsWith(".DS_Store") });
 for (const f of ["models", "examples", "about", "fonts", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.png", "manifest.webmanifest"]) {
   cpSync(join(APP, f), join(DIST, f), { recursive: true, filter: (p) => !p.endsWith(".DS_Store") && !p.endsWith("manifest.json") });
 }
-writeFileSync(join(DIST, "_headers"), `/models/*
+writeFileSync(join(DIST, "_headers"), `/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/models/*
   Cache-Control: public, max-age=604800
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable

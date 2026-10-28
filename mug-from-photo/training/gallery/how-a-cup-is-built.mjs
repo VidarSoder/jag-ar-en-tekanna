@@ -131,14 +131,15 @@ export function howACupIsBuilt(part) {
     },
     {
       title: "Visningen och nedladdningen",
-      what: "Koppen ritas med egna WebGL2-program: glaserad keramik, den bakade skuggningen och fotots tryck projicerat på utsidan per pixel. Den \"skrivs ut\" upp från bordet, visas först från fotots vinkel och vrids mot handtaget. Nedladdningen är en GLB, med eller utan fotots tryck som textur.",
+      what: "Koppen ritas med egna WebGL2-program: glaserad keramik, den bakade skuggningen och fotots tryck projicerat på utsidan per pixel. Den \"skrivs ut\" upp från bordet, visas först från fotots vinkel och vrids mot handtaget. Nedladdningen är en GLB, med eller utan fotots tryck som textur, eller en 3MF eller STL för 3D-utskrift.",
       calls: [
         ["app/src/building/viewer.js", "createViewer, show", "ritningen och vridningen"],
         ["app/src/building/print-texture.js", "projectPrint", "trycket som textur för nedladdningen"],
-        ["app/src/building/export.js", "toGlb (to3mf, toStl finns men används inte på sidan)", ""],
+        ["app/src/building/export.js", "toGlb, to3mf, toStl", "GLB att titta på; 3MF och STL för utskrift"],
+        ["app/src/building/solid.js", "buildSolid", "för utskriften: kropp och handtag förenade till en tät kropp med manifold (WebAssembly, laddas först vid utskriftsnedladdningen)"],
       ],
       why: "Tre små program i stället för ett 3D-bibliotek på ~700 kB.",
-      instead: "three.js eller model-viewer: färdiga och rika, men större. För utskrift: 3MF eller STL av den täta kroppen från solid.js.",
+      instead: "three.js eller model-viewer: färdiga och rika, men större.",
     },
   ];
 

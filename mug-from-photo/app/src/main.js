@@ -3,7 +3,7 @@
 // over it, and dissolves as the 3D mug prints up from the table. Everything heavy runs in
 // the worker; the page only draws.
 
-import { photoInWorker, readInWorker, buildInWorker, printInWorker, shadeInWorker, warm } from "./pipeline/client.js";
+import { photoInWorker, readInWorker, buildInWorker, printInWorker, shadeInWorker, solidInWorker, warm } from "./pipeline/client.js";
 import { drawOutline } from "./reading/body-fit.js";
 import { toGlb } from "./building/export.js";
 import { createViewer } from "./building/viewer.js";
@@ -269,7 +269,7 @@ frame.onclick = () => setComparing(!comparing);
 const TIPS = {
   again: { on: "Gör om modellen från samma foto", empty: "Välj ett foto först, så kan du göra om det", busy: "Vänta, koppen byggs" },
   pick: { on: "Välj ett nytt foto att göra en kopp av", empty: "Lägg först till ett foto i rutan nedanför", busy: "Vänta, koppen byggs" },
-  save: { on: "Ladda ner 3D-modellen (GLB)", empty: "Det finns ingen kopp att ladda ner än", busy: "Vänta, koppen byggs" },
+  save: { on: "Ladda ner 3D-modellen", empty: "Det finns ingen kopp att ladda ner än", busy: "Vänta, koppen byggs" },
 };
 function setActions(state) {
   const set = (el, key, on) => { el.setAttribute("aria-disabled", String(!on)); el.dataset.tip = TIPS[key][on ? "on" : state === "busy" ? "busy" : "empty"]; };
@@ -285,7 +285,8 @@ $("again").onclick = () => usable($("again")) && last && run(() => fromPhoto(las
 for (const b of document.querySelectorAll(".pick")) b.onclick = () => usable(b) && $("file").click();
 
 // The download: the button opens its menu (on a tap; hover and focus open it too), and each
-// choice saves a GLB, with the photo's print as a texture or with the glaze colours only.
+// choice saves a GLB, with the photo's print as a texture or with the glaze colours only, or
+// a print file.
 const saveMenu = $("save-menu");
 const openSaveMenu = (open) => { saveMenu.classList.toggle("open", open); $("save").setAttribute("aria-expanded", String(open)); };
 $("save").onclick = () => usable($("save")) && openSaveMenu(!saveMenu.classList.contains("open"));
@@ -296,6 +297,20 @@ for (const choice of saveMenu.querySelectorAll("[data-texture]")) {
     const textured = choice.dataset.texture === "yes";
     if (textured) current.texture ??= await printInWorker(current.photo, current.reading); // the print as a flat texture, made now
     save(toGlb(current.mesh, current.mug, textured ? await png(current.texture) : null), "glb", "model/gltf-binary", textured ? "" : "-utan-textur");
+  };
+}
+// For printing: one sealed solid (the worker unions body and handle), as 3MF or STL.
+for (const choice of saveMenu.querySelectorAll("[data-format]")) {
+  choice.onclick = async () => {
+    openSaveMenu(false);
+    choice.blur();
+    if (!current || $("save").hasAttribute("aria-busy")) return;
+    const format = choice.dataset.format;
+    $("save").setAttribute("aria-busy", "true");
+    try {
+      const bytes = await solidInWorker(current.mug, SIZE_MM, format);
+      save(bytes, format, format === "3mf" ? "model/3mf" : "model/stl", "-utskrift");
+    } finally { $("save").removeAttribute("aria-busy"); }
   };
 }
 addEventListener("pointerdown", (e) => !saveMenu.contains(e.target) && openSaveMenu(false));
