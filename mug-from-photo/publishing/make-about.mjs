@@ -55,6 +55,22 @@ const jsonl = (p) => (existsSync(p) ? readFileSync(p, "utf8").split("\n").filter
 const files = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? files(join(dir, f)) : [join(dir, f)])).filter((f) => !f.endsWith(".DS_Store"));
 const size = (paths) => paths.reduce((s, p) => ({ raw: s.raw + statSync(p).size, gz: s.gz + gzipSync(readFileSync(p), { level: 9 }).length }), { raw: 0, gz: 0 });
 
+// The models' names on the page, in rövarspråk and versioned like any model: the cut-out model
+// is KokopoppopSosaxox ("koppsax", scissors only for cups), the reading model KokopoppopKokikok
+// ("koppkik", a peek at the cup's angle and shape); the run's own name (training/runs/) stays in
+// small print.
+export const nick = (run) => {
+  const cut = /^v(\d+)/.exec(run), read = /^reading-r(\d+)/.exec(run);
+  return cut ? `KokopoppopSosaxox-${cut[1]}` : read ? `KokopoppopKokikok-${read[1]}` : run;
+};
+
+// What each step of the climb was, in Swedish (from the run's note in eval/history.jsonl).
+const CLIMB = [
+  [/^app path/, "Första versionen"], [/hidden rows/, "Skymda rader räknas bort"], [/bottom columns/, "Hack i botten räknas bort"],
+  [/v5-occlude/, "Koppsaxen 5 ser förbi saker framför"], [/photos shrunk/, "Fotot förminskas som i träningen"],
+  [/rim front edge/, "Kantens framsida"], [/handle's hole/, "Axeln från handtagets hål"],
+];
+
 export function compute() {
   const model = json(join(APP, "models/cutout/model.json"));
   const modelBytes = statSync(join(APP, "models/cutout/model.bin")).size;
@@ -93,6 +109,13 @@ export function compute() {
     gold: { photos: json(join(EVAL, "gold/gold.json")).mugs.length, rig: json(join(EVAL, "gold3d/ycb/gold.json")).mugs.length,
       meshes: readdirSync(join(EVAL, "gold3d")).filter((f) => f.endsWith(".json")).length },
     results: app && { read: app.read, of: app.mugs, iou: app.meanIou, ms: app.meanMs },
+    // How the score climbed: each shipped change that set a new best on the test photos.
+    climb: (() => {
+      let best = 0;
+      return history.filter((h) => ["app", "app+learned"].includes(h.series) && !/^trial/.test(h.note ?? ""))
+        .filter((h) => h.meanIou > best && (best = h.meanIou))
+        .map((h) => ({ date: h.run.slice(0, 10), iou: h.meanIou, label: CLIMB.find(([re]) => re.test(h.note ?? ""))?.[1] ?? "" }));
+    })(),
     rig: ycb && { read: ycb.read, of: ycb.mugs, // (mugs already leaves out the photos to refuse)
       refused: ycb.refusalsRight ?? 0, refusals: ycb.refusals ?? 0 },
     sizes: {
@@ -121,7 +144,13 @@ export function render(n, made = new Date()) {
   // Each step: its picture (from publishing/make-about-images.mjs, one example read as the app
   // reads it), what happens, and that example's numbers at this step.
   const pic = (file, alt) => { const [w, h] = /^[1-4]-/.test(file) ? n.steps.photo.read : [520, 520]; return `<img src="about/${file}" alt="${esc(alt)}" width="${w}" height="${h}" decoding="async">`; };
-  const step = (no, title, body, chips, image, fact, extra = "") => `<li class="step"><figure class="shot">${image}</figure><div><h3><span class="no">${no}</span>${title}</h3><p>${body}</p>${fact ? `<p class="fact">${fact}</p>` : ""}${extra}<p class="chips">${chips.map((c) => `<span>${c}</span>`).join("")}</p></div></li>`;
+  const step = (no, title, summary, more, chips, image, fact, extra = "") => `<li class="step reveal"><figure class="shot">${image}</figure><div><h3><span class="no">${no}</span>${title}</h3><p class="sum">${summary}</p>${fact ? `<p class="fact">${fact}</p>` : ""}<div class="chips">${chips.map((c) => `<span>${c}</span>`).join("")}</div>${more ? `<details><summary>Så går det till</summary><p>${more}</p>${extra}</details>` : extra}</div></li>`;
+  // A horizontal bar for each item, its length a share of the largest (set in the HTML, so it
+  // takes its place before anything loads; only its growing in is animated).
+  const bars = (items, unit = (v) => sv(v)) => { const max = Math.max(...items.map((i) => i.value)); return `<div class="bars">${items.map((i) => `<div class="bar reveal"><span class="label">${i.label}${i.note ? `<small>${i.note}</small>` : ""}</span><span class="track"><span class="fill" style="width:${(100 * i.value / max).toFixed(1)}%"></span></span><b>${unit(i.value)}</b></div>`).join("")}</div>`; };
+  // A stacked bar: each part's width its share of the whole, with a legend.
+  const stack = (parts) => { const all = parts.reduce((a, p) => a + p.value, 0); return `<div class="stack reveal" role="img" aria-label="${parts.map((p) => `${p.label}: ${sv(p.value)}`).join(", ")}"><div class="segments">${parts.map((p, i) => `<span class="seg s${i}" style="width:${(100 * p.value / all).toFixed(2)}%"></span>`).join("")}</div><ul class="legend">${parts.map((p, i) => `<li><i class="s${i}"></i><b>${p.text ?? sv(p.value)}</b> ${p.label}</li>`).join("")}</ul></div>`; };
+  const chapter = (no, id, title, line) => `<header class="chapter c${no} reveal" id="${id}"><span class="big">${no}</span><div><p class="kicker">Del ${no} av 3</p><h2>${title}</h2><p>${line}</p></div></header>`;
   const st = n.steps, bb = n.backbone, HANDLES = { c: "C-format", d: "D-format", ear: "öra", loop: "ögla", square: "kantigt" };
   const versus = `<table class="versus">
         ${row(["", "Originalet", "Vår modell"], true)}
@@ -178,95 +207,103 @@ export function render(n, made = new Date()) {
 </header>
 
 <main class="doc">
+  <div class="progress" aria-hidden="true"></div>
   <section class="hero">
     <p class="kicker">Hur funkar det</p>
     <h1>Från ett foto till en 3D-kopp på ett par sekunder, utan att fotot lämnar datorn.</h1>
-    <p class="lede">Allt sker i webbläsaren: en liten tränad modell skär ut koppen, en passning läser formen och kameravinkeln, och koppen byggs och ritas i 3D med fotots tryck runt om. Här är hur, och med vilka siffror.</p>
+    <p class="lede">Allt sker i webbläsaren: en liten tränad modell skär ut koppen, en passning läser formen och vinkeln, och koppen byggs och ritas i 3D med fotots tryck runt om.</p>
     <div class="stats">
       ${stat(sv(n.pool.real), "riktiga foton med granskade masker")}
       ${stat(sv(n.pool.synthetic), "renderade foton med exakta masker")}
-      ${stat(sv(n.training.steps), "träningssteg")}
-      ${stat(kb(n.model.bytes), "modellens storlek")}
-      ${n.results ? stat(pct(n.results.iou), "träffsäkerhet på guldmuggarna") : ""}
+      ${stat(kb(n.model.bytes), `${esc(nick(n.model.run))}, utskärningsmodellen`)}
+      ${n.results ? stat(pct(n.results.iou), "av koppens kontur rätt på våra testfoton") : ""}
     </div>
   </section>
 
-  <section>
-    <h2>Steg för steg</h2>
+  <nav class="chapters" aria-label="Delar">
+    <a href="#sa-funkar-det" class="c1"><b>1</b> Så funkar det</a>
+    <a href="#sa-tranas-den" class="c2"><b>2</b> Så tränas den</a>
+    <a href="#hur-bra" class="c3"><b>3</b> Hur bra den är</a>
+  </nav>
+
+  <section class="part p1">
+    ${chapter(1, "sa-funkar-det", "Så funkar det", "Sex steg från ett foto till en kopp du kan vrida på, allt i din webbläsare.")}
     <ol class="steps">
-      ${step(1, "Fotot", "Fotot avkodas i en bakgrundstråd (en web worker), rätt vänt, i två storlekar: en liten att läsa och en större för trycket. Den lilla förminskas med samma filter som modellernas träningsfoton, så att de ser fotot som de lärt sig se det. Sidan själv gör nästan inget, så den hackar aldrig.", ["web worker", "ImageBitmap", "bilinjärt filter"],
+      ${step(1, "Fotot", "Fotot avkodas i en bakgrundstråd och förminskas med samma filter som modellernas träningsfoton.", "Fotot avkodas i en bakgrundstråd (en web worker), rätt vänt, i två storlekar: en liten att läsa och en större för trycket. Den lilla förminskas med samma filter som modellernas träningsfoton, så att de ser fotot som de lärt sig se det. Sidan själv gör nästan inget, så den hackar aldrig.", ["web worker", "ImageBitmap", "bilinjärt filter"],
         pic("1-photo.webp", "Exempelfotot: en metallmugg med handtaget till höger"), `${sv(st.photo.original[0])} × ${sv(st.photo.original[1])} pixlar in, läses i ${sv(st.photo.read[0])} × ${sv(st.photo.read[1])}.`)}
-      ${step(2, "Utskärningen", `En egen liten modell markerar koppens pixlar. Den börjar som MobileNetV3-Small, ett nätverk som lärt sig känna igen ${sv(bb.original.classes)} sorters saker på foton. Vi behåller bara dess första steg, sätter på en egen lätt avkodare och tränar om alltihop på koppar: från ${sv(bb.original.classes)} svar till ett enda, kopp eller inte, för varje pixel. Den körs på grafikkortet med WebGPU där webbläsaren har det, på några hundradels sekunder, och annars i vanlig JavaScript med exakt samma svar. Utan något ramverk, och den funkar offline.`, ["MobileNetV3-Small", `${sv(n.model.parameters)} parametrar`, `${kb(n.model.bytes)}`, "WebGPU", "JavaScript som reserv"],
+      ${step(2, "Utskärningen", `${esc(nick(n.model.run))}, vår egen lilla modell, säger för varje pixel om den är kopp eller inte.`, `Den börjar som MobileNetV3-Small, ett nätverk som lärt sig känna igen ${sv(bb.original.classes)} sorters saker på foton. Vi behåller bara dess första steg, sätter på en egen lätt avkodare och tränar om alltihop på koppar: från ${sv(bb.original.classes)} svar till ett enda, kopp eller inte, för varje pixel. Den körs på grafikkortet med WebGPU där webbläsaren har det, på några hundradels sekunder, och annars i vanlig JavaScript med exakt samma svar. Utan något ramverk, och den funkar offline.`, ["MobileNetV3-Small", `${sv(n.model.parameters)} parametrar`, `${kb(n.model.bytes)}`, "WebGPU"],
         pic("2-cutout.webp", "Samma foto där allt utom koppen är nedtonat, med utskärningens kant inritad"), `${sv(st.cutout.pixels)} av ${sv(st.cutout.of)} pixlar är kopp (${pct(st.cutout.pixels / st.cutout.of)}).`, versus)}
-      ${step(3, "Formen", "Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten. En tränad läsmodell (MobileNetV3-Small, på grafikkortet) gissar först kamerans vinkel i ett svep, så passningen bara behöver putsa runt den, och den känner igen foton tagna uppifrån. Passningen prövar både en fri form och en rak vägg sedd genom en kamera nära koppen, där kanten ser större ut än botten. De körs sida vid sida, och den raka väggen vinner när den förklarar konturen nästan lika bra: de flesta koppar böjer inte in mot botten. Konturen ensam skiljer dåligt en hög kopp sedd rakt från sidan från en låg sedd lite uppifrån. Därför letar läsaren också upp kantens framsida inne i konturen, där läppen går framför insidan: avståndet ner till den från konturens topp ger vinkeln vid kanten, och passningen dras mot den. Koppens mittaxel läses på två sätt, från raderna nära kanten och botten och från hålet genom handtaget, och den läsning vars kopp inte täcker bakgrund vinner: ett fyrkantigt handtag drar annars axeln mot sig.", ["analys genom syntes", "16 profilpunkter", "läsmodell på WebGPU", "raka väggar", "perspektiv", "kantens framsida", "axeln från handtagets hål", "passningar sida vid sida"],
+      ${step(3, "Formen", "Koppkiken gissar vinkeln. Sedan ritas en kopp, jämförs med fotots kontur och rättas tills de stämmer.", "Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten. En tränad läsmodell (MobileNetV3-Small, på grafikkortet) gissar först kamerans vinkel i ett svep, så passningen bara behöver putsa runt den, och den känner igen foton tagna uppifrån. Passningen prövar både en fri form och en rak vägg sedd genom en kamera nära koppen, där kanten ser större ut än botten. De körs sida vid sida, och den raka väggen vinner när den förklarar konturen nästan lika bra. Konturen ensam skiljer dåligt en hög kopp sedd rakt från sidan från en låg sedd lite uppifrån, så läsaren letar också upp kantens framsida inne i konturen, där läppen går framför insidan, och passningen dras mot den. Koppens mittaxel läses på två sätt, från raderna nära kanten och botten och från hålet genom handtaget, och den läsning vars kopp inte täcker bakgrund vinner.", ["analys genom syntes", "16 profilpunkter", "kantens framsida", "passningar sida vid sida"],
         pic("3-shape.webp", "Den passade konturen, kanten och botten som ellipser, axeln och de 16 profilpunkterna över fotot"), `Kameran lutar ${sv(st.shape.tiltDeg, 1)}°. Den passade koppens kontur ligger i snitt ${sv(100 * st.shape.fitRms, 1)} % av höjden från fotots.`)}
-      ${step(4, "Handtaget", "Handtaget passas som en jämn kurva med tjocklek, mot pixlarna bredvid kroppen, så att också tunna och vikta handtag blir hela.", ["parametrisk kurva"],
+      ${step(4, "Handtaget", "Handtaget passas som en jämn kurva med tjocklek mot pixlarna bredvid kroppen.", "Det som sticker ut utanför den passade kroppen på handtagssidan är handtaget. En kurva med fästen upptill och nedtill, utsträckning, form, lutning och tjocklek passas mot de pixlarna, så att också tunna och vikta handtag blir hela.", ["parametrisk kurva"],
         pic("4-handle.webp", "Handtagets pixlar och kurvan som passats till dem"), st.handle ? `Ett handtag format som ${HANDLES[st.handle.kind] ?? st.handle.kind}, beskrivet med ${sv(st.handle.points)} punkter.` : "")}
-      ${step(5, "3D-modellen", "Kroppens tvärsnitt svarvas runt axeln och handtaget sveps som ett rör längs sin kurva, direkt till det som ritas, på några hundradels sekunder. Skuggningen räknas en gång längs profilen (kroppen är rund) och delas runt om. Den går att ladda ner som GLB att titta på, eller som 3MF eller STL för 3D-utskrift: då förenas kropp och handtag till en enda tät kropp (manifold, som laddas först när den behövs).", ["svarvad yta", "skuggning längs profilen", "GLB"],
+      ${step(5, "3D-modellen", "Tvärsnittet svarvas runt axeln och handtaget sveps som ett rör, på några hundradels sekunder.", "Kroppens tvärsnitt svarvas runt axeln och handtaget sveps som ett rör längs sin kurva, direkt till det som ritas. Skuggningen räknas en gång längs profilen (kroppen är rund) och delas runt om. Den går att ladda ner som GLB att titta på, eller som 3MF eller STL för 3D-utskrift: då förenas kropp och handtag till en enda tät kropp (manifold, som laddas först när den behövs).", ["svarvad yta", "GLB, 3MF, STL"],
         pic("5-model.webp", "Den byggda 3D-koppen utan glasyr och tryck, sedd från fotots vinkel"), `${sv(st.model.triangles)} trianglar, ${sv(st.model.sizeMm.x)} × ${sv(st.model.sizeMm.y)} × ${sv(st.model.sizeMm.z)} mm.`)}
-      ${step(6, "Visningen", "Muggen ritas med WebGL direkt: glasyr, inbakad skuggning (strålar mot koppens exakta form), en mjuk skugga på bordet och fotots tryck runt om. Inget 3D-bibliotek, så sidan är liten och snabb.", ["WebGL 2", "inbakad skuggning", "egna shaders"],
+      ${step(6, "Visningen", "Koppen ritas med egna WebGL-program: glasyr, skuggor och fotots tryck runt om.", "Muggen ritas med WebGL direkt: glasyr, inbakad skuggning (strålar mot koppens exakta form), en mjuk skugga på bordet och fotots tryck runt om. Inget 3D-bibliotek, så sidan är liten och snabb.", ["WebGL 2", "egna shaders"],
         pic("6-view.webp", "Den färdiga koppen i appen, med glasyr, skugga och fotots tryck"), "")}
     </ol>
     <p class="note">Exempelfoto: <a href="${esc(st.example.source)}" rel="noopener" target="_blank">${esc(st.example.label)}</a>, ${esc(st.example.credit)}, ${esc(st.example.license)}.</p>
   </section>
 
-  <section>
-    <h2>Träningen</h2>
-    <p>Det här finns att träna på, och modellen tränas här, på en Mac (Apple M3, PyTorch på ${esc(n.training.device.toUpperCase())}). Varje bild som används är granskad, och varje körning loggas med tid.</p>
-    <table>
-      ${row(["", "Antal", "Om"], true)}
-      ${row(["Riktiga foton, Wikimedia Commons", `${sv(n.labels.commons.accepted)} av ${sv(n.labels.commons.all)}`, "Fritt licensierade. En lärarmodell (BiRefNet) ritar masken; sedan granskas den."])}
-      ${row(["Riktiga foton, Openverse", `${sv(n.labels.openverse.accepted)} av ${sv(n.labels.openverse.all)}`, "Hittade med sökfrågor som DeepSeek skrev, sållade och maskade som ovan; licens per foto."])}
-      ${row(["Riktiga foton, LVIS", `${sv(n.labels.lvis.accepted)} av ${sv(n.labels.lvis.all)}`, "Muggar ritade av människor (LVIS, CC BY 4.0) på foton med fri licens."])}
-      ${row(["Syntetiska foton", sv(n.pool.synthetic), "Renderade koppar med exakta masker, bland saker och delvis skymda, mot riktiga bakgrunder och i studio."])}
-      ${row(["Granskningar", sv(n.reviews.count), `${esc(n.reviews.model)} tittar på varje mask och säger ja eller nej; alla anrop bokförs.`])}
-    </table>
-    <p>Modellen som appen använder nu, och vad just den tränades på:</p>
-    <table>
-      ${row(["Inställning", "Värde"], true)}
-      ${row(["Modell i appen", esc(n.model.run)])}
-      ${row(["Tränad på", `${sv(n.training.realPhotos)} riktiga${n.training.syntheticPhotos ? ` och ${sv(n.training.syntheticPhotos)} syntetiska` : ""} foton`])}
-      ${row(["Träningssteg × batch", `${sv(n.training.steps)} × ${sv(n.training.batch)}`])}
-      ${row(["Varv genom de riktiga fotona", sv(n.training.realPasses)])}
-      ${n.training.syntheticPhotos ? row(["Varv genom de syntetiska", sv(n.training.syntheticPasses, 1)]) : ""}
-      ${row(["Inlärningstakt", sv(n.training.learningRate, 3)])}
-      ${row(["Träningstid", `${sv(minutes)} min`])}
-      ${row(["Förstärkning", "skala, beskärning, spegling, färg, oskärpa, brus, kopp på ny bakgrund"])}
-    </table>
-    <h3>Läsmodellen</h3>
-    <p>Läsmodellen lär sig formen och kameran ur de syntetiska fotona, där svaret är exakt känt: vinkeln, var botten och kanten hamnar i bilden, profilen och handtagets kurva. Masken den får skadas med flit under träningen, så att den klarar en ofullständig utskärning. Den prövas på riggfotona, där vinkel och form är uppmätta. Som jämförelse missar passningen vinkeln med ±9,2° och profilen med 9,3 % där, och känner inte igen något foto taget uppifrån.</p>
-    <table>
-      ${row(["Körning", "Vinkelfel", "Profilfel", "Uppifrån"], true)}
-      ${n.reading.map((r) => row([`${esc(r.run.replace(/^reading-/, ""))}${r.steps ? `<small>${sv(r.steps)} steg</small>` : ""}`, `±${sv(r.tilt, 1)}°`, pct(r.profile), `${sv(r.above)} av ${sv(r.aboveOf)}`])).join("\n      ")}
-    </table>
-  </section>
-
-  <section>
-    <h2>Hur bra är det?</h2>
-    <p>Vi mäter mot guldmuggar: ${sv(n.gold.photos)} riktiga foton med kontrollerade masker, och ${sv(n.gold.rig)} foton från en kalibrerad rigg där formen och kameravinkeln är exakt kända (${sv(n.gold.meshes)} 3D-skannade muggar). En ny modell tas bara in om den blir bättre.</p>
-    <div class="stats">
-      ${n.results ? stat(`${sv(n.results.read)} av ${sv(n.results.of)}`, "guldmuggar lästa") : ""}
-      ${n.results ? stat(pct(n.results.iou), "överlapp med facit (IoU)") : ""}
-      ${n.rig ? stat(`${sv(n.rig.read)} av ${sv(n.rig.of)}`, "riggfoton från sidan lästa") : ""}
+  <section class="part p2">
+    ${chapter(2, "sa-tranas-den", "Så tränas den", "Två små modeller lär sig av riktiga foton och av tusentals renderade koppar där svaret är känt.")}
+    <h3>Vad den lär sig av</h3>
+    ${stack([
+      { label: "riktiga foton med granskade masker", value: n.pool.real },
+      { label: "renderade foton med exakta masker", value: n.pool.synthetic },
+    ])}
+    <div class="flow reveal" aria-label="Så blir ett riktigt foto en träningsbild">
+      <div><b>Foto</b><span>fri licens, från Commons, Openverse, LVIS</span></div>
+      <div><b>Lärare</b><span>en stor modell ritar masken</span></div>
+      <div><b>Granskare</b><span>${esc(n.reviews.model)} säger ja eller nej (${sv(n.reviews.count)} granskningar)</span></div>
+      <div><b>Träning</b><span>bara godkända bilder</span></div>
     </div>
-    <p>Allt vi har prövat på guldmuggarna, senaste mätningen av varje. Facitmasken visar hur bra formläsningen är när utskärningen är perfekt; skillnaden mot appen är vad utskärningen kostar.</p>
-    <table>
-      ${row(["Sätt att läsa", "Lästa", "IoU"], true)}
-      ${n.variants.map((v) => row([esc(v.label), `${sv(v.read)} av ${sv(v.of)}`, pct(v.iou)])).join("\n      ")}
-    </table>
+    ${bars([
+      { label: "Wikimedia Commons", note: `${sv(n.labels.commons.all)} prövade`, value: n.labels.commons.accepted },
+      { label: "Openverse", note: `${sv(n.labels.openverse.all)} prövade`, value: n.labels.openverse.accepted },
+      { label: "LVIS", note: `${sv(n.labels.lvis.all)} prövade`, value: n.labels.lvis.accepted },
+    ])}
+    <p class="note">De renderade koppfotona har allt det riktiga foton är svåra på: saker framför koppen, skuggor, speglingar, fat, kaffe och händer, nära telefonbilder och riktiga koppväggar uppmätta på 3D-modeller.</p>
+    <h3>${esc(nick(n.model.run))}, utskärningen i appen <small class="run">${esc(n.model.run)}</small></h3>
+    <p class="note">Modellerna heter på rövarspråk efter vad de gör: KokopoppopSosaxox är en koppsax, en sax som bara klipper ut koppar, och KokopoppopKokikok en koppkik, som kikar på koppens vinkel och form.</p>
+    <div class="stats">
+      ${stat(sv(n.training.realPhotos), "riktiga foton")}
+      ${n.training.syntheticPhotos ? stat(sv(n.training.syntheticPhotos), "renderade foton") : ""}
+      ${stat(`${sv(n.training.steps)} × ${sv(n.training.batch)}`, "träningssteg × bilder per steg")}
+      ${stat(`${sv(minutes)} min`, `träningstid på ${esc(n.training.device.toUpperCase())}`)}
+    </div>
+    <h3>KokopoppopKokikok, läsmodellen</h3>
+    <p>Koppkiken gissar kamerans vinkel och koppens form i ett svep, så att passningen bara behöver putsa. Den lär sig ur de renderade fotona, där svaret är exakt, och prövas på foton där vinkeln är uppmätt. Kortare stapel är bättre.</p>
+    ${bars(n.reading.map((r) => ({ label: esc(nick(r.run)), note: r.steps ? `${sv(r.steps)} steg, profilfel ${pct(r.profile)}` : `profilfel ${pct(r.profile)}`, value: r.tilt })), (v) => `±${sv(v, 1)}°`)}
   </section>
 
-  <section id="tokens">
-    <h2>Vad det har kostat i tokens</h2>
+  <section class="part p3">
+    ${chapter(3, "hur-bra", "Hur bra den är", "Hur stor del av koppens kontur som hamnar rätt, och hur det har gått uppåt.")}
+    ${n.results ? `<div class="score reveal"><b>${pct(n.results.iou)}</b><span>av koppens kontur hamnar rätt på våra testfoton, och ${sv(n.results.read)} av ${sv(n.results.of)} blir en kopp.${n.rig ? ` På foton där formen är uppmätt blir ${sv(n.rig.read)} av ${sv(n.rig.of)} en kopp.` : ""}</span></div>` : ""}
+    <div class="climb reveal" role="img" aria-label="${n.climb.map((c) => `${c.label || c.date}: ${pct(c.iou)}`).join(", ")}">
+      ${n.climb.map((c) => { const lo = Math.min(...n.climb.map((x) => x.iou)) - 0.04, hi = Math.max(...n.climb.map((x) => x.iou)); return `<div class="col"><span class="v">${pct(c.iou)}</span><span class="track"><span class="fill" style="height:${(100 * (c.iou - lo) / (hi - lo)).toFixed(1)}%"></span></span><span class="t">${esc(c.label)}<small>${esc(new Date(c.date).toLocaleDateString("sv-SE", { day: "numeric", month: "short" }))}</small></span></div>`; }).join("")}
+    </div>
+    <details class="more"><summary>Hur mäter vi?</summary>
+    <p>Vi har ${sv(n.gold.photos)} riktiga testfoton där koppens kontur är ritad och kontrollerad för hand, och ${sv(n.gold.rig)} foton från en kalibrerad rigg där koppens form och kamerans vinkel är exakt uppmätta (${sv(n.gold.meshes)} 3D-skannade muggar). Procenten är överlappet mellan konturen appen ritar och den kontrollerade (IoU): hur mycket som är rätt av allt som någon av dem säger är kopp. En ny modell eller ett nytt sätt tas bara in om siffrorna blir bättre.</p>
+    <p>Alla sätt vi prövat att läsa testfotona, senaste mätningen av varje:</p>
+    ${bars(n.variants.map((v) => ({ label: esc(v.label), note: `${sv(v.read)} av ${sv(v.of)} blev en kopp`, value: v.iou })), pct)}
+    </details>
+    <h3>Vad som laddas</h3>
+    ${stack([
+      { label: "Koppkiken", value: n.sizes.reading.gz, text: kb(n.sizes.reading.gz) },
+      { label: "Koppsaxen", value: n.sizes.model.gz, text: kb(n.sizes.model.gz) },
+      { label: "kod", value: n.sizes.code.gz, text: kb(n.sizes.code.gz) },
+      { label: "typsnitt", value: n.sizes.fonts.gz, text: kb(n.sizes.fonts.gz) },
+    ])}
+    <p class="note">Komprimerat, ${kb(["code", "model", "reading", "fonts"].reduce((a, k) => a + n.sizes[k].gz, 0))} allt som behövs för att göra en kopp. Exempelfotona (${kb(n.sizes.examples.gz)}) laddas bara när du klickar på dem.</p>
+    <h3 id="tokens">Vad det har kostat i tokens</h3>
     <p>Varje anrop till en språkmodell bokförs med exakt de siffror leverantören skickade tillbaka, i en hashkedjad liggare som bara kan växa. Inget är uppskattat. Från ${esc(new Date(n.tokens.since).toLocaleDateString("sv-SE", { dateStyle: "long" }))} till ${esc(when(made))}:</p>
     <div class="stats">
       ${stat(many(n.tokens.total), "tokens totalt")}
       ${stat(sv(n.tokens.requests), "anrop")}
     </div>
-    <table>
-      ${row(["Modell", "Anrop", "Tokens"], true)}
-      ${n.tokens.models.map((m) => row([`${esc(m.name)}<small>${esc(ROLES[m.id] ?? "")}</small>`, sv(m.requests), many(m.total)])).join("\n      ")}
-    </table>
+    ${bars(n.tokens.models.map((m) => ({ label: esc(m.name), note: `${esc(ROLES[m.id] ?? "")}, ${sv(m.requests)} anrop`, value: m.total })), many)}
+    <details class="more"><summary>Tokens i detalj</summary>
     ${n.tokens.models.filter((m) => m.id.startsWith("claude")).map((m) => `<p>Nästan allt ${esc(m.name)} läser är samtalet hittills: varje anrop läser om det från en cache, vilket är snabbare och billigare än att läsa det på nytt. Det som faktiskt skrevs är en liten del.</p>
     <table>
       ${row(["Slag", "Tokens"], true)}
@@ -280,19 +317,7 @@ export function render(n, made = new Date()) {
       ${row(["Uppgift", "Anrop", "Tokens"], true)}
       ${n.tokens.tasks.map((t) => row([esc(t.name), sv(t.requests), many(t.total)])).join("\n      ")}
     </table>
-  </section>
-
-  <section>
-    <h2>Storlek</h2>
-    <table>
-      ${row(["Del", "På disk", "Komprimerad"], true)}
-      ${row(["All kod (sidan, bakgrundstråden och 3D-byggaren)", kb(n.sizes.code.raw), kb(n.sizes.code.gz)])}
-      ${row(["Utskärningsmodellen", kb(n.sizes.model.raw), kb(n.sizes.model.gz)])}
-      ${row(["Läsmodellen (vinkel och form)", kb(n.sizes.reading.raw), kb(n.sizes.reading.gz)])}
-      ${row(["Typsnitt (Instrument Serif)", kb(n.sizes.fonts.raw), kb(n.sizes.fonts.gz)])}
-      ${row(["Allt som laddas för att göra en kopp", kb(["code", "model", "reading", "fonts"].reduce((a, k) => a + n.sizes[k].raw, 0)), kb(["code", "model", "reading", "fonts"].reduce((a, k) => a + n.sizes[k].gz, 0))])}
-      ${row(["Exempelfoton (bara det du klickar på)", kb(n.sizes.examples.raw), kb(n.sizes.examples.gz)])}
-    </table>
+    </details>
   </section>
 
 </main>

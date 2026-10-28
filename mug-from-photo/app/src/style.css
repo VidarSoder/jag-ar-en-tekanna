@@ -6,9 +6,12 @@
    `optional`: if it is not there for the first paint, the fallback stays, so text never jumps. */
 @font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-regular.woff2") format("woff2"); font-display: optional; }
 @font-face { font-family: "Instrument Serif"; font-style: italic; src: url("../fonts/instrument-serif-italic.woff2") format("woff2"); font-display: optional; }
+/* Times scaled to Instrument Serif's width and line metrics, so text set before the font arrives
+   takes the same room and nothing moves if it swaps in. */
+@font-face { font-family: "Instrument Serif fallback"; src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Times"); size-adjust: 83.7%; ascent-override: 118%; descent-override: 37%; line-gap-override: 0%; }
 
 :root {
-  --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --display: "Instrument Serif", "Instrument Serif fallback", "Iowan Old Style", Georgia, serif;
   --bg: #f5efe7; --surface: #fffcf7; --stage: #ece4d9; --stage-hi: #fffaf2;
   --ketchup: #d9412b; --mustard: #f2c14e; --espresso: #1f1a17;
   --glow-a: rgb(229 67 47 / 0.13); --glow-b: rgb(64 170 130 / 0.10); --floor: rgb(120 80 40 / 0.10); --edge: rgb(255 255 255 / 0.55);
