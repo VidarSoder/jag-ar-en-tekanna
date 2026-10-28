@@ -29,6 +29,9 @@ export function readPhoto(image, { onProgress = () => {}, trace = null } = {}) {
 // How badly the best fitted mug may explain the outline (RMS, as a share of the mug's
 // height) before the photo is turned away as not a side view of one mug.
 const MAX_FIT_RMS = 0.02;
+// The ways of finding the axis that readWithCutout tries: the middles of the rows near the rim
+// and the base, and the body's run beside the handle's hole (holeAxis).
+const AXES = ["ends", "hole"];
 // The widest radius a side view may have, relative to the height (mugs here: 0.25–0.6).
 const MAX_WIDTH = 0.72;
 // When the learned reading has seen a side view (it turns views from above away itself), wide
@@ -85,10 +88,11 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
   const started = performance.now();
   try {
     if (hint && hint.tilt > FROM_ABOVE) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
+    // Read once per way of finding the axis (AXES); the reading that fits best is kept.
     const read = (h) => {
-      const r = interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress, hint: h });
-      r.method = h ? "hinted" : "given";
-      return choose([r], { sideView: !!hint }); // a hint here is a side view: one from above was turned away
+      const rs = AXES.map((axisFrom) => interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress, hint: h, axisFrom }));
+      for (const r of rs) r.method = h ? "hinted" : "given";
+      return choose(byAxis(rs), { sideView: !!hint }); // a hint here is a side view: one from above was turned away
     };
     // A polish that finds no mug (the best tilt lay outside the window) gets the full search.
     let result = read(hint);
@@ -107,13 +111,18 @@ export async function readWithCutoutAsync(image, mask, fitAll, { hint = null } =
   const started = performance.now();
   try {
     if (hint && hint.tilt > FROM_ABOVE) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
+    // The readings per axis run side by side: their fit jobs go to fitAll together.
     const read = async (h) => {
-      const steps = interpretSteps({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: () => {}, hint: h });
-      let step = steps.next();
-      while (!step.done) step = steps.next(await fitAll(step.value));
-      const r = step.value;
-      r.method = h ? "hinted" : "given";
-      return choose([r], { sideView: !!hint }); // a hint here is a side view: one from above was turned away
+      const readings = AXES.map((axisFrom) => interpretSteps({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: () => {}, hint: h, axisFrom }));
+      let steps = readings.map((r) => r.next());
+      while (steps.some((s) => !s.done)) {
+        const jobs = steps.map((s) => (s.done ? [] : s.value)), fits = await fitAll(jobs.flat());
+        let k = 0;
+        steps = steps.map((s, i) => (s.done ? s : readings[i].next(fits.slice(k, (k += jobs[i].length)))));
+      }
+      const rs = steps.map((s) => s.value);
+      for (const r of rs) r.method = h ? "hinted" : "given";
+      return choose(byAxis(rs), { sideView: !!hint }); // a hint here is a side view: one from above was turned away
     };
     let result = await read(hint);
     if (hint && result.status !== "mug") result = await read(null);
@@ -123,6 +132,14 @@ export async function readWithCutoutAsync(image, mask, fitAll, { hint = null } =
     console.error(err);
     return { status: "error", message: "kunde inte läsa fotot", detail: err.message, readMs: performance.now() - started };
   }
+}
+
+// The readings per axis (AXES), for choose: one round the handle's hole that spills clearly
+// less onto background than the ends' one is the right axis, even if the outline's error says
+// otherwise (that error looks at the side without the handle, which a wrong axis widens).
+function byAxis([ends, hole]) {
+  if (ends.status === "mug" && hole.status === "mug" && ends.spill > 0.02 && hole.spill < 0.5 * ends.spill) return [hole];
+  return [ends, hole];
 }
 
 // Pick the best of the readings, then the gates: too wide to be a side view, or no mug
@@ -158,7 +175,7 @@ function interpret(args) {
   return step.value;
 }
 
-function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null }) {
+function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null, axisFrom = "ends" }) {
   const mug = mainComponent(close3(fg, W, Hh), W, Hh);
   if (!mug) return reject("ingen kopp hittades: inget sticker ut från bakgrunden");
   fillSmallHoles(mug.mask, W, Hh, mug.area * 0.003);
@@ -181,7 +198,13 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null }) 
   for (const [a, b] of [[0.04, 0.12], [0.86, 0.95]]) {
     for (let y = Math.round(top + a * tall); y <= top + b * tall; y++) if (rows[y]) mids.push((rows[y][0] + rows[y][1]) / 2);
   }
-  const axis = median(mids);
+  // A handle that reaches the rim and the base rows too (a square one) pulls those middles
+  // toward it. Where a row crosses the hole through the handle, the body is the run on the
+  // far side of the hole: with axisFrom "hole", those rows place the axis instead, and the
+  // reading is skipped when they show no hole or agree with the ends anyway.
+  const ends = median(mids), hole = axisFrom === "hole" ? holeAxis(m, W, rows, top, tall) : null;
+  if (axisFrom === "hole" && (hole === null || Math.abs(hole - ends) < 0.005 * tall)) return { status: "same" };
+  const axis = axisFrom === "hole" ? hole : ends;
 
   // Handle side: the side that clearly sticks out further than the other over a good
   // stretch of rows (a thin wire handle covers too few rows to move a median).
@@ -252,6 +275,12 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null }) 
   // the handle (the raw edge is too narrow near the rim and base, where ellipses taper).
   const fitted = drawOutline(fit, range(0, Hh - 1), []).width;
   const bodyWidth = (y) => fitted[Math.min(Math.max(Math.round(y), 0), Hh - 1)];
+  // How much of the fitted body lies on background: a body drawn round a wrong axis swallows
+  // the hole through the handle, which the outline's error (one side only) cannot see.
+  let drawn = 0, off = 0;
+  for (let y = 0; y < Hh; y++) {
+    for (let x = Math.max(0, Math.ceil(axis - fitted[y])); fitted[y] > 0 && x <= Math.min(W - 1, Math.floor(axis + fitted[y])); x++) { drawn++; if (!m[y * W + x]) off++; }
+  }
   const handle = handleSide ? readHandle({ m, data, W, Hh, rows, axis, handleSide, bodyWidth, rimY, baseY, heightPx }) : null;
   const colours = readColours({ data, m, W, axis, plainSide, edge, rimY, rimB, rimR, top, tall, handlePixels: handle?.pixels, handleColour: handle?.colour });
 
@@ -266,6 +295,7 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null }) 
   return {
     status: "mug",
     fitRms: Math.sqrt(fit.error) / heightPx,
+    spill: off / Math.max(drawn, 1),
     message: handleSide ? `handtaget till ${handleSide > 0 ? "höger" : "vänster"}` : "inget handtag syns från den här sidan",
     mug: description,
     camera: { axis, rimY, baseY, heightPx, sinTilt, cosTilt, persp: fit.persp, near: fit.near || 0, handleSide, width: W, height: Hh, front: observed.front ? { ...observed.front, top: observed.top + 0.5 } : null },
@@ -437,6 +467,32 @@ function borderClusters(lab, W, H, k = 4) {
 // median of the rows around it is not the wall. Those rows get the median instead, and are
 // marked so the fit leaves them out; the shape comes from the rows above and below. The rim
 // and the base, where the edge rightly turns fast, are never marked.
+// The axis from the rows through the handle's hole: each is [body][hole][handle] or mirrored,
+// and the body's run is centred on the axis. Null unless a tenth of the mug's rows show such a
+// hole, nearly all on one side.
+function holeAxis(m, W, rows, top, tall) {
+  const sides = { left: [], right: [] };
+  for (let y = Math.round(top + 0.1 * tall); y <= top + 0.9 * tall; y++) {
+    if (!rows[y]) continue;
+    const runs = [];
+    let start = -1;
+    for (let x = rows[y][0]; x <= rows[y][1] + 1; x++) {
+      const on = x <= rows[y][1] && m[y * W + x];
+      if (on && start < 0) start = x;
+      else if (!on && start >= 0) { runs.push([start, x - 1]); start = -1; }
+    }
+    if (runs.length !== 2 || runs[1][0] - runs[0][1] < 3) continue;
+    // The body is most of the row; a hole inside the opening (a light inside or coffee cut
+    // away) leaves two thin walls instead.
+    const [a, b] = runs.map(([x0, x1]) => x1 - x0), whole = rows[y][1] - rows[y][0];
+    if (Math.max(a, b) < 0.55 * whole) continue;
+    if (a > 1.5 * b) sides.left.push((runs[0][0] + runs[0][1]) / 2); // the body on the left, the handle right
+    else if (b > 1.5 * a) sides.right.push((runs[1][0] + runs[1][1]) / 2);
+  }
+  const [mids, other] = sides.left.length >= sides.right.length ? [sides.left, sides.right] : [sides.right, sides.left];
+  return mids.length >= 0.1 * tall && other.length <= 0.1 * mids.length ? median(mids) : null;
+}
+
 function hiddenRows(observed, top, tall) {
   const reach = Math.max(2, Math.round(0.1 * tall)), limit = 0.06 * tall;
   const hidden = new Uint8Array(observed.rows.length);

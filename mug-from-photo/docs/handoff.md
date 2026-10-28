@@ -298,3 +298,20 @@ Still open: brown-square-handle (25%: the square handle's bar is read as wall), 
 does not move), Swedish Grace's fallback (a hinted fit just over the gate falls back to a full
 search that finds 1.4° with a pinched rim).
 
+
+## 2026-10-28 morning: the axis from the handle's hole, shipped
+
+The axis was the middle of the rows near the rim and the base; a handle that reaches those rows
+(brown-square-handle's square one) pulled it toward the handle, and the body swallowed the hole.
+photo-reader.js now reads the photo once per axis (AXES: "ends", and "hole": the middle of the
+body's run in rows that cross the handle's hole, holeAxis), skipping the second when there is no
+hole or it agrees within 0.5% of the height. byAxis keeps the hole reading when the ends one
+spills more than 2% of its body onto background and the hole one under half that; otherwise
+choose() picks by the outline's error as before. In the page both readings' fit jobs go to the
+pool together. (Using the hole axis alone broke pink-ruler and diner-dark: both then just missed
+the fit gate.)
+
+Scores (rim edge -> now): gold 93.39% -> 93.98% (brown-square 86 -> 93, white-high-angle 93 -> 96.5,
+blue-high-angle 91 -> 94.7), band 92.64% -> 92.61%, YCB 85.73% -> 85.72% (truth: tilt 3.75° ->
+3.77°, profile 9.7% -> 9.8%), references IoU 93.05% -> 94.05%, profile 10.2% -> 8.8%, tilt 4.1° ->
+4.45°. Read time in node up ~40% when both axes run; in the page the metal mug read in 533 ms.
