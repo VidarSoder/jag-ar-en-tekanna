@@ -56,6 +56,10 @@ def main():
     (RELABEL / "combined").mkdir(parents=True, exist_ok=True)
     flags = {}
     for pid, it in items.items():
+        if not (RELABEL / "lite" / f"{pid}.png").exists() or not (RELABEL / "sam3" / f"{pid}.png").exists():
+            it["flag"] = "no teacher mask"  # a teacher has not reached it (yet)
+            flags[it["flag"]] = flags.get(it["flag"], 0) + 1
+            continue
         lite = np.asarray(Image.open(RELABEL / "lite" / f"{pid}.png").convert("L")) > 127
         sam = np.asarray(Image.open(RELABEL / "sam3" / f"{pid}.png").convert("L").resize(lite.shape[::-1], Image.NEAREST)) > 127
         H, W = lite.shape

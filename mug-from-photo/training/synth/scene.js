@@ -238,5 +238,22 @@ export function randomScene(seed) {
   if (r.chance(0.3)) {
     scene.things.push({ kind: r.pick(["glass", "fruit", "box", "bottle", "spoon"]), front: true, along: r.range(-0.7, 0.7), near: r.range(0.55, 1.1), size: r.range(0.35, 0.8), seed: r.int(0, 1e9), decoration: randomDecoration(r), turn: r.range(0, 6.3) });
   }
+  // From seed 40000 on, a cupboard at arm's length (the owner's Le Creuset photos): in half the
+  // scenes the camera is phone-close at any tilt up to about 40°, not only low, and two to four
+  // other mugs stand right behind and beside the mug, overlapping it in the picture: the cut-out
+  // must keep the one in front, and the reading see its rim against them. (Its own random
+  // stream, so earlier seeds stay as they were.)
+  if (seed >= 40000) {
+    const k = rng(seed ^ 0x6c8e9cf5);
+    if (k.chance(0.5)) {
+      Object.assign(scene.camera, { tilt: k.range(0, 0.7), fov: k.range(0.95, 1.25), fill: k.range(0.6, 0.9), shift: [k.range(-0.08, 0.08), k.range(-0.06, 0.06)] });
+      scene.close = true;
+      const crowd = k.int(2, 4);
+      for (let i = 0; i < crowd; i++) {
+        const a = towardCamera + Math.PI + k.range(-1.7, 1.7), d = k.range(0.95, 1.4); // a mug's width apart: never inside it
+        scene.things.push({ kind: k.chance(0.8) ? "mug" : k.pick(["glass", "bottle", "box"]), at: [Math.cos(a) * d, Math.sin(a) * d], size: k.range(0.7, 1.35), seed: k.int(0, 1e9), decoration: randomDecoration(k), turn: k.range(0, 6.3) });
+      }
+    }
+  }
   return scene;
 }
