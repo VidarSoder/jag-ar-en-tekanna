@@ -8,6 +8,7 @@ import { drawOutline } from "./reading/body-fit.js";
 import { toGlb } from "./building/export.js";
 import { handleZone } from "./building/print-texture.js";
 import { createViewer } from "./building/viewer.js";
+import { reportFailure, sendPhoto } from "./reporting/report.js";
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -60,7 +61,9 @@ async function fromPhoto(source, name) {
     $("photo").hidden = true;
     setComparing(false);
     clearResult();
-    notice(reading.message);
+    notice(reading.message, true, true);
+    const timing = { decode: decodedAt - started, read: performance.now() - decodedAt };
+    offerPhoto(reportFailure({ kind: reading.status === "error" ? "fel" : "inte-kopp", reading, photo: { width: photo.width, height: photo.height }, timing }), image, gen);
     return;
   }
   traceOnPhoto(reading);
@@ -112,12 +115,32 @@ function stamp(yes) {
 
 // A failed reading says why; a photo that would not open (`opened` false) gets its own title
 // and no tip about how to photograph the cup.
-function notice(text, opened = true) {
+function notice(text, opened = true, shareable = false) {
   $("notice-title").textContent = opened ? "Ingen kopp att göra av det här fotot" : "Fotot gick inte att öppna";
   $("notice-tip").hidden = !opened;
+  $("notice-share").hidden = !shareable; // set before the card shows: it never grows while seen
+  if (shareable) { $("share-photo").textContent = "Skicka fotot till oss"; $("share-photo").setAttribute("aria-disabled", "true"); }
   $("notice-text").textContent = `${text[0].toUpperCase()}${text.slice(1)}.`;
   $("notice").hidden = false;
   stage.classList.remove("busy");
+}
+
+// A failed reading's report goes off at once, without the photo (reporting/report.js); the
+// photo only if the person asks, once the report is in.
+function offerPhoto(sent, bitmap, gen) {
+  const button = $("share-photo");
+  button.onclick = null;
+  sent.then((ticket) => {
+    if (gen !== generation) return;
+    if (!ticket) { button.textContent = "Kan inte skicka just nu"; return; }
+    button.setAttribute("aria-disabled", "false");
+    button.onclick = async () => {
+      if (button.getAttribute("aria-disabled") === "true") return;
+      button.setAttribute("aria-disabled", "true");
+      button.textContent = "Skickar fotot …";
+      button.textContent = (await sendPhoto(ticket, bitmap)) ? "Tack, fotot är skickat" : "Fotot gick inte att skicka";
+    };
+  });
 }
 
 // --- the photo on the stage -----------------------------------------------------------
@@ -358,7 +381,12 @@ addEventListener("keydown", (e) => e.key === "Escape" && openSaveMenu(false));
 const HEIC_HELP = "den här webbläsaren kan inte öppna iPhones HEIC-bilder. Öppna sidan i Safari, eller spara fotot som JPEG först (på iPhone: Inställningar → Kamera → Format → Mest kompatibelt)";
 
 function run(task) {
-  task().catch((err) => { console.error(err); $("status").classList.remove("on"); $("photo").hidden = true; setActions(last ? "ready-photo" : "empty"); notice(err.message === "unreadable-heic" ? HEIC_HELP : "något gick fel. Försök igen, eller prova ett annat foto", false); });
+  task().catch((err) => {
+    console.error(err);
+    $("status").classList.remove("on"); $("photo").hidden = true; setActions(last ? "ready-photo" : "empty");
+    notice(err.message === "unreadable-heic" ? HEIC_HELP : "något gick fel. Försök igen, eller prova ett annat foto", false);
+    reportFailure({ kind: err.message === "unreadable-heic" ? "oppnas-inte" : "fel", error: err });
+  });
 }
 
 function save(bytes, ext, type, suffix = "") {

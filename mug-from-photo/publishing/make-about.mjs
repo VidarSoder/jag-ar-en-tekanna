@@ -382,7 +382,10 @@ export function renderLicences(n, made = new Date()) {
 
   <section id="integritet">
     <h2>Integritet</h2>
-    <p>Fotot du väljer läses och blir en 3D-kopp i din egen webbläsare. Det skickas aldrig någonstans, och sidan sparar ingenting: inga kakor, ingen statistik, inga konton. Det enda sidan hämtar är sina egna filer (koden, modellerna, typsnittet och exempelfotot du klickar på), från samma adress. Sidan ligger hos Cloudflare Pages, som likt alla webbvärdar kan se att en sida hämtas, men aldrig ditt foto.</p>
+    <p>Fotot du väljer läses och blir en 3D-kopp i din egen webbläsare, och skickas inte någonstans. Sidan sparar inga kakor, ingen statistik och inga konton, och hämtar bara sina egna filer (koden, modellerna, typsnittet och exempelfotot du klickar på) från samma adress. Sidan ligger hos Cloudflare Pages, som likt alla webbvärdar kan se att en sida hämtas.</p>
+    <p>När det inte blir någon kopp skickas en felrapport till oss, så att vi kan göra SeeKopp bättre. Den säger vad som gick fel och varför, vilken version av sidan och av modellerna som användes, mätvärden från läsningen, fotots storlek i pixlar, hur lång tid stegen tog och vilken webbläsare du använder. Den innehåller aldrig fotot, ingen IP-adress och inget annat som pekar ut dig, och raderas automatiskt efter 90 dagar.</p>
+    <p>Fotot skickas bara om du själv trycker på <i>Skicka fotot till oss</i>. Då skickas en ny bild av det, högst 1&nbsp;600 pixlar och utan den ursprungliga filens uppgifter om plats och kamera. Bara vi kan se det, vi använder det enbart för att förstå varför läsningen misslyckades, och det raderas automatiskt efter 90 dagar.</p>
+    <p>För att stoppa missbruk räknas hur många rapporter och foton som kommer från samma avsändare under en timme, under ett saltat hashvärde av adressen som raderas efter timmen. Själva adressen sparas aldrig. Rapporter och foton lagras hos Cloudflare (Workers KV) och går inte att hämta från sidan.</p>
     <p>SeeKopp är gratis och tjänar inga pengar. Därför används också material vars licens bara tillåter icke-kommersiell användning; allt anges här nedan.</p>
   </section>
 
@@ -414,7 +417,7 @@ export function renderLicences(n, made = new Date()) {
 </main>`;
   return render(n, made)
     .replace(/<title>[^<]*<\/title>/, "<title>Källor och licenser – SeeKopp</title>")
-    .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="Integritet och licenser för SeeKopp: vad som händer med ditt foto, och varifrån fotona, modellerna och typsnittet kommer.">')
+    .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="Integritet och licenser för SeeKopp: vad som händer med ditt foto och felrapporterna, och varifrån fotona, modellerna och typsnittet kommer.">')
     .replaceAll("hur-funkar-det.html\">", "licenser.html\">").replace(/(og:url" content="[^"]*)hur-funkar-det\.html/, "$1licenser.html").replace(/(rel="canonical" href="[^"]*)hur-funkar-det\.html/, "$1licenser.html")
     .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Källor och licenser – SeeKopp">')
     .replace(/<script type="application\/json" id="numbers"[^>]*>[\s\S]*?<\/script>\n/, "")
@@ -429,7 +432,7 @@ export const FOOTER = `<footer class="foot">
   <ul class="facts">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7zM12 12l7.5-4.3M12 12v8.5M12 12L4.5 7.7"/></svg>Från foto till 3D på under 3,5&nbsp;MB</li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6c2.8-1.2 5.6-1 8.5 1 2.9-2 5.7-2.2 8.5-1v12.5c-2.8-1.2-5.6-1-8.5 1-2.9-2-5.7-2.2-8.5-1zM12 7v12.5"/></svg>Tränad på öppen data</li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="11" width="13" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>Fotot lämnar aldrig din dator</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="11" width="13" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>Fotot lämnar bara datorn om du skickar det</li>
   </ul>
   <p class="mark" aria-hidden="true"><svg viewBox="0 0 32 28"><path d="M22.3 12.6h1.2a3.3 3.3 0 0 1 0 6.6h-1.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.3 9.8l1.3 10.6a2.9 2.9 0 0 0 2.9 2.6h6a2.9 2.9 0 0 0 2.9-2.6l1.3-10.6z" fill="currentColor"/><ellipse cx="15.5" cy="9.8" rx="7.4" ry="3.4" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.4"/><circle cx="17.6" cy="10.1" r="1.8" fill="currentColor"/></svg><span>SeeKopp</span></p>
   <nav class="links" aria-label="Mer">

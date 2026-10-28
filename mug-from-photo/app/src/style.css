@@ -93,6 +93,14 @@ a { color: inherit; }
 .notice { position: absolute; left: 50%; top: 50%; width: min(360px, calc(100% - 32px)); transform: translate(-50%, -50%); display: grid; gap: 6px; padding: 18px 20px; border-radius: 14px; background: var(--surface); box-shadow: 0 8px 30px rgb(0 0 0 / 0.12), inset 0 0 0 1px var(--line); font-size: 14px; }
 .notice small { color: var(--muted); font-size: 13px; }
 .notice[hidden] { display: none; }
+/* Sending the photo of a failed reading: there from the start (the card never grows), the
+   button a fixed width so its changing words move nothing. */
+.notice-share { display: grid; justify-items: center; gap: 8px; margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; }
+.notice-share[hidden] { display: none; }
+.notice-share .pill { width: 15.5em; justify-content: center; }
+.notice-share small { font-size: 12px; line-height: 1.4; }
+.notice-share a { color: inherit; text-underline-offset: 2px; }
+.notice-share .pill[aria-disabled="true"] { opacity: 0.55; cursor: default; }
 
 /* The photo: large while it is read (scanned, then traced); then it docks as a small card
    in the bottom-left slot over the model, and a click expands it beside the model to

@@ -15,3 +15,6 @@ mug-from-photo/eval/handmade/mugs/*/*.png
 # training checkpoints (train-cutout.py --resume): large and remade by every run
 mug-from-photo/training/runs/*/checkpoint.pt
 mug-from-photo/training/runs/*/*.tmp
+
+# Error reports and photos downloaded from Cloudflare: other people's, never committed.
+mug-from-photo/reporting/inbox/
