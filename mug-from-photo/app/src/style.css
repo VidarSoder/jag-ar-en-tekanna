@@ -174,7 +174,7 @@ a { color: inherit; }
 /* Sharing to the gallery: a second round pill left of the print toggle, and its card (a notice:
    centred over the stage, its texts the same length in every state, so it never resizes). */
 .pill.round.share { right: calc(14px + var(--save-w) + 8px + 32px + 8px); }
-.sharecard #share-text { min-height: 4.2em; }
+.sharecard #share-text { height: 5.8em; } /* four lines, whatever the state says */
 .sharecard .share-row { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
 .sharecard .share-row .pill { min-width: 8.5em; justify-content: center; }
 .sharecard small a { color: inherit; text-underline-offset: 2px; }

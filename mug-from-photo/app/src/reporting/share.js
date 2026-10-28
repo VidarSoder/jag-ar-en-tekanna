@@ -13,11 +13,11 @@ export async function shareCup({ mug, made, models, photo, picture }) {
     const res = await fetch("api/galleri", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ made, app: APP_VERSION, models, mug }) });
     if (!res.ok) return null;
     const ticket = await res.json();
-    const [a, b] = await Promise.all([
-      send(`api/galleri/${ticket.id}/foto`, await jpeg(photo, PHOTO_SIDE), ticket.token),
-      send(`api/galleri/${ticket.id}/bild`, await jpeg(picture, PICTURE_SIDE, BACKDROP), ticket.token),
-    ]);
-    if (a && b) return ticket;
+    // One after the other: each marks itself in the share's record, and two at once would
+    // overwrite each other's mark.
+    const sent = (await send(`api/galleri/${ticket.id}/foto`, await jpeg(photo, PHOTO_SIDE), ticket.token))
+      && (await send(`api/galleri/${ticket.id}/bild`, await jpeg(picture, PICTURE_SIDE, BACKDROP), ticket.token));
+    if (sent) return ticket;
     await undoShare(ticket); // half a share is no share
     return null;
   } catch {
