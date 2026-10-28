@@ -370,3 +370,11 @@ Odd angles in Open Images (672 screened): of the 191 with a good cut-out, 51 are
 The MacBook Pro (vidarsoderquist@vidars-macbook-pro over Tailscale, M1 Pro 16 GB) has a
 PyTorch environment for this project at ~/seemugg/venv (torch, torchvision, timm for
 MobileNetV4); the owner's julhus jobs run there until about 11:00 and are not ours.
+
+train-reading.py --backbone mnv4s builds the reading model on timm's MobileNetV4-Conv-Small
+(Apache-2.0); export-reading.py folds its blocks into the browser's format (convolutions, ReLU,
+skips: no new browser code). An exported untrained net matches PyTorch in reading-net.js to
+2e-5; the file is 3.05 MB (V3-Small: 2.16 MB). On the Pro, reading-v3c (V3-Small) and reading-v4
+(V4) train with the same recipe (224 px, 6000 steps, 20 % close shots, 20 % real cup walls) to
+compare the backbone alone; trials go to training/data/trial-models/ there. Meanwhile this Mac
+trains cut-out v9-shadows (v5 + 15 % shadow scenes, lr 0.0005, 1000 steps).

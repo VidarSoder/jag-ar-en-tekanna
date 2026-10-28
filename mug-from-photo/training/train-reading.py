@@ -77,20 +77,34 @@ def side_class(y):
     return torch.where(y[:, 22] < 0.5, 0, torch.where(cos < -0.3, 1, torch.where(cos > 0.3, 2, 3)))
 
 
-class ReadingNet(nn.Module):
-    """MobileNetV3-Small (ImageNet weights, BSD-3) with a fourth input channel for the mask, and a small head."""
+# Backbones (ImageNet weights): torchvision's MobileNetV3-Small (BSD-3), or timm's
+# MobileNetV4-Conv-Small (Apache-2.0; convolutions and ReLU only, so the browser runs it as is).
+BACKBONES = {"mnv3s": 576, "mnv4s": 960}  # -> channels into the head
 
-    def __init__(self, pretrained=True):
+
+def four_channel(first):
+    """The first convolution with a fourth input channel (the mask), starting at zero."""
+    conv = nn.Conv2d(4, first.out_channels, first.kernel_size, first.stride, first.padding, bias=False)
+    with torch.no_grad():
+        conv.weight[:, :3] = first.weight
+        conv.weight[:, 3:] = 0
+    return conv
+
+
+class ReadingNet(nn.Module):
+    """A MobileNet backbone with a fourth input channel for the mask, and a small head."""
+
+    def __init__(self, pretrained=True, backbone="mnv3s"):
         super().__init__()
-        net = mobilenet_v3_small(weights=MobileNet_V3_Small_Weights.IMAGENET1K_V1 if pretrained else None)
-        first = net.features[0][0]
-        conv = nn.Conv2d(4, first.out_channels, first.kernel_size, first.stride, first.padding, bias=False)
-        with torch.no_grad():
-            conv.weight[:, :3] = first.weight
-            conv.weight[:, 3:] = 0
-        net.features[0][0] = conv
-        self.features = net.features
-        self.head = nn.Sequential(nn.Linear(576, 256), nn.Hardswish(), nn.Dropout(0.1), nn.Linear(256, N_OUT))
+        if backbone == "mnv4s":
+            import timm
+            net = timm.create_model("mobilenetv4_conv_small.e2400_r224_in1k", pretrained=pretrained)
+            self.features = nn.Sequential(nn.Sequential(four_channel(net.conv_stem), net.bn1), *[b for stage in net.blocks for b in stage])
+        else:
+            net = mobilenet_v3_small(weights=MobileNet_V3_Small_Weights.IMAGENET1K_V1 if pretrained else None)
+            net.features[0][0] = four_channel(net.features[0][0])
+            self.features = net.features
+        self.head = nn.Sequential(nn.Linear(BACKBONES[backbone], 256), nn.Hardswish(), nn.Dropout(0.1), nn.Linear(256, N_OUT))
         self.register_buffer("mean", torch.tensor([0.485, 0.456, 0.406, 0.5]).view(1, 4, 1, 1))
         self.register_buffer("std", torch.tensor([0.229, 0.224, 0.225, 0.5]).view(1, 4, 1, 1))
 
@@ -270,6 +284,7 @@ def main():
     ap.add_argument("--kinds-share", type=float, default=0.5, help="share of the synthetic sample drawn from the catalog-kind scenes (version 3)")
     ap.add_argument("--bank-share", type=float, default=0.0, help="share of the synthetic sample from the mugs with a real cup's wall (scenes from seed 28000 with a bank profile)")
     ap.add_argument("--close-share", type=float, default=0.0, help="share of the synthetic sample from the close phone shots (scenes from seed 24000 marked close)")
+    ap.add_argument("--backbone", default="mnv3s", choices=sorted(BACKBONES), help="mnv3s: MobileNetV3-Small; mnv4s: MobileNetV4-Conv-Small (needs timm)")
     ap.add_argument("--init", default="", help="start from this run's weights (runs/<name>/model.pt); its number of outputs is kept")
     ap.add_argument("--resume", action="store_true", help="carry on from runs/<name>/checkpoint.pt if there is one")
     args = ap.parse_args()
@@ -316,7 +331,7 @@ def main():
     start = torch.load(HERE / "runs" / args.init / "model.pt", map_location="cpu") if args.init else None
     if start is not None:
         N_OUT = start["head.3.weight"].shape[0]  # r1 has only the shape outputs
-    net = ReadingNet(pretrained=start is None)
+    net = ReadingNet(pretrained=start is None, backbone=args.backbone)
     if start is not None:
         net.load_state_dict(start)
     net = net.to(dev)
