@@ -203,10 +203,12 @@ export function randomScene(seed) {
   }
   // From seed 36000 on, what real cup photos have and the scenes did not: a saucer under the
   // cup (not cup), coffee or tea in it (inside the cup, so cup), a hand holding the handle (not
-  // cup). Real photos' labels mixed up exactly these. (Its own random stream.)
+  // cup). Real photos' labels mixed up exactly these. (Its own random stream.) From seed 44000
+  // on, saucers in most scenes: the wide gold set's cups on saucers read at 46–69 %, the saucer
+  // cut out with the cup. (chance draws one number either way, so earlier seeds stay as they were.)
   if (seed >= 36000) {
     const e = rng(seed ^ 0x165667b1);
-    if (e.chance(0.25)) scene.saucer = { size: e.range(1.35, 1.9), colour: e.chance(0.6) ? hex([0.93, 0.92, 0.9].map((v) => v * e.range(0.9, 1.02))) : glaze(e), glossy: e.range(0.4, 0.95) };
+    if (e.chance(seed >= 44000 ? 0.6 : 0.25)) scene.saucer = { size: e.range(1.35, 1.9), colour: e.chance(0.6) ? hex([0.93, 0.92, 0.9].map((v) => v * e.range(0.9, 1.02))) : glaze(e), glossy: e.range(0.4, 0.95) };
     if (e.chance(0.45)) {
       const drink = e.pick([[0.17, 0.1, 0.06], [0.24, 0.14, 0.08], [0.45, 0.27, 0.12], [0.62, 0.44, 0.27], [0.78, 0.62, 0.42]]);
       scene.liquid = { level: e.range(0.55, 0.93), colour: hex(drink.map((v) => v * e.range(0.85, 1.15))) };

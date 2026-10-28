@@ -8,7 +8,10 @@ that has meant swapping until nothing moves: see docs/handoff.md, cut-out v4), s
 stopped and started again the same way, with its memory fresh. With --progress, growing is not
 enough: the regular expression's last match in the log (its first group, if it has one) must
 change within --stall minutes, so a run that loops while printing (the same error, the same
-step) counts as stuck too. At most --tries restarts; each is noted in the log with the reason
+step) counts as stuck too. With --min-rate, a number in --progress (a step) must also grow by at
+least that much a minute, measured over each --stall window: a run that crawls (swapping on a
+shared GPU, the MacBook Pro's v14L at 9 s a step instead of 0.6) gets its memory fresh the
+same way. At most --tries restarts; each is noted in the log with the reason
 and the swap in use, and the last line says "done" or "giving up", for whoever watches it.
 
     time-tracking/bin/timelog run --activity "mug-from-photo: training <name>" -- \\
@@ -46,11 +49,21 @@ def last_progress(log, start, pattern):
     return (found[-1].group(1) if pattern.groups else found[-1].group(0)) if found else None
 
 
-def run_once(command, log, stall, progress=None):
-    """Run until it ends or stalls; returns (exit code, why)."""
+def stop(proc):
+    os.killpg(proc.pid, signal.SIGTERM)
+    try:
+        proc.wait(60)
+    except subprocess.TimeoutExpired:
+        os.killpg(proc.pid, signal.SIGKILL)
+        proc.wait()
+
+
+def run_once(command, log, stall, progress=None, min_rate=None):
+    """Run until it ends, stalls or crawls; returns (exit code, why)."""
     with open(log, "a") as out:
         proc = subprocess.Popen(command, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
     size, moved, seen = os.path.getsize(log), time.time(), None
+    window = None  # (time, step) where the current speed window began
     while proc.poll() is None:
         time.sleep(15)
         now = os.path.getsize(log)
@@ -60,15 +73,19 @@ def run_once(command, log, stall, progress=None):
             if mark is not None and mark != seen:
                 seen, moved = mark, time.time()
             size = now
+            if min_rate and seen is not None and seen.isdigit():
+                if window is None:
+                    window = (time.time(), int(seen))
+                elif time.time() - window[0] > stall * 60:
+                    rate = (int(seen) - window[1]) / ((time.time() - window[0]) / 60)
+                    if rate < min_rate:
+                        stop(proc)
+                        return None, f"too slow: {rate:.1f} a minute, under {min_rate:g}"
+                    window = (time.time(), int(seen))
         elif now != size:
             size, moved = now, time.time()
         if time.time() - moved > stall * 60:
-            os.killpg(proc.pid, signal.SIGTERM)
-            try:
-                proc.wait(60)
-            except subprocess.TimeoutExpired:
-                os.killpg(proc.pid, signal.SIGKILL)
-                proc.wait()
+            stop(proc)
             return None, f"no {'progress' if progress else 'output'} for {stall} minutes"
     return proc.returncode, f"exit code {proc.returncode}"
 
@@ -81,13 +98,14 @@ def main():
     ap.add_argument("--resume-flag", default="--resume", help='added to the command on a restart; "" restarts it as it is')
     ap.add_argument("--progress", default=None, help="a regular expression for the run's progress (e.g. 'step +(\\d+)'): "
                     "its last match must change within --stall minutes")
+    ap.add_argument("--min-rate", type=float, default=None, help="with --progress: the least its number must grow a minute")
     ap.add_argument("command", nargs=argparse.REMAINDER)
     args = ap.parse_args()
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
     note(args.log, f"start: {' '.join(command)}")
     for attempt in range(args.tries + 1):
         again = command + ([args.resume_flag] if args.resume_flag else [])
-        code, why = run_once(command if attempt == 0 else again, args.log, args.stall, re.compile(args.progress) if args.progress else None)
+        code, why = run_once(command if attempt == 0 else again, args.log, args.stall, re.compile(args.progress) if args.progress else None, args.min_rate)
         if code == 0:
             note(args.log, "done")
             return 0
