@@ -1,0 +1,111 @@
+{
+ "name": "v12-teachers",
+ "args": {
+  "name": "v12-teachers",
+  "steps": 1500,
+  "batch": 32,
+  "lr": 0.0005,
+  "seed": 7,
+  "synth_share": 0.5,
+  "max_hidden": 0.4,
+  "max_synth": 4000,
+  "labels": "labels-teachers.jsonl",
+  "recent_from": 32000,
+  "recent_share": 0.0,
+  "contiguous": true,
+  "occlude": 0.35,
+  "init": "v5-occlude",
+  "resume": false
+ },
+ "trainingPhotos": 2218,
+ "syntheticPhotos": 3785,
+ "heldOutSynthetic": 215,
+ "bestGoldIou": 0.9578,
+ "bestScore": 0.9264,
+ "bestScoreIs": "mean of gold and gold with a band",
+ "perGold": {
+  "brown-square-handle": 0.9402,
+  "tiki-relief": 0.9836,
+  "brown-relief": 0.9826,
+  "yellow-tall": 0.9803,
+  "mustard-tall": 0.9529,
+  "silver-tapered": 0.9659,
+  "blue-floral": 0.9179,
+  "pink-floral": 0.9322,
+  "bird-floral": 0.9303,
+  "reed-floral": 0.9288,
+  "pink-ruler": 0.9124,
+  "enamel-blue-rim": 0.9631,
+  "ibm": 0.9791,
+  "blue-onion": 0.9305,
+  "white-on-white": 0.9687,
+  "white-signature": 0.9699,
+  "moomin-stripes-a": 0.9648,
+  "moomin-stripes-b": 0.9632,
+  "pale-blue-table": 0.9642,
+  "diner-dark": 0.9625,
+  "raa-dark": 0.964,
+  "diner-shadow": 0.9691,
+  "white-wood": 0.9831,
+  "blue-high-angle": 0.9626,
+  "white-high-angle": 0.9723
+ },
+ "history": [
+  {
+   "step": 250,
+   "loss": 0.1606,
+   "goldIou": 0.9502,
+   "goldBandIou": 0.8888,
+   "heldOutSynthIou": 0.9251,
+   "seconds": 88.5
+  },
+  {
+   "step": 500,
+   "loss": 0.1392,
+   "goldIou": 0.9568,
+   "goldBandIou": 0.8921,
+   "heldOutSynthIou": 0.9299,
+   "seconds": 180.4
+  },
+  {
+   "step": 750,
+   "loss": 0.1106,
+   "goldIou": 0.9577,
+   "goldBandIou": 0.8943,
+   "heldOutSynthIou": 0.9375,
+   "seconds": 278.8
+  },
+  {
+   "step": 1000,
+   "loss": 0.0814,
+   "goldIou": 0.9563,
+   "goldBandIou": 0.8935,
+   "heldOutSynthIou": 0.9385,
+   "seconds": 990.1
+  },
+  {
+   "step": 1250,
+   "loss": 0.1051,
+   "goldIou": 0.9573,
+   "goldBandIou": 0.8949,
+   "heldOutSynthIou": 0.9395,
+   "seconds": 2536.9
+  },
+  {
+   "step": 1500,
+   "loss": 0.1254,
+   "goldIou": 0.9578,
+   "goldBandIou": 0.895,
+   "heldOutSynthIou": 0.9399,
+   "seconds": 2626.9
+  }
+ ],
+ "timings": {
+  "data": 37.7,
+  "train": 2627.2,
+  "export": 1.0,
+  "total": 2666.8
+ },
+ "onnxBytes": 831743,
+ "device": "mps"
+}

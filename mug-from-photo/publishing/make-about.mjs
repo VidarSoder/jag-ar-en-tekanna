@@ -66,7 +66,7 @@ export const nick = (run) => {
 // What each step of the climb was, in Swedish (from the run's note in eval/history.jsonl).
 const CLIMB = [
   [/^app path/, "Första versionen"], [/hidden rows/, "Skymda rader räknas bort"], [/bottom columns/, "Hack i botten räknas bort"],
-  [/smooth heel/, "Rundad botten i stället för fot"], [/v5-occlude/, "Koppsax-5 ser förbi saker framför"], [/photos shrunk/, "Fotot förminskas som i träningen"],
+  [/two-teacher/, "Koppsax-12 lär av två lärares masker"], [/smooth heel/, "Rundad botten i stället för fot"], [/v5-occlude/, "Koppsax-5 ser förbi saker framför"], [/photos shrunk/, "Fotot förminskas som i träningen"],
   [/rim front edge/, "Kantens framsida"], [/handle's hole/, "Axeln från handtagets hål"],
 ];
 
