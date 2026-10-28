@@ -206,6 +206,14 @@ Tried and not adopted (the numbers said no):
   reads from the model's mask, with its handle, but folds into a jar; unmeasurable in node
   (the harness decodes with ImageMagick), so not shipped.
 - Typing kinds with DeepSeek against catalog references: not better on real photos.
+- Cut-out v6-occlude (v5 trained 3000 more steps, own photos added) and v7-openimages (v5 with
+  1439 Open Images photos, 1815 real): gold 89.2% / 93.4%, band 87.6% / 88.6% (v5: 93.5%,
+  92.8%). Photo by photo they match v5; each loses on one refused photo (v6 white-signature,
+  v7 blue-floral, "not a cup"), which costs about 4 points of the mean. Without it v7's band is
+  92.3%, still not better. More real photos with drawn masks did not move the clean gold set.
+  (The v7 commit message guesses the occluded share fell; it did not: it is set per batch.)
+- The profile bank (302 real wall profiles, training/synth/profile-bank.json) is in but not yet
+  used by the synthetic scenes.
 
 Known problems, in order:
 1. The learned tilt is badly off for close, nearly level photos: the green Moomin reads 33°

@@ -19,6 +19,8 @@ shape, so they teach only the kind and the handle's side (--real-share of each b
 
 import argparse
 import json
+import os
+import resource
 import math
 import time
 from pathlib import Path
@@ -188,6 +190,13 @@ def batch(x, m, y, idx, gen, train=True):
     return torch.cat([xb, mb], 1), yb
 
 
+def save(obj, path):
+    """Write to a temporary file, then rename: a crash mid-save leaves the old file whole."""
+    tmp = path.with_suffix(".tmp")
+    torch.save(obj, tmp)
+    os.replace(tmp, path)
+
+
 def loss_fn(out, y):
     # MPS wants contiguous inputs for these losses
     out, y = out.contiguous(), y.contiguous()
@@ -200,10 +209,10 @@ def loss_fn(out, y):
     l = geo("tilt", 0.02) * 4 + geo("points", 0.01) * 4 + geo("profile", 0.01) * 4 + geo("wall", 0.01)
     l = l + (F.binary_cross_entropy_with_logits(out[:, 22].contiguous(), has, reduction="none") * synth).sum() / n
     side = torch.where(synth > 0.5, side_class(y), y[:, REAL_SIDE].long())
-    if (side >= 0).any():
+    if out.shape[1] > N_TARGET and (side >= 0).any():  # a model with the side classes (not r1)
         l = l + F.cross_entropy(part(out, "side"), side, ignore_index=-1) * 2
     kind = y[:, KIND].long()
-    if (kind >= 0).any():
+    if out.shape[1] > N_TARGET + 4 and (kind >= 0).any():  # and with the kinds
         l = l + F.cross_entropy(part(out, "kind"), kind, ignore_index=-1)
     hm = (has * synth).unsqueeze(1)
     for k, w in (("dir", 2), ("path", 3), ("size", 2)):
@@ -222,9 +231,10 @@ def evaluate(net, x, m, y, gen):
         errs["tilt_deg"].append((o[:, 0] - yb[:, 0]).abs() * 180 / math.pi)
         errs["points"].append((o[:, 1:5] - yb[:, 1:5]).abs().mean(1))
         errs["profile"].append(((o[:, 5:21] - yb[:, 5:21]).abs() / yb[:, 5:21].clamp(min=0.05)).mean(1))
-        errs["side"].append((o[:, SLICES["side"]].argmax(1) == side_class(yb)).float())
+        if o.shape[1] > N_TARGET:
+            errs["side"].append((o[:, SLICES["side"]].argmax(1) == side_class(yb)).float())
         known = yb[:, KIND] >= 0
-        if known.any():
+        if o.shape[1] > N_TARGET + 4 and known.any():
             errs["kind"].append((o[known][:, SLICES["kind"]].argmax(1) == yb[known][:, KIND].long()).float())
     net.train()
     return {k: round(float(torch.cat(v).mean()), 4) if v else None for k, v in errs.items()}
@@ -258,6 +268,10 @@ def main():
     ap.add_argument("--max-scenes", type=int, default=10000, help="an even sample of the scenes, so they fit in memory")
     ap.add_argument("--real-share", type=float, default=0.25, help="share of each batch from the real photos (kind and handle side only)")
     ap.add_argument("--kinds-share", type=float, default=0.5, help="share of the synthetic sample drawn from the catalog-kind scenes (version 3)")
+    ap.add_argument("--bank-share", type=float, default=0.0, help="share of the synthetic sample from the mugs with a real cup's wall (scenes from seed 28000 with a bank profile)")
+    ap.add_argument("--close-share", type=float, default=0.0, help="share of the synthetic sample from the close phone shots (scenes from seed 24000 marked close)")
+    ap.add_argument("--init", default="", help="start from this run's weights (runs/<name>/model.pt); its number of outputs is kept")
+    ap.add_argument("--resume", action="store_true", help="carry on from runs/<name>/checkpoint.pt if there is one")
     args = ap.parse_args()
     global INPUT
     INPUT = args.input
@@ -269,12 +283,22 @@ def main():
     targets = [json.loads(l) for l in (SYNTH / "targets.jsonl").read_text().splitlines()]
     targets = [t for t in targets if t["hidden"] <= args.max_hidden]
     even = lambda ts, k: ts if len(ts) <= k else [ts[round(i * len(ts) / k)] for i in range(k)]
+    close = [t for t in targets if t.get("close")] if args.close_share else []
+    targets = [t for t in targets if not (args.close_share and t.get("close"))]
+    n_close = min(len(close), round(args.max_scenes * args.close_share))
+    args.max_scenes -= n_close
+    bank = [t for t in targets if t.get("bank") is not None] if args.bank_share else []
+    targets = [t for t in targets if not (args.bank_share and t.get("bank") is not None)]
+    n_bank = min(len(bank), round(args.max_scenes * args.bank_share))
+    args.max_scenes -= n_bank
     kinds, rest = [t for t in targets if t.get("kind")], [t for t in targets if not t.get("kind")]
     if kinds:  # the catalog-kind scenes first, up to their share; the rest from the earlier families
         k = min(len(kinds), round(args.max_scenes * args.kinds_share))
         targets = even(kinds, k) + even(rest, args.max_scenes - k)
     else:
         targets = even(targets, args.max_scenes)
+    targets += even(close, n_close) + even(bank, n_bank)
+    args.max_scenes += n_close + n_bank
     held = [t for t in targets if int(t["id"][1:]) % 20 == 0]
     train = [t for t in targets if int(t["id"][1:]) % 20 != 0]
     x, m, y = (a.to(dev) for a in load(train))
@@ -288,12 +312,26 @@ def main():
     print(f"{len(train)} training scenes ({sum(1 for t in train if t.get('kind'))} of catalog kinds), {len(held)} held out; "
           f"{len(real_train)} real photos, {len(real_held)} held out; data ready in {time.time() - t0:.0f} s on {dev}", flush=True)
 
-    net = ReadingNet().to(dev)
+    global N_OUT
+    start = torch.load(HERE / "runs" / args.init / "model.pt", map_location="cpu") if args.init else None
+    if start is not None:
+        N_OUT = start["head.3.weight"].shape[0]  # r1 has only the shape outputs
+    net = ReadingNet(pretrained=start is None)
+    if start is not None:
+        net.load_state_dict(start)
+    net = net.to(dev)
     opt = torch.optim.AdamW(net.parameters(), lr=args.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=args.lr, total_steps=args.steps, pct_start=0.08)
     gen = torch.Generator(device=dev).manual_seed(args.seed)
-    history, best, t_train = [], None, time.time()
-    for step in range(1, args.steps + 1):
+    history, best, first, spent = [], None, 1, 0.0
+    checkpoint = run / "checkpoint.pt"
+    if args.resume and checkpoint.exists():  # the whole state, as train-cutout.py keeps it
+        c = torch.load(checkpoint, map_location="cpu", weights_only=False)
+        net.load_state_dict(c["net"]); opt.load_state_dict(c["opt"]); sched.load_state_dict(c["sched"]); gen.set_state(c["gen"])
+        history, best, first, spent = c["history"], c["best"], c["step"] + 1, c["seconds"]
+        print(f"resumed at step {first}", flush=True)
+    t_train, t_beat = time.time() - spent, time.time()
+    for step in range(first, args.steps + 1):
         n_real = round(args.batch * args.real_share) if rx is not None else 0
         idx = torch.randint(0, x.shape[0], (args.batch - n_real,), device=dev, generator=gen)
         xb, yb = batch(x, m, y, idx, gen)
@@ -310,10 +348,18 @@ def main():
             if rhx is not None:
                 e.update(evaluate_real(net, rhx, rhm, rhy, gen))
             history.append({"step": step, "loss": round(float(loss), 4), **e, "seconds": round(time.time() - t_train)})
-            print(f"step {step:5d}  loss {float(loss):.3f}  tilt ±{e['tilt_deg']:.1f}°  points {100 * e['points']:.1f}%  profile {100 * e['profile']:.1f}%  handle side {100 * e['side']:.0f}%  kind {100 * (e['kind'] or 0):.0f}%  real: kind {100 * e.get('realKind', 0):.0f}%, side {100 * e.get('realSide', 0):.0f}%  ({time.time() - t_train:.0f} s)", flush=True)
+            print(f"step {step:5d}  loss {float(loss):.3f}  tilt ±{e['tilt_deg']:.1f}°  points {100 * e['points']:.1f}%  profile {100 * e['profile']:.1f}%  handle side {100 * (e['side'] or 0):.0f}%  kind {100 * (e['kind'] or 0):.0f}%  real: kind {100 * e.get('realKind', 0):.0f}%, side {100 * e.get('realSide', 0):.0f}%  ({time.time() - t_train:.0f} s)", flush=True)
             if best is None or e["tilt_deg"] + 100 * e["profile"] < best:
                 best = e["tilt_deg"] + 100 * e["profile"]
-                torch.save(net.state_dict(), run / "model.pt")
+                save(net.state_dict(), run / "model.pt")
+        if step % 50 == 0:
+            mps = torch.mps.current_allocated_memory() / 1e9 if dev.type == "mps" else 0
+            print(f"  step {step:5d}  {(time.time() - t_beat) / 50:.2f} s/step  loss {float(loss):.3f}  "
+                  f"memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e9:.1f} GB peak, {mps:.1f} GB on the GPU", flush=True)
+            t_beat = time.time()
+        if step % 100 == 0 or step == args.steps:
+            save({"net": net.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "gen": gen.get_state(), "step": step,
+                  "history": history, "best": best, "seconds": time.time() - t_train}, checkpoint)
     metrics = {"name": args.name, "kind": "reading", "args": vars(args), "trainingScenes": len(train), "heldOut": len(held), "history": history,
                "seconds": round(time.time() - t0), "device": str(dev), "parameters": sum(p.numel() for p in net.parameters())}
     (run / "metrics.json").write_text(json.dumps(metrics, indent=1))

@@ -5,6 +5,7 @@
 
 import { PROFILE_POINTS, RANGES, validate } from "../../app/src/description/mug.js";
 import KINDS from "./kinds-v3.json" with { type: "json" };
+import BANK from "./profile-bank.json" with { type: "json" };
 
 export function rng(seed) {
   let a = seed >>> 0;
@@ -33,8 +34,8 @@ const FAMILIES = {
   2: ["straight", "tapered", "flared", "bellied", "footed", "short", "tall", "barrel", "conical", "tulip", "espresso", "tankard", "wide"],
 };
 
-export function randomMug(r, version = 1) {
-  if (version >= 3) return kindMug(r);
+export function randomMug(r, version = 1, bank = null) {
+  if (version >= 3) return kindMug(r, bank);
   const family = r.pick(FAMILIES[version]);
   const base = family === "tall" ? r.range(0.24, 0.34) : family === "short" ? r.range(0.48, 0.66) : family === "conical" ? r.range(0.26, 0.36)
     : family === "espresso" ? r.range(0.45, 0.6) : family === "wide" ? r.range(0.55, 0.75) : family === "tankard" ? r.range(0.36, 0.46) : r.range(0.34, 0.5);
@@ -86,7 +87,7 @@ export const kindOf = (r) => r.pick(KINDS.kinds);
 const MUG1_HANDLE = { c: "c", d: "d", ear: "ear", ring: "loop", square: "square", knuckle: "c", wire: "c", "folding-wire": "c", "finger-hole": "ear", holder: "d" };
 const WALL = { thin: [0.012, 0.025], medium: [0.025, 0.05], thick: [0.05, 0.08], double: [0.05, 0.08] };
 
-function kindMug(r) {
+function kindMug(r, bank = null) {
   const k = kindOf(r);
   const minHeightToRim = 1 / (2 * RANGES.radius[1] * 0.95);
   const heightToRim = Math.max(r.range(...k.heightToRim), minHeightToRim), rimToBase = r.range(...k.rimToBase);
@@ -132,6 +133,14 @@ function kindMug(r) {
     surface: { outside, inside: r.chance(0.6) ? glaze(r) : outside, rim: r.chance(0.2) ? glaze(r) : outside, handle: r.chance(0.85) ? outside : glaze(r), print: null },
   };
   if (mug.handle) mug.handle.width = +Math.min(Math.max(mug.handle.width, RANGES.handleWidth[0]), RANGES.handleWidth[1]).toFixed(4);
+  // A real cup's wall in place of the kind's (bank: an index into profile-bank.json): the
+  // kind still gives the rest. A cup measured without a handle keeps none.
+  if (bank !== null) {
+    const real = BANK.profiles[bank];
+    mug.body.profile = real.profile.map((v) => +Math.min(Math.max(v, RANGES.radius[0] + 0.01), RANGES.radius[1]).toFixed(4));
+    mug.body.wall = +Math.min(mug.body.wall, Math.min(...mug.body.profile) / 1.6).toFixed(4);
+    if (real.handle === "none") mug.handle = null;
+  }
   const errors = validate(mug);
   if (errors.length) throw new Error(`${k.id}: ${errors.join("; ")}`);
   return mug;
@@ -164,6 +173,24 @@ export function randomScene(seed) {
     things: [],
     finish: { noise: r.range(0, 0.04), exposure: r.range(-0.35, 0.3), vignette: r.range(0, 0.35), jpeg: r.range(0.6, 0.95) },
   };
+  // From seed 24000 on, a third are close phone shots: a wide lens, the mug nearly filling the
+  // frame, the camera low. Perspective is strongest there, and the reading model (trained on
+  // narrower, farther views) read such a photo of a level Moomin mug as seen from 33° above.
+  // (Its own random stream, so earlier seeds stay as they were.)
+  if (seed >= 24000) {
+    const c = rng(seed ^ 0x51ed270b);
+    if (c.chance(1 / 3)) {
+      Object.assign(scene.camera, { tilt: c.range(0, 0.35), fov: c.range(0.95, 1.25), fill: c.range(0.85, 0.95), shift: [c.range(-0.04, 0.04), c.range(-0.03, 0.03)] });
+      scene.close = true;
+    }
+  }
+  // From seed 28000 on, half the mugs take their wall from a real cup (profile-bank.json,
+  // measured on open-licence meshes): the kinds' made-up curves were all the reading model
+  // had seen. (Its own random stream, so earlier seeds stay as they were.)
+  if (seed >= 28000) {
+    const b = rng(seed ^ 0x2545f491);
+    if (b.chance(0.5)) scene.mug.bank = b.int(0, BANK.profiles.length - 1);
+  }
   // From seed 4000 on, a quarter of the scenes are studio shots: a seamless white or pale
   // grey backdrop, usually with a white or pale mug: white on white is where the first
   // models lost the mug. (A separate random stream, so earlier seeds stay as they were.)
