@@ -93,6 +93,15 @@ details.more table, details.more .bars { margin-top: 14px; }
 .bar .fill { display: block; height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--ink) 55%, transparent); transform-origin: left; }
 .bar:first-child .fill { background: var(--c); }
 .bar b { font: 400 19px/1 var(--display); font-variant-numeric: tabular-nums; min-width: 64px; text-align: right; }
+.pair { display: grid; grid-template-columns: minmax(120px, 34%) minmax(0, 1fr); align-items: center; gap: 18px; font-size: 14px; }
+.pair .label { font-weight: 500; }
+.pair .label small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.pair .two { display: grid; grid-template-columns: 3.4em minmax(0, 1fr) 64px; align-items: center; gap: 6px 12px; }
+.pair .what { font-size: 12px; color: var(--muted); }
+.pair .track { height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 7%, transparent); overflow: hidden; }
+.pair .fill { display: block; height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--ink) 40%, transparent); transform-origin: left; }
+.pair.in .fill { background: var(--c); }
+.pair b { font: 400 17px/1 var(--display); font-variant-numeric: tabular-nums; text-align: right; }
 
 /* A stacked bar: the parts of a whole, in quiet tones. */
 .stack { display: grid; gap: 14px; }
@@ -143,7 +152,7 @@ details.more table, details.more .bars { margin-top: 14px; }
   @media (prefers-reduced-motion: no-preference) {
     .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
     @keyframes rise { from { opacity: 0; transform: translateY(22px) scale(0.985); } }
-    .bar .fill, .stack .seg { animation: grow linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+    .bar .fill, .pair .fill, .stack .seg { animation: grow linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
     @keyframes grow { from { transform: scaleX(0); } }
     .climb .fill { animation: rise-up linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
     @keyframes rise-up { from { transform: scaleY(0); } }
@@ -160,6 +169,7 @@ body.about > .foot { max-width: var(--page); margin: 0 auto; }
   .chapter { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 24px; }
   .bar { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
   .bar .track { grid-column: 1 / -1; grid-row: 2; }
+  .pair { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .step + .step::before { display: none; }
   .score { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .climb { gap: 4px; padding: 14px 8px 10px; }

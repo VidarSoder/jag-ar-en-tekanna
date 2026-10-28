@@ -94,6 +94,7 @@ export function compute() {
       lvis: { all: count("lvis"), accepted: count("lvis", "accepted"), rejected: count("lvis", "rejected") },
       openverse: { all: count("openverse"), accepted: count("openverse", "accepted"), rejected: count("openverse", "rejected") } },
     pool: { real: count("real", "accepted") + count("lvis", "accepted") + count("openverse", "accepted"), synthetic: synthMade },
+    readingRun: json(join(APP, "models/reading/model.json")).run,
     reading: readdirSync(join(TRAINING, "runs")).filter((r) => r.startsWith("reading-") && existsSync(join(TRAINING, "runs", r, "ycb.json"))).sort().map((r) => {
       const y = json(join(TRAINING, "runs", r, "ycb.json")), m = join(TRAINING, "runs", r, "metrics.json");
       return { run: r, steps: existsSync(m) ? json(m).args.steps : null, tilt: y.tiltError, profile: y.profileError, above: y.fromAboveSeenAsAbove, aboveOf: y.fromAbove };
@@ -148,6 +149,9 @@ export function render(n, made = new Date()) {
   // A horizontal bar for each item, its length a share of the largest (set in the HTML, so it
   // takes its place before anything loads; only its growing in is animated).
   const bars = (items, unit = (v) => sv(v)) => { const max = Math.max(...items.map((i) => i.value)); return `<div class="bars">${items.map((i) => `<div class="bar reveal"><span class="label">${i.label}${i.note ? `<small>${i.note}</small>` : ""}</span><span class="track"><span class="fill" style="width:${(100 * i.value / max).toFixed(1)}%"></span></span><b>${unit(i.value)}</b></div>`).join("")}</div>`; };
+  // Two bars per row, one per measure (kinds: { key, name, unit }), each scaled to its own
+  // largest value; the row marked `in` is the one the app uses.
+  const pairs = (items, kinds) => { const max = Object.fromEntries(kinds.map((k) => [k.key, Math.max(...items.map((i) => i[k.key]))])); return `<div class="bars">${items.map((i) => `<div class="pair reveal${i.in ? " in" : ""}"><span class="label">${i.label}${i.note ? `<small>${i.note}</small>` : ""}</span><div class="two">${kinds.map((k) => `<span class="what">${k.name}</span><span class="track"><span class="fill" style="width:${(100 * i[k.key] / max[k.key]).toFixed(1)}%"></span></span><b>${k.unit(i[k.key])}</b>`).join("")}</div></div>`).join("")}</div>`; };
   // A stacked bar: each part's width its share of the whole, with a legend.
   const stack = (parts) => { const all = parts.reduce((a, p) => a + p.value, 0); return `<div class="stack reveal" role="img" aria-label="${parts.map((p) => `${p.label}: ${sv(p.value)}`).join(", ")}"><div class="segments">${parts.map((p, i) => `<span class="seg s${i}" style="width:${(100 * p.value / all).toFixed(2)}%"></span>`).join("")}</div><ul class="legend">${parts.map((p, i) => `<li><i class="s${i}"></i><b>${p.text ?? sv(p.value)}</b> ${p.label}</li>`).join("")}</ul></div>`; };
   const chapter = (no, id, title, line) => `<header class="chapter c${no} reveal" id="${id}"><span class="big">${no}</span><div><p class="kicker">Del ${no} av 3</p><h2>${title}</h2><p>${line}</p></div></header>`;
@@ -273,8 +277,10 @@ export function render(n, made = new Date()) {
       ${stat(`${sv(minutes)} min`, `träningstid på ${esc(n.training.device.toUpperCase())}`)}
     </div>
     <h3>KokopoppopKokikok, läsmodellen</h3>
-    <p>Koppkiken gissar kamerans vinkel och koppens form i ett svep, så att passningen bara behöver putsa. Den lär sig ur de renderade fotona, där svaret är exakt, och prövas på foton där vinkeln är uppmätt. Kortare stapel är bättre.</p>
-    ${bars(n.reading.map((r) => ({ label: esc(nick(r.run)), note: r.steps ? `${sv(r.steps)} steg, profilfel ${pct(r.profile)}` : `profilfel ${pct(r.profile)}`, value: r.tilt })), (v) => `±${sv(v, 1)}°`)}
+    <p>Koppkiken gissar kamerans vinkel och koppens form i ett svep, så att passningen bara behöver putsa. Den lär sig ur de renderade fotona, där svaret är exakt, och prövas på foton av koppar som skannats i 3D, där både vinkel och form är uppmätta.</p>
+    <p class="note">Två mått per version, och kortare stapel är bättre. <b>Vinkel</b>: hur många grader gissningen av kamerans vinkel missar, i snitt. <b>Form</b>: hur mycket koppens kontur, radien från botten till kanten, avviker från den skannade, i snitt.</p>
+    ${pairs(n.reading.map((r) => ({ label: esc(nick(r.run)), note: [r.steps ? `${sv(r.steps)} steg` : "", r.run === n.readingRun ? "i appen" : ""].filter(Boolean).join(" · "), in: r.run === n.readingRun, tilt: r.tilt, profile: r.profile })),
+      [{ key: "tilt", name: "Vinkel", unit: (v) => `±${sv(v, 1)}°` }, { key: "profile", name: "Form", unit: (v) => pct(v) }])}
   </section>
 
   <section class="part p3">
