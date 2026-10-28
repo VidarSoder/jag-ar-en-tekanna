@@ -15,6 +15,9 @@
 import { PROFILE_POINTS, radiusAt } from "../description/mug.js";
 
 const SLICES = 64;
+// The rim's front edge in the search (evaluate): its weight per squared pixel, the contrast
+// a found edge needs to count, and half the wall (mug/1's usual 0.04 of the height).
+const FRONT_WEIGHT = 0.2, FRONT_CONTRAST = 1.5, WALL = 0.02;
 
 // What the outline of a guess looks like: half-width per row, and the lowest and highest
 // outline point per column offset (in pixels from the axis).
@@ -92,9 +95,16 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
       baseR = guess.profile[0] * heightPx * scale(0); // as seen
       rimR = guess.profile[PROFILE_POINTS - 1] * heightPx * scale(1);
     }
-    const error = outlineError(guess, obs);
+    const outline = outlineError(guess, obs);
+    // The rim's front edge, where the photo shows it (rim-edge.js): the lip's inner edge, half a
+    // wall inside the rim, crosses the axis below the rim's centre. Tilt and rim row trade
+    // height for width with hardly any change to the outline; this settles the trade. It moves
+    // the search only: the gates read the outline's own error.
+    const f = obs.front && obs.front.contrast >= FRONT_CONTRAST ? obs.front : null;
+    const front = f ? FRONT_WEIGHT * (obs.top + (1 + drop) * rimR * sinRim - WALL * guess.heightPx * sinRim - f.row) ** 2 : 0;
+    const error = outline + front;
     if (trace) trace.push([(tilt * 180) / Math.PI, drop, error, persp]);
-    return { guess, error, tilt, drop, persp };
+    return { guess, error, outline, tilt, drop, persp };
   };
   // For a tilt, the best rim row (golden-section search over `drop`); then the best tilt,
   // on a coarse grid and refined the same way around the winner. (Cheaper searches, on a
@@ -104,7 +114,7 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
     const deg = (hint.tilt * 180) / Math.PI, window = hint.window ?? 8;
     const polished = golden((d) => ({ ...atTilt(d), deg: d }), Math.max(deg - window, 0), Math.min(deg + window, 60), hint.tolerance ?? 0.08);
     onProgress(1);
-    return { ...polished.guess, error: polished.error };
+    return { ...polished.guess, error: polished.outline };
   }
   let best = null;
   for (let deg = 0; deg <= 52; deg += 4) {
@@ -115,7 +125,7 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
   const consider = (r) => { if (r.error < best.error) best = r; };
   consider(golden((deg) => ({ ...atTilt(deg), deg }), Math.max(best.deg - 4, 0), best.deg + 4, 0.08));
   onProgress(1);
-  return { ...best.guess, error: best.error };
+  return { ...best.guess, error: best.outline };
 }
 
 // The straight wall nearest a profile: a least-squares line through the wall above the

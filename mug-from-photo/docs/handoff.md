@@ -276,3 +276,25 @@ Tried, not kept: perspective (closeness 0.15-0.45) in the free fit: no better ou
 better profiles (some collapse to a pinched rim). The learned profile as a prior on tilt and rim
 row: 11.0% -> 10.5% at its strongest, but ibm 10 -> 20% and mustard 4.5 -> 9%: the learned
 profile alone is 14.0% off (good on the cups the fit gets wrong, bad on tall cylinders).
+
+## 2026-10-28 morning: the rim's front edge, shipped
+
+app/src/reading/rim-edge.js finds the rim's front edge (the lip against the inside) inside the
+outline: the lower half of the rim ellipse whose back is the outline's top, searched over its
+half-height b for the strongest colour step, only within the learned tilt's ±8° window (over
+every tilt it found the signature on white-signature and IBM's logo). body-fit.js adds
+0.2·(predicted inner-lip row − found row)² to the search score (not to the error the gates
+read). Found b against the references' measured one: within ~10% on 10 of 15.
+
+Scores (shipped before -> now): YCB with exact 3D truth: tilt error 4.8° -> 3.75°, profile
+11.4% -> 9.7%, width/height 13.5% -> 11.8%, IoU 85.15% -> 85.73%; references: profile 11.0% ->
+10.2%, tilt 5.0° -> 4.1°, IoU 92.9% -> 93.05%; gold IoU 93.42% -> 93.39%, band 92.87% -> 92.64%.
+Shipped although gold IoU dipped (the owner's call: the 3D shape counts for more than the
+outline's last tenth of a point). Weight 0.5 helped the references more (9.96%) but cost gold
+more (93.3%).
+
+Still open: brown-square-handle (25%: the square handle's bar is read as wall), green Moomin
+(25%: cut off at the top, learned tilt 33°), own-aubergine-a (14%: the edge is found, but the fit
+does not move), Swedish Grace's fallback (a hinted fit just over the gate falls back to a full
+search that finds 1.4° with a pinched rim).
+

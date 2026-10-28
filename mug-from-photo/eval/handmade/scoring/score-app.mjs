@@ -18,7 +18,7 @@
 //   node mug-from-photo/eval/handmade/scoring/score-app.mjs [ids...] [--learned] [--record]
 // --learned uses the learned tilt as the fit's start, as the page does; --record writes
 // scoring/baseline.json (the run, per mug and the means); --overlays draws each photo with the mask's
-// (green), the reference's (cyan) and the app's (magenta) outlines into eval/out/references/. --browser-decode shrinks the photos
+// (green), the reference's (cyan) and the app's (magenta) outlines and the rim's front edge (yellow) into eval/out/references/. --browser-decode shrinks the photos
 // as the page does (eval/browser-decode.mjs) instead of with ImageMagick.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -81,7 +81,7 @@ for (const id of ids) {
   // Tilt.
   const appTilt = (Math.asin(cam.sinTilt) * 180) / Math.PI;
   row.tilt = { app: +appTilt.toFixed(2), ref: +ref.camera.elevationDeg.toFixed(2), error: +Math.abs(appTilt - ref.camera.elevationDeg).toFixed(2) };
-  row.camera = { near: +(cam.near || 0).toFixed(3), persp: +(cam.persp || 0).toFixed(3), heightPx: +cam.heightPx.toFixed(1), rimY: +cam.rimY.toFixed(1), baseY: +cam.baseY.toFixed(1) };
+  row.camera = { front: cam.front ? { b: +cam.front.b.toFixed(1), contrast: +cam.front.contrast.toFixed(2) } : null, near: +(cam.near || 0).toFixed(3), persp: +(cam.persp || 0).toFixed(3), heightPx: +cam.heightPx.toFixed(1), rimY: +cam.rimY.toFixed(1), baseY: +cam.baseY.toFixed(1) };
   // Profile.
   const rim = R(1);
   let sum = 0, n = 0, signed = 0;
@@ -132,6 +132,12 @@ for (const id of ids) {
       if (photo.mask && edge(photo.mask, i)) out.set([40, 230, 120, 255], i * 4);
       if (edge(refSil, i)) out.set([40, 200, 255, 255], i * 4);
       if (edge(appSil, i)) out.set([255, 60, 220, 255], i * 4);
+    }
+    // The rim's front edge the reader found (rim-edge.js), yellow.
+    const f = cam.front;
+    if (f) for (let u = -0.8; u <= 0.8; u += 0.005) {
+      const x = Math.round(cam.axis + u * f.rimR), y = Math.round(f.top + f.b * (1 + Math.sqrt(1 - u * u)));
+      if (x >= 0 && x < W && y >= 0 && y < H) out.set([255, 230, 0, 255], (y * W + x) * 4);
     }
     mkdirSync(join(PART, "eval", "out", "references"), { recursive: true });
     writePng(join(PART, "eval", "out", "references", `${id}.png`), out, W, H);

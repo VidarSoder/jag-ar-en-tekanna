@@ -9,6 +9,7 @@
 import { validate } from "../description/mug.js";
 import { drawOutline, fitBody, riseAt } from "./body-fit.js";
 import { fitHandle, handleCurve } from "./handle-fit.js";
+import { rimFront } from "./rim-edge.js";
 
 const WORK_SIZE = 512;  // longest side the photo is read at
 
@@ -232,6 +233,12 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null }) 
     top: Math.min(...range(0, 20).map((i) => columnTop(axis + plainSide * (i / 20) * rimGuess))) - 0.5,
     lowest: observed.bottom[0], baseR: baseR + 0.5, rimR: rimGuess + 0.5,
   });
+  // The rim's front edge inside the outline (rim-edge.js): it pins the tilt at the rim.
+  // A logo or a coffee line makes edges too, so it is only looked for within the learned
+  // tilt's window (a search over every tilt found the signature on white-signature).
+  const span = ((hint?.window ?? 8) * Math.PI) / 180;
+  const front = hint ? rimFront(toLab(data, W * Hh), m, W, Hh, { axis, top: observed.top + 0.5, rimR: rimGuess, tilts: [hint.tilt - span, hint.tilt + span] }) : null;
+  if (front) observed.front = { ...front, rimR: rimGuess };
   if (trace) trace.observed = observed;
   const fit = straightWalls(yield fitJobs(observed, hint));
   const sinTilt = Math.sin(fit.tilt), cosTilt = Math.cos(fit.tilt);
@@ -261,7 +268,7 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null }) 
     fitRms: Math.sqrt(fit.error) / heightPx,
     message: handleSide ? `handtaget till ${handleSide > 0 ? "höger" : "vänster"}` : "inget handtag syns från den här sidan",
     mug: description,
-    camera: { axis, rimY, baseY, heightPx, sinTilt, cosTilt, persp: fit.persp, near: fit.near || 0, handleSide, width: W, height: Hh },
+    camera: { axis, rimY, baseY, heightPx, sinTilt, cosTilt, persp: fit.persp, near: fit.near || 0, handleSide, width: W, height: Hh, front: observed.front ? { ...observed.front, top: observed.top + 0.5 } : null },
     handleLead: lead / tall,
     mask: m,
   };

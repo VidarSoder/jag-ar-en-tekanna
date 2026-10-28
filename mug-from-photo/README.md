@@ -63,6 +63,7 @@ mug-from-photo/
 │       │   ├── cutout-net.js       the trained cut-out model, run in plain JavaScript
 │       │   ├── cutout-gpu.js       the same model on the GPU (WebGPU compute shaders), used where the browser has it
 │       │   ├── body-fit.js         fit profile and camera tilt to the outline (analysis by synthesis)
+│       │   ├── rim-edge.js         the rim's front edge inside the outline (pins the tilt at the rim)
 │       │   └── handle-fit.js       fit a smooth parametric handle to the handle's pixels
 │       └── building/           mug/1 → 3D solid and what you see
 │           ├── solid.js            revolve the body, sweep the handle, union (manifold), print scale
@@ -108,7 +109,9 @@ mug-from-photo/
    The body is fitted by drawing the outline that a guessed profile and camera tilt
    would make (a union of ellipses), and correcting the guess until the drawing
    matches the photo, with a smoothness prior so ragged cut-outs don't make the wall
-   zigzag. The handle is fitted the same way: a smooth parametric handle (attachment
+   zigzag. The outline alone barely tells a tall mug seen level from a squat one seen
+   from higher up, so the rim's front edge (the lip against the inside) is found inside the
+   outline, within the learned tilt's window, and pulls the fit toward the tilt it implies. The handle is fitted the same way: a smooth parametric handle (attachment
    heights, reach, C or D shape, lean, thickness) drawn into the image and adjusted
    until it covers what sticks out beyond the fitted body.
 
