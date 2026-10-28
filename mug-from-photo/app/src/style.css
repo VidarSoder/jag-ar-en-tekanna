@@ -95,9 +95,11 @@ a { color: inherit; }
 .notice[hidden] { display: none; }
 /* Sending the photo of a failed reading: there from the start (the card never grows), the
    button a fixed width so its changing words move nothing. */
-.notice-share { display: grid; justify-items: start; gap: 6px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.notice-share { display: grid; justify-items: center; gap: 8px; margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; }
 .notice-share[hidden] { display: none; }
-.notice-share .pill { width: 17em; justify-content: center; }
+.notice-share .pill { width: 15.5em; justify-content: center; }
+.notice-share small { font-size: 12px; line-height: 1.4; }
+.notice-share a { color: inherit; text-underline-offset: 2px; }
 .notice-share .pill[aria-disabled="true"] { opacity: 0.55; cursor: default; }
 
 /* The photo: large while it is read (scanned, then traced); then it docks as a small card
