@@ -40,9 +40,10 @@ import { imageSize, writePng } from "../viewing/images.js";
 import { IDS, HANDMADE, PART, loadRef, loadPhoto, scaledCamera, iou } from "../measuring/context.js";
 
 const args = process.argv.slice(2);
-const named = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--reading-model");
+const named = args.filter((a, i) => !a.startsWith("--") && !["--reading-model", "--cutout-model"].includes(args[i - 1]));
 const ids = named.length ? named : IDS;
-const model = join(PART, "app", "models", "cutout");
+// --cutout-model <dir>: a trial cut-out (training/export-js.py <run> --out <dir>) instead of the shipped one.
+const model = args.includes("--cutout-model") ? args[args.indexOf("--cutout-model") + 1] : join(PART, "app", "models", "cutout");
 const bin = readFileSync(join(model, "model.bin"));
 const net = createCutoutNet(JSON.parse(readFileSync(join(model, "model.json"), "utf8")), new Float32Array(bin.buffer, bin.byteOffset, bin.length / 4));
 // --learned: the learned reading's tilt as the fit's start, as the page does it (app/models/reading,

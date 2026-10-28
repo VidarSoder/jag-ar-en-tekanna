@@ -37,13 +37,14 @@ void main(){
 
 const FLAT_VS = `#version 300 es
 in vec2 q;uniform mat4 vp;uniform vec4 place;uniform int screen;out vec2 g;
-void main(){g=q;gl_Position=screen==1?vec4(q,0.,1.):vp*vec4(q*place.w+place.xy,place.z,1.);}`;
+void main(){g=q;gl_Position=screen>=1?vec4(q,0.,1.):vp*vec4(q*place.w+place.xy,place.z,1.);}`;
 
 const FLAT_FS = `#version 300 es
 precision highp float;precision highp int;
 in vec2 g;uniform int screen;uniform sampler2D tex;uniform vec4 crop;uniform float blur,shadow;out vec4 o;
 void main(){
   if(screen==1){o=vec4(texture(tex,crop.xy+(g*.5+.5)*crop.zw,blur).rgb,1.);return;}
+  if(screen==2){vec4 t=texture(tex,g*.5+.5);o=vec4(t.rgb,t.a*shadow);return;}
   float a=shadow*(1.-smoothstep(.3,1.,length(g)));o=vec4(0.,0.,0.,a);}`;
 
 // photos: [{ bitmap, background, texture(gl) }]: the mug photos for printed motifs, the
@@ -57,6 +58,7 @@ export async function createRenderer(canvas, photos) {
   const quad = vao(gl, flat, { q: [new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), 2] });
   const meshes = new Map(); // mug seed -> { vao, count, mug, H, radius }
   const idTarget = gl.createFramebuffer(), idColour = gl.createRenderbuffer(), idDepth = gl.createRenderbuffer();
+  const offTarget = gl.createFramebuffer(), offDepth = gl.createRenderbuffer(); // shadows and reflections, drawn aside
 
   const mugMesh = (seed, version = 1, bank = null) => {
     const key = `${seed}:${version}:${bank}`;
@@ -123,22 +125,57 @@ export async function createRenderer(canvas, photos) {
     }
     gl.disable(gl.BLEND);
     // The objects, lit.
-    gl.enable(gl.DEPTH_TEST);
     gl.useProgram(lit);
     gl.uniformMatrix4fv(u.vp, false, vp);
     gl.uniform3fv(u.eye, eye); gl.uniform3fv(u.L, L); gl.uniform3fv(u.lightColour, lightColour);
     gl.uniform1f(u.ambient, light.ambient);
-    gl.uniform1i(u.mode, 0);
-    const textures = [];
-    for (const d of draws) {
-      const tex = decorationTexture(gl, d.decoration, d.colors.outside, prints);
-      textures.push(tex);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(u.tex, 0);
-      gl.uniform3fv(u["colors[0]"], ["outside", "inside", "rim", "handle"].flatMap((k) => linear(d.colors[k])));
-      gl.uniform1f(u.gloss, d.decoration.glossy);
-      gl.uniformMatrix4fv(u.model, false, d.model);
-      gl.bindVertexArray(d.geometry.vao); gl.drawArrays(gl.TRIANGLES, 0, d.count ?? d.geometry.count);
+    const textures = draws.map((d) => decorationTexture(gl, d.decoration, d.colors.outside, prints));
+    const drawAll = (list, mode, mirror = false) => {
+      gl.uniform1i(u.mode, mode);
+      list.forEach((d, i) => {
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, textures[draws.indexOf(d)] ?? textures[i]); gl.uniform1i(u.tex, 0);
+        gl.uniform3fv(u["colors[0]"], ["outside", "inside", "rim", "handle"].flatMap((k) => linear(d.colors[k])));
+        gl.uniform1f(u.gloss, d.decoration.glossy);
+        gl.uniformMatrix4fv(u.model, false, mirror ? mirrored(d.model) : d.model);
+        gl.bindVertexArray(d.geometry.vao); gl.drawArrays(gl.TRIANGLES, 0, d.count ?? d.geometry.count);
+      });
+    };
+    // Not the mug, though it touches it (scene.js, from seed 32000): its shadow on a wall behind,
+    // and its reflection in a glossy table. Each is drawn aside, then laid over the photo once,
+    // half see-through, before the objects cover it; the mask pass never sees them.
+    const aside = (draw, fade) => {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, size, size, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, offTarget);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      gl.bindRenderbuffer(gl.RENDERBUFFER, offDepth); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, size, size);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, offDepth);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST);
+      draw();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.disable(gl.DEPTH_TEST);
+      gl.useProgram(flat);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform1i(f.screen, 2); gl.uniform1f(f.shadow, fade);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(f.tex, 0);
+      gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.disable(gl.BLEND);
+      gl.deleteTexture(tex);
+      gl.useProgram(lit);
+    };
+    if (scene.wallShadow) {
+      const w = scene.wallShadow, m = Float32Array.from(draws[0].model);
+      for (const k of [0, 1, 2, 4, 5, 6, 8, 9, 10]) m[k] *= w.size;
+      m[12] -= toCamera[0] * w.back * H - across[0] * w.side * H; m[13] -= toCamera[1] * w.back * H - across[1] * w.side * H; m[14] += w.up * H;
+      aside(() => drawAll([{ ...draws[0], model: m }], 2), w.dark);
     }
+    if (scene.mirror) {
+      aside(() => { gl.frontFace(gl.CW); drawAll(draws, 0, true); gl.frontFace(gl.CCW); }, scene.mirror.strength);
+    }
+    gl.enable(gl.DEPTH_TEST);
+    drawAll(draws, 0);
     const rgb = new Uint8Array(size * size * 4);
     gl.readPixels(0, 0, size, size, gl.RGBA, gl.UNSIGNED_BYTE, rgb);
 
@@ -184,6 +221,9 @@ export async function createRenderer(canvas, photos) {
     return { image, mask, quality: scene.finish.jpeg, meta: { seed, studio: !!scene.studio, mug: target.mug, camera: { tilt: c.tilt, azimuth: c.azimuth, fov: c.fov }, visible, hidden: +hidden.toFixed(3), things: scene.things.length, front: scene.things.some((t) => t.front) } };
   };
 }
+
+// A model seen in the table (z = 0) as in a mirror.
+const mirrored = (m) => Float32Array.from(m, (v, i) => (i % 4 === 2 ? -v : v));
 
 // --- textures --------------------------------------------------------------------------
 

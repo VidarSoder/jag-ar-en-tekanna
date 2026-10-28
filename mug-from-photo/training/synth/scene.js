@@ -191,6 +191,16 @@ export function randomScene(seed) {
     const b = rng(seed ^ 0x2545f491);
     if (b.chance(0.5)) scene.mug.bank = b.int(0, BANK.profiles.length - 1);
   }
+  // From seed 32000 on, dark and glossy things that are not the mug but touch it: in a third
+  // of the scenes the mug's shadow on a wall behind it (a dark copy of its outline, further
+  // back and higher, so it shows above the rim), in a third its reflection in a glossy table.
+  // The cut-out took both for mug on the green Moomin photo. (Its own random stream, in mug
+  // heights.)
+  if (seed >= 32000) {
+    const d = rng(seed ^ 0x27d4eb2f);
+    if (d.chance(1 / 3)) scene.wallShadow = { back: d.range(0.3, 1.5), up: d.range(0.03, 0.3), side: d.range(-0.25, 0.25), size: d.range(0.95, 1.25), dark: d.range(0.5, 0.92) };
+    if (d.chance(1 / 3)) scene.mirror = { strength: d.range(0.15, 0.5) };
+  }
   // From seed 4000 on, a quarter of the scenes are studio shots: a seamless white or pale
   // grey backdrop, usually with a white or pale mug: white on white is where the first
   // models lost the mug. (A separate random stream, so earlier seeds stay as they were.)

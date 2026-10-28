@@ -315,3 +315,27 @@ Scores (rim edge -> now): gold 93.39% -> 93.98% (brown-square 86 -> 93, white-hi
 blue-high-angle 91 -> 94.7), band 92.64% -> 92.61%, YCB 85.73% -> 85.72% (truth: tilt 3.75° ->
 3.77°, profile 9.7% -> 9.8%), references IoU 93.05% -> 94.05%, profile 10.2% -> 8.8%, tilt 4.1° ->
 4.45°. Read time in node up ~40% when both axes run; in the page the metal mug read in 533 ms.
+
+## 2026-10-28 midday: examples, the left-handle view, shadows for the cut-out
+
+The page has 14 examples now: the 8 before plus 6 harder ones from the gold set (white on white,
+a print on a dark background, a hard cast shadow, seen from above, a tall white mug on dark wood,
+a handle on the left against a blurred dark background), each read as the page reads it and
+checked by eye with the fitted outline drawn on it, then clicked through in the built page (all
+read as a cup). diner-dark was left out: its fit sits at 1.98% against the 2% gate. Phones show
+the examples in two rows of seven; the stage is 40 px taller there so the model keeps its room.
+
+The viewer turned every new mug the same way after showing the photo's angle, which hid a
+left-hand handle behind the body (the blue enamel and the new left-handle example looked
+handle-less). It now turns toward the handle's side. (The reading and the mesh had the handle all
+along; the WebGPU and JavaScript cut-outs give identical masks.)
+
+Green Moomin: its cut-out includes a black band above the white lip (a shadow behind it) and the
+grey reflection below the base, so the cup reads a third too tall. The synthetic scenes from seed
+32000 add both (render.js: the mug's dark outline on a wall behind and its mirror image in the
+table, drawn aside and laid over the photo; never in the mask), and train-cutout.py's
+--recent-share puts them in the sample. Cut-out v8-shadows (v5-occlude + 35% of these) is
+training; scores go to training/data/v8-scores/. Tried in the reader and not kept: trimming the
+band above the lip line (18% profile error, fit worse) and drawing a rim seen from below as an
+ellipse (right geometry, but the close straight fits then won with wrong proportions on IBM and
+brown-square).

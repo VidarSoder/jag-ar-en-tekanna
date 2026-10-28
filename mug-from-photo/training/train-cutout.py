@@ -225,6 +225,8 @@ def main():
     ap.add_argument("--synth-share", type=float, default=0.5, help="share of each batch from the synthetic photos")
     ap.add_argument("--max-hidden", type=float, default=0.4, help="leave out synthetic mugs covered more than this")
     ap.add_argument("--max-synth", type=int, default=8000, help="an even sample of the synthetic photos, so they fit in memory")
+    ap.add_argument("--recent-from", type=int, default=32000, help="the first seed --recent-share draws from")
+    ap.add_argument("--recent-share", type=float, default=0.0, help="share of the synthetic sample from seeds at --recent-from and later")
     ap.add_argument("--occlude", type=float, default=0.0, help="share of each batch with something painted in front of the mug")
     ap.add_argument("--init", default="", help="start from this run's weights (runs/<name>/model.pt)")
     ap.add_argument("--resume", action="store_true", help="carry on from runs/<name>/checkpoint.pt if there is one")
@@ -243,8 +245,13 @@ def main():
     synth_dir = HERE / "data" / "synth"
     scenes = [json.loads(l) for l in (synth_dir / "scenes.jsonl").read_text().splitlines()] if (synth_dir / "scenes.jsonl").exists() else []
     scenes = [sc for sc in scenes if sc.get("hidden", 0) <= args.max_hidden and sc["visible"] > 0.01]
-    if len(scenes) > args.max_synth:
-        scenes = [scenes[round(i * len(scenes) / args.max_synth)] for i in range(args.max_synth)]
+    even = lambda xs, n: [xs[round(i * len(xs) / n)] for i in range(n)] if len(xs) > n else xs
+    # --recent-share: that share of the sample from seeds at --recent-from and later (new kinds
+    # of scenes, e.g. shadows and reflections from 32000), which an even sample would hardly hold.
+    recent = [sc for sc in scenes if args.recent_share and sc["seed"] >= args.recent_from]
+    older = [sc for sc in scenes if sc["seed"] < args.recent_from] if recent else scenes
+    n_recent = min(len(recent), round(args.recent_share * args.max_synth)) if recent else 0
+    scenes = even(recent, n_recent) + even(older, args.max_synth - n_recent)
     # Every 20th synthetic photo is held out: a check on clutter and occluders, which the
     # real gold set hardly has. (Gold still decides the best checkpoint.)
     held = [sc for sc in scenes if sc["seed"] % 20 == 0]

@@ -250,7 +250,8 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       fit();
       const radius = (h) => radiusAt(model.body.profile, Math.min(Math.max(h / z, 0), 1)) * solid.report.scale;
       const start = { theta: from.side >= 0 ? 0 : Math.PI, phi: from.tilt };
-      const end = { theta: start.theta + 0.75, phi: 0.42 };
+      // The turn goes the handle's way, so a handle on the left swings into view, not behind.
+      const end = { theta: start.theta + 0.75 * (from.side >= 0 ? 1 : -1), phi: 0.42 };
       const spin = still.matches ? 0 : 0.00012; // radians per millisecond
 
       if (!animate || still.matches) {
