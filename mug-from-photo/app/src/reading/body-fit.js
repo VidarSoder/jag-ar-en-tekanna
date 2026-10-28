@@ -129,17 +129,27 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
 }
 
 // The straight wall nearest a profile: a least-squares line through the wall above the
-// bottom fifth, and below it a rounded heel that follows the profile but stays within the
-// wall and at most HEEL narrower than it (a Teema mug is 8 cm across at the rim and 7 at the
-// foot, most of that in the rounding at the bottom).
-const HEEL = 0.22, HEEL_POINTS = 3;
+// bottom third, and below it a rounded heel: a quarter ellipse that leaves the line without a
+// kink and turns in towards the base, as high (up to HEEL_HIGH of the height) and as deep (up
+// to HEEL_DEEP of the radius) as fits the profile best. A diner mug rounds over its bottom
+// quarter; a Teema mug is 8 cm across at the rim and 7 at the foot, most of that in the
+// rounding. (A stepped heel over the bottom two points drew a foot no such mug has.)
+const HEEL_HIGH = 0.4, HEEL_DEEP = 0.35, WALL_FROM = 5;
 function straightProfile(profile) {
-  const n = profile.length - 1, wall = profile.slice(HEEL_POINTS), zs = wall.map((_, k) => (k + HEEL_POINTS) / n);
+  const n = profile.length - 1, wall = profile.slice(WALL_FROM), zs = wall.map((_, k) => (k + WALL_FROM) / n);
   const mz = zs.reduce((a, b) => a + b) / zs.length, mr = wall.reduce((a, b) => a + b) / wall.length;
   let num = 0, den = 0;
   zs.forEach((z, k) => { num += (z - mz) * (wall[k] - mr); den += (z - mz) ** 2; });
   const line = (z) => mr + (num / den) * (z - mz);
-  return profile.map((r, i) => (i < HEEL_POINTS ? Math.min(Math.max(r, line(i / n) * (1 - HEEL)), line(i / n)) : line(i / n)));
+  const heel = (z, high, deep) => (z >= high ? 0 : deep * (1 - Math.sqrt(1 - ((high - z) / high) ** 2)));
+  let best = { error: Infinity, high: 1 / n, deep: 0 };
+  for (let h = 1; h <= Math.round(HEEL_HIGH * n); h++) for (let d = 0; d <= 20; d++) {
+    const high = h / n, deep = (d / 20) * HEEL_DEEP * line(0);
+    let error = 0;
+    for (let i = 0; i < WALL_FROM + 2; i++) error += (line(i / n) - heel(i / n, high, deep) - profile[i]) ** 2;
+    if (error < best.error) best = { error, high, deep };
+  }
+  return profile.map((_, i) => line(i / n) - heel(i / n, best.high, best.deep));
 }
 
 // Minimise f over [lo, hi] (f returns { error, ... }); assumes one valley in the interval.
