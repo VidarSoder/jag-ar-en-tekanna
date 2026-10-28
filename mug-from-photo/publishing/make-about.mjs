@@ -55,19 +55,18 @@ const jsonl = (p) => (existsSync(p) ? readFileSync(p, "utf8").split("\n").filter
 const files = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? files(join(dir, f)) : [join(dir, f)])).filter((f) => !f.endsWith(".DS_Store"));
 const size = (paths) => paths.reduce((s, p) => ({ raw: s.raw + statSync(p).size, gz: s.gz + gzipSync(readFileSync(p), { level: 9 }).length }), { raw: 0, gz: 0 });
 
-// The models' names on the page, in rövarspråk and versioned like any model: the cut-out model
-// is KokopoppopSosaxox ("koppsax", scissors only for cups), the reading model KokopoppopKokikok
-// ("koppkik", a peek at the cup's angle and shape); the run's own name (training/runs/) stays in
-// small print.
+// The models' names on the page, versioned like any model: the cut-out model is Koppsax
+// (scissors only for cups), the reading model Koppkik (a peek at the cup's angle and shape);
+// the run's own name (training/runs/) stays in small print.
 export const nick = (run) => {
   const cut = /^v(\d+)/.exec(run), read = /^reading-r(\d+)/.exec(run);
-  return cut ? `KokopoppopSosaxox-${cut[1]}` : read ? `KokopoppopKokikok-${read[1]}` : run;
+  return cut ? `Koppsax-${cut[1]}` : read ? `Koppkik-${read[1]}` : run;
 };
 
 // What each step of the climb was, in Swedish (from the run's note in eval/history.jsonl).
 const CLIMB = [
   [/^app path/, "Första versionen"], [/hidden rows/, "Skymda rader räknas bort"], [/bottom columns/, "Hack i botten räknas bort"],
-  [/v5-occlude/, "Koppsaxen 5 ser förbi saker framför"], [/photos shrunk/, "Fotot förminskas som i träningen"],
+  [/v5-occlude/, "Koppsax-5 ser förbi saker framför"], [/photos shrunk/, "Fotot förminskas som i träningen"],
   [/rim front edge/, "Kantens framsida"], [/handle's hole/, "Axeln från handtagets hål"],
 ];
 
@@ -81,6 +80,7 @@ export function compute() {
   const count = (source, status) => labels.filter((r) => r.source === source && (!status || r.status === status)).length;
   const reviews = jsonl(join(TRAINING, "labeling/reviews.jsonl"));
   const history = jsonl(join(EVAL, "history.jsonl"));
+  const timeLog = jsonl(join(PART, "..", "time-tracking", "records", "time-log.jsonl")); // read only
   const latest = (series) => history.filter((h) => h.series === series).at(-1) ?? null;
   // What the page runs: the cut-out model and the reading model's tilt ("app+learned").
   const app = latest("app+learned") ?? latest("app"), ycb = latest("app+learned@ycb") ?? latest("app@ycb");
@@ -96,8 +96,11 @@ export function compute() {
     pool: { real: count("real", "accepted") + count("lvis", "accepted") + count("openverse", "accepted"), synthetic: synthMade },
     readingRun: json(join(APP, "models/reading/model.json")).run,
     reading: readdirSync(join(TRAINING, "runs")).filter((r) => r.startsWith("reading-") && existsSync(join(TRAINING, "runs", r, "ycb.json"))).sort().map((r) => {
-      const y = json(join(TRAINING, "runs", r, "ycb.json")), m = join(TRAINING, "runs", r, "metrics.json");
-      return { run: r, steps: existsSync(m) ? json(m).args.steps : null, tilt: y.tiltError, profile: y.profileError, above: y.fromAboveSeenAsAbove, aboveOf: y.fromAbove };
+      const y = json(join(TRAINING, "runs", r, "ycb.json")), mp = join(TRAINING, "runs", r, "metrics.json"), m = existsSync(mp) ? json(mp) : null;
+      // A run that left no metrics (stopped early) has only its wall time, from the time log.
+      const logged = timeLog.filter((t) => t.kind === "run" && (t.command ?? []).some((c) => c.endsWith("train-reading.py")) && t.command[t.command.indexOf("--name") + 1] === r).at(-1);
+      return { run: r, steps: m?.args.steps ?? null, batch: m?.args.batch ?? null, scenes: m?.trainingScenes ?? null, init: m?.args.init ?? null,
+        seconds: m?.seconds ?? logged?.seconds ?? null, tilt: y.tiltError, profile: y.profileError, above: y.fromAboveSeenAsAbove, aboveOf: y.fromAbove };
     }),
     variants: VARIANTS.flatMap(([pattern, label]) => [...new Set(history.map((r) => r.series ?? "full").filter((s) => pattern.test(s)))].map((series) => {
       const h = history.filter((r) => (r.series ?? "full") === series).at(-1);
@@ -151,7 +154,13 @@ export function render(n, made = new Date()) {
   const bars = (items, unit = (v) => sv(v)) => { const max = Math.max(...items.map((i) => i.value)); return `<div class="bars">${items.map((i) => `<div class="bar reveal"><span class="label">${i.label}${i.note ? `<small>${i.note}</small>` : ""}</span><span class="track"><span class="fill" style="width:${(100 * i.value / max).toFixed(1)}%"></span></span><b>${unit(i.value)}</b></div>`).join("")}</div>`; };
   // Two bars per row, one per measure (kinds: { key, name, unit }), each scaled to its own
   // largest value; the row marked `in` is the one the app uses.
-  const pairs = (items, kinds) => { const max = Object.fromEntries(kinds.map((k) => [k.key, Math.max(...items.map((i) => i[k.key]))])); return `<div class="bars">${items.map((i) => `<div class="pair reveal${i.in ? " in" : ""}"><span class="label">${i.label}${i.note ? `<small>${i.note}</small>` : ""}</span><div class="two">${kinds.map((k) => `<span class="what">${k.name}</span><span class="track"><span class="fill" style="width:${(100 * i[k.key] / max[k.key]).toFixed(1)}%"></span></span><b>${k.unit(i[k.key])}</b>`).join("")}</div></div>`).join("")}</div>`; };
+  // How much a reading model was trained: pictures seen (steps × batch) and hours, the rendered
+  // scenes it learned from, and the version it went on from.
+  const trained = (r) => [
+    [r.steps && r.batch ? `${sv(r.steps * r.batch)} bilder sedda` : "", r.seconds ? `${sv(r.seconds / 3600, 1)} h träning` : ""].filter(Boolean).join(" · "),
+    [r.scenes ? `ur ${sv(r.scenes)} renderade scener` : "", r.init ? `vidare från ${esc(nick(r.init))}` : ""].filter(Boolean).join(", "),
+  ].filter(Boolean);
+  const pairs = (items, kinds) => { const max = Object.fromEntries(kinds.map((k) => [k.key, Math.max(...items.map((i) => i[k.key]))])); return `<div class="bars">${items.map((i) => `<div class="pair reveal${i.in ? " in" : ""}"><span class="label">${i.label}${i.in ? ` <em>i appen</em>` : ""}${(i.notes ?? []).map((t) => `<small>${t}</small>`).join("")}</span><div class="two">${kinds.map((k) => `<span class="what">${k.name}</span><span class="track"><span class="fill" style="width:${(100 * i[k.key] / max[k.key]).toFixed(1)}%"></span></span><b>${k.unit(i[k.key])}</b>`).join("")}</div></div>`).join("")}</div>`; };
   // A stacked bar: each part's width its share of the whole, with a legend.
   const stack = (parts) => { const all = parts.reduce((a, p) => a + p.value, 0); return `<div class="stack reveal" role="img" aria-label="${parts.map((p) => `${p.label}: ${sv(p.value)}`).join(", ")}"><div class="segments">${parts.map((p, i) => `<span class="seg s${i}" style="width:${(100 * p.value / all).toFixed(2)}%"></span>`).join("")}</div><ul class="legend">${parts.map((p, i) => `<li><i class="s${i}"></i><b>${p.text ?? sv(p.value)}</b> ${p.label}</li>`).join("")}</ul></div>`; };
   const chapter = (no, id, title, line) => `<header class="chapter c${no} reveal" id="${id}"><span class="big">${no}</span><div><p class="kicker">Del ${no} av 3</p><h2>${title}</h2><p>${line}</p></div></header>`;
@@ -237,7 +246,7 @@ export function render(n, made = new Date()) {
         pic("1-photo.webp", "Exempelfotot: en metallmugg med handtaget till höger"), `${sv(st.photo.original[0])} × ${sv(st.photo.original[1])} pixlar in, läses i ${sv(st.photo.read[0])} × ${sv(st.photo.read[1])}.`)}
       ${step(2, "Utskärningen", `${esc(nick(n.model.run))}, vår egen lilla modell, säger för varje pixel om den är kopp eller inte.`, `Den börjar som MobileNetV3-Small, ett nätverk som lärt sig känna igen ${sv(bb.original.classes)} sorters saker på foton. Vi behåller bara dess första steg, sätter på en egen lätt avkodare och tränar om alltihop på koppar: från ${sv(bb.original.classes)} svar till ett enda, kopp eller inte, för varje pixel. Den körs på grafikkortet med WebGPU där webbläsaren har det, på några hundradels sekunder, och annars i vanlig JavaScript med exakt samma svar. Utan något ramverk, och den funkar offline.`, ["MobileNetV3-Small", `${sv(n.model.parameters)} parametrar`, `${kb(n.model.bytes)}`, "WebGPU"],
         pic("2-cutout.webp", "Samma foto där allt utom koppen är nedtonat, med utskärningens kant inritad"), `${sv(st.cutout.pixels)} av ${sv(st.cutout.of)} pixlar är kopp (${pct(st.cutout.pixels / st.cutout.of)}).`, versus)}
-      ${step(3, "Formen", "Koppkiken gissar vinkeln. Sedan ritas en kopp, jämförs med fotots kontur och rättas tills de stämmer.", "Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten. En tränad läsmodell (MobileNetV3-Small, på grafikkortet) gissar först kamerans vinkel i ett svep, så passningen bara behöver putsa runt den, och den känner igen foton tagna uppifrån. Passningen prövar både en fri form och en rak vägg sedd genom en kamera nära koppen, där kanten ser större ut än botten. De körs sida vid sida, och den raka väggen vinner när den förklarar konturen nästan lika bra. Konturen ensam skiljer dåligt en hög kopp sedd rakt från sidan från en låg sedd lite uppifrån, så läsaren letar också upp kantens framsida inne i konturen, där läppen går framför insidan, och passningen dras mot den. Koppens mittaxel läses på två sätt, från raderna nära kanten och botten och från hålet genom handtaget, och den läsning vars kopp inte täcker bakgrund vinner.", ["analys genom syntes", "16 profilpunkter", "kantens framsida", "passningar sida vid sida"],
+      ${step(3, "Formen", "Koppkik gissar vinkeln. Sedan ritas en kopp, jämförs med fotots kontur och rättas tills de stämmer.", "Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten. En tränad läsmodell (MobileNetV3-Small, på grafikkortet) gissar först kamerans vinkel i ett svep, så passningen bara behöver putsa runt den, och den känner igen foton tagna uppifrån. Passningen prövar både en fri form och en rak vägg sedd genom en kamera nära koppen, där kanten ser större ut än botten. De körs sida vid sida, och den raka väggen vinner när den förklarar konturen nästan lika bra. Konturen ensam skiljer dåligt en hög kopp sedd rakt från sidan från en låg sedd lite uppifrån, så läsaren letar också upp kantens framsida inne i konturen, där läppen går framför insidan, och passningen dras mot den. Koppens mittaxel läses på två sätt, från raderna nära kanten och botten och från hålet genom handtaget, och den läsning vars kopp inte täcker bakgrund vinner.", ["analys genom syntes", "16 profilpunkter", "kantens framsida", "passningar sida vid sida"],
         pic("3-shape.webp", "Den passade konturen, kanten och botten som ellipser, axeln och de 16 profilpunkterna över fotot"), `Kameran lutar ${sv(st.shape.tiltDeg, 1)}°. Den passade koppens kontur ligger i snitt ${sv(100 * st.shape.fitRms, 1)} % av höjden från fotots.`)}
       ${step(4, "Handtaget", "Handtaget passas som en jämn kurva med tjocklek mot pixlarna bredvid kroppen.", "Det som sticker ut utanför den passade kroppen på handtagssidan är handtaget. En kurva med fästen upptill och nedtill, utsträckning, form, lutning och tjocklek passas mot de pixlarna, så att också tunna och vikta handtag blir hela.", ["parametrisk kurva"],
         pic("4-handle.webp", "Handtagets pixlar och kurvan som passats till dem"), st.handle ? `Ett handtag format som ${HANDLES[st.handle.kind] ?? st.handle.kind}, beskrivet med ${sv(st.handle.points)} punkter.` : "")}
@@ -269,17 +278,16 @@ export function render(n, made = new Date()) {
     ])}
     <p class="note">De renderade koppfotona har allt det riktiga foton är svåra på: saker framför koppen, skuggor, speglingar, fat, kaffe och händer, nära telefonbilder och riktiga koppväggar uppmätta på 3D-modeller.</p>
     <h3>${esc(nick(n.model.run))}, utskärningen i appen <small class="run">${esc(n.model.run)}</small></h3>
-    <p class="note">Modellerna heter på rövarspråk efter vad de gör: KokopoppopSosaxox är en koppsax, en sax som bara klipper ut koppar, och KokopoppopKokikok en koppkik, som kikar på koppens vinkel och form.</p>
     <div class="stats">
       ${stat(sv(n.training.realPhotos), "riktiga foton")}
       ${n.training.syntheticPhotos ? stat(sv(n.training.syntheticPhotos), "renderade foton") : ""}
       ${stat(`${sv(n.training.steps)} × ${sv(n.training.batch)}`, "träningssteg × bilder per steg")}
       ${stat(`${sv(minutes)} min`, `träningstid på ${esc(n.training.device.toUpperCase())}`)}
     </div>
-    <h3>KokopoppopKokikok, läsmodellen</h3>
-    <p>Koppkiken gissar kamerans vinkel och koppens form i ett svep, så att passningen bara behöver putsa. Den lär sig ur de renderade fotona, där svaret är exakt, och prövas på foton av koppar som skannats i 3D, där både vinkel och form är uppmätta.</p>
+    <h3>Koppkik, läsmodellen</h3>
+    <p>Koppkik gissar kamerans vinkel och koppens form i ett svep, så att passningen bara behöver putsa. Den lär sig ur de renderade fotona, där svaret är exakt, och prövas på foton av koppar som skannats i 3D, där både vinkel och form är uppmätta.</p>
     <p class="note">Två mått per version, och kortare stapel är bättre. <b>Vinkel</b>: hur många grader gissningen av kamerans vinkel missar, i snitt. <b>Form</b>: hur mycket koppens kontur, radien från botten till kanten, avviker från den skannade, i snitt.</p>
-    ${pairs(n.reading.map((r) => ({ label: esc(nick(r.run)), note: [r.steps ? `${sv(r.steps)} steg` : "", r.run === n.readingRun ? "i appen" : ""].filter(Boolean).join(" · "), in: r.run === n.readingRun, tilt: r.tilt, profile: r.profile })),
+    ${pairs(n.reading.map((r) => ({ label: esc(nick(r.run)), notes: trained(r), in: r.run === n.readingRun, tilt: r.tilt, profile: r.profile })),
       [{ key: "tilt", name: "Vinkel", unit: (v) => `±${sv(v, 1)}°` }, { key: "profile", name: "Form", unit: (v) => pct(v) }])}
   </section>
 
@@ -296,8 +304,8 @@ export function render(n, made = new Date()) {
     </details>
     <h3>Vad som laddas</h3>
     ${stack([
-      { label: "Koppkiken", value: n.sizes.reading.gz, text: kb(n.sizes.reading.gz) },
-      { label: "Koppsaxen", value: n.sizes.model.gz, text: kb(n.sizes.model.gz) },
+      { label: "Koppkik", value: n.sizes.reading.gz, text: kb(n.sizes.reading.gz) },
+      { label: "Koppsax", value: n.sizes.model.gz, text: kb(n.sizes.model.gz) },
       { label: "kod", value: n.sizes.code.gz, text: kb(n.sizes.code.gz) },
       { label: "typsnitt", value: n.sizes.fonts.gz, text: kb(n.sizes.fonts.gz) },
     ])}
