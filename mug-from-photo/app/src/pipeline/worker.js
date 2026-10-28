@@ -3,7 +3,7 @@
 // the print. Reports progress as it goes.
 
 import { readMug } from "../reading/read-mug.js";
-import { readPhoto, readWithCutoutAsync } from "../reading/photo-reader.js";
+import { MIN_CUTOUT_FOR_OWN, cutoutShare, readPhoto, readWithCutoutAsync } from "../reading/photo-reader.js";
 import { createCutoutNet, cutOutAsync } from "../reading/cutout-net.js";
 import { createCutoutGpu, createReadingGpu } from "../reading/cutout-gpu.js";
 import { readingInput, readingResult, readingWeights } from "../reading/reading-net.js";
@@ -104,7 +104,7 @@ onmessage = async ({ data: job }) => {
       if (mask && fitPool) {
         progress("read")(0.3);
         reading = await readWithCutoutAsync(work, mask, fitPool, { hint });
-        if (reading.status !== "mug" && !reading.fromAbove) { // the reader's own cut-outs, as readMug does
+        if (reading.status !== "mug" && !reading.fromAbove && cutoutShare(mask, work.width, work.height) >= MIN_CUTOUT_FOR_OWN) { // the reader's own cut-outs, as readMug does
           const own = readPhoto(work, { onProgress: (f) => progress("read")(0.9 + 0.1 * f) });
           if (own.status === "mug") reading = own;
         }

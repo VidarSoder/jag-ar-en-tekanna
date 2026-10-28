@@ -339,3 +339,34 @@ training; scores go to training/data/v8-scores/. Tried in the reader and not kep
 band above the lip line (18% profile error, fit worse) and drawing a rim seen from below as an
 ellipse (right geometry, but the close straight fits then won with wrong proportions on IBM and
 brown-square).
+
+## 2026-10-28 late morning: false accepts, cut-off cups, v8 not adopted
+
+Photos with no cup (training/data/backgrounds, 120 of them) were read as a cup in 32 cases: 20
+through the reader's own colour and edge cut-outs, which ran whenever the trained cut-out's
+reading failed. They now run only when the trained cut-out found at least 5% of the photo
+(MIN_CUTOUT_FOR_OWN; on real cups the fallback rescues, the model's part is 16-67% but for
+one), and a fit whose base is over 2.2 times the rim is turned away (MAX_TAPER). 19 of 120
+false accepts remain. Rows where the mug's plain side runs out of the photo, and bottom columns
+at the photo's bottom edge, are left out of the fit. Gold, band, YCB and the references are
+unchanged (94.0%, 92.6%, 85.7%, 94.05%).
+
+Cut-out v8-shadows (v5-occlude + 35% wall-shadow and table-reflection scenes, 1500 steps): the
+green Moomin's profile error 24.7% -> 16.0%, but gold 94.0% -> 92.5% (diner-dark 95 -> 87,
+pink-ruler's handle on the wrong side), band 92.6% -> 92.3%, references 8.8% -> 11.4%. Not
+adopted. Next: a smaller share of those scenes, or a fresh training with them mixed evenly.
+
+A handle gate (reach >= 0.12, span >= 0.25) removed the false handles on the owner's tumblers
+(IMG_8023-8026) but also real YCB handles seen end-on (YCB 85.7 -> 85.2); not kept.
+
+The owner's six new photos (IMG_8023-8028, three cups from odd angles and straight): the
+orange cup from steeply above (8027) is turned away; the learned tilt says 68.7°, as for a YCB
+photo from 79°, and the fit misses its outline by 7% when let through.
+
+Odd angles in Open Images (672 screened): of the 191 with a good cut-out, 51 are turned away;
+27 miss the fit gate by 2.2-3.3% (a looser gate would also pass more cup-free photos), 17 are
+"from above", others are cut off by the frame or held in a hand.
+
+The MacBook Pro (vidarsoderquist@vidars-macbook-pro over Tailscale, M1 Pro 16 GB) has a
+PyTorch environment for this project at ~/seemugg/venv (torch, torchvision, timm for
+MobileNetV4); the owner's julhus jobs run there until about 11:00 and are not ours.

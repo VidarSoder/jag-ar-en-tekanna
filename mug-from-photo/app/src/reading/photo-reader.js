@@ -38,6 +38,13 @@ const MAX_WIDTH = 0.72;
 // low cups are allowed: latte and cappuccino cups, teacups, café-au-lait bowls, down to a
 // height of half the rim (catalog/types.json).
 const MAX_WIDTH_SIDE_VIEW = 1.0;
+// No cup is more than this much wider at the base than at the rim; a fit that says so has
+// read something else (a bowl upside down, a lamp, a table edge).
+const MAX_TAPER = 2.2, PROFILE_POINTS_LAST = 15;
+// The reader's own colour and edge cut-outs are only tried when the trained cut-out found
+// something this big (a share of the photo): with less, there is most likely no cup, and they
+// would find a "cup" in anything (a quarter of the cup-free background photos).
+export const MIN_CUTOUT_FOR_OWN = 0.05;
 // The learned reading's tilt above which a photo counts as taken from above (radians). On
 // the YCB rig photos it reads side views at 9–44°, the borderline ones at 59–64° and those
 // from above at 69–74°.
@@ -152,7 +159,11 @@ function choose(results, { sideView = false } = {}) {
   const close = mugs.filter((r) => r.fitRms <= mugs[0].fitRms * 1.3);
   const best = close.find((r) => r.mug.handle) ?? mugs[0];
   best.candidates = results.map((r) => ({ method: r.method, status: r.status, fitRms: r.fitRms, handleSide: r.camera?.handleSide, lead: r.handleLead, message: r.message }));
-  if (Math.max(...best.mug.body.profile) > (sideView ? MAX_WIDTH_SIDE_VIEW : MAX_WIDTH)) {
+  const p = best.mug.body.profile;
+  if (p[0] > MAX_TAPER * p[PROFILE_POINTS_LAST]) {
+    return { ...reject("det här ser inte ut som en kopp: botten blir mycket bredare än kanten"), mask: best.mask };
+  }
+  if (Math.max(...p) > (sideView ? MAX_WIDTH_SIDE_VIEW : MAX_WIDTH)) {
     return { ...reject("det här ser för brett och platt ut för en kopp sedd från sidan: är fotot taget uppifrån?"), mask: best.mask };
   }
   if (best.fitRms > MAX_FIT_RMS) {
@@ -249,6 +260,10 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null, ax
     observed.columns.push(x); observed.bottom.push(columnBottom(axis + plainSide * x) + 0.5);
   }
   observed.hiddenColumns = hiddenColumns(observed, tall);
+  // Where the mug runs out of the photo, its outline there is the photo's edge, not the mug's:
+  // those rows (the side without the handle) and bottom columns are left out of the fit too.
+  observed.rows.forEach((y, i) => { if (rows[y] && (plainSide === 1 ? rows[y][1] >= W - 2 : rows[y][0] <= 1)) observed.hidden[i] = 1; });
+  observed.bottom.forEach((b, i) => { if (b >= Hh - 1.5) observed.hiddenColumns[i] = 1; });
   // A first guess at the rim's radius from rows just under it; the fit corrects it.
   const rimGuess = Math.max(...range(top + 0.06 * tall, top + 0.16 * tall).map(edge));
   Object.assign(observed, {
@@ -629,6 +644,12 @@ function percentile(values, q) {
 }
 
 // The connected object nearest the photo's centre, weighted by size.
+// The largest connected part of a cut-out, as a share of the photo.
+export function cutoutShare(mask, W, H) {
+  const part = mainComponent(mask, W, H);
+  return part ? part.area / (W * H) : 0;
+}
+
 function mainComponent(mask, W, H) {
   const label = new Int32Array(W * H).fill(-1);
   let best = null;
