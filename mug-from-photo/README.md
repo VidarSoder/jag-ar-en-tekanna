@@ -54,7 +54,8 @@ mug-from-photo/
 │       ├── style.css               both pages: palette, header, footer, the stage
 │       ├── about.css               the Hur funkar det page
 │       ├── description/        mug/1: the schema, validation, and 8 example shapes
-│       ├── capture/            photo in, upright (EXIF), at reading and texture sizes (in the worker)
+│       ├── capture/            photo in, upright (EXIF), at reading and texture sizes (in the worker);
+│       │                       shrink.js shrinks it as the training photos were (PIL's bilinear)
 │       ├── pipeline/           the background worker (read, build, shade, prepare drawing) and its client
 │       ├── reading/            photo → mug/1
 │       │   ├── read-mug.js         the app's read: the model's cut-out, then the reader's own as fallback
@@ -87,6 +88,8 @@ mug-from-photo/
 │   ├── handmade/               ten hand-measured reference mugs (mug-ref/1, GLB, overlays) and the app scored
 │   │                           against them: the source of truth for shape, handle and colour (own README)
 │   ├── run-gold.mjs            the harness: our fitted mug over the photo, scored against the gold
+│   ├── browser-decode.mjs      photos shrunk as the page does: in node (the harnesses' default) and,
+│   │                           with --browser-decode, decoded by the page's own code in headless Chrome
 │   ├── history.jsonl           every recorded harness run, for the adoption rule
 │   └── run-photos.mjs          read the app's example photos and report
 ├── catalog/                    kinds of mugs, makers and real products with sourced sizes, in a set format (own README)

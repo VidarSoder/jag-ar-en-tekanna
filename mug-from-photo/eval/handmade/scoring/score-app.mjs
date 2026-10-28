@@ -17,7 +17,8 @@
 //
 //   node mug-from-photo/eval/handmade/scoring/score-app.mjs [ids...] [--learned] [--record]
 // --learned uses the learned tilt as the fit's start, as the page does; --record writes
-// scoring/baseline.json (the run, per mug and the means).
+// scoring/baseline.json (the run, per mug and the means). --browser-decode shrinks the photos
+// as the page does (eval/browser-decode.mjs) instead of with ImageMagick.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -26,6 +27,7 @@ import { readMug } from "../../../app/src/reading/read-mug.js";
 import { createCutoutNet, cutOut } from "../../../app/src/reading/cutout-net.js";
 import { createReadingNet, readingInput, readingResult, readingWeights } from "../../../app/src/reading/reading-net.js";
 import { fitToWorkSize } from "../../../app/src/reading/photo-reader.js";
+import { browserRgba } from "../../browser-decode.mjs";
 import { drawOutline } from "../../../app/src/reading/body-fit.js";
 import { radiusAt } from "../../../app/src/description/mug.js";
 import { buildReference } from "../building/model.js";
@@ -55,6 +57,7 @@ for (const id of ids) {
   const size = imageSize(join(PART, ref.photo.file));
   const [W, H] = fitToWorkSize(...size);
   const photo = loadPhoto(ref, W / size[0]);
+  if (args.includes("--browser-decode")) photo.rgba = browserRgba(join(PART, ref.photo.file), ids.map((i) => join(PART, loadRef(i).photo.file))).data;
   const image = { width: W, height: H, data: photo.rgba };
   const reading = learned ? (() => {
     const mask = cutOut(net, image);

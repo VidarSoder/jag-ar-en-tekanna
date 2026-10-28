@@ -214,16 +214,25 @@ Tried and not adopted (the numbers said no):
   (The v7 commit message guesses the occluded share fell; it did not: it is set per batch.)
 - Reading r4 (r1 fine-tuned 4000 steps, 30 % close phone shots): gold 25/25 93.5% and YCB 15/16
   85.5%, the same as r1 to the decimal; reference tilt error 4.2° (r1 3.8°). In node, r1 already
-  reads the green Moomin at 3° (truth 1°): its 33° is the browser's photo decoding, not close
-  shots, so problem 2 below comes first.
+  reads the green Moomin at 3° (truth 1°), though its profile is still 25 % off (taper 1.04 vs
+  0.84). So its 33° is most likely the browser's photo decoding, not missing close shots (not
+  yet proven: problem 2 below would show it), and problem 2 comes first.
 - The profile bank (302 real wall profiles, training/synth/profile-bank.json) is in but not yet
   used by the synthetic scenes.
+
+Adopted at 05:00: the page shrinks the photo as the training photos were shrunk (PIL's bilinear,
+app/src/capture/shrink.js) instead of with the canvas, and the harnesses shrink it the same way
+(eval/browser-decode.mjs; --browser-decode runs the page's own code in headless Chrome, and
+gives the very same pixels). What the page really did before, measured that way: gold 25/25
+91.0%, band 92.7%, YCB 14/16 81.4%, reference tilt error 5.9°; now 93.4%, 92.9%, 15/16 85.2%,
+5.4° (reference profile error 12.1%, was 10.8%). The harness's older numbers (93.5%, 85.5%) were
+for ImageMagick's shrink, which the page never used. The green Moomin now gets its handle in
+the browser, but the learned tilt still says 33° there (the fit corrects it to 3°).
 
 Known problems, in order:
 1. The learned tilt is badly off for close, nearly level photos: the green Moomin reads 33°
    (truth 1.1°), so its fit falls back and it shows without a handle (browser) or as a jar.
    More synthetic photos from close and level cameras for the next reading model.
-2. The browser shrinks photos differently from the harness (canvas vs ImageMagick): make the
-   harness decode like the page, then revisit the smoothing.
+2. (Fixed: the page and the harness shrink photos the same way now.)
 3. Profile error on the references rose with v5 (11.5% from 9.9%).
 4. The owner's cups: measurements asked for (heights first); own-beige's cut-out spills.

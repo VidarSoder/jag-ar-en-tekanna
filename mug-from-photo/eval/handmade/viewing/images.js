@@ -3,14 +3,15 @@
 
 import { execFileSync } from "node:child_process";
 import { writeFileSync, rmSync } from "node:fs";
+import { pageRgba } from "../../browser-decode.mjs";
 
 export function imageSize(path) {
   return execFileSync("magick", ["identify", "-auto-orient", "-format", "%w %h", path]).toString().trim().split(" ").map(Number);
 }
 
+// A photo shrunk as the page shrinks it (eval/browser-decode.mjs).
 export function readRgba(path, W, H) {
-  const out = execFileSync("magick", [path, "-auto-orient", "-resize", `${W}x${H}!`, "-depth", "8", "rgba:-"], { maxBuffer: 1 << 28 });
-  return new Uint8ClampedArray(out.buffer, out.byteOffset, out.length);
+  return pageRgba(path, W, H);
 }
 
 export function readMask(path, W, H) {

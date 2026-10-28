@@ -1,9 +1,10 @@
 // A photo file or URL -> pixels, upright (EXIF orientation applied by the browser), at two
-// sizes: the small one the reader works on, and a larger one for the print texture; plus
-// the larger one as an ImageBitmap for the page to show. Runs in the worker, so decoding
-// never holds up the page.
+// sizes: the small one the reader works on (shrunk as the training photos were, shrink.js),
+// and a larger one for the print texture; plus the larger one as an ImageBitmap for the page
+// to show. Runs in the worker, so decoding never holds up the page.
 
 import { fitToWorkSize } from "../reading/photo-reader.js";
+import { intermediateSize, shrinkRgba } from "./shrink.js";
 
 const TEXTURE_SIZE = 1600;
 
@@ -19,7 +20,8 @@ export async function loadPhoto(source, base) {
   });
   const [w, h] = fitToWorkSize(bitmap.width, bitmap.height);
   const s = Math.min(1, TEXTURE_SIZE / Math.max(bitmap.width, bitmap.height));
-  const work = draw(bitmap, w, h);
+  const big = draw(bitmap, ...intermediateSize(bitmap.width, bitmap.height));
+  const work = { width: w, height: h, data: shrinkRgba(big.data, big.width, big.height, w, h) }; // as the models were trained (shrink.js)
   const full = draw(bitmap, Math.round(bitmap.width * s), Math.round(bitmap.height * s));
   bitmap.close();
   return { work, full, shown: full.canvas.transferToImageBitmap() };

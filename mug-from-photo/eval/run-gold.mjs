@@ -31,8 +31,10 @@
 // The summary is compared with the best run so far (history.jsonl): a change is adopted
 // only if it is strictly better on mean IoU and no worse on mugs read and handle sides.
 // --record appends this run to history.jsonl. Overlays go to eval/out/<run>/ (not in git).
-// Decoding uses ImageMagick (`magick`), a development-only dependency.
+// Decoding uses ImageMagick (`magick`), a development-only dependency; with --browser-decode
+// the photos are shrunk exactly as the page shrinks them instead (browser-decode.mjs).
 
+import { browserRgba, pageRgba } from "./browser-decode.mjs";
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -55,7 +57,7 @@ const cutoutDir = option("--cutout-dir");
 const learned = option("--reading") ? JSON.parse(readFileSync(option("--reading"), "utf8")) : null;
 const hints = option("--hint") ? JSON.parse(readFileSync(option("--hint"), "utf8")) : null;
 const hintFor = (id) => (hints ? { tilt: hints.mugs[id].tilt, window: Number(option("--window") ?? 8) } : null);
-const SERIES = (hints ? `hint:${hints.run}±${option("--window") ?? 8}:` : "") + (learned ? `reading:${learned.run}:${learned.cutout === "gold" ? "gold" : learned.cutout.split("/").pop()}` : (flag("--gold-cutout") ? "fit-on-gold-cutout" : cutoutDir ? `cutout:${cutoutDir.split("/").pop()}` : flag("--app") ? (flag("--learned") ? "app+learned" + (option("--reading-model") ? `:${JSON.parse(readFileSync(join(option("--reading-model"), "model.json"), "utf8")).run}` : "") : "app") + (option("--cutout-model") ? `:${JSON.parse(readFileSync(join(option("--cutout-model"), "model.json"), "utf8")).run}` : "") : "full")) + (flag("--occlude") ? ":occluded" : "") + (SET === "main" ? "" : `@${SET}`);
+const SERIES = (hints ? `hint:${hints.run}±${option("--window") ?? 8}:` : "") + (learned ? `reading:${learned.run}:${learned.cutout === "gold" ? "gold" : learned.cutout.split("/").pop()}` : (flag("--gold-cutout") ? "fit-on-gold-cutout" : cutoutDir ? `cutout:${cutoutDir.split("/").pop()}` : flag("--app") ? (flag("--learned") ? "app+learned" + (option("--reading-model") ? `:${JSON.parse(readFileSync(join(option("--reading-model"), "model.json"), "utf8")).run}` : "") : "app") + (option("--cutout-model") ? `:${JSON.parse(readFileSync(join(option("--cutout-model"), "model.json"), "utf8")).run}` : "") : "full")) + (flag("--occlude") ? ":occluded" : "") + (flag("--browser-decode") ? ":browser" : "") + (SET === "main" ? "" : `@${SET}`);
 // --learned (with --app): the learned reading's tilt as the fit's start, exactly as the page
 // does it, with the exported model (app/models/reading) run in JavaScript.
 const learnedNet = flag("--learned") ? (() => {
@@ -204,9 +206,9 @@ const rows = [];
 for (const g of mugs) {
   if (only.length && !only.includes(g.id)) continue;
   const photo = join(GOLD, g.photo);
-  const [w0, h0] = execFileSync("magick", ["identify", "-auto-orient", "-format", "%w %h", photo]).toString().split(" ").map(Number);
-  const [W, H] = fitToWorkSize(w0, h0);
-  const rgba = decode(photo, W, H);
+  const browser = flag("--browser-decode") ? browserRgba(photo, mugs.map((m) => join(GOLD, m.photo))) : null;
+  const [W, H] = browser ? [browser.width, browser.height] : fitToWorkSize(...execFileSync("magick", ["identify", "-auto-orient", "-format", "%w %h", photo]).toString().split(" ").map(Number));
+  const rgba = browser ? browser.data : pageRgba(photo, W, H);
   const gold = Uint8Array.from(decode(join(GOLD, g.mask ?? join("masks", `${g.id}.png`)), W, H, true), (v) => (v > 127 ? 1 : 0));
   const skip = new Uint8Array(W * H);
   for (const [x0, y0, x1, y1] of g.ignore ?? []) for (let y = Math.floor(y0 * H); y < y1 * H; y++) for (let x = Math.floor(x0 * W); x < x1 * W; x++) skip[y * W + x] = 1;
