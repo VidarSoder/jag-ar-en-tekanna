@@ -8,10 +8,7 @@
     "marks": [
       {
         "what": "inner-rim-front",
-        "at": [
-          350,
-          325
-        ]
+        "at": [350, 325]
       }
     ],
     "set": "the owner's own photos (eval/handmade/own), mask made here",
@@ -21,7 +18,7 @@
   "realSize": {
     "heightMm": 96.3,
     "rimDiameterMm": 113,
-    "basis": "rim and foot measured by the owner with a tape; height derived from the fitted body (rim \u00d8 / height 1.173)"
+    "basis": "rim and foot measured by the owner with a tape; height derived from the fitted body (rim Ø / height 1.173)"
   },
   "measured": [
     {
@@ -40,68 +37,36 @@
     }
   ],
   "camera": {
-    "elevationDeg": 25.01894,
+    "elevationDeg": 25.09224,
     "azimuthDeg": -91.01284,
-    "rollDeg": -1.23277,
+    "rollDeg": -1.01785,
     "distance": 7.07542,
-    "scale": 280.44807,
-    "target": [
-      345.38104,
-      389.52795
-    ],
+    "scale": 279.42284,
+    "target": [345.33543, 388.38888],
     "targetHeight": 0.5
   },
   "body": {
     "outer": [
-      [
-        0.412,
-        0
-      ],
-      [
-        0.36004,
-        0.05
-      ],
-      [
-        0.3188,
-        0.15
-      ],
-      [
-        0.42862,
-        0.3
-      ],
-      [
-        0.49401,
-        0.5
-      ],
-      [
-        0.54983,
-        0.7
-      ],
-      [
-        0.57809,
-        0.85
-      ],
-      [
-        0.58665,
-        1
-      ]
+      [0.235, 0],
+      [0.28405, 0.04],
+      [0.30025, 0.1],
+      [0.37131, 0.2],
+      [0.41986, 0.3],
+      [0.49603, 0.5],
+      [0.54775, 0.7],
+      [0.5782, 0.85],
+      [0.58589, 1]
     ],
     "wall": [
-      [
-        0,
-        0.045
-      ],
-      [
-        1,
-        0.03
-      ]
+      [0, 0.045],
+      [1, 0.03]
     ],
     "lip": {
       "shape": "rounded",
       "squareness": 2.2
     },
     "base": {
-      "edge": 0.09,
+      "edge": 0.03,
       "footWidth": 0.05,
       "recess": 0.015,
       "footEdge": 0.01
@@ -114,30 +79,12 @@
   "handle": {
     "kind": "c",
     "path": [
-      [
-        0.57503,
-        0.82735
-      ],
-      [
-        0.76833,
-        0.83871
-      ],
-      [
-        0.85769,
-        0.79706
-      ],
-      [
-        0.90093,
-        0.68707
-      ],
-      [
-        0.75644,
-        0.5137
-      ],
-      [
-        0.44975,
-        0.34698
-      ]
+      [0.57503, 0.82735],
+      [0.76833, 0.83871],
+      [0.85769, 0.79706],
+      [0.90093, 0.68707],
+      [0.75644, 0.5137],
+      [0.44975, 0.34698]
     ],
     "section": [
       {
@@ -180,12 +127,13 @@
     }
   },
   "notes": [
+    "Lower body smooth (2026-10-28, the owner: the cup curves smoothly into its foot, no step): the bowl narrows evenly to a foot about 45 mm across with a 0.03 rounding, then fitted to the outline (IoU 96.4 %, mean edge 1.9 px; the stepped foot from the 65 mm tape reading gave 96.1 %, 2.7 px). The 65 mm was most likely the unglazed ring's outer edge or the saucer seat, not where the bowl meets the foot.",
     "Body shared with own-aubergine-a; camera (tilt 25 degrees, 7.1 heights) and handle path fitted here."
   ],
   "doubts": [
-    "The side view puts the lower body narrower than the 65 mm foot measured from below; the model's step-out foot reconciles them but may not be the real shape. Diameter just above the foot would settle it.",
     "Height (97.4 mm) is derived, not measured.",
     "The mask's base edge is in dark shadow (hand-cut).",
-    "Handle width across its plane (12 mm at this scale) assumed."
+    "Handle width across its plane (12 mm at this scale) assumed.",
+    "The foot's diameter (~45 mm) comes from the outline; the owner's 65 mm tape reading is not used."
   ]
 }

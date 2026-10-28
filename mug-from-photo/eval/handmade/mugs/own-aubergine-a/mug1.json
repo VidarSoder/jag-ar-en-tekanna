@@ -4,29 +4,29 @@
     "schema": "mug/1",
     "body": {
       "profile": [
-        0.412,
-        0.3486,
-        0.3202,
-        0.3414,
-        0.4041,
-        0.4443,
-        0.467,
-        0.4846,
-        0.5041,
-        0.5237,
-        0.5417,
-        0.5574,
-        0.5706,
-        0.5799,
-        0.5839,
-        0.5867
+        0.235,
+        0.2935,
+        0.3208,
+        0.3713,
+        0.4053,
+        0.434,
+        0.4608,
+        0.485,
+        0.5062,
+        0.5241,
+        0.5401,
+        0.5555,
+        0.57,
+        0.5801,
+        0.5837,
+        0.5859
       ],
       "wall": 0.0375,
       "floor": 0.08,
       "lip": "rounded",
       "foot": {
         "recess": 0.015,
-        "ring": 0.1214
+        "ring": 0.2128
       }
     },
     "handle": {
@@ -37,24 +37,24 @@
           0.8389
         ],
         [
-          0.2034,
+          0.2032,
           0.8487
         ],
         [
-          0.3545,
-          0.6977
+          0.3566,
+          0.6978
         ],
         [
-          0.2927,
-          0.5263
+          0.2906,
+          0.5264
         ],
         [
-          0.1646,
-          0.3971
+          0.171,
+          0.3976
         ],
         [
           0,
-          0.3055
+          0.3056
         ]
       ],
       "thickness": 0.0986,
@@ -70,7 +70,7 @@
   },
   "lost": [
     "wall thickness varies with height; mug/1 has one value",
-    "base edge radius 0.09: mug/1's builder uses a fixed chamfer",
+    "base edge radius 0.03: mug/1's builder uses a fixed chamfer",
     "unglazed base colour",
     "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
     "handle thickness and width vary along the handle: mug/1 has one of each",

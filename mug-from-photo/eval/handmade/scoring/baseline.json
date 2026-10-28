@@ -1,19 +1,19 @@
 {
  "about": "The app's reading (read-mug.js, shipped cut-out model) scored against the hand-made references: scoring/score-app.mjs --record.",
- "run": "2026-10-28T07:07:34.734Z",
- "commit": "69a5044",
+ "run": "2026-10-28T09:34:25.960Z",
+ "commit": "dab749d",
  "summary": {
   "mugs": 15,
   "read": 15,
   "meanIou": 0.9405,
-  "meanRefIou": 0.9737,
-  "meanIouVsReference": 0.9374,
-  "meanTiltError": 4.45,
-  "meanProfileError": 0.0883,
-  "meanProfileBias": 0.0288,
+  "meanRefIou": 0.9744,
+  "meanIouVsReference": 0.9377,
+  "meanTiltError": 4.4507,
+  "meanProfileError": 0.0868,
+  "meanProfileBias": 0.0309,
   "meanTaper": {
    "app": 0.7165,
-   "ref": 0.7441
+   "ref": 0.704
   },
   "handleSideRight": 14,
   "meanHandlePathError": 0.0702,
@@ -31,7 +31,7 @@
    "id": "moomin-stripes-a",
    "status": "mug",
    "method": "hinted",
-   "ms": 594,
+   "ms": 224,
    "refIou": 0.9667,
    "tilt": {
     "app": 21.75,
@@ -151,7 +151,7 @@
    "id": "moomin-grass-green",
    "status": "mug",
    "method": "given",
-   "ms": 4320,
+   "ms": 2105,
    "refIou": 0.975,
    "tilt": {
     "app": 0.02,
@@ -268,7 +268,7 @@
    "id": "ibm",
    "status": "mug",
    "method": "hinted",
-   "ms": 1465,
+   "ms": 950,
    "refIou": 0.9715,
    "tilt": {
     "app": 9.24,
@@ -388,7 +388,7 @@
    "id": "white-signature",
    "status": "mug",
    "method": "given",
-   "ms": 1983,
+   "ms": 1212,
    "refIou": 0.9819,
    "tilt": {
     "app": 11.65,
@@ -505,7 +505,7 @@
    "id": "mustard-tall",
    "status": "mug",
    "method": "hinted",
-   "ms": 999,
+   "ms": 549,
    "refIou": 0.9803,
    "tilt": {
     "app": 10.37,
@@ -625,7 +625,7 @@
    "id": "diner-shadow",
    "status": "mug",
    "method": "hinted",
-   "ms": 459,
+   "ms": 223,
    "refIou": 0.9795,
    "tilt": {
     "app": 19.1,
@@ -745,7 +745,7 @@
    "id": "enamel-blue-rim",
    "status": "mug",
    "method": "hinted",
-   "ms": 1574,
+   "ms": 814,
    "refIou": 0.9867,
    "tilt": {
     "app": 31.04,
@@ -865,7 +865,7 @@
    "id": "brown-square-handle",
    "status": "mug",
    "method": "hinted",
-   "ms": 980,
+   "ms": 579,
    "refIou": 0.9685,
    "tilt": {
     "app": 11.51,
@@ -985,7 +985,7 @@
    "id": "blue-high-angle",
    "status": "mug",
    "method": "hinted",
-   "ms": 1318,
+   "ms": 895,
    "refIou": 0.969,
    "tilt": {
     "app": 41.4,
@@ -1105,7 +1105,7 @@
    "id": "white-on-white",
    "status": "mug",
    "method": "hinted",
-   "ms": 1875,
+   "ms": 1078,
    "refIou": 0.976,
    "tilt": {
     "app": 32.4,
@@ -1225,7 +1225,7 @@
    "id": "own-beige",
    "status": "mug",
    "method": "hinted",
-   "ms": 841,
+   "ms": 500,
    "refIou": 0.9715,
    "tilt": {
     "app": 19.37,
@@ -1345,7 +1345,7 @@
    "id": "own-blue-band",
    "status": "mug",
    "method": "hinted",
-   "ms": 905,
+   "ms": 494,
    "refIou": 0.9693,
    "tilt": {
     "app": 28.07,
@@ -1465,12 +1465,12 @@
    "id": "own-aubergine-a",
    "status": "mug",
    "method": "hinted",
-   "ms": 921,
-   "refIou": 0.9596,
+   "ms": 540,
+   "refIou": 0.9645,
    "tilt": {
     "app": 28.64,
-    "ref": 24.05,
-    "error": 4.59
+    "ref": 23.96,
+    "error": 4.68
    },
    "camera": {
     "front": {
@@ -1484,11 +1484,11 @@
     "baseY": 301.2
    },
    "profile": {
-    "error": 0.1191,
-    "bias": 0.0959,
+    "error": 0.1114,
+    "bias": 0.1114,
     "appTaper": 0.39,
-    "refTaper": 0.702,
-    "widthError": 0.2024,
+    "refTaper": 0.401,
+    "widthError": 0.204,
     "app": [
      0.2748,
      0.3201,
@@ -1508,22 +1508,22 @@
      0.7054
     ],
     "ref": [
-     0.412,
-     0.3486,
-     0.3202,
-     0.3414,
-     0.4041,
-     0.4443,
-     0.467,
-     0.4846,
-     0.5041,
-     0.5237,
-     0.5417,
-     0.5574,
-     0.5706,
-     0.5799,
-     0.5839,
-     0.5867
+     0.235,
+     0.2935,
+     0.3208,
+     0.3713,
+     0.4053,
+     0.434,
+     0.4608,
+     0.485,
+     0.5062,
+     0.5241,
+     0.5401,
+     0.5555,
+     0.57,
+     0.5801,
+     0.5837,
+     0.5859
     ]
    },
    "handle": {
@@ -1579,18 +1579,18 @@
     }
    },
    "iou": 0.9554,
-   "iouVsReference": 0.9561
+   "iouVsReference": 0.9516
   },
   {
    "id": "own-aubergine-b",
    "status": "mug",
    "method": "hinted",
-   "ms": 724,
-   "refIou": 0.9607,
+   "ms": 411,
+   "refIou": 0.9669,
    "tilt": {
     "app": 25.51,
-    "ref": 25.02,
-    "error": 0.5
+    "ref": 25.09,
+    "error": 0.42
    },
    "camera": {
     "front": {
@@ -1604,11 +1604,11 @@
     "baseY": 289.7
    },
    "profile": {
-    "error": 0.0383,
-    "bias": 0.0076,
+    "error": 0.0234,
+    "bias": 0.023,
     "appTaper": 0.428,
-    "refTaper": 0.702,
-    "widthError": 0.0084,
+    "refTaper": 0.401,
+    "widthError": 0.0097,
     "app": [
      0.2524,
      0.3003,
@@ -1628,22 +1628,22 @@
      0.59
     ],
     "ref": [
-     0.412,
-     0.3486,
-     0.3202,
-     0.3414,
-     0.4041,
-     0.4443,
-     0.467,
-     0.4846,
-     0.5041,
-     0.5237,
-     0.5417,
-     0.5574,
-     0.5706,
-     0.5799,
-     0.5839,
-     0.5867
+     0.235,
+     0.2935,
+     0.3208,
+     0.3713,
+     0.4053,
+     0.434,
+     0.4608,
+     0.485,
+     0.5062,
+     0.5241,
+     0.5401,
+     0.5555,
+     0.57,
+     0.5801,
+     0.5837,
+     0.5859
     ]
    },
    "handle": {
@@ -1699,13 +1699,13 @@
     }
    },
    "iou": 0.9505,
-   "iouVsReference": 0.9462
+   "iouVsReference": 0.955
   },
   {
    "id": "own-swedish-grace",
    "status": "mug",
    "method": "hinted",
-   "ms": 386,
+   "ms": 187,
    "refIou": 0.989,
    "tilt": {
     "app": 22.5,
