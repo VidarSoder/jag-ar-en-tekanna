@@ -7,18 +7,10 @@
 // model's size), and the outputs back in photo coordinates; and the network in plain
 // JavaScript, for the tests and the gold harness (the page runs it on the GPU, reading-gpu.js).
 
-import { layers } from "./cutout-net.js";
+import { layers, modelWeights } from "./cutout-net.js";
 
 // model.bin as float32, from float16 if the graph says so.
-export function readingWeights(graph, buffer) {
-  if (graph.dtype !== "float16") return new Float32Array(buffer);
-  const half = new Uint16Array(buffer), out = new Float32Array(half.length);
-  for (let i = 0; i < half.length; i++) {
-    const h = half[i], sign = h & 0x8000 ? -1 : 1, e = (h >> 10) & 0x1f, m = h & 0x3ff;
-    out[i] = sign * (e === 0 ? m * 2 ** -24 : e === 31 ? (m ? NaN : Infinity) : (1 + m / 1024) * 2 ** (e - 15));
-  }
-  return out;
-}
+export const readingWeights = (graph, buffer) => modelWeights(graph, buffer);
 
 // The model's input for an image (RGBA, any size) and its cut-out (0/1 per pixel): 4×S×S
 // in 0..1, made as eval-reading.py makes it with PIL: the photo pasted into a square at

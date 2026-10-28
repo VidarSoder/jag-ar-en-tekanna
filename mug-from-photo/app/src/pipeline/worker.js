@@ -4,7 +4,7 @@
 
 import { readMug } from "../reading/read-mug.js";
 import { MIN_CUTOUT_FOR_OWN, cutoutShare, readPhoto, readWithCutoutAsync } from "../reading/photo-reader.js";
-import { createCutoutNet, cutOutAsync } from "../reading/cutout-net.js";
+import { createCutoutNet, cutOutAsync, modelWeights } from "../reading/cutout-net.js";
 import { createCutoutGpu, createReadingGpu } from "../reading/cutout-gpu.js";
 import { readingInput, readingResult, readingWeights } from "../reading/reading-net.js";
 import { buildMesh } from "../building/mesh.js";
@@ -30,7 +30,7 @@ const cutoutNet = (async () => {
       fetch(new URL("model.json", base)).then((r) => r.json()),
       fetch(new URL("model.bin", base)).then((r) => r.arrayBuffer()),
     ]);
-    const weights = new Float32Array(bin);
+    const weights = modelWeights(graph, bin);
     cutoutRun = graph.run ?? null;
     gpuNet = await createCutoutGpu(graph, weights);
     // Compile the shaders now, on a blank picture, so the first photo doesn't wait for it.

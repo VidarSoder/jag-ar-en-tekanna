@@ -40,7 +40,7 @@ import torch.nn.functional as F
 from PIL import Image
 from scipy import ndimage
 
-from model import INPUT, CutoutNet
+from model import INPUT, CutoutNet, load_run
 
 HERE = Path(__file__).resolve().parent
 GOLD = HERE.parent / "eval" / "gold"
@@ -232,6 +232,7 @@ def main():
                     "the channels-last backward pass wrong, by up to 10^5 in the decoder, and the run collapses")
     ap.add_argument("--occlude", type=float, default=0.0, help="share of each batch with something painted in front of the mug")
     ap.add_argument("--init", default="", help="start from this run's weights (runs/<name>/model.pt)")
+    ap.add_argument("--backbone", default="mnv3s", choices=["mnv3s", "mnv3l"], help="the encoder (model.py BACKBONES); --init must have the same")
     ap.add_argument("--resume", action="store_true", help="carry on from runs/<name>/checkpoint.pt if there is one")
     args = ap.parse_args()
     timings, t0 = {}, time.time()
@@ -274,7 +275,7 @@ def main():
     timings["data"] = round(time.time() - t0, 1)
     print(f"{len(manifest)} training photos, {len(scenes)} synthetic ({n_synth} per batch), {len(gold)} gold; data ready in {timings['data']} s on {dev}", flush=True)
 
-    net = CutoutNet()
+    net = CutoutNet(backbone=args.backbone)
     if args.init:
         net.load_state_dict(torch.load(HERE / "runs" / args.init / "model.pt", map_location="cpu"))
     layout = torch.contiguous_format if args.contiguous else torch.channels_last

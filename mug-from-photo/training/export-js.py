@@ -3,7 +3,7 @@ into the convolutions) and the weights as one float32 file, read by
 app/src/reading/cutout-net.js. Also writes a reference input and output, so a test can
 check that the JavaScript gives the same answer as PyTorch.
 
-    mug-from-photo/training/.venv/bin/python mug-from-photo/training/export-js.py <run name> [--out <dir>]
+    mug-from-photo/training/.venv/bin/python mug-from-photo/training/export-js.py <run name> [--out <dir>] [--half]
 
 --out writes the model somewhere else (a trial, scored with eval/run-gold.mjs --app
 --cutout-model <dir>) and leaves the shipped model and the test's reference alone.
@@ -19,10 +19,11 @@ import torch
 import torch.nn as nn
 from torchvision.ops.misc import Conv2dNormActivation, SqueezeExcitation
 
-from model import CutoutNet
+from model import CutoutNet, load_run
 
 HERE = Path(__file__).resolve().parent
 APP_MODEL = HERE.parent / "app" / "models" / "cutout"
+HALF = "--half" in sys.argv  # weights as float16: half the download, logits within about 0.05
 REFERENCE = HERE.parent / "tests" / "fixtures" / "cutout-reference.json"
 
 
@@ -85,12 +86,11 @@ def separable(seq, w):
 def main():
     name = sys.argv[1]
     out = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else APP_MODEL
-    net = CutoutNet(pretrained=False)
-    net.load_state_dict(torch.load(HERE / "runs" / name / "model.pt", map_location="cpu"))
+    net = load_run(HERE / "runs" / name)
     net.eval()
     w = Writer()
     graph = {
-        "format": "cutout-net/1", "run": name, "input": 256,
+        "format": "cutout-net/1", "run": name, "input": 256, "dtype": "float16" if HALF else "float32",
         "mean": net.mean.view(-1).tolist(), "std": net.std.view(-1).tolist(),
         "encoder": {"s2": stage(net.s2, w), "s4": stage(net.s4, w), "s8": stage(net.s8, w), "s16": stage(net.s16, w)},
         "decoder": {"up16": separable(net.up16, w), "up8": separable(net.up8, w), "up4": separable(net.up4, w), "up2": separable(net.up2, w)},
@@ -98,7 +98,7 @@ def main():
     }
     out.mkdir(parents=True, exist_ok=True)
     (out / "model.json").write_text(json.dumps(graph))
-    np.concatenate(w.chunks).astype("<f4").tofile(out / "model.bin")
+    np.concatenate(w.chunks).astype("<f2" if HALF else "<f4").tofile(out / "model.bin")
     if out != APP_MODEL:
         print(f"{out / 'model.bin'}: {(out / 'model.bin').stat().st_size / 1e6:.2f} MB (a trial: the shipped model is unchanged)")
         return

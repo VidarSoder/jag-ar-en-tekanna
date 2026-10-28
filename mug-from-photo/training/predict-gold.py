@@ -13,7 +13,7 @@ import torch
 import torch.nn.functional as F
 from PIL import Image
 
-from model import INPUT, CutoutNet
+from model import INPUT, CutoutNet, load_run
 
 HERE = Path(__file__).resolve().parent
 GOLD = HERE.parent / "eval" / "gold"
@@ -36,8 +36,7 @@ def predict(net, img):
 
 def main():
     name = sys.argv[1]
-    net = CutoutNet(pretrained=False)
-    net.load_state_dict(torch.load(HERE / "runs" / name / "model.pt", map_location="cpu"))
+    net = load_run(HERE / "runs" / name)
     net.eval()
     out = HERE.parent / "eval" / "out" / f"cutouts-{name}"
     out.mkdir(parents=True, exist_ok=True)

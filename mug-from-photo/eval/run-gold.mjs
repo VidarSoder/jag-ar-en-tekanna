@@ -41,7 +41,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readPhoto, readWithCutout, fitToWorkSize } from "../app/src/reading/photo-reader.js";
 import { readMug } from "../app/src/reading/read-mug.js";
-import { createCutoutNet, cutOut } from "../app/src/reading/cutout-net.js";
+import { createCutoutNet, cutOut, modelWeightsOf } from "../app/src/reading/cutout-net.js";
 import { drawOutline } from "../app/src/reading/body-fit.js";
 import { createReadingNet, readingInput, readingResult, readingWeights } from "../app/src/reading/reading-net.js";
 
@@ -68,7 +68,7 @@ const learnedNet = flag("--learned") ? (() => {
 const appNet = flag("--app") ? (() => {
   const model = option("--cutout-model") ?? join(HERE, "..", "app", "models", "cutout");
   const bin = readFileSync(join(model, "model.bin"));
-  return createCutoutNet(JSON.parse(readFileSync(join(model, "model.json"), "utf8")), new Float32Array(bin.buffer, bin.byteOffset, bin.length / 4));
+  return (() => { const g = JSON.parse(readFileSync(join(model, "model.json"), "utf8")); return createCutoutNet(g, modelWeightsOf(g, bin)); })();
 })() : null;
 const { mugs } = JSON.parse(readFileSync(join(GOLD, "gold.json"), "utf8"));
 

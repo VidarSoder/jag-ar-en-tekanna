@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { createCutoutNet, cutOut } from "../app/src/reading/cutout-net.js";
+import { createCutoutNet, cutOut, modelWeightsOf } from "../app/src/reading/cutout-net.js";
 
 const model = new URL("../app/models/cutout/", import.meta.url);
 const reference = new URL("./fixtures/cutout-reference.json", import.meta.url);
@@ -10,7 +10,7 @@ const ready = existsSync(new URL("model.json", model)) && existsSync(reference);
 function load() {
   const graph = JSON.parse(readFileSync(new URL("model.json", model), "utf8"));
   const bin = readFileSync(new URL("model.bin", model));
-  return createCutoutNet(graph, new Float32Array(bin.buffer, bin.byteOffset, bin.length / 4));
+  return createCutoutNet(graph, modelWeightsOf(graph, bin));
 }
 
 const floats = (b64) => { const b = Buffer.from(b64, "base64"); return new Float32Array(b.buffer, b.byteOffset, b.length / 4); };
@@ -22,7 +22,9 @@ test("the JavaScript cut-out model gives PyTorch's answer", { skip: !ready && "n
   const theirs = floats(ref.logits);
   let worst = 0;
   for (let i = 0; i < theirs.length; i++) worst = Math.max(worst, Math.abs(ours[i] - theirs[i]));
-  assert.ok(worst < 1e-3, `largest difference in the logits: ${worst}`);
+  // Half-precision weights (graph.dtype float16) round to about 1e-3 each: the logits then agree to about 0.05.
+  const graph = JSON.parse(readFileSync(new URL("model.json", model), "utf8"));
+  assert.ok(worst < (graph.dtype === "float16" ? 0.05 : 1e-3), `largest difference in the logits: ${worst}`);
 });
 
 test("cutOut returns a mask the size of the photo", { skip: !ready && "no exported model yet" }, () => {

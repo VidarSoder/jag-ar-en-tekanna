@@ -28,7 +28,7 @@ import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { readMug } from "../../../app/src/reading/read-mug.js";
 import { trustedCamera } from "../../../app/src/capture/load-photo.js";
-import { createCutoutNet, cutOut } from "../../../app/src/reading/cutout-net.js";
+import { createCutoutNet, cutOut, modelWeightsOf } from "../../../app/src/reading/cutout-net.js";
 import { createReadingNet, readingInput, readingResult, readingWeights } from "../../../app/src/reading/reading-net.js";
 import { fitToWorkSize } from "../../../app/src/reading/photo-reader.js";
 import { browserRgba } from "../../browser-decode.mjs";
@@ -48,7 +48,7 @@ const ids = named.length ? named : IDS;
 // --cutout-model <dir>: a trial cut-out (training/export-js.py <run> --out <dir>) instead of the shipped one.
 const model = args.includes("--cutout-model") ? args[args.indexOf("--cutout-model") + 1] : join(PART, "app", "models", "cutout");
 const bin = readFileSync(join(model, "model.bin"));
-const net = createCutoutNet(JSON.parse(readFileSync(join(model, "model.json"), "utf8")), new Float32Array(bin.buffer, bin.byteOffset, bin.length / 4));
+const net = (() => { const g = JSON.parse(readFileSync(join(model, "model.json"), "utf8")); return createCutoutNet(g, modelWeightsOf(g, bin)); })();
 // --learned: the learned reading's tilt as the fit's start, as the page does it (app/models/reading,
 // or --reading-model <dir>: a trial from training/export-reading.py <run> --out <dir>).
 const learned = args.includes("--learned") ? (() => {

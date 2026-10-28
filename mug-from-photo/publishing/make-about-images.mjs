@@ -12,7 +12,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fitToWorkSize } from "../app/src/reading/photo-reader.js";
 import { readMug } from "../app/src/reading/read-mug.js";
-import { createCutoutNet } from "../app/src/reading/cutout-net.js";
+import { createCutoutNet, modelWeightsOf } from "../app/src/reading/cutout-net.js";
 import { drawOutline } from "../app/src/reading/body-fit.js";
 import { buildMesh } from "../app/src/building/mesh.js";
 
@@ -29,7 +29,7 @@ const [W, H] = fitToWorkSize(w0, h0);
 const raw = execFileSync("magick", [photoPath, "-auto-orient", "-resize", `${W}x${H}!`, "-depth", "8", "rgba:-"], { maxBuffer: 1 << 26 });
 const photo = new Uint8ClampedArray(raw.buffer, raw.byteOffset, raw.length);
 const bin = readFileSync(join(APP, "models/cutout/model.bin"));
-const net = createCutoutNet(JSON.parse(readFileSync(join(APP, "models/cutout/model.json"), "utf8")), new Float32Array(bin.buffer, bin.byteOffset, bin.length / 4));
+const net = (() => { const g = JSON.parse(readFileSync(join(APP, "models/cutout/model.json"), "utf8")); return createCutoutNet(g, modelWeightsOf(g, bin)); })();
 const reading = readMug({ width: W, height: H, data: photo }, net);
 if (reading.status !== "mug") throw new Error(`${ID} is not read as a mug: ${reading.message}`);
 const { camera: c, mug, mask } = reading;

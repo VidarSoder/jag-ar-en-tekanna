@@ -11,7 +11,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createCutoutNet, cutOut } from "../app/src/reading/cutout-net.js";
+import { createCutoutNet, cutOut, modelWeightsOf } from "../app/src/reading/cutout-net.js";
 import { createReadingNet, readingInput, readingResult, readingWeights } from "../app/src/reading/reading-net.js";
 import { fitToWorkSize } from "../app/src/reading/photo-reader.js";
 import { readMug } from "../app/src/reading/read-mug.js";
@@ -26,7 +26,7 @@ const LIMITS = { taper: 1 / 6, aspect: 1 / 6, tilt: 8 };
 
 const cdir = option("--cutout-model") ?? join(APP, "models", "cutout"), cbin = readFileSync(join(cdir, "model.bin"));
 const cgraph = JSON.parse(readFileSync(join(cdir, "model.json"), "utf8"));
-const net = createCutoutNet(cgraph, new Float32Array(cbin.buffer, cbin.byteOffset, cbin.length / 4));
+const net = createCutoutNet(cgraph, modelWeightsOf(cgraph, cbin));
 const rdir = join(APP, "models", "reading"), rgraph = JSON.parse(readFileSync(join(rdir, "model.json"), "utf8")), rbin = readFileSync(join(rdir, "model.bin"));
 const rnet = createReadingNet(rgraph, readingWeights(rgraph, rbin.buffer.slice(rbin.byteOffset, rbin.byteOffset + rbin.length)));
 const overlays = option("--overlays");

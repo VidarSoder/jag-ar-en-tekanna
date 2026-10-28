@@ -6,6 +6,20 @@
 // by training/export-js.py; tests/cutout-net.test.mjs checks this gives PyTorch's answer.
 // Tensors are { c, h, w, data: Float32Array } in channel, row, column order.
 
+// A model's weights as floats, from its .bin: float32 as stored, or float16 (half the download)
+// widened here. graph.dtype says which; the reading model uses the same.
+export function modelWeights(graph, buffer) {
+  if (graph.dtype !== "float16") return new Float32Array(buffer);
+  const half = new Uint16Array(buffer), out = new Float32Array(half.length);
+  for (let i = 0; i < half.length; i++) {
+    const h = half[i], sign = h & 0x8000 ? -1 : 1, e = (h >> 10) & 0x1f, m = h & 0x3ff;
+    out[i] = sign * (e === 0 ? m * 2 ** -24 : e === 31 ? (m ? NaN : Infinity) : (1 + m / 1024) * 2 ** (e - 15));
+  }
+  return out;
+}
+// The same from a Node Buffer (the harnesses).
+export const modelWeightsOf = (graph, bin) => modelWeights(graph, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.length));
+
 export function createCutoutNet(graph, weights) {
   const W = (ref) => weights.subarray(ref[0], ref[0] + ref[1]);
 
