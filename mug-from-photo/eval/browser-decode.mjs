@@ -40,11 +40,21 @@ export function browserRgba(path, all = [path]) {
 // (which matches the canvas's drawImage) to the intermediate size, then shrink.js. Within a
 // level or so of what browserRgba gives (the JPEG decoders differ by that much).
 export function pageRgba(path, W, H) {
-  const [w0, h0] = execFileSync("magick", ["identify", "-auto-orient", "-format", "%w %h", path]).toString().trim().split(" ").map(Number);
+  const [w0, h0] = photoSize(path);
   const [w1, h1] = W > intermediateSize(w0, h0)[0] ? [w0, h0] : intermediateSize(w0, h0); // (larger work sizes than the page's: from the photo itself)
-  const big = execFileSync("magick", [path, "-auto-orient", ...(w1 === w0 && h1 === h0 ? [] : ["-interpolate", "bilinear", "-interpolative-resize", `${w1}x${h1}!`]), "-depth", "8", "rgba:-"], { maxBuffer: 1 << 28 });
+  const big = PIL ? pil(["rgba", path, w1, h1])
+    : execFileSync("magick", [path, "-auto-orient", ...(w1 === w0 && h1 === h0 ? [] : ["-interpolate", "bilinear", "-interpolative-resize", `${w1}x${h1}!`]), "-depth", "8", "rgba:-"], { maxBuffer: 1 << 28 });
   return shrinkRgba(big, w1, h1, W, H);
 }
+
+// Without ImageMagick (DECODE_WITH=pil, the MacBook Pro): the same calls done by Pillow
+// (pil-decode.py), within a level or so; for checks, not for recorded scores.
+const PIL = process.env.DECODE_WITH === "pil" ? process.env.PIL_PYTHON ?? "python3" : null;
+const pil = (args) => execFileSync(PIL, [join(HERE, "pil-decode.py"), ...args.map(String)], { maxBuffer: 1 << 28 });
+// A photo's size, upright.
+export const photoSize = (path) => (PIL ? pil(["size", path]) : execFileSync("magick", ["identify", "-auto-orient", "-format", "%w %h", path])).toString().trim().split(" ").map(Number);
+// An image (a mask) as 8-bit grey, resized to W×H.
+export const grayResized = (path, W, H) => (PIL ? pil(["gray", path, W, H]) : execFileSync("magick", [path, "-resize", `${W}x${H}!`, "-depth", "8", "gray:-"], { maxBuffer: 1 << 26 }));
 
 async function main(paths) {
   const port = 8900 + Math.floor(Math.random() * 100);

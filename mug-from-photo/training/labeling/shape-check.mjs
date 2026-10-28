@@ -5,13 +5,12 @@
 // the cut-out the wrong thing, so merge-teachers.py leaves it out.
 //
 //   node mug-from-photo/training/labeling/shape-check.mjs [--part i/n] [--ids a,b --out file]
-// writes labeling/shapes/<i>-of-<n>.json ({ id: { status, tilt, fitRms, message } }); parts run
+// (DECODE_WITH=pil where there is no ImageMagick, eval/pil-decode.py) writes labeling/shapes/<i>-of-<n>.json ({ id: { status, tilt, fitRms, message } }); parts run
 // side by side, and merge-teachers.py reads them all.
-import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { pageRgba } from "../../eval/browser-decode.mjs";
+import { grayResized, pageRgba, photoSize } from "../../eval/browser-decode.mjs";
 import { fitToWorkSize, readWithCutout } from "../../app/src/reading/photo-reader.js";
 import { createReadingNet, readingInput, readingResult, readingWeights } from "../../app/src/reading/reading-net.js";
 
@@ -30,9 +29,9 @@ const out = {};
 const started = Date.now();
 for (const [k, id] of ids.entries()) {
   const photo = join(TRAINING, "data", teachers[id].source, `${id}.jpg`);
-  const [W, H] = fitToWorkSize(...execFileSync("magick", ["identify", "-auto-orient", "-format", "%w %h", photo]).toString().split(" ").map(Number));
+  const [W, H] = fitToWorkSize(...photoSize(photo));
   const image = { width: W, height: H, data: pageRgba(photo, W, H) };
-  const gray = execFileSync("magick", [join(TRAINING, "data", "relabel", "combined", `${id}.png`), "-resize", `${W}x${H}!`, "-depth", "8", "gray:-"], { maxBuffer: 1 << 26 });
+  const gray = grayResized(join(TRAINING, "data", "relabel", "combined", `${id}.png`), W, H);
   const mask = Uint8Array.from(gray, (v) => (v > 127 ? 1 : 0));
   const hint = readingResult(graph, net.run(readingInput(graph.input, image, mask)), image);
   const r = readWithCutout(image, mask, { hint });
