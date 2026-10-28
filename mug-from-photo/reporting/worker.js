@@ -81,7 +81,7 @@ async function report(request, env) {
   const now = new Date();
   const id = `${now.toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "-")}-${hex(6)}`;
   const token = hex(16);
-  const record = { id, received: now.toISOString(), photo: false, ...body };
+  const record = { ...body, id, received: now.toISOString(), photoSent: false }; // ours last: a sender cannot set them
   await env.REPORTS.put(`fel/${id}`, JSON.stringify(record), { expirationTtl: REPORT_DAYS * DAY, metadata: { token: await sha256(token) } });
   return json({ id, token, photoDays: PHOTO_DAYS });
 }
@@ -94,7 +94,7 @@ async function savePhoto(request, env, id) {
   if (!TOKEN.test(token)) return json({ error: "token" }, 403);
   const { value: stored, metadata } = await env.REPORTS.getWithMetadata(`fel/${id}`, "json");
   if (!stored || !metadata?.token || metadata.token !== (await sha256(token))) return json({ error: "token" }, 403);
-  if (stored.photo || Date.now() - Date.parse(stored.received) > PHOTO_WINDOW) return json({ error: "closed" }, 409);
+  if (stored.photoSent || Date.now() - Date.parse(stored.received) > PHOTO_WINDOW) return json({ error: "closed" }, 409);
   const bytes = await bounded(request, MAX_PHOTO);
   if (bytes === null) return json({ error: "too large" }, 413);
   if (!jpegSize(bytes)) return json({ error: "not a photo" }, 400);
@@ -105,7 +105,7 @@ async function savePhoto(request, env, id) {
   if (today >= PHOTOS_PER_DAY) return json({ error: "full today" }, 503, { "retry-after": String(DAY) });
   await env.REPORTS.put(dayKey, String(today + 1), { expirationTtl: 2 * DAY });
   await env.REPORTS.put(`foto/${id}`, bytes, { expirationTtl: PHOTO_DAYS * DAY, metadata: { type: "image/jpeg" } });
-  await env.REPORTS.put(`fel/${id}`, JSON.stringify({ ...stored, photo: true }), { expirationTtl: REPORT_DAYS * DAY, metadata: { token: "used" } });
+  await env.REPORTS.put(`fel/${id}`, JSON.stringify({ ...stored, photoSent: true }), { expirationTtl: REPORT_DAYS * DAY, metadata: { token: "used" } });
   return json({ ok: true, deletedAfterDays: PHOTO_DAYS });
 }
 
