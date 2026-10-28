@@ -171,6 +171,14 @@ a { color: inherit; }
 .pill.round .off { opacity: 0; transition: opacity 0.12s; }
 .pill.round[aria-pressed="false"] .off { opacity: 1; }
 .pill.round[data-tip]::after { left: auto; right: 0; }
+/* Sharing to the gallery: a second round pill left of the print toggle, and its card (a notice:
+   centred over the stage, its texts the same length in every state, so it never resizes). */
+.pill.round.share { right: calc(14px + var(--save-w) + 8px + 32px + 8px); }
+.sharecard #share-text { height: 5.8em; } /* four lines, whatever the state says */
+.sharecard .share-row { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+.sharecard > * { justify-self: stretch; } /* full width, centred text: a shorter title moves nothing */
+.sharecard .share-row .pill { width: 8.5em; justify-content: center; }
+.sharecard small a { color: inherit; text-underline-offset: 2px; }
 .save .pill[data-tip]::after { left: auto; right: 0; }
 .save .pill:not([aria-disabled="true"])::after { display: none; } /* usable: the menu says it */
 /* Two downloads, with the photo's print or with the glaze colours only: a card that opens
@@ -283,9 +291,10 @@ body.dragging .work { box-shadow: inset 0 0 0 2px var(--ink); }
   .view { --save: 118px; }
   .save { top: 12px; bottom: auto; width: var(--save); }
   .pill.round { top: 12px; bottom: auto; right: calc(14px + var(--save) + 8px); }
+  .pill.round.share { right: calc(14px + var(--save) + 8px + 40px); }
   .save .pill { width: 100%; justify-content: center; padding: 0 10px 0 8px; }
   .save-options { top: 100%; bottom: auto; padding: 8px 0 0; transform: translateY(-6px); width: min(284px, calc(100vw - 48px)); }
-  .status { left: 12px; top: 12px; width: calc(100% - 12px - 14px - var(--save) - 8px - 40px); max-width: 260px; padding: 7px 10px 8px; column-gap: 6px; font-size: 12px; transform: translateY(-4px); }
+  .status { left: 12px; top: 12px; width: calc(100% - 12px - 14px - var(--save) - 8px - 80px); max-width: 260px; padding: 7px 10px 8px; column-gap: 6px; font-size: 12px; transform: translateY(-4px); }
   .status.on { transform: none; }
   .hint { display: none; }
   .spec strong { font-size: 26px; }
