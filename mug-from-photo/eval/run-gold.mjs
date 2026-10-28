@@ -91,12 +91,18 @@ export function renderSilhouette(reading, W, H) {
   if (mug.handle) {
     const rimY = c.baseY - c.heightPx * c.cosTilt, w = (y) => width[Math.min(Math.max(Math.round(y), 0), H - 1)];
     const pts = mug.handle.path.map(([out, h]) => { const y = c.baseY - h * (c.baseY - rimY); return [c.axis + c.handleSide * (w(y) + out * c.heightPx), y]; });
-    const r = (mug.handle.thickness * c.heightPx) / 2;
-    for (const [x0, y0] of catmull(pts, 24)) {
-      for (let y = Math.floor(y0 - r); y <= y0 + r; y++) for (let x = Math.floor(x0 - r); x <= x0 + r; x++) {
-        if (x >= 0 && y >= 0 && x < W && y < H && (x - x0) ** 2 + (y - y0) ** 2 <= r * r) sil[y * W + x] = 1;
+    // The tube as the camera sees it: as thick as the handle across it, and from above also some
+    // of its width (a level stretch shows thickness·cos tilt + width·sin tilt from top to bottom);
+    // the thickness along the handle where the reading measured it.
+    const along = mug.handle.thicknessAlong ?? mug.handle.path.map(() => mug.handle.thickness);
+    const samples = catmull(pts, 24), last = samples.length - 1;
+    samples.forEach(([x0, y0], i) => {
+      const u = (i / last) * (along.length - 1), k = Math.min(Math.floor(u), along.length - 2), t = along[k] + (u - k) * (along[k + 1] - along[k]);
+      const rx = (t * c.heightPx) / 2, ry = rx * c.cosTilt + ((mug.handle.width * c.heightPx) / 2) * Math.abs(c.sinTilt);
+      for (let y = Math.floor(y0 - ry); y <= y0 + ry; y++) for (let x = Math.floor(x0 - rx); x <= x0 + rx; x++) {
+        if (x >= 0 && y >= 0 && x < W && y < H && ((x - x0) / rx) ** 2 + ((y - y0) / ry) ** 2 <= 1) sil[y * W + x] = 1;
       }
-    }
+    });
   }
   return sil;
 }

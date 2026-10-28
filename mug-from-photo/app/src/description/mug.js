@@ -17,6 +17,8 @@
 //                             distance from the body's outer surface at height h; first and last have out = 0
 //     thickness: number,      in the handle's plane (how thick it looks from the side)
 //     width: number           across the handle plane (how wide it looks from the front)
+//     thicknessAlong?: [number, ...]  optional: the thickness at each path point (thicker at the joints,
+//                                    thinner on the loop); the tube follows it, `thickness` is its median
 //   },
 //   surface: { outside, inside, rim, handle: "#rrggbb", print: null | { image, wrap } }
 // }
@@ -78,6 +80,10 @@ export function validate(mug) {
     }
     inRange(errors, "handle.thickness", h?.thickness, RANGES.handleThickness);
     inRange(errors, "handle.width", h?.width, RANGES.handleWidth);
+    if (h?.thicknessAlong !== undefined) {
+      if (!Array.isArray(h.thicknessAlong) || h.thicknessAlong.length !== h.path?.length) errors.push("handle.thicknessAlong must have one value per path point");
+      else h.thicknessAlong.forEach((t, i) => inRange(errors, `handle.thicknessAlong[${i}]`, t, RANGES.handleThickness));
+    }
   }
 
   const s = mug.surface || {};

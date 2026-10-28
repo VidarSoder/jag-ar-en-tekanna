@@ -70,7 +70,8 @@ function buildAtScale(wasm, mug, s) {
   if (mug.handle) {
     const thickness = atLeast("handtagets tjocklek", mug.handle.thickness * s, MINIMUMS.handleThickness);
     const width = atLeast("handtagets bredd", mug.handle.width * s, MINIMUMS.handleWidth);
-    const tube = handleTube({ path: mug.handle.path, s, R, wall, thickness, width, strict: true });
+    const along = mug.handle.thicknessAlong?.map((v) => Math.max(v * s, MINIMUMS.handleThickness));
+    const tube = handleTube({ path: mug.handle.path, s, R, wall, thickness, width, along, strict: true });
     if (tube.eased) adjustments.push("handtagets snävaste böj mjukad för utskrift");
     let handle = keep(keep(new Manifold(new wasm.Mesh({ numProp: 3, vertProperties: tube.positions, triVerts: tube.indices }))).asOriginal());
     if (handle.volume() < 0) throw new Error("handtagsröret är inverterat");
@@ -164,8 +165,10 @@ function counterClockwise(points) {
 // A closed tube along the handle path, in the XZ plane on the +X side, ends sunk into the wall.
 // strict (the print solid): a bend tighter than the tube's half-thickness is an error, as the tube
 // would cross itself; for drawing it is drawn as it is (a cup is never refused for its handle).
-export function handleTube({ path, s, R, wall, thickness, width, strict = false }) {
-  const a = thickness / 2, b = width / 2;
+export function handleTube({ path, s, R, wall, thickness, width, along = null, strict = false }) {
+  // along: the thickness at each path point (mm), when the reading measured it; the tube's
+  // half-thickness follows it along the centre line (the ends and the bends keep to the thickest).
+  const a = (along ? Math.max(...along) : thickness) / 2, b = width / 2;
   // Each end keeps the tube's half-thickness clear of the base and the rim, and no part of the
   // handle goes below the table. An end where the wall steps in or out within its thickness
   // (a foot, a shoulder) moves along the wall, towards the middle, to where it is even:
@@ -210,6 +213,14 @@ export function handleTube({ path, s, R, wall, thickness, width, strict = false 
   }
   const positions = [], indices = [];
   const rings = centre.length;
+  // Each ring's half-thickness: the path points' thicknesses placed at their share of the path's
+  // length, read at each ring's share of the centre line's (the sunk ends belong to the ends).
+  const share = (pts2) => { const d = [0]; for (let i = 1; i < pts2.length; i++) d.push(d[i - 1] + Math.hypot(pts2[i][0] - pts2[i - 1][0], pts2[i][1] - pts2[i - 1][1])); return d.map((v) => v / d[d.length - 1]); };
+  const ringHalf = (() => {
+    if (!along) return centre.map(() => a);
+    const at = share(pts), u = share(centre);
+    return u.map((v) => { let k = 1; while (k < at.length - 1 && at[k] < v) k++; const f = Math.min(Math.max((v - at[k - 1]) / (at[k] - at[k - 1] || 1), 0), 1); return (along[k - 1] + f * (along[k] - along[k - 1])) / 2; });
+  })();
   for (let i = 0; i < rings; i++) {
     const prev = centre[Math.max(i - 1, 0)], next = centre[Math.min(i + 1, rings - 1)];
     let tx = next[0] - prev[0], tz = next[1] - prev[1];
@@ -218,7 +229,8 @@ export function handleTube({ path, s, R, wall, thickness, width, strict = false 
     const nx = -tz, nz = tx; // in-plane normal
     for (let k = 0; k < TUBE_SIDES; k++) {
       const t = (2 * Math.PI * k) / TUBE_SIDES;
-      positions.push(centre[i][0] + nx * a * Math.cos(t), b * Math.sin(t), centre[i][1] + nz * a * Math.cos(t));
+      const ai = ringHalf[i], bi = b * (ai / (thickness / 2));
+      positions.push(centre[i][0] + nx * ai * Math.cos(t), bi * Math.sin(t), centre[i][1] + nz * ai * Math.cos(t));
     }
   }
   const capStart = positions.length / 3;

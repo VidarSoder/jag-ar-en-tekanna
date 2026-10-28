@@ -74,7 +74,7 @@ function geometry(mug, s, shade) {
   const bodyVerts = positions.length / 3;
   if (mug.handle) {
     const thickness = mug.handle.thickness * s, width = mug.handle.width * s;
-    const tube = handleTube({ path: mug.handle.path, s, R, wall, thickness, width });
+    const tube = handleTube({ path: mug.handle.path, s, R, wall, thickness, width, along: mug.handle.thicknessAlong?.map((v) => v * s) });
     handle = { centre: tube.centre, a: thickness / 2, b: width / 2, tube };
     for (const v of tube.positions) positions.push(v);
     for (const v of tube.indices) indices.push(v + bodyVerts);
