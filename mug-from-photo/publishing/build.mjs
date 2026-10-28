@@ -29,7 +29,7 @@ execFileSync("npx", ["-y", ESBUILD, join(APP, "src/main.js"), join(APP, "src/pip
 
 // Both pages: their stylesheets inlined (minified), the page script pointed at its bundle.
 const minified = (file) => execFileSync("npx", ["-y", ESBUILD, join(APP, file), "--minify", "--log-level=warning"]).toString().trim().replaceAll("../fonts/", "fonts/");
-for (const page of ["index.html", "hur-funkar-det.html"]) {
+for (const page of ["index.html", "hur-funkar-det.html", "licenser.html"]) {
   let html = readFileSync(join(APP, page), "utf8")
     .replace(/^\s*<link rel="modulepreload"[^>]*>\n/gm, "")
     .replace(/<link rel="stylesheet" href="(src\/[a-z]+\.css)">\n?/g, (_, file) => `<style>${minified(file)}</style>`)

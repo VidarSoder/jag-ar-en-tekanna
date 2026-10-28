@@ -10,7 +10,10 @@ real-review.json. (Separate files, so collecting and labelling can run at the sa
 
 --source openverse labels only the Openverse photos DeepSeek's screening marked usable
 (labeling/screen.py), into data/openverse-masks/ and openverse-labels.json; --source own the
-owner's own photos (own-manifest.json), into data/own-masks/ and own-labels.json.
+owner's own photos (own-manifest.json), into data/own-masks/ and own-labels.json; --source
+openimages the Open Images crops (their people's masks stay; the teacher's go to
+data/openimages-teacher-masks/); --source mugdata the owner's MugData photos (collect-mugdata.py).
+--part i/n labels every n-th photo from the i-th, into <source>-labels.part<i>.json.
 
 The teacher runs in PyTorch on the GPU (MPS, half precision): ~9 s a photo in 0.5 GB. On
 the CPU (onnxruntime via rembg) it needed ~12 GB a photo and swapped; its masks and these
@@ -102,15 +105,22 @@ def flag(s):
 
 def main():
     source = sys.argv[sys.argv.index("--source") + 1] if "--source" in sys.argv else "real"
-    folder = {"real": "real", "openverse": "openverse", "own": "own"}[source]
+    folder = {"real": "real", "openverse": "openverse", "own": "own", "openimages": "openimages", "mugdata": "mugdata"}[source]
     manifest = json.loads((HERE / f"{source}-manifest.json").read_text())
     if source == "openverse":  # only what the screening found usable
         screens = [json.loads(l) for l in (HERE / "labeling" / "screens.jsonl").read_text().splitlines()]
         usable = {r["id"] for r in screens if r["source"] == source and (r["answer"] or {}).get("usable")}
         manifest = [m for m in manifest if m["id"] in usable]
     labels_path = HERE / f"{source}-labels.json"
+    # Open Images already has people's masks (coarse polygons) in openimages-masks/: the
+    # teacher's own go beside them, to replace them where the two agree.
+    masks = HERE / "data" / (f"{folder}-teacher-masks" if source == "openimages" else f"{folder}-masks")
+    # --part i/n: every n-th photo from the i-th, so two machines can share a source.
+    part = [int(v) for v in sys.argv[sys.argv.index("--part") + 1].split("/")] if "--part" in sys.argv else None
+    if part:
+        manifest = manifest[part[0]::part[1]]
+        labels_path = labels_path.with_name(f"{labels_path.stem}.part{part[0]}.json")
     labels = json.loads(labels_path.read_text()) if labels_path.exists() else {}
-    masks = HERE / "data" / f"{folder}-masks"
     masks.mkdir(parents=True, exist_ok=True)
     if source == "own" and "--clean" in sys.argv:  # the masks made before main_piece existed
         for m in manifest:

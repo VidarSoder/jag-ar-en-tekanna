@@ -34,6 +34,7 @@ Pages, GitHub Pages). `python3 dev-server.py` serves `app/` locally, `--dist` th
 ```
 mug-from-photo/
 ├── README.md
+├── LICENSES.md                 every licence: what ships with the page, what training uses (non-commercial is fine: SeeKopp is free)
 ├── docs/
 │   ├── gameplan.md             approach, phases, budgets, how we'll know it works
 │   ├── handoff.md              where the work stands and what is next: start here when picking it up
@@ -42,6 +43,7 @@ mug-from-photo/
 ├── app/                        the static site: open index.html through any web server
 │   ├── index.html              every text and box is here before any script runs
 │   ├── hur-funkar-det.html     how it works, with the numbers (made by publishing/make-about.mjs; never by hand)
+│   ├── licenser.html           privacy and every source's licence, from the footer (made by publishing/make-about.mjs)
 │   ├── fonts/                  Instrument Serif (OFL), cut down (publishing/make-fonts.sh)
 │   ├── icon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, manifest.webmanifest
 │   ├── og.jpg                  the share image, 1200×630 (made by publishing/make-icons.sh)

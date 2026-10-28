@@ -1,0 +1,41 @@
+# Licences of what SeeKopp uses
+
+SeeKopp is free and earns nothing, so it is non-commercial use. Material under licences that
+allow only non-commercial use may therefore be used too. Everything is credited here. Each
+photo's own author, licence and source sit in the manifests listed below.
+
+## Shipped with the page
+
+| What | Licence | Where |
+|---|---|---|
+| Instrument Serif (typeface) | SIL Open Font License 1.1 | `app/fonts/`, https://github.com/Instrument/instrument-serif |
+| manifold-3d 3.5.4 (the solid for 3MF/STL) | Apache 2.0 | `app/vendor/manifold-3d@3.5.4/LICENSE`, https://github.com/elalish/manifold |
+| The cut-out and reading models | ours; their backbone is MobileNetV3-Small with ImageNet weights from torchvision (BSD-3-Clause) | `app/models/` |
+| Example photos | per photo (CC0, public domain, CC BY, CC BY-SA) | `app/examples/manifest.json`, credited on the about page |
+| Moomin illustrations in two example photos | © Moomin Characters | shown for local testing |
+
+## Used for training and measuring (not shipped)
+
+| What | Licence | Where |
+|---|---|---|
+| Wikimedia Commons photos | CC0, public domain, CC BY, CC BY-SA, per photo | `training/real-manifest.json`, `eval/gold/gold.json` |
+| Openverse photos | per photo | `training/openverse-manifest.json` |
+| LVIS masks on COCO photos | masks CC BY 4.0; photos per Flickr licence | `training/collect-lvis.py`, `training/real-manifest.json` |
+| Open Images V7 masks and photos | masks CC BY 4.0; photos CC BY 2.0 | `training/openimages-manifest.json` |
+| PD12M, Megalith | CC0, Public Domain Mark | `training/mugdata-manifest.json` |
+| CommonCatalog | CC BY | `training/mugdata-manifest.json` |
+| Amazon Berkeley Objects | CC BY 4.0, credit Amazon.com | `training/mugdata-manifest.json` |
+| Objaverse, Toys4K, Google Scanned Objects meshes (cup wall profiles) | CC BY / MIT / CC BY 4.0 | `training/synth/profile-bank.json` |
+| YCB-Video rig photos and meshes | CC BY 4.0 | `eval/gold3d/` |
+| The owner's own photos | the owner's | `eval/handmade/own/`, `training/own-manifest.json` |
+
+## Tools used in training (not shipped)
+
+| What | Licence |
+|---|---|
+| PyTorch, torchvision | BSD-3-Clause |
+| timm (MobileNetV4-Conv-Small weights, trials) | Apache 2.0 |
+| BiRefNet, BiRefNet_HR (mask teachers) | MIT |
+| SAM 3, `mlx-community/sam3-8bit` (mask teacher, offline) | SAM License (Meta, 2025-11-19) |
+| DeepSeek (mask reviews, through its API) | DeepSeek's terms of service |
+| esbuild (the build) | MIT |

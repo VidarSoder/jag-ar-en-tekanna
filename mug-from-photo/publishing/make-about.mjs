@@ -295,6 +295,30 @@ export function render(n, made = new Date()) {
     </table>
   </section>
 
+</main>
+${FOOTER}
+</body>
+</html>
+`;
+}
+
+// The licences page (app/licenser.html, reached from the footer): privacy, and where every
+// photo, model, typeface and library comes from, with its licence. Built from the about page's
+// head, header and footer.
+export function renderLicences(n, made = new Date()) {
+  const examples = json(join(APP, "examples/manifest.json"));
+  const main = `<main class="doc">
+  <section class="hero">
+    <p class="kicker">Källor och licenser</p>
+    <h1>Vad SeeKopp bygger på, och vad som händer med ditt foto.</h1>
+  </section>
+
+  <section id="integritet">
+    <h2>Integritet</h2>
+    <p>Fotot du väljer läses och blir en 3D-kopp i din egen webbläsare. Det skickas aldrig någonstans, och sidan sparar ingenting: inga kakor, ingen statistik, inga konton. Det enda sidan hämtar är sina egna filer (koden, modellerna, typsnittet och exempelfotot du klickar på), från samma adress. Sidan ligger hos Cloudflare Pages, som likt alla webbvärdar kan se att en sida hämtas, men aldrig ditt foto.</p>
+    <p>SeeKopp är gratis och tjänar inga pengar. Därför används också material vars licens bara tillåter icke-kommersiell användning; allt anges här nedan.</p>
+  </section>
+
   <section id="kallor">
     <h2>Källor och licenser</h2>
     <h3>Exempelfotona</h3>
@@ -307,21 +331,30 @@ export function render(n, made = new Date()) {
       <li>Foton från <a href="https://commons.wikimedia.org" rel="noopener" target="_blank">Wikimedia Commons</a> (CC0, public domain, CC BY, CC BY-SA), med källa per foto.</li>
       <li>Foton via <a href="https://openverse.org" rel="noopener" target="_blank">Openverse</a>, med licens och källa per foto.</li>
       <li><a href="https://www.lvisdataset.org" rel="noopener" target="_blank">LVIS</a> (CC BY 4.0) på <a href="https://cocodataset.org" rel="noopener" target="_blank">COCO</a>-foton från Flickr med fri licens.</li>
+      <li><a href="https://storage.googleapis.com/openimages/web/index.html" rel="noopener" target="_blank">Open Images</a> (masker CC BY 4.0, foton CC BY 2.0 från Flickr, med fotograf per foto).</li>
+      <li>Foton från <a href="https://huggingface.co/datasets/Spawning/PD12M" rel="noopener" target="_blank">PD12M</a> och Megalith (CC0 och public domain), CommonCatalog (CC BY) och <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html" rel="noopener" target="_blank">Amazon Berkeley Objects</a> (CC BY 4.0, © Amazon.com).</li>
+      <li>Koppväggar uppmätta på 3D-modeller från Objaverse (CC BY), Toys4K (MIT) och Google Scanned Objects (CC BY 4.0).</li>
       <li><a href="https://www.ycbbenchmarks.com" rel="noopener" target="_blank">YCB</a> och <a href="https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/" rel="noopener" target="_blank">Google Scanned Objects</a> (CC BY 4.0): 3D-skannade muggar och riggfoton.</li>
     </ul>
     <h3>Byggt med</h3>
     <ul class="sources">
-      <li><a href="https://github.com/Instrument/instrument-serif" rel="noopener" target="_blank">Instrument Serif</a> (SIL OFL 1.1), PyTorch och torchvision (BSD-3) för träningen, MobileNetV3-Small (ImageNet-vikter, BSD-3) i båda modellerna, BiRefNet lite (MIT) som lärare för maskerna.</li>
+      <li>I sidan: <a href="https://github.com/Instrument/instrument-serif" rel="noopener" target="_blank">Instrument Serif</a> (SIL OFL 1.1), <a href="https://github.com/elalish/manifold" rel="noopener" target="_blank">manifold</a> (Apache 2.0, för utskriftsfilerna) och modellerna, byggda på MobileNetV3-Small (ImageNet-vikter, BSD-3).</li>
+      <li>För träningen: PyTorch och torchvision (BSD-3), timm (Apache 2.0), BiRefNet (MIT) som lärare för maskerna, och DeepSeek som granskar dem.</li>
+      <li>Allt med licens och länk samlas också i <code>mug-from-photo/LICENSES.md</code> i källkoden.</li>
     </ul>
   </section>
-</main>
-${FOOTER}
-</body>
-</html>
-`;
+</main>`;
+  return render(n, made)
+    .replace(/<title>[^<]*<\/title>/, "<title>Källor och licenser – SeeKopp</title>")
+    .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="Integritet och licenser för SeeKopp: vad som händer med ditt foto, och varifrån fotona, modellerna och typsnittet kommer.">')
+    .replaceAll("hur-funkar-det.html\">", "licenser.html\">").replace(/(og:url" content="[^"]*)hur-funkar-det\.html/, "$1licenser.html").replace(/(rel="canonical" href="[^"]*)hur-funkar-det\.html/, "$1licenser.html")
+    .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Källor och licenser – SeeKopp">')
+    .replace(/<script type="application\/json" id="numbers"[^>]*>[\s\S]*?<\/script>\n/, "")
+    .replace(' aria-current="page"', "")
+    .replace(/<main class="doc">[\s\S]*<\/main>/, main);
 }
 
-// The footer both pages share.
+// The footer the pages share.
 export const FOOTER = `<footer class="foot">
   <ul class="facts">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7zM12 12l7.5-4.3M12 12v8.5M12 12L4.5 7.7"/></svg>Från foto till 3D på under 3,5&nbsp;MB</li>
@@ -331,11 +364,13 @@ export const FOOTER = `<footer class="foot">
   <p class="mark" aria-hidden="true"><svg viewBox="0 0 32 28"><path d="M22.3 12.6h1.2a3.3 3.3 0 0 1 0 6.6h-1.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.3 9.8l1.3 10.6a2.9 2.9 0 0 0 2.9 2.6h6a2.9 2.9 0 0 0 2.9-2.6l1.3-10.6z" fill="currentColor"/><ellipse cx="15.5" cy="9.8" rx="7.4" ry="3.4" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.4"/><circle cx="17.6" cy="10.1" r="1.8" fill="currentColor"/></svg><span>SeeKopp</span></p>
   <nav class="links" aria-label="Mer">
     <a href="https://github.com/VidarSoder/jag-ar-en-tekanna" rel="noopener" target="_blank">Källkod på GitHub<svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
-    <a href="hur-funkar-det.html#kallor">Källor och licenser<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg></a>
+    <a href="licenser.html">Källor och licenser<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg></a>
   </nav>
 </footer>`;
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  writeFileSync(join(APP, "hur-funkar-det.html"), render(compute()));
-  console.log("app/hur-funkar-det.html");
+  const n = compute(), made = new Date();
+  writeFileSync(join(APP, "hur-funkar-det.html"), render(n, made));
+  writeFileSync(join(APP, "licenser.html"), renderLicences(n, made));
+  console.log("app/hur-funkar-det.html, app/licenser.html");
 }
