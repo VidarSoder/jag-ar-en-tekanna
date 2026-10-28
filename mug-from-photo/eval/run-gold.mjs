@@ -46,9 +46,10 @@ import { drawOutline } from "../app/src/reading/body-fit.js";
 import { createReadingNet, readingInput, readingResult, readingWeights } from "../app/src/reading/reading-net.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-// --set ycb: the YCB photos with exact 3D truth (gold3d/ycb), otherwise the main gold set.
+// --set ycb: the YCB photos with exact 3D truth (gold3d/ycb); --set wide: gold.json's wide set
+// (other shapes, materials, handles and views, scored apart); otherwise the main gold set.
 const SET = process.argv.includes("--set") ? process.argv[process.argv.indexOf("--set") + 1] : "main";
-const GOLD = SET === "main" ? join(HERE, "gold") : join(HERE, "gold3d", SET);
+const GOLD = SET === "main" || SET === "wide" ? join(HERE, "gold") : join(HERE, "gold3d", SET);
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
@@ -70,7 +71,10 @@ const appNet = flag("--app") ? (() => {
   const bin = readFileSync(join(model, "model.bin"));
   return (() => { const g = JSON.parse(readFileSync(join(model, "model.json"), "utf8")); return createCutoutNet(g, modelWeightsOf(g, bin)); })();
 })() : null;
-const { mugs } = JSON.parse(readFileSync(join(GOLD, "gold.json"), "utf8"));
+const goldSets = JSON.parse(readFileSync(join(GOLD, "gold.json"), "utf8"));
+// The wide set's handles can point toward or away from the camera, or be two or none: only a
+// handle to the left or right is checked against the side read.
+const mugs = SET === "wide" ? goldSets.wide.map((g) => ({ ...g, handle: ["left", "right"].includes(g.handle) ? g.handle : null })) : goldSets.mugs;
 
 function decode(path, w, h, gray = false) {
   const out = execFileSync("magick", [path, "-auto-orient", "-resize", `${w}x${h}!`, "-depth", "8", gray ? "gray:-" : "rgba:-"], { maxBuffer: 1 << 26 });

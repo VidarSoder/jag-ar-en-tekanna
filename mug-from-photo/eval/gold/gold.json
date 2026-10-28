@@ -1,5 +1,5 @@
 {
- "about": "Gold mugs: openly licensed photos, each with a verified silhouette mask (masks/) and the handle side. Masks start from a teacher model (make-masks.py) and are checked by eye; fixes are listed per photo.",
+ "about": "Gold mugs: openly licensed photos, each with a verified silhouette mask (masks/) and the handle side. Masks start from a teacher model (make-masks.py) and are checked by eye; fixes are listed per photo. The wide set (`wide`, eval/run-gold.mjs --set wide) covers what the main set lacks: other shapes, materials, handles and views, scored apart so the main set's history stays comparable.",
  "removed": {
   "faience-right": "glass: no opaque outline",
   "green-diner": "bottom cut off by the frame",
@@ -345,6 +345,356 @@
    "credit": "Quercus acuta",
    "fixes": [],
    "review": "2026-10-26: mask checked against the photo on review sheets (Claude); handle side checked"
+  }
+ ],
+ "wide": [
+  {
+   "id": "demitasse-flared-gold",
+   "photo": "photos/demitasse-flared-gold.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [],
+   "covers": "flared (wide-rim) demitasse with saucer; ornate thin loop handle; plain studio background",
+   "source": "https://commons.wikimedia.org/wiki/File:Demitasse_Cup_and_Saucer_MET_ADA3416.jpg",
+   "license": "CC0",
+   "credit": "Onata North Fitts (decorator), The Metropolitan Museum of Art, gift in memory of Onata North Fitts, 2002 (2002.522.2a,b)",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); the teacher took in the saucer, spoon or hand, so only the cup SAM 3 finds is kept (sam3-cup); handle checked"
+  },
+  {
+   "id": "espresso-sunlight",
+   "photo": "photos/espresso-sunlight.jpg",
+   "background": "busy",
+   "handle": "right",
+   "tags": [],
+   "covers": "espresso cup on saucer in hard sunlight; strong cast shadow; high angle; spoon in the cup; tiled counter",
+   "source": "https://commons.wikimedia.org/wiki/File:Freshly_brewed_cup_of_espresso_in_sunlight_on_kitchen_counter.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Daniel Case",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); the teacher took in the saucer, spoon or hand, so only the cup SAM 3 finds is kept (sam3-cup); handle checked"
+  },
+  {
+   "id": "steel-double-wall",
+   "photo": "photos/steel-double-wall.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [],
+   "covers": "brushed stainless-steel mug (metallic, reflective) with a squared black D handle",
+   "source": "https://commons.wikimedia.org/wiki/File:Captain_Stag_New_Freedom_double_stainless_mug_250mL_UH-2011.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Qurren",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "teal-tulip-cafe",
+   "photo": "photos/teal-tulip-cafe.jpg",
+   "background": "busy",
+   "handle": "left",
+   "tags": [],
+   "covers": "tulip/bell-shaped latte mug on a saucer, handle seen at an angle, cafe table",
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_of_Cappucino,_Epoch_Cafe,_2026_(01).jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Bahnfrend",
+   "fixes": [
+    "sam3-cup",
+    "largest-component"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); the teacher took in the saucer, spoon or hand, so only the cup SAM 3 finds is kept (sam3-cup); handle checked"
+  },
+  {
+   "id": "black-glossy-ladc",
+   "photo": "photos/black-glossy-ladc.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [],
+   "covers": "glossy black mug with a large D handle; strong specular highlights",
+   "source": "https://commons.wikimedia.org/wiki/File:LADC_Mug.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "GEdwardBryan",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "black-handle-away",
+   "photo": "photos/black-handle-away.jpg",
+   "background": "plain",
+   "handle": "away",
+   "tags": [],
+   "covers": "black glossy mug with the handle turned away (hidden behind the body)",
+   "source": "https://commons.wikimedia.org/wiki/File:Merchandising_Coffee_mug_from_band_Dead_Can_Dance_with_%27DCD%27_logo_-_black.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Pittigrilli",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "enamel-black-wood",
+   "photo": "photos/enamel-black-wood.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [],
+   "covers": "black enamel camping mug (speckled), near eye level, on a wooden table",
+   "source": "https://commons.wikimedia.org/wiki/File:Never_settle_mug_(Unsplash).jpg",
+   "license": "CC0",
+   "credit": "Ryan Riggins (Unsplash)",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "green-flared-ribbed",
+   "photo": "photos/green-flared-ribbed.jpg",
+   "background": "plain",
+   "handle": "left",
+   "tags": [],
+   "covers": "flared mug with a ribbed narrow foot (conical-ish profile), high angle",
+   "source": "https://commons.wikimedia.org/wiki/File:Atom_Editor_coffee_mug,_2025-05-04.jpeg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Nylki",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "glazed-dark-steam",
+   "photo": "photos/glazed-dark-steam.jpg",
+   "background": "plain",
+   "handle": "left",
+   "tags": [],
+   "covers": "hand-thrown glazed mug with a thumb-rest knob on top of the handle; steam above; black background",
+   "source": "https://commons.wikimedia.org/wiki/File:Cup_of_coffee_on_black_background.jpg",
+   "license": "CC BY 3.0",
+   "credit": "Greenraystudio",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "hand-enamel-outdoor",
+   "photo": "photos/hand-enamel-outdoor.jpg",
+   "background": "busy",
+   "handle": "left",
+   "tags": [],
+   "covers": "a hand holding a black enamel mug outdoors; garden background",
+   "source": "https://commons.wikimedia.org/wiki/File:Clem_Onojeghuo_2016-12-18_(Unsplash).jpg",
+   "license": "CC0",
+   "credit": "Clem Onojeghuo (Unsplash)",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); the teacher took in the saucer, spoon or hand, so only the cup SAM 3 finds is kept (sam3-cup); handle checked"
+  },
+  {
+   "id": "hand-enamel-tea",
+   "photo": "photos/hand-enamel-tea.jpg",
+   "background": "plain",
+   "handle": "left",
+   "tags": [],
+   "covers": "a hand holding a white enamel mug with a black rim; fingers through the handle",
+   "source": "https://commons.wikimedia.org/wiki/File:Tea_cup_(Unsplash).jpg",
+   "license": "CC0",
+   "credit": "Sylwia Bartyzel (Unsplash)",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); the teacher took in the saucer, spoon or hand, so only the cup SAM 3 finds is kept (sam3-cup); handle checked"
+  },
+  {
+   "id": "glass-outdoor-table",
+   "photo": "photos/glass-outdoor-table.jpg",
+   "background": "busy",
+   "handle": "right",
+   "tags": [],
+   "covers": "transparent glass mug with milky coffee on a weathered outdoor table, high angle",
+   "source": "https://commons.wikimedia.org/wiki/File:Coffee_Garnon_Bushes_public_house_Coopersale_Epping_Essex_England_01.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Acabashi",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "glass-footed-cafe",
+   "photo": "photos/glass-footed-cafe.jpg",
+   "background": "busy",
+   "handle": "right",
+   "tags": [],
+   "covers": "footed glass (Irish-coffee style) mug with a handle, in a cafe; spoon",
+   "source": "https://commons.wikimedia.org/wiki/File:Coffee_in_coffee_house.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Geoffreyrabbit",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); the teacher took in the saucer, spoon or hand, so only the cup SAM 3 finds is kept (sam3-cup); the spoon above the rim is not scored (ignore); handle checked",
+   "ignore": [
+    [
+     0.39,
+     0.0,
+     0.47,
+     0.1875
+    ]
+   ]
+  },
+  {
+   "id": "top-down-sun",
+   "photo": "photos/top-down-sun.jpg",
+   "background": "busy",
+   "handle": "right",
+   "tags": [],
+   "covers": "strong top-down view of a cup in hard sunlight with a long shadow on decking",
+   "source": "https://commons.wikimedia.org/wiki/File:City_of_London_Cemetery_caf%C3%A9_flat_white_coffee.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Acabashi",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "behrens-faceted",
+   "photo": "photos/behrens-faceted.jpg",
+   "background": "busy",
+   "handle": "right",
+   "tags": [],
+   "covers": "faceted (hexagonal-section) cup on a hexagonal saucer with an angular handle (Peter Behrens design, 1901)",
+   "source": "https://commons.wikimedia.org/wiki/File:Peter_Behrens_Porcelain_cup_and_saucer_1901_BM.jpg",
+   "license": "Public domain",
+   "credit": "Andreas Praefcke (photo, public domain); design Peter Behrens, Porzellanfabrik Gebr. Bauscher, 1901",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); the teacher took in the saucer, spoon or hand, so only the cup SAM 3 finds is kept (sam3-cup); handle checked"
+  },
+  {
+   "id": "chelsea-octagonal",
+   "photo": "photos/chelsea-octagonal.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [],
+   "covers": "octagonal teacup with an ornate scroll handle (Chelsea porcelain, c. 1752-55)",
+   "source": "https://commons.wikimedia.org/wiki/File:Tea_cup_with_Aesop%27s_Fable_of_the_Lion_%26_the_Mouse_%26_the_Fox_%26_the_Grapes,_c._1752-1755,_Chelsea,_glassy_soft-paste_porcelain,_overglaze_enamels_-_Gardiner_Museum,_Toronto_-_DSC00848.JPG",
+   "license": "CC0",
+   "credit": "Daderot (photo, CC0); Gardiner Museum, Toronto",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "hexagonal-no-handle",
+   "photo": "photos/hexagonal-no-handle.jpg",
+   "background": "plain",
+   "handle": "none",
+   "tags": [],
+   "covers": "hexagonal stoneware food cup with no handle, close to eye level",
+   "source": "https://commons.wikimedia.org/wiki/File:Japanese_-_Hexagonal_Food_Cup_-_Walters_491196_-_Profile.jpg",
+   "license": "Public domain",
+   "credit": "Walters Art Museum (Japanese, ca. 1600-1615)",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "double-handle-footed",
+   "photo": "photos/double-handle-footed.jpg",
+   "background": "plain",
+   "handle": "both",
+   "tags": [],
+   "covers": "squat footed bowl-cup with two scroll (ear) handles",
+   "source": "https://commons.wikimedia.org/wiki/File:Cup_(AM_10438-2).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Collection of Auckland Museum Tāmaki Paenga Hira, 1994X1.140",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "bell-gold-rim",
+   "photo": "photos/bell-gold-rim.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [],
+   "covers": "belly/bell-shaped cup (widest above the middle, narrow base) with a gold rim",
+   "source": "https://commons.wikimedia.org/wiki/File:Cup_(AM_3700-1).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Woolworths (NZ) Ltd; Crown Lynn Potteries Ltd. Collection of Auckland Museum Tāmaki Paenga Hira, K3935",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "brass-lug-handle",
+   "photo": "photos/brass-lug-handle.jpg",
+   "background": "plain",
+   "handle": "left",
+   "tags": [],
+   "covers": "metal (brass) replica Vaphio cup: flat horizontal lug handle at the rim, embossed body, high angle",
+   "source": "https://commons.wikimedia.org/wiki/File:Cup_(AM_1929.407-6).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Collection of Auckland Museum Tāmaki Paenga Hira (Vaphio cup replica, 1929)",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "squat-teacup",
+   "photo": "photos/squat-teacup.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [],
+   "covers": "squat, wide teacup (much wider than tall) with a loop handle",
+   "source": "https://commons.wikimedia.org/wiki/File:Teacup_(AM_14668-2).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Collection of Auckland Museum Tāmaki Paenga Hira, 1994X1.133",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "spur-handle-footed",
+   "photo": "photos/spur-handle-footed.jpg",
+   "background": "plain",
+   "handle": "left",
+   "tags": [],
+   "covers": "footed, flared teacup with an angular handle carrying a thumb spur (Flight, Barr & Barr, Worcester, 1813)",
+   "source": "https://commons.wikimedia.org/wiki/File:Dessert_Service_(Coffee_Cup),_Set_of_12_LACMA_M.84.116.222-.233_(1_of_12).jpg",
+   "license": "Public domain",
+   "credit": "Flight, Barr & Barr; Los Angeles County Museum of Art (public domain image)",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "conical-mug",
+   "photo": "photos/conical-mug.jpg",
+   "background": "plain",
+   "handle": "right",
+   "tags": [],
+   "covers": "conical mug (narrow base, wide rim) with a loop handle",
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_12729-1).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Crown Lynn Potteries Ltd. Collection of Auckland Museum Tāmaki Paenga Hira, K3728",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "handle-toward",
+   "photo": "photos/handle-toward.jpg",
+   "background": "plain",
+   "handle": "toward",
+   "tags": [],
+   "covers": "mug with the handle pointing toward the camera (handle in front of the body), footed gold base",
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_16946-2).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Titian Studio; Auckland Museum Tāmaki Paenga Hira",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  },
+  {
+   "id": "wire-handle",
+   "photo": "photos/wire-handle.jpg",
+   "background": "plain",
+   "handle": "left",
+   "tags": [],
+   "covers": "WW1 enamelled-steel mug with a thin wire-like handle; oval section with a pouring lip",
+   "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-2).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Collection of Auckland Museum Tāmaki Paenga Hira, W3108",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
   }
  ]
 }

@@ -89,7 +89,9 @@ mug-from-photo/
 │   ├── share-card.html         the share image's layout, with a mug rendered by the app
 │   └── capture.mjs             screenshot a page in headless Chrome when it is ready
 ├── eval/
-│   ├── gold/                   the gold mugs: photos, verified masks, gold.json (sources, licences, review)
+│   ├── gold/                   the gold mugs: photos, verified masks, gold.json (sources, licences, review); the main
+│   │                           set and the wide set (other shapes, materials, handles, views; --set wide); teacher/
+│   │                           (BiRefNet-lite) and teacher-sam3/ (SAM 3) masks, make-masks.py, review-sheet.py
 │   ├── gold3d/                 mugs with exact 3D truth (YCB, Google Scanned Objects): measured shapes, rig photos;
 │   │                           refine-ycb-masks.py: teacher masks kept where the rig's mask agrees
 │   ├── handmade/               ten hand-measured reference mugs (mug-ref/1, GLB, overlays) and the app scored
@@ -143,18 +145,17 @@ mug-from-photo/
 
 ## Precision, today
 
-Measured with the gold set: 25 openly licensed photos (17 plain backgrounds, 8 real
-settings, 2 Moomin) with verified silhouettes. The harness renders our fitted mug
-through our fitted camera and scores it against the gold silhouette.
+Measured on 2026-10-29 with the gold sets (openly licensed photos, silhouettes checked by eye,
+eval/run-gold.mjs). The harness draws our fitted mug through our fitted camera and scores it
+against the gold silhouette (IoU).
 
 | | Result |
 |---|---|
-| Gold set, full reader | 12 of 25 read, mean IoU 40.7% (a photo turned away scores 0) |
-| Gold set, fit from the gold cut-out | 24 of 25 read, mean IoU 91.3%, boundary 0.5–1% on most: **the cut-out is the bottleneck** |
-| Drawn test mugs (8 shapes, tilts 0–25°, handle either side) | profile within 0.1–1.3% of the rim radius on average, tilt within 1.5°, handle attachments within 0.1 of the height |
-| Example photos | 6 of 9 single-mug side views read: both Moomin mugs and four metal or enamel mugs, 5 of them with their handle (the sixth runs off the frame). Several mugs and a top view are turned away |
-| Not yet | white on white, folded wire handles, perspective (the model assumes a distant camera) |
-| Speed (M3) | reading 0.4–0.8 s, building 0.15 s, shading 0.1 s, all in a background worker; about 4 s from click to finished mug including the animations |
+| Main gold set (25 mugs, side views, handle left or right) | 25 of 25 read, mean IoU 94.4%, handle side 25 of 25 |
+| The same with a tape-measure band in front | mean IoU 93.1% |
+| YCB rig photos (exact 3D truth) | 15 of 16 read, mean IoU 86.5% |
+| Hand-measured reference cups | mean IoU 94.2%, tilt within 4.2° on average |
+| Wide gold set (25 cups the main set lacks) | 20 of 25 read, mean IoU 66.8%: plain mugs of other shapes and materials, handles toward or away, a hand holding the cup all read at 89–98%; **cups on saucers** (46–69%, the saucer is cut out with the cup), glass (28–75%), a top-down photo, a squat teacup, a double handle and a knob handle are not yet read |
 
 ## Commands
 
