@@ -118,6 +118,7 @@ function stamp(yes) {
 function notice(text, opened = true, shareable = false) {
   $("notice-title").textContent = opened ? "Ingen kopp att göra av det här fotot" : "Fotot gick inte att öppna";
   $("notice-tip").hidden = !opened;
+  $("notice-text").hidden = opened; // why a photo gave no cup is for the report, not the card; a photo that won't open gets its advice
   $("notice-share").hidden = !shareable; // set before the card shows: it never grows while seen
   if (shareable) { $("share-photo").textContent = "Skicka fotot till oss"; $("share-photo").setAttribute("aria-disabled", "true"); }
   $("notice-text").textContent = `${text[0].toUpperCase()}${text.slice(1)}.`;
@@ -306,6 +307,7 @@ for (const b of examples) b.onclick = () => { select(b); run(() => fromPhoto(b.d
 
 const upload = (f) => { if (f) { select(null); run(() => fromPhoto(f, f.name)); } };
 $("file").onchange = (e) => { upload(e.target.files[0]); e.target.value = ""; };
+$("notice-retry").onclick = () => $("file").click(); // the same as a new photo
 addEventListener("dragover", (e) => { e.preventDefault(); document.body.classList.add("dragging"); });
 addEventListener("dragleave", () => document.body.classList.remove("dragging"));
 addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.remove("dragging"); upload(e.dataTransfer.files[0]); });
