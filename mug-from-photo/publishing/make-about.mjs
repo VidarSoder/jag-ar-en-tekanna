@@ -66,7 +66,8 @@ export function compute() {
   const reviews = jsonl(join(TRAINING, "labeling/reviews.jsonl"));
   const history = jsonl(join(EVAL, "history.jsonl"));
   const latest = (series) => history.filter((h) => h.series === series).at(-1) ?? null;
-  const app = latest("app"), ycb = latest("app@ycb");
+  // What the page runs: the cut-out model and the reading model's tilt ("app+learned").
+  const app = latest("app+learned") ?? latest("app"), ycb = latest("app+learned@ycb") ?? latest("app@ycb");
   const synthMade = existsSync(join(TRAINING, "synth-made.json")) ? json(join(TRAINING, "synth-made.json")).photos : 0;
   return {
     model: { run: model.run, input: model.input, parameters: Math.round(modelBytes / 4), bytes: modelBytes },
@@ -92,7 +93,8 @@ export function compute() {
     gold: { photos: json(join(EVAL, "gold/gold.json")).mugs.length, rig: json(join(EVAL, "gold3d/ycb/gold.json")).mugs.length,
       meshes: readdirSync(join(EVAL, "gold3d")).filter((f) => f.endsWith(".json")).length },
     results: app && { read: app.read, of: app.mugs, iou: app.meanIou, ms: app.meanMs },
-    rig: ycb && { read: ycb.read, of: ycb.mugs - (ycb.refusals ?? 0), refused: ycb.refusalsRight ?? 0, refusals: ycb.refusals ?? 0 },
+    rig: ycb && { read: ycb.read, of: ycb.mugs, // (mugs already leaves out the photos to refuse)
+      refused: ycb.refusalsRight ?? 0, refusals: ycb.refusals ?? 0 },
     sizes: {
       code: size(files(join(APP, "src"))),
       model: size([join(APP, "models/cutout/model.bin"), join(APP, "models/cutout/model.json")]),
@@ -167,7 +169,8 @@ export function render(n, made = new Date()) {
     <h1>Från ett foto till en 3D-kopp på ett par sekunder, utan att fotot lämnar datorn.</h1>
     <p class="lede">Allt sker i webbläsaren: en liten tränad modell skär ut koppen, en passning läser formen och kameravinkeln, och koppen byggs och ritas i 3D med fotots tryck runt om. Här är hur, och med vilka siffror.</p>
     <div class="stats">
-      ${stat(sv(n.pool.real + n.pool.synthetic), "granskade bilder att lära från")}
+      ${stat(sv(n.pool.real), "riktiga foton med granskade masker")}
+      ${stat(sv(n.pool.synthetic), "renderade foton med exakta masker")}
       ${stat(sv(n.training.steps), "träningssteg")}
       ${stat(kb(n.model.bytes), "modellens storlek")}
       ${n.results ? stat(pct(n.results.iou), "träffsäkerhet på guldmuggarna") : ""}

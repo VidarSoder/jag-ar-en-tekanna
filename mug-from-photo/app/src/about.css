@@ -19,10 +19,11 @@ body.about > .top { max-width: var(--page); margin: 0 auto 8px; }
 .kicker { font-size: 13px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ketchup); }
 .lede { font-size: 18px; }
 
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 8px; }
-.stat { display: grid; gap: 4px; padding: 18px 18px 16px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), 0 10px 30px -22px rgb(70 40 20 / 0.4); }
-.stat b { font: 400 34px/1 var(--display); font-variant-numeric: tabular-nums; }
-.stat span { font-size: 13px; color: var(--muted); }
+/* The numbers: set like a magazine's, each over a hairline, no boxes. */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 20px 28px; margin-top: 12px; }
+.stat { display: grid; align-content: start; gap: 6px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+.stat b { font: 400 clamp(30px, 3.6vw, 40px)/1 var(--display); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; line-height: 1.35; color: var(--muted); text-wrap: balance; }
 
 /* Each step: its picture in a fixed square (sized before it loads), then what happens. */
 .steps { list-style: none; padding: 0; display: grid; gap: 12px; }
