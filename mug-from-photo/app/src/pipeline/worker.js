@@ -10,7 +10,8 @@ import { readingInput, readingResult, readingWeights } from "../reading/reading-
 import { buildMesh } from "../building/mesh.js";
 import { buildSolid } from "../building/solid.js";
 import { to3mf, toStl } from "../building/export.js";
-import { projectPrint } from "../building/print-texture.js";
+import { edgeColours, projectPrint } from "../building/print-texture.js";
+import { printPhoto } from "../building/print-photo.js";
 import { loadPhoto } from "../capture/load-photo.js";
 
 // The cut-out model (models/cutout, from training/export-js.py), in JavaScript and, where
@@ -132,9 +133,19 @@ onmessage = async ({ data: job }) => {
       reading.cutBackend = mask ? "webgpu" : "javascript";
       console.info(`cut-out: ${reading.cutBackend}, ${Math.round(reading.cutMs ?? 0)} ms`);
       send({ type: "read", reading }, reading.mask ? [reading.mask.buffer] : []);
+    } else if (job.type === "print-photo") {
+      // The photo for the print, with everything outside the mug filled with its own colours
+      // (print-photo.js), and the colours its edges carry on with round the sides
+      // (print-texture.js): the photo kept for a later download's texture, both sent to the viewer.
+      const kept = photos.get(job.photo), started = performance.now();
+      kept.print = printPhoto(kept.full, kept.work, job.reading);
+      const edges = edgeColours(kept.print, job.reading);
+      console.info(`print photo: ${Math.round(performance.now() - started)} ms`);
+      const { width, height, data } = kept.print, image = await createImageBitmap(new ImageData(data, width, height));
+      send({ type: "print-photo", image, edges }, [image, edges.data.buffer]);
     } else if (job.type === "print") {
       // The print as a flat texture, only for a download (GLB): the viewer projects the photo itself.
-      const print = projectPrint(photos.get(job.photo).full, job.reading);
+      const kept = photos.get(job.photo), print = projectPrint(kept.print ?? kept.full, job.reading);
       send({ type: "print", print }, [print.data.buffer]);
     } else if (job.type === "shade") {
       // The baked shading for a mesh already shown plain: only its light per vertex.
@@ -150,7 +161,7 @@ onmessage = async ({ data: job }) => {
     } else if (job.type === "build") {
       progress("build")(0);
       const { mesh, report } = buildMesh(job.mug, { longestMm: job.longestMm, shade: !job.plain, plain: job.plain });
-      const print = job.photo ? projectPrint(photos.get(job.photo).full, job.reading) : null;
+      const kept = job.photo ? photos.get(job.photo) : null, print = kept ? projectPrint(kept.print ?? kept.full, job.reading) : null;
       progress("shade")(1);
       const buffers = [mesh.position, mesh.normal, mesh.uv, mesh.light, mesh.region, mesh.shadow.data, print?.data];
       send({ type: "built", solid: { report }, mesh, print }, buffers.filter(Boolean).map((a) => a.buffer));

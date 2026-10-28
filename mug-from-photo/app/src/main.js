@@ -3,7 +3,7 @@
 // over it, and dissolves as the 3D mug prints up from the table. Everything heavy runs in
 // the worker; the page only draws.
 
-import { photoInWorker, readInWorker, buildInWorker, printInWorker, shadeInWorker, solidInWorker, warm } from "./pipeline/client.js";
+import { photoInWorker, readInWorker, buildInWorker, printInWorker, printPhotoInWorker, shadeInWorker, solidInWorker, warm } from "./pipeline/client.js";
 import { drawOutline } from "./reading/body-fit.js";
 import { toGlb } from "./building/export.js";
 import { handleZone } from "./building/print-texture.js";
@@ -71,7 +71,10 @@ async function fromPhoto(source, name) {
   const readAt = performance.now();
   const view = { tilt: Math.asin(reading.camera.sinTilt), side: reading.camera.handleSide || 1 };
   const { solid, mesh } = await buildInWorker(reading.mug, SIZE_MM, (s, f) => !stale() && progress(s, f), { plain: true });
-  const print = { image: await withoutHandle(image, reading), camera: reading.camera, profile: reading.mug.body.profile }; // projected by the viewer
+  // The photo with the background filled from the mug's edge (print-photo.js) and the handle's
+  // zone from the other side, projected by the viewer, with the colours its edges carry on with.
+  const prepared = await printPhotoInWorker(photo, { mug: reading.mug, camera: reading.camera, mask: reading.mask });
+  const print = { image: await withoutHandle(prepared.image, reading), edges: prepared.edges, camera: reading.camera, profile: reading.mug.body.profile };
   const took = performance.now() - started;
   console.info(`photo -> 3D: decode ${Math.round(decodedAt - started)} ms, read ${Math.round(readAt - decodedAt)} ms (cut-out ${Math.round(reading.cutMs ?? 0)} ms, ${reading.cutBackend}), build ${Math.round(performance.now() - readAt)} ms`);
   await wait(Math.max(0, 400 - (performance.now() - readAt))); // the verdict's moment: the stamp, the outline drawing

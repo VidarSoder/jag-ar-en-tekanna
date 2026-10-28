@@ -48,6 +48,14 @@ export async function shadeInWorker(mug, longestMm) {
   return light;
 }
 
+// The photo made ready for the print (print-photo.js) as an ImageBitmap, and its edge colours
+// (print-texture.js edgeColours): { image, edges }. reading: the reading's { mug, camera, mask };
+// the mask is copied, the reading keeps it.
+export async function printPhotoInWorker(photo, reading) {
+  const { image, edges } = await run({ type: "print-photo", photo: photo.id, reading });
+  return { image, edges };
+}
+
 // The print as a flat texture { width, height, data } (for a download).
 export async function printInWorker(photo, reading) {
   const { print } = await run({ type: "print", photo: photo.id, reading });

@@ -18,7 +18,7 @@ void main(){wp=p;wn=n;tuv=uv;ao=mix(1.,light,aoFade);reg=int(region+.5);gl_Posit
 const MUG_FS = `#version 300 es
 precision highp float;
 in vec3 wp;in vec3 wn;in vec2 tuv;in float ao;flat in int reg;
-uniform vec3 eye,L,colors[4];uniform float clipZ,height,mouth;uniform int printMode;uniform sampler2D print;
+uniform vec3 eye,L,colors[4];uniform float clipZ,height,mouth;uniform int printMode;uniform sampler2D print,edges;
 uniform float prof[16];uniform vec4 camA,camB;uniform vec2 photoSize;
 out vec4 o;
 // Lengths in millimetres (height: the mug's; mouth: the opening's inner radius), colours linear.
@@ -35,19 +35,25 @@ float radiusAt(float t){
   float x=clamp(t,0.,1.)*15.;int i=min(int(floor(x)),14);float u=x-float(i);
   float p0=prof[max(i-1,0)],p1=prof[i],p2=prof[min(i+1,15)],p3=prof[min(i+2,15)];
   return .5*(2.*p1+(-p0+p2)*u+(2.*p0-5.*p1+4.*p2-p3)*u*u+(-p0+3.*p1-3.*p2+p3)*u*u*u);}
-// print-texture.js's projection: the point at this angle and height, through the fitted
-// camera (camA: axis, baseY, heightPx, cos tilt; camB: tilt, perspective, facing side, how near), the
-// print fading into the glaze near the outline, the back mirrored from the front.
-vec3 projected(){
-  float a=tuv.x*6.2831853,z=1.-tuv.y;
+// print-texture.js's projection: where the photo sees the outer wall at height z, through the
+// fitted camera (camA: axis, baseY, heightPx, cos tilt; camB: tilt, perspective, facing side,
+// how near), in the photo's texture coordinates. s: the sine of the angle from the handle's
+// plane (towards the camera), c: its cosine (towards the handle).
+vec2 photoAt(float z,float s,float c){
   float st=sin(camB.x),m=1./(1.-camB.w*(z-.5)*st),m0=1./(1.+camB.w*.5*st);
   float r=radiusAt(z)*camA.z*m,sinHere=sin(camB.x+camB.y*(.5-z));
-  float s=max(abs(sin(a)),.35),cosA=(cos(a)>=0.?1.:-1.)*sqrt(1.-s*s);
-  float x=camA.x+camB.z*r*cosA,y=camA.y-camA.z*camA.w*((z-.5)*m+.5*m0)+r*s*sinHere;
-  if(x<0.||y<0.||x>=photoSize.x-1.||y>=photoSize.y-1.)return colors[0];
-  // Towards the outline the photo sees the wall edge-on (shade, the handle's joint, its gap):
-  // the print fades into the glaze there instead of being smeared round the side.
-  return mix(colors[0],lin(texture(print,vec2(x,y)/photoSize).rgb),smoothstep(.22,.45,abs(sin(a))));}
+  return vec2(camA.x+camB.z*r*c,camA.y-camA.z*camA.w*((z-.5)*m+.5*m0)+r*s*sinHere)/photoSize;}
+// The back shows the front turned half round, as a print on both sides of a mug is (so words
+// read the right way), not mirrored. Towards the outline the photo sees the wall edge-on: the
+// print fades there into its edge colour (print-texture.js edgeColours: per height, the
+// print's own colour by the edge of what the photo shows well, or the glaze colour where that
+// is unsure), so stripes and a background carry on round the sides rather than being smeared.
+vec3 projected(){
+  float a=tuv.x*6.2831853,z=1.-tuv.y,sa=sin(a),ca=cos(a)>=0.?1.:-1.;
+  float toward=-camB.z*sa,s=abs(sa),c=toward>=0.?ca:-ca; // towards the camera (or, on the back, the front's way); which edge
+  float sp=max(s,.3);vec2 p=photoAt(z,sp,c*sqrt(1.-sp*sp));
+  float w=smoothstep(.3,.55,s)*(all(greaterThanEqual(p,vec2(0)))&&all(lessThan(p,vec2(1)))?1.:0.);
+  return mix(lin(texture(edges,vec2(.5,1.-z)).rgb),lin(texture(print,p).rgb),w);}
 // Inside the cup a ray from here either leaves through the mouth or meets the wall across:
 // the height where it meets the wall (taken as the mouth's cylinder), above the rim if it gets out.
 float wallHit(vec3 d){
@@ -124,7 +130,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
 
-  let mug = null;            // { vao, count, colors, shadowTex, printTex, baseR, extent, z, radius(h) }
+  let mug = null;            // { vao, count, colors, shadowTex, printTex, edgeTex, baseR, extent, z, radius(h) }
   let showPrint = true;      // the photo's print on the mug, or its glaze colours only (setPrint)
   let clipZ = 1e9, ringAt = null;
   const view = { theta: 0, phi: 0.4, dist: 300, target: [0, 0, 30], min: 80, max: 900, spin: 0 };
@@ -176,6 +182,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
         gl.uniform2f(u.photoSize, c.width, c.height);
       }
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mug.printTex); gl.uniform1i(u.print, 0);
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, mug.edgeTex); gl.uniform1i(u.edges, 2);
       gl.bindVertexArray(mug.vao); gl.drawArrays(gl.TRIANGLES, 0, mug.count);
 
       if (ringAt && ringAt.alpha > 0) {
@@ -244,7 +251,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
 
   return {
     // mesh: from render-mesh.js; print: the photo to project, { image (an ImageBitmap of the
-    // whole photo), camera, profile } (the reading's), or a ready texture { width, height,
+    // whole photo), edges (print-texture.js edgeColours), camera, profile } (the reading's), or a ready texture { width, height,
     // data } (print-texture.js), or null; undefined keeps the last one.
     // from: { tilt (radians), side (+1 handle right, -1 left) }, where the photo was taken from.
     // The baked shading for the mug on show (built plain), faded in: its light per vertex.
@@ -270,7 +277,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       init();
       shading = 0;
       if (mug) { gl.deleteVertexArray(mug.vao); mug.buffers.forEach((b) => gl.deleteBuffer(b)); gl.deleteTexture(mug.shadowTex); }
-      const keep = print === undefined ? mug : (mug?.printTex && gl.deleteTexture(mug.printTex), null);
+      const keep = print === undefined ? mug : (mug?.printTex && gl.deleteTexture(mug.printTex), mug?.edgeTex && gl.deleteTexture(mug.edgeTex), null);
       const { x, y, z } = solid.report.sizeMm;
       const buffers = [];
       mug = {
@@ -279,6 +286,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
         colors: new Float32Array(["outside", "inside", "rim", "handle"].flatMap((r) => hexToLinear(model.surface[r]))),
         shadowTex: texture(gl, mesh.shadow.size, mesh.shadow.size, mesh.shadow.data, gl.R8, gl.RED, false),
         printTex: print?.image ? photoTexture(gl, print.image, aniso) : print ? texture(gl, print.width, print.height, print.data, gl.RGBA8, gl.RGBA, true, aniso) : keep?.printTex ?? null,
+        edgeTex: print?.edges ? texture(gl, print.edges.width, print.edges.height, print.edges.data, gl.RGBA8, gl.RGBA, false) : print === undefined ? keep?.edgeTex ?? null : null,
         printMode: print?.image ? 2 : print ? 1 : keep?.printMode ?? 0, projection: print?.image ? print : keep?.projection ?? null,
         extent: mesh.shadow.extent, baseR: radiusAt(model.body.profile, 0) * solid.report.scale, z,
         mouth: (radiusAt(model.body.profile, 1) - model.body.wall) * solid.report.scale, // the opening's inner radius
