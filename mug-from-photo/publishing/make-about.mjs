@@ -96,6 +96,7 @@ export function compute() {
     sizes: {
       code: size(files(join(APP, "src"))),
       model: size([join(APP, "models/cutout/model.bin"), join(APP, "models/cutout/model.json")]),
+      reading: size([join(APP, "models/reading/model.bin"), join(APP, "models/reading/model.json")]),
       fonts: size(files(join(APP, "fonts")).filter((f) => f.endsWith(".woff2"))),
       examples: size(files(join(APP, "examples/photos"))),
     },
@@ -268,10 +269,12 @@ export function render(n, made = new Date()) {
     <h2>Storlek</h2>
     <table>
       ${row(["Del", "På disk", "Komprimerad"], true)}
-      ${row(["All kod (sidan och bakgrundstråden)", kb(n.sizes.code.raw), kb(n.sizes.code.gz)])}
+      ${row(["All kod (sidan, bakgrundstråden och 3D-byggaren)", kb(n.sizes.code.raw), kb(n.sizes.code.gz)])}
       ${row(["Utskärningsmodellen", kb(n.sizes.model.raw), kb(n.sizes.model.gz)])}
+      ${row(["Läsmodellen (vinkel och form)", kb(n.sizes.reading.raw), kb(n.sizes.reading.gz)])}
       ${row(["Typsnitt (Instrument Serif)", kb(n.sizes.fonts.raw), kb(n.sizes.fonts.gz)])}
-      ${row(["Exempelfoton", kb(n.sizes.examples.raw), kb(n.sizes.examples.gz)])}
+      ${row(["Allt som laddas för att göra en kopp", kb(["code", "model", "reading", "fonts"].reduce((a, k) => a + n.sizes[k].raw, 0)), kb(["code", "model", "reading", "fonts"].reduce((a, k) => a + n.sizes[k].gz, 0))])}
+      ${row(["Exempelfoton (bara det du klickar på)", kb(n.sizes.examples.raw), kb(n.sizes.examples.gz)])}
     </table>
   </section>
 

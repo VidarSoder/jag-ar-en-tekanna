@@ -80,6 +80,9 @@ training/
 ├── make-sources-gallery.mjs  a local page of every source (photos per source and verdict, synthetic, backgrounds,
 │                          gold sets, examples, models) -> data/sources-gallery/; serve mug-from-photo/ on 8790
 │                          (launch config "mug-sources"), open /training/data/sources-gallery/
+├── gallery/
+│   └── how-a-cup-is-built.mjs  the gallery's first tab (#bygget): the app's path from photo to cup, step by step, with
+│                              the functions and files, why, and what could be used instead
 ├── data/                  photos and masks (not in git)
 ├── models/                the teacher's weights (not in git)
 └── .venv/                 Python environment: torch, torchvision, transformers (the teacher), onnx (not in git)

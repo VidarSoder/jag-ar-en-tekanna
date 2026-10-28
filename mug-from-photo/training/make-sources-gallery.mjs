@@ -14,6 +14,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { howACupIsBuilt } from "./gallery/how-a-cup-is-built.mjs";
 
 const run = promisify(execFile);
 const TRAINING = dirname(fileURLToPath(import.meta.url));
@@ -121,6 +122,9 @@ const section = (id, title, count, intro, body) => {
   nav.push(`<a href="#${id}">${title} <span>${sv(count)}</span></a>`);
   sections.push(`<section id="${id}"><h2>${title} <span class="count">${sv(count)}</span></h2><p class="intro">${intro}</p>${body}</section>`);
 };
+
+// How the app turns a photo into a cup, step by step (gallery/how-a-cup-is-built.mjs).
+{ const how = howACupIsBuilt(PART); section("bygget", how.title, how.count, how.intro, how.body); }
 
 // The hand-made reference mugs (eval/handmade): each measured by hand from its photo and
 // built in 3D; how the app does on them comes from scoring/baseline.json. Their notes are in
@@ -328,6 +332,19 @@ nav { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom
 nav div { max-width: 1280px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 nav a { flex: none; padding: 4px 10px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); text-decoration: none; font-size: 13px; background: var(--panel); }
 nav a span, .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+nav a[aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+nav a[aria-current] span { color: inherit; opacity: 0.7; }
+.lead { max-width: 820px; }
+ol.steps { padding-left: 22px; max-width: 980px; }
+ol.steps li { margin: 0 0 28px; }
+ol.steps h3 { margin: 0 0 6px; font-size: 18px; }
+ol.steps p { margin: 6px 0; }
+table.calls, table.alts { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0; }
+table.calls td, table.calls th, table.alts td, table.alts th { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+table.calls th, table.alts th { color: var(--muted); font-weight: 500; }
+table.calls td:first-child { white-space: nowrap; }
+.scroll { overflow-x: auto; }
+code { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
 main { max-width: 1280px; margin: 0 auto; padding: 0 16px 48px; }
 section { padding-top: 28px; scroll-margin-top: 48px; }
 h2 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
@@ -384,6 +401,17 @@ dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 ${sections.join("\n")}
 </main>
 <script>
+// Tabs: only the section named in the address shows (the first one when none is), so a reload
+// stays on it; the links along the top switch by changing the address.
+const tabs = [...document.querySelectorAll("main > section, body > section")];
+const showTab = () => {
+  const id = decodeURIComponent(location.hash.slice(1)), on = tabs.find((t) => t.id === id) ?? tabs[0];
+  for (const t of tabs) t.hidden = t !== on;
+  for (const a of document.querySelectorAll("nav a")) a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + on.id);
+  scrollTo(0, 0);
+};
+addEventListener("hashchange", showTab);
+showTab();
 // Images load only when their box comes near the view, at most six at a time; a box that
 // leaves the view before its turn gives up its place in the queue.
 const queue = [], MAX = 6;
