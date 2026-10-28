@@ -5,6 +5,32 @@ Swedish UI, no layout shift, folder structure, time log, the about page stays tr
 Everything below is on `main` and pushed; the live site deploys from `main`
 (Cloudflare Pages project `kopp`, https://kopp-e2j.pages.dev, every branch gets a preview).
 
+## The plan from here (2026-10-28, evening)
+
+The goal: one ordinary phone photo, even a quick one in a cluttered kitchen, gives a 3D cup
+with the right shape, handle and colours. In order:
+
+1. **Better real labels, then more of them.** v13 = Koppsax-5 tuned on the two-teacher masks
+   with the fixed opening rule (`combine-teachers.py`: width and height, not the mask's middle),
+   then v14 with the 6825 Open Images and COCO photos the Pro is labelling (`relabel2`): combine,
+   `shape-check.mjs`, `merge-teachers.py`, train on the Pro with `--contiguous` (pause the
+   teachers meanwhile). Ship only if gold, band, YCB, the references, the green Moomin and the
+   examples gate (`eval/run-photos.mjs`, no flags it cannot explain) all agree.
+2. **Messy backgrounds** (the owner's Le Creuset shots): the cut-out is right, the fit is not.
+   (a) the hinted polish lands in a local minimum: search a grid inside the window first;
+   (b) a piece of a neighbouring cup stuck to the rim stretches the rim: cut pieces joined by a
+   thin neck before fitting; (c) Koppkik guesses about 14° for any close shot: train it on close,
+   cluttered scenes (synthetic shelves with other cups, phone-close cameras).
+3. **Camera data** (`capture/exif.js`, off in `worker.js READ_WITH_CAMERA`): switch on once the
+   owner's tape measurements of four cups (rim, base, height) show it helps; the error reports
+   carry the camera data meanwhile.
+4. **Handles**: thickness reads about 12 % thick on the references; tilted views read the
+   handle's top as thickness. Check every example's 3D handle (render beside the photo).
+5. **Koppkik**: tilt bins with a confidence, so the fit widens its search when unsure.
+6. **Look at the error reports** (`reporting/download.mjs`) often: every failure is a test case.
+7. **Gallery**: shares are kept (`galleri/` in KV); a gallery page comes after the owner has
+   looked through them.
+
 ## Now (2026-10-28)
 
 **Shipped today:** the about page in three parts with a reading rail and rolling numbers;
