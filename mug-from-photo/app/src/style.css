@@ -176,7 +176,8 @@ a { color: inherit; }
 .pill.round.share { right: calc(14px + var(--save-w) + 8px + 32px + 8px); }
 .sharecard #share-text { height: 5.8em; } /* four lines, whatever the state says */
 .sharecard .share-row { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
-.sharecard .share-row .pill { min-width: 8.5em; justify-content: center; }
+.sharecard > * { justify-self: stretch; } /* full width, centred text: a shorter title moves nothing */
+.sharecard .share-row .pill { width: 8.5em; justify-content: center; }
 .sharecard small a { color: inherit; text-underline-offset: 2px; }
 .save .pill[data-tip]::after { left: auto; right: 0; }
 .save .pill:not([aria-disabled="true"])::after { display: none; } /* usable: the menu says it */
