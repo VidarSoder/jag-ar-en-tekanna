@@ -1,0 +1,155 @@
+{
+ "name": "v7-openimages",
+ "args": {
+  "name": "v7-openimages",
+  "steps": 3000,
+  "batch": 32,
+  "lr": 0.0007,
+  "seed": 7,
+  "synth_share": 0.5,
+  "max_hidden": 0.4,
+  "max_synth": 4000,
+  "occlude": 0.35,
+  "init": "v5-occlude",
+  "resume": false
+ },
+ "trainingPhotos": 1870,
+ "syntheticPhotos": 3805,
+ "heldOutSynthetic": 195,
+ "bestGoldIou": 0.9566,
+ "bestScore": 0.9289,
+ "bestScoreIs": "mean of gold and gold with a band",
+ "perGold": {
+  "brown-square-handle": 0.9364,
+  "tiki-relief": 0.9836,
+  "brown-relief": 0.974,
+  "yellow-tall": 0.9818,
+  "mustard-tall": 0.9564,
+  "silver-tapered": 0.9625,
+  "blue-floral": 0.9248,
+  "pink-floral": 0.9388,
+  "bird-floral": 0.9371,
+  "reed-floral": 0.8907,
+  "pink-ruler": 0.9225,
+  "enamel-blue-rim": 0.9631,
+  "ibm": 0.9694,
+  "blue-onion": 0.9577,
+  "white-on-white": 0.9555,
+  "white-signature": 0.9639,
+  "moomin-stripes-a": 0.9696,
+  "moomin-stripes-b": 0.9656,
+  "pale-blue-table": 0.9566,
+  "diner-dark": 0.9535,
+  "raa-dark": 0.969,
+  "diner-shadow": 0.9711,
+  "white-wood": 0.9827,
+  "blue-high-angle": 0.9548,
+  "white-high-angle": 0.9746
+ },
+ "history": [
+  {
+   "step": 250,
+   "loss": 0.0958,
+   "goldIou": 0.9479,
+   "goldBandIou": 0.8822,
+   "heldOutSynthIou": 0.9339,
+   "seconds": 396.2
+  },
+  {
+   "step": 500,
+   "loss": 0.0967,
+   "goldIou": 0.9564,
+   "goldBandIou": 0.8876,
+   "heldOutSynthIou": 0.9425,
+   "seconds": 898.9
+  },
+  {
+   "step": 750,
+   "loss": 0.1677,
+   "goldIou": 0.952,
+   "goldBandIou": 0.8925,
+   "heldOutSynthIou": 0.9384,
+   "seconds": 1412.8
+  },
+  {
+   "step": 1000,
+   "loss": 0.0823,
+   "goldIou": 0.9535,
+   "goldBandIou": 0.8879,
+   "heldOutSynthIou": 0.9379,
+   "seconds": 1907.3
+  },
+  {
+   "step": 1250,
+   "loss": 0.083,
+   "goldIou": 0.9446,
+   "goldBandIou": 0.8862,
+   "heldOutSynthIou": 0.9418,
+   "seconds": 2417.3
+  },
+  {
+   "step": 1500,
+   "loss": 0.0867,
+   "goldIou": 0.9491,
+   "goldBandIou": 0.8869,
+   "heldOutSynthIou": 0.9481,
+   "seconds": 2911.4
+  },
+  {
+   "step": 1750,
+   "loss": 0.0911,
+   "goldIou": 0.9566,
+   "goldBandIou": 0.9012,
+   "heldOutSynthIou": 0.9447,
+   "seconds": 3404.2
+  },
+  {
+   "step": 2000,
+   "loss": 0.073,
+   "goldIou": 0.954,
+   "goldBandIou": 0.8919,
+   "heldOutSynthIou": 0.9491,
+   "seconds": 3905.9
+  },
+  {
+   "step": 2250,
+   "loss": 0.1307,
+   "goldIou": 0.9575,
+   "goldBandIou": 0.8981,
+   "heldOutSynthIou": 0.9528,
+   "seconds": 4411.6
+  },
+  {
+   "step": 2500,
+   "loss": 0.082,
+   "goldIou": 0.9557,
+   "goldBandIou": 0.896,
+   "heldOutSynthIou": 0.9505,
+   "seconds": 4945.7
+  },
+  {
+   "step": 2750,
+   "loss": 0.0722,
+   "goldIou": 0.9561,
+   "goldBandIou": 0.8959,
+   "heldOutSynthIou": 0.9507,
+   "seconds": 5446.9
+  },
+  {
+   "step": 3000,
+   "loss": 0.0804,
+   "goldIou": 0.9566,
+   "goldBandIou": 0.8964,
+   "heldOutSynthIou": 0.951,
+   "seconds": 5974.5
+  }
+ ],
+ "timings": {
+  "data": 51.3,
+  "train": 5974.8,
+  "export": 1.6,
+  "total": 6027.9
+ },
+ "onnxBytes": 831743,
+ "device": "mps"
+}
