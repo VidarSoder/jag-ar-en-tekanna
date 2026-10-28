@@ -57,7 +57,11 @@ training/
 │   ├── make-synth.mjs         headless Chrome (GPU) -> data/synth/: photos, masks, scenes.jsonl (each scene's truth)
 │   ├── camera.js              the synthetic camera, shared by the renderer and the targets
 │   ├── targets.mjs            each scene's exact reading targets (tilt, base/rim in the image, mug/1) -> targets.jsonl
-│   └── review-sheet.py        a contact sheet with the masks outlined, to check by eye
+│   ├── review-sheet.py        a contact sheet with the masks outlined, to check by eye
+│   ├── profile-bank.py        real cup wall profiles (16 radii, base to rim) measured on the permissively licensed
+│   │                          3D meshes in the owner's MugData copy; --sheet draws a contact sheet to check by eye
+│   └── profile-bank.json      the bank: each profile with source, licence, credit, url, proportions, handle, and
+│                              the rejected meshes with the reason (in git)
 ├── train-reading.py       the reading model: photo + mask -> tilt, base/rim points, profile, handle (side, curve,
 │                          size), wall, in one pass; trained on the synthetic truth (synth/targets.mjs)
 ├── eval-reading.py        a reading run scored on the YCB rig photos (exact tilt and profile) -> runs/<name>/ycb.json
