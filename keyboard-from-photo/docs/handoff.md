@@ -97,17 +97,17 @@ decides, or the mug session's next push carries it.
 
 ### The photo laid on, a standard keyboard, the product layouts (2026-10-29, evening 2)
 
-- **The photo laid on, selectively** (every example; judge on localhost:4818): after the typing, a
-  second light sweeps the caps and each cap whose photo reads cleanly takes its real print from it:
-  `model.cap_cell` straightens the cap top from the photo through the fitted camera, finds where the
-  photo's own cap sits (up to 2.5 mm off: the window whose rim the photo leaves clear), and keeps only
-  what differs from the cap's photographed colour (legends, wear, stains), laid on the described cap
-  colour at the described legend's contrast, lit like the caps. Long thin marks along the edge (the
-  gap, the cap's front) are dropped; a cap whose print is cut by the edge, or that shows no print
-  where it has a legend, keeps its drawn legend (on the five: 39-62 % of caps take the photo). The
-  case takes nothing from the photo but its decals: copying it smeared cap sides, the table and red
-  caps onto it (the owner: "it blends too much"). Beat "texture" ("Fotot läggs på"); material
-  `photo`, the cells packed into one JPEG (`model.skin_atlas`).
+- **The photo's print only on special caps** (the owner: a normal button is drawn in our type,
+  the photo only where a cap is special, never over other buttons). `model.special_cap` decides by
+  the description: marks (stains, dirt, scratches, shine, stickers, yellowing), a worn legend, a
+  moved, foreign or blank cap (capSwap), a logo or icon glyphs. For those, `model.cap_cell`
+  straightens the cap top from the photo through the fitted camera, finds where the photo's own cap
+  sits (up to 2.5 mm off), and keeps only what differs from the cap's photographed colour, laid on
+  the described cap colour at the described legend's contrast, lit like the caps, on that cap's top
+  only. A special cap whose photo does not read cleanly (print cut by the edge, none where a legend
+  should be) keeps its drawn look. Now: the office board's worn keys (6 of 8); nothing else on the
+  five. The case takes nothing from the photo but its decals. The "texture" beat ("Fotot läggs på")
+  plays only when some cap takes the photo. Tested: `test_the_photo_lands_only_on_special_caps`.
 - **The standard keyboard** (`description/standard/standard-keyboard.json`, built by
   `publishing/make-standard.py` into `app/standard/`): a Swedish ISO TKL, dark caps, the brand's
   red on Esc and Enter, "SeeTangent" on the case, MX internals. The page builds it for one's own

@@ -16,8 +16,8 @@ in shaders.
   5. Power on: a band of light sweeps under the caps left to right, each key lifting as it passes.
   6. Type: the board types SEETANGENT, key by key (and, on the desk, the words appear on the
      monitor: merge_setting.py).
-  7. With a photo: the photo is laid onto the model, cap tops and case top, swept left to right
-     behind a second pass of the light (model.photo_skin).
+  7. With a photo and special caps (stains, wear, stickers): their real print is laid on from the
+     photo, swept left to right behind a second pass of the light (model.photo_skin).
 
 A board with a PCB is populated on the spot while it grows: its copper traces printed across it
 left to right, then its pads and diodes a row at a time from the back, then its controller and

@@ -38,7 +38,7 @@ eval/references/
 │   ├── from_description.py a keyboard/1 description -> the builder's input: the only way in
 │   ├── decals.py           logos and text on the case: placed through the camera, their pixels from the photo
 │   ├── model.py            builder input -> triangles: the case (tray and deck), the internals, keycaps per profile row,
-│   │                       and with a photo its skin: each cleanly read cap's real print, straightened from the photo
+│   │                       and with a photo the special caps' real print (stains, wear, stickers), straightened from it
 │   ├── internals.py        what is inside: the mechanism's layers and every key's switch, stabilizer or dome
 │   ├── legends.py          the legend atlas: one texture cell per cap top, its colour and legends as printed
 │   ├── assembly.py         how a keyboard assembles: plan, exploded stack, assembly bottom up, a typed word,

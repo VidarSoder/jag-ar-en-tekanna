@@ -82,11 +82,12 @@ key's four corners in the photo (as shares of its width and height, `trace.json`
 keys' top centres) and written as `trace.json` `camera`. The reader outputs the outline and the
 corners; the fit is deterministic and moves to the browser with the builder.
 
-The same camera lays **the photo's print onto the caps** at the end of the build (beat "texture"):
-each cap whose photo reads cleanly takes what its photo shows beyond its own colour (the real
-legends, wear, stains: `model.cap_cell`), so what no field describes still shows; the others keep
-their drawn legends. It is only as good as the key positions and the camera (a cap may sit up to
-2.5 mm off and still be found), which is one more reason to score the reader on corners.
+The same camera lays **the photo's print onto the special caps** at the end of the build (beat
+"texture"): a cap the description calls special (`keys[].marks`, `legend.worn`, `capSwap`, a logo
+or icon glyph) takes its real print from the photo (`model.special_cap`, `model.cap_cell`); every
+other cap is drawn. So the reader should mark what is special on a cap; a normal legend it only
+has to name. It is only as good as the key positions and the camera (a cap may sit up to 2.5 mm
+off and still be found), which is one more reason to score the reader on corners.
 
 A photo the reader cannot read (or, until it is trained, any photo) builds **the standard
 keyboard** (`description/standard/standard-keyboard.json`); the page says so in plain words.

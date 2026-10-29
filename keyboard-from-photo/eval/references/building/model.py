@@ -234,14 +234,14 @@ SKIN_MOST_INK = 0.38                                        # a cap whose top is
 def cap_cell(photo, camera, top, cap_hex, printed=False, legend_hex=None):
     """One cap top's skin, straightened from the photo: the cap top's rectangle (tx0, ty0, tx1, ty1,
     and its plane z = a + b x + c y) sampled through the camera, row 0 at the back, moved by up to
-    SKIN_SEARCH_MM to where the photo's own cap top is (the window whose rim the photo leaves clear). Only what the
-    photo shows differing from the cap's own photographed colour (the median of the top) is taken:
-    legends, wear, stains, stickers, as a difference laid on the description's cap colour (scaled
-    to the described legend's contrast, `legend_hex`), so the model's colour and light stay. The margin stays plain, and so does a long thin mark along the
-    edge of the trusted area (a fit off by a millimetre shows the gap or the cap's front there).
-    None when the photo does not show this cap cleanly: its top mostly unlike a cap (hidden), print
-    cut by the trusted area's rim, or no print where the cap has a legend (`printed`): the photo's
-    cap sits off the model's, and the cap keeps its drawn legend."""
+    SKIN_SEARCH_MM to where the photo's own cap top is (the window whose rim the photo leaves clear).
+    Only what the photo shows differing from the cap's own photographed colour (the median of the
+    top) is taken: legends, wear, stains, stickers, as a difference laid on the description's cap
+    colour (scaled to the described legend's contrast, `legend_hex`), so the model's colour and light
+    stay. The margin stays plain, and so does a long thin mark along the edge of the trusted area (a
+    fit off by a millimetre shows the gap or the cap's front there). None when the photo does not
+    show this cap cleanly: its top mostly unlike a cap (hidden), print cut by the trusted area's rim,
+    or no print where the cap has a legend (`printed`); the cap then keeps its drawn legend."""
     tx0, ty0, tx1, ty1, (a, b, c) = top
     k = SKIN_PX_PER_MM
     nw, nh = max(4, round((tx1 - tx0) * k)), max(4, round((ty1 - ty0) * k))
@@ -288,13 +288,23 @@ def cap_cell(photo, camera, top, cap_hex, printed=False, legend_hex=None):
     return out
 
 
+def special_cap(key):
+    """Whether a cap is one the photo shows better than the builder draws it, by its description:
+    marks on it (stains, dirt, scratches, shine, stickers, yellowing), a worn legend, a cap moved,
+    foreign or blank (capSwap), a logo or icon glyphs. Every other cap is drawn: a normal legend in
+    the builder's type looks cleaner than a photo's."""
+    legend = key.get("legend") or {}
+    return bool(key.get("marks") or legend.get("worn") or key.get("capSwap") or legend.get("layout") == "logo"
+                or any(g.get("icon") for g in legend.get("glyphs", []) if isinstance(g, dict)))
+
+
 def photo_skin(mesh, ref, cap_of, turned):
-    """The photo laid onto the caps (with a photo and its fitted camera): every cap top whose photo
-    reads cleanly gets a copy lifted SKIN_LIFT, textured with cap_cell (the real legends, wear and
-    marks on the cap's own colour), in a group per key ("skin:key:i", riding with the key). Turned
-    keys and caps the photo does not show cleanly keep their drawn legends. The case gets no skin:
-    what is printed on it comes as decals. Returns (the groups as [{label, parent, kind, at}], at:
-    0..1 across the board for the sweep; the cells, in group order)."""
+    """The photo laid onto the special caps (special_cap; with a photo and its fitted camera): each
+    whose photo reads cleanly (cap_cell) gets a copy of its top lifted SKIN_LIFT, textured with its
+    real print on its own colour, in a group per key ("skin:key:i", riding with the key), never
+    reaching past its own top. Turned keys keep their drawn legends. The case gets no skin: what is
+    printed on it comes as decals. Returns (the groups as [{label, parent, kind, at}], at: 0..1
+    across the board for the sweep; the cells, in group order)."""
     photo, camera = ref.get("photo"), ref.get("camera")
     if photo is None or camera is None or not mesh.t:
         return [], []
@@ -316,10 +326,13 @@ def photo_skin(mesh, ref, cap_of, turned):
         v = tri[sel].reshape(-1, 3)
         tx0, ty0, tx1, ty1 = v[:, 0].min(), v[:, 1].min(), v[:, 0].max(), v[:, 1].max()
         plane = np.linalg.lstsq(np.c_[np.ones(len(v)), v[:, 0], v[:, 1]], v[:, 2], rcond=None)[0]
-        legend = ref["keyboard"]["keys"][key].get("legend") or {}
-        printed = any(isinstance(v, str) and v.strip() for f, v in legend.items() if f != "layout")
-        cell = cap_cell(photo, camera, (tx0, ty0, tx1, ty1, plane), cap_of[key], printed,
-                        key_colours(ref["keyboard"], ref["keyboard"]["keys"][key])[1])
+        k = ref["keyboard"]["keys"][key]
+        if not special_cap(k):
+            continue                                         # a normal cap: its drawn legend says it all
+        legend = k.get("legend") or {}
+        printed = any(isinstance(v, str) and v.strip() for f, v in legend.items() if f not in ("layout", "worn"))
+        cell = cap_cell(photo, camera, (tx0, ty0, tx1, ty1, plane), cap_of[key], printed and not legend.get("worn"),
+                        key_colours(ref["keyboard"], k)[1])
         if cell is None:
             continue
         label = f"skin:key:{key}"
