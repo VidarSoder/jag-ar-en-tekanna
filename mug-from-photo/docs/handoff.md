@@ -31,6 +31,23 @@ with the right shape, handle and colours. In order:
 7. **Gallery**: shares are kept (`galleri/` in KV); a gallery page comes after the owner has
    looked through them.
 
+## Morning of 2026-10-29: the M3 offline, the Pro carries on
+
+The M3 went to work (offline, without the SSD). Its training (v17h-saucers, stopped at step 1100)
+moved to the Pro: `~/seemugg/night-queue6.sh` resumes it once queue 5 is done (v16hL's last
+steps, v16h, v17hL-saucers, v16L). Tonight's runs and the Toys4K walls are also backed up on the
+SSD (`/Volumes/SSD/seekopp/backup-2026-10-29/`).
+
+**Best so far, not shipped:** v16hL at step 5700 (large, handle output 72 % on held-out synthetic):
+YCB 94.1 % (shipped 86.5 %), wide 75.9 % (66.8 %), band 93.8 % (93.1 %), one example flag (the
+green Moomin, better), but main gold 93.9 % (94.4 %; mustard-tall's and brown-square-handle's dark
+handles are lost) and measured IMG_8042 falls to the colour cut-out (the shadow under the foot).
+Every model trained on the two-teacher labels takes in reflections and shadows under the cup:
+clean those out of the labels and add dark handles to the scenes, then retrain from v16hL.
+
+**Decided:** Toys4K is kept for training and never distributed (`training/data/profile-bank-local.json`,
+git-ignored; the committed bank keeps the slots by id).
+
 ## The night of 2026-10-28/29
 
 **Done tonight:** the axis whose body spills less onto the background wins either way round

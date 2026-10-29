@@ -84,6 +84,8 @@ export function compute() {
   const latest = (series) => history.filter((h) => h.series === series).at(-1) ?? null;
   // What the page runs: the cut-out model and the reading model's tilt ("app+learned").
   const app = latest("app+learned") ?? latest("app"), ycb = latest("app+learned@ycb") ?? latest("app@ycb");
+  // The wide set (gold.json's wide: saucers, glass, odd shapes and handles), scored apart.
+  const wide = latest("app+learned@wide");
   const synthMade = existsSync(join(TRAINING, "synth-made.json")) ? json(join(TRAINING, "synth-made.json")).photos : 0;
   return {
     model: { run: model.run, input: model.input, parameters: Math.round(modelBytes / 4), bytes: modelBytes },
@@ -110,7 +112,7 @@ export function compute() {
     steps: json(join(APP, "about/steps.json")),
     backbone: json(join(TRAINING, "backbone.json")),
     tokens: tokenUse(),
-    gold: { photos: json(join(EVAL, "gold/gold.json")).mugs.length, rig: json(join(EVAL, "gold3d/ycb/gold.json")).mugs.length,
+    gold: { photos: json(join(EVAL, "gold/gold.json")).mugs.length, wide: (json(join(EVAL, "gold/gold.json")).wide ?? []).length, rig: json(join(EVAL, "gold3d/ycb/gold.json")).mugs.length,
       meshes: readdirSync(join(EVAL, "gold3d")).filter((f) => f.endsWith(".json")).length },
     results: app && { read: app.read, of: app.mugs, iou: app.meanIou, ms: app.meanMs },
     // How the score climbed: each shipped change that set a new best on the test photos.
@@ -120,6 +122,7 @@ export function compute() {
         .filter((h) => h.meanIou > best && (best = h.meanIou))
         .map((h) => ({ date: h.run.slice(0, 10), iou: h.meanIou, label: CLIMB.find(([re]) => re.test(h.note ?? ""))?.[1] ?? "" }));
     })(),
+    wide: wide && { read: wide.read, of: wide.mugs, iou: wide.meanIou },
     rig: ycb && { read: ycb.read, of: ycb.mugs, // (mugs already leaves out the photos to refuse)
       refused: ycb.refusalsRight ?? 0, refusals: ycb.refusals ?? 0 },
     sizes: {
@@ -305,11 +308,12 @@ export function render(n, made = new Date()) {
   <section class="part p3">
     ${chapter(3, "hur-bra", "Hur bra den är", "Hur stor del av koppens kontur som hamnar rätt, och hur det har gått uppåt.")}
     ${n.results ? `<div class="score reveal"><b>${odo(pct(n.results.iou))}</b><span>av koppens kontur hamnar rätt på våra testfoton, och ${sv(n.results.read)} av ${sv(n.results.of)} blir en kopp.${n.rig ? ` På foton där formen är uppmätt blir ${sv(n.rig.read)} av ${sv(n.rig.of)} en kopp.` : ""}</span></div>` : ""}
+    ${n.wide ? `<p class="note reveal">På ett svårare testset, ${sv(n.wide.of)} koppar av sorter de vanliga testfotona saknar (på fat, i glas, med ovanliga former och handtag, uppifrån, i handen), hamnar ${pct(n.wide.iou)} rätt och ${sv(n.wide.read)} av ${sv(n.wide.of)} blir en kopp. Kopparna på fat är svårast: fatet följer ofta med i utskärningen.</p>` : ""}
     <div class="climb reveal" role="img" aria-label="${n.climb.map((c) => `${c.label || c.date}: ${pct(c.iou)}`).join(", ")}">
       ${n.climb.map((c) => { const lo = Math.min(...n.climb.map((x) => x.iou)) - 0.04, hi = Math.max(...n.climb.map((x) => x.iou)); return `<div class="col"><span class="v">${odo(pct(c.iou))}</span><span class="track"><span class="fill" style="height:${(100 * (c.iou - lo) / (hi - lo)).toFixed(1)}%"></span></span><span class="t">${esc(c.label)}<small>${esc(new Date(c.date).toLocaleDateString("sv-SE", { day: "numeric", month: "short" }))}</small></span></div>`; }).join("")}
     </div>
     <details class="more"><summary>Hur mäter vi?</summary>
-    <p>Vi har ${sv(n.gold.photos)} riktiga testfoton där koppens kontur är ritad och kontrollerad för hand, och ${sv(n.gold.rig)} foton från en kalibrerad rigg där koppens form och kamerans vinkel är exakt uppmätta (${sv(n.gold.meshes)} 3D-skannade muggar). Procenten är överlappet mellan konturen appen ritar och den kontrollerade (IoU): hur mycket som är rätt av allt som någon av dem säger är kopp. En ny modell eller ett nytt sätt tas bara in om siffrorna blir bättre.</p>
+    <p>Vi har ${sv(n.gold.photos)} riktiga testfoton där koppens kontur är ritad och kontrollerad för hand, ${sv(n.gold.wide)} svårare som mäts för sig, och ${sv(n.gold.rig)} foton från en kalibrerad rigg där koppens form och kamerans vinkel är exakt uppmätta (${sv(n.gold.meshes)} 3D-skannade muggar). Procenten är överlappet mellan konturen appen ritar och den kontrollerade (IoU): hur mycket som är rätt av allt som någon av dem säger är kopp. En ny modell eller ett nytt sätt tas bara in om siffrorna blir bättre.</p>
     <p>Alla sätt vi prövat att läsa testfotona, senaste mätningen av varje:</p>
     ${bars(n.variants.map((v) => ({ label: esc(v.label), note: `${sv(v.read)} av ${sv(v.of)} blev en kopp`, value: v.iou })), pct)}
     </details>
