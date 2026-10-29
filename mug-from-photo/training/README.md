@@ -103,10 +103,13 @@ training/
 │                          size), wall, in one pass; trained on the synthetic truth (synth/targets.mjs)
 ├── eval-reading.py        a reading run scored on the YCB rig photos (exact tilt and profile) -> runs/<name>/ycb.json
 ├── predict-reading.py     a reading run's readings of the gold photos, for eval/run-gold.mjs --reading or --hint
-├── train-cutout.py        training on MPS, real and synthetic photos mixed, scored on the gold set (never trained on) -> runs/<name>/
+├── train-cutout.py        training on CUDA or MPS, real and synthetic photos mixed, scored on the gold set (never trained on) -> runs/<name>/
 │                          --handles <weight>: a second output, the handle's pixels, learnt from synth handles/
 │                          --openings <weight>: a third, the opening's pixels, from synth openings/
 │                          --occlude: things painted in front of the mug; --init: fine-tune a run; --resume: from its checkpoint
+│                          --keep-every <n>: also keep the weights every n steps (runs/<name>/steps/)
+├── average-steps.py       a run's kept steps averaged into one model, batch norm measured afresh -> runs/<name>-avg/
+├── gpu-box/               training on an NVIDIA machine over ssh: setup, send the data, train and fetch (own README)
 ├── supervise.py           keeps any long run going (training, rendering, labelling): restarts it when it crashes, its log
 │                          stalls, or with --progress when its progress mark stops changing (a run that loops); the log's
 │                          last [supervise] line says done or giving up

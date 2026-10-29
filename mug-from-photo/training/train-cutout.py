@@ -348,7 +348,7 @@ def main():
     INPUT = args.input  # every function here reads it from the module
     timings, t0 = {}, time.time()
     torch.manual_seed(args.seed)
-    dev = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+    dev = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
     run = HERE / "runs" / args.name
     run.mkdir(parents=True, exist_ok=True)
     parts = 3 if args.openings else 2 if args.handles else 1
@@ -475,7 +475,7 @@ def main():
                 (run / "steps").mkdir(exist_ok=True)
                 save(net.state_dict(), run / "steps" / f"{step}.pt")
         if step % 50 == 0:
-            mps = torch.mps.current_allocated_memory() / 1e9 if dev.type == "mps" else 0
+            mps = (torch.mps.current_allocated_memory() if dev.type == "mps" else torch.cuda.memory_allocated() if dev.type == "cuda" else 0) / 1e9
             print(f"  step {step:5d}  {(time.time() - t_beat) / 50:.2f} s/step  loss {float(loss):.3f}  "
                   f"memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e9:.1f} GB peak, {mps:.1f} GB on the GPU", flush=True)
             t_beat = time.time()
