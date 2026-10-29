@@ -10,6 +10,7 @@ animation, and checked against what the description says:
   marked       stains, dirt, scratches, shine, stickers, yellowing painted on the cap
   pressed      keys held down: a key's travel lower
   patched      a standard layout plus changes (layout.ref + keysMode patch), in other languages
+  products     every product layout (split, contoured, vintage, gaming, steno), patched by legend
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/tests/test_scenarios.py
 """
@@ -163,6 +164,24 @@ class Scenarios(unittest.TestCase):
                 if lang == "de-DE":
                     self.assertEqual(by["D06"]["legend"]["main"], "Z")
                 self.assertEqual(key_colours(full, by["lshift"])[0], "#606060")   # a modifier, by its group
+                self.check(kb)
+
+    def test_every_product_layout_builds(self):
+        """Each product layout (description/layouts/products.json: split, contoured, vintage, gaming,
+        steno boards) builds with its own keys, legends and pitch, and a patch matched by legend."""
+        products = json.loads((PART / "description" / "layouts" / "products.json").read_text())["layouts"]
+        for ref, product in products.items():
+            with self.subTest(ref=ref):
+                first = next(k for k in product["keys"] if (k.get("legend") or {}).get("main"))
+                kb = {"schema": "keyboard/1", "form": {"size": "other", "arrangement": "column-stagger", "split": "unibody", "height": "standard"},
+                      "layout": {"standard": "none", "ref": ref}, "keysMode": "patch",
+                      "keycaps": {"profile": "oem", "colourway": {"alpha": {"cap": "#2a2c31", "legend": "#eeeeee"}}}, "case": {"colour": "#303030"},
+                      "keys": [{"legend": {"main": first["legend"]["main"]}, "colour": {"cap": "#cc2222"}}]}
+                full, origin = expand(kb)
+                self.assertEqual(origin, ref)
+                self.assertEqual(len(full["keys"]), len(product["keys"]))
+                self.assertIn("#cc2222", [(k.get("colour") or {}).get("cap") for k in full["keys"]])
+                self.assertEqual(full["layout"]["pitchMm"]["x"], product["pitchMm"])
                 self.check(kb)
 
     def test_a_layout_the_library_lacks_builds_from_its_form(self):

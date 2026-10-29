@@ -105,6 +105,8 @@ function reveal() {
   $("stamp").classList.remove("show");
   play();
   $("speed").textContent = num(current.keys);
+  $("spec-text").textContent = current.standard ? "tangenter i vårt standardtangentbord – ditt foto läses inte än"
+    : "tangenter, var och en på sin plats";
   $("spec").classList.add("on");
   setActions("ready");
   window.ready = true;                                     // for capturing the page when it is done
@@ -119,7 +121,7 @@ const PARTS = { case: "Hölje", "layer:pcb": "Kretskort", "layer:plate": "Stålp
   "layer:domeweb": "Kupolmatta", "layer:backplate": "Bottenplatta", stabs: "stabilisatorer", keys: "tangenter" };
 const SWITCHES = { "mx-plate-pcb": "brytare", "rubber-dome-membrane": "gummikupoler", "scissor-membrane": "saxar" };
 const BEATS = { plan: "Ritar planen", traces: "Kopparbanorna trycks", components: "Dioder, rad för rad", controller: "Styrkrets och USB-C",
-  anatomy: "Alla delar", assemble: "Monterar", power: "Ström på", type: "Skriver SEETANGENT", done: "Klart" };
+  anatomy: "Alla delar", assemble: "Monterar", power: "Ström på", type: "Skriver SEETANGENT", texture: "Fotot läggs på", done: "Klart" };
 // Every shot is framed from the board itself (its footprint, the stack's height) and the view's
 // shape, aimed at the keyboard (the setting centres it on the origin): the plan from above, the
 // exploded stack from low at the side, the assembly with the caps still above it, the typing from
@@ -162,7 +164,7 @@ function framed(info, { x = 0, y = 0, z = 0, gl = null, w, h, az, polar, margin 
 // on the spot, close on its left half as the traces print, across to its right half as the rows
 // of parts arrive, onto the chip as it lands, out to the stack as the plate comes; close on the
 // board as it assembles; low as the light passes under the caps; the keyboard and the monitor
-// together as it types.
+// together as it types; over the board as the photo is laid on.
 function script(info, beats, end) {
   const at = (part) => beats.find((b) => b.part === part)?.at;
   const W = info.footprintMm?.width ?? 440, D = info.footprintMm?.depth ?? 140;
@@ -181,6 +183,7 @@ function script(info, beats, end) {
   cue(at("assemble"), () => shot("board", info));
   cue(at("power") != null ? at("power") - 0.3 : null, () => framed(info, { x: W / 2, y: D * 0.45, z: 18, w: W * 0.95, h: D * 1.6, az: -10, polar: 58 }));
   cue(at("type") != null ? at("type") - 0.25 : at("done") - 0.6, () => framed(info, { gl: [0, 0.15, -0.21], w: 860, h: 600, az: -6, polar: 73, margin: 1.02 }));
+  cue(at("texture") != null ? at("texture") - 0.3 : null, () => framed(info, { x: W / 2, y: D * 0.5, z: 12, w: W * 1.02, h: D * 1.5, az: -8, polar: 50 }));
   return cues.sort((a, b) => a[0] - b[0]);
 }
 const DIM = 0.55;                                          // the room's light while the board is built
@@ -399,12 +402,32 @@ async function fromPhoto(file) {
   }
   if (stale()) return;
   showPhotoOnStage(bitmap);
+  const bytes = fetch("standard/model.glb").then((r) => r.arrayBuffer());
   await sweep("read", reduced ? 200 : 1400, stale);
   if (stale()) return;
-  $("status").classList.remove("on");
-  notice("Egna foton kan SeeTangent inte läsa än", "Vi tränar läsningen just nu. Testa ett av exemplen nedanför så länge.");
-  setActions("ready-photo");
+  // The reader is still being trained, so the photo is not read yet: the page builds the standard
+  // keyboard (publishing/make-standard.py), the same build any read keyboard gets, and says so.
+  // Once the reader can tell a keyboard, only photos it calls one get here.
+  let model;
+  try {
+    const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
+    model = showModel(await bytes);
+    progress("build", 0);
+    await loaded;
+  } catch {
+    $("status").classList.remove("on");
+    notice("Egna foton kan SeeTangent inte läsa än", "Vi tränar läsningen just nu. Testa ett av exemplen nedanför så länge.");
+    setActions("ready-photo");
+    return;
+  }
+  if (stale()) return;
+  current = { id: "standard", standard: true, name: "Standardtangentbord", keys: STANDARD_KEYS, build: model.build,
+              footprintMm: model.footprintMm, camera: null, photo: null, description: "standard/description.json" };
+  mv.pause();
+  mv.currentTime = 0;
+  reveal();
 }
+const STANDARD_KEYS = 88;                                  // description/standard/standard-keyboard.json: a TKL ISO
 
 function begin() {
   playing++;                                               // a build still narrating stops

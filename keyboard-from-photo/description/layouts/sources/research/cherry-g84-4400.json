@@ -1,0 +1,757 @@
+{
+ "id": "cherry-g84-4400",
+ "name": "Cherry G84-4400 compact keyboard with trackball (US, ANSI, 83 keys)",
+ "pitchMm": 18,
+ "sources": [
+  {
+   "url": "https://github.com/alpsfordays/G84-4100BEAN/blob/main/PCB/g84_dropin.kicad_pcb",
+   "what": "Exact switch positions (mm) and keycap outlines (Dwgs.User) of all 83 keys from a drop-in replacement PCB for the G84-4100 (same keyboard section as the 4400); rows 18 mm apart, 18 mm and 16 mm ('1uS') key widths",
+   "licence": "'No Wastemans licence' (CC BY-SA 4.0 with exceptions), per the repo README"
+  },
+  {
+   "url": "https://github.com/Lotlab/lkb-configurator-keyboards/blob/master/lotlab/g84-4100.json",
+   "what": "Row order and legends of the 83-key G84-4100 (no Windows keys): Ctrl Fn Alt ` Space Alt Ins Del arrows; F11/F12 on Fn+F1/F2",
+   "licence": "not stated"
+  },
+  {
+   "url": "https://github.com/vuckale/cherry_ml_4100_qmk_via_firmware",
+   "what": "Default keymap order (Num Lock, Prt Sc, Scroll Lock, Pause) and KLE confirming three narrow keys per right-hand column",
+   "licence": "GPL-2.0+ (keymap header)"
+  },
+  {
+   "url": "https://github.com/cosailer/G84-4100-QMK",
+   "what": "ASCII layout of the 86-key (Windows-key) G84-4100 for comparison: same top five rows, top-right order Num PSc Scr Pas",
+   "licence": "not stated"
+  },
+  {
+   "url": "https://docs.rs-online.com/cf02/A700000015802521.pdf",
+   "what": "Cherry G84-4400 datasheet: US layout (G84-4420LPBEU-2) 83 keys, EU 83, DE/ISO 84; compact 75%",
+   "licence": "Cherry datasheet"
+  },
+  {
+   "url": "https://deskthority.net/wiki/Cherry_G84-4400",
+   "what": "18 mm key pitch; 370 x 139 x 19.6 mm; two-button trackball on the right with five status LEDs; buttons hinge at the bottom; Fn numpad layer",
+   "licence": "deskthority wiki"
+  },
+  {
+   "url": "https://hackaday.com/2025/12/12/review-cherry-g84-4100-keyboard/",
+   "what": "G84-4100 is 282 x 132 mm; Ctrl bottom-left, Insert/Delete left of the arrow keys",
+   "licence": "article"
+  },
+  {
+   "url": "https://www.levata.com/cherry-cherry-g84-4400-keyboards",
+   "what": "Retail copy: 83-key layout and an integrated 16 mm trackball with 2 mouse buttons (single retailer source, via search result)",
+   "licence": "retail copy"
+  }
+ ],
+ "confidence": "high for the 83 keys (exact switch coordinates from a drop-in PCB for the G84-4100, 83 switches = Cherry's US key count); low for the trackball, its two buttons and the LEDs (placed from overall dimensions only, no drawing found)",
+ "notes": "Key positions are from the KiCad switch footprints of the G84-4100BEAN drop-in PCB, converted at 18 mm per u: x = (keycap left edge - 53.83 mm)/18, y = (switch y - 102 mm)/18 (keycaps are offset 4.45 mm from the ML switch centre, the same for every key, so it cancels). Rows are a uniform 18 mm apart (no gap between the F row and the number row). The keyboard section is 14.667u (264 mm) wide: the right-most three columns use 16 mm keys (w 0.8889): Prt Sc/Scroll Lock/Pause, ]/\\/Page Up, / , up arrow/End and left/down/right; Home and Page Down are 16 mm too. Backspace is 1.25u, Enter 1.5u, left Shift 1.75u, right Shift 1.25u, Caps 1.25u, Tab 1u, the '1' key 1.5u (it starts at the left edge; there is no key left of it: ` sits in the bottom row left of Space). Assumption: the G84-4400's key section is identical to the 83-key G84-4100 (same series, same US key count 83, same Fn numpad); the 4400 is 88 mm wider (370 vs 282 mm) and 7 mm deeper for the trackball section. Not confirmed by a drawing. F11 and F12 are not separate keys: Fn+F1 = F11, Fn+F2 = F12 (front legends). The Fn layer turns the 7-8-9 / U-I-O / J-K-L / M area into a numeric keypad (Fn+F11 keypad lock per deskthority). Sources disagree on the order of the top-right keys (Lotlab: Num Lock, Scroll Lock, Prt Sc, Pause; vuckale and cosailer: Num Lock, Prt Sc, Scroll Lock, Pause); the majority order is used. The Lotlab configurator lists Enter as 1.75u, but the PCB keycap outline is 1.5u (27 mm) and the row only sums to 264 mm with 1.5u, so 1.5u is used. Trackball section (estimated): with the 4100's 9 mm side bezel, the keys run 0..14.667u and the case's right edge is at about 20.06u, so the right section spans about 14.67..20.06u. Trackball centre placed at (17.2, 2.5) with r 0.444u (16 mm ball per one retailer; the visible opening in the case is larger). The two buttons are placed side by side below the ball (deskthority: they hinge at the bottom and are pressed at the centre or top), 1.9 x 1.4u each; their exact size is a guess. Five status LEDs sit in this section above the ball (not modelled as keys). Key count: 83 keys + 2 trackball buttons = 85 entries.",
+ "trackball": {
+  "x": 17.2,
+  "y": 2.5,
+  "r": 0.4444
+ },
+ "keys": [
+  {
+   "x": 0.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "Esc",
+   "role": "function"
+  },
+  {
+   "x": 1.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "F1",
+   "role": "function"
+  },
+  {
+   "x": 2.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "F2",
+   "role": "function"
+  },
+  {
+   "x": 3.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "F3",
+   "role": "function"
+  },
+  {
+   "x": 4.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "F4",
+   "role": "function"
+  },
+  {
+   "x": 5.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "F5",
+   "role": "function"
+  },
+  {
+   "x": 6.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "F6",
+   "role": "function"
+  },
+  {
+   "x": 7.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "F7",
+   "role": "function"
+  },
+  {
+   "x": 8.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "F8",
+   "role": "function"
+  },
+  {
+   "x": 9.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "F9",
+   "role": "function"
+  },
+  {
+   "x": 10.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "F10",
+   "role": "function"
+  },
+  {
+   "x": 11.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "Num Lock",
+   "role": "nav"
+  },
+  {
+   "x": 12.0,
+   "y": 0.0,
+   "w": 0.8889,
+   "h": 1,
+   "label": "Prt Sc",
+   "role": "nav"
+  },
+  {
+   "x": 12.8889,
+   "y": 0.0,
+   "w": 0.8889,
+   "h": 1,
+   "label": "Scroll Lock",
+   "role": "nav"
+  },
+  {
+   "x": 13.7778,
+   "y": 0.0,
+   "w": 0.8889,
+   "h": 1,
+   "label": "Pause",
+   "role": "nav"
+  },
+  {
+   "x": 0.0,
+   "y": 1.0,
+   "w": 1.5,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 1.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 2.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 3.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5139,
+   "y": 1.0,
+   "w": 1.25,
+   "h": 1,
+   "label": "Backspace",
+   "role": "modifier"
+  },
+  {
+   "x": 13.7778,
+   "y": 1.0,
+   "w": 0.8889,
+   "h": 1,
+   "label": "Home",
+   "role": "nav"
+  },
+  {
+   "x": 0.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 6.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 8.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 10.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 11.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 12.0,
+   "y": 2.0,
+   "w": 0.8889,
+   "h": 1,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 12.8889,
+   "y": 2.0,
+   "w": 0.8889,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 13.7778,
+   "y": 2.0,
+   "w": 0.8889,
+   "h": 1,
+   "label": "Page Up",
+   "role": "nav"
+  },
+  {
+   "x": 0.0,
+   "y": 3.0,
+   "w": 1.25,
+   "h": 1,
+   "label": "Caps Lock",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 2.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 3.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 5.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 6.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 7.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 8.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 9.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 10.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 11.25,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 12.2639,
+   "y": 3.0,
+   "w": 1.5,
+   "h": 1,
+   "label": "Enter",
+   "role": "modifier"
+  },
+  {
+   "x": 13.7778,
+   "y": 3.0,
+   "w": 0.8889,
+   "h": 1,
+   "label": "Page Down",
+   "role": "nav"
+  },
+  {
+   "x": 0.0,
+   "y": 4.0,
+   "w": 1.75,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 1.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 2.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 4.0,
+   "w": 0.8889,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 11.6389,
+   "y": 4.0,
+   "w": 1.25,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 12.8889,
+   "y": 4.0,
+   "w": 0.8889,
+   "h": 1,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 13.7778,
+   "y": 4.0,
+   "w": 0.8889,
+   "h": 1,
+   "label": "End",
+   "role": "nav"
+  },
+  {
+   "x": 15.25,
+   "y": 4.2,
+   "w": 1.9,
+   "h": 1.4,
+   "label": "Left button",
+   "role": "system"
+  },
+  {
+   "x": 17.25,
+   "y": 4.2,
+   "w": 1.9,
+   "h": 1.4,
+   "label": "Right button",
+   "role": "system"
+  },
+  {
+   "x": 0.0,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 1.0,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "Fn",
+   "role": "modifier"
+  },
+  {
+   "x": 2.0,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 3.0,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "`",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 4.0,
+   "y": 5.0,
+   "w": 5.0,
+   "h": 1,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 9.0,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 10.0,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "Insert",
+   "role": "nav"
+  },
+  {
+   "x": 11.0,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1,
+   "label": "Delete",
+   "role": "nav"
+  },
+  {
+   "x": 12.0,
+   "y": 5.0,
+   "w": 0.8889,
+   "h": 1,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 12.8889,
+   "y": 5.0,
+   "w": 0.8889,
+   "h": 1,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 13.7778,
+   "y": 5.0,
+   "w": 0.8889,
+   "h": 1,
+   "label": "→",
+   "role": "nav"
+  }
+ ]
+}

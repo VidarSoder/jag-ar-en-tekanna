@@ -1,0 +1,32 @@
+{
+ "schema": "keyboard/1",
+ "id": "seetangent-standard",
+ "name": "SeeTangent standard keyboard",
+ "form": {"size": "tkl", "arrangement": "row-stagger", "split": "unibody", "height": "standard"},
+ "layout": {"standard": "iso", "ref": "qmk:tkl_iso"},
+ "keysMode": "patch",
+ "keys": [
+  {"id": "esc", "role": "accent"},
+  {"id": "enter", "role": "accent"}
+ ],
+ "keycaps": {
+  "profile": "cherry",
+  "legends": {"language": "sv-SE", "placement": "top-left"},
+  "colourway": {
+   "alpha": {"cap": "#24262c", "legend": "#f2ede3"},
+   "modifier": {"cap": "#3d414b", "legend": "#f2ede3"},
+   "space": {"cap": "#24262c", "legend": "#f2ede3"},
+   "accent": {"cap": "#e5432f", "legend": "#fffaf0"}
+  }
+ },
+ "switches": {"family": "mx", "light": "south"},
+ "case": {
+  "material": "aluminium",
+  "finish": "anodised",
+  "colour": "#18191d",
+  "keyExposure": "recessed",
+  "bezelMm": {"left": 9, "right": 9, "top": 17, "bottom": 10},
+  "decals": [{"kind": "logo", "text": "SeeTangent", "atMm": [328.1, 137.6], "sizeMm": [46, 8], "colour": "#ffd447"}]
+ },
+ "provenanceDefault": {"source": "inferred", "by": "claude", "note": "SeeTangent's standard keyboard: what is built for a photo that shows a keyboard the reader cannot read yet, and the fallback for every field a reading leaves out. Not a real board."}
+}

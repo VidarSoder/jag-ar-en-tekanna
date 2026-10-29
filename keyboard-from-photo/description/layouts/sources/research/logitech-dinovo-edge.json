@@ -1,0 +1,829 @@
+{
+ "id": "logitech-dinovo-edge",
+ "name": "Logitech diNovo Edge (US, ANSI, PC edition)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://deskthority.net/wiki/Logitech_DiNovo_Edge",
+   "what": "Tenkeyless; 2x3 nav cluster with double-height Delete; Insert on the function row; 41 x 21.4 x 1.5 cm",
+   "licence": "deskthority wiki"
+  },
+  {
+   "url": "https://aphnetworks.com/reviews/logitech_dinovo_edge",
+   "what": "410 x 210 x 11 mm; 18 x 18 mm keys; 38 mm TouchDisc with two buttons underneath; 57 mm touch volume strip with Media Center button above and mute below; left column of five round buttons (standby top, zoom in/out/reset, pointer/left click); Fn turns Insert/Print Screen into Scroll Lock/Pause",
+   "licence": "article"
+  },
+  {
+   "url": "https://digital-lifestyles.info/2008/03/07/logitech-dinovo-edge-bluetooth-keyboard-review-part-2-85",
+   "what": "Volume slider is a vertical strip; F5-F8 media; F keys smaller than usual",
+   "licence": "article"
+  },
+  {
+   "url": "https://digital-lifestyles.info/2008/03/06/logitech-dinovo-edge-bluetooth-keyboard-review-part-1/",
+   "what": "TouchDisc to the right of the keys with two small buttons below; five buttons at the far left: sleep, zoom in, zoom out, 100%, left-click",
+   "licence": "article"
+  },
+  {
+   "url": "https://blog.glyph.im/2006/11/keyboard-review-logitech-dinovo-edge.html",
+   "what": "TouchDisc and volume slider on the right side; duplicate left mouse button on the left side",
+   "licence": "blog"
+  }
+ ],
+ "confidence": "low-medium: no drawing, KLE or firmware layout found. The main ANSI block is standard and likely right in shape; the nav cluster follows deskthority's description; the F-row size, bottom-row modifiers, left button column and the right panel (TouchDisc, slider, buttons) are placed from review text and the overall dimensions.",
+ "notes": "pitchMm 19.05 is the default; no source states the pitch (keycaps are 18 x 18 mm, so the pitch is at least about 18.5 mm). Main block: standard ANSI 15u rows (Backspace 2u, Tab/\\ 1.5u, Caps 1.75u, Enter 2.25u, Shift 2.25/2.75u). F row shortened to h 0.75 because reviews say the F keys are smaller than usual (exact size unknown), with standard 0.5u group gaps. Insert and Print Screen at the right end of the F row (above the nav cluster); Fn turns them into Scroll Lock and Pause (given as shift legends). Nav cluster (deskthority: 2x3, double-height Delete): Delete 1x2 in the left column, Home/Page Up over End/Page Down; inverted-T arrows under it. Bottom row assumed Ctrl, Win, Alt, Space 6.25u, Alt, Fn, Menu, Ctrl (Logitech's usual placement of Fn on that era's boards; not confirmed). Left column: five round buttons, top to bottom Standby, Zoom in, Zoom out, Zoom 100%, Left click (order from aphnetworks; spacing guessed), drawn as 0.55u squares with shape 'round'. Right panel (column centred at x 20.4u after the shift): Media Center button on top, the vertical 57 mm (2.99u) touch volume slider, Mute below it, then the 38 mm TouchDisc (r 0.997u; touchdisc x/y is its centre) with two click buttons below it. Vertical spacing is a guess; the panel is taller than the key block, so the Media Center button sits above the F row on the glass bezel. Width check: from the left buttons (x 0) to the TouchDisc's right edge (21.4u) is 21.4u = 408 mm vs the 410 mm spec, which leaves almost no bezel. The real pitch is therefore probably slightly under 19.05 mm, or the panels are tighter than drawn. The 210 mm depth includes the aluminium palm rest. Coordinates are shifted so the top-left of everything is (0, 0): the left button column starts at x 0, the main block's Esc is at (0.8, 1.15), and the Media Center button is the topmost item. Key count: 5 left buttons + 15 F-row keys + 17 (number row incl. Delete, Home, Page Up) + 16 + 13 + 13 + 11 = 90 keys, plus Media Center, Mute and 2 TouchDisc buttons = 94 entries. No official key count was found to check against. Fn lights hidden icons in the bezel above the F keys (not keys).",
+ "touchdisc": {
+  "x": 20.4,
+  "y": 5.5,
+  "r": 0.997
+ },
+ "volumeSlider": {
+  "x": 20.225,
+  "y": 0.7,
+  "w": 0.35,
+  "h": 2.99
+ },
+ "keys": [
+  {
+   "x": 20.125,
+   "y": 0.0,
+   "w": 0.55,
+   "h": 0.55,
+   "label": "Media Center",
+   "role": "media",
+   "shape": "round"
+  },
+  {
+   "x": 0.0,
+   "y": 1.15,
+   "w": 0.55,
+   "h": 0.55,
+   "label": "Standby",
+   "role": "system",
+   "shape": "round"
+  },
+  {
+   "x": 0.8,
+   "y": 1.15,
+   "w": 1,
+   "h": 0.75,
+   "label": "Esc",
+   "role": "function"
+  },
+  {
+   "x": 2.8,
+   "y": 1.15,
+   "w": 1,
+   "h": 0.75,
+   "label": "F1",
+   "role": "function"
+  },
+  {
+   "x": 3.8,
+   "y": 1.15,
+   "w": 1,
+   "h": 0.75,
+   "label": "F2",
+   "role": "function"
+  },
+  {
+   "x": 4.8,
+   "y": 1.15,
+   "w": 1,
+   "h": 0.75,
+   "label": "F3",
+   "role": "function"
+  },
+  {
+   "x": 5.8,
+   "y": 1.15,
+   "w": 1,
+   "h": 0.75,
+   "label": "F4",
+   "role": "function"
+  },
+  {
+   "x": 7.3,
+   "y": 1.15,
+   "w": 1,
+   "h": 0.75,
+   "label": "F5",
+   "role": "function"
+  },
+  {
+   "x": 8.3,
+   "y": 1.15,
+   "w": 1,
+   "h": 0.75,
+   "label": "F6",
+   "role": "function"
+  },
+  {
+   "x": 9.3,
+   "y": 1.15,
+   "w": 1,
+   "h": 0.75,
+   "label": "F7",
+   "role": "function"
+  },
+  {
+   "x": 10.3,
+   "y": 1.15,
+   "w": 1,
+   "h": 0.75,
+   "label": "F8",
+   "role": "function"
+  },
+  {
+   "x": 11.8,
+   "y": 1.15,
+   "w": 1,
+   "h": 0.75,
+   "label": "F9",
+   "role": "function"
+  },
+  {
+   "x": 12.8,
+   "y": 1.15,
+   "w": 1,
+   "h": 0.75,
+   "label": "F10",
+   "role": "function"
+  },
+  {
+   "x": 13.8,
+   "y": 1.15,
+   "w": 1,
+   "h": 0.75,
+   "label": "F11",
+   "role": "function"
+  },
+  {
+   "x": 14.8,
+   "y": 1.15,
+   "w": 1,
+   "h": 0.75,
+   "label": "F12",
+   "role": "function"
+  },
+  {
+   "x": 16.05,
+   "y": 1.15,
+   "w": 1,
+   "h": 0.75,
+   "label": "Insert",
+   "shift": "Scroll Lock",
+   "role": "nav"
+  },
+  {
+   "x": 17.05,
+   "y": 1.15,
+   "w": 1,
+   "h": 0.75,
+   "label": "Print Screen",
+   "shift": "Pause",
+   "role": "nav"
+  },
+  {
+   "x": 0.8,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "`",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 1.8,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 2.8,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 3.8,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 4.8,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 5.8,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 6.8,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 7.8,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 8.8,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 9.8,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 10.8,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 11.8,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 12.8,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 13.8,
+   "y": 2.15,
+   "w": 2,
+   "h": 1,
+   "label": "Backspace",
+   "role": "modifier"
+  },
+  {
+   "x": 16.05,
+   "y": 2.15,
+   "w": 1,
+   "h": 2,
+   "label": "Delete",
+   "role": "nav"
+  },
+  {
+   "x": 17.05,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "Home",
+   "role": "nav"
+  },
+  {
+   "x": 18.05,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "Page Up",
+   "role": "nav"
+  },
+  {
+   "x": 0.0,
+   "y": 2.5,
+   "w": 0.55,
+   "h": 0.55,
+   "label": "Zoom in",
+   "role": "system",
+   "shape": "round"
+  },
+  {
+   "x": 0.8,
+   "y": 3.15,
+   "w": 1.5,
+   "h": 1,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 2.3,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 3.3,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 4.3,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 5.3,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 6.3,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 7.3,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 8.3,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 9.3,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 10.3,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 11.3,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 12.3,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 13.3,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 14.3,
+   "y": 3.15,
+   "w": 1.5,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 17.05,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "End",
+   "role": "nav"
+  },
+  {
+   "x": 18.05,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "Page Down",
+   "role": "nav"
+  },
+  {
+   "x": 0.0,
+   "y": 3.35,
+   "w": 0.55,
+   "h": 0.55,
+   "label": "Zoom out",
+   "role": "system",
+   "shape": "round"
+  },
+  {
+   "x": 20.125,
+   "y": 3.85,
+   "w": 0.55,
+   "h": 0.55,
+   "label": "Mute",
+   "role": "media",
+   "shape": "round"
+  },
+  {
+   "x": 0.8,
+   "y": 4.15,
+   "w": 1.75,
+   "h": 1,
+   "label": "Caps Lock",
+   "role": "modifier"
+  },
+  {
+   "x": 2.55,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 3.55,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 4.55,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 5.55,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 6.55,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 7.55,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 8.55,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 9.55,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 10.55,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 11.55,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 12.55,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 13.55,
+   "y": 4.15,
+   "w": 2.25,
+   "h": 1,
+   "label": "Enter",
+   "role": "modifier"
+  },
+  {
+   "x": 0.0,
+   "y": 4.2,
+   "w": 0.55,
+   "h": 0.55,
+   "label": "Zoom 100%",
+   "role": "system",
+   "shape": "round"
+  },
+  {
+   "x": 0.8,
+   "y": 5.15,
+   "w": 2.25,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 3.05,
+   "y": 5.15,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 4.05,
+   "y": 5.15,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 5.05,
+   "y": 5.15,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 6.05,
+   "y": 5.15,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 7.05,
+   "y": 5.15,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 8.05,
+   "y": 5.15,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 9.05,
+   "y": 5.15,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 10.05,
+   "y": 5.15,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 11.05,
+   "y": 5.15,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 12.05,
+   "y": 5.15,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 13.05,
+   "y": 5.15,
+   "w": 2.75,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 17.05,
+   "y": 5.15,
+   "w": 1,
+   "h": 1,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 0.8,
+   "y": 6.15,
+   "w": 1.25,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 2.05,
+   "y": 6.15,
+   "w": 1.25,
+   "h": 1,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 3.3,
+   "y": 6.15,
+   "w": 1.25,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 4.55,
+   "y": 6.15,
+   "w": 6.25,
+   "h": 1,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 10.8,
+   "y": 6.15,
+   "w": 1.25,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 12.05,
+   "y": 6.15,
+   "w": 1.25,
+   "h": 1,
+   "label": "Fn",
+   "role": "modifier"
+  },
+  {
+   "x": 13.3,
+   "y": 6.15,
+   "w": 1.25,
+   "h": 1,
+   "label": "Menu",
+   "role": "modifier"
+  },
+  {
+   "x": 14.55,
+   "y": 6.15,
+   "w": 1.25,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 16.05,
+   "y": 6.15,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 17.05,
+   "y": 6.15,
+   "w": 1,
+   "h": 1,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 18.05,
+   "y": 6.15,
+   "w": 1,
+   "h": 1,
+   "label": "→",
+   "role": "nav"
+  },
+  {
+   "x": 0.0,
+   "y": 6.3,
+   "w": 0.55,
+   "h": 0.55,
+   "label": "Left click",
+   "role": "system",
+   "shape": "round"
+  },
+  {
+   "x": 19.4,
+   "y": 6.65,
+   "w": 0.97,
+   "h": 0.55,
+   "label": "Left click",
+   "role": "system"
+  },
+  {
+   "x": 20.43,
+   "y": 6.65,
+   "w": 0.97,
+   "h": 0.55,
+   "label": "Right click",
+   "role": "system"
+  }
+ ]
+}

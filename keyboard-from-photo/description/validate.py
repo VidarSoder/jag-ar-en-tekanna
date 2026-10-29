@@ -2,7 +2,7 @@
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/description/validate.py
 
-examples/ and corpus/ must validate (schema + the cross-field checks below); invalid/ must be
+examples/, corpus/ and standard/ must validate (schema + the cross-field checks below); invalid/ must be
 rejected, each for at least one reason; keycap-profiles.json must match $defs/profileGeometry;
 mechanisms.json must match mechanisms.schema.json, every number in it must carry a basis and a listed
 source, and every reference in it must resolve. Every valid instance is also run through the
@@ -77,8 +77,11 @@ def cross_field_errors(d):
         if patch:
             pose = k.get("pose", {})
             placed = ("x" in k and "y" in k) or ("xMm" in pose and "yMm" in pose)
-            if "iso" not in k and "at" not in k and not placed:
+            named = (k.get("legend") or {}).get("main")              # on a product layout: by what the cap says
+            if "iso" not in k and "id" not in k and "at" not in k and not named and not placed:   # matched by position, id, legend or place
                 errs.append(f"keys/{i} patch matches nothing and has no position to add")
+        elif not (("x" in k and "y" in k) or "pose" in k):
+            errs.append(f"keys/{i} has no place (x, y or pose) in a complete key array")
         else:
             if "at" in k or "remove" in k:
                 errs.append(f"keys/{i} uses at/remove outside patch mode")
@@ -254,7 +257,7 @@ def run():
     counts = {}
     resolved = {}
     with_internals = 0
-    for folder in ("examples", "corpus"):
+    for folder in ("examples", "corpus", "standard"):
         files = sorted((root / folder).glob("*.json"))
         counts[folder] = len(files)
         for p in files:
@@ -306,7 +309,7 @@ def run():
         print(f"FAIL  mechanisms.json {e}")
 
     print("\ndefaults chain (step -> build: instances): " + ", ".join(f"{s} -> {b}: {n}" for (s, b), n in sorted(resolved.items())))
-    print(f"valid: {counts['examples']} examples + {counts['corpus']} corpus checked ({with_internals} with internals); "
+    print(f"valid: {counts['examples']} examples + {counts['corpus']} corpus + {counts['standard']} standard checked ({with_internals} with internals); "
           f"invalid: {rejected}/{len(invalid)} rejected; profiles: {len(table['profiles'])}; "
           f"mechanisms: {len(MECHANISMS)}, numbers by basis {dict(sorted(basis_counts.items()))}; failures: {bad}")
     return 1 if bad else 0

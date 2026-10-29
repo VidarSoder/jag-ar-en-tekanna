@@ -95,6 +95,37 @@ decides, or the mug session's next push carries it.
 - **Tests**: `tests/test_scenarios.py` (seeded scenarios on every reference and the library) and
   `tests/test_descriptions_build.py` (byte-for-byte rebuilds; it now takes the photo and camera).
 
+### The photo laid on, a standard keyboard, the product layouts (2026-10-29, evening 2)
+
+- **The photo laid on** (every example; judge on localhost:4818): after the typing, a second light
+  sweeps the board and the photo itself lands behind it: every cap top and the visible case top
+  get a skin textured from the photo through the fitted camera (`model.photo_skin`), so the real
+  legends, wear, logos and stains show. The case skin is masked (`model.case_mask`: a depth test
+  through the camera) where a cap hid the case in the photo, so cap sides never smear onto it.
+  Beat "texture" ("Fotot läggs på"); `assembly.SKIN_SWEEP`; materials `photo` (the JPEG) and
+  `photo-case` (PNG with alpha), both unlit. A GLB without a photo (a description alone) has no skin.
+- **The standard keyboard** (`description/standard/standard-keyboard.json`, built by
+  `publishing/make-standard.py` into `app/standard/`): a Swedish ISO TKL, dark caps, the brand's
+  red on Esc and Enter, "SeeTangent" on the case, MX internals. The page builds it for one's own
+  photo (the reader is not trained yet) and says so; once the reader can tell a keyboard, only
+  photos it calls one reach it, and it is the fallback for fields a reading leaves out.
+- **Product layouts** (`description/layouts/products.json` from `make-products.py` and `sources/`):
+  43 boards outside the standard layouts: QMK boards with their default keymap's legends (Ferris,
+  Lily58, Sofle, Lotus58, Kyria, Moonlander, Voyager, ErgoDox, Model 01/100, Q0, Advantage2, Sculpt,
+  Uni, X-Bows), researched ones (Glove80, Advantage360, Defy, Maltron, Dactyl-ManuForm, Freestyle2,
+  G13, MCI 128, Tartarus, Southpaw75, Luminex, K400+, diNovo Edge, G84; Apple II+, IIe, IIc, IIe
+  Platinum, III, M1242, M0120, BBC Micro, IBM Model F XT and AT, measured from Commons photos where
+  no data existed, so ±0.25 u on some; BigKeys LX, BlackBerry KEY2, TypeMatrix 2030) and KLE samples
+  (Space-cadet, Commodore 64). `expand` uses the product's own legends and pitch; a patch entry on
+  one is matched by its legend (no ISO positions). A board said to be split always gets two cases.
+  To add a board: put its layout JSON (the format of `sources/research/*.json`) in
+  `sources/research/` and its ref in `RESEARCH` in make-products.py, or a QMK board's info.json and
+  default keymap in `sources/qmk/` and a line in `QMK`.
+- **Corpus: 186 of 192 build** (every board with a key layout); the 6 left are devices placed by
+  pose alone (DataHand, CharaChorder, Twiddler, Azeron, Svalboard, Microwriter).
+- Known limits: per-key height and tilt (the Dactyl's research file has them) are not built, so
+  its thumb caps overlap seen from above; only one pitch (x) is used, not pitchYMm.
+
 ## Next, in order
 
 1. **Deploy on push**: `.github/workflows/deploy-sites.yml` (commit `1c8acbc`) deploys `tangent` and

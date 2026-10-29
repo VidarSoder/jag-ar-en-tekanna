@@ -492,7 +492,8 @@
         { "required": ["x", "y"] },
         { "required": ["pose"] },
         { "required": ["at"] },
-        { "required": ["iso"] }, { "required": ["id"] }],
+        { "required": ["iso"] }, { "required": ["id"] },
+        { "required": ["legend"], "properties": { "legend": { "required": ["main"] } }, "description": "A patch entry on a product layout (no ISO positions) matched by what its cap says." }],
       "properties": {
         "x": { "type": "number", "minimum": -60, "maximum": 160, "description": "Left edge in u, before rotation." },
         "y": { "type": "number", "minimum": -30, "maximum": 60, "description": "Top edge in u, before rotation." },

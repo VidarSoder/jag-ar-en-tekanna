@@ -1,0 +1,172 @@
+{
+ "id": "apple-m0120",
+ "name": "Apple Macintosh Numeric Keypad M0120",
+ "unit": "1u = 19.05 mm (standard key pitch assumed; the sources give positions in key units, not millimetres)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Apple_M0120.jpg",
+   "what": "Top-down photo: 4x5 grid, legends Clear - + *, 7 8 9 /, 4 5 6 ',', 1 2 3 Enter (2u tall), 0 (2u wide) '.', arrow sub-legends on + * / ,; viewed in a browser only, not saved; key edges measured relative to 1u keys with perspective corrected by row",
+   "licence": "see file page"
+  },
+  {
+   "url": "https://github.com/tmk/tmk_keyboard/blob/master/converter/m0110_usb/README.md",
+   "what": "M0120 keys + * / and , double as cursor keys (matches the arrow sub-legends)",
+   "licence": "GPL-2.0 (project)"
+  }
+ ],
+ "confidence": "high: a regular 4x5 grid read straight from a top-down photo; 18 keys counted",
+ "keyCount": 18,
+ "expectedKeyCount": 18,
+ "notes": "'shift' here holds the small arrow sub-legend printed below the main legend (◀ ▶ ▲ ▼), not a shifted character.",
+ "keys": [
+  {
+   "x": 0,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "Clear",
+   "role": "numpad"
+  },
+  {
+   "x": 1,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "role": "numpad"
+  },
+  {
+   "x": 2,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "+",
+   "shift": "◀",
+   "role": "numpad"
+  },
+  {
+   "x": 3,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "*",
+   "shift": "▶",
+   "role": "numpad"
+  },
+  {
+   "x": 0,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "role": "numpad"
+  },
+  {
+   "x": 1,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "role": "numpad"
+  },
+  {
+   "x": 2,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "role": "numpad"
+  },
+  {
+   "x": 3,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "▲",
+   "role": "numpad"
+  },
+  {
+   "x": 0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "role": "numpad"
+  },
+  {
+   "x": 1,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "role": "numpad"
+  },
+  {
+   "x": 2,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "role": "numpad"
+  },
+  {
+   "x": 3,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "▼",
+   "role": "numpad"
+  },
+  {
+   "x": 0,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "role": "numpad"
+  },
+  {
+   "x": 1,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "role": "numpad"
+  },
+  {
+   "x": 2,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "role": "numpad"
+  },
+  {
+   "x": 3,
+   "y": 3.0,
+   "w": 1,
+   "h": 2,
+   "label": "Enter",
+   "role": "numpad"
+  },
+  {
+   "x": 0,
+   "y": 4.0,
+   "w": 2,
+   "h": 1,
+   "label": "0",
+   "role": "numpad"
+  },
+  {
+   "x": 2,
+   "y": 4.0,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "role": "numpad"
+  }
+ ]
+}

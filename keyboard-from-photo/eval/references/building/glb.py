@@ -121,6 +121,17 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
                "metallicFactor": 1.0 if (metal and shell) else 0.0, "roughnessFactor": rough}
         if name in ("keys", "decal") and textured_ok:
             pbr["baseColorTexture"] = {"index": 0}
+        if name == "photo":                                  # the photo laid on: its own light, so unlit (texture 1)
+            materials.append({"name": name, "pbrMetallicRoughness": {"baseColorFactor": [1, 1, 1, 1], "metallicFactor": 0.0,
+                                                                      "roughnessFactor": 1.0, "baseColorTexture": {"index": 1}},
+                              "extensions": {"KHR_materials_unlit": {}}})
+            continue
+        if name == "photo-case":                             # the photo on the case, clear where a cap hid it (texture 2)
+            materials.append({"name": name, "alphaMode": "MASK", "alphaCutoff": 0.5,
+                              "pbrMetallicRoughness": {"baseColorFactor": [1, 1, 1, 1], "metallicFactor": 0.0,
+                                                       "roughnessFactor": 1.0, "baseColorTexture": {"index": 2}},
+                              "extensions": {"KHR_materials_unlit": {}}})
+            continue
         if name == "decal":                                  # print on the case, clear round it (decals.py)
             pbr.update(metallicFactor=0.0, roughnessFactor=0.6)
             materials.append({"name": name, "alphaMode": "BLEND", "pbrMetallicRoughness": pbr})
@@ -154,7 +165,7 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
                                                                          "metallicFactor": 0.0, "roughnessFactor": 1.0}})
             return [m["name"] for m in materials].index(name)
         def part(label, sel, pivot, extras=None, parent=None):
-            prims = [w.primitive(points, tris, sel[mats[sel] == n], uvs, names.index(n), n in ("keys", "decal") and textured_ok, pivot)
+            prims = [w.primitive(points, tris, sel[mats[sel] == n], uvs, names.index(n), n in ("keys", "decal", "photo", "photo-case") and textured_ok, pivot)
                      for n in sorted(set(mats[sel]))]
             segs = feature_edges(points[tris[sel[(mats[sel] != "deck") & (mats[sel] != "decal")]]])   # the deck's outline: its holes
             extra = (parts.get("ink") or {}).get(label)
@@ -210,6 +221,12 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
             part(f"key:{i}", np.nonzero(group == f"key:{i}")[0], k["pivotMm"],
                  {"key": i, "legend": k["legend"], "u": k["u"], "growS": round(S["growKey"][i], 4),
                   "landS": round(S["landKey"][i], 4), "typedS": [round(t, 4) for t in typed.get(i, [])], "heavy": k["w"] >= 4})
+        for sk in parts.get("skins", []):                    # the photo laid on: each piece riding with its key or the case
+            sel = np.nonzero(group == sk["label"])[0]
+            if len(sel) and sk["parent"] in at:
+                part(sk["label"], sel, pivots[sk["parent"]] if sk["kind"] == "key" else footing(sel), {"laidS": round(S["skin"][sk["label"]], 4)},
+                     parent=sk["parent"])
+                nodes[at[sk["label"]]]["scale"] = [0, 0, 0]
         fx = _effects(w, materials, meshes, nodes, children, parts)
         nodes.append({"name": "keyboard", "children": children})
         gltf.update(scenes=[{"nodes": [len(nodes) - 1], "extras": {"assembly": {
@@ -227,6 +244,15 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
         gltf["images"] = [{"bufferView": w.view(np.frombuffer(png.getvalue(), np.uint8)), "mimeType": "image/png"}]
         gltf["samplers"] = [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}]
         gltf["textures"] = [{"source": 0, "sampler": 0}]
+        if parts and parts.get("photoJpeg"):                 # the photo itself, for the skin laid on at the end
+            gltf["images"].append({"bufferView": w.view(np.frombuffer(parts["photoJpeg"], np.uint8)), "mimeType": "image/jpeg"})
+            gltf["textures"].append({"source": 1, "sampler": 0})
+            if parts.get("photoCasePng"):
+                gltf["images"].append({"bufferView": w.view(np.frombuffer(parts["photoCasePng"], np.uint8)), "mimeType": "image/png"})
+                gltf["textures"].append({"source": 2, "sampler": 0})
+            gltf.setdefault("extensionsUsed", [])
+            if "KHR_materials_unlit" not in gltf["extensionsUsed"]:
+                gltf["extensionsUsed"].append("KHR_materials_unlit")
     gltf["buffers"] = [{"byteLength": w.offset}]
     js = json.dumps(gltf, separators=(",", ":")).encode()
     js += b" " * ((-len(js)) % 4)
@@ -410,10 +436,20 @@ def _animation(w, nodes, parts, S, fx, at, typed, fps=30, fast=60):
             ts = sorted({0.0, end, t0 - 1e-3, *span(t0, t0 + assembly.PLACE + assembly.SETTLE, fast)})
             track(node, "translation", ts, [(base + [0, assembly.placed(t, t0) / 1000, 0]).tolist() for t in ts], "VEC3")
             track(node, "scale", ts, [[1.0, 1.0, 1.0] if t >= t0 else [0.0, 0.0, 0.0] for t in ts], "VEC3")
+    for label, t0 in S.get("skin", {}).items():              # the photo, piece by piece behind the light
+        node = at.get(label)
+        if node is None:
+            continue
+        ts = sorted({0.0, end, t0 - 1e-3, *span(t0, t0 + assembly.POP, fast)})
+        track(node, "scale", ts, [[1.0, 1.0, 1.0] if t >= t0 + assembly.POP else ([0.0, 0.0, 0.0] if t < t0 else [p, 1.0, p])
+                                  for t in ts for p in [assembly.ease_out((t - t0) / assembly.POP)]], "VEC3")
     W, D = parts["case"]["widthMm"], parts["case"]["depthMm"]
     p0 = S["power"]
-    ts = sorted({0.0, end, *span(p0 - 0.1, p0 + assembly.SCAN + 0.1, fast)})
-    xs = [assembly.scan_x(t, p0, W) for t in ts]
+    ts = {0.0, end, *span(p0 - 0.1, p0 + assembly.SCAN + 0.1, fast)}
+    if S.get("texture") is not None:
+        ts |= set(span(S["texture"] - 0.1, S["texture"] + assembly.SKIN_SWEEP + 0.1, fast))
+    ts = sorted(ts)
+    xs = [assembly.scan_x(t, p0, W, S.get("texture")) for t in ts]
     for node, width in fx["scanNodes"]:
         track(node, "translation", ts, [to_gl([x if x is not None else 0, D / 2, fx["scanZ"]]).tolist() for x in xs], "VEC3")
         track(node, "scale", ts, [[width, 1.0, D * 1.02 / 1000] if x is not None else [0.0, 0.0, 0.0] for x in xs], "VEC3")
@@ -431,6 +467,6 @@ def _animation(w, nodes, parts, S, fx, at, typed, fps=30, fast=60):
         ts = [t for t in ts if 0 <= t <= end]
         track(fx["frames"][i], "scale", ts, [[f, 1.0, f] for f in (max(assembly.flash(t, t0) for t0 in moments) for t in ts)], "VEC3")
     folded = S["built"]
-    ts = sorted({0.0, end, *span(*assembly.PLAN), *span(folded, folded + 0.3)})
+    ts = sorted(t for t in {0.0, end, *span(*assembly.PLAN), *span(folded, folded + 0.3)} if t <= end)   # a board that types nothing ends sooner
     track(fx["plan"], "scale", ts, [[p, 1.0, p] if p > 0 else [0.0, 0.0, 0.0] for p in (assembly.plan_share(t, folded) for t in ts)], "VEC3")
     return {"name": "build", "samplers": samplers, "channels": channels}

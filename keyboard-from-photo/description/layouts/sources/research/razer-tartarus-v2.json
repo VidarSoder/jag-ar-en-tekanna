@@ -1,0 +1,250 @@
+{
+ "id": "razer-tartarus-v2",
+ "name": "Razer Tartarus V2 (RZ07-0227)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://github.com/jagbhandal/keyzer/blob/main/layouts.json",
+   "what": "hotspot boxes (x,y,w,h in a 760x1051 px top render) for keys 01-20, scroll wheel and the thumb button of the Tartarus Pro, which shares the V2's chassis and layout; image itself not fetched",
+   "licence": "MIT (code/data); render (c) Razer"
+  },
+  {
+   "url": "https://gitlab.com/CalcProgrammer1/OpenRGB/-/blob/master/Controllers/RazerController/RazerDevices.cpp",
+   "what": "Tartarus V2 LED matrix 4x6: rows 01-05, 06-10, 11-15, 16-19 + Scroll Wheel in row 4 col 5, key 20 separate",
+   "licence": "GPL-2.0-or-later"
+  },
+  {
+   "url": "https://github.com/dedmo399/strop/blob/main/strop_core/layouts/keypad.py",
+   "what": "control names: keys 01-19 grid, Key 20 spacebar, Hyper-response thumb button (Alt), 8-way D-pad, scroll up/down; factory default bindings",
+   "licence": "GPL-3.0 (LICENSE file)"
+  },
+  {
+   "url": "https://tomsguide.com/us/razer-tartarus-v2,review-5013.html",
+   "what": "4 rows of 5 with the scroll wheel in the 5th spot of the bottom row; thumb module = 8-way pad, small round button (Alt), thumb spacebar",
+   "licence": "not stated"
+  },
+  {
+   "url": "https://www.microcenter.com/quickview/501774/razer-tartarus-v2-rgb-mecha-membrane-gaming-keypad",
+   "what": "outer size ~152.9 mm wide x 202.7 mm deep x 59.9 mm tall, used to scale pixels to mm",
+   "licence": "not stated"
+  },
+  {
+   "url": "https://www.razer.com/gaming-keypads/razer-tartarus-v2",
+   "what": "32 programmable keys; programmable 8-way thumbpad and scroll wheel; detachable palm rest",
+   "licence": "not stated"
+  }
+ ],
+ "confidence": "low-medium: key order, rows and the column/row stagger come from a hand-aligned hotspot map over a Razer render (Tartarus Pro, same chassis), not CAD; pixel-to-mm scale (~5.1 px/mm) assumes the render is cropped to the 152.9 x 202.7 mm outline. Keycap sizes and the thumbpad centre/radius are assumptions. Expect +-2-3 mm.",
+ "notes": "Units of 19.05 mm (brief default; no source states the Tartarus key pitch - the hotspot centres give ~18 mm horizontally and ~17.5-18 mm vertically). Origin = top-left of the render (body incl. palm rest), y toward the palm rest; left-hand device, thumb module on the right. Key centres are the hotspot centres; key boxes are an assumed 15.5 x 14.5 mm cap (the 66x60 px hotspots are 13 x 11.8 mm click targets, smaller than the caps). Stagger: the top row arcs up toward the right (01 lowest, 05 highest: 01-02 4.9 mm, 02-03 2.8, 03-04 1.4, 04-05 1.0) and every column leans right going down (~2 mm per row) - an ergonomic splay, not a straight grid; rotation not modelled, each cap axis-aligned. Count: 20 keys (01-19 + 20) + upper thumb button = 21 key entries; Razer's 32 programmable = 20 keys + thumb button + 8 thumbpad directions + 3 wheel actions (up, down, click). The scroll wheel sits in the 5th slot of the bottom row (OpenRGB matrix row 3 col 4, Tom's Guide); its box is the hotspot (~9.4 x 15.3 mm). Thumbpad: centre and radius estimated (~14 mm radius) from the gap between the thumb button and key 20; keyzer gives the pad only in a separate close-up view without a shared scale. 'default' is the factory binding (1-5, Tab Q W E R, Caps A S D F, Shift Z X C, Alt, Space); the caps themselves print 01-20. The thumb button is the 'upper' thumb button, key 20 the 'lower'. No separate upper/lower side buttons exist on the V2 (the V2 Pro adds Hypershift / keymap / profile buttons - not this board).",
+ "thumbpad": {
+  "x": 6.616,
+  "y": 6.358,
+  "r": 0.724,
+  "directions": 8
+ },
+ "wheel": {
+  "x": 4.921,
+  "y": 4.28,
+  "w": 0.496,
+  "h": 0.806
+ },
+ "outline": {
+  "x": 0,
+  "y": 0,
+  "w": 8.026,
+  "h": 10.64
+ },
+ "keys": [
+  {
+   "x": 0.627,
+   "y": 1.532,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "01",
+   "role": "macro",
+   "default": "1"
+  },
+  {
+   "x": 1.547,
+   "y": 1.273,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "02",
+   "role": "macro",
+   "default": "2"
+  },
+  {
+   "x": 2.581,
+   "y": 1.129,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "03",
+   "role": "macro",
+   "default": "3"
+  },
+  {
+   "x": 3.553,
+   "y": 1.056,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "04",
+   "role": "macro",
+   "default": "4"
+  },
+  {
+   "x": 4.597,
+   "y": 1.005,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "05",
+   "role": "macro",
+   "default": "5"
+  },
+  {
+   "x": 0.741,
+   "y": 2.473,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "06",
+   "role": "macro",
+   "default": "Tab"
+  },
+  {
+   "x": 1.681,
+   "y": 2.142,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "07",
+   "role": "macro",
+   "default": "Q"
+  },
+  {
+   "x": 2.643,
+   "y": 2.049,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "08",
+   "role": "macro",
+   "default": "W"
+  },
+  {
+   "x": 3.625,
+   "y": 1.976,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "09",
+   "role": "macro",
+   "default": "E"
+  },
+  {
+   "x": 4.638,
+   "y": 1.945,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "10",
+   "role": "macro",
+   "default": "R"
+  },
+  {
+   "x": 0.854,
+   "y": 3.382,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "11",
+   "role": "macro",
+   "default": "Caps Lock"
+  },
+  {
+   "x": 1.764,
+   "y": 3.093,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "12",
+   "role": "macro",
+   "default": "A"
+  },
+  {
+   "x": 2.684,
+   "y": 2.948,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "13",
+   "role": "macro",
+   "default": "S"
+  },
+  {
+   "x": 3.677,
+   "y": 2.928,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "14",
+   "role": "macro",
+   "default": "D"
+  },
+  {
+   "x": 4.648,
+   "y": 2.855,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "15",
+   "role": "macro",
+   "default": "F"
+  },
+  {
+   "x": 0.937,
+   "y": 4.344,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "16",
+   "role": "macro",
+   "default": "Shift"
+  },
+  {
+   "x": 1.878,
+   "y": 4.023,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "17",
+   "role": "macro",
+   "default": "Z"
+  },
+  {
+   "x": 2.798,
+   "y": 3.92,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "18",
+   "role": "macro",
+   "default": "X"
+  },
+  {
+   "x": 3.718,
+   "y": 3.837,
+   "w": 0.814,
+   "h": 0.761,
+   "label": "19",
+   "role": "macro",
+   "default": "C"
+  },
+  {
+   "x": 6.234,
+   "y": 4.973,
+   "w": 0.577,
+   "h": 0.577,
+   "label": "Thumb",
+   "role": "thumb",
+   "default": "Alt",
+   "note": "upper thumb button: small round 'Hyper-response thumb button' above the thumbpad; unlabelled; size assumed ~11 mm"
+  },
+  {
+   "x": 6.265,
+   "y": 7.143,
+   "w": 1.013,
+   "h": 0.62,
+   "label": "20",
+   "role": "thumb",
+   "default": "Space",
+   "note": "lower thumb key (key 20, 'spacebar actuator'); oval/curved cap, box = hotspot size"
+  }
+ ]
+}

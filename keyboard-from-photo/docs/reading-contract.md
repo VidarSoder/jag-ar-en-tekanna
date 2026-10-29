@@ -39,6 +39,7 @@ should output every field it can see, and mark the rest in `provenance` as assum
 | Field | Read from the photo | Drives |
 |---|---|---|
 | `layout.ref` + `keysMode` "patch" + `keys[]` changes | "a standard Nordic TKL, except …" | the key array from the layout library (`description/layouts/`) with the language's legends, then each change matched by `iso`, `id` or `at` (changed, `remove`d, or added) |
+| `layout.ref` naming a product (`catalog:glove80`, `catalog:zsa-moonlander`, …) | "a Moonlander, its red thumb key" | the product's own keys, legends and pitch (`layouts/products.json`, 43 boards); a change on one is matched by its legend (`{"legend": {"main": "Esc"}, "colour": …}`), since products have no ISO positions |
 | `keys[]` x, y, w, h (u), x2/y2/w2/h2 | key outlines (when no standard layout fits) | every cap, its switch and stabilizer, the deck's holes, the plan lines, the waves' order |
 | `keys[].marks` | stains, dirt, scratches, shine, stickers, yellowing on a cap | painted over the cap's colour and legends |
 | `case.decals` (kind, text, `atMm`, `sizeMm`) | logos, model names, labels, lock lights on the case | a patch of the case top textured with the photo's own pixels (straightened through the fitted camera, clear where it matches the case), under the keys |
@@ -81,6 +82,15 @@ key's four corners in the photo (as shares of its width and height, `trace.json`
 (pinhole, one radial term: `eval/references/viewing/camera.py` `fit_camera`, least squares on the
 keys' top centres) and written as `trace.json` `camera`. The reader outputs the outline and the
 corners; the fit is deterministic and moves to the browser with the builder.
+
+The same camera lays **the photo itself onto the model** at the end of the build (beat "texture"):
+every cap top and the visible case top get a skin textured from the photo (`model.photo_skin`,
+`model.case_mask`), so what no field describes (a worn legend's exact look, a sticker's print, a
+stain's shape) still shows. It is only as good as the key positions and the camera: a misread key
+puts the photo's pixels on the wrong cap, which is one more reason to score the reader on corners.
+
+A photo the reader cannot read (or, until it is trained, any photo) builds **the standard
+keyboard** (`description/standard/standard-keyboard.json`); the page says so in plain words.
 
 ## Still to build before the reader can run on the page
 

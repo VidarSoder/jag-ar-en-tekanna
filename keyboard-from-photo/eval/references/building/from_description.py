@@ -22,11 +22,13 @@ of its values are assumed (provenance), as the references do.
 
 import copy
 import json
+import math
 from pathlib import Path
 
 LIBRARY = Path(__file__).resolve().parents[3] / "description" / "layouts"
 LAYOUTS = json.loads((LIBRARY / "layouts.json").read_text())["layouts"]
 LEGENDS = json.loads((LIBRARY / "legends.json").read_text())
+PRODUCTS = json.loads((LIBRARY / "products.json").read_text())["layouts"]   # boards outside the standard layouts
 # The standard layout a form implies when a description names none (form.size, layout.standard).
 BY_FORM = {("100", "ansi"): "qmk:fullsize_ansi", ("100", "iso"): "qmk:fullsize_iso", ("full-plus", "ansi"): "qmk:fullsize_ansi",
            ("full-plus", "iso"): "qmk:fullsize_iso", ("96", "ansi"): "qmk:fullsize_ansi", ("96", "iso"): "qmk:fullsize_iso",
@@ -50,7 +52,8 @@ def language(kb):
 def expand(kb):
     """The description with its full key array: its own keys when complete; else its layout.ref
     (or the standard layout its form implies, marked assumed) with the legends of its language,
-    and its patch entries applied (each matched by iso position, id, or a point `at` inside a key:
+    and its patch entries applied (each matched by iso position, id, the legend on a product layout
+    without positions, or a point `at` inside a key:
     changed, removed with remove: true, or added when nothing matches). Returns (description,
     where the keys came from)."""
     keys = kb.get("keys") or []
@@ -61,6 +64,12 @@ def expand(kb):
     layout = kb.get("layout") or {}
     ref = layout.get("ref")
     origin = ref
+    if ref in PRODUCTS:                                      # a product's own keys and the legends its caps print
+        product = PRODUCTS[ref]
+        base = copy.deepcopy(product["keys"])
+        if not layout.get("pitchMm"):
+            layout = {**layout, "pitchMm": {"x": product["pitchMm"], "y": product.get("pitchYMm", product["pitchMm"])}}
+        return _patched({**kb, "layout": layout}, base, keys), ref
     if ref not in LAYOUTS:
         form = (kb.get("form") or {})
         std = "hhkb" if "hhkb" in str(ref) else ("ortholinear" if form.get("arrangement") == "ortholinear" else layout.get("standard", "ansi"))
@@ -77,6 +86,11 @@ def expand(kb):
         if legend and (legend.get("main") or len(legend) > 1):
             key["legend"] = dict(legend)
         base.append(key)
+    return _patched(kb, base, keys), origin
+
+
+def _patched(kb, base, keys):
+    """The full key array `base` with the description's patch entries applied."""
     for entry in (keys if kb.get("keysMode") == "patch" else []):
         match = _match(base, entry)
         if match is not None and entry.get("remove"):
@@ -88,8 +102,7 @@ def expand(kb):
                 match[f] = {**match.get(f, {}), **v} if f == "legend" and isinstance(v, dict) else v
         elif not entry.get("remove") and "x" in entry and "y" in entry:
             base.append({f: v for f, v in entry.items() if f not in ("at", "remove")})
-    out = {**kb, "keys": base, "keysMode": "complete"}
-    return out, origin
+    return {**kb, "keys": base, "keysMode": "complete"}
 
 
 def _match(keys, entry):
@@ -98,6 +111,11 @@ def _match(keys, entry):
             hit = next((k for k in keys if k.get(f) == entry[f]), None)
             if hit is not None:
                 return hit
+    main = ((entry.get("legend") or {}).get("main") or "").lower()
+    if main and not any(k.get("iso") for k in keys):        # a product layout has no ISO positions: by what the cap says
+        hit = next((k for k in keys if ((k.get("legend") or {}).get("main") or "").lower() == main), None)
+        if hit is not None:
+            return hit
     if entry.get("at"):
         px, py = entry["at"]
         return next((k for k in keys if any(x <= px <= x + w and y <= py <= y + h for x, y, w, h in key_rects(k))), None)
@@ -138,11 +156,60 @@ def key_rects(key):
     return rects
 
 
+def key_turn(key):
+    """A key's rotation (KLE's: r degrees clockwise on the layout, round rx, ry in u), or None."""
+    r = key.get("r") or 0
+    return (r, key.get("rx", 0), key.get("ry", 0)) if r else None
+
+
+def turned(points, turn):
+    """Points in u, rotated as the key is (KLE: clockwise on the layout, y down)."""
+    if not turn:
+        return points
+    r, rx, ry = turn
+    a = math.radians(r)
+    return [(rx + (x - rx) * math.cos(a) - (y - ry) * math.sin(a), ry + (x - rx) * math.sin(a) + (y - ry) * math.cos(a)) for x, y in points]
+
+
+def key_corners(key):
+    """Each of a key's rectangles as its four corners in u, rotated as the key is."""
+    return [turned([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], key_turn(key)) for x, y, w, h in key_rects(key)]
+
+
+def bodies(keys, gap=0.8, split=False):
+    """The keys in groups that sit together: a split board's halves, a keypad apart from its
+    board. Keys within `gap` u of each other (their bounding boxes) are one body. A board said to
+    be split (form.split) whose halves come that close (thumb fans reaching to the middle) is cut
+    in two where its keys' middles leave the widest gap across."""
+    boxes = []
+    for k in keys:
+        pts = [p for c in key_corners(k) for p in c]
+        boxes.append((min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts)))
+    parent = list(range(len(keys)))
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for i, a in enumerate(boxes):
+        for j in range(i + 1, len(boxes)):
+            b = boxes[j]
+            if a[0] - gap <= b[2] and b[0] - gap <= a[2] and a[1] - gap <= b[3] and b[1] - gap <= a[3]:
+                parent[root(i)] = root(j)
+    groups = {}
+    for i in range(len(keys)):
+        groups.setdefault(root(i), []).append(i)
+    if split and len(groups) == 1 and len(keys) > 1:
+        mid = sorted(((a[0] + a[2]) / 2, i) for i, a in enumerate(boxes))
+        cut = max(range(1, len(mid)), key=lambda n: mid[n][0] - mid[n - 1][0])
+        return [sorted(i for _, i in mid[:cut]), sorted(i for _, i in mid[cut:])]
+    return sorted(groups.values(), key=lambda g: min(boxes[i][0] for i in g))
+
+
 def key_grid(keys):
-    """The key grid's bounds (u): left, top, right, bottom."""
-    rects = [r for k in keys for r in key_rects(k)]
-    return (min(x for x, _, _, _ in rects), min(y for _, y, _, _ in rects),
-            max(x + w for x, _, w, _ in rects), max(y + h for _, y, _, h in rects))
+    """The key grid's bounds (u): left, top, right, bottom (rotated keys by their corners)."""
+    pts = [p for k in keys for c in key_corners(k) for p in c]
+    return (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
 
 
 def bezel_of(keys, extent_u, pitch=PITCH):
@@ -153,10 +220,12 @@ def bezel_of(keys, extent_u, pitch=PITCH):
             "right": round((right - gx1) * pitch, 2), "bottom": round((front - gy1) * pitch, 2)}
 
 
-def to_ref(kb, pitch=PITCH, photo=None, camera=None):
+def to_ref(kb, pitch=None, photo=None, camera=None):
     """The builder's input from a keyboard/1 description (its key array expanded first); with the
-    photo and the camera fitted to it, the case's decals take their pixels from it (decals.py)."""
+    photo and the camera fitted to it, the case's decals take their pixels from it (decals.py).
+    The key pitch: as given (a reference's measured one), else the layout's, else 19.05 mm."""
     kb, origin = expand(kb)
+    pitch = pitch or ((kb.get("layout") or {}).get("pitchMm") or {}).get("x") or PITCH
     case = kb.get("case", {})
     gx0, gy0, gx1, gy1 = key_grid(kb["keys"])
     bezel = {side: (case.get("bezelMm") or {}).get(side) for side in ("left", "top", "right", "bottom")}

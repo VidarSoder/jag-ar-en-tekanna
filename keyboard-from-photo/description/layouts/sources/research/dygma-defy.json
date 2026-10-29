@@ -1,0 +1,1166 @@
+{
+ "id": "dygma-defy",
+ "name": "Dygma Defy",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://github.com/Dygmalab/Bazecor/blob/development/src/lens/renderer/geometry-defy.ts",
+   "what": "Bazecor's Defy key geometry (ported from its Layout Editor's KeymapDEFY): column x positions, per-column row stagger, LED/matrix map, thumb key positions and sizes in a 1270x560 px drawing; converted at 65.33 px per u (mean column pitch)",
+   "licence": "GPL-3.0 (Bazecor); only positions taken"
+  },
+  {
+   "url": "https://github.com/Dygmalab/Bazecor/blob/development/src/lens/renderer/defy-thumb-paths.ts",
+   "what": "thumb key silhouettes and their centres; plan rotation of each thumb key derived from the silhouette's minimum-area rectangle (mirror-symmetric left/right). The file's label-rotation table was not used: it is asymmetric (e.g. t4 37 vs tR4 -54).",
+   "licence": "GPL-3.0"
+  },
+  {
+   "url": "https://github.com/Dygmalab/Bazecor/blob/development/src/defaultBackups/Defy-wired-backup.json",
+   "what": "factory default layer 0 keymap (labels); keycodes decoded with Bazecor's src/api/keymap/db tables (dual-use, layer shift, superkeys, macros, LED next)",
+   "licence": "GPL-3.0"
+  }
+ ],
+ "confidence": "medium for the 54 finger keys (27 per half, per-column stagger exactly as Bazecor draws it); low-medium for the 16 thumb keys: their centres are Bazecor's, but rotations are inferred from drawn silhouettes and widths (t1 1.38 u, t5 1.28 u, t8 2 u tall) are rounded from the drawing. Count 70 = 2 x (7+7+7+6 + 8 thumb) matches Dygma's spec. It is an editor illustration, not CAD: no heights or tilts. Thumb labels are default functions (Superkey, layer, dual-function keys), not printed legends; two thumb keys per half are unassigned and one right thumb code (49162) was not decoded (label left empty).",
+ "notes": "QMK/ZMK convention: x, y absolute top-left before rotation; r clockwise degrees about absolute rx, ry (the key centre). Halves at Bazecor's drawing spacing: left finger block ends at x=6.9, right begins at x=9.4 (about 2.5 u gap). matrix = [row, col] in Bazecor's 5x16 keymap. pitchMm assumed MX 19.05.",
+ "bodies": [
+  "left",
+  "right"
+ ],
+ "keys": [
+  {
+   "x": 0.0,
+   "y": 0.612,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "Esc",
+   "role": "modifier",
+   "matrix": [
+    0,
+    0
+   ]
+  },
+  {
+   "x": 1.01,
+   "y": 0.612,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "1",
+   "role": "alpha",
+   "matrix": [
+    0,
+    1
+   ]
+  },
+  {
+   "x": 2.005,
+   "y": 0.26,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "2",
+   "role": "alpha",
+   "matrix": [
+    0,
+    2
+   ]
+  },
+  {
+   "x": 3.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "3",
+   "role": "alpha",
+   "matrix": [
+    0,
+    3
+   ]
+  },
+  {
+   "x": 3.995,
+   "y": 0.26,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "4",
+   "role": "alpha",
+   "matrix": [
+    0,
+    4
+   ]
+  },
+  {
+   "x": 4.99,
+   "y": 0.26,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "5",
+   "role": "alpha",
+   "matrix": [
+    0,
+    5
+   ]
+  },
+  {
+   "x": 6.0,
+   "y": 0.765,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "-",
+   "role": "alpha",
+   "matrix": [
+    0,
+    6
+   ]
+  },
+  {
+   "x": 9.383,
+   "y": 0.765,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "=",
+   "role": "alpha",
+   "matrix": [
+    0,
+    9
+   ]
+  },
+  {
+   "x": 10.378,
+   "y": 0.26,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "6",
+   "role": "alpha",
+   "matrix": [
+    0,
+    10
+   ]
+  },
+  {
+   "x": 11.372,
+   "y": 0.26,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "7",
+   "role": "alpha",
+   "matrix": [
+    0,
+    11
+   ]
+  },
+  {
+   "x": 12.367,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "8",
+   "role": "alpha",
+   "matrix": [
+    0,
+    12
+   ]
+  },
+  {
+   "x": 13.362,
+   "y": 0.26,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "9",
+   "role": "alpha",
+   "matrix": [
+    0,
+    13
+   ]
+  },
+  {
+   "x": 14.357,
+   "y": 0.612,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "0",
+   "role": "alpha",
+   "matrix": [
+    0,
+    14
+   ]
+  },
+  {
+   "x": 15.337,
+   "y": 0.612,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "Backspace",
+   "role": "modifier",
+   "matrix": [
+    0,
+    15
+   ]
+  },
+  {
+   "x": 0.0,
+   "y": 1.607,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "Tab",
+   "role": "modifier",
+   "matrix": [
+    1,
+    0
+   ]
+  },
+  {
+   "x": 1.01,
+   "y": 1.607,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "Q",
+   "role": "alpha",
+   "matrix": [
+    1,
+    1
+   ]
+  },
+  {
+   "x": 2.005,
+   "y": 1.255,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "W",
+   "role": "alpha",
+   "matrix": [
+    1,
+    2
+   ]
+  },
+  {
+   "x": 3.0,
+   "y": 1.01,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "E",
+   "role": "alpha",
+   "matrix": [
+    1,
+    3
+   ]
+  },
+  {
+   "x": 3.995,
+   "y": 1.255,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "R",
+   "role": "alpha",
+   "matrix": [
+    1,
+    4
+   ]
+  },
+  {
+   "x": 4.99,
+   "y": 1.255,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "T",
+   "role": "alpha",
+   "matrix": [
+    1,
+    5
+   ]
+  },
+  {
+   "x": 6.0,
+   "y": 1.76,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "[",
+   "role": "alpha",
+   "matrix": [
+    1,
+    6
+   ]
+  },
+  {
+   "x": 9.383,
+   "y": 1.76,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "]",
+   "role": "alpha",
+   "matrix": [
+    1,
+    9
+   ]
+  },
+  {
+   "x": 10.378,
+   "y": 1.255,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "Y",
+   "role": "alpha",
+   "matrix": [
+    1,
+    10
+   ]
+  },
+  {
+   "x": 11.372,
+   "y": 1.255,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "U",
+   "role": "alpha",
+   "matrix": [
+    1,
+    11
+   ]
+  },
+  {
+   "x": 12.367,
+   "y": 1.01,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "I",
+   "role": "alpha",
+   "matrix": [
+    1,
+    12
+   ]
+  },
+  {
+   "x": 13.362,
+   "y": 1.255,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "O",
+   "role": "alpha",
+   "matrix": [
+    1,
+    13
+   ]
+  },
+  {
+   "x": 14.357,
+   "y": 1.607,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "P",
+   "role": "alpha",
+   "matrix": [
+    1,
+    14
+   ]
+  },
+  {
+   "x": 15.337,
+   "y": 1.607,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "Del",
+   "role": "nav",
+   "matrix": [
+    1,
+    15
+   ]
+  },
+  {
+   "x": 0.0,
+   "y": 2.602,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "Caps Lock",
+   "role": "modifier",
+   "matrix": [
+    2,
+    0
+   ]
+  },
+  {
+   "x": 1.01,
+   "y": 2.602,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "A",
+   "role": "alpha",
+   "matrix": [
+    2,
+    1
+   ]
+  },
+  {
+   "x": 2.005,
+   "y": 2.235,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "S",
+   "role": "alpha",
+   "matrix": [
+    2,
+    2
+   ]
+  },
+  {
+   "x": 3.0,
+   "y": 2.02,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "D",
+   "role": "alpha",
+   "matrix": [
+    2,
+    3
+   ]
+  },
+  {
+   "x": 3.995,
+   "y": 2.235,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "F",
+   "role": "alpha",
+   "matrix": [
+    2,
+    4
+   ]
+  },
+  {
+   "x": 4.99,
+   "y": 2.235,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "G",
+   "role": "alpha",
+   "matrix": [
+    2,
+    5
+   ]
+  },
+  {
+   "x": 6.0,
+   "y": 2.77,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "LED",
+   "role": "function",
+   "matrix": [
+    2,
+    6
+   ]
+  },
+  {
+   "x": 9.383,
+   "y": 2.77,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "\\",
+   "role": "alpha",
+   "matrix": [
+    2,
+    9
+   ]
+  },
+  {
+   "x": 10.378,
+   "y": 2.235,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "H",
+   "role": "alpha",
+   "matrix": [
+    2,
+    10
+   ]
+  },
+  {
+   "x": 11.372,
+   "y": 2.235,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "J",
+   "role": "alpha",
+   "matrix": [
+    2,
+    11
+   ]
+  },
+  {
+   "x": 12.367,
+   "y": 2.02,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "K",
+   "role": "alpha",
+   "matrix": [
+    2,
+    12
+   ]
+  },
+  {
+   "x": 13.362,
+   "y": 2.235,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "L",
+   "role": "alpha",
+   "matrix": [
+    2,
+    13
+   ]
+  },
+  {
+   "x": 14.357,
+   "y": 2.602,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": ";",
+   "role": "alpha",
+   "matrix": [
+    2,
+    14
+   ]
+  },
+  {
+   "x": 15.337,
+   "y": 2.602,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "'",
+   "role": "alpha",
+   "matrix": [
+    2,
+    15
+   ]
+  },
+  {
+   "x": 0.0,
+   "y": 3.597,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "Shift",
+   "role": "modifier",
+   "matrix": [
+    3,
+    0
+   ]
+  },
+  {
+   "x": 1.01,
+   "y": 3.597,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "Z",
+   "role": "alpha",
+   "matrix": [
+    3,
+    1
+   ]
+  },
+  {
+   "x": 2.005,
+   "y": 3.23,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "X",
+   "role": "alpha",
+   "matrix": [
+    3,
+    2
+   ]
+  },
+  {
+   "x": 3.0,
+   "y": 3.015,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "C",
+   "role": "alpha",
+   "matrix": [
+    3,
+    3
+   ]
+  },
+  {
+   "x": 3.995,
+   "y": 3.23,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "V",
+   "role": "alpha",
+   "matrix": [
+    3,
+    4
+   ]
+  },
+  {
+   "x": 4.99,
+   "y": 3.23,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "left",
+   "label": "B",
+   "role": "alpha",
+   "matrix": [
+    3,
+    5
+   ]
+  },
+  {
+   "x": 10.378,
+   "y": 3.23,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "N",
+   "role": "alpha",
+   "matrix": [
+    3,
+    10
+   ]
+  },
+  {
+   "x": 11.372,
+   "y": 3.23,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "M",
+   "role": "alpha",
+   "matrix": [
+    3,
+    11
+   ]
+  },
+  {
+   "x": 12.367,
+   "y": 3.015,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": ",",
+   "role": "alpha",
+   "matrix": [
+    3,
+    12
+   ]
+  },
+  {
+   "x": 13.362,
+   "y": 3.23,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": ".",
+   "role": "alpha",
+   "matrix": [
+    3,
+    13
+   ]
+  },
+  {
+   "x": 14.357,
+   "y": 3.597,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "/",
+   "role": "alpha",
+   "matrix": [
+    3,
+    14
+   ]
+  },
+  {
+   "x": 15.337,
+   "y": 3.597,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 0,
+   "rx": 0,
+   "ry": 0,
+   "body": "right",
+   "label": "Shift",
+   "role": "modifier",
+   "matrix": [
+    3,
+    15
+   ]
+  },
+  {
+   "x": 3.016,
+   "y": 4.243,
+   "w": 1.38,
+   "h": 1.0,
+   "r": 0,
+   "rx": 3.706,
+   "ry": 4.743,
+   "body": "left",
+   "label": "Superkey 1",
+   "role": "thumb",
+   "matrix": [
+    4,
+    0
+   ],
+   "bazecorKey": "defy-t1"
+  },
+  {
+   "x": 4.399,
+   "y": 4.259,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 3.7,
+   "rx": 4.899,
+   "ry": 4.759,
+   "body": "left",
+   "label": "Layer 2",
+   "role": "thumb",
+   "matrix": [
+    4,
+    1
+   ],
+   "bazecorKey": "defy-t2"
+  },
+  {
+   "x": 5.385,
+   "y": 4.387,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 14.2,
+   "rx": 5.885,
+   "ry": 4.887,
+   "body": "left",
+   "label": "Space",
+   "role": "thumb",
+   "matrix": [
+    4,
+    2
+   ],
+   "bazecorKey": "defy-t3"
+  },
+  {
+   "x": 6.135,
+   "y": 4.811,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 50.3,
+   "rx": 6.635,
+   "ry": 5.311,
+   "body": "left",
+   "label": "Ctrl / Backspace",
+   "role": "thumb",
+   "matrix": [
+    4,
+    3
+   ],
+   "bazecorKey": "defy-t4"
+  },
+  {
+   "x": 3.064,
+   "y": 5.163,
+   "w": 1.28,
+   "h": 1.0,
+   "r": 0,
+   "rx": 3.704,
+   "ry": 5.663,
+   "body": "left",
+   "label": "",
+   "role": "thumb",
+   "matrix": [
+    4,
+    7
+   ],
+   "bazecorKey": "defy-t5"
+  },
+  {
+   "x": 4.338,
+   "y": 5.202,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 6.4,
+   "rx": 4.838,
+   "ry": 5.702,
+   "body": "left",
+   "label": "",
+   "role": "thumb",
+   "matrix": [
+    4,
+    6
+   ],
+   "bazecorKey": "defy-t6"
+  },
+  {
+   "x": 5.29,
+   "y": 5.477,
+   "w": 1.0,
+   "h": 1.0,
+   "r": 33.6,
+   "rx": 5.79,
+   "ry": 5.977,
+   "body": "left",
+   "label": "Win",
+   "role": "thumb",
+   "matrix": [
+    4,
+    5
+   ],
+   "bazecorKey": "defy-t7"
+  },
+  {
+   "x": 6.082,
+   "y": 5.452,
+   "w": 1.0,
+   "h": 2.0,
+   "r": 55.1,
+   "rx": 6.582,
+   "ry": 6.452,
+   "body": "left",
+   "label": "Alt / Enter",
+   "role": "thumb",
+   "matrix": [
+    4,
+    4
+   ],
+   "bazecorKey": "defy-t8"
+  },
+  {
+   "x": 9.212,
+   "y": 4.796,
+   "w": 1.0,
+   "h": 1.0,
+   "r": -50.3,
+   "rx": 9.712,
+   "ry": 5.296,
+   "body": "right",
+   "label": "",
+   "role": "thumb",
+   "matrix": [
+    4,
+    12
+   ],
+   "bazecorKey": "defy-tR4"
+  },
+  {
+   "x": 9.962,
+   "y": 4.372,
+   "w": 1.0,
+   "h": 1.0,
+   "r": -14.2,
+   "rx": 10.462,
+   "ry": 4.872,
+   "body": "right",
+   "label": "Space",
+   "role": "thumb",
+   "matrix": [
+    4,
+    13
+   ],
+   "bazecorKey": "defy-tR3"
+  },
+  {
+   "x": 10.938,
+   "y": 4.243,
+   "w": 1.0,
+   "h": 1.0,
+   "r": -3.7,
+   "rx": 11.438,
+   "ry": 4.743,
+   "body": "right",
+   "label": "Alt Gr",
+   "role": "thumb",
+   "matrix": [
+    4,
+    14
+   ],
+   "bazecorKey": "defy-tR2"
+  },
+  {
+   "x": 11.957,
+   "y": 4.213,
+   "w": 1.38,
+   "h": 1.0,
+   "r": 0,
+   "rx": 12.647,
+   "ry": 4.713,
+   "body": "right",
+   "label": "Macro 1",
+   "role": "thumb",
+   "matrix": [
+    4,
+    15
+   ],
+   "bazecorKey": "defy-tR1"
+  },
+  {
+   "x": 9.281,
+   "y": 5.452,
+   "w": 1.0,
+   "h": 2.0,
+   "r": -55.1,
+   "rx": 9.781,
+   "ry": 6.452,
+   "body": "right",
+   "label": "Ctrl / Enter",
+   "role": "thumb",
+   "matrix": [
+    4,
+    11
+   ],
+   "bazecorKey": "defy-tR8"
+  },
+  {
+   "x": 10.069,
+   "y": 5.462,
+   "w": 1.0,
+   "h": 1.0,
+   "r": -33.6,
+   "rx": 10.569,
+   "ry": 5.962,
+   "body": "right",
+   "label": "Menu",
+   "role": "thumb",
+   "matrix": [
+    4,
+    10
+   ],
+   "bazecorKey": "defy-tR7"
+  },
+  {
+   "x": 11.009,
+   "y": 5.186,
+   "w": 1.0,
+   "h": 1.0,
+   "r": -6.4,
+   "rx": 11.509,
+   "ry": 5.686,
+   "body": "right",
+   "label": "",
+   "role": "thumb",
+   "matrix": [
+    4,
+    9
+   ],
+   "bazecorKey": "defy-tR6"
+  },
+  {
+   "x": 12.003,
+   "y": 5.163,
+   "w": 1.28,
+   "h": 1.0,
+   "r": 0,
+   "rx": 12.643,
+   "ry": 5.663,
+   "body": "right",
+   "label": "",
+   "role": "thumb",
+   "matrix": [
+    4,
+    8
+   ],
+   "bazecorKey": "defy-tR5"
+  }
+ ]
+}

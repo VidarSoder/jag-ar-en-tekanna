@@ -1,0 +1,1087 @@
+{
+ "id": "preh-mci-128",
+ "name": "PrehKeyTec MCI 128 (Preh Commander MCI 128) POS keyboard",
+ "pitchMm": 19.0,
+ "sources": [
+  {
+   "url": "https://www.prehkeytec.com/fileadmin/user_upload/global/products/Keyboard_Tech_Specs.pdf",
+   "what": "Key spacing 19 mm; actuation travel 3.5 mm; MSR/keylock options; 4 LEDs (Caps, Scroll, Num, Accept/MSR)",
+   "licence": "manufacturer document, no licence stated"
+  },
+  {
+   "url": "https://www.prehkeytec.com/fileadmin/user_upload/global/products/MCI_128/DB_MCI_128_en.pdf",
+   "what": "8 x 16 = 128 free programmable key positions; size 320 x 235 mm (W x D); options MSR, keylock, glidepad, smart card reader",
+   "licence": "manufacturer document"
+  },
+  {
+   "url": "https://www.prehkeytec.com/products/programmable-keyboards/mci-128/",
+   "what": "housing sizes by extension: E1 320x185x42 mm, E2 320x223x42 mm, E3 320x235x52 mm; single/double/multiple keys",
+   "licence": "manufacturer page"
+  },
+  {
+   "url": "https://www.prehkeytec.com/fileadmin/user_upload/support/manual/keyboard/MCI_Family_Manual.pdf",
+   "what": "MSR swiped in both directions, card held near upper edge; keylock 5 positions, 3 keys (SUP 0-4, REG 0-1, X 0-2); alpha version preassigned like MF2",
+   "licence": "manufacturer document"
+  }
+ ],
+ "confidence": "high for the grid (8 rows x 16 columns at the stated 19 mm key spacing, 128 positions); low for MSR/keylock placement and for legends (none standard)",
+ "notes": "128 keys = 8 x 16, all 1x1 at 19 mm pitch, one continuous grid with no gaps between blocks (the modular concept lets single, double and quad keys sit anywhere on the matrix, so any customer board may merge positions into 2u/2x2 keys; this file gives the all-single-key base). Key field = 304 x 152 mm in a 320 mm wide housing, so about 8 mm side margins. No standard factory legend set: keycaps are customer-labelled (the numeric variant ships with a pre-labelled numeric block, the alpha variant is preassigned like an MF2 board, but neither layout is published as text), so labels are row/column 'R1C1'..'R8C16' and role 'macro'. Depth depends on extensions: E1 185 mm (keys only), E2 223 mm, E3 235 mm (the ~320 x 235 figure in the brief is E3, 52 mm high). MSR: the manual says swipe either direction and hold the card near the upper edge; I place it as a horizontal slot above row 1 across the top of the key field (inferred, not measured). The extra 38-50 mm depth of E2/E3 over E1 is the room for that top strip. Keylock: 5-position, 3 keys; its spot on the housing is not stated in any text source; given as approximate top-right next to the LEDs (guess, low confidence). The 4 LEDs (Num, Caps, Scroll, Accept) are in the housing, not key positions.",
+ "msr": {
+  "x": 0,
+  "y": -2.0,
+  "w": 16,
+  "h": 0.8,
+  "approximate": true,
+  "note": "slot along the top edge above the key field, card swiped left-right either way; position inferred, not from a drawing"
+ },
+ "keylock": {
+  "x": 14.6,
+  "y": -1.1,
+  "r": 0.45,
+  "approximate": true,
+  "note": "5-position POS keylock; location on the housing not stated in sources; placed top right as a guess"
+ },
+ "housingMm": {
+  "E1": [
+   320,
+   185,
+   42
+  ],
+  "E2": [
+   320,
+   223,
+   42
+  ],
+  "E3": [
+   320,
+   235,
+   52
+  ]
+ },
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C1",
+   "role": "macro"
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C2",
+   "role": "macro"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C3",
+   "role": "macro"
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C4",
+   "role": "macro"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C5",
+   "role": "macro"
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C6",
+   "role": "macro"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C7",
+   "role": "macro"
+  },
+  {
+   "x": 7,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C8",
+   "role": "macro"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C9",
+   "role": "macro"
+  },
+  {
+   "x": 9,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C10",
+   "role": "macro"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C11",
+   "role": "macro"
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C12",
+   "role": "macro"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C13",
+   "role": "macro"
+  },
+  {
+   "x": 13,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C14",
+   "role": "macro"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C15",
+   "role": "macro"
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R1C16",
+   "role": "macro"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C1",
+   "role": "macro"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C2",
+   "role": "macro"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C3",
+   "role": "macro"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C4",
+   "role": "macro"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C5",
+   "role": "macro"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C6",
+   "role": "macro"
+  },
+  {
+   "x": 6,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C7",
+   "role": "macro"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C8",
+   "role": "macro"
+  },
+  {
+   "x": 8,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C9",
+   "role": "macro"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C10",
+   "role": "macro"
+  },
+  {
+   "x": 10,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C11",
+   "role": "macro"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C12",
+   "role": "macro"
+  },
+  {
+   "x": 12,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C13",
+   "role": "macro"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C14",
+   "role": "macro"
+  },
+  {
+   "x": 14,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C15",
+   "role": "macro"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R2C16",
+   "role": "macro"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C1",
+   "role": "macro"
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C2",
+   "role": "macro"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C3",
+   "role": "macro"
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C4",
+   "role": "macro"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C5",
+   "role": "macro"
+  },
+  {
+   "x": 5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C6",
+   "role": "macro"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C7",
+   "role": "macro"
+  },
+  {
+   "x": 7,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C8",
+   "role": "macro"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C9",
+   "role": "macro"
+  },
+  {
+   "x": 9,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C10",
+   "role": "macro"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C11",
+   "role": "macro"
+  },
+  {
+   "x": 11,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C12",
+   "role": "macro"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C13",
+   "role": "macro"
+  },
+  {
+   "x": 13,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C14",
+   "role": "macro"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C15",
+   "role": "macro"
+  },
+  {
+   "x": 15,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R3C16",
+   "role": "macro"
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C1",
+   "role": "macro"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C2",
+   "role": "macro"
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C3",
+   "role": "macro"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C4",
+   "role": "macro"
+  },
+  {
+   "x": 4,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C5",
+   "role": "macro"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C6",
+   "role": "macro"
+  },
+  {
+   "x": 6,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C7",
+   "role": "macro"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C8",
+   "role": "macro"
+  },
+  {
+   "x": 8,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C9",
+   "role": "macro"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C10",
+   "role": "macro"
+  },
+  {
+   "x": 10,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C11",
+   "role": "macro"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C12",
+   "role": "macro"
+  },
+  {
+   "x": 12,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C13",
+   "role": "macro"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C14",
+   "role": "macro"
+  },
+  {
+   "x": 14,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C15",
+   "role": "macro"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "R4C16",
+   "role": "macro"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C1",
+   "role": "macro"
+  },
+  {
+   "x": 1,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C2",
+   "role": "macro"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C3",
+   "role": "macro"
+  },
+  {
+   "x": 3,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C4",
+   "role": "macro"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C5",
+   "role": "macro"
+  },
+  {
+   "x": 5,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C6",
+   "role": "macro"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C7",
+   "role": "macro"
+  },
+  {
+   "x": 7,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C8",
+   "role": "macro"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C9",
+   "role": "macro"
+  },
+  {
+   "x": 9,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C10",
+   "role": "macro"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C11",
+   "role": "macro"
+  },
+  {
+   "x": 11,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C12",
+   "role": "macro"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C13",
+   "role": "macro"
+  },
+  {
+   "x": 13,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C14",
+   "role": "macro"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C15",
+   "role": "macro"
+  },
+  {
+   "x": 15,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "R5C16",
+   "role": "macro"
+  },
+  {
+   "x": 0,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C1",
+   "role": "macro"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C2",
+   "role": "macro"
+  },
+  {
+   "x": 2,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C3",
+   "role": "macro"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C4",
+   "role": "macro"
+  },
+  {
+   "x": 4,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C5",
+   "role": "macro"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C6",
+   "role": "macro"
+  },
+  {
+   "x": 6,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C7",
+   "role": "macro"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C8",
+   "role": "macro"
+  },
+  {
+   "x": 8,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C9",
+   "role": "macro"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C10",
+   "role": "macro"
+  },
+  {
+   "x": 10,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C11",
+   "role": "macro"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C12",
+   "role": "macro"
+  },
+  {
+   "x": 12,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C13",
+   "role": "macro"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C14",
+   "role": "macro"
+  },
+  {
+   "x": 14,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C15",
+   "role": "macro"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "R6C16",
+   "role": "macro"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C1",
+   "role": "macro"
+  },
+  {
+   "x": 1,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C2",
+   "role": "macro"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C3",
+   "role": "macro"
+  },
+  {
+   "x": 3,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C4",
+   "role": "macro"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C5",
+   "role": "macro"
+  },
+  {
+   "x": 5,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C6",
+   "role": "macro"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C7",
+   "role": "macro"
+  },
+  {
+   "x": 7,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C8",
+   "role": "macro"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C9",
+   "role": "macro"
+  },
+  {
+   "x": 9,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C10",
+   "role": "macro"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C11",
+   "role": "macro"
+  },
+  {
+   "x": 11,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C12",
+   "role": "macro"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C13",
+   "role": "macro"
+  },
+  {
+   "x": 13,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C14",
+   "role": "macro"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C15",
+   "role": "macro"
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "label": "R7C16",
+   "role": "macro"
+  },
+  {
+   "x": 0,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C1",
+   "role": "macro"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C2",
+   "role": "macro"
+  },
+  {
+   "x": 2,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C3",
+   "role": "macro"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C4",
+   "role": "macro"
+  },
+  {
+   "x": 4,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C5",
+   "role": "macro"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C6",
+   "role": "macro"
+  },
+  {
+   "x": 6,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C7",
+   "role": "macro"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C8",
+   "role": "macro"
+  },
+  {
+   "x": 8,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C9",
+   "role": "macro"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C10",
+   "role": "macro"
+  },
+  {
+   "x": 10,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C11",
+   "role": "macro"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C12",
+   "role": "macro"
+  },
+  {
+   "x": 12,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C13",
+   "role": "macro"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C14",
+   "role": "macro"
+  },
+  {
+   "x": 14,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C15",
+   "role": "macro"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "w": 1,
+   "h": 1,
+   "label": "R8C16",
+   "role": "macro"
+  }
+ ]
+}

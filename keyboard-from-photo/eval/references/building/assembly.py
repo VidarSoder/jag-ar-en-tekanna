@@ -16,6 +16,8 @@ in shaders.
   5. Power on: a band of light sweeps under the caps left to right, each key lifting as it passes.
   6. Type: the board types SEETANGENT, key by key (and, on the desk, the words appear on the
      monitor: merge_setting.py).
+  7. With a photo: the photo is laid onto the model, cap tops and case top, swept left to right
+     behind a second pass of the light (model.photo_skin).
 
 A board with a PCB is populated on the spot while it grows: its copper traces printed across it
 left to right, then its pads and diodes a row at a time from the back, then its controller and
@@ -54,6 +56,7 @@ PLACE = 0.32                 # the controller and its port, dropped in
 POP = 0.22                   # a row's parts popping up
 SCAN = 0.8                   # the power-on light, across the board
 BUMP_MM = 0.9                # each key's lift as the light passes under it
+SKIN_SWEEP = 1.1             # the photo laid onto the model, across the board
 TYPE_GAP = 0.3               # after the last cap, before typing
 TYPE_EVERY = 0.15
 TYPE_DOWN, TYPE_HOLD, TYPE_UP = 0.045, 0.03, 0.07   # 0.145 s: a double letter stays two presses
@@ -159,6 +162,10 @@ def schedule(parts):
             typed.append((by_letter[ch][0], t))
             t += TYPE_EVERY
     done = (typed[-1][1] + TYPE_DOWN + TYPE_HOLD + TYPE_UP if typed else built) + 0.15
+    texture = None
+    if parts.get("skins"):                                   # the photo laid on, left to right, behind a second light
+        texture = done + 0.2
+        done = texture + SKIN_SWEEP + POP + 0.3
 
     beats = [{"part": "plan", "at": PLAN[0]}, {"part": "case", "at": grow["case"]}]
     for label in layers:
@@ -178,9 +185,12 @@ def schedule(parts):
     beats.append({"part": "power", "at": power})
     if typed:
         beats.append({"part": "type", "at": built + TYPE_GAP})
+    if texture is not None:
+        beats.append({"part": "texture", "at": texture})
     beats.append({"part": "done", "at": done})
     beats.sort(key=lambda b: b["at"])
-    return {"lift": lift, "grow": grow, "subs": subs, "power": power, "scanKey": scan_key, "growSwitch": grow_switch, "growKey": grow_key,
+    skin = {p["label"]: texture + SKIN_SWEEP * p["at"] for p in parts.get("skins", [])} if texture is not None else {}
+    return {"lift": lift, "grow": grow, "subs": subs, "power": power, "texture": texture, "skin": skin, "scanKey": scan_key, "growSwitch": grow_switch, "growKey": grow_key,
             "hold": (hold_from, assemble), "land": land, "landSwitch": land_switch, "landStab": land_stab,
             "landKey": land_key, "typed": typed, "built": built, "beats": beats, "duration": done}
 
@@ -255,10 +265,16 @@ def bump(t, at):
     return BUMP_MM * math.sin(f * math.pi) if 0 < f < 1 else 0.0
 
 
-def scan_x(t, power, width):
-    """The power-on light's place across the board (mm from the left), or None when it is off."""
-    f = (t - power) / SCAN
-    return None if f < -0.05 or f > 1.05 else -0.1 * width + 1.2 * width * min(max(f, 0), 1)
+def scan_x(t, power, width, texture=None):
+    """The light's place across the board (mm from the left), or None when it is off: the power-on
+    sweep, and again as the photo is laid on."""
+    for start, span in ((power, SCAN), (texture, SKIN_SWEEP)):
+        if start is None:
+            continue
+        f = (t - start) / span
+        if -0.05 <= f <= 1.05:
+            return -0.1 * width + 1.2 * width * min(max(f, 0), 1)
+    return None
 
 
 def flash(t, at):

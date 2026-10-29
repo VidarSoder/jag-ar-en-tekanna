@@ -1,0 +1,335 @@
+{
+ "id": "blackberry-key2",
+ "name": "BlackBerry KEY2 (QWERTY)",
+ "pitchMm": 6.9,
+ "sources": [
+  {
+   "url": "https://fdn2.gsmarena.com/vv/pics/blackberry/blackberry-key2-1.jpg",
+   "what": "official front render (700x718 px) viewed enlarged in the browser, not saved: all legends, 4 rows (10, 10, 10, 5 keys), key and row positions measured in pixels; phone body width in the render used for scale"
+  },
+  {
+   "url": "https://www.gsmarena.com/blackberry_key2-9187.php",
+   "what": "body 151.4 x 71.8 x 8.5 mm (scale reference for the pitch)"
+  },
+  {
+   "url": "https://www.slashgear.com/blackberry-key2-first-look-20534811/",
+   "what": "Speed Key replaced the right Shift, bottom row right of the space bar (read from a search-result summary, page not fetched)"
+  },
+  {
+   "url": "https://crackberry.com/blackberry-key2-review",
+   "what": "keys about 20% larger (taller) than the KEYone's (read from a search-result summary, page not fetched)"
+  }
+ ],
+ "confidence": "medium: legends and order are read from the official render and match the known 35 keys; the pitch is derived from the render's scale (471 px across the 71.8 mm body → 6.56 px/mm, column pitch 45.2 px → 6.9 mm, row pitch 51.7 px → 7.9 mm), good to about ±3%",
+ "notes": "pitchMm 6.9 is the column pitch; rows are 1.144u apart (about 7.9 mm) because of the frets between rows. Key faces are about 0.93u wide and 0.85u tall; w/h here are KLE cells. Rows 1-3 sit in straight columns (no stagger). The bottom row is not on the column grid: its keys are wider (about 1.1u) and measured individually; it runs ⇧, 0 (with mic), space, sym, Speed Key. At both ends of the bottom row the render shows blank segments (x 0-0.93u and 9.0-9.9u) of the same bar; they are counted as trim, not keys, which gives the 35 keys. 'shift' holds the alt-layer legend printed above each letter (the KEY2 prints alt symbols, not shifted ones); $ carries a speakerphone icon and 0 a microphone icon. The keyboard also works as a touch surface (not modelled).",
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "shift": "1",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "shift": "2",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "shift": "3",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "shift": "-",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 0,
+   "y": 1.144,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 1,
+   "y": 1.144,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "shift": "4",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 1.144,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "shift": "5",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 1.144,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "shift": "6",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 1.144,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "shift": "/",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 1.144,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 1.144,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "shift": ";",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 1.144,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "shift": "'",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 1.144,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 1.144,
+   "w": 1,
+   "h": 1,
+   "label": "⌫",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 2.288,
+   "w": 1,
+   "h": 1,
+   "label": "alt",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 2.288,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "shift": "7",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 2.288,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "shift": "8",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 2.288,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "shift": "9",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 2.288,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 2.288,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 2.288,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "shift": ",",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 2.288,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "shift": ".",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 2.288,
+   "w": 1,
+   "h": 1,
+   "label": "$",
+   "shift": "speakerphone",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 2.288,
+   "w": 1,
+   "h": 1,
+   "label": "↵",
+   "role": "modifier"
+  },
+  {
+   "x": 0.96,
+   "y": 3.432,
+   "w": 1.11,
+   "h": 1,
+   "label": "⇧",
+   "role": "modifier"
+  },
+  {
+   "x": 2.11,
+   "y": 3.432,
+   "w": 1.18,
+   "h": 1,
+   "label": "0",
+   "shift": "mic",
+   "role": "alpha"
+  },
+  {
+   "x": 3.37,
+   "y": 3.432,
+   "w": 3.12,
+   "h": 1,
+   "label": "space",
+   "role": "space"
+  },
+  {
+   "x": 6.6,
+   "y": 3.432,
+   "w": 1.15,
+   "h": 1,
+   "label": "sym",
+   "role": "modifier"
+  },
+  {
+   "x": 7.81,
+   "y": 3.432,
+   "w": 1.15,
+   "h": 1,
+   "label": "Speed Key",
+   "role": "system"
+  }
+ ]
+}

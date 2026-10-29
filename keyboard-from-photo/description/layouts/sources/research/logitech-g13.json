@@ -1,0 +1,725 @@
+{
+ "id": "logitech-g13",
+ "name": "Logitech G13 Advanced Gameboard",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://github.com/Tetz95/linux-g13-driver/blob/master/src/java/com/gupta/g13/Key.java",
+   "what": "pixel polygons of every key, the LCD and the stick arrows over the config tool's top-down picture g13.gif (491x710 px; size read from the GIF header only, image not saved); fork of Jim Gupta's code.google.com linux-g13-driver",
+   "licence": "repo has no LICENSE file; original Google Code project linux-g13-driver (Apache 2.0 per its listing, unverified)"
+  },
+  {
+   "url": "https://github.com/ecraven/g13",
+   "what": "driver key names BD L1-L4 M1-M3 MR G1-G22 LEFT DOWN TOP LIGHT, HID report order",
+   "licence": "MIT"
+  },
+  {
+   "url": "https://cdn.jsdelivr.net/npm/arch-wiki-md-repo@0.10.84/wiki/_content/english/Logitech%20G13.md",
+   "what": "ASCII diagram (BD left, L1-L4, light toggle right, M row, G rows 7/7/5/3, LEFT thumb button left of stick, DOWN below it); 160x43 LCD; 25 keys description",
+   "licence": "GFDL 1.3 (ArchWiki)"
+  },
+  {
+   "url": "https://www.techradar.com/news/gaming/computing-components/peripherals/logitech-g13-gameboard-unveiled-492694",
+   "what": "outer size 242.77 mm long x 171 mm wide x 41.36 mm high, used to scale pixels to mm",
+   "licence": "not stated"
+  }
+ ],
+ "confidence": "medium-low: key shapes, staggers and curvature come from a hand-drawn hotspot map over a product photo (not CAD); scale assumes the 491x710 px picture is cropped to the 171 x 242.77 mm outline, giving ~2.9 px/mm and a G-key pitch of ~18.4 mm (not a stated value). Expect +-2 mm errors and some photo perspective.",
+ "notes": "Coordinates are in units of 19.05 mm (pitchMm is the brief's default, not the G13's own pitch, which measures ~18.4 mm centre to centre on the G rows). Origin = top-left of the board's bounding box (top-left of the photo), y towards the user/palm rest. Each key is the axis-aligned bounding box of its hotspot polygon; G keys also carry 'polygonU' (the original trapezoid outline in the same units) because the outer G keys are slanted/wedge shaped along the curved grid (G1, G7, G8, G14, G15, G19, G20, G22 are wider wedges). Count: 22 G + 4 M + 4 L + BD + LIGHT + 2 thumb = 34 key entries; Logitech's '25 programmable keys' = G1-G22 + 2 thumb buttons + stick press (TOP). The stick press TOP is not a separate key: see 'stick'. Light toggle is LIGHT in the drivers (the ArchWiki diagram calls it LIGHT_STATE, which is actually a status bit). The source map labels the right round button as code 25 (a typo in the source; 25 is L1) - assigned to LIGHT using the ArchWiki diagram. L1-L4 are thin bar buttons under the screen; their 2.8 mm height comes from the hotspot and may be undersized. The LCD bezel area is the commented 'screen' polygon; the 160x43 px display sits inside it. 'outline' is the board's overall bounding box (palm rest included). Thumb button shapes are irregular (LEFT is a tall curved button on the left of the stick, DOWN a wide wedge below-right of it); boxes only.",
+ "lcd": {
+  "x": 2.808,
+  "y": 0.507,
+  "w": 3.17,
+  "h": 0.996
+ },
+ "stick": {
+  "x": 7.97,
+  "y": 7.608,
+  "r": 0.543,
+  "press": "TOP"
+ },
+ "outline": {
+  "x": 0,
+  "y": 0,
+  "w": 8.976,
+  "h": 12.744
+ },
+ "keys": [
+  {
+   "x": 1.993,
+   "y": 1.993,
+   "w": 0.38,
+   "h": 0.417,
+   "label": "BD",
+   "role": "system",
+   "note": "round applet/menu button left of the L-row; printed with an icon, not text"
+  },
+  {
+   "x": 2.934,
+   "y": 2.101,
+   "w": 0.598,
+   "h": 0.145,
+   "label": "L1",
+   "role": "function",
+   "note": "slim LCD soft button under the screen; unlabelled on the device"
+  },
+  {
+   "x": 3.713,
+   "y": 2.101,
+   "w": 0.634,
+   "h": 0.145,
+   "label": "L2",
+   "role": "function",
+   "note": "slim LCD soft button under the screen; unlabelled on the device"
+  },
+  {
+   "x": 4.528,
+   "y": 2.101,
+   "w": 0.598,
+   "h": 0.145,
+   "label": "L3",
+   "role": "function",
+   "note": "slim LCD soft button under the screen; unlabelled on the device"
+  },
+  {
+   "x": 5.307,
+   "y": 2.101,
+   "w": 0.616,
+   "h": 0.145,
+   "label": "L4",
+   "role": "function",
+   "note": "slim LCD soft button under the screen; unlabelled on the device"
+  },
+  {
+   "x": 6.485,
+   "y": 1.993,
+   "w": 0.38,
+   "h": 0.417,
+   "label": "LIGHT",
+   "role": "system",
+   "note": "round backlight toggle right of the L-row; printed with an icon, not text"
+  },
+  {
+   "x": 1.757,
+   "y": 2.627,
+   "w": 1.286,
+   "h": 0.308,
+   "label": "M1",
+   "role": "system"
+  },
+  {
+   "x": 3.134,
+   "y": 2.627,
+   "w": 1.25,
+   "h": 0.308,
+   "label": "M2",
+   "role": "system"
+  },
+  {
+   "x": 4.474,
+   "y": 2.627,
+   "w": 1.25,
+   "h": 0.308,
+   "label": "M3",
+   "role": "system"
+  },
+  {
+   "x": 5.815,
+   "y": 2.627,
+   "w": 1.286,
+   "h": 0.308,
+   "label": "MR",
+   "role": "macro"
+  },
+  {
+   "x": 0.942,
+   "y": 3.405,
+   "w": 0.996,
+   "h": 0.562,
+   "label": "G1",
+   "role": "macro",
+   "polygonU": [
+    [
+     0.996,
+     3.405
+    ],
+    [
+     1.938,
+     3.405
+    ],
+    [
+     1.884,
+     3.967
+    ],
+    [
+     0.942,
+     3.84
+    ]
+   ]
+  },
+  {
+   "x": 2.083,
+   "y": 3.405,
+   "w": 0.779,
+   "h": 0.616,
+   "label": "G2",
+   "role": "macro",
+   "polygonU": [
+    [
+     2.119,
+     3.405
+    ],
+    [
+     2.862,
+     3.405
+    ],
+    [
+     2.862,
+     4.021
+    ],
+    [
+     2.083,
+     3.985
+    ]
+   ]
+  },
+  {
+   "x": 3.079,
+   "y": 3.405,
+   "w": 0.743,
+   "h": 0.634,
+   "label": "G3",
+   "role": "macro",
+   "polygonU": [
+    [
+     3.116,
+     3.405
+    ],
+    [
+     3.822,
+     3.405
+    ],
+    [
+     3.822,
+     4.039
+    ],
+    [
+     3.079,
+     3.985
+    ]
+   ]
+  },
+  {
+   "x": 4.076,
+   "y": 3.405,
+   "w": 0.67,
+   "h": 0.616,
+   "label": "G4",
+   "role": "macro",
+   "polygonU": [
+    [
+     4.076,
+     3.405
+    ],
+    [
+     4.746,
+     3.405
+    ],
+    [
+     4.746,
+     4.021
+    ],
+    [
+     4.076,
+     4.021
+    ]
+   ]
+  },
+  {
+   "x": 5.036,
+   "y": 3.405,
+   "w": 0.725,
+   "h": 0.58,
+   "label": "G5",
+   "role": "macro",
+   "polygonU": [
+    [
+     5.036,
+     3.405
+    ],
+    [
+     5.76,
+     3.405
+    ],
+    [
+     5.76,
+     3.985
+    ],
+    [
+     5.036,
+     3.985
+    ]
+   ]
+  },
+  {
+   "x": 5.996,
+   "y": 3.405,
+   "w": 0.725,
+   "h": 0.562,
+   "label": "G6",
+   "role": "macro",
+   "polygonU": [
+    [
+     5.996,
+     3.405
+    ],
+    [
+     6.72,
+     3.405
+    ],
+    [
+     6.72,
+     3.931
+    ],
+    [
+     5.996,
+     3.967
+    ]
+   ]
+  },
+  {
+   "x": 6.938,
+   "y": 3.405,
+   "w": 0.942,
+   "h": 0.489,
+   "label": "G7",
+   "role": "macro",
+   "polygonU": [
+    [
+     6.938,
+     3.405
+    ],
+    [
+     7.825,
+     3.405
+    ],
+    [
+     7.88,
+     3.84
+    ],
+    [
+     6.974,
+     3.894
+    ]
+   ]
+  },
+  {
+   "x": 0.869,
+   "y": 4.221,
+   "w": 0.96,
+   "h": 0.616,
+   "label": "G8",
+   "role": "macro",
+   "polygonU": [
+    [
+     0.869,
+     4.221
+    ],
+    [
+     1.83,
+     4.275
+    ],
+    [
+     1.811,
+     4.836
+    ],
+    [
+     1.268,
+     4.836
+    ]
+   ]
+  },
+  {
+   "x": 2.011,
+   "y": 4.293,
+   "w": 0.797,
+   "h": 0.562,
+   "label": "G9",
+   "role": "macro",
+   "polygonU": [
+    [
+     2.065,
+     4.293
+    ],
+    [
+     2.808,
+     4.329
+    ],
+    [
+     2.808,
+     4.855
+    ],
+    [
+     2.011,
+     4.836
+    ]
+   ]
+  },
+  {
+   "x": 3.025,
+   "y": 4.365,
+   "w": 0.779,
+   "h": 0.525,
+   "label": "G10",
+   "role": "macro",
+   "polygonU": [
+    [
+     3.043,
+     4.365
+    ],
+    [
+     3.804,
+     4.365
+    ],
+    [
+     3.804,
+     4.891
+    ],
+    [
+     3.025,
+     4.891
+    ]
+   ]
+  },
+  {
+   "x": 4.039,
+   "y": 4.365,
+   "w": 0.743,
+   "h": 0.562,
+   "label": "G11",
+   "role": "macro",
+   "polygonU": [
+    [
+     4.039,
+     4.365
+    ],
+    [
+     4.782,
+     4.365
+    ],
+    [
+     4.782,
+     4.927
+    ],
+    [
+     4.039,
+     4.927
+    ]
+   ]
+  },
+  {
+   "x": 5.036,
+   "y": 4.347,
+   "w": 0.761,
+   "h": 0.562,
+   "label": "G12",
+   "role": "macro",
+   "polygonU": [
+    [
+     5.036,
+     4.347
+    ],
+    [
+     5.796,
+     4.347
+    ],
+    [
+     5.796,
+     4.909
+    ],
+    [
+     5.036,
+     4.909
+    ]
+   ]
+  },
+  {
+   "x": 6.032,
+   "y": 4.293,
+   "w": 0.779,
+   "h": 0.562,
+   "label": "G13",
+   "role": "macro",
+   "polygonU": [
+    [
+     6.032,
+     4.347
+    ],
+    [
+     6.775,
+     4.293
+    ],
+    [
+     6.811,
+     4.8
+    ],
+    [
+     6.068,
+     4.855
+    ]
+   ]
+  },
+  {
+   "x": 7.01,
+   "y": 4.202,
+   "w": 0.906,
+   "h": 0.598,
+   "label": "G14",
+   "role": "macro",
+   "polygonU": [
+    [
+     7.01,
+     4.293
+    ],
+    [
+     7.916,
+     4.202
+    ],
+    [
+     7.608,
+     4.746
+    ],
+    [
+     7.064,
+     4.8
+    ]
+   ]
+  },
+  {
+   "x": 1.522,
+   "y": 5.235,
+   "w": 1.268,
+   "h": 0.616,
+   "label": "G15",
+   "role": "macro",
+   "polygonU": [
+    [
+     1.522,
+     5.235
+    ],
+    [
+     2.79,
+     5.307
+    ],
+    [
+     2.753,
+     5.851
+    ],
+    [
+     1.974,
+     5.851
+    ]
+   ]
+  },
+  {
+   "x": 2.971,
+   "y": 5.307,
+   "w": 0.815,
+   "h": 0.543,
+   "label": "G16",
+   "role": "macro",
+   "polygonU": [
+    [
+     2.989,
+     5.307
+    ],
+    [
+     3.768,
+     5.325
+    ],
+    [
+     3.786,
+     5.851
+    ],
+    [
+     2.971,
+     5.851
+    ]
+   ]
+  },
+  {
+   "x": 4.039,
+   "y": 5.307,
+   "w": 0.761,
+   "h": 0.543,
+   "label": "G17",
+   "role": "macro",
+   "polygonU": [
+    [
+     4.039,
+     5.325
+    ],
+    [
+     4.782,
+     5.307
+    ],
+    [
+     4.8,
+     5.851
+    ],
+    [
+     4.039,
+     5.851
+    ]
+   ]
+  },
+  {
+   "x": 5.054,
+   "y": 5.289,
+   "w": 0.797,
+   "h": 0.58,
+   "label": "G18",
+   "role": "macro",
+   "polygonU": [
+    [
+     5.054,
+     5.307
+    ],
+    [
+     5.851,
+     5.289
+    ],
+    [
+     5.851,
+     5.851
+    ],
+    [
+     5.054,
+     5.869
+    ]
+   ]
+  },
+  {
+   "x": 6.068,
+   "y": 5.217,
+   "w": 1.214,
+   "h": 0.616,
+   "label": "G19",
+   "role": "macro",
+   "polygonU": [
+    [
+     6.068,
+     5.289
+    ],
+    [
+     7.282,
+     5.217
+    ],
+    [
+     6.883,
+     5.815
+    ],
+    [
+     6.104,
+     5.833
+    ]
+   ]
+  },
+  {
+   "x": 2.21,
+   "y": 6.249,
+   "w": 1.558,
+   "h": 0.543,
+   "label": "G20",
+   "role": "macro",
+   "polygonU": [
+    [
+     2.21,
+     6.249
+    ],
+    [
+     3.768,
+     6.249
+    ],
+    [
+     3.768,
+     6.793
+    ],
+    [
+     2.753,
+     6.793
+    ]
+   ]
+  },
+  {
+   "x": 4.003,
+   "y": 6.267,
+   "w": 0.815,
+   "h": 0.543,
+   "label": "G21",
+   "role": "macro",
+   "polygonU": [
+    [
+     4.021,
+     6.267
+    ],
+    [
+     4.782,
+     6.267
+    ],
+    [
+     4.818,
+     6.811
+    ],
+    [
+     4.003,
+     6.811
+    ]
+   ]
+  },
+  {
+   "x": 5.054,
+   "y": 6.213,
+   "w": 1.467,
+   "h": 0.543,
+   "label": "G22",
+   "role": "macro",
+   "polygonU": [
+    [
+     5.054,
+     6.249
+    ],
+    [
+     6.521,
+     6.213
+    ],
+    [
+     6.177,
+     6.756
+    ],
+    [
+     5.054,
+     6.756
+    ]
+   ]
+  },
+  {
+   "x": 6.612,
+   "y": 7.046,
+   "w": 0.471,
+   "h": 1.413,
+   "label": "LEFT",
+   "role": "thumb",
+   "note": "left thumb button beside the stick (driver name LEFT); unlabelled"
+  },
+  {
+   "x": 7.119,
+   "y": 8.514,
+   "w": 1.503,
+   "h": 0.833,
+   "label": "DOWN",
+   "role": "thumb",
+   "note": "lower thumb button below the stick (driver name DOWN); unlabelled"
+  }
+ ]
+}

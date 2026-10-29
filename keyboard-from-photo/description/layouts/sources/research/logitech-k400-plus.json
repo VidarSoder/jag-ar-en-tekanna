@@ -1,0 +1,765 @@
+{
+ "id": "logitech-k400-plus",
+ "name": "Logitech K400 Plus Wireless Touch Keyboard (US)",
+ "pitchMm": 17,
+ "sources": [
+  {
+   "url": "https://static.chipdip.ru/lib/249/DOC011249432.pdf",
+   "what": "Spec sheet: 354.3 x 139.9 x 23.5 mm, touchpad 76 x 47 mm (3.5-inch), second left-click button",
+   "licence": "Logitech/SparkFun product sheet"
+  },
+  {
+   "url": "https://logitech.com/en-za/shop/p/k400-plus-touchpad-keyboard",
+   "what": "Logitech spec (via search results): keyboard Height 139.9 / Width 354.3 mm; touchpad Height 76 / Width 47 mm",
+   "licence": "Logitech"
+  },
+  {
+   "url": "https://support.logi.com/hc/en-gb/articles/360023264334-Shortcut-and-function-keys-on-the-K400-Plus-keyboard",
+   "what": "F1-F12 media legends, separate Mute / Volume down / Volume up keys, Ins key (Fn+Ins sleep), Fn+Backspace PrtSc, Fn+Caps ScrLk, Fn+arrows Home/End/PgUp/PgDn",
+   "licence": "Logitech support"
+  },
+  {
+   "url": "https://github.com/pwr-Solaar/Solaar/blob/master/docs/devices/Wireless%20Touch%20Keyboard%20K400%20Plus%20404D.txt",
+   "what": "Reprogrammable controls: Second Left Click, Left Button, Right Button (touchpad buttons), Mute, Volume Up/Down, F-key media functions",
+   "licence": "GPL-2.0 (Solaar)"
+  },
+  {
+   "url": "https://github.com/MosheWelcher/cyberdeck-apache3800/blob/main/ref/k400-plus.md",
+   "what": "Measurements from a GrabCAD STEP model: outline 355 x 140 mm, touchpad region at X 83..165 mm from the centre (82 mm wide, right margin ~12.5 mm); stand-in key block 240 x 110 mm",
+   "licence": "not stated (data derived from a GrabCAD model)"
+  },
+  {
+   "url": "https://techtactician.com/logitech-k400-plus-trackpad-keyboard-hands-on-review/",
+   "what": "Cramped key layout: narrow Enter, ], \\, tilde, left Shift, left Ctrl; tiny right Alt and right Ctrl; narrow F keys, Esc, Delete; trackpad with left/right buttons and mute/vol keys on the right; yellow left-click button top-left",
+   "licence": "article"
+  },
+  {
+   "url": "https://www.bestbuy.com/site/reviews/-/3764993?page=34",
+   "what": "Owner review (via search): the K400+ has a normal-size right Shift; reviews note smaller up/down arrow keys",
+   "licence": "user review"
+  }
+ ],
+ "confidence": "low: no layout drawing, KLE or firmware layout exists; positions are a reconstruction from the spec dimensions and review text. Key set and row membership medium; widths and the right-hand section low.",
+ "notes": "pitchMm 17 is INFERRED, not stated by any source (deviation from the 19.05 default): the STEP-model measurement puts the touchpad region 82 mm wide at the right, leaving about 245 mm for a 14.4u key block, i.e. about 17 mm per u. With 19.05 mm keys the board would not fit Logitech's 354.3 mm width with a 76 mm-wide touchpad. Touchpad orientation conflict: Logitech labels the touchpad 'Height 76 mm, Width 47 mm' (which, by the same convention as the keyboard's 'Height 139.9', would be portrait), but the STEP model's 82 mm-wide touchpad region and the reviews' complaints that the right-side keys are cramped point to a landscape pad 76 mm wide x 47 mm deep. Landscape is used here; if a photo shows a portrait pad, swap w/h and widen the keys toward 19 mm. Reconstruction: top row of short (h 0.7) narrow keys: yellow second left-click button, Esc, F1-F12 (media legends in fnLegend; Fn-lock is on by default, so the media function is the primary action), Insert, Delete; Mute / Volume down / Volume up above the touchpad. Main rows are ANSI with squeezed edge keys (` 0.9, ] and \\ 0.95, Enter 1.65, left Shift 1.65, right Shift 2.75 normal-size, left Ctrl 1.0, right Alt and Ctrl 0.9). Arrows: full-height left and right with half-height up/down stacked between them (reviews: up/down smaller, right Shift normal). Bottom row order Ctrl, Fn, Win, Alt is assumed. Touchpad placed at x 15.0..19.47u (76 mm), y 1.4..4.16u (47 mm), with two separate physical click buttons below it (role system). The left key edge is assumed about 8.5 mm from the case edge, so the touchpad's right edge lands at about 339.5 mm and the case at about 354 mm, matching the spec. Key count: 16 top-row keys + 3 volume keys + 14 + 14 + 13 + 12 + 11 = 83 keys, plus 2 touchpad buttons = 85 entries. One retailer lists 86 keys for the Hungarian (ISO, one extra key) version, consistent with 85 for US if the count includes the touchpad buttons, but this is not confirmed.",
+ "touchpad": {
+  "x": 15.0,
+  "y": 1.4,
+  "w": 4.47,
+  "h": 2.76
+ },
+ "keys": [
+  {
+   "x": 0.0,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "Left click",
+   "role": "system"
+  },
+  {
+   "x": 0.9,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "Esc",
+   "role": "function"
+  },
+  {
+   "x": 1.8,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "F1",
+   "role": "function",
+   "fnLegend": "Back"
+  },
+  {
+   "x": 2.7,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "F2",
+   "role": "function",
+   "fnLegend": "Home"
+  },
+  {
+   "x": 3.6,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "F3",
+   "role": "function",
+   "fnLegend": "App switch"
+  },
+  {
+   "x": 4.5,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "F4",
+   "role": "function",
+   "fnLegend": "Menu"
+  },
+  {
+   "x": 5.4,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "F5",
+   "role": "function",
+   "fnLegend": "Search"
+  },
+  {
+   "x": 6.3,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "F6",
+   "role": "function",
+   "fnLegend": "Show desktop"
+  },
+  {
+   "x": 7.2,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "F7",
+   "role": "function",
+   "fnLegend": "Maximize"
+  },
+  {
+   "x": 8.1,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "F8",
+   "role": "function",
+   "fnLegend": "Switch screen"
+  },
+  {
+   "x": 9.0,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "F9",
+   "role": "function",
+   "fnLegend": "Media"
+  },
+  {
+   "x": 9.9,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "F10",
+   "role": "function",
+   "fnLegend": "Previous"
+  },
+  {
+   "x": 10.8,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "F11",
+   "role": "function",
+   "fnLegend": "Play/Pause"
+  },
+  {
+   "x": 11.7,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "F12",
+   "role": "function",
+   "fnLegend": "Next"
+  },
+  {
+   "x": 12.6,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "Insert",
+   "role": "nav"
+  },
+  {
+   "x": 13.5,
+   "y": 0,
+   "w": 0.9,
+   "h": 0.7,
+   "label": "Delete",
+   "role": "nav"
+  },
+  {
+   "x": 15.0,
+   "y": 0,
+   "w": 1.2,
+   "h": 0.7,
+   "label": "Mute",
+   "role": "media"
+  },
+  {
+   "x": 16.635,
+   "y": 0,
+   "w": 1.2,
+   "h": 0.7,
+   "label": "Volume down",
+   "role": "media"
+  },
+  {
+   "x": 18.27,
+   "y": 0,
+   "w": 1.2,
+   "h": 0.7,
+   "label": "Volume up",
+   "role": "media"
+  },
+  {
+   "x": 0,
+   "y": 0.85,
+   "w": 0.9,
+   "h": 1,
+   "label": "`",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 0.9,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 1.9,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 2.9,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 3.9,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 4.9,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 5.9,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 6.9,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 7.9,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 8.9,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 9.9,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 10.9,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 11.9,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 12.9,
+   "y": 0.85,
+   "w": 1.5,
+   "h": 1,
+   "label": "Backspace",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 1.85,
+   "w": 1.5,
+   "h": 1,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1.5,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2.5,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3.5,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 1.85,
+   "w": 0.95,
+   "h": 1,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 13.45,
+   "y": 1.85,
+   "w": 0.95,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 0,
+   "y": 2.85,
+   "w": 1.75,
+   "h": 1,
+   "label": "Caps Lock",
+   "role": "modifier"
+  },
+  {
+   "x": 1.75,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 2.75,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 2.85,
+   "w": 1.65,
+   "h": 1,
+   "label": "Enter",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 3.85,
+   "w": 1.65,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 1.65,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 2.65,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 3.65,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 4.65,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 5.65,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 6.65,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 7.65,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 8.65,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 9.65,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 10.65,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 11.65,
+   "y": 3.85,
+   "w": 2.75,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 15.0,
+   "y": 4.45,
+   "w": 2.2,
+   "h": 0.9,
+   "label": "Left button",
+   "role": "system"
+  },
+  {
+   "x": 17.27,
+   "y": 4.45,
+   "w": 2.2,
+   "h": 0.9,
+   "label": "Right button",
+   "role": "system"
+  },
+  {
+   "x": 0,
+   "y": 4.85,
+   "w": 1,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 4.85,
+   "w": 1,
+   "h": 1,
+   "label": "Fn",
+   "role": "modifier"
+  },
+  {
+   "x": 2,
+   "y": 4.85,
+   "w": 1,
+   "h": 1,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 3,
+   "y": 4.85,
+   "w": 1,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 4,
+   "y": 4.85,
+   "w": 5.6,
+   "h": 1,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 9.6,
+   "y": 4.85,
+   "w": 0.9,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 10.5,
+   "y": 4.85,
+   "w": 0.9,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 11.4,
+   "y": 4.85,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 12.4,
+   "y": 4.85,
+   "w": 1,
+   "h": 0.5,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 13.4,
+   "y": 4.85,
+   "w": 1,
+   "h": 1,
+   "label": "→",
+   "role": "nav"
+  },
+  {
+   "x": 12.4,
+   "y": 5.35,
+   "w": 1,
+   "h": 0.5,
+   "label": "↓",
+   "role": "nav"
+  }
+ ]
+}

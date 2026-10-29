@@ -1,0 +1,241 @@
+{
+ "id": "stenograph-luminex-ii",
+ "name": "Stenograph Luminex II",
+ "pitchMm": 16.0,
+ "sources": [
+  {
+   "url": "https://www.stenograph.com/content/files/documents/Luminex%20II%20User%20Guide.pdf",
+   "what": "the writer senses 23 keys, listed in order '#S TK P W HR AO * E UFR P B LGTS D Z' (number bar + 22 steno keys); number bar; weight 3.65 lb; no key dimensions",
+   "licence": "(c) 2023 Stenograph, L.L.C."
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Stenotype",
+   "what": "two main rows with the fingers resting on the gap between them, little finger on S, forefinger on H/R left of the asterisk, asterisk between the hands, thumbs on vowels A O E U, number bar at the top; keys are unmarked acrylic; 22-column order STKPWHRAO*EUFRPBLGTSDZ",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "url": "https://www.crowdsupply.com/open-steno-project/updates/revised-keyboard-layouts",
+   "what": "Open Steno Project Stenosaurus layout gaps: narrow spacing between keys 0.070 in (1.8 mm), wide spacing 0.225 in (5.7 mm); used as the column gap and the lower-row-to-vowel gap",
+   "licence": "not stated"
+  },
+  {
+   "url": "https://stenograph.com/luminex-edge",
+   "what": "original Luminex outer size ~9.125 in wide x 10.3 in deep x 2.5 in high (comparison chart; Luminex II assumed similar) - bounds the keyboard width",
+   "licence": "not stated"
+  }
+ ],
+ "confidence": "low for dimensions, high for topology: the key set, order and long S/* keys are certain (manual + standard steno layout); no source gives Stenograph key pitch or key sizes, so pitch 16 mm, 14.2 x 15 mm caps, 2 mm row gap, 8 mm number bar and the vowel offsets are assumptions.",
+ "notes": "pitchMm = 16.0 is an ASSUMED column pitch (Stenograph keys are narrower and closer than 19.05 mm; 16 mm = 14.2 mm cap + 1.8 mm gap from the Stenosaurus 0.070 in figure). Ten columns S | T/K | P/W | H/R | * | F/R | P/B | L/G | T/S | D/Z with no extra gap between the hands; the steno keyboard is ~158 mm wide, which fits the ~232 mm Luminex body. Key count 23 = number bar + 22 steno keys, matching the manual's 23 status blocks (the brief's '23 steno keys' counts the number bar). S and * are single long keys spanning both rows (Stenograph style; some other makers split them into upper/lower). Number bar: one full-width bar above the upper row (assumed 8 mm deep, 4 mm gap). Vowels A O (left thumb) and E U (right thumb) sit 5.7 mm below the lower row, pushed toward the centre so the * column centre falls in the O-E gap; their exact horizontal positions are estimated. Real Stenograph caps are blank (no legends) and the upper-row caps are slightly curved/tilted levers - boxes here are flat footprints. Fields: 'label' is the steno letter, 'steno' the left/right-disambiguated name (S- vs -S). Origin = top-left of the number bar.",
+ "keys": [
+  {
+   "x": 0.0,
+   "y": 0.0,
+   "w": 9.8875,
+   "h": 0.5,
+   "label": "#",
+   "steno": "#",
+   "role": "modifier",
+   "note": "number bar: one bar across all ten columns"
+  },
+  {
+   "x": 0.0,
+   "y": 0.75,
+   "w": 0.8875,
+   "h": 2.0,
+   "label": "S",
+   "steno": "S-",
+   "role": "alpha",
+   "note": "long key spanning both rows"
+  },
+  {
+   "x": 1.0,
+   "y": 0.75,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "T",
+   "steno": "T-",
+   "role": "alpha"
+  },
+  {
+   "x": 2.0,
+   "y": 0.75,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "P",
+   "steno": "P-",
+   "role": "alpha"
+  },
+  {
+   "x": 3.0,
+   "y": 0.75,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "H",
+   "steno": "H-",
+   "role": "alpha"
+  },
+  {
+   "x": 4.0,
+   "y": 0.75,
+   "w": 0.8875,
+   "h": 2.0,
+   "label": "*",
+   "steno": "*",
+   "role": "function",
+   "note": "long key spanning both rows"
+  },
+  {
+   "x": 5.0,
+   "y": 0.75,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "F",
+   "steno": "-F",
+   "role": "alpha"
+  },
+  {
+   "x": 6.0,
+   "y": 0.75,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "P",
+   "steno": "-P",
+   "role": "alpha"
+  },
+  {
+   "x": 7.0,
+   "y": 0.75,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "L",
+   "steno": "-L",
+   "role": "alpha"
+  },
+  {
+   "x": 8.0,
+   "y": 0.75,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "T",
+   "steno": "-T",
+   "role": "alpha"
+  },
+  {
+   "x": 9.0,
+   "y": 0.75,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "D",
+   "steno": "-D",
+   "role": "alpha"
+  },
+  {
+   "x": 1.0,
+   "y": 1.8125,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "K",
+   "steno": "K-",
+   "role": "alpha"
+  },
+  {
+   "x": 2.0,
+   "y": 1.8125,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "W",
+   "steno": "W-",
+   "role": "alpha"
+  },
+  {
+   "x": 3.0,
+   "y": 1.8125,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "R",
+   "steno": "R-",
+   "role": "alpha"
+  },
+  {
+   "x": 5.0,
+   "y": 1.8125,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "R",
+   "steno": "-R",
+   "role": "alpha"
+  },
+  {
+   "x": 6.0,
+   "y": 1.8125,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "B",
+   "steno": "-B",
+   "role": "alpha"
+  },
+  {
+   "x": 7.0,
+   "y": 1.8125,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "G",
+   "steno": "-G",
+   "role": "alpha"
+  },
+  {
+   "x": 8.0,
+   "y": 1.8125,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "S",
+   "steno": "-S",
+   "role": "alpha"
+  },
+  {
+   "x": 9.0,
+   "y": 1.8125,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "Z",
+   "steno": "-Z",
+   "role": "alpha"
+  },
+  {
+   "x": 2.5063,
+   "y": 3.1063,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "A",
+   "steno": "A",
+   "role": "thumb"
+  },
+  {
+   "x": 3.4562,
+   "y": 3.1063,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "O",
+   "steno": "O",
+   "role": "thumb"
+  },
+  {
+   "x": 4.6562,
+   "y": 3.1063,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "E",
+   "steno": "E",
+   "role": "thumb"
+  },
+  {
+   "x": 5.6063,
+   "y": 3.1063,
+   "w": 0.8875,
+   "h": 0.9375,
+   "label": "U",
+   "steno": "U",
+   "role": "thumb"
+  }
+ ]
+}

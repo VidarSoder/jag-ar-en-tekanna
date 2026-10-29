@@ -17,7 +17,7 @@ buildSite({
   entries: ["src/main.js"],
   pages: ["index.html", "hur-funkar-det.html", "licenser.html"],
   // model-viewer is not bundled: it is loaded as it is, from its pinned folder (SHA256SUMS).
-  copy: ["vendor/model-viewer@3.5.0", "examples", "about", "scene/environment.hdr", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.jpg", "manifest.webmanifest"],
+  copy: ["vendor/model-viewer@3.5.0", "examples", "standard", "about", "scene/environment.hdr", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.jpg", "manifest.webmanifest"],
   // model-viewer reads the models' embedded legend textures through blob: URLs it makes itself.
   connectBlob: true,
   cache: {
@@ -25,6 +25,7 @@ buildSite({
     // Rebuilt with the references under the same names: asked again each time (a 304 when unchanged).
     "/examples/*": "public, max-age=0, must-revalidate",
     "/about/*": "public, max-age=0, must-revalidate",
+    "/standard/*": "public, max-age=0, must-revalidate",
   },
-  quietSizes: ["examples/", "about/"],
+  quietSizes: ["examples/", "standard/", "about/"],
 });

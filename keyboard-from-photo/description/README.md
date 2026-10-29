@@ -21,9 +21,18 @@ description/
 │   ├── make-layouts.py      writes the two files below
 │   ├── layouts.json         16 standard key arrays (QMK community layout names: fullsize, tkl, 75, 65, 60,
 │   │                        hhkb, ortho 4x12; ANSI and ISO), each key with its ISO/IEC 9995 position or id
-│   └── legends.json         the legends each language prints at each position (US, UK, Swedish/Finnish,
+│   ├── legends.json         the legends each language prints at each position (US, UK, Swedish/Finnish,
 │                            Norwegian, Danish, German) and the names on the other keys
-├── validate.py              checks the schema, examples/, corpus/, invalid/, keycap-profiles.json and
+│   ├── make-products.py     writes products.json from sources/
+│   ├── products.json        product layouts: the keys of boards outside the standard layouts (split,
+│   │                        column-stagger, contoured, vintage, gaming, steno; 43 boards), keyed by the
+│   │                        layout.ref descriptions use, each with its legends, pitch, sources and confidence
+│   └── sources/             what products.json is made from: qmk/ (QMK's info.json and default keymap per
+│                            board, GPL-2.0), research/ (layouts researched from makers' firmware, manuals and
+│                            spec sheets, each listing its sources), kle/ (keyboard-layout-editor samples, MIT)
+├── standard/                standard-keyboard.json: SeeTangent's standard keyboard (a Swedish ISO TKL), built
+│                            for a photo of a keyboard the reader cannot read yet (publishing/make-standard.py)
+├── validate.py              checks the schema, examples/, corpus/, standard/, invalid/, keycap-profiles.json and
 │                            mechanisms.json, and runs every valid instance through the default chain
 ├── examples/                eight full instances (as a reader or annotator would write them): Keychron Q1 ISO
 │                            (Swedish; with internals), HHKB, Logitech G915 TKL (Nordic), Corne, IBM Model M
@@ -31,7 +40,7 @@ description/
 │                            pulled, a switch out and swapped caps, a 75 % with internals unknown
 ├── corpus/                  184 real keyboards (53 Apple), one structure-only instance each, chosen to stress the schema;
 │                            its README lists each with what it stresses and what the draft could not say
-└── invalid/                 23 instances that must be rejected, each saying why in its notes
+└── invalid/                 24 instances that must be rejected, each saying why in its notes
 ```
 
 ## In short
