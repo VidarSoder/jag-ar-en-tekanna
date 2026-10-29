@@ -51,6 +51,12 @@ a { color: inherit; }
 .menu a[aria-current="page"] { color: var(--ink); }
 .menu a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--ketchup); }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; color: inherit; text-decoration: none; }
+/* Between the apps: a small two-part pill, the app you are in filled, the other a click away. */
+.sites { display: flex; flex: none; gap: 2px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 70%, transparent); box-shadow: inset 0 0 0 1px var(--line); }
+.sites a { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 0.15s, background-color 0.15s; }
+.sites a:hover, .sites a:focus-visible { color: var(--ink); outline: none; }
+.sites a[aria-current] { background: var(--ink); color: var(--on-ink); }
+.sites svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .logo { width: 34px; height: 34px; flex: none; } /* ketchup and mustard; the cup's opening is an eye */
 .logo .look { transition: transform 0.2s ease; }
 .brand:hover .logo .look { transform: translateX(-2.6px); } /* it glances back at you */
@@ -108,13 +114,17 @@ a { color: inherit; }
   .name { font-size: 21px; }
   .menu { gap: 16px; padding-right: 2px; }
   .menu a { font-size: 14px; }
+  /* The other app as its icon alone (its name is its label), the one you are in with its name. */
+  .sites a { height: 26px; padding: 0 10px 0 8px; font-size: 12px; }
+  .sites a:not([aria-current]) { padding: 0 8px; }
+  .sites a:not([aria-current]) span { display: none; }
   .foot { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .links { justify-items: start; }
   .links a { flex-direction: row-reverse; }
   .mark { order: 3; padding-top: 4px; }
 }
-/* The narrowest phones: the logo alone (the name is in the footer), so the menu fits. */
-@media (max-width: 379px) {
+/* Phones: the logo alone (the name is in the footer), so the apps and the menu fit. */
+@media (max-width: 479px) {
   .top .name { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
