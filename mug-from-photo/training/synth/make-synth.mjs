@@ -36,7 +36,12 @@ const listed = (manifestFile, folder, background) => {
   return JSON.parse(readFileSync(path, "utf8")).filter((e) => existsSync(join(DATA, folder, `${e.id}.jpg`)))
     .map((e) => ({ url: `/training/data/${folder}/${e.id}.jpg`, background }));
 };
-const photos = [...listed("real-manifest.json", "real", false), ...listed("backgrounds-manifest.json", "backgrounds", true)];
+// And from seed 70000 the table surfaces and rooms (make-assets.py, assets-manifest.json), by kind.
+const assetsFile = join(HERE, "assets-manifest.json");
+const assets = existsSync(assetsFile) ? JSON.parse(readFileSync(assetsFile, "utf8")).assets
+  .filter((e) => existsSync(join(DATA, "synth-assets", `${e.kind}s`, `${e.id}.jpg`)))
+  .map((e) => ({ url: `/training/data/synth-assets/${e.kind}s/${e.id}.jpg`, background: false, kind: e.kind })) : [];
+const photos = [...listed("real-manifest.json", "real", false), ...listed("backgrounds-manifest.json", "backgrounds", true), ...assets];
 
 // Serve the part's folder, start Chrome, open the page.
 const port = 8800 + Math.floor(Math.random() * 100);

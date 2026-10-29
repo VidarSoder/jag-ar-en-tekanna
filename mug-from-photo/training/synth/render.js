@@ -1,6 +1,8 @@
 // Draw a synthetic scene (scene.js) with WebGL: a photo behind, the mug in the middle built
 // by the app's own builder (so it is a real mug/1 solid, with baked occlusion), things
-// around it and in front, soft shadows under them. A second pass draws only "is it the
+// around it and in front, soft shadows under them. From seed 70000 a real surface under them
+// (a table running off into the photo) and a real room's light: glossy glazes reflect it,
+// and sometimes it is the backdrop too (make-assets.py). A second pass draws only "is it the
 // middle mug" into an exact mask: the visible pixels of that mug and nothing else.
 
 import Manifold from "../../app/vendor/manifold-3d@3.5.4/manifold.js";
@@ -21,8 +23,13 @@ const LIT_FS = `#version 300 es
 precision highp float;precision highp int;
 in vec3 wp;in vec3 wn;in vec2 tuv;in float ao;flat in int reg;
 uniform vec3 eye,L,lightColour,colors[4];uniform float ambient,gloss;uniform int mode;uniform sampler2D tex;
+uniform sampler2D room;uniform int hasRoom;uniform float roomYaw,roomGain;
 out vec4 o;
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
+// The room panorama (equirectangular, uploaded upside down) in a direction, blurred by lod.
+vec3 roomAt(vec3 d,float lod){
+  vec2 uv=vec2(fract(atan(d.y,d.x)/6.2831853+.5+roomYaw),1.-acos(clamp(d.z,-1.,1.))/3.14159265);
+  return lin(textureLod(room,uv,lod).rgb)*roomGain;}
 void main(){
   // The mask pass: the handle red, what is seen through the rim yellow (the inner wall, and the
   // rim band's inward face: the mug stands on its axis at the origin, so inward is a normal
@@ -37,17 +44,30 @@ void main(){
   vec3 hemi=mix(vec3(.3,.27,.24),vec3(.62,.66,.72),N.z*.5+.5)*ambient;
   vec3 r=reflect(-V,N);
   vec3 env=mix(vec3(.16,.15,.14),vec3(.95,.96,1.),smoothstep(-.35,.85,r.z))*.5+3.*smoothstep(.93,.97,dot(r,L));
+  if(hasRoom==1){hemi=roomAt(N,7.)*ambient*1.6;env=roomAt(r,mix(4.,.5,gloss))*1.4+2.*smoothstep(.95,.98,dot(r,L));}
   vec3 c=base*(lightColour*nl+hemi)*ao*(1.-F*gloss)+(env*F+lightColour*pow(max(dot(N,H),0.),200.)*nl)*gloss*mix(.3,1.,ao);
   o=vec4(pow(c/(1.+c*.25),vec3(1./2.2)),1.);}`;
 
 const FLAT_VS = `#version 300 es
-in vec2 q;uniform mat4 vp;uniform vec4 place;uniform int screen;out vec2 g;
-void main(){g=q;gl_Position=screen>=1?vec4(q,0.,1.):vp*vec4(q*place.w+place.xy,place.z,1.);}`;
+in vec2 q;uniform mat4 vp;uniform vec4 place;uniform int screen;out vec2 g;out vec2 wxy;
+void main(){g=q;wxy=q*place.w+place.xy;gl_Position=screen>=1&&screen!=3?vec4(q,0.,1.):vp*vec4(wxy,place.z,1.);}`;
 
 const FLAT_FS = `#version 300 es
 precision highp float;precision highp int;
-in vec2 g;uniform int screen;uniform sampler2D tex;uniform vec4 crop;uniform float blur,shadow;out vec4 o;
+in vec2 g;in vec2 wxy;uniform int screen;uniform sampler2D tex;uniform vec4 crop;uniform float blur,shadow;out vec4 o;
+uniform vec4 table;uniform vec3 tableLight;uniform mat4 inv;uniform vec3 eyeAt;uniform float roomYaw,roomGain;
 void main(){
+  // The table: a surface photo repeated every table.x (turned by table.y, shifted by table.zw),
+  // lit like the objects, fading out before the quad's edge into the photo behind.
+  if(screen==3){
+    float c=cos(table.y),s=sin(table.y);vec2 t=mat2(c,s,-s,c)*wxy/table.x+table.zw;
+    vec3 col=texture(tex,t).rgb*tableLight;
+    float a=1.-smoothstep(.45,1.,length(g));o=vec4(col,a);return;}
+  // The room as the backdrop: the panorama in the direction each pixel looks, blurred.
+  if(screen==4){
+    vec4 f=inv*vec4(g,1.,1.);vec3 d=normalize(f.xyz/f.w-eyeAt);
+    vec2 uv=vec2(fract(atan(d.y,d.x)/6.2831853+.5+roomYaw),1.-acos(clamp(d.z,-1.,1.))/3.14159265);
+    o=vec4(textureLod(tex,uv,blur).rgb*min(roomGain,1.15),1.);return;}
   if(screen==1){o=vec4(texture(tex,crop.xy+(g*.5+.5)*crop.zw,blur).rgb,1.);return;}
   if(screen==2){vec4 t=texture(tex,g*.5+.5);o=vec4(t.rgb,t.a*shadow);return;}
   float a=shadow*(1.-smoothstep(.3,1.,length(g)));o=vec4(0.,0.,0.,a);}`;
@@ -55,7 +75,8 @@ void main(){
 // photos: [{ bitmap, background, texture(gl) }]: the mug photos for printed motifs, the
 // background ones (no mugs in them) behind.
 export async function createRenderer(canvas, photos) {
-  const backgrounds = photos.filter((p) => p.background), prints = photos.filter((p) => !p.background);
+  const backgrounds = photos.filter((p) => p.background), prints = photos.filter((p) => !p.background && !p.kind);
+  const tables = photos.filter((p) => p.kind === "table"), rooms = photos.filter((p) => p.kind === "room");
   const gl = canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true, premultipliedAlpha: false });
   const lit = program(gl, LIT_VS, LIT_FS), flat = program(gl, FLAT_VS, FLAT_FS);
   const u = uniforms(gl, lit), f = uniforms(gl, flat);
@@ -151,6 +172,27 @@ export async function createRenderer(canvas, photos) {
     gl.uniform1f(f.blur, scene.background.blur);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, bg.texture); gl.uniform1i(f.tex, 0);
     gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    const room = scene.room && rooms.length ? rooms[Math.floor(scene.room.i * rooms.length)] : null;
+    if (room && scene.roomBackdrop) {
+      gl.uniform1i(f.screen, 4);
+      gl.uniformMatrix4fv(f.inv, false, invert(vp)); gl.uniform3fv(f.eyeAt, eye);
+      gl.uniform1f(f.roomYaw, scene.room.yaw); gl.uniform1f(f.roomGain, scene.room.gain); gl.uniform1f(f.blur, scene.roomBackdrop.blur);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, room.texture(gl)); gl.uniform1i(f.tex, 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    if (scene.table && tables.length) {
+      const t = scene.table, tex = tables[Math.floor(t.i * tables.length)].texture(gl);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform1i(f.screen, 3);
+      gl.uniformMatrix4fv(f.vp, false, vp);
+      gl.uniform4f(f.place, 0, 0, 0, 16 * H);
+      gl.uniform4f(f.table, t.scale * H, t.turn, t.shift[0], t.shift[1]);
+      const lift = light.ambient * 0.9 + light.strength * Math.max(L[2], 0) * 0.6;
+      gl.uniform3fv(f.tableLight, lightColour.map((v) => (v / Math.max(light.strength, 0.01)) * lift * t.tint));
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(f.tex, 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.disable(gl.BLEND);
+    }
     // Soft shadows on the table under everything, offset away from the light.
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.uniform1i(f.screen, 0);
@@ -167,6 +209,12 @@ export async function createRenderer(canvas, photos) {
     gl.uniformMatrix4fv(u.vp, false, vp);
     gl.uniform3fv(u.eye, eye); gl.uniform3fv(u.L, L); gl.uniform3fv(u.lightColour, lightColour);
     gl.uniform1f(u.ambient, light.ambient);
+    gl.uniform1i(u.hasRoom, room ? 1 : 0);
+    if (room) {
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, room.texture(gl)); gl.uniform1i(u.room, 1);
+      gl.uniform1f(u.roomYaw, scene.room.yaw); gl.uniform1f(u.roomGain, scene.room.gain);
+      gl.activeTexture(gl.TEXTURE0);
+    }
     const textures = draws.map((d) => decorationTexture(gl, d.decoration, d.colors.outside, prints));
     const drawAll = (list, mode, mirror = false) => {
       gl.uniform1i(u.mode, mode);
@@ -262,6 +310,25 @@ export async function createRenderer(canvas, photos) {
     const hidden = whole ? 1 - (visible * size * size) / whole : 1;
     return { image, mask, handle, opening, quality: scene.finish.jpeg, meta: { seed, studio: !!scene.studio, mug: target.mug, camera: { tilt: c.tilt, azimuth: c.azimuth, fov: c.fov }, visible, hidden: +hidden.toFixed(3), things: scene.things.length, front: scene.things.some((t) => t.front) } };
   };
+}
+
+// The inverse of a 4×4 matrix (column-major), for the room backdrop's view directions.
+function invert(m) {
+  const a = Array.from(m), o = new Float32Array(16);
+  const [a00, a01, a02, a03, a10, a11, a12, a13, a20, a21, a22, a23, a30, a31, a32, a33] = a;
+  const b00 = a00 * a11 - a01 * a10, b01 = a00 * a12 - a02 * a10, b02 = a00 * a13 - a03 * a10, b03 = a01 * a12 - a02 * a11;
+  const b04 = a01 * a13 - a03 * a11, b05 = a02 * a13 - a03 * a12, b06 = a20 * a31 - a21 * a30, b07 = a20 * a32 - a22 * a30;
+  const b08 = a20 * a33 - a23 * a30, b09 = a21 * a32 - a22 * a31, b10 = a21 * a33 - a23 * a31, b11 = a22 * a33 - a23 * a32;
+  const det = 1 / (b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06);
+  o[0] = (a11 * b11 - a12 * b10 + a13 * b09) * det; o[1] = (a02 * b10 - a01 * b11 - a03 * b09) * det;
+  o[2] = (a31 * b05 - a32 * b04 + a33 * b03) * det; o[3] = (a22 * b04 - a21 * b05 - a23 * b03) * det;
+  o[4] = (a12 * b08 - a10 * b11 - a13 * b07) * det; o[5] = (a00 * b11 - a02 * b08 + a03 * b07) * det;
+  o[6] = (a32 * b02 - a30 * b05 - a33 * b01) * det; o[7] = (a20 * b05 - a22 * b02 + a23 * b01) * det;
+  o[8] = (a10 * b10 - a11 * b08 + a13 * b06) * det; o[9] = (a01 * b08 - a00 * b10 - a03 * b06) * det;
+  o[10] = (a30 * b04 - a31 * b02 + a33 * b00) * det; o[11] = (a21 * b02 - a20 * b04 - a23 * b00) * det;
+  o[12] = (a11 * b07 - a10 * b09 - a12 * b06) * det; o[13] = (a00 * b09 - a01 * b07 + a02 * b06) * det;
+  o[14] = (a31 * b01 - a30 * b03 - a32 * b00) * det; o[15] = (a20 * b03 - a21 * b01 + a22 * b00) * det;
+  return o;
 }
 
 // A model seen in the table (z = 0) as in a mirror.

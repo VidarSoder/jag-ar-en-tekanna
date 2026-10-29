@@ -79,6 +79,8 @@ training/
 │   ├── camera.js              the synthetic camera, shared by the renderer and the targets
 │   ├── targets.mjs            each scene's exact reading targets (tilt, base/rim in the image, mug/1) -> targets.jsonl
 │   ├── review-sheet.py        a contact sheet with the masks outlined, to check by eye
+│   ├── make-assets.py         Poly Haven table surfaces and room panoramas for the scenes from seed 70000 -> data/synth-assets/
+│   ├── assets-manifest.json   their list and links (in git; the files are not)
 │   ├── profile-bank.py        real cup wall profiles (16 radii, base to rim) measured on the permissively licensed
 │   │                          3D meshes in the owner's MugData copy; --add measures more from a manifest (saucers cut off);
 │   │                          --sheet draws a contact sheet to check by eye
