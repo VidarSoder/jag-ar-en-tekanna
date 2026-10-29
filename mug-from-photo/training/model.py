@@ -8,9 +8,9 @@ convolutions, ending at half the input resolution; the logits are upsampled to f
 Both are the same kinds of layers, so the page's runners (cutout-net.js, cutout-gpu.js) run
 either. A run's backbone is in its metrics.json (load_run).
 
-parts=2 adds a second output, the handle's pixels (trained on the synthetic scenes, where the
-handle is known exactly): the first stays the whole cup, so a runner that reads only the first
-plane reads such a model as before.
+parts=2 adds a second output, the handle's pixels, and parts=3 a third, the opening's (what is
+seen through the rim), both trained on the synthetic scenes, where they are known exactly: the
+first stays the whole cup, so a runner that reads only the first plane reads such a model as before.
 """
 
 import torch
@@ -71,7 +71,7 @@ def load_run(run, map_location="cpu"):
     run = Path(run)
     metrics = run / "metrics.json"
     args = json.loads(metrics.read_text())["args"] if metrics.exists() else {}
-    net = CutoutNet(pretrained=False, backbone=args.get("backbone") or "mnv3s", parts=2 if args.get("handles") else 1)
+    net = CutoutNet(pretrained=False, backbone=args.get("backbone") or "mnv3s", parts=3 if args.get("openings") else 2 if args.get("handles") else 1)
     net.load_state_dict(torch.load(run / "model.pt", map_location=map_location))
     return net
 

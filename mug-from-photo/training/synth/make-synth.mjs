@@ -1,8 +1,9 @@
 // Make synthetic training photos: render.html in headless Chrome (GPU when it can), batch
 // after batch, into training/data/synth/: photos/<id>.jpg, masks/<id>.png (the middle mug's
-// visible pixels, exact), handles/<id>.png (the handle's part of that mask) and scenes.jsonl
+// visible pixels, exact), handles/<id>.png and openings/<id>.png (the handle's part of that mask,
+// and what is seen through the rim: the inner wall and the drink) and scenes.jsonl
 // (each scene's mug/1, camera, what is around). Seeds are consecutive, so a run can be
-// continued with --start (scenes already made are skipped). --handles-only redraws scenes already made for their handle masks
+// continued with --start (scenes already made are skipped). --parts-only (or --handles-only) redraws scenes already made for their part masks
 // alone (the same seed draws the same scene), checking that the mask comes out the same (to
 // 0.5 % of its pixels: the builder has changed a little since the early seeds were drawn); it
 // skips scenes that have one, so a stopped pass carries on where it was. --step draws every
@@ -23,8 +24,9 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const PART = join(HERE, "..", ".."), DATA = join(HERE, "..", "data");
 const arg = (name, fallback) => (process.argv.includes(name) ? Number(process.argv[process.argv.indexOf(name) + 1]) : fallback);
 const COUNT = arg("--count", 2000), START = arg("--start", 0), STEP = arg("--step", 1), SIZE = arg("--size", 384), BATCH = 16;
-const OUT = join(DATA, "synth"), HANDLES_ONLY = process.argv.includes("--handles-only");
-for (const d of ["photos", "masks", "handles"]) mkdirSync(join(OUT, d), { recursive: true });
+// --parts-only (or its old name --handles-only): the part masks alone, for scenes already made.
+const OUT = join(DATA, "synth"), HANDLES_ONLY = process.argv.includes("--parts-only") || process.argv.includes("--handles-only");
+for (const d of ["photos", "masks", "handles", "openings"]) mkdirSync(join(OUT, d), { recursive: true });
 
 // Photos: the mug photos for printed motifs, the background set (collect-photos.py --set
 // backgrounds: tables, counters, cafés, no mugs) behind the mugs.
@@ -88,7 +90,7 @@ const name = (seed) => `s${String(seed).padStart(6, "0")}`;
   const todo = Array.from({ length: Math.ceil(COUNT / STEP) }, (_, i) => START + i * STEP)
     .filter((seed) => !stuck.has(seed))
     .filter((seed) => HANDLES_ONLY || !existsSync(join(OUT, "photos", `${name(seed)}.jpg`))) // a restart carries on
-    .filter((seed) => !HANDLES_ONLY || (existsSync(join(OUT, "masks", `${name(seed)}.png`)) && !existsSync(join(OUT, "handles", `${name(seed)}.png`))));
+    .filter((seed) => !HANDLES_ONLY || (existsSync(join(OUT, "masks", `${name(seed)}.png`)) && !existsSync(join(OUT, "openings", `${name(seed)}.png`))));
   for (let at = 0; at < todo.length; at += BATCH) {
     const seeds = todo.slice(at, at + BATCH);
     const drawn = await Promise.race([evaluate(`batch(${JSON.stringify(seeds)}, ${SIZE})`), new Promise((done) => setTimeout(() => done(null), 120000))]);
@@ -118,11 +120,13 @@ const name = (seed) => `s${String(seed).padStart(6, "0")}`;
         const was = join(OUT, "masks", `${id}.png`), redrawn = Buffer.from(s.png, "base64");
         if (!readFileSync(was).equals(redrawn) && !nearlySame(was, redrawn)) { differ++; stuck.add(s.seed); continue; }
         writeFileSync(join(OUT, "handles", `${id}.png`), Buffer.from(s.handlePng, "base64"));
+        writeFileSync(join(OUT, "openings", `${id}.png`), Buffer.from(s.openingPng, "base64"));
         continue;
       }
       writeFileSync(join(OUT, "photos", `${id}.jpg`), Buffer.from(s.jpg, "base64"));
       writeFileSync(join(OUT, "masks", `${id}.png`), Buffer.from(s.png, "base64"));
       writeFileSync(join(OUT, "handles", `${id}.png`), Buffer.from(s.handlePng, "base64"));
+      writeFileSync(join(OUT, "openings", `${id}.png`), Buffer.from(s.openingPng, "base64"));
       appendFileSync(join(OUT, "scenes.jsonl"), JSON.stringify({ id, ...s.meta }) + "\n");
     }
     if (HANDLES_ONLY) writeFileSync(STUCK, JSON.stringify([...stuck]) + "\n");
@@ -130,7 +134,7 @@ const name = (seed) => `s${String(seed).padStart(6, "0")}`;
     process.stdout.write(`\r${done}/${todo.length}  ${rate.toFixed(1)}/s  `);
   }
   if (HANDLES_ONLY) {
-    console.log(`\n${readdirSync(join(OUT, "handles")).length} handle masks in ${OUT}/handles (${differ} scenes drew a different mask than the one made, so got none)`);
+    console.log(`\n${readdirSync(join(OUT, "openings")).length} part masks (handles/, openings/) in ${OUT} (${differ} scenes drew a different mask than the one made, so got none)`);
     process.exit(0);
   }
   const made = readdirSync(join(OUT, "photos")).length;

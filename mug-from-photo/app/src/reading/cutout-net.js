@@ -161,7 +161,8 @@ export function cutOut(net, image, options) {
   return cutOutParts(net, image, options).mask;
 }
 
-// The cup and, from a model with a handle output, the handle's pixels (null otherwise): both
+// The cup and, from a model with a handle output, the handle's pixels, and from one with an
+// opening output, what is seen through the rim (null where the model has no such output): all
 // 0/1 per pixel.
 export function cutOutParts(net, image, { refine = true } = {}) {
   const once = (img) => { const box = letterbox(net.input, img); return parts(net, net.run(box.rgb, box.N, box.N), box, img); };
@@ -182,9 +183,10 @@ export async function cutOutPartsAsync(net, image, { refine = true } = {}) {
 
 function parts(net, logits, box, image) {
   const mask = unletterbox(logits, box, image), handle = net.parts > 1 ? unletterbox(logits, box, image, 1) : null;
+  const opening = net.parts > 2 ? unletterbox(logits, box, image, 2) : null;
   // The handle is cup too: where the cup output missed a dark handle, the handle output may not.
   if (handle) for (let i = 0; i < mask.length; i++) mask[i] |= handle[i];
-  return { mask, handle };
+  return { mask, handle, opening };
 }
 
 // Where to look closer: the cut-out's bounding box with a margin (a sixth of its size on each
@@ -209,7 +211,7 @@ function crop({ width: W, data }, [x0, y0, x1, y1]) {
 // The close look inside its crop, the first pass outside it.
 function merged(first, close, [x0, y0, x1, y1], { width: W }) {
   const w = x1 - x0;
-  for (const key of ["mask", "handle"]) {
+  for (const key of ["mask", "handle", "opening"]) {
     if (!first[key]) continue;
     for (let y = y0; y < y1; y++) first[key].set(close[key].subarray((y - y0) * w, (y - y0 + 1) * w), y * W + x0);
   }

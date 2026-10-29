@@ -103,11 +103,11 @@ onmessage = async ({ data: job }) => {
       const { work, camera: said } = photos.get(job.photo), net = await cutoutNet;
       const camera = READ_WITH_CAMERA ? said : null;
       // The cut-out on the GPU when there is one; if that fails, JavaScript from then on.
-      let mask = null, handle = null, cutMs = 0;
+      let mask = null, handle = null, opening = null, cutMs = 0;
       if (gpuNet?.lost) gpuNet = null;
       if (gpuNet) {
         const started = performance.now();
-        try { ({ mask, handle } = await cutOutPartsAsync(gpuNet, work)); cutMs = performance.now() - started; } catch (err) { console.warn("WebGPU cut-out failed, using JavaScript", err); gpuNet = null; }
+        try { ({ mask, handle, opening } = await cutOutPartsAsync(gpuNet, work)); cutMs = performance.now() - started; } catch (err) { console.warn("WebGPU cut-out failed, using JavaScript", err); gpuNet = null; }
       }
       // The learned tilt for the fit, from the photo and its cut-out, when the model is there.
       let hint = null, hintMs = 0;
@@ -119,13 +119,13 @@ onmessage = async ({ data: job }) => {
       let reading = null;
       if (mask && fitPool) {
         progress("read")(0.3);
-        reading = await readWithCutoutAsync(work, mask, fitPool, { hint, camera, handle });
+        reading = await readWithCutoutAsync(work, mask, fitPool, { hint, camera, handle, opening });
         if (reading.status !== "mug" && !reading.fromAbove && cutoutShare(mask, work.width, work.height) >= MIN_CUTOUT_FOR_OWN) { // the reader's own cut-outs, as readMug does
           const own = readPhoto(work, { onProgress: (f) => progress("read")(0.9 + 0.1 * f) });
           if (own.status === "mug") reading = own;
         }
       }
-      reading ??= readMug(work, net, { onProgress: progress("read"), mask, handle, hint, camera });
+      reading ??= readMug(work, net, { onProgress: progress("read"), mask, handle, opening, hint, camera });
       if (hint) console.info(`learned tilt: ${((hint.tilt * 180) / Math.PI).toFixed(1)}°, ${Math.round(hintMs)} ms`);
       if (mask) reading.cutMs = cutMs;
       reading.models = { cutout: mask ? cutoutRun : null, reading: hint ? readingRun : null };

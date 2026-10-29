@@ -263,5 +263,15 @@ export function randomScene(seed) {
       }
     }
   }
+  // From seed 60000 on, a handle of its own colour in half the scenes, mostly dark (black, brown,
+  // olive, deep glazes) on a lighter body: the handle-output models lost dark handles on real
+  // mugs (mustard-tall, brown-square-handle). (Its own random stream.)
+  if (seed >= 60000) {
+    const t = rng(seed ^ 0x1b873593);
+    if (t.chance(0.5)) {
+      const dark = t.pick([[0.08, 0.08, 0.08], [0.25, 0.15, 0.08], [0.3, 0.28, 0.12], [0.12, 0.16, 0.3], [0.35, 0.1, 0.08], [0.45, 0.4, 0.3]]);
+      scene.mug.handleColour = t.chance(0.8) ? hex(dark.map((v) => v * t.range(0.7, 1.2))) : glaze(t);
+    }
+  }
   return scene;
 }

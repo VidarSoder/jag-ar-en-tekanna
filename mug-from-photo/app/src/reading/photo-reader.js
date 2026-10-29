@@ -96,13 +96,13 @@ function read(image, trace, onProgress) {
 // turned away, otherwise the body fit only polishes around that tilt (body-fit.js).
 // `camera`: what the photo's own data says (load-photo.js trustedCamera): read with it first;
 // if that finds no mug, the reading goes on as without it.
-export function readWithCutout(image, mask, { onProgress = () => {}, hint = null, camera = null, handle = null } = {}) {
+export function readWithCutout(image, mask, { onProgress = () => {}, hint = null, camera = null, handle = null, opening = null } = {}) {
   const started = performance.now();
   try {
     if (aboveBy(hint, camera, mask, image)) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
     // Read once per way of finding the axis (AXES); the reading that fits best is kept.
     const read = (h, cam = null) => {
-      const rs = axesFor(handle).map((axisFrom) => interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress, hint: h, camera: cam, axisFrom, handleMask: handle }));
+      const rs = axesFor(handle).map((axisFrom) => interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress, hint: h, camera: cam, axisFrom, handleMask: handle, openingMask: opening }));
       for (const r of rs) r.method = cam ? "camera" : h ? "hinted" : "given";
       return choose(byAxis(rs), { sideView: !!(hint || cam) }); // a hint here is a side view: one from above was turned away
     };
@@ -120,13 +120,13 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
 
 // readWithCutout with the fits run by fitAll (jobs -> a promise of their results, in order),
 // e.g. in parallel workers. The same reading as readWithCutout.
-export async function readWithCutoutAsync(image, mask, fitAll, { hint = null, camera = null, handle = null } = {}) {
+export async function readWithCutoutAsync(image, mask, fitAll, { hint = null, camera = null, handle = null, opening = null } = {}) {
   const started = performance.now();
   try {
     if (aboveBy(hint, camera, mask, image)) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
     // The readings per axis run side by side: their fit jobs go to fitAll together.
     const read = async (h, cam = null) => {
-      const readings = axesFor(handle).map((axisFrom) => interpretSteps({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: () => {}, hint: h, camera: cam, axisFrom, handleMask: handle }));
+      const readings = axesFor(handle).map((axisFrom) => interpretSteps({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: () => {}, hint: h, camera: cam, axisFrom, handleMask: handle, openingMask: opening }));
       let steps = readings.map((r) => r.next());
       while (steps.some((s) => !s.done)) {
         const jobs = steps.map((s) => (s.done ? [] : s.value)), fits = await fitAll(jobs.flat());
@@ -196,7 +196,7 @@ function interpret(args) {
   return step.value;
 }
 
-function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null, camera = null, axisFrom = "ends", handleMask = null }) {
+function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null, camera = null, axisFrom = "ends", handleMask = null, openingMask = null }) {
   const mug = mainComponent(close3(fg, W, Hh), W, Hh);
   if (!mug) return reject("ingen kopp hittades: inget sticker ut från bakgrunden");
   fillSmallHoles(mug.mask, W, Hh, mug.area * 0.003);
@@ -289,11 +289,16 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null, ca
     focal = camera.focal * Math.hypot(W, Hh);
     if (camera.pitch !== null) hint = { tilt: cameraTilt(camera, (observed.top + observed.lowest) / 2, W, Hh), window: CAMERA_WINDOW };
   }
+
   // The rim's front edge inside the outline (rim-edge.js): it pins the tilt at the rim.
   // A logo or a coffee line makes edges too, so it is only looked for within the learned
   // tilt's window (a search over every tilt found the signature on white-signature).
   const span = ((hint?.window ?? 8) * Math.PI) / 180;
-  const front = hint ? rimFront(toLab(data, W * Hh), m, W, Hh, { axis, top: observed.top + 0.5, rimR: rimGuess, tilts: [hint.tilt - span, hint.tilt + span] }) : null;
+  // From a cut-out model that marks the opening (what is seen through the rim), the front edge is
+  // the opening's lower edge on the axis, seen rather than searched for; in a view from the side
+  // there is no opening, and the colour edge is looked for as before.
+  const front = (openingMask && openingFront(openingMask, W, Hh, axis, rimGuess))
+    ?? (hint ? rimFront(toLab(data, W * Hh), m, W, Hh, { axis, top: observed.top + 0.5, rimR: rimGuess, tilts: [hint.tilt - span, hint.tilt + span] }) : null);
   if (front) observed.front = { ...front, rimR: rimGuess };
   if (trace) trace.observed = observed;
   const fit = straightWalls(yield (camera ? [{ observed, hint, shape: { focal } }, { observed, hint, shape: { straight: true, focal } }] : fitJobs(observed, hint)));
@@ -589,6 +594,23 @@ function borderClusters(lab, W, H, k = 4) {
 // The axis from the rows through the handle's hole: each is [body][hole][handle] or mirrored,
 // and the body's run is centred on the axis. Null unless a tenth of the mug's rows show such a
 // hole, nearly all on one side.
+// The rim's front edge from the opening, in rim-edge.js's form ({ row, contrast }), or null
+// where the opening does not show clearly: too few pixels, or narrower than OPENING_WIDE of the
+// rim (a sliver, or mostly hidden). The row: the median, over the columns within a fifth of the
+// rim's radius of the axis, of the opening's lowest pixel (the lip's inner edge in front).
+const OPENING_WIDE = 0.45, OPENING_PIXELS = 150, OPENING_CONTRAST = 10;
+function openingFront(opening, W, Hh, axis, rimR) {
+  let count = 0, left = W, right = -1;
+  for (let i = 0; i < W * Hh; i++) if (opening[i]) { count++; const x = i % W; if (x < left) left = x; if (x > right) right = x; }
+  if (count < OPENING_PIXELS || right - left + 1 < OPENING_WIDE * 2 * rimR) return null;
+  const rows = [];
+  for (let x = Math.round(axis - 0.2 * rimR); x <= Math.round(axis + 0.2 * rimR); x++) {
+    if (x < 0 || x >= W) continue;
+    for (let y = Hh - 1; y >= 0; y--) if (opening[y * W + x]) { rows.push(y + 0.5); break; }
+  }
+  return rows.length ? { row: median(rows), contrast: OPENING_CONTRAST, fromOpening: true } : null;
+}
+
 // The body's own axis: per row the widest run of cut-out pixels that are not handle, its middle,
 // over the rows between a tenth and nine tenths down; the median. Rows where the handle's
 // pixels touch that run are left out (the handle hides the body's edge there).

@@ -229,9 +229,9 @@ for (const g of mugs) {
     : flag("--gold-cutout") ? readWithCutout(image, visible, { hint: hintFor(g.id) })
     : cutoutDir ? readWithCutout(image, Uint8Array.from(decode(join(cutoutDir, `${g.id}.png`), W, H, true), (v) => (v > 127 ? 1 : 0)), { hint: hintFor(g.id) })
     : appNet && learnedNet ? (() => {
-      const { mask, handle } = cutOutParts(appNet, image);
+      const { mask, handle, opening } = cutOutParts(appNet, image);
       const hint = readingResult(learnedNet.graph, learnedNet.net.run(readingInput(learnedNet.graph.input, image, mask)), image);
-      return readMug(image, appNet, { mask, handle, hint });
+      return readMug(image, appNet, { mask, handle, opening, hint });
     })()
     : appNet ? readMug(image, appNet)
     : readPhoto(image);

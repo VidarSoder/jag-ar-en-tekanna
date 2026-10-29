@@ -72,7 +72,8 @@ training/
 │   ├── render.js              WebGL: draws a scene (the app's own builder makes the mugs) and the exact mask
 │   ├── render.html            the page make-synth.mjs drives
 │   ├── make-synth.mjs         headless Chrome (GPU) -> data/synth/: photos, masks, scenes.jsonl (each scene's truth)
-│   │                          and handles/ (the handle's part of each mask); --handles-only adds them to scenes already made
+│   │                          handles/ and openings/ (the handle's part of each mask, and what is seen through the rim);
+│   │                          --parts-only adds them to scenes already made
 │   ├── camera.js              the synthetic camera, shared by the renderer and the targets
 │   ├── targets.mjs            each scene's exact reading targets (tilt, base/rim in the image, mug/1) -> targets.jsonl
 │   ├── review-sheet.py        a contact sheet with the masks outlined, to check by eye
@@ -87,6 +88,7 @@ training/
 ├── predict-reading.py     a reading run's readings of the gold photos, for eval/run-gold.mjs --reading or --hint
 ├── train-cutout.py        training on MPS, real and synthetic photos mixed, scored on the gold set (never trained on) -> runs/<name>/
 │                          --handles <weight>: a second output, the handle's pixels, learnt from synth handles/
+│                          --openings <weight>: a third, the opening's pixels, from synth openings/
 │                          --occlude: things painted in front of the mug; --init: fine-tune a run; --resume: from its checkpoint
 ├── supervise.py           keeps any long run going (training, rendering, labelling): restarts it when it crashes, its log
 │                          stalls, or with --progress when its progress mark stops changing (a run that loops); the log's

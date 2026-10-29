@@ -24,7 +24,11 @@ uniform vec3 eye,L,lightColour,colors[4];uniform float ambient,gloss;uniform int
 out vec4 o;
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 void main(){
-  if(mode==1){o=reg==3?vec4(1.,0.,0.,1.):vec4(1.);return;} // the mask pass: the handle red, the rest white
+  // The mask pass: the handle red, what is seen through the rim yellow (the inner wall, and the
+  // rim band's inward face: the mug stands on its axis at the origin, so inward is a normal
+  // toward it), the rest white; mode 3 is the drink in the cup, yellow too.
+  if(mode==1){bool inner=reg==1||(reg==2&&dot(wn.xy,wp.xy)<0.);o=reg==3?vec4(1.,0.,0.,1.):inner?vec4(1.,1.,0.,1.):vec4(1.);return;}
+  if(mode==3){o=vec4(1.,1.,0.,1.);return;}
   if(mode==2){o=vec4(0.,0.,0.,1.);return;}
   vec3 base=reg==0?lin(texture(tex,tuv).rgb):colors[reg];
   vec3 N=normalize(wn);if(!gl_FrontFacing)N=-N;
@@ -86,7 +90,8 @@ export async function createRenderer(canvas, photos) {
     const lightColour = [1 + light.warmth, 1, 1 - light.warmth].map((v) => v * light.strength);
 
     // What to draw: the middle mug, then the things around and in front.
-    const surface = scene.mug.pale ? { outside: scene.mug.pale, inside: scene.mug.pale, rim: scene.mug.pale, handle: scene.mug.pale } : target.mug.surface;
+    const surface = scene.mug.pale ? { outside: scene.mug.pale, inside: scene.mug.pale, rim: scene.mug.pale, handle: scene.mug.pale } : { ...target.mug.surface };
+    if (scene.mug.handleColour) surface.handle = scene.mug.handleColour; // (scene.js, from seed 60000)
     const draws = [{ geometry: target, model: identity(), colors: surface, decoration: scene.mug.decoration, target: true, footprint: target.radius }];
     const toCamera = normalize([eye[0], eye[1], 0]), across = [-toCamera[1], toCamera[0], 0];
     for (const t of scene.things) {
@@ -115,7 +120,7 @@ export async function createRenderer(canvas, photos) {
     if (scene.liquid) {
       const m = target.mug, z = scene.liquid.level;
       const r = (radiusAt(m.body.profile, z) - m.body.wall * 1.1) * H;
-      if (r > 0) draws.push({ geometry: shape("disc"), model: tr(place([0, 0], r, 0), 0, 0, z * H), colors: solidOf(scene.liquid.colour), decoration: plain(scene.liquid.colour, 0.9), target: true, footprint: 0 });
+      if (r > 0) draws.push({ geometry: shape("disc"), model: tr(place([0, 0], r, 0), 0, 0, z * H), colors: solidOf(scene.liquid.colour), decoration: plain(scene.liquid.colour, 0.9), target: true, opening: true, footprint: 0 });
     }
     if (scene.hand && target.mug.handle) {
       const h = scene.hand, path = target.mug.handle.path, k = H; // the path is in mug heights
@@ -229,7 +234,7 @@ export async function createRenderer(canvas, photos) {
     const whole = count();
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     for (const d of draws) {
-      gl.uniform1i(u.mode, d.target ? 1 : 2);
+      gl.uniform1i(u.mode, d.opening ? 3 : d.target ? 1 : 2);
       gl.uniformMatrix4fv(u.model, false, d.model);
       gl.bindVertexArray(d.geometry.vao); gl.drawArrays(gl.TRIANGLES, 0, d.count ?? d.geometry.count);
     }
@@ -239,9 +244,10 @@ export async function createRenderer(canvas, photos) {
     textures.forEach((t) => gl.deleteTexture(t));
     if (bg.own) gl.deleteTexture(bg.texture);
 
-    // Flip to rows top-first, finish like a camera (exposure, vignette, noise), the mask, and
-    // the handle's part of it (drawn red in the mask pass).
-    const image = new ImageData(size, size), mask = new Uint8Array(size * size), handle = new Uint8Array(size * size);
+    // Flip to rows top-first, finish like a camera (exposure, vignette, noise), the mask, the
+    // handle's part of it (drawn red in the mask pass) and the opening's (yellow: the inner wall
+    // and the drink, what is seen through the rim; nothing in a view from the side).
+    const image = new ImageData(size, size), mask = new Uint8Array(size * size), handle = new Uint8Array(size * size), opening = new Uint8Array(size * size);
     const { noise, exposure, vignette } = scene.finish, gain = 2 ** exposure;
     for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
       const src = ((size - 1 - y) * size + x) * 4, dst = (y * size + x) * 4;
@@ -250,10 +256,11 @@ export async function createRenderer(canvas, photos) {
       image.data[dst + 3] = 255;
       mask[y * size + x] = ids[src] > 127 ? 1 : 0;
       handle[y * size + x] = ids[src] > 127 && ids[src + 1] < 128 ? 1 : 0;
+      opening[y * size + x] = ids[src] > 127 && ids[src + 1] > 127 && ids[src + 2] < 128 ? 1 : 0;
     }
     const visible = mask.reduce((a, b) => a + b, 0) / (size * size);
     const hidden = whole ? 1 - (visible * size * size) / whole : 1;
-    return { image, mask, handle, quality: scene.finish.jpeg, meta: { seed, studio: !!scene.studio, mug: target.mug, camera: { tilt: c.tilt, azimuth: c.azimuth, fov: c.fov }, visible, hidden: +hidden.toFixed(3), things: scene.things.length, front: scene.things.some((t) => t.front) } };
+    return { image, mask, handle, opening, quality: scene.finish.jpeg, meta: { seed, studio: !!scene.studio, mug: target.mug, camera: { tilt: c.tilt, azimuth: c.azimuth, fov: c.fov }, visible, hidden: +hidden.toFixed(3), things: scene.things.length, front: scene.things.some((t) => t.front) } };
   };
 }
 

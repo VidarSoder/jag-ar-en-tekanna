@@ -64,17 +64,18 @@ def largest_piece(mask):
     return mask if n < 2 else labels == (np.argmax(np.bincount(labels.ravel())[1:]) + 1)
 
 
-def load(entries, photo_of, mask_of, size, clean=lambda e: False, handle_of=None, parts=1):
-    """Photos and masks; with parts=2 the masks get a second channel, the handle's pixels
-    (handle_of's mask, or none where there is no handle_of: the real photos)."""
+def load(entries, photo_of, mask_of, size, clean=lambda e: False, handle_of=None, parts=1, opening_of=None):
+    """Photos and masks; with parts=2 the masks get a second channel, the handle's pixels, and
+    with parts=3 a third, the opening's (what is seen through the rim); from handle_of's and
+    opening_of's masks, or none where they are not given: the real photos."""
     images, masks = [], []
     for e in entries:
         images.append(letterbox(Image.open(photo_of(e)).convert("RGB"), size))
         mask = letterbox(Image.open(mask_of(e)).convert("L"), size, fill=0) > 127
         mask = largest_piece(mask) if clean(e) else mask
-        if parts == 2:
-            handle = letterbox(Image.open(handle_of(e)).convert("L"), size, fill=0) > 127 if handle_of else np.zeros_like(mask)
-            mask = np.stack([mask, handle & mask])
+        if parts >= 2:
+            part = lambda of: letterbox(Image.open(of(e)).convert("L"), size, fill=0) > 127 if of else np.zeros_like(mask)  # noqa: E731
+            mask = np.stack([mask, part(handle_of) & mask] + ([part(opening_of) & mask] if parts == 3 else []))
         masks.append(mask)
     masks = torch.from_numpy(np.stack(masks))
     return torch.from_numpy(np.stack(images)).permute(0, 3, 1, 2).contiguous(), (masks.unsqueeze(1) if parts == 1 else masks).contiguous()
@@ -243,13 +244,15 @@ def main():
     ap.add_argument("--resume", action="store_true", help="carry on from runs/<name>/checkpoint.pt if there is one")
     ap.add_argument("--handles", type=float, default=0.0, help="also learn the handle's pixels (a second output), with this weight "
                     "on its loss: from the synthetic scenes' handle masks (synth/make-synth.mjs), so only scenes that have one are used")
+    ap.add_argument("--openings", type=float, default=0.0, help="also learn the opening's pixels, what is seen through the rim (a third "
+                    "output, after the handle's), with this weight on its loss: from the synthetic scenes' opening masks")
     args = ap.parse_args()
     timings, t0 = {}, time.time()
     torch.manual_seed(args.seed)
     dev = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
     run = HERE / "runs" / args.name
     run.mkdir(parents=True, exist_ok=True)
-    parts = 2 if args.handles else 1
+    parts = 3 if args.openings else 2 if args.handles else 1
 
     # The real photos: every accepted label (labeling/build-labels.py), whatever its source.
     labels = [json.loads(l) for l in (HERE / args.labels).read_text().splitlines() if l.strip()]
@@ -259,8 +262,9 @@ def main():
     synth_dir = HERE / "data" / "synth"
     scenes = [json.loads(l) for l in (synth_dir / "scenes.jsonl").read_text().splitlines()] if (synth_dir / "scenes.jsonl").exists() else []
     scenes = [sc for sc in scenes if sc.get("hidden", 0) <= args.max_hidden and sc["visible"] > 0.01]
-    if args.handles:
-        scenes = [sc for sc in scenes if (synth_dir / "handles" / f"{sc['id']}.png").exists()]
+    if args.handles or args.openings:
+        need = ["handles"] + (["openings"] if args.openings else [])
+        scenes = [sc for sc in scenes if all((synth_dir / d / f"{sc['id']}.png").exists() for d in need)]
     even = lambda xs, n: [xs[round(i * len(xs) / n)] for i in range(n)] if len(xs) > n else xs
     # --recent-share: that share of the sample from seeds at --recent-from and later (new kinds
     # of scenes, e.g. shadows and reflections from 32000), which an even sample would hardly hold.
@@ -273,9 +277,10 @@ def main():
     held = [sc for sc in scenes if sc["seed"] % 20 == 0]
     scenes = [sc for sc in scenes if sc["seed"] % 20 != 0]
     synth_file = (lambda sc: synth_dir / "photos" / f"{sc['id']}.jpg"), (lambda sc: synth_dir / "masks" / f"{sc['id']}.png")
-    handle_file = (lambda sc: synth_dir / "handles" / f"{sc['id']}.png") if args.handles else None
-    simages, smasks = load(scenes, *synth_file, PREP, handle_of=handle_file, parts=parts) if scenes else (None, None)
-    vimages, vmasks = load(held, *synth_file, INPUT, handle_of=handle_file, parts=parts) if held else (None, None)
+    handle_file = (lambda sc: synth_dir / "handles" / f"{sc['id']}.png") if parts >= 2 else None
+    opening_file = (lambda sc: synth_dir / "openings" / f"{sc['id']}.png") if parts == 3 else None
+    simages, smasks = load(scenes, *synth_file, PREP, handle_of=handle_file, parts=parts, opening_of=opening_file) if scenes else (None, None)
+    vimages, vmasks = load(held, *synth_file, INPUT, handle_of=handle_file, parts=parts, opening_of=opening_file) if held else (None, None)
     gold = json.loads((GOLD / "gold.json").read_text())["mugs"]
     gimages, gmasks = load(gold, lambda g: GOLD / g["photo"], lambda g: GOLD / "masks" / f"{g['id']}.png", INPUT)
     images, masks, gimages, gmasks = images.to(dev), masks.to(dev), gimages.to(dev), gmasks.to(dev)
@@ -295,9 +300,10 @@ def main():
         print(f"starting from {start.relative_to(HERE)}", flush=True)
         state = torch.load(start, map_location="cpu")
         if state["head.weight"].shape[0] < parts:
-            # a one-output model: its cup output carries over, the handle's starts at zero, saying "not handle"
+            # a model with fewer outputs: those it has carry over, a new one starts at zero, saying "not this part"
+            had = state["head.weight"].shape[0]
             w, b = torch.zeros(parts, *state["head.weight"].shape[1:]), torch.full((parts,), -4.0)
-            w[:1], b[:1] = state["head.weight"], state["head.bias"]
+            w[:had], b[:had] = state["head.weight"], state["head.bias"]
             state["head.weight"], state["head.bias"] = w, b
         net.load_state_dict(state)
     layout = torch.contiguous_format if args.contiguous else torch.channels_last
@@ -325,6 +331,8 @@ def main():
         loss = loss_fn(out[:, :1], m[:, :1])
         if args.handles and n_synth:  # the handle is known only in the synthetic rows, the last n_synth
             loss = loss + args.handles * loss_fn(out[-n_synth:, 1:2], m[-n_synth:, 1:2])
+        if args.openings and n_synth:  # and so is the opening
+            loss = loss + args.openings * loss_fn(out[-n_synth:, 2:3], m[-n_synth:, 2:3])
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()
@@ -337,14 +345,18 @@ def main():
             # the handle, over the held-out scenes where one shows
             shown = vmasks[:, 1].flatten(1).sum(1) > 50 if held and args.handles else None
             handle_iou = float(gold_iou(net, vimages[shown], vmasks[shown], channel=1).mean()) if shown is not None and shown.any() else None
-            history.append({"step": step, "loss": round(float(loss), 4), "goldIou": round(mean, 4), "goldBandIou": round(banded, 4), "heldOutSynthIou": held_iou and round(held_iou, 4), "heldOutHandleIou": handle_iou and round(handle_iou, 4), "seconds": round(time.time() - t_train, 1)})
-            print(f"step {step:5d}  loss {float(loss):.3f}  gold IoU {100 * mean:.1f}%  with a band {100 * banded:.1f}%" + (f"  held-out synthetic {100 * held_iou:.1f}%" if held else "") + (f"  handle {100 * handle_iou:.1f}%" if handle_iou is not None else "") + f"  ({time.time() - t_train:.0f} s)", flush=True)
+            seen = vmasks[:, 2].flatten(1).sum(1) > 50 if held and args.openings else None
+            opening_iou = float(gold_iou(net, vimages[seen], vmasks[seen], channel=2).mean()) if seen is not None and seen.any() else None
+            history.append({"step": step, "loss": round(float(loss), 4), "goldIou": round(mean, 4), "goldBandIou": round(banded, 4), "heldOutSynthIou": held_iou and round(held_iou, 4), "heldOutHandleIou": handle_iou and round(handle_iou, 4), "heldOutOpeningIou": opening_iou and round(opening_iou, 4), "seconds": round(time.time() - t_train, 1)})
+            print(f"step {step:5d}  loss {float(loss):.3f}  gold IoU {100 * mean:.1f}%  with a band {100 * banded:.1f}%" + (f"  held-out synthetic {100 * held_iou:.1f}%" if held else "") + (f"  handle {100 * handle_iou:.1f}%" if handle_iou is not None else "") + (f"  opening {100 * opening_iou:.1f}%" if opening_iou is not None else "") + f"  ({time.time() - t_train:.0f} s)", flush=True)
             # the best on plain gold, or with --occlude on plain gold and gold with a band together;
             # with --handles the handle counts too (a tenth): the cup alone peaked before the
             # handle output had learnt anything (v15h kept its step-250 weights)
             score = (mean + banded) / 2 if args.occlude else mean
             if args.handles and handle_iou is not None:
                 score += 0.1 * handle_iou
+            if args.openings and opening_iou is not None:
+                score += 0.1 * opening_iou
             if score > best:
                 best, best_gold = score, mean
                 save(net.state_dict(), run / "model.pt")
