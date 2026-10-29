@@ -103,7 +103,11 @@ const name = (seed) => `s${String(seed).padStart(6, "0")}`;
     const refused = (s) => s.skipped && /[åäö]/i.test(s.skipped);
     for (const s of drawn) if (refused(s)) stuck.add(s.seed);
     if (drawn.filter((s) => s.skipped && !refused(s)).length > seeds.length / 2) {
-      console.log(`\nseeds ${seeds[0]}-${seeds.at(-1)}: the renderer failed on most (${drawn.find((s) => s.skipped && !refused(s)).skipped}); stopping for a fresh start`);
+      // the first scene that failed most likely broke it for the rest: left out from now on
+      const first = drawn.find((s) => s.skipped && !refused(s));
+      stuck.add(first.seed);
+      writeFileSync(STUCK, JSON.stringify([...stuck]) + "\n");
+      console.log(`\nseeds ${seeds[0]}-${seeds.at(-1)}: the renderer failed on most (${first.skipped}); seed ${first.seed} left out; stopping for a fresh start`);
       process.exit(4);
     }
     for (const s of drawn) {
