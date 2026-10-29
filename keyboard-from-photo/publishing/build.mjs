@@ -22,8 +22,9 @@ buildSite({
   connectBlob: true,
   cache: {
     "/vendor/*": "public, max-age=31536000, immutable",
-    "/examples/*": "public, max-age=604800",
-    "/about/*": "public, max-age=604800",
+    // Rebuilt with the references under the same names: asked again each time (a 304 when unchanged).
+    "/examples/*": "public, max-age=0, must-revalidate",
+    "/about/*": "public, max-age=0, must-revalidate",
   },
   quietSizes: ["examples/", "about/"],
 });

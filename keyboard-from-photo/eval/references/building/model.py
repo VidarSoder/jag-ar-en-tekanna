@@ -13,10 +13,12 @@ atlas (legends.py): every cap's colour and legends.
 
 import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
 
+from . import internals
 from .legends import make_atlas
 
 PROFILES = json.loads((Path(__file__).resolve().parents[3] / "description" / "keycap-profiles.json").read_text())["profiles"]
@@ -37,9 +39,10 @@ class Mesh:
     the point; (0, 0) where the material has no texture)."""
 
     def __init__(self):
-        self.p, self.t, self.m, self.uv, self.k = [], [], [], [], []
+        self.p, self.t, self.m, self.uv, self.k, self.g = [], [], [], [], [], []
         self.uv_of = None
         self.key = -1                                       # the key the next triangles belong to (-1: the case)
+        self.group = "case"                                 # the part they belong to: case, layer:*, switch:i, stab:i, key:i
 
     def tri(self, a, b, c, mat):
         n = len(self.p)
@@ -48,6 +51,7 @@ class Mesh:
         self.t.append((n, n + 1, n + 2))
         self.m.append(mat)
         self.k.append(self.key)
+        self.g.append(f"key:{self.key}" if self.key >= 0 else self.group)
 
     def quad(self, a, b, c, d, mat):
         self.tri(a, b, c, mat)
@@ -59,6 +63,9 @@ class Mesh:
     def key_ids(self):
         return np.array(self.k, int)
 
+    def groups(self):
+        return list(self.g)
+
 
 def rounded_rect(x0, y0, x1, y1, r, seg=4):
     """Counter-clockwise outline (seen from above) of a rectangle with rounded corners."""
@@ -69,6 +76,29 @@ def rounded_rect(x0, y0, x1, y1, r, seg=4):
             a = math.radians(a0 + 90 * i / seg)
             pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
     return pts
+
+
+def tray(mesh, outer_box, radius, inner_box, rim, floor, mat="case"):
+    """The case as a tray: outer walls up to the rim (rim(y)), a band across the rim's top, inner
+    walls down to the floor (floor(y)), the floor, and the bottom. The two outlines have the same
+    number of points, so the band joins them point to point."""
+    ox0, oy0, ox1, oy1 = outer_box
+    ix0, iy0, ix1, iy1 = inner_box
+    outer = rounded_rect(ox0, oy0, ox1, oy1, radius, seg=6)
+    inner = rounded_rect(ix0, iy0, ix1, iy1, max(0.5, radius - min(ix0 - ox0, iy0 - oy0, ox1 - ix1, oy1 - iy1)), seg=6)
+    n = len(outer)
+    for i in range(n):
+        a, b = outer[i], outer[(i + 1) % n]
+        mesh.quad((*a, 0.0), (*b, 0.0), (*b, rim(b[1])), (*a, rim(a[1])), mat)            # outer wall
+        c, d = inner[i], inner[(i + 1) % n]
+        mesh.quad((*a, rim(a[1])), (*b, rim(b[1])), (*d, rim(d[1])), (*c, rim(c[1])), mat)  # rim band
+        mesh.quad((*d, rim(d[1])), (*d, floor(d[1])), (*c, floor(c[1])), (*c, rim(c[1])), mat)  # inner wall
+    cx, cy = (ix0 + ix1) / 2, (iy0 + iy1) / 2
+    for i in range(n):
+        c, d = inner[i], inner[(i + 1) % n]
+        mesh.tri((cx, cy, floor(cy)), (*c, floor(c[1])), (*d, floor(d[1])), mat)            # floor
+        a, b = outer[i], outer[(i + 1) % n]
+        mesh.tri(((ox0 + ox1) / 2, (oy0 + oy1) / 2, 0.0), (*b, 0.0), (*a, 0.0), mat)        # bottom
 
 
 def prism(mesh, ring_bottom, ring_top, mat_side, mat_top=None, top_centre=None, mat_bottom=None):
@@ -157,16 +187,16 @@ def build(ref):
     to_mm = lambda u, v: ((u - left) * pitch, (front - v) * pitch)          # u (y down) -> mm (y back)
     plane = lambda y: fh + (bh - fh) * y / D
     mesh = Mesh()
-    outline = rounded_rect(0, 0, W, D, r, seg=6)
-    prism(mesh, [(x, y, 0.0) for x, y in outline], [(x, y, plane(y)) for x, y in outline], "case", "case", None, "case")
     profile = APPROXIMATE.get(ref.get("builderProfile")) or PROFILES.get(kb["keycaps"]["profile"], PROFILES["oem"])
     if profile.get("basis") == "unknown":
         profile = PROFILES["oem"]
     sink = case.get("keySinkMm", 2.0)
+    cap_base = lambda y: plane(y) - sink
     drawing = ref.get("legendDrawing", {})
     legend_rgb = tuple(int(ref.get("legendColour", "#e6e6e6")[i:i + 2], 16) for i in (1, 3, 5))
-    caps, faces = [], []
+    caps, faces, slots = [], [], {}
     for i, key in enumerate(kb["keys"]):
+        state = key.get("state", "complete")
         cap = key.get("colour", {}).get("cap") or kb["keycaps"]["colourway"]["alpha"]["cap"]
         rects = [(key["x"], key["y"], key.get("w", 1), key.get("h", 1))]
         if "x2" in key:
@@ -174,16 +204,30 @@ def build(ref):
         for j, (x, y, w, h) in enumerate(rects):
             ax, ay = to_mm(x, y + h)
             bx, by = to_mm(x + w, y)
+            if j == 0:
+                slots[i] = (key, ax, ay, bx, by, state)
+            if state in ("cap-missing", "switch-missing", "empty"):
+                continue                                     # no cap on it: the board as it is
             tx0, ty0, tx1, ty1 = cap_top(ax, ay, bx, by, profile)
             draw = drawing.get(str(i), {})
             faces.append({"w_mm": tx1 - tx0, "h_mm": ty1 - ty0, "cap_rgb": tuple(int(cap[k:k + 2], 16) for k in (1, 3, 5)),
                           "legend": key.get("legend") if j == 0 else None, "style": draw.get("style", "center"),
                           "worn": draw.get("worn"), "colour": legend_rgb})
             caps.append((i, key, ax, ay, bx, by))
+    # What is inside: the mechanism's layers and every key's switch, under its cap.
+    area = (min(s[1] for s in slots.values()) - 1.5, min(s[2] for s in slots.values()) - 1.5,
+            max(s[3] for s in slots.values()) + 1.5, max(s[4] for s in slots.values()) + 1.5)
+    area = (max(area[0], 2.0), max(area[1], 2.0), min(area[2], W - 2.0), min(area[3], D - 2.0))
+    build_name, layers, zero = internals.add(mesh, sys.modules[__name__], ref,
+                                             [(i, k, ax, ay, bx, by, st) for i, (k, ax, ay, bx, by, st) in slots.items()], cap_base, area)
+    # The case: a tray round them, its rim at the measured case top, its floor under the lowest layer.
+    floor = lambda y: max(1.2, zero(y) + min(b for _, b, _ in layers) - 0.3)
+    mesh.group = "case"
+    tray(mesh, (0, 0, W, D), r, area, plane, floor)
     atlas, cells = make_atlas(faces)
     spans = {}
     for (i, key, ax, ay, bx, by), cell in zip(caps, cells):
-        base = plane((ay + by) / 2) - sink
+        base = cap_base((ay + by) / 2)
         mesh.key = i
         keycap(mesh, ax, ay, bx, by, base, profile, row_of(key, profile), "keys", cell)
         x0, y0, x1, y1, z = spans.get(i, (ax, ay, bx, by, base))
@@ -197,6 +241,9 @@ def build(ref):
              "legend": kb["keys"][i].get("legend", {}).get("main", ""),
              "sizeMm": [round(x1 - x0, 3), round(y1 - y0, 3)]}
             for i, (x0, y0, x1, y1, z) in sorted(spans.items())]
-    build.parts = {"keyOfTriangle": mesh.key_ids(), "keys": keys,       # the last build's parts, for the GLB writer
+    switches = [{"index": i, "pivotMm": [round((ax + bx) / 2, 3), round((ay + by) / 2, 3), round(zero((ay + by) / 2), 3)],
+                 "w": k.get("w", 1)} for i, (k, ax, ay, bx, by, st) in sorted(slots.items()) if st not in ("switch-missing", "empty")]
+    build.parts = {"keyOfTriangle": mesh.key_ids(), "groupOfTriangle": mesh.groups(), "keys": keys,
+                   "switches": switches, "layers": [label for label, _, _ in layers], "internals": build_name,
                    "case": {"widthMm": round(W, 3), "depthMm": round(D, 3), "frontMm": fh, "backMm": bh}}
     return points, tris, mats, uvs, atlas

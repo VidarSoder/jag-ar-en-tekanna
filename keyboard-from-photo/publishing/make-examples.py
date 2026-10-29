@@ -7,6 +7,7 @@ with their Swedish names, key counts and the photos' credits and licences.
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/publishing/make-examples.py
 """
 
+import hashlib
 import json
 import shutil
 import sys
@@ -81,7 +82,8 @@ def main():
         (d / "trace.json").write_text(json.dumps(trace, separators=(",", ":")))
         listing.append({"id": id_, "name": e["title_sv"], "keys": check["keys"], "aspect": trace["aspect"],
                         "credit": e["credit"], "license": e["license"], "source": e["source"],
-                        "iou": check["iou"]})
+                        "iou": check["iou"],
+                        "v": hashlib.sha256((d / "model.glb").read_bytes() + (d / "trace.json").read_bytes()).hexdigest()[:10]})
         print(id_, check["keys"], "keys", (d / "model.glb").stat().st_size // 1024, "KB")
     (OUT / "examples.json").write_text(json.dumps(listing, indent=1, ensure_ascii=False) + "\n")
 

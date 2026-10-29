@@ -153,6 +153,7 @@ def describe(id_, layout, fit, photo_img, mask):
         "form": meta["form"], "layout": meta["layout"],
         "keys": keyed,
         "keycaps": {**meta["keycaps"], "colourway": {"alpha": {"cap": hex_of(alpha)}}},
+        **({"internals": meta["internals"]} if "internals" in meta else {}),
         "case": {**meta.get("case", {}), "colour": hex_of(case_rgb),
                  "footprintMm": {"width": round(float(width_mm), 1), "depth": round(float(depth_mm), 1)}},
         "provenanceDefault": {"source": "measured", "by": "claude", "ref": f"eval/gold/photos/{id_}.jpg",

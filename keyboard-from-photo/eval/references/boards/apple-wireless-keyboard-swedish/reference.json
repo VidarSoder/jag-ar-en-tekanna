@@ -900,6 +900,14 @@
     }
    }
   },
+  "internals": {
+   "mechanism": "scissor",
+   "resolution": {
+    "step": "cues",
+    "build": "scissor-membrane",
+    "note": "Chiclet caps in an aluminium frame: Apple's Wireless Keyboard (A1314) has scissor keys over a membrane (assumed, not seen)."
+   }
+  },
   "case": {
    "material": "aluminium",
    "finish": "anodised",

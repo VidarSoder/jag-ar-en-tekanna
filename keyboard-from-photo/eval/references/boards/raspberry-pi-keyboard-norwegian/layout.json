@@ -488,6 +488,7 @@
  "worn": {},
  "legendColour": "#f2f2f2",
  "describe": {
+  "internals": {"mechanism": "rubber-dome-membrane", "resolution": {"step": "cues", "build": "rubber-dome-membrane", "note": "The Raspberry Pi keyboard is a membrane keyboard with low caps (assumed, not seen)."}},
   "name": "Raspberry Pi keyboard, Norwegian",
   "frontHeightMm": 16.0,
   "backHeightMm": 22.0,

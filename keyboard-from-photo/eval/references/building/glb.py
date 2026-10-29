@@ -3,11 +3,13 @@
 finish), "keys" (every keycap, textured with the legend atlas embedded as PNG) and "key:#rrggbb"
 (a plain keycap colour).
 
-With the builder's parts (model.build.parts), the case and every key are nodes of their own: a key's
-node sits at its pivot (the middle of its footprint, at its base) and holds its own mesh, with its
-index, legend and start time in the node's extras. The file then carries an animation, "build"
-(assembly.py): the case rises out of the table, the keys drop in from the homing keys outward. The
-scene's extras say how (assembly, duration), so any viewer can play it or redo it in a shader.
+With the builder's parts (model.build.parts), every part is a node of its own: the case, each of
+the mechanism's layers ("layer-pcb"), each key's switch and stabilizer ("switch-12", "stab-12")
+and each key ("key-12"). A node sits at its part's pivot (the middle of its footprint, at its
+base) and holds its own mesh, with its landing time in the node's extras (and a key's index and
+legend). The internals' materials are "int:*" (INTERNALS). The file then carries an animation,
+"build" (assembly.py). The scene's extras say how (assembly, duration), so any viewer can play it
+or redo it in a shader.
 """
 
 import io
@@ -20,6 +22,14 @@ import numpy as np
 from . import assembly
 
 FINISH = {"matte": 0.75, "satin": 0.5, "glossy": 0.2, "anodised": 0.45}
+
+# What the inside is made of, as it usually looks (colour, metallic, roughness, opacity). The stem's
+# red (an MX Red) and the domes' grey are assumptions: a photo shows neither.
+INTERNALS = {"int:pcb": ("#1d4430", 0.0, 0.55, 1.0), "int:plate": ("#8a9097", 1.0, 0.38, 1.0),
+             "int:housing": ("#232428", 0.0, 0.45, 1.0), "int:stem": ("#c42630", 0.0, 0.5, 1.0),
+             "int:membrane": ("#dfe8ee", 0.0, 0.3, 0.6), "int:dome": ("#8a939b", 0.0, 0.6, 0.9),
+             "int:backplate": ("#9aa1a8", 1.0, 0.42, 1.0), "int:stab": ("#ededed", 0.0, 0.45, 1.0),
+             "int:wire": ("#c3c7cc", 1.0, 0.3, 1.0), "int:scissor": ("#f2f2f2", 0.0, 0.5, 1.0)}
 
 
 def srgb_to_linear(c):
@@ -95,6 +105,14 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
     textured_ok = atlas is not None and uvs is not None
     materials = []
     for name in names:
+        if name in INTERNALS:
+            colour, metallic, rough, alpha = INTERNALS[name]
+            m = {"name": name, "pbrMetallicRoughness": {"baseColorFactor": [*map(srgb_to_linear, hex_rgb(colour)), alpha],
+                                                         "metallicFactor": metallic, "roughnessFactor": rough}}
+            if alpha < 1:
+                m.update(alphaMode="BLEND", doubleSided=True)
+            materials.append(m)
+            continue
         colour = case_colour if name == "case" else (name.split(":", 1)[1] if name.startswith("key:") else "#ffffff")
         rough = FINISH.get(case_finish, 0.6) if name == "case" else 0.55
         pbr = {"baseColorFactor": [*map(srgb_to_linear, hex_rgb(colour)), 1.0],
@@ -110,34 +128,49 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
                  for i, n in enumerate(names)]
         gltf.update(scenes=[{"nodes": [0]}], nodes=[{"mesh": 0}], meshes=[{"primitives": prims}])
     else:
-        key_of = parts["keyOfTriangle"]
-        meshes, nodes, children = [], [], []
-        case_sel = np.nonzero(key_of < 0)[0]
-        meshes.append({"name": "case", "primitives": [
-            w.primitive(points, tris, case_sel[mats[case_sel] == n], uvs, names.index(n), False)
-            for n in sorted(set(mats[case_sel]))]})
-        nodes.append({"name": "case", "mesh": 0})
-        children.append(0)
-        land, check = assembly.schedule(parts["keys"], parts["case"])
-        for k in parts["keys"]:
-            sel = np.nonzero(key_of == k["index"])[0]
-            n = mats[sel][0]
-            meshes.append({"name": f"key-{k['index']}", "primitives": [
-                w.primitive(points, tris, sel, uvs, names.index(n), n == "keys" and textured_ok, k["pivotMm"])]})
-            nodes.append({"name": f"key-{k['index']}", "mesh": len(meshes) - 1,
-                          "translation": to_gl(k["pivotMm"]).tolist(),
-                          "extras": {"key": k["index"], "legend": k["legend"], "u": k["u"],
-                                     "landS": round(land[k["index"]], 4), "checkS": round(check[k["index"]], 4),
-                                     "heavy": k["w"] >= 4}})
+        group = np.array(parts["groupOfTriangle"])
+        times = assembly.schedule(parts)
+        meshes, nodes, children, at = [], [], [], {}
+        keys = {k["index"]: k for k in parts["keys"]}
+        def part(label, sel, pivot, extras=None):
+            meshes.append({"name": label.replace(":", "-"), "primitives": [
+                w.primitive(points, tris, sel[mats[sel] == n], uvs, names.index(n), n == "keys" and textured_ok,
+                            pivot if pivot is not None else (0, 0, 0))
+                for n in sorted(set(mats[sel]))]})
+            node = {"name": label.replace(":", "-"), "mesh": len(meshes) - 1}
+            if pivot is not None:
+                node["translation"] = to_gl(pivot).tolist()
+            if extras:
+                node["extras"] = extras
+            nodes.append(node)
             children.append(len(nodes) - 1)
+            at[label] = len(nodes) - 1
+        def footing(sel):
+            c = points[tris[sel]].reshape(-1, 3)
+            lo, hi = c.min(0), c.max(0)
+            return [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]]
+        part("case", np.nonzero(group == "case")[0], None)
+        for label in parts["layers"]:
+            sel = np.nonzero(group == label)[0]
+            part(label, sel, footing(sel), {"landS": round(times["layers"][label], 4)})
+        for kind in ("stab", "switch"):
+            for i in sorted(times["switches" if kind == "switch" else "stabs"]):
+                sel = np.nonzero(group == f"{kind}:{i}")[0]
+                if len(sel):
+                    t = times["switches" if kind == "switch" else "stabs"][i]
+                    part(f"{kind}:{i}", sel, footing(sel), {"key": i, "landS": round(t, 4)})
+        for i, k in keys.items():
+            part(f"key:{i}", np.nonzero(group == f"key:{i}")[0], k["pivotMm"],
+                 {"key": i, "legend": k["legend"], "u": k["u"], "landS": round(times["keys"][i], 4),
+                  "checkS": round(times["check"][i], 4), "heavy": k["w"] >= 4})
         fx = _effects(w, materials, meshes, nodes, children, parts)
         nodes.append({"name": "keyboard", "children": children})
         gltf["extensionsUsed"] = ["KHR_materials_emissive_strength"]
         gltf.update(scenes=[{"nodes": [len(nodes) - 1], "extras": {"assembly": {
-            "version": 2, "order": "teleport", "sweepS": [assembly.SWEEP_START, assembly.SWEEP],
-            "flightS": assembly.FLIGHT, "durationS": round(assembly.duration(land, check), 3)}}}],
-            nodes=nodes, meshes=meshes)
-        gltf["animations"] = [_animation(w, nodes, parts, land, check, fx)]
+            "version": 3, "order": "teleport-anatomy", "internals": parts.get("internals"),
+            "sweepS": [assembly.SWEEP_START, assembly.SWEEP], "flightS": assembly.FLIGHT,
+            "durationS": round(assembly.duration(times), 3)}}}], nodes=nodes, meshes=meshes)
+        gltf["animations"] = [_animation(w, nodes, parts, times, fx, at)]
     gltf["accessors"], gltf["bufferViews"] = w.accessors, w.views
     if textured_ok:
         png = io.BytesIO()
@@ -204,9 +237,9 @@ def _effects(w, materials, meshes, nodes, children, parts):
     return fx
 
 
-def _animation(w, nodes, parts, land, check, fx, fps=30):
-    """The "build" animation: sampled keyframes (linear) for the case, every key and every effect
-    part (assembly.py says what each does when)."""
+def _animation(w, nodes, parts, times, fx, at, fps=30):
+    """The "build" animation: sampled keyframes (linear) for the case, every layer, switch,
+    stabilizer and key, and every effect part (assembly.py says what each does when)."""
     samplers, channels = [], []
 
     def track(node, path, ts, values, kind):
@@ -214,21 +247,43 @@ def _animation(w, nodes, parts, land, check, fx, fps=30):
                          "output": w.accessor(np.array(values, np.float32), kind), "interpolation": "LINEAR"})
         channels.append({"sampler": len(samplers) - 1, "target": {"node": node, "path": path}})
 
-    end = assembly.duration(land, check)
+    end = assembly.duration(times)
     frames = lambda a, b: [a + i / fps for i in range(int((b - a) * fps) + 1)]
     W, D, H = fx["size"]
+    land, check = times["keys"], times["check"]
     # the case, printed behind the beam: grows from its front edge back
-    ts = [0.0] + frames(assembly.SWEEP_START, assembly.SWEEP_START + assembly.SWEEP) + [end]
-    track(0, "scale", ts, [[1, 1, max(assembly.case_depth(t), 1e-3)] for t in ts], "VEC3")
-    ts = frames(0.0, assembly.SWEEP_START + assembly.SWEEP + 0.3) + [end]
+    ts = [0.0] + frames(assembly.SWEEP_START, assembly.printed()) + [end]
+    track(at["case"], "scale", ts, [[1, 1, max(assembly.case_depth(t), 1e-3)] for t in ts], "VEC3")
+    ts = frames(0.0, assembly.printed() + 0.3) + [end]
     track(fx["holo"], "scale", ts, [[W / 1000 * 1.03 * (h := assembly.hologram_scale(t)), H / 1000 * h, D / 1000 * 1.03 * h] for t in ts], "VEC3")
-    ts = [0.0] + frames(assembly.SWEEP_START - 0.04, assembly.SWEEP_START + assembly.SWEEP + 0.04) + [end]
+    ts = [0.0] + frames(assembly.SWEEP_START - 0.04, assembly.printed() + 0.04) + [end]
     beam = [assembly.beam_position(t) for t in ts]
     track(fx["beam"], "translation", ts, [to_gl([W / 2, (f or 0) * D, H]).tolist() for f in beam], "VEC3")
     track(fx["beam"], "scale", ts, [[W / 1000 * 1.08, 0.0012, 0.003] if f is not None else [0, 0, 0] for f in beam], "VEC3")
+    # the layers drop into the tray
+    for label, t0 in times["layers"].items():
+        node = at[label]
+        base = np.array(nodes[node]["translation"])
+        ts = sorted({0.0, *frames(t0 - assembly.LAYER_FALL - 0.02, t0 + 0.2), end})
+        moves = [assembly.layer_motion(t, t0) for t in ts]
+        track(node, "translation", ts, [(base + [0, lift / 1000, 0]).tolist() for lift, _ in moves], "VEC3")
+        track(node, "scale", ts, [[g, g, g] for _, g in moves], "VEC3")
+    # the switches and stabilizers land
+    for kind, table in (("switch", times["switches"]), ("stab", times["stabs"])):
+        for i, t0 in table.items():
+            node = at.get(f"{kind}:{i}")
+            if node is None:
+                continue
+            base = np.array(nodes[node]["translation"])
+            ts = sorted({0.0, *frames(t0 - assembly.SWITCH_FALL - 0.02, t0 + 0.16), end})
+            moves = [assembly.switch_motion(t, t0) for t in ts]
+            track(node, "translation", ts, [(base + [0, lift / 1000, 0]).tolist() for lift, _, _ in moves], "VEC3")
+            track(node, "rotation", ts, [quat(yaw, 0) for _, yaw, _ in moves], "VEC4")
+            track(node, "scale", ts, [[g, g, g] for _, _, g in moves], "VEC3")
+    # the caps teleport onto their switches
     for k in parts["keys"]:
         i, heavy = k["index"], k["w"] >= 4
-        node = 1 + parts["keys"].index(k)
+        node = at[f"key:{i}"]
         sx, sy = k["sizeMm"]
         base = to_gl(k["pivotMm"])
         t0, dip = land[i], check[i]

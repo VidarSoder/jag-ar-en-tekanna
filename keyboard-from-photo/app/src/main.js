@@ -18,7 +18,7 @@ let comparing = false;   // the photo beside the model, rather than docked in th
 let last = null;         // what was shown last, for "Gör om": { example } or { file }
 let current = null;      // the example on screen: { id, name, keys }
 let generation = 0;      // a newer click makes older work stale
-const examplesInfo = fetch("examples/examples.json").then((r) => r.json());
+const examplesInfo = fetch("examples/examples.json", { cache: "no-cache" }).then((r) => r.json());
 
 // --- progress -------------------------------------------------------------------------
 
@@ -53,12 +53,12 @@ async function fromExample(id) {
   const info = (await examplesInfo).find((e) => e.id === id);
   begin();
   const [bitmap, trace] = await Promise.all([
-    fetch(`examples/${id}/photo.webp`).then((r) => r.blob()).then(createImageBitmap),
-    fetch(`examples/${id}/trace.json`).then((r) => r.json()),
+    fetch(`examples/${id}/photo.webp?v=${info.v}`).then((r) => r.blob()).then(createImageBitmap),
+    fetch(`examples/${id}/trace.json?v=${info.v}`).then((r) => r.json()),
   ]);
   if (stale()) return;
   const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
-  mv.src = `examples/${id}/model.glb`;                     // loads while the photo is read
+  mv.src = `examples/${id}/model.glb?v=${info.v}`;         // loads while the photo is read; v: its content hash
   showPhotoOnStage(bitmap);
   await sweep("read", reduced ? 200 : 1100, stale);       // the scan line runs over the photo
   if (stale()) return;
@@ -276,7 +276,7 @@ saveMenu.querySelector('[data-format="glb"]').onclick = async (e) => {
   openSaveMenu(false);
   e.currentTarget.blur();
   if (!current) return;
-  const blob = await fetch(`examples/${current.id}/model.glb`).then((r) => r.blob());
+  const blob = await fetch(mv.src).then((r) => r.blob());
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `${current.id}.glb` });
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);

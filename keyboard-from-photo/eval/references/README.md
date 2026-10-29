@@ -35,10 +35,11 @@ eval/references/
 │   ├── corners.py          the outline's four corners from the gold mask
 │   └── keys.py             the layout fitted to the photo; keys.json and keys.png
 ├── building/
-│   ├── model.py            reference -> triangles: case wedge, keycaps per profile row (height, tilt, dish)
+│   ├── model.py            reference -> triangles: the case as a tray, the internals, keycaps per profile row
+│   ├── internals.py        what is inside: the mechanism's layers and every key's switch, stabilizer or dome
 │   ├── legends.py          the legend atlas: one texture cell per cap top, its colour and legends as printed
-│   ├── assembly.py         how a keyboard assembles: the case rises, the keys drop in from F and J outward
-│   ├── glb.py              GLB writer: the case and every key as nodes of their own, the "build" animation
+│   ├── assembly.py         how a keyboard assembles: case, layers, switches, caps, then a check from F and J
+│   ├── glb.py              GLB writer: every part a node of its own, the internals' materials, the "build" animation
 │   └── fonts/              Noto Sans SemiBold, Noto Sans Symbols 2, Noto Sans Math (OFL.txt): the legends' type
 ├── viewing/
 │   ├── camera.py           the fitted camera (pinhole, k1), its JSON
@@ -58,20 +59,41 @@ eval/references/
 Run both through `time-tracking/bin/timelog run --activity "keyboard-from-photo: 3D gold, ..." --`.
 The gallery (`eval/gold/make-gallery.py`) shows each reference in 3D beside its photo.
 
-## Every key a part of its own: the build animation
+## Every part a node of its own: the build animation
 
-A keyboard appears on the page by building itself, so every model is made of parts: the case, and
-each key as a node of its own at its pivot (the middle of its footprint, at its base), with its
-own mesh, all keys sharing the legend atlas. A key node's `extras` hold its index, legend, place in
-the layout, landing time and check time; the scene's `extras.assembly` names the choreography.
-The file carries it as an animation, `build` (`building/assembly.py`), a teleporter:
+A keyboard appears on the page by building itself the way it is built, from the inside out, so
+every model is made of parts: the case (a tray), each of the mechanism's layers, each key's switch
+and stabilizer, and each key, every one a node at its pivot (the middle of its footprint, at its
+base) with its own mesh. The keys share the legend atlas. A node's `extras` hold its landing time
+(and a key's index, legend, place in the layout and check time); the scene's `extras.assembly`
+names the choreography and the build inside.
+
+What is inside comes from the description's `internals` (each board's `layout.json` names its
+mechanism and the build it resolves to, with a note on why), else the default chain in
+`description/mechanisms.json`. `building/internals.py` draws three builds:
+
+- `mx-plate-pcb`: a PCB, a steel plate 5 mm above it, and per key an MX switch (housing, cross
+  stem) with Cherry stabilizers under keys 2 u and wider;
+- `rubber-dome-membrane`: a membrane on the case floor, a dome sheet, and per key a rubber dome
+  with its slider;
+- `scissor-membrane`: a steel base plate, a membrane, and per key a small dome and a scissor.
+
+The caps stay where the measurement put them; the internals are placed down from each cap. A key
+whose `state` says its cap or switch is gone is built without it. Colours the photo cannot show
+(the stem's red, the domes' grey) are assumptions (`glb.py` INTERNALS).
+
+The file carries the assembly as an animation, `build` (`building/assembly.py`), a teleporter:
 
 1. a hologram of the case (translucent cyan) flickers up;
-2. a scan beam sweeps the board front to back, printing the real case out of the table behind it;
-3. as it passes, every key gets a glowing landing pad and a column of light, and teleports down
-   it from high above, spinning a full turn and growing from a third of its size, then lands with
-   a squash; the column collapses into the pad. The space bar comes last, heavier;
-4. a system check: a ripple runs out from F and J, each key dipping as if pressed.
+2. a scan beam sweeps the board front to back, printing the case (a tray) out of the table behind it;
+3. the layers drop into the tray one after the other, bottom first;
+4. the switches (or domes) land in a wave front to back, spinning a quarter turn and growing from
+   half their size; a stabilizer lands just before its switch;
+5. shortly after its switch, every key gets a glowing landing pad and a column of light, and its
+   cap teleports down it from high above, spinning a full turn and growing from a third of its
+   size, then lands on its switch with a squash; the column collapses into the pad. The space bar
+   comes last, heavier;
+6. a system check: a ripple runs out from F and J, each key dipping as if pressed.
 
 The effects (hologram, beam, pads, columns) are parts of the file with glowing translucent
 materials, so any glTF viewer plays it; the site's own viewer can redo it in shaders (bloom,

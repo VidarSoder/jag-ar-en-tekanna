@@ -941,6 +941,14 @@
     }
    }
   },
+  "internals": {
+   "mechanism": "rubber-dome-membrane",
+   "resolution": {
+    "step": "cues",
+    "build": "rubber-dome-membrane",
+    "note": "The Raspberry Pi keyboard is a membrane keyboard with low caps (assumed, not seen)."
+   }
+  },
   "case": {
    "material": "plastic",
    "finish": "matte",
