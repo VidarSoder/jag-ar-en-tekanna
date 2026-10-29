@@ -38,9 +38,11 @@ training/
 │   ├── kind_references.py     what review.py names the kind against: the outline's measured proportions and
 │   │                          the catalog's kinds with shape ranges, handles, sizes and real products
 │   ├── review-candidates.py   review sheets: labels where a model disagrees (label and model outlines side by side),
-│   │                          or --all of them (the label's outline), for a reviewer to choose; and the model's masks
+│   │                          or --all of them (the label's outline), or --zoom (cropped to the cup, label and model
+│   │                          outlines close up, to check the edges, handle and opening); and the model's masks
 │   ├── review-apply.py        the reviewer's choices -> a new labels file (B: the model's mask; neither: rejected)
 │   ├── reviews-sonnet-2026-10-29.jsonl, reviews-sonnet-all-2026-10-29.jsonl  every choice, with a note
+│   ├── reviews-sonnet-zoom-2026-10-29.jsonl  every accepted mask checked close up: A, B, both, neither, unsure
 │   ├── build-labels.py        manifests + checks + reviews + decisions by eye (decisions.jsonl) -> ../labels.jsonl
 │   ├── decisions.jsonl        rejections made by eye, with the reason (they override the review); the rules
 │   │                          for what is accepted are in build-labels.py
@@ -58,6 +60,9 @@ training/
 ├── labels-teachers-reviewed.jsonl  the teachers' labels after review (2026-10-29): every label looked at by a
 │                          Claude Sonnet reviewer on sheets; 950 not cups or wrongly outlined rejected, 14 replaced
 │                          by the model's outline (labeling/review-candidates.py, review-apply.py, reviews-sonnet-*.jsonl)
+├── labels-teachers-final.jsonl  the reviewed labels after the close-up mask check (--zoom): 3,512 accepted masks
+│                          looked at cropped to the cup; 122 replaced by the model's outline (mostly the drink or foam
+│                          left out of the label), 19 rejected. 3,493 accepted. What v20-long trains on.
 ├── real-manifest.json     every collected photo: source, licence, credit (in git; the photos are not)
 ├── sketchfab-manifest.json  Sketchfab cup models for the wall bank: author, licence, link, kind (in git; the meshes
 │                          are in data/sketchfab/, fetched from the Objaverse mirror, not in git)

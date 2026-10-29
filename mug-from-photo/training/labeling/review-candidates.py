@@ -15,6 +15,11 @@ Writes <out>/sheets/sheet-NNN.jpg, <out>/model-masks/<id>.png and <out>/candidat
 label's outline, 20 to a sheet, for a quicker pass: keep, drop or unsure (no model needed).
 Where the model and the label agree, 14 % of 120 checked were still not cups (glasses, paper
 cups): the model had learnt them from the labels.
+
+--zoom: every accepted label, cropped to the cup as the page's second pass crops it (its box and a
+sixth more on each side), the label's outline beside the model's answer on that same close crop,
+12 to a sheet: to judge the edges, the handle (and the gap inside it) and the rim, and to put the
+model's mask in where it is the better one. Its masks go to <out>/zoom-masks/.
 """
 
 import argparse
@@ -62,6 +67,67 @@ def predict(net, photo, dev):
     return F.interpolate(cup, size=(h, w), mode="bilinear", align_corners=False)[0, 0].cpu().numpy() > 0.5
 
 
+def zoomed(args):
+    out = HERE / args.out
+    (out / "sheets").mkdir(parents=True, exist_ok=True)
+    (out / "zoom-masks").mkdir(exist_ok=True)
+    dev = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+    net = load_run(HERE / "runs" / args.run).to(dev).eval()
+    rows = [json.loads(l) for l in (HERE / args.labels).read_text().splitlines() if l.strip()]
+    rows = [r for r in rows if r["status"] == "accepted"]
+    sheets, per, panel, cols, tiles, items = [], 12, 300, 3, [], []
+
+    def flush():
+        rows_ = [tiles[j:j + cols] for j in range(0, len(tiles), cols)]
+        W = max(sum(t.width for t in row) + 14 * (len(row) - 1) for row in rows_)
+        sheet = Image.new("RGB", (W, len(rows_) * (panel + 36)), "white")
+        for y, row in enumerate(rows_):
+            x = 0
+            for t in row:
+                sheet.paste(t, (x, y * (panel + 36))); x += t.width + 14
+        name = f"zoom-{len(sheets) + 1:03d}.jpg"
+        sheet.save(out / "sheets" / name, quality=88)
+        sheets.append({"sheet": name, "items": list(items)})
+        tiles.clear(); items.clear()
+
+    for k, r in enumerate(rows):
+        photo = Image.open(HERE / "data" / r["photo"]).convert("RGB")
+        W, H = photo.size
+        label = np.array(Image.open(HERE / "data" / r["mask"]).convert("L").resize(photo.size, Image.NEAREST)) > 127
+        ys, xs = np.nonzero(label)
+        if not len(ys):
+            continue
+        y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+        my, mx = int(np.ceil((y1 - y0) / 6)), int(np.ceil((x1 - x0) / 6))
+        box = (max(0, x0 - mx), max(0, y0 - my), min(W, x1 + mx), min(H, y1 + my))
+        crop = photo.crop(box)
+        close = predict(net, crop, dev)
+        full = np.zeros_like(label); full[box[1]:box[3], box[0]:box[2]] = close
+        Image.fromarray((full * 255).astype(np.uint8)).save(out / "zoom-masks" / f"{r['id']}.png")
+        s = panel / crop.height
+        size = (max(1, round(crop.width * s)), panel)
+        if size[0] > 1.6 * panel:  # a wide crop: fit its width instead
+            s = 1.6 * panel / crop.width
+            size = (round(1.6 * panel), max(1, round(crop.height * s)))
+        lab = np.array(Image.fromarray(label[box[1]:box[3], box[0]:box[2]]).resize(size, Image.NEAREST))
+        mod = np.array(Image.fromarray(close).resize(size, Image.NEAREST))
+        a, b = outline(lab, (255, 30, 30), crop.resize(size)), outline(mod, (30, 140, 255), crop.resize(size))
+        tile = Image.new("RGB", (size[0] * 2 + 12, panel + 22), "white")
+        tile.paste(a, (0, 22)); tile.paste(b, (size[0] + 12, 22))
+        d = ImageDraw.Draw(tile)
+        d.text((4, 4), f"{len(tiles) + 1}   A (red)", fill="black"); d.text((size[0] + 16, 4), "B (blue)", fill="black")
+        tiles.append(tile)
+        items.append({"n": len(tiles), "id": r["id"], "source": r["source"]})
+        if len(tiles) == per:
+            flush()
+        if k % 500 == 0:
+            print(f"{k}/{len(rows)}", flush=True)
+    if tiles:
+        flush()
+    (out / "candidates-zoom.json").write_text(json.dumps({"labels": args.labels, "run": args.run, "sheets": sheets}, indent=1))
+    print(f"{sum(len(s['items']) for s in sheets)} labels on {len(sheets)} sheets -> {out}")
+
+
 def every_label(args):
     out = HERE / args.out
     (out / "sheets").mkdir(parents=True, exist_ok=True)
@@ -100,11 +166,14 @@ def main():
     ap.add_argument("--worst", type=int, default=700)
     ap.add_argument("--control", type=int, default=120)
     ap.add_argument("--out", default="data/review-sonnet")
+    ap.add_argument("--zoom", action="store_true", help="every accepted label, zoomed to the cup, label beside the model's close look")
     ap.add_argument("--all", action="store_true", help="every accepted label not in --skip, the label's outline only")
     ap.add_argument("--skip", default="", help="decisions already made (jsonl with id)")
     args = ap.parse_args()
     if args.all:
         return every_label(args)
+    if args.zoom:
+        return zoomed(args)
     out = HERE / args.out
     (out / "sheets").mkdir(parents=True, exist_ok=True)
     (out / "model-masks").mkdir(exist_ok=True)
