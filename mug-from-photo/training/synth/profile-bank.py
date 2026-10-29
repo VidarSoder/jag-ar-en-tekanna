@@ -23,6 +23,14 @@ slots, in order, with the id and credit only; synth/scene.js merges them back.
 
     /Volumes/SSD/MugData/.venv/bin/python -I mug-from-photo/training/synth/profile-bank.py [--from /Volumes/SSD/MugData] [--sheet out.png]
 
+    .../python -I mug-from-photo/training/synth/profile-bank.py --add <manifest.json> <folder of .glb>
+
+--add measures more cups into the bank as it stands, with no MugData catalog: each manifest
+entry (id, name, author, license, source, kind; sketchfab-manifest.json) is its folder's
+<id>.glb. Their licences may be noncommercial or share-alike (SeeKopp is free; every source is
+credited), and a cup on a saucer has the saucer cut off before it is measured. Their entries
+are replaced on a second run.
+
 --sheet also draws a contact sheet (about 40 profiles beside the catalog thumbnails) to check by
 eye; --only-sheet --flagged redraws it from the written bank with only the doubtful ones. CPU only, a few hundred MB of memory, no network.
 """
@@ -299,6 +307,38 @@ def shape_of(p):
     return "curved"
 
 
+def without_saucer(P, source):
+    """The points of a cup standing on a saucer, without the saucer: along the cup's axis, the
+    wide flat slices at the foot (much wider than the body) are cut off with a little margin.
+    Unchanged when there is no such disc."""
+    v, score, how = find_axis(P, source)
+    Q = P @ axis_frame(P, v).T
+    z0, z1 = Q[:, 2].min(), Q[:, 2].max()
+    H = z1 - z0
+    mid = [slice_circle(Q, z0 + (t - 0.02) * H, z0 + (t + 0.02) * H) for t in np.linspace(0.45, 0.85, 5)]
+    mid = [m for m in mid if m]
+    if len(mid) < 3:
+        return P
+    c = np.median([m[0] for m in mid], axis=0)
+    R = float(np.median([m[1] for m in mid]))
+    d = np.hypot(Q[:, 0] - c[0], Q[:, 1] - c[1])
+    z = (Q[:, 2] - z0) / H
+    # the saucer is at the end with the wider slices (a saucer is far wider than any cup's rim)
+    edges = np.linspace(0, 1, 41)
+    wide = [float(np.percentile(d[(z >= a) & (z < b)], 98)) if ((z >= a) & (z < b)).sum() > 30 else 0.0 for a, b in zip(edges[:-1], edges[1:])]
+    low, high = max(wide[:8]), max(wide[-8:])
+    if max(low, high) < 1.35 * R:
+        return P
+    if high > low:  # turn it so the saucer is at the bottom
+        z = 1 - z
+        wide = wide[::-1]
+    cut = max((i for i in range(16) if wide[i] > 1.3 * R), default=None)
+    if cut is None:
+        return P
+    keep = z > edges[cut + 1] + 0.01
+    return Q[keep]
+
+
 def plausibility(p, extras):
     """The reason a measured profile is not a usable cup wall, or None."""
     lo, hi = RADIUS_RANGE
@@ -450,7 +490,62 @@ def sheet(root, out, count=40, flagged=False):
     print("sheet ->", out)
 
 
+SKETCHFAB_LICENCES = {"CC Attribution": "CC BY 4.0", "CC Attribution-ShareAlike": "CC BY-SA 4.0",
+                      "CC Attribution-NonCommercial": "CC BY-NC 4.0", "CC Attribution-NonCommercial-ShareAlike": "CC BY-NC-SA 4.0",
+                      "CC0 Public Domain": "CC0"}
+
+
+def add(manifest, folder):
+    """More cups into the bank as it stands (see --add above)."""
+    rng = np.random.default_rng(0)
+    entries = json.loads(Path(manifest).read_text())
+    bank = json.loads(OUT.read_text())
+    ids = {f"sketchfab_{e['id']}" for e in entries}
+    profiles = [p for p in bank["profiles"] if p["id"] not in ids]
+    rejected = [r for r in bank["rejected"] if r["id"] not in ids]
+    kept = 0
+    for e in entries:
+        cid = f"sketchfab_{e['id']}"
+        path = Path(folder) / f"{e['id']}.glb"
+        if not path.exists():
+            rejected.append({"id": cid, "why": "no mesh here (not downloaded)"})
+            continue
+        try:
+            P = load_points(path, rng)
+            if P is not None and "saucer" in e.get("kind", ""):
+                P = without_saucer(P, "sketchfab")
+            prof, extras = measure(P, "sketchfab") if P is not None else (None, "no faces to sample")
+        except Exception as ex:
+            rejected.append({"id": cid, "why": f"could not be read: {type(ex).__name__}"})
+            continue
+        finally:
+            gc.collect()
+        why = extras if prof is None else plausibility(prof, extras)
+        if why:
+            rejected.append({"id": cid, "why": why})
+            continue
+        base = max(prof[0], prof[1])
+        profiles.append({
+            "id": cid, "source": "sketchfab", "license": SKETCHFAB_LICENCES[e["license"]],
+            "credit": f"{e['author']} - {e['name']}", "url": e["source"],
+            "profile": [round(float(x), 4) for x in prof],
+            "heightToRim": round(float(1 / (2 * prof[-1])), 3), "rimToBase": round(float(prof[-1] / base), 3),
+            "handle": "none" if e.get("kind", "").startswith(("handleless", "yunomi", "tumbler")) else None,
+            "handleMeasured": extras["handle_measured"],
+            "wall": None if extras["wall"] is None else round(extras["wall"], 4),
+            "type": e.get("kind"), "profileLabel": None, "shape": shape_of(prof), "notes": extras["notes"],
+        })
+        kept += 1
+        print(f"{cid}: {shape_of(prof)}, height/rim {1 / (2 * prof[-1]):.2f}", flush=True)
+    bank["profiles"], bank["rejected"], bank["made"] = profiles, rejected, date.today().isoformat()
+    OUT.write_text(json.dumps(bank, indent=1) + "\n")
+    print(f"added {kept} of {len(entries)}; the bank has {len(profiles)} -> {OUT}")
+
+
 def main():
+    if "--add" in sys.argv:
+        i = sys.argv.index("--add")
+        return add(sys.argv[i + 1], sys.argv[i + 2])
     root = Path(sys.argv[sys.argv.index("--from") + 1]) if "--from" in sys.argv else Path("/Volumes/SSD/MugData")
     if "--sheet" in sys.argv and "--only-sheet" in sys.argv:
         return sheet(root, sys.argv[sys.argv.index("--sheet") + 1], flagged="--flagged" in sys.argv)
