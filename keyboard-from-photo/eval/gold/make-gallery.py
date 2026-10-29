@@ -21,12 +21,19 @@ OVERLAY_WIDTH = 1280
 
 VIEW = {"top": "Ovanifrån", "angled": "Snett", "side": "Från sidan"}
 BACKGROUND = {"plain": "Lugn bakgrund", "busy": "Rörig bakgrund"}
-TAG = {"apple": "Apple", "lid-out-of-frame": "Locket utanför bild"}
+TAG = {"apple": "Apple", "lid-out-of-frame": "Locket utanför bild", "nordic": "Nordisk layout",
+       "keychron": "Keychron", "logitech": "Logitech", "pfu": "PFU (HHKB)", "ibm": "IBM", "leopold": "Leopold",
+       "topre": "Topre", "cherry": "Cherry", "kinesis": "Kinesis", "varmilo": "Varmilo", "zsa": "ZSA",
+       "razer": "Razer", "raspberry-pi": "Raspberry Pi"}
 FIX = {"keep-box": "Inramad", "convex-hull": "Kanter fyllda", "polygon": "Kontur ritad för hand",
        "largest-component": "Största delen", "drop-thin": "Mindre kabelradie", "keep-thin": "Kabel kvar",
        "keep-holes": "Hål kvar"}
 REMOVED = {"qwerty8-vignette": "Fodralets ändar försvinner i vinjetteringen: ingen kontur att kontrollera.",
-           "powerbook-angled-black": "Locket går utanför bilden upptill och till vänster."}
+           "powerbook-angled-black": "Locket går utanför bilden upptill och till vänster.",
+           "filco-majestouch-tkl": "Fodralets främre högra hörn går utanför bilden till höger.",
+           "filco-majestouch-full": "Fodralets främre högra hörn går utanför bilden till höger.",
+           "razer-blackwidow-no-keycaps": "Fodralets framkant går utanför bilden nedtill till vänster.",
+           "hhkb-hybrid-type-s": "Fodralets vänstra och högra kant går utanför bilden."}
 
 
 def overlay(entry):

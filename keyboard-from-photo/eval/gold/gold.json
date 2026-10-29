@@ -493,6 +493,397 @@
    "fixes": [],
    "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the lid runs out of the frame; the deck with the keyboard is whole. Corners and the keyboard/1 annotation: pending",
    "title_sv": "PowerBook G3 Pismo (2000), bronsfärgade tangenter"
+  },
+  {
+   "id": "keychron-k2-top",
+   "photo": "photos/keychron-k2-top.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "keychron"
+   ],
+   "covers": "Keychron K2: 75% with 84 keys, black case, grey caps, orange Esc and light key, ANSI Mac legends, on marble",
+   "source": "https://unsplash.com/photos/KYw1eUx1J7Y",
+   "license": "Unsplash License",
+   "credit": "Stefen Tan",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Keychron K2, 75 %, ovanifrån på marmor"
+  },
+  {
+   "id": "keychron-k2-angled",
+   "photo": "photos/keychron-k2-angled.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "keychron"
+   ],
+   "covers": "Keychron K2 at an angle on a white desk (red switches), a mouse at the edge of the frame",
+   "source": "https://unsplash.com/photos/cVUPic1cbd4",
+   "license": "Unsplash License",
+   "credit": "Martin Garrido",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Keychron K2 snett på ett vitt skrivbord"
+  },
+  {
+   "id": "keychron-q6-wrist-rest",
+   "photo": "photos/keychron-q6-wrist-rest.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "keychron"
+   ],
+   "covers": "Keychron Q6: 100% with a knob, German ISO, navy/teal/yellow custom caps, on a cutting mat with a wooden wrist rest (not part of the board)",
+   "source": "https://commons.wikimedia.org/wiki/File:Keychron-q6-whacky-ozzy_(52978547316).jpg",
+   "license": "CC0",
+   "credit": "Chris Heil",
+   "fixes": [
+    "keep-box:0.0,0.128,0.984,0.636"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the wrist rest in front, the cable stub and a dark object at the right edge cut off at the case's edges (keep-box). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Keychron Q6 med vred och tysk ISO, på en skärmatta"
+  },
+  {
+   "id": "keychron-k8-grey-wood",
+   "photo": "photos/keychron-k8-grey-wood.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "keychron"
+   ],
+   "covers": "Keychron K8: TKL, grey case, grey and white caps, red Esc, ANSI, on a wooden table",
+   "source": "https://commons.wikimedia.org/wiki/File:Keychron_K8_Non-Backlight_Wireless_Mechanical_Keyboard.jpg",
+   "license": "CC BY 2.0",
+   "credit": "Triple-green",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Keychron K8, TKL, grå, på ett träbord"
+  },
+  {
+   "id": "keychron-k8-lavender-desk",
+   "photo": "photos/keychron-k8-lavender-desk.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "keychron"
+   ],
+   "covers": "Keychron K8 with lavender caps on a pink desk mat, a game controller and a mouse beside it, coloured light",
+   "source": "https://commons.wikimedia.org/wiki/File:Keyboard_and_mouse_at_light_room.jpg",
+   "license": "CC0",
+   "credit": "Baap8969",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Keychron K8 med lila tangenter, handkontroll och mus"
+  },
+  {
+   "id": "logitech-mx-keys-top",
+   "photo": "photos/logitech-mx-keys-top.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "logitech"
+   ],
+   "covers": "Logitech MX Keys: low-profile 100% with backlit keys, graphite, tight crop",
+   "source": "https://commons.wikimedia.org/wiki/File:Logitech_MX_Keys_YR0073_Wireless_Keyboard.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "TaurusEmerald",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Logitech MX Keys, låg profil, 100 %"
+  },
+  {
+   "id": "varmilo-va87m-green",
+   "photo": "photos/varmilo-va87m-green.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "varmilo"
+   ],
+   "covers": "Varmilo VA87M TKL: white case, translucent green caps lit from below, shallow focus, coiled cable and desk clutter behind",
+   "source": "https://commons.wikimedia.org/wiki/File:Varmilo_VA87MR_(21447336176).jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "Nick Bair from United States",
+   "fixes": [
+    "polygon:0.1234,0.8141,0.1115,0.8109,0.1055,0.7948,0.0128,0.4552,0.0138,0.3970,0.0169,0.3679,0.0359,0.3518,0.0365,0.3447,0.0401,0.3471,0.0458,0.3408,0.0766,0.3384,0.0870,0.3636,0.1198,0.3612,0.1427,0.3581,0.1432,0.3353,0.1635,0.3274,0.1646,0.3314,0.2349,0.3314,0.2354,0.3274,0.2432,0.3463,0.2547,0.3219,0.2823,0.3204,0.2906,0.3392,0.3026,0.3188,0.3292,0.3149,0.3378,0.3357,0.3422,0.3384,0.3604,0.3361,0.3711,0.3145,0.3760,0.3101,0.3995,0.3109,0.4083,0.3251,0.4193,0.3070,0.4437,0.3054,0.4510,0.3204,0.4625,0.3023,0.4865,0.3007,0.4943,0.3149,0.5047,0.2983,0.5234,0.2960,0.5310,0.2995,0.5453,0.3306,0.5497,0.3270,0.5513,0.3176,0.5672,0.2921,0.6250,0.2889,0.6255,0.2826,0.6349,0.2968,0.6391,0.2976,0.6464,0.2842,0.6667,0.2826,0.6745,0.2936,0.6823,0.2811,0.7016,0.2779,0.7073,0.2811,0.7172,0.2991,0.7328,0.2756,0.7521,0.2748,0.7604,0.2826,0.7677,0.2732,0.7849,0.2708,0.7953,0.2787,0.8031,0.2685,0.8193,0.2669,0.8255,0.2708,0.8388,0.2940,0.8409,0.3176,0.8536,0.3196,0.8669,0.3404,0.8695,0.3475,0.8695,0.3640,0.8776,0.3683,0.8935,0.3954,0.8961,0.4316,0.9331,0.4945,0.9396,0.5051,0.9557,0.5035,0.9747,0.5259,0.9768,0.5519,0.9753,0.5645,0.9857,0.5841,0.9794,0.6116,0.9745,0.6160,0.4208,0.7402"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the coiled cable at the back-left and a second cable behind F9 cut away by eye on a fine grid, the rest traced from the teacher's outline (polygon). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Varmilo VA87M med genomskinliga gröna tangenter och belysning"
+  },
+  {
+   "id": "ibm-model-m-german",
+   "photo": "photos/ibm-model-m-german.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "ibm"
+   ],
+   "covers": "IBM Model M 1391403: German ISO (Ä Ö Ü), beige, on white",
+   "source": "https://commons.wikimedia.org/wiki/File:IBM_Model_M_1391403_keyboard.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Dmitry Nosachev",
+   "fixes": [
+    "polygon:0.0414,0.1585,0.0445,0.1556,0.946,0.1528,0.949,0.1565,0.949,0.92,0.9455,0.924,0.0455,0.922,0.043,0.918"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the teacher lost the front-left of the white case on the white background, so the case's outline was drawn by eye on a fine grid (polygon). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "IBM Model M (1391403), tysk ISO"
+  },
+  {
+   "id": "ibm-model-m-uk",
+   "photo": "photos/ibm-model-m-uk.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "ibm"
+   ],
+   "covers": "IBM Model M 1391406 (UK ISO, 1996) on concrete with its cable",
+   "source": "https://commons.wikimedia.org/wiki/File:IBM_Model_M_1391406_--_top.jpg",
+   "license": "Public domain",
+   "credit": "Daniel beardsmore",
+   "fixes": [
+    "keep-box:0.0,0.3028,1.0,1.0"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the cable stub above the case's back edge cut off (keep-box). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "IBM Model M (1391406), brittisk ISO, på betong"
+  },
+  {
+   "id": "planck-ez-cyan",
+   "photo": "photos/planck-ez-cyan.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "zsa"
+   ],
+   "covers": "Planck EZ: ortholinear 40% (4x12), black, on a cyan background",
+   "source": "https://www.flickr.com/photos/bellemarematt/49986126628/",
+   "license": "CC BY-SA 2.0",
+   "credit": "Matthew Bellemare",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Planck EZ, ortolinjärt 40 %, på turkos botten"
+  },
+  {
+   "id": "hhkb-pro-2-angled",
+   "photo": "photos/hhkb-pro-2-angled.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "pfu"
+   ],
+   "covers": "HHKB Professional 2, black, gently angled on white with its USB cable coiled in front",
+   "source": "https://www.flickr.com/photos/rockdoli/6876496781/",
+   "license": "CC BY-NC 2.0",
+   "credit": "Outsider.ne.kr",
+   "fixes": [
+    "keep-box:0.0,0.0,1.0,0.672"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the coiled cable lying in front cut off at the case's front edge (keep-box). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "HHKB Professional 2, svart, snett med kabel"
+  },
+  {
+   "id": "ergodox-wood",
+   "photo": "photos/ergodox-wood.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [],
+   "covers": "hand-built split ErgoDox: Spanish cedar case, blank black caps, both halves on a cutting mat among desk clutter",
+   "source": "https://www.flickr.com/photos/minusworld/21877213685/",
+   "license": "CC BY-NC-SA 2.0",
+   "credit": "Christopher",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Handbyggt delat ErgoDox i cederträ"
+  },
+  {
+   "id": "leopold-fc660c-angled",
+   "photo": "photos/leopold-fc660c-angled.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "leopold"
+   ],
+   "covers": "Leopold FC660C: 65% Topre board, dark caps, ANSI, on wood with a wrist rest in front",
+   "source": "https://commons.wikimedia.org/wiki/File:Leopold_FC660C_keyboard_(8741670157).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Blake Patterson from Alexandria, VA, USA",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Leopold FC660C, 65 %, på ett träbord"
+  },
+  {
+   "id": "leopold-fc660c-top",
+   "photo": "photos/leopold-fc660c-top.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "leopold"
+   ],
+   "covers": "Leopold FC660C 65% from the front, black, ANSI with Korean legends, on white",
+   "source": "https://commons.wikimedia.org/wiki/File:Leopold_FC66C_front_view.JPG",
+   "license": "Public domain",
+   "credit": "seebart",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Leopold FC660C ovanifrån, med koreanska tecken"
+  },
+  {
+   "id": "realforce-103-top",
+   "photo": "photos/realforce-103-top.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "topre"
+   ],
+   "covers": "Topre Realforce 103: full-size, black, on white",
+   "source": "https://commons.wikimedia.org/wiki/File:Realforce_103_(9114758635).jpg",
+   "license": "CC BY 2.0",
+   "credit": "othree",
+   "fixes": [
+    "polygon:0.9625,0.7793,0.5089,0.7762,0.0302,0.7660,0.0234,0.7637,0.0185,0.7578,0.0164,0.7516,0.0154,0.7180,0.0289,0.3180,0.0310,0.2742,0.0331,0.2562,0.0357,0.2484,0.0401,0.2418,0.0479,0.2363,0.6391,0.2387,0.9260,0.2418,0.9536,0.2426,0.9594,0.2457,0.9664,0.2547,0.9716,0.2703,0.9716,0.3195,0.9732,0.3219,0.9732,0.3531,0.9763,0.4359,0.9820,0.7383,0.9820,0.7562,0.9799,0.7719,0.9755,0.7777"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the cable stub at the back-right corner cut away by eye on a fine grid, the rest traced from the teacher's outline (polygon). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Topre Realforce 103, svart, 100 %"
+  },
+  {
+   "id": "realforce-87u-orange",
+   "photo": "photos/realforce-87u-orange.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "topre"
+   ],
+   "covers": "Topre Realforce 87U TKL with black and orange caps, warm desk lighting, a lit volume knob behind",
+   "source": "https://commons.wikimedia.org/wiki/File:Realforce_87U_black_%26_orange_(6570533623).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Blake Patterson from Alexandria, VA, USA",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Realforce 87U med svarta och orange tangenter"
+  },
+  {
+   "id": "cherry-g80-german",
+   "photo": "photos/cherry-g80-german.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "cherry"
+   ],
+   "covers": "Cherry G80-3000: full-size, black, German ISO (Ä Ö Ü), on wood with its cable",
+   "source": "https://commons.wikimedia.org/wiki/File:Cherry_G80-3000LQCDE-2.jpg",
+   "license": "Public domain",
+   "credit": "Daniel beardsmore",
+   "fixes": [
+    "keep-box:0.0,0.3233,1.0,1.0"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the cable stub above the case's back edge cut off (keep-box). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Cherry G80-3000, tysk ISO, på ett träbord"
+  },
+  {
+   "id": "cherry-g80-us",
+   "photo": "photos/cherry-g80-us.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "cherry"
+   ],
+   "covers": "Cherry G80-3000 HKMUS: full-size, black, ANSI, on a desk",
+   "source": "https://www.flickr.com/photos/emilwu/34565034/",
+   "license": "CC BY-NC-SA 2.0",
+   "credit": "Emil Wu",
+   "fixes": [
+    "keep-box:0.0,0.25,1.0,0.805"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the white desk edge below the case and the cable stub above it cut off (keep-box). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Cherry G80-3000, amerikansk ANSI"
+  },
+  {
+   "id": "razer-blackwidow-chroma-box",
+   "photo": "photos/razer-blackwidow-chroma-box.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "razer"
+   ],
+   "covers": "Razer BlackWidow Chroma, full-size, ISO, lying on its box in a shop with lit signs behind",
+   "source": "https://commons.wikimedia.org/wiki/File:Razer_Blackwidow_Chroma_1_2017-01-01.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "FASTILY",
+   "fixes": [
+    "keep-box:0.0,0.3223,1.0,1.0"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the cable stub above the case's back edge cut off (keep-box). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Razer BlackWidow Chroma på sin kartong"
+  },
+  {
+   "id": "swedish-office-grey",
+   "photo": "photos/swedish-office-grey.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "nordic"
+   ],
+   "covers": "grey full-size Swedish ISO office keyboard (Å Ä Ö) on a wooden table, cable",
+   "source": "https://commons.wikimedia.org/wiki/File:Swedish_keyboard_20050614.jpg",
+   "license": "Public domain",
+   "credit": "Jonas Bergsten",
+   "fixes": [
+    "polygon:0.9630,0.6365,0.5349,0.6101,0.5219,0.6080,0.3510,0.5955,0.0859,0.5698,0.0661,0.5691,0.0286,0.5642,0.0242,0.5597,0.0211,0.5521,0.0211,0.5424,0.0232,0.5299,0.0352,0.4833,0.0591,0.3979,0.0820,0.3243,0.0904,0.2875,0.1013,0.2549,0.1047,0.2503,0.1094,0.2476,0.3083,0.2469,0.4255,0.2503,0.5760,0.2594,0.7063,0.2719,0.7359,0.2760,0.7406,0.2747,0.7495,0.2753,0.7562,0.2788,0.7682,0.2788,0.8969,0.2976,0.9099,0.2983,0.9193,0.3010,0.9237,0.3056,0.9305,0.3340,0.9352,0.3771,0.9393,0.3958,0.9539,0.4819,0.9706,0.5924,0.9721,0.6069,0.9716,0.6243,0.9685,0.6319"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the cable's strain relief cut away by eye on a fine grid, the rest traced from the teacher's outline (polygon). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Svenskt kontorstangentbord, ljusgrått, 100 %"
+  },
+  {
+   "id": "apple-wireless-keyboard-swedish",
+   "photo": "photos/apple-wireless-keyboard-swedish.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple",
+    "nordic"
+   ],
+   "covers": "Apple Wireless Keyboard, Swedish (Å Ä Ö), white studio packshot at a steep angle",
+   "source": "https://www.flickr.com/photos/creative_tools/5077889553/",
+   "license": "CC BY 2.0",
+   "credit": "Creative Tools",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Apple Wireless Keyboard, svensk layout (Å Ä Ö)"
+  },
+  {
+   "id": "logitech-k835-norwegian",
+   "photo": "photos/logitech-k835-norwegian.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "nordic",
+    "logitech"
+   ],
+   "covers": "Logitech K835 TKL, Norwegian ISO (Å Ø Æ), grey top plate, on white",
+   "source": "https://commons.wikimedia.org/wiki/File:Logitech_K835_TKL_(Norwegian_layout)_(51253001971).png",
+   "license": "CC BY-SA 2.0",
+   "credit": "Daniel Aleksandersen from Norway",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Logitech K835 TKL, norsk layout"
+  },
+  {
+   "id": "raspberry-pi-keyboard-norwegian",
+   "photo": "photos/raspberry-pi-keyboard-norwegian.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "nordic",
+    "raspberry-pi"
+   ],
+   "covers": "official Raspberry Pi keyboard, Norwegian ISO, compact, with its box and a Raspberry Pi on a wooden table",
+   "source": "https://www.flickr.com/photos/aleksandersen/50888964576/",
+   "license": "CC BY-SA 2.0",
+   "credit": "Daniel Aleksandersen",
+   "fixes": [
+    "keep-box:0.0,0.49,1.0,1.0"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the box behind it cut off (keep-box). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Raspberry Pi-tangentbordet, norsk layout, med kartong och dator"
   }
  ],
  "wide": [
@@ -801,10 +1192,50 @@
    "fixes": [],
    "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
    "title_sv": "Magic Keyboard för iPad, i en butik"
+  },
+  {
+   "id": "kinesis-advantage-360",
+   "photo": "photos/kinesis-advantage-360.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "kinesis"
+   ],
+   "covers": "Kinesis Advantage360: contoured split board, two halves with palm pads and a cable between them, on white",
+   "source": "https://commons.wikimedia.org/wiki/File:Kinesis_Advantage_360_Wired.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "IrrationalBeing",
+   "fixes": [
+    "keep-box:0.0,0.2735,1.0,1.0"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the two cable plugs above the halves cut off at the top of the case (keep-box). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Kinesis Advantage360, konkavt och delat"
+  },
+  {
+   "id": "kinesis-advantage-kb500",
+   "photo": "photos/kinesis-advantage-kb500.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "kinesis"
+   ],
+   "covers": "Kinesis Advantage KB500: contoured one-piece ergonomic board, black, worn palm pads, on a wooden floor",
+   "source": "https://commons.wikimedia.org/wiki/File:Kinesis_Advantage_KB500USB-blk_2.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Mliu92",
+   "fixes": [
+    "keep-box:0.0,0.2006,1.0,1.0"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the cable and its ferrite above the case cut off (keep-box). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Kinesis Advantage, konkavt, på ett trägolv"
   }
  ],
  "removed": {
   "qwerty8-vignette": "the case's ends fade into the vignette: no outline to check",
-  "powerbook-angled-black": "the lid runs out of the frame at the top and left"
+  "powerbook-angled-black": "the lid runs out of the frame at the top and left",
+  "filco-majestouch-tkl": "the case's front-right corner runs out of the frame on the right",
+  "filco-majestouch-full": "the case's front-right corner runs out of the frame on the right",
+  "razer-blackwidow-no-keycaps": "the case's front edge runs out of the frame at the bottom left",
+  "hhkb-hybrid-type-s": "the case's left and right edges run out of the frame"
  }
 }
