@@ -102,15 +102,18 @@ void main(){g=q.xy;gl_Position=vp*vec4(q.xy*(place.w+q.z)+place.xy,place.z,1.);}
 
 const FLAT_FS = `#version 300 es
 precision highp float;
-in vec2 g;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;uniform vec4 tint,pool;uniform vec2 screen;out vec4 o;
+in vec2 g;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;uniform vec4 tint,pool;uniform vec3 wood;uniform vec2 screen;uniform float poolR;out vec4 o;
 void main(){
   if(mode==1){o=tint;return;}
-  // The table: the stage's lit colour, strongest under the mug and fading into the backdrop
-  // with no edge to see, as a product photo's seamless sweep (premultiplied).
-  // It also fades out before any edge of the canvas, so it never ends in a line there.
+  // The table: light oak with a fine grain (in millimetres, so it turns with the mug), lit
+  // brightest where the mug stands and running off into the backdrop with no edge to see, as a
+  // product photo's set; it also fades before any edge of the canvas (premultiplied).
   if(mode==2){
-    vec2 e=gl_FragCoord.xy/screen;float edge=smoothstep(0.,.2,min(min(e.x,1.-e.x),min(e.y,1.-e.y)));
-    float a=pool.a*edge*(1.-smoothstep(.15,1.,length(g)));o=vec4(pool.rgb*a,a);return;}
+    vec2 w=g*poolR;float r=length(g);
+    float grain=.045*sin(w.x*1.05+2.2*sin(w.y*.045))+.025*sin(w.x*3.1+w.y*.12)+.015*sin(w.x*7.3);
+    vec3 c=mix(pool.rgb,wood,smoothstep(.05,.6,r))*(1.+grain);
+    vec2 e=gl_FragCoord.xy/screen;float edge=smoothstep(0.,.18,min(min(e.x,1.-e.x),min(e.y,1.-e.y)));
+    float a=pool.a*edge*(1.-smoothstep(.5,1.,r));o=vec4(c*a,a);return;}
   float r=length(g)*extent;
   float a=texture(shadow,g*.5+.5).r*.2+.32*(1.-smoothstep(baseR*.55,baseR*1.2,r));
   a*=1.-smoothstep(.75,1.,length(g));
@@ -118,15 +121,16 @@ void main(){
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 // Staged like a product photo: the mug a little smaller in the frame (FRAME: half the view's
-// height as a share of the mug's size), standing in a pool of the stage's light POOL times its
-// shadow's reach across, that fades into the backdrop the page draws behind the canvas.
-const FRAME = 0.8, POOL = 1.8;
+// height as a share of the mug's size), on a light oak table POOL times its shadow's reach
+// across (WOOD, sRGB; lighter where the mug stands), that runs off into the backdrop the page
+// draws behind the canvas.
+const FRAME = 0.8, POOL = 3, WOOD = [0.86, 0.77, 0.64];
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
 export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   // The pool's colour: the stage's lit centre (style.css --stage-hi), at most this opaque.
   const hi = getComputedStyle(canvas).getPropertyValue("--stage-hi").trim() || "#fffaf2";
-  const pool = [...hexToSrgb(hi), 0.9];
+  const pool = [...hexToSrgb(hi), 1];
   const gl = canvas.getContext("webgl2", { antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: false });
   if (!gl) throw new Error("WebGL 2 saknas");
   // Shaders compile in the background (KHR_parallel_shader_compile): nothing asks for the
@@ -180,7 +184,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND);
       gl.uniform1i(f.mode, 2);
       gl.uniform4f(f.place, 0, 0, 0, mug.extent * POOL);
-      gl.uniform4f(f.pool, ...pool); gl.uniform2f(f.screen, w, h);
+      gl.uniform4f(f.pool, ...pool); gl.uniform3f(f.wood, ...WOOD); gl.uniform2f(f.screen, w, h); gl.uniform1f(f.poolR, mug.extent * POOL);
       gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.uniform1i(f.mode, 0);
       gl.uniform4f(f.place, 0, 0, 0, mug.extent);
