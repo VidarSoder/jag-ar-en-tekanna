@@ -138,9 +138,26 @@ def page_crop_grid(m, n, dev, gen, jitter=True):
     return torch.stack([gx, gy], -1), box, half, has
 
 
-def augment(images, masks, gen, paste_prob=0.5, occlude_share=0.0, page_crop=0.0):
+def shade(x, gen, share):
+    """Hard side light on that share of the batch: the photo darkened towards one side (any
+    direction, down to 20-60 % of its brightness over a soft edge), the mask left as it was, so
+    a cup's own shaded part (a handle's underside, a base in shadow) stays cup. The large cut-outs
+    dropped exactly those parts (mustard-tall, diner-dark in the gold set)."""
+    n, dev, size = x.shape[0], x.device, x.shape[-1]
+    rand = lambda *shape: torch.rand(*shape, device=dev, generator=gen)  # noqa: E731
+    yy, xx = torch.meshgrid(torch.linspace(0, 1, size, device=dev), torch.linspace(0, 1, size, device=dev), indexing="ij")
+    a = rand(n, 1, 1) * 2 * math.pi
+    t = (xx - 0.5) * torch.cos(a) + (yy - 0.5) * torch.sin(a) + 0.5
+    ramp = ((t - (0.35 + 0.3 * rand(n, 1, 1))) / (0.1 + 0.3 * rand(n, 1, 1))).clamp(0, 1)
+    dark = 0.2 + 0.4 * rand(n, 1, 1)
+    pick = (rand(n, 1, 1) < share).float()
+    return x * (1 - pick * (1 - dark) * ramp).unsqueeze(1)
+
+
+def augment(images, masks, gen, paste_prob=0.5, occlude_share=0.0, page_crop=0.0, shade_share=0.0):
     """images uint8 N×3×PREP×PREP, masks bool N×1×PREP×PREP, on the GPU -> float batch at INPUT.
-    page_crop: that share framed as the page's second pass frames a cup (page_crop_grid)."""
+    page_crop: that share framed as the page's second pass frames a cup (page_crop_grid);
+    shade_share: that share under hard side light (shade)."""
     n, dev = images.shape[0], images.device
     x, m = images.float() / 255, masks.float()
     # random scale and crop via an affine grid (zoom 0.75–1.25, shift, small rotation)
@@ -163,6 +180,8 @@ def augment(images, masks, gen, paste_prob=0.5, occlude_share=0.0, page_crop=0.0
     x = paste * (x * soft + bg * (1 - soft)) + (1 - paste) * x
     if occlude_share:
         x, m = occlude(x, m, gen, occlude_share)
+    if shade_share:
+        x = shade(x, gen, shade_share)
     # colour jitter: brightness, contrast, saturation, a colour cast
     b = 0.75 + 0.5 * torch.rand(n, 1, 1, 1, device=dev, generator=gen)
     c = 0.7 + 0.6 * torch.rand(n, 1, 1, 1, device=dev, generator=gen)
@@ -344,6 +363,7 @@ def main():
                     "GPU (for a card with little memory, e.g. 12 GB, or a larger --max-synth); the gold and held-out sets stay on the GPU")
     ap.add_argument("--resample-every", type=int, default=0, help="every this many steps, a new sample of --max-synth synthetic "
                     "photos from all of them (the held-out ones never), so a long run sees them all at the same memory")
+    ap.add_argument("--shade", type=float, default=0.0, help="share of each batch under hard side light (shade(): one side darkened, the mask kept)")
     ap.add_argument("--amp", action="store_true", help="on CUDA, the forward pass in bfloat16 (autocast): faster on NVIDIA cards; ignored elsewhere")
     ap.add_argument("--occlude", type=float, default=0.0, help="share of each batch with something painted in front of the mug")
     ap.add_argument("--init", default="", help="start from this run's weights (runs/<name>/model-last.pt if it kept them, else model.pt)")
@@ -468,10 +488,10 @@ def main():
             simages = smasks = None
             simages, smasks = load_sample((step - 1) // args.resample_every)
         idx = torch.randint(0, images.shape[0], (args.batch - n_synth,), device=dev, generator=gen)
-        x, m = augment(take(images, idx), take(masks, idx), gen, occlude_share=args.occlude, page_crop=args.page_crop)
+        x, m = augment(take(images, idx), take(masks, idx), gen, occlude_share=args.occlude, page_crop=args.page_crop, shade_share=args.shade)
         if n_synth:
             sidx = torch.randint(0, simages.shape[0], (n_synth,), device=dev, generator=gen)
-            xs, ms = augment(take(simages, sidx), take(smasks, sidx), gen, paste_prob=0, occlude_share=args.occlude, page_crop=args.page_crop)
+            xs, ms = augment(take(simages, sidx), take(smasks, sidx), gen, paste_prob=0, occlude_share=args.occlude, page_crop=args.page_crop, shade_share=args.shade)
             x, m = torch.cat([x, xs]), torch.cat([m, ms])
         with amp:
             out = net(x.contiguous(memory_format=layout))
