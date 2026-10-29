@@ -113,7 +113,7 @@ void main(){
     // Grain: a few waves across the boards, bent by slow ones along them; each fades out where it
     // gets finer than about two pixels (fwidth), so far off the wood goes plain rather than stripy.
     float px=fwidth(w.x),u=w.x+3.*sin(w.y*.031)+1.2*sin(w.y*.11+w.x*.02);
-    float grain=.03*sin(u*.9)*(1.-smoothstep(.8,2.,px*.9))+.018*sin(u*2.6+sin(w.y*.07))*(1.-smoothstep(.8,2.,px*2.6))+.01*sin(u*6.1)*(1.-smoothstep(.8,2.,px*6.1));
+    float grain=.018*sin(u*.9)*(1.-smoothstep(.8,2.,px*.9))+.011*sin(u*2.6+sin(w.y*.07))*(1.-smoothstep(.8,2.,px*2.6))+.006*sin(u*6.1)*(1.-smoothstep(.8,2.,px*6.1));
     vec3 c=mix(pool.rgb,wood,smoothstep(.05,.6,r))*(1.+grain);
     vec2 e=gl_FragCoord.xy/screen;float edge=smoothstep(0.,.18,min(min(e.x,1.-e.x),min(e.y,1.-e.y)));
     float a=pool.a*edge*(1.-smoothstep(.5,1.,r));o=vec4(c*a,a);return;}
