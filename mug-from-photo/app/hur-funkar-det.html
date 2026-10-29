@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="src/style.css">
 <link rel="stylesheet" href="src/about.css">
 <script>document.documentElement.classList.add("js")</script>
-<script type="application/json" id="numbers" data-made="2026-10-29T07:20:13.468Z">{"model":{"run":"v5-occlude","input":256,"parameters":201377,"bytes":805508},"training":{"steps":1500,"batch":32,"learningRate":0.001,"realPhotos":376,"syntheticPhotos":3807,"syntheticShare":0.5,"realPasses":64,"syntheticPasses":6.3,"seconds":2558,"device":"mps","goldIou":0.9591},"labels":{"commons":{"all":627,"accepted":269,"rejected":357},"lvis":{"all":237,"accepted":92,"rejected":145},"openverse":{"all":295,"accepted":66,"rejected":228}},"pool":{"real":427,"synthetic":46592},"readingRun":"reading-r1","reading":[{"run":"reading-r1","steps":null,"batch":null,"scenes":null,"init":null,"seconds":8401.864,"tilt":3.14,"profile":0.0946,"above":3,"aboveOf":3},{"run":"reading-r2","steps":12000,"batch":48,"scenes":5949,"init":null,"seconds":14469,"tilt":3.6,"profile":0.1672,"above":3,"aboveOf":3},{"run":"reading-r3","steps":8000,"batch":48,"scenes":9491,"init":null,"seconds":6526,"tilt":4.91,"profile":0.1014,"above":3,"aboveOf":3},{"run":"reading-r4","steps":4000,"batch":48,"scenes":9507,"init":"reading-r1","seconds":3178,"tilt":5.47,"profile":0.0889,"above":3,"aboveOf":3},{"run":"reading-r5","steps":4000,"batch":48,"scenes":9495,"init":"reading-r1","seconds":3134,"tilt":2.71,"profile":0.0713,"above":3,"aboveOf":3}],"variants":[{"series":"app","label":"Appen idag: utskärningsmodellen, sedan passningen","read":24,"of":25,"iou":0.8656},{"series":"cutout:cutouts-v1-pipeline","label":"Utskärningsmodell v1-pipeline, sedan passningen","read":21,"of":25,"iou":0.7794},{"series":"cutout:cutouts-v2a-synth","label":"Utskärningsmodell v2a-synth, sedan passningen","read":21,"of":25,"iou":0.7838},{"series":"cutout:cutouts-v2b-reviewed","label":"Utskärningsmodell v2b-reviewed, sedan passningen","read":21,"of":25,"iou":0.7722},{"series":"cutout:cutouts-v4","label":"Utskärningsmodell v4, sedan passningen","read":16,"of":25,"iou":0.5945},{"series":"hint:reading-r1±8:cutout:cutouts-v1-pipeline","label":"Utskärning v1-pipeline, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":21,"of":25,"iou":0.7815},{"series":"fit-on-gold-cutout","label":"Passningen på facitmasken","read":24,"of":25,"iou":0.9132},{"series":"hint:reading-r1±8:fit-on-gold-cutout","label":"Facitmasken, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":24,"of":25,"iou":0.915},{"series":"reading:reading-r1:gold","label":"Facitmasken, läsmodellen reading-r1 ensam (ingen passning)","read":24,"of":25,"iou":0.7266},{"series":"full","label":"Utan modell: egna utskärningar efter färg och kanter","read":12,"of":25,"iou":0.4066}],"reviews":{"count":1460,"model":"DeepSeek v4.1 flash"},"steps":{"example":{"id":"metal-handle-right","label":"Metallmugg, handtag till höger","credit":"upphovsperson anges inte på Commons","license":"CC BY 4.0","source":"https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-1).jpg"},"photo":{"original":[960,1019],"read":[482,512]},"cutout":{"pixels":73653,"of":246784},"shape":{"tiltDeg":10.6,"profilePoints":16,"fitRms":0.0088},"handle":{"kind":"ear","points":6},"model":{"triangles":36024,"sizeMm":{"x":80,"y":64.8,"z":66.5}}},"backbone":{"name":"MobileNetV3-Small","weights":"IMAGENET1K_V1","recipe":"https://github.com/pytorch/vision/tree/main/references/classification#mobilenetv3-large--small","original":{"parameters":2542856,"fileMB":9.829,"gflops":0.057,"classes":1000,"input":224,"imagenetTop1":67.668,"stages":13},"cutout":{"parameters":204105,"encoderParameters":190520,"decoderParameters":13585,"stagesKept":9,"input":256,"outputs":"one value per pixel: mug or not"}},"tokens":{"since":"2026-10-26","requests":6927,"fresh":21023663,"reread":1902841182,"written":9269457,"thinking":6357194,"total":1933134302,"models":[{"id":"claude-opus-5-5","name":"Claude Opus 5.5","requests":4759,"fresh":18682349,"reread":1898608127,"written":4415929,"thinking":1650800,"total":1921706405},{"id":"deepseek-v4.1-flash","name":"DeepSeek v4.1 flash","requests":2128,"fresh":1919326,"reread":720128,"written":4816153,"thinking":4691824,"total":7455607},{"id":"claude-sonnet-5-5","name":"Claude Sonnet 5.5","requests":40,"fresh":421988,"reread":3512927,"written":37375,"thinking":14570,"total":3972290}],"tasks":[{"name":"Granska masker","requests":1526,"total":6655715},{"name":"Sålla nya foton","requests":593,"total":759302},{"name":"Prov av uppkopplingen","requests":8,"total":36265},{"name":"Skriva sökfrågor","requests":1,"total":4325}]},"gold":{"photos":25,"wide":25,"rig":23,"meshes":5},"results":{"read":25,"of":25,"iou":0.9436,"ms":8349},"climb":[{"date":"2026-10-26","iou":0.8656,"label":"Första versionen"},{"date":"2026-10-27","iou":0.8668,"label":"Skymda rader räknas bort"},{"date":"2026-10-27","iou":0.9035,"label":"Hack i botten räknas bort"},{"date":"2026-10-27","iou":0.9353,"label":"Koppsax-5 ser förbi saker framför"},{"date":"2026-10-28","iou":0.9398,"label":"Axeln från handtagets hål"},{"date":"2026-10-28","iou":0.9424,"label":"Rundad botten i stället för fot"},{"date":"2026-10-28","iou":0.9429,"label":"Handtaget mäts längs hela sin längd"},{"date":"2026-10-28","iou":0.9436,"label":""}],"wide":{"read":20,"of":25,"iou":0.668},"rig":{"read":15,"of":16,"refused":3,"refusals":3},"sizes":{"code":{"raw":311510,"gz":112440},"model":{"raw":811355,"gz":756729},"reading":{"raw":2164526,"gz":1990190},"fonts":{"raw":38800,"gz":38844},"examples":{"raw":965836,"gz":966010}}}</script>
+<script type="application/json" id="numbers" data-made="2026-10-29T07:21:41.801Z">{"model":{"run":"v5-occlude","input":256,"parameters":201377,"bytes":805508},"training":{"steps":1500,"batch":32,"learningRate":0.001,"realPhotos":376,"syntheticPhotos":3807,"syntheticShare":0.5,"realPasses":64,"syntheticPasses":6.3,"seconds":2558,"device":"mps","goldIou":0.9591},"labels":{"commons":{"all":627,"accepted":269,"rejected":357},"lvis":{"all":237,"accepted":92,"rejected":145},"openverse":{"all":295,"accepted":66,"rejected":228}},"pool":{"real":4462,"synthetic":46592},"teachers":{"commons":{"all":627,"accepted":269},"openverse":{"all":295,"accepted":66},"lvis":{"all":237,"accepted":92},"mugdata":{"all":7513,"accepted":2729},"openimages":{"all":2016,"accepted":1302}},"readingRun":"reading-r1","reading":[{"run":"reading-r1","steps":null,"batch":null,"scenes":null,"init":null,"seconds":8401.864,"tilt":3.14,"profile":0.0946,"above":3,"aboveOf":3},{"run":"reading-r2","steps":12000,"batch":48,"scenes":5949,"init":null,"seconds":14469,"tilt":3.6,"profile":0.1672,"above":3,"aboveOf":3},{"run":"reading-r3","steps":8000,"batch":48,"scenes":9491,"init":null,"seconds":6526,"tilt":4.91,"profile":0.1014,"above":3,"aboveOf":3},{"run":"reading-r4","steps":4000,"batch":48,"scenes":9507,"init":"reading-r1","seconds":3178,"tilt":5.47,"profile":0.0889,"above":3,"aboveOf":3},{"run":"reading-r5","steps":4000,"batch":48,"scenes":9495,"init":"reading-r1","seconds":3134,"tilt":2.71,"profile":0.0713,"above":3,"aboveOf":3}],"variants":[{"series":"app","label":"Appen idag: utskärningsmodellen, sedan passningen","read":24,"of":25,"iou":0.8656},{"series":"cutout:cutouts-v1-pipeline","label":"Utskärningsmodell v1-pipeline, sedan passningen","read":21,"of":25,"iou":0.7794},{"series":"cutout:cutouts-v2a-synth","label":"Utskärningsmodell v2a-synth, sedan passningen","read":21,"of":25,"iou":0.7838},{"series":"cutout:cutouts-v2b-reviewed","label":"Utskärningsmodell v2b-reviewed, sedan passningen","read":21,"of":25,"iou":0.7722},{"series":"cutout:cutouts-v4","label":"Utskärningsmodell v4, sedan passningen","read":16,"of":25,"iou":0.5945},{"series":"hint:reading-r1±8:cutout:cutouts-v1-pipeline","label":"Utskärning v1-pipeline, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":21,"of":25,"iou":0.7815},{"series":"fit-on-gold-cutout","label":"Passningen på facitmasken","read":24,"of":25,"iou":0.9132},{"series":"hint:reading-r1±8:fit-on-gold-cutout","label":"Facitmasken, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":24,"of":25,"iou":0.915},{"series":"reading:reading-r1:gold","label":"Facitmasken, läsmodellen reading-r1 ensam (ingen passning)","read":24,"of":25,"iou":0.7266},{"series":"full","label":"Utan modell: egna utskärningar efter färg och kanter","read":12,"of":25,"iou":0.4066}],"reviews":{"count":1460,"model":"DeepSeek v4.1 flash"},"steps":{"example":{"id":"metal-handle-right","label":"Metallmugg, handtag till höger","credit":"upphovsperson anges inte på Commons","license":"CC BY 4.0","source":"https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-1).jpg"},"photo":{"original":[960,1019],"read":[482,512]},"cutout":{"pixels":73653,"of":246784},"shape":{"tiltDeg":10.6,"profilePoints":16,"fitRms":0.0088},"handle":{"kind":"ear","points":6},"model":{"triangles":36024,"sizeMm":{"x":80,"y":64.8,"z":66.5}}},"backbone":{"name":"MobileNetV3-Small","weights":"IMAGENET1K_V1","recipe":"https://github.com/pytorch/vision/tree/main/references/classification#mobilenetv3-large--small","original":{"parameters":2542856,"fileMB":9.829,"gflops":0.057,"classes":1000,"input":224,"imagenetTop1":67.668,"stages":13},"cutout":{"parameters":204105,"encoderParameters":190520,"decoderParameters":13585,"stagesKept":9,"input":256,"outputs":"one value per pixel: mug or not"}},"tokens":{"since":"2026-10-26","requests":6941,"fresh":21043416,"reread":1910206692,"written":9280502,"thinking":6361332,"total":1940530610,"models":[{"id":"claude-opus-5-5","name":"Claude Opus 5.5","requests":4773,"fresh":18702102,"reread":1905973637,"written":4426974,"thinking":1654938,"total":1929102713},{"id":"deepseek-v4.1-flash","name":"DeepSeek v4.1 flash","requests":2128,"fresh":1919326,"reread":720128,"written":4816153,"thinking":4691824,"total":7455607},{"id":"claude-sonnet-5-5","name":"Claude Sonnet 5.5","requests":40,"fresh":421988,"reread":3512927,"written":37375,"thinking":14570,"total":3972290}],"tasks":[{"name":"Granska masker","requests":1526,"total":6655715},{"name":"Sålla nya foton","requests":593,"total":759302},{"name":"Prov av uppkopplingen","requests":8,"total":36265},{"name":"Skriva sökfrågor","requests":1,"total":4325}]},"gold":{"photos":25,"wide":25,"rig":23,"meshes":5},"results":{"read":25,"of":25,"iou":0.9436,"ms":8349},"climb":[{"date":"2026-10-26","iou":0.8656,"label":"Första versionen"},{"date":"2026-10-27","iou":0.8668,"label":"Skymda rader räknas bort"},{"date":"2026-10-27","iou":0.9035,"label":"Hack i botten räknas bort"},{"date":"2026-10-27","iou":0.9353,"label":"Koppsax-5 ser förbi saker framför"},{"date":"2026-10-28","iou":0.9398,"label":"Axeln från handtagets hål"},{"date":"2026-10-28","iou":0.9424,"label":"Rundad botten i stället för fot"},{"date":"2026-10-28","iou":0.9429,"label":"Handtaget mäts längs hela sin längd"},{"date":"2026-10-28","iou":0.9436,"label":""}],"wide":{"read":20,"of":25,"iou":0.668},"rig":{"read":15,"of":16,"refused":3,"refusals":3},"sizes":{"code":{"raw":311510,"gz":112440},"model":{"raw":811355,"gz":756729},"reading":{"raw":2164526,"gz":1990190},"fonts":{"raw":38800,"gz":38844},"examples":{"raw":965836,"gz":966010}}}</script>
 </head>
 <body class="about">
 <header class="top">
@@ -52,7 +52,7 @@
     <h1>Från ett foto till en 3D-kopp på ett par sekunder, utan att fotot lämnar datorn.</h1>
     <p class="lede">Allt sker i webbläsaren: en liten tränad modell skär ut koppen, en passning läser formen och vinkeln, och koppen byggs och ritas i 3D med fotots tryck runt om.</p>
     <div class="stats">
-      <div class="stat"><b><span class="odo"><span class="sr">427</span><span aria-hidden="true"><span class="dg" style="--i:14;--k:0"><span class="ph">4</span><span class="st">0
+      <div class="stat"><b><span class="odo"><span class="sr">4 462</span><span aria-hidden="true"><span class="dg" style="--i:14;--k:0"><span class="ph">4</span><span class="st">0
 1
 2
 3
@@ -71,7 +71,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:12;--k:1"><span class="ph">2</span><span class="st">0
+9</span></span> <span class="dg" style="--i:14;--k:1"><span class="ph">4</span><span class="st">0
 1
 2
 3
@@ -90,7 +90,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:17;--k:2"><span class="ph">7</span><span class="st">0
+9</span></span><span class="dg" style="--i:16;--k:2"><span class="ph">6</span><span class="st">0
 1
 2
 3
@@ -109,7 +109,26 @@
 6
 7
 8
-9</span></span></span></span></b><span>riktiga foton med granskade masker</span></div>
+9</span></span><span class="dg" style="--i:12;--k:3"><span class="ph">2</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span></span></span></b><span>riktiga foton med kontrollerade masker</span></div>
       <div class="stat"><b><span class="odo"><span class="sr">46 592</span><span aria-hidden="true"><span class="dg" style="--i:14;--k:0"><span class="ph">4</span><span class="st">0
 1
 2
@@ -354,7 +373,7 @@
   <section class="part p2">
     <header class="chapter c2 reveal" id="sa-tranas-den"><span class="big">2</span><div><p class="kicker">Del 2 av 3</p><h2>Så tränas den</h2><p>Två små modeller lär sig av riktiga foton och av tusentals renderade koppar där svaret är känt.</p></div></header>
     <h3>Vad den lär sig av</h3>
-    <div class="stack reveal" role="img" aria-label="riktiga foton med granskade masker: 427, renderade foton med exakta masker: 46 592"><div class="segments"><span class="seg s0" style="width:0.91%"></span><span class="seg s1" style="width:99.09%"></span></div><ul class="legend"><li><i class="s0"></i><b><span class="odo"><span class="sr">427</span><span aria-hidden="true"><span class="dg" style="--i:14;--k:0"><span class="ph">4</span><span class="st">0
+    <div class="stack reveal" role="img" aria-label="riktiga foton med kontrollerade masker: 4 462, renderade foton med exakta masker: 46 592"><div class="segments"><span class="seg s0" style="width:8.74%"></span><span class="seg s1" style="width:91.26%"></span></div><ul class="legend"><li><i class="s0"></i><b><span class="odo"><span class="sr">4 462</span><span aria-hidden="true"><span class="dg" style="--i:14;--k:0"><span class="ph">4</span><span class="st">0
 1
 2
 3
@@ -373,7 +392,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:12;--k:1"><span class="ph">2</span><span class="st">0
+9</span></span> <span class="dg" style="--i:14;--k:1"><span class="ph">4</span><span class="st">0
 1
 2
 3
@@ -392,7 +411,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:17;--k:2"><span class="ph">7</span><span class="st">0
+9</span></span><span class="dg" style="--i:16;--k:2"><span class="ph">6</span><span class="st">0
 1
 2
 3
@@ -411,7 +430,26 @@
 6
 7
 8
-9</span></span></span></span></b> riktiga foton med granskade masker</li><li><i class="s1"></i><b><span class="odo"><span class="sr">46 592</span><span aria-hidden="true"><span class="dg" style="--i:14;--k:0"><span class="ph">4</span><span class="st">0
+9</span></span><span class="dg" style="--i:12;--k:3"><span class="ph">2</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span></span></span></b> riktiga foton med kontrollerade masker</li><li><i class="s1"></i><b><span class="odo"><span class="sr">46 592</span><span aria-hidden="true"><span class="dg" style="--i:14;--k:0"><span class="ph">4</span><span class="st">0
 1
 2
 3
@@ -508,12 +546,164 @@
 8
 9</span></span></span></span></b> renderade foton med exakta masker</li></ul></div>
     <div class="flow reveal" aria-label="Så blir ett riktigt foto en träningsbild">
-      <div><b>Foto</b><span>fri licens, från Commons, Openverse, LVIS</span></div>
-      <div><b>Lärare</b><span>en stor modell ritar masken</span></div>
-      <div><b>Granskare</b><span>DeepSeek v4.1 flash säger ja eller nej (1 460 granskningar)</span></div>
+      <div><b>Foto</b><span>med licens, från Commons, Openverse, LVIS, COCO, Open Images m.fl.</span></div>
+      <div><b>Två lärare</b><span>SAM 3 och BiRefNet ritar masken var för sig</span></div>
+      <div><b>Kontroll</b><span>de ska vara överens, och vår läsare ska se en kopp i masken</span></div>
       <div><b>Träning</b><span>bara godkända bilder</span></div>
     </div>
-    <div class="bars"><div class="bar reveal"><span class="label">Wikimedia Commons<small>627 prövade</small></span><span class="track"><span class="fill" style="width:100.0%"></span></span><b><span class="odo"><span class="sr">269</span><span aria-hidden="true"><span class="dg" style="--i:12;--k:0"><span class="ph">2</span><span class="st">0
+    <div class="bars"><div class="bar reveal"><span class="label">COCO, PD12M, ABO m.fl.<small>7 513 prövade</small></span><span class="track"><span class="fill" style="width:100.0%"></span></span><b><span class="odo"><span class="sr">2 729</span><span aria-hidden="true"><span class="dg" style="--i:12;--k:0"><span class="ph">2</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span> <span class="dg" style="--i:17;--k:1"><span class="ph">7</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span><span class="dg" style="--i:12;--k:2"><span class="ph">2</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span><span class="dg" style="--i:19;--k:3"><span class="ph">9</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span></span></span></b></div><div class="bar reveal"><span class="label">Open Images<small>2 016 prövade</small></span><span class="track"><span class="fill" style="width:47.7%"></span></span><b><span class="odo"><span class="sr">1 302</span><span aria-hidden="true"><span class="dg" style="--i:11;--k:0"><span class="ph">1</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span> <span class="dg" style="--i:13;--k:1"><span class="ph">3</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span><span class="dg" style="--i:10;--k:2"><span class="ph">0</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span><span class="dg" style="--i:12;--k:3"><span class="ph">2</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span></span></span></b></div><div class="bar reveal"><span class="label">Wikimedia Commons<small>627 prövade</small></span><span class="track"><span class="fill" style="width:9.9%"></span></span><b><span class="odo"><span class="sr">269</span><span aria-hidden="true"><span class="dg" style="--i:12;--k:0"><span class="ph">2</span><span class="st">0
 1
 2
 3
@@ -570,45 +760,7 @@
 6
 7
 8
-9</span></span></span></span></b></div><div class="bar reveal"><span class="label">Openverse<small>295 prövade</small></span><span class="track"><span class="fill" style="width:24.5%"></span></span><b><span class="odo"><span class="sr">66</span><span aria-hidden="true"><span class="dg" style="--i:16;--k:0"><span class="ph">6</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span><span class="dg" style="--i:16;--k:1"><span class="ph">6</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span></span></span></b></div><div class="bar reveal"><span class="label">LVIS<small>237 prövade</small></span><span class="track"><span class="fill" style="width:34.2%"></span></span><b><span class="odo"><span class="sr">92</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
+9</span></span></span></span></b></div><div class="bar reveal"><span class="label">LVIS<small>237 prövade</small></span><span class="track"><span class="fill" style="width:3.4%"></span></span><b><span class="odo"><span class="sr">92</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -628,6 +780,44 @@
 7
 8
 9</span></span><span class="dg" style="--i:12;--k:1"><span class="ph">2</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span></span></span></b></div><div class="bar reveal"><span class="label">Openverse<small>295 prövade</small></span><span class="track"><span class="fill" style="width:2.4%"></span></span><b><span class="odo"><span class="sr">66</span><span aria-hidden="true"><span class="dg" style="--i:16;--k:0"><span class="ph">6</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span><span class="dg" style="--i:16;--k:1"><span class="ph">6</span><span class="st">0
 1
 2
 3
@@ -940,7 +1130,8 @@
 8
 9</span></span> min</span></span></b><span>träningstid på MPS</span></div>
     </div>
-    <h3>Koppkik, läsmodellen</h3>
+    <p class="note">Koppsax-5 tränades på ett tidigare, mindre urval: masker från en lärare, granskade av en språkmodell. Versionerna som tränas nu lär sig av hela poolen ovan, och några också av handtagets egna pixlar. En ny version tas in först när den slår den här på alla våra test.</p>
+    <h3>Koppkik-1, läsmodellen i appen <small class="run">reading-r1</small></h3>
     <p>Koppkik gissar kamerans vinkel och koppens form i ett svep, så att passningen bara behöver putsa. Den lär sig ur de renderade fotona, där svaret är exakt, och prövas på foton av koppar som skannats i 3D, där både vinkel och form är uppmätta.</p>
     <p class="note">Två mått per version, och kortare stapel är bättre. <b>Vinkel</b>: hur många grader gissningen av kamerans vinkel missar, i snitt. <b>Form</b>: hur mycket koppens kontur, radien från botten till kanten, avviker från den skannade, i snitt.</p>
     <div class="bars"><div class="pair reveal in"><span class="label">Koppkik-1 <em>i appen</em><small>2,3 h träning</small></span><div class="two"><span class="what">Vinkel</span><span class="track"><span class="fill" style="width:57.4%"></span></span><b><span class="odo"><span class="sr">±3,1°</span><span aria-hidden="true">±<span class="dg" style="--i:13;--k:0"><span class="ph">3</span><span class="st">0
@@ -2691,9 +2882,9 @@
 9</span></span> kB</span></span></b> typsnitt</li></ul></div>
     <p class="note">Komprimerat, 2 830 kB allt som behövs för att göra en kopp. Exempelfotona (943 kB) laddas bara när du klickar på dem.</p>
     <h3 id="tokens">Vad det har kostat i tokens</h3>
-    <p>Varje anrop till en språkmodell bokförs med exakt de siffror leverantören skickade tillbaka, i en hashkedjad liggare som bara kan växa. Inget är uppskattat. Från 26 oktober 2026 till 29 oktober 2026 kl. 08:20:</p>
+    <p>Varje anrop till en språkmodell bokförs med exakt de siffror leverantören skickade tillbaka, i en hashkedjad liggare som bara kan växa. Inget är uppskattat. Från 26 oktober 2026 till 29 oktober 2026 kl. 08:21:</p>
     <div class="stats">
-      <div class="stat"><b><span class="odo"><span class="sr">1 933,1 milj.</span><span aria-hidden="true"><span class="dg" style="--i:11;--k:0"><span class="ph">1</span><span class="st">0
+      <div class="stat"><b><span class="odo"><span class="sr">1 940,5 milj.</span><span aria-hidden="true"><span class="dg" style="--i:11;--k:0"><span class="ph">1</span><span class="st">0
 1
 2
 3
@@ -2731,7 +2922,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:13;--k:2"><span class="ph">3</span><span class="st">0
+9</span></span><span class="dg" style="--i:14;--k:2"><span class="ph">4</span><span class="st">0
 1
 2
 3
@@ -2750,7 +2941,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:13;--k:3"><span class="ph">3</span><span class="st">0
+9</span></span><span class="dg" style="--i:10;--k:3"><span class="ph">0</span><span class="st">0
 1
 2
 3
@@ -2769,7 +2960,7 @@
 6
 7
 8
-9</span></span>,<span class="dg" style="--i:11;--k:4"><span class="ph">1</span><span class="st">0
+9</span></span>,<span class="dg" style="--i:15;--k:4"><span class="ph">5</span><span class="st">0
 1
 2
 3
@@ -2789,7 +2980,7 @@
 7
 8
 9</span></span> milj.</span></span></b><span>tokens totalt</span></div>
-      <div class="stat"><b><span class="odo"><span class="sr">6 927</span><span aria-hidden="true"><span class="dg" style="--i:16;--k:0"><span class="ph">6</span><span class="st">0
+      <div class="stat"><b><span class="odo"><span class="sr">6 941</span><span aria-hidden="true"><span class="dg" style="--i:16;--k:0"><span class="ph">6</span><span class="st">0
 1
 2
 3
@@ -2827,85 +3018,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:12;--k:2"><span class="ph">2</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span><span class="dg" style="--i:17;--k:3"><span class="ph">7</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span></span></span></b><span>anrop</span></div>
-    </div>
-    <div class="bars"><div class="bar reveal"><span class="label">Claude Opus 5.5<small>Skrev appen, träningen och den här sidan, 4 759 anrop</small></span><span class="track"><span class="fill" style="width:100.0%"></span></span><b><span class="odo"><span class="sr">1 921,7 milj.</span><span aria-hidden="true"><span class="dg" style="--i:11;--k:0"><span class="ph">1</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span> <span class="dg" style="--i:19;--k:1"><span class="ph">9</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span><span class="dg" style="--i:12;--k:2"><span class="ph">2</span><span class="st">0
+9</span></span><span class="dg" style="--i:14;--k:2"><span class="ph">4</span><span class="st">0
 1
 2
 3
@@ -2943,7 +3056,85 @@
 6
 7
 8
-9</span></span>,<span class="dg" style="--i:17;--k:4"><span class="ph">7</span><span class="st">0
+9</span></span></span></span></b><span>anrop</span></div>
+    </div>
+    <div class="bars"><div class="bar reveal"><span class="label">Claude Opus 5.5<small>Skrev appen, träningen och den här sidan, 4 773 anrop</small></span><span class="track"><span class="fill" style="width:100.0%"></span></span><b><span class="odo"><span class="sr">1 929,1 milj.</span><span aria-hidden="true"><span class="dg" style="--i:11;--k:0"><span class="ph">1</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span> <span class="dg" style="--i:19;--k:1"><span class="ph">9</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span><span class="dg" style="--i:12;--k:2"><span class="ph">2</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span><span class="dg" style="--i:19;--k:3"><span class="ph">9</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span>,<span class="dg" style="--i:11;--k:4"><span class="ph">1</span><span class="st">0
 1
 2
 3
@@ -3044,7 +3235,7 @@
     <table>
       <tr><th scope="col">Slag</th><th scope="col">Tokens</th></tr>
       <tr><th scope="row">Nytt in (frågor, filer, svar från verktyg)</th><td>18,7 milj.</td></tr>
-      <tr><th scope="row">Återläst ur cachen</th><td>1 898,6 milj.</td></tr>
+      <tr><th scope="row">Återläst ur cachen</th><td>1 906,0 milj.</td></tr>
       <tr><th scope="row">Skrivet (kod, text, verktygsanrop)</th><td>4,4 milj.</td></tr>
       <tr><th scope="row">– varav tänkande</th><td>1,7 milj.</td></tr>
     </table>

@@ -78,6 +78,11 @@ export function compute() {
   const real = run.trainingPhotos, synth = run.syntheticPhotos ?? 0;
   const labels = jsonl(join(TRAINING, "labels.jsonl"));
   const count = (source, status) => labels.filter((r) => r.source === source && (!status || r.status === status)).length;
+  // The label pool the cut-out models train on now: two teachers per photo (SAM 3 and
+  // BiRefNet-lite), kept where they agree and the reader sees a cup (labels-teachers.jsonl).
+  const teach = jsonl(join(TRAINING, "labels-teachers.jsonl")).filter((r) => r.status === "accepted");
+  const tried = existsSync(join(TRAINING, "teachers-labels.json")) ? Object.values(json(join(TRAINING, "teachers-labels.json"))) : [];
+  const pooled = (source) => teach.filter((r) => r.source === source).length;
   const reviews = jsonl(join(TRAINING, "labeling/reviews.jsonl"));
   const history = jsonl(join(EVAL, "history.jsonl"));
   const timeLog = jsonl(join(PART, "..", "time-tracking", "records", "time-log.jsonl")); // read only
@@ -95,7 +100,10 @@ export function compute() {
     labels: { commons: { all: count("real"), accepted: count("real", "accepted"), rejected: count("real", "rejected") },
       lvis: { all: count("lvis"), accepted: count("lvis", "accepted"), rejected: count("lvis", "rejected") },
       openverse: { all: count("openverse"), accepted: count("openverse", "accepted"), rejected: count("openverse", "rejected") } },
-    pool: { real: count("real", "accepted") + count("lvis", "accepted") + count("openverse", "accepted"), synthetic: synthMade },
+    pool: { real: teach.length, synthetic: synthMade },
+    teachers: { commons: { all: count("real"), accepted: pooled("real") }, openverse: { all: count("openverse"), accepted: pooled("openverse") },
+      lvis: { all: count("lvis"), accepted: pooled("lvis") }, mugdata: { all: tried.filter((t) => t.source === "mugdata").length, accepted: pooled("mugdata") },
+      openimages: { all: tried.filter((t) => t.source === "openimages").length, accepted: pooled("openimages") } },
     readingRun: json(join(APP, "models/reading/model.json")).run,
     reading: readdirSync(join(TRAINING, "runs")).filter((r) => r.startsWith("reading-") && existsSync(join(TRAINING, "runs", r, "ycb.json"))).sort().map((r) => {
       const y = json(join(TRAINING, "runs", r, "ycb.json")), mp = join(TRAINING, "runs", r, "metrics.json"), m = existsSync(mp) ? json(mp) : null;
@@ -240,7 +248,7 @@ export function render(n, made = new Date()) {
     <h1>Från ett foto till en 3D-kopp på ett par sekunder, utan att fotot lämnar datorn.</h1>
     <p class="lede">Allt sker i webbläsaren: en liten tränad modell skär ut koppen, en passning läser formen och vinkeln, och koppen byggs och ritas i 3D med fotots tryck runt om.</p>
     <div class="stats">
-      ${stat(sv(n.pool.real), "riktiga foton med granskade masker")}
+      ${stat(sv(n.pool.real), "riktiga foton med kontrollerade masker")}
       ${stat(sv(n.pool.synthetic), "renderade foton med exakta masker")}
       ${stat(kb(n.model.bytes), `${esc(nick(n.model.run))}, utskärningsmodellen`)}
       ${n.results ? stat(pct(n.results.iou), "av koppens kontur rätt på våra testfoton") : ""}
@@ -276,19 +284,21 @@ export function render(n, made = new Date()) {
     ${chapter(2, "sa-tranas-den", "Så tränas den", "Två små modeller lär sig av riktiga foton och av tusentals renderade koppar där svaret är känt.")}
     <h3>Vad den lär sig av</h3>
     ${stack([
-      { label: "riktiga foton med granskade masker", value: n.pool.real },
+      { label: "riktiga foton med kontrollerade masker", value: n.pool.real },
       { label: "renderade foton med exakta masker", value: n.pool.synthetic },
     ])}
     <div class="flow reveal" aria-label="Så blir ett riktigt foto en träningsbild">
-      <div><b>Foto</b><span>fri licens, från Commons, Openverse, LVIS</span></div>
-      <div><b>Lärare</b><span>en stor modell ritar masken</span></div>
-      <div><b>Granskare</b><span>${esc(n.reviews.model)} säger ja eller nej (${sv(n.reviews.count)} granskningar)</span></div>
+      <div><b>Foto</b><span>med licens, från Commons, Openverse, LVIS, COCO, Open Images m.fl.</span></div>
+      <div><b>Två lärare</b><span>SAM 3 och BiRefNet ritar masken var för sig</span></div>
+      <div><b>Kontroll</b><span>de ska vara överens, och vår läsare ska se en kopp i masken</span></div>
       <div><b>Träning</b><span>bara godkända bilder</span></div>
     </div>
     ${bars([
-      { label: "Wikimedia Commons", note: `${sv(n.labels.commons.all)} prövade`, value: n.labels.commons.accepted },
-      { label: "Openverse", note: `${sv(n.labels.openverse.all)} prövade`, value: n.labels.openverse.accepted },
-      { label: "LVIS", note: `${sv(n.labels.lvis.all)} prövade`, value: n.labels.lvis.accepted },
+      { label: "COCO, PD12M, ABO m.fl.", note: `${sv(n.teachers.mugdata.all)} prövade`, value: n.teachers.mugdata.accepted },
+      { label: "Open Images", note: `${sv(n.teachers.openimages.all)} prövade`, value: n.teachers.openimages.accepted },
+      { label: "Wikimedia Commons", note: `${sv(n.teachers.commons.all)} prövade`, value: n.teachers.commons.accepted },
+      { label: "LVIS", note: `${sv(n.teachers.lvis.all)} prövade`, value: n.teachers.lvis.accepted },
+      { label: "Openverse", note: `${sv(n.teachers.openverse.all)} prövade`, value: n.teachers.openverse.accepted },
     ])}
     <p class="note">De renderade koppfotona har allt det riktiga foton är svåra på: saker framför koppen, skuggor, speglingar, fat, kaffe och händer, nära telefonbilder och riktiga koppväggar uppmätta på 3D-modeller.</p>
     <h3>${esc(nick(n.model.run))}, utskärningen i appen <small class="run">${esc(n.model.run)}</small></h3>
@@ -298,7 +308,8 @@ export function render(n, made = new Date()) {
       ${stat(`${sv(n.training.steps)} × ${sv(n.training.batch)}`, "träningssteg × bilder per steg")}
       ${stat(`${sv(minutes)} min`, `träningstid på ${esc(n.training.device.toUpperCase())}`)}
     </div>
-    <h3>Koppkik, läsmodellen</h3>
+    <p class="note">${esc(nick(n.model.run))} tränades på ett tidigare, mindre urval: masker från en lärare, granskade av en språkmodell. Versionerna som tränas nu lär sig av hela poolen ovan, och några också av handtagets egna pixlar. En ny version tas in först när den slår den här på alla våra test.</p>
+    <h3>${esc(nick(n.readingRun))}, läsmodellen i appen <small class="run">${esc(n.readingRun)}</small></h3>
     <p>Koppkik gissar kamerans vinkel och koppens form i ett svep, så att passningen bara behöver putsa. Den lär sig ur de renderade fotona, där svaret är exakt, och prövas på foton av koppar som skannats i 3D, där både vinkel och form är uppmätta.</p>
     <p class="note">Två mått per version, och kortare stapel är bättre. <b>Vinkel</b>: hur många grader gissningen av kamerans vinkel missar, i snitt. <b>Form</b>: hur mycket koppens kontur, radien från botten till kanten, avviker från den skannade, i snitt.</p>
     ${pairs(n.reading.map((r) => ({ label: esc(nick(r.run)), notes: trained(r), in: r.run === n.readingRun, tilt: r.tilt, profile: r.profile })),
