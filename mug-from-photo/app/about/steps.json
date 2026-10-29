@@ -1,40 +1,40 @@
 {
  "example": {
-  "id": "metal-handle-right",
-  "label": "Metallmugg, handtag till höger",
-  "credit": "upphovsperson anges inte på Commons",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-1).jpg"
+  "id": "white-tall-wood",
+  "label": "Hög vit mugg på mörkt trä",
+  "credit": "Henning Makholm (engelska Wikipedia)",
+  "license": "Allmän egendom",
+  "source": "https://commons.wikimedia.org/wiki/File:PlainMug.jpg"
  },
  "photo": {
   "original": [
    960,
-   1019
+   992
   ],
   "read": [
-   482,
+   495,
    512
   ]
  },
  "cutout": {
-  "pixels": 73037,
-  "of": 246784
+  "pixels": 126113,
+  "of": 253440
  },
  "shape": {
-  "tiltDeg": 10.2,
+  "tiltDeg": 25.3,
   "profilePoints": 16,
-  "fitRms": 0.005
+  "fitRms": 0.0055
  },
  "handle": {
-  "kind": "ear",
+  "kind": "c",
   "points": 8
  },
  "model": {
   "triangles": 37144,
   "sizeMm": {
    "x": 80,
-   "y": 64.8,
-   "z": 66.2
+   "y": 59.3,
+   "z": 70.9
   }
  }
 }

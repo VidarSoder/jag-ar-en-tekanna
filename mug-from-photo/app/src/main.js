@@ -359,6 +359,17 @@ coffeeToggle.onclick = () => {
   view3d().setCoffee(on);
 };
 const usable = (el) => el.getAttribute("aria-disabled") !== "true";
+// On a touch screen there is no hover: a tap on a button with a tip shows the tip for a moment
+// (web-shell's base.css draws it), so an inactive button still says why.
+let tipShown = null, tipTimer = 0;
+document.addEventListener("pointerup", (e) => {
+  if (e.pointerType !== "touch") return;
+  const el = e.target.closest?.("[data-tip]");
+  tipShown?.classList.remove("tip-open"); clearTimeout(tipTimer);
+  if (!el) return;
+  el.classList.add("tip-open"); tipShown = el;
+  tipTimer = setTimeout(() => el.classList.remove("tip-open"), 2200);
+});
 
 // Sharing the cup to the gallery to come (reporting/share.js), only when asked: the card says
 // what is kept; after sharing it can be undone at once. Every state has texts of about the same

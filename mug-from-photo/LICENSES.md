@@ -13,7 +13,7 @@ photo's own author, licence and source sit in the manifests listed below.
 | The cut-out and reading models | ours; their backbone is MobileNetV3-Small with ImageNet weights from torchvision (BSD-3-Clause) | `app/models/` |
 | Example photos | per photo (CC0, public domain, CC BY, CC BY-SA) | `app/examples/manifest.json`, credited on the about page |
 | The 3D view's room and table: Poly Haven "Warm Restaurant (Night)" panorama and "Wood Table 001" texture, blurred and resized by `publishing/make-scene.py` | CC0 | `app/scene/`, https://polyhaven.com/a/warm_restaurant_night, https://polyhaven.com/a/wood_table_001 |
-| Moomin illustrations in two example photos | © Moomin Characters | shown for local testing |
+| Moomin illustrations in one example photo | © Moomin Characters | shown for local testing |
 
 ## Used for training and measuring (not shipped)
 

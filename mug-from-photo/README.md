@@ -48,7 +48,7 @@ mug-from-photo/
 │   ├── licenser.html           privacy and every source's licence, from the footer (made by publishing/make-about.mjs)
 │   ├── icon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, manifest.webmanifest
 │   ├── og.jpg                  the share image, 1200×630 (made by publishing/make-icons.sh)
-│   ├── examples/               example photos and thumbnails, WebP (Wikimedia Commons, credited in manifest.json)
+│   ├── examples/               example photos and thumbnails, WebP (never trained on; credited in manifest.json)
 │   ├── scene/                  the 3D view's room (blurred panorama) and table wood, WebP (Poly Haven, CC0; publishing/make-scene.py)
 │   ├── about/                  the Hur funkar det page's step pictures and their numbers (publishing/make-about-images.mjs)
 │   ├── models/cutout/          the trained cut-out model (training/export-js.py)

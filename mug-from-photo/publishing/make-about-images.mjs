@@ -18,7 +18,7 @@ import { buildMesh } from "../app/src/building/mesh.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const APP = join(HERE, "..", "app"), OUT = join(APP, "about");
-const ID = process.argv[2] ?? "metal-handle-right";
+const ID = process.argv[2] ?? "white-tall-wood";
 const KETCHUP = [217, 65, 43], MUSTARD = [242, 193, 78];
 mkdirSync(OUT, { recursive: true });
 
