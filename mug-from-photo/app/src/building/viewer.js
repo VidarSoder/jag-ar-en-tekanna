@@ -25,7 +25,7 @@ float gobo(vec3 p){
   vec2 m=abs(fract(q/vec2(150.,190.)+.5)-.5)*vec2(150.,190.);
   float bars=smoothstep(4.,22.,m.x)*smoothstep(4.,22.,m.y);
   float leaves=smoothstep(.36,.6,fbm(q*.0065+vec2(3.,7.)));
-  return bars*mix(.12,1.,leaves);}
+  return bars*mix(.4,1.,leaves);}
 float sunShade(vec3 p){
   vec4 s=sunVP*vec4(p,1.);vec3 c=s.xyz/s.w*.5+.5;
   if(any(lessThan(c,vec3(0)))||any(greaterThan(c,vec3(1))))return 1.;
@@ -79,7 +79,7 @@ vec3 projected(){
   float a=tuv.x*6.2831853,z=1.-tuv.y,sa=sin(a),ca=cos(a)>=0.?1.:-1.;
   float toward=-camB.z*sa,s=abs(sa),c=toward>=0.?ca:-ca; // towards the camera (or, on the back, the front's way); which edge
   float sp=max(s,.3);vec2 p=photoAt(z,sp,c*sqrt(1.-sp*sp));
-  float w=smoothstep(.3,.55,s)*(all(greaterThanEqual(p,vec2(0)))&&all(lessThan(p,vec2(1)))?1.:0.);
+  float w=smoothstep(.12,.62,s)*(all(greaterThanEqual(p,vec2(0)))&&all(lessThan(p,vec2(1)))?1.:0.);
   return mix(lin(texture(edges,vec2(.5,1.-z)).rgb),lin(texture(print,p).rgb),w);}
 // Inside the cup a ray from here either leaves through the mouth or meets the wall across:
 // the height where it meets the wall (taken as the mouth's cylinder), above the rim if it gets out.
@@ -133,7 +133,7 @@ const FLAT_FS = `#version 300 es
 precision highp float;
 in vec2 g;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;uniform vec4 tint;uniform vec3 wood;uniform float poolR;out vec4 o;
 ${SUN_GLSL}
-const float TABLE_AMBIENT=.52,TABLE_SUN=1.05;               // the room's soft light on the table, and the sun's
+const float TABLE_AMBIENT=.74,TABLE_SUN=.82;               // the room's soft light on the table, and the sun's
 void main(){
   if(mode==1){o=tint;return;}
   // The table: light oak with a fine grain (in millimetres, so it turns with the mug), in the
@@ -166,10 +166,10 @@ float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){
   vec4 f=inv*vec4(ndc,1.,1.);vec3 d=normalize(f.xyz/f.w-eye);
   float el=d.z,az=atan(d.y,d.x);
-  vec3 c=mix(vec3(.74,.64,.54),vec3(.95,.9,.83),smoothstep(-.25,.55,el));
+  vec3 c=mix(vec3(.86,.78,.68),vec3(.97,.93,.87),smoothstep(-.2,.5,el));
   float toward=max(dot(normalize(d.xy),normalize(sun.xy)),0.);
   float glow=pow(toward,10.)*smoothstep(-.1,.3,el)*(1.-smoothstep(.6,.95,el));
-  c+=vec3(1.,.9,.74)*glow*.5;
+  c+=vec3(1.,.92,.78)*glow*.35;
   vec2 g=vec2(az*4.,el*6.);
   for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
     vec2 cell=floor(g)+vec2(i,j);if(hash(cell)<.45)continue;
@@ -192,7 +192,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 // Staged like a product photo: the mug a little smaller in the frame (FRAME: half the view's
 // height as a share of the mug's size), on a light oak table POOL times the mug's size across
 // (WOOD, sRGB) that runs off into the room.
-const FRAME = 0.8, POOL = 4, WOOD = [0.84, 0.74, 0.6];
+const FRAME = 0.8, POOL = 3, WOOD = [0.9, 0.82, 0.7];
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
 export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
@@ -416,7 +416,8 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       const radius = (h) => radiusAt(model.body.profile, Math.min(Math.max(h / z, 0), 1)) * solid.report.scale;
       const start = { theta: from.side >= 0 ? 0 : Math.PI, phi: from.tilt };
       // The turn goes the handle's way, so a handle on the left swings into view, not behind.
-      const end = { theta: start.theta + 0.75 * (from.side >= 0 ? 1 : -1), phi: 0.42 };
+      // Settled low, as a product photo is taken, so the room shows behind the mug.
+      const end = { theta: start.theta + 0.75 * (from.side >= 0 ? 1 : -1), phi: 0.24 };
       const spin = still.matches ? 0 : 0.00012; // radians per millisecond
 
       if (!animate || still.matches) {
