@@ -11,7 +11,8 @@ change within --stall minutes, so a run that loops while printing (the same erro
 step) counts as stuck too. With --min-rate, a number in --progress (a step) must also grow by at
 least that much a minute, measured over each --stall window: a run that crawls (swapping on a
 shared GPU, the MacBook Pro's v14L at 9 s a step instead of 0.6) gets its memory fresh the
-same way. At most --tries restarts; each is noted in the log with the reason
+same way, once: if it is still slow after that, the cause is not its own memory (another job
+on the GPU) and it is left to run slowly rather than thrown away. At most --tries restarts; each is noted in the log with the reason
 and the swap in use, and the last line says "done" or "giving up", for whoever watches it.
 
     time-tracking/bin/timelog run --activity "mug-from-photo: training <name>" -- \\
@@ -102,10 +103,13 @@ def main():
     ap.add_argument("command", nargs=argparse.REMAINDER)
     args = ap.parse_args()
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
+    slow_restarts = 0
     note(args.log, f"start: {' '.join(command)}")
     for attempt in range(args.tries + 1):
         again = command + ([args.resume_flag] if args.resume_flag else [])
-        code, why = run_once(command if attempt == 0 else again, args.log, args.stall, re.compile(args.progress) if args.progress else None, args.min_rate)
+        code, why = run_once(command if attempt == 0 else again, args.log, args.stall, re.compile(args.progress) if args.progress else None,
+                             args.min_rate if slow_restarts == 0 else None)
+        slow_restarts += why.startswith("too slow")
         if code == 0:
             note(args.log, "done")
             return 0
