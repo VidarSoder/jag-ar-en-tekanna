@@ -6,9 +6,9 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": [
         "mug-from-photo/dev-server.py",
-        "8765"
+        "4817"
       ],
-      "port": 8765
+      "port": 4817
     },
     {
       "name": "mug-sources",
@@ -29,10 +29,10 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": [
         "mug-from-photo/dev-server.py",
-        "8766",
+        "4818",
         "--dist"
       ],
-      "port": 8766
+      "port": 4818
     },
     {
       "name": "keyboard-gold",

@@ -17,10 +17,10 @@ repot är organiserat, hur tokens redovisas och vilket språk som gäller finns 
 ## Prova muggverktyget
 
 ```bash
-python3 mug-from-photo/dev-server.py 8765
+python3 mug-from-photo/dev-server.py 4817
 ```
 
-Öppna sedan <http://127.0.0.1:8765>. Klicka på ett exempelfoto eller en exempelform,
+Öppna sedan <http://127.0.0.1:4817>. Klicka på ett exempelfoto eller en exempelform,
 eller ladda upp ett eget foto.
 
 ## Kopplingar i repot
@@ -28,7 +28,7 @@ eller ladda upp ett eget foto.
 | Sökväg | Gör |
 |---|---|
 | `.claude/settings.json` | Claude Code-hooks (tokenloggning, agentvakt, kontroll av uppsättningen, tidtagning per tur) |
-| `.claude/launch.json` | lokal webbserver för `mug-from-photo` (port 8765) |
+| `.claude/launch.json` | lokala webbservrar för `mug-from-photo` (port 4817, bygget på 4818) |
 | `.githooks/` | git-hooks: strukturkontroll, synk och verifiering av tokenloggen, commit-trailers |
 | `.github/workflows/checks.yml` | CI: strukturkontroll, tokenkontroller, alla delars tester |
 | `.gitattributes` | sammanslagningsdrivrutin för tokenloggen |

@@ -4,7 +4,7 @@
 // built mesh, and the last picture is the app itself. -> app/about/*.webp, about/steps.json
 //
 //   node mug-from-photo/publishing/make-about-images.mjs [example id]
-//   (the last picture needs the app served: python3 mug-from-photo/dev-server.py 8765, or APP_URL)
+//   (the last picture needs the app served: python3 mug-from-photo/dev-server.py 4817, or APP_URL)
 
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -150,7 +150,7 @@ save("5-model", img, S, S);
 // 6. The finished mug, as the app shows it (glaze, shading, the print, the table's shadow).
 // The example is clicked by its label, as the page names it. APP_URL: where the app is served.
 const shot = join(OUT, "6-view.png");
-execFileSync("node", [join(HERE, "capture.mjs"), process.env.APP_URL ?? "http://127.0.0.1:8765/", shot, "1100", "780", "1"], {
+execFileSync("node", [join(HERE, "capture.mjs"), process.env.APP_URL ?? "http://127.0.0.1:4817/", shot, "1100", "780", "1"], {
   env: { ...process.env, SCHEME: "dark", THEN: `[...document.querySelectorAll('.ex')].find((b) => b.getAttribute('aria-label') === ${JSON.stringify(example.label)}).click()`, THEN_WAIT: "9000" }, stdio: "ignore",
 });
 execFileSync("magick", [shot, "-gravity", "center", "-crop", "460x460+0-80", "+repage", "-resize", "520x520", "-quality", "80", join(OUT, "6-view.webp")]);

@@ -106,7 +106,7 @@ per photo within 30 min, 20 reports / 4 photos per sender and hour (salted hash,
 enabled on the account (it needs the dashboard), which is why KV is used.
 
 **The browser pane** cannot start the app's workers on a new local origin (reading stalls at
-21 %): test the built site on `python3 mug-from-photo/dev-server.py 8766 --dist` (works) or on
+21 %): test the built site on `python3 mug-from-photo/dev-server.py 4818 --dist` (works) or on
 the branch preview over https. It is not the security headers.
 
 **Masks from two teachers** (`training/labeling/combine-teachers.py`, `shape-check.mjs`,
@@ -153,7 +153,7 @@ first. Everything below is committed on `main` (not pushed).
 ## The app (SeeMugg)
 
 - Static site in `app/`; build for shipping with `node mug-from-photo/publishing/build.mjs`
-  (-> `dist/`). Serve locally: `python3 mug-from-photo/dev-server.py 8765` (`--dist` for the build).
+  (-> `dist/`). Serve locally: `python3 mug-from-photo/dev-server.py 4817` (`--dist` for the build).
 - Lighthouse on the build: desktop 100/100/100/100, mobile performance 70–99 depending on
   machine load, CLS 0 (a hard rule). Check with `npx -y lighthouse@12.8.2` against the
   `--dist` server, mobile and `--preset=desktop`.
