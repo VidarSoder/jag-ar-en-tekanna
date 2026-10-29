@@ -1,0 +1,3923 @@
+{
+ "about": "Openly licensed 3D models for keyboard-from-photo: keycap geometry (profiles, rows, ISO Enter), cases and whole keyboards for synthetic training renders, and CC0 materials and HDRIs for looks. Files live in training/data/models3d/ (git-ignored) at the paths below; sizes and sha256 are of the downloaded bytes. GitHub files are pinned to the commit given and were checked against their git blob sha on download. licenceOnOwnerList false = an open licence that allows derivatives but is not on the owner's list (Apache-2.0, CERN-OHL, TAPR OHL); the owner confirms or rejects.",
+ "fetched": {
+  "date": "2026-10-29",
+  "how": "GitHub REST API (search, trees, licences) and raw.githubusercontent.com at pinned commits; Poly Haven public API (api.polyhaven.com /assets, /info, /files) and dl.polyhaven.org; Sketchfab public search API only. At most one request per second, with a User-Agent naming the tool."
+ },
+ "totalBytes": 327432554,
+ "models": [
+  {
+   "id": "rsheldiii-KeyV2",
+   "source": "github",
+   "pageUrl": "https://github.com/rsheldiii/KeyV2",
+   "pinnedUrl": "https://github.com/rsheldiii/KeyV2/tree/19f0d2faadd4949634c93f38d1a66869d29e8f43",
+   "commit": "19f0d2faadd4949634c93f38d1a66869d29e8f43",
+   "title": "KeyV2: A Parametric Mechanical Keycap Library",
+   "credit": "Bob (GitHub: rsheldiii), https://github.com/rsheldiii/KeyV2",
+   "licence": "GPL-3.0",
+   "licenceUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "licenceOnOwnerList": true,
+   "kind": "keycap-generator",
+   "what": {
+    "profiles": [
+     "sa",
+     "dsa",
+     "dcs",
+     "oem",
+     "cherry",
+     "mt3",
+     "g20",
+     "hipro",
+     "dss",
+     "asa",
+     "typewriter"
+    ],
+    "rows": "per-profile rows as in keycap-profiles.json (R1-R4, R5 top row for OEM/DCS, R0-R5 for MT3)",
+    "isoEnter": true,
+    "nordicLegends": "no ready caps; any legend text and font can be generated (Å Ä Ö included)",
+    "layouts": [
+     "60%",
+     "HHKB",
+     "Planck",
+     "Preonic",
+     "Dactyl Manuform 4x6",
+     "Let's Split",
+     "Gherkin"
+    ],
+    "notes": "src/shapes/ISO_enter.scad gives the ISO Enter shape for every profile. Pinned to the same commit as keycap-profiles.json."
+   },
+   "purposes": [
+    "keycap-geometry",
+    "printable-keycaps",
+    "synthetic-data"
+   ],
+   "bytes": 998054,
+   "files": [
+    {
+     "path": "github/rsheldiii-KeyV2/LICENSE.md",
+     "bytes": 34916,
+     "sha256": "33bc26d4498c183b703d1760ee45b8774d21d6e0178ca393dc715271840c7a21"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/README.md",
+     "bytes": 11350,
+     "sha256": "2bdbc4822a2fc9b4beeab0d1ba6320bd3afe1ceba70742405ba8616aff0cf0df"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/customizer.scad",
+     "bytes": 752652,
+     "sha256": "d4e003bf9151203fb50b1b6a5aed9a85139b23b4cd26d0231a1995577d9da38f"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/customizer_base.scad",
+     "bytes": 768,
+     "sha256": "2f5e2326648b3febf42c886b238305f7f0df1d2af7c3a5c82d042fe12983cc13"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/examples/legends.scad",
+     "bytes": 834,
+     "sha256": "015e0f5c62d8265b4e80d313bc5d2083bd35fa5c9acb215d7a39a6efb05b4a14"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/examples/multimaterial_key_top.scad",
+     "bytes": 985,
+     "sha256": "798db91b77655ec98160b7b06e3d633a16de3d184737b3f18a6aaf8c05430c0e"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/examples/multimaterial_legend.scad",
+     "bytes": 419,
+     "sha256": "90c8b5c4485731f477b8cdf9fcc78f6fe82d0ab72aa78b8cc26a6b4edc2a9e0c"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/examples/plate_generation.scad",
+     "bytes": 226,
+     "sha256": "446dfc6a7a45e245c89c2775c4c9e544822c7f14ea1b1cbe6f5c39d9aece9b6e"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/examples/print_keycaps_on_their_side.scad",
+     "bytes": 944,
+     "sha256": "7f4483a8b1915a9092e99f113237b8cebe40a557573b769833234a7eac0927c5"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/examples/sa_ergo.scad",
+     "bytes": 2184,
+     "sha256": "392b5ed877cbd2215aea3c91d615ca51eeaa6acfdf5fbb710fa4f5ddac2b4ab6"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/examples/single_extruder_multimaterial_legends.scad",
+     "bytes": 1017,
+     "sha256": "b0a9f2f9b48cde8dc1e70dae3ebcfaf688807f0e0270d2417ba1eb842f8c1b5f"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/includes.scad",
+     "bytes": 239,
+     "sha256": "b4e17dd5f312bb5f22d375223e2f90ee724b9e2e2681fef6db441b9988d98e31"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/key_mold.scad",
+     "bytes": 3959,
+     "sha256": "bf3ef033f2d4e1fc10099f0334ebdcb3f9c938e7282bb398ddd6690a27435180"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/keys.scad",
+     "bytes": 680,
+     "sha256": "07bd37f92f8dfabdd3b94cf38b174cf456e6874fa1fe20173506f156a0d712c0"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/model_base.scad",
+     "bytes": 648,
+     "sha256": "d458dea60ae3c0320d8e2f1360eb8ca4dd7e149cfbc6ae88c5eb884b23230441"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/constants.scad",
+     "bytes": 144,
+     "sha256": "1a74ae283f6ccc4fce0c45ee938838fa341b6c1faaf57678cca64b73e05f46b7"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/dishes.scad",
+     "bytes": 1448,
+     "sha256": "9c26b1a50403075379b37df2069b20996ace0a9c1e79effa3f02229bba669ffb"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/dishes/3d_surface.scad",
+     "bytes": 874,
+     "sha256": "b7f1dcabe6d7de316a9af6de378827550ff23de59b9ee8a2290faf5b0d189d82"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/dishes/cylindrical.scad",
+     "bytes": 781,
+     "sha256": "2ebf2868c246c633e5f4e0807e3f75149c54a7c1a0a3c5ba43595d7e747bb0d5"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/dishes/flat.scad",
+     "bytes": 108,
+     "sha256": "8c4153c439eb597a6cba93f6bc76bd3c5ab65b5d25aeb8e558d0fb07f21b85a4"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/dishes/old_spherical.scad",
+     "bytes": 978,
+     "sha256": "0d3a6d4aca284d5b16b51f4f7f5bdf2864b2785d3a4fe3d95f1ff9fcbd70d431"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/dishes/sideways_cylindrical.scad",
+     "bytes": 456,
+     "sha256": "a9a077d4e8a9646683145006e67854ae75a4905765a8a7e3d681a31aa854ae53"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/dishes/spherical.scad",
+     "bytes": 1433,
+     "sha256": "5ec11115d83398fd7674631c73ce022c764e6d9adf3dd0f6fefd6c95a8b6be0c"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/dishes/squared_scoop.scad",
+     "bytes": 1492,
+     "sha256": "fed44d8e3d68a9d65422efb8fbf52ef01ee58093e45b59305331e62c8efc5001"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/dishes/squared_spherical.scad",
+     "bytes": 895,
+     "sha256": "e2a631264bfd9208694ba2bf31a152c967f5f30a5ac1dfb893e7618b172c0c18"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/features.scad",
+     "bytes": 182,
+     "sha256": "6758f3dce481bdc4ff1f16260561d37bfa420f645bdbc8225f65408648ebb7e1"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/features/clearance_check.scad",
+     "bytes": 669,
+     "sha256": "abb80ab62fc4de64c28f57f78d6b70e4c24f8948856f036d051e0285dac5a626"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/features/key_bump.scad",
+     "bytes": 280,
+     "sha256": "77b0750f651ee95e47f29347060f164ef70687617055504ce019e85ea9fcc6b2"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/features/legends.scad",
+     "bytes": 846,
+     "sha256": "37ccef0008277d31031857f9cf6724e14640e069feacceedd1206f8427bcf384"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/functions.scad",
+     "bytes": 3161,
+     "sha256": "e12540bc7705b5488d8f2255a662bce0b1d906afe9f29e953ce9eac2e3de752c"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/hulls.scad",
+     "bytes": 758,
+     "sha256": "e59972ee71ac454667ec4780395586a771ac4fbd409506a6d2153369bf235315"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/hulls/hull.scad",
+     "bytes": 1262,
+     "sha256": "626eb77ed2ace1513bad5b245bd06e55bfee63ae47f9ba171aeafcf7b6ddfa2f"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/hulls/linear_extrude.scad",
+     "bytes": 694,
+     "sha256": "6415b691fbf9dc6ff00b59c64377e7d8fbbee68b12efeb2f15cfdfb7df2d9355"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/hulls/skin.scad",
+     "bytes": 1535,
+     "sha256": "062a5ef6e67c1a2a7288efec688fe46ff2453eec05d9107f5c296aac42bfb7a3"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key.scad",
+     "bytes": 9193,
+     "sha256": "c708ffb1f81337a7393eeb9ed1064b772206be76fbe641718392dedf9930de34"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_features.scad",
+     "bytes": 33,
+     "sha256": "7bb8ab7b2502d1d852271d48f4273c0876013b5a59f256a89ae4cdc9e01d867b"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_helpers.scad",
+     "bytes": 941,
+     "sha256": "b1011a986426d55c03af5dba160ef98f64d9bc3bf549edb1254d64b1e9ae43e6"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_layouts.scad",
+     "bytes": 516,
+     "sha256": "895192124a23f1dc53e22884b35b09e2f90c3064a3a44b2e88aff183e04d25b8"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_profiles.scad",
+     "bytes": 2169,
+     "sha256": "40215d3b48dbbf1e703686d0f1f97371d7b6191f8dde14d4a8de7af46ebaeb4c"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_profiles/asa.scad",
+     "bytes": 1047,
+     "sha256": "16ae3ca2ec0cb3b1bcdf395e6f6434aa790814b3a3c2bfc32bf03834c1a22f81"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_profiles/cherry.scad",
+     "bytes": 1483,
+     "sha256": "0f01a57aa3960732f3729b3099bdc45139776249b83b6f7557066bc9b4c50295"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_profiles/dcs.scad",
+     "bytes": 1358,
+     "sha256": "31b2fa7724d39da57e07802c95687e82c9e0c24390aee0b94c8e937aa3140e92"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_profiles/dsa.scad",
+     "bytes": 1317,
+     "sha256": "bd0d60cd0cb6c059b5c7e2e70c9836b277cfe8b9021b45b0dd280947285b4ace"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_profiles/dss.scad",
+     "bytes": 1534,
+     "sha256": "8daddd4dab825b5e22b5e3d35967dd2fbf17300c5d0d4d0bf96e88c5665633c5"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_profiles/g20.scad",
+     "bytes": 1107,
+     "sha256": "9dd299689e5b3b11b2a6b99e386551b3c5bda264dbb37da594176f336b29ebdf"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_profiles/grid.scad",
+     "bytes": 1200,
+     "sha256": "58b6d064c1b60130bfca4916bde3a6577a57120f21945acdd4b0d2cf9d4db9f1"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_profiles/hex.scad",
+     "bytes": 1459,
+     "sha256": "69b04cf1bcc8e4c91d1c1ff421d1a672777f9611bf043b6f2aeff4014e3037f6"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_profiles/hipro.scad",
+     "bytes": 1195,
+     "sha256": "490f76ab63631b15d9103b8cb5727e658c81dbaeee452c0eb814a0f61f174a41"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_profiles/mt3.scad",
+     "bytes": 1488,
+     "sha256": "44c72935699f121749090bf76a2f2e1f5f913e23fe2f802aaac58ba3e5a4a0cb"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_profiles/oem.scad",
+     "bytes": 977,
+     "sha256": "58399ad656bc59f7bf10349de7d9c394ec54920cf4c2e66519fba6a767f548dc"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_profiles/regular_polygon.scad",
+     "bytes": 1632,
+     "sha256": "8dc7e4ebfd2240386630053cf0644204d32e1dda660cff41d5faf645fabb319c"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_profiles/sa.scad",
+     "bytes": 1465,
+     "sha256": "725060812be8281c05662825c3c6149f54023af267f5a1ec98c8a54fd1d20615"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_profiles/typewriter.scad",
+     "bytes": 1505,
+     "sha256": "4ebfe22cc516532f8ded0dd46fbce9d9c3a08aec86d89912c212bdf57f25bea9"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_sizes.scad",
+     "bytes": 809,
+     "sha256": "1ba162b20e181c24f4cf66e4c86957ac619a710bbf0b266883ec3d7677525bd0"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_transformations.scad",
+     "bytes": 7297,
+     "sha256": "dbc103559383845e1c51b9643ff65d8afeed97e9748975ee4d247bdd0bf653a0"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/key_types.scad",
+     "bytes": 1230,
+     "sha256": "52c890f97505c24b0935fc248da03eac704363ba5a927676dd2ee9760d150fe9"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/layouts/60_percent/default.scad",
+     "bytes": 771,
+     "sha256": "583633ccf986e0e72d8866047fb364ae68f5c244dbb41e3eb9020d72447f30d3"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/layouts/dactyl_manuform/4x6.scad",
+     "bytes": 737,
+     "sha256": "095e485981a4badddd944fcbc33b98947180fb1b9ae6e438c57c8a0248fc40aa"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/layouts/dactyl_manuform/4x6_legends.scad",
+     "bytes": 2479,
+     "sha256": "6329987d1ed037c1c9d04c5f0f5f775dc6b267cfd0be317487a253213359e3e3"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/layouts/gherkin/default.scad",
+     "bytes": 557,
+     "sha256": "4421368e78bedc138b188833db2319cda7fe737999967b97c33699dc4005d56c"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/layouts/gherkin/gherkin_bump.scad",
+     "bytes": 784,
+     "sha256": "f1f1a5f4fbe4b18249cc7275dd2469648988f92ea05678a5a05e77bd4b0a5cf4"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/layouts/hhkb/default.scad",
+     "bytes": 684,
+     "sha256": "1738ec38b4fe4459bcaaf0ada075b1086fdfdef0d127a3a35ad735b66427756a"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/layouts/layout.scad",
+     "bytes": 4761,
+     "sha256": "7318658ad812a8ed4851ee43c2772c7504b5f4c1c8724778c2b4310a1d70252b"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/layouts/lets_split/default.scad",
+     "bytes": 380,
+     "sha256": "e7174d059e1dbf19e084813a84f704bff52e27adec90a43765e4b370dd59a5b3"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/layouts/planck/default.scad",
+     "bytes": 974,
+     "sha256": "4ae0af9b52a4a3bb39e1d31bde7e7b660c876b97551f6fa7c39c3504712ebf76"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/layouts/planck/mit.scad",
+     "bytes": 527,
+     "sha256": "c6f1c5fc6294311b348a6730b3c071f5cd3794f2e5423b4f36b33d7751174135"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/layouts/plate.scad",
+     "bytes": 729,
+     "sha256": "dccec291e37c8f92a18f2eb9479f51eef5d0055edd6066b036f5afa4ba1054fa"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/layouts/preonic/default.scad",
+     "bytes": 888,
+     "sha256": "9a2174cbed90f5836689c1f997119c08a96aa11243a123a3e07c6d3e4d3ddf53"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/layouts/preonic/mit.scad",
+     "bytes": 812,
+     "sha256": "33c14fe9292d9326b7f22b668deaadaaea01c2b40bc8286d94dd986505583b3e"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/layouts/project_zen/default.scad",
+     "bytes": 489,
+     "sha256": "f3ccb1135d2f12982e3a9c051a7ee3a8aae85d4ed46df63775acb0bebe0d3f7b"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/3d_surface.scad",
+     "bytes": 4248,
+     "sha256": "a6be004f03eb2146dab7b773eacefaa25a5757c22ab1e46aa50cff64afe0fcda"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/geodesic_sphere.scad",
+     "bytes": 4887,
+     "sha256": "0694266eb0a616c51ffb4b96d5edc5a9821e43c4ebfb09cf23a64ab36ba225da"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/polyhedrons.scad",
+     "bytes": 1657,
+     "sha256": "3336fb771fbe9764d80394c313ebced18c65e800e14845b82533baa098414a5f"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/round-anything/polyround.scad",
+     "bytes": 29133,
+     "sha256": "60d9ec229ed80d64d953680c32dcf0ea3bc1d3907e517bbfab89c4c1f79f90e8"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/scad-utils/LICENSE",
+     "bytes": 1068,
+     "sha256": "01687c49d43d3ed527cc13a88e173d9d93c7617e17f6c5effd9791d7c6efd922"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/scad-utils/hull.scad",
+     "bytes": 9556,
+     "sha256": "7203b98b847767f015f55f4a96ff3a363dfd5e5d2c66a7cd37245de5cbf4c0f7"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/scad-utils/linalg.scad",
+     "bytes": 1565,
+     "sha256": "b4464499336f76481c073f1b1d86e0efe25e6807e087ca658082183c71843d1f"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/scad-utils/lists.scad",
+     "bytes": 1035,
+     "sha256": "41da98a00f416bfd8a1d26c4c782eb093f29889e5d46821eee8c9477555d336f"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/scad-utils/mirror.scad",
+     "bytes": 416,
+     "sha256": "fb6e8d79ecc79d35c08a11d20140436e7c5386a5fc1119ca05a9e28ede73ffb4"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/scad-utils/morphology.scad",
+     "bytes": 2881,
+     "sha256": "180156aec4f7e2803f73f069d93074bb0ac66f17a217faf5946d59367b1bf2d7"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/scad-utils/se3.scad",
+     "bytes": 1785,
+     "sha256": "e87e2118867cad55eb1bd7832d32f4943cef1d50803ff25d5abd4561af719464"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/scad-utils/shapes.scad",
+     "bytes": 549,
+     "sha256": "8f4d0c69b0bb9870421c2c66d43dac28debd6989d8262da854cc1c82e54cb0f9"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/scad-utils/so3.scad",
+     "bytes": 2673,
+     "sha256": "7520cbd18f3190e3212c192dfa6cfd7fa585669915c55b36cbf8ec2c3eceeb71"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/scad-utils/spline.scad",
+     "bytes": 5888,
+     "sha256": "cb8d4b24ec0e9b992a0885c9b29b6c7268ac517c1a1d44152a8ad8a23396e7d2"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/scad-utils/trajectory.scad",
+     "bytes": 1547,
+     "sha256": "24b44a894b5bfc5cc3a5805c3e3ff5d34887ee0b768fc75c2b98dcf3e113f06a"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/scad-utils/trajectory_path.scad",
+     "bytes": 3053,
+     "sha256": "805424ffd5702752f3a169de2d983c45806701826ded304eebc5fab465025c0b"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/scad-utils/transformations.scad",
+     "bytes": 1040,
+     "sha256": "9310f50409279a976c133cb03f5c46f138a96e4fdfdc888a71825a30f9297616"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/libraries/skin.scad",
+     "bytes": 2534,
+     "sha256": "073025cff64b2e222c50cc2c7b3df25f110ba7d5513989d410b8833139387675"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/settings.scad",
+     "bytes": 10248,
+     "sha256": "e57fd2e9f4b2a1ede788d4226bcc211131d8fe8f6e48a8e8aedaa932213a0a05"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/shapes.scad",
+     "bytes": 2128,
+     "sha256": "f5f23c3f87e3d44de725d7f95b36e58402c14503152e96cbfa1e87a06b9b5cf2"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/shapes/ISO_enter.scad",
+     "bytes": 3151,
+     "sha256": "c3948f757534d9e074c05ca2ad2e42d878b82632c0eeb8888663ae6d30916dcd"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/shapes/oblong.scad",
+     "bytes": 607,
+     "sha256": "1177b2236c9d87023b344591ebc6a1a512cdf3fbe5641b72e27494ec275dff10"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/shapes/regular_polygon.scad",
+     "bytes": 662,
+     "sha256": "2c7b7bebacdb9ac7cb96e7159bc8376f828b21f93783f64b9d36d1e4c5b3bf9e"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/shapes/rounded_square.scad",
+     "bytes": 487,
+     "sha256": "398d1899b60cd75f76163bf18a9006a822d14179ff0650d5be2125e250a6ecd4"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/shapes/sculpted_square.scad",
+     "bytes": 3766,
+     "sha256": "e8674b5d684aa70da44d1b54392a57d6bb4716430359c83a51ad0d0b5f104d01"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/shapes/square.scad",
+     "bytes": 2047,
+     "sha256": "c8009a9ae782c718996d7cbf5a1db813c142828ba855c6d0b0328e5e18855791"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/stem_supports.scad",
+     "bytes": 520,
+     "sha256": "71483629ab1f07c35a84f303c4043b4804820a4850424831583b26a8259963e3"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/stem_supports/brim.scad",
+     "bytes": 1673,
+     "sha256": "e3b39e246ecc99377fca57f06b2d75cccd52a3b6738b6b34d49c56674bd6279d"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/stem_supports/tines.scad",
+     "bytes": 2533,
+     "sha256": "b837c69c322dbe8ac050d689bd60ec0a0cd37491a8b442aecb7516c09f479ed0"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/stems.scad",
+     "bytes": 1060,
+     "sha256": "dc40ad5bbdbc7b1ef092d56f207079514e0ff341f69fbb782d7326991bb5cabf"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/stems/alps.scad",
+     "bytes": 116,
+     "sha256": "8a18f0584ea2d53228ca9dcf5bba80336111dc905fd5d42aff64bf5bfee66074"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/stems/box_cherry.scad",
+     "bytes": 339,
+     "sha256": "aa8415e7a85877fea9da9e3e845aabb5f8b605c8a6032d32e5f6bf387c5838eb"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/stems/cherry.scad",
+     "bytes": 1147,
+     "sha256": "1f2e95f14b0a2490df4923fd17277d271d55ee92c089d39175968cf5702e8e34"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/stems/cherry_stabilizer.scad",
+     "bytes": 833,
+     "sha256": "2e272f29010cad326b67398bd7f070e9f9058b309883ffadf7a7ed608c3c21d8"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/stems/choc.scad",
+     "bytes": 370,
+     "sha256": "6b0587bcd5155f0918f61978a6962f6992deb3675af2572f12844d377ef533ff"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/stems/filled.scad",
+     "bytes": 461,
+     "sha256": "7fba5d8ace46074f4266db0dcca956c48c27ca7d4546dee5daf389009f3a253c"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/stems/rounded_cherry.scad",
+     "bytes": 318,
+     "sha256": "680af0038c8cbbaa36295cf4ceea3f17a6e473eae927ab975657e33c812d2aa7"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/supports.scad",
+     "bytes": 449,
+     "sha256": "970f97173e9131ccb696f900f8d19f2764df10189562b397fd1bbb055709dbf9"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/supports/bars.scad",
+     "bytes": 169,
+     "sha256": "4239995af0f88a29321d73e2e5a7040ddf503e2a214a0f494289edc7472713ec"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/supports/flared.scad",
+     "bytes": 3006,
+     "sha256": "edd6cd67df8d8e276237734f458ebebf82f86dc0677dab6d5df31173693ae2a5"
+    },
+    {
+     "path": "github/rsheldiii-KeyV2/src/supports/flat.scad",
+     "bytes": 105,
+     "sha256": "95bff20e2f01b85d74886e22f6e5d5c36a9aff167e6c44b8a82801b99ef2ed3a"
+    }
+   ]
+  },
+  {
+   "id": "pseudoku-PseudoMakeMeKeyCapProfiles",
+   "source": "github",
+   "pageUrl": "https://github.com/pseudoku/PseudoMakeMeKeyCapProfiles",
+   "pinnedUrl": "https://github.com/pseudoku/PseudoMakeMeKeyCapProfiles/tree/e32c51a9de728657fe5e2cd3a7ba05e6ad4937b8",
+   "commit": "e32c51a9de728657fe5e2cd3a7ba05e6ad4937b8",
+   "title": "Pseudo Make Me Key Cap Profiles",
+   "credit": "pseudoku (GitHub), https://github.com/pseudoku/PseudoMakeMeKeyCapProfiles",
+   "licence": "GPL-3.0",
+   "licenceUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "licenceOnOwnerList": true,
+   "kind": "keycap-generator",
+   "what": {
+    "profiles": [
+     "choc-cs (Chicago Stenographer, Choc: standard, convex, thumb)",
+     "DES (Distorted Ellipsoidal Saddle, MX: standard, convex, thumb)",
+     "Philadelphia Minimalist"
+    ],
+    "rows": "Chicago Steno and DES rows R1-R5 by KeyID",
+    "isoEnter": false,
+    "nordicLegends": "none",
+    "notes": "The author's own repository (Pseudoku designed Chicago Stenographer). libraries.zip (third-party OpenSCAD libraries it needs) not downloaded."
+   },
+   "purposes": [
+    "keycap-geometry",
+    "printable-keycaps"
+   ],
+   "bytes": 206267,
+   "files": [
+    {
+     "path": "github/pseudoku-PseudoMakeMeKeyCapProfiles/Choc_Chicago_Steno.scad",
+     "bytes": 19863,
+     "sha256": "da8a0c7202170bfe05ed8c0ca26436ea55c3ff155d1b7e557c555c1e826ec8fa"
+    },
+    {
+     "path": "github/pseudoku-PseudoMakeMeKeyCapProfiles/Choc_Chicago_Steno_Convex.scad",
+     "bytes": 18868,
+     "sha256": "d0917431ac33d3976bf9997b635f5690bd3e5f3646dc61bcb17f53fc5e0dbeaf"
+    },
+    {
+     "path": "github/pseudoku-PseudoMakeMeKeyCapProfiles/Choc_Chicago_Steno_Thumb.scad",
+     "bytes": 30886,
+     "sha256": "c11ac85f655de9a257e45ef8f8d84f7f41b2263e7e4cd36dad89407b07dbf7d0"
+    },
+    {
+     "path": "github/pseudoku-PseudoMakeMeKeyCapProfiles/LICENSE",
+     "bytes": 35128,
+     "sha256": "3743f7a4ab5132f7dbeb88e68097657ab8374e74b46b6402efbe80ccfb1b6488"
+    },
+    {
+     "path": "github/pseudoku-PseudoMakeMeKeyCapProfiles/MX_DES_Convex.scad",
+     "bytes": 20972,
+     "sha256": "3a0ca0933fad9c13ad98d6554f9936579a4771a2925041f66339ffa0251824e6"
+    },
+    {
+     "path": "github/pseudoku-PseudoMakeMeKeyCapProfiles/MX_DES_Standard.scad",
+     "bytes": 27429,
+     "sha256": "5033e1de5b5138eac4625c9ed579c755c4fca8b95be10bc5bccbe5b79117bded"
+    },
+    {
+     "path": "github/pseudoku-PseudoMakeMeKeyCapProfiles/MX_DES_Thumb.scad",
+     "bytes": 23547,
+     "sha256": "66cb5280950ab8db7ee4083e07b891e0f0f6fd07d050adb08ae487bb06df2792"
+    },
+    {
+     "path": "github/pseudoku-PseudoMakeMeKeyCapProfiles/Philadelphia_Minimalist.scad",
+     "bytes": 27824,
+     "sha256": "818c937cf58f121ef5dcd660a69b8cf3ac010d56a5766da24f92ecc6d017985a"
+    },
+    {
+     "path": "github/pseudoku-PseudoMakeMeKeyCapProfiles/README.md",
+     "bytes": 1750,
+     "sha256": "0090f734d3d436a344e10edc072618d8a5ebd8af3e443f5a8270bf7e9b1a6677"
+    }
+   ]
+  },
+  {
+   "id": "cubiq-OPK",
+   "source": "github",
+   "pageUrl": "https://github.com/cubiq/OPK",
+   "pinnedUrl": "https://github.com/cubiq/OPK/tree/53f9d6a4123b0f309f87158115c83d19811b3484",
+   "commit": "53f9d6a4123b0f309f87158115c83d19811b3484",
+   "title": "OPK: Open Programmatic Keycap profile (CadQuery)",
+   "credit": "Matteo Spinelli (GitHub: cubiq), https://github.com/cubiq/OPK",
+   "licence": "Apache-2.0",
+   "licenceUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "licenceOnOwnerList": true,
+   "kind": "keycap-generator",
+   "what": {
+    "profiles": [
+     "OPK (spherical top, sculpted, own profile)"
+    ],
+    "rows": "row0-row5 exports, 1u-2.75u and 6.25u space, homing",
+    "isoEnter": false,
+    "nordicLegends": "none",
+    "notes": "Exported STL (146 MB) skipped; STEP and the CadQuery generator kept."
+   },
+   "purposes": [
+    "keycap-geometry",
+    "printable-keycaps"
+   ],
+   "bytes": 10581038,
+   "files": [
+    {
+     "path": "github/cubiq-OPK/LICENSE",
+     "bytes": 11354,
+     "sha256": "8a5da201be0eb5c48b66560b43e150425c4cf36263527e4663892bd072fa3775"
+    },
+    {
+     "path": "github/cubiq-OPK/README.md",
+     "bytes": 3267,
+     "sha256": "7e19910647be8d43d0396913151c5c40c64aa2e5a698ce3eabf0dc80f8cf6ad7"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row0_U1.step",
+     "bytes": 535029,
+     "sha256": "c9910a6a93a8ba760383d7f4789f9a7b57daf7bdc3bafdea8f910917765354eb"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row1_U1.step",
+     "bytes": 532795,
+     "sha256": "6e38e6de86196b820c3f0fa420d3db265096104bab3647577fccb61397aa10f9"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row1_U2.step",
+     "bytes": 804719,
+     "sha256": "c0c9ad357850104000ea20ff3fc9075bb8143ec50e539206e7155a213bbed4a1"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row2_U1.5.step",
+     "bytes": 524845,
+     "sha256": "de8c5eeb78ba99ad695703c3c5afa157f3eff8e3efa7fc2818c29f95ab92527c"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row2_U1.step",
+     "bytes": 494830,
+     "sha256": "4c79b336dd232a5f91baf35dd7e4f771329734a1bd6d0bb274f44f7f73f1fbb0"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row3_U1.75.step",
+     "bytes": 483678,
+     "sha256": "0205471ae23c47ec900adb33ba7f50c50301229e4743c52e3baf3968f2a132cd"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row3_U1.step",
+     "bytes": 489521,
+     "sha256": "529fb517b9cdb740ef4bdd4a1a854c35ccd661a0a78022323134d8bb6601db1b"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row3_U1_homing.step",
+     "bytes": 516510,
+     "sha256": "6e0f09fd99db092190e909b893b217af8573d8646bfe700074e0b7b776543dc1"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row3_U2.25.step",
+     "bytes": 752185,
+     "sha256": "708a7f975505bbdb41c138bf6674af681fb0a687d1c369a12fa99dda105d7b96"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row4_U1.25.step",
+     "bytes": 517656,
+     "sha256": "ac837a985674532ffa3d26c5535f79f88717e704ee72e6bf3d50f7ec578460da"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row4_U1.75.step",
+     "bytes": 504517,
+     "sha256": "8664c8f9332185f5ad9aa97a96f8890445c403c986cc9c42d3c6a09a06d0aa44"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row4_U1.step",
+     "bytes": 513810,
+     "sha256": "7f2c69e9cbba872cbb54401f26d3f3de889d7896d5a145814310b9252efaa961"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row4_U2.25.step",
+     "bytes": 781638,
+     "sha256": "f36e62d67937fc7113e5bdd6492610a08651c2865f06a6a971edaac608f61d89"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row4_U2.75.step",
+     "bytes": 784337,
+     "sha256": "5949496150d23771414d9ee451b5e2fdb002c5bc71efc31e1e42856f649d37ca"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row5_U1.25.step",
+     "bytes": 526265,
+     "sha256": "3d1d8a93350b9bf5ec8fc6e3fa15833bb327aeaf1ab759976cdac12f41cde999"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row5_U1.5.step",
+     "bytes": 516370,
+     "sha256": "6149a87761702df24faec8b4edd73270868e0acf5746ad032ddc0cc4991b1871"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row5_U1.step",
+     "bytes": 494630,
+     "sha256": "06512c7970a9ab247c149d5e1ca1d7b66b147e7906df36113e6d6dadeda5e1c2"
+    },
+    {
+     "path": "github/cubiq-OPK/export/STEP/row5_U6.25_space.step",
+     "bytes": 780726,
+     "sha256": "c81cd589d98a0f9fd088edf835c81a631118d7f98599f39fb84d24e869be4817"
+    },
+    {
+     "path": "github/cubiq-OPK/generate_exports.py",
+     "bytes": 2197,
+     "sha256": "8aedd9742fe14cbc198cc17ab60143e95c0157c2e265f03acb3d7d8d5a858d3a"
+    },
+    {
+     "path": "github/cubiq-OPK/keycap.py",
+     "bytes": 417,
+     "sha256": "1055ec0249c7b8d301f74e3215c959c8e44a2a1ee32f4fe4f367312279a08e7f"
+    },
+    {
+     "path": "github/cubiq-OPK/opk.py",
+     "bytes": 9742,
+     "sha256": "c43cb32686ef196f3216e131ad01ac75eace3fef0aa957bbe75f38a803a75c04"
+    }
+   ],
+   "licenceNote": "Accepted 2026-10-29 (Claude, under the owner's licence policy: open licences that allow derivatives are fine, share-alike terms honoured): permissive."
+  },
+  {
+   "id": "spooknik-XDA-Keycaps",
+   "source": "github",
+   "pageUrl": "https://github.com/spooknik/XDA-Keycaps",
+   "pinnedUrl": "https://github.com/spooknik/XDA-Keycaps/tree/1946ac07c9c905e8222dbd9559f3c3a5b779ab99",
+   "commit": "1946ac07c9c905e8222dbd9559f3c3a5b779ab99",
+   "title": "XDA Keycap 3D Models",
+   "credit": "spooknik (GitHub), https://github.com/spooknik/XDA-Keycaps",
+   "licence": "MIT",
+   "licenceUrl": "https://opensource.org/license/mit",
+   "licenceOnOwnerList": true,
+   "kind": "keycaps",
+   "what": {
+    "profiles": [
+     "xda"
+    ],
+    "rows": "uniform (XDA has one row)",
+    "isoEnter": false,
+    "nordicLegends": "none",
+    "notes": "Made from scratch by the author for renders, measured with calipers from XDA Canvas caps; UV mapped; not meant for printing."
+   },
+   "purposes": [
+    "keycap-geometry",
+    "synthetic-data"
+   ],
+   "bytes": 8953905,
+   "files": [
+    {
+     "path": "github/spooknik-XDA-Keycaps/LICENSE",
+     "bytes": 1065,
+     "sha256": "21874f1bfb1b7de1fb174bb621780e54f7e964aa196de62af8cf11f72d79994c"
+    },
+    {
+     "path": "github/spooknik-XDA-Keycaps/README.md",
+     "bytes": 2084,
+     "sha256": "583111285b880ddaa06398b22504359464bbb847572664f1b00f1047ba7f3176"
+    },
+    {
+     "path": "github/spooknik-XDA-Keycaps/models/XDA Keycaps.obj",
+     "bytes": 8950756,
+     "sha256": "5369374621532afc6ef1511b17fd9c0d0993198eec658f319ee221849b1f2382"
+    }
+   ]
+  },
+  {
+   "id": "Sp3ctralGh0st-XDA_Keycaps",
+   "source": "github",
+   "pageUrl": "https://github.com/Sp3ctralGh0st/XDA_Keycaps",
+   "pinnedUrl": "https://github.com/Sp3ctralGh0st/XDA_Keycaps/tree/217004e7a0b86807c925d4b98dfca1214f56dbb3",
+   "commit": "217004e7a0b86807c925d4b98dfca1214f56dbb3",
+   "title": "XDA Keycaps (1u, 1.5u) for SLS/SLA printing",
+   "credit": "Sp3ctralGh0st (GitHub), https://github.com/Sp3ctralGh0st/XDA_Keycaps",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "licenceOnOwnerList": true,
+   "kind": "keycaps",
+   "what": {
+    "profiles": [
+     "xda"
+    ],
+    "rows": "uniform; 1u and 1.5u",
+    "isoEnter": false,
+    "nordicLegends": "none",
+    "notes": "Modelled after commercial XDA caps; a second, printable XDA reference."
+   },
+   "purposes": [
+    "keycap-geometry",
+    "printable-keycaps"
+   ],
+   "bytes": 3652362,
+   "files": [
+    {
+     "path": "github/Sp3ctralGh0st-XDA_Keycaps/LICENSE",
+     "bytes": 7048,
+     "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+     "path": "github/Sp3ctralGh0st-XDA_Keycaps/README.md",
+     "bytes": 175,
+     "sha256": "717c20f1a8f989cb5a40f0989cd0a4125e32092a08edc202213da4b1dbf860cf"
+    },
+    {
+     "path": "github/Sp3ctralGh0st-XDA_Keycaps/XDA_Main/STEP_STP/1.5U_Keycap.step",
+     "bytes": 1009141,
+     "sha256": "7bae62ad71c79b595c9807fae2dc3906483841bf2f791a8fb996753035ff6c5c"
+    },
+    {
+     "path": "github/Sp3ctralGh0st-XDA_Keycaps/XDA_Main/STEP_STP/1U_Keycap.step",
+     "bytes": 543630,
+     "sha256": "5c2b27a70a82b191ec766475d1f36d13f6bcc4cb9a1b4cd272207a8d57579c00"
+    },
+    {
+     "path": "github/Sp3ctralGh0st-XDA_Keycaps/XDA_Main/STL/1.5U_Keycap.stl",
+     "bytes": 1191784,
+     "sha256": "03f9497de2d6644eb6c79f085aace96f6f633d67b531a1f80b5b9c82a686e833"
+    },
+    {
+     "path": "github/Sp3ctralGh0st-XDA_Keycaps/XDA_Main/STL/1U_Keycap.stl",
+     "bytes": 900584,
+     "sha256": "8a9e3aaf9d9d0697ff7294f33ba7619451eca0a629fbd908b40fc9f1706d782b"
+    }
+   ]
+  },
+  {
+   "id": "getclacking-SA-profile-keys-3D-models",
+   "source": "github",
+   "pageUrl": "https://github.com/getclacking/SA-profile-keys-3D-models",
+   "pinnedUrl": "https://github.com/getclacking/SA-profile-keys-3D-models/tree/1aff97a611507b0f59f534b424bd3b46b1cb1358",
+   "commit": "1aff97a611507b0f59f534b424bd3b46b1cb1358",
+   "title": "SA Profile Keys 3D models (with a TKL Blender scene)",
+   "credit": "getclacking (GitHub), https://github.com/getclacking/SA-profile-keys-3D-models",
+   "licence": "MIT",
+   "licenceUrl": "https://opensource.org/license/mit",
+   "licenceOnOwnerList": true,
+   "kind": "keycaps-and-whole-keyboard",
+   "what": {
+    "profiles": [
+     "sa"
+    ],
+    "rows": "R1-R4 and R3 bump, 1u-2.75u and 6.25u space",
+    "isoEnter": false,
+    "nordicLegends": "none",
+    "layout": "TKL (ANSI) Blender scene with SA keys on a simple box body",
+    "notes": "SAFamily.pdf in the repo is Signature Plastics' document, not the author's: not downloaded. SA Combined HQ.stl (33 MB) skipped."
+   },
+   "purposes": [
+    "keycap-geometry",
+    "synthetic-data"
+   ],
+   "bytes": 38063654,
+   "files": [
+    {
+     "path": "github/getclacking-SA-profile-keys-3D-models/LICENSE",
+     "bytes": 1079,
+     "sha256": "4d2155f0f298217e3eada80555321c485841816154c361a0ad40575794c7291a"
+    },
+    {
+     "path": "github/getclacking-SA-profile-keys-3D-models/README.md",
+     "bytes": 3313,
+     "sha256": "a008b475d111333cdbcf2c406ad52f3c0900f10b809915b4f6ea2acf32499c1a"
+    },
+    {
+     "path": "github/getclacking-SA-profile-keys-3D-models/SA Combined.scad",
+     "bytes": 6484,
+     "sha256": "a29d47cd2f5cf773ae42c78cf65f9fa389c56993c87c410f50ad24226037470e"
+    },
+    {
+     "path": "github/getclacking-SA-profile-keys-3D-models/SA Combined.stl",
+     "bytes": 11097907,
+     "sha256": "b52a7d35dcf3e4b5ddeb41a16e8e621bd0ebda522756fb30b8caf0903ac01752"
+    },
+    {
+     "path": "github/getclacking-SA-profile-keys-3D-models/SA Row 1.scad",
+     "bytes": 512,
+     "sha256": "59803c297880f56a66b28a619de1b201958fa1d372afa40e640995dadb0f2f0b"
+    },
+    {
+     "path": "github/getclacking-SA-profile-keys-3D-models/SA Row 1.stl",
+     "bytes": 429657,
+     "sha256": "4b5b7f95c95387582c6e7ca3281d8d6cf0b20b739b37e92fb516a03ea8799afb"
+    },
+    {
+     "path": "github/getclacking-SA-profile-keys-3D-models/SA Row 2.scad",
+     "bytes": 505,
+     "sha256": "7227408a75ccf330920a8cff82e2cf0dce0590090093b1da79b44f0926e7f894"
+    },
+    {
+     "path": "github/getclacking-SA-profile-keys-3D-models/SA Row 2.stl",
+     "bytes": 555371,
+     "sha256": "19b15bad673583888b0e3df6c8398ae1ab45c7af36eb7b2f422dc2f49532a967"
+    },
+    {
+     "path": "github/getclacking-SA-profile-keys-3D-models/SA Row 3.scad",
+     "bytes": 505,
+     "sha256": "8d2c42fe9aad905f3ae4504fa346c7c6fdb1e87833fce9a1cc56ddebe43119c3"
+    },
+    {
+     "path": "github/getclacking-SA-profile-keys-3D-models/SA Row 3.stl",
+     "bytes": 647861,
+     "sha256": "6808361da2e84326521d371ef40b3e60a69a632dc4e246477468e32370cf36f9"
+    },
+    {
+     "path": "github/getclacking-SA-profile-keys-3D-models/SA-profile-TKL-and-keys.blend",
+     "bytes": 13531316,
+     "sha256": "b8c4549e4ebfde7a6ffd2d4e0475e85471be05b4acca1904988b7462397cf800"
+    },
+    {
+     "path": "github/getclacking-SA-profile-keys-3D-models/SA-refined-meshes.blend",
+     "bytes": 11789144,
+     "sha256": "cc73fac01d67147981d91b1d5127e3491f0f95205376db0e02291be532f5215c"
+    }
+   ]
+  },
+  {
+   "id": "fernandodeperto-topre_key",
+   "source": "github",
+   "pageUrl": "https://github.com/fernandodeperto/topre_key",
+   "pinnedUrl": "https://github.com/fernandodeperto/topre_key/tree/3d50b702b3ee6a97aa40c82af64b6bbc911c728d",
+   "commit": "3d50b702b3ee6a97aa40c82af64b6bbc911c728d",
+   "title": "Topre key (OpenSCAD)",
+   "credit": "Fernando Mendonca (GitHub: fernandodeperto), https://github.com/fernandodeperto/topre_key",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "licenceOnOwnerList": true,
+   "kind": "keycap-generator",
+   "what": {
+    "profiles": [
+     "topre"
+    ],
+    "rows": "per-row, measured by the author with calipers",
+    "isoEnter": false,
+    "nordicLegends": "none",
+    "notes": "The dxf/ logo inserts (franchise logos) are novelty and not downloaded."
+   },
+   "purposes": [
+    "keycap-geometry",
+    "printable-keycaps"
+   ],
+   "bytes": 16495,
+   "files": [
+    {
+     "path": "github/fernandodeperto-topre_key/LICENSE",
+     "bytes": 6556,
+     "sha256": "6a1ee543e5282cd9061881edf462e6fdab181f328da71fc2c9a6950a80e94d01"
+    },
+    {
+     "path": "github/fernandodeperto-topre_key/README.md",
+     "bytes": 395,
+     "sha256": "c2664278b48ff92c25734b727ddf9617b219e637fdec252b0e255334aa717e75"
+    },
+    {
+     "path": "github/fernandodeperto-topre_key/key.scad",
+     "bytes": 1939,
+     "sha256": "3e417161eccf7592da5b7f048461db7f3732839ee714326864351c0e64ba796e"
+    },
+    {
+     "path": "github/fernandodeperto-topre_key/modules.scad",
+     "bytes": 7605,
+     "sha256": "faf1c2c22374140a54c0fadda1fb21256c062be8a5b7aa386e7ec3a30d2910fb"
+    }
+   ]
+  },
+  {
+   "id": "Pelicram-Hattara-Printable-Low-Profile-Keycaps",
+   "source": "github",
+   "pageUrl": "https://github.com/Pelicram/Hattara-Printable-Low-Profile-Keycaps",
+   "pinnedUrl": "https://github.com/Pelicram/Hattara-Printable-Low-Profile-Keycaps/tree/dfa97764b12c91ef453fbb6b9fb67d2fc0c50e7d",
+   "commit": "dfa97764b12c91ef453fbb6b9fb67d2fc0c50e7d",
+   "title": "Hattara Printable Low Profile MX/Choc Keycaps",
+   "credit": "Pelicram (GitHub), https://github.com/Pelicram/Hattara-Printable-Low-Profile-Keycaps",
+   "licence": "TAPR-OHL-1.0",
+   "licenceUrl": "https://tapr.org/the-tapr-open-hardware-license/",
+   "licenceOnOwnerList": true,
+   "kind": "keycaps",
+   "what": {
+    "profiles": [
+     "low-profile (uniform, own design)",
+     "choc (Choc V1 stem, Choc and MX spacing)"
+    ],
+    "rows": "uniform; 1u, 1.25u, 1.5u, homing variants",
+    "isoEnter": true,
+    "nordicLegends": "none",
+    "notes": "ISO Enter for MX (MX-iso) and for Choc on MX spacing (Choc-mxs-iso). Raw caps only; sprues and OBJ duplicates skipped."
+   },
+   "purposes": [
+    "keycap-geometry",
+    "printable-keycaps"
+   ],
+   "bytes": 11259039,
+   "files": [
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/Choc Spacing/STEP/Raw Caps/Choc-cs-1_25u.step",
+     "bytes": 374099,
+     "sha256": "a78d7aadafa13a6e063c422197f3697b66ed0a6fa408a800a4b01ad48a89db53"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/Choc Spacing/STEP/Raw Caps/Choc-cs-1_5u.step",
+     "bytes": 448405,
+     "sha256": "a3f476c383426adcde0923a7324235dc70d519eb60f91b219ec0b7dd48ce62a7"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/Choc Spacing/STEP/Raw Caps/Choc-cs-1u.step",
+     "bytes": 381265,
+     "sha256": "a8e6d51ca85a88fe19b0b766867fa8c84a8ce53071fe168122bb57253e712e61"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/Choc Spacing/STEP/Raw Caps/Choc-cs-homing-bar-bottom.step",
+     "bytes": 430214,
+     "sha256": "cd0e98f7503d40c8d43ae85d2313dd4928eb3103cc7567f7f2dbdcf68fcd5ec0"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/Choc Spacing/STEP/Raw Caps/Choc-cs-homing-bar-center.step",
+     "bytes": 401105,
+     "sha256": "ebd3672c8e9059f6e54819c23624dec3ab33c75d60dcdeb6c2ea5c6383ce5aa9"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/Choc Spacing/STEP/Raw Caps/Choc-cs-homing-bump-bottom.step",
+     "bytes": 395051,
+     "sha256": "8a594d6e953d1322545deef5623ed7939358377c33e3930bb3181287ea5948c0"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/Choc Spacing/STEP/Raw Caps/Choc-cs-homing-bump-center.step",
+     "bytes": 395634,
+     "sha256": "a225017f740c660954d743ec933934925bed6d418759c00acaac090bc001a1c3"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/Choc Spacing/STEP/Raw Caps/Choc-cs-homing-scoop-classic.step",
+     "bytes": 354103,
+     "sha256": "439950da598aac68753d74be6ac3186b8bf7220850c4fd1cbc6e9f89cb9f11da"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/Choc Spacing/STEP/Raw Caps/Choc-cs-homing-scoop-ridge.step",
+     "bytes": 412926,
+     "sha256": "c1a3e7ccb6b6f08041e9e997181860a69fcc85158a5c50bf2b872e8f74e4aab0"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/MX Spacing/STEP/Raw Caps/Choc-mxs-1_25u.step",
+     "bytes": 368148,
+     "sha256": "922966c2c2533a3108b4e607064256e46355d97e556d3766ffb10f4c1a98b3af"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/MX Spacing/STEP/Raw Caps/Choc-mxs-1_5u.step",
+     "bytes": 395829,
+     "sha256": "7d04e67e9785d83084d99e68829be2b84fd4dfe2e2e2513910e90d07c5672405"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/MX Spacing/STEP/Raw Caps/Choc-mxs-1u.step",
+     "bytes": 318718,
+     "sha256": "ee276d9ca793a2311880871acd504b6b5e854255901893a2bacf2ca8bb55b748"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/MX Spacing/STEP/Raw Caps/Choc-mxs-homing-bar-bottom.step",
+     "bytes": 366035,
+     "sha256": "ffeaac35c221e99ac1089e1d90041e1647d26ea1609d1038bca3674571c37fc4"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/MX Spacing/STEP/Raw Caps/Choc-mxs-homing-bar-center.step",
+     "bytes": 366245,
+     "sha256": "645cf17953aeea227677a6e3cc74a6fbfa687d2e36be3d1056582971fa750a06"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/MX Spacing/STEP/Raw Caps/Choc-mxs-homing-bump-bottom.step",
+     "bytes": 348814,
+     "sha256": "00c76db2f76c869ea1ca8a9bdd43f14d76cf568221e11ea96231149dff687335"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/MX Spacing/STEP/Raw Caps/Choc-mxs-homing-bump-center.step",
+     "bytes": 348861,
+     "sha256": "e4ae8415bbb95251964d2bc796578caeb684b7a56fcb2593d61f38960a8666d3"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/MX Spacing/STEP/Raw Caps/Choc-mxs-homing-scoop-classic.step",
+     "bytes": 343973,
+     "sha256": "2129e5de37d2da883680882b3b192fe9dcd086b8cb75c7ceefe5efff5a9459c1"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/MX Spacing/STEP/Raw Caps/Choc-mxs-homing-scoop-ridge.step",
+     "bytes": 360206,
+     "sha256": "3c1f72493cf343dde7d4aede18c9eb5cff053e42ea4add85e48c98b5a3492e5a"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/Choc Keycaps/MX Spacing/STEP/Raw Caps/Choc-mxs-iso.step",
+     "bytes": 435396,
+     "sha256": "8f45f2d5be397d51f4217e0bd97c066f0d18c5f2a83d611826e90d70cba08b0c"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/LICENCE",
+     "bytes": 13960,
+     "sha256": "afa4c29ee49770bf07204d012c4d3f86c3dd44242d598d710634bb09c87f7314"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/MX Keycaps/STEP/Raw Caps/MX-1_25u.step",
+     "bytes": 288931,
+     "sha256": "bcb6d22e3f4ba418a785f3d0b7b58bf32d575e039476eefb049d361a92bc6e94"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/MX Keycaps/STEP/Raw Caps/MX-1_5u.step",
+     "bytes": 310410,
+     "sha256": "71e09e602e6f8c83e3bda4dcc9ed5ed26716b9985e92926549cf2117ba5ca2f4"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/MX Keycaps/STEP/Raw Caps/MX-1u.step",
+     "bytes": 346638,
+     "sha256": "9ba4bdaf150c12981d8f1a31559ce7fcd77f8fa4b5521b5ecefd5a4212a146dd"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/MX Keycaps/STEP/Raw Caps/MX-homing-bar-bottom.step",
+     "bytes": 487899,
+     "sha256": "04a83bfd50c1ad6821e3a1f0feefaccd5b92cb19c91bfac7a80c7eaa77d2462a"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/MX Keycaps/STEP/Raw Caps/MX-homing-bar-center.step",
+     "bytes": 529765,
+     "sha256": "6cd5c47498a9de5dfcb6d147a33f3738b66ef412d31c117bb3076892abe81ce7"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/MX Keycaps/STEP/Raw Caps/MX-homing-bump-bottom.step",
+     "bytes": 364181,
+     "sha256": "347617cf713cd2aa81d433ac25ce17a423619620a69fcc0886aa09b909d418b3"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/MX Keycaps/STEP/Raw Caps/MX-homing-bump-center.step",
+     "bytes": 343525,
+     "sha256": "5b89e35cdc561f4defa2ad67544eefc0fc2e256562a974591748c3aeee3949fa"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/MX Keycaps/STEP/Raw Caps/MX-homing-scoop-classic.step",
+     "bytes": 334465,
+     "sha256": "153bdf487136c5def46ac5359d9223ef4d4b16f207874c91ee181445a441d8cd"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/MX Keycaps/STEP/Raw Caps/MX-homing-scoop-ridge.step",
+     "bytes": 350799,
+     "sha256": "48da0425e48f5869811455e79bcb1172c8cf6c38883f53ecfed3d0281801ddf6"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/MX Keycaps/STEP/Raw Caps/MX-iso.step",
+     "bytes": 639371,
+     "sha256": "2e7b14da4ce9a9215f3883d3efb7d4712111f29d47854436d3510c396c0414e8"
+    },
+    {
+     "path": "github/Pelicram-Hattara-Printable-Low-Profile-Keycaps/README.md",
+     "bytes": 4068,
+     "sha256": "003c799f91c445e21d7ffea0356a2ab98434ab007c36ad3fa22a75d7f8563649"
+    }
+   ],
+   "licenceNote": "Accepted 2026-10-29 (Claude, under the owner's licence policy: open licences that allow derivatives are fine, share-alike terms honoured): reciprocal, like CC BY-SA."
+  },
+  {
+   "id": "crystalplanet-mlds-keycaps",
+   "source": "github",
+   "pageUrl": "https://github.com/crystalplanet/mlds-keycaps",
+   "pinnedUrl": "https://github.com/crystalplanet/mlds-keycaps/tree/e2c3cd8c7ffff122ed7b921a52c55f94c0b8f673",
+   "commit": "e2c3cd8c7ffff122ed7b921a52c55f94c0b8f673",
+   "title": "MLDS profile keycaps for Kailh Choc (muriworks)",
+   "credit": "Crystal Planet (GitHub: crystalplanet), https://github.com/crystalplanet/mlds-keycaps",
+   "licence": "CC-BY-NC-SA-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "licenceOnOwnerList": true,
+   "kind": "keycaps",
+   "what": {
+    "profiles": [
+     "choc (MLDS low-profile, sculpted with convex variants)"
+    ],
+    "rows": "1u-2.75u, 6.25u convex, homing, convex",
+    "isoEnter": true,
+    "nordicLegends": "none",
+    "notes": "muriworks/mlds-keycaps redirects here (the designer's repository). Solid-stem duplicates skipped."
+   },
+   "purposes": [
+    "keycap-geometry",
+    "printable-keycaps"
+   ],
+   "bytes": 18922944,
+   "files": [
+    {
+     "path": "github/crystalplanet-mlds-keycaps/LICENSE",
+     "bytes": 20849,
+     "sha256": "1349a4b6148492b44f629e64eed676612e234fe9a839e4f3b277c1482c8849f1"
+    },
+    {
+     "path": "github/crystalplanet-mlds-keycaps/models/regular-stem/step/100.stp",
+     "bytes": 628942,
+     "sha256": "09ec377a34d7d32eae680b6b9bb2d3b5af769e3d3f1ca49a39ec8b88a526f6f1"
+    },
+    {
+     "path": "github/crystalplanet-mlds-keycaps/models/regular-stem/step/100_convex.stp",
+     "bytes": 668303,
+     "sha256": "5346607567de7e27b8922ba40adeb0f0690e9b8a179c502de74b5fc88e37340d"
+    },
+    {
+     "path": "github/crystalplanet-mlds-keycaps/models/regular-stem/step/100_homing.stp",
+     "bytes": 654825,
+     "sha256": "e6d9a4ec170c491618ad0c8c8ad4d174f752e9b8f2e12a57a9edf352483cbf7d"
+    },
+    {
+     "path": "github/crystalplanet-mlds-keycaps/models/regular-stem/step/125.stp",
+     "bytes": 593289,
+     "sha256": "966978185e1f221577823b137029e3a4add74d5324118384e9f053e3459f1e65"
+    },
+    {
+     "path": "github/crystalplanet-mlds-keycaps/models/regular-stem/step/125_convex.stp",
+     "bytes": 799435,
+     "sha256": "0a1a3dfcd71da4529d2295522293e4dabb066b54b6b829ad6904c13ff990cf2b"
+    },
+    {
+     "path": "github/crystalplanet-mlds-keycaps/models/regular-stem/step/150.stp",
+     "bytes": 559657,
+     "sha256": "f61121b9552a936c99c8cf1bcf4db69df6dbceaf6360878bd2c8285328fc6425"
+    },
+    {
+     "path": "github/crystalplanet-mlds-keycaps/models/regular-stem/step/175.stp",
+     "bytes": 561262,
+     "sha256": "9184985453900e8189b020045ffa8d7d7ec66ed9f3122e9963ba6a4a601bc272"
+    },
+    {
+     "path": "github/crystalplanet-mlds-keycaps/models/regular-stem/step/200.stp",
+     "bytes": 775976,
+     "sha256": "52fe88c182dafe618f0bf3f16010d3ffa2b92d5777748033cbf144fe13effd6e"
+    },
+    {
+     "path": "github/crystalplanet-mlds-keycaps/models/regular-stem/step/200_vertical.stp",
+     "bytes": 748879,
+     "sha256": "7eb27b26d68fa9e501149358e1b7af63447e5a91a4f28becea9e9a4b52e82d33"
+    },
+    {
+     "path": "github/crystalplanet-mlds-keycaps/models/regular-stem/step/225.stp",
+     "bytes": 713146,
+     "sha256": "0e6612c11b52fb3eb22cbf3e2bc6e4863b436b997510303594ad97230d8a6b8b"
+    },
+    {
+     "path": "github/crystalplanet-mlds-keycaps/models/regular-stem/step/275.stp",
+     "bytes": 761276,
+     "sha256": "7f3faf80b2b2c7c651577ba2c55a154cb2b971ce3d00059b7c1d0c42c92da425"
+    },
+    {
+     "path": "github/crystalplanet-mlds-keycaps/models/regular-stem/step/625_convex.stp",
+     "bytes": 1203765,
+     "sha256": "dc3e9ceb59a61fce335d837b1b044bc6527c70f5184f995294960bc1f2662076"
+    },
+    {
+     "path": "github/crystalplanet-mlds-keycaps/models/regular-stem/step/iso_enter.stp",
+     "bytes": 901472,
+     "sha256": "2126a813faebfd1dad136ac6051907a5aea61bcc61f13b08a0da54f6a90eaae4"
+    },
+    {
+     "path": "github/crystalplanet-mlds-keycaps/models/regular-stem/stl/100.stl",
+     "bytes": 3906784,
+     "sha256": "25d02c0cf98694686bea4487c7619b225773057574cccc60e0adc10c13afbc8f"
+    },
+    {
+     "path": "github/crystalplanet-mlds-keycaps/models/regular-stem/stl/iso_enter.stl",
+     "bytes": 5425084,
+     "sha256": "715ec527f1cac54f7dc124300ae3a43638a94b01bc87cc972eef871b1308ac83"
+    }
+   ]
+  },
+  {
+   "id": "fivedee-15x15-Choc-Keycap",
+   "source": "github",
+   "pageUrl": "https://github.com/fivedee/15x15-Choc-Keycap",
+   "pinnedUrl": "https://github.com/fivedee/15x15-Choc-Keycap/tree/f1e308da66d8e14754ee8000c1316712790315eb",
+   "commit": "f1e308da66d8e14754ee8000c1316712790315eb",
+   "title": "15x15 Kailh Choc v1 keycap",
+   "credit": "Noelle Dee (GitHub: fivedee), https://github.com/fivedee/15x15-Choc-Keycap",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceOnOwnerList": true,
+   "kind": "keycaps",
+   "what": {
+    "profiles": [
+     "choc (small 15x15 mm cap)"
+    ],
+    "rows": "uniform 1u",
+    "isoEnter": false,
+    "nordicLegends": "none"
+   },
+   "purposes": [
+    "keycap-geometry"
+   ],
+   "bytes": 1479557,
+   "files": [
+    {
+     "path": "github/fivedee-15x15-Choc-Keycap/LICENSE",
+     "bytes": 18650,
+     "sha256": "7e7170e3cebf88a9f60c7b8421418323c09304da1af4d5e90f4da1dc1c8a2661"
+    },
+    {
+     "path": "github/fivedee-15x15-Choc-Keycap/README.md",
+     "bytes": 1531,
+     "sha256": "03e5555045a0819e305f83b30e94c04d284d53e9a07d4b06efcaf757c5512bc0"
+    },
+    {
+     "path": "github/fivedee-15x15-Choc-Keycap/minspaced-choc-keycap.step",
+     "bytes": 928792,
+     "sha256": "37449d57d4e2cbb1ce5375eaeb5fb936c0a71451fb54d13017aa60496efb7c87"
+    },
+    {
+     "path": "github/fivedee-15x15-Choc-Keycap/minspaced-choc-keycap.stl",
+     "bytes": 530584,
+     "sha256": "03d3963ab9628737b6d7eed0b95e0245802db4bb955dd6eef2e9a7774b12ba49"
+    }
+   ]
+  },
+  {
+   "id": "dennisleexyz-keycaps",
+   "source": "github",
+   "pageUrl": "https://github.com/dennisleexyz/keycaps",
+   "pinnedUrl": "https://github.com/dennisleexyz/keycaps/tree/7a211194823ab4e66b943a1f43caa551ed4a772d",
+   "commit": "7a211194823ab4e66b943a1f43caa551ed4a772d",
+   "title": "FR (Flat Rectangular) and GF keycap profiles",
+   "credit": "Dennis Lee (GitHub: dennisleexyz), https://github.com/dennisleexyz/keycaps",
+   "licence": "GPL-3.0",
+   "licenceUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "licenceOnOwnerList": true,
+   "kind": "keycap-generator",
+   "what": {
+    "profiles": [
+     "flat (FR flat rectangular, MF)",
+     "GF (Gridfinity-style)"
+    ],
+    "rows": "uniform",
+    "isoEnter": false,
+    "nordicLegends": "none"
+   },
+   "purposes": [
+    "keycap-geometry",
+    "printable-keycaps"
+   ],
+   "bytes": 48870,
+   "files": [
+    {
+     "path": "github/dennisleexyz-keycaps/LICENSE",
+     "bytes": 34674,
+     "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
+    },
+    {
+     "path": "github/dennisleexyz-keycaps/README.md",
+     "bytes": 7608,
+     "sha256": "afc5a23d5aae3dbc8b36d1d8733a93e9855b7d13d1b45d54d136bef45fccc763"
+    },
+    {
+     "path": "github/dennisleexyz-keycaps/fr.scad",
+     "bytes": 1573,
+     "sha256": "c7257ecc725e1f1a820961b0cf638ee8bbf3928fbd6f7fecd21fe891a86b61b6"
+    },
+    {
+     "path": "github/dennisleexyz-keycaps/gf.scad",
+     "bytes": 1924,
+     "sha256": "312feb38e3ec22f8170e75a42a542013251b8097ac952289fd6f0fe32939572c"
+    },
+    {
+     "path": "github/dennisleexyz-keycaps/mf.scad",
+     "bytes": 2189,
+     "sha256": "500e73d82ce30b7c3cdeb3d7d1fba796f690f05d773ad5482721bba6b3cf6902"
+    },
+    {
+     "path": "github/dennisleexyz-keycaps/stem.scad",
+     "bytes": 902,
+     "sha256": "a2e0cd8d945059194454165a9e6c0000a43c14117e3b14e175173141415fcc2c"
+    }
+   ]
+  },
+  {
+   "id": "ergohaven-sculpt-keycaps",
+   "source": "github",
+   "pageUrl": "https://github.com/ergohaven/sculpt-keycaps",
+   "pinnedUrl": "https://github.com/ergohaven/sculpt-keycaps/tree/0ccf64d0ceb13da1c31d0accc2e27e4dbbec7d76",
+   "commit": "0ccf64d0ceb13da1c31d0accc2e27e4dbbec7d76",
+   "title": "Sculpt keycaps: parametric keycap generator (CadQuery)",
+   "credit": "ergohaven (GitHub), https://github.com/ergohaven/sculpt-keycaps",
+   "licence": "GPL-3.0",
+   "licenceUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "licenceOnOwnerList": true,
+   "kind": "keycap-generator",
+   "what": {
+    "profiles": [
+     "sculpted (own, parametric)"
+    ],
+    "rows": "parametric",
+    "isoEnter": false,
+    "nordicLegends": "none"
+   },
+   "purposes": [
+    "keycap-geometry",
+    "printable-keycaps"
+   ],
+   "bytes": 118674,
+   "files": [
+    {
+     "path": "github/ergohaven-sculpt-keycaps/LICENSE",
+     "bytes": 35149,
+     "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+     "path": "github/ergohaven-sculpt-keycaps/README.md",
+     "bytes": 5083,
+     "sha256": "a2cbf0ff36b496b1ddddc9b223733ef74ba214914af0d86429d86cae2bedc8d6"
+    },
+    {
+     "path": "github/ergohaven-sculpt-keycaps/Sculpt_keycaps_v1.py",
+     "bytes": 78442,
+     "sha256": "0a5fe742e6155db117e3ecf4c592074f5403ea67742294a3bccca6c3dc9f7bd7"
+    }
+   ]
+  },
+  {
+   "id": "kiswitch-keyswitch-kicad-library-3d",
+   "source": "github",
+   "pageUrl": "https://github.com/kiswitch/keyswitch-kicad-library",
+   "pinnedUrl": "https://github.com/kiswitch/keyswitch-kicad-library/tree/9edbd5ea3f5f4e36cbdfaefdf3d8b5c28277a416",
+   "commit": "9edbd5ea3f5f4e36cbdfaefdf3d8b5c28277a416",
+   "title": "Keyswitch KiCad library: switch and stabilizer 3D models",
+   "credit": "kiswitch (GitHub), https://github.com/kiswitch/keyswitch-kicad-library",
+   "licence": "CC-BY-SA-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "licenceOnOwnerList": true,
+   "kind": "switches",
+   "what": {
+    "profiles": [],
+    "isoEnter": false,
+    "nordicLegends": "none",
+    "notes": "Cherry MX and Kailh Choc V1 switch bodies and MX stabilizers, for renders where switches show between or under caps. The library's 3D models are CC BY-SA 4.0 (its code MIT)."
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 8225640,
+   "files": [
+    {
+     "path": "github/kiswitch-keyswitch-kicad-library-3d/LICENSE-CC-BY-SA",
+     "bytes": 744,
+     "sha256": "0d7fcece7cb5d85d44c97680cd042f635d533fd32af93abb789ef7dbdb052fdf"
+    },
+    {
+     "path": "github/kiswitch-keyswitch-kicad-library-3d/README.md",
+     "bytes": 6242,
+     "sha256": "d344c53cc2b372836e392adf447e09049215f5e8b8163728fb1b1a067b33d7bc"
+    },
+    {
+     "path": "github/kiswitch-keyswitch-kicad-library-3d/library/3dmodels/3d-library.3dshapes/SW_Cherry_MX_Plate.stp",
+     "bytes": 2710651,
+     "sha256": "9cfc2322ab26bd304066fde2c3373a80951a32e9bffe52388589b9a5e6ac9182"
+    },
+    {
+     "path": "github/kiswitch-keyswitch-kicad-library-3d/library/3dmodels/3d-library.3dshapes/SW_Kailh_Choc_V1.stp",
+     "bytes": 1326157,
+     "sha256": "669d72c083f226e1f9ee9e9dc8424c18e9641984223ba5422a1235d773a6a9a8"
+    },
+    {
+     "path": "github/kiswitch-keyswitch-kicad-library-3d/library/3dmodels/3d-library.3dshapes/Stabilizer_Cherry_MX_2.00u.stp",
+     "bytes": 2091860,
+     "sha256": "1e7adf9cdea9a10258aa006d32602e403de2b8c63dee88f238b9c11677499d9c"
+    },
+    {
+     "path": "github/kiswitch-keyswitch-kicad-library-3d/library/3dmodels/3d-library.3dshapes/Stabilizer_Cherry_MX_6.25u.stp",
+     "bytes": 2089986,
+     "sha256": "485a61f7da35a282389ecad2f72adc7f9e89424b0347934c3e664984ef612c66"
+    }
+   ]
+  },
+  {
+   "id": "MajorKoos-KBDParts-dsa-keycaps",
+   "source": "github",
+   "pageUrl": "https://github.com/MajorKoos/KBDParts",
+   "pinnedUrl": "https://github.com/MajorKoos/KBDParts/tree/ed2e077b5d48197960eebcc56915f465c7ebb3f7",
+   "commit": "ed2e077b5d48197960eebcc56915f465c7ebb3f7",
+   "title": "KBDParts: DSA blank keycaps 1u-2.75u",
+   "credit": "MajorKoos (GitHub), https://github.com/MajorKoos/KBDParts",
+   "licence": "MIT",
+   "licenceUrl": "https://opensource.org/license/mit",
+   "licenceOnOwnerList": true,
+   "kind": "keycaps",
+   "what": {
+    "profiles": [
+     "dsa"
+    ],
+    "rows": "uniform; 1u-2.75u and shift",
+    "isoEnter": false,
+    "nordicLegends": "none",
+    "notes": "Gives DSA's base size, which keycap-profiles.json lacks."
+   },
+   "purposes": [
+    "keycap-geometry",
+    "printable-keycaps"
+   ],
+   "bytes": 1816639,
+   "files": [
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/100u.3mf",
+     "bytes": 45087,
+     "sha256": "d5cc745f5024ce7c6132b3b5f4937d3b59eb8acfe23bb04c25e1c4a2e1f24543"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/100u.stl",
+     "bytes": 418284,
+     "sha256": "d1854055e29434f1c390ef93c3ad822b2672616c99cb7480f282fed09cba5a51"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/125u.3mf",
+     "bytes": 39204,
+     "sha256": "4d671f4889287e422f7d02a7fdf298b0890e41af5898c11cedc0c9e5bf5d908a"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/125u.stl",
+     "bytes": 147184,
+     "sha256": "92f1cf8904f976ef5827fec40e1e32d99738692cc0683eefe433fde5e9c8a747"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/150u.3mf",
+     "bytes": 35397,
+     "sha256": "7bef9952d076f10beae162ebf0899d61dce6a60f6eda9c034af9ba941da30c5b"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/150u.stl",
+     "bytes": 128584,
+     "sha256": "aedff476887e2d959ed0a5d9fd6fd4786a785060aebee0f3510316d732ed190d"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/175u.3mf",
+     "bytes": 30760,
+     "sha256": "d7ad7bc86a881a4bb584eaab63954b15aff8ec1edb03c278a3d503a9d5dd22d2"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/175u.stl",
+     "bytes": 113084,
+     "sha256": "40526045abcd9547b55fb7ef4f70a9d49a39ee34451b066c811db5c306342c25"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/200u.3mf",
+     "bytes": 38565,
+     "sha256": "8b5b94bff326f6bded3a2fa0e6cb91f7bc04039896b4d2d1ac8fbe7798a516c5"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/200u.stl",
+     "bytes": 145684,
+     "sha256": "193e53035f6538cbb05f14c7f6bdab26c9d09ac24b402955c8cb5ce18cedf8c9"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/225u.3mf",
+     "bytes": 37313,
+     "sha256": "120d2fccf4b7750928c20e88c1c8ddb9ccf1c321e805a3a7d7c09de64913d847"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/225u.stl",
+     "bytes": 138684,
+     "sha256": "2dae96fcb8a1c2c02d42aefd00d6fce6204425b7599141943e86a4beea93cd5c"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/250u.3mf",
+     "bytes": 35703,
+     "sha256": "ff5ceb135a3949b580c03d190275860cee0a5020d855aced7b40db3cdbe75ed9"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/250u.stl",
+     "bytes": 135084,
+     "sha256": "2a74ad167ede117da70c20cbd8d9e2d2c86f8386b60a97efd839c3d66bd725f7"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/275u.3mf",
+     "bytes": 33309,
+     "sha256": "1e063a1696c6fc7ce3cd2388ee9e9d2e92c4b97032bac5f1277d1d7130a6dc38"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/275u.stl",
+     "bytes": 125984,
+     "sha256": "3454187d75d680fcacc1cac0b22ac6bf9a124646fcf6a4b41e2ec44c60197d8c"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/Keycaps/DSA/DSA_Blanks/Shift.stl",
+     "bytes": 167484,
+     "sha256": "0ff2d4b2f563a2690a5b6eb673490bead6ef91c9f099238f22d9a6fff5738b5c"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/LICENSE",
+     "bytes": 1066,
+     "sha256": "2cb1d5fde9ca1ebab1e23d5f29d2462dcc5532a9cb296cc9ddc8b5d1e3ce9bac"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-dsa-keycaps/README.md",
+     "bytes": 179,
+     "sha256": "b6a81c469c3559befb5245967ff0f16e8fda34d1669b19da576b9a027aa2d15d"
+    }
+   ]
+  },
+  {
+   "id": "MajorKoos-KBDParts-g20ish-keycaps",
+   "source": "github",
+   "pageUrl": "https://github.com/MajorKoos/KBDParts",
+   "pinnedUrl": "https://github.com/MajorKoos/KBDParts/tree/ed2e077b5d48197960eebcc56915f465c7ebb3f7",
+   "commit": "ed2e077b5d48197960eebcc56915f465c7ebb3f7",
+   "title": "KBDParts: G20-like keycaps",
+   "credit": "MajorKoos (GitHub), https://github.com/MajorKoos/KBDParts",
+   "licence": "MIT",
+   "licenceUrl": "https://opensource.org/license/mit",
+   "licenceOnOwnerList": true,
+   "kind": "keycaps",
+   "what": {
+    "profiles": [
+     "g20 (approximation, 'G20ish')"
+    ],
+    "rows": "uniform; 1u, arrows, Del, homing",
+    "isoEnter": false,
+    "nordicLegends": "none"
+   },
+   "purposes": [
+    "keycap-geometry"
+   ],
+   "bytes": 2407629,
+   "files": [
+    {
+     "path": "github/MajorKoos-KBDParts-g20ish-keycaps/Keycaps/G20ish/100u.3mf",
+     "bytes": 95977,
+     "sha256": "0c8d28600065486ed33c83fca98165e2b9187fcd52eb9b5cc5d5c5513aea0515"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-g20ish-keycaps/Keycaps/G20ish/100u.stl",
+     "bytes": 192784,
+     "sha256": "cc05359be8ad5b557523ba5d49f15cf0f78928e597d5cfdc8fae766e07e94175"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-g20ish-keycaps/Keycaps/G20ish/Arrow.3mf",
+     "bytes": 88871,
+     "sha256": "a4106a79f7f7b2af324a49ff447acd75374c672303d853d477fc21cfeec2fdd8"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-g20ish-keycaps/Keycaps/G20ish/Body1.stl",
+     "bytes": 154684,
+     "sha256": "999cafe788216356a07ace63c7fc27b69ba99f66c5d2c311b47e85b05905fec5"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-g20ish-keycaps/Keycaps/G20ish/Del.stl",
+     "bytes": 177284,
+     "sha256": "8c5f23132da9ce9d936e55b3ff96cc2315ab9dffb2b6da337214a0ea959b7bf7"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-g20ish-keycaps/Keycaps/G20ish/GH.3mf",
+     "bytes": 189600,
+     "sha256": "9bee6317397c5d0fd1012eae99a7e73450a5fb857023f1759b0fdd8443c331c4"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-g20ish-keycaps/Keycaps/G20ish/GH.stl",
+     "bytes": 374684,
+     "sha256": "0627150d15a3d20836d4164b4fa8d3839f391515ae6dfb214fe1595143c86636"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-g20ish-keycaps/Keycaps/G20ish/Keys.3mf",
+     "bytes": 553406,
+     "sha256": "769ffe38b82d32708e3ce5244d5643950954e20101e9d0899f8407ee879f61dc"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-g20ish-keycaps/Keycaps/G20ish/arrow.stl",
+     "bytes": 161884,
+     "sha256": "af34e8848900e7dfe2b73ed3d677d796af34e0996ca4d9f42b853e038edc366b"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-g20ish-keycaps/Keycaps/G20ish/g20Ish.3mf",
+     "bytes": 224605,
+     "sha256": "c99b2131d13958789a27dc6f536337bb8bb8ca88f26ed414205c02bdff8c82d4"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-g20ish-keycaps/Keycaps/G20ish/g20Ish.stl",
+     "bytes": 192784,
+     "sha256": "65f4a023cebb48e8d65d5f51985ea1b39494351d2d2eadd065a6c24ff90d1df7"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-g20ish-keycaps/LICENSE",
+     "bytes": 1066,
+     "sha256": "2cb1d5fde9ca1ebab1e23d5f29d2462dcc5532a9cb296cc9ddc8b5d1e3ce9bac"
+    }
+   ]
+  },
+  {
+   "id": "MajorKoos-KBDParts-alice-case",
+   "source": "github",
+   "pageUrl": "https://github.com/MajorKoos/KBDParts",
+   "pinnedUrl": "https://github.com/MajorKoos/KBDParts/tree/ed2e077b5d48197960eebcc56915f465c7ebb3f7",
+   "commit": "ed2e077b5d48197960eebcc56915f465c7ebb3f7",
+   "title": "KBDParts: 3D printed Alice-layout case",
+   "credit": "MajorKoos (GitHub), https://github.com/MajorKoos/KBDParts",
+   "licence": "MIT",
+   "licenceUrl": "https://opensource.org/license/mit",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "Alice (ergonomic angled 65%-ish)",
+    "isoEnter": false,
+    "notes": "Whole top, bottom, plate and weight; split print pieces skipped."
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 3297204,
+   "files": [
+    {
+     "path": "github/MajorKoos-KBDParts-alice-case/Keyboard Cases/Alice/Bottom.step",
+     "bytes": 231202,
+     "sha256": "2a4e0953e0442982d7c6e98a9b3bb61439a486820d0ca34e5dd115b844e050c9"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-alice-case/Keyboard Cases/Alice/Bottom.stl",
+     "bytes": 329484,
+     "sha256": "84de5db0afff0ec07cbb30f6eb18fc07cabdfbdbaaed15014e6a38440c106bdf"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-alice-case/Keyboard Cases/Alice/Plate.stl",
+     "bytes": 746284,
+     "sha256": "f0d89191fdebcc2ef5841b233a218d90e365891c6cceba3fa767d8af7f70a4a6"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-alice-case/Keyboard Cases/Alice/Top.step",
+     "bytes": 763780,
+     "sha256": "90c3f4c78ab654d99b42f44cfa3e3044d7b8801f9db677775800db6e2740cd0c"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-alice-case/Keyboard Cases/Alice/Top.stl",
+     "bytes": 1049484,
+     "sha256": "e5ea4666ed4c274320dfa5d13a04a1fb13ea612846039809aff1ce2486a04c83"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-alice-case/Keyboard Cases/Alice/Weight.step",
+     "bytes": 61464,
+     "sha256": "c68d721fab3cdb54f54f4cf1ec096544d8fa45f087ffb3921e5af508122cc17b"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-alice-case/Keyboard Cases/Alice/Weight.stl",
+     "bytes": 45884,
+     "sha256": "dbee0b1b245cb312bafe076b7762f6b8cadc90c541d22d51bbcd9a7698a6ecad"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-alice-case/Keyboard Cases/Alice/wrist.step",
+     "bytes": 46072,
+     "sha256": "79ded94495d141d48a653abdad6eae2305709fde28955c3b4ef55e9c0caad18e"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-alice-case/Keyboard Cases/Alice/wrist.stl",
+     "bytes": 22484,
+     "sha256": "09462f7e6e3a6f056495e54043a7713783345085d2f6124cbf8df5098831c98b"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-alice-case/LICENSE",
+     "bytes": 1066,
+     "sha256": "2cb1d5fde9ca1ebab1e23d5f29d2462dcc5532a9cb296cc9ddc8b5d1e3ce9bac"
+    }
+   ]
+  },
+  {
+   "id": "MajorKoos-KBDParts-planck-case",
+   "source": "github",
+   "pageUrl": "https://github.com/MajorKoos/KBDParts",
+   "pinnedUrl": "https://github.com/MajorKoos/KBDParts/tree/ed2e077b5d48197960eebcc56915f465c7ebb3f7",
+   "commit": "ed2e077b5d48197960eebcc56915f465c7ebb3f7",
+   "title": "KBDParts: Planck case",
+   "credit": "MajorKoos (GitHub), https://github.com/MajorKoos/KBDParts",
+   "licence": "MIT",
+   "licenceUrl": "https://opensource.org/license/mit",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "Planck (40% ortholinear)",
+    "isoEnter": false
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 2375950,
+   "files": [
+    {
+     "path": "github/MajorKoos-KBDParts-planck-case/Keyboard Cases/Planck/Planck.stl",
+     "bytes": 2374884,
+     "sha256": "26b2c36b0eca8dda86d88e25831cb50a14b8aeaf6bfcb2ca02f2732f133e0dfe"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-planck-case/LICENSE",
+     "bytes": 1066,
+     "sha256": "2cb1d5fde9ca1ebab1e23d5f29d2462dcc5532a9cb296cc9ddc8b5d1e3ce9bac"
+    }
+   ]
+  },
+  {
+   "id": "MajorKoos-KBDParts-vea-split-case",
+   "source": "github",
+   "pageUrl": "https://github.com/MajorKoos/KBDParts",
+   "pinnedUrl": "https://github.com/MajorKoos/KBDParts/tree/ed2e077b5d48197960eebcc56915f465c7ebb3f7",
+   "commit": "ed2e077b5d48197960eebcc56915f465c7ebb3f7",
+   "title": "KBDParts: VE.A split case",
+   "credit": "MajorKoos (GitHub), https://github.com/MajorKoos/KBDParts",
+   "licence": "MIT",
+   "licenceUrl": "https://opensource.org/license/mit",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "VE.A (split 60%-ish with tenting)",
+    "isoEnter": false
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 5427744,
+   "files": [
+    {
+     "path": "github/MajorKoos-KBDParts-vea-split-case/Keyboard Cases/VE.A/Tent1.stl",
+     "bytes": 2123384,
+     "sha256": "8584f51b5f90ce172b9a1bb33856a3a918c47b131d1442800f1dee9b465c6b45"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-vea-split-case/Keyboard Cases/VE.A/Tent2.stl",
+     "bytes": 567884,
+     "sha256": "8f958bf3093f8902cf8a040fa9462977541b8e5dd0d2f5777f1fc8765a8578de"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-vea-split-case/Keyboard Cases/VE.A/bottom-left.f3d",
+     "bytes": 194094,
+     "sha256": "08b1042547e304ed287d4c44a23f599bb1826a0d64db9db9609e87a28734978f"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-vea-split-case/Keyboard Cases/VE.A/bottom-left.stl",
+     "bytes": 157784,
+     "sha256": "8b6166a83d0c0ba2438a0ce3728a02228ffab3db88f9be6778a2225e5de223b3"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-vea-split-case/Keyboard Cases/VE.A/bottom-right.f3d",
+     "bytes": 176156,
+     "sha256": "02c65d45c3f30b09a58f349e16cddc2cb23e075025c508fa67c5b4745d18f245"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-vea-split-case/Keyboard Cases/VE.A/bottom-right.stl",
+     "bytes": 154084,
+     "sha256": "ce439191d86173838746bed4d273e061bf2a4acdf056ca2e628159033ef54e11"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-vea-split-case/Keyboard Cases/VE.A/plate-left.stl",
+     "bytes": 294084,
+     "sha256": "8f7d0dd9af61a6cab6725c6e78a91c973fd6146dff0dd20750f267491025cf90"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-vea-split-case/Keyboard Cases/VE.A/plate-right.stl",
+     "bytes": 292884,
+     "sha256": "529fce671a8f567f03344c1d784bacf3f12f67c5cca5d9aef8c65b151f0d286f"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-vea-split-case/Keyboard Cases/VE.A/top-left.f3d",
+     "bytes": 591522,
+     "sha256": "a340d3da309c6453f815a1fd2ea2eae8a9380fe7e1f0f05857cdc092179dea0e"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-vea-split-case/Keyboard Cases/VE.A/top-left.stl",
+     "bytes": 207584,
+     "sha256": "4151f0fdea46c758aa0d5cfbef4e10b4681c468b54a44308d061d5e65f17cf43"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-vea-split-case/Keyboard Cases/VE.A/top-right.f3d",
+     "bytes": 435934,
+     "sha256": "5e30bd1edb301c8fb78c7ede25b798ea0086c04c77f1e14b955a42963071d0d5"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-vea-split-case/Keyboard Cases/VE.A/top-right.stl",
+     "bytes": 231284,
+     "sha256": "85ffaf2f3e026cf331b76296fe81f7debdec279081a594ec1509ab4ffb2744e8"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-vea-split-case/LICENSE",
+     "bytes": 1066,
+     "sha256": "2cb1d5fde9ca1ebab1e23d5f29d2462dcc5532a9cb296cc9ddc8b5d1e3ce9bac"
+    }
+   ]
+  },
+  {
+   "id": "MajorKoos-KBDParts-prime-em7-case",
+   "source": "github",
+   "pageUrl": "https://github.com/MajorKoos/KBDParts",
+   "pinnedUrl": "https://github.com/MajorKoos/KBDParts/tree/ed2e077b5d48197960eebcc56915f465c7ebb3f7",
+   "commit": "ed2e077b5d48197960eebcc56915f465c7ebb3f7",
+   "title": "KBDParts: Prime_E m.7 case",
+   "credit": "MajorKoos (GitHub), https://github.com/MajorKoos/KBDParts",
+   "licence": "MIT",
+   "licenceUrl": "https://opensource.org/license/mit",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "Prime_E (40% staggered with split space)",
+    "isoEnter": false,
+    "notes": "Whole-piece STL and STEP; the 31 MB assembly and split pieces skipped."
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 44453690,
+   "files": [
+    {
+     "path": "github/MajorKoos-KBDParts-prime-em7-case/Keyboard Cases/Prime_Em.7/Prime_Em.7_Bottom.step",
+     "bytes": 15112635,
+     "sha256": "451014c2575c2dedb9355868886c97233a76a39c97773fddd7fd8ffcef8fd33d"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-prime-em7-case/Keyboard Cases/Prime_Em.7/Prime_Em.7_Bottom.stl",
+     "bytes": 5817684,
+     "sha256": "4439f5665f10a8e87b30b6f0002325f641730ff012d6a224851d98e69bb9398d"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-prime-em7-case/Keyboard Cases/Prime_Em.7/Prime_Em.7_Plate.step",
+     "bytes": 464786,
+     "sha256": "03e46c702b93f88567d73bbfa59efca65acc6c4223097de9f5c041690614cb2a"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-prime-em7-case/Keyboard Cases/Prime_Em.7/Prime_Em.7_Plate.stl",
+     "bytes": 154484,
+     "sha256": "d0b0c3273427b57c4aa372182145d78a5abd5002abf325b85fd62bc8f4588256"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-prime-em7-case/Keyboard Cases/Prime_Em.7/Prime_Em.7_Top.step",
+     "bytes": 12626451,
+     "sha256": "884afd0fcb583358ad8272c5f05f1d612db60c1c421b0c01dc9088bff81d28c5"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-prime-em7-case/Keyboard Cases/Prime_Em.7/Prime_Em.7_Top.stl",
+     "bytes": 10276584,
+     "sha256": "0252f1628561d5e3b9d168efa430ceb948374191b17e1b80baa0abe487ef5497"
+    },
+    {
+     "path": "github/MajorKoos-KBDParts-prime-em7-case/LICENSE",
+     "bytes": 1066,
+     "sha256": "2cb1d5fde9ca1ebab1e23d5f29d2462dcc5532a9cb296cc9ddc8b5d1e3ce9bac"
+    }
+   ]
+  },
+  {
+   "id": "kkatano-bakeneko-60",
+   "source": "github",
+   "pageUrl": "https://github.com/kkatano/bakeneko-60",
+   "pinnedUrl": "https://github.com/kkatano/bakeneko-60/tree/8db5497954bb25736034a91976203cf648ab9853",
+   "commit": "8db5497954bb25736034a91976203cf648ab9853",
+   "title": "Bakeneko 60 case",
+   "credit": "Koichi Katano (GitHub: kkatano), https://github.com/kkatano/bakeneko-60",
+   "licence": "MIT",
+   "licenceUrl": "https://opensource.org/license/mit",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "60% (O-ring mount)",
+    "isoEnter": false,
+    "notes": "Machined case STEP plus a printable split version."
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 1010491,
+   "files": [
+    {
+     "path": "github/kkatano-bakeneko-60/LICENSE",
+     "bytes": 1064,
+     "sha256": "fcb6d93cab3f2256d4ed144637426a34c81962bf3aaac0b3b7f575faedb2074a"
+    },
+    {
+     "path": "github/kkatano-bakeneko-60/README.md",
+     "bytes": 2648,
+     "sha256": "a471885318954f47a7a91c3b9cf57f3c903db4d164571013e9a5a4d5c41948f2"
+    },
+    {
+     "path": "github/kkatano-bakeneko-60/case-pla/bakeneko-60-pla-split-left.stl",
+     "bytes": 282984,
+     "sha256": "9c73318c36fc25688e5cc5ba6eed8aa0bf75ebb9a16f5b0724af84fb19b3ed5e"
+    },
+    {
+     "path": "github/kkatano-bakeneko-60/case-pla/bakeneko-60-pla-split-right.stl",
+     "bytes": 230884,
+     "sha256": "63f7c0dbb7c7852152ebbc58ab81dc6613137d8c7124a0d72ed5557377c2ce25"
+    },
+    {
+     "path": "github/kkatano-bakeneko-60/case-pla/bakeneko-60-pla-split-usb.stl",
+     "bytes": 76284,
+     "sha256": "177943dfc5252b546922674f0a8f045f3e12322f477a92658b7590e12400d94c"
+    },
+    {
+     "path": "github/kkatano-bakeneko-60/case-pla/bakeneko-60-pla.step",
+     "bytes": 190880,
+     "sha256": "db00274f6ecb90a5d930ce5c2e992dd790c1403777f34e8256c0541a300c0058"
+    },
+    {
+     "path": "github/kkatano-bakeneko-60/case/bakeneko-60-case.step",
+     "bytes": 225747,
+     "sha256": "c1faf1d4aba1be75a14f9bbe8f64d935d5945d8949d027dd001ce5e90c8bde93"
+    }
+   ]
+  },
+  {
+   "id": "kkatano-bakeneko-65",
+   "source": "github",
+   "pageUrl": "https://github.com/kkatano/bakeneko-65",
+   "pinnedUrl": "https://github.com/kkatano/bakeneko-65/tree/20026dd162b3b182dfc86a2d304f4b71ce807f4f",
+   "commit": "20026dd162b3b182dfc86a2d304f4b71ce807f4f",
+   "title": "Bakeneko 65 case",
+   "credit": "Koichi Katano (GitHub: kkatano), https://github.com/kkatano/bakeneko-65",
+   "licence": "MIT",
+   "licenceUrl": "https://opensource.org/license/mit",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "65% (O-ring mount)",
+    "isoEnter": false
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 1166265,
+   "files": [
+    {
+     "path": "github/kkatano-bakeneko-65/LICENSE",
+     "bytes": 1064,
+     "sha256": "fcb6d93cab3f2256d4ed144637426a34c81962bf3aaac0b3b7f575faedb2074a"
+    },
+    {
+     "path": "github/kkatano-bakeneko-65/README.md",
+     "bytes": 2541,
+     "sha256": "9c11c2efee6276cb10f35416bdcddbc334622683dfb6b294de9f1ba6f1de2c94"
+    },
+    {
+     "path": "github/kkatano-bakeneko-65/case-pla/bakeneko-65-pla-split-blocker.stl",
+     "bytes": 53884,
+     "sha256": "f8af98ca3dc50283b2e85b4fd6d6e2fec830b310adbedb24009ffdffcb39ca78"
+    },
+    {
+     "path": "github/kkatano-bakeneko-65/case-pla/bakeneko-65-pla-split-left.stl",
+     "bytes": 288284,
+     "sha256": "b99a68f2a49e132ceccdb6967545a94a1e47a683270c794f7d96214ed8b0c55f"
+    },
+    {
+     "path": "github/kkatano-bakeneko-65/case-pla/bakeneko-65-pla-split-right.stl",
+     "bytes": 261684,
+     "sha256": "4bba09471ecd4a4e695236a809563eddaa48aaa1504e4729f0d43e95a7c27fa4"
+    },
+    {
+     "path": "github/kkatano-bakeneko-65/case-pla/bakeneko-65-pla-split-usb.stl",
+     "bytes": 79984,
+     "sha256": "4a8100f52f9e407e832c00beeb5054330291e714d1b0f57b7ebdf159187a0677"
+    },
+    {
+     "path": "github/kkatano-bakeneko-65/case-pla/bakeneko-65-pla.step",
+     "bytes": 223695,
+     "sha256": "a9378b065dbda2ed51d127cae395cf0e90a5c0dbb0d4fcedd13c33dfa27c778b"
+    },
+    {
+     "path": "github/kkatano-bakeneko-65/case/bakeneko-65-case.step",
+     "bytes": 255129,
+     "sha256": "8c7f2633caaea60116c78150bb5d29dc20163ff6e72e5028a94a62ba034acff5"
+    }
+   ]
+  },
+  {
+   "id": "hali4045-halineko",
+   "source": "github",
+   "pageUrl": "https://github.com/hali4045/halineko",
+   "pinnedUrl": "https://github.com/hali4045/halineko/tree/5624547743a9c6f39654d8ab1c313543eb4d6be0",
+   "commit": "5624547743a9c6f39654d8ab1c313543eb4d6be0",
+   "title": "Halineko (redesigned Bakeneko 60)",
+   "credit": "hali (GitHub: hali4045), https://github.com/hali4045/halineko",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "60%",
+    "isoEnter": false
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 2981739,
+   "files": [
+    {
+     "path": "github/hali4045-halineko/LICENSE",
+     "bytes": 7048,
+     "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+     "path": "github/hali4045-halineko/README.md",
+     "bytes": 2236,
+     "sha256": "d8d444a0babc1a1f64c66576d427c09a8ddfcbbdfa75a579fdb6425daf3266ed"
+    },
+    {
+     "path": "github/hali4045-halineko/halineko noplate.step",
+     "bytes": 731226,
+     "sha256": "19232263ffd743b72a074dc0a819c3e9eabf933743da892ad0a25f8877a33d1c"
+    },
+    {
+     "path": "github/hali4045-halineko/halineko noplatenoweight.step",
+     "bytes": 450588,
+     "sha256": "604d5a6a5c7d65d5853c48e2c44964d574dac41a26b0e1602f06cf44928d52d7"
+    },
+    {
+     "path": "github/hali4045-halineko/halineko w plate.step",
+     "bytes": 1790641,
+     "sha256": "5b44e6c7742f9318c43584055668694d9d4cdd66a9132e9284115b5b2b02163e"
+    }
+   ]
+  },
+  {
+   "id": "Meequalsjeff-IDN60",
+   "source": "github",
+   "pageUrl": "https://github.com/Meequalsjeff/IDN60",
+   "pinnedUrl": "https://github.com/Meequalsjeff/IDN60/tree/f945a568906c518a7ad577a952b60dc2b7a14ccf",
+   "commit": "f945a568906c518a7ad577a952b60dc2b7a14ccf",
+   "title": "IDN60: 7° WKL 60% case",
+   "credit": "Meequalsjeff (GitHub), https://github.com/Meequalsjeff/IDN60",
+   "licence": "MIT",
+   "licenceUrl": "https://opensource.org/license/mit",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "60% WKL (winkeyless)",
+    "isoEnter": false
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 2469907,
+   "files": [
+    {
+     "path": "github/Meequalsjeff-IDN60/IDN60/IDN60 EXCHANGE/IDN60_BOTTOM.step",
+     "bytes": 585460,
+     "sha256": "cd1edef65143127bfe90418f9ff01f44aa0ad5d1439b930462b2520d9d9ae570"
+    },
+    {
+     "path": "github/Meequalsjeff-IDN60/IDN60/IDN60 EXCHANGE/IDN60_INT_WEIGHT.step",
+     "bytes": 41705,
+     "sha256": "f3371eb76dc0fc9817bd1084e515faad3ee066f9236c4e3e4454cc34afd770b3"
+    },
+    {
+     "path": "github/Meequalsjeff-IDN60/IDN60/IDN60 EXCHANGE/IDN60_TOP.step",
+     "bytes": 761632,
+     "sha256": "7aab6211e04a16c8031159f51fae5494c0790a32a43caefd26c41e0c93ede13f"
+    },
+    {
+     "path": "github/Meequalsjeff-IDN60/IDN60/IDN60 STL:FABRICATION/IDN60_BOTTOM.stl",
+     "bytes": 508984,
+     "sha256": "4701d2dd0b7204d841a197d33aa60aad4ed8cbe3aea25e6430ba8151f64ee0a0"
+    },
+    {
+     "path": "github/Meequalsjeff-IDN60/IDN60/IDN60 STL:FABRICATION/IDN60_INT_WEIGHT.stl",
+     "bytes": 37884,
+     "sha256": "0791847be36cdde2c15162e07db076e5c95ee24afbf9c0863accaa0d13827c43"
+    },
+    {
+     "path": "github/Meequalsjeff-IDN60/IDN60/IDN60 STL:FABRICATION/IDN60_TOP.stl",
+     "bytes": 528784,
+     "sha256": "e5591d595b403925d5f8298ec07c0596ccd7bb211d01d478efaf491dd98abb5f"
+    },
+    {
+     "path": "github/Meequalsjeff-IDN60/LICENSE",
+     "bytes": 1069,
+     "sha256": "cfa806369bff6239df61a6e225162632e299ad67252f0546197b13463ee725db"
+    },
+    {
+     "path": "github/Meequalsjeff-IDN60/README.md",
+     "bytes": 4389,
+     "sha256": "a2152954001bb88a0024aa38b2bffacc81f86d184cccae1869ac6bc56b6b7e52"
+    }
+   ]
+  },
+  {
+   "id": "ojthetiny-OpenTKL",
+   "source": "github",
+   "pageUrl": "https://github.com/ojthetiny/OpenTKL",
+   "pinnedUrl": "https://github.com/ojthetiny/OpenTKL/tree/3496187656080a15bc23cab6b7b484af9a9faa8f",
+   "commit": "3496187656080a15bc23cab6b7b484af9a9faa8f",
+   "title": "OpenTKL: fully open source TKL keyboard",
+   "credit": "Olivia J (GitHub: ojthetiny), https://github.com/ojthetiny/OpenTKL",
+   "licence": "GPL-3.0",
+   "licenceUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "licenceOnOwnerList": true,
+   "kind": "case-and-whole-keyboard",
+   "what": {
+    "layout": "TKL with F13 row; plate supports ANSI and ISO",
+    "isoEnter": "plate only",
+    "notes": "Assembly STEP and an FBX render model of the whole keyboard."
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 6497582,
+   "files": [
+    {
+     "path": "github/ojthetiny-OpenTKL/Case/Raw CAD/OpenTKL assembly.step",
+     "bytes": 2710119,
+     "sha256": "8ce0ed8cb898e5f52177e5d91791ed23712923265bad45117d02b2bdfbd51681"
+    },
+    {
+     "path": "github/ojthetiny-OpenTKL/Case/Raw CAD/OpenTKL_Bottom.step",
+     "bytes": 669098,
+     "sha256": "e6a43aafa10569b6cabd61c7ec45f42a57352b82fc9509f043e3b4c97af7e205"
+    },
+    {
+     "path": "github/ojthetiny-OpenTKL/Case/Raw CAD/OpenTKL_Plate.step",
+     "bytes": 1503956,
+     "sha256": "65bc99d6ae71248f999e9a052951865bdcf86d2a72d52eb537c9a604d3b48e4e"
+    },
+    {
+     "path": "github/ojthetiny-OpenTKL/Case/Raw CAD/OpenTKL_Top.step",
+     "bytes": 431812,
+     "sha256": "1c194765e63a45614c96dc527361808b69f4933ae7f55d266809000f8dac8144"
+    },
+    {
+     "path": "github/ojthetiny-OpenTKL/Case/Raw CAD/OpenTKL_Weight.step",
+     "bytes": 18317,
+     "sha256": "acf334a0a318fb3281eb7effd04c1cf0aeb905a5c07578b0cc7c37f5b1f39f59"
+    },
+    {
+     "path": "github/ojthetiny-OpenTKL/LICENSE",
+     "bytes": 35149,
+     "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+     "path": "github/ojthetiny-OpenTKL/README.md",
+     "bytes": 1131,
+     "sha256": "5f3a5b8e3437cb12c39288c1a98004551d18bfda80f3ea9411be45460b926a84"
+    },
+    {
+     "path": "github/ojthetiny-OpenTKL/Renders/OpenTKL.fbx",
+     "bytes": 1128000,
+     "sha256": "4d9843a95d049eb964afbc8ba9da269c793ad446d5be751bb594169a464af55f"
+    }
+   ]
+  },
+  {
+   "id": "ramonimbao-SpaceInvadersFRL",
+   "source": "github",
+   "pageUrl": "https://github.com/ramonimbao/SpaceInvadersFRL",
+   "pinnedUrl": "https://github.com/ramonimbao/SpaceInvadersFRL/tree/9c6edd4ffd54b4d9400066178d84ea98e5473723",
+   "commit": "9c6edd4ffd54b4d9400066178d84ea98e5473723",
+   "title": "Space Invaders FRL: F-rowless TKL case",
+   "credit": "Ramon Imbao (GitHub: ramonimbao), https://github.com/ramonimbao/SpaceInvadersFRL",
+   "licence": "CERN-OHL-P-2.0",
+   "licenceUrl": "https://ohwr.org/cern_ohl_p_v2.txt",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "TKL without function row (WK and WKL tops)",
+    "isoEnter": false
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 1732052,
+   "files": [
+    {
+     "path": "github/ramonimbao-SpaceInvadersFRL/LICENSE",
+     "bytes": 8779,
+     "sha256": "b01f00ae213578d3da2a93297048dd40a26d6732a8707c7e4a0a93b0f4dc2805"
+    },
+    {
+     "path": "github/ramonimbao-SpaceInvadersFRL/README.md",
+     "bytes": 1958,
+     "sha256": "7c49031c3782af9b781d1435575818a0a1d427c77efc1cdc8b19bc2aa2f5c563"
+    },
+    {
+     "path": "github/ramonimbao-SpaceInvadersFRL/case/SI FRL - Bottom.step",
+     "bytes": 342321,
+     "sha256": "523b30e2face0ed7b9964969219673215c476507b1990095da7d7ac5460c248d"
+    },
+    {
+     "path": "github/ramonimbao-SpaceInvadersFRL/case/SI FRL - Top (WK).step",
+     "bytes": 667493,
+     "sha256": "13c54ddde708d3a35859bd123781a74eb5da8a9c52c15effd810c70c2600d5af"
+    },
+    {
+     "path": "github/ramonimbao-SpaceInvadersFRL/case/SI FRL - Top (WKL).step",
+     "bytes": 711501,
+     "sha256": "4f21be01d686444e3204c071ac3c483250a89f11e6d22da2c8f3544b851e3006"
+    }
+   ],
+   "licenceNote": "Accepted 2026-10-29 (Claude, under the owner's licence policy: open licences that allow derivatives are fine, share-alike terms honoured): permissive."
+  },
+  {
+   "id": "weteor-Qazikat",
+   "source": "github",
+   "pageUrl": "https://github.com/weteor/Qazikat",
+   "pinnedUrl": "https://github.com/weteor/Qazikat/tree/57434baa326d4fd58ccd860fee30cecd7d27d67d",
+   "commit": "57434baa326d4fd58ccd860fee30cecd7d27d67d",
+   "title": "Qazikat: QAZ-like keyboard with ISO Enter",
+   "credit": "weteor (GitHub), https://github.com/weteor/Qazikat",
+   "licence": "CERN-OHL-P-2.0",
+   "licenceUrl": "https://ohwr.org/cern_ohl_p_v2.txt",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "30-40% with offset space, arrow cluster and ISO Enter",
+    "isoEnter": "case cut-out"
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 6032553,
+   "files": [
+    {
+     "path": "github/weteor-Qazikat/LICENSE",
+     "bytes": 8878,
+     "sha256": "139cf6f38f4d9c2de4e4019efe888455d4d1f9fb3b0599e94c93493d4f4d89e5"
+    },
+    {
+     "path": "github/weteor-Qazikat/README.md",
+     "bytes": 3339,
+     "sha256": "b9992fd94328cc5ebdbc2d3e264ced31eeb91e66d93f2c27959046ae1b49c5c7"
+    },
+    {
+     "path": "github/weteor-Qazikat/prod/case/qazikat_kat_bottom.stl",
+     "bytes": 645384,
+     "sha256": "7f67c73c81d2901abcc906ce10c019613b9828e12c0dbac239031f70a0f05dc6"
+    },
+    {
+     "path": "github/weteor-Qazikat/prod/case/qazikat_kat_top.stl",
+     "bytes": 1061484,
+     "sha256": "3406f0c55c4a364424278d5cdcaad8100d679c7b212cfe7cf22c729a77e27132"
+    },
+    {
+     "path": "github/weteor-Qazikat/prod/case/qazikat_qaz_bottom.stl",
+     "bytes": 614084,
+     "sha256": "f41ea4d7a98c1c8a4f7cc5d4b2fdb5791eb524bbcc00f6f8fd0de2ea95fb40de"
+    },
+    {
+     "path": "github/weteor-Qazikat/prod/case/qazikat_qaz_top.stl",
+     "bytes": 3699384,
+     "sha256": "40cebecca070ba797255e0c29603e63764409f5890f97a141771828443f5a409"
+    }
+   ],
+   "licenceNote": "Accepted 2026-10-29 (Claude, under the owner's licence policy: open licences that allow derivatives are fine, share-alike terms honoured): permissive."
+  },
+  {
+   "id": "foostan-crkbd-cases",
+   "source": "github",
+   "pageUrl": "https://github.com/foostan/crkbd",
+   "pinnedUrl": "https://github.com/foostan/crkbd/tree/63366fb7f51cf2a796462fdd90527e99dd126055",
+   "commit": "63366fb7f51cf2a796462fdd90527e99dd126055",
+   "title": "Corne (crkbd) cases",
+   "credit": "Kosuke Adachi (GitHub: foostan), https://github.com/foostan/crkbd",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "Corne split 3x5 and 3x6 + thumbs",
+    "isoEnter": false,
+    "notes": "Hardware under CC BY 4.0 (LICENSE_CC), code MIT. The official cases and plates."
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 2257890,
+   "files": [
+    {
+     "path": "github/foostan-crkbd-cases/LICENSE_CC",
+     "bytes": 18657,
+     "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+     "path": "github/foostan-crkbd-cases/LICENSE_MIT",
+     "bytes": 1064,
+     "sha256": "9158682c3d26cddabb4209e54201c29210218a476da86b8013087717927f9fe6"
+    },
+    {
+     "path": "github/foostan-crkbd-cases/cases/3x5/left.step",
+     "bytes": 559764,
+     "sha256": "911447795a27aba0a5c90ab77f98bebe89d95705cbed2ca7faa1c82bb5bd51a6"
+    },
+    {
+     "path": "github/foostan-crkbd-cases/cases/3x5/right.step",
+     "bytes": 555646,
+     "sha256": "4d6205cf9282f2f16f22a8116352d1b02a22d81f2dd57105dd36656c5f21aaa1"
+    },
+    {
+     "path": "github/foostan-crkbd-cases/cases/3x6/left.step",
+     "bytes": 563447,
+     "sha256": "307037783d7346c45d46910030f437b917c44c67a6f0c4d34adb5a13220abe90"
+    },
+    {
+     "path": "github/foostan-crkbd-cases/cases/3x6/right.step",
+     "bytes": 559312,
+     "sha256": "c98e353b17bdf5ebed74cd265e123665ef86a8d4e72b166fbb402e83d0a17a33"
+    }
+   ]
+  },
+  {
+   "id": "zzcc289-Cornehole-case",
+   "source": "github",
+   "pageUrl": "https://github.com/zzcc289/Cornehole-case",
+   "pinnedUrl": "https://github.com/zzcc289/Cornehole-case/tree/eb85a81c8a62b3a5a88ef06aaed61c8701108c52",
+   "commit": "eb85a81c8a62b3a5a88ef06aaed61c8701108c52",
+   "title": "Cornehole: a case for Corne",
+   "credit": "zzcc289 (GitHub), https://github.com/zzcc289/Cornehole-case",
+   "licence": "GPL-3.0",
+   "licenceUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "Corne split (MX)",
+    "isoEnter": false
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 4866559,
+   "files": [
+    {
+     "path": "github/zzcc289-Cornehole-case/LICENSE",
+     "bytes": 35129,
+     "sha256": "605e9047a563c5c8396ffb18232aa4304ec56586aee537c45064c6fb425e44ad"
+    },
+    {
+     "path": "github/zzcc289-Cornehole-case/README.md",
+     "bytes": 1911,
+     "sha256": "337b4d8b6bade985b576f8cbcb56a813d7d86c26bbc19322f20362fd590f5b99"
+    },
+    {
+     "path": "github/zzcc289-Cornehole-case/step/corne_blecover_holes.step",
+     "bytes": 415173,
+     "sha256": "fc0baf5ae6c47227369827238f8db0a81bb660f0830290d6c74c466b10f6b077"
+    },
+    {
+     "path": "github/zzcc289-Cornehole-case/step/corne_mx_bt_holes.step",
+     "bytes": 2310372,
+     "sha256": "cb7464ecdb154ad2f3801e4fb02606e88ba7f63481f432decf20f9774e985c22"
+    },
+    {
+     "path": "github/zzcc289-Cornehole-case/step/corne_mx_plate.step",
+     "bytes": 691222,
+     "sha256": "324fa6357b9e158a77f37a240f5fa3f6a54a68e1047eb09c276c4cd93ed2b746"
+    },
+    {
+     "path": "github/zzcc289-Cornehole-case/stl/corne_blecover_holes.stl",
+     "bytes": 150284,
+     "sha256": "90a8ab000b48b709a34ea27efd9ca6207ff09761a6fbf174997aa8b686113309"
+    },
+    {
+     "path": "github/zzcc289-Cornehole-case/stl/corne_mx_bt_holes.stl",
+     "bytes": 1065884,
+     "sha256": "8e0a77fd9f9114155447fd2fa4cac0712d0337c216c91bc54c63493641def071"
+    },
+    {
+     "path": "github/zzcc289-Cornehole-case/stl/corne_mx_plate.stl",
+     "bytes": 196584,
+     "sha256": "53430d05b2bf8f6ae5855251eab5b4d594771f609551291aaf324109d258c82d"
+    }
+   ]
+  },
+  {
+   "id": "Marbelymarble-CorneLP_Case",
+   "source": "github",
+   "pageUrl": "https://github.com/Marbelymarble/CorneLP_Case",
+   "pinnedUrl": "https://github.com/Marbelymarble/CorneLP_Case/tree/0584457dd7780dd6e9287f11d162178d291e8698",
+   "commit": "0584457dd7780dd6e9287f11d162178d291e8698",
+   "title": "Corne LP case (5x3, low profile)",
+   "credit": "Marbelymarble (GitHub), https://github.com/Marbelymarble/CorneLP_Case",
+   "licence": "GPL-3.0",
+   "licenceUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "Corne 5x3 split, low-profile switches",
+    "isoEnter": false
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 5118387,
+   "files": [
+    {
+     "path": "github/Marbelymarble-CorneLP_Case/.STEP/Left Bottom.step",
+     "bytes": 103014,
+     "sha256": "9e1bc9983c8c6a57acbfbb47b0022fc636882c538b83991d015b4fda2e681ea7"
+    },
+    {
+     "path": "github/Marbelymarble-CorneLP_Case/.STEP/Left Top.step",
+     "bytes": 1378952,
+     "sha256": "b109f1275ef99ccd565cb01b44b9eb201a47d67bc4ffc4cce77520cc7456ee06"
+    },
+    {
+     "path": "github/Marbelymarble-CorneLP_Case/.STEP/Right Bottom.step",
+     "bytes": 102913,
+     "sha256": "ae6be296f389a922637ce4639af77ea3980670d93d9f8f52751b40e24041e9d5"
+    },
+    {
+     "path": "github/Marbelymarble-CorneLP_Case/.STEP/Right Top.step",
+     "bytes": 1379137,
+     "sha256": "3e18fb37350b60d92f213c16aeb8340866eb817597d8f5daf448eedc689552b6"
+    },
+    {
+     "path": "github/Marbelymarble-CorneLP_Case/.STL/Left Bottom.stl",
+     "bytes": 152284,
+     "sha256": "5ee2275453f50538a4cbce1ee354d69fafdc778cf7f5dd31eb6dd0044c2df65c"
+    },
+    {
+     "path": "github/Marbelymarble-CorneLP_Case/.STL/Left Top.stl",
+     "bytes": 907284,
+     "sha256": "e3a7e4db04e49a70622e327a0c6c4f8e11c84ba848c4d620d86c334791822b8d"
+    },
+    {
+     "path": "github/Marbelymarble-CorneLP_Case/.STL/Right Bottom.stl",
+     "bytes": 152284,
+     "sha256": "c748af891ab50df55d46ccc64adfb7bd421f8ebc136367690c19023ecc534376"
+    },
+    {
+     "path": "github/Marbelymarble-CorneLP_Case/.STL/Right Top.stl",
+     "bytes": 906884,
+     "sha256": "fd2bc2b66ff0a736ead6bfedd06bac50c182402e4262fa9b978c3ea20ff55b19"
+    },
+    {
+     "path": "github/Marbelymarble-CorneLP_Case/LICENSE",
+     "bytes": 35149,
+     "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+     "path": "github/Marbelymarble-CorneLP_Case/README.md",
+     "bytes": 486,
+     "sha256": "e461ae45cca6f09f40dc22f3f0e611e88b68dc03c72661b00372fa84658b46a2"
+    }
+   ]
+  },
+  {
+   "id": "MateoBodon-Corne-Case-Accesorie-Design",
+   "source": "github",
+   "pageUrl": "https://github.com/MateoBodon/Corne-Case-Accesorie-Design",
+   "pinnedUrl": "https://github.com/MateoBodon/Corne-Case-Accesorie-Design/tree/8c9538885a57aee664383676836316861c34aa5d",
+   "commit": "8c9538885a57aee664383676836316861c34aa5d",
+   "title": "Choc Corne cases (slim and thick)",
+   "credit": "Mateo Bodon (GitHub: MateoBodon), https://github.com/MateoBodon/Corne-Case-Accesorie-Design",
+   "licence": "MIT",
+   "licenceUrl": "https://opensource.org/license/mit",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "Corne 5-column split, Choc",
+    "isoEnter": false,
+    "notes": "Keyboard cases only; carrying cases and wrist rests skipped."
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 1793962,
+   "files": [
+    {
+     "path": "github/MateoBodon-Corne-Case-Accesorie-Design/Choc-5col-Slim/Keyboard Case Left.stl",
+     "bytes": 445984,
+     "sha256": "c4e7403f29b76482a19213ae25bbb4179aad95d0d10fc0553f39620ddae42303"
+    },
+    {
+     "path": "github/MateoBodon-Corne-Case-Accesorie-Design/Choc-5col-Slim/Keyboard Case Right.stl",
+     "bytes": 445984,
+     "sha256": "cdca2cde5bc11e55847b1fe9d1e3b09e406643f751a729300db419fdca2b01ff"
+    },
+    {
+     "path": "github/MateoBodon-Corne-Case-Accesorie-Design/Choc-5col-Thick/Keyboard Case Left.stl",
+     "bytes": 444284,
+     "sha256": "124681b21695692363c88a76004edd1d684603ea686e3de1728d2cfb333e4a29"
+    },
+    {
+     "path": "github/MateoBodon-Corne-Case-Accesorie-Design/Choc-5col-Thick/Keyboard Case Right.stl",
+     "bytes": 444284,
+     "sha256": "26f07ed432cc2f17152c1ae43283a9a7c9c8c01e5a764b614fe86b7716724a71"
+    },
+    {
+     "path": "github/MateoBodon-Corne-Case-Accesorie-Design/LICENSE",
+     "bytes": 1068,
+     "sha256": "a62c97a426af4c10b7302f3c71ef3541e8c022771b310a504411334380fa81f1"
+    },
+    {
+     "path": "github/MateoBodon-Corne-Case-Accesorie-Design/README.md",
+     "bytes": 12358,
+     "sha256": "0356199ea2df80694fcc6b3a3797858a91f961f7eddf52fdeb980823943dd324"
+    }
+   ]
+  },
+  {
+   "id": "josefadamcik-SofleKeyboard-cases",
+   "source": "github",
+   "pageUrl": "https://github.com/josefadamcik/SofleKeyboard",
+   "pinnedUrl": "https://github.com/josefadamcik/SofleKeyboard/tree/fb294f7c58d0f91c379a9ef339159d4d056643e9",
+   "commit": "fb294f7c58d0f91c379a9ef339159d4d056643e9",
+   "title": "Sofle keyboard: 3D printed cases (v1, Pico)",
+   "credit": "Josef Adamčík (GitHub: josefadamcik), https://github.com/josefadamcik/SofleKeyboard",
+   "licence": "MIT",
+   "licenceUrl": "https://opensource.org/license/mit",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "Sofle split 6x4 + thumbs",
+    "isoEnter": false
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 5252449,
+   "files": [
+    {
+     "path": "github/josefadamcik-SofleKeyboard-cases/LICENSE",
+     "bytes": 2012,
+     "sha256": "adf1ae4f6308dd0123cf505333f04b5adab16753b076d279dcb6b8a660fc213d"
+    },
+    {
+     "path": "github/josefadamcik-SofleKeyboard-cases/Sofle_Pico/Case/3d_printable_case/production_ready/Sofle_pico_OLED_circle_window_v3.4.stl",
+     "bytes": 173277,
+     "sha256": "200cc776abff6357fb05502aa680146945feffa4af6b2ef5e3be6b7ef38273fb"
+    },
+    {
+     "path": "github/josefadamcik-SofleKeyboard-cases/Sofle_Pico/Case/3d_printable_case/production_ready/Sofle_pico_OLED_oval_window_v3.4.stl",
+     "bytes": 173288,
+     "sha256": "5aa40bc26a6e47f1dfeaaabb23633a66577a8686088aa6b6d4f8b0f2364a00b1"
+    },
+    {
+     "path": "github/josefadamcik-SofleKeyboard-cases/Sofle_Pico/Case/3d_printable_case/production_ready/sofle_pico_backplate_v3.4.stl",
+     "bytes": 310012,
+     "sha256": "a82fc74f300f4031dda331b5a8120a9b3b4b64236a57e8a3fe2f94450551a169"
+    },
+    {
+     "path": "github/josefadamcik-SofleKeyboard-cases/Sofle_Pico/Case/3d_printable_case/production_ready/sofle_pico_keyplate_notched_LH_v3.5.5.stl",
+     "bytes": 770876,
+     "sha256": "59f692ae91c99b57e80f7217c1bca1b82e55e408fc895db32e90f2320c87078a"
+    },
+    {
+     "path": "github/josefadamcik-SofleKeyboard-cases/Sofle_Pico/Case/3d_printable_case/production_ready/sofle_pico_keyplate_notched_RH.stl",
+     "bytes": 779516,
+     "sha256": "12d1d5b3bf87a8ca23fca5e5ff4e2f8fa5ad50adc49a55f08550a8384f4008ef"
+    },
+    {
+     "path": "github/josefadamcik-SofleKeyboard-cases/Sofle_v1/Case/3D_Print/soflekeyboard-case-L.stl",
+     "bytes": 1488534,
+     "sha256": "0730860b330267f128fafbafa24bb7f65b9d3b480fe727f0ca24ff3d42b0b4f6"
+    },
+    {
+     "path": "github/josefadamcik-SofleKeyboard-cases/Sofle_v1/Case/3D_Print/soflekeyboard-case-R.stl",
+     "bytes": 1554934,
+     "sha256": "81fa3a80709a9421bdd64e72db19a54bad0b63fc3609e4a6995b12fdcf5c5cd8"
+    }
+   ]
+  },
+  {
+   "id": "str-dst-SofleCase",
+   "source": "github",
+   "pageUrl": "https://github.com/str-dst/SofleCase",
+   "pinnedUrl": "https://github.com/str-dst/SofleCase/tree/ae1d9ccf26f3b9554d1d8d5b72a9c87d103b14d3",
+   "commit": "ae1d9ccf26f3b9554d1d8d5b72a9c87d103b14d3",
+   "title": "SofleCase: 3D printed case for Sofle v2",
+   "credit": "strdst / 0x4C6F75 (GitHub: str-dst), https://github.com/str-dst/SofleCase",
+   "licence": "CC-BY-NC-SA-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "Sofle v2 split",
+    "isoEnter": false
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 3458645,
+   "files": [
+    {
+     "path": "github/str-dst-SofleCase/LICENSE",
+     "bytes": 20850,
+     "sha256": "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd"
+    },
+    {
+     "path": "github/str-dst-SofleCase/README.md",
+     "bytes": 2497,
+     "sha256": "f55baabc41bbfed9753016d5c59abf2e735b182f7e294b633d73776f9078a9f6"
+    },
+    {
+     "path": "github/str-dst-SofleCase/knob.step",
+     "bytes": 151785,
+     "sha256": "a67670c73b9ecc735411b0fb2ac19bb658e85cb0d0040723dbe1d5f244cb34a8"
+    },
+    {
+     "path": "github/str-dst-SofleCase/left_bottom.step",
+     "bytes": 194751,
+     "sha256": "5540bac5f8e24c295e720dc4aa087aae9f1b5e6eacc1f6a6f62bf91e15b0cfc6"
+    },
+    {
+     "path": "github/str-dst-SofleCase/left_plate.step",
+     "bytes": 822541,
+     "sha256": "efb4fca872732b6603236c23d29fe06879797b6843a1b5d8cbcfae3aaa873da6"
+    },
+    {
+     "path": "github/str-dst-SofleCase/left_top.step",
+     "bytes": 623246,
+     "sha256": "8c1aae644b452a83497895102a911035e3957fcc1b8c4649b6ee16a557b4e890"
+    },
+    {
+     "path": "github/str-dst-SofleCase/right_bottom.step",
+     "bytes": 195556,
+     "sha256": "00228ab728ab04dbd352f6f789683acd857e56e6ef9a2fb8778e457afa314218"
+    },
+    {
+     "path": "github/str-dst-SofleCase/right_plate.step",
+     "bytes": 822315,
+     "sha256": "3821c785ee29381628cd455bbd23aea5ffbe47e8811e758d05e05275e0541734"
+    },
+    {
+     "path": "github/str-dst-SofleCase/right_top.step",
+     "bytes": 625104,
+     "sha256": "35eb200da802320e7bbe002f906b09abf3269d129e9e589b9a087e514044dbc0"
+    }
+   ]
+  },
+  {
+   "id": "TweetyDaBird-Lotus-58-Classic",
+   "source": "github",
+   "pageUrl": "https://github.com/TweetyDaBird/Lotus-58-Classic",
+   "pinnedUrl": "https://github.com/TweetyDaBird/Lotus-58-Classic/tree/4bccf7cfc53df4062a4a85b6a4380de483f01072",
+   "commit": "4bccf7cfc53df4062a4a85b6a4380de483f01072",
+   "title": "Lotus 58 Classic: assembled 3D model",
+   "credit": "Markus Knutsson (GitHub: TweetyDaBird), https://github.com/TweetyDaBird/Lotus-58-Classic",
+   "licence": "CERN-OHL-S-2.0+",
+   "licenceUrl": "https://ohwr.org/cern_ohl_s_v2.txt",
+   "licenceOnOwnerList": true,
+   "kind": "whole-keyboard",
+   "what": {
+    "layout": "Lotus 58 split (Lily58 family)",
+    "isoEnter": false,
+    "notes": "The assembled board (PCB, plates, switches) as one STEP. Lotus 58 is the best-liked model in the SweClockers study."
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 15189221,
+   "files": [
+    {
+     "path": "github/TweetyDaBird-Lotus-58-Classic/LICENSE",
+     "bytes": 2294,
+     "sha256": "7f1ea4478daea92fcf4377becf2bacf389be3d3536fb1c1f2978bb3edf5e392f"
+    },
+    {
+     "path": "github/TweetyDaBird-Lotus-58-Classic/Lotus Plate/Step file/FR4_Bottom_Plate.step",
+     "bytes": 254305,
+     "sha256": "473a3ba61d3c66352da43dcd5e9893d4ada181eeadb8944bea4f5c8f0f3a8338"
+    },
+    {
+     "path": "github/TweetyDaBird-Lotus-58-Classic/Lotus Plate/Step file/FR4_Top_Plate_OLED.step",
+     "bytes": 694317,
+     "sha256": "4a5d1598ba755b6bbc4500627965f10e657511387eea89898124b949ebad498f"
+    },
+    {
+     "path": "github/TweetyDaBird-Lotus-58-Classic/README.md",
+     "bytes": 4811,
+     "sha256": "92c583ecd3ac9838700ba33bb3b4c14f23788999acc505147ff3cf7373f48e8b"
+    },
+    {
+     "path": "github/TweetyDaBird-Lotus-58-Classic/STEP for 3D modeling/Lotus58_Glow_USBC_140.step",
+     "bytes": 14233494,
+     "sha256": "7feb49a9bdb7e2bd0964047c23f531444019b5b3fc5eb6dc73a6c3ba5813d11c"
+    }
+   ],
+   "licenceNote": "Accepted 2026-10-29 (Claude, under the owner's licence policy: open licences that allow derivatives are fine, share-alike terms honoured): reciprocal, like CC BY-SA."
+  },
+  {
+   "id": "tshort-dactyl-keyboard",
+   "source": "github",
+   "pageUrl": "https://github.com/tshort/dactyl-keyboard",
+   "pinnedUrl": "https://github.com/tshort/dactyl-keyboard/tree/7b26338842899833d0da75a9b0e75466d0553af5",
+   "commit": "7b26338842899833d0da75a9b0e75466d0553af5",
+   "title": "Dactyl-ManuForm: parameterized ergonomic keyboard (STL things)",
+   "credit": "Tom Short (GitHub: tshort), Dactyl-ManuForm; a fork of Matthew Adereth's Dactyl (github.com/adereth/dactyl-keyboard), thumb cluster from Jeff Gran's ManuForm",
+   "licence": "CC-BY-NC-SA-3.0 (models), AGPL-3.0 (code)",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+   "licenceOnOwnerList": true,
+   "kind": "case",
+   "what": {
+    "layout": "contoured split (Dactyl-ManuForm 4x5, 4x6, 5x6, 6x6)",
+    "isoEnter": false,
+    "notes": "The contoured ergonomic shape for the wide set (Kinesis-like boards). Taken from Tom Short's original repository (abstracthat/dactyl-manuform holds byte-identical copies and is not a GitHub fork). Code (Clojure, AGPL-3.0) not downloaded; models are CC BY-NC-SA 3.0 per LICENSE-models."
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 14772673,
+   "files": [
+    {
+     "path": "github/tshort-dactyl-keyboard/LICENSE-models",
+     "bytes": 22309,
+     "sha256": "c67189f7e563276243052aa8d96bb4154d96f85466a13c0d176b24ab08afc7ab"
+    },
+    {
+     "path": "github/tshort-dactyl-keyboard/README.md",
+     "bytes": 6419,
+     "sha256": "9cb79669346d351caf31f9e8b2187eb1826f8ea61a545fa0a1af50542eb62aea"
+    },
+    {
+     "path": "github/tshort-dactyl-keyboard/things/left-4x5.stl",
+     "bytes": 1505320,
+     "sha256": "0f2eda3b921659e778053fa8b7f8c7de098bed8f136688f23db428c26df4dba0"
+    },
+    {
+     "path": "github/tshort-dactyl-keyboard/things/left-4x6.stl",
+     "bytes": 1638023,
+     "sha256": "38f070e16690a9b91b36c0e590a56b49e848b07ed40dc78fdaa22defb9bcc33d"
+    },
+    {
+     "path": "github/tshort-dactyl-keyboard/things/left-5x6.stl",
+     "bytes": 1947001,
+     "sha256": "a6dded8a3cdf1441998bfb9c2bca8539806aa1acb0d244ac3d8ae34b900506b9"
+    },
+    {
+     "path": "github/tshort-dactyl-keyboard/things/left-6x6.stl",
+     "bytes": 2272646,
+     "sha256": "e1bf62c17488e558edc59b238e72c514d4e659b96d816e262b0f369c73fb1535"
+    },
+    {
+     "path": "github/tshort-dactyl-keyboard/things/right-4x5.stl",
+     "bytes": 1518324,
+     "sha256": "bd4f12ab11e05d9242ae6e297e19722da61fb72050aeb6d93be0569f15f537db"
+    },
+    {
+     "path": "github/tshort-dactyl-keyboard/things/right-4x6.stl",
+     "bytes": 1640971,
+     "sha256": "eee84f8493cbc0166435b0edbce54b2a11168a6fbe64c314507e506322851eaa"
+    },
+    {
+     "path": "github/tshort-dactyl-keyboard/things/right-5x6.stl",
+     "bytes": 1948374,
+     "sha256": "a3a36a7874f6f85f35d7976bd983cb51a7e59ac63a2a77a060b1cbb94ed3dc7b"
+    },
+    {
+     "path": "github/tshort-dactyl-keyboard/things/right-6x6.stl",
+     "bytes": 2273286,
+     "sha256": "8f17671ea24dad05cad1b11aefcd92cf3124f5369fff797e48da3b6d62c3fcbb"
+    }
+   ]
+  },
+  {
+   "id": "classic_laptop",
+   "source": "polyhaven",
+   "pageUrl": "https://polyhaven.com/a/classic_laptop",
+   "title": "Classic Laptop",
+   "credit": "Arrangemonk (All), Poly Haven",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "licenceOnOwnerList": true,
+   "kind": "whole-keyboard",
+   "what": {
+    "layout": "vintage laptop with chunky keycaps and trackball",
+    "polyhavenType": "models",
+    "resolution": "2k",
+    "name": "Classic Laptop",
+    "dimensionsMm": [
+     651.9,
+     485.9,
+     542.8
+    ]
+   },
+   "purposes": [
+    "synthetic-data",
+    "looks"
+   ],
+   "bytes": 5929334,
+   "files": [
+    {
+     "path": "polyhaven/classic_laptop/classic_laptop_2k.gltf",
+     "bytes": 7496,
+     "sha256": "f74ab1871f3c9cd29e7c6144d2656bf4bf38e16d8e0a1f20afd146bb0a191480",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/classic_laptop/classic_laptop_2k.gltf"
+    },
+    {
+     "path": "polyhaven/classic_laptop/textures/classic_laptop_nor_gl_2k.jpg",
+     "bytes": 1263006,
+     "sha256": "3f7610224096f4c40c246d3ec5d0d2a4ae24354ae4d15acc8d96078cb2219b7e",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/classic_laptop/classic_laptop_nor_gl_2k.jpg"
+    },
+    {
+     "path": "polyhaven/classic_laptop/textures/classic_laptop_diff_2k.jpg",
+     "bytes": 1842752,
+     "sha256": "b2bb60fe0a6c9be58b670d7d21185fddf96bc45b528f73cd368269ff716c95e2",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/classic_laptop/classic_laptop_diff_2k.jpg"
+    },
+    {
+     "path": "polyhaven/classic_laptop/textures/classic_laptop_arm_2k.jpg",
+     "bytes": 2307556,
+     "sha256": "d6f26a39ec9466103cc9614fbe0c7a9863870dc08be9b9c1e77e61fb56265327",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/classic_laptop/classic_laptop_arm_2k.jpg"
+    },
+    {
+     "path": "polyhaven/classic_laptop/classic_laptop.bin",
+     "bytes": 508524,
+     "sha256": "0f1602f2fe856fd330e95df44af0fd9986aeac873343307c70e036041e789fb9",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/classic_laptop/classic_laptop.bin"
+    }
+   ]
+  },
+  {
+   "id": "metal_office_desk",
+   "source": "polyhaven",
+   "pageUrl": "https://polyhaven.com/a/metal_office_desk",
+   "title": "Metal Office Desk",
+   "credit": "Ulan Cabanilla (All), Poly Haven",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "licenceOnOwnerList": true,
+   "kind": "scene-prop",
+   "what": {
+    "notes": "desk to set keyboards on",
+    "polyhavenType": "models",
+    "resolution": "1k",
+    "name": "Metal Office Desk",
+    "dimensionsMm": [
+     2000.0,
+     947.2,
+     787.5
+    ]
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 1606530,
+   "files": [
+    {
+     "path": "polyhaven/metal_office_desk/metal_office_desk_1k.gltf",
+     "bytes": 13510,
+     "sha256": "f07032a5ee89aacceebf10fd9fa192c22775ae81861cfb0bdb1594497179373c",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_office_desk/metal_office_desk_1k.gltf"
+    },
+    {
+     "path": "polyhaven/metal_office_desk/textures/metal_office_desk_nor_gl_1k.jpg",
+     "bytes": 170875,
+     "sha256": "f57eb004937e46392151b803e0cb1d88983958d01ad11d93df78a82cfcc6c407",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_office_desk/metal_office_desk_nor_gl_1k.jpg"
+    },
+    {
+     "path": "polyhaven/metal_office_desk/textures/metal_office_desk_diff_1k.jpg",
+     "bytes": 470831,
+     "sha256": "1f02e3e77e8f82a3600664c991bd45c1c187452d61e9ede4336c6f90f7fa3139",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_office_desk/metal_office_desk_diff_1k.jpg"
+    },
+    {
+     "path": "polyhaven/metal_office_desk/textures/metal_office_desk_arm_1k.jpg",
+     "bytes": 721614,
+     "sha256": "752916dd9bf8a163dc7e0d3673900791ee6d558bbe23894263ac92b42387f51b",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_office_desk/metal_office_desk_arm_1k.jpg"
+    },
+    {
+     "path": "polyhaven/metal_office_desk/metal_office_desk.bin",
+     "bytes": 229700,
+     "sha256": "65b558f41a75ad4822e31cc2a97eb34ed359199279a6bfbd650deb27cef78767",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/metal_office_desk/metal_office_desk.bin"
+    }
+   ]
+  },
+  {
+   "id": "stationery_supplies",
+   "source": "polyhaven",
+   "pageUrl": "https://polyhaven.com/a/stationery_supplies",
+   "title": "Stationery Supplies",
+   "credit": "Mateusz Sadek (All), Poly Haven",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "licenceOnOwnerList": true,
+   "kind": "scene-prop",
+   "what": {
+    "notes": "desk clutter (pens, pencils)",
+    "polyhavenType": "models",
+    "resolution": "1k",
+    "name": "Stationery Supplies",
+    "dimensionsMm": [
+     301.9,
+     83.7,
+     164.3
+    ]
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 1986813,
+   "files": [
+    {
+     "path": "polyhaven/stationery_supplies/stationery_supplies_1k.gltf",
+     "bytes": 15220,
+     "sha256": "9f5ef7799af1193e5d794cc02eb6add2d2eb7e80bc1974930fae76b3cd7ce9a9",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/stationery_supplies/stationery_supplies_1k.gltf"
+    },
+    {
+     "path": "polyhaven/stationery_supplies/textures/stationery_supplies_nor_gl_1k.jpg",
+     "bytes": 475821,
+     "sha256": "23c332f95ca9cafc24f51a1ad54ca81548d3ab60559401e793fdec00cbe7952c",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/stationery_supplies/stationery_supplies_nor_gl_1k.jpg"
+    },
+    {
+     "path": "polyhaven/stationery_supplies/textures/stationery_supplies_diff_1k.jpg",
+     "bytes": 646389,
+     "sha256": "a70e92052b2da3457a6059aec0fa83bc01bf0d376be814661cee0b49e4abb9ad",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/stationery_supplies/stationery_supplies_diff_1k.jpg"
+    },
+    {
+     "path": "polyhaven/stationery_supplies/textures/stationery_supplies_arm_1k.jpg",
+     "bytes": 720443,
+     "sha256": "b7b00e07f043d9928aa4b6dc6a3feede9c870e6e810ae75b54692171cfba6052",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/stationery_supplies/stationery_supplies_arm_1k.jpg"
+    },
+    {
+     "path": "polyhaven/stationery_supplies/stationery_supplies.bin",
+     "bytes": 128940,
+     "sha256": "475d839c3569551710607cfc71416aa50a3715cd02d56da8c86271982feacb6e",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/stationery_supplies/stationery_supplies.bin"
+    }
+   ]
+  },
+  {
+   "id": "office_notepads",
+   "source": "polyhaven",
+   "pageUrl": "https://polyhaven.com/a/office_notepads",
+   "title": "Office Notepads",
+   "credit": "Ulan Cabanilla (All), Poly Haven",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "licenceOnOwnerList": true,
+   "kind": "scene-prop",
+   "what": {
+    "notes": "desk clutter (notepads)",
+    "polyhavenType": "models",
+    "resolution": "1k",
+    "name": "Office Notepads",
+    "dimensionsMm": [
+     1102.8,
+     659.8,
+     22.0
+    ]
+   },
+   "purposes": [
+    "synthetic-data"
+   ],
+   "bytes": 1332895,
+   "files": [
+    {
+     "path": "polyhaven/office_notepads/office_notepads_1k.gltf",
+     "bytes": 15568,
+     "sha256": "dec1bd1f656e21bbda8957bcd19a715b1d1fbc5f9f153ada7ccdaf8407d97411",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/office_notepads/office_notepads_1k.gltf"
+    },
+    {
+     "path": "polyhaven/office_notepads/textures/office_notepads_nor_gl_1k.jpg",
+     "bytes": 393394,
+     "sha256": "d6be173e3c16755e3c163724b205114f0dc93ff2d6a746b819815f4100432018",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/office_notepads/office_notepads_nor_gl_1k.jpg"
+    },
+    {
+     "path": "polyhaven/office_notepads/textures/office_notepads_diff_1k.jpg",
+     "bytes": 460873,
+     "sha256": "6cce5f76748a73954a9158904b6d26319f028f796166c140b3cbf0bbb7c62727",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/office_notepads/office_notepads_diff_1k.jpg"
+    },
+    {
+     "path": "polyhaven/office_notepads/textures/office_notepads_arm_1k.jpg",
+     "bytes": 445320,
+     "sha256": "a4a1c7356075ab0de890ae7de0397a0b4c35f6dd7feacafe3a32e773b76c7e68",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/office_notepads/office_notepads_arm_1k.jpg"
+    },
+    {
+     "path": "polyhaven/office_notepads/office_notepads.bin",
+     "bytes": 17740,
+     "sha256": "4095356347a19a2e64ee2f5cee46d50d9bdf7c52f617573bca94cfe6e494842c",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/office_notepads/office_notepads.bin"
+    }
+   ]
+  },
+  {
+   "id": "walnut_veneer",
+   "source": "polyhaven",
+   "pageUrl": "https://polyhaven.com/a/walnut_veneer",
+   "title": "Walnut Veneer",
+   "credit": "Jenelle van Heerden (All), Poly Haven",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "licenceOnOwnerList": true,
+   "kind": "material",
+   "what": {
+    "notes": "wood: desks and wooden cases",
+    "polyhavenType": "textures",
+    "resolution": "2k",
+    "name": "Walnut Veneer",
+    "dimensionsMm": [
+     1800.0,
+     1800.0
+    ]
+   },
+   "purposes": [
+    "looks",
+    "synthetic-data"
+   ],
+   "bytes": 10055751,
+   "files": [
+    {
+     "path": "polyhaven/walnut_veneer/walnut_veneer_diff_2k.jpg",
+     "bytes": 2060618,
+     "sha256": "66c73defcc62ac090cb838e8455b8c1febbfea29a15c8f40a5e2d398b2ba4733",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/walnut_veneer/walnut_veneer_diff_2k.jpg"
+    },
+    {
+     "path": "polyhaven/walnut_veneer/walnut_veneer_nor_gl_2k.jpg",
+     "bytes": 1891517,
+     "sha256": "544d3feffd325a0f6f7db5dc94ae99820349bb3d53ce3651e4647d5e66336cba",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/walnut_veneer/walnut_veneer_nor_gl_2k.jpg"
+    },
+    {
+     "path": "polyhaven/walnut_veneer/walnut_veneer_rough_2k.jpg",
+     "bytes": 2426374,
+     "sha256": "e3a8a7e035a378ce6ce2252fcd4352f62b16a2a6b2f453baacd4e081c2fedb34",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/walnut_veneer/walnut_veneer_rough_2k.jpg"
+    },
+    {
+     "path": "polyhaven/walnut_veneer/walnut_veneer_arm_2k.jpg",
+     "bytes": 2825925,
+     "sha256": "5aa3c05629a8f7172080352608008f2235664fcdc6ee17592c66de8885aa0431",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/walnut_veneer/walnut_veneer_arm_2k.jpg"
+    },
+    {
+     "path": "polyhaven/walnut_veneer/walnut_veneer_disp_2k.jpg",
+     "bytes": 851317,
+     "sha256": "f43ff69bc7fcfe111ab72af3f3ce6d07b0286c39b502a8403ce6b0f8a1a2e7af",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/walnut_veneer/walnut_veneer_disp_2k.jpg"
+    }
+   ]
+  },
+  {
+   "id": "oak_veneer_01",
+   "source": "polyhaven",
+   "pageUrl": "https://polyhaven.com/a/oak_veneer_01",
+   "title": "Oak Veneer 01",
+   "credit": "Jenelle van Heerden (All), Poly Haven",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "licenceOnOwnerList": true,
+   "kind": "material",
+   "what": {
+    "notes": "wood: desks and wooden cases",
+    "polyhavenType": "textures",
+    "resolution": "2k",
+    "name": "Oak Veneer 01",
+    "dimensionsMm": [
+     1830.0,
+     1830.0
+    ]
+   },
+   "purposes": [
+    "looks",
+    "synthetic-data"
+   ],
+   "bytes": 13770382,
+   "files": [
+    {
+     "path": "polyhaven/oak_veneer_01/oak_veneer_01_diff_2k.jpg",
+     "bytes": 2831117,
+     "sha256": "0718c2e1a209afe6138ccb41d70e1a18cd825d1e73db33ad7cf80806fa9ce5a4",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_01/oak_veneer_01_diff_2k.jpg"
+    },
+    {
+     "path": "polyhaven/oak_veneer_01/oak_veneer_01_nor_gl_2k.jpg",
+     "bytes": 2429019,
+     "sha256": "e74a9d3ddcd86473a21815a28464f4dac4ceb8f86e7f170226dede8ed70d8eb9",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_01/oak_veneer_01_nor_gl_2k.jpg"
+    },
+    {
+     "path": "polyhaven/oak_veneer_01/oak_veneer_01_rough_2k.jpg",
+     "bytes": 3968436,
+     "sha256": "5c81718ee172299c44e0754fadbe652758b6feed05a8fd88be6efff5aa70ca1e",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_01/oak_veneer_01_rough_2k.jpg"
+    },
+    {
+     "path": "polyhaven/oak_veneer_01/oak_veneer_01_arm_2k.jpg",
+     "bytes": 4469311,
+     "sha256": "c1a3453f517fe566ca01f431c72b0ab29120ffce33922f88f3b1100a720b17ce",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_01/oak_veneer_01_arm_2k.jpg"
+    },
+    {
+     "path": "polyhaven/oak_veneer_01/oak_veneer_01_disp_2k.jpg",
+     "bytes": 72499,
+     "sha256": "a6770b37d3d5580e2cc24b46a1aab7b3bbd0ea61cd6658d251b61449b0c9363b",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_01/oak_veneer_01_disp_2k.jpg"
+    }
+   ]
+  },
+  {
+   "id": "poly_wool_herringbone",
+   "source": "polyhaven",
+   "pageUrl": "https://polyhaven.com/a/poly_wool_herringbone",
+   "title": "Poly Wool Herringbone",
+   "credit": "colormass (Photography), Rico Cilliers (Processing), Poly Haven",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "licenceOnOwnerList": true,
+   "kind": "material",
+   "what": {
+    "notes": "felt-like fabric: desk mats",
+    "polyhavenType": "textures",
+    "resolution": "2k",
+    "name": "Poly Wool Herringbone",
+    "dimensionsMm": [
+     270.1,
+     275.7
+    ]
+   },
+   "purposes": [
+    "looks",
+    "synthetic-data"
+   ],
+   "bytes": 19444946,
+   "files": [
+    {
+     "path": "polyhaven/poly_wool_herringbone/poly_wool_herringbone_diff_2k.jpg",
+     "bytes": 3650614,
+     "sha256": "ca21de8e2e7f43178f8290361bfb2271eb264af0d2887c7c93e76a113ff3cc64",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/poly_wool_herringbone/poly_wool_herringbone_diff_2k.jpg"
+    },
+    {
+     "path": "polyhaven/poly_wool_herringbone/poly_wool_herringbone_nor_gl_2k.jpg",
+     "bytes": 4048573,
+     "sha256": "bd68cd14cafdb033dccb80ff8aff2600317e66ef11eb37ef7f224e420075f1fd",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/poly_wool_herringbone/poly_wool_herringbone_nor_gl_2k.jpg"
+    },
+    {
+     "path": "polyhaven/poly_wool_herringbone/poly_wool_herringbone_rough_2k.jpg",
+     "bytes": 3674893,
+     "sha256": "8678dfb7f474440c12a5f317fe01802dd1aabbb205a6c947bb044ade72294fa7",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/poly_wool_herringbone/poly_wool_herringbone_rough_2k.jpg"
+    },
+    {
+     "path": "polyhaven/poly_wool_herringbone/poly_wool_herringbone_arm_2k.jpg",
+     "bytes": 5200286,
+     "sha256": "0846fe2146094e295a0a8491c3c7608be51b28dc2aec96b9fb65d762b1da424f",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/poly_wool_herringbone/poly_wool_herringbone_arm_2k.jpg"
+    },
+    {
+     "path": "polyhaven/poly_wool_herringbone/poly_wool_herringbone_disp_2k.jpg",
+     "bytes": 2870580,
+     "sha256": "2d4eab1072b770717e78ce01906f9f6d547df0543f9996aa4da7139cc5cca095",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/poly_wool_herringbone/poly_wool_herringbone_disp_2k.jpg"
+    }
+   ]
+  },
+  {
+   "id": "brown_leather",
+   "source": "polyhaven",
+   "pageUrl": "https://polyhaven.com/a/brown_leather",
+   "title": "Brown Leather",
+   "credit": "Rob Tuytel (All), Poly Haven",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "licenceOnOwnerList": true,
+   "kind": "material",
+   "what": {
+    "notes": "leather: desk mats",
+    "polyhavenType": "textures",
+    "resolution": "2k",
+    "name": "Brown Leather",
+    "dimensionsMm": [
+     400.0,
+     400.0
+    ]
+   },
+   "purposes": [
+    "looks",
+    "synthetic-data"
+   ],
+   "bytes": 10868470,
+   "files": [
+    {
+     "path": "polyhaven/brown_leather/brown_leather_albedo_2k.jpg",
+     "bytes": 2137518,
+     "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_albedo_2k.jpg"
+    },
+    {
+     "path": "polyhaven/brown_leather/brown_leather_nor_gl_2k.jpg",
+     "bytes": 3030702,
+     "sha256": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_nor_gl_2k.jpg"
+    },
+    {
+     "path": "polyhaven/brown_leather/brown_leather_rough_2k.jpg",
+     "bytes": 2801956,
+     "sha256": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_rough_2k.jpg"
+    },
+    {
+     "path": "polyhaven/brown_leather/brown_leather_arm_2k.jpg",
+     "bytes": 1870765,
+     "sha256": "3c043ed2e4595e735c1cd013dacbcdfbaf8b2e5975b868d1dc188ecfe463f66d",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_arm_2k.jpg"
+    },
+    {
+     "path": "polyhaven/brown_leather/brown_leather_disp_2k.jpg",
+     "bytes": 1027529,
+     "sha256": "37ff21737b1ca5ea8cfe88d9a8fe1e2ace0ef190d9ee2d23369307f63c7c3eab",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_disp_2k.jpg"
+    }
+   ]
+  },
+  {
+   "id": "brown_photostudio_02",
+   "source": "polyhaven",
+   "pageUrl": "https://polyhaven.com/a/brown_photostudio_02",
+   "title": "Brown Photostudio 02",
+   "credit": "Sergej Majboroda (All), Poly Haven",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "licenceOnOwnerList": true,
+   "kind": "hdri",
+   "what": {
+    "notes": "room with window and fluorescent light",
+    "polyhavenType": "hdris",
+    "resolution": "2k",
+    "name": "Brown Photostudio 02"
+   },
+   "purposes": [
+    "looks",
+    "synthetic-data"
+   ],
+   "bytes": 6492863,
+   "files": [
+    {
+     "path": "polyhaven/brown_photostudio_02/brown_photostudio_02_2k.hdr",
+     "bytes": 6492863,
+     "sha256": "153ca0cb899575c00f5b23065958d250a0f73e8789c8cf5957ccea313baf2bb6",
+     "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/brown_photostudio_02_2k.hdr"
+    }
+   ]
+  },
+  {
+   "id": "cayley_interior",
+   "source": "polyhaven",
+   "pageUrl": "https://polyhaven.com/a/cayley_interior",
+   "title": "Cayley Interior",
+   "credit": "Greg Zaal (All), Poly Haven",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "licenceOnOwnerList": true,
+   "kind": "hdri",
+   "what": {
+    "notes": "living room with window and table",
+    "polyhavenType": "hdris",
+    "resolution": "2k",
+    "name": "Cayley Interior"
+   },
+   "purposes": [
+    "looks",
+    "synthetic-data"
+   ],
+   "bytes": 6693660,
+   "files": [
+    {
+     "path": "polyhaven/cayley_interior/cayley_interior_2k.hdr",
+     "bytes": 6693660,
+     "sha256": "848a809b90358a52cb89fb2a327fb1c16eb1783a759c58e89c1e7b5fd5b49246",
+     "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/cayley_interior_2k.hdr"
+    }
+   ]
+  },
+  {
+   "id": "lebombo",
+   "source": "polyhaven",
+   "pageUrl": "https://polyhaven.com/a/lebombo",
+   "title": "Lebombo",
+   "credit": "Greg Zaal (All), Poly Haven",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "licenceOnOwnerList": true,
+   "kind": "hdri",
+   "what": {
+    "notes": "house interior, daylight",
+    "polyhavenType": "hdris",
+    "resolution": "2k",
+    "name": "Lebombo"
+   },
+   "purposes": [
+    "looks",
+    "synthetic-data"
+   ],
+   "bytes": 6010815,
+   "files": [
+    {
+     "path": "polyhaven/lebombo/lebombo_2k.hdr",
+     "bytes": 6010815,
+     "sha256": "d9581004963990b0e740e26f6468b87903bc2b79c1efd54adfbac985fbf7ec1b",
+     "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/lebombo_2k.hdr"
+    }
+   ]
+  },
+  {
+   "id": "neon_photostudio",
+   "source": "polyhaven",
+   "pageUrl": "https://polyhaven.com/a/neon_photostudio",
+   "title": "Neon Photostudio",
+   "credit": "Sergej Majboroda (All), Poly Haven",
+   "licence": "CC0-1.0",
+   "licenceUrl": "https://polyhaven.com/license",
+   "licenceOnOwnerList": true,
+   "kind": "hdri",
+   "what": {
+    "notes": "dim studio with neon tubes (RGB-in-the-dark looks)",
+    "polyhavenType": "hdris",
+    "resolution": "2k",
+    "name": "Neon Photostudio"
+   },
+   "purposes": [
+    "looks",
+    "synthetic-data"
+   ],
+   "bytes": 6334365,
+   "files": [
+    {
+     "path": "polyhaven/neon_photostudio/neon_photostudio_2k.hdr",
+     "bytes": 6334365,
+     "sha256": "e6baa610a8e3518177465440777897def354015bf89aac82f1a23ee84b75e116",
+     "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/neon_photostudio_2k.hdr"
+    }
+   ]
+  }
+ ],
+ "manualCandidates": [
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/1ba4055c33674567b51b783701ed05ce",
+   "title": "Mechanical keyboard",
+   "author": "FelikinRuslan",
+   "licenceAsListed": "CC Attribution",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "faces": 11128,
+   "kind": "whole-keyboard",
+   "purposes": [
+    "synthetic-data"
+   ],
+   "status": "not downloaded: Sketchfab downloads need a signed-in account (API answers 401 without one). Only the search listing was read; check each page (re-upload? quality?) before downloading by hand."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/44bb12d306864e2cb4256a61d4168942",
+   "title": "Mechanical Keyboard - Aesthetic",
+   "author": "mreslan",
+   "licenceAsListed": "CC Attribution",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "faces": 18056,
+   "kind": "whole-keyboard",
+   "purposes": [
+    "synthetic-data"
+   ],
+   "status": "not downloaded: Sketchfab downloads need a signed-in account (API answers 401 without one). Only the search listing was read; check each page (re-upload? quality?) before downloading by hand."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/0161b6232216457aa8f4f3393960ec85",
+   "title": "Mechanical keyboard",
+   "author": "virtualtimecapsule",
+   "licenceAsListed": "CC Attribution",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "faces": 601970,
+   "kind": "whole-keyboard",
+   "purposes": [
+    "synthetic-data"
+   ],
+   "status": "not downloaded: Sketchfab downloads need a signed-in account (API answers 401 without one). Only the search listing was read; check each page (re-upload? quality?) before downloading by hand."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/1facc22c744a403dbb3166a2274f78dd",
+   "title": "Mechanical Keyboard",
+   "author": "Urpo",
+   "licenceAsListed": "CC Attribution-NonCommercial",
+   "licence": "CC-BY-NC-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "faces": 20522,
+   "kind": "whole-keyboard",
+   "purposes": [
+    "synthetic-data"
+   ],
+   "status": "not downloaded: Sketchfab downloads need a signed-in account (API answers 401 without one). Only the search listing was read; check each page (re-upload? quality?) before downloading by hand."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/90d61eec0c484332ab562c5f4eda6f52",
+   "title": "Custom - Mechanical Keyboard",
+   "author": "ibrahimtaha.fbx",
+   "licenceAsListed": "CC Attribution",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "faces": 13694,
+   "kind": "whole-keyboard",
+   "purposes": [
+    "synthetic-data"
+   ],
+   "status": "not downloaded: Sketchfab downloads need a signed-in account (API answers 401 without one). Only the search listing was read; check each page (re-upload? quality?) before downloading by hand."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/bcc7172169ac49e7bb7921de405e7a4c",
+   "title": "NZXT miniTKL - mechanical Keyboard",
+   "author": "blackcube4",
+   "licenceAsListed": "CC Attribution",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "faces": 153590,
+   "kind": "whole-keyboard",
+   "purposes": [
+    "synthetic-data"
+   ],
+   "status": "not downloaded: Sketchfab downloads need a signed-in account (API answers 401 without one). Only the search listing was read; check each page (re-upload? quality?) before downloading by hand."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/39d5b5611c0f455a9631b21b762b7ba1",
+   "title": "Knob1 Mechanical Keyboard",
+   "author": "eltayerkebulan",
+   "licenceAsListed": "CC Attribution",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "faces": 381146,
+   "kind": "whole-keyboard",
+   "purposes": [
+    "synthetic-data"
+   ],
+   "status": "not downloaded: Sketchfab downloads need a signed-in account (API answers 401 without one). Only the search listing was read; check each page (re-upload? quality?) before downloading by hand."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/02d16e9dae72419aa24ec6788318f92b",
+   "title": "VortexSeries Mechanical Keyboard GT-8 / NJ80",
+   "author": "RendyK",
+   "licenceAsListed": "CC Attribution",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "faces": 96786,
+   "kind": "whole-keyboard",
+   "purposes": [
+    "synthetic-data"
+   ],
+   "status": "not downloaded: Sketchfab downloads need a signed-in account (API answers 401 without one). Only the search listing was read; check each page (re-upload? quality?) before downloading by hand."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/888db00882994670b4703d7f0f90eeb6",
+   "title": "Mechanical Keyboard",
+   "author": "kylermichaelson",
+   "licenceAsListed": "CC Attribution",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "faces": 18204,
+   "kind": "whole-keyboard",
+   "purposes": [
+    "synthetic-data"
+   ],
+   "status": "not downloaded: Sketchfab downloads need a signed-in account (API answers 401 without one). Only the search listing was read; check each page (re-upload? quality?) before downloading by hand."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/22eb3b6d9db2494493b0b3b3e71a324c",
+   "title": "Mechanical Keyboard",
+   "author": "YarikLegendary",
+   "licenceAsListed": "CC Attribution",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "faces": 152368,
+   "kind": "whole-keyboard",
+   "purposes": [
+    "synthetic-data"
+   ],
+   "status": "not downloaded: Sketchfab downloads need a signed-in account (API answers 401 without one). Only the search listing was read; check each page (re-upload? quality?) before downloading by hand."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/5a8f600bae924cbbb2fe9af2b0b3c5ac",
+   "title": "aula f75 Mechanical keyboard",
+   "author": "keshavV20",
+   "licenceAsListed": "CC Attribution",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "faces": 90140,
+   "kind": "whole-keyboard",
+   "purposes": [
+    "synthetic-data"
+   ],
+   "status": "not downloaded: Sketchfab downloads need a signed-in account (API answers 401 without one). Only the search listing was read; check each page (re-upload? quality?) before downloading by hand."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/3f647039ee88471ba1ecbdee7cae65c3",
+   "title": "Red Mechanical Keyboard Monokei x TGR Tomo",
+   "author": "RendyK",
+   "licenceAsListed": "CC Attribution",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "faces": 109946,
+   "kind": "whole-keyboard",
+   "purposes": [
+    "synthetic-data"
+   ],
+   "status": "not downloaded: Sketchfab downloads need a signed-in account (API answers 401 without one). Only the search listing was read; check each page (re-upload? quality?) before downloading by hand."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/669b2d047b444fdf949d146a6b083522",
+   "title": "Blue White Wavy Mechanical Keyboard",
+   "author": "RendyK",
+   "licenceAsListed": "CC Attribution",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "faces": 54292,
+   "kind": "whole-keyboard",
+   "purposes": [
+    "synthetic-data"
+   ],
+   "status": "not downloaded: Sketchfab downloads need a signed-in account (API answers 401 without one). Only the search listing was read; check each page (re-upload? quality?) before downloading by hand."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/24406c961ac04eed9c1e68bc9f0b21ae",
+   "title": "Low Profile Mechanical Keyboard",
+   "author": "DatSketch",
+   "licenceAsListed": "CC Attribution",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "faces": 79432,
+   "kind": "whole-keyboard",
+   "purposes": [
+    "synthetic-data"
+   ],
+   "status": "not downloaded: Sketchfab downloads need a signed-in account (API answers 401 without one). Only the search listing was read; check each page (re-upload? quality?) before downloading by hand."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/cbf26a0df9c14729bcc82017675a43e3",
+   "title": "Keyboard",
+   "author": "VivernaNeva",
+   "licenceAsListed": "CC Attribution",
+   "licence": "CC-BY-4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "faces": 31842,
+   "kind": "whole-keyboard",
+   "purposes": [
+    "synthetic-data"
+   ],
+   "status": "not downloaded: Sketchfab downloads need a signed-in account (API answers 401 without one). Only the search listing was read; check each page (re-upload? quality?) before downloading by hand."
+  }
+ ],
+ "rejected": [
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/Keychron/Keychron-Keyboards-Hardware-Design",
+   "title": "Keychron keyboards hardware design (cases of 100+ models; Cherry, OEM, OSA, KSA, LSA, MDA keycap profiles)",
+   "licence": "Keychron Source-Available License (custom)",
+   "reason": "licence-not-on-list",
+   "detail": "Personal, non-commercial modification only; redistributing modified versions needs Keychron's written permission. Not an open licence on the owner's list, so not downloaded. High value: covers the tier-1 Keychron Q1, Q5, Q6, K2, K8, V1 and the OSA, KSA, LSA, MDA profiles that keycap-profiles.json lacks. Owner decision (or ask Keychron)."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/riskable/keycap_playground",
+   "title": "Keycap Playground (OpenSCAD: KAT, KAM, XDA, DSA, DCS, DSS, SA, GEM, Riskeycap)",
+   "licence": "none stated in the repository",
+   "reason": "unclear",
+   "detail": "No LICENSE file or licence header, so all rights reserved by default. The only source found for KAT and KAM geometry; the author may have put a licence on Thingiverse, which could not be checked."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/anhthang/dsa-keycap",
+   "title": "DSA profile keycaps (STEP/STL)",
+   "licence": "MIT (applied by the uploader)",
+   "reason": "re-upload",
+   "detail": "The README credits Kael Ruland's 2017 files from a Reddit post and Google Drive; the original licence is unknown."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/namnlos-io/choc_keycaps",
+   "title": "Collected Choc keycaps (MBK, Chicago Steno, LDSA, Kea, Mobop, SQDG, Talon, Värdera, Lamé, DCJS, FunkMonk, Smiling Orca)",
+   "licence": "per folder (CC BY, CC BY-NC, CC BY-NC-SA, CC BY-SA, MIT, unclear)",
+   "reason": "re-upload",
+   "detail": "A collection of other people's files; its README says the STLs are not the uploader's. Originals are mostly on Thingiverse and Printables (not fetched). MBK (choc-mbk, missing from keycap-profiles.json) is darryldh's reproduction, Thingiverse thing:4564253, CC BY-NC per the collection: worth fetching by hand. Chicago Steno is covered by Pseudoku's own generator (downloaded)."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/braindefender/vardera-kailh-choc-keycaps",
+   "title": "Värdera Kailh Choc keycaps",
+   "licence": "none in the repository (CC BY 4.0 on Printables, per a third party)",
+   "reason": "unclear",
+   "detail": "The author's own repository has no licence; the licence is only shown on Printables and Thingiverse, which could not be checked."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/Hackerpilot/KeycapModels",
+   "title": "Blender models for GMK / Cherry-profile keycaps",
+   "licence": "none",
+   "reason": "unclear",
+   "detail": "No licence."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/T28GoProg/MDA-keycaps",
+   "title": "MDA keycaps",
+   "licence": "none",
+   "reason": "unclear",
+   "detail": "No licence (also T28GoProg/DSA-keycaps)."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/vyquad/MT3-Buckling-Spring",
+   "title": "MT3 profile buckling spring keycaps",
+   "licence": "none",
+   "reason": "unclear",
+   "detail": "No licence."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/klouderone/KEA-choc-keycaps",
+   "title": "KEA Choc V1 keycaps",
+   "licence": "none",
+   "reason": "unclear",
+   "detail": "No licence in the repository."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/ogatatsu/Kailh-Low-Profile-Keycap",
+   "title": "Kailh low profile keycap",
+   "licence": "none",
+   "reason": "unclear",
+   "detail": "No licence."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/kisonecat/corne-case",
+   "title": "3D printed case for Corne",
+   "licence": "none",
+   "reason": "unclear",
+   "detail": "No licence; other Corne cases were taken instead."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/jaekim24/Gasket-Mounted-Case-STL",
+   "title": "Gasket mounted 60% case",
+   "licence": "none",
+   "reason": "unclear",
+   "detail": "No licence."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/mohitg11/TKL-Case",
+   "title": "Layered acrylic TKL case",
+   "licence": "none",
+   "reason": "unclear",
+   "detail": "No licence; 2D DXF layers only."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/hineybush/SAcaps",
+   "title": "SA profile MX keycaps (SolidWorks)",
+   "licence": "MIT",
+   "reason": "poor",
+   "detail": "Only SolidWorks .sldprt files, which the tool chain cannot read; SA is covered by KeyV2 and getclacking."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/foostan/crkbd/tree/main/pcbs/common/kbd/kicad-packages3D/kbd.3dshapes",
+   "title": "\"MX Series-Cherry Key.step\" in the Corne KiCad 3D shapes",
+   "licence": "MIT (folder)",
+   "reason": "re-upload",
+   "detail": "A vendor-style keycap model of unclear origin inside a KiCad library; only the Corne cases were taken from this repository."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/getclacking/SA-profile-keys-3D-models/blob/master/SAFamily.pdf",
+   "title": "SAFamily.pdf",
+   "licence": "Signature Plastics' document",
+   "reason": "re-upload",
+   "detail": "Not the repository author's work; the rest of the repository (MIT) was taken."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/95d050e7a5954ff6ac7fbe4ac5301b3c",
+   "title": "Mechanical Keyboard (flexryhe)",
+   "licence": "Sketchfab Free Standard",
+   "reason": "licence-not-on-list",
+   "detail": "Sketchfab's Standard licence, not a CC licence."
+  },
+  {
+   "source": "sketchfab",
+   "pageUrl": "https://sketchfab.com/3d-models/62f54871c097450d950e5fc614699558",
+   "title": "Mechanical Keyboard (Vortex Race 3)",
+   "licence": "CC BY",
+   "reason": "poor",
+   "detail": "4.9 million faces: too heavy for browser renders."
+  },
+  {
+   "source": "github",
+   "pageUrl": "https://github.com/abstracthat/dactyl-manuform",
+   "title": "Dactyl-ManuForm (copy)",
+   "licence": "AGPL-3.0 / CC BY-NC-SA 3.0",
+   "reason": "re-upload",
+   "detail": "Not a GitHub fork, but its STLs are byte-identical to tshort/dactyl-keyboard; the original was taken instead."
+  }
+ ],
+ "sitesNotFetched": [
+  {
+   "site": "Printables",
+   "url": "https://www.printables.com/search/models?q=keycap",
+   "why": "Every page answers with a Cloudflare bot check (\"Performing security verification\"), both to plain HTTP and in the in-app browser, where it never cleared. Its robots.txt allows crawling, but the bot check blocks automated access, so nothing was fetched or worked around (its internal GraphQL endpoint was not used). The owner can search and download by hand."
+  },
+  {
+   "site": "Thingiverse",
+   "url": "https://www.thingiverse.com/search?q=keycap",
+   "why": "Plain HTTP gets a Cloudflare challenge. Its Terms of Use forbid introducing \"automated agents or scripts\" to \"generate automated searches, requests and queries, or to strip, scrape, or mine data\", and robots.txt disallows /download:* and /*/zip for all agents. Its official API needs an app token from a signed-in account. Stopped after reading robots.txt and the terms."
+  },
+  {
+   "site": "Sketchfab",
+   "url": "https://sketchfab.com/search?features=downloadable&type=models&q=mechanical+keyboard",
+   "why": "The public search API works and lists many CC BY whole keyboards (see manualCandidates), but downloads require a signed-in account; no login was used."
+  }
+ ]
+}
