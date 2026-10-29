@@ -18,11 +18,8 @@ keyboard-from-photo/
 │   └── approach.md        how this part works and which of the project's tools it uses
 ├── description/           keyboard/1: the JSON Schema, examples and their check (own README)
 └── eval/
-    └── gold/              the gold set: openly licensed keyboard photos with checked answers
-        ├── README.md      what a gold entry holds (gold.json) and how one is made and reviewed
-        ├── gold.json      the entries: source, licence, credit, review, the checked answers
-        ├── photos/        the photos (EXIF stripped, longest side at most 1920 px; made with the first)
-        └── masks/         the keyboard's silhouette per photo (white = keyboard), checked by eye
+    └── gold/              the gold set: openly licensed keyboard photos with checked answers (own README:
+                           photos/, teacher/, masks/, gold.json, make-masks.py, review-sheet.py)
 ```
 
 Add folders as the work needs them, grouped by responsibility as in mug-from-photo (`app/`,

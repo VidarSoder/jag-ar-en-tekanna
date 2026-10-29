@@ -1,5 +1,342 @@
 {
  "about": "Gold keyboards: openly licensed photos, each with a checked silhouette mask (masks/) and the answers the reader is scored on. Masks start from a teacher model and are checked by eye; fixes are listed per photo. The main set (keyboards) holds ordinary photos; the hard cases go in wide, scored apart. See README.md.",
- "keyboards": [],
- "wide": []
+ "keyboards": [
+  {
+   "id": "office-black-100",
+   "photo": "photos/office-black-100.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [],
+   "covers": "plain black 100% office board, red accent keys",
+   "source": "https://commons.wikimedia.org/wiki/File:Key_board.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Adbh266",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "hhkb-first-gen",
+   "photo": "photos/hhkb-first-gen.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "HHKB 60%-class: the Happy Hacking layout, yellowed, no arrows",
+   "source": "https://commons.wikimedia.org/wiki/File:Happy_Hacking_Keyboard_(1st_Generation).jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Andrew0Hill",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "redragon-tkl-german-caps",
+   "photo": "photos/redragon-tkl-german-caps.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "TKL with German ISO keycaps (Ä Ö Ü), beige caps on a black case",
+   "source": "https://commons.wikimedia.org/wiki/File:Redragon_-_52795210242.jpg",
+   "license": "CC BY 2.0",
+   "credit": "Triple-green",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "compact-black-bedsheet",
+   "photo": "photos/compact-black-bedsheet.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [],
+   "covers": "small black board on a patterned sheet, slight angle",
+   "source": "https://commons.wikimedia.org/wiki/File:Portable_keyboard.jpg",
+   "license": "CC0",
+   "credit": "Fumikas Sagisavas",
+   "fixes": [
+    "keep-box:0.295,0.28,0.96,0.67",
+    "convex-hull"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; what is not the keyboard boxed out (keep-box); bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "sun-type7",
+   "photo": "photos/sun-type7.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "100% with Sun's extra left function block",
+   "source": "https://commons.wikimedia.org/wiki/File:Sun_Oracle_type-7_keyboard.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Vladcz",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "unicomp-spacesaver-104",
+   "photo": "photos/unicomp-spacesaver-104.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "100% buckling spring (Model M lineage), two-tone grey",
+   "source": "https://commons.wikimedia.org/wiki/File:Unicomp-spacesaver-104.jpg",
+   "license": "Public domain",
+   "credit": "Draconx at English Wikipedia",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "optimus-6251",
+   "photo": "photos/optimus-6251.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "100% beige office board, 1990s",
+   "source": "https://commons.wikimedia.org/wiki/File:Optimus_6251_-_Top.jpg",
+   "license": "Public domain",
+   "credit": "Kajetan Krykwiński",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "albert-60",
+   "photo": "photos/albert-60.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "dark 60%-style board in a white display frame",
+   "source": "https://commons.wikimedia.org/wiki/File:Albert_computer_keyboard_front.JPG",
+   "license": "Public domain",
+   "credit": "Snuci",
+   "fixes": [
+    "keep-box:0.165,0.415,0.845,0.75",
+    "largest-component",
+    "convex-hull"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; what is not the keyboard boxed out (keep-box); bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  }
+ ],
+ "wide": [
+  {
+   "id": "atreus-and-anne-pro-2",
+   "photo": "photos/atreus-and-anne-pro-2.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [],
+   "covers": "two keyboards in one photo: an Anne Pro 2 60% (RGB) above an Atreus 42 on bamboo",
+   "source": "https://commons.wikimedia.org/wiki/File:Atreus_42_compared_with_an_Anne_Pro_2_60%25_keyboard.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "BareSphereMass",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "atreus-42-bamboo",
+   "photo": "photos/atreus-42-bamboo.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [],
+   "covers": "Atreus 42: angled-column ergonomic 40%, bamboo case, cable",
+   "source": "https://commons.wikimedia.org/wiki/File:Atreus_42_(OEM_keycaps).jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "BareSphereMass",
+   "fixes": [
+    "polygon:0.125,0.345,0.15,0.33,0.46,0.41,0.85,0.35,0.87,0.365,0.935,0.81,0.92,0.84,0.47,0.87,0.06,0.72,0.05,0.69"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the teacher could not see the case, so its outline was drawn by eye on a 2.5 % grid (polygon). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "prime-e-ergo",
+   "photo": "photos/prime-e-ergo.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "Prime_E 45% ergo (Alice-like split rows), stacked acrylic case, blue matrix keycaps",
+   "source": "https://commons.wikimedia.org/wiki/File:Prime_E_keyboard.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "BareSphereMass",
+   "fixes": [
+    "polygon:0.075,0.12,0.90,0.12,0.94,0.18,0.955,0.78,0.925,0.855,0.09,0.855,0.045,0.79,0.07,0.15"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the teacher could not see the case, so its outline was drawn by eye on a 2.5 % grid (polygon). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "carry-i-pair",
+   "photo": "photos/carry-i-pair.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "two Flytech Carry-I compact boards in one photo",
+   "source": "https://commons.wikimedia.org/wiki/File:Carry-I_Keyboards.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Dechief",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "intel-ipds",
+   "photo": "photos/intel-ipds.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [],
+   "covers": "Intel iPDS: black terminal keyboard with a cursor cluster, no numpad",
+   "source": "https://commons.wikimedia.org/wiki/File:Intel_iPDS_keyboard.jpg",
+   "license": "Public domain",
+   "credit": "Snuci",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "juki-datum",
+   "photo": "photos/juki-datum.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "Juki DATUM FK201: wide curved case, function rows, Japanese legends",
+   "source": "https://commons.wikimedia.org/wiki/File:Juki_DATUM_FK_201_-_Front.jpg",
+   "license": "Public domain",
+   "credit": "002",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "gen2-at",
+   "photo": "photos/gen2-at.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [],
+   "covers": "NMB Gen 2 AT: 84-key AT layout on black, coiled cable",
+   "source": "https://commons.wikimedia.org/wiki/File:Gen2-AT-Front.JPG",
+   "license": "Public domain",
+   "credit": "Engicoder",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "macbook-pro-thai",
+   "photo": "photos/macbook-pro-thai.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "laptop: MacBook Pro 2006 top case with Thai Kedmanee keys and trackpad",
+   "source": "https://commons.wikimedia.org/wiki/File:MacBook_Pro_Late_2006_keyboard,_Thai_Kedmanee_layout.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Angkun-ane",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "ok101-cyrillic-box",
+   "photo": "photos/ok101-cyrillic-box.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [],
+   "covers": "Cyrillic 100% still in its open box with bubble wrap",
+   "source": "https://commons.wikimedia.org/wiki/File:OK_keyboard_OK101_USSR.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "loldier",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "qtronix-trackball",
+   "photo": "photos/qtronix-trackball.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "100% with a built-in trackball on the right",
+   "source": "https://commons.wikimedia.org/wiki/File:QTronix-KT-30BP-Front.JPG",
+   "license": "Attribution (Commons {{Attribution}})",
+   "credit": "Engicoder",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "rk68-low-angle",
+   "photo": "photos/rk68-low-angle.jpg",
+   "background": "busy",
+   "view": "side",
+   "tags": [],
+   "covers": "RK68 65% from a low side angle on a table by a window",
+   "source": "https://commons.wikimedia.org/wiki/File:RK68.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "EpicShadowz",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "sun-type7-and-type5",
+   "photo": "photos/sun-type7-and-type5.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "two Sun keyboards, type 7 above type 5",
+   "source": "https://commons.wikimedia.org/wiki/File:Sun_type7_vs_type-5.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Vladcz",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "sun-1-museum",
+   "photo": "photos/sun-1-museum.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [],
+   "covers": "Sun 1 workstation keyboard on a museum shelf, steep angle, with a label card",
+   "source": "https://commons.wikimedia.org/wiki/File:Sun_1_workstation_keyboard_(2297156863).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Marcin Wichary from San Francisco, Calif.",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "unitek-k260",
+   "photo": "photos/unitek-k260.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "100% with Cyrillic legends and a status LED bar",
+   "source": "https://commons.wikimedia.org/wiki/File:Unitek_K-260_Top.jpg",
+   "license": "Public domain",
+   "credit": "uttindar",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "vds-kb620jv",
+   "photo": "photos/vds-kb620jv.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "compact beige board with a numpad and a Japanese-language panel",
+   "source": "https://commons.wikimedia.org/wiki/File:VDS_KB-620JV_--_Front.jpg",
+   "license": "Public domain",
+   "credit": "002",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  }
+ ],
+ "removed": {
+  "qwerty8-vignette": "the case's ends fade into the vignette: no outline to check"
+ }
 }
