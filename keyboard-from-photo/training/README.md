@@ -34,7 +34,9 @@ from the commit and URLs recorded in `sources/models3d.json`, and checked agains
 - The licence shown at the source is recorded per model. Accepted: CC0, public domain, CC BY,
   CC BY-SA, CC BY-NC, CC BY-NC-SA, GPL/LGPL/MIT, and other open licences that allow derivatives
   (Apache-2.0, CERN-OHL-P/-S, TAPR OHL; the reciprocal ones honoured like CC BY-SA). Source-available
-  licences that forbid sharing modified files (Keychron's hardware repository) need the owner's word.
+  licences that forbid sharing modified files need the owner's word: Keychron's hardware repository is
+  allowed for training only (owner, 2026-10-29), marked `trainingOnly` in the manifest; its files and
+  anything made from them are never committed or shared.
   No-derivatives (ND) licences, Printables' Standard Digital File License, unlicensed repositories
   and re-uploads of someone else's work go in `rejected` with the reason.
 - Credit every author as the licence asks, on the app's page and on GitHub.

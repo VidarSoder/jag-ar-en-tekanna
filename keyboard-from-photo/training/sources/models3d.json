@@ -3520,6 +3520,26 @@
      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/neon_photostudio_2k.hdr"
     }
    ]
+  },
+  {
+   "id": "keychron-hardware-design",
+   "source": "github + keychron.co",
+   "pageUrl": "https://github.com/Keychron/Keychron-Keyboards-Hardware-Design",
+   "commit": "2136ddd4153dd35a431f10e7bbd8c6170627cedb",
+   "title": "Keychron keyboards hardware design: cases, plates, stabilizers, full models; Cherry, OEM, OSA, KSA, MDA keycap profiles",
+   "credit": "Keychron (Keychron Technology, Inc), https://github.com/Keychron/Keychron-Keyboards-Hardware-Design",
+   "licence": "Keychron Source-Available License",
+   "licenceUrl": "https://github.com/Keychron/Keychron-Keyboards-Hardware-Design/blob/main/LICENSE",
+   "licenceOnOwnerList": true,
+   "trainingOnly": true,
+   "licenceNote": "Owner's decision 2026-10-29: training only. Downloaded and studied, used non-commercially (SeeTangent is free) to render training data and to take keycap geometry; the files and any modification are never committed, shared or redistributed; Keychron credited, no claim of endorsement. The licence says personal or educational use; a free public app stretches 'personal', so if Keychron objects, these files go.",
+   "what": "STEP models: keycap profiles (Cherry, OEM, OSA, KSA, MDA); Q1, Q5 (A), Q6 (B, C), K8, K2 Pro, V1 Max (US) full assemblies, top and bottom cases, knobs, 2u/2.25u/6.25u stabilizers, K8 and K2 Pro keycaps.",
+   "files": "data/models3d/github/keychron-files/files.json (paths, URLs, sizes, sha256)",
+   "purposes": [
+    "keycap-geometry",
+    "synthetic-data",
+    "looks"
+   ]
   }
  ],
  "manualCandidates": [
@@ -3750,14 +3770,6 @@
   }
  ],
  "rejected": [
-  {
-   "source": "github",
-   "pageUrl": "https://github.com/Keychron/Keychron-Keyboards-Hardware-Design",
-   "title": "Keychron keyboards hardware design (cases of 100+ models; Cherry, OEM, OSA, KSA, LSA, MDA keycap profiles)",
-   "licence": "Keychron Source-Available License (custom)",
-   "reason": "licence-not-on-list",
-   "detail": "Personal, non-commercial modification only; redistributing modified versions needs Keychron's written permission. Not an open licence on the owner's list, so not downloaded. High value: covers the tier-1 Keychron Q1, Q5, Q6, K2, K8, V1 and the OSA, KSA, LSA, MDA profiles that keycap-profiles.json lacks. Owner decision (or ask Keychron)."
-  },
   {
    "source": "github",
    "pageUrl": "https://github.com/riskable/keycap_playground",
