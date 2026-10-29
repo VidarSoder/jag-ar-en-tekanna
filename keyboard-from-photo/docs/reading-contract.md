@@ -55,10 +55,21 @@ pulls dark plastic lighter and bluer, light plastic darker and reds greyer; the 
 colours were corrected by eye (`layout.json` `describe.colours`, provenance "seen"). Train on
 those.
 
+## The reader's second output: where the keyboard is in the photo
+
+The photo match (the camera flying to where the photo was taken, the photo laid on the model)
+needs the reading of the photo itself, not only the keyboard: the keyboard's outline and every
+key's four corners in the photo (as shares of its width and height, `trace.json` `outline` and
+`keys`, in the description's key order). From those and the built model, a camera is fitted
+(pinhole, one radial term: `eval/references/viewing/camera.py` `fit_camera`, least squares on the
+keys' top centres) and written as `trace.json` `camera`. The reader outputs the outline and the
+corners; the fit is deterministic and moves to the browser with the builder.
+
 ## Still to build before the reader can run on the page
 
 1. **The builder in the browser.** `from_description`, `model`, `internals`, `legends` (the atlas,
-   drawn with the same fonts on a canvas), `glb`, `assembly` and `merge_setting` exist in Python;
+   drawn with the same fonts on a canvas), `glb`, `assembly`, `merge_setting` and the camera fit
+   (`viewing/camera.py`) exist in Python;
    the page runs everything locally, so they need a JavaScript twin. Its test: for each reference
    description, the JS GLB has the same nodes, the same animation channels and times, and geometry
    equal to the Python GLB within 0.01 mm (the legend atlas may differ by font rasterising).
