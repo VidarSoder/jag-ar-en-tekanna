@@ -1,0 +1,47 @@
+{
+ "schema": "keyboard/1",
+ "id": "maltron-single-hand",
+ "name": "Maltron single-hand keyboard (left)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Maltron",
+  "model": "Single Hand",
+  "variant": "left"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "contoured",
+  "split": "unibody",
+  "height": "standard",
+  "hands": "left"
+ },
+ "clusters": [
+  {
+   "id": "well",
+   "role": "main",
+   "match": {},
+   "surface": {
+    "kind": "well"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:maltron-single-hand-left"
+ },
+ "case": {
+  "sideProfile": "bowl",
+  "outline": "contoured"
+ },
+ "approximations": [
+  "freeform-surface"
+ ],
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a one-handed contoured board: one key well for one hand. Draft could not say: key wells and curved or arced key surfaces; one-handed."
+}

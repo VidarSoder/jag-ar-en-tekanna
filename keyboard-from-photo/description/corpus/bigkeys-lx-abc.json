@@ -1,0 +1,48 @@
+{
+ "schema": "keyboard/1",
+ "id": "bigkeys-lx-abc",
+ "name": "BigKeys LX, alphabetical",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Greystone Digital",
+  "model": "BigKeys LX",
+  "variant": "ABC"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "ortholinear",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:bigkeys-lx-abc",
+  "pitchMm": {
+   "x": 19.05,
+   "y": 19.05
+  }
+ },
+ "keycaps": {
+  "legends": {
+   "language": "en-US",
+   "printedLayouts": [
+    "abc"
+   ]
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/pitchMm": {
+   "source": "assumed",
+   "confidence": 0.1,
+   "note": "placeholder default: the real pitch (about twice 19 mm) is not sourced; a reader would measure it"
+  }
+ },
+ "notes": "Stresses: an accessibility board with keys about four times the usual area, letters in ABC order. Draft could not say: coordinates, sizes or key counts beyond the draft's ranges, or a pitch far from 19 mm; printed letter arrangements (Dvorak, Colemak, steno, alphabetical, kana input)."
+}

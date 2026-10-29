@@ -1,0 +1,39 @@
+{
+ "schema": "keyboard/1",
+ "id": "meletrix-zoom75",
+ "name": "Meletrix Zoom75",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Meletrix",
+  "model": "Zoom75"
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:75_ansi"
+ },
+ "case": {
+  "material": "aluminium",
+  "keyExposure": "recessed",
+  "outline": "rounded-rectangle",
+  "sideProfile": "wedge"
+ },
+ "features": {
+  "badge": {
+   "position": "top-right"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a recessed 75% whose case is a wedge seen from the side; the draft mixed side shape into the outline enum. Draft could not say: a side profile apart from the outline (wedge, curved, bowl, dome)."
+}

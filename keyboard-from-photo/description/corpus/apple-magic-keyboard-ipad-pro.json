@@ -1,0 +1,59 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-magic-keyboard-ipad-pro",
+ "name": "Apple Magic Keyboard for iPad Pro",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Magic Keyboard for iPad Pro"
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "chiclet",
+  "integration": "tablet-cover"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "back",
+   "role": "cover",
+   "attachment": {
+    "to": "main",
+    "kind": "hinged",
+    "openDeg": null
+   }
+  },
+  {
+   "id": "tablet",
+   "role": "tablet",
+   "attachment": {
+    "to": "back",
+    "kind": "magnetic"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:magic-keyboard-ipad-pro"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "touchpad"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a keyboard deck, a hinged back panel the iPad floats on by magnets, and a touchpad. Draft could not say: more than two pieces, or pieces other than left/right halves; hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

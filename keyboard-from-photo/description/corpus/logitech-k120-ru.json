@@ -1,0 +1,69 @@
+{
+ "schema": "keyboard/1",
+ "id": "logitech-k120-ru",
+ "name": "Logitech K120, Russian",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Logitech",
+  "model": "K120",
+  "variant": "RU"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:fullsize_ansi"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "at": [
+    1.5,
+    2.25
+   ],
+   "legend": {
+    "main": "Q",
+    "glyphs": [
+     {
+      "text": "Й",
+      "pos": "bottom-right",
+      "lang": "ru-RU",
+      "colour": "#d02020"
+     }
+    ]
+   }
+  }
+ ],
+ "keycaps": {
+  "legends": {
+   "language": "ru-RU",
+   "languages": [
+    "ru-RU",
+    "en-US"
+   ],
+   "printedLayouts": [
+    "jcuken",
+    "qwerty"
+   ]
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys/0/legend/glyphs/0/colour": {
+   "source": "assumed",
+   "confidence": 0.3,
+   "note": "second script often printed in another colour; hex illustrative"
+  }
+ },
+ "notes": "Stresses: Latin and Cyrillic on every letter cap (QWERTY + JCUKEN). Draft could not say: a legend language outside the draft's list, or several scripts on one cap; printed letter arrangements (Dvorak, Colemak, steno, alphabetical, kana input); legend positions beyond main/shift/altgr/front (fourth level, front-left/right, per-script); changing a few keys of a named layout without listing every key (patch)."
+}

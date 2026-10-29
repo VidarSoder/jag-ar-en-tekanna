@@ -1,0 +1,159 @@
+{
+ "schema": "keyboard/1",
+ "id": "gherkin-30",
+ "name": "Gherkin (30-key 3x10 ortholinear)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "di0ib",
+  "model": "Gherkin"
+ },
+ "form": {
+  "size": "30",
+  "arrangement": "ortholinear",
+  "split": "unibody",
+  "height": "standard",
+  "keyCount": 30
+ },
+ "layout": {
+  "standard": "none",
+  "ref": "qmk:ortho_3x10",
+  "enter": "none",
+  "bottomRow": "none"
+ },
+ "keys": [
+  {
+   "x": 0,
+   "y": 0
+  },
+  {
+   "x": 1,
+   "y": 0
+  },
+  {
+   "x": 2,
+   "y": 0
+  },
+  {
+   "x": 3,
+   "y": 0
+  },
+  {
+   "x": 4,
+   "y": 0
+  },
+  {
+   "x": 5,
+   "y": 0
+  },
+  {
+   "x": 6,
+   "y": 0
+  },
+  {
+   "x": 7,
+   "y": 0
+  },
+  {
+   "x": 8,
+   "y": 0
+  },
+  {
+   "x": 9,
+   "y": 0
+  },
+  {
+   "x": 0,
+   "y": 1
+  },
+  {
+   "x": 1,
+   "y": 1
+  },
+  {
+   "x": 2,
+   "y": 1
+  },
+  {
+   "x": 3,
+   "y": 1
+  },
+  {
+   "x": 4,
+   "y": 1
+  },
+  {
+   "x": 5,
+   "y": 1
+  },
+  {
+   "x": 6,
+   "y": 1
+  },
+  {
+   "x": 7,
+   "y": 1
+  },
+  {
+   "x": 8,
+   "y": 1
+  },
+  {
+   "x": 9,
+   "y": 1
+  },
+  {
+   "x": 0,
+   "y": 2
+  },
+  {
+   "x": 1,
+   "y": 2
+  },
+  {
+   "x": 2,
+   "y": 2
+  },
+  {
+   "x": 3,
+   "y": 2
+  },
+  {
+   "x": 4,
+   "y": 2
+  },
+  {
+   "x": 5,
+   "y": 2
+  },
+  {
+   "x": 6,
+   "y": 2
+  },
+  {
+   "x": 7,
+   "y": 2
+  },
+  {
+   "x": 8,
+   "y": 2
+  },
+  {
+   "x": 9,
+   "y": 2
+  }
+ ],
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys": {
+   "source": "spec",
+   "ref": "https://github.com/qmk/qmk_firmware/tree/master/layouts/default/ortho_3x10"
+  }
+ },
+ "notes": "Stresses: a 30% board: three rows of ten keys, no number row, no bottom row. Draft could not say: a size class beyond 100% or below 40%, or blocks the size class does not imply (left F-block, F13-F24, macro column)."
+}

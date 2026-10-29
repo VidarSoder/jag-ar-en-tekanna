@@ -1,0 +1,49 @@
+{
+ "schema": "keyboard/1",
+ "id": "microsoft-universal-foldable",
+ "name": "Microsoft Universal Foldable Keyboard",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Microsoft",
+  "model": "Universal Foldable Keyboard"
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "split",
+  "height": "chiclet"
+ },
+ "bodies": [
+  {
+   "id": "left",
+   "role": "left",
+   "shell": {
+    "rigidity": "foldable"
+   }
+  },
+  {
+   "id": "right",
+   "role": "right",
+   "attachment": {
+    "to": "left",
+    "kind": "hinged",
+    "openDeg": null
+   },
+   "shell": {
+    "rigidity": "foldable"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:microsoft-universal-foldable"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: two halves on a hinge that folds the keyboard shut. Draft could not say: hinged, magnetic or detachable joins between pieces; flexible, foldable or rollable bodies."
+}

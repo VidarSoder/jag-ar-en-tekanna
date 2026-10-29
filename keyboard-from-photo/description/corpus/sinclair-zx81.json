@@ -1,0 +1,49 @@
+{
+ "schema": "keyboard/1",
+ "id": "sinclair-zx81",
+ "name": "Sinclair ZX81",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Sinclair Research",
+  "model": "ZX81",
+  "year": 1981
+ },
+ "form": {
+  "size": "40",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "flat",
+  "integration": "computer"
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:zx81"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "D01",
+   "kind": "touch"
+  }
+ ],
+ "keycaps": {
+  "profile": "flat",
+  "construction": "printed-surface"
+ },
+ "switches": {
+  "family": "flat-membrane"
+ },
+ "case": {
+  "integrates": [
+   "computer"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a flat touch membrane: printed keys with no travel and no caps. Draft could not say: zero-travel keys, or buttons in the key grid; cap construction (two-piece cover, relegendable, display, moulded sheet, typewriter rim); what the case integrates (computer, drive, printer, card reader); integration in another device (laptop, computer, tablet cover, handheld, machine). Every key is kind touch; one patch shows it."
+}

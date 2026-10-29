@@ -1,0 +1,154 @@
+{
+ "schema": "keyboard/1",
+ "id": "dactyl-manuform-4x5",
+ "name": "Dactyl Manuform 4x5 (abstracthat generator defaults)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": null,
+  "model": "Dactyl Manuform",
+  "variant": "4x5, generator defaults",
+  "url": "https://github.com/abstracthat/dactyl-manuform"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "contoured",
+  "split": "split",
+  "height": "standard"
+ },
+ "split": {
+  "mirrored": true,
+  "connected": "cable",
+  "gapMm": null
+ },
+ "bodies": [
+  {
+   "id": "left",
+   "role": "left",
+   "shell": {
+    "material": "plastic",
+    "outline": "custom",
+    "sideProfile": "custom",
+    "geometryRef": {
+     "url": "https://github.com/abstracthat/dactyl-manuform/blob/ed2da9d115eff3807134ab54372112e1ca8f9780/src/dactyl_keyboard/dactyl.clj",
+     "format": "clojure",
+     "covers": "full",
+     "licence": null
+    }
+   }
+  },
+  {
+   "id": "right",
+   "role": "right",
+   "attachment": {
+    "to": "left",
+    "kind": "cable"
+   },
+   "shell": {
+    "material": "plastic",
+    "outline": "custom",
+    "sideProfile": "custom",
+    "geometryRef": {
+     "url": "https://github.com/abstracthat/dactyl-manuform/blob/ed2da9d115eff3807134ab54372112e1ca8f9780/src/dactyl_keyboard/dactyl.clj",
+     "format": "clojure",
+     "covers": "full",
+     "licence": null
+    }
+   }
+  }
+ ],
+ "clusters": [
+  {
+   "id": "left-thumb",
+   "body": "left",
+   "role": "thumb",
+   "match": {
+    "role": "thumb"
+   },
+   "pose": {
+    "xMm": null,
+    "yMm": null,
+    "zMm": null,
+    "yawDeg": null,
+    "pitchDeg": null,
+    "rollDeg": null
+   }
+  },
+  {
+   "id": "left-main",
+   "body": "left",
+   "role": "main",
+   "match": {},
+   "surface": {
+    "kind": "well",
+    "columnCurvatureDeg": 15,
+    "rowCurvatureDeg": 5
+   },
+   "pose": {
+    "rollDeg": 45
+   }
+  },
+  {
+   "id": "right-thumb",
+   "body": "right",
+   "role": "thumb",
+   "match": {
+    "role": "thumb"
+   },
+   "pose": {
+    "xMm": null,
+    "yMm": null,
+    "zMm": null,
+    "yawDeg": null,
+    "pitchDeg": null,
+    "rollDeg": null
+   }
+  },
+  {
+   "id": "right-main",
+   "body": "right",
+   "role": "main",
+   "match": {},
+   "surface": {
+    "kind": "well",
+    "columnCurvatureDeg": 15,
+    "rowCurvatureDeg": 5
+   },
+   "pose": {
+    "rollDeg": -45
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:dactyl-manuform-4x5",
+  "bottomRow": "thumb-cluster"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/clusters/1/surface": {
+   "source": "spec",
+   "ref": "https://github.com/abstracthat/dactyl-manuform/blob/ed2da9d115eff3807134ab54372112e1ca8f9780/src/dactyl_keyboard/dactyl.clj",
+   "note": "(def α (/ π 12)) curvature of the columns = 15 deg; (def β (/ π 36)) curvature of the rows = 5 deg; nrows 4, ncols 5"
+  },
+  "/clusters/3/surface": {
+   "source": "spec",
+   "ref": "https://github.com/abstracthat/dactyl-manuform/blob/ed2da9d115eff3807134ab54372112e1ca8f9780/src/dactyl_keyboard/dactyl.clj"
+  },
+  "/clusters/1/pose": {
+   "source": "spec",
+   "ref": "https://github.com/abstracthat/dactyl-manuform/blob/ed2da9d115eff3807134ab54372112e1ca8f9780/src/dactyl_keyboard/dactyl.clj",
+   "note": "(def tenting-angle (/ π 4)) = 45 deg in this commit; builds change it. Sign: inner (right) edge of the left half raised"
+  },
+  "/clusters/3/pose": {
+   "source": "spec",
+   "ref": "https://github.com/abstracthat/dactyl-manuform/blob/ed2da9d115eff3807134ab54372112e1ca8f9780/src/dactyl_keyboard/dactyl.clj"
+  }
+ },
+ "notes": "Stresses: 3D-printed split board whose keys sit on curved columns and rows, tented, with a separately posed thumb cluster; exact geometry exists as source code. Draft could not say: tent, tilt or placement per piece that the builder builds (draft: tentDeg on symmetric halves only, flagged approximate); key wells and curved or arced key surfaces; per-key height, tilt or full 3D pose; clusters of keys with their own pose (thumb clusters, finger clusters, tilting modules, angled halves); a side profile apart from the outline (wedge, curved, bowl, dome); exact geometry from an open source file. Per-key poses can be computed from the generator and stored as keys[].pose; this record keeps the parametric form."
+}

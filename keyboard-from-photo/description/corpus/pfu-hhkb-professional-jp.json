@@ -1,0 +1,46 @@
+{
+ "schema": "keyboard/1",
+ "id": "pfu-hhkb-professional-jp",
+ "name": "PFU HHKB Professional JP",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "PFU",
+  "model": "HHKB Professional JP"
+ },
+ "form": {
+  "size": "65",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "jis",
+  "ref": "catalog:hhkb-professional-jp",
+  "bottomRow": "jis",
+  "functionRow": "none"
+ },
+ "keycaps": {
+  "profile": "topre",
+  "legends": {
+   "language": "ja-JP"
+  }
+ },
+ "switches": {
+  "family": "topre"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/form/size": {
+   "source": "assumed",
+   "confidence": 0.5,
+   "note": "no F-row, arrows present: 65 by the taxonomy's block rule"
+  }
+ },
+ "notes": "Stresses: a compact JIS board with arrows and a short space flanked by many thumb keys. Draft could not say: layout variant values the draft lacked (JIS/KS bottom rows, half-height or left F-keys, split or half-height arrows, left nav block, detached numpad, vertical Enter)."
+}

@@ -1,0 +1,29 @@
+{
+ "schema": "keyboard/1",
+ "id": "keychron-q0-numpad",
+ "name": "Keychron Q0 (numpad)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Keychron",
+  "model": "Q0"
+ },
+ "form": {
+  "size": "numpad",
+  "arrangement": "ortholinear",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:keychron-q0",
+  "numpad": "separate"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a stand-alone numpad with its 2u keys. Draft could not say: nothing beyond required colours (baseline)."
+}

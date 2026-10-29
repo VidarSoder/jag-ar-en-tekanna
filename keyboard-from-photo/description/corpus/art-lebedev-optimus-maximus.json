@@ -1,0 +1,53 @@
+{
+ "schema": "keyboard/1",
+ "id": "art-lebedev-optimus-maximus",
+ "name": "Art. Lebedev Optimus Maximus",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Art. Lebedev Studio",
+  "model": "Optimus Maximus",
+  "url": "https://en.wikipedia.org/wiki/Optimus_Maximus_keyboard"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:optimus-maximus"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "D01",
+   "display": {
+    "kind": "oled",
+    "colourDisplay": true,
+    "resolutionPx": [
+     48,
+     48
+    ]
+   }
+  }
+ ],
+ "keycaps": {
+  "construction": "display"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys/0/display": {
+   "source": "spec",
+   "ref": "https://en.wikipedia.org/wiki/Optimus_Maximus_keyboard",
+   "note": "'48 × 48 pixel screens'; 'the same 48 × 48 display for all keys including the space bar'"
+  }
+ },
+ "notes": "Stresses: every key is a 48 x 48 pixel OLED screen under a clear cap. Draft could not say: keys with a display; cap construction (two-piece cover, relegendable, display, moulded sheet, typewriter rim); changing a few keys of a named layout without listing every key (patch). Every key has a display; one patch shows it."
+}

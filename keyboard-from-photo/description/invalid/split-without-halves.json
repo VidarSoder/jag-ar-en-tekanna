@@ -1,0 +1,15 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "other",
+  "arrangement": "column-stagger",
+  "split": "split",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:75_ansi"
+ },
+ "notes": "Must be rejected: a split board needs the split shorthand or bodies."
+}

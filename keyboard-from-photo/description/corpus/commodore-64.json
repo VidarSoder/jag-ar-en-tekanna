@@ -1,0 +1,66 @@
+{
+ "schema": "keyboard/1",
+ "id": "commodore-64",
+ "name": "Commodore 64",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Commodore",
+  "model": "64",
+  "year": 1982
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "integration": "computer"
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:commodore-64",
+  "functionRow": "right-block"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "D01",
+   "legend": {
+    "main": "Q",
+    "glyphs": [
+     {
+      "text": "▔",
+      "pos": "front-left",
+      "surface": "front"
+     },
+     {
+      "text": "●",
+      "pos": "front-right",
+      "surface": "front"
+     }
+    ]
+   }
+  }
+ ],
+ "case": {
+  "integrates": [
+   "computer",
+   "cartridge-slot"
+  ],
+  "keyExposure": "flush"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys/0/legend/glyphs": {
+   "source": "assumed",
+   "confidence": 0.3,
+   "note": "PETSCII glyphs illustrative"
+  }
+ },
+ "notes": "Stresses: the case is the computer; F-keys in a column on the right; PETSCII graphics printed on key fronts. Draft could not say: legend positions beyond main/shift/altgr/front (fourth level, front-left/right, per-script); a layout standard of its own ('other'); what the case integrates (computer, drive, printer, card reader); integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

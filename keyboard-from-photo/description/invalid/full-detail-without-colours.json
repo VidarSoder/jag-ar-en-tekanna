@@ -1,0 +1,14 @@
+{
+ "schema": "keyboard/1",
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:75_ansi"
+ },
+ "notes": "Must be rejected: a photo description (detail full) must give keycaps.profile, colourway.alpha and case.colour."
+}

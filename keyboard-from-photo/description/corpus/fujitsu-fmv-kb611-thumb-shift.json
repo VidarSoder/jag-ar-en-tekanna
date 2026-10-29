@@ -1,0 +1,44 @@
+{
+ "schema": "keyboard/1",
+ "id": "fujitsu-fmv-kb611-thumb-shift",
+ "name": "Fujitsu FMV-KB611 (thumb-shift / Oyayubi)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Fujitsu",
+  "model": "FMV-KB611"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "jis",
+  "ref": "catalog:fujitsu-fmv-kb611",
+  "bottomRow": "split-space"
+ },
+ "keycaps": {
+  "legends": {
+   "language": "ja-JP",
+   "printedLayouts": [
+    "qwerty",
+    "nicola"
+   ]
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout": {
+   "source": "assumed",
+   "confidence": 0.5
+  }
+ },
+ "notes": "Stresses: a JIS-family board with two thumb-shift keys beside a short space (three bars in the space row) and NICOLA kana legends. Draft could not say: printed letter arrangements (Dvorak, Colemak, steno, alphabetical, kana input); layout variant values the draft lacked (JIS/KS bottom rows, half-height or left F-keys, split or half-height arrows, left nav block, detached numpad, vertical Enter)."
+}

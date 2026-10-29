@@ -1,0 +1,37 @@
+{
+ "schema": "keyboard/1",
+ "id": "logitech-craft",
+ "name": "Logitech Craft",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Logitech",
+  "model": "Craft"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "chiclet"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:fullsize_ansi"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "dial",
+    "label": "crown",
+    "diameterMm": null
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a large dial ('crown') at the top-left corner of a chiclet board. Draft could not say: control kinds the draft lacked (dial, joystick, thumbstick, d-pad, scroll wheel, touch strip, lever, toggle, fingerprint reader)."
+}

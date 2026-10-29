@@ -1,0 +1,31 @@
+{
+ "schema": "keyboard/1",
+ "id": "olkb-planck",
+ "name": "OLKB Planck (40% ortholinear, 2u space)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "OLKB",
+  "model": "Planck"
+ },
+ "form": {
+  "size": "40",
+  "arrangement": "ortholinear",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "none",
+  "ref": "qmk:planck_mit",
+  "enter": "1u",
+  "bottomRow": "grid",
+  "arrows": "in-row"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: 40% ortholinear with a 2u space (QMK planck_mit). Draft could not say: nothing beyond required colours (baseline)."
+}

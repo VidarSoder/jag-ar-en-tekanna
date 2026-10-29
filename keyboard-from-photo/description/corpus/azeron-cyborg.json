@@ -1,0 +1,155 @@
+{
+ "schema": "keyboard/1",
+ "id": "azeron-cyborg",
+ "name": "Azeron Cyborg (one-handed gaming keypad)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Azeron",
+  "model": "Cyborg"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "finger-cluster",
+  "split": "unibody",
+  "height": "standard",
+  "hands": "left"
+ },
+ "clusters": [
+  {
+   "id": "index",
+   "role": "finger",
+   "finger": "index",
+   "adjustable": true,
+   "pose": {
+    "xMm": null,
+    "yMm": null,
+    "zMm": null,
+    "pitchDeg": null
+   }
+  },
+  {
+   "id": "middle",
+   "role": "finger",
+   "finger": "middle",
+   "adjustable": true,
+   "pose": {
+    "xMm": null,
+    "yMm": null,
+    "zMm": null,
+    "pitchDeg": null
+   }
+  },
+  {
+   "id": "ring",
+   "role": "finger",
+   "finger": "ring",
+   "adjustable": true,
+   "pose": {
+    "xMm": null,
+    "yMm": null,
+    "zMm": null,
+    "pitchDeg": null
+   }
+  },
+  {
+   "id": "pinky",
+   "role": "finger",
+   "finger": "pinky",
+   "adjustable": true,
+   "pose": {
+    "xMm": null,
+    "yMm": null,
+    "zMm": null,
+    "pitchDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:azeron-cyborg"
+ },
+ "keys": [
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "south",
+    "east",
+    "west",
+    "press"
+   ],
+   "cluster": "index",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "south",
+    "east",
+    "west",
+    "press"
+   ],
+   "cluster": "middle",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "south",
+    "east",
+    "west",
+    "press"
+   ],
+   "cluster": "ring",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "south",
+    "east",
+    "west",
+    "press"
+   ],
+   "cluster": "pinky",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  }
+ ],
+ "features": {
+  "controls": [
+   {
+    "kind": "thumbstick"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "each finger post modelled as one multiway key; real posts carry separate switches"
+  }
+ },
+ "notes": "Stresses: finger posts with buttons around each fingertip on adjustable towers, and a thumb stick. Draft could not say: clusters of keys with their own pose (thumb clusters, finger clusters, tilting modules, angled halves); multi-directional keys; control kinds the draft lacked (dial, joystick, thumbstick, d-pad, scroll wheel, touch strip, lever, toggle, fingerprint reader); one-handed; arrangement values the draft lacked (finger-cluster, freeform)."
+}

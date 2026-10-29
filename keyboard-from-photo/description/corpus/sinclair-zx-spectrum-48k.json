@@ -1,0 +1,78 @@
+{
+ "schema": "keyboard/1",
+ "id": "sinclair-zx-spectrum-48k",
+ "name": "Sinclair ZX Spectrum 48K",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Sinclair Research",
+  "model": "ZX Spectrum 48K",
+  "year": 1982
+ },
+ "form": {
+  "size": "40",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "integration": "computer",
+  "keyCount": 40
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:zx-spectrum-48k",
+  "enter": "1u"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "D04",
+   "legend": {
+    "main": "R",
+    "glyphs": [
+     {
+      "text": "RUN",
+      "pos": "top-center",
+      "surface": "top"
+     },
+     {
+      "text": "INT",
+      "pos": "top-center",
+      "surface": "case-above"
+     },
+     {
+      "text": "VERIFY",
+      "pos": "bottom-center",
+      "surface": "case-below"
+     }
+    ]
+   }
+  }
+ ],
+ "keycaps": {
+  "profile": "rubber",
+  "construction": "moulded-sheet",
+  "material": "rubber"
+ },
+ "switches": {
+  "family": "flat-membrane"
+ },
+ "case": {
+  "integrates": [
+   "computer"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys/0/legend": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "keywords for R from general knowledge; to be checked on a photo"
+  }
+ },
+ "notes": "Stresses: rubber keys moulded in one sheet, BASIC keywords printed on the case above and below each key. Draft could not say: cap construction (two-piece cover, relegendable, display, moulded sheet, typewriter rim); a profile outside the draft's list (typewriter, rubber, HiPro); legends printed on the case beside the keys; what the case integrates (computer, drive, printer, card reader); integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

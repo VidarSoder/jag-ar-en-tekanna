@@ -1,0 +1,37 @@
+{
+ "schema": "keyboard/1",
+ "id": "ducky-one-3-uk",
+ "name": "Ducky One 3, UK ISO",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Ducky",
+  "model": "One 3",
+  "variant": "UK"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:fullsize_iso"
+ },
+ "keycaps": {
+  "legends": {
+   "language": "en-GB"
+  }
+ },
+ "case": {
+  "keyExposure": "floating"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: UK ISO legends on a floating-key board. Draft could not say: nothing beyond required colours (baseline)."
+}

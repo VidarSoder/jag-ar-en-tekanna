@@ -1,0 +1,18 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:75_ansi"
+ },
+ "case": {
+  "colour": "red"
+ },
+ "notes": "Must be rejected: colours are #rrggbb."
+}

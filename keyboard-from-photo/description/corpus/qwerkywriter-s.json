@@ -1,0 +1,46 @@
+{
+ "schema": "keyboard/1",
+ "id": "qwerkywriter-s",
+ "name": "Qwerkywriter S",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Qwerkytoys",
+  "model": "Qwerkywriter S"
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "high"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:qwerkywriter-s"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "C01",
+   "shape": "round"
+  }
+ ],
+ "keycaps": {
+  "profile": "typewriter"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "lever",
+    "label": "carriage return bar"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: typewriter-style round keys, a tablet slot and a carriage-return lever. Draft could not say: round or oval keys; a profile outside the draft's list (typewriter, rubber, HiPro); control kinds the draft lacked (dial, joystick, thumbstick, d-pad, scroll wheel, touch strip, lever, toggle, fingerprint reader)."
+}

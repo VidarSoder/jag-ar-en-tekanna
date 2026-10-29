@@ -1,0 +1,30 @@
+{
+ "schema": "keyboard/1",
+ "id": "olkb-preonic",
+ "name": "OLKB Preonic (5x12 ortholinear)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "OLKB",
+  "model": "Preonic"
+ },
+ "form": {
+  "size": "60",
+  "arrangement": "ortholinear",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "none",
+  "ref": "qmk:ortho_5x12",
+  "enter": "1u",
+  "bottomRow": "grid"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a 5-row ortholinear grid: the size class comes from the taxonomy's ortho rule. Draft could not say: nothing beyond required colours (baseline)."
+}

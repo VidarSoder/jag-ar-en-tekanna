@@ -1,0 +1,65 @@
+{
+ "schema": "keyboard/1",
+ "id": "cherry-g80-3000-iso-de",
+ "name": "Cherry G80-3000, German ISO, stepped Caps Lock",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Cherry",
+  "model": "G80-3000",
+  "variant": "German ISO"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:fullsize_iso",
+  "enter": "iso",
+  "leftShift": "iso"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "at": [
+    0,
+    3.25
+   ],
+   "w": 1.75,
+   "shape": "stepped",
+   "role": "modifier",
+   "legend": {
+    "main": "⇩"
+   }
+  }
+ ],
+ "keycaps": {
+  "legends": {
+   "language": "de-DE",
+   "printedLayouts": [
+    "qwertz"
+   ]
+  }
+ },
+ "switches": {
+  "family": "mx"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys/0/shape": {
+   "source": "assumed",
+   "confidence": 0.5,
+   "ref": "https://deskthority.net/viewtopic.php?p=80480",
+   "note": "forum report that stepped Caps Lock caps fit Cherry boards; to be confirmed on a photo"
+  }
+ },
+ "notes": "Stresses: a 100% ISO board whose Caps Lock is a stepped cap: one key changed on a standard layout. Draft could not say: named key shapes (ISO / big-ass Enter, stepped) without coordinates; changing a few keys of a named layout without listing every key (patch)."
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "keyboard/1",
+ "id": "clevy-keyboard-keyguard",
+ "name": "Clevy keyboard with key guard",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Clevy",
+  "model": "Clevy keyboard"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "standard"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "guard",
+   "role": "key-guard",
+   "attachment": {
+    "to": "main",
+    "kind": "clip"
+   },
+   "shell": {
+    "material": "acrylic"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:clevy"
+ },
+ "features": {
+  "extras": [
+   "key-guard"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/bodies/1": {
+   "source": "assumed",
+   "confidence": 0.5,
+   "note": "key guard is an accessory"
+  }
+ },
+ "notes": "Stresses: large colour-coded keys and a separate perforated key guard over them. Draft could not say: more than two pieces, or pieces other than left/right halves; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet."
+}

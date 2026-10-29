@@ -1,0 +1,45 @@
+{
+ "schema": "keyboard/1",
+ "id": "logitech-mx-keys-fr-azerty",
+ "name": "Logitech MX Keys, French AZERTY",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Logitech",
+  "model": "MX Keys",
+  "variant": "FR"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "chiclet"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:fullsize_iso"
+ },
+ "keycaps": {
+  "profile": "chiclet",
+  "dish": "spherical",
+  "legends": {
+   "language": "fr-FR",
+   "printedLayouts": [
+    "azerty"
+   ]
+  }
+ },
+ "switches": {
+  "family": "scissor"
+ },
+ "case": {
+  "keyExposure": "framed"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: AZERTY legends on an ISO chiclet board with spherical dishes. Draft could not say: printed letter arrangements (Dvorak, Colemak, steno, alphabetical, kana input)."
+}

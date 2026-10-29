@@ -1,0 +1,35 @@
+{
+ "schema": "keyboard/1",
+ "id": "leopold-fc660m",
+ "name": "Leopold FC660M (65% with gapped arrows)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Leopold",
+  "model": "FC660M"
+ },
+ "form": {
+  "size": "65",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "kle:preset/Leopold%20FC660m",
+  "arrows": "inverted-t-dropped"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/ref": {
+   "source": "spec",
+   "ref": "https://github.com/ijprest/keyboard-layout-editor/blob/master/layouts.json"
+  }
+ },
+ "notes": "Stresses: a 65% whose arrow cluster stands apart: available as a KLE preset. Draft could not say: nothing beyond required colours (baseline)."
+}

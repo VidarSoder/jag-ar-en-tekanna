@@ -1,0 +1,44 @@
+{
+ "schema": "keyboard/1",
+ "id": "ferris-sweep",
+ "name": "Ferris Sweep (34 keys, no case)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": null,
+  "model": "Ferris Sweep"
+ },
+ "form": {
+  "size": "30",
+  "arrangement": "column-stagger",
+  "split": "split",
+  "height": "low-profile",
+  "keyCount": 34
+ },
+ "split": {
+  "mirrored": true,
+  "connected": "cable"
+ },
+ "layout": {
+  "standard": "none",
+  "ref": "qmk:split_3x5_2",
+  "bottomRow": "thumb-cluster"
+ },
+ "switches": {
+  "family": "choc-v1"
+ },
+ "case": {
+  "material": "pcb",
+  "keyExposure": "floating"
+ },
+ "approximations": [
+  "visible-internals"
+ ],
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a 34-key split with no case: the PCB is the base, keys float. Draft could not say: a size class beyond 100% or below 40%, or blocks the size class does not imply (left F-block, F13-F24, macro column); case materials the draft lacked (fabric, leather, silicone, PCB only, magnesium)."
+}

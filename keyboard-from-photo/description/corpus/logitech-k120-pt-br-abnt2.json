@@ -1,0 +1,36 @@
+{
+ "schema": "keyboard/1",
+ "id": "logitech-k120-pt-br-abnt2",
+ "name": "Logitech K120, Brazilian ABNT2",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Logitech",
+  "model": "K120",
+  "variant": "ABNT2"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "abnt2",
+  "ref": "catalog:fullsize-abnt2",
+  "rightShift": "split",
+  "enter": "iso"
+ },
+ "keycaps": {
+  "legends": {
+   "language": "pt-BR"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: ABNT2: the extra key left of a short right Shift and an extra numpad key. Draft could not say: nothing beyond required colours (baseline)."
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "keyboard/1",
+ "id": "microsoft-wired-600-ar",
+ "name": "Microsoft Wired Keyboard 600, Arabic",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Microsoft",
+  "model": "Wired Keyboard 600",
+  "variant": "Arabic"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:fullsize_ansi"
+ },
+ "keycaps": {
+  "legends": {
+   "language": "ar",
+   "languages": [
+    "ar",
+    "en-US"
+   ]
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: Arabic script beside Latin. Draft could not say: a legend language outside the draft's list, or several scripts on one cap."
+}

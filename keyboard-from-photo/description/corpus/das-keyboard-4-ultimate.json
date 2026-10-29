@@ -1,0 +1,47 @@
+{
+ "schema": "keyboard/1",
+ "id": "das-keyboard-4-ultimate",
+ "name": "Das Keyboard 4 Ultimate (blank caps)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Das Keyboard",
+  "model": "4 Ultimate"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:fullsize_ansi"
+ },
+ "keycaps": {
+  "legends": {
+   "language": "blank",
+   "method": "none"
+  }
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "knob",
+    "label": "volume",
+    "diameterMm": null
+   },
+   {
+    "kind": "button",
+    "label": "media"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: blank caps: language 'blank'; also a large volume knob and media buttons. Draft could not say: controls with a size, a count or on another piece."
+}

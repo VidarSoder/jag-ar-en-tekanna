@@ -1,0 +1,43 @@
+{
+ "schema": "keyboard/1",
+ "id": "dec-lk201",
+ "name": "DEC LK201 (VT220)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Digital Equipment Corporation",
+  "model": "LK201"
+ },
+ "form": {
+  "size": "full-plus",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "blocks": [
+   "alpha",
+   "number-row",
+   "function-row",
+   "nav-cluster",
+   "arrows",
+   "numpad"
+  ]
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:dec-lk201",
+  "navCluster": "other"
+ },
+ "features": {
+  "connector": {
+   "type": "rj",
+   "edge": "back"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: grouped F6-F20 with Help/Do, an editing keypad, PF1-PF4 numpad: a terminal's own layout. Draft could not say: a size class beyond 100% or below 40%, or blocks the size class does not imply (left F-block, F13-F24, macro column); layout variant values the draft lacked (JIS/KS bottom rows, half-height or left F-keys, split or half-height arrows, left nav block, detached numpad, vertical Enter); a layout standard of its own ('other')."
+}

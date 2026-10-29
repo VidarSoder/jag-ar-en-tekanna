@@ -1,0 +1,29 @@
+{
+ "schema": "keyboard/1",
+ "id": "x-bows-nature",
+ "name": "X-Bows Nature",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "X-Bows",
+  "model": "Nature"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "alice",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:x-bows-nature",
+  "enter": "1u"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: angled halves in one case with Enter, Backspace, Shift and Ctrl in a middle column. Draft could not say: a layout standard of its own ('other')."
+}

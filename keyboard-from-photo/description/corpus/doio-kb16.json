@@ -1,0 +1,122 @@
+{
+ "schema": "keyboard/1",
+ "id": "doio-kb16",
+ "name": "DOIO KB16 macropad (16 keys, 3 knobs, OLED)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "DOIO",
+  "model": "KB16"
+ },
+ "form": {
+  "size": "macropad",
+  "arrangement": "ortholinear",
+  "split": "unibody",
+  "height": "standard",
+  "keyCount": 16
+ },
+ "layout": {
+  "standard": "none",
+  "enter": "none"
+ },
+ "keys": [
+  {
+   "x": 0,
+   "y": 0
+  },
+  {
+   "x": 1,
+   "y": 0
+  },
+  {
+   "x": 2,
+   "y": 0
+  },
+  {
+   "x": 3,
+   "y": 0
+  },
+  {
+   "x": 0,
+   "y": 1
+  },
+  {
+   "x": 1,
+   "y": 1
+  },
+  {
+   "x": 2,
+   "y": 1
+  },
+  {
+   "x": 3,
+   "y": 1
+  },
+  {
+   "x": 0,
+   "y": 2
+  },
+  {
+   "x": 1,
+   "y": 2
+  },
+  {
+   "x": 2,
+   "y": 2
+  },
+  {
+   "x": 3,
+   "y": 2
+  },
+  {
+   "x": 0,
+   "y": 3
+  },
+  {
+   "x": 1,
+   "y": 3
+  },
+  {
+   "x": 2,
+   "y": 3
+  },
+  {
+   "x": 3,
+   "y": 3
+  }
+ ],
+ "features": {
+  "controls": [
+   {
+    "kind": "knob",
+    "count": 1,
+    "diameterMm": null,
+    "label": "large knob"
+   },
+   {
+    "kind": "knob",
+    "count": 2,
+    "diameterMm": null,
+    "label": "small knobs"
+   }
+  ],
+  "screens": [
+   {
+    "kind": "oled"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/features": {
+   "source": "assumed",
+   "confidence": 0.5
+  }
+ },
+ "notes": "Stresses: a macropad with knobs of two sizes and a screen beside a 4x4 grid. Draft could not say: controls with a size, a count or on another piece."
+}

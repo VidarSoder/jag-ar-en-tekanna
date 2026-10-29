@@ -1,0 +1,51 @@
+{
+ "schema": "keyboard/1",
+ "id": "tgr-alice",
+ "name": "TGR Alice",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "TGR",
+  "model": "Alice"
+ },
+ "form": {
+  "size": "65",
+  "arrangement": "alice",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "clusters": [
+  {
+   "id": "left-half",
+   "role": "main",
+   "match": {
+    "side": "left"
+   },
+   "pose": {
+    "yawDeg": null
+   }
+  },
+  {
+   "id": "right-half",
+   "role": "main",
+   "match": {
+    "side": "right"
+   },
+   "pose": {
+    "yawDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:alice",
+  "bottomRow": "split-space"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: Alice: two angled row-staggered halves in one case, two space bars; each half's angle said once via a cluster. Draft could not say: clusters of keys with their own pose (thumb clusters, finger clusters, tilting modules, angled halves)."
+}

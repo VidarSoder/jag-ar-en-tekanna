@@ -1,0 +1,89 @@
+{
+ "schema": "keyboard/1",
+ "id": "zsa-ergodox-ez",
+ "name": "ZSA ErgoDox EZ with tilt/tent kit and wrist rests",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "ZSA",
+  "model": "ErgoDox EZ"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "column-stagger",
+  "split": "modular",
+  "height": "standard"
+ },
+ "split": {
+  "mirrored": true,
+  "connected": "cable"
+ },
+ "bodies": [
+  {
+   "id": "left",
+   "role": "left",
+   "tentDeg": null,
+   "tiltDeg": null
+  },
+  {
+   "id": "right",
+   "role": "right",
+   "attachment": {
+    "to": "left",
+    "kind": "cable"
+   },
+   "tentDeg": null,
+   "tiltDeg": null
+  },
+  {
+   "id": "left-rest",
+   "role": "palm-rest",
+   "attachment": {
+    "to": null,
+    "kind": "separate"
+   },
+   "shell": {
+    "material": "rubber"
+   }
+  },
+  {
+   "id": "right-rest",
+   "role": "palm-rest",
+   "attachment": {
+    "to": null,
+    "kind": "separate"
+   },
+   "shell": {
+    "material": "rubber"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "kle:preset/ErgoDox",
+  "bottomRow": "thumb-cluster"
+ },
+ "features": {
+  "feet": {
+   "kind": "tenting-legs"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/ref": {
+   "source": "spec",
+   "ref": "https://github.com/ijprest/keyboard-layout-editor/blob/master/layouts.json",
+   "note": "KLE preset 'ErgoDox' with rotated thumb keys"
+  },
+  "/bodies/2/shell": {
+   "source": "assumed",
+   "confidence": 0.4
+  }
+ },
+ "notes": "Stresses: split halves with rotated thumb clusters, tenting legs and two separate wrist rests. Draft could not say: more than two pieces, or pieces other than left/right halves; tent, tilt or placement per piece that the builder builds (draft: tentDeg on symmetric halves only, flagged approximate); a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet."
+}

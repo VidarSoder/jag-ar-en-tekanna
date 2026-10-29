@@ -1,0 +1,62 @@
+{
+ "schema": "keyboard/1",
+ "id": "symbolics-space-cadet",
+ "name": "Symbolics Space-cadet keyboard",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Symbolics",
+  "model": "Space-cadet keyboard"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "kle:samples/symbolics-spacecadet"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "D01",
+   "legend": {
+    "main": "Q",
+    "glyphs": [
+     {
+      "text": "θ",
+      "pos": "front-left",
+      "surface": "front"
+     }
+    ]
+   }
+  }
+ ],
+ "keycaps": {
+  "legends": {
+   "os": "unix",
+   "placement": "front-and-top"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/ref": {
+   "source": "spec",
+   "ref": "https://github.com/ijprest/keyboard-layout-editor/blob/master/layouts.json",
+   "note": "KLE sample 'Symbolics SpaceCadet'"
+  },
+  "/keys/0/legend/glyphs/0": {
+   "source": "assumed",
+   "confidence": 0.3,
+   "note": "glyph illustrative"
+  }
+ },
+ "notes": "Stresses: front-printed Greek and symbol legends at three front positions, many modifier keys. Draft could not say: legend positions beyond main/shift/altgr/front (fourth level, front-left/right, per-script); a layout standard of its own ('other')."
+}

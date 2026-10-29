@@ -1,0 +1,34 @@
+{
+ "schema": "keyboard/1",
+ "id": "wooting-60he",
+ "name": "Wooting 60HE (60%, Hall effect)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Wooting",
+  "model": "60HE",
+  "url": "https://wooting.io/product/lekker-switch-l60-v2"
+ },
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:60_ansi"
+ },
+ "switches": {
+  "family": "hall-effect",
+  "analog": true,
+  "name": "Lekker L60"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: 60% with analog Hall-effect switches (the draft could name the family but not that keys report depth). Draft could not say: analog (Hall effect, analog optical) switches."
+}

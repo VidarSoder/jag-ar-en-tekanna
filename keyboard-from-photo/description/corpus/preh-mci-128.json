@@ -1,0 +1,55 @@
+{
+ "schema": "keyboard/1",
+ "id": "preh-mci-128",
+ "name": "Preh MCI 128 (POS keyboard)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Preh",
+  "model": "MCI 128"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "ortholinear",
+  "split": "unibody",
+  "height": "standard",
+  "integration": "device"
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:preh-mci-128",
+  "enter": "1u"
+ },
+ "keycaps": {
+  "construction": "relegendable",
+  "legends": {
+   "method": "insert"
+  }
+ },
+ "case": {
+  "integrates": [
+   "card-reader"
+  ]
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "toggle-switch",
+    "label": "key lock"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/case/integrates": {
+   "source": "assumed",
+   "confidence": 0.5
+  }
+ },
+ "notes": "Stresses: a point-of-sale grid of relegendable keys with a card reader and a key lock. Draft could not say: coordinates, sizes or key counts beyond the draft's ranges, or a pitch far from 19 mm; cap construction (two-piece cover, relegendable, display, moulded sheet, typewriter rim); a layout standard of its own ('other'); control kinds the draft lacked (dial, joystick, thumbstick, d-pad, scroll wheel, touch strip, lever, toggle, fingerprint reader); what the case integrates (computer, drive, printer, card reader)."
+}

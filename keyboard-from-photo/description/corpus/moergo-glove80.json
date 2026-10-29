@@ -1,0 +1,95 @@
+{
+ "schema": "keyboard/1",
+ "id": "moergo-glove80",
+ "name": "MoErgo Glove80",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "MoErgo",
+  "model": "Glove80"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "contoured",
+  "split": "split",
+  "height": "low-profile"
+ },
+ "split": {
+  "mirrored": true,
+  "connected": "wireless",
+  "tentDeg": null
+ },
+ "clusters": [
+  {
+   "id": "left-thumb",
+   "body": "left",
+   "role": "thumb",
+   "match": {
+    "role": "thumb"
+   },
+   "surface": {
+    "kind": "arc"
+   }
+  },
+  {
+   "id": "left-well",
+   "body": "left",
+   "match": {},
+   "surface": {
+    "kind": "well"
+   }
+  },
+  {
+   "id": "right-thumb",
+   "body": "right",
+   "role": "thumb",
+   "match": {
+    "role": "thumb"
+   },
+   "surface": {
+    "kind": "arc"
+   }
+  },
+  {
+   "id": "right-well",
+   "body": "right",
+   "match": {},
+   "surface": {
+    "kind": "well"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:glove80",
+  "bottomRow": "thumb-cluster",
+  "functionRow": "half-height"
+ },
+ "keycaps": {
+  "profile": "choc-mbk"
+ },
+ "switches": {
+  "family": "choc-v1"
+ },
+ "features": {
+  "feet": {
+   "kind": "tenting-legs"
+  },
+  "extras": [
+   "palm-pads"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/functionRow": {
+   "source": "assumed",
+   "confidence": 0.5
+  }
+ },
+ "notes": "Stresses: low-profile Choc key wells with a thumb arc, tenting legs and padded palm rests. Draft could not say: tent, tilt or placement per piece that the builder builds (draft: tentDeg on symmetric halves only, flagged approximate); key wells and curved or arced key surfaces; clusters of keys with their own pose (thumb clusters, finger clusters, tilting modules, angled halves)."
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "keyboard/1",
+ "id": "logitech-g915-full",
+ "name": "Logitech G915 (full size)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Logitech",
+  "model": "G915"
+ },
+ "form": {
+  "size": "full-plus",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "low-profile",
+  "blocks": [
+   "alpha",
+   "number-row",
+   "function-row",
+   "nav-cluster",
+   "arrows",
+   "numpad",
+   "macro",
+   "media"
+  ]
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:logitech-g915-ansi"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "id": "g1",
+   "x": -1.25,
+   "y": 1.25,
+   "role": "macro"
+  },
+  {
+   "id": "mute",
+   "x": 20.5,
+   "y": -0.75,
+   "kind": "button",
+   "role": "media"
+  }
+ ],
+ "switches": {
+  "family": "gl"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "roller",
+    "orientation": "horizontal",
+    "label": "volume"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "positions illustrative"
+  }
+ },
+ "notes": "Stresses: a column of G-keys left of the alphas, flat media buttons and a volume roller. Draft could not say: zero-travel keys, or buttons in the key grid; a size class beyond 100% or below 40%, or blocks the size class does not imply (left F-block, F13-F24, macro column)."
+}

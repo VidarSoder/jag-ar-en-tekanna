@@ -1,0 +1,44 @@
+{
+ "schema": "keyboard/1",
+ "id": "logitech-k120-el",
+ "name": "Logitech K120, Greek",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Logitech",
+  "model": "K120",
+  "variant": "Greek"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:fullsize_iso"
+ },
+ "keycaps": {
+  "legends": {
+   "language": "el-GR",
+   "languages": [
+    "el-GR",
+    "en-US"
+   ]
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/standard": {
+   "source": "assumed",
+   "confidence": 0.5
+  }
+ },
+ "notes": "Stresses: Greek beside Latin. Draft could not say: a legend language outside the draft's list, or several scripts on one cap."
+}

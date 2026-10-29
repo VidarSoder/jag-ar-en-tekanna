@@ -1,0 +1,28 @@
+{
+ "schema": "keyboard/1",
+ "id": "lofree-flow",
+ "name": "Lofree Flow",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Lofree",
+  "model": "Flow"
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "low-profile"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:lofree-flow"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: low-profile mechanical 84-key board from the owner's study. Draft could not say: nothing beyond required colours (baseline)."
+}

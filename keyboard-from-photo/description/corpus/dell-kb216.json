@@ -1,0 +1,31 @@
+{
+ "schema": "keyboard/1",
+ "id": "dell-kb216",
+ "name": "Dell KB216 (office membrane)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Dell",
+  "model": "KB216"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:fullsize_ansi"
+ },
+ "switches": {
+  "family": "membrane"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: the cheap office rubber-dome baseline. Draft could not say: nothing beyond required colours (baseline)."
+}

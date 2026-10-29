@@ -1,0 +1,18 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:75_ansi"
+ },
+ "case": {
+  "outline": "wedge"
+ },
+ "notes": "Must be rejected: wedge is a side profile now, not an outline."
+}

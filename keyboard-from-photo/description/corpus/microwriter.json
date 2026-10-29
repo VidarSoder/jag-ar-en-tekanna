@@ -1,0 +1,78 @@
+{
+ "schema": "keyboard/1",
+ "id": "microwriter",
+ "name": "Microwriter (1978)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Microwriter",
+  "model": "Microwriter"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "freeform",
+  "split": "unibody",
+  "height": "standard",
+  "integration": "handheld",
+  "hands": "right",
+  "entry": "chorded",
+  "keyCount": 6
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:microwriter",
+  "enter": "none"
+ },
+ "keys": [
+  {
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  }
+ ],
+ "features": {
+  "screens": [
+   {
+    "kind": "lcd"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: six chord keys under one hand and a one-line display. Draft could not say: several screens, or screens on another piece (lid, fold-up panel, dock); integration in another device (laptop, computer, tablet cover, handheld, machine); one-handed; chorded or steno entry."
+}

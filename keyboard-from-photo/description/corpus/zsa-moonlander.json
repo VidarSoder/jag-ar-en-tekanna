@@ -1,0 +1,65 @@
+{
+ "schema": "keyboard/1",
+ "id": "zsa-moonlander",
+ "name": "ZSA Moonlander",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "ZSA",
+  "model": "Moonlander"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "column-stagger",
+  "split": "split",
+  "height": "standard"
+ },
+ "split": {
+  "mirrored": true,
+  "connected": "cable",
+  "tentDeg": null
+ },
+ "clusters": [
+  {
+   "id": "left-thumb",
+   "body": "left",
+   "role": "thumb",
+   "adjustable": true,
+   "match": {
+    "role": "thumb"
+   },
+   "pose": {
+    "pitchDeg": null
+   }
+  },
+  {
+   "id": "right-thumb",
+   "body": "right",
+   "role": "thumb",
+   "adjustable": true,
+   "match": {
+    "role": "thumb"
+   },
+   "pose": {
+    "pitchDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:zsa-moonlander",
+  "bottomRow": "thumb-cluster"
+ },
+ "features": {
+  "feet": {
+   "kind": "tenting-legs"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a thumb module that tilts on a hinge and a tenting leg per half. Draft could not say: tent, tilt or placement per piece that the builder builds (draft: tentDeg on symmetric halves only, flagged approximate); clusters of keys with their own pose (thumb clusters, finger clusters, tilting modules, angled halves)."
+}

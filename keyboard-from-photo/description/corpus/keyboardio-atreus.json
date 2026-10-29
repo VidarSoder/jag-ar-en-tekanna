@@ -1,0 +1,54 @@
+{
+ "schema": "keyboard/1",
+ "id": "keyboardio-atreus",
+ "name": "Keyboardio Atreus",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Keyboardio",
+  "model": "Atreus"
+ },
+ "form": {
+  "size": "40",
+  "arrangement": "column-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "clusters": [
+  {
+   "id": "left-half",
+   "match": {
+    "side": "left"
+   },
+   "pose": {
+    "yawDeg": null
+   }
+  },
+  {
+   "id": "right-half",
+   "match": {
+    "side": "right"
+   },
+   "pose": {
+    "yawDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "kle:preset/Atreus"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/ref": {
+   "source": "spec",
+   "ref": "https://github.com/ijprest/keyboard-layout-editor/blob/master/layouts.json"
+  }
+ },
+ "notes": "Stresses: two angled column-staggered halves in one case; one angle per half via clusters. Draft could not say: clusters of keys with their own pose (thumb clusters, finger clusters, tilting modules, angled halves)."
+}

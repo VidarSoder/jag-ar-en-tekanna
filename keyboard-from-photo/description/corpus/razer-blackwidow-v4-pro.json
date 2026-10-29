@@ -1,0 +1,71 @@
+{
+ "schema": "keyboard/1",
+ "id": "razer-blackwidow-v4-pro",
+ "name": "Razer BlackWidow V4 Pro",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Razer",
+  "model": "BlackWidow V4 Pro"
+ },
+ "form": {
+  "size": "full-plus",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "standard",
+  "blocks": [
+   "alpha",
+   "number-row",
+   "function-row",
+   "nav-cluster",
+   "arrows",
+   "numpad",
+   "macro",
+   "media"
+  ]
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "rest",
+   "role": "palm-rest",
+   "attachment": {
+    "to": "main",
+    "kind": "magnetic"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:razer-blackwidow-v4-pro"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "dial",
+    "label": "command dial"
+   },
+   {
+    "kind": "roller",
+    "label": "media"
+   }
+  ],
+  "lighting": {
+   "type": "rgb",
+   "extras": [
+    "wrist-rest",
+    "underglow"
+   ]
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: macro keys left, a command dial, a media roller and a magnetic wrist rest with its own lighting. Draft could not say: hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; a size class beyond 100% or below 40%, or blocks the size class does not imply (left F-block, F13-F24, macro column); control kinds the draft lacked (dial, joystick, thumbstick, d-pad, scroll wheel, touch strip, lever, toggle, fingerprint reader)."
+}

@@ -1,0 +1,99 @@
+{
+ "schema": "keyboard/1",
+ "id": "perkins-brailler",
+ "name": "Perkins Brailler",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Perkins",
+  "model": "Brailler"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "freeform",
+  "split": "unibody",
+  "height": "standard",
+  "integration": "device",
+  "entry": "chorded",
+  "keyCount": 9
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:perkins-brailler",
+  "enter": "none"
+ },
+ "keys": [
+  {
+   "x": 0,
+   "y": 0
+  },
+  {
+   "x": 1,
+   "y": 0
+  },
+  {
+   "x": 2,
+   "y": 0
+  },
+  {
+   "x": 3,
+   "y": 0
+  },
+  {
+   "x": 4,
+   "y": 0
+  },
+  {
+   "x": 5,
+   "y": 0
+  },
+  {
+   "x": 6,
+   "y": 0
+  },
+  {
+   "x": 7,
+   "y": 0
+  },
+  {
+   "x": 8,
+   "y": 0
+  }
+ ],
+ "switches": {
+  "family": "lever"
+ },
+ "case": {
+  "material": "steel",
+  "integrates": [
+   "paper-feed"
+  ]
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "knob",
+    "count": 2,
+    "label": "paper feed"
+   },
+   {
+    "kind": "lever",
+    "label": "carriage"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "nine keys in one row; spacing not sourced (the row is topological)"
+  }
+ },
+ "notes": "Stresses: a Braille writer: six dot keys, space, backspace and line-space keys on a heavy metal machine with paper knobs. Draft could not say: a layout standard of its own ('other'); control kinds the draft lacked (dial, joystick, thumbstick, d-pad, scroll wheel, touch strip, lever, toggle, fingerprint reader); integration in another device (laptop, computer, tablet cover, handheld, machine); chorded or steno entry."
+}

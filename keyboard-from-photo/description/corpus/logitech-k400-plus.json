@@ -1,0 +1,46 @@
+{
+ "schema": "keyboard/1",
+ "id": "logitech-k400-plus",
+ "name": "Logitech K400 Plus",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Logitech",
+  "model": "K400 Plus"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "chiclet"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:logitech-k400-plus"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "touchpad",
+    "x": 17,
+    "y": 2.5,
+    "w": 3.5,
+    "h": 3
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/features/controls/0": {
+   "source": "assumed",
+   "confidence": 0.3,
+   "note": "size and place illustrative"
+  }
+ },
+ "notes": "Stresses: a touchpad beside the keys, given a size in u. Draft could not say: controls with a size, a count or on another piece."
+}

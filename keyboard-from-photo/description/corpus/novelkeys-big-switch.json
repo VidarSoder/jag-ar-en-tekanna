@@ -1,0 +1,46 @@
+{
+ "schema": "keyboard/1",
+ "id": "novelkeys-big-switch",
+ "name": "NovelKeys Big Switch (one key)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "NovelKeys",
+  "model": "Big Switch"
+ },
+ "form": {
+  "size": "macropad",
+  "arrangement": "freeform",
+  "split": "unibody",
+  "height": "standard",
+  "keyCount": 1
+ },
+ "layout": {
+  "standard": "none",
+  "enter": "none"
+ },
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "capHeightMm": null
+  }
+ ],
+ "switches": {
+  "family": "mx",
+  "name": "Big Switch (oversized MX-style)"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys/0": {
+   "source": "assumed",
+   "note": "one key; its size relative to 1u is not sourced, so pitch is left at the default and the cap height null"
+  }
+ },
+ "notes": "Stresses: a keyboard of one oversized key: the smallest macropad and a key far from 19 mm pitch. Draft could not say: coordinates, sizes or key counts beyond the draft's ranges, or a pitch far from 19 mm."
+}

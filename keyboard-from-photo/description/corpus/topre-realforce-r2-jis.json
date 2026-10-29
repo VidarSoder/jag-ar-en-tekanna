@@ -1,0 +1,69 @@
+{
+ "schema": "keyboard/1",
+ "id": "topre-realforce-r2-jis",
+ "name": "Topre Realforce R2, JIS full size (kana legends)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Topre",
+  "model": "Realforce R2",
+  "variant": "JIS"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "jis",
+  "ref": "qmk:fullsize_jis",
+  "enter": "iso",
+  "bottomRow": "jis",
+  "backspace": "split",
+  "rightShift": "split"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "at": [
+    1.75,
+    3.25
+   ],
+   "legend": {
+    "main": "A",
+    "glyphs": [
+     {
+      "text": "ち",
+      "pos": "bottom-right",
+      "lang": "ja-JP"
+     }
+    ]
+   }
+  }
+ ],
+ "keycaps": {
+  "profile": "topre",
+  "legends": {
+   "language": "ja-JP",
+   "languages": [
+    "ja-JP",
+    "en-US"
+   ],
+   "printedLayouts": [
+    "qwerty",
+    "kana-jis"
+   ]
+  }
+ },
+ "switches": {
+  "family": "topre"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: JIS 106/108: short space between Muhenkan/Henkan/Kana keys, Latin and kana on every cap. Draft could not say: a legend language outside the draft's list, or several scripts on one cap; legend positions beyond main/shift/altgr/front (fourth level, front-left/right, per-script); layout variant values the draft lacked (JIS/KS bottom rows, half-height or left F-keys, split or half-height arrows, left nav block, detached numpad, vertical Enter); changing a few keys of a named layout without listing every key (patch)."
+}

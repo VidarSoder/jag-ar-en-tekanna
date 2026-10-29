@@ -1,0 +1,47 @@
+{
+ "schema": "keyboard/1",
+ "id": "logitech-ergo-k860",
+ "name": "Logitech Ergo K860",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Logitech",
+  "model": "Ergo K860"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "alice",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:logitech-ergo-k860"
+ },
+ "case": {
+  "outline": "curved",
+  "sideProfile": "curved",
+  "typingAngleDeg": null
+ },
+ "features": {
+  "feet": {
+   "kind": "flip-out"
+  },
+  "extras": [
+   "wrist-rest"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/case/typingAngleDeg": {
+   "source": "assumed",
+   "note": "negative when the legs are out; value not sourced"
+  }
+ },
+ "notes": "Stresses: a curved split keyframe with a built-in palm rest and legs that tilt it front-up (negative tilt). Draft could not say: a side profile apart from the outline (wedge, curved, bowl, dome)."
+}

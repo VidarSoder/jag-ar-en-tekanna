@@ -1,0 +1,41 @@
+{
+ "schema": "keyboard/1",
+ "id": "logitech-dinovo-edge",
+ "name": "Logitech diNovo Edge",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Logitech",
+  "model": "diNovo Edge"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "chiclet"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:logitech-dinovo-edge"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "touchpad",
+    "label": "TouchDisc",
+    "diameterMm": null
+   },
+   {
+    "kind": "touch-strip",
+    "label": "volume"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a round touch disc and a touch volume strip. Draft could not say: control kinds the draft lacked (dial, joystick, thumbstick, d-pad, scroll wheel, touch strip, lever, toggle, fingerprint reader)."
+}

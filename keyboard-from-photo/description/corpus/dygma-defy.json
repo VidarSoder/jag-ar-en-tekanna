@@ -1,0 +1,57 @@
+{
+ "schema": "keyboard/1",
+ "id": "dygma-defy",
+ "name": "Dygma Defy",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Dygma",
+  "model": "Defy"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "column-stagger",
+  "split": "split",
+  "height": "standard"
+ },
+ "split": {
+  "connected": "wireless",
+  "tentDeg": null
+ },
+ "clusters": [
+  {
+   "id": "left-thumb",
+   "body": "left",
+   "role": "thumb",
+   "match": {
+    "role": "thumb"
+   },
+   "surface": {
+    "kind": "arc"
+   }
+  },
+  {
+   "id": "right-thumb",
+   "body": "right",
+   "role": "thumb",
+   "match": {
+    "role": "thumb"
+   },
+   "surface": {
+    "kind": "arc"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:dygma-defy",
+  "bottomRow": "thumb-cluster"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: split column-stagger with an arc of eight thumb keys per half and tenting. Draft could not say: tent, tilt or placement per piece that the builder builds (draft: tentDeg on symmetric halves only, flagged approximate); key wells and curved or arced key surfaces."
+}

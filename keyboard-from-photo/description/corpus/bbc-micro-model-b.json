@@ -1,0 +1,40 @@
+{
+ "schema": "keyboard/1",
+ "id": "bbc-micro-model-b",
+ "name": "Acorn BBC Micro Model B",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Acorn",
+  "model": "BBC Micro Model B",
+  "year": 1981
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "integration": "computer"
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:bbc-micro"
+ },
+ "case": {
+  "integrates": [
+   "computer"
+  ]
+ },
+ "features": {
+  "extras": [
+   "legend-strip-holder"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: the case is the computer; a row of red function keys with a holder for a printed legend strip above them. Draft could not say: a layout standard of its own ('other'); what the case integrates (computer, drive, printer, card reader); integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

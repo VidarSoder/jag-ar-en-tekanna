@@ -1,0 +1,61 @@
+{
+ "schema": "keyboard/1",
+ "id": "keyboardio-model-100",
+ "name": "Keyboardio Model 100",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Keyboardio",
+  "model": "Model 100"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "column-stagger",
+  "split": "split",
+  "height": "standard"
+ },
+ "split": {
+  "mirrored": true,
+  "connected": "cable"
+ },
+ "clusters": [
+  {
+   "id": "left-thumb",
+   "body": "left",
+   "role": "thumb",
+   "match": {
+    "role": "thumb"
+   },
+   "surface": {
+    "kind": "arc"
+   }
+  },
+  {
+   "id": "right-thumb",
+   "body": "right",
+   "role": "thumb",
+   "match": {
+    "role": "thumb"
+   },
+   "surface": {
+    "kind": "arc"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:keyboardio-model-100",
+  "bottomRow": "thumb-cluster"
+ },
+ "case": {
+  "material": "wood",
+  "finish": "oiled"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: wooden split halves with an arc of thumb keys (the palm key under each palm sits at the arc's inner end). Draft could not say: key wells and curved or arced key surfaces; clusters of keys with their own pose (thumb clusters, finger clusters, tilting modules, angled halves)."
+}

@@ -1,0 +1,68 @@
+{
+ "schema": "keyboard/1",
+ "id": "lenovo-thinkpad-t420",
+ "name": "Lenovo ThinkPad T420 (7-row keyboard)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Lenovo",
+  "model": "ThinkPad T420"
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "standard",
+  "integration": "laptop"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "lid",
+   "role": "lid",
+   "attachment": {
+    "to": "main",
+    "kind": "hinged",
+    "openDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:thinkpad-t420-ansi",
+  "navCluster": "full"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "trackpoint",
+    "label": "between G, H and B"
+   },
+   {
+    "kind": "button",
+    "count": 3,
+    "label": "TrackPoint buttons"
+   },
+   {
+    "kind": "touchpad"
+   }
+  ],
+  "screens": [
+   {
+    "body": "lid",
+    "kind": "lcd",
+    "place": "lid"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a laptop with a TrackPoint between G, H and B, three mouse buttons and a touchpad, and a 6-key nav block. Draft could not say: hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; controls with a size, a count or on another piece; integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

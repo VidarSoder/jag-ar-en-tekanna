@@ -34,6 +34,7 @@
   "sculpt": "sculpted",
   "dish": "cylindrical",
   "material": "pbt",
+  "construction": "two-piece-cover",
   "legends": {
    "language": "en-US",
    "os": "none",
@@ -60,7 +61,8 @@
   "finish": "textured",
   "colour": "#d8d4c8",
   "keyExposure": "flush",
-  "outline": "wedge",
+  "outline": "rounded-rectangle",
+  "sideProfile": "wedge",
   "footprintMm": {
    "width": 492,
    "depth": 210
@@ -89,9 +91,6 @@
    "deployed": false
   }
  },
- "approximations": [
-  "two-piece-keycaps"
- ],
  "provenanceDefault": {
   "source": "seen",
   "by": "human:example",
@@ -134,7 +133,7 @@
    "note": "1391401 'usually shipped with a removable PS/2 cable'; SDL socket on older cases",
    "confidence": 0.7
   },
-  "/approximations": {
+  "/keycaps/construction": {
    "source": "spec",
    "ref": "https://deskthority.net/wiki/IBM_Enhanced_Keyboard",
    "note": "'a separate base (stem) and a detachable printed cover'"

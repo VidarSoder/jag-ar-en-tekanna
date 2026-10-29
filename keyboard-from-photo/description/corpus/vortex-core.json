@@ -1,0 +1,36 @@
+{
+ "schema": "keyboard/1",
+ "id": "vortex-core",
+ "name": "Vortex Core (40%, row-staggered)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Vortex",
+  "model": "Core"
+ },
+ "form": {
+  "size": "40",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:vortex-core",
+  "bottomRow": "split-space",
+  "functionRow": "none"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/bottomRow": {
+   "source": "assumed",
+   "confidence": 0.5
+  }
+ },
+ "notes": "Stresses: a row-staggered 40% with a split space bar. Draft could not say: nothing beyond required colours (baseline)."
+}

@@ -1,0 +1,71 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-macbook-pro-2016-touch-bar",
+ "name": "Apple MacBook Pro 13-inch with Touch Bar (2016)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "MacBook Pro 13-inch with Touch Bar",
+  "year": 2016
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "chiclet",
+  "integration": "laptop"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "lid",
+   "role": "lid",
+   "attachment": {
+    "to": "main",
+    "kind": "hinged",
+    "openDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:macbook-pro-2016-ansi",
+  "functionRow": "none",
+  "arrows": "inverted-t-half-height"
+ },
+ "switches": {
+  "family": "butterfly"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "touch-bar"
+   },
+   {
+    "kind": "fingerprint-reader",
+    "label": "Touch ID at the right end of the Touch Bar"
+   },
+   {
+    "kind": "touchpad"
+   }
+  ],
+  "screens": [
+   {
+    "body": "lid",
+    "kind": "lcd",
+    "place": "lid"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: butterfly switches, a Touch Bar instead of F-keys, Touch ID at its right end. Draft could not say: hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; a sensor in a key (Touch ID); a different switch on some keys; integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

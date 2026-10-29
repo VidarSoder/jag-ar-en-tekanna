@@ -1,0 +1,54 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-magic-keyboard-touch-id-numpad",
+ "name": "Apple Magic Keyboard with Touch ID and Numeric Keypad",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Magic Keyboard with Touch ID and Numeric Keypad"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "chiclet"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-magic-keyboard-numpad-ansi",
+  "functionRow": "flush"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "id": "touch-id",
+   "x": 13,
+   "y": 0,
+   "sensor": "fingerprint",
+   "role": "system"
+  }
+ ],
+ "switches": {
+  "family": "scissor"
+ },
+ "case": {
+  "material": "aluminium",
+  "sideProfile": "wedge",
+  "keyExposure": "framed"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys/0": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "top-row Touch ID key; position illustrative"
+  }
+ },
+ "notes": "Stresses: a chiclet full-size board with a fingerprint key and a wedge-shaped aluminium case. Draft could not say: a sensor in a key (Touch ID); a side profile apart from the outline (wedge, curved, bowl, dome)."
+}

@@ -1,0 +1,68 @@
+{
+ "schema": "keyboard/1",
+ "id": "microsoft-sculpt-ergonomic",
+ "name": "Microsoft Sculpt Ergonomic Keyboard (with numpad and riser)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Microsoft",
+  "model": "Sculpt Ergonomic Keyboard"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "alice",
+  "split": "modular",
+  "height": "chiclet"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main",
+   "shell": {
+    "outline": "curved",
+    "sideProfile": "dome"
+   }
+  },
+  {
+   "id": "riser",
+   "role": "stand",
+   "attachment": {
+    "to": "main",
+    "kind": "magnetic"
+   }
+  },
+  {
+   "id": "numpad",
+   "role": "numpad",
+   "attachment": {
+    "to": null,
+    "kind": "wireless"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:microsoft-sculpt",
+  "numpad": "detached",
+  "bottomRow": "split-space"
+ },
+ "features": {
+  "extras": [
+   "wrist-rest"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/bottomRow": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "split space bar to be checked on a photo"
+  }
+ },
+ "notes": "Stresses: three pieces: a split-arched main board, a magnetic riser that tilts it, and a separate numpad. Draft could not say: more than two pieces, or pieces other than left/right halves; hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; layout variant values the draft lacked (JIS/KS bottom rows, half-height or left F-keys, split or half-height arrows, left nav block, detached numpad, vertical Enter); a side profile apart from the outline (wedge, curved, bowl, dome)."
+}

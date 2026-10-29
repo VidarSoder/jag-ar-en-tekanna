@@ -1,0 +1,54 @@
+{
+ "schema": "keyboard/1",
+ "id": "asus-rog-claymore-ii",
+ "name": "ASUS ROG Claymore II",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "ASUS",
+  "model": "ROG Claymore II"
+ },
+ "form": {
+  "size": "tkl",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "standard"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "numpad",
+   "role": "numpad",
+   "attachment": {
+    "to": "main",
+    "kind": "clip"
+   },
+   "placement": {
+    "dxMm": null
+   }
+  },
+  {
+   "id": "rest",
+   "role": "palm-rest",
+   "attachment": {
+    "to": "main",
+    "kind": "magnetic"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:rog-claymore-ii",
+  "numpad": "detached"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a numpad that detaches and attaches on either side, and a magnetic wrist rest. Draft could not say: more than two pieces, or pieces other than left/right halves; hinged, magnetic or detachable joins between pieces; layout variant values the draft lacked (JIS/KS bottom rows, half-height or left F-keys, split or half-height arrows, left nav block, detached numpad, vertical Enter)."
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "keyboard/1",
+ "id": "roll-up-silicone",
+ "name": "Roll-up silicone keyboard (generic, many brands)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": null,
+  "model": null,
+  "variant": "generic roll-up"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "flat"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:fullsize_ansi"
+ },
+ "keycaps": {
+  "profile": "rubber",
+  "construction": "moulded-sheet",
+  "material": "silicone"
+ },
+ "switches": {
+  "family": "membrane"
+ },
+ "case": {
+  "material": "silicone",
+  "rigidity": "rollable"
+ },
+ "approximations": [
+  "flexible-shape"
+ ],
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a rollable silicone sheet with moulded keys. Draft could not say: cap construction (two-piece cover, relegendable, display, moulded sheet, typewriter rim); a profile outside the draft's list (typewriter, rubber, HiPro); case materials the draft lacked (fabric, leather, silicone, PCB only, magnesium); flexible, foldable or rollable bodies."
+}

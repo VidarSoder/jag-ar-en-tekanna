@@ -1,0 +1,59 @@
+{
+ "schema": "keyboard/1",
+ "id": "goldtouch-v2",
+ "name": "Goldtouch V2 adjustable keyboard",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Goldtouch",
+  "model": "V2"
+ },
+ "form": {
+  "size": "tkl",
+  "arrangement": "row-stagger",
+  "split": "split",
+  "height": "standard"
+ },
+ "bodies": [
+  {
+   "id": "left",
+   "role": "left",
+   "tentDeg": null,
+   "placement": {
+    "yawDeg": null
+   }
+  },
+  {
+   "id": "right",
+   "role": "right",
+   "attachment": {
+    "to": "left",
+    "kind": "hinged",
+    "openDeg": null
+   },
+   "tentDeg": null,
+   "placement": {
+    "yawDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:goldtouch-v2"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "lever",
+    "label": "joint lock"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: two halves on a lockable ball joint: splay and tent set by the user. Draft could not say: tent, tilt or placement per piece that the builder builds (draft: tentDeg on symmetric halves only, flagged approximate); hinged, magnetic or detachable joins between pieces; control kinds the draft lacked (dial, joystick, thumbstick, d-pad, scroll wheel, touch strip, lever, toggle, fingerprint reader)."
+}

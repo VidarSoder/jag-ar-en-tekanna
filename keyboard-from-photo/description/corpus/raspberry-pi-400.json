@@ -1,0 +1,35 @@
+{
+ "schema": "keyboard/1",
+ "id": "raspberry-pi-400",
+ "name": "Raspberry Pi 400",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Raspberry Pi",
+  "model": "400",
+  "year": 2020
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "integration": "computer"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:raspberry-pi-400-ansi"
+ },
+ "case": {
+  "integrates": [
+   "computer"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a modern computer inside a compact keyboard. Draft could not say: what the case integrates (computer, drive, printer, card reader); integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

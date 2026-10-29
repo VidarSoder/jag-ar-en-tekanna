@@ -1,0 +1,129 @@
+{
+ "schema": "keyboard/1",
+ "id": "kinesis-advantage-360",
+ "name": "Kinesis Advantage360",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Kinesis",
+  "model": "Advantage360"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "contoured",
+  "split": "split",
+  "height": "standard",
+  "blocks": [
+   "alpha",
+   "number-row",
+   "thumb",
+   "arrows"
+  ]
+ },
+ "split": {
+  "mirrored": true,
+  "connected": "cable",
+  "gapMm": null,
+  "tentDeg": null
+ },
+ "bodies": [
+  {
+   "id": "left",
+   "role": "left",
+   "tentDeg": null,
+   "shell": {
+    "outline": "contoured",
+    "sideProfile": "bowl"
+   }
+  },
+  {
+   "id": "right",
+   "role": "right",
+   "attachment": {
+    "to": "left",
+    "kind": "cable"
+   },
+   "tentDeg": null,
+   "shell": {
+    "outline": "contoured",
+    "sideProfile": "bowl"
+   }
+  }
+ ],
+ "clusters": [
+  {
+   "id": "left-thumb",
+   "body": "left",
+   "role": "thumb",
+   "match": {
+    "role": "thumb"
+   },
+   "pose": {
+    "zMm": null,
+    "yawDeg": null,
+    "pitchDeg": null,
+    "rollDeg": null
+   }
+  },
+  {
+   "id": "left-well",
+   "body": "left",
+   "role": "main",
+   "match": {},
+   "surface": {
+    "kind": "well",
+    "columnCurvatureDeg": null,
+    "rowCurvatureDeg": null,
+    "depthMm": null
+   }
+  },
+  {
+   "id": "right-thumb",
+   "body": "right",
+   "role": "thumb",
+   "match": {
+    "role": "thumb"
+   },
+   "pose": {
+    "zMm": null,
+    "yawDeg": null,
+    "pitchDeg": null,
+    "rollDeg": null
+   }
+  },
+  {
+   "id": "right-well",
+   "body": "right",
+   "role": "main",
+   "match": {},
+   "surface": {
+    "kind": "well",
+    "columnCurvatureDeg": null,
+    "rowCurvatureDeg": null,
+    "depthMm": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:kinesis-advantage-360",
+  "bottomRow": "thumb-cluster",
+  "arrows": "split",
+  "functionRow": "none"
+ },
+ "features": {
+  "feet": {
+   "kind": "tenting-legs"
+  },
+  "extras": [
+   "palm-pads"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: split key-well halves with thumb clusters, tenting and palm pads. Draft could not say: tent, tilt or placement per piece that the builder builds (draft: tentDeg on symmetric halves only, flagged approximate); key wells and curved or arced key surfaces; clusters of keys with their own pose (thumb clusters, finger clusters, tilting modules, angled halves); a side profile apart from the outline (wedge, curved, bowl, dome)."
+}

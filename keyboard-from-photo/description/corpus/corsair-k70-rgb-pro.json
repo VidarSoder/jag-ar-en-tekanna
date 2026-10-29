@@ -1,0 +1,39 @@
+{
+ "schema": "keyboard/1",
+ "id": "corsair-k70-rgb-pro",
+ "name": "Corsair K70 RGB Pro",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Corsair",
+  "model": "K70 RGB Pro"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:fullsize_ansi"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "roller",
+    "label": "volume"
+   }
+  ],
+  "extras": [
+   "media-keys"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a volume roller and media keys: draft-expressible. Draft could not say: nothing beyond required colours (baseline)."
+}

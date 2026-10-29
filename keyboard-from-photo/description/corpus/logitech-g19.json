@@ -1,0 +1,63 @@
+{
+ "schema": "keyboard/1",
+ "id": "logitech-g19",
+ "name": "Logitech G19",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Logitech",
+  "model": "G19"
+ },
+ "form": {
+  "size": "full-plus",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "standard",
+  "blocks": [
+   "alpha",
+   "number-row",
+   "function-row",
+   "nav-cluster",
+   "arrows",
+   "numpad",
+   "macro",
+   "media"
+  ]
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "display",
+   "role": "screen",
+   "attachment": {
+    "to": "main",
+    "kind": "hinged",
+    "openDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:logitech-g19"
+ },
+ "features": {
+  "screens": [
+   {
+    "body": "display",
+    "kind": "lcd",
+    "colourDisplay": true,
+    "place": "fold-up"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a colour LCD on a panel that folds up from the back of the case. Draft could not say: more than two pieces, or pieces other than left/right halves; hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; several screens, or screens on another piece (lid, fold-up panel, dock)."
+}

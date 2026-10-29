@@ -1,0 +1,49 @@
+{
+ "schema": "keyboard/1",
+ "id": "leopold-fc900r-ko",
+ "name": "Leopold FC900R, Korean (KS)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Leopold",
+  "model": "FC900R",
+  "variant": "Korean"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ks",
+  "ref": "catalog:fullsize-ks",
+  "bottomRow": "ks"
+ },
+ "keycaps": {
+  "legends": {
+   "language": "ko-KR",
+   "languages": [
+    "ko-KR",
+    "en-US"
+   ],
+   "printedLayouts": [
+    "qwerty",
+    "dubeolsik"
+   ]
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/product/variant": {
+   "source": "assumed",
+   "confidence": 0.5
+  }
+ },
+ "notes": "Stresses: Korean: Hangul beside Latin on each letter cap, Han/Yeong and Hanja keys beside the space. Draft could not say: a legend language outside the draft's list, or several scripts on one cap; layout variant values the draft lacked (JIS/KS bottom rows, half-height or left F-keys, split or half-height arrows, left nav block, detached numpad, vertical Enter)."
+}

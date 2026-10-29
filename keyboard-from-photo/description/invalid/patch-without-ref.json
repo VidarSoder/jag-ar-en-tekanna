@@ -1,0 +1,21 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "C01",
+   "shape": "round"
+  }
+ ],
+ "notes": "Must be rejected: patch mode needs layout.ref to patch."
+}

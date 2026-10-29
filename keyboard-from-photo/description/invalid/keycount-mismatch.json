@@ -1,0 +1,26 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "macropad",
+  "arrangement": "ortholinear",
+  "split": "unibody",
+  "height": "standard",
+  "keyCount": 3
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:75_ansi"
+ },
+ "keys": [
+  {
+   "x": 0,
+   "y": 0
+  },
+  {
+   "x": 1,
+   "y": 0
+  }
+ ],
+ "notes": "Must be rejected: cross-field: keyCount differs from the key array."
+}

@@ -1,0 +1,66 @@
+{
+ "schema": "keyboard/1",
+ "id": "microsoft-surface-pro-type-cover",
+ "name": "Microsoft Surface Pro Type Cover",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Microsoft",
+  "model": "Surface Pro Type Cover"
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "chiclet",
+  "integration": "tablet-cover"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main",
+   "shell": {
+    "material": "fabric",
+    "rigidity": "flexible"
+   }
+  },
+  {
+   "id": "hinge",
+   "role": "other",
+   "name": "magnetic fold strip",
+   "attachment": {
+    "to": "main",
+    "kind": "flexible"
+   }
+  },
+  {
+   "id": "tablet",
+   "role": "tablet",
+   "attachment": {
+    "to": "hinge",
+    "kind": "magnetic"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:surface-type-cover-ansi"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "touchpad"
+   }
+  ]
+ },
+ "approximations": [
+  "flexible-shape"
+ ],
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a fabric-covered flexible keyboard on a magnetic hinge strip that also folds up against a tablet. Draft could not say: more than two pieces, or pieces other than left/right halves; hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; case materials the draft lacked (fabric, leather, silicone, PCB only, magnesium); flexible, foldable or rollable bodies; integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

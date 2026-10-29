@@ -1,0 +1,66 @@
+{
+ "schema": "keyboard/1",
+ "id": "sun-type-5",
+ "name": "Sun Type 5 keyboard",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Sun Microsystems",
+  "model": "Type 5"
+ },
+ "form": {
+  "size": "full-plus",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "blocks": [
+   "alpha",
+   "number-row",
+   "function-row",
+   "nav-cluster",
+   "arrows",
+   "numpad",
+   "other"
+  ]
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:sun-type-5",
+  "navCluster": "left"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "id": "meta-left",
+   "x": 3.5,
+   "y": 5.5,
+   "role": "modifier",
+   "legend": {
+    "glyphs": [
+     {
+      "icon": "diamond"
+     }
+    ]
+   }
+  }
+ ],
+ "keycaps": {
+  "legends": {
+   "os": "unix"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys/0": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "position illustrative"
+  }
+ },
+ "notes": "Stresses: a 10-key block left of the alphas (Stop, Again, Props ...) and diamond Meta keys. Draft could not say: pictogram legends; a size class beyond 100% or below 40%, or blocks the size class does not imply (left F-block, F13-F24, macro column); layout variant values the draft lacked (JIS/KS bottom rows, half-height or left F-keys, split or half-height arrows, left nav block, detached numpad, vertical Enter)."
+}

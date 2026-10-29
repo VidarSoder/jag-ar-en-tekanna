@@ -1,0 +1,44 @@
+{
+ "schema": "keyboard/1",
+ "id": "ibm-model-f-at",
+ "name": "IBM Model F AT (84 keys)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "IBM",
+  "model": "Model F AT",
+  "year": 1984
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "blocks": [
+   "alpha",
+   "number-row",
+   "function-left",
+   "numpad"
+  ]
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:ibm-model-f-at",
+  "functionRow": "left-block",
+  "enter": "big-ass",
+  "numpad": "separate"
+ },
+ "keycaps": {
+  "construction": "two-piece-cover"
+ },
+ "switches": {
+  "family": "buckling-spring"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: left F-block, big L-shaped Enter, separate numpad. Draft could not say: layout variant values the draft lacked (JIS/KS bottom rows, half-height or left F-keys, split or half-height arrows, left nav block, detached numpad, vertical Enter); a layout standard of its own ('other')."
+}

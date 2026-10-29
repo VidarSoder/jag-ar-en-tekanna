@@ -1,0 +1,49 @@
+{
+ "schema": "keyboard/1",
+ "id": "logitech-g13",
+ "name": "Logitech G13 gameboard",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Logitech",
+  "model": "G13"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "hands": "left"
+ },
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:logitech-g13"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "joystick"
+   },
+   {
+    "kind": "button",
+    "count": 2,
+    "label": "thumb buttons"
+   }
+  ],
+  "screens": [
+   {
+    "kind": "lcd"
+   }
+  ],
+  "extras": [
+   "wrist-rest"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a one-handed keypad with a thumb joystick, an LCD and a palm rest. Draft could not say: control kinds the draft lacked (dial, joystick, thumbstick, d-pad, scroll wheel, touch strip, lever, toggle, fingerprint reader); one-handed."
+}

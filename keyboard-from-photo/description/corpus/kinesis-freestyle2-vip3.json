@@ -1,0 +1,77 @@
+{
+ "schema": "keyboard/1",
+ "id": "kinesis-freestyle2-vip3",
+ "name": "Kinesis Freestyle2 with VIP3 lifters and palm supports",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Kinesis",
+  "model": "Freestyle2",
+  "variant": "VIP3 accessory"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "standard"
+ },
+ "bodies": [
+  {
+   "id": "left",
+   "role": "left",
+   "tentDeg": null
+  },
+  {
+   "id": "right",
+   "role": "right",
+   "attachment": {
+    "to": "left",
+    "kind": "cable"
+   },
+   "tentDeg": null
+  },
+  {
+   "id": "left-lifter",
+   "role": "stand",
+   "attachment": {
+    "to": "left",
+    "kind": "clip"
+   }
+  },
+  {
+   "id": "right-lifter",
+   "role": "stand",
+   "attachment": {
+    "to": "right",
+    "kind": "clip"
+   }
+  },
+  {
+   "id": "left-palm",
+   "role": "palm-rest",
+   "attachment": {
+    "to": "left-lifter",
+    "kind": "clip"
+   }
+  },
+  {
+   "id": "right-palm",
+   "role": "palm-rest",
+   "attachment": {
+    "to": "right-lifter",
+    "kind": "clip"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:kinesis-freestyle2"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: two halves on a cable, each on a clip-on tenting lifter with an attached palm support: six pieces. Draft could not say: more than two pieces, or pieces other than left/right halves; tent, tilt or placement per piece that the builder builds (draft: tentDeg on symmetric halves only, flagged approximate); hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet."
+}

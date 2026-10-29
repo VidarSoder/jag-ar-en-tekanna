@@ -1,0 +1,45 @@
+{
+ "schema": "keyboard/1",
+ "id": "lily58",
+ "name": "Lily58",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "kata0510",
+  "model": "Lily58"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "column-stagger",
+  "split": "split",
+  "height": "standard"
+ },
+ "split": {
+  "mirrored": true,
+  "connected": "cable"
+ },
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:lily58",
+  "bottomRow": "thumb-cluster"
+ },
+ "features": {
+  "screens": [
+   {
+    "kind": "oled",
+    "body": "left"
+   },
+   {
+    "kind": "oled",
+    "body": "right"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: split with one OLED per half and a rotated inner thumb key. Draft could not say: several screens, or screens on another piece (lid, fold-up panel, dock)."
+}

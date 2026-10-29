@@ -1,0 +1,22 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:75_ansi"
+ },
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 0
+  }
+ ],
+ "notes": "Must be rejected: a key cannot have zero width."
+}

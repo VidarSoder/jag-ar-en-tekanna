@@ -1,0 +1,59 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-extended-keyboard-ii",
+ "name": "Apple Extended Keyboard II",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Extended Keyboard II"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-extended-keyboard-ii"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "id": "power",
+   "x": 9,
+   "y": -1.25,
+   "role": "system",
+   "legend": {
+    "glyphs": [
+     {
+      "icon": "power"
+     }
+    ]
+   }
+  }
+ ],
+ "switches": {
+  "family": "alps"
+ },
+ "features": {
+  "feet": {
+   "kind": "multi-stage"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys/0": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "position illustrative"
+  }
+ },
+ "notes": "Stresses: a power key centred above the F-row; adjustable rear feet. Draft could not say: nothing beyond required colours (baseline)."
+}

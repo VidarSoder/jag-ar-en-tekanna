@@ -1,0 +1,29 @@
+{
+ "schema": "keyboard/1",
+ "id": "keychron-q8",
+ "name": "Keychron Q8 (Alice with knob)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Keychron",
+  "model": "Q8"
+ },
+ "form": {
+  "size": "65",
+  "arrangement": "alice",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:keychron-q8-knob",
+  "bottomRow": "split-space"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: an Alice-layout board with a knob. Draft could not say: nothing beyond required colours (baseline)."
+}

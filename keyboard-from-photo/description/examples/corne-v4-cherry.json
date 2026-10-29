@@ -328,12 +328,15 @@
   "mount": "sandwich"
  },
  "features": {
-  "screen": {
-   "x": 6,
-   "y": 0.2,
-   "w": 1,
-   "h": 2
-  },
+  "screens": [
+   {
+    "kind": "oled",
+    "x": 6,
+    "y": 0.2,
+    "w": 1,
+    "h": 2
+   }
+  ],
   "lighting": {
    "type": "rgb",
    "litInPhoto": false
@@ -344,9 +347,6 @@
    "offset": "right"
   }
  },
- "approximations": [
-  "thumb-key-rotation"
- ],
  "provenanceDefault": {
   "source": "seen",
   "by": "human:example",
@@ -356,7 +356,7 @@
   "/keys": {
    "source": "spec",
    "ref": "https://github.com/qmk/qmk_firmware/blob/master/keyboards/crkbd/info.json",
-   "note": "LAYOUT_split_3x6_3 positions; QMK does not rotate the inner thumb keys"
+   "note": "LAYOUT_split_3x6_3 positions; QMK gives no rotation for the inner thumb keys, so they are left unrotated until a sourced KLE or ZMK physical layout gives r/rx/ry (the schema can hold them)"
   },
   "/form/arrangement": {
    "source": "spec",
@@ -378,7 +378,7 @@
    "confidence": 0.3,
    "note": "placement in this photo"
   },
-  "/features/screen": {
+  "/features/screens": {
    "source": "seen",
    "confidence": 0.5,
    "note": "OLED over the controller is a common build option, not in the README text read"

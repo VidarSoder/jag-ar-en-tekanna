@@ -1,0 +1,71 @@
+{
+ "schema": "keyboard/1",
+ "id": "engelbart-chord-keyset",
+ "name": "Engelbart chord keyset (1968)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "SRI",
+  "model": "Chord keyset",
+  "year": 1968
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "freeform",
+  "split": "unibody",
+  "height": "standard",
+  "hands": "left",
+  "entry": "chorded",
+  "keyCount": 5
+ },
+ "layout": {
+  "standard": "other",
+  "enter": "none"
+ },
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 3
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "w": 1,
+   "h": 3
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "w": 1,
+   "h": 3
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "w": 1,
+   "h": 3
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "w": 1,
+   "h": 3
+  }
+ ],
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys": {
+   "source": "assumed",
+   "confidence": 0.3,
+   "note": "five long keys; aspect ratio illustrative"
+  }
+ },
+ "notes": "Stresses: five long piano-like keys pressed in chords. Draft could not say: a layout standard of its own ('other'); chorded or steno entry."
+}

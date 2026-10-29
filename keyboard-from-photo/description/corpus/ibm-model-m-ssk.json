@@ -1,0 +1,37 @@
+{
+ "schema": "keyboard/1",
+ "id": "ibm-model-m-ssk",
+ "name": "IBM Model M SSK (space-saving)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "IBM",
+  "model": "Model M Space Saving Keyboard"
+ },
+ "form": {
+  "size": "tkl",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:ibm-model-m-ssk",
+  "bottomRow": "7u-wkl"
+ },
+ "keycaps": {
+  "profile": "ibm-cylindrical",
+  "construction": "two-piece-cover"
+ },
+ "switches": {
+  "family": "buckling-spring",
+  "feel": "clicky"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a TKL-size Model M with two-piece caps. Draft could not say: cap construction (two-piece cover, relegendable, display, moulded sheet, typewriter rim)."
+}

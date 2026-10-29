@@ -1,0 +1,41 @@
+{
+ "schema": "keyboard/1",
+ "id": "logitech-k380",
+ "name": "Logitech K380",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Logitech",
+  "model": "K380"
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "chiclet"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:logitech-k380-ansi"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "C01",
+   "shape": "round",
+   "legend": {
+    "main": "A"
+   }
+  }
+ ],
+ "keycaps": {
+  "profile": "chiclet"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: round keycaps. Draft could not say: round or oval keys; changing a few keys of a named layout without listing every key (patch). All alpha keys are round; one patch shows the shape, the catalogue layout carries it for every key."
+}

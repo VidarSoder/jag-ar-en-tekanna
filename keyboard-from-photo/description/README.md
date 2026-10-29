@@ -1,8 +1,9 @@
 # keyboard/1: the description of a keyboard
 
 What the reader will output, the gold set is annotated in, and the builder will make a 3D
-keyboard from. Why it is shaped this way, with sources: [../docs/taxonomy.md](../docs/taxonomy.md).
-Draft, 2026-10-29: it changes as the gold set and the reader show what it is missing.
+keyboard from. Why it is shaped this way, with sources: [../docs/taxonomy.md](../docs/taxonomy.md)
+(section 13: the revision that made it hold every keyboard in the corpus).
+Draft, revised 2026-10-29: it changes as the gold set and the reader show what it is missing.
 
 ## Layout
 
@@ -10,26 +11,41 @@ Draft, 2026-10-29: it changes as the gold set and the reader show what it is mis
 description/
 ├── README.md
 ├── keyboard-1.schema.json   the JSON Schema (draft 2020-12)
-├── validate.py              checks the schema and every example: valid, key count, provenance pointers
-└── examples/                six instances: Keychron Q1 ISO (Swedish), HHKB, Logitech G915 TKL (Nordic),
-                             Corne, IBM Model M, Logitech K120 (Nordic)
+├── keycap-profiles.json     the builder's keycap profile table: height and tilt per row, each with basis and source
+├── validate.py              checks the schema, examples/, corpus/, invalid/ and keycap-profiles.json
+├── examples/                six full instances (as a reader or annotator would write them): Keychron Q1 ISO
+│                            (Swedish), HHKB, Logitech G915 TKL (Nordic), Corne, IBM Model M, Logitech K120 (Nordic)
+├── corpus/                  136 real keyboards, one structure-only instance each, chosen to stress the schema;
+│                            its README lists each with what it stresses and what the draft could not say
+└── invalid/                 13 instances that must be rejected, each saying why in its notes
 ```
 
 ## In short
 
-- **Form** in four axes read from a photo: `size` (100 … 40, numpad), `arrangement` (row-stagger,
-  alice, ortholinear, column-stagger, contoured), `split`, `height` (standard, low-profile,
-  chiclet). Edge cases are combinations, not new names.
+- **Form** in four axes read from a photo: `size` (full-plus, 100 … 30, numpad, macropad),
+  `arrangement` (row-stagger, alice, ortholinear, column-stagger, contoured, finger-cluster,
+  freeform), `split` (unibody, split, modular), `height` (standard, high, low-profile, chiclet,
+  flat). Optional detail for unusual boards: `blocks`, `integration`, `hands`, `entry`.
 - **Layout** apart from legends: `layout.standard` (ansi, iso, jis, …) from key shapes;
-  `keycaps.legends.language` (sv-SE, nordic, …) from glyphs. ISO-Nordic is `iso` + a Nordic language.
-- **Keys** named by ISO/IEC 9995 position (E00, D11, C10, B00 …); `layout.ref` names a QMK
-  community layout (`qmk:75_iso`), `keys[]` holds every key's absolute place and size in units
-  (1u = 19.05 mm), convertible to and from KLE and QMK.
-- **Provenance** beside the values: a map from JSON path to `seen | measured | spec | inferred |
-  assumed` with confidence and reference. Gold entries add `checks[]`: who checked what, how.
-  Spec-only values (mount, switch feel, weight) are kept but never scored on photos.
+  `keycaps.legends.language` (a BCP 47 tag, or nordic, blank …) from glyphs. ISO-Nordic is
+  `iso` + a Nordic language.
+- **Keys** named by ISO/IEC 9995 position; `layout.ref` names a known layout (`qmk:75_iso`,
+  `kle:preset/…`), `keys[]` holds every key's place and size in units (1u = 19.05 mm), or, with
+  `keysMode: patch`, only the keys that differ from the ref. Keys may have shapes (ISO / big-ass
+  Enter by name, stepped, round, polygon), kinds (multiway, button, touch, encoder), displays,
+  sensors and per-key profile, switch and colours.
+- **3D**: `bodies[]` (halves, numpad, palm rests, lid, stand …, each with placement, tent, tilt,
+  shell and how it is attached), `clusters[]` (key wells and thumb clusters with a surface and a
+  pose) and a per-key `pose`. A plain board needs none of them.
+- **Provenance** beside the values: a map from JSON Pointer to `seen | measured | spec | inferred |
+  assumed` with confidence and reference. Gold entries add `checks[]`. `detail: full` (default)
+  requires the photo-readable core (keycap profile, alpha colour, case colour); `detail: structure`
+  is for catalogue and corpus records.
+- **Still lossy** (`approximations`): freeform surfaces without a geometry file, artisan caps,
+  printed artwork, flexible shapes, visible internals, cables, wear.
 
 The examples' spec numbers cite their sources; their colours and "seen" values are illustrative
-and marked so. They are not gold.
+and marked so. They are not gold. The corpus states structure from general knowledge; numbers in
+it are cited or null.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/description/validate.py

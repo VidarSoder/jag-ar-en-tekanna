@@ -1,0 +1,44 @@
+{
+ "schema": "keyboard/1",
+ "id": "dygma-raise",
+ "name": "Dygma Raise",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Dygma",
+  "model": "Raise"
+ },
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "split",
+  "height": "standard"
+ },
+ "split": {
+  "mirrored": false,
+  "connected": "cable"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "catalog:dygma-raise-iso",
+  "bottomRow": "thumb-cluster"
+ },
+ "features": {
+  "lighting": {
+   "type": "rgb",
+   "extras": [
+    "underglow"
+   ]
+  },
+  "extras": [
+   "palm-pads"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a split row-staggered board with large thumb keys and underglow. Draft could not say: nothing beyond required colours (baseline)."
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "keyboard/1",
+ "id": "wooting-two-he",
+ "name": "Wooting Two HE (100%, Hall effect)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Wooting",
+  "model": "Two HE"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:fullsize_ansi"
+ },
+ "switches": {
+  "family": "hall-effect",
+  "analog": true
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a full-size analog board: the same switch facts as the 60HE on a 100% layout. Draft could not say: analog (Hall effect, analog optical) switches."
+}

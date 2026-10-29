@@ -1,0 +1,54 @@
+{
+ "schema": "keyboard/1",
+ "id": "ibm-model-f-xt",
+ "name": "IBM Model F XT (PC keyboard, 83 keys)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "IBM",
+  "model": "Model F XT",
+  "year": 1981
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "blocks": [
+   "alpha",
+   "number-row",
+   "function-left",
+   "numpad"
+  ],
+  "keyCount": 83
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:ibm-model-f-xt",
+  "functionRow": "left-block",
+  "enter": "vertical",
+  "navCluster": "none",
+  "numpad": "integrated"
+ },
+ "keycaps": {
+  "profile": "ibm-cylindrical",
+  "construction": "two-piece-cover"
+ },
+ "switches": {
+  "family": "buckling-spring",
+  "name": "capacitive buckling spring"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/form/keyCount": {
+   "source": "assumed",
+   "confidence": 0.7
+  }
+ },
+ "notes": "Stresses: F-keys in a two-column block on the left, a tall vertical Enter, numpad merged with nav, two-piece caps. Draft could not say: cap construction (two-piece cover, relegendable, display, moulded sheet, typewriter rim); a size class beyond 100% or below 40%, or blocks the size class does not imply (left F-block, F13-F24, macro column); layout variant values the draft lacked (JIS/KS bottom rows, half-height or left F-keys, split or half-height arrows, left nav block, detached numpad, vertical Enter); a layout standard of its own ('other')."
+}

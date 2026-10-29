@@ -2,8 +2,13 @@
 
 How to describe and categorise a physical keyboard so that (a) gold photos can be annotated with
 checked answers, (b) a reader (segmentation + parametric fit) can output a description, and
-(c) a builder can make a convincing 3D keyboard from it. The schema is `keyboard-1.schema.json`;
-six example instances are in `examples/`.
+(c) a builder can make a convincing 3D keyboard from it. The schema is
+`description/keyboard-1.schema.json`; six example instances are in `description/examples/`, and a
+stress-test corpus of 136 real keyboards is in `description/corpus/`.
+
+**Revised 2026-10-29** after the owner asked that the schema hold every keyboard that exists: the
+draft was tried against the corpus, and what it could not say was added (section 13). Sections 0-12
+are the draft's research, updated where the revision changed a decision.
 
 Numbers in this file come from the source given next to them. Anything marked *(guess)* or
 *(general knowledge, not verified)* has no source yet and must not go into the catalogue as is.
@@ -36,6 +41,14 @@ Numbers in this file come from the source given next to them. Anything marked *(
    `not-visible` / `unsure` verdicts are excluded from scoring.
 6. **Spec-only fields are kept but never scored on photos** (mount, switch feel, weight,
    keycap material, legend method in most photos).
+7. **Shorthand and resolved form side by side, everywhere** (revision): `layout.ref` + variants vs
+   `keys[]`; the `split` block vs `bodies[]`; a cluster's `surface` parameters vs per-key `pose`;
+   a profile name vs `profileGeometry`. A reader fills the shorthand from one photo; a catalogue
+   entry or a careful annotation fills the resolved form; the resolved form wins.
+8. **N bodies, clusters and 3D poses** (revision): a keyboard is a set of bodies (halves, numpad,
+   palm rests, lid, stand, key guard) with their own placement, tent and tilt; keys can be grouped
+   into clusters with their own surface (key wells) and pose (thumb clusters); any key can carry a
+   full 3D pose. Contoured, tented and 3D-printed boards are described, not approximated.
 
 ---
 
@@ -102,14 +115,19 @@ and a nav block, else `75` *(the 80HE's exact blocks not verified)*.
 | `alice` | Row-staggered alphas split into two clusters angled inwards in one case. Deskthority: the innermost four columns on each hand split, separated and angled inwards; named after the TGR Alice; Arisu reintroduced arrow keys ([Alice layout](https://deskthority.net/wiki/Alice_layout)). Sellers use the names interchangeably ([keebtalk](https://www.keebtalk.com/t/arisu-alice-layout-catchall/12440?page=8)) | TGR Alice, Keychron Q8/V8, Arisu clones | V-shaped gap in the middle, two (or split) space bars |
 | `ortholinear` | Straight grid | Planck, Preonic | columns perfectly vertical |
 | `column-stagger` | Columns offset vertically | Corne ("3x6 column staggered keys and 3 thumb keys", [crkbd](https://github.com/foostan/crkbd)), Lily58, Sofle, Ergodox, Moonlander | vertical columns at different heights |
-| `contoured` | Keys in 3D wells | Kinesis Advantage, Dactyl | concave key wells; built flat with `approximations: [contoured-key-wells]` |
+| `contoured` | Keys in 3D wells | Kinesis Advantage, Dactyl, Glove80, Maltron | concave key wells: clusters with `surface.kind: well` (and Dactyl-style curvature) |
+| `finger-cluster` | Each finger has its own small cluster of multi-way keys (revision) | DataHand, Svalboard, CharaChorder, Azeron | no rows; cups or posts under the fingertips |
+| `freeform` | Keys placed with no row or column logic (revision) | Braille writers, chord keysets, one-key pads | - |
 
 ### 2.3 `form.split`
 
-`unibody` (one case, including Alice and Kinesis Advantage) or `split` (two halves; then the
-`split` block holds `mirrored`, `gapMm`, `splayDeg`, `tentDeg`, `connected`). Gap/splay are
-placement in the photo, not product properties. Both halves share one u coordinate system (as KLE
-draws the Ergodox) and each key has `half`.
+`unibody` (one case, including Alice and Kinesis Advantage), `split` (two halves; then the
+`split` shorthand or `bodies` is required) or `modular` (three or more pieces: a separate numpad,
+modules, palm rests, a laptop lid; then `bodies` is required). Gap/splay are placement in the
+photo, not product properties. All keys share one u coordinate system (as KLE draws the Ergodox);
+each key names its `body` (or `half`). A body's `placement` moves it from where the layout source
+draws it; `tentDeg` and `tiltDeg` tilt it; `attachment` says how it joins another body (rigid,
+hinged with `openDeg`, magnetic, clip, cable, wireless, separate, flexible).
 
 ### 2.4 `form.height`
 
@@ -118,6 +136,8 @@ draws the Ergodox) and each key has `half`.
 | `standard` | MX-height switch + cap (and Topre, Alps, buckling spring) | Keychron Q, HHKB, Model M | tall caps, deep shadow under them |
 | `low-profile` | low mechanical switches + low caps: Kailh Choc v1/v2, Logitech GL, Gateron LP | Logitech G915 ("low-profile mechanical switches", [Logitech](https://www.logitechg.com/en-us/products/gaming-keyboards/g915-tkl-wireless.html)), NuPhy Air, Lofree Flow *(the last two: general knowledge, not verified)* | thin board, caps a few mm high, switch housings often visible from the side |
 | `chiclet` | scissor/butterfly, flat caps separated by a frame | Logitech MX Keys, Apple Magic Keyboard, laptops | flat square caps in holes in a top plate |
+| `high` (revision) | clearly taller than MX | IBM beam spring, typewriter-style caps | tall stems or caps |
+| `flat` (revision) | no or almost no travel, no separate caps | ZX81 membrane, roll-up silicone, touch surfaces | printed or moulded keys flush with the surface |
 
 Low-profile pitch: Choc v1 boards often use 18 x 17 mm instead of 19.05 x 19.05 mm
 (ergogen `cx`/`cy` above; deskthority notes Choc v1 keycaps are distributed smaller,
@@ -138,6 +158,7 @@ stem. `layout.pitchMm` records the pitch.
 | `abnt2` | ISO-like plus an extra key left of a shortened right Shift; numpad + often split into + and a thousands separator | same |
 | `ks` | Korean: ANSI-like with Hangul/Hanja keys by the space bar *(general knowledge, not verified: deskthority's page does not cover Korean)* | - |
 | `none` | Ortho/ergo where Enter/Shift are ordinary 1u keys | - |
+| `other` (revision) | A layout of its own: terminals, Space Cadet, home computers, POS grids | - |
 
 ANSI vs ISO is the single most valuable layout call for this user base (Nordic ISO is mentioned
 3x more than ANSI in the SweClockers study). It is visible in nearly every top or angled photo:
@@ -147,23 +168,34 @@ ANSI vs ISO is the single most valuable layout call for this user base (Nordic I
 
 | Field | Values | Notes |
 |---|---|---|
-| `enter` | ansi, iso, big-ass, 1u, none | ISO Enter in KLE: w 1.25, h 2, x2 -0.25, w2 1.5, h2 1 |
+| `enter` | ansi, iso, big-ass, 1u, vertical, other, none | ISO Enter in KLE: w 1.25, h 2, x2 -0.25, w2 1.5, h2 1; big-ass Enter in KLE's 'ANSI 104 (big-ass enter)' preset: w 1.5, h 2, w2 2.25, h2 1, x2 -0.75, y2 1 ([layouts.json](https://github.com/ijprest/keyboard-layout-editor/blob/master/layouts.json)) |
 | `leftShift` | ansi (2.25u), iso (1.25u + B00), split (ANSI 1.25u + 1u), other, none | |
 | `rightShift` | 2.75u, split, 1.75u (beside an up arrow), short-with-arrow, other, none | |
 | `backspace` | 2u, split (2 x 1u), 1.5u-hhkb, 1u, other | |
 | `bottomRow` | 6.25u, 7u-tsangan (1.5/1/1.5 + 7u), 7u-wkl (1.5/gap/1.5 + 7u), hhkb (1.5u gap + 1u + 1.5u + 7u + 1.5u + 1u, from QMK `60_hhkb`), 6u, split-space, grid, thumb-cluster, other | Model M's 101-key row has no Win keys, the row later called WKL *(to check on a photo)* |
-| `functionRow` | gapped, flush, none | Q1's F-row sits 0.25u above the number row (QMK `y` 0 vs 1.25) |
-| `arrows` | inverted-t, inverted-t-dropped (75/65: Q1's up arrow at y 4.5, rest at 5.5), in-row, layer | |
-| `navCluster` | full (6 keys + PrtSc row), column (75/65), none | |
-| `numpad` | separate, integrated, left, none | |
+| `functionRow` | gapped, flush, half-height, left-block, right-block, top-and-left, none | Q1's F-row sits 0.25u above the number row (QMK `y` 0 vs 1.25); left-block: IBM PC/XT and AT; right-block: Commodore 64; top-and-left: Model F 122 |
+| `arrows` | inverted-t, inverted-t-dropped (75/65: Q1's up arrow at y 4.5, rest at 5.5), inverted-t-half-height (MacBook), in-row, split (Kinesis Advantage), cross, line, layer | |
+| `navCluster` | full (6 keys + PrtSc row), column (75/65), left (Sun Type 5), other (DEC LK201), none | |
+| `numpad` | separate, integrated, left, detached (own body: Sculpt, Claymore II), none | |
+| `bottomRow` (added values) | jis, ks, none | JIS: short space with Muhenkan/Henkan/Kana; KS: Han/Yeong and Hanja beside the space |
+
+`form` also gained optional detail for boards outside the common case: `blocks` (which key blocks
+exist: function-left, function-extra, macro, media, thumb, steno ...), `integration` (standalone,
+laptop, computer, tablet-cover, handheld, device), `hands` (two, left, right, either) and `entry`
+(per-key, chorded, steno). `size` gained `full-plus` (more blocks than 100%) and `30`.
 
 ---
 
 ## 4. Legends and ISO-Nordic
 
 `keycaps.legends.language` is what is **printed**; the OS keymap is never visible and is not
-described. Values: sv-SE, fi-FI, nb-NO, da-DK, nordic (combined), is-IS, en-US, en-GB, de-DE,
-de-CH, fr-FR, es-ES, it-IT, pt-BR, ja-JP, ko-KR, us-intl, blank, other, unknown.
+described. Values (revision): any BCP 47 tag (sv-SE, fi-FI, nb-NO, da-DK, de-CH, ja-JP, ru-RU,
+he-IL, ar, th-TH, el-GR, zh-Hant-TW ...) or the special values nordic (combined), us-intl, blank,
+other, unknown. `languages` lists every script printed (primary first); `printedLayouts` lists
+the letter arrangements printed (qwerty, qwertz, azerty, dvorak, colemak, jcuken, kana-jis,
+dubeolsik, zhuyin, cangjie, steno, abc ...). A legend's `glyphs[]` place any glyph at any of KLE's
+12 positions or a multiway key's compass points, on any face of the cap or on the case beside it
+(ZX Spectrum keywords), with its own language, colour, size or pictogram (`icon`).
 
 The Nordic layouts differ on a handful of keys. Legends by ISO position (base / shift / AltGr)
 from Microsoft's layouts at kbdlayout.info:
@@ -208,9 +240,28 @@ before use.)
   (deg, clockwise as drawn) about (rx, ry). This is exactly kle-serial's deserialized Key and
   QMK's key object (QMK lacks the second rectangle), so converters are lossless for geometry.
 - Extra per-key fields: `iso` (9995 position), `role` (alpha / modifier / accent / space /
-  function / nav / numpad, drives colourway), `legend` (main / shift / altgr / front / extra),
-  `profileRow` (the set's own row label), `homing` (bar / dot / deep-dish), `stepped`, `half`,
-  `kind` (key / encoder / blank / decal), per-key `colour`.
+  function / nav / numpad / macro / media / thumb / system, drives colourway), `legend`,
+  `profileRow` (the set's own row label), `homing` (bar / dot / deep-dish), `stepped`, `half` /
+  `body` / `cluster`, `kind`, per-key `colour` (cap, legend, light, translucent).
+- **Shapes** (revision): `shape` rect (default), iso-enter and big-ass-enter by name (a reader need
+  not give x2..h2), stepped, l-shape, round (Logitech K380, typewriter caps), oval, polygon (any
+  outline, `polygon` in u).
+- **Kinds** (revision): key, multiway (one cap or cup registering several directions: DataHand,
+  Svalboard, CharaChorder; `ways` lists them), button (non-keycap buttons in the grid), touch (no
+  travel: ZX81), encoder, blank, decal. `sensor: fingerprint` (Touch ID); `display` (Optimus
+  Maximus, Stream Deck).
+- **Per-key overrides** (revision): `profile`, `capHeightMm`, `material`, `construction`,
+  `switch`, `geometryRef`.
+- **3D** (revision): the layout frame is 2D in u; a body frame is that plane in mm with z up. A
+  key's 3D place = its 2D place, wrapped by its cluster's (or body's) `keySurface` (well,
+  column-curved, row-curved, arc, stepped, convex; Dactyl-style `columnCurvatureDeg` /
+  `rowCurvatureDeg` / `pivot`), moved by the cluster's relative `pose`, then overridden by any
+  component of the key's own `pose` (xMm, yMm, zMm, yawDeg, pitchDeg, rollDeg); the body's tilt,
+  tent and placement put it on the desk. Clusters name their keys with `match` (side, role, region)
+  when the key array comes from `layout.ref`.
+- **Patch mode** (revision): `keysMode: patch` changes or adds keys of the expanded `layout.ref`
+  by `iso` position or `at` [x, y] (`remove: true` deletes), so "qmk:fullsize_iso with a stepped
+  Caps Lock" is one key, not 105.
 - **Recommendation: both** a `layout.ref` and an optional `keys` array (schema requires at least
   one). The reader classifies (size, standard, variants) and can name a QMK community layout;
   fitting every key's position is only needed for boards outside the library. The builder owns a
@@ -256,10 +307,18 @@ numbers: **approximations by the KeyV2 author, not manufacturer specs**.
 | `chiclet` | flat | - | scissor caps |
 | `flat`, `other`, `unknown` | | | |
 
-The builder needs a sourced row table per profile; KeyV2 is the default, overridden per set via
-`keycaps.rowHeightsMm` when a measured or manufacturer value exists. **Open**: none of
-Signature Plastics', GMK's or Cherry's own pages with row heights could be reached in this
-research.
+The builder's sourced row table is now `description/keycap-profiles.json` (revision): per profile
+the basis (manufacturer, measured, keyv2-approximation, secondary, unknown), the source URL, sculpt,
+dish, dish depth, 1u bottom and top size, and per row the height and top tilt. KeyV2 numbers are
+pinned to commit `19f0d2f` (cherry, oem, dcs, sa, mt3, asa, dss, g20, hipro, typewriter); DSA uses
+deskthority's 7.39 mm and notes that KeyV2 disagrees; every other profile is `basis: unknown` with
+null numbers. A description overrides the table with `keycaps.profileGeometry` (same shape) when
+it has measured or manufacturer values; the draft's `rowHeightsMm` is replaced by it. Profiles added:
+`hipro`, `typewriter`, `rubber`; `keycaps.profileName` holds a set's own name beyond the enum;
+`keycaps.construction` says one-piece, two-piece-cover (IBM), relegendable (POS), display,
+moulded-sheet (ZX Spectrum, roll-up), printed-surface, typewriter-rim. **Open**: none of Signature
+Plastics', GMK's or Cherry's own pages with row heights could be reached; deskthority's SA page
+gives only the angles (-13, -7, 0, 7, 0), which match KeyV2's.
 
 ### 6.2 Material, legends, colours
 
@@ -308,7 +367,11 @@ Families: `mx` (and clones), `hall-effect`, `optical`, `topre`, `alps`, `bucklin
 | `finish` | anodised, e-coated, cerakote, powder-coated, painted, polished, brushed, bead-blasted, raw, matte, glossy, frosted, clear, textured | yes | drives PBR roughness/metalness/transmission |
 | `colour`, `bottomColour` | #rrggbb | yes | white-balanced |
 | `keyExposure` | recessed, flush, floating | yes, from any angled photo | one of the biggest visual differences: Keychron Q / Zoom75 (recessed) vs G915 / Ducky One (floating) |
-| `outline` | rounded-rectangle, wedge, halves, contoured, custom (+ `outlineMm` polygon) | yes | |
+| `outline` | rounded-rectangle, rectangle, halves, contoured, curved, polygon, custom (+ `outlineMm` polygon, up to 512 points) | yes | revision: `wedge` moved to `sideProfile` |
+| `sideProfile` (revision) | flat, wedge, stepped, curved, bowl, dome, custom (+ `sideProfileMm` cross-section) | side and angled views | Model M and Zoom75 wedge, Kinesis bowl, CharaChorder dome |
+| `rigidity` (revision) | rigid, foldable, flexible, rollable | yes | Surface Type Cover, roll-up silicone |
+| `geometryRef` (revision) | URL + format (step, stl, scad, clojure, dxf, ergogen ...) | - | exact geometry from an open source (Dactyl generator) |
+| `integrates` (revision) | computer, storage-drive, cartridge-slot, printer, card-reader ... | yes | home computers, POS |
 | `footprintMm` | width, depth (mm) | measured (key pitch is a built-in scale) or spec | G915 TKL 368 x 150 mm; Model M 492 x 210 mm; K120 450 x 155 mm (sources in examples) |
 | `heightMm` | front, back, withCaps | side views only; else spec | spec sheets often give one height without saying where (G915 22 mm, Model M 30 mm / 58 mm with feet) |
 | `typingAngleDeg` | deg | side views; else spec | Q1 Max: feet 2.4 mm and 5.2 degrees (Keychron, via search summary) |
@@ -316,8 +379,8 @@ Families: `mx` (and clones), `hall-effect`, `optical`, `topre`, `alps`, `bucklin
 | `cornerRadiusMm` | mm | measured | |
 | `mount` | tray, top, bottom, sandwich, gasket, leaf-spring, o-ring, plateless, integrated-plate | **never** | definitions agree only loosely across vendor blogs ([MonsGeek guide](https://www.monsgeek.com/kx2v), [Akko](https://akkogear.eu/blogs/news/keyboard-mounting-style)); spec-only |
 | `weightG` | g | never | spec-only |
-| `features.controls` | knob, roller, button, slider, touch-bar, trackpoint, trackball, touchpad at (x, y) u | yes | a knob in a key slot is a key with `kind: encoder` (VIA's `e0`) |
-| `features.screen` | rect in u | yes | Corne OLED, LCD 75% boards |
+| `features.controls` | knob, roller, dial, button, slider, touch-bar, touch-strip, trackpoint, trackball, touchpad, joystick, thumbstick, dpad, scroll-wheel, fingerprint-reader, toggle-switch, lever, crank at (x, y, w, h, r) u or a pose, on any body, with `count` | yes | a knob in a key slot is a key with `kind: encoder` (VIA's `e0`) |
+| `features.screens` | list; kind, rect in u or pose, body, place (inset, raised, under-cover, lid, fold-up) | yes | Corne OLEDs per half, a laptop's lid, Logitech G19's fold-up LCD; the draft's single `screen` is replaced |
 | `features.badge` | position, colour | yes | |
 | `features.lighting` | none / single-colour / rgb, `litInPhoto`, underglow, side-strip, logo, indicators | only when lit | render should match the photo's lit state |
 | `features.connector` | usb-c, usb-micro, usb-mini, fixed-cable, sdl, ps2, din, wireless-only, trrs; edge; offset | cable exit often visible | Model M: SDL socket on older cases ([IBM Enhanced Keyboard](https://deskthority.net/wiki/IBM_Enhanced_Keyboard)) |
@@ -409,9 +472,9 @@ cited)*:
    or own measurements of physical caps before the builder claims accuracy.
 2. **Row numbering per profile**: store the set's label (`profileRow`) and keep a per-profile
    default map; the map itself needs sources (GMK's R1, 1, 2, 3, 4, 4|5 is the only one found).
-3. **Contoured and tented boards** (Kinesis Advantage, Dactyl, tented splits): keyboard/1 has no
-   per-key z or key-well model; recorded in `approximations`. A keyboard/2 might add per-key
-   `z`/tilt.
+3. ~~Contoured and tented boards~~: resolved by the revision (bodies, clusters, key surfaces,
+   per-key pose). Still open: the readers' ability to fill them from a photo, and sourced
+   curvature numbers for commercial boards (only the Dactyl generator's are cited).
 4. **Legend tables**: only Swedish was read in full; Norwegian/Danish positions beyond C10/C11/
    D11/E00 and the combined "NR" placement conventions per maker need a source pass.
 5. **Should `size` stay coarse?** 64/66/68 all map to `65`, 1800/98 to `96`; the exact variant
@@ -423,6 +486,88 @@ cited)*:
 8. **Colours**: whether gold colours are taken from a white-balanced photo or from the
    manufacturer's colour name needs deciding (the examples use illustrative hex values,
    marked `assumed`).
+
+---
+
+## 13. Revision of 2026-10-29: every keyboard
+
+### How it was tested
+
+`description/corpus/` holds 136 real keyboards, one minimal `keyboard/1` instance each (required
+fields plus what stresses the schema, `detail: structure`): 28 sizes and form factors, 18 layout
+standards and languages, 26 ergonomic, split and one-handed, 9 custom, 12 laptops, chiclet and
+tablet keyboards, 20 vintage, terminal and home-computer boards, 17 gaming and pointing-device
+boards, 6 special-purpose (steno, POS, roll-up, phone). `corpus/README.md` lists each with what it
+stresses and gap codes for what the draft could not say. 102 of the 136 hit at least one gap; 34
+are baselines that show the common case stayed small. Run against the draft schema with dummy
+colours filled in, 110 of the 136 files are rejected (a few only for small additions such as a
+control's label or a product's year); the others were expressible only lossily, through notes or
+`approximations`.
+
+### What the draft could not say, grouped
+
+- **Pieces** (A): only two halves; no separate numpad, palm rest, lid, stand, key guard or skin;
+  no hinges or magnets; tent only as a flagged approximation.
+- **3D** (B): no key wells, per-key height or tilt, cluster poses, or keys on another face.
+- **Shapes and ranges** (C): no round, oval or polygon keys; ISO / big-ass Enter only as numbers;
+  200 keys, 12u width and 25 mm pitch limits.
+- **Kinds and switches** (D): no multi-way keys, display keys, touch keys, sensor keys, per-key
+  switches or analog flag.
+- **Keycaps** (E): no per-key profile or height, no cap construction, no typewriter/rubber/HiPro.
+- **Legends** (F): a closed language list, one script per cap, no printed arrangements, no fourth
+  level or front-left/right positions, nothing on the case, no pictograms.
+- **Layout vocabulary** (G): no size beyond 100% or below 40%, no block list, missing variant
+  values (JIS/KS rows, left/right F-blocks, split and half-height arrows, detached numpad), no
+  'other' standard, no way to patch a named layout.
+- **Controls and screens** (H): few control kinds, one screen, no sizes, counts or bodies.
+- **Case** (I): side profile mixed into the outline, few materials, no flexible bodies, nothing
+  integrated, no external geometry.
+- **Form** (J): no laptop/computer/handheld/device integration, one-handed, chorded or steno.
+- Every structure-only record also had to invent colours and a keycap profile (now `detail`).
+
+### What changed
+
+Top level: `detail`, `bodies[]`, `clusters[]`, `keysMode`. `form`: sizes `full-plus`, `30`;
+arrangements `finger-cluster`, `freeform`; split `modular`; heights `high`, `flat`; `blocks`,
+`integration`, `hands`, `entry`; keyCount up to 512. `split`: nullable numbers, more join kinds.
+`layout`: standard `other`, `zmk:` refs, the variant values above, pitch 5-80 mm. Keys: `shape`,
+`polygon`, kinds, `ways`, `id`/`at`/`remove`, `body`, `cluster`, `pose`, per-key profile, height,
+material, construction, switch, sensor, display, geometryRef, light colour; wider ranges. Legends:
+`altgrShift`, `glyphs[]`. Keycaps: BCP 47 languages, `languages`, `printedLayouts`, `profileName`,
+`profileGeometry` (replaces `rowHeightsMm`), `construction`, more materials, dishes and methods.
+Switches: more families, `analog`, a shared `switch` definition used per key. Case: a `shell`
+definition shared by the case and every body, with `sideProfile`, `sideProfileMm`, `rigidity`,
+`geometryRef`, more materials, `keyExposure: framed`, nullable measurements, `integrates`.
+Features: `controls[]` with sizes, counts, bodies and poses; `screens[]` replaces `screen`;
+more feet, lighting and extras. Required colours moved under `detail: full` (the default), so a
+reader's output is still checked for them. The six examples were updated: Model M's `wedge`
+became `sideProfile` and its two-piece caps `keycaps.construction`; Corne's `screen` became
+`screens[]` and its thumb-rotation approximation a provenance note.
+
+`description/validate.py` now checks examples/, corpus/ (must pass), invalid/ (13 instances that
+must be rejected: missing form, colours missing in a full description, a non-BCP 47 language, a
+zero-width key, a polygon key without a polygon, a multi-way key without directions, a colour
+name, a split board without halves, a patch without a ref, a key on an unknown body, a wrong key
+count, a cluster with no keys, `wedge` as an outline) and keycap-profiles.json, plus cross-field
+rules the schema cannot express (ids and references, key positions, patch matching, key count,
+provenance pointers).
+
+### What is still lossy, and why
+
+`approximations` is kept only for what the schema cannot say even in principle from parameters:
+
+- `freeform-surface`: sculpted case or cap surfaces beyond an outline polygon, a side profile and
+  key surfaces (the exact bowl of a Kinesis Advantage, a Microsoft Natural's wave). Expressible
+  only by a `geometryRef` to a real model; a photo does not give one.
+- `artisan-keycaps`: sculpted one-off caps, same reason.
+- `printed-artwork`: images on caps or case; colours per key are kept, pictures are not.
+- `flexible-shape`: how a roll-up or fabric keyboard happens to lie.
+- `visible-internals`: PCB, plate and switches through clear or open cases.
+- `cable-routing` and `wear` (shine, worn legends, yellowing gradients).
+
+Data gaps are not schema gaps: many corpus values are null (tent angles, curvature, pitches of
+BigKeys and phone keyboards, control sizes) because no source was found; the fields exist.
+Projected (laser) and on-screen keyboards are out of scope: they have no physical keys.
 
 ---
 
@@ -455,3 +600,11 @@ cited)*:
 - Mounting styles (secondary): https://www.monsgeek.com/kx2v ; https://akkogear.eu/blogs/news/keyboard-mounting-style
 - Nordic overview (secondary): https://monsgeek.eu/blogs/guide/what-is-the-nordic-keyboard-layout-everything-you-need-to-know
 - Wooting: https://wooting.io/product/lekker-switch-l60-v2 ; Alice/Arisu naming: https://www.keebtalk.com/t/arisu-alice-layout-catchall/12440?page=8
+- Revision sources: KLE presets and samples (big-ass Enter, Kinesis Advantage, ErgoDox, Atreus,
+  Leopold FC660m, Symbolics Space-cadet) https://github.com/ijprest/keyboard-layout-editor/blob/master/layouts.json ;
+  KeyV2 pinned https://github.com/rsheldiii/KeyV2/tree/19f0d2faadd4949634c93f38d1a66869d29e8f43/src/key_profiles ;
+  Dactyl Manuform generator https://github.com/abstracthat/dactyl-manuform/blob/ed2da9d115eff3807134ab54372112e1ca8f9780/src/dactyl_keyboard/dactyl.clj ;
+  CharaChorder One https://docs.charachorder.com/CharaChorder%20One.html ;
+  Optimus Maximus https://en.wikipedia.org/wiki/Optimus_Maximus_keyboard ;
+  stepped Caps Lock on Cherry boards (forum) https://deskthority.net/viewtopic.php?p=80480 ;
+  QMK community layouts https://github.com/qmk/qmk_firmware/tree/master/layouts/default

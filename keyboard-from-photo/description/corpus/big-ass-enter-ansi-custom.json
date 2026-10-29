@@ -1,0 +1,56 @@
+{
+ "schema": "keyboard/1",
+ "id": "big-ass-enter-ansi-custom",
+ "name": "Cherry G80-1000-style ANSI with big-ass Enter (as the KLE preset)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": null,
+  "model": null
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "kle:preset/ANSI%20104%20(big-ass%20enter)",
+  "enter": "big-ass"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "at": [
+    13.5,
+    2.5
+   ],
+   "w": 1.5,
+   "h": 2,
+   "shape": "big-ass-enter",
+   "role": "modifier",
+   "legend": {
+    "main": "Enter"
+   }
+  }
+ ],
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/ref": {
+   "source": "spec",
+   "ref": "https://github.com/ijprest/keyboard-layout-editor/blob/master/layouts.json",
+   "note": "KLE preset 'ANSI 104 (big-ass enter)': w 1.5 h 2 w2 2.25 h2 1 x2 -0.75 y2 1"
+  },
+  "/keys/0": {
+   "source": "spec",
+   "ref": "https://github.com/ijprest/keyboard-layout-editor/blob/master/layouts.json"
+  }
+ },
+ "notes": "Stresses: the big-ass Enter by name on an otherwise standard 104-key layout. Draft could not say: named key shapes (ISO / big-ass Enter, stepped) without coordinates. Product left unnamed: the preset stands for the class of boards with this Enter."
+}

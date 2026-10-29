@@ -1,0 +1,136 @@
+{
+ "schema": "keyboard/1",
+ "id": "kinesis-advantage2-dual-legend",
+ "name": "Kinesis Advantage2, QWERTY/Dvorak dual legends",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Kinesis",
+  "model": "Advantage2"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "contoured",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "clusters": [
+  {
+   "id": "function-row",
+   "role": "function",
+   "match": {
+    "role": "function"
+   },
+   "surface": {
+    "kind": "flat"
+   }
+  },
+  {
+   "id": "left-thumb",
+   "role": "thumb",
+   "match": {
+    "side": "left",
+    "role": "thumb"
+   },
+   "pose": {
+    "zMm": null,
+    "pitchDeg": null
+   }
+  },
+  {
+   "id": "right-thumb",
+   "role": "thumb",
+   "match": {
+    "side": "right",
+    "role": "thumb"
+   },
+   "pose": {
+    "zMm": null,
+    "pitchDeg": null
+   }
+  },
+  {
+   "id": "left-well",
+   "role": "main",
+   "match": {
+    "side": "left"
+   },
+   "surface": {
+    "kind": "well",
+    "columnCurvatureDeg": null,
+    "rowCurvatureDeg": null
+   }
+  },
+  {
+   "id": "right-well",
+   "role": "main",
+   "match": {
+    "side": "right"
+   },
+   "surface": {
+    "kind": "well",
+    "columnCurvatureDeg": null,
+    "rowCurvatureDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "kle:preset/Kinesis%20Advantage",
+  "functionRow": "half-height",
+  "arrows": "split",
+  "bottomRow": "thumb-cluster"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "at": [
+    0,
+    0
+   ],
+   "profile": "flat",
+   "switch": {
+    "family": "membrane"
+   },
+   "role": "function"
+  }
+ ],
+ "keycaps": {
+  "legends": {
+   "language": "en-US",
+   "printedLayouts": [
+    "qwerty",
+    "dvorak"
+   ]
+  }
+ },
+ "switches": {
+  "family": "mx"
+ },
+ "case": {
+  "outline": "contoured",
+  "sideProfile": "bowl"
+ },
+ "approximations": [
+  "freeform-surface"
+ ],
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/ref": {
+   "source": "spec",
+   "ref": "https://github.com/ijprest/keyboard-layout-editor/blob/master/layouts.json",
+   "note": "KLE preset 'Kinesis Advantage': F-keys 0.675u x 0.85u"
+  },
+  "/keys/0/switch": {
+   "source": "assumed",
+   "confidence": 0.6,
+   "note": "rubber-dome F-row; only the first F-key (Esc) is patched here, the rest follow the same way"
+  }
+ },
+ "notes": "Stresses: one case with two key wells, two thumb clusters, a row of small rubber-dome F-keys and caps printed with two arrangements. Draft could not say: key wells and curved or arced key surfaces; clusters of keys with their own pose (thumb clusters, finger clusters, tilting modules, angled halves); a different switch on some keys; mixed profiles or per-key cap height; printed letter arrangements (Dvorak, Colemak, steno, alphabetical, kana input); layout variant values the draft lacked (JIS/KS bottom rows, half-height or left F-keys, split or half-height arrows, left nav block, detached numpad, vertical Enter); changing a few keys of a named layout without listing every key (patch); a side profile apart from the outline (wedge, curved, bowl, dome). Still lossy: the exact bowl of the case (freeform-surface) unless a geometryRef is found."
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "keyboard/1",
+ "id": "zsa-voyager",
+ "name": "ZSA Voyager",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "ZSA",
+  "model": "Voyager"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "column-stagger",
+  "split": "split",
+  "height": "low-profile"
+ },
+ "split": {
+  "mirrored": true,
+  "connected": "cable"
+ },
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:zsa-voyager",
+  "bottomRow": "thumb-cluster"
+ },
+ "switches": {
+  "family": "choc-v1"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a low-profile column-staggered split: draft-expressible baseline for splits. Draft could not say: nothing beyond required colours (baseline)."
+}

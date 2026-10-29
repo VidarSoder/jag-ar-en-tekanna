@@ -1,0 +1,55 @@
+{
+ "schema": "keyboard/1",
+ "id": "splitkb-kyria",
+ "name": "splitkb Kyria",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "splitkb",
+  "model": "Kyria"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "column-stagger",
+  "split": "split",
+  "height": "standard"
+ },
+ "split": {
+  "mirrored": true,
+  "connected": "cable"
+ },
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:kyria",
+  "bottomRow": "thumb-cluster"
+ },
+ "features": {
+  "screens": [
+   {
+    "kind": "oled",
+    "body": "left"
+   },
+   {
+    "kind": "oled",
+    "body": "right"
+   }
+  ],
+  "controls": [
+   {
+    "kind": "knob",
+    "body": "left"
+   },
+   {
+    "kind": "knob",
+    "body": "right"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a split board with an OLED and an encoder on each half and rotated thumb keys. Draft could not say: several screens, or screens on another piece (lid, fold-up panel, dock)."
+}

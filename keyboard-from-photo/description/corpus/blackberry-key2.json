@@ -1,0 +1,57 @@
+{
+ "schema": "keyboard/1",
+ "id": "blackberry-key2",
+ "name": "BlackBerry KEY2 (phone keyboard)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "BlackBerry",
+  "model": "KEY2"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "chiclet",
+  "integration": "handheld"
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:blackberry-key2",
+  "pitchMm": {
+   "x": 19.05,
+   "y": 19.05
+  }
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "touchpad",
+    "label": "capacitive key surface",
+    "x": 5,
+    "y": 1.5,
+    "w": 10,
+    "h": 3
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/pitchMm": {
+   "source": "assumed",
+   "confidence": 0.1,
+   "note": "placeholder: the real pitch is far smaller and not sourced"
+  },
+  "/features/controls/0": {
+   "source": "assumed",
+   "confidence": 0.3,
+   "note": "covers the key area; extent illustrative"
+  }
+ },
+ "notes": "Stresses: a tiny handheld keyboard whose key surface is also a touchpad; keys separated by metal frets. Draft could not say: coordinates, sizes or key counts beyond the draft's ranges, or a pitch far from 19 mm; controls with a size, a count or on another piece; integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

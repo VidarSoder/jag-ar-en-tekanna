@@ -1,0 +1,20 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:75_ansi"
+ },
+ "keycaps": {
+  "legends": {
+   "language": "swedish"
+  }
+ },
+ "notes": "Must be rejected: legend language must be a BCP 47 tag or a special value."
+}

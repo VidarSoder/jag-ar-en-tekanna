@@ -1,0 +1,77 @@
+{
+ "schema": "keyboard/1",
+ "id": "stenograph-luminex-ii",
+ "name": "Stenograph Luminex II (steno writer)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Stenograph",
+  "model": "Luminex II"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "ortholinear",
+  "split": "modular",
+  "height": "standard",
+  "integration": "device",
+  "entry": "steno",
+  "blocks": [
+   "steno"
+  ]
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "tripod",
+   "role": "stand",
+   "attachment": {
+    "to": "main",
+    "kind": "screw"
+   }
+  },
+  {
+   "id": "display",
+   "role": "screen",
+   "attachment": {
+    "to": "main",
+    "kind": "hinged",
+    "openDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:stenograph-luminex-ii",
+  "enter": "none"
+ },
+ "keycaps": {
+  "legends": {
+   "language": "en-US",
+   "printedLayouts": [
+    "steno"
+   ]
+  }
+ },
+ "features": {
+  "screens": [
+   {
+    "body": "display",
+    "kind": "lcd",
+    "touch": null
+   }
+  ],
+  "feet": {
+   "kind": "tripod"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a steno writer: chord rows of steno keys on a machine on a tripod, with a tilting screen. Draft could not say: more than two pieces, or pieces other than left/right halves; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; printed letter arrangements (Dvorak, Colemak, steno, alphabetical, kana input); several screens, or screens on another piece (lid, fold-up panel, dock); integration in another device (laptop, computer, tablet cover, handheld, machine); chorded or steno entry."
+}

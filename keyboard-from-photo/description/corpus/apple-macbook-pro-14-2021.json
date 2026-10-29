@@ -1,0 +1,101 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-macbook-pro-14-2021",
+ "name": "Apple MacBook Pro 14-inch (2021)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "MacBook Pro 14-inch",
+  "year": 2021
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "chiclet",
+  "integration": "laptop"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main",
+   "shell": {
+    "material": "aluminium",
+    "keyExposure": "framed"
+   }
+  },
+  {
+   "id": "lid",
+   "role": "lid",
+   "attachment": {
+    "to": "main",
+    "kind": "hinged",
+    "openDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:macbook-pro-14-2021-ansi",
+  "functionRow": "flush",
+  "arrows": "inverted-t-half-height",
+  "navCluster": "none"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "id": "touch-id",
+   "x": 14,
+   "y": 0,
+   "sensor": "fingerprint",
+   "role": "system"
+  }
+ ],
+ "keycaps": {
+  "profile": "chiclet"
+ },
+ "switches": {
+  "family": "scissor"
+ },
+ "case": {
+  "integrates": [
+   "computer",
+   "battery",
+   "speakers"
+  ]
+ },
+ "features": {
+  "screens": [
+   {
+    "body": "lid",
+    "kind": "lcd",
+    "place": "lid",
+    "diagonalMm": null
+   }
+  ],
+  "controls": [
+   {
+    "kind": "touchpad",
+    "label": "Force Touch trackpad"
+   }
+  ],
+  "extras": [
+   "speakers"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys/0": {
+   "source": "assumed",
+   "confidence": 0.5,
+   "note": "top-right key; position illustrative pending a sourced layout"
+  }
+ },
+ "notes": "Stresses: a laptop: keyboard deck and hinged lid with the screen, Touch ID in the top-right key, half-height arrows, a large touchpad. Draft could not say: hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; a sensor in a key (Touch ID); layout variant values the draft lacked (JIS/KS bottom rows, half-height or left F-keys, split or half-height arrows, left nav block, detached numpad, vertical Enter); several screens, or screens on another piece (lid, fold-up panel, dock); integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

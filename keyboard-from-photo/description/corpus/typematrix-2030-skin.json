@@ -1,0 +1,67 @@
+{
+ "schema": "keyboard/1",
+ "id": "typematrix-2030-skin",
+ "name": "TypeMatrix 2030 with a Colemak skin",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "TypeMatrix",
+  "model": "2030"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "ortholinear",
+  "split": "modular",
+  "height": "standard"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "skin",
+   "role": "skin",
+   "attachment": {
+    "to": "main",
+    "kind": "flexible"
+   },
+   "shell": {
+    "material": "silicone",
+    "rigidity": "flexible"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:typematrix-2030",
+  "enter": "vertical"
+ },
+ "keycaps": {
+  "legends": {
+   "language": "en-US",
+   "printedLayouts": [
+    "colemak",
+    "qwerty"
+   ]
+  }
+ },
+ "features": {
+  "extras": [
+   "skin"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/enter": {
+   "source": "assumed",
+   "confidence": 0.5
+  }
+ },
+ "notes": "Stresses: a straight-column board with Enter and Backspace in the middle and a silicone skin carrying its own (Colemak) legends. Draft could not say: more than two pieces, or pieces other than left/right halves; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; printed letter arrangements (Dvorak, Colemak, steno, alphabetical, kana input); a layout standard of its own ('other')."
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "keyboard/1",
+ "id": "filco-majestouch-2-tkl-ansi",
+ "name": "Filco Majestouch-2 TKL, ANSI",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Diatec",
+  "model": "Majestouch-2 TKL",
+  "variant": "ANSI"
+ },
+ "form": {
+  "size": "tkl",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:tkl_ansi",
+  "enter": "ansi",
+  "functionRow": "gapped",
+  "navCluster": "full",
+  "numpad": "none"
+ },
+ "switches": {
+  "family": "mx"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: the plain TKL baseline: a reader's core fields and a QMK community layout are enough. Draft could not say: nothing beyond required colours (baseline)."
+}

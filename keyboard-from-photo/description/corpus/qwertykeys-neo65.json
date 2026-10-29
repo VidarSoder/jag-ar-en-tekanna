@@ -1,0 +1,30 @@
+{
+ "schema": "keyboard/1",
+ "id": "qwertykeys-neo65",
+ "name": "Qwertykeys Neo65 (65%)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Qwertykeys",
+  "model": "Neo65"
+ },
+ "form": {
+  "size": "65",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:65_ansi_blocker",
+  "functionRow": "none",
+  "navCluster": "column"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: 65% baseline. Draft could not say: nothing beyond required colours (baseline)."
+}

@@ -1,0 +1,237 @@
+{
+ "schema": "keyboard/1",
+ "id": "datahand-professional-ii",
+ "name": "DataHand Professional II",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "DataHand Systems",
+  "model": "Professional II"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "finger-cluster",
+  "split": "split",
+  "height": "standard"
+ },
+ "split": {
+  "connected": "cable"
+ },
+ "clusters": [
+  {
+   "id": "left-index",
+   "body": "left",
+   "role": "finger",
+   "finger": "index"
+  },
+  {
+   "id": "left-middle",
+   "body": "left",
+   "role": "finger",
+   "finger": "middle"
+  },
+  {
+   "id": "left-ring",
+   "body": "left",
+   "role": "finger",
+   "finger": "ring"
+  },
+  {
+   "id": "left-pinky",
+   "body": "left",
+   "role": "finger",
+   "finger": "pinky"
+  },
+  {
+   "id": "right-index",
+   "body": "right",
+   "role": "finger",
+   "finger": "index"
+  },
+  {
+   "id": "right-middle",
+   "body": "right",
+   "role": "finger",
+   "finger": "middle"
+  },
+  {
+   "id": "right-ring",
+   "body": "right",
+   "role": "finger",
+   "finger": "ring"
+  },
+  {
+   "id": "right-pinky",
+   "body": "right",
+   "role": "finger",
+   "finger": "pinky"
+  },
+  {
+   "id": "left-thumb",
+   "body": "left",
+   "role": "thumb",
+   "finger": "thumb",
+   "match": {
+    "role": "thumb"
+   }
+  },
+  {
+   "id": "right-thumb",
+   "body": "right",
+   "role": "thumb",
+   "finger": "thumb",
+   "match": {
+    "role": "thumb"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:datahand"
+ },
+ "keys": [
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "left-index",
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "left-middle",
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "left-ring",
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "left-pinky",
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "right-index",
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "right-middle",
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "right-ring",
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "right-pinky",
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  }
+ ],
+ "switches": {
+  "family": "multiway"
+ },
+ "features": {
+  "extras": [
+   "wrist-rest"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: two units with a well of five-way switches under each fingertip and a thumb cluster, palm rest moulded in. Draft could not say: clusters of keys with their own pose (thumb clusters, finger clusters, tilting modules, angled halves); multi-directional keys; arrangement values the draft lacked (finger-cluster, freeform)."
+}

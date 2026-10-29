@@ -1,0 +1,294 @@
+{
+ "schema": "keyboard/1",
+ "id": "svalboard-lightly",
+ "name": "Svalboard Lightly",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Svalboard",
+  "model": "Lightly"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "finger-cluster",
+  "split": "split",
+  "height": "standard"
+ },
+ "split": {
+  "connected": "cable"
+ },
+ "clusters": [
+  {
+   "id": "left-index",
+   "body": "left",
+   "role": "finger",
+   "finger": "index",
+   "adjustable": true,
+   "pose": {
+    "xMm": null,
+    "yMm": null,
+    "zMm": null,
+    "pitchDeg": null
+   }
+  },
+  {
+   "id": "left-middle",
+   "body": "left",
+   "role": "finger",
+   "finger": "middle",
+   "adjustable": true,
+   "pose": {
+    "xMm": null,
+    "yMm": null,
+    "zMm": null,
+    "pitchDeg": null
+   }
+  },
+  {
+   "id": "left-ring",
+   "body": "left",
+   "role": "finger",
+   "finger": "ring",
+   "adjustable": true,
+   "pose": {
+    "xMm": null,
+    "yMm": null,
+    "zMm": null,
+    "pitchDeg": null
+   }
+  },
+  {
+   "id": "left-pinky",
+   "body": "left",
+   "role": "finger",
+   "finger": "pinky",
+   "adjustable": true,
+   "pose": {
+    "xMm": null,
+    "yMm": null,
+    "zMm": null,
+    "pitchDeg": null
+   }
+  },
+  {
+   "id": "right-index",
+   "body": "right",
+   "role": "finger",
+   "finger": "index",
+   "adjustable": true,
+   "pose": {
+    "xMm": null,
+    "yMm": null,
+    "zMm": null,
+    "pitchDeg": null
+   }
+  },
+  {
+   "id": "right-middle",
+   "body": "right",
+   "role": "finger",
+   "finger": "middle",
+   "adjustable": true,
+   "pose": {
+    "xMm": null,
+    "yMm": null,
+    "zMm": null,
+    "pitchDeg": null
+   }
+  },
+  {
+   "id": "right-ring",
+   "body": "right",
+   "role": "finger",
+   "finger": "ring",
+   "adjustable": true,
+   "pose": {
+    "xMm": null,
+    "yMm": null,
+    "zMm": null,
+    "pitchDeg": null
+   }
+  },
+  {
+   "id": "right-pinky",
+   "body": "right",
+   "role": "finger",
+   "finger": "pinky",
+   "adjustable": true,
+   "pose": {
+    "xMm": null,
+    "yMm": null,
+    "zMm": null,
+    "pitchDeg": null
+   }
+  },
+  {
+   "id": "left-thumb",
+   "body": "left",
+   "role": "thumb",
+   "finger": "thumb",
+   "adjustable": true,
+   "match": {
+    "role": "thumb"
+   }
+  },
+  {
+   "id": "right-thumb",
+   "body": "right",
+   "role": "thumb",
+   "finger": "thumb",
+   "adjustable": true,
+   "match": {
+    "role": "thumb"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:svalboard"
+ },
+ "keys": [
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "left-index",
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "left-middle",
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "left-ring",
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "left-pinky",
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "right-index",
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "right-middle",
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "right-ring",
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "cluster": "right-pinky",
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  }
+ ],
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys": {
+   "source": "assumed",
+   "confidence": 0.5,
+   "note": "one five-way finger key per finger cluster; thumb cluster keys left out of this minimal record"
+  }
+ },
+ "notes": "Stresses: finger clusters of five-way keys on adjustable arms, plus thumb clusters. Draft could not say: tent, tilt or placement per piece that the builder builds (draft: tentDeg on symmetric halves only, flagged approximate); clusters of keys with their own pose (thumb clusters, finger clusters, tilting modules, angled halves); multi-directional keys; arrangement values the draft lacked (finger-cluster, freeform)."
+}

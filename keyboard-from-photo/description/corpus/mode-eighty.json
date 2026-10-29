@@ -1,0 +1,28 @@
+{
+ "schema": "keyboard/1",
+ "id": "mode-eighty",
+ "name": "Mode Eighty (TKL with F13)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Mode Designs",
+  "model": "Eighty"
+ },
+ "form": {
+  "size": "tkl",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:tkl_f13_ansi"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: TKL with an F13 key in the F-row (QMK tkl_f13 family). Draft could not say: nothing beyond required colours (baseline)."
+}

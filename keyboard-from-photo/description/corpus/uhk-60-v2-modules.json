@@ -1,0 +1,106 @@
+{
+ "schema": "keyboard/1",
+ "id": "uhk-60-v2-modules",
+ "name": "Ultimate Hacking Keyboard 60 v2 with modules",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Ultimate Gadget Laboratories",
+  "model": "UHK 60 v2"
+ },
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "standard"
+ },
+ "bodies": [
+  {
+   "id": "left",
+   "role": "left"
+  },
+  {
+   "id": "right",
+   "role": "right",
+   "attachment": {
+    "to": "left",
+    "kind": "magnetic"
+   }
+  },
+  {
+   "id": "key-cluster",
+   "role": "key-module",
+   "attachment": {
+    "to": "left",
+    "kind": "clip"
+   }
+  },
+  {
+   "id": "trackball",
+   "role": "pointing-module",
+   "attachment": {
+    "to": "right",
+    "kind": "clip"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "iso",
+  "ref": "catalog:uhk-60-v2-iso"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "id": "cluster-1",
+   "body": "key-cluster",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "id": "cluster-2",
+   "body": "key-cluster",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "id": "cluster-3",
+   "body": "key-cluster",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  }
+ ],
+ "features": {
+  "controls": [
+   {
+    "kind": "trackball",
+    "body": "key-cluster",
+    "diameterMm": null
+   },
+   {
+    "kind": "trackball",
+    "body": "trackball",
+    "diameterMm": null
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys": {
+   "source": "assumed",
+   "confidence": 0.5,
+   "note": "the key cluster module's three keys; places unknown"
+  }
+ },
+ "notes": "Stresses: a split board with clip-on modules: a key cluster with a mini trackball and a right-side trackball module. Draft could not say: more than two pieces, or pieces other than left/right halves; hinged, magnetic or detachable joins between pieces; controls with a size, a count or on another piece."
+}

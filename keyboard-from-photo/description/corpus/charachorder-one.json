@@ -1,0 +1,344 @@
+{
+ "schema": "keyboard/1",
+ "id": "charachorder-one",
+ "name": "CharaChorder One",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "CharaChorder",
+  "model": "One",
+  "url": "https://docs.charachorder.com/CharaChorder%20One.html"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "finger-cluster",
+  "split": "modular",
+  "height": "standard",
+  "entry": "chorded",
+  "keyCount": 18
+ },
+ "bodies": [
+  {
+   "id": "left",
+   "role": "left",
+   "shell": {
+    "sideProfile": "dome"
+   }
+  },
+  {
+   "id": "right",
+   "role": "right",
+   "shell": {
+    "sideProfile": "dome"
+   }
+  },
+  {
+   "id": "bar",
+   "role": "bridge",
+   "attachment": {
+    "to": "left",
+    "kind": "screw"
+   },
+   "shell": {
+    "material": "aluminium"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:charachorder-one"
+ },
+ "keys": [
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "left",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "kind": "multiway",
+   "ways": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "press"
+   ],
+   "body": "right",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  }
+ ],
+ "switches": {
+  "family": "multiway"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/bodies": {
+   "source": "spec",
+   "ref": "https://docs.charachorder.com/CharaChorder%20One.html",
+   "note": "'two halves with 9, 5-way switches each, held together by a machined aluminum center bar'; dome-shaped shells"
+  },
+  "/keys": {
+   "source": "spec",
+   "ref": "https://docs.charachorder.com/CharaChorder%20One.html"
+  }
+ },
+ "notes": "Stresses: two dome-shaped halves joined by a machined aluminium bar, each with nine five-way switches; chorded entry. Draft could not say: more than two pieces, or pieces other than left/right halves; multi-directional keys; a side profile apart from the outline (wedge, curved, bowl, dome); chorded or steno entry; arrangement values the draft lacked (finger-cluster, freeform)."
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "keyboard/1",
+ "id": "stenokeyboards-uni-v4",
+ "name": "StenoKeyboards Uni v4",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "StenoKeyboards",
+  "model": "Uni",
+  "variant": "v4"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "ortholinear",
+  "split": "unibody",
+  "height": "standard",
+  "entry": "steno",
+  "blocks": [
+   "steno"
+  ]
+ },
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:stenokeyboards-uni-v4",
+  "enter": "none"
+ },
+ "keycaps": {
+  "legends": {
+   "language": "en-US",
+   "printedLayouts": [
+    "steno"
+   ]
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a small unibody steno board. Draft could not say: printed letter arrangements (Dvorak, Colemak, steno, alphabetical, kana input); chorded or steno entry."
+}

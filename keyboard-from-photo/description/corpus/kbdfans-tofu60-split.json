@@ -1,0 +1,30 @@
+{
+ "schema": "keyboard/1",
+ "id": "kbdfans-tofu60-split",
+ "name": "KBDfans Tofu60, split Backspace and right Shift",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "KBDfans",
+  "model": "Tofu60"
+ },
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:60_ansi_split_bs_rshift",
+  "backspace": "split",
+  "rightShift": "split"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: 60% with split Backspace and split right Shift picked from a QMK variant layout. Draft could not say: nothing beyond required colours (baseline)."
+}

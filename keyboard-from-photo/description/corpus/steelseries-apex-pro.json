@@ -1,0 +1,62 @@
+{
+ "schema": "keyboard/1",
+ "id": "steelseries-apex-pro",
+ "name": "SteelSeries Apex Pro",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "SteelSeries",
+  "model": "Apex Pro"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "standard"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "rest",
+   "role": "palm-rest",
+   "attachment": {
+    "to": "main",
+    "kind": "magnetic"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:fullsize_ansi"
+ },
+ "switches": {
+  "family": "hall-effect",
+  "analog": true
+ },
+ "features": {
+  "screens": [
+   {
+    "kind": "oled"
+   }
+  ],
+  "controls": [
+   {
+    "kind": "roller"
+   },
+   {
+    "kind": "button",
+    "label": "media"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: Hall-effect switches, an OLED panel, a roller and a magnetic wrist rest. Draft could not say: hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; analog (Hall effect, analog optical) switches."
+}

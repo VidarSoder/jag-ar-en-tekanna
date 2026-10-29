@@ -1,0 +1,194 @@
+{
+ "schema": "keyboard/1",
+ "id": "elgato-stream-deck-mk2",
+ "name": "Elgato Stream Deck MK.2",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Elgato",
+  "model": "Stream Deck MK.2"
+ },
+ "form": {
+  "size": "macropad",
+  "arrangement": "ortholinear",
+  "split": "unibody",
+  "height": "standard",
+  "keyCount": 15
+ },
+ "layout": {
+  "standard": "none",
+  "enter": "none"
+ },
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "display": {
+    "kind": "lcd",
+    "colourDisplay": true,
+    "resolutionPx": null
+   },
+   "construction": "display"
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "display": {
+    "kind": "lcd",
+    "colourDisplay": true,
+    "resolutionPx": null
+   },
+   "construction": "display"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "display": {
+    "kind": "lcd",
+    "colourDisplay": true,
+    "resolutionPx": null
+   },
+   "construction": "display"
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "display": {
+    "kind": "lcd",
+    "colourDisplay": true,
+    "resolutionPx": null
+   },
+   "construction": "display"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "display": {
+    "kind": "lcd",
+    "colourDisplay": true,
+    "resolutionPx": null
+   },
+   "construction": "display"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "display": {
+    "kind": "lcd",
+    "colourDisplay": true,
+    "resolutionPx": null
+   },
+   "construction": "display"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "display": {
+    "kind": "lcd",
+    "colourDisplay": true,
+    "resolutionPx": null
+   },
+   "construction": "display"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "display": {
+    "kind": "lcd",
+    "colourDisplay": true,
+    "resolutionPx": null
+   },
+   "construction": "display"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "display": {
+    "kind": "lcd",
+    "colourDisplay": true,
+    "resolutionPx": null
+   },
+   "construction": "display"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "display": {
+    "kind": "lcd",
+    "colourDisplay": true,
+    "resolutionPx": null
+   },
+   "construction": "display"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "display": {
+    "kind": "lcd",
+    "colourDisplay": true,
+    "resolutionPx": null
+   },
+   "construction": "display"
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "display": {
+    "kind": "lcd",
+    "colourDisplay": true,
+    "resolutionPx": null
+   },
+   "construction": "display"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "display": {
+    "kind": "lcd",
+    "colourDisplay": true,
+    "resolutionPx": null
+   },
+   "construction": "display"
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "display": {
+    "kind": "lcd",
+    "colourDisplay": true,
+    "resolutionPx": null
+   },
+   "construction": "display"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "display": {
+    "kind": "lcd",
+    "colourDisplay": true,
+    "resolutionPx": null
+   },
+   "construction": "display"
+  }
+ ],
+ "keycaps": {
+  "construction": "display",
+  "legends": {
+   "language": "blank"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys": {
+   "source": "assumed",
+   "confidence": 0.7,
+   "note": "3 x 5 grid of LCD keys; the grid is topological, pitch not sourced (not 19.05 mm)"
+  }
+ },
+ "notes": "Stresses: a macropad whose 15 keys are LCD screens under clear caps. Draft could not say: keys with a display; cap construction (two-piece cover, relegendable, display, moulded sheet, typewriter rim)."
+}

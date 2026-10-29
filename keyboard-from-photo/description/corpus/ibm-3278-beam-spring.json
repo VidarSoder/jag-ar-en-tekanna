@@ -1,0 +1,35 @@
+{
+ "schema": "keyboard/1",
+ "id": "ibm-3278-beam-spring",
+ "name": "IBM 3278 beam spring keyboard",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "IBM",
+  "model": "3278 keyboard"
+ },
+ "form": {
+  "size": "full-plus",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "high"
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:ibm-3278-beam-spring"
+ },
+ "keycaps": {
+  "profile": "ibm-cylindrical",
+  "construction": "two-piece-cover"
+ },
+ "switches": {
+  "family": "beam-spring"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: very tall beam-spring keys and a heavy terminal case. Draft could not say: cap construction (two-piece cover, relegendable, display, moulded sheet, typewriter rim); a size class beyond 100% or below 40%, or blocks the size class does not imply (left F-block, F13-F24, macro column); a layout standard of its own ('other')."
+}

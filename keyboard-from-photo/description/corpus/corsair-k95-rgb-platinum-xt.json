@@ -1,0 +1,66 @@
+{
+ "schema": "keyboard/1",
+ "id": "corsair-k95-rgb-platinum-xt",
+ "name": "Corsair K95 RGB Platinum XT",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Corsair",
+  "model": "K95 RGB Platinum XT"
+ },
+ "form": {
+  "size": "full-plus",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "standard",
+  "blocks": [
+   "alpha",
+   "number-row",
+   "function-row",
+   "nav-cluster",
+   "arrows",
+   "numpad",
+   "macro",
+   "media"
+  ]
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "rest",
+   "role": "palm-rest",
+   "attachment": {
+    "to": "main",
+    "kind": "clip"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:corsair-k95-platinum-xt"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "roller",
+    "label": "volume"
+   }
+  ],
+  "lighting": {
+   "type": "rgb",
+   "extras": [
+    "light-bar"
+   ]
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: six macro keys on the left, a volume roller, a light bar and a clip-on wrist rest. Draft could not say: hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; a size class beyond 100% or below 40%, or blocks the size class does not imply (left F-block, F13-F24, macro column)."
+}

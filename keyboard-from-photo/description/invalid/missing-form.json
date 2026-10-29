@@ -1,0 +1,9 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:75_ansi"
+ },
+ "notes": "Must be rejected: required field form is missing."
+}

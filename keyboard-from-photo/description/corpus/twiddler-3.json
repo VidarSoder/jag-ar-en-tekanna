@@ -1,0 +1,154 @@
+{
+ "schema": "keyboard/1",
+ "id": "twiddler-3",
+ "name": "Tek Gear Twiddler 3",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Tek Gear",
+  "model": "Twiddler 3"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "ortholinear",
+  "split": "unibody",
+  "height": "standard",
+  "integration": "handheld",
+  "hands": "right",
+  "entry": "chorded"
+ },
+ "clusters": [
+  {
+   "id": "fingers",
+   "role": "main",
+   "pose": {
+    "pitchDeg": null
+   }
+  },
+  {
+   "id": "thumb",
+   "role": "thumb",
+   "pose": {
+    "pitchDeg": null,
+    "zMm": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:twiddler-3",
+  "enter": "none"
+ },
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "cluster": "fingers"
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "cluster": "fingers"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "cluster": "fingers"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "cluster": "fingers"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "cluster": "fingers"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "cluster": "fingers"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "cluster": "fingers"
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "cluster": "fingers"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "cluster": "fingers"
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "cluster": "fingers"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "cluster": "fingers"
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "cluster": "fingers"
+  },
+  {
+   "cluster": "thumb",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "cluster": "thumb",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "cluster": "thumb",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  },
+  {
+   "cluster": "thumb",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   }
+  }
+ ],
+ "features": {
+  "controls": [
+   {
+    "kind": "thumbstick",
+    "label": "mouse"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys": {
+   "source": "assumed",
+   "confidence": 0.5,
+   "note": "12 finger keys in 4 rows of 3; thumb button count from general knowledge"
+  }
+ },
+ "notes": "Stresses: a handheld one-hand chorder: a 4x3 grid of finger keys on the front face, thumb buttons on the top, a thumb stick. Draft could not say: keys on another face of a body (handheld); control kinds the draft lacked (dial, joystick, thumbstick, d-pad, scroll wheel, touch strip, lever, toggle, fingerprint reader); integration in another device (laptop, computer, tablet cover, handheld, machine); one-handed; chorded or steno entry."
+}

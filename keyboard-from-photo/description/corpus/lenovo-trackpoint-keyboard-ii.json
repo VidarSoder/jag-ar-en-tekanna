@@ -1,0 +1,39 @@
+{
+ "schema": "keyboard/1",
+ "id": "lenovo-trackpoint-keyboard-ii",
+ "name": "Lenovo ThinkPad TrackPoint Keyboard II",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Lenovo",
+  "model": "ThinkPad TrackPoint Keyboard II"
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "chiclet"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:thinkpad-trackpoint-keyboard-ii"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "trackpoint"
+   },
+   {
+    "kind": "button",
+    "count": 3
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: TrackPoint and three buttons on a stand-alone board. Draft could not say: controls with a size, a count or on another piece."
+}

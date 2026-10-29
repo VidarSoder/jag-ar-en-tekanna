@@ -1,0 +1,53 @@
+{
+ "schema": "keyboard/1",
+ "id": "razer-huntsman-v3-pro",
+ "name": "Razer Huntsman V3 Pro",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Razer",
+  "model": "Huntsman V3 Pro"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "standard"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "rest",
+   "role": "palm-rest",
+   "attachment": {
+    "to": "main",
+    "kind": "magnetic"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:fullsize_ansi"
+ },
+ "switches": {
+  "family": "optical",
+  "analog": true
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "dial"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: analog optical switches and a magnetic wrist rest. Draft could not say: hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; analog (Hall effect, analog optical) switches; control kinds the draft lacked (dial, joystick, thumbstick, d-pad, scroll wheel, touch strip, lever, toggle, fingerprint reader)."
+}

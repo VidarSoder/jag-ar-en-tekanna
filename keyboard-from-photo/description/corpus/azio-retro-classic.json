@@ -1,0 +1,49 @@
+{
+ "schema": "keyboard/1",
+ "id": "azio-retro-classic",
+ "name": "Azio Retro Classic (typewriter keys, leather top)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Azio",
+  "model": "Retro Classic"
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "high"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:azio-retro-classic"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "C01",
+   "shape": "round"
+  }
+ ],
+ "keycaps": {
+  "profile": "typewriter",
+  "construction": "typewriter-rim"
+ },
+ "case": {
+  "material": "leather",
+  "bottomMaterial": "zinc-alloy"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/case/bottomMaterial": {
+   "source": "assumed",
+   "confidence": 0.3
+  }
+ },
+ "notes": "Stresses: round typewriter-style caps with metal rims and a leather-covered top plate. Draft could not say: round or oval keys; cap construction (two-piece cover, relegendable, display, moulded sheet, typewriter rim); a profile outside the draft's list (typewriter, rubber, HiPro); case materials the draft lacked (fabric, leather, silicone, PCB only, magnesium)."
+}

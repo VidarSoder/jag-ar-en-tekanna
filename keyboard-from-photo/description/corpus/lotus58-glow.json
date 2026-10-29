@@ -1,0 +1,61 @@
+{
+ "schema": "keyboard/1",
+ "id": "lotus58-glow",
+ "name": "Lotus 58 Glow",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": null,
+  "model": "Lotus 58 Glow"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "column-stagger",
+  "split": "split",
+  "height": "standard"
+ },
+ "split": {
+  "mirrored": true,
+  "connected": "cable"
+ },
+ "layout": {
+  "standard": "none",
+  "ref": "catalog:lotus58",
+  "bottomRow": "thumb-cluster"
+ },
+ "features": {
+  "screens": [
+   {
+    "kind": "oled",
+    "body": "left"
+   },
+   {
+    "kind": "oled",
+    "body": "right"
+   }
+  ],
+  "controls": [
+   {
+    "kind": "knob",
+    "body": "left"
+   },
+   {
+    "kind": "knob",
+    "body": "right"
+   }
+  ],
+  "lighting": {
+   "type": "rgb",
+   "extras": [
+    "underglow"
+   ]
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: split with encoders at several positions, OLEDs and underglow. Draft could not say: several screens, or screens on another piece (lid, fold-up panel, dock); controls with a size, a count or on another piece."
+}

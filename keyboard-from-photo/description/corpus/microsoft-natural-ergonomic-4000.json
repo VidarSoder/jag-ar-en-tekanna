@@ -1,0 +1,78 @@
+{
+ "schema": "keyboard/1",
+ "id": "microsoft-natural-ergonomic-4000",
+ "name": "Microsoft Natural Ergonomic Keyboard 4000",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Microsoft",
+  "model": "Natural Ergonomic Keyboard 4000"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "alice",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "clusters": [
+  {
+   "id": "left-alpha",
+   "role": "main",
+   "match": {
+    "side": "left"
+   },
+   "pose": {
+    "yawDeg": null,
+    "rollDeg": null
+   }
+  },
+  {
+   "id": "right-alpha",
+   "role": "main",
+   "match": {
+    "side": "right"
+   },
+   "pose": {
+    "yawDeg": null,
+    "rollDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:microsoft-natural-4000",
+  "bottomRow": "6.25u"
+ },
+ "case": {
+  "outline": "curved",
+  "sideProfile": "curved",
+  "typingAngleDeg": null
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "slider",
+    "orientation": "vertical",
+    "label": "zoom"
+   }
+  ],
+  "feet": {
+   "kind": "riser",
+   "deployed": true
+  },
+  "extras": [
+   "wrist-rest",
+   "media-keys"
+  ]
+ },
+ "approximations": [
+  "freeform-surface"
+ ],
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: one case whose two angled halves are tented up into a wave, a space bar spanning both halves, a built-in palm rest, a front riser and a zoom slider. Draft could not say: tent, tilt or placement per piece that the builder builds (draft: tentDeg on symmetric halves only, flagged approximate); clusters of keys with their own pose (thumb clusters, finger clusters, tilting modules, angled halves); control kinds the draft lacked (dial, joystick, thumbstick, d-pad, scroll wheel, touch strip, lever, toggle, fingerprint reader); a side profile apart from the outline (wedge, curved, bowl, dome). The case's wave is freeform beyond outline + side profile."
+}
