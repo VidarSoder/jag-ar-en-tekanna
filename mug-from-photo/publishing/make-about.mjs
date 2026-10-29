@@ -140,7 +140,7 @@ export function compute() {
       code: size(files(join(APP, "src"))),
       model: size([join(APP, "models/cutout/model.bin"), join(APP, "models/cutout/model.json")]),
       reading: size([join(APP, "models/reading/model.bin"), join(APP, "models/reading/model.json")]),
-      fonts: size(files(join(APP, "fonts")).filter((f) => f.endsWith(".woff2"))),
+      fonts: size(files(join(PART, "..", "web-shell", "site", "fonts")).filter((f) => f.endsWith(".woff2"))),
       examples: size(files(join(APP, "examples/photos"))),
       scene: size(files(join(APP, "scene"))), // the 3D view's photographed room and table
     },
@@ -223,8 +223,9 @@ export function render(n, made = new Date()) {
 <meta property="og:locale" content="sv_SE">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kopp-e2j.pages.dev/og.jpg">
-<link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="shell/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="shell/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shell/base.css">
 <link rel="stylesheet" href="src/style.css">
 <link rel="stylesheet" href="src/about.css">
 <script>document.documentElement.classList.add("js")</script>

@@ -40,11 +40,11 @@ mug-from-photo/
 │   ├── handoff.md              where the work stands and what is next: start here when picking it up
 │   └── muminmamma.png          a render
 ├── dev-server.py               local server (web-shell's): no caching, gzip; app/ or (--dist) the build
+│                               (the shared base stylesheet and fonts come from web-shell/site/, as shell/)
 ├── app/                        the static site: open index.html through any web server
 │   ├── index.html              every text and box is here before any script runs
 │   ├── hur-funkar-det.html     how it works, with the numbers (made by publishing/make-about.mjs; never by hand)
 │   ├── licenser.html           privacy and every source's licence, from the footer (made by publishing/make-about.mjs)
-│   ├── fonts/                  Instrument Serif (OFL), cut down (publishing/make-fonts.sh)
 │   ├── icon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, manifest.webmanifest
 │   ├── og.jpg                  the share image, 1200×630 (made by publishing/make-icons.sh)
 │   ├── examples/               example photos and thumbnails, WebP (Wikimedia Commons, credited in manifest.json)
@@ -84,7 +84,6 @@ mug-from-photo/
 │   │                           cache and security headers (a strict content security policy)
 │   ├── make-examples.py        example photos to WebP plus thumbnails
 │   ├── make-icons.sh           favicon, app icons and the share image
-│   ├── make-fonts.sh           the display font, cut down to the characters we use
 │   ├── make-scene.py           the 3D view's setting: a panorama blurred with lens bokeh, and the table wood -> app/scene/
 │   ├── make-about.mjs          the Hur funkar det page from the records (tests/about.test.mjs keeps it true)
 │   ├── make-about-images.mjs   one example read as the app reads it, pictured at each step -> app/about/

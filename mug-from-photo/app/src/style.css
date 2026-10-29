@@ -1,65 +1,9 @@
-/* Calm and app-like: the stage is the page, with a slim bar for the result under it.
-   Neutral surfaces, one ink colour, system type. Every box has its size before anything
-   loads, so nothing moves; animations only touch transform and opacity. */
+/* SeeKopp's own: the stage is the page, with a slim bar for the result under it. The page's
+   base (type, colours, top bar, pills, tooltips, footer) is web-shell's shell/base.css, loaded
+   first. Every box has its size before anything loads, so nothing moves; animations only
+   touch transform and opacity. */
 
-/* The display face: Instrument Serif (OFL), self-hosted and cut down (publishing/make-fonts.sh).
-   `optional`: if it is not there for the first paint, the fallback stays, so text never jumps. */
-@font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-regular.woff2") format("woff2"); font-display: optional; }
-@font-face { font-family: "Instrument Serif"; font-style: italic; src: url("../fonts/instrument-serif-italic.woff2") format("woff2"); font-display: optional; }
-/* Times scaled to Instrument Serif's width and line metrics, so text set before the font arrives
-   takes the same room and nothing moves if it swaps in. */
-@font-face { font-family: "Instrument Serif fallback"; src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Times"); size-adjust: 83.7%; ascent-override: 118%; descent-override: 37%; line-gap-override: 0%; }
-
-:root {
-  --display: "Instrument Serif", "Instrument Serif fallback", "Iowan Old Style", Georgia, serif;
-  --bg: #f5efe7; --surface: #fffcf7; --stage: #ece4d9; --stage-hi: #fffaf2;
-  --ketchup: #d9412b; --mustard: #f2c14e; --espresso: #1f1a17;
-  --glow-a: rgb(229 67 47 / 0.13); --glow-b: rgb(64 170 130 / 0.10); --floor: rgb(120 80 40 / 0.10); --edge: rgb(255 255 255 / 0.55);
-  --ink: #1f1a17; --muted: #6b6159; --line: rgb(0 0 0 / 0.08); --soft: rgb(0 0 0 / 0.045);
-  --on-ink: #fff; --ok: #157347; --warn: #9a5b00; --bad: #b42318;
-  --radius: 20px; --gap: 12px; --page: 1280px; /* everything sits in one centred column at most this wide */ --card: clamp(84px, 10vw, 140px);
-  color-scheme: light; /* always light: it reads calmer and more finished than the dark version did */
-  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-* { box-sizing: border-box; margin: 0; }
-html, body { height: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
-body {
-  background: radial-gradient(60vw 50vh at 0% 0%, var(--glow-a), transparent 70%), radial-gradient(50vw 45vh at 100% 0%, var(--glow-b), transparent 70%), var(--bg);
-  background-repeat: no-repeat; /* the glow once at the top, however long the page */
-  color: var(--ink);
-  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, var(--page)); justify-content: center; gap: var(--gap);
-  padding: var(--gap) calc(var(--gap) + env(safe-area-inset-right)) calc(var(--gap) + env(safe-area-inset-bottom)) calc(var(--gap) + env(safe-area-inset-left));
-  height: 100dvh; overflow: hidden;
-}
-button, input { font: inherit; color: inherit; }
-.name { display: block; font: 400 26px/1 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-
-/* --- top bar: the name with its motto, and the menu ------------------------------ */
-
-.top { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); padding: 0 4px; }
-.motto { font: italic 400 15px/1.2 var(--display); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* The menu: plain words, the current page underlined in ketchup, as a printed page would. */
-.menu { display: flex; gap: 26px; padding-right: 6px; }
-.menu a { position: relative; padding: 6px 0; font-size: 15px; font-weight: 500; letter-spacing: 0.005em; text-decoration: none; color: var(--muted); white-space: nowrap; transition: color 0.15s; }
-.menu a:hover, .menu a:focus-visible { color: var(--ink); outline: none; }
-.menu a[aria-current="page"] { color: var(--ink); }
-.menu a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--ketchup); }
-.brand { display: flex; align-items: center; gap: 12px; min-width: 0; color: inherit; text-decoration: none; }
-.logo { width: 34px; height: 34px; flex: none; } /* ketchup and mustard; the cup's opening is an eye */
-.logo .look { transition: transform 0.2s ease; }
-.brand:hover .logo .look { transform: translateX(-2.6px); } /* it glances back at you */
-.name em { font-style: italic; }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; transition: transform 0.12s; }
-.btn:active { transform: scale(0.97); }
-.btn.primary { background: var(--ink); color: var(--on-ink); box-shadow: none; }
-.btn:disabled { opacity: 0.35; cursor: default; transform: none; }
-
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:root { --card: clamp(84px, 10vw, 140px); } /* the docked photo's card */
 
 /* --- the stage, with the result bar along its foot -------------------------------- */
 
@@ -155,13 +99,6 @@ a { color: inherit; }
 
 /* Above the photo's slot: do it again, or pick another. */
 .photo-actions { position: absolute; left: 14px; bottom: calc(14px + var(--card) + 10px); display: flex; gap: 8px; }
-.pill { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px 0 10px; border: 0; border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 2px 8px rgb(0 0 0 / 0.12), inset 0 0 0 1px var(--line); cursor: pointer; transition: opacity 0.2s; }
-.pill svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-/* Always there. Hover and focus are instant. Inactive ones are dimmed and only explain:
-   their tooltip says what has to happen first. */
-.pill:not([aria-disabled="true"]):hover, .pill:not([aria-disabled="true"]):focus-visible { background: var(--ink); color: var(--on-ink); box-shadow: 0 4px 14px rgb(0 0 0 / 0.22); outline: none; }
-.pill:not([aria-disabled="true"]):active { transform: scale(0.96); }
-.pill[aria-disabled="true"] { color: color-mix(in srgb, var(--ink) 40%, transparent); background: color-mix(in srgb, var(--surface) 55%, transparent); box-shadow: inset 0 0 0 1px var(--line); cursor: not-allowed; } /* muted colours, not opacity: the tooltip must stay crisp */
 .compare .photo-actions { opacity: 0; pointer-events: none; }
 /* The download, bottom right, always there (inactive until there is a mug). */
 .save { position: absolute; right: 14px; bottom: 14px; }
@@ -209,11 +146,6 @@ a { color: inherit; }
 .save-options small { font-size: 12px; font-weight: 450; color: var(--muted); }
 .save-options p { padding: 6px 10px 4px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 2px; }
 
-/* Tooltips: a small dark card that pops in at once on hover or keyboard focus, outside
-   the layout (absolute), so it can never push anything. */
-[data-tip]::after { content: attr(data-tip); position: absolute; left: 0; bottom: calc(100% + 8px); padding: 6px 9px; border-radius: 7px; background: var(--espresso); color: #fff8ef; font: 500 12px/1.3 system-ui, -apple-system, sans-serif; white-space: nowrap; box-shadow: 0 6px 18px rgb(0 0 0 / 0.18); opacity: 0; transform: translateY(3px); transition: opacity 0.08s, transform 0.08s; pointer-events: none; z-index: 3; }
-[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: none; }
-@media (hover: none) { [data-tip]::after { display: none; } }
 
 /* The corner slot is always there: an upload target until a photo docks into it. */
 .slot { position: absolute; left: 14px; bottom: 14px; width: var(--card); height: var(--card); display: grid; place-content: center; justify-items: center; gap: 4px; padding: 0; border-radius: 12px; border: 1.5px dashed color-mix(in srgb, var(--ink) 22%, transparent); background: none; color: var(--muted); font-size: 12px; text-align: center; cursor: pointer; transition: opacity 0.3s, border-color 0.2s; }
@@ -250,38 +182,10 @@ a { color: inherit; }
 .ex[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
 body.dragging .work { box-shadow: inset 0 0 0 2px var(--ink); }
 
-/* --- the footer: both pages, part of the background. Three facts on the left and the
-   links on the right, a line each with its icon; between them, quietly, the name under a
-   small mug. --------------------------------------------------------------------------- */
-
-.foot { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px 24px; padding: 14px 6px 6px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-.facts, .links { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
-.links { justify-items: end; }
-.facts li, .foot a { display: inline-flex; align-items: center; gap: 8px; }
-.foot svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
-.foot svg.gh { fill: currentColor; stroke: none; }
-.foot a { color: inherit; font-weight: 550; text-decoration: none; transition: color 0.15s; }
-.foot a:hover, .foot a:focus-visible { color: var(--ink); }
-.mark { display: grid; justify-items: center; gap: 2px; color: color-mix(in srgb, var(--muted) 70%, transparent); }
-.mark svg { width: 30px; height: 26px; opacity: 1; stroke-width: 1.4; }
-.mark span { font: italic 400 15px/1 var(--display); letter-spacing: 0.01em; }
-
 /* --- phones: the page scrolls, the stage is near square, the bar wraps -------------- */
 
 @media (max-width: 639px) {
-  html { height: auto; } /* the page's own length, so the background spans all of it */
-  body { height: auto; min-height: 100dvh; overflow: visible; grid-template-rows: auto auto; align-content: start; }
   .work { grid-template-rows: auto auto; }
-  .motto { display: none; }
-  .brand { gap: 8px; }
-  .logo { width: 28px; height: 28px; }
-  .name { font-size: 21px; }
-  .menu { gap: 16px; padding-right: 2px; }
-  .menu a { font-size: 14px; }
-  .foot { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .links { justify-items: start; }
-  .links a { flex-direction: row-reverse; }
-  .mark { order: 3; padding-top: 4px; }
   /* Taller by the second row of examples below, so the model keeps its room. */
   .stage { height: calc(clamp(380px, 118vw, 74svh) + 40px); grid-template-rows: minmax(0, 1fr) auto; }
   /* The examples always fit: two rows of seven equal cells, no sideways strip. */
@@ -306,11 +210,4 @@ body.dragging .work { box-shadow: inset 0 0 0 2px var(--ink); }
   .status.on { transform: none; }
   .hint { display: none; }
   .spec strong { font-size: 26px; }
-}
-/* The narrowest phones: the logo alone (the name is in the footer), so the menu fits. */
-@media (max-width: 379px) {
-  .top .name { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

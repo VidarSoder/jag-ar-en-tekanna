@@ -20,17 +20,17 @@ buildSite({
   entries: ["src/main.js", "src/pipeline/worker.js", "src/pipeline/fit-worker.js"],
   pages: ["index.html", "hur-funkar-det.html", "licenser.html"],
   // Manifold (WebAssembly) is not bundled: the worker loads it on the first print download.
-  copy: ["vendor/manifold-3d@3.5.4", "models", "examples", "scene", "about", "fonts", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.jpg", "manifest.webmanifest"],
+  copy: ["vendor/manifold-3d@3.5.4", "models", "examples", "scene", "about", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.jpg", "manifest.webmanifest"],
   worker: join(PART, "reporting", "worker.js"),
   wasm: true,
-  // Long caching for files that never change under their name (vendor/, fonts/); the models
+  // Long caching for files that never change under their name (vendor/; the shared fonts are
+  // cached by the builder); the models
   // change under the same name, so the browser asks every time and gets a short "not modified"
   // while they have not (a phone kept the first cut-out model for days after it was replaced,
   // and turned a plain cup away with it).
   cache: {
     "/vendor/*": "public, max-age=31536000, immutable",
     "/models/*": "public, no-cache",
-    "/fonts/*": "public, max-age=31536000, immutable",
     "/examples/*": "public, max-age=604800",
     "/scene/*": "public, max-age=604800",
   },

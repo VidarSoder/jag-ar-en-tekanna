@@ -12,6 +12,8 @@ A site calls serve() from its own thin dev-server script:
       build   the site's build script (node), run before a page of dist is served whenever
               anything in watch is newer than the last build
       watch   the folders a build depends on (the site's source, its build, web-shell/)
+
+web-shell/site/ is served under /shell/ when app/ is (the build copies it there in dist/).
 """
 
 import functools
@@ -44,6 +46,11 @@ def handler_for(dist, build, watch, built):
     class NoCache(http.server.SimpleHTTPRequestHandler):
         extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, ".wasm": "application/wasm", ".js": "text/javascript",
                           ".mjs": "text/javascript", ".webmanifest": "application/manifest+json", ".webp": "image/webp"}
+
+        def translate_path(self, path):
+            if not built and path.startswith("/shell/"):
+                return str(SHELL / "site" / path[len("/shell/"):].split("?")[0].split("#")[0])
+            return super().translate_path(path)
 
         def end_headers(self):
             self.send_header("Cache-Control", "no-store")
