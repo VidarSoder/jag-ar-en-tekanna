@@ -25,11 +25,12 @@ PROFILES = json.loads((Path(__file__).resolve().parents[3] / "description" / "ke
 
 # Shapes the profile table has no sourced numbers for, drawn so a board looks like itself until a
 # drawing or a measurement gives the real ones. Approximations, never claimed as accurate: a
-# reference using one says so in its provenance.
+# reference using one copies it into its description's keycaps.profileGeometry (basis
+# "approximation"), which the builder reads.
 APPROXIMATE = {
-    "low-uniform": {"basis": "approximation", "dishDepthMm": 0.4, "bottomMm": {"w": 18.0, "d": 18.0},
+    "low-uniform": {"basis": "approximation", "note": "Low uniform caps with a shallow dish (K835, Raspberry Pi style), drawn by eye.", "dishDepthMm": 0.4, "bottomMm": {"w": 18.0, "d": 18.0},
                     "topMm": {"w": 14.8, "d": 14.4}, "rows": {"uniform": {"heightMm": 7.0, "topTiltDeg": 0}}},
-    "chiclet": {"basis": "approximation", "dishDepthMm": 0.0, "bottomMm": {"w": 15.6, "d": 15.6},
+    "chiclet": {"basis": "approximation", "note": "Flat chiclet caps in a frame (Apple style), drawn by eye.", "dishDepthMm": 0.0, "bottomMm": {"w": 15.6, "d": 15.6},
                 "topMm": {"w": 15.2, "d": 15.2}, "rows": {"uniform": {"heightMm": 2.2, "topTiltDeg": 0}}},
 }
 
@@ -99,6 +100,33 @@ def tray(mesh, outer_box, radius, inner_box, rim, floor, mat="case"):
         mesh.tri((cx, cy, floor(cy)), (*c, floor(c[1])), (*d, floor(d[1])), mat)            # floor
         a, b = outer[i], outer[(i + 1) % n]
         mesh.tri(((ox0 + ox1) / 2, (oy0 + oy1) / 2, 0.0), (*b, 0.0), (*a, 0.0), mat)        # bottom
+
+
+def deck(mesh, area, holes, top, mat="deck"):
+    """The case's top between the keys: the key area (x0, y0, x1, y1) at height top(y), less a hole
+    per keycap (holes: rectangles, mm). Cut into bands at every hole edge, the solid runs of each
+    band one quad each. Returns the holes' outlines (mm segments at the deck), for the ink."""
+    x0, y0, x1, y1 = area
+    xs = sorted({x0, x1, *(v for h in holes for v in (h[0], h[2]) if x0 < v < x1)})
+    ys = sorted({y0, y1, *(v for h in holes for v in (h[1], h[3]) if y0 < v < y1)})
+    def quad(xa, xb, ya, yb):
+        mesh.quad((xa, ya, top(ya)), (xb, ya, top(ya)), (xb, yb, top(yb)), (xa, yb, top(yb)), mat)
+    for ya, yb in zip(ys, ys[1:]):
+        band = [h for h in holes if h[1] < (ya + yb) / 2 < h[3]]
+        run = None
+        for xa, xb in zip(xs, xs[1:]):
+            if any(h[0] < (xa + xb) / 2 < h[2] for h in band):
+                if run:
+                    quad(run, xa, ya, yb)
+                    run = None
+            elif run is None:
+                run = xa
+        if run is not None:
+            quad(run, xs[-1], ya, yb)
+    lift = 0.05
+    return [((a[0], a[1], top(a[1]) + lift), (b[0], b[1], top(b[1]) + lift))
+            for hx0, hy0, hx1, hy1 in holes
+            for a, b in (((hx0, hy0), (hx1, hy0)), ((hx1, hy0), (hx1, hy1)), ((hx1, hy1), (hx0, hy1)), ((hx0, hy1), (hx0, hy0)))]
 
 
 def prism(mesh, ring_bottom, ring_top, mat_side, mat_top=None, top_centre=None, mat_bottom=None):
@@ -187,7 +215,7 @@ def build(ref):
     to_mm = lambda u, v: ((u - left) * pitch, (front - v) * pitch)          # u (y down) -> mm (y back)
     plane = lambda y: fh + (bh - fh) * y / D
     mesh = Mesh()
-    profile = APPROXIMATE.get(ref.get("builderProfile")) or PROFILES.get(kb["keycaps"]["profile"], PROFILES["oem"])
+    profile = kb["keycaps"].get("profileGeometry") or PROFILES.get(kb["keycaps"]["profile"], PROFILES["oem"])
     if profile.get("basis") == "unknown":
         profile = PROFILES["oem"]
     sink = case.get("keySinkMm", 2.0)
@@ -221,10 +249,22 @@ def build(ref):
     area = (max(area[0], 2.0), max(area[1], 2.0), min(area[2], W - 2.0), min(area[3], D - 2.0))
     build_name, layers, zero = internals.add(mesh, sys.modules[__name__], ref,
                                              [(i, k, ax, ay, bx, by, st) for i, (k, ax, ay, bx, by, st) in slots.items()], cap_base, area)
-    # The case: a tray round them, its rim at the measured case top, its floor under the lowest layer.
+    # The case: a tray round them, its rim at the measured case top, its floor under the lowest
+    # layer, and its top deck over the key area with a hole per keycap (its bottom, 0.35 mm round),
+    # so between the keys and the key blocks the case shows, as on the board, not its inside.
     floor = lambda y: max(1.2, zero(y) + min(b for _, b, _ in layers) - 0.3)
     mesh.group = "case"
     tray(mesh, (0, 0, W, D), r, area, plane, floor)
+    bw = profile.get("bottomMm", {})
+    gw, gd = (19.05 - (bw.get("w") or 18.16)) / 2 - 0.35, (19.05 - (bw.get("d") or 18.16)) / 2 - 0.35
+    holes = []
+    for key in kb["keys"]:
+        for x, y, w, h in ([(key["x"], key["y"], key.get("w", 1), key.get("h", 1))]
+                           + ([(key["x"] + key["x2"], key["y"] + key["y2"], key["w2"], key["h2"])] if "x2" in key else [])):
+            ax, ay = to_mm(x, y + h)
+            bx, by = to_mm(x + w, y)
+            holes.append((max(ax + gw, area[0]), max(ay + gd, area[1]), min(bx - gw, area[2]), min(by - gd, area[3])))
+    hole_ink = deck(mesh, area, holes, plane)
     atlas, cells = make_atlas(faces)
     spans = {}
     for (i, key, ax, ay, bx, by), cell in zip(caps, cells):
@@ -247,5 +287,6 @@ def build(ref):
     build.parts = {"keyOfTriangle": mesh.key_ids(), "groupOfTriangle": mesh.groups(), "keys": keys,
                    "switches": switches, "layers": [label for label, _, _ in layers], "internals": build_name,
                    "stabs": sorted({int(g[5:]) for g in mesh.groups() if g.startswith("stab:")}),
+                   "ink": {"case": hole_ink},
                    "case": {"widthMm": round(W, 3), "depthMm": round(D, 3), "frontMm": fh, "backMm": bh, "cornerMm": r}}
     return points, tris, mats, uvs, atlas

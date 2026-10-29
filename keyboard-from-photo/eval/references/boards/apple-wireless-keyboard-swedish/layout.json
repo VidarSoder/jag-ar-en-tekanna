@@ -334,19 +334,19 @@
   },
   "Left": {
    "main": "◀",
-   "style": "center"
+   "style": "small"
   },
   "Right": {
    "main": "▶",
-   "style": "center"
+   "style": "small"
   },
   "Up": {
    "main": "▲",
-   "style": "center"
+   "style": "small"
   },
   "Down": {
    "main": "▼",
-   "style": "center"
+   "style": "small"
   },
   "Q": {
    "main": "Q",
@@ -457,6 +457,7 @@
  "legendColour": "#3c3c3c",
  "profile": "chiclet",
  "describe": {
+  "colours": {"case": "#d9d9d6", "cap": "#f1f1ef", "legend": "#5c5c5c"},
   "internals": {"mechanism": "scissor", "resolution": {"step": "cues", "build": "scissor-membrane", "note": "Chiclet caps in an aluminium frame: Apple's Wireless Keyboard (A1314) has scissor keys over a membrane (assumed, not seen)."}},
   "name": "Apple Wireless Keyboard (A1314), Swedish",
   "frontHeightMm": 5.0,

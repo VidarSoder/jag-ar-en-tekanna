@@ -12,7 +12,7 @@ the training recipe). Tag your session's tokens to this part once:
 
 ## Now (2026-10-29, evening)
 
-Everything below is committed on `main` (last: `76f61d4`). **Not pushed** to GitHub yet; the owner
+Everything below is committed on `main`. **Not pushed** to GitHub yet; the owner
 decides, or the mug session's next push carries it.
 
 - **SeeTangent is live** at https://tangent-xgm.pages.dev (Pages project `tangent`), SeeLab at
@@ -33,6 +33,28 @@ decides, or the mug session's next push carries it.
   swedish-office-grey 96.8 %, apple-wireless-keyboard-swedish 78.9 % (**not gold yet**: steep packshot).
 - **Gold set**: 53 main + 22 wide photos with checked masks (`eval/gold/gold.json`), 6 removed with
   reasons. Schema `keyboard/1` (`description/`) with 184 corpus boards, internals, per-key state.
+
+### Ready for the reading model (2026-10-29, late)
+
+- **A keyboard/1 description alone builds the model.** `eval/references/building/from_description.py`
+  `to_ref(description)` is the only way into the builder; the references go through it, and the
+  reading model's output will too. Everything the builder needs is now a schema field:
+  `case.bezelMm` (the border round the key grid), `case.keySinkMm` (new), `case.heightMm`,
+  `keycaps.colourway.alpha.legend`, `keycaps.profileGeometry` (basis "approximation" allowed now),
+  per key `legend.layout` (new: the 19 legend arrangements the atlas draws) and `legend.worn` (new).
+- **Test:** `tests/test_descriptions_build.py`: every reference's description validates as
+  keyboard/1 and rebuilds its `model.glb` byte for byte from nothing else. Run it after any
+  builder change.
+- **Checked by eye against the photos:** the case now has its top deck with a hole per keycap
+  (before, the open tray showed the inside between key blocks). Colours were corrected by eye
+  where the sampled ones were off (`layout.json` `describe.colours`, provenance "seen"): sampling
+  pulls dark plastic lighter and bluer, light plastic darker and reds greyer. **The reading model
+  must learn albedo, not the photo's average pixel**: use these corrected colours as its targets.
+- **Still not like the photo:** the Apple board (its key fit is wrong in the steep packshot, so
+  the case was stretched to hide it: redo the key fit with more anchors, then use the by-eye
+  border, about 3/3/4 mm with ~20 mm at the back for the battery tube; the
+  `describe.bezelMm` override exists); the battery tube itself; the office board's "zebronics"
+  logo and the K835's "logi" (no decals yet); the Swedish board's raised strip behind the F-row.
 
 ## Next, in order
 
@@ -60,7 +82,9 @@ decides, or the mug session's next push carries it.
    monitor; thicker ink lines; an "apart" toggle like the Anatomy watch's E key (a second clip).
    Smaller: where a board has no key (the K835's logo area), you see into the case; plates have no
    switch cut-outs.
-5. **Apple reference to gold** (78.9 %): a better photo or a fitted camera for steep packshots.
+5. **Apple reference to gold** (78.9 %): redo its key fit (see above), then the by-eye border.
+6. **Case details**: decals (maker logos) and shaped case tops (the Swedish board's strip, the
+   Apple battery tube) as keyboard/1 fields the builder draws.
 
 ## Running things
 

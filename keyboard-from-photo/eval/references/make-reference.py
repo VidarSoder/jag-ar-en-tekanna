@@ -22,7 +22,8 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "measuring"))
-from building.glb import to_glb  # noqa: E402
+from building.from_description import bezel_of, to_ref  # noqa: E402
+from building.glb import INTERNALS, to_glb  # noqa: E402
 from building.model import APPROXIMATE, Mesh, build, prism, rounded_rect  # noqa: E402
 from keys import apply_h, homography, parse, to_straight  # noqa: E402
 from viewing.camera import Camera, fit_camera  # noqa: E402
@@ -165,6 +166,46 @@ def describe(id_, layout, fit, photo_img, mask):
     return kb, case
 
 
+def complete(kb, case, layout, fit):
+    """Write what the builder needs into the description itself (keyboard/1 fields), so the
+    description alone rebuilds the model (building/from_description.py): the case's border round
+    the key grid and how deep the keys sit, the legend colour, every cap's legend arrangement and
+    wear as read off the photo, and the approximated cap shape where no sourced one exists."""
+    own = layout.get("describe", {}).get("bezelMm")
+    kb["case"]["bezelMm"] = own or bezel_of(kb["keys"], case["extentU"], PITCH)
+    kb["case"]["keySinkMm"] = case["keySinkMm"]
+    kb["case"]["cornerRadiusMm"] = case["cornerRadiusMm"]
+    kb["case"]["heightMm"] = {"front": case["frontHeightMm"], "back": case["backHeightMm"]}
+    kb["keycaps"]["colourway"]["alpha"]["legend"] = layout.get("legendColour", "#e6e6e6")
+    if layout.get("profile"):
+        kb["keycaps"]["profileGeometry"] = APPROXIMATE[layout["profile"]]
+    worn = layout.get("worn", {})
+    for key, k in zip(kb["keys"], fit["keys"]):
+        style = layout.get("legends", {}).get(k["label"], {}).get("style", "center")
+        if style != "center" or k["label"] in worn:
+            key["legend"] = {**key.get("legend", {}), **({"layout": style} if style != "center" else {}),
+                             **({"worn": worn[k["label"]]} if k["label"] in worn else {})}
+    prov = kb.setdefault("provenance", {})
+    seen = layout.get("describe", {}).get("colours")
+    if seen:                                                 # colours read by eye, where the sampled ones are off
+        alpha = kb["keycaps"]["colourway"]["alpha"]
+        accents = seen.get("accents", {})
+        for key in kb["keys"]:
+            cap = key.get("colour", {}).get("cap")
+            if cap in accents:
+                key["colour"]["cap"] = accents[cap]
+        kb["case"]["colour"] = seen.get("case", kb["case"]["colour"])
+        alpha["cap"] = seen.get("cap", alpha["cap"])
+        alpha["legend"] = seen.get("legend", alpha["legend"])
+        note = ("Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights "
+                "and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer.")
+        for path in ("/case/colour", "/keycaps/colourway"):
+            prov[path] = {"source": "seen", "by": "claude", "note": note}
+    prov["/case/bezelMm"] = ({"source": "seen", "by": "claude", "note": "Read off the photo by eye against the key pitch (layout.json describe.bezelMm): the corners' fit is unreliable from this angle."}
+                             if own else {"source": "measured", "by": "claude", "note": "The case's outline (gold mask corners) round the fitted key grid."})
+    prov["/case/keySinkMm"] = {"source": "inferred", "by": "claude", "note": "Read off the photo by eye (layout.json describe.keySinkMm)."}
+
+
 def key_height(layout):
     """How far a key's top stands above its base: the builder's shape for this board (chiclet caps
     stand 2 mm proud, OEM caps about 9 mm)."""
@@ -268,16 +309,13 @@ def make(id_):
     photo = Image.open(GOLD / "photos" / f"{id_}.jpg").convert("RGB")
     mask = Image.open(GOLD / "masks" / f"{id_}.png").convert("L")
     kb, case = describe(id_, layout, fit, photo, mask)
-    worn = layout.get("worn", {})
-    drawing = {str(i): {"style": layout.get("legends", {}).get(k["label"], {}).get("style", "center"),
-                        **({"worn": worn[k["label"]]} if k["label"] in worn else {})}
-               for i, k in enumerate(fit["keys"])}
-    ref = {"keyboard": kb, "pitchMm": PITCH, "case": case, "legendColour": layout.get("legendColour", "#e6e6e6"),
-           **({"builderProfile": layout["profile"]} if layout.get("profile") else {}),
-           "legendDrawing": drawing}
+    complete(kb, case, layout, fit)
+    ref = to_ref(kb, PITCH)                                  # the builder's input, from the description alone
+    case = ref["case"]
     points, tris, mats, uvs, atlas = build(ref)
     colours = {m: np.array([int(m[i:i + 2], 16) for i in (5, 7, 9)]) / 255 for m in set(mats) if m.startswith("key:")}
-    colours["case"] = np.array([int(kb["case"]["colour"][i:i + 2], 16) for i in (1, 3, 5)]) / 255
+    colours["case"] = colours["deck"] = np.array([int(kb["case"]["colour"][i:i + 2], 16) for i in (1, 3, 5)]) / 255
+    colours.update({m: np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)]) / 255 for m, (c, *_rest) in INTERNALS.items()})
     (out / "model.glb").write_bytes(to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
                                            uvs=uvs, atlas=atlas, parts=build.parts))
 
@@ -290,15 +328,17 @@ def make(id_):
     if tilt > 20 and not layout.get("describe", {}).get("keepCase"):
         fit_heights = layout.get("describe", {}).get("fitHeights", True)
         case, _ = refine_case(case, fit, photo.size, gold_mask, key_h=key_h, heights=fit_heights)
-        cam, rms = fit_camera_to_keys(fit, case, photo.size, key_h)
-        ref["case"] = case
         prov = kb.setdefault("provenance", {})
         if fit_heights:
             prov["/case/heightMm"] = {"source": "measured", "confidence": 0.6, "by": "claude",
                                       "note": f"Fitted to the gold silhouette through the camera (seen from {tilt:.0f} degrees off vertical)."}
         kb["case"]["heightMm"] = {"front": case["frontHeightMm"], "back": case["backHeightMm"]}
+        kb["case"]["bezelMm"] = bezel_of(kb["keys"], case["extentU"], PITCH)
         left, back, right, front = case["extentU"]
         kb["case"]["footprintMm"] = {"width": round((right - left) * PITCH, 1), "depth": round((front - back) * PITCH, 1)}
+        ref = to_ref(kb, PITCH)
+        case = ref["case"]
+        cam, rms = fit_camera_to_keys(fit, case, photo.size, key_h)
         points, tris, mats, uvs, atlas = build(ref)
         (out / "model.glb").write_bytes(to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
                                                uvs=uvs, atlas=atlas, parts=build.parts))

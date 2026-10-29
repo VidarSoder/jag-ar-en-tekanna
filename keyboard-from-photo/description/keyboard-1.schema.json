@@ -128,6 +128,12 @@
       "maximum": 2000,
       "description": "A length in millimetres."
     },
+    "bezelSide": {
+      "type": ["number", "null"],
+      "minimum": -10,
+      "maximum": 2000,
+      "description": "One side of a case border in millimetres; negative when the caps overhang the case there; null when not known."
+    },
     "mmOrNull": {
       "type": ["number", "null"],
       "minimum": 0,
@@ -660,6 +666,16 @@
           "maxItems": 16,
           "description": "Legends with an explicit place, script and look.",
           "items": { "$ref": "#/$defs/glyph" }
+        },
+        "layout": {
+          "type": "string",
+          "enum": ["center", "small", "stack", "numpad", "left", "left-small", "tab", "nordic", "fkey", "corners", "letter-altgr", "left-top", "letter-numpad", "nordic-numpad", "logo", "fkey-apple", "left-bottom", "right-bottom", "apple-mod"],
+          "description": "How the legends sit on the cap's top, as the photo shows it (default 'center'): center (one large glyph), small (one smaller word), stack (shift above main, centred), numpad (main above, nav function below), left / left-small (a word at the left, large or small), tab (a word with an arrow), nordic (shift top left, main bottom left, AltGr bottom right), fkey (a name above, an icon below), corners (combined Nordic cap: main top left, the others round it), letter-altgr (a letter with its AltGr sign small at the lower right), left-top (labels at the upper left, a second line below), letter-numpad (a letter with a numpad legend at the lower right), nordic-numpad (nordic plus a numpad legend), logo (a maker's mark), fkey-apple (Apple's F-row: icon above, Fn small at the lower right), left-bottom / right-bottom (a word in that corner), apple-mod (Apple modifiers: symbol top right, name at the bottom). The builder draws the legend fields in this arrangement; `glyphs` with explicit places override it."
+        },
+        "worn": {
+          "type": "string",
+          "enum": ["all", "main"],
+          "description": "Printed legends worn off so they no longer show in the photo: all of them, or only the main one. The legend fields still say what the key is; the builder draws the cap as it looks."
         }
       }
     },
@@ -712,8 +728,8 @@
       "properties": {
         "basis": {
           "type": "string",
-          "enum": ["manufacturer", "measured", "keyv2-approximation", "secondary", "unknown"],
-          "description": "manufacturer: from the maker's drawing or spec. measured: measured on physical caps (say how in note). keyv2-approximation: from the KeyV2 OpenSCAD library, which its author calls approximations. secondary: from wikis or guides. unknown: no numbers found."
+          "enum": ["manufacturer", "measured", "keyv2-approximation", "secondary", "approximation", "unknown"],
+          "description": "manufacturer: from the maker's drawing or spec. measured: measured on physical caps (say how in note). keyv2-approximation: from the KeyV2 OpenSCAD library, which its author calls approximations. secondary: from wikis or guides. approximation: drawn by eye so a board looks like itself until a source gives the real numbers (never claimed as accurate; say what it imitates in note). unknown: no numbers found."
         },
         "source": { "type": ["string", "null"], "format": "uri", "description": "Where the numbers come from." },
         "sculpt": { "type": "string", "enum": ["sculpted", "uniform", "unknown"] },
@@ -1035,15 +1051,21 @@
           "maximum": 60,
           "description": "Tilt of the key plane relative to the desk, front low, feet folded. Negative = front higher."
         },
+        "keySinkMm": {
+          "type": ["number", "null"],
+          "minimum": -40,
+          "maximum": 60,
+          "description": "How far a keycap's bottom edge sits below the case's top edge at that key: positive for keys sunk in a frame, negative for keys standing above the case (floating keys, a raised deck). With heightMm and the key array it places the keys in the case."
+        },
         "bezelMm": {
           "type": "object",
           "additionalProperties": false,
-          "description": "Case border round the key area (outer edge to the nearest keycap edge).",
+          "description": "Case border round the key area (outer edge to the nearest keycap edge; the builder measures to the edge of the key's slot on the key grid). Slightly negative where caps overhang the case's edge, as on some floating boards.",
           "properties": {
-            "top": { "$ref": "#/$defs/mmOrNull" },
-            "bottom": { "$ref": "#/$defs/mmOrNull" },
-            "left": { "$ref": "#/$defs/mmOrNull" },
-            "right": { "$ref": "#/$defs/mmOrNull" }
+            "top": { "$ref": "#/$defs/bezelSide" },
+            "bottom": { "$ref": "#/$defs/bezelSide" },
+            "left": { "$ref": "#/$defs/bezelSide" },
+            "right": { "$ref": "#/$defs/bezelSide" }
           }
         },
         "cornerRadiusMm": { "$ref": "#/$defs/mmOrNull", "description": "Corner radius of the outline seen from above." },

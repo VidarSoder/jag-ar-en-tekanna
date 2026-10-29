@@ -534,6 +534,7 @@
  "worn": {},
  "legendColour": "#dcdcdc",
  "describe": {
+  "colours": {"case": "#86878c", "cap": "#2f2f33", "legend": "#dcdcdc"},
   "internals": {"mechanism": "cherry-mx", "resolution": {"step": "cues", "build": "mx-plate-pcb", "note": "The keys float over the plate and the K835 is sold with TTC switches (MX-compatible stems); the plate, PCB and stabilizers are the MX build's typical ones (assumed)."}},
   "name": "Logitech K835 TKL, Norwegian",
   "frontHeightMm": 20.0,

@@ -109,10 +109,11 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
                 m.update(alphaMode="BLEND", doubleSided=True)
             materials.append(m)
             continue
-        colour = case_colour if name == "case" else (name.split(":", 1)[1] if name.startswith("key:") else "#ffffff")
-        rough = FINISH.get(case_finish, 0.6) if name == "case" else 0.55
+        shell = name in ("case", "deck")                      # the deck is the case's top between the keys
+        colour = case_colour if shell else (name.split(":", 1)[1] if name.startswith("key:") else "#ffffff")
+        rough = FINISH.get(case_finish, 0.6) if shell else 0.55
         pbr = {"baseColorFactor": [*map(srgb_to_linear, hex_rgb(colour)), 1.0],
-               "metallicFactor": 1.0 if (metal and name == "case") else 0.0, "roughnessFactor": rough}
+               "metallicFactor": 1.0 if (metal and shell) else 0.0, "roughnessFactor": rough}
         if name == "keys" and textured_ok:
             pbr["baseColorTexture"] = {"index": 0}
         materials.append({"name": name, "pbrMetallicRoughness": pbr})
@@ -141,7 +142,10 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
         def part(label, sel, pivot, extras=None):
             prims = [w.primitive(points, tris, sel[mats[sel] == n], uvs, names.index(n), n == "keys" and textured_ok, pivot)
                      for n in sorted(set(mats[sel]))]
-            segs = feature_edges(points[tris[sel]])
+            segs = feature_edges(points[tris[sel[mats[sel] != "deck"]]])   # the deck's own outline: its holes
+            extra = (parts.get("ink") or {}).get(label)
+            if extra:
+                segs = np.concatenate([segs.reshape(-1, 2, 3), np.asarray(extra, float).reshape(-1, 2, 3)])
             if len(segs):                                      # its ink outline, light on dark parts
                 prims.append(w.lines(segs, pivot, ink["ink-light"] if lum(label, sel) < 0.03 else ink["ink-dark"]))
             meshes.append({"name": label.replace(":", "-"), "primitives": prims})

@@ -7,7 +7,7 @@
   "credit": "Jonas Bergsten",
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Swedish_keyboard_20050614.jpg",
-  "iou": 0.9682,
+  "iou": 0.9799,
   "build": {
    "internals": "rubber-dome-membrane",
    "beats": [
@@ -39,22 +39,22 @@
     },
     {
      "part": "anatomy",
-     "at": 2.052
+     "at": 2.058
     },
     {
      "part": "assemble",
-     "at": 2.952
+     "at": 2.958
     },
     {
      "part": "type",
-     "at": 5.456
+     "at": 5.472
     },
     {
      "part": "done",
-     "at": 7.101
+     "at": 7.117
     }
    ],
-   "durationS": 7.101,
+   "durationS": 7.117,
    "liftMm": {
     "case": 0.0,
     "layer:membrane": 34.0,
@@ -64,10 +64,10 @@
    }
   },
   "footprintMm": {
-   "width": 448.0,
-   "depth": 149.8
+   "width": 442.8,
+   "depth": 160.7
   },
-  "v": "9ac41a6980"
+  "v": "47b095544e"
  },
  {
   "id": "apple-wireless-keyboard-swedish",
@@ -134,10 +134,10 @@
    }
   },
   "footprintMm": {
-   "width": 322.6,
+   "width": 322.7,
    "depth": 131.4
   },
-  "v": "eab9c48792"
+  "v": "0f422978e7"
  },
  {
   "id": "logitech-k835-norwegian",
@@ -212,7 +212,7 @@
    "width": 345.7,
    "depth": 123.1
   },
-  "v": "1da1c4f240"
+  "v": "60d1702f49"
  },
  {
   "id": "raspberry-pi-keyboard-norwegian",
@@ -222,7 +222,7 @@
   "credit": "Daniel Aleksandersen",
   "license": "CC BY-SA 2.0",
   "source": "https://www.flickr.com/photos/aleksandersen/50888964576/",
-  "iou": 0.9314,
+  "iou": 0.9313,
   "build": {
    "internals": "rubber-dome-membrane",
    "beats": [
@@ -282,7 +282,7 @@
    "width": 286.0,
    "depth": 124.7
   },
-  "v": "a434a1a463"
+  "v": "cc6547488f"
  },
  {
   "id": "office-black-100",
@@ -352,6 +352,6 @@
    "width": 430.4,
    "depth": 122.8
   },
-  "v": "c34b32e03f"
+  "v": "bc18ea3fed"
  }
 ]

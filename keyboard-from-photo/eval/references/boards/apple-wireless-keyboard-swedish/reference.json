@@ -30,7 +30,8 @@
     "h": 0.5,
     "profileRow": "uniform",
     "legend": {
-     "main": "esc"
+     "main": "esc",
+     "layout": "small"
     }
    },
    {
@@ -43,7 +44,8 @@
      "main": "☼",
      "extra": [
       "F1"
-     ]
+     ],
+     "layout": "fkey-apple"
     }
    },
    {
@@ -56,7 +58,8 @@
      "main": "☀",
      "extra": [
       "F2"
-     ]
+     ],
+     "layout": "fkey-apple"
     }
    },
    {
@@ -69,7 +72,8 @@
      "main": "▦",
      "extra": [
       "F3"
-     ]
+     ],
+     "layout": "fkey-apple"
     }
    },
    {
@@ -82,7 +86,8 @@
      "main": "▤",
      "extra": [
       "F4"
-     ]
+     ],
+     "layout": "fkey-apple"
     }
    },
    {
@@ -94,7 +99,8 @@
     "legend": {
      "extra": [
       "F5"
-     ]
+     ],
+     "layout": "fkey-apple"
     }
    },
    {
@@ -106,7 +112,8 @@
     "legend": {
      "extra": [
       "F6"
-     ]
+     ],
+     "layout": "fkey-apple"
     }
    },
    {
@@ -119,7 +126,8 @@
      "main": "⏪",
      "extra": [
       "F7"
-     ]
+     ],
+     "layout": "fkey-apple"
     }
    },
    {
@@ -132,7 +140,8 @@
      "main": "⏯",
      "extra": [
       "F8"
-     ]
+     ],
+     "layout": "fkey-apple"
     }
    },
    {
@@ -145,7 +154,8 @@
      "main": "⏩",
      "extra": [
       "F9"
-     ]
+     ],
+     "layout": "fkey-apple"
     }
    },
    {
@@ -158,7 +168,8 @@
      "main": "🔇",
      "extra": [
       "F10"
-     ]
+     ],
+     "layout": "fkey-apple"
     }
    },
    {
@@ -171,7 +182,8 @@
      "main": "🔉",
      "extra": [
       "F11"
-     ]
+     ],
+     "layout": "fkey-apple"
     }
    },
    {
@@ -184,7 +196,8 @@
      "main": "🔊",
      "extra": [
       "F12"
-     ]
+     ],
+     "layout": "fkey-apple"
     }
    },
    {
@@ -205,7 +218,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "§",
-     "shift": "°"
+     "shift": "°",
+     "layout": "stack"
     }
    },
    {
@@ -216,7 +230,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "1",
-     "shift": "!"
+     "shift": "!",
+     "layout": "stack"
     }
    },
    {
@@ -227,7 +242,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "2",
-     "shift": "\""
+     "shift": "\"",
+     "layout": "stack"
     }
    },
    {
@@ -238,7 +254,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "3",
-     "shift": "#"
+     "shift": "#",
+     "layout": "stack"
     }
    },
    {
@@ -249,7 +266,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "4",
-     "shift": "€"
+     "shift": "€",
+     "layout": "stack"
     }
    },
    {
@@ -260,7 +278,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "5",
-     "shift": "%"
+     "shift": "%",
+     "layout": "stack"
     }
    },
    {
@@ -271,7 +290,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "6",
-     "shift": "&"
+     "shift": "&",
+     "layout": "stack"
     }
    },
    {
@@ -282,7 +302,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "7",
-     "shift": "/"
+     "shift": "/",
+     "layout": "stack"
     }
    },
    {
@@ -293,7 +314,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "8",
-     "shift": "("
+     "shift": "(",
+     "layout": "stack"
     }
    },
    {
@@ -304,7 +326,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "9",
-     "shift": ")"
+     "shift": ")",
+     "layout": "stack"
     }
    },
    {
@@ -315,7 +338,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "0",
-     "shift": "="
+     "shift": "=",
+     "layout": "stack"
     }
    },
    {
@@ -326,7 +350,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "+",
-     "shift": "?"
+     "shift": "?",
+     "layout": "stack"
     }
    },
    {
@@ -337,7 +362,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "´",
-     "shift": "`"
+     "shift": "`",
+     "layout": "stack"
     }
    },
    {
@@ -347,7 +373,8 @@
     "h": 1.0,
     "profileRow": "uniform",
     "legend": {
-     "main": "⟵"
+     "main": "⟵",
+     "layout": "right-bottom"
     }
    },
    {
@@ -357,7 +384,8 @@
     "h": 1.0,
     "profileRow": "uniform",
     "legend": {
-     "main": "⇥"
+     "main": "⇥",
+     "layout": "left-bottom"
     }
    },
    {
@@ -478,7 +506,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "¨",
-     "shift": "^"
+     "shift": "^",
+     "layout": "stack"
     }
    },
    {
@@ -488,7 +517,8 @@
     "h": 1.0,
     "profileRow": "uniform",
     "legend": {
-     "main": "↩"
+     "main": "↩",
+     "layout": "right-bottom"
     },
     "x2": 0.25,
     "y2": 1.0,
@@ -502,7 +532,8 @@
     "h": 1.0,
     "profileRow": "uniform",
     "legend": {
-     "main": "⇪"
+     "main": "⇪",
+     "layout": "left-bottom"
     }
    },
    {
@@ -623,7 +654,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "'",
-     "shift": "*"
+     "shift": "*",
+     "layout": "stack"
     }
    },
    {
@@ -633,7 +665,8 @@
     "h": 1.0,
     "profileRow": "uniform",
     "legend": {
-     "main": "⇧"
+     "main": "⇧",
+     "layout": "left-bottom"
     }
    },
    {
@@ -644,7 +677,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "<",
-     "shift": ">"
+     "shift": ">",
+     "layout": "stack"
     }
    },
    {
@@ -725,7 +759,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": ",",
-     "shift": ";"
+     "shift": ";",
+     "layout": "stack"
     }
    },
    {
@@ -736,7 +771,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": ".",
-     "shift": ":"
+     "shift": ":",
+     "layout": "stack"
     }
    },
    {
@@ -747,7 +783,8 @@
     "profileRow": "uniform",
     "legend": {
      "main": "-",
-     "shift": "_"
+     "shift": "_",
+     "layout": "stack"
     }
    },
    {
@@ -757,7 +794,8 @@
     "h": 1.0,
     "profileRow": "uniform",
     "legend": {
-     "main": "⇧"
+     "main": "⇧",
+     "layout": "right-bottom"
     }
    },
    {
@@ -767,7 +805,8 @@
     "h": 1.0,
     "profileRow": "uniform",
     "legend": {
-     "main": "fn"
+     "main": "fn",
+     "layout": "left-bottom"
     }
    },
    {
@@ -780,7 +819,8 @@
      "main": "ctrl",
      "extra": [
       "^"
-     ]
+     ],
+     "layout": "apple-mod"
     }
    },
    {
@@ -793,7 +833,8 @@
      "main": "alt",
      "extra": [
       "⌥"
-     ]
+     ],
+     "layout": "apple-mod"
     }
    },
    {
@@ -806,7 +847,8 @@
      "main": "cmd",
      "extra": [
       "⌘"
-     ]
+     ],
+     "layout": "apple-mod"
     }
    },
    {
@@ -826,7 +868,8 @@
      "main": "cmd",
      "extra": [
       "⌘"
-     ]
+     ],
+     "layout": "apple-mod"
     }
    },
    {
@@ -839,7 +882,8 @@
      "main": "alt",
      "extra": [
       "⌥"
-     ]
+     ],
+     "layout": "apple-mod"
     }
    },
    {
@@ -849,7 +893,8 @@
     "h": 1.0,
     "profileRow": "uniform",
     "legend": {
-     "main": "◀"
+     "main": "◀",
+     "layout": "small"
     }
    },
    {
@@ -859,7 +904,8 @@
     "h": 0.5,
     "profileRow": "uniform",
     "legend": {
-     "main": "▲"
+     "main": "▲",
+     "layout": "small"
     }
    },
    {
@@ -869,7 +915,8 @@
     "h": 1.0,
     "profileRow": "uniform",
     "legend": {
-     "main": "▶"
+     "main": "▶",
+     "layout": "small"
     }
    },
    {
@@ -879,7 +926,8 @@
     "h": 0.5,
     "profileRow": "uniform",
     "legend": {
-     "main": "▼"
+     "main": "▼",
+     "layout": "small"
     }
    }
   ],
@@ -896,7 +944,27 @@
    },
    "colourway": {
     "alpha": {
-     "cap": "#e8e8e6"
+     "cap": "#f1f1ef",
+     "legend": "#5c5c5c"
+    }
+   },
+   "profileGeometry": {
+    "basis": "approximation",
+    "note": "Flat chiclet caps in a frame (Apple style), drawn by eye.",
+    "dishDepthMm": 0.0,
+    "bottomMm": {
+     "w": 15.6,
+     "d": 15.6
+    },
+    "topMm": {
+     "w": 15.2,
+     "d": 15.2
+    },
+    "rows": {
+     "uniform": {
+      "heightMm": 2.2,
+      "topTiltDeg": 0
+     }
     }
    }
   },
@@ -919,11 +987,18 @@
     "front": 5.0,
     "back": 18.0
    },
-   "colour": "#d7d6d3",
+   "colour": "#d9d9d6",
    "footprintMm": {
-    "width": 322.6,
+    "width": 322.7,
     "depth": 131.4
-   }
+   },
+   "bezelMm": {
+    "left": 21.3,
+    "top": 17.51,
+    "right": 23.24,
+    "bottom": 6.42
+   },
+   "keySinkMm": 0.0
   },
   "provenanceDefault": {
    "source": "measured",
@@ -955,6 +1030,26 @@
     "confidence": 0.4,
     "by": "claude",
     "note": "Kept, not fitted: from 56 degrees off vertical the silhouette trades the case's heights against its extent (a fit gave 33 mm in front, 4 mm at the back, the wrong way round). Thin in front, the tube at the back, until a spec or a side photo gives them."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "by": "claude",
+    "note": "The case's outline (gold mask corners) round the fitted key grid."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "Read off the photo by eye (layout.json describe.keySinkMm)."
    }
   },
   "notes": "Read off the photo by Claude, 2026-10-29: Apple Wireless Keyboard (aluminium, 2009-2015, A1314) with Swedish legends, a studio packshot from a steep angle with the board turned about 60 degrees (Esc at the top, the battery tube down the right). Half-height F-row with esc and eject, § ° on the first key, Å Ö Ä, a narrow ISO Enter (1 u above, 0.75 u below), a short left Shift with < >, fn ctrl alt cmd, a 5 u space bar, half-height up and down arrows between full-size left and right. Legends on the far keys are read from what shows; the near ones are clear."
@@ -962,19 +1057,17 @@
  "pitchMm": 19.05,
  "case": {
   "extentU": [
-   -1.196,
-   -1.042,
-   15.74,
-   5.857
+   -1.1981102362204725,
+   -1.0391601049868768,
+   15.739947506561679,
+   5.857007874015747
   ],
   "frontHeightMm": 5.0,
   "backHeightMm": 18.0,
   "cornerRadiusMm": 6.0,
-  "keySinkMm": 0.0,
-  "silhouetteFitted": true
+  "keySinkMm": 0.0
  },
- "legendColour": "#3c3c3c",
- "builderProfile": "chiclet",
+ "legendColour": "#5c5c5c",
  "legendDrawing": {
   "0": {
    "style": "small"
@@ -1202,30 +1295,30 @@
    "style": "apple-mod"
   },
   "75": {
-   "style": "center"
+   "style": "small"
   },
   "76": {
-   "style": "center"
+   "style": "small"
   },
   "77": {
-   "style": "center"
+   "style": "small"
   },
   "78": {
-   "style": "center"
+   "style": "small"
   }
  },
  "cameraTiltDeg": 56.5,
  "camera": {
-  "focalPx": 1812.1,
+  "focalPx": 1812.09,
   "rotvec": [
-   -0.906122,
-   0.496568,
-   0.926702
+   -0.906159,
+   0.496548,
+   0.926715
   ],
   "translationMm": [
-   -156.738,
-   -76.377,
-   404.726
+   -156.76,
+   -76.396,
+   404.753
   ],
   "k1": 0.00662,
   "imagePx": [
@@ -1233,8 +1326,8 @@
    1440
   ],
   "positionMm": [
-   405.4,
-   -69.7,
+   405.5,
+   -69.8,
    158.0
   ]
  }

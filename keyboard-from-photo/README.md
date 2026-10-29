@@ -47,6 +47,8 @@ keyboard-from-photo/
 │   ├── about/             the Hur funkar det page's step pictures (make-about.py)
 │   ├── vendor/            model-viewer 3.5.0 (Apache 2.0), pinned, SHA256SUMS: the 3D view until web-shell's viewer
 │   └── icon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, og.jpg, manifest.webmanifest
+├── tests/
+│   └── test_descriptions_build.py   each reference's keyboard/1 description alone rebuilds its model, byte for byte
 ├── publishing/
 │   ├── build.mjs          app/ -> dist/ with web-shell's builder
 │   ├── make-examples.py   eval/references/boards/ -> app/examples/ (each merged into the desk)

@@ -35,7 +35,8 @@ eval/references/
 │   ├── corners.py          the outline's four corners from the gold mask
 │   └── keys.py             the layout fitted to the photo; keys.json and keys.png
 ├── building/
-│   ├── model.py            reference -> triangles: the case as a tray, the internals, keycaps per profile row
+│   ├── from_description.py a keyboard/1 description -> the builder's input: the only way in
+│   ├── model.py            builder input -> triangles: the case (tray and deck), the internals, keycaps per profile row
 │   ├── internals.py        what is inside: the mechanism's layers and every key's switch, stabilizer or dome
 │   ├── legends.py          the legend atlas: one texture cell per cap top, its colour and legends as printed
 │   ├── assembly.py         how a keyboard assembles: plan, exploded stack, assembly bottom up, a typed word
