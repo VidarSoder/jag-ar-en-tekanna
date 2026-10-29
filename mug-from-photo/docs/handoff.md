@@ -1,4 +1,4 @@
-# Handoff: where the work stands (2026-10-29, night)
+# Handoff: where the work stands (2026-10-29, evening)
 
 For whoever picks this up next (person or AI). Read `CLAUDE.md` (hard rules: token ledger,
 Swedish UI, no layout shift, folder structure, time log, the about page stays true) first.
@@ -30,6 +30,24 @@ with the right shape, handle and colours. In order:
 6. **Look at the error reports** (`reporting/download.mjs`) often: every failure is a test case.
 7. **Gallery**: shares are kept (`galleri/` in KV); a gallery page comes after the owner has
    looked through them.
+
+## Evening of 2026-10-29: the long run (v20-long) on fully reviewed labels
+
+- **Labels:** every teacher label was looked at by Claude Sonnet reviewers, three passes:
+  suspects A/B, all on one outline, then every accepted mask cropped to the cup
+  (`review-candidates.py --zoom`). -> `training/labels-teachers-final.jsonl`: 3,493 accepted,
+  969 rejected (mostly MugData photos that were not cups), 136 masks replaced by the model's
+  outline (most often the drink or foam left out of the label).
+- **Photo-like synthetic scenes** (scene.js from seed 70000: Poly Haven tables and rooms, room
+  light): M3 seeds 70000-74429 (stopped after two renderer hangs; the rest is being rendered),
+  Pro 82000-89999.
+- **v20-long** on the Pro from 18:12 (`~/seemugg/night-queue11.sh`): V3-Large from v17hL-saucers,
+  30,000 steps at about 0.43 s/step, page-like crops, handles and openings, a checkpoint every
+  2,500 steps in `runs/v20-long/steps/`. Expected done about 22:00-22:30.
+- **Scoring:** the M3 waits for it (`/Users/vidar/seekopp-night/score-v20.sh`): exports the best
+  and every step as trials and runs gold main/ycb/wide, band, measured and the examples gate
+  against the shipped v5-occlude. Ship one only if it beats v5-occlude everywhere.
+- The MobileNetV4 cut-outs (v19ho4 at 256 and 320) lost clearly (main 84.9 % and 88.4 %).
 
 ## Afternoon of 2026-10-29: v17hL-saucers and v18hoL scored, neither ships
 
