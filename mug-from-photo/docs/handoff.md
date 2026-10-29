@@ -1,4 +1,4 @@
-# Handoff: where the work stands (2026-10-29, evening)
+# Handoff: where the work stands (2026-10-29, night)
 
 For whoever picks this up next (person or AI). Read `CLAUDE.md` (hard rules: token ledger,
 Swedish UI, no layout shift, folder structure, time log, the about page stays true) first.
@@ -30,6 +30,28 @@ with the right shape, handle and colours. In order:
 6. **Look at the error reports** (`reporting/download.mjs`) often: every failure is a test case.
 7. **Gallery**: shares are kept (`galleri/` in KV); a gallery page comes after the owner has
    looked through them.
+
+## Night of 2026-10-29/30: a friend's RTX 5070 (seekopp-gpu)
+
+- **The machine:** Michael's Windows PC (Ryzen 5 7600, 31 GB, RTX 5070 12 GB), Ubuntu 24.04 in WSL2
+  (15 GB) on our own tailnet as `seekopp-gpu`, user `vidar`, ssh with both Macs' keys. Data in
+  `~/seemugg-gpu/mug-from-photo` (sent from the M3 by `training/gpu-box/send.sh`, 3.1 GB),
+  venv `~/seemugg-gpu/venv` (torch 2.14.1+cu130). 0.03-0.05 s a step: 12x the MacBook Pro.
+- **New in train-cutout.py:** `--amp` (bfloat16 on CUDA), `--data-on-host`, `--resample-every`
+  (a new synthetic sample every N steps, so long runs see all 74,000), an in-place loader (peak
+  8.1 GB, was 14.7), `--shade` (hard side light; mask kept).
+- **v21-huge:** 300,000 steps from v17hL-saucers, final labels, resample every 10,000, kept steps every
+  10,000. Started 21:32, about 7 min per 10,000 steps. Training-side gold: 96.7-96.9 % as the page
+  reads, band 91-93.7 %. Through the whole app (step 30,000): real photos 95.5 % (= shipped), band
+  91.9 %, YCB 96.0 %, but plain studio photos 85.7 %, one turned away.
+- **Why plain photos lose:** the large cut-outs drop a cup's own shaded parts (mustard-tall's handle
+  underside in shadow, diner-dark's base); the gold masks are right. Plus the 2 % fit gate
+  (pink-floral: shipped 1.997 %, large 2.6 %). Hence v22-shade: from v21-huge, 100,000 steps,
+  `--shade 0.3`, queued by `/Users/vidar/seekopp-night/gpu-queue.sh`.
+- **Watching and scoring (M3):** `/Users/vidar/seekopp-night/watch-gpu.sh <run>` (errors, restarts,
+  silence, progress), `score-gpu.sh <run> <every> <avg from>` -> `trials/<run>-scores.txt` (main,
+  ycb, wide, band, refuse, measured, examples; at the end the best, the average of the late steps,
+  and the shipped model).
 
 ## Evening of 2026-10-29: the long run (v20-long) on fully reviewed labels
 
