@@ -75,8 +75,7 @@ draw from the same variations.
 
 ## The reader's second output: where the keyboard is in the photo
 
-The photo match (the camera flying to where the photo was taken, the photo laid on the model)
-needs the reading of the photo itself, not only the keyboard: the keyboard's outline and every
+The photo laid onto the model at the end of the build needs the reading of the photo itself, not only the keyboard: the keyboard's outline and every
 key's four corners in the photo (as shares of its width and height, `trace.json` `outline` and
 `keys`, in the description's key order). From those and the built model, a camera is fitted
 (pinhole, one radial term: `eval/references/viewing/camera.py` `fit_camera`, least squares on the

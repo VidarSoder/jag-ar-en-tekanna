@@ -71,9 +71,9 @@ decides, or the mug session's next push carries it.
   controller board. All from the description plus mechanisms.json; what is derived (matrix,
   controller, connector, screws) is in `extras.assembly.anatomy`. GLBs are 2.6-5.9 MB now (flat
   shading, no quantization): shrink them (indexed, KHR_mesh_quantization) before more examples.
-- **After the build, the photo lies on the model** (`main.js` `matchPhoto`): the camera goes to the
-  photo's fitted camera (`trace.json` `camera`), the photo fades on with a draggable divider.
-  Within a few percent on the office board; the Apple board's match is as wrong as its key fit.
+- **The photo-over-model comparison is gone** (2026-10-29, the owner: "no need for it, just the
+  animations"): the build ends by pulling back to the desk. The fitted camera (`trace.json`
+  `camera`) still drives the photo laid onto the model during the build.
 - **The browser port is paused** (session "Port the keyboard builder to the browser"): it waits
   for the builder to settle; message it with the commit to build on when the internals are done.
 

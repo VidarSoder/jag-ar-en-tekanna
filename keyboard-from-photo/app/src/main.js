@@ -72,8 +72,7 @@ async function fromExample(id) {
   await loaded;
   if (stale()) return;
   current = { id, name: info.name, keys: info.keys, build: model.build, footprintMm: model.footprintMm,
-              camera: trace.camera, photo: `examples/${id}/photo.webp?v=${info.v}`, description: `examples/${id}/description.json?v=${info.v}` };
-  $("match-photo").src = current.photo;
+              description: `examples/${id}/description.json?v=${info.v}` };
   mv.pause();
   mv.currentTime = 0;
   await wait(reduced ? 0 : 500);                           // the verdict has its moment
@@ -208,7 +207,6 @@ function play() {
   mv.pause();
   mv.currentTime = 0;
   userMoved = false;
-  hideMatch();
   if (reduced || !beats.length) {                           // no motion: the board as it stands
     mv.currentTime = end;
     mv.exposure = 1;
@@ -244,7 +242,7 @@ function play() {
       mv.exposure = 1;
       if (!userMoved) {
         mv.interpolationDecay = 420;
-        if (current?.camera) matchPhoto(run); else aim("desk");
+        aim("desk");
         setTimeout(() => { if (run === playing && !userMoved) mv.interpolationDecay = 50; }, 2600);
       }
       progressDone();
@@ -254,131 +252,6 @@ function play() {
   };
   requestAnimationFrame(tick);
 }
-
-// --- the photo laid over the model ----------------------------------------------------------
-
-// Where the photo was taken from, as model-viewer's camera: the fitted camera (a pinhole looking
-// through the photo's centre; its focal length in photo pixels, its rotation and place in the
-// board's millimetres, x right, y back, z up) turned into an orbit round the point it looks at,
-// a field of view, and the photo's place over the view: drawn whole and centred (contain), and
-// turned by the camera's roll, which model-viewer's camera cannot take.
-function matchView(cam, footprint, box) {
-  const [rx, ry, rz] = cam.rotvec, th = Math.hypot(rx, ry, rz);
-  const [kx, ky, kz] = th ? [rx / th, ry / th, rz / th] : [0, 0, 1];
-  const c = Math.cos(th), s = Math.sin(th), C = 1 - c;
-  const Rr = [[c + kx * kx * C, kx * ky * C - kz * s, kx * kz * C + ky * s],
-              [ky * kx * C + kz * s, c + ky * ky * C, ky * kz * C - kx * s],
-              [kz * kx * C - ky * s, kz * ky * C + kx * s, c + kz * kz * C]];
-  const R = Rr.map((r) => [r[0], -r[1], -r[2]]);            // world -> camera (times the top-down start)
-  const [right, down, ahead] = R;                          // the camera's axes in the world
-  const t = cam.translationMm;
-  const P = [0, 1, 2].map((i) => -(t[0] * R[0][i] + t[1] * R[1][i] + t[2] * R[2][i]));
-  const along = (12 - P[2]) / ahead[2];                    // where its axis meets the keys' height
-  const T = P.map((v, i) => v + along * ahead[i]);
-  const W = footprint?.width ?? 440, D = footprint?.depth ?? 140;
-  const gl = (v) => [(v[0] - W / 2) / 1000, v[2] / 1000, -(v[1] - D / 2) / 1000];
-  const dir = (v) => [v[0], v[2], -v[1]];
-  const [p, q] = [gl(P), gl(T)];
-  const d = p.map((v, i) => v - q[i]), r = Math.hypot(...d);
-  const theta = Math.atan2(d[0], d[2]) * 180 / Math.PI, phi = Math.acos(d[1] / r) * 180 / Math.PI;
-  const f = dir(ahead), up = [0, 1, 0];
-  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-  const level = cross(f, up), n = Math.hypot(...level), mvRight = level.map((v) => v / n);
-  const roll = Math.atan2(dot(cross(mvRight, dir(right)), f), dot(mvRight, dir(right))) * 180 / Math.PI;
-  const [Wp, Hp] = cam.imagePx, sc = Math.min(box.width / Wp, box.height / Hp);
-  const fov = 2 * Math.atan(box.height / sc / 2 / cam.focalPx) * 180 / Math.PI;
-  return { orbit: `${theta.toFixed(3)}deg ${phi.toFixed(3)}deg ${r.toFixed(4)}m`,
-           target: `${q[0].toFixed(4)}m ${q[1].toFixed(4)}m ${q[2].toFixed(4)}m`, fov: `${fov.toFixed(3)}deg`, roll,
-           photo: { width: Wp * sc, height: Hp * sc, left: (box.width - Wp * sc) / 2, top: (box.height - Hp * sc) / 2 } };
-}
-
-let matching = false;
-function layoutMatch() {
-  const m = $("match"), view = viewEl.getBoundingClientRect(), box = mv.getBoundingClientRect();
-  Object.assign(m.style, { left: `${box.left - view.left}px`, top: `${box.top - view.top}px`, width: `${box.width}px`, height: `${box.height}px` });
-  m.style.setProperty("--w", box.width);
-  const v = matchView(current.camera, current.footprintMm, box);
-  const img = $("match-photo");
-  Object.assign(img.style, { width: `${v.photo.width}px`, height: `${v.photo.height}px`, left: `${v.photo.left}px`,
-                             top: `${v.photo.top}px`, transform: `rotate(${v.roll.toFixed(3)}deg)` });   // checked: the rows then lie as model-viewer draws them
-  return v;
-}
-
-// After the build: fly to where the photo was taken, then lay the photo over the model and sweep
-// the divider across to the middle, so the model shows under it.
-async function matchPhoto(run) {
-  const v = layoutMatch();
-  mv.cameraOrbit = v.orbit;
-  mv.cameraTarget = v.target;
-  mv.fieldOfView = v.fov;
-  const m = $("match");
-  setCut(100);
-  await arrived(v, reduced ? 0 : 3000);                    // the photo only goes on once the camera is there
-  if (run !== playing || userMoved) return;
-  mv.jumpCameraToGoal();
-  matching = true;
-  m.hidden = false;
-  viewEl.classList.add("matching");
-  m.getBoundingClientRect();
-  m.classList.add("on");
-  await wait(reduced ? 0 : 650);
-  const start = performance.now(), span = reduced ? 1 : 1300;
-  const sweep = () => {
-    if (!matching || run !== playing) return;
-    const f = Math.min((performance.now() - start) / span, 1);
-    setCut(100 - 50 * (1 - (1 - f) ** 3));
-    if (f < 1) requestAnimationFrame(sweep);
-  };
-  requestAnimationFrame(sweep);
-}
-
-// Wait until the camera has glided to the match view (within 0.3 % of its distance and field of
-// view and 0.2 degrees), or the time is up; the last step is snapped by the caller.
-async function arrived(v, ms) {
-  const [theta, phi, radius] = v.orbit.split(" ").map(parseFloat);
-  const fov = parseFloat(v.fov), start = performance.now();
-  while (performance.now() - start < ms) {
-    const o = mv.getCameraOrbit(), deg = 180 / Math.PI;
-    if (Math.abs(o.radius - radius) / radius < 0.003 && Math.abs(mv.getFieldOfView() - fov) / fov < 0.003
-        && Math.abs(o.theta * deg - theta) < 0.2 && Math.abs(o.phi * deg - phi) < 0.2) return;
-    await new Promise(requestAnimationFrame);
-  }
-}
-
-function setCut(v) {
-  $("match").style.setProperty("--cut", v);
-  $("match-split").value = String(v);
-}
-
-function hideMatch() {
-  matching = false;
-  const m = $("match");
-  m.classList.remove("on");
-  m.hidden = true;
-  viewEl.classList.remove("matching");
-  mv.fieldOfView = mv.getAttribute("field-of-view");
-}
-
-$("match-split").addEventListener("input", (e) => setCut(Number(e.target.value)));
-$("match-leave").onclick = () => {
-  hideMatch();
-  if (!current) return;
-  const v = shot("desk", current);
-  mv.interpolationDecay = 420;
-  mv.cameraOrbit = v.orbit;
-  mv.cameraTarget = v.target;
-  setTimeout(() => { mv.interpolationDecay = 50; }, 2600);
-};
-addEventListener("keydown", (e) => { if (e.key === "Escape" && matching) $("match-leave").click(); });
-new ResizeObserver(() => {
-  if (!matching || !current?.camera) return;
-  const v = layoutMatch();
-  mv.cameraOrbit = v.orbit;
-  mv.cameraTarget = v.target;
-  mv.fieldOfView = v.fov;
-  mv.jumpCameraToGoal();
-}).observe(mv);
 
 // The visitor's own drag or zoom wins: the build stops moving the camera, which answers at once.
 let userMoved = false;
@@ -422,7 +295,7 @@ async function fromPhoto(file) {
   }
   if (stale()) return;
   current = { id: "standard", standard: true, name: "Standardtangentbord", keys: STANDARD_KEYS, build: model.build,
-              footprintMm: model.footprintMm, camera: null, photo: null, description: "standard/description.json" };
+              footprintMm: model.footprintMm, description: "standard/description.json" };
   mv.pause();
   mv.currentTime = 0;
   reveal();
@@ -431,7 +304,6 @@ const STANDARD_KEYS = 88;                                  // description/standa
 
 function begin() {
   playing++;                                               // a build still narrating stops
-  hideMatch();
   $("notice").hidden = true;
   stage.classList.add("busy");
   stage.classList.remove("has-mug");
