@@ -212,15 +212,21 @@ def loss_fn(logits, target):
 
 
 @torch.no_grad()
-def gold_iou(net, images, masks, channel=0):
+def gold_iou(net, images, masks, channel=0, batch=16):
+    # In batches and without gradients: all the held-out scenes at once ran the Pro's GPU out of
+    # memory (v18hoL, 2026-10-29, 16 GB by step 1,500).
     net.eval()
-    x = F.interpolate(images.float() / 255, size=(INPUT, INPUT), mode="bilinear", align_corners=False)
-    p = torch.sigmoid(net(x)[:, channel:channel + 1]) > 0.5
-    g = F.interpolate(masks[:, channel:channel + 1].float(), size=(INPUT, INPUT), mode="nearest") > 0.5
-    inter = (p & g).sum((1, 2, 3)).float()
-    union = (p | g).sum((1, 2, 3)).float()
+    out = []
+    with torch.no_grad():
+        for i in range(0, len(images), batch):
+            x = F.interpolate(images[i:i + batch].float() / 255, size=(INPUT, INPUT), mode="bilinear", align_corners=False)
+            p = torch.sigmoid(net(x)[:, channel:channel + 1]) > 0.5
+            g = F.interpolate(masks[i:i + batch, channel:channel + 1].float(), size=(INPUT, INPUT), mode="nearest") > 0.5
+            inter = (p & g).sum((1, 2, 3)).float()
+            union = (p | g).sum((1, 2, 3)).float()
+            out.append((inter / union.clamp(min=1)).cpu())
     net.train()
-    return (inter / union.clamp(min=1)).cpu().numpy()
+    return torch.cat(out).numpy()
 
 
 def main():
