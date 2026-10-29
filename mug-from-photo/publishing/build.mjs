@@ -31,8 +31,10 @@ buildSite({
   cache: {
     "/vendor/*": "public, max-age=31536000, immutable",
     "/models/*": "public, no-cache",
-    "/examples/*": "public, max-age=604800",
-    "/scene/*": "public, max-age=604800",
+    // The examples and the setting's pictures may also change under the same name (a photo
+    // re-encoded, the room remade by make-scene.py): asked each time, as the models are.
+    "/examples/*": "public, no-cache",
+    "/scene/*": "public, no-cache",
   },
   quietSizes: ["examples/"],
 });
