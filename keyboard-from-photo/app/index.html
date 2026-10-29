@@ -45,7 +45,14 @@
 <main class="work">
   <section class="stage" id="stage" aria-label="3D-modellen">
     <div class="view">
-      <model-viewer id="viewer" camera-controls interaction-prompt="none" shadow-intensity="0" exposure="1" tone-mapping="neutral" environment-image="scene/environment.hdr" camera-target="0m 0.018m -0.03m" camera-orbit="-14deg 62deg 0.9m" field-of-view="32deg" min-camera-orbit="-75deg 20deg 0.18m" max-camera-orbit="75deg 86deg 2.4m" animation-name="build" disable-pan aria-label="3D-modellen. Dra för att vrida tangentbordet."><div slot="progress-bar"></div></model-viewer>
+      <model-viewer id="viewer" camera-controls interaction-prompt="none" shadow-intensity="0" exposure="1" tone-mapping="neutral" environment-image="scene/environment.hdr" camera-target="0m 0.018m -0.03m" camera-orbit="-14deg 62deg 0.9m" field-of-view="32deg" min-camera-orbit="-Infinity 0deg 0.18m" max-camera-orbit="Infinity 88deg 2.4m" min-field-of-view="8deg" max-field-of-view="80deg" animation-name="build" disable-pan aria-label="3D-modellen. Dra för att vrida tangentbordet."><div slot="progress-bar"></div></model-viewer>
+      <div class="match" id="match" hidden>
+        <div class="match-window"><div class="match-inner"><img id="match-photo" alt="Fotot, lagt exakt över 3D-modellen" decoding="async"></div></div>
+        <span class="match-line" aria-hidden="true"><i></i></span>
+        <span class="match-tag" data-side="foto" aria-hidden="true">Foto</span><span class="match-tag" data-side="3d" aria-hidden="true">3D</span>
+        <input type="range" id="match-split" min="0" max="100" value="50" step="0.5" aria-label="Jämför fotot med 3D-modellen">
+        <button type="button" class="pill" id="match-leave">Visa skrivbordet</button>
+      </div>
       <p class="spec" id="spec"><strong id="speed"></strong><span id="spec-text">tangenter, var och en på sin plats</span></p>
       <input type="file" id="file" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true">
       <button type="button" class="slot pick"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lägg till foto</span><span class="loading"><i class="spinner" aria-hidden="true"></i>Laddar…</span></button>
@@ -64,7 +71,8 @@
         <div class="save-options" role="menu" aria-label="Ladda ner 3D">
           <div class="card">
             <button type="button" role="menuitem" data-format="glb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7zM12 12l7.5-4.3M12 12v8.5M12 12L4.5 7.7"/></svg><span>Ladda ner 3D-modellen<small>Med tangenterna och deras tryck</small></span></button>
-            <p>GLB, för 3D-program och webbsidor</p>
+            <button type="button" role="menuitem" data-format="json"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H6.5A1.5 1.5 0 0 0 5 5.5v4L3.5 12 5 14.5v4A1.5 1.5 0 0 0 6.5 20H8M16 4h1.5A1.5 1.5 0 0 1 19 5.5v4l1.5 2.5-1.5 2.5v4a1.5 1.5 0 0 1-1.5 1.5H16"/></svg><span>Ladda ner beskrivningen<small>Allt som lästes från fotot, som data</small></span></button>
+            <p>GLB för 3D-program, JSON (keyboard/1) för allt vi bygger av den</p>
           </div>
         </div>
       </div>

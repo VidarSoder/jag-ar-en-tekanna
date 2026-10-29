@@ -22,3 +22,22 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
   opacity: 0; animation: show 0.35s ease-out forwards; }
 @keyframes show { to { opacity: 1; } }
 .docked #trace path.key { fill: none; }
+
+/* The photo laid over the model: once built, the camera goes where the photo was taken and the
+   photo lies exactly on the model. A divider shows the photo to its left and the model to its
+   right; it moves by transforms only (a window slid one way, its content the other). */
+.match { position: absolute; z-index: 2; overflow: hidden; opacity: 0; transition: opacity 0.5s; --cut: 100; }
+.match.on { opacity: 1; }
+.match-window, .match-inner { position: absolute; inset: 0; overflow: hidden; }
+.match-window { transform: translateX(calc((var(--cut) - 100) * 1%)); }
+.match-inner { overflow: visible; transform: translateX(calc((100 - var(--cut)) * 1%)); }
+.match-inner img { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; }
+.match-line { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 12px rgb(80 200 255 / 0.9); transform: translateX(calc(var(--cut) * var(--w) * 0.01px)); pointer-events: none; }
+.match-line i { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgb(255 255 255 / 0.92); box-shadow: 0 4px 18px rgb(0 0 0 / 0.35), 0 0 0 3px rgb(80 200 255 / 0.55); }
+.match-line i::before { content: "‹ ›"; position: absolute; inset: 0; display: grid; place-items: center; font: 700 15px/1 var(--sans, system-ui); letter-spacing: 0.08em; color: #222; }
+.match-tag { position: absolute; bottom: 14px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 650; letter-spacing: 0.04em; color: #fff; background: rgb(0 0 0 / 0.55); pointer-events: none; }
+.match-tag[data-side="foto"] { left: 14px; }             /* not .photo: that is the shared stage's photo layer */
+.match-tag[data-side="3d"] { right: 14px; }
+#match-split { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+#match-leave { position: absolute; top: 12px; right: 12px; }
+.view.matching .hint { opacity: 0; }

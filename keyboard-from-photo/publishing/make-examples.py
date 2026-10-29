@@ -2,9 +2,12 @@
 (WebP, at most 1280 px) and a thumbnail, the reference model on the gaming desk (model.glb: the
 reference merged into app/scene/setting.glb, still building itself) and
 the trace the page draws while it "reads" the photo (the page takes the build's beats and the
-board's size from the model itself): the outline of the keyboard and every key's
-four corners, as shares of the photo's width and height. app/examples/examples.json lists them
-with their Swedish names, key counts and the photos' credits and licences.
+board's size from the model itself): the outline of the keyboard, every key's four corners (as
+shares of the photo's width and height) and the camera fitted to the photo (where it was taken
+from, in the board's frame), which the page uses to lay the photo exactly over the model; and the
+keyboard/1 description itself (description.json), the input every builder and generator takes.
+app/examples/examples.json lists them with their Swedish names, key counts and the photos' credits
+and licences.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/publishing/make-examples.py
 """
@@ -84,7 +87,10 @@ def main():
             x, y, w, h = k["x"], k["y"], k["w"], k["h"]
             q = ph.to_photo([[x, y], [x + w, y], [x + w, y + h], [x, y + h]])
             keys.append([[round(float(px) / W, 4), round(float(py) / H, 4)] for px, py in q])
-        trace = {"aspect": round(W / H, 5), "outline": outline(Image.open(GOLD / "masks" / f"{id_}.png")), "keys": keys}
+        ref = json.loads((board / "reference.json").read_text())
+        trace = {"aspect": round(W / H, 5), "outline": outline(Image.open(GOLD / "masks" / f"{id_}.png")), "keys": keys,
+                 "camera": ref["camera"]}                     # where the photo was taken from, in the board's frame
+        (d / "description.json").write_text(json.dumps(ref["keyboard"], indent=1, ensure_ascii=False) + "\n")
         (d / "trace.json").write_text(json.dumps(trace, separators=(",", ":")))
         listing.append({"id": id_, "name": e["title_sv"], "keys": check["keys"], "aspect": trace["aspect"],
                         "credit": e["credit"], "license": e["license"], "source": e["source"],

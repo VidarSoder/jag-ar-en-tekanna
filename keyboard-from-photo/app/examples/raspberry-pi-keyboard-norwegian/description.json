@@ -1,0 +1,1101 @@
+{
+ "schema": "keyboard/1",
+ "id": "raspberry-pi-keyboard-norwegian",
+ "name": "Raspberry Pi keyboard, Norwegian",
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "low-profile",
+  "keyCount": 79
+ },
+ "layout": {
+  "standard": "iso",
+  "enter": "iso-narrow",
+  "leftShift": "iso",
+  "rightShift": "other",
+  "backspace": "other",
+  "bottomRow": "other",
+  "functionRow": "half-height",
+  "arrows": "inverted-t-half-height",
+  "navCluster": "none",
+  "numpad": "none"
+ },
+ "keys": [
+  {
+   "x": 0.12,
+   "y": 0.38,
+   "w": 1.0178571428571428,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Esc",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 1.138,
+   "y": 0.38,
+   "w": 1.0178571428571428,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "F1",
+    "extra": [
+     "F11"
+    ],
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 2.156,
+   "y": 0.38,
+   "w": 1.0178571428571428,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "F2",
+    "extra": [
+     "F12"
+    ],
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 3.174,
+   "y": 0.38,
+   "w": 1.0178571428571428,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "F3",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 4.191,
+   "y": 0.38,
+   "w": 1.0178571428571428,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "F4",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 5.209,
+   "y": 0.38,
+   "w": 1.0178571428571428,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "F5",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 6.227,
+   "y": 0.38,
+   "w": 1.0178571428571428,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "F6",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 7.245,
+   "y": 0.38,
+   "w": 1.0178571428571428,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "F7",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 8.263,
+   "y": 0.38,
+   "w": 1.0178571428571428,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "F8",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 9.281,
+   "y": 0.38,
+   "w": 1.0178571428571428,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "F9",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 10.299,
+   "y": 0.38,
+   "w": 1.0178571428571428,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "F10",
+    "extra": [
+     "ScrLk"
+    ],
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 11.316,
+   "y": 0.38,
+   "w": 1.0178571428571428,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Num Lock",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 12.334,
+   "y": 0.38,
+   "w": 1.0178571428571428,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "PrtScn",
+    "extra": [
+     "SysRq"
+    ],
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 13.352,
+   "y": 0.38,
+   "w": 1.0178571428571428,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Delete",
+    "extra": [
+     "Ins"
+    ],
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "|",
+    "shift": "§",
+    "layout": "nordic"
+   }
+  },
+  {
+   "x": 1.0,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "1",
+    "shift": "!",
+    "layout": "nordic"
+   }
+  },
+  {
+   "x": 2.0,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "2",
+    "shift": "\"",
+    "altgr": "@",
+    "layout": "nordic"
+   }
+  },
+  {
+   "x": 3.0,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "3",
+    "shift": "#",
+    "altgr": "£",
+    "layout": "nordic"
+   }
+  },
+  {
+   "x": 4.0,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "4",
+    "shift": "¤",
+    "altgr": "$",
+    "layout": "nordic"
+   }
+  },
+  {
+   "x": 5.0,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "5",
+    "shift": "%",
+    "layout": "nordic"
+   }
+  },
+  {
+   "x": 6.0,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "6",
+    "shift": "&",
+    "layout": "nordic"
+   }
+  },
+  {
+   "x": 7.0,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "7",
+    "shift": "/",
+    "altgr": "{",
+    "extra": [
+     "7"
+    ],
+    "layout": "nordic-numpad"
+   }
+  },
+  {
+   "x": 8.0,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "8",
+    "shift": "(",
+    "altgr": "[",
+    "extra": [
+     "8"
+    ],
+    "layout": "nordic-numpad"
+   }
+  },
+  {
+   "x": 9.0,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "9",
+    "shift": ")",
+    "altgr": "]",
+    "extra": [
+     "9"
+    ],
+    "layout": "nordic-numpad"
+   }
+  },
+  {
+   "x": 10.0,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "0",
+    "shift": "=",
+    "altgr": "}",
+    "extra": [
+     "*"
+    ],
+    "layout": "nordic-numpad"
+   }
+  },
+  {
+   "x": 11.0,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "+",
+    "shift": "?",
+    "layout": "nordic"
+   }
+  },
+  {
+   "x": 12.0,
+   "y": 1.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "\\",
+    "shift": "`",
+    "altgr": "´",
+    "layout": "nordic"
+   }
+  },
+  {
+   "x": 13.0,
+   "y": 1.0,
+   "w": 1.25,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Backspace",
+    "extra": [
+     "⟵"
+    ],
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 2.0,
+   "w": 1.5,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Tab",
+    "extra": [
+     "⇤⇥"
+    ],
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 1.5,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Q"
+   }
+  },
+  {
+   "x": 2.5,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "W"
+   }
+  },
+  {
+   "x": 3.5,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "E",
+    "extra": [
+     "€"
+    ],
+    "layout": "letter-altgr"
+   }
+  },
+  {
+   "x": 4.5,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "R"
+   }
+  },
+  {
+   "x": 5.5,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "T"
+   }
+  },
+  {
+   "x": 6.5,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Y"
+   }
+  },
+  {
+   "x": 7.5,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "U",
+    "extra": [
+     "4"
+    ],
+    "layout": "letter-numpad"
+   }
+  },
+  {
+   "x": 8.5,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "I",
+    "extra": [
+     "5"
+    ],
+    "layout": "letter-numpad"
+   }
+  },
+  {
+   "x": 9.5,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "O",
+    "extra": [
+     "6"
+    ],
+    "layout": "letter-numpad"
+   }
+  },
+  {
+   "x": 10.5,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "P",
+    "extra": [
+     "-"
+    ],
+    "layout": "letter-numpad"
+   }
+  },
+  {
+   "x": 11.5,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Å"
+   }
+  },
+  {
+   "x": 12.5,
+   "y": 2.0,
+   "w": 0.75,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "¨",
+    "shift": "^",
+    "altgr": "~",
+    "layout": "nordic"
+   }
+  },
+  {
+   "x": 13.25,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Enter",
+    "extra": [
+     "↵"
+    ],
+    "layout": "left-top"
+   },
+   "x2": 0.25,
+   "y2": 1.0,
+   "w2": 0.75,
+   "h2": 1.0
+  },
+  {
+   "x": 0.0,
+   "y": 3.0,
+   "w": 1.75,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Caps\nLock",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 1.75,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "A"
+   }
+  },
+  {
+   "x": 2.75,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "S"
+   }
+  },
+  {
+   "x": 3.75,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "D"
+   }
+  },
+  {
+   "x": 4.75,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "F"
+   }
+  },
+  {
+   "x": 5.75,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "G"
+   }
+  },
+  {
+   "x": 6.75,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "H"
+   }
+  },
+  {
+   "x": 7.75,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "J",
+    "extra": [
+     "1"
+    ],
+    "layout": "letter-numpad"
+   }
+  },
+  {
+   "x": 8.75,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "K",
+    "extra": [
+     "2"
+    ],
+    "layout": "letter-numpad"
+   }
+  },
+  {
+   "x": 9.75,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "L",
+    "extra": [
+     "3"
+    ],
+    "layout": "letter-numpad"
+   }
+  },
+  {
+   "x": 10.75,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Ø",
+    "extra": [
+     "+"
+    ],
+    "layout": "letter-numpad"
+   }
+  },
+  {
+   "x": 11.75,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Æ"
+   }
+  },
+  {
+   "x": 12.75,
+   "y": 3.0,
+   "w": 0.75,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "'",
+    "shift": "*",
+    "layout": "nordic"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 4.0,
+   "w": 1.25,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Shift",
+    "extra": [
+     "⇧"
+    ],
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 1.25,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "<",
+    "shift": ">",
+    "layout": "nordic"
+   }
+  },
+  {
+   "x": 2.25,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Z"
+   }
+  },
+  {
+   "x": 3.25,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "X"
+   }
+  },
+  {
+   "x": 4.25,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "C"
+   }
+  },
+  {
+   "x": 5.25,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "V"
+   }
+  },
+  {
+   "x": 6.25,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "B"
+   }
+  },
+  {
+   "x": 7.25,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "N"
+   }
+  },
+  {
+   "x": 8.25,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "M",
+    "extra": [
+     "0",
+     "µ"
+    ],
+    "layout": "letter-numpad"
+   }
+  },
+  {
+   "x": 9.25,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": ",",
+    "shift": ";",
+    "layout": "nordic"
+   }
+  },
+  {
+   "x": 10.25,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": ".",
+    "shift": ":",
+    "extra": [
+     "."
+    ],
+    "layout": "nordic-numpad"
+   }
+  },
+  {
+   "x": 11.25,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "-",
+    "shift": "_",
+    "extra": [
+     "/"
+    ],
+    "layout": "nordic-numpad"
+   }
+  },
+  {
+   "x": 12.25,
+   "y": 4.0,
+   "w": 2.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Shift",
+    "extra": [
+     "⇧"
+    ],
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Ctrl",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 1.0,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Fn",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 2.0,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "extra": [
+     "raspberry"
+    ],
+    "layout": "logo"
+   }
+  },
+  {
+   "x": 3.0,
+   "y": 5.0,
+   "w": 1.25,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Alt",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 4.25,
+   "y": 5.0,
+   "w": 4.75,
+   "h": 1.0,
+   "profileRow": "uniform"
+  },
+  {
+   "x": 9.0,
+   "y": 5.0,
+   "w": 1.25,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Alt",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 10.25,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Ctrl",
+    "layout": "left-top"
+   }
+  },
+  {
+   "x": 12.41,
+   "y": 5.04,
+   "w": 1.0,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "↑ PgUp",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 11.41,
+   "y": 5.54,
+   "w": 1.0,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "← Home",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 12.41,
+   "y": 5.54,
+   "w": 1.0,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "↓ PgDn",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 13.41,
+   "y": 5.54,
+   "w": 1.0,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "→ End",
+    "layout": "small"
+   }
+  }
+ ],
+ "keycaps": {
+  "profile": "other",
+  "sculpt": "uniform",
+  "dish": "flat",
+  "material": "abs",
+  "legends": {
+   "language": "nb-NO",
+   "os": "none",
+   "method": "unknown",
+   "placement": "top-left"
+  },
+  "colourway": {
+   "alpha": {
+    "cap": "#29292c",
+    "legend": "#f2f2f2"
+   }
+  },
+  "profileGeometry": {
+   "basis": "approximation",
+   "note": "Low uniform caps with a shallow dish (K835, Raspberry Pi style), drawn by eye.",
+   "dishDepthMm": 0.4,
+   "bottomMm": {
+    "w": 18.0,
+    "d": 18.0
+   },
+   "topMm": {
+    "w": 14.8,
+    "d": 14.4
+   },
+   "rows": {
+    "uniform": {
+     "heightMm": 7.0,
+     "topTiltDeg": 0
+    }
+   }
+  }
+ },
+ "internals": {
+  "mechanism": "rubber-dome-membrane",
+  "resolution": {
+   "step": "cues",
+   "build": "rubber-dome-membrane",
+   "note": "The Raspberry Pi keyboard is a membrane keyboard with low caps (assumed, not seen)."
+  }
+ },
+ "case": {
+  "material": "plastic",
+  "finish": "matte",
+  "keyExposure": "recessed",
+  "outline": "rounded-rectangle",
+  "sideProfile": "wedge",
+  "cornerRadiusMm": 8.0,
+  "heightMm": {
+   "front": 16.0,
+   "back": 22.0
+  },
+  "colour": "#232325",
+  "footprintMm": {
+   "width": 286.0,
+   "depth": 124.7
+  },
+  "bezelMm": {
+   "left": 4.63,
+   "top": 9.51,
+   "right": 6.9,
+   "bottom": 7.35
+  },
+  "keySinkMm": -0.5
+ },
+ "provenanceDefault": {
+  "source": "measured",
+  "by": "claude",
+  "ref": "eval/gold/photos/raspberry-pi-keyboard-norwegian.jpg",
+  "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+ },
+ "provenance": {
+  "/keycaps/profile": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "by": "claude",
+   "note": "Low flat membrane caps; drawn with the builder's low uniform shape."
+  },
+  "/case/heightMm": {
+   "source": "assumed",
+   "confidence": 0.3,
+   "by": "claude",
+   "note": "Not visible from above."
+  },
+  "/keycaps/legends/language": {
+   "source": "seen",
+   "confidence": 0.9,
+   "by": "claude",
+   "note": "Å, Ø and Æ on their own keys, § top left: Norwegian."
+  },
+  "/case/colour": {
+   "source": "seen",
+   "by": "claude",
+   "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+  },
+  "/keycaps/colourway": {
+   "source": "seen",
+   "by": "claude",
+   "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+  },
+  "/case/bezelMm": {
+   "source": "measured",
+   "by": "claude",
+   "note": "The case's outline (gold mask corners) round the fitted key grid."
+  },
+  "/case/keySinkMm": {
+   "source": "inferred",
+   "by": "claude",
+   "note": "Read off the photo by eye (layout.json describe.keySinkMm)."
+  }
+ },
+ "notes": "Read off the photo by Claude, 2026-10-29: the official Raspberry Pi keyboard with Norwegian legends: a compact 14.25 u layout, a half-height top row (Esc, F1-F10 with F11, F12 and ScrLk on Fn, Num Lock, PrtScn, Delete/Ins), a narrow Enter (1 u above, 0.75 u below), a numpad overlay printed small at the top right of 7-0, U-P, J-Ø, M and . -, a Raspberry Pi key, half-height arrows tucked into the bottom row (Home and End on Fn), three LEDs top right. Tab 1.5 u and Caps Lock 1.75 u, with narrow 0.75 u keys for ^ ¨ ~ and * ' beside the Enter, so the Nordic rows fit in 14.25 u."
+}
