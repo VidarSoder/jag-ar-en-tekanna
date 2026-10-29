@@ -12,6 +12,8 @@ photo ──reader──▶ keyboard/1 description ──to_ref──▶ builder
       ──merge──▶ GLB on the desk ──page──▶ narrated, framed, lit build
 ```
 
+- **The builder's inputs are the description, the photo and the camera fitted to it**; the photo
+  only lends the case's decals their pixels (without it a decal with text is drawn in type).
 - **The reader's only output is a keyboard/1 description** (`description/keyboard-1.schema.json`).
   Nothing else reaches the builder: `eval/references/building/from_description.py` `to_ref` is
   the only way in, and the hand-made references use it too.
@@ -25,15 +27,21 @@ photo ──reader──▶ keyboard/1 description ──to_ref──▶ builder
 
 ## What the reader outputs, and what each field does
 
-The schema requires only `schema`, `form` and `layout` (a description may lean on a layout
-reference); **the builder needs the full `keys` array** (`keysMode` "full", every key with its
-place and legends). With only keys and form it still builds and animates (tested): every other
+The schema requires only `schema`, `form` and `layout`. The builder expands what the key array
+leaves out: a description may list every key, or name a standard layout and patch it (the
+natural way to read a common board: "qmk:tkl_iso in Swedish, Esc red, E's cap pulled"), or give
+only its form (the standard layout of that size and standard is assumed). Boards whose keys have
+no place on the key grid (placed by pose alone: DataHand, CharaChorder, Twiddler) are not built
+yet; the builder says so instead of failing. With only keys and form it still builds and animates (tested): every other
 field falls back to a default, and the builder never fails. But a default is a guess: the reader
 should output every field it can see, and mark the rest in `provenance` as assumed.
 
 | Field | Read from the photo | Drives |
 |---|---|---|
-| `keys[]` x, y, w, h (u), x2/y2/w2/h2 | key outlines | every cap, its switch and stabilizer, the deck's holes, the plan lines, the waves' order |
+| `layout.ref` + `keysMode` "patch" + `keys[]` changes | "a standard Nordic TKL, except …" | the key array from the layout library (`description/layouts/`) with the language's legends, then each change matched by `iso`, `id` or `at` (changed, `remove`d, or added) |
+| `keys[]` x, y, w, h (u), x2/y2/w2/h2 | key outlines (when no standard layout fits) | every cap, its switch and stabilizer, the deck's holes, the plan lines, the waves' order |
+| `keys[].marks` | stains, dirt, scratches, shine, stickers, yellowing on a cap | painted over the cap's colour and legends |
+| `case.decals` (kind, text, `atMm`, `sizeMm`) | logos, model names, labels, lock lights on the case | a patch of the case top textured with the photo's own pixels (straightened through the fitted camera, clear where it matches the case), under the keys |
 | `keys[].legend` main/shift/altgr/front/extra | the printed legends | the legend atlas; F and J start the waves; letters for the typed word |
 | `keys[].legend.layout` | how the legends sit on the cap (19 arrangements) | where each legend is drawn |
 | `keys[].legend.worn` | worn-off print | the cap drawn blank, as it looks |
@@ -54,6 +62,15 @@ should output every field it can see, and mark the rest in `provenance` as assum
 pulls dark plastic lighter and bluer, light plastic darker and reds greyer; the references'
 colours were corrected by eye (`layout.json` `describe.colours`, provenance "seen"). Train on
 those.
+
+## Every scenario, tested
+
+`tests/test_scenarios.py` generates seeded variations of every reference and of the layout library
+and checks the build does what each says: caps pulled, switches out, empty slots, recoloured caps
+and groups, swapped caps, marks, keys held down, standard layouts with changes in several
+languages, a description with only its form. It is the place to add a scenario the reader meets
+(each one a description, and what the build must show), and the training set's generator can
+draw from the same variations.
 
 ## The reader's second output: where the keyboard is in the photo
 

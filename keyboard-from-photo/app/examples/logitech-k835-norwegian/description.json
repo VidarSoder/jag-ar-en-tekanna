@@ -1086,7 +1086,33 @@
    "right": -1.79,
    "bottom": 7.62
   },
-  "keySinkMm": -1.0
+  "keySinkMm": -1.0,
+  "decals": [
+   {
+    "kind": "logo",
+    "text": "logi",
+    "atMm": [
+     324.51,
+     112.51
+    ],
+    "sizeMm": [
+     18.09,
+     13.12
+    ]
+   },
+   {
+    "kind": "light",
+    "text": "Caps Lock, Scroll Lock",
+    "atMm": [
+     301.53,
+     110.87
+    ],
+    "sizeMm": [
+     18.46,
+     10.77
+    ]
+   }
+  ]
  },
  "provenanceDefault": {
   "source": "measured",
@@ -1138,6 +1164,11 @@
    "source": "inferred",
    "by": "claude",
    "note": "Read off the photo by eye (layout.json describe.keySinkMm)."
+  },
+  "/case/decals": {
+   "source": "seen",
+   "by": "claude",
+   "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."
   }
  },
  "notes": "Read off the photo by Claude, 2026-10-29: Logitech K835 TKL with Norwegian ISO legends (combined Nordic caps on the Ø and Æ keys show Ö and Ä too), lowercase modifier names, media icons under the F-keys, two status LEDs and the logi mark where PrtSc/ScrLk/Pause would be, keys standing proud of a grey plate. The F-row is at the standard TKL places (Esc 0, F1 2, F5 6.5, F9 11 u), measured by eye from the keycap edges against the § key, and set by hand: the bright plate round the F-row misleads the seam fit there."

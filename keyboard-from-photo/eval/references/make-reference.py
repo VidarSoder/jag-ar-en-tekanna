@@ -22,6 +22,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "measuring"))
+from building import decals  # noqa: E402
 from building.from_description import bezel_of, to_ref  # noqa: E402
 from building.glb import INTERNALS, to_glb  # noqa: E402
 from building.model import APPROXIMATE, Mesh, build, prism, rounded_rect  # noqa: E402
@@ -314,7 +315,7 @@ def make(id_):
     case = ref["case"]
     points, tris, mats, uvs, atlas = build(ref)
     colours = {m: np.array([int(m[i:i + 2], 16) for i in (5, 7, 9)]) / 255 for m in set(mats) if m.startswith("key:")}
-    colours["case"] = colours["deck"] = np.array([int(kb["case"]["colour"][i:i + 2], 16) for i in (1, 3, 5)]) / 255
+    colours["case"] = colours["deck"] = colours["decal"] = np.array([int(kb["case"]["colour"][i:i + 2], 16) for i in (1, 3, 5)]) / 255
     colours.update({m: np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)]) / 255 for m, (c, *_rest) in INTERNALS.items()})
     (out / "model.glb").write_bytes(to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
                                            uvs=uvs, atlas=atlas, parts=build.parts))
@@ -342,6 +343,23 @@ def make(id_):
         points, tris, mats, uvs, atlas = build(ref)
         (out / "model.glb").write_bytes(to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
                                                uvs=uvs, atlas=atlas, parts=build.parts))
+    # What is printed on the case (layout.json describe.decals: boxes in the photo, read by eye):
+    # placed on the case top through the camera and recorded in the description; then the final
+    # build, which takes their pixels from the photo.
+    boxes = layout.get("describe", {}).get("decals") or []
+    if boxes:
+        depth = (case["extentU"][3] - case["extentU"][1]) * PITCH
+        top = lambda y: case["frontHeightMm"] + (case["backHeightMm"] - case["frontHeightMm"]) * y / depth
+        kb["case"]["decals"] = [{**{k: v for k, v in d.items() if k != "photoBoxPx"}, **decals.place(d["photoBoxPx"], cam, top)} for d in boxes]
+        kb.setdefault("provenance", {})["/case/decals"] = {"source": "seen", "by": "claude",
+                                                             "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."}
+    saved = Camera.from_json(cam.as_json())                  # the camera as recorded, so a rebuild matches byte for byte
+    ref = to_ref(kb, PITCH, photo=photo, camera=saved)
+    case = ref["case"]
+    points, tris, mats, uvs, atlas = build(ref)
+    (out / "model.glb").write_bytes(to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
+                                           uvs=uvs, atlas=atlas, parts=build.parts))
+    ref = {k: v for k, v in ref.items() if k not in ("photo", "camera")}
     ref["cameraTiltDeg"] = round(tilt, 1)
     ref["camera"] = cam.as_json()
     (out / "reference.json").write_text(json.dumps(ref, indent=1, ensure_ascii=False) + "\n")

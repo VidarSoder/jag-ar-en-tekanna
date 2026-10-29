@@ -36,6 +36,7 @@ eval/references/
 │   └── keys.py             the layout fitted to the photo; keys.json and keys.png
 ├── building/
 │   ├── from_description.py a keyboard/1 description -> the builder's input: the only way in
+│   ├── decals.py           logos and text on the case: placed through the camera, their pixels from the photo
 │   ├── model.py            builder input -> triangles: the case (tray and deck), the internals, keycaps per profile row
 │   ├── internals.py        what is inside: the mechanism's layers and every key's switch, stabilizer or dome
 │   ├── legends.py          the legend atlas: one texture cell per cap top, its colour and legends as printed

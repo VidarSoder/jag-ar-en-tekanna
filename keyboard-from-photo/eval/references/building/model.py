@@ -18,8 +18,8 @@ from pathlib import Path
 
 import numpy as np
 
-from . import internals
-from .from_description import key_colours
+from . import decals, internals
+from .from_description import key_colours, key_rects
 from .legends import make_atlas
 
 PROFILES = json.loads((Path(__file__).resolve().parents[3] / "description" / "keycap-profiles.json").read_text())["profiles"]
@@ -228,9 +228,7 @@ def build(ref):
     for i, key in enumerate(kb["keys"]):
         state = key.get("state", "complete")
         cap, legend_colour = key_colours(kb, key)
-        rects = [(key["x"], key["y"], key.get("w", 1), key.get("h", 1))]
-        if "x2" in key:
-            rects.append((key["x"] + key["x2"], key["y"] + key["y2"], key["w2"], key["h2"]))
+        rects = key_rects(key)
         for j, (x, y, w, h) in enumerate(rects):
             ax, ay = to_mm(x, y + h)
             bx, by = to_mm(x + w, y)
@@ -242,7 +240,7 @@ def build(ref):
             draw = drawing.get(str(i), {})
             faces.append({"w_mm": tx1 - tx0, "h_mm": ty1 - ty0, "cap_rgb": rgb(cap),
                           "legend": key.get("legend") if j == 0 else None, "style": draw.get("style", "center"),
-                          "worn": draw.get("worn"), "colour": rgb(legend_colour)})
+                          "worn": draw.get("worn"), "colour": rgb(legend_colour), "marks": key.get("marks") if j == 0 else None})
             caps.append((i, key, ax, ay, bx, by))
             cap_of.setdefault(i, cap)
     # What is inside: the mechanism's layers and every key's switch, under its cap.
@@ -263,13 +261,34 @@ def build(ref):
     for key in kb["keys"]:
         if key.get("state") == "empty":                      # no key at all here: the case is whole
             continue
-        for x, y, w, h in ([(key["x"], key["y"], key.get("w", 1), key.get("h", 1))]
-                           + ([(key["x"] + key["x2"], key["y"] + key["y2"], key["w2"], key["h2"])] if "x2" in key else [])):
+        for x, y, w, h in key_rects(key):
             ax, ay = to_mm(x, y + h)
             bx, by = to_mm(x + w, y)
             holes.append((max(ax + gw, area[0]), max(ay + gd, area[1]), min(bx - gw, area[2]), min(by - gd, area[3])))
     hole_ink = deck(mesh, area, holes, plane)
+    # What is printed on the case outside the keys (case.decals): taken from the photo where there is
+    # one (through its fitted camera), else drawn from its text; packed into the same atlas.
+    marks = []
+    for decal in (kb.get("case") or {}).get("decals") or []:
+        if not decal.get("atMm") or not decal.get("sizeMm"):
+            continue
+        image = (decals.texture(ref["photo"], ref["camera"], plane, decal) if ref.get("photo") is not None and ref.get("camera") is not None
+                 else decals.drawn(decal))
+        faces.append({"w_mm": decal["sizeMm"][0], "h_mm": decal["sizeMm"][1], "image": image})
+        marks.append(decal)
     atlas, cells = make_atlas(faces)
+    for decal, cell in zip(marks, cells[len(cells) - len(marks):]):
+        (cx, cy), (w, h) = decal["atMm"], decal["sizeMm"]
+        a = math.radians(decal.get("rotationDeg", 0.0))
+        corner = lambda lx, ly: (cx + lx * math.cos(a) - ly * math.sin(a), cy + lx * math.sin(a) + ly * math.cos(a))
+        (u0, v0, u1, v1) = cell["rect"]
+        pts = [corner(-w / 2, -h / 2), corner(w / 2, -h / 2), corner(w / 2, h / 2), corner(-w / 2, h / 2)]
+        uvs_of = {pts[0]: (u0, v1), pts[1]: (u1, v1), pts[2]: (u1, v0), pts[3]: (u0, v0)}   # the cell's top is the back
+        mesh.uv_of = lambda q: uvs_of.get((q[0], q[1]), (u0, v0))
+        mesh.group = "case"
+        mesh.quad(*[(x, y, plane(y) + 0.06) for x, y in pts], "decal")
+        mesh.uv_of = None
+    cells = cells[:len(cells) - len(marks)] if marks else cells
     spans = {}
     travel = internals.TRAVEL.get(build_name, 3.5)
     for (i, key, ax, ay, bx, by), cell in zip(caps, cells):
@@ -292,6 +311,6 @@ def build(ref):
     build.parts = {"keyOfTriangle": mesh.key_ids(), "groupOfTriangle": mesh.groups(), "keys": keys,
                    "switches": switches, "layers": [label for label, _, _ in layers], "internals": build_name,
                    "stabs": sorted({int(g[5:]) for g in mesh.groups() if g.startswith("stab:")}),
-                   "ink": {"case": hole_ink}, "lines": internals.add.lines, "anatomy": internals.add.anatomy,
+                   "ink": {"case": hole_ink}, "lines": internals.add.lines, "anatomy": internals.add.anatomy, "subs": internals.add.subs,
                    "case": {"widthMm": round(W, 3), "depthMm": round(D, 3), "frontMm": fh, "backMm": bh, "cornerMm": r}}
     return points, tris, mats, uvs, atlas

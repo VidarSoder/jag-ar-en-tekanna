@@ -17,6 +17,12 @@ description/
 │                            parts, z-stack, cap-off and switch-out looks, stabilizers, sockets, plates, and the
 │                            default chain and builds; every number with basis and source, unknowns null
 ├── mechanisms.schema.json   the shape of mechanisms.json
+├── layouts/                 the layout library a description can name instead of listing keys (layout.ref):
+│   ├── make-layouts.py      writes the two files below
+│   ├── layouts.json         16 standard key arrays (QMK community layout names: fullsize, tkl, 75, 65, 60,
+│   │                        hhkb, ortho 4x12; ANSI and ISO), each key with its ISO/IEC 9995 position or id
+│   └── legends.json         the legends each language prints at each position (US, UK, Swedish/Finnish,
+│                            Norwegian, Danish, German) and the names on the other keys
 ├── validate.py              checks the schema, examples/, corpus/, invalid/, keycap-profiles.json and
 │                            mechanisms.json, and runs every valid instance through the default chain
 ├── examples/                eight full instances (as a reader or annotator would write them): Keychron Q1 ISO

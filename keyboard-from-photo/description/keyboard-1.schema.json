@@ -492,8 +492,7 @@
         { "required": ["x", "y"] },
         { "required": ["pose"] },
         { "required": ["at"] },
-        { "required": ["iso"] }
-      ],
+        { "required": ["iso"] }, { "required": ["id"] }],
       "properties": {
         "x": { "type": "number", "minimum": -60, "maximum": 160, "description": "Left edge in u, before rotation." },
         "y": { "type": "number", "minimum": -30, "maximum": 60, "description": "Top edge in u, before rotation." },
@@ -537,6 +536,24 @@
           "enum": ["complete", "cap-missing", "switch-missing", "empty", "unknown"],
           "default": "complete",
           "description": "What is physically there, as the photo shows it. complete (default): a cap on its switch. cap-missing: the cap is pulled and the switch shows (MX stem and housing, Topre slider, a scissor and dome over the membrane, a buckling spring in its barrel; the builder draws it from mechanisms.json capOff). switch-missing: the switch is gone too: an empty plate cutout with the hot-swap socket or solder pads below, or a bare spot on the membrane of a non-mechanical board (mechanisms.json switchOff). empty: no key at this position at all (a blocker, an unused slot), drawn as nothing. unknown: hidden (under a hand, out of frame): drawn as complete, marked not seen, never scored. Read from the photo, so provenance 'seen'; a reader learns to detect missing caps. A key with state cap-missing, switch-missing or empty carries no cap fields (legend, profile, capSwap ...); switch-missing and empty carry no switch."
+        },
+        "marks": {
+          "type": "array",
+          "maxItems": 12,
+          "description": "Marks on the cap's top as the photo shows them, painted over its colour and legends: a coffee stain, grime in the dish, scratches, the shine of worn ABS, a sticker, yellowing. Read from the photo (provenance 'seen').",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind"],
+            "properties": {
+              "kind": { "type": "string", "enum": ["stain", "dirt", "scratch", "shine", "sticker", "discoloration"] },
+              "colour": { "$ref": "#/$defs/colour" },
+              "at": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0, "maximum": 1 }, "description": "Its middle on the cap's top: across (0 left .. 1 right) and down (0 back edge .. 1 front edge). Default the middle." },
+              "size": { "type": "number", "minimum": 0, "maximum": 1.5, "description": "Its size as a share of the cap top's shorter side. Default 0.35." },
+              "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+              "seed": { "type": "integer", "minimum": 0, "description": "Which pattern of speckles or scratches (the builder draws the same one for the same seed)." }
+            }
+          }
         },
         "capSwap": {
           "type": "object",
@@ -1106,6 +1123,24 @@
       "description": "The main case and the default shell for every body. Colour, key exposure, outline and side profile are visible; material is often inferable; mount and weight are spec-only.",
       "allOf": [{ "$ref": "#/$defs/shell" }],
       "properties": {
+        "decals": {
+          "type": "array",
+          "maxItems": 32,
+          "description": "What is printed on or fitted to the case outside the keys, as the photo shows it: the maker's logo, a model name, labels, lock lights. Where it is and what it is; its pixels are taken from the photo at build time (seen through the fitted camera, straightened), or drawn from its text when there is no photo.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "atMm", "sizeMm"],
+            "properties": {
+              "kind": { "type": "string", "enum": ["logo", "text", "label", "light", "port", "sticker", "other"] },
+              "text": { "type": "string", "maxLength": 80, "description": "What it says, when it says something ('logi', 'zebronics')." },
+              "atMm": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" }, "description": "Its middle on the case's top: mm from the case's left edge and from its front edge." },
+              "sizeMm": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 }, "description": "Its width (along the case) and depth, mm." },
+              "rotationDeg": { "type": "number", "minimum": -180, "maximum": 180 },
+              "colour": { "$ref": "#/$defs/colour", "description": "Its ink, for drawing it when there is no photo." }
+            }
+          }
+        },
         "mount": {
           "type": "string",
           "enum": ["tray", "top", "bottom", "sandwich", "gasket", "leaf-spring", "o-ring", "plateless", "integrated-plate", "other", "unknown"],

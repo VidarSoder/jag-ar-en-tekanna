@@ -61,14 +61,17 @@ def shade(points, tris, mats, colours, tri_id, light=(0.25, -0.5, 1.0), ambient=
     t = tri_id[hit]
     rgb = base[t]
     if atlas is not None and uvs is not None:
-        tex = np.asarray(atlas, float) / 255
+        tex = np.asarray(atlas.convert("RGBA"), float) / 255
         keyed = np.array([m == "keys" for m in mats])[t]
+        decal = np.array([m == "decal" for m in mats])[t]
         b = rasterize.bary[hit]
         w0, w1 = b[:, 0], b[:, 1]
         uv3 = uvs.reshape(-1, 3, 2)[t]
         uv = w0[:, None] * uv3[:, 0] + w1[:, None] * uv3[:, 1] + (1 - w0 - w1)[:, None] * uv3[:, 2]
         px = np.clip((uv * [tex.shape[1], tex.shape[0]]).astype(int), 0, [tex.shape[1] - 1, tex.shape[0] - 1])
-        rgb[keyed] = tex[px[keyed, 1], px[keyed, 0]]
+        rgb[keyed] = tex[px[keyed, 1], px[keyed, 0], :3]
+        texel = tex[px[decal, 1], px[decal, 0]]               # a decal: its print over the case, by its alpha
+        rgb[decal] = texel[:, :3] * texel[:, 3:] + rgb[decal] * (1 - texel[:, 3:])
     img[hit] = rgb * light_f[t][:, None]
     return img
 

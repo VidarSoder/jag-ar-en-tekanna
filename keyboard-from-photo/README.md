@@ -49,7 +49,8 @@ keyboard-from-photo/
 │   ├── vendor/            model-viewer 3.5.0 (Apache 2.0), pinned, SHA256SUMS: the 3D view until web-shell's viewer
 │   └── icon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, og.jpg, manifest.webmanifest
 ├── tests/
-│   └── test_descriptions_build.py   descriptions alone rebuild the models byte for byte; sparse ones, key states and colour roles build right
+│   ├── test_descriptions_build.py   descriptions alone rebuild the models byte for byte; sparse ones, key states and colour roles build right
+│   └── test_scenarios.py   seeded scenarios (missing, recoloured, swapped, marked, pressed caps; layouts with changes) build as described
 ├── publishing/
 │   ├── build.mjs          app/ -> dist/ with web-shell's builder
 │   ├── make-examples.py   eval/references/boards/ -> app/examples/ (each merged into the desk)

@@ -14,10 +14,95 @@ What it reads, all keyboard/1 fields:
   case.heightMm              front and back height (mm)
   case.bezelMm               the border round the key grid (mm), which places the case's outline
   case.cornerRadiusMm, case.keySinkMm, case.colour, case.finish
+  case.decals                logos, text, labels, lights on the case (decals.py: from the photo when given)
   internals                  the mechanism and its build (internals.py)
 Where a field is missing the defaults below are used; a description from a photo should say which
 of its values are assumed (provenance), as the references do.
 """
+
+import copy
+import json
+from pathlib import Path
+
+LIBRARY = Path(__file__).resolve().parents[3] / "description" / "layouts"
+LAYOUTS = json.loads((LIBRARY / "layouts.json").read_text())["layouts"]
+LEGENDS = json.loads((LIBRARY / "legends.json").read_text())
+# The standard layout a form implies when a description names none (form.size, layout.standard).
+BY_FORM = {("100", "ansi"): "qmk:fullsize_ansi", ("100", "iso"): "qmk:fullsize_iso", ("full-plus", "ansi"): "qmk:fullsize_ansi",
+           ("full-plus", "iso"): "qmk:fullsize_iso", ("96", "ansi"): "qmk:fullsize_ansi", ("96", "iso"): "qmk:fullsize_iso",
+           ("tkl", "ansi"): "qmk:tkl_ansi", ("tkl", "iso"): "qmk:tkl_iso", ("75", "ansi"): "qmk:75_ansi", ("75", "iso"): "qmk:75_iso",
+           ("65", "ansi"): "qmk:65_ansi", ("65", "iso"): "qmk:65_iso", ("60", "ansi"): "qmk:60_ansi", ("60", "iso"): "qmk:60_iso",
+           ("60", "hhkb"): "qmk:60_hhkb", ("40", "ansi"): "qmk:ortho_4x12", ("40", "ortholinear"): "qmk:ortho_4x12"}
+
+
+class BuildError(ValueError):
+    """A description the builder cannot make a keyboard from, and why (in plain words)."""
+
+
+def language(kb):
+    lang = ((kb.get("keycaps") or {}).get("legends") or {}).get("language") or "en-US"
+    lang = LEGENDS["aliases"].get(lang, lang)
+    if lang not in LEGENDS["byLanguage"]:
+        lang = LEGENDS["aliases"].get(lang.split("-")[0], "en-US")
+    return lang
+
+
+def expand(kb):
+    """The description with its full key array: its own keys when complete; else its layout.ref
+    (or the standard layout its form implies, marked assumed) with the legends of its language,
+    and its patch entries applied (each matched by iso position, id, or a point `at` inside a key:
+    changed, removed with remove: true, or added when nothing matches). Returns (description,
+    where the keys came from)."""
+    keys = kb.get("keys") or []
+    if keys and kb.get("keysMode", "complete") == "complete":
+        if any("x" not in k or "y" not in k for k in keys):
+            raise BuildError("some keys have no place on the key grid (x, y): devices placed by pose alone are not built yet")
+        return kb, "keys"
+    layout = kb.get("layout") or {}
+    ref = layout.get("ref")
+    origin = ref
+    if ref not in LAYOUTS:
+        form = (kb.get("form") or {})
+        std = "hhkb" if "hhkb" in str(ref) else ("ortholinear" if form.get("arrangement") == "ortholinear" else layout.get("standard", "ansi"))
+        ref = BY_FORM.get((form.get("size"), std)) or BY_FORM.get((form.get("size"), "ansi"))
+        if not ref:
+            raise BuildError(f"no key array: the layout {origin or 'is not named'} is not in the library and the form "
+                             f"({form.get('size')}, {form.get('arrangement')}) implies no standard one")
+        origin = f"{ref} (assumed from the form)"
+    lang = language(kb)
+    table, names = LEGENDS["byLanguage"][lang], LEGENDS["names"]
+    base = []
+    for key in copy.deepcopy(LAYOUTS[ref]):
+        legend = table.get(key.get("iso", "")) or ({"main": names[key["id"]]} if key.get("id") in names else None)
+        if legend and (legend.get("main") or len(legend) > 1):
+            key["legend"] = dict(legend)
+        base.append(key)
+    for entry in (keys if kb.get("keysMode") == "patch" else []):
+        match = _match(base, entry)
+        if match is not None and entry.get("remove"):
+            base.remove(match)
+        elif match is not None:
+            for f, v in entry.items():
+                if f in ("at", "remove"):
+                    continue
+                match[f] = {**match.get(f, {}), **v} if f == "legend" and isinstance(v, dict) else v
+        elif not entry.get("remove") and "x" in entry and "y" in entry:
+            base.append({f: v for f, v in entry.items() if f not in ("at", "remove")})
+    out = {**kb, "keys": base, "keysMode": "complete"}
+    return out, origin
+
+
+def _match(keys, entry):
+    for f in ("iso", "id"):
+        if entry.get(f):
+            hit = next((k for k in keys if k.get(f) == entry[f]), None)
+            if hit is not None:
+                return hit
+    if entry.get("at"):
+        px, py = entry["at"]
+        return next((k for k in keys if any(x <= px <= x + w and y <= py <= y + h for x, y, w, h in key_rects(k))), None)
+    return None
+
 
 PITCH = 19.05
 DEFAULTS = {"heightMm": {"front": 18.0, "back": 26.0}, "bezelMm": 8.0, "cornerRadiusMm": 7.0,
@@ -48,8 +133,8 @@ def key_colours(kb, key):
 def key_rects(key):
     """A key's slots on the grid (u): one, or two for an ISO Enter or other stepped key."""
     rects = [(key["x"], key["y"], key.get("w", 1), key.get("h", 1))]
-    if "x2" in key:
-        rects.append((key["x"] + key["x2"], key["y"] + key["y2"], key["w2"], key["h2"]))
+    if any(f in key for f in ("x2", "y2", "w2", "h2")):         # a stepped key's second rectangle (KLE's defaults)
+        rects.append((key["x"] + key.get("x2", 0), key["y"] + key.get("y2", 0), key.get("w2", key.get("w", 1)), key.get("h2", key.get("h", 1))))
     return rects
 
 
@@ -68,8 +153,10 @@ def bezel_of(keys, extent_u, pitch=PITCH):
             "right": round((right - gx1) * pitch, 2), "bottom": round((front - gy1) * pitch, 2)}
 
 
-def to_ref(kb, pitch=PITCH):
-    """The builder's input from a keyboard/1 description."""
+def to_ref(kb, pitch=PITCH, photo=None, camera=None):
+    """The builder's input from a keyboard/1 description (its key array expanded first); with the
+    photo and the camera fitted to it, the case's decals take their pixels from it (decals.py)."""
+    kb, origin = expand(kb)
     case = kb.get("case", {})
     gx0, gy0, gx1, gy1 = key_grid(kb["keys"])
     bezel = {side: (case.get("bezelMm") or {}).get(side) for side in ("left", "top", "right", "bottom")}
@@ -91,4 +178,7 @@ def to_ref(kb, pitch=PITCH):
                  "keySinkMm": DEFAULTS["keySinkMm"] if sink is None else sink},
         "legendColour": alpha.get("legend") or DEFAULTS["legend"],
         "legendDrawing": drawing,
+        "keysFrom": origin,
+        "photo": photo,
+        "camera": camera,
     }

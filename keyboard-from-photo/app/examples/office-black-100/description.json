@@ -1252,7 +1252,21 @@
    "right": 2.02,
    "bottom": 6.84
   },
-  "keySinkMm": 3.0
+  "keySinkMm": 3.0,
+  "decals": [
+   {
+    "kind": "logo",
+    "text": "zebronics",
+    "atMm": [
+     317.24,
+     55.95
+    ],
+    "sizeMm": [
+     45.84,
+     13.8
+    ]
+   }
+  ]
  },
  "provenanceDefault": {
   "source": "measured",
@@ -1310,6 +1324,11 @@
    "source": "inferred",
    "by": "claude",
    "note": "Read off the photo by eye (layout.json describe.keySinkMm)."
+  },
+  "/case/decals": {
+   "source": "seen",
+   "by": "claude",
+   "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."
   }
  },
  "notes": "Read off the photo by Claude, 2026-10-29: an ANSI board with an ISO-shaped Enter (backslash on the home row beside it, left Shift 2.25 u), the F-row directly above the number row, a two-row nav block (Insert/Home/PgUp, Delete/End/PgDn) with the maker's logo below it and the arrows under that, and a standard numpad. Many legends are worn off. Bottom row from the seams in the straightened photo: Ctrl 1.5, Win 1.25, Alt 1.25, a 5.75 u space bar, then 1.25 x 3 and Ctrl 1.5. The F-row (Esc, F1-F12, PrtSc/ScrLk/Pause) is shorter than the other keys: 0.75 u tall."

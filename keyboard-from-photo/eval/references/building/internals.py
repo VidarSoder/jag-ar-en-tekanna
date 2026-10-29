@@ -234,6 +234,7 @@ def add(mesh, model, ref, keys_mm, plane_z, area):
     paint = lambda c: f"int:#{c.lstrip('#').lower()}"
     anatomy = {"build": build, "matrix": {"rows": len(rows), "cols": len(cols), "of": {str(i): list(rc) for i, rc in sorted(at.items())}}}
 
+    add.subs = []
     if build == "mx-plate-pcb":
         _mx(mesh, model, kb, keys_mm, present, zero, area, rows, cols, centres, line, colours, paint, own, anatomy)
     else:
@@ -259,9 +260,11 @@ def _mx(mesh, model, kb, keys_mm, present, zero, area, rows, cols, centres, line
     model.prism(mesh, *[[(x, y, zero(y) + dz) for x, y in model.rounded_rect(*area, 1.5, seg=2)] for dz in (-PCB_T, 0.0)],
                 pcb_mat, pcb_mat, None, pcb_mat)
     pins = {}
+    row_of = {i: r for r, members in rows.items() for i in members}
     for i, key, x0, y0, x1, y1, state in present:
         cx, cy = centres[i]
         z = zero(cy) + 0.02
+        mesh.group = f"layer:pcb:row:{row_of[i]}"           # a row's pads and diodes, placed together
         p1, p2 = (cx + PIN1[0], cy - PIN1[1]), (cx + PIN2[0], cy - PIN2[1])   # KiCad y down -> our y back
         pins[i] = (p1, p2)
         for px, py in (p1, p2):
@@ -272,15 +275,16 @@ def _mx(mesh, model, kb, keys_mm, present, zero, area, rows, cols, centres, line
         box(mesh, model, dx - DIODE[0] / 2, dy - DIODE[1] / 2, dx + DIODE[0] / 2, dy + DIODE[1] / 2, z, z + DIODE[2], "int:chip")
         for sx in (-1, 1):
             box(mesh, model, dx + sx * DIODE[0] / 2 - 0.35, dy - 0.6, dx + sx * DIODE[0] / 2 + 0.35, dy + 0.6, z, z + 0.5, "int:solder", 0.05)
-        line("layer:pcb", "line:copper", route(p2, (p2[0], dy), z + 0.02) + route((p2[0], dy), (dx + DIODE[0] / 2, dy), z + 0.02))
+        line(f"layer:pcb:row:{row_of[i]}", "line:copper", route(p2, (p2[0], dy), z + 0.02) + route((p2[0], dy), (dx + DIODE[0] / 2, dy), z + 0.02))
+    mesh.group = "layer:pcb"
     for r, members in rows.items():                          # each row through its diodes
         ms = sorted((centres[i][0], centres[i][1] - 5.6) for i in members if i in pins)
         for a, b in zip(ms, ms[1:]):
-            line("layer:pcb", "line:copper", route((a[0] - DIODE[0] / 2, a[1]), (b[0] - DIODE[0] / 2, b[1]), zero(a[1]) + 0.05))
+            line("layer:pcb:traces", "line:copper", route((a[0] - DIODE[0] / 2, a[1]), (b[0] - DIODE[0] / 2, b[1]), zero(a[1]) + 0.05))
     for c, members in cols.items():                          # each column through its switches' first pins
         ms = sorted((pins[i][0] for i in members if i in pins), key=lambda p: -p[1])
         for a, b in zip(ms, ms[1:]):
-            line("layer:pcb", "line:copper", route(a, b, zero(a[1]) + 0.05))
+            line("layer:pcb:traces", "line:copper", route(a, b, zero(a[1]) + 0.05))
     # The controller and its USB-C port in the free space nearest the back, screw holes in the rest.
     blocked = [(centres[i][0] - CUT / 2 - 0.5, centres[i][1] - CUT / 2 - 0.5, centres[i][0] + CUT / 2 + 0.5, centres[i][1] + CUT / 2 + 0.5)
                for i, *_ in present]
@@ -291,6 +295,7 @@ def _mx(mesh, model, kb, keys_mm, present, zero, area, rows, cols, centres, line
     else:
         mx_, my_ = (area[0] + area[2]) / 2, (area[1] + area[3]) / 2
         side, zc = "bottom", zero(my_) - PCB_T - CHIP[2] - 0.02
+    mesh.group = "layer:pcb:controller"                     # the chip and its port, placed last
     box(mesh, model, mx_ - CHIP[0] / 2, my_ - CHIP[1] / 2, mx_ + CHIP[0] / 2, my_ + CHIP[1] / 2, zc, zc + CHIP[2], "int:chip", 0.3)
     legs = []
     for k in range(7):                                       # its pins, round the edge
@@ -303,7 +308,8 @@ def _mx(mesh, model, kb, keys_mm, present, zero, area, rows, cols, centres, line
     box(mesh, model, ux - USB_C[0] / 2, uy - USB_C[1] / 2, ux + USB_C[0] / 2, uy + USB_C[1] / 2, zu, zu + USB_C[2], "int:usb", 0.8)
     for k in range(4):                                       # its lines to the chip
         off = (k - 1.5) * 0.8
-        line("layer:pcb", "line:copper", route((ux + off, uy - USB_C[1] / 2), (mx_ + off, my_ + CHIP[1] / 2 + 0.6), zero(uy) + 0.05))
+        line("layer:pcb:controller", "line:copper", route((ux + off, uy - USB_C[1] / 2), (mx_ + off, my_ + CHIP[1] / 2 + 0.6), zero(uy) + 0.05))
+    mesh.group = "layer:pcb"
     screws = [p for p in free_spots(area, blocked + [(mx_ - 6, my_ - 6, mx_ + 6, my_ + 6)], (2 * SCREW + 2, 2 * SCREW + 2), 6.0)]
     picked = []
     for p in screws:
@@ -315,6 +321,11 @@ def _mx(mesh, model, kb, keys_mm, present, zero, area, rows, cols, centres, line
         disc(mesh, sx, sy, SCREW + 0.8, zero(sy) + 0.02, "int:copper", 12)
         disc(mesh, sx, sy, SCREW, zero(sy) + 0.03, "int:hole", 12)
     anatomy["controller"] = {"atMm": [round(mx_, 2), round(my_, 2)], "side": side, "package": "qfn-7mm (approximation)"}
+    # The PCB's parts that are placed one after the other in the build: the traces, a row of pads and
+    # diodes at a time (back row first), then the controller.
+    add.subs = ([{"label": "layer:pcb:traces", "parent": "layer:pcb", "kind": "traces"}]
+                + [{"label": f"layer:pcb:row:{r}", "parent": "layer:pcb", "kind": "row", "row": r} for r in sorted(rows)]
+                + [{"label": "layer:pcb:controller", "parent": "layer:pcb", "kind": "controller"}])
     anatomy["connector"] = {"type": "usb-c", "atMm": [round(ux, 2), round(uy, 2)]}
     anatomy["screws"] = [[round(x, 2), round(y, 2)] for x, y in picked]
     # The plate, cut out for every switch and stabilizer housing.

@@ -12,9 +12,13 @@ are added:
   - its soft contact shadow on the mat, sized to the case, in the setting's "setting-shadow"
     material: a child of the keyboard's root beside the case, scaled by the same sampler as the
     case's footprint in "build" (the "case-footprint" node, else the case), so it grows with it.
+  - the words it types, on the monitor: a terminal window opens as the first key goes down, each
+    letter appears as its key does (the key nodes' extras typedS), and a cursor blinks after them.
 """
 
+import io
 import json
+import math
 import struct
 from pathlib import Path
 
@@ -81,6 +85,106 @@ def _shadow_mesh(lo, hi):
                 a = base + j * 4 + i
                 idx += [a, a + 1, a + 5, a, a + 5, a + 4]                 # counter-clockwise from above
     return (np.array(pos, np.float32), np.array(uv, np.float32), np.array(col, np.uint8), np.array(idx, np.uint16))
+
+
+# The monitor's screen (make-setting.py MONITOR, in glTF metres): a 1500R curve, its middle at
+# z = -0.44, its picture from y 0.15 to 0.485 and x -0.395 to 0.395.
+SCREEN_R, SCREEN_Z, SCREEN_MID_Y = 1.5, -0.44, 0.245          # the terminal sits low on the screen, clear of the page's overlays
+FONT = Path(__file__).resolve().parent / "fonts" / "NotoSans-SemiBold.ttf"
+
+
+def _on_screen(x, lift=0.0):
+    """A point on the screen's curve at x (m), lift metres toward the viewer, and the yaw (rad)
+    that faces it outward."""
+    r = SCREEN_R - lift
+    a = math.asin(max(-1.0, min(1.0, x / SCREEN_R)))
+    centre = SCREEN_Z + SCREEN_R
+    return r * math.sin(a), centre - r * math.cos(a), -a
+
+
+def _quad(w, h, uv=None):
+    """A flat rectangle w x h (m) facing +z, centred on its node."""
+    pos = np.array([[-w / 2, -h / 2, 0], [w / 2, -h / 2, 0], [w / 2, h / 2, 0], [-w / 2, -h / 2, 0], [w / 2, h / 2, 0], [-w / 2, h / 2, 0]], np.float32)
+    if uv is None:
+        return pos, None
+    u0, v0, u1, v1 = uv
+    return pos, np.array([[u0, v1], [u1, v1], [u1, v0], [u0, v1], [u1, v0], [u0, v0]], np.float32)
+
+
+def _arc(x0, x1, y0, y1, lift, n=16):
+    """A strip on the screen's curve from x0 to x1 (m), y0 to y1, relative to its middle's point."""
+    mx, mz, _ = _on_screen((x0 + x1) / 2, lift)
+    my = (y0 + y1) / 2
+    pts = []
+    for k in range(n):
+        xa, xb = x0 + (x1 - x0) * k / n, x0 + (x1 - x0) * (k + 1) / n
+        (ax, az, _), (bx, bz, _) = _on_screen(xa, lift), _on_screen(xb, lift)
+        a0, a1, b0, b1 = [ax - mx, y0 - my, az - mz], [ax - mx, y1 - my, az - mz], [bx - mx, y0 - my, bz - mz], [bx - mx, y1 - my, bz - mz]
+        pts += [a0, b0, b1, a0, b1, a1]
+    return np.array(pts, np.float32), [mx, my, mz]
+
+
+def _yaw(a):
+    return [0.0, math.sin(a / 2), 0.0, math.cos(a / 2)]
+
+
+def _terminal(typed, end, fps=30):
+    """The terminal on the monitor: its parts (window, title bar, prompt, a quad per letter, the
+    cursor), each with its tracks, and the letters' atlas (PNG)."""
+    from PIL import Image, ImageDraw, ImageFont
+    letters = [c for _, c in typed]
+    chars = sorted(set(letters + [">"]))
+    cell = (96, 128)
+    atlas = Image.new("RGBA", (cell[0] * len(chars), cell[1]), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(atlas)
+    font = ImageFont.truetype(str(FONT), 96)
+    for k, c in enumerate(chars):
+        draw.text((k * cell[0] + cell[0] / 2, cell[1] / 2), c, font=font, fill=(255, 255, 255, 255), anchor="mm")
+    png = io.BytesIO()
+    atlas.save(png, "PNG", optimize=True)
+    uv_of = {c: (k / len(chars), 0.0, (k + 1) / len(chars), 1.0) for k, c in enumerate(chars)}
+
+    t0 = typed[0][0] - 0.45                                  # the window opens
+    adv, size = 0.026, (0.024, 0.032)
+    width = adv * (len(letters) + 3) + 0.04
+    y, top = SCREEN_MID_Y, SCREEN_MID_Y + 0.05
+    span = lambda a, b: [a + i / fps for i in range(int(max(b - a, 0) * fps) + 1)] + [b]
+    parts = []
+    pos, at = _arc(-width / 2, width / 2, y - 0.045, y + 0.06, 0.002)
+    ts = sorted({0.0, end, t0 - 1e-3, *span(t0, t0 + 0.35)})
+    def opening(t):
+        f = min(max((t - t0) / 0.35, 0.0), 1.0)
+        if t < t0:
+            return [0.0, 0.0, 0.0]
+        return [min(1.0, f * 2.2), max(0.02, (f - 0.35) / 0.65) if f > 0.35 else 0.02, 1.0]   # a line, then the window
+    parts.append({"name": "screen-terminal", "material": "screen-panel", "pos": pos, "uv": None, "at": at, "rotation": [0, 0, 0, 1],
+                  "tracks": [("scale", ts, [opening(t) for t in ts], "VEC3")]})
+    pos, at = _arc(-width / 2, width / 2, top + 0.002, top + 0.009, 0.0025)
+    parts.append({"name": "screen-terminal-bar", "material": "screen-bar", "pos": pos, "uv": None, "at": at, "rotation": [0, 0, 0, 1],
+                  "tracks": [("scale", ts, [[o[0], 1.0, 1.0] if o[0] else [0.0, 0.0, 0.0] for o in (opening(t) for t in ts)], "VEC3")]})
+    x0 = -width / 2 + 0.03
+    def glyph(name, c, x, t, mat="screen-text"):
+        px, pz, a = _on_screen(x, 0.003)
+        pos, uv = _quad(size[0] * 1.15, size[1] * 1.15, uv_of[c])
+        ts = sorted({0.0, end, t - 1e-3, *span(t, t + 0.08)})
+        pop = lambda tt: 0.0 if tt < t else min(1.0, (tt - t) / 0.06) * (1 + 0.25 * math.sin(min(1.0, (tt - t) / 0.08) * math.pi))
+        parts.append({"name": name, "material": mat, "pos": pos, "uv": uv, "at": [px, y, pz], "rotation": _yaw(a),
+                      "tracks": [("scale", ts, [[p, p, p] for p in (pop(tt) for tt in ts)], "VEC3")]})
+    glyph("screen-prompt", ">", x0, t0 + 0.3)
+    for k, (t, c) in enumerate(typed):
+        glyph(f"screen-letter-{k}", c, x0 + adv * (k + 2), t)
+    # The cursor: after the last letter typed, blinking.
+    ts = sorted({0.0, end, *span(t0 + 0.3, end)})
+    def cursor_x(t):
+        n = sum(1 for tt, _ in typed if tt <= t)
+        return x0 + adv * (n + 2)
+    pos, _ = _quad(0.014, 0.03)
+    placed = [_on_screen(cursor_x(t), 0.003) for t in ts]
+    parts.append({"name": "screen-cursor", "material": "screen-cursor", "pos": pos, "uv": None, "at": [0, y, 0], "rotation": [0, 0, 0, 1],
+                  "tracks": [("translation", ts, [[px, y, pz] for px, pz, _ in placed], "VEC3"),
+                             ("rotation", ts, [_yaw(a) for _, _, a in placed], "VEC4"),
+                             ("scale", ts, [[1.0, 1.0, 1.0] if t >= t0 + 0.3 and int((t - t0) / 0.45) % 2 == 0 else [0.0, 0.0, 0.0] for t in ts], "VEC3")]})
+    return {"png": png.getvalue(), "parts": parts}
 
 
 def merge(keyboard_glb_bytes, setting_glb_path):
@@ -193,6 +297,49 @@ def merge(keyboard_glb_bytes, setting_glb_path):
             for ch in list(anim["channels"]):
                 if ch["target"].get("node") == footprint and ch["target"]["path"] == "scale":
                     anim["channels"].append({"sampler": ch["sampler"], "target": {"node": shadow_node, "path": "scale"}})
+
+    # The words the keyboard types, on the monitor: a terminal window opens as the first key goes
+    # down, each letter appears as its key does, a cursor blinks after them.
+    typed = sorted((t, (n.get("extras", {}).get("legend") or "").strip().upper())
+                   for n in kb["nodes"] for t in (n.get("extras", {}).get("typedS") or []))
+    if typed and out.get("animations"):
+        end = (kb["scenes"][kb.get("scene", 0)].get("extras", {}).get("assembly", {}) or {}).get("durationS") or typed[-1][0] + 1
+        terminal = _terminal(typed, end)
+        img = view(terminal["png"])
+        out["images"].append({"bufferView": img, "mimeType": "image/png"})
+        out["samplers"].append({"magFilter": 9729, "minFilter": 9729, "wrapS": 33071, "wrapT": 33071})
+        out["textures"].append({"source": len(out["images"]) - 1, "sampler": len(out["samplers"]) - 1})
+        unlit = {"KHR_materials_unlit": {}}
+        mats = {}
+        # The window and its bar are solid, so they draw before the letters (see-through things are
+        # drawn by depth, which would put some letters under the window).
+        for name, rgba, textured, mode in (("screen-panel", [0.006, 0.01, 0.02, 1.0], False, "OPAQUE"), ("screen-bar", [0.2, 0.85, 1.0, 1.0], False, "OPAQUE"),
+                                           ("screen-text", [0.75, 0.97, 1.0, 1.0], True, "BLEND"), ("screen-cursor", [0.45, 0.95, 1.0, 1.0], False, "OPAQUE")):
+            pbr = {"baseColorFactor": rgba, "metallicFactor": 0.0, "roughnessFactor": 1.0}
+            if textured:
+                pbr["baseColorTexture"] = {"index": len(out["textures"]) - 1}
+            out["materials"].append({"name": name, "alphaMode": mode, "doubleSided": True, "pbrMetallicRoughness": pbr, "extensions": unlit})
+            mats[name] = len(out["materials"]) - 1
+        anim = out["animations"][0]
+        def track(node, path, ts, values, kind):
+            anim["samplers"].append({"input": accessor(np.array(ts, np.float32).reshape(-1), 5126, "SCALAR", None, minmax=True),
+                                     "output": accessor(np.array(values, np.float32), 5126, kind, None), "interpolation": "LINEAR"})
+            anim["channels"].append({"sampler": len(anim["samplers"]) - 1, "target": {"node": node, "path": path}})
+        for part in terminal["parts"]:
+            pos, uv = part["pos"], part["uv"]
+            attrs = {"POSITION": accessor(pos, 5126, "VEC3", 34962, minmax=True)}
+            if uv is not None:
+                attrs["TEXCOORD_0"] = accessor(uv, 5126, "VEC2", 34962)
+            out["meshes"].append({"name": part["name"], "primitives": [{"attributes": attrs, "material": mats[part["material"]]}]})
+            out["nodes"].append({"name": part["name"], "mesh": len(out["meshes"]) - 1, "translation": part["at"],
+                                 "rotation": part["rotation"], "scale": [0, 0, 0]})
+            node = len(out["nodes"]) - 1
+            setting_roots.append(node)
+            for path, ts, values, kind in part["tracks"]:
+                track(node, path, ts, values, kind)
+        out.setdefault("extensionsUsed", [])
+        if "KHR_materials_unlit" not in out["extensionsUsed"]:
+            out["extensionsUsed"].append("KHR_materials_unlit")
 
     scene["nodes"] = scene["nodes"] + setting_roots
     out["buffers"] = [{"byteLength": len(binary)}]

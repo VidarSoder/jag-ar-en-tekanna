@@ -1,5 +1,6 @@
 """Every 3D reference's description is a valid keyboard/1 and, alone, rebuilds its model byte for
-byte: the case, every key and legend, the colours, the internals and the build animation. So the
+byte (with the photo and its camera, for the case's decals): the case, every key and legend, the
+colours, the decals, the internals and the build animation. So the
 reading model only has to output keyboard/1 to get exactly this result. And a description shaped
 like a reader's (fields left out, keys missing or held down, colours by role) still builds a whole
 keyboard that animates, each key as the description says.
@@ -22,6 +23,8 @@ from building import internals  # noqa: E402
 from building.from_description import key_colours, to_ref  # noqa: E402
 from building.glb import to_glb  # noqa: E402
 from building.model import build  # noqa: E402
+from PIL import Image  # noqa: E402
+from viewing.camera import Camera  # noqa: E402
 
 SCHEMA = Draft202012Validator(json.loads((PART / "description" / "keyboard-1.schema.json").read_text()),
                               format_checker=FormatChecker())
@@ -37,10 +40,14 @@ class DescriptionsBuild(unittest.TestCase):
                 self.assertEqual(errors, [])
 
     def test_the_description_alone_rebuilds_the_model(self):
+        """The description, plus the photo and its fitted camera (for the case's decals, whose
+        pixels come from the photo), rebuilds the model byte for byte."""
         for board in BOARDS:
             with self.subTest(board=board.name):
-                kb = json.loads((board / "reference.json").read_text())["keyboard"]
-                points, tris, mats, uvs, atlas = build(to_ref(kb))
+                ref = json.loads((board / "reference.json").read_text())
+                kb = ref["keyboard"]
+                photo = Image.open(PART / "eval" / "gold" / "photos" / f"{board.name}.jpg").convert("RGB")
+                points, tris, mats, uvs, atlas = build(to_ref(kb, photo=photo, camera=Camera.from_json(ref["camera"])))
                 glb = to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
                              uvs=uvs, atlas=atlas, parts=build.parts)
                 self.assertTrue(glb == (board / "model.glb").read_bytes(),

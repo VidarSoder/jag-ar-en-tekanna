@@ -77,6 +77,24 @@ decides, or the mug session's next push carries it.
 - **The browser port is paused** (session "Port the keyboard builder to the browser"): it waits
   for the builder to settle; message it with the commit to build on when the internals are done.
 
+### Scriptable for every scenario (2026-10-29, late night)
+
+- **The K835 build is a story** (judge it on localhost:4818, the Logitech K835): the board's traces
+  print, its pads and diodes arrive row by row, its controller drops in, then plate, switches,
+  caps; a power-on light sweeps the caps; it types SEETANGENT and the words appear in a terminal on
+  the desk's monitor (merge_setting.py); the camera follows each act (`main.js` `script`). The
+  other examples keep the earlier build until rebuilt with it.
+- **Layout library** (`description/layouts/`): 16 standard layouts with ISO positions and legends
+  in six languages; `from_description.expand` builds from layout.ref + patches, or from the form.
+  The corpus builds 143 of 192: the rest are 43 product layouts the library lacks (split,
+  ergonomic, vintage: add them as `catalog:` layouts) and 6 devices placed by pose (not built yet).
+- **Marks and decals**: `keys[].marks` (stains, dirt, scratches, shine, stickers, yellowing) are
+  painted into the cap texture; `case.decals` (logos, text, lights) take their pixels from the photo
+  through the fitted camera. The office board's "zebronics" and the K835's "logi" and lock lights
+  are on the models now.
+- **Tests**: `tests/test_scenarios.py` (seeded scenarios on every reference and the library) and
+  `tests/test_descriptions_build.py` (byte-for-byte rebuilds; it now takes the photo and camera).
+
 ## Next, in order
 
 1. **Deploy on push**: `.github/workflows/deploy-sites.yml` (commit `1c8acbc`) deploys `tangent` and
