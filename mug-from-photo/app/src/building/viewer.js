@@ -110,7 +110,10 @@ void main(){
   // product photo's set; it also fades before any edge of the canvas (premultiplied).
   if(mode==2){
     vec2 w=g*poolR;float r=length(g);
-    float grain=.045*sin(w.x*1.05+2.2*sin(w.y*.045))+.025*sin(w.x*3.1+w.y*.12)+.015*sin(w.x*7.3);
+    // Grain: a few waves across the boards, bent by slow ones along them; each fades out where it
+    // gets finer than about two pixels (fwidth), so far off the wood goes plain rather than stripy.
+    float px=fwidth(w.x),u=w.x+3.*sin(w.y*.031)+1.2*sin(w.y*.11+w.x*.02);
+    float grain=.03*sin(u*.9)*(1.-smoothstep(.8,2.,px*.9))+.018*sin(u*2.6+sin(w.y*.07))*(1.-smoothstep(.8,2.,px*2.6))+.01*sin(u*6.1)*(1.-smoothstep(.8,2.,px*6.1));
     vec3 c=mix(pool.rgb,wood,smoothstep(.05,.6,r))*(1.+grain);
     vec2 e=gl_FragCoord.xy/screen;float edge=smoothstep(0.,.18,min(min(e.x,1.-e.x),min(e.y,1.-e.y)));
     float a=pool.a*edge*(1.-smoothstep(.5,1.,r));o=vec4(c*a,a);return;}
@@ -124,7 +127,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 // height as a share of the mug's size), on a light oak table POOL times its shadow's reach
 // across (WOOD, sRGB; lighter where the mug stands), that runs off into the backdrop the page
 // draws behind the canvas.
-const FRAME = 0.8, POOL = 3, WOOD = [0.86, 0.77, 0.64];
+const FRAME = 0.8, POOL = 2.2, WOOD = [0.86, 0.77, 0.64];
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
 export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
