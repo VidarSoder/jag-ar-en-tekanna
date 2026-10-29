@@ -147,7 +147,7 @@ void main(){
     float grain=.018*sin(u*.9)*(1.-smoothstep(.8,2.,px*.9))+.011*sin(u*2.6+sin(w.y*.07))*(1.-smoothstep(.8,2.,px*2.6))+.006*sin(u*6.1)*(1.-smoothstep(.8,2.,px*6.1));
     vec3 p=vec3(w,0.);
     vec3 c=wood*(1.+grain)*(TABLE_AMBIENT+TABLE_SUN*sun.z*SUNC*gobo(p)*sunShade(p));
-    float a=1.-smoothstep(.45,1.,r);o=vec4(c*a,a);return;}
+    c=vec3(sunShade(p));float a=1.-smoothstep(.45,1.,r);o=vec4(c*a,a);return;} // DEBUG
   float r=length(g)*extent;
   float a=texture(shadow,g*.5+.5).r*.2+.32*(1.-smoothstep(baseR*.55,baseR*1.2,r));
   a*=1.-smoothstep(.75,1.,length(g));
