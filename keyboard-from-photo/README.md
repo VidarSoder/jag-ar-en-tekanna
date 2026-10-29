@@ -5,7 +5,8 @@ principles as [mug-from-photo](../mug-from-photo/README.md): a hand-checked gold
 every change scored against it and kept only when the numbers get better.
 
 The site is **SeeTangent** (SeeKopp's sibling), live at https://tangent-xgm.pages.dev/ (Cloudflare
-Pages project `tangent`, deployed by hand with wrangler for now), on the shared shell (`web-shell/`):
+Pages project `tangent`, deployed by `.github/workflows/deploy-sites.yml` on every push to main that
+touches it), on the shared shell (`web-shell/`):
 SeeKopp's design, header, footer, stage and about page, with its own logo, texts and examples.
 SeeLab (`landing-page/`) links both.
 
@@ -18,7 +19,7 @@ trained yet; the page says so when given one.
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/publishing/make-examples.py
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/publishing/make-about.py
     node keyboard-from-photo/publishing/build.mjs
-    npx wrangler@3.114.0 pages deploy keyboard-from-photo/dist --project-name tangent --branch main
+    npx wrangler@3.114.0 pages deploy keyboard-from-photo/dist --project-name tangent --branch main   # by hand; a push does it
 Start with [docs/goal.md](docs/goal.md) and [docs/approach.md](docs/approach.md).
 
 ## Layout

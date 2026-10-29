@@ -26,4 +26,7 @@ landing-page/
 ```
 
     node landing-page/publishing/build.mjs
-    npx wrangler@3.114.0 pages deploy landing-page/dist --project-name seelab --branch main
+    npx wrangler@3.114.0 pages deploy landing-page/dist --project-name seelab --branch main   # by hand; a push does it
+
+A push to main that touches `landing-page/` or `web-shell/` deploys it
+(`.github/workflows/deploy-sites.yml`).
