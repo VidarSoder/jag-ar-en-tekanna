@@ -17,6 +17,8 @@
 .sharecard small a { color: inherit; text-underline-offset: 2px; }
 
 @media (max-width: 639px) {
+  /* Ten examples: two rows of five. */
+  .dock { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .pill.round.share { right: calc(14px + var(--save) + 8px + 40px); }
   /* No room for a third in that row: the coffee stands under the download, over the room. */
   .pill.round.coffee { top: calc(12px + 32px + 10px); right: 14px; }
