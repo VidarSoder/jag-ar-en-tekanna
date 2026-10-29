@@ -38,3 +38,37 @@ The same principles as mug-from-photo, which got there by trial and error. Read
 
 When this part needs to change one of these tools rather than call it, move the tool into a
 shared part of its own (named for what it does) instead of copying it.
+
+## The training recipe to start from (the mug session, 2026-10-29)
+
+Measured on the mug part (`mug-from-photo/training/runs/*/metrics.json`):
+
+- **Backbone: start on MobileNetV3-Small** (`mnv3s`): the only one that works end to end today
+  (training, export, the browser on CPU and WebGPU). Shipped mug models: cut-out v5-occlude (V3-Small,
+  256 px), reading r1 (V3-Small, 224 px). V3-Large helps hard photos (v18hoL 96.3 % gold against
+  94.7 %). MobileNetV4-Conv-Small beat V3-Small on the mug reading model's held-out synthetic scenes
+  (tilt 2.64° vs 3.08°, profile 0.060 vs 0.072; 1.54 M parameters, 3.05 MB vs 1.10 M, 2.16 MB) but is
+  not yet measured on real photos, and the cut-out's browser runtime knows only V3 blocks (V4 would
+  need its blocks folded as export-reading.py does). Try V3-Large or V4 only against a baseline.
+- **Resolution before backbone**: key tops and seams are fine detail; try 320 px input before a
+  bigger encoder.
+- **Two-pass cut-out** (cutout-net.js cropFor/merged): the whole photo, then a crop round the object
+  with a 1/6 margin (skipped when it fills 70 % of the frame).
+- **Part outputs** for key tops and seams (model.py `parts`, train-cutout.py as `--handles` and
+  `--openings`): a channel per part; the part loss only on synthetic rows (exact masks); a head
+  grown from a model with fewer outputs is padded with zeros and bias -4; the checkpoint score adds
+  0.1 x each part's IoU (else an early checkpoint with part IoU 0 wins); keep model-last.pt.
+- **Flags**: `--synth-share 0.5 --max-synth 4000 --occlude 0.35`, and `--recent-from/--recent-share`
+  to weight the newest synthetic scenes.
+- **Synthetic part masks**: each part drawn in its own flat colour in a second pass (synth/render.js);
+  make-synth's stuck.json skip list (2 min limit, builder refusals, masks that don't redraw within
+  0.5 %), `--parts-only` to add part masks to scenes already made.
+- **Labels**: two teachers (BiRefNet-lite inside SAM 3's object, holes filled; training/labeling/),
+  each mask checked by the part's own reader. Never let a gold photo into training: check ids and file
+  names before every run.
+- **On the MacBook Pro**: `--contiguous` always; every run under supervise.py
+  `--progress 'step +(\d+)' --min-rate 40`; pause teacher labelling while training; the mug session
+  owns the queue (~/seemugg/night-queue*.sh): send it the exact command to add, don't edit the queue.
+  The owner's julhus jobs run there until about 11:00; leave them alone.
+- **Shipping**: only a model that wins on every set (gold, wide, the 3D references) and changes no
+  example's reading without a reason.
