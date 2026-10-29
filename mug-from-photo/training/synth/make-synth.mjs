@@ -98,8 +98,11 @@ const name = (seed) => `s${String(seed).padStart(6, "0")}`;
     }
     // Most of a batch failing is the renderer broken (a lost GL context, "memory access out of
     // bounds"), not the scenes: stop, so the run restarts with a fresh Chrome.
-    if (drawn.filter((s) => s.skipped).length > seeds.length / 2) {
-      console.log(`\nseeds ${seeds[0]}-${seeds.at(-1)}: the renderer failed on most (${drawn.find((s) => s.skipped).skipped}); stopping for a fresh start`);
+    // (A mug the builder refuses is skipped every time, with its reason in Swedish: left out.)
+    const refused = (s) => s.skipped && /[åäö]/i.test(s.skipped);
+    for (const s of drawn) if (refused(s)) stuck.add(s.seed);
+    if (drawn.filter((s) => s.skipped && !refused(s)).length > seeds.length / 2) {
+      console.log(`\nseeds ${seeds[0]}-${seeds.at(-1)}: the renderer failed on most (${drawn.find((s) => s.skipped && !refused(s)).skipped}); stopping for a fresh start`);
       process.exit(4);
     }
     for (const s of drawn) {
