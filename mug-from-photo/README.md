@@ -76,7 +76,8 @@ mug-from-photo/
 │           ├── occlusion.js        ambient occlusion baked per vertex from the exact shape
 │           ├── print-texture.js    the photo projected back onto the mug, back mirrored (display only)
 │           ├── render-mesh.js      what the viewer draws: creased normals, print coordinates, the table shadow
-│           └── viewer.js           WebGL 2 directly: glaze, shadow, the print-up reveal, orbit
+│           ├── espresso-machine.js the espresso machine the mug stands on, built in code; its height follows the mug
+│           └── viewer.js           WebGL 2 directly: glaze, shadow, the machine and room, the print-up reveal, turning
 │       └── reporting/
 │           ├── report.js           a failed reading's report, and its photo only when the person sends it
 │           └── share.js            a cup shared to the gallery: smaller photo, 3D picture, description, date

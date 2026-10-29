@@ -8,6 +8,7 @@
 // is ~700 KB for what is three small shaders here.)
 
 import { radiusAt } from "../description/mug.js";
+import { machineMesh, clearanceFor, COUNTER, FOOTPRINT } from "./espresso-machine.js";
 
 // The scene: a table in a restaurant in the evening, its lamps out of focus behind. One warm
 // lamp (SUN_DIR, fixed in the room; "sun" in the code) shines from above, behind and to the
@@ -149,7 +150,7 @@ void main(){g=q.xy;wq=vec3(q.xy*(place.w+q.z)+place.xy,place.z);gl_Position=vp*v
 
 const FLAT_FS = `#version 300 es
 precision highp float;
-in vec2 g;in vec3 wq;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;uniform vec4 tint;uniform vec3 wood,eyeAt;uniform float poolR,envMix;uniform sampler2D woodTex;out vec4 o;
+in vec2 g;in vec3 wq;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;uniform vec4 tint;uniform vec3 wood,eyeAt;uniform float poolR,envMix;uniform sampler2D woodTex;uniform vec2 rot;uniform vec4 foot;out vec4 o;
 ${SUN_GLSL}
 const float TABLE_AMBIENT=.42,TABLE_SUN=1.25;
 const float WOOD_PX=768.;                                  // the wood picture's size, pixels
@@ -172,12 +173,13 @@ void main(){
   // room's soft light and the sun through the window (the mug's long shadow in it), running off
   // into the room behind with no edge to see; it also fades before any edge of the canvas.
   if(mode==2){
-    vec2 w=g*poolR;float r=length(g);
+    // The counter turns with the machine (rot), so its grain stays put while the mug turns.
+    vec2 w0=g*poolR,w=vec2(rot.x*w0.x+rot.y*w0.y,-rot.y*w0.x+rot.x*w0.y);float r=length(g);
     // Grain: a few waves across the boards, bent by slow ones along them; each fades out where it
     // gets finer than about two pixels (fwidth), so far off the wood goes plain rather than stripy.
     float px=fwidth(w.x),u=w.x+3.*sin(w.y*.031)+1.2*sin(w.y*.11+w.x*.02);
     float grain=.009*sin(u*.5)*(1.-smoothstep(.8,2.,px*.5))+.006*sin(u*1.7+sin(w.y*.07))*(1.-smoothstep(.8,2.,px*1.7))+.003*sin(u*4.3)*(1.-smoothstep(.8,2.,px*4.3));
-    vec3 p=vec3(w,0.);
+    vec3 p=wq;
     // The photographed wood, out of focus away from the mug as in a photo with little depth of
     // field, the focus at the mug. Blur on a photo is round on the screen, so the level is
     // taken from the pixel's longest reach into the wood (not filtered along the view, which
@@ -185,6 +187,9 @@ void main(){
     vec2 tw=w/OAK_MM;float reach=max(length(dFdx(tw)),length(dFdy(tw)))*WOOD_PX;
     vec3 photo=textureLod(woodTex,tw,log2(max(reach,1.))+clamp((r*poolR-60.)/70.,0.,3.)).rgb*1.12;
     vec3 c=mix(wood*(1.+grain),photo,envMix)*(TABLE_AMBIENT+TABLE_SUN*sun.z*SUNC*gobo(p)*sunShade(p));
+    // The machine's soft shadow round its foot (foot: its x half width, front, back).
+    vec2 q=vec2(abs(w.x),w.y);float out_=length(max(vec2(q.x-foot.x,max(foot.y-q.y,q.y-foot.z)),0.));
+    c*=mix(.3,1.,smoothstep(0.,70.,out_));
     float a=1.-smoothstep(.45,1.,r);o=vec4(c*a,a);return;}
   float r=length(g)*extent;
   float a=.5*(1.-smoothstep(baseR*.7,baseR*1.3,r));
@@ -238,13 +243,74 @@ void main(){
   float a=wisp*strength;o=vec4(vec3(1.,.97,.93)*a,a);}`;
 
 // The mug seen from the sun, depth only, for its shadow.
+// The espresso machine (espresso-machine.js), turned with the camera (rot: cos, sin of the
+// turn) so that it stays put while the mug turns on its tray. Each material in one place:
+// metals mirror the room (rougher ones more blurred) and, looking down, the dark counter;
+// the rest is lit by the room and the lamp. The gauge's face is drawn here, under glass.
+const MACHINE_VS = `#version 300 es
+in vec3 p;in vec3 n;in vec2 uv;in float material;in float ao;
+uniform mat4 vp;uniform vec2 rot;
+out vec3 wp;out vec3 wn;out vec2 tuv;out float occ;flat out int mat;
+vec3 turn(vec3 v){return vec3(rot.x*v.x-rot.y*v.y,rot.y*v.x+rot.x*v.y,v.z);}
+void main(){wp=turn(p);wn=turn(n);tuv=uv;occ=ao;mat=int(material+.5);gl_Position=vp*vec4(wp,1.);}`;
+const MACHINE_FS = `#version 300 es
+precision highp float;
+in vec3 wp;in vec3 wn;in vec2 tuv;in float occ;flat in int mat;
+uniform vec3 eye;out vec4 o;
+${SUN_GLSL}
+${ROOM_GLSL}
+vec3 tone(vec3 c){
+  float p=max(c.r,max(c.g,c.b));if(p<.8)return c;
+  float d=.2;float q=1.-d*d/(p+d-.8);float g=1./(.15*(p-q)+1.);return mix(c*q/p,vec3(q),1.-g);}
+const vec3 COUNTER_SEEN=vec3(.05,.025,.013);               // the dark wood, as the metal sees it below
+const float ENV_SAT=.45;                                   // the room's colour in the metal: steel stays steel
+vec3 env(vec3 d,float lod){
+  vec3 c=envMix>0.?pow(roomAt(d,lod),vec3(2.2)):vec3(.55,.45,.36);
+  c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,ENV_SAT)*1.15;
+  return mix(c,COUNTER_SEEN,smoothstep(-.05,-.35,d.z));}
+// The gauge: a cream dial, ticks every bar to 16, the red zone over 12, a needle on 9.
+vec3 dial(vec2 q){
+  float r=length(q),a=atan(q.x,q.y);                       // 0 straight up, clockwise positive
+  vec3 c=vec3(.92,.89,.82);
+  float t=(a+2.36)/4.72*16.;                               // bars, -135 to +135 degrees
+  if(abs(a)<2.36){
+    float tick=abs(fract(t+.5)-.5),major=mod(floor(t+.5),4.)<.5?1.:0.;
+    c=mix(c,vec3(.08),step(tick,.035+.03*major)*step(.62-.1*major,r)*step(r,.8));
+    c=mix(c,vec3(.75,.12,.08),step(12.,t)*step(.82,r)*step(r,.88));}
+  float na=(9./16.)*4.72-2.36;vec2 nd=vec2(sin(na),cos(na));
+  float along=dot(q,nd),off=abs(dot(q,vec2(nd.y,-nd.x)));
+  c=mix(c,vec3(.7,.1,.06),step(off,.018*(1.-along*.6))*step(-.12,along)*step(along,.74));
+  c=mix(c,vec3(.12),step(r,.07));
+  return c;}
+void main(){
+  vec3 N=normalize(wn),V=normalize(eye-wp);if(dot(N,V)<0.)N=-N;
+  vec3 R=reflect(-V,N);float nv=max(dot(N,V),0.);
+  vec3 base;float metal=0.,rough=.4;
+  if(mat==0){base=vec3(.9,.9,.92);metal=1.;rough=.03;}
+  else if(mat==1){base=vec3(.78,.78,.8);metal=1.;rough=.42;
+    base*=.94+.06*hash(vec2(floor(tuv.y*900.),floor(tuv.x*6.)));}  // brushed: fine lines along
+  else if(mat==2){base=vec3(.02);rough=.3;}
+  else if(mat==3){float g=fbm(vec2(tuv.y*40.,tuv.x*3.));base=mix(vec3(.10,.045,.02),vec3(.2,.1,.05),g);rough=.25;}
+  else if(mat==4){base=pow(dial(tuv*2.-1.),vec3(2.2));rough=.6;}
+  else if(mat==5){base=vec3(.02);rough=.8;}
+  else if(mat==6){base=vec3(.8,.78,.74);rough=.12;}
+  else{base=vec3(.012);rough=.5;}
+  float lit=sunShade(wp+N*.8)*gobo(wp);
+  vec3 F0=metal>0.?base:vec3(.04),F=F0+(1.-F0)*pow(1.-nv,5.)*(1.-rough);
+  vec3 c=env(R,rough*8.)*F;
+  c+=SUNC*pow(max(dot(R,sun),0.),mix(900.,30.,rough))*mix(6.,1.,rough)*lit*F;
+  if(metal==0.)c+=base*(1.-F)*(env(N,8.)*.9+SUNC*max(dot(N,sun),0.)*1.1*lit);
+  if(mat==4)c=mix(c,env(R,0.)*.9,.06+.5*pow(1.-nv,5.));   // the glass over the dial
+  o=vec4(pow(tone(c*occ),vec3(1./2.2)),1.);}`;
+
 const DEPTH_VS = `#version 300 es
 in vec3 p;uniform mat4 sunVP;out float z;void main(){z=p.z;gl_Position=sunVP*vec4(p,1.);}`;
 const DEPTH_FS = `#version 300 es
 precision highp float;in float z;uniform float clipZ;out vec4 o;void main(){if(z>clipZ)discard;o=vec4(1.);}`;
-// Low, from behind and to the left of the first view, so the mug's shadow falls long towards
-// the front right and the side you see first is lit softly from the front.
-const SUN_DIR = [-0.55, 0.7, 0.42], SHADOW_MAP = 1024;
+// The lamp, fixed to the machine (its front towards -y): high, from the front left, so the
+// mug's shadow falls back on the grille and the machine's chrome catches it. FACING: the
+// camera looks at the machine from this far round to its right (radians); the mug turns.
+const SUN_DIR = [-0.5, -0.5, 0.71], SHADOW_MAP = 1024, FACING = 0.35;
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 // Staged like a product photo: the mug a little smaller in the frame (FRAME: half the view's
@@ -252,7 +318,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 // (WOOD, sRGB) that runs off into the room.
 const COFFEE = 0.88, STEAM = 0.55; // how full the mug is when poured, how visible the steam
 const POUR_MS = 1100, DRAIN_MS = 450; // the coffee rising when poured (setCoffee), and going
-const FRAME = 0.8, POOL = 3, WOOD = [0.9, 0.82, 0.7];
+const FRAME = 0.8, POOL = 3, WOOD = [0.9, 0.82, 0.7], COUNTER_MM = 1000; // the counter reaches at least this far
 // The photographed setting (Poly Haven, CC0; made by publishing/make-scene.py): a restaurant
 // at night as a blurred panorama and a dark wood table, about 110 KB together, fetched as the
 // page starts. Until they are in, the painted room and table stand in; then they fade over.
@@ -268,13 +334,15 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   gl.getExtension("KHR_parallel_shader_compile");
   const mugProgram = program(gl, MUG_VS, MUG_FS), flatProgram = program(gl, FLAT_VS, FLAT_FS);
   const roomProgram = program(gl, ROOM_VS, ROOM_FS), depthProgram = program(gl, DEPTH_VS, DEPTH_FS), steamProgram = program(gl, STEAM_VS, STEAM_FS);
-  let u = null, f = null, rm = null, dp = null, st = null, quad = null, ring = null, sunMap = null;
-  const sun = norm3(SUN_DIR);
+  const machineProgram = program(gl, MACHINE_VS, MACHINE_FS);
+  let u = null, f = null, rm = null, dp = null, st = null, mc = null, quad = null, ring = null, sunMap = null;
+  let sun = norm3(SUN_DIR), machine = null; // machine: { clearance, vao, buffers, count }
   const ringPts = [];
   for (let i = 0; i <= 96; i++) { const a = (i / 96) * 2 * Math.PI; ringPts.push(Math.cos(a), Math.sin(a), 0, Math.cos(a), Math.sin(a), 1); }
   const init = () => {
     if (u) return;
-    linked(gl, mugProgram); linked(gl, flatProgram); linked(gl, roomProgram); linked(gl, depthProgram); linked(gl, steamProgram);
+    linked(gl, mugProgram); linked(gl, flatProgram); linked(gl, roomProgram); linked(gl, depthProgram); linked(gl, steamProgram); linked(gl, machineProgram);
+    mc = uniforms(gl, machineProgram);
     u = uniforms(gl, mugProgram); f = uniforms(gl, flatProgram); rm = uniforms(gl, roomProgram); dp = uniforms(gl, depthProgram); st = uniforms(gl, steamProgram);
     sunMap = depthTarget(gl, SHADOW_MAP);
     // Unit shapes: a quad for the table, a ring (inner and outer edge) for printing.
@@ -320,6 +388,11 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (mug) {
       const { theta, phi, dist, target } = view;
+      // Everything but the mug turns with the camera: the machine, the lamp, the counter and
+      // the room stay where they are on screen, and the mug turns on its tray.
+      const turn = theta - FACING, rot = [Math.cos(turn), Math.sin(turn)];
+      sun = norm3([rot[0] * SUN_DIR[0] - rot[1] * SUN_DIR[1], rot[1] * SUN_DIR[0] + rot[0] * SUN_DIR[1], SUN_DIR[2]]);
+      const yaw = ROOM_YAW - turn / (2 * Math.PI);
       const eye = [target[0] + dist * Math.sin(theta) * Math.cos(phi), target[1] - dist * Math.cos(theta) * Math.cos(phi), target[2] + dist * Math.sin(phi)];
       const vp = multiply(perspective((28 * Math.PI) / 180, w / Math.max(h, 1), dist * 0.1, dist * 4), lookAt(eye, target));
 
@@ -344,24 +417,38 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
       gl.useProgram(roomProgram);
       gl.uniformMatrix4fv(rm.inv, false, invert(vp)); gl.uniform3fv(rm.eye, eye); gl.uniform3fv(rm.sun, sun);
-      gl.uniform1i(rm.roomTex, 4); gl.uniform1f(rm.envMix, envMix); gl.uniform1f(rm.yaw, ROOM_YAW);
+      gl.uniform1i(rm.roomTex, 4); gl.uniform1f(rm.envMix, envMix); gl.uniform1f(rm.yaw, yaw);
       gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
       gl.useProgram(flatProgram);
       gl.uniformMatrix4fv(f.vp, false, vp);
       gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND);
       gl.uniform1i(f.mode, 2);
-      gl.uniform4f(f.place, 0, 0, 0, size * POOL);
-      gl.uniform3f(f.wood, ...WOOD); gl.uniform1f(f.poolR, size * POOL);
+      const pool = Math.max(size * POOL, COUNTER_MM);
+      gl.uniform4f(f.place, 0, 0, COUNTER, pool);
+      gl.uniform3f(f.wood, ...WOOD); gl.uniform1f(f.poolR, pool);
+      gl.uniform2fv(f.rot, rot); gl.uniform4f(f.foot, FOOTPRINT.x, FOOTPRINT.front, FOOTPRINT.back, 0);
       gl.uniform3fv(f.sun, sun); gl.uniformMatrix4fv(f.sunVP, false, sunVP); gl.uniform1i(f.sunShadow, 3);
       gl.uniform1i(f.woodTex, 5); gl.uniform1f(f.envMix, envMix);
       gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+      // The machine on the counter, the mug on its tray.
+      gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+      gl.useProgram(machineProgram);
+      gl.uniformMatrix4fv(mc.vp, false, vp); gl.uniform2fv(mc.rot, rot); gl.uniform3fv(mc.eye, eye);
+      gl.uniform3fv(mc.sun, sun); gl.uniformMatrix4fv(mc.sunVP, false, sunVP); gl.uniform1i(mc.sunShadow, 3);
+      gl.uniform1i(mc.roomTex, 4); gl.uniform1f(mc.envMix, envMix); gl.uniform1f(mc.yaw, yaw);
+      gl.bindVertexArray(machine.vao); gl.drawArrays(gl.TRIANGLES, 0, machine.count);
+
+      // The soft shadow right under the mug, on the grille (over it, not into it).
+      gl.useProgram(flatProgram);
+      gl.enable(gl.BLEND); gl.depthMask(false);
       gl.uniform1i(f.mode, 0);
-      gl.uniform4f(f.place, 0, 0, 0, mug.extent);
+      gl.uniform4f(f.place, 0, 0, 0.3, mug.extent);
       gl.uniform1f(f.extent, mug.extent); gl.uniform1f(f.baseR, mug.baseR);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, mug.shadowTex); gl.uniform1i(f.shadow, 1);
       gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+      gl.depthMask(true); gl.disable(gl.BLEND);
 
       gl.useProgram(mugProgram);
       gl.uniformMatrix4fv(u.vp, false, vp);
@@ -370,7 +457,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       gl.uniform1f(u.aoFade, fade);
       gl.uniform3fv(u.eye, eye); gl.uniform3fv(u.L, keyLight(eye, target)); gl.uniform3fv(u["colors[0]"], mug.colors);
       gl.uniform3fv(u.sun, sun); gl.uniformMatrix4fv(u.sunVP, false, sunVP); gl.uniform1i(u.sunShadow, 3);
-      gl.uniform1i(u.roomTex, 4); gl.uniform1f(u.envMix, envMix); gl.uniform1f(u.yaw, ROOM_YAW);
+      gl.uniform1i(u.roomTex, 4); gl.uniform1f(u.envMix, envMix); gl.uniform1f(u.yaw, yaw);
       gl.uniform1f(u.clipZ, clipZ); gl.uniform1f(u.height, mug.z); gl.uniform1f(u.mouth, mug.mouth);
       gl.uniform1i(u.printMode, showPrint && mug.printTex ? mug.printMode : 0);
       gl.uniform1fv(u.prof, mug.projection?.profile ?? mug.profile); // the same mug's, the one the photo was fitted with
@@ -466,10 +553,10 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   const zoom = (k) => { view.dist = Math.min(Math.max(view.dist * k, view.min), view.max); view.spin = 0; kick(); };
 
   // Far enough that the whole mug fits, whichever way the stage is narrower.
-  let size = 80;
+  let size = 80, frameSize = 80; // the mug's largest size; what the view frames (mug and spouts)
   const fit = () => {
     const vfov = (28 * Math.PI) / 180, hfov = 2 * Math.atan(Math.tan(vfov / 2) * canvas.width / Math.max(canvas.height, 1));
-    view.dist = (size * FRAME) / Math.tan(Math.min(vfov, hfov) / 2) + size * 0.5;
+    view.dist = (frameSize * FRAME) / Math.tan(Math.min(vfov, hfov) / 2) + frameSize * 0.5;
     view.min = view.dist * 0.4; view.max = view.dist * 3;
   };
 
@@ -529,7 +616,16 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
         profile: model.body.profile,
       };
       size = Math.max(x, y, z);
-      view.target = [0, 0, z * 0.48];
+      const clearance = clearanceFor(z);
+      if (machine?.clearance !== clearance) {
+        if (machine) { gl.deleteVertexArray(machine.vao); machine.buffers.forEach((b) => gl.deleteBuffer(b)); }
+        const m = machineMesh(z), buffers = [];
+        machine = { clearance, buffers, count: m.position.length / 3,
+          vao: vao(gl, machineProgram, { p: [m.position, 3], n: [m.normal, 3], uv: [m.uv, 2], material: [m.material, 1], ao: [m.ao, 1] }, buffers) };
+      }
+      // The mug and the spouts over it in the frame, the rest of the machine running out of it.
+      frameSize = Math.max(size, (clearance + 150) * 0.55);
+      view.target = [0, 0, Math.max(z * 0.48, (clearance + 60) * 0.42)];
       fit();
       const radius = (h) => radiusAt(model.body.profile, Math.min(Math.max(h / z, 0), 1)) * solid.report.scale;
       const start = { theta: from.side >= 0 ? 0 : Math.PI, phi: from.tilt };
