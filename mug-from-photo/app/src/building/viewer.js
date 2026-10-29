@@ -338,6 +338,9 @@ const FALL_MS = 260, POUR_MS = 2400, STOP_MS = 350, DRAIN_MS = 450, SPOUTS = [[-
 // (steer) may take it, up and down (PHI) and round the machine (ORBIT: to the left, to the
 // right; less to the left, where the portafilter's handle would come between it and the mug).
 // Dragging the mug only turns the mug; only the angle control moves the camera.
+// GLIDE: as a mug settles the camera drifts round it, slowing to a stop (ms, radians per ms at
+// the start), so the mug, the machine and the room part in depth for a moment.
+const GLIDE = { ms: 1500, speed: 0.00028 };
 const SETTLED_PHI = 0.32, PHI = [0.04, 0.62], ORBIT = [-0.55, 1.05], STEER = 0.0014; // STEER: radians per ms at full tilt
 const FRAME = 0.8, POOL = 3, WOOD = [0.9, 0.82, 0.7], COUNTER_MM = 1000; // the counter reaches at least this far
 // The photographed setting (Poly Haven, CC0; made by publishing/make-scene.py): a restaurant
@@ -393,6 +396,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   // theta: the camera round the mug; orbit: the camera round the machine (0 straight on).
   const view = { theta: 0, phi: SETTLED_PHI, orbit: 0, dist: 300, target: [0, 0, 30], spin: 0 };
   let steering = null; // { x, y } from -1 to 1 while the angle control is held
+  let glide = 0;       // when the settling glide began, 0 when there is none
   let vel = { theta: 0, phi: 0 }, reveal = null, frame = 0, last = 0;
 
   const draw = () => {
@@ -400,6 +404,14 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
     const now = performance.now(), dt = Math.min(now - (last || now), 50);
     last = now;
     if (reveal) reveal(now);
+    if (glide && !reveal && !steering) {
+      const t = (now - glide) / GLIDE.ms;
+      if (t >= 1) glide = 0;
+      else {
+        const d = GLIDE.speed * (1 - t) * (1 - t) * dt, orbit = Math.min(view.orbit + d, ORBIT[1]);
+        view.theta += orbit - view.orbit; view.orbit = orbit;
+      }
+    }
     if (steering && !reveal) {
       const orbit = Math.min(Math.max(view.orbit + steering.x * STEER * dt, ORBIT[0]), ORBIT[1]);
       view.theta += orbit - view.orbit; view.orbit = orbit;
@@ -559,7 +571,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       }
     }
     const fading = roomTex && now - sceneAt < SCENE_FADE;
-    if (reveal || shading || fading || dragging || steering || view.spin || vel.theta || vel.phi || coffee.at || (mug && coffee.level > 0.01 && !still.matches)) kick(); else last = 0;
+    if (reveal || shading || fading || dragging || steering || glide || view.spin || vel.theta || vel.phi || coffee.at || (mug && coffee.level > 0.01 && !still.matches)) kick(); else last = 0;
   };
   const kick = () => { if (!frame && visible) frame = requestAnimationFrame(draw); };
   let shading = 0; // when the baked shading arrived (it fades in), 0 when settled
@@ -647,7 +659,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       shading = 0;
       // A new mug arrives empty, seen straight on, as on a fresh page.
       Object.assign(coffee, { on: false, level: 0, from: 0, at: 0, flow: 0, fallen: 1 });
-      view.orbit = 0;
+      view.orbit = 0; glide = 0;
       if (mug) { gl.deleteVertexArray(mug.vao); mug.buffers.forEach((b) => gl.deleteBuffer(b)); gl.deleteTexture(mug.shadowTex); }
       const keep = print === undefined ? mug : (mug?.printTex && gl.deleteTexture(mug.printTex), mug?.edgeTex && gl.deleteTexture(mug.edgeTex), null);
       const { x, y, z } = solid.report.sizeMm;
@@ -708,7 +720,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
           const e = ease(Math.min(Math.max((now - t0 - printMs * 0.3) / turnMs, 0), 1));
           view.theta = start.theta + (end.theta - start.theta) * e;
           view.phi = start.phi + (end.phi - start.phi) * e;
-          if (e >= 1 && t >= 1) { reveal = null; clipZ = 1e9; ringAt = null; view.spin = spin; resolve(); }
+          if (e >= 1 && t >= 1) { reveal = null; clipZ = 1e9; ringAt = null; view.spin = spin; glide = performance.now(); resolve(); }
         };
         kick();
       });
