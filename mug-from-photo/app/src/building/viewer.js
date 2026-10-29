@@ -23,13 +23,13 @@ float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*noise(p);p=p*2.03+17
 float gobo(vec3 p){
   vec3 A=normalize(cross(sun,vec3(0,0,1))),B=cross(A,sun);vec2 q=vec2(dot(p,A),dot(p,B));
   vec2 m=abs(fract(q/vec2(150.,190.)+.5)-.5)*vec2(150.,190.);
-  float bars=smoothstep(3.,10.,m.x)*smoothstep(3.,10.,m.y);
-  float leaves=smoothstep(.4,.64,fbm(q*.011+vec2(3.,7.)));
-  return bars*mix(.22,1.,leaves);}
+  float bars=smoothstep(4.,22.,m.x)*smoothstep(4.,22.,m.y);
+  float leaves=smoothstep(.36,.6,fbm(q*.0065+vec2(3.,7.)));
+  return bars*mix(.12,1.,leaves);}
 float sunShade(vec3 p){
   vec4 s=sunVP*vec4(p,1.);vec3 c=s.xyz/s.w*.5+.5;
   if(any(lessThan(c,vec3(0)))||any(greaterThan(c,vec3(1))))return 1.;
-  float t=0.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)t+=texture(sunShadow,vec3(c.xy+vec2(i,j)*.0016,c.z-.002));
+  float t=0.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)t+=texture(sunShadow,vec3(c.xy+vec2(i,j)*.0034,c.z-.002));
   return t/25.;}
 `;
 
@@ -133,7 +133,7 @@ const FLAT_FS = `#version 300 es
 precision highp float;
 in vec2 g;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;uniform vec4 tint;uniform vec3 wood;uniform float poolR;out vec4 o;
 ${SUN_GLSL}
-const float TABLE_AMBIENT=.72,TABLE_SUN=.62;               // the room's soft light on the table, and the sun's
+const float TABLE_AMBIENT=.52,TABLE_SUN=1.05;               // the room's soft light on the table, and the sun's
 void main(){
   if(mode==1){o=tint;return;}
   // The table: light oak with a fine grain (in millimetres, so it turns with the mug), in the
@@ -144,12 +144,12 @@ void main(){
     // Grain: a few waves across the boards, bent by slow ones along them; each fades out where it
     // gets finer than about two pixels (fwidth), so far off the wood goes plain rather than stripy.
     float px=fwidth(w.x),u=w.x+3.*sin(w.y*.031)+1.2*sin(w.y*.11+w.x*.02);
-    float grain=.018*sin(u*.9)*(1.-smoothstep(.8,2.,px*.9))+.011*sin(u*2.6+sin(w.y*.07))*(1.-smoothstep(.8,2.,px*2.6))+.006*sin(u*6.1)*(1.-smoothstep(.8,2.,px*6.1));
+    float grain=.009*sin(u*.5)*(1.-smoothstep(.8,2.,px*.5))+.006*sin(u*1.7+sin(w.y*.07))*(1.-smoothstep(.8,2.,px*1.7))+.003*sin(u*4.3)*(1.-smoothstep(.8,2.,px*4.3));
     vec3 p=vec3(w,0.);
     vec3 c=wood*(1.+grain)*(TABLE_AMBIENT+TABLE_SUN*sun.z*SUNC*gobo(p)*sunShade(p));
-    c=vec3(sunShade(p));float a=1.-smoothstep(.45,1.,r);o=vec4(c*a,a);return;} // DEBUG
+    float a=1.-smoothstep(.45,1.,r);o=vec4(c*a,a);return;}
   float r=length(g)*extent;
-  float a=texture(shadow,g*.5+.5).r*.2+.32*(1.-smoothstep(baseR*.55,baseR*1.2,r));
+  float a=.34*(1.-smoothstep(baseR*.6,baseR*1.15,r));
   a*=1.-smoothstep(.75,1.,length(g));
   o=vec4(0.,0.,0.,a);}`;
 
