@@ -48,6 +48,22 @@ with the right shape, handle and colours. In order:
   and every step as trials and runs gold main/ycb/wide, band, measured and the examples gate
   against the shipped v5-occlude. Ship one only if it beats v5-occlude everywhere.
 - The MobileNetV4 cut-outs (v19ho4 at 256 and 320) lost clearly (main 84.9 % and 88.4 %).
+- **Why the large cut-outs lose points through the page (found on v20-long's steps):** not the
+  cut-out (the masks are as good or better, with handle and opening) and not the reader's use of
+  the handle or opening outputs (`run-gold.mjs --no-handle-output / --no-opening-output` change
+  nothing). It is the reader's gate `MAX_FIT_RMS = 0.02` (`photo-reader.js`): a few cups sit right
+  at it (white-signature: shipped 1.98 %, step 7,500 2.1 % -> turned away; diner-dark at step
+  2,500: 3.7 %, its base ragged in the shadow). With the gate at 0.03 the shipped model's scores
+  do not change at all, and step 7,500 goes from main 90.4 / wide 72.3 / band 89.5 % to
+  93.8 / 76.6 / 93.4 % (all main and band photos read). Not changed yet: nothing measures what a
+  looser gate lets through. Next: a refusal set (bowls, glasses, vases, views from above; the
+  969 rejected training labels hold many), then choose the gate on both.
+- **Ship rule (agreed 2026-10-29):** better on average across the sets, no set more than about 1
+  point worse, and no photo that reads today stops reading.
+- **Averaging:** `training/average-steps.py`; `/Users/vidar/seekopp-night/score-v20-avg.sh` averages
+  steps 20,000-30,000 and 15,000-30,000 after the steps are scored. Results:
+  `/Users/vidar/seekopp-night/trials/v20-scores.txt`.
+- **NVIDIA:** `training/gpu-box/` (setup, send from the Pro, train over ssh); training picks CUDA first.
 
 ## Afternoon of 2026-10-29: v17hL-saucers and v18hoL scored, neither ships
 
