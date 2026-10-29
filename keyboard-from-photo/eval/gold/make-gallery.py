@@ -158,8 +158,12 @@ dialog {{ border:0; padding:0; background:transparent; max-width:96vw; max-heigh
 dialog::backdrop {{ background:rgba(0,0,0,.85); }}
 dialog .figure {{ width:min(94vw, calc(90vh * var(--ar))); cursor:zoom-out; }}
 .stage3d {{ position:relative; }}
-.rebuild {{ position:absolute; right:12px; bottom:12px; border:0; border-radius:999px; padding:6px 14px; font:inherit;
-  font-size:13px; background:rgba(20,20,22,.78); color:#fff; cursor:pointer; }}
+.scrub {{ position:absolute; left:12px; right:12px; bottom:12px; display:flex; align-items:center; gap:8px; padding:6px 8px;
+  border-radius:999px; background:rgba(20,20,22,.78); color:#fff; font-size:13px; }}
+.scrub button {{ border:0; border-radius:999px; padding:5px 12px; font:inherit; font-size:13px; background:rgba(255,255,255,.14); color:#fff; cursor:pointer; white-space:nowrap; }}
+.scrub button[aria-pressed="true"] {{ background:#fff; color:#111; }}
+.scrub .time {{ flex:1; min-width:0; accent-color:#5ad0ff; }}
+.scrub .clock {{ width:4.5em; text-align:right; font-variant-numeric:tabular-nums; }}
 dialog p {{ color:#eee; text-align:center; margin:8px 0 0; font-size:14px; }}
 @media (max-width:520px) {{ header, main, .bar .in {{ padding-left:16px; padding-right:16px; }} .grid {{ grid-template-columns:1fr; }} }}
 </style>
@@ -193,7 +197,7 @@ dialog p {{ color:#eee; text-align:center; margin:8px 0 0; font-size:14px; }}
   <section><h2>Borttagna</h2><ul class="removed">{removed_items}</ul></section>
 </main>
 <dialog id="big"></dialog>
-<dialog id="three"><div class="pair"><div class="stage3d"><model-viewer camera-controls shadow-intensity="1" exposure="1.05" camera-orbit="-10deg 58deg auto" animation-name="build" alt="3D-modell"></model-viewer><button class="rebuild" type="button">Bygg igen</button></div><img alt="Foto, vår modell genom samma kamera, och siluetterna"></div><p></p></dialog>
+<dialog id="three"><div class="pair"><div class="stage3d"><model-viewer camera-controls shadow-intensity="1" exposure="1.05" camera-orbit="-10deg 58deg auto" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 180deg auto" animation-name="build" alt="3D-modell"></model-viewer><div class="scrub"><button class="playpause" type="button" aria-label="Pausa">❚❚</button><input type="range" class="time" min="0" max="1000" value="0" aria-label="Tid i bygget"><span class="clock">0,0 s</span><button class="slow" type="button" aria-pressed="false">1/4 fart</button><button class="rebuild" type="button">Bygg igen</button></div></div><img alt="Foto, vår modell genom samma kamera, och siluetterna"></div><p></p></dialog>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <script>
 const state = {{ set: "all", brand: "all" }};
@@ -232,9 +236,30 @@ document.querySelectorAll(".show3d").forEach(b => b.addEventListener("click", ()
   three.showModal();
 }}));
 three.addEventListener("click", e => {{ if (e.target === three) three.close(); }});
+// The build, to be looked at: play or pause it, drag through it, slow it to a quarter.
+const mv3 = three.querySelector("model-viewer"), time = three.querySelector(".time"), clock = three.querySelector(".clock");
+const pp = three.querySelector(".playpause"), slow = three.querySelector(".slow");
+const showPlaying = () => {{ pp.textContent = mv3.paused ? "▶" : "❚❚"; pp.setAttribute("aria-label", mv3.paused ? "Spela" : "Pausa"); }};
+const tick = () => {{
+  if (mv3.duration) {{ time.value = String(Math.round(mv3.currentTime / mv3.duration * 1000)); clock.textContent = mv3.currentTime.toLocaleString("sv-SE", {{ minimumFractionDigits: 1, maximumFractionDigits: 1 }}) + " s"; }}
+  showPlaying();
+  requestAnimationFrame(tick);
+}};
+requestAnimationFrame(tick);
+pp.addEventListener("click", () => {{
+  if (mv3.paused) {{ if (mv3.currentTime >= mv3.duration - 0.02) mv3.currentTime = 0; mv3.play({{ repetitions: 1 }}); }} else mv3.pause();
+}});
+time.addEventListener("input", () => {{
+  if (!mv3.paused) mv3.pause();
+  mv3.play(); mv3.currentTime = Number(time.value) / 1000 * mv3.duration; mv3.pause();
+}});
+slow.addEventListener("click", () => {{
+  const on = slow.getAttribute("aria-pressed") !== "true";
+  slow.setAttribute("aria-pressed", String(on));
+  mv3.timeScale = on ? 0.25 : 1;
+}});
 three.querySelector(".rebuild").addEventListener("click", () => {{
-  const mv = three.querySelector("model-viewer");
-  mv.pause(); mv.currentTime = 0; mv.play({{ repetitions: 1 }});
+  mv3.pause(); mv3.currentTime = 0; mv3.play({{ repetitions: 1 }});
 }});
 </script>
 </body>
