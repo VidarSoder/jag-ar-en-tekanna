@@ -31,6 +31,30 @@ with the right shape, handle and colours. In order:
 7. **Gallery**: shares are kept (`galleri/` in KV); a gallery page comes after the owner has
    looked through them.
 
+## Afternoon of 2026-10-29: v17hL-saucers and v18hoL scored, neither ships
+
+Both V3-Large, scored exactly as the page reads (two-pass crop, learned tilt) against the shipped
+v5-occlude (V3-Small). Exports in the scratchpad were trials; app/models is unchanged.
+
+| set | v5-occlude (shipped) | v17hL-saucers | v18hoL (+opening) |
+|---|---|---|---|
+| main gold | 94.7 % | 94.3 % | 93.0 % (handle side 23/25) |
+| band (occluded) | 93.1 % | 94.3 % | 89.5 % (24/25 read) |
+| YCB | 94.1 % | 92.5 % | 96.8 % |
+| wide | 67.2 % (20/25) | 81.0 % (23/25) | 70.8 % (20/25) |
+| measured rim/height, base/rim | 0.068, 0.064 | 0.053, 0.139 | 0.047, 0.016 (4/5 read) |
+| examples (run-photos) | baseline | 4 flagged | 4 flagged |
+
+- During training both reached about 96 % on gold (the cut-out alone); through the page's
+  two-pass reading they lose 2-3 points: the large models do not yet use the crop as well.
+- v18hoL ran out of GPU memory at step ~1,750 (held-out scoring all at once with gradients); fixed
+  in train-cutout.py gold_iou (batches of 16, no_grad), resumed by night-queue8.sh.
+- The reading model on MobileNetV4 (reading-v4b) changes nothing on real photos (gold, YCB, wide
+  and the measured cups identical): the fit lands in the same place from either tilt.
+- Next: a cut-out on MobileNetV4-Conv-Small (not tried yet: model.py has mnv3s/mnv3l only; the
+  old "cut-out v4" run was our fourth run, not MobileNetV4) at 256 and at 320 px, and finding
+  why the large models lose in the two-pass read (score the crop pass alone).
+
 ## Morning of 2026-10-29: the M3 offline, the Pro carries on
 
 The M3 went to work (offline, without the SSD). Its training (v17h-saucers, stopped at step 1100)
