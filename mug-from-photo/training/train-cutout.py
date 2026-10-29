@@ -2,7 +2,8 @@
 
 Data: the accepted real photos (labels.jsonl: teacher or LVIS masks, each reviewed), and the
 synthetic photos (synth/: exact masks of the middle mug among clutter and occluders),
-letterboxed once into uint8 arrays that live on the GPU. Every batch is a mix of both
+letterboxed once into uint8 arrays that live on the GPU (or with --data-on-host in main memory, a
+batch at a time to the GPU; on CUDA --amp runs the forward pass in bfloat16). Every batch is a mix of both
 (--synth-share), augmented on the GPU: random scale and crop, flips, colour jitter, blur;
 real photos are also sometimes pasted onto a generated background (copy-paste), so the
 model learns the mug, not the setting. Synthetic ones never are: their clutter is the point.
@@ -27,6 +28,7 @@ gold IoU over time and the time spent per stage. Run it through the time log:
 """
 
 import argparse
+import contextlib
 import json
 import math
 import os
@@ -332,6 +334,9 @@ def main():
     ap.add_argument("--recent-share", type=float, default=0.0, help="share of the synthetic sample from seeds at --recent-from and later")
     ap.add_argument("--contiguous", action="store_true", help="keep tensors in the plain layout: on macOS 14 (the MacBook Pro) MPS gets "
                     "the channels-last backward pass wrong, by up to 10^5 in the decoder, and the run collapses")
+    ap.add_argument("--data-on-host", action="store_true", help="keep the training photos in main memory and send each batch to the "
+                    "GPU (for a card with little memory, e.g. 12 GB, or a larger --max-synth); the gold and held-out sets stay on the GPU")
+    ap.add_argument("--amp", action="store_true", help="on CUDA, the forward pass in bfloat16 (autocast): faster on NVIDIA cards; ignored elsewhere")
     ap.add_argument("--occlude", type=float, default=0.0, help="share of each batch with something painted in front of the mug")
     ap.add_argument("--init", default="", help="start from this run's weights (runs/<name>/model-last.pt if it kept them, else model.pt)")
     ap.add_argument("--backbone", default="mnv3s", choices=["mnv3s", "mnv3l", "mnv4s"], help="the encoder (model.py BACKBONES); --init must have the same")
@@ -387,12 +392,14 @@ def main():
     gold = json.loads((GOLD / "gold.json").read_text())["mugs"]
     gimages, gmasks = load(gold, lambda g: GOLD / g["photo"], lambda g: GOLD / "masks" / f"{g['id']}.png", INPUT)
     g2images, g2masks = load(gold, lambda g: GOLD / g["photo"], lambda g: GOLD / "masks" / f"{g['id']}.png", 512)  # for the page's two passes
-    images, masks, gimages, gmasks = images.to(dev), masks.to(dev), gimages.to(dev), gmasks.to(dev)
+    # Training photos on the GPU, or with --data-on-host in (pinned) main memory, a batch at a time
+    host = (lambda t: t.pin_memory() if dev.type == "cuda" else t) if args.data_on_host else (lambda t: t.to(dev))
+    images, masks, gimages, gmasks = host(images), host(masks), gimages.to(dev), gmasks.to(dev)
     oimages, omasks = gold_band(gimages, gmasks)
     g2images, g2masks = g2images.to(dev), g2masks.to(dev)
     o2images, o2masks = gold_band(g2images, g2masks)
     if scenes:
-        simages, smasks = simages.to(dev), smasks.to(dev)
+        simages, smasks = host(simages), host(smasks)
     if held:
         vimages, vmasks = vimages.to(dev), vmasks.to(dev)
     n_synth = round(args.batch * args.synth_share) if scenes else 0
@@ -425,15 +432,19 @@ def main():
         gen.set_state(c["gen"])
         history, best, best_gold, first, spent = c["history"], c["best"], c["best_gold"], c["step"] + 1, c["seconds"]
         print(f"resumed at step {first} (best so far {100 * best:.1f}%)", flush=True)
+    take = lambda t, i: t[i] if t.device == i.device else t[i.cpu()].to(dev, non_blocking=True)  # noqa: E731
+    amp = torch.autocast("cuda", dtype=torch.bfloat16) if args.amp and dev.type == "cuda" else contextlib.nullcontext()
     t_train, t_beat = time.time() - spent, time.time()
     for step in range(first, args.steps + 1):
         idx = torch.randint(0, images.shape[0], (args.batch - n_synth,), device=dev, generator=gen)
-        x, m = augment(images[idx], masks[idx], gen, occlude_share=args.occlude, page_crop=args.page_crop)
+        x, m = augment(take(images, idx), take(masks, idx), gen, occlude_share=args.occlude, page_crop=args.page_crop)
         if n_synth:
             sidx = torch.randint(0, simages.shape[0], (n_synth,), device=dev, generator=gen)
-            xs, ms = augment(simages[sidx], smasks[sidx], gen, paste_prob=0, occlude_share=args.occlude, page_crop=args.page_crop)
+            xs, ms = augment(take(simages, sidx), take(smasks, sidx), gen, paste_prob=0, occlude_share=args.occlude, page_crop=args.page_crop)
             x, m = torch.cat([x, xs]), torch.cat([m, ms])
-        out = net(x.contiguous(memory_format=layout))
+        with amp:
+            out = net(x.contiguous(memory_format=layout))
+        out = out.float()
         loss = loss_fn(out[:, :1], m[:, :1])
         if args.handles and n_synth:  # the handle is known only in the synthetic rows, the last n_synth
             loss = loss + args.handles * loss_fn(out[-n_synth:, 1:2], m[-n_synth:, 1:2])
