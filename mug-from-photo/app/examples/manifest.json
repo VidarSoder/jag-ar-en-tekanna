@@ -1,128 +1,101 @@
 [
-  {
-    "id": "moomin-stripes",
-    "file": "photos/moomin-stripes.webp",
-    "label": "Muminmugg, ränder",
-    "credit": "Angellsen",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Rosehage_kopp_cropped.jpg",
-    "thumb": "thumbs/moomin-stripes.webp"
-  },
-  {
-    "id": "moomin-yellow-blue",
-    "file": "photos/moomin-yellow-blue.webp",
-    "label": "Muminmugg, gul och blå",
-    "credit": "Antti T. Nissinen",
-    "license": "CC BY 2.0",
-    "source": "https://www.flickr.com/photos/54177777@N00/7359321920/",
-    "thumb": "thumbs/moomin-yellow-blue.webp"
-  },
-  {
-    "id": "enamel-girl-lamb",
-    "file": "photos/enamel-girl-lamb.webp",
-    "label": "Emaljmugg med tryck",
-    "credit": "Joostik",
-    "license": "CC0",
-    "source": "https://commons.wikimedia.org/wiki/File:Enamel_mug_from_the_Tashkent_Porcelain_Factory.jpg",
-    "thumb": "thumbs/enamel-girl-lamb.webp"
-  },
-  {
-    "id": "white-on-white",
-    "file": "photos/white-on-white.webp",
-    "label": "Vit mugg mot vitt",
-    "credit": "Niki Odolphie",
-    "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Used_coffee_mug_(4356081928).jpg",
-    "thumb": "thumbs/white-on-white.webp"
-  },
-  {
-    "id": "enamel-white",
-    "file": "photos/enamel-white.webp",
-    "label": "Vit emaljmugg",
-    "credit": "knoe",
-    "license": "CC BY 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Enamel_mug.jpg",
-    "thumb": "thumbs/enamel-white.webp"
-  },
-  {
-    "id": "print-dark-background",
-    "file": "photos/print-dark-background.webp",
-    "label": "Mugg med tryck, mörk bakgrund",
-    "credit": "Jackie Taffinder",
-    "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Coffee_mug.jpg",
-    "thumb": "thumbs/print-dark-background.webp"
-  },
-  {
-    "id": "enamel-blue-background",
-    "file": "photos/enamel-blue-background.webp",
-    "label": "Emaljmugg, blå bakgrund",
-    "credit": "upphovsperson anges inte på Commons",
-    "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_2007.78.7-1).jpg",
-    "thumb": "thumbs/enamel-blue-background.webp"
-  },
-  {
-    "id": "diner-hard-shadow",
-    "file": "photos/diner-hard-shadow.webp",
-    "label": "Mugg i hård skugga",
-    "credit": "Adam S. Keck",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Coffee_mug_on_table.jpg",
-    "thumb": "thumbs/diner-hard-shadow.webp"
-  },
-  {
-    "id": "metal-handle-right",
-    "file": "photos/metal-handle-right.webp",
-    "label": "Metallmugg, handtag till höger",
-    "credit": "upphovsperson anges inte på Commons",
-    "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-1).jpg",
-    "thumb": "thumbs/metal-handle-right.webp"
-  },
-  {
-    "id": "white-from-above",
-    "file": "photos/white-from-above.webp",
-    "label": "Vit mugg sedd uppifrån",
-    "credit": "Quercus acuta",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Vintage_VICTOR_Coffee_Mug.jpg",
-    "thumb": "thumbs/white-from-above.webp"
-  },
-  {
-    "id": "metal-handle-left",
-    "file": "photos/metal-handle-left.webp",
-    "label": "Metallmugg, handtag till vänster",
-    "credit": "upphovsperson anges inte på Commons",
-    "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-2).jpg",
-    "thumb": "thumbs/metal-handle-left.webp"
-  },
-  {
-    "id": "white-tall-wood",
-    "file": "photos/white-tall-wood.webp",
-    "label": "Hög vit mugg på mörkt trä",
-    "credit": "Henning Makholm (engelska Wikipedia)",
-    "license": "Allmän egendom",
-    "source": "https://commons.wikimedia.org/wiki/File:PlainMug.jpg",
-    "thumb": "thumbs/white-tall-wood.webp"
-  },
-  {
-    "id": "metal-tapered",
-    "file": "photos/metal-tapered.webp",
-    "label": "Avsmalnande metallmugg",
-    "credit": "upphovsperson anges inte på Commons",
-    "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Mug,_drinking_(AM_2004.125.1-4).jpg",
-    "thumb": "thumbs/metal-tapered.webp"
-  },
-  {
-    "id": "white-handle-left",
-    "file": "photos/white-handle-left.webp",
-    "label": "Vit mugg, handtag till vänster",
-    "credit": "William Neuheisel",
-    "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:My_new_favorite_coffee_mug_(6177000733).jpg",
-    "thumb": "thumbs/white-handle-left.webp"
-  }
+ {
+  "id": "moomin-stripes",
+  "file": "photos/moomin-stripes.webp",
+  "label": "Muminmugg, ränder",
+  "credit": "Angellsen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rosehage_kopp_cropped.jpg",
+  "thumb": "thumbs/moomin-stripes.webp"
+ },
+ {
+  "id": "white-on-white",
+  "file": "photos/white-on-white.webp",
+  "label": "Vit mugg mot vitt",
+  "credit": "Niki Odolphie",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Used_coffee_mug_(4356081928).jpg",
+  "thumb": "thumbs/white-on-white.webp"
+ },
+ {
+  "id": "print-dark-background",
+  "file": "photos/print-dark-background.webp",
+  "label": "Mugg med tryck, mörk bakgrund",
+  "credit": "Jackie Taffinder",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coffee_mug.jpg",
+  "thumb": "thumbs/print-dark-background.webp"
+ },
+ {
+  "id": "enamel-blue-background",
+  "file": "photos/enamel-blue-background.webp",
+  "label": "Emaljmugg, blå bakgrund",
+  "credit": "upphovsperson anges inte på Commons",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_2007.78.7-1).jpg",
+  "thumb": "thumbs/enamel-blue-background.webp"
+ },
+ {
+  "id": "diner-hard-shadow",
+  "file": "photos/diner-hard-shadow.webp",
+  "label": "Mugg i hård skugga",
+  "credit": "Adam S. Keck",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coffee_mug_on_table.jpg",
+  "thumb": "thumbs/diner-hard-shadow.webp"
+ },
+ {
+  "id": "white-from-above",
+  "file": "photos/white-from-above.webp",
+  "label": "Vit mugg sedd uppifrån",
+  "credit": "Quercus acuta",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vintage_VICTOR_Coffee_Mug.jpg",
+  "thumb": "thumbs/white-from-above.webp"
+ },
+ {
+  "id": "white-tall-wood",
+  "file": "photos/white-tall-wood.webp",
+  "label": "Hög vit mugg på mörkt trä",
+  "credit": "Henning Makholm (engelska Wikipedia)",
+  "license": "Allmän egendom",
+  "source": "https://commons.wikimedia.org/wiki/File:PlainMug.jpg",
+  "thumb": "thumbs/white-tall-wood.webp"
+ },
+ {
+  "id": "white-handle-left",
+  "file": "photos/white-handle-left.webp",
+  "label": "Vit mugg, handtag till vänster",
+  "credit": "William Neuheisel",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:My_new_favorite_coffee_mug_(6177000733).jpg",
+  "thumb": "thumbs/white-handle-left.webp"
+ },
+ {
+  "id": "black-glossy-ladc",
+  "file": "photos/black-glossy-ladc.webp",
+  "label": "Blank svart mugg",
+  "credit": "GEdwardBryan",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:LADC_Mug.jpg",
+  "thumb": "thumbs/black-glossy-ladc.webp"
+ },
+ {
+  "id": "hexagonal-no-handle",
+  "file": "photos/hexagonal-no-handle.webp",
+  "label": "Sexkantig kopp utan handtag",
+  "credit": "Walters Art Museum",
+  "license": "public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Japanese_-_Hexagonal_Food_Cup_-_Walters_491196_-_Profile.jpg",
+  "thumb": "thumbs/hexagonal-no-handle.webp"
+ },
+ {
+  "id": "green-tumbler",
+  "file": "photos/green-tumbler.webp",
+  "label": "Hög grön stengodsmugg",
+  "credit": "VidarSoder",
+  "license": "eget foto",
+  "source": null,
+  "thumb": "thumbs/green-tumbler.webp"
+ }
 ]

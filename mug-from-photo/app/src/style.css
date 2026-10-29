@@ -16,7 +16,7 @@
   box-shadow: inset 0 1px 0 var(--edge), inset 0 0 0 1px var(--line), 0 24px 60px -32px rgb(70 40 20 / 0.35); }
 .stage { display: grid; grid-template-rows: minmax(0, 1fr) 72px; min-height: 0; }
 .view { position: relative; min-height: 0; container: view / size; }
-#viewer { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab;
+#viewer { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab;
   /* The scene melts into the stage at its top and bottom rather than ending in a line. */
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 86%, transparent 100%); }
 #viewer:active { cursor: grabbing; }
@@ -204,6 +204,8 @@ body.dragging .work { box-shadow: inset 0 0 0 2px var(--ink); }
   .pill.round.share { right: calc(14px + var(--save) + 8px + 40px); }
   /* No room for a third in that row: the coffee stands under the download, over the room. */
   .pill.round.coffee { top: calc(12px + 32px + 10px); right: 14px; }
+  /* The buttons along the top explain themselves below, where there is room, not above. */
+  .save .pill[data-tip]::after, .pill.round[data-tip]::after { bottom: auto; top: calc(100% + 8px); transform: translateY(-3px); }
   .save .pill { width: 100%; justify-content: center; padding: 0 10px 0 8px; }
   .save-options { top: 100%; bottom: auto; padding: 8px 0 0; transform: translateY(-6px); width: min(284px, calc(100vw - 48px)); }
   .status { left: 12px; top: 12px; width: calc(100% - 12px - 14px - var(--save) - 8px - 80px); max-width: 260px; padding: 7px 10px 8px; column-gap: 6px; font-size: 12px; transform: translateY(-4px); }

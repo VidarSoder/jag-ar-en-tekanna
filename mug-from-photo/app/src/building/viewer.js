@@ -303,6 +303,20 @@ void main(){
   if(mat==4)c=mix(c,env(R,0.)*.9,.06+.5*pow(1.-nv,5.));   // the glass over the dial
   o=vec4(pow(tone(c*occ),vec3(1./2.2)),1.);}`;
 
+// The coffee running from the spouts into the mug: a thin sheet facing the camera from a spout's
+// tip down to the coffee (or the floor), dark espresso lit on one side, with ripples running
+// down it. flow thins it to nothing as the pour ends. Hidden where the mug's wall is in front.
+const STREAM_VS = `#version 300 es
+in vec3 q;uniform mat4 vp;uniform vec3 top,right;uniform float bottom,width;out vec2 s;out float along;
+void main(){vec3 p=vec3(top.xy,mix(bottom,top.z,(q.y+1.)*.5))+right*q.x*width;s=q.xy;along=top.z-p.z;gl_Position=vp*vec4(p,1.);}`;
+const STREAM_FS = `#version 300 es
+precision highp float;in vec2 s;in float along;uniform float time,flow;out vec4 o;
+void main(){
+  float wob=.7+.3*sin(along*.35-time*38.)*sin(along*.11+time*9.);
+  float a=(1.-smoothstep(wob*flow*.5,wob*flow,abs(s.x)))*smoothstep(0.,.08,flow);
+  vec3 c=mix(vec3(.13,.06,.02),vec3(.6,.36,.17),.55*smoothstep(-.1,.7,-s.x));
+  o=vec4(c*a,a);}`;
+
 const DEPTH_VS = `#version 300 es
 in vec3 p;uniform mat4 sunVP;out float z;void main(){z=p.z;gl_Position=sunVP*vec4(p,1.);}`;
 const DEPTH_FS = `#version 300 es
@@ -317,7 +331,11 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 // height as a share of the mug's size), on a light oak table POOL times the mug's size across
 // (WOOD, sRGB) that runs off into the room.
 const COFFEE = 0.88, STEAM = 0.55; // how full the mug is when poured, how visible the steam
-const POUR_MS = 1100, DRAIN_MS = 450; // the coffee rising when poured (setCoffee), and going
+// Pouring (setCoffee): the coffee falls from the spouts (FALL_MS), the mug fills (POUR_MS), the
+// streams thin out (STOP_MS); emptying takes DRAIN_MS. SPOUTS: the tips, on the machine (mm).
+const FALL_MS = 260, POUR_MS = 2400, STOP_MS = 350, DRAIN_MS = 450, SPOUTS = [[-10, 8], [10, 8]], STREAM_MM = 1.7;
+// The camera's height over the mug, fixed: dragging turns the mug, the scene never moves.
+const SETTLED_PHI = 0.32;
 const FRAME = 0.8, POOL = 3, WOOD = [0.9, 0.82, 0.7], COUNTER_MM = 1000; // the counter reaches at least this far
 // The photographed setting (Poly Haven, CC0; made by publishing/make-scene.py): a restaurant
 // at night as a blurred panorama and a dark wood table, about 110 KB together, fetched as the
@@ -334,15 +352,15 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   gl.getExtension("KHR_parallel_shader_compile");
   const mugProgram = program(gl, MUG_VS, MUG_FS), flatProgram = program(gl, FLAT_VS, FLAT_FS);
   const roomProgram = program(gl, ROOM_VS, ROOM_FS), depthProgram = program(gl, DEPTH_VS, DEPTH_FS), steamProgram = program(gl, STEAM_VS, STEAM_FS);
-  const machineProgram = program(gl, MACHINE_VS, MACHINE_FS);
-  let u = null, f = null, rm = null, dp = null, st = null, mc = null, quad = null, ring = null, sunMap = null;
+  const machineProgram = program(gl, MACHINE_VS, MACHINE_FS), streamProgram = program(gl, STREAM_VS, STREAM_FS);
+  let u = null, f = null, rm = null, dp = null, st = null, mc = null, sp = null, quad = null, ring = null, sunMap = null;
   let sun = norm3(SUN_DIR), machine = null; // machine: { clearance, vao, buffers, count }
   const ringPts = [];
   for (let i = 0; i <= 96; i++) { const a = (i / 96) * 2 * Math.PI; ringPts.push(Math.cos(a), Math.sin(a), 0, Math.cos(a), Math.sin(a), 1); }
   const init = () => {
     if (u) return;
-    linked(gl, mugProgram); linked(gl, flatProgram); linked(gl, roomProgram); linked(gl, depthProgram); linked(gl, steamProgram); linked(gl, machineProgram);
-    mc = uniforms(gl, machineProgram);
+    linked(gl, mugProgram); linked(gl, flatProgram); linked(gl, roomProgram); linked(gl, depthProgram); linked(gl, steamProgram); linked(gl, machineProgram); linked(gl, streamProgram);
+    mc = uniforms(gl, machineProgram); sp = uniforms(gl, streamProgram);
     u = uniforms(gl, mugProgram); f = uniforms(gl, flatProgram); rm = uniforms(gl, roomProgram); dp = uniforms(gl, depthProgram); st = uniforms(gl, steamProgram);
     sunMap = depthTarget(gl, SHADOW_MAP);
     // Unit shapes: a quad for the table, a ring (inner and outer edge) for printing.
@@ -364,11 +382,12 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
 
   let mug = null;            // { vao, count, colors, shadowTex, printTex, edgeTex, baseR, extent, z, radius(h) }
   let showPrint = true;      // the photo's print on the mug, or its glaze colours only (setPrint)
-  // The coffee: empty unless asked (setCoffee). level runs 0 (empty) to 1 (poured), easing
-  // from where it was when the button was pressed.
-  const coffee = { on: false, level: 0, from: 0, at: 0 };
+  // The coffee: empty unless asked (setCoffee). level runs 0 (empty) to 1 (poured) from where it
+  // was when the button was pressed; flow is the streams from the spouts (0 none, 1 full), and
+  // fallen how far down they have reached (0 to 1).
+  const coffee = { on: false, level: 0, from: 0, at: 0, flow: 0, fallen: 1 };
   let clipZ = 1e9, ringAt = null;
-  const view = { theta: 0, phi: 0.4, dist: 300, target: [0, 0, 30], min: 80, max: 900, spin: 0 };
+  const view = { theta: 0, phi: SETTLED_PHI, dist: 300, target: [0, 0, 30], spin: 0 };
   let vel = { theta: 0, phi: 0 }, reveal = null, frame = 0, last = 0;
 
   const draw = () => {
@@ -473,9 +492,19 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
 
       // The coffee, when poured and once the mug has printed up to it, and its steam.
       if (coffee.at) {
-        const t = Math.min((now - coffee.at) / (coffee.on ? POUR_MS : DRAIN_MS), 1);
-        coffee.level = coffee.from + ((coffee.on ? 1 : 0) - coffee.from) * (still.matches ? 1 : ease(t));
-        if (t >= 1) coffee.at = 0;
+        const ms = now - coffee.at;
+        if (still.matches) { coffee.level = coffee.on ? 1 : 0; coffee.flow = 0; coffee.at = 0; }
+        else if (coffee.on) {
+          const t = Math.min(Math.max((ms - FALL_MS) / POUR_MS, 0), 1);
+          coffee.level = coffee.from + (1 - coffee.from) * t * (2 - t); // fast at first, slowing as it fills
+          coffee.fallen = Math.min(ms / FALL_MS, 1) ** 2;
+          coffee.flow = Math.max(0, 1 - Math.max(ms - FALL_MS - POUR_MS, 0) / STOP_MS);
+          if (coffee.flow <= 0) coffee.at = 0;
+        } else {
+          const t = Math.min(ms / DRAIN_MS, 1);
+          coffee.level = coffee.from * (1 - ease(t)); coffee.flow = 0;
+          if (t >= 1) coffee.at = 0;
+        }
       }
       const cup = coffee.level > 0.01 && mug.coffeeAt(coffee.level);
       if (cup && clipZ >= cup.z) {
@@ -492,6 +521,20 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
         gl.uniform2f(st.size, cup.r * 2.6, mug.z * 1.1);
         gl.uniform1f(st.time, still.matches ? 0 : now / 1000); gl.uniform1f(st.strength, STEAM * coffee.level ** 3);
         gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        gl.depthMask(true); gl.disable(gl.BLEND);
+      }
+      if (coffee.flow > 0 && clipZ > 1e8) {
+        const back = norm3(eye.map((v, i) => v - target[i])), surface = mug.coffeeAt(Math.max(coffee.level, 0)).z;
+        const tipZ = machine.clearance;
+        gl.useProgram(streamProgram);
+        gl.enable(gl.BLEND); gl.depthMask(false);
+        gl.uniformMatrix4fv(sp.vp, false, vp); gl.uniform3fv(sp.right, norm3([-back[1], back[0], 0]));
+        gl.uniform1f(sp.width, STREAM_MM); gl.uniform1f(sp.time, now / 1000); gl.uniform1f(sp.flow, coffee.flow);
+        gl.uniform1f(sp.bottom, tipZ - (tipZ - surface) * coffee.fallen);
+        for (const [x, y] of SPOUTS) {
+          gl.uniform3f(sp.top, rot[0] * x - rot[1] * y, rot[1] * x + rot[0] * y, tipZ);
+          gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
         gl.depthMask(true); gl.disable(gl.BLEND);
       }
 
@@ -522,10 +565,11 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   }).observe(canvas);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }).observe(canvas);
 
-  // Orbit: drag to turn, wheel or pinch to zoom.
-  const clampPhi = (p) => Math.min(Math.max(p, 0.03), 1.45);
+  // Dragging sideways turns the mug on its tray; nothing else moves (no tilt, no zoom), and an
+  // up-and-down swipe on a phone scrolls the page (touch-action: pan-y).
+  const clampPhi = () => SETTLED_PHI;
   const pointers = new Map();
-  let dragging = false, pinch = 0;
+  let dragging = false;
   canvas.addEventListener("pointerdown", (e) => {
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, [e.clientX, e.clientY]);
@@ -536,28 +580,20 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
     const last = pointers.get(e.pointerId);
     if (!last || reveal) return;
     pointers.set(e.pointerId, [e.clientX, e.clientY]);
-    if (pointers.size === 2) {
-      const [a, b] = [...pointers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-      if (pinch) zoom(pinch / d);
-      pinch = d;
-      return;
-    }
-    vel = { theta: -(e.clientX - last[0]) * 0.008, phi: (e.clientY - last[1]) * 0.008 };
+    if (pointers.size > 1) return;
+    vel = { theta: -(e.clientX - last[0]) * 0.008, phi: 0 };
     view.theta += vel.theta; view.phi = clampPhi(view.phi + vel.phi);
     kick();
   });
-  const up = (e) => { pointers.delete(e.pointerId); pinch = 0; dragging = pointers.size > 0; kick(); };
+  const up = (e) => { pointers.delete(e.pointerId); dragging = pointers.size > 0; kick(); };
   canvas.addEventListener("pointerup", up);
   canvas.addEventListener("pointercancel", up);
-  canvas.addEventListener("wheel", (e) => { e.preventDefault(); zoom(Math.exp(e.deltaY * 0.001)); }, { passive: false });
-  const zoom = (k) => { view.dist = Math.min(Math.max(view.dist * k, view.min), view.max); view.spin = 0; kick(); };
 
   // Far enough that the whole mug fits, whichever way the stage is narrower.
   let size = 80, frameSize = 80; // the mug's largest size; what the view frames (mug and spouts)
   const fit = () => {
     const vfov = (28 * Math.PI) / 180, hfov = 2 * Math.atan(Math.tan(vfov / 2) * canvas.width / Math.max(canvas.height, 1));
     view.dist = (frameSize * FRAME) / Math.tan(Math.min(vfov, hfov) / 2) + frameSize * 0.5;
-    view.min = view.dist * 0.4; view.max = view.dist * 3;
   };
 
   return {
@@ -628,10 +664,10 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       view.target = [0, 0, Math.max(z * 0.48, (clearance + 60) * 0.42)];
       fit();
       const radius = (h) => radiusAt(model.body.profile, Math.min(Math.max(h / z, 0), 1)) * solid.report.scale;
-      const start = { theta: from.side >= 0 ? 0 : Math.PI, phi: from.tilt };
+      const start = { theta: from.side >= 0 ? 0 : Math.PI, phi: SETTLED_PHI };
       // The turn goes the handle's way, so a handle on the left swings into view, not behind.
       // Settled low, as a product photo is taken, so the room shows behind the mug.
-      const end = { theta: start.theta + 0.75 * (from.side >= 0 ? 1 : -1), phi: 0.32 };
+      const end = { theta: start.theta + 0.75 * (from.side >= 0 ? 1 : -1), phi: SETTLED_PHI };
       const spin = still.matches ? 0 : 0.00012; // radians per millisecond
 
       if (!animate || still.matches) {

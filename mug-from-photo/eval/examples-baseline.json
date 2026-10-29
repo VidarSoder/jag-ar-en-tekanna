@@ -1,6 +1,6 @@
 {
  "about": "The shipped reading of the page's example photos (eval/run-photos.mjs --record).",
- "made": "2026-10-29T10:49:44.113Z",
+ "made": "2026-10-29T12:40:15.648Z",
  "cutout": "v5-occlude",
  "reading": "reading-r1",
  "examples": {
@@ -12,22 +12,6 @@
    "side": "right",
    "fitRms": 0.72
   },
-  "moomin-yellow-blue": {
-   "status": "mug",
-   "tilt": 4.4,
-   "taper": 0.867,
-   "aspect": 0.985,
-   "side": "right",
-   "fitRms": 1.35
-  },
-  "enamel-girl-lamb": {
-   "status": "mug",
-   "tilt": 13.7,
-   "taper": 0.532,
-   "aspect": 1.122,
-   "side": "right",
-   "fitRms": 0.82
-  },
   "white-on-white": {
    "status": "mug",
    "tilt": 37.4,
@@ -35,14 +19,6 @@
    "aspect": 1.046,
    "side": "right",
    "fitRms": 1.02
-  },
-  "enamel-white": {
-   "status": "mug",
-   "tilt": 13.8,
-   "taper": 0.733,
-   "aspect": 1.124,
-   "side": "right",
-   "fitRms": 1.65
   },
   "print-dark-background": {
    "status": "mug",
@@ -68,14 +44,6 @@
    "side": "right",
    "fitRms": 1.22
   },
-  "metal-handle-right": {
-   "status": "mug",
-   "tilt": 3.9,
-   "taper": 0.928,
-   "aspect": 0.879,
-   "side": "right",
-   "fitRms": 0.73
-  },
   "white-from-above": {
    "status": "mug",
    "tilt": 42,
@@ -83,14 +51,6 @@
    "aspect": 1.075,
    "side": "right",
    "fitRms": 1.26
-  },
-  "metal-handle-left": {
-   "status": "mug",
-   "tilt": 8.6,
-   "taper": 1.022,
-   "aspect": 0.903,
-   "side": "left",
-   "fitRms": 1.31
   },
   "white-tall-wood": {
    "status": "mug",
@@ -100,14 +60,6 @@
    "side": "right",
    "fitRms": 0.58
   },
-  "metal-tapered": {
-   "status": "mug",
-   "tilt": 18.4,
-   "taper": 0.621,
-   "aspect": 1.163,
-   "side": "right",
-   "fitRms": 1.29
-  },
   "white-handle-left": {
    "status": "mug",
    "tilt": 11.5,
@@ -115,6 +67,30 @@
    "aspect": 0.922,
    "side": "left",
    "fitRms": 1.47
+  },
+  "black-glossy-ladc": {
+   "status": "mug",
+   "tilt": 13,
+   "taper": 0.806,
+   "aspect": 0.783,
+   "side": "right",
+   "fitRms": 1.6
+  },
+  "hexagonal-no-handle": {
+   "status": "mug",
+   "tilt": 3.2,
+   "taper": 0.901,
+   "aspect": 1.104,
+   "side": "none",
+   "fitRms": 1.13
+  },
+  "green-tumbler": {
+   "status": "mug",
+   "tilt": 19.6,
+   "taper": 0.396,
+   "aspect": 0.889,
+   "side": "none",
+   "fitRms": 0.83
   }
  }
 }
