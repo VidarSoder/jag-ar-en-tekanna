@@ -24,8 +24,8 @@ The plan is in [docs/gameplan.md](docs/gameplan.md).
 python3 mug-from-photo/dev-server.py
 ```
 
-Then open <http://127.0.0.1:4817> (`--dist` serves the build; use port 4818 for it,
-`python3 mug-from-photo/dev-server.py 4818 --dist`). Pick an example photo, upload your own, or drop one
+Then open <http://127.0.0.1:4817> (`--dist` serves the build; use port 4816 for it,
+`python3 mug-from-photo/dev-server.py 4816 --dist`). Pick an example photo, upload your own, or drop one
 anywhere on the page. The `app/` folder is the site and runs as it is, with the shared base from `web-shell/site/` at `shell/` (which is why it needs this server, not a plain one); for shipping,
 `publishing/build.mjs` bundles and minifies it into `dist/` (any static host: Cloudflare
 Pages, GitHub Pages). `python3 dev-server.py` serves `app/` locally, `--dist` the build.

@@ -13,12 +13,17 @@ A site calls serve() from its own thin dev-server script:
               anything in watch is newer than the last build
       watch   the folders a build depends on (the site's source, its build, web-shell/)
 
+The header's links to the other apps (site/sites.json) point at their live sites; served here they
+point at each app's own local server instead (devPort, on the host the page was asked for), so
+switching apps stays local.
+
 web-shell/site/ is served under /shell/ when app/ is (the build copies it there in dist/). A page
 asking for the shared header or footer (<!--shell:top page-->) is served filled in, as built.
 """
 
 import functools
 import gzip
+import json
 import http.server
 import os
 import subprocess
@@ -26,6 +31,16 @@ import threading
 from pathlib import Path
 
 TEXT = (".html", ".js", ".css", ".json", ".svg", ".webmanifest")
+SITES = Path(__file__).resolve().parent.parent / "site" / "sites.json"
+
+
+def local_links(html, host):
+    """The header's links to the other apps, to their local servers on this host."""
+    name = (host or "127.0.0.1").rsplit(":", 1)[0]
+    for app in json.loads(SITES.read_text()):
+        if app.get("devPort"):
+            html = html.replace(f'href="{app["href"]}"'.encode(), f'href="http://{name}:{app["devPort"]}/"'.encode())
+    return html
 SHELL = Path(__file__).resolve().parent.parent
 
 
@@ -63,10 +78,13 @@ def handler_for(dist, build, watch, built):
                 path = path / "index.html"
             if built and path.suffix == ".html":
                 fresh_dist()
-            if not built and path.suffix == ".html" and path.is_file() and b"<!--shell:" in path.read_bytes():
-                # The shared header and footer, filled in as the build does (building/chrome.mjs).
-                html = subprocess.run(["node", str(SHELL / "building" / "chrome.mjs"), str(path.parent), path.name],
-                                      capture_output=True, check=True).stdout
+            if path.suffix == ".html" and path.is_file():
+                html = path.read_bytes()
+                if not built and b"<!--shell:" in html:
+                    # The shared header and footer, filled in as the build does (building/chrome.mjs).
+                    html = subprocess.run(["node", str(SHELL / "building" / "chrome.mjs"), str(path.parent), path.name],
+                                          capture_output=True, check=True).stdout
+                html = local_links(html, self.headers.get("Host", ""))
                 body = gzip.compress(html, 6) if "gzip" in self.headers.get("Accept-Encoding", "") else html
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")

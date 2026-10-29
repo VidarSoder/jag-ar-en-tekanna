@@ -29,7 +29,7 @@ eller ladda upp ett eget foto.
 | Sökväg | Gör |
 |---|---|
 | `.claude/settings.json` | Claude Code-hooks (tokenloggning, agentvakt, kontroll av uppsättningen, tidtagning per tur) |
-| `.claude/launch.json` | lokala webbservrar för `mug-from-photo` (port 4817, bygget på 4818) |
+| `.claude/launch.json` | lokala webbservrar: SeeKopp på 4817 (bygget på 4816), SeeTangent på 4818 (bygget på 4819), SeeLab på 4820 |
 | `.githooks/` | git-hooks: strukturkontroll, synk och verifiering av tokenloggen, commit-trailers |
 | `.github/workflows/checks.yml` | CI: strukturkontroll, tokenkontroller, alla delars tester |
 | `.gitattributes` | sammanslagningsdrivrutin för tokenloggen |

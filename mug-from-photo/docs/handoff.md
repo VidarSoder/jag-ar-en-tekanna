@@ -106,7 +106,7 @@ per photo within 30 min, 20 reports / 4 photos per sender and hour (salted hash,
 enabled on the account (it needs the dashboard), which is why KV is used.
 
 **The browser pane** cannot start the app's workers on a new local origin (reading stalls at
-21 %): test the built site on `python3 mug-from-photo/dev-server.py 4818 --dist` (works) or on
+21 %): test the built site on `python3 mug-from-photo/dev-server.py 4816 --dist` (works) or on
 the branch preview over https. It is not the security headers.
 
 **Masks from two teachers** (`training/labeling/combine-teachers.py`, `shape-check.mjs`,
