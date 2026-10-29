@@ -1,7 +1,7 @@
 """Review sheets for the gold masks: each photo with the mask's outline drawn on it and
 the outside dimmed, labelled with its id. Wrong masks stand out at a glance.
 
-    mug-from-photo/training/.venv/bin/python mug-from-photo/eval/gold/review-sheet.py <mask folder> <out prefix> [--set wide]
+    mug-from-photo/training/.venv/bin/python mug-from-photo/eval/gold/review-sheet.py <mask folder> <out prefix> [--set wide|extra]
 """
 
 import json
@@ -31,7 +31,7 @@ def tile(photo, mask, label):
 
 def main():
     masks, prefix = Path(sys.argv[1]), sys.argv[2]
-    gold = json.loads((HERE / "gold.json").read_text())["wide" if sys.argv[3:5] == ["--set", "wide"] else "mugs"]
+    gold = json.loads((HERE / "gold.json").read_text())[sys.argv[4] if sys.argv[3:4] == ["--set"] else "mugs"]
     tiles = [tile(Image.open(HERE / g["photo"]), Image.open(masks / f"{g['id']}.png"), g["id"]) for g in gold if (masks / f"{g['id']}.png").exists()]
     for s in range(0, len(tiles), PER_SHEET):
         group = tiles[s:s + PER_SHEET]

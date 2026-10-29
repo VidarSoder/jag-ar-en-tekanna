@@ -19,6 +19,8 @@
 // shipped one (training/export-js.py <run> --out <dir>): a trial, in its own series.
 // --hint gives the fit the learned tilt instead (the same file): photos seen from above are
 // turned away, and the fit only polishes within ±--window degrees (default 8) of the tilt.
+// --set extra scores 23 more cups (glass, footed, saucers, a hand, part way from above), apart
+// from the main set so its history stays comparable.
 // --set refuse scores the refusal set: photos that are not a cup seen from the side, which the
 // reader should turn away ("refused correctly").
 // --no-handle-output / --no-opening-output (with --app --learned) hide the cut-out model's handle
@@ -53,7 +55,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 // --set ycb: the YCB photos with exact 3D truth (gold3d/ycb); --set wide: gold.json's wide set
 // (other shapes, materials, handles and views, scored apart); otherwise the main gold set.
 const SET = process.argv.includes("--set") ? process.argv[process.argv.indexOf("--set") + 1] : "main";
-const GOLD = ["main", "wide", "refuse"].includes(SET) ? join(HERE, "gold") : join(HERE, "gold3d", SET);
+const GOLD = ["main", "wide", "refuse", "extra"].includes(SET) ? join(HERE, "gold") : join(HERE, "gold3d", SET);
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
@@ -79,7 +81,7 @@ const goldSets = JSON.parse(readFileSync(join(GOLD, "gold.json"), "utf8"));
 // The wide set's handles can point toward or away from the camera, or be two or none: only a
 // handle to the left or right is checked against the side read.
 // The refusal set: photos the reader should turn away (no mask; only "refused correctly" counts).
-const mugs = SET === "wide" ? goldSets.wide.map((g) => ({ ...g, handle: ["left", "right"].includes(g.handle) ? g.handle : null })) : SET === "refuse" ? goldSets.refuse : goldSets.mugs;
+const mugs = SET === "wide" ? goldSets.wide.map((g) => ({ ...g, handle: ["left", "right"].includes(g.handle) ? g.handle : null })) : SET === "refuse" ? goldSets.refuse : SET === "extra" ? goldSets.extra : goldSets.mugs;
 
 function decode(path, w, h, gray = false) {
   const out = execFileSync("magick", [path, "-auto-orient", "-resize", `${w}x${h}!`, "-depth", "8", gray ? "gray:-" : "rgba:-"], { maxBuffer: 1 << 26 });

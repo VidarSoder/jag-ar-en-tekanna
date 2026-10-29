@@ -48,7 +48,7 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     fixes_only = "--fixes-only" in sys.argv
     sets = json.loads((HERE / "gold.json").read_text())
-    gold = sets["mugs"] + sets.get("wide", [])
+    gold = sets["mugs"] + sets.get("wide", []) + sets.get("extra", [])
     wanted = set(args)
     (HERE / "teacher").mkdir(exist_ok=True)
     (HERE / "masks").mkdir(exist_ok=True)

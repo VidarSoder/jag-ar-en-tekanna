@@ -86,10 +86,10 @@ export async function createRenderer(canvas, photos) {
   const idTarget = gl.createFramebuffer(), idColour = gl.createRenderbuffer(), idDepth = gl.createRenderbuffer();
   const offTarget = gl.createFramebuffer(), offDepth = gl.createRenderbuffer(); // shadows and reflections, drawn aside
 
-  const mugMesh = (seed, version = 1, bank = null) => {
-    const key = `${seed}:${version}:${bank}`;
+  const mugMesh = (seed, version = 1, bank = null, warp = null) => {
+    const key = `${seed}:${version}:${bank}:${JSON.stringify(warp)}`;
     if (meshes.has(key)) return meshes.get(key);
-    const mug = randomMug(rng(seed), version, bank);
+    const mug = randomMug(rng(seed), version, bank, warp);
     const solid = buildSolid(wasm, mug, { longestMm: 80 });
     const mesh = renderMesh({ ...solid, ao: bakeOcclusion(solid.positions, solid.indices, solid.shape, () => {}) });
     const entry = { vao: vao(gl, lit, { p: [mesh.position, 3], n: [mesh.normal, 3], uv: [mesh.uv, 2], light: [mesh.light, 1], region: [mesh.region, 1] }),
@@ -104,7 +104,7 @@ export async function createRenderer(canvas, photos) {
   return function render(seed, size) {
     const scene = randomScene(seed), r = rng(seed ^ 0x5bd1e995);
     canvas.width = canvas.height = size;
-    const target = mugMesh(scene.mug.seed, scene.mug.version, scene.mug.bank ?? null), H = target.H;
+    const target = mugMesh(scene.mug.seed, scene.mug.version, scene.mug.bank ?? null, scene.mug.warp ?? null), H = target.H;
     const { camera: c, light } = scene;
     const { eye, vp } = cameraOf(c, H, target.radius);
     const L = normalize([Math.cos(light.azimuth) * Math.cos(light.elevation), Math.sin(light.azimuth) * Math.cos(light.elevation), Math.sin(light.elevation)]);

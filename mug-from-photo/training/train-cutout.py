@@ -277,11 +277,11 @@ def two_pass_iou(net, images, masks, batch=8):
 
 
 def test_marks():
-    """What names a photo the models are tested on (the gold sets, main, wide and refuse, and the page's
+    """What names a photo the models are tested on (the gold sets, main, wide, refuse and extra, and the page's
     examples): their file names on Wikimedia Commons and their Flickr ids. A training photo
     named the same is left out, so a test never sees a photo it was trained on."""
     entries = json.loads((GOLD / "gold.json").read_text())
-    entries = entries.get("mugs", []) + entries.get("wide", []) + entries.get("refuse", [])
+    entries = entries.get("mugs", []) + entries.get("wide", []) + entries.get("refuse", []) + entries.get("extra", [])
     entries += json.loads((HERE.parent / "app" / "examples" / "manifest.json").read_text())
     marks = set()
     for e in entries:

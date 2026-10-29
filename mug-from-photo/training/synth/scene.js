@@ -42,7 +42,19 @@ const FAMILIES = {
   2: ["straight", "tapered", "flared", "bellied", "footed", "short", "tall", "barrel", "conical", "tulip", "espresso", "tankard", "wide"],
 };
 
-export function randomMug(r, version = 1, bank = null) {
+// warp (scenes from seed 90000 on): a smooth change to the wall's radius, so no two mugs share
+// a shape even when drawn from the same kind or real cup: [{ k, a, phase }], radius times
+// 1 + Σ a·sin(kπt + phase). A warp the mug would fail validation with is left out.
+export function randomMug(r, version = 1, bank = null, warp = null) {
+  const mug = plainMug(r, version, bank);
+  if (!warp) return mug;
+  const warped = structuredClone(mug), last = warped.body.profile.length - 1;
+  warped.body.profile = warped.body.profile.map((v, i) => +Math.min(Math.max(v * (1 + warp.reduce((sum, w) => sum + w.a * Math.sin(w.k * Math.PI * (i / last) + w.phase), 0)), RANGES.radius[0] + 0.01), RANGES.radius[1]).toFixed(4));
+  warped.body.wall = +Math.min(warped.body.wall, Math.min(...warped.body.profile) / 1.6).toFixed(4);
+  return validate(warped).length ? mug : warped;
+}
+
+function plainMug(r, version, bank) {
   if (version >= 3) return kindMug(r, bank);
   const family = r.pick(FAMILIES[version]);
   const base = family === "tall" ? r.range(0.24, 0.34) : family === "short" ? r.range(0.48, 0.66) : family === "conical" ? r.range(0.26, 0.36)
@@ -291,6 +303,23 @@ export function randomScene(seed) {
     scene.room = { i: v.next(), yaw: v.next(), gain: v.range(0.6, 1.3) };
     if (!scene.studio && v.chance(0.7)) scene.table = { i: v.next(), scale: v.range(2.5, 9), turn: v.range(0, 6.3), tint: v.range(0.75, 1.15), shift: [v.next(), v.next()] };
     if (!scene.studio && v.chance(0.35)) scene.roomBackdrop = { blur: v.range(0, 4) };
+  }
+  // From seed 90000 on, what the large cut-outs still lost on real photos (2026-10-29): a cup's
+  // own shaded parts under hard, low side light with little fill (mustard-tall's handle, the
+  // base in diner-dark's shadow), pale cups on near-white studio paper (pink-floral,
+  // white-signature), a wall of no shape seen before (randomMug's warp), a phone held crooked,
+  // and more views from part way above. (Its own random stream.)
+  if (seed >= 90000) {
+    const w = rng(seed ^ 0x85ebca6b);
+    if (w.chance(0.5)) scene.mug.warp = [1, 2, 3].map((k) => ({ k, a: +(w.range(-0.07, 0.07) / k).toFixed(4), phase: +w.range(0, 2 * Math.PI).toFixed(3) }));
+    if (w.chance(0.4)) Object.assign(scene.light, { ambient: w.range(0.08, 0.3), elevation: w.range(0.12, 0.55), strength: w.range(1.4, 2.2), shadow: w.range(0.35, 0.6) });
+    if (scene.studio && w.chance(0.6)) {
+      const v = w.range(0.9, 1);
+      scene.background.colours = [hex([v, v, v * w.range(0.97, 1)]), hex([v * 0.92, v * 0.92, v * 0.9])];
+      scene.mug.pale = hex([0, 0, 0].map(() => v * w.range(0.94, 1)));
+    }
+    if (w.chance(0.25)) scene.camera.roll = w.range(-0.25, 0.25);
+    if (w.chance(0.12)) scene.camera.tilt = w.range(0.45, 0.95);
   }
   return scene;
 }
