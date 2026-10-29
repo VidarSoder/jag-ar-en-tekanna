@@ -63,6 +63,20 @@ decides, or the mug session's next push carries it.
   `describe.bezelMm` override exists); the battery tube itself; the office board's "zebronics"
   logo and the K835's "logi" (no decals yet); the Swedish board's raised strip behind the F-row.
 
+### Internals v2 and the photo match (2026-10-29, night)
+
+- **Opened up, the keyboards now look like real ones** (`building/internals.py`, rewritten): PCB
+  with the switch matrix in copper, pads, diodes, controller and USB-C; plate with cut-outs; full
+  MX switches and stabilizer wires; membrane boards as three printed sheets, spacer, dome sheet and
+  controller board. All from the description plus mechanisms.json; what is derived (matrix,
+  controller, connector, screws) is in `extras.assembly.anatomy`. GLBs are 2.6-5.9 MB now (flat
+  shading, no quantization): shrink them (indexed, KHR_mesh_quantization) before more examples.
+- **After the build, the photo lies on the model** (`main.js` `matchPhoto`): the camera goes to the
+  photo's fitted camera (`trace.json` `camera`), the photo fades on with a draggable divider.
+  Within a few percent on the office board; the Apple board's match is as wrong as its key fit.
+- **The browser port is paused** (session "Port the keyboard builder to the browser"): it waits
+  for the builder to settle; message it with the commit to build on when the internals are done.
+
 ## Next, in order
 
 1. **Deploy on push**: `.github/workflows/deploy-sites.yml` (commit `1c8acbc`) deploys `tangent` and

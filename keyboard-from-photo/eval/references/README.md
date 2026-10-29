@@ -72,13 +72,23 @@ names the choreography and the build inside.
 
 What is inside comes from the description's `internals` (each board's `layout.json` names its
 mechanism and the build it resolves to, with a note on why), else the default chain in
-`description/mechanisms.json`. `building/internals.py` draws three builds:
+`description/mechanisms.json`. `building/internals.py` draws three builds, as they look opened up, from the description and
+`description/mechanisms.json` (sourced numbers; the few approximations named in the file):
 
-- `mx-plate-pcb`: a PCB, a steel plate 5 mm above it, and per key an MX switch (housing, cross
-  stem) with Cherry stabilizers under keys 2 u and wider;
-- `rubber-dome-membrane`: a membrane on the case floor, a dome sheet, and per key a rubber dome
-  with its slider;
-- `scissor-membrane`: a steel base plate, a membrane, and per key a small dome and a scissor.
+- `mx-plate-pcb`: a PCB with the switch matrix routed in copper (rows through a diode per key,
+  columns through the switches' first pins), the MX pin pads and centre-post holes (ai03's
+  footprint), a controller chip and USB-C port in the free space nearest the back, screw holes; a
+  steel plate with a 14.0 mm cut-out per switch and 6.65 x 12.3 mm per stabilizer housing; MX
+  switches (bottom and top housing, cross stem in the description's colours, two pins and the
+  centre post below), Cherry stabilizers with their bent 1.6 mm wire;
+- `rubber-dome-membrane`: the membrane stack from mechanisms.json: a bottom circuit sheet (rows in
+  silver, a pad per key, the controller board with its lock lights), a spacer with a hole per key,
+  a top circuit sheet (columns in silver), the dome sheet, and per key a rubber dome and slider;
+- `scissor-membrane`: a steel base plate with hooks per key, the three sheets, and per key a small
+  dome and a scissor (two frames, crossed arms).
+
+What the builder derives from the layout (the matrix, the controller's and connector's places,
+the screws) is written into the GLB's `extras.assembly.anatomy`, so it is data too.
 
 The caps stay where the measurement put them; the internals are placed down from each cap. A key
 whose `state` says its cap or switch is gone is built without it. Colours the photo cannot show

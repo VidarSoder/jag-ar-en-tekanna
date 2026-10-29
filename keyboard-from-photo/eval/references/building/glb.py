@@ -27,7 +27,12 @@ FINISH = {"matte": 0.75, "satin": 0.5, "glossy": 0.2, "anodised": 0.45}
 
 # What the inside is made of, as it usually looks (colour, metallic, roughness, opacity). The stem's
 # red (an MX Red) and the domes' grey are assumptions: a photo shows neither.
-INTERNALS = {"int:pcb": ("#1d4430", 0.0, 0.55, 1.0), "int:plate": ("#8a9097", 1.0, 0.38, 1.0),
+INTERNALS = {"int:copper": ("#c8963e", 1.0, 0.32, 1.0), "int:hole": ("#0b0c0d", 0.0, 0.8, 1.0),
+             "int:chip": ("#151517", 0.0, 0.42, 1.0), "int:solder": ("#c2c6cb", 1.0, 0.3, 1.0),
+             "int:pin": ("#d8b25c", 1.0, 0.28, 1.0), "int:usb": ("#b9bdc2", 1.0, 0.25, 1.0),
+             "int:pet": ("#e6edf2", 0.0, 0.25, 0.55), "int:spacer": ("#d5dce2", 0.0, 0.35, 0.45),
+             "int:silver": ("#c9ced4", 1.0, 0.35, 1.0), "int:led": ("#7ee08a", 0.0, 0.3, 1.0),
+             "int:pcb": ("#1d4430", 0.0, 0.55, 1.0), "int:plate": ("#8a9097", 1.0, 0.38, 1.0),
              "int:housing": ("#232428", 0.0, 0.45, 1.0), "int:stem": ("#c42630", 0.0, 0.5, 1.0),
              "int:membrane": ("#dfe8ee", 0.0, 0.3, 0.6), "int:dome": ("#8a939b", 0.0, 0.6, 0.9),
              "int:backplate": ("#9aa1a8", 1.0, 0.42, 1.0), "int:stab": ("#ededed", 0.0, 0.45, 1.0),
@@ -101,8 +106,8 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
     textured_ok = atlas is not None and uvs is not None
     materials = []
     for name in names:
-        if name in INTERNALS:
-            colour, metallic, rough, alpha = INTERNALS[name]
+        if name in INTERNALS or name.startswith("int:#"):           # a colour the description gives: plastic
+            colour, metallic, rough, alpha = INTERNALS.get(name) or (name[4:], 0.0, 0.45, 1.0)
             m = {"name": name, "pbrMetallicRoughness": {"baseColorFactor": [*map(srgb_to_linear, hex_rgb(colour)), alpha],
                                                          "metallicFactor": metallic, "roughnessFactor": rough}}
             if alpha < 1:
@@ -139,6 +144,11 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
             counts = {n: int((mats[sel] == n).sum()) for n in set(mats[sel])}
             base = materials[names.index(max(counts, key=counts.get))]["pbrMetallicRoughness"]["baseColorFactor"]
             return 0.2126 * base[0] + 0.7152 * base[1] + 0.0722 * base[2]
+        def line_mat(name):
+            if name not in [m["name"] for m in materials]:
+                materials.append({"name": name, "pbrMetallicRoughness": {"baseColorFactor": [*LINE_RGB[name], 1.0],
+                                                                         "metallicFactor": 0.0, "roughnessFactor": 1.0}})
+            return [m["name"] for m in materials].index(name)
         def part(label, sel, pivot, extras=None):
             prims = [w.primitive(points, tris, sel[mats[sel] == n], uvs, names.index(n), n == "keys" and textured_ok, pivot)
                      for n in sorted(set(mats[sel]))]
@@ -146,6 +156,8 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
             extra = (parts.get("ink") or {}).get(label)
             if extra:
                 segs = np.concatenate([segs.reshape(-1, 2, 3), np.asarray(extra, float).reshape(-1, 2, 3)])
+            for mat_name, wires in (parts.get("lines") or {}).get(label, []):   # traces, printed circuits
+                prims.append(w.lines(np.asarray(wires, float), pivot, line_mat(mat_name)))
             if len(segs):                                      # its ink outline, light on dark parts
                 prims.append(w.lines(segs, pivot, ink["ink-light"] if lum(label, sel) < 0.03 else ink["ink-dark"]))
             meshes.append({"name": label.replace(":", "-"), "primitives": prims})
@@ -184,6 +196,7 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
             "version": 4, "order": "anatomy", "internals": parts.get("internals"),
             "liftMm": {k: round(v, 2) for k, v in S["lift"].items()},
             "footprintMm": {"width": round(W, 1), "depth": round(D, 1)},
+            "anatomy": parts.get("anatomy"),
             "beats": [{**b, "at": round(b["at"], 3)} for b in S["beats"]],
             "durationS": round(S["duration"], 3)}}}], nodes=nodes, meshes=meshes)
         gltf["animations"] = [_animation(w, nodes, parts, S, fx, at, typed)]
@@ -204,7 +217,8 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
 
 
 INK_RGBA = {"ink-dark": ([0.006, 0.007, 0.009], 0.78), "ink-light": ([0.55, 0.6, 0.68], 0.42)}
-LINE_RGB = {"fx-plan": [0.0, 0.55, 1.0], "fx-flash": [0.35, 0.95, 1.0]}     # linear
+LINE_RGB = {"fx-plan": [0.0, 0.55, 1.0], "fx-flash": [0.35, 0.95, 1.0],    # linear
+            "line:copper": [0.85, 0.45, 0.12], "line:silver": [0.62, 0.66, 0.7]}
 
 
 def _luminance(hex_colour):

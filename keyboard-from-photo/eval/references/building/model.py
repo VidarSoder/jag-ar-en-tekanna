@@ -292,6 +292,6 @@ def build(ref):
     build.parts = {"keyOfTriangle": mesh.key_ids(), "groupOfTriangle": mesh.groups(), "keys": keys,
                    "switches": switches, "layers": [label for label, _, _ in layers], "internals": build_name,
                    "stabs": sorted({int(g[5:]) for g in mesh.groups() if g.startswith("stab:")}),
-                   "ink": {"case": hole_ink},
+                   "ink": {"case": hole_ink}, "lines": internals.add.lines, "anatomy": internals.add.anatomy,
                    "case": {"widthMm": round(W, 3), "depthMm": round(D, 3), "frontMm": fh, "backMm": bh, "cornerMm": r}}
     return points, tris, mats, uvs, atlas

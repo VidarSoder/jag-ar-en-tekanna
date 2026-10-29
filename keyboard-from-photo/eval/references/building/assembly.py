@@ -29,6 +29,8 @@ LAYER_EVERY = 0.2            # between one layer's growth and the next
 WAVE = 0.5                   # a wave of switches or caps growing, middle out
 GAP_MM = 34.0                # between levels of the exploded stack
 CAP_GAP_MM = 12.0            # extra air over the switches, for the caps
+SHEET_GAP_MM = 16.0          # between a membrane board's thin sheets
+SHEETS = ("layer:membrane-bottom", "layer:spacer", "layer:membrane-top")
 HOLD = 0.9                   # the anatomy, held
 BREATH_MM = 1.2              # each level's float while held
 FALL_MM_S2 = 6000.0          # a drop's acceleration (about 0.6 g): a little slow, so the eye can follow it
@@ -74,9 +76,12 @@ def schedule(parts):
     W, D = case["widthMm"], case["depthMm"]
     layers = parts.get("layers", [])
     nl = len(layers)
-    lift = {"case": 0.0, **{label: GAP_MM * (n + 1) for n, label in enumerate(layers)}}
-    lift["switch"] = GAP_MM * (nl + 1)
-    lift["key"] = GAP_MM * (nl + 2) + CAP_GAP_MM
+    lift, h = {"case": 0.0}, 0.0
+    for label in layers:                                     # thin sheets sit closer together than boards
+        h += SHEET_GAP_MM if label in SHEETS else GAP_MM
+        lift[label] = h
+    lift["switch"] = h + GAP_MM
+    lift["key"] = h + 2 * GAP_MM + CAP_GAP_MM
     starts = [k["pivotMm"][:2] for k in keys if k["legend"].strip().upper() in STARTS] or [[W / 2, D / 2]]
     far = max(math.dist(p, s) for p in ([0, 0], [W, 0], [0, D], [W, D]) for s in starts)
     reach = lambda xy: min(math.dist(xy, s) for s in starts) / far          # 0 at F/J .. 1 at the far corner
