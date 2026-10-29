@@ -1,6 +1,6 @@
 {
  "about": "The shipped reading of the page's example photos (eval/run-photos.mjs --record).",
- "made": "2026-10-28T17:14:15.774Z",
+ "made": "2026-10-29T10:49:44.113Z",
  "cutout": "v5-occlude",
  "reading": "reading-r1",
  "examples": {
@@ -12,13 +12,13 @@
    "side": "right",
    "fitRms": 0.72
   },
-  "moomin-grass-green": {
+  "moomin-yellow-blue": {
    "status": "mug",
-   "tilt": 0,
-   "taper": 1.179,
-   "aspect": 0.784,
+   "tilt": 4.4,
+   "taper": 0.867,
+   "aspect": 0.985,
    "side": "right",
-   "fitRms": 1.14
+   "fitRms": 1.35
   },
   "enamel-girl-lamb": {
    "status": "mug",
@@ -62,11 +62,11 @@
   },
   "diner-hard-shadow": {
    "status": "mug",
-   "tilt": 19.1,
-   "taper": 0.751,
-   "aspect": 0.861,
+   "tilt": 18.9,
+   "taper": 0.748,
+   "aspect": 0.879,
    "side": "right",
-   "fitRms": 1.68
+   "fitRms": 1.22
   },
   "metal-handle-right": {
    "status": "mug",
@@ -86,11 +86,11 @@
   },
   "metal-handle-left": {
    "status": "mug",
-   "tilt": 4,
-   "taper": 1.001,
-   "aspect": 0.874,
+   "tilt": 8.6,
+   "taper": 1.022,
+   "aspect": 0.903,
    "side": "left",
-   "fitRms": 1.3
+   "fitRms": 1.31
   },
   "white-tall-wood": {
    "status": "mug",
