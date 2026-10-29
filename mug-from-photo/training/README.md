@@ -52,6 +52,8 @@ training/
 ├── labels.jsonl           every training photo: source, licence, mask origin, review, status (accepted / rejected /
 │                          needs-look / unreviewed) and why. Training uses accepted ones only.
 ├── real-manifest.json     every collected photo: source, licence, credit (in git; the photos are not)
+├── sketchfab-manifest.json  Sketchfab cup models for the wall bank: author, licence, link, kind (in git; the meshes
+│                          are in data/sketchfab/, fetched from the Objaverse mirror, not in git)
 ├── backgrounds-manifest.json   the same for the background photos
 ├── own-manifest.json      the owner's own cup photos (iPhone, metadata stripped; the tape-measure ones
 │                          are for the reference measurements too) -> data/own/, masks by label-teacher.py --source own
@@ -78,7 +80,8 @@ training/
 │   ├── targets.mjs            each scene's exact reading targets (tilt, base/rim in the image, mug/1) -> targets.jsonl
 │   ├── review-sheet.py        a contact sheet with the masks outlined, to check by eye
 │   ├── profile-bank.py        real cup wall profiles (16 radii, base to rim) measured on the permissively licensed
-│   │                          3D meshes in the owner's MugData copy; --sheet draws a contact sheet to check by eye
+│   │                          3D meshes in the owner's MugData copy; --add measures more from a manifest (saucers cut off);
+│   │                          --sheet draws a contact sheet to check by eye
 │   └── profile-bank.json      the bank (Toys4K's slots by id only: their walls are in data/profile-bank-local.json, not
 │                              distributed, merged in by scene.js): each profile with source, licence, credit, url, proportions, handle, and
 │                              the rejected meshes with the reason (in git)

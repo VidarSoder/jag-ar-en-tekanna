@@ -12,6 +12,8 @@ import BANK from "./profile-bank.json" with { type: "json" };
 // merged in here. Without that file a seed drawn as one of those walls keeps its kind's own.
 const LOCAL = await import("../data/profile-bank-local.json", { with: { type: "json" } }).then((m) => m.default.profiles).catch(() => ({}));
 for (const [i, p] of BANK.profiles.entries()) if (p.local && LOCAL[p.id]) BANK.profiles[i] = LOCAL[p.id];
+const BANK_BEFORE = 302; // the bank's length before the Sketchfab cups were added
+const SKETCHFAB = BANK.profiles.flatMap((p, i) => (p.source === "sketchfab" ? [i] : []));
 
 export function rng(seed) {
   let a = seed >>> 0;
@@ -193,9 +195,15 @@ export function randomScene(seed) {
   // From seed 28000 on, half the mugs take their wall from a real cup (profile-bank.json,
   // measured on open-licence meshes): the kinds' made-up curves were all the reading model
   // had seen. (Its own random stream, so earlier seeds stay as they were.)
+  // From seed 66000 on, half of those come from the cups measured on Sketchfab models (added
+  // 2026-10-29, at the end of the bank); earlier seeds pick among the bank as it was before them
+  // (BANK_BEFORE), so they still draw the scene their photo was made from.
   if (seed >= 28000) {
     const b = rng(seed ^ 0x2545f491);
-    if (b.chance(0.5)) scene.mug.bank = b.int(0, BANK.profiles.length - 1);
+    if (b.chance(0.5)) {
+      if (seed < 66000) scene.mug.bank = b.int(0, BANK_BEFORE - 1);
+      else scene.mug.bank = b.chance(0.5) ? SKETCHFAB[b.int(0, SKETCHFAB.length - 1)] : b.int(0, BANK.profiles.length - 1);
+    }
   }
   // From seed 32000 on, dark and glossy things that are not the mug but touch it: in a third
   // of the scenes the mug's shadow on a wall behind it (a dark copy of its outline, further
