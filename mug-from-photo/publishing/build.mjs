@@ -59,7 +59,10 @@ writeFileSync(join(DIST, "_routes.json"), JSON.stringify({ version: 1, include: 
 
 // Security for every page: only the site's own files run or load (inline scripts only by their
 // hash; WebAssembly for the print download), nothing may frame it, and the browser gets no
-// camera, microphone or location. Long caching for the big, rarely changing files.
+// camera, microphone or location. Long caching for files that never change under their name
+// (vendor/, fonts/); the models change under the same name, so the browser asks every time and
+// gets a short "not modified" while they have not (a phone kept the first cut-out model for days
+// after it was replaced, and turned a plain cup away with it).
 const CSP = [
   "default-src 'self'", `script-src 'self' 'wasm-unsafe-eval' ${[...inlineScripts].join(" ")}`, "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:", "font-src 'self'", "connect-src 'self'", "worker-src 'self'", "manifest-src 'self'",
@@ -68,7 +71,7 @@ const CSP = [
 writeFileSync(join(DIST, "_headers"), `/vendor/*
   Cache-Control: public, max-age=31536000, immutable
 /models/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, no-cache
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /examples/*

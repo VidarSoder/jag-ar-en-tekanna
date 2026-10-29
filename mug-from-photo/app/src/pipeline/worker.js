@@ -25,12 +25,15 @@ let cutoutRun = null, readingRun = null; // the models' training runs, for error
 // 0.19 to 0.07. Without trusted data the reading is as before.
 const READ_WITH_CAMERA = true;
 let manifold = null; // the WebAssembly union, loaded on the first print download
+// A model file of this app version: the version in the address, so a browser never pairs the
+// app with models it kept from an earlier one (client.js puts it after the root's #).
+const modelFile = (base, name) => new URL(`${name}?v=${encodeURIComponent(new URL(self.name).hash.slice(1) || "dev")}`, base);
 const cutoutNet = (async () => {
   try {
     const base = new URL("models/cutout/", self.name); // the site's root, from client.js
     const [graph, bin] = await Promise.all([
-      fetch(new URL("model.json", base)).then((r) => r.json()),
-      fetch(new URL("model.bin", base)).then((r) => r.arrayBuffer()),
+      fetch(modelFile(base, "model.json")).then((r) => r.json()),
+      fetch(modelFile(base, "model.bin")).then((r) => r.arrayBuffer()),
     ]);
     const weights = modelWeights(graph, bin);
     cutoutRun = graph.run ?? null;
@@ -52,7 +55,7 @@ cutoutNet.then(async () => {
   if (!gpuNet) return;
   try {
     const base = new URL("models/reading/", self.name);
-    const [graph, bin] = await Promise.all([fetch(new URL("model.json", base)).then((r) => r.json()), fetch(new URL("model.bin", base)).then((r) => r.arrayBuffer())]);
+    const [graph, bin] = await Promise.all([fetch(modelFile(base, "model.json")).then((r) => r.json()), fetch(modelFile(base, "model.bin")).then((r) => r.arrayBuffer())]);
     readingGraph = graph;
     readingRun = graph.run ?? null;
     readingNet = await createReadingGpu(graph, readingWeights(graph, bin));

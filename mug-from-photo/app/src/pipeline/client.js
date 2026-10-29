@@ -9,9 +9,12 @@ let nextId = 0;
 export function warm() {
   if (worker) return;
   // The worker's name carries the site's root (the page's folder, unless a
-  // <meta name="app-root"> says otherwise), so it finds the model wherever it is bundled.
+  // <meta name="app-root"> says otherwise), so it finds the model wherever it is bundled, and
+  // after a # the app's version, so it fetches that version's models, never older ones a
+  // browser kept (paths made from the root drop the #).
   const root = new URL(document.querySelector('meta[name="app-root"]')?.content ?? ".", document.baseURI).href;
-  worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module", name: root });
+  const version = document.querySelector('meta[name="app-version"]')?.content ?? "dev";
+  worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module", name: `${root}#${version}` });
   worker.onmessage = ({ data }) => {
     const job = pending.get(data.id);
     if (!job) return;
