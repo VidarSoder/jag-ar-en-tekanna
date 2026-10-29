@@ -123,6 +123,346 @@
     "convex-hull"
    ],
    "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; what is not the keyboard boxed out (keep-box); bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "magic-keyboard-us",
+   "photo": "photos/magic-keyboard-us.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Magic Keyboard (2015, A1644), US ANSI: Apple's flat low-profile aluminium wedge",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Magic_Keyboard_-_US.jpg",
+   "license": "CC BY 4.0",
+   "credit": "Fletcher",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "magic-keyboard-uk",
+   "photo": "photos/magic-keyboard-uk.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Magic Keyboard, UK ISO: Apple's narrow ISO Return, § beside 1",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Magic_Keyboard_-_UK.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "GilesMunn",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "magic-keyboard-arabic",
+   "photo": "photos/magic-keyboard-arabic.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Magic Keyboard with Arabic and Latin legends on each cap",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Keyboard_with_Arabic_Letters.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Mervat Salman",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "magic-keyboard-numpad-zhuyin",
+   "photo": "photos/magic-keyboard-numpad-zhuyin.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Magic Keyboard with Numeric Keypad (A1843), Traditional Chinese Zhuyin and Cangjie legends",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Magic_Keyboard_with_Numeric_Keypad_Traditional_Chinese_(Zhuyin_%26_Cangjie).jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Shujenchang",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "magic-keyboard-touch-id-swiss",
+   "photo": "photos/magic-keyboard-touch-id-swiss.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Magic Keyboard with Touch ID (2021), Swiss German ISO: the Touch ID key, rounded corners",
+   "source": "https://commons.wikimedia.org/wiki/File:Magic_Keyboard_with_Touch_ID_for_Mac_models_with_Apple_silicon_-_Swiss.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Dbirdz",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "magic-keyboard-touch-id-numpad-black",
+   "photo": "photos/magic-keyboard-touch-id-numpad-black.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Magic Keyboard with Touch ID and Numeric Keypad in black, on a desk",
+   "source": "https://commons.wikimedia.org/wiki/File:Magic_Keyboard_Black_and_Touch_ID_model.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "KKPCW",
+   "fixes": [
+    "largest-component"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; a second object dropped (largest-component). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "magic-keyboard-imac-green",
+   "photo": "photos/magic-keyboard-imac-green.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Magic Keyboard with Touch ID in the green M1 iMac colour, tinted aluminium",
+   "source": "https://commons.wikimedia.org/wiki/File:Magic_Keyboard_(M1_iMac_Green_model)_-_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "KKPCW",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "apple-wireless-keyboard-2007",
+   "photo": "photos/apple-wireless-keyboard-2007.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple Wireless Keyboard (2007, A1255): aluminium with a battery tube along the back",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple-wireless-keyboard-aluminum-2007.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Roadmr",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "apple-wireless-keyboard-german",
+   "photo": "photos/apple-wireless-keyboard-german.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple Wireless Keyboard (A1314), German QWERTZ ISO",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Wireless_Keyboard_(German_QWERTZ_layout)_2012.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Karl432",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "apple-wireless-keyboard-korean",
+   "photo": "photos/apple-wireless-keyboard-korean.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple Wireless Keyboard with Korean Hangul legends",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Korean_Wireless_Keyboard.jpg",
+   "license": "CC0",
+   "credit": "아라",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "apple-wireless-keyboard-checked-cloth",
+   "photo": "photos/apple-wireless-keyboard-checked-cloth.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple Wireless Keyboard on a red checked tablecloth: busy pattern behind a light board",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Wireless_Keyboard_(16372249995).jpg",
+   "license": "CC BY 2.0",
+   "credit": "bfishadow from Beijing, China",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "apple-keyboard-aluminium-numpad",
+   "photo": "photos/apple-keyboard-aluminium-numpad.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple Keyboard (2007, A1243), wired aluminium with numeric keypad and F13–F19",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Wired_Aluminium.jpg",
+   "license": "Public domain",
+   "credit": "User:Daniel beardsmore",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "apple-pro-keyboard",
+   "photo": "photos/apple-pro-keyboard.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple Pro Keyboard (2000, M7803): white keys in a clear acrylic case",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Pro_Keyboard_(19886750).jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "heipei",
+   "fixes": [
+    "keep-box:0.0,0.322,1.0,0.72"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; a stand or the cable's plug boxed out (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "apple-keyboard-a1048",
+   "photo": "photos/apple-keyboard-a1048.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple Keyboard (2003, A1048): white caps in clear acrylic, on a desk with cables",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Keyboard_(A1048).jpg",
+   "license": "CC0",
+   "credit": "Dingo1234555",
+   "fixes": [
+    "keep-box:0.0,0.305,1.0,0.80"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; a stand or the cable's plug boxed out (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "apple-extended-keyboard",
+   "photo": "photos/apple-extended-keyboard.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple Extended Keyboard (1987, M0115): full size, Alps switches, power key",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Extended_Keyboard_M0115.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Kevin Schoedel",
+   "fixes": [
+    "keep-box:0.05,0.27,0.95,0.797"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; a stand or the cable's plug boxed out (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "apple-extended-keyboard-ii",
+   "photo": "photos/apple-extended-keyboard-ii.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple Extended Keyboard II (M3501), yellowed, adjustable feet",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Extended_Keyboard_II-7508.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Raimond Spekking",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "apple-keyboard-m0116",
+   "photo": "photos/apple-keyboard-m0116.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple Keyboard M0116 (1987, ADB): compact with numpad, power key at the top",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_(Standard)_Keyboard_M0116.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "baku13",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "macintosh-plus-keyboard",
+   "photo": "photos/macintosh-plus-keyboard.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Macintosh Plus keyboard (M0110A, 1986): brown keys, integrated numpad, beige case",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Macintosh_Plus_Keyboard.jpg",
+   "license": "CC BY-SA 2.5 IT (the museum's grant on Commons) / GFDL",
+   "credit": "All About Apple museum (allaboutapple.com)",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "imac-g3-keyboard",
+   "photo": "photos/imac-g3-keyboard.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple USB Keyboard (1998, iMac G3): translucent case, dark keys",
+   "source": "https://commons.wikimedia.org/wiki/File:Klawiatura_maszynistki_od_komputera_iMac_G3.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "PanMormi",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "imac-g3-keyboard-italian",
+   "photo": "photos/imac-g3-keyboard-italian.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple USB Keyboard, Italian ISO, with the round iMac mouse",
+   "source": "https://commons.wikimedia.org/wiki/File:IMac_Tangerine_italian_keyboard_and_mouse.jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "Luigi Rosa",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "powerbook-180c",
+   "photo": "photos/powerbook-180c.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple",
+    "lid-out-of-frame"
+   ],
+   "covers": "PowerBook 180c (1993): laptop deck with keyboard pushed back and a central trackball",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Macintosh_PowerBook_180c_Keyboard.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "diskdepot.co.uk",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the lid runs out of the frame; the deck with the keyboard is whole. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "powerbook-g3-pismo",
+   "photo": "photos/powerbook-g3-pismo.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple",
+    "lid-out-of-frame"
+   ],
+   "covers": "PowerBook G3 Pismo (2000): bronze translucent keys, trackpad, black deck",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_PowerBook_G3_500_Pismo-2764.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Raimond Spekking",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the lid runs out of the frame; the deck with the keyboard is whole. Corners and the keyboard/1 annotation: pending"
   }
  ],
  "wide": [
@@ -334,9 +674,87 @@
     "convex-hull"
    ],
    "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "apple-adjustable-keyboard",
+   "photo": "photos/apple-adjustable-keyboard.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple Adjustable Keyboard (1993, M1242): split, hinged halves with separate palm rests",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Adjustable_front.JPG",
+   "license": "Public domain",
+   "credit": "seebart",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "apple-keyboards-two-generations",
+   "photo": "photos/apple-keyboards-two-generations.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "two Apple keyboards in one photo, 2nd and 3rd generation Magic/aluminium",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Keyboards_2nd_3rd_Gen_above.png",
+   "license": "CC BY-SA 4.0",
+   "credit": "Filterkaffee",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "lisa-2-museum",
+   "photo": "photos/lisa-2-museum.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple Lisa 2's keyboard in front of the computer in a museum case: the keyboard alone is the answer, outlined by eye",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_LISA_2_(1984).jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "Jeff Keyzer from Austin, TX, USA",
+   "fixes": [
+    "polygon:0.239,0.457,0.75,0.459,0.77,0.535,0.77,0.562,0.221,0.583,0.221,0.50"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the keyboard alone outlined by eye on a 2.5 % grid (polygon). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "magic-keyboard-ipad-pro",
+   "photo": "photos/magic-keyboard-ipad-pro.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Magic Keyboard for iPad Pro: keyboard deck with trackpad, cantilevered iPad behind",
+   "source": "https://commons.wikimedia.org/wiki/File:Magic_Keyboard_for_iPad_Pro_-_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "KKPCW",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "ipad-magic-keyboard-store",
+   "photo": "photos/ipad-magic-keyboard-store.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Magic Keyboard (white) for iPad A16, on a store table with the iPad standing",
+   "source": "https://commons.wikimedia.org/wiki/File:IPad_(A16)_with_Magic_Keyboards.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "茅野ふたば",
+   "fixes": [],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   }
  ],
  "removed": {
-  "qwerty8-vignette": "the case's ends fade into the vignette: no outline to check"
+  "qwerty8-vignette": "the case's ends fade into the vignette: no outline to check",
+  "powerbook-angled-black": "the lid runs out of the frame at the top and left"
  }
 }
