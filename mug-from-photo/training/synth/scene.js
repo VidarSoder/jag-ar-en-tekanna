@@ -281,5 +281,16 @@ export function randomScene(seed) {
       scene.mug.handleColour = t.chance(0.8) ? hex(dark.map((v) => v * t.range(0.7, 1.2))) : glaze(t);
     }
   }
+  // From seed 70000 on, what real photos are made of (make-assets.py): a real room's light in
+  // every scene, glossy glazes reflecting its windows and walls; in most scenes outside the
+  // studio a real surface under the mug (wood, stone, plaster, tiles, cloth) running off into the
+  // photo behind; and in a third the room itself, blurred, as the backdrop. (Its own random
+  // stream, so earlier seeds stay as they were.)
+  if (seed >= 70000) {
+    const v = rng(seed ^ 0x3c6ef372);
+    scene.room = { i: v.next(), yaw: v.next(), gain: v.range(0.6, 1.3) };
+    if (!scene.studio && v.chance(0.7)) scene.table = { i: v.next(), scale: v.range(2.5, 9), turn: v.range(0, 6.3), tint: v.range(0.75, 1.15), shift: [v.next(), v.next()] };
+    if (!scene.studio && v.chance(0.35)) scene.roomBackdrop = { blur: v.range(0, 4) };
+  }
   return scene;
 }
