@@ -1,0 +1,67 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-smart-keyboard-folio",
+ "name": "Apple Smart Keyboard Folio",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Smart Keyboard Folio",
+  "year": 2018
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "chiclet",
+  "integration": "tablet-cover"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main",
+   "shell": {
+    "material": "fabric",
+    "rigidity": "foldable"
+   }
+  },
+  {
+   "id": "back",
+   "role": "cover",
+   "attachment": {
+    "to": "main",
+    "kind": "hinged",
+    "openDeg": null
+   }
+  },
+  {
+   "id": "tablet",
+   "role": "tablet",
+   "attachment": {
+    "to": "back",
+    "kind": "magnetic"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-smart-keyboard-folio",
+  "functionRow": "none"
+ },
+ "keycaps": {
+  "material": "fabric",
+  "construction": "covered-sheet"
+ },
+ "features": {
+  "connector": {
+   "type": "smart-connector"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: the fabric-covered keys in a folio that also covers the iPad's back. Draft could not say: more than two pieces, or pieces other than left/right halves; hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; cap construction (two-piece cover, relegendable, display, moulded sheet, typewriter rim); flexible, foldable or rollable bodies; integration in another device (laptop, computer, tablet cover, handheld, machine); several connectors, hub and pass-through ports, ADB, Lightning, Smart Connector (found in the Apple pass); keys under one continuous fabric cover (found in the Apple pass)."
+}

@@ -1,0 +1,63 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-iic",
+ "name": "Apple IIc (built-in keyboard)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Apple IIc",
+  "year": 1984
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "integration": "computer"
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:apple-iic",
+  "arrows": "line"
+ },
+ "keycaps": {
+  "legends": {
+   "language": "en-US",
+   "printedLayouts": [
+    "qwerty"
+   ]
+  }
+ },
+ "case": {
+  "integrates": [
+   "computer",
+   "storage-drive"
+  ]
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "toggle-switch",
+    "label": "keyboard layout (QWERTY / Dvorak)"
+   },
+   {
+    "kind": "toggle-switch",
+    "label": "80 / 40 columns"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/features/controls": {
+   "source": "assumed",
+   "confidence": 0.6
+  }
+ },
+ "notes": "Stresses: a compact computer-in-keyboard with switches beside the keys, one of which changes the keyboard layout (QWERTY or Dvorak) though the caps stay QWERTY. Draft could not say: control kinds the draft lacked (dial, joystick, thumbstick, d-pad, scroll wheel, touch strip, lever, toggle, fingerprint reader); what the case integrates (computer, drive, printer, card reader); integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

@@ -76,7 +76,7 @@ def cross_field_errors(d):
     for c in d.get("clusters", []):
         if "match" not in c and c["id"] not in named:
             errs.append(f"cluster {c['id']} has no keys: no key names it and it has no match")
-    for kind in ("controls", "screens"):
+    for kind in ("controls", "screens", "connectors"):
         for i, c in enumerate(d.get("features", {}).get(kind, [])):
             if "body" in c and c["body"] not in known_bodies:
                 errs.append(f"features/{kind}/{i} on unknown body {c['body']}")

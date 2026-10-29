@@ -1,0 +1,93 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-adjustable-keyboard-m1242",
+ "name": "Apple Adjustable Keyboard M1242",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Apple Adjustable Keyboard",
+  "variant": "M1242",
+  "year": 1993
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "standard"
+ },
+ "bodies": [
+  {
+   "id": "left",
+   "role": "left",
+   "tentDeg": null,
+   "tiltDeg": null
+  },
+  {
+   "id": "right",
+   "role": "right",
+   "attachment": {
+    "to": "left",
+    "kind": "hinged",
+    "openDeg": null
+   },
+   "tentDeg": null,
+   "placement": {
+    "yawDeg": null
+   }
+  },
+  {
+   "id": "keypad",
+   "role": "numpad",
+   "attachment": {
+    "to": "left",
+    "kind": "cable"
+   }
+  },
+  {
+   "id": "left-rest",
+   "role": "palm-rest",
+   "attachment": {
+    "to": "left",
+    "kind": "clip"
+   }
+  },
+  {
+   "id": "right-rest",
+   "role": "palm-rest",
+   "attachment": {
+    "to": "right",
+    "kind": "clip"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-m1242",
+  "functionRow": "detached",
+  "numpad": "detached"
+ },
+ "features": {
+  "connector": {
+   "type": "adb"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/functionRow": {
+   "source": "assumed",
+   "confidence": 0.5,
+   "note": "F-keys on the separate keypad unit"
+  },
+  "/bodies": {
+   "source": "assumed",
+   "confidence": 0.5
+  }
+ },
+ "notes": "Stresses: two halves on a hinge that opens to an angle, raised by adjustable feet, a separate keypad, detachable palm rests. Draft could not say: more than two pieces, or pieces other than left/right halves; tent, tilt or placement per piece that the builder builds (draft: tentDeg on symmetric halves only, flagged approximate); hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; a function row on a detached body (found in the Apple pass)."
+}

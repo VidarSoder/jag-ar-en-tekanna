@@ -1,0 +1,71 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-macbook-12-2015",
+ "name": "Apple MacBook 12-inch (2015)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "MacBook",
+  "variant": "12-inch",
+  "year": 2015
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "chiclet",
+  "integration": "laptop"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main",
+   "shell": {
+    "material": "aluminium",
+    "keyExposure": "framed"
+   }
+  },
+  {
+   "id": "lid",
+   "role": "lid",
+   "attachment": {
+    "to": "main",
+    "kind": "hinged",
+    "openDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-macbook-12",
+  "functionRow": "half-height",
+  "bottomRow": "apple",
+  "arrows": "t-half-height-up-down"
+ },
+ "switches": {
+  "family": "butterfly"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "touchpad",
+    "label": "Force Touch trackpad"
+   }
+  ],
+  "screens": [
+   {
+    "body": "lid",
+    "kind": "lcd",
+    "place": "lid"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: the first butterfly switches, keys nearly edge to edge, full-height left/right and half-height up/down arrows. Draft could not say: hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; a different switch on some keys; several screens, or screens on another piece (lid, fold-up panel, dock); integration in another device (laptop, computer, tablet cover, handheld, machine); full-height left/right with half-height up/down arrows (found in the Apple pass)."
+}

@@ -1,0 +1,39 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-wireless-keyboard-a1016",
+ "name": "Apple Wireless Keyboard A1016 (white)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Apple Wireless Keyboard",
+  "variant": "A1016",
+  "year": 2003
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-a1016"
+ },
+ "case": {
+  "material": "acrylic",
+  "finish": "clear"
+ },
+ "features": {
+  "connector": {
+   "type": "wireless-only"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a Bluetooth white-and-clear full-size board. Draft could not say: nothing beyond required colours (baseline)."
+}

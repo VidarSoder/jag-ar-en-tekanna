@@ -7,6 +7,11 @@ instance is minimal: the required fields plus what stresses the schema, with `de
 2026-10-29) could not say. Facts are from general knowledge unless a provenance entry cites a
 source; nothing here is a measurement unless cited. `validate.py` checks every file.
 
+Apple has a section of its own with one record per keyboard design (the owner's request); where
+the Swedish ISO variant changes the keys (§ at E00, < > at B00, the narrow Return) that variant is
+recorded. Gap codes R1-R8 are what the Apple pass found the first revision could not say; the
+schema now says them too.
+
 ## Gap codes (what the draft could not say)
 
 **A: Pieces**
@@ -81,9 +86,20 @@ source; nothing here is a measurement unless cited. `validate.py` checks every f
 - J3: chorded or steno entry
 - J4: arrangement values the draft lacked (finger-cluster, freeform)
 
+**R: Found by the Apple pass: what the first revision (564e166) still could not say, now added**
+
+- R1: several connectors, hub and pass-through ports, ADB, Lightning, Smart Connector (found in the Apple pass)
+- R2: Apple's narrow ISO Return as a named shape (found in the Apple pass)
+- R3: Apple's chiclet bottom row (fn/globe, control, option, command) as a named variant (found in the Apple pass)
+- R4: a function row on a detached body (found in the Apple pass)
+- R5: full-height left/right with half-height up/down arrows (found in the Apple pass)
+- R6: keys under one continuous fabric cover (found in the Apple pass)
+- R7: a translucent case finish and a battery-tube side profile (found in the Apple pass)
+- R8: a key pitch known to differ from 19.05 mm but not sourced (null pitch; found in the Apple pass)
+
 Every instance also needed the draft's required colours and keycap profile, which a structure-only record does not have (now `detail: structure`).
 
-## The 136 keyboards
+## The 184 keyboards
 
 ### Sizes and form factors (28)
 
@@ -186,24 +202,20 @@ Every instance also needed the draft's required colours and keycap profile, whic
 | [epomaker-th80-pro.json](epomaker-th80-pro.json) | Epomaker TH80 Pro (75% with knob) | 75% with a knob; named in the owner's study. | baseline |
 | [big-ass-enter-ansi-custom.json](big-ass-enter-ansi-custom.json) | Cherry G80-1000-style ANSI with big-ass Enter (as the KLE preset) | the big-ass Enter by name on an otherwise standard 104-key layout. | C3 |
 
-### Low-profile, chiclet, laptops and tablets (12)
+### Low-profile, chiclet, laptops and tablets (8)
 
 | File | Keyboard | Stresses | Draft gaps |
 |---|---|---|---|
-| [apple-macbook-pro-14-2021.json](apple-macbook-pro-14-2021.json) | Apple MacBook Pro 14-inch (2021) | a laptop: keyboard deck and hinged lid with the screen, Touch ID in the top-right key, half-height arrows, a large touchpad. | A3, A4, D4, G2, H2, J1 |
-| [apple-macbook-pro-2016-touch-bar.json](apple-macbook-pro-2016-touch-bar.json) | Apple MacBook Pro 13-inch with Touch Bar (2016) | butterfly switches, a Touch Bar instead of F-keys, Touch ID at its right end. | A3, A4, D4, D5, J1 |
 | [lenovo-thinkpad-t420.json](lenovo-thinkpad-t420.json) | Lenovo ThinkPad T420 (7-row keyboard) | a laptop with a TrackPoint between G, H and B, three mouse buttons and a touchpad, and a 6-key nav block. | A3, A4, H3, J1 |
 | [lenovo-thinkpad-x1-carbon-gen9.json](lenovo-thinkpad-x1-carbon-gen9.json) | Lenovo ThinkPad X1 Carbon Gen 9 | a chiclet laptop with TrackPoint and a fingerprint reader beside the keys. | A3, A4, H1, J1 |
-| [apple-magic-keyboard-touch-id-numpad.json](apple-magic-keyboard-touch-id-numpad.json) | Apple Magic Keyboard with Touch ID and Numeric Keypad | a chiclet full-size board with a fingerprint key and a wedge-shaped aluminium case. | D4, I1 |
 | [logitech-mx-keys-s.json](logitech-mx-keys-s.json) | Logitech MX Keys S | chiclet caps with spherical dishes (draft could say it). | baseline |
 | [nuphy-air75-v2.json](nuphy-air75-v2.json) | NuPhy Air75 V2 | low-profile mechanical 75%. | baseline |
 | [lofree-flow.json](lofree-flow.json) | Lofree Flow | low-profile mechanical 84-key board from the owner's study. | baseline |
 | [microsoft-surface-pro-type-cover.json](microsoft-surface-pro-type-cover.json) | Microsoft Surface Pro Type Cover | a fabric-covered flexible keyboard on a magnetic hinge strip that also folds up against a tablet. | A1, A3, A4, I2, I3, J1 |
-| [apple-magic-keyboard-ipad-pro.json](apple-magic-keyboard-ipad-pro.json) | Apple Magic Keyboard for iPad Pro | a keyboard deck, a hinged back panel the iPad floats on by magnets, and a touchpad. | A1, A3, A4, J1 |
 | [logitech-k380.json](logitech-k380.json) | Logitech K380 | round keycaps. | C1, G4 |
 | [microsoft-universal-foldable.json](microsoft-universal-foldable.json) | Microsoft Universal Foldable Keyboard | two halves on a hinge that folds the keyboard shut. | A3, I3 |
 
-### Vintage, terminals and home computers (20)
+### Vintage, terminals and home computers (19)
 
 | File | Keyboard | Stresses | Draft gaps |
 |---|---|---|---|
@@ -212,7 +224,6 @@ Every instance also needed the draft's required colours and keycap profile, whic
 | [ibm-model-f-122.json](ibm-model-f-122.json) | IBM Model F 122-key terminal keyboard | two rows of F-keys (F1-F24) and a 10-key block on the left: more blocks than a 100% board. | E2, G1, G2, G3 |
 | [ibm-3278-beam-spring.json](ibm-3278-beam-spring.json) | IBM 3278 beam spring keyboard | very tall beam-spring keys and a heavy terminal case. | E2, G1, G3 |
 | [symbolics-space-cadet.json](symbolics-space-cadet.json) | Symbolics Space-cadet keyboard | front-printed Greek and symbol legends at three front positions, many modifier keys. | F3, G3 |
-| [apple-extended-keyboard-ii.json](apple-extended-keyboard-ii.json) | Apple Extended Keyboard II | a power key centred above the F-row; adjustable rear feet. | baseline |
 | [northgate-omnikey-102.json](northgate-omnikey-102.json) | Northgate OmniKey/102 | F-keys both on the left and on top. | G1, G2 |
 | [sun-type-5.json](sun-type-5.json) | Sun Type 5 keyboard | a 10-key block left of the alphas (Stop, Again, Props ...) and diamond Meta keys. | F5, G1, G2 |
 | [dec-lk201.json](dec-lk201.json) | DEC LK201 (VT220) | grouped F6-F20 with Help/Do, an editing keypad, PF1-PF4 numpad: a terminal's own layout. | G1, G2, G3 |
@@ -261,6 +272,64 @@ Every instance also needed the draft's required colours and keycap profile, whic
 | [dell-kb216.json](dell-kb216.json) | Dell KB216 (office membrane) | the cheap office rubber-dome baseline. | baseline |
 | [blackberry-key2.json](blackberry-key2.json) | BlackBerry KEY2 (phone keyboard) | a tiny handheld keyboard whose key surface is also a touchpad; keys separated by metal frets. | C4, H3, J1 |
 
+### Apple: every keyboard design (53)
+
+| File | Keyboard | Stresses | Draft gaps |
+|---|---|---|---|
+| [apple-macbook-pro-14-2021.json](apple-macbook-pro-14-2021.json) | Apple MacBook Pro 14-inch (2021) | a laptop: keyboard deck and hinged lid with the screen, Touch ID in the top-right key, half-height arrows, a large touchpad. | A3, A4, D4, G2, H2, J1 |
+| [apple-macbook-pro-2016-touch-bar.json](apple-macbook-pro-2016-touch-bar.json) | Apple MacBook Pro 13-inch with Touch Bar (2016) | butterfly switches, a Touch Bar instead of F-keys, Touch ID at its right end. | A3, A4, D4, D5, J1 |
+| [apple-magic-keyboard-touch-id-numpad.json](apple-magic-keyboard-touch-id-numpad.json) | Apple Magic Keyboard with Touch ID and Numeric Keypad | a chiclet full-size board with a fingerprint key and a wedge-shaped aluminium case. | D4, I1 |
+| [apple-magic-keyboard-ipad-pro.json](apple-magic-keyboard-ipad-pro.json) | Apple Magic Keyboard for iPad Pro | a keyboard deck, a hinged back panel the iPad floats on by magnets, and a touchpad. | A1, A3, A4, J1 |
+| [apple-extended-keyboard-ii.json](apple-extended-keyboard-ii.json) | Apple Extended Keyboard II | a power key centred above the F-row; adjustable rear feet. | baseline |
+| [apple-ii-plus.json](apple-ii-plus.json) | Apple II / II+ (built-in keyboard) | the computer's own case; upper-case legends, RESET and REPT keys, only left and right arrows. | G3, I4, J1 |
+| [apple-iie.json](apple-iie.json) | Apple IIe (built-in keyboard) | Open Apple and Solid Apple modifier keys with pictogram legends, four arrows in one row, the computer in the case. | F5, G3, I4, J1 |
+| [apple-iie-platinum.json](apple-iie-platinum.json) | Apple IIe Platinum (built-in keyboard with keypad) | the IIe keyboard with a numeric keypad added in the same case. | G3, I4, J1 |
+| [apple-iic.json](apple-iic.json) | Apple IIc (built-in keyboard) | a compact computer-in-keyboard with switches beside the keys, one of which changes the keyboard layout (QWERTY or Dvorak) though the caps stay QWERTY. | H1, I4, J1 |
+| [apple-iigs.json](apple-iigs.json) | Apple IIgs keyboard | a separate keyboard on the Apple Desktop Bus with a keypad and Apple-pictogram modifiers. | F5, R1 |
+| [apple-iii.json](apple-iii.json) | Apple III (built-in keyboard) | the computer's case with a keypad beside the keys. | G3, I4, J1 |
+| [apple-lisa.json](apple-lisa.json) | Apple Lisa keyboard | a separate keyboard with a keypad and a pull-out reference card in a slide under the keys. | A1, A3, A4 |
+| [apple-macintosh-m0110.json](apple-macintosh-m0110.json) | Apple Macintosh keyboard M0110 (128K/512K) | no arrows, no F-keys, no Esc or Control; cloverleaf command pictogram; a coiled modular (RJ) cord. | F5, G3 |
+| [apple-macintosh-numeric-keypad-m0120.json](apple-macintosh-numeric-keypad-m0120.json) | Apple Macintosh Numeric Keypad M0120 | a stand-alone keypad with arrow keys that sits between the Mac and the M0110: one cable in, one keyboard cable passed through. | R1 |
+| [apple-macintosh-plus-m0110a.json](apple-macintosh-plus-m0110a.json) | Apple Macintosh Plus keyboard M0110A | the M0110 grown to include a keypad and arrow keys in one case. | G3 |
+| [apple-desktop-bus-keyboard-m0116.json](apple-desktop-bus-keyboard-m0116.json) | Apple Desktop Bus Keyboard M0116 | a power key with a triangle pictogram, no F-row, a keypad, and two ADB ports (one to the Mac, one to chain a mouse). | F5, R1 |
+| [apple-keyboard-m0118-iso.json](apple-keyboard-m0118-iso.json) | Apple Keyboard M0118 (ISO, international) | the international ISO version of the ADB keyboard: ISO Return and the extra key beside a short left Shift. | R1 |
+| [apple-extended-keyboard-m0115.json](apple-extended-keyboard-m0115.json) | Apple Extended Keyboard M0115 | a full-size ADB board with F1-F15 and an ADB port on each side. | G1, R1 |
+| [apple-adjustable-keyboard-m1242.json](apple-adjustable-keyboard-m1242.json) | Apple Adjustable Keyboard M1242 | two halves on a hinge that opens to an angle, raised by adjustable feet, a separate keypad, detachable palm rests. | A1, A2, A3, A4, R4 |
+| [apple-appledesign-keyboard-m2980.json](apple-appledesign-keyboard-m2980.json) | AppleDesign Keyboard M2980 | an ADB board with an F-row and a power key. | F5 |
+| [apple-usb-keyboard-m2452.json](apple-usb-keyboard-m2452.json) | Apple USB Keyboard M2452 (iMac G3) | a translucent coloured case and small F-keys. | G2, R7 |
+| [apple-pro-keyboard-m7803.json](apple-pro-keyboard-m7803.json) | Apple Pro Keyboard M7803 | black keys inside a clear acrylic shell, F13-F15 and volume/eject keys above the keypad. | G1 |
+| [apple-keyboard-a1048.json](apple-keyboard-a1048.json) | Apple Keyboard A1048 (white, clear shell) | white keys in a clear shell, with USB hub ports. | R1 |
+| [apple-keyboard-a1243-sv.json](apple-keyboard-a1243-sv.json) | Apple Keyboard with Numeric Keypad A1243 (aluminium), Swedish | aluminium wedge, chiclet keys in a frame, F1-F19, two USB hub ports, Swedish ISO keys. | G1, G4, R1, R2 |
+| [apple-keyboard-a1242.json](apple-keyboard-a1242.json) | Apple Keyboard A1242 (aluminium, compact, wired) | the compact aluminium layout with fn at the bottom-left. | R3 |
+| [apple-wireless-keyboard-a1016.json](apple-wireless-keyboard-a1016.json) | Apple Wireless Keyboard A1016 (white) | a Bluetooth white-and-clear full-size board. | baseline |
+| [apple-wireless-keyboard-a1255-sv.json](apple-wireless-keyboard-a1255-sv.json) | Apple Wireless Keyboard A1255 (3 x AA), Swedish | a thin aluminium wedge ending in a battery tube, a power button on the side, the Apple bottom row, Swedish ISO keys. | G4, H3, R2, R3, R7 |
+| [apple-wireless-keyboard-a1314.json](apple-wireless-keyboard-a1314.json) | Apple Wireless Keyboard A1314 (2 x AA) | the A1255 design with a shorter battery tube and new F-key pictograms. | R3, R7 |
+| [apple-magic-keyboard-a1644-sv.json](apple-magic-keyboard-a1644-sv.json) | Apple Magic Keyboard A1644, Swedish | a low flat wedge with no tube, larger scissor keys, a Lightning port, Swedish ISO keys. | G4, R1, R2, R3, R5 |
+| [apple-magic-keyboard-numpad-a1843.json](apple-magic-keyboard-numpad-a1843.json) | Apple Magic Keyboard with Numeric Keypad A1843 | the full-size Magic Keyboard: nav cluster with fn, keypad, Lightning. | R1 |
+| [apple-magic-keyboard-touch-id-a2449-sv.json](apple-magic-keyboard-touch-id-a2449-sv.json) | Apple Magic Keyboard with Touch ID A2449 (iMac colours), Swedish | a Touch ID key at the top right, a globe pictogram on fn, a colour-matched case, half-height arrows in an inverted T, Swedish ISO keys. | D4, F5, G2, G4, R1, R2, R3 |
+| [apple-powerbook-100.json](apple-powerbook-100.json) | Apple PowerBook 100 | a small laptop whose keys sit at the back with a trackball centred in the palm rest in front. | A3, A4, H2, J1 |
+| [apple-powerbook-140-170.json](apple-powerbook-140-170.json) | Apple PowerBook 140 / 170 | the same keys-back, trackball-front deck in a larger case. | A3, A4, H2, J1 |
+| [apple-powerbook-duo.json](apple-powerbook-duo.json) | Apple PowerBook Duo | keys smaller than full pitch, a small trackball, a dock connector at the back. | A3, A4, H2, J1, R8 |
+| [apple-powerbook-500.json](apple-powerbook-500.json) | Apple PowerBook 500 series | the first trackpad, centred in the palm rest, and a full F-row. | A3, A4, H2, J1 |
+| [apple-powerbook-g3-wallstreet-pismo.json](apple-powerbook-g3-wallstreet-pismo.json) | Apple PowerBook G3 Wallstreet / Pismo | a keyboard that lifts out by tabs to reach the inside, half-height F-keys, a trackpad. | A3, A4, G2, H2, J1 |
+| [apple-ibook-clamshell.json](apple-ibook-clamshell.json) | Apple iBook (clamshell) | a rounded translucent clamshell with a carry handle. | A3, A4, H2, I1, J1, R7 |
+| [apple-powerbook-g4-titanium.json](apple-powerbook-g4-titanium.json) | Apple PowerBook G4 Titanium | a titanium case. | A3, A4, H2, J1 |
+| [apple-powerbook-g4-aluminium.json](apple-powerbook-g4-aluminium.json) | Apple PowerBook G4 Aluminium (backlit) | an aluminium case and backlit keys. | A3, A4, H2, J1 |
+| [apple-ibook-g4.json](apple-ibook-g4.json) | Apple iBook G4 | white polycarbonate case and white keys. | A3, A4, H2, J1 |
+| [apple-macbook-polycarbonate.json](apple-macbook-polycarbonate.json) | Apple MacBook (polycarbonate, 2006) | Apple's first chiclet keys, each in its own hole in the top case. | A3, A4, H2, J1 |
+| [apple-macbook-air-2008.json](apple-macbook-air-2008.json) | Apple MacBook Air (2008) | a backlit chiclet keyboard and a flip-down door over the ports. | A1, A3, A4, H2, J1 |
+| [apple-macbook-air-2010.json](apple-macbook-air-2010.json) | Apple MacBook Air (2010) | the tapered wedge Air: chiclet keys, no backlight at launch. | A3, A4, H2, I1, J1 |
+| [apple-macbook-pro-unibody-sv.json](apple-macbook-pro-unibody-sv.json) | Apple MacBook Pro unibody (2008-2015), Swedish | black chiclet keys in an aluminium unibody, backlit, half-height F-row and arrows, a glass trackpad, Swedish ISO keys. | A3, A4, G2, G4, H2, J1, R2, R3 |
+| [apple-macbook-12-2015.json](apple-macbook-12-2015.json) | Apple MacBook 12-inch (2015) | the first butterfly switches, keys nearly edge to edge, full-height left/right and half-height up/down arrows. | A3, A4, D5, H2, J1, R5 |
+| [apple-macbook-pro-16-2019.json](apple-macbook-pro-16-2019.json) | Apple MacBook Pro 16-inch (2019) | scissor keys back, a physical Esc key beside the Touch Bar, a separate Touch ID key, half-height arrows in an inverted T. | A3, A4, D4, G2, H1, H2, J1 |
+| [apple-macbook-air-m1-2020.json](apple-macbook-air-m1-2020.json) | Apple MacBook Air M1 (2020) | half-height F-row with Spotlight, Dictation and Do Not Disturb keys, Touch ID at its end, globe on fn. | A3, A4, D4, F5, G2, H2, J1 |
+| [apple-macbook-air-m2-2022-sv.json](apple-macbook-air-m2-2022-sv.json) | Apple MacBook Air M2 (2022), Swedish | a full-height function row ending in Touch ID, a flat (not wedge) case, Swedish ISO keys. | A3, A4, D4, F5, G4, H2, J1, R2, R3 |
+| [apple-smart-keyboard.json](apple-smart-keyboard.json) | Apple Smart Keyboard (iPad Pro, 2015) | keys sealed under one woven fabric cover, a cover that folds into a stand, magnetic Smart Connector contacts. | A1, A3, A4, E2, I3, J1, R1, R6 |
+| [apple-smart-keyboard-folio.json](apple-smart-keyboard-folio.json) | Apple Smart Keyboard Folio | the fabric-covered keys in a folio that also covers the iPad's back. | A1, A3, A4, E2, I3, J1, R1, R6 |
+| [apple-magic-keyboard-ipad-pro-m4-2024.json](apple-magic-keyboard-ipad-pro-m4-2024.json) | Apple Magic Keyboard for iPad Pro (M4, 2024) | an aluminium palm rest, a 14-key function row and a larger haptic trackpad on a floating-cantilever cover. | A1, A3, A4, J1, R1 |
+| [apple-magic-keyboard-folio.json](apple-magic-keyboard-folio.json) | Apple Magic Keyboard Folio (iPad 10th generation) | two pieces: a keyboard with a function row that detaches magnetically from a back panel with a kickstand. | A1, A3, A4, J1, R1 |
+| [apple-newton-keyboard.json](apple-newton-keyboard.json) | Apple Newton Keyboard | a small travel keyboard for the MessagePad with keys below full pitch. | R8 |
+
 ## How often each gap occurs
 
-A1 13, A2 10, A3 18, A4 17, B1 7, B2 1, B3 12, B4 1, C1 3, C2 0, C3 2, C4 4, D1 4, D2 3, D3 2, D4 3, D5 2, D6 4, E1 1, E2 11, E3 4, F1 8, F2 9, F3 6, F4 1, F5 1, G1 11, G2 14, G3 14, G4 8, H1 14, H2 9, H3 11, I1 9, I2 4, I3 3, I4 7, I5 1, J1 17, J2 6, J3 7, J4 4
+A1 20, A2 11, A3 41, A4 40, B1 7, B2 1, B3 12, B4 1, C1 3, C2 0, C3 2, C4 4, D1 4, D2 3, D3 2, D4 7, D5 3, D6 4, E1 1, E2 13, E3 4, F1 8, F2 9, F3 6, F4 1, F5 9, G1 14, G2 20, G3 20, G4 14, H1 16, H2 26, H3 12, I1 11, I2 4, I3 5, I4 12, I5 1, J1 43, J2 6, J3 7, J4 4, R1 14, R2 6, R3 7, R4 1, R5 2, R6 2, R7 4, R8 2

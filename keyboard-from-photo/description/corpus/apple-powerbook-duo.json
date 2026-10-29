@@ -1,0 +1,74 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-powerbook-duo",
+ "name": "Apple PowerBook Duo",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "PowerBook Duo",
+  "year": 1992
+ },
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "standard",
+  "integration": "laptop"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "lid",
+   "role": "lid",
+   "attachment": {
+    "to": "main",
+    "kind": "hinged",
+    "openDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-powerbook-duo",
+  "pitchMm": {
+   "x": null,
+   "y": null
+  }
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "trackball",
+    "diameterMm": null
+   }
+  ],
+  "screens": [
+   {
+    "body": "lid",
+    "kind": "lcd",
+    "place": "lid"
+   }
+  ],
+  "connector": {
+   "type": "proprietary",
+   "edge": "back"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/pitchMm": {
+   "source": "assumed",
+   "note": "reduced-size keys; pitch not sourced"
+  }
+ },
+ "notes": "Stresses: keys smaller than full pitch, a small trackball, a dock connector at the back. Draft could not say: hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; several screens, or screens on another piece (lid, fold-up panel, dock); integration in another device (laptop, computer, tablet cover, handheld, machine); a key pitch known to differ from 19.05 mm but not sourced (null pitch; found in the Apple pass)."
+}

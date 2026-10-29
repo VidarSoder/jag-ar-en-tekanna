@@ -1,0 +1,47 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-pro-keyboard-m7803",
+ "name": "Apple Pro Keyboard M7803",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Apple Pro Keyboard",
+  "variant": "M7803",
+  "year": 2000
+ },
+ "form": {
+  "size": "full-plus",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "blocks": [
+   "alpha",
+   "number-row",
+   "function-row",
+   "function-extra",
+   "nav-cluster",
+   "arrows",
+   "numpad",
+   "media"
+  ]
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-m7803"
+ },
+ "case": {
+  "material": "acrylic",
+  "finish": "clear"
+ },
+ "approximations": [
+  "visible-internals"
+ ],
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: black keys inside a clear acrylic shell, F13-F15 and volume/eject keys above the keypad. Draft could not say: a size class beyond 100% or below 40%, or blocks the size class does not imply (left F-block, F13-F24, macro column)."
+}

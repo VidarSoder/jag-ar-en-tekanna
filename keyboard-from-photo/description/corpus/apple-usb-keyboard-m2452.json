@@ -1,0 +1,46 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-usb-keyboard-m2452",
+ "name": "Apple USB Keyboard M2452 (iMac G3)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Apple USB Keyboard",
+  "variant": "M2452",
+  "year": 1998
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-m2452",
+  "functionRow": "half-height"
+ },
+ "case": {
+  "material": "polycarbonate",
+  "finish": "translucent"
+ },
+ "features": {
+  "connector": {
+   "type": "fixed-cable"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/functionRow": {
+   "source": "assumed",
+   "confidence": 0.5
+  }
+ },
+ "notes": "Stresses: a translucent coloured case and small F-keys. Draft could not say: layout variant values the draft lacked (JIS/KS bottom rows, half-height or left F-keys, split or half-height arrows, left nav block, detached numpad, vertical Enter); a translucent case finish and a battery-tube side profile (found in the Apple pass)."
+}

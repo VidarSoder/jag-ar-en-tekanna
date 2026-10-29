@@ -1,0 +1,65 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-powerbook-140-170",
+ "name": "Apple PowerBook 140 / 170",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "PowerBook 140 / 170",
+  "year": 1991
+ },
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "standard",
+  "integration": "laptop"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "lid",
+   "role": "lid",
+   "attachment": {
+    "to": "main",
+    "kind": "hinged",
+    "openDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-powerbook-140",
+  "functionRow": "none"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "trackball",
+    "diameterMm": null
+   },
+   {
+    "kind": "button",
+    "count": 2
+   }
+  ],
+  "screens": [
+   {
+    "body": "lid",
+    "kind": "lcd",
+    "place": "lid"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: the same keys-back, trackball-front deck in a larger case. Draft could not say: hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; several screens, or screens on another piece (lid, fold-up panel, dock); integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

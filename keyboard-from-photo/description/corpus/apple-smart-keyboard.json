@@ -1,0 +1,67 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-smart-keyboard",
+ "name": "Apple Smart Keyboard (iPad Pro, 2015)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Smart Keyboard",
+  "year": 2015
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "chiclet",
+  "integration": "tablet-cover"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main",
+   "shell": {
+    "material": "fabric",
+    "rigidity": "foldable"
+   }
+  },
+  {
+   "id": "fold",
+   "role": "cover",
+   "attachment": {
+    "to": "main",
+    "kind": "hinged",
+    "openDeg": null
+   }
+  },
+  {
+   "id": "tablet",
+   "role": "tablet",
+   "attachment": {
+    "to": "fold",
+    "kind": "magnetic"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-smart-keyboard",
+  "functionRow": "none"
+ },
+ "keycaps": {
+  "material": "fabric",
+  "construction": "covered-sheet"
+ },
+ "features": {
+  "connector": {
+   "type": "smart-connector"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: keys sealed under one woven fabric cover, a cover that folds into a stand, magnetic Smart Connector contacts. Draft could not say: more than two pieces, or pieces other than left/right halves; hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; cap construction (two-piece cover, relegendable, display, moulded sheet, typewriter rim); flexible, foldable or rollable bodies; integration in another device (laptop, computer, tablet cover, handheld, machine); several connectors, hub and pass-through ports, ADB, Lightning, Smart Connector (found in the Apple pass); keys under one continuous fabric cover (found in the Apple pass)."
+}

@@ -1,0 +1,84 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-magic-keyboard-a1644-sv",
+ "name": "Apple Magic Keyboard A1644, Swedish",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Magic Keyboard",
+  "variant": "A1644 Swedish",
+  "year": 2015
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "chiclet"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "catalog:apple-a1644-iso",
+  "functionRow": "half-height",
+  "bottomRow": "apple",
+  "arrows": "t-half-height-up-down",
+  "enter": "iso-narrow",
+  "leftShift": "iso"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "E00",
+   "legend": {
+    "main": "§",
+    "shift": "°"
+   }
+  },
+  {
+   "iso": "B00",
+   "legend": {
+    "main": "<",
+    "shift": ">"
+   }
+  }
+ ],
+ "keycaps": {
+  "profile": "chiclet",
+  "legends": {
+   "language": "sv-SE",
+   "os": "mac"
+  }
+ },
+ "switches": {
+  "family": "scissor"
+ },
+ "case": {
+  "material": "aluminium",
+  "sideProfile": "wedge",
+  "keyExposure": "framed"
+ },
+ "features": {
+  "connector": {
+   "type": "lightning",
+   "edge": "back"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys": {
+   "source": "assumed",
+   "confidence": 0.6,
+   "note": "Apple Swedish ISO: § ° at E00 (left of 1) and < > at B00 beside a short left Shift; from general knowledge, to be checked on a photo"
+  },
+  "/layout/arrows": {
+   "source": "assumed",
+   "confidence": 0.5
+  }
+ },
+ "notes": "Stresses: a low flat wedge with no tube, larger scissor keys, a Lightning port, Swedish ISO keys. Draft could not say: changing a few keys of a named layout without listing every key (patch); several connectors, hub and pass-through ports, ADB, Lightning, Smart Connector (found in the Apple pass); Apple's narrow ISO Return as a named shape (found in the Apple pass); Apple's chiclet bottom row (fn/globe, control, option, command) as a named variant (found in the Apple pass); full-height left/right with half-height up/down arrows (found in the Apple pass)."
+}

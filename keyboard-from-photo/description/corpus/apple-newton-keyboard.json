@@ -1,0 +1,39 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-newton-keyboard",
+ "name": "Apple Newton Keyboard",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Newton Keyboard",
+  "year": 1994
+ },
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-newton-keyboard",
+  "pitchMm": {
+   "x": null,
+   "y": null
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/layout/pitchMm": {
+   "source": "assumed",
+   "note": "reduced key pitch, not sourced"
+  }
+ },
+ "notes": "Stresses: a small travel keyboard for the MessagePad with keys below full pitch. Draft could not say: a key pitch known to differ from 19.05 mm but not sourced (null pitch; found in the Apple pass)."
+}

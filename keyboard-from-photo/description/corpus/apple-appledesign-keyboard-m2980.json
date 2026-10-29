@@ -1,0 +1,62 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-appledesign-keyboard-m2980",
+ "name": "AppleDesign Keyboard M2980",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "AppleDesign Keyboard",
+  "variant": "M2980",
+  "year": 1994
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "blocks": [
+   "alpha",
+   "number-row",
+   "function-row",
+   "nav-cluster",
+   "arrows",
+   "numpad",
+   "system"
+  ]
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-m2980"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "id": "power",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   },
+   "role": "system",
+   "legend": {
+    "glyphs": [
+     {
+      "icon": "triangle-left"
+     }
+    ]
+   }
+  }
+ ],
+ "features": {
+  "connector": {
+   "type": "adb"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: an ADB board with an F-row and a power key. Draft could not say: pictogram legends."
+}

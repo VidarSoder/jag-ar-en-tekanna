@@ -1,0 +1,48 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-iigs",
+ "name": "Apple IIgs keyboard",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Apple IIgs keyboard",
+  "year": 1986
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "blocks": [
+   "alpha",
+   "number-row",
+   "arrows",
+   "numpad"
+  ]
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-iigs",
+  "functionRow": "none",
+  "numpad": "separate"
+ },
+ "keycaps": {
+  "legends": {
+   "language": "en-US",
+   "os": "mac"
+  }
+ },
+ "features": {
+  "connector": {
+   "type": "adb"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a separate keyboard on the Apple Desktop Bus with a keypad and Apple-pictogram modifiers. Draft could not say: pictogram legends; several connectors, hub and pass-through ports, ADB, Lightning, Smart Connector (found in the Apple pass)."
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-magic-keyboard-numpad-a1843",
+ "name": "Apple Magic Keyboard with Numeric Keypad A1843",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Magic Keyboard with Numeric Keypad",
+  "variant": "A1843",
+  "year": 2017
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "chiclet"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-a1843",
+  "functionRow": "half-height",
+  "numpad": "integrated"
+ },
+ "case": {
+  "material": "aluminium",
+  "sideProfile": "wedge",
+  "keyExposure": "framed"
+ },
+ "features": {
+  "connector": {
+   "type": "lightning",
+   "edge": "back"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: the full-size Magic Keyboard: nav cluster with fn, keypad, Lightning. Draft could not say: several connectors, hub and pass-through ports, ADB, Lightning, Smart Connector (found in the Apple pass). The 2024 USB-C version keeps the design; only the port changes (connector usb-c), so it has no record of its own."
+}

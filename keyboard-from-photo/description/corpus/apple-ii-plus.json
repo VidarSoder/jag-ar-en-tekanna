@@ -1,0 +1,39 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-ii-plus",
+ "name": "Apple II / II+ (built-in keyboard)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Apple II / II+",
+  "year": 1977
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "integration": "computer"
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:apple-ii-plus",
+  "arrows": "in-row",
+  "functionRow": "none",
+  "numpad": "none"
+ },
+ "case": {
+  "integrates": [
+   "computer",
+   "power-supply"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: the computer's own case; upper-case legends, RESET and REPT keys, only left and right arrows. Draft could not say: a layout standard of its own ('other'); what the case integrates (computer, drive, printer, card reader); integration in another device (laptop, computer, tablet cover, handheld, machine). The II and II+ share one keyboard design."
+}

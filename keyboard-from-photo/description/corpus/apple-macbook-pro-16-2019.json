@@ -1,0 +1,95 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-macbook-pro-16-2019",
+ "name": "Apple MacBook Pro 16-inch (2019)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "MacBook Pro 16-inch",
+  "year": 2019
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "chiclet",
+  "integration": "laptop"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main",
+   "shell": {
+    "material": "aluminium",
+    "keyExposure": "framed"
+   }
+  },
+  {
+   "id": "lid",
+   "role": "lid",
+   "attachment": {
+    "to": "main",
+    "kind": "hinged",
+    "openDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-macbook-pro-16-2019",
+  "functionRow": "none",
+  "bottomRow": "apple",
+  "arrows": "inverted-t-half-height"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "id": "esc",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   },
+   "role": "modifier",
+   "legend": {
+    "main": "esc"
+   }
+  },
+  {
+   "id": "touch-id",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   },
+   "sensor": "fingerprint",
+   "role": "system"
+  }
+ ],
+ "switches": {
+  "family": "scissor"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "touch-bar"
+   },
+   {
+    "kind": "touchpad"
+   }
+  ],
+  "screens": [
+   {
+    "body": "lid",
+    "kind": "lcd",
+    "place": "lid"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: scissor keys back, a physical Esc key beside the Touch Bar, a separate Touch ID key, half-height arrows in an inverted T. Draft could not say: hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; a sensor in a key (Touch ID); layout variant values the draft lacked (JIS/KS bottom rows, half-height or left F-keys, split or half-height arrows, left nav block, detached numpad, vertical Enter); control kinds the draft lacked (dial, joystick, thumbstick, d-pad, scroll wheel, touch strip, lever, toggle, fingerprint reader); several screens, or screens on another piece (lid, fold-up panel, dock); integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

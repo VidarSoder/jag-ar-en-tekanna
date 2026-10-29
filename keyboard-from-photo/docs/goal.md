@@ -28,6 +28,10 @@ later change is measured against.
      Zoom98, Razer BlackWidow / Huntsman, Kinesis Advantage, Qwertykeys QK65/75/80, SteelSeries
      Apex Pro, ASUS ROG Strix Scope, Lofree Flow, Corne, Epomaker TH80, ZSA Moonlander / Voyager,
      Lily58, Wobkey Crush80.
+   - *Apple, all of it (the owner's addition, 2026-10-29):* every distinct Apple keyboard design,
+     desktop and laptop, from the Apple II and the first Macintosh keyboards through the Extended,
+     Adjustable, Pro, aluminium and Magic Keyboards, PowerBook, iBook, MacBook, MacBook Air and
+     MacBook Pro, to the iPad keyboards; Swedish (ISO) Apple layouts wherever a photo exists.
    Where no openly licensed photo of a named board exists, the owner is asked for one (below);
    it is never left out quietly. A coverage list shows which named boards have gold and which
    are still missing.

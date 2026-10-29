@@ -426,14 +426,14 @@
           "additionalProperties": false,
           "description": "Size of 1u. Default 19.05 x 19.05 mm (MX spacing, ergogen 'U'); Kailh Choc v1 boards often use 18 x 17 mm (ergogen 'cx'/'cy'); some boards use 19.00 mm (ergogen 'u'); chiclet and vintage boards differ.",
           "properties": {
-            "x": { "type": "number", "minimum": 5, "maximum": 80, "default": 19.05, "description": "Horizontal pitch in mm." },
-            "y": { "type": "number", "minimum": 5, "maximum": 80, "default": 19.05, "description": "Vertical pitch in mm." }
+            "x": { "type": ["number", "null"], "minimum": 5, "maximum": 80, "default": 19.05, "description": "Horizontal pitch in mm; null when it is known to differ from 19.05 mm but not by how much (PowerBook Duo, phone keyboards)." },
+            "y": { "type": ["number", "null"], "minimum": 5, "maximum": 80, "default": 19.05, "description": "Vertical pitch in mm; null when unknown." }
           }
         },
         "enter": {
           "type": "string",
-          "enum": ["ansi", "iso", "big-ass", "1u", "vertical", "other", "none", "unknown"],
-          "description": "Enter key shape. ansi: 2.25u x 1u horizontal. iso: inverted L, 1.5u top / 1.25u bottom, 2u tall (KLE: w 1.25 h 2 + w2 1.5 h2 1 at x2 -0.25). big-ass: reversed L, 1.5u x 2u + 2.25u bottom (KLE preset 'ANSI 104 (big-ass enter)': w 1.5 h 2 w2 2.25 h2 1 x2 -0.75 y2 1). 1u: an ordinary key (ortho/ergo). vertical: a 1u x 2u key (numpad-style, some terminals). other: any other shape (give it in keys[]). none: no Enter key."
+          "enum": ["ansi", "iso", "iso-narrow", "big-ass", "1u", "vertical", "other", "none", "unknown"],
+          "description": "Enter key shape. ansi: 2.25u x 1u horizontal. iso: inverted L, 1.5u top / 1.25u bottom, 2u tall (KLE: w 1.25 h 2 + w2 1.5 h2 1 at x2 -0.25). big-ass: reversed L, 1.5u x 2u + 2.25u bottom (KLE preset 'ANSI 104 (big-ass enter)': w 1.5 h 2 w2 2.25 h2 1 x2 -0.75 y2 1). iso-narrow: an inverted L narrower than the standard ISO Enter, as on Apple's ISO chiclet keyboards (sizes in keys[] when sourced). 1u: an ordinary key (ortho/ergo). vertical: a 1u x 2u key (numpad-style, some terminals). other: any other shape (give it in keys[]). none: no Enter key."
         },
         "leftShift": {
           "type": "string",
@@ -452,18 +452,18 @@
         },
         "bottomRow": {
           "type": "string",
-          "enum": ["6.25u", "7u-tsangan", "7u-wkl", "hhkb", "6u", "split-space", "jis", "ks", "grid", "thumb-cluster", "other", "none", "unknown"],
-          "description": "The space-bar row. 6.25u: 1.25u x3 + 6.25u space + 1.25u x4. 7u-tsangan: 1.5/1/1.5 + 7u + 1.5/1/1.5. 7u-wkl: winkeyless, 1.5u + gap + 1.5u + 7u + 1.5u + gap + 1.5u. hhkb: 1.5u gap + 1u + 1.5u + 7u + 1.5u + 1u + 1.5u gap. 6u: 6u space. split-space: two or more space keys (Alice, thumb-shift boards). jis: short space with Muhenkan, Henkan and Kana keys around it. ks: space with Hanja and Han/Yeong keys beside it. grid: 1u keys as on ortholinear boards. thumb-cluster: thumb keys under the alpha block."
+          "enum": ["6.25u", "7u-tsangan", "7u-wkl", "hhkb", "6u", "split-space", "jis", "ks", "apple", "grid", "thumb-cluster", "other", "none", "unknown"],
+          "description": "The space-bar row. 6.25u: 1.25u x3 + 6.25u space + 1.25u x4. 7u-tsangan: 1.5/1/1.5 + 7u + 1.5/1/1.5. 7u-wkl: winkeyless, 1.5u + gap + 1.5u + 7u + 1.5u + gap + 1.5u. hhkb: 1.5u gap + 1u + 1.5u + 7u + 1.5u + 1u + 1.5u gap. 6u: 6u space. split-space: two or more space keys (Alice, thumb-shift boards). jis: short space with Muhenkan, Henkan and Kana keys around it. ks: space with Hanja and Han/Yeong keys beside it. apple: Apple's chiclet row, fn (globe), control, option, wider command, long space, command, option, then the arrows. grid: 1u keys as on ortholinear boards. thumb-cluster: thumb keys under the alpha block."
         },
         "functionRow": {
           "type": "string",
-          "enum": ["gapped", "flush", "half-height", "left-block", "right-block", "top-and-left", "none", "unknown"],
-          "description": "gapped: an F-row separated from the number row by a visible gap, usually in groups of four. flush: directly above the number row with no gap. half-height: short F-keys (laptops, Kinesis Advantage's rubber keys). left-block: F-keys in two columns left of the alphas (IBM PC/XT, early terminals). right-block: F-keys in a column right of the alphas (Commodore 64). top-and-left: both (Model F 122 style, Northgate OmniKey). none."
+          "enum": ["gapped", "flush", "half-height", "left-block", "right-block", "top-and-left", "detached", "none", "unknown"],
+          "description": "gapped: an F-row separated from the number row by a visible gap, usually in groups of four. flush: directly above the number row with no gap. half-height: short F-keys (laptops, Kinesis Advantage's rubber keys). left-block: F-keys in two columns left of the alphas (IBM PC/XT, early terminals). right-block: F-keys in a column right of the alphas (Commodore 64). top-and-left: both (Model F 122 style, Northgate OmniKey). detached: on a separate body (Apple Adjustable Keyboard's keypad, Magic Keyboard Folio's detachable row). none."
         },
         "arrows": {
           "type": "string",
-          "enum": ["inverted-t", "inverted-t-dropped", "inverted-t-half-height", "in-row", "split", "cross", "line", "layer", "unknown"],
-          "description": "inverted-t: four arrows in an inverted T in their own block. inverted-t-dropped: pushed against the alphas and dropped (75/65). inverted-t-half-height: half-height up/down keys (MacBook). in-row: arrows replace keys within the bottom rows. split: arrows shared between the halves (Kinesis Advantage: left/right on the left, up/down on the right). cross: a plus or diamond shape (some vintage boards). line: four in a row. layer: no dedicated arrow keys."
+          "enum": ["inverted-t", "inverted-t-dropped", "inverted-t-half-height", "t-half-height-up-down", "in-row", "split", "cross", "line", "layer", "unknown"],
+          "description": "inverted-t: four arrows in an inverted T in their own block. inverted-t-dropped: pushed against the alphas and dropped (75/65). inverted-t-half-height: all four arrows half-height, up and down sharing one row (most MacBooks). t-half-height-up-down: full-height left and right, half-height up and down between them (12-inch MacBook, 2016-2019 butterfly MacBook Pro). in-row: arrows replace keys within the bottom rows. split: arrows shared between the halves (Kinesis Advantage: left/right on the left, up/down on the right). cross: a plus or diamond shape (some vintage boards). line: four in a row. layer: no dedicated arrow keys."
         },
         "navCluster": {
           "type": "string",
@@ -655,13 +655,13 @@
     },
     "capMaterial": {
       "type": "string",
-      "enum": ["abs", "pbt", "pom", "pc", "pmma", "resin", "metal", "silicone", "rubber", "wood", "ceramic", "glass", "other", "unknown"],
-      "description": "Cap material. abs: smooth, shines with wear, yellows; pbt: matte, grainy; pom: slippery; pc: clear; pmma: acrylic; resin: artisan or cast caps; metal; silicone/rubber: moulded keys; wood, ceramic, glass: artisan or novelty."
+      "enum": ["abs", "pbt", "pom", "pc", "pmma", "resin", "metal", "silicone", "rubber", "fabric", "wood", "ceramic", "glass", "other", "unknown"],
+      "description": "Cap material. abs: smooth, shines with wear, yellows; pbt: matte, grainy; pom: slippery; pc: clear; pmma: acrylic; resin: artisan or cast caps; metal; silicone/rubber: moulded keys; fabric: keys under a woven cover (Apple Smart Keyboard); wood, ceramic, glass: artisan or novelty."
     },
     "capConstruction": {
       "type": "string",
-      "enum": ["one-piece", "two-piece-cover", "relegendable", "display", "moulded-sheet", "printed-surface", "typewriter-rim", "unknown"],
-      "description": "one-piece: an ordinary cap. two-piece-cover: a stem base with a detachable printed cover (IBM Model F/M, beam spring). relegendable: a clear cover over a paper insert (POS keyboards). display: a screen under a clear cap (Optimus Maximus, Stream Deck). moulded-sheet: all keys moulded in one rubber or silicone sheet (ZX Spectrum, roll-up keyboards). printed-surface: keys printed on a flat surface (flat membrane, touch). typewriter-rim: a round legend insert in a metal rim."
+      "enum": ["one-piece", "two-piece-cover", "relegendable", "display", "moulded-sheet", "covered-sheet", "printed-surface", "typewriter-rim", "unknown"],
+      "description": "one-piece: an ordinary cap. two-piece-cover: a stem base with a detachable printed cover (IBM Model F/M, beam spring). relegendable: a clear cover over a paper insert (POS keyboards). display: a screen under a clear cap (Optimus Maximus, Stream Deck). moulded-sheet: all keys moulded in one rubber or silicone sheet (ZX Spectrum, roll-up keyboards). covered-sheet: separate key mechanisms under one continuous fabric or film cover (Apple Smart Keyboard). printed-surface: keys printed on a flat surface (flat membrane, touch). typewriter-rim: a round legend insert in a metal rim."
     },
     "profileGeometry": {
       "type": "object",
@@ -853,7 +853,7 @@
         },
         "finish": {
           "type": "string",
-          "enum": ["anodised", "e-coated", "cerakote", "powder-coated", "painted", "polished", "brushed", "bead-blasted", "raw", "matte", "glossy", "frosted", "clear", "textured", "oiled", "unknown"],
+          "enum": ["anodised", "e-coated", "cerakote", "powder-coated", "painted", "polished", "brushed", "bead-blasted", "raw", "matte", "glossy", "frosted", "clear", "translucent", "textured", "oiled", "unknown"],
           "description": "Surface finish as seen (drives the render material)."
         },
         "colour": { "$ref": "#/$defs/colour", "description": "Main colour as seen (top case)." },
@@ -914,8 +914,8 @@
         },
         "sideProfile": {
           "type": "string",
-          "enum": ["flat", "wedge", "stepped", "curved", "bowl", "dome", "custom", "unknown"],
-          "description": "Shape seen from the side: flat (constant height), wedge (thicker at the back: Model M, Zoom75), stepped (terraces), curved (Microsoft Natural's raised middle, Apple Extended), bowl (a dish holding key wells: Kinesis Advantage), dome (CharaChorder halves), custom (see sideProfileMm)."
+          "enum": ["flat", "wedge", "tube-back", "stepped", "curved", "bowl", "dome", "custom", "unknown"],
+          "description": "Shape seen from the side: flat (constant height), wedge (thicker at the back: Model M, Zoom75), tube-back (a thin wedge ending in a cylinder along the back edge: Apple Wireless Keyboard's battery tube), stepped (terraces), curved (Microsoft Natural's raised middle, Apple Extended), bowl (a dish holding key wells: Kinesis Advantage), dome (CharaChorder halves), custom (see sideProfileMm)."
         },
         "sideProfileMm": {
           "type": "array",
@@ -1003,6 +1003,18 @@
         "place": { "type": "string", "enum": ["inset", "raised", "under-cover", "lid", "fold-up", "unknown"], "description": "inset in the top case, raised on a stand, under a clear cover, in a laptop lid, or a fold-up panel (Logitech G19)." }
       }
     },
+    "connector": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A cable exit or port on the case.",
+      "properties": {
+        "type": { "type": "string", "enum": ["usb-c", "usb-micro", "usb-mini", "usb-a", "lightning", "fixed-cable", "sdl", "ps2", "din", "adb", "rj", "wireless-only", "trrs", "smart-connector", "internal", "proprietary", "unknown"], "description": "internal: wired inside a laptop or computer. rj: modular RJ plug (terminals, Sun, early Macintosh). adb: Apple Desktop Bus (mini-DIN). usb-a: a USB-A socket (hub ports). smart-connector: Apple's magnetic contacts for iPad keyboards." },
+        "role": { "type": "string", "enum": ["host", "hub-port", "pass-through"], "description": "host: goes to the computer (default). hub-port: a port for other devices (Apple A1243). pass-through: chains another device (ADB keyboards' second port)." },
+        "body": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "The body it is on; default 'main'." },
+        "edge": { "type": "string", "enum": ["back", "left", "right", "front", "bottom"] },
+        "offset": { "type": "string", "enum": ["left", "center", "right"] }
+      }
+    },
     "features": {
       "type": "object",
       "additionalProperties": false,
@@ -1033,14 +1045,11 @@
             }
           }
         },
-        "connector": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "type": { "type": "string", "enum": ["usb-c", "usb-micro", "usb-mini", "fixed-cable", "sdl", "ps2", "din", "rj", "wireless-only", "trrs", "internal", "proprietary", "unknown"], "description": "internal: wired inside a laptop or computer. rj: modular RJ plug (terminals, Sun)." },
-            "edge": { "type": "string", "enum": ["back", "left", "right", "front", "bottom"] },
-            "offset": { "type": "string", "enum": ["left", "center", "right"] }
-          }
+        "connector": { "$ref": "#/$defs/connector", "description": "The main cable or port." },
+        "connectors": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/connector" },
+          "description": "Every cable and port when there is more than one (ADB keyboards with a port on each side, USB keyboards with hub ports)."
         },
         "feet": {
           "type": "object",

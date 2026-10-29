@@ -4,7 +4,7 @@ How to describe and categorise a physical keyboard so that (a) gold photos can b
 checked answers, (b) a reader (segmentation + parametric fit) can output a description, and
 (c) a builder can make a convincing 3D keyboard from it. The schema is
 `description/keyboard-1.schema.json`; six example instances are in `description/examples/`, and a
-stress-test corpus of 136 real keyboards is in `description/corpus/`.
+stress-test corpus of 184 real keyboards (53 of them Apple) is in `description/corpus/`.
 
 **Revised 2026-10-29** after the owner asked that the schema hold every keyboard that exists: the
 draft was tried against the corpus, and what it could not say was added (section 13). Sections 0-12
@@ -564,6 +564,51 @@ provenance pointers).
 - `flexible-shape`: how a roll-up or fabric keyboard happens to lie.
 - `visible-internals`: PCB, plate and switches through clear or open cases.
 - `cable-routing` and `wear` (shine, worn legends, yellowing gradients).
+
+### Apple pass (follow-up, same day)
+
+The owner asked for every Apple keyboard design. 48 records were added (53 Apple records in all,
+category `apple` in the corpus README): the Apple II/II+, IIe, IIe Platinum, IIc, IIgs, III and
+Lisa; the Macintosh M0110 and M0120 keypad, M0110A, M0116, M0118 (ISO), M0115, M1242 Adjustable,
+M2980, M2452, M7803, A1048, A1243, A1242, A1016, A1255, A1314, A1644, A1843 and A2449; the
+PowerBook 100, 140/170, Duo, 500, G3, G4 Titanium and Aluminium, both iBooks, the polycarbonate
+MacBook, the 2008 and 2010 MacBook Air, the unibody MacBook Pro, the 12-inch MacBook, the 16-inch
+MacBook Pro 2019, the M1 and M2 MacBook Air; the Smart Keyboard, Smart Keyboard Folio, Magic
+Keyboard for iPad Pro M4, Magic Keyboard Folio and the Newton keyboard. The 2024 USB-C Magic
+Keyboards keep their designs (only the port changes) and are noted in the A1843 and A2449 records,
+not recorded twice. Swedish ISO is recorded where it changes the keys (A1243, A1255, A1644, A2449,
+unibody MacBook Pro, MacBook Air M2, M0118): § ° at E00, < > at B00 beside a short left Shift,
+the narrow Return, all as patches on the catalogue layout, provenance `assumed` until a photo
+checks them. One fact differs from the request: the full-height function row came with the 2022
+M2 Air; the M1 Air is recorded with half-height F-keys (provenance note).
+
+What Apple stressed, and what the first revision could not say (gap codes R1-R8, now added):
+
+- **Ports** (R1): `features.connectors[]` lists every cable and port with a `role` (host,
+  hub-port, pass-through) and a body; types `adb`, `lightning`, `usb-a`, `smart-connector`.
+  ADB keyboards have two ports, the A1048 and A1243 have USB hub ports, the M0120 keypad passes
+  the keyboard through. `features.connector` stays as the main one.
+- **Narrow ISO Return** (R2): `layout.enter: iso-narrow`, Apple's ISO chiclet Return, narrower
+  than the standard ISO Enter (sizes go in keys[] once sourced).
+- **Apple bottom row** (R3): `layout.bottomRow: apple` (fn/globe, control, option, wider
+  command, long space, command, option, arrows).
+- **Detached function row** (R4): `layout.functionRow: detached` (Adjustable Keyboard keypad).
+- **Arrows** (R5): `t-half-height-up-down` (full-height left/right, half-height up/down: 12-inch
+  MacBook, 2016-2019 butterfly MacBook Pro, Magic Keyboard A1644); `inverted-t-half-height` now
+  explicitly means all four half-height.
+- **Fabric keys** (R6): `capMaterial: fabric`, `capConstruction: covered-sheet` (Smart Keyboard).
+- **Case** (R7): `finish: translucent` (iMac G3 keyboard, clamshell iBook); `sideProfile:
+  tube-back` (the Wireless Keyboard's battery tube).
+- **Unknown pitch** (R8): `layout.pitchMm` x/y may be null when the pitch is known to differ from
+  19.05 mm but no source gives it (PowerBook Duo, Newton keyboard; BigKeys and the BlackBerry
+  record now use null instead of a placeholder).
+
+Already expressible and used heavily: laptop lids and tablet covers as bodies, Touch ID keys
+(`sensor`), pictogram legends (`icon`: open and solid Apple, command, globe, power triangle),
+trackballs and trackpads as controls, the Lisa's slide-out reference card as a body with a
+`slide` attachment, the IIc's layout switch as a toggle control, the clear and titanium cases.
+`validate.py` also checks connector bodies; `invalid/` gained a connector on an unknown body (14
+invalid instances in all).
 
 Data gaps are not schema gaps: many corpus values are null (tent angles, curvature, pitches of
 BigKeys and phone keyboards, control sizes) because no source was found; the fields exist.

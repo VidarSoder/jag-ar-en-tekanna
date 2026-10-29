@@ -1,0 +1,57 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-keyboard-m0118-iso",
+ "name": "Apple Keyboard M0118 (ISO, international)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Apple Keyboard",
+  "variant": "M0118"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "catalog:apple-m0118",
+  "enter": "iso",
+  "leftShift": "iso",
+  "functionRow": "none"
+ },
+ "keycaps": {
+  "legends": {
+   "language": "sv-SE",
+   "os": "mac"
+  }
+ },
+ "features": {
+  "connectors": [
+   {
+    "type": "adb",
+    "role": "host"
+   },
+   {
+    "type": "adb",
+    "role": "pass-through"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keycaps/legends/language": {
+   "source": "assumed",
+   "confidence": 0.3,
+   "note": "the Swedish variant is recorded as the owner's priority; its existence and legends are not checked"
+  }
+ },
+ "notes": "Stresses: the international ISO version of the ADB keyboard: ISO Return and the extra key beside a short left Shift. Draft could not say: several connectors, hub and pass-through ports, ADB, Lightning, Smart Connector (found in the Apple pass)."
+}

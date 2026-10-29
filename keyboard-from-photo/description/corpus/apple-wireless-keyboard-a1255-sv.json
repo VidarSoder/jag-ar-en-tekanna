@@ -1,0 +1,81 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-wireless-keyboard-a1255-sv",
+ "name": "Apple Wireless Keyboard A1255 (3 x AA), Swedish",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Apple Wireless Keyboard",
+  "variant": "A1255 Swedish",
+  "year": 2007
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "chiclet"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "catalog:apple-a1255-iso",
+  "functionRow": "half-height",
+  "bottomRow": "apple",
+  "enter": "iso-narrow",
+  "leftShift": "iso"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "E00",
+   "legend": {
+    "main": "§",
+    "shift": "°"
+   }
+  },
+  {
+   "iso": "B00",
+   "legend": {
+    "main": "<",
+    "shift": ">"
+   }
+  }
+ ],
+ "keycaps": {
+  "profile": "chiclet",
+  "legends": {
+   "language": "sv-SE",
+   "os": "mac"
+  }
+ },
+ "case": {
+  "material": "aluminium",
+  "sideProfile": "tube-back",
+  "keyExposure": "framed"
+ },
+ "features": {
+  "connector": {
+   "type": "wireless-only"
+  },
+  "controls": [
+   {
+    "kind": "button",
+    "label": "power, on the right end of the tube"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys": {
+   "source": "assumed",
+   "confidence": 0.6,
+   "note": "Apple Swedish ISO: § ° at E00 (left of 1) and < > at B00 beside a short left Shift; from general knowledge, to be checked on a photo"
+  }
+ },
+ "notes": "Stresses: a thin aluminium wedge ending in a battery tube, a power button on the side, the Apple bottom row, Swedish ISO keys. Draft could not say: changing a few keys of a named layout without listing every key (patch); controls with a size, a count or on another piece; Apple's narrow ISO Return as a named shape (found in the Apple pass); Apple's chiclet bottom row (fn/globe, control, option, command) as a named variant (found in the Apple pass); a translucent case finish and a battery-tube side profile (found in the Apple pass)."
+}

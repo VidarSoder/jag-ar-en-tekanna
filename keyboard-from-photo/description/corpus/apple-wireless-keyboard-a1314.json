@@ -1,0 +1,42 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-wireless-keyboard-a1314",
+ "name": "Apple Wireless Keyboard A1314 (2 x AA)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Apple Wireless Keyboard",
+  "variant": "A1314",
+  "year": 2009
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "chiclet"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-a1314",
+  "functionRow": "half-height",
+  "bottomRow": "apple"
+ },
+ "case": {
+  "material": "aluminium",
+  "sideProfile": "tube-back",
+  "keyExposure": "framed"
+ },
+ "features": {
+  "connector": {
+   "type": "wireless-only"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: the A1255 design with a shorter battery tube and new F-key pictograms. Draft could not say: Apple's chiclet bottom row (fn/globe, control, option, command) as a named variant (found in the Apple pass); a translucent case finish and a battery-tube side profile (found in the Apple pass)."
+}

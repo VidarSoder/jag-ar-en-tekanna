@@ -1,0 +1,43 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-macintosh-plus-m0110a",
+ "name": "Apple Macintosh Plus keyboard M0110A",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Macintosh Plus Keyboard",
+  "variant": "M0110A",
+  "year": 1986
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "blocks": [
+   "alpha",
+   "number-row",
+   "arrows",
+   "numpad"
+  ]
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:apple-m0110a",
+  "functionRow": "none",
+  "numpad": "integrated"
+ },
+ "features": {
+  "connector": {
+   "type": "rj"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: the M0110 grown to include a keypad and arrow keys in one case. Draft could not say: a layout standard of its own ('other')."
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-lisa",
+ "name": "Apple Lisa keyboard",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Lisa keyboard",
+  "year": 1983
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "standard"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "card",
+   "role": "other",
+   "name": "pull-out reference card",
+   "attachment": {
+    "to": "main",
+    "kind": "slide"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:apple-lisa",
+  "numpad": "separate"
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/bodies/1": {
+   "source": "assumed",
+   "confidence": 0.5,
+   "note": "pull-out reference card from general knowledge"
+  }
+ },
+ "notes": "Stresses: a separate keyboard with a keypad and a pull-out reference card in a slide under the keys. Draft could not say: more than two pieces, or pieces other than left/right halves; hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet."
+}

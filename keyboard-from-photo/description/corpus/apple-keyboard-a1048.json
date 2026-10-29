@@ -1,0 +1,66 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-keyboard-a1048",
+ "name": "Apple Keyboard A1048 (white, clear shell)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Apple Keyboard",
+  "variant": "A1048",
+  "year": 2003
+ },
+ "form": {
+  "size": "full-plus",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "blocks": [
+   "alpha",
+   "number-row",
+   "function-row",
+   "function-extra",
+   "nav-cluster",
+   "arrows",
+   "numpad",
+   "media"
+  ]
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-a1048"
+ },
+ "case": {
+  "material": "acrylic",
+  "finish": "clear"
+ },
+ "features": {
+  "connectors": [
+   {
+    "type": "fixed-cable",
+    "role": "host"
+   },
+   {
+    "type": "usb-a",
+    "role": "hub-port"
+   },
+   {
+    "type": "usb-a",
+    "role": "hub-port"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/features/connectors": {
+   "source": "assumed",
+   "confidence": 0.5
+  }
+ },
+ "notes": "Stresses: white keys in a clear shell, with USB hub ports. Draft could not say: several connectors, hub and pass-through ports, ADB, Lightning, Smart Connector (found in the Apple pass)."
+}

@@ -1,0 +1,63 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-extended-keyboard-m0115",
+ "name": "Apple Extended Keyboard M0115",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Apple Extended Keyboard",
+  "variant": "M0115",
+  "year": 1987
+ },
+ "form": {
+  "size": "full-plus",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "blocks": [
+   "alpha",
+   "number-row",
+   "function-row",
+   "function-extra",
+   "nav-cluster",
+   "arrows",
+   "numpad"
+  ]
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-m0115",
+  "functionRow": "gapped"
+ },
+ "switches": {
+  "family": "alps"
+ },
+ "features": {
+  "connectors": [
+   {
+    "type": "adb",
+    "role": "host",
+    "edge": "left"
+   },
+   {
+    "type": "adb",
+    "role": "pass-through",
+    "edge": "right"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/features/connectors": {
+   "source": "assumed",
+   "confidence": 0.5
+  }
+ },
+ "notes": "Stresses: a full-size ADB board with F1-F15 and an ADB port on each side. Draft could not say: a size class beyond 100% or below 40%, or blocks the size class does not imply (left F-block, F13-F24, macro column); several connectors, hub and pass-through ports, ADB, Lightning, Smart Connector (found in the Apple pass)."
+}

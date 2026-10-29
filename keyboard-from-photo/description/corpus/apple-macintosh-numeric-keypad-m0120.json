@@ -1,0 +1,47 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-macintosh-numeric-keypad-m0120",
+ "name": "Apple Macintosh Numeric Keypad M0120",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Macintosh Numeric Keypad",
+  "variant": "M0120",
+  "year": 1984
+ },
+ "form": {
+  "size": "numpad",
+  "arrangement": "ortholinear",
+  "split": "unibody",
+  "height": "standard",
+  "blocks": [
+   "numpad",
+   "arrows"
+  ]
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:apple-m0120",
+  "numpad": "separate"
+ },
+ "features": {
+  "connectors": [
+   {
+    "type": "rj",
+    "role": "host"
+   },
+   {
+    "type": "rj",
+    "role": "pass-through"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: a stand-alone keypad with arrow keys that sits between the Mac and the M0110: one cable in, one keyboard cable passed through. Draft could not say: several connectors, hub and pass-through ports, ADB, Lightning, Smart Connector (found in the Apple pass)."
+}

@@ -1,0 +1,78 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-iie",
+ "name": "Apple IIe (built-in keyboard)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Apple IIe",
+  "year": 1983
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "integration": "computer"
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:apple-iie",
+  "arrows": "line",
+  "functionRow": "none",
+  "numpad": "none"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "id": "open-apple",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   },
+   "role": "modifier",
+   "legend": {
+    "glyphs": [
+     {
+      "icon": "apple-outline"
+     }
+    ]
+   }
+  },
+  {
+   "id": "solid-apple",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   },
+   "role": "modifier",
+   "legend": {
+    "glyphs": [
+     {
+      "icon": "apple-solid"
+     }
+    ]
+   }
+  }
+ ],
+ "case": {
+  "integrates": [
+   "computer",
+   "power-supply"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys": {
+   "source": "assumed",
+   "note": "Apple's modifier pictograms (open and solid Apple, cloverleaf command) are icons, not text; places unknown here"
+  }
+ },
+ "notes": "Stresses: Open Apple and Solid Apple modifier keys with pictogram legends, four arrows in one row, the computer in the case. Draft could not say: pictogram legends; a layout standard of its own ('other'); what the case integrates (computer, drive, printer, card reader); integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

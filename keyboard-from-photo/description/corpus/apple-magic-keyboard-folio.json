@@ -1,0 +1,67 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-magic-keyboard-folio",
+ "name": "Apple Magic Keyboard Folio (iPad 10th generation)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Magic Keyboard Folio",
+  "year": 2022
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "chiclet",
+  "integration": "tablet-cover"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main"
+  },
+  {
+   "id": "back",
+   "role": "cover",
+   "name": "back panel with kickstand",
+   "attachment": {
+    "to": "main",
+    "kind": "magnetic"
+   }
+  },
+  {
+   "id": "tablet",
+   "role": "tablet",
+   "attachment": {
+    "to": "back",
+    "kind": "magnetic"
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-magic-keyboard-folio",
+  "functionRow": "flush"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "touchpad"
+   }
+  ],
+  "connector": {
+   "type": "smart-connector"
+  },
+  "feet": {
+   "kind": "kickstand"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: two pieces: a keyboard with a function row that detaches magnetically from a back panel with a kickstand. Draft could not say: more than two pieces, or pieces other than left/right halves; hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; integration in another device (laptop, computer, tablet cover, handheld, machine); several connectors, hub and pass-through ports, ADB, Lightning, Smart Connector (found in the Apple pass)."
+}

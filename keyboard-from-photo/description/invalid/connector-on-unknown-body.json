@@ -1,0 +1,24 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "chiclet"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "catalog:apple-a1243-iso"
+ },
+ "features": {
+  "connectors": [
+   {
+    "type": "usb-a",
+    "role": "hub-port",
+    "body": "numpad"
+   }
+  ]
+ },
+ "notes": "Must be rejected: cross-field: a connector on a body that does not exist."
+}

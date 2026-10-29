@@ -1,0 +1,72 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-macbook-polycarbonate",
+ "name": "Apple MacBook (polycarbonate, 2006)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "MacBook",
+  "variant": "polycarbonate",
+  "year": 2006
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "chiclet",
+  "integration": "laptop"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main",
+   "shell": {
+    "material": "polycarbonate",
+    "keyExposure": "framed"
+   }
+  },
+  {
+   "id": "lid",
+   "role": "lid",
+   "attachment": {
+    "to": "main",
+    "kind": "hinged",
+    "openDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "ansi",
+  "ref": "catalog:apple-macbook-2006",
+  "functionRow": "half-height",
+  "bottomRow": "apple"
+ },
+ "keycaps": {
+  "profile": "chiclet"
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "touchpad"
+   },
+   {
+    "kind": "button"
+   }
+  ],
+  "screens": [
+   {
+    "body": "lid",
+    "kind": "lcd",
+    "place": "lid"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: Apple's first chiclet keys, each in its own hole in the top case. Draft could not say: hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; several screens, or screens on another piece (lid, fold-up panel, dock); integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

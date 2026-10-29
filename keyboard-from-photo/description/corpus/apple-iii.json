@@ -1,0 +1,37 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-iii",
+ "name": "Apple III (built-in keyboard)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Apple III",
+  "year": 1980
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "integration": "computer"
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:apple-iii",
+  "numpad": "separate"
+ },
+ "case": {
+  "integrates": [
+   "computer",
+   "storage-drive"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "notes": "Stresses: the computer's case with a keypad beside the keys. Draft could not say: a layout standard of its own ('other'); what the case integrates (computer, drive, printer, card reader); integration in another device (laptop, computer, tablet cover, handheld, machine)."
+}

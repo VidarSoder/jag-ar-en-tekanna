@@ -1,0 +1,63 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-macintosh-m0110",
+ "name": "Apple Macintosh keyboard M0110 (128K/512K)",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "Macintosh Keyboard",
+  "variant": "M0110",
+  "year": 1984
+ },
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "other",
+  "ref": "catalog:apple-m0110",
+  "arrows": "layer",
+  "functionRow": "none",
+  "numpad": "none"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "id": "command",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   },
+   "role": "modifier",
+   "legend": {
+    "glyphs": [
+     {
+      "icon": "command"
+     }
+    ]
+   }
+  }
+ ],
+ "features": {
+  "connector": {
+   "type": "rj",
+   "edge": "front"
+  }
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/features/connector/edge": {
+   "source": "assumed",
+   "confidence": 0.4
+  }
+ },
+ "notes": "Stresses: no arrows, no F-keys, no Esc or Control; cloverleaf command pictogram; a coiled modular (RJ) cord. Draft could not say: pictogram legends; a layout standard of its own ('other')."
+}

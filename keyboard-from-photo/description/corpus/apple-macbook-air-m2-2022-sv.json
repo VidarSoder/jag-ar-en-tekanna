@@ -1,0 +1,125 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-macbook-air-m2-2022-sv",
+ "name": "Apple MacBook Air M2 (2022), Swedish",
+ "detail": "structure",
+ "product": {
+  "productId": null,
+  "maker": "Apple",
+  "model": "MacBook Air",
+  "variant": "M2, Swedish",
+  "year": 2022
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "modular",
+  "height": "chiclet",
+  "integration": "laptop"
+ },
+ "bodies": [
+  {
+   "id": "main",
+   "role": "main",
+   "shell": {
+    "material": "aluminium",
+    "keyExposure": "framed",
+    "sideProfile": "flat"
+   }
+  },
+  {
+   "id": "lid",
+   "role": "lid",
+   "attachment": {
+    "to": "main",
+    "kind": "hinged",
+    "openDeg": null
+   }
+  }
+ ],
+ "layout": {
+  "standard": "iso",
+  "ref": "catalog:apple-macbook-air-m2-iso",
+  "functionRow": "flush",
+  "bottomRow": "apple",
+  "arrows": "inverted-t-half-height",
+  "enter": "iso-narrow",
+  "leftShift": "iso"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "E00",
+   "legend": {
+    "main": "§",
+    "shift": "°"
+   }
+  },
+  {
+   "iso": "B00",
+   "legend": {
+    "main": "<",
+    "shift": ">"
+   }
+  },
+  {
+   "id": "touch-id",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   },
+   "sensor": "fingerprint",
+   "role": "system"
+  },
+  {
+   "id": "fn-globe",
+   "pose": {
+    "xMm": null,
+    "yMm": null
+   },
+   "legend": {
+    "main": "fn",
+    "glyphs": [
+     {
+      "icon": "globe"
+     }
+    ]
+   }
+  }
+ ],
+ "keycaps": {
+  "profile": "chiclet",
+  "legends": {
+   "language": "sv-SE",
+   "os": "mac"
+  }
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "touchpad"
+   }
+  ],
+  "screens": [
+   {
+    "body": "lid",
+    "kind": "lcd",
+    "place": "lid"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "assumed",
+  "confidence": 0.6,
+  "by": "human:corpus",
+  "note": "Structural record written from general knowledge of the product to test keyboard/1; not checked against a photo. Numbers appear only with a cited source; unknown measurements are null."
+ },
+ "provenance": {
+  "/keys": {
+   "source": "assumed",
+   "confidence": 0.6,
+   "note": "Apple Swedish ISO: § ° at E00 (left of 1) and < > at B00 beside a short left Shift; from general knowledge, to be checked on a photo"
+  }
+ },
+ "notes": "Stresses: a full-height function row ending in Touch ID, a flat (not wedge) case, Swedish ISO keys. Draft could not say: hinged, magnetic or detachable joins between pieces; a piece that is a lid, stand, palm rest, key guard, skin, cover or tablet; a sensor in a key (Touch ID); pictogram legends; changing a few keys of a named layout without listing every key (patch); several screens, or screens on another piece (lid, fold-up panel, dock); integration in another device (laptop, computer, tablet cover, handheld, machine); Apple's narrow ISO Return as a named shape (found in the Apple pass); Apple's chiclet bottom row (fn/globe, control, option, command) as a named variant (found in the Apple pass)."
+}

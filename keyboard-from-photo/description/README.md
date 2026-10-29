@@ -15,9 +15,9 @@ description/
 ├── validate.py              checks the schema, examples/, corpus/, invalid/ and keycap-profiles.json
 ├── examples/                six full instances (as a reader or annotator would write them): Keychron Q1 ISO
 │                            (Swedish), HHKB, Logitech G915 TKL (Nordic), Corne, IBM Model M, Logitech K120 (Nordic)
-├── corpus/                  136 real keyboards, one structure-only instance each, chosen to stress the schema;
+├── corpus/                  184 real keyboards (53 Apple), one structure-only instance each, chosen to stress the schema;
 │                            its README lists each with what it stresses and what the draft could not say
-└── invalid/                 13 instances that must be rejected, each saying why in its notes
+└── invalid/                 14 instances that must be rejected, each saying why in its notes
 ```
 
 ## In short

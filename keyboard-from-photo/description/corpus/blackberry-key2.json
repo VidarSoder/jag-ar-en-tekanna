@@ -19,8 +19,8 @@
   "standard": "other",
   "ref": "catalog:blackberry-key2",
   "pitchMm": {
-   "x": 19.05,
-   "y": 19.05
+   "x": null,
+   "y": null
   }
  },
  "features": {
@@ -44,8 +44,7 @@
  "provenance": {
   "/layout/pitchMm": {
    "source": "assumed",
-   "confidence": 0.1,
-   "note": "placeholder: the real pitch is far smaller and not sourced"
+   "note": "far smaller than 19.05 mm, value not sourced"
   },
   "/features/controls/0": {
    "source": "assumed",
