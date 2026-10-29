@@ -42,6 +42,8 @@ training/
 │   │                          for what is accepted are in build-labels.py
 │   ├── opencode/              the review agent's configuration
 │   ├── shape-check.mjs        each teacher mask through the app's own reader (tilt hint, fit, gates) -> shapes/
+│   ├── clean-below.mjs        cuts what lies under the fitted cup (reflections, shadows) out of the teachers' masks
+│   │                          -> data/relabel/cleaned/, cleaned/; --labels -> labels-teachers-clean.jsonl
 │   ├── shapes/                which masks the reader takes as a cup, and why the others are turned away
 │   ├── teachers-decisions.json  which mask (combined, sam3, lite) or reject, per photo the teachers disagree on
 │   ├── combine-teachers.py    the two teachers' masks into one: lite's edge inside SAM 3's cup, the opening filled
