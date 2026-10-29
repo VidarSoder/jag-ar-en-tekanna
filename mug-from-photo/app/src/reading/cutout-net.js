@@ -37,7 +37,9 @@ export function createCutoutNet(graph, weights) {
 
   return {
     input: graph.input,
-    // rgb: Float32Array, 3×H×W in 0..1. Returns the logits, H×W.
+    // How many outputs: 1, the cup; 2, the cup and its handle (training/model.py parts).
+    parts: graph.head.cout,
+    // rgb: Float32Array, 3×H×W in 0..1. Returns the logits, H×W per output, the cup's first.
     run(rgb, h, w) {
       const x = { c: 3, h, w, data: new Float32Array(rgb.length) };
       for (let c = 0; c < 3; c++) for (let i = 0; i < h * w; i++) x.data[c * h * w + i] = (rgb[c * h * w + i] - graph.mean[c]) / graph.std[c];
@@ -156,6 +158,13 @@ export function cutOut(net, image) {
   return unletterbox(net.run(box.rgb, box.N, box.N), box, image);
 }
 
+// The cup and, from a model with a handle output, the handle's pixels (null otherwise): both
+// 0/1 per pixel, from one run.
+export function cutOutParts(net, image) {
+  const box = letterbox(net.input, image), logits = net.run(box.rgb, box.N, box.N);
+  return { mask: unletterbox(logits, box, image), handle: net.parts > 1 ? unletterbox(logits, box, image, 1) : null };
+}
+
 // The same with a model that answers later (cutout-gpu.js), or either kind.
 export async function cutOutAsync(net, image) {
   const box = letterbox(net.input, image);
@@ -178,8 +187,9 @@ function letterbox(N, { width: W, height: H, data }) {
   return { N, s, px, py, rgb };
 }
 
-function unletterbox(logits, { N, s, px, py }, { width: W, height: H }) {
+function unletterbox(logits, { N, s, px, py }, { width: W, height: H }, plane = 0) {
   const mask = new Uint8Array(W * H);
+  if (plane) logits = logits.subarray(plane * N * N, (plane + 1) * N * N);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const lx = Math.min(Math.max((x + 0.5) * s - 0.5 + px, 0), N - 1), ly = Math.min(Math.max((y + 0.5) * s - 0.5 + py, 0), N - 1);
     const x0 = Math.floor(lx), y0 = Math.floor(ly), x1 = Math.min(x0 + 1, N - 1), y1 = Math.min(y0 + 1, N - 1), ax = lx - x0, ay = ly - y0;

@@ -41,7 +41,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readPhoto, readWithCutout, fitToWorkSize } from "../app/src/reading/photo-reader.js";
 import { readMug } from "../app/src/reading/read-mug.js";
-import { createCutoutNet, cutOut, modelWeightsOf } from "../app/src/reading/cutout-net.js";
+import { createCutoutNet, cutOutParts, modelWeightsOf } from "../app/src/reading/cutout-net.js";
 import { drawOutline } from "../app/src/reading/body-fit.js";
 import { createReadingNet, readingInput, readingResult, readingWeights } from "../app/src/reading/reading-net.js";
 
@@ -229,9 +229,9 @@ for (const g of mugs) {
     : flag("--gold-cutout") ? readWithCutout(image, visible, { hint: hintFor(g.id) })
     : cutoutDir ? readWithCutout(image, Uint8Array.from(decode(join(cutoutDir, `${g.id}.png`), W, H, true), (v) => (v > 127 ? 1 : 0)), { hint: hintFor(g.id) })
     : appNet && learnedNet ? (() => {
-      const mask = cutOut(appNet, image);
+      const { mask, handle } = cutOutParts(appNet, image);
       const hint = readingResult(learnedNet.graph, learnedNet.net.run(readingInput(learnedNet.graph.input, image, mask)), image);
-      return readMug(image, appNet, { mask, hint });
+      return readMug(image, appNet, { mask, handle, hint });
     })()
     : appNet ? readMug(image, appNet)
     : readPhoto(image);
