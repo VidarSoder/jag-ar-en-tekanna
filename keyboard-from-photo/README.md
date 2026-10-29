@@ -4,11 +4,20 @@ One photo of a keyboard in, a 3D keyboard out, in the browser. A new part, built
 principles as [mug-from-photo](../mug-from-photo/README.md): a hand-checked gold set first, then
 every change scored against it and kept only when the numbers get better.
 
-The site will be called **SeeTangent** (SeeKopp's sibling; the owner's choice, 2026-10-29), on its
-own Cloudflare Pages project and pages.dev address until a shared domain is bought, sharing the
-cup site's setup (being coordinated with the mug session).
+The site is **SeeTangent** (SeeKopp's sibling), live at https://tangent-xgm.pages.dev/ (Cloudflare
+Pages project `tangent`, deployed by hand with wrangler for now), on the shared shell (`web-shell/`):
+SeeKopp's design, header, footer, stage and about page, with its own logo, texts and examples.
+SeeLab (`landing-page/`) links both.
 
-Status: the gold set (photos, checked masks) and the first 3D reference keyboards; no app yet.
+Status: the gold set (photos, checked masks), 3D reference keyboards that build themselves key by
+key, and the site, whose examples are those references. The reading of one's own photos is not
+trained yet; the page says so when given one.
+
+    python3 keyboard-from-photo/dev-server.py                     # the site locally, port 4818
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/publishing/make-examples.py
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/publishing/make-about.py
+    node keyboard-from-photo/publishing/build.mjs
+    npx wrangler@3.114.0 pages deploy keyboard-from-photo/dist --project-name tangent --branch main
 Start with [docs/goal.md](docs/goal.md) and [docs/approach.md](docs/approach.md).
 
 ## Layout
@@ -21,6 +30,22 @@ keyboard-from-photo/
 │   ├── sweclockers-study.md  the owner's study of what Swedish keyboard owners use: the priorities
 │   ├── taxonomy.md        how keyboards are categorised (form, layout, keys, keycaps, switches, case), with sources
 │   └── approach.md        how this part works and which of the project's tools it uses
+├── dev-server.py          the site locally (web-shell's server), or --dist the built one
+├── app/                   the site: open index.html through any web server
+│   ├── index.html         the stage (shared markup), the examples; the shared header and footer
+│   ├── hur-funkar-det.html, licenser.html  made by publishing/make-about.py from the records, never by hand
+│   ├── site.json          the shared header and footer's contents: logo, name, motto, menu, facts
+│   ├── src/main.js        reading an example (scan, trace, stamp), the photo's flight, the 3D build
+│   ├── src/style.css      only what differs from the shared stage: the key trace, the 3D view element
+│   ├── examples/          the 3D gold as examples: photo, thumb, model.glb, trace.json (make-examples.py)
+│   ├── about/             the Hur funkar det page's step pictures (make-about.py)
+│   ├── vendor/            model-viewer 3.5.0 (Apache 2.0), pinned, SHA256SUMS: the 3D view until web-shell's viewer
+│   └── icon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, og.jpg, manifest.webmanifest
+├── publishing/
+│   ├── build.mjs          app/ -> dist/ with web-shell's builder
+│   ├── make-examples.py   eval/references/boards/ -> app/examples/
+│   ├── make-about.py      the two generated pages and their pictures, from the records
+│   └── make-icons.sh      the icons and the share image from icon.svg
 ├── description/           keyboard/1: the JSON Schema, examples and their check (own README)
 ├── training/              what training needs: openly licensed 3D models of keycaps, cases and keyboards
 │                          (sources/models3d.json, every licence; the files in data/, git-ignored) (own README)

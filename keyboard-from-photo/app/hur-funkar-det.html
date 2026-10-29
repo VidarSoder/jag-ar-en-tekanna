@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hur funkar det – SeeTangent</title>
+<meta name="description" content="Hur SeeTangent gör ett 3D-tangentbord av ett foto, tangent för tangent: guldet, läsningen, bygget och siffrorna.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://tangent-xgm.pages.dev/hur-funkar-det.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SeeTangent">
+<meta property="og:url" content="https://tangent-xgm.pages.dev/hur-funkar-det.html">
+<meta property="og:title" content="Hur funkar det – SeeTangent">
+<meta property="og:description" content="Hur SeeTangent gör ett 3D-tangentbord av ett foto, tangent för tangent: guldet, läsningen, bygget och siffrorna.">
+<meta property="og:image" content="https://tangent-xgm.pages.dev/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tangent-xgm.pages.dev/og.jpg">
+<link rel="preload" href="shell/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="shell/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shell/base.css">
+<link rel="stylesheet" href="shell/about.css">
+<link rel="stylesheet" href="src/style.css">
+<script type="application/json" id="numbers" data-made="2026-10-29T13:41:43.000Z">{"gold": 75, "main": 53, "wide": 22, "references": 5, "meanIou": 0.9158, "corpus": 184, "mechanisms": 25, "tokens": 395642652}</script>
+</head>
+<body class="about">
+<!--shell:top hur-funkar-det-->
+
+<main class="doc">
+  <section class="hero">
+    <p class="kicker">Hur funkar det</p>
+    <h1>Från ett foto till ett 3D-tangentbord, tangent för tangent.</h1>
+    <p class="lede">SeeTangent läser varje tangent på fotot, var den sitter, hur bred den är och vad som står på den, och bygger tangentbordet i 3D så som det faktiskt ser ut. Läsningen av egna foton tränas just nu; exemplen på startsidan är lästa och byggda för hand, och är det facit allt mäts mot.</p>
+    <div class="stats">
+      <div class="stat"><b>75</b><span>tangentbord i guldsetet, fritt licensierade foton</span></div>
+      <div class="stat"><b>5</b><span>byggda i 3D från sina foton, tangent för tangent</span></div>
+      <div class="stat"><b>91,6 %</b><span>av konturen träffar fotot, i snitt</span></div>
+      <div class="stat"><b>184</b><span>riktiga tangentbord som beskrivningen klarar</span></div>
+    </div>
+  </section>
+
+  <nav class="chapters" aria-label="Delar">
+    <a href="#sa-funkar-det" class="c1"><b>1</b> Så funkar det</a>
+    <a href="#guldet" class="c2"><b>2</b> Guldet</a>
+    <a href="#beskrivningen" class="c3"><b>3</b> Vägen framåt</a>
+  </nav>
+
+  <section class="part p1">
+    <header class="chapter c1" id="sa-funkar-det"><span class="big">1</span><div><p class="kicker">Del 1 av 3</p><h2>Så funkar det</h2><p>Fem steg från ett foto till ett tangentbord du kan vrida på. Här med kontorstangentbordet bland exemplen.</p></div></header>
+    <ol class="steps">
+      <li class="step"><figure class="shot"><img src="about/1-photo.webp" alt="Exempelfotot: ett svart kontorstangentbord på ett bord" width="520" height="520" decoding="async"></figure><div><h3><span class="no">1</span>Fotot</h3><p class="sum">Ett vanligt foto av ett tangentbord, ovanifrån eller snett.</p><p class="fact">Adbh266, CC BY-SA 4.0.</p></div></li>
+      <li class="step"><figure class="shot"><img src="about/2-outline.webp" alt="Samma foto där allt utom tangentbordet är nedtonat, med konturen inritad" width="520" height="520" decoding="async"></figure><div><h3><span class="no">2</span>Konturen</h3><p class="sum">Tangentbordet skärs ut ur fotot, utan sladd.</p><p class="fact">I guldsetet granskas varje kontur för hand; 8 av 75 fick ritas om där fotot lurade ögat (vitt mot vitt, trä mot trä).</p></div></li>
+      <li class="step"><figure class="shot"><img src="about/3-keys.webp" alt="Varje tangent inritad över fotot" width="520" height="520" decoding="async"></figure><div><h3><span class="no">3</span>Tangenterna</h3><p class="sum">Layouten passas in på fotot så att varje tangent hamnar på sin knapp och glipan mellan dem på mörka fogar.</p><p class="fact">104 tangenter, 81,7 pixlar per tangentbredd.</p></div></li>
+      <li class="step"><figure class="shot"><img src="about/4-model.webp" alt="Det byggda tangentbordet sett genom samma kamera som fotot" width="520" height="520" decoding="async"></figure><div><h3><span class="no">4</span>3D-modellen</h3><p class="sum">Varje tangent byggs med sin profil, sin färg och sitt tryck, på ett hölje i rätt storlek.</p><p class="fact">430 × 123 mm, 6 412 trianglar. Konturen träffar fotot till 94,6 %.</p></div></li>
+      <li class="step"><figure class="shot"><img src="about/5-build.webp" alt="Tangentbordet i 3D, snett ovanifrån" width="520" height="520" decoding="async"></figure><div><h3><span class="no">5</span>Bygget</h3><p class="sum">Höljet reser sig, och tangenterna faller på plats i en våg från F och J och utåt.</p><p class="fact">Varje tangent är en egen del i modellen, så den kan landa för sig.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="part p2">
+    <header class="chapter c2" id="guldet"><span class="big">2</span><div><p class="kicker">Del 2 av 3</p><h2>Guldet</h2><p>Facit som varje ändring mäts mot: foton med granskade svar, och tangentbord byggda för hand.</p></div></header>
+    <div class="stats">
+      <div class="stat"><b>53</b><span>i huvudsetet</span></div>
+      <div class="stat"><b>22</b><span>svåra fall i det breda setet</span></div>
+      <div class="stat"><b>28</b><span>från Apple</span></div>
+      <div class="stat"><b>4</b><span>med nordisk layout</span></div>
+    </div>
+    <p>Alla foton är fritt licensierade, och inget av dem används någonsin i träningen. Varje kontur är granskad för hand. De tangentbord som byggts i 3D är lästa tangent för tangent från sina foton, med det som faktiskt står på varje tangent, också slitna och utbytta.</p>
+    <table>
+      <tr><th>Tangentbord</th><th>Tangenter</th><th>Storlek</th><th>Kontur mot fotot</th></tr>
+<tr><th scope="row">Apple Wireless Keyboard, svensk layout (Å Ä Ö)</th><td>79</td><td>323 × 131 mm</td><td>78,9 %</td></tr>
+<tr><th scope="row">Logitech K835 TKL, norsk layout</th><td>85</td><td>346 × 123 mm</td><td>94,5 %</td></tr>
+<tr><th scope="row">Svart kontorstangentbord, 100 %, röda accenttangenter</th><td>104</td><td>430 × 123 mm</td><td>94,6 %</td></tr>
+<tr><th scope="row">Raspberry Pi-tangentbordet, norsk layout, med kartong och dator</th><td>79</td><td>286 × 125 mm</td><td>93,1 %</td></tr>
+<tr><th scope="row">Svenskt kontorstangentbord, ljusgrått, 100 %</th><td>108</td><td>448 × 150 mm</td><td>96,8 %</td></tr>
+    </table>
+  </section>
+
+  <section class="part p3">
+    <header class="chapter c3" id="beskrivningen"><span class="big">3</span><div><p class="kicker">Del 3 av 3</p><h2>Beskrivningen och vägen framåt</h2><p>Ett språk för vilket tangentbord som helst, och modeller som ska lära sig läsa dem.</p></div></header>
+    <div class="stats">
+      <div class="stat"><b>184</b><span>riktiga tangentbord provade mot beskrivningen</span></div>
+      <div class="stat"><b>53</b><span>av dem från Apple</span></div>
+      <div class="stat"><b>25</b><span>sorters mekanik, med mått från datablad</span></div>
+      <div class="stat"><b>47</b><span>fria 3D-modeller att träna på</span></div>
+    </div>
+    <p>Beskrivningen säger allt som behövs för att bygga ett tangentbord: storlek och layout, varje tangent med sin plats, sin form, sitt tryck och sin färg, tangenternas profil, höljet och det som sitter inuti. Varje värde säger varifrån det kommer: sett på fotot, uppmätt, från tillverkaren eller antaget. Kan något inte ses används en rimlig standard, och det står att den är antagen.</p>
+    <p>Härnäst tränas modellerna som läser ett eget foto: en som skär ut tangentbordet och hittar tangenterna, och en som läser trycket på varje tangent. De tränas på fritt licensierade foton och på renderade tangentbord där svaret är känt, och mäts mot guldet. En modell tas i bruk först när den är bättre på allt.</p>
+  </section>
+
+  <section>
+    <h2>Siffrorna</h2>
+    <p>Allt arbete med SeeTangent hittills, räknat ur projektets egna loggar.</p>
+    <div class="stats">
+      <div class="stat"><b>395 642 652</b><span>tokens, varje anrop loggat</span></div>
+      <div class="stat"><b>2,8 h</b><span>arbetstid</span></div>
+    </div>
+    <table>
+      <tr><th>Modell</th><th>Anrop</th><th>Tokens</th></tr>
+<tr><th scope="row">claude-opus-5-5</th><td>1 437</td><td>395 642 652</td></tr>
+    </table>
+  </section>
+</main>
+<!--shell:foot hur-funkar-det-->
+</body>
+</html>
