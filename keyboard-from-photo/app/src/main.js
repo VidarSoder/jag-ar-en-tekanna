@@ -52,13 +52,14 @@ async function fromExample(id) {
   const stale = () => gen !== generation;
   const info = (await examplesInfo).find((e) => e.id === id);
   begin();
-  const [bitmap, trace] = await Promise.all([
+  const [bitmap, trace, bytes] = await Promise.all([
     fetch(`examples/${id}/photo.webp?v=${info.v}`).then((r) => r.blob()).then(createImageBitmap),
     fetch(`examples/${id}/trace.json?v=${info.v}`).then((r) => r.json()),
+    fetch(`examples/${id}/model.glb?v=${info.v}`).then((r) => r.arrayBuffer()),   // v: its content hash
   ]);
   if (stale()) return;
   const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
-  mv.src = `examples/${id}/model.glb?v=${info.v}`;         // loads while the photo is read; v: its content hash
+  const model = showModel(bytes);                          // loads while the photo is read
   showPhotoOnStage(bitmap);
   await sweep("read", reduced ? 200 : 1100, stale);       // the scan line runs over the photo
   if (stale()) return;
@@ -70,12 +71,28 @@ async function fromExample(id) {
   progress("build", 0);
   await loaded;
   if (stale()) return;
-  current = { id, name: info.name, keys: info.keys, build: info.build };
+  current = { id, name: info.name, keys: info.keys, build: model.build, footprintMm: model.footprintMm };
   mv.pause();
   mv.currentTime = 0;
   await wait(reduced ? 0 : 500);                           // the verdict has its moment
   if (stale()) return;
   reveal();
+}
+
+// A built keyboard, from its GLB's bytes. Everything the page needs to show it and narrate its
+// build comes from the file itself (the scene's extras.assembly, written by glb.py): the beats,
+// the length, the stack's heights and the footprint. So a keyboard the reading model builds in the
+// browser plays exactly as the examples do.
+let modelUrl = null;
+function showModel(bytes) {
+  const n = new DataView(bytes).getUint32(12, true);
+  const gltf = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes, 20, n)));
+  const a = gltf.scenes?.[gltf.scene ?? 0]?.extras?.assembly ?? {};
+  if (modelUrl) URL.revokeObjectURL(modelUrl);
+  modelUrl = URL.createObjectURL(new Blob([bytes], { type: "model/gltf-binary" }));
+  mv.src = modelUrl;
+  return { build: { internals: a.internals, beats: a.beats ?? [], durationS: a.durationS, liftMm: a.liftMm ?? {} },
+           footprintMm: a.footprintMm };
 }
 
 function reveal() {

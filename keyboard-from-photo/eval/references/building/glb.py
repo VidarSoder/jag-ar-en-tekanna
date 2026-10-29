@@ -183,6 +183,7 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
         gltf.update(scenes=[{"nodes": [len(nodes) - 1], "extras": {"assembly": {
             "version": 4, "order": "anatomy", "internals": parts.get("internals"),
             "liftMm": {k: round(v, 2) for k, v in S["lift"].items()},
+            "footprintMm": {"width": round(W, 1), "depth": round(D, 1)},
             "beats": [{**b, "at": round(b["at"], 3)} for b in S["beats"]],
             "durationS": round(S["duration"], 3)}}}], nodes=nodes, meshes=meshes)
         gltf["animations"] = [_animation(w, nodes, parts, S, fx, at, typed)]

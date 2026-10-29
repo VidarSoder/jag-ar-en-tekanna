@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 
 from . import internals
+from .from_description import key_colours
 from .legends import make_atlas
 
 PROFILES = json.loads((Path(__file__).resolve().parents[3] / "description" / "keycap-profiles.json").read_text())["profiles"]
@@ -215,17 +216,18 @@ def build(ref):
     to_mm = lambda u, v: ((u - left) * pitch, (front - v) * pitch)          # u (y down) -> mm (y back)
     plane = lambda y: fh + (bh - fh) * y / D
     mesh = Mesh()
-    profile = kb["keycaps"].get("profileGeometry") or PROFILES.get(kb["keycaps"]["profile"], PROFILES["oem"])
+    keycaps = kb.get("keycaps", {})
+    profile = keycaps.get("profileGeometry") or PROFILES.get(keycaps.get("profile"), PROFILES["oem"])
     if profile.get("basis") == "unknown":
         profile = PROFILES["oem"]
     sink = case.get("keySinkMm", 2.0)
     cap_base = lambda y: plane(y) - sink
     drawing = ref.get("legendDrawing", {})
-    legend_rgb = tuple(int(ref.get("legendColour", "#e6e6e6")[i:i + 2], 16) for i in (1, 3, 5))
+    rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
     caps, faces, slots, cap_of = [], [], {}, {}
     for i, key in enumerate(kb["keys"]):
         state = key.get("state", "complete")
-        cap = key.get("colour", {}).get("cap") or kb["keycaps"]["colourway"]["alpha"]["cap"]
+        cap, legend_colour = key_colours(kb, key)
         rects = [(key["x"], key["y"], key.get("w", 1), key.get("h", 1))]
         if "x2" in key:
             rects.append((key["x"] + key["x2"], key["y"] + key["y2"], key["w2"], key["h2"]))
@@ -238,9 +240,9 @@ def build(ref):
                 continue                                     # no cap on it: the board as it is
             tx0, ty0, tx1, ty1 = cap_top(ax, ay, bx, by, profile)
             draw = drawing.get(str(i), {})
-            faces.append({"w_mm": tx1 - tx0, "h_mm": ty1 - ty0, "cap_rgb": tuple(int(cap[k:k + 2], 16) for k in (1, 3, 5)),
+            faces.append({"w_mm": tx1 - tx0, "h_mm": ty1 - ty0, "cap_rgb": rgb(cap),
                           "legend": key.get("legend") if j == 0 else None, "style": draw.get("style", "center"),
-                          "worn": draw.get("worn"), "colour": legend_rgb})
+                          "worn": draw.get("worn"), "colour": rgb(legend_colour)})
             caps.append((i, key, ax, ay, bx, by))
             cap_of.setdefault(i, cap)
     # What is inside: the mechanism's layers and every key's switch, under its cap.
@@ -259,6 +261,8 @@ def build(ref):
     gw, gd = (19.05 - (bw.get("w") or 18.16)) / 2 - 0.35, (19.05 - (bw.get("d") or 18.16)) / 2 - 0.35
     holes = []
     for key in kb["keys"]:
+        if key.get("state") == "empty":                      # no key at all here: the case is whole
+            continue
         for x, y, w, h in ([(key["x"], key["y"], key.get("w", 1), key.get("h", 1))]
                            + ([(key["x"] + key["x2"], key["y"] + key["y2"], key["w2"], key["h2"])] if "x2" in key else [])):
             ax, ay = to_mm(x, y + h)
@@ -267,8 +271,9 @@ def build(ref):
     hole_ink = deck(mesh, area, holes, plane)
     atlas, cells = make_atlas(faces)
     spans = {}
+    travel = internals.TRAVEL.get(build_name, 3.5)
     for (i, key, ax, ay, bx, by), cell in zip(caps, cells):
-        base = cap_base((ay + by) / 2)
+        base = cap_base((ay + by) / 2) - (travel if key.get("pressed") else 0.0)   # held down in the photo
         mesh.key = i
         keycap(mesh, ax, ay, bx, by, base, profile, row_of(key, profile), "keys", cell)
         x0, y0, x1, y1, z = spans.get(i, (ax, ay, bx, by, base))

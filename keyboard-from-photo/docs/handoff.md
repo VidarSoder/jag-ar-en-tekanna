@@ -43,8 +43,15 @@ decides, or the mug session's next push carries it.
   `keycaps.colourway.alpha.legend`, `keycaps.profileGeometry` (basis "approximation" allowed now),
   per key `legend.layout` (new: the 19 legend arrangements the atlas draws) and `legend.worn` (new).
 - **Test:** `tests/test_descriptions_build.py`: every reference's description validates as
-  keyboard/1 and rebuilds its `model.glb` byte for byte from nothing else. Run it after any
-  builder change.
+  keyboard/1 and rebuilds its `model.glb` byte for byte from nothing else; a sparse description
+  (even keys and form alone) still builds and animates; key states (cap-missing, switch-missing,
+  empty, pressed) and colour roles (`role` + colourway groups, the schema's fallback chain) build
+  as described. Run it after any builder change.
+- **The contract** for the reading model is [reading-contract.md](reading-contract.md): the chain
+  from photo to animation, every field and what it drives, and what is left (the builder in
+  JavaScript, then the reader). The page now takes the build's beats, length, stack heights and
+  footprint from the GLB itself (`main.js` `showModel`), so a model built in the browser plays as
+  the examples do.
 - **Checked by eye against the photos:** the case now has its top deck with a hole per keycap
   (before, the open tray showed the inside between key blocks). Colours were corrected by eye
   where the sampled ones were off (`layout.json` `describe.colours`, provenance "seen"): sampling
@@ -72,18 +79,21 @@ decides, or the mug session's next push carries it.
    Moonlander: ask the owner for their own photos (goal.md "Fallback"), never leave them out.
    Build a reference per board as in `eval/references/README.md` (layout.json by eye, fit, build,
    check IoU ≥ 93 %).
-3. **Training groundwork** (not started; the owner asked what it needs and has not said go):
+3. **The builder in JavaScript** (reading-contract.md, "Still to build"): the site runs locally,
+   so the reader's description must be built in the browser. Port `from_description`, `model`,
+   `internals`, `legends`, `glb`, `assembly`, `merge_setting`; test against the Python GLBs.
+4. **Training groundwork** (not started; the owner asked what it needs and has not said go):
    the recipe in approach.md, "The training recipe to start from": MobileNetV3-Small at 320 px,
    reusing the mug part's `model.py`, `train-cutout.py` (with the batched no_grad gold scoring from
    80f7bb1), `export-js`, the teachers and the synth factory. GPU time on the MacBook Pro goes
    through the mug session's queue (`~/seemugg/night-queue*.sh`): send it the exact command.
-4. **Animation, next level** (needs the mug session's shared viewer, its step "e": per-node parts,
+5. **Animation, next level** (needs the mug session's shared viewer, its step "e": per-node parts,
    BLEND sorted pass, bloom on emissive): real glow on the plan, the contact frames and the
    monitor; thicker ink lines; an "apart" toggle like the Anatomy watch's E key (a second clip).
    Smaller: where a board has no key (the K835's logo area), you see into the case; plates have no
    switch cut-outs.
-5. **Apple reference to gold** (78.9 %): redo its key fit (see above), then the by-eye border.
-6. **Case details**: decals (maker logos) and shaped case tops (the Swedish board's strip, the
+6. **Apple reference to gold** (78.9 %): redo its key fit (see above), then the by-eye border.
+7. **Case details**: decals (maker logos) and shaped case tops (the Swedish board's strip, the
    Apple battery tube) as keyboard/1 fields the builder draws.
 
 ## Running things

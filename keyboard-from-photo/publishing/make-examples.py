@@ -1,7 +1,8 @@
 """SeeTangent's example keyboards, from the 3D gold (eval/references/boards/): for each, the photo
 (WebP, at most 1280 px) and a thumbnail, the reference model on the gaming desk (model.glb: the
 reference merged into app/scene/setting.glb, still building itself) and
-the trace the page draws while it "reads" the photo: the outline of the keyboard and every key's
+the trace the page draws while it "reads" the photo (the page takes the build's beats and the
+board's size from the model itself): the outline of the keyboard and every key's
 four corners, as shares of the photo's width and height. app/examples/examples.json lists them
 with their Swedish names, key counts and the photos' credits and licences.
 
@@ -38,16 +39,6 @@ SETTING = PART / "app" / "scene" / "setting.glb"   # the gaming desk every examp
 # The examples, in the order the page shows them (Swedish first).
 EXAMPLES = ["swedish-office-grey", "apple-wireless-keyboard-swedish", "logitech-k835-norwegian",
             "raspberry-pi-keyboard-norwegian", "office-black-100"]
-
-
-def build_of(glb):
-    """The build animation's beats and length, from the model's scene extras (glb.py), for the page
-    to narrate it."""
-    data = glb.read_bytes()
-    n = int.from_bytes(data[12:16], "little")
-    a = json.loads(data[20:20 + n])["scenes"][0]["extras"]["assembly"]
-    return {"internals": a.get("internals"), "beats": a.get("beats", []), "durationS": a.get("durationS"),
-            "liftMm": a.get("liftMm", {})}
 
 
 def outline(mask, points=80):
@@ -97,7 +88,7 @@ def main():
         (d / "trace.json").write_text(json.dumps(trace, separators=(",", ":")))
         listing.append({"id": id_, "name": e["title_sv"], "keys": check["keys"], "aspect": trace["aspect"],
                         "credit": e["credit"], "license": e["license"], "source": e["source"],
-                        "iou": check["iou"], "build": build_of(board / "model.glb"), "footprintMm": check["footprintMm"],
+                        "iou": check["iou"],
                         "v": hashlib.sha256((d / "model.glb").read_bytes() + (d / "trace.json").read_bytes()).hexdigest()[:10]})
         print(id_, check["keys"], "keys", (d / "model.glb").stat().st_size // 1024, "KB")
     (OUT / "examples.json").write_text(json.dumps(listing, indent=1, ensure_ascii=False) + "\n")

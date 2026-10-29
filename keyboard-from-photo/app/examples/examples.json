@@ -8,66 +8,7 @@
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Swedish_keyboard_20050614.jpg",
   "iou": 0.9799,
-  "build": {
-   "internals": "rubber-dome-membrane",
-   "beats": [
-    {
-     "part": "plan",
-     "at": 0.0
-    },
-    {
-     "part": "case",
-     "at": 0.45
-    },
-    {
-     "part": "layer:membrane",
-     "at": 0.65
-    },
-    {
-     "part": "layer:domeweb",
-     "at": 0.85
-    },
-    {
-     "part": "switches",
-     "at": 1.05,
-     "count": 108
-    },
-    {
-     "part": "keys",
-     "at": 1.325,
-     "count": 108
-    },
-    {
-     "part": "anatomy",
-     "at": 2.058
-    },
-    {
-     "part": "assemble",
-     "at": 2.958
-    },
-    {
-     "part": "type",
-     "at": 5.472
-    },
-    {
-     "part": "done",
-     "at": 7.117
-    }
-   ],
-   "durationS": 7.117,
-   "liftMm": {
-    "case": 0.0,
-    "layer:membrane": 34.0,
-    "layer:domeweb": 68.0,
-    "switch": 102.0,
-    "key": 148.0
-   }
-  },
-  "footprintMm": {
-   "width": 442.8,
-   "depth": 160.7
-  },
-  "v": "47b095544e"
+  "v": "0b1044d8ce"
  },
  {
   "id": "apple-wireless-keyboard-swedish",
@@ -78,66 +19,7 @@
   "license": "CC BY 2.0",
   "source": "https://www.flickr.com/photos/creative_tools/5077889553/",
   "iou": 0.7889,
-  "build": {
-   "internals": "scissor-membrane",
-   "beats": [
-    {
-     "part": "plan",
-     "at": 0.0
-    },
-    {
-     "part": "case",
-     "at": 0.45
-    },
-    {
-     "part": "layer:backplate",
-     "at": 0.65
-    },
-    {
-     "part": "layer:membrane",
-     "at": 0.85
-    },
-    {
-     "part": "switches",
-     "at": 1.05,
-     "count": 79
-    },
-    {
-     "part": "keys",
-     "at": 1.325,
-     "count": 79
-    },
-    {
-     "part": "anatomy",
-     "at": 1.956
-    },
-    {
-     "part": "assemble",
-     "at": 2.856
-    },
-    {
-     "part": "type",
-     "at": 5.185
-    },
-    {
-     "part": "done",
-     "at": 6.83
-    }
-   ],
-   "durationS": 6.83,
-   "liftMm": {
-    "case": 0.0,
-    "layer:backplate": 34.0,
-    "layer:membrane": 68.0,
-    "switch": 102.0,
-    "key": 148.0
-   }
-  },
-  "footprintMm": {
-   "width": 322.7,
-   "depth": 131.4
-  },
-  "v": "0f422978e7"
+  "v": "f3327c58ad"
  },
  {
   "id": "logitech-k835-norwegian",
@@ -148,71 +30,7 @@
   "license": "CC BY-SA 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Logitech_K835_TKL_(Norwegian_layout)_(51253001971).png",
   "iou": 0.9445,
-  "build": {
-   "internals": "mx-plate-pcb",
-   "beats": [
-    {
-     "part": "plan",
-     "at": 0.0
-    },
-    {
-     "part": "case",
-     "at": 0.45
-    },
-    {
-     "part": "layer:pcb",
-     "at": 0.65
-    },
-    {
-     "part": "layer:plate",
-     "at": 0.85
-    },
-    {
-     "part": "switches",
-     "at": 1.05,
-     "count": 85
-    },
-    {
-     "part": "stabs",
-     "at": 1.17,
-     "count": 3
-    },
-    {
-     "part": "keys",
-     "at": 1.325,
-     "count": 85
-    },
-    {
-     "part": "anatomy",
-     "at": 2.018
-    },
-    {
-     "part": "assemble",
-     "at": 2.918
-    },
-    {
-     "part": "type",
-     "at": 5.408
-    },
-    {
-     "part": "done",
-     "at": 7.053
-    }
-   ],
-   "durationS": 7.053,
-   "liftMm": {
-    "case": 0.0,
-    "layer:pcb": 34.0,
-    "layer:plate": 68.0,
-    "switch": 102.0,
-    "key": 148.0
-   }
-  },
-  "footprintMm": {
-   "width": 345.7,
-   "depth": 123.1
-  },
-  "v": "60d1702f49"
+  "v": "550e6bf5d3"
  },
  {
   "id": "raspberry-pi-keyboard-norwegian",
@@ -223,66 +41,7 @@
   "license": "CC BY-SA 2.0",
   "source": "https://www.flickr.com/photos/aleksandersen/50888964576/",
   "iou": 0.9313,
-  "build": {
-   "internals": "rubber-dome-membrane",
-   "beats": [
-    {
-     "part": "plan",
-     "at": 0.0
-    },
-    {
-     "part": "case",
-     "at": 0.45
-    },
-    {
-     "part": "layer:membrane",
-     "at": 0.65
-    },
-    {
-     "part": "layer:domeweb",
-     "at": 0.85
-    },
-    {
-     "part": "switches",
-     "at": 1.05,
-     "count": 79
-    },
-    {
-     "part": "keys",
-     "at": 1.325,
-     "count": 79
-    },
-    {
-     "part": "anatomy",
-     "at": 1.982
-    },
-    {
-     "part": "assemble",
-     "at": 2.882
-    },
-    {
-     "part": "type",
-     "at": 5.261
-    },
-    {
-     "part": "done",
-     "at": 6.906
-    }
-   ],
-   "durationS": 6.906,
-   "liftMm": {
-    "case": 0.0,
-    "layer:membrane": 34.0,
-    "layer:domeweb": 68.0,
-    "switch": 102.0,
-    "key": 148.0
-   }
-  },
-  "footprintMm": {
-   "width": 286.0,
-   "depth": 124.7
-  },
-  "v": "cc6547488f"
+  "v": "734131625b"
  },
  {
   "id": "office-black-100",
@@ -293,65 +52,6 @@
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Key_board.jpg",
   "iou": 0.9462,
-  "build": {
-   "internals": "rubber-dome-membrane",
-   "beats": [
-    {
-     "part": "plan",
-     "at": 0.0
-    },
-    {
-     "part": "case",
-     "at": 0.45
-    },
-    {
-     "part": "layer:membrane",
-     "at": 0.65
-    },
-    {
-     "part": "layer:domeweb",
-     "at": 0.85
-    },
-    {
-     "part": "switches",
-     "at": 1.05,
-     "count": 104
-    },
-    {
-     "part": "keys",
-     "at": 1.325,
-     "count": 104
-    },
-    {
-     "part": "anatomy",
-     "at": 2.066
-    },
-    {
-     "part": "assemble",
-     "at": 2.966
-    },
-    {
-     "part": "type",
-     "at": 5.498
-    },
-    {
-     "part": "done",
-     "at": 7.143
-    }
-   ],
-   "durationS": 7.143,
-   "liftMm": {
-    "case": 0.0,
-    "layer:membrane": 34.0,
-    "layer:domeweb": 68.0,
-    "switch": 102.0,
-    "key": 148.0
-   }
-  },
-  "footprintMm": {
-   "width": 430.4,
-   "depth": 122.8
-  },
-  "v": "bc18ea3fed"
+  "v": "0c8e1a4958"
  }
 ]

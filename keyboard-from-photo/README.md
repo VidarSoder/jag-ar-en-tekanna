@@ -31,6 +31,7 @@ keyboard-from-photo/
 ├── README.md              this map
 ├── docs/
 │   ├── handoff.md         where the work stands, what comes next, how to run it: read first, update last
+│   ├── reading-contract.md  what the reading model must output for the exact keyboard and build, and what is left
 │   ├── goal.md            what the gold set must hold before anything is built; the named boards
 │   ├── sweclockers-study.md  the owner's study of what Swedish keyboard owners use: the priorities
 │   ├── taxonomy.md        how keyboards are categorised (form, layout, keys, keycaps, switches, case), with sources
@@ -48,7 +49,7 @@ keyboard-from-photo/
 │   ├── vendor/            model-viewer 3.5.0 (Apache 2.0), pinned, SHA256SUMS: the 3D view until web-shell's viewer
 │   └── icon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, og.jpg, manifest.webmanifest
 ├── tests/
-│   └── test_descriptions_build.py   each reference's keyboard/1 description alone rebuilds its model, byte for byte
+│   └── test_descriptions_build.py   descriptions alone rebuild the models byte for byte; sparse ones, key states and colour roles build right
 ├── publishing/
 │   ├── build.mjs          app/ -> dist/ with web-shell's builder
 │   ├── make-examples.py   eval/references/boards/ -> app/examples/ (each merged into the desk)

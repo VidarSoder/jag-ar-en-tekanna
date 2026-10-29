@@ -6,9 +6,11 @@ alone builds the same keyboard, legends, colours, internals and animation.
     points, tris, mats, uvs, atlas = model.build(ref)
 
 What it reads, all keyboard/1 fields:
-  keys[]                     place and size (u), legend (and legend.layout, legend.worn), colour, state
+  keys[]                     place and size (u), legend (and legend.layout, legend.worn), role and
+                             colour (key_colours: own, else the role's group, else alpha), state,
+                             pressed (drawn at the bottom of its travel)
   keycaps.profile            the cap shape from keycap-profiles.json, or keycaps.profileGeometry
-  keycaps.colourway.alpha    cap colour and legend colour
+  keycaps.colourway          cap and legend colours per role group
   case.heightMm              front and back height (mm)
   case.bezelMm               the border round the key grid (mm), which places the case's outline
   case.cornerRadiusMm, case.keySinkMm, case.colour, case.finish
@@ -20,6 +22,27 @@ of its values are assumed (provenance), as the references do.
 PITCH = 19.05
 DEFAULTS = {"heightMm": {"front": 18.0, "back": 26.0}, "bezelMm": 8.0, "cornerRadiusMm": 7.0,
             "keySinkMm": 3.0, "legend": "#e6e6e6"}
+
+
+# keyboard/1's colourway fallback (key.role): these groups use the modifier colours when the set
+# has none of their own, and modifier and accent use alpha's.
+FALLBACK = {"function": "modifier", "nav": "modifier", "numpad": "modifier", "macro": "modifier", "media": "modifier",
+            "thumb": "modifier", "system": "modifier", "space": "modifier", "modifier": "alpha", "accent": "alpha"}
+
+
+def key_colours(kb, key):
+    """A key's cap and legend colours (#rrggbb): its own (key.colour), else its role's group in the
+    colourway, else down the fallback chain to alpha, else the defaults."""
+    way = kb.get("keycaps", {}).get("colourway") or {}
+    own = key.get("colour") or {}
+    chain, role = [], key.get("role", "alpha")
+    while role and role not in chain:
+        chain.append(role)
+        role = FALLBACK.get(role)
+    if "alpha" not in chain:
+        chain.append("alpha")
+    pick = lambda field: own.get(field) or next((way[g][field] for g in chain if (way.get(g) or {}).get(field)), None)
+    return pick("cap") or "#e8e8e8", pick("legend") or DEFAULTS["legend"]
 
 
 def key_rects(key):

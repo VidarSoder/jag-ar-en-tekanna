@@ -39,7 +39,7 @@ def build_name(ref):
     mech = MECH["mechanisms"].get(own.get("mechanism"), {})
     if mech.get("fallbackBuild") in BUILDS:
         return mech["fallbackBuild"]
-    return "scissor-membrane" if ref["keyboard"]["form"].get("height") == "chiclet" else "mx-plate-pcb"
+    return "scissor-membrane" if ref["keyboard"].get("form", {}).get("height") == "chiclet" else "mx-plate-pcb"
 
 
 MX = MECH["mechanisms"]["cherry-mx"]["switch"]
@@ -50,6 +50,14 @@ BUILDS = MECH["defaults"]["builds"]
 PLATE_T = v(BUILDS["mx-plate-pcb"]["plate"]["thicknessMm"], 1.524)
 PCB_T = v(BUILDS["mx-plate-pcb"]["pcb"]["thicknessMm"], 1.524)
 SPACING = {k: v(o, None) for k, o in MECH["stabilizers"]["spacingMm"].items() if k != "about"}
+
+
+# How far a key goes down when pressed, per build (mm), from mechanisms.json: MX's datasheet
+# total travel; a rubber dome office board's measured travel (Logitech MK270, x360ce); a slim
+# scissor board's datasheet travel (Cherry KC 6000 Slim).
+TRAVEL = {"mx-plate-pcb": v(MX["travel"]["totalMm"], 4.0),
+          "rubber-dome-membrane": v(MECH["mechanisms"]["rubber-dome-membrane"]["switch"]["travel"]["logitechMk270TotalMm"], 3.66),
+          "scissor-membrane": v(MECH["mechanisms"]["scissor"]["switch"]["travel"]["cherryKc6000SlimTotalMm"], 2.0)}
 
 
 def stack(build):
