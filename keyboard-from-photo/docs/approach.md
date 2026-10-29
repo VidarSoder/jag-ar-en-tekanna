@@ -58,6 +58,9 @@ Measured on the mug part (`mug-from-photo/training/runs/*/metrics.json`):
   `--openings`): a channel per part; the part loss only on synthetic rows (exact masks); a head
   grown from a model with fewer outputs is padded with zeros and bias -4; the checkpoint score adds
   0.1 x each part's IoU (else an early checkpoint with part IoU 0 wins); keep model-last.pt.
+- **Scoring during training**: copy `gold_iou` from train-cutout.py at 80f7bb1 or later: it scores the
+  held-out scenes in batches of 16 under `no_grad` (all at once with gradients ran a V3-Large run out
+  of GPU memory at step ~1750).
 - **Flags**: `--synth-share 0.5 --max-synth 4000 --occlude 0.35`, and `--recent-from/--recent-share`
   to weight the newest synthetic scenes.
 - **Synthetic part masks**: each part drawn in its own flat colour in a second pass (synth/render.js);
