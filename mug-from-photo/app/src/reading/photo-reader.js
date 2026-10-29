@@ -101,15 +101,21 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
   try {
     if (aboveBy(hint, camera, mask, image)) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
     // Read once per way of finding the axis (AXES); the reading that fits best is kept.
-    const read = (h, cam = null) => {
-      const rs = axesFor(handle).map((axisFrom) => interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress, hint: h, camera: cam, axisFrom, handleMask: handle, openingMask: opening }));
+    const read = (h, cam = null, open = opening) => {
+      const rs = axesFor(handle).map((axisFrom) => interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress, hint: h, camera: cam, axisFrom, handleMask: handle, openingMask: open }));
       for (const r of rs) r.method = cam ? "camera" : h ? "hinted" : "given";
       return choose(byAxis(rs), { sideView: !!(hint || cam) }); // a hint here is a side view: one from above was turned away
     };
     // A polish that finds no mug (the best tilt lay outside the window) gets the full search.
-    let result = camera ? read(hint, camera) : { status: "reject" };
-    if (result.status !== "mug") result = read(hint);
-    if (hint && result.status !== "mug") result = read(null);
+    // All of it once more without the model's opening, if that was used: an opening the model
+    // marked wrongly pins the rim's front edge where it is not (pink-floral, 2026-10-29).
+    let result;
+    for (const open of opening ? [opening, null] : [null]) {
+      result = camera ? read(hint, camera, open) : { status: "reject" };
+      if (result.status !== "mug") result = read(hint, null, open);
+      if (hint && result.status !== "mug") result = read(null, null, open);
+      if (result.status === "mug") break;
+    }
     result.readMs = performance.now() - started;
     return result;
   } catch (err) {
@@ -125,8 +131,8 @@ export async function readWithCutoutAsync(image, mask, fitAll, { hint = null, ca
   try {
     if (aboveBy(hint, camera, mask, image)) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
     // The readings per axis run side by side: their fit jobs go to fitAll together.
-    const read = async (h, cam = null) => {
-      const readings = axesFor(handle).map((axisFrom) => interpretSteps({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: () => {}, hint: h, camera: cam, axisFrom, handleMask: handle, openingMask: opening }));
+    const read = async (h, cam = null, open = opening) => {
+      const readings = axesFor(handle).map((axisFrom) => interpretSteps({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: () => {}, hint: h, camera: cam, axisFrom, handleMask: handle, openingMask: open }));
       let steps = readings.map((r) => r.next());
       while (steps.some((s) => !s.done)) {
         const jobs = steps.map((s) => (s.done ? [] : s.value)), fits = await fitAll(jobs.flat());
@@ -137,9 +143,13 @@ export async function readWithCutoutAsync(image, mask, fitAll, { hint = null, ca
       for (const r of rs) r.method = cam ? "camera" : h ? "hinted" : "given";
       return choose(byAxis(rs), { sideView: !!(hint || cam) }); // a hint here is a side view: one from above was turned away
     };
-    let result = camera ? await read(hint, camera) : { status: "reject" };
-    if (result.status !== "mug") result = await read(hint);
-    if (hint && result.status !== "mug") result = await read(null);
+    let result;
+    for (const open of opening ? [opening, null] : [null]) { // as readWithCutout: once more without the opening
+      result = camera ? await read(hint, camera, open) : { status: "reject" };
+      if (result.status !== "mug") result = await read(hint, null, open);
+      if (hint && result.status !== "mug") result = await read(null, null, open);
+      if (result.status === "mug") break;
+    }
     result.readMs = performance.now() - started;
     return result;
   } catch (err) {
