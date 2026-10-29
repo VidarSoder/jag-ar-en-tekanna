@@ -33,6 +33,7 @@ import os
 import resource
 import time
 from pathlib import Path
+from urllib.parse import unquote
 
 import numpy as np
 import torch
@@ -97,8 +98,41 @@ def backgrounds(n, size, device, gen):
     return (img + 0.04 * torch.randn(img.shape, device=device, generator=gen)).clamp(0, 1)
 
 
-def augment(images, masks, gen, paste_prob=0.5, occlude_share=0.0):
-    """images uint8 N×3×PREP×PREP, masks bool N×1×PREP×PREP, on the GPU -> float batch at INPUT."""
+def page_crop_grid(m, n, dev, gen, jitter=True):
+    """The sampling grid of the page's second pass (cutout-net.js cropFor): the cup's box plus a
+    sixth of its size on each side, the longer side fitted to the input, the rest the crop's
+    edge pixels repeated. m: N×C×S×S float masks (the cup first). Jittered as a first pass's box
+    would be. Also the box itself (normalised -1..1), and which rows had a cup at all."""
+    cup = m[:, 0] > 0.5
+    S = cup.shape[-1]
+    rows, cols = cup.any(2), cup.any(1)  # N×S: which rows / columns hold cup
+    has = rows.any(1)
+    idx = torch.arange(S, device=dev).float()
+    big = torch.full_like(idx, 1e9)
+    y0 = torch.where(rows, idx, big).amin(1); y1 = torch.where(rows, idx, -big).amax(1)
+    x0 = torch.where(cols, idx, big).amin(1); x1 = torch.where(cols, idx, -big).amax(1)
+    w, h = (x1 - x0 + 1).clamp(min=1), (y1 - y0 + 1).clamp(min=1)
+    k = (lambda: 1 + 0.35 * (torch.rand(n, device=dev, generator=gen) - 0.5) * 2) if jitter else (lambda: torch.ones(n, device=dev))
+    mx, my = w / 6 * k(), h / 6 * k()
+    sx, sy = (w * 0.06 * (torch.rand(n, device=dev, generator=gen) - 0.5) * 2, h * 0.06 * (torch.rand(n, device=dev, generator=gen) - 0.5) * 2) if jitter else (0, 0)
+    bx0, bx1 = (x0 - mx + sx).clamp(0, S), (x1 + 1 + mx + sx).clamp(0, S)
+    by0, by1 = (y0 - my + sy).clamp(0, S), (y1 + 1 + my + sy).clamp(0, S)
+    to_n = lambda v: v / S * 2 - 1  # noqa: E731  pixel edge -> normalised
+    box = torch.stack([to_n(bx0), to_n(by0), to_n(bx1), to_n(by1)], 1)
+    cx, cy = (box[:, 0] + box[:, 2]) / 2, (box[:, 1] + box[:, 3]) / 2
+    half = torch.maximum(box[:, 2] - box[:, 0], box[:, 3] - box[:, 1]) / 2
+    zero = torch.zeros_like(half)
+    theta = torch.stack([torch.stack([half, zero, cx], 1), torch.stack([zero, half, cy], 1)], 1)
+    grid = F.affine_grid(theta, (n, 1, INPUT, INPUT), align_corners=False)
+    eps = 1 / S
+    gx = torch.minimum(torch.maximum(grid[..., 0], (box[:, 0] + eps).view(n, 1, 1)), (box[:, 2] - eps).view(n, 1, 1))
+    gy = torch.minimum(torch.maximum(grid[..., 1], (box[:, 1] + eps).view(n, 1, 1)), (box[:, 3] - eps).view(n, 1, 1))
+    return torch.stack([gx, gy], -1), box, half, has
+
+
+def augment(images, masks, gen, paste_prob=0.5, occlude_share=0.0, page_crop=0.0):
+    """images uint8 N×3×PREP×PREP, masks bool N×1×PREP×PREP, on the GPU -> float batch at INPUT.
+    page_crop: that share framed as the page's second pass frames a cup (page_crop_grid)."""
     n, dev = images.shape[0], images.device
     x, m = images.float() / 255, masks.float()
     # random scale and crop via an affine grid (zoom 0.75–1.25, shift, small rotation)
@@ -108,6 +142,10 @@ def augment(images, masks, gen, paste_prob=0.5, occlude_share=0.0):
     flip = torch.where(torch.rand(n, device=dev, generator=gen) < 0.5, -1.0, 1.0)
     theta = torch.stack([torch.stack([s * torch.cos(r) * flip, -s * torch.sin(r), tx], 1), torch.stack([s * torch.sin(r) * flip, s * torch.cos(r), ty], 1)], 1)
     grid = F.affine_grid(theta, (n, 3, INPUT, INPUT), align_corners=False)
+    if page_crop:
+        pgrid, _, _, has = page_crop_grid(m, n, dev, gen)
+        pick = (torch.rand(n, device=dev, generator=gen) < page_crop) & has
+        grid = torch.where(pick.view(n, 1, 1, 1), pgrid, grid)
     x = F.grid_sample(x, grid, padding_mode="border", align_corners=False)
     m = (F.grid_sample(m, grid, padding_mode="zeros", align_corners=False) > 0.5).float()
     # copy-paste onto a generated background
@@ -179,6 +217,55 @@ def occlude(x, m, gen, share):
     look = (look * (0.85 + 0.15 * torch.cos(along.unsqueeze(1) * 0.05)) + 0.03 * torch.randn(x.shape, device=dev, generator=gen)).clamp(0, 1)
     soft = F.avg_pool2d(occ, 3, 1, 1)
     return x * (1 - soft) + look * soft, m * (1 - occ)
+
+
+def two_pass_iou(net, images, masks, batch=8):
+    """Gold read as the page reads it (cutout-net.js cutOutParts): the whole photo at INPUT, then,
+    unless the cup already fills 70 % of it, a crop round the cup (a sixth more on each side) at
+    the full INPUT, whose answer replaces the first one inside the crop; a handle output adds to
+    the cup. images uint8 N×3×S×S at a size larger than INPUT, masks bool N×1×S×S."""
+    net.eval()
+    out = []
+    with torch.no_grad():
+        for i in range(0, len(images), batch):
+            x, g = images[i:i + batch].float() / 255, masks[i:i + batch, :1].float()
+            n, S = x.shape[0], x.shape[-1]
+            cup = lambda logits: (torch.sigmoid(logits[:, :2]) > 0.5).any(1, keepdim=True).float() if logits.shape[1] > 1 else (torch.sigmoid(logits[:, :1]) > 0.5).float()  # noqa: E731
+            first = cup(F.interpolate(net(F.interpolate(x, size=(INPUT, INPUT), mode="bilinear", align_corners=False)), size=(S, S), mode="bilinear", align_corners=False))
+            grid, box, half, has = page_crop_grid(first, n, x.device, None, jitter=False)
+            close = cup(net(F.grid_sample(x, grid, padding_mode="border", align_corners=False)))
+            # back into the photo: each pixel inside the box reads the close answer where it fell
+            ys, xs = torch.meshgrid(torch.linspace(-1 + 1 / S, 1 - 1 / S, S, device=x.device), torch.linspace(-1 + 1 / S, 1 - 1 / S, S, device=x.device), indexing="ij")
+            cx, cy = ((box[:, 0] + box[:, 2]) / 2).view(n, 1, 1), ((box[:, 1] + box[:, 3]) / 2).view(n, 1, 1)
+            back = torch.stack([(xs - cx) / half.view(n, 1, 1), (ys - cy) / half.view(n, 1, 1)], -1)
+            near = (F.grid_sample(close, back, mode="nearest", align_corners=False) > 0.5).float()
+            inside = ((xs >= box[:, 0].view(n, 1, 1)) & (xs <= box[:, 2].view(n, 1, 1)) & (ys >= box[:, 1].view(n, 1, 1)) & (ys <= box[:, 3].view(n, 1, 1))).unsqueeze(1)
+            fills = (torch.maximum(box[:, 2] - box[:, 0], box[:, 3] - box[:, 1]) / 2 >= 0.7) | ~has
+            use = inside & ~fills.view(n, 1, 1, 1)
+            p = torch.where(use, near, first) > 0.5
+            gg = g > 0.5
+            out.append(((p & gg).sum((1, 2, 3)).float() / (p | gg).sum((1, 2, 3)).float().clamp(min=1)).cpu())
+    net.train()
+    return torch.cat(out).numpy()
+
+
+def test_marks():
+    """What names a photo the models are tested on (the gold sets, main and wide, and the page's
+    examples): their file names on Wikimedia Commons and their Flickr ids. A training photo
+    named the same is left out, so a test never sees a photo it was trained on."""
+    entries = json.loads((GOLD / "gold.json").read_text())
+    entries = entries.get("mugs", []) + entries.get("wide", [])
+    entries += json.loads((HERE.parent / "app" / "examples" / "manifest.json").read_text())
+    marks = set()
+    for e in entries:
+        src = unquote(e.get("source") or "")
+        tail = src.rstrip("/").split("/")[-1].replace("File:", "")
+        if "." in tail and len(tail) >= 8:
+            marks |= {tail, tail.replace(" ", "_"), tail.replace("_", " ")}
+        for part in src.split("/"):
+            if part.isdigit() and len(part) >= 8:
+                marks.add(part)
+    return marks
 
 
 def gold_band(images, masks):
@@ -254,6 +341,9 @@ def main():
                     "on its loss: from the synthetic scenes' handle masks (synth/make-synth.mjs), so only scenes that have one are used")
     ap.add_argument("--openings", type=float, default=0.0, help="also learn the opening's pixels, what is seen through the rim (a third "
                     "output, after the handle's), with this weight on its loss: from the synthetic scenes' opening masks")
+    ap.add_argument("--page-crop", type=float, default=0.0, help="this share of each batch framed as the page's second pass frames a cup")
+    ap.add_argument("--keep-every", type=int, default=0, help="also keep the weights every this many steps (runs/<name>/steps/<step>.pt), to score each through the whole app afterwards")
+    ap.add_argument("--two-pass", action="store_true", help="choose the checkpoint by gold read in the page's two passes")
     args = ap.parse_args()
     INPUT = args.input  # every function here reads it from the module
     timings, t0 = {}, time.time()
@@ -266,6 +356,10 @@ def main():
     # The real photos: every accepted label (labeling/build-labels.py), whatever its source.
     labels = [json.loads(l) for l in (HERE / args.labels).read_text().splitlines() if l.strip()]
     manifest = [r for r in labels if r["status"] == "accepted"]
+    marks = test_marks()
+    tested = [r for r in manifest if any(mk in unquote(json.dumps(r, ensure_ascii=False)) for mk in marks)]
+    manifest = [r for r in manifest if r not in tested]
+    print(f"{len(tested)} training photos left out: they are test photos ({', '.join(r['id'] for r in tested)})", flush=True)
     images, masks = load(manifest, lambda r: HERE / "data" / r["photo"], lambda r: HERE / "data" / r["mask"], PREP,
                          clean=lambda r: r["mask_from"].startswith("teacher"), parts=parts)
     synth_dir = HERE / "data" / "synth"
@@ -292,8 +386,11 @@ def main():
     vimages, vmasks = load(held, *synth_file, INPUT, handle_of=handle_file, parts=parts, opening_of=opening_file) if held else (None, None)
     gold = json.loads((GOLD / "gold.json").read_text())["mugs"]
     gimages, gmasks = load(gold, lambda g: GOLD / g["photo"], lambda g: GOLD / "masks" / f"{g['id']}.png", INPUT)
+    g2images, g2masks = load(gold, lambda g: GOLD / g["photo"], lambda g: GOLD / "masks" / f"{g['id']}.png", 512)  # for the page's two passes
     images, masks, gimages, gmasks = images.to(dev), masks.to(dev), gimages.to(dev), gmasks.to(dev)
     oimages, omasks = gold_band(gimages, gmasks)
+    g2images, g2masks = g2images.to(dev), g2masks.to(dev)
+    o2images, o2masks = gold_band(g2images, g2masks)
     if scenes:
         simages, smasks = simages.to(dev), smasks.to(dev)
     if held:
@@ -331,10 +428,10 @@ def main():
     t_train, t_beat = time.time() - spent, time.time()
     for step in range(first, args.steps + 1):
         idx = torch.randint(0, images.shape[0], (args.batch - n_synth,), device=dev, generator=gen)
-        x, m = augment(images[idx], masks[idx], gen, occlude_share=args.occlude)
+        x, m = augment(images[idx], masks[idx], gen, occlude_share=args.occlude, page_crop=args.page_crop)
         if n_synth:
             sidx = torch.randint(0, simages.shape[0], (n_synth,), device=dev, generator=gen)
-            xs, ms = augment(simages[sidx], smasks[sidx], gen, paste_prob=0, occlude_share=args.occlude)
+            xs, ms = augment(simages[sidx], smasks[sidx], gen, paste_prob=0, occlude_share=args.occlude, page_crop=args.page_crop)
             x, m = torch.cat([x, xs]), torch.cat([m, ms])
         out = net(x.contiguous(memory_format=layout))
         loss = loss_fn(out[:, :1], m[:, :1])
@@ -350,18 +447,23 @@ def main():
             ious = gold_iou(net, gimages, gmasks)
             mean = float(ious.mean())
             banded = float(gold_iou(net, oimages, omasks).mean())
+            # gold as the page reads it, two passes (what decides, with --two-pass)
+            page = float(two_pass_iou(net, g2images, g2masks).mean())
+            page_banded = float(two_pass_iou(net, o2images, o2masks).mean())
             held_iou = float(gold_iou(net, vimages, vmasks).mean()) if held else None
             # the handle, over the held-out scenes where one shows
             shown = vmasks[:, 1].flatten(1).sum(1) > 50 if held and args.handles else None
             handle_iou = float(gold_iou(net, vimages[shown], vmasks[shown], channel=1).mean()) if shown is not None and shown.any() else None
             seen = vmasks[:, 2].flatten(1).sum(1) > 50 if held and args.openings else None
             opening_iou = float(gold_iou(net, vimages[seen], vmasks[seen], channel=2).mean()) if seen is not None and seen.any() else None
-            history.append({"step": step, "loss": round(float(loss), 4), "goldIou": round(mean, 4), "goldBandIou": round(banded, 4), "heldOutSynthIou": held_iou and round(held_iou, 4), "heldOutHandleIou": handle_iou and round(handle_iou, 4), "heldOutOpeningIou": opening_iou and round(opening_iou, 4), "seconds": round(time.time() - t_train, 1)})
-            print(f"step {step:5d}  loss {float(loss):.3f}  gold IoU {100 * mean:.1f}%  with a band {100 * banded:.1f}%" + (f"  held-out synthetic {100 * held_iou:.1f}%" if held else "") + (f"  handle {100 * handle_iou:.1f}%" if handle_iou is not None else "") + (f"  opening {100 * opening_iou:.1f}%" if opening_iou is not None else "") + f"  ({time.time() - t_train:.0f} s)", flush=True)
+            history.append({"step": step, "loss": round(float(loss), 4), "goldIou": round(mean, 4), "goldBandIou": round(banded, 4), "goldPageIou": round(page, 4), "goldBandPageIou": round(page_banded, 4), "heldOutSynthIou": held_iou and round(held_iou, 4), "heldOutHandleIou": handle_iou and round(handle_iou, 4), "heldOutOpeningIou": opening_iou and round(opening_iou, 4), "seconds": round(time.time() - t_train, 1)})
+            print(f"step {step:5d}  loss {float(loss):.3f}  gold IoU {100 * mean:.1f}%  with a band {100 * banded:.1f}%  as the page reads {100 * page:.1f}% / {100 * page_banded:.1f}%" + (f"  held-out synthetic {100 * held_iou:.1f}%" if held else "") + (f"  handle {100 * handle_iou:.1f}%" if handle_iou is not None else "") + (f"  opening {100 * opening_iou:.1f}%" if opening_iou is not None else "") + f"  ({time.time() - t_train:.0f} s)", flush=True)
             # the best on plain gold, or with --occlude on plain gold and gold with a band together;
             # with --handles the handle counts too (a tenth): the cup alone peaked before the
             # handle output had learnt anything (v15h kept its step-250 weights)
             score = (mean + banded) / 2 if args.occlude else mean
+            if args.two_pass:
+                score = (page + page_banded) / 2 if args.occlude else page
             if args.handles and handle_iou is not None:
                 score += 0.1 * handle_iou
             if args.openings and opening_iou is not None:
@@ -369,6 +471,9 @@ def main():
             if score > best:
                 best, best_gold = score, mean
                 save(net.state_dict(), run / "model.pt")
+            if args.keep_every and step % args.keep_every == 0:
+                (run / "steps").mkdir(exist_ok=True)
+                save(net.state_dict(), run / "steps" / f"{step}.pt")
         if step % 50 == 0:
             mps = torch.mps.current_allocated_memory() / 1e9 if dev.type == "mps" else 0
             print(f"  step {step:5d}  {(time.time() - t_beat) / 50:.2f} s/step  loss {float(loss):.3f}  "
