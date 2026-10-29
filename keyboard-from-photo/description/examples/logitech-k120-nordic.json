@@ -1,0 +1,136 @@
+{
+ "schema": "keyboard/1",
+ "id": "logitech-k120-nordic",
+ "name": "Logitech K120, Nordic (office 100%)",
+ "product": {
+  "productId": "logitech-k120",
+  "maker": "Logitech",
+  "model": "K120",
+  "variant": "Nordic",
+  "url": "https://deskthority.net/wiki/Logitech_K120"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "keyCount": 105
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:fullsize_iso",
+  "enter": "iso",
+  "leftShift": "iso",
+  "rightShift": "2.75u",
+  "backspace": "2u",
+  "bottomRow": "6.25u",
+  "functionRow": "gapped",
+  "arrows": "inverted-t",
+  "navCluster": "full",
+  "numpad": "separate"
+ },
+ "keycaps": {
+  "profile": "oem",
+  "sculpt": "sculpted",
+  "dish": "cylindrical",
+  "material": "abs",
+  "legends": {
+   "language": "nordic",
+   "os": "windows",
+   "method": "unknown",
+   "placement": "top-left"
+  },
+  "colourway": {
+   "alpha": {
+    "cap": "#151515",
+    "legend": "#f0f0f0"
+   }
+  }
+ },
+ "switches": {
+  "family": "membrane",
+  "feel": "tactile"
+ },
+ "case": {
+  "material": "plastic",
+  "finish": "matte",
+  "colour": "#141414",
+  "keyExposure": "flush",
+  "outline": "rounded-rectangle",
+  "footprintMm": {
+   "width": 450,
+   "depth": 155
+  },
+  "heightMm": {
+   "back": 23
+  },
+  "weightG": null
+ },
+ "features": {
+  "lighting": {
+   "type": "none"
+  },
+  "extras": [
+   "indicator-leds"
+  ],
+  "connector": {
+   "type": "fixed-cable",
+   "edge": "back",
+   "offset": "center"
+  },
+  "feet": {
+   "kind": "flip-out"
+  }
+ },
+ "provenanceDefault": {
+  "source": "seen",
+  "by": "human:example",
+  "note": "Illustrative instance: values marked 'seen' stand for what a reader or annotator would read from a typical photo of this board; they are not from a real photo. Spec values cite their source."
+ },
+ "provenance": {
+  "/case/footprintMm": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/Logitech_K120",
+   "note": "450 x 155 x 23 mm"
+  },
+  "/case/heightMm": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/Logitech_K120",
+   "note": "single height 23 mm (retailers list 23.5 mm); taken as the back edge (interpretation)",
+   "confidence": 0.5
+  },
+  "/form/keyCount": {
+   "source": "inferred",
+   "note": "full-size ISO = 105 keys; not counted on a spec sheet"
+  },
+  "/switches/family": {
+   "source": "assumed",
+   "confidence": 0.7,
+   "note": "rubber-dome office board"
+  },
+  "/keycaps/profile": {
+   "source": "assumed",
+   "confidence": 0.3,
+   "note": "OEM-like sculpt not verified"
+  },
+  "/keycaps/material": {
+   "source": "assumed",
+   "confidence": 0.5
+  },
+  "/case/colour": {
+   "source": "assumed",
+   "confidence": 0.5,
+   "note": "hex illustrative"
+  },
+  "/keycaps/colourway": {
+   "source": "assumed",
+   "confidence": 0.5,
+   "note": "hex illustrative"
+  },
+  "/features/connector/offset": {
+   "source": "assumed",
+   "confidence": 0.3
+  }
+ },
+ "notes": "Weight left null: sources disagree (deskthority 460 g; a Logitech-style listing and retailers 550 g, https://botland.com.pl/en/usb-keyboard/16777-keyboard-usb-logitech-k120-5099206021334.html)."
+}

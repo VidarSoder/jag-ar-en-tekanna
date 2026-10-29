@@ -1,0 +1,760 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "keyboard-from-photo/description/keyboard-1.schema.json",
+  "title": "keyboard/1",
+  "description": "A physical computer keyboard described as data (draft). Readers (segmentation + parametric fit) produce it from one photo, gold annotations check it, and the builder turns it into a 3D model. Lengths are millimetres (suffix Mm), angles degrees (suffix Deg, positive = clockwise seen from above for key rotation, front-up for tilt), key positions and sizes are key units u (1u = layout.pitchMm, 19.05 mm by default), colours #rrggbb, masses grams. Only the core (form, layout, keycaps.profile, keycaps.colourway.alpha, case.colour) is required; everything else is optional and the builder falls back to the catalogue type's defaults. Where each value came from is recorded in `provenance`, keyed by JSON Pointer, so the description itself stays plain like mug/1. Enumerations include `unknown` where one photo often cannot tell.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "form", "layout", "keycaps", "case"],
+  "properties": {
+    "schema": {
+      "const": "keyboard/1",
+      "description": "Schema id and version. A breaking change makes keyboard/2."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Optional kebab-case id, e.g. the gold entry's id or an example's name."
+    },
+    "name": {
+      "type": "string",
+      "description": "Free-text human name for the board, e.g. 'Keychron Q1 ISO (Nordic)'. Not shown in the UI as-is (UI text is Swedish)."
+    },
+    "product": {
+      "$ref": "#/$defs/productRef"
+    },
+    "form": {
+      "$ref": "#/$defs/form"
+    },
+    "split": {
+      "$ref": "#/$defs/split"
+    },
+    "layout": {
+      "$ref": "#/$defs/layout"
+    },
+    "keys": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "description": "The resolved key array: one stateless object per key in absolute key units, the same model as kle-serial's deserialized Key and QMK info.json layouts (not KLE's stateful raw format, which is order-dependent and cannot be validated per item). Optional when layout.ref names a layout the builder can expand; when both are present, keys wins and layout.ref says what it was derived from. Order: reading order (rows top to bottom, left to right; left half before right half).",
+      "items": {
+        "$ref": "#/$defs/key"
+      }
+    },
+    "keycaps": {
+      "$ref": "#/$defs/keycaps"
+    },
+    "switches": {
+      "$ref": "#/$defs/switches"
+    },
+    "case": {
+      "$ref": "#/$defs/case"
+    },
+    "features": {
+      "$ref": "#/$defs/features"
+    },
+    "approximations": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "What keyboard/1 or the builder cannot express for this board, so a render is known to be approximate (like the mug catalogue's mug1.missing).",
+      "items": {
+        "type": "string",
+        "enum": [
+          "contoured-key-wells",
+          "per-key-height-variation",
+          "thumb-key-rotation",
+          "tenting",
+          "non-rectangular-case",
+          "two-piece-keycaps",
+          "stepped-keys",
+          "custom-artisan-keycaps",
+          "mixed-profiles",
+          "printed-artwork",
+          "other"
+        ],
+        "description": "contoured-key-wells: keys sit in 3D wells (Kinesis Advantage, Dactyl). per-key-height-variation: keys at different heights not captured by profile rows. thumb-key-rotation: rotated thumb keys drawn unrotated. tenting: halves tilted sideways. non-rectangular-case: outline not a rounded rectangle round the keys. two-piece-keycaps: cap + separate legend cover (IBM). stepped-keys: Caps Lock etc. drawn unstepped. custom-artisan-keycaps: sculpted one-offs. mixed-profiles: caps from several profiles. printed-artwork: case or cap art not reproduced. other: see notes."
+      }
+    },
+    "provenanceDefault": {
+      "$ref": "#/$defs/provenance",
+      "description": "Provenance for every value not covered by an entry in `provenance` (typically { source: 'assumed' } for a reader's output, or 'spec' for a catalogue-derived description)."
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Where values came from, keyed by JSON Pointer into this document (RFC 6901, e.g. '/layout/standard', '/case/footprintMm/width', '/keys/42/legend'). An entry applies to the pointed value and everything under it unless a deeper pointer overrides it. Values not covered fall back to provenanceDefault.",
+      "propertyNames": {
+        "pattern": "^(/([^/~]|~[01])*)+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/provenance"
+      }
+    },
+    "checks": {
+      "type": "array",
+      "description": "Gold annotation trail: who checked which value, how, and what the verdict was. A gold entry is 'checked' for a field when its pointer (or a parent's) has a check with verdict confirmed or corrected. Readers never write this.",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free text in English for anything not captured above (e.g. conflicting sources)."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "form": { "properties": { "split": { "const": "split" } } } }
+      },
+      "then": { "required": ["split"] }
+    },
+    {
+      "anyOf": [
+        { "required": ["keys"] },
+        { "properties": { "layout": { "required": ["ref"] } } }
+      ]
+    }
+  ],
+  "$defs": {
+    "mm": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2000,
+      "description": "A length in millimetres."
+    },
+    "colour": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "An sRGB colour as #rrggbb, as seen under neutral light (white-balanced), not the raw pixel."
+    },
+    "productRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Which real product this is, when known. Spec values (dimensions, weight, mount) are looked up in the keyboard catalogue by productId rather than copied here; copies here must cite their source in provenance.",
+      "properties": {
+        "productId": {
+          "type": ["string", "null"],
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Id in the (proposed) keyboard-from-photo/catalog/products.json, e.g. 'keychron-q1-v2-iso-knob'. Null when not identified."
+        },
+        "maker": {
+          "type": ["string", "null"],
+          "description": "Manufacturer or designer as printed on the product, e.g. 'Keychron', 'PFU', 'foostan'."
+        },
+        "model": {
+          "type": ["string", "null"],
+          "description": "Model name, e.g. 'Q1', 'HHKB Professional Classic', 'Corne'."
+        },
+        "variant": {
+          "type": ["string", "null"],
+          "description": "Version, part number or SKU detail, e.g. 'V2 ISO knob', '1391401', 'PD-KB401W'."
+        },
+        "url": {
+          "type": ["string", "null"],
+          "format": "uri",
+          "description": "Product or reference page."
+        }
+      }
+    },
+    "form": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["size", "arrangement", "split", "height"],
+      "description": "The coarse class of the board: four independent axes a reader can tell from one photo.",
+      "properties": {
+        "size": {
+          "type": "string",
+          "enum": ["100", "96", "tkl", "75", "65", "60", "40", "numpad", "macropad", "other", "unknown"],
+          "description": "Size class by which blocks exist (not by exact key count). 100: alphanumeric + F-row + 6-key nav + arrows + separate numpad (~104-108 keys ANSI/ISO). 96: 100% blocks compressed with no gaps, numpad integrated (incl. '1800' and 98% variants). tkl: 100% without numpad, F-row and nav cluster kept (~87/88 keys; 'TKL', '80%', F13 variants). 75: F-row + arrows, nav reduced to one right column, blocks pushed together (~81-84 keys). 65: no F-row, arrows + one nav column (~66-68 keys; includes 64/66/68 variants). 60: alphanumeric block only (~61-64 keys; includes HHKB). 40: no number row (~40-50 keys). numpad: a stand-alone numpad. macropad: a small grid of programmable keys (<=~25) without a typing block. other: anything else (e.g. split ergos that do not map onto a size; their size is better told by layout.ref). Alice/Arisu boards get the size of their blocks (most are 65)."
+        },
+        "arrangement": {
+          "type": "string",
+          "enum": ["row-stagger", "alice", "ortholinear", "column-stagger", "contoured", "unknown"],
+          "description": "How the key grid is laid out. row-stagger: rows offset sideways (0.25u/0.5u/0.25u) as on typewriters; almost every board. alice: row-staggered alphas split into two clusters rotated inward (~±6-12 deg, guess) in one case (Alice, Arisu). ortholinear: keys in a straight grid (Planck, Preonic). column-stagger: columns offset vertically to fit finger lengths (Corne, Lily58, Sofle, Ergodox, Moonlander, ergogen boards). contoured: keys in 3D wells (Kinesis Advantage, Dactyl); keyboard/1 draws them flat (add approximations: contoured-key-wells)."
+        },
+        "split": {
+          "type": "string",
+          "enum": ["unibody", "split"],
+          "description": "unibody: one case (includes Alice and Kinesis Advantage). split: two separate halves (Corne, Ergodox, Moonlander); then the `split` block is required."
+        },
+        "height": {
+          "type": "string",
+          "enum": ["standard", "low-profile", "chiclet", "unknown"],
+          "description": "Height class of switch + keycap. standard: MX-height switches/caps, Topre, Alps, buckling spring (caps roughly 7-15 mm tall on a full-height switch). low-profile: low mechanical switches with low caps (Kailh Choc, Logitech GL, Gateron low-profile: G915, NuPhy Air, Lofree Flow). chiclet: scissor or butterfly laptop-style keys, flat square caps with gaps between (Logitech MX Keys, Apple Magic Keyboard, laptops)."
+        },
+        "keyCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200,
+          "description": "Number of keycaps (encoders, rollers and buttons that are not keycaps excluded). Should equal the number of keys with kind 'key' in the key array."
+        }
+      }
+    },
+    "split": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "For split boards only. Describes how the two halves sit in this photo; the key array holds both halves with `half` set on each key, in one shared u coordinate system (as KLE draws Ergodox).",
+      "properties": {
+        "mirrored": {
+          "type": "boolean",
+          "description": "True when the right half is the left half mirrored (Corne, Lily58, Ergodox). Lets a reader fit one half and copy it."
+        },
+        "gapMm": {
+          "$ref": "#/$defs/mm",
+          "description": "Distance between the halves' inner case edges in this photo. A placement, not a product property."
+        },
+        "splayDeg": {
+          "type": "number",
+          "minimum": -45,
+          "maximum": 45,
+          "description": "Rotation of each half about the vertical axis in this photo, right half clockwise positive, left half mirrored."
+        },
+        "tentDeg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60,
+          "description": "Sideways tilt of each half (inner edge raised). keyboard/1 does not build it yet: add approximations 'tenting' when non-zero."
+        },
+        "connected": {
+          "type": "string",
+          "enum": ["cable", "wireless", "fixed", "unknown"],
+          "description": "How the halves are joined: TRRS/USB cable, wireless (ZMK boards), or fixed (e.g. a bridge)."
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["standard"],
+      "description": "The physical layout: which keys exist, their sizes and their places. Language/legends are under keycaps.legends; the OS keymap is never visible and is not described.",
+      "properties": {
+        "standard": {
+          "type": "string",
+          "enum": ["ansi", "iso", "jis", "abnt2", "ks", "none", "unknown"],
+          "description": "The physical layout family, told by key shapes, not legends. ansi: wide horizontal Enter (2.25u), wide left Shift (2.25u), 47 alphanumeric keys incl. space. iso: tall inverted-L Enter spanning two rows, short left Shift (1.25u) with an extra key B00 to its right (48 keys); the Nordic, German, UK etc. boards. jis: ISO-style Enter plus short Backspace, short right Shift and short space with extra keys around it (Japan). abnt2: ISO-like with an extra key left of a short right Shift (Brazil). ks: Korean, ANSI-like with extra Hangul/Hanja keys beside the space and a variant Enter. none: ortholinear/ergo boards where Enter and Shift follow no standard."
+        },
+        "ref": {
+          "type": "string",
+          "pattern": "^(qmk|kle|via|catalog|ergogen):[^\\s]+$",
+          "description": "A named layout the builder can expand to a key array, prefixed by its namespace. qmk:<community layout id> from qmk_firmware/layouts/default (e.g. 'qmk:75_iso', 'qmk:tkl_iso', 'qmk:60_hhkb', 'qmk:split_3x6_3', 'qmk:fullsize_iso', 'qmk:ortho_4x12'); qmk:keyboards/<path>:<LAYOUT_name> for a board's own layout; kle:<gist id or URL>; via:<definition URL>; catalog:<layout id> for our own library; ergogen:<config URL>."
+        },
+        "pitchMm": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Size of 1u. Default 19.05 x 19.05 mm (MX spacing, ergogen 'U'); Kailh Choc v1 boards often use 18 x 17 mm (ergogen 'cx'/'cy'); some boards use 19.00 mm (ergogen 'u').",
+          "properties": {
+            "x": { "type": "number", "minimum": 10, "maximum": 25, "default": 19.05, "description": "Horizontal pitch in mm." },
+            "y": { "type": "number", "minimum": 10, "maximum": 25, "default": 19.05, "description": "Vertical pitch in mm." }
+          }
+        },
+        "enter": {
+          "type": "string",
+          "enum": ["ansi", "iso", "big-ass", "1u", "none", "unknown"],
+          "description": "Enter key shape. ansi: 2.25u x 1u horizontal. iso: inverted L, 1.5u top / 1.25u bottom, 2u tall (KLE: w 1.25 h 2 + w2 1.5 h2 1 at x2 -0.25). big-ass: reversed-L 'BAE' (2.25u top + 1.5u x 2u, old ANSI variant). 1u: an ordinary key (ortho/ergo, HHKB-less layouts). none: no Enter key (numpad-less macropad)."
+        },
+        "leftShift": {
+          "type": "string",
+          "enum": ["ansi", "iso", "split", "other", "none", "unknown"],
+          "description": "ansi: 2.25u. iso: 1.25u with the extra key B00 (< > | on Nordic) to its right. split: 1.25u + 1u on an ANSI board. other: anything else (e.g. 1u on ortho)."
+        },
+        "rightShift": {
+          "type": "string",
+          "enum": ["2.75u", "split", "1.75u", "short-with-arrow", "other", "none", "unknown"],
+          "description": "2.75u: full (100/TKL/60). split: 1.75u + 1u (HHKB-style Fn) or similar. 1.75u: shortened for an arrow cluster (75/65 with up arrow beside it). short-with-arrow: up arrow tucked into the shift row by shrinking shift to 1u-1.25u (some 60/64%). other/none."
+        },
+        "backspace": {
+          "type": "string",
+          "enum": ["2u", "split", "1.5u-hhkb", "1u", "other", "unknown"],
+          "description": "2u: standard. split: two 1u keys (HHKB, split-backspace layouts). 1.5u-hhkb: the 1.5u Delete/Backspace of HHKB's second row. 1u: ortho/ergo."
+        },
+        "bottomRow": {
+          "type": "string",
+          "enum": ["6.25u", "7u-tsangan", "7u-wkl", "hhkb", "6u", "split-space", "grid", "thumb-cluster", "other", "unknown"],
+          "description": "The space-bar row. 6.25u: 1.25u x3 + 6.25u space + 1.25u x4 (or + 1u x3 + arrows on 75/65). 7u-tsangan: 1.5/1/1.5 + 7u + 1.5/1/1.5. 7u-wkl: 'winkeyless', 1.5u + gap + 1.5u + 7u + 1.5u + gap + 1.5u. hhkb: 1.5u gap + 1u + 1.5u + 7u + 1.5u + 1u + 1.5u gap (QMK 60_hhkb). 6u: 6u space (some 65/96). split-space: two or more space keys (Alice, some 40%). grid: 1u keys as on ortholinear boards. thumb-cluster: thumb keys under the alpha block (split/contoured)."
+        },
+        "functionRow": {
+          "type": "string",
+          "enum": ["gapped", "flush", "none", "unknown"],
+          "description": "gapped: an F-row separated from the number row by a visible gap (>= ~0.25u, often 0.5-1u on 100/TKL), usually in groups of four. flush: an F-row directly above the number row with no gap (many 75% boards). none: no F-row (65/60/40/ergo)."
+        },
+        "arrows": {
+          "type": "string",
+          "enum": ["inverted-t", "inverted-t-dropped", "in-row", "layer", "unknown"],
+          "description": "inverted-t: four arrows in an inverted T in their own block (100/TKL). inverted-t-dropped: inverted T pushed against the alphas and dropped by ~0.25-0.5u (75/65, Q1's y offset 0.25u). in-row: arrows replace keys within the bottom rows without a T (some 60/64, ortho). layer: no dedicated arrow keys (60/40/HHKB/most splits)."
+        },
+        "navCluster": {
+          "type": "string",
+          "enum": ["full", "column", "none", "unknown"],
+          "description": "full: the 6-key Insert/Home/PgUp/Delete/End/PgDn block (+ PrtSc/ScrLk/Pause row) of 100/TKL. column: a single column of 1u keys on the right edge (75/65). none."
+        },
+        "numpad": {
+          "type": "string",
+          "enum": ["separate", "integrated", "left", "none", "unknown"],
+          "description": "separate: numpad block with a gap (100). integrated: numpad abutting the arrows/alphas (96/1800). left: numpad on the left side (rare). none."
+        }
+      }
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "description": "One key: an axis-aligned rectangle (x, y, w, h) in u, measured from the top-left of the key area, optionally joined by a second rectangle (x2, y2, w2, h2, relative to x, y) for ISO Enter / big-ass Enter / stepped keys, then rotated by r degrees about (rx, ry). Same semantics as kle-serial's Key (x, y, width, height, x2, y2, width2, height2, rotation_angle, rotation_x, rotation_y) and QMK info.json (x, y, w, h, r, rx, ry), so both convert without loss of geometry.",
+      "properties": {
+        "x": { "type": "number", "minimum": -10, "maximum": 60, "description": "Left edge in u, before rotation." },
+        "y": { "type": "number", "minimum": -10, "maximum": 30, "description": "Top edge in u, before rotation." },
+        "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 12, "default": 1, "description": "Width in u (KLE w / width)." },
+        "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 4, "default": 1, "description": "Height in u (KLE h / height)." },
+        "x2": { "type": "number", "minimum": -4, "maximum": 12, "description": "Second rectangle's left edge relative to x, in u (KLE x2). ISO Enter: -0.25." },
+        "y2": { "type": "number", "minimum": -4, "maximum": 4, "description": "Second rectangle's top edge relative to y, in u (KLE y2)." },
+        "w2": { "type": "number", "exclusiveMinimum": 0, "maximum": 12, "description": "Second rectangle's width in u (KLE w2). ISO Enter: 1.5." },
+        "h2": { "type": "number", "exclusiveMinimum": 0, "maximum": 4, "description": "Second rectangle's height in u (KLE h2). ISO Enter: 1." },
+        "r": { "type": "number", "minimum": -180, "maximum": 180, "default": 0, "description": "Rotation in degrees, clockwise positive as drawn (y down), as in KLE r and QMK r." },
+        "rx": { "type": "number", "description": "Rotation centre x in u (KLE rx). Default: the key-area origin, as in KLE." },
+        "ry": { "type": "number", "description": "Rotation centre y in u (KLE ry)." },
+        "kind": {
+          "type": "string",
+          "enum": ["key", "encoder", "blank", "decal"],
+          "default": "key",
+          "description": "key: a keycap. encoder: a rotary knob in a key position (Q1 knob; VIA marks these e0, e1). blank: a visible gap filler/blocker with no switch (WKL blockers are case, not keys; use for cosmetic blanks). decal: label or badge drawn in the grid (KLE decal), not built as a cap."
+        },
+        "iso": {
+          "type": "string",
+          "pattern": "^[A-EKZ][0-9]{2}$",
+          "description": "ISO/IEC 9995-1 position of the key: row letter (A = space-bar row, B = shift row, C = home row, D = QWERTY row, E = number row; K and up above, Z below) + two-digit column (01 = the column of digit 1 / Q / A / Z, 00 = left of that, e.g. E00 is § on Nordic boards and B00 is the extra ISO key < > |). Lets legends and per-language caps be attached by position across sizes. Set for the alphanumeric zone; optional elsewhere."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["alpha", "modifier", "accent", "space", "function", "nav", "numpad", "other"],
+          "description": "Colour group the key belongs to; picks its colours from keycaps.colourway. alpha: letters, digits, punctuation. modifier: Shift, Ctrl, Alt, Tab, Caps, Backspace, Enter (when not accent). accent: keys in the set's accent colour (often Esc, Enter, arrows). space: space bar(s). function: F-keys. nav: Ins/Del/Home/End/PgUp/PgDn and arrows. numpad: numpad keys. Colourway fallback: function/nav/numpad -> modifier, space -> modifier."
+        },
+        "legend": {
+          "$ref": "#/$defs/legend"
+        },
+        "profileRow": {
+          "type": "string",
+          "enum": ["R0", "R1", "R2", "R3", "R4", "R5", "space", "uniform"],
+          "description": "The sculpted-row cap this key wears, as the keycap set labels it. Conventions differ by profile (Cherry/GMK sets go R1, R1, R2, R3, R4, R4|R5 from the Esc row down; SA numbers R1 for the number row down to R4/R3; OEM sets often number the other way), so store the set's own label, not a computed index. Omit to let the builder use the profile's default row map by physical row."
+        },
+        "homing": {
+          "type": "string",
+          "enum": ["bar", "dot", "deep-dish", "none"],
+          "description": "Homing feature on the cap (F/J, numpad 5): a raised bar, a dot/nub, a deeper dish, or none."
+        },
+        "stepped": {
+          "type": "boolean",
+          "description": "True for a stepped key (e.g. stepped Caps Lock: 1.75u cap with a 1.25u top). The second rectangle is the lower step, as in KLE."
+        },
+        "half": {
+          "type": "string",
+          "enum": ["left", "right"],
+          "description": "Which half the key is on, for split boards."
+        },
+        "colour": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Per-key override of the colourway (artisans, a single red Esc).",
+          "properties": {
+            "cap": { "$ref": "#/$defs/colour", "description": "Keycap colour." },
+            "legend": { "$ref": "#/$defs/colour", "description": "Legend colour." }
+          }
+        }
+      }
+    },
+    "legend": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What is printed on the key. Positions follow the usual layout: main (unshifted, bottom-left on two-level caps, or the only centred glyph), shift (top-left), altgr (bottom-right, third level), front (side-printed). Strings are the glyphs as printed (e.g. 'Å', '⇧', 'Enter'); empty string = no legend there.",
+      "properties": {
+        "main": { "type": "string", "maxLength": 16, "description": "Primary legend (lower or only glyph)." },
+        "shift": { "type": "string", "maxLength": 16, "description": "Shifted legend (upper-left)." },
+        "altgr": { "type": "string", "maxLength": 16, "description": "AltGr / third-level legend (lower-right), e.g. '@' on Swedish 2." },
+        "front": { "type": "string", "maxLength": 16, "description": "Legend printed on the front face (side-printed / Fn layer)." },
+        "extra": {
+          "type": "array",
+          "maxItems": 4,
+          "items": { "type": "string", "maxLength": 16 },
+          "description": "Further glyphs (combined Nordic caps carry SE/FI, NO and DK letters on one key; JIS kana)."
+        }
+      }
+    },
+    "keycaps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "colourway"],
+      "description": "The keycap set. Shape (profile) and colours are mostly visible in a photo; material is partly visible (texture, shine); legend method is partly visible at close range.",
+      "properties": {
+        "profile": {
+          "type": "string",
+          "enum": [
+            "cherry", "oem", "sa", "dsa", "xda", "mt3", "kat", "kam", "mda", "asa", "osa", "ksa", "lsa", "dcs", "dss", "g20",
+            "ibm-cylindrical", "topre", "choc-mbk", "choc-cs", "low-profile", "chiclet", "flat", "other", "unknown"
+          ],
+          "description": "Keycap profile family. Sculpted, cylindrical dish: cherry (low, ~GMK), oem (most stock boards, taller than Cherry), dcs (Signature Plastics' OEM-like), ibm-cylindrical (Model M / Beamspring-era caps). Sculpted, spherical dish: sa (tall), mt3 (tall, deep 'squared spherical' dish), kat (medium-tall), asa (Akko), osa (Keychron mid-height), ksa (Keychron SA-like), lsa (Keychron), dss (SP uniform-ish). Uniform (same shape every row), spherical dish: dsa (low), xda (low-medium, wide top), kam (uniform KAT), mda (uniform, Melgeek/Big Bang), g20 (flat-topped low uniform). topre: Topre-mount caps (HHKB, Realforce), sculpted cylindrical. Low: choc-mbk (uniform Choc v1 caps), choc-cs (sculpted Choc caps such as Chosfox CS), low-profile (other low caps on GL/Gateron LP switches, e.g. G915, NuPhy nSA), chiclet (scissor laptop caps). flat: flat-topped caps not otherwise listed."
+        },
+        "sculpt": {
+          "type": "string",
+          "enum": ["sculpted", "uniform", "unknown"],
+          "description": "sculpted: row-dependent height and angle (R1..R4). uniform: every row identical (DSA, XDA, KAM, MBK). Usually implied by profile; set when a profile is unknown but the sculpt is seen from the side."
+        },
+        "dish": {
+          "type": "string",
+          "enum": ["cylindrical", "spherical", "squared-spherical", "flat", "unknown"],
+          "description": "Top surface: cylindrical (curved left-right only: Cherry, OEM, Topre), spherical (bowl: SA, DSA, XDA, KAT), squared-spherical (MT3), flat (chiclet, G20)."
+        },
+        "material": {
+          "type": "string",
+          "enum": ["abs", "pbt", "pom", "pc", "pmma", "resin", "metal", "other", "unknown"],
+          "description": "Cap plastic. abs: smooth, glossy when worn, yellows under UV; pbt: matte, grainy, does not shine quickly; pom: slippery, often translucent white; pc: clear/translucent caps; pmma: acrylic; resin: artisan or cast caps; metal. A photo shows texture and shine at best; usually spec or assumed."
+        },
+        "legends": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "How the set is labelled.",
+          "properties": {
+            "language": {
+              "type": "string",
+              "enum": ["sv-SE", "fi-FI", "nb-NO", "da-DK", "nordic", "is-IS", "en-US", "en-GB", "de-DE", "de-CH", "fr-FR", "es-ES", "it-IT", "pt-BR", "ja-JP", "ko-KR", "us-intl", "blank", "other", "unknown"],
+              "description": "Whose legends are printed (the keycap set, not the OS keymap). sv-SE and fi-FI share one layout (Ö at C10, Ä at C11, Å at D11); nb-NO has Ø at C10, Æ at C11; da-DK has Æ at C10, Ø at C11. nordic: the combined 'NR' set with SE/FI, NO and DK letters on the same caps. blank: no legends (HHKB blank, DSA blanks). Tell from C10/C11/D11/E00 legends."
+            },
+            "os": {
+              "type": "string",
+              "enum": ["windows", "mac", "both", "none", "unknown"],
+              "description": "Which modifier legends are on the board: Windows (Win, Alt), Mac (⌘, ⌥), both printed or swapped caps included."
+            },
+            "method": {
+              "type": "string",
+              "enum": ["double-shot", "dye-sublimation", "laser", "pad-print", "uv-print", "engraved-infill", "none", "unknown"],
+              "description": "How legends are made. double-shot: legend moulded through the cap (crisp, any colours, cannot wear). dye-sublimation: dye in the surface, legend darker than the cap (no white-on-black). laser: etched/charred/foamed (grey-beige or near-white, lower contrast). pad-print: ink on the surface, wears off. uv-print: printed and cured (often over a coat). engraved-infill: recessed legend with paint. none: blank caps. Close-up photos can separate some; otherwise spec or unknown."
+            },
+            "shineThrough": {
+              "type": "boolean",
+              "description": "True when legends are translucent so backlight shines through them."
+            },
+            "placement": {
+              "type": "string",
+              "enum": ["top-left", "centered", "top-center", "front", "mixed", "none", "unknown"],
+              "description": "Where main legends sit on alpha caps: top-left (classic), centered (many gaming boards, Keychron side-lit sets), top-center, front (side-printed only), mixed."
+            },
+            "sublegends": {
+              "type": "boolean",
+              "description": "True when caps carry secondary (Fn-layer or second-language) legends besides the main ones."
+            }
+          }
+        },
+        "colourway": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["alpha"],
+          "description": "Cap and legend colours per key role. A key uses keys[].colour, else its role's entry here, else the fallback chain (function/nav/numpad -> modifier -> alpha; space -> modifier -> alpha; accent -> modifier -> alpha). Read from the photo after white balance.",
+          "properties": {
+            "alpha": { "$ref": "#/$defs/capColours", "description": "Letter, digit and punctuation caps." },
+            "modifier": { "$ref": "#/$defs/capColours", "description": "Modifier caps." },
+            "accent": { "$ref": "#/$defs/capColours", "description": "Accent caps (often Esc, Enter, arrows)." },
+            "space": { "$ref": "#/$defs/capColours", "description": "Space bar." },
+            "function": { "$ref": "#/$defs/capColours", "description": "F-keys, when they differ from modifiers." },
+            "nav": { "$ref": "#/$defs/capColours", "description": "Navigation and arrow caps, when they differ." },
+            "numpad": { "$ref": "#/$defs/capColours", "description": "Numpad caps, when they differ." },
+            "name": { "type": "string", "description": "Set name when known (e.g. 'GMK Olivia'); free text." }
+          }
+        },
+        "rowHeightsMm": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Optional measured or sourced override of cap heights per profile row, top of switch housing excluded: total cap height in mm. Leave out to use the builder's profile table (which must cite its own sources).",
+          "patternProperties": {
+            "^(R[0-5]|space)$": { "type": "number", "minimum": 1, "maximum": 25, "description": "Total cap height for this row in mm." }
+          }
+        }
+      }
+    },
+    "capColours": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cap"],
+      "description": "Colours of one key group.",
+      "properties": {
+        "cap": { "$ref": "#/$defs/colour", "description": "Keycap body colour." },
+        "legend": { "$ref": "#/$defs/colour", "description": "Main legend colour." },
+        "sublegend": { "$ref": "#/$defs/colour", "description": "Secondary legend colour, when different." }
+      }
+    },
+    "switches": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The key switches. Almost never visible in a normal photo (caps hide them); family is inferable from height class, case and product; feel and name come from specs. Expect provenance 'spec' or 'assumed'.",
+      "properties": {
+        "family": {
+          "type": "string",
+          "enum": ["mx", "hall-effect", "optical", "topre", "alps", "buckling-spring", "beam-spring", "choc-v1", "choc-v2", "gl", "low-profile-mx", "membrane", "scissor", "other", "unknown"],
+          "description": "mx: Cherry MX and clones (Gateron, Kailh BOX, Akko...), cross stem. hall-effect: magnetic switches read by Hall sensors, adjustable actuation (Wooting Lekker, Gateron magnetic, ROG/SteelSeries/MonsGeek HE). optical: light-gate switches. topre: electro-capacitive rubber-dome + spring (HHKB, Realforce). alps: Alps SKCM/SKCL and clones (Matias). buckling-spring: IBM Model M, Unicomp. beam-spring: IBM capacitive beam spring (5251/3278 era). choc-v1: Kailh PG1350 (own stem, 18x17 mm pitch common). choc-v2: Kailh PG1353 (MX-compatible stem). gl: Logitech low-profile GL. low-profile-mx: other low MX-stem switches (Gateron low-profile, Cherry MX ULP/LP). membrane: rubber dome over membrane (office boards). scissor: laptop/chiclet."
+        },
+        "feel": {
+          "type": "string",
+          "enum": ["linear", "tactile", "clicky", "unknown"],
+          "description": "Spec-only: linear (smooth), tactile (bump), clicky (bump + click). Topre and rubber domes are tactile; buckling spring is clicky."
+        },
+        "name": {
+          "type": ["string", "null"],
+          "description": "Switch model as specified, e.g. 'Gateron G Pro Brown', 'Topre 45 g', 'Lekker L60'."
+        },
+        "hotswap": {
+          "type": ["boolean", "null"],
+          "description": "Spec-only: switches can be changed without soldering."
+        },
+        "travelMm": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 6,
+          "description": "Spec-only total travel in mm, if published."
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["colour"],
+      "description": "The case (enclosure). Colour, key exposure, outline proportions and wedge are visible; material is often inferable (anodised aluminium vs plastic sheen); mount and weight are spec-only.",
+      "properties": {
+        "material": {
+          "type": "string",
+          "enum": ["aluminium", "plastic", "polycarbonate", "acrylic", "wood", "steel", "copper", "brass", "zinc-alloy", "titanium", "mixed", "other", "unknown"],
+          "description": "Main visible case material. plastic = ABS or unspecified moulded plastic; polycarbonate and acrylic are often clear or frosted; mixed: e.g. aluminium top + plastic bottom (also give bottomMaterial). Copper and brass are mostly weights or accents on custom boards, but full copper cases exist; render as the visible top case's material."
+        },
+        "bottomMaterial": {
+          "type": "string",
+          "enum": ["aluminium", "plastic", "polycarbonate", "acrylic", "wood", "steel", "copper", "brass", "zinc-alloy", "titanium", "other", "unknown"],
+          "description": "Material of the bottom case when it differs from the top (two-piece cases)."
+        },
+        "finish": {
+          "type": "string",
+          "enum": ["anodised", "e-coated", "cerakote", "powder-coated", "painted", "polished", "brushed", "bead-blasted", "raw", "matte", "glossy", "frosted", "clear", "textured", "unknown"],
+          "description": "Surface finish as seen (drives the render material: roughness, metalness, transmission)."
+        },
+        "colour": { "$ref": "#/$defs/colour", "description": "Main case colour as seen (top case)." },
+        "bottomColour": { "$ref": "#/$defs/colour", "description": "Bottom case colour when it differs (two-tone)." },
+        "keyExposure": {
+          "type": "string",
+          "enum": ["recessed", "flush", "floating", "unknown"],
+          "description": "How far the caps stand above the case rim. recessed: high-profile case, the rim is level with or above the cap skirts (Keychron Q, GMMK Pro, Zoom75). flush: rim near the plate, cap skirts visible (many plastic boards). floating: no rim round the keys, switches/plate visible from the side (Ducky One, Filco-less 'floating key' boards, G915). Visible in any angled photo."
+        },
+        "footprintMm": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Outer size seen from above. Spec when the product is known; otherwise measured from the photo with the key pitch as scale, or derived as key area + bezels.",
+          "properties": {
+            "width": { "$ref": "#/$defs/mm", "description": "Left-right size in mm." },
+            "depth": { "$ref": "#/$defs/mm", "description": "Front-back size in mm." }
+          }
+        },
+        "heightMm": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Case height on a flat desk, feet folded, without keycaps unless stated by withCaps.",
+          "properties": {
+            "front": { "$ref": "#/$defs/mm", "description": "Height at the front edge in mm." },
+            "back": { "$ref": "#/$defs/mm", "description": "Height at the back edge in mm." },
+            "withCaps": { "type": "boolean", "description": "True when the heights include keycaps (as many spec sheets give a single height)." }
+          }
+        },
+        "typingAngleDeg": {
+          "type": "number",
+          "minimum": -15,
+          "maximum": 30,
+          "description": "Tilt of the plate/key plane relative to the desk, front low, feet folded. Negative = front higher (negative-tilt ergonomic setups)."
+        },
+        "bezelMm": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Case border round the key area (outer case edge to the nearest keycap edge at 1u pitch). Usually not published: measured from a top-down photo or derived from footprint minus key area.",
+          "properties": {
+            "top": { "$ref": "#/$defs/mm", "description": "Behind the top key row." },
+            "bottom": { "$ref": "#/$defs/mm", "description": "In front of the bottom key row." },
+            "left": { "$ref": "#/$defs/mm", "description": "Left of the left-most keys." },
+            "right": { "$ref": "#/$defs/mm", "description": "Right of the right-most keys." }
+          }
+        },
+        "cornerRadiusMm": {
+          "$ref": "#/$defs/mm",
+          "description": "Corner radius of the case outline seen from above."
+        },
+        "outline": {
+          "type": "string",
+          "enum": ["rounded-rectangle", "wedge", "halves", "contoured", "custom", "unknown"],
+          "description": "Coarse outline: rounded-rectangle (most), wedge (rectangle that visibly thickens to the back, e.g. Model M, Zoom75), halves (one outline per split half, following the keys), contoured (Kinesis Advantage), custom (anything else; see outlineMm)."
+        },
+        "outlineMm": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 64,
+          "description": "Optional closed polygon of the case outline seen from above, in mm, origin at the key area's top-left, clockwise. For custom outlines only.",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              { "type": "number", "description": "x in mm." },
+              { "type": "number", "description": "y in mm." }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "mount": {
+          "type": "string",
+          "enum": ["tray", "top", "bottom", "sandwich", "gasket", "leaf-spring", "o-ring", "plateless", "integrated-plate", "other", "unknown"],
+          "description": "Spec-only: how the plate/PCB is held. tray: PCB screwed to standoffs in the bottom case. top / bottom: plate screwed to the top / bottom case. sandwich: plate clamped between top and bottom. gasket: plate held by soft gaskets between case halves. leaf-spring: plate on flexible tabs. o-ring: PCB/plate suspended in an O-ring. plateless: no plate. integrated-plate: plate part of the case. Not visible in a photo; never scored."
+        },
+        "weightG": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 10000,
+          "description": "Spec-only: mass in grams of the assembled board (state in provenance note whether the cable is included)."
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Visible extras that change the model. Positions in u relative to the key area's top-left (may be outside it), so the builder can place them on the case.",
+      "properties": {
+        "controls": {
+          "type": "array",
+          "description": "Knobs, rollers and buttons that are not in a key position (a knob in a key position is a key with kind 'encoder').",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind"],
+            "properties": {
+              "kind": { "type": "string", "enum": ["knob", "roller", "button", "slider", "touch-bar", "trackpoint", "trackball", "touchpad"], "description": "Type of control." },
+              "x": { "type": "number", "description": "Centre x in u." },
+              "y": { "type": "number", "description": "Centre y in u." },
+              "diameterMm": { "$ref": "#/$defs/mm", "description": "Diameter for knobs/rollers/trackballs, if known." },
+              "colour": { "$ref": "#/$defs/colour", "description": "Colour of the control." }
+            }
+          }
+        },
+        "screen": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "description": "A display on the case (OLED on Corne/Lily58, LCD on some 75% boards). Null when none.",
+          "properties": {
+            "x": { "type": "number", "description": "Left edge in u." },
+            "y": { "type": "number", "description": "Top edge in u." },
+            "w": { "type": "number", "exclusiveMinimum": 0, "description": "Width in u." },
+            "h": { "type": "number", "exclusiveMinimum": 0, "description": "Height in u." }
+          }
+        },
+        "badge": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "description": "Logo badge or plate on the case. Null when none.",
+          "properties": {
+            "position": { "type": "string", "enum": ["top-left", "top-center", "top-right", "front", "back", "side", "bottom"], "description": "Where it sits." },
+            "colour": { "$ref": "#/$defs/colour", "description": "Badge colour." }
+          }
+        },
+        "lighting": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Backlight and other LEDs. Visible only when lit in the photo; otherwise spec.",
+          "properties": {
+            "type": { "type": "string", "enum": ["none", "single-colour", "rgb", "unknown"], "description": "Kind of per-key backlight." },
+            "litInPhoto": { "type": "boolean", "description": "True when lights are on in this photo (the render should match)." },
+            "extras": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "type": "string", "enum": ["underglow", "side-strip", "logo", "indicators"] },
+              "description": "Other lighting: underglow, light strips on the case side, a lit logo, lock indicators."
+            }
+          }
+        },
+        "connector": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Cable connection. Usually visible on a top-down photo only as the cable's exit point.",
+          "properties": {
+            "type": { "type": "string", "enum": ["usb-c", "usb-micro", "usb-mini", "fixed-cable", "sdl", "ps2", "din", "wireless-only", "trrs", "unknown"], "description": "Connector or cable type. sdl: IBM's removable SDL cable socket." },
+            "edge": { "type": "string", "enum": ["back", "left", "right", "front"], "description": "Which case edge it leaves from." },
+            "offset": { "type": "string", "enum": ["left", "center", "right"], "description": "Position along that edge, seen from above with the board's front towards the viewer." }
+          }
+        },
+        "feet": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Feet under the case.",
+          "properties": {
+            "kind": { "type": "string", "enum": ["none", "flip-out", "multi-stage", "magnetic", "fixed", "unknown"], "description": "none: flat rubber pads only. flip-out: one-step flip feet. multi-stage: two or more heights. magnetic: snap-on feet. fixed: fixed raised rear feet." },
+            "deployed": { "type": "boolean", "description": "True when the feet are out in this photo (changes the visible angle)." }
+          }
+        },
+        "extras": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Other visible features the builder may draw.",
+          "items": {
+            "type": "string",
+            "enum": ["media-keys", "indicator-leds", "usb-hub", "wrist-rest", "dip-switches", "mode-switch", "weight-visible", "palm-pads"]
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source"],
+      "description": "Where a value came from and how sure it is.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["seen", "measured", "spec", "inferred", "assumed"],
+          "description": "seen: visible in this photo (a person or the reader can point at it). measured: computed from the photo (e.g. bezel from pixels with key pitch as scale, fitted colours). spec: from a cited specification (manufacturer, catalogue product, QMK definition). inferred: deduced from other values (ISO + Ö at C10 -> sv-SE; product -> mount). assumed: a default or prior (catalogue type default, most common value) not checked against anything."
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Reader's or annotator's confidence (0-1). Readers should calibrate it on the gold set."
+        },
+        "by": {
+          "type": "string",
+          "description": "Who set the value: 'reader:<name>@<version>', 'human:<handle>', 'catalog:<product-id>', 'qmk:<path>'."
+        },
+        "ref": {
+          "type": "string",
+          "description": "Source reference for spec values: a URL or a catalogue id."
+        },
+        "note": {
+          "type": "string",
+          "description": "Free text, e.g. a quote from the spec page or why a value was assumed."
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "by", "date", "method", "verdict"],
+      "description": "One gold-set check of one value.",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(/([^/~]|~[01])*)+$",
+          "description": "JSON Pointer of the checked value (a parent pointer checks everything under it)."
+        },
+        "by": { "type": "string", "description": "Checker, e.g. 'human:vidar'." },
+        "date": { "type": "string", "format": "date", "description": "Date of the check (YYYY-MM-DD)." },
+        "method": {
+          "type": "string",
+          "enum": ["by-eye", "zoomed", "measured-photo", "spec-sheet", "owner", "second-annotator"],
+          "description": "How it was checked: by-eye on the photo, zoomed crop, measured in the photo, against a cited spec sheet, by the board's owner, or by a second independent annotator."
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["confirmed", "corrected", "unsure", "not-visible"],
+          "description": "confirmed: the value is right. corrected: it was wrong and has been fixed (see was). unsure: cannot be decided; excluded from scoring. not-visible: the photo cannot show it; excluded from scoring."
+        },
+        "was": {
+          "description": "The previous value when the verdict is corrected (any JSON value)."
+        },
+        "note": { "type": "string", "description": "Free text." }
+      }
+    }
+  }
+}

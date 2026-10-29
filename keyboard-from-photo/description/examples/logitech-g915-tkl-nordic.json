@@ -1,0 +1,165 @@
+{
+ "schema": "keyboard/1",
+ "id": "logitech-g915-tkl-nordic",
+ "name": "Logitech G915 TKL, Nordic, carbon",
+ "product": {
+  "productId": "logitech-g915-tkl",
+  "maker": "Logitech",
+  "model": "G915 TKL",
+  "variant": null,
+  "url": "https://www.logitechg.com/en-za/shop/p/g915-tkl-wireless"
+ },
+ "form": {
+  "size": "tkl",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "low-profile",
+  "keyCount": 88
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:tkl_iso",
+  "enter": "iso",
+  "leftShift": "iso",
+  "rightShift": "2.75u",
+  "backspace": "2u",
+  "bottomRow": "6.25u",
+  "functionRow": "gapped",
+  "arrows": "inverted-t",
+  "navCluster": "full",
+  "numpad": "none"
+ },
+ "keycaps": {
+  "profile": "low-profile",
+  "sculpt": "uniform",
+  "dish": "flat",
+  "material": "abs",
+  "legends": {
+   "language": "nordic",
+   "os": "windows",
+   "method": "laser",
+   "shineThrough": true,
+   "placement": "top-left"
+  },
+  "colourway": {
+   "alpha": {
+    "cap": "#1e1f21",
+    "legend": "#e8e8e8"
+   }
+  }
+ },
+ "switches": {
+  "family": "gl",
+  "feel": "tactile",
+  "name": "GL Tactile"
+ },
+ "case": {
+  "material": "aluminium",
+  "bottomMaterial": "unknown",
+  "finish": "brushed",
+  "colour": "#2c2d30",
+  "keyExposure": "floating",
+  "outline": "rounded-rectangle",
+  "footprintMm": {
+   "width": 368,
+   "depth": 150
+  },
+  "heightMm": {
+   "back": 22,
+   "withCaps": true
+  },
+  "weightG": 810
+ },
+ "features": {
+  "controls": [
+   {
+    "kind": "roller",
+    "x": 17.6,
+    "y": -0.6
+   }
+  ],
+  "lighting": {
+   "type": "rgb",
+   "litInPhoto": true
+  },
+  "extras": [
+   "media-keys"
+  ],
+  "connector": {
+   "type": "unknown",
+   "edge": "back"
+  },
+  "feet": {
+   "kind": "multi-stage"
+  }
+ },
+ "provenanceDefault": {
+  "source": "seen",
+  "by": "human:example",
+  "note": "Illustrative instance: values marked 'seen' stand for what a reader or annotator would read from a typical photo of this board; they are not from a real photo. Spec values cite their source."
+ },
+ "provenance": {
+  "/case/footprintMm": {
+   "source": "spec",
+   "ref": "https://www.logitechg.com/en-za/shop/p/g915-tkl-wireless",
+   "note": "length 368 mm, width 150 mm (Logitech's naming)"
+  },
+  "/case/heightMm": {
+   "source": "spec",
+   "ref": "https://www.logitechg.com/en-za/shop/p/g915-tkl-wireless",
+   "note": "a single height of 22 mm; taken as the highest point incl. caps (interpretation)",
+   "confidence": 0.6
+  },
+  "/case/weightG": {
+   "source": "spec",
+   "ref": "https://www.logitechg.com/en-za/shop/p/g915-tkl-wireless",
+   "note": "810 g"
+  },
+  "/case/material": {
+   "source": "spec",
+   "ref": "https://www.logitechg.com/en-us/products/gaming-keyboards/g915-tkl-wireless.html",
+   "note": "'5052 aluminum alloy top case joins a steel-reinforced base'"
+  },
+  "/switches/family": {
+   "source": "spec",
+   "ref": "https://www.logitechg.com/en-us/products/gaming-keyboards/g915-tkl-wireless.html",
+   "note": "'low-profile mechanical switches' (GL)"
+  },
+  "/form/keyCount": {
+   "source": "inferred",
+   "note": "TKL ISO = 88 keys (ANSI 87); not checked on a spec sheet"
+  },
+  "/keycaps/legends/method": {
+   "source": "assumed",
+   "confidence": 0.3
+  },
+  "/keycaps/material": {
+   "source": "assumed",
+   "confidence": 0.5
+  },
+  "/features/controls": {
+   "source": "measured",
+   "confidence": 0.4,
+   "note": "roller centre estimated from the photo, in u from the key area's top-left"
+  },
+  "/features/connector": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "port type and place not checked"
+  },
+  "/features/feet": {
+   "source": "assumed",
+   "confidence": 0.4
+  },
+  "/keycaps/colourway": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "illustrative colours"
+  },
+  "/case/colour": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "'Carbon' colour; hex illustrative"
+  }
+ }
+}

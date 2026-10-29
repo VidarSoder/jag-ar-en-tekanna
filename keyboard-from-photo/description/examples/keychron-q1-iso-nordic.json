@@ -1,0 +1,954 @@
+{
+ "schema": "keyboard/1",
+ "id": "keychron-q1-iso-nordic",
+ "name": "Keychron Q1 (V2) ISO with knob, Swedish legends",
+ "product": {
+  "productId": "keychron-q1-v2-iso-knob",
+  "maker": "Keychron",
+  "model": "Q1",
+  "variant": "V2 ISO knob, Nordic-ISO",
+  "url": "https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard-iso-layout-collection"
+ },
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "keyCount": 82
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:keyboards/keychron/q1v2/iso_encoder:LAYOUT_iso_83",
+  "pitchMm": {
+   "x": 19.05,
+   "y": 19.05
+  },
+  "enter": "iso",
+  "leftShift": "iso",
+  "rightShift": "1.75u",
+  "backspace": "2u",
+  "bottomRow": "6.25u",
+  "functionRow": "gapped",
+  "arrows": "inverted-t-dropped",
+  "navCluster": "column",
+  "numpad": "none"
+ },
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "role": "accent",
+   "legend": {
+    "main": "Esc"
+   }
+  },
+  {
+   "x": 1.25,
+   "y": 0,
+   "role": "function",
+   "legend": {
+    "main": "F1"
+   }
+  },
+  {
+   "x": 2.25,
+   "y": 0,
+   "role": "function",
+   "legend": {
+    "main": "F2"
+   }
+  },
+  {
+   "x": 3.25,
+   "y": 0,
+   "role": "function",
+   "legend": {
+    "main": "F3"
+   }
+  },
+  {
+   "x": 4.25,
+   "y": 0,
+   "role": "function",
+   "legend": {
+    "main": "F4"
+   }
+  },
+  {
+   "x": 5.5,
+   "y": 0,
+   "role": "function",
+   "legend": {
+    "main": "F5"
+   }
+  },
+  {
+   "x": 6.5,
+   "y": 0,
+   "role": "function",
+   "legend": {
+    "main": "F6"
+   }
+  },
+  {
+   "x": 7.5,
+   "y": 0,
+   "role": "function",
+   "legend": {
+    "main": "F7"
+   }
+  },
+  {
+   "x": 8.5,
+   "y": 0,
+   "role": "function",
+   "legend": {
+    "main": "F8"
+   }
+  },
+  {
+   "x": 9.75,
+   "y": 0,
+   "role": "function",
+   "legend": {
+    "main": "F9"
+   }
+  },
+  {
+   "x": 10.75,
+   "y": 0,
+   "role": "function",
+   "legend": {
+    "main": "F10"
+   }
+  },
+  {
+   "x": 11.75,
+   "y": 0,
+   "role": "function",
+   "legend": {
+    "main": "F11"
+   }
+  },
+  {
+   "x": 12.75,
+   "y": 0,
+   "role": "function",
+   "legend": {
+    "main": "F12"
+   }
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "role": "nav",
+   "legend": {
+    "main": "Del"
+   }
+  },
+  {
+   "x": 15.25,
+   "y": 0,
+   "kind": "encoder"
+  },
+  {
+   "x": 0,
+   "y": 1.25,
+   "iso": "E00",
+   "role": "alpha",
+   "legend": {
+    "main": "§",
+    "shift": "½"
+   }
+  },
+  {
+   "x": 1,
+   "y": 1.25,
+   "iso": "E01",
+   "role": "alpha",
+   "legend": {
+    "main": "1",
+    "shift": "!"
+   }
+  },
+  {
+   "x": 2,
+   "y": 1.25,
+   "iso": "E02",
+   "role": "alpha",
+   "legend": {
+    "main": "2",
+    "shift": "\"",
+    "altgr": "@"
+   }
+  },
+  {
+   "x": 3,
+   "y": 1.25,
+   "iso": "E03",
+   "role": "alpha",
+   "legend": {
+    "main": "3",
+    "shift": "#",
+    "altgr": "£"
+   }
+  },
+  {
+   "x": 4,
+   "y": 1.25,
+   "iso": "E04",
+   "role": "alpha",
+   "legend": {
+    "main": "4",
+    "shift": "¤",
+    "altgr": "$"
+   }
+  },
+  {
+   "x": 5,
+   "y": 1.25,
+   "iso": "E05",
+   "role": "alpha",
+   "legend": {
+    "main": "5",
+    "shift": "%",
+    "altgr": "€"
+   }
+  },
+  {
+   "x": 6,
+   "y": 1.25,
+   "iso": "E06",
+   "role": "alpha",
+   "legend": {
+    "main": "6",
+    "shift": "&"
+   }
+  },
+  {
+   "x": 7,
+   "y": 1.25,
+   "iso": "E07",
+   "role": "alpha",
+   "legend": {
+    "main": "7",
+    "shift": "/",
+    "altgr": "{"
+   }
+  },
+  {
+   "x": 8,
+   "y": 1.25,
+   "iso": "E08",
+   "role": "alpha",
+   "legend": {
+    "main": "8",
+    "shift": "(",
+    "altgr": "["
+   }
+  },
+  {
+   "x": 9,
+   "y": 1.25,
+   "iso": "E09",
+   "role": "alpha",
+   "legend": {
+    "main": "9",
+    "shift": ")",
+    "altgr": "]"
+   }
+  },
+  {
+   "x": 10,
+   "y": 1.25,
+   "iso": "E10",
+   "role": "alpha",
+   "legend": {
+    "main": "0",
+    "shift": "=",
+    "altgr": "}"
+   }
+  },
+  {
+   "x": 11,
+   "y": 1.25,
+   "iso": "E11",
+   "role": "alpha",
+   "legend": {
+    "main": "+",
+    "shift": "?",
+    "altgr": "\\"
+   }
+  },
+  {
+   "x": 12,
+   "y": 1.25,
+   "iso": "E12",
+   "role": "alpha",
+   "legend": {
+    "main": "´",
+    "shift": "`"
+   }
+  },
+  {
+   "x": 13,
+   "y": 1.25,
+   "w": 2,
+   "iso": "E14",
+   "role": "modifier",
+   "legend": {
+    "main": "⌫"
+   }
+  },
+  {
+   "x": 15.25,
+   "y": 1.25,
+   "role": "nav"
+  },
+  {
+   "x": 0,
+   "y": 2.25,
+   "w": 1.5,
+   "iso": "D00",
+   "role": "modifier",
+   "legend": {
+    "main": "Tab"
+   }
+  },
+  {
+   "x": 1.5,
+   "y": 2.25,
+   "iso": "D01",
+   "role": "alpha",
+   "legend": {
+    "main": "Q"
+   }
+  },
+  {
+   "x": 2.5,
+   "y": 2.25,
+   "iso": "D02",
+   "role": "alpha",
+   "legend": {
+    "main": "W"
+   }
+  },
+  {
+   "x": 3.5,
+   "y": 2.25,
+   "iso": "D03",
+   "role": "alpha",
+   "legend": {
+    "main": "E",
+    "altgr": "€"
+   }
+  },
+  {
+   "x": 4.5,
+   "y": 2.25,
+   "iso": "D04",
+   "role": "alpha",
+   "legend": {
+    "main": "R"
+   }
+  },
+  {
+   "x": 5.5,
+   "y": 2.25,
+   "iso": "D05",
+   "role": "alpha",
+   "legend": {
+    "main": "T"
+   }
+  },
+  {
+   "x": 6.5,
+   "y": 2.25,
+   "iso": "D06",
+   "role": "alpha",
+   "legend": {
+    "main": "Y"
+   }
+  },
+  {
+   "x": 7.5,
+   "y": 2.25,
+   "iso": "D07",
+   "role": "alpha",
+   "legend": {
+    "main": "U"
+   }
+  },
+  {
+   "x": 8.5,
+   "y": 2.25,
+   "iso": "D08",
+   "role": "alpha",
+   "legend": {
+    "main": "I"
+   }
+  },
+  {
+   "x": 9.5,
+   "y": 2.25,
+   "iso": "D09",
+   "role": "alpha",
+   "legend": {
+    "main": "O"
+   }
+  },
+  {
+   "x": 10.5,
+   "y": 2.25,
+   "iso": "D10",
+   "role": "alpha",
+   "legend": {
+    "main": "P"
+   }
+  },
+  {
+   "x": 11.5,
+   "y": 2.25,
+   "iso": "D11",
+   "role": "alpha",
+   "legend": {
+    "main": "Å"
+   }
+  },
+  {
+   "x": 12.5,
+   "y": 2.25,
+   "iso": "D12",
+   "role": "alpha",
+   "legend": {
+    "main": "¨",
+    "shift": "^",
+    "altgr": "~"
+   }
+  },
+  {
+   "x": 15.25,
+   "y": 2.25,
+   "role": "nav"
+  },
+  {
+   "x": 0,
+   "y": 3.25,
+   "w": 1.75,
+   "iso": "C00",
+   "role": "modifier",
+   "legend": {
+    "main": "Caps Lock"
+   }
+  },
+  {
+   "x": 1.75,
+   "y": 3.25,
+   "iso": "C01",
+   "role": "alpha",
+   "legend": {
+    "main": "A"
+   }
+  },
+  {
+   "x": 2.75,
+   "y": 3.25,
+   "iso": "C02",
+   "role": "alpha",
+   "legend": {
+    "main": "S"
+   }
+  },
+  {
+   "x": 3.75,
+   "y": 3.25,
+   "iso": "C03",
+   "role": "alpha",
+   "legend": {
+    "main": "D"
+   }
+  },
+  {
+   "x": 4.75,
+   "y": 3.25,
+   "iso": "C04",
+   "role": "alpha",
+   "legend": {
+    "main": "F"
+   },
+   "homing": "bar"
+  },
+  {
+   "x": 5.75,
+   "y": 3.25,
+   "iso": "C05",
+   "role": "alpha",
+   "legend": {
+    "main": "G"
+   }
+  },
+  {
+   "x": 6.75,
+   "y": 3.25,
+   "iso": "C06",
+   "role": "alpha",
+   "legend": {
+    "main": "H"
+   }
+  },
+  {
+   "x": 7.75,
+   "y": 3.25,
+   "iso": "C07",
+   "role": "alpha",
+   "legend": {
+    "main": "J"
+   },
+   "homing": "bar"
+  },
+  {
+   "x": 8.75,
+   "y": 3.25,
+   "iso": "C08",
+   "role": "alpha",
+   "legend": {
+    "main": "K"
+   }
+  },
+  {
+   "x": 9.75,
+   "y": 3.25,
+   "iso": "C09",
+   "role": "alpha",
+   "legend": {
+    "main": "L"
+   }
+  },
+  {
+   "x": 10.75,
+   "y": 3.25,
+   "iso": "C10",
+   "role": "alpha",
+   "legend": {
+    "main": "Ö"
+   }
+  },
+  {
+   "x": 11.75,
+   "y": 3.25,
+   "iso": "C11",
+   "role": "alpha",
+   "legend": {
+    "main": "Ä"
+   }
+  },
+  {
+   "x": 12.75,
+   "y": 3.25,
+   "iso": "C12",
+   "role": "alpha",
+   "legend": {
+    "main": "'",
+    "shift": "*"
+   }
+  },
+  {
+   "x": 13.75,
+   "y": 2.25,
+   "w": 1.25,
+   "h": 2,
+   "iso": "C13",
+   "role": "accent",
+   "legend": {
+    "main": "Enter"
+   },
+   "x2": -0.25,
+   "w2": 1.5,
+   "h2": 1
+  },
+  {
+   "x": 15.25,
+   "y": 3.25,
+   "role": "nav"
+  },
+  {
+   "x": 0,
+   "y": 4.25,
+   "w": 1.25,
+   "iso": "B99",
+   "role": "modifier",
+   "legend": {
+    "main": "⇧"
+   }
+  },
+  {
+   "x": 1.25,
+   "y": 4.25,
+   "iso": "B00",
+   "role": "alpha",
+   "legend": {
+    "main": "<",
+    "shift": ">",
+    "altgr": "|"
+   }
+  },
+  {
+   "x": 2.25,
+   "y": 4.25,
+   "iso": "B01",
+   "role": "alpha",
+   "legend": {
+    "main": "Z"
+   }
+  },
+  {
+   "x": 3.25,
+   "y": 4.25,
+   "iso": "B02",
+   "role": "alpha",
+   "legend": {
+    "main": "X"
+   }
+  },
+  {
+   "x": 4.25,
+   "y": 4.25,
+   "iso": "B03",
+   "role": "alpha",
+   "legend": {
+    "main": "C"
+   }
+  },
+  {
+   "x": 5.25,
+   "y": 4.25,
+   "iso": "B04",
+   "role": "alpha",
+   "legend": {
+    "main": "V"
+   }
+  },
+  {
+   "x": 6.25,
+   "y": 4.25,
+   "iso": "B05",
+   "role": "alpha",
+   "legend": {
+    "main": "B"
+   }
+  },
+  {
+   "x": 7.25,
+   "y": 4.25,
+   "iso": "B06",
+   "role": "alpha",
+   "legend": {
+    "main": "N"
+   }
+  },
+  {
+   "x": 8.25,
+   "y": 4.25,
+   "iso": "B07",
+   "role": "alpha",
+   "legend": {
+    "main": "M"
+   }
+  },
+  {
+   "x": 9.25,
+   "y": 4.25,
+   "iso": "B08",
+   "role": "alpha",
+   "legend": {
+    "main": ",",
+    "shift": ";"
+   }
+  },
+  {
+   "x": 10.25,
+   "y": 4.25,
+   "iso": "B09",
+   "role": "alpha",
+   "legend": {
+    "main": ".",
+    "shift": ":"
+   }
+  },
+  {
+   "x": 11.25,
+   "y": 4.25,
+   "iso": "B10",
+   "role": "alpha",
+   "legend": {
+    "main": "-",
+    "shift": "_"
+   }
+  },
+  {
+   "x": 12.25,
+   "y": 4.25,
+   "w": 1.75,
+   "iso": "B11",
+   "role": "modifier",
+   "legend": {
+    "main": "⇧"
+   }
+  },
+  {
+   "x": 14.25,
+   "y": 4.5,
+   "role": "nav",
+   "legend": {
+    "main": "↑"
+   }
+  },
+  {
+   "x": 0,
+   "y": 5.25,
+   "w": 1.25,
+   "role": "modifier",
+   "legend": {
+    "main": "Ctrl"
+   }
+  },
+  {
+   "x": 1.25,
+   "y": 5.25,
+   "w": 1.25,
+   "role": "modifier",
+   "legend": {
+    "main": "Win"
+   }
+  },
+  {
+   "x": 2.5,
+   "y": 5.25,
+   "w": 1.25,
+   "role": "modifier",
+   "legend": {
+    "main": "Alt"
+   }
+  },
+  {
+   "x": 3.75,
+   "y": 5.25,
+   "w": 6.25,
+   "iso": "A03",
+   "role": "space"
+  },
+  {
+   "x": 10,
+   "y": 5.25,
+   "role": "modifier",
+   "legend": {
+    "main": "AltGr"
+   }
+  },
+  {
+   "x": 11,
+   "y": 5.25,
+   "role": "modifier",
+   "legend": {
+    "main": "Fn"
+   }
+  },
+  {
+   "x": 12,
+   "y": 5.25,
+   "role": "modifier",
+   "legend": {
+    "main": "Ctrl"
+   }
+  },
+  {
+   "x": 13.25,
+   "y": 5.5,
+   "role": "nav",
+   "legend": {
+    "main": "←"
+   }
+  },
+  {
+   "x": 14.25,
+   "y": 5.5,
+   "role": "nav",
+   "legend": {
+    "main": "↓"
+   }
+  },
+  {
+   "x": 15.25,
+   "y": 5.5,
+   "role": "nav",
+   "legend": {
+    "main": "→"
+   }
+  }
+ ],
+ "keycaps": {
+  "profile": "osa",
+  "sculpt": "sculpted",
+  "dish": "spherical",
+  "material": "abs",
+  "legends": {
+   "language": "sv-SE",
+   "os": "both",
+   "method": "unknown",
+   "shineThrough": true,
+   "placement": "top-left"
+  },
+  "colourway": {
+   "alpha": {
+    "cap": "#2b2b2d",
+    "legend": "#f2f2f2"
+   },
+   "modifier": {
+    "cap": "#55565a",
+    "legend": "#f2f2f2"
+   },
+   "accent": {
+    "cap": "#c8452c",
+    "legend": "#f2f2f2"
+   }
+  }
+ },
+ "switches": {
+  "family": "mx",
+  "feel": "tactile",
+  "name": "Gateron G Pro Brown",
+  "hotswap": true
+ },
+ "case": {
+  "material": "aluminium",
+  "finish": "anodised",
+  "colour": "#2a2b2e",
+  "keyExposure": "recessed",
+  "outline": "rounded-rectangle",
+  "mount": "gasket",
+  "weightG": 1825
+ },
+ "features": {
+  "lighting": {
+   "type": "rgb",
+   "litInPhoto": false
+  },
+  "connector": {
+   "type": "usb-c",
+   "edge": "back"
+  },
+  "feet": {
+   "kind": "none"
+  }
+ },
+ "provenanceDefault": {
+  "source": "seen",
+  "by": "human:example",
+  "note": "Illustrative instance: values marked 'seen' stand for what a reader or annotator would read from a typical photo of this board; they are not from a real photo. Spec values cite their source."
+ },
+ "provenance": {
+  "/product": {
+   "source": "spec",
+   "ref": "https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard-iso-layout-collection",
+   "note": "Layout Version option 'Nordic-ISO'"
+  },
+  "/keys": {
+   "source": "spec",
+   "ref": "https://github.com/qmk/qmk_firmware/blob/master/keyboards/keychron/q1v2/iso_encoder/keyboard.json",
+   "note": "positions from QMK LAYOUT_iso_83; ISO Enter's top part (x2/w2/h2) added; legends from https://kbdlayout.info/kbdsw"
+  },
+  "/layout/ref": {
+   "source": "spec",
+   "ref": "https://github.com/qmk/qmk_firmware/blob/master/keyboards/keychron/q1v2/iso_encoder/keyboard.json"
+  },
+  "/keycaps/profile": {
+   "source": "spec",
+   "ref": "https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard-iso-layout-collection",
+   "note": "'OSA Profile ABS backlight shine-through keycaps'"
+  },
+  "/keycaps/material": {
+   "source": "spec",
+   "ref": "https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard-iso-layout-collection"
+  },
+  "/keycaps/legends/shineThrough": {
+   "source": "spec",
+   "ref": "https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard-iso-layout-collection"
+  },
+  "/keycaps/legends/os": {
+   "source": "spec",
+   "ref": "https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard-iso-layout-collection",
+   "note": "'included Mac & Windows keycaps'"
+  },
+  "/keycaps/colourway": {
+   "source": "assumed",
+   "confidence": 0.3,
+   "note": "illustrative colours, not measured"
+  },
+  "/case/colour": {
+   "source": "assumed",
+   "confidence": 0.5,
+   "note": "'Carbon Black' variant; hex illustrative"
+  },
+  "/switches": {
+   "source": "spec",
+   "ref": "https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard-iso-layout-collection",
+   "note": "options Gateron G Pro Red / Brown; Brown chosen for the example"
+  },
+  "/switches/feel": {
+   "source": "inferred",
+   "note": "brown = tactile"
+  },
+  "/case/material": {
+   "source": "spec",
+   "ref": "https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard-iso-layout-collection",
+   "note": "'Full CNC machined aluminum'"
+  },
+  "/case/mount": {
+   "source": "spec",
+   "ref": "https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard-iso-layout-collection",
+   "note": "'gasket mount, Steel plate'"
+  },
+  "/case/weightG": {
+   "source": "spec",
+   "ref": "https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard-iso-layout-collection",
+   "note": "'1825 g ± 10 g (Fully Assembled version)'"
+  },
+  "/features/lighting/type": {
+   "source": "spec",
+   "ref": "https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard-iso-layout-collection",
+   "note": "'South-facing RGB LED'"
+  },
+  "/features/feet": {
+   "source": "assumed",
+   "confidence": 0.5,
+   "note": "the Q1 Max page says the feet are 2.4 mm high and the angle is 5.2 degrees; not checked for the Q1 V2"
+  }
+ },
+ "checks": [
+  {
+   "path": "/layout/standard",
+   "by": "human:example",
+   "date": "2026-10-29",
+   "method": "by-eye",
+   "verdict": "confirmed",
+   "note": "tall Enter and the < > | key beside a short left Shift"
+  },
+  {
+   "path": "/keycaps/legends/language",
+   "by": "human:example",
+   "date": "2026-10-29",
+   "method": "zoomed",
+   "verdict": "corrected",
+   "was": "nordic",
+   "note": "only Ö and Ä on C10/C11, no Ø/Æ, so sv-SE not combined Nordic"
+  },
+  {
+   "path": "/case/mount",
+   "by": "human:example",
+   "date": "2026-10-29",
+   "method": "spec-sheet",
+   "verdict": "not-visible"
+  }
+ ],
+ "notes": "Footprint and heights are left out: the Q1 V2 ISO page gives none in its text (the Q1 Max page gives 145 x 327.5 mm for a different model). The builder derives the footprint from the key area plus bezels."
+}

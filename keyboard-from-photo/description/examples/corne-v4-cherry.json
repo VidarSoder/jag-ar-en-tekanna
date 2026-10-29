@@ -1,0 +1,402 @@
+{
+ "schema": "keyboard/1",
+ "id": "corne-v4-cherry",
+ "name": "Corne (crkbd) Cherry v4, 3x6+3",
+ "product": {
+  "productId": "foostan-corne-cherry-v4",
+  "maker": "foostan",
+  "model": "Corne Cherry",
+  "variant": "v4",
+  "url": "https://github.com/foostan/crkbd"
+ },
+ "form": {
+  "size": "other",
+  "arrangement": "column-stagger",
+  "split": "split",
+  "height": "standard",
+  "keyCount": 42
+ },
+ "split": {
+  "mirrored": true,
+  "gapMm": 60,
+  "splayDeg": 0,
+  "tentDeg": 0,
+  "connected": "cable"
+ },
+ "layout": {
+  "standard": "none",
+  "ref": "qmk:split_3x6_3",
+  "enter": "1u",
+  "leftShift": "other",
+  "rightShift": "other",
+  "backspace": "1u",
+  "bottomRow": "thumb-cluster",
+  "functionRow": "none",
+  "arrows": "layer",
+  "navCluster": "none",
+  "numpad": "none"
+ },
+ "keys": [
+  {
+   "x": 0,
+   "y": 0.3,
+   "half": "left",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 0.3,
+   "half": "left",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 0.1,
+   "half": "left",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "half": "left",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 0.1,
+   "half": "left",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 0.2,
+   "half": "left",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 0.2,
+   "half": "right",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 0.1,
+   "half": "right",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "half": "right",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 0.1,
+   "half": "right",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 0.3,
+   "half": "right",
+   "role": "alpha"
+  },
+  {
+   "x": 14,
+   "y": 0.3,
+   "half": "right",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 1.3,
+   "half": "left",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 1.3,
+   "half": "left",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 1.1,
+   "half": "left",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "half": "left",
+   "role": "alpha",
+   "homing": "bar"
+  },
+  {
+   "x": 4,
+   "y": 1.1,
+   "half": "left",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 1.2,
+   "half": "left",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 1.2,
+   "half": "right",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 1.1,
+   "half": "right",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "half": "right",
+   "role": "alpha",
+   "homing": "bar"
+  },
+  {
+   "x": 12,
+   "y": 1.1,
+   "half": "right",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 1.3,
+   "half": "right",
+   "role": "alpha"
+  },
+  {
+   "x": 14,
+   "y": 1.3,
+   "half": "right",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 2.3,
+   "half": "left",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 2.3,
+   "half": "left",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 2.1,
+   "half": "left",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "half": "left",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 2.1,
+   "half": "left",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 2.2,
+   "half": "left",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 2.2,
+   "half": "right",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 2.1,
+   "half": "right",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 2,
+   "half": "right",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 2.1,
+   "half": "right",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 2.3,
+   "half": "right",
+   "role": "alpha"
+  },
+  {
+   "x": 14,
+   "y": 2.3,
+   "half": "right",
+   "role": "modifier"
+  },
+  {
+   "x": 4,
+   "y": 3.7,
+   "half": "left",
+   "role": "modifier"
+  },
+  {
+   "x": 5,
+   "y": 3.7,
+   "half": "left",
+   "role": "modifier"
+  },
+  {
+   "x": 6,
+   "y": 3.2,
+   "h": 1.5,
+   "half": "left",
+   "role": "modifier"
+  },
+  {
+   "x": 8,
+   "y": 3.2,
+   "h": 1.5,
+   "half": "right",
+   "role": "modifier"
+  },
+  {
+   "x": 9,
+   "y": 3.7,
+   "half": "right",
+   "role": "modifier"
+  },
+  {
+   "x": 10,
+   "y": 3.7,
+   "half": "right",
+   "role": "modifier"
+  }
+ ],
+ "keycaps": {
+  "profile": "dsa",
+  "sculpt": "uniform",
+  "dish": "spherical",
+  "material": "pbt",
+  "legends": {
+   "language": "blank",
+   "os": "none",
+   "method": "none",
+   "placement": "none"
+  },
+  "colourway": {
+   "alpha": {
+    "cap": "#d9d4c7"
+   },
+   "modifier": {
+    "cap": "#5b6b73"
+   }
+  }
+ },
+ "switches": {
+  "family": "mx",
+  "feel": "unknown",
+  "hotswap": true
+ },
+ "case": {
+  "material": "acrylic",
+  "finish": "clear",
+  "colour": "#e9eef0",
+  "keyExposure": "floating",
+  "outline": "halves",
+  "mount": "sandwich"
+ },
+ "features": {
+  "screen": {
+   "x": 6,
+   "y": 0.2,
+   "w": 1,
+   "h": 2
+  },
+  "lighting": {
+   "type": "rgb",
+   "litInPhoto": false
+  },
+  "connector": {
+   "type": "usb-c",
+   "edge": "back",
+   "offset": "right"
+  }
+ },
+ "approximations": [
+  "thumb-key-rotation"
+ ],
+ "provenanceDefault": {
+  "source": "seen",
+  "by": "human:example",
+  "note": "Illustrative instance: values marked 'seen' stand for what a reader or annotator would read from a typical photo of this board; they are not from a real photo. Spec values cite their source."
+ },
+ "provenance": {
+  "/keys": {
+   "source": "spec",
+   "ref": "https://github.com/qmk/qmk_firmware/blob/master/keyboards/crkbd/info.json",
+   "note": "LAYOUT_split_3x6_3 positions; QMK does not rotate the inner thumb keys"
+  },
+  "/form/arrangement": {
+   "source": "spec",
+   "ref": "https://github.com/foostan/crkbd",
+   "note": "'3x6 column staggered keys and 3 thumb keys'"
+  },
+  "/switches/family": {
+   "source": "spec",
+   "ref": "https://github.com/foostan/crkbd",
+   "note": "corne-cherry: 'Cherry MX compatible switches'"
+  },
+  "/switches/hotswap": {
+   "source": "spec",
+   "ref": "https://github.com/foostan/crkbd",
+   "note": "v4 'Hotswappable'"
+  },
+  "/split/gapMm": {
+   "source": "measured",
+   "confidence": 0.3,
+   "note": "placement in this photo"
+  },
+  "/features/screen": {
+   "source": "seen",
+   "confidence": 0.5,
+   "note": "OLED over the controller is a common build option, not in the README text read"
+  },
+  "/case": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "cases vary per build; clear acrylic sandwich is one common build"
+  },
+  "/keycaps": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "builds vary; illustrative"
+  },
+  "/features/lighting": {
+   "source": "assumed",
+   "confidence": 0.3
+  }
+ },
+ "notes": "keyCount counts the 42 positions of LAYOUT_split_3x6_3 (QMK). A reader should output arrangement and half outlines; the builder mirrors the left half when split.mirrored is true."
+}

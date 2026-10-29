@@ -14,7 +14,9 @@ keyboard-from-photo/
 ├── docs/
 │   ├── goal.md            what the gold set must hold before anything is built; the named boards
 │   ├── sweclockers-study.md  the owner's study of what Swedish keyboard owners use: the priorities
+│   ├── taxonomy.md        how keyboards are categorised (form, layout, keys, keycaps, switches, case), with sources
 │   └── approach.md        how this part works and which of the project's tools it uses
+├── description/           keyboard/1: the JSON Schema, examples and their check (own README)
 └── eval/
     └── gold/              the gold set: openly licensed keyboard photos with checked answers
         ├── README.md      what a gold entry holds (gold.json) and how one is made and reviewed

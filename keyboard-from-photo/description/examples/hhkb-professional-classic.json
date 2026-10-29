@@ -1,0 +1,148 @@
+{
+ "schema": "keyboard/1",
+ "id": "hhkb-professional-classic",
+ "name": "HHKB Professional Classic, white, printed",
+ "product": {
+  "productId": "pfu-hhkb-professional-classic",
+  "maker": "PFU",
+  "model": "HHKB Professional Classic",
+  "variant": "PD-KB401W",
+  "url": "https://deskthority.net/wiki/HHKB_Professional"
+ },
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "keyCount": 60
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:60_hhkb",
+  "enter": "ansi",
+  "leftShift": "ansi",
+  "rightShift": "split",
+  "backspace": "1.5u-hhkb",
+  "bottomRow": "hhkb",
+  "functionRow": "none",
+  "arrows": "layer",
+  "navCluster": "none",
+  "numpad": "none"
+ },
+ "keycaps": {
+  "profile": "topre",
+  "sculpt": "sculpted",
+  "dish": "cylindrical",
+  "material": "pbt",
+  "legends": {
+   "language": "en-US",
+   "os": "none",
+   "method": "dye-sublimation",
+   "placement": "top-left",
+   "sublegends": true
+  },
+  "colourway": {
+   "alpha": {
+    "cap": "#e8e6e0",
+    "legend": "#3a3a3a"
+   },
+   "modifier": {
+    "cap": "#9a9a98",
+    "legend": "#3a3a3a"
+   }
+  }
+ },
+ "switches": {
+  "family": "topre",
+  "feel": "tactile",
+  "name": "Topre 45 g"
+ },
+ "case": {
+  "material": "plastic",
+  "finish": "matte",
+  "colour": "#e6e4de",
+  "keyExposure": "flush",
+  "outline": "rounded-rectangle",
+  "weightG": 530
+ },
+ "features": {
+  "connector": {
+   "type": "usb-c",
+   "edge": "back"
+  },
+  "feet": {
+   "kind": "flip-out"
+  },
+  "extras": [
+   "dip-switches"
+  ]
+ },
+ "provenanceDefault": {
+  "source": "seen",
+  "by": "human:example",
+  "note": "Illustrative instance: values marked 'seen' stand for what a reader or annotator would read from a typical photo of this board; they are not from a real photo. Spec values cite their source."
+ },
+ "provenance": {
+  "/form/keyCount": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/HHKB_Professional",
+   "note": "60 keys"
+  },
+  "/layout/ref": {
+   "source": "spec",
+   "ref": "https://github.com/qmk/qmk_firmware/tree/master/layouts/default/60_hhkb",
+   "note": "bottom row 1.5u gap + 1u + 1.5u + 7u + 1.5u + 1u"
+  },
+  "/layout/standard": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/HHKB_Professional",
+   "note": "'Modified US-ANSI'"
+  },
+  "/switches": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/HHKB_Professional",
+   "note": "Topre, uniform 45 g"
+  },
+  "/keycaps/material": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/HHKB_Professional",
+   "note": "PBT listed for the Classic"
+  },
+  "/keycaps/legends/method": {
+   "source": "spec",
+   "ref": "https://en.wikipedia.org/wiki/Happy_Hacking_Keyboard",
+   "note": "keycaps dye-sublimated or blank PBT",
+   "confidence": 0.7
+  },
+  "/case/weightG": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/HHKB_Professional",
+   "note": "530 g without cable"
+  },
+  "/features/connector/type": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/HHKB_Professional",
+   "note": "detachable USB Type-C"
+  },
+  "/features/extras": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/HHKB_Professional",
+   "note": "DIP switches on the back"
+  },
+  "/keycaps/colourway": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "illustrative colours"
+  },
+  "/case/colour": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "white variant; hex illustrative"
+  },
+  "/features/feet": {
+   "source": "assumed",
+   "confidence": 0.5
+  }
+ },
+ "notes": "Dimensions left out: deskthority gives none; a Gigazine review gives 294 x 110 x 40 mm for the Classic Type-S, a different model (https://gigazine.net/gsc_news/en/20260103-hhkb-professional-classic-type-s)."
+}

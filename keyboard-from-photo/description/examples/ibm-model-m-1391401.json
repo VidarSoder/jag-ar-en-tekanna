@@ -1,0 +1,169 @@
+{
+ "schema": "keyboard/1",
+ "id": "ibm-model-m-1391401",
+ "name": "IBM Model M (Enhanced Keyboard) 1391401, US",
+ "product": {
+  "productId": "ibm-model-m-1391401",
+  "maker": "IBM",
+  "model": "Model M Enhanced Keyboard",
+  "variant": "1391401",
+  "url": "https://deskthority.net/wiki/IBM_Enhanced_Keyboard"
+ },
+ "form": {
+  "size": "100",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard",
+  "keyCount": 101
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:fullsize_ansi",
+  "enter": "ansi",
+  "leftShift": "ansi",
+  "rightShift": "2.75u",
+  "backspace": "2u",
+  "bottomRow": "7u-wkl",
+  "functionRow": "gapped",
+  "arrows": "inverted-t",
+  "navCluster": "full",
+  "numpad": "separate"
+ },
+ "keycaps": {
+  "profile": "ibm-cylindrical",
+  "sculpt": "sculpted",
+  "dish": "cylindrical",
+  "material": "pbt",
+  "legends": {
+   "language": "en-US",
+   "os": "none",
+   "method": "dye-sublimation",
+   "placement": "top-left"
+  },
+  "colourway": {
+   "alpha": {
+    "cap": "#e9e6dc",
+    "legend": "#202020"
+   },
+   "modifier": {
+    "cap": "#9c9b97",
+    "legend": "#202020"
+   }
+  }
+ },
+ "switches": {
+  "family": "buckling-spring",
+  "feel": "clicky"
+ },
+ "case": {
+  "material": "plastic",
+  "finish": "textured",
+  "colour": "#d8d4c8",
+  "keyExposure": "flush",
+  "outline": "wedge",
+  "footprintMm": {
+   "width": 492,
+   "depth": 210
+  },
+  "heightMm": {
+   "back": 30
+  },
+  "weightG": null
+ },
+ "features": {
+  "badge": {
+   "position": "top-left"
+  },
+  "lighting": {
+   "type": "none"
+  },
+  "extras": [
+   "indicator-leds"
+  ],
+  "connector": {
+   "type": "sdl",
+   "edge": "back"
+  },
+  "feet": {
+   "kind": "flip-out",
+   "deployed": false
+  }
+ },
+ "approximations": [
+  "two-piece-keycaps"
+ ],
+ "provenanceDefault": {
+  "source": "seen",
+  "by": "human:example",
+  "note": "Illustrative instance: values marked 'seen' stand for what a reader or annotator would read from a typical photo of this board; they are not from a real photo. Spec values cite their source."
+ },
+ "provenance": {
+  "/form/keyCount": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/IBM_Enhanced_Keyboard",
+   "note": "101-105 keys; 101 for the US ANSI layout"
+  },
+  "/case/footprintMm": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/IBM_Enhanced_Keyboard",
+   "note": "W 492 mm, D 210 mm"
+  },
+  "/case/heightMm": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/IBM_Enhanced_Keyboard",
+   "note": "H 30 mm (58 mm with feet extended); a single height, taken as the back edge (interpretation)",
+   "confidence": 0.6
+  },
+  "/case/material": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/IBM_Enhanced_Keyboard",
+   "note": "'usually ABS, or a mixture of PC and ABS'"
+  },
+  "/switches/family": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/IBM_Model_M",
+   "note": "'buckling spring over membrane'"
+  },
+  "/switches/feel": {
+   "source": "inferred",
+   "note": "buckling spring is clicky"
+  },
+  "/features/connector": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/IBM_Enhanced_Keyboard",
+   "note": "1391401 'usually shipped with a removable PS/2 cable'; SDL socket on older cases",
+   "confidence": 0.7
+  },
+  "/approximations": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/IBM_Enhanced_Keyboard",
+   "note": "'a separate base (stem) and a detachable printed cover'"
+  },
+  "/keycaps/material": {
+   "source": "assumed",
+   "confidence": 0.6,
+   "note": "PBT is widely reported but not on the page read"
+  },
+  "/keycaps/legends/method": {
+   "source": "assumed",
+   "confidence": 0.6,
+   "note": "dye-sublimation widely reported but not on the page read"
+  },
+  "/layout/bottomRow": {
+   "source": "inferred",
+   "note": "101-key layout has no Win keys: 1.5u Ctrl, gap, 1.5u Alt, 7u space, 1.5u Alt, gap, 1.5u Ctrl, the row later called WKL; to be checked against a photo",
+   "confidence": 0.7
+  },
+  "/case/colour": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "hex illustrative"
+  },
+  "/keycaps/colourway": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "note": "hex illustrative"
+  }
+ },
+ "notes": "Weight left null: deskthority gives 2.0-2.5 kg depending on generation (about 2.5 kg first, 2.2 kg second, 2.0 kg fourth). qmk:fullsize_ansi is a 104-key layout; the 101-key bottom row (no Win keys) has to be expressed by the key array or a catalog:ibm-101 layout."
+}
