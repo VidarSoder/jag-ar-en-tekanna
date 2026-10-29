@@ -238,7 +238,7 @@ def main():
     ap.add_argument("--contiguous", action="store_true", help="keep tensors in the plain layout: on macOS 14 (the MacBook Pro) MPS gets "
                     "the channels-last backward pass wrong, by up to 10^5 in the decoder, and the run collapses")
     ap.add_argument("--occlude", type=float, default=0.0, help="share of each batch with something painted in front of the mug")
-    ap.add_argument("--init", default="", help="start from this run's weights (runs/<name>/model.pt)")
+    ap.add_argument("--init", default="", help="start from this run's weights (runs/<name>/model-last.pt if it kept them, else model.pt)")
     ap.add_argument("--backbone", default="mnv3s", choices=["mnv3s", "mnv3l"], help="the encoder (model.py BACKBONES); --init must have the same")
     ap.add_argument("--resume", action="store_true", help="carry on from runs/<name>/checkpoint.pt if there is one")
     ap.add_argument("--handles", type=float, default=0.0, help="also learn the handle's pixels (a second output), with this weight "
@@ -290,7 +290,10 @@ def main():
 
     net = CutoutNet(backbone=args.backbone, parts=parts)
     if args.init:
-        state = torch.load(HERE / "runs" / args.init / "model.pt", map_location="cpu")
+        # its last weights when it kept them (the best by gold may predate what it learnt last)
+        start = HERE / "runs" / args.init / ("model-last.pt" if (HERE / "runs" / args.init / "model-last.pt").exists() else "model.pt")
+        print(f"starting from {start.relative_to(HERE)}", flush=True)
+        state = torch.load(start, map_location="cpu")
         if state["head.weight"].shape[0] < parts:
             # a one-output model: its cup output carries over, the handle's starts at zero, saying "not handle"
             w, b = torch.zeros(parts, *state["head.weight"].shape[1:]), torch.full((parts,), -4.0)
@@ -336,8 +339,12 @@ def main():
             handle_iou = float(gold_iou(net, vimages[shown], vmasks[shown], channel=1).mean()) if shown is not None and shown.any() else None
             history.append({"step": step, "loss": round(float(loss), 4), "goldIou": round(mean, 4), "goldBandIou": round(banded, 4), "heldOutSynthIou": held_iou and round(held_iou, 4), "heldOutHandleIou": handle_iou and round(handle_iou, 4), "seconds": round(time.time() - t_train, 1)})
             print(f"step {step:5d}  loss {float(loss):.3f}  gold IoU {100 * mean:.1f}%  with a band {100 * banded:.1f}%" + (f"  held-out synthetic {100 * held_iou:.1f}%" if held else "") + (f"  handle {100 * handle_iou:.1f}%" if handle_iou is not None else "") + f"  ({time.time() - t_train:.0f} s)", flush=True)
-            # the best on plain gold, or with --occlude on plain gold and gold with a band together
+            # the best on plain gold, or with --occlude on plain gold and gold with a band together;
+            # with --handles the handle counts too (a tenth): the cup alone peaked before the
+            # handle output had learnt anything (v15h kept its step-250 weights)
             score = (mean + banded) / 2 if args.occlude else mean
+            if args.handles and handle_iou is not None:
+                score += 0.1 * handle_iou
             if score > best:
                 best, best_gold = score, mean
                 save(net.state_dict(), run / "model.pt")
@@ -350,6 +357,7 @@ def main():
             save({"net": net.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "gen": gen.get_state(), "step": step,
                   "history": history, "best": best, "best_gold": best_gold, "seconds": time.time() - t_train}, checkpoint)
     timings["train"] = round(time.time() - t_train, 1)
+    save(net.state_dict(), run / "model-last.pt")  # the last weights too, whatever the best was
 
     t_export = time.time()
     net.load_state_dict(torch.load(run / "model.pt", map_location=dev))
