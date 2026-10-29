@@ -46,7 +46,8 @@ def build_of(glb):
     data = glb.read_bytes()
     n = int.from_bytes(data[12:16], "little")
     a = json.loads(data[20:20 + n])["scenes"][0]["extras"]["assembly"]
-    return {"internals": a.get("internals"), "beats": a.get("beats", []), "durationS": a.get("durationS")}
+    return {"internals": a.get("internals"), "beats": a.get("beats", []), "durationS": a.get("durationS"),
+            "liftMm": a.get("liftMm", {})}
 
 
 def outline(mask, points=80):
@@ -96,7 +97,7 @@ def main():
         (d / "trace.json").write_text(json.dumps(trace, separators=(",", ":")))
         listing.append({"id": id_, "name": e["title_sv"], "keys": check["keys"], "aspect": trace["aspect"],
                         "credit": e["credit"], "license": e["license"], "source": e["source"],
-                        "iou": check["iou"], "build": build_of(board / "model.glb"),
+                        "iou": check["iou"], "build": build_of(board / "model.glb"), "footprintMm": check["footprintMm"],
                         "v": hashlib.sha256((d / "model.glb").read_bytes() + (d / "trace.json").read_bytes()).hexdigest()[:10]})
         print(id_, check["keys"], "keys", (d / "model.glb").stat().st_size // 1024, "KB")
     (OUT / "examples.json").write_text(json.dumps(listing, indent=1, ensure_ascii=False) + "\n")

@@ -100,9 +100,33 @@ const PARTS = { case: "Hölje", "layer:pcb": "Kretskort", "layer:plate": "Stålp
   "layer:domeweb": "Kupolmatta", "layer:backplate": "Bottenplatta", stabs: "stabilisatorer", keys: "tangenter" };
 const SWITCHES = { "mx-plate-pcb": "brytare", "rubber-dome-membrane": "gummikupoler", "scissor-membrane": "saxar" };
 const BEATS = { plan: "Ritar planen", anatomy: "Alla delar", assemble: "Monterar", type: "Skriver SEETANGENT", done: "Klart" };
-const CLOSE = { orbit: "-36deg 72deg 0.68m", target: "0m 0.07m -0.14m" };     // low over the plan
-const DRIFT = { orbit: "-16deg 67deg 0.74m", target: "0m 0.085m -0.14m" };    // round the stack as it grows
-const NEAR = { orbit: "-12deg 60deg 0.78m", target: "0m 0.045m -0.14m" };     // the board assembling and typing
+// Every shot is framed from the board itself (its footprint, the stack's height) and the view's
+// shape, aimed at the keyboard (the setting centres it on the origin): the plan from above, the
+// exploded stack from low at the side, the assembly with the caps still above it, the typing from
+// close above, then the desk.
+const SHOTS = {
+  plan: { az: -34, polar: 52, h: () => 0.02, margin: 1.15 },
+  stack: { az: -30, polar: 70, h: (b) => (b.liftMm?.key ?? 140) / 1000 + 0.02, margin: 1.12 },
+  board: { az: -10, polar: 56, h: (b) => (b.liftMm?.key ?? 140) / 2000 + 0.02, margin: 1.06 },   // the caps still waiting above too
+  keys: { az: -8, polar: 48, h: () => 0.035, margin: 1.04 },
+  desk: { az: -14, polar: 62, h: () => 0.035, margin: 1.0, wide: true },
+};
+function shot(name, info) {
+  const s = SHOTS[name];
+  const w = (info.footprintMm?.width ?? 440) / 1000, d = (info.footprintMm?.depth ?? 140) / 1000;
+  const h = s.h(info.build ?? {});
+  const box = mv.getBoundingClientRect();
+  const aspect = box.width / Math.max(box.height, 1);
+  const a = s.az * Math.PI / 180, p = s.polar * Math.PI / 180;
+  // the desk shot shows the room round the board where the view is wide enough for it
+  const across = (w * Math.abs(Math.cos(a)) + d * Math.abs(Math.sin(a))) * (s.wide ? (aspect > 1.2 ? 2.1 : 1.3) : 1);
+  const deep = d * Math.abs(Math.cos(a)) + w * Math.abs(Math.sin(a));
+  const tall = h * Math.sin(p) + deep * Math.cos(p) * (s.wide ? 1.6 : 1);
+  const tv = Math.tan((32 * Math.PI / 180) / 2), th = tv * aspect;
+  const r = s.margin * Math.max(across / 2 / th, tall / 2 / tv) + deep / 2 * Math.sin(p);
+  const radius = Math.min(Math.max(r, 0.2), 2.4);
+  return { orbit: `${s.az}deg ${s.polar}deg ${radius.toFixed(3)}m`, target: `0m ${(h / 2).toFixed(3)}m ${s.wide ? "-0.03m" : "0m"}` };
+}
 const DIM = 0.55;                                          // the room's light while the board is built
 let playing = 0;
 
@@ -121,24 +145,26 @@ function play() {
   const build = current?.build;
   const beats = beatLabels(build);
   const end = build?.durationS ?? mv.duration;
-  const home = { orbit: mv.getAttribute("camera-orbit"), target: mv.getAttribute("camera-target") };
+  const aim = (name) => { if (current) { const v = shot(name, current); mv.cameraOrbit = v.orbit; mv.cameraTarget = v.target; } };
   mv.pause();
   mv.currentTime = 0;
+  userMoved = false;
   if (reduced || !beats.length) {                           // no motion: the board as it stands
     mv.currentTime = end;
     mv.exposure = 1;
+    aim("desk");
+    mv.jumpCameraToGoal();
     progressDone();
     return;
   }
-  const assemble = beats.find((b) => b.part === "assemble")?.at ?? end / 2;
-  const built = beats.find((b) => b.part === "type")?.at ?? end;
+  const at = (part, fallback) => beats.find((b) => b.part === part)?.at ?? fallback;
+  const assemble = at("assemble", end / 2), built = at("type", end);
   mv.interpolationDecay = 260;                              // the camera glides rather than snaps
-  mv.cameraOrbit = CLOSE.orbit;
-  mv.cameraTarget = CLOSE.target;
+  aim("plan");
   mv.jumpCameraToGoal();
   mv.exposure = DIM;
   mv.play({ repetitions: 1 });
-  let drifting = false, flown = false;
+  const cues = [[at("case", 0.45) + 0.15, "stack"], [assemble, "board"], [built - 0.35, "keys"]];
   const tick = () => {
     if (run !== playing) return;
     const t = mv.currentTime;
@@ -148,24 +174,19 @@ function play() {
     const f = Math.min(t / end, 1);
     $("status-pct").textContent = `${Math.round(f * 100)} %`;
     $("status-bar").style.transform = `scaleX(${f.toFixed(3)})`;
-    if (!drifting && t >= 0.6) {
-      drifting = true;
-      mv.cameraOrbit = DRIFT.orbit;
-      mv.cameraTarget = DRIFT.target;
-    }
-    if (!flown && t >= assemble) {                           // down to the board as it assembles
-      flown = true;
-      mv.cameraOrbit = NEAR.orbit;
-      mv.cameraTarget = NEAR.target;
+    while (cues.length && t >= cues[0][0]) {               // the next shot, unless the visitor took the camera
+      const [, name] = cues.shift();
+      if (!userMoved) aim(name);
     }
     const light = Math.min(Math.max((t - (built - 0.9)) / 0.9, 0), 1);
     mv.exposure = DIM + (1 - DIM) * light * light * (3 - 2 * light);
     if (t >= end - 0.02 || (t > 0.2 && mv.paused)) {     // done: pull back to the whole desk
       mv.exposure = 1;
-      mv.interpolationDecay = 420;
-      mv.cameraOrbit = home.orbit;
-      mv.cameraTarget = home.target;
-      setTimeout(() => { if (run === playing) mv.interpolationDecay = 50; }, 2600);
+      if (!userMoved) {
+        mv.interpolationDecay = 420;
+        aim("desk");
+        setTimeout(() => { if (run === playing && !userMoved) mv.interpolationDecay = 50; }, 2600);
+      }
       progressDone();
       return;
     }
@@ -173,6 +194,14 @@ function play() {
   };
   requestAnimationFrame(tick);
 }
+
+// The visitor's own drag or zoom wins: the build stops moving the camera, which answers at once.
+let userMoved = false;
+mv.addEventListener("camera-change", (e) => {
+  if (e.detail?.source !== "user-interaction") return;
+  userMoved = true;
+  mv.interpolationDecay = 50;
+});
 
 // --- one's own photo: shown and scanned, then told how it is ------------------------------
 

@@ -54,7 +54,18 @@
      "at": 7.101
     }
    ],
-   "durationS": 7.101
+   "durationS": 7.101,
+   "liftMm": {
+    "case": 0.0,
+    "layer:membrane": 34.0,
+    "layer:domeweb": 68.0,
+    "switch": 102.0,
+    "key": 148.0
+   }
+  },
+  "footprintMm": {
+   "width": 448.0,
+   "depth": 149.8
   },
   "v": "9ac41a6980"
  },
@@ -113,7 +124,18 @@
      "at": 6.83
     }
    ],
-   "durationS": 6.83
+   "durationS": 6.83,
+   "liftMm": {
+    "case": 0.0,
+    "layer:backplate": 34.0,
+    "layer:membrane": 68.0,
+    "switch": 102.0,
+    "key": 148.0
+   }
+  },
+  "footprintMm": {
+   "width": 322.6,
+   "depth": 131.4
   },
   "v": "eab9c48792"
  },
@@ -177,7 +199,18 @@
      "at": 7.053
     }
    ],
-   "durationS": 7.053
+   "durationS": 7.053,
+   "liftMm": {
+    "case": 0.0,
+    "layer:pcb": 34.0,
+    "layer:plate": 68.0,
+    "switch": 102.0,
+    "key": 148.0
+   }
+  },
+  "footprintMm": {
+   "width": 345.7,
+   "depth": 123.1
   },
   "v": "1da1c4f240"
  },
@@ -236,7 +269,18 @@
      "at": 6.906
     }
    ],
-   "durationS": 6.906
+   "durationS": 6.906,
+   "liftMm": {
+    "case": 0.0,
+    "layer:membrane": 34.0,
+    "layer:domeweb": 68.0,
+    "switch": 102.0,
+    "key": 148.0
+   }
+  },
+  "footprintMm": {
+   "width": 286.0,
+   "depth": 124.7
   },
   "v": "a434a1a463"
  },
@@ -295,7 +339,18 @@
      "at": 7.143
     }
    ],
-   "durationS": 7.143
+   "durationS": 7.143,
+   "liftMm": {
+    "case": 0.0,
+    "layer:membrane": 34.0,
+    "layer:domeweb": 68.0,
+    "switch": 102.0,
+    "key": 148.0
+   }
+  },
+  "footprintMm": {
+   "width": 430.4,
+   "depth": 122.8
   },
   "v": "c34b32e03f"
  }
