@@ -56,8 +56,13 @@ with the right shape, handle and colours. In order:
   2,500: 3.7 %, its base ragged in the shadow). With the gate at 0.03 the shipped model's scores
   do not change at all, and step 7,500 goes from main 90.4 / wide 72.3 / band 89.5 % to
   93.8 / 76.6 / 93.4 % (all main and band photos read). Not changed yet: nothing measures what a
-  looser gate lets through. Next: a refusal set (bowls, glasses, vases, views from above; the
-  969 rejected training labels hold many), then choose the gate on both.
+  looser gate lets through. **The refusal set** (`eval/gold/gold.json` `refuse`, 29 Commons photos
+  of teapots, bowls, vases, jugs, jars, bottles, plates, cups from straight above; `run-gold.mjs
+  --set refuse`) says no: at 2 % the shipped model refuses 14/29 and step 7,500 19/29; at 2.5 %
+  13 and 15, at 3 % 13 and 14. The gate stays at 2 %. The reader's refusals are weak either way
+  (half the teapots and bowls read as cups): a learned "is this one cup from the side" check is
+  worth more than any gate. (The 969 rejected training labels were not used: the v20 line's
+  earlier runs trained on them when they were still accepted.)
 - **Ship rule (agreed 2026-10-29):** better on average across the sets, no set more than about 1
   point worse, and no photo that reads today stops reading.
 - **Averaging:** `training/average-steps.py`; `/Users/vidar/seekopp-night/score-v20-avg.sh` averages
