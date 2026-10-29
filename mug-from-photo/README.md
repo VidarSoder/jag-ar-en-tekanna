@@ -39,7 +39,7 @@ mug-from-photo/
 │   ├── gameplan.md             approach, phases, budgets, how we'll know it works
 │   ├── handoff.md              where the work stands and what is next: start here when picking it up
 │   └── muminmamma.png          a render
-├── dev-server.py               local server: no caching, gzip; app/ or (--dist) the build
+├── dev-server.py               local server (web-shell's): no caching, gzip; app/ or (--dist) the build
 ├── app/                        the static site: open index.html through any web server
 │   ├── index.html              every text and box is here before any script runs
 │   ├── hur-funkar-det.html     how it works, with the numbers (made by publishing/make-about.mjs; never by hand)
@@ -80,7 +80,7 @@ mug-from-photo/
 │           ├── report.js           a failed reading's report, and its photo only when the person sends it
 │           └── share.js            a cup shared to the gallery: smaller photo, 3D picture, description, date
 ├── publishing/
-│   ├── build.mjs               app/ -> dist/: minified bundles, CSS inlined, the reports' _worker.js,
+│   ├── build.mjs               app/ -> dist/ with web-shell's builder: minified bundles, CSS inlined, the reports' _worker.js,
 │   │                           cache and security headers (a strict content security policy)
 │   ├── make-examples.py        example photos to WebP plus thumbnails
 │   ├── make-icons.sh           favicon, app icons and the share image
