@@ -7,5 +7,6 @@ REPO_ROOT = os.path.dirname(HOME)
 
 FOLDER = "token-accounting"
 LEDGER_PATH = f"{FOLDER}/records/token-ledger.jsonl"
-POLICY_PATH = f"{FOLDER}/policy.json"
+SESSION_PARTS_PATH = f"{FOLDER}/records/session-parts.jsonl"
+POLICY_PATH =f"{FOLDER}/policy.json"
 CLI_PATH = f"{FOLDER}/bin/tokenledger"

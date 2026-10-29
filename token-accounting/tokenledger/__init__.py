@@ -17,8 +17,9 @@ __all__ = ["record_usage", "Ledger", "LedgerError"]
 
 
 def record_usage(provider, model, usage, request_id=None, normalizer=None, occurred_at=None,
-                 tool="app", ledger_path=None):
-    """Append one model response's usage to the ledger and return its normalized tokens."""
+                 tool="app", ledger_path=None, part=None):
+    """Append one model response's usage to the ledger and return its normalized tokens.
+    `part` tags it with the project part that made the call (e.g. "keyboard"), for reports."""
     from .cli import DEFAULT_LEDGER, REPO_ROOT, load_verified
 
     rule = normalizer or (provider if provider in providers.RULES else "generic")
@@ -32,7 +33,7 @@ def record_usage(provider, model, usage, request_id=None, normalizer=None, occur
         "tokens": providers.normalize(rule, usage),
         "raw_usage": usage,
         "normalizer": rule,
-        "source": {"tool": tool},
+        "source": {"tool": tool, **({"part": part} if part else {})},
     }
     ledger = Ledger(ledger_path or os.path.join(REPO_ROOT, DEFAULT_LEDGER))
     with ledger.locked():

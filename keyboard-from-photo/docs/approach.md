@@ -28,7 +28,8 @@ The same principles as mug-from-photo, which got there by trial and error. Read
 |---|---|---|
 | Keep a long run alive: restart on a crash, a stall, a loop or a crawl | `mug-from-photo/training/supervise.py` | `python3 mug-from-photo/training/supervise.py --log <log> --progress '<regex>' [--min-rate N] [--resume-flag ""] -- <command>` |
 | Time every run | `time-tracking/bin/timelog` | `time-tracking/bin/timelog run --activity "keyboard-from-photo: <what>" -- <command>` |
-| Record every model call's tokens | `token-accounting/` | call `tokenledger.record_usage(...)` right after each call (see its README) |
+| Record every model call's tokens, tagged keyboard | `token-accounting/` | a session working here runs `token-accounting/bin/tokenledger tag keyboard` once; code calls `tokenledger.record_usage(..., part="keyboard")` right after each call; `tokenledger report --part keyboard` (see its README, Parts) |
+| Label the time | `time-tracking/bin/timelog activity "keyboard-from-photo: <what>"` | per session, so it never relabels the mug session's turns |
 | Teacher masks for gold and training photos | `mug-from-photo/eval/gold/make-masks.py` (BiRefNet-lite), `sam3_masks.py` on the MacBook Pro | copy the pattern: teacher mask, then fixes recorded per photo in gold.json |
 | Review sheets: photo with the mask's outline, many per page | `mug-from-photo/eval/gold/review-sheet.py` | the same layout for keyboards |
 | Synthetic scenes with exact masks | `mug-from-photo/training/synth/` (`render.js`, `make-synth.mjs`) | headless Chrome rendering; seeds deterministic; hung or broken batches are skipped |

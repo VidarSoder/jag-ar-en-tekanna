@@ -201,6 +201,23 @@ class OtherProviderTests(Base):
         with self.assertRaises(LedgerError):
             record_usage("anthropic", "claude-sonnet-5-5", {"input_tokens": 4}, request_id="msg_x", ledger_path=self.ledger_path)
 
+    def test_report_by_part_counts_tagged_sessions_their_subagents_and_project_calls(self):
+        # Usage recorded before the tag still counts towards the part: tags only group entries.
+        self.write_transcript("kb.jsonl", [assistant("k1", 10, sessionId="kb")])
+        self.write_transcript("kb/subagents/agent-a.jsonl", [assistant("k2", 20, sessionId="kb", isSidechain=True, agentId="a")])
+        self.write_transcript("mug.jsonl", [assistant("m1", 40, sessionId="mug")])
+        self.run_cli("sync")
+        self.run_cli("record", "--provider", "openai", "--model", "gpt-5", "--key", "app1", "--output", "80", "--part", "keyboard")
+        code, out = self.run_cli("tag", "keyboard", "--session", "kb")
+        self.assertEqual(code, 0, out)
+        code, out = self.run_cli("report", "--by", "part", "--format", "json")
+        rows = {(r["part"], r["model"]): r["output"] for r in json.loads(out)["rows"]}
+        self.assertEqual(rows, {("keyboard", "claude-opus-5-5"): 30, ("keyboard", "gpt-5"): 80, ("-", "claude-opus-5-5"): 40})
+        code, out = self.run_cli("report", "--part", "-", "--format", "json")
+        self.assertEqual(json.loads(out)["total"]["output"], 40)
+        code, out = self.run_cli("verify")
+        self.assertEqual(code, 0, out)
+
 
 class MergeDriverTests(Base):
     def test_branches_merge_into_one_valid_chain(self):

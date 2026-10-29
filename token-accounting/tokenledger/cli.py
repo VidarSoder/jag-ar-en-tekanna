@@ -9,7 +9,7 @@ import subprocess
 import sys
 import uuid
 
-from . import layout, providers
+from . import layout, parts, providers
 from .enforcement import agent_guard, commit_rules
 from .sources import claude_code
 from .ledger import Ledger, LedgerError, canonical, latest_by_key, verify
@@ -95,7 +95,7 @@ def cmd_record(args, ledger):
         "tokens": providers.normalize(rule, raw),
         "raw_usage": raw,
         "normalizer": rule,
-        "source": {"tool": args.tool, "note": args.note},
+        "source": {"tool": args.tool, "note": args.note, **({"part": args.part} if args.part else {})},
     }
     with ledger.locked():
         entries = load_verified(ledger)
@@ -158,7 +158,9 @@ def cmd_verify(args, ledger):
     return 1 if problems else 0
 
 
-def group_key(entry, by):
+def group_key(entry, by, tags):
+    if by == "part":
+        return (parts.part_of(entry, tags), entry["provider"], entry["model"])
     if by == "model":
         return (entry["provider"], entry["model"])
     if by == "day":
@@ -170,18 +172,22 @@ def group_key(entry, by):
 
 def cmd_report(args, ledger):
     entries = load_verified(ledger)
+    tags = parts.load(args.repo)
     rows = collections.defaultdict(lambda: dict.fromkeys(COLUMNS, 0))
     for e in latest_by_key(entries).values():
         when = e.get("occurred_at") or e["recorded_at"]
         if (args.since and when < args.since) or (args.until and when >= args.until):
             continue
-        row, t = rows[group_key(e, args.by)], e["tokens"]
+        if args.part and parts.part_of(e, tags) != args.part:
+            continue
+        row, t = rows[group_key(e, args.by, tags)], e["tokens"]
         row["requests"] += 1
         for f in COLUMNS[1:-1]:
             row[f] += t[f]
         row["total"] += t["input"] + t["cache_creation_input"] + t["cache_read_input"] + t["output"]
     labels = {"model": ["provider", "model"], "day": ["day", "provider", "model"],
-              "session": ["session", "provider", "model"], "source": ["tool", "provider", "model"]}[args.by]
+              "session": ["session", "provider", "model"], "source": ["tool", "provider", "model"],
+              "part": ["part", "provider", "model"]}[args.by]
     table = [dict(zip(labels, k), **v) for k, v in sorted(rows.items())]
     total = dict.fromkeys(labels, ""); total[labels[0]] = "TOTAL"
     for f in COLUMNS:
@@ -201,6 +207,14 @@ def cmd_report(args, ledger):
             print(fmt(row))
         print(fmt(["-" * w for w in widths])); print(fmt(cells[-1]))
         print("\ntotal = input + cache_creation_input + cache_read_input + output (reasoning is part of output)")
+
+
+def cmd_tag(args, ledger):
+    session = args.session or os.environ.get("CLAUDE_CODE_SESSION_ID")
+    if not session:
+        raise ValueError("no session id: pass --session, or run inside a Claude Code session")
+    line = parts.tag(args.repo, session, args.part, args.note)
+    print(f"session {line['session_id']} counts towards {line['part']}")
 
 
 def cmd_merge_driver(args, ledger):
@@ -332,6 +346,7 @@ def main(argv=None):
     s.add_argument("--occurred-at", help="ISO 8601 UTC time of the request")
     s.add_argument("--tool", default="manual", help="what made the request")
     s.add_argument("--note")
+    s.add_argument("--part", help="the project part that made the request (e.g. keyboard), for reports")
     s.add_argument("--amend", action="store_true", help="supersede an existing entry with the same key")
     s.set_defaults(fn=cmd_record)
 
@@ -342,11 +357,18 @@ def main(argv=None):
     s.set_defaults(fn=cmd_verify)
 
     s = sub.add_parser("report", help="token totals per model")
-    s.add_argument("--by", choices=["model", "day", "session", "source"], default="model")
+    s.add_argument("--by", choices=["model", "day", "session", "source", "part"], default="model")
+    s.add_argument("--part", help="only usage tagged with this part (- for untagged)")
     s.add_argument("--since", help="ISO date/time, inclusive")
     s.add_argument("--until", help="ISO date/time, exclusive")
     s.add_argument("--format", choices=["table", "json", "csv"], default="table")
     s.set_defaults(fn=cmd_report)
+
+    s = sub.add_parser("tag", help="count a session's usage (and its subagents') towards a part, e.g. keyboard")
+    s.add_argument("part")
+    s.add_argument("--session", help="Claude Code session id (default: the session this runs in)")
+    s.add_argument("--note")
+    s.set_defaults(fn=cmd_tag)
 
     s = sub.add_parser("merge-driver", help=argparse.SUPPRESS)
     s.add_argument("base"); s.add_argument("ours"); s.add_argument("theirs")

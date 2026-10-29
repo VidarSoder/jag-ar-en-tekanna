@@ -29,7 +29,7 @@ so the note stays.
 | `tokens` | normalized counts, see below |
 | `raw_usage` | the provider's usage object, verbatim |
 | `normalizer` | the rule in `providers.py` (`anthropic`, `openai`, `opencode`, `generic`) that turned `raw_usage` into `tokens` |
-| `source` | what made the request: `claude-code` with version, session id and subagent id; or a tool name |
+| `source` | what made the request: `claude-code` with version, session id and subagent id; or a tool name, and optionally `part`, the project part that made it (see the README's Parts) |
 | `evidence` | for transcript entries: file (relative to `~/.claude/projects`), line number, and SHA-256 of that exact line |
 | `amends` | (`amend` only) `seq` of the entry it supersedes; the newest entry per key is the one in force |
 | `merged_from` | (only after a branch merge) `seq` and `hash` of the entry on the other branch it came from |

@@ -27,5 +27,6 @@ Add folders as the work needs them, grouped by responsibility as in mug-from-pho
 ## Project-wide rules that apply here too
 
 From the repository's [CLAUDE.md](../CLAUDE.md): every model call's usage goes to the token
-ledger; training, rendering and evaluation runs go through `time-tracking/bin/timelog run`;
+ledger, tagged `keyboard` (a session working here runs `token-accounting/bin/tokenledger tag
+keyboard` once; code passes `part="keyboard"`), so the part's share can be told apart; training, rendering and evaluation runs go through `time-tracking/bin/timelog run`;
 all UI is in Swedish; nothing on a page shifts as it loads.

@@ -21,6 +21,10 @@ class TimelogTests(unittest.TestCase):
             patcher = mock.patch.object(cli, name, value)
             patcher.start()
             self.addCleanup(patcher.stop)
+        env = mock.patch.dict(os.environ)
+        env.start()
+        self.addCleanup(env.stop)
+        os.environ.pop("CLAUDE_CODE_SESSION_ID", None)
 
     def run_cli(self, *args, stdin=None):
         out = io.StringIO()
@@ -47,6 +51,20 @@ class TimelogTests(unittest.TestCase):
         self.run_cli("hook", "turn-end", stdin=payload)
         [e] = cli.entries()
         self.assertEqual((e["kind"], e["activity"], e["session_id"]), ("agent-turn", "mug: phase 0", "s1"))
+
+    def test_sessions_keep_their_own_activity(self):
+        self.run_cli("activity", "mug: shared")
+        os.environ["CLAUDE_CODE_SESSION_ID"] = "kb"
+        self.run_cli("activity", "keyboard: gold")
+        del os.environ["CLAUDE_CODE_SESSION_ID"]
+        for session in ("kb", "mug"):
+            payload = json.dumps({"session_id": session})
+            self.run_cli("hook", "turn-start", stdin=payload)
+            self.run_cli("hook", "turn-end", stdin=payload)
+        self.assertEqual({e["session_id"]: e["activity"] for e in cli.entries()}, {"kb": "keyboard: gold", "mug": "mug: shared"})
+        os.environ["CLAUDE_CODE_SESSION_ID"] = "kb"
+        self.run_cli("run", "--", "true")
+        self.assertEqual(cli.entries()[-1]["activity"], "keyboard: gold")
 
     def test_turn_end_without_start_uses_the_prompt_time_from_the_transcript(self):
         transcript = os.path.join(self.tmp, "t.jsonl")

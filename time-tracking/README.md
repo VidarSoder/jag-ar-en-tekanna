@@ -27,7 +27,9 @@ time-tracking/
 
 Every entry has `activity`, `started_at`, `ended_at` (UTC) and `seconds`.
 Activities are free text, by convention `<part>: <what>`, e.g.
-`mug-from-photo: training v1`.
+`mug-from-photo: training v1`. Set inside a Claude Code session, the activity is that
+session's own (`CLAUDE_CODE_SESSION_ID`), so sessions working on different parts at once
+don't relabel each other's turns; elsewhere it is the shared one.
 
 Turns before the hooks existed were recovered from the Claude Code transcripts
 with `timelog backfill`, which skips turns already logged.

@@ -38,12 +38,22 @@ def locked():
             fcntl.flock(lock, fcntl.LOCK_UN)
 
 
-def current_activity():
-    try:
-        with open(ACTIVITY_PATH) as f:
-            return f.read().strip() or DEFAULT_ACTIVITY
-    except OSError:
-        return DEFAULT_ACTIVITY
+def session_activity_path(session):
+    return os.path.join(STATE_DIR, f"activity-{session}")
+
+
+def current_activity(session=None):
+    """The session's own activity if it set one (sessions work in parallel on different parts),
+    else the shared one."""
+    for path in ([session_activity_path(session)] if session else []) + [ACTIVITY_PATH]:
+        try:
+            with open(path) as f:
+                name = f.read().strip()
+        except OSError:
+            continue
+        if name:
+            return name
+    return DEFAULT_ACTIVITY
 
 
 def append(entry):
@@ -71,11 +81,13 @@ def entries():
 
 
 def cmd_activity(args):
+    """Inside a Claude Code session (CLAUDE_CODE_SESSION_ID), the activity is that session's own."""
+    session = os.environ.get("CLAUDE_CODE_SESSION_ID")
     if args.name:
         os.makedirs(STATE_DIR, exist_ok=True)
-        with open(ACTIVITY_PATH, "w") as f:
+        with open(session_activity_path(session) if session else ACTIVITY_PATH, "w") as f:
             f.write(" ".join(args.name) + "\n")
-    print(current_activity())
+    print(current_activity(session))
 
 
 def cmd_run(args):
@@ -83,7 +95,7 @@ def cmd_run(args):
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
     if not command:
         sys.exit("timelog run: give a command after --")
-    activity = args.activity or current_activity()
+    activity = args.activity or current_activity(os.environ.get("CLAUDE_CODE_SESSION_ID"))
     started = time.time()
     proc = subprocess.Popen(command)
     try:
@@ -141,7 +153,7 @@ def cmd_hook(args):
         started = last[1]
     ended = time.time()
     if not overlaps(session, started, ended):
-        record("agent-turn", current_activity(), started, ended, tool="claude-code", session_id=session)
+        record("agent-turn", current_activity(session), started, ended, tool="claude-code", session_id=session)
     return 0
 
 
