@@ -76,7 +76,8 @@ training/
 │   ├── review-sheet.py        a contact sheet with the masks outlined, to check by eye
 │   ├── profile-bank.py        real cup wall profiles (16 radii, base to rim) measured on the permissively licensed
 │   │                          3D meshes in the owner's MugData copy; --sheet draws a contact sheet to check by eye
-│   └── profile-bank.json      the bank: each profile with source, licence, credit, url, proportions, handle, and
+│   └── profile-bank.json      the bank (Toys4K's slots by id only: their walls are in data/profile-bank-local.json, not
+│                              distributed, merged in by scene.js): each profile with source, licence, credit, url, proportions, handle, and
 │                              the rejected meshes with the reason (in git)
 ├── train-reading.py       the reading model: photo + mask -> tilt, base/rim points, profile, handle (side, curve,
 │                          size), wall, in one pass; trained on the synthetic truth (synth/targets.mjs)

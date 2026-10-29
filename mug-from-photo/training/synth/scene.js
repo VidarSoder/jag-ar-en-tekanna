@@ -7,6 +7,12 @@ import { PROFILE_POINTS, RANGES, validate } from "../../app/src/description/mug.
 import KINDS from "./kinds-v3.json" with { type: "json" };
 import BANK from "./profile-bank.json" with { type: "json" };
 
+// Toys4K's walls are not distributed (its README asks so): the committed bank keeps their slots
+// with an id only, and the machines that train have them in training/data/profile-bank-local.json,
+// merged in here. Without that file a seed drawn as one of those walls keeps its kind's own.
+const LOCAL = await import("../data/profile-bank-local.json", { with: { type: "json" } }).then((m) => m.default.profiles).catch(() => ({}));
+for (const [i, p] of BANK.profiles.entries()) if (p.local && LOCAL[p.id]) BANK.profiles[i] = LOCAL[p.id];
+
 export function rng(seed) {
   let a = seed >>> 0;
   const next = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -135,7 +141,7 @@ function kindMug(r, bank = null) {
   if (mug.handle) mug.handle.width = +Math.min(Math.max(mug.handle.width, RANGES.handleWidth[0]), RANGES.handleWidth[1]).toFixed(4);
   // A real cup's wall in place of the kind's (bank: an index into profile-bank.json): the
   // kind still gives the rest. A cup measured without a handle keeps none.
-  if (bank !== null) {
+  if (bank !== null && BANK.profiles[bank].profile) {
     const real = BANK.profiles[bank];
     mug.body.profile = real.profile.map((v) => +Math.min(Math.max(v, RANGES.radius[0] + 0.01), RANGES.radius[1]).toFixed(4));
     mug.body.wall = +Math.min(mug.body.wall, Math.min(...mug.body.profile) / 1.6).toFixed(4);

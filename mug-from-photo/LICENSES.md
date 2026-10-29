@@ -26,7 +26,8 @@ photo's own author, licence and source sit in the manifests listed below.
 | PD12M, Megalith | CC0, Public Domain Mark | `training/mugdata-manifest.json` |
 | CommonCatalog | CC BY | `training/mugdata-manifest.json` |
 | Amazon Berkeley Objects | CC BY 4.0, credit Amazon.com | `training/mugdata-manifest.json` |
-| Objaverse, Toys4K, Google Scanned Objects meshes (cup wall profiles) | CC BY / MIT / CC BY 4.0 | `training/synth/profile-bank.json` |
+| Objaverse, Google Scanned Objects meshes (cup wall profiles) | CC BY / CC BY 4.0 | `training/synth/profile-bank.json` |
+| Toys4K meshes (cup wall profiles; Stojanov et al. 2021) | no licence stated; its README asks that the data not be distributed. Used in training only: the measurements stay on the training machines (`training/data/profile-bank-local.json`, not in git) | `training/synth/profile-bank.json` keeps only the ids |
 | YCB-Video rig photos and meshes | CC BY 4.0 | `eval/gold3d/` |
 | The owner's own photos | the owner's | `eval/handmade/own/`, `training/own-manifest.json` |
 

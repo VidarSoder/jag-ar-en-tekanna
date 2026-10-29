@@ -405,7 +405,7 @@ export function renderLicences(n, made = new Date()) {
       <li>Fler foton från COCO och Open Images, med Flickr-licens per foto (några bara för icke-kommersiellt bruk), där maskerna ritats av SAM 3 och BiRefNet.</li>
       <li><a href="https://storage.googleapis.com/openimages/web/index.html" rel="noopener" target="_blank">Open Images</a> (masker CC BY 4.0, foton CC BY 2.0 från Flickr, med fotograf per foto).</li>
       <li>Foton från <a href="https://huggingface.co/datasets/Spawning/PD12M" rel="noopener" target="_blank">PD12M</a> och Megalith (CC0 och public domain), CommonCatalog (CC BY) och <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html" rel="noopener" target="_blank">Amazon Berkeley Objects</a> (CC BY 4.0, © Amazon.com).</li>
-      <li>Koppväggar uppmätta på 3D-modeller från Objaverse (CC BY), Toys4K (MIT) och Google Scanned Objects (CC BY 4.0).</li>
+      <li>Koppväggar uppmätta på 3D-modeller från Objaverse (CC BY), Toys4K (Stojanov m.fl. 2021; bara i träningen, mätningarna delas inte vidare) och Google Scanned Objects (CC BY 4.0).</li>
       <li><a href="https://www.ycbbenchmarks.com" rel="noopener" target="_blank">YCB</a> och <a href="https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/" rel="noopener" target="_blank">Google Scanned Objects</a> (CC BY 4.0): 3D-skannade muggar och riggfoton.</li>
     </ul>
     <h3>Byggt med</h3>

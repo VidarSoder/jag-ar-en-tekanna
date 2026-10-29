@@ -17,7 +17,9 @@ Writes profile-bank.json next to this file: {about, made, profiles: [...], rejec
 each profile with its id, source, licence, credit, url, the 16 radii, height / rim diameter,
 rim / base radius, handle (the catalog's, and whether one was measured), wall thickness where
 measurable, the catalog's type and profile label, and a coarse shape (straight / tapered /
-flared / bellied / waisted / curved).
+flared / bellied / waisted / curved). Toys4K's README asks that its data not be distributed:
+its walls go to training/data/profile-bank-local.json (git-ignored), and the bank keeps their
+slots, in order, with the id and credit only; synth/scene.js merges them back.
 
     /Volumes/SSD/MugData/.venv/bin/python -I mug-from-photo/training/synth/profile-bank.py [--from /Volumes/SSD/MugData] [--sheet out.png]
 
@@ -36,6 +38,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "profile-bank.json"
+LOCAL = HERE.parent / "data" / "profile-bank-local.json"  # not distributed: Toys4K's walls
+NOT_DISTRIBUTED = {"toys4k"}
 POINTS = 16  # mug/1 PROFILE_POINTS
 SAMPLES = 400_000  # surface points per mesh
 ALLOWED = {"mit": "MIT", "mit (bop ycb-v release)": "MIT", "cc-by-4.0": "CC BY 4.0", "by": "CC BY 4.0", "cc0": "CC0", "cc0-1.0": "CC0"}
@@ -390,8 +394,13 @@ def build(root):
              "measured on 3D meshes from the owner's MugData copy (kept items under MIT, CC BY or CC0 only; ShapeNetPart, "
              "noncommercial and share-alike items are not used). heightToRim is height / rim diameter, rimToBase the "
              "rim radius over the base radius, handle the catalog's label, handleMeasured whether an angle sticks out at "
-             "mid heights. Written by profile-bank.py; credit and url are the sources' attribution.")
-    OUT.write_text(json.dumps({"about": about, "made": date.today().isoformat(), "profiles": profiles, "rejected": rejected}, indent=1) + "\n")
+             "mid heights. Written by profile-bank.py; credit and url are the sources' attribution. Toys4K's slots hold "
+             "only their id here: their measurements stay in training/data/profile-bank-local.json, not distributed "
+             "(Toys4K asks that its data not be), merged in by synth/scene.js where present.")
+    local = {p["id"]: p for p in profiles if p["source"] in NOT_DISTRIBUTED}
+    LOCAL.write_text(json.dumps({"about": "The Toys4K cup walls of profile-bank.json, kept on the machines that train and never committed.", "profiles": local}, indent=1))
+    shared = [{"id": p["id"], "source": p["source"], "local": True, "credit": p.get("credit"), "url": p.get("url")} if p["id"] in local else p for p in profiles]
+    OUT.write_text(json.dumps({"about": about, "made": date.today().isoformat(), "profiles": shared, "rejected": rejected}, indent=1) + "\n")
     print(f"kept {len(profiles)}, rejected {len(rejected)} -> {OUT}")
 
 
@@ -410,7 +419,8 @@ def sheet(root, out, count=40, flagged=False):
     from PIL import Image
 
     bank = json.loads(OUT.read_text())
-    ps = bank["profiles"]
+    local = json.loads(LOCAL.read_text())["profiles"] if LOCAL.exists() else {}
+    ps = [local.get(p["id"], p) for p in bank["profiles"] if "profile" in p or p["id"] in local]
     if flagged:
         ps = [p for p in ps if doubtful(p)][:count]
     else:
