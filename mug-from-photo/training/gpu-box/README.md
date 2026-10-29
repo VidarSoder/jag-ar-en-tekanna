@@ -8,6 +8,7 @@ changes, so a run there is the same run as on the MacBook Pro.
 |---|---|
 | `setup.sh <host>` | checks the GPU, makes `~/seemugg-gpu/venv` with the Pro's torch and timm versions |
 | `send.sh <host> [labels] [init run]` | sends exactly what training reads: code, labels and their accepted photos and masks, every synthetic scene, the gold set, the examples' manifest, the starting run. Run it on the MacBook Pro, where the data is whole (the reviewed masks are only there) |
+| `windows-guide.md` | for the owner of a Windows machine (or their Claude): ssh via Tailscale only, our keys, WSL2 Ubuntu, what to report back, how to undo it |
 | `train.sh <host> --name <name> ...` | starts `train-cutout.py` under `supervise.py` detached, waits, then fetches `runs/<name>/` and the log |
 
 In order: first on the MacBook Pro (copy `gpu-box/` to `~/seemugg/mug-from-photo/training/` and
