@@ -1,0 +1,25 @@
+{
+ "logo": "<svg class=\"logo\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#e5432f\"/><ellipse cx=\"16\" cy=\"16\" rx=\"10\" ry=\"6.8\" fill=\"#fffaf0\"/><circle cx=\"17.4\" cy=\"15.6\" r=\"3.6\" fill=\"#ffd447\"/><g class=\"look\"><circle cx=\"17.4\" cy=\"15.6\" r=\"2\" fill=\"#1d1916\"/><circle cx=\"18.2\" cy=\"14.8\" r=\"0.65\" fill=\"#fffaf0\"/></g></svg>",
+ "mark": "<svg viewBox=\"0 0 32 28\"><ellipse cx=\"16\" cy=\"14\" rx=\"10\" ry=\"6.8\" style=\"fill: var(--bg)\" stroke=\"currentColor\" stroke-width=\"1.4\"/><circle cx=\"17.4\" cy=\"13.6\" r=\"3\" fill=\"currentColor\"/></svg>",
+ "name": "See<em>Lab</em>",
+ "plainName": "SeeLab",
+ "motto": "Ett foto in, en 3D-modell ut.",
+ "menu": [
+  {
+   "href": "./",
+   "label": "Verktygen",
+   "page": "index"
+  }
+ ],
+ "facts": [
+  {
+   "icon": "<rect x=\"5.5\" y=\"11\" width=\"13\" height=\"9\" rx=\"2\"/><path d=\"M8.5 11V8a3.5 3.5 0 0 1 7 0v3\"/>",
+   "text": "Allt sker lokalt"
+  },
+  {
+   "icon": "<path d=\"M3.5 6c2.8-1.2 5.6-1 8.5 1 2.9-2 5.7-2.2 8.5-1v12.5c-2.8-1.2-5.6-1-8.5 1-2.9-2-5.7-2.2-8.5-1zM12 7v12.5\"/>",
+   "text": "Fritt och öppen källkod"
+  }
+ ],
+ "extraLinks": []
+}
