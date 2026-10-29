@@ -126,16 +126,28 @@ void main(){
 // The table (a soft pool of light the mug stands in, its shadow and the contact under the base)
 // and the printing ring.
 const FLAT_VS = `#version 300 es
-in vec3 q;uniform mat4 vp;uniform vec4 place;out vec2 g;
-void main(){g=q.xy;gl_Position=vp*vec4(q.xy*(place.w+q.z)+place.xy,place.z,1.);}`;
+in vec3 q;uniform mat4 vp;uniform vec4 place;out vec2 g;out vec3 wq;
+void main(){g=q.xy;wq=vec3(q.xy*(place.w+q.z)+place.xy,place.z);gl_Position=vp*vec4(wq,1.);}`;
 
 const FLAT_FS = `#version 300 es
 precision highp float;
-in vec2 g;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;uniform vec4 tint;uniform vec3 wood;uniform float poolR;out vec4 o;
+in vec2 g;in vec3 wq;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;uniform vec4 tint;uniform vec3 wood,eyeAt;uniform float poolR;out vec4 o;
 ${SUN_GLSL}
 const float TABLE_AMBIENT=.74,TABLE_SUN=.82;               // the room's soft light on the table, and the sun's
 void main(){
   if(mode==1){o=tint;return;}
+  // The coffee in the mug: dark in the middle, crema towards the wall, swirled; the room's light
+  // on it where it is seen flat (Fresnel) and the sun's glint, through the window and the leaves
+  // and not where the wall shades it.
+  if(mode==4){
+    float r=length(g);if(r>1.)discard;
+    float swirl=fbm(vec2(atan(g.y,g.x)*1.6+r*5.,r*7.));
+    vec3 c=mix(vec3(.13,.075,.04),vec3(.5,.32,.17),smoothstep(.55,.98,r+.18*(swirl-.5)));
+    vec3 V=normalize(eyeAt-wq),R=reflect(-V,vec3(0,0,1));
+    float fres=.04+.5*pow(1.-max(V.z,0.),5.),lit=sunShade(wq+vec3(0,0,.5));
+    c=mix(c,vec3(.95,.9,.82),fres)+SUNC*pow(max(dot(R,sun),0.),220.)*2.5*gobo(wq)*lit;
+    c*=mix(.55,1.,lit)*(1.-.35*smoothstep(.85,1.,r));
+    o=vec4(c,1.);return;}
   // The table: light oak with a fine grain (in millimetres, so it turns with the mug), in the
   // room's soft light and the sun through the window (the mug's long shadow in it), running off
   // into the room behind with no edge to see; it also fades before any edge of the canvas.
@@ -179,6 +191,24 @@ void main(){
     c+=tint*disc*(.05+.14*glow+.06*smoothstep(.0,.4,el));}
   c*=1.-.22*smoothstep(.5,1.5,length(ndc*vec2(.9,1.1)));
   o=vec4(c,1.);}`;
+// Steam over the coffee: a sheet facing the camera above the rim, thin wisps of drifting noise
+// rising and widening, faint and warm-white (premultiplied). It moves only while time does.
+const STEAM_VS = `#version 300 es
+in vec3 q;uniform mat4 vp;uniform vec3 base,right;uniform vec2 size;out vec2 s;
+void main(){s=q.xy*.5+.5;vec3 p=base+right*q.x*size.x*.5+vec3(0,0,1)*s.y*size.y;gl_Position=vp*vec4(p,1.);}`;
+const STEAM_FS = `#version 300 es
+precision highp float;
+in vec2 s;uniform float time,strength;out vec4 o;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+void main(){
+  vec2 p=vec2((s.x-.5)*(1.+s.y*1.4),s.y);
+  float bend=sin(p.y*5.-time*.7)*.07*p.y+(noise(vec2(p.y*2.-time*.25,time*.1))-.5)*.25*p.y;
+  float wisp=noise(vec2((p.x+bend)*7.,p.y*2.5-time*.5));
+  wisp=smoothstep(.55,.9,wisp)*smoothstep(.0,.12,s.y)*(1.-smoothstep(.45,1.,s.y))*(1.-smoothstep(.15,.5,abs(p.x+bend)));
+  float a=wisp*strength;o=vec4(vec3(1.,.97,.93)*a,a);}`;
+
 // The mug seen from the sun, depth only, for its shadow.
 const DEPTH_VS = `#version 300 es
 in vec3 p;uniform mat4 sunVP;out float z;void main(){z=p.z;gl_Position=sunVP*vec4(p,1.);}`;
@@ -192,6 +222,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 // Staged like a product photo: the mug a little smaller in the frame (FRAME: half the view's
 // height as a share of the mug's size), on a light oak table POOL times the mug's size across
 // (WOOD, sRGB) that runs off into the room.
+const COFFEE = 0.8, STEAM = 0.32; // how full the mug is, how visible the steam
 const FRAME = 0.8, POOL = 3, WOOD = [0.9, 0.82, 0.7];
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -202,15 +233,15 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   // result until the first mug is shown, so creating the viewer early never blocks the page.
   gl.getExtension("KHR_parallel_shader_compile");
   const mugProgram = program(gl, MUG_VS, MUG_FS), flatProgram = program(gl, FLAT_VS, FLAT_FS);
-  const roomProgram = program(gl, ROOM_VS, ROOM_FS), depthProgram = program(gl, DEPTH_VS, DEPTH_FS);
-  let u = null, f = null, rm = null, dp = null, quad = null, ring = null, sunMap = null;
+  const roomProgram = program(gl, ROOM_VS, ROOM_FS), depthProgram = program(gl, DEPTH_VS, DEPTH_FS), steamProgram = program(gl, STEAM_VS, STEAM_FS);
+  let u = null, f = null, rm = null, dp = null, st = null, quad = null, ring = null, sunMap = null;
   const sun = norm3(SUN_DIR);
   const ringPts = [];
   for (let i = 0; i <= 96; i++) { const a = (i / 96) * 2 * Math.PI; ringPts.push(Math.cos(a), Math.sin(a), 0, Math.cos(a), Math.sin(a), 1); }
   const init = () => {
     if (u) return;
-    linked(gl, mugProgram); linked(gl, flatProgram); linked(gl, roomProgram); linked(gl, depthProgram);
-    u = uniforms(gl, mugProgram); f = uniforms(gl, flatProgram); rm = uniforms(gl, roomProgram); dp = uniforms(gl, depthProgram);
+    linked(gl, mugProgram); linked(gl, flatProgram); linked(gl, roomProgram); linked(gl, depthProgram); linked(gl, steamProgram);
+    u = uniforms(gl, mugProgram); f = uniforms(gl, flatProgram); rm = uniforms(gl, roomProgram); dp = uniforms(gl, depthProgram); st = uniforms(gl, steamProgram);
     sunMap = depthTarget(gl, SHADOW_MAP);
     // Unit shapes: a quad for the table, a ring (inner and outer edge) for printing.
     quad = vao(gl, flatProgram, { q: [new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]), 3] });
@@ -303,6 +334,24 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, mug.edgeTex); gl.uniform1i(u.edges, 2);
       gl.bindVertexArray(mug.vao); gl.drawArrays(gl.TRIANGLES, 0, mug.count);
 
+      // The coffee, once the mug has printed up to it, and its steam.
+      if (mug.coffee && clipZ >= mug.coffee.z) {
+        gl.useProgram(flatProgram);
+        gl.uniform1i(f.mode, 4);
+        gl.uniform4f(f.place, 0, 0, mug.coffee.z, mug.coffee.r);
+        gl.uniform3fv(f.eyeAt, eye);
+        gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        const back = norm3(eye.map((v, i) => v - target[i]));
+        gl.useProgram(steamProgram);
+        gl.enable(gl.BLEND); gl.depthMask(false);
+        gl.uniformMatrix4fv(st.vp, false, vp);
+        gl.uniform3f(st.base, 0, 0, mug.z * 0.92); gl.uniform3fv(st.right, norm3([-back[1], back[0], 0]));
+        gl.uniform2f(st.size, mug.coffee.r * 2.6, mug.z * 1.1);
+        gl.uniform1f(st.time, still.matches ? 0 : now / 1000); gl.uniform1f(st.strength, STEAM);
+        gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        gl.depthMask(true); gl.disable(gl.BLEND);
+      }
+
       if (ringAt && ringAt.alpha > 0) {
         gl.useProgram(flatProgram);
         gl.enable(gl.BLEND);
@@ -313,7 +362,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
         gl.disable(gl.BLEND);
       }
     }
-    if (reveal || shading || dragging || view.spin || vel.theta || vel.phi) kick(); else last = 0;
+    if (reveal || shading || dragging || view.spin || vel.theta || vel.phi || (mug?.coffee && !still.matches)) kick(); else last = 0;
   };
   const kick = () => { if (!frame && visible) frame = requestAnimationFrame(draw); };
   let shading = 0; // when the baked shading arrived (it fades in), 0 when settled
@@ -408,6 +457,8 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
         printMode: print?.image ? 2 : print ? 1 : keep?.printMode ?? 0, projection: print?.image ? print : keep?.projection ?? null,
         extent: mesh.shadow.extent, baseR: radiusAt(model.body.profile, 0) * solid.report.scale, z,
         mouth: (radiusAt(model.body.profile, 1) - model.body.wall) * solid.report.scale, // the opening's inner radius
+        // A fresh coffee, COFFEE of the way up, filling the mug to its inner wall there.
+        coffee: { z: z * COFFEE, r: (radiusAt(model.body.profile, COFFEE) - model.body.wall) * solid.report.scale * 0.995 },
         profile: model.body.profile,
       };
       size = Math.max(x, y, z);
