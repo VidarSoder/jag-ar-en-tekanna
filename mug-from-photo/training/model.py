@@ -1,8 +1,9 @@
 """The cut-out model: a small encoder-decoder that marks the mug's pixels.
 
-Encoder: torchvision's MobileNetV3 (ImageNet weights, BSD-3), cut after its stride-16 stage:
+Encoder (ImageNet weights), cut after its stride-16 stage: torchvision's MobileNetV3 (BSD-3),
 Small (backbone "mnv3s", about 0.2 M parameters, 0.8 MB as float32) or Large ("mnv3l", wider
-features for more of the scene's context, about 1 M). Decoder: three upsampling steps that
+features for more of the scene's context, about 1 M), or timm's MobileNetV4-Conv-Small
+("mnv4s", Apache-2.0: plain convolutions and ReLU, no squeeze-excite or hardswish). Decoder: three upsampling steps that
 each add the encoder's matching features (stride 8, 4, 2) through depthwise-separable
 convolutions, ending at half the input resolution; the logits are upsampled to full size.
 Both are the same kinds of layers, so the page's runners (cutout-net.js, cutout-gpu.js) run
@@ -18,6 +19,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 from torchvision.models import MobileNet_V3_Large_Weights, MobileNet_V3_Small_Weights, mobilenet_v3_large, mobilenet_v3_small
 
@@ -31,11 +33,20 @@ def separable(cin, cout):
     )
 
 
+def mobilenet_v4_conv_small(weights=None):
+    """timm's MobileNetV4-Conv-Small as a flat run of blocks like torchvision's .features: the stem
+    (convolution, batch norm with ReLU), then its first three stages (strides 4, 8, 16)."""
+    import timm
+    m = timm.create_model("mobilenetv4_conv_small.e2400_r224_in1k", pretrained=weights is not None)
+    return SimpleNamespace(features=nn.Sequential(nn.Sequential(m.conv_stem, m.bn1), *m.blocks[0], *m.blocks[1], *m.blocks[2]))
+
+
 # Per backbone: the network, its ImageNet weights, where its stages end for strides 2, 4, 8 and
 # 16 (feature indices), their channels, and the decoder's widths.
 BACKBONES = {
     "mnv3s": (mobilenet_v3_small, MobileNet_V3_Small_Weights.IMAGENET1K_V1, (1, 2, 4, 9), (16, 16, 24, 48), (64, 48, 32, 24)),
     "mnv3l": (mobilenet_v3_large, MobileNet_V3_Large_Weights.IMAGENET1K_V1, (2, 4, 7, 13), (16, 24, 40, 112), (96, 64, 48, 32)),
+    "mnv4s": (mobilenet_v4_conv_small, "imagenet", (1, 3, 5, 11), (32, 32, 64, 96), (96, 64, 48, 32)),
 }
 
 

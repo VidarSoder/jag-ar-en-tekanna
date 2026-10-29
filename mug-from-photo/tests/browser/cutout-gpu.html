@@ -3,7 +3,7 @@
      JavaScript version every browser can run, on the app's example photos. Open it in each
      browser to check: the masks must agree, and the page says how fast each one is.
      Serve mug-from-photo/ (launch config "mug-sources", port 8790) and open
-     /tests/browser/cutout-gpu.html. -->
+     /tests/browser/cutout-gpu.html (?model=models/<dir>/ checks a trial model put there instead). -->
 <html lang="sv">
 <head>
 <meta charset="utf-8">
@@ -44,9 +44,10 @@ const ms = (v) => `${Math.round(v).toLocaleString("sv-SE")} ms`;
 $("browser").innerHTML = `<small>${navigator.userAgent.replace(/[<>&]/g, "")}</small><br>WebGPU: ${navigator.gpu ? "finns" : "finns inte"}`;
 
 const app = new URL("../../app/", import.meta.url);
+const MODEL = new URLSearchParams(location.search).get("model") ?? "models/cutout/"; // relative to app/
 const [graph, bin, examples] = await Promise.all([
-  fetch(new URL("models/cutout/model.json", app)).then((r) => r.json()),
-  fetch(new URL("models/cutout/model.bin", app)).then((r) => r.arrayBuffer()),
+  fetch(new URL(`${MODEL}model.json`, app)).then((r) => r.json()),
+  fetch(new URL(`${MODEL}model.bin`, app)).then((r) => r.arrayBuffer()),
   fetch(new URL("examples/manifest.json", app)).then((r) => r.json()),
 ]);
 const weights = new Float32Array(bin);

@@ -79,6 +79,26 @@ def stage(seq, w):
     return blocks
 
 
+def stage_timm(seq, w):
+    """MobileNetV4 (timm) as the browser's blocks: each convolution with its batch norm and ReLU
+    folded into one layer; a universal inverted residual's optional depthwise and pointwise
+    parts in order, with its skip when it has one."""
+    def conv(conv, bn):
+        act = bn.act if hasattr(bn, "act") else None
+        return conv_bn(conv, bn, "relu" if isinstance(act, torch.nn.ReLU) else None, w)
+    blocks = []
+    for blk in seq:
+        if isinstance(blk, torch.nn.Sequential):  # the stem: convolution, batch norm with ReLU
+            blocks.append({"residual": False, "layers": [conv(blk[0], blk[1])]})
+        elif hasattr(blk, "pw_exp"):  # UniversalInvertedResidual
+            assert isinstance(blk.layer_scale, torch.nn.Identity) and isinstance(blk.se, torch.nn.Identity)
+            parts = [p for p in (blk.dw_start, blk.pw_exp, blk.dw_mid, blk.pw_proj, blk.dw_end) if not isinstance(p, torch.nn.Identity)]
+            blocks.append({"residual": bool(blk.has_skip), "layers": [conv(p.conv, p.bn) for p in parts]})
+        else:  # ConvBnAct
+            blocks.append({"residual": bool(getattr(blk, "has_skip", False)), "layers": [conv(blk.conv, blk.bn1)]})
+    return blocks
+
+
 def separable(seq, w):
     return [conv_bn(seq[0], seq[1], "relu", w), conv_bn(seq[3], seq[4], "relu", w)]
 
@@ -89,10 +109,12 @@ def main():
     net = load_run(HERE / "runs" / name)
     net.eval()
     w = Writer()
+    args = json.loads((HERE / "runs" / name / "metrics.json").read_text())["args"] if (HERE / "runs" / name / "metrics.json").exists() else {}
+    enc = stage_timm if args.get("backbone") == "mnv4s" else stage
     graph = {
-        "format": "cutout-net/1", "run": name, "input": 256, "dtype": "float16" if HALF else "float32",
+        "format": "cutout-net/1", "run": name, "input": args.get("input") or 256, "dtype": "float16" if HALF else "float32",
         "mean": net.mean.view(-1).tolist(), "std": net.std.view(-1).tolist(),
-        "encoder": {"s2": stage(net.s2, w), "s4": stage(net.s4, w), "s8": stage(net.s8, w), "s16": stage(net.s16, w)},
+        "encoder": {"s2": enc(net.s2, w), "s4": enc(net.s4, w), "s8": enc(net.s8, w), "s16": enc(net.s16, w)},
         "decoder": {"up16": separable(net.up16, w), "up8": separable(net.up8, w), "up4": separable(net.up4, w), "up2": separable(net.up2, w)},
         "head": conv_bn(net.head, None, None, w),
     }

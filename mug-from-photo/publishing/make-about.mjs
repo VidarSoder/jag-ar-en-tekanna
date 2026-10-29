@@ -96,7 +96,7 @@ export function compute() {
   return {
     // The encoder the shipped cut-out model was trained from (training/model.py BACKBONES).
     model: { run: model.run, input: model.input, parameters: Math.round(modelBytes / 4), bytes: modelBytes,
-      backbone: run.args.backbone === "mnv3l" ? "MobileNetV3-Large" : "MobileNetV3-Small" },
+      backbone: { mnv3l: "MobileNetV3-Large", mnv4s: "MobileNetV4-Conv-Small" }[run.args.backbone] ?? "MobileNetV3-Small" },
     training: { steps, batch, learningRate: run.args.lr, realPhotos: real, syntheticPhotos: synth, syntheticShare: share,
       realPasses: real ? +((steps * batch * (1 - share)) / real).toFixed(0) : 0, syntheticPasses: synth ? +((steps * batch * share) / synth).toFixed(1) : 0,
       seconds: Math.round(run.timings.train), device: run.device, goldIou: run.bestGoldIou },

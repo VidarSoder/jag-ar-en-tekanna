@@ -230,6 +230,7 @@ def gold_iou(net, images, masks, channel=0, batch=16):
 
 
 def main():
+    global INPUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
     ap.add_argument("--steps", type=int, default=4000)
@@ -246,13 +247,15 @@ def main():
                     "the channels-last backward pass wrong, by up to 10^5 in the decoder, and the run collapses")
     ap.add_argument("--occlude", type=float, default=0.0, help="share of each batch with something painted in front of the mug")
     ap.add_argument("--init", default="", help="start from this run's weights (runs/<name>/model-last.pt if it kept them, else model.pt)")
-    ap.add_argument("--backbone", default="mnv3s", choices=["mnv3s", "mnv3l"], help="the encoder (model.py BACKBONES); --init must have the same")
+    ap.add_argument("--backbone", default="mnv3s", choices=["mnv3s", "mnv3l", "mnv4s"], help="the encoder (model.py BACKBONES); --init must have the same")
+    ap.add_argument("--input", type=int, default=INPUT, help="the side the model sees, px (256; the photos are stored at PREP, 320)")
     ap.add_argument("--resume", action="store_true", help="carry on from runs/<name>/checkpoint.pt if there is one")
     ap.add_argument("--handles", type=float, default=0.0, help="also learn the handle's pixels (a second output), with this weight "
                     "on its loss: from the synthetic scenes' handle masks (synth/make-synth.mjs), so only scenes that have one are used")
     ap.add_argument("--openings", type=float, default=0.0, help="also learn the opening's pixels, what is seen through the rim (a third "
                     "output, after the handle's), with this weight on its loss: from the synthetic scenes' opening masks")
     args = ap.parse_args()
+    INPUT = args.input  # every function here reads it from the module
     timings, t0 = {}, time.time()
     torch.manual_seed(args.seed)
     dev = torch.device("mps" if torch.backends.mps.is_available() else "cpu")

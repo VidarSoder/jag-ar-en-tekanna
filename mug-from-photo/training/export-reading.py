@@ -42,26 +42,6 @@ def linear(module, act, w):
             "w": w.add(module.weight.detach().numpy()), "b": w.add(module.bias.detach().numpy())}
 
 
-def stage_timm(seq, w):
-    """MobileNetV4 (timm) as the browser's blocks: each convolution with its batch norm and ReLU
-    folded into one layer; a universal inverted residual's optional depthwise and pointwise
-    parts in order, with its skip when it has one."""
-    def conv(conv, bn):
-        act = bn.act if hasattr(bn, "act") else None
-        return ex.conv_bn(conv, bn, "relu" if isinstance(act, torch.nn.ReLU) else None, w)
-    blocks = []
-    for blk in seq:
-        if isinstance(blk, torch.nn.Sequential):  # the stem: convolution, batch norm with ReLU
-            blocks.append({"residual": False, "layers": [conv(blk[0], blk[1])]})
-        elif hasattr(blk, "pw_exp"):  # UniversalInvertedResidual
-            assert isinstance(blk.layer_scale, torch.nn.Identity) and isinstance(blk.se, torch.nn.Identity)
-            parts = [p for p in (blk.dw_start, blk.pw_exp, blk.dw_mid, blk.pw_proj, blk.dw_end) if not isinstance(p, torch.nn.Identity)]
-            blocks.append({"residual": bool(blk.has_skip), "layers": [conv(p.conv, p.bn) for p in parts]})
-        else:  # ConvBnAct
-            blocks.append({"residual": bool(getattr(blk, "has_skip", False)), "layers": [conv(blk.conv, blk.bn1)]})
-    return blocks
-
-
 def main():
     name = sys.argv[1]
     out = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else APP_MODEL
@@ -79,7 +59,7 @@ def main():
     graph = {
         "format": "reading-net/1", "run": name, "input": size, "dtype": "float16",
         "mean": net.mean.view(-1).tolist(), "std": net.std.view(-1).tolist(),
-        "features": stage_timm(net.features, w) if backbone == "mnv4s" else ex.stage(net.features, w),
+        "features": ex.stage_timm(net.features, w) if backbone == "mnv4s" else ex.stage(net.features, w),
         "head": [linear(net.head[0], "hardswish", w), linear(net.head[3], None, w)],
         "outputs": slices,
     }
