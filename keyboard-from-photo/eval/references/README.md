@@ -122,9 +122,19 @@ length, which the site uses to narrate the build and move its camera.
 | id | what it is | IoU | camera rms | doubts |
 |---|---|---|---|---|
 | office-black-100 | budget 100 % (zebronics): ANSI with an ISO-shaped Enter, 0.75 u F-row flush on the number row, two-row nav with the logo below, a 5.75 u space bar, red Z and arrows; worn legends drawn blank | 94.6 % | 3.0 px |  |
-| logitech-k835-norwegian | Logitech K835 TKL, Norwegian ISO: combined Ø/Ö and Æ/Ä caps, media icons, low caps floating over a grey plate (the F-row placed by hand: the bright plate misleads the seam fit there) | 93.6 % | 2.6 px |  |
-| raspberry-pi-keyboard-norwegian | official Raspberry Pi keyboard, Norwegian: 14.25 u compact, half-height top row, narrow Enter and 0.75 u keys beside it, numpad overlay, the berry key, half-height arrows | 92.6 % | 3.3 px |  |
-| swedish-office-grey | grey 100 % office board, **Swedish** ISO, photographed from 40 degrees up: rows foreshortened (vertical scale 0.82), case extent and heights fitted to the silhouette | 96.8 % | 1.8 px | the fitted back height (54 mm) is too tall for an office board: the raised strip behind the F-keys and the shading pull it up; check against a spec |
+| logitech-k835-norwegian | Logitech K835 TKL, Norwegian ISO: combined Ø/Ö and Æ/Ä caps, media icons, low caps floating over a grey plate (the F-row placed by hand: the bright plate misleads the seam fit there) | 94.5 % | 2.1 px |  |
+| raspberry-pi-keyboard-norwegian | official Raspberry Pi keyboard, Norwegian: 14.25 u compact, half-height top row, narrow Enter and 0.75 u keys beside it, numpad overlay, the berry key, half-height arrows | 93.1 % | 3.2 px |  |
+| swedish-office-grey | grey 100 % office board, **Swedish** ISO, photographed from 40 degrees up: rows foreshortened (vertical scale 0.82), case extent and heights fitted to the silhouette | 98.0 % | 1.8 px | the fitted back height (54 mm) is too tall for an office board: the raised strip behind the F-keys and the shading pull it up; check against a spec |
+| keychron-k2-top | Keychron K2, 75 % ANSI with Mac legends, from above; heights from the K2 Max's sourced numbers less a cap | 96.1 % | 0.06 px | light letters and dark-grey modifiers drawn one colour (the accent threshold) |
+| keychron-k8-grey-wood | Keychron K8 TKL ANSI, grey frame, red Esc, 19 degrees up; heights from the K8 Pro's sourced numbers | 94.4 % | 0.22 px | ten lit dark-grey modifiers drawn light grey |
+| keychron-q6-wrist-rest | Keychron Q6, 100 % German ISO, custom caps, a wide lens close up | 94.4 % | 3.6 px | teal and steel-blue caps sampled as one colour; the knob is not drawn |
+| logitech-mx-keys-top | Logitech MX Keys, US with Mac and Windows legends, Logitech's own key widths; corners by eye (the mask meets the frame) | 96.8 % | 0.21 px | the raised back strip is not drawn |
+| hhkb-pro-2-angled | HHKB Professional 2, charcoal, US; Topre drawn with the rubber-dome build (there is no Topre build) | 99.5 % | 0.89 px | the front-printed Fn layer is not in the description |
+| planck-ez-cyan | Planck EZ, 12 x 4 grid with a 2 u space bar, ZSA icon legends; border by eye | 94.2 % | 0.10 px | no Planck EZ product layout (the library's ortho_4x12 is all 1 u) |
+| cherry-g80-german | Cherry G80-3000, black, German ISO, every legend read; one case (the F-row 1 u up no longer splits it) | 99.2 % | 0.43 px | heights fitted to the outline |
+| realforce-103-top | Realforce 103, US, one Windows key, 7 u space bar; drawn with the rubber-dome build | 98.9 % | 0.74 px | border widened 2.5 mm a side to the case's bottom edge |
+| ibm-model-m-uk | IBM Model M, UK ISO, grey and white caps, the IBM badge and lock lights as decals; one case | 93.7 % | 0.52 px | heights assumed (only the overall 47 mm is sourced) |
+| varmilo-va87m-green | Varmilo VA87M, a steep, turned, shallow-focus photo; eight anchors by eye, case from the sourced size | 53.7 % | 44 px | **not gold**: the camera fit cannot reach a steep, wide-angle view from its start |
 | apple-wireless-keyboard-swedish | Apple Wireless Keyboard (A1314), **Swedish**, a steep packshot (56 degrees) turned 60 degrees: the key plane from four keys marked by eye (anchors), chiclet caps | 78.9 % | 0.9 px | **not gold yet**: the case is a wedge, not the battery tube, and the outline overlaps the photo only 79 %; the photo is the hardest kind (white on white, steep) |
 
 ## Not yet

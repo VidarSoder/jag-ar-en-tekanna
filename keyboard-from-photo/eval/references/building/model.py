@@ -444,7 +444,8 @@ def build(ref):
         return mx - (bx - ax) / 2, my - (by - ay) / 2, mx + (bx - ax) / 2, my + (by - ay) / 2
     # What is inside, per body (a split board's halves each have theirs): the mechanism's layers
     # and every key's switch, under its cap.
-    groups = (bodies(kb["keys"], split=(kb.get("form") or {}).get("split") == "split") if len(kb["keys"]) > 1
+    form_split = (kb.get("form") or {}).get("split")
+    groups = (bodies(kb["keys"], split=form_split == "split", whole=form_split == "unibody") if len(kb["keys"]) > 1
               else [list(range(len(kb["keys"])))])
     margin = sum(((kb.get("case") or {}).get("bezelMm") or {}).get(side) or 8.0 for side in ("left", "top", "right", "bottom")) / 4
     lines, subs, anatomy, outlines = {}, [], [], []

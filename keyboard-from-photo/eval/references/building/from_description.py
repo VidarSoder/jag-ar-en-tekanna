@@ -176,11 +176,14 @@ def key_corners(key):
     return [turned([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], key_turn(key)) for x, y, w, h in key_rects(key)]
 
 
-def bodies(keys, gap=0.8, split=False):
+def bodies(keys, gap=0.8, split=False, whole=False):
     """The keys in groups that sit together: a split board's halves, a keypad apart from its
     board. Keys within `gap` u of each other (their bounding boxes) are one body. A board said to
     be split (form.split) whose halves come that close (thumb fans reaching to the middle) is cut
-    in two where its keys' middles leave the widest gap across."""
+    in two where its keys' middles leave the widest gap across; a board said to be one piece
+    (form.split unibody) is one body however far its blocks stand apart (a Model M's F-row)."""
+    if whole:
+        return [list(range(len(keys)))]
     boxes = []
     for k in keys:
         pts = [p for c in key_corners(k) for p in c]

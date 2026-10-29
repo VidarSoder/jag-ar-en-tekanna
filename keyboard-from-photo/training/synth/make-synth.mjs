@@ -1,0 +1,87 @@
+// Synthetic photos for the reader: every board describe.py built (data/synth/boards/, glb/) drawn
+// by render.html in headless Chrome from a few views, into training/data/synth/: photos/<id>.jpg,
+// masks/<id>.png (the keyboard's visible pixels, exact) and scenes.jsonl (each photo's board seed,
+// its labels for the reader, the case top's corners in the photo, the camera). A board's GLB is
+// removed once all its views are drawn (--keep-glb keeps it; describe.py builds it again from its
+// seed). A restart carries on where it was.
+//
+//   node keyboard-from-photo/training/synth/make-synth.mjs [--views 3] [--size 384] [--keep-glb]
+
+import { spawn } from "node:child_process";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const PART = join(HERE, "..", ".."), DATA = join(HERE, "..", "data"), OUT = join(DATA, "synth");
+const arg = (name, fallback) => (process.argv.includes(name) ? Number(process.argv[process.argv.indexOf(name) + 1]) : fallback);
+const VIEWS = arg("--views", 3), SIZE = arg("--size", 384), KEEP = process.argv.includes("--keep-glb");
+for (const d of ["photos", "masks"]) mkdirSync(join(OUT, d), { recursive: true });
+
+// What the scenes are made of (copied from mug-from-photo's sets, credited in training/sources/):
+// table surfaces, room panoramas, background photos.
+const files = (folder) => readdirSync(join(DATA, "scenery", folder)).filter((f) => f.endsWith(".jpg")).map((f) => `/training/data/scenery/${folder}/${f}`);
+const scenery = { tables: files("tables"), rooms: files("rooms"), backgrounds: files("backgrounds") };
+
+const port = 4900 + Math.floor(Math.random() * 50);
+const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1", "--directory", PART], { stdio: "ignore" });
+const chrome = spawn(process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", ["--headless=new", `--remote-debugging-port=${port + 100}`,
+  `--user-data-dir=${mkdtempSync(join(tmpdir(), "kb-synth-"))}`, "--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "about:blank"], { stdio: "ignore" });
+const stop = () => { chrome.kill(); server.kill(); };
+process.on("exit", stop);
+
+try {
+  let target;
+  for (let i = 0; i < 150 && !target; i++) {
+    await new Promise((r) => setTimeout(r, 200));
+    target = await fetch(`http://127.0.0.1:${port + 100}/json/list`).then((r) => r.json()).then((l) => l.find((t) => t.type === "page")).catch(() => null);
+  }
+  if (!target) throw new Error("Chrome did not start within 30 s");
+  const ws = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((r) => ws.addEventListener("open", r, { once: true }));
+  let id = 0;
+  const waiting = new Map();
+  ws.addEventListener("message", ({ data }) => { const m = JSON.parse(data); waiting.get(m.id)?.(m); waiting.delete(m.id); });
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    waiting.set(++id, (m) => (m.error ? reject(new Error(m.error.message)) : resolve(m.result)));
+    ws.send(JSON.stringify({ id, method, params }));
+  });
+  const evaluate = async (expression) => {
+    const { result, exceptionDetails } = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+    if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
+    return result.value;
+  };
+  await send("Page.navigate", { url: `http://127.0.0.1:${port}/training/synth/render.html` });
+  for (let i = 0; !(await evaluate("window.ready === true").catch(() => false)); i++) {
+    if (i > 100) throw new Error("render.html never became ready");
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  await evaluate(`start(${JSON.stringify(scenery)})`);
+  console.log(`renderer: ${await evaluate("(() => { const g = document.createElement('canvas').getContext('webgl2'); const d = g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : '?'; })()")}`);
+
+  const name = (seed, v) => `k${String(seed).padStart(6, "0")}-${v}`;
+  const boards = readdirSync(join(OUT, "boards")).filter((f) => f.endsWith(".json")).map((f) => Number(f.slice(0, -5))).sort((a, b) => a - b);
+  const todo = boards.filter((seed) => existsSync(join(OUT, "glb", `${seed}.glb`)) && !existsSync(join(OUT, "photos", `${name(seed, VIEWS - 1)}.jpg`)));
+  const started = Date.now();
+  let made = 0, skipped = 0;
+  for (const [n, seed] of todo.entries()) {
+    const board = JSON.parse(readFileSync(join(OUT, "boards", `${seed}.json`), "utf8"));
+    for (let v = 0; v < VIEWS; v++) {
+      const file = join(OUT, "photos", `${name(seed, v)}.jpg`);
+      if (existsSync(file)) continue;
+      const drawn = await Promise.race([evaluate(`view(${JSON.stringify({ seed, cornersGl: board.cornersGl })}, ${v}, ${SIZE})`), new Promise((done) => setTimeout(() => done({ skipped: "took over a minute" }), 60000))]);
+      if (drawn.skipped) { skipped++; console.log(`\n${name(seed, v)} skipped: ${drawn.skipped}`); continue; }
+      writeFileSync(join(OUT, "masks", `${name(seed, v)}.png`), Buffer.from(drawn.png, "base64"));
+      writeFileSync(file, Buffer.from(drawn.jpg, "base64"));
+      appendFileSync(join(OUT, "scenes.jsonl"), JSON.stringify({ id: name(seed, v), seed, view: v, labels: board.labels, ...drawn.meta }) + "\n");
+      made++;
+    }
+    if (!KEEP) rmSync(join(OUT, "glb", `${seed}.glb`));
+    process.stdout.write(`\r${n + 1}/${todo.length} boards  ${(made / ((Date.now() - started) / 1000)).toFixed(1)} photos/s  `);
+  }
+  console.log(`\n${made} photos made, ${skipped} skipped; ${readdirSync(join(OUT, "photos")).length} in ${OUT}`);
+  ws.close();
+} finally {
+  stop();
+}

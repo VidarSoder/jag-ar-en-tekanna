@@ -27,3 +27,5 @@ keyboard-from-photo/eval/gold/gallery/
 
 # keyboard-from-photo: downloaded 3D models and other training data (each source credited in training/sources/)
 keyboard-from-photo/training/data/
+# keyboard-from-photo: add-entry.py's lock
+keyboard-from-photo/eval/gold/.gold.lock

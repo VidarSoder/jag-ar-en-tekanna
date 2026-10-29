@@ -1,0 +1,1080 @@
+{
+ "pxPerU": 71.476,
+ "angleDeg": -0.19,
+ "yScale": 0.9688,
+ "perspective": [
+  0.0001,
+  0.00099
+ ],
+ "shiftPx": [
+  64.847,
+  134.258
+ ],
+ "blocks": {
+  "esc": [
+   0.0,
+   0.01
+  ],
+  "f1": [
+   2.04,
+   0.0
+  ],
+  "f5": [
+   6.52,
+   0.02
+  ],
+  "f9": [
+   11.0,
+   0.04
+  ],
+  "fnav": [
+   15.49,
+   0.0
+  ],
+  "main": [
+   0.0,
+   0.0
+  ],
+  "nav": [
+   15.45,
+   0.0
+  ],
+  "arrows": [
+   15.45,
+   0.12
+  ],
+  "pad": [
+   18.9,
+   0.0
+  ]
+ },
+ "photoToStraight": [
+  [
+   1.037340727,
+   0.018934585,
+   -88.845558225
+  ],
+  [
+   0.014964753,
+   1.071117812,
+   -524.800667392
+  ],
+  [
+   -9.206e-06,
+   6.6575e-05,
+   1.0
+  ]
+ ],
+ "straightenedPx": [
+  1745,
+  696
+ ],
+ "sizeU": [
+  24.414,
+  10.051
+ ],
+ "corners": [
+  [
+   76.7,
+   488.9
+  ],
+  [
+   1783.8,
+   465.0
+  ],
+  [
+   1847.3,
+   1152.8
+  ],
+  [
+   63.9,
+   1189.9
+  ]
+ ],
+ "score": 12.903,
+ "weakest": [
+  {
+   "label": "Up",
+   "score": 1.21
+  },
+  {
+   "label": "Backspace",
+   "score": 2.15
+  },
+  {
+   "label": "Pad -",
+   "score": 2.4
+  },
+  {
+   "label": "Esc",
+   "score": 4.29
+  },
+  {
+   "label": "Pad Enter",
+   "score": 4.41
+  },
+  {
+   "label": "F12",
+   "score": 4.43
+  },
+  {
+   "label": "F4",
+   "score": 4.8
+  },
+  {
+   "label": "Enter",
+   "score": 5.1
+  }
+ ],
+ "keys": [
+  {
+   "label": "Esc",
+   "block": "esc",
+   "x": 0.0,
+   "y": 0.01,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "F1",
+   "block": "f1",
+   "x": 2.04,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "F2",
+   "block": "f1",
+   "x": 3.04,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "F3",
+   "block": "f1",
+   "x": 4.04,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "F4",
+   "block": "f1",
+   "x": 5.04,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "F5",
+   "block": "f5",
+   "x": 6.52,
+   "y": 0.02,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "F6",
+   "block": "f5",
+   "x": 7.52,
+   "y": 0.02,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "F7",
+   "block": "f5",
+   "x": 8.52,
+   "y": 0.02,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "F8",
+   "block": "f5",
+   "x": 9.52,
+   "y": 0.02,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "F9",
+   "block": "f9",
+   "x": 11.0,
+   "y": 0.04,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "F10",
+   "block": "f9",
+   "x": 12.0,
+   "y": 0.04,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "F11",
+   "block": "f9",
+   "x": 13.0,
+   "y": 0.04,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "F12",
+   "block": "f9",
+   "x": 14.0,
+   "y": 0.04,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "Druck",
+   "block": "fnav",
+   "x": 15.49,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "Rollen",
+   "block": "fnav",
+   "x": 16.49,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "Pause",
+   "block": "fnav",
+   "x": 17.49,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 0.0
+  },
+  {
+   "label": "^",
+   "block": "main",
+   "x": 0.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "1",
+   "block": "main",
+   "x": 1.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "2",
+   "block": "main",
+   "x": 2.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "3",
+   "block": "main",
+   "x": 3.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "4",
+   "block": "main",
+   "x": 4.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "5",
+   "block": "main",
+   "x": 5.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "6",
+   "block": "main",
+   "x": 6.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "7",
+   "block": "main",
+   "x": 7.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "8",
+   "block": "main",
+   "x": 8.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "9",
+   "block": "main",
+   "x": 9.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "0",
+   "block": "main",
+   "x": 10.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "ß",
+   "block": "main",
+   "x": 11.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "´",
+   "block": "main",
+   "x": 12.0,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "Backspace",
+   "block": "main",
+   "x": 13.0,
+   "y": 2.0,
+   "w": 2.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "Tab",
+   "block": "main",
+   "x": 0.0,
+   "y": 3.0,
+   "w": 1.5,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "Q",
+   "block": "main",
+   "x": 1.5,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "W",
+   "block": "main",
+   "x": 2.5,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "E",
+   "block": "main",
+   "x": 3.5,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "R",
+   "block": "main",
+   "x": 4.5,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "T",
+   "block": "main",
+   "x": 5.5,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "Z",
+   "block": "main",
+   "x": 6.5,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "U",
+   "block": "main",
+   "x": 7.5,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "I",
+   "block": "main",
+   "x": 8.5,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "O",
+   "block": "main",
+   "x": 9.5,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "P",
+   "block": "main",
+   "x": 10.5,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "Ü",
+   "block": "main",
+   "x": 11.5,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "+",
+   "block": "main",
+   "x": 12.5,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "Enter",
+   "block": "main",
+   "x": 13.5,
+   "y": 3.0,
+   "w": 1.5,
+   "h": 1.0,
+   "x2": 0.25,
+   "y2": 1.0,
+   "w2": 1.25,
+   "h2": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "Caps Lock",
+   "block": "main",
+   "x": 0.0,
+   "y": 4.0,
+   "w": 1.75,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "A",
+   "block": "main",
+   "x": 1.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "S",
+   "block": "main",
+   "x": 2.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "D",
+   "block": "main",
+   "x": 3.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "F",
+   "block": "main",
+   "x": 4.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "G",
+   "block": "main",
+   "x": 5.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "H",
+   "block": "main",
+   "x": 6.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "J",
+   "block": "main",
+   "x": 7.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "K",
+   "block": "main",
+   "x": 8.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "L",
+   "block": "main",
+   "x": 9.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "Ö",
+   "block": "main",
+   "x": 10.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "Ä",
+   "block": "main",
+   "x": 11.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "#",
+   "block": "main",
+   "x": 12.75,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "Shift",
+   "block": "main",
+   "x": 0.0,
+   "y": 5.0,
+   "w": 1.25,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "<",
+   "block": "main",
+   "x": 1.25,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "Y",
+   "block": "main",
+   "x": 2.25,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "X",
+   "block": "main",
+   "x": 3.25,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "C",
+   "block": "main",
+   "x": 4.25,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "V",
+   "block": "main",
+   "x": 5.25,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "B",
+   "block": "main",
+   "x": 6.25,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "N",
+   "block": "main",
+   "x": 7.25,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "M",
+   "block": "main",
+   "x": 8.25,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": ",",
+   "block": "main",
+   "x": 9.25,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": ".",
+   "block": "main",
+   "x": 10.25,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "-",
+   "block": "main",
+   "x": 11.25,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "Right Shift",
+   "block": "main",
+   "x": 12.25,
+   "y": 5.0,
+   "w": 2.75,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "Strg",
+   "block": "main",
+   "x": 0.0,
+   "y": 6.0,
+   "w": 1.25,
+   "h": 1.0,
+   "layoutY": 6.0
+  },
+  {
+   "label": "Win",
+   "block": "main",
+   "x": 1.25,
+   "y": 6.0,
+   "w": 1.25,
+   "h": 1.0,
+   "layoutY": 6.0
+  },
+  {
+   "label": "Alt",
+   "block": "main",
+   "x": 2.5,
+   "y": 6.0,
+   "w": 1.25,
+   "h": 1.0,
+   "layoutY": 6.0
+  },
+  {
+   "label": "Space",
+   "block": "main",
+   "x": 3.75,
+   "y": 6.0,
+   "w": 6.25,
+   "h": 1.0,
+   "layoutY": 6.0
+  },
+  {
+   "label": "Alt Gr",
+   "block": "main",
+   "x": 10.0,
+   "y": 6.0,
+   "w": 1.25,
+   "h": 1.0,
+   "layoutY": 6.0
+  },
+  {
+   "label": "Right Win",
+   "block": "main",
+   "x": 11.25,
+   "y": 6.0,
+   "w": 1.25,
+   "h": 1.0,
+   "layoutY": 6.0
+  },
+  {
+   "label": "Menu",
+   "block": "main",
+   "x": 12.5,
+   "y": 6.0,
+   "w": 1.25,
+   "h": 1.0,
+   "layoutY": 6.0
+  },
+  {
+   "label": "Right Strg",
+   "block": "main",
+   "x": 13.75,
+   "y": 6.0,
+   "w": 1.25,
+   "h": 1.0,
+   "layoutY": 6.0
+  },
+  {
+   "label": "Einfg",
+   "block": "nav",
+   "x": 15.45,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "Pos 1",
+   "block": "nav",
+   "x": 16.45,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "Bild Up",
+   "block": "nav",
+   "x": 17.45,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "Entf",
+   "block": "nav",
+   "x": 15.45,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "Ende",
+   "block": "nav",
+   "x": 16.45,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "Bild Down",
+   "block": "nav",
+   "x": 17.45,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "Up",
+   "block": "arrows",
+   "x": 16.45,
+   "y": 5.12,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "Left",
+   "block": "arrows",
+   "x": 15.45,
+   "y": 6.12,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 6.0
+  },
+  {
+   "label": "Down",
+   "block": "arrows",
+   "x": 16.45,
+   "y": 6.12,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 6.0
+  },
+  {
+   "label": "Right",
+   "block": "arrows",
+   "x": 17.45,
+   "y": 6.12,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 6.0
+  },
+  {
+   "label": "Num",
+   "block": "pad",
+   "x": 18.9,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "Pad /",
+   "block": "pad",
+   "x": 19.9,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "Pad *",
+   "block": "pad",
+   "x": 20.9,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "Pad -",
+   "block": "pad",
+   "x": 21.9,
+   "y": 2.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 2.0
+  },
+  {
+   "label": "Pad 7",
+   "block": "pad",
+   "x": 18.9,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "Pad 8",
+   "block": "pad",
+   "x": 19.9,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "Pad 9",
+   "block": "pad",
+   "x": 20.9,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "Pad +",
+   "block": "pad",
+   "x": 21.9,
+   "y": 3.0,
+   "w": 1.0,
+   "h": 2.0,
+   "layoutY": 3.0
+  },
+  {
+   "label": "Pad 4",
+   "block": "pad",
+   "x": 18.9,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "Pad 5",
+   "block": "pad",
+   "x": 19.9,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "Pad 6",
+   "block": "pad",
+   "x": 20.9,
+   "y": 4.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 4.0
+  },
+  {
+   "label": "Pad 1",
+   "block": "pad",
+   "x": 18.9,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "Pad 2",
+   "block": "pad",
+   "x": 19.9,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "Pad 3",
+   "block": "pad",
+   "x": 20.9,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "Pad Enter",
+   "block": "pad",
+   "x": 21.9,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 2.0,
+   "layoutY": 5.0
+  },
+  {
+   "label": "Pad 0",
+   "block": "pad",
+   "x": 18.9,
+   "y": 6.0,
+   "w": 2.0,
+   "h": 1.0,
+   "layoutY": 6.0
+  },
+  {
+   "label": "Pad ,",
+   "block": "pad",
+   "x": 20.9,
+   "y": 6.0,
+   "w": 1.0,
+   "h": 1.0,
+   "layoutY": 6.0
+  }
+ ]
+}

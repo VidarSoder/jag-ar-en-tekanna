@@ -1,0 +1,756 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-29: Keychron Q6, 100 % with a knob, German ISO (QWERTZ, Ü Ö Ä ß, @ on Q, € on E, µ on M, < > | beside a 1.25 u left Shift), in a custom set: navy alphas, teal modifiers and arrows, light steel-blue F-row, nav and numpad, a yellow 'WHO?' novelty Esc and a yellow ISO Enter, and PlayStation symbols (○ △ □ ✕) on the four keys over the numpad. The F-row is Esc, F1-F4, F5-F8, F9-F12 in groups 0.25 u apart, then the knob (left out: the builder has no knob), then screenshot, mic and light keys over the nav block. The number row sits 0.25 u below the F-row. Photographed from above with a wide lens (the caps' sides show towards the edges); a wooden wrist rest in front is not part of the board.",
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   1.25,
+   0
+  ],
+  "f5": [
+   5.5,
+   0
+  ],
+  "f9": [
+   9.75,
+   0
+  ],
+  "fnav": [
+   15.25,
+   0
+  ],
+  "main": [
+   0,
+   0.25
+  ],
+  "nav": [
+   15.25,
+   0.25
+  ],
+  "arrows": [
+   15.25,
+   0.25
+  ],
+  "pad": [
+   18.5,
+   0.25
+  ]
+ },
+ "guess": [
+  82,
+  30,
+  32
+ ],
+ "perspective": true,
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fnav",
+   0,
+   "PrtSc:1 | Mic:1 | Light:1 | _:0.25 | Pad O:1 | Pad Tri:1 | Pad Sq:1 | Pad X:1"
+  ],
+  [
+   "main",
+   1,
+   "^:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | ß:1 | ´:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Z:1 | U:1 | I:1 | O:1 | P:1 | Ü:1 | +:1 | Enter:iso"
+  ],
+  [
+   "main",
+   3,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | Ö:1 | Ä:1 | #:1"
+  ],
+  [
+   "main",
+   4,
+   "Shift:1.25 | <:1 | Y:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | -:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5,
+   "Ctrl:1.25 | Alt:1.25 | Super:1.25 | Space:6.25 | Right Super:1.25 | Right Alt:1.25 | Fn:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "nav",
+   1,
+   "Insert:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   2,
+   "Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "arrows",
+   4,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   1,
+   "Num Lock:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   3,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   4,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   5,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "WHO?",
+   "style": "small"
+  },
+  "F1": {
+   "main": "☼",
+   "extra": [
+    "F1"
+   ],
+   "style": "fkey"
+  },
+  "F2": {
+   "main": "☀",
+   "extra": [
+    "F2"
+   ],
+   "style": "fkey"
+  },
+  "F3": {
+   "main": "⧉",
+   "extra": [
+    "F3"
+   ],
+   "style": "fkey"
+  },
+  "F4": {
+   "main": "▦",
+   "extra": [
+    "F4"
+   ],
+   "style": "fkey"
+  },
+  "F5": {
+   "main": "◡",
+   "extra": [
+    "F5"
+   ],
+   "style": "fkey"
+  },
+  "F6": {
+   "main": "◠",
+   "extra": [
+    "F6"
+   ],
+   "style": "fkey"
+  },
+  "F7": {
+   "main": "⏪",
+   "extra": [
+    "F7"
+   ],
+   "style": "fkey"
+  },
+  "F8": {
+   "main": "⏯",
+   "extra": [
+    "F8"
+   ],
+   "style": "fkey"
+  },
+  "F9": {
+   "main": "⏩",
+   "extra": [
+    "F9"
+   ],
+   "style": "fkey"
+  },
+  "F10": {
+   "main": "🔈",
+   "extra": [
+    "F10"
+   ],
+   "style": "fkey"
+  },
+  "F11": {
+   "main": "🔉",
+   "extra": [
+    "F11"
+   ],
+   "style": "fkey"
+  },
+  "F12": {
+   "main": "🔊",
+   "extra": [
+    "F12"
+   ],
+   "style": "fkey"
+  },
+  "PrtSc": {
+   "main": "⧄",
+   "style": "center"
+  },
+  "Mic": {
+   "main": "🎙",
+   "style": "center"
+  },
+  "Light": {
+   "main": "💡",
+   "style": "center"
+  },
+  "Pad O": {
+   "main": "○",
+   "style": "center"
+  },
+  "Pad Tri": {
+   "main": "△",
+   "style": "center"
+  },
+  "Pad Sq": {
+   "main": "□",
+   "style": "center"
+  },
+  "Pad X": {
+   "main": "✕",
+   "style": "center"
+  },
+  "^": {
+   "main": "^",
+   "shift": "°",
+   "style": "nordic"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "nordic"
+  },
+  "2": {
+   "main": "2",
+   "shift": "\"",
+   "altgr": "²",
+   "style": "nordic"
+  },
+  "3": {
+   "main": "3",
+   "shift": "§",
+   "altgr": "³",
+   "style": "nordic"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "nordic"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "nordic"
+  },
+  "6": {
+   "main": "6",
+   "shift": "&",
+   "style": "nordic"
+  },
+  "7": {
+   "main": "7",
+   "shift": "/",
+   "altgr": "{",
+   "style": "nordic"
+  },
+  "8": {
+   "main": "8",
+   "shift": "(",
+   "altgr": "[",
+   "style": "nordic"
+  },
+  "9": {
+   "main": "9",
+   "shift": ")",
+   "altgr": "]",
+   "style": "nordic"
+  },
+  "0": {
+   "main": "0",
+   "shift": "=",
+   "altgr": "}",
+   "style": "nordic"
+  },
+  "ß": {
+   "main": "ß",
+   "shift": "?",
+   "altgr": "\\",
+   "style": "nordic"
+  },
+  "´": {
+   "main": "´",
+   "shift": "`",
+   "style": "nordic"
+  },
+  "+": {
+   "main": "+",
+   "shift": "*",
+   "altgr": "~",
+   "style": "nordic"
+  },
+  "#": {
+   "main": "#",
+   "shift": "'",
+   "style": "nordic"
+  },
+  "<": {
+   "main": "<",
+   "shift": ">",
+   "altgr": "|",
+   "style": "nordic"
+  },
+  ",": {
+   "main": ",",
+   "shift": ";",
+   "style": "nordic"
+  },
+  ".": {
+   "main": ".",
+   "shift": ":",
+   "style": "nordic"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "nordic"
+  },
+  "Q": {
+   "main": "Q",
+   "extra": [
+    "@"
+   ],
+   "style": "letter-altgr"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "extra": [
+    "€"
+   ],
+   "style": "letter-altgr"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "extra": [
+    "µ"
+   ],
+   "style": "letter-altgr"
+  },
+  "Ü": {
+   "main": "Ü",
+   "style": "center"
+  },
+  "Ö": {
+   "main": "Ö",
+   "style": "center"
+  },
+  "Ä": {
+   "main": "Ä",
+   "style": "center"
+  },
+  "Backspace": {
+   "main": "← Backspace",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "⇤\nTab\n⇥",
+   "style": "left-small"
+  },
+  "Enter": {
+   "main": "Enter\n↵",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "Caps Lock",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "⇧ Shift",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "⇧ Shift",
+   "style": "left-small"
+  },
+  "Ctrl": {
+   "main": "Control",
+   "style": "small"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Super": {
+   "main": "Super",
+   "style": "small"
+  },
+  "Right Super": {
+   "main": "Super",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "Control",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "ins",
+   "style": "small"
+  },
+  "Home": {
+   "main": "home",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "pgup",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "del",
+   "style": "small"
+  },
+  "End": {
+   "main": "end",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "pgdn",
+   "style": "small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  },
+  "Num Lock": {
+   "main": "num\nclear",
+   "style": "small"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "small"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "small"
+  },
+  "Pad -": {
+   "main": "-",
+   "style": "small"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "small"
+  },
+  "Pad 0": {
+   "main": "0",
+   "style": "left-bottom"
+  },
+  "Pad 1": {
+   "main": "1",
+   "style": "left-bottom"
+  },
+  "Pad 2": {
+   "main": "2",
+   "style": "left-bottom"
+  },
+  "Pad 3": {
+   "main": "3",
+   "style": "left-bottom"
+  },
+  "Pad 4": {
+   "main": "4",
+   "style": "left-bottom"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "left-bottom"
+  },
+  "Pad 6": {
+   "main": "6",
+   "style": "left-bottom"
+  },
+  "Pad 7": {
+   "main": "7",
+   "style": "left-bottom"
+  },
+  "Pad 8": {
+   "main": "8",
+   "style": "left-bottom"
+  },
+  "Pad 9": {
+   "main": "9",
+   "style": "left-bottom"
+  },
+  "Pad .": {
+   "main": ".",
+   "style": "left-bottom"
+  },
+  "Pad Enter": {
+   "main": "enter",
+   "style": "right-bottom"
+  }
+ },
+ "worn": {},
+ "legendColour": "#f2f2f2",
+ "describe": {
+  "colours": {
+   "case": "#17181a",
+   "cap": "#262b3f",
+   "legend": "#f0f0f0"
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "The Q6 is a gasket-mounted MX board with a PC plate and Gateron Jupiter switches (catalog/boards.json keychron-q6, Q6 Max); drawn with the MX build's plate and PCB (the gasket is not drawn)."
+   }
+  },
+  "name": "Keychron Q6, 100 % with knob, German ISO, navy, teal and steel-blue custom caps",
+  "frontHeightMm": 20.1,
+  "backHeightMm": 32.6,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": 3.0,
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "iso",
+   "ref": "qmk:fullsize_iso",
+   "enter": "iso",
+   "leftShift": "iso",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "other",
+   "numpad": "separate"
+  },
+  "keycaps": {
+   "profile": "ksa",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "unknown",
+   "legends": {
+    "language": "de-DE",
+    "os": "both",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "anodised",
+   "keyExposure": "flush",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0,
+   "heightMm": {
+    "front": 20.1,
+    "back": 32.6
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "A custom set (not Keychron's own colours); tall, round-topped and spherically dished as the photo's sides show, drawn as KSA (the Q6 Max's stock profile, catalog/boards.json). The set's real profile is not known."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.8,
+    "by": "claude",
+    "ref": "catalog/boards.json keychron-q6",
+    "note": "Q6 Max: front 20.1 mm, back 32.6 mm without keycaps."
+   },
+   "/case/material": {
+    "source": "spec",
+    "confidence": 0.9,
+    "by": "claude",
+    "ref": "catalog/boards.json keychron-q6",
+    "note": "Aluminium case; black (Carbon Black) as seen."
+   },
+   "/case/keySinkMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The rim stands about at the caps' lower edge; not measurable from above."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "QWERTZ, Ü Ö Ä ß, ° ^ and § 3 ³: German."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "The straightened outline in key units times 19.05 mm; the Q6 Max's sourced size is 446 x 137 mm."
+   }
+  }
+ }
+}

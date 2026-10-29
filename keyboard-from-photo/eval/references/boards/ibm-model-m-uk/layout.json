@@ -1,0 +1,734 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-29: IBM Model M 1391406, UK ISO (£ on 3, \" on 2, @ on ', ~ # beside the ISO Enter, ¬ ` ¦, | \\ beside a short left Shift), straight from above on concrete. The F-row stands well apart, 2 u above the number row's centre line, in groups (Esc, F1-F4, F5-F8, F9-F12, Print Screen/Scroll Lock/Pause) over raised plastic ribs; three lock lights (Num, Caps, Scroll Lock) in a window over the numpad; the IBM badge at the top left. Bottom row Ctrl 1.5, a gap, Alt 1.5, a 7 u space bar, Alt Gr 1.5, a gap, Ctrl 1.5 (no Windows keys). White alphas and F-keys, grey modifiers, nav, arrows and numpad operators; the space bar is whiter than the other white caps. Legends at the upper left of each cap, as IBM prints them.",
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   2,
+   0
+  ],
+  "f5": [
+   6.5,
+   0
+  ],
+  "f9": [
+   11,
+   0
+  ],
+  "fnav": [
+   15.5,
+   0
+  ],
+  "main": [
+   0,
+   1.0
+  ],
+  "nav": [
+   15.5,
+   1.0
+  ],
+  "arrows": [
+   15.5,
+   1.0
+  ],
+  "pad": [
+   18.75,
+   1.0
+  ]
+ },
+ "guess": [
+  65.9,
+  88,
+  162
+ ],
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fnav",
+   0,
+   "PrtSc:1 | ScrLk:1 | Pause:1"
+  ],
+  [
+   "main",
+   1,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | Enter:iso"
+  ],
+  [
+   "main",
+   3,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | #:1"
+  ],
+  [
+   "main",
+   4,
+   "Shift:1.25 | \\:1 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5,
+   "Ctrl:1.5 | _:1 | Alt:1.5 | Space:7 | Alt Gr:1.5 | _:1 | Right Ctrl:1.5"
+  ],
+  [
+   "nav",
+   1,
+   "Insert:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   2,
+   "Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "arrows",
+   4,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   1,
+   "Num Lock:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   3,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   4,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   5,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "Esc",
+   "style": "left-small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "left-small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "left-small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "left-small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "left-small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "left-small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "left-small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "left-small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "left-small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "left-small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "left-small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "left-small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "left-small"
+  },
+  "PrtSc": {
+   "main": "Print\nScreen",
+   "style": "left-small"
+  },
+  "ScrLk": {
+   "main": "Scroll\nLock",
+   "style": "left-small"
+  },
+  "Pause": {
+   "main": "Pause",
+   "style": "left-small"
+  },
+  "`": {
+   "main": "`",
+   "shift": "¬",
+   "altgr": "¦",
+   "style": "nordic"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "nordic"
+  },
+  "2": {
+   "main": "2",
+   "shift": "\"",
+   "style": "nordic"
+  },
+  "3": {
+   "main": "3",
+   "shift": "£",
+   "style": "nordic"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "nordic"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "nordic"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "nordic"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "nordic"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "nordic"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "nordic"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "nordic"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "nordic"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "nordic"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "nordic"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "nordic"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "nordic"
+  },
+  "'": {
+   "main": "'",
+   "shift": "@",
+   "style": "nordic"
+  },
+  "#": {
+   "main": "#",
+   "shift": "~",
+   "style": "nordic"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "nordic"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "nordic"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "nordic"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "nordic"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "left"
+  },
+  "W": {
+   "main": "W",
+   "style": "left"
+  },
+  "E": {
+   "main": "E",
+   "style": "left"
+  },
+  "R": {
+   "main": "R",
+   "style": "left"
+  },
+  "T": {
+   "main": "T",
+   "style": "left"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "left"
+  },
+  "U": {
+   "main": "U",
+   "style": "left"
+  },
+  "I": {
+   "main": "I",
+   "style": "left"
+  },
+  "O": {
+   "main": "O",
+   "style": "left"
+  },
+  "P": {
+   "main": "P",
+   "style": "left"
+  },
+  "A": {
+   "main": "A",
+   "style": "left"
+  },
+  "S": {
+   "main": "S",
+   "style": "left"
+  },
+  "D": {
+   "main": "D",
+   "style": "left"
+  },
+  "F": {
+   "main": "F",
+   "style": "left"
+  },
+  "G": {
+   "main": "G",
+   "style": "left"
+  },
+  "H": {
+   "main": "H",
+   "style": "left"
+  },
+  "J": {
+   "main": "J",
+   "style": "left"
+  },
+  "K": {
+   "main": "K",
+   "style": "left"
+  },
+  "L": {
+   "main": "L",
+   "style": "left"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "left"
+  },
+  "X": {
+   "main": "X",
+   "style": "left"
+  },
+  "C": {
+   "main": "C",
+   "style": "left"
+  },
+  "V": {
+   "main": "V",
+   "style": "left"
+  },
+  "B": {
+   "main": "B",
+   "style": "left"
+  },
+  "N": {
+   "main": "N",
+   "style": "left"
+  },
+  "M": {
+   "main": "M",
+   "style": "left"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "left"
+  },
+  "Tab": {
+   "main": "⇤",
+   "extra": [
+    "⇥"
+   ],
+   "style": "left-top"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "left"
+  },
+  "Caps Lock": {
+   "main": "Caps",
+   "extra": [
+    "Lock"
+   ],
+   "style": "left-top"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "left"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "left"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Alt Gr": {
+   "main": "Alt Gr",
+   "style": "left-small"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Insert": {
+   "main": "Insert",
+   "style": "left-small"
+  },
+  "Home": {
+   "main": "Home",
+   "style": "left-small"
+  },
+  "Page Up": {
+   "main": "Page\nUp",
+   "style": "left-small"
+  },
+  "Delete": {
+   "main": "Delete",
+   "style": "left-small"
+  },
+  "End": {
+   "main": "End",
+   "style": "left-small"
+  },
+  "Page Down": {
+   "main": "Page\nDown",
+   "style": "left-small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "left"
+  },
+  "Left": {
+   "main": "←",
+   "style": "left"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "left"
+  },
+  "Right": {
+   "main": "→",
+   "style": "left"
+  },
+  "Num Lock": {
+   "main": "Num\nLock",
+   "style": "left-small"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "–",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad 7": {
+   "main": "7",
+   "extra": [
+    "Home"
+   ],
+   "style": "numpad"
+  },
+  "Pad 8": {
+   "main": "8",
+   "extra": [
+    "↑"
+   ],
+   "style": "numpad"
+  },
+  "Pad 9": {
+   "main": "9",
+   "extra": [
+    "PgUp"
+   ],
+   "style": "numpad"
+  },
+  "Pad 4": {
+   "main": "4",
+   "extra": [
+    "←"
+   ],
+   "style": "numpad"
+  },
+  "Pad 6": {
+   "main": "6",
+   "extra": [
+    "→"
+   ],
+   "style": "numpad"
+  },
+  "Pad 1": {
+   "main": "1",
+   "extra": [
+    "End"
+   ],
+   "style": "numpad"
+  },
+  "Pad 2": {
+   "main": "2",
+   "extra": [
+    "↓"
+   ],
+   "style": "numpad"
+  },
+  "Pad 3": {
+   "main": "3",
+   "extra": [
+    "PgDn"
+   ],
+   "style": "numpad"
+  },
+  "Pad 0": {
+   "main": "0",
+   "extra": [
+    "Ins"
+   ],
+   "style": "numpad"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "numpad"
+  },
+  "Pad .": {
+   "main": ".",
+   "extra": [
+    "Del"
+   ],
+   "style": "numpad"
+  },
+  "Pad Enter": {
+   "main": "Enter",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#2b2b2b",
+ "describe": {
+  "decals": [
+   {
+    "kind": "logo",
+    "text": "IBM",
+    "photoBoxPx": [
+     262,
+     474,
+     360,
+     542
+    ]
+   },
+   {
+    "kind": "light",
+    "text": "Num Lock, Caps Lock, Scroll Lock",
+    "photoBoxPx": [
+     1456,
+     590,
+     1722,
+     668
+    ]
+   }
+  ],
+  "colours": {
+   "case": "#dad8d0",
+   "cap": "#e9e7e0",
+   "legend": "#2b2b2b"
+  },
+  "internals": {
+   "mechanism": "ibm-model-m",
+   "resolution": {
+    "step": "cues",
+    "build": "rubber-dome-membrane",
+    "note": "An IBM Model M: buckling springs over a membrane (catalog/boards.json ibm-model-m, switches 'IBM membrane buckling spring'); the builder has no buckling-spring build, so the membrane stack is drawn with its fallback."
+   }
+  },
+  "name": "IBM Model M 1391406, UK ISO",
+  "frontHeightMm": 28.0,
+  "backHeightMm": 41.0,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": 3.0,
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "iso",
+   "ref": "qmk:fullsize_iso",
+   "enter": "iso",
+   "leftShift": "iso",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "7u-wkl",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "other",
+   "numpad": "separate"
+  },
+  "keycaps": {
+   "profile": "ibm-cylindrical",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-GB",
+    "os": "none",
+    "method": "dye-sublimation",
+    "placement": "top-left"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "textured",
+   "keyExposure": "flush",
+   "outline": "rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0,
+   "heightMm": {
+    "front": 28.0,
+    "back": 41.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "assumed",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "The Model M's own sculpted cylindrical caps; the photo from above does not show the rows' heights."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.8,
+    "by": "claude",
+    "ref": "catalog/boards.json ibm-model-m",
+    "note": "PBT, dye-sublimated (sourced for 1391401, the US sibling)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json gives only the overall height, 47 mm (1391401), no front or back: the back is set so the back keys' tops reach about 47 mm (case + 9 mm key - 3 mm sink); the front is assumed."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Nearly square corners, about 10 px at 66 px per 19.05 mm."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "£ on 3, \" on 2, @ on ', ¬ ` ¦, ~ #: UK."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "The straightened outline in key units times 19.05 mm; the sourced size (1391401) is 487 x 207 mm."
+   }
+  }
+ }
+}
