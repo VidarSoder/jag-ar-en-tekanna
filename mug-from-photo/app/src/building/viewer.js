@@ -29,8 +29,8 @@ float gobo(vec3 p){
 float sunShade(vec3 p){
   vec4 s=sunVP*vec4(p,1.);vec3 c=s.xyz/s.w*.5+.5;
   if(any(lessThan(c,vec3(0)))||any(greaterThan(c,vec3(1))))return 1.;
-  float t=0.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)t+=texture(sunShadow,vec3(c.xy+vec2(i,j)*.0034,c.z-.002));
-  return t/25.;}
+  float t=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)t+=texture(sunShadow,vec3(c.xy+vec2(i,j)*.0055,c.z-.002));
+  return t/9.;}
 `;
 
 const MUG_VS = `#version 300 es
@@ -149,7 +149,7 @@ void main(){
     vec3 c=wood*(1.+grain)*(TABLE_AMBIENT+TABLE_SUN*sun.z*SUNC*gobo(p)*sunShade(p));
     float a=1.-smoothstep(.45,1.,r);o=vec4(c*a,a);return;}
   float r=length(g)*extent;
-  float a=.34*(1.-smoothstep(baseR*.6,baseR*1.15,r));
+  float a=.5*(1.-smoothstep(baseR*.7,baseR*1.3,r));
   a*=1.-smoothstep(.75,1.,length(g));
   o=vec4(0.,0.,0.,a);}`;
 
