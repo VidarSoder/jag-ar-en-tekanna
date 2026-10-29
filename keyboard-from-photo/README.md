@@ -20,7 +20,9 @@ trained yet; the page says so when given one.
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/publishing/make-about.py
     node keyboard-from-photo/publishing/build.mjs
     npx wrangler@3.114.0 pages deploy keyboard-from-photo/dist --project-name tangent --branch main   # by hand; a push does it
-Start with [docs/goal.md](docs/goal.md) and [docs/approach.md](docs/approach.md).
+Start with [docs/handoff.md](docs/handoff.md): where the work stands and what comes next. Whoever
+works here updates its "Now" section at the end of every session. Then
+[docs/goal.md](docs/goal.md) and [docs/approach.md](docs/approach.md).
 
 ## Layout
 
@@ -28,6 +30,7 @@ Start with [docs/goal.md](docs/goal.md) and [docs/approach.md](docs/approach.md)
 keyboard-from-photo/
 ├── README.md              this map
 ├── docs/
+│   ├── handoff.md         where the work stands, what comes next, how to run it: read first, update last
 │   ├── goal.md            what the gold set must hold before anything is built; the named boards
 │   ├── sweclockers-study.md  the owner's study of what Swedish keyboard owners use: the priorities
 │   ├── taxonomy.md        how keyboards are categorised (form, layout, keys, keycaps, switches, case), with sources

@@ -1,0 +1,106 @@
+# Handoff: where the keyboard work stands
+
+For whoever picks this up next (person or AI). Update the "Now" section at the end of every work
+session, and keep the rest true: this file is how the work survives a change of agent.
+
+Read first: the root `CLAUDE.md` (hard rules: token ledger, Swedish UI, no layout shift, folder
+structure, time log), then [../README.md](../README.md) (this part's map),
+[goal.md](goal.md) (what gold means and the named boards), [approach.md](approach.md) (tools and
+the training recipe). Tag your session's tokens to this part once:
+`token-accounting/bin/tokenledger tag keyboard`; set the time log's activity with
+`time-tracking/bin/timelog activity "keyboard-from-photo: <what>"`.
+
+## Now (2026-10-29, evening)
+
+Everything below is committed on `main` (last: `76f61d4`). **Not pushed** to GitHub yet; the owner
+decides, or the mug session's next push carries it.
+
+- **SeeTangent is live** at https://tangent-xgm.pages.dev (Pages project `tangent`), SeeLab at
+  https://seelab.pages.dev (`seelab`). Both are direct-upload projects, deployed by hand so far.
+- **The build animation is v4, "anatomy"** (`eval/references/building/assembly.py`): plan drawn on
+  the mat, every part grown into an exploded stack, held, assembled bottom up (falling, clicking,
+  each cap pressing its switch with a cyan contact frame), then the board types SEETANGENT. Every
+  part has an ink outline (LINES primitives). The page (`app/src/main.js` `play`) narrates the beats
+  in the status box, frames each shot from the board's footprint and stack height (`SHOTS`/`shot`),
+  dims the room and lights it as the last cap lands, and stops directing the camera as soon as the
+  visitor drags or zooms. The owner asked for it to look "insanely cool", after
+  https://skills.wheresryan.sh/anatomy; the camera placement was their last complaint and is fixed.
+- **The setting**: every example sits on a gaming desk at night (`app/scene/`, made by
+  `publishing/make-setting.py`, merged in by `eval/references/building/merge_setting.py`).
+- **The five 3D references** (`eval/references/boards/`) carry their internals (MX plate and PCB,
+  rubber dome, scissor; each board's `layout.json` names its mechanism, assumed). Outline IoU:
+  office-black-100 94.6 %, logitech-k835-norwegian 94.5 %, raspberry-pi-keyboard-norwegian 93.1 %,
+  swedish-office-grey 96.8 %, apple-wireless-keyboard-swedish 78.9 % (**not gold yet**: steep packshot).
+- **Gold set**: 53 main + 22 wide photos with checked masks (`eval/gold/gold.json`), 6 removed with
+  reasons. Schema `keyboard/1` (`description/`) with 184 corpus boards, internals, per-key state.
+
+## Next, in order
+
+1. **Deploy on push**: `.github/workflows/deploy-sites.yml` (commit `1c8acbc`) deploys `tangent` and
+   `seelab` on pushes to main touching them or `web-shell/`. It needs the repository secrets
+   `CLOUDFLARE_API_TOKEN` (Account → Cloudflare Pages → Edit) and `CLOUDFLARE_ACCOUNT_ID`
+   (`17f6e07d3cd5a5a0b340d64d38cd7a64`); the owner adds them. SeeKopp (`kopp`) stays on Cloudflare's
+   Git integration (the mug session's call); the owner should check kopp's Build watch paths are
+   empty or include `web-shell/**`.
+2. **3D gold for the named boards.** Only five references exist, none of them a named tier-1 board.
+   Gold photos exist for: Keychron K2 (`keychron-k2-top`, `-angled`), K8 (`keychron-k8-grey-wood`,
+   `-lavender-desk`), Q6 (`keychron-q6-wrist-rest`), HHKB, Varmilo VA87M, IBM Model M, Kinesis
+   Advantage, Planck EZ, Logitech MX Keys, Anne Pro 2. **No photo yet** for Keychron Q1/Q5/V1,
+   GMMK Pro/3, G915, Wooting 60HE/80HE, Azoth, Zoom75, MonsGeek M1, Neo65/75, Ducky, DZ60, Corne,
+   Moonlander: ask the owner for their own photos (goal.md "Fallback"), never leave them out.
+   Build a reference per board as in `eval/references/README.md` (layout.json by eye, fit, build,
+   check IoU ≥ 93 %).
+3. **Training groundwork** (not started; the owner asked what it needs and has not said go):
+   the recipe in approach.md, "The training recipe to start from": MobileNetV3-Small at 320 px,
+   reusing the mug part's `model.py`, `train-cutout.py` (with the batched no_grad gold scoring from
+   80f7bb1), `export-js`, the teachers and the synth factory. GPU time on the MacBook Pro goes
+   through the mug session's queue (`~/seemugg/night-queue*.sh`): send it the exact command.
+4. **Animation, next level** (needs the mug session's shared viewer, its step "e": per-node parts,
+   BLEND sorted pass, bloom on emissive): real glow on the plan, the contact frames and the
+   monitor; thicker ink lines; an "apart" toggle like the Anatomy watch's E key (a second clip).
+   Smaller: where a board has no key (the K835's logo area), you see into the case; plates have no
+   switch cut-outs.
+5. **Apple reference to gold** (78.9 %): a better photo or a fitted camera for steep packshots.
+
+## Running things
+
+    python3 keyboard-from-photo/dev-server.py                                   # site, port 4818
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/eval/references/make-reference.py <id>
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/publishing/make-examples.py
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/publishing/make-about.py
+    node keyboard-from-photo/publishing/build.mjs
+    TMPDIR=<scratch>/tmp npx -y wrangler@3.114.0 pages deploy keyboard-from-photo/dist --project-name tangent --branch main
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/eval/gold/make-gallery.py   # gold gallery
+
+Rebuilding a reference changes its examples: run make-examples, then build, then deploy. Run
+reference builds through `time-tracking/bin/timelog run --activity "keyboard-from-photo: …" -- …`.
+Ports (`.claude/launch.json`): SeeKopp 4817 (built 4816), SeeTangent 4818 (built 4819), SeeLab
+4820, gold gallery 8771 (serves `eval/`).
+
+## Working with the mug session
+
+The mug session ("cup man") owns `mug-from-photo/` and SeeKopp. Shared: `web-shell/` (builder,
+dev server, `site/base.css`, `stage.css`, `about.css`, `top.html`, `foot.html`, `sites.json`).
+A change there reaches all three sites: tell the mug session first and check
+https://kopp-e2j.pages.dev after it deploys. Never edit `mug-from-photo/` yourself. Ask it before
+GPU work on the MacBook Pro.
+
+## Rules and gotchas met so far
+
+- Keychron's hardware design files (`training/sources/models3d.json`, `trainingOnly`) are for
+  training only: never commit, show or ship them or anything made from them. Gold photos never go
+  into training. Printables is blocked (Cloudflare); Thingiverse's terms forbid automated access.
+- wrangler 4 fails with EACCES on `/private/tmp`: use wrangler@3.114.0 with TMPDIR in a scratch
+  folder, run from there (it leaves a `.wrangler/` cache in the working directory). "Failed to
+  publish your Function … internal error" was transient: retry once.
+- The example URLs carry a content hash (`?v=` from `examples.json`) and `/examples/*` revalidates,
+  so a rebuild reaches visitors at once.
+- model-viewer needs `connectBlob` in the CSP (blob textures). It only shows one model, so the
+  desk is merged into each example's GLB.
+- In the app's browser pane, a page in a background tab or a long-running script starves
+  requestAnimationFrame: the build seems stuck. Check with short calls and screenshots.
+- zsh does not split `$IDS` into words: use `${=IDS}`.
+- Layout shift must stay 0: check with a PerformanceObserver on `layout-shift`, wide and phone;
+  Lighthouse at most once a day.
+- Before reporting done: `token-accounting/bin/tokenledger verify`, and `verify-history` after a
+  commit.
