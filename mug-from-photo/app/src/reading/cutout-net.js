@@ -162,7 +162,10 @@ export function cutOut(net, image) {
 // 0/1 per pixel, from one run.
 export function cutOutParts(net, image) {
   const box = letterbox(net.input, image), logits = net.run(box.rgb, box.N, box.N);
-  return { mask: unletterbox(logits, box, image), handle: net.parts > 1 ? unletterbox(logits, box, image, 1) : null };
+  const mask = unletterbox(logits, box, image), handle = net.parts > 1 ? unletterbox(logits, box, image, 1) : null;
+  // The handle is cup too: where the cup output missed a dark handle, the handle output may not.
+  if (handle) for (let i = 0; i < mask.length; i++) mask[i] |= handle[i];
+  return { mask, handle };
 }
 
 // The same with a model that answers later (cutout-gpu.js), or either kind.
