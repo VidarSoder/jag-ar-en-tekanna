@@ -326,6 +326,7 @@ const TIPS = {
   pick: { on: "Välj ett nytt foto att göra en kopp av", empty: "Lägg först till ett foto i rutan nedanför", busy: "Vänta, koppen byggs" },
   save: { on: "Ladda ner 3D-modellen", empty: "Det finns ingen kopp att ladda ner än", busy: "Vänta, koppen byggs" },
   print: { on: "Dölj fotots tryck: bara modellen", off: "Visa fotots tryck på koppen", empty: "Det finns ingen kopp än", busy: "Vänta, koppen byggs" },
+  coffee: { on: "Töm koppen", off: "Häll upp kaffe i koppen", empty: "Det finns ingen kopp än", busy: "Vänta, koppen byggs" },
   share: { on: "Dela koppen till galleriet", empty: "Det finns ingen kopp än", busy: "Vänta, koppen byggs" },
 };
 function setActions(state) {
@@ -335,8 +336,9 @@ function setActions(state) {
   set($("save"), "save", state === "ready");
   set($("print-toggle"), "print", state === "ready");
   set($("share"), "share", state === "ready");
+  set(coffeeToggle, "coffee", state === "ready");
   if (state !== "ready") $("share-card").hidden = true;
-  if (state === "ready") printTip();
+  if (state === "ready") { printTip(); coffeeTip(); }
 }
 // The print on or off in the viewer (kept for the next mug; nothing is stored).
 const printToggle = $("print-toggle");
@@ -347,6 +349,16 @@ printToggle.onclick = () => {
   printToggle.setAttribute("aria-pressed", String(on));
   view3d().setPrint(on);
   printTip();
+};
+// Coffee in the mug, poured on request (the mug is shown empty; kept for the next mug).
+const coffeeToggle = $("coffee-toggle");
+const coffeeTip = () => { coffeeToggle.dataset.tip = TIPS.coffee[coffeeToggle.getAttribute("aria-pressed") === "true" ? "on" : "off"]; };
+coffeeToggle.onclick = () => {
+  if (!usable(coffeeToggle)) return;
+  const on = coffeeToggle.getAttribute("aria-pressed") !== "true";
+  coffeeToggle.setAttribute("aria-pressed", String(on));
+  view3d().setCoffee(on);
+  coffeeTip();
 };
 const usable = (el) => el.getAttribute("aria-disabled") !== "true";
 

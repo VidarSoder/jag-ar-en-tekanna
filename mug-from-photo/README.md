@@ -48,6 +48,7 @@ mug-from-photo/
 │   ├── icon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, manifest.webmanifest
 │   ├── og.jpg                  the share image, 1200×630 (made by publishing/make-icons.sh)
 │   ├── examples/               example photos and thumbnails, WebP (Wikimedia Commons, credited in manifest.json)
+│   ├── scene/                  the 3D view's room (blurred panorama) and table wood, WebP (Poly Haven, CC0; publishing/make-scene.py)
 │   ├── about/                  the Hur funkar det page's step pictures and their numbers (publishing/make-about-images.mjs)
 │   ├── models/cutout/          the trained cut-out model (training/export-js.py)
 │   ├── vendor/                 pinned manifold-3d 3.5.4, with SHA256SUMS
@@ -84,6 +85,7 @@ mug-from-photo/
 │   ├── make-examples.py        example photos to WebP plus thumbnails
 │   ├── make-icons.sh           favicon, app icons and the share image
 │   ├── make-fonts.sh           the display font, cut down to the characters we use
+│   ├── make-scene.py           the 3D view's setting: a panorama blurred with lens bokeh, and the table wood -> app/scene/
 │   ├── make-about.mjs          the Hur funkar det page from the records (tests/about.test.mjs keeps it true)
 │   ├── make-about-images.mjs   one example read as the app reads it, pictured at each step -> app/about/
 │   ├── share-card.html         the share image's layout, with a mug rendered by the app

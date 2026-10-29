@@ -17,24 +17,24 @@
   ]
  },
  "cutout": {
-  "pixels": 73653,
+  "pixels": 73037,
   "of": 246784
  },
  "shape": {
-  "tiltDeg": 10.6,
+  "tiltDeg": 10.2,
   "profilePoints": 16,
-  "fitRms": 0.0088
+  "fitRms": 0.005
  },
  "handle": {
   "kind": "ear",
-  "points": 6
+  "points": 8
  },
  "model": {
-  "triangles": 36024,
+  "triangles": 37144,
   "sizeMm": {
    "x": 80,
    "y": 64.8,
-   "z": 66.5
+   "z": 66.2
   }
  }
 }

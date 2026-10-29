@@ -9,28 +9,39 @@
 
 import { radiusAt } from "../description/mug.js";
 
-// The scene: a morning table by a window. The sun (SUN_DIR, fixed in the room) comes low from
-// behind and to the left, through a window with a tree outside: in the plane facing it, panes
-// between soft bars and dappled leaves (gobo, in millimetres), and the mug's own shadow from a
-// depth map drawn from the sun (sunShade). Shared by the mug, the table and nothing else.
+// The scene: a table in a restaurant in the evening, its lamps out of focus behind. One warm
+// lamp (SUN_DIR, fixed in the room; "sun" in the code) shines from above, behind and to the
+// left, and lights a pool on the table round the mug (gobo, in millimetres, in the plane facing
+// it), with the mug's own shadow from a depth map drawn from the lamp (sunShade). Shared by the
+// mug, the table and nothing else.
 const SUN_GLSL = `
 uniform vec3 sun;uniform mat4 sunVP;uniform highp sampler2DShadow sunShadow;
-const vec3 SUNC=vec3(1.,.8,.58);                           // the morning sun, warm
+const vec3 SUNC=vec3(1.,.78,.52);                          // the lamp, warm
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*noise(p);p=p*2.03+17.;a*=.5;}return s;}
 float gobo(vec3 p){
   vec3 A=normalize(cross(sun,vec3(0,0,1))),B=cross(A,sun);vec2 q=vec2(dot(p,A),dot(p,B));
-  vec2 m=abs(fract(q/vec2(150.,190.)+.5)-.5)*vec2(150.,190.);
-  float bars=smoothstep(4.,22.,m.x)*smoothstep(4.,22.,m.y);
-  float leaves=smoothstep(.36,.6,fbm(q*.0065+vec2(3.,7.)));
-  return bars*mix(.4,1.,leaves);}
+  return mix(.18,1.,1.-smoothstep(170.,520.,length(q)));}
 float sunShade(vec3 p){
   vec4 s=sunVP*vec4(p,1.);vec3 c=s.xyz/s.w*.5+.5;
   if(any(lessThan(c,vec3(0)))||any(greaterThan(c,vec3(1))))return 1.;
   float t=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)t+=texture(sunShadow,vec3(c.xy+vec2(i,j)*.0055,c.z-.002));
   return t/9.;}
+`;
+
+// The photographed room, for the backdrop and for what the glaze reflects: a band of a panorama
+// (ROOM_BAND, degrees of elevation), blurred as a lens would (make-scene.py). It is seen lifted
+// by ROOM_LIFT, as if from lower down: the camera looks down at the mug, and behind it should be
+// the room's lamps and walls, not its floor. envMix fades it in once loaded (0 before).
+const ROOM_GLSL = `
+uniform sampler2D roomTex;uniform float envMix,yaw;
+const vec2 ROOM_BAND=vec2(-50.,70.);const float ROOM_LIFT=20.;
+vec3 roomAt(vec3 d,float lod){
+  float e=degrees(asin(clamp(d.z,-1.,1.)))+ROOM_LIFT;
+  vec2 uv=vec2(fract(atan(d.y,d.x)/6.2831853+.5+yaw),clamp((ROOM_BAND.y-e)/(ROOM_BAND.y-ROOM_BAND.x),0.,1.));
+  return textureLod(roomTex,uv,lod).rgb;}
 `;
 
 const MUG_VS = `#version 300 es
@@ -46,16 +57,18 @@ uniform vec3 eye,L,colors[4];uniform float clipZ,height,mouth;uniform int printM
 uniform float prof[16];uniform vec4 camA,camB;uniform vec2 photoSize;
 out vec4 o;
 ${SUN_GLSL}
+${ROOM_GLSL}
 // Lengths in millimetres (height: the mug's; mouth: the opening's inner radius), colours linear.
 // A calm, satin ceramic: the photo's print and colours are the look, and the light only says
 // where the form turns. The light (L) comes from just over the viewer's shoulder, so the side
 // facing you comes out much as it was read, and the form shows towards the edges.
-const vec3 LIT=vec3(1.05,1.04,1.02);                       // the side towards the light, barely warm
-const vec3 SHADE=vec3(.55,.56,.6);                         // the side away from it, a touch cooler, never dark
+const vec3 LIT=vec3(1.07,1.02,.94);                        // the side towards the light, warm as the room
+const vec3 SHADE=vec3(.52,.49,.47);                        // the side away from it, warmed by the wood, never dark
 const float WRAP=.7;                                       // how far the light wraps round: broad, soft shading
 const float SHEEN=.03;                                     // a satin glaze's faint, broad sheen
+const float REFLECT=.45;                                   // how much of the room the glaze reflects
 const float FALLOFF=.8;                                    // how dim the outside gets where it turns edge-on
-const float SUNLIGHT=.55;                                  // how strong the sun is beside the soft light
+const float SUNLIGHT=.7;                                   // how strong the sun is beside the soft light
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 // mug.js's radiusAt: Catmull-Rom through the 16 profile radii.
 float radiusAt(float t){
@@ -121,6 +134,11 @@ void main(){
   c+=base*SUNC*SUNLIGHT*max(dot(N,sun),0.)*gobo(wp)*sunShade(wp+N*.8)*occ;
   // A satin glaze: a faint, broad sheen towards the light, nothing that sits on the print.
   c+=SHEEN*pow(max(dot(N,normalize(L+V)),0.),12.)*occ;
+  // The room in the glaze: its lamps and walls, softened a little more (satin), strongest
+  // where the wall is seen at a glance (Fresnel), not inside, where the walls hide it.
+  if(envMix>0.&&reg!=1){
+    float fres=.05+.95*pow(1.-max(dot(N,V),0.),4.);
+    c+=envMix*REFLECT*fres*occ*pow(roomAt(reflect(-V,N),1.5),vec3(2.2));}
   o=vec4(pow(tone(c),vec3(1./2.2)),1.);}`;
 
 // The table (a soft pool of light the mug stands in, its shadow and the contact under the base)
@@ -131,9 +149,11 @@ void main(){g=q.xy;wq=vec3(q.xy*(place.w+q.z)+place.xy,place.z);gl_Position=vp*v
 
 const FLAT_FS = `#version 300 es
 precision highp float;
-in vec2 g;in vec3 wq;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;uniform vec4 tint;uniform vec3 wood,eyeAt;uniform float poolR;out vec4 o;
+in vec2 g;in vec3 wq;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;uniform vec4 tint;uniform vec3 wood,eyeAt;uniform float poolR,envMix;uniform sampler2D woodTex;out vec4 o;
 ${SUN_GLSL}
-const float TABLE_AMBIENT=.74,TABLE_SUN=.82;               // the room's soft light on the table, and the sun's
+const float TABLE_AMBIENT=.42,TABLE_SUN=1.25;
+const float WOOD_PX=768.;                                  // the wood picture's size, pixels
+const float OAK_MM=950.;                                   // how much table one copy of the oak photo covers
 void main(){
   if(mode==1){o=tint;return;}
   // The coffee in the mug: dark in the middle, crema towards the wall, swirled; the room's light
@@ -158,7 +178,13 @@ void main(){
     float px=fwidth(w.x),u=w.x+3.*sin(w.y*.031)+1.2*sin(w.y*.11+w.x*.02);
     float grain=.009*sin(u*.5)*(1.-smoothstep(.8,2.,px*.5))+.006*sin(u*1.7+sin(w.y*.07))*(1.-smoothstep(.8,2.,px*1.7))+.003*sin(u*4.3)*(1.-smoothstep(.8,2.,px*4.3));
     vec3 p=vec3(w,0.);
-    vec3 c=wood*(1.+grain)*(TABLE_AMBIENT+TABLE_SUN*sun.z*SUNC*gobo(p)*sunShade(p));
+    // The photographed wood, out of focus away from the mug as in a photo with little depth of
+    // field, the focus at the mug. Blur on a photo is round on the screen, so the level is
+    // taken from the pixel's longest reach into the wood (not filtered along the view, which
+    // would keep the far grain sharp as streaks), and coarser the further from the mug.
+    vec2 tw=w/OAK_MM;float reach=max(length(dFdx(tw)),length(dFdy(tw)))*WOOD_PX;
+    vec3 photo=textureLod(woodTex,tw,log2(max(reach,1.))+clamp((r*poolR-60.)/70.,0.,3.)).rgb*1.12;
+    vec3 c=mix(wood*(1.+grain),photo,envMix)*(TABLE_AMBIENT+TABLE_SUN*sun.z*SUNC*gobo(p)*sunShade(p));
     float a=1.-smoothstep(.45,1.,r);o=vec4(c*a,a);return;}
   float r=length(g)*extent;
   float a=.5*(1.-smoothstep(baseR*.7,baseR*1.3,r));
@@ -174,6 +200,7 @@ in vec3 q;out vec2 ndc;void main(){ndc=q.xy;gl_Position=vec4(q.xy,.9999,1.);}`;
 const ROOM_FS = `#version 300 es
 precision highp float;
 in vec2 ndc;uniform mat4 inv;uniform vec3 eye,sun;out vec4 o;
+${ROOM_GLSL}
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){
   vec4 f=inv*vec4(ndc,1.,1.);vec3 d=normalize(f.xyz/f.w-eye);
@@ -189,6 +216,7 @@ void main(){
     float disc=1.-smoothstep(r*.7,r,length(g-at));
     vec3 tint=mix(vec3(1.,.86,.62),vec3(.86,.94,.72),hash(cell+7.9));
     c+=tint*disc*(.05+.14*glow+.06*smoothstep(.0,.4,el));}
+  c=mix(c,roomAt(d,0.),envMix);
   c*=1.-.22*smoothstep(.5,1.5,length(ndc*vec2(.9,1.1)));
   o=vec4(c,1.);}`;
 // Steam over the coffee: a sheet facing the camera above the rim, thin wisps of drifting noise
@@ -222,8 +250,14 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 // Staged like a product photo: the mug a little smaller in the frame (FRAME: half the view's
 // height as a share of the mug's size), on a light oak table POOL times the mug's size across
 // (WOOD, sRGB) that runs off into the room.
-const COFFEE = 0.88, STEAM = 0.55; // how full the mug is, how visible the steam
+const COFFEE = 0.88, STEAM = 0.55; // how full the mug is when poured, how visible the steam
+const POUR_MS = 1100, DRAIN_MS = 450; // the coffee rising when poured (setCoffee), and going
 const FRAME = 0.8, POOL = 3, WOOD = [0.9, 0.82, 0.7];
+// The photographed setting (Poly Haven, CC0; made by publishing/make-scene.py): a restaurant
+// at night as a blurred panorama and a dark wood table, about 110 KB together, fetched as the
+// page starts. Until they are in, the painted room and table stand in; then they fade over.
+// ROOM_YAW turns the panorama so its brightest lamps are behind the mug as it settles.
+const SCENE = { room: "scene/room.webp", table: "scene/table.webp" }, ROOM_YAW = -0.42, SCENE_FADE = 600;
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
 export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
@@ -251,9 +285,20 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
+  let roomTex = null, oakTex = null, sceneAt = 0;
+  const picture = (url) => fetch(new URL(url, document.baseURI)).then((r) => (r.ok ? r.blob() : Promise.reject(r.status))).then((b) => createImageBitmap(b));
+  Promise.all([picture(SCENE.room), picture(SCENE.table)]).then(([room, oak]) => {
+    roomTex = sceneTexture(gl, room, false); oakTex = sceneTexture(gl, oak, true);
+    room.close(); oak.close();
+    sceneAt = performance.now();
+    kick();
+  }, (e) => console.warn("SeeKopp: the photographed setting did not load; the painted one stays", e));
 
   let mug = null;            // { vao, count, colors, shadowTex, printTex, edgeTex, baseR, extent, z, radius(h) }
   let showPrint = true;      // the photo's print on the mug, or its glaze colours only (setPrint)
+  // The coffee: empty unless asked (setCoffee). level runs 0 (empty) to 1 (poured), easing
+  // from where it was when the button was pressed.
+  const coffee = { on: false, level: 0, from: 0, at: 0 };
   let clipZ = 1e9, ringAt = null;
   const view = { theta: 0, phi: 0.4, dist: 300, target: [0, 0, 30], min: 80, max: 900, spin: 0 };
   let vel = { theta: 0, phi: 0 }, reveal = null, frame = 0, last = 0;
@@ -292,11 +337,14 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, w, h);
       gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, sunMap.texture);
+      const envMix = roomTex ? (still.matches ? 1 : Math.min((now - sceneAt) / SCENE_FADE, 1)) : 0;
+      if (roomTex) { gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, roomTex); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, oakTex); }
 
       // The room behind, over the whole canvas.
       gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
       gl.useProgram(roomProgram);
       gl.uniformMatrix4fv(rm.inv, false, invert(vp)); gl.uniform3fv(rm.eye, eye); gl.uniform3fv(rm.sun, sun);
+      gl.uniform1i(rm.roomTex, 4); gl.uniform1f(rm.envMix, envMix); gl.uniform1f(rm.yaw, ROOM_YAW);
       gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
       gl.useProgram(flatProgram);
@@ -306,6 +354,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       gl.uniform4f(f.place, 0, 0, 0, size * POOL);
       gl.uniform3f(f.wood, ...WOOD); gl.uniform1f(f.poolR, size * POOL);
       gl.uniform3fv(f.sun, sun); gl.uniformMatrix4fv(f.sunVP, false, sunVP); gl.uniform1i(f.sunShadow, 3);
+      gl.uniform1i(f.woodTex, 5); gl.uniform1f(f.envMix, envMix);
       gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.uniform1i(f.mode, 0);
       gl.uniform4f(f.place, 0, 0, 0, mug.extent);
@@ -321,6 +370,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       gl.uniform1f(u.aoFade, fade);
       gl.uniform3fv(u.eye, eye); gl.uniform3fv(u.L, keyLight(eye, target)); gl.uniform3fv(u["colors[0]"], mug.colors);
       gl.uniform3fv(u.sun, sun); gl.uniformMatrix4fv(u.sunVP, false, sunVP); gl.uniform1i(u.sunShadow, 3);
+      gl.uniform1i(u.roomTex, 4); gl.uniform1f(u.envMix, envMix); gl.uniform1f(u.yaw, ROOM_YAW);
       gl.uniform1f(u.clipZ, clipZ); gl.uniform1f(u.height, mug.z); gl.uniform1f(u.mouth, mug.mouth);
       gl.uniform1i(u.printMode, showPrint && mug.printTex ? mug.printMode : 0);
       gl.uniform1fv(u.prof, mug.projection?.profile ?? mug.profile); // the same mug's, the one the photo was fitted with
@@ -334,11 +384,17 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, mug.edgeTex); gl.uniform1i(u.edges, 2);
       gl.bindVertexArray(mug.vao); gl.drawArrays(gl.TRIANGLES, 0, mug.count);
 
-      // The coffee, once the mug has printed up to it, and its steam.
-      if (mug.coffee && clipZ >= mug.coffee.z) {
+      // The coffee, when poured and once the mug has printed up to it, and its steam.
+      if (coffee.at) {
+        const t = Math.min((now - coffee.at) / (coffee.on ? POUR_MS : DRAIN_MS), 1);
+        coffee.level = coffee.from + ((coffee.on ? 1 : 0) - coffee.from) * (still.matches ? 1 : ease(t));
+        if (t >= 1) coffee.at = 0;
+      }
+      const cup = coffee.level > 0.01 && mug.coffeeAt(coffee.level);
+      if (cup && clipZ >= cup.z) {
         gl.useProgram(flatProgram);
         gl.uniform1i(f.mode, 4);
-        gl.uniform4f(f.place, 0, 0, mug.coffee.z, mug.coffee.r);
+        gl.uniform4f(f.place, 0, 0, cup.z, cup.r);
         gl.uniform3fv(f.eyeAt, eye);
         gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         const back = norm3(eye.map((v, i) => v - target[i]));
@@ -346,8 +402,8 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
         gl.enable(gl.BLEND); gl.depthMask(false);
         gl.uniformMatrix4fv(st.vp, false, vp);
         gl.uniform3f(st.base, 0, 0, mug.z * 0.92); gl.uniform3fv(st.right, norm3([-back[1], back[0], 0]));
-        gl.uniform2f(st.size, mug.coffee.r * 2.6, mug.z * 1.1);
-        gl.uniform1f(st.time, still.matches ? 0 : now / 1000); gl.uniform1f(st.strength, STEAM);
+        gl.uniform2f(st.size, cup.r * 2.6, mug.z * 1.1);
+        gl.uniform1f(st.time, still.matches ? 0 : now / 1000); gl.uniform1f(st.strength, STEAM * coffee.level ** 3);
         gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         gl.depthMask(true); gl.disable(gl.BLEND);
       }
@@ -362,7 +418,8 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
         gl.disable(gl.BLEND);
       }
     }
-    if (reveal || shading || dragging || view.spin || vel.theta || vel.phi || (mug?.coffee && !still.matches)) kick(); else last = 0;
+    const fading = roomTex && now - sceneAt < SCENE_FADE;
+    if (reveal || shading || fading || dragging || view.spin || vel.theta || vel.phi || coffee.at || (mug && coffee.level > 0.01 && !still.matches)) kick(); else last = 0;
   };
   const kick = () => { if (!frame && visible) frame = requestAnimationFrame(draw); };
   let shading = 0; // when the baked shading arrived (it fades in), 0 when settled
@@ -440,6 +497,12 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       showPrint = on;
       kick();
     },
+    // Coffee in the mug or not: poured (rising, then steaming) or drained.
+    setCoffee(on) {
+      if (on === coffee.on) return;
+      coffee.on = on; coffee.from = coffee.level; coffee.at = performance.now();
+      kick();
+    },
     show(mesh, solid, model, print, from = { tilt: 0.35, side: 1 }, { animate = true } = {}) {
       init();
       shading = 0;
@@ -457,8 +520,12 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
         printMode: print?.image ? 2 : print ? 1 : keep?.printMode ?? 0, projection: print?.image ? print : keep?.projection ?? null,
         extent: mesh.shadow.extent, baseR: radiusAt(model.body.profile, 0) * solid.report.scale, z,
         mouth: (radiusAt(model.body.profile, 1) - model.body.wall) * solid.report.scale, // the opening's inner radius
-        // A fresh coffee, COFFEE of the way up, filling the mug to its inner wall there.
-        coffee: { z: z * COFFEE, r: (radiusAt(model.body.profile, COFFEE) - model.body.wall) * solid.report.scale * 0.995 },
+        // The coffee at a level (0 to 1 of COFFEE of the way up, from just over the floor),
+        // filling the mug to its inner wall there.
+        coffeeAt(level) {
+          const h = COFFEE * (0.12 + 0.88 * level);
+          return { z: z * h, r: (radiusAt(model.body.profile, h) - model.body.wall) * solid.report.scale * 0.995 };
+        },
         profile: model.body.profile,
       };
       size = Math.max(x, y, z);
@@ -558,6 +625,21 @@ function photoTexture(gl, image, aniso) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.generateMipmap(gl.TEXTURE_2D);
   if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+  return t;
+}
+
+// The setting's pictures, mipmapped (the table runs off far and goes out of focus; the glaze
+// reflects the room softer): both wrap round the sides, the wood also along (tiles: true).
+function sceneTexture(gl, image, tiles) {
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, tiles ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.generateMipmap(gl.TEXTURE_2D);
   return t;
 }
 

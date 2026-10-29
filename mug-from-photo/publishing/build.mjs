@@ -48,7 +48,7 @@ for (const page of ["index.html", "hur-funkar-det.html", "licenser.html"]) {
 
 // Manifold (WebAssembly) is not bundled: the worker loads it on the first print download.
 cpSync(join(APP, "vendor/manifold-3d@3.5.4"), join(DIST, "vendor/manifold-3d@3.5.4"), { recursive: true, filter: (p) => !p.endsWith(".DS_Store") });
-for (const f of ["models", "examples", "about", "fonts", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.jpg", "manifest.webmanifest"]) {
+for (const f of ["models", "examples", "scene", "about", "fonts", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.jpg", "manifest.webmanifest"]) {
   cpSync(join(APP, f), join(DIST, f), { recursive: true, filter: (p) => !p.endsWith(".DS_Store") && !p.endsWith("manifest.json") });
 }
 // The error reports' server (reporting/worker.js) as Cloudflare Pages' _worker.js; _routes.json
@@ -75,6 +75,8 @@ writeFileSync(join(DIST, "_headers"), `/vendor/*
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /examples/*
+  Cache-Control: public, max-age=604800
+/scene/*
   Cache-Control: public, max-age=604800
 /*
   Content-Security-Policy: ${CSP}

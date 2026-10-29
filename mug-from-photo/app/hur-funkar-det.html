@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="src/style.css">
 <link rel="stylesheet" href="src/about.css">
 <script>document.documentElement.classList.add("js")</script>
-<script type="application/json" id="numbers" data-made="2026-10-29T10:49:45.564Z">{"model":{"run":"v5-occlude","input":256,"parameters":201377,"bytes":805508,"backbone":"MobileNetV3-Small"},"training":{"steps":1500,"batch":32,"learningRate":0.001,"realPhotos":376,"syntheticPhotos":3807,"syntheticShare":0.5,"realPasses":64,"syntheticPasses":6.3,"seconds":2558,"device":"mps","goldIou":0.9591},"labels":{"commons":{"all":627,"accepted":269,"rejected":357},"lvis":{"all":237,"accepted":92,"rejected":145},"openverse":{"all":295,"accepted":66,"rejected":228}},"pool":{"real":4462,"synthetic":46592},"teachers":{"commons":{"all":627,"accepted":269},"openverse":{"all":295,"accepted":66},"lvis":{"all":237,"accepted":92},"mugdata":{"all":7513,"accepted":2729},"openimages":{"all":2016,"accepted":1302}},"readingRun":"reading-r1","reading":[{"run":"reading-r1","steps":null,"batch":null,"scenes":null,"init":null,"seconds":8401.864,"tilt":3.14,"profile":0.0946,"above":3,"aboveOf":3},{"run":"reading-r2","steps":12000,"batch":48,"scenes":5949,"init":null,"seconds":14469,"tilt":3.6,"profile":0.1672,"above":3,"aboveOf":3},{"run":"reading-r3","steps":8000,"batch":48,"scenes":9491,"init":null,"seconds":6526,"tilt":4.91,"profile":0.1014,"above":3,"aboveOf":3},{"run":"reading-r4","steps":4000,"batch":48,"scenes":9507,"init":"reading-r1","seconds":3178,"tilt":5.47,"profile":0.0889,"above":3,"aboveOf":3},{"run":"reading-r5","steps":4000,"batch":48,"scenes":9495,"init":"reading-r1","seconds":3134,"tilt":2.71,"profile":0.0713,"above":3,"aboveOf":3}],"variants":[{"series":"app","label":"Appen idag: utskärningsmodellen, sedan passningen","read":24,"of":25,"iou":0.8656},{"series":"cutout:cutouts-v1-pipeline","label":"Utskärningsmodell v1-pipeline, sedan passningen","read":21,"of":25,"iou":0.7794},{"series":"cutout:cutouts-v2a-synth","label":"Utskärningsmodell v2a-synth, sedan passningen","read":21,"of":25,"iou":0.7838},{"series":"cutout:cutouts-v2b-reviewed","label":"Utskärningsmodell v2b-reviewed, sedan passningen","read":21,"of":25,"iou":0.7722},{"series":"cutout:cutouts-v4","label":"Utskärningsmodell v4, sedan passningen","read":16,"of":25,"iou":0.5945},{"series":"hint:reading-r1±8:cutout:cutouts-v1-pipeline","label":"Utskärning v1-pipeline, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":21,"of":25,"iou":0.7815},{"series":"fit-on-gold-cutout","label":"Passningen på facitmasken","read":24,"of":25,"iou":0.9132},{"series":"hint:reading-r1±8:fit-on-gold-cutout","label":"Facitmasken, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":24,"of":25,"iou":0.915},{"series":"reading:reading-r1:gold","label":"Facitmasken, läsmodellen reading-r1 ensam (ingen passning)","read":24,"of":25,"iou":0.7266},{"series":"full","label":"Utan modell: egna utskärningar efter färg och kanter","read":12,"of":25,"iou":0.4066}],"reviews":{"count":1460,"model":"DeepSeek v4.1 flash"},"steps":{"example":{"id":"metal-handle-right","label":"Metallmugg, handtag till höger","credit":"upphovsperson anges inte på Commons","license":"CC BY 4.0","source":"https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-1).jpg"},"photo":{"original":[960,1019],"read":[482,512]},"cutout":{"pixels":73653,"of":246784},"shape":{"tiltDeg":10.6,"profilePoints":16,"fitRms":0.0088},"handle":{"kind":"ear","points":6},"model":{"triangles":36024,"sizeMm":{"x":80,"y":64.8,"z":66.5}}},"backbone":{"name":"MobileNetV3-Small","weights":"IMAGENET1K_V1","recipe":"https://github.com/pytorch/vision/tree/main/references/classification#mobilenetv3-large--small","original":{"parameters":2542856,"fileMB":9.829,"gflops":0.057,"classes":1000,"input":224,"imagenetTop1":67.668,"stages":13},"cutout":{"parameters":204105,"encoderParameters":190520,"decoderParameters":13585,"stagesKept":9,"input":256,"outputs":"one value per pixel: mug or not"}},"tokens":{"since":"2026-10-26","requests":7882,"fresh":25114195,"reread":2251711709,"written":10334322,"thinking":6715706,"total":2287160226,"models":[{"id":"claude-opus-5-5","name":"Claude Opus 5.5","requests":5714,"fresh":22772881,"reread":2247478654,"written":5480794,"thinking":2009312,"total":2275732329},{"id":"deepseek-v4.1-flash","name":"DeepSeek v4.1 flash","requests":2128,"fresh":1919326,"reread":720128,"written":4816153,"thinking":4691824,"total":7455607},{"id":"claude-sonnet-5-5","name":"Claude Sonnet 5.5","requests":40,"fresh":421988,"reread":3512927,"written":37375,"thinking":14570,"total":3972290}],"tasks":[{"name":"Granska masker","requests":1526,"total":6655715},{"name":"Sålla nya foton","requests":593,"total":759302},{"name":"Prov av uppkopplingen","requests":8,"total":36265},{"name":"Skriva sökfrågor","requests":1,"total":4325}]},"gold":{"photos":25,"wide":25,"rig":23,"meshes":5},"results":{"read":25,"of":25,"iou":0.9468,"ms":1071},"climb":[{"date":"2026-10-26","iou":0.8656,"label":"Första versionen"},{"date":"2026-10-27","iou":0.8668,"label":"Skymda rader räknas bort"},{"date":"2026-10-27","iou":0.9035,"label":"Hack i botten räknas bort"},{"date":"2026-10-27","iou":0.9353,"label":"Koppsax-5 ser förbi saker framför"},{"date":"2026-10-28","iou":0.9398,"label":"Axeln från handtagets hål"},{"date":"2026-10-28","iou":0.9424,"label":"Rundad botten i stället för fot"},{"date":"2026-10-28","iou":0.9429,"label":"Handtaget mäts längs hela sin längd"},{"date":"2026-10-28","iou":0.9436,"label":"Axeln som täcker minst bakgrund vinner"},{"date":"2026-10-29","iou":0.9468,"label":"Utskärningen i två steg"}],"wide":{"read":20,"of":25,"iou":0.6724},"rig":{"read":16,"of":16,"refused":3,"refusals":3},"sizes":{"code":{"raw":332895,"gz":119113},"model":{"raw":811355,"gz":756729},"reading":{"raw":2164526,"gz":1990190},"fonts":{"raw":38800,"gz":38844},"examples":{"raw":923066,"gz":923225}}}</script>
+<script type="application/json" id="numbers" data-made="2026-10-29T11:21:02.367Z">{"model":{"run":"v5-occlude","input":256,"parameters":201377,"bytes":805508,"backbone":"MobileNetV3-Small"},"training":{"steps":1500,"batch":32,"learningRate":0.001,"realPhotos":376,"syntheticPhotos":3807,"syntheticShare":0.5,"realPasses":64,"syntheticPasses":6.3,"seconds":2558,"device":"mps","goldIou":0.9591},"labels":{"commons":{"all":627,"accepted":269,"rejected":357},"lvis":{"all":237,"accepted":92,"rejected":145},"openverse":{"all":295,"accepted":66,"rejected":228}},"pool":{"real":4462,"synthetic":46592},"teachers":{"commons":{"all":627,"accepted":269},"openverse":{"all":295,"accepted":66},"lvis":{"all":237,"accepted":92},"mugdata":{"all":7513,"accepted":2729},"openimages":{"all":2016,"accepted":1302}},"readingRun":"reading-r1","reading":[{"run":"reading-r1","steps":null,"batch":null,"scenes":null,"init":null,"seconds":8401.864,"tilt":3.14,"profile":0.0946,"above":3,"aboveOf":3},{"run":"reading-r2","steps":12000,"batch":48,"scenes":5949,"init":null,"seconds":14469,"tilt":3.6,"profile":0.1672,"above":3,"aboveOf":3},{"run":"reading-r3","steps":8000,"batch":48,"scenes":9491,"init":null,"seconds":6526,"tilt":4.91,"profile":0.1014,"above":3,"aboveOf":3},{"run":"reading-r4","steps":4000,"batch":48,"scenes":9507,"init":"reading-r1","seconds":3178,"tilt":5.47,"profile":0.0889,"above":3,"aboveOf":3},{"run":"reading-r5","steps":4000,"batch":48,"scenes":9495,"init":"reading-r1","seconds":3134,"tilt":2.71,"profile":0.0713,"above":3,"aboveOf":3}],"variants":[{"series":"app","label":"Appen idag: utskärningsmodellen, sedan passningen","read":24,"of":25,"iou":0.8656},{"series":"cutout:cutouts-v1-pipeline","label":"Utskärningsmodell v1-pipeline, sedan passningen","read":21,"of":25,"iou":0.7794},{"series":"cutout:cutouts-v2a-synth","label":"Utskärningsmodell v2a-synth, sedan passningen","read":21,"of":25,"iou":0.7838},{"series":"cutout:cutouts-v2b-reviewed","label":"Utskärningsmodell v2b-reviewed, sedan passningen","read":21,"of":25,"iou":0.7722},{"series":"cutout:cutouts-v4","label":"Utskärningsmodell v4, sedan passningen","read":16,"of":25,"iou":0.5945},{"series":"hint:reading-r1±8:cutout:cutouts-v1-pipeline","label":"Utskärning v1-pipeline, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":21,"of":25,"iou":0.7815},{"series":"fit-on-gold-cutout","label":"Passningen på facitmasken","read":24,"of":25,"iou":0.9132},{"series":"hint:reading-r1±8:fit-on-gold-cutout","label":"Facitmasken, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":24,"of":25,"iou":0.915},{"series":"reading:reading-r1:gold","label":"Facitmasken, läsmodellen reading-r1 ensam (ingen passning)","read":24,"of":25,"iou":0.7266},{"series":"full","label":"Utan modell: egna utskärningar efter färg och kanter","read":12,"of":25,"iou":0.4066}],"reviews":{"count":1460,"model":"DeepSeek v4.1 flash"},"steps":{"example":{"id":"metal-handle-right","label":"Metallmugg, handtag till höger","credit":"upphovsperson anges inte på Commons","license":"CC BY 4.0","source":"https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-1).jpg"},"photo":{"original":[960,1019],"read":[482,512]},"cutout":{"pixels":73037,"of":246784},"shape":{"tiltDeg":10.2,"profilePoints":16,"fitRms":0.005},"handle":{"kind":"ear","points":8},"model":{"triangles":37144,"sizeMm":{"x":80,"y":64.8,"z":66.2}}},"backbone":{"name":"MobileNetV3-Small","weights":"IMAGENET1K_V1","recipe":"https://github.com/pytorch/vision/tree/main/references/classification#mobilenetv3-large--small","original":{"parameters":2542856,"fileMB":9.829,"gflops":0.057,"classes":1000,"input":224,"imagenetTop1":67.668,"stages":13},"cutout":{"parameters":204105,"encoderParameters":190520,"decoderParameters":13585,"stagesKept":9,"input":256,"outputs":"one value per pixel: mug or not"}},"tokens":{"since":"2026-10-26","requests":7920,"fresh":25403145,"reread":2274661410,"written":10376698,"thinking":6730741,"total":2310441253,"models":[{"id":"claude-opus-5-5","name":"Claude Opus 5.5","requests":5752,"fresh":23061831,"reread":2270428355,"written":5523170,"thinking":2024347,"total":2299013356},{"id":"deepseek-v4.1-flash","name":"DeepSeek v4.1 flash","requests":2128,"fresh":1919326,"reread":720128,"written":4816153,"thinking":4691824,"total":7455607},{"id":"claude-sonnet-5-5","name":"Claude Sonnet 5.5","requests":40,"fresh":421988,"reread":3512927,"written":37375,"thinking":14570,"total":3972290}],"tasks":[{"name":"Granska masker","requests":1526,"total":6655715},{"name":"Sålla nya foton","requests":593,"total":759302},{"name":"Prov av uppkopplingen","requests":8,"total":36265},{"name":"Skriva sökfrågor","requests":1,"total":4325}]},"gold":{"photos":25,"wide":25,"rig":23,"meshes":5},"results":{"read":25,"of":25,"iou":0.9468,"ms":1071},"climb":[{"date":"2026-10-26","iou":0.8656,"label":"Första versionen"},{"date":"2026-10-27","iou":0.8668,"label":"Skymda rader räknas bort"},{"date":"2026-10-27","iou":0.9035,"label":"Hack i botten räknas bort"},{"date":"2026-10-27","iou":0.9353,"label":"Koppsax-5 ser förbi saker framför"},{"date":"2026-10-28","iou":0.9398,"label":"Axeln från handtagets hål"},{"date":"2026-10-28","iou":0.9424,"label":"Rundad botten i stället för fot"},{"date":"2026-10-28","iou":0.9429,"label":"Handtaget mäts längs hela sin längd"},{"date":"2026-10-28","iou":0.9436,"label":"Axeln som täcker minst bakgrund vinner"},{"date":"2026-10-29","iou":0.9468,"label":"Utskärningen i två steg"}],"wide":{"read":20,"of":25,"iou":0.6724},"rig":{"read":16,"of":16,"refused":3,"refusals":3},"sizes":{"code":{"raw":339410,"gz":121125},"model":{"raw":811355,"gz":756729},"reading":{"raw":2164526,"gz":1990190},"fonts":{"raw":38800,"gz":38844},"examples":{"raw":923066,"gz":923225},"scene":{"raw":112050,"gz":112126}}}</script>
 </head>
 <body class="about">
 <header class="top">
@@ -354,7 +354,7 @@
     <header class="chapter c1 reveal" id="sa-funkar-det"><span class="big">1</span><div><p class="kicker">Del 1 av 3</p><h2>Så funkar det</h2><p>Sex steg från ett foto till en kopp du kan vrida på, allt i din webbläsare.</p></div></header>
     <ol class="steps">
       <li class="step reveal"><figure class="shot"><img src="about/1-photo.webp" alt="Exempelfotot: en metallmugg med handtaget till höger" width="482" height="512" decoding="async"></figure><div><h3><span class="no">1</span>Fotot</h3><p class="sum">Fotot avkodas i en bakgrundstråd och förminskas med samma filter som modellernas träningsfoton.</p><p class="fact">960 × 1 019 pixlar in, läses i 482 × 512.</p><div class="chips"><span>web worker</span><span>ImageBitmap</span><span>bilinjärt filter</span></div><details><summary>Så går det till</summary><p>Fotot avkodas i en bakgrundstråd (en web worker), rätt vänt, i två storlekar: en liten att läsa och en större för trycket. Den lilla förminskas med samma filter som modellernas träningsfoton, så att de ser fotot som de lärt sig se det. Sidan själv gör nästan inget, så den hackar aldrig.</p></details></div></li>
-      <li class="step reveal"><figure class="shot"><img src="about/2-cutout.webp" alt="Samma foto där allt utom koppen är nedtonat, med utskärningens kant inritad" width="482" height="512" decoding="async"></figure><div><h3><span class="no">2</span>Utskärningen</h3><p class="sum">Koppsax-5, vår egen lilla modell, säger för varje pixel om den är kopp eller inte.</p><p class="fact">73 653 av 246 784 pixlar är kopp (29,8 %).</p><div class="chips"><span>MobileNetV3-Small</span><span>två steg</span><span>201 377 parametrar</span><span>787 kB</span><span>WebGPU</span></div><details><summary>Så går det till</summary><p>Den börjar som MobileNetV3-Small, ett nätverk som lärt sig känna igen 1 000 sorters saker på foton. Vi behåller bara dess första steg, sätter på en egen lätt avkodare och tränar om alltihop på koppar: från 1 000 svar till ett enda, kopp eller inte, för varje pixel. Den körs i två steg: först på hela fotot, för att hitta koppen, sedan en gång till på ett utsnitt runt koppen, så att den ser koppen, handtaget och kanten med två till tre gånger fler pixlar. Står koppen redan nästan kant i kant räcker det första steget. Den körs på grafikkortet med WebGPU där webbläsaren har det, på några hundradels sekunder, och annars i vanlig JavaScript med exakt samma svar. Utan något ramverk, och den funkar offline.</p><table class="versus">
+      <li class="step reveal"><figure class="shot"><img src="about/2-cutout.webp" alt="Samma foto där allt utom koppen är nedtonat, med utskärningens kant inritad" width="482" height="512" decoding="async"></figure><div><h3><span class="no">2</span>Utskärningen</h3><p class="sum">Koppsax-5, vår egen lilla modell, säger för varje pixel om den är kopp eller inte.</p><p class="fact">73 037 av 246 784 pixlar är kopp (29,6 %).</p><div class="chips"><span>MobileNetV3-Small</span><span>två steg</span><span>201 377 parametrar</span><span>787 kB</span><span>WebGPU</span></div><details><summary>Så går det till</summary><p>Den börjar som MobileNetV3-Small, ett nätverk som lärt sig känna igen 1 000 sorters saker på foton. Vi behåller bara dess första steg, sätter på en egen lätt avkodare och tränar om alltihop på koppar: från 1 000 svar till ett enda, kopp eller inte, för varje pixel. Den körs i två steg: först på hela fotot, för att hitta koppen, sedan en gång till på ett utsnitt runt koppen, så att den ser koppen, handtaget och kanten med två till tre gånger fler pixlar. Står koppen redan nästan kant i kant räcker det första steget. Den körs på grafikkortet med WebGPU där webbläsaren har det, på några hundradels sekunder, och annars i vanlig JavaScript med exakt samma svar. Utan något ramverk, och den funkar offline.</p><table class="versus">
         <tr><th scope="col"></th><th scope="col">Originalet</th><th scope="col">Vår modell</th></tr>
         <tr><th scope="row">Parametrar</th><td>2 542 856</td><td>201 377 <small>7,9 % av originalet</small></td></tr>
         <tr><th scope="row">Storlek</th><td>9,8 MB</td><td>787 kB</td></tr>
@@ -362,10 +362,10 @@
         <tr><th scope="row">Bild in</th><td>224 × 224</td><td>256 × 256</td></tr>
         <tr><th scope="row">Lager</th><td>13 steg och en klassificerare</td><td>de 9 första stegen och en egen avkodare (13 585 parametrar)</td></tr>
       </table></details></div></li>
-      <li class="step reveal"><figure class="shot"><img src="about/3-shape.webp" alt="Den passade konturen, kanten och botten som ellipser, axeln och de 16 profilpunkterna över fotot" width="482" height="512" decoding="async"></figure><div><h3><span class="no">3</span>Formen</h3><p class="sum">Koppkik gissar vinkeln. Sedan ritas en kopp, jämförs med fotots kontur och rättas tills de stämmer.</p><p class="fact">Kameran lutar 10,6°. Den passade koppens kontur ligger i snitt 0,9 % av höjden från fotots.</p><div class="chips"><span>analys genom syntes</span><span>16 profilpunkter</span><span>kantens framsida</span><span>passningar sida vid sida</span></div><details><summary>Så går det till</summary><p>Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten. En tränad läsmodell (MobileNetV3-Small, på grafikkortet) gissar först kamerans vinkel i ett svep, så passningen bara behöver putsa runt den, och den känner igen foton tagna uppifrån. Passningen prövar både en fri form och en rak vägg sedd genom en kamera nära koppen, där kanten ser större ut än botten. De körs sida vid sida, och den raka väggen vinner när den förklarar konturen nästan lika bra. Konturen ensam skiljer dåligt en hög kopp sedd rakt från sidan från en låg sedd lite uppifrån, så läsaren letar också upp kantens framsida inne i konturen, där läppen går framför insidan, och passningen dras mot den. Har fotot kamerans egna uppgifter används de: brännvidden (som nästan alla telefoner sparar) ger hur nära kameran var, så perspektivet mäts i stället för att gissas, och från en iPhone ger telefonens lutning vinkeln. På koppar uppmätta med måttband minskade det felet i hur koppen smalnar mot botten till en tredjedel. Koppens mittaxel läses på två sätt, från raderna nära kanten och botten och från hålet genom handtaget, och den läsning vars kopp inte täcker bakgrund vinner.</p></details></div></li>
-      <li class="step reveal"><figure class="shot"><img src="about/4-handle.webp" alt="Handtagets pixlar och kurvan som passats till dem" width="482" height="512" decoding="async"></figure><div><h3><span class="no">4</span>Handtaget</h3><p class="sum">Handtaget passas som en jämn kurva med tjocklek mot pixlarna bredvid kroppen.</p><p class="fact">Ett handtag format som öra, beskrivet med 6 punkter.</p><div class="chips"><span>parametrisk kurva</span></div><details><summary>Så går det till</summary><p>Det som sticker ut utanför den passade kroppen på handtagssidan är handtaget. En kurva med fästen upptill och nedtill, utsträckning, form, lutning och tjocklek passas mot de pixlarna, så att också tunna och vikta handtag blir hela. Sedan mäts handtagets tjocklek längs hela dess längd, tvärs över kurvan, så att röret blir tjockare där det möter koppen och smalare ute i bågen, som riktiga handtag. Sett lite uppifrån visar fotot också handtagets ovansida, och det räknas bort med kamerans vinkel.</p></details></div></li>
-      <li class="step reveal"><figure class="shot"><img src="about/5-model.webp" alt="Den byggda 3D-koppen utan glasyr och tryck, sedd från fotots vinkel" width="520" height="520" decoding="async"></figure><div><h3><span class="no">5</span>3D-modellen</h3><p class="sum">Tvärsnittet svarvas runt axeln och handtaget sveps som ett rör, på några hundradels sekunder.</p><p class="fact">36 024 trianglar, 80 × 65 × 67 mm.</p><div class="chips"><span>svarvad yta</span><span>GLB, 3MF, STL</span></div><details><summary>Så går det till</summary><p>Kroppens tvärsnitt svarvas runt axeln och handtaget sveps som ett rör längs sin kurva, direkt till det som ritas. Skuggningen räknas en gång längs profilen (kroppen är rund) och delas runt om. Handtagets ändar lämnar väggen rakt ut och sjunker in till mitten av godset, så att röret aldrig sticker in i koppen. Den går att ladda ner som GLB att titta på, eller som 3MF eller STL för 3D-utskrift: då förenas kropp och handtag till en enda tät kropp (manifold, som laddas först när den behövs).</p></details></div></li>
-      <li class="step reveal"><figure class="shot"><img src="about/6-view.webp" alt="Den färdiga koppen i appen, med glasyr, skugga och fotots tryck" width="520" height="520" decoding="async"></figure><div><h3><span class="no">6</span>Visningen</h3><p class="sum">Koppen ritas med egna WebGL-program: en lugn, matt yta där fotots tryck får synas som på fotot.</p><div class="chips"><span>WebGL 2</span><span>egna shaders</span><span>matt yta</span><span>solljus och skuggkarta</span></div><details><summary>Så går det till</summary><p>Muggen ritas med WebGL direkt. Ljuset kommer snett bakifrån betraktaren och följer med när du vrider, så att sidan du tittar på visar trycket och färgerna ungefär som på fotot; formen syns bara som en mjuk skuggning mot kanterna. Inga blanka speglingar ligger ovanpå. Trycket läggs på genom samma kamera som tog fotot. Först fylls allt runt koppen i fotot med koppens egna färger, så att bordet och väggen aldrig hamnar på glasyren. Baksidan får samma tryck vänt ett halvt varv, som på en kopp med tryck på båda sidor, så att text läses rätt. Mot sidorna, där fotot ser väggen snett, går trycket mjukt över i sin egen kantfärg, så att ränder och bakgrund fortsätter runt koppen. Insidan är lite mörkare mot botten och får kantens mjuka skugga. Skuggningen bakas in med strålar mot koppens exakta form, även där handtaget möter kroppen, och en mjuk skugga faller på bordet. Koppen visas på ett ljust ekbord en sommarmorgon: solen står lågt bakom koppen och lyser in genom ett fönster med ett träd utanför, så att ljuset faller i fläckar mellan rutorna och löven, över bordet och över koppen. Koppens långa skugga, med handtaget, ritas från solens håll varje gång, så den stämmer när du vrider. I koppen står nybryggt kaffe med lite crema mot kanten, som speglar rummet och glänser där solen når det, och en tunn ånga stiger över det. Bakom står rummet mjukt ur fokus, med ljusa fläckar som glider förbi när du vrider, och kameran står lågt, som när man fotograferar en produkt. Koppens egen yta mörknar varsamt där den vänder sig bort, så att trycket vid sidorna, där fotot ser väggen snett, träder tillbaka. Inget 3D-bibliotek, så sidan är liten och snabb.</p></details></div></li>
+      <li class="step reveal"><figure class="shot"><img src="about/3-shape.webp" alt="Den passade konturen, kanten och botten som ellipser, axeln och de 16 profilpunkterna över fotot" width="482" height="512" decoding="async"></figure><div><h3><span class="no">3</span>Formen</h3><p class="sum">Koppkik gissar vinkeln. Sedan ritas en kopp, jämförs med fotots kontur och rättas tills de stämmer.</p><p class="fact">Kameran lutar 10,2°. Den passade koppens kontur ligger i snitt 0,5 % av höjden från fotots.</p><div class="chips"><span>analys genom syntes</span><span>16 profilpunkter</span><span>kantens framsida</span><span>passningar sida vid sida</span></div><details><summary>Så går det till</summary><p>Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten. En tränad läsmodell (MobileNetV3-Small, på grafikkortet) gissar först kamerans vinkel i ett svep, så passningen bara behöver putsa runt den, och den känner igen foton tagna uppifrån. Passningen prövar både en fri form och en rak vägg sedd genom en kamera nära koppen, där kanten ser större ut än botten. De körs sida vid sida, och den raka väggen vinner när den förklarar konturen nästan lika bra. Konturen ensam skiljer dåligt en hög kopp sedd rakt från sidan från en låg sedd lite uppifrån, så läsaren letar också upp kantens framsida inne i konturen, där läppen går framför insidan, och passningen dras mot den. Har fotot kamerans egna uppgifter används de: brännvidden (som nästan alla telefoner sparar) ger hur nära kameran var, så perspektivet mäts i stället för att gissas, och från en iPhone ger telefonens lutning vinkeln. På koppar uppmätta med måttband minskade det felet i hur koppen smalnar mot botten till en tredjedel. Koppens mittaxel läses på två sätt, från raderna nära kanten och botten och från hålet genom handtaget, och den läsning vars kopp inte täcker bakgrund vinner.</p></details></div></li>
+      <li class="step reveal"><figure class="shot"><img src="about/4-handle.webp" alt="Handtagets pixlar och kurvan som passats till dem" width="482" height="512" decoding="async"></figure><div><h3><span class="no">4</span>Handtaget</h3><p class="sum">Handtaget passas som en jämn kurva med tjocklek mot pixlarna bredvid kroppen.</p><p class="fact">Ett handtag format som öra, beskrivet med 8 punkter.</p><div class="chips"><span>parametrisk kurva</span></div><details><summary>Så går det till</summary><p>Det som sticker ut utanför den passade kroppen på handtagssidan är handtaget. En kurva med fästen upptill och nedtill, utsträckning, form, lutning och tjocklek passas mot de pixlarna, så att också tunna och vikta handtag blir hela. Sedan mäts handtagets tjocklek längs hela dess längd, tvärs över kurvan, så att röret blir tjockare där det möter koppen och smalare ute i bågen, som riktiga handtag. Sett lite uppifrån visar fotot också handtagets ovansida, och det räknas bort med kamerans vinkel.</p></details></div></li>
+      <li class="step reveal"><figure class="shot"><img src="about/5-model.webp" alt="Den byggda 3D-koppen utan glasyr och tryck, sedd från fotots vinkel" width="520" height="520" decoding="async"></figure><div><h3><span class="no">5</span>3D-modellen</h3><p class="sum">Tvärsnittet svarvas runt axeln och handtaget sveps som ett rör, på några hundradels sekunder.</p><p class="fact">37 144 trianglar, 80 × 65 × 66 mm.</p><div class="chips"><span>svarvad yta</span><span>GLB, 3MF, STL</span></div><details><summary>Så går det till</summary><p>Kroppens tvärsnitt svarvas runt axeln och handtaget sveps som ett rör längs sin kurva, direkt till det som ritas. Skuggningen räknas en gång längs profilen (kroppen är rund) och delas runt om. Handtagets ändar lämnar väggen rakt ut och sjunker in till mitten av godset, så att röret aldrig sticker in i koppen. Den går att ladda ner som GLB att titta på, eller som 3MF eller STL för 3D-utskrift: då förenas kropp och handtag till en enda tät kropp (manifold, som laddas först när den behövs).</p></details></div></li>
+      <li class="step reveal"><figure class="shot"><img src="about/6-view.webp" alt="Den färdiga koppen i appen, med glasyr, skugga och fotots tryck" width="520" height="520" decoding="async"></figure><div><h3><span class="no">6</span>Visningen</h3><p class="sum">Koppen ritas med egna WebGL-program: en lugn, matt yta där fotots tryck får synas som på fotot.</p><div class="chips"><span>WebGL 2</span><span>egna shaders</span><span>fotograferat rum</span><span>skuggkarta</span></div><details><summary>Så går det till</summary><p>Muggen ritas med WebGL direkt. Ljuset kommer snett bakifrån betraktaren och följer med när du vrider, så att sidan du tittar på visar trycket och färgerna ungefär som på fotot; formen syns bara som en mjuk skuggning mot kanterna. Glasyren speglar rummet svagt, mest där väggen ses snett, så att trycket syns som på fotot. Trycket läggs på genom samma kamera som tog fotot. Först fylls allt runt koppen i fotot med koppens egna färger, så att bordet och väggen aldrig hamnar på glasyren. Baksidan får samma tryck vänt ett halvt varv, som på en kopp med tryck på båda sidor, så att text läses rätt. Mot sidorna, där fotot ser väggen snett, går trycket mjukt över i sin egen kantfärg, så att ränder och bakgrund fortsätter runt koppen. Insidan är lite mörkare mot botten och får kantens mjuka skugga. Skuggningen bakas in med strålar mot koppens exakta form, även där handtaget möter kroppen, och en mjuk skugga faller på bordet. Koppen står på ett mörkt träbord i en restaurang en kväll. Rummet bakom är ett riktigt fotograferat panorama, suddat i förväg som av ett objektiv med full bländare, så att lamporna blir runda ljusfläckar som glider förbi när du vrider, och bordet längre bort går också ur fokus, som på en produktbild. En varm lampa snett bakom koppen lyser upp en ring av ljus på bordet, och koppens skugga, med handtaget, ritas från lampans håll varje gång, så den stämmer när du vrider. Rummet och bordet är tillsammans 109 kB och hämtas medan sidan startar; tills de är framme står ett målat rum i deras ställe. Koppen visas tom. Trycker du på kaffeknappen hälls nybryggt kaffe upp, med lite crema mot kanten, och en tunn ånga stiger över det. Kameran står lågt, som när man fotograferar en produkt. Koppens egen yta mörknar varsamt där den vänder sig bort, så att trycket vid sidorna, där fotot ser väggen snett, träder tillbaka. Inget 3D-bibliotek, så sidan är liten och snabb.</p></details></div></li>
     </ol>
     <p class="note">Exempelfoto: <a href="https://commons.wikimedia.org/wiki/File:Mug_(AM_783187-1).jpg" rel="noopener" target="_blank">Metallmugg, handtag till höger</a>, upphovsperson anges inte på Commons, CC BY 4.0.</p>
   </section>
@@ -2708,7 +2708,7 @@
 9</span></span> %</span></span></b></div></div>
     </details>
     <h3>Vad som laddas</h3>
-    <div class="stack reveal" role="img" aria-label="Koppkik: 1 990 190, Koppsax: 756 729, kod: 119 113, typsnitt: 38 844"><div class="segments"><span class="seg s0" style="width:68.51%"></span><span class="seg s1" style="width:26.05%"></span><span class="seg s2" style="width:4.10%"></span><span class="seg s3" style="width:1.34%"></span></div><ul class="legend"><li><i class="s0"></i><b><span class="odo"><span class="sr">1 944 kB</span><span aria-hidden="true"><span class="dg" style="--i:11;--k:0"><span class="ph">1</span><span class="st">0
+    <div class="stack reveal" role="img" aria-label="Koppkik: 1 990 190, Koppsax: 756 729, kod: 121 125, typsnitt: 38 844"><div class="segments"><span class="seg s0" style="width:68.46%"></span><span class="seg s1" style="width:26.03%"></span><span class="seg s2" style="width:4.17%"></span><span class="seg s3" style="width:1.34%"></span></div><ul class="legend"><li><i class="s0"></i><b><span class="odo"><span class="sr">1 944 kB</span><span aria-hidden="true"><span class="dg" style="--i:11;--k:0"><span class="ph">1</span><span class="st">0
 1
 2
 3
@@ -2841,7 +2841,7 @@
 6
 7
 8
-9</span></span> kB</span></span></b> Koppsax</li><li><i class="s2"></i><b><span class="odo"><span class="sr">116 kB</span><span aria-hidden="true"><span class="dg" style="--i:11;--k:0"><span class="ph">1</span><span class="st">0
+9</span></span> kB</span></span></b> Koppsax</li><li><i class="s2"></i><b><span class="odo"><span class="sr">118 kB</span><span aria-hidden="true"><span class="dg" style="--i:11;--k:0"><span class="ph">1</span><span class="st">0
 1
 2
 3
@@ -2879,7 +2879,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:16;--k:2"><span class="ph">6</span><span class="st">0
+9</span></span><span class="dg" style="--i:18;--k:2"><span class="ph">8</span><span class="st">0
 1
 2
 3
@@ -2937,11 +2937,11 @@
 7
 8
 9</span></span> kB</span></span></b> typsnitt</li></ul></div>
-    <p class="note">Komprimerat, 2 837 kB allt som behövs för att göra en kopp. Exempelfotona (902 kB) laddas bara när du klickar på dem.</p>
+    <p class="note">Komprimerat, 2 839 kB allt som behövs för att göra en kopp. Exempelfotona (902 kB) laddas bara när du klickar på dem, och rummet och bordet i 3D-vyn (109 kB) först när sidan har startat.</p>
     <h3 id="tokens">Vad det har kostat i tokens</h3>
-    <p>Varje anrop till en språkmodell bokförs med exakt de siffror leverantören skickade tillbaka, i en hashkedjad liggare som bara kan växa. Inget är uppskattat. Från 26 oktober 2026 till 29 oktober 2026 kl. 11:49:</p>
+    <p>Varje anrop till en språkmodell bokförs med exakt de siffror leverantören skickade tillbaka, i en hashkedjad liggare som bara kan växa. Inget är uppskattat. Från 26 oktober 2026 till 29 oktober 2026 kl. 12:21:</p>
     <div class="stats">
-      <div class="stat"><b><span class="odo"><span class="sr">2 287,2 milj.</span><span aria-hidden="true"><span class="dg" style="--i:12;--k:0"><span class="ph">2</span><span class="st">0
+      <div class="stat"><b><span class="odo"><span class="sr">2 310,4 milj.</span><span aria-hidden="true"><span class="dg" style="--i:12;--k:0"><span class="ph">2</span><span class="st">0
 1
 2
 3
@@ -2960,7 +2960,7 @@
 6
 7
 8
-9</span></span> <span class="dg" style="--i:12;--k:1"><span class="ph">2</span><span class="st">0
+9</span></span> <span class="dg" style="--i:13;--k:1"><span class="ph">3</span><span class="st">0
 1
 2
 3
@@ -2979,7 +2979,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:18;--k:2"><span class="ph">8</span><span class="st">0
+9</span></span><span class="dg" style="--i:11;--k:2"><span class="ph">1</span><span class="st">0
 1
 2
 3
@@ -2998,7 +2998,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:17;--k:3"><span class="ph">7</span><span class="st">0
+9</span></span><span class="dg" style="--i:10;--k:3"><span class="ph">0</span><span class="st">0
 1
 2
 3
@@ -3017,7 +3017,7 @@
 6
 7
 8
-9</span></span>,<span class="dg" style="--i:12;--k:4"><span class="ph">2</span><span class="st">0
+9</span></span>,<span class="dg" style="--i:14;--k:4"><span class="ph">4</span><span class="st">0
 1
 2
 3
@@ -3037,7 +3037,7 @@
 7
 8
 9</span></span> milj.</span></span></b><span>tokens totalt</span></div>
-      <div class="stat"><b><span class="odo"><span class="sr">7 882</span><span aria-hidden="true"><span class="dg" style="--i:17;--k:0"><span class="ph">7</span><span class="st">0
+      <div class="stat"><b><span class="odo"><span class="sr">7 920</span><span aria-hidden="true"><span class="dg" style="--i:17;--k:0"><span class="ph">7</span><span class="st">0
 1
 2
 3
@@ -3056,7 +3056,7 @@
 6
 7
 8
-9</span></span> <span class="dg" style="--i:18;--k:1"><span class="ph">8</span><span class="st">0
+9</span></span> <span class="dg" style="--i:19;--k:1"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -3075,7 +3075,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:18;--k:2"><span class="ph">8</span><span class="st">0
+9</span></span><span class="dg" style="--i:12;--k:2"><span class="ph">2</span><span class="st">0
 1
 2
 3
@@ -3094,7 +3094,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:12;--k:3"><span class="ph">2</span><span class="st">0
+9</span></span><span class="dg" style="--i:10;--k:3"><span class="ph">0</span><span class="st">0
 1
 2
 3
@@ -3115,7 +3115,7 @@
 8
 9</span></span></span></span></b><span>anrop</span></div>
     </div>
-    <div class="bars"><div class="bar reveal"><span class="label">Claude Opus 5.5<small>Skrev appen, träningen och den här sidan, 5 714 anrop</small></span><span class="track"><span class="fill" style="width:100.0%"></span></span><b><span class="odo"><span class="sr">2 275,7 milj.</span><span aria-hidden="true"><span class="dg" style="--i:12;--k:0"><span class="ph">2</span><span class="st">0
+    <div class="bars"><div class="bar reveal"><span class="label">Claude Opus 5.5<small>Skrev appen, träningen och den här sidan, 5 752 anrop</small></span><span class="track"><span class="fill" style="width:100.0%"></span></span><b><span class="odo"><span class="sr">2 299,0 milj.</span><span aria-hidden="true"><span class="dg" style="--i:12;--k:0"><span class="ph">2</span><span class="st">0
 1
 2
 3
@@ -3153,7 +3153,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:17;--k:2"><span class="ph">7</span><span class="st">0
+9</span></span><span class="dg" style="--i:19;--k:2"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -3172,7 +3172,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:15;--k:3"><span class="ph">5</span><span class="st">0
+9</span></span><span class="dg" style="--i:19;--k:3"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -3191,7 +3191,7 @@
 6
 7
 8
-9</span></span>,<span class="dg" style="--i:17;--k:4"><span class="ph">7</span><span class="st">0
+9</span></span>,<span class="dg" style="--i:10;--k:4"><span class="ph">0</span><span class="st">0
 1
 2
 3
@@ -3291,8 +3291,8 @@
     <p>Nästan allt Claude Opus 5.5 läser är samtalet hittills: varje anrop läser om det från en cache, vilket är snabbare och billigare än att läsa det på nytt. Det som faktiskt skrevs är en liten del.</p>
     <table>
       <tr><th scope="col">Slag</th><th scope="col">Tokens</th></tr>
-      <tr><th scope="row">Nytt in (frågor, filer, svar från verktyg)</th><td>22,8 milj.</td></tr>
-      <tr><th scope="row">Återläst ur cachen</th><td>2 247,5 milj.</td></tr>
+      <tr><th scope="row">Nytt in (frågor, filer, svar från verktyg)</th><td>23,1 milj.</td></tr>
+      <tr><th scope="row">Återläst ur cachen</th><td>2 270,4 milj.</td></tr>
       <tr><th scope="row">Skrivet (kod, text, verktygsanrop)</th><td>5,5 milj.</td></tr>
       <tr><th scope="row">– varav tänkande</th><td>2,0 milj.</td></tr>
     </table>
