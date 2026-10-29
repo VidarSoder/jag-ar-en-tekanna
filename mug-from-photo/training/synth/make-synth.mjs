@@ -8,7 +8,8 @@
 // skips scenes that have one, so a stopped pass carries on where it was. --step draws every
 // step-th seed only. A batch that takes over two minutes (a scene the renderer hangs on) is
 // written to data/synth/stuck.json and the run stops: run again (supervise.py does), and those
-// seeds are left out.
+// seeds are left out. So are scenes whose mask no longer redraws the same (--handles-only), so
+// a restart does not draw them again.
 //
 //   node mug-from-photo/training/synth/make-synth.mjs [--count 2000] [--start 0] [--step 1] [--size 384] [--handles-only]
 
@@ -91,7 +92,7 @@ const name = (seed) => `s${String(seed).padStart(6, "0")}`;
     const seeds = todo.slice(at, at + BATCH);
     const drawn = await Promise.race([evaluate(`batch(${JSON.stringify(seeds)}, ${SIZE})`), new Promise((done) => setTimeout(() => done(null), 120000))]);
     if (!drawn) {
-      writeFileSync(STUCK, JSON.stringify([...stuck, ...seeds]) + "\n");
+      writeFileSync(STUCK, JSON.stringify([...new Set([...stuck, ...seeds])]) + "\n");
       console.log(`\nseeds ${seeds[0]}-${seeds.at(-1)} hung the renderer: left out from now on (${STUCK})`);
       process.exit(3);
     }
@@ -101,7 +102,7 @@ const name = (seed) => `s${String(seed).padStart(6, "0")}`;
       if (HANDLES_ONLY) {
         // Only when the redrawn mask is the one on disk, or nearly (counted by ImageMagick).
         const was = join(OUT, "masks", `${id}.png`), redrawn = Buffer.from(s.png, "base64");
-        if (!readFileSync(was).equals(redrawn) && !nearlySame(was, redrawn)) { differ++; continue; }
+        if (!readFileSync(was).equals(redrawn) && !nearlySame(was, redrawn)) { differ++; stuck.add(s.seed); continue; }
         writeFileSync(join(OUT, "handles", `${id}.png`), Buffer.from(s.handlePng, "base64"));
         continue;
       }
@@ -110,6 +111,7 @@ const name = (seed) => `s${String(seed).padStart(6, "0")}`;
       writeFileSync(join(OUT, "handles", `${id}.png`), Buffer.from(s.handlePng, "base64"));
       appendFileSync(join(OUT, "scenes.jsonl"), JSON.stringify({ id, ...s.meta }) + "\n");
     }
+    if (HANDLES_ONLY) writeFileSync(STUCK, JSON.stringify([...stuck]) + "\n");
     const done = at + seeds.length, rate = done / ((Date.now() - started) / 1000);
     process.stdout.write(`\r${done}/${todo.length}  ${rate.toFixed(1)}/s  `);
   }
