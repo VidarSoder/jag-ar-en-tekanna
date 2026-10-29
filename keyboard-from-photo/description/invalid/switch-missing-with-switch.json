@@ -1,0 +1,25 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:60_iso"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "B00",
+   "state": "switch-missing",
+   "switch": {
+    "stemColour": "#ff0000"
+   }
+  }
+ ],
+ "notes": "Must be rejected: a key whose switch is missing carries no switch."
+}

@@ -49,7 +49,54 @@
  },
  "switches": {
   "family": "membrane",
-  "feel": "tactile"
+  "feel": "tactile",
+  "mechanism": "rubber-dome-membrane"
+ },
+ "internals": {
+  "mechanism": "rubber-dome-membrane",
+  "stack": [
+   {
+    "kind": "bottom-case",
+    "material": "plastic",
+    "colour": "#141414"
+   },
+   {
+    "kind": "membrane",
+    "material": "pet",
+    "part": "bottom circuit sheet"
+   },
+   {
+    "kind": "spacer",
+    "material": "pet",
+    "part": "spacer sheet, a hole per key"
+   },
+   {
+    "kind": "membrane",
+    "material": "pet",
+    "part": "top circuit sheet"
+   },
+   {
+    "kind": "dome-sheet",
+    "material": "silicone",
+    "part": "one sheet of rubber domes"
+   },
+   {
+    "kind": "top-case",
+    "material": "plastic",
+    "colour": "#141414",
+    "part": "frame with a stem guide per key; wire stabilizers under wide keys"
+   },
+   {
+    "kind": "keycaps"
+   }
+  ],
+  "plate": {
+   "material": "none",
+   "cutout": "none"
+  },
+  "stabilizers": {
+   "type": "wire-in-frame"
+  }
  },
  "case": {
   "material": "plastic",
@@ -130,6 +177,37 @@
   "/features/connector/offset": {
    "source": "assumed",
    "confidence": 0.3
+  },
+  "/switches/mechanism": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/Logitech_K120",
+   "note": "rubber dome over membrane"
+  },
+  "/internals/mechanism": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/Logitech_K120"
+  },
+  "/internals/stack": {
+   "source": "spec",
+   "ref": "https://techenclave.com/t/teardown-a-closer-look-inside-logitechs-cheapest-keyboard/437011",
+   "note": "a teardown (measured by others, not a maker's spec): bottom case, three membrane sheets, a silicone dome sheet, the top frame, keycaps; no metal plate. Sheet roles from deskthority's Membrane keyboard page. Thicknesses are left to the build (rubber-dome-membrane)."
+  },
+  "/internals/stack/0/colour": {
+   "source": "assumed",
+   "note": "same as the case"
+  },
+  "/internals/stack/5/colour": {
+   "source": "seen"
+  },
+  "/internals/plate": {
+   "source": "spec",
+   "ref": "https://techenclave.com/t/teardown-a-closer-look-inside-logitechs-cheapest-keyboard/437011",
+   "note": "no metal plate"
+  },
+  "/internals/stabilizers": {
+   "source": "spec",
+   "ref": "https://techenclave.com/t/teardown-a-closer-look-inside-logitechs-cheapest-keyboard/437011",
+   "note": "metal wire stabilizers under wide keys, held in the top frame"
   }
  },
  "notes": "Weight left null: sources disagree (deskthority 460 g; a Logitech-style listing and retailers 550 g, https://botland.com.pl/en/usb-keyboard/16777-keyboard-usb-logitech-k120-5099206021334.html)."

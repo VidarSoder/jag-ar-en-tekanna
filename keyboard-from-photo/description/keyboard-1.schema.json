@@ -58,6 +58,7 @@
     },
     "keycaps": { "$ref": "#/$defs/keycaps" },
     "switches": { "$ref": "#/$defs/switch" },
+    "internals": { "$ref": "#/$defs/internals" },
     "case": { "$ref": "#/$defs/case" },
     "features": { "$ref": "#/$defs/features" },
     "approximations": {
@@ -67,7 +68,7 @@
       "items": {
         "type": "string",
         "enum": ["freeform-surface", "artisan-keycaps", "printed-artwork", "flexible-shape", "visible-internals", "cable-routing", "wear", "other"],
-        "description": "freeform-surface: a case or cap surface beyond outline polygon + side profile + key surfaces, with no geometryRef (the exact bowl of a Kinesis Advantage, a sculpted wooden case). artisan-keycaps: sculpted one-off caps with no geometryRef. printed-artwork: images on caps or case (novelties, dye-sub art) beyond colours. flexible-shape: the momentary shape of a roll-up or fabric keyboard. visible-internals: PCB, plate or switch housings seen through a clear or open case. cable-routing: how cables lie. wear: shine, worn legends, yellowing gradients, cracks. other: see notes."
+        "description": "freeform-surface: a case or cap surface beyond outline polygon + side profile + key surfaces, with no geometryRef (the exact bowl of a Kinesis Advantage, a sculpted wooden case). artisan-keycaps: sculpted one-off caps with no geometryRef. printed-artwork: images on caps or case (novelties, dye-sub art) beyond colours. flexible-shape: the momentary shape of a roll-up or fabric keyboard. visible-internals: internals seen through a clear or open case that `internals` cannot say (wiring, parts on the PCB, a battery's shape); the layers, plate, PCB, stabilizers and switch housings themselves now have fields. cable-routing: how cables lie. wear: shine, worn legends, yellowing gradients, cracks. other: see notes."
       }
     },
     "provenanceDefault": {
@@ -419,7 +420,7 @@
         "ref": {
           "type": "string",
           "pattern": "^(qmk|kle|via|zmk|catalog|ergogen):[^\\s]+$",
-          "description": "A named layout the builder can expand to a key array, prefixed by its namespace. qmk:<community layout id> from qmk_firmware/layouts/default (e.g. 'qmk:75_iso', 'qmk:tkl_iso', 'qmk:60_hhkb', 'qmk:split_3x6_3', 'qmk:fullsize_iso', 'qmk:ortho_4x12'); qmk:keyboards/<path>:<LAYOUT_name> for a board's own layout; kle:<gist id or URL> (KLE presets: kle:preset/<name> from keyboard-layout-editor's layouts.json); via:<definition URL>; zmk:<board path>; catalog:<layout id> for a layout our own library must hold; ergogen:<config URL>."
+          "description": "A named layout the builder can expand to a key array, prefixed by its namespace. qmk:<community layout id> from qmk_firmware/layouts/default (e.g. 'qmk:75_iso', 'qmk:tkl_iso', 'qmk:60_hhkb', 'qmk:split_3x6_3', 'qmk:fullsize_iso', 'qmk:ortho_4x12'); qmk:keyboards/<path>:<LAYOUT_name> for a board's own layout; kle:<gist id or URL> (KLE presets: kle:preset/<name> from keyboard-layout-editor's layouts.json); via:<definition URL>; zmk:<board path>; catalog:<layout id> for a layout our own library must hold; ergogen:<config URL>. The ref (and the language's legend table) gives defaults only: keys[] records the caps actually on the board, and any key value filled in from the ref or the legend table rather than read off the photo is provenance 'assumed', with a note."
         },
         "pitchMm": {
           "type": "object",
@@ -480,7 +481,7 @@
     "key": {
       "type": "object",
       "additionalProperties": false,
-      "description": "One key. 2D geometry: an axis-aligned rectangle (x, y, w, h) in u from the top-left of the layout frame, optionally joined by a second rectangle (x2, y2, w2, h2, relative to x, y) for ISO Enter, big-ass Enter and stepped keys, or replaced by a named `shape` or a `polygon`, then rotated by r degrees about (rx, ry). Same semantics as kle-serial's Key and QMK info.json, so both convert without loss. 3D: body, cluster and pose (see the top-level description). Every other field overrides the board-wide value for this key only.",
+      "description": "One key. 2D geometry: an axis-aligned rectangle (x, y, w, h) in u from the top-left of the layout frame, optionally joined by a second rectangle (x2, y2, w2, h2, relative to x, y) for ISO Enter, big-ass Enter and stepped keys, or replaced by a named `shape` or a `polygon`, then rotated by r degrees about (rx, ry). Same semantics as kle-serial's Key and QMK info.json, so both convert without loss. 3D: body, cluster and pose (see the top-level description). Every other field overrides the board-wide value for this key only. A key is described as it physically is in the photo: `state` says whether its cap and switch are there, and legend, colour, profile and material describe the cap actually on it, never what the standard layout says belongs there (a moved, recoloured, blank or foreign-layout cap is recorded as it is, with `capSwap` saying where it came from when known). Values read off the photo are provenance 'seen'; values filled from layout.ref or the legend table are 'assumed'.",
       "anyOf": [
         { "required": ["x", "y"] },
         { "required": ["pose"] },
@@ -525,6 +526,30 @@
           "description": "For kind multiway: the directions the key registers.",
           "items": { "type": "string", "enum": ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west", "press", "pull", "in", "out"] }
         },
+        "state": {
+          "type": "string",
+          "enum": ["complete", "cap-missing", "switch-missing", "empty", "unknown"],
+          "default": "complete",
+          "description": "What is physically there, as the photo shows it. complete (default): a cap on its switch. cap-missing: the cap is pulled and the switch shows (MX stem and housing, Topre slider, a scissor and dome over the membrane, a buckling spring in its barrel; the builder draws it from mechanisms.json capOff). switch-missing: the switch is gone too: an empty plate cutout with the hot-swap socket or solder pads below, or a bare spot on the membrane of a non-mechanical board (mechanisms.json switchOff). empty: no key at this position at all (a blocker, an unused slot), drawn as nothing. unknown: hidden (under a hand, out of frame): drawn as complete, marked not seen, never scored. Read from the photo, so provenance 'seen'; a reader learns to detect missing caps. A key with state cap-missing, switch-missing or empty carries no cap fields (legend, profile, capSwap ...); switch-missing and empty carry no switch."
+        },
+        "capSwap": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The cap on this key is not the one the board's set puts here: moved from another position (Q and W swapped, WASD caps elsewhere), from another set (an accent Esc, an artisan, a mismatched replacement), from another layout or language (an ANSI cap on an ISO board, an English cap on a Swedish board), or a blank. The cap's own legend, colour, profile and material go in this key's ordinary per-key fields (legend, colour, profile, profileRow, material); capSwap only says where the cap came from. Scoring compares per key, so a swapped cap drawn as the default counts as a miss.",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": ["moved", "other-set", "other-layout", "other-language", "blank", "artisan", "unknown"],
+              "description": "moved: a cap of this set from another position on this board. other-set: from another keycap set (accent Esc, mismatched replacement). other-layout: made for another physical layout (ANSI cap on ISO). other-language: the same position's cap from another language's set (English cap on a Swedish board). blank: a cap with no legend where the set has one. artisan: a one-off art cap."
+            },
+            "fromIso": { "type": "string", "pattern": "^[A-EKZ][0-9]{2}$", "description": "The ISO/IEC 9995 position the cap was made for, when known (W's cap on Q's switch: 'D02')." },
+            "fromLanguage": { "$ref": "#/$defs/language", "description": "The legend language the cap was made for, when it differs from the board's." },
+            "fromStandard": { "type": "string", "enum": ["ansi", "iso", "jis", "abnt2", "ks", "other", "unknown"], "description": "The physical layout the cap was made for, when it differs." },
+            "set": { "type": "string", "description": "The cap's set or maker when known, free text (e.g. 'GMK Laser accent', 'Keychron OSA')." },
+            "note": { "type": "string" }
+          }
+        },
+        "pressed": { "type": "boolean", "description": "True when the key is held down in the photo (a finger or object on it); the builder draws it at its bottom-out depth. Default false." },
         "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Optional stable name for the key, e.g. 'touch-id', 'esc'." },
         "at": { "$ref": "#/$defs/point", "description": "Patch mode only: the [x, y] (u) of the key in the expanded layout.ref that this entry changes." },
         "remove": { "type": "boolean", "description": "Patch mode only: delete the matched key." },
@@ -595,13 +620,29 @@
       },
       "allOf": [
         { "if": { "required": ["shape"], "properties": { "shape": { "const": "polygon" } } }, "then": { "required": ["polygon"] } },
-        { "if": { "required": ["kind"], "properties": { "kind": { "const": "multiway" } } }, "then": { "required": ["ways"] } }
+        { "if": { "required": ["kind"], "properties": { "kind": { "const": "multiway" } } }, "then": { "required": ["ways"] } },
+        {
+          "if": { "required": ["state"], "properties": { "state": { "enum": ["cap-missing", "switch-missing", "empty"] } } },
+          "then": {
+            "not": {
+              "anyOf": [
+                { "required": ["capSwap"] }, { "required": ["legend"] }, { "required": ["profile"] }, { "required": ["profileRow"] },
+                { "required": ["capHeightMm"] }, { "required": ["homing"] }, { "required": ["material"] }, { "required": ["construction"] },
+                { "required": ["geometryRef"] }, { "required": ["display"] }
+              ]
+            }
+          }
+        },
+        {
+          "if": { "required": ["state"], "properties": { "state": { "enum": ["switch-missing", "empty"] } } },
+          "then": { "not": { "required": ["switch"] } }
+        }
       ]
     },
     "legend": {
       "type": "object",
       "additionalProperties": false,
-      "description": "What is printed on or by the key. The short fields cover the usual cases: main (unshifted or only glyph), shift (top-left), altgr (bottom-right, third level), altgrShift (top-right, fourth level), front (side-printed), extra (more glyphs, e.g. combined Nordic caps). glyphs[] says anything else: any of KLE's 12 positions, other faces, legends printed on the case beside the key, several scripts, icons. Empty string = no legend there.",
+      "description": "What is printed on or by the cap actually on this key, as read off the photo (not the layout's default for the position: a moved or foreign cap keeps its own legend). The short fields cover the usual cases: main (unshifted or only glyph), shift (top-left), altgr (bottom-right, third level), altgrShift (top-right, fourth level), front (side-printed), extra (more glyphs, e.g. combined Nordic caps). glyphs[] says anything else: any of KLE's 12 positions, other faces, legends printed on the case beside the key, several scripts, icons. Empty string = no legend there.",
       "properties": {
         "main": { "type": "string", "maxLength": 40, "description": "Primary legend (lower or only glyph)." },
         "shift": { "type": "string", "maxLength": 40, "description": "Shifted legend (upper-left)." },
@@ -807,7 +848,7 @@
     "switch": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Key switches (board-wide in `switches`, per key in keys[].switch). Almost never visible in a normal photo; family is inferable from height class, case and product; feel and name come from specs. Expect provenance 'spec' or 'assumed'.",
+      "description": "Key switches (board-wide in `switches`, per key in keys[].switch). Almost never visible in a normal photo; family is inferable from height class, case and product; feel and name come from specs (provenance spec or assumed). Stem and housing colours and the LED are seen only with caps off, through clear housings or on floating boards. `mechanism` points at the switch's dimensions in mechanisms.json.",
       "properties": {
         "family": {
           "type": "string",
@@ -822,7 +863,113 @@
         "analog": { "type": ["boolean", "null"], "description": "True when the switch reports how far it is pressed (Hall effect, analog optical)." },
         "name": { "type": ["string", "null"], "description": "Switch model as specified, e.g. 'Gateron G Pro Brown', 'Topre 45 g', 'Lekker L60'." },
         "hotswap": { "type": ["boolean", "null"], "description": "Spec-only: switches can be changed without soldering." },
-        "travelMm": { "type": ["number", "null"], "minimum": 0, "maximum": 20, "description": "Spec-only total travel in mm, if published." }
+        "travelMm": { "type": ["number", "null"], "minimum": 0, "maximum": 20, "description": "Spec-only total travel in mm, if published." },
+        "mechanism": { "$ref": "#/$defs/mechanismRef", "description": "The switch's entry in mechanisms.json (its dimensions, stem, what it looks like with the cap off), when it is known or differs from internals.mechanism (G915 media buttons, a mixed build)." },
+        "housingTopColour": { "$ref": "#/$defs/colour", "description": "Top housing colour. Seen on floating-key boards from the side and with caps off; else spec." },
+        "housingBottomColour": { "$ref": "#/$defs/colour", "description": "Bottom housing colour, when seen (clear cases, caps off on a floating board) or spec." },
+        "stemColour": { "$ref": "#/$defs/colour", "description": "Stem colour: seen when the cap is off (the usual tell of a switch model: red, brown, blue ...)." },
+        "light": {
+          "type": "string",
+          "enum": ["north", "south", "none", "unknown"],
+          "description": "Where the switch's LED shines from, relative to the stem: north (away from the typist, the usual RGB layout) or south (towards the typist, for shine-through side legends and Cherry-profile clearance), or none. Seen with caps off or through translucent caps."
+        }
+      }
+    },
+    "mechanismRef": {
+      "type": "string",
+      "pattern": "^(unknown|[a-z0-9]+(-[a-z0-9]+)*)$",
+      "description": "A key of `mechanisms` in mechanisms.json (e.g. 'cherry-mx', 'kailh-choc-v1', 'topre', 'ibm-model-m', 'rubber-dome-membrane', 'apple-magic-keyboard-scissor'), or 'unknown'. validate.py checks it resolves."
+    },
+    "layerKind": {
+      "type": "string",
+      "enum": ["bottom-case", "top-case", "weight", "foam", "plate-foam", "gasket", "pcb", "socket-layer", "plate", "switch-layer", "stabilizers", "backplate", "barrel-plate", "membrane", "spacer", "dome-sheet", "spring-layer", "scissor-layer", "butterfly-layer", "pad-card", "backlight", "battery", "keycaps", "other"],
+      "description": "A layer of the build. bottom-case, top-case: the case pieces. weight: a separate case weight. foam: case foam under the PCB; plate-foam: between plate and PCB. gasket: gasket strips. pcb: the circuit board; socket-layer: hot-swap sockets on its underside. plate: the switch plate. switch-layer: the switches. stabilizers. backplate: a metal back plate (membrane, scissor, Model M). barrel-plate: the Model M's plastic barrel frame. membrane: membrane circuit sheets; spacer: a spacer sheet. dome-sheet: rubber or metal domes. spring-layer: Topre's conical springs. scissor-layer, butterfly-layer: laptop key mechanisms. pad-card: a capacitive pad PCB (Model F, beam spring). backlight: a light guide or diffuser. battery. keycaps. Shared with mechanisms.schema.json."
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "description": "One layer of a body's internal stack.",
+      "properties": {
+        "kind": { "$ref": "#/$defs/layerKind" },
+        "body": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "The body it is in; default 'main'." },
+        "material": {
+          "type": "string",
+          "enum": ["steel", "stainless-steel", "aluminium", "brass", "copper", "fr4", "polycarbonate", "pom", "abs", "pbt", "nylon", "pet", "silicone", "rubber", "poron", "polyethylene-foam", "eva-foam", "carbon-fibre", "glass", "pcb", "plastic", "other", "unknown"],
+          "description": "fr4: glass-epoxy board (PCBs, FR4 plates). pet: polyester film (membrane sheets, Mylar). poron, polyethylene-foam, eva-foam: case and plate foams. plastic: unspecified moulded plastic."
+        },
+        "colour": { "$ref": "#/$defs/colour" },
+        "thicknessMm": { "$ref": "#/$defs/mmOrNull" },
+        "zMm": { "$ref": "#/$defs/offsetMm", "description": "Height of the layer's bottom face in the internals frame: z = 0 at the PCB's top face on switch boards, at the top of the layer carrying the membrane on membrane, scissor and butterfly stacks (mechanisms.json frame)." },
+        "part": { "type": "string", "description": "Free text, e.g. 'spacer sheet with a hole per key'." }
+      }
+    },
+    "internals": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How the keyboard is built inside, so the builder can model it and animate it assembling part by part, as it really is: case, foam, PCB, plate, switches, stabilizers, keycaps; or back plate, membrane, dome sheet, scissors. Optional: without it (or with mechanism 'unknown') the builder resolves everything through mechanisms.json defaults.chain (catalogue spec, the description's own values, visible cues, the board's form, a global default) and never fails; values it fills that way are provenance 'assumed' with a note naming the default used, and `resolution` records which step answered. What a reader can predict from a photo: the mechanism family from visible cues (floating keys, caps off, chiclet caps in a frame, a rubber-dome office look, the brand), switch and stem colours when caps are off, plate colour on floating boards. What it looks up: the stack, plate material, PCB, sockets and stabilizer type come from the catalogue when the model is identified, else from the mechanism's typical build. Per-switch details (stem and housing colours, light) live in `switches` and keys[].switch.",
+      "properties": {
+        "mechanism": { "$ref": "#/$defs/mechanismRef", "description": "How the keys are built: a key of mechanisms.json `mechanisms`, or 'unknown'." },
+        "resolution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["step"],
+          "description": "Written when internals were filled from mechanisms.json defaults: which step of the chain answered and which build it used.",
+          "properties": {
+            "step": { "type": "string", "enum": ["catalogue", "description", "cues", "form", "global"] },
+            "build": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "A key of defaults.builds." },
+            "note": { "type": "string" }
+          }
+        },
+        "stack": {
+          "type": "array",
+          "maxItems": 64,
+          "description": "The layers of each body from the bottom up (bottom case, foam, PCB, sockets, plate, switches, keycaps, top case ...). Thickness and z may be null: the mechanism's build fills them.",
+          "items": { "$ref": "#/$defs/layer" }
+        },
+        "plate": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The switch plate. Seen on floating-key boards (colour, finish) and with caps off; material and thickness otherwise spec.",
+          "properties": {
+            "material": { "type": "string", "enum": ["steel", "stainless-steel", "aluminium", "brass", "copper", "fr4", "polycarbonate", "pom", "carbon-fibre", "abs", "none", "other", "unknown"], "description": "none: no plate (PCB-mount switches, membrane boards)." },
+            "colour": { "$ref": "#/$defs/colour" },
+            "finish": { "type": "string", "enum": ["anodised", "e-coated", "powder-coated", "painted", "plated", "raw", "unknown"] },
+            "thicknessMm": { "$ref": "#/$defs/mmOrNull" },
+            "cutout": { "type": "string", "enum": ["mx", "mx-alps", "alps", "choc-v1", "choc-v2", "mx-low-profile", "topre", "universal", "none", "other", "unknown"], "description": "The switch cutout style (mechanisms.json gives each's size)." },
+            "flexCuts": { "type": ["boolean", "null"], "description": "Slots cut into the plate between keys for flex." },
+            "half": { "type": ["boolean", "null"], "description": "A half plate (only under the alphas)." }
+          }
+        },
+        "pcb": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The circuit board, or for membrane boards nothing (leave out).",
+          "properties": {
+            "colour": { "$ref": "#/$defs/colour", "description": "Solder-mask colour, when seen (caps and switches off, clear cases) or spec." },
+            "thicknessMm": { "$ref": "#/$defs/mmOrNull" },
+            "switchMount": { "type": "string", "enum": ["soldered", "hotswap", "mixed", "unknown"], "description": "How switches attach. hotswap: sockets (see socket)." },
+            "socket": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "A key of mechanisms.json `sockets` (kailh-mx-hotswap, kailh-choc-hotswap)." },
+            "sensing": { "type": "string", "enum": ["contact", "hall-effect", "optical", "capacitive", "inductive", "unknown"], "description": "What the PCB senses: metal contacts, Hall sensors, light gates, capacitive pads (Topre, Model F)." }
+          }
+        },
+        "stabilizers": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The stabilizers under wide keys.",
+          "properties": {
+            "type": { "type": "string", "enum": ["cherry-plate-mount", "cherry-pcb-clip", "cherry-pcb-screw-in", "costar", "alps", "topre", "wire-in-frame", "none", "unknown"], "description": "A key of mechanisms.json stabilizers.types, or none/unknown." },
+            "keys": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^([A-EKZ][0-9]{2}|[a-z0-9]+(-[a-z0-9]+)*)$" },
+              "description": "Which keys have one, by ISO position or key id. Default: every key 2u or more wide or tall (mechanisms.json stabilizers.spacingMm)."
+            },
+            "housingColour": { "$ref": "#/$defs/colour" },
+            "wireColour": { "$ref": "#/$defs/colour" }
+          }
+        },
+        "notes": { "type": "string" }
       }
     },
     "geometryRef": {

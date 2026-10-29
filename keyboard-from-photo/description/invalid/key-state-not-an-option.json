@@ -1,0 +1,22 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:60_iso"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "D01",
+   "state": "missing"
+  }
+ ],
+ "notes": "Must be rejected: 'missing' is not a state; say cap-missing or switch-missing."
+}

@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "keyboard-from-photo/description/mechanisms.schema.json",
+  "title": "keyboard mechanisms table",
+  "description": "The shape of mechanisms.json: how each keyboard mechanism is built, every number with its basis and source. validate.py also checks what a schema cannot: every source id resolves, every number's source is listed, every fallbackBuild, sameAs and variantOf resolves, and every mechanism (or what it inherits from) says what a key looks like with its cap off.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["about", "frame", "sources", "mechanisms", "stabilizers", "sockets", "plates", "defaults", "gaps"],
+  "properties": {
+    "about": { "type": "string" },
+    "frame": { "type": "string" },
+    "sources": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "title", "kind"],
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "title": { "type": "string" },
+          "kind": { "enum": ["datasheet", "standard", "measured-by-others", "secondary"] }
+        }
+      }
+    },
+    "mechanisms": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "additionalProperties": { "$ref": "#/$defs/mechanism" }
+    },
+    "stabilizers": { "type": "object" },
+    "sockets": { "type": "object" },
+    "plates": { "type": "object" },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["about", "chain", "builds"],
+      "properties": {
+        "about": { "type": "string" },
+        "chain": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["step", "rule"],
+            "properties": {
+              "step": { "enum": ["catalogue", "description", "cues", "form", "global"] },
+              "rule": { "type": "string" },
+              "build": { "type": "string" },
+              "rules": { "type": "array" }
+            }
+          }
+        },
+        "builds": {
+          "type": "object",
+          "required": ["global"],
+          "additionalProperties": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string" },
+              "mechanism": { "type": "string" },
+              "sameAs": { "type": "string" },
+              "layers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["kind"],
+                  "properties": { "kind": { "$ref": "#/$defs/layerKind" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mechanism", "what", "why"],
+        "properties": { "mechanism": { "type": "string" }, "what": { "type": "string" }, "why": { "type": "string" } }
+      }
+    }
+  },
+  "$defs": {
+    "layerKind": {
+      "enum": ["bottom-case", "top-case", "weight", "foam", "plate-foam", "gasket", "pcb", "socket-layer", "plate", "switch-layer", "stabilizers", "backplate", "barrel-plate", "membrane", "spacer", "dome-sheet", "spring-layer", "scissor-layer", "butterfly-layer", "pad-card", "backlight", "battery", "keycaps", "other"],
+      "description": "Shared with keyboard-1.schema.json $defs/layerKind."
+    },
+    "number": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "basis"],
+      "description": "A sourced number. value may be a list for coordinates and ranges.",
+      "properties": {
+        "value": { "type": ["number", "array", "null"] },
+        "unit": { "type": "string" },
+        "basis": { "enum": ["datasheet", "patent", "standard", "measured-by-others", "secondary", "derived", "approximation", "unknown"] },
+        "source": { "type": "string" },
+        "tol": { "type": "string" },
+        "quote": { "type": "string" },
+        "note": { "type": "string" },
+        "from": { "type": "array", "items": { "type": "string" } },
+        "gap": { "type": "string" }
+      },
+      "allOf": [
+        { "if": { "properties": { "basis": { "const": "unknown" } } }, "then": { "required": ["gap"], "properties": { "value": { "type": "null" } } } },
+        { "if": { "properties": { "basis": { "enum": ["datasheet", "patent", "standard", "measured-by-others", "secondary"] } } }, "then": { "required": ["source"], "properties": { "value": { "type": ["number", "array"] } } } },
+        { "if": { "properties": { "basis": { "const": "derived" } } }, "then": { "required": ["from", "note"] } },
+        { "if": { "properties": { "basis": { "const": "approximation" } } }, "then": { "required": ["note"] } }
+      ]
+    },
+    "capOff": {
+      "description": "What a key of this mechanism looks like with its cap pulled (state cap-missing), so the builder can draw it.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["visible", "description", "source"],
+          "properties": {
+            "visible": { "type": "array", "minItems": 1, "items": { "enum": ["stem", "top-housing", "plate", "barrel", "spring", "dome", "membrane", "scissor", "butterfly"] } },
+            "description": { "type": "string" },
+            "source": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sameAs", "note"],
+          "properties": { "sameAs": { "type": "string" }, "note": { "type": "string" } }
+        }
+      ]
+    },
+    "mechanism": {
+      "type": "object",
+      "required": ["name", "family", "kind", "fallbackBuild"],
+      "properties": {
+        "name": { "type": "string" },
+        "family": {
+          "enum": ["mx", "hall-effect", "optical", "inductive", "topre", "ec", "alps", "buckling-spring", "beam-spring", "foam-and-foil", "reed", "choc-v1", "choc-v2", "gl", "low-profile-mx", "membrane", "flat-membrane", "scissor", "butterfly", "capacitive-touch", "multiway", "lever", "other"],
+          "description": "keyboard/1 switch.family."
+        },
+        "kind": { "enum": ["discrete-switch", "dome-sheet-switch", "barrel-plate-switch", "membrane-stack"] },
+        "variantOf": { "type": "string" },
+        "differs": { "type": "string" },
+        "mount": { "type": "array", "items": { "enum": ["plate", "pcb"] } },
+        "switch": { "type": "object" },
+        "layers": { "type": "object" },
+        "case": { "type": "object" },
+        "stack": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind"],
+            "properties": { "kind": { "$ref": "#/$defs/layerKind" } }
+          }
+        },
+        "stackSource": { "type": "string" },
+        "materials": { "type": "array" },
+        "capOff": { "$ref": "#/$defs/capOff" },
+        "switchOff": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["description", "source"],
+          "properties": { "description": { "type": "string" }, "source": { "type": "string" } }
+        },
+        "fallbackBuild": { "type": "string" }
+      },
+      "anyOf": [{ "required": ["capOff"] }, { "required": ["variantOf"] }]
+    }
+  }
+}

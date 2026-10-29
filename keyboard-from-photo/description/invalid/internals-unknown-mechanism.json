@@ -1,0 +1,18 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:60_iso"
+ },
+ "internals": {
+  "mechanism": "cherry-mz"
+ },
+ "notes": "Must be rejected: cross-field: the mechanism is not in mechanisms.json."
+}

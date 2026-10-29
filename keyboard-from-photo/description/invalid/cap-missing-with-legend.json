@@ -1,0 +1,25 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:60_iso"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "D01",
+   "state": "cap-missing",
+   "legend": {
+    "main": "Q"
+   }
+  }
+ ],
+ "notes": "Must be rejected: a key whose cap is missing has no legend (it would draw a cap that is not there)."
+}

@@ -817,7 +817,68 @@
   "family": "mx",
   "feel": "tactile",
   "name": "Gateron G Pro Brown",
-  "hotswap": true
+  "hotswap": true,
+  "mechanism": "gateron-ks-9",
+  "light": "south"
+ },
+ "internals": {
+  "mechanism": "gateron-ks-9",
+  "stack": [
+   {
+    "kind": "bottom-case",
+    "material": "aluminium"
+   },
+   {
+    "kind": "foam",
+    "part": "sound-absorbing case foam"
+   },
+   {
+    "kind": "socket-layer",
+    "part": "hot-swap sockets on the PCB's underside"
+   },
+   {
+    "kind": "pcb"
+   },
+   {
+    "kind": "plate",
+    "material": "steel"
+   },
+   {
+    "kind": "gasket",
+    "part": "gaskets between the plate and the case"
+   },
+   {
+    "kind": "switch-layer"
+   },
+   {
+    "kind": "stabilizers"
+   },
+   {
+    "kind": "keycaps"
+   },
+   {
+    "kind": "top-case",
+    "material": "aluminium"
+   }
+  ],
+  "plate": {
+   "material": "steel",
+   "cutout": "mx",
+   "thicknessMm": null
+  },
+  "pcb": {
+   "thicknessMm": null,
+   "switchMount": "hotswap",
+   "sensing": "contact"
+  },
+  "stabilizers": {
+   "type": "cherry-pcb-screw-in",
+   "keys": [
+    "E14",
+    "C13",
+    "A03"
+   ]
+  }
  },
  "case": {
   "material": "aluminium",
@@ -922,6 +983,63 @@
    "source": "assumed",
    "confidence": 0.5,
    "note": "the Q1 Max page says the feet are 2.4 mm high and the angle is 5.2 degrees; not checked for the Q1 V2"
+  },
+  "/switches/mechanism": {
+   "source": "inferred",
+   "confidence": 0.6,
+   "note": "Gateron G Pro (spec) -> mechanisms.json gateron-ks-9, the drawing of the G Pro 3.0; the Q1's G Pro is assumed to share its housing"
+  },
+  "/switches/light": {
+   "source": "spec",
+   "ref": "https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard-iso-layout-collection",
+   "note": "'South-facing RGB LED'"
+  },
+  "/internals/mechanism": {
+   "source": "inferred",
+   "confidence": 0.6,
+   "note": "as /switches/mechanism"
+  },
+  "/internals/stack": {
+   "source": "assumed",
+   "confidence": 0.5,
+   "note": "Layer order of a gasket-mounted hot-swap board (mechanisms.json mx-plate-pcb, plus foam and gaskets); case material, plate, gasket mount and foam are spec (see below), the foam's place is assumed. Thicknesses are left to the build."
+  },
+  "/internals/stack/1": {
+   "source": "spec",
+   "ref": "https://keychron.com.au/blogs/archived/keychron-q1-comes-with-south-facing-rgb-screw-in-stabilizers-and-sound-absorbing-foams-1",
+   "note": "Keychron: 'Keychron Q1 comes with south-facing RGB, Screw-in stabilizers, and sound absorbing foams'; where the foam sits is not said"
+  },
+  "/internals/stack/5": {
+   "source": "spec",
+   "ref": "https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard-iso-layout-collection",
+   "note": "'gasket mount'"
+  },
+  "/internals/plate/material": {
+   "source": "spec",
+   "ref": "https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard-iso-layout-collection",
+   "note": "'Steel plate'"
+  },
+  "/internals/plate/cutout": {
+   "source": "inferred",
+   "note": "MX-style switches"
+  },
+  "/internals/pcb/switchMount": {
+   "source": "spec",
+   "ref": "https://www.keychron.com/products/keychron-q1-qmk-custom-mechanical-keyboard-iso-layout-collection",
+   "note": "hot-swappable"
+  },
+  "/internals/pcb/sensing": {
+   "source": "inferred",
+   "note": "mechanical contact switches"
+  },
+  "/internals/stabilizers/type": {
+   "source": "spec",
+   "ref": "https://keychron.com.au/blogs/archived/keychron-q1-comes-with-south-facing-rgb-screw-in-stabilizers-and-sound-absorbing-foams-1",
+   "note": "'Screw-in stabilizers'"
+  },
+  "/internals/stabilizers/keys": {
+   "source": "inferred",
+   "note": "the keys 2u or more wide or tall: Backspace, ISO Enter (vertical), the 6.25u space"
   }
  },
  "checks": [

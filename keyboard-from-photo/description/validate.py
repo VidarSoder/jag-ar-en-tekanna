@@ -3,8 +3,11 @@
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/description/validate.py
 
 examples/ and corpus/ must validate (schema + the cross-field checks below); invalid/ must be
-rejected, each for at least one reason; keycap-profiles.json must match $defs/profileGeometry.
-Exit status 1 if anything is off.
+rejected, each for at least one reason; keycap-profiles.json must match $defs/profileGeometry;
+mechanisms.json must match mechanisms.schema.json, every number in it must carry a basis and a listed
+source, and every reference in it must resolve. Every valid instance is also run through the
+defaults chain (resolve_internals) to show the builder always gets a complete build, with or
+without `internals`. Exit status 1 if anything is off.
 """
 import json
 import sys
@@ -18,6 +21,16 @@ Draft202012Validator.check_schema(schema)
 validator = Draft202012Validator(schema, format_checker=FormatChecker())
 
 IMPLICIT_BODIES = {"main", "left", "right"}
+
+mech_schema = json.load(open(root / "mechanisms.schema.json"))
+Draft202012Validator.check_schema(mech_schema)
+mech_validator = Draft202012Validator(mech_schema, format_checker=FormatChecker())
+number_validator = Draft202012Validator({"$ref": "#/$defs/number", "$defs": mech_schema["$defs"]})
+MECH = json.load(open(root / "mechanisms.json"))
+MECHANISMS = MECH["mechanisms"]
+BUILDS = MECH["defaults"]["builds"]
+SOCKETS = MECH["sockets"]
+STAB_TYPES = MECH["stabilizers"]["types"]
 
 
 def cross_field_errors(d):
@@ -81,9 +94,33 @@ def cross_field_errors(d):
             if "body" in c and c["body"] not in known_bodies:
                 errs.append(f"features/{kind}/{i} on unknown body {c['body']}")
 
-    # Key count against a complete array.
+    # Internals: references into mechanisms.json, bodies, stabilized keys.
+    internals = d.get("internals", {})
+    switches = [("switches", d.get("switches", {}))] + [(f"keys/{i}/switch", k["switch"]) for i, k in enumerate(keys) if "switch" in k]
+    for where, ref in [("internals", internals.get("mechanism"))] + [(w, sw.get("mechanism")) for w, sw in switches]:
+        if ref is not None and ref != "unknown" and ref not in MECHANISMS:
+            errs.append(f"{where}: mechanism {ref} is not in mechanisms.json")
+    socket = internals.get("pcb", {}).get("socket")
+    if socket is not None and socket not in SOCKETS:
+        errs.append(f"internals/pcb: socket {socket} is not in mechanisms.json")
+    build = internals.get("resolution", {}).get("build")
+    if build is not None and build not in BUILDS:
+        errs.append(f"internals/resolution: build {build} is not in mechanisms.json")
+    stab = internals.get("stabilizers", {})
+    if stab.get("type") not in (None, "none", "unknown") and stab["type"] not in STAB_TYPES:
+        errs.append(f"internals/stabilizers: type {stab['type']} is not in mechanisms.json")
+    for i, layer in enumerate(internals.get("stack", [])):
+        if "body" in layer and layer["body"] not in known_bodies:
+            errs.append(f"internals/stack/{i} in unknown body {layer['body']}")
+    if keys and not patch and stab.get("keys"):
+        names = {k.get("iso") for k in keys} | {k.get("id") for k in keys}
+        for name in stab["keys"]:
+            if name not in names:
+                errs.append(f"internals/stabilizers: key {name} is not in keys[]")
+
+    # Key count against a complete array (empty positions are not keys).
     if keys and not patch and "keyCount" in form:
-        n = sum(1 for k in keys if k.get("kind", "key") in ("key", "multiway", "button", "touch"))
+        n = sum(1 for k in keys if k.get("kind", "key") in ("key", "multiway", "button", "touch") and k.get("state") != "empty")
         if n != form["keyCount"]:
             errs.append(f"keyCount {form['keyCount']} != {n} keys")
 
@@ -99,6 +136,111 @@ def cross_field_errors(d):
     return errs
 
 
+FAMILY_MECHANISM = {}
+for _id, _m in MECHANISMS.items():
+    FAMILY_MECHANISM.setdefault(_m["family"], _id)
+
+
+def build_of(name):
+    """A build with its layers, following sameAs."""
+    seen = set()
+    while "sameAs" in BUILDS[name]:
+        seen.add(name)
+        name = BUILDS[name]["sameAs"]
+        if name in seen:
+            raise ValueError("sameAs loop")
+    return name, BUILDS[name]
+
+
+def resolve_internals(d):
+    """The builder's defaults chain, as far as the data says it (mechanisms.json defaults.chain):
+    the description's own mechanism, else its switch family, else the form rules, else global.
+    The catalogue and cue steps need the catalogue and a reader; here they are the description's
+    values. Returns (step, mechanism or None, build name). Never fails."""
+    mech = d.get("internals", {}).get("mechanism")
+    if mech and mech != "unknown":
+        return "description", mech, build_of(MECHANISMS[mech]["fallbackBuild"])[0]
+    family = d.get("switches", {}).get("family")
+    if family in FAMILY_MECHANISM:
+        m = FAMILY_MECHANISM[family]
+        return "description", m, build_of(MECHANISMS[m]["fallbackBuild"])[0]
+    form = d.get("form", {})
+    facts = {"integration": form.get("integration", "standalone"), "height": form.get("height"), "switchesFamily": family}
+    for step in MECH["defaults"]["chain"]:
+        if step["step"] == "form":
+            for rule in step["rules"]:
+                if all(facts.get(k) == v for k, v in rule["when"].items()):
+                    return "form", None, build_of(rule["build"])[0]
+    return "global", None, build_of("global")[0]
+
+
+def mechanisms_problems():
+    """mechanisms.json: its schema, every number's basis and source, every reference."""
+    errs = [f"{'/'.join(map(str, e.absolute_path)) or '(root)'}: {e.message[:160]}" for e in mech_validator.iter_errors(MECH)]
+    sources = MECH["sources"]
+    counts = {}
+
+    def walk(x, path):
+        if isinstance(x, dict):
+            if "basis" in x and "value" in x:
+                for e in number_validator.iter_errors(x):
+                    errs.append(f"{path}: {e.message[:160]}")
+                counts[x["basis"]] = counts.get(x["basis"], 0) + 1
+            if "source" in x and isinstance(x["source"], str) and x["source"] not in sources:
+                errs.append(f"{path}: source {x['source']} not in sources")
+            for k, v in x.items():
+                if k != "sources":
+                    walk(v, f"{path}/{k}")
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                walk(v, f"{path}/{i}")
+
+    walk(MECH, "")
+    for mid, m in MECHANISMS.items():
+        if m["fallbackBuild"] not in BUILDS:
+            errs.append(f"{mid}: fallbackBuild {m['fallbackBuild']} not in defaults.builds")
+        if m.get("variantOf") and m["variantOf"] not in MECHANISMS:
+            errs.append(f"{mid}: variantOf {m['variantOf']} unknown")
+        # Every mechanism can draw a key with its cap off, itself or through what it inherits.
+        cur, hops = mid, 0
+        while hops < 8:
+            c = MECHANISMS[cur]
+            if "capOff" in c and "sameAs" not in c["capOff"]:
+                break
+            nxt = c["capOff"]["sameAs"] if "capOff" in c else c.get("variantOf")
+            if nxt not in MECHANISMS:
+                errs.append(f"{mid}: capOff does not resolve")
+                break
+            cur, hops = nxt, hops + 1
+        else:
+            errs.append(f"{mid}: capOff loop")
+    for bid, b in BUILDS.items():
+        if "sameAs" in b and b["sameAs"] not in BUILDS:
+            errs.append(f"build {bid}: sameAs unknown")
+        if "mechanism" in b and b["mechanism"] not in MECHANISMS:
+            errs.append(f"build {bid}: mechanism unknown")
+        if "sameAs" not in b and not b.get("layers"):
+            errs.append(f"build {bid}: no layers")
+    for step in MECH["defaults"]["chain"]:
+        if "build" in step and step["build"] not in BUILDS:
+            errs.append(f"chain {step['step']}: build unknown")
+        for rule in step.get("rules", []):
+            if "build" in rule and rule["build"] not in BUILDS:
+                errs.append(f"chain {step['step']}: build {rule['build']} unknown")
+            if "mechanism" in rule and rule["mechanism"] not in MECHANISMS:
+                errs.append(f"chain {step['step']}: mechanism {rule['mechanism']} unknown")
+    for t in STAB_TYPES:
+        if t not in schema["$defs"]["internals"]["properties"]["stabilizers"]["properties"]["type"]["enum"]:
+            errs.append(f"stabilizer type {t} not in the schema's enum")
+    for sock in SOCKETS:
+        if not sock.replace("-", "").isalnum():
+            errs.append(f"socket id {sock}")
+    mech_layers = set(mech_schema["$defs"]["layerKind"]["enum"])
+    if mech_layers != set(schema["$defs"]["layerKind"]["enum"]):
+        errs.append("layerKind differs between the two schemas")
+    return errs, counts
+
+
 def problems(path):
     d = json.load(open(path))
     errs = [f"{'/'.join(map(str, e.absolute_path)) or '(root)'}: {e.message[:160]}" for e in validator.iter_errors(d)]
@@ -110,6 +252,8 @@ def problems(path):
 def run():
     bad = 0
     counts = {}
+    resolved = {}
+    with_internals = 0
     for folder in ("examples", "corpus"):
         files = sorted((root / folder).glob("*.json"))
         counts[folder] = len(files)
@@ -120,6 +264,16 @@ def run():
                 print(f"FAIL  {folder}/{p.name}")
                 for e in errs:
                     print("     ", e)
+                continue
+            d = json.load(open(p))
+            with_internals += "internals" in d
+            try:
+                step, _, build = resolve_internals(d)
+            except Exception as e:  # the builder must never fail
+                bad += 1
+                print(f"FAIL  {folder}/{p.name}: defaults chain failed: {e}")
+                continue
+            resolved[(step, build)] = resolved.get((step, build), 0) + 1
     rejected = 0
     invalid = sorted((root / "invalid").glob("*.json"))
     for p in invalid:
@@ -145,8 +299,16 @@ def run():
             bad += 1
             print(f"FAIL  keycap-profiles.json {name}: {errs}")
 
-    print(f"\nvalid: {counts['examples']} examples + {counts['corpus']} corpus checked; "
-          f"invalid: {rejected}/{len(invalid)} rejected; profiles: {len(table['profiles'])}; failures: {bad}")
+    # The builder's mechanism table.
+    merrs, basis_counts = mechanisms_problems()
+    for e in merrs:
+        bad += 1
+        print(f"FAIL  mechanisms.json {e}")
+
+    print("\ndefaults chain (step -> build: instances): " + ", ".join(f"{s} -> {b}: {n}" for (s, b), n in sorted(resolved.items())))
+    print(f"valid: {counts['examples']} examples + {counts['corpus']} corpus checked ({with_internals} with internals); "
+          f"invalid: {rejected}/{len(invalid)} rejected; profiles: {len(table['profiles'])}; "
+          f"mechanisms: {len(MECHANISMS)}, numbers by basis {dict(sorted(basis_counts.items()))}; failures: {bad}")
     return 1 if bad else 0
 
 

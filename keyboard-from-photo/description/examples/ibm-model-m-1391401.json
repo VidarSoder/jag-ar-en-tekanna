@@ -54,7 +54,65 @@
  },
  "switches": {
   "family": "buckling-spring",
-  "feel": "clicky"
+  "feel": "clicky",
+  "mechanism": "ibm-model-m"
+ },
+ "internals": {
+  "mechanism": "ibm-model-m",
+  "stack": [
+   {
+    "kind": "bottom-case",
+    "material": "plastic"
+   },
+   {
+    "kind": "backplate",
+    "material": "steel",
+    "thicknessMm": 1.27
+   },
+   {
+    "kind": "membrane",
+    "material": "pet",
+    "thicknessMm": 0.203,
+    "part": "lower contact sheet"
+   },
+   {
+    "kind": "spacer",
+    "material": "pet",
+    "thicknessMm": 0.127,
+    "part": "spacer sheet with a hole at each contact"
+   },
+   {
+    "kind": "membrane",
+    "material": "pet",
+    "thicknessMm": 0.076,
+    "part": "upper contact sheet"
+   },
+   {
+    "kind": "barrel-plate",
+    "material": "plastic",
+    "part": "barrel frame; tenons through the membrane and backplate, heat-staked"
+   },
+   {
+    "kind": "switch-layer",
+    "part": "rocker and buckling spring in each barrel, the key stem on top"
+   },
+   {
+    "kind": "keycaps",
+    "part": "two-piece: stem base and printed cover"
+   },
+   {
+    "kind": "top-case",
+    "material": "plastic"
+   }
+  ],
+  "plate": {
+   "material": "steel",
+   "cutout": "other",
+   "thicknessMm": 1.27
+  },
+  "stabilizers": {
+   "type": "unknown"
+  }
  },
  "case": {
   "material": "plastic",
@@ -162,6 +220,51 @@
    "source": "assumed",
    "confidence": 0.4,
    "note": "hex illustrative"
+  },
+  "/switches/mechanism": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/IBM_Model_M",
+   "note": "'buckling spring over membrane'"
+  },
+  "/internals/mechanism": {
+   "source": "spec",
+   "ref": "https://deskthority.net/wiki/IBM_Model_M"
+  },
+  "/internals/stack": {
+   "source": "spec",
+   "ref": "https://patents.google.com/patent/US4528431A/en",
+   "note": "IBM's patent: a metal base plate, three Mylar sheets, a plastic barrel frame heat-staked through them, rockers and springs in the barrels. Layer order from the patent; the case from deskthority's IBM Enhanced Keyboard page."
+  },
+  "/internals/stack/1/thicknessMm": {
+   "source": "spec",
+   "ref": "https://patents.google.com/patent/US4528431A/en",
+   "note": "0.050 in, the patent's example value; deskthority says production backplates got thinner over the generations",
+   "confidence": 0.5
+  },
+  "/internals/stack/2/thicknessMm": {
+   "source": "spec",
+   "ref": "https://patents.google.com/patent/US4528431A/en",
+   "note": "0.008 in"
+  },
+  "/internals/stack/3/thicknessMm": {
+   "source": "spec",
+   "ref": "https://patents.google.com/patent/US4528431A/en",
+   "note": "0.005 in"
+  },
+  "/internals/stack/4/thicknessMm": {
+   "source": "spec",
+   "ref": "https://patents.google.com/patent/US4528431A/en",
+   "note": "0.003 in"
+  },
+  "/internals/plate": {
+   "source": "spec",
+   "ref": "https://patents.google.com/patent/US4528431A/en",
+   "note": "the steel backplate is the plate; the barrels are in the plastic barrel frame above it (cutout 'other')",
+   "confidence": 0.7
+  },
+  "/internals/stabilizers": {
+   "source": "assumed",
+   "note": "Model M stabilizer hardware is not in the sources read"
   }
  },
  "notes": "Weight left null: deskthority gives 2.0-2.5 kg depending on generation (about 2.5 kg first, 2.2 kg second, 2.0 kg fourth). qmk:fullsize_ansi is a 104-key layout; the 101-key bottom row (no Win keys) has to be expressed by the key array or a catalog:ibm-101 layout."

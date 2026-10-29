@@ -1,0 +1,37 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "macropad",
+  "arrangement": "ortholinear",
+  "split": "unibody",
+  "height": "standard",
+  "keyCount": 2
+ },
+ "layout": {
+  "standard": "none"
+ },
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 2,
+   "iso": "A01"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "iso": "A02"
+  }
+ ],
+ "internals": {
+  "stabilizers": {
+   "type": "cherry-plate-mount",
+   "keys": [
+    "A01",
+    "A05"
+   ]
+  }
+ },
+ "notes": "Must be rejected: cross-field: a stabilizer names key A05, which is not in keys[]."
+}

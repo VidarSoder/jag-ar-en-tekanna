@@ -3,12 +3,15 @@
 How to describe and categorise a physical keyboard so that (a) gold photos can be annotated with
 checked answers, (b) a reader (segmentation + parametric fit) can output a description, and
 (c) a builder can make a convincing 3D keyboard from it. The schema is
-`description/keyboard-1.schema.json`; six example instances are in `description/examples/`, and a
+`description/keyboard-1.schema.json`; eight example instances are in `description/examples/`, and a
 stress-test corpus of 184 real keyboards (53 of them Apple) is in `description/corpus/`.
 
 **Revised 2026-10-29** after the owner asked that the schema hold every keyboard that exists: the
 draft was tried against the corpus, and what it could not say was added (section 13). Sections 0-12
-are the draft's research, updated where the revision changed a decision.
+are the draft's research, updated where the revision changed a decision. Section 14 adds the
+internals (how each mechanism is really built, `description/mechanisms.json`), the default chain
+that always gives the builder a complete build, and keys described as they are (pulled, swapped,
+missing).
 
 Numbers in this file come from the source given next to them. Anything marked *(guess)* or
 *(general knowledge, not verified)* has no source yet and must not go into the catalogue as is.
@@ -49,6 +52,14 @@ Numbers in this file come from the source given next to them. Anything marked *(
    palm rests, lid, stand, key guard) with their own placement, tent and tilt; keys can be grouped
    into clusters with their own surface (key wells) and pose (thumb clusters); any key can carry a
    full 3D pose. Contoured, tented and 3D-printed boards are described, not approximated.
+9. **A board is described as it is, key by key** (section 14): each key's `state` says whether
+   its cap and switch are there, and its legend, colour and profile are the cap actually on it,
+   never the layout's default. `layout.ref` and the legend tables only fill what the photo cannot
+   show, marked `assumed`.
+10. **Internals, and a build that never fails** (section 14): `internals` names how the board is
+   built (a mechanism in `description/mechanisms.json`, the stack, plate, PCB, stabilizers), so
+   the builder can assemble it part by part as it is really made. It is optional; without it the
+   builder walks a defaults chain to a complete typical build and shows the result as assumed.
 
 ---
 
@@ -356,6 +367,10 @@ Families: `mx` (and clones), `hall-effect`, `optical`, `topre`, `alps`, `bucklin
   [wooting.io](https://wooting.io/product/lekker-switch-l60-v2) before cataloguing).
 - Render impact is small (only visible on floating boards from the side), so switches are
   low priority for the reader and never scored on ordinary photos.
+- **Revision (section 14):** a switch also names its `mechanism` (an entry in
+  `description/mechanisms.json` with its dimensions) and carries what a photo shows when it is
+  visible: `housingTopColour`, `housingBottomColour`, `stemColour` (the usual tell of a model when
+  a cap is off) and `light` (north or south LED).
 
 ---
 
@@ -402,7 +417,12 @@ Families: `mx` (and clones), `hall-effect`, `optical`, `topre`, `alps`, `bucklin
 | keycaps.profile | partly (dish highlights) | yes | yes | spec | yes, coarse (family) |
 | keycaps.colourway | yes | yes | yes | - | yes (colour distance) |
 | keycaps.material, legend method | rarely | rarely | no | spec | only with a zoomed check |
+| keys[].state (cap or switch missing) | yes | yes | partly | - | yes, per key (not `unknown`) |
+| keys[] legend and colour as on the cap (moved, recoloured, foreign caps) | zoom needed | zoom needed | no | - | yes, per key |
 | switches.* | no | no | floating boards only | spec | no |
+| switch stem / housing colours, light | caps off, floating boards | caps off, floating boards | floating boards | spec | only when seen |
+| internals.mechanism | cues only | cues only | cues only | spec, defaults | no (coarse family later) |
+| internals stack, plate, PCB, stabilizers | caps or switches off, clear cases | same | floating boards | spec, defaults | no |
 | case.material, finish, colour | yes | yes | yes | spec | yes (material coarse) |
 | case.keyExposure, outline | partly | yes | yes | - | yes |
 | case.footprint ratio | yes (scale from pitch) | after rectification | no | spec | yes (ratio, mm when spec) |
@@ -616,6 +636,151 @@ Projected (laser) and on-screen keyboards are out of scope: they have no physica
 
 ---
 
+## 14. Internals: the keyboard as it is really built (revision of 2026-10-29)
+
+The owner's words: the build animation must be anatomically correct, so that the parts "fall down
+perfectly with all the technical parts", and so the model we train must carry them too. And a
+photo shows the board as it is: keys may be pulled, swapped or missing, and must be drawn so.
+
+### What was added
+
+- **`description/mechanisms.json`** (shape: `mechanisms.schema.json`), the builder's table of how
+  each mechanism is built, made like `keycap-profiles.json`: every number is an object with value,
+  unit, `basis` and a source id (75 sources listed, each with URL and kind), usually with the
+  quote it came from; unknowns are `null` with basis `unknown` and a `gap`. 25 mechanisms: Cherry
+  MX; clones Gateron KS-9 and KS-3, Kailh BOX, Akko CS; hall-effect Gateron Magnetic Jade and
+  Wooting Lekker; optical Gateron KS-15 and Razer analog; Cherry MX Low Profile and Ultra Low
+  Profile; Kailh Choc v1 and v2; Logitech GL; Gateron low profile; Alps SKCL/SKCM; Topre; IBM
+  Model M (with its barrel plate), Model F and beam spring; rubber dome over membrane; scissor
+  (generic, Apple Magic Keyboard, MacBook Pro 16); Apple butterfly. Each has its parts (housing,
+  stem, travel, plate cutout and thickness, PCB holes), its z-stack, what a key looks like with
+  the cap off (`capOff`) and with the switch out (`switchOff`), and a `fallbackBuild`. Beside
+  them: stabilizers (Cherry plate-mount, PCB clip-in and screw-in, Costar, Alps, Topre, the wire
+  in a membrane board's frame; spacing per key width), hot-swap sockets (Kailh MX and Choc),
+  plates, and the defaults. Of its numbers: 197 datasheet, 6 patent, 17 standard (swillkb,
+  ai03 footprints), 26 measured by others, 38 secondary, 36 derived, 15 approximation, 38 unknown
+  (`validate.py` prints the counts; shared numbers count each time they appear).
+- **`internals`** in keyboard/1: `mechanism` (a key of mechanisms.json or `unknown`), `stack` (the
+  layers per body from the bottom up: kind, material, colour, thickness, z), `plate` (material,
+  colour, finish, thickness, cutout style, flex cuts, half plate), `pcb` (colour, thickness,
+  soldered or hot-swap, socket, sensing), `stabilizers` (type, which keys, colours), and
+  `resolution` (which default step answered). Switches gained `mechanism`, `housingTopColour`,
+  `housingBottomColour`, `stemColour` and `light`, board-wide in `switches` and per key in
+  `keys[].switch`.
+- **Keys as they are**: `keys[].state` (`complete`, `cap-missing`, `switch-missing`, `empty`,
+  `unknown`), `keys[].capSwap` (where a cap came from: moved, other set, other layout, other
+  language, blank, artisan; with `fromIso`, `fromLanguage`, `fromStandard`, `set`) and
+  `keys[].pressed`. A key with its cap missing carries no cap fields; one with its switch missing
+  carries no switch (the schema rejects both).
+- Examples: Keychron Q1 (gasket mount, steel plate, hot-swap PCB, Gateron KS-9, screw-in
+  stabilizers, case foam), Logitech K120 (membrane stack from a teardown, no plate, wire
+  stabilizers), IBM Model M (backplate, three Mylar sheets with the patent's thicknesses, the
+  barrel plate), the Apple Magic Keyboard A1644 corpus record (iFixit's stack, the 1.6 mm
+  scissor), a Swedish 60 % board with two caps pulled, one switch out, Q and W swapped, a red
+  Esc from another set, an English cap on Ö and a blank, and a 75 % board whose internals are
+  `unknown`. `invalid/` gained nine instances (23 in all).
+
+### Each key is the cap that is on it
+
+The description records what is physically there, never what the standard layout says should
+be. A moved cap (Q and W swapped, WASD caps elsewhere) keeps its own legend on its new position;
+a recoloured cap (an accent Esc, a mismatched set) its own colour; a blank, or a cap from another
+layout or language (an ANSI cap on an ISO board, an English cap on a Swedish board), what it
+shows. `capSwap` says where it came from when that is known; the cap's own legend, colour,
+profile and material go in the key's ordinary per-key fields. `layout.ref` and the language's
+legend table give defaults only: a value filled from them is `assumed` with a note, a value read
+off the photo is `seen`. The reader makes an honest attempt to read every visible cap and falls
+back to the default only where it truly cannot see; gold annotations are read cap by cap, never
+copied from a template. Scoring compares per key, so a swapped or recoloured cap drawn as the
+default is a miss.
+
+Missing caps and switches are photo-readable and the reader should learn to detect them:
+`cap-missing` shows a bare switch (an MX cross stem on its housing, a Topre slider, a scissor
+and dome over the membrane, a spring in its barrel), `switch-missing` an empty plate cutout with
+a socket or pads below (or a bare spot on a membrane board). `empty` is a position with nothing
+(a blocker), `unknown` a key hidden by a hand or the frame: drawn complete, never scored. The
+builder draws each from the mechanism's `capOff` and `switchOff`, and never fails on any
+combination.
+
+### What a photo can give, and how the reader treats each value
+
+| Value | What a photo shows | The reader |
+|---|---|---|
+| `keys[].state` | almost always: a bare stem or an empty hole is plain to see | **predict** (seen) |
+| key legend, colour, capSwap | the cap itself, zoomed | **predict** cap by cap; default only where unreadable (assumed) |
+| `switches.stemColour`, housing colours, `light` | only with caps off, through clear housings, or on floating boards from the side | **predict** when visible, else leave out |
+| `internals.mechanism` / switch family | cues: floating keys over a plate, a cross stem where a cap is off, chiclet caps in a frame, low caps, a rubber-dome office look, the brand | **predict** the family when a cue is clear (inferred), else `unknown` |
+| switch model, feel, force, travel | never (the stem colour hints) | **look up** in the catalogue when the model is identified |
+| plate colour, finish | floating boards, empty cutouts | **predict** when visible |
+| plate material and thickness, PCB, sockets, foam, gaskets, mount, stabilizer type | never in an ordinary photo (an empty cutout may show a socket) | **look up** (catalogue spec), else **assume** the mechanism's typical build |
+| stack, layer thicknesses, z | never | **assume**: mechanisms.json, not the reader |
+
+The reader's training target is therefore the left half of the table: states, caps and the
+visible switch parts, plus a coarse mechanism family. Everything else is filled after reading.
+
+### The default chain: the app always builds something
+
+Internals are optional, and `mechanism: "unknown"` is valid. The builder resolves what it needs
+through `mechanisms.json` `defaults.chain`, in order:
+
+1. **catalogue**: the identified model's spec (`product.productId`), provenance `spec`;
+2. **description**: what the description itself says (seen or inferred), field by field;
+3. **cues**: the visible cues and the brand that name a mechanism (floating keys with cross
+   stems -> Cherry MX; twin prongs -> Choc v1; HHKB/Realforce -> Topre; IBM/Unicomp -> Model M;
+   chiclet caps in a frame -> scissor; a cheap office look -> rubber dome; ...);
+4. **form**: the typical mechanism for the board's form: laptop or chiclet -> `scissor-membrane`;
+   low-profile -> `choc-v1-plate-pcb`; standard height with membrane switches ->
+   `rubber-dome-membrane`; standard or high -> `mx-plate-pcb`;
+5. **global**: anything else -> MX-style switches on a steel plate over a PCB with plate-mount
+   Cherry stabilizers and standard heights.
+
+Every mechanism names a `fallbackBuild`, and each build (`mx-plate-pcb`, `choc-v1-plate-pcb`,
+`rubber-dome-membrane`, `scissor-membrane`, `global`) has a complete layer stack with a thickness
+and z for every layer the builder needs, sourced where a source exists. Where none does, the
+build holds a placeholder with basis `approximation` and a note saying how it was chosen (e.g. the
+MX cap skirt at plate top + travel = 9.0 mm above the PCB, the lowest the sourced numbers allow);
+those are never used outside the builds and are listed as gaps below. Values the builder fills
+this way are written with provenance `assumed` and a note naming the step and build
+(`defaults: form standard -> mx-plate-pcb`), and `internals.resolution` records it, so the page
+can show assumed internals as such. The app always builds something; it never stalls on an
+unidentified board. `validate.py` runs the chain on every example and corpus record (all 192
+resolve: 43 by the description's mechanism or switch family, 149 by form).
+
+### Open gaps
+
+From the research (every gap is also in `mechanisms.json` `gaps`, 49 entries):
+
+- **Cherry MX**: no Cherry stem drawing (the cross is 4.0; the often-quoted 1.31 mm arm appears
+  in no source; Gateron's clone drawings give 1.10 and 1.30); no keycap seating height (the old
+  catalogue's 0.43 in conflicts with the housing drawing); bottom housing and centre post are
+  dimensioned only on clones; per-variant metric sheets beyond MX Red not opened.
+- **Plates**: thickness by material (aluminium, brass, FR4, PC, POM, carbon) has no source; only
+  steel options of 1, 1.5, 2, 3 mm (swillkb). Choc v1's 13.8 mm cutout and 1.2 mm plate are
+  widely quoted but printed nowhere opened.
+- **Low profile**: the Choc v2 drawing reading does not close by 0.2 mm; Cherry MX LP and ULP,
+  Logitech GL and Gateron KS-27/33 have no drawings (Gateron's pages disagree on KS-33 travel).
+- **Clones and sensing**: no drawings for Akko, Wooting Lekker or optical switches.
+- **Alps**: the original actuation point (only Matias's 2.2 mm).
+- **Topre**: no part dimensions at all beyond travel and force; no official actuation for
+  non-APC boards; stabilizer spacing only from a forum and a CAD model.
+- **IBM**: Model M spring, barrel, rivet pitch and production backplate thickness (the patent's
+  0.050 in is an example value); Model F and beam spring parts only from forum measurements.
+- **Membrane boards**: rubber dome height and sheet thickness, stem-guide (barrel) sizes, an
+  official K120 travel; membrane film thickness from one deskthority sample only.
+- **Scissor and butterfly**: Apple's key pitch, layer thicknesses and butterfly mechanism height
+  are unpublished; Apple gives only relative figures.
+- **Stabilizers**: Cherry's own table stops at 2-2.75u, 3u and 8u; 6u, 6.25u and 7u come from
+  swillkb and ai03 (6u: 47.5 vs 47.625 mm); no housing or stem dimensions; wire diameter 1.6 mm
+  only from vendors; Costar inserts and screw-in screw size not found.
+- **Not covered yet**: Mill-Max sockets, case foams and gaskets (no sourced thickness), PCB
+  colours per product (catalogue work), keycap seating heights per profile.
+- **Placeholders** in `defaults.builds` (basis `approximation`): MX cap skirt height and PCB
+  standoff; Choc plate thickness (the 1.30 clip gap), cap height and standoff; the rubber dome
+  sheet, top frame and cap heights (bounded by Mitsumi's sourced 9.42 mm key height); the
+  scissor base plate, dome and cap heights.
+
+---
+
 ## Sources
 
 - ISO/IEC 9995: https://en.wikipedia.org/wiki/ISO/IEC_9995 ; https://www.iso.org/standard/88611.html
@@ -645,6 +810,12 @@ Projected (laser) and on-screen keyboards are out of scope: they have no physica
 - Mounting styles (secondary): https://www.monsgeek.com/kx2v ; https://akkogear.eu/blogs/news/keyboard-mounting-style
 - Nordic overview (secondary): https://monsgeek.eu/blogs/guide/what-is-the-nordic-keyboard-layout-everything-you-need-to-know
 - Wooting: https://wooting.io/product/lekker-switch-l60-v2 ; Alice/Arisu naming: https://www.keebtalk.com/t/arisu-alice-layout-catchall/12440?page=8
+- Internals sources: the 75 sources of `description/mechanisms.json` (`sources`, each with URL and
+  kind), among them Cherry's MX catalogue and Keymodule MX stabilizer drawing, Gateron and Kailh
+  datasheets, Alps' spec 5454-31, IBM patent US4528431, ai03's MX_Alps_Hybrid footprints and
+  swillkb's plate builder code (pinned commits), deskthority's Topre, membrane, scissor and
+  butterfly pages, iFixit teardowns, and Keychron's Q1 stabilizer and foam note
+  https://keychron.com.au/blogs/archived/keychron-q1-comes-with-south-facing-rgb-screw-in-stabilizers-and-sound-absorbing-foams-1
 - Revision sources: KLE presets and samples (big-ass Enter, Kinesis Advantage, ErgoDox, Atreus,
   Leopold FC660m, Symbolics Space-cadet) https://github.com/ijprest/keyboard-layout-editor/blob/master/layouts.json ;
   KeyV2 pinned https://github.com/rsheldiii/KeyV2/tree/19f0d2faadd4949634c93f38d1a66869d29e8f43/src/key_profiles ;

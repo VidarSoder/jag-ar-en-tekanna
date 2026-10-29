@@ -12,12 +12,20 @@ description/
 ├── README.md
 ├── keyboard-1.schema.json   the JSON Schema (draft 2020-12)
 ├── keycap-profiles.json     the builder's keycap profile table: height and tilt per row, each with basis and source
-├── validate.py              checks the schema, examples/, corpus/, invalid/ and keycap-profiles.json
-├── examples/                six full instances (as a reader or annotator would write them): Keychron Q1 ISO
-│                            (Swedish), HHKB, Logitech G915 TKL (Nordic), Corne, IBM Model M, Logitech K120 (Nordic)
+├── mechanisms.json          the builder's table of how each mechanism is built (25: MX and clones, hall-effect,
+│                            optical, low profile, Choc, Alps, Topre, IBM, rubber dome, scissor, butterfly):
+│                            parts, z-stack, cap-off and switch-out looks, stabilizers, sockets, plates, and the
+│                            default chain and builds; every number with basis and source, unknowns null
+├── mechanisms.schema.json   the shape of mechanisms.json
+├── validate.py              checks the schema, examples/, corpus/, invalid/, keycap-profiles.json and
+│                            mechanisms.json, and runs every valid instance through the default chain
+├── examples/                eight full instances (as a reader or annotator would write them): Keychron Q1 ISO
+│                            (Swedish; with internals), HHKB, Logitech G915 TKL (Nordic), Corne, IBM Model M
+│                            (barrel plate), Logitech K120 (Nordic; membrane stack), a Swedish 60 % with caps
+│                            pulled, a switch out and swapped caps, a 75 % with internals unknown
 ├── corpus/                  184 real keyboards (53 Apple), one structure-only instance each, chosen to stress the schema;
 │                            its README lists each with what it stresses and what the draft could not say
-└── invalid/                 14 instances that must be rejected, each saying why in its notes
+└── invalid/                 23 instances that must be rejected, each saying why in its notes
 ```
 
 ## In short
@@ -37,15 +45,22 @@ description/
 - **3D**: `bodies[]` (halves, numpad, palm rests, lid, stand …, each with placement, tent, tilt,
   shell and how it is attached), `clusters[]` (key wells and thumb clusters with a surface and a
   pose) and a per-key `pose`. A plain board needs none of them.
+- **Keys as they are**: `keys[].state` (complete, cap-missing, switch-missing, empty, unknown) and
+  the cap actually on each key (legend, colour, profile; `capSwap` says where a moved, foreign or
+  blank cap came from). `layout.ref` and the legend tables are defaults only, marked `assumed`.
+- **Internals** (optional): `internals.mechanism` (a key of mechanisms.json), the layer `stack`,
+  `plate`, `pcb`, `stabilizers`; switches add stem and housing colours and their LED. Without
+  internals, or with `unknown`, the builder walks `mechanisms.json` `defaults.chain` (catalogue,
+  description, visible cues, form, global) to a complete build and marks what it filled `assumed`.
 - **Provenance** beside the values: a map from JSON Pointer to `seen | measured | spec | inferred |
   assumed` with confidence and reference. Gold entries add `checks[]`. `detail: full` (default)
   requires the photo-readable core (keycap profile, alpha colour, case colour); `detail: structure`
   is for catalogue and corpus records.
 - **Still lossy** (`approximations`): freeform surfaces without a geometry file, artisan caps,
-  printed artwork, flexible shapes, visible internals, cables, wear.
+  printed artwork, flexible shapes, internals beyond `internals` (wiring, parts on the PCB), cables, wear.
 
 The examples' spec numbers cite their sources; their colours and "seen" values are illustrative
 and marked so. They are not gold. The corpus states structure from general knowledge; numbers in
-it are cited or null.
+it are cited or null. Taxonomy section 14 explains the internals, the default chain and its open gaps.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/description/validate.py

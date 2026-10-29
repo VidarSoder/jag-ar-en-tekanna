@@ -1,0 +1,28 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:60_iso"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "D01",
+   "legend": {
+    "main": "W"
+   },
+   "capSwap": {
+    "kind": "moved",
+    "fromIso": "W"
+   }
+  }
+ ],
+ "notes": "Must be rejected: fromIso is an ISO/IEC 9995 position (D02), not a legend."
+}

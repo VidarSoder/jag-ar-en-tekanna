@@ -1,0 +1,25 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:60_iso"
+ },
+ "internals": {
+  "stack": [
+   {
+    "kind": "pcb"
+   },
+   {
+    "kind": "foam-sandwich"
+   }
+  ]
+ },
+ "notes": "Must be rejected: 'foam-sandwich' is not a layer kind."
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "keyboard/1",
+ "id": "unknown-internals-75",
+ "name": "75 % board, internals unknown",
+ "form": {
+  "size": "75",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "ansi",
+  "ref": "qmk:75_ansi"
+ },
+ "keycaps": {
+  "profile": "oem",
+  "colourway": {
+   "alpha": {
+    "cap": "#e8e8e8",
+    "legend": "#202020"
+   }
+  }
+ },
+ "internals": {
+  "mechanism": "unknown"
+ },
+ "case": {
+  "colour": "#303030"
+ },
+ "provenanceDefault": {
+  "source": "seen",
+  "by": "human:example",
+  "note": "Illustrative instance: what a reader or annotator would write for a photo of this board as it is; not from a real photo."
+ },
+ "provenance": {
+  "/internals/mechanism": {
+   "source": "assumed",
+   "note": "nothing in the photo tells the mechanism"
+  }
+ },
+ "notes": "Edge case: internals say only 'unknown' (leaving `internals` out entirely is equally valid, as every corpus record does). The builder resolves it through mechanisms.json defaults.chain: no catalogue entry, no cues, form height standard -> build mx-plate-pcb; it writes internals.resolution {step: form, build: mx-plate-pcb} and marks every filled value 'assumed' with that note. validate.py runs the chain on every instance."
+}

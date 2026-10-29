@@ -50,7 +50,48 @@
   }
  },
  "switches": {
-  "family": "scissor"
+  "family": "scissor",
+  "mechanism": "apple-magic-keyboard-scissor"
+ },
+ "internals": {
+  "mechanism": "apple-magic-keyboard-scissor",
+  "stack": [
+   {
+    "kind": "bottom-case",
+    "material": "plastic",
+    "part": "plastic lower panel, glued"
+   },
+   {
+    "kind": "battery",
+    "part": "logic board and battery on an adhesive plastic layer"
+   },
+   {
+    "kind": "spacer",
+    "part": "honeycombed spacer layer sandwiched in glue"
+   },
+   {
+    "kind": "membrane"
+   },
+   {
+    "kind": "dome-sheet"
+   },
+   {
+    "kind": "scissor-layer",
+    "thicknessMm": 1.6
+   },
+   {
+    "kind": "keycaps"
+   },
+   {
+    "kind": "top-case",
+    "material": "aluminium",
+    "part": "the top shell the keys sit in"
+   }
+  ],
+  "plate": {
+   "material": "none",
+   "cutout": "none"
+  }
  },
  "case": {
   "material": "aluminium",
@@ -78,6 +119,29 @@
   "/layout/arrows": {
    "source": "assumed",
    "confidence": 0.5
+  },
+  "/switches/mechanism": {
+   "source": "inferred",
+   "note": "Apple Magic Keyboard (A1644)"
+  },
+  "/internals/mechanism": {
+   "source": "inferred",
+   "note": "Apple Magic Keyboard (A1644)"
+  },
+  "/internals/stack": {
+   "source": "spec",
+   "ref": "https://www.ifixit.com/Teardown/Magic+Keyboard+Teardown/50995",
+   "note": "iFixit teardown (measured by others): glued plastic lower panel, logic board and battery, a honeycombed spacer in glue; the switch layers were not shown, so membrane and dome sheet are assumed from the scissor mechanism (mechanisms.json scissor)",
+   "confidence": 0.6
+  },
+  "/internals/stack/5/thicknessMm": {
+   "source": "spec",
+   "ref": "https://www.ifixit.com/Teardown/MacBook+Pro+16-Inch+2019+Teardown/128106",
+   "note": "iFixit measured the desktop Magic Keyboard's scissor at 1.6 mm (the 16-inch MacBook Pro's at 1.38 mm)"
+  },
+  "/internals/plate": {
+   "source": "assumed",
+   "note": "no switch plate shown in the teardown"
   }
  },
  "notes": "Stresses: a low flat wedge with no tube, larger scissor keys, a Lightning port, Swedish ISO keys. Draft could not say: changing a few keys of a named layout without listing every key (patch); several connectors, hub and pass-through ports, ADB, Lightning, Smart Connector (found in the Apple pass); Apple's narrow ISO Return as a named shape (found in the Apple pass); Apple's chiclet bottom row (fn/globe, control, option, command) as a named variant (found in the Apple pass); full-height left/right with half-height up/down arrows (found in the Apple pass)."

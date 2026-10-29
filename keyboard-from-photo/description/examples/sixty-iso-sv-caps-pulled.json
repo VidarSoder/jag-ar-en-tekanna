@@ -1,0 +1,239 @@
+{
+ "schema": "keyboard/1",
+ "id": "sixty-iso-sv-caps-pulled",
+ "name": "60 % ISO board, Swedish, two caps pulled, one switch out, caps swapped",
+ "product": {
+  "productId": null,
+  "maker": null,
+  "model": null
+ },
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:60_iso",
+  "enter": "iso",
+  "leftShift": "iso",
+  "rightShift": "2.75u",
+  "backspace": "2u",
+  "bottomRow": "6.25u",
+  "functionRow": "none",
+  "arrows": "layer",
+  "navCluster": "none",
+  "numpad": "none"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "E00",
+   "legend": {
+    "main": "Esc"
+   },
+   "colour": {
+    "cap": "#c0392b",
+    "legend": "#f5f5f5"
+   },
+   "capSwap": {
+    "kind": "other-set",
+    "set": "red accent Esc"
+   }
+  },
+  {
+   "iso": "D01",
+   "legend": {
+    "main": "W"
+   },
+   "capSwap": {
+    "kind": "moved",
+    "fromIso": "D02"
+   }
+  },
+  {
+   "iso": "D02",
+   "legend": {
+    "main": "Q"
+   },
+   "capSwap": {
+    "kind": "moved",
+    "fromIso": "D01"
+   }
+  },
+  {
+   "iso": "D11",
+   "state": "cap-missing",
+   "switch": {
+    "stemColour": "#7a4a2a",
+    "housingTopColour": "#d8d8d8"
+   }
+  },
+  {
+   "iso": "C11",
+   "state": "cap-missing",
+   "switch": {
+    "stemColour": "#7a4a2a",
+    "housingTopColour": "#d8d8d8"
+   }
+  },
+  {
+   "iso": "C10",
+   "legend": {
+    "main": ";",
+    "shift": ":"
+   },
+   "capSwap": {
+    "kind": "other-language",
+    "fromLanguage": "en-US",
+    "fromStandard": "ansi"
+   }
+  },
+  {
+   "iso": "D12",
+   "legend": {
+    "main": ""
+   },
+   "capSwap": {
+    "kind": "blank"
+   }
+  },
+  {
+   "iso": "B00",
+   "state": "switch-missing"
+  },
+  {
+   "iso": "B10",
+   "state": "unknown"
+  }
+ ],
+ "keycaps": {
+  "profile": "oem",
+  "sculpt": "sculpted",
+  "dish": "cylindrical",
+  "material": "abs",
+  "legends": {
+   "language": "sv-SE",
+   "os": "windows",
+   "placement": "top-left"
+  },
+  "colourway": {
+   "alpha": {
+    "cap": "#202124",
+    "legend": "#f0f0f0"
+   }
+  }
+ },
+ "switches": {
+  "family": "mx",
+  "hotswap": true,
+  "mechanism": "cherry-mx",
+  "stemColour": "#7a4a2a",
+  "housingTopColour": "#d8d8d8",
+  "light": "north"
+ },
+ "internals": {
+  "mechanism": "cherry-mx",
+  "pcb": {
+   "switchMount": "hotswap",
+   "socket": "kailh-mx-hotswap",
+   "colour": "#1b1b1b"
+  },
+  "plate": {
+   "material": "unknown",
+   "colour": "#2b2b2b",
+   "cutout": "mx"
+  }
+ },
+ "case": {
+  "material": "plastic",
+  "finish": "matte",
+  "colour": "#1e1e1e",
+  "keyExposure": "flush",
+  "outline": "rounded-rectangle"
+ },
+ "provenanceDefault": {
+  "source": "seen",
+  "by": "human:example",
+  "note": "Illustrative instance: what a reader or annotator would write for a photo of this board as it is; not from a real photo."
+ },
+ "provenance": {
+  "/layout/ref": {
+   "source": "seen",
+   "note": "60 % ISO by key shapes; the ref gives every key not listed in keys[], whose legends are then 'assumed' from the sv-SE legend table"
+  },
+  "/keys/0": {
+   "source": "seen",
+   "note": "a red Esc from another set, read cap by cap"
+  },
+  "/keys/1": {
+   "source": "seen",
+   "note": "the W cap sits on Q's switch"
+  },
+  "/keys/2": {
+   "source": "seen",
+   "note": "the Q cap sits on W's switch"
+  },
+  "/keys/3/state": {
+   "source": "seen",
+   "note": "Å's cap is off: a brown cross stem shows"
+  },
+  "/keys/4/state": {
+   "source": "seen",
+   "note": "Ä's cap is off"
+  },
+  "/keys/5": {
+   "source": "seen",
+   "note": "an English ; : cap on Ö's switch"
+  },
+  "/keys/6": {
+   "source": "seen",
+   "note": "a blank cap where ¨ ^ belongs"
+  },
+  "/keys/7/state": {
+   "source": "seen",
+   "note": "no switch: an empty cutout with a hot-swap socket below"
+  },
+  "/keys/8/state": {
+   "source": "seen",
+   "note": "under the typist's hand: drawn complete, never scored"
+  },
+  "/switches/family": {
+   "source": "inferred",
+   "note": "cross stems where caps are off"
+  },
+  "/switches/mechanism": {
+   "source": "inferred",
+   "note": "an MX cross stem; the exact clone is not visible"
+  },
+  "/switches/hotswap": {
+   "source": "inferred",
+   "note": "a socket shows in the empty cutout"
+  },
+  "/switches/light": {
+   "source": "seen",
+   "note": "the LED window above the stem where caps are off"
+  },
+  "/internals/mechanism": {
+   "source": "inferred",
+   "note": "cross stems where caps are off"
+  },
+  "/internals/pcb/switchMount": {
+   "source": "seen",
+   "note": "the socket under the empty cutout"
+  },
+  "/internals/pcb/socket": {
+   "source": "assumed",
+   "note": "Kailh's MX socket is the common one; the maker is not visible"
+  },
+  "/internals/plate/material": {
+   "source": "assumed",
+   "note": "a dark plate shows in the empty cutout; its material cannot be told"
+  },
+  "/keycaps/colourway": {
+   "source": "seen"
+  }
+ },
+ "notes": "Shows a board as it is: every listed key is what the photo shows on that position. Unlisted keys come from qmk:60_iso with Swedish legends, provenance assumed. The builder draws D11 and C11 as bare switches (mechanisms.json cherry-mx capOff), B00 as an empty cutout over a socket (switchOff), and B10 as a complete key it does not score."
+}

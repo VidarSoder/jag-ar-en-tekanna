@@ -1,0 +1,26 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "60",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:60_iso"
+ },
+ "keysMode": "patch",
+ "keys": [
+  {
+   "iso": "A03",
+   "state": "empty",
+   "capSwap": {
+    "kind": "moved",
+    "fromIso": "D01"
+   }
+  }
+ ],
+ "notes": "Must be rejected: an empty position has no cap to have been swapped."
+}
