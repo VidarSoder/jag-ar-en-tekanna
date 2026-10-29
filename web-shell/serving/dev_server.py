@@ -13,7 +13,8 @@ A site calls serve() from its own thin dev-server script:
               anything in watch is newer than the last build
       watch   the folders a build depends on (the site's source, its build, web-shell/)
 
-web-shell/site/ is served under /shell/ when app/ is (the build copies it there in dist/).
+web-shell/site/ is served under /shell/ when app/ is (the build copies it there in dist/). A page
+asking for the shared header or footer (<!--shell:top page-->) is served filled in, as built.
 """
 
 import functools
@@ -62,6 +63,20 @@ def handler_for(dist, build, watch, built):
                 path = path / "index.html"
             if built and path.suffix == ".html":
                 fresh_dist()
+            if not built and path.suffix == ".html" and path.is_file() and b"<!--shell:" in path.read_bytes():
+                # The shared header and footer, filled in as the build does (building/chrome.mjs).
+                html = subprocess.run(["node", str(SHELL / "building" / "chrome.mjs"), str(path.parent), path.name],
+                                      capture_output=True, check=True).stdout
+                body = gzip.compress(html, 6) if "gzip" in self.headers.get("Accept-Encoding", "") else html
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                if body is not html:
+                    self.send_header("Content-Encoding", "gzip")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                if self.command != "HEAD":
+                    self.wfile.write(body)
+                return None
             if path.suffix in TEXT and path.is_file() and "gzip" in self.headers.get("Accept-Encoding", ""):
                 body = gzip.compress(path.read_bytes(), 6)
                 self.send_response(200)

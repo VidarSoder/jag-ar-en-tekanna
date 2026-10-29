@@ -7,8 +7,9 @@
 | [`token-accounting/`](token-accounting/README.md) | En exakt, granskningsbar logg över varje token som används i projektet och vilken modell som använde den |
 | [`time-tracking/`](time-tracking/README.md) | Vart tiden går: varje Claude-tur, varje tidtagen körning (träning, rendering, utvärdering) och manuella poster |
 | [`mug-from-photo/`](mug-from-photo/README.md) | **SeeKopp** (inte hotdog): ett foto av en mugg in, en 3D-mugg ut på ett par sekunder, i webbläsaren |
-| [`web-shell/`](web-shell/README.md) | Det som foto-till-3D-sajterna delar: bygget för publicering och den lokala webbservern (mer flyttas hit steg för steg) |
-| [`keyboard-from-photo/`](keyboard-from-photo/README.md) | Ett foto av ett tangentbord in, ett 3D-tangentbord ut, på samma sätt som SeeKopp (under uppbyggnad: ett facitset först) |
+| [`web-shell/`](web-shell/README.md) | Det som foto-till-3D-sajterna delar: utseendet, sidhuvud och sidfot, scenen, Hur funkar det-sidans stil, bygget för publicering och den lokala webbservern. En ändring här når alla sajterna |
+| [`keyboard-from-photo/`](keyboard-from-photo/README.md) | **SeeTangent**: ett foto av ett tangentbord in, ett 3D-tangentbord ut, tangent för tangent (https://tangent-xgm.pages.dev/; läsningen av egna foton tränas) |
+| [`landing-page/`](landing-page/README.md) | **SeeLab**: sidan som länkar till verktygen (https://seelab.pages.dev/) |
 
 Varje del har en egen README med sin struktur och sina kommandon. Reglerna för hur
 repot är organiserat, hur tokens redovisas och vilket språk som gäller finns i

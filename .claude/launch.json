@@ -47,6 +47,34 @@
         "keyboard-from-photo/eval"
       ],
       "port": 8771
+    },
+    {
+      "name": "seetangent",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "keyboard-from-photo/dev-server.py",
+        "4818"
+      ],
+      "port": 4818
+    },
+    {
+      "name": "seetangent-dist",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "keyboard-from-photo/dev-server.py",
+        "4819",
+        "--dist"
+      ],
+      "port": 4819
+    },
+    {
+      "name": "seelab",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "landing-page/dev-server.py",
+        "4820"
+      ],
+      "port": 4820
     }
   ]
 }

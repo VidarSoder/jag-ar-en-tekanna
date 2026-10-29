@@ -9,7 +9,7 @@
 // A site calls this from its own thin build script with what is its own:
 //
 //   import { buildSite } from "../../web-shell/building/build-site.mjs";
-//   buildSite({ app, dist, liveSite, entries, pages, copy, worker, wasm, cache, quietSizes });
+//   buildSite({ app, dist, liveSite, entries, pages, copy, worker, wasm, connectBlob, cache, quietSizes });
 //
 //   app, dist     the site's source folder and the folder to write
 //   liveSite      the live site's URL, written into the pages' share tags; `--site <url>` on
@@ -21,9 +21,14 @@
 //                 left out: it is the source's record, not the site's)
 //   worker        the server (a module), bundled to _worker.js, or null for none
 //   wasm          true if the pages run WebAssembly (the content security policy allows it)
+//   connectBlob   true if the pages fetch blob: URLs they made themselves (a glTF viewer reads a
+//                 model's embedded textures that way); the policy then allows connect-src blob:
 //   cache         { "/path/*": "Cache-Control value" }, in order, before the security headers
 //                 (shell/fonts/ is cached for good without asking)
 //   quietSizes    path prefixes left out of the size list printed at the end
+//
+// A page that holds <!--shell:top <page>--> or <!--shell:foot <page>--> gets the shared header or
+// footer there, filled from the site's app/site.json (chrome.mjs).
 //
 // The site's version (the pages' <meta name="app-version">): the commit Cloudflare Pages
 // builds, or the local one.
@@ -33,11 +38,12 @@ import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { renderChrome } from "./chrome.mjs";
 
 const ESBUILD = "esbuild@0.28.2";
 const SHARED = join(dirname(fileURLToPath(import.meta.url)), "..", "site"); // served to the sites as shell/
 
-export function buildSite({ app, dist, liveSite, entries, pages, copy = [], worker = null, wasm = false, cache = {}, quietSizes = [] }) {
+export function buildSite({ app, dist, liveSite, entries, pages, copy = [], worker = null, wasm = false, connectBlob = false, cache = {}, quietSizes = [] }) {
   const argv = process.argv;
   const site = argv.includes("--site") ? argv[argv.indexOf("--site") + 1] : null;
   const version = (process.env.CF_PAGES_COMMIT_SHA ?? (() => { try { return execFileSync("git", ["rev-parse", "HEAD"]).toString(); } catch { return "local"; } })()).trim().slice(0, 12);
@@ -58,7 +64,7 @@ export function buildSite({ app, dist, liveSite, entries, pages, copy = [], work
   const script = entries[0], bundle = basename(script);
   const inlineScripts = new Set();
   for (const page of pages) {
-    let html = readFileSync(join(app, page), "utf8")
+    let html = renderChrome(app, readFileSync(join(app, page), "utf8"))  // the shared header and footer, if the page asks
       .replace(/^\s*<link rel="modulepreload"[^>]*>\n/gm, "")
       .replace(/<link rel="stylesheet" href="((?:src|shell)\/[a-z-]+\.css)">\n?/g, (_, file) => `<style>${minified(file)}</style>`)
       .replace(`<script type="module" src="${script}"></script>`, `<script type="module" src="${bundle}"></script>`)
@@ -69,7 +75,7 @@ export function buildSite({ app, dist, liveSite, entries, pages, copy = [], work
     writeFileSync(join(dist, page), html);
   }
 
-  cpSync(SHARED, join(dist, "shell"), { recursive: true, filter: (p) => !p.endsWith(".DS_Store") && !p.endsWith(".css") });
+  cpSync(SHARED, join(dist, "shell"), { recursive: true, filter: (p) => !p.endsWith(".DS_Store") && !p.endsWith(".css") && !p.endsWith(".html") });
   for (const f of copy) cpSync(join(app, f), join(dist, f), { recursive: true, filter: (p) => !p.endsWith(".DS_Store") && !p.endsWith("manifest.json") });
 
   // The server as Cloudflare Pages' _worker.js; _routes.json sends it only /api/*, so every
@@ -85,7 +91,7 @@ export function buildSite({ app, dist, liveSite, entries, pages, copy = [], work
   // microphone or location.
   const CSP = [
     "default-src 'self'", `script-src 'self'${wasm ? " 'wasm-unsafe-eval'" : ""} ${[...inlineScripts].join(" ")}`, "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:", "font-src 'self'", "connect-src 'self'", "worker-src 'self'", "manifest-src 'self'",
+    "img-src 'self' data: blob:", "font-src 'self'", `connect-src 'self'${connectBlob ? " blob:" : ""}`, "worker-src 'self'", "manifest-src 'self'",
     "object-src 'none'", "frame-src 'none'", "base-uri 'none'", "form-action 'none'", "frame-ancestors 'none'", "upgrade-insecure-requests",
   ].join("; ");
   // The shared fonts never change under their name.

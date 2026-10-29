@@ -7,6 +7,9 @@ mug-from-photo/eval/gold/teacher/
 mug-from-photo/eval/out/
 mug-from-photo/training/data/
 mug-from-photo/dist/
+keyboard-from-photo/dist/
+landing-page/dist/
+.wrangler/
 .DS_Store
 
 # hand-made reference mugs: the check pictures are made again by eval/handmade/make-mug.mjs

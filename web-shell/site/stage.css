@@ -1,0 +1,219 @@
+/* The sites' shared stage: the page is one stage, the model drawn over it, with the photo that
+   is read (large while it is scanned and traced, then docked as a card in the bottom-left slot,
+   expanded beside the model to compare), the loading bar, the verdict stamp, the message card,
+   the round pills and the download menu, and the example photos along its foot. Every box has its
+   size before anything loads, so nothing moves; animations only touch transform and opacity.
+   Served at shell/stage.css (inlined by the build), after shell/base.css; a site's own sheet comes
+   after this one. Classes on the stage: .busy (a photo is being read), .has-mug (a model is
+   shown; the name is SeeKopp's, kept for both), .docked, .compare. */
+
+:root { --card: clamp(84px, 10vw, 140px); } /* the docked photo's card */
+
+/* --- the stage, with the result bar along its foot -------------------------------- */
+
+/* On wider screens the stage is narrower than the header and footer, so it sits framed
+   inside the page's column; on phones it takes the whole width. */
+@media (min-width: 900px) { .work { justify-self: center; width: min(100% - 96px, 1120px); } }
+.work { display: grid; grid-template-rows: minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; min-height: 0;
+  /* A lit centre falling off into a table-like floor, with soft inner shading. */
+  background: radial-gradient(75% 60% at 50% 36%, var(--stage-hi), transparent 72%), linear-gradient(180deg, transparent 55%, var(--floor) 100%), var(--stage);
+  box-shadow: inset 0 1px 0 var(--edge), inset 0 0 0 1px var(--line), 0 24px 60px -32px rgb(70 40 20 / 0.35); }
+.stage { display: grid; grid-template-rows: minmax(0, 1fr) 72px; min-height: 0; }
+.view { position: relative; min-height: 0; container: view / size; }
+#viewer { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab;
+  /* The scene melts into the stage at its top and bottom rather than ending in a line. */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 86%, transparent 100%); }
+#viewer:active { cursor: grabbing; }
+/* While a new photo is read, the last model and its size step back. */
+#viewer, .spec { transition: opacity 0.3s; }
+.busy #viewer, .busy .spec.on { opacity: 0; }
+
+.empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); pointer-events: none; transition: opacity 0.3s; }
+.busy .empty, .has-mug .empty { opacity: 0; }
+.hint { position: absolute; right: 16px; top: 14px; font-size: 12px; color: var(--muted); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+.has-mug:not(.busy) .hint { opacity: 1; }
+/* The angle control: a see-through pad with a knob, at the stage's right, there once a mug is.
+   Pull the knob and the camera moves that way (round the machine, up or down) for as long as
+   it is held; let go and the knob springs back and the view stays. Over the layout (absolute),
+   so it never moves anything. */
+.stick { position: absolute; z-index: 2; right: 18px; top: calc(50% - 36px); width: 72px; height: 72px; border-radius: 50%;
+  background: rgb(255 255 255 / 0.14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5), 0 6px 18px rgb(0 0 0 / 0.16);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); touch-action: none; cursor: grab;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.has-mug:not(.busy) .stick { opacity: 1; pointer-events: auto; }
+.stick svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: rgb(255 255 255 / 0.75); }
+.stick .knob { position: absolute; left: 21px; top: 21px; width: 30px; height: 30px; border-radius: 50%; background: rgb(255 255 255 / 0.78);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.28), inset 0 0 0 1px rgb(255 255 255 / 0.9); transition: transform 0.2s cubic-bezier(.3, 1.6, .5, 1); }
+.stick.held { cursor: grabbing; }
+.stick.held .knob { transition: none; }
+.stick:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.status { position: absolute; left: 50%; top: 14px; width: 210px; display: grid; grid-template-columns: minmax(0, 1fr) 5ch; column-gap: 8px; height: 41px; align-items: center; padding: 7px 12px 8px; border-radius: 12px; background: var(--surface); box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), inset 0 0 0 1px var(--line); font-size: 13px; font-weight: 550; opacity: 0; transform: translate(-50%, -4px); transition: opacity 0.25s, transform 0.25s; pointer-events: none; }
+.status.on { opacity: 1; transform: translate(-50%, 0); }
+.status > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.status .pct { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; } /* one size whatever it says: fixed height, "100 %" never wraps */
+.status i { grid-column: 1 / -1; height: 2px; margin-top: 6px; border-radius: 2px; background: var(--soft); overflow: hidden; }
+.status b { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); transition: transform 0.2s linear; }
+
+.notice { position: absolute; left: 50%; top: 50%; width: min(360px, calc(100% - 32px)); transform: translate(-50%, -50%); display: grid; gap: 6px; padding: 18px 20px; border-radius: 14px; background: var(--surface); box-shadow: 0 8px 30px rgb(0 0 0 / 0.12), inset 0 0 0 1px var(--line); font-size: 14px; }
+.notice small { color: var(--muted); font-size: 13px; }
+.notice { justify-items: center; text-align: center; }
+.notice .pill.primary { margin-top: 8px; background: var(--ink); color: var(--on-ink); }
+.notice[hidden] { display: none; }
+/* Sending the photo of a failed reading: there from the start (the card never grows), the
+   button a fixed width so its changing words move nothing. */
+.notice-share { margin-top: 2px; }
+.notice-share[hidden] { display: none; }
+.notice-share small { font-size: 12px; line-height: 1.6; }
+/* The send link: a fixed width, its words changing in place, so nothing around it moves. */
+.notice-share .link { display: inline-block; width: 6.8em; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--ink); text-align: left; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.notice-share .link[aria-disabled="true"] { opacity: 0.55; cursor: default; text-decoration: none; }
+.notice-share a { color: inherit; text-underline-offset: 2px; }
+.notice-share .pill[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+
+/* The photo: large while it is read (scanned, then traced); then it docks as a small card
+   in the bottom-left slot over the model, and a click expands it beside the model to
+   compare. It fits its box at its own proportions (--ar); moving between the three places
+   is one transform (main.js, flip). */
+/* Its box is fixed and kept clear of every control: on wide stages between two equal side
+   rails (the left one holds the slot and its two buttons, the right one the download), so
+   it stays centred; on tall stages above the bottom row. The photo fits inside at its own
+   proportions and can never grow past it. The controls are drawn above it (z-index), so
+   even the flight into the corner passes under the buttons, not over them. */
+.view { --rail: max(var(--card), 198px); }
+.photo { position: absolute; inset: 64px calc(14px + var(--rail) + 16px) 24px; display: grid; place-items: center; pointer-events: none; container-type: size; z-index: 1; }
+.slot, .photo-actions, .save, .status, .notice, .hint, .spec { z-index: 2; }
+.photo[hidden] { display: none; }
+.frame { position: relative; display: block; width: min(100cqw, 100cqh * var(--ar, 1)); aspect-ratio: var(--ar, 1); padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: none; box-shadow: 0 10px 40px rgb(0 0 0 / 0.14); transform-origin: 0 0; }
+.frame:disabled { cursor: default; }
+.frame canvas { display: block; width: 100%; height: 100%; }
+.frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0 46%, rgb(255 255 255 / 0.5) 50%, transparent 54%); transform: translateY(-60%); animation: scan 1.4s ease-in-out infinite alternate; }
+.frame.traced::after { animation: none; opacity: 0; }
+@keyframes scan { to { transform: translateY(60%); } }
+#trace { position: absolute; inset: 0; width: 100%; height: 100%; }
+#trace path { fill: none; stroke: #fff; stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.5)); }
+#trace path.draw { animation: draw 0.6s cubic-bezier(0.6, 0, 0.2, 1) forwards; }
+#trace .axis { stroke-dasharray: 4 5 !important; stroke-width: 1; opacity: 0.6; animation: none !important; stroke-dashoffset: 0 !important; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* The verdict, as in the app that told hot dogs from not hot dogs: Mugg! or Inte mugg!, stamped
+   onto the upper part of the photo, well clear of the progress bar and the message card. */
+.stamp { position: absolute; left: 50%; top: 30%; display: flex; align-items: center; gap: 9px; padding: 7px 18px 7px 7px; border-radius: 999px; color: #fff; font-size: 19px; font-weight: 750; letter-spacing: -0.01em; box-shadow: 0 10px 28px rgb(0 0 0 / 0.25), 0 0 0 4px rgb(255 255 255 / 0.85); opacity: 0; transform: translate(-50%, -50%) rotate(-7deg) scale(1.35); transition: opacity 0.18s, transform 0.32s cubic-bezier(0.2, 1.3, 0.4, 1); pointer-events: none; z-index: 3; }
+.stamp.show { opacity: 1; transform: translate(-50%, -50%) rotate(-7deg) scale(1); }
+.stamp.yes { background: #1a7f37; } /* dark enough for white text (4.5:1) */
+.stamp.no { background: #c42b1c; }
+.stamp b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; font-size: 15px; }
+.stamp.yes b { color: #1a7f37; }
+.stamp.no b { color: #c42b1c; }
+
+/* How fast: the seconds from photo to 3D, large. */
+.spec { position: absolute; left: 20px; top: 16px; display: grid; gap: 2px; opacity: 0; transform: translateY(-4px); transition: opacity 0.4s 0.25s, transform 0.4s 0.25s; pointer-events: none; }
+.spec.on { opacity: 1; transform: none; }
+/* The loading bar and the seconds never show at once (on phones they share a place): the
+   seconds leave at once and the bar comes just after; the seconds return once it has gone. */
+.view:has(.status.on) .spec, .busy .spec.on { opacity: 0; transition: opacity 0.1s, transform 0.1s; }
+.status.on { transition-delay: 0.1s; }
+.spec strong { font: 400 clamp(26px, 2.6vw, 34px)/1.05 var(--display); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.spec span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Above the photo's slot: do it again, or pick another. */
+.photo-actions { position: absolute; left: 14px; bottom: calc(14px + var(--card) + 10px); display: flex; gap: 8px; }
+.compare .photo-actions { opacity: 0; pointer-events: none; }
+/* The download, bottom right, always there (inactive until there is a mug). */
+.save { position: absolute; right: 14px; bottom: 14px; }
+/* The print toggle: a round pill left of the download (which is var(--save-w) wide). */
+.view { --save-w: 112px; }
+.save .pill { min-width: var(--save-w); justify-content: center; }
+.pill.round { position: absolute; z-index: 2; right: calc(14px + var(--save-w) + 8px); bottom: 14px; width: 32px; padding: 0; justify-content: center; }
+.pill.round svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pill.round .off { opacity: 0; transition: opacity 0.12s; }
+.pill.round[aria-pressed="false"] .off { opacity: 1; }
+.pill.round[data-tip]::after { left: auto; right: 0; }
+.save .pill[data-tip]::after { left: auto; right: 0; }
+.save .pill:not([aria-disabled="true"])::after { display: none; } /* usable: the menu says it */
+/* Two downloads, with the photo's print or with the glaze colours only: a card that opens
+   above the button on hover, keyboard focus or a tap. Its padding is a transparent bridge,
+   so the pointer can move up to it without it closing. Outside the layout: nothing moves. */
+.save-options { position: absolute; right: 0; bottom: 100%; padding-bottom: 8px; width: 284px; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity 0.14s, transform 0.14s; z-index: 4; }
+.save:has(.pill:not([aria-disabled="true"])):is(:hover, :focus-within, .open) .save-options { opacity: 1; transform: none; pointer-events: auto; }
+.save-options .card { display: grid; gap: 2px; padding: 6px; border-radius: 16px; background: var(--surface); box-shadow: 0 14px 40px rgb(0 0 0 / 0.22), inset 0 0 0 1px var(--line); }
+.save-options button { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 10px; width: 100%; padding: 8px 10px 8px 8px; border: 0; border-radius: 11px; background: none; text-align: left; cursor: pointer; transition: background-color 0.1s; }
+.save-options button:hover, .save-options button:focus-visible { background: color-mix(in srgb, var(--mustard) 22%, transparent); outline: none; }
+/* Printing: one row, the two formats as small buttons on its right. */
+.save-options .print-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 10px; margin-top: 4px; padding: 10px 8px 4px; border-top: 1px solid var(--line); }
+.save-options .print-row span:not(.formats) { display: grid; font-size: 14px; white-space: nowrap; }
+.save-options .formats { display: flex; gap: 4px; }
+.save-options .formats button { display: block; width: auto; padding: 7px 10px; border-radius: 9px; font: 650 12px/1 inherit; letter-spacing: 0.03em; color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent); transition: background-color 0.12s, color 0.12s, box-shadow 0.12s; }
+.save-options .formats button:hover, .save-options .formats button:focus-visible { color: var(--surface); background: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); outline: none; }
+.save-options .formats button:active { background: color-mix(in srgb, var(--ink) 80%, transparent); }
+.save .pill[aria-busy="true"] { animation: busy 1s ease-in-out infinite alternate; }
+@keyframes busy { to { opacity: 0.5; } }
+.save-options svg { width: 34px; height: 34px; padding: 7px; border-radius: 10px; background: color-mix(in srgb, var(--ink) 7%, transparent); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.save-options span { display: grid; gap: 1px; font-size: 14px; font-weight: 650; }
+.save-options small { font-size: 12px; font-weight: 450; color: var(--muted); }
+.save-options p { padding: 6px 10px 4px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 2px; }
+
+
+/* The corner slot is always there: an upload target until a photo docks into it. */
+.slot { position: absolute; left: 14px; bottom: 14px; width: var(--card); height: var(--card); display: grid; place-content: center; justify-items: center; gap: 4px; padding: 0; border-radius: 12px; border: 1.5px dashed color-mix(in srgb, var(--ink) 22%, transparent); background: none; color: var(--muted); font-size: 12px; text-align: center; cursor: pointer; transition: opacity 0.3s, border-color 0.2s; }
+.slot:hover { border-color: var(--ink); color: var(--ink); }
+.slot span { display: grid; justify-items: center; gap: 4px; }
+.slot svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.slot .loading, .busy .slot .idle { display: none; }
+.busy .slot .loading { display: grid; }
+.spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.docked .slot, .compare .slot { opacity: 0; pointer-events: none; }
+.docked .frame, .compare .frame { pointer-events: auto; cursor: zoom-in; }
+.docked .frame { border-radius: calc(10px / var(--s, 1)); box-shadow: 0 0 0 calc(3px / var(--s, 1)) var(--surface), 0 calc(8px / var(--s, 1)) calc(24px / var(--s, 1)) rgb(0 0 0 / 0.18); }
+.docked .frame:hover { box-shadow: 0 0 0 calc(3px / var(--s, 1)) var(--surface), 0 0 0 calc(5px / var(--s, 1)) var(--ink), 0 calc(8px / var(--s, 1)) calc(24px / var(--s, 1)) rgb(0 0 0 / 0.18); }
+.docked #trace .axis { display: none; }
+.compare .frame { cursor: zoom-out; }
+.compare .photo { inset: 76px calc(50% + 8px) 28px 24px; }
+.compare #viewer { left: 50%; width: 50%; }
+/* Tall and near-square stages: the photo's two buttons stand beside its slot, and the photo
+   above that row. (Below 4:3 this gives a near-square photo more room than the side rails.) */
+@container view (max-aspect-ratio: 4/3) {
+  .photo { inset: 64px 24px calc(14px + var(--card) + 16px); }
+  .photo-actions { left: calc(14px + var(--card) + 10px); bottom: 14px; }
+}
+@container view (max-aspect-ratio: 1/1) {
+  .compare .photo { inset: 76px 24px calc(50% + 8px); }
+  .compare #viewer { left: 0; width: 100%; top: 50%; height: 50%; }
+}
+
+.dock { display: flex; align-items: center; justify-content: safe center; gap: 8px; padding: 0 16px 12px; overflow-x: auto; scrollbar-width: none; }
+.ex { flex: none; width: 52px; height: 52px; padding: 2px; border: 0; border-radius: 14px; background: none; cursor: pointer; transition: transform 0.15s; }
+.ex img { display: block; width: 48px; height: 48px; border-radius: 12px; object-fit: cover; }
+.ex:hover { transform: translateY(-2px); }
+.ex[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
+body.dragging .work { box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* --- phones: the page scrolls, the stage is near square, the bar wraps -------------- */
+
+@media (max-width: 639px) {
+  .work { grid-template-rows: auto auto; }
+  /* Taller by the second row of examples below, so the model keeps its room. */
+  .stage { height: calc(clamp(380px, 118vw, 74svh) + 40px); grid-template-rows: minmax(0, 1fr) auto; }
+  /* The examples always fit: two rows of seven equal cells, no sideways strip. */
+  .dock { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 0 12px 12px; overflow: visible; }
+  .ex { width: auto; height: auto; aspect-ratio: 1; padding: 1px; border-radius: 10px; }
+  .ex img { width: 100%; height: 100%; border-radius: 9px; }
+  /* The model is drawn below the size, never under it. */
+  #viewer { top: 64px; height: calc(100% - 64px - 56px); }
+  /* The photo's two buttons stand beside its card, not above it, so they stay off the model. */
+  .photo-actions { left: calc(14px + var(--card) + 10px); bottom: 14px; }
+  /* No room for three along the bottom: the download goes top right, where the hint was,
+     and the loading bar top left, ending before it: each has its own place. */
+  .view { --save: 118px; }
+  .save { top: 12px; bottom: auto; width: var(--save); }
+  .pill.round { top: 12px; bottom: auto; right: calc(14px + var(--save) + 8px); }
+  /* The buttons along the top explain themselves below, where there is room, not above. */
+  .save .pill[data-tip]::after, .pill.round[data-tip]::after { bottom: auto; top: calc(100% + 8px); transform: translateY(-3px); }
+  .save .pill { width: 100%; justify-content: center; padding: 0 10px 0 8px; }
+  .save-options { top: 100%; bottom: auto; padding: 8px 0 0; transform: translateY(-6px); width: min(284px, calc(100vw - 48px)); }
+  .status { left: 12px; top: 12px; width: calc(100% - 12px - 14px - var(--save) - 8px - 80px); max-width: 260px; padding: 7px 10px 8px; column-gap: 6px; font-size: 12px; transform: translateY(-4px); }
+  .status.on { transform: none; }
+  .hint { display: none; }
+  .spec strong { font-size: 26px; }
+}
