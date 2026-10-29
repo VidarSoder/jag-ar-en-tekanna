@@ -145,17 +145,17 @@ mug-from-photo/
 
 ## Precision, today
 
-Measured on 2026-10-29 with the gold sets (openly licensed photos, silhouettes checked by eye,
+Measured on 2026-10-29 with the gold sets, the cut-out in two passes (the whole photo, then a crop round the cup) (openly licensed photos, silhouettes checked by eye,
 eval/run-gold.mjs). The harness draws our fitted mug through our fitted camera and scores it
 against the gold silhouette (IoU).
 
 | | Result |
 |---|---|
-| Main gold set (25 mugs, side views, handle left or right) | 25 of 25 read, mean IoU 94.4%, handle side 25 of 25 |
+| Main gold set (25 mugs, side views, handle left or right) | 25 of 25 read, mean IoU 94.7%, handle side 25 of 25 |
 | The same with a tape-measure band in front | mean IoU 93.1% |
-| YCB rig photos (exact 3D truth) | 15 of 16 read, mean IoU 86.5% |
-| Hand-measured reference cups | mean IoU 94.2%, tilt within 4.2° on average |
-| Wide gold set (25 cups the main set lacks) | 20 of 25 read, mean IoU 66.8%: plain mugs of other shapes and materials, handles toward or away, a hand holding the cup all read at 89–98%; **cups on saucers** (46–69%, the saucer is cut out with the cup), glass (28–75%), a top-down photo, a squat teacup, a double handle and a knob handle are not yet read |
+| YCB rig photos (exact 3D truth) | 16 of 16 read, mean IoU 94.1% |
+| Hand-measured reference cups | mean IoU 94.3%, tilt within 4.1° on average |
+| Wide gold set (25 cups the main set lacks) | 20 of 25 read, mean IoU 67.2%: plain mugs of other shapes and materials, handles toward or away, a hand holding the cup all read at 89–98%; **cups on saucers** (46–69%, the saucer is cut out with the cup), glass (28–75%), a top-down photo, a squat teacup, a double handle and a knob handle are not yet read |
 
 ## Commands
 

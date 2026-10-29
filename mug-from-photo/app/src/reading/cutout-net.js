@@ -153,25 +153,67 @@ function concat(a, b) {
 
 // Cut the mug out of a photo (RGBA pixels, any size): letterbox to the model's input with
 // the edge pixels repeated (as in training), run, undo the letterbox. Returns 0/1 per pixel.
-export function cutOut(net, image) {
-  const box = letterbox(net.input, image);
-  return unletterbox(net.run(box.rgb, box.N, box.N), box, image);
+// Two passes, coarse to fine: the whole photo first, to find the cup, then a crop round the cup
+// at the model's full input, which gives a cup a third of the photo wide two to three times the
+// pixels (thin and dark handles, the rim, the base); the crop's answer replaces the first one
+// inside it. Skipped when the cup already fills most of the frame. { refine: false }: one pass.
+export function cutOut(net, image, options) {
+  return cutOutParts(net, image, options).mask;
 }
 
 // The cup and, from a model with a handle output, the handle's pixels (null otherwise): both
-// 0/1 per pixel, from one run.
-export function cutOutParts(net, image) {
-  const box = letterbox(net.input, image), logits = net.run(box.rgb, box.N, box.N);
+// 0/1 per pixel.
+export function cutOutParts(net, image, { refine = true } = {}) {
+  const once = (img) => { const box = letterbox(net.input, img); return parts(net, net.run(box.rgb, box.N, box.N), box, img); };
+  const first = once(image), area = refine ? cropFor(first.mask, image) : null;
+  return area ? merged(first, once(crop(image, area)), area, image) : first;
+}
+
+// The same with a model that answers later (cutout-gpu.js), or either kind.
+export async function cutOutAsync(net, image, options) {
+  return (await cutOutPartsAsync(net, image, options)).mask;
+}
+
+export async function cutOutPartsAsync(net, image, { refine = true } = {}) {
+  const once = async (img) => { const box = letterbox(net.input, img); return parts(net, await net.run(box.rgb, box.N, box.N), box, img); };
+  const first = await once(image), area = refine ? cropFor(first.mask, image) : null;
+  return area ? merged(first, await once(crop(image, area)), area, image) : first;
+}
+
+function parts(net, logits, box, image) {
   const mask = unletterbox(logits, box, image), handle = net.parts > 1 ? unletterbox(logits, box, image, 1) : null;
   // The handle is cup too: where the cup output missed a dark handle, the handle output may not.
   if (handle) for (let i = 0; i < mask.length; i++) mask[i] |= handle[i];
   return { mask, handle };
 }
 
-// The same with a model that answers later (cutout-gpu.js), or either kind.
-export async function cutOutAsync(net, image) {
-  const box = letterbox(net.input, image);
-  return unletterbox(await net.run(box.rgb, box.N, box.N), box, image);
+// Where to look closer: the cut-out's bounding box with a margin (a sixth of its size on each
+// side, for a handle the first pass lost), or null when there is nothing or it already fills
+// most of the frame (a crop would hardly be larger).
+const MARGIN = 1 / 6, FILLS = 0.7;
+function cropFor(mask, { width: W, height: H }) {
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (mask[y * W + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return null;
+  const mx = Math.ceil(MARGIN * (x1 - x0 + 1)), my = Math.ceil(MARGIN * (y1 - y0 + 1));
+  const area = [Math.max(0, x0 - mx), Math.max(0, y0 - my), Math.min(W, x1 + 1 + mx), Math.min(H, y1 + 1 + my)];
+  return Math.max(area[2] - area[0], area[3] - area[1]) >= FILLS * Math.max(W, H) ? null : area;
+}
+
+function crop({ width: W, data }, [x0, y0, x1, y1]) {
+  const w = x1 - x0, h = y1 - y0, out = new Uint8ClampedArray(w * h * 4);
+  for (let y = 0; y < h; y++) out.set(data.subarray(((y0 + y) * W + x0) * 4, ((y0 + y) * W + x1) * 4), y * w * 4);
+  return { width: w, height: h, data: out };
+}
+
+// The close look inside its crop, the first pass outside it.
+function merged(first, close, [x0, y0, x1, y1], { width: W }) {
+  const w = x1 - x0;
+  for (const key of ["mask", "handle"]) {
+    if (!first[key]) continue;
+    for (let y = y0; y < y1; y++) first[key].set(close[key].subarray((y - y0) * w, (y - y0 + 1) * w), y * W + x0);
+  }
+  return first;
 }
 
 function letterbox(N, { width: W, height: H, data }) {
