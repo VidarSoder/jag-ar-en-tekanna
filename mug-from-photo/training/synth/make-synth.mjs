@@ -2,7 +2,7 @@
 // after batch, into training/data/synth/: photos/<id>.jpg, masks/<id>.png (the middle mug's
 // visible pixels, exact), handles/<id>.png (the handle's part of that mask) and scenes.jsonl
 // (each scene's mug/1, camera, what is around). Seeds are consecutive, so a run can be
-// continued with --start. --handles-only redraws scenes already made for their handle masks
+// continued with --start (scenes already made are skipped). --handles-only redraws scenes already made for their handle masks
 // alone (the same seed draws the same scene), checking that the mask comes out the same (to
 // 0.5 % of its pixels: the builder has changed a little since the early seeds were drawn); it
 // skips scenes that have one, so a stopped pass carries on where it was. --step draws every
@@ -87,6 +87,7 @@ const name = (seed) => `s${String(seed).padStart(6, "0")}`;
   const STUCK = join(OUT, "stuck.json"), stuck = new Set(existsSync(STUCK) ? JSON.parse(readFileSync(STUCK, "utf8")) : []);
   const todo = Array.from({ length: Math.ceil(COUNT / STEP) }, (_, i) => START + i * STEP)
     .filter((seed) => !stuck.has(seed))
+    .filter((seed) => HANDLES_ONLY || !existsSync(join(OUT, "photos", `${name(seed)}.jpg`))) // a restart carries on
     .filter((seed) => !HANDLES_ONLY || (existsSync(join(OUT, "masks", `${name(seed)}.png`)) && !existsSync(join(OUT, "handles", `${name(seed)}.png`))));
   for (let at = 0; at < todo.length; at += BATCH) {
     const seeds = todo.slice(at, at + BATCH);
