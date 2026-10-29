@@ -12,6 +12,8 @@ Status: set up, nothing built yet. Start with [docs/approach.md](docs/approach.m
 keyboard-from-photo/
 ├── README.md              this map
 ├── docs/
+│   ├── goal.md            what the gold set must hold before anything is built; the named boards
+│   ├── sweclockers-study.md  the owner's study of what Swedish keyboard owners use: the priorities
 │   └── approach.md        how this part works and which of the project's tools it uses
 └── eval/
     └── gold/              the gold set: openly licensed keyboard photos with checked answers
