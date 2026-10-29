@@ -157,6 +157,9 @@ h3 {{ margin:0 0 2px; font-size:16px; }}
 dialog {{ border:0; padding:0; background:transparent; max-width:96vw; max-height:94vh; }}
 dialog::backdrop {{ background:rgba(0,0,0,.85); }}
 dialog .figure {{ width:min(94vw, calc(90vh * var(--ar))); cursor:zoom-out; }}
+.stage3d {{ position:relative; }}
+.rebuild {{ position:absolute; right:12px; bottom:12px; border:0; border-radius:999px; padding:6px 14px; font:inherit;
+  font-size:13px; background:rgba(20,20,22,.78); color:#fff; cursor:pointer; }}
 dialog p {{ color:#eee; text-align:center; margin:8px 0 0; font-size:14px; }}
 @media (max-width:520px) {{ header, main, .bar .in {{ padding-left:16px; padding-right:16px; }} .grid {{ grid-template-columns:1fr; }} }}
 </style>
@@ -190,7 +193,7 @@ dialog p {{ color:#eee; text-align:center; margin:8px 0 0; font-size:14px; }}
   <section><h2>Borttagna</h2><ul class="removed">{removed_items}</ul></section>
 </main>
 <dialog id="big"></dialog>
-<dialog id="three"><div class="pair"><model-viewer camera-controls auto-rotate shadow-intensity="1" exposure="1.05" camera-orbit="0deg 55deg auto" alt="3D-modell"></model-viewer><img alt="Foto, vår modell genom samma kamera, och siluetterna"></div><p></p></dialog>
+<dialog id="three"><div class="pair"><div class="stage3d"><model-viewer camera-controls shadow-intensity="1" exposure="1.05" camera-orbit="-10deg 58deg auto" animation-name="build" alt="3D-modell"></model-viewer><button class="rebuild" type="button">Bygg igen</button></div><img alt="Foto, vår modell genom samma kamera, och siluetterna"></div><p></p></dialog>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <script>
 const state = {{ set: "all", brand: "all" }};
@@ -221,12 +224,18 @@ document.querySelectorAll(".card .figure").forEach(f => f.addEventListener("clic
 big.addEventListener("click", e => {{ if (e.target === big) big.close(); }});
 const three = document.getElementById("three");
 document.querySelectorAll(".show3d").forEach(b => b.addEventListener("click", () => {{
-  three.querySelector("model-viewer").src = b.dataset.glb;
+  const mv = three.querySelector("model-viewer");
+  mv.src = b.dataset.glb;
+  mv.addEventListener("load", () => {{ mv.currentTime = 0; mv.play({{ repetitions: 1 }}); }}, {{ once: true }});
   three.querySelector("img").src = b.dataset.compare;
-  three.querySelector("p").textContent = b.dataset.title + " · vår 3D-modell (dra för att vrida) och jämförelsen med fotot";
+  three.querySelector("p").textContent = b.dataset.title + " · vår 3D-modell byggs upp tangent för tangent (dra för att vrida) och jämförelsen med fotot";
   three.showModal();
 }}));
 three.addEventListener("click", e => {{ if (e.target === three) three.close(); }});
+three.querySelector(".rebuild").addEventListener("click", () => {{
+  const mv = three.querySelector("model-viewer");
+  mv.pause(); mv.currentTime = 0; mv.play({{ repetitions: 1 }});
+}});
 </script>
 </body>
 </html>

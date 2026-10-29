@@ -37,7 +37,8 @@ eval/references/
 ├── building/
 │   ├── model.py            reference -> triangles: case wedge, keycaps per profile row (height, tilt, dish)
 │   ├── legends.py          the legend atlas: one texture cell per cap top, its colour and legends as printed
-│   ├── glb.py              GLB writer: PBR materials, the atlas embedded, real size in metres
+│   ├── assembly.py         how a keyboard assembles: the case rises, the keys drop in from F and J outward
+│   ├── glb.py              GLB writer: the case and every key as nodes of their own, the "build" animation
 │   └── fonts/              Noto Sans SemiBold, Noto Sans Symbols 2, Noto Sans Math (OFL.txt): the legends' type
 ├── viewing/
 │   ├── camera.py           the fitted camera (pinhole, k1), its JSON
@@ -56,6 +57,24 @@ eval/references/
 
 Run both through `time-tracking/bin/timelog run --activity "keyboard-from-photo: 3D gold, ..." --`.
 The gallery (`eval/gold/make-gallery.py`) shows each reference in 3D beside its photo.
+
+## Every key a part of its own: the build animation
+
+A keyboard appears on the page by building itself, so every model is made of parts: the case, and
+each key as a node of its own at its pivot (the middle of its footprint, at its base), with its
+own mesh, all keys sharing the legend atlas. A key node's `extras` hold its index, legend, place in
+the layout (u) and start time; the scene's `extras.assembly` names the choreography and its timing.
+The file carries it as an animation, `build` (`building/assembly.py`):
+
+1. the case rises out of the table (0.7 s, easing out);
+2. the keys drop in, in a wave from the homing keys F and J outward (0.075 s per key unit of
+   distance, a little jitter so a ring does not land as one), each falling 55 mm with a slight
+   turn, landing with a squash, one bounce and a settle (0.46 s);
+3. the space bar comes last, from higher and heavier.
+
+About 2.2 s for a full-size board. Any glTF viewer plays it (the gallery's "Visa 3D" does, with
+"Bygg igen" to replay); the site's own WebGL viewer can redo it in a shader from the same table, so
+the keys can glow, ring or follow the reading as it happens.
 
 ## The references
 

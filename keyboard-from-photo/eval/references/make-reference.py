@@ -278,7 +278,7 @@ def make(id_):
     colours = {m: np.array([int(m[i:i + 2], 16) for i in (5, 7, 9)]) / 255 for m in set(mats) if m.startswith("key:")}
     colours["case"] = np.array([int(kb["case"]["colour"][i:i + 2], 16) for i in (1, 3, 5)]) / 255
     (out / "model.glb").write_bytes(to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
-                                           uvs=uvs, atlas=atlas))
+                                           uvs=uvs, atlas=atlas, parts=build.parts))
 
     # the camera from the keys; for a photo from well off vertical, the case's extent and heights
     # from the silhouette, then the camera again with that case (twice)
@@ -300,7 +300,7 @@ def make(id_):
         kb["case"]["footprintMm"] = {"width": round((right - left) * PITCH, 1), "depth": round((front - back) * PITCH, 1)}
         points, tris, mats, uvs, atlas = build(ref)
         (out / "model.glb").write_bytes(to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
-                                               uvs=uvs, atlas=atlas))
+                                               uvs=uvs, atlas=atlas, parts=build.parts))
     ref["cameraTiltDeg"] = round(tilt, 1)
     ref["camera"] = cam.as_json()
     (out / "reference.json").write_text(json.dumps(ref, indent=1, ensure_ascii=False) + "\n")

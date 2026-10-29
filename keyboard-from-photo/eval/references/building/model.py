@@ -37,8 +37,9 @@ class Mesh:
     the point; (0, 0) where the material has no texture)."""
 
     def __init__(self):
-        self.p, self.t, self.m, self.uv = [], [], [], []
+        self.p, self.t, self.m, self.uv, self.k = [], [], [], [], []
         self.uv_of = None
+        self.key = -1                                       # the key the next triangles belong to (-1: the case)
 
     def tri(self, a, b, c, mat):
         n = len(self.p)
@@ -46,6 +47,7 @@ class Mesh:
         self.uv += [self.uv_of(q) if self.uv_of else (0.0, 0.0) for q in (a, b, c)]
         self.t.append((n, n + 1, n + 2))
         self.m.append(mat)
+        self.k.append(self.key)
 
     def quad(self, a, b, c, d, mat):
         self.tri(a, b, c, mat)
@@ -53,6 +55,9 @@ class Mesh:
 
     def arrays(self):
         return np.array(self.p, float), np.array(self.t, int), list(self.m), np.array(self.uv, float)
+
+    def key_ids(self):
+        return np.array(self.k, int)
 
 
 def rounded_rect(x0, y0, x1, y1, r, seg=4):
@@ -174,10 +179,22 @@ def build(ref):
             faces.append({"w_mm": tx1 - tx0, "h_mm": ty1 - ty0, "cap_rgb": tuple(int(cap[k:k + 2], 16) for k in (1, 3, 5)),
                           "legend": key.get("legend") if j == 0 else None, "style": draw.get("style", "center"),
                           "worn": draw.get("worn"), "colour": legend_rgb})
-            caps.append((key, ax, ay, bx, by))
+            caps.append((i, key, ax, ay, bx, by))
     atlas, cells = make_atlas(faces)
-    for (key, ax, ay, bx, by), cell in zip(caps, cells):
+    spans = {}
+    for (i, key, ax, ay, bx, by), cell in zip(caps, cells):
         base = plane((ay + by) / 2) - sink
+        mesh.key = i
         keycap(mesh, ax, ay, bx, by, base, profile, row_of(key, profile), "keys", cell)
+        x0, y0, x1, y1, z = spans.get(i, (ax, ay, bx, by, base))
+        spans[i] = (min(x0, ax), min(y0, ay), max(x1, bx), max(y1, by), min(z, base))
+    mesh.key = -1
     points, tris, mats, uvs = mesh.arrays()
+    # Each key as a part of its own, for animating it: its pivot (the middle of its footprint, at
+    # its base, in mm) and where it sits in the layout.
+    keys = [{"index": i, "pivotMm": [round((x0 + x1) / 2, 3), round((y0 + y1) / 2, 3), round(z, 3)],
+             "u": [kb["keys"][i]["x"], kb["keys"][i]["y"]], "w": kb["keys"][i].get("w", 1),
+             "legend": kb["keys"][i].get("legend", {}).get("main", "")}
+            for i, (x0, y0, x1, y1, z) in sorted(spans.items())]
+    build.parts = {"keyOfTriangle": mesh.key_ids(), "keys": keys}       # the last build's parts, for the GLB writer
     return points, tris, mats, uvs, atlas
