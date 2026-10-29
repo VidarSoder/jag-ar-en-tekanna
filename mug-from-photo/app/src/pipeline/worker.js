@@ -13,6 +13,7 @@ import { to3mf, toStl } from "../building/export.js";
 import { edgeColours, projectPrint } from "../building/print-texture.js";
 import { printPhoto } from "../building/print-photo.js";
 import { loadPhoto } from "../capture/load-photo.js";
+import { fitBody } from "../reading/body-fit.js";
 
 // The cut-out model (models/cutout, from training/export-js.py), in JavaScript and, where
 // the browser has WebGPU, on the GPU too. If it can't be loaded the reader falls back to its
@@ -69,18 +70,37 @@ cutoutNet.then(async () => {
 // The body fits of a photo are independent (the free shape and a straight wall per camera
 // distance): a few fit workers run them side by side. Where a worker can't start workers,
 // they run here one after another, with the same answers.
+// How long to wait for a fit worker to say it is running, and for a fit's answer (ms).
+const READY_WAIT = 1500, FIT_WAIT = 8000;
 const fitPool = (() => {
   try {
     const size = Math.max(1, Math.min(5, (navigator.hardwareConcurrency || 2) - 1));
     const workers = Array.from({ length: size }, () => new Worker(new URL("./fit-worker.js", import.meta.url), { type: "module" }));
-    const waiting = new Map();
-    let next = 0;
-    for (const w of workers) w.onmessage = ({ data }) => { const p = waiting.get(data.id); waiting.delete(data.id); data.error ? p.reject(new Error(data.error)) : p.resolve(data.fit); };
-    return (jobs) => Promise.all(jobs.map((job, k) => new Promise((resolve, reject) => {
-      const id = ++next;
-      waiting.set(id, { resolve, reject });
-      workers[k % size].postMessage({ id, job });
-    })));
+    const waiting = new Map(), ready = [];
+    let next = 0, k = 0;
+    const someReady = new Promise((resolve) => {
+      for (const w of workers) w.onmessage = ({ data }) => {
+        if (data.ready) { ready.push(w); resolve(); return; }
+        const p = waiting.get(data.id);
+        if (!p) return; // fitted here meanwhile (FIT_WAIT)
+        waiting.delete(data.id);
+        data.error ? p.reject(new Error(data.error)) : p.resolve(data.fit);
+      };
+    });
+    // Jobs go only to fit workers that said they are running; with none after READY_WAIT (a
+    // browser that started fewer workers than asked for, or none) and for a job not answered
+    // within FIT_WAIT, the fit runs here instead, so a reading never waits for ever.
+    const here = (job) => fitBody(job.observed, null, () => {}, job.hint, job.shape);
+    return async (jobs) => {
+      await Promise.race([someReady, new Promise((r) => setTimeout(r, READY_WAIT))]);
+      if (!ready.length) return jobs.map(here);
+      return Promise.all(jobs.map((job) => new Promise((resolve, reject) => {
+        const id = ++next;
+        waiting.set(id, { resolve, reject });
+        ready[k++ % ready.length].postMessage({ id, job });
+        setTimeout(() => { if (waiting.delete(id)) { try { resolve(here(job)); } catch (err) { reject(err); } } }, FIT_WAIT);
+      })));
+    };
   } catch (err) {
     console.warn("no fit workers, the fits run one after another", err);
     return null;
