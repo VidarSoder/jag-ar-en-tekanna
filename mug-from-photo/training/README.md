@@ -37,6 +37,10 @@ training/
 │   ├── agreement.py           a token-free check of people's masks against the cut-out model -> <source>-labels.json
 │   ├── kind_references.py     what review.py names the kind against: the outline's measured proportions and
 │   │                          the catalog's kinds with shape ranges, handles, sizes and real products
+│   ├── review-candidates.py   review sheets: labels where a model disagrees (label and model outlines side by side),
+│   │                          or --all of them (the label's outline), for a reviewer to choose; and the model's masks
+│   ├── review-apply.py        the reviewer's choices -> a new labels file (B: the model's mask; neither: rejected)
+│   ├── reviews-sonnet-2026-10-29.jsonl, reviews-sonnet-all-2026-10-29.jsonl  every choice, with a note
 │   ├── build-labels.py        manifests + checks + reviews + decisions by eye (decisions.jsonl) -> ../labels.jsonl
 │   ├── decisions.jsonl        rejections made by eye, with the reason (they override the review); the rules
 │   │                          for what is accepted are in build-labels.py
@@ -51,6 +55,9 @@ training/
 │                              -> ../labels-teachers.jsonl
 ├── labels.jsonl           every training photo: source, licence, mask origin, review, status (accepted / rejected /
 │                          needs-look / unreviewed) and why. Training uses accepted ones only.
+├── labels-teachers-reviewed.jsonl  the teachers' labels after review (2026-10-29): every label looked at by a
+│                          Claude Sonnet reviewer on sheets; 950 not cups or wrongly outlined rejected, 14 replaced
+│                          by the model's outline (labeling/review-candidates.py, review-apply.py, reviews-sonnet-*.jsonl)
 ├── real-manifest.json     every collected photo: source, licence, credit (in git; the photos are not)
 ├── sketchfab-manifest.json  Sketchfab cup models for the wall bank: author, licence, link, kind (in git; the meshes
 │                          are in data/sketchfab/, fetched from the Objaverse mirror, not in git)
