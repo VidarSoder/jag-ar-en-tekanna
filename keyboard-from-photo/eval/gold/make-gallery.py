@@ -4,7 +4,7 @@ from gold.json, the photos and the masks): index.html with all data inline and e
 before anything loads, and an outline overlay per photo.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/eval/gold/make-gallery.py
-    python3 -m http.server 8771 --bind 127.0.0.1 --directory keyboard-from-photo/eval/gold   # then /gallery/
+    python3 -m http.server 8771 --bind 127.0.0.1 --directory keyboard-from-photo/eval   # then /gold/gallery/
 """
 
 import html
@@ -16,6 +16,7 @@ from PIL import Image, ImageChops, ImageFilter
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "gallery"
+REFS = HERE.parent / "references" / "boards"
 OVERLAY_WIDTH = 1280
 
 VIEW = {"top": "Ovanifrån", "angled": "Snett", "side": "Från sidan"}
@@ -53,16 +54,26 @@ def card(entry, set_name, suggested):
     chips = [VIEW.get(entry.get("view"), ""), BACKGROUND.get(entry.get("background"), "")]
     chips += [TAG[t] for t in entry.get("tags", []) if t in TAG]
     checked = entry.get("review", "").startswith("20") and "mask checked" in entry.get("review", "")
-    status = [("Mask granskad", "ok") if checked else ("Mask ej granskad", "todo"),
+    has_mask = (HERE / "masks" / f"{entry['id']}.png").exists()
+    status = [("Mask granskad", "ok") if checked else (("Mask ej granskad", "todo") if has_mask else ("Mask saknas", "todo")),
               ("Hörn granskade", "ok") if gold_corners else ("Hörn: förslag", "todo"),
               ("Beskrivning klar", "ok") if entry.get("description") else ("Beskrivning: ej klar", "todo")]
     brand = "apple" if "apple" in entry.get("tags", []) else "other"
+    ref = REFS / entry["id"]
+    has3d = (ref / "model.glb").exists() and (ref / "check.json").exists()
+    if has3d:
+        iou = json.loads((ref / "check.json").read_text())["iou"]
+        status.append((f"3D-guld: IoU {iou * 100:.1f} %".replace(".", ","), "ok"))
+    else:
+        status.append(("3D-guld: ej gjord", "todo"))
     e = html.escape
+    three = (f'<button class="show3d" data-glb="../../references/boards/{e(entry["id"])}/model.glb" '
+             f'data-compare="../../references/boards/{e(entry["id"])}/compare.jpg" data-title="{e(entry["title_sv"])}">Visa 3D</button>') if has3d else ""
     return f"""
 <article class="card" data-set="{set_name}" data-brand="{brand}">
   <button class="figure" style="aspect-ratio:{w}/{h}" data-id="{e(entry['id'])}" aria-label="Visa {e(entry['title_sv'])} större">
     <img src="../{e(entry['photo'])}" width="{w}" height="{h}" alt="{e(entry['title_sv'])}" loading="lazy" decoding="async">
-    <img class="mask" src="overlays/{e(entry['id'])}.png" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">
+    {f'<img class="mask" src="overlays/{e(entry["id"])}.png" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">' if (HERE / "masks" / f"{entry['id']}.png").exists() else ""}
     <svg class="corners{' gold' if gold_corners else ''}" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">{polys}</svg>
   </button>
   <div class="body">
@@ -71,6 +82,7 @@ def card(entry, set_name, suggested):
     <ul class="chips">{''.join(f'<li>{e(c)}</li>' for c in chips if c)}</ul>
     <ul class="status">{''.join(f'<li class="{k}">{e(t)}</li>' for t, k in status)}</ul>
     {f'<p class="fixes">Rättat: {e(", ".join(fixes))}</p>' if fixes else '<p class="fixes">Rättat: inget</p>'}
+    {three}
     <p class="credit">Foto: {e(entry['credit'] or 'okänd')} · {e(entry['license'])} · <a href="{e(entry['source'])}" target="_blank" rel="noopener">Källa</a></p>
   </div>
 </article>"""
@@ -127,6 +139,14 @@ h3 {{ margin:0 0 2px; font-size:16px; }}
 .removed li {{ background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:14px; }}
 .removed code {{ color:var(--muted); font-size:12px; }}
 .hidden {{ display:none !important; }}
+.show3d {{ margin:4px 0 8px; border:1px solid var(--accent); color:var(--accent); background:transparent; border-radius:999px;
+  padding:4px 12px; font:inherit; font-size:13px; cursor:pointer; }}
+.show3d:hover {{ background:var(--accent); color:var(--bg); }}
+#three {{ width:min(96vw, 1300px); }}
+#three .pair {{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }}
+#three model-viewer {{ display:block; width:100%; height:min(62vh, 560px); background:#f1efe9; border-radius:10px; --poster-color:transparent; }}
+#three img {{ display:block; width:100%; height:min(62vh, 560px); object-fit:contain; background:#fff; border-radius:10px; }}
+@media (max-width:760px) {{ #three .pair {{ grid-template-columns:1fr; }} }}
 dialog {{ border:0; padding:0; background:transparent; max-width:96vw; max-height:94vh; }}
 dialog::backdrop {{ background:rgba(0,0,0,.85); }}
 dialog .figure {{ width:min(94vw, calc(90vh * var(--ar))); cursor:zoom-out; }}
@@ -137,13 +157,14 @@ dialog p {{ color:#eee; text-align:center; margin:8px 0 0; font-size:14px; }}
 <body class="show-mask show-corners">
 <header>
   <h1>Guldtangentbord</h1>
-  <p class="lead">Bilderna som varje ändring i tangentbordsdelen mäts mot: fritt licensierade foton med en kontrollerad siluett. Hörnen är förslag tills de granskats; beskrivningarna (keyboard/1) kommer härnäst.</p>
+  <p class="lead">Bilderna som varje ändring i tangentbordsdelen mäts mot: fritt licensierade foton med en kontrollerad siluett. Hörnen är förslag tills de granskats. 3D-guld: vår egen modell av tangentbordet, uppmätt från fotot och lagd över det.</p>
   <ul class="stats">
     <li><b>{total}</b><span>i guldsetet</span></li>
     <li><b>{main}</b><span>i huvudsetet</span></li>
     <li><b>{wide}</b><span>i det breda setet</span></li>
     <li><b>{apple}</b><span>från Apple</span></li>
     <li><b>{removed}</b><span>borttagna</span></li>
+    <li><b>{refs}</b><span>med 3D-guld</span></li>
   </ul>
 </header>
 <div class="bar"><div class="in">
@@ -162,6 +183,8 @@ dialog p {{ color:#eee; text-align:center; margin:8px 0 0; font-size:14px; }}
   <section><h2>Borttagna</h2><ul class="removed">{removed_items}</ul></section>
 </main>
 <dialog id="big"></dialog>
+<dialog id="three"><div class="pair"><model-viewer camera-controls auto-rotate shadow-intensity="1" exposure="1.05" camera-orbit="0deg 55deg auto" alt="3D-modell"></model-viewer><img alt="Foto, vår modell genom samma kamera, och siluetterna"></div><p></p></dialog>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <script>
 const state = {{ set: "all", brand: "all" }};
 function apply() {{
@@ -189,6 +212,14 @@ document.querySelectorAll(".card .figure").forEach(f => f.addEventListener("clic
   big.showModal();
 }}));
 big.addEventListener("click", e => {{ if (e.target === big) big.close(); }});
+const three = document.getElementById("three");
+document.querySelectorAll(".show3d").forEach(b => b.addEventListener("click", () => {{
+  three.querySelector("model-viewer").src = b.dataset.glb;
+  three.querySelector("img").src = b.dataset.compare;
+  three.querySelector("p").textContent = b.dataset.title + " · vår 3D-modell (dra för att vrida) och jämförelsen med fotot";
+  three.showModal();
+}}));
+three.addEventListener("click", e => {{ if (e.target === three) three.close(); }});
 </script>
 </body>
 </html>
@@ -200,11 +231,13 @@ def main():
     suggested = json.loads((HERE / "teacher-corners.json").read_text())
     OUT.mkdir(exist_ok=True)
     for entry in gold["keyboards"] + gold["wide"]:
-        overlay(entry)
+        if (HERE / "masks" / f"{entry['id']}.png").exists():
+            overlay(entry)
     everything = gold["keyboards"] + gold["wide"]
     page = PAGE.format(
         total=len(everything), main=len(gold["keyboards"]), wide=len(gold["wide"]),
         apple=sum("apple" in e.get("tags", []) for e in everything), removed=len(gold["removed"]),
+        refs=sum((REFS / e["id"] / "model.glb").exists() for e in everything),
         main_cards="".join(card(e, "main", suggested) for e in gold["keyboards"]),
         wide_cards="".join(card(e, "wide", suggested) for e in gold["wide"]),
         removed_items="".join(

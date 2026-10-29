@@ -4,7 +4,12 @@ One photo of a keyboard in, a 3D keyboard out, in the browser. A new part, built
 principles as [mug-from-photo](../mug-from-photo/README.md): a hand-checked gold set first, then
 every change scored against it and kept only when the numbers get better.
 
-Status: set up, nothing built yet. Start with [docs/approach.md](docs/approach.md).
+The site will be called **SeeTangent** (SeeKopp's sibling; the owner's choice, 2026-10-29), on its
+own Cloudflare Pages project and pages.dev address until a shared domain is bought, sharing the
+cup site's setup (being coordinated with the mug session).
+
+Status: the gold set (photos, checked masks) and the first 3D reference keyboards; no app yet.
+Start with [docs/goal.md](docs/goal.md) and [docs/approach.md](docs/approach.md).
 
 ## Layout
 
@@ -17,9 +22,12 @@ keyboard-from-photo/
 │   ├── taxonomy.md        how keyboards are categorised (form, layout, keys, keycaps, switches, case), with sources
 │   └── approach.md        how this part works and which of the project's tools it uses
 ├── description/           keyboard/1: the JSON Schema, examples and their check (own README)
+├── catalog/               sourced specs of the named models (boards.json), every number with its source (own README)
 └── eval/
-    └── gold/              the gold set: openly licensed keyboard photos with checked answers (own README:
-                           photos/, teacher/, masks/, gold.json, make-masks.py, review-sheet.py)
+    ├── gold/              the gold set: openly licensed keyboard photos with checked answers (own README:
+    │                      photos/, teacher/, masks/, gold.json, make-masks.py, review-sheet.py, make-gallery.py)
+    └── references/        the 3D gold: our own model of each gold keyboard, measured from its photo and
+                           scored against it (own README)
 ```
 
 Add folders as the work needs them, grouped by responsibility as in mug-from-photo (`app/`,

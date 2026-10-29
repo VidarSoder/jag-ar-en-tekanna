@@ -17,8 +17,8 @@ eval/gold/
 ├── make-masks.py         teacher masks, the recorded fixes, suggested corners
 ├── review-sheet.py       photos with mask outline and corners, many per page; --grid for reading positions
 ├── make-gallery.py       the gold gallery (Swedish): every entry with mask, corners, licence, status
-└── gallery/              what make-gallery.py writes (git-ignored); served by .claude/launch.json "keyboard-gold"
-                          at http://localhost:8771/gallery/
+└── gallery/              what make-gallery.py writes (git-ignored); served by .claude/launch.json "keyboard-gold" (the eval/ folder)
+                          at http://localhost:8771/gold/gallery/
 ```
 
 ## An entry in gold.json
