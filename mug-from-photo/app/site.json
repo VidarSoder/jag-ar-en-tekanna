@@ -1,0 +1,44 @@
+{
+ "logo": "<svg class=\"logo\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#e5432f\"/><path d=\"M21.3 14.6h1.2a3.3 3.3 0 0 1 0 6.6h-1.9\" fill=\"none\" stroke=\"#ffd447\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M7.3 11.8l1.3 10.6a2.9 2.9 0 0 0 2.9 2.6h6a2.9 2.9 0 0 0 2.9-2.6l1.3-10.6z\" fill=\"#ffd447\"/><ellipse cx=\"14.5\" cy=\"11.8\" rx=\"7.4\" ry=\"3.4\" fill=\"#fffaf0\"/><g class=\"look\"><circle cx=\"16.6\" cy=\"12.1\" r=\"2\" fill=\"#1d1916\"/><circle cx=\"17.3\" cy=\"11.4\" r=\"0.6\" fill=\"#fffaf0\"/></g></svg>",
+ "mark": "<svg viewBox=\"0 0 32 28\"><path d=\"M22.3 12.6h1.2a3.3 3.3 0 0 1 0 6.6h-1.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M8.3 9.8l1.3 10.6a2.9 2.9 0 0 0 2.9 2.6h6a2.9 2.9 0 0 0 2.9-2.6l1.3-10.6z\" fill=\"currentColor\"/><ellipse cx=\"15.5\" cy=\"9.8\" rx=\"7.4\" ry=\"3.4\" style=\"fill: var(--bg)\" stroke=\"currentColor\" stroke-width=\"1.4\"/><circle cx=\"17.6\" cy=\"10.1\" r=\"1.8\" fill=\"currentColor\"/></svg>",
+ "name": "See<em>Kopp</em>",
+ "plainName": "SeeKopp",
+ "motto": "Kopp eller inte kopp – det är frågan.",
+ "menu": [
+  {
+   "href": "./",
+   "label": "Gör en kopp",
+   "page": "index"
+  },
+  {
+   "href": "hur-funkar-det.html",
+   "label": "Hur funkar det",
+   "page": "hur-funkar-det"
+  }
+ ],
+ "facts": [
+  {
+   "icon": "<path d=\"M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7zM12 12l7.5-4.3M12 12v8.5M12 12L4.5 7.7\"/>",
+   "text": "Från foto till 3D på under 3,5&nbsp;MB"
+  },
+  {
+   "icon": "<path d=\"M3.5 6c2.8-1.2 5.6-1 8.5 1 2.9-2 5.7-2.2 8.5-1v12.5c-2.8-1.2-5.6-1-8.5 1-2.9-2-5.7-2.2-8.5-1zM12 7v12.5\"/>",
+   "text": "Tränad på öppen data"
+  },
+  {
+   "icon": "<path d=\"M5 10.5h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 12h1.2a2.3 2.3 0 0 1 0 4.6H16.6M9 4l1.5 1.5L13.5 2.5\"/>",
+   "text": "Exempelkopparna är aldrig använda i träningen"
+  },
+  {
+   "icon": "<rect x=\"5.5\" y=\"11\" width=\"13\" height=\"9\" rx=\"2\"/><path d=\"M8.5 11V8a3.5 3.5 0 0 1 7 0v3\"/>",
+   "text": "Allt skapande sker lokalt"
+  }
+ ],
+ "extraLinks": [
+  {
+   "href": "licenser.html",
+   "label": "Källor och licenser",
+   "icon": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 3.5h7l4 4v13H7zM14 3.5v4h4M9.5 12h6M9.5 15.5h6\"/></svg>"
+  }
+ ]
+}

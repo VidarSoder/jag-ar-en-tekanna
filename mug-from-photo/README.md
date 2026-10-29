@@ -41,9 +41,10 @@ mug-from-photo/
 │   ├── handoff.md              where the work stands and what is next: start here when picking it up
 │   └── muminmamma.png          a render
 ├── dev-server.py               local server (web-shell's): no caching, gzip; app/ or (--dist) the build
-│                               (the shared base stylesheet and fonts come from web-shell/site/, as shell/)
+│                               (web-shell/site/ is served as shell/: base, stage and about styles, fonts, header, footer)
 ├── app/                        the static site: open index.html through any web server
-│   ├── index.html              every text and box is here before any script runs
+│   ├── index.html              every text and box is here before any script runs (header and footer from web-shell)
+│   ├── site.json               what web-shell's shared header and footer say for SeeKopp: logo, name, motto, menu, footer facts
 │   ├── hur-funkar-det.html     how it works, with the numbers (made by publishing/make-about.mjs; never by hand)
 │   ├── licenser.html           privacy and every source's licence, from the footer (made by publishing/make-about.mjs)
 │   ├── icon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, manifest.webmanifest
@@ -55,8 +56,7 @@ mug-from-photo/
 │   ├── vendor/                 pinned manifold-3d 3.5.4, with SHA256SUMS
 │   └── src/
 │       ├── main.js             the page: a click starts a generation, shown step by step
-│       ├── style.css               both pages: palette, header, footer, the stage
-│       ├── about.css               the Hur funkar det page
+│       ├── style.css               SeeKopp's own on top of web-shell's base, stage and about styles: the coffee and share buttons
 │       ├── description/        mug/1: the schema, validation, and 8 example shapes
 │       ├── capture/            photo in, upright (EXIF), at reading and texture sizes (in the worker);
 │       │                       shrink.js shrinks it as the training photos were (PIL's bilinear)

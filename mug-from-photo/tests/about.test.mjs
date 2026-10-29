@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { compute, FOOTER } from "../publishing/make-about.mjs";
+import { compute } from "../publishing/make-about.mjs";
 
 const APP = join(dirname(fileURLToPath(import.meta.url)), "..", "app");
 const MAX_AGE = 12 * 60 * 60 * 1000;
@@ -22,5 +22,6 @@ test("the Hur funkar det page states the current numbers", () => {
 });
 
 test("both pages have the same footer", () => {
-  for (const page of ["index.html", "hur-funkar-det.html"]) assert.ok(readFileSync(join(APP, page), "utf8").includes(FOOTER), page);
+  // Every page takes the shared footer (web-shell's, filled from app/site.json).
+  for (const page of ["index.html", "hur-funkar-det.html", "licenser.html"]) assert.match(readFileSync(join(APP, page), "utf8"), /<!--shell:foot [a-z-]+-->/, page);
 });
