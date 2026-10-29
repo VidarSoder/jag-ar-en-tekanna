@@ -222,7 +222,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 // Staged like a product photo: the mug a little smaller in the frame (FRAME: half the view's
 // height as a share of the mug's size), on a light oak table POOL times the mug's size across
 // (WOOD, sRGB) that runs off into the room.
-const COFFEE = 0.8, STEAM = 0.32; // how full the mug is, how visible the steam
+const COFFEE = 0.88, STEAM = 0.55; // how full the mug is, how visible the steam
 const FRAME = 0.8, POOL = 3, WOOD = [0.9, 0.82, 0.7];
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -468,7 +468,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       const start = { theta: from.side >= 0 ? 0 : Math.PI, phi: from.tilt };
       // The turn goes the handle's way, so a handle on the left swings into view, not behind.
       // Settled low, as a product photo is taken, so the room shows behind the mug.
-      const end = { theta: start.theta + 0.75 * (from.side >= 0 ? 1 : -1), phi: 0.24 };
+      const end = { theta: start.theta + 0.75 * (from.side >= 0 ? 1 : -1), phi: 0.32 };
       const spin = still.matches ? 0 : 0.00012; // radians per millisecond
 
       if (!animate || still.matches) {
