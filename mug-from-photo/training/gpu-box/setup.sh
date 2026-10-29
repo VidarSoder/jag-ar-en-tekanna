@@ -5,6 +5,7 @@ set -eu
 H=$1
 ssh -o BatchMode=yes "$H" bash -s <<'REMOTE'
 set -eu
+export PATH="$PATH:/usr/lib/wsl/lib"   # WSL2 keeps nvidia-smi there
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 mkdir -p ~/seemugg-gpu
 [ -d ~/seemugg-gpu/venv ] || python3 -m venv ~/seemugg-gpu/venv
