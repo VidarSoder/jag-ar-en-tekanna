@@ -28,7 +28,7 @@ export function renderChrome(app, html) {
   const site = JSON.parse(readFileSync(join(app, "site.json"), "utf8"));
   const top = readFileSync(join(SITE, "top.html"), "utf8").trimEnd();
   const foot = readFileSync(join(SITE, "foot.html"), "utf8").trimEnd();
-  const apps = JSON.parse(readFileSync(join(SITE, "sites.json"), "utf8"));
+  const apps = JSON.parse(readFileSync(join(SITE, "sites.json"), "utf8")).filter((a) => a.switch !== false); // (SeeLab, the hub, is listed only for its local address)
   const sites = apps.map((a) => a.plainName === site.plainName
     ? `    <a href="./" aria-current="true" aria-label="${a.label}"><svg viewBox="0 0 24 24" aria-hidden="true">${a.icon}</svg><span>${a.label}</span></a>`
     : `    <a href="${a.href}" aria-label="${a.label}"><svg viewBox="0 0 24 24" aria-hidden="true">${a.icon}</svg><span>${a.label}</span></a>`).join("\n");
