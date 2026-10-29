@@ -15,7 +15,10 @@ eval/gold/
 ├── masks/                the gold silhouettes (white = keyboard), after fixes, checked by eye
 ├── teacher-corners.json  suggested top-face corners per photo, a start for `corners`, never gold by itself
 ├── make-masks.py         teacher masks, the recorded fixes, suggested corners
-└── review-sheet.py       photos with mask outline and corners, many per page; --grid for reading positions
+├── review-sheet.py       photos with mask outline and corners, many per page; --grid for reading positions
+├── make-gallery.py       the gold gallery (Swedish): every entry with mask, corners, licence, status
+└── gallery/              what make-gallery.py writes (git-ignored); served by .claude/launch.json "keyboard-gold"
+                          at http://localhost:8771/gallery/
 ```
 
 ## An entry in gold.json
@@ -28,6 +31,7 @@ eval/gold/
   "view": "top | angled | side",
   "tags": [],
   "covers": "what this photo adds to the set",
+  "title_sv": "the entry's name on the gallery page, in Swedish",
   "source": "the page the photo came from",
   "license": "CC BY 4.0",
   "credit": "the author, as the licence asks",
