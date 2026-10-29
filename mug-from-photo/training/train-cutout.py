@@ -32,7 +32,9 @@ import contextlib
 import json
 import math
 import os
+import random
 import resource
+import sys
 import time
 from pathlib import Path
 from urllib.parse import unquote
@@ -71,17 +73,21 @@ def load(entries, photo_of, mask_of, size, clean=lambda e: False, handle_of=None
     """Photos and masks; with parts=2 the masks get a second channel, the handle's pixels, and
     with parts=3 a third, the opening's (what is seen through the rim); from handle_of's and
     opening_of's masks, or none where they are not given: the real photos."""
-    images, masks = [], []
-    for e in entries:
-        images.append(letterbox(Image.open(photo_of(e)).convert("RGB"), size))
+    # Filled in place, already channels-first: a list then np.stack and a permuted copy held the
+    # whole set two or three times over while loading (14.7 of 15 GB on the RTX 5070's WSL).
+    images = np.empty((len(entries), 3, size, size), np.uint8)
+    masks = np.empty((len(entries), parts, size, size), bool)
+    for k, e in enumerate(entries):
+        images[k] = letterbox(Image.open(photo_of(e)).convert("RGB"), size).transpose(2, 0, 1)
         mask = letterbox(Image.open(mask_of(e)).convert("L"), size, fill=0) > 127
         mask = largest_piece(mask) if clean(e) else mask
+        masks[k, 0] = mask
         if parts >= 2:
             part = lambda of: letterbox(Image.open(of(e)).convert("L"), size, fill=0) > 127 if of else np.zeros_like(mask)  # noqa: E731
-            mask = np.stack([mask, part(handle_of) & mask] + ([part(opening_of) & mask] if parts == 3 else []))
-        masks.append(mask)
-    masks = torch.from_numpy(np.stack(masks))
-    return torch.from_numpy(np.stack(images)).permute(0, 3, 1, 2).contiguous(), (masks.unsqueeze(1) if parts == 1 else masks).contiguous()
+            masks[k, 1] = part(handle_of) & mask
+            if parts == 3:
+                masks[k, 2] = part(opening_of) & mask
+    return torch.from_numpy(images), torch.from_numpy(masks)
 
 
 def backgrounds(n, size, device, gen):
@@ -336,6 +342,8 @@ def main():
                     "the channels-last backward pass wrong, by up to 10^5 in the decoder, and the run collapses")
     ap.add_argument("--data-on-host", action="store_true", help="keep the training photos in main memory and send each batch to the "
                     "GPU (for a card with little memory, e.g. 12 GB, or a larger --max-synth); the gold and held-out sets stay on the GPU")
+    ap.add_argument("--resample-every", type=int, default=0, help="every this many steps, a new sample of --max-synth synthetic "
+                    "photos from all of them (the held-out ones never), so a long run sees them all at the same memory")
     ap.add_argument("--amp", action="store_true", help="on CUDA, the forward pass in bfloat16 (autocast): faster on NVIDIA cards; ignored elsewhere")
     ap.add_argument("--occlude", type=float, default=0.0, help="share of each batch with something painted in front of the mug")
     ap.add_argument("--init", default="", help="start from this run's weights (runs/<name>/model-last.pt if it kept them, else model.pt)")
@@ -384,6 +392,13 @@ def main():
     # real gold set hardly has. (Gold still decides the best checkpoint.)
     held = [sc for sc in scenes if sc["seed"] % 20 == 0]
     scenes = [sc for sc in scenes if sc["seed"] % 20 != 0]
+
+    def resample(k):
+        """--resample-every's k-th sample: the same shares, drawn at random from every synthetic
+        photo but the held-out kind (seed divisible by 20, never trained on)."""
+        rng = random.Random(args.seed * 100003 + k)
+        pool_recent, pool_older = [sc for sc in recent if sc["seed"] % 20], [sc for sc in older if sc["seed"] % 20]
+        return rng.sample(pool_recent, min(n_recent, len(pool_recent))) + rng.sample(pool_older, min(args.max_synth - n_recent, len(pool_older)))
     synth_file = (lambda sc: synth_dir / "photos" / f"{sc['id']}.jpg"), (lambda sc: synth_dir / "masks" / f"{sc['id']}.png")
     handle_file = (lambda sc: synth_dir / "handles" / f"{sc['id']}.png") if parts >= 2 else None
     opening_file = (lambda sc: synth_dir / "openings" / f"{sc['id']}.png") if parts == 3 else None
@@ -432,10 +447,26 @@ def main():
         gen.set_state(c["gen"])
         history, best, best_gold, first, spent = c["history"], c["best"], c["best_gold"], c["step"] + 1, c["seconds"]
         print(f"resumed at step {first} (best so far {100 * best:.1f}%)", flush=True)
+
+    def load_sample(k):
+        """The k-th synthetic sample in place of the last (the caller drops its tensors first)."""
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+        picked = resample(k)
+        si, sm = load(picked, *synth_file, PREP, handle_of=handle_file, parts=parts, opening_of=opening_file)
+        print(f"synthetic sample {k}: {len(picked)} photos", flush=True)
+        return host(si), host(sm)
+
+    if args.resample_every and scenes and (first - 1) // args.resample_every:  # resumed inside a later sample
+        simages = smasks = None
+        simages, smasks = load_sample((first - 1) // args.resample_every)
     take = lambda t, i: t[i] if t.device == i.device else t[i.cpu()].to(dev, non_blocking=True)  # noqa: E731
     amp = torch.autocast("cuda", dtype=torch.bfloat16) if args.amp and dev.type == "cuda" else contextlib.nullcontext()
     t_train, t_beat = time.time() - spent, time.time()
     for step in range(first, args.steps + 1):
+        if args.resample_every and n_synth and step > 1 and (step - 1) % args.resample_every == 0:
+            simages = smasks = None
+            simages, smasks = load_sample((step - 1) // args.resample_every)
         idx = torch.randint(0, images.shape[0], (args.batch - n_synth,), device=dev, generator=gen)
         x, m = augment(take(images, idx), take(masks, idx), gen, occlude_share=args.occlude, page_crop=args.page_crop)
         if n_synth:
@@ -488,7 +519,7 @@ def main():
         if step % 50 == 0:
             mps = (torch.mps.current_allocated_memory() if dev.type == "mps" else torch.cuda.memory_allocated() if dev.type == "cuda" else 0) / 1e9
             print(f"  step {step:5d}  {(time.time() - t_beat) / 50:.2f} s/step  loss {float(loss):.3f}  "
-                  f"memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e9:.1f} GB peak, {mps:.1f} GB on the GPU", flush=True)
+                  f"memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024) / 1e9:.1f} GB peak, {mps:.1f} GB on the GPU", flush=True)
             t_beat = time.time()
         if step % 100 == 0 or step == args.steps:
             save({"net": net.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "gen": gen.get_state(), "step": step,
