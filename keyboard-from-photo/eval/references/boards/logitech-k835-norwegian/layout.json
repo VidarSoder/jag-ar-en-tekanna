@@ -1,0 +1,619 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-29: Logitech K835 TKL with Norwegian ISO legends (combined Nordic caps on the Ø and Æ keys show Ö and Ä too), lowercase modifier names, media icons under the F-keys, two status LEDs and the logi mark where PrtSc/ScrLk/Pause would be, keys standing proud of a grey plate. The F-row is at the standard TKL places (Esc 0, F1 2, F5 6.5, F9 11 u), measured by eye from the keycap edges against the § key, and set by hand: the bright plate round the F-row misleads the seam fit there.",
+ "blocks": {
+  "esc": [
+   0,
+   -0.1
+  ],
+  "f1": [
+   2,
+   -0.1
+  ],
+  "f5": [
+   6.5,
+   -0.1
+  ],
+  "f9": [
+   11,
+   -0.1
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   15.25,
+   0
+  ]
+ },
+ "guess": [
+  85.4,
+  5,
+  3
+ ],
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "main",
+   1,
+   "§:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | +:1 | \\:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | Å:1 | ¨:1 | Enter:iso"
+  ],
+  [
+   "main",
+   3,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | Ø:1 | Æ:1 | ':1"
+  ],
+  [
+   "main",
+   4,
+   "Shift:1.25 | <:1 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | -:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | AltGr:1.25 | Fn:1.25 | Menu:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "nav",
+   1,
+   "Insert:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   2,
+   "Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "arrows",
+   4,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "esc",
+   "extra": [
+    "🔒"
+   ],
+   "style": "fkey"
+  },
+  "F1": {
+   "main": "F1",
+   "extra": [
+    "⌂"
+   ],
+   "style": "fkey"
+  },
+  "F2": {
+   "main": "F2",
+   "extra": [
+    "⧉"
+   ],
+   "style": "fkey"
+  },
+  "F3": {
+   "main": "F3",
+   "extra": [
+    "🔍"
+   ],
+   "style": "fkey"
+  },
+  "F4": {
+   "main": "F4",
+   "extra": [
+    "▦"
+   ],
+   "style": "fkey"
+  },
+  "F5": {
+   "main": "F5",
+   "extra": [
+    "♫"
+   ],
+   "style": "fkey"
+  },
+  "F6": {
+   "main": "F6",
+   "extra": [
+    "⏪"
+   ],
+   "style": "fkey"
+  },
+  "F7": {
+   "main": "F7",
+   "extra": [
+    "⏯"
+   ],
+   "style": "fkey"
+  },
+  "F8": {
+   "main": "F8",
+   "extra": [
+    "⏩"
+   ],
+   "style": "fkey"
+  },
+  "F9": {
+   "main": "F9",
+   "extra": [
+    "🔇"
+   ],
+   "style": "fkey"
+  },
+  "F10": {
+   "main": "F10",
+   "extra": [
+    "🔉"
+   ],
+   "style": "fkey"
+  },
+  "F11": {
+   "main": "F11",
+   "extra": [
+    "🔊"
+   ],
+   "style": "fkey"
+  },
+  "F12": {
+   "main": "F12",
+   "extra": [
+    "🔒"
+   ],
+   "style": "fkey"
+  },
+  "§": {
+   "shift": "§ ½",
+   "main": "| § ½",
+   "style": "nordic"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "nordic"
+  },
+  "2": {
+   "shift": "\"",
+   "main": "2",
+   "altgr": "@",
+   "style": "nordic"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "altgr": "£",
+   "style": "nordic"
+  },
+  "4": {
+   "shift": "¤",
+   "main": "4",
+   "altgr": "$",
+   "style": "nordic"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "nordic"
+  },
+  "6": {
+   "shift": "&",
+   "main": "6",
+   "style": "nordic"
+  },
+  "7": {
+   "shift": "/",
+   "main": "7",
+   "altgr": "{",
+   "style": "nordic"
+  },
+  "8": {
+   "shift": "(",
+   "main": "8",
+   "altgr": "[",
+   "style": "nordic"
+  },
+  "9": {
+   "shift": ")",
+   "main": "9",
+   "altgr": "]",
+   "style": "nordic"
+  },
+  "0": {
+   "shift": "=",
+   "main": "0",
+   "altgr": "}",
+   "style": "nordic"
+  },
+  "+": {
+   "shift": "?",
+   "main": "+",
+   "altgr": "\\",
+   "style": "nordic"
+  },
+  "\\": {
+   "shift": "`",
+   "main": "\\",
+   "altgr": "´",
+   "style": "nordic"
+  },
+  "Backspace": {
+   "main": "backspace",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "tab",
+   "style": "small"
+  },
+  "Å": {
+   "main": "Å",
+   "style": "center"
+  },
+  "¨": {
+   "shift": "^",
+   "main": "¨",
+   "altgr": "~",
+   "style": "nordic"
+  },
+  "Enter": {
+   "main": "enter",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "caps lock",
+   "style": "small"
+  },
+  "Ø": {
+   "main": "Ø",
+   "extra": [
+    "Ö",
+    "Æ"
+   ],
+   "style": "corners"
+  },
+  "Æ": {
+   "main": "Æ",
+   "extra": [
+    "Ä",
+    "Ø"
+   ],
+   "style": "corners"
+  },
+  "'": {
+   "shift": "*",
+   "main": "'",
+   "style": "nordic"
+  },
+  "Shift": {
+   "main": "shift",
+   "style": "small"
+  },
+  "<": {
+   "shift": ">",
+   "main": "< \\ |",
+   "style": "nordic"
+  },
+  ",": {
+   "shift": ";",
+   "main": ",",
+   "style": "nordic"
+  },
+  ".": {
+   "shift": ":",
+   "main": ".",
+   "style": "nordic"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "nordic"
+  },
+  "Right Shift": {
+   "main": "shift",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "ctrl",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "alt",
+   "style": "small"
+  },
+  "AltGr": {
+   "main": "alt gr",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "fn",
+   "style": "small"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Right Ctrl": {
+   "main": "ctrl",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "insert",
+   "extra": [
+    "📷"
+   ],
+   "style": "fkey"
+  },
+  "Home": {
+   "main": "home",
+   "extra": [
+    "🔒"
+   ],
+   "style": "fkey"
+  },
+  "Page Up": {
+   "main": "pg up",
+   "extra": [
+    "p/b"
+   ],
+   "style": "fkey"
+  },
+  "Delete": {
+   "main": "delete",
+   "style": "small"
+  },
+  "End": {
+   "main": "end",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "pg dn",
+   "style": "small"
+  },
+  "Up": {
+   "main": "▲",
+   "style": "center"
+  },
+  "Left": {
+   "main": "◀",
+   "style": "center"
+  },
+  "Down": {
+   "main": "▼",
+   "style": "center"
+  },
+  "Right": {
+   "main": "▶",
+   "style": "center"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "extra": [
+    "€"
+   ],
+   "style": "letter-altgr"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "extra": [
+    "µ"
+   ],
+   "style": "letter-altgr"
+  }
+ },
+ "worn": {},
+ "legendColour": "#dcdcdc",
+ "describe": {
+  "name": "Logitech K835 TKL, Norwegian",
+  "frontHeightMm": 20.0,
+  "backHeightMm": 24.0,
+  "cornerRadiusMm": 5.0,
+  "keySinkMm": -1.0,
+  "form": {
+   "size": "tkl",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "iso",
+   "ref": "qmk:tkl_iso",
+   "enter": "iso",
+   "leftShift": "iso",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "other",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "other",
+   "sculpt": "uniform",
+   "dish": "cylindrical",
+   "material": "abs",
+   "legends": {
+    "language": "nb-NO",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "brushed",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 5.0,
+   "heightMm": {
+    "front": 20.0,
+    "back": 24.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "assumed",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Logitech's own low uniform caps; no published profile, so drawn with the builder's low uniform shape."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Not visible from above; a slim board."
+   },
+   "/case/material": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "A brushed grey top plate, as Logitech describes the K835's aluminium top."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Ø and Æ on their own keys, Å; the combined caps also print Ö and Ä."
+   }
+  }
+ },
+ "profile": "low-uniform",
+ "fitAxes": {
+  "esc": "",
+  "f1": "",
+  "f5": "",
+  "f9": ""
+ }
+}

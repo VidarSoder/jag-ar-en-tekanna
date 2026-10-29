@@ -21,6 +21,16 @@ from .legends import make_atlas
 
 PROFILES = json.loads((Path(__file__).resolve().parents[3] / "description" / "keycap-profiles.json").read_text())["profiles"]
 
+# Shapes the profile table has no sourced numbers for, drawn so a board looks like itself until a
+# drawing or a measurement gives the real ones. Approximations, never claimed as accurate: a
+# reference using one says so in its provenance.
+APPROXIMATE = {
+    "low-uniform": {"basis": "approximation", "dishDepthMm": 0.4, "bottomMm": {"w": 18.0, "d": 18.0},
+                    "topMm": {"w": 14.8, "d": 14.4}, "rows": {"uniform": {"heightMm": 7.0, "topTiltDeg": 0}}},
+    "chiclet": {"basis": "approximation", "dishDepthMm": 0.0, "bottomMm": {"w": 15.6, "d": 15.6},
+                "topMm": {"w": 15.2, "d": 15.2}, "rows": {"uniform": {"heightMm": 2.2, "topTiltDeg": 0}}},
+}
+
 
 class Mesh:
     """Triangles with a material each and a texture coordinate per corner (`uv`, a function of
@@ -144,7 +154,7 @@ def build(ref):
     mesh = Mesh()
     outline = rounded_rect(0, 0, W, D, r, seg=6)
     prism(mesh, [(x, y, 0.0) for x, y in outline], [(x, y, plane(y)) for x, y in outline], "case", "case", None, "case")
-    profile = PROFILES.get(kb["keycaps"]["profile"], PROFILES["oem"])
+    profile = APPROXIMATE.get(ref.get("builderProfile")) or PROFILES.get(kb["keycaps"]["profile"], PROFILES["oem"])
     if profile.get("basis") == "unknown":
         profile = PROFILES["oem"]
     sink = case.get("keySinkMm", 2.0)

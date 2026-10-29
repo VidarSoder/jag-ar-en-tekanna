@@ -23,8 +23,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "measuring"))
 from building.glb import to_glb  # noqa: E402
-from building.model import build  # noqa: E402
-from keys import apply_h, homography, parse  # noqa: E402
+from building.model import APPROXIMATE, Mesh, build, prism, rounded_rect  # noqa: E402
+from keys import apply_h, homography, parse, to_straight  # noqa: E402
 from viewing.camera import Camera, fit_camera  # noqa: E402
 from viewing.render import edges, rasterize, shade  # noqa: E402
 
@@ -42,18 +42,28 @@ class Photo:
     def __init__(self, fit):
         q = np.array(fit["corners"])
         Wc, Hc = fit["straightenedPx"]
-        self.H = homography(q, np.array([[0, 0], [Wc, 0], [Wc, Hc], [0, Hc]], float))
+        self.H = (np.array(fit["photoToStraight"]) if fit.get("photoToStraight")
+                  else homography(q, np.array([[0, 0], [Wc, 0], [Wc, Hc], [0, Hc]], float)))
         self.Hinv = np.linalg.inv(self.H)
-        s, th = fit["pxPerU"], math.radians(fit["angleDeg"])
-        self.R = np.array([[math.cos(th), -math.sin(th)], [math.sin(th), math.cos(th)]]) * s
+        s, th, ry = fit["pxPerU"], math.radians(fit["angleDeg"]), fit.get("yScale", 1.0)
+        self.R = np.array([[math.cos(th), -math.sin(th)], [math.sin(th), math.cos(th)]]) @ np.diag([s, s * ry])
         self.t = np.array(fit["shiftPx"])
+        self.g = [s, th, *fit["shiftPx"], ry, *fit.get("perspective", [])]
         self.size = (Wc, Hc)
 
     def to_photo(self, uv):
-        return apply_h(self.Hinv, np.asarray(uv, float) @ self.R.T + self.t)
+        return apply_h(self.Hinv, to_straight(np.asarray(uv, float), self.g))
 
     def straight_to_u(self, p):
-        return (np.asarray(p, float) - self.t) @ np.linalg.inv(self.R).T
+        """Straightened pixels -> u: the inverse of to_straight (exact without perspective;
+        with it, a few fixed-point steps)."""
+        p = np.asarray(p, float)
+        u = (p - self.t) @ np.linalg.inv(self.R).T
+        if len(self.g) > 6:
+            for _ in range(20):
+                w = 1 + self.g[5] * u[:, 0] / 20 + self.g[6] * u[:, 1] / 6
+                u = ((p - self.t) * w[:, None]) @ np.linalg.inv(self.R).T
+        return u
 
 
 def sample(img, pts):
@@ -62,13 +72,19 @@ def sample(img, pts):
     return a[xy[:, 1], xy[:, 0]]
 
 
-ROWS = {"f": "R5", "fnav": "R5"}
+ROWS = {"f": "R5", "fnav": "R5", "esc": "R5", "f1": "R5", "f5": "R5", "f9": "R5"}  # the function row; main rows by y
 
 
-def profile_row(key):
+def profile_row(key, layout):
+    """The keycap row: R5 for the function row, then R1, R2, R3 for the first three rows below
+    it (whatever their y: a board may have a gap under the F-row) and R4 for the rest."""
+    if layout.get("profile"):                               # a uniform builder shape: one row
+        return "uniform"
     if key["block"] in ROWS:
         return ROWS[key["block"]]
-    return {1: "R1", 2: "R2", 3: "R3"}.get(int(round(key["y"])), "R4")
+    rows = sorted({float(y) for b, y, _ in layout["rows"] if b not in ROWS})
+    rank = min(range(len(rows)), key=lambda i: abs(rows[i] - key["layoutY"]))
+    return ("R1", "R2", "R3")[rank] if rank < 3 else "R4"
 
 
 def describe(id_, layout, fit, photo_img, mask):
@@ -90,8 +106,8 @@ def describe(id_, layout, fit, photo_img, mask):
     for k, c in zip(keys, rgb):
         own = np.linalg.norm(c - alpha) > 70
         spec = layout.get("legends", {}).get(k["label"], {})
-        legend = {f: spec[f] for f in ("main", "shift", "extra") if spec.get(f)}
-        entry = {"x": k["x"], "y": k["y"], "w": k["w"], "h": k["h"], "profileRow": profile_row(k)}
+        legend = {f: spec[f] for f in ("main", "shift", "altgr", "extra") if spec.get(f)}
+        entry = {"x": k["x"], "y": k["y"], "w": k["w"], "h": k["h"], "profileRow": profile_row(k, layout)}
         if legend:                                          # a cap with nothing printed (a space bar) has none
             entry["legend"] = legend
         if "x2" in k:
@@ -148,6 +164,85 @@ def describe(id_, layout, fit, photo_img, mask):
     return kb, case
 
 
+def key_height(layout):
+    """How far a key's top stands above its base: the builder's shape for this board (chiclet caps
+    stand 2 mm proud, OEM caps about 9 mm)."""
+    shape = APPROXIMATE.get(layout.get("profile"))
+    return next(iter(shape["rows"].values()))["heightMm"] if shape else 9.0
+
+
+def fit_camera_to_keys(fit, case, size, key_h=9.0):
+    """The camera from each key's top centre (where the key fit puts it in the photo) and the
+    case's outline corners, in the frame the builder uses (x from the case's left, y from its front)."""
+    ph = Photo(fit)
+    left, back, right, front = case["extentU"]
+    D = (front - back) * PITCH
+    plane = lambda y: case["frontHeightMm"] + (case["backHeightMm"] - case["frontHeightMm"]) * y / D
+    world, pix = [], []
+    for k in fit["keys"]:
+        cu, cv = k["x"] + k["w"] / 2, k["y"] + k["h"] / 2
+        x, y = (cu - left) * PITCH, (front - cv) * PITCH
+        world.append([x, y, plane(y) - case["keySinkMm"] + key_h])
+        pix.append(ph.to_photo([[cu, cv]])[0])
+    if not case.get("silhouetteFitted") and not fit.get("photoToStraight"):  # the outline's corners, unless the silhouette or anchors place the case
+        for (cu, cv), (px, py) in zip([[left, back], [right, back], [right, front], [left, front]], fit["corners"]):
+            x, y = (cu - left) * PITCH, (front - cv) * PITCH
+            world.append([x, y, plane(y)])
+            pix.append([px, py])
+    return fit_camera(np.array(world), np.array(pix), size, (right - left) * PITCH)
+
+
+def case_mesh(case):
+    """The case alone (no keys), in the builder's frame, for silhouette fitting."""
+    left, back, right, front = case["extentU"]
+    W, D = (right - left) * PITCH, (front - back) * PITCH
+    fh, bh = case["frontHeightMm"], case["backHeightMm"]
+    m = Mesh()
+    ring = rounded_rect(0, 0, W, D, case.get("cornerRadiusMm", 6.0), seg=4)
+    prism(m, [(x, y, 0.0) for x, y in ring], [(x, y, fh + (bh - fh) * y / D) for x, y in ring], "case", "case", None, "case")
+    pts, tris, _, _ = m.arrays()
+    return pts, tris
+
+
+def refine_case(case, fit, size, gold, shrink=4, key_h=9.0, heights=True):
+    """For a photo from well off vertical, where the case's front face and thickness show: the
+    case's extent (each side, in u) and its front and back heights chosen so its silhouette
+    matches the gold mask (IoU, at 1/shrink size). For every candidate case the camera is fitted
+    to the keys again (their height rides on the case), so case and camera are found together."""
+    from scipy import optimize
+    left0, back0, right0, front0 = case["extentU"]
+    W, H = size[0] // shrink, size[1] // shrink
+    mask = np.asarray(Image.fromarray(gold.astype(np.uint8) * 255).resize((W, H))) > 127
+
+    def candidate(p):
+        dl, db, dr, df, fh, bh = p
+        if not heights:
+            fh, bh = case["frontHeightMm"], case["backHeightMm"]
+        return {**case, "extentU": [left0 + dl, back0 + db, right0 + dr, front0 + df],
+                "frontHeightMm": fh, "backHeightMm": bh, "silhouetteFitted": True}
+
+    def loss(p):
+        if min(p[4], p[5]) < 4 or max(p[4], p[5]) > 60 or max(abs(v) for v in p[:4]) > 1.0:
+            return 1.0
+        c = candidate(p)
+        cam, _ = fit_camera_to_keys(fit, c, size, key_h)
+        small = Camera(cam.f / shrink, cam.rotvec, cam.t, cam.k1, (W, H))
+        small.R = cam.R
+        pts, tris = case_mesh(c)
+        _, tid = rasterize(pts, tris, small)
+        sil = tid >= 0
+        return 1 - (sil & mask).sum() / max((sil | mask).sum(), 1)
+
+    p0 = np.array([0, 0, 0, 0, case["frontHeightMm"], case["backHeightMm"]], float)
+    simplex = np.array([p0] + [p0 + np.eye(6)[i] * (0.15 if i < 4 else 4.0) for i in range(6)])
+    r = optimize.minimize(loss, p0, method="Nelder-Mead",
+                          options={"xatol": 1e-3, "fatol": 1e-5, "maxiter": 500, "initial_simplex": simplex})
+    c = candidate(r.x)
+    c["extentU"] = [round(float(v), 3) for v in c["extentU"]]
+    c["frontHeightMm"], c["backHeightMm"] = round(float(c["frontHeightMm"]), 1), round(float(c["backHeightMm"]), 1)
+    return c, 1 - r.fun
+
+
 def look_at(eye, target, f, size):
     z = np.asarray(target, float) - eye
     z /= np.linalg.norm(z)
@@ -177,6 +272,7 @@ def make(id_):
                         **({"worn": worn[k["label"]]} if k["label"] in worn else {})}
                for i, k in enumerate(fit["keys"])}
     ref = {"keyboard": kb, "pitchMm": PITCH, "case": case, "legendColour": layout.get("legendColour", "#e6e6e6"),
+           **({"builderProfile": layout["profile"]} if layout.get("profile") else {}),
            "legendDrawing": drawing}
     points, tris, mats, uvs, atlas = build(ref)
     colours = {m: np.array([int(m[i:i + 2], 16) for i in (5, 7, 9)]) / 255 for m in set(mats) if m.startswith("key:")}
@@ -184,24 +280,32 @@ def make(id_):
     (out / "model.glb").write_bytes(to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
                                            uvs=uvs, atlas=atlas))
 
-    # the camera: each key's top centre where the key fit puts it in the photo, and the case's corners
-    ph = Photo(fit)
-    left, back, right, front = case["extentU"]
-    D = (front - back) * PITCH
-    plane = lambda y: case["frontHeightMm"] + (case["backHeightMm"] - case["frontHeightMm"]) * y / D
-    world, pix = [], []
-    for k in fit["keys"]:
-        cu, cv = k["x"] + k["w"] / 2, k["y"] + k["h"] / 2
-        x, y = (cu - left) * PITCH, (front - cv) * PITCH
-        world.append([x, y, plane(y) - case["keySinkMm"] + 9.0])
-        pix.append(ph.to_photo([[cu, cv]])[0])
-    for (cu, cv), (px, py) in zip([[left, back], [right, back], [right, front], [left, front]], fit["corners"]):
-        x, y = (cu - left) * PITCH, (front - cv) * PITCH
-        world.append([x, y, plane(y)])
-        pix.append([px, py])
-    cam, rms = fit_camera(np.array(world), np.array(pix), photo.size, (right - left) * PITCH)
+    # the camera from the keys; for a photo from well off vertical, the case's extent and heights
+    # from the silhouette, then the camera again with that case (twice)
+    key_h = key_height(layout)
+    cam, rms = fit_camera_to_keys(fit, case, photo.size, key_h)
+    gold_mask = np.asarray(mask) > 127
+    tilt = math.degrees(math.acos(min(1.0, abs(cam.R[2] @ np.array([0, 0, -1.0])))))
+    if tilt > 20 and not layout.get("describe", {}).get("keepCase"):
+        fit_heights = layout.get("describe", {}).get("fitHeights", True)
+        case, _ = refine_case(case, fit, photo.size, gold_mask, key_h=key_h, heights=fit_heights)
+        cam, rms = fit_camera_to_keys(fit, case, photo.size, key_h)
+        ref["case"] = case
+        prov = kb.setdefault("provenance", {})
+        if fit_heights:
+            prov["/case/heightMm"] = {"source": "measured", "confidence": 0.6, "by": "claude",
+                                      "note": f"Fitted to the gold silhouette through the camera (seen from {tilt:.0f} degrees off vertical)."}
+        kb["case"]["heightMm"] = {"front": case["frontHeightMm"], "back": case["backHeightMm"]}
+        left, back, right, front = case["extentU"]
+        kb["case"]["footprintMm"] = {"width": round((right - left) * PITCH, 1), "depth": round((front - back) * PITCH, 1)}
+        points, tris, mats, uvs, atlas = build(ref)
+        (out / "model.glb").write_bytes(to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
+                                               uvs=uvs, atlas=atlas))
+    ref["cameraTiltDeg"] = round(tilt, 1)
     ref["camera"] = cam.as_json()
     (out / "reference.json").write_text(json.dumps(ref, indent=1, ensure_ascii=False) + "\n")
+    right, left, front, back = case["extentU"][2], case["extentU"][0], case["extentU"][3], case["extentU"][1]
+    D = (front - back) * PITCH
 
     mat_names = sorted(set(mats))
     mat_index = np.array([mat_names.index(m) for m in mats])

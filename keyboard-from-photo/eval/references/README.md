@@ -59,13 +59,21 @@ The gallery (`eval/gold/make-gallery.py`) shows each reference in 3D beside its 
 
 ## The references
 
-| id | what it is | IoU | camera rms |
-|---|---|---|---|
-| office-black-100 | budget 100 % (zebronics): ANSI with an ISO-shaped Enter, 0.75 u F-row flush on the number row, two-row nav with the logo below, 1.5/1.25/1.25 + 5.75 u space bottom row, red Z and arrows | 94.9 % | 3.2 px |
+| id | what it is | IoU | camera rms | doubts |
+|---|---|---|---|---|
+| office-black-100 | budget 100 % (zebronics): ANSI with an ISO-shaped Enter, 0.75 u F-row flush on the number row, two-row nav with the logo below, a 5.75 u space bar, red Z and arrows; worn legends drawn blank | 94.6 % | 3.0 px |  |
+| logitech-k835-norwegian | Logitech K835 TKL, Norwegian ISO: combined Ø/Ö and Æ/Ä caps, media icons, low caps floating over a grey plate (the F-row placed by hand: the bright plate misleads the seam fit there) | 93.6 % | 2.6 px |  |
+| raspberry-pi-keyboard-norwegian | official Raspberry Pi keyboard, Norwegian: 14.25 u compact, half-height top row, narrow Enter and 0.75 u keys beside it, numpad overlay, the berry key, half-height arrows | 92.6 % | 3.3 px |  |
+| swedish-office-grey | grey 100 % office board, **Swedish** ISO, photographed from 40 degrees up: rows foreshortened (vertical scale 0.82), case extent and heights fitted to the silhouette | 96.8 % | 1.8 px | the fitted back height (54 mm) is too tall for an office board: the raised strip behind the F-keys and the shading pull it up; check against a spec |
+| apple-wireless-keyboard-swedish | Apple Wireless Keyboard (A1314), **Swedish**, a steep packshot (56 degrees) turned 60 degrees: the key plane from four keys marked by eye (anchors), chiclet caps | 78.9 % | 0.9 px | **not gold yet**: the case is a wedge, not the battery tube, and the outline overlaps the photo only 79 %; the photo is the hardest kind (white on white, steep) |
 
 ## Not yet
 
 - The maker's logo on the case (a decal), and the keys tilted with the typing angle.
+- Case shapes beyond the wedge: Apple's battery tube, the raised strip behind an office board's
+  F-keys, curved fronts.
+- Sourced cap shapes for low and chiclet caps (`building/model.py` APPROXIMATE draws them until
+  then, marked as approximate in each reference's provenance).
 - The camera refined against the silhouette (the case heights are assumed until a side photo or a
   spec gives them; they shift the outline).
 - Profiles other than OEM-like rows in the builder (SA, DSA, XDA, Cherry, low-profile, chiclet).

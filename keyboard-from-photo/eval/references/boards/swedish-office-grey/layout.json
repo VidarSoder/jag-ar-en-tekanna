@@ -1,0 +1,715 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-29: a light grey full-size office board with Swedish ISO legends (§ ½, Å, Ö, Ä, € on E, < > | beside a short left Shift), sleep, wake and power keys where PrtSc/ScrLk/Pause usually are, the nav block one row lower (Print Screen/Scroll Lock/Pause on the number row's level, then Insert/Home/Page Up, Delete/End/Page Down, the arrows), three LEDs on the right, a raised strip behind the F-keys, a curved space bar. Photographed from about 35 degrees up.",
+ "blocks": {
+  "esc": [
+   0,
+   0.1
+  ],
+  "f1": [
+   2,
+   0.1
+  ],
+  "f5": [
+   6.5,
+   0.1
+  ],
+  "f9": [
+   11,
+   0.1
+  ],
+  "fnav": [
+   15.25,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15.25,
+   0
+  ],
+  "pad": [
+   18.5,
+   0
+  ]
+ },
+ "guess": [
+  76,
+  45,
+  28,
+  0.86
+ ],
+ "yScaleRange": 0.3,
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fnav",
+   0,
+   "Sleep:1 | Wake:1 | Power:1"
+  ],
+  [
+   "main",
+   1.5,
+   "§:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | +:1 | ´:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.5,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | Å:1 | ¨:1 | Enter:iso"
+  ],
+  [
+   "main",
+   3.5,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | Ö:1 | Ä:1 | ':1"
+  ],
+  [
+   "main",
+   4.5,
+   "Shift:1.25 | <:1 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | -:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5.5,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | AltGr:1.25 | Right Win:1.25 | Menu:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "nav",
+   1.5,
+   "Print Screen:1 | Scroll Lock:1 | Pause:1"
+  ],
+  [
+   "nav",
+   2.5,
+   "Insert:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   3.5,
+   "Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "nav",
+   4.5,
+   "_:1 | Up:1"
+  ],
+  [
+   "nav",
+   5.5,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   1.5,
+   "Num Lock:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2.5,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   3.5,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   4.5,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   5.5,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "Esc",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "Sleep": {
+   "main": "☾",
+   "style": "center"
+  },
+  "Wake": {
+   "main": "☀",
+   "style": "center"
+  },
+  "Power": {
+   "main": "⏻",
+   "style": "center"
+  },
+  "§": {
+   "shift": "½",
+   "main": "§",
+   "style": "nordic"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "nordic"
+  },
+  "2": {
+   "shift": "\"",
+   "main": "2",
+   "altgr": "@",
+   "style": "nordic"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "altgr": "£",
+   "style": "nordic"
+  },
+  "4": {
+   "shift": "¤",
+   "main": "4",
+   "altgr": "$",
+   "style": "nordic"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "nordic"
+  },
+  "6": {
+   "shift": "&",
+   "main": "6",
+   "style": "nordic"
+  },
+  "7": {
+   "shift": "/",
+   "main": "7",
+   "altgr": "{",
+   "style": "nordic"
+  },
+  "8": {
+   "shift": "(",
+   "main": "8",
+   "altgr": "[",
+   "style": "nordic"
+  },
+  "9": {
+   "shift": ")",
+   "main": "9",
+   "altgr": "]",
+   "style": "nordic"
+  },
+  "0": {
+   "shift": "=",
+   "main": "0",
+   "altgr": "}",
+   "style": "nordic"
+  },
+  "+": {
+   "shift": "?",
+   "main": "+",
+   "altgr": "\\",
+   "style": "nordic"
+  },
+  "´": {
+   "shift": "`",
+   "main": "´",
+   "style": "nordic"
+  },
+  "Backspace": {
+   "main": "⟵",
+   "style": "left"
+  },
+  "Tab": {
+   "main": "",
+   "extra": [
+    "⇤",
+    "⇥"
+   ],
+   "style": "tab"
+  },
+  "E": {
+   "main": "E",
+   "extra": [
+    "€"
+   ],
+   "style": "letter-altgr"
+  },
+  "Å": {
+   "main": "Å",
+   "style": "center"
+  },
+  "¨": {
+   "shift": "^",
+   "main": "¨",
+   "altgr": "~",
+   "style": "nordic"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Caps Lock": {
+   "main": "Caps Lock",
+   "style": "left-small"
+  },
+  "Ö": {
+   "main": "Ö",
+   "style": "center"
+  },
+  "Ä": {
+   "main": "Ä",
+   "style": "center"
+  },
+  "'": {
+   "shift": "*",
+   "main": "'",
+   "style": "nordic"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "left"
+  },
+  "<": {
+   "shift": ">",
+   "main": "<",
+   "altgr": "|",
+   "style": "nordic"
+  },
+  ",": {
+   "shift": ";",
+   "main": ",",
+   "style": "nordic"
+  },
+  ".": {
+   "shift": ":",
+   "main": ".",
+   "style": "nordic"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "nordic"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "left"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "AltGr": {
+   "main": "Alt Gr",
+   "style": "small"
+  },
+  "Right Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Print Screen": {
+   "main": "Print\nScreen",
+   "style": "small"
+  },
+  "Scroll Lock": {
+   "main": "Scroll\nLock",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "Pause",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "Insert",
+   "style": "small"
+  },
+  "Home": {
+   "main": "Home",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "Page\nUp",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "Delete",
+   "style": "small"
+  },
+  "End": {
+   "main": "End",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "Page\nDown",
+   "style": "small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  },
+  "Num Lock": {
+   "main": "Num\nLock",
+   "style": "small"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "∗",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "–",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad Enter": {
+   "main": "Enter",
+   "style": "small"
+  },
+  "Pad 7": {
+   "main": "7",
+   "extra": [
+    "Home"
+   ],
+   "style": "numpad"
+  },
+  "Pad 8": {
+   "main": "8",
+   "extra": [
+    "↑"
+   ],
+   "style": "numpad"
+  },
+  "Pad 9": {
+   "main": "9",
+   "extra": [
+    "PgUp"
+   ],
+   "style": "numpad"
+  },
+  "Pad 4": {
+   "main": "4",
+   "extra": [
+    "←"
+   ],
+   "style": "numpad"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "center"
+  },
+  "Pad 6": {
+   "main": "6",
+   "extra": [
+    "→"
+   ],
+   "style": "numpad"
+  },
+  "Pad 1": {
+   "main": "1",
+   "extra": [
+    "End"
+   ],
+   "style": "numpad"
+  },
+  "Pad 2": {
+   "main": "2",
+   "extra": [
+    "↓"
+   ],
+   "style": "numpad"
+  },
+  "Pad 3": {
+   "main": "3",
+   "extra": [
+    "PgDn"
+   ],
+   "style": "numpad"
+  },
+  "Pad 0": {
+   "main": "0",
+   "extra": [
+    "Ins"
+   ],
+   "style": "numpad"
+  },
+  "Pad .": {
+   "main": ".",
+   "extra": [
+    "Del"
+   ],
+   "style": "numpad"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#3a3a3a",
+ "describe": {
+  "name": "Office keyboard, 100 %, Swedish",
+  "frontHeightMm": 20.0,
+  "backHeightMm": 30.0,
+  "cornerRadiusMm": 8.0,
+  "keySinkMm": 2.0,
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "iso",
+   "ref": "qmk:fullsize_iso",
+   "enter": "iso",
+   "leftShift": "iso",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "other",
+   "numpad": "separate"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "abs",
+   "legends": {
+    "language": "sv-SE",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 8.0,
+   "heightMm": {
+    "front": 20.0,
+    "back": 30.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Sculpted rows seen from the side in this angled photo; OEM is the office standard."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The front edge shows in the photo but no scale for it yet."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "Å, Ö, Ä, § ½, ¤: Swedish."
+   }
+  }
+ },
+ "perspective": true
+}

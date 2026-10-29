@@ -845,8 +845,10 @@
    "source": "https://www.flickr.com/photos/creative_tools/5077889553/",
    "license": "CC BY 2.0",
    "credit": "Creative Tools",
-   "fixes": [],
-   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "fixes": [
+    "polygon:0.1609,0.2757,0.1719,0.2604,0.4135,0.1528,0.4281,0.1507,0.5729,0.2771,0.7812,0.4285,0.9437,0.5514,0.9568,0.5861,0.9490,0.6194,0.9323,0.6354,0.5781,0.8458,0.5625,0.8764,0.5365,0.8903,0.5104,0.8889,0.4922,0.8736,0.1589,0.2861"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); the teacher lost the back of the aluminium and the battery tube on the white studio background (white on white), so the outline was traced by eye on a 20 px grid (polygon), corrected when the 3D reference showed it. Corners and the keyboard/1 annotation: pending",
    "title_sv": "Apple Wireless Keyboard, svensk layout (Å Ä Ö)"
   },
   {

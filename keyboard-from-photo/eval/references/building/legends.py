@@ -11,6 +11,17 @@ A key's drawing comes from its legend (keyboard/1: main, shift, extra) and a sty
   left       main large, at the left (a backspace arrow)
   left-small main small at the left, vertically centred (Caps Lock, Shift)
   tab        main small at the left, extra stacked at the right (Tab with its arrows)
+  nordic     shift top left, main bottom left, altgr bottom right (Nordic number and punctuation keys)
+  fkey       main small above, extra[0] (an icon) below
+  corners    main top left, extra[0] top right, extra[1] bottom left (combined Nordic caps: Ø Ö / Æ)
+  letter-altgr  a letter large, extra[0] (its AltGr sign) small at the lower right
+  left-top   main small at the upper left, extra[0] below it (the Pi's labels)
+  letter-numpad / nordic-numpad  a letter or a Nordic key with its numpad sign small and dim at the upper right
+  logo       a mark drawn on the key: extra ["raspberry"] the Raspberry Pi berry
+  fkey-apple main (an icon) above, extra[0] (F1...) small at the lower right
+  left-bottom / right-bottom  main small in that corner (Apple's Shift, Tab, Return, Delete)
+  apple-mod  extra[0] (⌘ ⌥ ^) at the top right, main (cmd, alt, ctrl) at the bottom left
+Characters no font has are left out.
 Worn legends (the reference's `worn`: "all" or "main") are left out, as the board looks.
 """
 
@@ -38,7 +49,9 @@ def _runs(line):
     character maps (a font's missing-glyph box would otherwise print as a legend)."""
     runs = []
     for ch in line:
-        i = next((k for k, cmap in enumerate(CMAPS) if ord(ch) in cmap or ch == " "), 0)
+        i = next((k for k, cmap in enumerate(CMAPS) if ord(ch) in cmap or ch == " "), None)
+        if i is None:                                       # no font has it: leave it out, never a box
+            continue
         if runs and runs[-1][0] == i:
             runs[-1][1] += ch
         else:
@@ -87,6 +100,62 @@ def draw_cell(img, box, cap_rgb, legend, style, colour, worn):
         _text(d, (x0 + 0.12 * u, y0 + 0.45 * h), main, big, colour, "lm")
     elif style == "left-small":
         _text(d, (x0 + 0.12 * u, y0 + 0.5 * h), main, small, colour, "lm")
+    elif style == "nordic":                                 # Nordic boards: shift top left, main bottom left, AltGr bottom right
+        _text(d, (x0 + 0.14 * u, y0 + 0.30 * h), legend.get("shift", ""), mid, colour, "lm")
+        _text(d, (x0 + 0.14 * u, y0 + 0.68 * h), main, mid, colour, "lm")
+        _text(d, (x1 - 0.14 * u, y0 + 0.68 * h), legend.get("altgr", ""), mid, colour, "rm")
+    elif style == "fkey":                                   # a name above, an icon below
+        _text(d, (cx, y0 + 0.30 * h), main, small, colour, "mm")
+        for extra in legend.get("extra", [])[:1]:
+            _text(d, (cx, y0 + 0.66 * h), extra, small, colour, "mm")
+    elif style == "corners":                                # combined Nordic caps: main top left, others round it
+        ex = legend.get("extra", [])
+        _text(d, (x0 + 0.16 * u, y0 + 0.32 * h), main, mid, colour, "lm")
+        if len(ex) > 0:
+            _text(d, (x0 + 0.52 * u, y0 + 0.32 * h), ex[0], mid, colour, "lm")
+        if len(ex) > 1:
+            _text(d, (x0 + 0.16 * u, y0 + 0.70 * h), ex[1], mid, colour, "lm")
+    elif style == "letter-altgr":                           # a letter with its AltGr sign small at the lower right
+        _text(d, (cx, y0 + 0.40 * h), main, big, colour, "mm")
+        for extra in legend.get("extra", [])[:1]:
+            _text(d, (x1 - 0.14 * u, y0 + 0.74 * h), extra, small, colour, "rm")
+    elif style == "left-top":                               # labels at the upper left, a second line below
+        _text(d, (x0 + 0.12 * u, y0 + 0.30 * h), main, small, colour, "lm")
+        for extra in legend.get("extra", [])[:1]:
+            _text(d, (x0 + 0.12 * u, y0 + 0.30 * h + 1.15 * small), extra, small, colour, "lm")
+    elif style in ("letter-numpad", "nordic-numpad"):       # a numpad overlay: a small sign at the upper right
+        ex = legend.get("extra", [])
+        if style == "letter-numpad":
+            _text(d, (x0 + 0.16 * u, y0 + 0.42 * h), main, big, colour, "lm")
+            if len(ex) > 1:
+                _text(d, (x1 - 0.14 * u, y0 + 0.74 * h), ex[1], small, colour, "rm")
+        else:
+            _text(d, (x0 + 0.14 * u, y0 + 0.30 * h), legend.get("shift", ""), mid, colour, "lm")
+            _text(d, (x0 + 0.14 * u, y0 + 0.68 * h), main, mid, colour, "lm")
+            _text(d, (x1 - 0.14 * u, y0 + 0.68 * h), legend.get("altgr", ""), mid, colour, "rm")
+        if ex:
+            dim = tuple(int(c * 0.72) for c in colour)
+            _text(d, (x1 - 0.14 * u, y0 + 0.22 * h), ex[0], small, dim, "rm")
+    elif style == "logo":                                   # a maker's mark on a key; "raspberry": the Pi's berry
+        if "raspberry" in legend.get("extra", []):
+            cx, cy, r = (x0 + x1) / 2, y0 + 0.52 * h, 0.075 * u
+            for dx, dy in ((-1, -0.6), (1, -0.6), (0, -0.2), (-1.1, 0.4), (1.1, 0.4), (0, 0.9), (-0.55, 1.4), (0.55, 1.4), (0, 0.4)):
+                d.ellipse([cx + dx * r * 1.05 - r, cy + dy * r * 1.05 - r, cx + dx * r * 1.05 + r, cy + dy * r * 1.05 + r], outline=colour, width=2)
+            d.ellipse([cx - 2.1 * r, cy - 2.4 * r, cx - 0.2 * r, cy - 1.2 * r], outline=colour, width=2)
+            d.ellipse([cx + 0.2 * r, cy - 2.4 * r, cx + 2.1 * r, cy - 1.2 * r], outline=colour, width=2)
+    elif style == "fkey-apple":                             # Apple's F-row: the function's icon above, Fn small at the lower right
+        _text(d, (cx, y0 + 0.40 * h), main, mid, colour, "mm")
+        for extra in legend.get("extra", [])[:1]:
+            _text(d, (x1 - 0.12 * u, y0 + 0.78 * h), extra, round(0.16 * u), colour, "rm")
+    elif style == "left-bottom":
+        _text(d, (x0 + 0.14 * u, y0 + 0.72 * h), main, small, colour, "lm")
+    elif style == "right-bottom":
+        _text(d, (x1 - 0.14 * u, y0 + 0.72 * h), main, small, colour, "rm")
+    elif style == "apple-mod":                              # Apple modifiers: the symbol at the top right, the name at the bottom
+        for extra in legend.get("extra", [])[:1]:
+            _text(d, (x1 - 0.14 * u, y0 + 0.28 * h), extra, small, colour, "rm")
+        _text(d, (x1 - 0.14 * u if "Right" in str(legend.get("side", "")) else x0 + 0.14 * u, y0 + 0.74 * h), main, small, colour,
+              "rm" if "Right" in str(legend.get("side", "")) else "lm")
     elif style == "tab":
         _text(d, (x0 + 0.12 * u, y0 + 0.55 * h), main, small, colour, "lm")
         for i, extra in enumerate(legend.get("extra", [])[:2]):

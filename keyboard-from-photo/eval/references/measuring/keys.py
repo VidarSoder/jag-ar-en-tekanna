@@ -11,8 +11,20 @@ board).
 
 layout.json: {"rows": [[block, y, "Esc:1 | _:1 | F1:1 | ..."]], "blocks": {name: [x, y]},
 "guess": [px per u, x, y]} where a row's keys are "label:width" ("_:width" a gap, "label:1x2" a
-key two rows tall, "label:iso" an ISO Enter: 1.5 u here and 1.25 u right-aligned on the next row),
+key two rows tall, "label:iso" an ISO Enter: 1.5 u here and 1.25 u right-aligned on the next row, "label:L1/0.75" the
+same with other widths),
 a block's [x, y] is its first guess in u, and guess places u (0, 0) in the straightened photo.
+Optional: "fitAxes": {block: "x"} fits a block along one axis only ("" not at all: the reading's place stands) (where the photo leaves the other
+in no doubt but the seams mislead, e.g. an F-row group over a bright plate), and "seams": "any"
+(see seam_map). "anchors": [{"u": [x, y], "px": [X, Y]}, ...] (four or more key centres marked by eye) define the keys'
+plane directly, for a photo too steep for the outline. "boardU": [w, h] straightens to the board's own proportions (its outline in u, roughly) instead of
+the outline's side lengths, for a photo so steep that its far end is much shortened. "cornerRotate":
+n takes the outline's corners n steps on (a board turned in the photo,
+whose back is not at the top). "guess" may carry a fourth value, the vertical scale to start from, and
+"yScaleRange" how far it may move from 1 (default 0.12; a photo from 35 degrees up foreshortens
+the depth that straightening by the outline cannot know). "perspective": true adds two projective
+terms after the first fit, for an angled photo whose near end is drawn larger (the outline's
+corners hold the case's front face, off the keys' plane, so the straightening leaves some).
 
 Writes <out>/keys.json (every key in u, the fit, residuals) and <out>/keys.jpg (the fitted keys
 drawn back on the photo, for checking by eye).
@@ -62,6 +74,9 @@ def parse(layout):
             key = {"label": label, "block": block, "x": x, "y": float(row), "w": 1.0, "h": 1.0}
             if size == "iso":
                 key.update(w=1.5, x2=0.25, y2=1.0, w2=1.25, h2=1.0)
+            elif size.startswith("L"):                      # "L1/0.75": an ISO-like Enter, top w, lower w2 right-aligned
+                w, w2 = map(float, size[1:].split("/"))
+                key.update(w=w, x2=w - w2, y2=1.0, w2=w2, h2=1.0)
             elif "x" in size:
                 key["w"], key["h"] = map(float, size.split("x"))
             else:
@@ -78,9 +93,26 @@ def rects(key):
     return out
 
 
-def seam_map(rect_img):
+def seam_map(rect_img, seams="dark"):
+    """A difference of Gaussians: key tops high, the seams between keys low. seams "dark" (the
+    default): gaps darker than the caps, as on most boards. "any": dark keys floating over a light
+    plate show light gaps, so the seam is wherever the local contrast is strong, either way
+    (-|DoG|: smooth tops near 0, seams of either polarity strongly negative)."""
     g = np.asarray(rect_img.convert("L"), float)
-    return ndimage.gaussian_filter(g, 1.5) - ndimage.gaussian_filter(g, 10)
+    d = ndimage.gaussian_filter(g, 1.5) - ndimage.gaussian_filter(g, 10)
+    return -np.abs(d) if seams == "any" else d
+
+
+def to_straight(uv, g):
+    """Key units -> straightened pixels for a placement g = [s, angle, tx, ty, ry, p1, p2]:
+    scale and angle (with the vertical scale ry), then, when g has them, two projective terms
+    (p1 across, p2 down: the near end of an angled board is drawn larger), then the shift."""
+    uv = np.asarray(uv, float)
+    q = uv @ Fit.matrix(g).T
+    if len(g) > 6:
+        w = 1 + g[5] * uv[:, 0] / 20 + g[6] * uv[:, 1] / 6
+        q = q / w[:, None]
+    return q + [g[2], g[3]]
 
 
 class Fit:
@@ -89,8 +121,11 @@ class Fit:
     the mean seam map inside minus the mean on its ring (key tops light, seams dark), and a
     placement the mean over its keys, so higher is better."""
 
-    def __init__(self, keys, blocks, G, inset=0.18, ring=0.06, n=8):
+    def __init__(self, keys, blocks, G, inset=0.18, ring=0.06, n=8, axes=None, y_range=0.12, perspective=False):
         self.G, self.names = G, list(blocks)
+        self.perspective = perspective
+        self.y_range = y_range
+        self.axes = axes or {}                              # block -> "x" or "y": fit only that axis
         self.base = np.array([blocks[b] for b in self.names], float)
         pin, kin, pring, kring = [], [], [], []
         for i, k in enumerate(keys):
@@ -106,16 +141,22 @@ class Fit:
         self.kblock = np.array([self.names.index(k["block"]) for k in keys])
         self.nk = len(keys)
 
-    def per_key(self, g, offs, only=None):
-        s, th, tx, ty = g
+    @staticmethod
+    def matrix(g):
+        """u -> straightened pixels: scale s (px per u across), a vertical scale ry relative to it
+        (the outline holds the case's front face too, which is off the keys' plane, so the
+        straightening can squash rows a little), then the angle."""
+        s, th, ry = g[0], g[1], (g[4] if len(g) > 4 else 1.0)
         c, sn = np.cos(th), np.sin(th)
-        R = np.array([[c, -sn], [sn, c]]) * s
+        return np.array([[c, -sn], [sn, c]]) @ np.diag([s, s * ry])
+
+    def per_key(self, g, offs, only=None):
         o = self.base + offs
         def values(pts, kid):
             if only is not None:
                 sel = np.isin(self.kblock[kid], only)
                 pts, kid = pts[sel], kid[sel]
-            q = (pts + o[self.kblock[kid]]) @ R.T + [tx, ty]
+            q = to_straight(pts + o[self.kblock[kid]], g)
             v = ndimage.map_coordinates(self.G, [q[:, 1], q[:, 0]], order=1, mode="nearest")
             return np.bincount(kid, v, self.nk) / np.maximum(np.bincount(kid, minlength=self.nk), 1), np.bincount(kid, minlength=self.nk) > 0
         a, used = values(self.pin, self.kin)
@@ -123,13 +164,13 @@ class Fit:
         return (a - b), used
 
     def score(self, g, offs, only=None):
+        if len(g) > 4 and abs(g[4] - 1) > self.y_range:     # the vertical scale stays within its range
+            return -1e9
         v, used = self.per_key(g, offs, only)
         return v[used].mean()
 
     def placement(self, g):
-        s, th, tx, ty = g
-        c, sn = np.cos(th), np.sin(th)
-        return np.array([[c, -sn], [sn, c]]) * s, np.array([tx, ty])
+        return self.matrix(g), np.array([g[2], g[3]])
 
     def solve(self, guess):
         """The whole layout's scale, angle and shift from many starts (the score has a local best
@@ -139,7 +180,7 @@ class Fit:
         for ds in (0.96, 0.98, 1.0, 1.02, 1.04):
             for dx in (-0.4, -0.2, 0, 0.2, 0.4):
                 for dy in (-0.4, -0.2, 0, 0.2, 0.4):
-                    g0 = [guess[0] * ds, 0.0, guess[1] + dx * guess[0], guess[2] + dy * guess[0]]
+                    g0 = [guess[0] * ds, 0.0, guess[1] + dx * guess[0], guess[2] + dy * guess[0], guess[3] if len(guess) > 3 else 1.0]
                     r = optimize.minimize(lambda g: -self.score(g, offs), g0, method="Nelder-Mead",
                                           options={"xatol": 1e-3, "fatol": 1e-5, "maxiter": 300})
                     if best is None or r.fun < best.fun:
@@ -149,14 +190,31 @@ class Fit:
         for _ in range(2):
             for b in range(len(self.names)):
                 scores = []
-                for dx in steps:
-                    for dy in steps:
+                axis = self.axes.get(self.names[b], "xy")
+                for dx in (steps if "x" in axis else [0.0]):
+                    for dy in (steps if "y" in axis else [0.0]):
                         trial = offs.copy(); trial[b] = [dx, dy]
                         scores.append((self.score(g, trial, only=[b]), dx, dy))
                 _, dx, dy = max(scores)
                 offs[b] = [dx, dy]
             g = optimize.minimize(lambda q: -self.score(q, offs), g, method="Nelder-Mead",
                                   options={"xatol": 1e-4, "fatol": 1e-6, "maxiter": 600}).x
+        if self.perspective:                                 # then the two projective terms, and the blocks again
+            g = np.r_[g, 0.0, 0.0]
+            for _ in range(2):
+                g = optimize.minimize(lambda q: -self.score(q, offs), g, method="Nelder-Mead",
+                                      options={"xatol": 1e-4, "fatol": 1e-6, "maxiter": 2000}).x
+                for b in range(len(self.names)):
+                    axis = self.axes.get(self.names[b], "xy")
+                    scores = []
+                    for dx in (np.arange(-0.2, 0.2001, 0.02) + offs[b][0] if "x" in axis else [offs[b][0]]):
+                        for dy in (np.arange(-0.2, 0.2001, 0.02) + offs[b][1] if "y" in axis else [offs[b][1]]):
+                            if abs(dx) > 0.4 or abs(dy) > 0.4:
+                                continue
+                            trial = offs.copy(); trial[b] = [dx, dy]
+                            scores.append((self.score(g, trial, only=[b]), dx, dy))
+                    _, dx, dy = max(scores)
+                    offs[b] = [dx, dy]
         return g, offs
 
 
@@ -166,18 +224,32 @@ def main():
     layout = json.loads((out / "layout.json").read_text())
     photo = Image.open(GOLD / "photos" / f"{id_}.jpg").convert("RGB")
     quad = np.array(layout.get("corners") or fit_corners(id_))
+    quad = np.roll(quad, -layout.get("cornerRotate", 0), axis=0)    # a board turned in the photo: its back-left first
     top = (np.linalg.norm(quad[1] - quad[0]) + np.linalg.norm(quad[2] - quad[3])) / 2
     side = (np.linalg.norm(quad[3] - quad[0]) + np.linalg.norm(quad[2] - quad[1])) / 2
     Wc, Hc = int(round(top)), int(round(side))
+    if layout.get("boardU"):                                         # the board's own proportions: a steep photo shortens
+        Hc = int(round(Wc * layout["boardU"][1] / layout["boardU"][0]))  # its far end, so the outline's sides mislead
     rect_pts = np.array([[0, 0], [Wc, 0], [Wc, Hc], [0, Hc]], float)
     Hm = homography(quad, rect_pts)                                  # photo -> straightened
+    if layout.get("anchors"):
+        # Keys whose centres were marked in the photo define the keys' plane directly: straightened
+        # pixels are then u at guess[0] px per u, shifted by guess[1:3] (for a photo too steep for the outline)
+        a = layout["anchors"]
+        H_u = homography(np.array([x["u"] for x in a], float), np.array([x["px"] for x in a], float))   # u -> photo
+        s0, ox, oy = layout["guess"][:3]
+        A = np.array([[s0, 0, ox], [0, s0, oy], [0, 0, 1.0]])
+        Hm = A @ np.linalg.inv(H_u)
+        Hm /= Hm[2, 2]
+        Wc, Hc = int(round(layout["boardU"][0] * s0 + 2 * ox)), int(round(layout["boardU"][1] * s0 + 2 * oy))
     Hinv = np.linalg.inv(Hm)
     straight = photo.transform((Wc, Hc), Image.PERSPECTIVE, tuple((Hinv / Hinv[2, 2]).ravel()[:8]), Image.BICUBIC)
-    G = seam_map(straight)
+    G = seam_map(straight, layout.get("seams", "dark"))
     keys = parse(layout)
     blocks = layout["blocks"]
     g = layout["guess"]                                              # [px per u, origin x, origin y] in the straightened photo
-    fit = Fit(keys, blocks, G)
+    fit = Fit(keys, blocks, G, axes=layout.get("fitAxes"), y_range=layout.get("yScaleRange", 0.12),
+              perspective=layout.get("perspective", False))
     gl, boffs = fit.solve(g)
     R, t = fit.placement(gl)
     s, th = gl[0], gl[1]
@@ -185,12 +257,15 @@ def main():
     placed = []
     for k in keys:
         ox, oy = offs[k["block"]]
-        placed.append({**k, "x": round(k["x"] + ox, 3), "y": round(k["y"] + oy, 3)})
+        placed.append({**k, "x": round(k["x"] + ox, 3), "y": round(k["y"] + oy, 3), "layoutY": k["y"]})
     per_key, _ = fit.per_key(gl, boffs)
     result = {"pxPerU": round(float(s), 3), "angleDeg": round(float(np.degrees(th)), 3),
+              "yScale": round(float(gl[4]), 4),
+              **({"perspective": [round(float(gl[5]), 5), round(float(gl[6]), 5)]} if len(gl) > 6 else {}),
               "shiftPx": [round(float(v), 3) for v in t],
               "blocks": {b: [round(float(v), 3) for v in offs[b]] for b in blocks},
-              "straightenedPx": [Wc, Hc], "sizeU": [round(Wc / s, 3), round(Hc / s, 3)],
+              "photoToStraight": [[round(float(v), 9) for v in row] for row in Hm],
+              "straightenedPx": [Wc, Hc], "sizeU": [round(Wc / s, 3), round(Hc / (s * gl[4]), 3)],
               "corners": [[round(float(x), 1), round(float(y), 1)] for x, y in quad],
               "score": round(float(fit.score(gl, boffs)), 3),
               "weakest": sorted(({"label": k["label"], "score": round(float(v), 2)} for k, v in zip(keys, per_key)), key=lambda e: e["score"])[:8],
@@ -200,7 +275,7 @@ def main():
     d = ImageDraw.Draw(draw)
     for k in placed:
         for (x, y, w, h) in rects(k):
-            pts = np.array([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]) @ R.T + t
+            pts = to_straight(np.array([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]), gl)
             pts = apply_h(Hinv, pts)
             d.polygon([tuple(q) for q in pts], outline=(0, 255, 255))
     d.polygon([tuple(q) for q in quad], outline=(255, 0, 255))
@@ -209,8 +284,8 @@ def main():
     for row in sorted({k["y"] for k in keys if k["block"] == "main"}):
         for i in range(0, int(4 * 16) + 1):
             u = main_x + i / 4
-            a = apply_h(Hinv, np.array([[u, main_y + row + 1.0]]) @ R.T + t)[0]
-            b = apply_h(Hinv, np.array([[u, main_y + row + (0.8 if i % 4 else 0.65)]]) @ R.T + t)[0]
+            a = apply_h(Hinv, to_straight(np.array([[u, main_y + row + 1.0]]), gl))[0]
+            b = apply_h(Hinv, to_straight(np.array([[u, main_y + row + (0.8 if i % 4 else 0.65)]]), gl))[0]
             d.line([tuple(a), tuple(b)], fill=(255, 255, 0) if i % 4 == 0 else (255, 140, 0), width=1)
     draw.save(out / "keys.jpg", quality=85)
     print(json.dumps({k: v for k, v in result.items() if k != "keys"}, indent=1))
