@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy import ndimage
 
 from . import decals, internals
 from .from_description import bodies, key_colours, key_rects, key_turn
@@ -221,124 +222,155 @@ def keycap(mesh, x0, y0, x1, y1, base_z, profile, row, mat, cell=None):
     mesh.uv_of = None
 
 
-SKIN_STRIPS = 16                                            # the case's photo skin, in strips across the board
-SKIN_LIFT = 0.05                                            # mm over the surface it covers
+SKIN_LIFT = 0.05                                            # mm over the cap top it covers
+SKIN_PX_PER_MM = 10                                         # the skin atlas's resolution on the cap
+SKIN_SEARCH_MM = 2.5                                        # how far the photo's cap may sit off the model's (fit error)
+SKIN_MARGIN = 0.07                                          # each side of a cap top kept in its own colour (fit error)
+SKIN_INK = (18.0, 52.0)                                     # RGB distance from the cap's own colour: clear .. fully printed
+SKIN_CONTRAST = 1.3                                         # a photo's print is softer than the cap's: a little more
+SKIN_MOST_INK = 0.38                                        # a cap whose top is more "ink" than this is misread: no skin
 
 
-def photo_skin(mesh, ref, W):
-    """The photo laid onto the model (with a photo and its fitted camera): every cap top and every
-    face of the case's top copied, lifted SKIN_LIFT, its texture the photo's own pixels where the
-    camera sees it (so real legends, wear, stains and logos show). Cap pieces go in a group per key
-    ("skin:key:i", riding with the key), the case's in strips across the board ("skin:case:s"); the
-    case's pieces take the photo through case_mask (clear where a cap hides the case in the photo).
-    Returns the groups as [{label, parent, kind, at}] (at: 0..1 across the board, for the sweep)."""
+def cap_cell(photo, camera, top, cap_hex, printed=False, legend_hex=None):
+    """One cap top's skin, straightened from the photo: the cap top's rectangle (tx0, ty0, tx1, ty1,
+    and its plane z = a + b x + c y) sampled through the camera, row 0 at the back, moved by up to
+    SKIN_SEARCH_MM to where the photo's own cap top is (the window whose rim the photo leaves clear). Only what the
+    photo shows differing from the cap's own photographed colour (the median of the top) is taken:
+    legends, wear, stains, stickers, as a difference laid on the description's cap colour (scaled
+    to the described legend's contrast, `legend_hex`), so the model's colour and light stay. The margin stays plain, and so does a long thin mark along the
+    edge of the trusted area (a fit off by a millimetre shows the gap or the cap's front there).
+    None when the photo does not show this cap cleanly: its top mostly unlike a cap (hidden), print
+    cut by the trusted area's rim, or no print where the cap has a legend (`printed`): the photo's
+    cap sits off the model's, and the cap keeps its drawn legend."""
+    tx0, ty0, tx1, ty1, (a, b, c) = top
+    k = SKIN_PX_PER_MM
+    nw, nh = max(4, round((tx1 - tx0) * k)), max(4, round((ty1 - ty0) * k))
+    e = round(SKIN_SEARCH_MM * k)                            # the photo round the cap, for finding where its top really is
+    gx, gy = np.meshgrid(tx0 + (np.arange(-e, nw + e) + 0.5) / k, ty1 - (np.arange(-e, nh + e) + 0.5) / k)
+    wide = decals.sample(photo, camera, np.stack([gx, gy, a + b * gx + c * gy], -1))
+    inner = np.zeros((nh, nw), bool)
+    mx, my = round(nw * SKIN_MARGIN), round(nh * SKIN_MARGIN)
+    inner[my:nh - my, mx:nw - mx] = True
+    rim = np.zeros((nh, nw), bool)                          # the trusted area's outer band: clear where the window fits
+    rim[my:nh - my, mx:nw - mx] = True
+    rim[my + 3:nh - my - 3, mx + 3:nw - mx - 3] = False
+    own = np.median(wide[e:e + nh, e:e + nw][inner], 0)
+    marked = np.linalg.norm(wide - own, axis=-1) > SKIN_INK[1]
+    step = max(1, round(0.5 * k))
+    best = min(((marked[e + dy:e + dy + nh, e + dx:e + dx + nw][rim].mean() + 0.01 * math.hypot(dx, dy) / max(e, 1), dx, dy)
+                for dy in range(-e, e + 1, step) for dx in range(-e, e + 1, step)))
+    _, dx, dy = best                                         # the window where the photo's cap top fits: nothing on its rim
+    rgb = wide[e + dy:e + dy + nh, e + dx:e + dx + nw]
+    own = np.median(rgb[inner], 0)
+    ink = np.clip((np.linalg.norm(rgb - own, axis=-1) - SKIN_INK[0]) / (SKIN_INK[1] - SKIN_INK[0]), 0, 1) * inner
+    if (ink[inner] > 0.5).mean() > SKIN_MOST_INK:
+        return None
+    blobs, _ = ndimage.label(ink > 0.15)
+    x0, x1, y0, y1 = mx, nw - mx - 1, my, nh - my - 1         # the trusted area's rim
+    for n, box in enumerate(ndimage.find_objects(blobs), 1):  # a long thin mark along the rim is the cap's edge
+        ys, xs = box                                         # or the gap, seen off by a little: not print
+        h, w = ys.stop - ys.start, xs.stop - xs.start
+        along_x = (ys.start <= y0 or ys.stop - 1 >= y1) and w >= 0.35 * (x1 - x0) and h <= 0.3 * (y1 - y0)
+        along_y = (xs.start <= x0 or xs.stop - 1 >= x1) and h >= 0.35 * (y1 - y0) and w <= 0.3 * (x1 - x0)
+        if along_x or along_y:
+            ink[blobs == n] = 0
+        elif (ink[box] > 0.5).sum() >= 6 and (ys.start <= y0 or ys.stop - 1 >= y1 or xs.start <= x0 or xs.stop - 1 >= x1):
+            return None                                      # print cut by the rim: the photo's cap sits off this one
+    if printed and (ink > 0.5).sum() < 0.004 * inner.sum():
+        return None                                          # the cap has a legend the photo does not show here: off
+    cap = np.array([int(cap_hex[i:i + 2], 16) for i in (1, 3, 5)], float)
+    gain = SKIN_CONTRAST
+    if legend_hex and (ink > 0.5).any():                     # print as strong as the described legend: a washed-out
+        want = np.linalg.norm(np.array([int(legend_hex[i:i + 2], 16) for i in (1, 3, 5)], float) - cap)   # photo
+        got = np.percentile(np.linalg.norm(rgb - own, axis=-1)[ink > 0.5], 90)        # gets its print back
+        gain = float(np.clip(want / max(got, 1.0), SKIN_CONTRAST, 3.0))
+    out = np.clip(cap + gain * (rgb - own) * ink[..., None], 0, 255).astype(np.uint8)
+    return out
+
+
+def photo_skin(mesh, ref, cap_of, turned):
+    """The photo laid onto the caps (with a photo and its fitted camera): every cap top whose photo
+    reads cleanly gets a copy lifted SKIN_LIFT, textured with cap_cell (the real legends, wear and
+    marks on the cap's own colour), in a group per key ("skin:key:i", riding with the key). Turned
+    keys and caps the photo does not show cleanly keep their drawn legends. The case gets no skin:
+    what is printed on it comes as decals. Returns (the groups as [{label, parent, kind, at}], at:
+    0..1 across the board for the sweep; the cells, in group order)."""
     photo, camera = ref.get("photo"), ref.get("camera")
-    if photo is None or camera is None:
-        return []
+    if photo is None or camera is None or not mesh.t:
+        return [], []
     P = np.array(mesh.p, float)
     T = np.array(mesh.t, int)
-    if not len(T):
-        return []
     tri = P[T]
     nrm = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
     nz = nrm[:, 2] / np.maximum(np.linalg.norm(nrm, axis=1), 1e-12)
-    px, depth = camera.project(tri.reshape(-1, 3))
-    px = px.reshape(-1, 3, 2)
-    inside = ((px[..., 0] >= 0) & (px[..., 0] < camera.W) & (px[..., 1] >= 0) & (px[..., 1] < camera.H)).all(1) & (depth.reshape(-1, 3) > 0).all(1)
-    groups = {}
+    tops = {}
     for n in range(len(T)):
-        mat, key = mesh.m[n], mesh.k[n]
-        if not inside[n]:
+        key = mesh.k[n]
+        if key >= 0 and key not in turned and mesh.m[n] == "keys" and nz[n] > 0.7:
+            tops.setdefault(key, []).append(n)
+    W = max(P[:, 0].max() - P[:, 0].min(), 1e-6)
+    x_left = P[:, 0].min()
+    out, cells = [], []
+    for key in sorted(tops):
+        sel = tops[key]
+        v = tri[sel].reshape(-1, 3)
+        tx0, ty0, tx1, ty1 = v[:, 0].min(), v[:, 1].min(), v[:, 0].max(), v[:, 1].max()
+        plane = np.linalg.lstsq(np.c_[np.ones(len(v)), v[:, 0], v[:, 1]], v[:, 2], rcond=None)[0]
+        legend = ref["keyboard"]["keys"][key].get("legend") or {}
+        printed = any(isinstance(v, str) and v.strip() for f, v in legend.items() if f != "layout")
+        cell = cap_cell(photo, camera, (tx0, ty0, tx1, ty1, plane), cap_of[key], printed,
+                        key_colours(ref["keyboard"], ref["keyboard"]["keys"][key])[1])
+        if cell is None:
             continue
-        if key >= 0 and mat == "keys" and nz[n] > 0.7:
-            label = f"skin:key:{key}"
-        elif key < 0 and mesh.g[n] == "case" and mat in ("case", "deck") and nz[n] > 0.9:
-            cx = tri[n, :, 0].mean()
-            label = f"skin:case:{min(SKIN_STRIPS - 1, max(0, int(cx / W * SKIN_STRIPS)))}"
-        else:
-            continue
-        a, b, c = (tuple(v) for v in tri[n] + [0, 0, SKIN_LIFT])
-        mat_skin = "photo" if label.startswith("skin:key") else "photo-case"
-        base = len(mesh.p)
-        mesh.p += [a, b, c]
-        mesh.uv += [(float(u / camera.W), float(v / camera.H)) for u, v in px[n]]
-        mesh.t.append((base, base + 1, base + 2))
-        mesh.m.append(mat_skin)
-        mesh.k.append(-1)
-        mesh.g.append(label)
-        groups.setdefault(label, []).append(float(tri[n, :, 0].mean()))
-    out = []
-    for label, xs in groups.items():
-        _, kind, which = label.split(":")
-        out.append({"label": label, "parent": f"key:{which}" if kind == "key" else "case", "kind": kind,
-                    "at": round(min(max(sum(xs) / len(xs) / W, 0.0), 1.0), 4)})
-    return sorted(out, key=lambda o: (o["kind"], o["at"], o["label"]))
+        label = f"skin:key:{key}"
+        for n in sel:
+            base = len(mesh.p)
+            for q in tri[n]:
+                mesh.p.append(tuple(q + [0, 0, SKIN_LIFT]))
+                mesh.uv.append((float((q[0] - tx0) / (tx1 - tx0)), float((ty1 - q[1]) / (ty1 - ty0))))   # in the cell; placed by skin_atlas
+            mesh.t.append((base, base + 1, base + 2))
+            mesh.m.append("photo")
+            mesh.k.append(-1)
+            mesh.g.append(label)
+        out.append({"label": label, "parent": f"key:{key}", "kind": "key",
+                    "at": round(min(max(((tx0 + tx1) / 2 - x_left) / W, 0.0), 1.0), 4)})
+        cells.append(cell)
+    return out, cells
 
 
-CASE_MASK_PX = 1280
-
-
-def case_mask(P, T, m, g, camera, longest=CASE_MASK_PX):
-    """Where the photo shows the case's top itself (not a cap or a switch in front of it): the model
-    seen through the camera at `longest` px, depth-tested; True where the nearest surface is the
-    case's top, shrunk by a pixel so no cap edge bleeds in. (H, W) bool at the reduced size."""
-    s = longest / max(camera.W, camera.H)
-    w, h = max(1, round(camera.W * s)), max(1, round(camera.H * s))
-    px, z = camera.project(P)
-    px = px * s
-    depth = np.full((h, w), np.inf)
-    case = np.zeros((h, w), bool)
-    tri = P[T]
-    nrm = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
-    nz = nrm[:, 2] / np.maximum(np.linalg.norm(nrm, axis=1), 1e-12)
-    for n, (a, b, c) in enumerate(T):
-        top = g[n] == "case" and m[n] in ("case", "deck") and nz[n] > 0.9
-        if not (top or g[n].startswith(("key:", "switch:", "stab:"))) or min(z[a], z[b], z[c]) <= 0:
-            continue
-        (ax, ay), (bx, by), (cx, cy) = px[a], px[b], px[c]
-        area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
-        x0, x1 = max(int(min(ax, bx, cx)), 0), min(int(max(ax, bx, cx)) + 1, w - 1)
-        y0, y1 = max(int(min(ay, by, cy)), 0), min(int(max(ay, by, cy)) + 1, h - 1)
-        if abs(area) < 1e-9 or x0 > x1 or y0 > y1:
-            continue
-        qx, qy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
-        w0 = ((bx - qx) * (cy - qy) - (by - qy) * (cx - qx)) / area
-        w1 = ((cx - qx) * (ay - qy) - (cy - qy) * (ax - qx)) / area
-        w2 = 1 - w0 - w1
-        zz = w0 * z[a] + w1 * z[b] + w2 * z[c]
-        sub = depth[y0:y1 + 1, x0:x1 + 1]
-        near = (w0 >= 0) & (w1 >= 0) & (w2 >= 0) & (zz < sub)
-        sub[near] = zz[near]
-        case[y0:y1 + 1, x0:x1 + 1][near] = top
-    shrunk = case.copy()
-    shrunk[1:] &= case[:-1]
-    shrunk[:-1] &= case[1:]
-    shrunk[:, 1:] &= case[:, :-1]
-    shrunk[:, :-1] &= case[:, 1:]
-    return shrunk
-
-
-def photo_case_png(ref, mask):
-    """The photo where it shows the case, clear elsewhere (PNG, the mask's size): the case's skin."""
+def skin_atlas(mesh, skins, cells, pad=2):
+    """The skin cells packed in rows into one JPEG; each skin triangle's uv moved from its cell's
+    0..1 into the cell's place. Returns the JPEG's bytes."""
     import io
     from PIL import Image
-    photo = ref["photo"].convert("RGB").resize((mask.shape[1], mask.shape[0]), Image.LANCZOS)
-    img = photo.convert("RGBA")
-    img.putalpha(Image.fromarray((mask * 255).astype(np.uint8), "L"))
+    width = 1024
+    while True:
+        places, x, y, row = [], 0, 0, 0
+        for c in cells:
+            h, w = c.shape[:2]
+            if x + w + 2 * pad > width:
+                x, y, row = 0, y + row, 0
+            places.append((x + pad, y + pad))
+            x += w + 2 * pad
+            row = max(row, h + 2 * pad)
+        if y + row <= width:
+            break
+        width *= 2
+    img = Image.new("RGB", (width, width), (128, 128, 128))
+    for c, (px, py) in zip(cells, places):
+        tile = Image.fromarray(c, "RGB")
+        img.paste(tile.resize((tile.width + 2 * pad, tile.height + 2 * pad)), (px - pad, py - pad))   # bleed for filtering
+        img.paste(tile, (px, py))
+    rect = {sk["label"]: ((px) / width, (py) / width, (px + c.shape[1]) / width, (py + c.shape[0]) / width)
+            for sk, c, (px, py) in zip(skins, cells, places)}
+    for n, label in enumerate(mesh.g):
+        if label in rect:
+            u0, v0, u1, v1 = rect[label]
+            for j in mesh.t[n]:
+                fu, fv = mesh.uv[j]
+                mesh.uv[j] = (u0 + fu * (u1 - u0), v0 + fv * (v1 - v0))
     buf = io.BytesIO()
-    img.save(buf, "PNG", optimize=True)
-    return buf.getvalue()
-
-
-def photo_jpeg(ref, longest=2048):
-    """The photo, for the GLB (the skin's texture), at most `longest` px on its long side."""
-    import io
-    photo = ref["photo"].convert("RGB")
-    if max(photo.size) > longest:
-        photo = photo.copy()
-        photo.thumbnail((longest, longest))
-    buf = io.BytesIO()
-    photo.save(buf, "JPEG", quality=88)
+    img.save(buf, "JPEG", quality=90)
     return buf.getvalue()
 
 
@@ -479,11 +511,9 @@ def build(ref):
         x0, y0, x1, y1, z = spans.get(i, (sx0, sy0, sx1, sy1, base))
         spans[i] = (min(x0, sx0), min(y0, sy0), max(x1, sx1), max(y1, sy1), min(z, base))
     mesh.key = -1
-    skins = photo_skin(mesh, ref, W)
+    skins, cells = photo_skin(mesh, ref, cap_of, turns)
+    skin_jpeg = skin_atlas(mesh, skins, cells) if skins else None
     points, tris, mats, uvs = mesh.arrays()
-    case_png = None
-    if any(sk["kind"] == "case" for sk in skins):
-        case_png = photo_case_png(ref, case_mask(points, tris, mats, mesh.groups(), ref["camera"]))
     # Each key as a part of its own, for animating it: its pivot (the middle of its footprint, at
     # its base, in mm) and where it sits in the layout.
     keys = [{"index": i, "pivotMm": [round((x0 + x1) / 2, 3), round((y0 + y1) / 2, 3), round(z, 3)],
@@ -501,6 +531,6 @@ def build(ref):
                    "switches": switches, "layers": [label for label, _, _ in layers], "internals": build_name,
                    "stabs": sorted({int(g[5:]) for g in mesh.groups() if g.startswith("stab:")}),
                    "ink": {"case": hole_ink}, "skins": skins,
-                   "photoJpeg": photo_jpeg(ref) if skins else None, "photoCasePng": case_png, "lines": internals.add.lines, "anatomy": internals.add.anatomy, "subs": internals.add.subs,
+                   "skinJpeg": skin_jpeg, "lines": internals.add.lines, "anatomy": internals.add.anatomy, "subs": internals.add.subs,
                    "case": {"widthMm": round(W, 3), "depthMm": round(D, 3), "frontMm": fh, "backMm": bh, "cornerMm": r}}
     return points, tris, mats, uvs, atlas

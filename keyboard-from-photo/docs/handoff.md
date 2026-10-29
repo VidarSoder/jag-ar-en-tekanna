@@ -97,13 +97,17 @@ decides, or the mug session's next push carries it.
 
 ### The photo laid on, a standard keyboard, the product layouts (2026-10-29, evening 2)
 
-- **The photo laid on** (every example; judge on localhost:4818): after the typing, a second light
-  sweeps the board and the photo itself lands behind it: every cap top and the visible case top
-  get a skin textured from the photo through the fitted camera (`model.photo_skin`), so the real
-  legends, wear, logos and stains show. The case skin is masked (`model.case_mask`: a depth test
-  through the camera) where a cap hid the case in the photo, so cap sides never smear onto it.
-  Beat "texture" ("Fotot läggs på"); `assembly.SKIN_SWEEP`; materials `photo` (the JPEG) and
-  `photo-case` (PNG with alpha), both unlit. A GLB without a photo (a description alone) has no skin.
+- **The photo laid on, selectively** (every example; judge on localhost:4818): after the typing, a
+  second light sweeps the caps and each cap whose photo reads cleanly takes its real print from it:
+  `model.cap_cell` straightens the cap top from the photo through the fitted camera, finds where the
+  photo's own cap sits (up to 2.5 mm off: the window whose rim the photo leaves clear), and keeps only
+  what differs from the cap's photographed colour (legends, wear, stains), laid on the described cap
+  colour at the described legend's contrast, lit like the caps. Long thin marks along the edge (the
+  gap, the cap's front) are dropped; a cap whose print is cut by the edge, or that shows no print
+  where it has a legend, keeps its drawn legend (on the five: 39-62 % of caps take the photo). The
+  case takes nothing from the photo but its decals: copying it smeared cap sides, the table and red
+  caps onto it (the owner: "it blends too much"). Beat "texture" ("Fotot läggs på"); material
+  `photo`, the cells packed into one JPEG (`model.skin_atlas`).
 - **The standard keyboard** (`description/standard/standard-keyboard.json`, built by
   `publishing/make-standard.py` into `app/standard/`): a Swedish ISO TKL, dark caps, the brand's
   red on Esc and Enter, "SeeTangent" on the case, MX internals. The page builds it for one's own

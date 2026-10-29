@@ -121,17 +121,9 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
                "metallicFactor": 1.0 if (metal and shell) else 0.0, "roughnessFactor": rough}
         if name in ("keys", "decal") and textured_ok:
             pbr["baseColorTexture"] = {"index": 0}
-        if name == "photo":                                  # the photo laid on: its own light, so unlit (texture 1)
-            materials.append({"name": name, "pbrMetallicRoughness": {"baseColorFactor": [1, 1, 1, 1], "metallicFactor": 0.0,
-                                                                      "roughnessFactor": 1.0, "baseColorTexture": {"index": 1}},
-                              "extensions": {"KHR_materials_unlit": {}}})
-            continue
-        if name == "photo-case":                             # the photo on the case, clear where a cap hid it (texture 2)
-            materials.append({"name": name, "alphaMode": "MASK", "alphaCutoff": 0.5,
-                              "pbrMetallicRoughness": {"baseColorFactor": [1, 1, 1, 1], "metallicFactor": 0.0,
-                                                       "roughnessFactor": 1.0, "baseColorTexture": {"index": 2}},
-                              "extensions": {"KHR_materials_unlit": {}}})
-            continue
+        if name == "photo":                                  # the caps' skin from the photo, lit like the caps (texture 1)
+            pbr["baseColorTexture"] = {"index": 1}
+            pbr["baseColorFactor"] = [1, 1, 1, 1]
         if name == "decal":                                  # print on the case, clear round it (decals.py)
             pbr.update(metallicFactor=0.0, roughnessFactor=0.6)
             materials.append({"name": name, "alphaMode": "BLEND", "pbrMetallicRoughness": pbr})
@@ -165,7 +157,7 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
                                                                          "metallicFactor": 0.0, "roughnessFactor": 1.0}})
             return [m["name"] for m in materials].index(name)
         def part(label, sel, pivot, extras=None, parent=None):
-            prims = [w.primitive(points, tris, sel[mats[sel] == n], uvs, names.index(n), n in ("keys", "decal", "photo", "photo-case") and textured_ok, pivot)
+            prims = [w.primitive(points, tris, sel[mats[sel] == n], uvs, names.index(n), n in ("keys", "decal", "photo") and textured_ok, pivot)
                      for n in sorted(set(mats[sel]))]
             segs = feature_edges(points[tris[sel[(mats[sel] != "deck") & (mats[sel] != "decal")]]])   # the deck's outline: its holes
             extra = (parts.get("ink") or {}).get(label)
@@ -244,15 +236,9 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
         gltf["images"] = [{"bufferView": w.view(np.frombuffer(png.getvalue(), np.uint8)), "mimeType": "image/png"}]
         gltf["samplers"] = [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}]
         gltf["textures"] = [{"source": 0, "sampler": 0}]
-        if parts and parts.get("photoJpeg"):                 # the photo itself, for the skin laid on at the end
-            gltf["images"].append({"bufferView": w.view(np.frombuffer(parts["photoJpeg"], np.uint8)), "mimeType": "image/jpeg"})
+        if parts and parts.get("skinJpeg"):                  # the caps' skin, straightened from the photo
+            gltf["images"].append({"bufferView": w.view(np.frombuffer(parts["skinJpeg"], np.uint8)), "mimeType": "image/jpeg"})
             gltf["textures"].append({"source": 1, "sampler": 0})
-            if parts.get("photoCasePng"):
-                gltf["images"].append({"bufferView": w.view(np.frombuffer(parts["photoCasePng"], np.uint8)), "mimeType": "image/png"})
-                gltf["textures"].append({"source": 2, "sampler": 0})
-            gltf.setdefault("extensionsUsed", [])
-            if "KHR_materials_unlit" not in gltf["extensionsUsed"]:
-                gltf["extensionsUsed"].append("KHR_materials_unlit")
     gltf["buffers"] = [{"byteLength": w.offset}]
     js = json.dumps(gltf, separators=(",", ":")).encode()
     js += b" " * ((-len(js)) % 4)

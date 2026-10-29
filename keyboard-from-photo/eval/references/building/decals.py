@@ -65,19 +65,23 @@ def _grid(decal, plane):
     return np.stack([x, y, z], -1)
 
 
-def texture(photo, camera, plane, decal):
-    """The decal as an RGBA image: the photo sampled across its rectangle (bilinear), clear where it
-    matches the case round it (the median of its border), printed where it does not."""
-    pts = _grid(decal, plane)
-    h, w = pts.shape[:2]
+def sample(photo, camera, pts):
+    """The photo's colour (bilinear, RGB floats) where the camera sees each point of pts (..., 3) mm."""
+    shape = pts.shape[:-1]
     px, _ = camera.project(pts.reshape(-1, 3))
     img = np.asarray(photo.convert("RGB"), float)
     u = np.clip(px[:, 0] - 0.5, 0, img.shape[1] - 1.001)
     v = np.clip(px[:, 1] - 0.5, 0, img.shape[0] - 1.001)
     u0, v0 = np.floor(u).astype(int), np.floor(v).astype(int)
     fu, fv = (u - u0)[:, None], (v - v0)[:, None]
-    rgb = (img[v0, u0] * (1 - fu) * (1 - fv) + img[v0, u0 + 1] * fu * (1 - fv)
-           + img[v0 + 1, u0] * (1 - fu) * fv + img[v0 + 1, u0 + 1] * fu * fv).reshape(h, w, 3)
+    return (img[v0, u0] * (1 - fu) * (1 - fv) + img[v0, u0 + 1] * fu * (1 - fv)
+            + img[v0 + 1, u0] * (1 - fu) * fv + img[v0 + 1, u0 + 1] * fu * fv).reshape(*shape, 3)
+
+
+def texture(photo, camera, plane, decal):
+    """The decal as an RGBA image: the photo sampled across its rectangle (bilinear), clear where it
+    matches the case round it (the median of its border), printed where it does not."""
+    rgb = sample(photo, camera, _grid(decal, plane))
     border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
     case = np.median(border, 0)
     dist = np.linalg.norm(rgb - case, axis=-1)
