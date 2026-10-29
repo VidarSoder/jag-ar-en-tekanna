@@ -29,6 +29,7 @@ const vec3 LIT=vec3(1.05,1.04,1.02);                       // the side towards t
 const vec3 SHADE=vec3(.55,.56,.6);                         // the side away from it, a touch cooler, never dark
 const float WRAP=.7;                                       // how far the light wraps round: broad, soft shading
 const float SHEEN=.03;                                     // a satin glaze's faint, broad sheen
+const float FALLOFF=.8;                                    // how dim the outside gets where it turns edge-on
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 // mug.js's radiusAt: Catmull-Rom through the 16 profile radii.
 float radiusAt(float t){
@@ -85,29 +86,44 @@ void main(){
     d*=mix(.4,1.,smoothstep(height-pen,height+pen,wallHit(L)));
     occ=mix(.4,1.,(ao-.16)/.84)*mix(.9,.62,smoothstep(0.,.55*height,height-wp.z));}
   vec3 c=base*mix(SHADE,LIT,d)*occ;
+  // Studio falloff: the outside dims softly where it turns away from the eye, as under a large
+  // soft light. It rounds the form and lets the print's sides, where the photo saw the wall
+  // edge-on and is least sure, recede rather than catch the eye.
+  if(reg!=1)c*=mix(FALLOFF,1.,smoothstep(0.,.6,max(dot(N,V),0.)));
   // A satin glaze: a faint, broad sheen towards the light, nothing that sits on the print.
   c+=SHEEN*pow(max(dot(N,normalize(L+V)),0.),12.)*occ;
   o=vec4(pow(tone(c),vec3(1./2.2)),1.);}`;
 
-// The table (its shadow and the contact under the base) and the printing ring.
+// The table (a soft pool of light the mug stands in, its shadow and the contact under the base)
+// and the printing ring.
 const FLAT_VS = `#version 300 es
 in vec3 q;uniform mat4 vp;uniform vec4 place;out vec2 g;
 void main(){g=q.xy;gl_Position=vp*vec4(q.xy*(place.w+q.z)+place.xy,place.z,1.);}`;
 
 const FLAT_FS = `#version 300 es
 precision highp float;
-in vec2 g;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;uniform vec4 tint;out vec4 o;
+in vec2 g;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;uniform vec4 tint,pool;out vec4 o;
 void main(){
   if(mode==1){o=tint;return;}
+  // The table: the stage's lit colour, strongest under the mug and fading into the backdrop
+  // with no edge to see, as a product photo's seamless sweep (premultiplied).
+  if(mode==2){float a=pool.a*(1.-smoothstep(.15,1.,length(g)));o=vec4(pool.rgb*a,a);return;}
   float r=length(g)*extent;
   float a=texture(shadow,g*.5+.5).r*.2+.32*(1.-smoothstep(baseR*.55,baseR*1.2,r));
   a*=1.-smoothstep(.75,1.,length(g));
   o=vec4(0.,0.,0.,a);}`;
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+// Staged like a product photo: the mug a little smaller in the frame (FRAME: half the view's
+// height as a share of the mug's size), standing in a pool of the stage's light POOL times its
+// shadow's reach across, that fades into the backdrop the page draws behind the canvas.
+const FRAME = 0.8, POOL = 2.4;
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
 export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
+  // The pool's colour: the stage's lit centre (style.css --stage-hi), at most this opaque.
+  const hi = getComputedStyle(canvas).getPropertyValue("--stage-hi").trim() || "#fffaf2";
+  const pool = [...hexToSrgb(hi), 0.9];
   const gl = canvas.getContext("webgl2", { antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: false });
   if (!gl) throw new Error("WebGL 2 saknas");
   // Shaders compile in the background (KHR_parallel_shader_compile): nothing asks for the
@@ -159,6 +175,10 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       gl.useProgram(flatProgram);
       gl.uniformMatrix4fv(f.vp, false, vp);
       gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND);
+      gl.uniform1i(f.mode, 2);
+      gl.uniform4f(f.place, 0, 0, 0, mug.extent * POOL);
+      gl.uniform4f(f.pool, ...pool);
+      gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.uniform1i(f.mode, 0);
       gl.uniform4f(f.place, 0, 0, 0, mug.extent);
       gl.uniform1f(f.extent, mug.extent); gl.uniform1f(f.baseR, mug.baseR);
@@ -245,7 +265,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   let size = 80;
   const fit = () => {
     const vfov = (28 * Math.PI) / 180, hfov = 2 * Math.atan(Math.tan(vfov / 2) * canvas.width / Math.max(canvas.height, 1));
-    view.dist = (size * 0.62) / Math.tan(Math.min(vfov, hfov) / 2) + size * 0.5;
+    view.dist = (size * FRAME) / Math.tan(Math.min(vfov, hfov) / 2) + size * 0.5;
     view.min = view.dist * 0.4; view.max = view.dist * 3;
   };
 
@@ -402,6 +422,7 @@ function texture(gl, w, h, data, internal, format, mips, aniso) {
   return t;
 }
 
+const hexToSrgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 const hexToLinear = (hex) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2);
 
 function perspective(fovy, aspect, near, far) {
