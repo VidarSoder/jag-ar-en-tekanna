@@ -7,7 +7,8 @@ top a plane rising from the front height to the back height, the keys standing o
 follow their profile's row heights and top tilts from description/keycap-profiles.json (sourced,
 or marked approximate there): a frustum with rounded corners, the top tilted per row and dished
 (cylindrical across the width). Every triangle carries a material name; the GLB writer makes one
-primitive per material.
+primitive per material. The keycaps share one material, "keys", textured with the legend
+atlas (legends.py): every cap's colour and legends.
 """
 
 import json
@@ -16,16 +17,23 @@ from pathlib import Path
 
 import numpy as np
 
+from .legends import make_atlas
+
 PROFILES = json.loads((Path(__file__).resolve().parents[3] / "description" / "keycap-profiles.json").read_text())["profiles"]
 
 
 class Mesh:
+    """Triangles with a material each and a texture coordinate per corner (`uv`, a function of
+    the point; (0, 0) where the material has no texture)."""
+
     def __init__(self):
-        self.p, self.t, self.m = [], [], []
+        self.p, self.t, self.m, self.uv = [], [], [], []
+        self.uv_of = None
 
     def tri(self, a, b, c, mat):
         n = len(self.p)
         self.p += [a, b, c]
+        self.uv += [self.uv_of(q) if self.uv_of else (0.0, 0.0) for q in (a, b, c)]
         self.t.append((n, n + 1, n + 2))
         self.m.append(mat)
 
@@ -34,7 +42,7 @@ class Mesh:
         self.tri(a, c, d, mat)
 
     def arrays(self):
-        return np.array(self.p, float), np.array(self.t, int), list(self.m)
+        return np.array(self.p, float), np.array(self.t, int), list(self.m), np.array(self.uv, float)
 
 
 def rounded_rect(x0, y0, x1, y1, r, seg=4):
@@ -74,8 +82,19 @@ def row_of(key, profile):
     return next(iter(rows.values())) if rows else {"heightMm": 9.0, "topTiltDeg": 0}
 
 
-def keycap(mesh, x0, y0, x1, y1, base_z, profile, row, mat):
-    """One keycap over the slot (x0..x1, y0..y1) in mm, y toward the back; base at base_z."""
+def cap_top(x0, y0, x1, y1, profile):
+    """The cap's top face (tx0, ty0, tx1, ty1) in mm over the slot (x0..x1, y0..y1)."""
+    bw, tw = profile.get("bottomMm", {}), profile.get("topMm", {})
+    dw, dd = 19.05 - (bw.get("w") or 18.16), 19.05 - (bw.get("d") or 18.16)
+    sw = (bw.get("w") or 18.16) - (tw.get("w") or 12.36)
+    sd = (bw.get("d") or 18.16) - (tw.get("d") or 14.16)
+    return x0 + dw / 2 + sw / 2, y0 + dd / 2 + sd / 2, x1 - dw / 2 - sw / 2, y1 - dd / 2 - sd / 2
+
+
+def keycap(mesh, x0, y0, x1, y1, base_z, profile, row, mat, cell=None):
+    """One keycap over the slot (x0..x1, y0..y1) in mm, y toward the back; base at base_z. With
+    `cell` (its place in the legend atlas), the top face maps onto the cell (the back edge at the
+    cell's top) and the sides onto a plain spot of it."""
     gap = 0.45                                           # each side: 18.16 mm caps on a 19.05 mm pitch
     bw = profile.get("bottomMm", {})
     dw = (19.05 - (bw.get("w") or 18.16))
@@ -97,7 +116,18 @@ def keycap(mesh, x0, y0, x1, y1, base_z, profile, row, mat):
         return base_z + h - (y - cy) * math.tan(tilt) - dish * (1 - min(k, 1))
     top = [(x, y, top_z(x, y)) for x, y in rounded_rect(tx0, ty0, tx1, ty1, 2.0)]
     centre = ((tx0 + tx1) / 2, cy, top_z((tx0 + tx1) / 2, cy))
+    if cell:
+        (u0, v0, u1, v1), plain = cell["rect"], cell["plain"]
+        top_level = base_z + h - dish - abs(ty1 - ty0) * abs(math.tan(tilt)) - 0.5
+        def uv_of(q):
+            if q[2] < top_level:                           # bottom ring: a side
+                return plain
+            fx = min(max((q[0] - tx0) / (tx1 - tx0), 0), 1)
+            fy = min(max((ty1 - q[1]) / (ty1 - ty0), 0), 1)
+            return (u0 + fx * (u1 - u0), v0 + fy * (v1 - v0))
+        mesh.uv_of = uv_of
     prism(mesh, bottom, top, mat, mat, centre)
+    mesh.uv_of = None
 
 
 def build(ref):
@@ -118,15 +148,26 @@ def build(ref):
     if profile.get("basis") == "unknown":
         profile = PROFILES["oem"]
     sink = case.get("keySinkMm", 2.0)
-    for key in kb["keys"]:
-        mat = "key:" + (key.get("colour", {}).get("cap") or kb["keycaps"]["colourway"]["alpha"]["cap"])
-        row = row_of(key, profile)
+    drawing = ref.get("legendDrawing", {})
+    legend_rgb = tuple(int(ref.get("legendColour", "#e6e6e6")[i:i + 2], 16) for i in (1, 3, 5))
+    caps, faces = [], []
+    for i, key in enumerate(kb["keys"]):
+        cap = key.get("colour", {}).get("cap") or kb["keycaps"]["colourway"]["alpha"]["cap"]
         rects = [(key["x"], key["y"], key.get("w", 1), key.get("h", 1))]
         if "x2" in key:
             rects.append((key["x"] + key["x2"], key["y"] + key["y2"], key["w2"], key["h2"]))
-        for (x, y, w, h) in rects:
+        for j, (x, y, w, h) in enumerate(rects):
             ax, ay = to_mm(x, y + h)
             bx, by = to_mm(x + w, y)
-            base = plane((ay + by) / 2) - sink
-            keycap(mesh, ax, ay, bx, by, base, profile, row, mat)
-    return mesh.arrays()
+            tx0, ty0, tx1, ty1 = cap_top(ax, ay, bx, by, profile)
+            draw = drawing.get(str(i), {})
+            faces.append({"w_mm": tx1 - tx0, "h_mm": ty1 - ty0, "cap_rgb": tuple(int(cap[k:k + 2], 16) for k in (1, 3, 5)),
+                          "legend": key.get("legend") if j == 0 else None, "style": draw.get("style", "center"),
+                          "worn": draw.get("worn"), "colour": legend_rgb})
+            caps.append((key, ax, ay, bx, by))
+    atlas, cells = make_atlas(faces)
+    for (key, ax, ay, bx, by), cell in zip(caps, cells):
+        base = plane((ay + by) / 2) - sink
+        keycap(mesh, ax, ay, bx, by, base, profile, row_of(key, profile), "keys", cell)
+    points, tris, mats, uvs = mesh.arrays()
+    return points, tris, mats, uvs, atlas

@@ -16,6 +16,7 @@ def rasterize(points, tris, cam: Camera, supersample=1):
     uv = uv * S
     depth = np.full((H, W), np.inf)
     tri_id = np.full((H, W), -1, np.int64)
+    bary = np.zeros((H, W, 2))
     for k, (a, b, c) in enumerate(tris):
         if z[a] <= 0 or z[b] <= 0 or z[c] <= 0:
             continue
@@ -37,23 +38,38 @@ def rasterize(points, tris, cam: Camera, supersample=1):
         zz = w0 * z[a] + w1 * z[b] + w2 * z[c]
         sub_d = depth[y0:y1 + 1, x0:x1 + 1]
         sub_t = tri_id[y0:y1 + 1, x0:x1 + 1]
+        sub_b = bary[y0:y1 + 1, x0:x1 + 1]
         nearer = inside & (zz < sub_d)
         sub_d[nearer] = zz[nearer]
         sub_t[nearer] = k
+        sub_b[nearer] = np.stack([w0[nearer], w1[nearer]], -1)
+    rasterize.bary = bary                                   # the last call's barycentric weights
     return depth, tri_id
 
 
-def shade(points, tris, mats, colours, tri_id, light=(0.25, -0.5, 1.0), ambient=0.35):
-    """An RGB picture (H, W, 3) floats in 0..1, background NaN."""
+def shade(points, tris, mats, colours, tri_id, light=(0.25, -0.5, 1.0), ambient=0.35, uvs=None, atlas=None):
+    """An RGB picture (H, W, 3) floats in 0..1, background NaN. Material "keys" samples the
+    legend atlas at the pixel's texture coordinate (uvs per triangle corner)."""
     n = np.cross(points[tris[:, 1]] - points[tris[:, 0]], points[tris[:, 2]] - points[tris[:, 0]])
     n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
     L = np.asarray(light, float) / np.linalg.norm(light)
     lam = np.clip(np.abs(n @ L), 0, 1)
-    base = np.array([colours[m] for m in mats])
-    tri_rgb = base * (ambient + (1 - ambient) * lam[:, None])
+    base = np.array([colours.get(m, (1, 1, 1)) for m in mats], float)
+    light_f = ambient + (1 - ambient) * lam
     img = np.full(tri_id.shape + (3,), np.nan)
     hit = tri_id >= 0
-    img[hit] = tri_rgb[tri_id[hit]]
+    t = tri_id[hit]
+    rgb = base[t]
+    if atlas is not None and uvs is not None:
+        tex = np.asarray(atlas, float) / 255
+        keyed = np.array([m == "keys" for m in mats])[t]
+        b = rasterize.bary[hit]
+        w0, w1 = b[:, 0], b[:, 1]
+        uv3 = uvs.reshape(-1, 3, 2)[t]
+        uv = w0[:, None] * uv3[:, 0] + w1[:, None] * uv3[:, 1] + (1 - w0 - w1)[:, None] * uv3[:, 2]
+        px = np.clip((uv * [tex.shape[1], tex.shape[0]]).astype(int), 0, [tex.shape[1] - 1, tex.shape[0] - 1])
+        rgb[keyed] = tex[px[keyed, 1], px[keyed, 0]]
+    img[hit] = rgb * light_f[t][:, None]
     return img
 
 

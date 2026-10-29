@@ -10,7 +10,9 @@ and scored against the gold mask, so a reference is only gold when it lands on i
 1. **Read the layout off the photo** (by eye, zoomed: `measuring/zoom.py`): blocks of key rows in
    key units, written to `boards/<id>/layout.json` (format in `measuring/keys.py`), with what the
    photo shows about the board (`describe`: form, layout type, profile, case; every assumption
-   marked in `provenance`).
+   marked in `provenance`), every key's legends as printed (`legends`: main, shift, extra and a
+   drawing style, see `building/legends.py`), and the ones worn off (`worn`: drawn blank, as the
+   board looks; the key keeps its legend in the description).
 2. **Fit it to the photo** (`measuring/keys.py`): the photo straightened by the outline's corners
    (`measuring/corners.py`: tangents near each corner, since a phone lens bends long edges), then
    scale, angle and each block's offset found so key tops land on key tops and gaps on the dark
@@ -34,7 +36,9 @@ eval/references/
 │   └── keys.py             the layout fitted to the photo; keys.json and keys.png
 ├── building/
 │   ├── model.py            reference -> triangles: case wedge, keycaps per profile row (height, tilt, dish)
-│   └── glb.py              GLB writer: one PBR material per colour, real size in metres
+│   ├── legends.py          the legend atlas: one texture cell per cap top, its colour and legends as printed
+│   ├── glb.py              GLB writer: PBR materials, the atlas embedded, real size in metres
+│   └── fonts/              Noto Sans SemiBold, Noto Sans Symbols 2, Noto Sans Math (OFL.txt): the legends' type
 ├── viewing/
 │   ├── camera.py           the fitted camera (pinhole, k1), its JSON
 │   └── render.py           z-buffer silhouette, shaded picture, edges (CPU)
@@ -61,7 +65,7 @@ The gallery (`eval/gold/make-gallery.py`) shows each reference in 3D beside its 
 
 ## Not yet
 
-- Legends (printed as textures on the caps), and the keys tilted with the typing angle.
+- The maker's logo on the case (a decal), and the keys tilted with the typing angle.
 - The camera refined against the silhouette (the case heights are assumed until a side photo or a
   spec gives them; they shift the outline).
 - Profiles other than OEM-like rows in the builder (SA, DSA, XDA, Cherry, low-profile, chiclet).

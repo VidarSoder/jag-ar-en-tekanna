@@ -89,7 +89,11 @@ def describe(id_, layout, fit, photo_img, mask):
     keyed = []
     for k, c in zip(keys, rgb):
         own = np.linalg.norm(c - alpha) > 70
-        entry = {"x": k["x"], "y": k["y"], "w": k["w"], "h": k["h"], "legend": {"main": k["label"]}, "profileRow": profile_row(k)}
+        spec = layout.get("legends", {}).get(k["label"], {})
+        legend = {f: spec[f] for f in ("main", "shift", "extra") if spec.get(f)}
+        entry = {"x": k["x"], "y": k["y"], "w": k["w"], "h": k["h"], "profileRow": profile_row(k)}
+        if legend:                                          # a cap with nothing printed (a space bar) has none
+            entry["legend"] = legend
         if "x2" in k:
             entry.update(x2=k["x2"], y2=k["y2"], w2=k["w2"], h2=k["h2"])
         if own:
@@ -168,11 +172,17 @@ def make(id_):
     photo = Image.open(GOLD / "photos" / f"{id_}.jpg").convert("RGB")
     mask = Image.open(GOLD / "masks" / f"{id_}.png").convert("L")
     kb, case = describe(id_, layout, fit, photo, mask)
-    ref = {"keyboard": kb, "pitchMm": PITCH, "case": case}
-    points, tris, mats = build(ref)
-    colours = {m: np.array([int(m[i:i + 2], 16) for i in (5, 7, 9)]) / 255 if m.startswith("key:") else None for m in set(mats)}
+    worn = layout.get("worn", {})
+    drawing = {str(i): {"style": layout.get("legends", {}).get(k["label"], {}).get("style", "center"),
+                        **({"worn": worn[k["label"]]} if k["label"] in worn else {})}
+               for i, k in enumerate(fit["keys"])}
+    ref = {"keyboard": kb, "pitchMm": PITCH, "case": case, "legendColour": layout.get("legendColour", "#e6e6e6"),
+           "legendDrawing": drawing}
+    points, tris, mats, uvs, atlas = build(ref)
+    colours = {m: np.array([int(m[i:i + 2], 16) for i in (5, 7, 9)]) / 255 for m in set(mats) if m.startswith("key:")}
     colours["case"] = np.array([int(kb["case"]["colour"][i:i + 2], 16) for i in (1, 3, 5)]) / 255
-    (out / "model.glb").write_bytes(to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte")))
+    (out / "model.glb").write_bytes(to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
+                                           uvs=uvs, atlas=atlas))
 
     # the camera: each key's top centre where the key fit puts it in the photo, and the case's corners
     ph = Photo(fit)
@@ -199,7 +209,7 @@ def make(id_):
     sil = tri_id >= 0
     gold = np.asarray(mask) > 127
     iou = float((sil & gold).sum() / max((sil | gold).sum(), 1))
-    render = shade(points, tris, mats, colours, tri_id)
+    render = shade(points, tris, mats, colours, tri_id, uvs=uvs, atlas=atlas)
 
     # overlay: photo, model edges magenta, mask outline green
     over = photo.copy()
@@ -231,7 +241,7 @@ def make(id_):
         eye = centre + dist * np.array([math.cos(el) * math.cos(a), math.cos(el) * math.sin(a), math.sin(el)])
         vc = look_at(eye, centre, 1.25 * size[0], size)
         _, tid = rasterize(points, tris, vc)
-        views.append(to_image(shade(points, tris, mats, colours, tid, light=tuple(eye - centre))))
+        views.append(to_image(shade(points, tris, mats, colours, tid, light=tuple(eye - centre), uvs=uvs, atlas=atlas)))
     sheet = Image.new("RGB", (3 * size[0], 2 * size[1]), (246, 245, 242))
     for i, v in enumerate(views):
         sheet.paste(v, ((i % 3) * size[0], (i // 3) * size[1]))
