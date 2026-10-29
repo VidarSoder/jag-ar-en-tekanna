@@ -3,7 +3,7 @@
 // with --camera, with each photo's own camera data as the page uses it. The proportions need no
 // scale: the rim's radius over the height, and the base over the rim.
 //
-//   node mug-from-photo/eval/measured/score.mjs [--camera] [--cutout-model <dir>]
+//   node mug-from-photo/eval/measured/score.mjs [--camera] [--cutout-model <dir>] [--reading-model <dir>]
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,7 +18,7 @@ const HERE = dirname(fileURLToPath(import.meta.url)), APP = join(HERE, "..", "..
 const args = process.argv.slice(2), option = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : null);
 const cdir = option("--cutout-model") ?? join(APP, "models", "cutout"), cgraph = JSON.parse(readFileSync(join(cdir, "model.json"), "utf8"));
 const net = createCutoutNet(cgraph, modelWeightsOf(cgraph, readFileSync(join(cdir, "model.bin"))));
-const rdir = join(APP, "models", "reading"), rgraph = JSON.parse(readFileSync(join(rdir, "model.json"), "utf8")), rbin = readFileSync(join(rdir, "model.bin"));
+const rdir = option("--reading-model") ?? join(APP, "models", "reading"), rgraph = JSON.parse(readFileSync(join(rdir, "model.json"), "utf8")), rbin = readFileSync(join(rdir, "model.bin"));
 const rnet = createReadingNet(rgraph, readingWeights(rgraph, rbin.buffer.slice(rbin.byteOffset, rbin.byteOffset + rbin.length)));
 const set = JSON.parse(readFileSync(join(HERE, "cups.json"), "utf8"));
 
