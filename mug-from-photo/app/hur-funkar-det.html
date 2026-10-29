@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="src/style.css">
 <link rel="stylesheet" href="src/about.css">
 <script>document.documentElement.classList.add("js")</script>
-<script type="application/json" id="numbers" data-made="2026-10-29T12:48:24.572Z">{"model":{"run":"v5-occlude","input":256,"parameters":201377,"bytes":805508,"backbone":"MobileNetV3-Small"},"training":{"steps":1500,"batch":32,"learningRate":0.001,"realPhotos":376,"syntheticPhotos":3807,"syntheticShare":0.5,"realPasses":64,"syntheticPasses":6.3,"seconds":2558,"device":"mps","goldIou":0.9591},"labels":{"commons":{"all":627,"accepted":269,"rejected":357},"lvis":{"all":237,"accepted":92,"rejected":145},"openverse":{"all":295,"accepted":66,"rejected":228}},"pool":{"real":4462,"synthetic":46592},"teachers":{"commons":{"all":627,"accepted":269},"openverse":{"all":295,"accepted":66},"lvis":{"all":237,"accepted":92},"mugdata":{"all":7513,"accepted":2729},"openimages":{"all":2016,"accepted":1302}},"readingRun":"reading-r1","reading":[{"run":"reading-r1","steps":null,"batch":null,"scenes":null,"init":null,"seconds":8401.864,"tilt":3.14,"profile":0.0946,"above":3,"aboveOf":3},{"run":"reading-r2","steps":12000,"batch":48,"scenes":5949,"init":null,"seconds":14469,"tilt":3.6,"profile":0.1672,"above":3,"aboveOf":3},{"run":"reading-r3","steps":8000,"batch":48,"scenes":9491,"init":null,"seconds":6526,"tilt":4.91,"profile":0.1014,"above":3,"aboveOf":3},{"run":"reading-r4","steps":4000,"batch":48,"scenes":9507,"init":"reading-r1","seconds":3178,"tilt":5.47,"profile":0.0889,"above":3,"aboveOf":3},{"run":"reading-r5","steps":4000,"batch":48,"scenes":9495,"init":"reading-r1","seconds":3134,"tilt":2.71,"profile":0.0713,"above":3,"aboveOf":3}],"variants":[{"series":"app","label":"Appen idag: utskärningsmodellen, sedan passningen","read":24,"of":25,"iou":0.8656},{"series":"cutout:cutouts-v1-pipeline","label":"Utskärningsmodell v1-pipeline, sedan passningen","read":21,"of":25,"iou":0.7794},{"series":"cutout:cutouts-v2a-synth","label":"Utskärningsmodell v2a-synth, sedan passningen","read":21,"of":25,"iou":0.7838},{"series":"cutout:cutouts-v2b-reviewed","label":"Utskärningsmodell v2b-reviewed, sedan passningen","read":21,"of":25,"iou":0.7722},{"series":"cutout:cutouts-v4","label":"Utskärningsmodell v4, sedan passningen","read":16,"of":25,"iou":0.5945},{"series":"hint:reading-r1±8:cutout:cutouts-v1-pipeline","label":"Utskärning v1-pipeline, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":21,"of":25,"iou":0.7815},{"series":"fit-on-gold-cutout","label":"Passningen på facitmasken","read":24,"of":25,"iou":0.9132},{"series":"hint:reading-r1±8:fit-on-gold-cutout","label":"Facitmasken, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":24,"of":25,"iou":0.915},{"series":"reading:reading-r1:gold","label":"Facitmasken, läsmodellen reading-r1 ensam (ingen passning)","read":24,"of":25,"iou":0.7266},{"series":"full","label":"Utan modell: egna utskärningar efter färg och kanter","read":12,"of":25,"iou":0.4066}],"reviews":{"count":1460,"model":"DeepSeek v4.1 flash"},"steps":{"example":{"id":"white-tall-wood","label":"Hög vit mugg på mörkt trä","credit":"Henning Makholm (engelska Wikipedia)","license":"Allmän egendom","source":"https://commons.wikimedia.org/wiki/File:PlainMug.jpg"},"photo":{"original":[960,992],"read":[495,512]},"cutout":{"pixels":126113,"of":253440},"shape":{"tiltDeg":25.3,"profilePoints":16,"fitRms":0.0055},"handle":{"kind":"c","points":8},"model":{"triangles":37144,"sizeMm":{"x":80,"y":59.3,"z":70.9}}},"backbone":{"name":"MobileNetV3-Small","weights":"IMAGENET1K_V1","recipe":"https://github.com/pytorch/vision/tree/main/references/classification#mobilenetv3-large--small","original":{"parameters":2542856,"fileMB":9.829,"gflops":0.057,"classes":1000,"input":224,"imagenetTop1":67.668,"stages":13},"cutout":{"parameters":204105,"encoderParameters":190520,"decoderParameters":13585,"stagesKept":9,"input":256,"outputs":"one value per pixel: mug or not"}},"tokens":{"since":"2026-10-26","requests":8376,"fresh":27391360,"reread":2458842550,"written":10772574,"thinking":6880866,"total":2497006484,"models":[{"id":"claude-opus-5-5","name":"Claude Opus 5.5","requests":6208,"fresh":25050046,"reread":2454609495,"written":5919046,"thinking":2174472,"total":2485578587},{"id":"deepseek-v4.1-flash","name":"DeepSeek v4.1 flash","requests":2128,"fresh":1919326,"reread":720128,"written":4816153,"thinking":4691824,"total":7455607},{"id":"claude-sonnet-5-5","name":"Claude Sonnet 5.5","requests":40,"fresh":421988,"reread":3512927,"written":37375,"thinking":14570,"total":3972290}],"tasks":[{"name":"Granska masker","requests":1526,"total":6655715},{"name":"Sålla nya foton","requests":593,"total":759302},{"name":"Prov av uppkopplingen","requests":8,"total":36265},{"name":"Skriva sökfrågor","requests":1,"total":4325}]},"gold":{"photos":25,"wide":25,"rig":23,"meshes":5},"results":{"read":25,"of":25,"iou":0.9468,"ms":1071},"climb":[{"date":"2026-10-26","iou":0.8656,"label":"Första versionen"},{"date":"2026-10-27","iou":0.8668,"label":"Skymda rader räknas bort"},{"date":"2026-10-27","iou":0.9035,"label":"Hack i botten räknas bort"},{"date":"2026-10-27","iou":0.9353,"label":"Koppsax-5 ser förbi saker framför"},{"date":"2026-10-28","iou":0.9398,"label":"Axeln från handtagets hål"},{"date":"2026-10-28","iou":0.9424,"label":"Rundad botten i stället för fot"},{"date":"2026-10-28","iou":0.9429,"label":"Handtaget mäts längs hela sin längd"},{"date":"2026-10-28","iou":0.9436,"label":"Axeln som täcker minst bakgrund vinner"},{"date":"2026-10-29","iou":0.9468,"label":"Utskärningen i två steg"}],"wide":{"read":20,"of":25,"iou":0.6724},"rig":{"read":16,"of":16,"refused":3,"refusals":3},"sizes":{"code":{"raw":357585,"gz":127657},"model":{"raw":811355,"gz":756729},"reading":{"raw":2164526,"gz":1990190},"fonts":{"raw":38800,"gz":38844},"examples":{"raw":648610,"gz":649038},"scene":{"raw":112050,"gz":112126}}}</script>
+<script type="application/json" id="numbers" data-made="2026-10-29T13:43:58.460Z">{"model":{"run":"v5-occlude","input":256,"parameters":201377,"bytes":805508,"backbone":"MobileNetV3-Small"},"training":{"steps":1500,"batch":32,"learningRate":0.001,"realPhotos":376,"syntheticPhotos":3807,"syntheticShare":0.5,"realPasses":64,"syntheticPasses":6.3,"seconds":2558,"device":"mps","goldIou":0.9591},"labels":{"commons":{"all":627,"accepted":269,"rejected":357},"lvis":{"all":237,"accepted":92,"rejected":145},"openverse":{"all":295,"accepted":66,"rejected":228}},"pool":{"real":4462,"synthetic":46592},"teachers":{"commons":{"all":627,"accepted":269},"openverse":{"all":295,"accepted":66},"lvis":{"all":237,"accepted":92},"mugdata":{"all":7513,"accepted":2729},"openimages":{"all":2016,"accepted":1302}},"readingRun":"reading-r1","reading":[{"run":"reading-r1","steps":null,"batch":null,"scenes":null,"init":null,"seconds":8401.864,"tilt":3.14,"profile":0.0946,"above":3,"aboveOf":3},{"run":"reading-r2","steps":12000,"batch":48,"scenes":5949,"init":null,"seconds":14469,"tilt":3.6,"profile":0.1672,"above":3,"aboveOf":3},{"run":"reading-r3","steps":8000,"batch":48,"scenes":9491,"init":null,"seconds":6526,"tilt":4.91,"profile":0.1014,"above":3,"aboveOf":3},{"run":"reading-r4","steps":4000,"batch":48,"scenes":9507,"init":"reading-r1","seconds":3178,"tilt":5.47,"profile":0.0889,"above":3,"aboveOf":3},{"run":"reading-r5","steps":4000,"batch":48,"scenes":9495,"init":"reading-r1","seconds":3134,"tilt":2.71,"profile":0.0713,"above":3,"aboveOf":3}],"variants":[{"series":"app","label":"Appen idag: utskärningsmodellen, sedan passningen","read":24,"of":25,"iou":0.8656},{"series":"cutout:cutouts-v1-pipeline","label":"Utskärningsmodell v1-pipeline, sedan passningen","read":21,"of":25,"iou":0.7794},{"series":"cutout:cutouts-v2a-synth","label":"Utskärningsmodell v2a-synth, sedan passningen","read":21,"of":25,"iou":0.7838},{"series":"cutout:cutouts-v2b-reviewed","label":"Utskärningsmodell v2b-reviewed, sedan passningen","read":21,"of":25,"iou":0.7722},{"series":"cutout:cutouts-v4","label":"Utskärningsmodell v4, sedan passningen","read":16,"of":25,"iou":0.5945},{"series":"hint:reading-r1±8:cutout:cutouts-v1-pipeline","label":"Utskärning v1-pipeline, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":21,"of":25,"iou":0.7815},{"series":"fit-on-gold-cutout","label":"Passningen på facitmasken","read":24,"of":25,"iou":0.9132},{"series":"hint:reading-r1±8:fit-on-gold-cutout","label":"Facitmasken, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":24,"of":25,"iou":0.915},{"series":"reading:reading-r1:gold","label":"Facitmasken, läsmodellen reading-r1 ensam (ingen passning)","read":24,"of":25,"iou":0.7266},{"series":"full","label":"Utan modell: egna utskärningar efter färg och kanter","read":12,"of":25,"iou":0.4066}],"reviews":{"count":1460,"model":"DeepSeek v4.1 flash"},"steps":{"example":{"id":"white-tall-wood","label":"Hög vit mugg på mörkt trä","credit":"Henning Makholm (engelska Wikipedia)","license":"Allmän egendom","source":"https://commons.wikimedia.org/wiki/File:PlainMug.jpg"},"photo":{"original":[960,992],"read":[495,512]},"cutout":{"pixels":126113,"of":253440},"shape":{"tiltDeg":25.3,"profilePoints":16,"fitRms":0.0055},"handle":{"kind":"c","points":8},"model":{"triangles":37144,"sizeMm":{"x":80,"y":59.3,"z":70.9}}},"backbone":{"name":"MobileNetV3-Small","weights":"IMAGENET1K_V1","recipe":"https://github.com/pytorch/vision/tree/main/references/classification#mobilenetv3-large--small","original":{"parameters":2542856,"fileMB":9.829,"gflops":0.057,"classes":1000,"input":224,"imagenetTop1":67.668,"stages":13},"cutout":{"parameters":204105,"encoderParameters":190520,"decoderParameters":13585,"stagesKept":9,"input":256,"outputs":"one value per pixel: mug or not"}},"tokens":{"since":"2026-10-26","requests":9103,"fresh":30051002,"reread":2615583752,"written":11360193,"thinking":7046956,"total":2656994947,"models":[{"id":"claude-opus-5-5","name":"Claude Opus 5.5","requests":6935,"fresh":27709688,"reread":2611350697,"written":6506665,"thinking":2340562,"total":2645567050},{"id":"deepseek-v4.1-flash","name":"DeepSeek v4.1 flash","requests":2128,"fresh":1919326,"reread":720128,"written":4816153,"thinking":4691824,"total":7455607},{"id":"claude-sonnet-5-5","name":"Claude Sonnet 5.5","requests":40,"fresh":421988,"reread":3512927,"written":37375,"thinking":14570,"total":3972290}],"tasks":[{"name":"Granska masker","requests":1526,"total":6655715},{"name":"Sålla nya foton","requests":593,"total":759302},{"name":"Prov av uppkopplingen","requests":8,"total":36265},{"name":"Skriva sökfrågor","requests":1,"total":4325}]},"gold":{"photos":25,"wide":25,"rig":23,"meshes":5},"results":{"read":25,"of":25,"iou":0.9468,"ms":1071},"climb":[{"date":"2026-10-26","iou":0.8656,"label":"Första versionen"},{"date":"2026-10-27","iou":0.8668,"label":"Skymda rader räknas bort"},{"date":"2026-10-27","iou":0.9035,"label":"Hack i botten räknas bort"},{"date":"2026-10-27","iou":0.9353,"label":"Koppsax-5 ser förbi saker framför"},{"date":"2026-10-28","iou":0.9398,"label":"Axeln från handtagets hål"},{"date":"2026-10-28","iou":0.9424,"label":"Rundad botten i stället för fot"},{"date":"2026-10-28","iou":0.9429,"label":"Handtaget mäts längs hela sin längd"},{"date":"2026-10-28","iou":0.9436,"label":"Axeln som täcker minst bakgrund vinner"},{"date":"2026-10-29","iou":0.9468,"label":"Utskärningen i två steg"}],"wide":{"read":20,"of":25,"iou":0.6724},"rig":{"read":16,"of":16,"refused":3,"refusals":3},"sizes":{"code":{"raw":358231,"gz":127859},"model":{"raw":811355,"gz":756729},"reading":{"raw":2164526,"gz":1990190},"fonts":{"raw":38800,"gz":38844},"examples":{"raw":933096,"gz":933468},"scene":{"raw":112050,"gz":112126}}}</script>
 </head>
 <body class="about">
 <header class="top">
@@ -2709,7 +2709,7 @@
 9</span></span> %</span></span></b></div></div>
     </details>
     <h3>Vad som laddas</h3>
-    <div class="stack reveal" role="img" aria-label="Koppkik: 1 990 190, Koppsax: 756 729, kod: 127 657, typsnitt: 38 844"><div class="segments"><span class="seg s0" style="width:68.31%"></span><span class="seg s1" style="width:25.97%"></span><span class="seg s2" style="width:4.38%"></span><span class="seg s3" style="width:1.33%"></span></div><ul class="legend"><li><i class="s0"></i><b><span class="odo"><span class="sr">1 944 kB</span><span aria-hidden="true"><span class="dg" style="--i:11;--k:0"><span class="ph">1</span><span class="st">0
+    <div class="stack reveal" role="img" aria-label="Koppkik: 1 990 190, Koppsax: 756 729, kod: 127 859, typsnitt: 38 844"><div class="segments"><span class="seg s0" style="width:68.31%"></span><span class="seg s1" style="width:25.97%"></span><span class="seg s2" style="width:4.39%"></span><span class="seg s3" style="width:1.33%"></span></div><ul class="legend"><li><i class="s0"></i><b><span class="odo"><span class="sr">1 944 kB</span><span aria-hidden="true"><span class="dg" style="--i:11;--k:0"><span class="ph">1</span><span class="st">0
 1
 2
 3
@@ -2938,11 +2938,11 @@
 7
 8
 9</span></span> kB</span></span></b> typsnitt</li></ul></div>
-    <p class="note">Komprimerat, 2 845 kB allt som behövs för att göra en kopp. Exempelfotona (634 kB) laddas bara när du klickar på dem, och rummet och bordet i 3D-vyn (109 kB) först när sidan har startat.</p>
+    <p class="note">Komprimerat, 2 845 kB allt som behövs för att göra en kopp. Exempelfotona (912 kB) laddas bara när du klickar på dem, och rummet och bordet i 3D-vyn (109 kB) först när sidan har startat.</p>
     <h3 id="tokens">Vad det har kostat i tokens</h3>
-    <p>Varje anrop till en språkmodell bokförs med exakt de siffror leverantören skickade tillbaka, i en hashkedjad liggare som bara kan växa. Inget är uppskattat. Från 26 oktober 2026 till 29 oktober 2026 kl. 13:48:</p>
+    <p>Varje anrop till en språkmodell bokförs med exakt de siffror leverantören skickade tillbaka, i en hashkedjad liggare som bara kan växa. Inget är uppskattat. Från 26 oktober 2026 till 29 oktober 2026 kl. 14:43:</p>
     <div class="stats">
-      <div class="stat"><b><span class="odo"><span class="sr">2 497,0 milj.</span><span aria-hidden="true"><span class="dg" style="--i:12;--k:0"><span class="ph">2</span><span class="st">0
+      <div class="stat"><b><span class="odo"><span class="sr">2 657,0 milj.</span><span aria-hidden="true"><span class="dg" style="--i:12;--k:0"><span class="ph">2</span><span class="st">0
 1
 2
 3
@@ -2961,7 +2961,7 @@
 6
 7
 8
-9</span></span> <span class="dg" style="--i:14;--k:1"><span class="ph">4</span><span class="st">0
+9</span></span> <span class="dg" style="--i:16;--k:1"><span class="ph">6</span><span class="st">0
 1
 2
 3
@@ -2980,7 +2980,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:19;--k:2"><span class="ph">9</span><span class="st">0
+9</span></span><span class="dg" style="--i:15;--k:2"><span class="ph">5</span><span class="st">0
 1
 2
 3
@@ -3038,7 +3038,7 @@
 7
 8
 9</span></span> milj.</span></span></b><span>tokens totalt</span></div>
-      <div class="stat"><b><span class="odo"><span class="sr">8 376</span><span aria-hidden="true"><span class="dg" style="--i:18;--k:0"><span class="ph">8</span><span class="st">0
+      <div class="stat"><b><span class="odo"><span class="sr">9 103</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -3057,7 +3057,7 @@
 6
 7
 8
-9</span></span> <span class="dg" style="--i:13;--k:1"><span class="ph">3</span><span class="st">0
+9</span></span> <span class="dg" style="--i:11;--k:1"><span class="ph">1</span><span class="st">0
 1
 2
 3
@@ -3076,7 +3076,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:17;--k:2"><span class="ph">7</span><span class="st">0
+9</span></span><span class="dg" style="--i:10;--k:2"><span class="ph">0</span><span class="st">0
 1
 2
 3
@@ -3095,7 +3095,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:16;--k:3"><span class="ph">6</span><span class="st">0
+9</span></span><span class="dg" style="--i:13;--k:3"><span class="ph">3</span><span class="st">0
 1
 2
 3
@@ -3116,7 +3116,7 @@
 8
 9</span></span></span></span></b><span>anrop</span></div>
     </div>
-    <div class="bars"><div class="bar reveal"><span class="label">Claude Opus 5.5<small>Skrev appen, träningen och den här sidan, 6 208 anrop</small></span><span class="track"><span class="fill" style="width:100.0%"></span></span><b><span class="odo"><span class="sr">2 485,6 milj.</span><span aria-hidden="true"><span class="dg" style="--i:12;--k:0"><span class="ph">2</span><span class="st">0
+    <div class="bars"><div class="bar reveal"><span class="label">Claude Opus 5.5<small>Skrev appen, träningen och den här sidan, 6 935 anrop</small></span><span class="track"><span class="fill" style="width:100.0%"></span></span><b><span class="odo"><span class="sr">2 645,6 milj.</span><span aria-hidden="true"><span class="dg" style="--i:12;--k:0"><span class="ph">2</span><span class="st">0
 1
 2
 3
@@ -3135,7 +3135,7 @@
 6
 7
 8
-9</span></span> <span class="dg" style="--i:14;--k:1"><span class="ph">4</span><span class="st">0
+9</span></span> <span class="dg" style="--i:16;--k:1"><span class="ph">6</span><span class="st">0
 1
 2
 3
@@ -3154,7 +3154,7 @@
 6
 7
 8
-9</span></span><span class="dg" style="--i:18;--k:2"><span class="ph">8</span><span class="st">0
+9</span></span><span class="dg" style="--i:14;--k:2"><span class="ph">4</span><span class="st">0
 1
 2
 3
@@ -3292,10 +3292,10 @@
     <p>Nästan allt Claude Opus 5.5 läser är samtalet hittills: varje anrop läser om det från en cache, vilket är snabbare och billigare än att läsa det på nytt. Det som faktiskt skrevs är en liten del.</p>
     <table>
       <tr><th scope="col">Slag</th><th scope="col">Tokens</th></tr>
-      <tr><th scope="row">Nytt in (frågor, filer, svar från verktyg)</th><td>25,1 milj.</td></tr>
-      <tr><th scope="row">Återläst ur cachen</th><td>2 454,6 milj.</td></tr>
-      <tr><th scope="row">Skrivet (kod, text, verktygsanrop)</th><td>5,9 milj.</td></tr>
-      <tr><th scope="row">– varav tänkande</th><td>2,2 milj.</td></tr>
+      <tr><th scope="row">Nytt in (frågor, filer, svar från verktyg)</th><td>27,7 milj.</td></tr>
+      <tr><th scope="row">Återläst ur cachen</th><td>2 611,4 milj.</td></tr>
+      <tr><th scope="row">Skrivet (kod, text, verktygsanrop)</th><td>6,5 milj.</td></tr>
+      <tr><th scope="row">– varav tänkande</th><td>2,3 milj.</td></tr>
     </table>
     <p>Nästan allt Claude Sonnet 5.5 läser är samtalet hittills: varje anrop läser om det från en cache, vilket är snabbare och billigare än att läsa det på nytt. Det som faktiskt skrevs är en liten del.</p>
     <table>

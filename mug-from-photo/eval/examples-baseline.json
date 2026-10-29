@@ -1,17 +1,9 @@
 {
  "about": "The shipped reading of the page's example photos (eval/run-photos.mjs --record).",
- "made": "2026-10-29T12:40:15.648Z",
+ "made": "2026-10-29T13:44:31.557Z",
  "cutout": "v5-occlude",
  "reading": "reading-r1",
  "examples": {
-  "moomin-stripes": {
-   "status": "mug",
-   "tilt": 27.3,
-   "taper": 0.861,
-   "aspect": 1.033,
-   "side": "right",
-   "fitRms": 0.72
-  },
   "white-on-white": {
    "status": "mug",
    "tilt": 37.4,
@@ -27,14 +19,6 @@
    "aspect": 0.914,
    "side": "right",
    "fitRms": 1.45
-  },
-  "enamel-blue-background": {
-   "status": "mug",
-   "tilt": 30.9,
-   "taper": 1.05,
-   "aspect": 1.276,
-   "side": "left",
-   "fitRms": 1.36
   },
   "diner-hard-shadow": {
    "status": "mug",
@@ -60,14 +44,6 @@
    "side": "right",
    "fitRms": 0.58
   },
-  "white-handle-left": {
-   "status": "mug",
-   "tilt": 11.5,
-   "taper": 0.683,
-   "aspect": 0.922,
-   "side": "left",
-   "fitRms": 1.47
-  },
   "black-glossy-ladc": {
    "status": "mug",
    "tilt": 13,
@@ -91,6 +67,62 @@
    "aspect": 0.889,
    "side": "none",
    "fitRms": 0.83
+  },
+  "green-pale": {
+   "status": "mug",
+   "tilt": 11.7,
+   "taper": 0.91,
+   "aspect": 0.754,
+   "side": "left",
+   "fitRms": 0.96
+  },
+  "navy-gold-print": {
+   "status": "mug",
+   "tilt": 27,
+   "taper": 1.048,
+   "aspect": 0.889,
+   "side": "right",
+   "fitRms": 0.55
+  },
+  "leach-stoneware": {
+   "status": "mug",
+   "tilt": 13.2,
+   "taper": 0.499,
+   "aspect": 1.149,
+   "side": "right",
+   "fitRms": 1.12
+  },
+  "brown-spatterware": {
+   "status": "mug",
+   "tilt": 17.6,
+   "taper": 0.888,
+   "aspect": 1.267,
+   "side": "left",
+   "fitRms": 1.71
+  },
+  "ash-yunomi": {
+   "status": "mug",
+   "tilt": 6.3,
+   "taper": 0.589,
+   "aspect": 0.866,
+   "side": "none",
+   "fitRms": 1.26
+  },
+  "black-mug-outdoors": {
+   "status": "mug",
+   "tilt": 5.8,
+   "taper": 0.902,
+   "aspect": 0.786,
+   "side": "left",
+   "fitRms": 1.23
+  },
+  "turquoise-window": {
+   "status": "mug",
+   "tilt": 25.9,
+   "taper": 0.537,
+   "aspect": 0.895,
+   "side": "right",
+   "fitRms": 0.65
   }
  }
 }

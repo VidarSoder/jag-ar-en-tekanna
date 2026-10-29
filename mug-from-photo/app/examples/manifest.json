@@ -1,14 +1,5 @@
 [
  {
-  "id": "moomin-stripes",
-  "file": "photos/moomin-stripes.webp",
-  "label": "Muminmugg, ränder",
-  "credit": "Angellsen",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Rosehage_kopp_cropped.jpg",
-  "thumb": "thumbs/moomin-stripes.webp"
- },
- {
   "id": "white-on-white",
   "file": "photos/white-on-white.webp",
   "label": "Vit mugg mot vitt",
@@ -25,15 +16,6 @@
   "license": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Coffee_mug.jpg",
   "thumb": "thumbs/print-dark-background.webp"
- },
- {
-  "id": "enamel-blue-background",
-  "file": "photos/enamel-blue-background.webp",
-  "label": "Emaljmugg, blå bakgrund",
-  "credit": "upphovsperson anges inte på Commons",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_2007.78.7-1).jpg",
-  "thumb": "thumbs/enamel-blue-background.webp"
  },
  {
   "id": "diner-hard-shadow",
@@ -63,15 +45,6 @@
   "thumb": "thumbs/white-tall-wood.webp"
  },
  {
-  "id": "white-handle-left",
-  "file": "photos/white-handle-left.webp",
-  "label": "Vit mugg, handtag till vänster",
-  "credit": "William Neuheisel",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:My_new_favorite_coffee_mug_(6177000733).jpg",
-  "thumb": "thumbs/white-handle-left.webp"
- },
- {
   "id": "black-glossy-ladc",
   "file": "photos/black-glossy-ladc.webp",
   "label": "Blank svart mugg",
@@ -97,5 +70,68 @@
   "license": "eget foto",
   "source": null,
   "thumb": "thumbs/green-tumbler.webp"
+ },
+ {
+  "id": "green-pale",
+  "file": "photos/green-pale.webp",
+  "label": "Ljusgrön mugg",
+  "credit": "Auckland Museum",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mug_(AM_2014.19.67-2).jpg",
+  "thumb": "thumbs/green-pale.webp"
+ },
+ {
+  "id": "navy-gold-print",
+  "file": "photos/navy-gold-print.webp",
+  "label": "Mörkblå mugg med guldtryck",
+  "credit": "Tams (Museum Rotterdam)",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Beker_van_Van_Nelle,_witte_binnenkant,_donkerblauwe_buitenkant_met_goudkleurige_rand_en_medaillon,_objectnr_91014.JPG",
+  "thumb": "thumbs/navy-gold-print.webp"
+ },
+ {
+  "id": "leach-stoneware",
+  "file": "photos/leach-stoneware.webp",
+  "label": "Prickig stengodskopp",
+  "credit": "York Museums Trust (Bernard Leach)",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Studio_Ceramics_Cup_by_Bernard_Leach_(YORYM-2004.1.2022.5).JPG",
+  "thumb": "thumbs/leach-stoneware.webp"
+ },
+ {
+  "id": "brown-spatterware",
+  "file": "photos/brown-spatterware.webp",
+  "label": "Brunspräcklig mugg",
+  "credit": "Los Angeles County Museum of Art",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mug_LACMA_M.78.104.3.jpg",
+  "thumb": "thumbs/brown-spatterware.webp"
+ },
+ {
+  "id": "ash-yunomi",
+  "file": "photos/ash-yunomi.webp",
+  "label": "Japansk tekopp utan handtag",
+  "credit": "Phil Rogers",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Yunomi_ash.jpg",
+  "thumb": "thumbs/ash-yunomi.webp"
+ },
+ {
+  "id": "black-mug-outdoors",
+  "file": "photos/black-mug-outdoors.webp",
+  "label": "Blank svart mugg utomhus",
+  "credit": "MigelMB",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Arise_And_Shine_My_Black_Mug.jpg",
+  "thumb": "thumbs/black-mug-outdoors.webp"
+ },
+ {
+  "id": "turquoise-window",
+  "file": "photos/turquoise-window.webp",
+  "label": "Turkos kopp på träbord",
+  "credit": "Shixart1985",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bright_turquoise_mug_sits_on_a_wooden_table_by_the_window,_reflecting_morning_light,_inviting_a_quiet_moment_of_reflection.jpg",
+  "thumb": "thumbs/turquoise-window.webp"
  }
 ]
