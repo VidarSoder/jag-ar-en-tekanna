@@ -1,0 +1,5145 @@
+{
+ "about": "The builder's table of how each keyboard mechanism is really built, for keyboard/1's internals: part dimensions, the z-stack, what a key looks like with its cap off or its switch out, stabilizers, hot-swap sockets, plates, and the default builds the builder falls back on. Like keycap-profiles.json, every number is an object with its value, unit, basis and source (an id in `sources`), usually with the quote it came from; an unknown is value null with basis 'unknown' and a `gap`. basis: datasheet (the maker's drawing or spec), patent, standard (a de facto industry drawing in community tools: swillkb, ai03 footprints), measured-by-others (teardowns, forum and lab measurements), secondary (wikis and guides restating), derived (arithmetic on sourced numbers, named in `from`), approximation (a builder placeholder that is not a measurement, only in defaults.builds, each saying how it was chosen). Inch values are converted to mm (noted). Checked by validate.py against mechanisms.schema.json.",
+ "frame": "Lengths in mm. z = 0 at the PCB's top face for switch boards, at the top of the layer carrying the membrane for membrane, scissor and butterfly stacks; z up. Footprint coordinates are KiCad's (origin at the switch centre, x right, y down as drawn) unless a note says otherwise.",
+ "sources": {
+  "ai03-mxonly-1u": {
+   "url": "https://raw.githubusercontent.com/ai03-2725/MX_Alps_Hybrid/cdbfc72a211525b4e024d4cd312ce8b922918018/MX_Only.pretty/MXOnly-1U.kicad_mod",
+   "title": "ai03 MX_Alps_Hybrid KiCad footprint MXOnly-1U.kicad_mod @cdbfc72",
+   "kind": "standard"
+  },
+  "ai03-mxonly-1u-hotswap": {
+   "url": "https://raw.githubusercontent.com/ai03-2725/MX_Alps_Hybrid/cdbfc72a211525b4e024d4cd312ce8b922918018/MX_Only.pretty/MXOnly-1U-Hotswap.kicad_mod",
+   "title": "ai03 MX_Alps_Hybrid KiCad footprint MXOnly-1U-Hotswap.kicad_mod @cdbfc72",
+   "kind": "standard"
+  },
+  "alps-5454-31": {
+   "url": "https://deskthority.net/wiki/images/3/32/Alps_Electric_--_spec_--_5454_31.pdf",
+   "title": "Alps Electric, Soft push switch SKCL/SKCM series, spec BOX No. 5454-31 (Japanese, covers SKCLAR000S and SKCMCQ000S; hosted on deskthority wiki, dated April 1999 there)",
+   "kind": "datasheet"
+  },
+  "builder-swillkb-com": {
+   "url": "http://builder.swillkb.com/",
+   "title": "swillkb Plate & Case Builder (builder.swillkb.com) options",
+   "kind": "secondary"
+  },
+  "checkout-eu-wooting-io-products-wooting-two-he-full-size-ana": {
+   "url": "https://checkout-eu.wooting.io/products/wooting-two-he-full-size-analog-keyboard-1",
+   "title": "Wooting Two HE product page (Lekker Linear60 switch table)",
+   "kind": "datasheet"
+  },
+  "cherry-keymodule-mx-catalogue": {
+   "url": "https://docs.rs-online.com/19cd/0900766b813d1126.pdf",
+   "title": "Cherry Keymodule MX catalogue page 63 (drilling pattern, frame cutouts, A-dimension table)",
+   "kind": "datasheet"
+  },
+  "cherry-mx-catalogue": {
+   "url": "https://media.digikey.com/pdf/Data%20Sheets/Cherry%20PDFs/MX%20Series.pdf",
+   "title": "Cherry 'MX Series Keyswitch' catalogue pages 10-2..10-5 (DigiKey mirror): desktop profile drawing, mounting options, PCB layouts, metal frame cutout, keycaps",
+   "kind": "datasheet"
+  },
+  "cherry-mx-lp-red": {
+   "url": "https://web.archive.org/web/20240626192842id_/https://content.cherry-world.com/fileadmin/media/Components/Switch/MX_LP_RED/EN_CHERRY_MX_LOW_PROFILE_RED.pdf",
+   "title": "CHERRY MX LOW PROFILE RGB MX1B-L2NA datasheet (Wayback copy, 2024-06-26)",
+   "kind": "datasheet"
+  },
+  "cherry-mx-red-2015": {
+   "url": "https://media.onlinecomponents.com/productfiles/mf-cid/cid-mx1al1nn-49747183.pdf",
+   "title": "Cherry MX1A-LxxA/B (MX RGB Red) and MX1A-Lxxx (MX Red) data sheets, 2015-12-17 (onlinecomponents mirror)",
+   "kind": "datasheet"
+  },
+  "cherry-mx2a-red": {
+   "url": "https://cdn.sparkfun.com/assets/a/9/b/6/2/MX2A_RED-Datasheet-EN_US.pdf",
+   "title": "Cherry MX2A RED datasheet (SparkFun mirror)",
+   "kind": "datasheet"
+  },
+  "deskthority-net-viewtopic-php-p-243897": {
+   "url": "https://deskthority.net/viewtopic.php?p=243897",
+   "title": "Deskthority forum thread 'Cherry MX mount.' (quotes deskthority wiki on Cherry keycap slot spec)",
+   "kind": "secondary"
+  },
+  "deskthority-net-viewtopic-php-p-473895": {
+   "url": "https://deskthority.net/viewtopic.php?p=473895",
+   "title": "Deskthority forum: Model F spring dimensions? (reply by darkcruix, 2020-11-10)",
+   "kind": "measured-by-others"
+  },
+  "deskthority-net-viewtopic-php-p-474448": {
+   "url": "https://deskthority.net/viewtopic.php?p=474448",
+   "title": "Deskthority forum: Beam spring dimensions? (post by Weezer, 2020-11-21)",
+   "kind": "measured-by-others"
+  },
+  "deskthority-net-wiki-apple-butterfly-mechanism": {
+   "url": "https://deskthority.net/wiki/Apple_butterfly_mechanism",
+   "title": "Deskthority wiki: Apple butterfly mechanism, oldid=64343",
+   "kind": "secondary"
+  },
+  "deskthority-net-wiki-apple-magic-keyboard": {
+   "url": "https://deskthority.net/wiki/Apple_Magic_Keyboard",
+   "title": "Deskthority wiki: Apple Magic Keyboard",
+   "kind": "secondary"
+  },
+  "deskthority-net-wiki-beam-spring": {
+   "url": "https://deskthority.net/wiki/Beam_spring",
+   "title": "Deskthority wiki: Beam spring",
+   "kind": "secondary"
+  },
+  "deskthority-net-wiki-cherry-mx": {
+   "url": "https://deskthority.net/wiki/Cherry_MX",
+   "title": "Deskthority wiki - Cherry MX",
+   "kind": "secondary"
+  },
+  "deskthority-net-wiki-cherry-mx-low-profile": {
+   "url": "https://deskthority.net/wiki/Cherry_MX_Low_Profile",
+   "title": "Deskthority wiki: Cherry MX Low Profile",
+   "kind": "secondary"
+  },
+  "deskthority-net-wiki-cherry-mx-ultra-low-profile": {
+   "url": "https://deskthority.net/wiki/Cherry_MX_Ultra_Low_Profile",
+   "title": "Deskthority wiki: Cherry MX Ultra Low Profile",
+   "kind": "secondary"
+  },
+  "deskthority-net-wiki-cross-mount-clearinghouse": {
+   "url": "https://deskthority.net/wiki/Cross_mount_clearinghouse",
+   "title": "Deskthority wiki - Cross mount clearinghouse",
+   "kind": "secondary"
+  },
+  "deskthority-net-wiki-gateron-ks-15-series": {
+   "url": "https://deskthority.net/wiki/Gateron_KS-15_series",
+   "title": "Deskthority wiki - Gateron KS-15 series",
+   "kind": "secondary"
+  },
+  "deskthority-net-wiki-ibm-enhanced-keyboard": {
+   "url": "https://deskthority.net/wiki/IBM_Enhanced_Keyboard",
+   "title": "Deskthority wiki: IBM Enhanced Keyboard (Model M)",
+   "kind": "secondary"
+  },
+  "deskthority-net-wiki-ibm-model-f": {
+   "url": "https://deskthority.net/wiki/IBM_Model_F",
+   "title": "Deskthority wiki: IBM Model F",
+   "kind": "secondary"
+  },
+  "deskthority-net-wiki-kailh-pg1350-series": {
+   "url": "https://deskthority.net/wiki/Kailh_PG1350_series",
+   "title": "Deskthority wiki: Kailh PG1350 series",
+   "kind": "secondary"
+  },
+  "deskthority-net-wiki-membrane-keyboard": {
+   "url": "https://deskthority.net/wiki/Membrane_keyboard",
+   "title": "Deskthority wiki: Membrane keyboard (Rubber_dome_over_membrane redirects here), oldid=46342",
+   "kind": "secondary"
+  },
+  "deskthority-net-wiki-scissor-switch": {
+   "url": "https://deskthority.net/wiki/Scissor_switch",
+   "title": "Deskthority wiki: Scissor switch, oldid=48716",
+   "kind": "secondary"
+  },
+  "ecommerce-datablitz-com-ph-products-akko-cs-45pcs-snow-blue": {
+   "url": "https://ecommerce.datablitz.com.ph/products/akko-cs-45pcs-snow-blue-gray-switch-5-pin",
+   "title": "Datablitz retailer listing - Akko CS Snow Blue Gray (5-pin)",
+   "kind": "secondary"
+  },
+  "gateron-ks20-magnetic-jade": {
+   "url": "https://www.gateron.com/u_file/2406/28/file/GATERONMagneticJadeSwitch-KS-20TF10B045NW-Y89.pdf",
+   "title": "Gateron product specification + drawing Magnetic Jade KS-20TF10B045NW-Y89 (KS-20T series)",
+   "kind": "datasheet"
+  },
+  "gateron-ks3-quinn": {
+   "url": "https://gateron.com/u_file/2311/10/file/GATERONQuinnSwitch-KS-3Y10B059NW-D124.pdf",
+   "title": "Gateron product specification + drawing KS-3 Quinn KS-3Y10B059NW-D124",
+   "kind": "datasheet"
+  },
+  "gateron-ks9-g-pro-black": {
+   "url": "https://gateron.com/u_file/2306/28/file/GATERONGPRO30BlackSwitchKS-9A10B060NW-Y51.pdf",
+   "title": "Gateron product specification + drawing KS-9 G Pro 3.0 Black KS-9A10B060NW-Y51",
+   "kind": "datasheet"
+  },
+  "geon-works-products-tx-ap-stabilizer-screw-in": {
+   "url": "https://geon.works/products/tx-ap-stabilizer-screw-in",
+   "title": "Geon TX AP Stabilizer Screw-in product page",
+   "kind": "datasheet"
+  },
+  "happyhackingkb-com-jp-products-classic": {
+   "url": "https://happyhackingkb.com/jp/products/classic/",
+   "title": "HHKB Professional Classic product page (PFU, Japanese)",
+   "kind": "datasheet"
+  },
+  "happyhackingkb-com-jp-products-hybrid-types": {
+   "url": "https://happyhackingkb.com/jp/products/hybrid_types/",
+   "title": "HHKB Professional HYBRID Type-S product page (PFU, Japanese)",
+   "kind": "datasheet"
+  },
+  "ibm-patent-us4528431": {
+   "url": "https://patents.google.com/patent/US4528431A/en",
+   "title": "US 4528431, E. T. Coleman III (IBM), Rocking switch actuator for a low force membrane contact switch (the Model M membrane buckling spring patent)",
+   "kind": "datasheet"
+  },
+  "kailh-box-red": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8545b8d3703c5683a950eb0536436760.pdf?productCode=C400226",
+   "title": "Kailh CPG1511F01S04 BOX Red product specification KH-PS1612-14 rev C (LCSC C400226)",
+   "kind": "datasheet"
+  },
+  "kailh-choc-hotswap": {
+   "url": "https://www.kailhswitch.com/Content/upload/pdf/202115927/CPG135001S30-data-sheet.pdf",
+   "title": "Kailh CPG135001S30 PG1350 KeySwitches Contact (Choc hot-swap socket) product specification KH-PS-1702-35",
+   "kind": "datasheet"
+  },
+  "kailh-choc-v1-drawing": {
+   "url": "https://p.globalsources.com/IMAGES/PDT/SPEC/629/K1236190629.pdf",
+   "title": "Kailh PG1350 Keyboard Switch, CPG135001D01-12, drawing + product specification (Kaihua Electronics; copy hosted on Global Sources)",
+   "kind": "datasheet"
+  },
+  "kailh-choc-v2-blue": {
+   "url": "https://www.kailhswitch.com/Content/upload/pdf/202015927/PG135301D03.pdf",
+   "title": "Kailh PG1353 keyboard switch (blue) CPG135301D03 drawing, linked as Download from kailhswitch.com Choc V2 page",
+   "kind": "datasheet"
+  },
+  "kailh-choc-v2-red": {
+   "url": "https://cdn.shopify.com/s/files/1/0657/6075/5954/files/SPEC-CPG135301D01_Kailh_Choc_V2_Low_Profile_Red_Switch.pdf",
+   "title": "Kailh PG1353 Keyboard Switch (Red Switch) CPG135301D01 spec (Kaihua drawing, hosted on a shop CDN)",
+   "kind": "datasheet"
+  },
+  "kailh-mx-hotswap-388en": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5ea75d84e431b4d0c68ab6e4e17d332c.pdf?productCode=C5156480",
+   "title": "Kailh CPG151101S11-16 drawing KHA-PG1511-388EN + spec KH-PS2206-43 (LCSC C5156480)",
+   "kind": "datasheet"
+  },
+  "kailh-mx-hotswap-ps1607": {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c24d7c63f0ac4778e002f8a2a7511a4a.pdf?productCode=C2803348",
+   "title": "Kailh CPG151101S11 product specification KH-PS1607-10 (LCSC C2803348)",
+   "kind": "datasheet"
+  },
+  "laptopkeys-com-blog-macbook-butterfly-vs-scissor": {
+   "url": "https://laptopkeys.com/blog/macbook-butterfly-vs-scissor/",
+   "title": "laptopkeys.com blog: MacBook butterfly vs scissor",
+   "kind": "secondary"
+  },
+  "matias-ca-switches-click": {
+   "url": "https://matias.ca/switches/click/",
+   "title": "Matias Click switch product page",
+   "kind": "datasheet"
+  },
+  "patents-google-com-patent-us4382165a-en": {
+   "url": "https://patents.google.com/patent/US4382165A/en",
+   "title": "US4382165A Membrane keyboard and method of formation thereof (patent)",
+   "kind": "secondary"
+  },
+  "raw-githubusercontent-com-ai03-2725-mx-alps-hybrid-cdbfc72a2": {
+   "url": "https://raw.githubusercontent.com/ai03-2725/MX_Alps_Hybrid/cdbfc72a211525b4e024d4cd312ce8b922918018/MX_Alps_Hybrid.pretty/MX-2U.kicad_mod",
+   "title": "ai03 MX_Alps_Hybrid KiCad footprints (MX-2U, 2.25U, 2.75U, 3U, 6U, 6U-Centered, 6.25U, 7U, 8U, ISO, 2U-ReversedStabilizers; MX_Only 2U, 2U-VerticalStabilizers, ISO; Alps_Only 2U, 6.25U, 7U, ISO) @cdbfc72",
+   "kind": "standard"
+  },
+  "raw-githubusercontent-com-keebio-keebio-parts-pretty-1486bef": {
+   "url": "https://raw.githubusercontent.com/keebio/Keebio-Parts.pretty/1486bef23f020c31bf69123c93da199850cc7243/Cherry-MX-Low-Profile.kicad_mod",
+   "title": "Keebio-Parts.pretty Cherry-MX-Low-Profile.kicad_mod (commit 1486bef)",
+   "kind": "secondary"
+  },
+  "raw-githubusercontent-com-perigoso-keyswitch-kicad-library-9": {
+   "url": "https://raw.githubusercontent.com/perigoso/keyswitch-kicad-library/9edbd5ea3f5f4e36cbdfaefdf3d8b5c28277a416/library/footprints/Switch_Keyboard_Kailh.pretty/SW_Kailh_Choc_V2.kicad_mod",
+   "title": "kiswitch / keyswitch-kicad-library SW_Kailh_Choc_V2.kicad_mod (commit 9edbd5e)",
+   "kind": "secondary"
+  },
+  "sharktastica-co-uk-wiki-ibmbucklingspring": {
+   "url": "https://sharktastica.co.uk/wiki/ibmbucklingspring",
+   "title": "Admiral Shark's Keyboards wiki: IBM buckling spring",
+   "kind": "secondary"
+  },
+  "shop-cherry-de-cherry-kc-1000-html": {
+   "url": "https://shop.cherry.de/cherry-kc-1000.html",
+   "title": "CHERRY shop: CHERRY KC 1000 technical data",
+   "kind": "datasheet"
+  },
+  "shop-cherry-de-cherry-kc-6000-slim-html": {
+   "url": "https://shop.cherry.de/cherry-kc-6000-slim.html",
+   "title": "CHERRY shop: CHERRY KC 6000 SLIM technical data",
+   "kind": "datasheet"
+  },
+  "shop-cherry-de-cherry-stream-keyboard-html": {
+   "url": "https://shop.cherry.de/cherry-stream-keyboard.html",
+   "title": "CHERRY shop: CHERRY STREAM KEYBOARD technical data",
+   "kind": "datasheet"
+  },
+  "sneakbox-com-products-15u-stabilizer-wire": {
+   "url": "https://sneakbox.com/products/15u-stabilizer-wire",
+   "title": "Sneakbox 15u Stabilizer Wire product page",
+   "kind": "datasheet"
+  },
+  "swillkb-builder-py": {
+   "url": "https://raw.githubusercontent.com/swill/kb_builder/7e48baa83da6a82b00f333e98eb203f25058fae0/lib/builder.py",
+   "title": "swill/kb_builder lib/builder.py (original swillkb plate builder, Python/cadquery) @7e48baa",
+   "kind": "standard"
+  },
+  "swillkb-kad-key-go": {
+   "url": "https://raw.githubusercontent.com/swill/kad/102c24278d433488a1747ef0e5bf78a23f421299/key.go",
+   "title": "swill/kad key.go (current swillkb plate builder engine, Go) @102c242",
+   "kind": "standard"
+  },
+  "techenclave-com-t-teardown-a-closer-look-inside-logitechs-ch": {
+   "url": "https://techenclave.com/t/teardown-a-closer-look-inside-logitechs-cheapest-keyboard/437011",
+   "title": "TechEnclave forum: Teardown - a closer look inside Logitech's cheapest keyboard (K120)",
+   "kind": "measured-by-others"
+  },
+  "telcontar-net-kbk-mitsumi-rubber-dome": {
+   "url": "https://telcontar.net/KBK/Mitsumi/rubber_dome",
+   "title": "telcontar.net KBK: Mitsumi rubber dome keyboards (table compiled from Mitsumi catalogues)",
+   "kind": "secondary"
+  },
+  "web-archive-org-web-2020id-http-www-realforce-co-jp-en-produ": {
+   "url": "https://web.archive.org/web/2020id_/http://www.realforce.co.jp/en/products/104U-S_XF01T0/images/img_keyswitch.png",
+   "title": "REALFORCE 104U-S official exploded key-switch drawing (image)",
+   "kind": "datasheet"
+  },
+  "web-archive-org-web-20220628150437-https-www-realforce-co-jp": {
+   "url": "https://web.archive.org/web/20220628150437/https://www.realforce.co.jp/en/products/104U-S_XF01T0/",
+   "title": "REALFORCE 104U-S product page (Topre), Wayback capture 2022-06-28",
+   "kind": "datasheet"
+  },
+  "web-archive-org-web-20241205035919-https-www-realforce-co-jp": {
+   "url": "https://web.archive.org/web/20241205035919/https://www.realforce.co.jp/en/features/",
+   "title": "REALFORCE (Topre) Features page, Wayback capture 2024-12-05 (live site returns 403 to scripts)",
+   "kind": "datasheet"
+  },
+  "wiki-keyboard-gay-stabilizers-html": {
+   "url": "https://wiki.keyboard.gay/STABILIZERS.html",
+   "title": "is-this-good / wiki.keyboard.gay: Stabilizers",
+   "kind": "secondary"
+  },
+  "wooting-io-product-lekker-switch-l60-v2": {
+   "url": "https://wooting.io/product/lekker-switch-l60-v2",
+   "title": "Wooting product page Lekker V2 L60 Linear",
+   "kind": "datasheet"
+  },
+  "www-apple-com-newsroom-2019-11-apple-introduces-16-inch-macb": {
+   "url": "https://www.apple.com/newsroom/2019/11/apple-introduces-16-inch-macbook-pro-the-worlds-best-pro-notebook/",
+   "title": "Apple Newsroom 2019-11-13: Apple introduces 16-inch MacBook Pro",
+   "kind": "datasheet"
+  },
+  "www-cherry-de-en-us-products-switches-mx-low-profile": {
+   "url": "https://www.cherry.de/en-us/products/switches/mx-low-profile",
+   "title": "CHERRY MX LOW PROFILE Switches product page",
+   "kind": "datasheet"
+  },
+  "www-gateron-com-blog-detail-low-profile-switches-for-custom": {
+   "url": "https://www.gateron.com/blog/detail/low-profile-switches-for-custom-keyboard",
+   "title": "Gateron blog: low profile switches for custom keyboard",
+   "kind": "datasheet"
+  },
+  "www-gateron-com-products-gateron-ks-15-optical-switch-set": {
+   "url": "https://www.gateron.com/products/gateron-ks-15-optical-switch-set",
+   "title": "Gateron KS-15 Optical Switch Set product page",
+   "kind": "datasheet"
+  },
+  "www-gateron-com-products-gateron-ks-33-low-profile-20-chocol": {
+   "url": "https://www.gateron.com/products/gateron-ks-33-low-profile-20-chocolate-switch",
+   "title": "Gateron KS-33 Low Profile 2.0 Chocolate switch product page",
+   "kind": "datasheet"
+  },
+  "www-ifixit-com-news-33820-16-inch-macbook-pro-magic-keyboard": {
+   "url": "https://www.ifixit.com/News/33820/16-inch-macbook-pro-magic-keyboard-throwback",
+   "title": "iFixit News: 16-inch MacBook Pro Magic Keyboard throwback",
+   "kind": "measured-by-others"
+  },
+  "www-ifixit-com-teardown-macbook-pro-13-inch-touch-bar-2018-k": {
+   "url": "https://www.ifixit.com/Teardown/MacBook+Pro+13-Inch+Touch+Bar+2018+Keyboard+Teardown/111509",
+   "title": "iFixit: MacBook Pro 13\" Touch Bar 2018 Keyboard Teardown (api/2.0/guides/111509)",
+   "kind": "measured-by-others"
+  },
+  "www-ifixit-com-teardown-macbook-pro-16-inch-2019-teardown-12": {
+   "url": "https://www.ifixit.com/Teardown/MacBook+Pro+16-Inch+2019+Teardown/128106",
+   "title": "iFixit: MacBook Pro 16\" 2019 Teardown (read via api/2.0/guides/128106)",
+   "kind": "measured-by-others"
+  },
+  "www-ifixit-com-teardown-magic-keyboard-teardown-50995": {
+   "url": "https://www.ifixit.com/Teardown/Magic+Keyboard+Teardown/50995",
+   "title": "iFixit: Magic Keyboard Teardown (A1644) (read via api/2.0/guides/50995)",
+   "kind": "measured-by-others"
+  },
+  "www-keebtalk-com-t-topre-6u-stabilizer-spacing-spec-17047": {
+   "url": "https://www.keebtalk.com/t/topre-6u-stabilizer-spacing-spec/17047",
+   "title": "KeebTalk: Topre 6u stabilizer spacing spec",
+   "kind": "measured-by-others"
+  },
+  "www-keebtalk-com-t-whats-the-closest-keycap-profile-to-apple": {
+   "url": "https://www.keebtalk.com/t/whats-the-closest-keycap-profile-to-apples-magic-keyboard-2-keycaps/19959",
+   "title": "KeebTalk forum: closest keycap profile to Apple Magic Keyboard 2 keycaps",
+   "kind": "measured-by-others"
+  },
+  "www-pckeyboard-com-page-faq": {
+   "url": "https://www.pckeyboard.com/page/faq",
+   "title": "Unicomp FAQ (current maker of Model M buckling spring keyboards)",
+   "kind": "datasheet"
+  },
+  "www-razer-com-newsroom-product-news-razer-analog-optical-swi": {
+   "url": "https://www.razer.com/newsroom/product-news/razer-analog-optical-switches-gen-2",
+   "title": "Razer newsroom - Razer Analog Optical Switches Gen-2",
+   "kind": "datasheet"
+  },
+  "x360ce-keyboards": {
+   "url": "https://x360ce.com/Keyboards",
+   "title": "x360ce.com: Comparison of Keyboards - actuation/travel distance and gram force measurements",
+   "kind": "measured-by-others"
+  }
+ },
+ "mechanisms": {
+  "cherry-mx": {
+   "name": "Cherry MX (full height, plate- or PCB-mount)",
+   "family": "mx",
+   "kind": "discrete-switch",
+   "mount": [
+    "plate",
+    "pcb"
+   ],
+   "switch": {
+    "housing": {
+     "topOutlineMm": {
+      "w": {
+       "value": 15.6,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "cherry-mx-catalogue",
+       "quote": "0.61 (15.6)",
+       "note": "Cherry MX catalogue drawing 'MX Desktop Profile', 'Dimensions: Inches (mm)'; top view, outer width of top housing incl. corner latch tabs (horizontal dimension)."
+      },
+      "d": {
+       "value": 15.6,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "cherry-mx-catalogue",
+       "quote": "0.61 (15.6)",
+       "note": "Cherry MX catalogue drawing 'MX Desktop Profile', 'Dimensions: Inches (mm)'; top view, vertical dimension. Both top-view dimensions are 15.6."
+      }
+     },
+     "outlineMx2aMm": {
+      "w": {
+       "value": 15.63,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "cherry-mx2a-red",
+       "quote": "Width                              15.63 mm",
+       "note": "Cherry MX2A Red datasheet; also 'Depth 15.63 mm'."
+      },
+      "d": {
+       "value": 15.63,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "cherry-mx2a-red",
+       "quote": "Depth                              15.63 mm",
+       "note": "Cherry MX2A Red datasheet."
+      }
+     },
+     "bottomOutlineMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "Cherry gives only the 14.0 mm cutout; clones' bottom housings are 13.95-14.00 (see gateron-ks-9, kailh-box)"
+     },
+     "heightMm": {
+      "value": 11.6,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-catalogue",
+      "quote": "0.46 (11.6)",
+      "note": "Cherry MX catalogue drawing 'MX Desktop Profile', 'Dimensions: Inches (mm)'; side view, from top of top housing to bottom face of bottom housing (excl. stem and pins)."
+     },
+     "belowPlateMm": {
+      "value": 5.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-catalogue",
+      "quote": "0.20 (5.0)",
+      "note": "Cherry MX catalogue drawing 'MX Desktop Profile', 'Dimensions: Inches (mm)'; side view, from underside of the top-housing flange (= plate top when plate-mounted) down to bottom face of bottom housing (= PCB top)."
+     },
+     "abovePlateMm": {
+      "value": 6.6,
+      "unit": "mm",
+      "basis": "derived",
+      "source": "cherry-mx-catalogue",
+      "quote": "0.46 (11.6) ; 0.20 (5.0)",
+      "note": "derived: 11.6 - 5.0 = top of housing above plate top (flange underside). Stem adds 3.6 above this.",
+      "from": [
+       "housing.heightMm",
+       "housing.belowPlateMm"
+      ]
+     },
+     "centrePost": {
+      "diameterMm": {
+       "value": null,
+       "unit": "mm",
+       "basis": "unknown",
+       "gap": "Cherry does not dimension the post; Gateron and Kailh clones: 3.85"
+      },
+      "belowHousingMm": {
+       "value": null,
+       "unit": "mm",
+       "basis": "unknown",
+       "gap": "not dimensioned by Cherry; clones 1.4-2.8"
+      }
+     },
+     "pinLengthBelowHousingMm": {
+      "value": 3.3,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-catalogue",
+      "quote": "0.13 (3.30)",
+      "note": "Cherry MX catalogue drawing 'MX Desktop Profile', 'Dimensions: Inches (mm)'; side view, from housing bottom face to tips of the metal switch pins (PCB-mount version drawn)."
+     },
+     "totalHeightStemToPinMm": {
+      "value": 18.5,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx2a-red",
+      "quote": "Total Height                       18.5 mm",
+      "note": "Cherry MX2A Red (all variants L1NA/L1NB/L1NN/L1NW). Consistent with 3.6 + 11.6 + 3.3 = 18.5 from the older catalogue drawing."
+     }
+    },
+    "stem": {
+     "shape": "cross",
+     "aboveHousingMm": {
+      "value": 3.6,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-catalogue",
+      "quote": "0.14 (3.6)",
+      "note": "Cherry MX catalogue drawing 'MX Desktop Profile', 'Dimensions: Inches (mm)'; side view, top of stem above top of housing, at rest."
+     },
+     "crossWidthMm": {
+      "value": 4.0,
+      "unit": "mm",
+      "basis": "measured-by-others",
+      "source": "deskthority-net-wiki-cross-mount-clearinghouse",
+      "quote": "Cherry MX mount | 4 mm | 4 mm | 3.7 mm | 1.25–1.30 mm | 1.05–1.10 mm | No",
+      "note": "Clearinghouse table row (Width, Depth, Stem height, X arm, Y arm, Authoritative=No)."
+     },
+     "armWidthEastWestMm": {
+      "value": 1.25,
+      "unit": "mm",
+      "basis": "measured-by-others",
+      "source": "deskthority-net-wiki-cherry-mx",
+      "tol": "1.25-1.30",
+      "quote": "The horizontal (E and W) arms of the cross are around 1.25–1.30 mm thick",
+      "note": "Unreferenced wiki claim; approx. Deskthority clearinghouse lists 'X arm width 1.25–1.30 mm', 'Y arm width 1.05–1.10 mm', 'Stem height 3.7 mm', marked not authoritative."
+     },
+     "armWidthNorthSouthMm": {
+      "value": 1.05,
+      "unit": "mm",
+      "basis": "measured-by-others",
+      "source": "deskthority-net-wiki-cherry-mx",
+      "tol": "1.05-1.10",
+      "quote": "while the vertical (N and S) arms are 1.05–1.10 mm thick",
+      "note": "Unreferenced wiki claim; approx."
+     },
+     "capSlotCrossWidthMm": {
+      "value": 4.1,
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "deskthority-net-viewtopic-php-p-243897",
+      "tol": "+0.05/0",
+      "quote": "Cherry's MX keycap specifications give the keycap slot dimensions as a cross 4.1+0.05 mm wide, with arms 1.17±0.02 mm wide",
+      "note": "Deskthority wiki text quoted in forum; the underlying Cherry document was not found/opened."
+     },
+     "capSlotArmWidthMm": {
+      "value": 1.17,
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "deskthority-net-viewtopic-php-p-243897",
+      "tol": "+/-0.02",
+      "quote": "with arms 1.17±0.02 mm wide",
+      "note": "Same quote; does not say which arm. Signature Plastics per the same wiki: 'a cross 0.159ʺ (4.04 mm) wide, with arms 0.047ʺ (1.19 mm) wide'."
+     },
+     "note": "No Cherry stem drawing was found; the often-quoted 1.31 mm appears in no source opened. Gateron's MX-clone drawings give the cross as 4.00 with arms 1.10 (along the pin/LED axis) and 1.30 (across): see gateron-ks-9."
+    },
+    "travel": {
+     "totalMm": {
+      "value": 4.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-red-2015",
+      "tol": "+0/-0.4",
+      "quote": "Actuator travel: 4.0 -0.4 mm",
+      "note": "MX1A-Lxxx (MX Red). The RGB Red sheet says 'Actuator travel: 4.0 mm'."
+     },
+     "preTravelMm": {
+      "value": 2.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-red-2015",
+      "tol": "+/-0.6",
+      "quote": "Pretravel: 2 ± 0.6 mm",
+      "note": "MX1A-Lxxx (MX Red)."
+     },
+     "actuationForce": {
+      "value": 45,
+      "unit": "cN",
+      "basis": "datasheet",
+      "source": "cherry-mx-red-2015",
+      "tol": "+/-15",
+      "quote": "Actuation force: 45 ± 15 cN",
+      "note": "MX Red. Initial force: '30 cN min.'"
+     },
+     "linearTotalMm": {
+      "value": 4.064,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-catalogue",
+      "tol": "+0/-0.38",
+      "quote": "Total Travel 0.16\" -0.015\"",
+      "note": "converted from 0.16 in. Catalogue 'Linear Feel' 0.16 in; nominally the 4 mm travel."
+     }
+    },
+    "plate": {
+     "cutoutMm": {
+      "w": {
+       "value": 14.0,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "cherry-mx-catalogue",
+       "tol": "+/-0.05",
+       "quote": "Metal Frame Cutout Dimensions / Keyswitch: 0.551 ± 0.002 (both sides)",
+       "note": "Inch values; 0.551 in = 14.0 mm, ±0.002 in = ±0.05 mm (conversion). Square cutout."
+      },
+      "d": {
+       "value": 14.0,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "cherry-mx-catalogue",
+       "tol": "+/-0.05",
+       "quote": "Metal Frame Cutout Dimensions / Keyswitch: 0.551 ± 0.002 (both sides)",
+       "note": "Inch values; 0.551 in = 14.0 mm, ±0.002 in = ±0.05 mm (conversion). Square cutout."
+      }
+     },
+     "cutoutCornerRadiusMaxMm": {
+      "value": 0.3,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-catalogue",
+      "quote": "R 0.012 Max.",
+      "note": "Inch value 0.012 in = 0.3 mm; maximum corner radius of the 14 mm cutout."
+     },
+     "thicknessMm": {
+      "value": 1.524,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-catalogue",
+      "tol": "+/-0.1",
+      "quote": "0.06 ± 0.004",
+      "note": "converted from 0.06 in. Metal frame (plate) thickness 0.06 in, tolerance 0.004 in."
+     },
+     "plateTopAbovePcbTopMm": {
+      "value": 5.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-catalogue",
+      "tol": "+0.3/0",
+      "quote": "0.197 +0.012",
+      "note": "Mounting Options, 'Metal Frame (without pins)': distance from top of metal frame to top of PCB, 0.197 in = 5.0 mm, +0.012 in = +0.3 mm."
+     }
+    },
+    "pcb": {
+     "thicknessMm": {
+      "value": 1.524,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-catalogue",
+      "tol": "+/-0.15",
+      "quote": "0.06 ± 0.006",
+      "note": "converted from 0.06 in. PCB 0.06 in +/- 0.006 in. ai03's wiki gives 1.6 mm."
+     },
+     "pitchMm": {
+      "value": 19.05,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-red-2015",
+      "quote": "Standard lead spacing: 19.05 mm (16 mm min.)",
+      "note": "Cherry MX Red data sheet 2015."
+     },
+     "holes": {
+      "frame": "KiCad footprint frame: origin at the switch centre, x right, y down as drawn; which edge faces the typist depends on the board's switch orientation (north- or south-facing).",
+      "switchPin1": {
+       "value": [
+        -3.81,
+        -2.54
+       ],
+       "unit": "mm",
+       "basis": "standard",
+       "source": "ai03-mxonly-1u",
+       "quote": "(pad 1 thru_hole circle (at -3.81 -2.54) (size 2.25 2.25) (drill 1.47) (layers *.Cu B.Mask))",
+       "note": "ai03 KiCad footprint, origin = switch centre, x right, y down (KiCad: negative y = upward on the drawing). Same layout as Cherry's grid drawing (switch pins upper, LED pins lower). Drill 1.47 mm, pad 2.25 mm."
+      },
+      "switchPin2": {
+       "value": [
+        2.54,
+        -5.08
+       ],
+       "unit": "mm",
+       "basis": "standard",
+       "source": "ai03-mxonly-1u",
+       "quote": "(pad 2 thru_hole circle (at 2.54 -5.08) (size 2.25 2.25) (drill 1.47) (layers *.Cu B.Mask))",
+       "note": "ai03 KiCad footprint, origin = switch centre, x right, y down (KiCad: negative y = upward on the drawing). Same layout as Cherry's grid drawing (switch pins upper, LED pins lower)."
+      },
+      "switchPinDiameterMm": {
+       "value": 1.5,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "cherry-mx-catalogue",
+       "tol": "+/-0.05",
+       "quote": "Ø 0.059 ± 0.002",
+       "note": "Holes for the two metal switch pins. 0.059 in = 1.50 mm."
+      },
+      "centrePost": {
+       "value": [
+        0,
+        0,
+        3.9878
+       ],
+       "unit": "mm",
+       "basis": "standard",
+       "source": "ai03-mxonly-1u",
+       "quote": "(pad \"\" np_thru_hole circle (at 0 0) (size 3.9878 3.9878) (drill 3.9878) (layers *.Cu *.Mask))",
+       "note": "[x, y, drill diameter]. ai03 KiCad footprint, origin = switch centre, x right, y down (KiCad: negative y = upward on the drawing). Same layout as Cherry's grid drawing (switch pins upper, LED pins lower)."
+      },
+      "centrePostDiameterMm": {
+       "value": 4.0,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "cherry-mx-catalogue",
+       "tol": "+/-0.1",
+       "quote": "Ø 0.157 ± 0.004",
+       "note": "Circuit Board Layouts (grid 0.05 inch): largest hole = centre post. 0.157 in = 3.99 mm."
+      },
+      "pcbPegs": {
+       "value": [
+        [
+         -5.08,
+         0
+        ],
+        [
+         5.08,
+         0
+        ],
+        1.75
+       ],
+       "unit": "mm",
+       "basis": "standard",
+       "source": "ai03-mxonly-1u",
+       "quote": "(pad \"\" np_thru_hole circle (at -5.08 0 48.0996) (size 1.75 1.75) (drill 1.75) ...) / (at 5.08 0 ...)",
+       "note": "Two plastic PCB-mount pegs (5-pin switches), drill 1.75. ai03 KiCad footprint, origin = switch centre, x right, y down (KiCad: negative y = upward on the drawing). Same layout as Cherry's grid drawing (switch pins upper, LED pins lower)."
+      },
+      "pcbPegDiameterMm": {
+       "value": 1.7,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "cherry-mx-catalogue",
+       "tol": "+/-0.05",
+       "quote": "Ø 0.067 ± 0.002",
+       "note": "'Keyswitch with fixation pins' only: hole for the two plastic PCB pegs. 0.067 in = 1.70 mm."
+      },
+      "led": {
+       "value": [
+        [
+         -1.27,
+         5.08
+        ],
+        [
+         1.27,
+         5.08
+        ]
+       ],
+       "unit": "mm",
+       "basis": "standard",
+       "source": "ai03-mxonly-1u",
+       "quote": "(pad 3 thru_hole circle (at -1.27 5.08) (size 1.905 1.905) (drill 1.04) ...) (pad 4 thru_hole rect (at 1.27 5.08) ...)",
+       "note": "LED holes, drill 1.04. ai03 KiCad footprint, origin = switch centre, x right, y down (KiCad: negative y = upward on the drawing). Same layout as Cherry's grid drawing (switch pins upper, LED pins lower)."
+      },
+      "ledDiameterMm": {
+       "value": 1.0,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "cherry-mx-catalogue",
+       "tol": "+/-0.1",
+       "quote": "Ø 0.039 ± 0.004",
+       "note": "LED / diode lead holes (1-Pole w/LED, w/Diode). 0.039 in = 0.99 mm."
+      }
+     }
+    },
+    "keycapMount": {
+     "capSkirtBottomAbovePcbTopMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "no consistent source: Cherry's old keycap drawing gives 0.43 in from cap bottom to PCB underside, which the research flagged as inconsistent with the housing drawing; defaults.builds uses a derived lower bound"
+     }
+    }
+   },
+   "materials": [
+    {
+     "text": "Housing: thermoplastics (min. UL 94 HB); spring: stainless steel",
+     "source": "cherry-mx-red-2015"
+    },
+    {
+     "text": "Contacts: gold alloy (AuAg 10); plate: 'metal frame' (metal not specified)",
+     "source": "cherry-mx-catalogue"
+    }
+   ],
+   "stack": [
+    {
+     "kind": "pcb",
+     "zTopMm": {
+      "value": 0,
+      "unit": "mm",
+      "basis": "derived",
+      "from": [],
+      "note": "z = 0 is the PCB's top face"
+     },
+     "thicknessRef": "switch.pcb.thicknessMm"
+    },
+    {
+     "kind": "switch-layer",
+     "part": "bottom housing",
+     "zBottomMm": {
+      "value": 0,
+      "unit": "mm",
+      "basis": "derived",
+      "from": [
+       "switch.housing.belowPlateMm",
+       "switch.plate.plateTopAbovePcbTopMm"
+      ],
+      "note": "the bottom housing sits on the PCB top (Cherry: flange underside to housing bottom 5.0 = plate top to PCB top 5.0)"
+     }
+    },
+    {
+     "kind": "plate",
+     "zTopMm": {
+      "value": 5.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-catalogue",
+      "tol": "+0.3/0",
+      "quote": "0.197 +0.012",
+      "note": "Mounting Options, 'Metal Frame (without pins)': distance from top of metal frame to top of PCB, 0.197 in = 5.0 mm, +0.012 in = +0.3 mm."
+     },
+     "thicknessRef": "switch.plate.thicknessMm"
+    },
+    {
+     "kind": "switch-layer",
+     "part": "top housing top",
+     "zMm": {
+      "value": 11.6,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-catalogue",
+      "quote": "0.46 (11.6)",
+      "note": "Cherry MX catalogue drawing 'MX Desktop Profile', 'Dimensions: Inches (mm)'; side view, from top of top housing to bottom face of bottom housing (excl. stem and pins)."
+     }
+    },
+    {
+     "kind": "switch-layer",
+     "part": "stem top at rest",
+     "zMm": {
+      "value": 15.2,
+      "unit": "mm",
+      "basis": "derived",
+      "from": [
+       "switch.housing.heightMm",
+       "switch.stem.aboveHousingMm"
+      ],
+      "note": "11.6 housing + 3.6 stem"
+     }
+    }
+   ],
+   "capOff": {
+    "visible": [
+     "stem",
+     "top-housing",
+     "plate"
+    ],
+    "description": "A cross stem rising from the middle of the top housing; the housing's top face and its four corner latches sit on the plate. Stem colour and housing colours are per model (switch.stemColour, housingTopColour). A clear top housing shows the LED or SMD light below.",
+    "source": "cherry-mx-catalogue"
+   },
+   "switchOff": {
+    "description": "An empty 14 mm square plate cutout; through it the PCB with its holes (soldered boards: two pin holes with solder, the 4 mm centre hole) or the hot-swap socket's contacts (hot-swap boards).",
+    "source": "ai03-mxonly-1u-hotswap"
+   },
+   "fallbackBuild": "mx-plate-pcb"
+  },
+  "gateron-ks-9": {
+   "name": "Gateron KS-9 (G Pro 3.0), MX clone",
+   "family": "mx",
+   "kind": "discrete-switch",
+   "variantOf": "cherry-mx",
+   "differs": "Top housing 15.9 x 15.7 (Cherry 15.6 x 15.6); same 11.6 height, 5.0 below plate and pin layout.",
+   "switch": {
+    "housing": {
+     "topOutlineMm": {
+      "w": {
+       "value": 15.9,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "gateron-ks9-g-pro-black",
+       "quote": "15.90",
+       "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm. Top view horizontal."
+      },
+      "d": {
+       "value": 15.7,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "gateron-ks9-g-pro-black",
+       "quote": "15.70",
+       "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm. Top view vertical."
+      }
+     },
+     "bottomOutlineMm": {
+      "w": {
+       "value": 14.0,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "gateron-ks9-g-pro-black",
+       "tol": "+/-0.05",
+       "quote": "14.00±0.05",
+       "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm. Bottom housing width (fits 14 mm cutout); width over plate clips '14.90'; other side '12.65', '1.00'."
+      },
+      "d": {
+       "value": null,
+       "unit": "mm",
+       "basis": "unknown",
+       "gap": "not read"
+      }
+     },
+     "heightMm": {
+      "value": 11.6,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks9-g-pro-black",
+      "quote": "11.60",
+      "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm. Same as Cherry."
+     },
+     "belowPlateMm": {
+      "value": 5.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks9-g-pro-black",
+      "quote": "5.00",
+      "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm. Flange underside to housing bottom."
+     },
+     "centrePost": {
+      "diameterMm": {
+       "value": 3.85,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "gateron-ks9-g-pro-black",
+       "quote": "ø3.85",
+       "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm."
+      },
+      "belowHousingMm": {
+       "value": 2.7,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "gateron-ks9-g-pro-black",
+       "quote": "2.70",
+       "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm. Housing bottom to tip of centre post."
+      }
+     }
+    },
+    "stem": {
+     "shape": "cross",
+     "crossWidthMm": {
+      "value": 4.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks9-g-pro-black",
+      "tol": "+0.05/-0.1",
+      "quote": "4.00+0.05/-0.1",
+      "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm. Both cross dimensions."
+     },
+     "armWidthThinMm": {
+      "value": 1.1,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks9-g-pro-black",
+      "tol": "+/-0.04",
+      "quote": "1.10±0.04",
+      "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm. Thickness of the arm that runs along the axis through the LED window / switch pins (N-S in Cherry terms). Matches deskthority 'N and S arms 1.05-1.10'."
+     },
+     "armWidthThickMm": {
+      "value": 1.3,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks9-g-pro-black",
+      "tol": "+/-0.04",
+      "quote": "1.30±0.04",
+      "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm. Thickness of the perpendicular (E-W) arm. Matches deskthority 'E and W arms 1.25-1.30'."
+     }
+    },
+    "travel": {
+     "totalMm": {
+      "value": 4.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks9-g-pro-black",
+      "tol": "max",
+      "quote": "8.Total travel: 4.0mm Max.",
+      "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm."
+     },
+     "preTravelMm": {
+      "value": 2.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks9-g-pro-black",
+      "tol": "+/-0.6",
+      "quote": "7.Pretravel: 2.0±0.6mm.",
+      "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm. 'Operation Force: 60±15gf', 'Total travel: 4.0mm Max'."
+     },
+     "operatingForce": {
+      "value": 60,
+      "unit": "gf",
+      "basis": "datasheet",
+      "source": "gateron-ks9-g-pro-black",
+      "tol": "+/-15",
+      "quote": "6.Operation Force: 60±15gf.",
+      "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm."
+     }
+    },
+    "pcb": {
+     "centrePostDiameterMm": {
+      "value": 4.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks9-g-pro-black",
+      "tol": "+/-0.1",
+      "quote": "ø4.0±0.10 ( the diameter of the central column through the hole)",
+      "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm."
+     },
+     "switchPinDiameterMm": {
+      "value": 1.5,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks9-g-pro-black",
+      "tol": "+/-0.05",
+      "quote": "ø1.50±0.05 ( the diameter of hardware pin through the hole)",
+      "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm."
+     },
+     "pcbPegDiameterMm": {
+      "value": 1.7,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks9-g-pro-black",
+      "tol": "+/-0.05",
+      "quote": "ø1.70±0.05 (the diameter of lower cover column through hole)",
+      "note": "Gateron drawing KS-9 SERIES G Black Pro3.0, unit mm. Layout grid '1.27'; positions match Cherry/ai03."
+     }
+    }
+   },
+   "materials": [
+    {
+     "text": "Case thermoplastics (white); cover thermoplastics (transparent); stem thermoplastics; spring stainless steel; contacts Au alloy",
+     "source": "gateron-ks9-g-pro-black"
+    }
+   ],
+   "fallbackBuild": "mx-plate-pcb"
+  },
+  "gateron-ks-3": {
+   "name": "Gateron KS-3 (Quinn), MX clone",
+   "family": "mx",
+   "kind": "discrete-switch",
+   "variantOf": "cherry-mx",
+   "differs": "Top housing 15.3 square; Quinn's travel is shortened to 3.4 mm.",
+   "switch": {
+    "housing": {
+     "topOutlineMm": {
+      "w": {
+       "value": 15.3,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "gateron-ks3-quinn",
+       "quote": "15.30",
+       "note": "Gateron drawing KS-3 SERIES (Quinn Switch), unit mm. Top view, both directions 15.30."
+      },
+      "d": {
+       "value": 15.3,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "gateron-ks3-quinn",
+       "quote": "15.30",
+       "note": "Gateron drawing KS-3 SERIES (Quinn Switch), unit mm. Top view, both directions 15.30."
+      }
+     },
+     "bottomOutlineMm": {
+      "w": {
+       "value": 14.0,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "gateron-ks3-quinn",
+       "tol": "+/-0.05",
+       "quote": "14.00±0.05",
+       "note": "Gateron drawing KS-3 SERIES (Quinn Switch), unit mm. Over clips '14.90'; centre post 'ø3.85'."
+      },
+      "d": {
+       "value": null,
+       "unit": "mm",
+       "basis": "unknown",
+       "gap": "not read"
+      }
+     },
+     "heightMm": {
+      "value": 11.6,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks3-quinn",
+      "quote": "11.60",
+      "note": "Gateron drawing KS-3 SERIES (Quinn Switch), unit mm."
+     },
+     "belowPlateMm": {
+      "value": 5.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks3-quinn",
+      "quote": "5.00",
+      "note": "Gateron drawing KS-3 SERIES (Quinn Switch), unit mm."
+     },
+     "centrePost": {
+      "belowHousingMm": {
+       "value": 2.8,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "gateron-ks3-quinn",
+       "quote": "2.80",
+       "note": "Gateron drawing KS-3 SERIES (Quinn Switch), unit mm."
+      }
+     }
+    },
+    "stem": {
+     "shape": "cross",
+     "armWidthThinMm": {
+      "value": 1.1,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks3-quinn",
+      "tol": "+/-0.04",
+      "quote": "1.10±0.04",
+      "note": "Gateron drawing KS-3 SERIES (Quinn Switch), unit mm. Arm along the axis through the LED window (drawn at left of top view)."
+     },
+     "armWidthThickMm": {
+      "value": 1.3,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks3-quinn",
+      "tol": "+/-0.04",
+      "quote": "1.30±0.04",
+      "note": "Gateron drawing KS-3 SERIES (Quinn Switch), unit mm. Perpendicular arm. Cross '4.00 +0.05/-0.10'."
+     }
+    },
+    "travel": {
+     "totalMm": {
+      "value": 3.4,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks3-quinn",
+      "tol": "max",
+      "quote": "8.Total travel: 3.4mm Max",
+      "note": "Gateron drawing KS-3 SERIES (Quinn Switch), unit mm. Quinn variant only (shortened travel); 'Pretravel: 2.0±0.6mm', 'Operation Force: 59±15gf'."
+     }
+    }
+   },
+   "fallbackBuild": "mx-plate-pcb"
+  },
+  "kailh-box": {
+   "name": "Kailh BOX",
+   "family": "mx",
+   "kind": "discrete-switch",
+   "variantOf": "cherry-mx",
+   "differs": "Housing 15.6 x 13.9, 0.4 mm lower (11.2); stem 3.8 above the housing, a cross in a box; travel 3.6.",
+   "switch": {
+    "housing": {
+     "topOutlineMm": {
+      "w": {
+       "value": 15.6,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-box-red",
+       "quote": "15.60",
+       "note": "Kailh CPG1511F01S04 (BOX Red) spec KH-PS1612-14 'Profile Dimensions', unit mm."
+      },
+      "d": {
+       "value": 13.9,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-box-red",
+       "quote": "13.90",
+       "note": "Kailh CPG1511F01S04 (BOX Red) spec KH-PS1612-14 'Profile Dimensions', unit mm. Top view vertical dimension."
+      }
+     },
+     "bottomOutlineMm": {
+      "w": {
+       "value": 13.95,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-box-red",
+       "tol": "+/-0.05",
+       "quote": "13.95±0.05",
+       "note": "Kailh CPG1511F01S04 (BOX Red) spec KH-PS1612-14 'Profile Dimensions', unit mm. Over clips '14.87±0.5'."
+      },
+      "d": {
+       "value": null,
+       "unit": "mm",
+       "basis": "unknown",
+       "gap": "not read"
+      }
+     },
+     "heightMm": {
+      "value": 11.2,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-box-red",
+      "quote": "11.20",
+      "note": "Kailh CPG1511F01S04 (BOX Red) spec KH-PS1612-14 'Profile Dimensions', unit mm. 0.4 mm lower than Cherry's 11.6."
+     },
+     "belowPlateMm": {
+      "value": 5.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-box-red",
+      "quote": "5.00",
+      "note": "Kailh CPG1511F01S04 (BOX Red) spec KH-PS1612-14 'Profile Dimensions', unit mm."
+     },
+     "centrePost": {
+      "diameterMm": {
+       "value": 3.85,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-box-red",
+       "tol": "+0/-0.1",
+       "quote": "ø3.85-0.1/0",
+       "note": "Kailh CPG1511F01S04 (BOX Red) spec KH-PS1612-14 'Profile Dimensions', unit mm."
+      },
+      "belowHousingMm": {
+       "value": 1.4,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-box-red",
+       "quote": "1.40",
+       "note": "Kailh CPG1511F01S04 (BOX Red) spec KH-PS1612-14 'Profile Dimensions', unit mm. Housing bottom to centre-post tip (drawing)."
+      }
+     }
+    },
+    "stem": {
+     "shape": "box-cross",
+     "aboveHousingMm": {
+      "value": 3.8,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-box-red",
+      "quote": "3.80",
+      "note": "Kailh CPG1511F01S04 (BOX Red) spec KH-PS1612-14 'Profile Dimensions', unit mm. BOX stem (cross inside a square box) top above housing; Cherry 3.6."
+     },
+     "boxOutlineMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "the box around the cross is not dimensioned in the opened drawing"
+     }
+    },
+    "travel": {
+     "totalMm": {
+      "value": 3.6,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-box-red",
+      "tol": "+/-0.3",
+      "quote": "TT(总行程) mm 3.60±0.3",
+      "note": "Kailh CPG1511F01S04 (BOX Red) spec KH-PS1612-14 'Profile Dimensions', unit mm."
+     },
+     "preTravelMm": {
+      "value": 1.8,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-box-red",
+      "tol": "+/-0.3",
+      "quote": "PT(导通行程) mm 1.80±0.3",
+      "note": "Kailh CPG1511F01S04 (BOX Red) spec KH-PS1612-14 'Profile Dimensions', unit mm. Over-travel 'OT(过行程) mm 1.30 Min.'"
+     }
+    },
+    "pcb": {
+     "thicknessMm": {
+      "value": 1.6,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-box-red",
+      "quote": "(PWB: T=1.6mm)",
+      "note": "Kailh BOX Red spec: test board thickness used in life/solder tests."
+     }
+    }
+   },
+   "capOff": {
+    "visible": [
+     "stem",
+     "top-housing",
+     "plate"
+    ],
+    "description": "An MX cross inside a square box wall on the stem; otherwise as cherry-mx.",
+    "source": "kailh-box-red"
+   },
+   "fallbackBuild": "mx-plate-pcb"
+  },
+  "akko-cs": {
+   "name": "Akko CS",
+   "family": "mx",
+   "kind": "discrete-switch",
+   "variantOf": "cherry-mx",
+   "differs": "Only travel figures from a retailer listing; geometry assumed as cherry-mx (fallbackBuild).",
+   "switch": {
+    "housing": {
+     "heightMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "no Akko drawing found"
+     }
+    },
+    "travel": {
+     "totalMm": {
+      "value": 4.0,
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "ecommerce-datablitz-com-ph-products-akko-cs-45pcs-snow-blue",
+      "tol": "+0/-0.5",
+      "quote": "4.0 - 0.5mm",
+      "note": "Retailer listing, Akko CS Snow Blue Gray 5-pin: Total travel. Pre-travel '1.9 ± 0.3mm', operating force '43gf ± 5gf', end force '50gf ±5gf'."
+     },
+     "preTravelMm": {
+      "value": 1.9,
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "ecommerce-datablitz-com-ph-products-akko-cs-45pcs-snow-blue",
+      "tol": "+/-0.3",
+      "quote": "1.9 ± 0.3mm",
+      "note": "Retailer listing."
+     }
+    }
+   },
+   "fallbackBuild": "mx-plate-pcb"
+  },
+  "gateron-magnetic-jade": {
+   "name": "Gateron Magnetic Jade (KS-20T), hall-effect",
+   "family": "hall-effect",
+   "kind": "discrete-switch",
+   "variantOf": "cherry-mx",
+   "differs": "No metal pins and no centre post: two plastic pegs; a magnet in the stem over a Hall sensor on the PCB. Housing 11.1 tall, travel 3.5.",
+   "switch": {
+    "housing": {
+     "topOutlineMm": {
+      "w": {
+       "value": 15.4,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "gateron-ks20-magnetic-jade",
+       "quote": "15.40",
+       "note": "Gateron drawing KS-20T SERIES Magnetic Jade KS-20TF10B045NW-Y89, unit mm."
+      },
+      "d": {
+       "value": 15.1,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "gateron-ks20-magnetic-jade",
+       "quote": "15.10",
+       "note": "Gateron drawing KS-20T SERIES Magnetic Jade KS-20TF10B045NW-Y89, unit mm."
+      }
+     },
+     "bottomOutlineMm": {
+      "w": {
+       "value": 13.97,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "gateron-ks20-magnetic-jade",
+       "tol": "+/-0.05",
+       "quote": "13.97±0.05",
+       "note": "Gateron drawing KS-20T SERIES Magnetic Jade KS-20TF10B045NW-Y89, unit mm. Over clips '15.00±0.5' / '14.70±0.5'."
+      },
+      "d": {
+       "value": null,
+       "unit": "mm",
+       "basis": "unknown",
+       "gap": "not read"
+      }
+     },
+     "heightMm": {
+      "value": 11.1,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks20-magnetic-jade",
+      "quote": "11.10",
+      "note": "Gateron drawing KS-20T SERIES Magnetic Jade KS-20TF10B045NW-Y89, unit mm. 0.5 mm lower than Cherry."
+     },
+     "belowPlateMm": {
+      "value": 5.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks20-magnetic-jade",
+      "tol": "+/-0.05",
+      "quote": "5.00±0.05",
+      "note": "Gateron drawing KS-20T SERIES Magnetic Jade KS-20TF10B045NW-Y89, unit mm."
+     },
+     "pegBelowHousingMm": {
+      "value": 2.7,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks20-magnetic-jade",
+      "tol": "+/-0.1",
+      "quote": "2.70±0.1",
+      "note": "Gateron drawing KS-20T SERIES Magnetic Jade KS-20TF10B045NW-Y89, unit mm. Housing bottom to tip of the plastic PCB pegs. No centre post and no metal pins drawn."
+     }
+    },
+    "stem": {
+     "shape": "cross",
+     "cross": {
+      "value": [
+       4.0,
+       1.1,
+       1.3
+      ],
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks20-magnetic-jade",
+      "tol": "4.00±0.05; ±0.04",
+      "quote": "4.00±0.05 / 1.10±0.04 / 1.30±0.04",
+      "note": "Gateron drawing KS-20T SERIES Magnetic Jade KS-20TF10B045NW-Y89, unit mm. Cross width / thin arm / thick arm, same as KS-3/KS-9."
+     },
+     "aboveHousingMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "drawing labels it 'T.T.' with no number"
+     }
+    },
+    "travel": {
+     "totalMm": {
+      "value": 3.5,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks20-magnetic-jade",
+      "tol": "+/-0.2",
+      "quote": "Total travel: 3.5±0.2mm",
+      "note": "Gateron drawing KS-20T SERIES Magnetic Jade KS-20TF10B045NW-Y89, unit mm."
+     },
+     "initialForce": {
+      "value": 30,
+      "unit": "gf",
+      "basis": "datasheet",
+      "source": "gateron-ks20-magnetic-jade",
+      "tol": "+/-10",
+      "quote": "Initial Force: 30±10gf",
+      "note": "Gateron drawing KS-20T SERIES Magnetic Jade KS-20TF10B045NW-Y89, unit mm."
+     }
+    },
+    "pcb": {
+     "pcbPegDiameterMm": {
+      "value": 1.7,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "gateron-ks20-magnetic-jade",
+      "tol": "+/-0.05",
+      "quote": "Hole ø1.70±0.05 ; Pad 0.8*0.8",
+      "note": "Gateron drawing KS-20T SERIES Magnetic Jade KS-20TF10B045NW-Y89, unit mm. 'Layout of PCB' shows only the two peg holes on the 1.27 grid at the peg positions plus 0.8x0.8 pads; no centre-post hole, no switch-pin holes."
+     },
+     "sensor": {
+      "text": "A Hall sensor on the PCB under the switch centre; the magnet sits in the stem, N pole down. No metal pins, no centre post.",
+      "source": "gateron-ks20-magnetic-jade"
+     }
+    }
+   },
+   "fallbackBuild": "mx-plate-pcb"
+  },
+  "wooting-lekker": {
+   "name": "Wooting Lekker L60 v2, hall-effect",
+   "family": "hall-effect",
+   "kind": "discrete-switch",
+   "variantOf": "cherry-mx",
+   "differs": "Hall-effect; 4 mm travel, actuation adjustable 0.1-4.0 mm; no metal pins; geometry assumed as cherry-mx.",
+   "switch": {
+    "housing": {
+     "heightMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "no drawing found"
+     }
+    },
+    "stem": {
+     "shape": "cross"
+    },
+    "travel": {
+     "totalMm": {
+      "value": 4.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "checkout-eu-wooting-io-products-wooting-two-he-full-size-ana",
+      "quote": "Total travel distance: 0.0 - 4.0mm",
+      "note": "Wooting Two HE spec table, Lekker Linear60. L60 V2 page: 'Smooth, consistent 4mm travel', 'Medium linear switch (40-60 gf)'."
+     },
+     "actuationRangeMm": {
+      "value": [
+       0.1,
+       4.0
+      ],
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "checkout-eu-wooting-io-products-wooting-two-he-full-size-ana",
+      "quote": "Actuation point: 0.1 - 4.0mm",
+      "note": "Lekker Linear60 (V1 table). 'Keycap stem: MX (cross)'."
+     },
+     "force": {
+      "value": [
+       40,
+       60
+      ],
+      "unit": "gf",
+      "basis": "datasheet",
+      "source": "wooting-io-product-lekker-switch-l60-v2",
+      "quote": "Medium linear switch (40-60 gf)",
+      "note": "L60 V2."
+     }
+    }
+   },
+   "materials": [
+    {
+     "text": "Non-magnetic steel spring, nylon bottom housing, PC transparent top housing, POM stem; no metal pins",
+     "source": "wooting-io-product-lekker-switch-l60-v2"
+    }
+   ],
+   "fallbackBuild": "mx-plate-pcb"
+  },
+  "gateron-optical": {
+   "name": "Optical MX-style (Gateron KS-15 optical)",
+   "family": "optical",
+   "kind": "discrete-switch",
+   "variantOf": "cherry-mx",
+   "differs": "A light gate on the PCB instead of metal contacts; geometry assumed as cherry-mx.",
+   "switch": {
+    "housing": {
+     "heightMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "no drawing found"
+     }
+    },
+    "travel": {
+     "totalMm": {
+      "value": 4.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "www-gateron-com-products-gateron-ks-15-optical-switch-set",
+      "tol": "max",
+      "quote": "Red: 45±15 gf, 2.0±0.6 mm, 4.0 max, Linear",
+      "note": "Product page table (Force / Pre-travel / Total travel). Yellow/Silver: '1.0±0.4 mm', '3.2 max'."
+     },
+     "preTravelMm": {
+      "value": 2.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "www-gateron-com-products-gateron-ks-15-optical-switch-set",
+      "tol": "+/-0.6",
+      "quote": "2.0±0.6 mm",
+      "note": "Red/White/Black/Brown; Blue '2.3±0.6 mm'; Yellow/Silver '1.0±0.4 mm'."
+     }
+    },
+    "pcb": {
+     "sensor": {
+      "text": "The light source and light sensor are not part of the switch; they sit on the PCB below.",
+      "source": "deskthority-net-wiki-gateron-ks-15-series"
+     }
+    }
+   },
+   "materials": [
+    {
+     "text": "Stem POM; top housing PC transparent; bottom housing nylon black; spring steel",
+     "source": "www-gateron-com-products-gateron-ks-15-optical-switch-set"
+    }
+   ],
+   "fallbackBuild": "mx-plate-pcb"
+  },
+  "razer-analog-optical": {
+   "name": "Razer Analog Optical (Gen-2)",
+   "family": "optical",
+   "kind": "discrete-switch",
+   "variantOf": "cherry-mx",
+   "differs": "Analog optical; only the actuation range is published.",
+   "switch": {
+    "travel": {
+     "actuationRangeMm": {
+      "value": [
+       0.1,
+       4.0
+      ],
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "www-razer-com-newsroom-product-news-razer-analog-optical-swi",
+      "quote": "fully-adjustable actuation throughout the entire key travel of 0.1mm – 4.0mm",
+      "note": "Razer Analog Optical Gen-2."
+     },
+     "totalMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "Razer gives only the actuation range"
+     }
+    }
+   },
+   "fallbackBuild": "mx-plate-pcb"
+  },
+  "cherry-mx-low-profile": {
+   "name": "Cherry MX Low Profile",
+   "family": "low-profile-mx",
+   "kind": "discrete-switch",
+   "switch": {
+    "housing": {
+     "totalHeightMm": {
+      "value": 11.9,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "www-cherry-de-en-us-products-switches-mx-low-profile",
+      "quote": "With a height of just 11.9 mm, the MX LOW PROFILE switches are about 35% thinner than standard MX switches.",
+      "note": "Overall switch height; the page does not say whether pins are included."
+     },
+     "footprintOutlineMm": {
+      "value": 13.9,
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "raw-githubusercontent-com-keebio-keebio-parts-pretty-1486bef",
+      "quote": "(fp_line (start 6.95 6.95) (end -6.95 6.95) (layer Cmts.User) (width 0.1524))",
+      "note": "KiCad coordinates in mm, origin = switch centre, x right, y down (KiCad y down), viewed from the top (component side). Cmts.User square +/-6.95 (13.9 mm); the file does not say if it is the plate cutout or the body. Also Eco2.User +/-7.5 (15 mm) and Dwgs.User +/-9 x +/-8.5."
+     }
+    },
+    "stem": {
+     "shape": "cross",
+     "note": "no stem drawing found"
+    },
+    "travel": {
+     "totalMm": {
+      "value": 3.2,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-lp-red",
+      "tol": "+/-0.25",
+      "quote": "Actuator travel:             3.2 ± 0.25 mm",
+      "note": "MX1B-L2NA (Red)."
+     },
+     "preTravelMm": {
+      "value": 1.2,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-lp-red",
+      "tol": "+/-0.3",
+      "quote": "Pretravel:                   1.2 ± 0.3 mm",
+      "note": "MX1B-L2NA (Red). Speed variant: 1.0±0.3 mm per deskthority."
+     },
+     "actuationForce": {
+      "value": 45,
+      "unit": "cN",
+      "basis": "datasheet",
+      "source": "cherry-mx-lp-red",
+      "tol": "+/-15",
+      "quote": "Actuation force:             45 ± 15 cN"
+     }
+    },
+    "plate": {
+     "cutoutMm": {
+      "w": {
+       "value": 14,
+       "unit": "mm",
+       "basis": "secondary",
+       "source": "deskthority-net-wiki-cherry-mx-low-profile",
+       "quote": "does however fit a 14×14 mm plate hole, at a different height over the PCB",
+       "note": "Square 14 x 14. Deskthority: 'Plate mount'; 'not pin-compatible with Cherry MX'."
+      },
+      "d": {
+       "value": 14,
+       "unit": "mm",
+       "basis": "secondary",
+       "source": "deskthority-net-wiki-cherry-mx-low-profile",
+       "quote": "does however fit a 14×14 mm plate hole, at a different height over the PCB",
+       "note": "Square 14 x 14. Deskthority: 'Plate mount'; 'not pin-compatible with Cherry MX'."
+      }
+     }
+    },
+    "pcb": {
+     "holes": {
+      "pin1": {
+       "value": [
+        0,
+        6.05
+       ],
+       "unit": "mm",
+       "basis": "secondary",
+       "source": "raw-githubusercontent-com-keebio-keebio-parts-pretty-1486bef",
+       "quote": "(pad 1 thru_hole circle (at 0 6.05 180) (size 2.25 2.25) (drill 1.47) (layers *.Cu *.Mask))",
+       "note": "KiCad coordinates in mm, origin = switch centre, x right, y down (KiCad y down), viewed from the top (component side). "
+      },
+      "pin2": {
+       "value": [
+        4.13,
+        3.3
+       ],
+       "unit": "mm",
+       "basis": "secondary",
+       "source": "raw-githubusercontent-com-keebio-keebio-parts-pretty-1486bef",
+       "quote": "(pad 2 thru_hole circle (at 4.13 3.3 41.9) (size 2.25 2.25) (drill 1.47) (layers *.Cu *.Mask))",
+       "note": "KiCad coordinates in mm, origin = switch centre, x right, y down (KiCad y down), viewed from the top (component side). "
+      },
+      "post": {
+       "value": [
+        0,
+        3.7
+       ],
+       "unit": "mm",
+       "basis": "secondary",
+       "source": "raw-githubusercontent-com-keebio-keebio-parts-pretty-1486bef",
+       "quote": "(pad \"\" np_thru_hole circle (at 0 3.7 180) (size 2.3 2.3) (drill 2.3) (layers *.Cu *.Mask))",
+       "note": "KiCad coordinates in mm, origin = switch centre, x right, y down (KiCad y down), viewed from the top (component side). Non-plated ø2.3 hole, presumably a locating post."
+      },
+      "centreDiameterMm": {
+       "value": 6.25,
+       "unit": "mm",
+       "basis": "secondary",
+       "source": "raw-githubusercontent-com-keebio-keebio-parts-pretty-1486bef",
+       "quote": "(pad \"\" np_thru_hole circle (at 0 0 180) (size 6.25 6.25) (drill 6.25) (layers *.Cu *.Mask))",
+       "note": "KiCad coordinates in mm, origin = switch centre, x right, y down (KiCad y down), viewed from the top (component side). Keebio footprint (tedit 5B8593EA); deskthority says Cherry sent the footprint datasheet by email only."
+      }
+     }
+    }
+   },
+   "capOff": {
+    "visible": [
+     "stem",
+     "top-housing"
+    ],
+    "description": "A low cross stem on a low housing; no dimensions found.",
+    "source": "deskthority-net-wiki-cherry-mx-low-profile"
+   },
+   "fallbackBuild": "choc-v1-plate-pcb"
+  },
+  "cherry-mx-ultra-low-profile": {
+   "name": "Cherry MX Ultra Low Profile",
+   "family": "low-profile-mx",
+   "kind": "discrete-switch",
+   "switch": {
+    "housing": {
+     "totalHeightMm": {
+      "value": 3.5,
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "deskthority-net-wiki-cherry-mx-ultra-low-profile",
+      "quote": "The height is 3.5 mm, not including thicknesses of keycap and PCB.",
+      "note": "No Cherry datasheet with a drawing found."
+     }
+    },
+    "travel": {
+     "totalMm": {
+      "value": 1.8,
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "deskthority-net-wiki-cherry-mx-ultra-low-profile",
+      "quote": "Total travel: 1.8 mm"
+     },
+     "preTravelMm": {
+      "value": 0.8,
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "deskthority-net-wiki-cherry-mx-ultra-low-profile",
+      "quote": "Pretravel: 0.8 mm"
+     }
+    }
+   },
+   "capOff": {
+    "sameAs": "scissor",
+    "note": "no drawing found: drawn as the switch of its fallback build (assumed)"
+   },
+   "fallbackBuild": "scissor-membrane"
+  },
+  "kailh-choc-v1": {
+   "name": "Kailh Choc v1 (PG1350)",
+   "family": "choc-v1",
+   "kind": "discrete-switch",
+   "mount": [
+    "plate",
+    "pcb"
+   ],
+   "switch": {
+    "housing": {
+     "topOutlineMm": {
+      "w": {
+       "value": 15.0,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v1-drawing",
+       "quote": "drawing label '15.00' (top view, both axes)",
+       "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Outer size of the top housing/flange, square 15.00 x 15.00."
+      },
+      "d": {
+       "value": 15.0,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v1-drawing",
+       "quote": "drawing label '15.00' (top view, both axes)",
+       "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Outer size of the top housing/flange, square 15.00 x 15.00."
+      }
+     },
+     "bottomOutlineMm": {
+      "w": {
+       "value": 13.8,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v1-drawing",
+       "quote": "drawing label '13.80' (top view and bottom view, both axes)",
+       "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Bottom housing (the part that goes through the plate) is 13.80 x 13.80; this is the body that fits the plate cutout. Datasheet gives no explicit plate-cutout value."
+      },
+      "d": {
+       "value": 13.8,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v1-drawing",
+       "quote": "drawing label '13.80' (top view and bottom view, both axes)",
+       "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Bottom housing (the part that goes through the plate) is 13.80 x 13.80; this is the body that fits the plate cutout. Datasheet gives no explicit plate-cutout value."
+      }
+     },
+     "heightMm": {
+      "value": 5.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v1-drawing",
+      "quote": "drawing label '5.00' (side view, top row '0.50 5.00 3.00')",
+      "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Side view is drawn rotated 90 deg (stem to the left, pins to the right). Meaning of this label is my reading of the extension lines; checked by scale: 5.00 label spans 100 px at 2"
+     },
+     "abovePlateMm": {
+      "value": 5.8,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v1-drawing",
+      "quote": "drawing label '5.80' (side view)",
+      "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Side view is drawn rotated 90 deg (stem to the left, pins to the right). Meaning of this label is my reading of the extension lines; checked by scale: 5.00 label spans 100 px at 2"
+     },
+     "belowPlateMm": {
+      "value": 2.2,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v1-drawing",
+      "quote": "drawing label '2.20' (side view, lower-right)",
+      "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Side view is drawn rotated 90 deg (stem to the left, pins to the right). Meaning of this label is my reading of the extension lines; checked by scale: 5.00 label spans 100 px at 2"
+     },
+     "flangeThicknessMm": {
+      "value": 0.8,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v1-drawing",
+      "quote": "drawing label '0.80' (side view, lower-right)",
+      "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Side view is drawn rotated 90 deg (stem to the left, pins to the right). Meaning of this label is my reading of the extension lines; checked by scale: 5.00 label spans 100 px at 2"
+     },
+     "plateRetentionGapMm": {
+      "value": 1.3,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v1-drawing",
+      "quote": "drawing label '1.30' (side view, lower-right)",
+      "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Side view is drawn rotated 90 deg (stem to the left, pins to the right). Meaning of this label is my reading of the extension lines; checked by scale: 5.00 label spans 100 px at 2"
+     },
+     "pinLengthMm": {
+      "value": 3.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v1-drawing",
+      "quote": "drawing label '3.00' (side view, top row right)",
+      "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Side view is drawn rotated 90 deg (stem to the left, pins to the right). Meaning of this label is my reading of the extension lines; checked by scale: 5.00 label spans 100 px at 2"
+     },
+     "totalHeightMm": {
+      "value": 8.0,
+      "unit": "mm",
+      "basis": "derived",
+      "source": "kailh-choc-v1-drawing",
+      "quote": "5.80 + 2.20 (also 3.00 + 5.00)",
+      "note": "Derived: stem top to housing bottom (PCB top) at rest = height.above-plate 5.80 + height.below-plate 2.20; inputs from the same drawing. Excludes pins.",
+      "from": [
+       "housing.abovePlateMm",
+       "housing.belowPlateMm"
+      ]
+     },
+     "centrePost": {
+      "diameterMm": {
+       "value": 3.2,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v1-drawing",
+       "quote": "drawing label 'ø3.20' (bottom view)",
+       "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Centre locating post under the switch."
+      }
+     },
+     "sidePosts": {
+      "diameterMm": {
+       "value": 1.8,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v1-drawing",
+       "quote": "drawing label '2-ø1.80' (bottom view)",
+       "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Two plastic side posts under the switch."
+      },
+      "spacingMm": {
+       "value": 11.0,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v1-drawing",
+       "quote": "drawing label '11.00' (bottom view and PCB layout)",
+       "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Centre-to-centre of the two side posts (so +/-5.50 from switch centre)."
+      }
+     }
+    },
+    "stem": {
+     "shape": "twin-prong",
+     "aboveHousingMm": {
+      "value": 3.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v1-drawing",
+      "quote": "drawing label '3.00' (side view, lower-left, first of '3.00 / 5.80')",
+      "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Side view is drawn rotated 90 deg (stem to the left, pins to the right). Meaning of this label is my reading of the extension lines; checked by scale: 5.00 label spans 100 px at 2"
+     },
+     "prongWidthMm": {
+      "value": 3.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v1-drawing",
+      "quote": "drawing label '2-3.00' (top view)",
+      "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Two stem prongs ('2-' = two features), each 3.00 mm long along x."
+     },
+     "prongThicknessMm": {
+      "value": 1.2,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v1-drawing",
+      "quote": "drawing label '2-1.20' (top view)",
+      "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Two stem prongs, each 1.20 mm thick along y."
+     },
+     "prongPitchMm": {
+      "value": 5.7,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v1-drawing",
+      "quote": "drawing label '5.70' (top view)",
+      "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Distance between the two prongs. By scale it is centre-to-centre (prong centres ~115 px apart at 20.7 px/mm), so inner gap ~4.5, outer ~6.9 (these are not sourced numbers)."
+     }
+    },
+    "travel": {
+     "totalMm": {
+      "value": 3.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v1-drawing",
+      "tol": "+0/-0.5",
+      "quote": "7.Total travel:  3.0+0/-0.5mm",
+      "note": "Variant CPG135001D01-12 (linear). Same in spec table 2.2.1 'Full Travel: 3.0mm+0/-0.5'."
+     },
+     "preTravelMm": {
+      "value": 1.5,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v1-drawing",
+      "tol": "+/-0.5",
+      "quote": "6.Conduction travel:1.5mm±0.5mm",
+      "note": "Actuation (contact closure) point. Spec table: 'Pre Travel 预: 1.5mm±0.5'."
+     },
+     "operatingForce": {
+      "value": 25,
+      "unit": "gf",
+      "basis": "datasheet",
+      "source": "kailh-choc-v1-drawing",
+      "tol": "+/-10",
+      "quote": "5.Operation Force :25±10gf",
+      "note": "This sheet's variant CPG135001D01-12 only; other colours differ (see deskthority variant table)."
+     }
+    },
+    "plate": {
+     "cutoutMm": {
+      "w": {
+       "value": null,
+       "unit": "mm",
+       "basis": "unknown",
+       "gap": "13.8 is widely quoted but no opened source prints it; the bottom housing is 13.80 square"
+      },
+      "d": {
+       "value": null,
+       "unit": "mm",
+       "basis": "unknown",
+       "gap": "as w"
+      }
+     },
+     "thicknessMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "1.2 mm is widely quoted but not printed on the PG1350 drawing; the flange-to-clip gap is 1.30"
+     }
+    },
+    "pcb": {
+     "pitchMm": {
+      "x": {
+       "value": 18,
+       "unit": "mm",
+       "basis": "secondary",
+       "source": "deskthority-net-wiki-kailh-pg1350-series",
+       "quote": "A key unit is a smaller rectangular 18×17 mm (WxH), as opposed to standard 19.05×19.05 (3/4 inch).",
+       "note": "Choc keycap unit / spacing, width."
+      },
+      "y": {
+       "value": 17,
+       "unit": "mm",
+       "basis": "secondary",
+       "source": "deskthority-net-wiki-kailh-pg1350-series",
+       "quote": "A key unit is a smaller rectangular 18×17 mm (WxH), as opposed to standard 19.05×19.05 (3/4 inch).",
+       "note": "Choc keycap unit / spacing, height (row pitch)."
+      }
+     },
+     "holes": {
+      "frame": "KiCad footprint frame: origin at the switch centre, x right, y down as drawn.",
+      "pin1": {
+       "value": [
+        0,
+        -5.9
+       ],
+       "unit": "mm",
+       "basis": "secondary",
+       "source": "raw-githubusercontent-com-perigoso-keyswitch-kicad-library-9",
+       "quote": "(pad 1 thru_hole circle (at 0 -5.9) (size 2.2 2.2) (drill 1.2) (layers *.Cu *.Mask))",
+       "note": "KiCad coordinates in mm, origin = switch centre, x right, y down (KiCad y down), viewed from the top (component side). Matches datasheet 5.90 and ø1.20."
+      },
+      "pin2": {
+       "value": [
+        5,
+        -3.8
+       ],
+       "unit": "mm",
+       "basis": "secondary",
+       "source": "raw-githubusercontent-com-perigoso-keyswitch-kicad-library-9",
+       "quote": "(pad 2 thru_hole circle (at 5 -3.8) (size 2.2 2.2) (drill 1.2) (layers *.Cu *.Mask))",
+       "note": "KiCad coordinates in mm, origin = switch centre, x right, y down (KiCad y down), viewed from the top (component side). Matches datasheet 5.00 / 3.80."
+      },
+      "pinDiameterMm": {
+       "value": 1.2,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v1-drawing",
+       "quote": "drawing label '2-ø1.20' (P.C.B Layout)",
+       "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Recommended PCB Layout '(Pattern Side)' on the drawing, i.e. seen from the solder side, drawn rotated 90 deg vs KiCad convention. Two electrical pins."
+      },
+      "centreDiameterMm": {
+       "value": 3.4,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v1-drawing",
+       "quote": "drawing label 'ø3.40' (P.C.B Layout)",
+       "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Recommended PCB Layout '(Pattern Side)' on the drawing, i.e. seen from the solder side, drawn rotated 90 deg vs KiCad convention. "
+      },
+      "sidePosts": {
+       "value": [
+        -5.5,
+        0,
+        5.5,
+        0
+       ],
+       "unit": "mm",
+       "basis": "secondary",
+       "source": "raw-githubusercontent-com-perigoso-keyswitch-kicad-library-9",
+       "quote": "(pad \"\" np_thru_hole circle (at -5.5 0) (size 1.9 1.9) (drill 1.9) (layers *.Cu *.Mask)) / (pad \"\" np_thru_hole circle (at 5.5 0) (size 1.9 1.9) (drill 1.9) (layers *.Cu *.Mask))",
+       "note": "KiCad coordinates in mm, origin = switch centre, x right, y down (KiCad y down), viewed from the top (component side). Two ø1.9 non-plated holes at x = -5.5 and +5.5 (value lists x1,y1,x2,y2). Datasheet: 2-ø1.90, 11.00 apart. ergogen uses ø1.7018 at the same positions."
+      },
+      "sidePostDiameterMm": {
+       "value": 1.9,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v1-drawing",
+       "quote": "drawing label '2-ø1.90' (P.C.B Layout)",
+       "note": "Read from the rendered drawing (sheet 1 of 2, CPG135001D01-12, dated 2020.09.21); label text is vector graphics, not extractable text. Untoleranced dims per title block: 'L<=5 +/-0.10, 5<L<=10 +/-0.15, 10<L<=30 +/-0.20'. Recommended PCB Layout '(Pattern Side)' on the drawing, i.e. seen from the solder side, drawn rotated 90 deg vs KiCad convention. "
+      }
+     }
+    }
+   },
+   "stack": [
+    {
+     "kind": "pcb",
+     "zTopMm": {
+      "value": 0,
+      "unit": "mm",
+      "basis": "derived",
+      "from": [],
+      "note": "z = 0 is the PCB's top face"
+     }
+    },
+    {
+     "kind": "switch-layer",
+     "part": "bottom housing",
+     "zBottomMm": {
+      "value": 0,
+      "unit": "mm",
+      "basis": "derived",
+      "from": [],
+      "note": "housing bottom on the PCB"
+     }
+    },
+    {
+     "kind": "plate",
+     "zTopMm": {
+      "value": 2.2,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v1-drawing",
+      "quote": "drawing label '2.20' (side view, lower-right)",
+      "note": "plate top = flange underside, 2.20 above the PCB top (drawing read by extension lines)"
+     }
+    },
+    {
+     "kind": "switch-layer",
+     "part": "stem top at rest",
+     "zMm": {
+      "value": 8.0,
+      "unit": "mm",
+      "basis": "derived",
+      "source": "kailh-choc-v1-drawing",
+      "quote": "5.80 + 2.20 (also 3.00 + 5.00)",
+      "note": "Derived: stem top to housing bottom (PCB top) at rest = height.above-plate 5.80 + height.below-plate 2.20; inputs from the same drawing. Excludes pins.",
+      "from": [
+       "switch.housing.abovePlateMm",
+       "switch.housing.belowPlateMm"
+      ]
+     }
+    }
+   ],
+   "capOff": {
+    "visible": [
+     "stem",
+     "top-housing",
+     "plate"
+    ],
+    "description": "Two parallel prongs (3.0 x 1.2 mm, 5.7 mm apart) on a 15 mm square housing that stands only 5.8 mm above the plate.",
+    "source": "kailh-choc-v1-drawing"
+   },
+   "switchOff": {
+    "description": "An empty plate cutout; below it the PCB holes or a Choc hot-swap socket.",
+    "source": "kailh-choc-hotswap"
+   },
+   "fallbackBuild": "choc-v1-plate-pcb"
+  },
+  "kailh-choc-v2": {
+   "name": "Kailh Choc v2 (PG1353)",
+   "family": "choc-v2",
+   "kind": "discrete-switch",
+   "variantOf": "kailh-choc-v1",
+   "differs": "MX-compatible cross on a round stem; 6.4 above the plate; 3 pins; travel 3.2.",
+   "switch": {
+    "housing": {
+     "topOutlineMm": {
+      "w": {
+       "value": 15.0,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v2-blue",
+       "quote": "drawing label '15.00' (top view, both axes)",
+       "note": "Kaihua drawing PG1353 (CPG135301D03 blue, dated 2019.10.25; same views on CPG135301D01 red), read from the rendered page. "
+      },
+      "d": {
+       "value": 15.0,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v2-blue",
+       "quote": "drawing label '15.00' (top view, both axes)",
+       "note": "Kaihua drawing PG1353 (CPG135301D03 blue, dated 2019.10.25; same views on CPG135301D01 red), read from the rendered page. "
+      }
+     },
+     "bottomOutlineMm": {
+      "w": {
+       "value": 13.95,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v2-blue",
+       "tol": "+/-0.05",
+       "quote": "drawing label '13.95±0.05' (bottom view, both axes)",
+       "note": "Kaihua drawing PG1353 (CPG135301D03 blue, dated 2019.10.25; same views on CPG135301D01 red), read from the rendered page. Bottom housing that goes through the plate; implies a ~14 mm plate cutout (no cutout value printed)."
+      },
+      "d": {
+       "value": 13.95,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v2-blue",
+       "tol": "+/-0.05",
+       "quote": "drawing label '13.95±0.05' (bottom view, both axes)",
+       "note": "Kaihua drawing PG1353 (CPG135301D03 blue, dated 2019.10.25; same views on CPG135301D01 red), read from the rendered page. Bottom housing that goes through the plate; implies a ~14 mm plate cutout (no cutout value printed)."
+      }
+     },
+     "abovePlateMm": {
+      "value": 6.4,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v2-blue",
+      "quote": "drawing label '6.40' (front view)",
+      "note": "Kaihua drawing PG1353 (CPG135301D03 blue, dated 2019.10.25; same views on CPG135301D01 red), read from the rendered page. My reading: stem top (at rest) to underside of the flange (plate top). By scale the lower extension line sits at the flange underside."
+     },
+     "belowPlateMm": {
+      "value": 2.2,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v2-blue",
+      "quote": "drawing label '2.20' (front view)",
+      "note": "Kaihua drawing PG1353 (CPG135301D03 blue, dated 2019.10.25; same views on CPG135301D01 red), read from the rendered page. My reading: flange underside to housing bottom (PCB top), dimensioned with outside arrows."
+     },
+     "heightSideViewMm": {
+      "value": 5.3,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v2-blue",
+      "quote": "drawing label '5.30' (side view)",
+      "note": "Kaihua drawing PG1353 (CPG135301D03 blue, dated 2019.10.25; same views on CPG135301D01 red), read from the rendered page. Horizontal in the rotated side view; probably housing top to housing bottom without stem. Note 3.10 + 5.30 = 8.40, not 8.60, so one of my readings is off by 0.2."
+     },
+     "pinLengthMm": {
+      "value": 3.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v2-blue",
+      "tol": "+/-0.2",
+      "quote": "drawing label '3-3.00±0.2' (side view)",
+      "note": "Kaihua drawing PG1353 (CPG135301D03 blue, dated 2019.10.25; same views on CPG135301D01 red), read from the rendered page. Three pins/posts, 3.00 long."
+     },
+     "centrePost": {
+      "diameterMm": {
+       "value": 4.8,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v2-blue",
+       "quote": "drawing label 'ø4.80' (side view)",
+       "note": "Kaihua drawing PG1353 (CPG135301D03 blue, dated 2019.10.25; same views on CPG135301D01 red), read from the rendered page. Centre post under the switch (larger than v1's ø3.20)."
+      },
+      "lengthMm": {
+       "value": 3.3,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v2-blue",
+       "quote": "drawing label '3.30' (side view)",
+       "note": "Kaihua drawing PG1353 (CPG135301D03 blue, dated 2019.10.25; same views on CPG135301D01 red), read from the rendered page. Centre post length below housing bottom (my reading)."
+      }
+     },
+     "note": "The research reading of this drawing does not close (3.10 + 5.30 differs from 6.40 + 2.20 by 0.2 mm): one label is misread. Use with care."
+    },
+    "stem": {
+     "shape": "round-cross",
+     "aboveHousingMm": {
+      "value": 3.1,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v2-blue",
+      "quote": "drawing label '3.10' (front view)",
+      "note": "Kaihua drawing PG1353 (CPG135301D03 blue, dated 2019.10.25; same views on CPG135301D01 red), read from the rendered page. My reading: stem top to top of housing, at rest."
+     },
+     "crossArmLengthMm": {
+      "value": 4.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v2-blue",
+      "tol": "+/-0.05",
+      "quote": "drawing label '2-4.00±0.05' (top view)",
+      "note": "Kaihua drawing PG1353 (CPG135301D03 blue, dated 2019.10.25; same views on CPG135301D01 red), read from the rendered page. Two cross arms, 4.00 long: MX-compatible cross."
+     },
+     "crossArmWidthMm": {
+      "value": 1.3,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v2-blue",
+      "tol": "+/-0.03",
+      "quote": "drawing label '2-1.30±0.03' (top view)",
+      "note": "Kaihua drawing PG1353 (CPG135301D03 blue, dated 2019.10.25; same views on CPG135301D01 red), read from the rendered page. Cross arm width."
+     },
+     "roundDiameterMm": {
+      "value": 5.5,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v2-blue",
+      "quote": "drawing label 'ø5.50' (top view)",
+      "note": "Kaihua drawing PG1353 (CPG135301D03 blue, dated 2019.10.25; same views on CPG135301D01 red), read from the rendered page. Round stem around the cross, as seen from above."
+     }
+    },
+    "travel": {
+     "totalMm": {
+      "value": 3.2,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v2-blue",
+      "tol": "+/-0.25",
+      "quote": "9.Total travel: 3.2±0.25mm",
+      "note": "Blue CPG135301D03. Red CPG135301D01 sheet: '8.Total travel: 3.2±0.25mm'."
+     },
+     "preTravelMm": {
+      "value": 1.3,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "kailh-choc-v2-blue",
+      "tol": "+/-0.3",
+      "quote": "8.Conduction travel:1.3mm±0.3mm",
+      "note": "Blue. Red sheet: '7.Conduction travel:1.3mm±0.30mm'."
+     },
+     "operatingForce": {
+      "value": 43,
+      "unit": "gf",
+      "basis": "datasheet",
+      "source": "kailh-choc-v2-red",
+      "tol": "+/-10",
+      "quote": "5.Operation Force :43±10gf",
+      "note": "Red (linear) CPG135301D01."
+     }
+    },
+    "pcb": {
+     "holes": {
+      "pin1": {
+       "value": [
+        0,
+        -5.9
+       ],
+       "unit": "mm",
+       "basis": "secondary",
+       "source": "raw-githubusercontent-com-perigoso-keyswitch-kicad-library-9",
+       "quote": "(pad 1 thru_hole circle (at 0 -5.9) (size 2.2 2.2) (drill 1.2) (layers *.Cu *.Mask))",
+       "note": "KiCad coordinates in mm, origin = switch centre, x right, y down (KiCad y down), viewed from the top (component side). "
+      },
+      "pin2": {
+       "value": [
+        5,
+        -3.8
+       ],
+       "unit": "mm",
+       "basis": "secondary",
+       "source": "raw-githubusercontent-com-perigoso-keyswitch-kicad-library-9",
+       "quote": "(pad 2 thru_hole circle (at 5 -3.8) (size 2.2 2.2) (drill 1.2) (layers *.Cu *.Mask))",
+       "note": "KiCad coordinates in mm, origin = switch centre, x right, y down (KiCad y down), viewed from the top (component side). "
+      },
+      "post": {
+       "value": [
+        -5,
+        5.15
+       ],
+       "unit": "mm",
+       "basis": "secondary",
+       "source": "raw-githubusercontent-com-perigoso-keyswitch-kicad-library-9",
+       "quote": "(pad \"\" thru_hole circle (at -5 5.15) (size 2.6 2.6) (drill 1.6) (layers *.Cu *.Mask))",
+       "note": "KiCad coordinates in mm, origin = switch centre, x right, y down (KiCad y down), viewed from the top (component side). Locating post hole, drill 1.6."
+      },
+      "centreDiameterMm": {
+       "value": 5.0,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "kailh-choc-v2-blue",
+       "quote": "drawing label 'ø5.00' (Recommended PCB Layout)",
+       "note": "Kaihua drawing PG1353 (CPG135301D03 blue, dated 2019.10.25; same views on CPG135301D01 red), read from the rendered page. Recommended PCB Layout (Pattern Side), i.e. seen from the solder side, rotated vs KiCad. "
+      }
+     }
+    }
+   },
+   "materials": [
+    {
+     "text": "Base nylon black; cover PC natural; stem POM; spring stainless steel",
+     "source": "kailh-choc-v2-red"
+    }
+   ],
+   "capOff": {
+    "visible": [
+     "stem",
+     "top-housing",
+     "plate"
+    ],
+    "description": "A round stem (5.5 mm) with an MX cross (4.0 x 1.3) in it, on a 15 mm square housing.",
+    "source": "kailh-choc-v2-blue"
+   },
+   "fallbackBuild": "choc-v1-plate-pcb"
+  },
+  "logitech-gl": {
+   "name": "Logitech GL (Kailh-derived low profile)",
+   "family": "gl",
+   "kind": "discrete-switch",
+   "switch": {
+    "travel": {
+     "totalMm": {
+      "value": 2.7,
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "deskthority-net-wiki-kailh-pg1350-series",
+      "quote": "Logitech all of them as having actuation force at 50 gf, and travel distance at 2.7 mm,",
+      "note": "Deskthority, citing Logitech's switch page (2019). GL switches are Kailh PG1350-derived per deskthority. Logitech's current page gives no numbers, only 'half the height of traditional switches'."
+     }
+    },
+    "housing": {
+     "heightMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "Logitech publishes no dimensions"
+     }
+    }
+   },
+   "capOff": {
+    "sameAs": "kailh-choc-v1",
+    "note": "deskthority calls GL switches Kailh PG1350-derived; their stem is not dimensioned anywhere found (assumed)"
+   },
+   "fallbackBuild": "choc-v1-plate-pcb"
+  },
+  "gateron-low-profile": {
+   "name": "Gateron low profile (KS-33, KS-27)",
+   "family": "low-profile-mx",
+   "kind": "discrete-switch",
+   "switch": {
+    "housing": {
+     "totalHeightKs33Mm": {
+      "value": 12.2,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "www-gateron-com-blog-detail-low-profile-switches-for-custom",
+      "quote": "Another helpful comparison: KS-33 is 12.2 mm in height, while KS-27 is 11.75 mm.",
+      "note": "Gateron's own blog; does not say if pins are included."
+     },
+     "totalHeightKs27Mm": {
+      "value": 11.75,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "www-gateron-com-blog-detail-low-profile-switches-for-custom",
+      "quote": "Another helpful comparison: KS-33 is 12.2 mm in height, while KS-27 is 11.75 mm."
+     }
+    },
+    "travel": {
+     "totalMm": {
+      "value": 3.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "www-gateron-com-products-gateron-ks-33-low-profile-20-chocol",
+      "tol": "+/-0.2",
+      "quote": "Total Travel: 3.0±0.2mm",
+      "note": "KS-33 Low Profile 2.0 Chocolate."
+     },
+     "totalBlogMm": {
+      "value": 3.2,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "www-gateron-com-blog-detail-low-profile-switches-for-custom",
+      "tol": "+/-0.2",
+      "quote": "Total travel: 3.2 ± 0.2 mm (a clear, usable depth for low-profile)",
+      "note": "Conflicts with the KS-33 2.0 Chocolate product page (3.0±0.2)."
+     },
+     "preTravelMm": {
+      "value": 1.7,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "www-gateron-com-products-gateron-ks-33-low-profile-20-chocol",
+      "tol": "+/-0.4",
+      "quote": "Pre-Travel: 1.7±0.4mm",
+      "note": "Chocolate; the same page's table says 'Pre-Travel: 1.7+0.4/-0.3 mm'. Blog: 'Pre-travel options: 1.2 ± 0.3 mm or 1.7 ± 0.4 mm (depending on variant)'."
+     }
+    },
+    "note": "Gateron's two pages disagree on KS-33 travel (3.0 vs 3.2)."
+   },
+   "capOff": {
+    "sameAs": "kailh-choc-v1",
+    "note": "no drawing found: drawn as the switch of its fallback build (assumed)"
+   },
+   "fallbackBuild": "choc-v1-plate-pcb"
+  },
+  "alps-skcm": {
+   "name": "Alps SKCL/SKCM (and Matias clones)",
+   "family": "alps",
+   "kind": "discrete-switch",
+   "mount": [
+    "plate"
+   ],
+   "switch": {
+    "housing": {
+     "upperOutlineMm": {
+      "w": {
+       "value": 13.4,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "alps-5454-31",
+       "quote": "13.4 (top dimension of the front-view outline drawing)",
+       "note": "Upper shell (above the plate) width, front view."
+      },
+      "d": {
+       "value": 13,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "alps-5454-31",
+       "quote": "13 (top dimension of the side-view outline drawing)",
+       "note": "Upper shell depth, side view."
+      }
+     },
+     "lowerOutlineMm": {
+      "w": {
+       "value": 15.5,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "alps-5454-31",
+       "quote": "15.5 (bottom dimension of the front-view outline drawing, SKCLAR000S and SKCMCQ000S)",
+       "note": "Front view (typist's view). Dimension spans the lower shell at the clip wings, equal to the panel hole width. My reading of which edges the extension lines touch."
+      },
+      "d": {
+       "value": 12.8,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "alps-5454-31",
+       "quote": "12.8 (bottom dimension of the side-view outline drawing)",
+       "note": "Side view; lower shell depth, equal to the panel hole depth."
+      }
+     },
+     "overallOutlineMm": {
+      "w": {
+       "value": 17.2,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "alps-5454-31",
+       "quote": "17.2 (top-view outline drawing, overall width)",
+       "note": "Top view, outermost extent across the four sprung 'wings' that grip the plate."
+      },
+      "d": {
+       "value": 14,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "alps-5454-31",
+       "quote": "14 (top-view outline drawing, overall depth)",
+       "note": "Top view, front-to-back extent including the small tabs on the front and back faces."
+      }
+     },
+     "heightMm": {
+      "value": 11.6,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "alps-5454-31",
+      "quote": "11.6 (front-view vertical dimension, housing bottom to top of housing)",
+      "note": "Housing body height, excluding the slider."
+     },
+     "totalHeightMm": {
+      "value": 15.4,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "alps-5454-31",
+      "quote": "高さ15.4mmながら移動量3.5mmを確保 (and drawing dimension 15.4)",
+      "note": "'Height 15.4 mm while securing 3.5 mm travel'. In the front view, 15.4 runs from the housing bottom (which sits on the PCB, labelled プリント基板) to the top of the slider."
+     },
+     "pinLengthBelowHousingMm": {
+      "value": 4,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "alps-5454-31",
+      "quote": "4 (front-view vertical dimension below the housing bottom, to the pin tips)",
+      "note": "Terminals protrude 4 mm below the housing bottom / PCB top surface."
+     }
+    },
+    "stem": {
+     "shape": "rectangular-slider",
+     "topMm": {
+      "w": {
+       "value": 4.5,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "alps-5454-31",
+       "quote": "4.5 (top-view outline drawing, dimension over the central rectangle)",
+       "note": "Top view: the keycap-mounting slider top is a rectangle; 4.5 is its x width."
+      },
+      "d": {
+       "value": 2.2,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "alps-5454-31",
+       "quote": "2.2 (top-view outline drawing, small vertical dimension beside the central rectangle)",
+       "note": "y depth of the rectangular slider top. Confirms the ~4.5 x 2.2 mm rectangular stem. Reading of which feature 2.2 dimensions is mine (extension lines run from the slider rectangle's edges)."
+      }
+     },
+     "aboveHousingMm": {
+      "value": 3.8,
+      "unit": "mm",
+      "basis": "derived",
+      "source": "alps-5454-31",
+      "quote": "15.4 ... 11.6",
+      "note": "Derived: 15.4 (total height) - 11.6 (housing height) = 3.8 mm of slider above the housing top, at rest.",
+      "from": [
+       "switch.housing.totalHeightMm",
+       "switch.housing.heightMm"
+      ]
+     }
+    },
+    "travel": {
+     "totalMm": {
+      "value": 3.5,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "alps-5454-31",
+      "quote": "移動量 （mm） ... 3.5",
+      "note": "移動量 = travel. Table for SKCLAR000S and SKCMCQ000S."
+     },
+     "preTravelMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "original Alps actuation not found; Matias Click 2.2 +/- 0.2 (see note)"
+     },
+     "matiasPreTravelMm": {
+      "value": 2.2,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "matias-ca-switches-click",
+      "tol": "+/-0.2",
+      "quote": "Actuation: @ 2.2±0.2 mm",
+      "note": "Matias only; no original-Alps actuation distance found."
+     },
+     "forceSkclLinear": {
+      "value": 0.588,
+      "unit": "N",
+      "basis": "datasheet",
+      "source": "alps-5454-31",
+      "quote": "SKCLAR000S 0.588｛60｝ 無",
+      "note": "0.588 N {60 gf}, no click (無)."
+     },
+     "forceSkcmClick": {
+      "value": 0.686,
+      "unit": "N",
+      "basis": "datasheet",
+      "source": "alps-5454-31",
+      "quote": "SKCMCQ000S 0.686｛70｝ 有",
+      "note": "0.686 N {70 gf}, with click (有)."
+     }
+    },
+    "plate": {
+     "cutoutMm": {
+      "w": {
+       "value": 15.5,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "alps-5454-31",
+       "quote": "取付パネル穴寸法図 ... 15.5 (horizontal dimension of the panel-hole rectangle)",
+       "note": "Drawing '取付パネル穴寸法図' = mounting panel hole dimension drawing. Same for SKCLAR000S and SKCMCQ000S. x = left-right as the typist sees the key."
+      },
+      "d": {
+       "value": 12.8,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "alps-5454-31",
+       "quote": "取付パネル穴寸法図 ... 12.8 (vertical dimension of the panel-hole rectangle)",
+       "note": "y = towards/away from typist. Cutout is a plain rectangle 15.5 x 12.8, no notches."
+      }
+     },
+     "thicknessMm": {
+      "value": 1.2,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "alps-5454-31",
+      "quote": "取付パネル厚さ t1.2",
+      "note": "'Mounting panel thickness t1.2' - the plate the clips are designed for."
+     },
+     "plateTopAbovePcbTopMm": {
+      "value": 4.5,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "alps-5454-31",
+      "quote": "4.5 (front-view vertical dimension between the two datum dots: housing bottom / PCB surface and the panel line)",
+      "note": "My reading of the drawing: the upper dot sits on the top surface of the 1.2 mm panel, so plate top is 4.5 mm above the PCB top surface and plate bottom 3.3 mm above it (derived 4.5 - 1.2). Verify against the drawing image if precision matters."
+     }
+    },
+    "pcb": {
+     "holes": {
+      "frame": "ai03 KiCad: origin at the switch centre, x right, y down (negative y = away from the typist).",
+      "pinSpacingXMm": {
+       "value": 5,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "alps-5454-31",
+       "quote": "2-φ1.5穴 ... 5 (プリント基板取付穴寸法図, スイッチ取付け面より見る)",
+       "note": "PCB hole drawing, seen from the switch mounting side. The two holes are 5 mm apart in x, symmetric about the key centre (x = -2.5 and +2.5)."
+      },
+      "pin1OffsetYMm": {
+       "value": 4.5,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "alps-5454-31",
+       "quote": "① ... 4.5 ... スイッチキーセンタ",
+       "note": "Terminal ① (right hole, x = +2.5) is 4.5 mm from the switch key centre (スイッチキーセンタ) along y, both holes on the same side of centre (away from the typist per the ai03 footprint)."
+      },
+      "pin2OffsetYMm": {
+       "value": 4,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "alps-5454-31",
+       "quote": "② ... 4 ... スイッチキーセンタ",
+       "note": "Terminal ② (left hole, x = -2.5) is 4 mm from key centre along y."
+      },
+      "pinDiameterMm": {
+       "value": 1.5,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "alps-5454-31",
+       "quote": "2-φ1.5穴",
+       "note": "Two holes of 1.5 mm diameter."
+      }
+     }
+    }
+   },
+   "stack": [
+    {
+     "kind": "pcb",
+     "zTopMm": {
+      "value": 0,
+      "unit": "mm",
+      "basis": "derived",
+      "from": [],
+      "note": "z = 0 is the PCB's top face"
+     }
+    },
+    {
+     "kind": "plate",
+     "zTopMm": {
+      "value": 4.5,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "alps-5454-31",
+      "quote": "4.5 (front-view vertical dimension between the two datum dots: housing bottom / PCB surface and the panel line)",
+      "note": "My reading of the drawing: the upper dot sits on the top surface of the 1.2 mm panel, so plate top is 4.5 mm above the PCB top surface and plate bottom 3.3 mm above it (derived 4.5 - 1.2). Verify against the drawing image if precision matters."
+     }
+    },
+    {
+     "kind": "switch-layer",
+     "part": "upper shell top",
+     "zMm": {
+      "value": 11.6,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "alps-5454-31",
+      "quote": "11.6 (front-view vertical dimension, housing bottom to top of housing)",
+      "note": "Housing body height, excluding the slider."
+     }
+    },
+    {
+     "kind": "switch-layer",
+     "part": "slider top at rest",
+     "zMm": {
+      "value": 15.4,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "alps-5454-31",
+      "quote": "高さ15.4mmながら移動量3.5mmを確保 (and drawing dimension 15.4)",
+      "note": "'Height 15.4 mm while securing 3.5 mm travel'. In the front view, 15.4 runs from the housing bottom (which sits on the PCB, labelled プリント基板) to the top of the slider."
+     }
+    }
+   ],
+   "capOff": {
+    "visible": [
+     "stem",
+     "top-housing",
+     "plate"
+    ],
+    "description": "A rectangular slider (4.5 x 2.2 mm) standing 3.8 mm out of a 13.4 x 13 mm upper shell; four sprung wings grip a 1.2 mm plate.",
+    "source": "alps-5454-31"
+   },
+   "switchOff": {
+    "description": "A plain 15.5 x 12.8 mm rectangular plate hole over two PCB pin holes.",
+    "source": "alps-5454-31"
+   },
+   "fallbackBuild": "mx-plate-pcb"
+  },
+  "topre": {
+   "name": "Topre electrostatic capacitive (Realforce, HHKB)",
+   "family": "topre",
+   "kind": "dome-sheet-switch",
+   "switch": {
+    "housing": {
+     "heightMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "no Topre drawing with dimensions found"
+     }
+    },
+    "stem": {
+     "shape": "topre-slider",
+     "note": "Round hollow slider top with a flange and a guide tab (Realforce exploded drawing); no dimensions."
+    },
+    "travel": {
+     "totalMm": {
+      "value": 4,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "web-archive-org-web-20220628150437-https-www-realforce-co-jp",
+      "quote": "Key Travel 4mm",
+      "note": "REALFORCE 104U-S official spec (archived)."
+     },
+     "hhkbClassicTotalMm": {
+      "value": 4.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "happyhackingkb-com-jp-products-classic",
+      "quote": "静電容量無接点方式、キーストローク4.0mm、押下圧45g",
+      "note": "Capacitive non-contact, key stroke 4.0 mm, force 45 g."
+     },
+     "hhkbTypeSTotalMm": {
+      "value": 3.8,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "happyhackingkb-com-jp-products-hybrid-types",
+      "quote": "静電容量無接点方式、キーストローク3.8mm、押下圧45g",
+      "note": "Type-S (silenced) has shorter stroke, 3.8 mm."
+     },
+     "preTravelMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "2.2 mm is only one APC step on the official page; the fixed actuation of non-APC boards is not stated officially"
+     },
+     "force": {
+      "value": 45,
+      "unit": "g",
+      "basis": "datasheet",
+      "source": "web-archive-org-web-20241205035919-https-www-realforce-co-jp",
+      "quote": "Realforce brand keyboards are available with three key press force settings: 45g, 30g and variable weight.",
+      "note": "Variable weight: '45g for keys pressed with the index finger and 30g for keys pressed with the pinky finger'."
+     }
+    }
+   },
+   "stack": [
+    {
+     "kind": "bottom-case"
+    },
+    {
+     "kind": "pcb",
+     "note": "capacitive pads; glass epoxy (newer) or paper phenol (older), per deskthority"
+    },
+    {
+     "kind": "spring-layer",
+     "part": "conical springs"
+    },
+    {
+     "kind": "dome-sheet",
+     "part": "one rubber dome sheet"
+    },
+    {
+     "kind": "switch-layer",
+     "part": "housings on a mounting plate"
+    },
+    {
+     "kind": "switch-layer",
+     "part": "sliders"
+    },
+    {
+     "kind": "keycaps"
+    },
+    {
+     "kind": "top-case"
+    }
+   ],
+   "stackSource": "web-archive-org-web-2020id-http-www-realforce-co-jp-en-produ",
+   "capOff": {
+    "visible": [
+     "stem",
+     "top-housing"
+    ],
+    "description": "A round hollow slider in its housing; the dome and spring are hidden below the housing.",
+    "source": "web-archive-org-web-2020id-http-www-realforce-co-jp-en-produ"
+   },
+   "switchOff": {
+    "description": "Topre switches are not removed one by one; a missing slider shows the rubber dome in the housing opening.",
+    "source": "web-archive-org-web-2020id-http-www-realforce-co-jp-en-produ"
+   },
+   "fallbackBuild": "mx-plate-pcb"
+  },
+  "ibm-model-m": {
+   "name": "IBM buckling spring over membrane (Model M), with the barrel plate",
+   "family": "buckling-spring",
+   "kind": "barrel-plate-switch",
+   "switch": {
+    "travel": {
+     "totalMm": {
+      "value": 3.8,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "www-pckeyboard-com-page-faq",
+      "quote": "Maximum key travel: 3.8mm",
+      "note": "Unicomp (current Model M maker) spec for its membrane buckling spring."
+     },
+     "preTravelMm": {
+      "value": 2.5,
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "sharktastica-co-uk-wiki-ibmbucklingspring",
+      "quote": "Total key travel 3.8mm Peak tactile force travel 2.5mm Peak tactile force ~72gf (± 20gf) ... Specifications correct for IBM membrane buckling springs employed by Unicomp as of 2000",
+      "note": "Buckling (tactile peak) coincides with actuation in buckling spring ('matched point of actuation and tactility'). Source is a wiki table attributed to a 2000 Unicomp page capture; the 2.5 mm figure itself has no inline citation."
+     },
+     "peakForce": {
+      "value": 72,
+      "unit": "g",
+      "basis": "datasheet",
+      "source": "www-pckeyboard-com-page-faq",
+      "tol": "+/-20",
+      "quote": "Peak travel force: 72gms ±20gms",
+      "note": "Unicomp."
+     }
+    },
+    "pcb": {
+     "pitchMm": {
+      "value": 19,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "www-pckeyboard-com-page-faq",
+      "quote": "Distance Between Keys: 19mm (0.75\")",
+      "note": "0.75 in = 19.05 mm; Unicomp rounds to 19mm."
+     }
+    },
+    "rocker": {
+     "bottomRadiusMm": {
+      "value": 7,
+      "unit": "mm",
+      "basis": "patent",
+      "source": "ibm-patent-us4528431",
+      "quote": "the radius of curvature of the curved bottom surface 37 of the downwardly extending portion 36 of the actuator 19 would be seven millimeters.",
+      "note": "The rocking actuator (hammer/pivot plate) rolls on this curved bottom on the membrane."
+     },
+     "restGapToMembraneMm": {
+      "value": 0.02,
+      "unit": "mm",
+      "basis": "patent",
+      "source": "ibm-patent-us4528431",
+      "quote": "This slight spacing is about 0.02 millimeter.",
+      "note": "Gap between the actuator's curved surface and the membrane at rest."
+     }
+    },
+    "spring": {
+     "lengthMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "no Model M spring dimensions found (Model F: see ibm-model-f)"
+     },
+     "diameterMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "not found"
+     }
+    },
+    "barrel": {
+     "innerDiameterMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "not found"
+     },
+     "heightMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "not found"
+     }
+    }
+   },
+   "layers": {
+    "backplateThicknessMm": {
+     "value": 1.27,
+     "unit": "mm",
+     "basis": "patent",
+     "source": "ibm-patent-us4528431",
+     "quote": "the base plate 14 would have a thickness of about 0.050\".",
+     "note": "converted from 0.05 in. Patent example value; deskthority says production backplates got thinner over generations."
+    },
+    "membraneUpperMm": {
+     "value": 0.076,
+     "unit": "mm",
+     "basis": "patent",
+     "source": "ibm-patent-us4528431",
+     "quote": "the layer 38 of electrically insulating material may be 0.003\"",
+     "note": "converted from 0.003 in. Upper Mylar sheet (contacts on its underside). 0.076 mm."
+    },
+    "membraneSpacerMm": {
+     "value": 0.127,
+     "unit": "mm",
+     "basis": "patent",
+     "source": "ibm-patent-us4528431",
+     "quote": "the layer 39 of electrically insulating material may be 0.005\"",
+     "note": "converted from 0.005 in. Intermediate (spacer) Mylar sheet with holes at each contact. 0.127 mm."
+    },
+    "membraneLowerMm": {
+     "value": 0.203,
+     "unit": "mm",
+     "basis": "patent",
+     "source": "ibm-patent-us4528431",
+     "quote": "the layer 40 of electrically insulating material may be 0.008\"",
+     "note": "converted from 0.008 in. Lower Mylar sheet. 0.203 mm."
+    }
+   },
+   "stack": [
+    {
+     "kind": "bottom-case",
+     "material": "plastic"
+    },
+    {
+     "kind": "backplate",
+     "material": "steel",
+     "thicknessRef": "layers.backplateThicknessMm"
+    },
+    {
+     "kind": "membrane",
+     "part": "3 Mylar sheets: lower contact, spacer, upper contact",
+     "thicknessRef": [
+      "layers.membraneLowerMm",
+      "layers.membraneSpacerMm",
+      "layers.membraneUpperMm"
+     ]
+    },
+    {
+     "kind": "barrel-plate",
+     "material": "plastic",
+     "part": "frame of hollow barrels; tenons through membrane and backplate, heat-staked (the 'rivets')"
+    },
+    {
+     "kind": "switch-layer",
+     "part": "rocker (hammer) on the membrane inside each barrel, then the buckling spring"
+    },
+    {
+     "kind": "switch-layer",
+     "part": "key stem sliding in the barrel, holding the spring's top"
+    },
+    {
+     "kind": "keycaps",
+     "part": "two-piece: stem base and printed cover"
+    },
+    {
+     "kind": "top-case"
+    }
+   ],
+   "stackSource": "ibm-patent-us4528431",
+   "materials": [
+    {
+     "text": "Membrane: Mylar (polyester), three sheets; barrel plate: plastic frame heat-staked to a metal base plate",
+     "source": "ibm-patent-us4528431"
+    },
+    {
+     "text": "Backplate steel; case ABS or PC/ABS",
+     "source": "deskthority-net-wiki-ibm-enhanced-keyboard"
+    }
+   ],
+   "capOff": {
+    "visible": [
+     "barrel",
+     "spring"
+    ],
+    "description": "Removing the cap (with its stem) leaves the barrel of the barrel plate with the spring standing in it on its rocker.",
+    "source": "ibm-patent-us4528431"
+   },
+   "switchOff": {
+    "description": "An empty barrel: the membrane at its bottom.",
+    "source": "ibm-patent-us4528431"
+   },
+   "fallbackBuild": "mx-plate-pcb"
+  },
+  "ibm-model-f": {
+   "name": "IBM buckling spring, capacitive (Model F)",
+   "family": "buckling-spring",
+   "kind": "barrel-plate-switch",
+   "switch": {
+    "travel": {
+     "totalMm": {
+      "value": 4.2,
+      "unit": "mm",
+      "basis": "measured-by-others",
+      "source": "sharktastica-co-uk-wiki-ibmbucklingspring",
+      "quote": "IBM capacitive-type ... Total key travel ~4.2mm [7] Peak tactile force travel ~2.7mm [7] Peak tactile force ~75.6gf [7]",
+      "note": "Citation [7] in the source list is 'haata - IBM Capacitive Buckling Spring F AT' (a force-curve measurement). Approximate."
+     },
+     "preTravelMm": {
+      "value": 2.7,
+      "unit": "mm",
+      "basis": "measured-by-others",
+      "source": "sharktastica-co-uk-wiki-ibmbucklingspring",
+      "quote": "Peak tactile force travel ~2.7mm [7]",
+      "note": "Model F AT, via haata's force curve."
+     }
+    },
+    "spring": {
+     "lengthMm": {
+      "value": 18.5,
+      "unit": "mm",
+      "basis": "measured-by-others",
+      "source": "deskthority-net-viewtopic-php-p-473895",
+      "quote": "The Space Bar Stabilizer Wire or the springs itself? Length: 18.5mm Diameter: 2.7mm Thickness: 0.30mm",
+      "note": "Answer to 'Would anyone know of model F spring dimensions? Length, Diameter and wire thickness?'. Poster darkcruix asks whether stab wire or spring is meant, then gives one set of numbers without saying which; 0.30 mm thickness suggests the key spring. Diameter 2.7 mm may be inner or outer - not stated. Measurement method not stated. Low confidence."
+     }
+    }
+   },
+   "stack": [
+    {
+     "kind": "bottom-case"
+    },
+    {
+     "kind": "backplate",
+     "material": "steel",
+     "note": "curved"
+    },
+    {
+     "kind": "pad-card",
+     "part": "flexible capacitive PCB on the back plate's pegs"
+    },
+    {
+     "kind": "foam"
+    },
+    {
+     "kind": "switch-layer",
+     "part": "barrels with spring and flipper"
+    },
+    {
+     "kind": "plate",
+     "material": "steel",
+     "note": "curved top plate"
+    },
+    {
+     "kind": "keycaps"
+    },
+    {
+     "kind": "top-case"
+    }
+   ],
+   "stackSource": "deskthority-net-wiki-ibm-model-f",
+   "capOff": {
+    "visible": [
+     "barrel",
+     "spring"
+    ],
+    "description": "As the Model M: a spring in its barrel.",
+    "source": "deskthority-net-wiki-ibm-model-f"
+   },
+   "fallbackBuild": "mx-plate-pcb"
+  },
+  "ibm-beam-spring": {
+   "name": "IBM beam spring",
+   "family": "beam-spring",
+   "kind": "discrete-switch",
+   "switch": {
+    "capTopAboveHousingBaseMm": {
+     "value": 50,
+     "unit": "mm",
+     "basis": "measured-by-others",
+     "source": "deskthority-net-viewtopic-php-p-474448",
+     "quote": "roughly 5 cm unpressed (measuring from tallest point of key cap)",
+     "note": "Weezer, forum post; restated by the deskthority Beam spring wiki: 'The switch is roughly 5cm unpressed from the base of the housing to the tip of an installed keycap from row 3 (the asdf row).'"
+    },
+    "capTopPressedMm": {
+     "value": 46,
+     "unit": "mm",
+     "basis": "measured-by-others",
+     "source": "deskthority-net-viewtopic-php-p-474448",
+     "quote": "roughly 4.6 cm pressed",
+     "note": "Row 3 keycap."
+    },
+    "travel": {
+     "totalMm": {
+      "value": 4,
+      "unit": "mm",
+      "basis": "derived",
+      "source": "deskthority-net-viewtopic-php-p-474448",
+      "quote": "roughly 5 cm unpressed ... roughly 4.6 cm pressed",
+      "note": "Derived: 50 - 46 = ~4 mm; inputs are rough (1 mm resolution) forum measurements. Pretravel to actuation derived ~2 mm (50 - 48).",
+      "from": [
+       "switch.capTopAboveHousingBaseMm",
+       "switch.capTopPressedMm"
+      ]
+     },
+     "peakForce": {
+      "value": 55,
+      "unit": "cN",
+      "basis": "secondary",
+      "source": "deskthority-net-wiki-beam-spring",
+      "quote": "Peak force55 cN",
+      "note": "Infobox value."
+     }
+    }
+   },
+   "stack": [
+    {
+     "kind": "backplate"
+    },
+    {
+     "kind": "pad-card"
+    },
+    {
+     "kind": "switch-layer",
+     "part": "fly plate, beam spring, plunger with return spring in its housing"
+    },
+    {
+     "kind": "other",
+     "part": "rubber contamination shield"
+    },
+    {
+     "kind": "keycaps"
+    }
+   ],
+   "stackSource": "deskthority-net-wiki-beam-spring",
+   "capOff": {
+    "visible": [
+     "stem",
+     "top-housing"
+    ],
+    "description": "The plunger standing in its switch housing (key module), under the rubber shield sheet.",
+    "source": "deskthority-net-wiki-beam-spring"
+   },
+   "fallbackBuild": "mx-plate-pcb"
+  },
+  "rubber-dome-membrane": {
+   "name": "Rubber dome over membrane (office keyboards)",
+   "family": "membrane",
+   "kind": "membrane-stack",
+   "switch": {
+    "travel": {
+     "kc1000PreTravelMm": {
+      "value": 2.8,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "shop-cherry-de-cherry-kc-1000-html",
+      "quote": "Pre Travel 2,8 mm",
+      "note": "CHERRY KC 1000 (Swedish/German decimal comma in source). Total travel not given on this page."
+     },
+     "kc1000ActuationForce": {
+      "value": 55,
+      "unit": "cN",
+      "basis": "datasheet",
+      "source": "shop-cherry-de-cherry-kc-1000-html",
+      "quote": "Actuating force (cN) 55 cN",
+      "note": "CHERRY KC 1000 office keyboard, key technology 'Rubberdome'. Table cell text from CHERRY shop technical data."
+     },
+     "dellKb216TotalMm": {
+      "value": 2.55,
+      "unit": "mm",
+      "basis": "measured-by-others",
+      "source": "x360ce-keyboards",
+      "tol": "+/-0.03",
+      "quote": "4. Dell KB216 1.84 0.02 2.55 0.03",
+      "note": "Dell KB216. Travel distance defined by source as 'how far you need to push keyboard key to reach the end = 150 gF', so it is travel at 150 gF, not free-stroke."
+     },
+     "logitechMk270TotalMm": {
+      "value": 3.66,
+      "unit": "mm",
+      "basis": "measured-by-others",
+      "source": "x360ce-keyboards",
+      "tol": "+/-0.04",
+      "quote": "5. Logitech MK270 2.42 0.06 3.66 0.04",
+      "note": "Logitech MK270; travel to 150 gF."
+     },
+     "mitsumiKfkTotalMm": {
+      "value": 4.2,
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "telcontar-net-kbk-mitsumi-rubber-dome",
+      "quote": "KFK 2001 All 4.2 mm ? Rubber dome 50 gf 10 M No",
+      "note": "Mitsumi KFK rubber dome keyboard (catalogue data restated). Weight (force) 50 gf."
+     },
+     "mitsumiKek2000TotalMm": {
+      "value": 3.8,
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "telcontar-net-kbk-mitsumi-rubber-dome",
+      "quote": "2000 3.8 mm ? 55 gf No",
+      "note": "Mitsumi KEK 2000 spec row: 3.8 mm travel, 55 gf."
+     }
+    },
+    "heights": {
+     "mitsumiKelBackplateToCapMiddleMm": {
+      "value": 9.42,
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "telcontar-net-kbk-mitsumi-rubber-dome",
+      "quote": "KEL 1998 All 3 mm 9.42 mm Rubber dome 50 gf 10 M Yes",
+      "note": "Mitsumi KEL: travel 3 mm, height 9.42 mm, 50 gf. 'Height is measured from the bottom of the backing plate to the middle of a keycap.'"
+     }
+    },
+    "dome": {
+     "heightMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "no source gives a rubber dome's own height"
+     },
+     "sheetThicknessMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "not found"
+     },
+     "baseDiameterMm": {
+      "value": null,
+      "unit": "mm",
+      "basis": "unknown",
+      "gap": "not found"
+     }
+    },
+    "barrel": {
+     "note": "Top case with a stem guide (barrel) per key; no dimensions found."
+    }
+   },
+   "layers": {
+    "circuitSheetMm": {
+     "value": 0.06,
+     "unit": "mm",
+     "basis": "measured-by-others",
+     "source": "deskthority-net-wiki-membrane-keyboard",
+     "tol": "around",
+     "quote": "Examination of one keyboard showed that the top and bottom membranes are around 0.06 mm thick, while the centre spacer layer is around 0.09 mm thick.",
+     "note": "Top and bottom circuit sheets of one unnamed keyboard examined by the wiki author; 'around'. Single sample, no instrument stated."
+    },
+    "spacerMm": {
+     "value": 0.09,
+     "unit": "mm",
+     "basis": "measured-by-others",
+     "source": "deskthority-net-wiki-membrane-keyboard",
+     "tol": "around",
+     "quote": "Examination of one keyboard showed that the top and bottom membranes are around 0.06 mm thick, while the centre spacer layer is around 0.09 mm thick.",
+     "note": "Same single-sample examination. The same page says the top sheet flexes 'by around 0.09 mm' to make contact, i.e. through the spacer hole."
+    },
+    "membraneTotalMm": {
+     "value": 0.21,
+     "unit": "mm",
+     "basis": "derived",
+     "source": "deskthority-net-wiki-membrane-keyboard",
+     "quote": "the top and bottom membranes are around 0.06 mm thick, while the centre spacer layer is around 0.09 mm thick",
+     "note": "derived: 0.06 (top) + 0.09 (spacer) + 0.06 (bottom) from the same deskthority examination; excludes any adhesive.",
+     "from": [
+      "layers.circuitSheetMm",
+      "layers.spacerMm"
+     ]
+    }
+   },
+   "stack": [
+    {
+     "kind": "bottom-case",
+     "note": "K120: no metal plate; others have a steel backplane"
+    },
+    {
+     "kind": "backplate",
+     "optional": true,
+     "material": "steel"
+    },
+    {
+     "kind": "membrane",
+     "part": "bottom circuit sheet",
+     "thicknessRef": "layers.circuitSheetMm"
+    },
+    {
+     "kind": "membrane",
+     "part": "spacer sheet, a hole per key",
+     "thicknessRef": "layers.spacerMm"
+    },
+    {
+     "kind": "membrane",
+     "part": "top circuit sheet",
+     "thicknessRef": "layers.circuitSheetMm"
+    },
+    {
+     "kind": "dome-sheet",
+     "material": "silicone"
+    },
+    {
+     "kind": "top-case",
+     "part": "frame with a stem guide (barrel) per key; wire stabilizers under wide keys"
+    },
+    {
+     "kind": "keycaps",
+     "part": "slider moulded into the keycap (most common) or a separate slider"
+    }
+   ],
+   "stackSource": "techenclave-com-t-teardown-a-closer-look-inside-logitechs-ch",
+   "materials": [
+    {
+     "text": "Polyester (Mylar) circuit sheets with screened conductive ink",
+     "source": "patents-google-com-patent-us4382165a-en"
+    },
+    {
+     "text": "Silicone dome sheet; metal wire stabilizers under wide keys",
+     "source": "techenclave-com-t-teardown-a-closer-look-inside-logitechs-ch"
+    },
+    {
+     "text": "Steel backplane, or none",
+     "source": "deskthority-net-wiki-membrane-keyboard"
+    }
+   ],
+   "capOff": {
+    "visible": [
+     "barrel",
+     "dome"
+    ],
+    "description": "The slider is usually part of the cap, so a pulled cap leaves an open stem guide in the top case with the rubber dome's top showing inside it.",
+    "source": "deskthority-net-wiki-membrane-keyboard"
+   },
+   "switchOff": {
+    "description": "No dome: the membrane sheet shows at the bottom of the stem guide.",
+    "source": "deskthority-net-wiki-membrane-keyboard"
+   },
+   "fallbackBuild": "rubber-dome-membrane"
+  },
+  "scissor": {
+   "name": "Scissor switch (laptops, slim desktop boards)",
+   "family": "scissor",
+   "kind": "membrane-stack",
+   "switch": {
+    "travel": {
+     "genericRangeMm": {
+      "value": [
+       1.0,
+       2.5
+      ],
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "deskthority-net-wiki-scissor-switch",
+      "tol": "1.0 to 2.5",
+      "quote": "Key travel is usually in the 1.0-2.5 mm range. In the upper range, the Mitsumi KGL Type has 2.5-3.0 mm and the original Logitech PerfectStroke had 3.2 mm key travel.",
+      "note": "generic scissor switches, 1.0 to 2.5 mm"
+     },
+     "cherryStreamTotalMm": {
+      "value": 2.8,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "shop-cherry-de-cherry-stream-keyboard-html",
+      "quote": "Total travel 2,8 mm",
+      "note": "CHERRY STREAM KEYBOARD, key technology Scissor; actuating force 65 cN; integrated metal plate yes."
+     },
+     "cherryKc6000SlimTotalMm": {
+      "value": 2,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "shop-cherry-de-cherry-kc-6000-slim-html",
+      "quote": "Total travel 2 mm",
+      "note": "CHERRY KC 6000 SLIM; key technology Scissor; actuating force 62,5 cN; integrated metal plate yes."
+     },
+     "logitechMxKeysTotalMm": {
+      "value": 2.08,
+      "unit": "mm",
+      "basis": "measured-by-others",
+      "source": "x360ce-keyboards",
+      "tol": "+/-0.08",
+      "quote": "1. Logitech MX KEYS 1.35 0.03 2.08 0.08",
+      "note": "Logitech MX Keys scissor; actuation 1.35 mm."
+     }
+    },
+    "capAboveChassisMm": {
+     "value": 1.5,
+     "unit": "mm",
+     "basis": "secondary",
+     "source": "laptopkeys-com-blog-macbook-butterfly-vs-scissor",
+     "tol": "around",
+     "quote": "Scissor: The keycap stands noticeably above the chassis with clear sloped edges on all four sides. Total height around 1.5mm. Travel feels like a normal laptop key (around 1mm).",
+     "note": "Repair-shop identification guide, MacBook scissor keys; no measurement method."
+    }
+   },
+   "stack": [
+    {
+     "kind": "backplate",
+     "material": "metal",
+     "note": "Cherry STREAM and KC 6000 SLIM: 'integrated metal plate yes'"
+    },
+    {
+     "kind": "membrane"
+    },
+    {
+     "kind": "dome-sheet",
+     "part": "small rubber domes"
+    },
+    {
+     "kind": "scissor-layer",
+     "part": "two cross-arms; one pivots on the base plate, the other on the keycap; the opposite ends slide in guides"
+    },
+    {
+     "kind": "keycaps",
+     "part": "flat base resting on the dome"
+    }
+   ],
+   "stackSource": "deskthority-net-wiki-scissor-switch",
+   "capOff": {
+    "visible": [
+     "scissor",
+     "dome",
+     "membrane"
+    ],
+    "description": "The two crossed scissor arms clipped to the base plate's hooks, with the small rubber dome in their middle over the membrane.",
+    "source": "deskthority-net-wiki-scissor-switch"
+   },
+   "switchOff": {
+    "description": "Without scissor and dome: the bare membrane over the base plate with its retaining hooks.",
+    "source": "deskthority-net-wiki-scissor-switch"
+   },
+   "fallbackBuild": "scissor-membrane"
+  },
+  "apple-magic-keyboard-scissor": {
+   "name": "Apple Magic Keyboard scissor (A1644 generation, desktop)",
+   "family": "scissor",
+   "kind": "membrane-stack",
+   "variantOf": "scissor",
+   "switch": {
+    "travel": {
+     "totalMm": {
+      "value": 1,
+      "unit": "mm",
+      "basis": "measured-by-others",
+      "source": "www-ifixit-com-teardown-magic-keyboard-teardown-50995",
+      "tol": "approx (iFixit 'best measurements')",
+      "quote": "By our best measurements, the new design offers a whopping 1 mm travel distance",
+      "note": "Desktop Magic Keyboard A1644 (2015)."
+     }
+    },
+    "scissorThicknessMm": {
+     "value": 1.6,
+     "unit": "mm",
+     "basis": "measured-by-others",
+     "source": "www-ifixit-com-teardown-macbook-pro-16-inch-2019-teardown-12",
+     "quote": "The old Magic scissor is ever-so-slightly thicker (1.6 vs 1.38 mm).",
+     "note": "Desktop Magic Keyboard (A1644 generation) scissor, measured by iFixit."
+    },
+    "capTopMm": {
+     "value": [
+      16,
+      15.5
+     ],
+     "unit": "mm",
+     "basis": "measured-by-others",
+     "source": "www-keebtalk-com-t-whats-the-closest-keycap-profile-to-apple",
+     "tol": "16 x 15.5",
+     "quote": "The Magic Keyboard keycap dimensions are (just the length and width), it’s flat: 16mm x 15.5mm.",
+     "note": "forum measurement; which is width and which depth is not stated"
+    },
+    "capGapMm": {
+     "value": 1.33,
+     "unit": "mm",
+     "basis": "measured-by-others",
+     "source": "www-keebtalk-com-t-whats-the-closest-keycap-profile-to-apple",
+     "quote": "the gap in between is just 1.33mm (narrower than the high performance Logitech G915 which is at 2mm in between keycap surfaces)",
+     "note": "Forum user; gap between Magic Keyboard keycap surfaces. Pitch not derived because the keycap axis is ambiguous."
+    }
+   },
+   "case": {
+    "heightMm": {
+     "value": 10.9,
+     "unit": "mm",
+     "basis": "secondary",
+     "source": "deskthority-net-wiki-apple-magic-keyboard",
+     "quote": "H: 10.9 mm (0.43 in)",
+     "note": "Deskthority infobox, compact: W 279 mm, D 114.9 mm, H 10.9 mm, 231 g. Max height (wedge)."
+    }
+   },
+   "stack": [
+    {
+     "kind": "bottom-case",
+     "part": "plastic lower panel (glued)"
+    },
+    {
+     "kind": "other",
+     "part": "logic board and battery on an adhesive plastic layer"
+    },
+    {
+     "kind": "spacer",
+     "part": "honeycombed spacer layer in glue"
+    },
+    {
+     "kind": "membrane",
+     "note": "switch layers not shown in the teardown"
+    },
+    {
+     "kind": "scissor-layer"
+    },
+    {
+     "kind": "keycaps"
+    },
+    {
+     "kind": "top-case",
+     "material": "aluminium",
+     "part": "the top shell the keys sit in (framed)"
+    }
+   ],
+   "stackSource": "www-ifixit-com-teardown-magic-keyboard-teardown-50995",
+   "capOff": {
+    "visible": [
+     "scissor",
+     "dome",
+     "membrane"
+    ],
+    "description": "The two crossed scissor arms clipped to the base plate's hooks, with the small rubber dome in their middle over the membrane.",
+    "source": "deskthority-net-wiki-scissor-switch"
+   },
+   "fallbackBuild": "scissor-membrane"
+  },
+  "apple-mbp16-scissor": {
+   "name": "Apple MacBook Pro 16 (2019) scissor 'Magic Keyboard'",
+   "family": "scissor",
+   "kind": "membrane-stack",
+   "variantOf": "scissor",
+   "switch": {
+    "travel": {
+     "totalMm": {
+      "value": 1,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "www-apple-com-newsroom-2019-11-apple-introduces-16-inch-macb",
+      "quote": "The 16-inch MacBook Pro features a new Magic Keyboard with a refined scissor mechanism that delivers 1mm of key travel and a stable key feel, as well as an Apple-designed rubber dome that stores more potential energy for a responsive key press.",
+      "note": "MacBook Pro 16-inch 2019 'Magic Keyboard' (laptop)."
+     }
+    },
+    "scissorThicknessMm": {
+     "value": 1.38,
+     "unit": "mm",
+     "basis": "measured-by-others",
+     "source": "www-ifixit-com-teardown-macbook-pro-16-inch-2019-teardown-12",
+     "quote": "The two scissor mechanisms look nearly identical. The old Magic scissor is ever-so-slightly thicker (1.6 vs 1.38 mm).",
+     "note": "iFixit step 4. 1.38 mm = MBP 16 2019 scissor; 1.6 mm = desktop Magic Keyboard scissor. Thickness of the scissor part itself (axis not stated, presumably vertical)."
+    }
+   },
+   "stack": [
+    {
+     "kind": "backlight",
+     "part": "flexible diffuser lit from edge LEDs"
+    },
+    {
+     "kind": "backplate",
+     "material": "metal",
+     "part": "riveted keyboard frame"
+    },
+    {
+     "kind": "pcb",
+     "part": "flexible PCB layer"
+    },
+    {
+     "kind": "dome-sheet",
+     "part": "Apple rubber domes with a thin black gasket"
+    },
+    {
+     "kind": "scissor-layer"
+    },
+    {
+     "kind": "keycaps"
+    }
+   ],
+   "stackSource": "www-ifixit-com-teardown-macbook-pro-16-inch-2019-teardown-12",
+   "capOff": {
+    "visible": [
+     "scissor",
+     "dome",
+     "membrane"
+    ],
+    "description": "The two crossed scissor arms clipped to the base plate's hooks, with the small rubber dome in their middle over the membrane.",
+    "source": "deskthority-net-wiki-scissor-switch"
+   },
+   "fallbackBuild": "scissor-membrane"
+  },
+  "apple-butterfly": {
+   "name": "Apple butterfly (MacBook 2015, MacBook Pro 2016-2019)",
+   "family": "butterfly",
+   "kind": "membrane-stack",
+   "switch": {
+    "travel": {
+     "totalMm": {
+      "value": 0.7,
+      "unit": "mm",
+      "basis": "measured-by-others",
+      "source": "www-ifixit-com-news-33820-16-inch-macbook-pro-magic-keyboard",
+      "quote": "Butterfly keys with 0.7 mm travel first showed up in the Retina MacBook of March 2015.",
+      "note": "1st-gen butterfly, 12-inch Retina MacBook 2015. iFixit states it; method not shown. Apple never published a travel number in the sources opened."
+     },
+     "repairBlogTotalMm": {
+      "value": 0.55,
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "laptopkeys-com-blog-macbook-butterfly-vs-scissor",
+      "tol": "around",
+      "quote": "Butterfly: The keycap sits very flat — almost flush with the surrounding chassis. Total height above the chassis is about 0.5mm. The key barely moves when pressed (around 0.55mm of travel).",
+      "note": "Unsourced repair-shop guide; the only source found for 0.55 mm. Also gives keycap height above chassis about 0.5 mm."
+     },
+     "actuationForce": {
+      "value": 70,
+      "unit": "cN",
+      "basis": "secondary",
+      "source": "deskthority-net-wiki-apple-butterfly-mechanism",
+      "quote": "Actuation force70 cN",
+      "note": "Deskthority infobox (generation not stated; no source cited for the number)."
+     }
+    },
+    "capThickness2018Mm": {
+     "value": 1.25,
+     "unit": "mm",
+     "basis": "measured-by-others",
+     "source": "www-ifixit-com-teardown-macbook-pro-13-inch-touch-bar-2018-k",
+     "tol": "about",
+     "quote": "The new keycaps measure ever-so-slightly thinner (about 1.25 mm, vs. 1.50 mm on the 2017 model), allowing for easier removal with less risk of damage.",
+     "note": "3rd-gen butterfly, MacBook Pro 13\" Touch Bar 2018."
+    },
+    "capThickness2017Mm": {
+     "value": 1.5,
+     "unit": "mm",
+     "basis": "measured-by-others",
+     "source": "www-ifixit-com-teardown-macbook-pro-13-inch-touch-bar-2018-k",
+     "tol": "about",
+     "quote": "about 1.25 mm, vs. 1.50 mm on the 2017 model",
+     "note": "2nd-gen butterfly, 2017 MacBook Pro."
+    },
+    "mechanismHeightMm": {
+     "value": null,
+     "unit": "mm",
+     "basis": "unknown",
+     "gap": "Apple gives only '40 percent thinner' than a scissor"
+    }
+   },
+   "stack": [
+    {
+     "kind": "pcb",
+     "part": "keyboard PCB with a metal contact and one LED per key"
+    },
+    {
+     "kind": "dome-sheet",
+     "material": "stainless steel",
+     "part": "metal dome per key"
+    },
+    {
+     "kind": "butterfly-layer",
+     "part": "single-piece legs joined by a rubber hinge"
+    },
+    {
+     "kind": "membrane",
+     "optional": true,
+     "part": "3rd/4th generation: silicone, then nylon cover over the mechanism"
+    },
+    {
+     "kind": "keycaps"
+    }
+   ],
+   "stackSource": "deskthority-net-wiki-apple-butterfly-mechanism",
+   "capOff": {
+    "visible": [
+     "butterfly",
+     "dome"
+    ],
+    "description": "The butterfly's two wings around a small metal dome over the PCB (from 2018, under a thin membrane cover).",
+    "source": "deskthority-net-wiki-apple-butterfly-mechanism"
+   },
+   "fallbackBuild": "scissor-membrane"
+  }
+ },
+ "stabilizers": {
+  "spacingMm": {
+   "about": "Distance from the key's centre to each stabilizer stem, in mm, for a key of the given width (u). The switch sits at the key's centre except 6u, where it sits 9.525 mm right of it. ISO Enter and vertical 2u numpad keys use the 2u stabilizer turned 90 degrees.",
+   "2": {
+    "value": 11.9,
+    "unit": "mm",
+    "basis": "derived",
+    "source": "cherry-keymodule-mx-catalogue",
+    "quote": "Table: \"Size of keycap | 1 x 2 / 1 x 2,25 / 1 x 2,75 | 1 x 3 | 1 x 8\" ; \"„A“ (in mm) 23,8 38,1 133,35\" ; drawing label \"\\\"A\\\" ±0,1\"",
+    "note": "derived: 23.8 / 2 (Cherry A for 2u/2.25u/2.75u), from switch centre to each stabilizer centre.",
+    "from": [
+     "Cherry A = 23.8 for 1x2"
+    ]
+   },
+   "2.25": {
+    "value": 11.9,
+    "unit": "mm",
+    "basis": "derived",
+    "from": [
+     "cherry-stabilizer stem-spacing.total.2.25u"
+    ],
+    "note": "Cherry A = 23.8 for 1x2.25, halved",
+    "source": "cherry-keymodule-mx-catalogue"
+   },
+   "2.75": {
+    "value": 11.9,
+    "unit": "mm",
+    "basis": "derived",
+    "from": [
+     "cherry-stabilizer stem-spacing.total.2.75u"
+    ],
+    "note": "Cherry A = 23.8 for 1x2.75, halved",
+    "source": "cherry-keymodule-mx-catalogue"
+   },
+   "3": {
+    "value": 19.05,
+    "unit": "mm",
+    "basis": "derived",
+    "source": "cherry-keymodule-mx-catalogue",
+    "quote": "Table: \"Size of keycap | 1 x 2 / 1 x 2,25 / 1 x 2,75 | 1 x 3 | 1 x 8\" ; \"„A“ (in mm) 23,8 38,1 133,35\" ; drawing label \"\\\"A\\\" ±0,1\"",
+    "note": "derived: 38.1 / 2.",
+    "from": [
+     "Cherry A = 38.1 for 1x3"
+    ]
+   },
+   "6": {
+    "value": 47.5,
+    "unit": "mm",
+    "basis": "standard",
+    "source": "swillkb-kad-key-go",
+    "quote": "case 6: // 6u\n\t\treturn 47.5, nil",
+    "note": "Relative to the keycap centre; for 6u kad shifts the switch: 'switch_path.Rel(Point{k.U1 / 2, 0}) // off center is 1/2 a switch right'. ai03 uses 47.625 instead."
+   },
+   "6-ai03": {
+    "value": 47.625,
+    "unit": "mm",
+    "basis": "standard",
+    "source": "raw-githubusercontent-com-ai03-2725-mx-alps-hybrid-cdbfc72a2",
+    "quote": "(pad \"\" np_thru_hole circle (at -47.625 -6.985) (size 3.048 3.048) ...); switch hole: (pad \"\" np_thru_hole circle (at 9.525 0) (size 3.9878 3.9878) ...)",
+    "note": "KiCad footprint, origin = keycap centre (switch centre except 6U), KiCad x right, y down (y negative = rear/away from typist). MX-6U: switch at x=+9.525 (off-centre), stabilizers at ±47.625 from keycap centre. MX-6U-Centered: switch at 0, stabilizers also at ±47.625 ('(at -47.625 -6.985)')."
+   },
+   "6.25": {
+    "value": 50,
+    "unit": "mm",
+    "basis": "standard",
+    "source": "swillkb-builder-py",
+    "quote": "\"625\": 50,  # 6.25 unit",
+    "note": "Total stem-to-stem 100 mm (derived 2 x 50)."
+   },
+   "7": {
+    "value": 57.15,
+    "unit": "mm",
+    "basis": "standard",
+    "source": "swillkb-builder-py",
+    "quote": "\"700\": 57.15,  # 7 unit",
+    "note": "Total 114.3 mm (derived 2 x 57.15)."
+   },
+   "8": {
+    "value": 66.675,
+    "unit": "mm",
+    "basis": "derived",
+    "source": "cherry-keymodule-mx-catalogue",
+    "quote": "Table: \"Size of keycap | 1 x 2 / 1 x 2,25 / 1 x 2,75 | 1 x 3 | 1 x 8\" ; \"„A“ (in mm) 23,8 38,1 133,35\" ; drawing label \"\\\"A\\\" ±0,1\"",
+    "note": "derived: 133.35 / 2.",
+    "from": [
+     "Cherry A = 133.35 for 1x8"
+    ]
+   },
+   "iso-enter-vertical": {
+    "value": 11.9,
+    "unit": "mm",
+    "basis": "standard",
+    "source": "swillkb-kad-key-go",
+    "quote": "vertical := false\n\tif key.Height > key.Width {\n\t\tvertical = true ... if vertical { stab_path.RotatePath(90, Point{0, 0})",
+    "note": "swillkb: any key taller than wide (ISO Enter h=2, numpad 2u) gets the 2u stabilizer cutout (offset by key height: 11.9 for 2u) rotated 90° about the switch centre."
+   },
+   "iso-enter-pcb-ai03": {
+    "value": 11.938,
+    "unit": "mm",
+    "basis": "standard",
+    "source": "raw-githubusercontent-com-ai03-2725-mx-alps-hybrid-cdbfc72a2",
+    "quote": "(pad \"\" np_thru_hole circle (at -6.985 11.938) (size 3.048 3.048) ...)\n(pad \"\" np_thru_hole circle (at -6.985 -11.938) (size 3.048 3.048) ...)\n(pad \"\" np_thru_hole circle (at 8.255 11.938) (size 3.9878 3.9878) ...)\n(pad \"\" np_thru_hole circle (at 8.255 -11.938) (size 3.9878 3.9878) ...)",
+    "note": "KiCad footprint, origin = keycap centre (switch centre except 6U), KiCad x right, y down (y negative = rear/away from typist). ISO Enter: a 2u stabilizer turned 90°, wire runs vertically: stems at y=±11.938 from the switch centre (switch at 0,0, which is the centre of the 2u-tall key); small holes on x=-6.985 (left), large holes on x=+8.255 (right). Keycap outline in the same file: lines at x=-16."
+   },
+   "sixUSwitchOffsetMm": {
+    "value": 9.525,
+    "unit": "mm",
+    "basis": "standard",
+    "source": "swillkb-kad-key-go",
+    "quote": "switch_path.Rel(Point{k.U1 / 2, 0}) // off center is 1/2 a switch right",
+    "note": "6u spacebar: the switch sits U1/2 (19.05/2 = 9.525, derived) right of the keycap centre; stabilizers stay symmetric about the keycap centre."
+   },
+   "which": {
+    "value": 2,
+    "unit": "u",
+    "basis": "secondary",
+    "source": "wiki-keyboard-gay-stabilizers-html",
+    "quote": "\"enter keys, backspace, ANSI left shift and non-split right shift will use a 2u stabilizer.\"",
+    "note": "2.25u Shift/Enter and 2.75u right Shift use the 2u (23.8 mm) wire; keys of 2u or more wide (or tall) get a stabilizer."
+   }
+  },
+  "types": {
+   "cherry-plate-mount": {
+    "name": "Cherry-style plate-mount (clip-in)",
+    "mount": "plate",
+    "plateCutout": {
+     "housingWidthMm": {
+      "value": 6.65,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-keymodule-mx-catalogue",
+      "tol": "+0.1/0",
+      "quote": "Drawing labels \"6.65 +0.1\" (2u frame cutout) and \"6,65 +0,1\" (3u+ frame cutout)",
+      "note": "Cherry 'Keymodule MX' catalogue page 63 (Cherry GmbH, PDF hosted by RS), drawing 'Cutout of frame for keycaps sizes 1x2, 1x2,25, 1x2,75' (frame = plate). Values read from the drawing labels of the rendered PDF page. Orientation: the drawing does not name front/back; the 3 mm notch is drawn on the same side as the 6.77 dimension (bottom of drawing). Width (along the key's long axis) of the rectangu"
+     },
+     "housingHeightMm": {
+      "value": 12.3,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-keymodule-mx-catalogue",
+      "tol": "+/-0.05",
+      "quote": "Drawing label \"12.3 ±0.05\"",
+      "note": "Cherry 'Keymodule MX' catalogue page 63 (Cherry GmbH, PDF hosted by RS), drawing 'Cutout of frame for keycaps sizes 1x2, 1x2,25, 1x2,75' (frame = plate). Values read from the drawing labels of the rendered PDF page. Orientation: the drawing does not name front/back; the 3 mm notch is drawn on the same side as the 6.77 dimension (bottom of drawing). Height (front-to-back) of the main stabilizer ope"
+     },
+     "housingHeightWithNotchMm": {
+      "value": 13.5,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-keymodule-mx-catalogue",
+      "tol": "+/-0.15",
+      "quote": "Drawing label \"13.5 ±0.15\"",
+      "note": "Cherry 'Keymodule MX' catalogue page 63 (Cherry GmbH, PDF hosted by RS), drawing 'Cutout of frame for keycaps sizes 1x2, 1x2,25, 1x2,75' (frame = plate). Values read from the drawing labels of the rendered PDF page. Orientation: the drawing does not name front/back; the 3 mm notch is drawn on the same side as the 6.77 dimension (bottom of drawing). Total height including the small notch on the 6.7"
+     },
+     "edgeToSwitchCentrelineMm": {
+      "value": 6.77,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-keymodule-mx-catalogue",
+      "tol": "+/-0.05",
+      "quote": "Drawing label \"6.77±0.05\" (2u) / \"6.77 ±0,05\" (3u+)",
+      "note": "Cherry 'Keymodule MX' catalogue page 63 (Cherry GmbH, PDF hosted by RS), drawing 'Cutout of frame for keycaps sizes 1x2, 1x2,25, 1x2,75' (frame = plate). Values read from the drawing labels of the rendered PDF page. Orientation: the drawing does not name front/back; the 3 mm notch is drawn on the same side as the 6.77 dimension (bottom of drawing). Distance from the switch/module horizontal centre"
+     },
+     "notchWidthMm": {
+      "value": 3.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-keymodule-mx-catalogue",
+      "tol": "+0.1/0",
+      "quote": "Drawing label \"3 +0.1\" / \"3 +0,1\"",
+      "note": "Cherry 'Keymodule MX' catalogue page 63 (Cherry GmbH, PDF hosted by RS), drawing 'Cutout of frame for keycaps sizes 1x2, 1x2,25, 1x2,75' (frame = plate). Values read from the drawing labels of the rendered PDF page. Orientation: the drawing does not name front/back; the 3 mm notch is drawn on the same side as the 6.77 dimension (bottom of drawing). Width of the small notch on the 6.77 side, centre"
+     },
+     "sideNotchHeightMm": {
+      "value": 2.8,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-keymodule-mx-catalogue",
+      "tol": "+0.2/0",
+      "quote": "Drawing label \"2,8 +0,2\"",
+      "note": "Cherry 'Keymodule MX' catalogue page 63 (Cherry GmbH, PDF hosted by RS), drawing 'Cutout of frame for keycaps sizes 1x2, 1x2,25, 1x2,75' (frame = plate). Values read from the drawing labels of the rendered PDF page. Orientation: the drawing does not name front/back; the 3 mm notch is drawn on the same side as the 6.77 dimension (bottom of drawing). Small side notch on the outer side of each stabil"
+     },
+     "wireChannelHeightMm": {
+      "value": 4.6,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-keymodule-mx-catalogue",
+      "tol": "+0.2/0",
+      "quote": "Drawing label \"4,6\" with \"+0,2\" (3u+ frame cutout)",
+      "note": "Cherry 3u/7u/8u/9u/10u frame cutout: height of the channel joining the switch opening to the stabilizer openings (swillkb: y = -2.3 .. +2.3). Not present for 2u cutout."
+     }
+    },
+    "stack": [
+     {
+      "text": "PC-board, housing passing through the faceplate (plate), support bracket (slider), keycap",
+      "source": "cherry-keymodule-mx-catalogue"
+     }
+    ]
+   },
+   "cherry-pcb-clip": {
+    "name": "Cherry-style PCB-mount (clip-in)",
+    "mount": "pcb",
+    "pcbHoles": {
+     "smallDiameterMm": {
+      "value": 3.05,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-keymodule-mx-catalogue",
+      "tol": "+0.1/0",
+      "quote": "Drilling pattern label \"Ø3,05 + 0,1\"",
+      "note": "Cherry PCB-mount stabilizer: the hole pair on the side 7 mm from module centre (drawn at top). One per stabilizer side."
+     },
+     "largeDiameterMm": {
+      "value": 4.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-keymodule-mx-catalogue",
+      "tol": "+/-0.05",
+      "quote": "Drilling pattern label \"Ø4 ±0,05\"",
+      "note": "Cherry PCB-mount stabilizer: the larger hole pair (drawn at bottom)."
+     },
+     "smallRowFromSwitchCentreMm": {
+      "value": 7.0,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-keymodule-mx-catalogue",
+      "tol": "+/-0.1",
+      "quote": "Drilling pattern label \"7± 0,1\" between hole row and \"Modul Mitte / CENTER LINE OF MODULE\"",
+      "note": "Small (Ø3.05) holes 7 mm from the switch centreline, rear side (drawing top; ai03 KiCad y=-6.985, i.e. away from typist)."
+     },
+     "rowSpacingMm": {
+      "value": 15.24,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-keymodule-mx-catalogue",
+      "tol": "+0.1/0",
+      "quote": "Drilling pattern label \"15,24 +0,1\"",
+      "note": "Distance between the small-hole row and the large-hole row."
+     },
+     "largeRowFromSwitchCentreMm": {
+      "value": 8.24,
+      "unit": "mm",
+      "basis": "derived",
+      "source": "cherry-keymodule-mx-catalogue",
+      "quote": "\"15,24 +0,1\", \"7± 0,1\"",
+      "note": "derived: 15.24 - 7 = 8.24 mm on the front side (ai03 footprints use 8.255 = 0.325 in).",
+      "from": [
+       "the same source's numbers, as the note shows"
+      ]
+     }
+    },
+    "stack": [
+     {
+      "text": "PC-board, wire yoke at the housing base, housing snapped into the PCB, support bracket, keycap",
+      "source": "cherry-keymodule-mx-catalogue"
+     }
+    ]
+   },
+   "cherry-pcb-screw-in": {
+    "name": "Cherry-style PCB screw-in",
+    "mount": "pcb",
+    "pcbHolesRef": "types.cherry-pcb-clip.pcbHoles",
+    "screw": {
+     "value": null,
+     "unit": "mm",
+     "basis": "unknown",
+     "gap": "screw size and thread not found"
+    },
+    "note": "Uses the same PCB holes as the clip-in type (ai03 footprints); a screw from below through the large hole.",
+    "source": "raw-githubusercontent-com-ai03-2725-mx-alps-hybrid-cdbfc72a2"
+   },
+   "costar": {
+    "name": "Costar (plate, wire in inserts clipped to the cap)",
+    "mount": "plate",
+    "plateCutout": {
+     "slotWidthMm": {
+      "value": 3.3,
+      "unit": "mm",
+      "basis": "derived",
+      "source": "swillkb-builder-py",
+      "quote": "# costar stabilizers only\n points_r = [(10.3+k, -6.45+k), (13.6-k, -6.45+k), (13.6-k, 7.75-k), (10.3+k, 7.75-k)",
+      "note": "derived: Costar-only cutout is one rectangle per side, width 13.6-10.3 = 3.3 mm, centred on x=11.95 for 2u (on s for longer keys: x = s-1.65..s+1.65).",
+      "from": [
+       "the same source's numbers, as the note shows"
+      ]
+     },
+     "slotHeightMm": {
+      "value": 14.2,
+      "unit": "mm",
+      "basis": "derived",
+      "source": "swillkb-builder-py",
+      "quote": "(10.3+k, -6.45+k), (13.6-k, -6.45+k), (13.6-k, 7.75-k)",
+      "note": "derived: 7.75 - (-6.45) = 14.2 mm; slot spans y=-6.45 (rear) to y=+7.75 (front), i.e. offset 0.65 mm (derived) towards the front. Coordinates relative to switch centre; swillkb/kad convention (verified in code: next key row is +y) is +y = towards the typist (front), -y = away (rear/top of board).",
+      "from": [
+       "the same source's numbers, as the note shows"
+      ]
+     }
+    },
+    "inserts": {
+     "value": null,
+     "unit": "mm",
+     "basis": "unknown",
+     "gap": "Costar insert dimensions not found"
+    }
+   },
+   "alps": {
+    "name": "Alps plate stabilizer",
+    "mount": "plate",
+    "spacingMm": {
+     "1.75": {
+      "value": 11.938,
+      "unit": "mm",
+      "basis": "standard",
+      "source": "swillkb-kad-key-go",
+      "quote": "case 1.75: // 1.75u\n\t\treturn 11.938, nil",
+      "note": "swillkb kad GetAlpsStabOffset (Alps plate stabilizer cutouts)."
+     },
+     "2": {
+      "value": 14.096,
+      "unit": "mm",
+      "basis": "standard",
+      "source": "swillkb-kad-key-go",
+      "quote": "case 2.0: // 2.0u\n\t\treturn 14.096, nil",
+      "note": "Same value for 2.25u and 2.75u ('case 2.25' / 'case 2.75' return 14.096)."
+     },
+     "6.25": {
+      "value": 41.859,
+      "unit": "mm",
+      "basis": "standard",
+      "source": "swillkb-kad-key-go",
+      "quote": "case 6.25: // 6.25u\n\t\treturn 41.859, nil"
+     },
+     "6.5": {
+      "value": 45.3,
+      "unit": "mm",
+      "basis": "standard",
+      "source": "swillkb-kad-key-go",
+      "quote": "case 6.5: // 6.5u\n\t\treturn 45.3, nil"
+     }
+    },
+    "slotWidthMm": {
+     "value": 2.666,
+     "unit": "mm",
+     "basis": "derived",
+     "source": "swillkb-kad-key-go",
+     "quote": "{-s - 1.333 + key.Kerf, 3.873 + key.Kerf}, {-s + 1.333 - key.Kerf, 3.873 + key.Kerf},\n\t\t\t{-s + 1.333 - key.Kerf, 9.08 - key.Kerf}",
+     "note": "derived: Alps stabilizer slot is 2.666 mm wide (s±1.333) and 5.207 mm tall (9.08-3.873), lying entirely on the front side from y=+3.873 to y=+9.08. Coordinates relative to switch centre; swillkb/kad convention (verified in code: next key row is +y) is +y = towards the typist (front), -y = away (rear/top of board).",
+     "from": [
+      "the same source's numbers, as the note shows"
+     ]
+    }
+   },
+   "topre": {
+    "name": "Topre (wire into the sliders)",
+    "mount": "housing",
+    "spacingMm": {
+     "6-forum": {
+      "value": 47.625,
+      "unit": "mm",
+      "basis": "secondary",
+      "source": "www-keebtalk-com-t-topre-6u-stabilizer-spacing-spec-17047",
+      "quote": "\"it should be 95.25mm from stabilizer-stem to stabilizer-stem or 47.625mm from switch-stem to stabilizer-stem\"",
+      "note": "obzkure, 5 Apr 2022, attributing the figure to a Shapeways listing; not an official Topre number."
+     },
+     "6-measured-cad": {
+      "value": 47.475,
+      "unit": "mm",
+      "basis": "measured-by-others",
+      "source": "www-keebtalk-com-t-topre-6u-stabilizer-spacing-spec-17047",
+      "quote": "\"The stem-center to stabilizer-center on that MT3 6u model is 47.475mm.\"",
+      "note": "Measured on a community MT3 6u keycap CAD model, not on a Topre board."
+     }
+    }
+   },
+   "wire-in-frame": {
+    "name": "Wire stabilizer clipped to the top case (membrane boards)",
+    "mount": "top-case",
+    "source": "techenclave-com-t-teardown-a-closer-look-inside-logitechs-ch",
+    "note": "A metal wire under wide keys held in the top frame; no dimensions found."
+   }
+  },
+  "wire": {
+   "diameterMm": {
+    "value": 1.6,
+    "unit": "mm",
+    "basis": "datasheet",
+    "source": "sneakbox-com-products-15u-stabilizer-wire",
+    "quote": "\"1.6mm thickness, 266.7mm centerline of wire end-to-end.\"",
+    "note": "Sneakbox 15u wire, sold as compatible with 'all conventional MX stabilizer hardware' (Durock, TX, Cherry). 266.7 = centreline stem-to-stem for that 15u bar."
+   },
+   "material": {
+    "text": "Stainless steel (Sneakbox replacement wire)",
+    "source": "sneakbox-com-products-15u-stabilizer-wire"
+   }
+  },
+  "housing": {
+   "heightMm": {
+    "value": null,
+    "unit": "mm",
+    "basis": "unknown",
+    "gap": "no stabilizer housing drawing with dimensions found"
+   },
+   "material": {
+    "text": "TX AP: stem POM + TPU, housing POM",
+    "source": "geon-works-products-tx-ap-stabilizer-screw-in"
+   }
+  }
+ },
+ "sockets": {
+  "kailh-mx-hotswap": {
+   "name": "Kailh MX hot-swap socket (CPG151101S11)",
+   "lengthMm": {
+    "value": 14.5,
+    "unit": "mm",
+    "basis": "datasheet",
+    "source": "kailh-mx-hotswap-388en",
+    "tol": "+/-0.15",
+    "quote": "14.50±0.15",
+    "note": "Kailh CPG151101S11-16 drawing KHA-PG1511-388EN, unit mm. Overall length incl. both solder terminals (side view)."
+   },
+   "bodyLengthMm": {
+    "value": 11.3,
+    "unit": "mm",
+    "basis": "datasheet",
+    "source": "kailh-mx-hotswap-388en",
+    "tol": "+/-0.15",
+    "quote": "11.30±0.15",
+    "note": "Kailh CPG151101S11-16 drawing KHA-PG1511-388EN, unit mm. Plastic body length between terminals."
+   },
+   "widthMm": {
+    "value": 5.89,
+    "unit": "mm",
+    "basis": "datasheet",
+    "source": "kailh-mx-hotswap-ps1607",
+    "tol": "+/-0.1",
+    "quote": "5.89±0.1",
+    "note": "Plan view overall width (both revisions)."
+   },
+   "bodyThicknessMm": {
+    "value": 1.8,
+    "unit": "mm",
+    "basis": "datasheet",
+    "source": "kailh-mx-hotswap-ps1607",
+    "tol": "+/-0.05",
+    "quote": "1.80±0.05",
+    "note": "Kailh CPG151101S11 spec KH-PS1607-10 'Profile Dimensions' end view: body thickness."
+   },
+   "heightWithBossesMm": {
+    "value": 3.05,
+    "unit": "mm",
+    "basis": "datasheet",
+    "source": "kailh-mx-hotswap-ps1607",
+    "tol": "+/-0.05",
+    "quote": "3.05±0.05",
+    "note": "Same end view: overall height including the contact bosses. Also on CPG151101S11-16 drawing ('3.05±0.05')."
+   },
+   "pcbHoleDiameterMm": {
+    "value": 3.0,
+    "unit": "mm",
+    "basis": "datasheet",
+    "source": "kailh-mx-hotswap-388en",
+    "tol": "+/-0.05",
+    "quote": "φ3.00 ... RECOMMENDED PCB LAYOUT TOLERANCE: ±0.05mm",
+    "note": "Kailh CPG151101S11-16 drawing KHA-PG1511-388EN, unit mm. Pads '(2.55)' x '(2.5)'."
+   },
+   "pads": {
+    "value": [
+     [
+      -7.085,
+      -2.54
+     ],
+     [
+      5.842,
+      -5.08
+     ]
+    ],
+    "unit": "mm",
+    "basis": "standard",
+    "source": "ai03-mxonly-1u-hotswap",
+    "quote": "(pad 1 smd rect (at -7.085 -2.54) (size 2.55 2.5) (layers B.Cu B.Paste B.Mask)) (pad 2 smd rect (at 5.842 -5.08) (size 2.55 2.5) ...)",
+    "note": "SMD pads on back copper, 2.55 x 2.5 mm. Socket sits on PCB underside."
+   },
+   "place": "on the PCB's underside, its two bosses up through 3.0 mm holes at the switch-pin positions",
+   "material": {
+    "text": "Base nylon, black; contacts copper alloy, gold plated",
+    "source": "kailh-mx-hotswap-388en"
+   }
+  },
+  "kailh-choc-hotswap": {
+   "name": "Kailh Choc hot-swap socket (CPG135001S30)",
+   "bodyLengthMm": {
+    "value": 9.55,
+    "unit": "mm",
+    "basis": "datasheet",
+    "source": "kailh-choc-hotswap",
+    "tol": "+/-0.05",
+    "quote": "drawing label '9.55±0.05' (top view)",
+    "note": "CPG135001S30 drawing (KHA-PG1350-005EN, dated 2017-01-26), read from the rendered page; labels are vector graphics. Length of the socket body without the solder terminals."
+   },
+   "widthMm": {
+    "value": 6.85,
+    "unit": "mm",
+    "basis": "datasheet",
+    "source": "kailh-choc-hotswap",
+    "tol": "+/-0.05",
+    "quote": "drawing label '6.85±0.05' (top view)",
+    "note": "CPG135001S30 drawing (KHA-PG1350-005EN, dated 2017-01-26), read from the rendered page; labels are vector graphics. Overall width of the body outline."
+   },
+   "thicknessMm": {
+    "value": 1.85,
+    "unit": "mm",
+    "basis": "datasheet",
+    "source": "kailh-choc-hotswap",
+    "tol": "+/-0.1",
+    "quote": "drawing label '1.85±0.1' (front view, both ends)",
+    "note": "CPG135001S30 drawing (KHA-PG1350-005EN, dated 2017-01-26), read from the rendered page; labels are vector graphics. Socket thickness (height hanging below the PCB)."
+   },
+   "pcbHoleDiameterMm": {
+    "value": 3.0,
+    "unit": "mm",
+    "basis": "datasheet",
+    "source": "kailh-choc-hotswap",
+    "quote": "drawing label 'ø3.00' (PCB LAYOUT)",
+    "note": "CPG135001S30 drawing (KHA-PG1350-005EN, dated 2017-01-26), read from the rendered page; labels are vector graphics. Recommended PCB holes for the two switch pins."
+   },
+   "place": "on the PCB's underside",
+   "material": {
+    "text": "Base nylon, black; contacts copper alloy",
+    "source": "kailh-choc-hotswap"
+   }
+  }
+ },
+ "plates": {
+  "thicknessOptionsMm": {
+   "value": [
+    1.0,
+    1.5,
+    2.0,
+    3.0
+   ],
+   "unit": "mm",
+   "basis": "secondary",
+   "source": "builder-swillkb-com",
+   "quote": "<option value=\"1500\" selected>1.5 mm</option>",
+   "note": "swillkb plate builder thickness menu: 1 mm, 1.5 mm (default selected), 2 mm, 3 mm; material menu 'Shiny Stainless' (304) / 'Brushed Stainless' (316)."
+  },
+  "mxNominalThicknessMm": {
+   "value": 1.524,
+   "unit": "mm",
+   "basis": "datasheet",
+   "source": "cherry-mx-catalogue",
+   "tol": "+/-0.1",
+   "quote": "0.06 ± 0.004",
+   "note": "converted from 0.06 in. Metal frame (plate) thickness 0.06 in, tolerance 0.004 in."
+  },
+  "materials": {
+   "steel": {
+    "text": "swillkb plate builder offers stainless steel 304 (shiny) and 316 (brushed)",
+    "source": "builder-swillkb-com"
+   },
+   "aluminium": {
+    "value": null,
+    "unit": "mm",
+    "basis": "unknown",
+    "gap": "no vendor spec with per-material thickness opened"
+   },
+   "brass": {
+    "value": null,
+    "unit": "mm",
+    "basis": "unknown",
+    "gap": "as aluminium"
+   },
+   "fr4": {
+    "value": null,
+    "unit": "mm",
+    "basis": "unknown",
+    "gap": "as aluminium"
+   },
+   "polycarbonate": {
+    "value": null,
+    "unit": "mm",
+    "basis": "unknown",
+    "gap": "as aluminium"
+   },
+   "pom": {
+    "value": null,
+    "unit": "mm",
+    "basis": "unknown",
+    "gap": "as aluminium"
+   },
+   "carbon-fibre": {
+    "value": null,
+    "unit": "mm",
+    "basis": "unknown",
+    "gap": "as aluminium"
+   }
+  }
+ },
+ "defaults": {
+  "about": "How the builder fills internals when a description says nothing (or 'unknown'). It walks the chain in order and takes the first step that names a mechanism; then every number the mechanism lacks comes from its fallbackBuild, and every number that build lacks from 'global'. The builder never fails or stalls: the last step always answers. Every value filled this way is written with provenance source 'assumed' and a note naming the step and build (e.g. 'defaults: form standard -> mx-plate-pcb').",
+  "chain": [
+   {
+    "step": "catalogue",
+    "rule": "The identified product (product.productId) has internals in the keyboard catalogue: use them (provenance 'spec')."
+   },
+   {
+    "step": "description",
+    "rule": "The description's own internals (seen or inferred by the reader) win over everything below, field by field."
+   },
+   {
+    "step": "cues",
+    "rule": "Visible cues and the brand name a mechanism.",
+    "rules": [
+     {
+      "when": "switch housings visible (floating keys, caps off) with a cross stem",
+      "mechanism": "cherry-mx"
+     },
+     {
+      "when": "caps off showing twin prongs",
+      "mechanism": "kailh-choc-v1"
+     },
+     {
+      "when": "caps off showing a rectangular slider",
+      "mechanism": "alps-skcm"
+     },
+     {
+      "when": "brand Topre, Realforce, HHKB (non-Hybrid-mechanical), Niz",
+      "mechanism": "topre"
+     },
+     {
+      "when": "IBM, Lexmark or Unicomp board in the Model M style",
+      "mechanism": "ibm-model-m"
+     },
+     {
+      "when": "Apple laptop 2015-2019 with butterfly years (12-inch MacBook, 2016-2019 MacBook Pro except the 16-inch)",
+      "mechanism": "apple-butterfly"
+     },
+     {
+      "when": "Apple Magic Keyboard (A1644 and later)",
+      "mechanism": "apple-magic-keyboard-scissor"
+     },
+     {
+      "when": "chiclet caps in a framed top case",
+      "mechanism": "scissor"
+     },
+     {
+      "when": "low-profile caps on visible low housings",
+      "mechanism": "kailh-choc-v1"
+     },
+     {
+      "when": "budget office look: thin plastic case, tall OEM-like caps, no visible plate, a cable",
+      "mechanism": "rubber-dome-membrane"
+     }
+    ]
+   },
+   {
+    "step": "form",
+    "rule": "The typical mechanism for the board's form.",
+    "rules": [
+     {
+      "when": {
+       "integration": "laptop"
+      },
+      "build": "scissor-membrane"
+     },
+     {
+      "when": {
+       "height": "chiclet"
+      },
+      "build": "scissor-membrane"
+     },
+     {
+      "when": {
+       "height": "low-profile"
+      },
+      "build": "choc-v1-plate-pcb"
+     },
+     {
+      "when": {
+       "height": "flat"
+      },
+      "build": "rubber-dome-membrane",
+      "note": "flat-membrane boards have no domes; the builder drops the dome sheet and caps"
+     },
+     {
+      "when": {
+       "height": "standard",
+       "switchesFamily": "membrane"
+      },
+      "build": "rubber-dome-membrane"
+     },
+     {
+      "when": {
+       "height": "standard"
+      },
+      "build": "mx-plate-pcb"
+     },
+     {
+      "when": {
+       "height": "high"
+      },
+      "build": "mx-plate-pcb"
+     }
+    ]
+   },
+   {
+    "step": "global",
+    "build": "global",
+    "rule": "Anything else: MX-style, steel plate, PCB, plate-mount Cherry stabilizers, standard heights."
+   }
+  ],
+  "builds": {
+   "mx-plate-pcb": {
+    "name": "MX-style switches on a steel plate over a PCB, plate-mount Cherry stabilizers",
+    "mechanism": "cherry-mx",
+    "plate": {
+     "material": "steel",
+     "cutout": "mx",
+     "thicknessMm": {
+      "value": 1.524,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-catalogue",
+      "tol": "+/-0.1",
+      "quote": "0.06 ± 0.004",
+      "note": "converted from 0.06 in. Metal frame (plate) thickness 0.06 in, tolerance 0.004 in."
+     }
+    },
+    "pcb": {
+     "thicknessMm": {
+      "value": 1.524,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-catalogue",
+      "tol": "+/-0.15",
+      "quote": "0.06 ± 0.006",
+      "note": "converted from 0.06 in. PCB 0.06 in +/- 0.006 in. ai03's wiki gives 1.6 mm."
+     },
+     "switchMount": "soldered"
+    },
+    "stabilizers": "cherry-plate-mount",
+    "layers": [
+     {
+      "kind": "bottom-case",
+      "zTopMm": null,
+      "note": "the case floor: from the description's case (shell, heights); its top is pcbStandoff below the PCB"
+     },
+     {
+      "kind": "pcb",
+      "zBottomMm": {
+       "value": -1.524,
+       "unit": "mm",
+       "basis": "derived",
+       "from": [
+        "switch.pcb.thicknessMm"
+       ],
+       "note": "PCB top at z = 0, thickness 1.524 below"
+      },
+      "thicknessMm": {
+       "value": 1.524,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "cherry-mx-catalogue",
+       "tol": "+/-0.15",
+       "quote": "0.06 ± 0.006",
+       "note": "converted from 0.06 in. PCB 0.06 in +/- 0.006 in. ai03's wiki gives 1.6 mm."
+      }
+     },
+     {
+      "kind": "plate",
+      "zBottomMm": {
+       "value": 3.476,
+       "unit": "mm",
+       "basis": "derived",
+       "from": [
+        "switch.plate.plateTopAbovePcbTopMm",
+        "switch.plate.thicknessMm"
+       ],
+       "note": "plate top 5.0 minus plate thickness 1.524"
+      },
+      "thicknessMm": {
+       "value": 1.524,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "cherry-mx-catalogue",
+       "tol": "+/-0.1",
+       "quote": "0.06 ± 0.004",
+       "note": "converted from 0.06 in. Metal frame (plate) thickness 0.06 in, tolerance 0.004 in."
+      }
+     },
+     {
+      "kind": "switch-layer",
+      "zBottomMm": {
+       "value": 0,
+       "unit": "mm",
+       "basis": "derived",
+       "from": [],
+       "note": "housing bottom on the PCB"
+      },
+      "thicknessMm": {
+       "value": 11.6,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "cherry-mx-catalogue",
+       "quote": "0.46 (11.6)",
+       "note": "Cherry MX catalogue drawing 'MX Desktop Profile', 'Dimensions: Inches (mm)'; side view, from top of top housing to bottom face of bottom housing (excl. stem and pins)."
+      },
+      "note": "stem top 3.6 above this (15.2)"
+     },
+     {
+      "kind": "keycaps",
+      "zBottomMm": {
+       "value": 9.0,
+       "unit": "mm",
+       "basis": "approximation",
+       "note": "Cap skirt bottom at rest = plate top (5.0) + total travel (4.0): the lowest the sourced numbers allow, so a pressed cap just reaches the plate. Not a measurement; replace when a cap drawing gives it."
+      },
+      "heightRef": "keycap-profiles.json rows"
+     }
+    ],
+    "pcbStandoffMm": {
+     "value": 3.0,
+     "unit": "mm",
+     "basis": "approximation",
+     "note": "Gap from the case floor's top to the PCB's underside; room for a hot-swap socket (3.05 with bosses) and case foam. Not a measurement."
+    },
+    "zFrame": "z = 0 at the PCB's top face"
+   },
+   "choc-v1-plate-pcb": {
+    "name": "Kailh Choc v1 on a plate over a PCB (low profile)",
+    "mechanism": "kailh-choc-v1",
+    "plate": {
+     "material": "steel",
+     "cutout": "choc-v1",
+     "thicknessMm": {
+      "value": 1.3,
+      "unit": "mm",
+      "basis": "approximation",
+      "note": "Plate thickness taken as the drawing's 1.30 mm flange-to-clip gap, which a plate must fit; the commonly quoted 1.2 is unsourced."
+     }
+    },
+    "pcb": {
+     "thicknessMm": {
+      "value": 1.524,
+      "unit": "mm",
+      "basis": "datasheet",
+      "source": "cherry-mx-catalogue",
+      "tol": "+/-0.15",
+      "quote": "0.06 ± 0.006",
+      "note": "converted from 0.06 in. PCB 0.06 in +/- 0.006 in. ai03's wiki gives 1.6 mm."
+     },
+     "switchMount": "soldered"
+    },
+    "stabilizers": "cherry-plate-mount",
+    "layers": [
+     {
+      "kind": "bottom-case",
+      "zTopMm": null,
+      "note": "from the description's case"
+     },
+     {
+      "kind": "pcb",
+      "zBottomMm": {
+       "value": -1.524,
+       "unit": "mm",
+       "basis": "derived",
+       "from": [
+        "mechanisms.cherry-mx.switch.pcb.thicknessMm"
+       ],
+       "note": "PCB top at z = 0"
+      },
+      "thicknessMm": {
+       "value": 1.524,
+       "unit": "mm",
+       "basis": "datasheet",
+       "source": "cherry-mx-catalogue",
+       "tol": "+/-0.15",
+       "quote": "0.06 ± 0.006",
+       "note": "converted from 0.06 in. PCB 0.06 in +/- 0.006 in. ai03's wiki gives 1.6 mm."
+      }
+     },
+     {
+      "kind": "plate",
+      "zBottomMm": {
+       "value": 0.9,
+       "unit": "mm",
+       "basis": "derived",
+       "from": [
+        "switch.housing.belowPlateMm"
+       ],
+       "note": "plate top 2.20 above the PCB minus 1.30"
+      },
+      "thicknessMm": {
+       "value": 1.3,
+       "unit": "mm",
+       "basis": "approximation",
+       "note": "as plate.thicknessMm"
+      }
+     },
+     {
+      "kind": "switch-layer",
+      "zBottomMm": {
+       "value": 0,
+       "unit": "mm",
+       "basis": "derived",
+       "from": [],
+       "note": "housing bottom on the PCB"
+      },
+      "thicknessMm": {
+       "value": 8.0,
+       "unit": "mm",
+       "basis": "derived",
+       "source": "kailh-choc-v1-drawing",
+       "quote": "5.80 + 2.20 (also 3.00 + 5.00)",
+       "note": "Derived: stem top to housing bottom (PCB top) at rest = height.above-plate 5.80 + height.below-plate 2.20; inputs from the same drawing. Excludes pins.",
+       "from": [
+        "housing.abovePlateMm",
+        "housing.belowPlateMm"
+       ]
+      },
+      "note": "to the stem top at rest (8.0)"
+     },
+     {
+      "kind": "keycaps",
+      "zBottomMm": {
+       "value": 5.2,
+       "unit": "mm",
+       "basis": "approximation",
+       "note": "Cap skirt bottom at rest = plate top (2.2) + total travel (3.0). Not a measurement."
+      },
+      "heightRef": "keycap-profiles.json (choc-mbk/choc-cs when sourced)"
+     }
+    ],
+    "pcbStandoffMm": {
+     "value": 2.0,
+     "unit": "mm",
+     "basis": "approximation",
+     "note": "Case floor to PCB underside; room for a Choc socket (1.85). Not a measurement."
+    },
+    "zFrame": "z = 0 at the PCB's top face",
+    "note": "Also stands in for Cherry MX LP, Gateron LP and Logitech GL, whose geometry is unpublished."
+   },
+   "rubber-dome-membrane": {
+    "name": "Rubber-dome office keyboard: membrane sheets, dome sheet, top case with stem guides",
+    "mechanism": "rubber-dome-membrane",
+    "plate": {
+     "material": "none",
+     "cutout": "none",
+     "thicknessMm": null
+    },
+    "pcb": null,
+    "stabilizers": "wire-in-frame",
+    "layers": [
+     {
+      "kind": "bottom-case",
+      "zTopMm": {
+       "value": 0,
+       "unit": "mm",
+       "basis": "derived",
+       "from": [],
+       "note": "z = 0 at the top of the bottom case's floor, which carries the membrane (K120: no back plate)"
+      }
+     },
+     {
+      "kind": "membrane",
+      "zBottomMm": {
+       "value": 0,
+       "unit": "mm",
+       "basis": "derived",
+       "from": [],
+       "note": "on the floor"
+      },
+      "thicknessMm": {
+       "value": 0.21,
+       "unit": "mm",
+       "basis": "derived",
+       "source": "deskthority-net-wiki-membrane-keyboard",
+       "quote": "the top and bottom membranes are around 0.06 mm thick, while the centre spacer layer is around 0.09 mm thick",
+       "note": "derived: 0.06 (top) + 0.09 (spacer) + 0.06 (bottom) from the same deskthority examination; excludes any adhesive.",
+       "from": [
+        "layers.circuitSheetMm",
+        "layers.spacerMm"
+       ]
+      }
+     },
+     {
+      "kind": "dome-sheet",
+      "zBottomMm": {
+       "value": 0.21,
+       "unit": "mm",
+       "basis": "derived",
+       "from": [
+        "layers.membraneTotalMm"
+       ],
+       "note": "on the membrane"
+      },
+      "thicknessMm": {
+       "value": 5.0,
+       "unit": "mm",
+       "basis": "approximation",
+       "note": "Dome sheet incl. domes: unknown; chosen so that domes, cap and travel fit under the 9.42 mm Mitsumi KEL height. Not a measurement."
+      }
+     },
+     {
+      "kind": "top-case",
+      "zBottomMm": {
+       "value": 2.0,
+       "unit": "mm",
+       "basis": "approximation",
+       "note": "Top frame underside resting on the dome sheet's web. Not a measurement."
+      },
+      "thicknessMm": {
+       "value": 4.0,
+       "unit": "mm",
+       "basis": "approximation",
+       "note": "Frame with stem guides. Not a measurement."
+      }
+     },
+     {
+      "kind": "keycaps",
+      "zBottomMm": {
+       "value": 5.8,
+       "unit": "mm",
+       "basis": "approximation",
+       "note": "Cap skirt bottom at rest: the sourced cap-middle height 9.42 (Mitsumi KEL, backing plate to cap middle) minus an assumed 3.6 mm to the cap middle. Not a measurement."
+      },
+      "travelMm": {
+       "value": 3.66,
+       "unit": "mm",
+       "basis": "measured-by-others",
+       "source": "x360ce-keyboards",
+       "tol": "+/-0.04",
+       "quote": "5. Logitech MK270 2.42 0.06 3.66 0.04",
+       "note": "Logitech MK270; travel to 150 gF."
+      },
+      "heightRef": "keycap-profiles.json oem rows"
+     }
+    ],
+    "referenceHeightMm": {
+     "value": 9.42,
+     "unit": "mm",
+     "basis": "secondary",
+     "source": "telcontar-net-kbk-mitsumi-rubber-dome",
+     "quote": "KEL 1998 All 3 mm 9.42 mm Rubber dome 50 gf 10 M Yes",
+     "note": "Mitsumi KEL: travel 3 mm, height 9.42 mm, 50 gf. 'Height is measured from the bottom of the backing plate to the middle of a keycap.'"
+    },
+    "zFrame": "z = 0 at the floor (or back plate) top that carries the membrane"
+   },
+   "scissor-membrane": {
+    "name": "Scissor keys over domes and a membrane on a metal base plate (laptop, slim desktop)",
+    "mechanism": "scissor",
+    "plate": {
+     "material": "steel",
+     "cutout": "none",
+     "thicknessMm": {
+      "value": 0.5,
+      "unit": "mm",
+      "basis": "approximation",
+      "note": "Metal base plate: no thickness found. Not a measurement."
+     }
+    },
+    "pcb": null,
+    "stabilizers": "wire-in-frame",
+    "layers": [
+     {
+      "kind": "backplate",
+      "zBottomMm": {
+       "value": -0.5,
+       "unit": "mm",
+       "basis": "approximation",
+       "note": "Base plate under z = 0. Not a measurement."
+      },
+      "thicknessMm": {
+       "value": 0.5,
+       "unit": "mm",
+       "basis": "approximation",
+       "note": "as plate.thicknessMm"
+      }
+     },
+     {
+      "kind": "membrane",
+      "zBottomMm": {
+       "value": 0,
+       "unit": "mm",
+       "basis": "derived",
+       "from": [],
+       "note": "on the base plate"
+      },
+      "thicknessMm": {
+       "value": 0.21,
+       "unit": "mm",
+       "basis": "derived",
+       "source": "deskthority-net-wiki-membrane-keyboard",
+       "quote": "the top and bottom membranes are around 0.06 mm thick, while the centre spacer layer is around 0.09 mm thick",
+       "note": "derived: 0.06 (top) + 0.09 (spacer) + 0.06 (bottom) from the same deskthority examination; excludes any adhesive.",
+       "from": [
+        "layers.circuitSheetMm",
+        "layers.spacerMm"
+       ]
+      },
+      "note": "office-keyboard membrane numbers reused; laptop membrane thickness not found"
+     },
+     {
+      "kind": "dome-sheet",
+      "zBottomMm": {
+       "value": 0.21,
+       "unit": "mm",
+       "basis": "derived",
+       "from": [],
+       "note": "on the membrane"
+      },
+      "thicknessMm": {
+       "value": 2.0,
+       "unit": "mm",
+       "basis": "approximation",
+       "note": "Small domes. Not a measurement."
+      }
+     },
+     {
+      "kind": "scissor-layer",
+      "zBottomMm": {
+       "value": 0.21,
+       "unit": "mm",
+       "basis": "derived",
+       "from": [],
+       "note": "scissors hook into the base plate around the dome"
+      },
+      "thicknessMm": {
+       "value": 1.6,
+       "unit": "mm",
+       "basis": "measured-by-others",
+       "source": "www-ifixit-com-teardown-macbook-pro-16-inch-2019-teardown-12",
+       "quote": "The old Magic scissor is ever-so-slightly thicker (1.6 vs 1.38 mm).",
+       "note": "Desktop Magic Keyboard (A1644 generation) scissor, measured by iFixit."
+      }
+     },
+     {
+      "kind": "keycaps",
+      "zBottomMm": {
+       "value": 2.2,
+       "unit": "mm",
+       "basis": "approximation",
+       "note": "Cap underside on the dome top. Not a measurement."
+      },
+      "thicknessMm": {
+       "value": 1.5,
+       "unit": "mm",
+       "basis": "measured-by-others",
+       "source": "www-ifixit-com-teardown-macbook-pro-13-inch-touch-bar-2018-k",
+       "tol": "about",
+       "quote": "about 1.25 mm, vs. 1.50 mm on the 2017 model",
+       "note": "2nd-gen butterfly, 2017 MacBook Pro."
+      },
+      "travelMm": {
+       "value": 1,
+       "unit": "mm",
+       "basis": "measured-by-others",
+       "source": "www-ifixit-com-teardown-magic-keyboard-teardown-50995",
+       "tol": "approx (iFixit 'best measurements')",
+       "quote": "By our best measurements, the new design offers a whopping 1 mm travel distance",
+       "note": "Desktop Magic Keyboard A1644 (2015)."
+      }
+     },
+     {
+      "kind": "top-case",
+      "note": "framed boards: the top shell around the keys, from the description's case; the cap stands about 1.5 mm above it",
+      "capAboveChassisMm": {
+       "value": 1.5,
+       "unit": "mm",
+       "basis": "secondary",
+       "source": "laptopkeys-com-blog-macbook-butterfly-vs-scissor",
+       "tol": "around",
+       "quote": "Scissor: The keycap stands noticeably above the chassis with clear sloped edges on all four sides. Total height around 1.5mm. Travel feels like a normal laptop key (around 1mm).",
+       "note": "Repair-shop identification guide, MacBook scissor keys; no measurement method."
+      }
+     }
+    ],
+    "zFrame": "z = 0 at the base plate's top"
+   },
+   "global": {
+    "sameAs": "mx-plate-pcb",
+    "name": "Final default: MX-style switches, steel plate, PCB, plate-mount Cherry stabilizers, standard heights"
+   }
+  }
+ },
+ "gaps": [
+  {
+   "mechanism": "cherry-mx",
+   "what": "stem cross arm widths 1.17 / 1.31 from Cherry",
+   "why": "No Cherry stem drawing found. '1.17±0.02' only as keycap SLOT arm width quoted second-hand from a Cherry keycap spec (deskthority); 1.31 found nowhere. Best manufacturer stem numbers are Gateron's MX-clone drawings: 1.10±0.04 (arm along the LED/pin axis) and 1.30±0.04 (perpendicular arm), cross 4.00."
+  },
+  {
+   "mechanism": "cherry-mx",
+   "what": "keycap stem socket depth; keycap bottom height above plate/housing at rest",
+   "why": "Searched Cherry catalogue keycap pages, deskthority wiki/threads. Only the old Cherry catalogue '0.43' in (cap bottom to PCB underside), which conflicts with the 11.6 mm housing; no usable source. Deskthority stem height ~3.7 mm (unreferenced)."
+  },
+  {
+   "mechanism": "cherry-mx",
+   "what": "bottom housing outer size (Cherry)",
+   "why": "Cherry drawings give only the 14.0 mm cutout and 15.6 top outline; bottom housing width only from clones (Gateron 14.00±0.05, Kailh BOX 13.95±0.05, Jade 13.97±0.05)."
+  },
+  {
+   "mechanism": "cherry-mx",
+   "what": "centre post length below housing and post diameter (Cherry)",
+   "why": "Cherry drawing dimensions only pin length 3.30 mm; post not dimensioned. Clones: Ø3.85 post, 2.70 (KS-9) / 2.80 (KS-3) / 1.40 (BOX) below housing."
+  },
+  {
+   "mechanism": "cherry-mx",
+   "what": "current Cherry metric drawing (cherry.de/cherrymx.de product specification with drawing)",
+   "why": "cherrymx.de PDF URLs returned HTML (blocked/redirected); Mouser Cherry PDFs returned HTML. Used the older inch catalogue (DigiKey mirror) and MX2A text datasheet."
+  },
+  {
+   "mechanism": "cherry-mx",
+   "what": "per-variant travel/pretravel for Black/Brown/Blue from Cherry metric sheets",
+   "why": "Only MX Red sheets opened; catalogue gives inch values per feel (linear/soft tactile/click)."
+  },
+  {
+   "mechanism": "plate",
+   "what": "aluminium/brass/FR4/POM/PC plate thicknesses from a vendor spec",
+   "why": "ai03 wiki plate pages have no numbers; swillkb lists only stainless 304/316 at 1/1.5/2/3 mm. No vendor spec with per-material thicknesses opened."
+  },
+  {
+   "mechanism": "akko-v3 / akko-cs",
+   "what": "housing dimensions, pins",
+   "why": "Only retailer listings (travel/force); no Akko drawing found."
+  },
+  {
+   "mechanism": "wooting-lekker-l60-v2",
+   "what": "housing height, pin layout, magnet position",
+   "why": "Wooting product pages give travel/force/materials only ('no metal pins'); no drawing found."
+  },
+  {
+   "mechanism": "gateron-ks-15-optical / razer-optical",
+   "what": "dimensions, light-gate pin layout, total travel (Razer)",
+   "why": "Gateron KS-15 page has travel/force/materials only; no drawing in the Gateron PDF list. Razer newsroom gives only 0.1-4.0 mm actuation range."
+  },
+  {
+   "mechanism": "gateron-ks-20 / magnetic-jade",
+   "what": "stem height above housing",
+   "why": "Drawing labels it 'T.T.' without a number."
+  },
+  {
+   "mechanism": "kailh-hotswap-mx",
+   "what": "height of the contact bosses alone",
+   "why": "Not dimensioned separately; only body 1.80/1.85 and overall 3.05."
+  },
+  {
+   "mechanism": "kailh-choc-v1",
+   "what": "plate.cutout (13.8 x 13.8) and plate.thickness (1.2)",
+   "why": "Not printed on the PG1350 drawing (only body 13.80 sq and a 1.30 flange-to-clip gap). Searched Kailh pages, keeb.io (403), ozokeyboards, splitkb results, keebtalk; no primary or secondary source opened that states 13.8 cutout or 1.2 plate. Search summaries mention '1.2mm plate' for chocs but I did not open a page that says it."
+  },
+  {
+   "mechanism": "kailh-choc-v1",
+   "what": "official Kailh-hosted PG1350 datasheet",
+   "why": "kailhswitch.com URLs for PG135001D0x returned 404; used a Kaihua drawing hosted on Global Sources (variant CPG135001D01-12)."
+  },
+  {
+   "mechanism": "kailh-choc-v1",
+   "what": "exact meaning of drawing labels",
+   "why": "The drawings name no feature; height meanings (5.80 above plate etc.) are my reading of extension lines, checked by scale. v2 readings 3.10 + 5.30 do not close to 6.40 + 2.20, so treat v2 heights with care."
+  },
+  {
+   "mechanism": "cherry-mx-low-profile",
+   "what": "housing size, height above plate/PCB, stem, pin drawing",
+   "why": "Cherry's MX LP datasheet (MX1B-L2NA) is a one-page spec without a drawing; cherry.de only gives 11.9 mm total height. Deskthority says the footprint datasheet was sent only by email. Pin positions here come only from Keebio's footprint."
+  },
+  {
+   "mechanism": "cherry-mx-ultra-low-profile",
+   "what": "any Cherry datasheet dimensions",
+   "why": "No datasheet found; only deskthority's 3.5 mm height and travel numbers."
+  },
+  {
+   "mechanism": "logitech-gl",
+   "what": "any dimension (housing, height, pins)",
+   "why": "Logitech pages render specs client-side and show no numbers; only deskthority's travel 2.7 mm / 50 gf."
+  },
+  {
+   "mechanism": "gateron-ks-27",
+   "what": "travel, pretravel, housing, pins",
+   "why": "Only the 11.75 mm height found on Gateron's blog."
+  },
+  {
+   "mechanism": "gateron-ks-33",
+   "what": "housing size, plate cutout, pin positions",
+   "why": "Gateron pages give no drawing. Keebio has a combo 'MX-Alps-Choc_V1V2_KS-33' footprint but its pads are not separable per switch type."
+  },
+  {
+   "mechanism": "alps-skcm",
+   "what": "pretravel / actuation point (original Alps)",
+   "why": "Alps 5454-31 datasheet gives only travel 3.5 and a force-vs-travel graph with no marked actuation; deskthority SKCM page has no distances. Only the Matias clone value (2.2 +/-0.2) found."
+  },
+  {
+   "mechanism": "alps-skcm",
+   "what": "slider full length, spring dimensions, leaf dimensions",
+   "why": "Not in the datasheet or deskthority page."
+  },
+  {
+   "mechanism": "topre-realforce",
+   "what": "fixed actuation point of non-APC switches (commonly said 2.2 mm)",
+   "why": "Official REALFORCE features page lists 2.2 mm only as one APC step; HHKB official pages give stroke and force only. Live realforce.co.jp returns 403; Wayback product page gave 'Key Travel 4mm' only."
+  },
+  {
+   "mechanism": "topre-realforce",
+   "what": "housing dimensions, slider diameter, keycap-mount geometry, mounting plate thickness, dome height, conical spring dimensions",
+   "why": "No Topre drawing with dimensions found; deskthority Topre page has no dimensions; Topre corporate pages (topre.co.jp) have no switch specs."
+  },
+  {
+   "mechanism": "topre-realforce",
+   "what": "stabilizer type/dimensions",
+   "why": "Only deskthority's general statement that stabiliser bars are inside the keyboard connected to the slider; no dimensions."
+  },
+  {
+   "mechanism": "ibm-model-m",
+   "what": "actuation point (datasheet)",
+   "why": "Unicomp FAQ gives max travel and peak force only; 2.5 mm peak-force travel only from sharktastica table without inline citation."
+  },
+  {
+   "mechanism": "ibm-model-m",
+   "what": "spring length / diameter / coil count",
+   "why": "Searched deskthority, Unicomp FAQ, patent US4528431 (no spring dimensions); deskthority wiki only says membrane springs are the same length as capacitive ones with fewer coils. Only a Model F figure (18.5 mm long, 2.7 mm dia, 0.30 mm wire, ambiguous) found."
+  },
+  {
+   "mechanism": "ibm-model-m",
+   "what": "rivet spacing / count, barrel plate thickness, barrel inner diameter, production backplate thickness",
+   "why": "Bolt-mod threads give drill sizes and screw lengths only; patent gives 0.050\" base plate as example. No rivet pitch found."
+  },
+  {
+   "mechanism": "ibm-model-f",
+   "what": "plate thicknesses, barrel dimensions, flipper dimensions",
+   "why": "Deskthority Model F page and US4118611 patent text contain no dimensions (patent text grep found no units)."
+  },
+  {
+   "mechanism": "ibm-beam-spring",
+   "what": "housing size, plunger dimensions, pad card thickness",
+   "why": "Only the forum height measurements found; deskthority Beam spring page has no part dimensions."
+  },
+  {
+   "mechanism": "rubber-dome-membrane",
+   "what": "membrane PET thickness from a keyboard-membrane manufacturer",
+   "why": "Only deskthority's single-sample 0.06/0.09 mm and a 1983 patent's 0.003-0.005 in spacer range were found. Membrane-switch makers (JRPanel, Epec) give industrial overlay switches, e.g. JRPanel 'printable PET films as thin as 0.002\" (50 microns)', not keyboard sheets. No 0.075/0.1/0.125 mm figure was found for keyboard membranes."
+  },
+  {
+   "mechanism": "rubber-dome-membrane",
+   "what": "rubber dome height (own height), dome base diameter, dome sheet thickness",
+   "why": "Searched deskthority, telcontar Mitsumi table, patents (US6614364, US6534736); the Samsung patent names dome height h2 but gives no value. No teardown measurement found."
+  },
+  {
+   "mechanism": "rubber-dome-membrane",
+   "what": "top case barrel/stem guide dimensions and slider size",
+   "why": "No source gives dimensions of the plunger barrels in office keyboards."
+  },
+  {
+   "mechanism": "rubber-dome-membrane",
+   "what": "Logitech K120 and Dell KB216 official travel/force",
+   "why": "Logitech product page and Dell retailer listings give no travel/force. RTINGS pages are JS/paywalled and returned no data. x360ce measured KB216 and MK270 (not K120)."
+  },
+  {
+   "mechanism": "rubber-dome-membrane",
+   "what": "total free travel to bottom-out (3.5-4 mm) from a datasheet",
+   "why": "Only Mitsumi catalogue rows (KFK 4.2 mm, KEK-2000 3.8 mm, KHK 3.5+/-0.5) and x360ce travel-to-150-gF numbers. CHERRY KC 1000 gives only pre-travel 2.8 mm."
+  },
+  {
+   "mechanism": "scissor-apple",
+   "what": "keycap pitch (centre-to-centre) for Apple laptop and Magic Keyboards",
+   "why": "No Apple figure. marco.org/2019/11 has a bar chart of key spacing and travel (Magic Keyboard, butterfly, 16-inch MBP, ...) only as an image with no numbers in text; values were not read off it to avoid estimating. Forum keycap 16 x 15.5 mm and gap 1.33 mm are the only numbers."
+  },
+  {
+   "mechanism": "scissor-apple",
+   "what": "rubber dome height, membrane/flex PCB thickness, backplate thickness, backlight layer thickness, total key-stack height",
+   "why": "iFixit MBP16 and A1644 teardowns describe layers but give only scissor thickness (1.38/1.6 mm). Absolute keycap thickness for MBP16 not given (only '+0.2 mm vs butterfly')."
+  },
+  {
+   "mechanism": "scissor-apple-mbp16-2019",
+   "what": "AppleInsider measured travel comparison (0.6-0.7 mm butterfly, 1.2-1.5 mm 2012-2015)",
+   "why": "appleinsider.com and forums.appleinsider.com returned 403/blocked; the numbers were only seen in search snippets and are not included."
+  },
+  {
+   "mechanism": "butterfly-apple",
+   "what": "official butterfly travel (0.55 mm)",
+   "why": "Apple newsroom 2015 and apple.com/macbook/design give only relative claims (40% thinner mechanism, 34% thinner keyboard, 17% larger keys). 0.55 mm appears only in an unsourced repair blog; iFixit and The Register say 0.7 mm. No primary source for 2016-2019 travel."
+  },
+  {
+   "mechanism": "butterfly-apple",
+   "what": "butterfly mechanism height, dome height, silicone/nylon membrane thickness",
+   "why": "iFixit 2018/2019 describe the membrane material but no thickness; deskthority says only 'thicker layer'."
+  },
+  {
+   "mechanism": "scissor-apple",
+   "what": "Apple keycap size in mm",
+   "why": "Apple gives only '17% larger keys' (MacBook 2015). No mm key size from Apple."
+  },
+  {
+   "mechanism": "cherry-stabilizer",
+   "what": "Cherry datasheet A for 6u, 6.25u, 7u",
+   "why": "Cherry table lists A only for 1x2/1x2.25/1x2.75 (23.8), 1x3 (38.1), 1x8 (133.35); 6u/6.25u/7u come only from swillkb/kad/ai03 community tools (47.5 or 47.625 / 50 / 57.15 per side). Cherry's 3u+ frame drawing title includes 1x7 but no A value for it."
+  },
+  {
+   "mechanism": "cherry-stabilizer",
+   "what": "housing height, housing footprint, stem (support bracket) dimensions, MX cross on stab stem",
+   "why": "Cherry drawings show the housing and support only pictorially; no dimensions. KeyboardCo 'data sheet' page for Cherry PCB-mount stabilizer set now 404s/redirects. No manufacturer page with housing height found."
+  },
+  {
+   "mechanism": "cherry-stabilizer",
+   "what": "wire diameter from Cherry; wire leg length / bend geometry / end-to-end length per size",
+   "why": "Only Sneakbox (1.6 mm, 15u wire) and Geon (1.6 mm, ambiguous wording) state a diameter. KeebTalk thread asking for official wire specs has no numbers. Retail search snippets claiming 1.2/1.5/2.0 mm were not verified (mostly PCB thickness)."
+  },
+  {
+   "mechanism": "cherry-stabilizer",
+   "what": "PCB screw-in stab screw size / thread, plate-mount clip geometry",
+   "why": "Not searched to a source; no drawing found."
+  },
+  {
+   "mechanism": "costar-stabilizer",
+   "what": "insert dimensions, wire diameter, Costar manufacturer cutout",
+   "why": "Only swillkb code gives the Costar slot (3.3 x 14.2 mm, y -6.45..+7.75). Deskthority 'Costar Stabilizer Plate Measurements' diagram attachment requires login. Deskthority wiki gives no numbers."
+  },
+  {
+   "mechanism": "alps-stabilizer",
+   "what": "Alps stabilizer hardware dimensions, PCB holes",
+   "why": "Only swillkb kad slot positions found; ai03 Alps footprints contain no stabilizer holes (Alps stabs are plate mounted)."
+  },
+  {
+   "mechanism": "topre-stabilizer",
+   "what": "official Topre spacing for any size, wire type",
+   "why": "Only a forum claim (47.625) and a measurement of a keycap CAD model (47.475) for 6u; nothing for 2u/6.25u Topre; no Topre drawing."
+  },
+  {
+   "mechanism": "cherry-stabilizer",
+   "what": "ai03 wiki Plate Guide numbers",
+   "why": "wiki.ai03.com/books/plate/page/plate-guide returns 404; current ai03 wiki plate pages contain no stabilizer numbers."
+  }
+ ]
+}

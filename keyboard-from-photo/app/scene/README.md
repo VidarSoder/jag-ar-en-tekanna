@@ -10,7 +10,9 @@ The setting SeeTangent's keyboards are shown in: a gaming desk at night. Made by
 
 A keyboard is put into the setting with
 [`eval/references/building/merge_setting.py`](../../eval/references/building/merge_setting.py)
-(`merge(keyboard_glb_bytes, setting_glb_path)`), which keeps the keyboard's "build" animation.
+(`merge(keyboard_glb_bytes, setting_glb_path)`), which keeps the keyboard's "build" animation, and in
+the browser by its twin [`src/building/merge-setting.js`](../src/building/merge-setting.js), which fetches
+`setting.glb` from here.
 
 ## Credits
 

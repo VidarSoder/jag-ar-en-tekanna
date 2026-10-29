@@ -43,6 +43,8 @@ eval/references/
 │   ├── glb.py              GLB writer: every part a node with its ink outline, the plan, the "build" animation
 │   ├── merge_setting.py    a keyboard's GLB put into the gaming desk (app/scene/setting.glb), its animation kept
 │   └── fonts/              Noto Sans SemiBold, Noto Sans Symbols 2, Noto Sans Math (OFL.txt): the legends' type
+│                           (building/ has a JavaScript twin, app/src/building/, for the browser: change both,
+│                           then run tests/builder-in-javascript.test.mjs)
 ├── viewing/
 │   ├── camera.py           the fitted camera (pinhole, k1), its JSON
 │   └── render.py           z-buffer silhouette, shaded picture, edges (CPU)

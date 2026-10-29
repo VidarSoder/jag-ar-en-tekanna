@@ -1,7 +1,8 @@
 // Build SeeTangent for shipping: app/ -> dist/ with the shared builder (web-shell/building), which
 // bundles, inlines, copies and writes the headers. What is SeeTangent's own is here: one bundle
 // (main.js, the page), the three pages, what is copied (the examples, the vendored 3D viewer, the
-// icons) and how long each kind of file is cached.
+// icons, and what the in-browser builder fetches: the desk, its tables and legend fonts) and how
+// long each kind of file is cached.
 //
 //   node keyboard-from-photo/publishing/build.mjs [--site https://example.com/]
 
@@ -17,7 +18,7 @@ buildSite({
   entries: ["src/main.js"],
   pages: ["index.html", "hur-funkar-det.html", "licenser.html"],
   // model-viewer is not bundled: it is loaded as it is, from its pinned folder (SHA256SUMS).
-  copy: ["vendor/model-viewer@3.5.0", "examples", "about", "scene/environment.hdr", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.jpg", "manifest.webmanifest"],
+  copy: ["vendor/model-viewer@3.5.0", "examples", "about", "scene/environment.hdr", "scene/setting.glb", "src/building/data", "icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.jpg", "manifest.webmanifest"],
   // model-viewer reads the models' embedded legend textures through blob: URLs it makes itself.
   connectBlob: true,
   cache: {

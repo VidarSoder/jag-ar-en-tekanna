@@ -8,6 +8,12 @@
 // The stage, its classes and its flight of the photo are the shared ones (web-shell's stage.css,
 // as SeeKopp's main.js drives them). The 3D view is model-viewer for now, until the shared viewer
 // (web-shell) takes over with a keyboard material and the build as a shader hook.
+//
+// A keyboard/1 description (what the reading model will output) is built here, in the browser,
+// by the Python builder's twin (building/build-keyboard.js) and shown as the examples are
+// (fromDescription); the examples keep their prebuilt GLBs.
+
+import { buildKeyboard, loadKit } from "./building/build-keyboard.js";
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -15,7 +21,7 @@ const num = (v) => v.toLocaleString("sv-SE");
 const stage = $("stage"), viewEl = stage.querySelector(".view"), frame = $("frame"), mv = $("viewer");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let comparing = false;   // the photo beside the model, rather than docked in the corner
-let last = null;         // what was shown last, for "Gör om": { example } or { file }
+let last = null;         // what was shown last, for "Gör om": { example }, { file } or { description }
 let current = null;      // the example on screen: { id, name, keys }
 let generation = 0;      // a newer click makes older work stale
 const examplesInfo = fetch("examples/examples.json", { cache: "no-cache" }).then((r) => r.json());
@@ -78,6 +84,35 @@ async function fromExample(id) {
   if (stale()) return;
   reveal();
 }
+
+// --- a description: built here, in the browser ---------------------------------------------
+
+// A keyboard/1 description built into the animated 3D keyboard on the desk, then shown and
+// narrated as an example is (its GLB carries the build). `photo` (an ImageBitmap) is the photo it
+// was read from, docked in the corner as an example's; without one the stage shows the model alone.
+async function fromDescription(description, photo = null) {
+  last = { description };
+  const gen = ++generation;
+  const stale = () => gen !== generation;
+  begin();
+  if (photo) showPhotoOnStage(photo);
+  else $("photo").hidden = true;
+  progress("build", 0);
+  await new Promise(requestAnimationFrame);                // the status shows before the work starts
+  const bytes = await buildKeyboard(description, await loadKit());
+  if (stale()) return;
+  const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
+  const model = showModel(bytes.buffer);
+  await loaded;
+  if (stale()) return;
+  const id = String(description.id ?? "tangentbord").replace(/[^\w-]+/g, "-");
+  current = { id, name: description.name ?? "", keys: description.keys.length, build: model.build, footprintMm: model.footprintMm };
+  mv.pause();
+  mv.currentTime = 0;
+  reveal();
+}
+// Until the reading model runs on the page, a description can be handed in from the console.
+window.buildFromDescription = (description) => run(() => fromDescription(description));
 
 // A built keyboard, from its GLB's bytes. Everything the page needs to show it and narrate its
 // build comes from the file itself (the scene's extras.assembly, written by glb.py): the beats,
@@ -355,7 +390,8 @@ for (const b of examples) b.onclick = () => { select(b); run(() => fromExample(b
 const upload = (f) => { if (f) { select(null); run(() => fromPhoto(f)); } };
 $("file").onchange = (e) => { upload(e.target.files[0]); e.target.value = ""; };
 for (const b of document.querySelectorAll(".pick")) b.onclick = () => usable(b) && $("file").click();
-$("again").onclick = () => usable($("again")) && last && run(() => (last.example ? fromExample(last.example) : fromPhoto(last.file)));
+$("again").onclick = () => usable($("again")) && last && run(() => (last.example ? fromExample(last.example)
+  : last.description ? fromDescription(last.description) : fromPhoto(last.file)));
 $("notice-retry").onclick = () => { $("notice").hidden = true; examples[0].focus(); };
 $("rebuild").onclick = () => usable($("rebuild")) && play();
 addEventListener("dragover", (e) => { e.preventDefault(); document.body.classList.add("dragging"); });
