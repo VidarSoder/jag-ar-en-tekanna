@@ -96,6 +96,12 @@ const name = (seed) => `s${String(seed).padStart(6, "0")}`;
       console.log(`\nseeds ${seeds[0]}-${seeds.at(-1)} hung the renderer: left out from now on (${STUCK})`);
       process.exit(3);
     }
+    // Most of a batch failing is the renderer broken (a lost GL context, "memory access out of
+    // bounds"), not the scenes: stop, so the run restarts with a fresh Chrome.
+    if (drawn.filter((s) => s.skipped).length > seeds.length / 2) {
+      console.log(`\nseeds ${seeds[0]}-${seeds.at(-1)}: the renderer failed on most (${drawn.find((s) => s.skipped).skipped}); stopping for a fresh start`);
+      process.exit(4);
+    }
     for (const s of drawn) {
       if (s.skipped) { skipped++; console.log(`\nseed ${s.seed} skipped: ${s.skipped}`); continue; } // the same seed is always skipped
       const id = name(s.seed);
