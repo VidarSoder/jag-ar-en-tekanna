@@ -8,7 +8,55 @@
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Swedish_keyboard_20050614.jpg",
   "iou": 0.9682,
-  "v": "277c05fc3a"
+  "build": {
+   "internals": "rubber-dome-membrane",
+   "beats": [
+    {
+     "part": "plan",
+     "at": 0.0
+    },
+    {
+     "part": "case",
+     "at": 0.45
+    },
+    {
+     "part": "layer:membrane",
+     "at": 0.65
+    },
+    {
+     "part": "layer:domeweb",
+     "at": 0.85
+    },
+    {
+     "part": "switches",
+     "at": 1.05,
+     "count": 108
+    },
+    {
+     "part": "keys",
+     "at": 1.325,
+     "count": 108
+    },
+    {
+     "part": "anatomy",
+     "at": 2.052
+    },
+    {
+     "part": "assemble",
+     "at": 2.952
+    },
+    {
+     "part": "type",
+     "at": 5.456
+    },
+    {
+     "part": "done",
+     "at": 7.101
+    }
+   ],
+   "durationS": 7.101
+  },
+  "v": "9ac41a6980"
  },
  {
   "id": "apple-wireless-keyboard-swedish",
@@ -19,7 +67,55 @@
   "license": "CC BY 2.0",
   "source": "https://www.flickr.com/photos/creative_tools/5077889553/",
   "iou": 0.7889,
-  "v": "c41be5f2b5"
+  "build": {
+   "internals": "scissor-membrane",
+   "beats": [
+    {
+     "part": "plan",
+     "at": 0.0
+    },
+    {
+     "part": "case",
+     "at": 0.45
+    },
+    {
+     "part": "layer:backplate",
+     "at": 0.65
+    },
+    {
+     "part": "layer:membrane",
+     "at": 0.85
+    },
+    {
+     "part": "switches",
+     "at": 1.05,
+     "count": 79
+    },
+    {
+     "part": "keys",
+     "at": 1.325,
+     "count": 79
+    },
+    {
+     "part": "anatomy",
+     "at": 1.956
+    },
+    {
+     "part": "assemble",
+     "at": 2.856
+    },
+    {
+     "part": "type",
+     "at": 5.185
+    },
+    {
+     "part": "done",
+     "at": 6.83
+    }
+   ],
+   "durationS": 6.83
+  },
+  "v": "eab9c48792"
  },
  {
   "id": "logitech-k835-norwegian",
@@ -30,7 +126,60 @@
   "license": "CC BY-SA 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Logitech_K835_TKL_(Norwegian_layout)_(51253001971).png",
   "iou": 0.9445,
-  "v": "b5bca9f252"
+  "build": {
+   "internals": "mx-plate-pcb",
+   "beats": [
+    {
+     "part": "plan",
+     "at": 0.0
+    },
+    {
+     "part": "case",
+     "at": 0.45
+    },
+    {
+     "part": "layer:pcb",
+     "at": 0.65
+    },
+    {
+     "part": "layer:plate",
+     "at": 0.85
+    },
+    {
+     "part": "switches",
+     "at": 1.05,
+     "count": 85
+    },
+    {
+     "part": "stabs",
+     "at": 1.17,
+     "count": 3
+    },
+    {
+     "part": "keys",
+     "at": 1.325,
+     "count": 85
+    },
+    {
+     "part": "anatomy",
+     "at": 2.018
+    },
+    {
+     "part": "assemble",
+     "at": 2.918
+    },
+    {
+     "part": "type",
+     "at": 5.408
+    },
+    {
+     "part": "done",
+     "at": 7.053
+    }
+   ],
+   "durationS": 7.053
+  },
+  "v": "1da1c4f240"
  },
  {
   "id": "raspberry-pi-keyboard-norwegian",
@@ -41,7 +190,55 @@
   "license": "CC BY-SA 2.0",
   "source": "https://www.flickr.com/photos/aleksandersen/50888964576/",
   "iou": 0.9314,
-  "v": "11c6a37898"
+  "build": {
+   "internals": "rubber-dome-membrane",
+   "beats": [
+    {
+     "part": "plan",
+     "at": 0.0
+    },
+    {
+     "part": "case",
+     "at": 0.45
+    },
+    {
+     "part": "layer:membrane",
+     "at": 0.65
+    },
+    {
+     "part": "layer:domeweb",
+     "at": 0.85
+    },
+    {
+     "part": "switches",
+     "at": 1.05,
+     "count": 79
+    },
+    {
+     "part": "keys",
+     "at": 1.325,
+     "count": 79
+    },
+    {
+     "part": "anatomy",
+     "at": 1.982
+    },
+    {
+     "part": "assemble",
+     "at": 2.882
+    },
+    {
+     "part": "type",
+     "at": 5.261
+    },
+    {
+     "part": "done",
+     "at": 6.906
+    }
+   ],
+   "durationS": 6.906
+  },
+  "v": "a434a1a463"
  },
  {
   "id": "office-black-100",
@@ -52,6 +249,54 @@
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Key_board.jpg",
   "iou": 0.9462,
-  "v": "22cc285885"
+  "build": {
+   "internals": "rubber-dome-membrane",
+   "beats": [
+    {
+     "part": "plan",
+     "at": 0.0
+    },
+    {
+     "part": "case",
+     "at": 0.45
+    },
+    {
+     "part": "layer:membrane",
+     "at": 0.65
+    },
+    {
+     "part": "layer:domeweb",
+     "at": 0.85
+    },
+    {
+     "part": "switches",
+     "at": 1.05,
+     "count": 104
+    },
+    {
+     "part": "keys",
+     "at": 1.325,
+     "count": 104
+    },
+    {
+     "part": "anatomy",
+     "at": 2.066
+    },
+    {
+     "part": "assemble",
+     "at": 2.966
+    },
+    {
+     "part": "type",
+     "at": 5.498
+    },
+    {
+     "part": "done",
+     "at": 7.143
+    }
+   ],
+   "durationS": 7.143
+  },
+  "v": "c34b32e03f"
  }
 ]

@@ -1,6 +1,6 @@
 // SeeTangent's page: a click on an example "reads" its photo the way SeeKopp reads a cup (the
 // photo large and scanned, the keyboard's outline and then every key traced on it, the verdict
-// stamped), then the photo docks in the corner and the keyboard builds itself in 3D, key by key
+// stamped), then the photo docks in the corner and the keyboard builds itself in 3D, part by part
 // (the reference model's "build" animation). The examples are the 3D gold (eval/references/):
 // read and built by hand, since the reading of one's own photos is still being trained. One's
 // own photo is shown and scanned, then the page says so, honestly; it never leaves the browser.
@@ -70,7 +70,7 @@ async function fromExample(id) {
   progress("build", 0);
   await loaded;
   if (stale()) return;
-  current = { id, name: info.name, keys: info.keys };
+  current = { id, name: info.name, keys: info.keys, build: info.build };
   mv.pause();
   mv.currentTime = 0;
   await wait(reduced ? 0 : 500);                           // the verdict has its moment
@@ -85,18 +85,93 @@ function reveal() {
   stage.classList.add("has-mug");
   $("stamp").classList.remove("show");
   play();
-  progressDone();
   $("speed").textContent = num(current.keys);
   $("spec").classList.add("on");
   setActions("ready");
   window.ready = true;                                     // for capturing the page when it is done
 }
 
-// The keyboard builds itself: the case rises, the keys drop in from F and J outward.
+// The keyboard builds itself (the model's "build" animation, assembly.py): its plan drawn on the
+// mat, every part grown in an exploded stack, the stack held, then assembled from the bottom up,
+// and a word typed on it. The page narrates it in the status box, part by part, flies the camera
+// from close and low over the stack out to the desk as it assembles, and brings the room's light
+// up as the last cap lands.
+const PARTS = { case: "Hölje", "layer:pcb": "Kretskort", "layer:plate": "Stålplatta", "layer:membrane": "Membran",
+  "layer:domeweb": "Kupolmatta", "layer:backplate": "Bottenplatta", stabs: "stabilisatorer", keys: "tangenter" };
+const SWITCHES = { "mx-plate-pcb": "brytare", "rubber-dome-membrane": "gummikupoler", "scissor-membrane": "saxar" };
+const BEATS = { plan: "Ritar planen", anatomy: "Alla delar", assemble: "Monterar", type: "Skriver SEETANGENT", done: "Klart" };
+const CLOSE = { orbit: "-36deg 72deg 0.68m", target: "0m 0.07m -0.14m" };     // low over the plan
+const DRIFT = { orbit: "-16deg 67deg 0.74m", target: "0m 0.085m -0.14m" };    // round the stack as it grows
+const NEAR = { orbit: "-12deg 60deg 0.78m", target: "0m 0.045m -0.14m" };     // the board assembling and typing
+const DIM = 0.55;                                          // the room's light while the board is built
+let playing = 0;
+
+function beatLabels(build) {
+  let n = 0;
+  return (build?.beats ?? []).map((b) => {
+    if (BEATS[b.part]) return { ...b, label: BEATS[b.part] };
+    const no = String(++n).padStart(2, "0");
+    const name = b.part === "switches" ? SWITCHES[build.internals] ?? "brytare" : PARTS[b.part] ?? b.part;
+    return { ...b, label: `${no} · ${b.count ? `${num(b.count)} ${name}` : name}` };
+  });
+}
+
 function play() {
+  const run = ++playing;
+  const build = current?.build;
+  const beats = beatLabels(build);
+  const end = build?.durationS ?? mv.duration;
+  const home = { orbit: mv.getAttribute("camera-orbit"), target: mv.getAttribute("camera-target") };
   mv.pause();
   mv.currentTime = 0;
+  if (reduced || !beats.length) {                           // no motion: the board as it stands
+    mv.currentTime = end;
+    mv.exposure = 1;
+    progressDone();
+    return;
+  }
+  const assemble = beats.find((b) => b.part === "assemble")?.at ?? end / 2;
+  const built = beats.find((b) => b.part === "type")?.at ?? end;
+  mv.interpolationDecay = 260;                              // the camera glides rather than snaps
+  mv.cameraOrbit = CLOSE.orbit;
+  mv.cameraTarget = CLOSE.target;
+  mv.jumpCameraToGoal();
+  mv.exposure = DIM;
   mv.play({ repetitions: 1 });
+  let drifting = false, flown = false;
+  const tick = () => {
+    if (run !== playing) return;
+    const t = mv.currentTime;
+    const beat = beats.filter((b) => b.at <= t).pop() ?? beats[0];
+    $("status").classList.add("on");
+    $("status-text").textContent = beat.label;
+    const f = Math.min(t / end, 1);
+    $("status-pct").textContent = `${Math.round(f * 100)} %`;
+    $("status-bar").style.transform = `scaleX(${f.toFixed(3)})`;
+    if (!drifting && t >= 0.6) {
+      drifting = true;
+      mv.cameraOrbit = DRIFT.orbit;
+      mv.cameraTarget = DRIFT.target;
+    }
+    if (!flown && t >= assemble) {                           // down to the board as it assembles
+      flown = true;
+      mv.cameraOrbit = NEAR.orbit;
+      mv.cameraTarget = NEAR.target;
+    }
+    const light = Math.min(Math.max((t - (built - 0.9)) / 0.9, 0), 1);
+    mv.exposure = DIM + (1 - DIM) * light * light * (3 - 2 * light);
+    if (t >= end - 0.02 || (t > 0.2 && mv.paused)) {     // done: pull back to the whole desk
+      mv.exposure = 1;
+      mv.interpolationDecay = 420;
+      mv.cameraOrbit = home.orbit;
+      mv.cameraTarget = home.target;
+      setTimeout(() => { if (run === playing) mv.interpolationDecay = 50; }, 2600);
+      progressDone();
+      return;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
 
 // --- one's own photo: shown and scanned, then told how it is ------------------------------
@@ -121,6 +196,7 @@ async function fromPhoto(file) {
 }
 
 function begin() {
+  playing++;                                               // a build still narrating stops
   $("notice").hidden = true;
   stage.classList.add("busy");
   stage.classList.remove("has-mug");

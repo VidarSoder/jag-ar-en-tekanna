@@ -1,202 +1,203 @@
-"""How a keyboard assembles when it appears: a teleporter that builds it as it is built, from the
-inside out. One timing for every viewer: the GLB carries it as an animation ("build") with its
-effect parts, and as a table per part (the nodes' extras), so the site's own viewer can redo it in
-shaders (glow, dissolve, bloom).
+"""How a keyboard assembles when it appears: an anatomy, then the build. One timing for every
+viewer: the GLB carries it as an animation ("build"), and as a table per part (the nodes' extras)
+and per beat (the scene's extras), so a page can narrate it and the site's own viewer can redo it
+in shaders.
 
-  1. A hologram of the case (a translucent cyan box) flickers up.
-  2. A scan beam sweeps the board from front to back; the case (a tray) is printed out of the
-     table behind it.
-  3. The mechanism's layers drop into the tray one after the other, bottom first (a PCB and its
-     plate; a membrane and its dome sheet; a base plate and its membrane).
-  4. Every key's switch (or dome) lands in its place, in a wave front to back with a lean left to
-     right, spinning a quarter turn and growing from half its size; a key's stabilizer lands just
-     before its switch.
-  5. Shortly after its switch, every key gets a glowing landing pad and a column of light; the cap
-     teleports down the column from high above, spinning a full turn and growing from a third of
-     its size, lands on its switch with a squash and settles; the column collapses into the pad,
-     which fades. The space bar comes last, heavier.
-  6. A system check: once every key is in, a ripple runs out from F and J, each key dipping as if
-     pressed.
+  1. Plan: the board's plan is drawn on the mat in cyan lines, from the middle out: the case's
+     outline, every key's outline and two dimension lines.
+  2. Extrude: the parts grow out of nothing, each at its height in an exploded stack over the
+     plan, bottom first: the case on the mat, the mechanism's layers above it, every switch (and
+     stabilizer) in a wave, every cap in a wave above those. A part grows upward from its own base.
+  3. Anatomy: the stack holds, every level breathing a little out of step with the next.
+  4. Assemble, bottom up: each layer drops into place (falling, not easing: a drop speeds up),
+     seats with a small click and settles; the switches drop into the plate in a wave from the
+     middle out; then the caps, each landing on its switch, pressing it a key's travel and
+     springing back, with a cyan contact frame flashing out from it. The space bar comes last.
+  5. Type: the board types SEETANGENT, key by key.
 
-All times in seconds, lengths in millimetres, the board's frame (x right, y back, z up).
+Parts move only straight up and down and grow only upward: nothing spins or swings through a
+neighbour, nothing squashes sideways. All times in seconds, lengths in millimetres, the board's
+frame (x right, y back, z up).
 """
 
 import math
 
-HOLO_IN = 0.25              # the hologram flickers up
-SWEEP_START = 0.3           # the scan beam starts at the front edge
-SWEEP = 0.95                # and reaches the back edge
-LAYER_GAP = 0.08            # after the case is printed, before the first layer
-LAYER_FALL = 0.3            # a layer's drop into the tray
-LAYER_EVERY = 0.28          # between one layer and the next
-LAYER_DROP_MM = 45.0
-SWITCH_GAP = 0.06           # after the last layer, before the first switch
-SWITCH_SPAN = 0.85          # the switch wave, front to back
-SWITCH_LEAN = 0.2           # and left to right
-SWITCH_FALL = 0.3
-SWITCH_DROP_MM = 50.0
-STAB_BEFORE = 0.06          # a stabilizer lands this long before its switch
-CAP_AFTER = 0.55            # a cap lands this long after its switch
-FLIGHT = 0.42               # a key's fall down its column
-SETTLE = 0.26               # its squash and settle after landing
-LEAN = 0.28                 # extra delay across the board, left to right
-COLUMN_MM = 110.0           # the light column's height (the key starts at its top)
-SPACE_COLUMN_MM = 150.0
-CHECK_GAP = 0.18            # after the last key, before the check ripple
-CHECK_PER_MM = 0.0016       # the ripple's delay per millimetre from the homing keys
-CHECK_DIP_MM = 1.4
-CHECK_TIME = 0.2
-STARTS = ("F", "J")         # where the check ripple starts (the middle of the board if neither)
-
-
-def _jitter(i):
-    """A small, fixed per-key offset, so a row does not land as one."""
-    return ((math.sin(i * 12.9898) * 43758.5453) % 1.0 - 0.5) * 0.04
+PLAN = (0.0, 0.7)            # the plan draws on, from the middle out
+EXTRUDE_AT = 0.45            # the case starts to grow
+EXTRUDE = 0.34               # one part's growth
+LAYER_EVERY = 0.2            # between one layer's growth and the next
+WAVE = 0.5                   # a wave of switches or caps growing, middle out
+GAP_MM = 34.0                # between levels of the exploded stack
+CAP_GAP_MM = 12.0            # extra air over the switches, for the caps
+HOLD = 0.9                   # the anatomy, held
+BREATH_MM = 1.2              # each level's float while held
+FALL_MM_S2 = 6000.0          # a drop's acceleration (about 0.6 g): a little slow, so the eye can follow it
+SEAT_MM = 0.5                # a layer's or switch's click below its place, then back
+TRAVEL_MM = 1.2              # a cap's press into its switch as it lands
+SETTLE = 0.16
+SWITCH_GAP = 0.08            # after the last layer seats, before the first switch drops
+SWITCH_WAVE = 0.6
+CAP_LEAD = 0.42              # the first cap drops this long after the first switch
+CAP_WAVE = 0.95
+FLASH = 0.24                 # a contact frame's flash
+TYPE_GAP = 0.3               # after the last cap, before typing
+TYPE_EVERY = 0.15
+TYPE_DOWN, TYPE_HOLD, TYPE_UP = 0.045, 0.03, 0.07   # 0.145 s: a double letter stays two presses
+TYPE_MM = 3.2                # a typed key goes all the way down
+WORD = "SEETANGENT"
+STARTS = ("F", "J")          # the middle of the waves (the middle of the board if neither)
 
 
 def ease_out(f):
     return 1 - (1 - f) ** 3
 
 
+def smooth(f):
+    f = min(max(f, 0.0), 1.0)
+    return f * f * (3 - 2 * f)
+
+
+def fall_time(h):
+    """How long a part takes to fall h millimetres from rest."""
+    return math.sqrt(2 * h / FALL_MM_S2) if h > 0 else 0.0
+
+
+def _jitter(i):
+    """A small, fixed per-part offset, so a wave does not move as one."""
+    return ((math.sin(i * 12.9898) * 43758.5453) % 1.0 - 0.5) * 0.03
+
+
 def schedule(parts):
-    """parts: the builder's (keys, switches, layers, case). Returns {"layers": {label: landing},
-    "switches": {index: landing}, "stabs": {index: landing}, "keys": {index: landing}, "check":
-    {index: dip time}}."""
+    """parts: the builder's (keys, switches, stabs, layers, case). Returns the levels' heights,
+    every part's growth and landing time, the typing, the beats and the duration."""
     keys, case = parts["keys"], parts["case"]
     W, D = case["widthMm"], case["depthMm"]
-    printed = SWEEP_START + SWEEP
-    layers = {label: printed + LAYER_GAP + LAYER_FALL + n * LAYER_EVERY for n, label in enumerate(parts.get("layers", []))}
-    first = (max(layers.values()) if layers else printed) + SWITCH_GAP + SWITCH_FALL
-    switches = {}
-    for k in parts.get("switches", []):
-        x, y = k["pivotMm"][0], k["pivotMm"][1]
-        switches[k["index"]] = first + SWITCH_SPAN * min(max(y / D, 0), 1) + SWITCH_LEAN * x / W + _jitter(k["index"])
-    stabs = {i: t - STAB_BEFORE for i, t in switches.items()}
-    land = {}
-    for k in keys:
-        x, y = k["pivotMm"][0], k["pivotMm"][1]
-        under = switches.get(k["index"], first + SWITCH_SPAN * min(max(y / D, 0), 1) + SWITCH_LEAN * x / W)
-        land[k["index"]] = under + CAP_AFTER + _jitter(k["index"] + 101)
-    spaces = [k["index"] for k in keys if k["w"] >= 4]
-    last = max(land.values()) if land else first
-    for n, i in enumerate(spaces):
-        land[i] = last + 0.14 + 0.06 * n
+    layers = parts.get("layers", [])
+    nl = len(layers)
+    lift = {"case": 0.0, **{label: GAP_MM * (n + 1) for n, label in enumerate(layers)}}
+    lift["switch"] = GAP_MM * (nl + 1)
+    lift["key"] = GAP_MM * (nl + 2) + CAP_GAP_MM
     starts = [k["pivotMm"][:2] for k in keys if k["legend"].strip().upper() in STARTS] or [[W / 2, D / 2]]
-    check_from = max(land.values(), default=first) + SETTLE + CHECK_GAP
-    check = {k["index"]: check_from + CHECK_PER_MM * min(math.dist(k["pivotMm"][:2], s) for s in starts) for k in keys}
-    return {"layers": layers, "switches": switches, "stabs": stabs, "keys": land, "check": check}
+    far = max(math.dist(p, s) for p in ([0, 0], [W, 0], [0, D], [W, D]) for s in starts)
+    reach = lambda xy: min(math.dist(xy, s) for s in starts) / far          # 0 at F/J .. 1 at the far corner
+
+    grow = {"case": EXTRUDE_AT}
+    for n, label in enumerate(layers):
+        grow[label] = EXTRUDE_AT + LAYER_EVERY * (n + 1)
+    first_switch = EXTRUDE_AT + LAYER_EVERY * (nl + 1)
+    switches = {s["index"]: s for s in parts.get("switches", [])}
+    grow_switch = {i: first_switch + WAVE * reach(s["pivotMm"][:2]) + _jitter(i) for i, s in switches.items()}
+    first_cap = first_switch + WAVE * 0.55
+    grow_key = {k["index"]: first_cap + WAVE * reach(k["pivotMm"][:2]) + _jitter(k["index"] + 7) for k in keys}
+    grown = max([EXTRUDE_AT, *grow.values(), *grow_switch.values(), *grow_key.values()]) + EXTRUDE
+
+    hold_from, assemble = grown, grown + HOLD
+    land = {}
+    t = assemble
+    for label in layers:                                     # the layers, bottom first
+        t += fall_time(lift[label])
+        land[label] = t
+        t += SETTLE * 0.6
+    switch_from = t + SWITCH_GAP
+    land_switch = {i: switch_from + SWITCH_WAVE * reach(s["pivotMm"][:2]) + _jitter(i) + fall_time(lift["switch"])
+                   for i, s in switches.items()}
+    land_stab = {i: t0 - 0.05 for i, t0 in land_switch.items()}
+    cap_from = switch_from + CAP_LEAD
+    land_key = {}
+    for k in keys:
+        t0 = cap_from + CAP_WAVE * reach(k["pivotMm"][:2]) + _jitter(k["index"] + 13) + fall_time(lift["key"])
+        land_key[k["index"]] = max(t0, land_switch.get(k["index"], 0.0) + 0.12)    # never before its switch
+    spaces = [k["index"] for k in keys if k["w"] >= 4]
+    last = max(land_key.values(), default=cap_from)
+    for n, i in enumerate(spaces):
+        land_key[i] = last + 0.16 + 0.08 * n
+    built = max(land_key.values(), default=cap_from) + SETTLE
+
+    typed = []
+    by_letter = {}
+    for k in keys:
+        by_letter.setdefault(k["legend"].strip().upper(), []).append(k["index"])
+    t = built + TYPE_GAP
+    for ch in WORD:
+        if by_letter.get(ch):
+            typed.append((by_letter[ch][0], t))
+            t += TYPE_EVERY
+    done = (typed[-1][1] + TYPE_DOWN + TYPE_HOLD + TYPE_UP if typed else built) + 0.15
+
+    beats = [{"part": "plan", "at": PLAN[0]}, {"part": "case", "at": grow["case"]}]
+    beats += [{"part": label, "at": grow[label]} for label in layers]
+    if switches:
+        beats.append({"part": "switches", "at": first_switch, "count": len(switches)})
+    if parts.get("stabs"):
+        beats.append({"part": "stabs", "at": first_switch + 0.12, "count": len(parts["stabs"])})
+    beats.append({"part": "keys", "at": first_cap, "count": len(keys)})
+    beats.append({"part": "anatomy", "at": hold_from})
+    beats.append({"part": "assemble", "at": assemble})
+    if typed:
+        beats.append({"part": "type", "at": built + TYPE_GAP})
+    beats.append({"part": "done", "at": done})
+    return {"lift": lift, "grow": grow, "growSwitch": grow_switch, "growKey": grow_key,
+            "hold": (hold_from, assemble), "land": land, "landSwitch": land_switch, "landStab": land_stab,
+            "landKey": land_key, "typed": typed, "built": built, "beats": beats, "duration": done}
 
 
-def layer_motion(t, land):
-    """A layer at time t: (lift mm, scale). Hidden until its drop, materialises as it starts, falls
-    into the tray and lands with a small bounce."""
-    start = land - LAYER_FALL
-    if t < start:
-        return LAYER_DROP_MM, 0.0
-    if t < land:
-        f = (t - start) / LAYER_FALL
-        return LAYER_DROP_MM * (1 - f * f), min(1.0, f / 0.25)          # accelerating, like a drop
-    f = (t - land) / 0.18
-    return (0.9 * math.sin(f * math.pi) if f < 1 else 0.0), 1.0
+def grow_share(t, start):
+    """How much of a part has grown (0..1) at time t: up from its base, slowing as it finishes."""
+    return ease_out(min(max((t - start) / EXTRUDE, 0.0), 1.0))
 
 
-def switch_motion(t, land):
-    """A switch (or stabilizer) at time t: (lift mm, yaw deg, scale). Hidden until its drop, then
-    falls spinning a quarter turn and growing from half its size, and seats with a small bounce."""
-    start = land - SWITCH_FALL
-    if t < start:
-        return SWITCH_DROP_MM, 90.0, 0.0
-    if t < land:
-        e = ease_out((t - start) / SWITCH_FALL)
-        return SWITCH_DROP_MM * (1 - e), 90.0 * (1 - e), 0.5 + 0.5 * e
-    f = (t - land) / 0.14
-    return (0.6 * math.sin(f * math.pi) if f < 1 else 0.0), 0.0, 1.0
-
-
-def key_motion(t, land, dip_at, heavy=False):
-    """A key at time t: (lift mm, yaw deg, tilt deg, scale). Hidden (scale 0) until it enters its
-    column, then falls spinning and growing, lands with a squash, settles, and dips in the check."""
-    top = SPACE_COLUMN_MM if heavy else COLUMN_MM
-    start = land - FLIGHT
-    if t < start:
-        return top, 360.0, 18.0, (0.0, 0.0, 0.0)
-    if t < land:
-        e = ease_out((t - start) / FLIGHT)
-        g = 0.35 + 0.65 * e
-        return top * (1 - e), 360.0 * (1 - e), 18.0 * (1 - e), (g, g, g)
-    if t < land + SETTLE:
-        f = (t - land) / SETTLE
-        sq = (0.18 if heavy else 0.13) * math.exp(-5 * f) * math.cos(f * math.pi * 3)
-        return 0.0, 0.0, 0.0, (1 + 0.45 * sq, 1 + 0.45 * sq, 1 - sq)
-    if dip_at <= t < dip_at + CHECK_TIME:
-        f = (t - dip_at) / CHECK_TIME
-        return -CHECK_DIP_MM * math.sin(f * math.pi), 0.0, 0.0, (1.0, 1.0, 1.0)
-    return 0.0, 0.0, 0.0, (1.0, 1.0, 1.0)
-
-
-def column_height(t, land, heavy=False):
-    """The light column's height share (0..1) at time t: rises fast from the pad just before the
-    key enters it, holds while the key falls, collapses into the pad as the key lands."""
-    start = land - FLIGHT
-    rise = 0.1
-    if t < start - rise:
+def breath(t, hold, level):
+    """A level's float (mm) while the anatomy is held: out of step with its neighbours, and zero
+    at the hold's start and end, so nothing jumps."""
+    a, b = hold
+    if not a < t < b:
         return 0.0
-    if t < start:
-        return ease_out((t - (start - rise)) / rise)
+    f = (t - a) / (b - a)
+    return BREATH_MM * math.sin(f * math.pi) * math.sin(f * math.pi * 1.5 + level * 0.9)
+
+
+def drop(t, land, height, seat=SEAT_MM):
+    """Height over its place (mm) of a part dropped from `height` to land at `land`: still until it
+    lets go, then falling (speeding up) to its place, a click `seat` below it, and settling back."""
+    start = land - fall_time(height)
+    if t <= start:
+        return height
     if t < land:
-        return 1.0
-    if t < land + 0.14:
-        return 1 - (t - land) / 0.14
-    return 0.0
-
-
-def pad_scale(t, land):
-    """The landing pad's scale (0..1): pops up as the column rises, fades after the key lands."""
-    start = land - FLIGHT - 0.1
-    if t < start:
+        f = (t - start) / (land - start)
+        return height * (1 - f * f)
+    f = (t - land) / SETTLE
+    if f >= 1:
         return 0.0
-    if t < start + 0.08:
-        return (t - start) / 0.08
-    if t < land + 0.12:
-        return 1.0
-    if t < land + 0.32:
-        return 1 - (t - land - 0.12) / 0.2
-    return 0.0
+    return -seat * math.sin(f * math.pi) * math.exp(-2.2 * f)
 
 
-def hologram_scale(t):
-    """The hologram's scale: flickers up, holds while the beam prints the case, then folds away."""
-    if t < 0:
+def press(t, typed):
+    """A typed key's depth (mm, negative down) at time t, from its typing times."""
+    depth = 0.0
+    for t0 in typed:
+        d = t - t0
+        if 0 <= d < TYPE_DOWN:
+            depth = min(depth, -TYPE_MM * smooth(d / TYPE_DOWN))
+        elif TYPE_DOWN <= d < TYPE_DOWN + TYPE_HOLD:
+            depth = min(depth, -TYPE_MM)
+        elif TYPE_DOWN + TYPE_HOLD <= d < TYPE_DOWN + TYPE_HOLD + TYPE_UP:
+            depth = min(depth, -TYPE_MM * (1 - smooth((d - TYPE_DOWN - TYPE_HOLD) / TYPE_UP)))
+    return depth
+
+
+def flash(t, at):
+    """A contact frame's scale (0 hidden) at time t: out from the key, then gone."""
+    f = (t - at) / FLASH
+    if f < 0 or f >= 1:
         return 0.0
-    if t < HOLO_IN:
-        f = t / HOLO_IN
-        return f * (0.75 + 0.25 * math.cos(f * math.pi * 6) ** 2)     # a flicker
-    end = SWEEP_START + SWEEP
+    return 1.0 + 0.32 * ease_out(f)
+
+
+def plan_share(t, end):
+    """How much of the plan is drawn (0..1): out from the middle, held, then folded away once the
+    board stands on it."""
+    if t < PLAN[1]:
+        return ease_out(max(t - PLAN[0], 0.0) / (PLAN[1] - PLAN[0]))
     if t < end:
         return 1.0
-    if t < end + 0.25:
-        return 1 - (t - end) / 0.25
-    return 0.0
-
-
-def beam_position(t):
-    """The scan beam's place across the board (0 front .. 1 back), or None when it is not there."""
-    f = (t - SWEEP_START) / SWEEP
-    return None if f < 0 or f > 1 else f
-
-
-def case_depth(t):
-    """How much of the case the beam has printed (0..1, from the front edge)."""
-    f = (t - SWEEP_START) / SWEEP
-    return min(max(f, 0.0), 1.0)
-
-
-def printed():
-    """When the case is fully printed."""
-    return SWEEP_START + SWEEP
-
-
-def duration(times):
-    ends = [t + SETTLE for t in times["keys"].values()] + [t + CHECK_TIME for t in times["check"].values()]
-    ends += [t + 0.2 for t in [*times["layers"].values(), *times["switches"].values()]]
-    return max(ends, default=printed()) + 0.05
+    return max(0.0, 1 - (t - end) / 0.3)

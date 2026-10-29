@@ -11,7 +11,7 @@ are added:
     at the origin (the setting is built round that point);
   - its soft contact shadow on the mat, sized to the case, in the setting's "setting-shadow"
     material: a child of the keyboard's root beside the case, scaled by the same sampler as the
-    case in "build", so the shadow is printed with the case, front to back.
+    case's footprint in "build" (the "case-footprint" node, else the case), so it grows with it.
 """
 
 import json
@@ -186,9 +186,12 @@ def merge(keyboard_glb_bytes, setting_glb_path):
             out["nodes"][shadow_node]["translation"] = [frame[i] + centre[i] for i in range(3)]
         else:
             out["nodes"][parent].setdefault("children", []).append(shadow_node)
+        # It grows with the case's footprint: the "case-footprint" node's scale where the keyboard
+        # has one (the case itself grows upward, which a flat shadow would not show), else the case's.
+        footprint = next((i for i, n in enumerate(kb["nodes"]) if n.get("name") == "case-footprint"), case_node)
         for anim in out.get("animations", []):
             for ch in list(anim["channels"]):
-                if ch["target"].get("node") == case_node and ch["target"]["path"] == "scale":
+                if ch["target"].get("node") == footprint and ch["target"]["path"] == "scale":
                     anim["channels"].append({"sampler": ch["sampler"], "target": {"node": shadow_node, "path": "scale"}})
 
     scene["nodes"] = scene["nodes"] + setting_roots

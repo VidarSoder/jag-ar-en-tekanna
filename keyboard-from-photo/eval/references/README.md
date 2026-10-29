@@ -38,8 +38,8 @@ eval/references/
 │   ├── model.py            reference -> triangles: the case as a tray, the internals, keycaps per profile row
 │   ├── internals.py        what is inside: the mechanism's layers and every key's switch, stabilizer or dome
 │   ├── legends.py          the legend atlas: one texture cell per cap top, its colour and legends as printed
-│   ├── assembly.py         how a keyboard assembles: case, layers, switches, caps, then a check from F and J
-│   ├── glb.py              GLB writer: every part a node of its own, the internals' materials, the "build" animation
+│   ├── assembly.py         how a keyboard assembles: plan, exploded stack, assembly bottom up, a typed word
+│   ├── glb.py              GLB writer: every part a node with its ink outline, the plan, the "build" animation
 │   ├── merge_setting.py    a keyboard's GLB put into the gaming desk (app/scene/setting.glb), its animation kept
 │   └── fonts/              Noto Sans SemiBold, Noto Sans Symbols 2, Noto Sans Math (OFL.txt): the legends' type
 ├── viewing/
@@ -83,22 +83,25 @@ The caps stay where the measurement put them; the internals are placed down from
 whose `state` says its cap or switch is gone is built without it. Colours the photo cannot show
 (the stem's red, the domes' grey) are assumptions (`glb.py` INTERNALS).
 
-The file carries the assembly as an animation, `build` (`building/assembly.py`), a teleporter:
+The file carries the assembly as an animation, `build` (`building/assembly.py`), an anatomy and
+then the build:
 
-1. a hologram of the case (translucent cyan) flickers up;
-2. a scan beam sweeps the board front to back, printing the case (a tray) out of the table behind it;
-3. the layers drop into the tray one after the other, bottom first;
-4. the switches (or domes) land in a wave front to back, spinning a quarter turn and growing from
-   half their size; a stabilizer lands just before its switch;
-5. shortly after its switch, every key gets a glowing landing pad and a column of light, and its
-   cap teleports down it from high above, spinning a full turn and growing from a third of its
-   size, then lands on its switch with a squash; the column collapses into the pad. The space bar
-   comes last, heavier;
-6. a system check: a ripple runs out from F and J, each key dipping as if pressed.
+1. the board's plan is drawn on the mat in cyan lines from the middle out: the case's outline,
+   every key's outline, two dimension lines;
+2. every part grows upward out of nothing at its height in an exploded stack over the plan, bottom
+   first: the case, the layers, the switches (a wave from F and J out), the caps above them;
+3. the stack holds, each level breathing out of step with the next;
+4. it assembles from the bottom up: each layer drops (falling, speeding up), clicks a little below
+   its place and settles; the switches drop into the plate in a wave; each cap lands on its switch,
+   presses a key's travel and springs back, a cyan contact frame flashing out round it; the space
+   bar last;
+5. the board types SEETANGENT.
 
-The effects (hologram, beam, pads, columns) are parts of the file with glowing translucent
-materials, so any glTF viewer plays it; the site's own viewer can redo it in shaders (bloom,
-dissolve) from the same timing.
+Parts only move straight up and down and grow only upward: nothing spins or swings through a
+neighbour. Every part carries a thin ink outline (a LINES primitive of its sharp edges), dark on
+light parts and light on dark ones, as in a technical drawing. The plan and the contact frames are
+line parts too. The scene's `extras.assembly` lists the beats (what is shown from when) and the
+length, which the site uses to narrate the build and move its camera.
 
 ## The references
 

@@ -194,7 +194,7 @@ def build(ref):
     cap_base = lambda y: plane(y) - sink
     drawing = ref.get("legendDrawing", {})
     legend_rgb = tuple(int(ref.get("legendColour", "#e6e6e6")[i:i + 2], 16) for i in (1, 3, 5))
-    caps, faces, slots = [], [], {}
+    caps, faces, slots, cap_of = [], [], {}, {}
     for i, key in enumerate(kb["keys"]):
         state = key.get("state", "complete")
         cap = key.get("colour", {}).get("cap") or kb["keycaps"]["colourway"]["alpha"]["cap"]
@@ -214,6 +214,7 @@ def build(ref):
                           "legend": key.get("legend") if j == 0 else None, "style": draw.get("style", "center"),
                           "worn": draw.get("worn"), "colour": legend_rgb})
             caps.append((i, key, ax, ay, bx, by))
+            cap_of.setdefault(i, cap)
     # What is inside: the mechanism's layers and every key's switch, under its cap.
     area = (min(s[1] for s in slots.values()) - 1.5, min(s[2] for s in slots.values()) - 1.5,
             max(s[3] for s in slots.values()) + 1.5, max(s[4] for s in slots.values()) + 1.5)
@@ -239,11 +240,12 @@ def build(ref):
     keys = [{"index": i, "pivotMm": [round((x0 + x1) / 2, 3), round((y0 + y1) / 2, 3), round(z, 3)],
              "u": [kb["keys"][i]["x"], kb["keys"][i]["y"]], "w": kb["keys"][i].get("w", 1),
              "legend": kb["keys"][i].get("legend", {}).get("main", ""),
-             "sizeMm": [round(x1 - x0, 3), round(y1 - y0, 3)]}
+             "sizeMm": [round(x1 - x0, 3), round(y1 - y0, 3)], "cap": cap_of[i]}
             for i, (x0, y0, x1, y1, z) in sorted(spans.items())]
     switches = [{"index": i, "pivotMm": [round((ax + bx) / 2, 3), round((ay + by) / 2, 3), round(zero((ay + by) / 2), 3)],
                  "w": k.get("w", 1)} for i, (k, ax, ay, bx, by, st) in sorted(slots.items()) if st not in ("switch-missing", "empty")]
     build.parts = {"keyOfTriangle": mesh.key_ids(), "groupOfTriangle": mesh.groups(), "keys": keys,
                    "switches": switches, "layers": [label for label, _, _ in layers], "internals": build_name,
-                   "case": {"widthMm": round(W, 3), "depthMm": round(D, 3), "frontMm": fh, "backMm": bh}}
+                   "stabs": sorted({int(g[5:]) for g in mesh.groups() if g.startswith("stab:")}),
+                   "case": {"widthMm": round(W, 3), "depthMm": round(D, 3), "frontMm": fh, "backMm": bh, "cornerMm": r}}
     return points, tris, mats, uvs, atlas

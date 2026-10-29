@@ -6,10 +6,12 @@ finish), "keys" (every keycap, textured with the legend atlas embedded as PNG) a
 With the builder's parts (model.build.parts), every part is a node of its own: the case, each of
 the mechanism's layers ("layer-pcb"), each key's switch and stabilizer ("switch-12", "stab-12")
 and each key ("key-12"). A node sits at its part's pivot (the middle of its footprint, at its
-base) and holds its own mesh, with its landing time in the node's extras (and a key's index and
-legend). The internals' materials are "int:*" (INTERNALS). The file then carries an animation,
-"build" (assembly.py). The scene's extras say how (assembly, duration), so any viewer can play it
-or redo it in a shader.
+base) and holds its own mesh and its ink outline (a LINES primitive: the edges where its faces
+meet sharply), with its growth and landing times in the node's extras (and a key's index, legend
+and typing times). The internals' materials are "int:*" (INTERNALS). The file then carries an
+animation, "build" (assembly.py), with its plan on the mat and a contact frame per key as line
+parts; the scene's extras give the beats and the duration, so a page can narrate it and any
+viewer can redo it in a shader.
 """
 
 import io
@@ -46,17 +48,6 @@ def to_gl(v):
     return v[..., [0, 2, 1]] * [1, 1, -1] / 1000.0
 
 
-def quat(yaw_deg, tilt_deg):
-    """A rotation in glTF's frame: tilt about x (toward the viewer), then yaw about y. (x, y, z, w)."""
-    a, b = math.radians(tilt_deg) / 2, math.radians(yaw_deg) / 2
-    qx = (math.sin(a), 0.0, 0.0, math.cos(a))
-    qy = (0.0, math.sin(b), 0.0, math.cos(b))
-    x1, y1, z1, w1 = qy
-    x2, y2, z2, w2 = qx
-    return (w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2, w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2,
-            w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2, w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2)
-
-
 class Writer:
     def __init__(self):
         self.chunks, self.views, self.accessors = [], [], []
@@ -82,6 +73,11 @@ class Writer:
             a["min"], a["max"] = data.min(0).tolist(), data.max(0).tolist()
         self.accessors.append(a)
         return len(self.accessors) - 1
+
+    def lines(self, segs_mm, origin, material):
+        """Line segments (mm, (m, 2, 3), z up) as a LINES primitive, relative to origin."""
+        pos = to_gl(np.asarray(segs_mm, float).reshape(-1, 3) - np.asarray(origin, float)).astype(np.float32)
+        return {"attributes": {"POSITION": self.accessor(pos, "VEC3", 34962, minmax=True)}, "mode": 1, "material": material}
 
     def primitive(self, points, tris, sel, uvs, material, textured, origin=(0, 0, 0)):
         tri = points[tris[sel]] - np.asarray(origin, float)                # (n, 3, 3) mm, z up
@@ -129,17 +125,27 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
         gltf.update(scenes=[{"nodes": [0]}], nodes=[{"mesh": 0}], meshes=[{"primitives": prims}])
     else:
         group = np.array(parts["groupOfTriangle"])
-        times = assembly.schedule(parts)
+        parts = {**parts, "stabs": parts.get("stabs", [])}
+        S = assembly.schedule(parts)
+        case = parts["case"]
+        W, D = case["widthMm"], case["depthMm"]
+        ink = _ink(materials)
         meshes, nodes, children, at = [], [], [], {}
         keys = {k["index"]: k for k in parts["keys"]}
+        def lum(name, sel):
+            if name.startswith("key:"):
+                return _luminance(keys[int(name[4:])]["cap"])
+            counts = {n: int((mats[sel] == n).sum()) for n in set(mats[sel])}
+            base = materials[names.index(max(counts, key=counts.get))]["pbrMetallicRoughness"]["baseColorFactor"]
+            return 0.2126 * base[0] + 0.7152 * base[1] + 0.0722 * base[2]
         def part(label, sel, pivot, extras=None):
-            meshes.append({"name": label.replace(":", "-"), "primitives": [
-                w.primitive(points, tris, sel[mats[sel] == n], uvs, names.index(n), n == "keys" and textured_ok,
-                            pivot if pivot is not None else (0, 0, 0))
-                for n in sorted(set(mats[sel]))]})
-            node = {"name": label.replace(":", "-"), "mesh": len(meshes) - 1}
-            if pivot is not None:
-                node["translation"] = to_gl(pivot).tolist()
+            prims = [w.primitive(points, tris, sel[mats[sel] == n], uvs, names.index(n), n == "keys" and textured_ok, pivot)
+                     for n in sorted(set(mats[sel]))]
+            segs = feature_edges(points[tris[sel]])
+            if len(segs):                                      # its ink outline, light on dark parts
+                prims.append(w.lines(segs, pivot, ink["ink-light"] if lum(label, sel) < 0.03 else ink["ink-dark"]))
+            meshes.append({"name": label.replace(":", "-"), "primitives": prims})
+            node = {"name": label.replace(":", "-"), "mesh": len(meshes) - 1, "translation": to_gl(pivot).tolist()}
             if extras:
                 node["extras"] = extras
             nodes.append(node)
@@ -149,28 +155,33 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
             c = points[tris[sel]].reshape(-1, 3)
             lo, hi = c.min(0), c.max(0)
             return [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]]
-        part("case", np.nonzero(group == "case")[0], None)
+        part("case", np.nonzero(group == "case")[0], [W / 2, D / 2, 0.0], {"growS": round(S["grow"]["case"], 4)})
+        nodes.append({"name": "case-footprint", "translation": to_gl([W / 2, D / 2, 0.0]).tolist()})
+        children.append(len(nodes) - 1)
+        at["case-footprint"] = len(nodes) - 1
         for label in parts["layers"]:
             sel = np.nonzero(group == label)[0]
-            part(label, sel, footing(sel), {"landS": round(times["layers"][label], 4)})
-        for kind in ("stab", "switch"):
-            for i in sorted(times["switches" if kind == "switch" else "stabs"]):
+            part(label, sel, footing(sel), {"growS": round(S["grow"][label], 4), "landS": round(S["land"][label], 4)})
+        for kind, grow, land in (("stab", S["growSwitch"], S["landStab"]), ("switch", S["growSwitch"], S["landSwitch"])):
+            for i in sorted(land):
                 sel = np.nonzero(group == f"{kind}:{i}")[0]
                 if len(sel):
-                    t = times["switches" if kind == "switch" else "stabs"][i]
-                    part(f"{kind}:{i}", sel, footing(sel), {"key": i, "landS": round(t, 4)})
+                    part(f"{kind}:{i}", sel, footing(sel), {"key": i, "growS": round(grow[i], 4), "landS": round(land[i], 4)})
+        typed = {}
+        for i, t0 in S["typed"]:
+            typed.setdefault(i, []).append(t0)
         for i, k in keys.items():
             part(f"key:{i}", np.nonzero(group == f"key:{i}")[0], k["pivotMm"],
-                 {"key": i, "legend": k["legend"], "u": k["u"], "landS": round(times["keys"][i], 4),
-                  "checkS": round(times["check"][i], 4), "heavy": k["w"] >= 4})
+                 {"key": i, "legend": k["legend"], "u": k["u"], "growS": round(S["growKey"][i], 4),
+                  "landS": round(S["landKey"][i], 4), "typedS": [round(t, 4) for t in typed.get(i, [])], "heavy": k["w"] >= 4})
         fx = _effects(w, materials, meshes, nodes, children, parts)
         nodes.append({"name": "keyboard", "children": children})
-        gltf["extensionsUsed"] = ["KHR_materials_emissive_strength"]
         gltf.update(scenes=[{"nodes": [len(nodes) - 1], "extras": {"assembly": {
-            "version": 3, "order": "teleport-anatomy", "internals": parts.get("internals"),
-            "sweepS": [assembly.SWEEP_START, assembly.SWEEP], "flightS": assembly.FLIGHT,
-            "durationS": round(assembly.duration(times), 3)}}}], nodes=nodes, meshes=meshes)
-        gltf["animations"] = [_animation(w, nodes, parts, times, fx, at)]
+            "version": 4, "order": "anatomy", "internals": parts.get("internals"),
+            "liftMm": {k: round(v, 2) for k, v in S["lift"].items()},
+            "beats": [{**b, "at": round(b["at"], 3)} for b in S["beats"]],
+            "durationS": round(S["duration"], 3)}}}], nodes=nodes, meshes=meshes)
+        gltf["animations"] = [_animation(w, nodes, parts, S, fx, at, typed)]
     gltf["accessors"], gltf["bufferViews"] = w.accessors, w.views
     if textured_ok:
         png = io.BytesIO()
@@ -187,59 +198,110 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
             + struct.pack("<II", len(binary), 0x004E4942) + binary)
 
 
-# The effects' glow: translucent, unlit-looking cyan (emissive, blended, both sides).
-FX = {"fx-holo": ([0.05, 0.55, 1.0, 0.07], [0.0, 0.45, 1.0], 1.2), "fx-column": ([0.0, 0.62, 1.0, 0.26], [0.0, 0.7, 1.0], 2.5),
-      "fx-pad": ([0.0, 0.85, 1.0, 0.95], [0.0, 0.9, 1.0], 4.0), "fx-beam": ([0.2, 0.95, 1.0, 1.0], [0.2, 1.0, 1.0], 8.0)}
+INK_RGBA = {"ink-dark": ([0.006, 0.007, 0.009], 0.78), "ink-light": ([0.55, 0.6, 0.68], 0.42)}
+LINE_RGB = {"fx-plan": [0.0, 0.55, 1.0], "fx-flash": [0.35, 0.95, 1.0]}     # linear
 
 
-def unit_box(w, base=False):
-    """A box 1 x 1 x 1 (metres, glTF frame), centred on its node, or standing on it (base)."""
-    c = np.array([[x, y, z] for x in (-0.5, 0.5) for y in ((0, 1) if base else (-0.5, 0.5)) for z in (-0.5, 0.5)], float)
-    faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
-    pos, nrm = [], []
-    for f in faces:
-        q = c[list(f)]
-        n = np.cross(q[1] - q[0], q[2] - q[0])
-        n = n / np.linalg.norm(n)
-        for i in (0, 1, 2, 0, 2, 3):
-            pos.append(q[i]); nrm.append(n)
-    pos, nrm = np.array(pos, np.float32), np.array(nrm, np.float32)
-    return {"attributes": {"POSITION": w.accessor(pos, "VEC3", 34962, minmax=True), "NORMAL": w.accessor(nrm, "VEC3", 34962)},
-            "indices": w.accessor(np.arange(len(pos), dtype=np.uint32), "SCALAR", 34963)}
+def _luminance(hex_colour):
+    r, g, b = (srgb_to_linear(c) for c in hex_rgb(hex_colour))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _ink(materials):
+    """The ink outlines' two materials (dark on light parts, light on dark ones): translucent, so a
+    line reads as drawn rather than built."""
+    out = {}
+    for name, (rgb, alpha) in INK_RGBA.items():
+        materials.append({"name": name, "alphaMode": "BLEND",
+                          "pbrMetallicRoughness": {"baseColorFactor": [*rgb, alpha], "metallicFactor": 0.0, "roughnessFactor": 1.0}})
+        out[name] = len(materials) - 1
+    return out
+
+
+def feature_edges(tri, angle_deg=38.0):
+    """A part's outline: the edges (mm, (m, 2, 3)) where its faces meet at more than angle_deg, and
+    its open edges. Corners are welded at 0.01 mm first, since every triangle has its own."""
+    tri = np.asarray(tri, float)
+    if not len(tri):
+        return np.zeros((0, 2, 3))
+    keys, inv = np.unique(np.round(tri.reshape(-1, 3) / 0.01).astype(np.int64), axis=0, return_inverse=True)
+    inv = inv.reshape(-1, 3)
+    nrm = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    size = np.linalg.norm(nrm, axis=1)
+    nrm = nrm / np.maximum(size, 1e-12)[:, None]
+    faces = {}
+    for t, (a, b, c) in enumerate(inv):
+        if size[t] < 1e-9:
+            continue
+        for u, v in ((a, b), (b, c), (c, a)):
+            if u != v:
+                faces.setdefault((min(u, v), max(u, v)), []).append(t)
+    cos = math.cos(math.radians(angle_deg))
+    keep = [e for e, ts in faces.items() if len(ts) != 2 or float(nrm[ts[0]] @ nrm[ts[1]]) < cos]
+    return (keys[np.array(keep)] * 0.01) if keep else np.zeros((0, 2, 3))
+
+
+def _line_mesh(w, materials, meshes, name, segs_mm, origin):
+    """A mesh of plain lines in one of LINE_RGB's colours (lines are unlit: they read as light)."""
+    if name not in [m["name"] for m in materials]:
+        materials.append({"name": name, "pbrMetallicRoughness": {"baseColorFactor": [*LINE_RGB[name], 1.0],
+                                                                  "metallicFactor": 0.0, "roughnessFactor": 1.0}})
+    mat = [m["name"] for m in materials].index(name)
+    meshes.append({"name": name, "primitives": [w.lines(np.asarray(segs_mm, float), origin, mat)]})
+    return len(meshes) - 1
+
+
+def _loop(pts):
+    return [(pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts))]
+
+
+def _plan(parts, z=0.35):
+    """The board's plan on the mat (mm): the case's outline, every key's outline, and dimension
+    lines along the front and the right side with their ticks and extension lines."""
+    from .model import rounded_rect
+    c = parts["case"]
+    W, D, r = c["widthMm"], c["depthMm"], c.get("cornerMm", 6.0)
+    segs = [((a[0], a[1], z), (b[0], b[1], z)) for a, b in _loop(rounded_rect(0, 0, W, D, r, seg=6))]
+    for k in parts["keys"]:
+        x, y, _ = k["pivotMm"]
+        sx, sy = k["sizeMm"]
+        ring = rounded_rect(x - sx / 2 + 0.7, y - sy / 2 + 0.7, x + sx / 2 - 0.7, y + sy / 2 - 0.7, 1.2, seg=2)
+        segs += [((a[0], a[1], z), (b[0], b[1], z)) for a, b in _loop(ring)]
+    off, tick = 16.0, 4.0
+    segs += [((0, -off, z), (W, -off, z)), ((0, -3, z), (0, -off - 3, z)), ((W, -3, z), (W, -off - 3, z)),
+             ((-tick, -off - tick, z), (tick, -off + tick, z)), ((W - tick, -off - tick, z), (W + tick, -off + tick, z))]
+    segs += [((W + off, 0, z), (W + off, D, z)), ((W + 3, 0, z), (W + off + 3, 0, z)), ((W + 3, D, z), (W + off + 3, D, z)),
+             ((W + off - tick, -tick, z), (W + off + tick, tick, z)), ((W + off - tick, D - tick, z), (W + off + tick, D + tick, z))]
+    return segs
 
 
 def _effects(w, materials, meshes, nodes, children, parts):
-    """The teleporter's parts: the case's hologram, the scan beam, and per key a landing pad and a
-    light column, each a node over a shared unit box; all start hidden (scale 0)."""
-    mat = {}
-    for name, (base, emissive, strength) in FX.items():
-        materials.append({"name": name, "alphaMode": "BLEND", "doubleSided": True, "emissiveFactor": emissive,
-                          "extensions": {"KHR_materials_emissive_strength": {"emissiveStrength": strength}},
-                          "pbrMetallicRoughness": {"baseColorFactor": base, "metallicFactor": 0.0, "roughnessFactor": 1.0}})
-        mat[name] = len(materials) - 1
-    centred, standing = unit_box(w), unit_box(w, base=True)
-    def mesh(box, material):
-        meshes.append({"primitives": [{**box, "material": mat[material]}]})
-        return len(meshes) - 1
-    holo_m, beam_m, pad_m, col_m = mesh(standing, "fx-holo"), mesh(centred, "fx-beam"), mesh(standing, "fx-pad"), mesh(standing, "fx-column")
-    case = parts["case"]
-    W, D, H = case["widthMm"], case["depthMm"], max(case["frontMm"], case["backMm"]) + 14
-    def node(name, m, at):
-        nodes.append({"name": name, "mesh": m, "translation": to_gl(at).tolist(), "scale": [0, 0, 0]})
-        children.append(len(nodes) - 1)
-        return len(nodes) - 1
-    fx = {"holo": node("fx-hologram", holo_m, [W / 2, D / 2, 0]), "beam": node("fx-beam", beam_m, [W / 2, 0, H]),
-          "size": (W, D, H), "pads": {}, "columns": {}}
+    """The plan drawn on the mat, and per key a contact frame (its outline, a little larger) that
+    flashes out as its cap lands or is typed; all start hidden (scale 0)."""
+    c = parts["case"]
+    W, D = c["widthMm"], c["depthMm"]
+    centre = [W / 2, D / 2, 0.0]
+    plan = _line_mesh(w, materials, meshes, "fx-plan", _plan(parts), centre)
+    nodes.append({"name": "fx-plan", "mesh": plan, "translation": to_gl(centre).tolist(), "scale": [0, 0, 0]})
+    children.append(len(nodes) - 1)
+    fx = {"plan": len(nodes) - 1, "frames": {}}
+    shapes = {}
     for k in parts["keys"]:
-        x, y, z = k["pivotMm"]
-        fx["pads"][k["index"]] = node(f"fx-pad-{k['index']}", pad_m, [x, y, z + 0.3])
-        fx["columns"][k["index"]] = node(f"fx-column-{k['index']}", col_m, [x, y, z + 0.3])
+        sx, sy = k["sizeMm"]
+        if (sx, sy) not in shapes:
+            from .model import rounded_rect
+            ring = rounded_rect(-sx / 2 - 0.6, -sy / 2 - 0.6, sx / 2 + 0.6, sy / 2 + 0.6, 1.6, seg=2)
+            shapes[(sx, sy)] = _line_mesh(w, materials, meshes, "fx-flash", [((a[0], a[1], 0.4), (b[0], b[1], 0.4)) for a, b in _loop(ring)], (0, 0, 0))
+        nodes.append({"name": f"fx-frame-{k['index']}", "mesh": shapes[(sx, sy)], "translation": to_gl(k["pivotMm"]).tolist(), "scale": [0, 0, 0]})
+        children.append(len(nodes) - 1)
+        fx["frames"][k["index"]] = len(nodes) - 1
     return fx
 
 
-def _animation(w, nodes, parts, times, fx, at, fps=30):
-    """The "build" animation: sampled keyframes (linear) for the case, every layer, switch,
-    stabilizer and key, and every effect part (assembly.py says what each does when)."""
+def _animation(w, nodes, parts, S, fx, at, typed, fps=30, fast=60):
+    """The "build" animation: sampled keyframes (linear), dense where something drops, for the
+    case, every layer, switch, stabilizer and key, the plan and the contact frames (assembly.py
+    says what each does when)."""
     samplers, channels = [], []
 
     def track(node, path, ts, values, kind):
@@ -247,56 +309,48 @@ def _animation(w, nodes, parts, times, fx, at, fps=30):
                          "output": w.accessor(np.array(values, np.float32), kind), "interpolation": "LINEAR"})
         channels.append({"sampler": len(samplers) - 1, "target": {"node": node, "path": path}})
 
-    end = assembly.duration(times)
-    frames = lambda a, b: [a + i / fps for i in range(int((b - a) * fps) + 1)]
-    W, D, H = fx["size"]
-    land, check = times["keys"], times["check"]
-    # the case, printed behind the beam: grows from its front edge back
-    ts = [0.0] + frames(assembly.SWEEP_START, assembly.printed()) + [end]
-    track(at["case"], "scale", ts, [[1, 1, max(assembly.case_depth(t), 1e-3)] for t in ts], "VEC3")
-    ts = frames(0.0, assembly.printed() + 0.3) + [end]
-    track(fx["holo"], "scale", ts, [[W / 1000 * 1.03 * (h := assembly.hologram_scale(t)), H / 1000 * h, D / 1000 * 1.03 * h] for t in ts], "VEC3")
-    ts = [0.0] + frames(assembly.SWEEP_START - 0.04, assembly.printed() + 0.04) + [end]
-    beam = [assembly.beam_position(t) for t in ts]
-    track(fx["beam"], "translation", ts, [to_gl([W / 2, (f or 0) * D, H]).tolist() for f in beam], "VEC3")
-    track(fx["beam"], "scale", ts, [[W / 1000 * 1.08, 0.0012, 0.003] if f is not None else [0, 0, 0] for f in beam], "VEC3")
-    # the layers drop into the tray
-    for label, t0 in times["layers"].items():
-        node = at[label]
+    end = S["duration"]
+    span = lambda a, b, rate=fps: [a + i / rate for i in range(int(max(b - a, 0) * rate) + 1)] + [b]
+    hold = S["hold"]
+    def grown(t, start):
+        g = assembly.grow_share(t, start)
+        return [1.0, max(g, 1e-4), 1.0] if t >= start else [0.0, 0.0, 0.0]
+    def times(start, land, height, extra=()):
+        ts = {0.0, end, start - 1e-3, start, land, *span(start, start + assembly.EXTRUDE), *span(*hold)}
+        if land is not None:
+            fall = assembly.fall_time(height)
+            ts |= {land - fall, *span(land - fall, land, fast), *span(land, land + assembly.SETTLE, fast)}
+        for t0 in extra:
+            ts |= set(span(t0, t0 + assembly.TYPE_DOWN + assembly.TYPE_HOLD + assembly.TYPE_UP, fast))
+        return sorted(t for t in ts if t is not None and 0 <= t <= end)
+    def animate(node, start, land, height, level, seat, extra=()):
         base = np.array(nodes[node]["translation"])
-        ts = sorted({0.0, *frames(t0 - assembly.LAYER_FALL - 0.02, t0 + 0.2), end})
-        moves = [assembly.layer_motion(t, t0) for t in ts]
-        track(node, "translation", ts, [(base + [0, lift / 1000, 0]).tolist() for lift, _ in moves], "VEC3")
-        track(node, "scale", ts, [[g, g, g] for _, g in moves], "VEC3")
-    # the switches and stabilizers land
-    for kind, table in (("switch", times["switches"]), ("stab", times["stabs"])):
-        for i, t0 in table.items():
-            node = at.get(f"{kind}:{i}")
-            if node is None:
-                continue
-            base = np.array(nodes[node]["translation"])
-            ts = sorted({0.0, *frames(t0 - assembly.SWITCH_FALL - 0.02, t0 + 0.16), end})
-            moves = [assembly.switch_motion(t, t0) for t in ts]
-            track(node, "translation", ts, [(base + [0, lift / 1000, 0]).tolist() for lift, _, _ in moves], "VEC3")
-            track(node, "rotation", ts, [quat(yaw, 0) for _, yaw, _ in moves], "VEC4")
-            track(node, "scale", ts, [[g, g, g] for _, _, g in moves], "VEC3")
-    # the caps teleport onto their switches
+        ts = times(start, land, height, extra)
+        lift = [(assembly.drop(t, land, height, seat) if land is not None else height) + assembly.breath(t, hold, level)
+                + assembly.press(t, extra) for t in ts]
+        track(node, "translation", ts, [(base + [0, h / 1000, 0]).tolist() for h in lift], "VEC3")
+        track(node, "scale", ts, [grown(t, start) for t in ts], "VEC3")
+
+    lift = S["lift"]
+    g0 = S["grow"]["case"]
+    ts = sorted({0.0, end, g0 - 1e-3, *span(g0, g0 + assembly.EXTRUDE)})
+    track(at["case"], "scale", ts, [grown(t, g0) for t in ts], "VEC3")
+    track(at["case-footprint"], "scale", ts, [[g, 1.0, g] for g in (assembly.grow_share(t, g0) if t >= g0 else 0.0 for t in ts)], "VEC3")
+    for n, label in enumerate(parts["layers"]):
+        animate(at[label], S["grow"][label], S["land"][label], lift[label], n + 1, assembly.SEAT_MM)
+    level = len(parts["layers"]) + 1
+    for i, t0 in S["landSwitch"].items():
+        for kind, land in (("switch", t0), ("stab", S["landStab"].get(i))):
+            if f"{kind}:{i}" in at:
+                animate(at[f"{kind}:{i}"], S["growSwitch"][i], land, lift["switch"], level, assembly.SEAT_MM)
     for k in parts["keys"]:
-        i, heavy = k["index"], k["w"] >= 4
-        node = at[f"key:{i}"]
-        sx, sy = k["sizeMm"]
-        base = to_gl(k["pivotMm"])
-        t0, dip = land[i], check[i]
-        ts = sorted({0.0, *frames(t0 - assembly.FLIGHT - 0.02, t0 + assembly.SETTLE), *frames(dip, dip + assembly.CHECK_TIME), end})
-        moves = [assembly.key_motion(t, t0, dip, heavy) for t in ts]
-        track(node, "translation", ts, [(base + [0, lift / 1000, 0]).tolist() for lift, _, _, _ in moves], "VEC3")
-        track(node, "rotation", ts, [quat(yaw, tilt) for _, yaw, tilt, _ in moves], "VEC4")
-        track(node, "scale", ts, [[a, c, b] for _, _, _, (a, b, c) in moves], "VEC3")
-        ts = sorted({0.0, *frames(t0 - assembly.FLIGHT - 0.14, t0 + 0.2), end})
-        col = assembly.SPACE_COLUMN_MM if heavy else assembly.COLUMN_MM
-        track(fx["columns"][i], "scale", ts, [[sx / 1000 * 0.92 * (c := assembly.column_height(t, t0, heavy)) ** 0.3,
-                                               col / 1000 * c, sy / 1000 * 0.92 * c ** 0.3] for t in ts], "VEC3")
-        ts = sorted({0.0, *frames(t0 - assembly.FLIGHT - 0.12, t0 + 0.34), end})
-        track(fx["pads"][i], "scale", ts, [[sx / 1000 * 1.06 * (p := assembly.pad_scale(t, t0)), 0.0007 * p, sy / 1000 * 1.06 * p]
-                                            for t in ts], "VEC3")
+        i = k["index"]
+        animate(at[f"key:{i}"], S["growKey"][i], S["landKey"][i], lift["key"], level + 1, assembly.TRAVEL_MM, typed.get(i, ()))
+        moments = [S["landKey"][i], *typed.get(i, ())]
+        ts = sorted({0.0, end, *(x for t0 in moments for x in (t0 - 1e-3, *span(t0, t0 + assembly.FLASH, fast), t0 + assembly.FLASH + 1e-3))})
+        ts = [t for t in ts if 0 <= t <= end]
+        track(fx["frames"][i], "scale", ts, [[f, 1.0, f] for f in (max(assembly.flash(t, t0) for t0 in moments) for t in ts)], "VEC3")
+    folded = S["built"]
+    ts = sorted({0.0, end, *span(*assembly.PLAN), *span(folded, folded + 0.3)})
+    track(fx["plan"], "scale", ts, [[p, 1.0, p] if p > 0 else [0.0, 0.0, 0.0] for p in (assembly.plan_share(t, folded) for t in ts)], "VEC3")
     return {"name": "build", "samplers": samplers, "channels": channels}
