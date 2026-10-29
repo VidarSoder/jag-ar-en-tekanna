@@ -5,6 +5,15 @@
 model-viewer#viewer { display: block; background: transparent; --poster-color: transparent; --progress-bar-height: 0; }
 model-viewer#viewer::part(default-progress-bar) { display: none; }
 
+/* The keyboard sits on a gaming desk at night (scene/setting.glb, merged into every model), whose
+   room fades to black at its edges: the stage goes dark behind it while a keyboard is shown (an
+   opacity layer under everything), and its text turns light. */
+.stage, .stage > .dock { position: relative; }      /* the dock positioned too, so it paints over the layer */
+.stage::before { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+.stage.has-mug::before { opacity: 1; }
+.has-mug .spec, .has-mug .hint { color: rgb(255 255 255 / 0.72); }
+.has-mug .spec strong { color: #fff; }
+
 /* The trace while the photo is read: the keyboard's outline drawn round it, then every key
    fading in from the middle outward (opacity only). */
 #trace path.edge { fill: none; stroke: #fff; stroke-width: 2.4; vector-effect: non-scaling-stroke; stroke-linejoin: round;

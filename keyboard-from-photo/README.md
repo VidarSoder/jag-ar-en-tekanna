@@ -14,6 +14,7 @@ key, and the site, whose examples are those references. The reading of one's own
 trained yet; the page says so when given one.
 
     python3 keyboard-from-photo/dev-server.py                     # the site locally, port 4818
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/publishing/make-setting.py      # the desk, when it changes
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/publishing/make-examples.py
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/publishing/make-about.py
     node keyboard-from-photo/publishing/build.mjs
@@ -37,13 +38,15 @@ keyboard-from-photo/
 │   ├── site.json          the shared header and footer's contents: logo, name, motto, menu, facts
 │   ├── src/main.js        reading an example (scan, trace, stamp), the photo's flight, the 3D build
 │   ├── src/style.css      only what differs from the shared stage: the key trace, the 3D view element
-│   ├── examples/          the 3D gold as examples: photo, thumb, model.glb, trace.json (make-examples.py)
+│   ├── examples/          the 3D gold as examples, on the desk: photo, thumb, model.glb, trace.json (make-examples.py)
+│   ├── scene/             the gaming desk the keyboards are shown on: setting.glb, environment.hdr (make-setting.py)
 │   ├── about/             the Hur funkar det page's step pictures (make-about.py)
 │   ├── vendor/            model-viewer 3.5.0 (Apache 2.0), pinned, SHA256SUMS: the 3D view until web-shell's viewer
 │   └── icon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, og.jpg, manifest.webmanifest
 ├── publishing/
 │   ├── build.mjs          app/ -> dist/ with web-shell's builder
-│   ├── make-examples.py   eval/references/boards/ -> app/examples/
+│   ├── make-examples.py   eval/references/boards/ -> app/examples/ (each merged into the desk)
+│   ├── make-setting.py    the gaming desk, in code (two CC0 textures) -> app/scene/
 │   ├── make-about.py      the two generated pages and their pictures, from the records
 │   └── make-icons.sh      the icons and the share image from icon.svg
 ├── description/           keyboard/1: the JSON Schema, examples and their check (own README)

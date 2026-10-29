@@ -45,7 +45,7 @@
 <main class="work">
   <section class="stage" id="stage" aria-label="3D-modellen">
     <div class="view">
-      <model-viewer id="viewer" camera-controls interaction-prompt="none" shadow-intensity="0.9" shadow-softness="0.8" exposure="1.05" environment-image="neutral" camera-orbit="-12deg 62deg auto" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 88deg auto" animation-name="build" disable-pan aria-label="3D-modellen. Dra för att vrida tangentbordet."><div slot="progress-bar"></div></model-viewer>
+      <model-viewer id="viewer" camera-controls interaction-prompt="none" shadow-intensity="0" exposure="1" tone-mapping="neutral" environment-image="scene/environment.hdr" camera-target="0m 0.08m -0.14m" camera-orbit="-14deg 66deg 1.05m" field-of-view="32deg" min-camera-orbit="-60deg 35deg 0.5m" max-camera-orbit="60deg 86deg 1.6m" animation-name="build" disable-pan aria-label="3D-modellen. Dra för att vrida tangentbordet."><div slot="progress-bar"></div></model-viewer>
       <p class="spec" id="spec"><strong id="speed"></strong><span id="spec-text">tangenter, var och en på sin plats</span></p>
       <input type="file" id="file" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true">
       <button type="button" class="slot pick"><span class="idle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lägg till foto</span><span class="loading"><i class="spinner" aria-hidden="true"></i>Laddar…</span></button>

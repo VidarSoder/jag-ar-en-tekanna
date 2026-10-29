@@ -1,5 +1,6 @@
 """SeeTangent's example keyboards, from the 3D gold (eval/references/boards/): for each, the photo
-(WebP, at most 1280 px) and a thumbnail, the reference model (model.glb, which builds itself) and
+(WebP, at most 1280 px) and a thumbnail, the reference model on the gaming desk (model.glb: the
+reference merged into app/scene/setting.glb, still building itself) and
 the trace the page draws while it "reads" the photo: the outline of the keyboard and every key's
 four corners, as shares of the photo's width and height. app/examples/examples.json lists them
 with their Swedish names, key counts and the photos' credits and licences.
@@ -29,6 +30,10 @@ import importlib.util  # noqa: E402
 spec = importlib.util.spec_from_file_location("make_reference", REFS / "make-reference.py")
 make_reference = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(make_reference)
+sys.path.insert(0, str(REFS / "building"))
+from merge_setting import merge  # noqa: E402
+
+SETTING = PART / "app" / "scene" / "setting.glb"   # the gaming desk every example is shown on (make-setting.py)
 
 # The examples, in the order the page shows them (Swedish first).
 EXAMPLES = ["swedish-office-grey", "apple-wireless-keyboard-swedish", "logitech-k835-norwegian",
@@ -71,7 +76,7 @@ def main():
         side = min(W, H)
         thumb = thumb.crop(((W - side) // 2, (H - side) // 2, (W + side) // 2, (H + side) // 2)).resize((96, 96), Image.LANCZOS)
         thumb.save(d / "thumb.webp", quality=82, method=6)
-        shutil.copy(board / "model.glb", d / "model.glb")
+        (d / "model.glb").write_bytes(merge((board / "model.glb").read_bytes(), SETTING))
         ph = make_reference.Photo(fit)
         keys = []
         for k in fit["keys"]:
