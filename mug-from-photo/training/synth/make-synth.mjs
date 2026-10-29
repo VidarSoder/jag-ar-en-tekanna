@@ -6,7 +6,9 @@
 // alone (the same seed draws the same scene), checking that the mask comes out the same (to
 // 0.5 % of its pixels: the builder has changed a little since the early seeds were drawn); it
 // skips scenes that have one, so a stopped pass carries on where it was. --step draws every
-// step-th seed only.
+// step-th seed only. A batch that takes over two minutes (a scene the renderer hangs on) is
+// written to data/synth/stuck.json and the run stops: run again (supervise.py does), and those
+// seeds are left out.
 //
 //   node mug-from-photo/training/synth/make-synth.mjs [--count 2000] [--start 0] [--step 1] [--size 384] [--handles-only]
 
@@ -81,11 +83,19 @@ try {
   return Number.isFinite(differing) && differing <= 0.005 * area;
 };
 const name = (seed) => `s${String(seed).padStart(6, "0")}`;
+  const STUCK = join(OUT, "stuck.json"), stuck = new Set(existsSync(STUCK) ? JSON.parse(readFileSync(STUCK, "utf8")) : []);
   const todo = Array.from({ length: Math.ceil(COUNT / STEP) }, (_, i) => START + i * STEP)
+    .filter((seed) => !stuck.has(seed))
     .filter((seed) => !HANDLES_ONLY || (existsSync(join(OUT, "masks", `${name(seed)}.png`)) && !existsSync(join(OUT, "handles", `${name(seed)}.png`))));
   for (let at = 0; at < todo.length; at += BATCH) {
     const seeds = todo.slice(at, at + BATCH);
-    for (const s of await evaluate(`batch(${JSON.stringify(seeds)}, ${SIZE})`)) {
+    const drawn = await Promise.race([evaluate(`batch(${JSON.stringify(seeds)}, ${SIZE})`), new Promise((done) => setTimeout(() => done(null), 120000))]);
+    if (!drawn) {
+      writeFileSync(STUCK, JSON.stringify([...stuck, ...seeds]) + "\n");
+      console.log(`\nseeds ${seeds[0]}-${seeds.at(-1)} hung the renderer: left out from now on (${STUCK})`);
+      process.exit(3);
+    }
+    for (const s of drawn) {
       if (s.skipped) { skipped++; console.log(`\nseed ${s.seed} skipped: ${s.skipped}`); continue; } // the same seed is always skipped
       const id = name(s.seed);
       if (HANDLES_ONLY) {
