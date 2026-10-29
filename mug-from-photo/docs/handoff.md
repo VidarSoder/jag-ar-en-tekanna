@@ -36,7 +36,7 @@ with the right shape, handle and colours. In order:
 - **Labels:** every teacher label was looked at by Claude Sonnet reviewers, three passes:
   suspects A/B, all on one outline, then every accepted mask cropped to the cup
   (`review-candidates.py --zoom`). -> `training/labels-teachers-final.jsonl`: 3,493 accepted,
-  969 rejected (mostly MugData photos that were not cups), 136 masks replaced by the model's
+  969 rejected (mostly MugData photos that were not cups), 131 masks replaced by the model's
   outline (most often the drink or foam left out of the label).
 - **Photo-like synthetic scenes** (scene.js from seed 70000: Poly Haven tables and rooms, room
   light): M3 seeds 70000-74429 (stopped after two renderer hangs; the rest is being rendered),
