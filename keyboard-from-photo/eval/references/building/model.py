@@ -194,7 +194,9 @@ def build(ref):
     # its base, in mm) and where it sits in the layout.
     keys = [{"index": i, "pivotMm": [round((x0 + x1) / 2, 3), round((y0 + y1) / 2, 3), round(z, 3)],
              "u": [kb["keys"][i]["x"], kb["keys"][i]["y"]], "w": kb["keys"][i].get("w", 1),
-             "legend": kb["keys"][i].get("legend", {}).get("main", "")}
+             "legend": kb["keys"][i].get("legend", {}).get("main", ""),
+             "sizeMm": [round(x1 - x0, 3), round(y1 - y0, 3)]}
             for i, (x0, y0, x1, y1, z) in sorted(spans.items())]
-    build.parts = {"keyOfTriangle": mesh.key_ids(), "keys": keys}       # the last build's parts, for the GLB writer
+    build.parts = {"keyOfTriangle": mesh.key_ids(), "keys": keys,       # the last build's parts, for the GLB writer
+                   "case": {"widthMm": round(W, 3), "depthMm": round(D, 3), "frontMm": fh, "backMm": bh}}
     return points, tris, mats, uvs, atlas

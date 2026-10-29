@@ -118,7 +118,7 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
             for n in sorted(set(mats[case_sel]))]})
         nodes.append({"name": "case", "mesh": 0})
         children.append(0)
-        times = assembly.schedule(parts["keys"])
+        land, check = assembly.schedule(parts["keys"], parts["case"])
         for k in parts["keys"]:
             sel = np.nonzero(key_of == k["index"])[0]
             n = mats[sel][0]
@@ -127,14 +127,17 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
             nodes.append({"name": f"key-{k['index']}", "mesh": len(meshes) - 1,
                           "translation": to_gl(k["pivotMm"]).tolist(),
                           "extras": {"key": k["index"], "legend": k["legend"], "u": k["u"],
-                                     "startS": round(times[k["index"]], 4), "heavy": k["w"] >= 4}})
+                                     "landS": round(land[k["index"]], 4), "checkS": round(check[k["index"]], 4),
+                                     "heavy": k["w"] >= 4}})
             children.append(len(nodes) - 1)
+        fx = _effects(w, materials, meshes, nodes, children, parts)
         nodes.append({"name": "keyboard", "children": children})
+        gltf["extensionsUsed"] = ["KHR_materials_emissive_strength"]
         gltf.update(scenes=[{"nodes": [len(nodes) - 1], "extras": {"assembly": {
-            "version": 1, "order": "homing-ripple", "caseRiseS": assembly.CASE_RISE,
-            "keyTimeS": assembly.KEY_TIME, "durationS": round(assembly.duration(times), 3)}}}],
+            "version": 2, "order": "teleport", "sweepS": [assembly.SWEEP_START, assembly.SWEEP],
+            "flightS": assembly.FLIGHT, "durationS": round(assembly.duration(land, check), 3)}}}],
             nodes=nodes, meshes=meshes)
-        gltf["animations"] = [_animation(w, nodes, parts["keys"], times)]
+        gltf["animations"] = [_animation(w, nodes, parts, land, check, fx)]
     gltf["accessors"], gltf["bufferViews"] = w.accessors, w.views
     if textured_ok:
         png = io.BytesIO()
@@ -151,10 +154,59 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
             + struct.pack("<II", len(binary), 0x004E4942) + binary)
 
 
-def _animation(w, nodes, keys, times, fps=30):
-    """The "build" animation: sampled keyframes (linear), the case's scale and each key's
-    translation, rotation and scale over its own motion; a key is held invisible (scale 0) until
-    its start, and at rest after."""
+# The effects' glow: translucent, unlit-looking cyan (emissive, blended, both sides).
+FX = {"fx-holo": ([0.05, 0.55, 1.0, 0.07], [0.0, 0.45, 1.0], 1.2), "fx-column": ([0.0, 0.62, 1.0, 0.26], [0.0, 0.7, 1.0], 2.5),
+      "fx-pad": ([0.0, 0.85, 1.0, 0.95], [0.0, 0.9, 1.0], 4.0), "fx-beam": ([0.2, 0.95, 1.0, 1.0], [0.2, 1.0, 1.0], 8.0)}
+
+
+def unit_box(w, base=False):
+    """A box 1 x 1 x 1 (metres, glTF frame), centred on its node, or standing on it (base)."""
+    c = np.array([[x, y, z] for x in (-0.5, 0.5) for y in ((0, 1) if base else (-0.5, 0.5)) for z in (-0.5, 0.5)], float)
+    faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    pos, nrm = [], []
+    for f in faces:
+        q = c[list(f)]
+        n = np.cross(q[1] - q[0], q[2] - q[0])
+        n = n / np.linalg.norm(n)
+        for i in (0, 1, 2, 0, 2, 3):
+            pos.append(q[i]); nrm.append(n)
+    pos, nrm = np.array(pos, np.float32), np.array(nrm, np.float32)
+    return {"attributes": {"POSITION": w.accessor(pos, "VEC3", 34962, minmax=True), "NORMAL": w.accessor(nrm, "VEC3", 34962)},
+            "indices": w.accessor(np.arange(len(pos), dtype=np.uint32), "SCALAR", 34963)}
+
+
+def _effects(w, materials, meshes, nodes, children, parts):
+    """The teleporter's parts: the case's hologram, the scan beam, and per key a landing pad and a
+    light column, each a node over a shared unit box; all start hidden (scale 0)."""
+    mat = {}
+    for name, (base, emissive, strength) in FX.items():
+        materials.append({"name": name, "alphaMode": "BLEND", "doubleSided": True, "emissiveFactor": emissive,
+                          "extensions": {"KHR_materials_emissive_strength": {"emissiveStrength": strength}},
+                          "pbrMetallicRoughness": {"baseColorFactor": base, "metallicFactor": 0.0, "roughnessFactor": 1.0}})
+        mat[name] = len(materials) - 1
+    centred, standing = unit_box(w), unit_box(w, base=True)
+    def mesh(box, material):
+        meshes.append({"primitives": [{**box, "material": mat[material]}]})
+        return len(meshes) - 1
+    holo_m, beam_m, pad_m, col_m = mesh(standing, "fx-holo"), mesh(centred, "fx-beam"), mesh(standing, "fx-pad"), mesh(standing, "fx-column")
+    case = parts["case"]
+    W, D, H = case["widthMm"], case["depthMm"], max(case["frontMm"], case["backMm"]) + 14
+    def node(name, m, at):
+        nodes.append({"name": name, "mesh": m, "translation": to_gl(at).tolist(), "scale": [0, 0, 0]})
+        children.append(len(nodes) - 1)
+        return len(nodes) - 1
+    fx = {"holo": node("fx-hologram", holo_m, [W / 2, D / 2, 0]), "beam": node("fx-beam", beam_m, [W / 2, 0, H]),
+          "size": (W, D, H), "pads": {}, "columns": {}}
+    for k in parts["keys"]:
+        x, y, z = k["pivotMm"]
+        fx["pads"][k["index"]] = node(f"fx-pad-{k['index']}", pad_m, [x, y, z + 0.3])
+        fx["columns"][k["index"]] = node(f"fx-column-{k['index']}", col_m, [x, y, z + 0.3])
+    return fx
+
+
+def _animation(w, nodes, parts, land, check, fx, fps=30):
+    """The "build" animation: sampled keyframes (linear) for the case, every key and every effect
+    part (assembly.py says what each does when)."""
     samplers, channels = [], []
 
     def track(node, path, ts, values, kind):
@@ -162,18 +214,34 @@ def _animation(w, nodes, keys, times, fps=30):
                          "output": w.accessor(np.array(values, np.float32), kind), "interpolation": "LINEAR"})
         channels.append({"sampler": len(samplers) - 1, "target": {"node": node, "path": path}})
 
-    end = assembly.duration(times)
-    ts = [i / fps for i in range(int(assembly.CASE_RISE * fps) + 1)] + [end]
-    track(0, "scale", ts, [[1, max(assembly.case_motion(t), 1e-3), 1] for t in ts], "VEC3")
-    for k in keys:
-        node = 1 + keys.index(k)
-        start, heavy = times[k["index"]], k["w"] >= 4
+    end = assembly.duration(land, check)
+    frames = lambda a, b: [a + i / fps for i in range(int((b - a) * fps) + 1)]
+    W, D, H = fx["size"]
+    # the case, printed behind the beam: grows from its front edge back
+    ts = [0.0] + frames(assembly.SWEEP_START, assembly.SWEEP_START + assembly.SWEEP) + [end]
+    track(0, "scale", ts, [[1, 1, max(assembly.case_depth(t), 1e-3)] for t in ts], "VEC3")
+    ts = frames(0.0, assembly.SWEEP_START + assembly.SWEEP + 0.3) + [end]
+    track(fx["holo"], "scale", ts, [[W / 1000 * 1.03 * (h := assembly.hologram_scale(t)), H / 1000 * h, D / 1000 * 1.03 * h] for t in ts], "VEC3")
+    ts = [0.0] + frames(assembly.SWEEP_START - 0.04, assembly.SWEEP_START + assembly.SWEEP + 0.04) + [end]
+    beam = [assembly.beam_position(t) for t in ts]
+    track(fx["beam"], "translation", ts, [to_gl([W / 2, (f or 0) * D, H]).tolist() for f in beam], "VEC3")
+    track(fx["beam"], "scale", ts, [[W / 1000 * 1.08, 0.0012, 0.003] if f is not None else [0, 0, 0] for f in beam], "VEC3")
+    for k in parts["keys"]:
+        i, heavy = k["index"], k["w"] >= 4
+        node = 1 + parts["keys"].index(k)
+        sx, sy = k["sizeMm"]
         base = to_gl(k["pivotMm"])
-        steps = [start + i / fps for i in range(int(assembly.KEY_TIME * fps) + 1)]
-        ts = [0.0, max(start - 1e-3, 1e-4)] + steps + [end]
-        moves = [assembly.key_motion(-1, heavy)] * 2 + [assembly.key_motion(t - start, heavy) for t in steps] \
-            + [assembly.key_motion(assembly.KEY_TIME * 2, heavy)]
+        t0, dip = land[i], check[i]
+        ts = sorted({0.0, *frames(t0 - assembly.FLIGHT - 0.02, t0 + assembly.SETTLE), *frames(dip, dip + assembly.CHECK_TIME), end})
+        moves = [assembly.key_motion(t, t0, dip, heavy) for t in ts]
         track(node, "translation", ts, [(base + [0, lift / 1000, 0]).tolist() for lift, _, _, _ in moves], "VEC3")
         track(node, "rotation", ts, [quat(yaw, tilt) for _, yaw, tilt, _ in moves], "VEC4")
-        track(node, "scale", ts, [[sx, sz, sy] for _, _, _, (sx, sy, sz) in moves], "VEC3")
+        track(node, "scale", ts, [[a, c, b] for _, _, _, (a, b, c) in moves], "VEC3")
+        ts = sorted({0.0, *frames(t0 - assembly.FLIGHT - 0.14, t0 + 0.2), end})
+        col = assembly.SPACE_COLUMN_MM if heavy else assembly.COLUMN_MM
+        track(fx["columns"][i], "scale", ts, [[sx / 1000 * 0.92 * (c := assembly.column_height(t, t0, heavy)) ** 0.3,
+                                               col / 1000 * c, sy / 1000 * 0.92 * c ** 0.3] for t in ts], "VEC3")
+        ts = sorted({0.0, *frames(t0 - assembly.FLIGHT - 0.12, t0 + 0.34), end})
+        track(fx["pads"][i], "scale", ts, [[sx / 1000 * 1.06 * (p := assembly.pad_scale(t, t0)), 0.0007 * p, sy / 1000 * 1.06 * p]
+                                            for t in ts], "VEC3")
     return {"name": "build", "samplers": samplers, "channels": channels}

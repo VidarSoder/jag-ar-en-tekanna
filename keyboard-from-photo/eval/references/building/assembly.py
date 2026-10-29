@@ -1,79 +1,143 @@
-"""How a keyboard assembles when it appears: the case rises out of the table, then the keys come in
-a wave that starts at the homing keys (F and J, where the fingers rest) and spreads outward, each
-key dropping in with a little turn, landing with a squash and a bounce; the space bar comes last,
-heavier. One timing for every viewer: the GLB carries it as an animation ("build") and as a table
-per key (the node's extras), so the site's own viewer can play the same thing in a shader.
+"""How a keyboard assembles when it appears: a teleporter. One timing for every viewer: the GLB
+carries it as an animation ("build") with its effect parts, and as a table per key (the nodes'
+extras), so the site's own viewer can redo it in shaders (glow, dissolve, bloom).
+
+  1. A hologram of the case (a translucent cyan box) flickers up.
+  2. A scan beam sweeps the board from front to back; the real case is printed out of the table
+     behind it.
+  3. As the beam passes, every key gets a glowing landing pad and a column of light; the key
+     teleports down the column from high above, spinning a full turn and growing from a third of
+     its size, lands with a squash and settles; the column collapses into the pad, which fades.
+     The wave follows the beam front to back, with a lean left to right; the space bar comes last,
+     heavier.
+  4. A system check: once every key is in, a ripple runs out from F and J, each key dipping as if
+     pressed.
 
 All times in seconds, lengths in millimetres, the board's frame (x right, y back, z up).
 """
 
 import math
 
-CASE_RISE = 0.7             # the case grows up out of the table
-FIRST_KEY = 0.55            # the homing keys start landing while the case finishes
-PER_U = 0.075               # seconds per key unit of distance from the nearest homing key
-KEY_TIME = 0.46             # one key: drop, land, bounce, settle
-DROP_MM = 55.0
-SPACE_DROP_MM = 80.0
-STARTS = ("F", "J")         # where the wave starts; the main block's middle when a board has neither
+HOLO_IN = 0.25              # the hologram flickers up
+SWEEP_START = 0.3           # the scan beam starts at the front edge
+SWEEP = 1.15                # and reaches the back edge
+FLIGHT = 0.42               # a key's fall down its column
+SETTLE = 0.26               # its squash and settle after landing
+LEAN = 0.28                 # extra delay across the board, left to right
+COLUMN_MM = 110.0           # the light column's height (the key starts at its top)
+SPACE_COLUMN_MM = 150.0
+CHECK_GAP = 0.18            # after the last key, before the check ripple
+CHECK_PER_MM = 0.0016       # the ripple's delay per millimetre from the homing keys
+CHECK_DIP_MM = 1.4
+CHECK_TIME = 0.2
+STARTS = ("F", "J")         # where the check ripple starts (the middle of the board if neither)
 
 
 def _jitter(i):
-    """A small, fixed per-key offset, so a ring of keys does not land as one."""
-    return ((math.sin(i * 12.9898) * 43758.5453) % 1.0 - 0.5) * 0.05
+    """A small, fixed per-key offset, so a row does not land as one."""
+    return ((math.sin(i * 12.9898) * 43758.5453) % 1.0 - 0.5) * 0.04
 
 
-def schedule(keys):
-    """keys: the builder's parts (index, u, w, legend). Returns {index: start time}."""
-    centre = lambda k: (k["u"][0] + k["w"] / 2, k["u"][1] + 0.5)
-    starts = [centre(k) for k in keys if k["legend"].strip().upper() in STARTS]
-    if not starts:
-        xs = sorted(centre(k)[0] for k in keys)
-        ys = sorted(centre(k)[1] for k in keys)
-        starts = [(xs[len(xs) // 2], ys[len(ys) // 2])]
-    times = {}
+def ease_out(f):
+    return 1 - (1 - f) ** 3
+
+
+def schedule(keys, case):
+    """keys: the builder's parts (index, pivotMm, w, legend); case: widthMm, depthMm. Returns
+    {index: landing time} and the check ripple's {index: dip time}."""
+    W, D = case["widthMm"], case["depthMm"]
+    land = {}
     for k in keys:
-        cx, cy = centre(k)
-        d = min(math.hypot(cx - sx, (cy - sy) * 1.2) for sx, sy in starts)
-        times[k["index"]] = FIRST_KEY + d * PER_U + _jitter(k["index"])
-    spaces = [k["index"] for k in keys if k["w"] >= 4]      # the space bar(s): last, after a beat
-    last = max(times.values()) if times else FIRST_KEY
+        x, y = k["pivotMm"][0], k["pivotMm"][1]
+        beam_at = SWEEP_START + SWEEP * min(max(y / D, 0), 1)       # when the beam passes the key
+        land[k["index"]] = beam_at + FLIGHT + 0.08 + LEAN * x / W + _jitter(k["index"])
+    spaces = [k["index"] for k in keys if k["w"] >= 4]
+    last = max(land.values()) if land else SWEEP_START + SWEEP
     for n, i in enumerate(spaces):
-        times[i] = last + 0.12 + 0.05 * n
-    return times
+        land[i] = last + 0.14 + 0.06 * n
+    starts = [k["pivotMm"][:2] for k in keys if k["legend"].strip().upper() in STARTS] or [[W / 2, D / 2]]
+    check_from = max(land.values()) + SETTLE + CHECK_GAP
+    check = {k["index"]: check_from + CHECK_PER_MM * min(math.dist(k["pivotMm"][:2], s) for s in starts) for k in keys}
+    return land, check
 
 
-def _ease_in(t):
-    return t * t
-
-
-def key_motion(t, heavy=False):
-    """A key's offset t seconds into its own motion (KEY_TIME long): (lift mm, yaw deg, tilt deg,
-    scale xyz). Falls (accelerating), lands at 62 % of it with a squash, bounces once and settles."""
-    drop = SPACE_DROP_MM if heavy else DROP_MM
-    land = 0.62
-    t = t / KEY_TIME                                         # the key's own time, 0..1
-    if t >= 1:
-        return 0.0, 0.0, 0.0, (1.0, 1.0, 1.0)                # at rest
-    if t <= 0:
-        return drop, 9.0, 12.0, (0.0, 0.0, 0.0)             # not there yet
+def key_motion(t, land, dip_at, heavy=False):
+    """A key at time t: (lift mm, yaw deg, tilt deg, scale). Hidden (scale 0) until it enters its
+    column, then falls spinning and growing, lands with a squash, settles, and dips in the check."""
+    top = SPACE_COLUMN_MM if heavy else COLUMN_MM
+    start = land - FLIGHT
+    if t < start:
+        return top, 360.0, 18.0, (0.0, 0.0, 0.0)
     if t < land:
-        f = t / land
-        e = _ease_in(f)
-        grow = min(1.0, f * 4)                                # pops into being as it starts to fall
-        return drop * (1 - e), 9.0 * (1 - e), 12.0 * (1 - e), (grow, grow, grow)
-    f = (t - land) / (1 - land)                              # 0..1 after landing
-    squash = math.exp(-6 * f) * math.cos(f * math.pi * 3)    # a damped wobble
-    sq = (0.16 if heavy else 0.12) * squash
-    lift = max(0.0, math.sin(f * math.pi) * (2.5 if heavy else 1.6) * (1 - f))
-    return lift, 0.0, 0.0, (1 + sq * 0.4, 1 + sq * 0.4, 1 - sq)
+        e = ease_out((t - start) / FLIGHT)
+        g = 0.35 + 0.65 * e
+        return top * (1 - e), 360.0 * (1 - e), 18.0 * (1 - e), (g, g, g)
+    if t < land + SETTLE:
+        f = (t - land) / SETTLE
+        sq = (0.18 if heavy else 0.13) * math.exp(-5 * f) * math.cos(f * math.pi * 3)
+        return 0.0, 0.0, 0.0, (1 + 0.45 * sq, 1 + 0.45 * sq, 1 - sq)
+    if dip_at <= t < dip_at + CHECK_TIME:
+        f = (t - dip_at) / CHECK_TIME
+        return -CHECK_DIP_MM * math.sin(f * math.pi), 0.0, 0.0, (1.0, 1.0, 1.0)
+    return 0.0, 0.0, 0.0, (1.0, 1.0, 1.0)
 
 
-def case_motion(t):
-    """The case's vertical scale at t seconds (eases out of the table)."""
-    f = min(max(t / CASE_RISE, 0.0), 1.0)
-    return 1 - (1 - f) ** 3 if f > 0 else 0.0
+def column_height(t, land, heavy=False):
+    """The light column's height share (0..1) at time t: rises fast from the pad just before the
+    key enters it, holds while the key falls, collapses into the pad as the key lands."""
+    start = land - FLIGHT
+    rise = 0.1
+    if t < start - rise:
+        return 0.0
+    if t < start:
+        return ease_out((t - (start - rise)) / rise)
+    if t < land:
+        return 1.0
+    if t < land + 0.14:
+        return 1 - (t - land) / 0.14
+    return 0.0
 
 
-def duration(times):
-    return (max(times.values()) if times else 0) + KEY_TIME + 0.05
+def pad_scale(t, land):
+    """The landing pad's scale (0..1): pops up as the column rises, fades after the key lands."""
+    start = land - FLIGHT - 0.1
+    if t < start:
+        return 0.0
+    if t < start + 0.08:
+        return (t - start) / 0.08
+    if t < land + 0.12:
+        return 1.0
+    if t < land + 0.32:
+        return 1 - (t - land - 0.12) / 0.2
+    return 0.0
+
+
+def hologram_scale(t):
+    """The hologram's scale: flickers up, holds while the beam prints the case, then folds away."""
+    if t < 0:
+        return 0.0
+    if t < HOLO_IN:
+        f = t / HOLO_IN
+        return f * (0.75 + 0.25 * math.cos(f * math.pi * 6) ** 2)     # a flicker
+    end = SWEEP_START + SWEEP
+    if t < end:
+        return 1.0
+    if t < end + 0.25:
+        return 1 - (t - end) / 0.25
+    return 0.0
+
+
+def beam_position(t):
+    """The scan beam's place across the board (0 front .. 1 back), or None when it is not there."""
+    f = (t - SWEEP_START) / SWEEP
+    return None if f < 0 or f > 1 else f
+
+
+def case_depth(t):
+    """How much of the case the beam has printed (0..1, from the front edge)."""
+    f = (t - SWEEP_START) / SWEEP
+    return min(max(f, 0.0), 1.0)
+
+
+def duration(land, check):
+    return max(max(land.values()) + SETTLE, max(check.values()) + CHECK_TIME) + 0.05

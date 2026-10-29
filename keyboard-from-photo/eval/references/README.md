@@ -63,18 +63,19 @@ The gallery (`eval/gold/make-gallery.py`) shows each reference in 3D beside its 
 A keyboard appears on the page by building itself, so every model is made of parts: the case, and
 each key as a node of its own at its pivot (the middle of its footprint, at its base), with its
 own mesh, all keys sharing the legend atlas. A key node's `extras` hold its index, legend, place in
-the layout (u) and start time; the scene's `extras.assembly` names the choreography and its timing.
-The file carries it as an animation, `build` (`building/assembly.py`):
+the layout, landing time and check time; the scene's `extras.assembly` names the choreography.
+The file carries it as an animation, `build` (`building/assembly.py`), a teleporter:
 
-1. the case rises out of the table (0.7 s, easing out);
-2. the keys drop in, in a wave from the homing keys F and J outward (0.075 s per key unit of
-   distance, a little jitter so a ring does not land as one), each falling 55 mm with a slight
-   turn, landing with a squash, one bounce and a settle (0.46 s);
-3. the space bar comes last, from higher and heavier.
+1. a hologram of the case (translucent cyan) flickers up;
+2. a scan beam sweeps the board front to back, printing the real case out of the table behind it;
+3. as it passes, every key gets a glowing landing pad and a column of light, and teleports down
+   it from high above, spinning a full turn and growing from a third of its size, then lands with
+   a squash; the column collapses into the pad. The space bar comes last, heavier;
+4. a system check: a ripple runs out from F and J, each key dipping as if pressed.
 
-About 2.2 s for a full-size board. Any glTF viewer plays it (the gallery's "Visa 3D" does, with
-"Bygg igen" to replay); the site's own WebGL viewer can redo it in a shader from the same table, so
-the keys can glow, ring or follow the reading as it happens.
+The effects (hologram, beam, pads, columns) are parts of the file with glowing translucent
+materials, so any glTF viewer plays it; the site's own viewer can redo it in shaders (bloom,
+dissolve) from the same timing.
 
 ## The references
 
