@@ -95,6 +95,7 @@ async function reveal(gen) {
   stage.classList.remove("busy");
   stage.classList.add("has-mug");
   $("stamp").classList.remove("show"); // the verdict has had its moment: the mug takes over
+  coffeeToggle.setAttribute("aria-pressed", "false"); // a new mug arrives empty
   const done = view3d().show(mesh, solid, mug, print, view);
   progressDone(); // the mug is on screen: the bar is done
   showReport(solid);
@@ -359,6 +360,30 @@ coffeeToggle.onclick = () => {
   view3d().setCoffee(on);
 };
 const usable = (el) => el.getAttribute("aria-disabled") !== "true";
+// The angle control (#stick): the knob follows the pointer up to the pad's edge, and how far it
+// is pulled steers the camera; arrow keys do the same while held.
+const stick = $("stick"), knob = stick.querySelector(".knob"), REACH = 22; // px from the centre
+const steer = (x, y) => {
+  knob.style.transform = x === null ? "" : `translate(${x * REACH}px, ${y * REACH}px)`;
+  view3d().steer(x, y);
+};
+stick.addEventListener("pointerdown", (e) => {
+  try { stick.setPointerCapture(e.pointerId); } catch {} // (a pointer the browser no longer has)
+  stick.classList.add("held");
+  const move = (ev) => {
+    const r = stick.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2);
+    const d = Math.hypot(dx, dy), k = d > REACH ? REACH / d : 1;
+    steer((dx * k) / REACH, (dy * k) / REACH);
+  };
+  const end = () => { stick.classList.remove("held"); steer(null, null); stick.removeEventListener("pointermove", move); };
+  move(e);
+  stick.addEventListener("pointermove", move);
+  stick.addEventListener("pointerup", end, { once: true });
+  stick.addEventListener("pointercancel", end, { once: true });
+});
+const KEYS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+stick.addEventListener("keydown", (e) => { if (KEYS[e.key]) { e.preventDefault(); steer(...KEYS[e.key]); } });
+stick.addEventListener("keyup", (e) => { if (KEYS[e.key]) steer(null, null); });
 // On a touch screen there is no hover: a tap on a button with a tip shows the tip for a moment
 // (web-shell's base.css draws it), so an inactive button still says why.
 let tipShown = null, tipTimer = 0;

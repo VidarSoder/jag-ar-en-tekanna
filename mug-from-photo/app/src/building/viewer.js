@@ -334,8 +334,11 @@ const COFFEE = 0.88, STEAM = 0.55; // how full the mug is when poured, how visib
 // Pouring (setCoffee): the coffee falls from the spouts (FALL_MS), the mug fills (POUR_MS), the
 // streams thin out (STOP_MS); emptying takes DRAIN_MS. SPOUTS: the tips, on the machine (mm).
 const FALL_MS = 260, POUR_MS = 2400, STOP_MS = 350, DRAIN_MS = 450, SPOUTS = [[-10, 8], [10, 8]], STREAM_MM = 1.7;
-// The camera's height over the mug, fixed: dragging turns the mug, the scene never moves.
-const SETTLED_PHI = 0.32;
+// The camera: its height over the mug as a new mug settles, and how far the angle control
+// (steer) may take it, up and down (PHI) and round the machine (ORBIT: to the left, to the
+// right; less to the left, where the portafilter's handle would come between it and the mug).
+// Dragging the mug only turns the mug; only the angle control moves the camera.
+const SETTLED_PHI = 0.32, PHI = [0.04, 0.62], ORBIT = [-0.55, 1.05], STEER = 0.0014; // STEER: radians per ms at full tilt
 const FRAME = 0.8, POOL = 3, WOOD = [0.9, 0.82, 0.7], COUNTER_MM = 1000; // the counter reaches at least this far
 // The photographed setting (Poly Haven, CC0; made by publishing/make-scene.py): a restaurant
 // at night as a blurred panorama and a dark wood table, about 110 KB together, fetched as the
@@ -387,7 +390,9 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   // fallen how far down they have reached (0 to 1).
   const coffee = { on: false, level: 0, from: 0, at: 0, flow: 0, fallen: 1 };
   let clipZ = 1e9, ringAt = null;
-  const view = { theta: 0, phi: SETTLED_PHI, dist: 300, target: [0, 0, 30], spin: 0 };
+  // theta: the camera round the mug; orbit: the camera round the machine (0 straight on).
+  const view = { theta: 0, phi: SETTLED_PHI, orbit: 0, dist: 300, target: [0, 0, 30], spin: 0 };
+  let steering = null; // { x, y } from -1 to 1 while the angle control is held
   let vel = { theta: 0, phi: 0 }, reveal = null, frame = 0, last = 0;
 
   const draw = () => {
@@ -395,6 +400,11 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
     const now = performance.now(), dt = Math.min(now - (last || now), 50);
     last = now;
     if (reveal) reveal(now);
+    if (steering && !reveal) {
+      const orbit = Math.min(Math.max(view.orbit + steering.x * STEER * dt, ORBIT[0]), ORBIT[1]);
+      view.theta += orbit - view.orbit; view.orbit = orbit;
+      view.phi = Math.min(Math.max(view.phi - steering.y * STEER * 0.7 * dt, PHI[0]), PHI[1]);
+    }
     if (!reveal && !dragging) {
       view.theta += vel.theta + view.spin * dt; view.phi = clampPhi(view.phi + vel.phi);
       vel.theta *= 0.9; vel.phi *= 0.9;
@@ -409,7 +419,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       const { theta, phi, dist, target } = view;
       // Everything but the mug turns with the camera: the machine, the lamp, the counter and
       // the room stay where they are on screen, and the mug turns on its tray.
-      const turn = theta - FACING, rot = [Math.cos(turn), Math.sin(turn)];
+      const turn = theta - FACING - view.orbit, rot = [Math.cos(turn), Math.sin(turn)];
       sun = norm3([rot[0] * SUN_DIR[0] - rot[1] * SUN_DIR[1], rot[1] * SUN_DIR[0] + rot[0] * SUN_DIR[1], SUN_DIR[2]]);
       const yaw = ROOM_YAW - turn / (2 * Math.PI);
       const eye = [target[0] + dist * Math.sin(theta) * Math.cos(phi), target[1] - dist * Math.cos(theta) * Math.cos(phi), target[2] + dist * Math.sin(phi)];
@@ -549,7 +559,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       }
     }
     const fading = roomTex && now - sceneAt < SCENE_FADE;
-    if (reveal || shading || fading || dragging || view.spin || vel.theta || vel.phi || coffee.at || (mug && coffee.level > 0.01 && !still.matches)) kick(); else last = 0;
+    if (reveal || shading || fading || dragging || steering || view.spin || vel.theta || vel.phi || coffee.at || (mug && coffee.level > 0.01 && !still.matches)) kick(); else last = 0;
   };
   const kick = () => { if (!frame && visible) frame = requestAnimationFrame(draw); };
   let shading = 0; // when the baked shading arrived (it fades in), 0 when settled
@@ -567,7 +577,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
 
   // Dragging sideways turns the mug on its tray; nothing else moves (no tilt, no zoom), and an
   // up-and-down swipe on a phone scrolls the page (touch-action: pan-y).
-  const clampPhi = () => SETTLED_PHI;
+  const clampPhi = (p) => Math.min(Math.max(p, PHI[0]), PHI[1]);
   const pointers = new Map();
   let dragging = false;
   canvas.addEventListener("pointerdown", (e) => {
@@ -620,6 +630,12 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       showPrint = on;
       kick();
     },
+    // The angle control: x round the machine, y up (negative) or down, each -1 to 1 while
+    // held; null when let go (the camera stays where it got to).
+    steer(x, y) {
+      steering = x === null ? null : { x, y };
+      kick();
+    },
     // Coffee in the mug or not: poured (rising, then steaming) or drained.
     setCoffee(on) {
       if (on === coffee.on) return;
@@ -629,6 +645,9 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
     show(mesh, solid, model, print, from = { tilt: 0.35, side: 1 }, { animate = true } = {}) {
       init();
       shading = 0;
+      // A new mug arrives empty, seen straight on, as on a fresh page.
+      Object.assign(coffee, { on: false, level: 0, from: 0, at: 0, flow: 0, fallen: 1 });
+      view.orbit = 0;
       if (mug) { gl.deleteVertexArray(mug.vao); mug.buffers.forEach((b) => gl.deleteBuffer(b)); gl.deleteTexture(mug.shadowTex); }
       const keep = print === undefined ? mug : (mug?.printTex && gl.deleteTexture(mug.printTex), mug?.edgeTex && gl.deleteTexture(mug.edgeTex), null);
       const { x, y, z } = solid.report.sizeMm;
