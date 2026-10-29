@@ -9,6 +9,30 @@
 
 import { radiusAt } from "../description/mug.js";
 
+// The scene: a morning table by a window. The sun (SUN_DIR, fixed in the room) comes low from
+// behind and to the left, through a window with a tree outside: in the plane facing it, panes
+// between soft bars and dappled leaves (gobo, in millimetres), and the mug's own shadow from a
+// depth map drawn from the sun (sunShade). Shared by the mug, the table and nothing else.
+const SUN_GLSL = `
+uniform vec3 sun;uniform mat4 sunVP;uniform highp sampler2DShadow sunShadow;
+const vec3 SUNC=vec3(1.,.8,.58);                           // the morning sun, warm
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*noise(p);p=p*2.03+17.;a*=.5;}return s;}
+float gobo(vec3 p){
+  vec3 A=normalize(cross(sun,vec3(0,0,1))),B=cross(A,sun);vec2 q=vec2(dot(p,A),dot(p,B));
+  vec2 m=abs(fract(q/vec2(150.,190.)+.5)-.5)*vec2(150.,190.);
+  float bars=smoothstep(3.,10.,m.x)*smoothstep(3.,10.,m.y);
+  float leaves=smoothstep(.4,.64,fbm(q*.011+vec2(3.,7.)));
+  return bars*mix(.22,1.,leaves);}
+float sunShade(vec3 p){
+  vec4 s=sunVP*vec4(p,1.);vec3 c=s.xyz/s.w*.5+.5;
+  if(any(lessThan(c,vec3(0)))||any(greaterThan(c,vec3(1))))return 1.;
+  float t=0.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)t+=texture(sunShadow,vec3(c.xy+vec2(i,j)*.0016,c.z-.002));
+  return t/25.;}
+`;
+
 const MUG_VS = `#version 300 es
 in vec3 p;in vec3 n;in vec2 uv;in float light;in float region;
 uniform mat4 vp;uniform float aoFade;
@@ -21,6 +45,7 @@ in vec3 wp;in vec3 wn;in vec2 tuv;in float ao;flat in int reg;
 uniform vec3 eye,L,colors[4];uniform float clipZ,height,mouth;uniform int printMode;uniform sampler2D print,edges;
 uniform float prof[16];uniform vec4 camA,camB;uniform vec2 photoSize;
 out vec4 o;
+${SUN_GLSL}
 // Lengths in millimetres (height: the mug's; mouth: the opening's inner radius), colours linear.
 // A calm, satin ceramic: the photo's print and colours are the look, and the light only says
 // where the form turns. The light (L) comes from just over the viewer's shoulder, so the side
@@ -30,6 +55,7 @@ const vec3 SHADE=vec3(.55,.56,.6);                         // the side away from
 const float WRAP=.7;                                       // how far the light wraps round: broad, soft shading
 const float SHEEN=.03;                                     // a satin glaze's faint, broad sheen
 const float FALLOFF=.8;                                    // how dim the outside gets where it turns edge-on
+const float SUNLIGHT=.55;                                  // how strong the sun is beside the soft light
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 // mug.js's radiusAt: Catmull-Rom through the 16 profile radii.
 float radiusAt(float t){
@@ -90,6 +116,9 @@ void main(){
   // soft light. It rounds the form and lets the print's sides, where the photo saw the wall
   // edge-on and is least sure, recede rather than catch the eye.
   if(reg!=1)c*=mix(FALLOFF,1.,smoothstep(0.,.6,max(dot(N,V),0.)));
+  // The morning sun on top: warm where it reaches through the window and the leaves, nothing
+  // where the mug shades itself (the handle on the wall, the wall on the inside).
+  c+=base*SUNC*SUNLIGHT*max(dot(N,sun),0.)*gobo(wp)*sunShade(wp+N*.8)*occ;
   // A satin glaze: a faint, broad sheen towards the light, nothing that sits on the print.
   c+=SHEEN*pow(max(dot(N,normalize(L+V)),0.),12.)*occ;
   o=vec4(pow(tone(c),vec3(1./2.2)),1.);}`;
@@ -102,51 +131,87 @@ void main(){g=q.xy;gl_Position=vp*vec4(q.xy*(place.w+q.z)+place.xy,place.z,1.);}
 
 const FLAT_FS = `#version 300 es
 precision highp float;
-in vec2 g;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;uniform vec4 tint,pool;uniform vec3 wood;uniform vec2 screen;uniform float poolR;out vec4 o;
+in vec2 g;uniform int mode;uniform sampler2D shadow;uniform float baseR,extent;uniform vec4 tint;uniform vec3 wood;uniform float poolR;out vec4 o;
+${SUN_GLSL}
+const float TABLE_AMBIENT=.72,TABLE_SUN=.62;               // the room's soft light on the table, and the sun's
 void main(){
   if(mode==1){o=tint;return;}
-  // The table: light oak with a fine grain (in millimetres, so it turns with the mug), lit
-  // brightest where the mug stands and running off into the backdrop with no edge to see, as a
-  // product photo's set; it also fades before any edge of the canvas (premultiplied).
+  // The table: light oak with a fine grain (in millimetres, so it turns with the mug), in the
+  // room's soft light and the sun through the window (the mug's long shadow in it), running off
+  // into the room behind with no edge to see; it also fades before any edge of the canvas.
   if(mode==2){
     vec2 w=g*poolR;float r=length(g);
     // Grain: a few waves across the boards, bent by slow ones along them; each fades out where it
     // gets finer than about two pixels (fwidth), so far off the wood goes plain rather than stripy.
     float px=fwidth(w.x),u=w.x+3.*sin(w.y*.031)+1.2*sin(w.y*.11+w.x*.02);
     float grain=.018*sin(u*.9)*(1.-smoothstep(.8,2.,px*.9))+.011*sin(u*2.6+sin(w.y*.07))*(1.-smoothstep(.8,2.,px*2.6))+.006*sin(u*6.1)*(1.-smoothstep(.8,2.,px*6.1));
-    vec3 c=mix(pool.rgb,wood,smoothstep(.05,.6,r))*(1.+grain);
-    vec2 e=gl_FragCoord.xy/screen;float edge=smoothstep(0.,.18,min(min(e.x,1.-e.x),min(e.y,1.-e.y)));
-    float a=pool.a*edge*(1.-smoothstep(.5,1.,r));o=vec4(c*a,a);return;}
+    vec3 p=vec3(w,0.);
+    vec3 c=wood*(1.+grain)*(TABLE_AMBIENT+TABLE_SUN*sun.z*SUNC*gobo(p)*sunShade(p));
+    float a=1.-smoothstep(.45,1.,r);o=vec4(c*a,a);return;}
   float r=length(g)*extent;
   float a=texture(shadow,g*.5+.5).r*.2+.32*(1.-smoothstep(baseR*.55,baseR*1.2,r));
   a*=1.-smoothstep(.75,1.,length(g));
   o=vec4(0.,0.,0.,a);}`;
 
+// The room behind, drawn first over the whole canvas: for each pixel the direction it looks in
+// (from the inverse of the view), a warm wall, lighter above, the window's glow towards the sun,
+// and out-of-focus lights (bokeh) fixed in the room, so they slide past as the view turns. A
+// soft vignette last.
+const ROOM_VS = `#version 300 es
+in vec3 q;out vec2 ndc;void main(){ndc=q.xy;gl_Position=vec4(q.xy,.9999,1.);}`;
+const ROOM_FS = `#version 300 es
+precision highp float;
+in vec2 ndc;uniform mat4 inv;uniform vec3 eye,sun;out vec4 o;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){
+  vec4 f=inv*vec4(ndc,1.,1.);vec3 d=normalize(f.xyz/f.w-eye);
+  float el=d.z,az=atan(d.y,d.x);
+  vec3 c=mix(vec3(.74,.64,.54),vec3(.95,.9,.83),smoothstep(-.25,.55,el));
+  float toward=max(dot(normalize(d.xy),normalize(sun.xy)),0.);
+  float glow=pow(toward,10.)*smoothstep(-.1,.3,el)*(1.-smoothstep(.6,.95,el));
+  c+=vec3(1.,.9,.74)*glow*.5;
+  vec2 g=vec2(az*4.,el*6.);
+  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+    vec2 cell=floor(g)+vec2(i,j);if(hash(cell)<.45)continue;
+    vec2 at=cell+vec2(hash(cell+1.7),hash(cell+3.1));float r=.16+.22*hash(cell+5.3);
+    float disc=1.-smoothstep(r*.7,r,length(g-at));
+    vec3 tint=mix(vec3(1.,.86,.62),vec3(.86,.94,.72),hash(cell+7.9));
+    c+=tint*disc*(.05+.14*glow+.06*smoothstep(.0,.4,el));}
+  c*=1.-.22*smoothstep(.5,1.5,length(ndc*vec2(.9,1.1)));
+  o=vec4(c,1.);}`;
+// The mug seen from the sun, depth only, for its shadow.
+const DEPTH_VS = `#version 300 es
+in vec3 p;uniform mat4 sunVP;out float z;void main(){z=p.z;gl_Position=sunVP*vec4(p,1.);}`;
+const DEPTH_FS = `#version 300 es
+precision highp float;in float z;uniform float clipZ;out vec4 o;void main(){if(z>clipZ)discard;o=vec4(1.);}`;
+// Low, from behind and to the left of the first view, so the mug's shadow falls long towards
+// the front right and the side you see first is lit softly from the front.
+const SUN_DIR = [-0.55, 0.7, 0.42], SHADOW_MAP = 1024;
+
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 // Staged like a product photo: the mug a little smaller in the frame (FRAME: half the view's
-// height as a share of the mug's size), on a light oak table POOL times its shadow's reach
-// across (WOOD, sRGB; lighter where the mug stands), that runs off into the backdrop the page
-// draws behind the canvas.
-const FRAME = 0.8, POOL = 2.2, WOOD = [0.86, 0.77, 0.64];
+// height as a share of the mug's size), on a light oak table POOL times the mug's size across
+// (WOOD, sRGB) that runs off into the room.
+const FRAME = 0.8, POOL = 4, WOOD = [0.84, 0.74, 0.6];
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
 export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
-  // The pool's colour: the stage's lit centre (style.css --stage-hi), at most this opaque.
-  const hi = getComputedStyle(canvas).getPropertyValue("--stage-hi").trim() || "#fffaf2";
-  const pool = [...hexToSrgb(hi), 1];
   const gl = canvas.getContext("webgl2", { antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: false });
   if (!gl) throw new Error("WebGL 2 saknas");
   // Shaders compile in the background (KHR_parallel_shader_compile): nothing asks for the
   // result until the first mug is shown, so creating the viewer early never blocks the page.
   gl.getExtension("KHR_parallel_shader_compile");
   const mugProgram = program(gl, MUG_VS, MUG_FS), flatProgram = program(gl, FLAT_VS, FLAT_FS);
-  let u = null, f = null, quad = null, ring = null;
+  const roomProgram = program(gl, ROOM_VS, ROOM_FS), depthProgram = program(gl, DEPTH_VS, DEPTH_FS);
+  let u = null, f = null, rm = null, dp = null, quad = null, ring = null, sunMap = null;
+  const sun = norm3(SUN_DIR);
   const ringPts = [];
   for (let i = 0; i <= 96; i++) { const a = (i / 96) * 2 * Math.PI; ringPts.push(Math.cos(a), Math.sin(a), 0, Math.cos(a), Math.sin(a), 1); }
   const init = () => {
     if (u) return;
-    linked(gl, mugProgram); linked(gl, flatProgram);
-    u = uniforms(gl, mugProgram); f = uniforms(gl, flatProgram);
+    linked(gl, mugProgram); linked(gl, flatProgram); linked(gl, roomProgram); linked(gl, depthProgram);
+    u = uniforms(gl, mugProgram); f = uniforms(gl, flatProgram); rm = uniforms(gl, roomProgram); dp = uniforms(gl, depthProgram);
+    sunMap = depthTarget(gl, SHADOW_MAP);
     // Unit shapes: a quad for the table, a ring (inner and outer edge) for printing.
     quad = vao(gl, flatProgram, { q: [new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]), 3] });
     ring = vao(gl, flatProgram, { q: [new Float32Array(ringPts), 3] });
@@ -182,12 +247,34 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       const eye = [target[0] + dist * Math.sin(theta) * Math.cos(phi), target[1] - dist * Math.cos(theta) * Math.cos(phi), target[2] + dist * Math.sin(phi)];
       const vp = multiply(perspective((28 * Math.PI) / 180, w / Math.max(h, 1), dist * 0.1, dist * 4), lookAt(eye, target));
 
+      // The mug from the sun, depth only: its shadow on the table and on itself.
+      const reach = size * 1.4, from = target.map((v, i) => v + sun[i] * size * 3);
+      const sunVP = multiply(ortho(reach, size * 0.2, size * 6), lookAt(from, target));
+      gl.bindFramebuffer(gl.FRAMEBUFFER, sunMap.fbo);
+      gl.viewport(0, 0, SHADOW_MAP, SHADOW_MAP);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST); gl.colorMask(false, false, false, false);
+      gl.useProgram(depthProgram);
+      gl.uniformMatrix4fv(dp.sunVP, false, sunVP); gl.uniform1f(dp.clipZ, clipZ);
+      gl.bindVertexArray(mug.vao); gl.drawArrays(gl.TRIANGLES, 0, mug.count);
+      gl.colorMask(true, true, true, true);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, w, h);
+      gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, sunMap.texture);
+
+      // The room behind, over the whole canvas.
+      gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+      gl.useProgram(roomProgram);
+      gl.uniformMatrix4fv(rm.inv, false, invert(vp)); gl.uniform3fv(rm.eye, eye); gl.uniform3fv(rm.sun, sun);
+      gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
       gl.useProgram(flatProgram);
       gl.uniformMatrix4fv(f.vp, false, vp);
       gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND);
       gl.uniform1i(f.mode, 2);
-      gl.uniform4f(f.place, 0, 0, 0, mug.extent * POOL);
-      gl.uniform4f(f.pool, ...pool); gl.uniform3f(f.wood, ...WOOD); gl.uniform2f(f.screen, w, h); gl.uniform1f(f.poolR, mug.extent * POOL);
+      gl.uniform4f(f.place, 0, 0, 0, size * POOL);
+      gl.uniform3f(f.wood, ...WOOD); gl.uniform1f(f.poolR, size * POOL);
+      gl.uniform3fv(f.sun, sun); gl.uniformMatrix4fv(f.sunVP, false, sunVP); gl.uniform1i(f.sunShadow, 3);
       gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.uniform1i(f.mode, 0);
       gl.uniform4f(f.place, 0, 0, 0, mug.extent);
@@ -202,6 +289,7 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
       if (fade >= 1) shading = 0;
       gl.uniform1f(u.aoFade, fade);
       gl.uniform3fv(u.eye, eye); gl.uniform3fv(u.L, keyLight(eye, target)); gl.uniform3fv(u["colors[0]"], mug.colors);
+      gl.uniform3fv(u.sun, sun); gl.uniformMatrix4fv(u.sunVP, false, sunVP); gl.uniform1i(u.sunShadow, 3);
       gl.uniform1f(u.clipZ, clipZ); gl.uniform1f(u.height, mug.z); gl.uniform1f(u.mouth, mug.mouth);
       gl.uniform1i(u.printMode, showPrint && mug.printTex ? mug.printMode : 0);
       gl.uniform1fv(u.prof, mug.projection?.profile ?? mug.profile); // the same mug's, the one the photo was fitted with
@@ -368,6 +456,8 @@ function program(gl, vs, fs) {
     gl.attachShader(p, s);
     return s;
   });
+  // The same slots in every program, so one vertex array serves the mug's and the sun's pass.
+  ["p", "q"].forEach((name, i) => gl.bindAttribLocation(p, i, name));
   gl.linkProgram(p);
   return p;
 }
@@ -432,8 +522,54 @@ function texture(gl, w, h, data, internal, format, mips, aniso) {
   return t;
 }
 
-const hexToSrgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 const hexToLinear = (hex) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2);
+
+// An orthographic view, ±reach across, for the sun.
+function ortho(reach, near, far) {
+  const nf = 1 / (near - far);
+  return [1 / reach, 0, 0, 0, 0, 1 / reach, 0, 0, 0, 0, 2 * nf, 0, 0, 0, (far + near) * nf, 1];
+}
+
+// A 4×4 matrix's inverse (column-major), for the room's directions.
+function invert(m) {
+  const a = Array.from(m), inv = new Float32Array(16);
+  inv[0] = a[5] * a[10] * a[15] - a[5] * a[11] * a[14] - a[9] * a[6] * a[15] + a[9] * a[7] * a[14] + a[13] * a[6] * a[11] - a[13] * a[7] * a[10];
+  inv[4] = -a[4] * a[10] * a[15] + a[4] * a[11] * a[14] + a[8] * a[6] * a[15] - a[8] * a[7] * a[14] - a[12] * a[6] * a[11] + a[12] * a[7] * a[10];
+  inv[8] = a[4] * a[9] * a[15] - a[4] * a[11] * a[13] - a[8] * a[5] * a[15] + a[8] * a[7] * a[13] + a[12] * a[5] * a[11] - a[12] * a[7] * a[9];
+  inv[12] = -a[4] * a[9] * a[14] + a[4] * a[10] * a[13] + a[8] * a[5] * a[14] - a[8] * a[6] * a[13] - a[12] * a[5] * a[10] + a[12] * a[6] * a[9];
+  inv[1] = -a[1] * a[10] * a[15] + a[1] * a[11] * a[14] + a[9] * a[2] * a[15] - a[9] * a[3] * a[14] - a[13] * a[2] * a[11] + a[13] * a[3] * a[10];
+  inv[5] = a[0] * a[10] * a[15] - a[0] * a[11] * a[14] - a[8] * a[2] * a[15] + a[8] * a[3] * a[14] + a[12] * a[2] * a[11] - a[12] * a[3] * a[10];
+  inv[9] = -a[0] * a[9] * a[15] + a[0] * a[11] * a[13] + a[8] * a[1] * a[15] - a[8] * a[3] * a[13] - a[12] * a[1] * a[11] + a[12] * a[3] * a[9];
+  inv[13] = a[0] * a[9] * a[14] - a[0] * a[10] * a[13] - a[8] * a[1] * a[14] + a[8] * a[2] * a[13] + a[12] * a[1] * a[10] - a[12] * a[2] * a[9];
+  inv[2] = a[1] * a[6] * a[15] - a[1] * a[7] * a[14] - a[5] * a[2] * a[15] + a[5] * a[3] * a[14] + a[13] * a[2] * a[7] - a[13] * a[3] * a[6];
+  inv[6] = -a[0] * a[6] * a[15] + a[0] * a[7] * a[14] + a[4] * a[2] * a[15] - a[4] * a[3] * a[14] - a[12] * a[2] * a[7] + a[12] * a[3] * a[6];
+  inv[10] = a[0] * a[5] * a[15] - a[0] * a[7] * a[13] - a[4] * a[1] * a[15] + a[4] * a[3] * a[13] + a[12] * a[1] * a[7] - a[12] * a[3] * a[5];
+  inv[14] = -a[0] * a[5] * a[14] + a[0] * a[6] * a[13] + a[4] * a[1] * a[14] - a[4] * a[2] * a[13] - a[12] * a[1] * a[6] + a[12] * a[2] * a[5];
+  inv[3] = -a[1] * a[6] * a[11] + a[1] * a[7] * a[10] + a[5] * a[2] * a[11] - a[5] * a[3] * a[10] - a[9] * a[2] * a[7] + a[9] * a[3] * a[6];
+  inv[7] = a[0] * a[6] * a[11] - a[0] * a[7] * a[10] - a[4] * a[2] * a[11] + a[4] * a[3] * a[10] + a[8] * a[2] * a[7] - a[8] * a[3] * a[6];
+  inv[11] = -a[0] * a[5] * a[11] + a[0] * a[7] * a[9] + a[4] * a[1] * a[11] - a[4] * a[3] * a[9] - a[8] * a[1] * a[7] + a[8] * a[3] * a[5];
+  inv[15] = a[0] * a[5] * a[10] - a[0] * a[6] * a[9] - a[4] * a[1] * a[10] + a[4] * a[2] * a[9] + a[8] * a[1] * a[6] - a[8] * a[2] * a[5];
+  const det = a[0] * inv[0] + a[1] * inv[4] + a[2] * inv[8] + a[3] * inv[12];
+  return inv.map((v) => v / (det || 1));
+}
+
+// A depth texture to draw into and compare against (sampler2DShadow, filtered).
+function depthTarget(gl, size) {
+  const texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, size, size);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+  const fbo = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, texture, 0);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  return { fbo, texture };
+}
 
 function perspective(fovy, aspect, near, far) {
   const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
