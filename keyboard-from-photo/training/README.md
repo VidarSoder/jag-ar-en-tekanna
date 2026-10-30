@@ -45,8 +45,9 @@ training/
 │   ├── model.py       MobileNetV3 encoder, a decoder for the mask and corner heat maps, heads for names and colours
 │   ├── train-reader.py  training on the synthetic photos, scored on held-out boards and the gold masks
 │   ├── read-photo.py  a photo -> reading -> keyboard/1 description -> model.glb
-│   └── serve-reading.py  the same for the page on this machine (localhost:4822): one's own photos read and built
-│                      until the builder runs in the browser; launch.json "seetangent-reading"
+│   ├── export-js.py   a run -> app/models/reader/ (the page reads in the browser) and the JS tests' fixtures
+│   └── serve-reading.py  the same over HTTP on this machine (localhost:4822); the page no longer uses it, it reads
+│                      in the browser; launch.json "seetangent-reading"
 ├── runs/<name>/       a training run: metrics.json, model.pt (best), model-last.pt, readings/
 ├── sources/
 │   ├── backgrounds.json, scenery.json  the background photos, table surfaces and room panoramas behind the synthetic
