@@ -279,6 +279,20 @@ good training material.
   owner). The static synthetic GLBs now carry the decals' texture coordinates (the Python writer
   left them out).
 
+### The camera (2026-10-30)
+
+- **One framing rule** (`main.js` `view`): the camera stands where the board's box, seen from the
+  view's angle, fills 70 % of the viewer's width or 56 % of its height (up to 80 % in a strip much
+  wider than tall), with the viewer's real field of view (`mv.getFieldOfView()`: model-viewer widens
+  it on screens taller than the scene, which the old fixed 32 degrees missed). Measured on the
+  built site: the board ends at 62-68 % of the width on phones, tablets and desktops alike, a 60 %
+  as a full-size.
+- **Three moves** (`script`): the exploded stack from the start, the assembly (900 ms glide), and
+  a slow settle on the board (1800 ms) as it powers on, kept to the end; no desk or monitor shot,
+  no end cut. The visitor's drag still takes over at once.
+- **Not the camera's**: on a phone held sideways the stage leaves the viewer a strip (643 x 102 px
+  at 667 x 375, the shared stage layout); the board fills its height, but the strip is small.
+
 ## Next, in order
 
 1. **Deploy on push**: `.github/workflows/deploy-sites.yml` (commit `1c8acbc`) deploys `tangent` and
