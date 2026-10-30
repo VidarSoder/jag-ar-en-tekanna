@@ -1,0 +1,40 @@
+{
+ "id": "ibm-5150-museum-stockholm",
+ "corners": [
+  [
+   0.185,
+   0.735
+  ],
+  [
+   0.73,
+   0.73
+  ],
+  [
+   0.74,
+   0.905
+  ],
+  [
+   0.175,
+   0.91
+  ]
+ ],
+ "reading": {
+  "ref": null,
+  "language": null,
+  "standard": "none",
+  "size": "other",
+  "profile": null,
+  "build": null,
+  "exposure": "framed",
+  "split": "unibody",
+  "colours": {
+   "case": "#dcd8c8",
+   "alphaCap": "#dcd9cc",
+   "alphaLegend": "#2a2a2a",
+   "modifierCap": "#c8c4b4",
+   "accentCap": null
+  }
+ },
+ "notes": "IBM PC 5150 keyboard in front of the system unit, museum photo on white (plate 44261): a cream keyboard unit with an IBM Personal Computer badge at the back left, a left block of ten function keys in two columns, a main block (Swedish legends: A-ring and the extra letters are read from the museum text and are small, so sv-SE is a judgement) and a numeric block at the right; the case is a deep wedge with a wide front lip. About 83 keys: the IBM PC XT-style layout, catalog:ibm-model-f-xt is the closest but the board here is the 5150 type 1 (ref null to be safe, since the Swedish board differs). Cream case and caps, slightly darker grey-cream modifier keys, dark legends. The quad is the keyboard unit top (the system unit and the monitor excluded; the front lip below the keys is included to the lower edge). Profile null; build null: not visible (buckling springs). Keys in a recessed opening: framed. Language set to null (2026-10-30, Claude): the caps are too small to read; it was taken from the museum text or the product, and gold answers are only what the photo shows.",
+ "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

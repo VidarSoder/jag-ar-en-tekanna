@@ -1,0 +1,40 @@
+{
+  "id": "zx-spectrum-plus-128-white",
+  "corners": [
+    [
+      0.068,
+      0.361
+    ],
+    [
+      0.778,
+      0.191
+    ],
+    [
+      0.927,
+      0.565
+    ],
+    [
+      0.15,
+      0.812
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-GB",
+    "standard": "none",
+    "size": "40",
+    "profile": null,
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#2a2c30",
+      "alphaCap": "#2a2c30",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#2a2c30",
+      "accentCap": "#2a3a8a"
+    }
+  },
+  "notes": "Sinclair ZX Spectrum+ 128 on white, seen from above at about 20 degrees (the long back edge runs up to the right), with a heat-sink fin at the right end and the rainbow stripe at the front right. Moulded plastic keys with the Spectrum keyword legends (40 keys in four rows of ten: True Video, Inv Video, Delete, Graph, Edit, Caps Shift and others, plus Break and Symbol Shift): not a vocab layout, ref null, size 40 would be the nearest form (a 40-key matrix) and standard none. Language en-GB (the legends are English keywords). The quad is the case top (the fin at the right is included). Dark grey-black case and caps with white legends (the printed keyword colours include red, yellow and green as small text only); the photo is blue-cast, so the black reads blue-grey. Profile null: the moulded caps have no vocab name; build null: not visible (membrane). Caps stand proud of a flat top with no rim: floating.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "trs-80-model-100-museum",
+  "corners": [
+    [
+      0.44,
+      0.575
+    ],
+    [
+      0.91,
+      0.6
+    ],
+    [
+      0.905,
+      0.83
+    ],
+    [
+      0.395,
+      0.775
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6d2c4",
+      "alphaCap": "#262628",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#262628",
+      "accentCap": null
+    }
+  },
+  "notes": "Radio Shack TRS-80 Model 100 portable with its black carry pouch behind, museum photo on white (plate 44263): a white-grey case with an LCD at the back and the keyboard below it, black keys with white legends (English, BASIC keywords), a row of function keys above the keys and the arrow keys at the right. About 72 keys: not a vocab layout, ref null, size other, standard none, language en-US. The quad is the keyboard section only (from the F-key strip to the front edge of the top face); the LCD half is excluded though the gold mask covers it. Profile null: sculpted black caps with no vocab name; build null: not visible. Keys in a recessed deck: framed. The pouch and the plate are not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

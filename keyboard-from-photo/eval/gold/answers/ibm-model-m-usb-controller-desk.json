@@ -1,0 +1,40 @@
+{
+  "id": "ibm-model-m-usb-controller-desk",
+  "corners": [
+    [
+      0.145,
+      0.353
+    ],
+    [
+      0.895,
+      0.155
+    ],
+    [
+      0.987,
+      0.551
+    ],
+    [
+      0.207,
+      0.801
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": null,
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#c8c4b8",
+      "alphaCap": "#c4c0b6",
+      "alphaLegend": "#2f2f3a",
+      "modifierCap": "#9a968c",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Model M with a USB controller (a Mac-style legend set: Command, Option, Control, Esc at the left of F1, no Windows keys) on a dark desk under two spot lights, with a blue-lit trackball at its left; the keyboard is turned about 17 degrees, the F row along the upper left edge. About 104 keys with a Mac modifier row and extra keys, so qmk:fullsize_ansi is only the closest; US legends (ANSI shapes, wide Return). The strong light from above overexposes the case top (it reads white) and the keys below the beam are in deep shadow, so the colours are rough: a light grey case and caps with darker grey modifier caps, dark legends. Profile null: IBMs own dished caps; rubber-dome membrane is the nearest the builder has to buckling springs (identified from the product, not seen). Keys in deep openings: framed. Quad is the keyboard case top; the black tray it sits on and the trackball are excluded.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

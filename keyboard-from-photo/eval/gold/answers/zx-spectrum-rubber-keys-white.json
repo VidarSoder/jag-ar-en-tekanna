@@ -1,0 +1,40 @@
+{
+  "id": "zx-spectrum-rubber-keys-white",
+  "corners": [
+    [
+      0.029,
+      0.334
+    ],
+    [
+      0.706,
+      0.114
+    ],
+    [
+      0.943,
+      0.582
+    ],
+    [
+      0.203,
+      0.881
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-GB",
+    "standard": "none",
+    "size": "40",
+    "profile": null,
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#222326",
+      "alphaCap": "#3f464c",
+      "alphaLegend": "#eeeeee",
+      "modifierCap": "#3f464c",
+      "accentCap": "#c8302a"
+    }
+  },
+  "notes": "Sinclair ZX Spectrum (the 1982 rubber-key model) on white, seen from above at about 25 degrees: 40 rubber keys in four rows of ten, with keyword legends printed around each key in white, green, red and other colours, the rainbow stripe at the front right and the ZX Spectrum badge at the back left. Not a vocab layout: ref null, size 40 as the nearest form, standard none, language en-GB (English keywords). Black case with blue-grey rubber keys and white legends; the red SYMBOL SHIFT key is the accent. The quad is the whole case top (back edge to the front edge, the front slope below the keys excluded). Profile null: soft rubber keys with no vocab name; build null: not visible (a membrane under the rubber is the product, not seen). Caps stand on a flat top with a shallow ridge: floating.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

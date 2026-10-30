@@ -1,0 +1,40 @@
+{
+  "id": "ibm-model-m-1391401-wood",
+  "corners": [
+    [
+      0.123,
+      0.136
+    ],
+    [
+      0.878,
+      0.126
+    ],
+    [
+      0.965,
+      0.65
+    ],
+    [
+      0.053,
+      0.669
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": null,
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d4d0c8",
+      "alphaCap": "#d6d2c8",
+      "alphaLegend": "#2f2f3c",
+      "modifierCap": "#b0aca2",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Model M 1391401 (1992), US ANSI, 101 keys (no Windows keys): qmk:fullsize_ansi is the closest. Light grey case and caps, darker grey modifier caps, dark legends, IBM badge at the back left and three lock lights at the top right. Seen from above on orange-brown wood, slightly from the front (the front edge is wider than the back); the coiled cable above is not part of the board. Profile null: IBMs own dished caps, no vocab name. Rubber-dome membrane is the nearest the builder has to buckling springs (identified from the product, not seen). Keys in deep openings: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

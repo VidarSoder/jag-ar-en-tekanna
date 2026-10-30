@@ -1,0 +1,40 @@
+{
+  "id": "atari-st-book-open",
+  "corners": [
+    [
+      0.065,
+      0.285
+    ],
+    [
+      0.97,
+      0.285
+    ],
+    [
+      0.975,
+      0.83
+    ],
+    [
+      0.045,
+      0.835
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "other",
+    "profile": "low-profile",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1d1d1f",
+      "alphaCap": "#d0d0d0",
+      "alphaLegend": "#3a3a3a",
+      "modifierCap": "#d0d0d0",
+      "accentCap": null
+    }
+  },
+  "notes": "Atari ST Book open with a German QWERTZ keyboard (Ae Oe Ue, ss, Help, Undo, Pad Lock) in a black frame, and the dark lid with a trackball at the top right above the keys. The quad is the keyboard deck only (from the lid edge to the front edge); the lid half is excluded though the gold mask covers it. About 84 keys with a laptop layout and an Atari logo key: ref null, size other. White-grey flat caps with dark legends, blue accents only on a few legends (accentCap null). Low-profile for the short flat caps (a look); build null: not visible. Keys in a black bezel: framed. Photo on white; the left and right edges of the case lean a little outward at the front.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

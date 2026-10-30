@@ -1,0 +1,40 @@
+{
+  "id": "ibm-thinkpad-365e-open-helsinki",
+  "corners": [
+    [
+      0.14,
+      0.665
+    ],
+    [
+      0.95,
+      0.57
+    ],
+    [
+      0.99,
+      0.8
+    ],
+    [
+      0.285,
+      0.89
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1d1d1f",
+      "alphaCap": "#201f20",
+      "alphaLegend": "#cfcdc0",
+      "modifierCap": "#201f20",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM ThinkPad 365e open on black with its screen up, seen from the front-left; the quad is the base deck only (the keyboard, TrackPoint and palm rest, from the hinge to the front edge of the top face, about 0.89 at the left), not the screen half: the gold mask covers the whole machine. ISO keys (tall Return) with Nordic-style a-umlaut and o-umlaut legends and Greek-letter stickers on the caps, which are a part of this unit, not printed legends: language null, ref null, size other, standard iso. A red TrackPoint nub and two buttons in the palm rest; the red nub is not a cap (accentCap null). Black case, black caps with pale legends. Profile null: flat island-like caps with no clear vocab name (the 365e has sculpted flat-top keys); build null: not visible. Keys in a recessed frame: framed. The right end of the base reaches the right frame edge, so back-right and front-right corners are approximate by about 0.03.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

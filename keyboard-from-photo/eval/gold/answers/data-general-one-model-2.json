@@ -1,0 +1,40 @@
+{
+ "id": "data-general-one-model-2",
+ "corners": [
+  [
+   0.255,
+   0.665
+  ],
+  [
+   0.7,
+   0.645
+  ],
+  [
+   0.775,
+   0.8
+  ],
+  [
+   0.295,
+   0.885
+  ]
+ ],
+ "reading": {
+  "ref": null,
+  "language": null,
+  "standard": "none",
+  "size": "other",
+  "profile": null,
+  "build": null,
+  "exposure": "framed",
+  "split": "unibody",
+  "colours": {
+   "case": "#d6d0b8",
+   "alphaCap": "#d6d0b8",
+   "alphaLegend": "#3a3a3a",
+   "modifierCap": "#a49c88",
+   "accentCap": null
+  }
+ },
+ "notes": "Data General One model 2 laptop open at an angle, museum photo on white (plate 40701): a cream case with a green-tinted LCD; the quad is the base deck only (the key area from the strip of function-key labels to the front edge of the top face), not the screen half or the whole machine as the gold mask outlines it. A flat keyboard with a function-key row, English legends, a main block and a numeric/cursor group at the right (the legends are small, language en-US is a judgement): not a vocab layout, ref null, size other, standard none. Cream case, cream caps with a few darker grey modifier keys. Profile null: flat caps with no vocab name; build null: not visible. Keys in a recessed deck: framed. Corners are approximate by about 0.03 because the base is seen from the front-left. Language set to null (2026-10-30, Claude): the caps are too small to read; it was taken from the museum text or the product, and gold answers are only what the photo shows.",
+ "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

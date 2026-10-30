@@ -1,0 +1,40 @@
+{
+  "id": "c64-museum-blue-case",
+  "corners": [
+    [
+      0.12,
+      0.13
+    ],
+    [
+      0.88,
+      0.125
+    ],
+    [
+      0.96,
+      0.495
+    ],
+    [
+      0.075,
+      0.51
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:commodore-64",
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#b8b3a6",
+      "alphaCap": "#3a3735",
+      "alphaLegend": "#f0ead0",
+      "modifierCap": "#3a3735",
+      "accentCap": null
+    }
+  },
+  "notes": "Commodore 64 (the museum card reads 1982) in a lit museum case with a blue back wall, seen from the front and above: a beige case with dark brown-grey keys and cream legends, a rainbow badge and a POWER light at the back. The quad is the top face of the case: its front edge is where the top meets the deep rounded front slope (about 0.5 of the height); the slope below it, to 0.65, is excluded, as is the information card. 66 keys with US legends (the dollar sign is the C64 layout): catalog:commodore-64, standard none. The blue case light tints the beige a little. Profile null: the C64 caps have no vocab name; build null: not visible. Caps stand on a flat top with no raised rim: floating. Glass reflections are not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

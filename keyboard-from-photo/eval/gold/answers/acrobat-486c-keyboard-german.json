@@ -1,0 +1,40 @@
+{
+  "id": "acrobat-486c-keyboard-german",
+  "corners": [
+    [
+      0.035,
+      0.186
+    ],
+    [
+      0.96,
+      0.19
+    ],
+    [
+      0.958,
+      0.933
+    ],
+    [
+      0.036,
+      0.931
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#8c8883",
+      "alphaCap": "#e4e2d6",
+      "alphaLegend": "#2a2a38",
+      "modifierCap": "#bcbab0",
+      "accentCap": null
+    }
+  },
+  "notes": "Keyboard module of an Acrobat NBD 486C laptop, German QWERTZ (Ae Oe Ue, ss, Strg, Alt Gr, Einfg, Entf, Pos1, Ende, Bild) with a grey frame, 84 keys, a Fn key and four arrows, two flat ribbon cables at the top: a laptop layout, ref null, size other. ISO shapes (tall Return, short left shift with the < > key). Cream alpha caps with dark legends (blue second legends for the numeric overlay), mid grey modifier and function caps, a mid grey frame. The quad is the whole module (the two small tabs at the top corners and the ribbon cables are excluded). Profile null: dished flat-topped caps with no vocab name; build null: not visible. Keys in a bezel: framed. Straight top view on white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

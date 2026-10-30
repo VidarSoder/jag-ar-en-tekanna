@@ -1,0 +1,40 @@
+{
+  "id": "c64-on-carpet",
+  "corners": [
+    [
+      0.13,
+      0.156
+    ],
+    [
+      0.886,
+      0.158
+    ],
+    [
+      1.0,
+      0.747
+    ],
+    [
+      0.021,
+      0.745
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:commodore-64",
+    "language": "en-GB",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d4cfbc",
+      "alphaCap": "#bcb7a5",
+      "alphaLegend": "#3a3a3a",
+      "modifierCap": "#a9a592",
+      "accentCap": null
+    }
+  },
+  "notes": "Commodore 64C in a cream case with grey-cream keys on a beige carpet, seen from the front-above, the back (vent) edge far. The Commodore 64 is a keyboard computer, so the quad is the whole case top face (vent strip, badge and keys together), as the gold mask outlines it. 66 keys with a pound sign and UK legends: catalog:commodore-64 (the catalog layout), standard none. Profile null: the C64 caps have no vocab name; build null: the mechanism is not visible. Caps stand on a flat top with no raised rim: floating. The right front corner touches the frame edge, so it is clipped by a few pixels.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}
