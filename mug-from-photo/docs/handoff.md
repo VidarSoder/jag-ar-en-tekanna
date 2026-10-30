@@ -1,4 +1,4 @@
-# Handoff: where the work stands (2026-10-29, night)
+# Handoff: where the work stands (2026-10-30, morning)
 
 For whoever picks this up next (person or AI). Read `CLAUDE.md` (hard rules: token ledger,
 Swedish UI, no layout shift, folder structure, time log, the about page stays true) first.
@@ -30,6 +30,37 @@ with the right shape, handle and colours. In order:
 6. **Look at the error reports** (`reporting/download.mjs`) often: every failure is a test case.
 7. **Gallery**: shares are kept (`galleri/` in KV); a gallery page comes after the owner has
    looked through them.
+
+## Morning of 2026-10-30: the night's results on the RTX 5070 (nothing shipped)
+
+Three runs, all through the whole app (`/Users/vidar/seekopp-night/trials/<run>-scores.txt`):
+v21-huge (256 px, 300,000 steps from v17hL-saucers), v22-shade (320 px, from v21-huge, 100,000
+steps, --shade 0.3, double handle weight, scenes from 90000), v23-final (320 px, from v22-shade,
+100,000 steps at 0.0003, with the strong-reflection scenes 100000-107999). Averages of late steps
+by `training/average-steps.py`.
+
+| set | shipped v5-occlude | v21-huge | v22-shade | v23-final | v23-final average |
+|---|---|---|---|---|---|
+| main | 94.7 | 94.5 | 94.1 | 94.9 | 95.4 |
+| YCB | 94.1 | 93.9 | 90.1 | 88.2 (15/16) | 92.5 |
+| wide | 67.2 (20/25) | 69.8 | 78.7 (22/25) | 80.7 (22/25) | 73.5 |
+| band | 93.1 | 90.6 (24/25) | 93.6 | 94.1 | 95.2 |
+| extra | 42.8 (15/23) | 55.4 | 61.5 (19/23) | 50.0 | 60.1 |
+| refuse | 14/29 | 16/29 | 16/29 | 14/29 | 12/29 |
+| measured base/rim | 0.064 | 0.028 | 0.081 | 0.105 | 0.187 |
+
+- **None passes the ship rule** (better on average, no set > 1 point worse, no photo stops reading):
+  YCB stays 1.6-6 points down for every 320 px model and the averages; v21-huge loses a band photo.
+  The large models win clearly on wide (+3 to +14) and extra (+8 to +19).
+- **YCB:** the glass turntable's mirror image of the cup is taken for cup (ycb-n1-000/180/315 with
+  v21-huge step 90,000). The strong-reflection scenes (from 100000) did not cure it in v23.
+- **Handle (held-out synthetic, the page's two passes, handles at least 6 % of the cup):** v21-huge
+  90.3 % (median 92.9 %), v23-final at 320 px 89.7 % (median 93.8 %). 320 px and double weight did
+  not move it; the misses are a tail of bad cases. Next: a handle loss that weighs its edges
+  (boundary), real-photo handle labels (none today: the handle is learnt from synthetic scenes
+  only), or a third, handle-only crop pass.
+- **The M3 ran out of memory near 00:30** (swap 38 of 38.4 GB): its render of 90000-99999 stopped
+  at 6,651 scenes; the keyboard session moved its heavy jobs to the Pro.
 
 ## Night of 2026-10-29/30: a friend's RTX 5070 (seekopp-gpu)
 
