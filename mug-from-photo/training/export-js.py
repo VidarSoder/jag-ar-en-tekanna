@@ -6,7 +6,12 @@ check that the JavaScript gives the same answer as PyTorch.
     mug-from-photo/training/.venv/bin/python mug-from-photo/training/export-js.py <run name> [--out <dir>] [--half]
 
 --out writes the model somewhere else (a trial, scored with eval/run-gold.mjs --app
---cutout-model <dir>) and leaves the shipped model and the test's reference alone.
+--cutout-model <dir>) and leaves the shipped model and the test's reference alone; the trial's
+own reference goes beside it (<dir>/reference.json).
+
+RepViT-M0.9 (backbone "repvit_m0_9", model.py TIMM_BACKBONES) is exported with its training-time
+branches folded (timm reparameterize_model): plain convolutions, GELU, a squeeze-excite with a
+sigmoid gate, and residual adds; its stem reads the photo itself (encoder.s4From).
 """
 
 import base64
@@ -99,6 +104,50 @@ def stage_timm(seq, w):
     return blocks
 
 
+def stage_repvit(net, w):
+    """RepViT as the browser's blocks, after reparameterize_model: our stride-2 stem on the photo
+    (s2), then RepViT's stem and first stage, also on the photo (s4), and its next two stages
+    (s8, s16). A RepViT block is two of ours: the depthwise token mixer with its squeeze-excite,
+    then the channel mixer (1x1, GELU, 1x1) with its skip; a downsample is a block, the strided
+    depthwise and 1x1 convolutions, and its feed-forward with a skip."""
+    body = net.taps.body
+
+    def conv(c, act=None):
+        assert isinstance(c, nn.Conv2d), type(c)
+        return conv_bn(c, None, act, w)
+
+    def mlp(m):
+        assert isinstance(m.act, nn.GELU) and m.act.approximate == "none"
+        return {"residual": True, "layers": [conv(m.conv1, "gelu"), conv(m.conv2)]}
+
+    def block(b):
+        layers = [conv(b.token_mixer)]
+        if not isinstance(b.se, nn.Identity):
+            se = b.se
+            assert not se.add_maxpool and isinstance(se.bn, nn.Identity) and isinstance(se.act, nn.ReLU) and type(se.gate).__name__ == "Sigmoid"  # torch's or timm's
+            layers.append({"op": "se", "gate": "sigmoid", "c": se.fc1.in_channels, "sq": se.fc1.out_channels,
+                           "w1": w.add(se.fc1.weight.detach().numpy()), "b1": w.add(se.fc1.bias.detach().numpy()),
+                           "w2": w.add(se.fc2.weight.detach().numpy()), "b2": w.add(se.fc2.bias.detach().numpy())})
+        return [{"residual": False, "layers": layers}, mlp(b.channel_mixer)]
+
+    def stage(st):
+        blocks, d = [], st.downsample
+        if not isinstance(d, nn.Identity):
+            blocks += block(d.pre_block)
+            blocks.append({"residual": False, "layers": [conv(d.spatial_downsample), conv(d.channel_downsample)]})
+            blocks.append(mlp(d.ffn))
+        for b in st.blocks:
+            blocks += block(b)
+        return blocks
+
+    assert net.taps.at == {4: 0, 8: 1, 16: 2} and isinstance(body.stem.act1, nn.GELU)
+    stem = net.taps.stem
+    return {"s2": [{"residual": False, "layers": [conv_bn(stem[0], stem[1], "relu", w)]}],
+            "s4From": "input",
+            "s4": [{"residual": False, "layers": [conv(body.stem.conv1, "gelu"), conv(body.stem.conv2)]}] + stage(body.stages_0),
+            "s8": stage(body.stages_1), "s16": stage(body.stages_2)}
+
+
 def separable(seq, w):
     return [conv_bn(seq[0], seq[1], "relu", w), conv_bn(seq[3], seq[4], "relu", w)]
 
@@ -110,33 +159,39 @@ def main():
     net.eval()
     w = Writer()
     args = json.loads((HERE / "runs" / name / "metrics.json").read_text())["args"] if (HERE / "runs" / name / "metrics.json").exists() else {}
-    enc = stage_timm if args.get("backbone") == "mnv4s" else stage
+    if args.get("backbone") == "repvit_m0_9":
+        from timm.utils.model import reparameterize_model
+        net = reparameterize_model(net)
+        encoder = stage_repvit(net, w)
+    elif args.get("backbone") in (None, "mnv3s", "mnv3l", "mnv4s"):
+        enc = stage_timm if args.get("backbone") == "mnv4s" else stage
+        encoder = {"s2": enc(net.s2, w), "s4": enc(net.s4, w), "s8": enc(net.s8, w), "s16": enc(net.s16, w)}
+    else:
+        raise SystemExit(f"{args['backbone']}: the page's runners cannot run this backbone yet")
     graph = {
         "format": "cutout-net/1", "run": name, "input": args.get("input") or 256, "dtype": "float16" if HALF else "float32",
         "mean": net.mean.view(-1).tolist(), "std": net.std.view(-1).tolist(),
-        "encoder": {"s2": enc(net.s2, w), "s4": enc(net.s4, w), "s8": enc(net.s8, w), "s16": enc(net.s16, w)},
+        "encoder": encoder,
         "decoder": {"up16": separable(net.up16, w), "up8": separable(net.up8, w), "up4": separable(net.up4, w), "up2": separable(net.up2, w)},
         "head": conv_bn(net.head, None, None, w),
     }
     out.mkdir(parents=True, exist_ok=True)
     (out / "model.json").write_text(json.dumps(graph))
     np.concatenate(w.chunks).astype("<f2" if HALF else "<f4").tofile(out / "model.bin")
-    if out != APP_MODEL:
-        print(f"{out / 'model.bin'}: {(out / 'model.bin').stat().st_size / 1e6:.2f} MB (a trial: the shipped model is unchanged)")
-        return
-
     # A reference: a small fixed input and PyTorch's output, for the JavaScript test.
     g = torch.Generator().manual_seed(1)
     x = torch.rand(1, 3, 64, 64, generator=g)
     with torch.no_grad():
         y = net(x)
-    REFERENCE.parent.mkdir(parents=True, exist_ok=True)
-    REFERENCE.write_text(json.dumps({
+    reference = REFERENCE if out == APP_MODEL else out / "reference.json"
+    reference.parent.mkdir(parents=True, exist_ok=True)
+    reference.write_text(json.dumps({
         "run": name, "shape": [3, 64, 64],
         "input": base64.b64encode(x.numpy().astype("<f4").tobytes()).decode(),
         "logits": base64.b64encode(y.numpy().astype("<f4").tobytes()).decode(),
     }))
-    print(f"{APP_MODEL / 'model.bin'}: {(APP_MODEL / 'model.bin').stat().st_size / 1e6:.2f} MB")
+    trial = "" if out == APP_MODEL else " (a trial: the shipped model is unchanged)"
+    print(f"{out / 'model.bin'}: {(out / 'model.bin').stat().st_size / 1e6:.2f} MB{trial}")
 
 
 if __name__ == "__main__":

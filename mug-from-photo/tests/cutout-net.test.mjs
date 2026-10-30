@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { createCutoutNet, cutOut, modelWeightsOf } from "../app/src/reading/cutout-net.js";
+import { createCutoutNet, cutOut, gelu, modelWeightsOf } from "../app/src/reading/cutout-net.js";
 
 const model = new URL("../app/models/cutout/", import.meta.url);
 const reference = new URL("./fixtures/cutout-reference.json", import.meta.url);
@@ -31,4 +31,11 @@ test("cutOut returns a mask the size of the photo", { skip: !ready && "no export
   const W = 120, H = 90, data = new Uint8ClampedArray(W * H * 4).fill(200);
   const mask = cutOut(load(), { width: W, height: H, data });
   assert.equal(mask.length, W * H);
+});
+
+test("GELU is PyTorch's exact one (RepViT's activation)", () => {
+  // torch.nn.functional.gelu in float64 at these points
+  const xs = [-4, -1.5, -1, -0.3, 0, 0.3, 1, 1.5, 4];
+  const ys = [-0.000126685, -0.100210802, -0.158655254, -0.114626573, 0, 0.185373427, 0.841344746, 1.399789198, 3.999873315];
+  xs.forEach((x, i) => assert.ok(Math.abs(gelu(x) - ys[i]) < 1e-6, `gelu(${x}) = ${gelu(x)}, PyTorch ${ys[i]}`));
 });

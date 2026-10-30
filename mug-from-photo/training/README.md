@@ -123,7 +123,7 @@ training/
 ├── backbone-trial.md      newer encoders (model.py TIMM_BACKBONES) against MobileNetV3, on equal terms: protocol, results
 ├── score-cutout-sets.py   cut-out runs on every gold set read as the page reads (two passes), any backbone: mean IoU
 ├── overnight.sh           a night's work in order: more synthetic photos, reading r2, labels, cut-out v3, all scored
-├── export-js.py           a run -> app/models/cutout/ (layers as JSON, weights as float32) + a test reference
+├── export-js.py           a run -> app/models/cutout/ (layers as JSON, weights as float32) + a test reference; MobileNets and RepViT-M0.9
 ├── make-sources-gallery.mjs  a local page of every source (photos per source and verdict, synthetic, backgrounds,
 │                          gold sets, examples, models) -> data/sources-gallery/; serve mug-from-photo/ on 8790
 │                          (launch config "mug-sources"), open /training/data/sources-gallery/

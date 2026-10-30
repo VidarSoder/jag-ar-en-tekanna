@@ -44,7 +44,8 @@ export function createCutoutNet(graph, weights) {
       const x = { c: 3, h, w, data: new Float32Array(rgb.length) };
       for (let c = 0; c < 3; c++) for (let i = 0; i < h * w; i++) x.data[c * h * w + i] = (rgb[c * h * w + i] - graph.mean[c]) / graph.std[c];
       const e = graph.encoder, d = graph.decoder;
-      const f2 = runStage(x, e.s2), f4 = runStage(f2, e.s4), f8 = runStage(f4, e.s8), f16 = runStage(f8, e.s16);
+      // RepViT's stem reads the photo itself, beside our stride-2 stem (encoder.s4From "input")
+      const f2 = runStage(x, e.s2), f4 = runStage(e.s4From === "input" ? x : f2, e.s4), f8 = runStage(f4, e.s8), f16 = runStage(f8, e.s16);
       let y = runSeparable(f16, d.up16);
       y = runSeparable(concat(resize(y, f8.h, f8.w), f8), d.up8);
       y = runSeparable(concat(resize(y, f4.h, f4.w), f4), d.up4);
@@ -106,10 +107,19 @@ function conv(t, l, w, b) {
   }
   if (l.act === "relu") for (let i = 0; i < out.length; i++) out[i] = out[i] > 0 ? out[i] : 0;
   else if (l.act === "hardswish") for (let i = 0; i < out.length; i++) { const v = out[i]; out[i] = v <= -3 ? 0 : v >= 3 ? v : v * (v + 3) / 6; }
+  else if (l.act === "gelu") for (let i = 0; i < out.length; i++) out[i] = gelu(out[i]);
   return { c: cout, h, w: wd, data: out };
 }
 
-// Squeeze-and-excitation: a per-channel weight from the channel means, applied in place.
+// GELU as PyTorch's exact one, x·Φ(x), with erf to within 1.2e-7 (Numerical Recipes' erfc).
+export function gelu(v) {
+  const z = Math.abs(v) / Math.SQRT2, t = 1 / (1 + 0.5 * z);
+  const erfc = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+  return 0.5 * v * (v >= 0 ? 2 - erfc : erfc);
+}
+
+// Squeeze-and-excitation: a per-channel weight from the channel means, applied in place; the
+// weight through a hard sigmoid (MobileNetV3), or with gate "sigmoid" a true one (RepViT).
 function squeezeExcite(t, l, W) {
   const n = t.h * t.w, w1 = W(l.w1), b1 = W(l.b1), w2 = W(l.w2), b2 = W(l.b2), data = t.data;
   const mean = new Float32Array(t.c);
@@ -119,7 +129,7 @@ function squeezeExcite(t, l, W) {
   for (let c = 0; c < t.c; c++) {
     let s = b2[c];
     for (let j = 0; j < l.sq; j++) s += w2[c * l.sq + j] * mid[j];
-    const scale = Math.min(Math.max(s + 3, 0), 6) / 6;
+    const scale = l.gate === "sigmoid" ? 1 / (1 + Math.exp(-s)) : Math.min(Math.max(s + 3, 0), 6) / 6;
     for (let i = c * n, e = i + n; i < e; i++) data[i] *= scale;
   }
   return t;
