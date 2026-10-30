@@ -7,6 +7,8 @@
 //
 //   node keyboard-from-photo/publishing/build.mjs [--site https://example.com/]
 
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildSite } from "../../web-shell/building/build-site.mjs";
@@ -26,9 +28,22 @@ buildSite({
     "/vendor/*": "public, max-age=31536000, immutable",
     // Rebuilt with the references under the same names: asked again each time (a 304 when unchanged).
     "/examples/*": "public, max-age=0, must-revalidate",
-    "/models/*": "public, max-age=0, must-revalidate",
+    // The reader's layers are asked for again each time; its weights are named by their content
+    // (below), so a name never changes what it holds.
+    "/models/reader/model.json": "public, max-age=0, must-revalidate",
+    "/models/reader/weights/*": "public, max-age=31536000, immutable",
     "/about/*": "public, max-age=0, must-revalidate",
     "/standard/*": "public, max-age=0, must-revalidate",
   },
   quietSizes: ["examples/", "standard/", "about/"],
 });
+
+// The reader's weights under a name made from their content (model.json names it, the worker
+// reads that), so the site keeps them for a year and a new model is a new name.
+const reader = join(PART, "dist", "models", "reader");
+const bin = readFileSync(join(reader, "model.bin"));
+const weights = `weights/model-${createHash("sha256").update(bin).digest("hex").slice(0, 12)}.bin`;
+mkdirSync(join(reader, "weights"));
+renameSync(join(reader, "model.bin"), join(reader, weights));
+writeFileSync(join(reader, "model.json"), JSON.stringify({ ...JSON.parse(readFileSync(join(reader, "model.json"), "utf8")), weights }));
+console.log(`reader weights: models/reader/${weights}`);

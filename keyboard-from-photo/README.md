@@ -60,7 +60,7 @@ keyboard-from-photo/
 │   │                      they are the originals) and the legend fonts (Noto Sans, OFL), fetched by the page
 │   ├── src/reading/       the reader in the browser: reader-net.js (the network in JS, Pillow's resize, readPhoto),
 │   │                      reader-gpu.js (the same on WebGPU), describe.js (the one describe()), reader-worker.js
-│   │                      and reader-client.js (it runs in a worker, started on the first photo)
+│   │                      and reader-client.js (it runs in a worker, which loads the model once the page is idle)
 │   ├── models/reader/     the trained reader for the page: model.json, model.bin (training/reader/export-js.py)
 │   ├── src/style.css      only what differs from the shared stage: the key trace, the 3D view element
 │   ├── examples/          the 3D gold as examples, on the desk: photo, thumb, model.glb, trace.json (make-examples.py)
