@@ -165,6 +165,8 @@ const BEATS = { plan: "Ritar planen", traces: "Kopparbanorna trycks", components
 // shape, aimed at the keyboard (the setting centres it on the origin): the plan from above, the
 // exploded stack from low at the side, the assembly with the caps still above it, the typing from
 // close above, then the desk.
+// On a screen taller than wide (a phone), every shot stands further back, so the board keeps room round it.
+const roomy = (aspect) => (aspect < 1 ? 1 + (1 - aspect) * 0.9 : 1);
 const SHOTS = {
   plan: { az: -34, polar: 52, h: () => 0.02, margin: 1.15 },
   stack: { az: -30, polar: 70, h: (b) => (b.liftMm?.key ?? 140) / 1000 + 0.02, margin: 1.12 },
@@ -184,7 +186,7 @@ function shot(name, info) {
   const deep = d * Math.abs(Math.cos(a)) + w * Math.abs(Math.sin(a));
   const tall = h * Math.sin(p) + deep * Math.cos(p) * (s.wide ? 1.6 : 1);
   const tv = Math.tan((32 * Math.PI / 180) / 2), th = tv * aspect;
-  const r = s.margin * Math.max(across / 2 / th, tall / 2 / tv) + deep / 2 * Math.sin(p);
+  const r = s.margin * roomy(aspect) * Math.max(across / 2 / th, tall / 2 / tv) + deep / 2 * Math.sin(p);
   const radius = Math.min(Math.max(r, 0.2), 2.4);
   return { orbit: `${s.az}deg ${s.polar}deg ${radius.toFixed(3)}m`, target: `0m ${(h / 2).toFixed(3)}m ${s.wide ? "-0.03m" : "0m"}` };
 }
@@ -194,7 +196,7 @@ function framed(info, { x = 0, y = 0, z = 0, gl = null, w, h, az, polar, margin 
   const W = info.footprintMm?.width ?? 440, D = info.footprintMm?.depth ?? 140;
   const box = mv.getBoundingClientRect(), aspect = box.width / Math.max(box.height, 1);
   const tv = Math.tan(16 * Math.PI / 180), th = tv * aspect;
-  const r = Math.min(Math.max(margin * Math.max(w / 2000 / th, h / 2000 / tv), 0.18), 2.4);
+  const r = Math.min(Math.max(margin * roomy(aspect) * Math.max(w / 2000 / th, h / 2000 / tv), 0.18), 2.4);
   const [tx, ty, tz] = gl ?? [(x - W / 2) / 1000, z / 1000, -(y - D / 2) / 1000];
   return { orbit: `${az}deg ${polar}deg ${r.toFixed(3)}m`, target: `${tx.toFixed(4)}m ${ty.toFixed(4)}m ${tz.toFixed(4)}m` };
 }
@@ -202,8 +204,8 @@ function framed(info, { x = 0, y = 0, z = 0, gl = null, w, h, az, polar, margin 
 // The camera's script for a build, from its beats: the stack as it grows; on a board populated
 // on the spot, close on its left half as the traces print, across to its right half as the rows
 // of parts arrive, onto the chip as it lands, out to the stack as the plate comes; close on the
-// board as it assembles; low as the light passes under the caps; the keyboard and the monitor
-// together as it types; over the board as the photo is laid on.
+// board as it assembles; low as the light passes under the caps, and there as it types (the words
+// are told in the status box; the camera stays on the board); over the board as the photo is laid on.
 function script(info, beats, end) {
   const at = (part) => beats.find((b) => b.part === part)?.at;
   const W = info.footprintMm?.width ?? 440, D = info.footprintMm?.depth ?? 140;
@@ -221,7 +223,6 @@ function script(info, beats, end) {
   }
   cue(at("assemble"), () => shot("board", info));
   cue(at("power") != null ? at("power") - 0.3 : null, () => framed(info, { x: W / 2, y: D * 0.45, z: 18, w: W * 0.95, h: D * 1.6, az: -10, polar: 58 }));
-  cue(at("type") != null ? at("type") - 0.25 : at("done") - 0.6, () => framed(info, { gl: [0, 0.15, -0.21], w: 860, h: 600, az: -6, polar: 73, margin: 1.02 }));
   cue(at("texture") != null ? at("texture") - 0.3 : null, () => framed(info, { x: W / 2, y: D * 0.5, z: 12, w: W * 1.02, h: D * 1.5, az: -8, polar: 50 }));
   return cues.sort((a, b) => a[0] - b[0]);
 }
