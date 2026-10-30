@@ -1,0 +1,40 @@
+{
+  "id": "lenovo-usb-wood",
+  "corners": [
+    [
+      0.025,
+      0.272
+    ],
+    [
+      0.972,
+      0.25
+    ],
+    [
+      0.957,
+      0.815
+    ],
+    [
+      0.036,
+      0.808
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#222425",
+      "alphaCap": "#2a2c2d",
+      "alphaLegend": "#e8e8e6",
+      "modifierCap": "#2a2c2d",
+      "accentCap": "#4a5088"
+    }
+  },
+  "notes": "Lenovo black wired full-size keyboard, US ANSI, 104 keys, Enter and numpad Enter in dark blue (accent), raised back section with the lenovo logo and lock lights, a deep front lip below the Ctrl row. The case top has a step (the back strip stands higher on the right than on the left); the back edge is a compromise line across it, so back corners are approximate by about 0.02 of the height. Black case and caps, white legends. Keys in recessed openings: framed. Rubber-dome membrane and oem profile are cues (not seen). Studio shot on white; the looped USB cable above is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

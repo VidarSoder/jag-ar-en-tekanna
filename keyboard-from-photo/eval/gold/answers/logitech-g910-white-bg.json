@@ -1,0 +1,40 @@
+{
+  "id": "logitech-g910-white-bg",
+  "corners": [
+    [
+      0.066,
+      0.321
+    ],
+    [
+      0.925,
+      0.337
+    ],
+    [
+      0.953,
+      0.848
+    ],
+    [
+      0.077,
+      0.887
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#17181a",
+      "alphaCap": "#202124",
+      "alphaLegend": "#d0d0d0",
+      "modifierCap": "#202124",
+      "accentCap": null
+    }
+  },
+  "notes": "Logitech G910 Orion Spark, full size (104 keys) with a column of G keys at the left (not in the vocab layout, so qmk:fullsize_ansi is the closest, not key for key), a blue ARX dock strip at the back and a built-in wrist rest at the front. Straight from the front, from above. Quad is the whole top: back edge across the top of the case, front edge along the front of the built-in rest (the rest is part of the case here, so it is included). US legends in white (the legends are lit on the product but the backlight is off here). Black case and caps; the blue dock strip is a case part, not a cap, so accentCap is null. Keys sit in a raised body: framed. Romer-G switches in the product, so mx-plate-pcb is only an assumed build (not seen). Photo is low resolution (800 px).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

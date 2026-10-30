@@ -1,0 +1,40 @@
+{
+  "id": "roccat-ryos-mk-pro-film",
+  "corners": [
+    [
+      0.104,
+      0.414
+    ],
+    [
+      0.899,
+      0.392
+    ],
+    [
+      0.985,
+      0.794
+    ],
+    [
+      0.062,
+      0.925
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1f2022",
+      "alphaCap": "#2b2c2f",
+      "alphaLegend": "#d0d0d0",
+      "modifierCap": "#2b2c2f",
+      "accentCap": null
+    }
+  },
+  "notes": "Roccat Ryos MK Pro under its protective film on a parquet floor, seen from the front-left at an angle: full-size ANSI-like board (wide shift and Enter) with M1-M5 macro keys at the left, a media cluster at the right and a large integrated wrist rest in front with three buttons (T1-T3). Language null: the film glints and the legends cannot be read. Quad covers the case top including the integrated rest (part of the case here); the clear film and the sloping outline make the front corners approximate (about 0.03). Black case and caps. Caps stand proud of a flat plate with only a thin lip: floating. Cherry MX-type switches are the product (not seen); oem profile is a look. The cable and the leaflet are not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

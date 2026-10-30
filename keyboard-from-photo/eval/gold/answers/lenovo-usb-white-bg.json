@@ -1,0 +1,40 @@
+{
+  "id": "lenovo-usb-white-bg",
+  "corners": [
+    [
+      0.021,
+      0.256
+    ],
+    [
+      0.92,
+      0.15
+    ],
+    [
+      0.911,
+      0.687
+    ],
+    [
+      0.046,
+      0.662
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#232526",
+      "alphaCap": "#2a2c2d",
+      "alphaLegend": "#e8e8e6",
+      "modifierCap": "#2a2c2d",
+      "accentCap": "#4a5088"
+    }
+  },
+  "notes": "Lenovo black wired full-size keyboard (SK-8825 style), US ANSI, 104 keys with the Enter and the numpad Enter in dark blue (accent) and a raised back strip with the lenovo logo and lock lights. Quad is the main top face: back edge across the base of the F-row (the raised strip behind F5-F8 is not covered exactly); front edge along the lower edge of the case top (the case has a thick front lip below the Ctrl row). Seen from above at an angle, the board turned about 5 degrees. Black case and caps, white legends. Keys in recessed openings: framed. Rubber-dome membrane and oem profile are cues for an office board (not seen).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

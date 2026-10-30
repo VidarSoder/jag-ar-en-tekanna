@@ -1,0 +1,40 @@
+{
+  "id": "logitech-g710-plus-white-bg",
+  "corners": [
+    [
+      0.085,
+      0.205
+    ],
+    [
+      0.91,
+      0.207
+    ],
+    [
+      0.941,
+      0.54
+    ],
+    [
+      0.058,
+      0.54
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#2a2c34",
+      "alphaCap": "#111112",
+      "alphaLegend": "#d8d8d8",
+      "modifierCap": "#111112",
+      "accentCap": "#e8661c"
+    }
+  },
+  "notes": "Logitech G710+ (the logo and 6710+ are printed on the case), full size (104 keys) plus a column of G keys on the left in an orange frame, so qmk:fullsize_ansi is the closest, not key for key. ANSI is read from the wide single-row Enter, which is hard to see at 640 px; language is null (legends not readable at this resolution). Quad is the keyboard body only (the separate wrist rest below it, the cables and the leaflet are not part of the board). Black caps, dark grey-blue case; WASD and the arrow keys are light grey caps and the G-key frame is orange, so the accent is the orange (the grey WASD set is a second accent not captured). Cherry MX-type switches are the product (not seen); oem profile is a look. Keys in a raised frame: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

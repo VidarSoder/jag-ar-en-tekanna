@@ -85,7 +85,9 @@ class Scenes(Dataset):
             if rand.random() < 0.3:
                 x = (x + torch.randn_like(x) * rand.uniform(0.005, 0.03)).clamp(0, 1)
         m = torch.from_numpy(np.asarray(mask, np.float32) / 255)[None]
-        lab = row["labels"]                                  # what a scene does not know is left out (-1, no colour)
+        lab = dict(row["labels"])                            # what a scene does not know is left out (-1, no colour)
+        if self.folder == SYNTH:                             # a builder's board drawn before the named boards came was none of them
+            lab.setdefault("model", 0)
         names = torch.tensor([lab.get(k, -1) for k in VOCAB], dtype=torch.long)
         known = (lab.get("colours") or {})
         colours = torch.tensor([rgb(known[k]) if known.get(k) else [0, 0, 0] for k in COLOURS], dtype=torch.float32)
@@ -196,7 +198,9 @@ def main():
     held_loader = DataLoader(Scenes(held, False), batch_size=32, num_workers=a.workers)
     net = ReaderNet(pretrained=not a.from_run, backbone=a.backbone, input=a.input).to(device)
     if a.from_run:
-        net.load_state_dict(torch.load(RUNS / a.from_run / "model.pt", map_location=device))
+        missing, unexpected = net.load_state_dict(torch.load(RUNS / a.from_run / "model.pt", map_location=device), strict=False)
+        assert not unexpected and all(k.startswith("names.") for k in missing), f"{a.from_run} does not fit: {missing[:4]} {unexpected[:4]}"
+        print(f"from {a.from_run}; new heads: {sorted({k.split('.')[1] for k in missing})}", flush=True)   # names the vocab gained since
     opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 500) * 0.5 * (1 + math.cos(math.pi * min(s, a.steps) / a.steps)))
     out_dir = RUNS / a.name

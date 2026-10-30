@@ -168,9 +168,12 @@ good training material.
   `check-answers.py`): the case top's corners and the reader's names and colours, read by eye.
 - **The owner's lists**: branded Sketchfab models (`training/sources/branded-models.md`; being
   fetched from Objaverse onto the Pro's SSD, recorded in `sketchfab-keyboards.json`), and the
-  SweClockers study (docs/sweclockers-study.md): `catalog/boards.json` is being completed for all
-  78 study models, with `catalog/looks.json` (each board's factory look as keyboard/1 pieces) for
-  the synthetic data to draw named boards from.
+  SweClockers study (docs/sweclockers-study.md): `catalog/boards.json` now holds every study model
+  (74 entries; Mode/GDK TK1 could not be identified, its entry is all null), and `catalog/looks.json`
+  each one's factory look as keyboard/1 pieces (layout ref, cap profile and legends, build, case,
+  stock colourways in hex, what the builder cannot draw) for the next synthetic round to draw named
+  boards from. Its `about` lists the 35 layouts the library lacks; the 75 % with a gapped F-row and a
+  knob (10 boards), G-keys on the left (5) and the 84-key 75 % with a 16-key F-row (5) come first.
 - **Reader r2** (`training/runs/r2/`, RTX 5070, 40,000 steps, 21,897 synthetic photos, 2 h):
   held-out synthetic layout 91 %, mask 97 %. On the gold photos (`score-gold.py r2`,
   `gold-scores.json`): mask IoU 88.4 % main / 67.4 % wide; layout ref 79 % (most-common-answer

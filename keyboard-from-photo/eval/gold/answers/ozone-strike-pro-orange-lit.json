@@ -1,0 +1,40 @@
+{
+  "id": "ozone-strike-pro-orange-lit",
+  "corners": [
+    [
+      0.047,
+      0.239
+    ],
+    [
+      0.957,
+      0.229
+    ],
+    [
+      0.993,
+      0.768
+    ],
+    [
+      0.004,
+      0.759
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1b1d",
+      "alphaCap": "#1e1e20",
+      "alphaLegend": "#c8c8c8",
+      "modifierCap": "#1e1e20",
+      "accentCap": "#e8761c"
+    }
+  },
+  "notes": "Ozone Strike Pro with orange-backlit WASD and arrow keys (the accent is the backlight colour as seen: the caps are black, the light shows through), full size ANSI, Korean Hangul legends beside Latin ones so language is null. All black with an Ozone logo panel top right and STRIKEPRO on the built-on front wrist rest (included in the quad to the front edge). Cherry MX-type switches are the product (not seen); oem profile is a look. Keys sit in a recessed deck: framed. Low resolution (640 px) on a white background.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

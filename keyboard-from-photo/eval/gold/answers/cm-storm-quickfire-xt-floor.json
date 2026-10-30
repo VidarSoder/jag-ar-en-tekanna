@@ -1,0 +1,40 @@
+{
+  "id": "cm-storm-quickfire-xt-floor",
+  "corners": [
+    [
+      0.031,
+      0.287
+    ],
+    [
+      0.946,
+      0.284
+    ],
+    [
+      0.979,
+      0.709
+    ],
+    [
+      -0.001,
+      0.704
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#17191a",
+      "alphaCap": "#212324",
+      "alphaLegend": "#e0e0e0",
+      "modifierCap": "#212324",
+      "accentCap": null
+    }
+  },
+  "notes": "Cooler Master CM Storm QuickFire XT, full size (104 keys, ANSI, US legends, Fn at the right of the Win key), all black with white legends and three lock lights top right. The front-left corner is on the left edge of the frame (a few pixels may be cut off). Keys sit in a recessed deck inside a black rim: framed. Cherry MX-type switches are the product (not seen); oem profile is a look. Photo is a straight view from above on a pink speckled floor, with a watermark at the bottom right.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

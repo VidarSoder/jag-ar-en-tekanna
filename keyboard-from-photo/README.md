@@ -63,7 +63,8 @@ keyboard-from-photo/
 ├── description/           keyboard/1: the JSON Schema, examples and their check (own README)
 ├── training/              what training needs: openly licensed 3D models of keycaps, cases and keyboards
 │                          (sources/models3d.json, every licence; the files in data/, git-ignored) (own README)
-├── catalog/               sourced specs of the named models (boards.json), every number with its source (own README)
+├── catalog/               sourced specs of the named and SweClockers-study models (boards.json), every number with its
+│                          source, and their factory looks for synthetic boards (looks.json) (own README)
 └── eval/
     ├── gold/              the gold set: openly licensed keyboard photos with checked answers (own README:
     │                      photos/, teacher/, masks/, gold.json, make-masks.py, review-sheet.py, make-gallery.py)

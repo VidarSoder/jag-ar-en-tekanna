@@ -1,0 +1,40 @@
+{
+  "id": "hp-slim-wireless-white",
+  "corners": [
+    [
+      0.143,
+      0.389
+    ],
+    [
+      0.906,
+      0.42
+    ],
+    [
+      0.912,
+      0.755
+    ],
+    [
+      0.122,
+      0.722
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1c1b1b",
+      "alphaCap": "#2a2a2a",
+      "alphaLegend": "#c8c4bc",
+      "modifierCap": "#2a2a2a",
+      "accentCap": null
+    }
+  },
+  "notes": "HP slim wireless keyboard (HEWLETT-PACKARD at the back, media keys on the F row), US ANSI, 104-ish keys with a numpad: qmk:fullsize_ansi. Black glossy deck and caps; legends are pale grey and the glossy deck reflects a flash, so the plastic is darker than the lit pixels. Keys are flat low caps standing on a flat deck with no rim: floating. The board is turned a few degrees (the right end lower). Low-profile and rubber-dome membrane are cues for a slim office board (not seen). On white, the photo is overexposed at the centre.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

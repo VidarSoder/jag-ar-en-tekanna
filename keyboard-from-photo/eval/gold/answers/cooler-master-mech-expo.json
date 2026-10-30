@@ -1,0 +1,40 @@
+{
+  "id": "cooler-master-mech-expo",
+  "corners": [
+    [
+      0.193,
+      0.376
+    ],
+    [
+      0.724,
+      0.401
+    ],
+    [
+      0.735,
+      0.555
+    ],
+    [
+      0.094,
+      0.507
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#a4a6aa",
+      "alphaCap": "#1c1c1e",
+      "alphaLegend": "#c8c8c8",
+      "modifierCap": "#1c1c1e",
+      "accentCap": null
+    }
+  },
+  "notes": "Cooler Master CM Storm Mech, full size with a numpad, on a white display table, seen from the front-left at a low angle; the legends cannot be read, so language is null (the layout is ANSI-like: wide left shift, 2.25u). Quad is the brushed silver key plate only (the large black wrist-rest base below and around it is part of the product but is not the key deck); the gold mask includes the whole base. Black caps on a silver plate, no raised rim: floating. The plate is silver-grey; legends are not legible so the legend colour is a guess. Cherry MX-type switches are the product (not seen); oem profile is a look. Cables, a headset stand, a mouse mat and a price card are not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

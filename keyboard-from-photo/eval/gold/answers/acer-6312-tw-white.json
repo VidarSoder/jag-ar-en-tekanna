@@ -1,0 +1,40 @@
+{
+  "id": "acer-6312-tw-white",
+  "corners": [
+    [
+      0.043,
+      0.332
+    ],
+    [
+      0.955,
+      0.332
+    ],
+    [
+      0.966,
+      0.762
+    ],
+    [
+      0.036,
+      0.774
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "en-GB",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#dcd8cb",
+      "alphaCap": "#e5e0d0",
+      "alphaLegend": "#3a3a38",
+      "modifierCap": "#b7b3a5",
+      "accentCap": null
+    }
+  },
+  "notes": "Acer 6312-TW, UK ISO (pound sign on 3, not sign, tall Enter), 105 keys: qmk:fullsize_iso. Off-white case, cream alphas, darker grey-beige modifier, F-row and keypad-edge caps; an Acer lock-light panel at the top right is a decal. Keys sit in recessed openings in the deck: framed. Rubber-dome membrane and oem profile are cues for an office board (not seen). Sunlit straight top view on tarmac; the coiled cable is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

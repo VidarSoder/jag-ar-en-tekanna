@@ -1,5 +1,5 @@
 {
- "about": "Sourced spec catalogue of keyboard models for photo-to-3D keyboard reconstruction. Built 2026-10-29. Conventions: dimensionsMm.width = long (left-right) side, depth = front-to-back, height = overall thickness as the source states it; heightFront/heightBack are case heights (each model's notes say whether keycaps are included). Values are null when no fetched source states them -- never estimated. Inch/lb conversions use 1 in = 25.4 mm and 1 lb = 453.59237 g, rounded to 0.1. Some values were read via web-search snippets of the cited page when the page itself was client-rendered or blocked; such cases are flagged in notes. Manufacturer pages first, reviews/retailers second; conflicts recorded in notes.",
+ "about": "Sourced spec catalogue of keyboard models for photo-to-3D keyboard reconstruction. Built 2026-10-29. Conventions: dimensionsMm.width = long (left-right) side, depth = front-to-back, height = overall thickness as the source states it; heightFront/heightBack are case heights (each model's notes say whether keycaps are included). Values are null when no fetched source states them -- never estimated. Inch/lb conversions use 1 in = 25.4 mm and 1 lb = 453.59237 g, rounded to 0.1. Some values were read via web-search snippets of the cited page when the page itself was client-rendered or blocked; such cases are flagged in notes. Manufacturer pages first, reviews/retailers second; conflicts recorded in notes. Extended 2026-10-30 with the remaining models of the SweClockers study (docs/sweclockers-study.md): priorities 40-74 are those models in the study table's order; priorities 1-39 keep the goal's order. drop.com pages now redirect, so Drop values come from Wayback Machine snapshots (cited).",
  "models": [
   {
    "id": "keychron-q1",
@@ -402,9 +402,9 @@
     "ISO"
    ],
    "nordicIso": {
-    "value": null,
-    "note": "A Finnish retailer lists a 'GMMK Pro 75% Barebone ISO Black Slate' (generic ISO barebone, no keycaps); no source found for a Nordic keycap set.",
-    "source": "https://www.multitronic.fi/en/products/4005958/glorious-gmmk-pro-75--barebone-iso-black-slate"
+    "value": true,
+    "note": "archived official page lists variant 'Nordic', SKU GLO-GMMK-P75-FOX-ISO-B-N (Black Slate prebuilt); also UK, DE, ES ISO SKUs [added 2026-10-30; was: A Finnish retailer lists a 'GMMK Pro 75% Barebone ISO Black Slate' (generic ISO barebone, no keycaps); no source found for a Nordic keycap set.]",
+    "source": "https://web.archive.org/web/20240519202753/https://www.gloriousgaming.com/products/gmmk-pro-75-prebuilt-keyboard"
    },
    "keyCount": {
     "ANSI": "82 keys + 1 pressable rotary encoder"
@@ -448,6 +448,10 @@
     {
      "url": "https://www.multitronic.fi/en/products/4005958/glorious-gmmk-pro-75--barebone-iso-black-slate",
      "what": "ISO barebone listing; 1.5 kg, 32 mm height, 332 x 135 mm"
+    },
+    {
+     "url": "https://web.archive.org/web/20240519202753/https://www.gloriousgaming.com/products/gmmk-pro-75-prebuilt-keyboard",
+     "what": "Nordic layout listing: archived official page lists variant 'Nordic', SKU GLO-GMMK-P75-FOX-ISO-B-N (Black Slate prebuilt); also UK, DE, ES ISO SKUs"
     }
    ],
    "notes": "The live gloriousgaming.com URL now redirects to the GMMK 3 PRO, so the archived copy was used. Height 32 mm is overall height as listed (Glorious does not say whether it includes keycaps). Weight 1.51 kg is for the prebuilt; barebone weight not separately stated. Successor: GMMK 3 PRO."
@@ -464,9 +468,9 @@
     "ANSI"
    ],
    "nordicIso": {
-    "value": null,
-    "note": "No source found stating Nordic ISO.",
-    "source": null
+    "value": true,
+    "note": "store JSON lists Language 'Nordic', SKU GLO-KB-GMMK3-PRO-75-PB-FOX-W-BLK-ND (also 100% ND; GMMK 3 non-Pro has 75% and 100% Nordic SKUs) [added 2026-10-30; was: No source found stating Nordic ISO.]",
+    "source": "https://www.gloriousgaming.com/products/gmmk-3-pro-prebuilt-keyboard.js"
    },
    "keyCount": {
     "65%": 65,
@@ -549,6 +553,10 @@
     {
      "url": "https://www.notebookcheck.net/Glorious-Gmmk-3-Pro-HE-75-mechanical-keyboard-long-term-review-The-natural-typing-experience-that-doesn-t-come-cheap.920157.0.html",
      "what": "review cites 1.8 kg for the 75%"
+    },
+    {
+     "url": "https://www.gloriousgaming.com/products/gmmk-3-pro-prebuilt-keyboard.js",
+     "what": "Nordic layout listing: store JSON lists Language 'Nordic', SKU GLO-KB-GMMK3-PRO-75-PB-FOX-W-BLK-ND (also 100% ND; GMMK 3 non-Pro has 75% and 100% Nordic SKUs)"
     }
    ],
    "notes": "The wireless 100% weight was not shown in the fetched guide text (only 65% 1.49 kg and 75% 1.86 kg). Third-party: WePC reported weighing a 100% at 2.85 kg; a Thai retailer listed 1.15 kg for a GMMK 3 HE 100% (non-PRO) -- both differ from official 2.51 kg (wired PRO HE). Family: GMMK 3 (plastic), GMMK 3 HE, GMMK 3 PRO (mechanical), GMMK 3 PRO HE share the 65/75/100 sizes."
@@ -566,9 +574,9 @@
     "ISO"
    ],
    "nordicIso": {
-    "value": null,
-    "note": "Swedish logitechg.com pages for G915 returned 404, so Nordic availability could not be confirmed from Logitech.",
-    "source": null
+    "value": true,
+    "note": "inet.se lists 'Logitech G915 TKL Clicky' (920-009534) with 'Nordisk/svensk-layout (med ÅÄÖ)' [added 2026-10-30; was: Swedish logitechg.com pages for G915 returned 404, so Nordic availability could not be confirmed from Logitech.]",
+    "source": "https://www.inet.se/produkt/6601229/logitech-g915-tkl-clicky"
    },
    "keyCount": null,
    "dimensionsMm": {
@@ -635,6 +643,10 @@
     {
      "url": "https://www.rtings.com/keyboard/tools/compare/logitech-g915-lightspeed-vs-logitech-g515-lightspeed-tkl/1686/65497",
      "what": "RTINGS notes the G915 uses ABS keycaps"
+    },
+    {
+     "url": "https://www.inet.se/produkt/6601229/logitech-g915-tkl-clicky",
+     "what": "Nordic layout listing: inet.se lists 'Logitech G915 TKL Clicky' (920-009534) with 'Nordisk/svensk-layout (med ÅÄÖ)'"
     }
    ],
    "notes": "Logitech labels the front-to-back size 'Width' (150 mm) and the long side 'Depth' (475 / 368 mm); mapped to depth/width here. Height 22 mm is overall. Only colours seen in fetched page data are listed. Successor G915 X (2024, full / TKL) not specced; its page URL 404'd."
@@ -1445,9 +1457,9 @@
     "ISO (VA88M)"
    ],
    "nordicIso": {
-    "value": null,
-    "note": "VA88M ISO exists; Nordic legends not confirmed by a fetched source.",
-    "source": "https://en.varmilo.com/keyboardproscenium/subject_product_detailed?subjectid=256"
+    "value": true,
+    "note": "inet.se VA88M Moonlight MX Red: 'Layout: Nordisk/svensk-layout (med ÅÄÖ)', SKU VA88MR2W/LLPn23; the photo shows Å Ä Ö with Ø Æ sub-legends [added 2026-10-30; was: VA88M ISO exists; Nordic legends not confirmed by a fetched source.]",
+    "source": "https://www.inet.se/produkt/6100774/varmilo-va88m-moonlight-mx-red"
    },
    "keyCount": {
     "ANSI": 87,
@@ -1491,6 +1503,10 @@
     {
      "url": "https://www.cherry-world.com/company/news/cherry-blog/article/varmilo-va87m-summit",
      "what": "Cherry blog: VA87M Summit weight 940 g"
+    },
+    {
+     "url": "https://www.inet.se/produkt/6100774/varmilo-va88m-moonlight-mx-red",
+     "what": "Nordic layout listing: inet.se VA88M Moonlight MX Red: 'Layout: Nordisk/svensk-layout (med ÅÄÖ)', SKU VA88MR2W/LLPn23; the photo shows Å Ä Ö with Ø Æ sub-legends"
     }
    ],
    "notes": "WEIGHT CONFLICT (left null): Varmilo blog / Meckeys ~2 kg vs Cherry blog 940 g vs Newegg 2.0 lb (907.2 g). Official en.varmilo.com pages were unreachable (DNS failure). Values gathered via search snippets."
@@ -1573,9 +1589,9 @@
     "ANSI"
    ],
    "nordicIso": {
-    "value": null,
-    "note": "Not checked.",
-    "source": null
+    "value": true,
+    "note": "Corsair Sweden store: K70 RGB PRO ... CHERRY MX Red (ND), CH-9109410-ND, option 'ND - Nordic Layout' [added 2026-10-30; was: Not checked.]",
+    "source": "https://www.corsair.com/se/sv/p/keyboards/ch-9109410-nd/k70-rgb-pro-mechanical-gaming-keyboard-with-pbt-double-shot-pro-keycaps-cherry-mx-red-ch-9109410-nd"
    },
    "keyCount": {
     "ANSI": 104
@@ -1623,6 +1639,10 @@
     {
      "url": "https://rtings.com/keyboard/tools/compare/corsair-k70-rgb-mk-2-corsair-k70-rgb-pro/6927/31858",
      "what": "RTINGS: 17.4 in (44.3 cm) x 6.5 in (16.5 cm) x 1.5 in (3.9 cm); 23.8 cm deep with wrist rest (per search snippet)"
+    },
+    {
+     "url": "https://www.corsair.com/se/sv/p/keyboards/ch-9109410-nd/k70-rgb-pro-mechanical-gaming-keyboard-with-pbt-double-shot-pro-keycaps-cherry-mx-red-ch-9109410-nd",
+     "what": "Nordic layout listing: Corsair Sweden store: K70 RGB PRO ... CHERRY MX Red (ND), CH-9109410-ND, option 'ND - Nordic Layout'"
     }
    ],
    "notes": "Official page gives weight as '1.13' without unit (kg assumed by context). RTINGS measured 443 x 165 x 39 mm vs listed 444 x 166 x 40 mm. Many K70 generations (RGB MK.2, TKL, MAX, PRO MINI) -- not specced."
@@ -2380,9 +2400,9 @@
     "ISO"
    ],
    "nordicIso": {
-    "value": null,
-    "note": "Not checked.",
-    "source": null
+    "value": true,
+    "note": "Cherry shop layout options for MX Board 3.0 S include 'PN (PanNordic)' with a product attached (also DE, US, EU). (applies to the MX Board 3.0 S; the classic G80-3000 has no PN option on the Cherry shop: https://shop.cherry.de/cherry-g80-3000.html) [added 2026-10-30; was: Not checked.]",
+    "source": "https://shop.cherry.de/cherry-mx-board-3-0s.html"
    },
    "keyCount": null,
    "dimensionsMm": {
@@ -2459,6 +2479,10 @@
     {
      "url": "https://deskthority.net/wiki/Cherry_G80-3000_S_TKL",
      "what": "G80-3000 S TKL 636 g"
+    },
+    {
+     "url": "https://shop.cherry.de/cherry-mx-board-3-0s.html",
+     "what": "Nordic layout listing: Cherry shop layout options for MX Board 3.0 S include 'PN (PanNordic)' with a product attached (also DE, US, EU)."
     }
    ],
    "notes": "Values via search snippets of the listed sources; cherry.de product page 404'd."
@@ -2557,9 +2581,9 @@
     "ANSI"
    ],
    "nordicIso": {
-    "value": null,
-    "note": "Not checked.",
-    "source": null
+    "value": true,
+    "note": "steelseries.com Apex Pro Gen 3 product data has keyboardLanguage 'nordic' for full size, TKL and mini; Nordic packshots (..._nd.png) on the page [added 2026-10-30; was: Not checked.]",
+    "source": "https://steelseries.com/gaming-keyboards/apex-pro-gen-3"
    },
    "keyCount": null,
    "dimensionsMm": {
@@ -2597,6 +2621,10 @@
     {
      "url": "https://steelseries.com/gaming-keyboards/apex-pro",
      "what": "official spec data for Apex Pro Mini: 293 x 103 x 40.3 mm, 610 g, OmniPoint 2.0, tri-level rubber feet; aluminium alloy top plate, OLED, USB passthrough (feature text)"
+    },
+    {
+     "url": "https://steelseries.com/gaming-keyboards/apex-pro-gen-3",
+     "what": "Nordic layout listing: steelseries.com Apex Pro Gen 3 product data has keyboardLanguage 'nordic' for full size, TKL and mini; Nordic packshots (..._nd.png) on the page"
     }
    ],
    "notes": "OLED and aluminium plate text came from the Apex Pro (Mini) page fetch; assumed shared marketing but not confirmed for Gen 3. Apex Pro TKL Gen 3 URL resolved to the full-size Gen 3 page."
@@ -2743,6 +2771,3833 @@
     }
    ],
    "notes": "CK series (e.g. CK550, CK552) not specced. Colour from retailer listing URL only."
+  },
+  {
+   "id": "vortex-pok3r",
+   "priority": 40,
+   "brand": "Vortex",
+   "model": "Pok3r",
+   "variant": "The New Pok3r RGB (current, numbers below); classic Pok3r (white LED) in notes",
+   "releaseYear": null,
+   "formFactor": "60",
+   "layouts": [
+    "ANSI",
+    "ISO (NOR)",
+    "ISO-DE"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "Vortex's own store sells The New Pok3r RGB with a Layout option 'ISO (NOR)' (white and black case).",
+    "source": "https://www.vortexgear.tw/products/the-new-pok3r-rgb"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 291,
+    "depth": 103,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 37
+   },
+   "typingAngleDeg": null,
+   "weightG": 787,
+   "caseMaterial": "metal (Vortex: '金屬外殼'); classic Pok3r: aluminium top and bottom (retailer)",
+   "mount": "plate mount (retailer, classic Pok3r)",
+   "keycaps": {
+    "profile": "OEM",
+    "material": "PBT",
+    "legends": "top-printed shine-through (Vortex: 'PBT正刻透光鍵帽'); classic Pok3r listed as double-shot, top print position"
+   },
+   "switches": [
+    "Cherry RGB MX Brown",
+    "Cherry RGB MX Red",
+    "Cherry RGB MX Blue",
+    "Cherry RGB MX Silent Black"
+   ],
+   "extras": [
+    "RGB backlight"
+   ],
+   "connectivity": [
+    "USB-C wired (Type-C cable in box)"
+   ],
+   "colours": [
+    "White Case",
+    "Black Case"
+   ],
+   "sources": [
+    {
+     "url": "https://www.vortexgear.tw/products/the-new-pok3r-rgb",
+     "what": "maker store (Shopify JSON): 60%, layouts ANSI / ISO (NOR) / ISO-DE, cases White/Black, Cherry RGB MX switch options, PBT top-printed shine-through OEM keycaps, metal case, RGB, L*W*H 29.1 x 10.3 x 3.7 cm, weight 787 g +/-10, Type-C cable"
+    },
+    {
+     "url": "https://mechanicalkeyboards.com/products/vortex-pok3r-black-case-white-led",
+     "what": "retailer spec table for the classic Pok3r (black case, white LED): aluminium top and bottom, PBT double-shot keycaps, top print position, plate mount, ANSI, white LED, cord 59 in, Cherry MX switch SKUs (VTG61BLKUS*)"
+    }
+   ],
+   "notes": "Dimensions and weight are The New Pok3r RGB's, from Vortex's store page (cm converted to mm); the page does not say whether the 3.7 cm height includes keycaps. The original Pok3r (2014-era, white LED or no LED) has no fetched spec sheet with size or weight; a Drop listing for the Pok3r LE (11.8 x 4.8 x 1.5 in, 3 lb) was seen only as a search snippet and is not recorded. The old vortexgear.tw spec pages are gone (site is now a Shopify store) and the Wayback Machine was offline. ISO (NOR) is read as Nordic/Norwegian ISO."
+  },
+  {
+   "id": "ducky-shine",
+   "priority": 41,
+   "brand": "Ducky",
+   "model": "Shine",
+   "variant": "Shine 7 (full size, 108 keys); Shine 3-6 not specced",
+   "releaseYear": null,
+   "formFactor": "100",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": null,
+    "note": "inet.se (Sweden) sold the Shine 7 Gun Metal Grey and Blackout (maker SKUs DKSH1808ST-RFIPDAHT1 / -RFIPDAAT1) and Multitronic (Finland) DKSH1808ST-RFIPDAAT2, but neither listing states the layout. The 'RFI' layout code matches inet's One 2 Mini SKU DKON2061ST-RFIPDAZT1, whose sheet says 'Nordisk/svensk-layout (med ÅÄÖ)', so a Nordic Shine 7 very likely existed; not stated by a fetched source.",
+    "source": "https://www.inet.se/produkt/6100542/ducky-shine-7-mx-red-rgb"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 458,
+    "depth": 134,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 38
+   },
+   "typingAngleDeg": null,
+   "weightG": 1440,
+   "caseMaterial": "zinc alloy top case (maker text quoted by retailers: 'Zinc Alloy top case ... three times stronger than aluminum'); materials listed as zinc, ABS, PBT",
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": "PBT",
+    "legends": "double-shot (seamless)"
+   },
+   "switches": [
+    "Cherry MX Red",
+    "Cherry MX Brown",
+    "Cherry MX Blue",
+    "Cherry MX Black",
+    "Cherry MX Silent Red",
+    "Cherry MX Speed Silver"
+   ],
+   "extras": [
+    "3-level angle adjustment stand",
+    "RGB backlight (3528 SMD LEDs)",
+    "independent lock indicator lights"
+   ],
+   "connectivity": [
+    "USB-C wired (detachable)"
+   ],
+   "colours": [
+    "Gun Metal Grey",
+    "Blackout"
+   ],
+   "sources": [
+    {
+     "url": "https://www.inet.se/produkt/6100542/ducky-shine-7-mx-red-rgb",
+     "what": "retailer: width 458 mm, depth 134 mm, height 38 mm, weight 1440 g, colour Gun Metal Grey, SKU DKSH1808ST-RFIPDAHT1"
+    },
+    {
+     "url": "https://www.inet.se/produkt/6100609/ducky-shine-7-blackout-mx-red-rgb",
+     "what": "retailer: Blackout, 458 x 134 x 38 mm, 1440 g, SKU DKSH1808ST-RFIPDAAT1, zinc alloy and PBT in description"
+    },
+    {
+     "url": "https://multitronic.fi/en/products/2675042",
+     "what": "retailer (Icecat data + maker text): 458 x 134 x 38 mm, 1.44 kg, material zinc/ABS/PBT, zinc alloy top case, PBT double-shot seamless keycaps, Cherry MX, detachable USB-C, 3-level angle stand, 3528 SMD RGB LEDs"
+    }
+   ],
+   "notes": "No maker page left: duckychannel.com.tw now redirects to ducky.global, which does not list the Shine series. Height 38 mm is as the retailers state it (not said whether with keycaps); a search snippet of other retailers gave 37 mm (not recorded). Earlier Shine 3/4/5/6 are not specced. Key count not stated by a source (108 keys counted in the retailer photo is not recorded)."
+  },
+  {
+   "id": "dz60-gh60",
+   "priority": 42,
+   "brand": "KBDfans (DZ60) / komar007, open source (GH60)",
+   "model": "DZ60 / GH60 60% PCB",
+   "variant": "see variants",
+   "releaseYear": null,
+   "formFactor": "60",
+   "layouts": [
+    "ANSI",
+    "ISO (DZ60 V3 soldered PCB)"
+   ],
+   "nordicIso": {
+    "value": null,
+    "note": "PCBs and cases are sold without keycaps; the soldered DZ60 V3 supports ISO, but no source says a Nordic set is sold with them.",
+    "source": "https://mechanicalkeyboards.com/products/kbdfans-dz60-v3-60-mechanical-keyboard-pcb"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": [
+    "Cherry MX compatible (soldered or Kailh hot-swap sockets, by PCB version)"
+   ],
+   "extras": [],
+   "connectivity": [
+    "USB-C wired (DZ60 V3, DZ60 RGB-ANSI V2)"
+   ],
+   "colours": null,
+   "variants": [
+    {
+     "variant": "KBDfans DZ60 (rev 3.0 / V3, soldered)",
+     "formFactor": "60",
+     "layouts": [
+      "ANSI",
+      "ISO",
+      "15 layouts supported"
+     ],
+     "connectivity": [
+      "USB-C"
+     ],
+     "source": "https://mechanicalkeyboards.com/products/kbdfans-dz60-v3-60-mechanical-keyboard-pcb"
+    },
+    {
+     "variant": "KBDfans DZ60 RGB-ANSI V2 (hot-swap)",
+     "formFactor": "60",
+     "layouts": [
+      "ANSI"
+     ],
+     "switches": "Kailh hot-swap sockets",
+     "extras": [
+      "per-key RGB"
+     ],
+     "connectivity": [
+      "USB-C"
+     ],
+     "notes": "Fits Tofu 60% cases; needs a 2.25u left shift plate (DZ60 plate B).",
+     "source": "https://divinikey.com/products/kbdfans-dz60-rgb-ansi-v2-hot-swap-pcb"
+    },
+    {
+     "variant": "GH60 (rev A-C, open source)",
+     "formFactor": "60",
+     "notes": "Open-source 60% PCB designed on geekhack; the 'GH60 layout' is the standard 60% mounting footprint that 60% cases (Tofu60, Holy60) name for compatibility.",
+     "source": "https://github.com/komar007/gh60"
+    },
+    {
+     "variant": "KBDfans Tofu60 Redux case (common case for DZ60/GH60 builds)",
+     "formFactor": "60",
+     "typingAngleDeg": 7,
+     "weightG": {
+      "aluminiumCaseNoWeightBar": 800,
+      "acrylicCaseNoWeightBar": 400,
+      "aluminiumCaseWithBrassWeightBar": 1080
+     },
+     "caseMaterial": "anodized aluminium, e-coated aluminium, brass or acrylic",
+     "mount": "tray mount",
+     "notes": "Listing: 'Compatible with most 60% PCB, including DZ60 rev3.0/DZ60 RGB-ANSI/DZ60RGB V2/GH60/ Wooting 60HE PCB'. Weights are 'approximately'.",
+     "source": "https://kbdfans.com/products/tofu60-redux-case"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/qmk/qmk_firmware/master/keyboards/dz60/readme.md",
+     "what": "QMK readme: DZ60 60% PCB, hardware from KBDfans"
+    },
+    {
+     "url": "https://mechanicalkeyboards.com/products/kbdfans-dz60-v3-60-mechanical-keyboard-pcb",
+     "what": "DZ60 V3: USB-C, soldered, 15 layouts, ISO and ANSI"
+    },
+    {
+     "url": "https://divinikey.com/products/kbdfans-dz60-rgb-ansi-v2-hot-swap-pcb",
+     "what": "DZ60 RGB-ANSI V2: Kailh hot-swap, USB-C, per-key RGB, 60% ANSI, fits Tofu 60% cases, plate B (2.25u left shift)"
+    },
+    {
+     "url": "https://github.com/komar007/gh60",
+     "what": "GH60: open-source 60% PCB for the geekhack community, revisions A-C"
+    },
+    {
+     "url": "https://kbdfans.com/products/tofu60-redux-case",
+     "what": "Tofu60 Redux case: tray mount, 7 degree, approx. 0.8 kg aluminium / 0.4 kg acrylic / 1.08 kg with brass weight bar; DZ60 and GH60 compatible; colours"
+    }
+   ],
+   "notes": "DIY PCBs: the board's size, height, angle, weight and keycaps come from whatever case and caps are fitted, so the top-level values are null. No fetched source states a PCB outline size (the often-quoted 285 x 94.6 mm was not found in any fetched source). The DZ60 PCB product pages on kbdfans.com no longer exist (404); retailer listings used. QMK readme for dz60 (V1 1.6 mm / V2 1.2 mm thickness) read via search snippet of a mirror, not recorded as a value."
+  },
+  {
+   "id": "ducky-mini-mecha",
+   "priority": 43,
+   "brand": "Ducky",
+   "model": "One 2 Mini / One 2 Mecha Mini",
+   "variant": "see variants",
+   "releaseYear": null,
+   "formFactor": "60",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "inet.se's One 2 Mini (2020) MX Red RGB sheet: 'Layout: Nordisk/svensk-layout (med ÅÄÖ)', maker SKU DKON2061ST-RFIPDAZT1.",
+    "source": "https://www.inet.se/produkt/6100982/ducky-one-2-mini-2020-mx-red-rgb"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 302,
+    "depth": 108,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 40
+   },
+   "typingAngleDeg": null,
+   "weightG": 590,
+   "caseMaterial": "see variants",
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": "PBT",
+    "legends": "double-shot"
+   },
+   "switches": null,
+   "extras": [
+    "RGB backlight"
+   ],
+   "connectivity": [
+    "USB-C wired (detachable), USB-A at the computer"
+   ],
+   "colours": null,
+   "variants": [
+    {
+     "variant": "One 2 Mini (2020, RGB)",
+     "formFactor": "60",
+     "dimensionsMm": {
+      "width": 302,
+      "depth": 108,
+      "height": 40
+     },
+     "weightG": 590,
+     "layouts": [
+      "Nordic ISO (inet.se)"
+     ],
+     "source": "https://www.inet.se/produkt/6100982/ducky-one-2-mini-2020-mx-red-rgb"
+    },
+    {
+     "variant": "One 2 Mecha Mini",
+     "formFactor": "60",
+     "caseMaterial": "cast aluminium frame",
+     "keycaps": "double-shot PBT",
+     "extras": [
+      "single-step feet"
+     ],
+     "notes": "same 60% layout as the One 2 Mini (review); no size or weight stated",
+     "source": "https://hardwarecanucks.com/gaming-keyboards-mice/ducky-one-2-mecha-mini-rgb-review/"
+    },
+    {
+     "variant": "One 3 Mini",
+     "notes": "specced under catalog id ducky-one (One 3 family)"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.inet.se/produkt/6100982/ducky-one-2-mini-2020-mx-red-rgb",
+     "what": "retailer sheet: Nordic layout, width 302 mm, depth 108 mm, height 40 mm, weight 590 g, colour black, SKU DKON2061ST-RFIPDAZT1, PBT keys in description"
+    },
+    {
+     "url": "https://hardwarecanucks.com/gaming-keyboards-mice/ducky-one-2-mecha-mini-rgb-review/",
+     "what": "review: Mecha Mini has a cast aluminium frame, double-shot PBT keycaps, same 60% layout as the One 2 Mini, single-step feet"
+    }
+   ],
+   "notes": "Maker pages for the One 2 Mini and Mecha Mini are gone (duckychannel.com.tw redirects to ducky.global, which lists only One 3 / One X / Origin). Numbers are the One 2 Mini's from inet.se; height 40 mm as stated (not said whether with keycaps). Search snippets of PCCaseGear/Galaxus gave the same 302 x 108 x 40 mm / 590 g and Digitec 850 g; those pages were not fetched (403/timeout) and are not recorded. Mecha Mini size and weight: no fetched source."
+  },
+  {
+   "id": "glorious-gmmk",
+   "priority": 44,
+   "brand": "Glorious",
+   "model": "GMMK / GMMK 2",
+   "variant": "see variants",
+   "releaseYear": null,
+   "formFactor": "100 / tkl / 60 / 96 / 65",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "Finnish retailer Multitronic lists 'Glorious GMMK 2 Full-Size 96% Fox switch - speltangentbord, pink', ID GLO-GMMK2-96-FOX-ISO-P-NORDIC (now discontinued). The current GMMK 2 65% page offers only English (US) and German (DE).",
+    "source": "https://multitronic.fi/sv/products/4005967"
+   },
+   "keyCount": {
+    "GMMK full size": 104,
+    "GMMK TKL": 87,
+    "GMMK 2 96% ANSI": 99,
+    "GMMK 2 96% ISO": 100,
+    "GMMK 2 65% ANSI": 67,
+    "GMMK 2 65% ISO": 68
+   },
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": "aluminium top frame (GMMK: aluminium frame on ABS plastic case; GMMK 2: CNC-machined aluminium top frame, polymer bottom case)",
+   "mount": "tray mount (GMMK 2)",
+   "keycaps": {
+    "profile": "OEM (GMMK 2, per search summary of the Glorious page)",
+    "material": "ABS",
+    "legends": "double-shot, transparent (shine-through) legends"
+   },
+   "switches": [
+    "GMMK: Gateron Brown (prebuilt) or barebones, hot-swap",
+    "GMMK 2: Glorious Fox Linear (pre-lubed), 5-pin hot-swap, north-facing"
+   ],
+   "extras": [
+    "per-key RGB"
+   ],
+   "connectivity": [
+    "GMMK: USB, fixed cable",
+    "GMMK 2: USB-C, detachable braided cable"
+   ],
+   "colours": [
+    "Black",
+    "White",
+    "Pink (GMMK 2)"
+   ],
+   "variants": [
+    {
+     "variant": "GMMK 2 65% (Compact)",
+     "formFactor": "65",
+     "keyCount": {
+      "ANSI": 67,
+      "ISO": 68
+     },
+     "dimensionsMm": {
+      "width": 313,
+      "depth": 105,
+      "height": 37.5
+     },
+     "typingAngleDeg": [
+      7,
+      14
+     ],
+     "weightG": 880,
+     "caseMaterial": "CNC-machined aluminium top frame, polymer bottom case",
+     "mount": "tray mount",
+     "colours": [
+      "Black"
+     ],
+     "source": "https://www.gloriousgaming.com/pages/guide-gmmk2-65",
+     "notes": "Official guide: 12.3 x 4.1 x 1.5 in (313 x 105 x 37.5 mm), 1.9 lb (.88 kg), 7 deg / 14 deg feet extended. Current store page lists Black only (US, DE); White and Pink were sold earlier (Multitronic, search results)."
+    },
+    {
+     "variant": "GMMK 2 96% (Full Size)",
+     "formFactor": "96",
+     "keyCount": {
+      "ANSI": 99,
+      "ISO": 100
+     },
+     "dimensionsMm": {
+      "width": 375,
+      "depth": 125,
+      "height": 37.5
+     },
+     "typingAngleDeg": [
+      6,
+      11
+     ],
+     "weightG": 1250,
+     "caseMaterial": "CNC-machined aluminium top frame, polymer bottom case",
+     "mount": "tray mount",
+     "colours": [
+      "Black",
+      "White",
+      "Pink"
+     ],
+     "source": "https://www.gloriousgaming.com/pages/guide-gmmk2-96",
+     "notes": "Official guide: 14.8 x 4.9 x 1.5 in (375 x 125 x 37.5 mm), 2.76 lb (1.25 kg), 6 deg / 11 deg feet extended. A search summary of the (now redirected) product page gave 7 deg / 14 deg; not used. RTINGS lists 2.89 lb (1311 g) per search summary."
+    },
+    {
+     "variant": "GMMK (original, full size)",
+     "formFactor": "100",
+     "keyCount": {
+      "ANSI": 104
+     },
+     "dimensionsMm": {
+      "width": 440,
+      "depth": 129,
+      "height": 36
+     },
+     "weightG": 940,
+     "caseMaterial": "ABS plastic case, aluminium frame",
+     "keycaps": {
+      "material": "ABS",
+      "legends": "double-shot"
+     },
+     "switches": [
+      "Gateron Brown (prebuilt)"
+     ],
+     "source": "https://www.techpowerup.com/review/glorious-pc-gaming-race-gmmk/single-page.html",
+     "notes": "Review spec table: 129 (L) x 440 (W) x 36 (H) mm, 0.94 kg; 104-key or 87-key US ANSI; ABS case and keycaps, aluminium frame. Discontinued; no Glorious page could be fetched (archive.org CDX offline at fetch time)."
+    },
+    {
+     "variant": "GMMK TKL (original)",
+     "formFactor": "tkl",
+     "keyCount": {
+      "ANSI": 87
+     },
+     "dimensionsMm": {
+      "width": null,
+      "depth": null,
+      "height": null
+     },
+     "weightG": null,
+     "source": "https://www.techpowerup.com/review/glorious-pc-gaming-race-gmmk/single-page.html",
+     "notes": "Only the 87-key layout is stated (TechPowerUp); no fetched source gave TKL dimensions."
+    },
+    {
+     "variant": "GMMK Compact (original, 60%)",
+     "formFactor": "60",
+     "dimensionsMm": {
+      "width": null,
+      "depth": null,
+      "height": null
+     },
+     "weightG": null,
+     "source": null,
+     "notes": "No source fetched for the original 60% Compact."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.gloriousgaming.com/pages/guide-gmmk2-65",
+     "what": "official guide: GMMK 2 65% 67/68 keys, 313 x 105 x 37.5 mm, 0.88 kg, 7/14 deg, aluminium top frame + polymer bottom, tray mount, 5-pin hot-swap north-facing"
+    },
+    {
+     "url": "https://www.gloriousgaming.com/pages/guide-gmmk2-96",
+     "what": "official guide: GMMK 2 96% 99/100 keys, 375 x 125 x 37.5 mm, 1.25 kg, 6/11 deg, same body and mount"
+    },
+    {
+     "url": "https://www.gloriousgaming.com/products/gmmk2.js",
+     "what": "store JSON: GMMK 2 Compact 65% colour Black, languages US/DE, 'Doubleshot keycaps with transparent legends', Fox linear, aluminium top frame"
+    },
+    {
+     "url": "https://www.techpowerup.com/review/glorious-pc-gaming-race-gmmk/single-page.html",
+     "what": "original GMMK spec table: 104/87-key ANSI, ABS case and keycaps, aluminium frame, 0.94 kg, 440 x 129 x 36 mm, Gateron Brown; doubleshot legends"
+    },
+    {
+     "url": "https://multitronic.fi/sv/products/4005967",
+     "what": "Nordic listing GLO-GMMK2-96-FOX-ISO-P-NORDIC"
+    }
+   ],
+   "notes": "Family entry: original GMMK (full, TKL, Compact 60%, 2017-2021) and GMMK 2 (65%, 96%). Heights are overall as stated; Glorious does not say whether keycaps are included. Original GMMK TKL and Compact dimensions not found. OEM profile for GMMK 2 is from a search summary of gloriousgaming.com/products/gmmk2, not the fetched JSON."
+  },
+  {
+   "id": "varmilo-va69",
+   "priority": 45,
+   "brand": "Varmilo",
+   "model": "VA69 (VA68 ANSI counterpart)",
+   "variant": "VA69 Special Edition 65% RGB (Nordic, sold by inet.se)",
+   "releaseYear": null,
+   "formFactor": "65",
+   "layouts": [
+    "ISO (VA69)",
+    "ANSI (VA68)"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "inet.se VA69 Special Edition sheet: 'Layout: Nordisk/svensk-layout (med ÅÄÖ)', maker SKU MY69NY1T/WLDr2X.",
+    "source": "https://www.inet.se/produkt/6101942/varmilo-va69-special-edition-65-rgb-mx-silver"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 341,
+    "depth": 108,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 35
+   },
+   "typingAngleDeg": null,
+   "weightG": 800,
+   "caseMaterial": "plastic (inet.se Q&A: 'Det är gjort av plast')",
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": "PBT",
+    "legends": null
+   },
+   "switches": [
+    "Cherry MX Silver RGB",
+    "Cherry MX Blue",
+    "Cherry MX Brown",
+    "Cherry MX Silent Red"
+   ],
+   "extras": [
+    "RGB backlight"
+   ],
+   "connectivity": [
+    "USB-C wired (1.5 m cable)"
+   ],
+   "colours": [
+    "Svart, Vit, Röd (black case, white and red caps; Special Edition)"
+   ],
+   "sources": [
+    {
+     "url": "https://www.inet.se/produkt/6101942/varmilo-va69-special-edition-65-rgb-mx-silver",
+     "what": "retailer sheet: Nordic layout, 65%, width 341 mm, depth 108 mm, height 35 mm, weight 800 g, colour black/white/red, USB-C, 1.5 m cable, SKU MY69NY1T/WLDr2X; Q&A says plastic case; PBT keys in description"
+    }
+   ],
+   "notes": "varmilo.com (global store) no longer lists the VA68/VA69 and en.varmilo.com does not resolve, so no maker page was fetched. Height 35 mm as the retailer states it (not said whether with keycaps). Switch list from search results of other inet.se VA69 listings (MX Blue page 6101939 not fetched); only the MX Silver page was read. Other VA68/VA69 themes (e.g. Moonlight, CMYK, Mac) not specced."
+  },
+  {
+   "id": "ducky-one-2",
+   "priority": 46,
+   "brand": "Ducky",
+   "model": "One 2",
+   "variant": "see variants (full size, TKL, SF 65%, Mini 60%)",
+   "releaseYear": null,
+   "formFactor": "100 / tkl / 65 / 60",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "inet.se sells the One 2 Mini (2020) with 'Nordisk/svensk-layout (med ÅÄÖ)' (SKU DKON2061ST-RFIPDAZT1); Nordic for the other sizes not checked.",
+    "source": "https://www.inet.se/produkt/6100982/ducky-one-2-mini-2020-mx-red-rgb"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null,
+    "mini": {
+     "width": 302,
+     "depth": 108,
+     "height": 40
+    }
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": "PBT",
+    "legends": "double-shot"
+   },
+   "switches": null,
+   "extras": [
+    "RGB backlight (RGB versions)"
+   ],
+   "connectivity": [
+    "USB-C wired (detachable)"
+   ],
+   "colours": [
+    "black (RGB)",
+    "Pure White",
+    "Phantom Black",
+    "Pudding Edition",
+    "others"
+   ],
+   "variants": [
+    {
+     "variant": "One 2 RGB (full size)",
+     "formFactor": "100",
+     "notes": "no fetched source with size or weight"
+    },
+    {
+     "variant": "One 2 TKL RGB",
+     "formFactor": "tkl",
+     "notes": "no fetched source with size or weight"
+    },
+    {
+     "variant": "One 2 SF RGB",
+     "formFactor": "65",
+     "notes": "no fetched source with size or weight"
+    },
+    {
+     "variant": "One 2 Mini (2020)",
+     "formFactor": "60",
+     "dimensionsMm": {
+      "width": 302,
+      "depth": 108,
+      "height": 40
+     },
+     "weightG": 590,
+     "source": "https://www.inet.se/produkt/6100982/ducky-one-2-mini-2020-mx-red-rgb"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.inet.se/produkt/6100982/ducky-one-2-mini-2020-mx-red-rgb",
+     "what": "retailer: One 2 Mini Nordic layout, 302 x 108 x 40 mm, 590 g, PBT keys"
+    },
+    {
+     "url": "https://mechanicalkeyboards.com/search/suggest.json?q=ducky%20one%202%20tkl",
+     "what": "retailer catalogue titles: One 2 TKL RGB, One 2 TKL Pure White, One 2 RGB TKL Pudding Edition, One 2 Phantom Black TKL, One 2 SF RGB Pure White 65% -- all 'Double Shot PBT'"
+    }
+   ],
+   "notes": "Ducky's One 2 pages are gone (ducky.global lists only the One 3 generation); Wayback was offline. Full-size, TKL and SF dimensions were not found on a fetchable page and are null. The One 2 Mini overlaps catalog id ducky-mini-mecha. A search snippet says Overclockers lists the One 2 TKL with a plastic frame; page 404'd, not recorded."
+  },
+  {
+   "id": "logitech-g815-g513-g413",
+   "priority": 47,
+   "brand": "Logitech G",
+   "model": "G815 / G513 / G413",
+   "variant": "see variants",
+   "releaseYear": null,
+   "formFactor": "100",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "Estonian retailer lists 'LOGITECH G815 Corded LIGHTSYNC ... CARBON - NORDIC - CLICKY' (920-009092, 'Layout: Scandinavian; Nordic') and 'Logitech G413 SE Nordic mechanical keyboard, black' (920-010436, 'Layout: Nordic'). No Nordic G513 listing fetched.",
+    "source": "https://arvutitark.ee/en/pcs-and-accessories/pc-accessories/klaviatuurid/logi-g815-rgb-clicky-pan-1012721"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [
+    "USB wired"
+   ],
+   "colours": null,
+   "variants": [
+    {
+     "variant": "G815 LIGHTSYNC RGB (full size, low profile, wired)",
+     "formFactor": "100",
+     "dimensionsMm": {
+      "width": 475,
+      "depth": 150,
+      "height": 22
+     },
+     "weightG": {
+      "withoutCable": 1045,
+      "withCable": 1145
+     },
+     "caseMaterial": "5052 aluminium alloy top case, steel-reinforced base",
+     "keycaps": {
+      "profile": "low profile",
+      "material": null,
+      "legends": null,
+      "note": "page: 'oleophobic coated keycaps'"
+     },
+     "switches": [
+      "GL Linear",
+      "GL Tactile",
+      "GL Clicky (low profile; 1.5 mm actuation, 3 mm total travel, 45 g as listed for the selected switch)"
+     ],
+     "extras": [
+      "5 G-keys",
+      "dedicated media buttons",
+      "volume roller",
+      "LIGHTSYNC RGB per key"
+     ],
+     "colours": [
+      "Black"
+     ],
+     "source": "https://www.logitechg.com/en-us/shop/p/g815-low-profile-rgb-mechanical-gaming-keyboard",
+     "notes": "Logitech labels the front-to-back size 'Width' (5.91 in / 150 mm) and the long side 'Depth' (18.7 in / 475 mm); mapped to depth/width. 22 mm is overall height (not stated whether incl. keycaps). 1045 g keyboard, 1145 g 'With cable'."
+    },
+    {
+     "variant": "G513 Carbon LIGHTSYNC RGB (full size, wired, with palm rest)",
+     "formFactor": "100",
+     "dimensionsMm": {
+      "width": null,
+      "depth": null,
+      "height": 35.5
+     },
+     "weightG": 962,
+     "caseMaterial": "brushed aluminium alloy top (feature text)",
+     "keycaps": {
+      "profile": null,
+      "material": null,
+      "legends": null
+     },
+     "switches": [
+      "GX Blue Clicky",
+      "GX Brown Tactile",
+      "GX Red Linear (GX Brown listed: 1.9 mm actuation, 4 mm travel, 50 g)"
+     ],
+     "extras": [
+      "memory-foam palm rest",
+      "USB 2.0 passthrough",
+      "LIGHTSYNC RGB per key"
+     ],
+     "colours": [
+      "Carbon"
+     ],
+     "source": "https://www.logitechg.com/en-us/shop/p/g513-backlit-mechanical-gaming-keyboard",
+     "notes": "The page's spec block 'G513 GX Blue' gives Height 1.4 in (35.5 mm), Width 12.01 in (305 mm), Length 11.42 in (290 mm), Weight 33.93 oz (962 g); 305 x 290 mm cannot be a full-size board's footprint, so width/depth are left null. A search summary quoted other retailer sheets with 445 x 132 mm, but none was fetched. Palm rest: 21.5 mm high, 305 x 88 mm (page)."
+    },
+    {
+     "variant": "G413 SE (full size, wired, white backlight)",
+     "formFactor": "100",
+     "dimensionsMm": {
+      "width": 435,
+      "depth": 127,
+      "height": 36.3
+     },
+     "weightG": 780,
+     "caseMaterial": "black brushed 5052 aluminium alloy top case",
+     "keycaps": {
+      "profile": null,
+      "material": "PBT",
+      "legends": null
+     },
+     "switches": [
+      "tactile mechanical (1.9 mm actuation, 4 mm travel, 50 g)"
+     ],
+     "extras": [
+      "white per-key backlight"
+     ],
+     "colours": [
+      "Black"
+     ],
+     "source": "https://www.logitechg.com/en-us/shop/p/g413-se-gaming-keyboard",
+     "notes": "Logitech labels front-to-back 'Width' 5 in (127 mm) and long side 'Depth' 17.13 in (435 mm); mapped. Height 1.43 in (36.3 mm) overall. A G413 TKL SE also exists, not specced."
+    },
+    {
+     "variant": "G413 (original, Romer-G, Carbon / Silver)",
+     "formFactor": "100",
+     "dimensionsMm": {
+      "width": null,
+      "depth": null,
+      "height": null
+     },
+     "weightG": null,
+     "caseMaterial": "aluminium alloy (page: 'Aircraft-grade Aluminum Alloy')",
+     "keycaps": {
+      "profile": null,
+      "material": null,
+      "legends": null
+     },
+     "switches": [
+      "Romer-G Tactile (1.5 mm actuation, 3.2 mm travel, 45 g)"
+     ],
+     "extras": [
+      "USB 2.0 passthrough",
+      "single-colour backlight (Carbon red, Silver white)"
+     ],
+     "colours": [
+      "Carbon",
+      "Silver"
+     ],
+     "source": "https://www.logitechg.com/en-in/shop/p/g413-mechanical-gaming-keyboard",
+     "notes": "The en-in page's dimension block (headed 'G414 without cable') lists Height 290 mm, Width 305 mm, Depth 200 mm, Weight '1.105 g'; these cannot be the keyboard's and are not recorded."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.logitechg.com/en-us/shop/p/g815-low-profile-rgb-mechanical-gaming-keyboard",
+     "what": "G815 official specs: 22 mm height, 150 mm 'width' (front-back), 475 mm 'depth' (long), 1045 g / 1145 g with cable, GL switch data, 5052 aluminium top case, steel-reinforced base"
+    },
+    {
+     "url": "https://www.logitechg.com/en-us/shop/p/g513-backlit-mechanical-gaming-keyboard",
+     "what": "G513 official specs: height 35.5 mm, weight 962 g, GX switch data, palm rest 21.5 mm; (305 / 290 mm values rejected, see notes)"
+    },
+    {
+     "url": "https://www.logitechg.com/en-us/shop/p/g413-se-gaming-keyboard",
+     "what": "G413 SE official specs: 36.3 mm height, 127 mm 'width', 435 mm 'depth', 780 g, PBT keycaps, 5052 aluminium top case, white backlight"
+    },
+    {
+     "url": "https://www.logitechg.com/en-in/shop/p/g413-mechanical-gaming-keyboard",
+     "what": "G413 original: Romer-G 1.5 mm / 3.2 mm / 45 g, backlight colours Carbon red / Silver white, aluminium alloy"
+    },
+    {
+     "url": "https://arvutitark.ee/en/pcs-and-accessories/pc-accessories/klaviatuurid/logi-g815-rgb-clicky-pan-1012721",
+     "what": "retailer: G815 Carbon Nordic Clicky, 920-009092, Layout: Scandinavian; Nordic"
+    },
+    {
+     "url": "https://arvutitark.ee/en/pcs-and-accessories/pc-accessories/klaviatuurid/logi-g413-se-black-nordic-pn-1147513",
+     "what": "retailer: G413 SE Nordic black, 920-010436, Layout: Nordic"
+    }
+   ],
+   "notes": "Three related Logitech full-size boards; numbers per variant. Logitech swaps the names of width and depth in its spec tables; mapped here so width is the long side. Heights are overall as Logitech states them; not stated whether keycaps are included."
+  },
+  {
+   "id": "corsair-k65",
+   "priority": 48,
+   "brand": "Corsair",
+   "model": "K65",
+   "variant": "see variants",
+   "releaseYear": null,
+   "formFactor": "60 / 75 / TKL",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "Corsair's own EU store sells 'K65 PLUS WIRELESS 75% ... (ND)' CH-91D401L-ND ('Keyboard Layout = ND (Nordics)') and 'K65 RGB MINI ... (ND — Black' CH-9194010-ND; inet.se lists the older K65 Rapidfire as CH-9110014-ND, 'Nordisk/svensk-layout (med ÅÄÖ)'.",
+    "source": "https://www.corsair.com/eu/en/p/keyboards/ch-91d401l-nd/k65-plus-wireless-75-percent-rgb-mechanical-gaming-keyboard-nd-ch-91d401l-nd"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": null,
+   "colours": null,
+   "variants": [
+    {
+     "variant": "K65 PLUS WIRELESS 75%",
+     "formFactor": "75",
+     "dimensionsMm": {
+      "width": null,
+      "depth": null,
+      "heightFront": null,
+      "heightBack": null,
+      "height": null
+     },
+     "weightG": {
+      "mlxTactile": 883,
+      "mlxV2Red": 914,
+      "mlxRed": 918
+     },
+     "keycaps": {
+      "profile": null,
+      "material": "PBT",
+      "legends": "dye-sublimated"
+     },
+     "switches": [
+      "CORSAIR MLX Red",
+      "CORSAIR MLX V2 Red",
+      "CORSAIR MLX Tactile"
+     ],
+     "extras": [
+      "rotary dial (top right)",
+      "adjustable height"
+     ],
+     "connectivity": [
+      "2.4 GHz wireless",
+      "Bluetooth",
+      "USB Type-A wired"
+     ],
+     "colours": [
+      "Original (Midnight Grey)",
+      "Tactile (Black)",
+      "Atomic Purple"
+     ],
+     "source": "https://www.corsair.com/eu/en/p/keyboards/ch-91d401l-nd/k65-plus-wireless-75-percent-rgb-mechanical-gaming-keyboard-nd-ch-91d401l-nd",
+     "notes": "Corsair lists Weight 0.883 / 0.914 / 0.918 (unit not printed; kg by context) for the three switch configurations. Colour names are the page's option labels. No dimensions on the fetched page."
+    },
+    {
+     "variant": "K65 RGB MINI 60%",
+     "formFactor": "60",
+     "dimensionsMm": {
+      "width": null,
+      "depth": null,
+      "heightFront": null,
+      "heightBack": null,
+      "height": null
+     },
+     "weightG": {
+      "cherryMxRed": 570,
+      "cherryMxSpeed": 580
+     },
+     "keyCount": {
+      "ND": 62
+     },
+     "keycaps": {
+      "profile": null,
+      "material": null,
+      "legends": null,
+      "note": "page banner titled 'DURABLE PBT DOUBLESHOT KEYCAPS' but its heading/text say 'DURABLE POLYCARBONATE KEYCAPS ... with a standard bottom row'; material left null"
+     },
+     "switches": [
+      "CHERRY MX Red",
+      "CHERRY MX SPEED"
+     ],
+     "extras": [
+      "Radiant Space Bar and CORSAIR logo extra keycaps"
+     ],
+     "connectivity": [
+      "USB wired (detachable braided cable)"
+     ],
+     "colours": [
+      "Black",
+      "White"
+     ],
+     "source": "https://www.corsair.com/eu/en/p/keyboards/ch-9194010-nd/k65-rgb-mini-60-mechanical-gaming-keyboard-cherry-mx-red-nd-black-ch-9194010-nd",
+     "notes": "Weight 0.57 / 0.58 (kg by context) for MX Red / MX Speed. A search summary quoted 294 x 105 x 44 mm for this page, but the figure was not found in the fetched HTML, so not recorded."
+    },
+    {
+     "variant": "K65 RGB RAPIDFIRE (older tenkeyless)",
+     "formFactor": "tkl",
+     "dimensionsMm": {
+      "width": null,
+      "depth": null,
+      "heightFront": null,
+      "heightBack": null,
+      "height": null
+     },
+     "weightG": null,
+     "switches": [
+      "CHERRY MX Speed"
+     ],
+     "layouts": [
+      "Nordic (CH-9110014-ND)"
+     ],
+     "source": "https://www.inet.se/produkt/6100102/corsair-gaming-k65-rapidfire-rgb-mx-speed",
+     "notes": "Discontinued. inet.se gives only package sizes (23.6 x 38.7 x 5.5 cm, 1.374 kg), not recorded as keyboard values. K65 LUX / K65 RGB (earlier TKLs) not specced."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.corsair.com/eu/en/p/keyboards/ch-91d401l-nd/k65-plus-wireless-75-percent-rgb-mechanical-gaming-keyboard-nd-ch-91d401l-nd",
+     "what": "K65 PLUS WIRELESS ND: layout ND (Nordics), weights 0.883 / 0.914 / 0.918, MLX switches, PBT dye-sublimated keycaps, colour option labels, battery and connectivity"
+    },
+    {
+     "url": "https://www.corsair.com/eu/en/p/keyboards/ch-9194010-nd/k65-rgb-mini-60-mechanical-gaming-keyboard-cherry-mx-red-nd-black-ch-9194010-nd",
+     "what": "K65 RGB MINI ND: 60%, 62-key matrix (ND), weights 0.57 / 0.58, Cherry MX Red / Speed, colours Black / White, keycap text conflict"
+    },
+    {
+     "url": "https://www.inet.se/produkt/6100102/corsair-gaming-k65-rapidfire-rgb-mx-speed",
+     "what": "retailer: K65 Rapidfire RGB MX Speed, CH-9110014-ND, Nordisk/svensk-layout (med ÅÄÖ)"
+    }
+   ],
+   "notes": "Corsair's store pages carry no dimensions in their server-rendered data; dimensions left null. Weights are given without a unit on Corsair pages; kg assumed by context (0.57 = 570 g)."
+  },
+  {
+   "id": "keychron-q2",
+   "priority": 49,
+   "brand": "Keychron",
+   "model": "Q2",
+   "variant": "Q2 Max (fully assembled, knob)",
+   "releaseYear": null,
+   "formFactor": "65",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "Q2 Max page: 'The Q2 Max ISO collection comes with fully assembled keyboards with UK, German, Nordic, Swiss layout.'",
+    "source": "https://www.keychron.com/products/keychron-q2-max-qmk-via-wireless-custom-mechanical-keyboard"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 327,
+    "depth": 121,
+    "heightFront": 21,
+    "heightBack": 34.8,
+    "height": null
+   },
+   "typingAngleDeg": 6.5,
+   "weightG": 1528,
+   "caseMaterial": "6063 aluminium, CNC machined, polished, sandblasted (top and bottom case)",
+   "mount": "double-gasket; PC plate",
+   "keycaps": {
+    "profile": "KSA",
+    "material": "PBT",
+    "legends": "double-shot, not shine-through"
+   },
+   "switches": [
+    "Gateron Jupiter Red",
+    "Gateron Jupiter Brown",
+    "Gateron Jupiter Banana",
+    "barebone (hot-swappable)"
+   ],
+   "extras": [
+    "rotary knob (encoder)",
+    "south-facing RGB backlight"
+   ],
+   "connectivity": [
+    "2.4 GHz",
+    "Bluetooth 5.1 (up to 3 devices)",
+    "USB-C wired"
+   ],
+   "colours": [
+    "Carbon Black",
+    "Shell White"
+   ],
+   "variants": [
+    {
+     "variant": "Q2 Pro (fully assembled, knob)",
+     "formFactor": "65",
+     "dimensionsMm": {
+      "width": 327.5,
+      "depth": 121,
+      "heightFront": 21,
+      "heightBack": 34.8,
+      "height": null
+     },
+     "typingAngleDeg": 6.5,
+     "weightG": 1489,
+     "caseMaterial": "full CNC machined aluminium",
+     "mount": "gasket; PC plate",
+     "keycaps": {
+      "profile": "KSA",
+      "material": "PBT",
+      "legends": "double-shot, not shine-through"
+     },
+     "switches": [
+      "Keychron K Pro Red",
+      "Keychron K Pro Brown",
+      "Keychron K Pro Banana"
+     ],
+     "connectivity": [
+      "Bluetooth (up to 3 devices)"
+     ],
+     "nordicIso": {
+      "value": true,
+      "note": "'The Q2 Pro ISO collection comes with fully assembled keyboards with UK, German, Nordic, Swiss, French, and Spanish layout'"
+     },
+     "source": "https://www.keychron.com/products/keychron-q2-pro-qmk-via-wireless-custom-mechanical-keyboard",
+     "notes": "Spec table: width 121 mm, length 327.5 mm, front 21 mm / back 34.8 mm (without keycaps), feet 2.7 mm, 6.5 deg, 1489 +/-10 g fully assembled."
+    },
+    {
+     "variant": "Q2 (original, wired, knob or no knob)",
+     "formFactor": "65",
+     "dimensionsMm": {
+      "width": 327.5,
+      "depth": 121,
+      "heightFront": 20,
+      "heightBack": 33.8,
+      "height": null
+     },
+     "typingAngleDeg": 6.5,
+     "weightG": 1645,
+     "caseMaterial": "full CNC machined aluminium",
+     "mount": "gasket; steel plate",
+     "keycaps": {
+      "profile": "OSA",
+      "material": "PBT",
+      "legends": "double-shot, not shine-through"
+     },
+     "switches": [
+      "Gateron G Pro Red",
+      "Gateron G Pro Blue",
+      "Gateron G Pro Brown"
+     ],
+     "connectivity": [
+      "USB-C wired"
+     ],
+     "colours": [
+      "Carbon Black",
+      "Silver Grey",
+      "Navy Blue",
+      "Shell White"
+     ],
+     "nordicIso": {
+      "value": true,
+      "note": "'The Q2 ISO collection comes with fully assembled keyboards with UK, German, Nordic, Swiss, French, and Spanish layout'"
+     },
+     "source": "https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",
+     "notes": "Spec table: width 121 mm, length 327.5 mm, front 20 mm / back 33.8 mm (without keycaps), feet 2.7 mm, 6.5 deg, 1645 +/-10 g fully assembled. Colour option names from the product's Shopify JSON (also lists '- A'/'- B' sub-versions)."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.keychron.com/products/keychron-q2-max-qmk-via-wireless-custom-mechanical-keyboard",
+     "what": "official spec table: size 121 x 327 mm, front height 21 mm and back height 34.8 mm (without keycaps), feet height 2.7 mm, angle 6.5 deg, weight 1528 g +/-10 g (fully assembled), aluminium body, PC plate, KSA double-shot PBT not shine-through, Gateron Jupiter switches, gasket mount, 2.4 GHz / Bluetooth 5.1 / wired, colours, 'CNC machined, polished, sandblasted' 6063 aluminium, Nordic ISO statement"
+    },
+    {
+     "url": "https://www.keychron.com/products/keychron-q2-pro-qmk-via-wireless-custom-mechanical-keyboard",
+     "what": "Q2 Pro spec table: 121 x 327.5 mm, 21 / 34.8 mm without keycaps, 6.5 deg, 1489 g, PC plate, K Pro switches, ISO incl. Nordic"
+    },
+    {
+     "url": "https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",
+     "what": "Q2 (original) spec table: 121 x 327.5 mm, 20 / 33.8 mm without keycaps, 6.5 deg, 1645 g, steel plate, OSA keycaps, Gateron G Pro, ISO incl. Nordic"
+    }
+   ],
+   "notes": "Heights are case heights WITHOUT keycaps; feet height 2.7 mm stated separately (all three versions). Fixed angle 6.5 deg. Q2 Max size given as '121 x 327mm' while Q2 Pro and Q2 give length 327.5 mm. Pages read through a browser (keychron.com blocks plain HTTP clients). Key count not stated. Q2 HE not specced."
+  },
+  {
+   "id": "qwertykeys-qk",
+   "priority": 50,
+   "brand": "Qwertykeys",
+   "model": "QK65 / QK75 / QK80",
+   "variant": "see variants",
+   "releaseYear": null,
+   "formFactor": "65 / 75 / tkl",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": null,
+    "note": "QK80 Mk2 PCBs are 'Compatible with both ANSI and ISO layouts' and the site lists 'ISO Support'; the kits ship without keycaps and the prebuilt QK80 Mk2 / QK65 Mk3 pages list no Nordic layout (one regional vendor listed: Monacokeys, 'ANSI+ISO-DE'). No Nordic listing found.",
+    "source": "https://www.qwertykeys.com/products/qk80-mk2"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": "aluminium",
+   "mount": "see variants",
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [
+    "LCD screen (QK80 Mk2, QK65 Mk3)",
+    "dot-matrix LED panel (QK80 Mk2)"
+   ],
+   "connectivity": [
+    "USB-C wired",
+    "Bluetooth",
+    "2.4 GHz"
+   ],
+   "colours": null,
+   "variants": [
+    {
+     "variant": "QK80 Mk2 (kit)",
+     "formFactor": "tkl",
+     "dimensionsMm": {
+      "width": 362,
+      "depth": 137,
+      "heightFront": 19
+     },
+     "typingAngleDeg": 7,
+     "weightG": {
+      "beforeBuild": 1800,
+      "afterBuild": 2200
+     },
+     "caseMaterial": "aluminium (prebuilt page: 'all-aluminum body'); anodized or spray-coated finish",
+     "mount": "leaf-spring mount with ball-catch disassembly",
+     "plates": [
+      "aluminium",
+      "FR4",
+      "PC",
+      "carbon fibre"
+     ],
+     "layouts": [
+      "ANSI",
+      "ISO"
+     ],
+     "cases": [
+      "WK (sold)",
+      "WKL (PCB supports)"
+     ],
+     "colours": [
+      "Anodized Grey",
+      "Anodized Ice Blue",
+      "Anodized Silver",
+      "Spray-coated White",
+      "Spray-coated Pink"
+     ],
+     "extras": [
+      "LCD screen",
+      "dot-matrix LED panel",
+      "two 4000 mAh batteries"
+     ],
+     "source": "https://www.qwertykeys.com/products/qk80-mk2",
+     "notes": "Weights are 'around' values; size given as 137mm x 362mm. Height is front height of the case, without keycaps (page does not say; kit sold without keycaps)."
+    },
+    {
+     "variant": "QK80 Mk2 Prebuilt",
+     "formFactor": "tkl",
+     "caseMaterial": "aluminium ('all-aluminum body')",
+     "keycaps": {
+      "profile": null,
+      "material": "PBT",
+      "legends": "dye-sublimated"
+     },
+     "switches": [
+      "OAT switch (linear; 36 g actuation per page)"
+     ],
+     "colours": [
+      "Anodized Grey",
+      "Spray-coated Pink",
+      "Spray-coated White"
+     ],
+     "source": "https://www.qwertykeys.com/products/qk80-mk2-prebuilt-mechanical-keyboard"
+    },
+    {
+     "variant": "QK65 Mk3 Prebuilt",
+     "formFactor": "65",
+     "caseMaterial": "CNC machined aluminium, anodized or coated finish",
+     "mount": "gasket",
+     "keycaps": {
+      "profile": "Cherry",
+      "material": "PBT",
+      "legends": "dye-sublimated"
+     },
+     "extras": [
+      "LCD screen with three built-in theme animations, nameplate above it"
+     ],
+     "colours": [
+      "Console",
+      "Retro Console",
+      "Imp",
+      "White Peach",
+      "Bubble Dragon"
+     ],
+     "source": "https://www.qwertykeys.com/products/qk65-mk3-prebuilt-mechanical-keyboard",
+     "notes": "Keycap profile/material/legends from the QK65 Mk3 keycap set page (https://www.qwertykeys.com/products/qk65-mk3-keycap-copy). No dimensions or weight found in the page text."
+    },
+    {
+     "variant": "QK75",
+     "formFactor": "75",
+     "source": null,
+     "notes": "No longer on qwertykeys.com (qk75 and qk75n handles 404); the QK75 Notion page is not readable without JS. A 'QK75 Samurai' manual found by search belongs to qwertykey.ro, a different (Romanian) brand, so not used. No values recorded."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.qwertykeys.com/products/qk80-mk2",
+     "what": "QK80 Mk2 spec: 7 deg typing angle, 19 mm front height, 137 x 362 mm, ~1.8 kg before / 2.2 kg after build, leaf-spring mount, ANSI/ISO, WK/WKL, plates, case colours, screen + dot-matrix"
+    },
+    {
+     "url": "https://www.qwertykeys.com/products/qk80-mk2-prebuilt-mechanical-keyboard",
+     "what": "QK80 Mk2 prebuilt: all-aluminium body, PBT dye-sublimated keycaps, OAT switch, colours"
+    },
+    {
+     "url": "https://www.qwertykeys.com/products/qk65-mk3-prebuilt-mechanical-keyboard",
+     "what": "QK65 Mk3 prebuilt: CNC aluminium case, anodized or coated, gasket structure, screen, editions"
+    },
+    {
+     "url": "https://www.qwertykeys.com/products/qk65-mk3-keycap-copy",
+     "what": "QK65 Mk3 keycaps: Cherry profile, PBT, dye-sublimated"
+    }
+   ],
+   "notes": "Heights are case heights without keycaps (kits). QK75 not covered: discontinued and no fetchable source. QK80 Mk2 kit and QK65 Mk3 prebuilt are the current models; earlier QK65 (v1/v2) and QK80 (Mk1) not covered."
+  },
+  {
+   "id": "vortex-race-3",
+   "priority": 51,
+   "brand": "Vortex",
+   "model": "Race 3 / Tab 75",
+   "variant": "Race 3 (75%, 83 keys); Tab 75 not specced",
+   "releaseYear": null,
+   "formFactor": "75",
+   "layouts": [
+    "ANSI"
+   ],
+   "nordicIso": {
+    "value": null,
+    "note": "no fetched source lists layouts beyond ANSI; Vortex's store no longer sells the Race 3 or Tab 75.",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://techpowerup.com/review/vortex-race-3/",
+     "what": "review spec sheet (403 to fetch; search snippet only, see notes)"
+    },
+    {
+     "url": "https://www.rtings.com/keyboard/reviews/vortex/race-3",
+     "what": "review (client-rendered, values not in fetched HTML; search snippet only, see notes)"
+    }
+   ],
+   "notes": "All values left null because no page could be fetched: vortexgear.tw no longer lists the Race 3/Tab 75, TechPowerUp returned 403, RTINGS renders its tables client-side. Search snippets of those pages said: 83 keys, aluminium case, steel plate, PBT keycaps, 108 x 305 x 31.8 mm (TechPowerUp), about 0.80 kg / 1.75 lb (RTINGS). Recorded here only as snippet text, not as values."
+  },
+  {
+   "id": "das-keyboard",
+   "priority": 52,
+   "brand": "Das Keyboard (Metadot)",
+   "model": "Model S Professional / 4 Professional / 6 Professional",
+   "variant": "see variants",
+   "releaseYear": null,
+   "formFactor": "100",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "Das Keyboard 4 Professional page: '104-key US layout, 105-key for UK, NO, and DE layouts'; 6 Professional page 'Available Layouts': 104 US, 105 UK, 105 DE, 105 NO (Norwegian ISO). The US web shop lists only the US layout for the 6 Pro.",
+    "source": "https://www.daskeyboard.com/daskeyboard-4-professional/"
+   },
+   "keyCount": {
+    "ANSI": 104,
+    "ISO": 105
+   },
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": "see variants",
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": "laser-etched"
+   },
+   "switches": [
+    "Cherry MX2A Brown",
+    "Cherry MX2A Blue",
+    "Cherry MX Blue (6 Pro)"
+   ],
+   "extras": [
+    "media controls",
+    "volume knob (4 Pro, 6 Pro)",
+    "USB hub"
+   ],
+   "connectivity": [
+    "USB wired"
+   ],
+   "colours": [
+    "black"
+   ],
+   "variants": [
+    {
+     "variant": "Das Keyboard 4 Professional",
+     "formFactor": "100",
+     "keyCount": {
+      "ANSI": 104,
+      "ISO": 105
+     },
+     "dimensionsMm": {
+      "width": 457.2,
+      "depth": 172.7,
+      "height": 20.3,
+      "heightElevated": 30.5
+     },
+     "weightG": 1315.4,
+     "caseMaterial": "anodized aluminium top panel, plastic bottom enclosure",
+     "keycaps": {
+      "legends": "laser etched"
+     },
+     "switches": [
+      "Cherry MX2A Brown",
+      "Cherry MX2A Blue",
+      "Cherry MX2A Red (shop)"
+     ],
+     "extras": [
+      "oversized volume knob",
+      "dedicated media keys",
+      "sleep button",
+      "two-port USB 3.0 hub",
+      "magnetic footbar with ruler"
+     ],
+     "colours": [
+      "black"
+     ],
+     "source": "https://www.daskeyboard.com/daskeyboard-4-professional/"
+    },
+    {
+     "variant": "Das Keyboard 6 Professional",
+     "formFactor": "100",
+     "keyCount": {
+      "ANSI": 104,
+      "ISO": 105
+     },
+     "dimensionsMm": {
+      "width": 444.5,
+      "depth": 134.9,
+      "height": 29.7,
+      "heightWithFeet": 35.0
+     },
+     "weightG": 1310.9,
+     "caseMaterial": "aluminium top enclosure",
+     "keycaps": {
+      "material": "ABS",
+      "legends": "laser etched, white LED backlit (shine-through)"
+     },
+     "switches": [
+      "Cherry MX2A Brown",
+      "Cherry MX Blue"
+     ],
+     "extras": [
+      "oversized volume knob (press to mute)",
+      "media controls",
+      "sleep key",
+      "two-port USB-C hub",
+      "white LED backlight",
+      "brass screw-on feet"
+     ],
+     "colours": [
+      "black"
+     ],
+     "source": "https://www.daskeyboard.com/daskeyboard-6-professional/"
+    },
+    {
+     "variant": "Das Keyboard Model S Professional",
+     "formFactor": "100",
+     "keyCount": {
+      "ANSI": 104
+     },
+     "dimensionsMm": {
+      "width": 457.2,
+      "depth": 165.1,
+      "height": 25.4,
+      "heightWithFeet": 38.1
+     },
+     "weightG": 1360.8,
+     "caseMaterial": "glossy black upper enclosure",
+     "keycaps": {
+      "legends": "laser-etched"
+     },
+     "switches": [
+      "Cherry MX2A Blue",
+      "Cherry MX2A Brown"
+     ],
+     "extras": [
+      "two-port USB hub",
+      "media controls (Fn layer)"
+     ],
+     "colours": [
+      "glossy black"
+     ],
+     "source": "https://www.daskeyboard.com/model-s-professional/"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.daskeyboard.com/daskeyboard-4-professional/",
+     "what": "official 4 Professional spec: 18 x 6.8 x .80 inches, elevated height 1.2 inches, 2.9 lbs; 104-key US, 105-key UK/NO/DE; anodized aluminum top panel; laser etched key inscriptions; Cherry MX2A switches"
+    },
+    {
+     "url": "https://www.daskeyboard.com/daskeyboard-6-professional/",
+     "what": "official 6 Professional spec: length 17.5 in, width 5.31 in, height 1.17 in (1.378 in with feet), 2.89 lbs; layouts 104 US / 105 UK / 105 DE / 105 NO; laser etched ABS keycaps; aluminum top enclosure; white LED backlight"
+    },
+    {
+     "url": "https://www.daskeyboard.com/model-s-professional/",
+     "what": "official Model S Professional spec: 18in x 6.5in x 1in (thickest portion, feet not extended; 1.5in with extended feet), 3 lbs; enhanced 104-key layout; glossy black upper enclosure; laser-etched inscriptions"
+    },
+    {
+     "url": "https://shop.daskeyboard.com/products/das-keyboard-6-professional",
+     "what": "official shop: 6 Pro switch options (Cherry MX2A Brown, Cherry MX Blue) and US layout option; product photos"
+    }
+   ],
+   "notes": "Conversions (1 in = 25.4 mm, 1 lb = 453.59237 g): 4 Pro 18 x 6.8 x 0.80 in = 457.2 x 172.7 x 20.3 mm, elevated 1.2 in = 30.5 mm, 2.9 lb = 1315.4 g; 6 Pro 17.5 x 5.31 x 1.17 in = 444.5 x 134.9 x 29.7 mm, 1.378 in with feet = 35.0 mm, 2.89 lb = 1310.9 g; Model S 18 x 6.5 x 1 in = 457.2 x 165.1 x 25.4 mm, 1.5 in with feet = 38.1 mm, 3 lb = 1360.8 g. The pages do not say whether the heights include keycaps. Keycap material is stated only for the 6 Pro (ABS). The Model S page lists only the 104-key layout; ISO Model S versions are not covered. The 4 Pro page lists Cherry MX2A Brown/Blue; the shop also offers MX2A Red. Other models (4 Ultimate blank, 4 Root, 5Q/5QS, Prime 13, MacTigr) not specced here."
+  },
+  {
+   "id": "varmilo-va108",
+   "priority": 53,
+   "brand": "Varmilo",
+   "model": "VA108 / VA109",
+   "variant": "Sea Melody 108 (current tri-mode version sold on varmilo.com)",
+   "releaseYear": null,
+   "formFactor": "100",
+   "layouts": [
+    "ANSI (108)",
+    "ISO (109)"
+   ],
+   "nordicIso": {
+    "value": null,
+    "note": "varmilo.com lists 108 keys ANSI for Sea Melody; an image named '109-DE-Sea' and the box note on ISO keycaps show an ISO (VA109) version; no Nordic listing fetched.",
+    "source": "https://varmilo.com/products/sea_melody"
+   },
+   "keyCount": {
+    "ANSI": 108
+   },
+   "dimensionsMm": {
+    "width": 442,
+    "depth": 136,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 39
+   },
+   "typingAngleDeg": null,
+   "weightG": 1530,
+   "caseMaterial": "plastic (Varmilo: 'Case: Plastic (Wood Grain)')",
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": "PBT (V-Silk PBT, 1.3 mm)",
+    "legends": null
+   },
+   "switches": [
+    "Varmilo EC V3 Rose"
+   ],
+   "extras": [
+    "RGB backlight",
+    "hot-swap (3/5-pin; not with EC V3)"
+   ],
+   "connectivity": [
+    "2.4 GHz",
+    "Bluetooth 5.0",
+    "USB-C wired"
+   ],
+   "colours": [
+    "Sea Melody"
+   ],
+   "sources": [
+    {
+     "url": "https://varmilo.com/products/sea_melody",
+     "what": "maker store: 108 keys ANSI, EC V3 Rose, tri-mode & RGB, size 44.2 x 13.6 x 3.9 cm, net 1.53 kg, case plastic (wood grain), V-Silk PBT keycaps 1.3 mm, 2500 mAh"
+    },
+    {
+     "url": "https://varmilo.com/products/va80-hygge",
+     "what": "maker comparison: VA100 (newer 105-key model) 1.45 kg, ANSI -- not the VA108"
+    }
+   ],
+   "notes": "Numbers are for the current Sea Melody 108 tri-mode version (cm converted to mm; not said whether the 3.9 cm height includes keycaps). Older wired VA108M/VA109M versions and other themes (Chang'e 108, Sakura R2 108) are not specced. Varmilo's newer VA100 is a different 105-key board."
+  },
+  {
+   "id": "asus-rog-strix-scope",
+   "priority": 54,
+   "brand": "ASUS ROG",
+   "model": "Strix Scope",
+   "variant": "see variants",
+   "releaseYear": null,
+   "formFactor": "100",
+   "layouts": [
+    "ANSI"
+   ],
+   "nordicIso": {
+    "value": null,
+    "note": "No Nordic Strix Scope listing found in the fetched pages or search results.",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [
+    "USB wired"
+   ],
+   "colours": [
+    "Black"
+   ],
+   "variants": [
+    {
+     "variant": "ROG Strix Scope II (full size)",
+     "formFactor": "100",
+     "dimensionsMm": {
+      "width": 436,
+      "depth": 129,
+      "height": 37
+     },
+     "weightG": 839,
+     "keycaps": {
+      "profile": null,
+      "material": "PBT or ABS",
+      "legends": "PBT double-shot or UV-coated ABS (material may vary by region)"
+     },
+     "switches": [
+      "ROG NX mechanical (pre-lubed)"
+     ],
+     "extras": [
+      "multi-function controls and roller top right",
+      "wrist rest",
+      "ROG-themed spacebar keycap",
+      "sound-dampening foam",
+      "three tilt angles"
+     ],
+     "connectivity": [
+      "USB 2.0 (Type-C to Type-A)"
+     ],
+     "colours": [
+      "Black"
+     ],
+     "source": "https://rog.asus.com/keyboards/keyboards/pbt-keycaps/rog-strix-scope-ii/spec/",
+     "notes": "Spec page: '436 x 129 x 37mm', '839g weight without cable'; overall height, not stated whether keycaps are included."
+    },
+    {
+     "variant": "ROG Strix Scope II RX",
+     "formFactor": "100",
+     "dimensionsMm": {
+      "width": 436,
+      "depth": 129,
+      "height": 36
+     },
+     "weightG": 836,
+     "switches": [
+      "ROG RX optical mechanical"
+     ],
+     "extras": [
+      "IP57 dust and water resistance (search summary of the page)"
+     ],
+     "colours": [
+      "Black"
+     ],
+     "source": "https://rog.asus.com/us/keyboards/keyboards/pbt-keycaps/rog-strix-scope-ii-rx/spec/",
+     "notes": "Spec page: '436 x 129 x 36mm', '836g weight without cable'. IP57 from the search summary only. Original ROG Strix Scope / Scope RX / Scope TKL and Scope II 96 Wireless not specced."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://rog.asus.com/keyboards/keyboards/pbt-keycaps/rog-strix-scope-ii/spec/",
+     "what": "Strix Scope II spec: 100%, 436 x 129 x 37 mm, 839 g without cable, ROG NX switches, colour Black, contents incl. wrist rest"
+    },
+    {
+     "url": "https://rog.asus.com/keyboards/keyboards/pbt-keycaps/rog-strix-scope-ii/",
+     "what": "Strix Scope II feature/JSON-LD text: PBT doubleshot or UV-coated ABS keycaps, multi-function controls, three tilt angles, wrist rest"
+    },
+    {
+     "url": "https://rog.asus.com/us/keyboards/keyboards/pbt-keycaps/rog-strix-scope-ii-rx/spec/",
+     "what": "Strix Scope II RX spec: 436 x 129 x 36 mm, 836 g without cable, ROG RX optical switches"
+    }
+   ],
+   "notes": "ASUS spec pages are server-rendered; numbers read from the page data. Heights are overall as ASUS states them."
+  },
+  {
+   "id": "corsair-k95-k100",
+   "priority": 55,
+   "brand": "Corsair",
+   "model": "K95 / K100",
+   "variant": "see variants",
+   "releaseYear": null,
+   "formFactor": "full-plus",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "Corsair store: 'K100 RGB Mechanical Gaming Keyboard — CHERRY® MX Speed — Black (ND)' CH-912A014-ND (Keyboard Layout ND, 111 keys) and K95 RGB PLATINUM XT CH-9127414-ND (Keyboard Layout ND).",
+    "source": "https://www.corsair.com/ww/en/p/keyboards/ch-912a014-nd/k100-rgb-mechanical-gaming-keyboard-cherry-mx-speed-black-nd-ch-912a014-nd"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": "PBT",
+    "legends": "double-shot"
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [
+    "USB wired"
+   ],
+   "colours": null,
+   "variants": [
+    {
+     "variant": "K100 RGB (CHERRY MX Speed or CORSAIR OPX)",
+     "formFactor": "full-plus",
+     "dimensionsMm": {
+      "width": null,
+      "depth": null,
+      "heightFront": null,
+      "heightBack": null,
+      "height": null
+     },
+     "weightG": 1293,
+     "keyCount": {
+      "ND": 111
+     },
+     "caseMaterial": "aluminium (page: 'stunning aluminum design')",
+     "keycaps": {
+      "profile": null,
+      "material": "PBT",
+      "legends": "double-shot, 1.5 mm thick"
+     },
+     "switches": [
+      "CHERRY MX SPEED",
+      "CORSAIR OPX optical-mechanical"
+     ],
+     "extras": [
+      "6 macro keys (G1-G6)",
+      "iCUE control wheel",
+      "media keys and volume roller",
+      "magnetic detachable leatherette wrist rest",
+      "USB 2.0 passthrough",
+      "FPS/MOBA textured extra keycaps"
+     ],
+     "colours": [
+      "Black"
+     ],
+     "source": "https://www.corsair.com/ww/en/p/keyboards/ch-912a014-nd/k100-rgb-mechanical-gaming-keyboard-cherry-mx-speed-black-nd-ch-912a014-nd",
+     "notes": "Weight '1.293' (kg by context) for the MX Speed ND SKU."
+    },
+    {
+     "variant": "K95 RGB PLATINUM XT",
+     "formFactor": "full-plus",
+     "dimensionsMm": {
+      "width": null,
+      "depth": null,
+      "heightFront": null,
+      "heightBack": null,
+      "height": null
+     },
+     "weightG": 1324,
+     "keyCount": {
+      "ND": 111
+     },
+     "caseMaterial": "anodized aluminium frame",
+     "keycaps": {
+      "profile": null,
+      "material": "PBT",
+      "legends": "double-shot"
+     },
+     "switches": [
+      "CHERRY MX SPEED (ND page)",
+      "CHERRY MX Blue / Brown (NA pages)"
+     ],
+     "extras": [
+      "6 macro keys",
+      "media keys and volume roller",
+      "detachable cushioned leatherette wrist rest",
+      "top-edge light bar"
+     ],
+     "colours": [
+      "Black"
+     ],
+     "source": "https://www.corsair.com/ww/en/p/keyboards/ch-9127414-nd/k95-rgb-platinum-xt-mechanical-gaming-keyboard-cherry-mx-speed-ch-9127414-nd",
+     "notes": "Weight '1.324' (kg by context). Light bar seen in the product photo."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.corsair.com/ww/en/p/keyboards/ch-912a014-nd/k100-rgb-mechanical-gaming-keyboard-cherry-mx-speed-black-nd-ch-912a014-nd",
+     "what": "K100 ND: 111 keys, 6 macro keys, weight 1.293, wrist rest, PBT double-shot 1.5 mm, aluminium, Cherry MX Speed / OPX"
+    },
+    {
+     "url": "https://www.corsair.com/ww/en/p/keyboards/ch-9127414-nd/k95-rgb-platinum-xt-mechanical-gaming-keyboard-cherry-mx-speed-ch-9127414-nd",
+     "what": "K95 RGB PLATINUM XT ND: 111 keys, 6 macro keys, weight 1.324, anodized aluminium frame, PBT double-shot, wrist rest"
+    }
+   ],
+   "notes": "No dimensions in the fetched Corsair pages (help.corsair.com product sheet returned 403); left null. Weights printed without unit; kg by context."
+  },
+  {
+   "id": "keychron-q3",
+   "priority": 56,
+   "brand": "Keychron",
+   "model": "Q3",
+   "variant": "Q3 Max (fully assembled, knob)",
+   "releaseYear": null,
+   "formFactor": "TKL",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "Q3 Max page: 'The Q3 Max ISO collection comes with fully assembled keyboards with UK, German, Nordic, Swiss layout.'",
+    "source": "https://www.keychron.com/products/keychron-q3-max-qmk-via-wireless-custom-mechanical-keyboard"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 365,
+    "depth": 137,
+    "heightFront": 19.7,
+    "heightBack": 32.6,
+    "height": null
+   },
+   "typingAngleDeg": 5.2,
+   "weightG": 1770,
+   "caseMaterial": "aluminium",
+   "mount": "gasket; PC plate",
+   "keycaps": {
+    "profile": "KSA (side-printed option: OSA)",
+    "material": "PBT",
+    "legends": "double-shot, not shine-through (option: OSA side-printed double-shot)"
+   },
+   "switches": [
+    "Gateron Jupiter Red",
+    "Gateron Jupiter Brown",
+    "Gateron Jupiter Banana",
+    "barebone (hot-swappable)"
+   ],
+   "extras": [
+    "rotary knob (encoder)",
+    "south-facing RGB backlight"
+   ],
+   "connectivity": [
+    "2.4 GHz",
+    "Bluetooth (up to 3 devices)",
+    "USB-C wired"
+   ],
+   "colours": [
+    "Carbon Black",
+    "Shell White"
+   ],
+   "variants": [
+    {
+     "variant": "Q3 Pro (fully assembled, knob)",
+     "formFactor": "TKL",
+     "dimensionsMm": {
+      "width": 365.1,
+      "depth": 137,
+      "heightFront": 19.7,
+      "heightBack": 32.6,
+      "height": null
+     },
+     "typingAngleDeg": 5.2,
+     "weightG": 1762,
+     "caseMaterial": "full CNC machined aluminium",
+     "mount": "gasket; PC plate",
+     "keycaps": {
+      "profile": "KSA",
+      "material": "PBT",
+      "legends": "double-shot, not shine-through"
+     },
+     "switches": [
+      "Keychron K Pro Red",
+      "Keychron K Pro Brown",
+      "Keychron K Pro Banana"
+     ],
+     "connectivity": [
+      "Bluetooth (up to 3 devices)"
+     ],
+     "nordicIso": {
+      "value": true,
+      "note": "'The Q3 Pro ISO collection comes with fully assembled keyboards with UK, German, Nordic, Swiss, French, and Spanish layout.'"
+     },
+     "source": "https://www.keychron.com/products/keychron-q3-pro-qmk-via-wireless-custom-mechanical-keyboard",
+     "notes": "Spec table shared with the Q3 Pro SE: Q3 Pro 137 x 365.1 mm, 19.7 / 32.6 mm without keycaps, 5.2 deg, 1762 +/-10 g, feet 2.4 mm. Q3 Pro SE: 144.16 x 414.98 mm, 17.82 / 31.37 mm without keycaps, 5.52 deg, 2300 +/-10 g, feet 1 mm."
+    },
+    {
+     "variant": "Q3 (original, wired, knob or no knob)",
+     "formFactor": "TKL",
+     "dimensionsMm": {
+      "width": 365.1,
+      "depth": 137,
+      "heightFront": 19.7,
+      "heightBack": 32.6,
+      "height": null
+     },
+     "typingAngleDeg": 5.2,
+     "weightG": 2000,
+     "caseMaterial": "full CNC machined aluminium",
+     "mount": "gasket; steel plate",
+     "keycaps": {
+      "profile": "OSA",
+      "material": "PBT",
+      "legends": "double-shot, not shine-through"
+     },
+     "switches": [
+      "Gateron G Pro"
+     ],
+     "connectivity": [
+      "USB-C wired"
+     ],
+     "nordicIso": {
+      "value": true,
+      "note": "'The Q3 ISO collection comes with fully assembled keyboards with UK, German, Nordic, Swiss, French, and Spanish layout'"
+     },
+     "source": "https://www.keychron.com/products/keychron-q3-qmk-custom-mechanical-keyboard",
+     "notes": "Spec table: width 137 mm, length 365.1 mm, front 19.7 / back 32.6 mm (without keycaps), feet 2.4 mm, 5.2 deg, 2000 +/-10 g fully assembled, steel plate."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.keychron.com/products/keychron-q3-max-qmk-via-wireless-custom-mechanical-keyboard",
+     "what": "official spec table: size 137 x 365 mm, front height 19.7 mm and back height 32.6 mm (without keycaps), feet height 2.7 mm, angle 5.2 deg, weight 1770 g +/-10 g (fully assembled), aluminium body, PC plate, KSA double-shot PBT (OSA side-printed option), Gateron Jupiter, gasket mount, 80% ANSI with knob, 2.4 GHz / Bluetooth / wired, colours, Nordic ISO statement"
+    },
+    {
+     "url": "https://www.keychron.com/products/keychron-q3-pro-qmk-via-wireless-custom-mechanical-keyboard",
+     "what": "Q3 Pro and Q3 Pro SE spec table (dimensions, heights without keycaps, angles, weights, feet), K Pro switches, ISO incl. Nordic"
+    },
+    {
+     "url": "https://www.keychron.com/products/keychron-q3-qmk-custom-mechanical-keyboard",
+     "what": "Q3 (original) spec table: 137 x 365.1 mm, 19.7 / 32.6 mm without keycaps, 5.2 deg, 2000 g, steel plate, OSA, G Pro, ISO incl. Nordic"
+    }
+   ],
+   "notes": "Heights are case heights WITHOUT keycaps. Keychron calls the layout '80%' / '80% TKL'. Q3 Max size given as '137 x 365mm', Q3 / Q3 Pro length 365.1 mm. Feet height differs: 2.7 mm (Max) vs 2.4 mm (Pro, original). Pages read through a browser. Key count not stated. Q3 HE and Q3 Ultra 8K not specced."
+  },
+  {
+   "id": "keychron-k3-k1",
+   "priority": 57,
+   "brand": "Keychron",
+   "model": "K3 / K1 (low profile)",
+   "variant": "see variants",
+   "releaseYear": null,
+   "formFactor": "75 / TKL (low profile)",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "K3 Version 3 page: 'The K3 Version 3 ISO collection comes with fully assembled keyboards with UK, German, Nordic, Swiss layout.' K1 Version 6 page: 'The K1 Version 6 ISO collection comes with fully assembled keyboards with Nordic, German, UK, and Swiss layout.'",
+    "source": "https://www.keychron.com/products/keychron-k3-qmk-wireless-mechanical-keyboard-version-3"
+   },
+   "keyCount": {
+    "K3 ANSI": 84
+   },
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": "ABS with aluminium frame",
+   "mount": "see variants",
+   "keycaps": {
+    "profile": "LSA (low profile, spherical-angled)",
+    "material": "see variants",
+    "legends": "see variants"
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": null,
+   "colours": null,
+   "variants": [
+    {
+     "variant": "K3 Max (75%, 84 keys)",
+     "formFactor": "75",
+     "dimensionsMm": {
+      "width": 306,
+      "depth": 116,
+      "heightFront": 11,
+      "heightBack": 15,
+      "withKeycaps": {
+       "heightFront": 17,
+       "heightBack": 22
+      }
+     },
+     "typingAngleDeg": [
+      2.5,
+      4.2,
+      6.5
+     ],
+     "weightG": 525,
+     "caseMaterial": "ABS + aluminium frame",
+     "keycaps": {
+      "profile": "LSA",
+      "material": "PBT",
+      "legends": "double-shot"
+     },
+     "switches": [
+      "Gateron low-profile mechanical Red / Blue / Brown / Banana",
+      "Keychron Low Profile Mechanical Red (hot-swappable)"
+     ],
+     "connectivity": [
+      "2.4 GHz",
+      "Bluetooth (up to 3 devices)",
+      "USB-C wired"
+     ],
+     "colours": [
+      "Black",
+      "White",
+      "White Gray"
+     ],
+     "source": "https://www.keychron.com/products/keychron-k3-max-qmk-via-wireless-custom-mechanical-keyboard",
+     "notes": "Page: 'Dimension: 306 x 116 mm (12.04 x 4.56\")', 'Weight: 525 g / 1.16 lbs', 'Height without keycap (front): 11 mm', '(rear): 15 mm', 'Height incl. keycap (front): 17 mm', '(rear): 22 mm', 'Typing Angle: 2.5, 4.2 and 6.5'. Colours from the product's Shopify JSON."
+    },
+    {
+     "variant": "K3 Pro (75%)",
+     "formFactor": "75",
+     "dimensionsMm": {
+      "width": 306,
+      "depth": 116
+     },
+     "weightG": 525,
+     "caseMaterial": "ABS + aluminium frame",
+     "mount": "tray",
+     "keycaps": {
+      "profile": "LSA",
+      "material": "PBT",
+      "legends": "double-shot"
+     },
+     "switches": [
+      "Gateron low-profile mechanical (hot-swappable)"
+     ],
+     "connectivity": [
+      "Bluetooth (up to 3 devices)"
+     ],
+     "source": "https://www.keychron.com/products/keychron-k3-pro-qmk-via-wireless-custom-mechanical-keyboard",
+     "notes": "Key specs: 75% ANSI, ABS+aluminium frame, tray mount, 525 g, 306 x 116 mm. Heights not read from this page."
+    },
+    {
+     "variant": "K3 Version 3 (75%, 84 keys)",
+     "formFactor": "75",
+     "dimensionsMm": {
+      "width": 306,
+      "depth": 116,
+      "heightFront": 9,
+      "heightBack": 14,
+      "withKeycaps": {
+       "heightFront": 19,
+       "heightBack": 23
+      }
+     },
+     "typingAngleDeg": [
+      2.5,
+      4.2,
+      6.5
+     ],
+     "weightG": 540,
+     "caseMaterial": "ABS + aluminium frame",
+     "keycaps": {
+      "profile": "LSA",
+      "material": "ABS",
+      "legends": "shine-through"
+     },
+     "switches": [
+      "Keychron Milk POM low-profile (hot-swappable option)"
+     ],
+     "connectivity": [
+      "Bluetooth"
+     ],
+     "source": "https://www.keychron.com/products/keychron-k3-qmk-wireless-mechanical-keyboard-version-3",
+     "notes": "Page: 306 x 116 mm, 540 g / 1.19 lbs, without keycap front 9 mm / rear 14 mm, incl. keycap front 19 mm / rear 23 mm, angles 2.5/4.2/6.5 deg; ISO incl. Nordic."
+    },
+    {
+     "variant": "K1 Pro (TKL)",
+     "formFactor": "TKL",
+     "dimensionsMm": {
+      "width": 346,
+      "depth": 118.5,
+      "heightFront": 7.72,
+      "heightBack": 14.7,
+      "withKeycaps": {
+       "heightFront": 18.2,
+       "heightBack": 24.1
+      }
+     },
+     "typingAngleDeg": [
+      3.37,
+      4.2,
+      6.7
+     ],
+     "weightG": 580,
+     "caseMaterial": "ABS + aluminium frame",
+     "mount": "tray",
+     "keycaps": {
+      "profile": "LSA",
+      "material": "PBT",
+      "legends": "double-shot"
+     },
+     "switches": [
+      "Gateron low-profile mechanical Red / Brown (hot-swappable option)"
+     ],
+     "connectivity": [
+      "Bluetooth"
+     ],
+     "source": "https://www.keychron.com/products/keychron-k1-pro-qmk-via-wireless-custom-mechanical-keyboard",
+     "notes": "Page: 'Dimension: 346 x 118.5 mm (13.62 x 4.66\")', 580 g / 1.28 lbs, without keycap front 7.72 mm / rear 14.7 mm, incl. keycap front 18.2 mm / rear 24.1 mm, angles 3.37/4.2/6.7 deg."
+    },
+    {
+     "variant": "K1 Version 6 (TKL)",
+     "formFactor": "TKL",
+     "dimensionsMm": {
+      "width": 346,
+      "depth": 119,
+      "heightFront": 9.57,
+      "heightBack": 16.46,
+      "withKeycaps": {
+       "heightFront": 19.77,
+       "heightBack": 25.16
+      }
+     },
+     "typingAngleDeg": [
+      3.37,
+      4.2,
+      6.7
+     ],
+     "weightG": 596,
+     "caseMaterial": "ABS + aluminium frame",
+     "keycaps": {
+      "profile": "LSA",
+      "material": "ABS",
+      "legends": "shine-through"
+     },
+     "switches": [
+      "Keychron Milk POM low-profile (hot-swappable option)"
+     ],
+     "connectivity": [
+      "Bluetooth",
+      "USB-C wired"
+     ],
+     "source": "https://www.keychron.com/products/keychron-k1-qmk-wireless-mechanical-keyboard-version-6",
+     "notes": "Page: 346 x 119 mm (13.62 x 4.69\"), 596 g / 1.31 lbs, without keycap front 9.57 / rear 16.46 mm, incl. keycap front 19.77 / rear 25.16 mm, angles 3.37/4.2/6.7 deg; ISO incl. Nordic."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.keychron.com/products/keychron-k3-max-qmk-via-wireless-custom-mechanical-keyboard",
+     "what": "K3 Max: 306 x 116 mm, 525 g, heights without keycaps 11/15 mm and with keycaps 17/22 mm, angles 2.5/4.2/6.5 deg, 84 keys, LSA double-shot PBT, Gateron/Keychron low-profile switches, ABS+aluminium frame, colours"
+    },
+    {
+     "url": "https://www.keychron.com/products/keychron-k3-pro-qmk-via-wireless-custom-mechanical-keyboard",
+     "what": "K3 Pro: 306 x 116 mm, 525 g, tray mount, ABS+aluminium frame"
+    },
+    {
+     "url": "https://www.keychron.com/products/keychron-k3-qmk-wireless-mechanical-keyboard-version-3",
+     "what": "K3 Version 3: 306 x 116 mm, 540 g, heights 9/14 mm without and 19/23 mm with keycaps, angles, LSA ABS keycaps, Milk POM switches, Nordic ISO statement"
+    },
+    {
+     "url": "https://www.keychron.com/products/keychron-k1-pro-qmk-via-wireless-custom-mechanical-keyboard",
+     "what": "K1 Pro: 346 x 118.5 mm, 580 g, heights 7.72/14.7 mm without and 18.2/24.1 mm with keycaps, angles 3.37/4.2/6.7 deg, tray mount, LSA double-shot PBT"
+    },
+    {
+     "url": "https://www.keychron.com/products/keychron-k1-qmk-wireless-mechanical-keyboard-version-6",
+     "what": "K1 Version 6: 346 x 119 mm, 596 g, heights 9.57/16.46 mm without and 19.77/25.16 mm with keycaps, angles, Nordic ISO statement"
+    }
+   ],
+   "notes": "Each variant gives heights both WITHOUT keycaps (heightFront/heightBack) and WITH keycaps (withKeycaps). The K3 Version 3 key-spec line says 'Keycaps: Shine-through ABS' while its text calls them LSA profile; both recorded. A 'K1 Max' was not found on keychron.com (search lists K1 Pro and K1 Version 6). K3 Ultra 8K, K3 HE and K3 Max SE not specced. Pages read through a browser."
+  },
+  {
+   "id": "steelseries-apex",
+   "priority": 58,
+   "brand": "SteelSeries",
+   "model": "Apex 7 / Apex 5 / Apex 3",
+   "variant": "see variants",
+   "releaseYear": null,
+   "formFactor": "100",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "steelseries.com product data for Apex 7, Apex 5 and Apex 3 lists keyboardLanguage variants including 'nordic'.",
+    "source": "https://steelseries.com/gaming-keyboards/apex-7"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [
+    "USB wired"
+   ],
+   "colours": null,
+   "variants": [
+    {
+     "variant": "Apex 7 (full size)",
+     "formFactor": "100",
+     "dimensionsMm": {
+      "width": 436.7,
+      "depth": 139.2,
+      "height": 40.3
+     },
+     "weightG": 952.5,
+     "caseMaterial": "Aircraft Grade Aluminum Alloy Frame",
+     "switches": [
+      "SteelSeries QX2 Mechanical RGB (2 mm actuation, 4 mm travel, 45 cN)"
+     ],
+     "extras": [
+      "OLED smart display",
+      "volume roller and media key",
+      "magnetic wrist rest"
+     ],
+     "colours": [
+      "Black"
+     ],
+     "source": "https://steelseries.com/gaming-keyboards/apex-7",
+     "notes": "Weight given as 2.1 lbs (= 952.5 g). Apex 7 TKL (Ghost) exists; not specced."
+    },
+    {
+     "variant": "Apex 5 (full size, hybrid mechanical)",
+     "formFactor": "100",
+     "dimensionsMm": {
+      "width": 442.8,
+      "depth": 139.2,
+      "height": 40.5
+     },
+     "weightG": 925.3,
+     "caseMaterial": "Aircraft Grade Aluminum Alloy Frame",
+     "switches": [
+      "SteelSeries Hybrid Mechanical RGB (2 mm actuation, 4 mm travel, 50 cN)"
+     ],
+     "extras": [
+      "OLED smart display",
+      "volume roller and media key",
+      "wrist rest"
+     ],
+     "colours": null,
+     "source": "https://steelseries.com/gaming-keyboards/apex-5",
+     "notes": "Weight given as 2.04 lbs (= 925.3 g)."
+    },
+    {
+     "variant": "Apex 3 (full size, whisper-quiet)",
+     "formFactor": "100",
+     "dimensionsMm": {
+      "width": 444.7,
+      "depth": 151.62,
+      "height": 39.69
+     },
+     "weightG": 816.5,
+     "caseMaterial": "High Quality Polymer Frame",
+     "switches": [
+      "SteelSeries Whisper-Quiet switches (membrane-type)"
+     ],
+     "extras": [
+      "10-zone RGB",
+      "media keys and volume roller",
+      "magnetic wrist rest"
+     ],
+     "colours": [
+      "Black"
+     ],
+     "source": "https://steelseries.com/gaming-keyboards/apex-3",
+     "notes": "Weight given as 1.8 lbs (= 816.5 g). Apex 3 TKL (colours incl. White, Aqua, Lavender) not specced."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://steelseries.com/gaming-keyboards/apex-7",
+     "what": "Apex 7 spec data: width 436.7 mm, depth 139.2 mm, height 40.3 mm, weight 2.1 lbs, aluminium alloy frame, QX2 switch data, keyboardLanguage incl. nordic"
+    },
+    {
+     "url": "https://steelseries.com/gaming-keyboards/apex-5",
+     "what": "Apex 5 spec data: 442.8 x 139.2 x 40.5 mm, 2.04 lbs, aluminium alloy frame, hybrid switch data, keyboardLanguage incl. nordic"
+    },
+    {
+     "url": "https://steelseries.com/gaming-keyboards/apex-3",
+     "what": "Apex 3 spec data: 444.7 x 151.62 x 39.69 mm, 1.8 lbs, polymer frame, Whisper-Quiet switches, 10-zone RGB, keyboardLanguage incl. nordic"
+    }
+   ],
+   "notes": "Values from the spec attributes embedded in steelseries.com pages ('Design|||Width|||...'). Heights are overall as stated; not stated whether keycaps are included. lb converted with 1 lb = 453.59237 g."
+  },
+  {
+   "id": "epomaker-th80",
+   "priority": 59,
+   "brand": "Epomaker",
+   "model": "TH80 Pro",
+   "variant": "TH80 V2 Pro (current; tri-mode, knob and screen)",
+   "releaseYear": null,
+   "formFactor": "75",
+   "layouts": [
+    "ANSI"
+   ],
+   "nordicIso": {
+    "value": false,
+    "note": "Spec table: 'Layout 75% Keyboard, US ANSI Layout, QWERTY'; colour/switch options only.",
+    "source": "https://epomaker.com/products/epomaker-th80-v2-pro"
+   },
+   "keyCount": {
+    "ANSI": "78 keys, 1 knob, 1 screen"
+   },
+   "dimensionsMm": {
+    "width": 323.37,
+    "depth": 140.72,
+    "heightFront": 18.5,
+    "heightBack": 32.5,
+    "height": 46.34
+   },
+   "typingAngleDeg": [
+    6,
+    8,
+    10.5
+   ],
+   "weightG": 941,
+   "caseMaterial": "ABS plastic",
+   "mount": "gasket; PC plate, flex-cut plate and PCB",
+   "keycaps": {
+    "profile": "Cherry",
+    "material": "PBT",
+    "legends": "double-shot"
+   },
+   "switches": [
+    "EPOMAKER Creamy Jade (linear)",
+    "EPOMAKER Sea Salt Silent V2 (linear)",
+    "hot-swap, south-facing LEDs"
+   ],
+   "extras": [
+    "metal volume knob",
+    "1.06 in glass screen",
+    "per-key RGB",
+    "2-stage kickstand"
+   ],
+   "connectivity": [
+    "USB-C wired",
+    "Bluetooth",
+    "2.4 GHz"
+   ],
+   "colours": [
+    "Black",
+    "White",
+    "Pink"
+   ],
+   "sources": [
+    {
+     "url": "https://epomaker.com/products/epomaker-th80-v2-pro",
+     "what": "official spec table: 75% US ANSI, 78 keys + knob + screen, front height 18.5 mm, back height 32.5 mm, typing angles 6/8/10.5 deg, ABS case, PC plate, gasket, Cherry-profile double-shot PBT, dimensions 323.37 x 140.72 x 46.34 mm (+-1 mm), weight 941 g"
+    },
+    {
+     "url": "https://epomaker.com/products/epomaker-th80-v2-pro.js",
+     "what": "store JSON: colours Black, White, Pink; switch options"
+    }
+   ],
+   "notes": "Numbers are for the TH80 V2 Pro, the current model; the original TH80 Pro (2022), TH80 SE and TH80 X were not specced (not in the store search). The 46.34 mm overall height evidently includes keycaps/knob; front 18.5 and back 32.5 mm are case heights (page does not say)."
+  },
+  {
+   "id": "meletrix-zoom98",
+   "priority": 60,
+   "brand": "Meletrix",
+   "model": "Zoom98",
+   "variant": "Zoom98 (EE / SE kit; also partially assembled 'just add keycaps')",
+   "releaseYear": null,
+   "formFactor": "96",
+   "layouts": [
+    "ANSI"
+   ],
+   "nordicIso": {
+    "value": null,
+    "note": "Kit without keycaps; vendor states 'Multi layout hotswap' PCB but names no ISO or Nordic layout.",
+    "source": "https://cannonkeys.com/products/zoom98-keyboard"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": 22,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": 7.7,
+   "weightG": {
+    "eeOrSeWithAluWeight": 2900,
+    "eeWithSsWeight": 3300,
+    "seWithSsWeight": 3410,
+    "internalSsWeightAddon": 471
+   },
+   "caseMaterial": "aluminium (EE electrostatic coated; SE e-coated or anodised; Cosmic Odyssey anodised)",
+   "mount": "gasket; PC plate; Poron dampeners",
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [
+    "module zone above the numpad: LCD screen (default), two 1u keys, knob + 1u key, or badge",
+    "per-key RGB",
+    "side light bars"
+   ],
+   "connectivity": [
+    "USB-C wired",
+    "Bluetooth",
+    "2.4 GHz (tri-mode PCB)"
+   ],
+   "colours": [
+    "EE Black",
+    "EE Milky Green",
+    "EE Milk Tea",
+    "EE Plum",
+    "EE Red",
+    "EE Sky Blue",
+    "EE Strawberry Ice Cream",
+    "EE White",
+    "EE Cool Gray",
+    "SE Black",
+    "SE Ice Blue",
+    "SE Lavender",
+    "SE Orange",
+    "SE Space Gray",
+    "GT Silver",
+    "EE Lilac",
+    "EE Pink",
+    "Cosmic Odyssey"
+   ],
+   "sources": [
+    {
+     "url": "https://cannonkeys.com/products/zoom98-keyboard",
+     "what": "authorised vendor spec: 98% layout, gasket mount, PC plate, 7.7 deg typing angle, 22 mm front height, finishes, weights 2.9 / 3.3 / 3.41 kg and 0.471 kg internal weight, module options, case colours (store JSON)"
+    },
+    {
+     "url": "https://cannonkeys.com/products/zoom98-assembled-keyboard",
+     "what": "partially assembled version: 'Just add keycaps'; case colours"
+    }
+   ],
+   "notes": "No source gave width/depth (keeb-finder's 450 x 150 mm / 1000 g were seen only in a search summary and conflict with the vendor weights; not used). Weights are for the built kit per vendor, by case finish and external weight material. Front height is the case front without keycaps as usual for the Zoom series (vendor does not say)."
+  },
+  {
+   "id": "hyperx-alloy",
+   "priority": 61,
+   "brand": "HyperX",
+   "model": "Alloy",
+   "variant": "see variants",
+   "releaseYear": null,
+   "formFactor": "100 / TKL",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "Norwegian price-comparison listing (prisjakt.no) names 'HyperX Alloy Origins Core PBT HyperX Red (Nordic)', 'HyperX Alloy Origins PBT HyperX Aqua (Nordic)' and 'HyperX Alloy Origins 65 HyperX Red (Nordic)'. The US hyperx.com store lists only US Layout.",
+    "source": "https://www.prisjakt.no/s/hyperx-alloy-origins-core/"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": "aluminium",
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [
+    "USB-C to USB-A wired (detachable, braided)"
+   ],
+   "colours": [
+    "Black"
+   ],
+   "variants": [
+    {
+     "variant": "Alloy Origins (full size)",
+     "formFactor": "100",
+     "dimensionsMm": {
+      "width": 442.5,
+      "depth": 132.5,
+      "height": 36.4
+     },
+     "weightG": {
+      "withCable": 1070.5
+     },
+     "typingAngleDeg": {
+      "options": [
+       3,
+       7,
+       11
+      ]
+     },
+     "caseMaterial": "full aircraft-grade aluminium body",
+     "switches": [
+      "HyperX Red (linear)",
+      "HyperX Aqua (tactile)"
+     ],
+     "layouts": [
+      "US Layout (hyperx.com US)"
+     ],
+     "colours": [
+      "Black"
+     ],
+     "source": "https://hyperx.com/products/hyperx-alloy-origins-mechanical-gaming-keyboard",
+     "notes": "Weight (with cable) 2.36 lb = 1070.5 g. Three tilt settings 3, 7 or 11 degrees (keyboard feet)."
+    },
+    {
+     "variant": "Alloy Origins Core (tenkeyless)",
+     "formFactor": "tkl",
+     "dimensionsMm": {
+      "width": 360.0,
+      "depth": 132.5,
+      "height": 34.5
+     },
+     "weightG": {
+      "withCable": 898.1
+     },
+     "typingAngleDeg": {
+      "options": [
+       3,
+       7,
+       11
+      ]
+     },
+     "caseMaterial": "full aircraft-grade aluminium body",
+     "switches": [
+      "HyperX Red (linear)",
+      "HyperX Aqua (tactile)"
+     ],
+     "colours": [
+      "Black"
+     ],
+     "source": "https://hyperx.com/products/hyperx-alloy-origins-core-mechanical-gaming-keyboard",
+     "notes": "Weight (with cable) 1.98 lb = 898.1 g. A PBT-keycap edition is sold (Alloy Origins Core PBT)."
+    },
+    {
+     "variant": "Alloy FPS Pro (tenkeyless, older)",
+     "formFactor": "tkl",
+     "dimensionsMm": {
+      "width": null,
+      "depth": null,
+      "height": null
+     },
+     "weightG": null,
+     "switches": [
+      "Cherry MX Red / Blue"
+     ],
+     "source": null,
+     "notes": "No HyperX page found. A search summary quoted reviews/retailers with about 358-359 x 129-130 x 34.5-36 mm and 825-900 g (sources disagree); those pages returned 403 and nothing is recorded."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://hyperx.com/products/hyperx-alloy-origins-mechanical-gaming-keyboard",
+     "what": "Alloy Origins: width 442.5 mm, depth 132.5 mm, height 36.4 mm, 2.36 lb with cable, aluminium body, tilt 3/7/11 degrees, switch options, US Layout"
+    },
+    {
+     "url": "https://hyperx.com/products/hyperx-alloy-origins-core-mechanical-gaming-keyboard",
+     "what": "Alloy Origins Core: width 360.0 mm, depth 132.5 mm, height 34.5 mm, 1.98 lb with cable, aluminium body, tilt 3/7/11 degrees"
+    },
+    {
+     "url": "https://www.prisjakt.no/s/hyperx-alloy-origins-core/",
+     "what": "price-comparison listing names Nordic Alloy Origins / Origins Core PBT / Origins 65 SKUs"
+    }
+   ],
+   "notes": "HyperX store pages are Shopify; values read from the product JSON description. Heights overall as stated; not stated whether keycaps are included. Alloy Origins 60 / 65 not specced."
+  },
+  {
+   "id": "varmilo-minilo-muse-vxt",
+   "priority": 62,
+   "brand": "Varmilo",
+   "model": "Minilo / Muse65 / VXT",
+   "variant": "see variants",
+   "releaseYear": null,
+   "formFactor": "75 / 65",
+   "layouts": [
+    "ANSI",
+    "ISO (Muse65)"
+   ],
+   "nordicIso": {
+    "value": null,
+    "note": "Minilo listed ANSI only; Muse65 'ANSI / ISO' without Nordic; no Nordic listing fetched.",
+    "source": "https://varmilo.com/products/minilo75"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": "see variants",
+   "mount": "see variants",
+   "keycaps": {
+    "profile": "see variants",
+    "material": "see variants",
+    "legends": "see variants"
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": null,
+   "colours": null,
+   "variants": [
+    {
+     "variant": "Minilo 75% (model VXT)",
+     "formFactor": "75",
+     "keyCount": 81,
+     "dimensionsMm": {
+      "width": 325.8,
+      "depth": 143.5,
+      "height": 37.4
+     },
+     "weightG": 1510,
+     "caseMaterial": "plastic (soft skin-like texture)",
+     "mount": "gasket",
+     "keycaps": "double-shot ABS, Cherry profile, 1.5 mm",
+     "kickstands": "3 / 6 deg",
+     "connectivity": [
+      "2.4 GHz",
+      "Bluetooth 5.0",
+      "USB-C wired"
+     ],
+     "layouts": [
+      "ANSI"
+     ],
+     "colours": [
+      "Eucalyptus",
+      "Mendozae",
+      "Bluebell",
+      "Retro",
+      "Latte"
+     ],
+     "source": "https://varmilo.com/products/minilo75"
+    },
+    {
+     "variant": "Minilo 65%",
+     "formFactor": "65",
+     "keyCount": 67,
+     "dimensionsMm": {
+      "width": 320,
+      "depth": 113,
+      "height": 33
+     },
+     "weightG": 1470,
+     "mount": "bottom mount",
+     "colours": [
+      "Eucalyptus",
+      "Mendozae",
+      "Bluebell",
+      "Latte"
+     ],
+     "source": "https://varmilo.com/products/minilo75"
+    },
+    {
+     "variant": "Muse65 HE",
+     "formFactor": "65",
+     "dimensionsMm": {
+      "width": 310,
+      "depth": 112,
+      "height": 19
+     },
+     "typingAngleDeg": 6.5,
+     "weightG": 1200,
+     "caseMaterial": "full CNC metal",
+     "plate": "aluminium",
+     "keycaps": "PBT, Cherry profile",
+     "switches": [
+      "TTC King of Magnetic RGB",
+      "Magnetic Jade Pro",
+      "Magnetic White"
+     ],
+     "layouts": [
+      "ANSI",
+      "ISO"
+     ],
+     "colours": [
+      "Ariel",
+      "Sakura",
+      "Summit"
+     ],
+     "source": "https://varmilo.com/products/muse65"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://varmilo.com/products/minilo75",
+     "what": "maker: model VXT, ANSI, 3400 mAh, size 325.8 x 143.5 x 37.4 mm, plastic soft-skin case, double-shot ABS Cherry-profile keycaps, gasket (75%) / bottom mount (65%), kickstands 3/6 deg; comparison: 65% 67 keys 320 x 113 x 33 mm 1.47 kg, 75% 81 keys 1.51 kg, themes"
+    },
+    {
+     "url": "https://varmilo.com/products/muse65",
+     "what": "maker: Muse65 HE, ANSI/ISO, full CNC metal case, PBT Cherry profile, aluminium plate, 31 x 11.2 x 1.9 cm, 6.5 deg, net 1.2 kg, themes Ariel/Sakura/Summit, magnetic switches"
+    }
+   ],
+   "notes": "Minilo 65% weight 1.47 kg is as Varmilo's comparison table prints it (heavy for a plastic 65%; recorded verbatim). Muse65 size 1.9 cm height is as stated (likely case height without keycaps; not said). Minilo98 Pro / Minilo75 Pro / Minilo75 HE not specced. Heights not said to include keycaps."
+  },
+  {
+   "id": "meletrix-zoom65",
+   "priority": 63,
+   "brand": "Meletrix",
+   "model": "Zoom65",
+   "variant": "Zoom65 V3 (kit, tri-mode, LCD module)",
+   "releaseYear": null,
+   "formFactor": "65",
+   "layouts": [
+    "ANSI"
+   ],
+   "nordicIso": {
+    "value": null,
+    "note": "Sold as a kit without keycaps; no source states ISO or Nordic.",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": 6.5,
+   "weightG": null,
+   "caseMaterial": "aluminium top and bottom case (electrostatic finish on most colours, e-coat on Klein Blue / Scarlet Red / E-White, anodised special editions)",
+   "mount": "7 mounting systems (hardware included)",
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [
+    "LCD module by default (knob, badge, one-key modules sold separately)",
+    "tail light option"
+   ],
+   "connectivity": [
+    "USB-C wired",
+    "Bluetooth",
+    "2.4 GHz"
+   ],
+   "colours": [
+    "Black",
+    "Cafe Brown",
+    "Klein Blue",
+    "Magenta",
+    "Milky Green",
+    "Milk Tea",
+    "Scarlet Red",
+    "SE Black",
+    "SE Lavender",
+    "SE White",
+    "Strawberry Ice Cream",
+    "White",
+    "Aquamarine",
+    "Peach Fuzz",
+    "Blush Pink"
+   ],
+   "sources": [
+    {
+     "url": "https://cannonkeys.com/products/zoom65-v3-keyboard",
+     "what": "authorised vendor spec: 65% layout, LCD module default, 6.5 deg typing angle, '2mm front height', 'Forehead height 22.33mm', aluminium top and bottom case, finishes, tri-mode, 7 mounting systems, case colours"
+    }
+   ],
+   "notes": "Kit: no keycaps or switches. CannonKeys states '2mm front height', evidently a typo, so heightFront is null; 'Forehead height 22.33mm' is not defined further (probably the rear height) and is not put in heightBack. No dimensions or weight found. Zoom65 V2/V2.5 (earlier) not specced. The Panda Edition bundles WS dye-sub PBT Cherry-profile caps."
+  },
+  {
+   "id": "wobkey-crush80",
+   "priority": 64,
+   "brand": "Wobkey",
+   "model": "Crush 80",
+   "variant": "Crush 80 Reboot Pro / Lite (and the earlier Beta)",
+   "releaseYear": null,
+   "formFactor": "tkl",
+   "layouts": [
+    "ANSI"
+   ],
+   "nordicIso": {
+    "value": null,
+    "note": "Reboot page: 'High PCB compatiblity (split space/stepped caps/iso layout)'; prebuilt sold with ANSI caps as photographed; no Nordic listing found.",
+    "source": "https://www.wobkey.com/products/crush-80-reboot"
+   },
+   "keyCount": 88,
+   "dimensionsMm": {
+    "width": 355,
+    "depth": 138,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 34
+   },
+   "typingAngleDeg": null,
+   "weightG": 2380,
+   "caseMaterial": "CNC 6063 aluminium",
+   "mount": "gasket mount (wiki); magnetic catch-ball quick-release top frame",
+   "keycaps": {
+    "profile": "Cherry",
+    "material": "PBT",
+    "legends": "double-shot"
+   },
+   "switches": [
+    "HMX Frost Linear (Lite)",
+    "Kailh Cocoa Linear (Pro)"
+   ],
+   "extras": [
+    "side RGB light (Pro)",
+    "electrocardiogram-pattern decoration with RGB",
+    "magnetic stainless-steel WOB badge",
+    "glittering back weight"
+   ],
+   "connectivity": [
+    "USB-C wired",
+    "2.4 GHz",
+    "Bluetooth 5.0"
+   ],
+   "colours": [
+    "Black",
+    "White",
+    "Navy",
+    "Silver",
+    "Warm Silver",
+    "Red",
+    "Blue",
+    "Pink",
+    "Purple",
+    "Yellow"
+   ],
+   "variants": [
+    {
+     "variant": "Crush 80 Beta",
+     "dimensionsMm": {
+      "width": 355,
+      "depth": 137,
+      "height": 40
+     },
+     "weightG": 2400,
+     "mount": "catch-ball mount",
+     "plates": [
+      "PP",
+      "FR4 (Pro)"
+     ],
+     "keycaps": {
+      "material": "PBT",
+      "legends": "double-shot"
+     },
+     "colours": [
+      "Lite-Black",
+      "Pro-Silver",
+      "Pro-Black",
+      "Pro-White",
+      "Pro-Blue",
+      "Pro-Purple"
+     ],
+     "source": "https://www.wobkey.com/products/crush80",
+     "notes": "Beta page: 'Dimensions: 35.5 x 13.7x 4 cm', 'Weight: 2.4KG'."
+    },
+    {
+     "variant": "Crush 80 Reboot Lite",
+     "colours": [
+      "Black",
+      "Silver"
+     ],
+     "source": "https://www.wobkey.com/products/crush-80-reboot-lite",
+     "notes": "Non-RGB version."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://wiki.wobkey.com/en/Products/Crush-80/Specs",
+     "what": "official wiki spec: 80%, 88 keys, 355 x 138 x 34 mm, 2.38 kg, CNC 6063 aluminium, PP/FR4 plate, gasket mount, typing angle written '7%', double-shot PBT Cherry-profile caps, switches, connectivity"
+    },
+    {
+     "url": "https://www.wobkey.com/products/crush-80-reboot",
+     "what": "Reboot Pro: colours, side RGB, ball-catch quick release, ISO-capable PCB"
+    },
+    {
+     "url": "https://www.wobkey.com/products/crush80",
+     "what": "Beta: 35.5 x 13.7 x 4 cm, 2.4 kg, catch-ball mount, double-shot PBT, ECG RGB decoration, badge"
+    },
+    {
+     "url": "https://www.wobkey.com/products/crush-80-reboot-lite",
+     "what": "Reboot Lite colours (Black, Silver), non-RGB"
+    }
+   ],
+   "notes": "Typing angle left null: the wiki writes '7%' (probably 7 degrees, but not stated). Size conflict: wiki 355 x 138 x 34 mm / 2.38 kg vs Beta page 35.5 x 13.7 x 4 cm / 2.4 kg; wiki values used. Height is an overall height; the sources do not say whether keycaps are included. Mount: wiki 'Gasket Mount', Beta page 'Catch-ball Mount' (quick-release top frame); both recorded."
+  },
+  {
+   "id": "keychron-q1-pro",
+   "priority": 65,
+   "brand": "Keychron",
+   "model": "Q1 Pro",
+   "variant": "Q1 Pro (fully assembled, knob); the Q1 Max is specced in keychron-q1",
+   "releaseYear": null,
+   "formFactor": "75",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "Q1 Pro page: 'The Q1 Pro ISO collection comes with fully assembled keyboards with UK, German, Nordic, Swiss, French, and Spanish layout'",
+    "source": "https://www.keychron.com/products/keychron-q1-pro-qmk-via-wireless-custom-mechanical-keyboard"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 327.5,
+    "depth": 145,
+    "heightFront": 22.6,
+    "heightBack": 35.8,
+    "height": null
+   },
+   "typingAngleDeg": 5.2,
+   "weightG": 1736,
+   "caseMaterial": "full CNC machined aluminium",
+   "mount": "double-gasket; PC plate",
+   "keycaps": {
+    "profile": "KSA",
+    "material": "PBT",
+    "legends": "double-shot, not shine-through"
+   },
+   "switches": [
+    "Keychron K Pro Red",
+    "Keychron K Pro Brown",
+    "Keychron K Pro Banana",
+    "barebone (hot-swappable)"
+   ],
+   "extras": [
+    "rotary knob (encoder)",
+    "south-facing RGB backlight"
+   ],
+   "connectivity": [
+    "Bluetooth (up to 3 devices)"
+   ],
+   "colours": [
+    "Carbon Black",
+    "Silver Grey",
+    "Shell White"
+   ],
+   "sources": [
+    {
+     "url": "https://www.keychron.com/products/keychron-q1-pro-qmk-via-wireless-custom-mechanical-keyboard",
+     "what": "official spec table: width 145 mm, length 327.5 mm, front height 22.6 mm and back height 35.8 mm (without keycaps), feet height 2.4 mm, angle 5.2 deg, weight 1736 g +/-10 g (fully assembled), full CNC machined aluminium, PC plate, KSA double-shot PBT, K Pro switches, gasket mount, Bluetooth up to 3 devices, colours (Shopify JSON), Nordic ISO statement"
+    }
+   ],
+   "notes": "Heights are case heights WITHOUT keycaps; feet height 2.4 mm. Fixed angle. Keychron labels the front-to-back size 'Width' (145 mm) and the long side 'Length' (327.5 mm); mapped to depth/width. Same case dimensions as the original Q1 (keychron.com/products/keychron-q1: 145 x 327.5 mm, 22.6 / 35.8 mm, 5.2 deg, 1825 g with steel plate). A 'Special Edition' type option exists (different keycap colours). Page read through a browser."
+  },
+  {
+   "id": "mode-designs",
+   "priority": 66,
+   "brand": "Mode Designs",
+   "model": "Envoy / Sonnet / Eighty / Loop",
+   "variant": "see variants",
+   "releaseYear": null,
+   "formFactor": "65 / 75 / tkl",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": null,
+    "note": "Kits sold without keycaps; Envoy plate 'supports both ANSI and ISO', Eighty plate sold in ANSI/ISO/ANSI Half. No Nordic listing found.",
+    "source": "https://modedesigns.com/products/envoy-plate"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": "aluminium",
+   "mount": "see variants",
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [
+    "USB-C wired"
+   ],
+   "colours": null,
+   "variants": [
+    {
+     "variant": "Sonnet (current, 75%)",
+     "formFactor": "75",
+     "dimensionsMm": {
+      "width": 315,
+      "depth": 143,
+      "heightFront": 19,
+      "heightBack": 24
+     },
+     "typingAngleDeg": 5.5,
+     "weightG": {
+      "assembledMin": 1814.4,
+      "assembledMax": 3401.9
+     },
+     "caseMaterial": "aluminium top (e-coated or anodized per edition), aluminium bottom, stainless-steel accent and internal weight",
+     "mount": "interchangeable mounting blocks (sold as Sonnet Mounting Blocks)",
+     "plates": [
+      "POM",
+      "aluminium",
+      "carbon fibre",
+      "copper"
+     ],
+     "switches": [
+      "80-83 MX-style (PCB)"
+     ],
+     "colours": [
+      "Black Sesame",
+      "Forest Mocha",
+      "Golden Beige",
+      "Studio Light",
+      "Steel Mushroom"
+     ],
+     "source": "https://modedesigns.com/products/sonnet",
+     "notes": "Assembled weight '4lbs-7.5lbs' converted exactly. Kit: keycaps, switches and stabilizers not included (optional Mode keycap sets Obscura, Lotus, Cacao, Monterey, Anthracite). Studio Light: top Soft White aluminium, media-blasted, e-coated; bottom Silver aluminium, media-blasted, anodized; accent stainless steel, polished."
+    },
+    {
+     "variant": "Envoy (65%)",
+     "formFactor": "65",
+     "layouts": [
+      "ANSI",
+      "ISO (plate; solder PCB for ISO enter, split backspace, split left shift)"
+     ],
+     "source": "https://modedesigns.com/products/envoy-pcb",
+     "notes": "Envoy itself is no longer sold; its 65% PCB 'is compatible with the Envoy, SixtyFive (2021 and 2024) and Encore'. A search snippet of Mode's (now 404) 'Anthracite Envoy prebuilt' page gave 1.24 kg and a white anodized aluminium chassis; not recorded as values."
+    },
+    {
+     "variant": "Eighty (TKL)",
+     "formFactor": "tkl",
+     "layouts": [
+      "ANSI",
+      "ISO",
+      "ANSI Half plate"
+     ],
+     "source": "https://modedesigns.com/products/eighty-plate",
+     "notes": "Discontinued; parts only. The Mode TKL PCB 'fits the Mode Eighty 2022 and the Mode Loop keyboards' (https://modedesigns.com/products/tkl-pcb)."
+    },
+    {
+     "variant": "Loop (TKL)",
+     "formFactor": "tkl",
+     "source": "https://modedesigns.com/products/tkl-pcb",
+     "notes": "Discontinued; parts only (weight, accent, ring, feet, mounting blocks). TKL per the TKL PCB page."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://modedesigns.com/products/sonnet",
+     "what": "Sonnet: 5.5 deg, front 19 mm, back 24 mm, 315 x 143 mm, assembled 4-7.5 lb, editions, finishes, kit contents"
+    },
+    {
+     "url": "https://modedesigns.com/products/envoy-pcb",
+     "what": "Envoy is 65% (PCB shared with SixtyFive and Encore)"
+    },
+    {
+     "url": "https://modedesigns.com/products/envoy-plate",
+     "what": "Envoy plate supports ANSI and ISO"
+    },
+    {
+     "url": "https://modedesigns.com/products/eighty-plate",
+     "what": "Eighty plate ANSI / ISO / ANSI Half"
+    },
+    {
+     "url": "https://modedesigns.com/products/tkl-pcb",
+     "what": "Mode TKL PCB fits Eighty 2022 and Loop"
+    }
+   ],
+   "notes": "Heights are case heights without keycaps (kits). Only the Sonnet is still sold with measurements; Envoy, Eighty and Loop specs were not found on fetchable pages."
+  },
+  {
+   "id": "asus-rog-falchion",
+   "priority": 67,
+   "brand": "ASUS ROG",
+   "model": "Falchion",
+   "variant": "ROG Falchion (original, Cherry MX)",
+   "releaseYear": null,
+   "formFactor": "65",
+   "layouts": [
+    "ANSI"
+   ],
+   "nordicIso": {
+    "value": null,
+    "note": "No Nordic Falchion listing found in the fetched pages or search results.",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 305,
+    "depth": 101,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 38.5
+   },
+   "typingAngleDeg": null,
+   "weightG": 520,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": "PBT",
+    "legends": "double-shot, translucent ROG script (material may vary by region)"
+   },
+   "switches": [
+    "Cherry MX RGB Red (45 g actuation)"
+   ],
+   "extras": [
+    "interactive touch panel on the left side",
+    "keyboard cover case",
+    "USB dongle"
+   ],
+   "connectivity": [
+    "RF 2.4 GHz wireless",
+    "USB wired (detachable braided cable)"
+   ],
+   "colours": [
+    "Black and Gray"
+   ],
+   "sources": [
+    {
+     "url": "https://rog.asus.com/keyboards/keyboards/compact/rog-falchion-model/spec/",
+     "what": "official spec: 65%, '305 X 101 X 38.5 mm (keyboard)', '520g (without cable)', Cherry MX RGB Red, 45 g, colour 'Black and Gray', contents incl. cover case and USB dongle"
+    },
+    {
+     "url": "https://rog.asus.com/keyboards/keyboards/compact/rog-falchion-model/",
+     "what": "feature page: 'ROG PBT doubleshot keycaps (keycap material may vary by region)', translucent double-shot keycaps, interactive touch panel, up to 450 hours battery"
+    }
+   ],
+   "notes": "38.5 mm is overall keyboard height as ASUS states it (not stated whether incl. keycaps). Successors (Falchion NX, Falchion Ace, Ace HFX, Ace 75 HE, RX Low Profile) not specced; the feature page also carries Falchion NX text."
+  },
+  {
+   "id": "drop-ctrl-alt-shift",
+   "priority": 68,
+   "brand": "Drop",
+   "model": "CTRL / ALT / SHIFT",
+   "variant": "see variants (V2, 2024-2025)",
+   "releaseYear": null,
+   "formFactor": "tkl / 65 / 1800",
+   "layouts": [
+    "ANSI"
+   ],
+   "nordicIso": {
+    "value": null,
+    "note": "The archived V2 pages list one layout per board (CTRL 87 keys, ALT 67 keys, SHIFT 99 keys) and no layout option; no source states an ISO or Nordic version.",
+    "source": "http://web.archive.org/web/20240614133559/https://drop.com/buy/drop-ctrl-v2-mechanical-keyboard/details"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": "anodized, CNC-machined aluminium",
+   "mount": null,
+   "keycaps": {
+    "profile": "OEM",
+    "material": "PBT",
+    "legends": "double-shot, shine-through"
+   },
+   "switches": [
+    "Gateron Yellow KS3 (linear)",
+    "Drop Holy Panda X Clear (tactile)",
+    "hot-swappable 3- and 5-pin MX sockets"
+   ],
+   "extras": [
+    "per-key RGB and RGB light ring",
+    "dual USB-C ports"
+   ],
+   "connectivity": [
+    "USB-C wired"
+   ],
+   "colours": [
+    "Black",
+    "Space Gray"
+   ],
+   "variants": [
+    {
+     "variant": "CTRL V2 (TKL)",
+     "formFactor": "tkl",
+     "keyCount": 87,
+     "dimensionsMm": {
+      "width": 368.3,
+      "depth": 139.4,
+      "height": null
+     },
+     "weightG": 1084,
+     "source": "http://web.archive.org/web/20240614133559/https://drop.com/buy/drop-ctrl-v2-mechanical-keyboard/details",
+     "notes": "Page: 'Dimensions with OEM keycaps: 14.50 x 5.49 x 1.20 in (36.83 x 13.95 x 3.32 cm)'. Width/depth converted from inches. HEIGHT CONFLICT: 1.20 in = 30.5 mm but the page's metric says 3.32 cm; left null. Weight as stated, 38.24 oz (1,084 g)."
+    },
+    {
+     "variant": "ALT V2 (65%)",
+     "formFactor": "65",
+     "keyCount": 67,
+     "dimensionsMm": {
+      "width": 321.6,
+      "depth": 112.0,
+      "height": null
+     },
+     "weightG": 750,
+     "source": "http://web.archive.org/web/20240619020416/https://drop.com/buy/drop-alt-v2-mechanical-keyboard/details",
+     "notes": "Page: 'Dimensions with OEM keycaps: 12.66 x 4.41 x 1.20 in (32.15 x 11.20 x 3.32 cm)'. HEIGHT CONFLICT as for the CTRL (30.5 mm vs 3.32 cm); left null. Weight 26.46 oz (750 g)."
+    },
+    {
+     "variant": "SHIFT V2 (compact 1800)",
+     "formFactor": "96",
+     "keyCount": 99,
+     "dimensionsMm": {
+      "width": 387.4,
+      "depth": 139.4,
+      "height": null
+     },
+     "weightG": 1117,
+     "source": "http://web.archive.org/web/20250706135446/https://drop.com/buy/drop-shift-v2-mechanical-keyboard/details",
+     "notes": "Page: 'Dimensions with OEM keycaps: 15.25 x 5.49 x 1.74 in (38.74 x 13.98 x 3.32 cm)'. HEIGHT CONFLICT: 1.74 in = 44.2 mm vs 3.32 cm; left null. Depth: 5.49 in = 139.4 mm, page metric 13.98 cm. Weight 39.40 oz (1,117 g)."
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://web.archive.org/web/20240614133559/https://drop.com/buy/drop-ctrl-v2-mechanical-keyboard/details",
+     "what": "archived Drop CTRL V2 spec list: TKL 87 keys, anodized CNC aluminium case, foams, OEM profile doubleshot PBT shine-through caps, switches, hot-swap, RGB and ring, dual USB-C, 14.50 x 5.49 x 1.20 in with OEM keycaps, 1,084 g, case colours Black / Space Gray"
+    },
+    {
+     "url": "http://web.archive.org/web/20240619020416/https://drop.com/buy/drop-alt-v2-mechanical-keyboard/details",
+     "what": "archived Drop ALT V2 spec list: 65% 67 keys, same build, 12.66 x 4.41 x 1.20 in, 750 g, Black / Space Gray"
+    },
+    {
+     "url": "http://web.archive.org/web/20250706135446/https://drop.com/buy/drop-shift-v2-mechanical-keyboard/details",
+     "what": "archived Drop SHIFT V2 spec list: compact 1800 99 keys, same build, 15.25 x 5.49 x 1.74 in, 1,117 g, Black / Space Gray"
+    }
+   ],
+   "notes": "drop.com product pages now redirect to a Corsair landing page (fetched 2026-10-30); values are from Wayback Machine snapshots of the V2 pages. Dimensions include OEM keycaps. V1 boards (2018, low-profile and high-profile cases) not specced: a search summary gave CTRL V1 14.5 x 5.5 x 1.4 in / 964 g and CTRL High Profile 14.5 x 5.5 x 1.75 in / 1.9 kg, not recorded as values because the pages were not fetched. Mount not stated."
+  },
+  {
+   "id": "sofle",
+   "priority": 69,
+   "brand": "Josef Adamcik (open source)",
+   "model": "Sofle",
+   "variant": "Sofle v2 / Sofle RGB (MX); Sofle Choc and Sofle Pico in variants",
+   "releaseYear": null,
+   "formFactor": "split",
+   "layouts": [
+    "split, column-staggered 6x4 + 5 thumb keys per half, with encoder"
+   ],
+   "nordicIso": {
+    "value": false,
+    "note": "Columnar split; no ISO.",
+    "source": null
+   },
+   "keyCount": {
+    "perHalf": "6x4 + 5 (= 29)",
+    "total": "58 (derived from stated 6x4+5 per half)"
+   },
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": [
+    "Cherry MX compatible (v1, v2, RGB, Pico)",
+    "Kailh Choc low-profile (v1, Sofle Choc)"
+   ],
+   "extras": [
+    "rotary encoder (one per half)",
+    "OLED display",
+    "per-key RGB (Sofle RGB, Choc, Pico)"
+   ],
+   "connectivity": [
+    "USB wired; halves joined by TRRS cable (RJ12 mod exists)"
+   ],
+   "colours": null,
+   "variants": [
+    {
+     "variant": "Sofle v2",
+     "switches": "MX (Choc support dropped in v2)",
+     "notes": "Changes column stagger and bottom-row position from v1.",
+     "source": "https://josefadamcik.github.io/SofleKeyboard/"
+    },
+    {
+     "variant": "Sofle RGB",
+     "extras": [
+      "up to 36 RGB LEDs per side",
+      "OLED"
+     ],
+     "notes": "Copy of v2 with RGB; Keyhive sells an incompatible fork.",
+     "source": "https://josefadamcik.github.io/SofleKeyboard/"
+    },
+    {
+     "variant": "Sofle Choc",
+     "switches": "Kailh Choc, hot-swap",
+     "dimensionsMm": {
+      "heightDesktopToKeycapTop": 15
+     },
+     "extras": [
+      "per-key RGB"
+     ],
+     "source": "https://josefadamcik.github.io/SofleKeyboard/"
+    },
+    {
+     "variant": "Sofle Pico",
+     "switches": "MX hot-swap (no Choc)",
+     "extras": [
+      "per-key RGB",
+      "64x128 OLED",
+      "RP2040 Pico",
+      "tenting puck mounting holes"
+     ],
+     "source": "https://josefadamcik.github.io/SofleKeyboard/"
+    },
+    {
+     "variant": "Mechboards Sofle Pre-Build (assembled vendor product)",
+     "switches": "MX (Gateron G Pro 3.0) or Choc v1 options",
+     "caseMaterial": "3D printed case",
+     "keycaps": {
+      "legends": "shinethrough"
+     },
+     "extras": [
+      "underglow",
+      "per-key RGB"
+     ],
+     "connectivity": [
+      "USB-C"
+     ],
+     "source": "https://mechboards.co.uk/products/sofle-kit-pre-build"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/josefadamcik/SofleKeyboard",
+     "what": "README: 'Sofle is 6x4+5 keys column-staggered split keyboard with encoder support', based on Lily58, Corne and Helix; contributors of RGB, soldered and Pico versions"
+    },
+    {
+     "url": "https://josefadamcik.github.io/SofleKeyboard/",
+     "what": "official docs: versions v1, v2, RGB (36 LEDs per side), Choc ('thin, 15mm from desktop to top of keycaps'), Pico; MIT hardware licence"
+    },
+    {
+     "url": "https://mechboards.co.uk/products/sofle-kit-pre-build",
+     "what": "vendor pre-build: MX or Choc switches, underglow, per-key RGB, 3D printed case, shinethrough keycaps"
+    }
+   ],
+   "notes": "THIN: open-source PCB design; no official overall dimensions or weight (depends on case/plate). The 15 mm height is for the Sofle Choc only and includes keycaps (desktop to top of keycaps). Total 58 is arithmetic from the stated 6x4+5 per half; QMK's LAYOUT lists 60 positions; the fetched sources do not explain the two extra (likely the encoder positions, unconfirmed)."
+  },
+  {
+   "id": "keychron-q1-he",
+   "priority": 70,
+   "brand": "Keychron",
+   "model": "Q1 HE",
+   "variant": "Q1 HE (fully assembled, knob)",
+   "releaseYear": null,
+   "formFactor": "75",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "Q1 HE ISO collection product lists the layout option 'Nordic ISO' (with DE ISO, UK ISO, Swiss ISO).",
+    "source": "https://www.keychron.com/products/keychron-q1-he-qmk-wireless-custom-keyboard-iso-layout-collection"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 327.5,
+    "depth": 145,
+    "heightFront": 22.6,
+    "heightBack": 35.8,
+    "height": null
+   },
+   "typingAngleDeg": 5.2,
+   "weightG": 1735,
+   "caseMaterial": "aluminium",
+   "mount": "gasket; aluminium plate",
+   "keycaps": {
+    "profile": "OSA",
+    "material": null,
+    "legends": "double-shot, not shine-through"
+   },
+   "switches": [
+    "Gateron Double-Rail Magnetic Nebula (Hall effect, hot-swappable)",
+    "barebone"
+   ],
+   "extras": [
+    "rotary knob (encoder)",
+    "rapid trigger",
+    "adjustable actuation points",
+    "south-facing RGB backlight"
+   ],
+   "connectivity": [
+    "2.4 GHz",
+    "Bluetooth (up to 3 devices)",
+    "USB-C wired"
+   ],
+   "colours": [
+    "Carbon Black",
+    "Shell White"
+   ],
+   "sources": [
+    {
+     "url": "https://www.keychron.com/products/keychron-q1-he-qmk-wireless-custom-keyboard",
+     "what": "official spec table: width 145 mm, length 327.5 mm, front height 22.6 mm and back height 35.8 mm (without keycaps), feet height 2.4 mm, angle 5.2 deg, weight 1735 g +/-10 g (fully assembled), aluminium body and plate, gasket mount, OSA double-shot keycaps not shine-through, Gateron Nebula magnetic switches, rapid trigger, 2.4 GHz / Bluetooth / wired, colours (Shopify JSON)"
+    },
+    {
+     "url": "https://www.keychron.com/products/keychron-q1-he-qmk-wireless-custom-keyboard-iso-layout-collection",
+     "what": "ISO collection layout options: DE, UK, Nordic, Swiss ISO"
+    }
+   ],
+   "notes": "Heights are case heights WITHOUT keycaps; feet 2.4 mm. Keychron's 'Width' (145) is front-to-back, mapped to depth. Keycap material not stated in the fetched key specs (left null). The Nordic ISO evidence is the ISO collection's Shopify product options, read through a browser. Q1 HE 8K not specced."
+  },
+  {
+   "id": "wooting-two-he",
+   "priority": 71,
+   "brand": "Wooting",
+   "model": "Two HE",
+   "variant": "Wooting Two HE (Lekker, ANSI/ISO); original Wooting Two (Flaretech) in variants",
+   "releaseYear": null,
+   "formFactor": "100",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "The Two HE ISO variant (SKUs WK2-ISO-L60-102 / WK2-ISO-L60-101) lists keyboardLanguageChoices United Kingdom, German, Nordic, French, Spanish in the page data.",
+    "source": "https://wooting.io/wooting-two-he"
+   },
+   "keyCount": {
+    "ANSI": 108,
+    "ISO": 109
+   },
+   "dimensionsMm": {
+    "width": 460,
+    "depth": 150,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 39
+   },
+   "typingAngleDeg": [
+    4,
+    10
+   ],
+   "weightG": 950,
+   "caseMaterial": "ABS top and bottom case",
+   "mount": "steel switch plate",
+   "keycaps": {
+    "profile": null,
+    "material": "PBT",
+    "legends": "double-shot, shine-through (ISO-Blank variant ships without keycaps)"
+   },
+   "switches": [
+    "Lekker Linear60 (Hall effect, analog), hot-swappable with other Lekker switches"
+   ],
+   "extras": [
+    "per-key RGB",
+    "A1/A2/A3/Mode keys above the numpad"
+   ],
+   "connectivity": [
+    "detachable USB-A to USB-C"
+   ],
+   "colours": [
+    "Black"
+   ],
+   "variants": [
+    {
+     "variant": "Wooting Two (Flaretech, discontinued)",
+     "formFactor": "100",
+     "keyCount": {
+      "ANSI": "108/109"
+     },
+     "dimensionsMm": {
+      "width": 457.2,
+      "depth": 152.4,
+      "height": 38.1
+     },
+     "weightG": 950,
+     "keycaps": {
+      "material": "ABS",
+      "legends": "laser-etched, backlit"
+     },
+     "switches": [
+      "Flaretech optical (Linear55 red, Linear80 black, Clicky55 blue)"
+     ],
+     "source": "https://checkout-na.wooting.io/products/wooting-two.js",
+     "notes": "Official: 18 x 6 x 1.5 in (457.2 x 152.4 x 38.1 mm), height from table to the highest keycap; weight 950 g. Store lists ANSI - United States only."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://checkout-row-apac.wooting.io/products/wooting-two-he-full-size-analog-keyboard-1.js",
+     "what": "official store spec: 100% 108/109 keys, double-shot PBT shine-through keycaps, 460 x 150 x 39 mm (height to top of F-row keycap), 950 g, Lekker Linear60, USB-A to USB-C; ANSI and ISO variants"
+    },
+    {
+     "url": "https://help.wooting.io/article/151-wooting-60he-vs-two-he",
+     "what": "official help: 108 ANSI / 109 ISO keys, angle 4 deg standard / 10 deg with feet, ABS bottom and top case, steel plate, 950 g, 46 x 15 x 3.9 cm"
+    },
+    {
+     "url": "https://wooting.io/wooting-two-he",
+     "what": "page data: ISO keycap language choices incl. Nordic"
+    },
+    {
+     "url": "https://checkout-na.wooting.io/products/wooting-two.js",
+     "what": "original Wooting Two: 18 x 6 x 1.5 in, 950 g, ABS laser backlight keycaps, Flaretech"
+    }
+   ],
+   "notes": "Height 39 mm includes keycaps (measured to the highest F-row keycap). RTINGS lists 1.004 kg and 4.5/10.5 deg incline (per search summary only, not fetched). Help article rounds to 46 x 15 x 3.9 cm."
+  },
+  {
+   "id": "wooting-one",
+   "priority": 72,
+   "brand": "Wooting",
+   "model": "One",
+   "variant": "Wooting One (Flaretech, ANSI US)",
+   "releaseYear": null,
+   "formFactor": "tkl",
+   "layouts": [
+    "ANSI"
+   ],
+   "nordicIso": {
+    "value": false,
+    "note": "The official store lists the Language Layout option as 'ANSI - United States' only.",
+    "source": "https://checkout-na.wooting.io/products/wooting-one.js"
+   },
+   "keyCount": {
+    "ANSI": "87/88 (as stated)"
+   },
+   "dimensionsMm": {
+    "width": 368.3,
+    "depth": 160.0,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 40.6
+   },
+   "typingAngleDeg": null,
+   "weightG": 800,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": "ABS",
+    "legends": "laser-etched, backlit"
+   },
+   "switches": [
+    "Flaretech optical (Linear55 red, Clicky55 blue; Linear80 black listed in the compare table), hot-swap"
+   ],
+   "extras": [
+    "per-key RGB",
+    "Mode key in place of Scroll Lock"
+   ],
+   "connectivity": [
+    "detachable USB-A to Micro-USB"
+   ],
+   "colours": [
+    "Black"
+   ],
+   "sources": [
+    {
+     "url": "https://checkout-na.wooting.io/products/wooting-one.js",
+     "what": "official store spec: 80% TKL 87/88 keys, ABS laser backlight keycaps, 14.5 x 6.3 x 1.6 in (368.3 x 160.0 x 40.6 mm, height from table to highest keycap), ~800 g, Flaretech optical, Micro-USB, ANSI US only"
+    }
+   ],
+   "notes": "Height includes keycaps. Weight is '~800g' (approximate as stated). Search summaries cite Tom's Hardware 369 x 161 x 41 mm / 800 g and Deskthority 758 g (not fetched). Discontinued; the store page is the old Shopify listing."
+  },
+  {
+   "id": "akko",
+   "priority": 73,
+   "brand": "Akko",
+   "model": "5075 / 3068 / 3098",
+   "variant": "see variants",
+   "releaseYear": null,
+   "formFactor": "75 / 65 / 96",
+   "layouts": [
+    "ANSI",
+    "ISO"
+   ],
+   "nordicIso": {
+    "value": true,
+    "note": "Akko EU store sells 'Black & Gold 3068B Plus ISO Nordic' (SKU 103-3068F-029) and the '5075B Plus ISO' whose layout option is 'ISO-DE/UK/Nordic' ('Comes with ISO-DE pre-build keyboard, ISO-Nordic and ISO-UK extra keycaps').",
+    "source": "https://akkogear.eu/products/black-gold-3068b-plus-iso-nordic-mechanical-keyboard"
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": "PBT",
+    "legends": "double-shot"
+   },
+   "switches": [
+    "Akko V3 Cream Yellow / Blue Pro, CS Jelly Pink, Piano Pro, Creamy Cyan (by edition), 5-pin hot-swap"
+   ],
+   "extras": [
+    "RGB backlight"
+   ],
+   "connectivity": [
+    "USB-C wired",
+    "Bluetooth 5.0",
+    "2.4 GHz (B Plus models); 3098S / 3068 wired or BT editions exist"
+   ],
+   "colours": null,
+   "variants": [
+    {
+     "variant": "5075B Plus",
+     "formFactor": "75",
+     "keyCount": {
+      "ANSI/ISO": 83
+     },
+     "dimensionsMm": {
+      "width": 335,
+      "depth": 146,
+      "height": 42
+     },
+     "weightG": 1500,
+     "caseMaterial": "ABS frame",
+     "mount": "gasket",
+     "keycaps": {
+      "profile": "ASA",
+      "material": "PBT",
+      "legends": "double-shot, not side-printed"
+     },
+     "colours": [
+      "Black & Silver",
+      "Black on White",
+      "Dracula Castle",
+      "Blue on White (and many themed editions)"
+     ],
+     "source": "https://akkogear.de/en/pages/spec-5075b-en",
+     "notes": "Spec page: 335*146*42 mm, 'Approximately 1.5kg', PBT, ASA, Double Shot. akkogear.eu ISO listing: gasket mount, 83 keys, PBT keycaps + ABS frame, knob. Some editions use OEM side-printed caps (Horizon) or Cherry profile (ISO-DE/FR), per search summary only."
+    },
+    {
+     "variant": "3068B Plus",
+     "formFactor": "65",
+     "typingAngleDeg": [
+      5,
+      7.5,
+      11
+     ],
+     "keycaps": {
+      "profile": "Cherry",
+      "material": "PBT",
+      "legends": "double-shot"
+     },
+     "colours": [
+      "Black & Gold",
+      "Blue on White"
+     ],
+     "source": "https://akkogear.eu/products/black-gold-3068b-plus-iso-nordic-mechanical-keyboard",
+     "notes": "Three-level tilt stand 5, 7.5 and 11 deg; Cherry profile double-shot PBT; ISO-DE / Nordic / UK. No dimensions or weight found."
+    },
+    {
+     "variant": "3098B Plus / 3098S",
+     "formFactor": "96",
+     "keycaps": {
+      "profile": "Cherry",
+      "material": "PBT",
+      "legends": "double-shot"
+     },
+     "colours": [
+      "Matcha Red Bean",
+      "Dracula Castle",
+      "World Tour London",
+      "Ocean Star",
+      "Neon",
+      "9009 Retro"
+     ],
+     "source": "https://akkogear.eu/products/matcha-red-bean-3098b-plus-mechanical-keyboard.js",
+     "notes": "3098B Plus tri-mode with 3000 mAh battery, 3098S wired; 5-pin hot-swap south-facing; Cherry profile double-shot PBT. No dimensions or weight found."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://akkogear.de/en/pages/spec-5075b-en",
+     "what": "5075B Plus spec: 335*146*42 mm, approx. 1.5 kg, PBT, ASA profile, double shot"
+    },
+    {
+     "url": "https://akkogear.eu/products/5075b-plus-iso-keyboard.js",
+     "what": "5075B Plus ISO: gasket mount, 75%, 83 keys, PBT keycaps + ABS frame, layout ISO-DE/UK/Nordic, themes Black & Silver / Black on White"
+    },
+    {
+     "url": "https://akkogear.eu/products/black-gold-3068b-plus-iso-nordic-mechanical-keyboard",
+     "what": "3068B Plus ISO Nordic listing: tilt 5 / 7.5 / 11 deg, Cherry profile double-shot PBT, ISO-DE/Nordic/UK"
+    },
+    {
+     "url": "https://akkogear.eu/products/matcha-red-bean-3098b-plus-mechanical-keyboard.js",
+     "what": "3098B Plus / 3098S: Cherry profile double-shot PBT, 3000 mAh, hot-swap"
+    }
+   ],
+   "notes": "Family entry; Akko sells dozens of themed editions per size. 5075B height 42 mm is overall as stated (keycaps not said). Sources are Akko's own EU stores (akkogear.eu, akkogear.de); en.akkogear.com was not used."
+  },
+  {
+   "id": "gdk-tk1",
+   "priority": 74,
+   "brand": "GDK",
+   "model": "TK1",
+   "variant": null,
+   "releaseYear": null,
+   "formFactor": "tkl",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "Board not identified.",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": null,
+   "colours": null,
+   "sources": [],
+   "notes": "Identity not established. Three web searches ('GDK TK1', 'Mode TK1', 'TK1 TKL') found no product of that name; nearest hits were the Mode Loop TKL (Mode Designs) and a 'GDK Lab DK1' (copper-case 80% board, seen only on a keeb-finder comparison page). Mode's own catalogue (modedesigns.com/products.json, 73 products) has no TK1. The study row may mean the Mode Loop TKL or the GDK Lab DK1; formFactor 'tkl' is only from the study row."
   }
  ]
 }

@@ -1,0 +1,40 @@
+{
+  "id": "steelseries-6gv2-wood",
+  "corners": [
+    [
+      0.032,
+      0.365
+    ],
+    [
+      0.982,
+      0.357
+    ],
+    [
+      0.986,
+      0.74
+    ],
+    [
+      0.031,
+      0.749
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#17181a",
+      "alphaCap": "#222426",
+      "alphaLegend": "#d8d4b8",
+      "modifierCap": "#222426",
+      "accentCap": null
+    }
+  },
+  "notes": "SteelSeries 6Gv2 full-size, black, with the SteelSeries logo and lock lights at the top right; a tall Enter (ISO-style, the blank key above it on the Q row) but a US-style set of English legends (Backspace, Insert, Home); the left shift is neither short ISO nor 2.25u, so the layout is only closest to qmk:fullsize_iso, not key for key, and the standard iso is a judgement. Language null: no printed character separates en-US from en-GB (the key with the pound sign is not visible). The photo is heavily colour-graded yellow-green (vignette, a stamp bottom right), so the legends read yellow-cream while the print is white-ish. Straight top view, almost square-on; the long cable above is not part of the board. Keys in a raised body: framed. Cherry MX-type switches are the product (not seen); oem profile is a look.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

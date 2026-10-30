@@ -1,0 +1,40 @@
+{
+  "id": "ducky-9087-white-keys-desk",
+  "corners": [
+    [
+      0.128,
+      0.22
+    ],
+    [
+      0.984,
+      0.356
+    ],
+    [
+      0.942,
+      0.945
+    ],
+    [
+      0.01,
+      0.723
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#141415",
+      "alphaCap": "#ebebec",
+      "alphaLegend": "#ebebec",
+      "modifierCap": "#ebebec",
+      "accentCap": null
+    }
+  },
+  "notes": "Ducky DK9087 TKL (87 keys), ANSI shapes (wide Enter, 1.5u backslash), with plain white blank caps on a black case, on a glass desk with anime figurines behind it; seen from the front-left at about 20 degrees (F row along the upper edge). No printed legends, so language is null and the legend colour is set to the cap colour. Quad is the case top (the back edge behind the caps, the front corners on the top edge of the thin front slope). Cherry MX-type switches are the product (not seen); oem profile is a look. Keys sit in the recessed black deck: framed. A small blue light on two caps is a reflection. Reflections in the glass desk are not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

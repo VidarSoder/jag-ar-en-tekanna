@@ -34,7 +34,7 @@ sys.path.insert(0, str(HERE.parent / "reader"))
 from building.from_description import PRODUCTS, expand, to_ref  # noqa: E402
 from building.glb import to_gl, to_glb  # noqa: E402
 from building.model import build  # noqa: E402
-from vocab import COLOURS, MECHANISM, VOCAB, size_of, standard_of  # noqa: E402
+from vocab import COLOURS, LOOKS, MECHANISM, VOCAB, model_name, size_of, standard_of  # noqa: E402
 
 OUT = HERE.parent / "data" / "synth"
 SCHEMA = Draft202012Validator(json.loads((PART / "description" / "keyboard-1.schema.json").read_text()), format_checker=FormatChecker())
@@ -93,6 +93,22 @@ def colourway(rand):
     return {"alphaCap": alpha, "alphaLegend": legend, "modifierCap": mod, "modifierLegend": legend, "accentCap": accent, "case": case}
 
 
+# The study's named boards as they come from the factory (catalog/looks.json): a share of the
+# synthetic boards is one of them, so the reader learns them by name. Each board a row has, with
+# its row's name, when its layout is one the builder has.
+NAMED = [(model_name(m["studyRow"]), b) for m in LOOKS for b in m["boards"]
+         if b["layout"].get("ref") in VOCAB["ref"] and b.get("colourways")]
+NAMED_SHARE = 0.35
+# A look's cap profile -> the name the reader says for it (the builder draws the profile itself).
+PROFILE_SAID = {"ksa": "sa", "asa": "sa", "osa": "oem", "dcs": "cherry", "topre": "oem", "ibm-cylindrical": "oem"}
+# A look's build -> how it is drawn and described (choc boards: drawn, but not one of the reader's builds).
+BUILDS = {"choc-v1-plate-pcb": ("kailh-choc-v1", None)}
+
+
+def jitter(rand, hex_colour, by=0.035):
+    return hexof([min(1, max(0, int(hex_colour[i:i + 2], 16) / 255 + rand.uniform(-by, by))) for i in (1, 3, 5)])
+
+
 def bezel(rand, floating):
     """The border round the keys: thin on a floating board, wider at the back on many framed ones."""
     side = rand.uniform(0.5, 4) if floating else rand.uniform(4, 16)
@@ -106,6 +122,9 @@ def describe(seed):
     refs = VOCAB["ref"]
     standard_refs = [r for r in refs if r.startswith("qmk:") and r != "qmk:split_3x5_2"]
     ref = rand.choice(standard_refs) if rand.random() < 0.8 else rand.choice([r for r in refs if r not in standard_refs])
+    named, look = rand.choice(NAMED) if rand.random() < NAMED_SHARE else ("none", None)
+    if look:                                                  # a named board: its layout, sometimes its ISO version
+        ref = look["layout"]["isoRef"] if look["layout"].get("isoRef") in refs and rand.random() < 0.4 else look["layout"]["ref"]
     std = standard_of(ref)
     product = ref in PRODUCTS
     if std == "iso":
@@ -116,6 +135,14 @@ def describe(seed):
         lang = "en-US"
     c = colourway(rand)
     profile = rand.choices(list(PROFILE_WEIGHT), list(PROFILE_WEIGHT.values()))[0]
+    if look:                                                  # its stock caps and colours
+        if look["keycaps"].get("profile") not in (None, "other", "unknown"):
+            profile = look["keycaps"]["profile"]
+        stock = rand.choice(look["colourways"])
+        for k in ("case", "alphaCap", "alphaLegend", "modifierCap", "modifierLegend", "accentCap"):
+            if stock.get(k):
+                c[k] = jitter(rand, stock[k])
+        c["modifierLegend"] = c.get("modifierLegend") or c["alphaLegend"]
     if product and PRODUCTS[ref]["pitchMm"] < 16:            # a phone's or a pocket board's small keys: flat caps
         profile = "chiclet"
     low = profile in ("low-profile", "chiclet")
@@ -123,8 +150,19 @@ def describe(seed):
         rand.choices(["mx-plate-pcb", "rubber-dome-membrane"], [3, 1])[0]
     floating = rand.random() < (0.55 if build_kind == "mx-plate-pcb" else 0.15)
     finish = rand.choices(["matte", "glossy", "brushed"], [5, 1, 2])[0]
+    mechanism = MECHANISM.get(build_kind)
+    if look:
+        drawn = look["build"].get("drawAs")
+        if drawn in VOCAB["build"]:
+            build_kind, mechanism = drawn, MECHANISM[drawn]
+        elif drawn in BUILDS:
+            build_kind, mechanism = drawn, BUILDS[drawn][0]
+        if look["case"].get("keyExposure"):
+            floating = look["case"]["keyExposure"] == "floating"
+        if look["case"].get("finish") in ("matte", "glossy", "brushed", "anodised"):
+            finish = look["case"]["finish"]
     front = rand.uniform(8, 14) if low else rand.uniform(14, 24)
-    case = {"colour": c["case"], "finish": finish, "material": "aluminium" if finish == "brushed" else "plastic",
+    case = {"colour": c["case"], "finish": finish, "material": "aluminium" if finish in ("brushed", "anodised") else "plastic",
             "keyExposure": "floating" if floating else "framed",
             "heightMm": {"front": round(front, 1), "back": round(front + rand.uniform(0, 12), 1)},
             "bezelMm": bezel(rand, floating),
@@ -138,15 +176,18 @@ def describe(seed):
           "keycaps": {"profile": profile, "legends": {"language": lang},
                       "colourway": {"alpha": {"cap": c["alphaCap"], "legend": c["alphaLegend"]},
                                     "modifier": {"cap": c["modifierCap"], "legend": c["modifierLegend"]}}},
-          "internals": {"mechanism": MECHANISM[build_kind], "resolution": {"step": "description", "build": build_kind}},
+          "internals": {"mechanism": mechanism, "resolution": {"step": "description", "build": build_kind}},
           "case": case, "keys": []}
     if ref in SPLIT:                                          # how the halves sit: as the layout draws them
         kb["split"] = {"gapMm": None}
     full, _ = expand(kb)
     keys = full["keys"]
     accents = []
-    if rand.random() < 0.5:                                  # Esc, Enter, the space bar or the arrows in an accent colour
-        names = rand.choice([["esc"], ["esc", "enter"], ["enter"], ["space"], ["up", "down", "left", "right"]])
+    if look:                                                  # a named board's accents are its stock ones
+        names = stock.get("accentKeys") if stock.get("accentCap") else []
+    else:                                                     # Esc, Enter, the space bar or the arrows in an accent colour
+        names = rand.choice([["esc"], ["esc", "enter"], ["enter"], ["space"], ["up", "down", "left", "right"]]) if rand.random() < 0.5 else []
+    if names:
         for k in keys:
             main = ((k.get("legend") or {}).get("main") or "").lower()
             if (k.get("id") in names) or main in names:
@@ -176,8 +217,9 @@ def describe(seed):
     if errors:
         raise ValueError(f"seed {seed}: not keyboard/1: {errors[:3]}")
     labels = {"ref": VOCAB["ref"].index(ref), "language": VOCAB["language"].index(lang), "standard": VOCAB["standard"].index(std),
-              "size": VOCAB["size"].index(kb["form"]["size"]), "profile": VOCAB["profile"].index(profile),
-              "build": VOCAB["build"].index(build_kind), "exposure": VOCAB["exposure"].index(case["keyExposure"]),
+              "size": VOCAB["size"].index(kb["form"]["size"]),
+              "profile": VOCAB["profile"].index(PROFILE_SAID.get(profile, profile)), "model": VOCAB["model"].index(named),
+              **({"build": VOCAB["build"].index(build_kind)} if build_kind in VOCAB["build"] else {}), "exposure": VOCAB["exposure"].index(case["keyExposure"]),
               "split": int(ref in SPLIT),
               "colours": {k: c[k] for k in COLOURS}, "accent": bool(accents)}
     return kb, labels

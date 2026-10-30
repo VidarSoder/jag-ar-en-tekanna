@@ -15,6 +15,14 @@ LIBRARY = PART / "description" / "layouts"
 # Every key array the builder has: the standard layouts, then the product layouts.
 LAYOUTS = list(json.loads((LIBRARY / "layouts.json").read_text())["layouts"])
 PRODUCTS = list(json.loads((LIBRARY / "products.json").read_text())["layouts"])
+# The boards the owner's study names (catalog/looks.json, one per study row, in the study's order).
+LOOKS = json.loads((PART / "catalog" / "looks.json").read_text())["models"]
+
+
+def model_name(row):
+    """A study row's name as the reader says it: 'Filco Majestouch' -> 'filco-majestouch'."""
+    return "-".join("".join(c if c.isalnum() else " " for c in row.lower()).split())
+
 
 VOCAB = {
     "ref": LAYOUTS + PRODUCTS,
@@ -25,6 +33,7 @@ VOCAB = {
     "build": ["mx-plate-pcb", "rubber-dome-membrane", "scissor-membrane"],
     "exposure": ["framed", "floating"],
     "split": ["unibody", "split"],
+    "model": ["none"] + [model_name(m["studyRow"]) for m in LOOKS],   # which named board, or none of them
 }
 # The colours read (sRGB, 0-1): the plastic's own colour, not the photo's pixel.
 COLOURS = ["case", "alphaCap", "alphaLegend", "modifierCap", "accentCap"]

@@ -1,0 +1,40 @@
+{
+  "id": "ducky-dk1087-nordic",
+  "corners": [
+    [
+      0.107,
+      0.258
+    ],
+    [
+      0.894,
+      0.245
+    ],
+    [
+      0.995,
+      0.755
+    ],
+    [
+      0.002,
+      0.755
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1f2022",
+      "alphaCap": "#3a3a3e",
+      "alphaLegend": "#9a8a70",
+      "modifierCap": "#3a3a3e",
+      "accentCap": null
+    }
+  },
+  "notes": "Ducky DK1087 (TKL, 87 keys). NOTE: the gold entry says ISO with Nordic legends, but the photo shows ANSI shapes (wide Enter on the home row, wide 1.5u backslash at the end of the Q row, 2.25u left shift) and US legends (@ on 2, # on 3, ^ on 6), so it is qmk:tkl_ansi in en-US, not Nordic. Seen from the front at a low angle: the quad is the top face, with the front corners on the top edge of the front slope (the left front corner is at the very edge of the frame). Black case and dark grey caps; the legends read tan in this exposure (warm light) but the print is a light grey. Keys in a recessed deck inside a rim: framed. Cherry MX-type switches are the product (not seen); oem profile is a look. Photo is soft (slightly out of focus).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

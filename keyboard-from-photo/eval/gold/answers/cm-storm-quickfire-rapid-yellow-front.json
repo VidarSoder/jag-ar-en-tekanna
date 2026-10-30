@@ -1,0 +1,40 @@
+{
+  "id": "cm-storm-quickfire-rapid-yellow-front",
+  "corners": [
+    [
+      0.096,
+      0.325
+    ],
+    [
+      0.89,
+      0.334
+    ],
+    [
+      0.962,
+      0.705
+    ],
+    [
+      0.05,
+      0.7
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#101014",
+      "alphaCap": "#c8a62e",
+      "alphaLegend": "#c8a62e",
+      "modifierCap": "#c8a62e",
+      "accentCap": null
+    }
+  },
+  "notes": "Cooler Master CM Storm QuickFire Rapid, TKL (87 keys), ANSI shapes, plain yellow blank caps (no printed legends: language null, legend colour set to the cap colour), seen from the front at a low angle on a deep blue backdrop where the black case is almost invisible. The quad follows the case top: back edge at the back caps row, front edge at the top of the front face (a little below the space bar). The front corners are approximate by about 0.02. Cherry MX-type switches are the product (not seen); oem profile is a look. Keys in the rim of the black case: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}
