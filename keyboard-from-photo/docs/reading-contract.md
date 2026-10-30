@@ -12,24 +12,30 @@ photo ──reader──▶ keyboard/1 description ──to_ref──▶ builder
       ──merge──▶ GLB on the desk ──page──▶ narrated, framed, lit build
 ```
 
+- **There is one builder**, `app/src/building/` (JavaScript): the page runs it in the browser, and
+  everything else (the references, the examples, the synthetic photos, reading a photo, the tests)
+  through `building/` in Node (`cli.mjs`, and `builder.py` for Python).
 - **The builder's inputs are the description, the photo and the camera fitted to it**; the photo
-  only lends the case's decals their pixels (without it a decal with text is drawn in type).
+  only lends the case's decals and the special caps their pixels (without it a decal with text is
+  drawn in type, and every cap is drawn).
 - **The reader's only output is a keyboard/1 description** (`description/keyboard-1.schema.json`).
-  Nothing else reaches the builder: `eval/references/building/from_description.py` `to_ref` is
-  the only way in, and the hand-made references use it too.
+  Nothing else reaches the builder: `from-description.js` `toRef` is the only way in, and the
+  hand-made references use it too. The reading becomes the description by `describe()`
+  (`app/src/reading/describe.js`, the only one; Python calls it through the builder's command
+  line), with the reader's names in `training/reader/vocab.json`.
 - **Everything after it is deterministic.** A description rebuilds its GLB byte for byte (tested
-  on every reference). The animation (`building/assembly.py`) is computed from the built parts
+  on every reference). The animation (`assembly.js`) is computed from the built parts
   (case, layers, switches, stabilizers, caps, their places), so it needs nothing of its own from
   the reader.
 - **The page reads the GLB, nothing else** (`app/src/main.js` `showModel`): the build's beats, its
   length, the stack's heights and the board's footprint come from the file's
   `scenes[0].extras.assembly`. A GLB built in the browser plays exactly as the examples do.
-- **The same chain runs in the browser**: `app/src/building/` is the Python builder's JavaScript
-  twin (`build-keyboard.js` `buildKeyboard(description, kit)`, then `main.js` `fromDescription`).
-  For every reference (and the sparse, bare, key-state and chiclet variants of each) it writes the
-  Python GLB's nodes, positions, animation and extras bit for bit; only the legend atlas's pixels
-  differ a little (canvas text, not Pillow's), its cells and texture coordinates are the same.
-  `tests/builder-in-javascript.test.mjs` checks it. Change the two builders together.
+- **The same bytes everywhere**: the legends are painted by the builder's own rasterizer
+  (`raster.js`), so a description builds the same GLB in the browser and in Node. When the
+  builder moved from Python (2026-10-30) it built every reference, example and 155 scenarios
+  with the Python builder's nodes, positions, animation and extras bit for bit; only the legend
+  atlas's pixels differ (Pillow drew the type before) and the special caps' print is a PNG (it was
+  a JPEG). `tests/builder-in-javascript.test.mjs` keeps every committed model.
 
 ## What the reader outputs, and what each field does
 
@@ -102,11 +108,11 @@ keyboard** (`description/standard/standard-keyboard.json`); the page says so in 
 
 ## Still to build before the reader can run on the page
 
-1. ~~**The builder in the browser.**~~ Done (2026-10-30): `app/src/building/`, the same GLB as
-   Python's for every reference, example and the standard keyboard (tests/builder-in-javascript).
-   Left: the camera fit (`viewing/camera.py`) and with it the photo's print on special caps and
-   decals taken from the photo; the build runs on the page's thread (about half a second).
-   The reader runs in the browser too (`app/src/reading/`, tests/reader-in-javascript).
+1. ~~**The builder in the browser.**~~ Done (2026-10-30): `app/src/building/` is the only builder.
+   Left for the page: the camera fit (`viewing/camera.py`, Python) and with it the photo's print on
+   special caps and decals from one's own photo (the builder can, given a camera); the build runs
+   on the page's thread (about half a second). The reader runs in the browser too
+   (`app/src/reading/`, tests/reader-in-javascript).
 2. **The reader** itself (approach.md, "The training recipe to start from"), trained to output
    these fields, with the references and synthetic renders made by this builder as targets.
 3. Not drawn yet, though the schema has them: `keys[].colour.light` and `translucent`, per-key

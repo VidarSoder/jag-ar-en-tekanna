@@ -2,7 +2,7 @@
 convolutions) and its weights as one float16 file, read by app/src/reading/reader-net.js, as the mug
 part's export-js.py does for its cut-out (the same layer format). The vocab lists (vocab.py: the
 names each head reads, in their order) and the colours' names go into the JSON, so the model ships
-with the names it was trained on. Also writes a reference input and PyTorch's outputs for it, so a
+with the names it was trained on (vocab.json, with each layout's form for describe()). Also writes a reference input and PyTorch's outputs for it, so a
 test can check the JavaScript gives the same answer, and the reading of some gold photos (what
 read-photo.py reads and describes), for checking the page's reading against Python's.
 
@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 PART = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 from model import load_run  # noqa: E402
-from vocab import COLOURS, MECHANISM, VOCAB  # noqa: E402
+from vocab import COLOURS, DATA, MECHANISM, VOCAB  # noqa: E402
 
 OUT = PART / "app" / "models" / "reader"
 REFERENCE = PART / "tests" / "fixtures" / "reader-reference.json"
@@ -109,7 +109,7 @@ def main():
         "trunk": linear(net.trunk[0], w),
         "names": {k: linear(head, w) for k, head in net.names.items()},
         "colours": linear(net.colours, w),
-        "vocab": VOCAB, "colourNames": COLOURS, "mechanism": MECHANISM,
+        "vocab": VOCAB, "colourNames": COLOURS, "mechanism": MECHANISM, "refForm": DATA["refForm"],
     }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "model.json").write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")))
@@ -136,10 +136,11 @@ def main():
     read_photo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(read_photo)
     readings = []
-    for name in GOLD_PHOTOS:
-        picked, sure, colours, corners = read_photo.read(net, Image.open(PART / "eval" / "gold" / "photos" / f"{name}.jpg").convert("RGB"))
-        readings.append({"photo": f"eval/gold/photos/{name}.jpg", "picked": picked, "sure": sure, "colours": colours, "corners": corners,
-                         "description": read_photo.describe(picked, colours, run)})
+    with read_photo.Builder() as builder:
+        for name in GOLD_PHOTOS:
+            picked, sure, colours, corners = read_photo.read(net, Image.open(PART / "eval" / "gold" / "photos" / f"{name}.jpg").convert("RGB"))
+            readings.append({"photo": f"eval/gold/photos/{name}.jpg", "picked": picked, "sure": sure, "colours": colours, "corners": corners,
+                             "description": read_photo.describe(builder, picked, colours, run)})
     GOLD.write_text(json.dumps({"run": run, "readings": readings}, indent=1, ensure_ascii=False) + "\n")
     print(f"{OUT / 'model.bin'}: {(OUT / 'model.bin').stat().st_size / 1e6:.2f} MB, {sum(len(v) for v in VOCAB.values())} names")
 

@@ -1,9 +1,9 @@
 // The reader in the browser (app/src/reading/) reads as PyTorch does: on a fixed input the network's
 // names pick the same, its logits within 0.1 (float16 weights), its colours within 0.005 and its
 // corners within 0.01 (tests/fixtures/reader-reference.json, written by
-// training/reader/export-js.py); the photo is shrunk exactly as Pillow does it; describe() turns a
-// reading into the same keyboard/1 description as read-photo.py; and those descriptions, read
-// from gold photos, build (tests/fixtures/reader-gold.json). Whether the page's reading of a real
+// training/reader/export-js.py); the photo is shrunk exactly as Pillow does it; describe() turns
+// the gold photos' readings into the descriptions recorded with them (the same describe(), through
+// building/cli.mjs, when export-js.py ran); and those descriptions build (tests/fixtures/reader-gold.json). Whether the page's reading of a real
 // photo matches Python's is checked in a browser (docs/handoff.md): Node decodes no JPEG.
 //
 //   node --test keyboard-from-photo/tests/
@@ -60,8 +60,8 @@ test("the photo is shrunk exactly as Pillow shrinks it", () => {
   assert.equal(createHash("sha256").update(small).digest("hex"), sha256);
 });
 
-test("a reading becomes read-photo.py's description", () => {
-  for (const r of gold.readings) assert.deepEqual(describe(r.picked, r.colours, graph.mechanism, gold.run), r.description, r.photo);
+test("a reading becomes the description recorded with it", () => {
+  for (const r of gold.readings) assert.deepEqual(describe(r.picked, r.colours, graph, gold.run), r.description, r.photo);
 });
 
 test("what the reader reads from gold photos builds", async () => {

@@ -1,10 +1,8 @@
-// The builder's triangles and the shapes it makes them from (model.py's Mesh, rounded_rect and
-// prism, kept in a module of their own so model.js and internals.js can both use them).
+// The builder's triangles and the shapes it makes them from: the Mesh (every triangle with a
+// material, a texture coordinate per corner, its key and its part), rounded rectangles, prisms and
+// the deck with its holes.
 //
-// Millimetres; x to the right, y toward the back, z up. Every triangle carries a material name, a
-// texture coordinate per corner (`uvOf`, a function of the point; (0, 0) where the material has
-// no texture), the key it belongs to (-1: not a key) and its part (case, layer:*, switch:i,
-// stab:i, key:i).
+// Millimetres; x to the right, y toward the back, z up. Parts: case, layer:*, switch:i, stab:i, key:i.
 
 import { cos, radians, sin } from "./python-numbers.js";
 

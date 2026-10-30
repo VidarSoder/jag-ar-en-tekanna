@@ -1,13 +1,13 @@
-"""Read one's own photos on this machine, until the builder runs in the browser: a small local
-server the page (localhost only) sends a photo to. It reads the photo with a trained reader run,
+"""Read one's own photos on this machine over HTTP: a small local server (localhost only) a page or
+a script sends a photo to. The page itself now reads in the browser (app/src/reading/); this
+serves other runs (training/runs/<run>) for trying them on the page's photos. It reads the photo with a trained reader run,
 turns the reading into a keyboard/1 description, builds it with the examples' builder and build
 animation, puts it on the desk, and sends the GLB back; what it read goes in the X-Reading header
 (JSON: the description, each name and how sure, the outline's corners).
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/serve-reading.py [--run r3] [--port 4822]
 
-The page tries it only when served from localhost, and builds the standard keyboard when it is not
-running. Each reading is kept in training/runs/<run>/readings/<time>/ (photo, description, reading).
+Each reading is kept in training/runs/<run>/readings/<time>/ (photo, description, reading).
 """
 
 import argparse
@@ -34,9 +34,6 @@ def module(name, path):
 
 
 read_photo = module("read_photo", HERE / "read-photo.py")
-merge = module("merge_setting", PART / "eval" / "references" / "building" / "merge_setting.py").merge
-
-SETTING = PART / "app" / "scene" / "setting.glb"
 ALLOWED = ("http://localhost:", "http://127.0.0.1:")          # the page on this machine only
 
 
@@ -46,7 +43,8 @@ def main():
     ap.add_argument("--port", type=int, default=4822)
     a = ap.parse_args()
     net = read_photo.load_run(HERE.parent / "runs" / a.run)
-    lock = Lock()                                        # one reading at a time: the builder is not thread-safe
+    lock = Lock()                                        # one reading at a time: one builder process
+    builder = read_photo.Builder()
 
     class Reading(BaseHTTPRequestHandler):
         def cors(self):
@@ -78,11 +76,9 @@ def main():
             started = time.time()
             with lock:
                 picked, sure, colours, corners = read_photo.read(net, photo)
-                kb = read_photo.describe(picked, colours, a.run)
-                points, tris, mats, uvs, atlas = read_photo.build(read_photo.to_ref(kb))
-                glb = merge(read_photo.to_glb(points, tris, mats, kb["case"]["colour"], uvs=uvs, atlas=atlas,
-                                              parts=read_photo.build.parts), SETTING)
-                keys = len(read_photo.build.parts["keys"])
+                kb = read_photo.describe(builder, picked, colours, a.run)
+                built = builder.build(kb, desk=True, finish="matte", parts=True)
+                glb, keys = built.glb, len(built.parts["keys"])
             reading = {"run": a.run, "picked": picked, "sure": sure, "colours": colours, "corners": corners, "keys": keys,
                        "seconds": round(time.time() - started, 1)}
             kept = HERE.parent / "runs" / a.run / "readings" / time.strftime("%Y%m%d-%H%M%S")

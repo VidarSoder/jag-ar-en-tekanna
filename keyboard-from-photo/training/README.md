@@ -41,10 +41,12 @@ training/
 │   │                  where known, size only: which side is a mesh's back is not known)
 │   └── vendor/three@0.169.0/  three.js (MIT) and the loaders render.html uses
 ├── reader/            the reader
-│   ├── vocab.py       the names it reads (append only: a trained model depends on the order)
+│   ├── vocab.json     the names it reads, one list per head (append only: a trained model depends on the order),
+│   │                  each layout's form size and standard, the build's mechanism: shared with the page and the builder
+│   ├── vocab.py       reads vocab.json; --append adds new layouts, products and study boards at the end
 │   ├── model.py       MobileNetV3 encoder, a decoder for the mask and corner heat maps, heads for names and colours
 │   ├── train-reader.py  training on the synthetic photos, scored on held-out boards and the gold masks
-│   ├── read-photo.py  a photo -> reading -> keyboard/1 description -> model.glb
+│   ├── read-photo.py  a photo -> reading -> keyboard/1 description (the builder's describe()) -> model.glb
 │   ├── export-js.py   a run -> app/models/reader/ (the page reads in the browser) and the JS tests' fixtures
 │   └── serve-reading.py  the same over HTTP on this machine (localhost:4822); the page no longer uses it, it reads
 │                      in the browser; launch.json "seetangent-reading"

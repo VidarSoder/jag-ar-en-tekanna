@@ -26,11 +26,8 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
 PART = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PART / "eval" / "references"))
-from building import internals  # noqa: E402
-from building.from_description import expand, key_colours, to_ref  # noqa: E402
-from building.glb import to_glb  # noqa: E402
-from building.model import build  # noqa: E402
+sys.path.insert(0, str(PART / "building"))
+from builder import Builder  # noqa: E402
 
 SCHEMA = Draft202012Validator(json.loads((PART / "description" / "keyboard-1.schema.json").read_text()), format_checker=FormatChecker())
 BOARDS = sorted((PART / "eval" / "references" / "boards").iterdir())
@@ -72,12 +69,32 @@ def scenario(kb, seed):
     return kb, done
 
 
-def glb_json(kb):
-    points, tris, mats, uvs, atlas = build(to_ref(kb))
-    parts = build.parts
-    data = to_glb(points, tris, mats, (kb.get("case") or {}).get("colour") or "#808080", uvs=uvs, atlas=atlas, parts=parts)
-    n = struct.unpack("<I", data[12:16])[0]
-    return json.loads(data[20:20 + n]), parts, atlas
+B = None
+
+
+def setUpModule():
+    global B
+    B = Builder()
+
+
+def tearDownModule():
+    B.close()
+
+
+def expand(kb):
+    return B.expand(kb)
+
+
+def key_colours(kb, key):
+    return tuple(B.call({"op": "keyColours", "description": kb, "key": key})["colours"])
+
+
+def glb_json(kb, atlas=False):
+    """The description built by the one builder: its GLB's JSON, the build's parts and (atlas=True)
+    the legend atlas."""
+    b = B.build(kb, parts=True, mesh=atlas)
+    n = struct.unpack("<I", b.glb[12:16])[0]
+    return json.loads(b.glb[20:20 + n]), b.parts, (b.atlas if atlas else None)
 
 
 class Scenarios(unittest.TestCase):
@@ -117,10 +134,7 @@ class Scenarios(unittest.TestCase):
                     plain["keys"][i].pop("pressed")
                     _, p2, _ = glb_json(plain)
                     z = {k["index"]: k["pivotMm"][2] for k in p2["keys"]}
-                    build_name = internals.build_name({"keyboard": full})
-                    self.assertAlmostEqual(z[i] - by_index[i]["pivotMm"][2], internals.TRAVEL[build_name], places=3)
-            faces = [k for k in parts["keys"]]
-            self.assertTrue(atlas is not None)
+                    self.assertAlmostEqual(z[i] - by_index[i]["pivotMm"][2], parts["travelMm"], places=3)
         return gltf, parts
 
     def test_each_reference_in_every_scenario(self):
@@ -132,12 +146,12 @@ class Scenarios(unittest.TestCase):
     def test_marks_are_painted(self):
         """Each kind of mark changes the cap's texture where it is."""
         kb = copy.deepcopy(REFERENCES["office-black-100"])
-        _, _, plain = glb_json(kb)
+        _, _, plain = glb_json(kb, atlas=True)
         for n, kind in enumerate(MARK_KINDS):
             with self.subTest(kind=kind):
                 k = copy.deepcopy(kb)
                 k["keys"][30]["marks"] = [{"kind": kind, "colour": "#ff00ff", "at": [0.5, 0.5], "size": 0.8, "opacity": 1.0, "seed": 3}]
-                _, _, atlas = glb_json(k)
+                _, _, atlas = glb_json(k, atlas=True)
                 self.assertNotEqual(atlas.tobytes(), plain.tobytes(), f"{kind} left the texture as it was")
 
     def test_a_standard_layout_with_changes(self):
@@ -194,15 +208,15 @@ class Scenarios(unittest.TestCase):
               "features": {"controls": [{"kind": "roller", "x": 13.0, "y": -1.2, "diameterMm": 14},
                                         {"kind": "button", "x": 11.5, "y": -1.2, "w": 0.5}]}}
         self.assertEqual(SCHEMA.is_valid(kb), True, sorted(e.message for e in SCHEMA.iter_errors(kb)))
-        points, tris, mats, uvs, atlas = build(to_ref(kb))
-        groups = build.parts["groupOfTriangle"]
+        built = B.build(kb, mesh=True)
+        mats, groups = built.mats, built.groups
         knob_key = next(i for i, k in enumerate(expand(kb)[0]["keys"]) if k.get("kind") == "encoder")
         self.assertIn("knob", {m for m, g in zip(mats, groups) if g == f"key:{knob_key}"})
         self.assertNotIn("keys", {m for m, g in zip(mats, groups) if g == f"key:{knob_key}"})   # no cap
         self.assertGreater(sum(1 for m, g in zip(mats, groups) if m == "knob" and g == "case"), 100)  # the roller
-        back = to_ref(kb)["case"]["extentU"][1]                # the case's back edge (u) reaches past the roller's
+        back = B.ref(kb)[0]["case"]["extentU"][1]             # the case's back edge (u) reaches past the roller's
         self.assertLess(back, -1.2 - 14 / 19.05 / 2)
-        self.assertLess(back, to_ref(base)["case"]["extentU"][1])
+        self.assertLess(back, B.ref(base)[0]["case"]["extentU"][1])
         self.check(kb)
 
     def test_a_layout_the_library_lacks_builds_from_its_form(self):

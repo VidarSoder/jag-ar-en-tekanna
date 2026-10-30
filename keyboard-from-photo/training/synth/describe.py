@@ -1,5 +1,6 @@
-"""Synthetic keyboards for the reader: seeded keyboard/1 descriptions, each built by the same builder
-the page uses into a static GLB for render.html, with the labels the reader learns.
+"""Synthetic keyboards for the reader: seeded keyboard/1 descriptions, each built by the one builder
+(the page's, through building/builder.py) into a static GLB for render.html, with the labels the
+reader learns.
 
 A seed draws a key array (a standard layout in one of the legend languages, or a product layout),
 a colourway (dark, light, retro, two-tone, coloured, with accent keys), a case (colour, finish,
@@ -29,14 +30,27 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 HERE = Path(__file__).resolve().parent
 PART = HERE.parents[1]
-sys.path.insert(0, str(PART / "eval" / "references"))
+sys.path.insert(0, str(PART / "building"))
 sys.path.insert(0, str(HERE.parent / "reader"))
-from building.from_description import PRODUCTS, expand, to_ref  # noqa: E402
-from building.glb import to_gl, to_glb  # noqa: E402
-from building.model import build  # noqa: E402
+from builder import Builder  # noqa: E402
 from vocab import COLOURS, LOOKS, MECHANISM, VOCAB, model_name, size_of, standard_of  # noqa: E402
 
 OUT = HERE.parent / "data" / "synth"
+PRODUCTS = json.loads((PART / "description" / "layouts" / "products.json").read_text())["layouts"]
+BUILDER = None                                               # this process's builder (one Node process each)
+
+
+def builder():
+    global BUILDER
+    if BUILDER is None:
+        BUILDER = Builder()
+    return BUILDER
+
+
+def to_gl(v):
+    """mm, z up -> the GLB's metres, y up, -z toward the back."""
+    v = np.asarray(v, float)
+    return v[..., [0, 2, 1]] * [1, 1, -1] / 1000.0
 SCHEMA = Draft202012Validator(json.loads((PART / "description" / "keyboard-1.schema.json").read_text()), format_checker=FormatChecker())
 # The product layouts that are two halves (each its own case); every other board is one piece.
 SPLIT = {"catalog:dactyl-manuform-4x5", "catalog:dygma-defy", "catalog:glove80", "catalog:keyboardio-model-100",
@@ -180,7 +194,7 @@ def describe(seed):
           "case": case, "keys": []}
     if ref in SPLIT:                                          # how the halves sit: as the layout draws them
         kb["split"] = {"gapMm": None}
-    full, _ = expand(kb)
+    full, _ = builder().expand(kb)
     keys = full["keys"]
     accents = []
     if look:                                                  # a named board's accents are its stock ones
@@ -235,18 +249,11 @@ def make(seed):
         return None
     try:
         kb, labels = describe(seed)
-        points, tris, mats, uvs, atlas = build(to_ref(kb))
-        parts = build.parts
-        group = np.array(parts["groupOfTriangle"])
-        keep = np.array([g.startswith(SEEN) for g in group])
-        tris, mats = np.asarray(tris)[keep], [m for m, k in zip(mats, keep) if k]
-        if uvs is not None:                                   # three per triangle
-            uvs = np.asarray(uvs).reshape(-1, 3, 2)[keep].reshape(-1, 2)
-        data = to_glb(points, tris, mats, kb["case"]["colour"], kb["case"]["finish"], kb["case"]["finish"] == "brushed", uvs=uvs, atlas=atlas)
-        case = parts["case"]
+        built = builder().build(kb, keep=list(SEEN), finish=kb["case"]["finish"], metal=kb["case"]["finish"] == "brushed", parts=True)
+        data = built.glb
+        case = built.parts["case"]
         W, D = case["widthMm"], case["depthMm"]
-        ref = to_ref(kb)
-        fh, bh = ref["case"]["frontHeightMm"], ref["case"]["backHeightMm"]
+        fh, bh = built.ref["case"]["frontHeightMm"], built.ref["case"]["backHeightMm"]
         corners = [[0, D, bh], [W, D, bh], [W, 0, fh], [0, 0, fh]]     # back-left, back-right, front-right, front-left
     except Exception as err:                                  # noqa: BLE001 - a seed the builder refuses is skipped and said
         return f"{seed}: {type(err).__name__}: {err}"

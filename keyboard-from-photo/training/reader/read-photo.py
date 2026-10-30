@@ -1,6 +1,6 @@
 """A photo in, a built keyboard out: the reader's outputs turned into a keyboard/1 description
-(what it read, every other field marked assumed), validated, and built by the same builder the
-examples use into a GLB with its build animation.
+(what it read, every other field marked assumed; describe() is the builder's, building/cli.mjs, the
+same the page uses), validated, and built by the one builder into a GLB with its build animation.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/read-photo.py <run> <photo> [<out dir>]
 
@@ -19,12 +19,10 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 PART = HERE.parents[1]
-sys.path.insert(0, str(PART / "eval" / "references"))
-from building.from_description import to_ref  # noqa: E402
-from building.glb import to_glb  # noqa: E402
-from building.model import build  # noqa: E402
+sys.path.insert(0, str(PART / "building"))
+from builder import Builder  # noqa: E402
 from model import load_run  # noqa: E402
-from vocab import COLOURS, MECHANISM, VOCAB, size_of, standard_of  # noqa: E402
+from vocab import COLOURS, VOCAB  # noqa: E402
 
 SCHEMA = Draft202012Validator(json.loads((PART / "description" / "keyboard-1.schema.json").read_text()), format_checker=FormatChecker())
 
@@ -53,21 +51,10 @@ def read(net, photo):
     return picked, sure, colours, corners
 
 
-def describe(picked, colours, run):
-    """The reading as keyboard/1: what the reader names, the rest left to the builder's defaults."""
-    ref = picked["ref"]                                       # the layout decides the keys; standard and size follow it
-    std, size = standard_of(ref), size_of(ref)
-    kb = {"schema": "keyboard/1", "name": "Läst från fotot",
-          "form": {"size": size, "arrangement": "ortholinear" if "ortho" in ref else ("row-stagger" if std != "none" else "unknown"),
-                   "split": picked["split"], "height": "low-profile" if picked["profile"] in ("low-profile", "chiclet") else "standard"},
-          "layout": {"standard": std, "ref": ref},
-          "keycaps": {"profile": picked["profile"], "legends": {"language": picked["language"] if std != "none" else "en-US"},
-                      "colourway": {"alpha": {"cap": colours["alphaCap"], "legend": colours["alphaLegend"]},
-                                    "modifier": {"cap": colours["modifierCap"], "legend": colours["alphaLegend"]}}},
-          "internals": {"mechanism": MECHANISM[picked["build"]], "resolution": {"step": "cues", "build": picked["build"],
-                                                                                 "note": "The reader's guess from how the board looks."}},
-          "case": {"colour": colours["case"], "keyExposure": picked["exposure"]},
-          "provenanceDefault": {"source": "inferred", "by": "model", "note": f"Read by the reader (training/runs/{run}); key positions from the layout library, the rest the builder's defaults."}}
+def describe(builder, picked, colours, run):
+    """The reading as keyboard/1 (the builder's describe(): what the reader names, the rest left to
+    the builder's defaults), checked against the schema."""
+    kb = builder.describe(picked, colours, run)
     errors = sorted(e.message for e in SCHEMA.iter_errors(kb))
     if errors:
         raise ValueError(f"the reading is not keyboard/1: {errors[:3]}")
@@ -80,10 +67,9 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     net = load_run(HERE.parent / "runs" / run)
     picked, sure, colours, corners = read(net, Image.open(photo_path).convert("RGB"))
-    kb = describe(picked, colours, run)
-    points, tris, mats, uvs, atlas = build(to_ref(kb))
-    parts = build.parts
-    (out / "model.glb").write_bytes(to_glb(points, tris, mats, kb["case"]["colour"], uvs=uvs, atlas=atlas, parts=parts))
+    with Builder() as builder:
+        kb = describe(builder, picked, colours, run)
+        (out / "model.glb").write_bytes(builder.build(kb).glb)
     (out / "description.json").write_text(json.dumps(kb, indent=1, ensure_ascii=False) + "\n")
     (out / "reading.json").write_text(json.dumps({"photo": str(photo_path), "corners": corners, "picked": picked, "sure": sure, "colours": colours}, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({"picked": picked, "sure": sure}, ensure_ascii=False))

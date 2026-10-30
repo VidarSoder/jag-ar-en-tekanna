@@ -1,17 +1,16 @@
-// The builder's JavaScript twin (app/src/building/) builds what the Python builder builds: for each
-// 3D reference, the keyboard/1 description alone (reference.json's `keyboard`) gives a GLB with
-// the Python model.glb's node names in its order, the same animation channels with keyframe times
-// and values within 1e-4, every position (meshes, ink, circuit lines, plan, frames, the light, node
-// translations) within 0.01 mm and the same extras (scene's extras.assembly, every node's). Merged
-// into the desk, it has the example's nodes, channels and assembly (app/examples/<id>/model.glb,
-// the terminal on the monitor included), and the standard keyboard is app/standard/model.glb. The
-// pixels of the legend atlas, the decals and the monitor's letters may differ (canvas text, not
-// Pillow's) and are not compared, only the texture coordinates.
-//
-// Not in the browser yet: the photo's print on special caps (model.photo_skin), which needs the
-// photo and its fitted camera. office-black-100's caps are special (worn legends), so its model
-// carries that print and it is left out here (SKINNED).
-// The page's copies of the tables, layouts and fonts are the builder's own.
+// The builder (app/src/building/) still builds every committed model: for each 3D reference, its
+// keyboard/1 description alone (reference.json's `keyboard`) gives a GLB with model.glb's node names
+// in its order, the same animation channels with keyframe times and values within 1e-4, every
+// position (meshes, ink, circuit lines, plan, frames, the light, node translations) within 0.01 mm
+// and the same extras (the scene's extras.assembly, every node's). On the desk it is the example
+// (app/examples/<id>/model.glb, the monitor's terminal included), and the standard keyboard is
+// app/standard/model.glb. The references were made with their photo (decals' pixels); here they are
+// built without it, so the pixels of the atlas are not compared, only the texture coordinates.
+// office-black-100's special caps take the photo's print (more nodes), so it is left out here
+// (SKINNED): tests/test_descriptions_build.py rebuilds it with its photo, byte for byte.
+// When the builder changes on purpose, rebuild the models (make-reference.py, make-examples.py,
+// make-standard.py) and this checks the change stays put.
+// The page's copies of the tables and layouts are description/'s own.
 //
 //   node --test keyboard-from-photo/tests/
 
@@ -20,7 +19,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildKeyboard, FONT_FILES, makeKit } from "../app/src/building/build-keyboard.js";
+import { buildKeyboard, makeKit } from "../app/src/building/build-keyboard.js";
 import { readGlb } from "../app/src/building/merge-setting.js";
 
 const PART = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -44,7 +43,7 @@ function accessorData(gltf, binary, i) {
 }
 
 function closeTo(actual, expected, tolerance, what) {
-  assert.equal(actual.length, expected.length, `${what}: ${actual.length} values, Python has ${expected.length}`);
+  assert.equal(actual.length, expected.length, `${what}: ${actual.length} values, the committed model has ${expected.length}`);
   let worst = 0, at = -1;
   for (let i = 0; i < actual.length; i++) {
     const d = Math.abs(actual[i] - expected[i]);
@@ -53,7 +52,7 @@ function closeTo(actual, expected, tolerance, what) {
   assert.ok(worst <= tolerance, `${what}: off by ${worst} at ${at} (${actual[at]} vs ${expected[at]})`);
 }
 
-// Everything the Python file says about each node, mesh and animation, compared.
+// Everything the committed file says about each node, mesh and animation, compared.
 function compare(js, py) {
   const [a, abin] = readGlb(js), [b, bbin] = readGlb(py);
   assert.deepEqual(a.nodes.map((n) => n.name ?? null), b.nodes.map((n) => n.name ?? null), "node names and order");
@@ -108,7 +107,7 @@ const kit = await makeKit(tables);
 const desk = await makeKit({ ...tables, setting: new Uint8Array(readFileSync(join(PART, "app", "scene", "setting.glb"))) });
 
 for (const id of ids) {
-  test(`${id}: its description alone builds the Python model in JavaScript`, async () => {
+  test(`${id}: its description alone builds its model.glb`, async () => {
     const kb = json(join(BOARDS, id, "reference.json")).keyboard;
     compare(await buildKeyboard(kb, kit), readFileSync(join(BOARDS, id, "model.glb")));
   });
@@ -125,12 +124,9 @@ test("the standard keyboard, from its description (a layout reference and two pa
   compare(await buildKeyboard(kb, desk, { caseFinish: "matte" }), readFileSync(join(PART, "app", "standard", "model.glb")));   // as make-standard.py
 });
 
-test("the page's tables and fonts are the builder's own", () => {
+test("the page's tables and layouts are description/'s own", () => {
   const data = join(PART, "app", "src", "building", "data");
   for (const name of ["keycap-profiles.json", "mechanisms.json", "layouts/layouts.json", "layouts/legends.json", "layouts/products.json"]) {
     assert.ok(readFileSync(join(data, name)).equals(readFileSync(join(PART, "description", name))), `data/${name} differs from description/${name}`);
-  }
-  for (const name of [...FONT_FILES, "OFL.txt"]) {
-    assert.ok(readFileSync(join(data, "fonts", name)).equals(readFileSync(join(PART, "eval", "references", "building", "fonts", name))), `data/fonts/${name} differs`);
   }
 });
