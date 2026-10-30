@@ -48,3 +48,13 @@ jobs:
         run: cd mug-from-photo/app/vendor && sha256sum -c SHA256SUMS
       - name: Building and reading tests
         run: node --test mug-from-photo/tests/*.test.mjs
+
+  keyboard-from-photo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: The builder's JavaScript twin builds the Python references
+        run: node --test keyboard-from-photo/tests/*.test.mjs

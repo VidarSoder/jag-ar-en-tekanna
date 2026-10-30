@@ -1,0 +1,781 @@
+{
+ "run": "r3",
+ "readings": [
+  {
+   "photo": "eval/gold/photos/swedish-office-grey.jpg",
+   "picked": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "sure": {
+    "ref": 1.0,
+    "language": 0.919,
+    "standard": 1.0,
+    "size": 1.0,
+    "profile": 0.646,
+    "build": 1.0,
+    "exposure": 1.0,
+    "split": 1.0,
+    "model": 1.0
+   },
+   "colours": {
+    "case": "#cad0d2",
+    "alphaCap": "#cedad8",
+    "alphaLegend": "#3d3135",
+    "modifierCap": "#c2c9d1",
+    "accentCap": "#827d48"
+   },
+   "corners": [
+    [
+     0.1034,
+     0.2485
+    ],
+    [
+     0.9242,
+     0.302
+    ],
+    [
+     0.9757,
+     0.6292
+    ],
+    [
+     0.0185,
+     0.5527
+    ]
+   ],
+   "description": {
+    "schema": "keyboard/1",
+    "name": "Läst från fotot",
+    "form": {
+     "size": "100",
+     "arrangement": "row-stagger",
+     "split": "unibody",
+     "height": "standard"
+    },
+    "layout": {
+     "standard": "iso",
+     "ref": "qmk:fullsize_iso"
+    },
+    "keycaps": {
+     "profile": "cherry",
+     "legends": {
+      "language": "de-DE"
+     },
+     "colourway": {
+      "alpha": {
+       "cap": "#cedad8",
+       "legend": "#3d3135"
+      },
+      "modifier": {
+       "cap": "#c2c9d1",
+       "legend": "#3d3135"
+      }
+     }
+    },
+    "internals": {
+     "mechanism": "cherry-mx",
+     "resolution": {
+      "step": "cues",
+      "build": "mx-plate-pcb",
+      "note": "The reader's guess from how the board looks."
+     }
+    },
+    "case": {
+     "colour": "#cad0d2",
+     "keyExposure": "framed"
+    },
+    "provenanceDefault": {
+     "source": "inferred",
+     "by": "model",
+     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+    }
+   }
+  },
+  {
+   "photo": "eval/gold/photos/apple-wireless-keyboard-swedish.jpg",
+   "picked": {
+    "ref": "qmk:60_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "dsa",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "sure": {
+    "ref": 0.954,
+    "language": 0.999,
+    "standard": 0.884,
+    "size": 0.992,
+    "profile": 1.0,
+    "build": 0.954,
+    "exposure": 1.0,
+    "split": 1.0,
+    "model": 1.0
+   },
+   "colours": {
+    "case": "#c1c2c6",
+    "alphaCap": "#dee0e5",
+    "alphaLegend": "#3f3b37",
+    "modifierCap": "#dad4d9",
+    "accentCap": "#4f63a3"
+   },
+   "corners": [
+    [
+     0.4286,
+     0.1507
+    ],
+    [
+     0.4151,
+     0.3674
+    ],
+    [
+     0.5181,
+     0.8897
+    ],
+    [
+     0.483,
+     0.415
+    ]
+   ],
+   "description": {
+    "schema": "keyboard/1",
+    "name": "Läst från fotot",
+    "form": {
+     "size": "60",
+     "arrangement": "row-stagger",
+     "split": "unibody",
+     "height": "standard"
+    },
+    "layout": {
+     "standard": "ansi",
+     "ref": "qmk:60_ansi"
+    },
+    "keycaps": {
+     "profile": "dsa",
+     "legends": {
+      "language": "en-US"
+     },
+     "colourway": {
+      "alpha": {
+       "cap": "#dee0e5",
+       "legend": "#3f3b37"
+      },
+      "modifier": {
+       "cap": "#dad4d9",
+       "legend": "#3f3b37"
+      }
+     }
+    },
+    "internals": {
+     "mechanism": "rubber-dome-membrane",
+     "resolution": {
+      "step": "cues",
+      "build": "rubber-dome-membrane",
+      "note": "The reader's guess from how the board looks."
+     }
+    },
+    "case": {
+     "colour": "#c1c2c6",
+     "keyExposure": "framed"
+    },
+    "provenanceDefault": {
+     "source": "inferred",
+     "by": "model",
+     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+    }
+   }
+  },
+  {
+   "photo": "eval/gold/photos/logitech-k835-norwegian.jpg",
+   "picked": {
+    "ref": "qmk:tkl_iso",
+    "language": "nb-NO",
+    "standard": "iso",
+    "size": "tkl",
+    "profile": "sa",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "sure": {
+    "ref": 1.0,
+    "language": 0.674,
+    "standard": 1.0,
+    "size": 1.0,
+    "profile": 0.916,
+    "build": 1.0,
+    "exposure": 0.889,
+    "split": 1.0,
+    "model": 1.0
+   },
+   "colours": {
+    "case": "#c2c4c3",
+    "alphaCap": "#3a3536",
+    "alphaLegend": "#dddcde",
+    "modifierCap": "#373638",
+    "accentCap": "#836b4c"
+   },
+   "corners": [
+    [
+     0.1041,
+     0.2051
+    ],
+    [
+     0.8946,
+     0.2089
+    ],
+    [
+     0.9079,
+     0.7896
+    ],
+    [
+     0.0915,
+     0.7955
+    ]
+   ],
+   "description": {
+    "schema": "keyboard/1",
+    "name": "Läst från fotot",
+    "form": {
+     "size": "tkl",
+     "arrangement": "row-stagger",
+     "split": "unibody",
+     "height": "standard"
+    },
+    "layout": {
+     "standard": "iso",
+     "ref": "qmk:tkl_iso"
+    },
+    "keycaps": {
+     "profile": "sa",
+     "legends": {
+      "language": "nb-NO"
+     },
+     "colourway": {
+      "alpha": {
+       "cap": "#3a3536",
+       "legend": "#dddcde"
+      },
+      "modifier": {
+       "cap": "#373638",
+       "legend": "#dddcde"
+      }
+     }
+    },
+    "internals": {
+     "mechanism": "cherry-mx",
+     "resolution": {
+      "step": "cues",
+      "build": "mx-plate-pcb",
+      "note": "The reader's guess from how the board looks."
+     }
+    },
+    "case": {
+     "colour": "#c2c4c3",
+     "keyExposure": "framed"
+    },
+    "provenanceDefault": {
+     "source": "inferred",
+     "by": "model",
+     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+    }
+   }
+  },
+  {
+   "photo": "eval/gold/photos/raspberry-pi-keyboard-norwegian.jpg",
+   "picked": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "tkl",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "model": "none"
+   },
+   "sure": {
+    "ref": 0.499,
+    "language": 0.992,
+    "standard": 1.0,
+    "size": 0.748,
+    "profile": 0.584,
+    "build": 0.877,
+    "exposure": 0.77,
+    "split": 1.0,
+    "model": 1.0
+   },
+   "colours": {
+    "case": "#373937",
+    "alphaCap": "#44474d",
+    "alphaLegend": "#d6d4d6",
+    "modifierCap": "#31393a",
+    "accentCap": "#b71b2b"
+   },
+   "corners": [
+    [
+     0.1699,
+     0.5222
+    ],
+    [
+     0.6601,
+     0.5336
+    ],
+    [
+     0.6589,
+     0.8984
+    ],
+    [
+     0.1603,
+     0.8988
+    ]
+   ],
+   "description": {
+    "schema": "keyboard/1",
+    "name": "Läst från fotot",
+    "form": {
+     "size": "100",
+     "arrangement": "row-stagger",
+     "split": "unibody",
+     "height": "standard"
+    },
+    "layout": {
+     "standard": "iso",
+     "ref": "qmk:fullsize_iso"
+    },
+    "keycaps": {
+     "profile": "cherry",
+     "legends": {
+      "language": "de-DE"
+     },
+     "colourway": {
+      "alpha": {
+       "cap": "#44474d",
+       "legend": "#d6d4d6"
+      },
+      "modifier": {
+       "cap": "#31393a",
+       "legend": "#d6d4d6"
+      }
+     }
+    },
+    "internals": {
+     "mechanism": "cherry-mx",
+     "resolution": {
+      "step": "cues",
+      "build": "mx-plate-pcb",
+      "note": "The reader's guess from how the board looks."
+     }
+    },
+    "case": {
+     "colour": "#373937",
+     "keyExposure": "floating"
+    },
+    "provenanceDefault": {
+     "source": "inferred",
+     "by": "model",
+     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+    }
+   }
+  },
+  {
+   "photo": "eval/gold/photos/office-black-100.jpg",
+   "picked": {
+    "ref": "qmk:fullsize_iso",
+    "language": "nb-NO",
+    "standard": "iso",
+    "size": "100",
+    "profile": "dsa",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "model": "none"
+   },
+   "sure": {
+    "ref": 0.985,
+    "language": 0.673,
+    "standard": 0.981,
+    "size": 1.0,
+    "profile": 0.761,
+    "build": 1.0,
+    "exposure": 1.0,
+    "split": 1.0,
+    "model": 1.0
+   },
+   "colours": {
+    "case": "#353631",
+    "alphaCap": "#363e4b",
+    "alphaLegend": "#e5e4e5",
+    "modifierCap": "#39474b",
+    "accentCap": "#bf3029"
+   },
+   "corners": [
+    [
+     0.0287,
+     0.2037
+    ],
+    [
+     0.964,
+     0.1801
+    ],
+    [
+     0.9875,
+     0.78
+    ],
+    [
+     0.0065,
+     0.7955
+    ]
+   ],
+   "description": {
+    "schema": "keyboard/1",
+    "name": "Läst från fotot",
+    "form": {
+     "size": "100",
+     "arrangement": "row-stagger",
+     "split": "unibody",
+     "height": "standard"
+    },
+    "layout": {
+     "standard": "iso",
+     "ref": "qmk:fullsize_iso"
+    },
+    "keycaps": {
+     "profile": "dsa",
+     "legends": {
+      "language": "nb-NO"
+     },
+     "colourway": {
+      "alpha": {
+       "cap": "#363e4b",
+       "legend": "#e5e4e5"
+      },
+      "modifier": {
+       "cap": "#39474b",
+       "legend": "#e5e4e5"
+      }
+     }
+    },
+    "internals": {
+     "mechanism": "cherry-mx",
+     "resolution": {
+      "step": "cues",
+      "build": "mx-plate-pcb",
+      "note": "The reader's guess from how the board looks."
+     }
+    },
+    "case": {
+     "colour": "#353631",
+     "keyExposure": "floating"
+    },
+    "provenanceDefault": {
+     "source": "inferred",
+     "by": "model",
+     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+    }
+   }
+  },
+  {
+   "photo": "eval/gold/photos/cherry-g80-german.jpg",
+   "picked": {
+    "ref": "qmk:fullsize_iso",
+    "language": "sv-SE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "mt3",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "sure": {
+    "ref": 1.0,
+    "language": 1.0,
+    "standard": 1.0,
+    "size": 1.0,
+    "profile": 0.394,
+    "build": 0.585,
+    "exposure": 1.0,
+    "split": 1.0,
+    "model": 1.0
+   },
+   "colours": {
+    "case": "#5d515a",
+    "alphaCap": "#232226",
+    "alphaLegend": "#e7e6e7",
+    "modifierCap": "#2e2e31",
+    "accentCap": "#a0674b"
+   },
+   "corners": [
+    [
+     0.0405,
+     0.3433
+    ],
+    [
+     0.9269,
+     0.324
+    ],
+    [
+     0.963,
+     0.7932
+    ],
+    [
+     0.0355,
+     0.831
+    ]
+   ],
+   "description": {
+    "schema": "keyboard/1",
+    "name": "Läst från fotot",
+    "form": {
+     "size": "100",
+     "arrangement": "row-stagger",
+     "split": "unibody",
+     "height": "standard"
+    },
+    "layout": {
+     "standard": "iso",
+     "ref": "qmk:fullsize_iso"
+    },
+    "keycaps": {
+     "profile": "mt3",
+     "legends": {
+      "language": "sv-SE"
+     },
+     "colourway": {
+      "alpha": {
+       "cap": "#232226",
+       "legend": "#e7e6e7"
+      },
+      "modifier": {
+       "cap": "#2e2e31",
+       "legend": "#e7e6e7"
+      }
+     }
+    },
+    "internals": {
+     "mechanism": "cherry-mx",
+     "resolution": {
+      "step": "cues",
+      "build": "mx-plate-pcb",
+      "note": "The reader's guess from how the board looks."
+     }
+    },
+    "case": {
+     "colour": "#5d515a",
+     "keyExposure": "framed"
+    },
+    "provenanceDefault": {
+     "source": "inferred",
+     "by": "model",
+     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+    }
+   }
+  },
+  {
+   "photo": "eval/gold/photos/hhkb-pro-2-angled.jpg",
+   "picked": {
+    "ref": "qmk:60_hhkb",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "low-profile",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "model": "none"
+   },
+   "sure": {
+    "ref": 0.858,
+    "language": 1.0,
+    "standard": 1.0,
+    "size": 0.957,
+    "profile": 0.691,
+    "build": 1.0,
+    "exposure": 1.0,
+    "split": 1.0,
+    "model": 1.0
+   },
+   "colours": {
+    "case": "#a8aba2",
+    "alphaCap": "#c0afa6",
+    "alphaLegend": "#3a3638",
+    "modifierCap": "#7e6f6e",
+    "accentCap": "#9b794f"
+   },
+   "corners": [
+    [
+     0.1174,
+     0.243
+    ],
+    [
+     0.9083,
+     0.2315
+    ],
+    [
+     0.943,
+     0.6573
+    ],
+    [
+     0.08,
+     0.6497
+    ]
+   ],
+   "description": {
+    "schema": "keyboard/1",
+    "name": "Läst från fotot",
+    "form": {
+     "size": "60",
+     "arrangement": "row-stagger",
+     "split": "unibody",
+     "height": "low-profile"
+    },
+    "layout": {
+     "standard": "ansi",
+     "ref": "qmk:60_hhkb"
+    },
+    "keycaps": {
+     "profile": "low-profile",
+     "legends": {
+      "language": "en-US"
+     },
+     "colourway": {
+      "alpha": {
+       "cap": "#c0afa6",
+       "legend": "#3a3638"
+      },
+      "modifier": {
+       "cap": "#7e6f6e",
+       "legend": "#3a3638"
+      }
+     }
+    },
+    "internals": {
+     "mechanism": "cherry-mx",
+     "resolution": {
+      "step": "cues",
+      "build": "mx-plate-pcb",
+      "note": "The reader's guess from how the board looks."
+     }
+    },
+    "case": {
+     "colour": "#a8aba2",
+     "keyExposure": "floating"
+    },
+    "provenanceDefault": {
+     "source": "inferred",
+     "by": "model",
+     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+    }
+   }
+  },
+  {
+   "photo": "eval/gold/photos/keychron-k8-grey-wood.jpg",
+   "picked": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "xda",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "model": "none"
+   },
+   "sure": {
+    "ref": 1.0,
+    "language": 1.0,
+    "standard": 1.0,
+    "size": 1.0,
+    "profile": 0.426,
+    "build": 1.0,
+    "exposure": 1.0,
+    "split": 1.0,
+    "model": 1.0
+   },
+   "colours": {
+    "case": "#c7cdcb",
+    "alphaCap": "#dcdede",
+    "alphaLegend": "#312f2f",
+    "modifierCap": "#9ea8ae",
+    "accentCap": "#ba1e23"
+   },
+   "corners": [
+    [
+     0.1332,
+     0.427
+    ],
+    [
+     0.8647,
+     0.4293
+    ],
+    [
+     0.8813,
+     0.8126
+    ],
+    [
+     0.116,
+     0.8098
+    ]
+   ],
+   "description": {
+    "schema": "keyboard/1",
+    "name": "Läst från fotot",
+    "form": {
+     "size": "tkl",
+     "arrangement": "row-stagger",
+     "split": "unibody",
+     "height": "standard"
+    },
+    "layout": {
+     "standard": "ansi",
+     "ref": "qmk:tkl_ansi"
+    },
+    "keycaps": {
+     "profile": "xda",
+     "legends": {
+      "language": "en-US"
+     },
+     "colourway": {
+      "alpha": {
+       "cap": "#dcdede",
+       "legend": "#312f2f"
+      },
+      "modifier": {
+       "cap": "#9ea8ae",
+       "legend": "#312f2f"
+      }
+     }
+    },
+    "internals": {
+     "mechanism": "cherry-mx",
+     "resolution": {
+      "step": "cues",
+      "build": "mx-plate-pcb",
+      "note": "The reader's guess from how the board looks."
+     }
+    },
+    "case": {
+     "colour": "#c7cdcb",
+     "keyExposure": "floating"
+    },
+    "provenanceDefault": {
+     "source": "inferred",
+     "by": "model",
+     "note": "Read by the reader (training/runs/r3); key positions from the layout library, the rest the builder's defaults."
+    }
+   }
+  }
+ ]
+}

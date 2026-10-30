@@ -42,7 +42,23 @@ keyboard-from-photo/
 │   ├── index.html         the stage (shared markup), the examples; the shared header and footer
 │   ├── hur-funkar-det.html, licenser.html  made by publishing/make-about.py from the records, never by hand
 │   ├── site.json          the shared header and footer's contents: logo, name, motto, menu, facts
-│   ├── src/main.js        reading an example (scan, trace, stamp), the photo's flight, the 3D build
+│   ├── src/main.js        reading an example (scan, trace, stamp), the photo's flight, the 3D build;
+│   │                      fromDescription: a keyboard/1 description built in the browser and shown the same way
+│   ├── src/building/      the builder's JavaScript twin (eval/references/building/ is the reference): a
+│   │                      description -> the animated GLB on the desk, in the browser (build-keyboard.js)
+│   │   ├── build-keyboard.js   the chain: toRef -> build -> atlas -> toGlb -> mergeSetting; loadKit (the page's data)
+│   │   ├── from-description.js, model.js, internals.js, legends.js, assembly.js, glb.js, merge-setting.js
+│   │   │                  one per Python module, same names and order of work
+│   │   ├── shapes.js      Mesh, rounded rectangles, prisms (model.py's, shared by model.js and internals.js)
+│   │   ├── python-numbers.js, libm-values.js  Python's rounding, modulo, mean and distance, and the Mac libm's
+│   │   │                  sin/cos/tan where V8's differ: the same numbers as the Python builder
+│   │   ├── png-encoding.js    the atlas as PNG where there is no canvas (Node)
+│   │   └── data/          copies of description/keycap-profiles.json, mechanisms.json, layouts/ and the legend
+│   │                      fonts (the test checks they are the originals), fetched by the page
+│   ├── src/reading/       the reader in the browser: reader-net.js (the network in JS, Pillow's resize, readPhoto),
+│   │                      reader-gpu.js (the same on WebGPU), describe.js (read-photo.py's describe), reader-worker.js
+│   │                      and reader-client.js (it runs in a worker, started on the first photo)
+│   ├── models/reader/     the trained reader for the page: model.json, model.bin (training/reader/export-js.py)
 │   ├── src/style.css      only what differs from the shared stage: the key trace, the 3D view element
 │   ├── examples/          the 3D gold as examples, on the desk: photo, thumb, model.glb, trace.json (make-examples.py)
 │   ├── standard/          the standard keyboard built for one's own photo: model.glb, description.json (make-standard.py)
@@ -52,7 +68,11 @@ keyboard-from-photo/
 │   └── icon.svg, favicon.ico, apple-touch-icon.png, icon-*.png, og.jpg, manifest.webmanifest
 ├── tests/
 │   ├── test_descriptions_build.py   descriptions alone rebuild the models byte for byte; sparse ones, key states and colour roles build right
-│   └── test_scenarios.py   seeded scenarios (missing, recoloured, swapped, marked, pressed caps; layouts with changes; every product layout) build as described
+│   ├── test_scenarios.py   seeded scenarios (missing, recoloured, swapped, marked, pressed caps; layouts with changes; every product layout) build as described
+│   ├── builder-in-javascript.test.mjs   the JavaScript twin builds each reference as the Python model.glb (and on
+│   │                      the desk as its example): nodes, animation, positions, extras (`node --test keyboard-from-photo/tests/`)
+│   ├── reader-in-javascript.test.mjs   the reader in JS answers as PyTorch, shrinks as Pillow, describes as read-photo.py
+│   └── fixtures/          the reader's reference outputs and gold readings (training/reader/export-js.py)
 ├── publishing/
 │   ├── build.mjs          app/ -> dist/ with web-shell's builder
 │   ├── make-examples.py   eval/references/boards/ -> app/examples/ (each merged into the desk)

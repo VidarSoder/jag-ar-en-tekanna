@@ -216,6 +216,38 @@ good training material.
   F-row; MX Mechanical's bottom row has 8 keys; Muse65 HE's space is 6.25u; GMMK 3 Pro 100 % right
   mods are Alt/Fn/Menu/Ctrl; the Apex Pro photo URLs show the Apex Pro Mini.
 
+### In the browser: the builder and the reader (2026-10-30)
+
+- **One's own photo is read and built in the browser** (`app/src/main.js` `fromPhoto`): the reader
+  (`training/runs/r3`) reads it in a worker (`app/src/reading/`), `describe()` makes it keyboard/1,
+  the JS builder (`app/src/building/`) builds it, `showModel` plays it; "N tangenter, lästa från
+  ditt foto (provläsning)". If reading or building fails: the standard keyboard, "ditt foto gick
+  inte att läsa". The local reading server (`serve-reading.py`) is no longer used by the page.
+- **The reader in JS**: `training/reader/export-js.py <run>` writes `app/models/reader/`
+  (model.json with the vocab lists, model.bin float16, 7.2 MB, fetched on the first photo) and
+  the test fixtures. It runs on WebGPU where there is one (`reader-gpu.js`: the mug part's shaders,
+  copied; about 0.2 s) and in plain JS elsewhere (about 1 s on the M3, more on a phone). Not
+  onnxruntime-web: the site's CSP (web-shell) allows scripts only from itself, and its wasm runtime
+  is ~10 MB for 7 MB of weights. The photo is shrunk exactly as Pillow does (`pillowBilinear`).
+  Checked in a browser on eight gold photos against `read-photo.py`: every name the same, colours
+  within one step of 255, corners within 0.006 (`tests/fixtures/reader-gold.json`). A new run:
+  run export-js.py, then the tests.
+- **The JS builder is caught up with main** (internals v2, layouts and patches, rotated keys,
+  bodies, knobs and controls, decals, marks, v5 anatomy, the monitor's terminal): every reference,
+  the examples on the desk and the standard keyboard build bit for bit as Python's, and 155
+  scenarios (all 129 products, the seeded reference scenarios, knobs, split, membranes) checked
+  once. Not ported: the photo laid on special caps and decals from the photo (they need the photo
+  and its camera fit in the browser), so office-black-100 is left out of the test. Exactness needs
+  `python-numbers.js`: Python's rounding, numpy's pairwise mean, a correctly rounded `math.dist`,
+  and `libm-values.js`, the Mac libm's sin/cos/tan where V8's differ by an ulp (remake it when the
+  builder gains an angle).
+- **Tests**: `node --test keyboard-from-photo/tests/` (also in CI): `builder-in-javascript` and
+  `reader-in-javascript`. `app/src/building/data/` holds copies of description/'s tables,
+  layouts and the fonts; the test fails when they differ (copy them again after a change).
+- **Hur funkar det**: `make-about.py`'s text now says own photos are read (a first reader, in the
+  browser). The page itself was not remade in the port's worktree (its time log lacks the part's
+  hours): run make-about.py in the main checkout.
+
 ## Next, in order
 
 1. **Deploy on push**: `.github/workflows/deploy-sites.yml` (commit `1c8acbc`) deploys `tangent` and
@@ -232,9 +264,8 @@ good training material.
    Moonlander: ask the owner for their own photos (goal.md "Fallback"), never leave them out.
    Build a reference per board as in `eval/references/README.md` (layout.json by eye, fit, build,
    check IoU ≥ 93 %).
-3. **The builder in JavaScript, then the only builder** (session "Port the keyboard builder to the
-   browser", resumed 2026-10-30): catch the JS port up with main, run the reader in the browser
-   (ONNX), read and build one's own photo on the page, deploy. Then, as the owner decided
+3. **The only builder** (the JS port and the reader in the browser are done, see above). As the
+   owner decided
    (2026-10-30), **one builder**: the JS builder becomes the only one, Python (references,
    examples, synthetic data, reading, tests) calls it through a Node script, the Python builder
    modules are removed, and the reader's names and `describe()` live in one place. Until then a

@@ -24,6 +24,12 @@ photo ──reader──▶ keyboard/1 description ──to_ref──▶ builder
 - **The page reads the GLB, nothing else** (`app/src/main.js` `showModel`): the build's beats, its
   length, the stack's heights and the board's footprint come from the file's
   `scenes[0].extras.assembly`. A GLB built in the browser plays exactly as the examples do.
+- **The same chain runs in the browser**: `app/src/building/` is the Python builder's JavaScript
+  twin (`build-keyboard.js` `buildKeyboard(description, kit)`, then `main.js` `fromDescription`).
+  For every reference (and the sparse, bare, key-state and chiclet variants of each) it writes the
+  Python GLB's nodes, positions, animation and extras bit for bit; only the legend atlas's pixels
+  differ a little (canvas text, not Pillow's), its cells and texture coordinates are the same.
+  `tests/builder-in-javascript.test.mjs` checks it. Change the two builders together.
 
 ## What the reader outputs, and what each field does
 
@@ -96,12 +102,11 @@ keyboard** (`description/standard/standard-keyboard.json`); the page says so in 
 
 ## Still to build before the reader can run on the page
 
-1. **The builder in the browser.** `from_description`, `model`, `internals`, `legends` (the atlas,
-   drawn with the same fonts on a canvas), `glb`, `assembly`, `merge_setting` and the camera fit
-   (`viewing/camera.py`) exist in Python;
-   the page runs everything locally, so they need a JavaScript twin. Its test: for each reference
-   description, the JS GLB has the same nodes, the same animation channels and times, and geometry
-   equal to the Python GLB within 0.01 mm (the legend atlas may differ by font rasterising).
+1. ~~**The builder in the browser.**~~ Done (2026-10-30): `app/src/building/`, the same GLB as
+   Python's for every reference, example and the standard keyboard (tests/builder-in-javascript).
+   Left: the camera fit (`viewing/camera.py`) and with it the photo's print on special caps and
+   decals taken from the photo; the build runs on the page's thread (about half a second).
+   The reader runs in the browser too (`app/src/reading/`, tests/reader-in-javascript).
 2. **The reader** itself (approach.md, "The training recipe to start from"), trained to output
    these fields, with the references and synthetic renders made by this builder as targets.
 3. Not drawn yet, though the schema has them: `keys[].colour.light` and `translucent`, per-key

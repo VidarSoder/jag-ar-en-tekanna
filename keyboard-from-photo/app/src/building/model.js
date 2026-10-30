@@ -1,0 +1,326 @@
+// A keyboard as triangles, from the builder's input (from-description.js toRef). The twin of
+// eval/references/building/model.py, the reference, which says how each piece is shaped.
+//
+// Millimetres; x to the right, y toward the back, z up; the case's front-left bottom corner near
+// the origin. Keys come in key units (u, top-left origin, y down, as keyboard/1), placed at the
+// pitch. The case is a tray round the mechanism with a top deck that has a hole per keycap; the
+// keycaps follow their profile's row heights and top tilts (description/keycap-profiles.json),
+// share the material "keys" and are textured with the legend atlas (legends.js).
+//
+//   const built = build(ref, { profiles, internals });   // internals: internalsOf(mechanisms)
+//   built.mesh (shapes.js Mesh), built.atlas ({ layout, faces }, painted by legends.js), built.parts
+
+import { bodies, controlsOf, keyColours, keyRects, keyTurn } from "./from-description.js";
+import { layoutAtlas } from "./legends.js";
+import { cos, pyRound, radians, sin, tan } from "./python-numbers.js";
+import { deck, Mesh, prism, roundedRect } from "./shapes.js";
+
+// The case as a tray: outer walls up to the rim (rim(y)), a band across the rim's top, inner
+// walls down to the floor (floor(y)), the floor, and the bottom.
+export function tray(mesh, outerBox, radius, innerBox, rim, floor, mat = "case") {
+  const [ox0, oy0, ox1, oy1] = outerBox;
+  const [ix0, iy0, ix1, iy1] = innerBox;
+  const outer = roundedRect(ox0, oy0, ox1, oy1, radius, 6);
+  const inner = roundedRect(ix0, iy0, ix1, iy1, Math.max(0.5, radius - Math.min(ix0 - ox0, iy0 - oy0, ox1 - ix1, oy1 - iy1)), 6);
+  const n = outer.length;
+  const p = (q, z) => [q[0], q[1], z];
+  for (let i = 0; i < n; i++) {
+    const a = outer[i], b = outer[(i + 1) % n];
+    mesh.quad(p(a, 0.0), p(b, 0.0), p(b, rim(b[1])), p(a, rim(a[1])), mat);                   // outer wall
+    const c = inner[i], d = inner[(i + 1) % n];
+    mesh.quad(p(a, rim(a[1])), p(b, rim(b[1])), p(d, rim(d[1])), p(c, rim(c[1])), mat);       // rim band
+    mesh.quad(p(d, rim(d[1])), p(d, floor(d[1])), p(c, floor(c[1])), p(c, rim(c[1])), mat);   // inner wall
+  }
+  const cx = (ix0 + ix1) / 2, cy = (iy0 + iy1) / 2;
+  for (let i = 0; i < n; i++) {
+    const c = inner[i], d = inner[(i + 1) % n];
+    mesh.tri([cx, cy, floor(cy)], p(c, floor(c[1])), p(d, floor(d[1])), mat);                // floor
+    const a = outer[i], b = outer[(i + 1) % n];
+    mesh.tri([(ox0 + ox1) / 2, (oy0 + oy1) / 2, 0.0], p(b, 0.0), p(a, 0.0), mat);             // bottom
+  }
+}
+
+const KNOB_RIDGES = 36;          // knurls round a knob's side (an approximation: knobs vary)
+
+// A rotary knob standing on z0: a knurled side (ridges in and out), a chamfer to a flat top, and a
+// short line on the top showing where it points.
+export function knob(mesh, cx, cy, z0, d, h, mat, markMat = "knob-mark") {
+  const n = KNOB_RIDGES * 2;
+  const at = (r, k, z) => [cx + r * cos(2 * Math.PI * k / n), cy + r * sin(2 * Math.PI * k / n), z];
+  const side = (k) => (k % 2 === 0 ? d / 2 : d / 2 - 0.35);
+  const ring = (f) => Array.from({ length: n }, (_, k) => f(k));
+  prism(mesh, ring((k) => at(side(k), k, z0)), ring((k) => at(side(k), k, z0 + h - 0.8)), mat);
+  prism(mesh, ring((k) => at(side(k), k, z0 + h - 0.8)), ring((k) => at(d / 2 - 0.8, k, z0 + h)), mat, mat, [cx, cy, z0 + h]);
+  const w = 0.5, l = d * 0.28;                               // the pointer, toward the back
+  mesh.quad([cx - w, cy + d / 2 - 1.4 - l, z0 + h + 0.03], [cx + w, cy + d / 2 - 1.4 - l, z0 + h + 0.03],
+    [cx + w, cy + d / 2 - 1.4, z0 + h + 0.03], [cx - w, cy + d / 2 - 1.4, z0 + h + 0.03], markMat);
+}
+
+// A roller (a wheel turned by its edge): ridged round its rim, its axis left to right, its middle at z.
+export function roller(mesh, cx, cy, z, d, width, mat) {
+  const n = KNOB_RIDGES * 2;
+  const rim = (k) => (k % 2 === 0 ? d / 2 : d / 2 - 0.4);
+  const at = (x, k) => [x, cy + rim(k) * cos(2 * Math.PI * k / n), z + rim(k) * sin(2 * Math.PI * k / n)];
+  const x0 = cx - width / 2, x1 = cx + width / 2;
+  for (let k = 0; k < n; k++) {
+    mesh.quad(at(x0, k), at(x0, k + 1), at(x1, k + 1), at(x1, k), mat);
+    mesh.tri([x0, cy, z], at(x0, k + 1), at(x0, k), mat);
+    mesh.tri([x1, cy, z], at(x1, k), at(x1, k + 1), mat);
+  }
+}
+
+export function rowOf(key, profile) {
+  const rows = profile.rows ?? {};
+  const want = key.profileRow;
+  if (want != null && Object.hasOwn(rows, want)) return rows[want];
+  const first = Object.values(rows)[0];
+  return first ?? { heightMm: 9.0, topTiltDeg: 0 };
+}
+
+// lo..hi shrunk by `by` on each side, but never below `least` mm (or its own size) across: a tiny
+// key (a 3 mm bar button) keeps a cap rather than turning inside out.
+export function inset(lo, hi, by, least = 0.6) {
+  if (hi - lo - 2 * by >= least) return [lo + by, hi - by];
+  const half = Math.min(least, hi - lo) / 2, mid = (lo + hi) / 2;
+  return [mid - half, mid + half];
+}
+
+// The cap's sizes from its profile: the gap to the pitch and the top's shrink, each way (mm).
+function capSizes(profile) {
+  const bw = profile.bottomMm ?? {}, tw = profile.topMm ?? {};
+  return {
+    dw: 19.05 - (bw.w || 18.16), dd: 19.05 - (bw.d || 18.16),
+    sw: (bw.w || 18.16) - (tw.w || 12.36), sd: (bw.d || 18.16) - (tw.d || 14.16),
+  };
+}
+
+// The cap's top face [tx0, ty0, tx1, ty1] in mm over the slot (x0..x1, y0..y1).
+export function capTop(x0, y0, x1, y1, profile) {
+  const { dw, dd, sw, sd } = capSizes(profile);
+  const [bx0, bx1] = inset(x0, x1, dw / 2), [by0, by1] = inset(y0, y1, dd / 2);
+  const [tx0, tx1] = inset(bx0, bx1, sw / 2), [ty0, ty1] = inset(by0, by1, sd / 2);
+  return [tx0, ty0, tx1, ty1];
+}
+
+// One keycap over the slot (x0..x1, y0..y1) in mm, base at baseZ. With `cell` (its place in the
+// legend atlas), the top face maps onto the cell (the back edge at the cell's top) and the sides
+// onto a plain spot of it.
+export function keycap(mesh, x0, y0, x1, y1, baseZ, profile, row, mat, cell = null) {
+  const { dw, dd, sw, sd } = capSizes(profile);
+  const [bx0, bx1] = inset(x0, x1, dw / 2), [by0, by1] = inset(y0, y1, dd / 2);
+  const [tx0, tx1] = inset(bx0, bx1, sw / 2), [ty0, ty1] = inset(by0, by1, sd / 2);
+  const h = row.heightMm || 9.0;
+  const tilt = radians(row.topTiltDeg || 0);
+  const dish = profile.dishDepthMm || 0.0;
+  const cy = (ty0 + ty1) / 2;
+  const W = tx1 - tx0;
+  const bottom = roundedRect(bx0, by0, bx1, by1, 1.0).map(([x, y]) => [x, y, baseZ]);
+  const topZ = (x, y) => {
+    const s = W > 0 ? 2 * (x - (tx0 + tx1) / 2) / W : 0;
+    const k = W > 0 ? s * s : 0;
+    return baseZ + h - (y - cy) * tan(tilt) - dish * (1 - Math.min(k, 1));
+  };
+  const top = roundedRect(tx0, ty0, tx1, ty1, 2.0).map(([x, y]) => [x, y, topZ(x, y)]);
+  const centre = [(tx0 + tx1) / 2, cy, topZ((tx0 + tx1) / 2, cy)];
+  if (cell) {
+    const [u0, v0, u1, v1] = cell.rect, plain = cell.plain;
+    const topLevel = baseZ + h - dish - Math.abs(ty1 - ty0) * Math.abs(tan(tilt)) - 0.5;
+    mesh.uvOf = (q) => {
+      if (q[2] < topLevel) return plain;                    // bottom ring: a side
+      const fx = Math.min(Math.max((q[0] - tx0) / (tx1 - tx0), 0), 1);
+      const fy = Math.min(Math.max((ty1 - q[1]) / (ty1 - ty0), 0), 1);
+      return [u0 + fx * (u1 - u0), v0 + fy * (v1 - v0)];
+    };
+  }
+  prism(mesh, bottom, top, mat, mat, centre);
+  mesh.uvOf = null;
+}
+
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const MISSING = ["cap-missing", "switch-missing", "empty"];
+
+// Triangles for the case and every key, and the parts (for the GLB's nodes and the animation).
+// (The photo's print on special caps, model.py photo_skin, needs the photo and its camera: not
+// in the browser yet, so parts.skins is empty.)
+export function build(ref, { profiles, internals }) {
+  const kb = ref.keyboard;
+  const pitch = ref.pitchMm ?? 19.05;
+  const c = ref.case;                                       // in u: left, back (top of photo), right, front
+  const [left, back, right, front] = c.extentU;
+  const W = (right - left) * pitch, D = (front - back) * pitch;
+  const fh = c.frontHeightMm, bh = c.backHeightMm;
+  const r = c.cornerRadiusMm ?? 6.0;
+  const toMm = (u, v) => [(u - left) * pitch, (front - v) * pitch];   // u (y down) -> mm (y back)
+  const plane = (y) => fh + (bh - fh) * y / D;
+  const mesh = new Mesh();
+  const keycaps = kb.keycaps ?? {};
+  let profile = keycaps.profileGeometry || (Object.hasOwn(profiles, keycaps.profile ?? "") ? profiles[keycaps.profile] : profiles.oem);
+  if (profile.basis === "unknown") profile = profiles.oem;
+  const sink = c.keySinkMm ?? 2.0;
+  const capBase = (y) => plane(y) - sink;
+  const drawing = ref.legendDrawing ?? {};
+  const caps = [], faces = [], slots = new Map(), capOf = new Map();
+  kb.keys.forEach((key, i) => {
+    const state = key.state ?? "complete";
+    const [cap, legendColour] = keyColours(kb, key);
+    keyRects(key).forEach(([x, y, w, h], j) => {
+      const [ax, ay] = toMm(x, y + h);
+      const [bx, by] = toMm(x + w, y);
+      if (j === 0) slots.set(i, [key, ax, ay, bx, by, state]);
+      if (MISSING.includes(state)) return;                  // no cap on it: the board as it is
+      const [tx0, ty0, tx1, ty1] = capTop(ax, ay, bx, by, profile);
+      const draw = drawing[String(i)] ?? {};
+      faces.push({ wMm: tx1 - tx0, hMm: ty1 - ty0, capRgb: rgb(cap), legend: j === 0 ? key.legend : null,
+        style: draw.style ?? "center", worn: draw.worn, colour: rgb(legendColour), marks: j === 0 ? key.marks : null });
+      caps.push([i, key, ax, ay, bx, by]);
+      if (!capOf.has(i)) capOf.set(i, cap);
+    });
+  });
+  // A rotated key (KLE's r, rx, ry): its cap is drawn turned (mesh.xform); its switch, holes and
+  // cut-outs sit under the turned cap's middle, square to the board.
+  const turnOf = (key) => {
+    const t = keyTurn(key);
+    if (!t) return null;
+    const [cx, cy] = toMm(t[1], t[2]);
+    const a = -radians(t[0]);                                // clockwise on the layout (y down) is negative here
+    return (q) => [cx + (q[0] - cx) * cos(a) - (q[1] - cy) * sin(a), cy + (q[0] - cx) * sin(a) + (q[1] - cy) * cos(a), ...q.slice(2)];
+  };
+  const turns = new Map();
+  kb.keys.forEach((k, i) => { if (keyTurn(k)) turns.set(i, turnOf(k)); });
+  const settled = (i, ax, ay, bx, by) => {
+    if (!turns.has(i)) return [ax, ay, bx, by];
+    const [mx, my] = turns.get(i)([(ax + bx) / 2, (ay + by) / 2]);
+    return [mx - (bx - ax) / 2, my - (by - ay) / 2, mx + (bx - ax) / 2, my + (by - ay) / 2];
+  };
+  // What is inside, per body (a split board's halves each have theirs): the mechanism's layers and
+  // every key's switch, under its cap.
+  const formSplit = kb.form?.split;
+  const groups = kb.keys.length > 1 ? bodies(kb.keys, { split: formSplit === "split", whole: formSplit === "unibody" }) : [kb.keys.map((_, i) => i)];
+  const bezel = kb.case?.bezelMm || {};
+  const margin = ["left", "top", "right", "bottom"].reduce((s, side) => s + (bezel[side] || 8.0), 0) / 4;
+  const lines = new Map(), subs = [], anatomy = [], outlines = [];
+  let inside = null;
+  for (const members of groups) {
+    const mine = new Map(members.filter((i) => slots.has(i)).map((i) => [i, settled(i, ...slots.get(i).slice(1, 5))]));
+    if (!mine.size) continue;
+    const v = [...mine.values()];
+    let area = [Math.min(...v.map((q) => q[0])) - 1.5, Math.min(...v.map((q) => q[1])) - 1.5, Math.max(...v.map((q) => q[2])) + 1.5, Math.max(...v.map((q) => q[3])) + 1.5];
+    area = [Math.max(area[0], 2.0), Math.max(area[1], 2.0), Math.min(area[2], W - 2.0), Math.min(area[3], D - 2.0)];
+    inside = internals.add(mesh, ref, [...mine.keys()].sort((a, b) => a - b).map((i) => [i, slots.get(i)[0], ...mine.get(i), slots.get(i)[5]]), capBase, area);
+    for (const [group, items] of inside.lines) {
+      if (!lines.has(group)) lines.set(group, []);
+      lines.get(group).push(...items);
+    }
+    const known = new Set(subs.map((q) => q.label));
+    subs.push(...inside.subs.filter((p) => !known.has(p.label)));
+    anatomy.push(inside.anatomy);
+    const outer = groups.length === 1 ? [0, 0, W, D] : [Math.max(area[0] - margin + 1.5, 0), Math.max(area[1] - margin + 1.5, 0),
+      Math.min(area[2] + margin - 1.5, W), Math.min(area[3] + margin - 1.5, D)];
+    outlines.push([outer, area, members]);
+  }
+  const { build: buildName, layers, zero } = inside;
+  const anatomyOf = anatomy.length === 1 ? anatomy[0] : { build: anatomy[0].build, bodies: anatomy };
+  // The case: per body a tray round them, its rim at the case top, its floor under the lowest
+  // layer, and its top deck over the key area with a hole per keycap (its bottom, 0.35 mm round).
+  const lowest = Math.min(...layers.map(([, b]) => b));
+  const floor = (y) => Math.max(1.2, zero(y) + lowest - 0.3);
+  mesh.group = "case";
+  const { dw, dd } = capSizes(profile);
+  const gw = dw / 2 - 0.35, gd = dd / 2 - 0.35;
+  let holeInk = [];
+  for (const [outer, area, members] of outlines) {
+    tray(mesh, outer, r, area, plane, floor);
+    const holes = [];
+    for (const i of members) {
+      const key = kb.keys[i];
+      if (key.state === "empty") continue;                  // no key at all here: the case is whole
+      for (const [x, y, w, h] of keyRects(key)) {
+        let [ax, ay] = toMm(x, y + h);
+        let [bx, by] = toMm(x + w, y);
+        if (turns.has(i)) {                                  // a turned key: the hole round its turned outline
+          const pts = [[ax, ay], [bx, ay], [bx, by], [ax, by]].map((p) => turns.get(i)(p));
+          [ax, ay, bx, by] = [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];
+        }
+        holes.push([Math.max(ax + gw, area[0]), Math.max(ay + gd, area[1]), Math.min(bx - gw, area[2]), Math.min(by - gd, area[3])]);
+      }
+    }
+    holeInk = holeInk.concat(deck(mesh, area, holes, plane));
+  }
+  // What is printed on the case outside the keys (case.decals): drawn from its text (the photo's
+  // pixels need its camera: not in the browser yet), packed into the same atlas.
+  const marks = [];
+  for (const decal of kb.case?.decals || []) {
+    if (!decal.atMm?.length || !decal.sizeMm?.length) continue;
+    faces.push({ wMm: decal.sizeMm[0], hMm: decal.sizeMm[1], decal });
+    marks.push(decal);
+  }
+  const layout = layoutAtlas(faces);
+  let cells = layout.cells;
+  marks.forEach((decal, n) => {
+    const cell = cells[cells.length - marks.length + n];
+    const [[cx, cy], [w, h]] = [decal.atMm, decal.sizeMm];
+    const a = radians(decal.rotationDeg ?? 0.0);
+    const corner = (lx, ly) => [cx + lx * cos(a) - ly * sin(a), cy + lx * sin(a) + ly * cos(a)];
+    const [u0, v0, u1, v1] = cell.rect;
+    const pts = [corner(-w / 2, -h / 2), corner(w / 2, -h / 2), corner(w / 2, h / 2), corner(-w / 2, h / 2)];
+    const uvs = new Map([[pts[0], [u0, v1]], [pts[1], [u1, v1]], [pts[2], [u1, v0]], [pts[3], [u0, v0]]].map(([p, uv]) => [`${p[0]},${p[1]}`, uv]));
+    mesh.uvOf = (q) => uvs.get(`${q[0]},${q[1]}`) ?? [u0, v0];   // the cell's top is the back
+    mesh.group = "case";
+    mesh.quad(...pts.map(([x, y]) => [x, y, plane(y) + 0.06]), "decal");
+    mesh.uvOf = null;
+  });
+  if (marks.length) cells = cells.slice(0, cells.length - marks.length);
+  const spans = new Map();
+  const travel = internals.TRAVEL[buildName] ?? 3.5;
+  caps.forEach(([i, key, ax, ay, bx, by], n) => {
+    const base = capBase((ay + by) / 2) - (key.pressed ? travel : 0.0);   // held down in the photo
+    mesh.key = i;
+    mesh.xform = turns.get(i) ?? null;
+    if (key.kind === "encoder") {                            // a knob in the key's place, its own colour or metal
+      const own = key.colour?.cap;
+      knob(mesh, (ax + bx) / 2, (ay + by) / 2, base, Math.min(bx - ax, by - ay) * 0.92, (rowOf(key, profile).heightMm || 9.0) + 3.0, own ? `int:${own}` : "knob");
+    } else {
+      keycap(mesh, ax, ay, bx, by, base, profile, rowOf(key, profile), "keys", cells[n]);
+    }
+    mesh.xform = null;
+    const [sx0, sy0, sx1, sy1] = settled(i, ax, ay, bx, by);
+    const [x0, y0, x1, y1, z] = spans.get(i) ?? [sx0, sy0, sx1, sy1, base];
+    spans.set(i, [Math.min(x0, sx0), Math.min(y0, sy0), Math.max(x1, sx1), Math.max(y1, sy1), Math.min(z, base)]);
+  });
+  mesh.key = -1;
+  mesh.group = "case";                                       // knobs, dials, rollers and buttons on the case
+  for (const ctl of controlsOf(kb)) {
+    const [cx, cy] = toMm(ctl.x, ctl.y);
+    const mat = ctl.colour ? `int:${ctl.colour}` : "knob";
+    if (ctl.kind === "knob" || ctl.kind === "dial") {
+      const d = ctl.diameterMm || (ctl.kind === "knob" ? 18.0 : 30.0);
+      knob(mesh, cx, cy, plane(cy), d, ctl.kind === "knob" ? 10.0 : 6.0, mat);
+    } else if (ctl.kind === "roller" || ctl.kind === "scroll-wheel") {   // a wheel turned by its edge, half sunk in the case
+      const d = ctl.diameterMm || 16.0;
+      roller(mesh, cx, cy, plane(cy) - d * 0.15, d, (ctl.w || 1.0) * pitch * 0.9, mat);
+    } else {                                                 // a small flat button
+      const w = (ctl.w || 0.5) * pitch;
+      const ring = roundedRect(cx - w / 2, cy - w / 3, cx + w / 2, cy + w / 3, 1.2);
+      prism(mesh, ring.map(([x, y]) => [x, y, plane(cy)]), ring.map(([x, y]) => [x, y, plane(cy) + 1.6]), mat, mat);
+    }
+  }
+  // Each key as a part of its own: its pivot (the middle of its footprint, at its base, in mm) and
+  // where it sits in the layout.
+  const keys = [...spans].sort((a, b) => a[0] - b[0]).map(([i, [x0, y0, x1, y1, z]]) => {
+    const key = kb.keys[i];
+    return { index: i, pivotMm: [pyRound((x0 + x1) / 2, 3), pyRound((y0 + y1) / 2, 3), pyRound(z, 3)],
+      u: [key.x, key.y], w: key.w ?? 1, legend: (key.legend ?? {}).main ?? "",
+      sizeMm: [pyRound(x1 - x0, 3), pyRound(y1 - y0, 3)], cap: capOf.get(i) };
+  });
+  const switches = [];
+  for (const [i, [k, ax0, ay0, bx0, by0, st]] of [...slots].sort((a, b) => a[0] - b[0])) {
+    if (st === "switch-missing" || st === "empty") continue;
+    const [ax, ay, bx, by] = settled(i, ax0, ay0, bx0, by0);
+    switches.push({ index: i, pivotMm: [pyRound((ax + bx) / 2, 3), pyRound((ay + by) / 2, 3), pyRound(zero((ay + by) / 2), 3)], w: k.w ?? 1 });
+  }
+  const stabs = [...new Set(mesh.g.filter((g) => g.startsWith("stab:")).map((g) => Number(g.slice(5))))].sort((a, b) => a - b);
+  const parts = { keys, switches, layers: layers.map(([label]) => label), internals: buildName, stabs, ink: { case: holeInk }, skins: [],
+    lines, anatomy: anatomyOf, subs,
+    case: { widthMm: pyRound(W, 3), depthMm: pyRound(D, 3), frontMm: fh, backMm: bh, cornerMm: r } };
+  return { mesh, atlas: { layout, faces }, parts };
+}
