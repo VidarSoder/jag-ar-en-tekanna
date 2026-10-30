@@ -502,6 +502,8 @@ def main():
         """The k-th synthetic sample in place of the last (the caller drops its tensors first)."""
         if dev.type == "cuda":
             torch.cuda.empty_cache()
+        elif dev.type == "mps":  # MPS keeps freed buffers too: on the MacBook Pro each sample grew the process (14 GB)
+            torch.mps.empty_cache()
         picked = resample(k)
         si, sm = load(picked, *synth_file, PREP, handle_of=handle_file, parts=parts, opening_of=opening_file)
         print(f"synthetic sample {k}: {len(picked)} photos", flush=True)
