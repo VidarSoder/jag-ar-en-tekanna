@@ -1,18 +1,22 @@
 // The reader's worker: reads one's own photo off the page's thread, so the page keeps moving while
-// it works. Gets a photo (a File) and the model's folder; loads the model once (model.json,
-// model.bin: training/reader/export-js.py), on the GPU where it can (reader-net.js createReader);
-// answers with what it read and the keyboard/1 description of it (describe.js). The photo never
+// it works. Gets a photo (a File) and the model's folder; loads the model once, on the GPU where
+// it can (reader-net.js createReader), ahead of the first photo when the page asks it to warm up
+// (at low priority): model.json and model.bin (training/reader/export-js.py), which the built site
+// names by its content (model.json's "weights", publishing/build.mjs). Answers with what it read and the keyboard/1 description of it (describe.js). The photo never
 // leaves the browser.
 
 import { describe } from "./describe.js";
 import { createReader, modelWeights, readPhoto } from "./reader-net.js";
 
 let reader = null;
-const loadReader = (folder) => (reader ??= (async () => {
-  const [graph, bin] = await Promise.all([
-    fetch(new URL("model.json", folder)).then((r) => { if (!r.ok) throw new Error(`model.json: ${r.status}`); return r.json(); }),
-    fetch(new URL("model.bin", folder)).then((r) => { if (!r.ok) throw new Error(`model.bin: ${r.status}`); return r.arrayBuffer(); }),
-  ]);
+const loadReader = (folder, priority = "auto") => (reader ??= (async () => {
+  const get = async (url) => {
+    const r = await fetch(url, { priority });
+    if (!r.ok) throw new Error(`${url}: ${r.status}`);
+    return r;
+  };
+  const graph = await (await get(new URL("model.json", folder))).json();
+  const bin = await (await get(new URL(graph.weights ?? "model.bin", folder))).arrayBuffer();
   return createReader(graph, modelWeights(graph, bin));
 })().catch((err) => { reader = null; throw err; }));
 
@@ -26,7 +30,11 @@ async function pixels(file) {
   return ctx.getImageData(0, 0, canvas.width, canvas.height);
 }
 
-self.onmessage = async ({ data: { id, file, folder } }) => {
+self.onmessage = async ({ data: { id, file, folder, warm } }) => {
+  if (warm) {
+    loadReader(folder, "low").catch(() => {});                // the first photo tries again
+    return;
+  }
   try {
     const started = performance.now();
     const [net, image] = await Promise.all([loadReader(folder), pixels(file)]);

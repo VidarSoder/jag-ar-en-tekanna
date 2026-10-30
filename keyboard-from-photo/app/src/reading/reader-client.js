@@ -1,6 +1,7 @@
-// The page's side of the reader's worker (reader-worker.js): started on the first photo, so the
-// page loads without the model (7 MB); each photo a promise of what was read and its keyboard/1
-// description. The worker sits beside this file here and beside the bundle in the built site.
+// The page's side of the reader's worker (reader-worker.js): started once the page is idle (warm(),
+// which loads the model, 7 MB, at low priority) or on the first photo, so the page loads without
+// it; each photo a promise of what was read and its keyboard/1 description. The worker sits beside
+// this file here and beside the bundle in the built site.
 
 let worker = null;
 const pending = new Map();
@@ -22,13 +23,23 @@ function start() {
   };
 }
 
+const folder = () => new URL("models/reader/", document.baseURI).href;
+
+// Loads the model in the background, unless the visitor saves data or is on a slow connection
+// (then it loads with the first photo).
+export function warm() {
+  const c = navigator.connection;
+  if (c?.saveData || /(^|-)2g$/.test(c?.effectiveType ?? "")) return;
+  if (!worker) start();
+  worker.postMessage({ warm: true, folder: folder() });
+}
+
 // file: the photo. Resolves to { reading: { picked, sure, colours, corners }, description, backend, ms }.
 export function readInBrowser(file) {
   if (!worker) start();
   const id = ++nextId;
-  const folder = new URL("models/reader/", document.baseURI).href;
   return new Promise((resolve, reject) => {
     pending.set(id, { resolve, reject });
-    worker.postMessage({ id, file, folder });
+    worker.postMessage({ id, file, folder: folder() });
   });
 }

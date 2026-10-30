@@ -224,7 +224,7 @@ good training material.
   ditt foto (provläsning)". If reading or building fails: the standard keyboard, "ditt foto gick
   inte att läsa". The local reading server (`serve-reading.py`) is no longer used by the page.
 - **The reader in JS**: `training/reader/export-js.py <run>` writes `app/models/reader/`
-  (model.json with the vocab lists, model.bin float16, 7.2 MB, fetched on the first photo) and
+  (model.json with the vocab lists, model.bin float16, 7.2 MB) and
   the test fixtures. It runs on WebGPU where there is one (`reader-gpu.js`: the mug part's shaders,
   copied; about 0.2 s) and in plain JS elsewhere (about 1 s on the M3, more on a phone). Not
   onnxruntime-web: the site's CSP (web-shell) allows scripts only from itself, and its wasm runtime
@@ -232,6 +232,14 @@ good training material.
   Checked in a browser on eight gold photos against `read-photo.py`: every name the same, colours
   within one step of 255, corners within 0.006 (`tests/fixtures/reader-gold.json`). A new run:
   run export-js.py, then the tests.
+- **The reader's model loads in the background**: once the page has loaded and gone idle
+  (`requestIdleCallback`, at most 4 s; 3 s where there is none) the worker fetches it at low
+  priority (`reader-client.js` `warm()`), so the first photo is read at once (about 0.3 s on
+  WebGPU); with Save-Data or on 2g it waits for the first photo as before. The built site names
+  the weights by their content (`publishing/build.mjs`: `models/reader/weights/model-<hash>.bin`,
+  named in model.json's `weights`), cached for a year as immutable; model.json is asked for again
+  each time. 8-bit weights were tried and dropped (the owner keeps float16): plain per-channel
+  int8 changed 8 % of profile names and colours by up to 25/255 on the gold.
 - **The JS builder is caught up with main** (internals v2, layouts and patches, rotated keys,
   bodies, knobs and controls, decals, marks, v5 anatomy, the monitor's terminal): every reference,
   the examples on the desk and the standard keyboard build bit for bit as Python's, and 155
