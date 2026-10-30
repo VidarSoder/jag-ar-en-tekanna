@@ -1,10 +1,11 @@
-// Put a keyboard into the gaming desk setting (app/scene/setting.glb) as one GLB, for a viewer that
-// shows one model (model-viewer). The twin of eval/references/building/merge_setting.py, the
-// reference: the keyboard's file is kept whole (its "build" animation and every node's extras),
-// the setting's parts are appended after it with their indices offset, the keyboard is centred on
-// the mat by its case's footprint, and its soft contact shadow is added, growing with the case's
-// footprint in "build", and the words it types appear on the monitor (a terminal window opens as
-// the first key goes down, each letter appears as its key does, a cursor blinks after them).
+// Put a keyboard into the gaming desk setting (app/scene/setting.glb, made by
+// publishing/make-setting.py) as one GLB, for a viewer that shows one model (model-viewer). The
+// keyboard's file is kept whole (its "build" animation and every node's extras); the setting's
+// nodes, meshes, materials, textures, images, samplers, accessors and buffer views are appended
+// after it, their indices offset. Added: the keyboard centred on the mat by its case's footprint; its
+// soft contact shadow, growing with the case's footprint in "build"; and the words it types on the
+// monitor (a terminal window opens as the first key goes down, each letter appears as its key does,
+// a cursor blinks after them).
 //
 //   const merged = await mergeSetting(keyboardGlbBytes, settingGlbBytes, fonts);   // fonts: legends.js loadFonts
 

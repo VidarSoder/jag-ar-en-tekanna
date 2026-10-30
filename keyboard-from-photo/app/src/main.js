@@ -121,7 +121,7 @@ window.buildFromDescription = (description) => run(() => fromDescription(descrip
 const keyCount = (model) => model.build.beats.find((b) => b.part === "keys")?.count ?? 0;
 
 // A built keyboard, from its GLB's bytes. Everything the page needs to show it and narrate its
-// build comes from the file itself (the scene's extras.assembly, written by glb.py): the beats,
+// build comes from the file itself (the scene's extras.assembly, written by building/glb.js): the beats,
 // the length, the stack's heights and the footprint. So a keyboard the reading model builds in the
 // browser plays exactly as the examples do.
 let modelUrl = null;
@@ -151,7 +151,7 @@ function reveal() {
   window.ready = true;                                     // for capturing the page when it is done
 }
 
-// The keyboard builds itself (the model's "build" animation, assembly.py): its plan drawn on the
+// The keyboard builds itself (the model's "build" animation, building/assembly.js): its plan drawn on the
 // mat, every part grown in an exploded stack, the stack held, then assembled from the bottom up,
 // and a word typed on it. The page narrates it in the status box, part by part, flies the camera
 // from close and low over the stack out to the desk as it assembles, and brings the room's light

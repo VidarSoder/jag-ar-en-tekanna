@@ -1,14 +1,15 @@
-// A keyboard/1 description -> the builder's input (model.js build's `ref`). The twin of
-// eval/references/building/from_description.py, which is the reference: this is the only way in,
-// for the hand-made references and for the reading model's output alike, so a description alone
-// builds the same keyboard, legends, colours, internals and animation.
+// A keyboard/1 description -> the builder's input (model.js build's `ref`). This is the only way in:
+// the hand-made references, the synthetic photos and the reader's output all go through it, so a
+// description alone builds the keyboard, its legends, colours, internals and animation.
 //
 //   const ref = toRef(description, library);   // library: description/layouts' layouts, legends, products
 //
-// What it reads, all keyboard/1 fields: keys[] (or layout.ref and its patch entries: expand),
-// keycaps.profile / profileGeometry, keycaps.colourway, case.heightMm, case.bezelMm,
-// case.cornerRadiusMm, case.keySinkMm, case.colour, case.finish, case.decals, features.controls
-// and internals. Where a field is missing the defaults below are used.
+// What it reads, all keyboard/1 fields: keys[] (place and size in u, rotation r/rx/ry, legend with its
+// layout and worn, role and colour, state, pressed, marks, kind "encoder") or layout.ref and its patch
+// entries (expand), keycaps.profile / profileGeometry, keycaps.colourway, case.heightMm, case.bezelMm,
+// case.cornerRadiusMm, case.keySinkMm, case.colour, case.finish, case.decals, features.controls,
+// form.split and internals. Where a field is missing the defaults below are used; a description from
+// a photo should say which of its values are assumed (provenance), as the references do.
 
 import { cos, radians, sin } from "./python-numbers.js";
 

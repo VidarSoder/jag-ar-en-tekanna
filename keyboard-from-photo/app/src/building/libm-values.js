@@ -4,8 +4,9 @@
 // scissor's 32 degrees, the waves' jitter (i 12.9898 for i < 1024), the product layouts' key turns
 // and the keycap profiles' top tilts. Each differs by one ulp (neither libm is always correctly
 // rounded), and one ulp is enough to weld an ink corner 0.01 mm off or move a keyframe across a
-// boundary. Made by comparing the two over those arguments (Python repr against Node's Math); remake
-// it when the builder gains an angle.
+// boundary. Made by comparing the two over those arguments (Python repr against Node's Math), when
+// the builder was moved from Python, so it would build the Python builder's models bit for bit. A new
+// angle needs no entry: what the builder makes now is its own reference.
 
 export const SIN = new Map([
   [3.5342917352885173, -0.38268343236508967], [3.665191429188092, -0.4999999999999998],

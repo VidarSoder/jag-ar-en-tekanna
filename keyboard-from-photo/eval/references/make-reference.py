@@ -22,16 +22,57 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "measuring"))
-from building import decals  # noqa: E402
-from building.from_description import bezel_of, to_ref  # noqa: E402
-from building.glb import INTERNALS, to_glb  # noqa: E402
-from building.model import APPROXIMATE, Mesh, build, prism, rounded_rect  # noqa: E402
+sys.path.insert(0, str(HERE.parent.parent / "building"))
+from builder import Builder  # noqa: E402
 from keys import apply_h, homography, parse, to_straight  # noqa: E402
-from viewing.camera import Camera, fit_camera  # noqa: E402
+from viewing.camera import Camera, fit_camera, place_on_case  # noqa: E402
 from viewing.render import edges, rasterize, shade  # noqa: E402
 
 GOLD = HERE.parent / "gold"
 PITCH = 19.05
+BUILDER = None                                               # the one builder (building/builder.py), started by make()
+
+# Shapes the profile table has no sourced numbers for, drawn so a board looks like itself until a
+# drawing or a measurement gives the real ones. Approximations, never claimed as accurate: a
+# reference using one copies it into its description's keycaps.profileGeometry (basis
+# "approximation"), which the builder reads.
+APPROXIMATE = {
+    "low-uniform": {"basis": "approximation", "note": "Low uniform caps with a shallow dish (K835, Raspberry Pi style), drawn by eye.", "dishDepthMm": 0.4, "bottomMm": {"w": 18.0, "d": 18.0},
+                    "topMm": {"w": 14.8, "d": 14.4}, "rows": {"uniform": {"heightMm": 7.0, "topTiltDeg": 0}}},
+    "chiclet": {"basis": "approximation", "note": "Flat chiclet caps in a frame (Apple style), drawn by eye.", "dishDepthMm": 0.0, "bottomMm": {"w": 15.6, "d": 15.6},
+                "topMm": {"w": 15.2, "d": 15.2}, "rows": {"uniform": {"heightMm": 2.2, "topTiltDeg": 0}}},
+}
+
+
+def bezel_of(kb, extent_u, pitch=PITCH):
+    """The border (mm) between the key grid (the builder's, rotated keys by their corners) and a case
+    outline given in u (left, back, right, front)."""
+    _, (gx0, gy0, gx1, gy1) = BUILDER.ref(kb)
+    left, back, right, front = extent_u
+    return {"left": round((gx0 - left) * pitch, 2), "top": round((gy0 - back) * pitch, 2),
+            "right": round((right - gx1) * pitch, 2), "bottom": round((front - gy1) * pitch, 2)}
+
+
+def to_ref(kb):
+    """The builder's input from the description (its case's extent in u and heights, among others),
+    with the description and the case's numbers as Python has them (so reference.json keeps 1.0 as
+    1.0: the builder's answer comes back through JSON)."""
+    ref = BUILDER.ref(kb)[0]
+    ref["keyboard"] = kb
+    case, own = ref["case"], kb.get("case", {})
+    case["extentU"] = [float(v) for v in case["extentU"]]
+    height = {"front": 18.0, "back": 26.0, **{k: v for k, v in (own.get("heightMm") or {}).items() if v is not None}}
+    case["frontHeightMm"], case["backHeightMm"] = height["front"], height["back"]
+    case["cornerRadiusMm"] = own.get("cornerRadiusMm") or 7.0
+    case["keySinkMm"] = 3.0 if own.get("keySinkMm") is None else own["keySinkMm"]
+    return ref
+
+
+def build(kb, photo=None, camera=None):
+    """The description built: the GLB's bytes, the triangles (mm), their materials and texture
+    coordinates, the legend atlas and the plain material colours."""
+    b = BUILDER.build(kb, photo=photo, camera=camera, mesh=True)
+    return b.glb, b.points, b.tris, b.mats, b.uvs, b.atlas, b.colours
 
 
 def hex_of(rgb):
@@ -169,11 +210,11 @@ def describe(id_, layout, fit, photo_img, mask):
 
 def complete(kb, case, layout, fit):
     """Write what the builder needs into the description itself (keyboard/1 fields), so the
-    description alone rebuilds the model (building/from_description.py): the case's border round
+    description alone rebuilds the model (the one builder, building/): the case's border round
     the key grid and how deep the keys sit, the legend colour, every cap's legend arrangement and
     wear as read off the photo, and the approximated cap shape where no sourced one exists."""
     own = layout.get("describe", {}).get("bezelMm")
-    kb["case"]["bezelMm"] = own or bezel_of(kb["keys"], case["extentU"], PITCH)
+    kb["case"]["bezelMm"] = own or bezel_of(kb, case["extentU"], PITCH)
     kb["case"]["keySinkMm"] = case["keySinkMm"]
     kb["case"]["cornerRadiusMm"] = case["cornerRadiusMm"]
     kb["case"]["heightMm"] = {"front": case["frontHeightMm"], "back": case["backHeightMm"]}
@@ -240,11 +281,18 @@ def case_mesh(case):
     left, back, right, front = case["extentU"]
     W, D = (right - left) * PITCH, (front - back) * PITCH
     fh, bh = case["frontHeightMm"], case["backHeightMm"]
-    m = Mesh()
-    ring = rounded_rect(0, 0, W, D, case.get("cornerRadiusMm", 6.0), seg=4)
-    prism(m, [(x, y, 0.0) for x, y in ring], [(x, y, fh + (bh - fh) * y / D) for x, y in ring], "case", "case", None, "case")
-    pts, tris, _, _ = m.arrays()
-    return pts, tris
+    r = max(0.0, min(case.get("cornerRadiusMm", 6.0), W / 2 - 1e-6, D / 2 - 1e-6))
+    ring = [(cx + r * math.cos(math.radians(a0 + 90 * i / 4)), cy + r * math.sin(math.radians(a0 + 90 * i / 4)))
+            for cx, cy, a0 in ((W - r, r, -90), (W - r, D - r, 0), (r, D - r, 90), (r, r, 180)) for i in range(5)]
+    n = len(ring)
+    bottom = [(x, y, 0.0) for x, y in ring]
+    top = [(x, y, fh + (bh - fh) * y / D) for x, y in ring]
+    tri = []
+    for i in range(n):                                       # the walls, the top and the bottom
+        a, b, c, d = bottom[i], bottom[(i + 1) % n], top[(i + 1) % n], top[i]
+        tri += [(a, b, c), (a, c, d), ((W / 2, D / 2, fh + (bh - fh) / 2), top[i], top[(i + 1) % n]), ((W / 2, D / 2, 0.0), b, a)]
+    pts = np.array([p for t in tri for p in t], float)
+    return pts, np.arange(len(pts)).reshape(-1, 3)
 
 
 def refine_case(case, fit, size, gold, shrink=4, key_h=9.0, heights=True):
@@ -311,14 +359,8 @@ def make(id_):
     mask = Image.open(GOLD / "masks" / f"{id_}.png").convert("L")
     kb, case = describe(id_, layout, fit, photo, mask)
     complete(kb, case, layout, fit)
-    ref = to_ref(kb, PITCH)                                  # the builder's input, from the description alone
+    ref = to_ref(kb)                                         # the builder's input, from the description alone
     case = ref["case"]
-    points, tris, mats, uvs, atlas = build(ref)
-    colours = {m: np.array([int(m[i:i + 2], 16) for i in (5, 7, 9)]) / 255 for m in set(mats) if m.startswith("key:")}
-    colours["case"] = colours["deck"] = colours["decal"] = np.array([int(kb["case"]["colour"][i:i + 2], 16) for i in (1, 3, 5)]) / 255
-    colours.update({m: np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)]) / 255 for m, (c, *_rest) in INTERNALS.items()})
-    (out / "model.glb").write_bytes(to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
-                                           uvs=uvs, atlas=atlas, parts=build.parts))
 
     # the camera from the keys; for a photo from well off vertical, the case's extent and heights
     # from the silhouette, then the camera again with that case (twice)
@@ -334,15 +376,12 @@ def make(id_):
             prov["/case/heightMm"] = {"source": "measured", "confidence": 0.6, "by": "claude",
                                       "note": f"Fitted to the gold silhouette through the camera (seen from {tilt:.0f} degrees off vertical)."}
         kb["case"]["heightMm"] = {"front": case["frontHeightMm"], "back": case["backHeightMm"]}
-        kb["case"]["bezelMm"] = bezel_of(kb["keys"], case["extentU"], PITCH)
+        kb["case"]["bezelMm"] = bezel_of(kb, case["extentU"], PITCH)
         left, back, right, front = case["extentU"]
         kb["case"]["footprintMm"] = {"width": round((right - left) * PITCH, 1), "depth": round((front - back) * PITCH, 1)}
-        ref = to_ref(kb, PITCH)
+        ref = to_ref(kb)
         case = ref["case"]
         cam, rms = fit_camera_to_keys(fit, case, photo.size, key_h)
-        points, tris, mats, uvs, atlas = build(ref)
-        (out / "model.glb").write_bytes(to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
-                                               uvs=uvs, atlas=atlas, parts=build.parts))
     # What is printed on the case (layout.json describe.decals: boxes in the photo, read by eye):
     # placed on the case top through the camera and recorded in the description; then the final
     # build, which takes their pixels from the photo.
@@ -350,16 +389,16 @@ def make(id_):
     if boxes:
         depth = (case["extentU"][3] - case["extentU"][1]) * PITCH
         top = lambda y: case["frontHeightMm"] + (case["backHeightMm"] - case["frontHeightMm"]) * y / depth
-        kb["case"]["decals"] = [{**{k: v for k, v in d.items() if k != "photoBoxPx"}, **decals.place(d["photoBoxPx"], cam, top)} for d in boxes]
+        kb["case"]["decals"] = [{**{k: v for k, v in d.items() if k != "photoBoxPx"}, **place_on_case(d["photoBoxPx"], cam, top)} for d in boxes]
         kb.setdefault("provenance", {})["/case/decals"] = {"source": "seen", "by": "claude",
                                                              "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."}
-    saved = Camera.from_json(cam.as_json())                  # the camera as recorded, so a rebuild matches byte for byte
-    ref = to_ref(kb, PITCH, photo=photo, camera=saved)
+    ref = to_ref(kb)                                          # the camera as recorded, so a rebuild matches byte for byte
     case = ref["case"]
-    points, tris, mats, uvs, atlas = build(ref)
-    (out / "model.glb").write_bytes(to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
-                                           uvs=uvs, atlas=atlas, parts=build.parts))
-    ref = {k: v for k, v in ref.items() if k not in ("photo", "camera")}
+    glb, points, tris, mats, uvs, atlas, plain = build(kb, photo=photo, camera=cam.as_json())
+    (out / "model.glb").write_bytes(glb)
+    colours = {m: np.array([int(m[i:i + 2], 16) for i in (5, 7, 9)]) / 255 for m in set(mats) if m.startswith("key:")}
+    colours["case"] = colours["deck"] = colours["decal"] = np.array([int(kb["case"]["colour"][i:i + 2], 16) for i in (1, 3, 5)]) / 255
+    colours.update({m: np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)]) / 255 for m, c in plain.items()})
     ref["cameraTiltDeg"] = round(tilt, 1)
     ref["camera"] = cam.as_json()
     (out / "reference.json").write_text(json.dumps(ref, indent=1, ensure_ascii=False) + "\n")
@@ -417,5 +456,6 @@ def make(id_):
 
 
 if __name__ == "__main__":
-    for i in sys.argv[1:]:
-        make(i)
+    with Builder() as BUILDER:
+        for i in sys.argv[1:]:
+            make(i)

@@ -34,10 +34,8 @@ import importlib.util  # noqa: E402
 spec = importlib.util.spec_from_file_location("make_reference", REFS / "make-reference.py")
 make_reference = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(make_reference)
-sys.path.insert(0, str(REFS / "building"))
-from merge_setting import merge  # noqa: E402
-
-SETTING = PART / "app" / "scene" / "setting.glb"   # the gaming desk every example is shown on (make-setting.py)
+sys.path.insert(0, str(PART / "building"))
+from builder import Builder  # noqa: E402   (the one builder; it puts each on the gaming desk, app/scene/setting.glb)
 
 # The examples, in the order the page shows them (Swedish first).
 EXAMPLES = ["swedish-office-grey", "apple-wireless-keyboard-swedish", "logitech-k835-norwegian",
@@ -65,6 +63,7 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     listing = []
+    builder = Builder()
     for id_ in EXAMPLES:
         e, board = entries[id_], REFS / "boards" / id_
         fit = json.loads((board / "keys.json").read_text())
@@ -80,7 +79,7 @@ def main():
         side = min(W, H)
         thumb = thumb.crop(((W - side) // 2, (H - side) // 2, (W + side) // 2, (H + side) // 2)).resize((96, 96), Image.LANCZOS)
         thumb.save(d / "thumb.webp", quality=82, method=6)
-        (d / "model.glb").write_bytes(merge((board / "model.glb").read_bytes(), SETTING))
+        (d / "model.glb").write_bytes(builder.merge((board / "model.glb").read_bytes()))
         ph = make_reference.Photo(fit)
         keys = []
         for k in fit["keys"]:
@@ -97,6 +96,7 @@ def main():
                         "iou": check["iou"],
                         "v": hashlib.sha256((d / "model.glb").read_bytes() + (d / "trace.json").read_bytes()).hexdigest()[:10]})
         print(id_, check["keys"], "keys", (d / "model.glb").stat().st_size // 1024, "KB")
+    builder.close()
     (OUT / "examples.json").write_text(json.dumps(listing, indent=1, ensure_ascii=False) + "\n")
 
 

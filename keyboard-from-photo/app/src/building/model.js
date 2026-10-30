@@ -1,11 +1,14 @@
-// A keyboard as triangles, from the builder's input (from-description.js toRef). The twin of
-// eval/references/building/model.py, the reference, which says how each piece is shaped.
+// A keyboard as triangles, from the builder's input (from-description.js toRef).
 //
-// Millimetres; x to the right, y toward the back, z up; the case's front-left bottom corner near
-// the origin. Keys come in key units (u, top-left origin, y down, as keyboard/1), placed at the
-// pitch. The case is a tray round the mechanism with a top deck that has a hole per keycap; the
-// keycaps follow their profile's row heights and top tilts (description/keycap-profiles.json),
-// share the material "keys" and are textured with the legend atlas (legends.js).
+// Millimetres; x to the right, y toward the back, z up; the case's front-left bottom corner near the
+// origin. Keys come in key units (u, top-left origin, y down, as keyboard/1 and KLE), placed at the
+// pitch. The case is a rounded-rectangle wedge (its top a plane rising from the front height to the
+// back height), per body a tray round the mechanism with a top deck that has a hole per keycap. The
+// keycaps follow their profile's row heights and top tilts (description/keycap-profiles.json, or
+// keycaps.profileGeometry): a frustum with rounded corners, the top tilted per row and dished. Every
+// triangle carries a material; the keycaps share "keys", textured with the legend atlas (legends.js).
+// A rotated key's cap is drawn turned; a key of kind "encoder" is a knob; knobs, rollers and buttons
+// off the grid sit on the case; decals and special caps can take their pixels from the photo.
 //
 //   const built = build(ref, { profiles, internals });   // internals: internalsOf(mechanisms)
 //   built.mesh (shapes.js Mesh), built.atlas ({ layout, faces }, painted by legends.js), built.parts
@@ -323,7 +326,7 @@ export function build(ref, { profiles, internals }) {
     switches.push({ index: i, pivotMm: [pyRound((ax + bx) / 2, 3), pyRound((ay + by) / 2, 3), pyRound(zero((ay + by) / 2), 3)], w: k.w ?? 1 });
   }
   const stabs = [...new Set(mesh.g.filter((g) => g.startsWith("stab:")).map((g) => Number(g.slice(5))))].sort((a, b) => a - b);
-  const parts = { keys, switches, layers: layers.map(([label]) => label), internals: buildName, stabs, ink: { case: holeInk }, skins, skinImage,
+  const parts = { keys, switches, layers: layers.map(([label]) => label), internals: buildName, travelMm: travel, stabs, ink: { case: holeInk }, skins, skinImage,
     lines, anatomy: anatomyOf, subs,
     case: { widthMm: pyRound(W, 3), depthMm: pyRound(D, 3), frontMm: fh, backMm: bh, cornerMm: r } };
   return { mesh, atlas: { layout, faces }, parts };

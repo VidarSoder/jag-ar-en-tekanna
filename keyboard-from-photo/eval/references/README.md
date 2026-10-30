@@ -11,7 +11,7 @@ and scored against the gold mask, so a reference is only gold when it lands on i
    key units, written to `boards/<id>/layout.json` (format in `measuring/keys.py`), with what the
    photo shows about the board (`describe`: form, layout type, profile, case; every assumption
    marked in `provenance`), every key's legends as printed (`legends`: main, shift, extra and a
-   drawing style, see `building/legends.py`), and the ones worn off (`worn`: drawn blank, as the
+   drawing style, see `app/src/building/legends.js`), and the ones worn off (`worn`: drawn blank, as the
    board looks; the key keeps its legend in the description).
 2. **Fit it to the photo** (`measuring/keys.py`): the photo straightened by the outline's corners
    (`measuring/corners.py`: tangents near each corner, since a phone lens bends long edges), then
@@ -20,9 +20,11 @@ and scored against the gold mask, so a reference is only gold when it lands on i
    `boards/<id>/keys.jpg` has quarter-u ticks for reading widths. Key pitch 19.05 mm gives the
    real size.
 3. **Build and check** (`make-reference.py`): colours sampled from the photo (accent keys found
-   and grouped), the keyboard/1 description, the model (OEM-style profile rows from
-   `description/keycap-profiles.json`, a wedge case), a camera fitted to the keys' top centres and
-   the case corners (pinhole + one radial lens term), and the renders.
+   and grouped), the keyboard/1 description, a camera fitted to the keys' top centres and the
+   case corners (pinhole + one radial lens term), the model built by the one builder (the page's,
+   `app/src/building/`, through `building/builder.py`: OEM-style profile rows from
+   `description/keycap-profiles.json`, a wedge case, decals and special caps from the photo), and
+   the renders.
 
 ## Layout
 
@@ -34,23 +36,8 @@ eval/references/
 │   ├── zoom.py             a photo crop, enlarged, with a labelled pixel grid (and points) for reading by eye
 │   ├── corners.py          the outline's four corners from the gold mask
 │   └── keys.py             the layout fitted to the photo; keys.json and keys.png
-├── building/
-│   ├── from_description.py a keyboard/1 description -> the builder's input: the only way in
-│   ├── decals.py           logos and text on the case: placed through the camera, their pixels from the photo
-│   ├── model.py            builder input -> triangles: the case (tray and deck), the internals, keycaps per profile row,
-│   │                       knobs (encoder keys) and the case's knobs, rollers and buttons,
-│   │                       and with a photo the special caps' real print (stains, wear, stickers), straightened from it
-│   ├── internals.py        what is inside: the mechanism's layers and every key's switch, stabilizer or dome
-│   ├── legends.py          the legend atlas: one texture cell per cap top, its colour and legends as printed
-│   ├── assembly.py         how a keyboard assembles: plan, exploded stack, assembly bottom up, a typed word,
-│   │                       the photo laid on
-│   ├── glb.py              GLB writer: every part a node with its ink outline, the plan, the "build" animation
-│   ├── merge_setting.py    a keyboard's GLB put into the gaming desk (app/scene/setting.glb), its animation kept
-│   └── fonts/              Noto Sans SemiBold, Noto Sans Symbols 2, Noto Sans Math (OFL.txt): the legends' type
-│                           (building/ has a JavaScript twin, app/src/building/, for the browser: change both,
-│                           then run tests/builder-in-javascript.test.mjs)
 ├── viewing/
-│   ├── camera.py           the fitted camera (pinhole, k1), its JSON
+│   ├── camera.py           the fitted camera (pinhole, k1), its JSON; place_on_case: a box in the photo onto the case top
 │   └── render.py           z-buffer silhouette, shaded picture, edges (CPU)
 └── boards/<id>/
     ├── layout.json         the layout read off the photo, and what the photo says about the board
@@ -78,7 +65,7 @@ names the choreography and the build inside.
 
 What is inside comes from the description's `internals` (each board's `layout.json` names its
 mechanism and the build it resolves to, with a note on why), else the default chain in
-`description/mechanisms.json`. `building/internals.py` draws three builds, as they look opened up, from the description and
+`description/mechanisms.json`. The builder (`app/src/building/internals.js`) draws three builds, as they look opened up, from the description and
 `description/mechanisms.json` (sourced numbers; the few approximations named in the file):
 
 - `mx-plate-pcb`: a PCB with the switch matrix routed in copper (rows through a diode per key,
@@ -98,10 +85,10 @@ the screws) is written into the GLB's `extras.assembly.anatomy`, so it is data t
 
 The caps stay where the measurement put them; the internals are placed down from each cap. A key
 whose `state` says its cap or switch is gone is built without it. Colours the photo cannot show
-(the stem's red, the domes' grey) are assumptions (`glb.py` INTERNALS).
+(the stem's red, the domes' grey) are assumptions (`glb.js` INTERNALS).
 
-The file carries the assembly as an animation, `build` (`building/assembly.py`), an anatomy and
-then the build:
+The file carries the assembly as an animation, `build` (`app/src/building/assembly.js`), an anatomy
+and then the build:
 
 1. the board's plan is drawn on the mat in cyan lines from the middle out: the case's outline,
    every key's outline, two dimension lines;
@@ -112,7 +99,9 @@ then the build:
    its place and settles; the switches drop into the plate in a wave; each cap lands on its switch,
    presses a key's travel and springs back, a cyan contact frame flashing out round it; the space
    bar last;
-5. the board types SEETANGENT.
+5. power on: a band of light sweeps under the caps, each key lifting as it passes;
+6. the board types SEETANGENT (on the desk, the words appear on the monitor); with special caps,
+   their print from the photo is laid on behind a second sweep of the light.
 
 Parts only move straight up and down and grow only upward: nothing spins or swings through a
 neighbour. Every part carries a thin ink outline (a LINES primitive of its sharp edges), dark on
@@ -145,7 +134,7 @@ length, which the site uses to narrate the build and move its camera.
 - The maker's logo on the case (a decal), and the keys tilted with the typing angle.
 - Case shapes beyond the wedge: Apple's battery tube, the raised strip behind an office board's
   F-keys, curved fronts.
-- Sourced cap shapes for low and chiclet caps (`building/model.py` APPROXIMATE draws them until
+- Sourced cap shapes for low and chiclet caps (`make-reference.py` APPROXIMATE draws them until
   then, marked as approximate in each reference's provenance).
 - The camera refined against the silhouette (the case heights are assumed until a side photo or a
   spec gives them; they shift the outline).

@@ -1,8 +1,22 @@
-// How a keyboard assembles when it appears: an anatomy, then the build (v5, "anatomy"). The twin
-// of eval/references/building/assembly.py, the reference, which describes the beats (plan,
-// extrude with the PCB populated on the spot, anatomy, assemble, power on, type, the photo laid
-// on). Parts move only straight up and down and grow only upward.
-// All times in seconds, lengths in millimetres, the board's frame (x right, y back, z up).
+// How a keyboard assembles when it appears: an anatomy, then the build (v5). One timing for every
+// viewer: the GLB carries it as an animation ("build"), as a table per part (the nodes' extras) and
+// per beat (the scene's extras), so a page can narrate it.
+//
+//   1. Plan: the board's plan drawn on the mat in cyan lines, from the middle out.
+//   2. Extrude: the parts grow out of nothing, each at its height in an exploded stack over the plan,
+//      bottom first: the case, the mechanism's layers (a PCB populated on the spot: its traces printed
+//      left to right, its pads and diodes a row at a time from the back, its controller and USB port
+//      set down), every switch (and stabilizer) in a wave, every cap in a wave above those.
+//   3. Anatomy: the stack holds, every level breathing a little out of step with the next.
+//   4. Assemble, bottom up: each layer drops into place (falling, a click, settling); the switches
+//      drop in a wave from F and J out; then the caps, each pressing its switch with a cyan contact
+//      frame flashing out from it. The space bar comes last.
+//   5. Power on: a band of light sweeps under the caps left to right, each key lifting as it passes.
+//   6. Type: the board types SEETANGENT (and on the desk the words appear on the monitor).
+//   7. With a photo and special caps: their print laid on, behind a second pass of the light.
+//
+// Parts move only straight up and down and grow only upward. All times in seconds, lengths in
+// millimetres, the board's frame (x right, y back, z up).
 
 import { dist, pyMod, sin } from "./python-numbers.js";
 

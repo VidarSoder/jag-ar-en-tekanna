@@ -1,15 +1,16 @@
-// A built keyboard as GLB (glTF 2.0, binary): real size in metres, Y up, flat normals. The twin of
-// eval/references/building/glb.py, the reference, which describes the file: every part a node of
-// its own at its pivot (case, case-footprint, layers, stabilizers, switches, keys), each with its
-// mesh and its ink outline (a LINES primitive), the plan and a contact frame per key as line
-// parts, the "build" animation (assembly.js) and the scene's extras.assembly (beats, duration,
-// stack heights, footprint) that the page reads.
+// A built keyboard as GLB (glTF 2.0, binary): real size in metres, Y up, flat normals (each
+// triangle its own corners, for crisp keycap edges). Every part is a node of its own at its pivot
+// (the case and its footprint, each layer and the PCB's parts placed on it, each stabilizer, switch
+// and key, each special cap's print from the photo), with its mesh, its circuit lines and its ink
+// outline (LINES primitives: the edges where its faces meet sharply). The plan, a contact frame per
+// key and the power-on light are line and glow parts. The "build" animation (assembly.js) moves
+// them, and the scene's extras.assembly (version, beats, duration, stack heights, footprint,
+// anatomy) is what the page reads. Materials: "case" and "deck" (the case colour and finish), "keys"
+// (every cap, the legend atlas), "decal", "photo" (texture 1), "int:*" (the inside: INTERNALS, or a
+// colour the description gives), "knob", "ink-*", "line:*", "fx-*".
 //
-//   const bytes = toGlb(built, { caseColour, caseFinish, atlasPng });   // built: model.js build()
-//
-// One difference from the Python file, both valid: a SCALAR accessor's min and max are arrays
-// ([0.0]), as glTF asks, where numpy writes plain numbers; and the special caps' print from the
-// photo (texture 1) is a PNG, where Python writes a JPEG.
+//   const bytes = toGlb(built, { caseColour, caseFinish, atlasPng, skinPng });   // built: model.js build()
+//   toGlb(built, { keep: ["case", "key:"] })   // a static GLB of those parts only (the synthetic photos)
 
 import * as assembly from "./assembly.js";
 import { cos, npMean, pyRound, radians, roundHalfEven } from "./python-numbers.js";
@@ -183,12 +184,15 @@ function plan(parts, z = 0.35) {
   return segs;
 }
 
-// The built keyboard (model.js build) -> GLB bytes.
-export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", metal = false, atlasPng = null, skinPng = null } = {}) {
+// The built keyboard (model.js build) -> GLB bytes. With `keep` (part-name prefixes, e.g. "case",
+// "key:"), a static GLB of only those parts: one node, a primitive per material, no outlines and no
+// animation (what the synthetic photos are rendered from: training/synth).
+export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", metal = false, atlasPng = null, skinPng = null, keep = null } = {}) {
   const { mesh, parts: builtParts } = built;
   const w = new Writer();
   const mats = mesh.m;
-  const names = [...new Set(mats)].sort(byName);
+  const kept = keep ? mesh.g.map((g, t) => (keep.some((k) => g.startsWith(k)) ? t : -1)).filter((t) => t >= 0) : null;
+  const names = [...new Set(kept ? kept.map((t) => mats[t]) : mats)].sort(byName);
   const texturedOk = atlasPng !== null;
   const materials = [];
   for (const name of names) {
@@ -216,6 +220,11 @@ export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", met
     materials.push({ name, pbrMetallicRoughness: pbr });
   }
   const gltf = { asset: { version: "2.0", generator: "keyboard-from-photo reference builder" }, scene: 0, materials };
+  if (kept) {
+    const prims = names.map((n, i) => w.primitive(mesh, kept.filter((t) => mats[t] === n), i, ["keys", "decal", "photo"].includes(n) && texturedOk));
+    Object.assign(gltf, { scenes: [{ nodes: [0] }], nodes: [{ mesh: 0 }], meshes: [{ primitives: prims }] });
+    return finish(gltf, w, texturedOk ? atlasPng : null, skinPng);
+  }
   const group = mesh.g;
   const parts = { ...builtParts, stabs: builtParts.stabs ?? [] };
   const S = assembly.schedule(parts);
@@ -330,9 +339,14 @@ export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", met
   gltf.nodes = nodes;
   gltf.meshes = meshes;
   gltf.animations = [animation(w, nodes, parts, S, fx, at, typed)];
+  return finish(gltf, w, texturedOk ? atlasPng : null, skinPng);
+}
+
+// The accessors, the textures (the legend atlas, and the caps' print from the photo) and the buffer.
+function finish(gltf, w, atlasPng, skinPng) {
   gltf.accessors = w.accessors;
   gltf.bufferViews = w.views;
-  if (texturedOk) {
+  if (atlasPng) {
     gltf.images = [{ bufferView: w.view(atlasPng), mimeType: "image/png" }];
     gltf.samplers = [{ magFilter: 9729, minFilter: 9987, wrapS: 33071, wrapT: 33071 }];
     gltf.textures = [{ source: 0, sampler: 0 }];

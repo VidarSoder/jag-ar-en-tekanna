@@ -1,6 +1,8 @@
-// Numbers as the Python builder makes them, so the JavaScript twin writes the same values:
-// Python's round() (correctly rounded, ties to even), numpy's round to a whole number (ties to
-// even), Python's float modulo (the sign of the divisor) and math.radians (x * (pi / 180)).
+// Numbers the way the builder has always made them (its first version was Python; the committed
+// references were made by it and still match bit for bit): Python's round() (correctly rounded,
+// ties to even), numpy's round (ties to even) and pairwise mean, Python's float modulo, math.radians
+// (x * (pi / 180)), a correctly rounded distance (as math.dist), and sin/cos/tan as Apple's libm
+// gives them where V8's differ (libm-values.js).
 
 import { COS, SIN, TAN } from "./libm-values.js";
 
@@ -36,7 +38,7 @@ export function pyMod(a, b) {
 const DEG = Math.PI / 180;
 export const radians = (deg) => deg * DEG;
 
-// cos, sin and tan as the reference GLBs got them (CPython on macOS): V8's own, except where its
+// cos, sin and tan as the Python builder got them (CPython on macOS): V8's own, except where its
 // result differs by an ulp on an angle the builder makes (libm-values.js).
 export const cos = (a) => COS.get(a) ?? Math.cos(a);
 export const sin = (a) => SIN.get(a) ?? Math.sin(a);

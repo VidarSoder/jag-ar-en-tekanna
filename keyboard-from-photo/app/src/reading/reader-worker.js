@@ -31,7 +31,7 @@ self.onmessage = async ({ data: { id, file, folder } }) => {
     const started = performance.now();
     const [net, image] = await Promise.all([loadReader(folder), pixels(file)]);
     const reading = await readPhoto(net, image);
-    const description = describe(reading.picked, reading.colours, net.mechanism, net.run);
+    const description = describe(reading.picked, reading.colours, net, net.run);
     self.postMessage({ id, reading, description, backend: net.backend, ms: Math.round(performance.now() - started) });
   } catch (err) {
     self.postMessage({ id, error: String(err?.message ?? err) });

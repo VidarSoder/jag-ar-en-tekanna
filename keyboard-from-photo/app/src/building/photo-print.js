@@ -1,10 +1,10 @@
-// What the builder takes from the photo itself, through the camera fitted to it: the case's decals
-// (logos, text, lights: the photo's pixels on the case's top, clear where they match the case) and
-// the print of special caps (stains, wear, stickers, swapped caps: the photo's print laid on the
-// described cap colour). The twin of the Python builder's decals.py and model.py cap_cell /
-// photo_skin / skin_atlas. The photo is { width, height, data: RGB bytes, rows top first } (the
-// caller decodes it; the references' Python decodes with Pillow); the camera is viewing/camera.py's
-// JSON (focalPx, rotvec, translationMm, k1, imagePx).
+// What the builder takes from the photo itself, through the camera fitted to it
+// (eval/references/viewing/camera.py fits it): the case's decals (logos, text, lights: the photo's
+// pixels on the case's top, clear where they match the case) and the print of special caps (stains,
+// wear, stickers, swapped caps: the photo's print laid on the described cap colour, at the described
+// legend's contrast, only on that cap's top). The photo is { width, height, data: RGB bytes, rows top
+// first } (the caller decodes it; building/builder.py with Pillow); the camera is camera.py's JSON
+// (focalPx, rotvec, translationMm, k1, imagePx).
 
 import { pyRound } from "./python-numbers.js";
 

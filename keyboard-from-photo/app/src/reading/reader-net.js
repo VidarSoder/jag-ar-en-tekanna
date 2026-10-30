@@ -47,7 +47,7 @@ export function createReaderNet(graph, weights) {
     return out;
   };
   return {
-    input: graph.input, vocab: graph.vocab, colourNames: graph.colourNames, mechanism: graph.mechanism, run: graph.run,
+    input: graph.input, vocab: graph.vocab, colourNames: graph.colourNames, mechanism: graph.mechanism, refForm: graph.refForm, run: graph.run,
     backend: "javascript",
     // rgb: Float32Array, 3×H×W in 0..1. Returns the last stage's channel means and the pixel maps
     // (the mask, then the corners' heat maps, at a stride of 2).

@@ -69,3 +69,26 @@ def fit_camera(world, pixels, size, extent_mm):
     cam = Camera(r.x[0], r.x[1:4], r.x[4:7], r.x[7], size)
     res = r.fun.reshape(-1, 2)
     return cam, float(np.sqrt((res ** 2).sum(1).mean()))
+
+
+def place_on_case(bbox_px, camera, plane):
+    """A box in the photo (x0, y0, x1, y1 px), read by eye round something printed on the case,
+    as a decal's place on the case top (keyboard/1 case.decals: its middle and size in mm, x from the
+    case's left, y from its front). plane(y): the case top's height at y. Each corner's ray, the lens
+    term undone, meets the case top."""
+    def on_plane(u, v):
+        x, y = (u - camera.W / 2) / camera.f, (v - camera.H / 2) / camera.f
+        for _ in range(5):                                   # invert x * (1 + k1 r^2) by iteration
+            d = 1 + camera.k1 * (x * x + y * y)
+            x, y = (u - camera.W / 2) / camera.f / d, (v - camera.H / 2) / camera.f / d
+        o, direction = camera.position(), camera.R.T @ np.array([x, y, 1.0])
+        z0, k = plane(0.0), plane(1.0) - plane(0.0)
+        t = (z0 + k * o[1] - o[2]) / (direction[2] - k * direction[1])
+        p = o + t * direction
+        return p[0], p[1]
+
+    x0, y0, x1, y1 = bbox_px
+    pts = [on_plane(u, v) for u, v in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return {"atMm": [round((min(xs) + max(xs)) / 2, 2), round((min(ys) + max(ys)) / 2, 2)],
+            "sizeMm": [round(max(xs) - min(xs), 2), round(max(ys) - min(ys), 2)]}

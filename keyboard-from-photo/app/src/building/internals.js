@@ -1,16 +1,27 @@
 // What is inside a keyboard, as it looks opened up: its mechanism's layers and every key's switch,
-// built from the description and description/mechanisms.json. The twin of
-// eval/references/building/internals.py (the reference, which says what each build is made of and
-// where its numbers come from). Three builds: mx-plate-pcb (a PCB with the switch matrix in copper,
-// pads, diodes, a controller and USB-C port, screw holes; a plate cut out per switch and
-// stabilizer; MX switches; Cherry stabilizers), rubber-dome-membrane and scissor-membrane (the
-// membrane sheets with their printed rows and columns, domes, a scissor per key).
+// built from the description and description/mechanisms.json (each number with its source; the few
+// without one marked approximation). Three builds cover the boards:
+//
+//   mx-plate-pcb           a PCB with the switch matrix routed in copper (rows through a diode per
+//                          key, columns through the switches' pins), MX pin pads and centre-post
+//                          holes, a controller chip and USB-C port where there is room, screw holes;
+//                          a steel plate cut out per switch (14.0 mm) and stabilizer housing; per key
+//                          an MX switch (two-part housing in its colours, cross stem, pins and post),
+//                          Cherry stabilizers with their wire; a rotary encoder for a knob
+//   rubber-dome-membrane   the membrane stack: a bottom circuit sheet (rows in silver, a pad per key,
+//                          the controller board on its tail), a spacer holed per key, a top sheet
+//                          (columns), the dome sheet; per key a rubber dome and the key's slider
+//   scissor-membrane       a steel base plate with hooks per key, the same three sheets, and per key
+//                          a small dome and a scissor (two frames, crossed arms)
+//
+// The switch matrix, the controller's place and the screws are derived from the key layout and
+// returned as data (anatomy). Everything is placed from the key's cap down, so the caps stay where
+// the description puts them: the cap sits CAP_SEAT_MM above its switch (an approximation).
+// Triangles carry a group label ("layer:pcb", "switch:12", "stab:12") so each is a part of its own.
 //
 //   const inside = internalsOf(mechanisms);   // mechanisms: description/mechanisms.json, parsed
 //   inside.TRAVEL, inside.buildName(ref), inside.add(mesh, ref, keysMm, planeZ, area)
-//
-// add() returns { build, layers, zero, lines, subs, anatomy } (the Python add's return value and
-// the attributes it sets on itself).
+//   // -> { build, layers, zero, lines, subs, anatomy }
 
 import { cos, dist, pyRound, radians, sin } from "./python-numbers.js";
 import { deck, prism, roundedRect } from "./shapes.js";

@@ -1,6 +1,7 @@
 """Every 3D reference's description is a valid keyboard/1 and, alone, rebuilds its model byte for
-byte (with the photo and its camera, for the case's decals): the case, every key and legend, the
-colours, the decals, the internals and the build animation. So the
+byte with the one builder (building/builder.py: the page's, in Node), with the photo and its camera
+for the case's decals and special caps: the case, every key and legend, the colours, the decals,
+the internals and the build animation. So the
 reading model only has to output keyboard/1 to get exactly this result. And a description shaped
 like a reader's (fields left out, keys missing or held down, colours by role) still builds a whole
 keyboard that animates, each key as the description says. The photo's print lands only on caps the
@@ -20,10 +21,8 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 PART = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PART / "eval" / "references"))
-from building import internals  # noqa: E402
-from building.from_description import key_colours, to_ref  # noqa: E402
-from building.glb import to_glb  # noqa: E402
-from building.model import build  # noqa: E402
+sys.path.insert(0, str(PART / "building"))
+from builder import Builder  # noqa: E402
 import numpy as np  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 from viewing.camera import Camera  # noqa: E402
@@ -31,6 +30,16 @@ from viewing.camera import Camera  # noqa: E402
 SCHEMA = Draft202012Validator(json.loads((PART / "description" / "keyboard-1.schema.json").read_text()),
                               format_checker=FormatChecker())
 BOARDS = sorted((PART / "eval" / "references" / "boards").iterdir())
+B = None
+
+
+def setUpModule():
+    global B
+    B = Builder()
+
+
+def tearDownModule():
+    B.close()
 
 
 class DescriptionsBuild(unittest.TestCase):
@@ -49,9 +58,7 @@ class DescriptionsBuild(unittest.TestCase):
                 ref = json.loads((board / "reference.json").read_text())
                 kb = ref["keyboard"]
                 photo = Image.open(PART / "eval" / "gold" / "photos" / f"{board.name}.jpg").convert("RGB")
-                points, tris, mats, uvs, atlas = build(to_ref(kb, photo=photo, camera=Camera.from_json(ref["camera"])))
-                glb = to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
-                             uvs=uvs, atlas=atlas, parts=build.parts)
+                glb = B.build(kb, photo=photo, camera=ref["camera"]).glb
                 self.assertTrue(glb == (board / "model.glb").read_bytes(),
                                 "the model built from reference.json's keyboard differs from model.glb")
 
@@ -65,8 +72,9 @@ class DescriptionsBuild(unittest.TestCase):
         photo = Image.open(PART / "eval" / "gold" / "photos" / f"{board.name}.jpg").convert("RGB")
         kb = copy.deepcopy(ref["keyboard"])
         i = next(n for n, k in enumerate(kb["keys"]) if (k.get("legend") or {}).get("main") == "G")
-        points, tris, mats, *_ = build(to_ref(kb, photo=photo, camera=camera))
-        top = [t for t, m, key in zip(tris, mats, build.parts["keyOfTriangle"]) if key == i and m == "keys"]
+        b = B.build(kb, photo=photo, camera=ref["camera"], mesh=True)
+        points, tris, mats = b.points, b.tris, b.mats
+        top = [t for t, m, key in zip(tris, mats, b.key_ids) if key == i and m == "keys"]
         v = points[np.array(top).ravel()]
         top_z = v[:, 2].max()
         cx, cy = v[:, 0].mean(), v[:, 1].mean()
@@ -77,14 +85,13 @@ class DescriptionsBuild(unittest.TestCase):
         draw.polygon([tuple(p) for p in px[[0, 12, 168, 156]]], fill=(230, 20, 200))
 
         def skins(desc):
-            build(to_ref(desc, photo=stickered, camera=camera))
-            return [sk["label"] for sk in build.parts["skins"]]
+            return [sk["label"] for sk in B.build(desc, photo=stickered, camera=ref["camera"], parts=True).parts["skins"]]
 
         self.assertEqual(skins(kb), [], "a normal cap took the photo")
         kb["keys"][i]["marks"] = [{"kind": "sticker", "colour": "#e614c8"}]
         self.assertEqual(skins(kb), [f"skin:key:{i}"], "the sticker's cap, and only it, takes the photo")
-        p2, tris2, *_ = build(to_ref(kb, photo=stickered, camera=camera))
-        skin = p2[tris2[np.array(build.parts["groupOfTriangle"]) == f"skin:key:{i}"].ravel()]
+        b2 = B.build(kb, photo=stickered, camera=ref["camera"], mesh=True)
+        skin = b2.points[b2.tris[np.array(b2.groups) == f"skin:key:{i}"].ravel()]
         self.assertTrue((skin[:, 0] >= v[:, 0].min() - 1e-6).all() and (skin[:, 0] <= v[:, 0].max() + 1e-6).all()
                         and (skin[:, 1] >= v[:, 1].min() - 1e-6).all() and (skin[:, 1] <= v[:, 1].max() + 1e-6).all(),
                         "the skin reaches past its cap's top")
@@ -102,7 +109,7 @@ class DescriptionsBuild(unittest.TestCase):
                 kb["keycaps"].pop("profileGeometry", None)
                 for key in kb["keys"]:
                     (key.get("legend") or {}).pop("layout", None)
-                gltf = glb_json(*built(kb))
+                gltf = glb_json(B.build(kb).glb)
                 names = {n.get("name") for n in gltf["nodes"]}
                 self.assertTrue(all(f"key-{i}" in names and f"switch-{i}" in names for i in range(len(kb["keys"]))))
                 assembly = gltf["scenes"][0]["extras"]["assembly"]
@@ -118,10 +125,7 @@ class DescriptionsBuild(unittest.TestCase):
         kb = json.loads((BOARDS[0] / "reference.json").read_text())["keyboard"]
         bare = {"schema": "keyboard/1", "form": kb["form"], "layout": kb["layout"],
                 "keys": [{f: k[f] for f in ("x", "y", "w", "h", "x2", "y2", "w2", "h2", "legend") if f in k} for k in kb["keys"]]}
-        points, tris, mats, uvs, atlas = build(to_ref(bare))
-        data = to_glb(points, tris, mats, "#808080", uvs=uvs, atlas=atlas, parts=build.parts)
-        n = struct.unpack("<I", data[12:16])[0]
-        gltf = json.loads(data[20:20 + n])
+        gltf = glb_json(B.build(bare).glb)
         self.assertEqual(sum(1 for n in gltf["nodes"] if n.get("name", "").startswith("key-")), len(bare["keys"]))
         expected = "scissor-membrane" if bare["form"].get("height") == "chiclet" else "mx-plate-pcb"   # the default chain's form step
         self.assertEqual(gltf["scenes"][0]["extras"]["assembly"]["internals"], expected)
@@ -130,22 +134,23 @@ class DescriptionsBuild(unittest.TestCase):
         """cap-missing shows the switch, switch-missing leaves the hole, empty is nothing, pressed
         sits a key's travel lower; the animation only moves what is there."""
         kb = json.loads((BOARDS[0] / "reference.json").read_text())["keyboard"]
-        plain = glb_json(*built(copy.deepcopy(kb)))
+        plain = glb_json(B.build(copy.deepcopy(kb)).glb)
         kb["keys"][10]["state"], kb["keys"][11]["state"], kb["keys"][12]["state"] = "cap-missing", "switch-missing", "empty"
         kb["keys"][13]["pressed"] = True
-        gltf = glb_json(*built(kb))
+        pressed = B.build(kb, parts=True)
+        gltf = glb_json(pressed.glb)
         names = {n.get("name") for n in gltf["nodes"]}
         self.assertNotIn("key-10", names)
         self.assertIn("switch-10", names)
         self.assertFalse({"key-11", "switch-11", "key-12", "switch-12"} & names)
         y = lambda g, name: next(n for n in g["nodes"] if n.get("name") == name)["translation"][1]
-        build = internals.build_name({"keyboard": kb})
-        self.assertAlmostEqual((y(plain, "key-13") - y(gltf, "key-13")) * 1000, internals.TRAVEL[build], places=3)
+        self.assertAlmostEqual((y(plain, "key-13") - y(gltf, "key-13")) * 1000, pressed.parts["travelMm"], places=3)
         animated = {gltf["nodes"][c["target"]["node"]].get("name") for c in gltf["animations"][0]["channels"]}
         self.assertFalse({"key-10", "key-11", "key-12", "switch-11", "switch-12"} & animated)
 
     def test_colours_follow_the_roles(self):
         """A key with no colour of its own takes its role's group, else the fallback chain."""
+        key_colours = lambda kb, key: tuple(B.call({"op": "keyColours", "description": kb, "key": key})["colours"])
         kb = {"keycaps": {"colourway": {"alpha": {"cap": "#ffffff", "legend": "#000000"},
                                         "modifier": {"cap": "#555555", "legend": "#eeeeee"},
                                         "accent": {"cap": "#cc0000"}}}}
@@ -157,13 +162,7 @@ class DescriptionsBuild(unittest.TestCase):
         self.assertEqual(key_colours(kb, {}), ("#ffffff", "#000000"))
 
 
-def built(kb):
-    points, tris, mats, uvs, atlas = build(to_ref(kb))
-    return points, tris, mats, uvs, atlas, build.parts, kb
-
-
-def glb_json(points, tris, mats, uvs, atlas, parts, kb):
-    data = to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"), uvs=uvs, atlas=atlas, parts=parts)
+def glb_json(data):
     n = struct.unpack("<I", data[12:16])[0]
     return json.loads(data[20:20 + n])
 

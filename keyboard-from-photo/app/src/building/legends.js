@@ -1,21 +1,34 @@
 // The keycaps' faces as one texture: a cell per keycap top, filled with the cap's colour and its
-// legends drawn where the board prints them. The twin of eval/references/building/legends.py (the
-// reference, which lists the 19 arrangements): the same cells in the same places, so every cap's
-// texture coordinates are the Python builder's. The legends are drawn with the same fonts (Noto
-// Sans SemiBold, then Noto Sans Symbols 2, then Noto Sans Math, chosen per character by the fonts'
-// own character maps; a character none has is left out), by raster.js, so the atlas is the same
-// pixel for pixel in Node and in the browser; it differs a little from Pillow's (FreeType's)
-// rasterising.
+// legends drawn where the board prints them, in Noto Sans SemiBold (then Noto Sans Symbols 2, then
+// Noto Sans Math, chosen per character by the fonts' own character maps; a character none has is
+// left out; OFL, data/fonts/). Sides of a cap sample a plain spot of its own cell, so one texture
+// carries every cap colour and legend. Drawn by raster.js, so the atlas is the same pixels in Node
+// and in the browser.
+//
+// A key's drawing comes from its legend (keyboard/1: main, shift, altgr, extra) and its layout:
+//   center       main large, centred in the upper part (letters, arrows)
+//   small        main small, centred (F-keys, Esc, nav and modifier names); "\n" breaks lines
+//   stack        shift above, main below, centred (number row, punctuation)
+//   numpad       main large on top, extra[0] small below (numpad keys with a second function)
+//   left         main large, at the left (a backspace arrow)
+//   left-small   main small at the left, vertically centred (Caps Lock, Shift)
+//   tab          main small at the left, extra stacked at the right (Tab with its arrows)
+//   nordic       shift top left, main bottom left, altgr bottom right (Nordic number and punctuation keys)
+//   fkey         main small above, extra[0] (an icon) below
+//   corners      main top left, extra[0] top right, extra[1] bottom left (combined Nordic caps: Ø Ö / Æ)
+//   letter-altgr a letter large, extra[0] (its AltGr sign) small at the lower right
+//   left-top     main small at the upper left, extra[0] below it (the Pi's labels)
+//   letter-numpad / nordic-numpad  a letter or a Nordic key with its numpad sign small and dim at the upper right
+//   logo         a mark drawn on the key: extra ["raspberry"] the Raspberry Pi berry
+//   fkey-apple   main (an icon) above, extra[0] (F1...) small at the lower right
+//   left-bottom / right-bottom  main small in that corner (Apple's Shift, Tab, Return, Delete)
+//   apple-mod    extra[0] (⌘ ⌥ ^) at the top right, main (cmd, alt, ctrl) at the bottom left
+// Worn legends (legend.worn: "all" or "main") are left out, as the board looks. Marks (keys[].marks:
+// stains, dirt, scratches, shine, stickers, discoloration) are painted over the cell; a case decal's
+// cell is its picture from the photo, or its text in type, clear round it.
 //
 //   const layout = layoutAtlas(faces);              // the cells, without drawing
-//   const png = await paintAtlas(layout, faces, fonts);
-//
-// fonts: loadFonts([semibold, symbols2, math]) (ArrayBuffers), or null: then every cell is its cap
-// colour, with no legends.
-//
-// Marks on a cap (keyboard/1 keys[].marks: stains, dirt, scratches, shine, stickers, discoloration)
-// are painted over its cell after the legends; a case decal's cell (faces[].decal) is clear round
-// its text, drawn in type (decals.py drawn: the photo's pixels need its camera).
+//   const png = await paintAtlas(layout, faces, fonts);   // fonts: loadFonts([...]), or null: no legends
 
 import { pyRound } from "./python-numbers.js";
 import { encodePng } from "./png-encoding.js";

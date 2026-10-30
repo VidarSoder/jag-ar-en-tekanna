@@ -248,6 +248,37 @@ good training material.
   browser). The page itself was not remade in the port's worktree (its time log lacks the part's
   hours): run make-about.py in the main checkout.
 
+### One builder (2026-10-30)
+
+- **The JavaScript builder is the only builder** (`app/src/building/`); the Python builder
+  (`eval/references/building/`) is gone. Everything outside the page calls it through
+  `building/` (own README): `cli.mjs` (Node; JSON lines in and out, many jobs per process: build,
+  ref, expand, merge, describe, keyColours) and `builder.py` (`with Builder() as b: b.build(...)`;
+  `Builder.pool(n)`). Callers switched: make-reference.py (its measuring, camera fit and renders
+  stay Python; the triangles come from the builder's mesh dump), make-examples.py,
+  make-standard.py, synth/describe.py (one builder process per job), read-photo.py,
+  serve-reading.py, export-js.py and both Python tests.
+- **Same models**: every reference was rebuilt through it; `reference.json` and the IoU are
+  unchanged, the GLBs differ only in the atlas's pixels (the builder paints the legends itself now,
+  `raster.js`: TrueType outlines and an accumulation rasterizer, the same pixels in Node and the
+  browser) and the special caps' print (a PNG, was a JPEG). Before the switch, the JS builder had
+  matched the Python one bit for bit on every reference (with its photo and camera), example and
+  155 scenarios. Photo and camera for decals and special caps: `photo-print.js`.
+- **One describe() and one vocab**: `training/reader/vocab.json` holds the reader's lists (append
+  only; `vocab.py --append` adds new layouts, products and study boards at the end), the build's
+  mechanism and each layout's form size and standard as data; vocab.py, the exported model and the
+  builder's CLI read it. `describe()` exists once, `app/src/reading/describe.js`; read-photo.py
+  calls it through the CLI.
+- **Moved out of the builder** (they are measuring, not building): `place_on_case` (a decal's box
+  in the photo onto the case) into `viewing/camera.py`; APPROXIMATE cap shapes and the plain case
+  mesh for the silhouette fit into make-reference.py.
+- **Speed**: about 0.5 s a board (most of it the 4096 px atlas and its PNG); synth runs one Node
+  process per `--jobs`.
+- **Kept on purpose**: make-standard.py and serve-reading.py build with the case "matte", as the
+  Python builder's callers did (the standard keyboard's description says anodised: a choice for the
+  owner). The static synthetic GLBs now carry the decals' texture coordinates (the Python writer
+  left them out).
+
 ## Next, in order
 
 1. **Deploy on push**: `.github/workflows/deploy-sites.yml` (commit `1c8acbc`) deploys `tangent` and
@@ -264,12 +295,9 @@ good training material.
    Moonlander: ask the owner for their own photos (goal.md "Fallback"), never leave them out.
    Build a reference per board as in `eval/references/README.md` (layout.json by eye, fit, build,
    check IoU ≥ 93 %).
-3. **The only builder** (the JS port and the reader in the browser are done, see above). As the
-   owner decided
-   (2026-10-30), **one builder**: the JS builder becomes the only one, Python (references,
-   examples, synthetic data, reading, tests) calls it through a Node script, the Python builder
-   modules are removed, and the reader's names and `describe()` live in one place. Until then a
-   builder change is made in both, kept equal by the JS-against-Python test.
+3. ~~**The only builder**~~: done (see "One builder" above). A builder change is now made once,
+   in `app/src/building/`; rebuild the models it changes (make-reference.py, make-examples.py,
+   make-standard.py) and run both test suites.
 4. **Training groundwork** (not started; the owner asked what it needs and has not said go):
    the recipe in approach.md, "The training recipe to start from": MobileNetV3-Small at 320 px,
    reusing the mug part's `model.py`, `train-cutout.py` (with the batched no_grad gold scoring from
