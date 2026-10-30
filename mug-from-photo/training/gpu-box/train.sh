@@ -14,7 +14,9 @@ ARGS=$(printf '%q ' "$@")
 $SSH "$H" "cd ~/seemugg-gpu/mug-from-photo/training && nohup ~/seemugg-gpu/venv/bin/python supervise.py --log data/$NAME.log --progress 'step +(\d+)' --min-rate 40 -- ~/seemugg-gpu/venv/bin/python train-cutout.py $ARGS --resume > /dev/null 2>&1 & echo started"
 sleep 30
 # [t]: the pattern must not match the shell that runs pgrep, whose command line holds it too
-while $SSH "$H" "pgrep -f '[t]rain-cutout[.]py .*--name $NAME' > /dev/null"; do sleep 120; done
+# until the box itself says the run is over: an unreachable box (this Mac offline, asleep) is
+# waited out, not taken for a finished run
+until [ "$($SSH "$H" "pgrep -f '[t]rain-cutout[.]py .*--name $NAME' > /dev/null && echo running || echo over")" = over ]; do sleep 120; done
 $SSH "$H" "tail -3 ~/seemugg-gpu/mug-from-photo/training/data/$NAME.log"
 rsync -a -e "$SSH" "$H":seemugg-gpu/mug-from-photo/training/runs/$NAME/ "$T/runs/$NAME/"
 rsync -a -e "$SSH" "$H":seemugg-gpu/mug-from-photo/training/data/$NAME.log "$T/data/"
