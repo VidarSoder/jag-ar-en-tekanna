@@ -321,5 +321,20 @@ export function randomScene(seed) {
     if (w.chance(0.25)) scene.camera.roll = w.range(-0.25, 0.25);
     if (w.chance(0.12)) scene.camera.tilt = w.range(0.45, 0.95);
   }
+  // From seed 100000 on, a sharp reflection under the mug (glass, a polished top): the large
+  // cut-outs took YCB's glass turntable's mirror image of the cup for cup (ycb-n1-000: 87 -> 51 %).
+  // The 32000 reflections were faint (0.15-0.5). Most often in studio shots. (Its own stream.)
+  if (seed >= 100000) {
+    const m = rng(seed ^ 0xc2b2ae35);
+    if (m.chance(scene.studio ? 0.6 : 0.35)) scene.mirror = { strength: m.range(0.55, 0.9) };
+  }
+  // From seed 108000 on, a hand round the handle in about half the scenes (a fifth before): where
+  // the large cut-outs still lose the outline round a visible handle is mostly where something
+  // touches it, fingers first (2026-10-30). The renderer draws it only on a mug with a handle.
+  // (Its own random stream.)
+  if (seed >= 108000) {
+    const g = rng(seed ^ 0x27d4eb2d);
+    if (!scene.hand && g.chance(0.38)) scene.hand = { skin: hex(g.pick([[0.96, 0.8, 0.69], [0.87, 0.66, 0.52], [0.72, 0.5, 0.36], [0.5, 0.33, 0.22], [0.33, 0.21, 0.14]]).map((v) => v * g.range(0.92, 1.05))), fingers: g.int(2, 4), grip: g.range(0.2, 0.8), arm: g.range(-0.6, 0.6) };
+  }
   return scene;
 }

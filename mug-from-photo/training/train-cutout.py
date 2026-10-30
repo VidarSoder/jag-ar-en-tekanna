@@ -325,6 +325,34 @@ def loss_fn(logits, target):
     return bce + dice.mean()
 
 
+def handle_band(cup, handle, edge=5, near=21):
+    """The cup's outline where the handle is: pixels within edge/2 of the cup mask's edge and
+    within near/2 of the handle. The 3D handle is read from that outline (photo-reader.js
+    readHandle: what sticks out beyond the fitted body), not from where the handle output
+    stops and the body begins, which the labels draw arbitrarily."""
+    ring = (F.max_pool2d(cup, edge, 1, edge // 2) + F.max_pool2d(-cup, edge, 1, edge // 2)) > 0
+    return ring & (F.max_pool2d(handle, near, 1, near // 2) > 0)
+
+
+@torch.no_grad()
+def handle_outline_iou(net, images, masks, batch=16):
+    """The cup's outline round the handle, on the held-out scenes where a handle shows: the cup
+    (cup or handle output) against the true cup, inside the handle grown by a sixth of the input."""
+    net.eval()
+    out, grow = [], INPUT // 6 * 2 + 1
+    for i in range(0, len(images), batch):
+        x, m = images[i:i + batch].float() / 255, masks[i:i + batch].float()
+        shown = m[:, 1].flatten(1).sum(1) > 50
+        if not shown.any():
+            continue
+        p = (torch.sigmoid(net(x[shown])[:, :2]) > 0.5).any(1)
+        area = F.max_pool2d(m[shown, 1:2], grow, 1, grow // 2)[:, 0] > 0
+        t = m[shown, 0] > 0.5
+        out.append(((p & t & area).sum((1, 2)).float() / ((p | t) & area).sum((1, 2)).float().clamp(min=1)).cpu())
+    net.train()
+    return torch.cat(out) if out else torch.zeros(0)
+
+
 @torch.no_grad()
 def gold_iou(net, images, masks, channel=0, batch=16):
     # In batches and without gradients: all the held-out scenes at once ran the Pro's GPU out of
@@ -364,6 +392,8 @@ def main():
     ap.add_argument("--resample-every", type=int, default=0, help="every this many steps, a new sample of --max-synth synthetic "
                     "photos from all of them (the held-out ones never), so a long run sees them all at the same memory")
     ap.add_argument("--shade", type=float, default=0.0, help="share of each batch under hard side light (shade(): one side darkened, the mask kept)")
+    ap.add_argument("--handle-edge", type=float, default=0.0, help="weight of an extra loss on the cup's outline round the "
+                    "handle (handle_band), in the synthetic rows: that outline is what the 3D handle is read from")
     ap.add_argument("--amp", action="store_true", help="on CUDA, the forward pass in bfloat16 (autocast): faster on NVIDIA cards; ignored elsewhere")
     ap.add_argument("--occlude", type=float, default=0.0, help="share of each batch with something painted in front of the mug")
     ap.add_argument("--init", default="", help="start from this run's weights (runs/<name>/model-last.pt if it kept them, else model.pt)")
@@ -499,6 +529,10 @@ def main():
         loss = loss_fn(out[:, :1], m[:, :1])
         if args.handles and n_synth:  # the handle is known only in the synthetic rows, the last n_synth
             loss = loss + args.handles * loss_fn(out[-n_synth:, 1:2], m[-n_synth:, 1:2])
+        if args.handle_edge and n_synth:  # the cup's outline round the handle, counted on its own
+            cup_s, band = m[-n_synth:, :1], handle_band(m[-n_synth:, :1], m[-n_synth:, 1:2]).float()
+            bce = F.binary_cross_entropy_with_logits(out[-n_synth:, :1], cup_s, reduction="none")
+            loss = loss + args.handle_edge * (bce * band).sum() / band.sum().clamp(min=1)
         if args.openings and n_synth:  # and so is the opening
             loss = loss + args.openings * loss_fn(out[-n_synth:, 2:3], m[-n_synth:, 2:3])
         opt.zero_grad(set_to_none=True)
@@ -516,10 +550,12 @@ def main():
             # the handle, over the held-out scenes where one shows
             shown = vmasks[:, 1].flatten(1).sum(1) > 50 if held and args.handles else None
             handle_iou = float(gold_iou(net, vimages[shown], vmasks[shown], channel=1).mean()) if shown is not None and shown.any() else None
+            outline = handle_outline_iou(net, vimages, vmasks) if held and args.handles else torch.zeros(0)
+            outline_iou = float(outline.mean()) if len(outline) else None
             seen = vmasks[:, 2].flatten(1).sum(1) > 50 if held and args.openings else None
             opening_iou = float(gold_iou(net, vimages[seen], vmasks[seen], channel=2).mean()) if seen is not None and seen.any() else None
-            history.append({"step": step, "loss": round(float(loss), 4), "goldIou": round(mean, 4), "goldBandIou": round(banded, 4), "goldPageIou": round(page, 4), "goldBandPageIou": round(page_banded, 4), "heldOutSynthIou": held_iou and round(held_iou, 4), "heldOutHandleIou": handle_iou and round(handle_iou, 4), "heldOutOpeningIou": opening_iou and round(opening_iou, 4), "seconds": round(time.time() - t_train, 1)})
-            print(f"step {step:5d}  loss {float(loss):.3f}  gold IoU {100 * mean:.1f}%  with a band {100 * banded:.1f}%  as the page reads {100 * page:.1f}% / {100 * page_banded:.1f}%" + (f"  held-out synthetic {100 * held_iou:.1f}%" if held else "") + (f"  handle {100 * handle_iou:.1f}%" if handle_iou is not None else "") + (f"  opening {100 * opening_iou:.1f}%" if opening_iou is not None else "") + f"  ({time.time() - t_train:.0f} s)", flush=True)
+            history.append({"step": step, "loss": round(float(loss), 4), "goldIou": round(mean, 4), "goldBandIou": round(banded, 4), "goldPageIou": round(page, 4), "goldBandPageIou": round(page_banded, 4), "heldOutSynthIou": held_iou and round(held_iou, 4), "heldOutHandleIou": handle_iou and round(handle_iou, 4), "heldOutHandleOutlineIou": outline_iou and round(outline_iou, 4), "heldOutOpeningIou": opening_iou and round(opening_iou, 4), "seconds": round(time.time() - t_train, 1)})
+            print(f"step {step:5d}  loss {float(loss):.3f}  gold IoU {100 * mean:.1f}%  with a band {100 * banded:.1f}%  as the page reads {100 * page:.1f}% / {100 * page_banded:.1f}%" + (f"  held-out synthetic {100 * held_iou:.1f}%" if held else "") + (f"  handle {100 * handle_iou:.1f}%" if handle_iou is not None else "") + (f" (outline {100 * outline_iou:.1f}%)" if outline_iou is not None else "") + (f"  opening {100 * opening_iou:.1f}%" if opening_iou is not None else "") + f"  ({time.time() - t_train:.0f} s)", flush=True)
             # the best on plain gold, or with --occlude on plain gold and gold with a band together;
             # with --handles the handle counts too (a tenth): the cup alone peaked before the
             # handle output had learnt anything (v15h kept its step-250 weights)
