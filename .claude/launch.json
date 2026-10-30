@@ -75,6 +75,19 @@
         "4820"
       ],
       "port": 4820
+    },
+    {
+      "name": "seetangent-reading",
+      "runtimeExecutable": "mug-from-photo/training/.venv/bin/python",
+      "runtimeArgs": [
+        "keyboard-from-photo/training/reader/serve-reading.py",
+        "--run",
+        "r3",
+        "--port",
+        "4822"
+      ],
+      "port": 4822,
+      "autoPort": false
     }
   ]
 }

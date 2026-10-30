@@ -105,7 +105,7 @@ function reveal() {
   play();
   $("speed").textContent = num(current.keys);
   $("spec-text").textContent = current.standard ? "tangenter i vårt standardtangentbord – ditt foto läses inte än"
-    : "tangenter, var och en på sin plats";
+    : current.read ? "tangenter, lästa från ditt foto (provläsning)" : "tangenter, var och en på sin plats";
   $("spec").classList.add("on");
   setActions("ready");
   window.ready = true;                                     // for capturing the page when it is done
@@ -275,12 +275,14 @@ async function fromPhoto(file) {
   }
   if (stale()) return;
   showPhotoOnStage(bitmap);
-  const bytes = fetch("standard/model.glb").then((r) => r.arrayBuffer());
+  // On this machine, the trained reader reads the photo (training/reader/serve-reading.py) and the
+  // builder builds what it read; elsewhere, or with the reader not running, the standard keyboard.
+  const read = readPhoto(file);
+  const bytes = read.then((r) => r?.bytes ?? fetch("standard/model.glb").then((s) => s.arrayBuffer()));
   await sweep("read", reduced ? 200 : 1400, stale);
   if (stale()) return;
-  // The reader is still being trained, so the photo is not read yet: the page builds the standard
-  // keyboard (publishing/make-standard.py), the same build any read keyboard gets, and says so.
-  // Once the reader can tell a keyboard, only photos it calls one get here.
+  // Without the reader, the page builds the standard keyboard (publishing/make-standard.py), the same
+  // build any read keyboard gets, and says so.
   let model;
   try {
     const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
@@ -294,13 +296,32 @@ async function fromPhoto(file) {
     return;
   }
   if (stale()) return;
-  current = { id: "standard", standard: true, name: "Standardtangentbord", keys: STANDARD_KEYS, build: model.build,
-              footprintMm: model.footprintMm, description: "standard/description.json" };
+  const reading = await read;
+  current = reading
+    ? { id: "read", read: true, name: "Ditt tangentbord", keys: reading.keys, build: model.build, footprintMm: model.footprintMm }
+    : { id: "standard", standard: true, name: "Standardtangentbord", keys: STANDARD_KEYS, build: model.build,
+        footprintMm: model.footprintMm, description: "standard/description.json" };
   mv.pause();
   mv.currentTime = 0;
   reveal();
 }
 const STANDARD_KEYS = 88;                                  // description/standard/standard-keyboard.json: a TKL ISO
+const READER = "http://127.0.0.1:4822/read";
+
+// The photo read by the local reader: the built keyboard and what was read, or null when the page is
+// not on this machine or the reader is not running (it is tried once per photo, 60 s at most).
+async function readPhoto(file) {
+  if (!["localhost", "127.0.0.1"].includes(location.hostname)) return null;
+  try {
+    const r = await fetch(READER, { method: "POST", body: file, signal: AbortSignal.timeout(60000) });
+    if (!r.ok) return null;
+    const reading = JSON.parse(decodeURIComponent(r.headers.get("X-Reading") ?? "{}"));
+    console.info("read:", reading);                        // the names and how sure, for whoever tries it
+    return { ...reading, bytes: await r.arrayBuffer() };
+  } catch {
+    return null;
+  }
+}
 
 function begin() {
   playing++;                                               // a build still narrating stops
