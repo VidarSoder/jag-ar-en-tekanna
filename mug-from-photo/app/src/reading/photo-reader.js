@@ -29,6 +29,11 @@ export function readPhoto(image, { onProgress = () => {}, trace = null } = {}) {
 // How badly the best fitted mug may explain the outline (RMS, as a share of the mug's
 // height) before the photo is turned away as not a side view of one mug.
 const MAX_FIT_RMS = 0.02;
+// A reading near the learned tilt that misses only that gate, and by no more than this, still wins
+// over a free search that lands far from the learned tilt (more than TILT_TRUST): there the free
+// fit buys its lower error by turning the wall in at the top, which reads as a vase (the faceted
+// hexagonal cup: 21° and a flaring wall at 2.2 %, or 3° and a vase at 1.1 %; the learned tilt 27°).
+const NEAR_MISS_FIT_RMS = 0.03, TILT_TRUST = (12 * Math.PI) / 180;
 // The ways of finding the axis that readWithCutout tries: the middles of the rows near the rim
 // and the base, and the body's run beside the handle's hole (holeAxis).
 const AXES = ["ends", "hole"];
@@ -113,7 +118,7 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
     for (const open of opening ? [opening, null] : [null]) {
       result = camera ? read(hint, camera, open) : { status: "reject" };
       if (result.status !== "mug") result = read(hint, null, open);
-      if (hint && result.status !== "mug") result = read(null, null, open);
+      if (hint && result.status !== "mug") result = trustHint(result, read(null, null, open), hint);
       if (result.status === "mug") break;
     }
     result.readMs = performance.now() - started;
@@ -122,6 +127,14 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
     console.error(err);
     return { status: "error", message: "kunde inte läsa fotot", detail: err.message, readMs: performance.now() - started };
   }
+}
+
+// The free search's reading, unless it lands far from the learned tilt while the hinted one only
+// just missed the fit gate (NEAR_MISS_FIT_RMS): then the hinted one, whose tilt the learned
+// reading backs. Both are cups either way, so what is turned away stays turned away.
+function trustHint(hinted, free, hint) {
+  if (free.status !== "mug" || !hinted.nearMiss) return free;
+  return Math.abs(Math.asin(free.camera.sinTilt) - hint.tilt) > TILT_TRUST ? hinted.nearMiss : free;
 }
 
 // readWithCutout with the fits run by fitAll (jobs -> a promise of their results, in order),
@@ -147,7 +160,7 @@ export async function readWithCutoutAsync(image, mask, fitAll, { hint = null, ca
     for (const open of opening ? [opening, null] : [null]) { // as readWithCutout: once more without the opening
       result = camera ? await read(hint, camera, open) : { status: "reject" };
       if (result.status !== "mug") result = await read(hint, null, open);
-      if (hint && result.status !== "mug") result = await read(null, null, open);
+      if (hint && result.status !== "mug") result = trustHint(result, await read(null, null, open), hint);
       if (result.status === "mug") break;
     }
     result.readMs = performance.now() - started;
@@ -187,7 +200,7 @@ function choose(results, { sideView = false } = {}) {
     return { ...reject("det här ser för brett och platt ut för en kopp sedd från sidan: är fotot taget uppifrån?"), mask: best.mask };
   }
   if (best.fitRms > MAX_FIT_RMS) {
-    return { ...reject(`det här ser inte ut som en kopp sedd från sidan (närmaste koppform missar konturen med ${(100 * best.fitRms).toLocaleString("sv-SE", { maximumFractionDigits: 1 })} % av höjden)`), mask: best.mask };
+    return { ...reject(`det här ser inte ut som en kopp sedd från sidan (närmaste koppform missar konturen med ${(100 * best.fitRms).toLocaleString("sv-SE", { maximumFractionDigits: 1 })} % av höjden)`), mask: best.mask, nearMiss: best.fitRms <= NEAR_MISS_FIT_RMS ? best : null };
   }
   return best;
 }

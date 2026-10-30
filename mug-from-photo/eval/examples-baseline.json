@@ -1,6 +1,6 @@
 {
  "about": "The shipped reading of the page's example photos (eval/run-photos.mjs --record).",
- "made": "2026-10-29T14:20:18.456Z",
+ "made": "2026-10-30T07:36:23.837Z",
  "cutout": "v5-occlude",
  "reading": "reading-r1",
  "examples": {
@@ -38,11 +38,11 @@
   },
   "hexagonal-no-handle": {
    "status": "mug",
-   "tilt": 3.2,
-   "taper": 0.901,
-   "aspect": 1.104,
+   "tilt": 21.1,
+   "taper": 0.676,
+   "aspect": 1.5,
    "side": "none",
-   "fitRms": 1.13
+   "fitRms": 2.2
   },
   "navy-gold-print": {
    "status": "mug",
