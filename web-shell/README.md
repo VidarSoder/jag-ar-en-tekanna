@@ -16,6 +16,8 @@ web-shell/
 │   │                      linked before the site's own stylesheet, which may set :root again
 │   ├── stage.css          the photo-to-3D stage: photo flight and dock, compare, loading bar, stamp,
 │   │                      message card, round pills, download menu, example dock, phone rules
+│   │                      (and the apps' one framing rule: --frame-share, the share of the view's smaller side
+│   │                      the model fills, read by each app's camera; the stage never taller than wide on desktops)
 │   ├── about.css          the "Hur funkar det" page: reading column, stats, steps, parts, rail, tables
 │   ├── top.html, foot.html  the header and footer markup, filled from a site's app/site.json
 │   └── fonts/             Instrument Serif (OFL), cut down, with its licence

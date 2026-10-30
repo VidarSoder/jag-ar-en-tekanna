@@ -281,12 +281,12 @@ good training material.
 
 ### The camera (2026-10-30)
 
-- **One framing rule** (`main.js` `view`): the camera stands where the board's box, seen from the
-  view's angle, fills 70 % of the viewer's width or 56 % of its height (up to 80 % in a strip much
-  wider than tall), with the viewer's real field of view (`mv.getFieldOfView()`: model-viewer widens
-  it on screens taller than the scene, which the old fixed 32 degrees missed). Measured on the
-  built site: the board ends at 62-68 % of the width on phones, tablets and desktops alike, a 60 %
-  as a full-size.
+- **One framing rule, shared with SeeKopp** (`main.js` `view`, web-shell's `stage.css`): the board's
+  box, seen from the view's angle, by its larger side, fills `--frame-share` (0.625) of the view's
+  smaller side, as SeeKopp's `fit()` frames its cup and spouts (its FRAME 0.8); with the viewer's
+  real field of view (`mv.getFieldOfView()`: model-viewer widens it on tall screens). The shared
+  stage is never taller than wide from 640 px (a centred square on tall windows). Board at the
+  end: about 58 % of the width on a phone, 44 % at 1920 x 1080, 54 % of the square at 1440 x 2400.
 - **Three moves** (`script`): the exploded stack from the start, the assembly (900 ms glide), and
   a slow settle on the board (1800 ms) as it powers on, kept to the end; no desk or monitor shot,
   no end cut. The visitor's drag still takes over at once.

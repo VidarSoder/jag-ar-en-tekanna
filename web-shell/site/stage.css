@@ -14,12 +14,18 @@
 /* On wider screens the stage is narrower than the header and footer, so it sits framed
    inside the page's column; on phones it takes the whole width. */
 @media (min-width: 900px) { .work { justify-self: center; width: min(100% - 96px, 1120px); } }
+/* Never taller than wide: on a tall window the stage is square and sits in the middle of the page,
+   so the model is framed alike on every desktop (phones: the block at the end). */
+@media (min-width: 640px) { .work { aspect-ratio: 1; max-height: 100%; align-self: center; } }
 .work { display: grid; grid-template-rows: minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; min-height: 0;
   /* A lit centre falling off into a table-like floor, with soft inner shading. */
   background: radial-gradient(75% 60% at 50% 36%, var(--stage-hi), transparent 72%), linear-gradient(180deg, transparent 55%, var(--floor) 100%), var(--stage);
   box-shadow: inset 0 1px 0 var(--edge), inset 0 0 0 1px var(--line), 0 24px 60px -32px rgb(70 40 20 / 0.35); }
 .stage { display: grid; grid-template-rows: minmax(0, 1fr) 72px; min-height: 0; }
-.view { position: relative; min-height: 0; container: view / size; }
+/* --frame-share: how much of the view's smaller side the model fills, the same rule in every
+   SeeLab app (SeeKopp: the cup and the spouts over it; SeeTangent: the keyboard); each app's camera
+   reads it from here. */
+.view { position: relative; min-height: 0; container: view / size; --frame-share: 0.625; }
 #viewer { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab;
   /* The scene melts into the stage at its top and bottom rather than ending in a line. */
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 86%, transparent 100%); }
