@@ -45,7 +45,7 @@ import torch.nn.functional as F
 from PIL import Image
 from scipy import ndimage
 
-from model import INPUT, CutoutNet, load_run
+from model import INPUT, TIMM_BACKBONES, CutoutNet, load_run
 
 HERE = Path(__file__).resolve().parent
 GOLD = HERE.parent / "eval" / "gold"
@@ -397,7 +397,7 @@ def main():
     ap.add_argument("--amp", action="store_true", help="on CUDA, the forward pass in bfloat16 (autocast): faster on NVIDIA cards; ignored elsewhere")
     ap.add_argument("--occlude", type=float, default=0.0, help="share of each batch with something painted in front of the mug")
     ap.add_argument("--init", default="", help="start from this run's weights (runs/<name>/model-last.pt if it kept them, else model.pt)")
-    ap.add_argument("--backbone", default="mnv3s", choices=["mnv3s", "mnv3l", "mnv4s"], help="the encoder (model.py BACKBONES); --init must have the same")
+    ap.add_argument("--backbone", default="mnv3s", choices=["mnv3s", "mnv3l", "mnv4s", *TIMM_BACKBONES], help="the encoder (model.py BACKBONES, TIMM_BACKBONES); --init must have the same")
     ap.add_argument("--input", type=int, default=INPUT, help="the side the model sees, px (256; the photos are stored at PREP, 320)")
     ap.add_argument("--resume", action="store_true", help="carry on from runs/<name>/checkpoint.pt if there is one")
     ap.add_argument("--handles", type=float, default=0.0, help="also learn the handle's pixels (a second output), with this weight "

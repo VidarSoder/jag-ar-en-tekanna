@@ -9,6 +9,11 @@ convolutions, ending at half the input resolution; the logits are upsampled to f
 Both are the same kinds of layers, so the page's runners (cutout-net.js, cutout-gpu.js) run
 either. A run's backbone is in its metrics.json (load_run).
 
+TIMM_BACKBONES: newer phone backbones from timm (MobileOne, RepViT, EfficientNet-Lite, GhostNetV3,
+StarNet), taken whole as feature extractors at strides 4, 8 and 16 (and 2 where they have one; else
+a small stride-2 stem of our own on the photo), for comparing backbones on equal terms
+(training/backbone-trial.md). Not yet exported to the page's runners: a winner gets that work.
+
 parts=2 adds a second output, the handle's pixels, and parts=3 a third, the opening's (what is
 seen through the rim), both trained on the synthetic scenes, where they are known exactly: the
 first stays the whole cup, so a runner that reads only the first plane reads such a model as before.
@@ -50,26 +55,71 @@ BACKBONES = {
 }
 
 
+TIMM_BACKBONES = {
+    "mobileone_s1": "mobileone_s1.apple_in1k",
+    "repvit_m0_9": "repvit_m0_9.dist_450e_in1k",
+    "efficientnet_lite0": "efficientnet_lite0.ra_in1k",
+    "ghostnetv3": "ghostnetv3_100.in1k",
+    "starnet_s1": "starnet_s1.in1k",
+}
+
+
+class TimmTaps(nn.Module):
+    """A timm backbone's features at strides 2, 4, 8 and 16 (the deepest stage at each)."""
+
+    def __init__(self, name, pretrained):
+        super().__init__()
+        import timm
+        probe = timm.create_model(TIMM_BACKBONES[name], pretrained=False, features_only=True)
+        reductions, channels = probe.feature_info.reduction(), probe.feature_info.channels()
+        pick = {r: max(i for i, x in enumerate(reductions) if x == r) for r in (2, 4, 8, 16) if r in reductions}
+        missing = [r for r in (4, 8, 16) if r not in pick]
+        if missing:
+            raise ValueError(f"{name}: no features at stride {missing}")
+        order = sorted(pick.values())
+        self.body = timm.create_model(TIMM_BACKBONES[name], pretrained=pretrained, features_only=True, out_indices=order)
+        self.at = {r: order.index(i) for r, i in pick.items()}
+        self.stem = None if 2 in pick else nn.Sequential(nn.Conv2d(3, 16, 3, 2, 1, bias=False), nn.BatchNorm2d(16), nn.ReLU(inplace=True))
+        self.channels = (channels[pick[2]] if 2 in pick else 16, channels[pick[4]], channels[pick[8]], channels[pick[16]])
+        cfg = self.body.pretrained_cfg
+        self.mean, self.std = cfg.get("mean", (0.485, 0.456, 0.406)), cfg.get("std", (0.229, 0.224, 0.225))
+
+    def forward(self, x):
+        fs = self.body(x)
+        f2 = fs[self.at[2]] if self.stem is None else self.stem(x)
+        return f2, fs[self.at[4]], fs[self.at[8]], fs[self.at[16]]
+
+
 class CutoutNet(nn.Module):
     def __init__(self, pretrained=True, backbone="mnv3s", parts=1):
         super().__init__()
-        build, weights, (e2, e4, e8, e16), (c2, c4, c8, c16), (d16, d8, d4, d2) = BACKBONES[backbone]
-        features = build(weights=weights if pretrained else None).features
-        self.s2, self.s4, self.s8, self.s16 = features[:e2], features[e2:e4], features[e4:e8], features[e8:e16]
+        self.taps = None
+        if backbone in TIMM_BACKBONES:
+            self.taps = TimmTaps(backbone, pretrained)
+            (c2, c4, c8, c16), (d16, d8, d4, d2) = self.taps.channels, (96, 64, 48, 32)
+            mean, std = self.taps.mean, self.taps.std
+        else:
+            build, weights, (e2, e4, e8, e16), (c2, c4, c8, c16), (d16, d8, d4, d2) = BACKBONES[backbone]
+            features = build(weights=weights if pretrained else None).features
+            self.s2, self.s4, self.s8, self.s16 = features[:e2], features[e2:e4], features[e4:e8], features[e8:e16]
+            mean, std = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
         self.up16 = separable(c16, d16)
         self.up8 = separable(d16 + c8, d8)
         self.up4 = separable(d8 + c4, d4)
         self.up2 = separable(d4 + c2, d2)
         self.head = nn.Conv2d(d2, parts, 1)
-        self.register_buffer("mean", torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1))
-        self.register_buffer("std", torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1))
+        self.register_buffer("mean", torch.tensor(list(mean)).view(1, 3, 1, 1))
+        self.register_buffer("std", torch.tensor(list(std)).view(1, 3, 1, 1))
 
     def forward(self, rgb):  # rgb: N×3×H×W in 0..1
         x = (rgb - self.mean) / self.std
-        f2 = self.s2(x)
-        f4 = self.s4(f2)
-        f8 = self.s8(f4)
-        f16 = self.s16(f8)
+        if self.taps is not None:
+            f2, f4, f8, f16 = self.taps(x)
+        else:
+            f2 = self.s2(x)
+            f4 = self.s4(f2)
+            f8 = self.s8(f4)
+            f16 = self.s16(f8)
         y = self.up16(f16)
         y = self.up8(torch.cat([F.interpolate(y, size=f8.shape[-2:], mode="bilinear", align_corners=False), f8], 1))
         y = self.up4(torch.cat([F.interpolate(y, size=f4.shape[-2:], mode="bilinear", align_corners=False), f4], 1))

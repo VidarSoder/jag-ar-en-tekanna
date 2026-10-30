@@ -119,6 +119,7 @@ training/
 ├── predict-gold.py        a run's cut-outs of the gold photos, for eval/run-gold.mjs --cutout-dir
 ├── describe-backbone.py   MobileNetV3-Small as torchvision describes it, against our cut-out model -> backbone.json
 ├── backbone.json          those numbers, for the Hur funkar det page
+├── backbone-trial.md      newer encoders (model.py TIMM_BACKBONES) against MobileNetV3, on equal terms: protocol, results
 ├── overnight.sh           a night's work in order: more synthetic photos, reading r2, labels, cut-out v3, all scored
 ├── export-js.py           a run -> app/models/cutout/ (layers as JSON, weights as float32) + a test reference
 ├── make-sources-gallery.mjs  a local page of every source (photos per source and verdict, synthetic, backgrounds,
