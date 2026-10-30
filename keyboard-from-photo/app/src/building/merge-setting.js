@@ -9,7 +9,9 @@
 //   const merged = await mergeSetting(keyboardGlbBytes, settingGlbBytes, fonts);   // fonts: legends.js loadFonts
 
 import { glbBytes } from "./glb.js";
+import { text } from "./legends.js";
 import { encodePng } from "./png-encoding.js";
+import { surface } from "./raster.js";
 
 const SHADOW_LIFT = 0.0003;                                 // metres over the mat
 const SHADOWS = [[0.004, 0.010, 0.95], [0.030, 0.012, 0.45]];   // (outside, inside, alpha)
@@ -109,20 +111,11 @@ function arc(x0, x1, y0, y1, lift, n = 16) {
 const yaw = (a) => [0.0, Math.sin(a / 2), 0.0, Math.cos(a / 2)];
 
 // The letters' atlas: a 96 x 128 cell per character, white on clear (Noto Sans SemiBold, as the
-// Python builder's; plain clear without a canvas or fonts).
+// Python builder's; clear without fonts).
 async function lettersPng(chars, fonts) {
-  const cw = 96, ch = 128, width = cw * chars.length;
-  const canvas = typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(width, ch)
-    : globalThis.document ? Object.assign(document.createElement("canvas"), { width, height: ch }) : null;
-  if (!canvas || !fonts) return encodePng(new Uint8Array(width * ch * 4), width, ch);
-  const ctx = canvas.getContext("2d");
-  ctx.font = `96px "${fonts[0].family}"`;
-  ctx.fillStyle = "#ffffff";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "alphabetic";
-  chars.forEach((c, k) => ctx.fillText(c, k * cw + cw / 2, ch / 2 + fonts[0].middle * 96));
-  const blob = canvas.convertToBlob ? await canvas.convertToBlob({ type: "image/png" }) : await new Promise((r) => canvas.toBlob(r, "image/png"));
-  return new Uint8Array(await blob.arrayBuffer());
+  const cw = 96, ch = 128, s = surface(cw * chars.length, ch);
+  if (fonts) chars.forEach((c, k) => text(s, [fonts[0]], [k * cw + cw / 2, ch / 2], c, 96, [255, 255, 255], "mm"));
+  return encodePng(s.data, s.width, s.height);
 }
 
 // The terminal on the monitor: its parts (window, title bar, prompt, a quad per letter, the
