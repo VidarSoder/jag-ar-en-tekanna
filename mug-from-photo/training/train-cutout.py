@@ -497,7 +497,9 @@ def main():
     timings["data"] = round(time.time() - t0, 1)
     print(f"{len(manifest)} training photos, {len(scenes)} synthetic ({n_synth} per batch), {len(gold)} gold; data ready in {timings['data']} s on {dev}", flush=True)
 
-    net = CutoutNet(backbone=args.backbone, parts=parts, read=args.read_outputs if args.read else 0)
+    # with --init its weights replace ImageNet's, so those are not fetched (a machine whose download
+    # cache is away, as the Pro's on the SSD, can still fine-tune)
+    net = CutoutNet(pretrained=not args.init, backbone=args.backbone, parts=parts, read=args.read_outputs if args.read else 0)
     if args.init:
         # its last weights when it kept them (the best by gold may predate what it learnt last)
         start = HERE / "runs" / args.init / ("model-last.pt" if (HERE / "runs" / args.init / "model-last.pt").exists() else "model.pt")
