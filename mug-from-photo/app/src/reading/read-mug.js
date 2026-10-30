@@ -2,7 +2,7 @@
 // fits it; if that gives no mug, the reader's own colour and edge cut-outs get a try.
 // Shared by the page's worker and the gold harness, so the harness scores what users get.
 
-import { MIN_CUTOUT_FOR_OWN, cutoutShare, readPhoto, readWithCutout } from "./photo-reader.js";
+import { MIN_CUTOUT_FOR_OWN, cutoutShare, preferNearMiss, readPhoto, readWithCutout } from "./photo-reader.js";
 import { cutOutParts } from "./cutout-net.js";
 
 // mask: the model's cut-out when it was made elsewhere (the worker runs it on the GPU first);
@@ -21,6 +21,6 @@ export function readMug(image, net, { onProgress = () => {}, mask: given = null,
   // cut-outs would only find the same mug again, without the hint. Nor are they tried when
   // the trained cut-out found next to nothing (MIN_CUTOUT_FOR_OWN).
   if (byModel.status === "mug" || byModel.fromAbove || cutoutShare(mask, image.width, image.height) < MIN_CUTOUT_FOR_OWN) return byModel;
-  const own = readPhoto(image, { onProgress: (f) => onProgress(0.9 + 0.1 * f) });
+  const own = preferNearMiss(byModel, readPhoto(image, { onProgress: (f) => onProgress(0.9 + 0.1 * f) }));
   return own.status === "mug" ? { ...own, cutMs } : byModel;
 }

@@ -114,13 +114,15 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
     // A polish that finds no mug (the best tilt lay outside the window) gets the full search.
     // All of it once more without the model's opening, if that was used: an opening the model
     // marked wrongly pins the rim's front edge where it is not (pink-floral, 2026-10-29).
-    let result;
+    let result, near = null;
     for (const open of opening ? [opening, null] : [null]) {
       result = camera ? read(hint, camera, open) : { status: "reject" };
       if (result.status !== "mug") result = read(hint, null, open);
       if (hint && result.status !== "mug") result = trustHint(result, read(null, null, open), hint);
       if (result.status === "mug") break;
+      near ??= result.nearMiss;
     }
+    if (result.status !== "mug") result.nearMiss ??= near;
     result.readMs = performance.now() - started;
     return result;
   } catch (err) {
@@ -133,9 +135,17 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
 // just missed the fit gate (NEAR_MISS_FIT_RMS): then the hinted one, whose tilt the learned
 // reading backs. Both are cups either way, so what is turned away stays turned away.
 function trustHint(hinted, free, hint) {
-  if (free.status !== "mug" || !hinted.nearMiss) return free;
+  if (free.status !== "mug") return { ...free, nearMiss: hinted.nearMiss ?? free.nearMiss }; // the hinted near miss first
+  if (!hinted.nearMiss) return free;
   return Math.abs(Math.asin(free.camera.sinTilt) - hint.tilt) > TILT_TRUST ? hinted.nearMiss : free;
 }
+
+// After a model reading that was turned away, the reader's own colour and edge cut-outs get a
+// try (read-mug.js, the worker). Where they find a cup but the model's reading only just missed
+// the fit gate (nearMiss), the model's reading is the better cup: the colour cut-out reads a white
+// cup with coffee in it as an hourglass (a shared cup, 2026-10-30). Where they find none, the
+// photo stays turned away, so nothing turned away today is let through.
+export const preferNearMiss = (byModel, own) => (own.status === "mug" && byModel.nearMiss ? byModel.nearMiss : own);
 
 // readWithCutout with the fits run by fitAll (jobs -> a promise of their results, in order),
 // e.g. in parallel workers. The same reading as readWithCutout.
@@ -156,13 +166,15 @@ export async function readWithCutoutAsync(image, mask, fitAll, { hint = null, ca
       for (const r of rs) r.method = cam ? "camera" : h ? "hinted" : "given";
       return choose(byAxis(rs), { sideView: !!(hint || cam) }); // a hint here is a side view: one from above was turned away
     };
-    let result;
+    let result, near = null;
     for (const open of opening ? [opening, null] : [null]) { // as readWithCutout: once more without the opening
       result = camera ? await read(hint, camera, open) : { status: "reject" };
       if (result.status !== "mug") result = await read(hint, null, open);
       if (hint && result.status !== "mug") result = trustHint(result, await read(null, null, open), hint);
       if (result.status === "mug") break;
+      near ??= result.nearMiss;
     }
+    if (result.status !== "mug") result.nearMiss ??= near;
     result.readMs = performance.now() - started;
     return result;
   } catch (err) {
