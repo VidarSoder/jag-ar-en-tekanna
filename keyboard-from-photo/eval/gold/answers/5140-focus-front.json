@@ -1,0 +1,40 @@
+{
+  "id": "5140-focus-front",
+  "corners": [
+    [
+      0.096,
+      0.361
+    ],
+    [
+      0.904,
+      0.361
+    ],
+    [
+      0.904,
+      0.782
+    ],
+    [
+      0.096,
+      0.782
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d3c9a4",
+      "alphaCap": "#cdbf98",
+      "alphaLegend": "#3a3a38",
+      "modifierCap": "#cdbf98",
+      "accentCap": null
+    }
+  },
+  "notes": "BTC 5140 (Focus layout), US ANSI, 101 keys plus lock lights at the top right with a coiled cable: qmk:fullsize_ansi is the closest (the board lacks the Windows keys). Beige case, caps almost the same beige (yellowed with age), dark legends. The photo is warm and the plastic looks more yellow than it is; colours corrected toward a pale beige. Rubber-dome membrane and oem profile are cues (not seen). Keys in recessed groups: framed. The cable at the top is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "hama-keyboard-rossano-0053",
+  "corners": [
+    [
+      0.048,
+      0.462
+    ],
+    [
+      0.965,
+      0.462
+    ],
+    [
+      0.975,
+      0.878
+    ],
+    [
+      0.03,
+      0.878
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#b9bab8",
+      "alphaCap": "#e9e9e5",
+      "alphaLegend": "#3e3e40",
+      "modifierCap": "#e9e9e5",
+      "accentCap": null
+    }
+  },
+  "notes": "Hama Rossano slim keyboard (silver-grey aluminium-look frame with a white edge, white flat caps), German QWERTZ ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild, Druck), full size with numpad: qmk:fullsize_iso. Flat chiclet caps standing on a flat plate with no rim: floating. Four caps are missing or loose (top left, the F4 position, the right of the F row, near the V key and in the numpad), showing a scissor clip and a translucent hinge, so scissor-membrane is seen. Dark grey legends. The white USB cable above is not part of the board. Photo on black.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

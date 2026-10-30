@@ -1,0 +1,40 @@
+{
+  "id": "cherry-kfn3-8358-keyboard-top",
+  "corners": [
+    [
+      0.102,
+      0.267
+    ],
+    [
+      0.93,
+      0.267
+    ],
+    [
+      0.935,
+      0.811
+    ],
+    [
+      0.082,
+      0.811
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#dedbd0",
+      "alphaCap": "#e8e6de",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#a8a69c",
+      "accentCap": null
+    }
+  },
+  "notes": "Cherry KFN3-8358 (IBM 5250-style terminal keyboard), US legends with Sys Req, Cmd, Field Exit, Field + and Field - keys, a numeric block with a tall zero, and a big slanted top panel above the keys: not a vocab layout, ref null, size other, standard none. Off-white case, white alphas, grey-beige modifiers and function keys, dark legends. The case top is slanted so the quad is the whole top face (the slanted back panel is included). Profile oem is a look; build null: not visible. Keys in recessed groups: framed. The coiled cable at the top is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

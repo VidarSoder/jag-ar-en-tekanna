@@ -1,0 +1,40 @@
+{
+  "id": "amstrad-cpc464-keyboard",
+  "corners": [
+    [
+      0.1,
+      0.215
+    ],
+    [
+      0.69,
+      0.215
+    ],
+    [
+      0.69,
+      0.73
+    ],
+    [
+      0.07,
+      0.73
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#2a2b2e",
+      "alphaCap": "#26272a",
+      "alphaLegend": "#f0f0ee",
+      "modifierCap": "#3f9a3a",
+      "accentCap": "#d03030"
+    }
+  },
+  "notes": "Amstrad CPC464 (Spanish version: Ñ, INTRO, MAYS, FIJA MAYS, COPIA, BORR), seen from the front-left at a low angle: the keyboard is a part of the computer, so the quad is the keyboard section only (from the CPC 464 label strip to the front edge, covering the main block, the cursor cross and the numeric block); the tape deck at the right and the rest of the case are excluded though the gold mask covers the whole machine. Language null (Spanish is not one of the six). Not a vocab layout (ref null, size other, standard none). Black case, black caps with white legends, green modifier keys (TAB, FIJA MAYS, MAYS, CTRL), a red ESC and a blue INTRO key (the accent is the red). Corners approximate by about 0.02 because the deck has no sharp edges here. Profile null: tall dished caps with no vocab name; build null: not visible. Keys in a recessed deck: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

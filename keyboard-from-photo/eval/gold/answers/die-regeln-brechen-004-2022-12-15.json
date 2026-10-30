@@ -1,0 +1,40 @@
+{
+  "id": "die-regeln-brechen-004-2022-12-15",
+  "corners": [
+    [
+      0.034,
+      0.07
+    ],
+    [
+      0.97,
+      0.07
+    ],
+    [
+      0.975,
+      0.935
+    ],
+    [
+      0.028,
+      0.935
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#17181a",
+      "alphaCap": "#202224",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#202224",
+      "accentCap": null
+    }
+  },
+  "notes": "Dell wireless multimedia keyboard (the logo DELL at the front), German QWERTZ ISO (Strg, Entf, Bild, Druck, Ae Oe Ue, ss), black glossy board with a row of nine media buttons above the F row and a silver front lip. NOTE for the gold set: the letter keys are re-arranged on purpose (the home row reads H B O A R D J W L, the top row Q K E Y _ Z U I F P, bottom row S X C V G N M T): the photo is of a board whose caps spell words, so a reader that reads the letters will not find QWERTZ. The photo is greyscale. 105 keys plus media keys: qmk:fullsize_iso. Dark flat caps standing in a glossy deck with a wide front panel; the quad is the case top from the top edge of the media row to the front lip (the front panel below the space bar, at about 0.78 to 0.92, is included as part of the case top face). Profile low-profile and build null: not visible. Keys in a raised case: framed. Greyscale photo, colours are neutral.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

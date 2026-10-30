@@ -1,0 +1,40 @@
+{
+  "id": "keyboard-lx20-laptop",
+  "corners": [
+    [
+      0.085,
+      0.285
+    ],
+    [
+      0.935,
+      0.295
+    ],
+    [
+      0.935,
+      0.745
+    ],
+    [
+      0.085,
+      0.74
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#2e2e30",
+      "alphaCap": "#e3dbb6",
+      "alphaLegend": "#3a3a3a",
+      "modifierCap": "#d1c78f",
+      "accentCap": null
+    }
+  },
+  "notes": "Bare keyboard of an LX20 laptop on a workbench, with a flat flex cable at the top left and the base case cut away below it: US ANSI legends, 84 keys (F1-F10, Prt Sc, Num Lock, Scroll Lock, Sys Req, Home, PgUp, PgDn, End and four arrows, no numpad): ref null, size other. Cream alphas and tan modifier and function keys on a black board with no case round them: floating. Quad is the key area on its board (the base case below is excluded). Profile oem is a look; build null: not visible (a flat membrane or switch sheet below). Photo on a dirty workbench, the yellow-white caps are aged, the plastic is a little lighter and less yellow than it looks.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

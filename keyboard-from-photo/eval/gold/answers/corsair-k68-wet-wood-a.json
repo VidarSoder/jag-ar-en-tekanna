@@ -1,0 +1,40 @@
+{
+  "id": "corsair-k68-wet-wood-a",
+  "corners": [
+    [
+      0.99,
+      0.208
+    ],
+    [
+      0.407,
+      0.931
+    ],
+    [
+      0.098,
+      0.558
+    ],
+    [
+      0.668,
+      0.022
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1c1e",
+      "alphaCap": "#1e1f21",
+      "alphaLegend": "#d0d0d0",
+      "modifierCap": "#1e1f21",
+      "accentCap": null
+    }
+  },
+  "notes": "Corsair K68 full size (104 keys) on a wet wooden table with water drops, seen at a steep angle from the front-right; the CORSAIR logo and media keys are on the back strip, which here lies along the lower-right edge, so back-left is the Esc end at the upper right and the numpad end is the lower-left corner. ANSI and the full-size layout are read from the shapes; language is null because the legends cannot be read at this angle and with the drops. Quad includes the textured wrist rest along the upper-left edge (the rest is detachable on the K68, but the gold mask includes it and its seam cannot be placed exactly), so the front edge is the rest edge; corners are approximate by about 0.03. Black case, black caps, white legends. Caps stand proud of a flat plate: floating. Cherry MX-type switches are the product (not seen); oem profile is a look. The person in yellow at the top is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

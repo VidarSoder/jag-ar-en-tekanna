@@ -1,0 +1,40 @@
+{
+  "id": "logitech-k400-plus-computer-keyboard",
+  "corners": [
+    [
+      0.065,
+      0.205
+    ],
+    [
+      0.935,
+      0.205
+    ],
+    [
+      0.953,
+      0.815
+    ],
+    [
+      0.035,
+      0.815
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:logitech-k400-plus",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#2b2b2d",
+      "alphaCap": "#333335",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#333335",
+      "accentCap": null
+    }
+  },
+  "notes": "Logitech K400 Plus wireless touch keyboard (catalog layout: US ANSI, 85 keys with a touchpad at the right), black on an orange cloth that tints the photo warm: colours are corrected to neutral dark grey. The yellow button and the touchpad stripe are case parts, not caps (accentCap null). Caps stand on a flat plate: floating. Low-profile and rubber-dome membrane are cues for this slim board (not seen). Straight top view; rounded corners, quad uses the extended edges.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

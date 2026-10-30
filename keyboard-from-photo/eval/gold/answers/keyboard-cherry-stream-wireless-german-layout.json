@@ -1,0 +1,40 @@
+{
+  "id": "keyboard-cherry-stream-wireless-german-layout",
+  "corners": [
+    [
+      0.022,
+      0.083
+    ],
+    [
+      0.977,
+      0.083
+    ],
+    [
+      0.977,
+      0.945
+    ],
+    [
+      0.022,
+      0.945
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#17181a",
+      "alphaCap": "#2a2c2e",
+      "alphaLegend": "#e8e8e8",
+      "modifierCap": "#2a2c2e",
+      "accentCap": null
+    }
+  },
+  "notes": "Cherry Stream Wireless, German QWERTZ ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild), full size with a numpad and four shortcut keys at the right of the F row plus a media-key strip at the back: qmk:fullsize_iso (not key for key because of the extra keys). Black case, dark grey caps (the photo is lit so they look lighter than the plastic), white legends. Keys sit in groups with a thin rim: framed. Flat low caps; low-profile and scissor-membrane are cues for the Stream (not seen, scissor is uncertain). Straight top view on white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "ducky-shine-3-yellow-desk",
+  "corners": [
+    [
+      0.459,
+      0.662
+    ],
+    [
+      0.919,
+      0.764
+    ],
+    [
+      0.935,
+      0.909
+    ],
+    [
+      0.408,
+      0.78
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e0ac1c",
+      "alphaCap": "#e8b830",
+      "alphaLegend": "#e8b830",
+      "modifierCap": "#e8b830",
+      "accentCap": null
+    }
+  },
+  "notes": "Ducky Shine 3, full size (104 keys), yellow case and all-yellow caps (a single cap colour, so the modifier and alpha colours are the same), seen from the front-left at a low angle on an office desk beside a laptop and monitors, with the black wrist rest in front. Language null: the legends cannot be read (the print is the same yellow as the caps or backlit). ANSI is read from the wide Enter and shift keys. The wrist rest is not part of the board and the quad ends at the yellow case; the front corners are approximate by about 0.02 (the front lip of the case is wide in this view). The photo is dim and warm, so the yellow is a rough read of a saturated golden yellow. Cherry MX-type switches are the product (not seen): mx-plate-pcb is an assumed build; oem profile is a look. Keys sit in the rim of the case: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

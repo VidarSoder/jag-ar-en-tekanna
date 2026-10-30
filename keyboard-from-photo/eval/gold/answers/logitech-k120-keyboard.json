@@ -1,0 +1,40 @@
+{
+  "id": "logitech-k120-keyboard",
+  "corners": [
+    [
+      0.062,
+      0.155
+    ],
+    [
+      0.938,
+      0.155
+    ],
+    [
+      0.955,
+      0.79
+    ],
+    [
+      0.03,
+      0.79
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1f2022",
+      "alphaCap": "#2a2b2d",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#2a2b2d",
+      "accentCap": null
+    }
+  },
+  "notes": "Logitech K120 wired keyboard, US ANSI, 104 keys plus the logitech mark and three lock lights at the back right: qmk:fullsize_ansi. Black case and caps with white legends. The front edge has a wave-shaped lip that dips in the middle; the front corners are taken at its upper edge. Rubber-dome membrane and oem profile are cues for this office board (not seen). Keys in a raised case: framed. Cable at the back is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

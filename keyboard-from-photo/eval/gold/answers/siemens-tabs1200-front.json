@@ -1,0 +1,40 @@
+{
+  "id": "siemens-tabs1200-front",
+  "corners": [
+    [
+      0.047,
+      0.077
+    ],
+    [
+      0.955,
+      0.077
+    ],
+    [
+      0.955,
+      0.937
+    ],
+    [
+      0.047,
+      0.937
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "de-DE",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d8d0b4",
+      "alphaCap": "#d4ccb0",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#d4ccb0",
+      "accentCap": "#d98a2a"
+    }
+  },
+  "notes": "Siemens TABS1200 telex and text-processing keyboard, German QWERTZ (Ae Oe Ue, ss) with round keys on tall stems, telex and text-editing function groups above and around the letters, and big rubber-like control keys: not a vocab layout, ref null, size other, standard none. Cream case and cream round caps with dark legends; the Zurueck, Info and Weiter keys are orange (accent). Profile null: round caps with no name in the vocab; build null: not visible. The round caps stand on a flat deck: floating. Quad is the whole case top (the case is deeper at the back). Straight top view on white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

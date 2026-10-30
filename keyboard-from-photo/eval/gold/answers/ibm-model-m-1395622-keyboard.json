@@ -1,0 +1,40 @@
+{
+  "id": "ibm-model-m-1395622-keyboard",
+  "corners": [
+    [
+      0.029,
+      0.097
+    ],
+    [
+      0.968,
+      0.097
+    ],
+    [
+      0.952,
+      0.894
+    ],
+    [
+      0.021,
+      0.894
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": null,
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d9d6c9",
+      "alphaCap": "#e0ddd0",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#a9a79b",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Model M 1395622 (1991), Russian (Cyrillic) legends in the main block with the Latin letters as faint second legends, ISO shapes (tall Return, short left shift) and a Rus key: 105 keys, qmk:fullsize_iso. Language null (Russian is not one of the six). Light grey-beige case, light alphas, darker grey modifiers, dark legends; an IBM badge at the back left and three lock lights at the top right. Profile null: IBMs own dished caps, no vocab name. Rubber-dome membrane is the nearest the builder has to buckling springs on a membrane (identified from the product, not seen). Keys in recessed groups: framed. Straight top view on white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

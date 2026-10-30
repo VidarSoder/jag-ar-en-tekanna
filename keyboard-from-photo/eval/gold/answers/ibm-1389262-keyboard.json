@@ -1,0 +1,40 @@
+{
+  "id": "ibm-1389262-keyboard",
+  "corners": [
+    [
+      0.076,
+      0.336
+    ],
+    [
+      0.935,
+      0.33
+    ],
+    [
+      0.98,
+      0.807
+    ],
+    [
+      0.027,
+      0.807
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d8d5c8",
+      "alphaCap": "#e0ddd2",
+      "alphaLegend": "#2a2a42",
+      "modifierCap": "#a9a698",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Model M part 1389262 (a 122-key terminal layout: Cmd1-Cmd24 on a raised back panel, a left block of function keys, a main block with US legends and the IBM badge at the back right), grey-beige case, light caps, darker grey modifiers; the legends are dark blue-black. Not a vocab layout: ref null, size other, standard none. Rubber-dome membrane would be a guess for the buckling springs, so build is null here; profile oem is a look. Keys in recessed groups: framed. Seen straight from above on a white bed sheet, slightly raised at the back, so the back edge is a little narrower than the front. The cable at the top is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "ibm-model-f-xt-keyboard-german-qwertz-layout-u",
+  "corners": [
+    [
+      0.075,
+      0.303
+    ],
+    [
+      0.941,
+      0.303
+    ],
+    [
+      0.963,
+      0.805
+    ],
+    [
+      0.037,
+      0.805
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:ibm-model-f-xt",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e6e4dc",
+      "alphaCap": "#e8e7e1",
+      "alphaLegend": "#3a3a3a",
+      "modifierCap": "#bdbcb4",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Model F XT keyboard with German QWERTZ legends (Ue, Oe, Ae, ss, the < > key beside the left shift): the XT layout (F1-F10 in two columns, a main block and a merged numpad, 83-84 keys), so ref catalog:ibm-model-f-xt (the catalog layout is the US one; the German board differs by the extra ISO key and a taller Enter, so not key for key). Light grey-white case and caps, with darker grey modifier and keypad edge keys; dark legends. A black USB converter cable at the top is not part of the board. Profile null: the Model F caps are IBMs own shape; build null: not visible (buckling-spring board, no build in the vocab). Keys in a recessed opening: framed. Seen on black cloth; the case sides slant, wider at the front.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

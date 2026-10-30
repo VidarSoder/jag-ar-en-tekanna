@@ -1,0 +1,40 @@
+{
+  "id": "microsoft-arc-wireless-computer-keyboard",
+  "corners": [
+    [
+      0.07,
+      0.19
+    ],
+    [
+      0.94,
+      0.19
+    ],
+    [
+      0.97,
+      0.805
+    ],
+    [
+      0.025,
+      0.805
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "chiclet",
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#0d1016",
+      "alphaCap": "#1f242e",
+      "alphaLegend": "#c4c8d0",
+      "modifierCap": "#1f242e",
+      "accentCap": null
+    }
+  },
+  "notes": "Microsoft Arc keyboard (wireless), US ANSI, compact (about 80 keys with a function row on small keys, Home/End/PgUp/PgDn, one arrow cluster key), so ref null and size other. The case is a curved, trapezoid black glossy slab (the Microsoft mark under the keys); keys are flat chiclet caps in dark blue-grey with light legends standing on the flat deck: floating. Build null: not visible. The case is wider at the front than at the back and its edges are curved, so the quad is the extended edges; it is a straight top view on white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

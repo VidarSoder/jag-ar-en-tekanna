@@ -1,0 +1,40 @@
+{
+  "id": "psion-series-3-azerty-en-fran-ais",
+  "corners": [
+    [
+      0.14,
+      0.49
+    ],
+    [
+      0.885,
+      0.49
+    ],
+    [
+      0.9,
+      0.975
+    ],
+    [
+      0.115,
+      0.975
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#2a2f36",
+      "alphaCap": "#d9d8cc",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#8890a6",
+      "accentCap": null
+    }
+  },
+  "notes": "Psion Series 3 pocket computer open, French AZERTY keys (A Z E R T Y, M after L, Maj, Entree, Verr Maj, Aide, Menu): not a vocab layout, ref null, size other, standard none, language null (French is not one of the six). Quad is the keyboard half only (from the hinge to the bottom edge, which is at the edge of the frame, so the front edge is a few pixels short); the screen half above is excluded though the gold mask covers the whole machine. The base widens a little toward the front. Dark blue-grey case, cream alpha caps with dark legends, blue-grey modifier and function caps; there is an app icon strip between the hinge and the keys. Rounded caps stand proud of a flat deck: floating; profile null, build null: not visible. Photo on a lace cloth.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "lenovocanfrenc44501",
+  "corners": [
+    [
+      0.093,
+      0.275
+    ],
+    [
+      0.935,
+      0.272
+    ],
+    [
+      0.95,
+      0.695
+    ],
+    [
+      0.065,
+      0.695
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": null,
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1a1a1c",
+      "alphaCap": "#202022",
+      "alphaLegend": "#d8d4c4",
+      "modifierCap": "#202022",
+      "accentCap": null
+    }
+  },
+  "notes": "Lenovo Canadian French keyboard (part 4X30M86891, the Echap, FixMaj, Suppr, Fin, PgAR, PgAV legends and the C-cedilla, e-grave, a-grave, u-grave keys of the Canadian multilingual standard), black full-size board on a wooden wrist rest; ISO shapes (tall Return, short left shift). Language null (Canadian French is not one of the six). 105 keys: qmk:fullsize_iso. The photo is very dark (read on the unadjusted pixels). The case has a deep front lip below the space bar (the quad ends at the lower edge of the dark case, about 0.695, where the wooden rest starts) and the wrist rest below it is not part of the board; the case is a little wider at the front. Black case and caps, light-cream legends. Rubber-dome membrane is a cue for this office board (not seen); profile null: the flat caps are not clearly a vocab profile. Keys in a recessed deck: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

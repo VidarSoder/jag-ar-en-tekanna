@@ -1,0 +1,40 @@
+{
+  "id": "lenovo-n20-chrome-keyboard-gs2-0-ge-49752",
+  "corners": [
+    [
+      0.02,
+      0.2
+    ],
+    [
+      0.975,
+      0.2
+    ],
+    [
+      0.975,
+      0.87
+    ],
+    [
+      0.02,
+      0.87
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1c1e",
+      "alphaCap": "#222326",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#222326",
+      "accentCap": null
+    }
+  },
+  "notes": "Lenovo N20 Chromebook keyboard module (no case): German layout (Ae Oe Ue, ss, strg, alt gr) with the Chrome action row (back, forward, reload, window keys, brightness, volume, lock) and a search key where Caps Lock sits; lower-case legends. Compact layout with no numpad and a notch at the bottom right: ref null, size other. Black island keys in a black frame, white legends. Quad is the module outline (the notch is inside it). Chiclet and scissor-membrane are cues for a laptop keyboard (not seen).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

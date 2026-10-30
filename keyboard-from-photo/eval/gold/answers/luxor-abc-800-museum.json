@@ -1,0 +1,40 @@
+{
+  "id": "luxor-abc-800-museum",
+  "corners": [
+    [
+      0.12,
+      0.585
+    ],
+    [
+      0.585,
+      0.575
+    ],
+    [
+      0.665,
+      0.795
+    ],
+    [
+      0.07,
+      0.8
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#bdb097",
+      "alphaCap": "#e2d9c0",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#d1693c",
+      "accentCap": null
+    }
+  },
+  "notes": "Luxor ABC 800 in a museum photo on white (plate 44254): the keyboard is part of the computer, which stands in front of an ABC 815 monitor, with a two-drive unit to the right. The quad is the top face of the ABC 800 case (the monitor and the drive unit are excluded). Legends are not readable, so language null. A main block, an orange function block and a numeric block (cream with orange), about 80 keys: ref null, size other, standard none. Taupe-beige case, cream alpha caps, orange modifier and function caps. Profile null; build null: not visible. The caps stand on the flat top of the case with no raised rim: floating. The front corners are approximate by about 0.02 (the case edge is rounded).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

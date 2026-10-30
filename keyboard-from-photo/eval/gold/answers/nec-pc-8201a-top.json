@@ -1,0 +1,40 @@
+{
+  "id": "nec-pc-8201a-top",
+  "corners": [
+    [
+      0.095,
+      0.392
+    ],
+    [
+      0.915,
+      0.392
+    ],
+    [
+      0.918,
+      0.93
+    ],
+    [
+      0.093,
+      0.93
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6d0bd",
+      "alphaCap": "#cdc6b4",
+      "alphaLegend": "#3a3a3a",
+      "modifierCap": "#8e8474",
+      "accentCap": null
+    }
+  },
+  "notes": "NEC PC-8201A portable computer seen from above: the screen section is above, the keyboard section below it. Quad is the keyboard section only (from the strip of f1-f5 and STOP keys at the back to the front edge); the LCD part above is excluded though the gold mask covers the whole machine. ASCII legends, the cursor diamond, Paste/Ins and Del/BS keys on the right and a GRPH key: about 68 keys, not a vocab layout: ref null, size other, standard none (the Return and shift shapes are neither ANSI nor ISO). Cream-grey case, light grey alphas, brown-grey modifier and function keys, dark legends. Profile oem is a look; build null: not visible. Keys in a recessed deck: framed. Straight top view on tarmac.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

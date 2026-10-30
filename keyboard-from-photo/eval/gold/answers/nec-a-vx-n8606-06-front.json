@@ -1,0 +1,40 @@
+{
+  "id": "nec-a-vx-n8606-06-front",
+  "corners": [
+    [
+      0.112,
+      0.28
+    ],
+    [
+      0.91,
+      0.28
+    ],
+    [
+      0.915,
+      0.73
+    ],
+    [
+      0.112,
+      0.73
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#cfd0d2",
+      "alphaCap": "#b0b1af",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#8f908d",
+      "accentCap": null
+    }
+  },
+  "notes": "NEC AV-X N8606-06 Japanese keyboard with kana legends, a printed (clear-covered) function-key strip at the back and a separate numeric/arrow block at the right, 22 function keys: not a vocab layout, ref null, size other, standard none, language null (Japanese). Light grey case and caps, darker grey modifier and function caps, black legends. Profile null: the dished caps have no clear name; build null: not visible. Keys in recessed groups: framed. The rounded corners are at the back right (the strip panel). Straight top view on a white cloth.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

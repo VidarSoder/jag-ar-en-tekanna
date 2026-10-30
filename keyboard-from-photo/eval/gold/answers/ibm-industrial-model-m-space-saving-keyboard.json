@@ -1,0 +1,40 @@
+{
+  "id": "ibm-industrial-model-m-space-saving-keyboard",
+  "corners": [
+    [
+      0.071,
+      0.157
+    ],
+    [
+      0.939,
+      0.176
+    ],
+    [
+      0.934,
+      0.707
+    ],
+    [
+      0.061,
+      0.688
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi_wkl",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": null,
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#97988a",
+      "alphaCap": "#d6d5ca",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#a6a698",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Industrial Model M Space Saving keyboard (grey-green case, cream keys), US ANSI, 84 keys (the TKL form without Windows or menu keys): qmk:tkl_ansi_wkl. Dark grey-green case with an IBM logo at the back left, light cream alphas and darker grey-green modifier caps with dark legends. Profile null (IBMs own dished caps, no vocab name). Rubber-dome membrane is the nearest the builder has to buckling springs on a membrane (identified from the product, not seen). Keys in a recessed opening: framed. The board is rotated about 3 degrees (the right end a little lower at the back). Photo on a lilac towel.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

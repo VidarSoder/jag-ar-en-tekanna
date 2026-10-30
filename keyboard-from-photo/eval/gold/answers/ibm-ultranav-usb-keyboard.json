@@ -1,0 +1,40 @@
+{
+  "id": "ibm-ultranav-usb-keyboard",
+  "corners": [
+    [
+      0.057,
+      0.44
+    ],
+    [
+      0.759,
+      0.09
+    ],
+    [
+      0.929,
+      0.586
+    ],
+    [
+      0.209,
+      0.979
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "100",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#17171a",
+      "alphaCap": "#1f1f22",
+      "alphaLegend": "#e8e8e8",
+      "modifierCap": "#1f1f22",
+      "accentCap": "#2a3a80"
+    }
+  },
+  "notes": "IBM UltraNav USB keyboard (Japanese JIS legends: hankaku/zenkaku, kana on the alphas, Henkan, Muhenkan, Kana) with a TrackPoint, a touchpad and buttons below the keys and a separate numeric block; seen at about 25 degrees on white, rotated, the F row along the upper-left edge. Language null (Japanese), standard none (JIS), ref null; size 100 is the nearest (full size with numpad). Quad is the case top including the palm rest and touchpad notch. Black case and caps, white legends; the two Enter keys are dark blue (accent). The long USB cable is not part of the board. Chiclet profile and scissor-membrane build are cues for a ThinkPad-style board (not seen).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

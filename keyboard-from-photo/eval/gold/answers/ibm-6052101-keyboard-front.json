@@ -1,0 +1,40 @@
+{
+  "id": "ibm-6052101-keyboard-front",
+  "corners": [
+    [
+      0.094,
+      0.338
+    ],
+    [
+      0.849,
+      0.343
+    ],
+    [
+      0.86,
+      0.863
+    ],
+    [
+      0.082,
+      0.86
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6d4cc",
+      "alphaCap": "#e6e3da",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#a8a69a",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM 6052101 terminal keyboard: a big off-white case with a light bar and the IBM badge, an A/a toggle switch (blue, a case part), and three blocks of keys: a left function block, a main QWERTY block with US legends and two right blocks (cursor and PF1-PF12 keypad). Not a vocab layout: ref null, size other, standard none. Off-white case, cream alphas, grey modifiers and function keys, dark legends. Profile oem is a look; build null: not visible. Keys in recessed groups: framed. The long cable with a D-type plug at the top is not part of the board. Straight top view on white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

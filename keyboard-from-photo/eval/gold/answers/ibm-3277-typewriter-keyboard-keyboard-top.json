@@ -1,0 +1,40 @@
+{
+  "id": "ibm-3277-typewriter-keyboard-keyboard-top",
+  "corners": [
+    [
+      0.094,
+      0.152
+    ],
+    [
+      0.908,
+      0.152
+    ],
+    [
+      0.915,
+      0.846
+    ],
+    [
+      0.084,
+      0.841
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d9d4c4",
+      "alphaCap": "#3c3d40",
+      "alphaLegend": "#eeeeee",
+      "modifierCap": "#2a2b2d",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM 3277 typewriter keyboard (typewriter-layout terminal keyboard): a very large cream case with a small key area in the lower half, three recessed blocks (a left block of four command keys, a main QWERTY block with US legends and a right block of eight keys) and dark grey dished caps with white legends and glossy tops. Not a vocab layout: ref null, size other, standard none, profile and build null (tall dished caps with no name in the vocab; mechanism not visible). The quad is the whole top face (the case is a slanted wedge). Alphas and modifier caps are both dark grey (the modifiers slightly darker). Keys in recessed groups: framed. The cable at the top is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

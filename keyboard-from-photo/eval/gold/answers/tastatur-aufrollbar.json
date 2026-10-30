@@ -1,0 +1,40 @@
+{
+  "id": "tastatur-aufrollbar",
+  "corners": [
+    [
+      0.02,
+      0.415
+    ],
+    [
+      0.875,
+      0.41
+    ],
+    [
+      0.875,
+      0.885
+    ],
+    [
+      0.012,
+      0.88
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": null,
+    "build": "rubber-dome-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#0287bf",
+      "alphaCap": "#0b8fc6",
+      "alphaLegend": "#f2f2f2",
+      "modifierCap": "#0b8fc6",
+      "accentCap": null
+    }
+  },
+  "notes": "Roll-up silicone keyboard (LogiLink) in blue with German legends (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild, Druck): ISO shapes (tall Enter, short left shift with the < > key), full size with numpad and a hump at the right end that holds the electronics and the cable: qmk:fullsize_iso (not key for key: two arrows and several spare keys). All one blue silicone, so the case and the caps share a colour, with white legends. The sheet has no rim and the keys are only low bumps on it: floating; profile null (no vocab name for silicone bumps). Rubber-dome membrane is the nearest the builder has to a silicone membrane (a cue, not seen). The clear USB cable above is not part of the board. Photo on a grey cloth.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

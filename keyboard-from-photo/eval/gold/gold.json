@@ -2101,16 +2101,15 @@
     "gaming",
     "ducky",
     "dk1087",
-    "iso",
-    "nordic"
+    "ansi"
    ],
-   "covers": "Ducky DK1087 top view, ISO, Nordic legends, black on a plain backdrop; a Deskthority photo",
+   "covers": "Ducky DK1087 TKL, US ANSI legends (checked: long left Shift, no <> key; not Nordic as first written; the id is kept), black on a wood desk; a Deskthority photo",
    "source": "https://commons.wikimedia.org/wiki/File:Ducky_dk1087_front.JPG",
    "license": "Public domain",
    "credit": "Ducky nordic (Deskthority)",
    "fixes": [],
    "review": "2026-10-30: mask checked against the photo on review sheets (Claude); clean. Corners and the keyboard/1 annotation: pending",
-   "title_sv": "Ducky DK1087 uppifrån, nordiskt"
+   "title_sv": "Ducky DK1087 med amerikansk layout"
   },
   {
    "id": "logitech-g110-in-box",
@@ -2282,7 +2281,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "lenovo-n20-chrome-keyboard-gs2-0-ge-49752",
@@ -2299,7 +2298,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "thinkpad-2009-usb-keyboard",
@@ -2315,8 +2314,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:ThinkPad_2009_USB_keyboard_(4353301689).jpg",
    "license": "CC BY 2.0",
    "credit": "Toshihiro Gamo from Yokohama, Kanagawa, Japan",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "polygon:0.030,0.075,0.060,0.058,0.500,0.053,0.940,0.068,0.957,0.095,0.957,0.915,0.940,0.938,0.060,0.938,0.030,0.918"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the teacher lost the dark case's lower part, so the outline was drawn by eye (polygon). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "thinkpad-trackpoint-keyboard-ii",
@@ -2332,7 +2333,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Vista2003",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "thinkpad-usb-keyboard",
@@ -2349,24 +2350,7 @@
    "license": "CC BY-SA 2.0",
    "credit": "Alberto Garcia",
    "fixes": [],
-   "review": "PENDING"
-  },
-  {
-   "id": "latin-russian-lithuanian-keyboard",
-   "photo": "photos/latin-russian-lithuanian-keyboard.jpg",
-   "background": "busy",
-   "view": "top",
-   "tags": [
-    "logitech",
-    "cyrillic"
-   ],
-   "covers": "Logitech full-size black keyboard with Russian, Lithuanian and Latin legends, cable at the back, on light wood",
-   "title_sv": "Logitech-tangentbord med ryska, litauiska och latinska tecken, på ljust trä",
-   "source": "https://commons.wikimedia.org/wiki/File:Latin-Russian-Lithuanian_keyboard.jpg",
-   "license": "CC BY-SA 4.0",
-   "credit": "Illustr",
-   "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "logitech-bluetooth-illuminated-wireless-keyboa",
@@ -2382,7 +2366,7 @@
    "license": "CC BY-SA 2.0",
    "credit": "Mack Male from Edmonton, AB, Canada",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "logitech-mk320-computer-keyboard",
@@ -2398,7 +2382,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "TaurusEmerald",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "twn-logitech-wireless-keyboard-k520r-20150621",
@@ -2415,7 +2399,7 @@
    "license": "CC BY 2.0",
    "credit": "MiNe",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "logitech-k120-keyboard",
@@ -2431,7 +2415,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "TaurusEmerald",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "logitech-k270-computer-keyboard",
@@ -2447,7 +2431,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "TaurusEmerald",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "logitech-y-rj20-top",
@@ -2463,7 +2447,7 @@
    "license": "Public domain",
    "credit": "Daniel beardsmore",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "logitec-logitech-k480-bluetooth-keyboard",
@@ -2479,7 +2463,7 @@
    "license": "CC0",
    "credit": "Saigon Time",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "logitech-k400-plus-computer-keyboard",
@@ -2495,7 +2479,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "TaurusEmerald",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "logitech-mx-3200-cordless-keyboard",
@@ -2511,7 +2495,7 @@
    "license": "CC BY-SA 3.0",
    "credit": "Ximonic, Simo Räsänen",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ms-digital-media-pro-keyboard-model-1031",
@@ -2527,7 +2511,7 @@
    "license": "CC BY-SA 3.0",
    "credit": "BrokenSphere",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "microsoft-arc-wireless-computer-keyboard",
@@ -2543,7 +2527,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "TaurusEmerald",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "microsoft-universal-foldable-keyboard",
@@ -2559,7 +2543,7 @@
    "license": "CC BY-SA 2.0",
    "credit": "Toshiyuki IMAI",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "microsoft-wired-keyboard-200-5454",
@@ -2575,7 +2559,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "nec-a-vx-n8606-06-front",
@@ -2593,7 +2577,7 @@
    "license": "Public domain",
    "credit": "002",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "nec-apc-h412-front-view",
@@ -2611,7 +2595,7 @@
    "license": "Public domain",
    "credit": "seebart",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "nec-pc-8801mkii-front",
@@ -2629,7 +2613,7 @@
    "license": "Public domain",
    "credit": "SPARC",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "next-adb-keyboard",
@@ -2646,7 +2630,7 @@
    "license": "Public domain",
    "credit": "snuci",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ank-27-102-n-keyboard-front-olivetti",
@@ -2664,7 +2648,7 @@
    "license": "Public domain",
    "credit": "tlt",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "olivetti-ank-2463-front",
@@ -2681,7 +2665,7 @@
    "license": "Public domain",
    "credit": "seebart",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "olivetti-ank-25-101-front",
@@ -2698,7 +2682,7 @@
    "license": "Public domain",
    "credit": "002",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "siemens-tabs1200-front",
@@ -2716,7 +2700,7 @@
    "license": "Public domain",
    "credit": "seebart",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "5140-focus-front",
@@ -2733,7 +2717,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "IreuN",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "zenith-zfa-161-416-keyboard-top",
@@ -2750,7 +2734,7 @@
    "license": "Public domain",
    "credit": "snuci",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "keyboard-german-layout-lenovo-thinkpad-cs12bl",
@@ -2767,7 +2751,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "keyboard-cherry-stream-wireless-german-layout",
@@ -2784,7 +2768,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Karl432",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "cherry-keyboard-g83-6105rlnde-german-layout-59",
@@ -2802,7 +2786,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "cherry-kfn3-8358-keyboard-top",
@@ -2818,8 +2802,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Cherry_KFN3-8358_keyboard_top.jpg",
    "license": "Public domain",
    "credit": "snuci",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.25,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the coiled cable above the case cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "gravograph-g80-0832h-04-keyboard-front",
@@ -2835,8 +2821,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Gravograph_G80-0832H-04_-_keyboard_front.JPG",
    "license": "Public domain",
    "credit": "snuci",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.245,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the coiled cable above the case cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "chicony-keyboard-1",
@@ -2853,7 +2841,7 @@
    "license": "CC BY-SA 3.0",
    "credit": "I would appreciate being notified if you use my work outside Wikimedia.\nDo not copy this image illegally by ignoring the terms of the license below, as it is not in the public domain. If you would like special permission to use, license, or purchase the image please contact me to negotiate terms.\n\nMore of my work can be found in my personal gallery.",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "mitsumi-kpq-e99zc-12-uk-top",
@@ -2871,7 +2859,7 @@
    "license": "Public domain",
    "credit": "Daniel Beardsmore",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "nmb-hi-tek-111942-rev-a-front-view",
@@ -2887,8 +2875,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:NMB_Hi-Tek_111942_REV_A_front_view.jpg",
    "license": "Public domain",
    "credit": "seebart",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the bite in the case's right end filled (convex-hull). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "sweex-computer-keyboard-winschoten-2023-01",
@@ -2904,7 +2894,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 17:04, 12 April 2023 (UTC)",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-1389262-keyboard",
@@ -2920,8 +2910,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:IBM_1389262_keyboard.jpg",
    "license": "CC BY-SA 4.0",
    "credit": "James R. Maynard III",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.32,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable cut away above the case (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-6019284-kishsaver-front",
@@ -2938,7 +2930,7 @@
    "license": "Public domain",
    "credit": "002",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-ultranav-usb-keyboard",
@@ -2955,7 +2947,7 @@
    "license": "CC BY 2.0",
    "credit": "Toshihiro Gamo from Yokohama, Kanagawa, Japan",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-6052101-keyboard-front",
@@ -2971,8 +2963,11 @@
    "source": "https://commons.wikimedia.org/wiki/File:IBM_6052101_keyboard_front.jpg",
    "license": "Public domain",
    "credit": "snuci",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.32,1.0,1.0",
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable cut away above the case, notches at the front filled (keep-box, convex-hull). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-3277-typewriter-keyboard-keyboard-top",
@@ -2988,8 +2983,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:IBM_3277_typewriter_keyboard_-_keyboard_top.JPG",
    "license": "Public domain",
    "credit": "snuci",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.14,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable stub above the case cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-6247440-keyboard-front",
@@ -3006,7 +3003,7 @@
    "license": "Public domain",
    "credit": "snuci",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-73x3832-unsaver-keyboard-front",
@@ -3022,8 +3019,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:IBM_73x3832_Unsaver_keyboard_front.jpg",
    "license": "Public domain",
    "credit": "snuci",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.08,0.225,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); coiled cable and plug cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-industrial-xt-oak-keyboard-top",
@@ -3039,8 +3038,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:IBM_Industrial_XT_(Oak)_keyboard_top.jpg",
    "license": "Public domain",
    "credit": "snuci",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.285,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); coiled cable cut away above the case (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-model-f-122-key-keyboard",
@@ -3056,8 +3057,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:IBM_Model_F_122-key_Keyboard.jpg",
    "license": "CC BY-SA 4.0",
    "credit": "Themavery",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.17,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); coiled cable cut away above the case (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "blake-patterson-ibm-model-m-keyboard-space-sav",
@@ -3073,8 +3076,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Blake_Patterson_IBM_Model_M_Keyboard_space_saver_1.jpg",
    "license": "CC BY 2.0",
    "credit": "Blake Patterson / https://www.flickr.com/people/blakespot/",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.265,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); USB cable cut away above the case (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-model-f-xt-keyboard-german-qwertz-layout-u",
@@ -3091,8 +3096,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:IBM_Model_F_XT_keyboard_(German_QWERTZ_layout;_USB_converted).jpg",
    "license": "CC BY-SA 4.0",
    "credit": "Wodan",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.27,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable loops cut away above the case (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-pc-model-f-type-1-top",
@@ -3108,8 +3115,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:IBM_PC_Model_F_Type_1_-_top.JPG",
    "license": "Public domain",
    "credit": "snuci",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.3,1.0,0.86"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); coiled cable and DIN plug cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-industrial-model-m-space-saving-keyboard",
@@ -3126,7 +3135,7 @@
    "license": "Public domain",
    "credit": "User:Webwit",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-model-m-1395622-keyboard",
@@ -3143,8 +3152,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:IBM_Model_M_1395622_keyboard.jpg",
    "license": "CC BY-SA 4.0",
    "credit": "Dmitry Nosachev",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the case's top-left corner the teacher lost filled in (convex-hull). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-model-m-spanish-keyboard",
@@ -3162,7 +3173,7 @@
    "license": "CC0",
    "credit": "Wilfredor",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-model-m-keyboard-us-layout-with-101-keys",
@@ -3178,8 +3189,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:IBM_Model_M_keyboard_(US_layout_with_101_keys).jpg",
    "license": "Public domain",
    "credit": "BorgHunter",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); bites at the case's left edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "zenith-turbosport-386-keyboard-top",
@@ -3196,8 +3209,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Zenith_TurbosPORT_386_keyboard_top.jpg",
    "license": "Public domain",
    "credit": "Snuci",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.27,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); coiled cable above the case cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "commodore-cdtv-keyboard-top",
@@ -3213,8 +3228,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Commodore_CDTV_-_keyboard_top.JPG",
    "license": "Public domain",
    "credit": "snuci",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.375,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable loops above the case cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "commodore-sx-64-keyboard-top-cover-removed",
@@ -3231,7 +3248,7 @@
    "license": "Public domain",
    "credit": "Guru",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "amiga-1000-mitsumi-keyboard-top",
@@ -3249,7 +3266,7 @@
    "license": "Public domain",
    "credit": "snuci",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "die-regeln-brechen-004-2022-12-15",
@@ -3260,13 +3277,13 @@
     "dell",
     "german"
    ],
-   "covers": "Dell wireless multimedia keyboard, German layout (Ä Ö Ü ß), black glossy board with a silver front edge and a media-key row, on white",
+   "covers": "Dell wireless multimedia keyboard, German layout (Ä Ö Ü ß), black glossy board with a silver front edge and a media-key row, on white; its letter caps are rearranged to spell words, so the legends do not read QWERTZ",
    "title_sv": "Dell trådlöst multimediatangentbord, tyskt, svart, på vit bakgrund",
    "source": "https://commons.wikimedia.org/wiki/File:Die_Regeln_brechen_004_2022_12_15.jpg",
    "license": "CC BY-SA 4.0",
    "credit": "Friedrich Haag",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "lenovocanfrenc44501",
@@ -3283,7 +3300,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Bouviera87",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "logitech-k260-0006",
@@ -3300,7 +3317,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "logitech-k270-48918",
@@ -3317,24 +3334,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
-  },
-  {
-   "id": "logitech-k330-3154",
-   "photo": "photos/logitech-k330-3154.jpg",
-   "background": "plain",
-   "view": "top",
-   "tags": [
-    "logitech",
-    "german"
-   ],
-   "covers": "Logitech K330 wireless keyboard, German layout, black with a curved top edge, on white",
-   "title_sv": "Logitech K330, tyskt trådlöst tangentbord, på vit bakgrund",
-   "source": "https://commons.wikimedia.org/wiki/File:Logitech_K330-3154.jpg",
-   "license": "CC BY-SA 4.0",
-   "credit": "Raimond Spekking",
-   "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "logitech-k750-3466",
@@ -3351,7 +3351,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "logitech-k760-3471",
@@ -3368,7 +3368,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "cherry-g84-4400ppagb-01",
@@ -3385,7 +3385,7 @@
    "license": "Public domain",
    "credit": "Daniel beardsmore",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "cherry-jk-0210de-49763",
@@ -3402,7 +3402,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "cherry-kc-1000-2490",
@@ -3419,7 +3419,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "cherry-mx-3850-usb-3028",
@@ -3436,7 +3436,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "kbd-ibmjp",
@@ -3454,7 +3454,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Jgharston",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "turkish-q-computer-keyboard",
@@ -3471,7 +3471,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Răzvan Sandu",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "perixx-periboard-106m",
@@ -3487,7 +3487,7 @@
    "license": "CC0",
    "credit": "Morn",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "tastatur-aufrollbar",
@@ -3504,7 +3504,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Erkaha",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "kye-systems-genius-kb-06xe-0534",
@@ -3520,8 +3520,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:KYE_Systems_Genius_KB-06XE-0534.jpg",
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.43,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); USB cable above the case cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "sun-type-7-arabic",
@@ -3539,7 +3541,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Vladcz",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "fujitsu-component-limited-fkb7628-801",
@@ -3556,7 +3558,7 @@
    "license": "CC BY-SA 3.0",
    "credit": "udfoto",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "klawiatura-maszynistki",
@@ -3574,7 +3576,7 @@
    "license": "CC BY-SA 3.0",
    "credit": "Przemysław Sakrajda",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "fujitsu-siemens-kbpc-p2-start-d-s26381-k240-v9",
@@ -3592,7 +3594,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "hama-k210-4462",
@@ -3609,7 +3611,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "hama-sl570-6215",
@@ -3625,8 +3627,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Hama_SL570-6215.jpg",
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable remnant at the back edge removed by filling the convex case (convex-hull). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "amiga-2000-keyboard",
@@ -3643,8 +3647,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Amiga_2000_Keyboard_(480616946).jpg",
    "license": "CC BY 2.0",
    "credit": "Bill Bradford from Houston, TX, USA",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.215,1.0,0.64"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the table below and the cable above cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "dec-vt100-keyboard-top",
@@ -3660,8 +3666,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:DEC_VT100_keyboard_top.jpg",
    "license": "Public domain",
    "credit": "snuci",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.335,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); coiled cable above the case cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "hama-keyboard-rossano-0053",
@@ -3677,8 +3685,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Hama_Keyboard_Rossano-0053.jpg",
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.0,0.465,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); USB cable above the case cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "klawiatura-polski-214",
@@ -3695,7 +3705,179 @@
    "license": "CC BY-SA 3.0",
    "credit": "Jacek Fink-Finowicki",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "c64-brown-desk",
+   "photo": "photos/c64-brown-desk.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "commodore",
+    "vintage"
+   ],
+   "covers": "Commodore 64C, beige case with grey keys seen at a slight angle from above, on a brown desk with cables behind",
+   "title_sv": "Commodore 64C, beige, snett ovanifrån på ett brunt skrivbord",
+   "source": "https://www.flickr.com/photos/89861183@N00/8066019883/",
+   "license": "CC BY-NC-SA 2.0",
+   "credit": "Maciej Janiec",
+   "fixes": [
+    "polygon:0.139,0.206,0.881,0.202,0.910,0.355,0.979,0.753,0.949,0.792,0.090,0.835,0.109,0.408"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the cables and the box behind the case cut away, the outline drawn by eye (polygon). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "c64-vintage-pink-wall",
+   "photo": "photos/c64-vintage-pink-wall.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "commodore",
+    "vintage"
+   ],
+   "covers": "Commodore 64, grey-green case with black keys, photographed from the left at an angle, on a pale pink background",
+   "title_sv": "Commodore 64 med svarta tangenter, snett från sidan, på ljus bakgrund",
+   "source": "https://www.flickr.com/photos/51764518@N02/18937928099/",
+   "license": "CC BY 2.0",
+   "credit": "Joe Haupt",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "c64-on-carpet",
+   "photo": "photos/c64-on-carpet.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "commodore",
+    "vintage"
+   ],
+   "covers": "Commodore 64C with a cream case and cream keys at an angle on a beige carpet",
+   "title_sv": "Commodore 64C, krämvit, snett på en beige matta",
+   "source": "https://www.flickr.com/photos/19451080@N00/2038066989/",
+   "license": "CC BY 2.0",
+   "credit": "Phil Whitehouse",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "c64-grey-whole",
+   "photo": "photos/c64-grey-whole.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "commodore",
+    "vintage"
+   ],
+   "covers": "Commodore 64 with a beige case and dark keys with a power light on, cables at the back, on a black background",
+   "title_sv": "Commodore 64 med svarta tangenter, på svart bakgrund",
+   "source": "https://www.flickr.com/photos/12009357@N08/4451599516/",
+   "license": "CC BY-NC 2.0",
+   "credit": "ManOnZeppelin",
+   "fixes": [
+    "keep-box:0.0,0.185,0.985,1.0",
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable bumps behind and beside the case cut away (keep-box, convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "atari-st-book-open",
+   "photo": "photos/atari-st-book-open.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "atari",
+    "vintage",
+    "german",
+    "laptop"
+   ],
+   "covers": "Atari ST Book open with a German layout (Ä Ö Ü), white keys on a black base with a trackball at the top right, on white",
+   "title_sv": "Atari ST Book, uppfälld, tyskt tangentbord, på vit bakgrund",
+   "source": "https://www.flickr.com/photos/92393283@N00/5393292497/",
+   "license": "CC BY-SA 2.0",
+   "credit": "Thomas Conté",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the notch at the left of the base filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "sun-type-5-on-pc",
+   "photo": "photos/sun-type-5-on-pc.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "sun",
+    "vintage"
+   ],
+   "covers": "Sun Type 5 keyboard, cream with a coiled cable, resting on a pile of old computers on a wooden floor",
+   "title_sv": "Sun Type 5, krämvitt tangentbord ovanpå gamla datorer",
+   "source": "https://www.flickr.com/photos/76672409@N00/4624690581/",
+   "license": "CC BY 2.0",
+   "credit": "ftzdomino",
+   "fixes": [
+    "keep-box:0.0,0.265,1.0,0.685",
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the computers below and the cable cut away, the case filled (keep-box, convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "ibm-model-m-space-saving-blue",
+   "photo": "photos/ibm-model-m-space-saving-blue.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "ibm",
+    "vintage"
+   ],
+   "covers": "IBM Model M Space Saving (tenkeyless), light grey with a small round logo badge top left, on a blue-white background",
+   "title_sv": "IBM Model M Space Saving, grått, på blå-vit bakgrund",
+   "source": "https://www.flickr.com/photos/74762807@N00/8293517964/",
+   "license": "CC BY-NC-SA 2.0",
+   "credit": "Jeff Jackowski",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the keys the teacher left out filled in (convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "ibm-model-m-1391401-wood",
+   "photo": "photos/ibm-model-m-1391401-wood.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "ibm",
+    "vintage"
+   ],
+   "covers": "IBM Model M 1391401 (1992), grey with a coiled cable above, on orange-brown wood",
+   "title_sv": "IBM Model M 1391401 (1992), grått med spiralsladd, på trä",
+   "source": "https://www.flickr.com/photos/17957612@N00/3255268475/",
+   "license": "CC BY-NC-SA 2.0",
+   "credit": "Matt Burris",
+   "fixes": [
+    "keep-box:0.0,0.29,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable above the case cut away (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "acrobat-486c-keyboard-german",
+   "photo": "photos/acrobat-486c-keyboard-german.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "german",
+    "laptop",
+    "vintage"
+   ],
+   "covers": "keyboard module of the Acrobat NBD 486C laptop, German QWERTZ layout (Ä Ö Ü ß) with a ribbon cable at the top, white keys in a grey frame, on white",
+   "title_sv": "Tangentbordsmodul ur en Acrobat 486C-laptop, tyskt QWERTZ, på vit bakgrund",
+   "source": "https://commons.wikimedia.org/wiki/File:Laptop_Acrobat_Model_NBD_486C,_Type_DXh2_-_keyboard-8631.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Raimond Spekking",
+   "fixes": [
+    "keep-box:0.0,0.165,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); ribbon cables above the case cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   }
  ],
  "wide": [
@@ -4384,7 +4566,7 @@
     "vintage",
     "japanese"
    ],
-   "covers": "Fujitsu N860-8282, bare rack-mounted keyboard module on its circuit board with kana legends and coloured function keys",
+   "covers": "Fujitsu N860-8282, bare rack-mounted keyboard module on its circuit board, Latin legends (no kana) and coloured function keys",
    "title_sv": "Fujitsu N860-8282, nakna tangentbordsmodul på kretskort",
    "source": "https://commons.wikimedia.org/wiki/File:Fujitsu_N860-8282_front_view.jpg",
    "license": "Public domain",
@@ -4640,7 +4822,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "KK IN HK",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "nec-pc-8201a-top",
@@ -4658,25 +4840,7 @@
    "license": "Public domain",
    "credit": "Daniel beardsmore",
    "fixes": [],
-   "review": "PENDING"
-  },
-  {
-   "id": "vt420-with-german-keyboard",
-   "photo": "photos/vt420-with-german-keyboard.jpg",
-   "background": "busy",
-   "view": "angled",
-   "tags": [
-    "dec",
-    "vintage",
-    "german"
-   ],
-   "covers": "DEC VT420 terminal with its German keyboard (silver and dark keys) on a small wooden table in front of the green-on-black screen",
-   "title_sv": "DEC VT420 med tyskt tangentbord, på ett litet träbord",
-   "source": "https://commons.wikimedia.org/wiki/File:VT420_with_German_keyboard.jpg",
-   "license": "CC BY-SA 3.0",
-   "credit": "Jacek Rużyczka",
-   "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "keyboard-lx20-laptop",
@@ -4691,26 +4855,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Keyboard_(LX20_laptop).jpg",
    "license": "CC BY 2.0",
    "credit": "tony_duell",
-   "fixes": [],
-   "review": "PENDING"
-  },
-  {
-   "id": "zenith-turbosport-386-laptop-keyboard-detached",
-   "photo": "photos/zenith-turbosport-386-laptop-keyboard-detached.jpg",
-   "background": "plain",
-   "view": "angled",
-   "tags": [
-    "zenith",
-    "vintage",
-    "laptop"
+   "fixes": [
+    "keep-box:0.0,0.28,1.0,1.0"
    ],
-   "covers": "Zenith TurbosPORT 386 portable computer with its keyboard detached and set in front of the screen unit, cream, on white",
-   "title_sv": "Zenith TurbosPORT 386 med lösgjort tangentbord, på vit bakgrund",
-   "source": "https://commons.wikimedia.org/wiki/File:Zenith_TurbosPORT_386_laptop_keyboard_detached.jpg",
-   "license": "Public domain",
-   "credit": "Snuci",
-   "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); flex cable above the board cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "toshiba-dynabook-j-3100ss-laptop-computer-note",
@@ -4728,24 +4876,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Mj-bird",
    "fixes": [],
-   "review": "PENDING"
-  },
-  {
-   "id": "commodore-cdtv-vs-amiga-4000-keyboard",
-   "photo": "photos/commodore-cdtv-vs-amiga-4000-keyboard.jpg",
-   "background": "plain",
-   "view": "top",
-   "tags": [
-    "commodore",
-    "vintage"
-   ],
-   "covers": "Two Commodore keyboards side by side: a cream Amiga 4000 board above and a black CDTV board below, both with coiled cables, on white",
-   "title_sv": "Två Commodore-tangentbord: Amiga 4000 och CDTV, på vit bakgrund",
-   "source": "https://commons.wikimedia.org/wiki/File:Commodore_CDTV_vs_Amiga_4000_keyboard.JPG",
-   "license": "Public domain",
-   "credit": "snuci",
-   "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "atari-xegs-with-keyboard-7949",
@@ -4762,7 +4893,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "stevnsfortet",
@@ -4779,7 +4910,7 @@
    "license": "CC BY 2.0",
    "credit": "Morten Jensen from Randers, Denmark",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "amstrad-cpc464-keyboard",
@@ -4796,7 +4927,7 @@
    "license": "CC BY-SA 3.0",
    "credit": "JKD",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "psion-series-3-azerty-en-fran-ais",
@@ -4814,7 +4945,7 @@
    "license": "CC BY-SA 2.0",
    "credit": "Thomas Conté",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "amstrad-cpc-6128",
@@ -4832,7 +4963,7 @@
    "license": "CC BY-SA 3.0",
    "credit": "XxCHOYINxX",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "lenovo-g500s-laptop-2905",
@@ -4850,7 +4981,7 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "bloomberg-terminal-keyboard",
@@ -4866,8 +4997,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Bloomberg_terminal_keyboard.jpg",
    "license": "Public domain",
    "credit": "Cariafraweb",
-   "fixes": [],
-   "review": "PENDING"
+   "fixes": [
+    "keep-box:0.03,0.45,0.99,0.93"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); monitors and cables behind the keyboard cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "casio-pb-770-pocket-computer",
@@ -4883,8 +5016,415 @@
    "source": "https://www.flickr.com/photos/glitchpunk/6536392269/",
    "license": "CC BY-NC 2.0",
    "credit": "Jonas Lindgren",
+   "fixes": [
+    "polygon:0.094,0.283,0.865,0.206,0.979,0.608,0.063,0.831"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the dark pouch behind the case cut away, the outline drawn by eye (polygon). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "abc-80-monitor-black-bg",
+   "photo": "photos/abc-80-monitor-black-bg.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "nordic",
+    "luxor",
+    "vintage",
+    "swedish"
+   ],
+   "covers": "Luxor ABC 80, Swedish 1978 home computer with a cream case and orange keys with Å Ä Ö, a black-and-white monitor behind it, on a black cloth",
+   "title_sv": "Luxor ABC 80 med monitor, svensk hemdator från 1978",
+   "source": "https://commons.wikimedia.org/wiki/File:ABC80.jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "liftarn",
+   "fixes": [
+    "keep-box:0.0,0.52,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the computer's keyboard base kept, the monitor on top cut away (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "abc-80-museum-white",
+   "photo": "photos/abc-80-museum-white.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "nordic",
+    "luxor",
+    "vintage",
+    "swedish"
+   ],
+   "covers": "Luxor/Metric ABC 80 with its monitor and a floppy-drive box beside it, museum photo on white with an inventory tag",
+   "title_sv": "ABC 80 med monitor och diskettenhet, museifoto på vit bakgrund",
+   "source": "https://commons.wikimedia.org/wiki/File:ABC_80_Personal_Computer.jpg",
+   "license": "CC BY 4.0",
+   "credit": "Ellinor Algin",
+   "fixes": [
+    "keep-box:0.14,0.62,0.70,0.95"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the keyboard base kept, the monitor above and the drive beside it cut away (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "metric-abc-80-trondheim",
+   "photo": "photos/metric-abc-80-trondheim.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "nordic",
+    "metric",
+    "vintage",
+    "norwegian"
+   ],
+   "covers": "Metric ABC 80 (the Norwegian-sold version) seen from above, cream case with a flat keyboard in orange and cream keys, cables behind",
+   "title_sv": "Metric ABC 80 i Trondheim, tangentbord med orange och krämfärgade tangenter",
+   "source": "https://commons.wikimedia.org/wiki/File:Metric_ABC_80_Trondheim.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "User:Arj",
    "fixes": [],
-   "review": "PENDING"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "luxor-abc-800-museum",
+   "photo": "photos/luxor-abc-800-museum.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "nordic",
+    "luxor",
+    "vintage",
+    "swedish"
+   ],
+   "covers": "Luxor ABC 800 personal computer with its monitor and a two-drive unit, cream with orange keys, museum photo on white",
+   "title_sv": "Luxor ABC 800 med monitor och diskettenhet, museifoto på vit bakgrund",
+   "source": "https://commons.wikimedia.org/wiki/File:Luxor_ABC_800_personal_computer.jpg",
+   "license": "CC BY 4.0",
+   "credit": "Ellinor Algin",
+   "fixes": [
+    "keep-box:0.03,0.6,0.68,0.99"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the keyboard unit kept, the monitor and the drive cut away (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "luxor-abc-802-museum",
+   "photo": "photos/luxor-abc-802-museum.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "nordic",
+    "luxor",
+    "vintage",
+    "swedish"
+   ],
+   "covers": "Luxor ABC 802 with a swivel monitor and a floppy-drive tower, grey-beige case with cream and orange keys, museum photo on white",
+   "title_sv": "Luxor ABC 802 med vridbar monitor, museifoto på vit bakgrund",
+   "source": "https://commons.wikimedia.org/wiki/File:Luxor_ABC_802.jpg",
+   "license": "CC BY 4.0",
+   "credit": "Ellinor Algin",
+   "fixes": [
+    "keep-box:0.14,0.59,0.88,0.99"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the keyboard unit kept, the monitor and the drive cut away (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "luxor-abc-806-museum",
+   "photo": "photos/luxor-abc-806-museum.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "nordic",
+    "luxor",
+    "vintage",
+    "swedish"
+   ],
+   "covers": "Luxor ABC 806 with monitor, card cage and a disk drive, beige case with keyboard, museum photo on white",
+   "title_sv": "Luxor ABC 806 med monitor, museifoto på vit bakgrund",
+   "source": "https://commons.wikimedia.org/wiki/File:Luxor_ABC_806.jpg",
+   "license": "CC BY 4.0",
+   "credit": "Peter Häll",
+   "fixes": [
+    "keep-box:0.32,0.67,0.87,0.98"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the keyboard unit kept, the monitor and the drives cut away (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "luxor-abc-1600-museum",
+   "photo": "photos/luxor-abc-1600-museum.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "nordic",
+    "luxor",
+    "vintage",
+    "swedish"
+   ],
+   "covers": "Luxor ABC 1600 workstation with a monitor above the system box and a keyboard in front, museum photo on white with an inventory tag",
+   "title_sv": "Luxor ABC 1600 med monitor och tangentbord, museifoto på vit bakgrund",
+   "source": "https://commons.wikimedia.org/wiki/File:ABC_1600_Personal_computer.jpg",
+   "license": "CC BY 4.0",
+   "credit": "Ellinor Algin",
+   "fixes": [
+    "keep-box:0.18,0.76,0.68,0.99"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the keyboard kept, the monitor, the system box and the drive cut away (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "c64-museum-blue-case",
+   "photo": "photos/c64-museum-blue-case.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "commodore",
+    "vintage"
+   ],
+   "covers": "Commodore 64 in a lit museum case with a blue back wall and an information card in front, dark keys on a beige case",
+   "title_sv": "Commodore 64 i en museimonter med blå bakgrund och skylt",
+   "source": "https://www.flickr.com/photos/31105156@N08/8898496563/",
+   "license": "CC BY-NC-SA 2.0",
+   "credit": "Alan Teo",
+   "fixes": [
+    "keep-box:0.0,0.0,1.0,0.69",
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the museum sign below cut away (keep-box, convex-hull). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "zx-spectrum-plus-128-white",
+   "photo": "photos/zx-spectrum-plus-128-white.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "sinclair",
+    "vintage"
+   ],
+   "covers": "Sinclair ZX Spectrum+ 128, black rubber-and-plastic keyboard with a heat-sink fin at the right end, on white",
+   "title_sv": "Sinclair ZX Spectrum+ 128, svart dator på vit bakgrund",
+   "source": "https://www.flickr.com/photos/79238217@N06/6945755966/",
+   "license": "CC BY 2.0",
+   "credit": "ccwoodcock",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "zx-spectrum-plus-white",
+   "photo": "photos/zx-spectrum-plus-white.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "sinclair",
+    "vintage"
+   ],
+   "covers": "Sinclair ZX Spectrum+, black case with a moulded plastic keyboard and the rainbow stripe, on white",
+   "title_sv": "Sinclair ZX Spectrum+, svart dator med regnbågsrand, på vit bakgrund",
+   "source": "https://www.flickr.com/photos/79238217@N06/7091770055/",
+   "license": "CC BY 2.0",
+   "credit": "ccwoodcock",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "zx-spectrum-plus-2-desk",
+   "photo": "photos/zx-spectrum-plus-2-desk.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "sinclair",
+    "vintage"
+   ],
+   "covers": "Sinclair ZX Spectrum +2, dark grey case with a built-in tape deck and a cassette, on a pale wood desk",
+   "title_sv": "Sinclair ZX Spectrum +2 med inbyggd kassettbandspelare, på skrivbord",
+   "source": "https://www.flickr.com/photos/35175922@N07/26212279986/",
+   "license": "CC0",
+   "credit": "Mia Jaap",
+   "fixes": [
+    "polygon:0.153,0.189,0.55,0.262,0.925,0.349,0.900,0.792,0.051,0.525,0.026,0.473"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the circuit board and paper behind the case cut away, the outline drawn by eye (polygon). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "zx-spectrum-rubber-keys-white",
+   "photo": "photos/zx-spectrum-rubber-keys-white.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "sinclair",
+    "vintage"
+   ],
+   "covers": "Sinclair ZX Spectrum with its rubber keys, black case with the rainbow stripe, on white",
+   "title_sv": "Sinclair ZX Spectrum med gummitangenter, på vit bakgrund",
+   "source": "https://www.flickr.com/photos/79238217@N06/7091646959/",
+   "license": "CC BY 2.0",
+   "credit": "ccwoodcock",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "zx-spectrum-48k-white",
+   "photo": "photos/zx-spectrum-48k-white.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "sinclair",
+    "vintage"
+   ],
+   "covers": "Sinclair ZX Spectrum 48K with rubber keys and a rainbow stripe, black, on white",
+   "title_sv": "Sinclair ZX Spectrum 48K på vit bakgrund",
+   "source": "https://www.flickr.com/photos/85995602@N00/2622099393/",
+   "license": "CC BY-SA 2.0",
+   "credit": "Iñaki Quenerapú",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "zx-spectrum-museum-sign",
+   "photo": "photos/zx-spectrum-museum-sign.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "sinclair",
+    "vintage"
+   ],
+   "covers": "Sinclair ZX Spectrum with coloured legends on a black case, in a museum with a sign behind",
+   "title_sv": "Sinclair ZX Spectrum på museum, med skylt bakom",
+   "source": "https://www.flickr.com/photos/7136964@N04/28693321287/",
+   "license": "CC BY-NC-SA 2.0",
+   "credit": "Frank Grießhammer",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "ibm-model-m-usb-controller-desk",
+   "photo": "photos/ibm-model-m-usb-controller-desk.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "ibm",
+    "vintage"
+   ],
+   "covers": "IBM Model M with a USB controller on a dark desk under two spot lights, with a trackball at its left, strong glare on the case",
+   "title_sv": "IBM Model M på ett mörkt skrivbord med kraftig blänk",
+   "source": "https://www.flickr.com/photos/35034355597@N01/24422592514/",
+   "license": "CC BY 2.0",
+   "credit": "Les Orchard",
+   "fixes": [
+    "keep-box:0.15,0.05,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the trackball at the left cut away (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "ibm-thinkpad-365e-open-helsinki",
+   "photo": "photos/ibm-thinkpad-365e-open-helsinki.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "ibm",
+    "laptop",
+    "vintage"
+   ],
+   "covers": "IBM ThinkPad 365e open, black case with a TrackPoint and Greek-alphabet stickers on the keys, on a black background",
+   "title_sv": "IBM ThinkPad 365e uppfälld, svart, med grekiska klistermärken på tangenterna",
+   "source": "https://commons.wikimedia.org/wiki/File:IBM_ThinkPad_365e.jpg",
+   "license": "CC BY 4.0",
+   "credit": "The Science Museum UK",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "trs-80-model-100-museum",
+   "photo": "photos/trs-80-model-100-museum.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "radio-shack",
+    "laptop",
+    "vintage"
+   ],
+   "covers": "Radio Shack TRS-80 Model 100 portable computer with its black carry pouch behind, white case with black keys and an LCD, museum photo on white with an inventory tag",
+   "title_sv": "Radio Shack TRS-80 Model 100 med fodral, museifoto på vit bakgrund",
+   "source": "https://commons.wikimedia.org/wiki/File:Radio_Shack_TRS-80_Model_100_(1).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Folkeson, Anders",
+   "fixes": [
+    "polygon:0.448,0.447,0.917,0.494,0.906,0.84,0.39,0.735"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the carry pouch behind the computer cut away, the outline drawn by eye (polygon). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "seven-s-terminal-computer",
+   "photo": "photos/seven-s-terminal-computer.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "nordic",
+    "vintage",
+    "swedish",
+    "dataindustrier"
+   ],
+   "covers": "Seven S terminal computer from Dataindustrier AB, Sweden, a black case with cream keys with Å Ä Ü legends, red modifier keys and a green function-key row, with its monitor and a cable at the left, museum photo on white",
+   "title_sv": "Seven S, svensk terminaldator med Å Ä Ü, museifoto",
+   "source": "https://commons.wikimedia.org/wiki/File:TEKS0049439.jpg",
+   "license": "CC BY 4.0",
+   "credit": "Peter Häll",
+   "fixes": [
+    "keep-box:0.24,0.0,1.0,1.0"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the cable coil at the left cut away (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "ericsson-pc-1984",
+   "photo": "photos/ericsson-pc-1984.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "nordic",
+    "ericsson",
+    "vintage"
+   ],
+   "covers": "Ericsson PC (1984), cream system unit with two floppy drives and a cream keyboard with an Ö Ä row and a coiled cable in front, museum photo on white with an inventory tag",
+   "title_sv": "Ericsson PC från 1984, med tangentbord, museifoto på vit bakgrund",
+   "source": "https://commons.wikimedia.org/wiki/File:Ericsson_PC.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Ellinor Algin",
+   "fixes": [
+    "keep-box:0.255,0.72,0.845,0.94"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); only the keyboard in front kept, the system unit and monitor cut away (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "data-general-one-model-2",
+   "photo": "photos/data-general-one-model-2.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "laptop",
+    "vintage",
+    "data-general"
+   ],
+   "covers": "Data General One model 2 laptop open at an angle, cream case with a green-tinted LCD and a flat keyboard, museum photo on white with an inventory tag",
+   "title_sv": "Data General One modell 2, tidig bärbar dator, museifoto",
+   "source": "https://commons.wikimedia.org/wiki/File:Data_General_One_model_2_(1).jpg",
+   "license": "CC BY 3.0",
+   "credit": "Folkeson, Anders",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "ibm-5150-museum-stockholm",
+   "photo": "photos/ibm-5150-museum-stockholm.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "nordic",
+    "ibm",
+    "vintage"
+   ],
+   "covers": "IBM PC 5150 with two floppy drives and its keyboard in front, cream case, keys with Å legends, museum photo on white with an inventory tag",
+   "title_sv": "IBM PC 5150 med tangentbord, museifoto på vit bakgrund",
+   "source": "https://commons.wikimedia.org/wiki/File:IBM_5150_in_Tekniska_museet_(1).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Melin, Bo;  Ask, Johan",
+   "fixes": [
+    "keep-box:0.16,0.735,0.74,0.92"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); only the keyboard in front kept, the system unit and monitor cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   }
  ],
  "removed": {
@@ -4912,6 +5452,17 @@
   "cm-storm-quickfire-pro-red": "the right end of the case touches the edge of the frame",
   "corsair-k63-red-desk": "the board's left and right ends touch the edges of the frame",
   "razer-deathstalker-white": "a product shot on a pure white backdrop (labelled own work, but it looks like a press photo; gold takes no shop or press photos)",
-  "razer-blackwidow-2014-lit": "the case's top right fades into the dark: the hand-drawn outline there cannot be checked"
+  "razer-blackwidow-2014-lit": "the case's top right fades into the dark: the hand-drawn outline there cannot be checked",
+  "latin-russian-lithuanian-keyboard": "2026-10-30: the keyboard runs out of the frame at both sides, so the whole keyboard is not in the picture",
+  "vt420-with-german-keyboard": "2026-10-30: the stand the terminal sits on is part of the teacher's silhouette and cannot be told from the object, so there is no clean outline",
+  "zenith-turbosport-386-laptop-keyboard-detached": "2026-10-30: the laptop's front corner is cut by the photo's bottom edge, so the whole object is not in the picture",
+  "commodore-cdtv-vs-amiga-4000-keyboard": "2026-10-30: two keyboards overlap with their cables tangled between them on white paper, so no clean single outline can be told from the background",
+  "logitech-k330-3154": "the board runs to the frame's edge on all four sides: the outline cannot be checked (found when its answers were read)",
+  "kontiki-100-oslo-library": "2026-10-30: the keyboard unit runs out of the bottom of the frame, so the whole keyboard is not in the picture",
+  "zx-spectrum-plus-2-red": "2026-10-30: the manual leaning at the back left overlaps the computer's outline, so no clean silhouette can be told from the background",
+  "thinkpad-t460-low-frontal": "2026-10-30: the teacher's outline includes the bench's reflection and shadow at the base, so the silhouette is not clean",
+  "thinkpad-t430-frontal": "2026-10-30: the teacher's outline includes the bench's reflection and shadow at the base, so the silhouette is not clean",
+  "c64-breadbin-beige-cohen": "2026-10-30: the dark function keys at the right are lost by the teacher and the case runs into the frame's right edge, so no clean outline can be told",
+  "c64-museum-glass": "2026-10-30: dusty glass in front of the case hides its right end, which runs into the frame, so no clean outline can be told"
  }
 }

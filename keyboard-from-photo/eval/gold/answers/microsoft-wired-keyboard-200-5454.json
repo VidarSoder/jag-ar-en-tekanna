@@ -1,0 +1,40 @@
+{
+  "id": "microsoft-wired-keyboard-200-5454",
+  "corners": [
+    [
+      0.062,
+      0.375
+    ],
+    [
+      0.95,
+      0.375
+    ],
+    [
+      0.925,
+      0.845
+    ],
+    [
+      0.025,
+      0.83
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#2b2f3a",
+      "alphaCap": "#26272b",
+      "alphaLegend": "#e8e8e8",
+      "modifierCap": "#26272b",
+      "accentCap": null
+    }
+  },
+  "notes": "Microsoft Wired Keyboard 200, German QWERTZ ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild), 105 keys: qmk:fullsize_iso. Dark blue-grey case, black caps with light legends; the keys are very dirty. The USB cable at the right is not part of the board. Slightly rotated, the right end a little higher; the case front lip is the deep curved band at the bottom and the quad stops at its upper edge. Rubber-dome membrane and oem profile are cues (not seen). Keys in a raised case: framed. Lit from above on white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "ibm-6247440-keyboard-front",
+  "corners": [
+    [
+      0.056,
+      0.263
+    ],
+    [
+      0.937,
+      0.273
+    ],
+    [
+      0.954,
+      0.825
+    ],
+    [
+      0.034,
+      0.827
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#dcd8c8",
+      "alphaCap": "#e0ddd0",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#c0bdae",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM 6247440 keyboard (a 101-key enhanced layout with an IBM disc logo at the back left and lock lights at the top right): US ANSI, Enter and Ctrl labels on the bottom-left key and Action Enter at the right of the space bar (3151-style), so qmk:fullsize_ansi is the closest, not key for key. Beige case, light caps, slightly darker modifiers, dark legends with green and blue second legends. Rubber-dome membrane is the nearest the builder has to buckling springs (identified from the product, not seen); profile oem is a look. Keys in recessed groups: framed. Straight top view on white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "glorious-gmmk-parts",
+  "corners": [
+    [
+      0.025,
+      0.327
+    ],
+    [
+      0.98,
+      0.325
+    ],
+    [
+      0.992,
+      0.598
+    ],
+    [
+      0.012,
+      0.598
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#0c0c0e",
+      "alphaCap": "#16161a",
+      "alphaLegend": "#d8d8d8",
+      "modifierCap": "#16161a",
+      "accentCap": "#c8202c"
+    }
+  },
+  "notes": "Glorious GMMK full size (104 keys, ANSI, US legends) with per-key RGB light, lying on a desk beside a switch tester block, a switch sheet, loose switches (a few switches are out and one lit switch shows where a cap is missing), a key puller and loose caps. All caps and the case are black; the Esc is a red cap (accent). The light colours are not cap colours; the legend colour is a light grey guess. Caps stand proud of a plate with no rim: floating. Hot-swap MX-style switches are the product and several are seen in the photo, so mx-plate-pcb is seen. Oem profile is a look. Straight top view; the cable above is not part of the board. The mask is right on the case.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

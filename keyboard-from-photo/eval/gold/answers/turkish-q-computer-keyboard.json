@@ -1,0 +1,40 @@
+{
+  "id": "turkish-q-computer-keyboard",
+  "corners": [
+    [
+      0.03,
+      0.245
+    ],
+    [
+      0.987,
+      0.25
+    ],
+    [
+      0.99,
+      0.815
+    ],
+    [
+      0.025,
+      0.815
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1c1c1e",
+      "alphaCap": "#232426",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#232426",
+      "accentCap": null
+    }
+  },
+  "notes": "Lenovo black wired keyboard (the Lenovo wordmark faintly at the back right) with a Turkish Q layout (C-cedilla, G-breve, dotted and dotless I, S-cedilla, O-umlaut, U-umlaut): language null (Turkish is not one of the six). ISO shapes (tall Enter, short left shift with an extra key), full size with numpad and a media-key F row: qmk:fullsize_iso (not key for key). Black case, black caps, white legends. Flat island caps standing on a flat deck with no raised rim: floating. Low-profile and rubber-dome membrane are cues for this slim wired board (not seen). The cable at the back is not part of the board. Straight top view on white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

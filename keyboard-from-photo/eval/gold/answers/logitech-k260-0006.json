@@ -1,0 +1,40 @@
+{
+  "id": "logitech-k260-0006",
+  "corners": [
+    [
+      0.033,
+      0.335
+    ],
+    [
+      0.957,
+      0.335
+    ],
+    [
+      0.968,
+      0.865
+    ],
+    [
+      0.019,
+      0.865
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#232426",
+      "alphaCap": "#2a2b2d",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#2f3032",
+      "accentCap": "#6b6e72"
+    }
+  },
+  "notes": "Logitech K260 wireless keyboard, German QWERTZ ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild, Drucken), full size with numpad and a row of eight media keys at the back (light grey: accent), a K260 plate and a Logitech logo; qmk:fullsize_iso (not key for key because of the extra media row). Black case, black caps with white legends. The case has a curved front lip (the front dips in the middle); the quad ends at its upper edge near the sides. Keys in a raised case: framed. Rubber-dome membrane and low-profile are cues for this slim wireless board (not seen). Straight top view on white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

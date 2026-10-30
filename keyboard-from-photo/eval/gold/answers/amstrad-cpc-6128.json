@@ -1,0 +1,40 @@
+{
+  "id": "amstrad-cpc-6128",
+  "corners": [
+    [
+      0.1,
+      0.425
+    ],
+    [
+      0.765,
+      0.425
+    ],
+    [
+      0.76,
+      0.805
+    ],
+    [
+      0.075,
+      0.805
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#38393b",
+      "alphaCap": "#cdc9bc",
+      "alphaLegend": "#303030",
+      "modifierCap": "#c0bcae",
+      "accentCap": null
+    }
+  },
+  "notes": "Amstrad CPC6128 (Spanish version: Ñ, INTRO, MAYS, FIJA MAYS, CONTROL, COPIA, BORR) seen from the front-left at a low angle on a white cloth: the case is a big black slab; the keyboard sits in a recessed panel on the left (main block, f0-f9 numeric/function block, cursor keys), the disk drive and colour table on the right. Quad is the recessed keyboard panel only (from its back edge to its front edge), the rest of the computer is excluded though the gold mask covers the whole machine. Language null (Spanish is not one of the six). Not a vocab layout (ref null, size other, standard none). Beige-grey caps with dark legends, the modifier caps a touch darker; the case is dark grey. Profile null: tall dished caps with no vocab name; build null: not visible. Keys in a recessed panel: framed. The coiled power cable at the back is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

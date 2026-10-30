@@ -1,0 +1,40 @@
+{
+  "id": "hama-k210-4462",
+  "corners": [
+    [
+      0.07,
+      0.222
+    ],
+    [
+      0.89,
+      0.215
+    ],
+    [
+      0.925,
+      0.885
+    ],
+    [
+      0.028,
+      0.885
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d9d5c0",
+      "alphaCap": "#dedac6",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#d6d2bd",
+      "accentCap": null
+    }
+  },
+  "notes": "Hama K210 USB keyboard, German QWERTZ ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild, Druck), full size with numpad and Wake/Sleep/Power keys on the right of the F row, three lock lights and the hama wordmark at the top right: qmk:fullsize_iso. Yellowed cream case and caps (aged plastic), dark legends. The case top edge is a shallow arc (higher in the middle, about 0.03), so the back corners are where the arc meets the rounded ends; the quad is the envelope. Rubber-dome membrane and oem profile are cues (not seen). Keys in a raised case: framed. The black USB cable at the right is not part of the board. Photo on black.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "logitech-mk320-computer-keyboard",
+  "corners": [
+    [
+      0.07,
+      0.09
+    ],
+    [
+      0.925,
+      0.09
+    ],
+    [
+      0.975,
+      0.865
+    ],
+    [
+      0.02,
+      0.865
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#2a2b2d",
+      "alphaCap": "#3a3c3f",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#3a3c3f",
+      "accentCap": null
+    }
+  },
+  "notes": "Logitech MK320 wireless desktop keyboard, US ANSI, full size with a numpad and a row of media and shortcut keys above the F row and the logi logo at the back: qmk:fullsize_ansi (not key for key because of the extra top row and a few extra keys). Curved top edge and a deep wrist rest in front (part of the case, included in the quad). Dark grey case and caps, white legends. The photo is cut by the wood grain only; straight view from above. Low-profile and rubber-dome membrane are cues (not seen). Keys in a raised case rim: framed. Back corners are where the rounded back edge meets the sides, an estimate.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

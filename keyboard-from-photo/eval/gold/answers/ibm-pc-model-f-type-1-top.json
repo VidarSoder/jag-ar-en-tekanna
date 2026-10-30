@@ -1,0 +1,40 @@
+{
+  "id": "ibm-pc-model-f-type-1-top",
+  "corners": [
+    [
+      0.044,
+      0.303
+    ],
+    [
+      0.882,
+      0.289
+    ],
+    [
+      0.889,
+      0.82
+    ],
+    [
+      0.039,
+      0.831
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:ibm-model-f-xt",
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d8d3c0",
+      "alphaCap": "#e0dcce",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#b3b09f",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM PC Model F Type 1 keyboard (83 keys): F1-F10 in two columns at the left, a main block with US legends, a numpad merged at the right; catalog:ibm-model-f-xt. Cream case, light caps, darker grey modifiers and function keys, dark legends, IBM Personal Computer badge at the back left. Standard none (Return and shift shapes are neither ANSI nor ISO). Profile null: Model F caps are IBMs own shape; build null: not visible (buckling springs, no build in the vocab). Keys in a recessed opening: framed. The case has a raised ledge at the back; the quad is the whole top face. The coiled and straight cables are not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

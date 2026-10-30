@@ -1,0 +1,40 @@
+{
+  "id": "thinkpad-usb-keyboard",
+  "corners": [
+    [
+      0.022,
+      0.148
+    ],
+    [
+      0.825,
+      0.035
+    ],
+    [
+      0.987,
+      0.678
+    ],
+    [
+      0.035,
+      0.985
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1c1e",
+      "alphaCap": "#222326",
+      "alphaLegend": "#e4e4e4",
+      "modifierCap": "#222326",
+      "accentCap": "#2a3a80"
+    }
+  },
+  "notes": "ThinkPad USB keyboard with UltraNav (TrackPoint, touchpad and buttons below the keys), Spanish layout (N-tilde, C-cedilla, Bloq Mayus, Intro, Supr, AvPag) with a numeric block and a separate arrow cluster, 100 percent form but not key for key a vocab layout: ref null. Language null (Spanish is not one of the six). Seen at about 30 degrees from the front-left on white; the big palm rest and touchpad below the keys are part of the case and included in the quad. The Enter and numpad Enter keys are dark blue (accent). Chiclet and scissor-membrane are cues (not seen).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

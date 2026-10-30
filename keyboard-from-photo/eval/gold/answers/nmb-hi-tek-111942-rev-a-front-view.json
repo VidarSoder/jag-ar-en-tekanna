@@ -1,0 +1,40 @@
+{
+  "id": "nmb-hi-tek-111942-rev-a-front-view",
+  "corners": [
+    [
+      0.036,
+      0.064
+    ],
+    [
+      0.968,
+      0.064
+    ],
+    [
+      0.984,
+      0.962
+    ],
+    [
+      0.02,
+      0.962
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "de-DE",
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6d4ca",
+      "alphaCap": "#ebe9e2",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#a8a69e",
+      "accentCap": null
+    }
+  },
+  "notes": "NMB Hi-Tek 111942 REV A, a German terminal keyboard (Cmd1-Cmd24 function keys in two rows on a raised panel at the back, left and right key blocks with Eing Loesch, Druck, Bildaufwaerts, Hilfe, Dat Freig, a main block in QWERTZ with Ue, Oe, Ae and ss): 122-key style, not a vocab layout, ref null, size other, standard none. Light grey case, white alphas, mid grey modifier and function caps, dark legends. Profile oem is a look; build null: not visible. Keys in recessed groups: framed. The quad is the whole top face including the raised back panel; the coiled cable at the top is not part of the board. Photo on a grey granite surface.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "logitech-k750-3466",
+  "corners": [
+    [
+      0.04,
+      0.215
+    ],
+    [
+      0.96,
+      0.215
+    ],
+    [
+      0.965,
+      0.81
+    ],
+    [
+      0.04,
+      0.81
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#c8cacb",
+      "alphaCap": "#e4e5e3",
+      "alphaLegend": "#5a5c60",
+      "modifierCap": "#e4e5e3",
+      "accentCap": "#d8d4a4"
+    }
+  },
+  "notes": "Logitech Wireless Solar Keyboard K750 for Apple, German QWERTZ ISO (Ae Oe Ue, ss, Entf., cmd and alt option keys), full size with numpad and a solar panel strip at the back (a case part): qmk:fullsize_iso (not key for key because of the Apple modifier row and F13-F15). Silver aluminium-look frame, white-grey flat caps with grey legends standing proud of a flat plate: floating. The pale yellow light-strip key at the top right is the only odd-coloured key, taken as the accent. Scissor-membrane and low-profile are cues for this slim board (not seen). Photographed on black.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}
