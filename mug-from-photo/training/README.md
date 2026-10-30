@@ -111,6 +111,7 @@ training/
 │                          --openings <weight>: a third, the opening's pixels, from synth openings/
 │                          --occlude: things painted in front of the mug; --init: fine-tune a run; --resume: from its checkpoint
 │                          --keep-every <n>: also keep the weights every n steps (runs/<name>/steps/)
+│                          --read <weight>: also the reading, one model for both jobs (backbone-trial.md: not yet as good)
 ├── average-steps.py       a run's kept steps averaged into one model, batch norm measured afresh -> runs/<name>-avg/
 ├── gpu-box/               training on an NVIDIA machine over ssh: setup, send the data, train and fetch (own README)
 ├── supervise.py           keeps any long run going (training, rendering, labelling): restarts it when it crashes, its log
@@ -120,6 +121,7 @@ training/
 ├── describe-backbone.py   MobileNetV3-Small as torchvision describes it, against our cut-out model -> backbone.json
 ├── backbone.json          those numbers, for the Hur funkar det page
 ├── backbone-trial.md      newer encoders (model.py TIMM_BACKBONES) against MobileNetV3, on equal terms: protocol, results
+├── score-cutout-sets.py   cut-out runs on every gold set read as the page reads (two passes), any backbone: mean IoU
 ├── overnight.sh           a night's work in order: more synthetic photos, reading r2, labels, cut-out v3, all scored
 ├── export-js.py           a run -> app/models/cutout/ (layers as JSON, weights as float32) + a test reference
 ├── make-sources-gallery.mjs  a local page of every source (photos per source and verdict, synthetic, backgrounds,

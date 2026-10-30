@@ -5,6 +5,22 @@ Swedish UI, no layout shift, folder structure, time log, the about page stays tr
 Everything below is on `main` and pushed; the live site deploys from `main`
 (Cloudflare Pages project `kopp`, https://kopp-e2j.pages.dev, every branch gets a preview).
 
+## Backbone trial and one model (2026-10-30, evening)
+
+- **RepViT-M0.9 is the next cut-out backbone.** Seven backbones trained on equal terms from
+  ImageNet (rented RTX 5060 Ti cards, about $1.55): RepViT leads on every gold set, 2-7 points
+  over MobileNetV3-Small, and its handle outline is 97.1 %. Full table and protocol:
+  `training/backbone-trial.md`; scorer for any backbone: `training/score-cutout-sets.py`.
+  Before it can ship, its layers need adding to the page's runner (`export-js.py`,
+  `cutout-net.js`), then a long run and the full reading under the ship rule.
+- **One model for both jobs is not ready.** `train-cutout.py --read` trains the cut-out and the
+  reading in one RepViT: the cut-out nearly holds, but its tilt on real YCB photos is ±7.1°
+  against ±3.1° for the shipped reading model. Two models stay.
+- **vast.ai:** the scripts are in `/Users/vidar/seekopp-night/` (`trial-one.sh` checks a machine,
+  `trial-run.sh` trains and deletes it, `vast-watch.sh` watches cost). Pick machines by total
+  cost, inbound data price included. A machine is deleted from the M3, so the M3 must stay online
+  while one runs.
+
 ## The plan from here (2026-10-28, evening)
 
 The goal: one ordinary phone photo, even a quick one in a cluttered kitchen, gives a 3D cup
@@ -117,7 +133,9 @@ by `training/average-steps.py`.
   worth more than any gate. (The 969 rejected training labels were not used: the v20 line's
   earlier runs trained on them when they were still accepted.)
 - **Ship rule (agreed 2026-10-29):** better on average across the sets, no set more than about 1
-  point worse, and no photo that reads today stops reading.
+  point worse, and no photo that reads today stops reading. From 2026-10-30 "reads today" means
+  read at 80 % IoU or better: a lower reading is a wrong cup (teal-tulip-cafe at 48.5 %, the saucer
+  taken in), and turning it away is no loss.
 - **Averaging:** `training/average-steps.py`; `/Users/vidar/seekopp-night/score-v20-avg.sh` averages
   steps 20,000-30,000 and 15,000-30,000 after the steps are scored. Results:
   `/Users/vidar/seekopp-night/trials/v20-scores.txt`.

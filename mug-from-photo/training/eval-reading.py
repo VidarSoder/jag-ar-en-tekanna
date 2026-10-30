@@ -2,7 +2,8 @@
 photos (eval/gold3d/ycb), whose camera tilt comes from the rig's calibration and whose
 profile comes from the scanned mesh. The hand-written fit gets tilt within ±9° and the
 profile within 9.3% there, and does not turn away the views from above; this says how the
-model does on the same photos. -> runs/<name>/ycb.json
+model does on the same photos. -> runs/<name>/ycb.json A shared run (train-cutout.py --read: one
+model for the cut-out and the reading) is scored the same way from the photo alone.
 
     mug-from-photo/training/.venv/bin/python mug-from-photo/training/eval-reading.py <run name>
 """
@@ -38,11 +39,17 @@ def main():
     run = HERE / "runs" / name
     metrics = run / "metrics.json"  # missing when a run was stopped early; those predate --input
     size = json.loads(metrics.read_text())["args"].get("input", 224) if metrics.exists() else 224
-    state = torch.load(run / "model.pt", map_location="cpu")
-    tr.N_OUT = state["head.3.weight"].shape[0]  # earlier runs had no side classes
-    net = tr.ReadingNet(pretrained=False)
-    net.load_state_dict(state)
-    net.eval()
+    shared = metrics.exists() and json.loads(metrics.read_text())["args"].get("read")
+    if shared:
+        from model import load_run
+        cutout = load_run(run).eval()
+        net = lambda x: cutout.read(x[:, :3])  # noqa: E731
+    else:
+        state = torch.load(run / "model.pt", map_location="cpu")
+        tr.N_OUT = state["head.3.weight"].shape[0]  # earlier runs had no side classes
+        net = tr.ReadingNet(pretrained=False)
+        net.load_state_dict(state)
+        net.eval()
     rows = []
     for g in json.loads((YCB / "gold.json").read_text())["mugs"]:
         photo = Image.open(YCB / g["photo"]).convert("RGB")

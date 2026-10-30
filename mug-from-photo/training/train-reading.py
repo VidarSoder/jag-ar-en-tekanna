@@ -270,6 +270,31 @@ def evaluate_real(net, x, m, y, gen):
     return {"realKind": round(float(torch.cat(kinds).mean()), 4), "realSide": round(float(torch.cat(sides).mean()), 4)}
 
 
+def scene_sample(max_scenes, max_hidden=0.35, kinds_share=0.5, bank_share=0.0, close_share=0.0):
+    """The synthetic scenes to learn from (targets.jsonl): an even sample of max_scenes, the
+    catalog-kind scenes up to kinds_share, the close shots and real-wall mugs up to theirs; every
+    20th held out. Also used by train-cutout.py --read."""
+    targets = [json.loads(l) for l in (SYNTH / "targets.jsonl").read_text().splitlines()]
+    targets = [t for t in targets if t["hidden"] <= max_hidden]
+    even = lambda ts, k: ts if len(ts) <= k else [ts[round(i * len(ts) / k)] for i in range(k)]  # noqa: E731
+    close = [t for t in targets if t.get("close")] if close_share else []
+    targets = [t for t in targets if not (close_share and t.get("close"))]
+    n_close = min(len(close), round(max_scenes * close_share))
+    rest_scenes = max_scenes - n_close
+    bank = [t for t in targets if t.get("bank") is not None] if bank_share else []
+    targets = [t for t in targets if not (bank_share and t.get("bank") is not None)]
+    n_bank = min(len(bank), round(rest_scenes * bank_share))
+    rest_scenes -= n_bank
+    kinds, rest = [t for t in targets if t.get("kind")], [t for t in targets if not t.get("kind")]
+    if kinds:  # the catalog-kind scenes first, up to their share; the rest from the earlier families
+        k = min(len(kinds), round(rest_scenes * kinds_share))
+        targets = even(kinds, k) + even(rest, rest_scenes - k)
+    else:
+        targets = even(targets, rest_scenes)
+    targets += even(close, n_close) + even(bank, n_bank)
+    return [t for t in targets if int(t["id"][1:]) % 20 != 0], [t for t in targets if int(t["id"][1:]) % 20 == 0]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
@@ -295,27 +320,7 @@ def main():
     run = HERE / "runs" / args.name
     run.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    targets = [json.loads(l) for l in (SYNTH / "targets.jsonl").read_text().splitlines()]
-    targets = [t for t in targets if t["hidden"] <= args.max_hidden]
-    even = lambda ts, k: ts if len(ts) <= k else [ts[round(i * len(ts) / k)] for i in range(k)]
-    close = [t for t in targets if t.get("close")] if args.close_share else []
-    targets = [t for t in targets if not (args.close_share and t.get("close"))]
-    n_close = min(len(close), round(args.max_scenes * args.close_share))
-    args.max_scenes -= n_close
-    bank = [t for t in targets if t.get("bank") is not None] if args.bank_share else []
-    targets = [t for t in targets if not (args.bank_share and t.get("bank") is not None)]
-    n_bank = min(len(bank), round(args.max_scenes * args.bank_share))
-    args.max_scenes -= n_bank
-    kinds, rest = [t for t in targets if t.get("kind")], [t for t in targets if not t.get("kind")]
-    if kinds:  # the catalog-kind scenes first, up to their share; the rest from the earlier families
-        k = min(len(kinds), round(args.max_scenes * args.kinds_share))
-        targets = even(kinds, k) + even(rest, args.max_scenes - k)
-    else:
-        targets = even(targets, args.max_scenes)
-    targets += even(close, n_close) + even(bank, n_bank)
-    args.max_scenes += n_close + n_bank
-    held = [t for t in targets if int(t["id"][1:]) % 20 == 0]
-    train = [t for t in targets if int(t["id"][1:]) % 20 != 0]
+    train, held = scene_sample(args.max_scenes, args.max_hidden, args.kinds_share, args.bank_share, args.close_share)
     x, m, y = (a.to(dev) for a in load(train))
     hx, hm, hy = (a.to(dev) for a in load(held))
     labels = [json.loads(l) for l in (HERE / "labels.jsonl").read_text().splitlines()]

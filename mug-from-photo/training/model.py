@@ -17,6 +17,12 @@ a small stride-2 stem of our own on the photo), for comparing backbones on equal
 parts=2 adds a second output, the handle's pixels, and parts=3 a third, the opening's (what is
 seen through the rim), both trained on the synthetic scenes, where they are known exactly: the
 first stays the whole cup, so a runner that reads only the first plane reads such a model as before.
+
+read=N adds the reading model's job to the same network (one model in place of Koppsax and Koppkik,
+train-cutout.py --read): a head on the stride-16 features, which also sees the model's own cup
+(detached: the reading cannot bend the cut-out) and where each feature lies, pooled over the whole
+photo and over the cup, out to N numbers in train-reading.py's order (tilt, base and rim points,
+profile, wall, handle, its side, the kind). forward() still gives only the masks.
 """
 
 import torch
@@ -90,8 +96,26 @@ class TimmTaps(nn.Module):
         return f2, fs[self.at[4]], fs[self.at[8]], fs[self.at[16]]
 
 
+class ReadHead(nn.Module):
+    """The reading from the encoder's stride-16 features, the cup there, and x, y coordinates."""
+
+    def __init__(self, channels, outputs, width=256):
+        super().__init__()
+        self.conv = nn.Sequential(nn.Conv2d(channels + 3, width, 3, 2, 1, bias=False), nn.BatchNorm2d(width), nn.Hardswish(),
+                                  nn.Conv2d(width, width, 3, 1, 1, bias=False), nn.BatchNorm2d(width), nn.Hardswish())
+        self.fc = nn.Sequential(nn.Linear(2 * width, width), nn.Hardswish(), nn.Dropout(0.1), nn.Linear(width, outputs))
+
+    def forward(self, f16, cup):
+        n, _, h, w = f16.shape
+        ys, xs = torch.meshgrid(torch.linspace(0, 1, h, device=f16.device), torch.linspace(0, 1, w, device=f16.device), indexing="ij")
+        z = self.conv(torch.cat([f16, cup, xs.expand(n, 1, h, w).to(f16.dtype), ys.expand(n, 1, h, w).to(f16.dtype)], 1))
+        weight = F.interpolate(cup, size=z.shape[-2:], mode="area")
+        on_cup = (z * weight).sum((2, 3)) / weight.sum((2, 3)).clamp(min=1e-3)
+        return self.fc(torch.cat([z.mean((2, 3)), on_cup], 1))
+
+
 class CutoutNet(nn.Module):
-    def __init__(self, pretrained=True, backbone="mnv3s", parts=1):
+    def __init__(self, pretrained=True, backbone="mnv3s", parts=1, read=0):
         super().__init__()
         self.taps = None
         if backbone in TIMM_BACKBONES:
@@ -108,10 +132,19 @@ class CutoutNet(nn.Module):
         self.up4 = separable(d8 + c4, d4)
         self.up2 = separable(d4 + c2, d2)
         self.head = nn.Conv2d(d2, parts, 1)
+        self.read_head = ReadHead(c16, read) if read else None
         self.register_buffer("mean", torch.tensor(list(mean)).view(1, 3, 1, 1))
         self.register_buffer("std", torch.tensor(list(std)).view(1, 3, 1, 1))
 
     def forward(self, rgb):  # rgb: N×3×H×W in 0..1
+        return self.both(rgb)[0]
+
+    def read(self, rgb):
+        """The reading alone (a read=N model): N numbers per photo."""
+        return self.both(rgb, reading=True)[1]
+
+    def both(self, rgb, reading=False):
+        """The masks' logits at the photo's size, and with reading=True the reading too."""
         x = (rgb - self.mean) / self.std
         if self.taps is not None:
             f2, f4, f8, f16 = self.taps(x)
@@ -124,7 +157,12 @@ class CutoutNet(nn.Module):
         y = self.up8(torch.cat([F.interpolate(y, size=f8.shape[-2:], mode="bilinear", align_corners=False), f8], 1))
         y = self.up4(torch.cat([F.interpolate(y, size=f4.shape[-2:], mode="bilinear", align_corners=False), f4], 1))
         y = self.up2(torch.cat([F.interpolate(y, size=f2.shape[-2:], mode="bilinear", align_corners=False), f2], 1))
-        return F.interpolate(self.head(y), size=rgb.shape[-2:], mode="bilinear", align_corners=False)
+        logits = self.head(y)
+        out = None
+        if reading:
+            cup = F.interpolate(torch.sigmoid(logits[:, :1]).detach(), size=f16.shape[-2:], mode="area")
+            out = self.read_head(f16, cup)
+        return F.interpolate(logits, size=rgb.shape[-2:], mode="bilinear", align_corners=False), out
 
 
 def load_run(run, map_location="cpu"):
@@ -132,7 +170,8 @@ def load_run(run, map_location="cpu"):
     run = Path(run)
     metrics = run / "metrics.json"
     args = json.loads(metrics.read_text())["args"] if metrics.exists() else {}
-    net = CutoutNet(pretrained=False, backbone=args.get("backbone") or "mnv3s", parts=3 if args.get("openings") else 2 if args.get("handles") else 1)
+    net = CutoutNet(pretrained=False, backbone=args.get("backbone") or "mnv3s", parts=3 if args.get("openings") else 2 if args.get("handles") else 1,
+                    read=args.get("read_outputs") or 0)
     net.load_state_dict(torch.load(run / "model.pt", map_location=map_location))
     return net
 

@@ -13,6 +13,10 @@ target: the model learns to mark the mug it can see, so the reader can tell wher
 covers it. Every check then also scores the gold set with a tape-like band in front
 (as eval/run-gold.mjs --occlude does); the best checkpoint is the best on both.
 --init starts from a trained run's weights (a fine-tune) instead of ImageNet's.
+--read <weight> also teaches the same network the reading model's job (model.py read=N: tilt,
+base and rim points, profile, handle, kind), one model in place of two: every step adds a batch
+of synthetic scenes with their exact reading (train-reading.py scene_sample, batch, loss_fn) and
+real photos with their kind and handle side (labels.jsonl), photo only, no mask given.
 
 Steady and resumable: every 100 steps the whole state (weights, optimiser, schedule, random
 generator, step, best so far, history) goes to runs/<name>/checkpoint.pt, written to a
@@ -29,6 +33,7 @@ gold IoU over time and the time spent per stage. Run it through the time log:
 
 import argparse
 import contextlib
+import importlib.util
 import json
 import math
 import os
@@ -407,6 +412,9 @@ def main():
     ap.add_argument("--page-crop", type=float, default=0.0, help="this share of each batch framed as the page's second pass frames a cup")
     ap.add_argument("--keep-every", type=int, default=0, help="also keep the weights every this many steps (runs/<name>/steps/<step>.pt), to score each through the whole app afterwards")
     ap.add_argument("--two-pass", action="store_true", help="choose the checkpoint by gold read in the page's two passes")
+    ap.add_argument("--read", type=float, default=0.0, help="also learn the reading (one model for both jobs), with this weight on its loss")
+    ap.add_argument("--read-batch", type=int, default=32, help="with --read: reading photos per step, a quarter of them real")
+    ap.add_argument("--read-scenes", type=int, default=6000, help="with --read: synthetic scenes with an exact reading, an even sample (scene_sample)")
     args = ap.parse_args()
     INPUT = args.input  # every function here reads it from the module
     timings, t0 = {}, time.time()
@@ -468,10 +476,28 @@ def main():
     if held:
         vimages, vmasks = vimages.to(dev), vmasks.to(dev)
     n_synth = round(args.batch * args.synth_share) if scenes else 0
+    if args.read:
+        # the reading model's data and loss, as train-reading.py has them; the test photos left out here too
+        spec = importlib.util.spec_from_file_location("train_reading", HERE / "train-reading.py")
+        tr = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tr)
+        tr.INPUT = INPUT
+        read_train, read_held = tr.scene_sample(args.read_scenes)
+        rx, rm, ry = tr.load(read_train)
+        rhx, rhm, rhy = (a.to(dev) for a in tr.load(read_held))
+        real_labels = [json.loads(l) for l in (HERE / "labels.jsonl").read_text().splitlines() if l.strip()]
+        real_labels = [r for r in real_labels if r["status"] == "accepted" and not any(mk in unquote(json.dumps(r, ensure_ascii=False)) for mk in marks)
+                       and (HERE / "data" / r["photo"]).exists() and (HERE / "data" / r["mask"]).exists()]  # the M3 lacks the LVIS ones
+        qx, qm, qy = tr.load_real([r for i, r in enumerate(real_labels) if i % 10])
+        qhx, qhm, qhy = (a.to(dev) for a in tr.load_real([r for i, r in enumerate(real_labels) if not i % 10]))
+        rx, rm, ry, qx, qm, qy = host(rx), host(rm), ry.to(dev), host(qx), host(qm), qy.to(dev)
+        args.read_outputs = tr.N_OUT
+        print(f"reading: {len(read_train)} scenes, {len(read_held)} held out; {qx.shape[0]} real photos, {qhx.shape[0]} held out", flush=True)
+        read_history = []
     timings["data"] = round(time.time() - t0, 1)
     print(f"{len(manifest)} training photos, {len(scenes)} synthetic ({n_synth} per batch), {len(gold)} gold; data ready in {timings['data']} s on {dev}", flush=True)
 
-    net = CutoutNet(backbone=args.backbone, parts=parts)
+    net = CutoutNet(backbone=args.backbone, parts=parts, read=args.read_outputs if args.read else 0)
     if args.init:
         # its last weights when it kept them (the best by gold may predate what it learnt last)
         start = HERE / "runs" / args.init / ("model-last.pt" if (HERE / "runs" / args.init / "model-last.pt").exists() else "model.pt")
@@ -496,6 +522,8 @@ def main():
         net.load_state_dict(c["net"]); opt.load_state_dict(c["opt"]); sched.load_state_dict(c["sched"])
         gen.set_state(c["gen"])
         history, best, best_gold, first, spent = c["history"], c["best"], c["best_gold"], c["step"] + 1, c["seconds"]
+        if args.read:
+            read_history = c.get("read_history", [])
         print(f"resumed at step {first} (best so far {100 * best:.1f}%)", flush=True)
 
     def load_sample(k):
@@ -514,6 +542,24 @@ def main():
         simages, smasks = load_sample((first - 1) // args.resample_every)
     take = lambda t, i: t[i] if t.device == i.device else t[i.cpu()].to(dev, non_blocking=True)  # noqa: E731
     amp = torch.autocast("cuda", dtype=torch.bfloat16) if args.amp and dev.type == "cuda" else contextlib.nullcontext()
+
+    def read_batch(x, m, y, n):
+        """n reading photos, cropped and mirrored with their targets (train-reading.py batch): the photo only."""
+        i = torch.randint(0, x.shape[0], (n,), device=dev, generator=gen)
+        xb, yb = tr.batch(take(x, i), take(m, i), y[i], torch.arange(n, device=dev), gen)
+        return xb[:, :3], yb
+
+    class Reader:
+        """The reading as train-reading.py's evaluate calls it: a 4-channel photo, the mask unused."""
+        def __call__(self, xb):
+            with amp:
+                return net.read(xb[:, :3].contiguous(memory_format=layout)).float()
+
+        def eval(self):
+            net.eval()
+
+        def train(self):
+            net.train()
     t_train, t_beat = time.time() - spent, time.time()
     for step in range(first, args.steps + 1):
         if args.resample_every and n_synth and step > 1 and (step - 1) % args.resample_every == 0:
@@ -537,6 +583,13 @@ def main():
             loss = loss + args.handle_edge * (bce * band).sum() / band.sum().clamp(min=1)
         if args.openings and n_synth:  # and so is the opening
             loss = loss + args.openings * loss_fn(out[-n_synth:, 2:3], m[-n_synth:, 2:3])
+        if args.read:  # the reading, on its own photos: synthetic with the exact answer, real with kind and side
+            n_real = args.read_batch // 4
+            xs, ys = read_batch(rx, rm, ry, args.read_batch - n_real)
+            xq, yq = read_batch(qx, qm, qy, n_real)
+            with amp:
+                reading = net.read(torch.cat([xs, xq]).contiguous(memory_format=layout))
+            loss = loss + args.read * tr.loss_fn(reading.float(), torch.cat([ys, yq]))
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()
@@ -571,6 +624,12 @@ def main():
             if score > best:
                 best, best_gold = score, mean
                 save(net.state_dict(), run / "model.pt")
+            if args.read and (step % 1000 == 0 or step == args.steps):
+                e = tr.evaluate(Reader(), rhx, rhm, rhy, gen)
+                e.update(tr.evaluate_real(Reader(), qhx, qhm, qhy, gen))
+                read_history.append({"step": step, **e})
+                print(f"step {step:5d}  reading: tilt ±{e['tilt_deg']:.1f}°  points {100 * e['points']:.1f}%  profile {100 * e['profile']:.1f}%  "
+                      f"handle side {100 * (e['side'] or 0):.0f}%  kind {100 * (e['kind'] or 0):.0f}%  real: kind {100 * e['realKind']:.0f}%, side {100 * e['realSide']:.0f}%", flush=True)
             if args.keep_every and step % args.keep_every == 0:
                 (run / "steps").mkdir(exist_ok=True)
                 save(net.state_dict(), run / "steps" / f"{step}.pt")
@@ -581,7 +640,8 @@ def main():
             t_beat = time.time()
         if step % 100 == 0 or step == args.steps:
             save({"net": net.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "gen": gen.get_state(), "step": step,
-                  "history": history, "best": best, "best_gold": best_gold, "seconds": time.time() - t_train}, checkpoint)
+                  "history": history, "best": best, "best_gold": best_gold, "seconds": time.time() - t_train,
+                  **({"read_history": read_history} if args.read else {})}, checkpoint)
     timings["train"] = round(time.time() - t_train, 1)
     save(net.state_dict(), run / "model-last.pt")  # the last weights too, whatever the best was
 
@@ -593,7 +653,7 @@ def main():
     timings["total"] = round(time.time() - t0, 1)
     per_gold = dict(zip([g["id"] for g in gold], [round(float(v), 4) for v in gold_iou(net.to(dev), gimages, gmasks)]))
     metrics = {"name": args.name, "args": vars(args), "trainingPhotos": len(manifest), "syntheticPhotos": len(scenes), "heldOutSynthetic": len(held), "bestGoldIou": round(best_gold, 4), "bestScore": round(best, 4), "bestScoreIs": "mean of gold and gold with a band" if args.occlude else "gold IoU", "perGold": per_gold,
-               "history": history, "timings": timings, "onnxBytes": (run / "model.onnx").stat().st_size, "device": str(dev)}
+               "history": history, **({"readHistory": read_history} if args.read else {}), "timings": timings, "onnxBytes": (run / "model.onnx").stat().st_size, "device": str(dev)}
     (run / "metrics.json").write_text(json.dumps(metrics, indent=1))
     print(f"best {'gold + band' if args.occlude else 'gold IoU'} {100 * best:.1f}%  onnx {metrics['onnxBytes'] / 1e6:.2f} MB  timings {timings}")
 

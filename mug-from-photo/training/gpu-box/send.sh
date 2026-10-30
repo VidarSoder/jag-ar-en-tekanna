@@ -1,6 +1,6 @@
 # Send what train-cutout.py reads to the NVIDIA machine, and nothing else: the training code, the
 # labels file and the photos and masks it accepts, every synthetic scene, the gold set, the
-# examples' manifest (to keep test photos out) and the run to start from. Run it where the data
+# examples' manifest (to keep test photos out), the run to start from, and what --read learns from. Run it where the data
 # is whole (the MacBook Pro: the reviewed masks are only there).
 #     bash gpu-box/send.sh <ssh host> [labels file] [init run]     (from training/)
 set -eu
@@ -18,6 +18,13 @@ for l in Path("training", labels).read_text().splitlines():
     if r["status"] == "accepted":
         out += [f"training/data/{r['photo']}", f"training/data/{r['mask']}"]
 out += ["training/data/synth/scenes.jsonl"] + [f"training/data/synth/{d}" for d in ("photos", "masks", "handles", "openings")]
+# for --read (one model for both jobs): the scenes' exact readings, the kinds, and the real photos
+# with a reviewed kind and handle side (labels.jsonl)
+out += ["training/data/synth/targets.jsonl", "training/labels.jsonl", "catalog/types.json"]
+for l in Path("training/labels.jsonl").read_text().splitlines():
+    r = json.loads(l)
+    if r["status"] == "accepted" and all(Path("training/data", r[k]).exists() for k in ("photo", "mask")):  # what this machine has
+        out += [f"training/data/{r['photo']}", f"training/data/{r['mask']}"]
 gold = json.loads(Path("eval/gold/gold.json").read_text())
 out += ["eval/gold/gold.json", "eval/gold/masks", "app/examples/manifest.json"]
 out += sorted({f"eval/gold/{g['photo']}" for g in gold["mugs"]})  # the wide set is only named, by gold.json
