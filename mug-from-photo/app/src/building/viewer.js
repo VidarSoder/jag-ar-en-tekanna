@@ -613,9 +613,13 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
 
   // Far enough that the whole mug fits, whichever way the stage is narrower.
   let size = 80, frameSize = 80; // the mug's largest size; what the view frames (mug and spouts)
+  // How much of the view's smaller side the mug fills is the shell's rule for every SeeLab app
+  // (web-shell stage.css --frame-share, 0.625); FRAME is that rule where the stylesheet has none.
+  const share = parseFloat(getComputedStyle(canvas).getPropertyValue("--frame-share"));
+  const framing = share > 0 ? 0.5 / share : FRAME;
   const fit = () => {
     const vfov = (28 * Math.PI) / 180, hfov = 2 * Math.atan(Math.tan(vfov / 2) * canvas.width / Math.max(canvas.height, 1));
-    view.dist = (frameSize * FRAME) / Math.tan(Math.min(vfov, hfov) / 2) + frameSize * 0.5;
+    view.dist = (frameSize * framing) / Math.tan(Math.min(vfov, hfov) / 2) + frameSize * 0.5;
   };
 
   return {
