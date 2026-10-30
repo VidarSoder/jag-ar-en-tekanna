@@ -349,6 +349,11 @@ def _mx(mesh, model, kb, keys_mm, present, zero, area, rows, cols, centres, line
         cx, cy = centres[i]
         z = zero(cy)
         mesh.group = f"switch:{i}"
+        if key.get("kind") == "encoder":                     # a rotary encoder (EC11-like): body on the PCB, bushing, shaft
+            box(mesh, model, cx - 6.2, cy - 6.6, cx + 6.2, cy + 6.6, z, z + MX_BELOW - PLATE_T, "int:housing", 0.4)
+            cylinder(mesh, model, cx, cy, 3.5, z + MX_BELOW - PLATE_T, z + MX_HEIGHT, "int:usb", 16)
+            cylinder(mesh, model, cx, cy, 3.0, z + MX_HEIGHT, z + MX_HEIGHT + 3.6, "int:usb", 16)
+            continue
         h = CUT / 2
         box(mesh, model, cx - h, cy - h, cx + h, cy + h, z, z + MX_BELOW - PLATE_T, paint(colours["housingBottom"]), 0.6)
         lo = model.rounded_rect(cx - MX_TOP / 2, cy - MX_TOP / 2, cx + MX_TOP / 2, cy + MX_TOP / 2, 0.8, seg=1)

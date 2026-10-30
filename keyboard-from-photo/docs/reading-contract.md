@@ -48,6 +48,8 @@ should output every field it can see, and mark the rest in `provenance` as assum
 | `keys[].legend.worn` | worn-off print | the cap drawn blank, as it looks |
 | `keys[].role` + `keycaps.colourway.<group>` | cap and legend colours per group | each cap's colour (own colour, else role group, else modifier/alpha fallback) |
 | `keys[].colour` cap/legend | a cap unlike its group | that cap's colour |
+| `keys[].kind` "encoder" | a knob in a key's place (Keychron Q1, GMMK Pro, Zoom75) | a knurled knob with its pointer (its own `colour.cap`, else aluminium), a rotary encoder under it instead of a switch |
+| `features.controls[]` knob, dial, roller, scroll-wheel, button (x, y in u, `diameterMm`, `w`, `colour`) | knobs, rollers and buttons on the case (G915's roller, K65 Plus dial, media buttons) | drawn on the case top; the case reaches round them. A product layout may carry them (`products.json` `controls`) |
 | `keys[].state` | complete, cap-missing, switch-missing, empty, unknown | no cap (switch shows), no switch (hole shows), nothing (case whole), drawn as complete |
 | `keys[].pressed` | a key held down | the cap a key's travel lower (`internals.TRAVEL`) |
 | `keys[].profileRow` | row of a sculpted set | the cap's height and tilt |

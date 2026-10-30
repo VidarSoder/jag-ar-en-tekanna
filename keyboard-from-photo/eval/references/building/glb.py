@@ -27,7 +27,8 @@ FINISH = {"matte": 0.75, "satin": 0.5, "glossy": 0.2, "anodised": 0.45}
 
 # What the inside is made of, as it usually looks (colour, metallic, roughness, opacity). The stem's
 # red (an MX Red) and the domes' grey are assumptions: a photo shows neither.
-INTERNALS = {"int:copper": ("#c8963e", 1.0, 0.32, 1.0), "int:hole": ("#0b0c0d", 0.0, 0.8, 1.0),
+INTERNALS = {"knob": ("#b4b8be", 1.0, 0.32, 1.0), "knob-mark": ("#f2f2f2", 0.0, 0.5, 1.0),   # an aluminium knob, its pointer
+             "int:copper": ("#c8963e", 1.0, 0.32, 1.0), "int:hole": ("#0b0c0d", 0.0, 0.8, 1.0),
              "int:chip": ("#151517", 0.0, 0.42, 1.0), "int:solder": ("#c2c6cb", 1.0, 0.3, 1.0),
              "int:pin": ("#d8b25c", 1.0, 0.28, 1.0), "int:usb": ("#b9bdc2", 1.0, 0.25, 1.0),
              "int:pet": ("#e6edf2", 0.0, 0.25, 0.55), "int:spacer": ("#d5dce2", 0.0, 0.35, 0.45),

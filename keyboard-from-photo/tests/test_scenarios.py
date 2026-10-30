@@ -184,6 +184,27 @@ class Scenarios(unittest.TestCase):
                 self.assertEqual(full["layout"]["pitchMm"]["x"], product["pitchMm"])
                 self.check(kb)
 
+    def test_knobs_rollers_and_buttons(self):
+        """A key of kind encoder is drawn as a knob (with a rotary encoder under it, no switch); a
+        knob, roller and button off the key grid are drawn on the case, which reaches round them."""
+        base = {"schema": "keyboard/1", "form": {"size": "75", "arrangement": "row-stagger", "split": "unibody", "height": "standard"},
+                "layout": {"standard": "ansi", "ref": "qmk:75_ansi"}, "case": {"colour": "#2b2d31"},
+                "keycaps": {"profile": "cherry", "colourway": {"alpha": {"cap": "#e8e4dc", "legend": "#222222"}}}}
+        kb = {**base, "keysMode": "patch", "keys": [{"id": "del", "kind": "encoder"}],
+              "features": {"controls": [{"kind": "roller", "x": 13.0, "y": -1.2, "diameterMm": 14},
+                                        {"kind": "button", "x": 11.5, "y": -1.2, "w": 0.5}]}}
+        self.assertEqual(SCHEMA.is_valid(kb), True, sorted(e.message for e in SCHEMA.iter_errors(kb)))
+        points, tris, mats, uvs, atlas = build(to_ref(kb))
+        groups = build.parts["groupOfTriangle"]
+        knob_key = next(i for i, k in enumerate(expand(kb)[0]["keys"]) if k.get("kind") == "encoder")
+        self.assertIn("knob", {m for m, g in zip(mats, groups) if g == f"key:{knob_key}"})
+        self.assertNotIn("keys", {m for m, g in zip(mats, groups) if g == f"key:{knob_key}"})   # no cap
+        self.assertGreater(sum(1 for m, g in zip(mats, groups) if m == "knob" and g == "case"), 100)  # the roller
+        back = to_ref(kb)["case"]["extentU"][1]                # the case's back edge (u) reaches past the roller's
+        self.assertLess(back, -1.2 - 14 / 19.05 / 2)
+        self.assertLess(back, to_ref(base)["case"]["extentU"][1])
+        self.check(kb)
+
     def test_a_layout_the_library_lacks_builds_from_its_form(self):
         """A layout the library has no key array for: the standard layout of its form, marked assumed."""
         kb = {"schema": "keyboard/1", "form": {"size": "tkl", "arrangement": "row-stagger", "split": "unibody", "height": "standard"},

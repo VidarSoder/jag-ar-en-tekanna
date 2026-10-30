@@ -69,6 +69,9 @@ def expand(kb):
         base = copy.deepcopy(product["keys"])
         if not layout.get("pitchMm"):
             layout = {**layout, "pitchMm": {"x": product["pitchMm"], "y": product.get("pitchYMm", product["pitchMm"])}}
+        features = kb.get("features") or {}
+        if product.get("controls") and not features.get("controls"):   # its knobs and rollers off the key grid
+            kb = {**kb, "features": {**features, "controls": [{k: v for k, v in c.items() if k != "source"} for c in product["controls"]]}}
         return _patched({**kb, "layout": layout}, base, keys), ref
     if ref not in LAYOUTS:
         form = (kb.get("form") or {})
@@ -223,6 +226,13 @@ def bezel_of(keys, extent_u, pitch=PITCH):
             "right": round((right - gx1) * pitch, 2), "bottom": round((front - gy1) * pitch, 2)}
 
 
+def controls_of(kb):
+    """The controls off the key grid that the builder draws (knobs, dials, rollers, wheels,
+    buttons), each with its place in u."""
+    drawn = ("knob", "dial", "roller", "scroll-wheel", "button")
+    return [c for c in ((kb.get("features") or {}).get("controls") or []) if c.get("kind") in drawn and "x" in c and "y" in c]
+
+
 def to_ref(kb, pitch=None, photo=None, camera=None):
     """The builder's input from a keyboard/1 description (its key array expanded first); with the
     photo and the camera fitted to it, the case's decals take their pixels from it (decals.py).
@@ -231,6 +241,10 @@ def to_ref(kb, pitch=None, photo=None, camera=None):
     pitch = pitch or ((kb.get("layout") or {}).get("pitchMm") or {}).get("x") or PITCH
     case = kb.get("case", {})
     gx0, gy0, gx1, gy1 = key_grid(kb["keys"])
+    for c in controls_of(kb):                                # the case reaches round its controls too
+        rx = (c.get("w") or (c.get("diameterMm") or 18.0) / pitch) / 2
+        ry = (c.get("h") or (c.get("diameterMm") or 18.0) / pitch) / 2
+        gx0, gy0, gx1, gy1 = min(gx0, c["x"] - rx), min(gy0, c["y"] - ry), max(gx1, c["x"] + rx), max(gy1, c["y"] + ry)
     bezel = {side: (case.get("bezelMm") or {}).get(side) for side in ("left", "top", "right", "bottom")}
     bezel = {side: DEFAULTS["bezelMm"] if v is None else v for side, v in bezel.items()}
     height = {**DEFAULTS["heightMm"], **{k: v for k, v in (case.get("heightMm") or {}).items() if v is not None}}

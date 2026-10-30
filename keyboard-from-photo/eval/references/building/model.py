@@ -20,7 +20,7 @@ import numpy as np
 from scipy import ndimage
 
 from . import decals, internals
-from .from_description import bodies, key_colours, key_rects, key_turn
+from .from_description import controls_of, bodies, key_colours, key_rects, key_turn
 from .legends import make_atlas
 
 PROFILES = json.loads((Path(__file__).resolve().parents[3] / "description" / "keycap-profiles.json").read_text())["profiles"]
@@ -151,6 +151,36 @@ def prism(mesh, ring_bottom, ring_top, mat_side, mat_top=None, top_centre=None, 
         centre = tuple(np.mean(ring_bottom, axis=0))
         for i in range(n):
             mesh.tri(centre, ring_bottom[(i + 1) % n], ring_bottom[i], mat_bottom)
+
+
+KNOB_RIDGES = 36          # knurls round a knob's side (an approximation: knobs vary)
+
+
+def knob(mesh, cx, cy, z0, d, h, mat, mark_mat="knob-mark"):
+    """A rotary knob standing on z0: a knurled side (ridges in and out), a chamfer to a flat top,
+    and a short line on the top showing where it points."""
+    n = KNOB_RIDGES * 2
+    at = lambda r, k, z: (cx + r * math.cos(2 * math.pi * k / n), cy + r * math.sin(2 * math.pi * k / n), z)
+    side = lambda k: d / 2 if k % 2 == 0 else d / 2 - 0.35
+    prism(mesh, [at(side(k), k, z0) for k in range(n)], [at(side(k), k, z0 + h - 0.8) for k in range(n)], mat)
+    prism(mesh, [at(side(k), k, z0 + h - 0.8) for k in range(n)], [at(d / 2 - 0.8, k, z0 + h) for k in range(n)], mat, mat,
+          (cx, cy, z0 + h))
+    w, l = 0.5, d * 0.28                                     # the pointer, toward the back
+    mesh.quad((cx - w, cy + d / 2 - 1.4 - l, z0 + h + 0.03), (cx + w, cy + d / 2 - 1.4 - l, z0 + h + 0.03),
+              (cx + w, cy + d / 2 - 1.4, z0 + h + 0.03), (cx - w, cy + d / 2 - 1.4, z0 + h + 0.03), mark_mat)
+
+
+def roller(mesh, cx, cy, z, d, width, mat):
+    """A roller (a wheel turned by its edge): ridged round its rim, its axis left to right, its
+    middle at z."""
+    n = KNOB_RIDGES * 2
+    rim = lambda k: d / 2 if k % 2 == 0 else d / 2 - 0.4
+    at = lambda x, k: (x, cy + rim(k) * math.cos(2 * math.pi * k / n), z + rim(k) * math.sin(2 * math.pi * k / n))
+    x0, x1 = cx - width / 2, cx + width / 2
+    for k in range(n):
+        mesh.quad(at(x0, k), at(x0, k + 1), at(x1, k + 1), at(x1, k), mat)
+        mesh.tri((x0, cy, z), at(x0, k + 1), at(x0, k), mat)
+        mesh.tri((x1, cy, z), at(x1, k), at(x1, k + 1), mat)
 
 
 def row_of(key, profile):
@@ -519,12 +549,31 @@ def build(ref):
         base = cap_base((ay + by) / 2) - (travel if key.get("pressed") else 0.0)   # held down in the photo
         mesh.key = i
         mesh.xform = turns.get(i)
-        keycap(mesh, ax, ay, bx, by, base, profile, row_of(key, profile), "keys", cell)
+        if key.get("kind") == "encoder":                     # a knob in the key's place, its own colour or metal
+            own = (key.get("colour") or {}).get("cap")
+            knob(mesh, (ax + bx) / 2, (ay + by) / 2, base, min(bx - ax, by - ay) * 0.92, (row_of(key, profile).get("heightMm") or 9.0) + 3.0,
+                 f"int:{own}" if own else "knob")
+        else:
+            keycap(mesh, ax, ay, bx, by, base, profile, row_of(key, profile), "keys", cell)
         mesh.xform = None
         sx0, sy0, sx1, sy1 = settled(i, ax, ay, bx, by)
         x0, y0, x1, y1, z = spans.get(i, (sx0, sy0, sx1, sy1, base))
         spans[i] = (min(x0, sx0), min(y0, sy0), max(x1, sx1), max(y1, sy1), min(z, base))
     mesh.key = -1
+    mesh.group = "case"                                      # knobs, dials, rollers and buttons on the case
+    for c in controls_of(kb):
+        cx, cy = to_mm(c["x"], c["y"])
+        mat = f"int:{c['colour']}" if c.get("colour") else "knob"
+        if c["kind"] in ("knob", "dial"):
+            d = c.get("diameterMm") or (18.0 if c["kind"] == "knob" else 30.0)
+            knob(mesh, cx, cy, plane(cy), d, 10.0 if c["kind"] == "knob" else 6.0, mat)
+        elif c["kind"] in ("roller", "scroll-wheel"):         # a wheel turned by its edge, half sunk in the case
+            d = c.get("diameterMm") or 16.0
+            roller(mesh, cx, cy, plane(cy) - d * 0.15, d, (c.get("w") or 1.0) * pitch * 0.9, mat)
+        else:                                                # a small flat button
+            w = (c.get("w") or 0.5) * pitch
+            prism(mesh, [(x, y, plane(cy)) for x, y in rounded_rect(cx - w / 2, cy - w / 3, cx + w / 2, cy + w / 3, 1.2)],
+                  [(x, y, plane(cy) + 1.6) for x, y in rounded_rect(cx - w / 2, cy - w / 3, cx + w / 2, cy + w / 3, 1.2)], mat, mat)
     skins, cells = photo_skin(mesh, ref, cap_of, turns)
     skin_jpeg = skin_atlas(mesh, skins, cells) if skins else None
     points, tris, mats, uvs = mesh.arrays()
