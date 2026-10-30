@@ -3,9 +3,10 @@
 // masks/<id>.png (the keyboard's visible pixels, exact) and scenes.jsonl (each photo's board seed,
 // its labels for the reader, the case top's corners in the photo, the camera). A board's GLB is
 // removed once all its views are drawn (--keep-glb keeps it; describe.py builds it again from its
-// seed). A restart carries on where it was.
+// seed). A restart carries on where it was. With --meshes, the boards are the downloaded branded
+// models listed in data/meshes/boards.json (mesh-boards.py), drawn into data/meshes/ instead.
 //
-//   node keyboard-from-photo/training/synth/make-synth.mjs [--views 3] [--size 384] [--keep-glb]
+//   node keyboard-from-photo/training/synth/make-synth.mjs [--views 3] [--size 384] [--keep-glb] [--meshes]
 
 import { spawn } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -14,9 +15,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const PART = join(HERE, "..", ".."), DATA = join(HERE, "..", "data"), OUT = join(DATA, "synth");
+const PART = join(HERE, "..", ".."), DATA = join(HERE, "..", "data"), OUT = join(DATA, process.argv.includes("--meshes") ? "meshes" : "synth");
 const arg = (name, fallback) => (process.argv.includes(name) ? Number(process.argv[process.argv.indexOf(name) + 1]) : fallback);
-const VIEWS = arg("--views", 3), SIZE = arg("--size", 384), KEEP = process.argv.includes("--keep-glb");
+const VIEWS = arg("--views", 3), SIZE = arg("--size", 384), MESHES = process.argv.includes("--meshes"), KEEP = MESHES || process.argv.includes("--keep-glb");
 for (const d of ["photos", "masks"]) mkdirSync(join(OUT, d), { recursive: true });
 
 // What the scenes are made of (copied from mug-from-photo's sets, credited in training/sources/):
@@ -60,17 +61,18 @@ try {
   await evaluate(`start(${JSON.stringify(scenery)})`);
   console.log(`renderer: ${await evaluate("(() => { const g = document.createElement('canvas').getContext('webgl2'); const d = g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : '?'; })()")}`);
 
-  const name = (seed, v) => `k${String(seed).padStart(6, "0")}-${v}`;
-  const boards = readdirSync(join(OUT, "boards")).filter((f) => f.endsWith(".json")).map((f) => Number(f.slice(0, -5))).sort((a, b) => a - b);
-  const todo = boards.filter((seed) => existsSync(join(OUT, "glb", `${seed}.glb`)) && !existsSync(join(OUT, "photos", `${name(seed, VIEWS - 1)}.jpg`)));
+  const name = (seed, v) => `${MESHES ? "m" : "k"}${String(seed).padStart(6, "0")}-${v}`;
+  const listed = MESHES ? new Map(JSON.parse(readFileSync(join(OUT, "boards.json"), "utf8")).map((b) => [b.seed, b])) : null;
+  const boards = MESHES ? [...listed.keys()] : readdirSync(join(OUT, "boards")).filter((f) => f.endsWith(".json")).map((f) => Number(f.slice(0, -5))).sort((a, b) => a - b);
+  const todo = boards.filter((seed) => (MESHES || existsSync(join(OUT, "glb", `${seed}.glb`))) && !existsSync(join(OUT, "photos", `${name(seed, VIEWS - 1)}.jpg`)));
   const started = Date.now();
   let made = 0, skipped = 0;
   for (const [n, seed] of todo.entries()) {
-    const board = JSON.parse(readFileSync(join(OUT, "boards", `${seed}.json`), "utf8"));
+    const board = MESHES ? listed.get(seed) : JSON.parse(readFileSync(join(OUT, "boards", `${seed}.json`), "utf8"));
     for (let v = 0; v < VIEWS; v++) {
       const file = join(OUT, "photos", `${name(seed, v)}.jpg`);
       if (existsSync(file)) continue;
-      const drawn = await Promise.race([evaluate(`view(${JSON.stringify({ seed, cornersGl: board.cornersGl })}, ${v}, ${SIZE})`), new Promise((done) => setTimeout(() => done({ skipped: "took over a minute" }), 60000))]);
+      const drawn = await Promise.race([evaluate(`view(${JSON.stringify({ seed, cornersGl: board.cornersGl, mesh: board.mesh, widthM: board.widthM })}, ${v}, ${SIZE})`), new Promise((done) => setTimeout(() => done({ skipped: "took over a minute" }), 60000))]);
       if (drawn.skipped) { skipped++; console.log(`\n${name(seed, v)} skipped: ${drawn.skipped}`); continue; }
       writeFileSync(join(OUT, "masks", `${name(seed, v)}.png`), Buffer.from(drawn.png, "base64"));
       writeFileSync(file, Buffer.from(drawn.jpg, "base64"));

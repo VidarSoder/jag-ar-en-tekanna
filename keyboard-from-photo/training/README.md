@@ -10,7 +10,7 @@ scored, never trained on.
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --start 1000 --count 500
     node keyboard-from-photo/training/synth/make-synth.mjs --views 3
     keyboard-from-photo/training/synth/make-many.sh 1000 8000          # both, in chunks
-    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/train-reader.py --name r1 --steps 40000
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/train-reader.py --name r1 --steps 40000 [--input 384] [--extra keyboard-from-photo/training/data/meshes]
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/read-photo.py r1 <photo>
 
 Run training and rendering through `time-tracking/bin/timelog run`.
@@ -37,6 +37,8 @@ training/
 │   │                  light and its shadow, things on the desk, a phone-like camera; the exact mask; corners projected
 │   ├── make-synth.mjs drives Chrome over the built boards: photos/, masks/, scenes.jsonl
 │   ├── make-many.sh   describe + draw in chunks, so the GLBs never pile up
+│   ├── mesh-boards.py the branded Sketchfab models judged good, as boards for make-synth.mjs --meshes (mask and,
+│   │                  where known, size only: which side is a mesh's back is not known)
 │   └── vendor/three@0.169.0/  three.js (MIT) and the loaders render.html uses
 ├── reader/            the reader
 │   ├── vocab.py       the names it reads (append only: a trained model depends on the order)
@@ -58,6 +60,7 @@ training/
 │                      /Volumes/SSD/seetangent/models3d/sketchfab/ (fetched from Objaverse 1.0 on Hugging Face)
 └── data/              git-ignored: the downloaded files themselves, never committed
     ├── synth/         boards/ (descriptions and labels), glb/ (until drawn), photos/, masks/, scenes.jsonl
+    ├── meshes/        boards.json, photos/, masks/, scenes.jsonl: the branded models drawn (files/ links to them)
     ├── scenery/       backgrounds/, tables/, rooms/ (see sources/)
     └── models3d/
         ├── github/<model-id>/     files kept at their path in the source repository (pinned commit)

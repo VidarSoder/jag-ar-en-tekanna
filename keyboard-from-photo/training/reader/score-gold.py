@@ -15,7 +15,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-from model import INPUT, load_run
+from model import load_run
 from vocab import COLOURS, VOCAB
 
 HERE = Path(__file__).resolve().parent
@@ -27,12 +27,12 @@ def rgb(h):
     return np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)])
 
 
-def letterbox(im, fill):
+def letterbox(im, fill, size):
     w, h = im.size
-    s = INPUT / max(w, h)
+    s = size / max(w, h)
     nw, nh = round(w * s), round(h * s)
-    out = Image.new(im.mode, (INPUT, INPUT), fill)
-    ox, oy = (INPUT - nw) // 2, (INPUT - nh) // 2
+    out = Image.new(im.mode, (size, size), fill)
+    ox, oy = (size - nw) // 2, (size - nh) // 2
     out.paste(im.resize((nw, nh), Image.BILINEAR if im.mode == "RGB" else Image.NEAREST), (ox, oy))
     return out, (nw, nh, ox, oy)
 
@@ -40,14 +40,15 @@ def letterbox(im, fill):
 def main():
     run = sys.argv[1]
     net = load_run(HERE.parent / "runs" / run)
+    size = net.input
     gold = json.loads((GOLD / "gold.json").read_text())
     rows, totals = [], {"maskIoU": [], "cornerErr": [], "colourErr": [], **{k: [] for k in VOCAB}}
     for e in gold["keyboards"] + gold["wide"]:
         mask_file = GOLD / "masks" / f"{e['id']}.png"
         if not mask_file.exists():
             continue
-        photo, (nw, nh, ox, oy) = letterbox(Image.open(GOLD / e["photo"]).convert("RGB"), (128, 128, 128))
-        mask, _ = letterbox(Image.open(mask_file).convert("L"), 0)
+        photo, (nw, nh, ox, oy) = letterbox(Image.open(GOLD / e["photo"]).convert("RGB"), (128, 128, 128), size)
+        mask, _ = letterbox(Image.open(mask_file).convert("L"), 0, size)
         x = torch.from_numpy(np.asarray(photo, np.float32) / 255).permute(2, 0, 1)[None]
         with torch.no_grad():
             out = net(x)
@@ -55,7 +56,7 @@ def main():
         row = {"id": e["id"], "set": "keyboards" if e in gold["keyboards"] else "wide", "maskIoU": round(float((p & m).sum() / max(1, (p | m).sum())), 4)}
         totals["maskIoU"].append(row["maskIoU"])
         read = {k: VOCAB[k][int(v[0].argmax())] for k, v in out["names"].items()}
-        corners = [[(float(cx) * INPUT - ox) / nw, (float(cy) * INPUT - oy) / nh] for cx, cy in out["corners"][0]]
+        corners = [[(float(cx) * size - ox) / nw, (float(cy) * size - oy) / nh] for cx, cy in out["corners"][0]]
         colours = {k: "#" + "".join(f"{round(float(c) * 255):02x}" for c in v) for k, v in zip(COLOURS, out["colours"][0])}
         row.update(read=read, corners=[[round(a, 4) for a in c] for c in corners], colours=colours)
         answer_file = GOLD / "answers" / f"{e['id']}.json"

@@ -23,7 +23,7 @@ from torchvision.models import MobileNet_V3_Large_Weights, MobileNet_V3_Small_We
 
 from vocab import COLOURS, VOCAB
 
-INPUT = 320
+INPUT = 320                                                  # the default; a run says its own (metrics args "input")
 CORNERS = 4
 
 # Per backbone: the network, its weights, where its stages end for strides 2, 4, 8, 16 (feature
@@ -51,8 +51,9 @@ def soft_argmax(maps):
 
 
 class ReaderNet(nn.Module):
-    def __init__(self, pretrained=True, backbone="mnv3l"):
+    def __init__(self, pretrained=True, backbone="mnv3l", input=INPUT):
         super().__init__()
+        self.input = input
         build, weights, (e2, e4, e8, e16), (c2, c4, c8, c16), c32, (d16, d8, d4, d2) = BACKBONES[backbone]
         features = build(weights=weights if pretrained else None).features
         self.s2, self.s4, self.s8, self.s16, self.s32 = features[:e2], features[e2:e4], features[e4:e8], features[e8:e16], features[e16:]
@@ -90,7 +91,7 @@ def load_run(run, map_location="cpu"):
     """A trained run's reader (runs/<name>/), with the backbone it was trained with."""
     run = Path(run)
     args = json.loads((run / "metrics.json").read_text())["args"]
-    net = ReaderNet(pretrained=False, backbone=args.get("backbone", "mnv3l"))
+    net = ReaderNet(pretrained=False, backbone=args.get("backbone", "mnv3l"), input=args.get("input", INPUT))
     net.load_state_dict(torch.load(run / "model.pt", map_location=map_location))
     return net.eval()
 

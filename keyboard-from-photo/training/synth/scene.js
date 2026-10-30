@@ -3,6 +3,8 @@
 // camera from above, at an angle or low, sometimes with things on the desk that hide part of it.
 // The mask is drawn exactly: the keyboard's visible pixels (what stands in front of it hides it).
 // Every choice comes from the scene's seed (board seed and view number), so a scene redraws the same.
+// A board may instead be a downloaded model (`mesh`: a branded keyboard from Sketchfab, scaled to
+// `widthM`); it has no corners, as which side is its back is not known.
 
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -46,7 +48,12 @@ export async function createScenes(canvas, scenery) {
     scene.environmentRotation.y = between(r, 0, Math.PI * 2);
     renderer.toneMappingExposure = between(r, 0.65, 1.35);
 
-    const keyboard = (await gltf.loadAsync(`/training/data/synth/glb/${board.seed}.glb`)).scene;
+    const keyboard = (await gltf.loadAsync(board.mesh ?? `/training/data/synth/glb/${board.seed}.glb`)).scene;
+    if (board.mesh) {                                     // its own units: scaled to a real board's width
+      const span = new THREE.Box3().setFromObject(keyboard).getSize(new THREE.Vector3());
+      keyboard.scale.setScalar(board.widthM / Math.max(span.x, span.z));
+      keyboard.updateMatrixWorld(true);
+    }
     keyboard.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     const yaw = r() < 0.8 ? between(r, -0.25, 0.25) : between(r, -Math.PI, Math.PI);
     const holder = new THREE.Group();
@@ -151,7 +158,7 @@ export async function createScenes(canvas, scenery) {
     const png = await new Promise((ok) => mc.convertToBlob({ type: "image/png" }).then((b) => b.arrayBuffer()).then((a) => { let s = ""; const u = new Uint8Array(a); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); ok(btoa(s)); }));
 
     // The case top's corners in the photo, as shares of its width and height (as gold's `corners`).
-    const corners = board.cornersGl.map(([x, y, z]) => {
+    const corners = (board.cornersGl ?? []).map(([x, y, z]) => {
       const p = new THREE.Vector3(x, y, z).applyMatrix4(keyboard.matrixWorld).project(camera);
       return [+(0.5 + 0.5 * p.x).toFixed(5), +(0.5 - 0.5 * p.y).toFixed(5)];
     });

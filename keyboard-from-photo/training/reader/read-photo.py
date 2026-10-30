@@ -23,7 +23,7 @@ sys.path.insert(0, str(PART / "eval" / "references"))
 from building.from_description import to_ref  # noqa: E402
 from building.glb import to_glb  # noqa: E402
 from building.model import build  # noqa: E402
-from model import INPUT, load_run  # noqa: E402
+from model import load_run  # noqa: E402
 from vocab import COLOURS, MECHANISM, VOCAB, size_of, standard_of  # noqa: E402
 
 SCHEMA = Draft202012Validator(json.loads((PART / "description" / "keyboard-1.schema.json").read_text()), format_checker=FormatChecker())
@@ -35,11 +35,12 @@ def hexof(c):
 
 def read(net, photo):
     """The reader's outputs for one photo (letterboxed as in training's gold score)."""
+    size = net.input
     w, h = photo.size
-    s = INPUT / max(w, h)
+    s = size / max(w, h)
     nw, nh = round(w * s), round(h * s)
-    sq = Image.new("RGB", (INPUT, INPUT), (128, 128, 128))
-    ox, oy = (INPUT - nw) // 2, (INPUT - nh) // 2
+    sq = Image.new("RGB", (size, size), (128, 128, 128))
+    ox, oy = (size - nw) // 2, (size - nh) // 2
     sq.paste(photo.resize((nw, nh), Image.BILINEAR), (ox, oy))
     x = torch.from_numpy(np.asarray(sq, np.float32) / 255).permute(2, 0, 1)[None]
     with torch.no_grad():
@@ -48,7 +49,7 @@ def read(net, photo):
     picked = {k: VOCAB[k][int(p.argmax())] for k, p in names.items()}
     sure = {k: round(float(p.max()), 3) for k, p in names.items()}
     colours = {k: hexof(c) for k, c in zip(COLOURS, out["colours"][0])}
-    corners = [[round((float(cx) * INPUT - ox) / nw, 4), round((float(cy) * INPUT - oy) / nh, 4)] for cx, cy in out["corners"][0]]
+    corners = [[round((float(cx) * size - ox) / nw, 4), round((float(cy) * size - oy) / nh, 4)] for cx, cy in out["corners"][0]]
     return picked, sure, colours, corners
 
 

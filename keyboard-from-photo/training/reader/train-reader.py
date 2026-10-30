@@ -24,6 +24,8 @@ from PIL import Image, ImageFilter
 from torch.utils.data import DataLoader, Dataset
 
 from model import INPUT, ReaderNet
+
+SIZE = INPUT                                                  # this run's input (--input)
 from vocab import COLOURS, VOCAB
 
 HERE = Path(__file__).resolve().parent
@@ -51,17 +53,18 @@ def square(im, size, fill):
 
 
 class Scenes(Dataset):
-    def __init__(self, rows, train):
-        self.rows, self.train = rows, train
+    def __init__(self, rows, train, folder=SYNTH):
+        self.rows, self.train, self.folder = rows, train, folder
+        self.size = SIZE                                     # kept here: spawned workers import the module afresh
 
     def __len__(self):
         return len(self.rows)
 
     def __getitem__(self, i):
         row = self.rows[i]
-        photo = Image.open(SYNTH / "photos" / f"{row['id']}.jpg").convert("RGB")
-        mask = Image.open(SYNTH / "masks" / f"{row['id']}.png").convert("L")
-        corners = np.array(row["corners"], np.float32)
+        photo = Image.open(self.folder / "photos" / f"{row['id']}.jpg").convert("RGB")
+        mask = Image.open(self.folder / "masks" / f"{row['id']}.png").convert("L")
+        corners = np.array(row.get("corners") or [[0.5, 0.5]] * 4, np.float32)   # a scene may have none
         rand = random.Random() if self.train else random.Random(i)
         size = photo.size[0]
         if self.train:                                      # a zoom and shift: corners move with it
@@ -69,24 +72,27 @@ class Scenes(Dataset):
             cw = size / s
             x0, y0 = rand.uniform(min(0, size - cw), max(0, size - cw)), rand.uniform(min(0, size - cw), max(0, size - cw))
             box = (x0, y0, x0 + cw, y0 + cw)
-            photo = photo.transform((INPUT, INPUT), Image.EXTENT, box, Image.BILINEAR, fillcolor=tuple(rand.randrange(256) for _ in range(3)))
-            mask = mask.transform((INPUT, INPUT), Image.EXTENT, box, Image.NEAREST, fillcolor=0)
+            photo = photo.transform((self.size, self.size), Image.EXTENT, box, Image.BILINEAR, fillcolor=tuple(rand.randrange(256) for _ in range(3)))
+            mask = mask.transform((self.size, self.size), Image.EXTENT, box, Image.NEAREST, fillcolor=0)
             corners = (corners * size - [x0, y0]) / cw
             if rand.random() < 0.3:
                 photo = photo.filter(ImageFilter.GaussianBlur(rand.uniform(0.3, 1.4)))
         else:
-            photo, mask = photo.resize((INPUT, INPUT), Image.BILINEAR), mask.resize((INPUT, INPUT), Image.NEAREST)
+            photo, mask = photo.resize((self.size, self.size), Image.BILINEAR), mask.resize((self.size, self.size), Image.NEAREST)
         x = torch.from_numpy(np.asarray(photo, np.float32) / 255).permute(2, 0, 1)
         if self.train:                                      # light colour change (the colours are labels: keep it mild)
             x = (x * rand.uniform(0.85, 1.15) + rand.uniform(-0.05, 0.05)).clamp(0, 1)
             if rand.random() < 0.3:
                 x = (x + torch.randn_like(x) * rand.uniform(0.005, 0.03)).clamp(0, 1)
         m = torch.from_numpy(np.asarray(mask, np.float32) / 255)[None]
-        lab = row["labels"]
-        names = torch.tensor([lab[k] for k in VOCAB], dtype=torch.long)
-        colours = torch.tensor([rgb(lab["colours"][k]) for k in COLOURS], dtype=torch.float32)
-        inside = float(((corners > -0.02) & (corners < 1.02)).all() and row["area"] > 0.02)
-        return x, m, torch.from_numpy(corners.astype(np.float32)), torch.tensor(inside), names, colours, torch.tensor(float(lab["accent"]))
+        lab = row["labels"]                                  # what a scene does not know is left out (-1, no colour)
+        names = torch.tensor([lab.get(k, -1) for k in VOCAB], dtype=torch.long)
+        known = (lab.get("colours") or {})
+        colours = torch.tensor([rgb(known[k]) if known.get(k) else [0, 0, 0] for k in COLOURS], dtype=torch.float32)
+        weight = torch.tensor([float(bool(known.get(k))) for k in COLOURS])
+        weight[COLOURS.index("accentCap")] *= float(lab.get("accent", False))
+        inside = float(bool(row.get("corners")) and ((corners > -0.02) & (corners < 1.02)).all() and row["area"] > 0.02)
+        return x, m, torch.from_numpy(corners.astype(np.float32)), torch.tensor(inside), names, colours, weight
 
 
 def gold_set():
@@ -97,15 +103,15 @@ def gold_set():
         mask_file = GOLD / "masks" / f"{e['id']}.png"
         if not mask_file.exists():
             continue
-        photo, _ = square(Image.open(GOLD / e["photo"]).convert("RGB"), INPUT, (128, 128, 128))
-        mask, _ = square(Image.open(mask_file).convert("L"), INPUT, 0)
+        photo, _ = square(Image.open(GOLD / e["photo"]).convert("RGB"), SIZE, (128, 128, 128))
+        mask, _ = square(Image.open(mask_file).convert("L"), SIZE, 0)
         xs.append(torch.from_numpy(np.asarray(photo, np.float32) / 255).permute(2, 0, 1))
         ms.append(torch.from_numpy(np.asarray(mask, np.float32) / 255 > 0.5))
         ids.append(e["id"])
     return torch.stack(xs), torch.stack(ms), ids
 
 
-def losses(out, m, corners, inside, names, colours, accent):
+def losses(out, m, corners, inside, names, colours, weight):
     logit = out["mask"]
     p = torch.sigmoid(logit)
     dice = 1 - (2 * (p * m).sum((1, 2, 3)) + 1) / (p.sum((1, 2, 3)) + m.sum((1, 2, 3)) + 1)
@@ -113,22 +119,20 @@ def losses(out, m, corners, inside, names, colours, accent):
     corner = ((out["corners"] - corners.clamp(0, 1)).abs().sum(-1).mean(-1) * inside).sum() / inside.sum().clamp(min=1)
     name = 0
     for j, k in enumerate(VOCAB):
-        ce = F.cross_entropy(out["names"][k], names[:, j], reduction="none")
+        ce = F.cross_entropy(out["names"][k], names[:, j], reduction="none", ignore_index=-1)
+        keep = (names[:, j] >= 0).float()
         if k == "language":                                 # only a standard layout's legends have a language
-            keep = (names[:, list(VOCAB).index("standard")] != VOCAB["standard"].index("none")).float()
-            ce = ce * keep
-        name = name + ce.mean()
-    weight = torch.ones(colours.shape[:2], device=colours.device)
-    weight[:, COLOURS.index("accentCap")] = accent
-    colour = ((out["colours"] - colours).abs().sum(-1) * weight).sum() / weight.sum()
+            keep = keep * (names[:, list(VOCAB).index("standard")] != VOCAB["standard"].index("none")).float()
+        name = name + (ce * keep).sum() / len(ce)
+    colour = ((out["colours"] - colours).abs().sum(-1) * weight).sum() / weight.sum().clamp(min=1)
     return {"mask": mask, "corner": 5 * corner, "name": name, "colour": 3 * colour}
 
 
 @torch.no_grad()
 def score_held(net, loader, device):
     net.eval()
-    hits, n, iou, corner, colour = {k: 0 for k in VOCAB}, 0, 0.0, 0.0, 0.0
-    for x, m, corners, inside, names, colours, accent in loader:
+    hits, counts, n, iou, corner, colour = {k: 0 for k in VOCAB}, {k: 0 for k in VOCAB}, 0, 0.0, 0.0, 0.0
+    for x, m, corners, inside, names, colours, weight in loader:
         x, m = x.to(device), m.to(device)
         out = net(x)
         p = (out["mask"] > 0).float()
@@ -137,10 +141,11 @@ def score_held(net, loader, device):
         colour += (out["colours"].cpu() - colours)[:, :4].abs().mean().item() * len(x)
         for j, k in enumerate(VOCAB):
             hits[k] += (out["names"][k].argmax(-1).cpu() == names[:, j]).sum().item()
+            counts[k] += (names[:, j] >= 0).sum().item()
         n += len(x)
     net.train()
     return {"maskIoU": round(iou / n, 4), "cornerErr": round(corner / n, 4), "colourErr": round(colour / n, 4),
-            **{f"{k}Acc": round(v / n, 4) for k, v in hits.items()}}
+            **{f"{k}Acc": round(v / max(1, counts[k]), 4) for k, v in hits.items()}}
 
 
 @torch.no_grad()
@@ -160,6 +165,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
     ap.add_argument("--backbone", default="mnv3l")
+    ap.add_argument("--input", type=int, default=INPUT, help="the photos' side in pixels")
+    ap.add_argument("--extra", action="append", default=[], help="another scene folder (photos/, masks/, scenes.jsonl) to train on too, e.g. the branded meshes")
     ap.add_argument("--steps", type=int, default=20000)
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--lr", type=float, default=1e-3)
@@ -169,6 +176,8 @@ def main():
     ap.add_argument("--amp", action="store_true", help="bfloat16 autocast (CUDA)")
     ap.add_argument("--device", default="auto")
     a = ap.parse_args()
+    global SIZE
+    SIZE = a.input
     device = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
     rows = [json.loads(line) for line in (SYNTH / "scenes.jsonl").read_text().splitlines() if line.strip()]
     rows = [r for r in rows if (SYNTH / "photos" / f"{r['id']}.jpg").exists()]
@@ -177,26 +186,31 @@ def main():
     assert not clash, f"gold photos among the training rows: {sorted(clash)[:5]}"
     train = [r for r in rows if r["seed"] % HELD_OUT]
     held = [r for r in rows if not r["seed"] % HELD_OUT][:1500]
+    extra = []
+    for folder in map(Path, a.extra):                      # other scenes, labelled as far as they are known
+        found = [json.loads(line) for line in (folder / "scenes.jsonl").read_text().splitlines() if line.strip()]
+        extra.append(Scenes([r for r in found if (folder / "photos" / f"{r['id']}.jpg").exists()], True, folder))
+        assert not set(gold[2]) & {r["id"] for r in extra[-1].rows}, "gold photos among the extra scenes"
     print(f"{len(train)} training photos, {len(held)} held out, {len(gold[2])} gold; device {device}", flush=True)
-    loader = DataLoader(Scenes(train, True), batch_size=a.batch, shuffle=True, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
+    loader = DataLoader(torch.utils.data.ConcatDataset([Scenes(train, True), *extra]), batch_size=a.batch, shuffle=True, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
     held_loader = DataLoader(Scenes(held, False), batch_size=32, num_workers=a.workers)
-    net = ReaderNet(pretrained=not a.from_run, backbone=a.backbone).to(device)
+    net = ReaderNet(pretrained=not a.from_run, backbone=a.backbone, input=a.input).to(device)
     if a.from_run:
         net.load_state_dict(torch.load(RUNS / a.from_run / "model.pt", map_location=device))
     opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 500) * 0.5 * (1 + math.cos(math.pi * min(s, a.steps) / a.steps)))
     out_dir = RUNS / a.name
     out_dir.mkdir(parents=True, exist_ok=True)
-    metrics = {"args": vars(a), "data": {"train": len(train), "held": len(held), "gold": len(gold[2])}, "history": []}
+    metrics = {"args": vars(a), "data": {"train": len(train), "extra": sum(len(e) for e in extra), "held": len(held), "gold": len(gold[2])}, "history": []}
     best, step, started, running = -1, 0, time.time(), {}
     while step < a.steps:
-        for x, m, corners, inside, names, colours, accent in loader:
+        for x, m, corners, inside, names, colours, weight in loader:
             x, m, corners, inside = x.to(device), m.to(device), corners.to(device), inside.to(device)
-            names, colours, accent = names.to(device), colours.to(device), accent.to(device)
+            names, colours, weight = names.to(device), colours.to(device), weight.to(device)
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=a.amp and device == "cuda"):
                 out = net(x)
             out = {k: ({n: t.float() for n, t in v.items()} if isinstance(v, dict) else v.float()) for k, v in out.items()}
-            parts = losses(out, m, corners, inside, names, colours, accent)
+            parts = losses(out, m, corners, inside, names, colours, weight)
             loss = sum(parts.values())
             opt.zero_grad(set_to_none=True)
             loss.backward()
