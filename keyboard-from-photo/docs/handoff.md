@@ -232,9 +232,13 @@ good training material.
    Moonlander: ask the owner for their own photos (goal.md "Fallback"), never leave them out.
    Build a reference per board as in `eval/references/README.md` (layout.json by eye, fit, build,
    check IoU ≥ 93 %).
-3. **The builder in JavaScript** (reading-contract.md, "Still to build"): the site runs locally,
-   so the reader's description must be built in the browser. Port `from_description`, `model`,
-   `internals`, `legends`, `glb`, `assembly`, `merge_setting`; test against the Python GLBs.
+3. **The builder in JavaScript, then the only builder** (session "Port the keyboard builder to the
+   browser", resumed 2026-10-30): catch the JS port up with main, run the reader in the browser
+   (ONNX), read and build one's own photo on the page, deploy. Then, as the owner decided
+   (2026-10-30), **one builder**: the JS builder becomes the only one, Python (references,
+   examples, synthetic data, reading, tests) calls it through a Node script, the Python builder
+   modules are removed, and the reader's names and `describe()` live in one place. Until then a
+   builder change is made in both, kept equal by the JS-against-Python test.
 4. **Training groundwork** (not started; the owner asked what it needs and has not said go):
    the recipe in approach.md, "The training recipe to start from": MobileNetV3-Small at 320 px,
    reusing the mug part's `model.py`, `train-cutout.py` (with the batched no_grad gold scoring from
