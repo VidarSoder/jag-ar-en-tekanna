@@ -1,0 +1,143 @@
+"""Which real photos (fetch-real.py, mask-real.py) are clean enough to train the reader's mask on, and
+the training set made from them.
+
+Per photo, from its mask and the teacher's soft alpha:
+- share: how much of the photo the keyboard covers (too little: a keyboard far off or a detail;
+  nearly all: a close-up whose outline is not in the photo);
+- pieces: the teacher's pieces larger than 1 % of the photo, and how much the largest holds;
+- solidity: the mask's area over its convex hull's (a keyboard is a solid block, about 0.85 and up);
+- edges: how much of the mask's outline lies on the photo's border (cut off by the frame);
+- unsure: the share of the mask's pixels the teacher put between 0.25 and 0.75;
+- agree: how well the teacher's mask matches our own reader's (training/runs/<--reader>, IoU, both
+  letterboxed): the teacher outlines whatever stands out, the reader looks for a keyboard, so a
+  teacher mask of a space bar, a monitor or a whole desk shows up here;
+- gold: the photo is the same picture as a gold photo (a difference hash within 6 bits), whatever
+  its name; gold is never trained on. Repeats within the set keep their first.
+A photo is `good` when every measure is in range, `doubtful` when one is near the edge of it (for
+review sheets), else `bad`, with the reasons.
+
+Writes training/data/real/checks.jsonl (every photo and its measures, verdict and reasons) and
+the training set: train/photos/<id>.jpg and train/masks/<id>.png, the good photos letterboxed to
+512 x 512 (grey round the photo, nothing round the mask), and train/scenes.jsonl, rows the
+trainer reads with `--extra keyboard-from-photo/training/data/real/train` (mask only: no corners,
+no names).
+
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/real/check-real.py [--reader r3]
+"""
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+from PIL import Image
+from scipy import ndimage
+from scipy.spatial import ConvexHull
+
+HERE = Path(__file__).resolve().parent
+PART = HERE.parents[1]
+sys.path.insert(0, str(PART / "training" / "reader"))
+from model import load_run  # noqa: E402
+REAL = PART / "training" / "data" / "real"
+GOLD = PART / "eval" / "gold"
+SIDE = 512
+RANGES = {"share": (0.04, 0.92), "largest": (0.9, 1.01), "solidity": (0.8, 1.01), "edges": (0.0, 0.03), "unsure": (0.0, 0.06),
+          "agree": (0.75, 1.01)}
+NEAR = {"share": (0.025, 0.96), "largest": (0.8, 1.01), "solidity": (0.7, 1.01), "edges": (0.0, 0.08), "unsure": (0.0, 0.12),
+        "agree": (0.6, 1.01)}
+
+
+def dhash(photo, size=8):
+    g = np.asarray(photo.convert("L").resize((size + 1, size), Image.BILINEAR), np.int16)
+    return int("".join("1" if b else "0" for b in (g[:, 1:] > g[:, :-1]).ravel()), 2)
+
+
+def measures(mask, alpha):
+    h, w = mask.shape
+    share = mask.mean()
+    lab, n = ndimage.label(np.asarray(alpha) >= 128)
+    sizes = np.bincount(lab.ravel())[1:] if n else np.array([0])
+    big = sizes[sizes > 0.01 * h * w]
+    largest = float(big.max() / big.sum()) if len(big) else 0.0
+    ys, xs = np.nonzero(mask)
+    solidity = 0.0
+    if len(xs) > 20:
+        pts = np.stack([xs, ys], 1)[:: max(1, len(xs) // 20000)]
+        try:
+            solidity = float(mask.sum() / ConvexHull(pts).volume)
+        except Exception:                                     # noqa: BLE001 - a degenerate mask: not solid
+            solidity = 0.0
+    edge = mask & ~ndimage.binary_erosion(mask)
+    border = np.zeros_like(mask)
+    border[0, :] = border[-1, :] = border[:, 0] = border[:, -1] = True
+    edges = float((edge & border).sum() / max(1, edge.sum()))
+    a = np.asarray(alpha, np.float32) / 255
+    unsure = float(((a > 0.25) & (a < 0.75)).sum() / max(1, mask.sum()))
+    return {"share": round(float(share), 4), "largest": round(largest, 4), "solidity": round(min(solidity, 1.0), 4),
+            "edges": round(edges, 4), "unsure": round(unsure, 4)}
+
+
+def verdict(m):
+    out = [k for k, (lo, hi) in RANGES.items() if not lo <= m[k] <= hi]
+    if not out:
+        return "good", []
+    far = [k for k in out if not NEAR[k][0] <= m[k] <= NEAR[k][1]]
+    return ("bad" if far or len(out) > 1 else "doubtful"), out
+
+
+def agreement(net, photo, mask):
+    """IoU of the teacher's mask and the reader's, both letterboxed to the reader's input."""
+    x = torch.from_numpy(np.asarray(letterbox(photo, (128, 128, 128), net.input), np.float32) / 255).permute(2, 0, 1)[None]
+    with torch.no_grad():
+        mine = net(x)["mask"][0, 0].numpy() > 0
+    theirs = np.asarray(letterbox(Image.fromarray((mask * 255).astype(np.uint8)), 0, net.input)) > 127
+    return round(float((mine & theirs).sum() / max(1, (mine | theirs).sum())), 4)
+
+
+def letterbox(im, fill, side=SIDE):
+    w, h = im.size
+    s = side / max(w, h)
+    out = Image.new(im.mode, (side, side), fill)
+    out.paste(im.resize((round(w * s), round(h * s)), Image.BILINEAR if im.mode == "RGB" else Image.NEAREST),
+              ((side - round(w * s)) // 2, (side - round(h * s)) // 2))
+    return out
+
+
+def main():
+    reader = sys.argv[sys.argv.index("--reader") + 1] if "--reader" in sys.argv else "r3"
+    net = load_run(PART / "training" / "runs" / reader)
+    gold = json.loads((GOLD / "gold.json").read_text())
+    gold_hashes = [dhash(Image.open(GOLD / e["photo"])) for e in gold["keyboards"] + gold["wide"]]
+    seen, rows = {}, []
+    for d in ("photos", "masks"):
+        (REAL / "train" / d).mkdir(parents=True, exist_ok=True)
+    names = sorted(p.stem for p in (REAL / "masks").glob("*.png"))
+    for k, name in enumerate(names):
+        photo = Image.open(REAL / "photos" / f"{name}.jpg").convert("RGB")
+        mask = np.asarray(Image.open(REAL / "masks" / f"{name}.png").convert("L")) > 127
+        alpha = Image.open(REAL / "teacher" / f"{name}.png").convert("L")
+        m = {**measures(mask, alpha), "agree": agreement(net, photo, mask)}
+        v, why = verdict(m)
+        h = dhash(photo)
+        if min(bin(h ^ g).count("1") for g in gold_hashes) <= 6:
+            v, why = "gold", ["the same picture as a gold photo"]
+        elif any(bin(h ^ s).count("1") <= 4 for s in seen.get(h >> 56, [])):
+            v, why = "repeat", ["the same picture as one before it"]
+        seen.setdefault(h >> 56, []).append(h)
+        rows.append({"id": name, **m, "verdict": v, "why": why})
+        if v == "good":
+            letterbox(photo, (128, 128, 128)).save(REAL / "train" / "photos" / f"{name}.jpg", quality=90)
+            letterbox(Image.fromarray((mask * 255).astype(np.uint8)), 0).save(REAL / "train" / "masks" / f"{name}.png", optimize=True)
+        if (k + 1) % 500 == 0:
+            print(k + 1, "checked", flush=True)
+    (REAL / "checks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    good = [r for r in rows if r["verdict"] == "good"]
+    (REAL / "train" / "scenes.jsonl").write_text("".join(json.dumps({"id": r["id"], "seed": int(r["id"].rsplit("-", 1)[1], 16), "labels": {},
+                                                                       "area": r["share"], "corners": None}) + "\n" for r in good))
+    counts = {v: sum(1 for r in rows if r["verdict"] == v) for v in ("good", "doubtful", "bad", "gold", "repeat")}
+    print(json.dumps(counts), f"of {len(rows)}; training set: {len(good)} in {REAL / 'train'}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

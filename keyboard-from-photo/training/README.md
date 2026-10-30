@@ -40,6 +40,12 @@ training/
 │   ├── mesh-boards.py the branded Sketchfab models judged good, as boards for make-synth.mjs --meshes (mask and,
 │   │                  where known, size only: which side is a mesh's back is not known)
 │   └── vendor/three@0.169.0/  three.js (MIT) and the loaders render.html uses
+├── real/              real photos for training (the owner's list, sources/real-photos.csv: 7,628 openly licensed)
+│   ├── fetch-real.py  downloads them politely onto the SSD (data/real), leaving out gold photos; retries failures
+│   ├── mask-real.py   the gold set's teacher (BiRefNet-lite, PyTorch on MPS) and clean-up; --part i/n to share
+│   │                  the work between the two Macs
+│   └── check-real.py  which masks are clean (share, pieces, solidity, frame edges, the teacher's certainty, and
+│                      agreement with our own reader), gold look-alikes left out; writes the training set data/real/train
 ├── reader/            the reader
 │   ├── vocab.json     the names it reads, one list per head (append only: a trained model depends on the order),
 │   │                  each layout's form size and standard, the build's mechanism: shared with the page and the builder
@@ -52,6 +58,8 @@ training/
 │                      in the browser; launch.json "seetangent-reading"
 ├── runs/<name>/       a training run: metrics.json, model.pt (best), model-last.pt, readings/
 ├── sources/
+│   ├── real-photos.csv  the owner's list of real keyboard photos (2026-10-30), kept as given: link, licence,
+│   │                  author, source, brand, kind, confidence; every licence used (ND too: the owner's call)
 │   ├── backgrounds.json, scenery.json  the background photos, table surfaces and room panoramas behind the synthetic
 │   │                  boards (copied from mug-from-photo's sets, each with its source, licence and credit)
 │   ├── models3d.json  every downloaded 3D model and material: source, page, credit, licence, what it is
@@ -66,6 +74,8 @@ training/
 └── data/              git-ignored: the downloaded files themselves, never committed
     ├── synth/         boards/ (descriptions and labels), glb/ (until drawn), photos/, masks/, scenes.jsonl
     ├── meshes/        boards.json, photos/, masks/, scenes.jsonl: the branded models drawn (files/ links to them)
+    ├── real/          a link to /Volumes/SSD/seetangent/real-photos: photos/, teacher/, masks/, fetched.jsonl,
+    │                  checks.jsonl, train/ (the good ones, letterboxed, with scenes.jsonl for --extra)
     ├── scenery/       backgrounds/, tables/, rooms/ (see sources/)
     └── models3d/
         ├── github/<model-id>/     files kept at their path in the source repository (pinned commit)
