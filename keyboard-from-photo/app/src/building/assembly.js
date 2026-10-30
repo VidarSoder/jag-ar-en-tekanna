@@ -1,9 +1,10 @@
-// How a keyboard assembles when it appears: an anatomy, then the build (v4, "anatomy"). The twin
-// of eval/references/building/assembly.py, the reference, which describes the five beats (plan,
-// extrude, anatomy, assemble, type). Parts move only straight up and down and grow only upward.
+// How a keyboard assembles when it appears: an anatomy, then the build (v5, "anatomy"). The twin
+// of eval/references/building/assembly.py, the reference, which describes the beats (plan,
+// extrude with the PCB populated on the spot, anatomy, assemble, power on, type, the photo laid
+// on). Parts move only straight up and down and grow only upward.
 // All times in seconds, lengths in millimetres, the board's frame (x right, y back, z up).
 
-import { pyMod } from "./python-numbers.js";
+import { dist, pyMod, sin } from "./python-numbers.js";
 
 export const PLAN = [0.0, 0.7];   // the plan draws on, from the middle out
 export const EXTRUDE_AT = 0.45;   // the case starts to grow
@@ -12,6 +13,8 @@ export const LAYER_EVERY = 0.2;   // between one layer's growth and the next
 export const WAVE = 0.5;          // a wave of switches or caps growing, middle out
 export const GAP_MM = 34.0;       // between levels of the exploded stack
 export const CAP_GAP_MM = 12.0;   // extra air over the switches, for the caps
+export const SHEET_GAP_MM = 16.0; // between a membrane board's thin sheets
+const SHEETS = ["layer:membrane-bottom", "layer:spacer", "layer:membrane-top"];
 export const HOLD = 0.9;          // the anatomy, held
 export const BREATH_MM = 1.2;     // each level's float while held
 export const FALL_MM_S2 = 6000.0; // a drop's acceleration (about 0.6 g)
@@ -23,6 +26,13 @@ export const SWITCH_WAVE = 0.6;
 export const CAP_LEAD = 0.42;     // the first cap drops this long after the first switch
 export const CAP_WAVE = 0.95;
 export const FLASH = 0.24;        // a contact frame's flash
+export const TRACE_SWEEP = 0.75;  // the copper traces printed across the board, left to right
+export const ROW_EVERY = 0.07;    // between one row of pads and diodes and the next
+export const PLACE = 0.32;        // the controller and its port, dropped in
+export const POP = 0.22;          // a row's parts popping up
+export const SCAN = 0.8;          // the power-on light, across the board
+export const BUMP_MM = 0.9;       // each key's lift as the light passes under it
+export const SKIN_SWEEP = 1.1;    // the photo laid onto the model, across the board
 export const TYPE_GAP = 0.3;      // after the last cap, before typing
 export const TYPE_EVERY = 0.15;
 export const TYPE_DOWN = 0.045, TYPE_HOLD = 0.03, TYPE_UP = 0.07;
@@ -40,8 +50,7 @@ export function smooth(f) {
 export const fallTime = (h) => (h > 0 ? Math.sqrt(2 * h / FALL_MM_S2) : 0.0);
 
 // A small, fixed per-part offset, so a wave does not move as one.
-const jitter = (i) => (pyMod(Math.sin(i * 12.9898) * 43758.5453, 1.0) - 0.5) * 0.03;
-const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const jitter = (i) => (pyMod(sin(i * 12.9898) * 43758.5453, 1.0) - 0.5) * 0.03;
 const label = (k) => k.legend.trim().toUpperCase();
 
 // parts: the builder's (keys, switches, stabs, layers, case). Returns the levels' heights, every
@@ -50,20 +59,44 @@ export function schedule(parts) {
   const { keys, case: c } = parts;
   const W = c.widthMm, D = c.depthMm;
   const layers = parts.layers ?? [];
-  const nl = layers.length;
   const lift = { case: 0.0 };
-  layers.forEach((l, n) => { lift[l] = GAP_MM * (n + 1); });
-  lift.switch = GAP_MM * (nl + 1);
-  lift.key = GAP_MM * (nl + 2) + CAP_GAP_MM;
+  let h = 0.0;
+  for (const l of layers) {                                 // thin sheets sit closer together than boards
+    h += SHEETS.includes(l) ? SHEET_GAP_MM : GAP_MM;
+    lift[l] = h;
+  }
+  lift.switch = h + GAP_MM;
+  lift.key = h + 2 * GAP_MM + CAP_GAP_MM;
   let starts = keys.filter((k) => STARTS.includes(label(k))).map((k) => k.pivotMm.slice(0, 2));
   if (!starts.length) starts = [[W / 2, D / 2]];
   let far = -Infinity;
   for (const p of [[0, 0], [W, 0], [0, D], [W, D]]) for (const s of starts) far = Math.max(far, dist(p, s));
   const reach = (xy) => Math.min(...starts.map((s) => dist(xy, s))) / far;   // 0 at F/J .. 1 at the far corner
 
-  const grow = { case: EXTRUDE_AT };
-  layers.forEach((l, n) => { grow[l] = EXTRUDE_AT + LAYER_EVERY * (n + 1); });
-  const firstSwitch = EXTRUDE_AT + LAYER_EVERY * (nl + 1);
+  const grow = { case: EXTRUDE_AT }, subs = new Map();
+  let t = EXTRUDE_AT;
+  for (const l of layers) {
+    t += LAYER_EVERY;
+    grow[l] = t;
+    const mine = (parts.subs ?? []).filter((p) => p.parent === l);
+    if (mine.length) {                                      // a board populated on the spot: traces, rows, chip
+      let at = t + EXTRUDE * 0.7;
+      for (const p of mine) {
+        if (p.kind === "traces") {
+          subs.set(p.label, at);
+          at += TRACE_SWEEP * 0.45;
+        } else if (p.kind === "row") {
+          subs.set(p.label, at);
+          at += ROW_EVERY;
+        } else {
+          subs.set(p.label, at + 0.1);
+          at += 0.1 + PLACE;
+        }
+      }
+      t = at - LAYER_EVERY * 0.4;
+    }
+  }
+  const firstSwitch = t + LAYER_EVERY;
   const switches = new Map((parts.switches ?? []).map((s) => [s.index, s]));
   const growSwitch = new Map([...switches].map(([i, s]) => [i, firstSwitch + WAVE * reach(s.pivotMm) + jitter(i)]));
   const firstCap = firstSwitch + WAVE * 0.55;
@@ -72,7 +105,7 @@ export function schedule(parts) {
 
   const holdFrom = grown, assemble = grown + HOLD;
   const land = {};
-  let t = assemble;
+  t = assemble;
   for (const l of layers) {                                 // the layers, bottom first
     t += fallTime(lift[l]);
     land[l] = t;
@@ -91,7 +124,10 @@ export function schedule(parts) {
   const spaces = keys.filter((k) => k.w >= 4).map((k) => k.index);
   const last = landKey.size ? Math.max(...landKey.values()) : capFrom;
   spaces.forEach((i, n) => landKey.set(i, last + 0.16 + 0.08 * n));
-  const built = (landKey.size ? Math.max(...landKey.values()) : capFrom) + SETTLE;
+  let built = (landKey.size ? Math.max(...landKey.values()) : capFrom) + SETTLE;
+  const power = built + 0.15;                               // the power-on scan, left to right
+  const scanKey = new Map(keys.map((k) => [k.index, power + SCAN * Math.min(Math.max(k.pivotMm[0] / W, 0), 1)]));
+  built = power + SCAN + 0.2;
 
   const typed = [];
   const byLetter = new Map();
@@ -106,18 +142,35 @@ export function schedule(parts) {
       t += TYPE_EVERY;
     }
   }
-  const done = (typed.length ? typed[typed.length - 1][1] + TYPE_DOWN + TYPE_HOLD + TYPE_UP : built) + 0.15;
+  let done = (typed.length ? typed[typed.length - 1][1] + TYPE_DOWN + TYPE_HOLD + TYPE_UP : built) + 0.15;
+  let texture = null;
+  if (parts.skins?.length) {                                // the photo laid on, left to right, behind a second light
+    texture = done + 0.2;
+    done = texture + SKIN_SWEEP + POP + 0.3;
+  }
 
   const beats = [{ part: "plan", at: PLAN[0] }, { part: "case", at: grow.case }];
-  for (const l of layers) beats.push({ part: l, at: grow[l] });
+  for (const l of layers) {
+    beats.push({ part: l, at: grow[l] });
+    for (const p of parts.subs ?? []) {
+      if (p.parent === l && (p.kind === "traces" || p.kind === "controller")) beats.push({ part: p.kind, at: subs.get(p.label) });
+      else if (p.parent === l && p.kind === "row" && p.row === 0) {
+        beats.push({ part: "components", at: subs.get(p.label), count: parts.subs.filter((q) => q.kind === "row").length });
+      }
+    }
+  }
   if (switches.size) beats.push({ part: "switches", at: firstSwitch, count: switches.size });
   if (parts.stabs?.length) beats.push({ part: "stabs", at: firstSwitch + 0.12, count: parts.stabs.length });
   beats.push({ part: "keys", at: firstCap, count: keys.length });
   beats.push({ part: "anatomy", at: holdFrom });
   beats.push({ part: "assemble", at: assemble });
+  beats.push({ part: "power", at: power });
   if (typed.length) beats.push({ part: "type", at: built + TYPE_GAP });
+  if (texture !== null) beats.push({ part: "texture", at: texture });
   beats.push({ part: "done", at: done });
-  return { lift, grow, growSwitch, growKey, hold: [holdFrom, assemble], land, landSwitch, landStab,
+  beats.sort((a, b) => a.at - b.at);
+  const skin = new Map(texture !== null ? (parts.skins ?? []).map((p) => [p.label, texture + SKIN_SWEEP * p.at]) : []);
+  return { lift, grow, subs, power, texture, skin, scanKey, growSwitch, growKey, hold: [holdFrom, assemble], land, landSwitch, landStab,
     landKey, typed, built, beats, duration: done };
 }
 
@@ -157,6 +210,37 @@ export function press(t, typed) {
     }
   }
   return depth;
+}
+
+// How far the traces are printed (0..1) at time t, from the left.
+export const sweep = (t, start) => smooth((t - start) / TRACE_SWEEP);
+
+// A row of small parts appearing: from nothing to a little past full size and back.
+export function pop(t, start) {
+  const f = (t - start) / POP;
+  if (f <= 0) return 0.0;
+  if (f >= 1) return 1.0;
+  return easeOut(f) * (1 + 0.25 * Math.sin(f * Math.PI));
+}
+
+// A part set down from height (mm) onto its place.
+export const placed = (t, start, height = 18.0) => drop(t, start + PLACE, height, 0.2);
+
+// A key's small lift (mm) as the power-on light passes under it.
+export function bump(t, at) {
+  const f = (t - at) / 0.22;
+  return 0 < f && f < 1 ? BUMP_MM * Math.sin(f * Math.PI) : 0.0;
+}
+
+// The light's place across the board (mm from the left), or null when it is off: the power-on
+// sweep, and again as the photo is laid on.
+export function scanX(t, power, width, texture = null) {
+  for (const [start, span] of [[power, SCAN], [texture, SKIN_SWEEP]]) {
+    if (start === null) continue;
+    const f = (t - start) / span;
+    if (-0.05 <= f && f <= 1.05) return -0.1 * width + 1.2 * width * Math.min(Math.max(f, 0), 1);
+  }
+  return null;
 }
 
 // A contact frame's scale (0 hidden) at time t: out from the key, then gone.

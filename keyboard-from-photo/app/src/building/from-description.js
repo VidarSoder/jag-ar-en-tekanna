@@ -3,15 +3,125 @@
 // for the hand-made references and for the reading model's output alike, so a description alone
 // builds the same keyboard, legends, colours, internals and animation.
 //
-//   const ref = toRef(description);
+//   const ref = toRef(description, library);   // library: description/layouts' layouts, legends, products
 //
-// What it reads, all keyboard/1 fields: keys[] (place and size in u, legend with its layout and
-// worn, role and colour, state, pressed), keycaps.profile / profileGeometry, keycaps.colourway,
-// case.heightMm, case.bezelMm, case.cornerRadiusMm, case.keySinkMm, case.colour, case.finish and
-// internals. Where a field is missing the defaults below are used.
+// What it reads, all keyboard/1 fields: keys[] (or layout.ref and its patch entries: expand),
+// keycaps.profile / profileGeometry, keycaps.colourway, case.heightMm, case.bezelMm,
+// case.cornerRadiusMm, case.keySinkMm, case.colour, case.finish, case.decals, features.controls
+// and internals. Where a field is missing the defaults below are used.
+
+import { cos, radians, sin } from "./python-numbers.js";
 
 export const PITCH = 19.05;
 export const DEFAULTS = { heightMm: { front: 18.0, back: 26.0 }, bezelMm: 8.0, cornerRadiusMm: 7.0, keySinkMm: 3.0, legend: "#e6e6e6" };
+
+// The standard layout a form implies when a description names none (form.size, layout.standard).
+const BY_FORM = { "100|ansi": "qmk:fullsize_ansi", "100|iso": "qmk:fullsize_iso", "full-plus|ansi": "qmk:fullsize_ansi",
+  "full-plus|iso": "qmk:fullsize_iso", "96|ansi": "qmk:fullsize_ansi", "96|iso": "qmk:fullsize_iso",
+  "tkl|ansi": "qmk:tkl_ansi", "tkl|iso": "qmk:tkl_iso", "75|ansi": "qmk:75_ansi", "75|iso": "qmk:75_iso",
+  "65|ansi": "qmk:65_ansi", "65|iso": "qmk:65_iso", "60|ansi": "qmk:60_ansi", "60|iso": "qmk:60_iso",
+  "60|hhkb": "qmk:60_hhkb", "40|ansi": "qmk:ortho_4x12", "40|ortholinear": "qmk:ortho_4x12" };
+
+// A description the builder cannot make a keyboard from, and why (in plain words).
+export class BuildError extends Error {}
+
+const copy = (o) => JSON.parse(JSON.stringify(o));
+const has = (o, k) => o != null && Object.hasOwn(o, k);
+
+export function language(kb, legends) {
+  let lang = kb.keycaps?.legends?.language || "en-US";
+  lang = legends.aliases[lang] ?? lang;
+  if (!has(legends.byLanguage, lang)) lang = legends.aliases[lang.split("-")[0]] ?? "en-US";
+  return lang;
+}
+
+// The description with its full key array: its own keys when complete; else its layout.ref (or the
+// standard layout its form implies) with the legends of its language, and its patch entries
+// applied. Returns [description, where the keys came from].
+export function expand(kb, { layouts, legends, products }) {
+  const keys = kb.keys || [];
+  if (keys.length && (kb.keysMode ?? "complete") === "complete") {
+    if (keys.some((k) => !("x" in k) || !("y" in k))) {
+      throw new BuildError("some keys have no place on the key grid (x, y): devices placed by pose alone are not built yet");
+    }
+    return [kb, "keys"];
+  }
+  let layout = kb.layout || {};
+  let ref = layout.ref;
+  let origin = ref;
+  if (ref != null && products && has(products, ref)) {        // a product's own keys and the legends its caps print
+    const product = products[ref];
+    const base = copy(product.keys);
+    if (!layout.pitchMm) layout = { ...layout, pitchMm: { x: product.pitchMm, y: product.pitchYMm ?? product.pitchMm } };
+    const features = kb.features || {};
+    if (product.controls?.length && !features.controls?.length) {   // its knobs and rollers off the key grid
+      kb = { ...kb, features: { ...features, controls: product.controls.map(({ source, ...c }) => c) } };
+    }
+    return [patched({ ...kb, layout }, base, keys), ref];
+  }
+  if (ref == null || !has(layouts, ref)) {
+    const form = kb.form || {};
+    const std = String(ref).includes("hhkb") ? "hhkb" : form.arrangement === "ortholinear" ? "ortholinear" : layout.standard ?? "ansi";
+    ref = BY_FORM[`${form.size}|${std}`] || BY_FORM[`${form.size}|ansi`];
+    if (!ref) {
+      throw new BuildError(`no key array: the layout ${origin || "is not named"} is not in the library and the form `
+        + `(${form.size}, ${form.arrangement}) implies no standard one`);
+    }
+    origin = `${ref} (assumed from the form)`;
+  }
+  const lang = language(kb, legends);
+  const table = legends.byLanguage[lang], names = legends.names;
+  const base = [];
+  for (const key of copy(layouts[ref])) {
+    const legend = table[key.iso ?? ""] || (has(names, key.id) ? { main: names[key.id] } : null);
+    if (legend && (legend.main || Object.keys(legend).length > 1)) key.legend = { ...legend };
+    base.push(key);
+  }
+  return [patched(kb, base, keys), origin];
+}
+
+function same(a, b) {
+  if (a === b) return true;
+  if (typeof a !== "object" || typeof b !== "object" || a === null || b === null || Array.isArray(a) !== Array.isArray(b)) return false;
+  const ka = Object.keys(a), kb = Object.keys(b);
+  return ka.length === kb.length && ka.every((k) => has(b, k) && same(a[k], b[k]));
+}
+
+// The full key array `base` with the description's patch entries applied.
+function patched(kb, base, keys) {
+  for (const entry of kb.keysMode === "patch" ? keys : []) {
+    const m = match(base, entry);
+    if (m != null && entry.remove) base.splice(base.findIndex((k) => same(k, m)), 1);   // list.remove: the first equal one
+    else if (m != null) {
+      for (const [f, v] of Object.entries(entry)) {
+        if (f === "at" || f === "remove") continue;
+        m[f] = f === "legend" && v && typeof v === "object" && !Array.isArray(v) ? { ...(m[f] ?? {}), ...v } : v;
+      }
+    } else if (!entry.remove && "x" in entry && "y" in entry) {
+      base.push(Object.fromEntries(Object.entries(entry).filter(([f]) => f !== "at" && f !== "remove")));
+    }
+  }
+  return { ...kb, keys: base, keysMode: "complete" };
+}
+
+function match(keys, entry) {
+  for (const f of ["iso", "id"]) {
+    if (entry[f]) {
+      const hit = keys.find((k) => k[f] === entry[f]);
+      if (hit !== undefined) return hit;
+    }
+  }
+  const main = ((entry.legend || {}).main || "").toLowerCase();
+  if (main && !keys.some((k) => k.iso)) {                    // a product layout has no ISO positions: by what the cap says
+    const hit = keys.find((k) => ((k.legend || {}).main || "").toLowerCase() === main);
+    if (hit !== undefined) return hit;
+  }
+  if (entry.at?.length) {
+    const [px, py] = entry.at;
+    return keys.find((k) => keyRects(k).some(([x, y, w, h]) => x <= px && px <= x + w && y <= py && py <= y + h)) ?? null;
+  }
+  return null;
+}
 
 // keyboard/1's colourway fallback (key.role): these groups use the modifier colours when the set
 // has none of their own, and modifier and accent use alpha's.
@@ -34,24 +144,95 @@ export function keyColours(kb, key) {
   return [pick("cap") || "#e8e8e8", pick("legend") || DEFAULTS.legend];
 }
 
-// A key's slots on the grid (u): one, or two for an ISO Enter or other stepped key.
+// A key's slots on the grid (u): one, or two for an ISO Enter or other stepped key (KLE's defaults).
 export function keyRects(key) {
-  const rects = [[key.x, key.y, key.w ?? 1, key.h ?? 1]];
-  if ("x2" in key) rects.push([key.x + key.x2, key.y + key.y2, key.w2, key.h2]);
+  const w = key.w ?? 1, h = key.h ?? 1;
+  const rects = [[key.x, key.y, w, h]];
+  if (["x2", "y2", "w2", "h2"].some((f) => f in key)) rects.push([key.x + (key.x2 ?? 0), key.y + (key.y2 ?? 0), key.w2 ?? w, key.h2 ?? h]);
   return rects;
 }
 
-// The key grid's bounds (u): left, top, right, bottom.
-export function keyGrid(keys) {
-  const rects = keys.flatMap(keyRects);
-  return [Math.min(...rects.map((r) => r[0])), Math.min(...rects.map((r) => r[1])),
-    Math.max(...rects.map((r) => r[0] + r[2])), Math.max(...rects.map((r) => r[1] + r[3]))];
+// A key's rotation (KLE's: r degrees clockwise on the layout, round rx, ry in u), or null.
+export function keyTurn(key) {
+  const r = key.r || 0;
+  return r ? [r, key.rx ?? 0, key.ry ?? 0] : null;
 }
 
-// The builder's input from a keyboard/1 description.
-export function toRef(kb, pitch = PITCH) {
+// Points in u, rotated as the key is (KLE: clockwise on the layout, y down).
+export function turned(points, turn) {
+  if (!turn) return points;
+  const [r, rx, ry] = turn;
+  const a = radians(r);
+  return points.map(([x, y]) => [rx + (x - rx) * cos(a) - (y - ry) * sin(a), ry + (x - rx) * sin(a) + (y - ry) * cos(a)]);
+}
+
+// Each of a key's rectangles as its four corners in u, rotated as the key is.
+export const keyCorners = (key) => keyRects(key).map(([x, y, w, h]) => turned([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], keyTurn(key)));
+
+// The keys in groups that sit together: a split board's halves, a keypad apart from its board.
+// Keys within `gap` u of each other (their bounding boxes) are one body; a board said to be split
+// whose halves come that close is cut in two at the widest gap across; one said to be one piece
+// (whole) is one body however far its blocks stand apart.
+export function bodies(keys, { gap = 0.8, split = false, whole = false } = {}) {
+  if (whole) return [keys.map((_, i) => i)];
+  const boxes = keys.map((k) => {
+    const pts = keyCorners(k).flat();
+    return [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];
+  });
+  const parent = keys.map((_, i) => i);
+  const root = (i) => {
+    while (parent[i] !== i) {
+      parent[i] = parent[parent[i]];
+      i = parent[i];
+    }
+    return i;
+  };
+  boxes.forEach((a, i) => {
+    for (let j = i + 1; j < boxes.length; j++) {
+      const b = boxes[j];
+      if (a[0] - gap <= b[2] && b[0] - gap <= a[2] && a[1] - gap <= b[3] && b[1] - gap <= a[3]) parent[root(i)] = root(j);
+    }
+  });
+  const groups = new Map();
+  keys.forEach((_, i) => {
+    const r = root(i);
+    if (!groups.has(r)) groups.set(r, []);
+    groups.get(r).push(i);
+  });
+  if (split && groups.size === 1 && keys.length > 1) {
+    const mid = boxes.map((a, i) => [(a[0] + a[2]) / 2, i]).sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    let cut = 1;
+    for (let n = 2; n < mid.length; n++) if (mid[n][0] - mid[n - 1][0] > mid[cut][0] - mid[cut - 1][0]) cut = n;
+    const byIndex = (a, b) => a - b;
+    return [mid.slice(0, cut).map((m) => m[1]).sort(byIndex), mid.slice(cut).map((m) => m[1]).sort(byIndex)];
+  }
+  const left = (g) => Math.min(...g.map((i) => boxes[i][0]));
+  return [...groups.values()].sort((a, b) => left(a) - left(b));
+}
+
+// The key grid's bounds (u): left, top, right, bottom (rotated keys by their corners).
+export function keyGrid(keys) {
+  const pts = keys.flatMap((k) => keyCorners(k).flat());
+  return [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];
+}
+
+// The controls off the key grid that the builder draws (knobs, dials, rollers, wheels, buttons).
+const DRAWN = ["knob", "dial", "roller", "scroll-wheel", "button"];
+export const controlsOf = (kb) => (kb.features?.controls || []).filter((c) => DRAWN.includes(c.kind) && "x" in c && "y" in c);
+
+// The builder's input from a keyboard/1 description (its key array expanded first). The key pitch:
+// as given, else the layout's, else 19.05 mm. (A photo and its camera, for decals and the photo's
+// print on special caps, are not used in the browser yet.)
+export function toRef(description, library, { pitch = null } = {}) {
+  const [kb, origin] = expand(description, library);
+  pitch = pitch || kb.layout?.pitchMm?.x || PITCH;
   const c = kb.case ?? {};
-  const [gx0, gy0, gx1, gy1] = keyGrid(kb.keys);
+  let [gx0, gy0, gx1, gy1] = keyGrid(kb.keys);
+  for (const ctl of controlsOf(kb)) {                          // the case reaches round its controls too
+    const rx = (ctl.w || (ctl.diameterMm || 18.0) / pitch) / 2;
+    const ry = (ctl.h || (ctl.diameterMm || 18.0) / pitch) / 2;
+    [gx0, gy0, gx1, gy1] = [Math.min(gx0, ctl.x - rx), Math.min(gy0, ctl.y - ry), Math.max(gx1, ctl.x + rx), Math.max(gy1, ctl.y + ry)];
+  }
   const bezel = {};
   for (const side of ["left", "top", "right", "bottom"]) bezel[side] = (c.bezelMm || {})[side] ?? DEFAULTS.bezelMm;
   const height = { ...DEFAULTS.heightMm };
@@ -74,5 +255,8 @@ export function toRef(kb, pitch = PITCH) {
     },
     legendColour: alpha.legend || DEFAULTS.legend,
     legendDrawing: drawing,
+    keysFrom: origin,
+    photo: null,
+    camera: null,
   };
 }

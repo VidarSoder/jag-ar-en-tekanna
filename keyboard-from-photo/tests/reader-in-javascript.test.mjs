@@ -1,0 +1,77 @@
+// The reader in the browser (app/src/reading/) reads as PyTorch does: on a fixed input the network's
+// names pick the same, its logits within 0.1 (float16 weights), its colours within 0.005 and its
+// corners within 0.01 (tests/fixtures/reader-reference.json, written by
+// training/reader/export-js.py); the photo is shrunk exactly as Pillow does it; describe() turns a
+// reading into the same keyboard/1 description as read-photo.py; and those descriptions, read
+// from gold photos, build (tests/fixtures/reader-gold.json). Whether the page's reading of a real
+// photo matches Python's is checked in a browser (docs/handoff.md): Node decodes no JPEG.
+//
+//   node --test keyboard-from-photo/tests/
+
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { buildKeyboard, makeKit } from "../app/src/building/build-keyboard.js";
+import { readGlb } from "../app/src/building/merge-setting.js";
+import { describe } from "../app/src/reading/describe.js";
+import { createReaderNet, modelWeights, pillowBilinear } from "../app/src/reading/reader-net.js";
+
+const PART = join(dirname(fileURLToPath(import.meta.url)), "..");
+const json = (path) => JSON.parse(readFileSync(path, "utf8"));
+const MODEL = join(PART, "app", "models", "reader");
+const graph = json(join(MODEL, "model.json"));
+const bin = readFileSync(join(MODEL, "model.bin"));
+const net = createReaderNet(graph, modelWeights(graph, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.length)));
+const reference = json(join(PART, "tests", "fixtures", "reader-reference.json"));
+const gold = json(join(PART, "tests", "fixtures", "reader-gold.json"));
+const floats = (b64) => new Float32Array(Uint8Array.from(Buffer.from(b64, "base64")).buffer);
+
+test("the network gives PyTorch's answer", () => {
+  assert.equal(graph.run, reference.run);
+  const [c, h, w] = reference.shape;
+  const out = net.forward(floats(reference.input), h, w);
+  assert.equal(c, 3);
+  for (const [head, b64] of Object.entries(reference.names)) {
+    const want = floats(b64), got = out.names[head];
+    assert.equal(got.length, want.length, `${head}: ${got.length} names, PyTorch ${want.length}`);
+    const best = (a) => a.reduce((b, v, i) => (v > a[b] ? i : b), 0);
+    assert.equal(best(got), best(want), `${head}: picks another name`);
+    const worst = Math.max(...want.map((v, i) => Math.abs(v - got[i])));
+    assert.ok(worst < 0.1, `${head}: logits off by ${worst}`);
+  }
+  const colours = floats(reference.colours), corners = floats(reference.corners);
+  out.colours.flat().forEach((v, i) => assert.ok(Math.abs(v - colours[i]) < 0.005, `colour ${i}: ${v} vs ${colours[i]}`));
+  out.corners.flat().forEach((v, i) => assert.ok(Math.abs(v - corners[i]) < 0.01, `corner ${i}: ${v} vs ${corners[i]}`));
+});
+
+test("the photo is shrunk exactly as Pillow shrinks it", () => {
+  const { from: [W, H], to: [w, h], sha256 } = reference.resize;
+  const data = new Uint8ClampedArray(W * H * 4);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      for (let c = 0; c < 3; c++) data[(y * W + x) * 4 + c] = (x * 7 + y * 13 + c * 50 + ((x * y) % 31)) % 256;
+      data[(y * W + x) * 4 + 3] = 255;
+    }
+  }
+  const small = pillowBilinear({ width: W, height: H, data }, w, h);
+  assert.equal(createHash("sha256").update(small).digest("hex"), sha256);
+});
+
+test("a reading becomes read-photo.py's description", () => {
+  for (const r of gold.readings) assert.deepEqual(describe(r.picked, r.colours, graph.mechanism, gold.run), r.description, r.photo);
+});
+
+test("what the reader reads from gold photos builds", async () => {
+  const L = join(PART, "description", "layouts");
+  const kit = await makeKit({ profiles: json(join(PART, "description", "keycap-profiles.json")), mechanisms: json(join(PART, "description", "mechanisms.json")),
+    layouts: json(join(L, "layouts.json")), legends: json(join(L, "legends.json")), products: json(join(L, "products.json")) });
+  for (const r of gold.readings) {
+    const [gltf] = readGlb(await buildKeyboard(r.description, kit));
+    const keys = gltf.nodes.filter((n) => n.name?.startsWith("key-")).length;
+    assert.ok(keys > 40, `${r.photo}: ${keys} keys`);
+    assert.equal(gltf.scenes[0].extras.assembly.internals, r.picked.build, r.photo);
+  }
+});

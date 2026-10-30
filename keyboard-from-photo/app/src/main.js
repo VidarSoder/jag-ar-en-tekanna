@@ -2,18 +2,21 @@
 // photo large and scanned, the keyboard's outline and then every key traced on it, the verdict
 // stamped), then the photo docks in the corner and the keyboard builds itself in 3D, part by part
 // (the reference model's "build" animation). The examples are the 3D gold (eval/references/):
-// read and built by hand, since the reading of one's own photos is still being trained. One's
-// own photo is shown and scanned, then the page says so, honestly; it never leaves the browser.
+// read and built by hand. One's own photo is read in the browser by the trained reader
+// (reading/: training/runs/<run>, exported by training/reader/export-js.py), its reading built
+// in the browser too, and shown the same way; where the reader fails, the standard keyboard is
+// built instead and the page says so. The photo never leaves the browser.
 //
 // The stage, its classes and its flight of the photo are the shared ones (web-shell's stage.css,
 // as SeeKopp's main.js drives them). The 3D view is model-viewer for now, until the shared viewer
 // (web-shell) takes over with a keyboard material and the build as a shader hook.
 //
-// A keyboard/1 description (what the reading model will output) is built here, in the browser,
-// by the Python builder's twin (building/build-keyboard.js) and shown as the examples are
-// (fromDescription); the examples keep their prebuilt GLBs.
+// A keyboard/1 description (what the reader outputs) is built here, in the browser, by the Python
+// builder's twin (building/build-keyboard.js) and shown as the examples are; the examples keep
+// their prebuilt GLBs.
 
 import { buildKeyboard, loadKit } from "./building/build-keyboard.js";
+import { readInBrowser } from "./reading/reader-client.js";
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -107,13 +110,15 @@ async function fromDescription(description, photo = null) {
   await loaded;
   if (stale()) return;
   const id = String(description.id ?? "tangentbord").replace(/[^\w-]+/g, "-");
-  current = { id, name: description.name ?? "", keys: description.keys.length, build: model.build, footprintMm: model.footprintMm };
+  current = { id, name: description.name ?? "", keys: keyCount(model), build: model.build, footprintMm: model.footprintMm };
   mv.pause();
   mv.currentTime = 0;
   reveal();
 }
-// Until the reading model runs on the page, a description can be handed in from the console.
+// A description can be handed in from the console, to see what any keyboard/1 description builds.
 window.buildFromDescription = (description) => run(() => fromDescription(description));
+// The keys a built keyboard has, from its build's beats.
+const keyCount = (model) => model.build.beats.find((b) => b.part === "keys")?.count ?? 0;
 
 // A built keyboard, from its GLB's bytes. Everything the page needs to show it and narrate its
 // build comes from the file itself (the scene's extras.assembly, written by glb.py): the beats,
@@ -139,7 +144,7 @@ function reveal() {
   $("stamp").classList.remove("show");
   play();
   $("speed").textContent = num(current.keys);
-  $("spec-text").textContent = current.standard ? "tangenter i vårt standardtangentbord – ditt foto läses inte än"
+  $("spec-text").textContent = current.standard ? "tangenter i vårt standardtangentbord – ditt foto gick inte att läsa"
     : current.read ? "tangenter, lästa från ditt foto (provläsning)" : "tangenter, var och en på sin plats";
   $("spec").classList.add("on");
   setActions("ready");
@@ -310,30 +315,44 @@ async function fromPhoto(file) {
   }
   if (stale()) return;
   showPhotoOnStage(bitmap);
-  // On this machine, the trained reader reads the photo (training/reader/serve-reading.py) and the
-  // builder builds what it read; elsewhere, or with the reader not running, the standard keyboard.
-  const read = readPhoto(file);
-  const bytes = read.then((r) => r?.bytes ?? fetch("standard/model.glb").then((s) => s.arrayBuffer()));
+  // The reader reads the photo in a worker (the model is fetched on the first photo), the builder
+  // builds what it read; if either fails, the standard keyboard (publishing/make-standard.py).
+  const read = readInBrowser(file).catch((err) => { console.warn("reading failed:", err); return null; });
   await sweep("read", reduced ? 200 : 1400, stale);
   if (stale()) return;
-  // Without the reader, the page builds the standard keyboard (publishing/make-standard.py), the same
-  // build any read keyboard gets, and says so.
+  const reading = await creep("keys", read, stale);
+  if (stale()) return;
+  let bytes = null, readBuilt = false;
+  if (reading) {
+    console.info("read:", reading.reading, `(${reading.backend}, ${reading.ms} ms)`);   // the names and how sure, for whoever tries it
+    frame.classList.add("traced");
+    traceOnPhoto({ outline: reading.reading.corners, keys: [] });
+    progress("build", 0);
+    await new Promise(requestAnimationFrame);              // the status shows before the build starts
+    try {
+      bytes = (await buildKeyboard(reading.description, await loadKit())).buffer;
+      readBuilt = true;
+    } catch (err) {
+      console.warn("building the reading failed:", err);
+    }
+    if (stale()) return;
+  }
   let model;
   try {
+    bytes ??= await fetch("standard/model.glb").then((r) => r.arrayBuffer());
     const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
-    model = showModel(await bytes);
+    model = showModel(bytes);
     progress("build", 0);
     await loaded;
   } catch {
     $("status").classList.remove("on");
-    notice("Egna foton kan SeeTangent inte läsa än", "Vi tränar läsningen just nu. Testa ett av exemplen nedanför så länge.");
+    notice("Fotot gick inte att bygga", "Något gick fel när tangentbordet skulle byggas. Testa ett annat foto eller ett av exemplen nedanför.");
     setActions("ready-photo");
     return;
   }
   if (stale()) return;
-  const reading = await read;
-  current = reading
-    ? { id: "read", read: true, name: "Ditt tangentbord", keys: reading.keys, build: model.build, footprintMm: model.footprintMm }
+  current = readBuilt
+    ? { id: "mitt-tangentbord", read: true, name: "Ditt tangentbord", keys: keyCount(model), build: model.build, footprintMm: model.footprintMm }
     : { id: "standard", standard: true, name: "Standardtangentbord", keys: STANDARD_KEYS, build: model.build,
         footprintMm: model.footprintMm, description: "standard/description.json" };
   mv.pause();
@@ -341,21 +360,20 @@ async function fromPhoto(file) {
   reveal();
 }
 const STANDARD_KEYS = 88;                                  // description/standard/standard-keyboard.json: a TKL ISO
-const READER = "http://127.0.0.1:4822/read";
 
-// The photo read by the local reader: the built keyboard and what was read, or null when the page is
-// not on this machine or the reader is not running (it is tried once per photo, 60 s at most).
-async function readPhoto(file) {
-  if (!["localhost", "127.0.0.1"].includes(location.hostname)) return null;
-  try {
-    const r = await fetch(READER, { method: "POST", body: file, signal: AbortSignal.timeout(60000) });
-    if (!r.ok) return null;
-    const reading = JSON.parse(decodeURIComponent(r.headers.get("X-Reading") ?? "{}"));
-    console.info("read:", reading);                        // the names and how sure, for whoever tries it
-    return { ...reading, bytes: await r.arrayBuffer() };
-  } catch {
-    return null;
+// A stage's progress while waiting on something of unknown length: it creeps toward the end (half
+// way in about two seconds) and runs out when the work is done. Resolves to the work's result.
+async function creep(stageName, work, stale) {
+  let done = false, result;
+  work.then((r) => { done = true; result = r; });
+  const start = performance.now();
+  while (!done) {
+    if (stale()) return null;
+    progress(stageName, 1 - Math.exp(-(performance.now() - start) / 2800));
+    await new Promise(requestAnimationFrame);
   }
+  progress(stageName, 1);
+  return result;
 }
 
 function begin() {

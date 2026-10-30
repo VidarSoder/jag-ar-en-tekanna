@@ -8,22 +8,30 @@
 //   const bytes = toGlb(built, { caseColour, caseFinish, atlasPng });   // built: model.js build()
 //
 // One difference from the Python file, both valid: a SCALAR accessor's min and max are arrays
-// ([0.0]), as glTF asks, where numpy writes plain numbers.
+// ([0.0]), as glTF asks, where numpy writes plain numbers. The photo's print on special caps
+// (material "photo", beat "texture") needs the photo and its camera: not in the browser yet.
 
 import * as assembly from "./assembly.js";
-import { radians, roundHalfEven, pyRound } from "./python-numbers.js";
+import { cos, npMean, pyRound, radians, roundHalfEven } from "./python-numbers.js";
 import { roundedRect } from "./shapes.js";
 
 const FINISH = { matte: 0.75, satin: 0.5, glossy: 0.2, anodised: 0.45 };
 
 // What the inside is made of (colour, metallic, roughness, opacity).
-export const INTERNALS = { "int:pcb": ["#1d4430", 0.0, 0.55, 1.0], "int:plate": ["#8a9097", 1.0, 0.38, 1.0],
+export const INTERNALS = { knob: ["#b4b8be", 1.0, 0.32, 1.0], "knob-mark": ["#f2f2f2", 0.0, 0.5, 1.0],   // an aluminium knob, its pointer
+  "int:copper": ["#c8963e", 1.0, 0.32, 1.0], "int:hole": ["#0b0c0d", 0.0, 0.8, 1.0],
+  "int:chip": ["#151517", 0.0, 0.42, 1.0], "int:solder": ["#c2c6cb", 1.0, 0.3, 1.0],
+  "int:pin": ["#d8b25c", 1.0, 0.28, 1.0], "int:usb": ["#b9bdc2", 1.0, 0.25, 1.0],
+  "int:pet": ["#e6edf2", 0.0, 0.25, 0.55], "int:spacer": ["#d5dce2", 0.0, 0.35, 0.45],
+  "int:silver": ["#c9ced4", 1.0, 0.35, 1.0], "int:led": ["#7ee08a", 0.0, 0.3, 1.0],
+  "int:pcb": ["#1d4430", 0.0, 0.55, 1.0], "int:plate": ["#8a9097", 1.0, 0.38, 1.0],
   "int:housing": ["#232428", 0.0, 0.45, 1.0], "int:stem": ["#c42630", 0.0, 0.5, 1.0],
   "int:membrane": ["#dfe8ee", 0.0, 0.3, 0.6], "int:dome": ["#8a939b", 0.0, 0.6, 0.9],
   "int:backplate": ["#9aa1a8", 1.0, 0.42, 1.0], "int:stab": ["#ededed", 0.0, 0.45, 1.0],
   "int:wire": ["#c3c7cc", 1.0, 0.3, 1.0], "int:scissor": ["#f2f2f2", 0.0, 0.5, 1.0] };
 const INK_RGBA = { "ink-dark": [[0.006, 0.007, 0.009], 0.78], "ink-light": [[0.55, 0.6, 0.68], 0.42] };
-const LINE_RGB = { "fx-plan": [0.0, 0.55, 1.0], "fx-flash": [0.35, 0.95, 1.0] };     // linear
+const LINE_RGB = { "fx-plan": [0.0, 0.55, 1.0], "fx-flash": [0.35, 0.95, 1.0],    // linear
+  "line:copper": [0.85, 0.45, 0.12], "line:silver": [0.62, 0.66, 0.7] };
 
 const srgbToLinear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -142,12 +150,12 @@ export function featureEdges(P, sel, angleDeg = 38.0) {
       faces.get(edge)[2].push(j);
     }
   });
-  const cos = Math.cos(radians(angleDeg));
+  const limit = cos(radians(angleDeg));
   const out = [];
   for (const [u, v, ts] of faces.values()) {
     if (ts.length === 2) {
       const [p, q] = [normals[ts[0]], normals[ts[1]]];
-      if (p[0] * q[0] + p[1] * q[1] + p[2] * q[2] >= cos) continue;
+      if (p[0] * q[0] + p[1] * q[1] + p[2] * q[2] >= limit) continue;
     }
     out.push([keys[u].map((x) => x * 0.01), keys[v].map((x) => x * 0.01)]);
   }
@@ -184,8 +192,8 @@ export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", met
   const texturedOk = atlasPng !== null;
   const materials = [];
   for (const name of names) {
-    if (INTERNALS[name]) {
-      const [colour, metallic, rough, alpha] = INTERNALS[name];
+    if (INTERNALS[name] || name.startsWith("int:#")) {      // a colour the description gives: plastic
+      const [colour, metallic, rough, alpha] = INTERNALS[name] ?? [name.slice(4), 0.0, 0.45, 1.0];
       const m = { name, pbrMetallicRoughness: { baseColorFactor: [...hexRgb(colour).map(srgbToLinear), alpha], metallicFactor: metallic, roughnessFactor: rough } };
       if (alpha < 1) Object.assign(m, { alphaMode: "BLEND", doubleSided: true });
       materials.push(m);
@@ -195,7 +203,12 @@ export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", met
     const colour = shell ? caseColour : name.startsWith("key:") ? name.split(":")[1] : "#ffffff";
     const rough = shell ? FINISH[caseFinish] ?? 0.6 : 0.55;
     const pbr = { baseColorFactor: [...hexRgb(colour).map(srgbToLinear), 1.0], metallicFactor: metal && shell ? 1.0 : 0.0, roughnessFactor: rough };
-    if (name === "keys" && texturedOk) pbr.baseColorTexture = { index: 0 };
+    if ((name === "keys" || name === "decal") && texturedOk) pbr.baseColorTexture = { index: 0 };
+    if (name === "decal") {                                  // print on the case, clear round it
+      Object.assign(pbr, { metallicFactor: 0.0, roughnessFactor: 0.6 });
+      materials.push({ name, alphaMode: "BLEND", pbrMetallicRoughness: pbr });
+      continue;
+    }
     materials.push({ name, pbrMetallicRoughness: pbr });
   }
   const gltf = { asset: { version: "2.0", generator: "keyboard-from-photo reference builder" }, scene: 0, materials };
@@ -208,7 +221,7 @@ export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", met
     materials.push({ name, alphaMode: "BLEND", pbrMetallicRoughness: { baseColorFactor: [...rgb, alpha], metallicFactor: 0.0, roughnessFactor: 1.0 } });
     ink[name] = materials.length - 1;
   }
-  const meshes = [], nodes = [], children = [], at = {};
+  const meshes = [], nodes = [], children = [], at = {}, pivots = {};
   const keys = new Map(parts.keys.map((k) => [k.index, k]));
   const byGroup = new Map();
   group.forEach((g, t) => { if (!byGroup.has(g)) byGroup.set(g, []); byGroup.get(g).push(t); });
@@ -218,23 +231,37 @@ export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", met
     const counts = new Map();
     for (const t of sel) counts.set(mats[t], (counts.get(mats[t]) ?? 0) + 1);
     let most = null;
-    for (const [n, c] of counts) if (most === null || c > counts.get(most)) most = n;
+    for (const n of [...counts.keys()].sort(byName)) if (most === null || counts.get(n) > counts.get(most)) most = n;   // ties break the same every run
     const base = materials[names.indexOf(most)].pbrMetallicRoughness.baseColorFactor;
     return 0.2126 * base[0] + 0.7152 * base[1] + 0.0722 * base[2];
   };
-  const part = (label, sel, pivot, extras = null) => {
+  const lineMat = (name) => {
+    if (!materials.some((m) => m.name === name)) {
+      materials.push({ name, pbrMetallicRoughness: { baseColorFactor: [...LINE_RGB[name], 1.0], metallicFactor: 0.0, roughnessFactor: 1.0 } });
+    }
+    return materials.findIndex((m) => m.name === name);
+  };
+  const textures = ["keys", "decal", "photo"];
+  const part = (label, sel, pivot, extras = null, parent = null) => {
     const own = [...new Set(sel.map((t) => mats[t]))].sort(byName);
-    const prims = own.map((n) => w.primitive(mesh, sel.filter((t) => mats[t] === n), names.indexOf(n), n === "keys" && texturedOk, pivot));
-    let segs = featureEdges(mesh.p, sel.filter((t) => mats[t] !== "deck"));   // the deck's own outline: its holes
+    const prims = own.map((n) => w.primitive(mesh, sel.filter((t) => mats[t] === n), names.indexOf(n), textures.includes(n) && texturedOk, pivot));
+    let segs = featureEdges(mesh.p, sel.filter((t) => mats[t] !== "deck" && mats[t] !== "decal"));   // the deck's outline: its holes
     const extra = (parts.ink ?? {})[label];
     if (extra?.length) segs = segs.concat(extra);
-    if (segs.length) prims.push(w.lines(segs, pivot, lum(label, sel) < 0.03 ? ink["ink-light"] : ink["ink-dark"]));
-    meshes.push({ name: label.replace(":", "-"), primitives: prims });
-    const node = { name: label.replace(":", "-"), mesh: meshes.length - 1, translation: toGl(pivot) };
+    for (const [matName, wires] of parts.lines?.get(label) ?? []) prims.push(w.lines(wires, pivot, lineMat(matName)));   // traces, printed circuits
+    if (segs.length && sel.length) prims.push(w.lines(segs, pivot, lum(label, sel) < 0.03 ? ink["ink-light"] : ink["ink-dark"]));
+    meshes.push({ name: label.replaceAll(":", "-"), primitives: prims });
+    const node = { name: label.replaceAll(":", "-"), mesh: meshes.length - 1, translation: toGl(pivot) };
     if (extras) node.extras = extras;
     nodes.push(node);
-    children.push(nodes.length - 1);
+    if (parent === null) children.push(nodes.length - 1);
+    else {                                                   // moves with its parent: placed relative to it
+      const a = toGl(pivot), b = toGl(pivots[parent]);
+      node.translation = [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+      (nodes[at[parent]].children ??= []).push(nodes.length - 1);
+    }
     at[label] = nodes.length - 1;
+    pivots[label] = pivot;
   };
   const footing = (sel) => {
     const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
@@ -254,6 +281,17 @@ export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", met
   for (const label of parts.layers) {
     const sel = selOf(label);
     part(label, sel, footing(sel), { growS: pyRound(S.grow[label], 4), landS: pyRound(S.land[label], 4) });
+    for (const sub of (parts.subs ?? []).filter((p) => p.parent === label)) {   // its parts placed on the spot
+      const own = selOf(sub.label);
+      let pivot;
+      if (own.length) pivot = footing(own);
+      else if (parts.lines?.get(sub.label)?.length) {        // lines only (the traces): from their left end
+        const pts = parts.lines.get(sub.label).flatMap(([, wires]) => wires.flat());
+        const lo = [0, 1, 2].map((a) => Math.min(...pts.map((p) => p[a]))), hi = [0, 1, 2].map((a) => Math.max(...pts.map((p) => p[a])));
+        pivot = [lo[0], (lo[1] + hi[1]) / 2, lo[2]];
+      } else continue;                                       // nothing to place (a one-key board has no traces)
+      part(sub.label, own, pivot, { placedS: pyRound(S.subs.get(sub.label), 4), kind: sub.kind }, label);
+    }
   }
   for (const [kind, grow, land] of [["stab", S.growSwitch, S.landStab], ["switch", S.growSwitch, S.landSwitch]]) {
     for (const i of [...land.keys()].sort((a, b) => a - b)) {
@@ -273,8 +311,9 @@ export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", met
   const liftMm = {};
   for (const [k, v] of Object.entries(S.lift)) liftMm[k] = pyRound(v, 2);
   gltf.scenes = [{ nodes: [nodes.length - 1], extras: { assembly: {
-    version: 4, order: "anatomy", internals: parts.internals ?? null, liftMm,
+    version: 5, order: "anatomy", internals: parts.internals ?? null, liftMm,
     footprintMm: { width: pyRound(W, 1), depth: pyRound(D, 1) },
+    anatomy: parts.anatomy ?? null,
     beats: S.beats.map((b) => ({ ...b, at: pyRound(b.at, 3) })),
     durationS: pyRound(S.duration, 3) } } }];
   gltf.nodes = nodes;
@@ -346,6 +385,23 @@ function effects(w, materials, meshes, nodes, children, parts) {
     children.push(nodes.length - 1);
     fx.frames.set(k.index, nodes.length - 1);
   }
+  // The power-on light: a bright strip with a soft halo, just over the caps' tops, swept across
+  // the board (the keys lift as it passes).
+  const band = new Float32Array([-0.5, 0, -0.5, 0.5, 0, -0.5, 0.5, 0, 0.5, -0.5, 0, -0.5, 0.5, 0, 0.5, -0.5, 0, 0.5]);
+  const over = parts.keys.length ? npMean(parts.keys.map((k) => k.pivotMm[2])) + 9.0 : 25.0;
+  fx.scanNodes = [];
+  for (const [name, rgba, strength] of [["fx-scan-halo", [0.2, 0.75, 1.0, 0.22], 1.5], ["fx-scan", [0.6, 0.97, 1.0, 0.95], 6.0]]) {
+    materials.push({ name, alphaMode: "BLEND", doubleSided: true, emissiveFactor: rgba.slice(0, 3),
+      extensions: { KHR_materials_emissive_strength: { emissiveStrength: strength } },
+      pbrMetallicRoughness: { baseColorFactor: rgba, metallicFactor: 0.0, roughnessFactor: 1.0 } });
+    const up = new Float32Array(18).map((_, i) => (i % 3 === 1 ? 1 : 0));
+    meshes.push({ name, primitives: [{ attributes: { POSITION: w.accessor(band, "VEC3", 3, 34962, true), NORMAL: w.accessor(up, "VEC3", 3, 34962) },
+      material: materials.length - 1 }] });
+    nodes.push({ name, mesh: meshes.length - 1, translation: toGl([0, D / 2, over]), scale: [0, 0, 0] });
+    children.push(nodes.length - 1);
+    fx.scanNodes.push([nodes.length - 1, name === "fx-scan-halo" ? 0.024 : 0.0035]);
+  }
+  fx.scanZ = over;
   return fx;
 }
 
@@ -381,10 +437,12 @@ function animation(w, nodes, parts, S, fx, at, typed, fps = 30, fast = 60) {
     for (const t0 of extra) ts = ts.concat(span(t0, t0 + typing, fast));
     return sortedTimes(ts, end);
   };
-  const animate = (node, start, land, height, level, seat, extra = []) => {
+  const animate = (node, start, land, height, level, seat, extra = [], scanned = null) => {
     const base = nodes[node].translation;
-    const ts = times(start, land, height, extra);
-    const lift = ts.map((t) => (land != null ? assembly.drop(t, land, height, seat) : height) + assembly.breath(t, hold, level) + assembly.press(t, extra));
+    let ts = times(start, land, height, extra);
+    if (scanned != null) ts = [...new Set(ts.concat(span(scanned, scanned + 0.22, fast)))].sort((a, b) => a - b);
+    const lift = ts.map((t) => (land != null ? assembly.drop(t, land, height, seat) : height) + assembly.breath(t, hold, level) + assembly.press(t, extra)
+      + (scanned != null ? assembly.bump(t, scanned) : 0.0));
     track(node, "translation", ts, lift.map((h) => [base[0] + 0, base[1] + h / 1000, base[2] + 0]), "VEC3");
     track(node, "scale", ts, ts.map((t) => grown(t, start)), "VEC3");
   };
@@ -395,6 +453,33 @@ function animation(w, nodes, parts, S, fx, at, typed, fps = 30, fast = 60) {
   track(at.case, "scale", ts, ts.map((t) => grown(t, g0)), "VEC3");
   track(at["case-footprint"], "scale", ts, ts.map((t) => { const g = t >= g0 ? assembly.growShare(t, g0) : 0.0; return [g, 1.0, g]; }), "VEC3");
   parts.layers.forEach((label, n) => animate(at[label], S.grow[label], S.land[label], lift[label], n + 1, assembly.SEAT_MM));
+  const unique = (ts) => [...new Set(ts)].sort((a, b) => a - b);
+  for (const sub of parts.subs ?? []) {                      // the board's parts, placed on it as it waits
+    const node = at[sub.label], t0 = S.subs.get(sub.label);
+    if (node === undefined || t0 === undefined) continue;
+    if (sub.kind === "traces") {
+      ts = unique([0.0, end, t0 - 1e-3, ...span(t0, t0 + assembly.TRACE_SWEEP)]);
+      track(node, "scale", ts, ts.map((t) => (t >= t0 ? [Math.max(assembly.sweep(t, t0), 1e-4), 1.0, 1.0] : [0.0, 0.0, 0.0])), "VEC3");
+    } else if (sub.kind === "row") {
+      ts = unique([0.0, end, t0 - 1e-3, ...span(t0, t0 + assembly.POP, fast)]);
+      track(node, "scale", ts, ts.map((t) => { const p = assembly.pop(t, t0); return [p, p, p]; }), "VEC3");
+    } else {
+      const base = nodes[node].translation;
+      ts = unique([0.0, end, t0 - 1e-3, ...span(t0, t0 + assembly.PLACE + assembly.SETTLE, fast)]);
+      track(node, "translation", ts, ts.map((t) => [base[0] + 0, base[1] + assembly.placed(t, t0) / 1000, base[2] + 0]), "VEC3");
+      track(node, "scale", ts, ts.map((t) => (t >= t0 ? [1.0, 1.0, 1.0] : [0.0, 0.0, 0.0])), "VEC3");
+    }
+  }
+  const W = parts.case.widthMm, D = parts.case.depthMm;
+  const p0 = S.power;
+  let scanTimes = [0.0, end, ...span(p0 - 0.1, p0 + assembly.SCAN + 0.1, fast)];
+  if (S.texture !== null) scanTimes = scanTimes.concat(span(S.texture - 0.1, S.texture + assembly.SKIN_SWEEP + 0.1, fast));
+  ts = unique(scanTimes);
+  const xs = ts.map((t) => assembly.scanX(t, p0, W, S.texture));
+  for (const [node, width] of fx.scanNodes) {
+    track(node, "translation", ts, xs.map((x) => toGl([x !== null ? x : 0, D / 2, fx.scanZ])), "VEC3");
+    track(node, "scale", ts, xs.map((x) => (x !== null ? [width, 1.0, D * 1.02 / 1000] : [0.0, 0.0, 0.0])), "VEC3");
+  }
   const level = parts.layers.length + 1;
   for (const [i, t0] of S.landSwitch) {
     for (const [kind, land] of [["switch", t0], ["stab", S.landStab.get(i)]]) {
@@ -403,13 +488,13 @@ function animation(w, nodes, parts, S, fx, at, typed, fps = 30, fast = 60) {
   }
   for (const k of parts.keys) {
     const i = k.index;
-    animate(at[`key:${i}`], S.growKey.get(i), S.landKey.get(i), lift.key, level + 1, assembly.TRAVEL_MM, typed.get(i) ?? []);
+    animate(at[`key:${i}`], S.growKey.get(i), S.landKey.get(i), lift.key, level + 1, assembly.TRAVEL_MM, typed.get(i) ?? [], S.scanKey.get(i) ?? null);
     const moments = [S.landKey.get(i), ...(typed.get(i) ?? [])];
     ts = sortedTimes([0.0, end, ...moments.flatMap((t0) => [t0 - 1e-3, ...span(t0, t0 + assembly.FLASH, fast), t0 + assembly.FLASH + 1e-3])], end);
     track(fx.frames.get(i), "scale", ts, ts.map((t) => { const f = Math.max(...moments.map((t0) => assembly.flash(t, t0))); return [f, 1.0, f]; }), "VEC3");
   }
   const folded = S.built;
-  ts = sortedTimes([0.0, end, ...span(...assembly.PLAN), ...span(folded, folded + 0.3)], end);
+  ts = sortedTimes([0.0, end, ...span(...assembly.PLAN), ...span(folded, folded + 0.3)], end);   // a board that types nothing ends sooner
   track(fx.plan, "scale", ts, ts.map((t) => { const p = assembly.planShare(t, folded); return p > 0 ? [p, 1.0, p] : [0.0, 0.0, 0.0]; }), "VEC3");
   return { name: "build", samplers, channels };
 }

@@ -1,4 +1,4 @@
-// An RGB image as PNG bytes, with nothing but the platform (CompressionStream's zlib deflate):
+// An RGBA image as PNG bytes, with nothing but the platform (CompressionStream's zlib deflate):
 // the legend atlas where there is no canvas to encode it (Node, for the tests).
 
 const CRC = (() => {
@@ -32,15 +32,15 @@ async function deflate(bytes) {
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
-// rgb: width * height * 3 bytes, rows top first.
-export async function encodePng(rgb, width, height) {
-  const raw = new Uint8Array((width * 3 + 1) * height);
-  for (let y = 0; y < height; y++) raw.set(rgb.subarray(y * width * 3, (y + 1) * width * 3), y * (width * 3 + 1) + 1);
+// rgba: width * height * 4 bytes, rows top first.
+export async function encodePng(rgba, width, height) {
+  const raw = new Uint8Array((width * 4 + 1) * height);
+  for (let y = 0; y < height; y++) raw.set(rgba.subarray(y * width * 4, (y + 1) * width * 4), y * (width * 4 + 1) + 1);
   const header = new Uint8Array(13);
   const view = new DataView(header.buffer);
   view.setUint32(0, width);
   view.setUint32(4, height);
-  header.set([8, 2, 0, 0, 0], 8);                       // 8 bits, RGB, deflate, no filter set, no interlace
+  header.set([8, 6, 0, 0, 0], 8);                       // 8 bits, RGBA, deflate, no filter set, no interlace
   const parts = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", header), chunk("IDAT", await deflate(raw)), chunk("IEND", new Uint8Array(0))];
   const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
   let at = 0;

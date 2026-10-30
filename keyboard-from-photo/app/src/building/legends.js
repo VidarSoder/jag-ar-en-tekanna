@@ -11,6 +11,10 @@
 //
 // fonts: loadFonts([semibold, symbols2, math]) (ArrayBuffers), or null. Without fonts or without a
 // canvas (Node), the atlas is painted plain: every cell its cap colour, no legends.
+//
+// Marks on a cap (keyboard/1 keys[].marks: stains, dirt, scratches, shine, stickers, discoloration)
+// are painted over its cell after the legends; a case decal's cell (faces[].decal) is clear round
+// its text, drawn in type (decals.py drawn: the photo's pixels need its camera).
 
 import { pyRound } from "./python-numbers.js";
 import { encodePng } from "./png-encoding.js";
@@ -42,7 +46,7 @@ export function layoutAtlas(faces) {
   while (side < Math.max(width, height)) side *= 2;
   const cells = places.map(([px, py], i) => ({
     rect: [px / side, py / side, (px + sizes[i][0]) / side, (py + sizes[i][1]) / side],
-    plain: [(px - PAD / 2) / side, (py - PAD / 2) / side],
+    plain: faces[i].decal ? [px / side, py / side] : [(px - PAD / 2) / side, (py - PAD / 2) / side],
   }));
   return { side, sizes, places, cells };
 }
@@ -228,6 +232,84 @@ function drawCell(ctx, fonts, [x0, y0, x1, y1], capRgb, legend, style, colour, w
   }
 }
 
+// A case decal with no photo to take it from: its text in type, fitted to its cell, else clear.
+function drawDecal(ctx, fonts, [px, py, w, h], decal) {
+  if (!decal.text || !fonts) return;
+  const rgb = rgbOf(decal.colour || "#d8d8d8");
+  let size = Math.max(8, Math.trunc(h * 0.8));
+  const width = () => { ctx.font = `${size}px "${fonts[0].family}"`; return ctx.measureText(decal.text).width; };
+  while (width() > w * 0.95 && size > 8) size -= 2;
+  ctx.fillStyle = css(rgb);
+  ctx.textAlign = "center";
+  ctx.fillText(decal.text, px + w / 2, py + h / 2 + fonts[0].middle * size);
+  ctx.textAlign = "left";
+}
+
+// Marks on a cap's top as the photo shows them: what each kind draws, its colour and strength
+// when the mark gives none (legends.py MARKS), and the same small generator, so a mark lands in
+// the same place as in Python's atlas.
+const MARKS = { stain: ["#5b4a36", 0.45], dirt: ["#3a2f25", 0.6], scratch: ["#ffffff", 0.35], shine: ["#ffffff", 0.22],
+  sticker: ["#f4f1e8", 1.0], discoloration: ["#c9b26b", 0.25] };
+const rgbOf = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+
+function* lcg(seed) {
+  let state = Number((BigInt(Math.trunc(seed)) * 2654435761n + 1n) % 4294967296n);
+  for (;;) {
+    state = Number((1664525n * BigInt(state) + 1013904223n) % 4294967296n);
+    yield state / 4294967296;
+  }
+}
+
+function drawMarks(ctx, [x0, y0, x1, y1], marks) {
+  if (!marks?.length) return;
+  const w = x1 - x0, h = y1 - y0, u = Math.min(w, h);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x0, y0, w, h);
+  ctx.clip();
+  for (const mark of marks) {
+    const kind = mark.kind ?? "stain";
+    const [colour, strength] = MARKS[kind] ?? MARKS.stain;
+    const rgb = rgbOf(mark.colour || colour);
+    const alpha = Math.round(255 * Number(mark.opacity ?? strength)) / 255;
+    const [mu, mv] = mark.at ?? [0.5, 0.5];
+    const cx = x0 + mu * w, cy = y0 + mv * h;
+    const r = Math.max(1.0, Number(mark.size ?? 0.35) * u / 2);
+    const rand = lcg(mark.seed ?? 1);
+    const next = () => rand.next().value;
+    ctx.fillStyle = ctx.strokeStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha})`;
+    ctx.filter = "none";
+    if (kind === "discoloration") ctx.fillRect(x0, y0, w, h);
+    else if (kind === "sticker") {
+      ctx.beginPath();
+      ctx.roundRect(cx - r, cy - r * 0.7, 2 * r, 1.4 * r, r * 0.12);
+      ctx.fill();
+    } else if (kind === "dirt") {
+      for (let n = Math.trunc(20 + 80 * Number(mark.size ?? 0.35)); n > 0; n--) {
+        const a = next() * 6.2832, dist = next() ** 0.5 * r, s = 0.6 + next() * 1.6;
+        ctx.beginPath();
+        ctx.ellipse(cx + dist * Math.cos(a), cy + dist * Math.sin(a), s, s, 0, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+    } else if (kind === "scratch") {
+      ctx.lineWidth = Math.max(1, Math.round(u / 90));
+      for (let n = 0; n < 3; n++) {
+        const a = next() * 3.1416, off = (next() - 0.5) * r, dx = Math.cos(a) * r, dy = Math.sin(a) * r;
+        ctx.beginPath();
+        ctx.moveTo(cx - dx + off, cy - dy);
+        ctx.lineTo(cx + dx + off, cy + dy);
+        ctx.stroke();
+      }
+    } else {                                                // stain, shine: a soft blot
+      ctx.filter = `blur(${r * (kind === "stain" ? 0.35 : 0.6)}px)`;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, r, r * 0.75, 0, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
 function canvasOf(side) {
   if (typeof OffscreenCanvas !== "undefined") return new OffscreenCanvas(side, side);
   if (globalThis.document) return Object.assign(document.createElement("canvas"), { width: side, height: side });
@@ -252,19 +334,27 @@ export async function paintAtlas(layout, faces, fonts = null) {
   ctx.textAlign = "left";
   faces.forEach((f, i) => {
     const [px, py] = places[i], [w, h] = sizes[i];
+    if (f.decal) {
+      ctx.clearRect(px - PAD, py - PAD, w + 2 * PAD, h + 2 * PAD);
+      drawDecal(ctx, fonts, [px, py, w, h], f.decal);
+      return;
+    }
     drawCell(ctx, fonts, [px, py, px + w, py + h], f.capRgb, f.legend, f.style ?? "center", f.colour ?? [230, 230, 230], f.worn);
+    drawMarks(ctx, [px, py, px + w, py + h], f.marks);
   });
   return pngOf(canvas);
 }
 
-// Without a canvas: every cell its cap colour, no legends.
+// Without a canvas: every cell its cap colour, no legends; a decal's cell clear.
 async function paintPlain({ side, sizes, places }, faces) {
-  const rgb = new Uint8Array(side * side * 3).fill(128);
+  const rgba = new Uint8Array(side * side * 4);
+  for (let i = 0; i < side * side; i++) rgba.set([128, 128, 128, 255], i * 4);
   faces.forEach((f, i) => {
     const [px, py] = places[i], [w, h] = sizes[i];
-    for (let y = Math.max(py - PAD, 0); y <= Math.min(py + h + PAD, side - 1); y++) {
-      for (let x = Math.max(px - PAD, 0); x <= Math.min(px + w + PAD, side - 1); x++) rgb.set(f.capRgb, (y * side + x) * 3);
+    const fill = f.decal ? [0, 0, 0, 0] : [...f.capRgb, 255], reach = f.decal ? PAD - 1 : PAD;
+    for (let y = Math.max(py - PAD, 0); y <= Math.min(py + h + reach, side - 1); y++) {
+      for (let x = Math.max(px - PAD, 0); x <= Math.min(px + w + reach, side - 1); x++) rgba.set(fill, (y * side + x) * 4);
     }
   });
-  return encodePng(rgb, side, side);
+  return encodePng(rgba, side, side);
 }

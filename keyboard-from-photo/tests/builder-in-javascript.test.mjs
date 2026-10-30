@@ -1,11 +1,17 @@
 // The builder's JavaScript twin (app/src/building/) builds what the Python builder builds: for each
 // 3D reference, the keyboard/1 description alone (reference.json's `keyboard`) gives a GLB with
 // the Python model.glb's node names in its order, the same animation channels with keyframe times
-// and values within 1e-4, every position (meshes, ink, plan and frames, node translations) within
-// 0.01 mm and the same extras (scene's extras.assembly, every node's). Merged into the desk, it has
-// the example's nodes, channels and assembly (app/examples/<id>/model.glb). The legend atlas may
-// differ (font rasterising), so its pixels are not compared, only the texture coordinates.
-// The page's copies of the tables and fonts are the builder's own.
+// and values within 1e-4, every position (meshes, ink, circuit lines, plan, frames, the light, node
+// translations) within 0.01 mm and the same extras (scene's extras.assembly, every node's). Merged
+// into the desk, it has the example's nodes, channels and assembly (app/examples/<id>/model.glb,
+// the terminal on the monitor included), and the standard keyboard is app/standard/model.glb. The
+// pixels of the legend atlas, the decals and the monitor's letters may differ (canvas text, not
+// Pillow's) and are not compared, only the texture coordinates.
+//
+// Not in the browser yet: the photo's print on special caps (model.photo_skin), which needs the
+// photo and its fitted camera. office-black-100's caps are special (worn legends), so its model
+// carries that print and it is left out here (SKINNED).
+// The page's copies of the tables, layouts and fonts are the builder's own.
 //
 //   node --test keyboard-from-photo/tests/
 
@@ -20,8 +26,12 @@ import { readGlb } from "../app/src/building/merge-setting.js";
 const PART = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BOARDS = join(PART, "eval", "references", "boards");
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
-const tables = { profiles: json(join(PART, "description", "keycap-profiles.json")), mechanisms: json(join(PART, "description", "mechanisms.json")) };
-const ids = readdirSync(BOARDS).filter((id) => !id.startsWith(".")).sort();
+const LAYOUTS = join(PART, "description", "layouts");
+const tables = { profiles: json(join(PART, "description", "keycap-profiles.json")), mechanisms: json(join(PART, "description", "mechanisms.json")),
+  layouts: json(join(LAYOUTS, "layouts.json")), legends: json(join(LAYOUTS, "legends.json")), products: json(join(LAYOUTS, "products.json")) };
+const SKINNED = ["office-black-100"];
+const ids = readdirSync(BOARDS).filter((id) => !id.startsWith(".") && !SKINNED.includes(id)).sort();
+const examples = json(join(PART, "app", "examples", "examples.json")).map((e) => e.id).filter((id) => !SKINNED.includes(id));
 
 const COMPONENTS = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
 const ARRAYS = { 5126: Float32Array, 5125: Uint32Array, 5123: Uint16Array, 5122: Int16Array, 5121: Uint8Array, 5120: Int8Array };
@@ -102,15 +112,22 @@ for (const id of ids) {
     const kb = json(join(BOARDS, id, "reference.json")).keyboard;
     compare(await buildKeyboard(kb, kit), readFileSync(join(BOARDS, id, "model.glb")));
   });
+}
+for (const id of examples) {
   test(`${id}: on the desk, as the example`, async () => {
     const kb = json(join(BOARDS, id, "reference.json")).keyboard;
     compare(await buildKeyboard(kb, desk), readFileSync(join(PART, "app", "examples", id, "model.glb")));
   });
 }
 
+test("the standard keyboard, from its description (a layout reference and two patches)", async () => {
+  const kb = json(join(PART, "description", "standard", "standard-keyboard.json"));
+  compare(await buildKeyboard(kb, desk, { caseFinish: "matte" }), readFileSync(join(PART, "app", "standard", "model.glb")));   // as make-standard.py
+});
+
 test("the page's tables and fonts are the builder's own", () => {
   const data = join(PART, "app", "src", "building", "data");
-  for (const name of ["keycap-profiles.json", "mechanisms.json"]) {
+  for (const name of ["keycap-profiles.json", "mechanisms.json", "layouts/layouts.json", "layouts/legends.json", "layouts/products.json"]) {
     assert.ok(readFileSync(join(data, name)).equals(readFileSync(join(PART, "description", name))), `data/${name} differs from description/${name}`);
   }
   for (const name of [...FONT_FILES, "OFL.txt"]) {
