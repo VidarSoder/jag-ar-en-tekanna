@@ -354,7 +354,7 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null, ca
   for (let y = 0; y < Hh; y++) {
     for (let x = Math.max(0, Math.ceil(axis - fitted[y])); fitted[y] > 0 && x <= Math.min(W - 1, Math.floor(axis + fitted[y])); x++) { drawn++; if (!m[y * W + x]) off++; }
   }
-  const handle = handleSide ? readHandle({ m, data, W, Hh, rows, axis, handleSide, bodyWidth, rimY, baseY, heightPx, sinTilt }) : null;
+  const handle = handleSide ? readHandle({ m, data, W, Hh, rows, axis, handleSide, bodyWidth, rimY, baseY, heightPx, sinTilt, handleMask }) : null;
   const colours = readColours({ data, m, W, axis, plainSide, edge, rimY, rimB, rimR, top, tall, handlePixels: handle?.pixels, handleColour: handle?.colour });
 
   const description = {
@@ -414,7 +414,7 @@ function reject(message) {
 
 // --- the handle -------------------------------------------------------------------------
 
-function readHandle({ m, data, W, Hh, rows, axis, handleSide, bodyWidth, rimY, baseY, heightPx, sinTilt = 0 }) {
+function readHandle({ m, data, W, Hh, rows, axis, handleSide, bodyWidth, rimY, baseY, heightPx, sinTilt = 0, handleMask = null }) {
   // Handle pixels: mug pixels on the handle side beyond the fitted body at that row.
   const bodyR = bodyWidth;
   const pixels = new Uint8Array(W * Hh);
@@ -450,7 +450,7 @@ function readHandle({ m, data, W, Hh, rows, axis, handleSide, bodyWidth, rimY, b
   const colour = handleColour({ data, W, Hh, pixels, curve: handleCurve(params, 40).slice(4, -4), toImage: ([out, h]) => { const y = baseY - h * (baseY - rimY); return [axis + handleSide * (bodyR(y) + out * heightPx), y]; }, r: (params.thick * heightPx) / 2 });
   // Eight points, the most a mug/1 path holds: with fewer the 3D tube lost the handle's corners and lean.
   const path = handleCurve(params, 7).map(([out, h], i, all) => [i === 0 || i === all.length - 1 ? 0 : round(out), round(clamp(h, 0.03, 0.97))]);
-  const along = thicknessAlong({ pixels, W, Hh, params, heightPx, sinTilt, toImage: ([out, h]) => { const y = baseY - h * (baseY - rimY); return [axis + handleSide * (bodyR(y) + out * heightPx), y]; } });
+  const along = thicknessAlong({ pixels: handleOnly(pixels, handleMask, W, Hh), W, Hh, params, heightPx, sinTilt, toImage: ([out, h]) => { const y = baseY - h * (baseY - rimY); return [axis + handleSide * (bodyR(y) + out * heightPx), y]; } });
   return {
     pixels,
     fit: { ...params, mismatch },
@@ -473,6 +473,30 @@ function readHandle({ m, data, W, Hh, rows, axis, handleSide, bodyWidth, rimY, b
 // handle's top too, so that run is thickness and some of the width: it is taken back by the
 // tilt (width as 1.35 thicknesses, as the description has it). Null when too few runs are clean.
 const ALONG_ENDS = 0.07; // how far in from each end (a share of the curve) the end runs are taken
+// How much thicker or thinner than its own median the handle may read anywhere along it: a handle
+// swells a little at the joints, not to twice its loop (the black LADC mug read 0.18 at the bottom
+// and 0.07-0.10 above, its grey shadow in the cut-out counted as handle).
+const ALONG_SPREAD = [0.7, 1.35];
+
+// The handle's pixels for measuring its thickness: where the cut-out model marks the handle itself
+// (its handle output, grown by two pixels), the cut-out's other pixels beyond the body (a shadow,
+// the table seen through the loop) are left out. As they were when there is no such output, or it
+// covers too little of them.
+function handleOnly(pixels, handleMask, W, Hh) {
+  if (!handleMask) return pixels;
+  const out = new Uint8Array(W * Hh);
+  let kept = 0, all = 0;
+  for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x;
+    if (!pixels[i]) continue;
+    all++;
+    near: for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+      const yy = y + dy, xx = x + dx;
+      if (yy >= 0 && xx >= 0 && yy < Hh && xx < W && handleMask[yy * W + xx]) { out[i] = 1; kept++; break near; }
+    }
+  }
+  return kept >= 0.5 * all ? out : pixels;
+}
 function thicknessAlong({ pixels, W, Hh, params, heightPx, sinTilt, toImage }) {
   const fine = handleCurve(params, 70).map(toImage), n = fine.length - 1, cosTilt = Math.sqrt(1 - sinTilt * sinTilt);
   const r = params.thick * heightPx, at = (x, y) => { const xi = Math.round(x), yi = Math.round(y); return xi >= 0 && yi >= 0 && xi < W && yi < Hh && pixels[yi * W + xi]; };
@@ -493,8 +517,11 @@ function thicknessAlong({ pixels, W, Hh, params, heightPx, sinTilt, toImage }) {
   });
   if (runs.filter((v) => v !== null).length < 6) return null;
   const known = runs.map((v, k) => v ?? runs.find((w, j) => w !== null && Math.abs(j - k) === 1) ?? params.thick);
-  // A median of three against a stray run, kept within half to twice the fit's thickness.
-  return known.map((v, k) => clamp(median(known.slice(Math.max(k - 1, 0), k + 2)), params.thick * 0.5, params.thick * 2)).map((v) => clamp(v, 0.02, 0.3));
+  // A median of three against a stray run, kept within half to twice the fit's thickness, then
+  // within ALONG_SPREAD of the runs' own median.
+  const smooth = known.map((v, k) => clamp(median(known.slice(Math.max(k - 1, 0), k + 2)), params.thick * 0.5, params.thick * 2));
+  const mid = median(smooth);
+  return smooth.map((v) => clamp(clamp(v, mid * ALONG_SPREAD[0], mid * ALONG_SPREAD[1]), 0.02, 0.3));
 }
 
 // The handle's colour: from the cut-out's pixels inside the fitted handle (not the table or
