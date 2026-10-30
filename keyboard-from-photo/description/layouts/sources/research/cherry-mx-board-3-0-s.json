@@ -1,0 +1,925 @@
+{
+ "id": "cherry-mx-board-3-0-s",
+ "name": "Cherry MX Board 3.0 S (109 keys, ANSI US)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://shop.cherry.de/media/catalog/product/2/3/2374-imageserver-php-id-a8d25a134533-iko249undlang-1undforce-1undpreset-7undfilename-g80-3874-2-top-eu_1.jpg",
+   "what": "maker top view, black EU (US ANSI + €): every key measured from the backlit seams and checked by overlay",
+   "licence": "maker product image, not redistributed"
+  },
+  {
+   "url": "https://shop.cherry.de/media/catalog/product/2/3/2374-imageserver-php-id-9328ea134425-iko249undlang-1undforce-1undpreset-7undfilename-g80-3874-0-top-eu.jpg",
+   "what": "maker top view, white EU: same arrangement, legends",
+   "licence": "maker product image, not redistributed"
+  },
+  {
+   "url": "https://shop.cherry.de/cherry-mx-board-3-0s.html",
+   "what": "shop page: layout options PN (PanNordic), DE, US, EU; EU described as the US layout with an added € symbol; dimensions 430 x 140 x 36 mm",
+   "licence": "maker web page"
+  },
+  {
+   "url": "https://www.microcenter.com/quickView/650554/cherry-mx-board-30-s-white",
+   "what": "retail spec: 109 keys (search-result summary, page not opened)",
+   "licence": "web page"
+  }
+ ],
+ "confidence": "high for the arrangement and the main block (overlay fits every cap); medium-high for the nav/numpad x positions (up to 0.1u drift at the far right, see notes)",
+ "notes": "Measured on the maker top view https://shop.cherry.de/media/catalog/product/2/3/2374-imageserver-php-id-a8d25a134533-iko249undlang-1undforce-1undpreset-7undfilename-g80-3874-2-top-eu_1.jpg (black, EU = US-ANSI shape with a € legend; 1280 px). The backlight makes the seams between caps bright, so seam positions were found with a white top-hat filter along each row and column, avoiding the legend lines, then every key outline was drawn over the image to check (also on the white version https://shop.cherry.de/media/catalog/product/2/3/2374-imageserver-php-id-9328ea134425-iko249undlang-1undforce-1undpreset-7undfilename-g80-3874-0-top-eu.jpg). Pitch 41.43 px across (number-row seams 161.1, 202.6 ... 658.3 px; backtick cell from 119.7 px) and 41.75 px down (row seams 594.3, 637.0, 678.2, 719.8, 761.3 px), treated as square (0.8% difference, within the render perspective). F-row: full-height keys flush on the number row (no row gap: F-row 551-594 px, number row 594-637 px). Esc x 0, a Cherry-logo key x 1, F1-F4 x 2-6, a 0.5u blank filler (not a key, not modelled), F5-F8 x 6.5-10.5, another 0.5u blank filler, F9-F12 x 11-15 (seams at 7.5, 8.51, 9.5 and 12.0, 13.0, 14.0u), then PrtSc, ScrLk, Pause over the nav block and Calculator, Previous, Play/Pause, Next over the numpad, all in one continuous line. Main block standard 15u ANSI (seams Tab|Q 1.50, Caps|A 1.756, '|Enter 12.75, LShift|Z 2.26, /|RShift 12.25; bottom row seams 1.258, 2.51, 3.757, 10.0, 11.25, 12.51, 13.75: Ctrl, Win, Alt, Space 6.25u, Alt, Fn, Menu, Ctrl). Nav block and numpad sit on the same grid with no block gaps: Backspace ends and Insert starts on one ordinary seam (15.03u), PgUp ends and Num starts on one seam (18.09u). The nav and numpad seams step about 1.01u, so the right edge measures 22.11u instead of 22; read as render perspective, positions kept at 15-18 and 18-22 (error up to 0.1u at the far right). An LED panel (N, C, S lights) fills the space above the arrows; not modelled. Pitch: standard Cherry MX switches and caps, 19.05 mm assumed; consistent with the shop dimensions 430 x 140 x 36 mm (the case is about 22.6u wide in the image, 430 / 22.6 = 19.0 mm). Count 21 + 21 + 21 + 16 + 17 + 13 = 109 (retail listing: 109 keys). Labels: US legends (the EU caps add € only); the Cherry-logo key is labelled Cherry (role system).",
+ "controls": [],
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Esc",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Cherry",
+   "role": "system"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F1",
+   "role": "function"
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F2",
+   "role": "function"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F3",
+   "role": "function"
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F4",
+   "role": "function"
+  },
+  {
+   "x": 6.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F5",
+   "role": "function"
+  },
+  {
+   "x": 7.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F6",
+   "role": "function"
+  },
+  {
+   "x": 8.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F7",
+   "role": "function"
+  },
+  {
+   "x": 9.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F8",
+   "role": "function"
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F9",
+   "role": "function"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F10",
+   "role": "function"
+  },
+  {
+   "x": 13,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F11",
+   "role": "function"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F12",
+   "role": "function"
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "PrtSc",
+   "role": "nav"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "ScrLk",
+   "role": "nav"
+  },
+  {
+   "x": 17,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Pause",
+   "role": "nav"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Calc",
+   "role": "media"
+  },
+  {
+   "x": 19,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Prev",
+   "role": "media"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Play",
+   "role": "media"
+  },
+  {
+   "x": 21,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Next",
+   "role": "media"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "`",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "w": 2,
+   "h": 1,
+   "label": "Bksp",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "w": 1.5,
+   "h": 1,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 13.5,
+   "y": 2,
+   "w": 1.5,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "w": 1.75,
+   "h": 1,
+   "label": "Caps",
+   "role": "modifier"
+  },
+  {
+   "x": 1.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 2.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 3,
+   "w": 2.25,
+   "h": 1,
+   "label": "Enter",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "w": 2.25,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 2.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 3.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 4.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 5.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 6.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 7.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 8.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 9.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 10.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 11.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 12.25,
+   "y": 4,
+   "w": 2.75,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 5,
+   "w": 1.25,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 5,
+   "w": 1.25,
+   "h": 1,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 2.5,
+   "y": 5,
+   "w": 1.25,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 3.75,
+   "y": 5,
+   "w": 6.25,
+   "h": 1,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 10,
+   "y": 5,
+   "w": 1.25,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 11.25,
+   "y": 5,
+   "w": 1.25,
+   "h": 1,
+   "label": "Fn",
+   "role": "modifier"
+  },
+  {
+   "x": 12.5,
+   "y": 5,
+   "w": 1.25,
+   "h": 1,
+   "label": "Menu",
+   "role": "modifier"
+  },
+  {
+   "x": 13.75,
+   "y": 5,
+   "w": 1.25,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "Ins",
+   "role": "nav"
+  },
+  {
+   "x": 16,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "Home",
+   "role": "nav"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "PgUp",
+   "role": "nav"
+  },
+  {
+   "x": 15,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "Del",
+   "role": "nav"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "End",
+   "role": "nav"
+  },
+  {
+   "x": 17,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "PgDn",
+   "role": "nav"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 16,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "→",
+   "role": "nav"
+  },
+  {
+   "x": 18,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "Num",
+   "role": "numpad"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "role": "numpad"
+  },
+  {
+   "x": 20,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "*",
+   "role": "numpad"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "role": "numpad"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "role": "numpad"
+  },
+  {
+   "x": 19,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "role": "numpad"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "role": "numpad"
+  },
+  {
+   "x": 21,
+   "y": 2,
+   "w": 1,
+   "h": 2,
+   "label": "+",
+   "role": "numpad"
+  },
+  {
+   "x": 18,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "role": "numpad"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "role": "numpad"
+  },
+  {
+   "x": 20,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "role": "numpad"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "role": "numpad"
+  },
+  {
+   "x": 19,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "role": "numpad"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "role": "numpad"
+  },
+  {
+   "x": 21,
+   "y": 4,
+   "w": 1,
+   "h": 2,
+   "label": "Enter",
+   "role": "numpad"
+  },
+  {
+   "x": 18,
+   "y": 5,
+   "w": 2,
+   "h": 1,
+   "label": "0",
+   "role": "numpad"
+  },
+  {
+   "x": 20,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "role": "numpad"
+  }
+ ]
+}

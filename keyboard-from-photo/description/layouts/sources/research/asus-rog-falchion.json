@@ -1,0 +1,597 @@
+{
+ "id": "asus-rog-falchion",
+ "name": "ASUS ROG Falchion (68 keys, ANSI US)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://dlcdnwebimgs.asus.com/gain/21597AB2-8BDD-4E12-83EC-45C6B2DC9B03/",
+   "what": "maker top-down packshot at 2400 x 2400 px (the same image the catalogue links at w1000/h732): every key and the touch-panel light bar measured",
+   "licence": "maker product image, not redistributed"
+  },
+  {
+   "url": "https://rog.asus.com/keyboards/keyboards/compact/rog-falchion-model/spec/",
+   "what": "spec page (65% layout, interactive touch panel), linked from the catalogue; not re-read here",
+   "licence": "maker web page"
+  }
+ ],
+ "confidence": "high for key positions (large orthographic packshot, 142.6 px per u, key-top centres within 0.03u of quarter-unit positions in every row); medium for the touch panel outline (the lit bar is measured, the touch-sensitive area itself is not visible)",
+ "notes": "Measured on https://dlcdnwebimgs.asus.com/gain/21597AB2-8BDD-4E12-83EC-45C6B2DC9B03/ (2400 px PNG, alpha flattened on white). Key-top segments were found by brightness profiles along each row (y 580-600, 720-740, 860-880, 1000-1020, 1140-1160 px) and down three columns. Pitch 142.6 px across (Esc centre 147 px to F12/= at 1858.5 px over 12 keys) and 142.3 px down (row centres 597, 741.5, 884, 1024, 1166 px), so square. Key tops are 94 px (0.66u) wide; widths were read from top width minus 94 px plus 1u. Origin = top-left of the Esc cell (x 75.7 px, y 525.9 px). Unusual: the main block is only 14.75u wide and the right column (Ins, Del, PgUp, PgDn; arrows end there too) sits at x 14.75 with no gap, so the board is 15.75u wide: Backspace 1.75u (top 199 px vs Enter 237 px), \\ 1.25u, Enter 2u, right Shift 1.5u. Bottom row: Ctrl, Win, Alt 1.25u, Space 5.25u (x 3.75-9.0, top 706 px), right Alt, Fn, Ctrl 1.25u (x 9, 10.25, 11.5), arrows 1u at x 12.75, 13.75, 14.75 with Up at 13.75 in the shift row. Count 15 + 15 + 14 + 14 + 10 = 68 (ROG lists the Falchion as a 68-key 65%). Legends from the US packshot (Esc cap carries the ROG logo; Fn-row legends F1-F12 on the number row are not modelled). Touch panel: control kind other, label touch panel, at the left case wall: the green-lit bar is x 74-93 px, y 666-967 px, i.e. centre (0.06u, 2.04u), 0.13u wide, 2.12u tall (2.5 x 40 mm), beside Tab/Caps/Shift. It overlaps the outer 0.12u of the left key cells (it sits in the case wall next to the keycap skirts, not over any key top). Small white indicator icons sit just above (y 555-585 px) and below (y 980-1010 px) the bar; not modelled. Pitch: ROG NX mechanical switches with standard caps; 19.05 mm assumed (no maker figure).",
+ "controls": [
+  {
+   "kind": "other",
+   "label": "touch panel",
+   "x": 0.06,
+   "y": 2.04,
+   "w": 0.13,
+   "h": 2.12,
+   "diameterMm": null,
+   "source": "https://dlcdnwebimgs.asus.com/gain/21597AB2-8BDD-4E12-83EC-45C6B2DC9B03/"
+  }
+ ],
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Esc",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 0,
+   "w": 1.75,
+   "h": 1,
+   "label": "Bksp",
+   "role": "modifier"
+  },
+  {
+   "x": 14.75,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Ins",
+   "role": "nav"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "w": 1.5,
+   "h": 1,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 13.5,
+   "y": 1,
+   "w": 1.25,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 14.75,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "Del",
+   "role": "nav"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "w": 1.75,
+   "h": 1,
+   "label": "Caps",
+   "role": "modifier"
+  },
+  {
+   "x": 1.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 2.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 2,
+   "w": 2,
+   "h": 1,
+   "label": "Enter",
+   "role": "modifier"
+  },
+  {
+   "x": 14.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "PgUp",
+   "role": "nav"
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "w": 2.25,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 2.25,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 3.25,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 4.25,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 5.25,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 6.25,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 7.25,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 8.25,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 9.25,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 10.25,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 11.25,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 12.25,
+   "y": 3,
+   "w": 1.5,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 13.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 14.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "PgDn",
+   "role": "nav"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "w": 1.25,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 4,
+   "w": 1.25,
+   "h": 1,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 2.5,
+   "y": 4,
+   "w": 1.25,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 3.75,
+   "y": 4,
+   "w": 5.25,
+   "h": 1,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 9,
+   "y": 4,
+   "w": 1.25,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 10.25,
+   "y": 4,
+   "w": 1.25,
+   "h": 1,
+   "label": "Fn",
+   "role": "modifier"
+  },
+  {
+   "x": 11.5,
+   "y": 4,
+   "w": 1.25,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 12.75,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 13.75,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 14.75,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "→",
+   "role": "nav"
+  }
+ ]
+}

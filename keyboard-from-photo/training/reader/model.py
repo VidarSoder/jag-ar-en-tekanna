@@ -87,12 +87,33 @@ class ReaderNet(nn.Module):
                 "colours": torch.sigmoid(self.colours(g)).view(-1, len(COLOURS), 3)}
 
 
+def fit_vocab(net, state):
+    """A trained state on today's vocab, which may be longer (vocab.py only ever appends): each
+    head's known rows are kept, a name it never learned gets weight 0 and bias -10 (never picked
+    until trained), and a head it never had starts fresh. Returns the heads that were padded or new."""
+    own = net.state_dict()
+    grown = set()
+    for key, value in own.items():
+        if not key.startswith("names."):
+            continue
+        if key not in state:
+            state[key] = value
+            grown.add(key.split(".")[1])
+        elif state[key].shape[0] < value.shape[0]:
+            padded = torch.zeros_like(value) if key.endswith("weight") else torch.full_like(value, -10.0)
+            padded[:state[key].shape[0]] = state[key]
+            state[key] = padded
+            grown.add(key.split(".")[1])
+    return state, sorted(grown)
+
+
 def load_run(run, map_location="cpu"):
-    """A trained run's reader (runs/<name>/), with the backbone it was trained with."""
+    """A trained run's reader (runs/<name>/), with the backbone it was trained with, on today's vocab."""
     run = Path(run)
     args = json.loads((run / "metrics.json").read_text())["args"]
     net = ReaderNet(pretrained=False, backbone=args.get("backbone", "mnv3l"), input=args.get("input", INPUT))
-    net.load_state_dict(torch.load(run / "model.pt", map_location=map_location))
+    state, _ = fit_vocab(net, torch.load(run / "model.pt", map_location=map_location))
+    net.load_state_dict(state)
     return net.eval()
 
 

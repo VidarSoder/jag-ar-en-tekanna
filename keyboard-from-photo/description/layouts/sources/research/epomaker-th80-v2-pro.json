@@ -1,0 +1,697 @@
+{
+ "id": "epomaker-th80-v2-pro",
+ "name": "Epomaker TH80 V2 Pro (75 %, ANSI US)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0280/3931/5529/files/EPOMAKERTH80V2PRO_v2_01.png?v=1773121903",
+   "what": "maker's top-down photo (1600 px, 84.3 px/u horizontally, 83.9 px/u row pitch): key edges found with brightness profiles along every row and column (white caps on the black plate frame); knob, screen and light bar measured",
+   "licence": "Epomaker product photo, measured only, not stored"
+  },
+  {
+   "url": "https://epomaker.com/products/epomaker-th80-v2-pro",
+   "what": "'78 keys', 'metal volume knob', '1.06-inch glass screen', knob 'swappable for a standard key'; US ANSI only",
+   "licence": "facts only"
+  }
+ ],
+ "confidence": "medium-high: no VIA/QMK definition found for the 2026 TH80 V2 Pro (Epomaker's VIA JSONs are for the older TH80 Pro V2); positions measured on a clean top-down photo, alpha block and right side within about 0.03u of a 0.25u grid; the F-row is not on that grid and was measured: F1 at 1.92, F5 6.27, F9 10.61 (gaps about 0.35u, the Esc gap about 0.92u holds a light bar), F-row to number row gap 0.31u, each about +-0.04u; screen and knob about 0.05u",
+ "notes": "Measured on https://cdn.shopify.com/s/files/1/0280/3931/5529/files/EPOMAKERTH80V2PRO_v2_01.png?v=1773121903: origin top-left of the ` key column (number-row ` centre at 162 px, pitch 84.29 px; Esc top edge 481 px, rows 83.9 px apart). F-row: Esc at 0, a narrow vertical indicator light bar in the wide gap, F1-F4 / F5-F8 / F9-F12 in three framed islands, then the metal knob (about 1.13u, ~21.5 mm across, centre measured (15.51, 0.43)) in the right column's F-row slot: modelled as an encoder key at (15, 0) because Epomaker says the knob module is swappable for a standard key. Compact 75 %: main block x 0-15, no gap, right column only Home (number row) and Del (Q row) at x 15; below them the 1.06-inch screen fills the column beside Enter and right Shift (control kind other, x 15.04-16.02, y 3.37-5.23). Right Shift 1.75u, Up at x 14 in the shift row (not dropped); bottom row 1.25u Ctrl/Win/Alt, 6.25u space, 1.25u Alt and Fn (no right Ctrl) ending at x 12.5, a 0.5u gap, arrows at x 13-16 in the bottom row. 78 keys + knob = 79 entries (rows 13+1 knob, 15, 15, 13, 13, 9), matching Epomaker's '78 keys'. Not sold in ISO.",
+ "controls": [
+  {
+   "kind": "other",
+   "x": 15.53,
+   "y": 4.3,
+   "w": 0.98,
+   "h": 1.86,
+   "diameterMm": null,
+   "label": "1.06-inch colour screen (glass), in the right column beside Enter and right Shift",
+   "source": "https://cdn.shopify.com/s/files/1/0280/3931/5529/files/EPOMAKERTH80V2PRO_v2_01.png?v=1773121903"
+  },
+  {
+   "kind": "other",
+   "x": 1.48,
+   "y": 0.5,
+   "w": 0.12,
+   "h": 0.81,
+   "diameterMm": null,
+   "label": "indicator light bar between Esc and F1",
+   "source": "https://cdn.shopify.com/s/files/1/0280/3931/5529/files/EPOMAKERTH80V2PRO_v2_01.png?v=1773121903"
+  }
+ ],
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Esc",
+   "role": "modifier"
+  },
+  {
+   "x": 1.92,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F1",
+   "role": "function"
+  },
+  {
+   "x": 2.92,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F2",
+   "role": "function"
+  },
+  {
+   "x": 3.92,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F3",
+   "role": "function"
+  },
+  {
+   "x": 4.92,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F4",
+   "role": "function"
+  },
+  {
+   "x": 6.27,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F5",
+   "role": "function"
+  },
+  {
+   "x": 7.27,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F6",
+   "role": "function"
+  },
+  {
+   "x": 8.27,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F7",
+   "role": "function"
+  },
+  {
+   "x": 9.27,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F8",
+   "role": "function"
+  },
+  {
+   "x": 10.61,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F9",
+   "role": "function"
+  },
+  {
+   "x": 11.61,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F10",
+   "role": "function"
+  },
+  {
+   "x": 12.61,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F11",
+   "role": "function"
+  },
+  {
+   "x": 13.61,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F12",
+   "role": "function"
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "",
+   "role": "media",
+   "kind": "encoder"
+  },
+  {
+   "x": 0,
+   "y": 1.31,
+   "w": 1,
+   "h": 1,
+   "label": "`",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 1,
+   "y": 1.31,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 1.31,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 1.31,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 1.31,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 1.31,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 1.31,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 1.31,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 1.31,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 1.31,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 1.31,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 1.31,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 1.31,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 1.31,
+   "w": 2,
+   "h": 1,
+   "label": "Bksp",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 2.31,
+   "w": 1.5,
+   "h": 1,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1.5,
+   "y": 2.31,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2.5,
+   "y": 2.31,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3.5,
+   "y": 2.31,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 2.31,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 2.31,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 2.31,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 2.31,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 2.31,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 2.31,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 2.31,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 2.31,
+   "w": 1,
+   "h": 1,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 2.31,
+   "w": 1,
+   "h": 1,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 13.5,
+   "y": 2.31,
+   "w": 1.5,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 0,
+   "y": 3.31,
+   "w": 1.75,
+   "h": 1,
+   "label": "Caps",
+   "role": "modifier"
+  },
+  {
+   "x": 1.75,
+   "y": 3.31,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 2.75,
+   "y": 3.31,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 3.31,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 3.31,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 3.31,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 3.31,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 3.31,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 3.31,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 3.31,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 3.31,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 3.31,
+   "w": 1,
+   "h": 1,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 3.31,
+   "w": 2.25,
+   "h": 1,
+   "label": "Enter",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 4.31,
+   "w": 2.25,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 2.25,
+   "y": 4.31,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 3.25,
+   "y": 4.31,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 4.25,
+   "y": 4.31,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 5.25,
+   "y": 4.31,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 6.25,
+   "y": 4.31,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 7.25,
+   "y": 4.31,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 8.25,
+   "y": 4.31,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 9.25,
+   "y": 4.31,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 10.25,
+   "y": 4.31,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 11.25,
+   "y": 4.31,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 12.25,
+   "y": 4.31,
+   "w": 1.75,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 15,
+   "y": 1.31,
+   "w": 1,
+   "h": 1,
+   "label": "Home",
+   "role": "nav"
+  },
+  {
+   "x": 15,
+   "y": 2.31,
+   "w": 1,
+   "h": 1,
+   "label": "Del",
+   "role": "nav"
+  },
+  {
+   "x": 14,
+   "y": 4.31,
+   "w": 1,
+   "h": 1,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 0,
+   "y": 5.31,
+   "w": 1.25,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 5.31,
+   "w": 1.25,
+   "h": 1,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 2.5,
+   "y": 5.31,
+   "w": 1.25,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 3.75,
+   "y": 5.31,
+   "w": 6.25,
+   "h": 1,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 10.0,
+   "y": 5.31,
+   "w": 1.25,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 11.25,
+   "y": 5.31,
+   "w": 1.25,
+   "h": 1,
+   "label": "Fn",
+   "role": "modifier"
+  },
+  {
+   "x": 13,
+   "y": 5.31,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 14,
+   "y": 5.31,
+   "w": 1,
+   "h": 1,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 15,
+   "y": 5.31,
+   "w": 1,
+   "h": 1,
+   "label": "→",
+   "role": "nav"
+  }
+ ]
+}

@@ -23,7 +23,7 @@ import torch.nn.functional as F
 from PIL import Image, ImageFilter
 from torch.utils.data import DataLoader, Dataset
 
-from model import INPUT, ReaderNet
+from model import INPUT, ReaderNet, fit_vocab
 
 SIZE = INPUT                                                  # this run's input (--input)
 from vocab import COLOURS, VOCAB
@@ -198,9 +198,9 @@ def main():
     held_loader = DataLoader(Scenes(held, False), batch_size=32, num_workers=a.workers)
     net = ReaderNet(pretrained=not a.from_run, backbone=a.backbone, input=a.input).to(device)
     if a.from_run:
-        missing, unexpected = net.load_state_dict(torch.load(RUNS / a.from_run / "model.pt", map_location=device), strict=False)
-        assert not unexpected and all(k.startswith("names.") for k in missing), f"{a.from_run} does not fit: {missing[:4]} {unexpected[:4]}"
-        print(f"from {a.from_run}; new heads: {sorted({k.split('.')[1] for k in missing})}", flush=True)   # names the vocab gained since
+        state, grown = fit_vocab(net, torch.load(RUNS / a.from_run / "model.pt", map_location=device))
+        net.load_state_dict(state)
+        print(f"from {a.from_run}; heads grown since: {grown}", flush=True)   # names the vocab gained since
     opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 500) * 0.5 * (1 + math.cos(math.pi * min(s, a.steps) / a.steps)))
     out_dir = RUNS / a.name

@@ -1,0 +1,917 @@
+{
+ "id": "ducky-shine-7",
+ "name": "Ducky Shine 7 (full size, ANSI, 108 keys)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://cdn.inet.se/product/1600x900/6100609_0.png",
+   "what": "top-down product image of the Shine 7 Blackout (1024x368 px; 42.4 px/u across, 43.5 px/u down - the image is not square-scaled): all key positions by overlay",
+   "licence": "retailer copy of Ducky's product image; viewed for measurement only, not copied into the repo"
+  },
+  {
+   "url": "https://cdn.inet.se/product/1600x900/6100542_1.png",
+   "what": "smaller top-down image of the Gun Metal Grey Shine 7 (684x212 px): same layout",
+   "licence": "retailer copy of Ducky's product image; viewed for measurement only, not copied into the repo"
+  },
+  {
+   "url": "https://cdn.inet.se/product/1600x900/6100542_3.png",
+   "what": "angled close-up of the numpad corner: legends of the four extra keys (Cal, mute, volume down, volume up icons)",
+   "licence": "retailer copy of Ducky's product image; viewed for measurement only, not copied into the repo"
+  },
+  {
+   "url": "https://www.inet.se/produkt/6100542/ducky-shine-7-mx-red-rgb",
+   "what": "retailer page (Sweden) the images belong to; 458 x 134 mm",
+   "licence": "retailer listing"
+  }
+ ],
+ "confidence": "medium-high: small (~42 px/u) top-down product image with non-square scaling; layout is standard so errors are under 0.05 u.",
+ "notes": "No maker page is left (duckychannel.com.tw redirects to ducky.global, which does not list the Shine series), so the layout was measured on the retailer copies of Ducky's product images. Scale from the ` key left edge and the Backspace right edge (15 u) across, rows down; the result was overlaid on https://cdn.inet.se/product/1600x900/6100609_0.png and every cap sits in its box (~1 px = 0.03 u). Origin = top-left of Esc. The board is QMK fullsize_ansi exactly (F row 1.25 u above the number row as far as the sculpted caps let one see: 1.27 u measured between cap centres), plus four 1 u keys on the F-row line above the numpad columns (18.5-22.5 u): Calc, Mute, Vol-, Vol+ (legends Cal and speaker icons). Bottom row Ctrl, Win, Alt, Space 6.25, Alt, Win, Fn, Ctrl (1.25 u each). Not modelled: the lock indicator LEDs above the numpad. Count: 108 keys (108-key full size, as the brief and retailer photos show).",
+ "controls": [],
+ "keys": [
+  {
+   "x": 0.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Esc",
+   "role": "modifier"
+  },
+  {
+   "x": 2.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F1",
+   "role": "function"
+  },
+  {
+   "x": 3.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F2",
+   "role": "function"
+  },
+  {
+   "x": 4.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F3",
+   "role": "function"
+  },
+  {
+   "x": 5.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F4",
+   "role": "function"
+  },
+  {
+   "x": 6.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F5",
+   "role": "function"
+  },
+  {
+   "x": 7.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F6",
+   "role": "function"
+  },
+  {
+   "x": 8.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F7",
+   "role": "function"
+  },
+  {
+   "x": 9.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F8",
+   "role": "function"
+  },
+  {
+   "x": 11.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F9",
+   "role": "function"
+  },
+  {
+   "x": 12.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F10",
+   "role": "function"
+  },
+  {
+   "x": 13.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F11",
+   "role": "function"
+  },
+  {
+   "x": 14.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F12",
+   "role": "function"
+  },
+  {
+   "x": 0.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "`",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 1.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 2.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 3.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 4.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 5.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 6.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 7.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 8.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 9.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 10.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 11.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 12.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 13.0,
+   "y": 1.25,
+   "w": 2.0,
+   "h": 1.0,
+   "label": "Bksp",
+   "role": "modifier"
+  },
+  {
+   "x": 0.0,
+   "y": 2.25,
+   "w": 1.5,
+   "h": 1.0,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 13.5,
+   "y": 2.25,
+   "w": 1.5,
+   "h": 1.0,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 0.0,
+   "y": 3.25,
+   "w": 1.75,
+   "h": 1.0,
+   "label": "Caps",
+   "role": "modifier"
+  },
+  {
+   "x": 1.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 2.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 3.25,
+   "w": 2.25,
+   "h": 1.0,
+   "label": "Enter",
+   "role": "modifier"
+  },
+  {
+   "x": 0.0,
+   "y": 4.25,
+   "w": 2.25,
+   "h": 1.0,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 2.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 3.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 4.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 5.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 6.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 7.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 8.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 9.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 10.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 11.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 12.25,
+   "y": 4.25,
+   "w": 2.75,
+   "h": 1.0,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 0.0,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 2.5,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 3.75,
+   "y": 5.25,
+   "w": 6.25,
+   "h": 1.0,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 10.0,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 11.25,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 12.5,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Fn",
+   "role": "modifier"
+  },
+  {
+   "x": 13.75,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 15.25,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "PrtSc",
+   "role": "nav"
+  },
+  {
+   "x": 16.25,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "ScrLk",
+   "role": "nav"
+  },
+  {
+   "x": 17.25,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Pause",
+   "role": "nav"
+  },
+  {
+   "x": 15.25,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Ins",
+   "role": "nav"
+  },
+  {
+   "x": 16.25,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Home",
+   "role": "nav"
+  },
+  {
+   "x": 17.25,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "PgUp",
+   "role": "nav"
+  },
+  {
+   "x": 15.25,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Del",
+   "role": "nav"
+  },
+  {
+   "x": 16.25,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "End",
+   "role": "nav"
+  },
+  {
+   "x": 17.25,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "PgDn",
+   "role": "nav"
+  },
+  {
+   "x": 16.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 15.25,
+   "y": 5.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 16.25,
+   "y": 5.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 17.25,
+   "y": 5.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "→",
+   "role": "nav"
+  },
+  {
+   "x": 18.5,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Num",
+   "role": "numpad"
+  },
+  {
+   "x": 19.5,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "/",
+   "role": "numpad"
+  },
+  {
+   "x": 20.5,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "*",
+   "role": "numpad"
+  },
+  {
+   "x": 21.5,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "-",
+   "role": "numpad"
+  },
+  {
+   "x": 18.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "7",
+   "role": "numpad"
+  },
+  {
+   "x": 19.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "8",
+   "role": "numpad"
+  },
+  {
+   "x": 20.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "9",
+   "role": "numpad"
+  },
+  {
+   "x": 21.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 2.0,
+   "label": "+",
+   "role": "numpad"
+  },
+  {
+   "x": 18.5,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "4",
+   "role": "numpad"
+  },
+  {
+   "x": 19.5,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "5",
+   "role": "numpad"
+  },
+  {
+   "x": 20.5,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "6",
+   "role": "numpad"
+  },
+  {
+   "x": 18.5,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "1",
+   "role": "numpad"
+  },
+  {
+   "x": 19.5,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "2",
+   "role": "numpad"
+  },
+  {
+   "x": 20.5,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "3",
+   "role": "numpad"
+  },
+  {
+   "x": 21.5,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 2.0,
+   "label": "Enter",
+   "role": "numpad"
+  },
+  {
+   "x": 18.5,
+   "y": 5.25,
+   "w": 2.0,
+   "h": 1.0,
+   "label": "0",
+   "role": "numpad"
+  },
+  {
+   "x": 20.5,
+   "y": 5.25,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ".",
+   "role": "numpad"
+  },
+  {
+   "x": 18.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Calc",
+   "role": "system"
+  },
+  {
+   "x": 19.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Mute",
+   "role": "media"
+  },
+  {
+   "x": 20.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Vol-",
+   "role": "media"
+  },
+  {
+   "x": 21.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Vol+",
+   "role": "media"
+  }
+ ]
+}

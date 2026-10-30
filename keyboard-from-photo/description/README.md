@@ -25,11 +25,18 @@ description/
 │                            Norwegian, Danish, German) and the names on the other keys
 │   ├── make-products.py     writes products.json from sources/
 │   ├── products.json        product layouts: the keys of boards outside the standard layouts (split,
-│   │                        column-stagger, contoured, vintage, gaming, steno; 43 boards), keyed by the
-│   │                        layout.ref descriptions use, each with its legends, pitch, sources and confidence
-│   └── sources/             what products.json is made from: qmk/ (QMK's info.json and default keymap per
-│                            board, GPL-2.0), research/ (layouts researched from makers' firmware, manuals and
-│                            spec sheets, each listing its sources), kle/ (keyboard-layout-editor samples, MIT)
+│   │                        column-stagger, contoured, vintage, gaming, steno, and every SweClockers-study
+│   │                        board whose keys differ from a standard layout; 129 layouts), keyed by the
+│   │                        layout.ref descriptions use, each with its legends, pitch, sources and confidence;
+│   │                        a knob in a key's place is a key of kind encoder, knobs, rollers and dials on the
+│   │                        case are the entry's controls (centre in u, diameterMm, source). Its order is kept
+│   │                        and new layouts go at the end: the reader's layout names index it
+│   └── sources/             what products.json is made from: qmk/ (QMK's info.json or keyboard.json and default
+│                            keymap per board, GPL-2.0; newer ones fetched raw at a pinned commit of
+│                            qmk/qmk_firmware or Keychron's fork, recorded in make-products.py QMK_PINNED),
+│                            research/ (layouts from makers' firmware forks, VIA/Vial, manuals, spec sheets and
+│                            measured product photos, each listing its sources), kle/ (keyboard-layout-editor
+│                            samples, MIT)
 ├── standard/                standard-keyboard.json: SeeTangent's standard keyboard (a Swedish ISO TKL), built
 │                            for a photo of a keyboard the reader cannot read yet (publishing/make-standard.py)
 ├── validate.py              checks the schema, examples/, corpus/, standard/, invalid/, keycap-profiles.json and

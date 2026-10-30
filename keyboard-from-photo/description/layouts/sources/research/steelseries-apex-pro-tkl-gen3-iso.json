@@ -1,0 +1,775 @@
+{
+ "id": "steelseries-apex-pro-tkl-gen3-iso",
+ "name": "SteelSeries Apex Pro TKL Gen 3 (ISO UK)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://images.ctfassets.net/hmm5mo4qf4mf/2NCUmZaSjOoVcBrkyVlrw8/c35fa118d3f5561ddf74214ed26af6dd/apex_pro_tkl_gen_3_steel_pdp_img_buy_02.png",
+   "what": "top-down render of the Apex Pro TKL Gen 3 (Steel edition, transparent caps; 1920 px, about 85.2 px/u): every key, the OLED, roller and media key measured",
+   "licence": "SteelSeries product photo, measured only, not stored"
+  },
+  {
+   "url": "https://images.ctfassets.net/w5r1fvmogo3f/34bRvG9Xp28aNS3v7ZOCG2/47cd325e58529203828a5bec0cf97e25/apex_pro_gen_3_black_pdp_tile_d_family.jpg",
+   "what": "family render: black Gen 3 TKL shows the same OLED / roller / media-key block and nav cluster",
+   "licence": "SteelSeries product photo"
+  },
+  {
+   "url": "https://images.ctfassets.net/hmm5mo4qf4mf/6hu3KADMwoXrFwKGrnqfHJ/095c282b660f306d2489858f8aac0119/apex_pro_tkl_gen_3_white_img_buy_01_uk.png",
+   "what": "UK ISO packshot (angled): ISO Enter and the extra key beside a short left Shift, same OLED block",
+   "licence": "SteelSeries product photo"
+  },
+  {
+   "url": "https://images.ctfassets.net/hmm5mo4qf4mf/3CxdROt8G1NttSmw0jUCfS/c7a784fa7652b13d0395161ffa0eca46/apex_pro_tkl_gen_3_white_img_buy_01_nd.png",
+   "what": "Nordic ISO packshot (angled): same ISO frame with Nordic legends",
+   "licence": "SteelSeries product photo"
+  },
+  {
+   "url": "https://steelseries.com/gaming-keyboards/apex-pro-gen-3",
+   "what": "product page: TKL sold with US, UK, Nordic, DE, FR, JP image sets",
+   "licence": "facts only"
+  }
+ ],
+ "confidence": "medium-high: no VIA/QMK definition (SteelSeries GG firmware); a standard TKL key grid confirmed key by key on the maker's top-down render (all keys within about 0.05u of the 0.25u grid); the F-row-to-number-row gap is narrower than standard and was measured at 0.15u (+-0.05); OLED, roller and media key about 0.1u; ISO frame confirmed only on angled UK and Nordic packshots (Enter shape, short left Shift), positions assumed the same as ANSI",
+ "notes": "Measured on https://images.ctfassets.net/hmm5mo4qf4mf/2NCUmZaSjOoVcBrkyVlrw8/c35fa118d3f5561ddf74214ed26af6dd/apex_pro_tkl_gen_3_steel_pdp_img_buy_02.png (1920 px, 85.2 px/u horizontal, 84.3 px/u row pitch): origin top-left of Esc. Standard TKL positions: Esc, 1u gap, F1-F12 in groups of four with 0.5u gaps (F12 ends at x 15), number row at y 1.15 (the F-row sits closer than the usual 0.5u), nav 2x3 at x 15.25 aligned with the number and Q rows, Up at 16.25 in the shift row, arrows in the bottom row; bottom row 1.25u Ctrl/Win/Alt, 6.25u space, 1.25u Alt/Win/SteelSeries-Fn/Ctrl. Above the nav cluster, in place of PrtSc/ScrLk/Pause: the OLED panel (x 15.18-17.40), and right of it the knurled metal roller (top) and the small media key (below it). They are controls, not keys. ISO: UK and Nordic packshots show ISO Enter (top 1.5u at x 13.5, bottom 1.25u), the # key before it and the extra key beside a 1.25u left Shift; labels UK ISO. 85 keys: a standard TKL less PrtSc/ScrLk/Pause (SteelSeries prints no key count).",
+ "controls": [
+  {
+   "kind": "other",
+   "x": 16.29,
+   "y": 0.49,
+   "w": 2.22,
+   "h": 1.08,
+   "diameterMm": null,
+   "label": "OLED smart display",
+   "source": "https://images.ctfassets.net/hmm5mo4qf4mf/2NCUmZaSjOoVcBrkyVlrw8/c35fa118d3f5561ddf74214ed26af6dd/apex_pro_tkl_gen_3_steel_pdp_img_buy_02.png"
+  },
+  {
+   "kind": "roller",
+   "x": 17.62,
+   "y": 0.25,
+   "w": 0.5,
+   "h": 0.6,
+   "diameterMm": null,
+   "orientation": "wheel rolls toward / away from the user (axis left-right)",
+   "label": "metal roller (volume / OLED menu)",
+   "source": "https://images.ctfassets.net/hmm5mo4qf4mf/2NCUmZaSjOoVcBrkyVlrw8/c35fa118d3f5561ddf74214ed26af6dd/apex_pro_tkl_gen_3_steel_pdp_img_buy_02.png"
+  },
+  {
+   "kind": "button",
+   "x": 17.64,
+   "y": 0.82,
+   "w": 0.47,
+   "h": 0.3,
+   "diameterMm": null,
+   "label": "media key (play/pause, OLED select)",
+   "source": "https://images.ctfassets.net/hmm5mo4qf4mf/2NCUmZaSjOoVcBrkyVlrw8/c35fa118d3f5561ddf74214ed26af6dd/apex_pro_tkl_gen_3_steel_pdp_img_buy_02.png"
+  }
+ ],
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Esc",
+   "role": "modifier"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F1",
+   "role": "function"
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F2",
+   "role": "function"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F3",
+   "role": "function"
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F4",
+   "role": "function"
+  },
+  {
+   "x": 6.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F5",
+   "role": "function"
+  },
+  {
+   "x": 7.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F6",
+   "role": "function"
+  },
+  {
+   "x": 8.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F7",
+   "role": "function"
+  },
+  {
+   "x": 9.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F8",
+   "role": "function"
+  },
+  {
+   "x": 11.0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F9",
+   "role": "function"
+  },
+  {
+   "x": 12.0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F10",
+   "role": "function"
+  },
+  {
+   "x": 13.0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F11",
+   "role": "function"
+  },
+  {
+   "x": 14.0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F12",
+   "role": "function"
+  },
+  {
+   "x": 0,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "`",
+   "shift": "¬",
+   "role": "alpha"
+  },
+  {
+   "x": 1,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "£",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 1.15,
+   "w": 2,
+   "h": 1,
+   "label": "Bksp",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 2.15,
+   "w": 1.5,
+   "h": 1,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1.5,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2.5,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3.5,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 13.75,
+   "y": 2.15,
+   "w": 1.25,
+   "h": 2,
+   "label": "Enter",
+   "role": "modifier",
+   "x2": -0.25,
+   "y2": 0,
+   "w2": 1.5,
+   "h2": 1
+  },
+  {
+   "x": 0,
+   "y": 3.15,
+   "w": 1.75,
+   "h": 1,
+   "label": "Caps",
+   "role": "modifier"
+  },
+  {
+   "x": 1.75,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 2.75,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "'",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 3.15,
+   "w": 1,
+   "h": 1,
+   "label": "#",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 0,
+   "y": 4.15,
+   "w": 1.25,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 2.25,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 3.25,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 4.25,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 5.25,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 6.25,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 7.25,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 8.25,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 9.25,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 10.25,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 11.25,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 12.25,
+   "y": 4.15,
+   "w": 2.75,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 15.25,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "Ins",
+   "role": "nav"
+  },
+  {
+   "x": 16.25,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "Home",
+   "role": "nav"
+  },
+  {
+   "x": 17.25,
+   "y": 1.15,
+   "w": 1,
+   "h": 1,
+   "label": "PgUp",
+   "role": "nav"
+  },
+  {
+   "x": 15.25,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "Del",
+   "role": "nav"
+  },
+  {
+   "x": 16.25,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "End",
+   "role": "nav"
+  },
+  {
+   "x": 17.25,
+   "y": 2.15,
+   "w": 1,
+   "h": 1,
+   "label": "PgDn",
+   "role": "nav"
+  },
+  {
+   "x": 16.25,
+   "y": 4.15,
+   "w": 1,
+   "h": 1,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 0,
+   "y": 5.15,
+   "w": 1.25,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 5.15,
+   "w": 1.25,
+   "h": 1,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 2.5,
+   "y": 5.15,
+   "w": 1.25,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 3.75,
+   "y": 5.15,
+   "w": 6.25,
+   "h": 1,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 10.0,
+   "y": 5.15,
+   "w": 1.25,
+   "h": 1,
+   "label": "AltGr",
+   "role": "modifier"
+  },
+  {
+   "x": 11.25,
+   "y": 5.15,
+   "w": 1.25,
+   "h": 1,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 12.5,
+   "y": 5.15,
+   "w": 1.25,
+   "h": 1,
+   "label": "Fn",
+   "role": "modifier"
+  },
+  {
+   "x": 13.75,
+   "y": 5.15,
+   "w": 1.25,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 15.25,
+   "y": 5.15,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 16.25,
+   "y": 5.15,
+   "w": 1,
+   "h": 1,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 17.25,
+   "y": 5.15,
+   "w": 1,
+   "h": 1,
+   "label": "→",
+   "role": "nav"
+  }
+ ]
+}

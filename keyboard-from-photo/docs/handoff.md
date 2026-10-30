@@ -123,8 +123,9 @@ decides, or the mug session's next push carries it.
   (Space-cadet, Commodore 64). `expand` uses the product's own legends and pitch; a patch entry on
   one is matched by its legend (no ISO positions). A board said to be split always gets two cases.
   To add a board: put its layout JSON (the format of `sources/research/*.json`) in
-  `sources/research/` and its ref in `RESEARCH` in make-products.py, or a QMK board's info.json and
-  default keymap in `sources/qmk/` and a line in `QMK`.
+  `sources/research/` and its ref in `RESEARCH` in make-products.py, or a QMK board's raw
+  keyboard.json and default keymap, fetched at a pinned commit, in `sources/qmk/` and a line in
+  `QMK_PINNED`.
 - **Corpus: 186 of 192 build** (every board with a key layout); the 6 left are devices placed by
   pose alone (DataHand, CharaChorder, Twiddler, Azeron, Svalboard, Microwriter).
 - Known limits: per-key height and tilt (the Dactyl's research file has them) are not built, so
@@ -187,6 +188,33 @@ good training material.
   a knob; no legend style with main and shift side by side; fonts lack 💡 ᛒ ⌃ ⛶; no Topre build;
   the front legend field is dropped by `describe()`; the camera fit fails on steep, wide-angle
   photos; only the wedge case.
+
+### Every study board's layout (2026-10-30)
+
+- **products.json has 129 layouts** (43 before): 86 new, one per SweClockers-study board whose keys
+  are not a standard layout, with the ISO version where the maker sells one. Sources, in order:
+  QMK raw files pinned to a commit (`make-products.py` `QMK_PINNED`: qmk/qmk_firmware `f5db9621`,
+  Keychron's fork `57e682ca` (2025q3) and `666862cb` (wireless_playground); files in
+  `sources/qmk/<folder_with_underscores>.keyboard.json|keymap.c`), then VIA/Vial and NuPhy's QMK fork,
+  then measured maker photos (`sources/research/<id>.json`, each with its photo URLs, scale and
+  confidence). Keychron legends come from the Windows layer (the Mac layer prints media codes).
+- **Knobs**: a knob in a key's place is a key of `kind: "encoder"` (Q1/V1/Q2/Q3/Q5/Q6 Max, Q1 Pro and
+  HE, GMMK Pro, M1, Zoom75, 5075B, GMMK 3 Pro, TH80); knobs, dials, rollers and buttons on the case
+  are the product's `controls` (G915/G815, K100/K95, K65 Plus, Apex Pro, Azoth), which `expand()`
+  copies into `features.controls`. Screens, LEDs and badges are controls of kind `other` (not drawn).
+- **catalog/looks.json**: 108 of 118 boards are now `match: exact` (52 before); their
+  `layout-missing` cannotDraw entries are gone. Still missing: Razer BlackWidow V4 Pro (no straight
+  top-down photo; needs Razer's manual drawing or the owner's photo), Meletrix Zoom98 (QMK's layout
+  is a superset whose module zone does not match the photos), and 8 boards not counted from a photo
+  (VA69, Race 3, Neo75/80/65 x2, Mode Envoy and Eighty; Qwertykeys and Vortex publish no firmware).
+- **For the reader**: products.json keeps its order and appends, but `vocab.py` `VOCAB["ref"]` grew
+  from 59 to 145, so r2's layout head no longer fits: the next run must start fresh or load r2
+  without `names.ref` (`--from-run` loads with strict=False but a shape mismatch still raises).
+  Product layouts have no ISO positions, so their legends are the keymap's (US or UK), not the
+  description's language; a Nordic ISO product draws UK legends until products carry positions.
+- Corrections the research found to looks.json's other fields (not yet applied): Air60 V2 has no
+  F-row; MX Mechanical's bottom row has 8 keys; Muse65 HE's space is 6.25u; GMMK 3 Pro 100 % right
+  mods are Alt/Fn/Menu/Ctrl; the Apex Pro photo URLs show the Apex Pro Mini.
 
 ## Next, in order
 

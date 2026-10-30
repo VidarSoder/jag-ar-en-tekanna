@@ -1,5 +1,5 @@
 {
- "about": "How each board the SweClockers study names (docs/sweclockers-study.md) looks from the factory, as keyboard/1 pieces the synthetic data can draw from. Written 2026-10-30. 78 study models (118 boards: a row naming several products that look different has one board each). Layout: 52 boards (38 models) map exactly to an existing layout.ref in description/layouts; the rest name the closest ref and list the differences. Layouts the library lacks (missingLayout, boards using it): 75_ansi_gapped_knob (10), fullsize_ansi_gkeys_left (5), 75_ansi_16_frow (5), fullsize_ansi_108 (3), 1800_ansi (3), 96_ansi (2), 60_ansi_arrows (1), ortho_5x12 (1), fullsize_ansi_wkl (1), 66_ansi_fc660 (1), fullsize_ansi_compact (1), 65_ansi_gapped_knob (1), 75_ansi_oled_knob (1), tkl_ansi_screen (1), 65_ansi_screen (1), 65_ansi_blocker_knob (1), fullsize_ansi_knob (1), tkl_ansi_oled (1), fullsize_ansi_knob_numpad_toprow (1), fullsize_ansi_halfheight_frow (1), 80_ansi_compact (1), tkl_ansi_knob (1), tkl_ansi_no_frow_gap (1), split_3x6_3 (1), 75_ansi_gapped_knob_screen (1), 96_ansi_knob (1), 1800_ansi_module (1), 75_ansi_gapped (1), 65_ansi_two_rmods (1), 60_ansi_frow_arrows (1), 65_ansi_blocker_module (1), fullsize_ansi_flush_frow (1), tkl_ansi_f13 (1), 75_ansi_gapped_blocker (1), 65_ansi_short_space (1). 9 boards could not be counted from a top-down photo (match closest, missingLayout null). Keycap profile known for 96 of 118 boards (kits sold without caps leave it null); 186 stock colourways with hex colours. Most common things the builder cannot draw yet (models affected): layout-missing 52, knob 22, light-bar 22, badge-or-plate-logo 18, wrist-rest 11, screen 11, media-buttons 9, other 8, roller-or-wheel 8, low-profile-switch 7. Mode/GDK TK1 could not be identified (no boards). Colours are read off maker photos (renders and packshots, often RGB-lit: legend colours then null) and marked 'from product photo' with the image URL; they are a looks guide, not spec. Spec values live in boards.json (catalogId).",
+ "about": "How each board the SweClockers study names (docs/sweclockers-study.md) looks from the factory, as keyboard/1 pieces the synthetic data can draw from. Written 2026-10-30. 78 study models (118 boards: a row naming several products that look different has one board each). Layout: 108 boards (71 models) map exactly to a layout.ref in description/layouts (a standard layout, or a product layout in products.json: QMK, Keychron's and NuPhy's QMK forks, VIA/Vial, or measured from maker photos, each with its sources); the rest name the closest ref and list the differences. Layouts the library still lacks (missingLayout, boards using it): fullsize_ansi_gkeys_left (1, the BlackWidow V4 Pro: no top-down photo to measure), 1800_ansi_module (1, the Zoom98). 8 boards could not be counted from a top-down photo (match closest, missingLayout null). Keycap profile known for 96 of 118 boards (kits sold without caps leave it null); 186 stock colourways with hex colours. Most common things the builder cannot draw yet (models affected): knob 22, light-bar 22, badge-or-plate-logo 18, wrist-rest 11, screen 11, media-buttons 9, other 8, roller-or-wheel 8, low-profile-switch 7, layout-missing 7. Mode/GDK TK1 could not be identified (no boards). Colours are read off maker photos (renders and packshots, often RGB-lit: legend colours then null) and marked 'from product photo' with the image URL; they are a looks guide, not spec. Spec values live in boards.json (catalogId).",
  "models": [
   {
    "studyRank": 1,
@@ -378,19 +378,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:ducky-shine-7",
+      "isoRef": "catalog:ducky-shine-7-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "separate",
       "bottomRow": "6.25u",
-      "differences": [
-       "four extra keys above the numpad on the F-row line (108 keys), counted in the retailer packshots",
-       "otherwise the standard gapped full-size layout with 6.25u space"
-      ],
-      "missingLayout": "fullsize_ansi_108"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -454,10 +451,6 @@
       }
      ],
      "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "108-key full size with four keys above the numpad"
-      },
       {
        "what": "other",
        "detail": "printed artwork on the spacebar"
@@ -918,21 +911,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:glorious-gmmk-pro",
+      "isoRef": "catalog:glorious-gmmk-pro-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t-dropped",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "counted on the top-down packshot: F-row gapped (gaps after Esc, F4, F8, F12) with a row gap below it",
-       "PrtSc after F12, then a rotary knob above the right column in place of the column's top key",
-       "right column Del/PgUp/PgDn/End below the knob",
-       "arrows dropped below the bottom row line, Up arrow dropped beside the 1.75u right shift"
-      ],
-      "missingLayout": "75_ansi_gapped_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -990,10 +978,6 @@
       {
        "what": "light-bar",
        "detail": "diffused RGB side light strips on both sides"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "75% with gapped F-row, knob and dropped arrows"
       }
      ],
      "notes": "Prebuilt Black Slate ships with white caps. Legends are shine-through and tinted by the RGB in the packshot (a dark violet-grey, about #433570, on the W key), so the unlit legend colour is left null. White Ice (grey case) is listed in the archived specs but no photo of it was fetched."
@@ -1098,22 +1082,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:glorious-gmmk-2-96",
+      "isoRef": "catalog:glorious-gmmk-2-96-iso",
+      "match": "exact",
       "functionRow": "flush",
       "arrows": "inverted-t",
       "navCluster": "other",
       "numpad": "integrated",
       "bottomRow": "6.25u",
-      "differences": [
-       "96% compact: no gap between alphas, arrows and numpad (counted on the maker's layout image)",
-       "F-row flush: Esc F1-F12 PrtSc Del Ins PgUp PgDn in one row, no gaps",
-       "no nav cluster; Ins/Del/PgUp/PgDn moved to the F-row",
-       "1u Alt/Fn/Ctrl on the right, arrows tucked under the right shift (shortened 1.75u)",
-       "numpad directly right of arrows; 0 and Del in the bottom row beside the arrows"
-      ],
-      "missingLayout": "96_ansi"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -1166,10 +1144,6 @@
       }
      ],
      "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "no 96% layout in the library"
-      },
       {
        "what": "badge-or-plate-logo",
        "detail": "logo Esc cap"
@@ -1277,20 +1251,16 @@
       "height": "low-profile"
      },
      "layout": {
-      "ref": "qmk:60_ansi",
-      "isoRef": "qmk:60_iso",
-      "match": "closest",
+      "ref": "catalog:cooler-master-sk622",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "none",
       "arrows": "in-row",
       "navCluster": "none",
       "numpad": "none",
       "bottomRow": "other",
-      "differences": [
-       "arrow keys squeezed into the bottom-right: shortened right shift with Up beside it and Left/Down/Right after a shortened right-mod group (render photo)",
-       "Delete key at the right end of the shift row",
-       "otherwise 60% rows; exact bottom-row widths not counted from the angled render"
-      ],
-      "missingLayout": "60_ansi_arrows"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -1341,10 +1311,6 @@
       }
      ],
      "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "60% with in-row arrows"
-      },
       {
        "what": "low-profile-switch",
        "detail": "TTC low-profile switches"
@@ -1541,20 +1507,16 @@
       "height": "low-profile"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:logitech-g915",
+      "isoRef": "catalog:logitech-g915-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "separate",
       "bottomRow": "6.25u",
-      "differences": [
-       "a column of five G-keys (G1-G5) to the left of the main block",
-       "media buttons and volume roller over the numpad in the top bezel",
-       "otherwise standard full-size key positions"
-      ],
-      "missingLayout": "fullsize_ansi_gkeys_left"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -1605,10 +1567,6 @@
       }
      ],
      "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "full size with G1-G5 macro column"
-      },
       {
        "what": "macro-keys",
        "detail": "G1-G5 left column"
@@ -1701,19 +1659,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:ortho_4x12",
+      "ref": "catalog:olkb-preonic",
       "isoRef": null,
-      "match": "closest",
+      "match": "exact",
       "functionRow": "none",
       "arrows": "in-row",
       "navCluster": "none",
       "numpad": "none",
       "bottomRow": "grid",
-      "differences": [
-       "adds a fifth row (number row) on top: 12x5 grid, 60 positions",
-       "otherwise the same 1u ortholinear grid"
-      ],
-      "missingLayout": "ortho_5x12"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": null,
@@ -1749,12 +1704,7 @@
       "source": "https://olkb.com/products/planck-lo-pro-bottom-case"
      },
      "colourways": [],
-     "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "no 5x12 ortholinear layout in the library"
-      }
-     ],
+     "cannotDraw": [],
      "notes": "QMK readme: 'A compact 50% (12x5) ortholinear keyboard kit made and sold by OLKB and Massdrop' (PCB rev1-rev3). No product is sold on olkb.com, so no colourway."
     }
    ]
@@ -1773,20 +1723,16 @@
       "height": "high"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:ibm-model-m-101",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "separate",
       "bottomRow": "7u-wkl",
-      "differences": [
-       "101 keys: no Windows or Menu keys; bottom row Ctrl 1.5u, 1u gap, Alt 1.5u, 7u space, Alt 1.5u, 1u gap, Ctrl 1.5u",
-       "Esc separated from F1 by a wider gap (about 1u) than on modern boards",
-       "wide top bezel with IBM badge and three lock LEDs above the numpad"
-      ],
-      "missingLayout": "fullsize_ansi_wkl"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -1837,10 +1783,6 @@
       }
      ],
      "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "101-key winkeyless full-size layout"
-      },
       {
        "what": "buckling-spring-mechanism",
        "detail": "buckling spring switches"
@@ -2060,19 +2002,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:kbdfans-kbd75",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "flush",
       "arrows": "in-row",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "F-row has 16 keys (Esc, F1-F12, Print, Scroll Lock, Pause in the retailer's built photo; QMK kbdfans/kbd75/rev2 LAYOUT_75_ansi has 16 keys in row 0); the library's qmk:75_ansi has 15, leaving the top-right position empty",
-       "right column Home, Page Up, Page Down, End as in the library ref (seen in photo)"
-      ],
-      "missingLayout": "75_ansi_16_frow"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -2123,10 +2062,6 @@
       }
      ],
      "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "16-key F-row"
-      },
       {
        "what": "light-bar",
        "detail": "RGB-lit acrylic mid-layer around the case"
@@ -2235,20 +2170,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:keychron-q1-max",
+      "isoRef": "catalog:keychron-q1-max-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t-dropped",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "F-row gapped: a 0.25u row gap below it and gaps after Esc, F4, F8 and F12 (counted in the top-down product photo)",
-       "Del sits at the end of the F-row and a knob replaces the F-row's last key position",
-       "right column holds PgUp, PgDn, Home (no End); arrows dropped about 0.25u below the main block"
-      ],
-      "missingLayout": "75_ansi_gapped_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -2338,10 +2269,6 @@
       {
        "what": "knob",
        "detail": "rotary knob top right"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "75% with gapped F-row and knob"
       }
      ],
      "notes": "Legend colours are from small anti-aliased strokes and read lighter (on light caps) or darker (on dark caps) than the true ink."
@@ -2533,17 +2460,15 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:65_ansi",
-      "isoRef": "qmk:65_iso",
-      "match": "closest",
+      "ref": "catalog:ducky-one-2-sf",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "none",
       "arrows": "inverted-t",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "not counted from a photo in this pass; 65% with right column and arrows"
-      ],
+      "differences": [],
       "missingLayout": null
      },
      "layoutsSold": {
@@ -2580,12 +2505,7 @@
       "source": null
      },
      "colourways": [],
-     "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "bottom row not verified"
-      }
-     ],
+     "cannotDraw": [],
      "notes": "Gap: photo download failed (rate limit)."
     }
    ]
@@ -2702,19 +2622,16 @@
       "height": "low-profile"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:logitech-g815",
+      "isoRef": "catalog:logitech-g815-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "separate",
       "bottomRow": "6.25u",
-      "differences": [
-       "column of five G-keys (G1-G5) left of the main block (top-down photo)",
-       "M1-M3/MR and mode buttons above the F-row, media buttons and roller above the numpad"
-      ],
-      "missingLayout": "fullsize_ansi_gkeys_left"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -2765,10 +2682,6 @@
       }
      ],
      "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "G-key column"
-      },
       {
        "what": "macro-keys",
        "detail": "G1-G5 and M1-M3/MR"
@@ -3187,17 +3100,15 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:60_ansi",
-      "isoRef": "qmk:60_iso",
+      "ref": "catalog:kbdfans-kbd75",
+      "isoRef": null,
       "match": "exact",
       "functionRow": "none",
       "arrows": "layer",
       "navCluster": "none",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "case sold in three cut-outs: WK (standard 6.25u bottom row, this ref), WKL (winkeyless 1.5/1.5/7/1.5/1.5 bottom row; library has no 60% WKL ref) and HHKB (qmk:60_hhkb). Key positions within each assumed standard; KBDfans' photos show the bare case."
-      ],
+      "differences": [],
       "missingLayout": null
      },
      "layoutsSold": {
@@ -3390,21 +3301,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:65_ansi_blocker",
-      "isoRef": "qmk:65_iso_blocker",
-      "match": "closest",
+      "ref": "catalog:leopold-fc660m",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "none",
       "arrows": "inverted-t",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "right column has only Insert and Delete (top two rows); nothing right of Enter",
-       "the arrow cluster and the Ins/Del column are set off from the main block by a gap (about 0.5u), not flush",
-       "right shift is longer and there is no PgUp/PgDn/End column",
-       "bottom-row mods 1.25u with a gap before the arrows"
-      ],
-      "missingLayout": "66_ansi_fc660"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -3454,12 +3360,7 @@
        "page": "https://mechanicalkeyboards.com/products/leopold-fc660m-greyblue-pd"
       }
      ],
-     "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "FC660 66-key layout with offset Ins/Del column and arrows"
-      }
-     ],
+     "cannotDraw": [],
      "notes": "Retailer top-down packshot. Layout differences read from the photo (approximate gap sizes, not measured). Legend colours low-confidence. Other colourways sold (Black, Yellow/Blue white case, White/Pink BT...) not measured."
     },
     {
@@ -3471,21 +3372,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:leopold-fc980m",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t-dropped",
       "navCluster": "other",
       "numpad": "integrated",
       "bottomRow": "6.25u",
-      "differences": [
-       "1800-compact: the nav cluster is folded into the numpad block (Home/End/PgUp/PgDn/Ins/Del above and beside the numpad), no separate nav cluster",
-       "arrows dropped below the right shift row and pushed against the numpad, numpad 0 shortened",
-       "the right F-row block sits over the numpad (PrtSc/ScrLk/Pause area replaced)",
-       "overall about 3u narrower than fullsize"
-      ],
-      "missingLayout": "1800_ansi"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -3535,12 +3431,7 @@
        "page": "https://mechanicalkeyboards.com/products/leopold-fc980mbt-bluetooth-greyblue-pd"
       }
      ],
-     "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "no 1800 / 98-key layout in the library"
-      }
-     ],
+     "cannotDraw": [],
      "notes": "Listing says 'Space saving 1800 layout'. Photo is the Bluetooth FC980MBT; the wired FC980M has the same layout. Layout differences are described from the photo at small size; low-confidence on exact key positions. Legend colours low-confidence."
     }
    ]
@@ -3741,20 +3632,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:cherry-mx-board-3-0-s",
+      "isoRef": "catalog:cherry-mx-board-3-0-s-iso",
+      "match": "exact",
       "functionRow": "flush",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "separate",
       "bottomRow": "6.25u",
-      "differences": [
-       "F-row flush: no 0.25u gap between the F-row and the number row, and no gaps within the F-row (Esc..F12 then PrtSc/ScrLk/Pause in one continuous row)",
-       "no 0.25u gaps between the main block, nav cluster and numpad (keys sit on one continuous grid)",
-       "overall narrower and shorter than fullsize"
-      ],
-      "missingLayout": "fullsize_ansi_compact"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -3832,10 +3719,6 @@
      ],
      "cannotDraw": [
       {
-       "what": "layout-missing",
-       "detail": "full-size with flush F-row and no cluster gaps"
-      },
-      {
        "what": "light-bar",
        "detail": "RGB per-key backlight (RGB models)"
       }
@@ -3858,20 +3741,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:monsgeek-m1",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t-dropped",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "counted on the top-down packshot: F-row gapped (Esc, F1-F4, F5-F8, F9-F12) with a row gap below it, Del after F12 and a knob top right",
-       "right column Home/PgUp/PgDn/End",
-       "1u Alt/Fn/Ctrl on the right, arrows dropped below the bottom row, Up dropped beside right shift"
-      ],
-      "missingLayout": "75_ansi_gapped_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -3938,10 +3817,6 @@
       {
        "what": "knob",
        "detail": "knob top right"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "gapped 75% with knob, dropped arrows"
       }
      ],
      "notes": "Legends are RGB-lit (yellow-white on the Black packshot), unlit colour left null. Purple, Pink and Blue also sold (not measured). Same layout as the Akko 5075B."
@@ -3962,21 +3837,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:meletrix-zoom75",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t-dropped",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "counted on the Sky Blue prototype photo (slight angle): F-row gapped (Esc, F1-F4, F5-F8, F9-F12, one key) with a row gap below it",
-       "module (knob by default, or screen) above the right column in place of the column's top key",
-       "right column below it",
-       "bottom row 1.25u Ctrl/Win/Alt, 6.25u space, two 1.25u mods, gap, arrows dropped below the bottom row; Up arrow dropped beside the right shift"
-      ],
-      "missingLayout": "75_ansi_gapped_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -4056,10 +3926,6 @@
       {
        "what": "knob",
        "detail": "knob module top right (screen module optional)"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "gapped 75% with module and dropped arrows"
       }
      ],
      "notes": "Kit: keycaps and switches not included, so cap colours are null; give it any stock cap set. Photos are lit prototype shots, so case values are approximate (White top lit #e1ebec, its shaded front reads #b0bebe). 17 case colours listed by CannonKeys."
@@ -4080,21 +3946,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:corsair-k65-plus",
+      "isoRef": "catalog:corsair-k65-plus-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t-dropped",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "other",
-      "differences": [
-       "F-row gapped (gaps after Esc, F4, F8, F12) with a small row gap below it, Delete after F12 and a rotary dial at the top right (top-down photo)",
-       "right column Home / PgUp / PgDn only",
-       "arrow cluster dropped slightly below the right column with three indicator LEDs beside the Up arrow",
-       "bottom-row widths not counted exactly; right mods narrower than 1.25u"
-      ],
-      "missingLayout": "75_ansi_gapped_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -4145,10 +4006,6 @@
       }
      ],
      "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "gapped 75% with dial"
-      },
       {
        "what": "knob",
        "detail": "rotary dial top right"
@@ -4254,21 +4111,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:65_ansi",
-      "isoRef": "qmk:65_iso",
-      "match": "closest",
+      "ref": "catalog:keychron-q2-max",
+      "isoRef": "catalog:keychron-q2-max-iso",
+      "match": "exact",
       "functionRow": "none",
       "arrows": "inverted-t-dropped",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "knob at the top of the right column (number row)",
-       "right column under the knob holds only Del and Home; no key right of the Up arrow",
-       "right column and arrows set apart from the main block by a gap and dropped (seen in top-down product photo)",
-       "bottom row right: three 1u keys (cmd, fn1, fn2) as in 65_ansi"
-      ],
-      "missingLayout": "65_ansi_gapped_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -4341,10 +4193,6 @@
       {
        "what": "knob",
        "detail": "rotary knob top right"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "65% with knob and separated right column"
       }
      ],
      "notes": "The original Q2 also came in Silver Grey and Navy Blue (OSA keycaps); not measured."
@@ -4857,21 +4705,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:asus-rog-azoth",
+      "isoRef": "catalog:asus-rog-azoth-iso",
+      "match": "exact",
       "functionRow": "flush",
       "arrows": "inverted-t-dropped",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "top row is Esc + F1-F12 only; an OLED display and a three-way control knob take the place of the last F-row keys (top-down photo)",
-       "right column Ins / Del / PgUp / PgDn",
-       "arrow cluster dropped into a recessed corner below the right column",
-       "small gap between the F-row and the number row"
-      ],
-      "missingLayout": "75_ansi_oled_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -4936,10 +4779,6 @@
      ],
      "cannotDraw": [
       {
-       "what": "layout-missing",
-       "detail": "75% with OLED and knob"
-      },
-      {
        "what": "screen",
        "detail": "monochrome OLED top right"
       },
@@ -4970,19 +4809,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:tkl_ansi",
-      "isoRef": "qmk:tkl_iso",
-      "match": "closest",
+      "ref": "catalog:qwertykeys-qk80-mk2",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "nav cluster has only two rows (Print/Scroll/Pause and Insert/Home/PgUp); the third row (Del/End/PgDn) is replaced by an LCD screen and a dot-matrix LED panel (counted in the top-down prebuilt photo)",
-       "nav cluster sits in its own framed island of the top case"
-      ],
-      "missingLayout": "tkl_ansi_screen"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -5070,10 +4906,6 @@
       {
        "what": "screen",
        "detail": "LCD screen and dot-matrix LED in the nav cluster's third row"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "TKL without Del/End/PgDn"
       }
      ],
      "notes": "Colours from the prebuilt edition's top-down renders (same case colours as the kit). Grey edition: legends white with blue sub-legends (cluster #a1b8c6), blue spacebar. Pink: lavender spacebar and shifts. White: light-blue Enter. Accent keys seen in product photo. Kit colours also Anodized Ice Blue and Anodized Silver."
@@ -5087,19 +4919,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:65_ansi",
-      "isoRef": "qmk:65_iso",
-      "match": "closest",
+      "ref": "catalog:qwertykeys-qk65-mk3",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "none",
       "arrows": "inverted-t",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "LCD screen module (with dot-matrix display and buttons) at the right end of the board, beyond the key area",
-       "exact key positions not counted: maker photos are angled 3/4 views"
-      ],
-      "missingLayout": "65_ansi_screen"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -5155,10 +4984,6 @@
        "detail": "LCD screen module at the right end"
       },
       {
-       "what": "layout-missing",
-       "detail": "65% plus screen module"
-      },
-      {
        "what": "other",
        "detail": "multi-colour novelty caps (yellow, teal, red, blue PlayStation-style symbols) on some number keys and the arrows"
       }
@@ -5182,21 +5007,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:glorious-gmmk-3-pro-75",
+      "isoRef": "catalog:glorious-gmmk-3-pro-75-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "counted on the top-down packshot: F-row gapped (Esc, F1-F4, F5-F8, F9-F12 in separate groups) with a row gap below it; no PrtSc/Del in the F-row",
-       "badge/LED tile and rotary knob above the right column instead of keys",
-       "right column Del/PgUp/PgDn/End",
-       "bottom row: 1.25u Ctrl/Win/Alt, 6.25u space, 1.25u Alt and Fn, no right Ctrl, a gap, then the arrows in a separate recessed island; Up arrow beside the shortened right shift"
-      ],
-      "missingLayout": "75_ansi_gapped_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -5279,10 +5099,6 @@
       {
        "what": "hall-effect-mechanism",
        "detail": "PRO HE and HE versions use Fox HE magnetic switches"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "75% with gapped F-row, knob/badge, arrow island"
       }
      ],
      "notes": "Legends are shine-through and RGB-lit in the renders, so unlit legend colour left null. Silver case value is the top face inside the rim (#828282); the rim reads about #cccccc. Non-Pro GMMK 3 / GMMK 3 HE (plastic case, Black and White) share the layout; not measured."
@@ -5296,21 +5112,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:65_ansi_blocker",
-      "isoRef": "qmk:65_iso_blocker",
-      "match": "closest",
+      "ref": "catalog:glorious-gmmk-3-pro-65",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "none",
       "arrows": "inverted-t",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "counted on the top-down packshot: rotary knob in place of the column's top key (right of Backspace)",
-       "badge/LED tile in place of the second column key (right of backslash)",
-       "column below holds only PgUp and PgDn",
-       "1.25u Alt and Fn, gap, arrows in a recessed island"
-      ],
-      "missingLayout": "65_ansi_blocker_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -5376,10 +5187,6 @@
       {
        "what": "hall-effect-mechanism",
        "detail": "HE versions"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "65% with knob and badge in the column"
       }
      ],
      "notes": "Silver also sold (store JSON GLO-KB-GMMK3-PRO-65-PB-FOX-W-SIL-US), same colours as the 75% Silver."
@@ -5393,19 +5200,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:glorious-gmmk-3-pro-100",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "separate",
       "bottomRow": "6.25u",
-      "differences": [
-       "counted on the top-down packshot: badge tile and rotary knob above the numpad (adds a knob)",
-       "right bottom row is Alt, Fn, a small lit gap, Ctrl instead of four 1.25u mods"
-      ],
-      "missingLayout": "fullsize_ansi_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -5471,10 +5275,6 @@
       {
        "what": "hall-effect-mechanism",
        "detail": "HE versions"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "full size with knob, 3 right mods"
       }
      ],
      "notes": "Alpha cap colour reused from the 75% Black (same caps); case measured on this photo (#131313). Silver also sold."
@@ -5495,19 +5295,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:tkl_ansi",
-      "isoRef": "qmk:tkl_iso",
-      "match": "closest",
+      "ref": "catalog:steelseries-apex-pro-tkl-gen3",
+      "isoRef": "catalog:steelseries-apex-pro-tkl-gen3-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "OLED display and a roller/media key take the place of PrtSc / ScrLk / Pause above the nav cluster (packshot)",
-       "otherwise TKL positions (angled render, Nordic ISO legends)"
-      ],
-      "missingLayout": "tkl_ansi_oled"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -5572,10 +5369,6 @@
      ],
      "cannotDraw": [
       {
-       "what": "layout-missing",
-       "detail": "TKL with OLED in the F-row's nav block"
-      },
-      {
        "what": "screen",
        "detail": "OLED smart display"
       },
@@ -5610,19 +5403,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:keychron-q6-max",
+      "isoRef": "catalog:keychron-q6-max-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "separate",
       "bottomRow": "6.25u",
-      "differences": [
-       "knob in the gap between F12 and the nav cluster's top row",
-       "four extra keys above the numpad in the F-row line (seen in top-down product photo)"
-      ],
-      "missingLayout": "fullsize_ansi_knob_numpad_toprow"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -5696,10 +5486,6 @@
       {
        "what": "knob",
        "detail": "rotary knob top right"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "full size with knob and extra numpad top row"
       }
      ],
      "notes": "The keyboard fills less of this photo than the Q1/Q2 shots, so legend values are rough."
@@ -5816,21 +5602,16 @@
       "height": "chiclet"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:logitech-mx-keys-s",
+      "isoRef": "catalog:logitech-mx-keys-s-iso",
+      "match": "exact",
       "functionRow": "half-height",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "separate",
       "bottomRow": "other",
-      "differences": [
-       "F-row of half-height keys, no gaps between F-key groups and no row gap below it",
-       "three Easy-Switch keys above the nav cluster and four function keys above the numpad in the same half-height row",
-       "bottom row has 7 keys (ctrl, opt/start, cmd/alt, space, alt/cmd, fn, ctrl); no menu key",
-       "keys sit in a top plate with gaps between them (counted in the top-down product photo)"
-      ],
-      "missingLayout": "fullsize_ansi_halfheight_frow"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -5907,12 +5688,7 @@
        "page": "https://www.logitech.com/en-us/shop/p/mx-keys-s"
       }
      ],
-     "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "full size with half-height F-row and Logitech bottom row"
-      }
-     ],
+     "cannotDraw": [],
      "notes": "Images fetched from Logitech's image server as JPEG at 900 px (the page lists PNGs). Rose was listed in the catalogue but the current page names only Graphite, Pale Gray and Black."
     }
    ]
@@ -6265,21 +6041,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:tkl_ansi",
-      "isoRef": "qmk:tkl_iso",
-      "match": "closest",
+      "ref": "catalog:wooting-80he",
+      "isoRef": "catalog:wooting-80he-iso",
+      "match": "exact",
       "functionRow": "flush",
       "arrows": "inverted-t",
       "navCluster": "other",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "compact 80%: read off the maker's front renders, F-row Esc F1-F12 then Mode, PrtSc, Pause with no gaps after Esc/F4/F8",
-       "nav block is 2x2 (Ins PgUp / Del PgDn) with no Home/End, sitting tight to the alphas",
-       "status LED strip under the nav block",
-       "bottom row Ctrl Win Alt, 6.25u space, Alt Ctrl Fn, then arrows; Up arrow above them in the shift row"
-      ],
-      "missingLayout": "80_ansi_compact"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -6380,10 +6151,6 @@
       {
        "what": "transparent-case",
        "detail": "Ghost and Frost are translucent PCR ABS"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "compact 80% with 2x2 nav"
       }
      ],
      "notes": "Case styles are low front-angle renders, so case values are the front face of the case. Black caps' backlit legends read about #4f4f4f in the render; left null as they are lit. Zinc Alloy Black and White also sold (White case reads about #c2c2c2 with white caps)."
@@ -6404,18 +6171,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:varmilo-va108",
+      "isoRef": "catalog:varmilo-va109",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "separate",
       "bottomRow": "6.25u",
-      "differences": [
-       "four extra keys above the numpad on the F-row line (108 keys), counted in the maker photo"
-      ],
-      "missingLayout": "fullsize_ansi_108"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -6467,10 +6232,6 @@
      ],
      "cannotDraw": [
       {
-       "what": "layout-missing",
-       "detail": "108-key full size with four keys above the numpad"
-      },
-      {
        "what": "other",
        "detail": "printed whale artwork on the spacebar and themed novelty keys"
       }
@@ -6493,18 +6254,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:keychron-k2-max",
+      "isoRef": "catalog:keychron-k2-max-iso",
+      "match": "exact",
       "functionRow": "flush",
       "arrows": "inverted-t",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "16-key F-row (Esc, F1-F12 and three more keys) over a 16u-wide board; the library's qmk:75_ansi has a 15-key F-row, so 84-key 75% boards do not match it exactly"
-      ],
-      "missingLayout": "75_ansi_16_frow"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -6569,12 +6328,7 @@
        "page": "https://www.keychron.com/products/keychron-k2-max-qmk-wireless-mechanical-keyboard"
       }
      ],
-     "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "84-key 75% with a 16-key F-row"
-      }
-     ],
+     "cannotDraw": [],
      "notes": "Key count 84 (catalog). Older K2 (V1/V2) had ABS OEM caps; not measured."
     }
    ]
@@ -6690,19 +6444,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:corsair-k100",
+      "isoRef": "catalog:corsair-k100-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "separate",
       "bottomRow": "6.25u",
-      "differences": [
-       "a column of six G-keys (G1-G6) left of the main block (top-down photo)",
-       "iCUE control wheel and buttons top left, media keys over the numpad, volume roller top right"
-      ],
-      "missingLayout": "fullsize_ansi_gkeys_left"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -6761,10 +6512,6 @@
      ],
      "cannotDraw": [
       {
-       "what": "layout-missing",
-       "detail": "G-key column"
-      },
-      {
        "what": "macro-keys",
        "detail": "G1-G6"
       },
@@ -6800,19 +6547,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:corsair-k95-platinum-xt",
+      "isoRef": "catalog:corsair-k95-platinum-xt-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "separate",
       "bottomRow": "6.25u",
-      "differences": [
-       "column of six G-keys left of the main block (top-down photo)",
-       "profile buttons top left, media keys over the numpad, volume roller"
-      ],
-      "missingLayout": "fullsize_ansi_gkeys_left"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -6871,10 +6615,6 @@
      ],
      "cannotDraw": [
       {
-       "what": "layout-missing",
-       "detail": "G-key column"
-      },
-      {
        "what": "macro-keys",
        "detail": "G1-G6"
       },
@@ -6913,18 +6653,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:tkl_ansi",
-      "isoRef": "qmk:tkl_iso",
-      "match": "closest",
+      "ref": "catalog:keychron-q3-max",
+      "isoRef": "catalog:keychron-q3-max-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "knob in the gap between F12 and the PrtSc/ScrLk/Pause group (seen in top-down product photo)"
-      ],
-      "missingLayout": "tkl_ansi_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -6997,10 +6735,6 @@
       {
        "what": "knob",
        "detail": "rotary knob top right"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "TKL with knob in the F-row"
       }
      ],
      "notes": ""
@@ -7021,18 +6755,16 @@
       "height": "low-profile"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:lofree-flow84",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "flush",
       "arrows": "inverted-t",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "16-key F-row (Esc, F1-F12 and three more keys) over a 16u-wide board; the library's qmk:75_ansi has a 15-key F-row, so 84-key 75% boards do not match it exactly; the 16-key F-row is taken from the stated 84-key count (16+15+15+14+14+10), not counted on a top-down photo"
-      ],
-      "missingLayout": "75_ansi_16_frow"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -7105,10 +6837,6 @@
       {
        "what": "low-profile-switch",
        "detail": "Kailh low-profile POM switches"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "not verified against a top-down photo"
       }
      ],
      "notes": "Only angled renders are offered on the product page."
@@ -7129,18 +6857,16 @@
       "height": "low-profile"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:keychron-k3-max",
+      "isoRef": "catalog:keychron-k3-max-iso",
+      "match": "exact",
       "functionRow": "flush",
       "arrows": "inverted-t",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "16-key F-row (Esc, F1-F12 and three more keys) over a 16u-wide board; the library's qmk:75_ansi has a 15-key F-row, so 84-key 75% boards do not match it exactly"
-      ],
-      "missingLayout": "75_ansi_16_frow"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -7227,10 +6953,6 @@
       {
        "what": "low-profile-switch",
        "detail": "Gateron low-profile MX-style switches"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "84-key 75% with a 16-key F-row"
       }
      ],
      "notes": ""
@@ -7244,18 +6966,16 @@
       "height": "low-profile"
      },
      "layout": {
-      "ref": "qmk:tkl_ansi",
-      "isoRef": "qmk:tkl_iso",
-      "match": "closest",
+      "ref": "catalog:keychron-k1-pro",
+      "isoRef": "catalog:keychron-k1-pro-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "rows evenly spaced: no 0.25u gap between the F-row and the number row (seen in top-down product photo)"
-      ],
-      "missingLayout": "tkl_ansi_no_frow_gap"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -7313,10 +7033,6 @@
       {
        "what": "low-profile-switch",
        "detail": "Gateron low-profile switches"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "TKL without the F-row gap"
       }
      ],
      "notes": ""
@@ -7610,20 +7326,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:split_3x5_2",
+      "ref": "catalog:corne",
       "isoRef": null,
-      "match": "closest",
+      "match": "exact",
       "functionRow": "none",
       "arrows": "layer",
       "navCluster": "none",
       "numpad": "none",
       "bottomRow": "thumb-cluster",
-      "differences": [
-       "6 columns per half, not 5 (outer pinky column added: Tab/Ctrl/Shift left, Bksp/quote/Esc right)",
-       "3 thumb keys per half, not 2; the outermost thumb key is 1.5u and rotated",
-       "column stagger follows crkbd, not the Ferris Sweep"
-      ],
-      "missingLayout": "split_3x6_3"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": null,
@@ -7687,10 +7399,6 @@
        "detail": "per-key RGB and underglow"
       },
       {
-       "what": "layout-missing",
-       "detail": "no 3x6+3 split layout in the library"
-      },
-      {
        "what": "thumb-cluster-angled",
        "detail": "outermost thumb key rotated"
       }
@@ -7713,20 +7421,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:epomaker-th80-v2-pro",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "counted on the White top packshot: F-row gapped (Esc, F1-F4, F5-F8, F9-F12) with a metal knob top right instead of PrtSc/Del",
-       "right column Home and Del only; a screen fills the column beside Enter and right shift (in place of PgUp/PgDn)",
-       "bottom row 1.25u Ctrl/Win/Alt, 6.25u space, Alt and Fn, then arrows; Up beside the 1.75u right shift"
-      ],
-      "missingLayout": "75_ansi_gapped_knob_screen"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -7809,10 +7513,6 @@
       {
        "what": "light-bar",
        "detail": "RGB side strip"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "75% with knob and screen"
       }
      ],
      "notes": "White: space bar is beige (#dfcca8), Esc is a grey-blue cap; accent keys read off the photo (Enter and Up/Down tan-orange). Black values are rougher (RGB glare); Black accents not measured. Pink also sold (not measured)."
@@ -7833,20 +7533,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": null,
-      "isoRef": null,
-      "match": "none",
+      "ref": "catalog:keychron-q5-max",
+      "isoRef": "catalog:keychron-q5-max-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "other",
       "numpad": "integrated",
       "bottomRow": "6.25u",
-      "differences": [
-       "96% compact full size: numpad joined to the main block with no separate nav cluster (seen in top-down product photo)",
-       "knob at the top right; F-row gapped (seen in top-down product photo)",
-       "exact nav/arrow key positions not counted"
-      ],
-      "missingLayout": "96_ansi_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -7919,10 +7615,6 @@
       {
        "what": "knob",
        "detail": "rotary knob top right"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "96% with knob"
       }
      ],
      "notes": "The library has no 96% layout."
@@ -8789,19 +8481,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
+      "ref": "catalog:varmilo-minilo-75",
       "isoRef": null,
-      "match": "closest",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "F-row gapped in groups Esc / F1-F4 / F5-F8 / F9-F12 with a gap below it, seen in the maker photo (angled)",
-       "right column of nav keys; arrows in the bottom row"
-      ],
-      "missingLayout": "75_ansi_gapped"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -8855,10 +8544,6 @@
      ],
      "cannotDraw": [
       {
-       "what": "layout-missing",
-       "detail": "75% with gapped F-row"
-      },
-      {
        "what": "two-tone-case",
        "detail": "tan inner top frame inside a cream outer case (Latte)"
       }
@@ -8874,18 +8559,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:65_ansi",
-      "isoRef": "qmk:65_iso",
-      "match": "closest",
+      "ref": "catalog:varmilo-muse65-he",
+      "isoRef": "catalog:varmilo-muse65-he-iso",
+      "match": "exact",
       "functionRow": "none",
       "arrows": "inverted-t",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "other",
-      "differences": [
-       "bottom row right of the space has only Alt and Fn before the arrows, and the space is longer, counted in the maker photo"
-      ],
-      "missingLayout": "65_ansi_two_rmods"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -8939,10 +8622,6 @@
      ],
      "cannotDraw": [
       {
-       "what": "layout-missing",
-       "detail": "65% with two right mods"
-      },
-      {
        "what": "hall-effect-mechanism",
        "detail": "magnetic switches"
       },
@@ -8969,18 +8648,16 @@
       "height": "low-profile"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:nuphy-air75-v2",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "flush",
       "arrows": "inverted-t",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "16-key F-row (Esc, F1-F12 and three more keys) over a 16u-wide board; the library's qmk:75_ansi has a 15-key F-row, so 84-key 75% boards do not match it exactly; the 16-key F-row is taken from the stated 84-key count (16+15+15+14+14+10), not counted on a top-down photo"
-      ],
-      "missingLayout": "75_ansi_16_frow"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -9037,10 +8714,6 @@
       {
        "what": "low-profile-switch",
        "detail": "Gateron low-profile 2.0"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "not verified against a top-down photo"
       }
      ],
      "notes": "Colour list from the store's Shopify JSON (pay.nuphy.com), which now lists only Lunar Gray for Air75 V2. Air75 V3 is newer; not measured."
@@ -9054,18 +8727,16 @@
       "height": "low-profile"
      },
      "layout": {
-      "ref": "qmk:60_ansi",
-      "isoRef": "qmk:60_iso",
-      "match": "closest",
+      "ref": "catalog:nuphy-air60-v2",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "flush",
       "arrows": "inverted-t",
       "navCluster": "none",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "F-row on top and an arrow cluster in the bottom-right corner with a shortened right shift (seen in product render)"
-      ],
-      "missingLayout": "60_ansi_frow_arrows"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -9122,10 +8793,6 @@
       {
        "what": "low-profile-switch",
        "detail": "Gateron low-profile 2.0"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "60% with F-row and arrows"
       }
      ],
      "notes": "Air60 V2 is also sold in Ionic White and Lunar Gray (Shopify JSON); not measured."
@@ -9139,18 +8806,16 @@
       "height": "low-profile"
      },
      "layout": {
-      "ref": null,
+      "ref": "catalog:nuphy-air96-v2",
       "isoRef": null,
-      "match": "none",
+      "match": "exact",
       "functionRow": "flush",
       "arrows": "inverted-t",
       "navCluster": "other",
       "numpad": "integrated",
       "bottomRow": "6.25u",
-      "differences": [
-       "96% compact full size, numpad joined to the main block (seen in angled product render); key positions not counted"
-      ],
-      "missingLayout": "96_ansi"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -9207,10 +8872,6 @@
       {
        "what": "low-profile-switch",
        "detail": "Gateron low-profile 2.0"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "96%"
       }
      ],
      "notes": ""
@@ -9231,20 +8892,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:65_ansi_blocker",
-      "isoRef": "qmk:65_iso_blocker",
-      "match": "closest",
+      "ref": "catalog:meletrix-zoom65",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "none",
       "arrows": "inverted-t",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "counted on the front-on render: module (LCD by default, or knob/badge/one key) in place of the column's top key, right of Backspace",
-       "column below it Delete, PgUp, PgDn",
-       "bottom row 1.25u Control/Super/Alt, 6.25u space, Alt and Fn, arrows"
-      ],
-      "missingLayout": "65_ansi_blocker_module"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -9337,10 +8994,6 @@
       {
        "what": "screen",
        "detail": "LCD module top right by default"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "65% with module in the column"
       }
      ],
      "notes": "Kit: no keycaps, cap colours null (renders show black caps with white legends). Case values are the lit top bezel above the number row; the bottom edge reads much darker in the render."
@@ -9361,20 +9014,16 @@
       "height": "low-profile"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:logitech-mx-mechanical",
+      "isoRef": "catalog:logitech-mx-mechanical-iso",
+      "match": "exact",
       "functionRow": "flush",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "separate",
       "bottomRow": "other",
-      "differences": [
-       "F-row full-height but flush: no gaps between F-key groups and no row gap below it",
-       "three Easy-Switch keys above the nav cluster and four function keys above the numpad in the F-row line",
-       "bottom row has 7 keys (ctrl, opt/start, cmd/alt, space, alt/cmd, fn, ctrl); no menu key (counted in the top-down product photo)"
-      ],
-      "missingLayout": "fullsize_ansi_flush_frow"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -9429,10 +9078,6 @@
       {
        "what": "low-profile-switch",
        "detail": "low-profile mechanical switches"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "full size with flush F-row and Logitech bottom row"
       }
      ],
      "notes": "Only Graphite is named on the current page."
@@ -9453,20 +9098,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:tkl_ansi",
-      "isoRef": "qmk:tkl_iso",
-      "match": "closest",
+      "ref": "catalog:wobkey-crush80",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "F13 key right of F12 (88 keys per the wiki; counted in the top-down render)",
-       "F-row gaps narrower to make room for F13",
-       "RGB 'electrocardiogram' decoration in the empty space above the arrows"
-      ],
-      "missingLayout": "tkl_ansi_f13"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -9570,10 +9211,6 @@
       }
      ],
      "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "TKL with F13"
-      },
       {
        "what": "light-bar",
        "detail": "side RGB strips (Pro)"
@@ -9696,20 +9333,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:keychron-q1-pro",
+      "isoRef": "catalog:keychron-q1-pro-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t-dropped",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "F-row gapped: a 0.25u row gap below it and gaps after Esc, F4, F8 and F12 (counted in the top-down product photo)",
-       "Del sits at the end of the F-row and a knob replaces the F-row's last key position",
-       "right column holds PgUp, PgDn, Home (no End); arrows dropped about 0.25u below the main block"
-      ],
-      "missingLayout": "75_ansi_gapped_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -9799,10 +9432,6 @@
       {
        "what": "knob",
        "detail": "rotary knob top right"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "75% with gapped F-row and knob"
       }
      ],
      "notes": "Layout read from the Q1 Pro photo: same as the Q1 Max."
@@ -9823,20 +9452,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:mode-sonnet",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "in-row",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "F-row gapped (Esc, gap, F1-F4, gap, F5-F8, gap, F9-F12, gap, last key) and set apart from the number row by a row gap",
-       "bottom row: Control, Super, Alt, 6.25u space, Alt, Control (two right mods, no Fn) then a gap before the arrows",
-       "top case frames the F-row blocks as separate islands; contrasting accent bar along the back edge"
-      ],
-      "missingLayout": "75_ansi_gapped_blocker"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -9926,10 +9551,6 @@
       }
      ],
      "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "gapped 75% with blocker"
-      },
       {
        "what": "two-tone-case",
        "detail": "contrasting accent bar along the back edge (and different bottom case on some editions)"
@@ -10083,20 +9704,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:65_ansi",
-      "isoRef": "qmk:65_iso",
-      "match": "closest",
+      "ref": "catalog:asus-rog-falchion",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "none",
       "arrows": "inverted-t",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "other",
-      "differences": [
-       "right column Ins / Del / PgUp / PgDn (legends only)",
-       "bottom row counted on a zoom of the packshot: three ~1.25u mods each side of a shorter (~5.25-5.5u) space bar, then the arrows; widths approximate",
-       "interactive touch panel strip along the left side of the case (not a key)"
-      ],
-      "missingLayout": "65_ansi_short_space"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -10147,10 +9764,6 @@
       }
      ],
      "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "65% with a short space bar"
-      },
       {
        "what": "two-tone-case",
        "detail": "grey frame round a black (#111111) inner top"
@@ -10336,21 +9949,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
+      "ref": "catalog:drop-shift-v2",
       "isoRef": null,
-      "match": "closest",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t-dropped",
       "navCluster": "other",
       "numpad": "integrated",
       "bottomRow": "6.25u",
-      "differences": [
-       "1800 compact: 99 keys; the numpad sits right next to the main block with no nav cluster between",
-       "F-row continues with Del, then Home End PgUp PgDn above the numpad; the numpad top row is Num / * PrtSc",
-       "arrows as an inverted T dropped slightly below the shift and bottom rows, between the main block and the numpad",
-       "shortened 6.25u bottom row ends at a 1.25u Fn before the arrows"
-      ],
-      "missingLayout": "1800_ansi"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -10402,10 +10010,6 @@
       }
      ],
      "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "1800 compact layout"
-      },
       {
        "what": "light-bar",
        "detail": "RGB light ring round the case edge"
@@ -10528,20 +10132,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:keychron-q1-he",
+      "isoRef": "catalog:keychron-q1-he-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t-dropped",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "F-row gapped: a 0.25u row gap below it and gaps after Esc, F4, F8 and F12 (counted in the top-down product photo)",
-       "Del sits at the end of the F-row and a knob replaces the F-row's last key position",
-       "right column holds PgUp, PgDn, Home (no End); arrows dropped about 0.25u below the main block"
-      ],
-      "missingLayout": "75_ansi_gapped_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -10619,10 +10219,6 @@
       {
        "what": "hall-effect-mechanism",
        "detail": "magnetic Hall-effect switches"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "75% with gapped F-row and knob"
       }
      ],
      "notes": ""
@@ -10643,20 +10239,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:wooting-two-he",
+      "isoRef": "catalog:wooting-two-he-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t",
       "navCluster": "full",
       "numpad": "separate",
       "bottomRow": "6.25u",
-      "differences": [
-       "counted on the top-down packshot: four extra keys A1, A2, A3, Mode in the F-row above the numpad (108 keys)",
-       "otherwise standard 104 ANSI with gapped F-row and 1.25u mods",
-       "deep plain bezel band below the bottom row"
-      ],
-      "missingLayout": "fullsize_ansi_108"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -10710,10 +10302,6 @@
       {
        "what": "hall-effect-mechanism",
        "detail": "Lekker switches (original Two: optical)"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "full size with A1/A2/A3/Mode row over the numpad"
       }
      ],
      "notes": "Legends are RGB-lit in the packshot, so unlit legend colour left null. Store names no colourway; Black is the only one."
@@ -11063,20 +10651,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:keychron-v1-max",
+      "isoRef": "catalog:keychron-v1-max-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t-dropped",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "F-row gapped: a 0.25u row gap below it and gaps after Esc, F4, F8 and F12 (counted in the top-down product photo)",
-       "Del sits at the end of the F-row and a knob replaces the F-row's last key position",
-       "right column holds PgUp, PgDn, Home (no End); arrows dropped about 0.25u below the main block"
-      ],
-      "missingLayout": "75_ansi_gapped_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -11134,10 +10718,6 @@
       {
        "what": "knob",
        "detail": "rotary knob top right"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "75% with gapped F-row and knob"
       }
      ],
      "notes": "The V1 Max page now offers only Carbon Black; the catalog also lists Shell White (not measured). The original V1 had translucent (frosted) case options, not covered."
@@ -11158,20 +10738,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:75_ansi",
-      "isoRef": "qmk:75_iso",
-      "match": "closest",
+      "ref": "catalog:akko-5075b-plus",
+      "isoRef": "catalog:akko-5075b-plus-iso",
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t-dropped",
       "navCluster": "column",
       "numpad": "none",
       "bottomRow": "6.25u",
-      "differences": [
-       "counted on the top-down ISO packshot: F-row gapped (Esc, F1-F4, F5-F8, F9-F12) with a row gap below it, Del after F12 and a knob top right",
-       "right column Home/PgUp/PgDn/End",
-       "1u Alt/Fn/Ctrl on the right, arrows dropped below the bottom row, Up dropped beside right shift"
-      ],
-      "missingLayout": "75_ansi_gapped_knob"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -11228,10 +10804,6 @@
       {
        "what": "knob",
        "detail": "knob top right"
-      },
-      {
-       "what": "layout-missing",
-       "detail": "gapped 75% with knob, dropped arrows"
       }
      ],
      "notes": "Packshot is RGB-lit; alpha legend value is the small lit cluster on Q. Space reads #bebebe. Black on White theme also sold (not measured)."
@@ -11318,20 +10890,16 @@
       "height": "standard"
      },
      "layout": {
-      "ref": "qmk:fullsize_ansi",
-      "isoRef": "qmk:fullsize_iso",
-      "match": "closest",
+      "ref": "catalog:akko-3098b-plus",
+      "isoRef": null,
+      "match": "exact",
       "functionRow": "gapped",
       "arrows": "inverted-t-dropped",
       "navCluster": "other",
       "numpad": "integrated",
       "bottomRow": "6.25u",
-      "differences": [
-       "counted on the top-down packshot: 1800-style 98 keys, numpad pulled in next to the alphas",
-       "F-row gapped (Esc, F1-F4, F5-F8, F9-F12) with a row gap, then Del/Ins/PgUp/PgDn above the numpad",
-       "no nav cluster; arrows dropped below the bottom row between right Ctrl and the numpad"
-      ],
-      "missingLayout": "1800_ansi"
+      "differences": [],
+      "missingLayout": null
      },
      "layoutsSold": {
       "ansi": true,
@@ -11385,12 +10953,7 @@
        "page": "https://akkogear.eu/products/matcha-red-bean-3098b-plus-mechanical-keyboard"
       }
      ],
-     "cannotDraw": [
-      {
-       "what": "layout-missing",
-       "detail": "98% / 1800-style"
-      }
-     ],
+     "cannotDraw": [],
      "notes": "Case value is the green frame at the left edge (it matches the modifier caps closely). Modifier legends are light; not measured."
     }
    ]
