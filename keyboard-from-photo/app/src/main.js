@@ -164,19 +164,20 @@ const BEATS = { plan: "Ritar planen", traces: "Kopparbanorna trycks", components
 // The views, each aimed at the keyboard (the setting centres it on the origin) from an azimuth and a
 // polar angle, round what it must hold: the board's footprint and a height above the mat (h). The
 // exploded stack from low at the side; the assembly with the caps still above the board; the board
-// at rest. The camera's distance follows one rule on every screen (view).
+// at rest. The camera's distance follows the SeeLab apps' one rule (view).
 const VIEWS = {
   stack: { az: -30, polar: 66, h: (b) => (b.liftMm?.key ?? 140) / 1000 + 0.025 },
   board: { az: -18, polar: 60, h: (b) => (b.liftMm?.key ?? 140) / 2000 + 0.02 },
   rest: { az: -12, polar: 57, h: () => 0.03 },
 };
-// What the board may fill of the view, across and up: on a wide screen the height decides, on a
-// tall one the width, so a full-size board and a 60 % both sit with room round them everywhere. A
-// view much wider than tall (a phone on its side) may fill more of its little height.
-const FILL = { across: 0.7, up: (aspect) => Math.min(Math.max(0.56 + (aspect - 2) * 0.1, 0.56), 0.8) };
+// How much of the view the subject fills: the share of the view's smaller side, the same for every
+// SeeLab app (web-shell's stage.css --frame-share; SeeKopp frames its cup and spouts by it), read
+// from the stage so the sites cannot drift apart.
+const frameShare = () => parseFloat(getComputedStyle(mv).getPropertyValue("--frame-share")) || 0.625;
 // The camera for a view: the distance at which the view's box (the footprint seen from its angle,
-// and its height) fills FILL of the view, with the view's own field of view (model-viewer widens it
-// on screens taller than the scene, so it is read, not assumed).
+// and its height), by its larger side, fills frameShare of the view's smaller side, as SeeKopp's
+// fit does; with the view's own field of view (model-viewer widens it on screens taller than the
+// scene, so it is read, not assumed).
 function view(name, info) {
   const v = VIEWS[name];
   const w = (info.footprintMm?.width ?? 440) / 1000, d = (info.footprintMm?.depth ?? 140) / 1000;
@@ -188,7 +189,7 @@ function view(name, info) {
   const deep = d * Math.abs(Math.cos(a)) + w * Math.abs(Math.sin(a));
   const up = h * Math.sin(p) + deep * Math.cos(p);
   const tv = Math.tan((mv.getFieldOfView?.() || 32) * Math.PI / 360), th = tv * aspect;
-  const r = Math.max(across / 2 / (th * FILL.across), up / 2 / (tv * FILL.up(aspect))) + deep / 2 * Math.sin(p);
+  const r = Math.max(across, up) / 2 / (frameShare() * Math.min(tv, th)) + deep / 2 * Math.sin(p);
   const radius = Math.min(Math.max(r, 0.2), 2.4);
   return { orbit: `${v.az}deg ${v.polar}deg ${radius.toFixed(3)}m`, target: `0m ${(h / 2).toFixed(3)}m 0m` };
 }
