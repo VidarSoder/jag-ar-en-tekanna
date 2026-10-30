@@ -1,0 +1,848 @@
+{
+ "id": "nuphy-air96-v2",
+ "name": "NuPhy Air96 V2 (100 keys, ANSI US)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://github.com/nuphy-src/qmk_firmware/blob/f1856912d603800eaca227ae2e1c5c8548fdf261/keyboards/nuphy/air96_v2/ansi/keyboard.json",
+   "what": "all 100 key positions and sizes (LAYOUT); repo nuphy-src/qmk_firmware, branch nuphy-keyboards, commit f1856912d603800eaca227ae2e1c5c8548fdf261, path keyboards/nuphy/air96_v2/ansi/keyboard.json",
+   "licence": "QMK firmware fork by NuPhy, GPL-2.0-or-later"
+  },
+  {
+   "url": "https://github.com/nuphy-src/qmk_firmware/blob/f1856912d603800eaca227ae2e1c5c8548fdf261/keyboards/nuphy/air96_v2/ansi/keymaps/default/keymap.c",
+   "what": "default keymap layer 0 (Mac layer) for the key order and legends; same commit",
+   "licence": "GPL-2.0-or-later"
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0268/7297/1373/files/Main071800x.jpg",
+   "what": "maker product render, used only to check the key arrangement and the printed legends (not for positions)",
+   "licence": "maker product image, not redistributed"
+  }
+ ],
+ "confidence": "high for positions: converted exactly from the maker's own QMK keyboard.json; the maker render shows the same key arrangement. Pitch 19.05 mm is the QMK unit; NuPhy publishes no key pitch, see notes.",
+ "notes": "Converted exactly from the maker's QMK fork (x, y, w, h kept as in keyboard.json; origin top-left of Esc, y toward the user). Labels: main legend of the stock caps as shipped (NuPhy fits Mac caps: Opt, Cmd; Windows Alt/Win caps come in the box), taken from default keymap layer 0 with the F-row caps printed F1..F12 (layer 0 sends media keys; the cap's main legend is the F number). The screenshot-icon cap (MAC_PRTA / KC_PSCR) is labelled PrtSc. Pitch: NuPhy states no key pitch; the low-profile nSA-style caps sit on an ordinary 19.05 mm QMK grid in the firmware, and a search summary attributed a measured 19.0 mm key spacing to RTINGS for the Air75 V2 (not opened, page gated), so 19.05 is kept. 100 keys (maker: '100-key layout', pay.nuphy.com/products/air96-v2.js) = 19 + 18 + 18 + 16 + 17 + 12. Numpad joined to the main block with no gap; F-row Esc, F1-F12, PrtSc, Del, Home, End, PgUp, PgDn in one 19-key row with no gaps or row gap; numpad + and Enter 2u tall, numpad 0 is 1u; arrows in the bottom row under Up, between right Ctrl and numpad 0.",
+ "controls": [],
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Esc",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F1",
+   "role": "function"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F2",
+   "role": "function"
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F3",
+   "role": "function"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F4",
+   "role": "function"
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F5",
+   "role": "function"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F6",
+   "role": "function"
+  },
+  {
+   "x": 7,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F7",
+   "role": "function"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F8",
+   "role": "function"
+  },
+  {
+   "x": 9,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F9",
+   "role": "function"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F10",
+   "role": "function"
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F11",
+   "role": "function"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F12",
+   "role": "function"
+  },
+  {
+   "x": 13,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "PrtSc",
+   "role": "nav"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Del",
+   "role": "nav"
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Home",
+   "role": "nav"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "End",
+   "role": "nav"
+  },
+  {
+   "x": 17,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "PgUp",
+   "role": "nav"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "PgDn",
+   "role": "nav"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "`",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "w": 2,
+   "h": 1,
+   "label": "Bksp",
+   "role": "modifier"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "Num",
+   "role": "numpad"
+  },
+  {
+   "x": 16,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "role": "numpad"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "*",
+   "role": "numpad"
+  },
+  {
+   "x": 18,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "role": "numpad"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "w": 1.5,
+   "h": 1,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 13.5,
+   "y": 2,
+   "w": 1.5,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 15,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "role": "numpad"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "role": "numpad"
+  },
+  {
+   "x": 17,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "role": "numpad"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "w": 1,
+   "h": 2,
+   "label": "+",
+   "role": "numpad"
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "w": 1.75,
+   "h": 1,
+   "label": "Caps",
+   "role": "modifier"
+  },
+  {
+   "x": 1.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 2.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 3,
+   "w": 2.25,
+   "h": 1,
+   "label": "Enter",
+   "role": "modifier"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "role": "numpad"
+  },
+  {
+   "x": 16,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "role": "numpad"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "role": "numpad"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "w": 2.25,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 2.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 3.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 4.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 5.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 6.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 7.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 8.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 9.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 10.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 11.25,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 12.25,
+   "y": 4,
+   "w": 1.75,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 15,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "role": "numpad"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "role": "numpad"
+  },
+  {
+   "x": 17,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "role": "numpad"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "w": 1,
+   "h": 2,
+   "label": "Enter",
+   "role": "numpad"
+  },
+  {
+   "x": 0,
+   "y": 5,
+   "w": 1.25,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 5,
+   "w": 1.25,
+   "h": 1,
+   "label": "Opt",
+   "role": "modifier"
+  },
+  {
+   "x": 2.5,
+   "y": 5,
+   "w": 1.25,
+   "h": 1,
+   "label": "Cmd",
+   "role": "modifier"
+  },
+  {
+   "x": 3.75,
+   "y": 5,
+   "w": 6.25,
+   "h": 1,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 10,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "Cmd",
+   "role": "modifier"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "Fn",
+   "role": "modifier"
+  },
+  {
+   "x": 12,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 14,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "→",
+   "role": "nav"
+  },
+  {
+   "x": 16,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "role": "numpad"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "role": "numpad"
+  }
+ ]
+}

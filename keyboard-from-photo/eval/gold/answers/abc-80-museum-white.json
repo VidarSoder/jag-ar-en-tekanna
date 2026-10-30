@@ -1,0 +1,40 @@
+{
+  "id": "abc-80-museum-white",
+  "corners": [
+    [
+      0.165,
+      0.68
+    ],
+    [
+      0.625,
+      0.635
+    ],
+    [
+      0.69,
+      0.8
+    ],
+    [
+      0.175,
+      0.83
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#c9b98f",
+      "alphaCap": "#e4dfce",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#d36a3a",
+      "accentCap": null
+    }
+  },
+  "notes": "Metric ABC 80 (the Norwegian-sold version) with its monitor and a cassette box, in a museum photo on white (museum plate 44255): the keyboard is part of the computer, so the quad is the top face of the computer case (the monitor and the box at the right are excluded). Legends are not readable at this size, so language null. 55 keys in the ABC 80 layout (orange RETURN, SHIFT, CTRL keys): ref null, size other, standard none. Beige case (a darker sand than the other ABC photos under this studio light), cream alpha caps, orange modifier caps, dark legends. Profile null; build null: not visible. Keys in a recessed opening in a raised panel: framed. The case slopes away at the front, so the front corners are approximate by about 0.03.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "apple-extended-keyboard",
+  "corners": [
+    [
+      0.073,
+      0.29
+    ],
+    [
+      0.934,
+      0.291
+    ],
+    [
+      0.93,
+      0.797
+    ],
+    [
+      0.075,
+      0.795
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#ddd8c9",
+      "alphaCap": "#e4e0d4",
+      "alphaLegend": "#5a5d6a",
+      "modifierCap": "#e4e0d4",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Extended Keyboard (M0115, 1987): ANSI US, platinum beige, F1-F15 plus power key and three lock lights, so not key for key a vocab layout: ref null (closest qmk:fullsize_ansi). Caps and case are the same cream; legends are blue-grey italics. Alps switches in the real board, which the vocab has no build for: mx-plate-pcb is the builder fallback for Alps, not seen. Profile oem is the nearest name for the sculpted flat caps (look only). Keys sit in recessed openings of the deck, so framed. Top front view, flat, on white with a wire stand below.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

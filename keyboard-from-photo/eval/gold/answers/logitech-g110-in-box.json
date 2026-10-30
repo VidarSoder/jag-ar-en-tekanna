@@ -1,0 +1,40 @@
+{
+  "id": "logitech-g110-in-box",
+  "corners": [
+    [
+      0.159,
+      0.33
+    ],
+    [
+      0.882,
+      0.408
+    ],
+    [
+      0.944,
+      0.845
+    ],
+    [
+      0.011,
+      0.785
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#2a2c30",
+      "alphaCap": "#3a3c40",
+      "alphaLegend": "#c8c8c8",
+      "modifierCap": "#3a3c40",
+      "accentCap": null
+    }
+  },
+  "notes": "Logitech G110 in its open box under a clear dust film (cable folded on top of the board). Full size with a block of G keys at the left, so qmk:fullsize_ansi is only the closest layout; ANSI is a guess from the wide Return and Shift shapes, which are hard to see through the film, so treat standard as low confidence. Language null: legends are not readable under the film. Board is turned about 8 degrees and seen from the front-left; corners on the case top. Dark grey case and caps; colours are rough because of the film glare. Caps stand on a flat deck: floating. Profile oem and rubber-dome membrane are cues (not seen). Low resolution (800 px) with a watermark at the bottom.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

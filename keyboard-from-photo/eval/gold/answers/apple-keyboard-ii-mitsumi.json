@@ -1,0 +1,40 @@
+{
+  "id": "apple-keyboard-ii-mitsumi",
+  "corners": [
+    [
+      0.017,
+      0.472
+    ],
+    [
+      0.86,
+      0.175
+    ],
+    [
+      0.977,
+      0.535
+    ],
+    [
+      0.091,
+      0.926
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-GB",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d0cab8",
+      "alphaCap": "#d4cebc",
+      "alphaLegend": "#3a3a38",
+      "modifierCap": "#d4cebc",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Keyboard II (Mitsumi build, ADB), UK legends (pound sign on 3) on ANSI-shaped keys (wide Return, wide left shift), built-in numpad, no function row (Esc beside the arrows), so ref null and size other. Rotated about 25 degrees on a wooden table, F-row-less so the back is the side with the logo and power-key panel. The raised rear panel is narrower than the body; the quad runs along its top edge, so the back corners lie a little outside the body. Alps-type switches in some builds, Mitsumi in this one (not visible): mx-plate-pcb is the builder fallback, not seen. Profile oem is the nearest name (look only). Slightly yellowed platinum, caps and case nearly one colour.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

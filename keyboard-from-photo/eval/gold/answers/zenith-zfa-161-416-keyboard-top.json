@@ -1,0 +1,40 @@
+{
+  "id": "zenith-zfa-161-416-keyboard-top",
+  "corners": [
+    [
+      0.141,
+      0.28
+    ],
+    [
+      0.903,
+      0.28
+    ],
+    [
+      0.903,
+      0.738
+    ],
+    [
+      0.141,
+      0.738
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#c8c0aa",
+      "alphaCap": "#d8cda4",
+      "alphaLegend": "#2a2a28",
+      "modifierCap": "#8f8660",
+      "accentCap": null
+    }
+  },
+  "notes": "Zenith ZFA-161-416 keyboard with the Zenith Data Systems badge: ten function keys in two columns at the left, a main block with US legends and a numeric block, about 83 keys, so ref null and size other, standard none (Return and shift shapes are neither ANSI nor ISO). Cream case, cream-tan alphas, darker olive-tan modifier and function caps, dark legends. Profile oem is a look; build null: not visible. Keys in recessed groups: framed. Straight top view on white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

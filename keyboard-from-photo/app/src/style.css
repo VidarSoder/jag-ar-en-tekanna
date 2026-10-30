@@ -22,3 +22,4 @@ model-viewer#viewer::part(default-progress-bar) { display: none; }
   opacity: 0; animation: show 0.35s ease-out forwards; }
 @keyframes show { to { opacity: 1; } }
 .docked #trace path.key { fill: none; }
+

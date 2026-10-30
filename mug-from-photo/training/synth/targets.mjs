@@ -19,7 +19,7 @@ const SYNTH = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "synth
 const out = [];
 for (const line of readFileSync(join(SYNTH, "scenes.jsonl"), "utf8").split("\n").filter(Boolean)) {
   const meta = JSON.parse(line), scene = randomScene(meta.seed);
-  const mug = randomMug(rng(scene.mug.seed), scene.mug.version, scene.mug.bank ?? null);
+  const mug = randomMug(rng(scene.mug.seed), scene.mug.version, scene.mug.bank ?? null, scene.mug.warp ?? null);
   let sizeMm;
   try {
     ({ sizeMm } = buildMesh(mug, { longestMm: 80, shade: false }).report);

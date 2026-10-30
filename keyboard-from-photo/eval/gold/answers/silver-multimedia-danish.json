@@ -1,0 +1,40 @@
+{
+  "id": "silver-multimedia-danish",
+  "corners": [
+    [
+      0.063,
+      0.272
+    ],
+    [
+      0.935,
+      0.272
+    ],
+    [
+      0.945,
+      0.845
+    ],
+    [
+      0.058,
+      0.845
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "da-DK",
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#c4c7c6",
+      "alphaCap": "#c8cac8",
+      "alphaLegend": "#555555",
+      "modifierCap": "#b0b2b1",
+      "accentCap": null
+    }
+  },
+  "notes": "Silver-grey Danish ISO multimedia keyboard (Ae Oe Aa, section sign, tall Enter), 105 keys plus Power, Sleep and Wake Up keys and a row of nine round hotkeys on a raised back bump: qmk:fullsize_iso. Quad is the main case top (the back edge at the shoulders of the bump; the rounded bump itself reaches about 0.04 higher and is not covered). Light grey-silver case and caps (the photo is low-resolution and bluish, so the plastic is a neutral light grey), dark grey legends, modifier and function caps a little darker. Keys sit in recessed openings: framed. Low-profile for the short flat caps; rubber-dome membrane is a cue (not seen). Warm yellow-brown wood desk.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

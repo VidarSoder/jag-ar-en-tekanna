@@ -1,0 +1,912 @@
+{
+ "id": "varmilo-va108",
+ "name": "Varmilo VA108 (full size ANSI, 108 keys)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0638/1420/5659/files/108_c3903378-110b-40c1-bc48-3ee1f330e64a.jpg?v=1756797448",
+   "what": "top-down render of the Sea Melody 108 ANSI (800x800 px, 33.3 px per u): all key positions by overlay",
+   "licence": "Varmilo product image (c) Varmilo; viewed for measurement only, not copied into the repo"
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0638/1420/5659/files/109-Nordic-Sea.png?v=1756797448",
+   "what": "flat top-down drawing of the Sea Melody 109 Nordic ISO (1000x1000 px, 42.9 px/u across, 43.4 px/u down): ISO Enter, short left Shift, AltGr; F-row gap; front-printed functions of the four extra keys",
+   "licence": "Varmilo product image (c) Varmilo; viewed for measurement only, not copied into the repo"
+  },
+  {
+   "url": "https://varmilo.com/products/sea_melody",
+   "what": "maker store page (108 keys ANSI; image list with 109-Nordic, 109-UK and 109-DE layouts)",
+   "licence": "Varmilo product page"
+  }
+ ],
+ "confidence": "medium-high: maker renders/drawing, not photos; horizontal +-0.03 u, the enlarged F-row gap +-0.05 u (both images agree within 0.02 u).",
+ "notes": "Measured on Varmilo's Sea Melody images (the current VA108/VA109 shell): ANSI render https://cdn.shopify.com/s/files/1/0638/1420/5659/files/108_c3903378-110b-40c1-bc48-3ee1f330e64a.jpg?v=1756797448 and Nordic ISO drawing https://cdn.shopify.com/s/files/1/0638/1420/5659/files/109-Nordic-Sea.png?v=1756797448. Scale from Q..P cap lefts and Tab/Caps widths; every key checked by overlaying the result on both images (fits to ~1 px). Origin = top-left of Esc. Horizontally the board is QMK fullsize_ansi exactly (F groups, nav cluster 0.25 u gap, numpad 0.25 u gap). Measured difference: the F row sits 1.375 u above the number row (Esc top to number-row top 46 px at 33.3 px/u in the ANSI render = 1.38 u, 59 px at 43.4 px/u in the Nordic drawing = 1.36 u), so all rows below are 0.125 u lower than QMK. Four extra 1 u keys on the F-row line above the numpad columns (18.5-22.5 u). On the Sea Melody they carry theme icons on top and front-printed functions media player, mail, calculator, my computer: labelled Media, Mail, Calc, MyPC (role system); other VA108 themes may print differently. Bottom row Ctrl, Win, Alt, Space 6.25, Alt, Win, Fn, Ctrl (1.25 u each). Not modelled: three lock LEDs between the extra keys and the numpad. Count: 108 keys (maker: 108 keys ANSI).",
+ "controls": [],
+ "keys": [
+  {
+   "x": 0.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Esc",
+   "role": "modifier"
+  },
+  {
+   "x": 2.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F1",
+   "role": "function"
+  },
+  {
+   "x": 3.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F2",
+   "role": "function"
+  },
+  {
+   "x": 4.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F3",
+   "role": "function"
+  },
+  {
+   "x": 5.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F4",
+   "role": "function"
+  },
+  {
+   "x": 6.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F5",
+   "role": "function"
+  },
+  {
+   "x": 7.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F6",
+   "role": "function"
+  },
+  {
+   "x": 8.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F7",
+   "role": "function"
+  },
+  {
+   "x": 9.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F8",
+   "role": "function"
+  },
+  {
+   "x": 11.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F9",
+   "role": "function"
+  },
+  {
+   "x": 12.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F10",
+   "role": "function"
+  },
+  {
+   "x": 13.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F11",
+   "role": "function"
+  },
+  {
+   "x": 14.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F12",
+   "role": "function"
+  },
+  {
+   "x": 0.0,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "`",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 1.0,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 2.0,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 3.0,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 4.0,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 5.0,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 6.0,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 7.0,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 8.0,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 9.0,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 10.0,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 11.0,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 12.0,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 13.0,
+   "y": 1.375,
+   "w": 2.0,
+   "h": 1.0,
+   "label": "Bksp",
+   "role": "modifier"
+  },
+  {
+   "x": 0.0,
+   "y": 2.375,
+   "w": 1.5,
+   "h": 1.0,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 13.5,
+   "y": 2.375,
+   "w": 1.5,
+   "h": 1.0,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 0.0,
+   "y": 3.375,
+   "w": 1.75,
+   "h": 1.0,
+   "label": "Caps",
+   "role": "modifier"
+  },
+  {
+   "x": 1.75,
+   "y": 3.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 2.75,
+   "y": 3.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 3.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 3.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 3.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 3.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 3.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 3.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 3.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 3.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 3.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 3.375,
+   "w": 2.25,
+   "h": 1.0,
+   "label": "Enter",
+   "role": "modifier"
+  },
+  {
+   "x": 0.0,
+   "y": 4.375,
+   "w": 2.25,
+   "h": 1.0,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 2.25,
+   "y": 4.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 3.25,
+   "y": 4.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 4.25,
+   "y": 4.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 5.25,
+   "y": 4.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 6.25,
+   "y": 4.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 7.25,
+   "y": 4.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 8.25,
+   "y": 4.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 9.25,
+   "y": 4.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 10.25,
+   "y": 4.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 11.25,
+   "y": 4.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 12.25,
+   "y": 4.375,
+   "w": 2.75,
+   "h": 1.0,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 0.0,
+   "y": 5.375,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 5.375,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 2.5,
+   "y": 5.375,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 3.75,
+   "y": 5.375,
+   "w": 6.25,
+   "h": 1.0,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 10.0,
+   "y": 5.375,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 11.25,
+   "y": 5.375,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 12.5,
+   "y": 5.375,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Fn",
+   "role": "modifier"
+  },
+  {
+   "x": 13.75,
+   "y": 5.375,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 15.25,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "PrtSc",
+   "role": "nav"
+  },
+  {
+   "x": 16.25,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "ScrLk",
+   "role": "nav"
+  },
+  {
+   "x": 17.25,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Pause",
+   "role": "nav"
+  },
+  {
+   "x": 15.25,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Ins",
+   "role": "nav"
+  },
+  {
+   "x": 16.25,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Home",
+   "role": "nav"
+  },
+  {
+   "x": 17.25,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "PgUp",
+   "role": "nav"
+  },
+  {
+   "x": 15.25,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Del",
+   "role": "nav"
+  },
+  {
+   "x": 16.25,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "End",
+   "role": "nav"
+  },
+  {
+   "x": 17.25,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "PgDn",
+   "role": "nav"
+  },
+  {
+   "x": 16.25,
+   "y": 4.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 15.25,
+   "y": 5.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 16.25,
+   "y": 5.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 17.25,
+   "y": 5.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "→",
+   "role": "nav"
+  },
+  {
+   "x": 18.5,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Num",
+   "role": "numpad"
+  },
+  {
+   "x": 19.5,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "/",
+   "role": "numpad"
+  },
+  {
+   "x": 20.5,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "*",
+   "role": "numpad"
+  },
+  {
+   "x": 21.5,
+   "y": 1.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "-",
+   "role": "numpad"
+  },
+  {
+   "x": 18.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "7",
+   "role": "numpad"
+  },
+  {
+   "x": 19.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "8",
+   "role": "numpad"
+  },
+  {
+   "x": 20.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "9",
+   "role": "numpad"
+  },
+  {
+   "x": 21.5,
+   "y": 2.375,
+   "w": 1.0,
+   "h": 2.0,
+   "label": "+",
+   "role": "numpad"
+  },
+  {
+   "x": 18.5,
+   "y": 3.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "4",
+   "role": "numpad"
+  },
+  {
+   "x": 19.5,
+   "y": 3.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "5",
+   "role": "numpad"
+  },
+  {
+   "x": 20.5,
+   "y": 3.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "6",
+   "role": "numpad"
+  },
+  {
+   "x": 18.5,
+   "y": 4.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "1",
+   "role": "numpad"
+  },
+  {
+   "x": 19.5,
+   "y": 4.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "2",
+   "role": "numpad"
+  },
+  {
+   "x": 20.5,
+   "y": 4.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "3",
+   "role": "numpad"
+  },
+  {
+   "x": 21.5,
+   "y": 4.375,
+   "w": 1.0,
+   "h": 2.0,
+   "label": "Enter",
+   "role": "numpad"
+  },
+  {
+   "x": 18.5,
+   "y": 5.375,
+   "w": 2.0,
+   "h": 1.0,
+   "label": "0",
+   "role": "numpad"
+  },
+  {
+   "x": 20.5,
+   "y": 5.375,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ".",
+   "role": "numpad"
+  },
+  {
+   "x": 18.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Media",
+   "role": "system"
+  },
+  {
+   "x": 19.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Mail",
+   "role": "system"
+  },
+  {
+   "x": 20.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Calc",
+   "role": "system"
+  },
+  {
+   "x": 21.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "MyPC",
+   "role": "system"
+  }
+ ]
+}

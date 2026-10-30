@@ -1,0 +1,40 @@
+{
+  "id": "thinkpad-2009-usb-keyboard",
+  "corners": [
+    [
+      0.03,
+      0.075
+    ],
+    [
+      0.955,
+      0.075
+    ],
+    [
+      0.955,
+      0.93
+    ],
+    [
+      0.03,
+      0.93
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1e1f21",
+      "alphaCap": "#25262a",
+      "alphaLegend": "#e4e4e4",
+      "modifierCap": "#25262a",
+      "accentCap": "#25327a"
+    }
+  },
+  "notes": "ThinkPad USB TrackPoint keyboard (SK-8845-style) with Japanese JIS legends (hankaku/zenkaku, kana on the alphas, yen sign, Henkan, Muhenkan, Kana): language null (Japanese), standard none (JIS is neither ANSI nor ISO), ref null, size other (a compact board with the pointing stick and two buttons below the keys). Black case and caps, white legends, the Enter key a dark blue (accent) and a few blue Fn legends. Quad is the whole case top (palm rest included, the cable at the back excluded). Chiclet profile and scissor-membrane build are cues for a ThinkPad board (not seen).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

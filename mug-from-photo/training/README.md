@@ -37,6 +37,12 @@ training/
 │   ├── agreement.py           a token-free check of people's masks against the cut-out model -> <source>-labels.json
 │   ├── kind_references.py     what review.py names the kind against: the outline's measured proportions and
 │   │                          the catalog's kinds with shape ranges, handles, sizes and real products
+│   ├── review-candidates.py   review sheets: labels where a model disagrees (label and model outlines side by side),
+│   │                          or --all of them (the label's outline), or --zoom (cropped to the cup, label and model
+│   │                          outlines close up, to check the edges, handle and opening); and the model's masks
+│   ├── review-apply.py        the reviewer's choices -> a new labels file (B: the model's mask; neither: rejected)
+│   ├── reviews-sonnet-2026-10-29.jsonl, reviews-sonnet-all-2026-10-29.jsonl  every choice, with a note
+│   ├── reviews-sonnet-zoom-2026-10-29.jsonl  every accepted mask checked close up: A, B, both, neither, unsure
 │   ├── build-labels.py        manifests + checks + reviews + decisions by eye (decisions.jsonl) -> ../labels.jsonl
 │   ├── decisions.jsonl        rejections made by eye, with the reason (they override the review); the rules
 │   │                          for what is accepted are in build-labels.py
@@ -51,6 +57,12 @@ training/
 │                              -> ../labels-teachers.jsonl
 ├── labels.jsonl           every training photo: source, licence, mask origin, review, status (accepted / rejected /
 │                          needs-look / unreviewed) and why. Training uses accepted ones only.
+├── labels-teachers-reviewed.jsonl  the teachers' labels after review (2026-10-29): every label looked at by a
+│                          Claude Sonnet reviewer on sheets; 950 not cups or wrongly outlined rejected, 14 replaced
+│                          by the model's outline (labeling/review-candidates.py, review-apply.py, reviews-sonnet-*.jsonl)
+├── labels-teachers-final.jsonl  the reviewed labels after the close-up mask check (--zoom): 3,512 accepted masks
+│                          looked at cropped to the cup; 122 replaced by the model's outline (mostly the drink or foam
+│                          left out of the label), 19 rejected. 3,493 accepted. What v20-long trains on.
 ├── real-manifest.json     every collected photo: source, licence, credit (in git; the photos are not)
 ├── sketchfab-manifest.json  Sketchfab cup models for the wall bank: author, licence, link, kind (in git; the meshes
 │                          are in data/sketchfab/, fetched from the Objaverse mirror, not in git)
@@ -67,7 +79,10 @@ training/
 │   │                          (from seed 24000 a third are close phone shots; from 28000 half the mugs have a real cup's
 │   │                          wall from profile-bank.json; from 32000 a third have the mug's shadow on a wall behind
 │   │                          and a third its reflection in a glossy table, neither in the mask; from 36000 a saucer under the cup (a quarter,
-│   │                          not cup), coffee or tea in it (45 %, cup) and a hand holding the handle (a fifth, not cup))
+│   │                          not cup), coffee or tea in it (45 %, cup) and a hand holding the handle (a fifth, not cup);
+│   │                          from 70000 real tables and rooms' light; from 90000 hard low side light (40 %), pale cups on
+│   │                          near-white paper in studio shots, a warped wall in half (randomMug's warp: no two shapes
+│   │                          alike), a phone held crooked (a quarter) and more views part way from above)
 │   ├── kinds-v3.json          the catalog's kinds (../../catalog/types.json), frozen for version 3 (seeds 18000 on):
 │   │                          each mug is drawn as a real kind at its proportions; written once by freeze-kinds.mjs
 │   ├── freeze-kinds.mjs       catalog -> kinds-v3.json (only for a new generator version, never to update one)
@@ -79,6 +94,8 @@ training/
 │   ├── camera.js              the synthetic camera, shared by the renderer and the targets
 │   ├── targets.mjs            each scene's exact reading targets (tilt, base/rim in the image, mug/1) -> targets.jsonl
 │   ├── review-sheet.py        a contact sheet with the masks outlined, to check by eye
+│   ├── make-assets.py         Poly Haven table surfaces and room panoramas for the scenes from seed 70000 -> data/synth-assets/
+│   ├── assets-manifest.json   their list and links (in git; the files are not)
 │   ├── profile-bank.py        real cup wall profiles (16 radii, base to rim) measured on the permissively licensed
 │   │                          3D meshes in the owner's MugData copy; --add measures more from a manifest (saucers cut off);
 │   │                          --sheet draws a contact sheet to check by eye
@@ -89,10 +106,13 @@ training/
 │                          size), wall, in one pass; trained on the synthetic truth (synth/targets.mjs)
 ├── eval-reading.py        a reading run scored on the YCB rig photos (exact tilt and profile) -> runs/<name>/ycb.json
 ├── predict-reading.py     a reading run's readings of the gold photos, for eval/run-gold.mjs --reading or --hint
-├── train-cutout.py        training on MPS, real and synthetic photos mixed, scored on the gold set (never trained on) -> runs/<name>/
+├── train-cutout.py        training on CUDA or MPS, real and synthetic photos mixed, scored on the gold set (never trained on) -> runs/<name>/
 │                          --handles <weight>: a second output, the handle's pixels, learnt from synth handles/
 │                          --openings <weight>: a third, the opening's pixels, from synth openings/
 │                          --occlude: things painted in front of the mug; --init: fine-tune a run; --resume: from its checkpoint
+│                          --keep-every <n>: also keep the weights every n steps (runs/<name>/steps/)
+├── average-steps.py       a run's kept steps averaged into one model, batch norm measured afresh -> runs/<name>-avg/
+├── gpu-box/               training on an NVIDIA machine over ssh: setup, send the data, train and fetch (own README)
 ├── supervise.py           keeps any long run going (training, rendering, labelling): restarts it when it crashes, its log
 │                          stalls, or with --progress when its progress mark stops changing (a run that loops); the log's
 │                          last [supervise] line says done or giving up

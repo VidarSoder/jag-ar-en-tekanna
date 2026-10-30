@@ -1,0 +1,40 @@
+{
+  "id": "kbd-ibmjp",
+  "corners": [
+    [
+      0.072,
+      0.185
+    ],
+    [
+      0.94,
+      0.108
+    ],
+    [
+      0.945,
+      0.885
+    ],
+    [
+      0.042,
+      0.893
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1c1e",
+      "alphaCap": "#26272a",
+      "alphaLegend": "#e8e8e6",
+      "modifierCap": "#26272a",
+      "accentCap": "#4a5a98"
+    }
+  },
+  "notes": "IBM full-size keyboard with Japanese JIS legends (hankaku/zenkaku, kana on the alphas, Muhenkan, Henkan, Katakana-Hiragana): language null (Japanese), standard none (JIS is neither ANSI nor ISO), ref null (a 109-key JIS layout). Black case with a built-in wrist rest (part of the case, so the quad runs to its front edge) and the IBM logo and three lock lights at the back right; the back-left of the case is lower than the right (a step at the top). Black caps, white legends, the Enter and numpad Enter keys blue-purple (accent). The yellow cast is the wood desk and the flash; colours are corrected to neutral dark. Rubber-dome membrane and oem profile are cues for an office board (not seen). Keys in a recessed deck: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

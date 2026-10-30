@@ -1,0 +1,40 @@
+{
+  "id": "ibm-model-m-keyboard-us-layout-with-101-keys",
+  "corners": [
+    [
+      0.049,
+      0.014
+    ],
+    [
+      0.954,
+      0.048
+    ],
+    [
+      0.961,
+      0.932
+    ],
+    [
+      0.043,
+      0.927
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": null,
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#dcd9cc",
+      "alphaCap": "#e0ddd2",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#b0aea2",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Model M 1391401 with the US layout and 101 keys (no Windows keys): qmk:fullsize_ansi is the closest (it has the extra Windows-region keys). Lit from above on a black background and a little overexposed, so the light grey case and caps read near white; colours are corrected to a light grey-beige. Darker grey modifier caps, dark legends, an IBM badge at the back left, three lock lights at the top right (the Num Lock light is on). Photo is slightly rotated (the back edge higher at the left) and cut close at the top. Profile null: IBMs own dished caps, no vocab name. Rubber-dome membrane is the nearest the builder has to buckling springs on a membrane (identified from the product, not seen). Keys in a recessed opening: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

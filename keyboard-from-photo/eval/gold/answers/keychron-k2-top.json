@@ -1,0 +1,40 @@
+{
+  "id": "keychron-k2-top",
+  "corners": [
+    [
+      0.116,
+      0.348
+    ],
+    [
+      0.907,
+      0.348
+    ],
+    [
+      0.907,
+      0.654
+    ],
+    [
+      0.116,
+      0.654
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:75_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1a1b1d",
+      "alphaCap": "#4d5155",
+      "alphaLegend": "#eeeeec",
+      "modifierCap": "#34363a",
+      "accentCap": "#f4491f"
+    }
+  },
+  "notes": "Keychron K2 (84 keys, ANSI with Mac legends and an extra Print Screen position and light key, so qmk:75_ansi is the closest). Black plastic frame with a raised rim around the deck (framed). Alpha, number and F-row caps are mid grey, the modifiers a darker grey, Esc and the light key orange. Profile oem and the MX build are cues for a Keychron (not seen). Photo is square, board centred on marble, straight top view.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

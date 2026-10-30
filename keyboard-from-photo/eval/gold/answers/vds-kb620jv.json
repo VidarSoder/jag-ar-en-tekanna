@@ -1,0 +1,40 @@
+{
+  "id": "vds-kb620jv",
+  "corners": [
+    [
+      0.0729,
+      0.1995
+    ],
+    [
+      0.9266,
+      0.2003
+    ],
+    [
+      0.924,
+      0.7677
+    ],
+    [
+      0.0755,
+      0.7732
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d9d5c1",
+      "alphaCap": "#e0dcc9",
+      "alphaLegend": "#1f1f1f",
+      "modifierCap": "#a9a692",
+      "accentCap": null
+    }
+  },
+  "notes": "VDS KB620JV terminal keyboard with Japanese kana/Latin JIS-style legends (language null: not one of the six), a ten-key function strip above the main block (HOLD SCREEN, SET UP, BRK, PRINT, HOME, arrows, DEL), PF1-PF4 and a four-column numpad at the right, a 4-row main block with a short spacebar row (H TAB, KANA). No standard layout in the vocab fits (ref null, standard none, size other). Two-tone cream/grey. Profile oem is the nearest name for the sculpted caps; build null (vintage, mechanism not visible). Keys sit in cut-outs of the case top: framed. The mask outline's top-right corner sat on the cable; corners corrected on zoomed crops.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

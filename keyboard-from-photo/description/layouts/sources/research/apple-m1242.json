@@ -1,0 +1,1086 @@
+{
+ "id": "apple-m1242",
+ "name": "Apple Adjustable Keyboard M1242 (split main unit + keypad module)",
+ "unit": "1u = 19.05 mm (standard key pitch assumed; the sources give positions in key units, not millimetres)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Apple_Adjustable_front.JPG",
+   "what": "Top-down photo of a German ISO unit: per-half rows and widths (left: ` 1.5u, tab 2u, caps 2.25u, ctrl 1.5 / option 1.25 / command 1.5; right: delete 2u, shift 1.75 + ↑, command 1.25 + ← → ↓ under ↑), esc oval button, power oval button, four round sound buttons; viewed in a browser only, not saved; key edges measured relative to 1u keys with perspective corrected by row",
+   "licence": "see file page"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Apple_Adjustable_numeric_keypad.JPG",
+   "what": "Top-down photo of the keypad module: F1-F15 as 3x5 oval buttons, 2x3 round navigation buttons, inverted-T arrows, 18-key keypad (clear = / *, 7 8 9 -, 4 5 6 +, 1 2 3 enter 2u tall, 0 2u .); viewed in a browser only, not saved; key edges measured relative to 1u keys with perspective corrected by row",
+   "licence": "see file page"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Apple_Adjustable_right.JPG",
+   "what": "Right-half plate with caps removed: switch columns and the S64-S68 tactile buttons (power + 4 sound keys)",
+   "licence": "see file page"
+  },
+  {
+   "url": "https://savagetaylor.com/til/TIL11226.pdf",
+   "what": "Apple Tech Info Library 11226: 111 keys total, 15 function keys, 18-key keypad; volume up, volume down, mute and record keys; keypad has function keys, editing keys, numeric keypad and cursor keys",
+   "licence": "Apple support document (facts only)"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Apple_Adjustable_Keyboard",
+   "what": "Split falls between 5/6, T/Y, G/H, B/N; space bar on the fixed centre",
+   "licence": "CC BY-SA 4.0"
+  }
+ ],
+ "confidence": "low-medium: the 111-key total is matched exactly (68 main + 43 module), but the ANSI widths are derived from an ISO photo (ANSI \\ 1.5u and return 2.25u inferred by row arithmetic), halves are shown unrotated and unsplit, and button sizes/positions and the sound-button order are estimates",
+ "keyCount": 111,
+ "expectedKeyCount": 111,
+ "notes": "Coordinates show the main unit closed (halves not angled, no centre gap); the real halves hinge apart up to 30 degrees. Each key has a 'group' (main-left, main-right, space, keypad-module). The keypad module is placed at x=19.5 only for display; it is a separate unit that can sit on either side. Navigation-button legends follow the Apple Extended Keyboard (help/home/page up, del/end/page down) since the module prints icons. Main-unit arrows form a backwards-L (↑ above ↓); the module's arrows are an inverted T.",
+ "keys": [
+  {
+   "x": 0.0,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 0.55,
+   "label": "esc",
+   "role": "modifier",
+   "shape": "oval button",
+   "group": "main-left"
+  },
+  {
+   "x": 1.35,
+   "y": 0.85,
+   "w": 1.5,
+   "h": 1,
+   "label": "`",
+   "shift": "~",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 2.85,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 3.85,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 4.85,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 5.85,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 6.85,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 1.35,
+   "y": 1.85,
+   "w": 2,
+   "h": 1,
+   "label": "tab",
+   "role": "modifier",
+   "group": "main-left"
+  },
+  {
+   "x": 3.35,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 4.35,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 5.35,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 6.35,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 7.35,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 1.35,
+   "y": 2.85,
+   "w": 2.25,
+   "h": 1,
+   "label": "caps lock",
+   "role": "modifier",
+   "group": "main-left"
+  },
+  {
+   "x": 3.6,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 4.6,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 5.6,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 6.6,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 7.6,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 1.35,
+   "y": 3.85,
+   "w": 2.75,
+   "h": 1,
+   "label": "shift",
+   "role": "modifier",
+   "group": "main-left"
+  },
+  {
+   "x": 4.1,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 5.1,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 6.1,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 7.1,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 8.1,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha",
+   "group": "main-left"
+  },
+  {
+   "x": 1.35,
+   "y": 4.85,
+   "w": 1.5,
+   "h": 1,
+   "label": "control",
+   "role": "modifier",
+   "group": "main-left"
+  },
+  {
+   "x": 2.85,
+   "y": 4.85,
+   "w": 1.25,
+   "h": 1,
+   "label": "option",
+   "role": "modifier",
+   "group": "main-left"
+  },
+  {
+   "x": 4.1,
+   "y": 4.85,
+   "w": 1.5,
+   "h": 1,
+   "label": "command",
+   "role": "modifier",
+   "group": "main-left"
+  },
+  {
+   "x": 5.85,
+   "y": 4.85,
+   "w": 6.5,
+   "h": 1,
+   "label": "",
+   "role": "space",
+   "group": "space"
+  },
+  {
+   "x": 7.85,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 8.85,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 9.85,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 10.85,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 11.85,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 12.85,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 13.85,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 14.85,
+   "y": 0.85,
+   "w": 2,
+   "h": 1,
+   "label": "delete",
+   "role": "modifier",
+   "group": "main-right"
+  },
+  {
+   "x": 8.35,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 9.35,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 10.35,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 11.35,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 12.35,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 13.35,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 14.35,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 15.35,
+   "y": 1.85,
+   "w": 1.5,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 8.6,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 9.6,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 10.6,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 11.6,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 12.6,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 13.6,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 14.6,
+   "y": 2.85,
+   "w": 2.25,
+   "h": 1,
+   "label": "return",
+   "role": "modifier",
+   "group": "main-right"
+  },
+  {
+   "x": 9.1,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 10.1,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 11.1,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 12.1,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 13.1,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha",
+   "group": "main-right"
+  },
+  {
+   "x": 14.1,
+   "y": 3.85,
+   "w": 1.75,
+   "h": 1,
+   "label": "shift",
+   "role": "modifier",
+   "group": "main-right"
+  },
+  {
+   "x": 15.85,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "↑",
+   "role": "nav",
+   "group": "main-right"
+  },
+  {
+   "x": 12.6,
+   "y": 4.85,
+   "w": 1.25,
+   "h": 1,
+   "label": "command",
+   "role": "modifier",
+   "group": "main-right"
+  },
+  {
+   "x": 13.85,
+   "y": 4.85,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "nav",
+   "group": "main-right"
+  },
+  {
+   "x": 14.85,
+   "y": 4.85,
+   "w": 1,
+   "h": 1,
+   "label": "→",
+   "role": "nav",
+   "group": "main-right"
+  },
+  {
+   "x": 15.85,
+   "y": 4.85,
+   "w": 1,
+   "h": 1,
+   "label": "↓",
+   "role": "nav",
+   "group": "main-right"
+  },
+  {
+   "x": 14.25,
+   "y": 0.0,
+   "w": 1.6,
+   "h": 0.45,
+   "label": "power",
+   "role": "system",
+   "shape": "oval button",
+   "group": "main-right"
+  },
+  {
+   "x": 17.25,
+   "y": 1.0,
+   "w": 0.6,
+   "h": 0.6,
+   "label": "volume up",
+   "role": "system",
+   "shape": "round button",
+   "group": "main-right"
+  },
+  {
+   "x": 17.35,
+   "y": 2.0,
+   "w": 0.6,
+   "h": 0.6,
+   "label": "volume down",
+   "role": "system",
+   "shape": "round button",
+   "group": "main-right"
+  },
+  {
+   "x": 17.45,
+   "y": 3.0,
+   "w": 0.6,
+   "h": 0.6,
+   "label": "mute",
+   "role": "system",
+   "shape": "round button",
+   "group": "main-right"
+  },
+  {
+   "x": 18.45,
+   "y": 4.45,
+   "w": 0.6,
+   "h": 0.6,
+   "label": "record",
+   "role": "system",
+   "shape": "round button",
+   "group": "main-right"
+  },
+  {
+   "x": 20.925,
+   "y": 1.07,
+   "w": 0.85,
+   "h": 0.56,
+   "label": "F1",
+   "role": "function",
+   "shape": "oval button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 21.925,
+   "y": 1.07,
+   "w": 0.85,
+   "h": 0.56,
+   "label": "F2",
+   "role": "function",
+   "shape": "oval button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 22.925,
+   "y": 1.07,
+   "w": 0.85,
+   "h": 0.56,
+   "label": "F3",
+   "role": "function",
+   "shape": "oval button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 20.925,
+   "y": 2.07,
+   "w": 0.85,
+   "h": 0.56,
+   "label": "F4",
+   "role": "function",
+   "shape": "oval button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 21.925,
+   "y": 2.07,
+   "w": 0.85,
+   "h": 0.56,
+   "label": "F5",
+   "role": "function",
+   "shape": "oval button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 22.925,
+   "y": 2.07,
+   "w": 0.85,
+   "h": 0.56,
+   "label": "F6",
+   "role": "function",
+   "shape": "oval button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 20.925,
+   "y": 3.07,
+   "w": 0.85,
+   "h": 0.56,
+   "label": "F7",
+   "role": "function",
+   "shape": "oval button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 21.925,
+   "y": 3.07,
+   "w": 0.85,
+   "h": 0.56,
+   "label": "F8",
+   "role": "function",
+   "shape": "oval button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 22.925,
+   "y": 3.07,
+   "w": 0.85,
+   "h": 0.56,
+   "label": "F9",
+   "role": "function",
+   "shape": "oval button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 20.925,
+   "y": 4.07,
+   "w": 0.85,
+   "h": 0.56,
+   "label": "F10",
+   "role": "function",
+   "shape": "oval button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 21.925,
+   "y": 4.07,
+   "w": 0.85,
+   "h": 0.56,
+   "label": "F11",
+   "role": "function",
+   "shape": "oval button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 22.925,
+   "y": 4.07,
+   "w": 0.85,
+   "h": 0.56,
+   "label": "F12",
+   "role": "function",
+   "shape": "oval button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 20.925,
+   "y": 5.07,
+   "w": 0.85,
+   "h": 0.56,
+   "label": "F13",
+   "role": "function",
+   "shape": "oval button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 21.925,
+   "y": 5.07,
+   "w": 0.85,
+   "h": 0.56,
+   "label": "F14",
+   "role": "function",
+   "shape": "oval button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 22.925,
+   "y": 5.07,
+   "w": 0.85,
+   "h": 0.56,
+   "label": "F15",
+   "role": "function",
+   "shape": "oval button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 24.5,
+   "y": 1.05,
+   "w": 0.6,
+   "h": 0.6,
+   "label": "help",
+   "role": "nav",
+   "shape": "round button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 25.5,
+   "y": 1.05,
+   "w": 0.6,
+   "h": 0.6,
+   "label": "home",
+   "role": "nav",
+   "shape": "round button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 26.5,
+   "y": 1.05,
+   "w": 0.6,
+   "h": 0.6,
+   "label": "page up",
+   "role": "nav",
+   "shape": "round button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 24.5,
+   "y": 2.05,
+   "w": 0.6,
+   "h": 0.6,
+   "label": "del",
+   "role": "nav",
+   "shape": "round button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 25.5,
+   "y": 2.05,
+   "w": 0.6,
+   "h": 0.6,
+   "label": "end",
+   "role": "nav",
+   "shape": "round button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 26.5,
+   "y": 2.05,
+   "w": 0.6,
+   "h": 0.6,
+   "label": "page down",
+   "role": "nav",
+   "shape": "round button",
+   "group": "keypad-module"
+  },
+  {
+   "x": 25.1,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "↑",
+   "role": "nav",
+   "group": "keypad-module"
+  },
+  {
+   "x": 24.1,
+   "y": 4.85,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "nav",
+   "group": "keypad-module"
+  },
+  {
+   "x": 25.1,
+   "y": 4.85,
+   "w": 1,
+   "h": 1,
+   "label": "↓",
+   "role": "nav",
+   "group": "keypad-module"
+  },
+  {
+   "x": 26.1,
+   "y": 4.85,
+   "w": 1,
+   "h": 1,
+   "label": "→",
+   "role": "nav",
+   "group": "keypad-module"
+  },
+  {
+   "x": 27.6,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "clear",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 28.6,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 29.6,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 30.6,
+   "y": 0.85,
+   "w": 1,
+   "h": 1,
+   "label": "*",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 27.6,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 28.6,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 29.6,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 30.6,
+   "y": 1.85,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 27.6,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 28.6,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 29.6,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 30.6,
+   "y": 2.85,
+   "w": 1,
+   "h": 1,
+   "label": "+",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 27.6,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 28.6,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 29.6,
+   "y": 3.85,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 30.6,
+   "y": 3.85,
+   "w": 1,
+   "h": 2,
+   "label": "enter",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 27.6,
+   "y": 4.85,
+   "w": 2,
+   "h": 1,
+   "label": "0",
+   "role": "numpad",
+   "group": "keypad-module"
+  },
+  {
+   "x": 29.6,
+   "y": 4.85,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "role": "numpad",
+   "group": "keypad-module"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "razer-blackwidow-and-corsair-k65",
+  "corners": [
+    [
+      0.1982,
+      0.2064
+    ],
+    [
+      0.748,
+      0.205
+    ],
+    [
+      0.7578,
+      0.4744
+    ],
+    [
+      0.1875,
+      0.4744
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#2a2b2e",
+      "alphaCap": "#2c2d30",
+      "alphaLegend": "#d8d8d8",
+      "modifierCap": "#2c2d30",
+      "accentCap": null
+    }
+  },
+  "notes": "Two boards in one photo: the answer is the upper one, the Razer BlackWidow Ultimate on the desk (the Corsair K65 on the tray below is not scored). The mask-derived corners from corners.py fit the wrong shape (they run down into the Corsair's tray), so the corners were set from the visible case edges on zoomed crops: the case is a wide trapezoid with chamfered front corners, and the quad is where its straight edges meet. 104-key ANSI board with a column of five macro keys at the left, so qmk:fullsize_ansi is the closest ref but not key for key. Legends are small and faint: en-US by the ANSI shapes and English words (Enter, Shift, Num). Profile oem is the nearest name; Cherry-type green-backlit switches (mx-plate-pcb) are inferred from the product; the caps stand proud of the plate with the case as a frame around them, but the photo is too low in resolution to tell frame from plate, so exposure floating is a judgement call. Black case, black caps with white backlit legends.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

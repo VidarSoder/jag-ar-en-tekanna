@@ -15,10 +15,10 @@
     const fetchBitmap = async (url) => { for (let i = 0; ; i++) { try { return await createImageBitmap(await (await fetch(url)).blob()); } catch (e) { if (i >= 2) throw e; await new Promise((r) => setTimeout(r, 300)); } } };
     const bitmaps = [];
     for (let i = 0; i < list.length; i += 8) bitmaps.push(...await Promise.all(list.slice(i, i + 8).map(({ url }) => fetchBitmap(url))));
-    const photos = list.map(({ background }, i) => {
+    const photos = list.map(({ background, kind }, i) => {
       const bitmap = bitmaps[i];
       let tex = null;
-      return { bitmap, background, texture: (gl) => {
+      return { bitmap, background, kind, texture: (gl) => {
         if (tex) return tex;
         tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);

@@ -1,0 +1,564 @@
+{
+ "id": "cooler-master-sk622",
+ "name": "Cooler Master SK622 (64 keys, ANSI US)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://aphnetworks.com/article_images/reviews/cooler-master-sk622/004.JPG",
+   "what": "near top-down photo of a white US-ANSI SK622 (720 x 480 px) in the APH Networks review: every key counted and measured row by row",
+   "licence": "review photo, not redistributed"
+  },
+  {
+   "url": "https://aphnetworks.com/reviews/cooler-master-sk622/2",
+   "what": "review page the photo belongs to",
+   "licence": "review"
+  },
+  {
+   "url": "https://www.kitguru.net/wp-content/uploads/2021/11/SK622-Black-UK-3.jpg",
+   "what": "maker render (UK ISO, angled): confirms the squeezed bottom-right arrows, 1u right Shift, Up and Del",
+   "licence": "maker render via KitGuru, not redistributed"
+  },
+  {
+   "url": "https://frontum.co.uk/keyboards/cooler-master-sk622-60-wireless",
+   "what": "third-party spec database listing 64 keys (search-result summary, page not opened)",
+   "licence": "web page"
+  }
+ ],
+ "confidence": "medium-high: the photo is small (about 105-110 px per u after 2.5x upscaling) and slightly keystoned, so every row was scaled to its own 15u width; all key edges fell within about 0.04u of quarter-unit positions. Pitch assumed.",
+ "notes": "Measured on https://aphnetworks.com/article_images/reviews/cooler-master-sk622/004.JPG cropped to x 20-700, y 135-365 and upscaled 2.5x. The photo is slightly keystoned (top row 1565 px wide, bottom row 1650 px), so each row was measured against its own 15u width (number row 104.3 px/u ... bottom row 110 px/u). Number row: Esc (with ~/` on Fn), 1..=, Backspace 2u (starts at 12.97u). Tab 1.47u -> 1.5, \\ 1.49u -> 1.5. Caps 1.73 -> 1.75, Enter 2.25. Shift row: left Shift 1.97u -> 2u, Z../ at x 2-12, right Shift 1u (x 12), Up (x 13), Del (x 14), all 15u. Bottom row: Ctrl 1.23 -> 1.25, alt/opt+Win 1.25 at x 1.27 -> 1.25, cmd/Alt 1.25 at x 2.53 -> 2.5, Space 6.19 -> 6.25 from x 3.79 -> 3.75 to 10, then right cmd/Alt 1u (x 10.03), the Cooler Master logo key (Fn) 1u (x 11.02), Left/Down/Right 1u at x 12, 13, 14. Count 14 + 14 + 13 + 14 + 9 = 64 (frontum lists 64). No F-row: F1-F12 are on the number row with Fn. Labels: PC legends (Win key cap shows alt/opt + Windows logo, labelled Win; cmd/ALT labelled Alt; logo key labelled Fn). Pitch: no maker figure; retail listings give 293 x 103 mm, and 15u x 19.05 = 285.75 mm leaves about 3.6 mm per side, which fits the thin frame in the photo; 19.05 mm assumed (low-profile TTC switches, but full-size key spacing). An ISO (UK/DE) version exists (KitGuru render) but was not asked for and is not modelled.",
+ "controls": [],
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Esc",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 0,
+   "w": 2,
+   "h": 1,
+   "label": "Bksp",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "w": 1.5,
+   "h": 1,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 13.5,
+   "y": 1,
+   "w": 1.5,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "w": 1.75,
+   "h": 1,
+   "label": "Caps",
+   "role": "modifier"
+  },
+  {
+   "x": 1.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 2.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 2,
+   "w": 1,
+   "h": 1,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 2,
+   "w": 2.25,
+   "h": 1,
+   "label": "Enter",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "w": 2,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 14,
+   "y": 3,
+   "w": 1,
+   "h": 1,
+   "label": "Del",
+   "role": "nav"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "w": 1.25,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 4,
+   "w": 1.25,
+   "h": 1,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 2.5,
+   "y": 4,
+   "w": 1.25,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 3.75,
+   "y": 4,
+   "w": 6.25,
+   "h": 1,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 11,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "Fn",
+   "role": "modifier"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 13,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "label": "→",
+   "role": "nav"
+  }
+ ]
+}

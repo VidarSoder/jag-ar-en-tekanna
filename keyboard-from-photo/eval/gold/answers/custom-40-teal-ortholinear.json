@@ -1,0 +1,40 @@
+{
+  "id": "custom-40-teal-ortholinear",
+  "corners": [
+    [
+      0.063,
+      0.117
+    ],
+    [
+      0.956,
+      0.117
+    ],
+    [
+      0.95,
+      0.853
+    ],
+    [
+      0.068,
+      0.839
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "40",
+    "profile": "xda",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1e8392",
+      "alphaCap": "#c9e0e6",
+      "alphaLegend": "#3d5ea0",
+      "modifierCap": "#6dbcc6",
+      "accentCap": "#dde4e6"
+    }
+  },
+  "notes": "The id says ortholinear but the board is row-staggered (a 40 percent with four rows: QWERTYUIOP with a clear Esc-style cap at the left and Del at the right, a Tab/ASDFGHJKL/Enter row, Shift row, and a bottom row with Ctrl, Win, Alt, two 2.75u-ish Shift keys as spacebars, Alt, Fn, Ctrl). Because it is staggered, qmk:ortho_4x12 does not fit: ref null, size 40, standard none. Legends English; the right-hand \"space\" keys read SHIFT, so the layout is unusual. Pale blue-white alphas with blue legends, aqua modifiers, a translucent clear cap at the top left as the accent. Teal anodised case with a thin rim round the keys: framed. Profile xda from the rounded uniform caps (look only); MX-type build is a cue, not seen. Photo is slightly rotated (bottom-left corner a few pixels higher than bottom-right).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

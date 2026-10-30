@@ -1,0 +1,40 @@
+{
+  "id": "asus-chromebook-c201-nordic",
+  "corners": [
+    [
+      0.145,
+      0.495
+    ],
+    [
+      0.88,
+      0.495
+    ],
+    [
+      0.878,
+      0.95
+    ],
+    [
+      0.099,
+      0.95
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#c6c1b4",
+      "alphaCap": "#1d1e20",
+      "alphaLegend": "#c4c4c4",
+      "modifierCap": "#1d1e20",
+      "accentCap": null
+    }
+  },
+  "notes": "ASUS Chromebook C201 open, seen from above and the front: Nordic ISO keyboard (legends carry both o-umlaut/a-umlaut and ae/o-slash, a-ring, a section sign and half), black chiclet keys on a champagne-silver deck. Language null: the legends are a combined Nordic set, so Swedish, Norwegian and Danish cannot be told apart. Chromebook layout (action keys on the F row, search key in place of Caps Lock): no vocab layout fits, so ref null and size other. Quad is the base only (hinge line to the front edge), including the palm rest and touchpad; the screen half is excluded though the gold mask covers the whole machine. Chiclet caps and scissor-membrane are cues (not seen). Caps in a flat deck: floating.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

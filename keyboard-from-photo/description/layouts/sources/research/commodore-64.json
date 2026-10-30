@@ -1,0 +1,575 @@
+{
+ "id": "commodore-64",
+ "name": "Commodore 64 keyboard",
+ "unit": "1u = 19.05 mm (standard key pitch assumed; the sources give positions in key units, not millimetres)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/ijprest/keyboard-layout-editor/master/samples/commodore-vic20.json",
+   "what": "KLE VIC-20 sample: all positions and widths (same mechanical layout as the C64), incl. the f1-f8 column at x=17.5",
+   "licence": "keyboard-layout-editor repository (licence not machine-detected)"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Commodore_64_Keyboard.jpg",
+   "what": "Listed as a cross-check candidate; not measured",
+   "licence": "see file page"
+  }
+ ],
+ "confidence": "high: the C64 uses the VIC-20 key mechanism and arrangement; positions taken verbatim from the KLE sample; 66 keys",
+ "keyCount": 66,
+ "expectedKeyCount": 66,
+ "notes": "PETSCII graphics and colour legends on the key fronts (BLK, WHT, RVS ON ...) are omitted; 'shift' holds the shifted character printed above. Cursor keys: 'CRSR ↓' with ↑ above, 'CRSR →' with ← above.",
+ "keys": [
+  {
+   "x": 0.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "alpha"
+  },
+  {
+   "x": 1.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 2.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 3.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 4.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 5.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 6.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 7.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "'",
+   "role": "alpha"
+  },
+  {
+   "x": 8.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 9.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 10.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "role": "alpha"
+  },
+  {
+   "x": 11.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 12.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "role": "alpha"
+  },
+  {
+   "x": 13.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "£",
+   "role": "alpha"
+  },
+  {
+   "x": 14.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "HOME",
+   "shift": "CLR",
+   "role": "nav"
+  },
+  {
+   "x": 15.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "DEL",
+   "shift": "INST",
+   "role": "nav"
+  },
+  {
+   "x": 17.5,
+   "y": 0.0,
+   "w": 1.5,
+   "h": 1,
+   "label": "f1",
+   "shift": "f2",
+   "role": "function"
+  },
+  {
+   "x": 0.25,
+   "y": 1.0,
+   "w": 1.5,
+   "h": 1,
+   "label": "CTRL",
+   "role": "modifier"
+  },
+  {
+   "x": 1.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 13.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "↑",
+   "shift": "π",
+   "role": "alpha"
+  },
+  {
+   "x": 14.75,
+   "y": 1.0,
+   "w": 1.5,
+   "h": 1,
+   "label": "RESTORE",
+   "role": "system"
+  },
+  {
+   "x": 17.5,
+   "y": 1.0,
+   "w": 1.5,
+   "h": 1,
+   "label": "f3",
+   "shift": "f4",
+   "role": "function"
+  },
+  {
+   "x": 0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "RUN/STOP",
+   "role": "system"
+  },
+  {
+   "x": 1,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "SHIFT LOCK",
+   "role": "modifier"
+  },
+  {
+   "x": 2,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": ":",
+   "shift": "[",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": "]",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "role": "alpha"
+  },
+  {
+   "x": 14,
+   "y": 2.0,
+   "w": 2,
+   "h": 1,
+   "label": "RETURN",
+   "role": "modifier"
+  },
+  {
+   "x": 17.5,
+   "y": 2.0,
+   "w": 1.5,
+   "h": 1,
+   "label": "f5",
+   "shift": "f6",
+   "role": "function"
+  },
+  {
+   "x": 0,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "C=",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 3.0,
+   "w": 1.5,
+   "h": 1,
+   "label": "SHIFT",
+   "role": "modifier"
+  },
+  {
+   "x": 2.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 3.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 3.0,
+   "w": 1.5,
+   "h": 1,
+   "label": "SHIFT",
+   "role": "modifier"
+  },
+  {
+   "x": 14.0,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "CRSR ↓",
+   "shift": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 15.0,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "CRSR →",
+   "shift": "←",
+   "role": "nav"
+  },
+  {
+   "x": 17.5,
+   "y": 3.0,
+   "w": 1.5,
+   "h": 1,
+   "label": "f7",
+   "shift": "f8",
+   "role": "function"
+  },
+  {
+   "x": 2.75,
+   "y": 4.0,
+   "w": 9,
+   "h": 1,
+   "label": "",
+   "role": "space"
+  }
+ ]
+}

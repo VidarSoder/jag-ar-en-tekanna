@@ -1,0 +1,40 @@
+{
+  "id": "amiga-1000-mitsumi-keyboard-top",
+  "corners": [
+    [
+      0.082,
+      0.31
+    ],
+    [
+      0.91,
+      0.31
+    ],
+    [
+      0.945,
+      0.796
+    ],
+    [
+      0.082,
+      0.796
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#c9c1a6",
+      "alphaCap": "#d4cebd",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#a8a395",
+      "accentCap": null
+    }
+  },
+  "notes": "Amiga 1000 keyboard (Mitsumi build): US legends, F1-F10 on top, a Help and Del block, four arrow keys, a numeric block on the right, Amiga A keys in red beside the space bar, a rainbow checkmark logo at the back right: about 89 keys, not a vocab layout: ref null, size other, standard none (the Return key has the big Amiga L shape, neither ANSI nor ISO). Beige case, light beige caps, grey-beige modifiers, dark legends. Seen straight from above on white; the coiled cable at the top is not part of the board. Profile null: no clear vocab name; build null: not visible. Keys in recessed groups: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

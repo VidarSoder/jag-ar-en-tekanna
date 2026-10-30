@@ -1,0 +1,40 @@
+{
+  "id": "logitech-k270-computer-keyboard",
+  "corners": [
+    [
+      0.065,
+      0.245
+    ],
+    [
+      0.945,
+      0.245
+    ],
+    [
+      0.96,
+      0.755
+    ],
+    [
+      0.045,
+      0.755
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "en-US",
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#2f3032",
+      "alphaCap": "#303133",
+      "alphaLegend": "#eeeeee",
+      "modifierCap": "#303133",
+      "accentCap": null
+    }
+  },
+  "notes": "Logitech K270 wireless keyboard with a row of media hotkeys at the back, ISO shapes (tall Enter, short left shift with an extra key) and a US-International symbol set (@ on 2, # on 3, $ on 4, euro on 5), 105 keys: qmk:fullsize_iso, language en-US is a judgement from the printed symbols. Charcoal case and slightly lighter caps, white legends. The case front dips in the middle; the front corners are taken at its upper edge. Low-profile and rubber-dome membrane are cues (not seen). Keys in a raised case: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

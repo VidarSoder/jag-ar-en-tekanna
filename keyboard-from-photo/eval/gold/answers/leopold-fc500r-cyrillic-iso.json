@@ -1,0 +1,40 @@
+{
+  "id": "leopold-fc500r-cyrillic-iso",
+  "corners": [
+    [
+      0.044,
+      0.3174
+    ],
+    [
+      0.9609,
+      0.3174
+    ],
+    [
+      0.9599,
+      0.7496
+    ],
+    [
+      0.045,
+      0.7496
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": null,
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1b1d",
+      "alphaCap": "#c6c6be",
+      "alphaLegend": "#1e1e20",
+      "modifierCap": "#b4b4ac",
+      "accentCap": null
+    }
+  },
+  "notes": "Leopold FC500R, full-size ISO (tall Enter, extra key beside the short left shift, 104/105 keys), with black Latin and red Cyrillic legends, so language is null (Russian is not one of the six). Two-tone grey double-shot caps: lighter alphas, slightly darker modifiers; the spacebar reads whiter in the photo (the same plastic, lit differently), so it was ignored. Black case. Profile null: a top-down photo does not show whether the sculpted rows are cherry or oem. Build mx-plate-pcb is inferred from the product (Cherry MX), not visible. Keys sit in a case opening with a rim all round: framed. Corners read on zoomed crops, within 2 px of the mask outline.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

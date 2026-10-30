@@ -1,0 +1,809 @@
+{
+ "id": "typematrix-2030",
+ "name": "TypeMatrix 2030 USB (US QWERTY)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://www.typematrix.com/products/2030/user-manual/",
+   "what": "every special key and where it sits in words: centre Delete/Backspace/Enter column, vertical 2-row Shift keys on both sides, right column Num/Calc/Mail/Caps/WWW, large vertical right Ctrl, PgUp/PgDn at the very bottom-right corner, Home and End left and right of Up, Play/App/Shuffle (Fn = Cut/Copy/Paste), Start/Alt on the left (swapped in Mac mode), Desktop, Fn-layer legends; the annotated manual image's marker positions (875x364 px, percent coordinates in the page HTML) used to place the bottom rows",
+   "licence": "© TypeMatrix, Inc.; facts only"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/qmk/qmk_firmware/0.6.0/layouts/community/ergodox/tm2030/readme.md",
+   "what": "TM2030 key set and the left-bottom key order (Ctrl, fn, Gui, Play, App/Alt — App and Alt stacked), Shuffle left of Space, Desktop right of Space, Delete above Backspace above Enter in the centre",
+   "licence": "GPL-2.0 (QMK)"
+  },
+  {
+   "url": "https://www.ergocanada.com/detailed_specification_pages/typematrix_typematrix_usb_ez_reach_keyboard.html",
+   "what": "key pitch 0.75 in (19.05 mm); 12.75 x 5.25 x 0.5 in (324 x 133 x 13 mm)"
+  },
+  {
+   "url": "https://www.typematrix.com/2030/features.php",
+   "what": "19 mm pitch; big keys are the Shift keys, CenterEnter and CenterBackspace; 324 x 133 mm"
+  },
+  {
+   "url": "http://xahlee.info/kbd/TypeMatrix_keyboard_review.html",
+   "what": "big Space bar; extra right pinky column holding - = [ ] ' \\; Alt keys under both thumbs; small left Ctrl, large far right Ctrl"
+  },
+  {
+   "url": "https://a3nm.net/blog/typematrix_review.html",
+   "what": "homing dots on Delete, on '/' (numpad 5) and on Down arrow (numpad 00): confirms the embedded numpad sits in columns 10-12 with Down at column 11"
+  },
+  {
+   "url": "https://allthingsergo.com/typematrix-keyboard-review/",
+   "what": "Num key at the top right; dedicated 00 numpad key; dots on numeric 5 and numeric 00"
+  },
+  {
+   "url": "https://www.publicspace.net/blog/default/2006/05/17/review-of-typematrix-ez-reach-2030-ergonomic-keyboard/",
+   "what": "Enter reachable with index finger and thumb (centre Enter runs down to the Space row)"
+  }
+ ],
+ "confidence": "medium: rows 0-4 (15 straight columns: 6 left, centre column, 7 right, app column) are well supported by the manual, QMK port and reviews; the two bottom rows (Space size, Alt widths, which keys sit at columns 2-3 and 9 of row 6) are inferred from the manual's marker positions and text, not read from a drawing; the half-height function row is inferred from the 133 mm depth (7 full rows would not fit)",
+ "notes": "15 columns x 7 rows (a third-party mock-up of the TM2030 matrix also states 7 rows x 15 columns). Columns: 0 = Esc/`/Tab/left Shift (rows 3-4)/Ctrl/Fn; 1-5 left letters; 6 = centre Delete, Backspace (rows 1-2), Enter (rows 3-4); 7-13 right letters and the pinky column (- = [ ] ' \\, right Shift rows 3-4, right Ctrl rows 5-6); 14 = app column Num, Calc, Mail, Caps, WWW, PgUp, PgDn. Function row taken as 0.5u tall (the manual's image puts the function-row markers at half a row above the number row). Bottom rows assumed: row 5 = Ctrl, Play, App, Shuffle, Space (cols 4-8, 2 rows tall), Desktop, Home, Up, End, right Ctrl (2 tall), PgUp; row 6 = Fn, Start, Alt (2u, under the left thumb), Alt (under Desktop), Left, Down, Right, PgDn. Embedded numpad (Num mode) for reference: 7 8 9 on L ; ', 4 5 6 on . / \\, 1 2 3 on Home Up End, 0 00 . on Left Down Right, Enter on right Ctrl, + on right Shift. Key count 90 (no official count found). Not included: the three small power buttons (Power, Sleep, Wake) and the four LEDs at the left edge; positions unknown. 'fn' = blue Fn-layer legend. Total key field 15 x 6.5u = 285.8 x 123.8 mm inside a 324 x 133 mm case.",
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 0.5,
+   "label": "Esc",
+   "role": "system"
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "w": 1,
+   "h": 0.5,
+   "label": "F1",
+   "role": "function",
+   "fn": "Dvorak"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "w": 1,
+   "h": 0.5,
+   "label": "F2",
+   "role": "function",
+   "fn": "102"
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "w": 1,
+   "h": 0.5,
+   "label": "F3",
+   "role": "function",
+   "fn": "106"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "w": 1,
+   "h": 0.5,
+   "label": "F4",
+   "role": "function",
+   "fn": "Mac"
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "w": 1,
+   "h": 0.5,
+   "label": "F5",
+   "role": "function",
+   "fn": "Colemak"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "w": 1,
+   "h": 0.5,
+   "label": "Delete",
+   "role": "modifier"
+  },
+  {
+   "x": 7,
+   "y": 0,
+   "w": 1,
+   "h": 0.5,
+   "label": "F6",
+   "role": "function"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "w": 1,
+   "h": 0.5,
+   "label": "F7",
+   "role": "function"
+  },
+  {
+   "x": 9,
+   "y": 0,
+   "w": 1,
+   "h": 0.5,
+   "label": "F8",
+   "role": "function"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "w": 1,
+   "h": 0.5,
+   "label": "F9",
+   "role": "function"
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "w": 1,
+   "h": 0.5,
+   "label": "F10",
+   "role": "function",
+   "fn": "PrtSc"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "w": 1,
+   "h": 0.5,
+   "label": "F11",
+   "role": "function",
+   "fn": "ScrLk"
+  },
+  {
+   "x": 13,
+   "y": 0,
+   "w": 1,
+   "h": 0.5,
+   "label": "F12",
+   "role": "function",
+   "fn": "Pause"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "w": 1,
+   "h": 0.5,
+   "label": "Num",
+   "role": "system",
+   "fn": "N.Lock"
+  },
+  {
+   "x": 0,
+   "y": 0.5,
+   "w": 1,
+   "h": 1,
+   "label": "`",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 1,
+   "y": 0.5,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 0.5,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 0.5,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 0.5,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 0.5,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 0.5,
+   "w": 1,
+   "h": 2,
+   "label": "Backspace",
+   "role": "modifier",
+   "fn": "Vol+"
+  },
+  {
+   "x": 7,
+   "y": 0.5,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 0.5,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 0.5,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 0.5,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 0.5,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 0.5,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 0.5,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 14,
+   "y": 0.5,
+   "w": 1,
+   "h": 1,
+   "label": "Calc",
+   "role": "media"
+  },
+  {
+   "x": 0,
+   "y": 1.5,
+   "w": 1,
+   "h": 1,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 1.5,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 1.5,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 1.5,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 1.5,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 1.5,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 1.5,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 1.5,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 1.5,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 1.5,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 1.5,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 1.5,
+   "w": 1,
+   "h": 1,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 1.5,
+   "w": 1,
+   "h": 1,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 14,
+   "y": 1.5,
+   "w": 1,
+   "h": 1,
+   "label": "Mail",
+   "role": "media",
+   "fn": "Back-Tab"
+  },
+  {
+   "x": 0,
+   "y": 2.5,
+   "w": 1,
+   "h": 2,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 2.5,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 2.5,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 2.5,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 2.5,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 2.5,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 2.5,
+   "w": 1,
+   "h": 2,
+   "label": "Enter",
+   "role": "modifier",
+   "fn": "Vol-"
+  },
+  {
+   "x": 7,
+   "y": 2.5,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 2.5,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 2.5,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 2.5,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 2.5,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 2.5,
+   "w": 1,
+   "h": 1,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 2.5,
+   "w": 1,
+   "h": 2,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 14,
+   "y": 2.5,
+   "w": 1,
+   "h": 1,
+   "label": "Caps",
+   "role": "modifier",
+   "fn": "Clear"
+  },
+  {
+   "x": 1,
+   "y": 3.5,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 3.5,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 3.5,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 3.5,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 3.5,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 3.5,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 3.5,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 3.5,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 3.5,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 3.5,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 3.5,
+   "w": 1,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 14,
+   "y": 3.5,
+   "w": 1,
+   "h": 1,
+   "label": "WWW",
+   "role": "media",
+   "fn": "Backspace"
+  },
+  {
+   "x": 0,
+   "y": 4.5,
+   "w": 1,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 4.5,
+   "w": 1,
+   "h": 1,
+   "label": "Play",
+   "role": "media",
+   "fn": "Cut"
+  },
+  {
+   "x": 2,
+   "y": 4.5,
+   "w": 1,
+   "h": 1,
+   "label": "App",
+   "role": "modifier",
+   "fn": "Copy"
+  },
+  {
+   "x": 3,
+   "y": 4.5,
+   "w": 1,
+   "h": 1,
+   "label": "Shuffle",
+   "role": "system",
+   "fn": "Paste"
+  },
+  {
+   "x": 4,
+   "y": 4.5,
+   "w": 5,
+   "h": 2,
+   "label": "Space",
+   "role": "space",
+   "fn": "Mute"
+  },
+  {
+   "x": 9,
+   "y": 4.5,
+   "w": 1,
+   "h": 1,
+   "label": "Desktop",
+   "role": "system",
+   "fn": "Prev"
+  },
+  {
+   "x": 10,
+   "y": 4.5,
+   "w": 1,
+   "h": 1,
+   "label": "Home",
+   "role": "nav"
+  },
+  {
+   "x": 11,
+   "y": 4.5,
+   "w": 1,
+   "h": 1,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 12,
+   "y": 4.5,
+   "w": 1,
+   "h": 1,
+   "label": "End",
+   "role": "nav"
+  },
+  {
+   "x": 13,
+   "y": 4.5,
+   "w": 1,
+   "h": 2,
+   "label": "Ctrl",
+   "role": "modifier",
+   "fn": "Enter"
+  },
+  {
+   "x": 14,
+   "y": 4.5,
+   "w": 1,
+   "h": 1,
+   "label": "PgUp",
+   "role": "nav",
+   "fn": "Back"
+  },
+  {
+   "x": 0,
+   "y": 5.5,
+   "w": 1,
+   "h": 1,
+   "label": "Fn",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 5.5,
+   "w": 1,
+   "h": 1,
+   "label": "Start",
+   "role": "modifier"
+  },
+  {
+   "x": 2,
+   "y": 5.5,
+   "w": 2,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 9,
+   "y": 5.5,
+   "w": 1,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier",
+   "fn": "Next"
+  },
+  {
+   "x": 10,
+   "y": 5.5,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 11,
+   "y": 5.5,
+   "w": 1,
+   "h": 1,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 12,
+   "y": 5.5,
+   "w": 1,
+   "h": 1,
+   "label": "→",
+   "role": "nav"
+  },
+  {
+   "x": 14,
+   "y": 5.5,
+   "w": 1,
+   "h": 1,
+   "label": "PgDn",
+   "role": "nav",
+   "fn": "Fwd"
+  }
+ ]
+}

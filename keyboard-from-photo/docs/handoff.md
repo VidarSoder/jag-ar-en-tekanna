@@ -63,6 +63,159 @@ decides, or the mug session's next push carries it.
   `describe.bezelMm` override exists); the battery tube itself; the office board's "zebronics"
   logo and the K835's "logi" (no decals yet); the Swedish board's raised strip behind the F-row.
 
+### Internals v2 and the photo match (2026-10-29, night)
+
+- **Opened up, the keyboards now look like real ones** (`building/internals.py`, rewritten): PCB
+  with the switch matrix in copper, pads, diodes, controller and USB-C; plate with cut-outs; full
+  MX switches and stabilizer wires; membrane boards as three printed sheets, spacer, dome sheet and
+  controller board. All from the description plus mechanisms.json; what is derived (matrix,
+  controller, connector, screws) is in `extras.assembly.anatomy`. GLBs are 2.6-5.9 MB now (flat
+  shading, no quantization): shrink them (indexed, KHR_mesh_quantization) before more examples.
+- **The photo-over-model comparison is gone** (2026-10-29, the owner: "no need for it, just the
+  animations"): the build ends by pulling back to the desk. The fitted camera (`trace.json`
+  `camera`) still drives the photo laid onto the model during the build.
+- **The browser port is paused** (session "Port the keyboard builder to the browser"): it waits
+  for the builder to settle; message it with the commit to build on when the internals are done.
+
+### Scriptable for every scenario (2026-10-29, late night)
+
+- **The K835 build is a story** (judge it on localhost:4818, the Logitech K835): the board's traces
+  print, its pads and diodes arrive row by row, its controller drops in, then plate, switches,
+  caps; a power-on light sweeps the caps; it types SEETANGENT and the words appear in a terminal on
+  the desk's monitor (merge_setting.py); the camera follows each act (`main.js` `script`). The
+  other examples keep the earlier build until rebuilt with it.
+- **Layout library** (`description/layouts/`): 16 standard layouts with ISO positions and legends
+  in six languages; `from_description.expand` builds from layout.ref + patches, or from the form.
+  The corpus builds 143 of 192: the rest are 43 product layouts the library lacks (split,
+  ergonomic, vintage: add them as `catalog:` layouts) and 6 devices placed by pose (not built yet).
+- **Marks and decals**: `keys[].marks` (stains, dirt, scratches, shine, stickers, yellowing) are
+  painted into the cap texture; `case.decals` (logos, text, lights) take their pixels from the photo
+  through the fitted camera. The office board's "zebronics" and the K835's "logi" and lock lights
+  are on the models now.
+- **Tests**: `tests/test_scenarios.py` (seeded scenarios on every reference and the library) and
+  `tests/test_descriptions_build.py` (byte-for-byte rebuilds; it now takes the photo and camera).
+
+### The photo laid on, a standard keyboard, the product layouts (2026-10-29, evening 2)
+
+- **The photo's print only on special caps** (the owner: a normal button is drawn in our type,
+  the photo only where a cap is special, never over other buttons). `model.special_cap` decides by
+  the description: marks (stains, dirt, scratches, shine, stickers, yellowing), a worn legend, a
+  moved, foreign or blank cap (capSwap), a logo or icon glyphs. For those, `model.cap_cell`
+  straightens the cap top from the photo through the fitted camera, finds where the photo's own cap
+  sits (up to 2.5 mm off), and keeps only what differs from the cap's photographed colour, laid on
+  the described cap colour at the described legend's contrast, lit like the caps, on that cap's top
+  only. A special cap whose photo does not read cleanly (print cut by the edge, none where a legend
+  should be) keeps its drawn look. Now: the office board's worn keys (6 of 8); nothing else on the
+  five. The case takes nothing from the photo but its decals. The "texture" beat ("Fotot läggs på")
+  plays only when some cap takes the photo. Tested: `test_the_photo_lands_only_on_special_caps`.
+- **The standard keyboard** (`description/standard/standard-keyboard.json`, built by
+  `publishing/make-standard.py` into `app/standard/`): a Swedish ISO TKL, dark caps, the brand's
+  red on Esc and Enter, "SeeTangent" on the case, MX internals. The page builds it for one's own
+  photo (the reader is not trained yet) and says so; once the reader can tell a keyboard, only
+  photos it calls one reach it, and it is the fallback for fields a reading leaves out.
+- **Product layouts** (`description/layouts/products.json` from `make-products.py` and `sources/`):
+  43 boards outside the standard layouts: QMK boards with their default keymap's legends (Ferris,
+  Lily58, Sofle, Lotus58, Kyria, Moonlander, Voyager, ErgoDox, Model 01/100, Q0, Advantage2, Sculpt,
+  Uni, X-Bows), researched ones (Glove80, Advantage360, Defy, Maltron, Dactyl-ManuForm, Freestyle2,
+  G13, MCI 128, Tartarus, Southpaw75, Luminex, K400+, diNovo Edge, G84; Apple II+, IIe, IIc, IIe
+  Platinum, III, M1242, M0120, BBC Micro, IBM Model F XT and AT, measured from Commons photos where
+  no data existed, so ±0.25 u on some; BigKeys LX, BlackBerry KEY2, TypeMatrix 2030) and KLE samples
+  (Space-cadet, Commodore 64). `expand` uses the product's own legends and pitch; a patch entry on
+  one is matched by its legend (no ISO positions). A board said to be split always gets two cases.
+  To add a board: put its layout JSON (the format of `sources/research/*.json`) in
+  `sources/research/` and its ref in `RESEARCH` in make-products.py, or a QMK board's raw
+  keyboard.json and default keymap, fetched at a pinned commit, in `sources/qmk/` and a line in
+  `QMK_PINNED`.
+- **Corpus: 186 of 192 build** (every board with a key layout); the 6 left are devices placed by
+  pose alone (DataHand, CharaChorder, Twiddler, Azeron, Svalboard, Microwriter).
+- Known limits: per-key height and tilt (the Dactyl's research file has them) are not built, so
+  its thumb caps overlap seen from above; only one pitch (x) is used, not pitchYMm.
+
+### The reader's training starts; gold grows (2026-10-30, night)
+
+The owner: more gold after the named-board list, map every photo so the reader can be shown to
+read it right, and start training the format in. Every board in the SweClockers study must get
+good training material.
+
+- **The reader** (`training/reader/`): MobileNetV3-Large, 320 px, outputs the mask, the case top's
+  four corners and the keyboard/1 names in `vocab.py` (layout ref, legend language, standard,
+  size, profile, build, framed or floating, split) plus five colours. `read-photo.py` turns a
+  photo into a keyboard/1 description and builds it (the whole chain works; tested with an
+  untrained run). `score-gold.py` scores a run on the gold answers.
+- **Synthetic photos** (`training/synth/`): `describe.py` (seeded descriptions built by the page's
+  builder, split products named in `SPLIT`), `render.html`/`scene.js` (three.js in headless
+  Chrome: desks, background photos, room light, a hard light, things on the desk, phone-like
+  cameras; exact masks; corners projected). About 1.9 photos a second on the M3, faster on the Pro.
+  4,380 made on the M3 (seeds 1000-2459), then moved to the MacBook Pro (`~/seetangent/`, seeds
+  3000-8999, script in the session's scratchpad `pro-render.sh`), whose photos are copied back
+  when done.
+- **Machines** (agreed with the mug session): the M3 ran out of memory (swap full) with renders,
+  mask teachers and builds together, so heavy work runs elsewhere. The MacBook Pro renders and
+  runs the gold mask teacher (`teacher-on-pro.sh <ids>`: BiRefNet on the Pro with the mug part's
+  weights read only, fixes here with `make-masks.py --fixes-only`); its SSD holds big data under
+  `/Volumes/SSD/seetangent/`. The RTX 5070 trains reader r2 (40,000 steps, batch 64, `--amp`)
+  once the mug session's v23-final has written its `^best` line and no cut-out trains
+  (`gpu-r2.sh`). Never touch `~/seemugg*` or the mug session's processes on either machine.
+- **3D gold**: 15 references, 13 gold (≥ 93 %): the five before, plus Keychron K2, K8, Q6,
+  Logitech MX Keys, HHKB Pro 2, Planck EZ, Cherry G80, Realforce 103 and IBM Model M. Not gold:
+  Varmilo VA87M (steep, wide-angle photo: the camera fit cannot reach it), Apple. A board said to
+  be unibody is one case however far its F-row stands (`bodies(whole=...)`).
+- **Gold photos**: 120+ entries (named boards, 18 custom meetup builds, Apple vintage and laptops,
+  HHKB and Leopold), from helpers that each covered a lane; `named-coverage.json` lists every
+  named board's gold or what was searched. **No tier-1 board except K2, K8 and Q6 has an open
+  photo**: ask the owner for their own (goal.md "Fallback"). Every change to gold.json goes
+  through `add-entry.py` (a lock; `removed` maps an id to its reason).
+- **Gold answers** (`eval/gold/answers/<id>.json`, format in its README, checked by
+  `check-answers.py`): the case top's corners and the reader's names and colours, read by eye.
+- **The owner's lists**: branded Sketchfab models (`training/sources/branded-models.md`; being
+  fetched from Objaverse onto the Pro's SSD, recorded in `sketchfab-keyboards.json`), and the
+  SweClockers study (docs/sweclockers-study.md): `catalog/boards.json` now holds every study model
+  (74 entries; Mode/GDK TK1 could not be identified, its entry is all null), and `catalog/looks.json`
+  each one's factory look as keyboard/1 pieces (layout ref, cap profile and legends, build, case,
+  stock colourways in hex, what the builder cannot draw) for the next synthetic round to draw named
+  boards from. Its `about` lists the 35 layouts the library lacks; the 75 % with a gapped F-row and a
+  knob (10 boards), G-keys on the left (5) and the 84-key 75 % with a 16-key F-row (5) come first.
+- **Reader r2** (`training/runs/r2/`, RTX 5070, 40,000 steps, 21,897 synthetic photos, 2 h):
+  held-out synthetic layout 91 %, mask 97 %. On the gold photos (`score-gold.py r2`,
+  `gold-scores.json`): mask IoU 88.4 % main / 67.4 % wide; layout ref 79 % (most-common-answer
+  baseline 28 %), size 68 % (35 %), standard 80 % (58 %), corners 0.069 of the photo; but language
+  69 % (74 %), profile 22 % (50 %) and build 48 % (56 %) are below baseline: the synthetic caps,
+  legends and light are not yet like real ones. Its layout misses are near ones (ANSI/ISO, 60/65,
+  HHKB as a plain 60). Next: named boards drawn from `catalog/looks.json`, the branded Sketchfab
+  meshes as a second kind of synthetic photo, more realistic profiles and legend print.
+- **Builder limits the 3D gold work met** (to do): accents near the cap colour are not told apart
+  (threshold 70; lit dark modifiers read light); `layout.json` cannot pass marks, swaps, roles or
+  a knob; no legend style with main and shift side by side; fonts lack 💡 ᛒ ⌃ ⛶; no Topre build;
+  the front legend field is dropped by `describe()`; the camera fit fails on steep, wide-angle
+  photos; only the wedge case.
+
+### Every study board's layout (2026-10-30)
+
+- **products.json has 129 layouts** (43 before): 86 new, one per SweClockers-study board whose keys
+  are not a standard layout, with the ISO version where the maker sells one. Sources, in order:
+  QMK raw files pinned to a commit (`make-products.py` `QMK_PINNED`: qmk/qmk_firmware `f5db9621`,
+  Keychron's fork `57e682ca` (2025q3) and `666862cb` (wireless_playground); files in
+  `sources/qmk/<folder_with_underscores>.keyboard.json|keymap.c`), then VIA/Vial and NuPhy's QMK fork,
+  then measured maker photos (`sources/research/<id>.json`, each with its photo URLs, scale and
+  confidence). Keychron legends come from the Windows layer (the Mac layer prints media codes).
+- **Knobs**: a knob in a key's place is a key of `kind: "encoder"` (Q1/V1/Q2/Q3/Q5/Q6 Max, Q1 Pro and
+  HE, GMMK Pro, M1, Zoom75, 5075B, GMMK 3 Pro, TH80); knobs, dials, rollers and buttons on the case
+  are the product's `controls` (G915/G815, K100/K95, K65 Plus, Apex Pro, Azoth), which `expand()`
+  copies into `features.controls`. Screens, LEDs and badges are controls of kind `other` (not drawn).
+- **catalog/looks.json**: 108 of 118 boards are now `match: exact` (52 before); their
+  `layout-missing` cannotDraw entries are gone. Still missing: Razer BlackWidow V4 Pro (no straight
+  top-down photo; needs Razer's manual drawing or the owner's photo), Meletrix Zoom98 (QMK's layout
+  is a superset whose module zone does not match the photos), and 8 boards not counted from a photo
+  (VA69, Race 3, Neo75/80/65 x2, Mode Envoy and Eighty; Qwertykeys and Vortex publish no firmware).
+- **For the reader**: products.json keeps its order and appends, but `vocab.py` `VOCAB["ref"]` grew
+  from 59 to 145, so r2's layout head no longer fits: the next run must start fresh or load r2
+  without `names.ref` (`--from-run` loads with strict=False but a shape mismatch still raises).
+  Product layouts have no ISO positions, so their legends are the keymap's (US or UK), not the
+  description's language; a Nordic ISO product draws UK legends until products carry positions.
+- Corrections the research found to looks.json's other fields (not yet applied): Air60 V2 has no
+  F-row; MX Mechanical's bottom row has 8 keys; Muse65 HE's space is 6.25u; GMMK 3 Pro 100 % right
+  mods are Alt/Fn/Menu/Ctrl; the Apex Pro photo URLs show the Apex Pro Mini.
+
 ## Next, in order
 
 1. **Deploy on push**: `.github/workflows/deploy-sites.yml` (commit `1c8acbc`) deploys `tangent` and

@@ -1,0 +1,40 @@
+{
+  "id": "ergodox-wood",
+  "corners": [
+    [
+      0.227,
+      0.311
+    ],
+    [
+      0.806,
+      0.278
+    ],
+    [
+      0.999,
+      0.684
+    ],
+    [
+      0.094,
+      0.731
+    ]
+  ],
+  "reading": {
+    "ref": "kle:preset/ErgoDox",
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "split",
+    "colours": {
+      "case": "#b3703a",
+      "alphaCap": "#2b2c2e",
+      "alphaLegend": "#2b2c2e",
+      "modifierCap": "#2b2c2e",
+      "accentCap": null
+    }
+  },
+  "notes": "Hand-built split ErgoDox (two tilted halves, thumb clusters at the inner corners) with a Spanish cedar top plate over clear acrylic. One quad for the whole board: the outer corners of the two halves (left half top-left, right half top-right, right half right extreme, left half bottom-left); the halves are tilted so the bottom corners of each half (about 8 percent of the height) lie below the front edge. Caps are blank black, so language is null and the legend colour is the cap colour (nothing printed). Profile null: the flat blank caps do not clearly match a named profile. Build mx-plate-pcb is what an ErgoDox uses, switches not seen. Caps stand proud of a flat plate with no rim: floating. Wood colour read from a flash-lit photo, so approximate.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

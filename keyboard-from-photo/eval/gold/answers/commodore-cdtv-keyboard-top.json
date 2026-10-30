@@ -1,0 +1,40 @@
+{
+  "id": "commodore-cdtv-keyboard-top",
+  "corners": [
+    [
+      0.055,
+      0.385
+    ],
+    [
+      0.948,
+      0.385
+    ],
+    [
+      0.957,
+      0.905
+    ],
+    [
+      0.045,
+      0.905
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#18181a",
+      "alphaCap": "#222224",
+      "alphaLegend": "#d8d8d8",
+      "modifierCap": "#222224",
+      "accentCap": null
+    }
+  },
+  "notes": "Commodore CDTV keyboard, an Amiga-style PC-AT layout with US legends: F1-F10, a main block (ANSI shapes, Amiga keys in the bottom row beside Alt), Del and Help in the top right block, arrows, a numeric block with extra symbols: about 94 keys, so ref null; size 100 is the nearest. Black case, black caps, light grey legends; a Commodore CDTV badge at the back right. Seen straight from above on white; the coiled cable and the DIN plug above are not part of the board. Profile null: the dished caps have no clear name in the vocab; build null: not visible. Keys in recessed groups: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "office-black-100",
+  "corners": [
+    [
+      0.0271,
+      0.2
+    ],
+    [
+      0.9958,
+      0.1791
+    ],
+    [
+      0.9948,
+      0.7849
+    ],
+    [
+      0.0073,
+      0.7907
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1f2124",
+      "alphaCap": "#35393d",
+      "alphaLegend": "#e4e6e8",
+      "modifierCap": "#35393d",
+      "accentCap": "#c4413a"
+    }
+  },
+  "notes": "Colours as the reference board's corrected describe.colours (zebronics logo on the case). Legends are Latin with Devanagari secondaries (Indian English), many worn away, and not one of the six languages, so language is null. 104 keys, ANSI-length left shift, a tall ISO-like Enter with a backslash key beside it; fullsize_ansi is the closest ref. Red accent keys: Z and the four-key arrow cluster (the up/left/down/right keys). Build is inferred from the budget office class (not visible). Profile oem is the best name for the sculpted rows, not certain. Cable runs off the left edge and was left out of the corners.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

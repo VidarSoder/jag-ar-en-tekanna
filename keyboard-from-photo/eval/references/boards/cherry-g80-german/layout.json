@@ -1,0 +1,775 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-29: a Cherry G80-3000, black, German ISO (QWERTZ), photographed from a little in front of straight above. Black caps with white legends: number keys with shift above and AltGr signs to the right (² ³ { [ ] } \\), Q with @, E with €, M with µ, Ü Ö Ä ß, + * ~, # ', < > |, German names (Strg, Alt Gr, Einfg, Entf, Pos 1, Ende, Bild ↑/↓, Druck/S-Abf, Rollen, Pause/Untbr, Num), icons for Tab, Caps Lock (⇩), Shift (⇧) and Backspace (←). The F-row sits well apart from the number row (about 1.75 u), the numpad's Enter and + are 2 u tall. CHERRY logo with its blossom at the back left, three lock lights (1, A, ⇓) at the back right, a wide flat lip in front of the space bar. Measured places: the F-row 1 u above the number row (row 0 against row 2), the nav block and PrtSc group about 15.45 u and the numpad about 18.9 u from the left (standard 15.25 and 18.5). Esc is held at x 0 on the F-row's line: the seam fit drifts on it.",
+ "blocks": {
+  "esc": [
+   0,
+   0.01
+  ],
+  "f1": [
+   2,
+   0
+  ],
+  "f5": [
+   6.5,
+   0
+  ],
+  "f9": [
+   11,
+   0
+  ],
+  "fnav": [
+   15.45,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15.45,
+   0
+  ],
+  "arrows": [
+   15.45,
+   0
+  ],
+  "pad": [
+   18.9,
+   0
+  ]
+ },
+ "fitAxes": {
+  "esc": ""
+ },
+ "guess": [
+  71.4,
+  65,
+  135,
+  0.97
+ ],
+ "yScaleRange": 0.2,
+ "perspective": true,
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fnav",
+   0,
+   "Druck:1 | Rollen:1 | Pause:1"
+  ],
+  [
+   "main",
+   2,
+   "^:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | ß:1 | ´:1 | Backspace:2"
+  ],
+  [
+   "main",
+   3,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Z:1 | U:1 | I:1 | O:1 | P:1 | Ü:1 | +:1 | Enter:iso"
+  ],
+  [
+   "main",
+   4,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | Ö:1 | Ä:1 | #:1"
+  ],
+  [
+   "main",
+   5,
+   "Shift:1.25 | <:1 | Y:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | -:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   6,
+   "Strg:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Alt Gr:1.25 | Right Win:1.25 | Menu:1.25 | Right Strg:1.25"
+  ],
+  [
+   "nav",
+   2,
+   "Einfg:1 | Pos 1:1 | Bild Up:1"
+  ],
+  [
+   "nav",
+   3,
+   "Entf:1 | Ende:1 | Bild Down:1"
+  ],
+  [
+   "arrows",
+   5,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   6,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   2,
+   "Num:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   3,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   4,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   5,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   6,
+   "Pad 0:2 | Pad ,:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "Esc",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "Druck": {
+   "main": "Druck",
+   "extra": [
+    "S-Abf"
+   ],
+   "style": "fkey"
+  },
+  "Rollen": {
+   "main": "Rollen",
+   "extra": [
+    "⇩"
+   ],
+   "style": "fkey"
+  },
+  "Pause": {
+   "main": "Pause",
+   "extra": [
+    "Untbr"
+   ],
+   "style": "fkey"
+  },
+  "^": {
+   "shift": "°",
+   "main": "^",
+   "style": "nordic"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "nordic"
+  },
+  "2": {
+   "shift": "\"",
+   "main": "2",
+   "altgr": "²",
+   "style": "nordic"
+  },
+  "3": {
+   "shift": "§",
+   "main": "3",
+   "altgr": "³",
+   "style": "nordic"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "nordic"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "nordic"
+  },
+  "6": {
+   "shift": "&",
+   "main": "6",
+   "style": "nordic"
+  },
+  "7": {
+   "shift": "/",
+   "main": "7",
+   "altgr": "{",
+   "style": "nordic"
+  },
+  "8": {
+   "shift": "(",
+   "main": "8",
+   "altgr": "[",
+   "style": "nordic"
+  },
+  "9": {
+   "shift": ")",
+   "main": "9",
+   "altgr": "]",
+   "style": "nordic"
+  },
+  "0": {
+   "shift": "=",
+   "main": "0",
+   "altgr": "}",
+   "style": "nordic"
+  },
+  "ß": {
+   "shift": "?",
+   "main": "ß",
+   "altgr": "\\",
+   "style": "nordic"
+  },
+  "´": {
+   "shift": "`",
+   "main": "´",
+   "style": "nordic"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "left"
+  },
+  "Tab": {
+   "main": "",
+   "extra": [
+    "⇤",
+    "⇥"
+   ],
+   "style": "tab"
+  },
+  "Q": {
+   "main": "Q",
+   "extra": [
+    "@"
+   ],
+   "style": "letter-altgr"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "extra": [
+    "€"
+   ],
+   "style": "letter-altgr"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "Ü": {
+   "main": "Ü",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Ö": {
+   "main": "Ö",
+   "style": "center"
+  },
+  "Ä": {
+   "main": "Ä",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "extra": [
+    "µ"
+   ],
+   "style": "letter-altgr"
+  },
+  "+": {
+   "shift": "*",
+   "main": "+",
+   "altgr": "~",
+   "style": "nordic"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Caps Lock": {
+   "main": "⇩",
+   "style": "center"
+  },
+  "#": {
+   "shift": "'",
+   "main": "#",
+   "style": "nordic"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "<": {
+   "shift": ">",
+   "main": "<",
+   "altgr": "|",
+   "style": "nordic"
+  },
+  ",": {
+   "shift": ";",
+   "main": ",",
+   "style": "nordic"
+  },
+  ".": {
+   "shift": ":",
+   "main": ".",
+   "style": "nordic"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "nordic"
+  },
+  "Strg": {
+   "main": "Strg",
+   "style": "small"
+  },
+  "Right Strg": {
+   "main": "Strg",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Right Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Alt Gr": {
+   "main": "Alt Gr",
+   "style": "small"
+  },
+  "Einfg": {
+   "main": "Einfg",
+   "style": "small"
+  },
+  "Pos 1": {
+   "main": "Pos 1",
+   "style": "small"
+  },
+  "Bild Up": {
+   "main": "Bild",
+   "extra": [
+    "↑"
+   ],
+   "style": "fkey"
+  },
+  "Entf": {
+   "main": "Entf",
+   "style": "small"
+  },
+  "Ende": {
+   "main": "Ende",
+   "style": "small"
+  },
+  "Bild Down": {
+   "main": "Bild",
+   "extra": [
+    "↓"
+   ],
+   "style": "fkey"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  },
+  "Num": {
+   "main": "Num",
+   "extra": [
+    "⇩"
+   ],
+   "style": "fkey"
+  },
+  "Pad /": {
+   "main": "÷",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "×",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "−",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad Enter": {
+   "main": "Enter",
+   "style": "small"
+  },
+  "Pad 7": {
+   "main": "7",
+   "extra": [
+    "Pos 1"
+   ],
+   "style": "numpad"
+  },
+  "Pad 8": {
+   "main": "8",
+   "extra": [
+    "↑"
+   ],
+   "style": "numpad"
+  },
+  "Pad 9": {
+   "main": "9",
+   "extra": [
+    "Bild ↑"
+   ],
+   "style": "numpad"
+  },
+  "Pad 4": {
+   "main": "4",
+   "extra": [
+    "←"
+   ],
+   "style": "numpad"
+  },
+  "Pad 6": {
+   "main": "6",
+   "extra": [
+    "→"
+   ],
+   "style": "numpad"
+  },
+  "Pad 1": {
+   "main": "1",
+   "extra": [
+    "Ende"
+   ],
+   "style": "numpad"
+  },
+  "Pad 2": {
+   "main": "2",
+   "extra": [
+    "↓"
+   ],
+   "style": "numpad"
+  },
+  "Pad 3": {
+   "main": "3",
+   "extra": [
+    "Bild ↓"
+   ],
+   "style": "numpad"
+  },
+  "Pad 0": {
+   "main": "0",
+   "extra": [
+    "Einfg"
+   ],
+   "style": "numpad"
+  },
+  "Pad ,": {
+   "main": ",",
+   "extra": [
+    "Entf"
+   ],
+   "style": "numpad"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#e2e2e0",
+ "describe": {
+  "decals": [
+   {
+    "kind": "logo",
+    "text": "CHERRY",
+    "photoBoxPx": [
+     128,
+     532,
+     292,
+     572
+    ]
+   },
+   {
+    "kind": "light",
+    "text": "Num Lock, Caps Lock, Scroll Lock (1, A, ⇓)",
+    "photoBoxPx": [
+     1515,
+     598,
+     1700,
+     648
+    ]
+   }
+  ],
+  "colours": {
+   "case": "#1e1f21",
+   "cap": "#151516",
+   "legend": "#e2e2e0"
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json cherry-g80-mx-board: Cherry MX switches. The plate, PCB and stabilizers drawn are the MX build's typical ones (assumed; the G80-3000's own stabilizers are Cherry's)."
+   }
+  },
+  "name": "Cherry G80-3000, black, German ISO",
+  "frontHeightMm": 22.0,
+  "backHeightMm": 37.0,
+  "cornerRadiusMm": 8.0,
+  "keySinkMm": 3.0,
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "iso",
+   "ref": "qmk:fullsize_iso",
+   "enter": "iso",
+   "leftShift": "iso",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "other",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "de-DE",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "textured",
+   "keyExposure": "recessed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 8.0,
+   "heightMm": {
+    "front": 22.0,
+    "back": 37.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "Cherry's own board: Cherry profile caps (low sculpted rows), as the G80 line ships."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json cherry-g80-mx-board, G80-3000 full size: 44 mm high overall (with caps). The back is that less the caps' rise over the case (Cherry R1 9.8 mm less the 3 mm sink): 37 mm; the front (not in the spec) is assumed."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The outline in key units times 19.05 mm; catalog/boards.json gives 470 x 195 mm for the G80-3000."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.97,
+    "by": "claude",
+    "note": "QWERTZ, Ü Ö Ä ß, Strg, Entf, Einfg, Pos 1, Bild: German."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Cherry MX switches (catalog/boards.json)."
+   }
+  }
+ }
+}

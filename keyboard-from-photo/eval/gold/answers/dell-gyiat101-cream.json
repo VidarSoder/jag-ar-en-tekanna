@@ -1,0 +1,40 @@
+{
+  "id": "dell-gyiat101-cream",
+  "corners": [
+    [
+      0.051,
+      0.105
+    ],
+    [
+      0.954,
+      0.113
+    ],
+    [
+      0.969,
+      0.899
+    ],
+    [
+      0.038,
+      0.899
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e4dcc2",
+      "alphaCap": "#ebe7da",
+      "alphaLegend": "#383836",
+      "modifierCap": "#a7a698",
+      "accentCap": null
+    }
+  },
+  "notes": "Dell GYIAT101-102 in cream with Czech legends (e with caron, s, c, r, z, y with acute, QWERTZ), 102 keys ISO. Language null: Czech is not one of the six. The Dell logo is a decal on the case. Alphas near white, modifiers and keypad edge grey-olive; the case cream-yellow, lit warm. Keys sit in recessed openings in the deck: framed. Rubber-dome membrane and oem profile are cues for this AT-style board (not seen). Straight top view on dark wood.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

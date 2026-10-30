@@ -1,0 +1,726 @@
+{
+ "id": "ibm-model-f-xt",
+ "name": "IBM Model F XT (83 keys)",
+ "unit": "1u = 19.05 mm (standard key pitch assumed; the sources give positions in key units, not millimetres)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://github.com/qmk/qmk_firmware/blob/master/keyboards/converter/xt_usb/keyboard.json",
+   "what": "LAYOUT_xt: x/y/w/h of all 83 keys (positions taken verbatim)",
+   "licence": "GPL-2.0 (project)"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:IBM_Model_F_XT.png",
+   "what": "Top-down photo used to check every width (Backspace 1.75, Num/Scroll Lock 2u, ] 1.25, Enter 1x2, + 1x3, Shift 1.25/1.5, PrtSc* beside right Shift, Alt 2u, Caps Lock 2u, 0 and . 2u) and the legends; viewed in a browser only, not saved; key edges measured relative to 1u keys with perspective corrected by row",
+   "licence": "CC0"
+  }
+ ],
+ "confidence": "high: QMK geometry matched the photo key for key; 83 keys",
+ "keyCount": 83,
+ "expectedKeyCount": 83,
+ "notes": "Symbol-only caps (⇤⇥ Tab, ← Backspace, ↵ Enter, ⇧ Shift) carry a readable 'name'. The numpad column starts at x=17 in rows 0-2 and at x=16 in rows 3-4 (PrtSc*, 0, . shift left) as on the real board.",
+ "keys": [
+  {
+   "x": 0,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "F1",
+   "role": "function"
+  },
+  {
+   "x": 1,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "F2",
+   "role": "function"
+  },
+  {
+   "x": 2.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "Esc",
+   "role": "modifier"
+  },
+  {
+   "x": 3.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 4.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 5.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 6.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 7.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 8.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 9.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 10.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 11.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 12.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 13.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 14.25,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 15.25,
+   "y": 0.0,
+   "w": 1.75,
+   "h": 1,
+   "label": "←",
+   "role": "modifier",
+   "name": "Backspace"
+  },
+  {
+   "x": 17.0,
+   "y": 0.0,
+   "w": 2,
+   "h": 1,
+   "label": "Num Lock",
+   "role": "numpad"
+  },
+  {
+   "x": 19.0,
+   "y": 0.0,
+   "w": 2,
+   "h": 1,
+   "label": "Scroll Lock",
+   "shift": "Break",
+   "role": "numpad"
+  },
+  {
+   "x": 0,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "F3",
+   "role": "function"
+  },
+  {
+   "x": 1,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "F4",
+   "role": "function"
+  },
+  {
+   "x": 2.25,
+   "y": 1.0,
+   "w": 1.5,
+   "h": 1,
+   "label": "⇤⇥",
+   "role": "modifier",
+   "name": "Tab"
+  },
+  {
+   "x": 3.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 13.75,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 14.75,
+   "y": 1.0,
+   "w": 1.25,
+   "h": 1,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 16.0,
+   "y": 1.0,
+   "w": 1,
+   "h": 2,
+   "label": "↵",
+   "role": "modifier",
+   "name": "Enter"
+  },
+  {
+   "x": 17.0,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "Home",
+   "role": "numpad"
+  },
+  {
+   "x": 18.0,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "↑",
+   "role": "numpad"
+  },
+  {
+   "x": 19.0,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "PgUp",
+   "role": "numpad"
+  },
+  {
+   "x": 20.0,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "role": "numpad"
+  },
+  {
+   "x": 0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "F5",
+   "role": "function"
+  },
+  {
+   "x": 1,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "F6",
+   "role": "function"
+  },
+  {
+   "x": 2.25,
+   "y": 2.0,
+   "w": 1.75,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 4.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 5.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 6.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 7.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 8.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 9.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 10.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 11.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 12.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 13.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 14.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 15.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "`",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 17.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "←",
+   "role": "numpad"
+  },
+  {
+   "x": 18.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "role": "numpad"
+  },
+  {
+   "x": 19.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "→",
+   "role": "numpad"
+  },
+  {
+   "x": 20.0,
+   "y": 2.0,
+   "w": 1,
+   "h": 3,
+   "label": "+",
+   "role": "numpad"
+  },
+  {
+   "x": 0,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "F7",
+   "role": "function"
+  },
+  {
+   "x": 1,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "F8",
+   "role": "function"
+  },
+  {
+   "x": 2.25,
+   "y": 3.0,
+   "w": 1.25,
+   "h": 1,
+   "label": "⇧",
+   "role": "modifier",
+   "name": "Shift"
+  },
+  {
+   "x": 3.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 13.5,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 14.5,
+   "y": 3.0,
+   "w": 1.5,
+   "h": 1,
+   "label": "⇧",
+   "role": "modifier",
+   "name": "Shift"
+  },
+  {
+   "x": 16.0,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "PrtSc",
+   "shift": "*",
+   "role": "numpad"
+  },
+  {
+   "x": 17.0,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "End",
+   "role": "numpad"
+  },
+  {
+   "x": 18.0,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "↓",
+   "role": "numpad"
+  },
+  {
+   "x": 19.0,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "PgDn",
+   "role": "numpad"
+  },
+  {
+   "x": 0,
+   "y": 4.0,
+   "w": 1,
+   "h": 1,
+   "label": "F9",
+   "role": "function"
+  },
+  {
+   "x": 1,
+   "y": 4.0,
+   "w": 1,
+   "h": 1,
+   "label": "F10",
+   "role": "function"
+  },
+  {
+   "x": 2.25,
+   "y": 4.0,
+   "w": 2,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 4.25,
+   "y": 4.0,
+   "w": 9.75,
+   "h": 1,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 14.0,
+   "y": 4.0,
+   "w": 2,
+   "h": 1,
+   "label": "Caps Lock",
+   "role": "modifier"
+  },
+  {
+   "x": 16.0,
+   "y": 4.0,
+   "w": 2,
+   "h": 1,
+   "label": "0",
+   "shift": "Ins",
+   "role": "numpad"
+  },
+  {
+   "x": 18.0,
+   "y": 4.0,
+   "w": 2,
+   "h": 1,
+   "label": ".",
+   "shift": "Del",
+   "role": "numpad"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "klawiatura-polski-214",
+  "corners": [
+    [
+      0.01,
+      0.0
+    ],
+    [
+      0.99,
+      0.0
+    ],
+    [
+      0.99,
+      0.862
+    ],
+    [
+      0.01,
+      0.862
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#17181a",
+      "alphaCap": "#1d1e21",
+      "alphaLegend": "#e8e8e8",
+      "modifierCap": "#1d1e21",
+      "accentCap": null
+    }
+  },
+  "notes": "ThinkPad (T430-style) keyboard module with the Polish 214 layout: QWERTZ order (Z on the top row, Y below), AltGr legends for the Polish letters (n-acute, z-acute, c-acute, s-acute, l-stroke, a-ogonek, e-ogonek and others), a red TrackPoint and its buttons below the keys, a power/volume strip across the top and no numpad: language null (Polish is not one of the six), ISO shapes, ref null, size other. The module runs out of the top of the frame (the power strip is cut at the top edge, so the back edge is the frame edge). The notch at the bottom right and the TrackPoint buttons below are outside the quad (front edge at about 0.862). The red TrackPoint nub is not a cap: accentCap null. Black island keys in a black frame, white legends. Chiclet and scissor-membrane are cues (not seen). Flatbed scan on white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

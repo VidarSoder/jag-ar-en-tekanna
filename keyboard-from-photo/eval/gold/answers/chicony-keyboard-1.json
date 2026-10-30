@@ -1,0 +1,40 @@
+{
+  "id": "chicony-keyboard-1",
+  "corners": [
+    [
+      0.084,
+      0.234
+    ],
+    [
+      0.914,
+      0.219
+    ],
+    [
+      0.971,
+      0.844
+    ],
+    [
+      0.023,
+      0.852
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d8d4c6",
+      "alphaCap": "#d6d2c2",
+      "alphaLegend": "#3a3a38",
+      "modifierCap": "#b8b4a4",
+      "accentCap": null
+    }
+  },
+  "notes": "Chicony beige full-size keyboard (Chicony logo and three lock lights at the top right), US ANSI legends with a second set of red legends on some keys (red accents on digits and symbols), 104 keys with Windows and menu keys: qmk:fullsize_ansi. Language en-US from the black base legends; the red second legends are not identified. Beige case and caps with grey function and modifier keys; dark legends. Seen slightly from the front and left, the right end a little higher: corners are on the top face. Rubber-dome membrane and oem profile are cues (not seen). Keys in a raised case: framed. The cable at the top is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

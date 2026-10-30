@@ -1,0 +1,40 @@
+{
+  "id": "logitech-k835-norwegian",
+  "corners": [
+    [
+      0.0938,
+      0.2066
+    ],
+    [
+      0.9078,
+      0.2066
+    ],
+    [
+      0.9083,
+      0.7945
+    ],
+    [
+      0.0922,
+      0.7945
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_iso",
+    "language": "nb-NO",
+    "standard": "iso",
+    "size": "tkl",
+    "profile": null,
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#86878c",
+      "alphaCap": "#2f2f33",
+      "alphaLegend": "#dcdcdc",
+      "modifierCap": "#2f2f33",
+      "accentCap": null
+    }
+  },
+  "notes": "Logitech K835 TKL, Norwegian ISO (Å Ø Æ, § ½, ISO Return, extra key beside the short left shift, Alt Gr): 87 keys, qmk:tkl_iso. Colours as the reference board's corrected values: grey plate, near-black caps, light-grey legends, one cap colour for alphas and modifiers. Profile is null: the reference gives Logitech's own low caps as 'other', which the vocab does not name. Build mx-plate-pcb as in the reference (TTC MX-compatible switches, assumed, not seen); the caps stand proud of a flat grey plate with no rim: floating. The case's corners are rounded (radius about 12 px), so the corners are where the straight edges meet, read on zoomed crops; the logo block at the right is part of the case top.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

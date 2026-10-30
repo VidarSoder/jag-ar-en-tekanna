@@ -1,0 +1,40 @@
+{
+  "id": "logitec-logitech-k480-bluetooth-keyboard",
+  "corners": [
+    [
+      0.015,
+      0.105
+    ],
+    [
+      0.985,
+      0.105
+    ],
+    [
+      0.985,
+      0.96
+    ],
+    [
+      0.015,
+      0.96
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1c1d1f",
+      "alphaCap": "#222325",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#222325",
+      "accentCap": null
+    }
+  },
+  "notes": "Logitech K480 Bluetooth multi-device keyboard, US ANSI legends, about 80 keys (function row, arrows, no numpad), so ref null and size other. Black case with a yellow-green device cradle along the top (a case part, not a cap, so accentCap is null) and a rotary device selector at the left. The keys are large rounded caps standing on a flat plate: floating. Profile null: the round chiclet-like caps have no name in the vocab; build null: not visible and not sure. Straight top view on pale wood. Rounded case corners, so the quad uses the sides and edges extended to meet.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

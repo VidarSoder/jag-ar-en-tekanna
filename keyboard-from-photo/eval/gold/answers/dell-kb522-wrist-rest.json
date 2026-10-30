@@ -1,0 +1,40 @@
+{
+  "id": "dell-kb522-wrist-rest",
+  "corners": [
+    [
+      0.056,
+      0.282
+    ],
+    [
+      0.944,
+      0.284
+    ],
+    [
+      0.956,
+      0.605
+    ],
+    [
+      0.041,
+      0.605
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "en-GB",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1d1f23",
+      "alphaCap": "#26282c",
+      "alphaLegend": "#e6e6e6",
+      "modifierCap": "#26282c",
+      "accentCap": null
+    }
+  },
+  "notes": "Dell KB522 multimedia keyboard (UK ISO: pound sign on 3, euro on 4, tall Enter), 105 keys plus a row of media keys in a raised bump at the back: qmk:fullsize_iso. Quad is the keyboard body only (back edge at the main deck level, the media-key bump behind it is not included; front edge on the silver rim); the attached wrist rest below it is excluded, whereas the gold mask includes it. Black case and caps, silver trim round the deck, white legends. Keys in recessed openings: framed. Rubber-dome membrane and oem profile are cues for an office board (not seen). Sunlit on tarmac, straight top view.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "microsoft-universal-foldable-keyboard",
+  "corners": [
+    [
+      0.018,
+      0.185
+    ],
+    [
+      0.978,
+      0.185
+    ],
+    [
+      0.978,
+      0.725
+    ],
+    [
+      0.012,
+      0.725
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "low-profile",
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#25272c",
+      "alphaCap": "#2a2c31",
+      "alphaLegend": "#d8dce2",
+      "modifierCap": "#2a2c31",
+      "accentCap": null
+    }
+  },
+  "notes": "Microsoft Universal Foldable Keyboard unfolded: two dark halves joined by a hinge gap, US ANSI legends (Esc, Option/Cmd labels for Apple, Android and Windows icons at the top right), compact layout of about 70 keys: ref null, size other. The halves are a fold, not an ergonomic split, so unibody. Flat black caps on a rubberised deck, standing proud: floating; low-profile for the flat caps; build null (not visible). Dark on dark so the colours are close; the cap and case colour is a very dark blue-grey. Straight top view on brown paper with a SealedAir print; the print is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

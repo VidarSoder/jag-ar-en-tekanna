@@ -1,0 +1,83 @@
+"""Score a reader run on the gold photos: the mask against the gold mask, and, for every photo with
+answers (eval/gold/answers/, read by eye), each name it reads, the case top's corners and the
+colours. Gold is only scored here, never trained on.
+
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/score-gold.py <run>
+
+Writes training/runs/<run>/gold-scores.json: the totals and every photo's reading beside its answer.
+"""
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+from PIL import Image
+
+from model import load_run
+from vocab import COLOURS, VOCAB
+
+HERE = Path(__file__).resolve().parent
+PART = HERE.parents[1]
+GOLD = PART / "eval" / "gold"
+
+
+def rgb(h):
+    return np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)])
+
+
+def letterbox(im, fill, size):
+    w, h = im.size
+    s = size / max(w, h)
+    nw, nh = round(w * s), round(h * s)
+    out = Image.new(im.mode, (size, size), fill)
+    ox, oy = (size - nw) // 2, (size - nh) // 2
+    out.paste(im.resize((nw, nh), Image.BILINEAR if im.mode == "RGB" else Image.NEAREST), (ox, oy))
+    return out, (nw, nh, ox, oy)
+
+
+def main():
+    run = sys.argv[1]
+    net = load_run(HERE.parent / "runs" / run)
+    size = net.input
+    gold = json.loads((GOLD / "gold.json").read_text())
+    rows, totals = [], {"maskIoU": [], "cornerErr": [], "colourErr": [], **{k: [] for k in VOCAB}}
+    for e in gold["keyboards"] + gold["wide"]:
+        mask_file = GOLD / "masks" / f"{e['id']}.png"
+        if not mask_file.exists():
+            continue
+        photo, (nw, nh, ox, oy) = letterbox(Image.open(GOLD / e["photo"]).convert("RGB"), (128, 128, 128), size)
+        mask, _ = letterbox(Image.open(mask_file).convert("L"), 0, size)
+        x = torch.from_numpy(np.asarray(photo, np.float32) / 255).permute(2, 0, 1)[None]
+        with torch.no_grad():
+            out = net(x)
+        p, m = out["mask"][0, 0].numpy() > 0, np.asarray(mask) > 127
+        row = {"id": e["id"], "set": "keyboards" if e in gold["keyboards"] else "wide", "maskIoU": round(float((p & m).sum() / max(1, (p | m).sum())), 4)}
+        totals["maskIoU"].append(row["maskIoU"])
+        read = {k: VOCAB[k][int(v[0].argmax())] for k, v in out["names"].items()}
+        corners = [[(float(cx) * size - ox) / nw, (float(cy) * size - oy) / nh] for cx, cy in out["corners"][0]]
+        colours = {k: "#" + "".join(f"{round(float(c) * 255):02x}" for c in v) for k, v in zip(COLOURS, out["colours"][0])}
+        row.update(read=read, corners=[[round(a, 4) for a in c] for c in corners], colours=colours)
+        answer_file = GOLD / "answers" / f"{e['id']}.json"
+        if answer_file.exists():
+            answer = json.loads(answer_file.read_text())
+            want = answer["reading"]
+            row["answer"] = want
+            row["right"] = {k: read[k] == want[k] for k in VOCAB if want.get(k) is not None}
+            for k, ok in row["right"].items():
+                totals[k].append(ok)
+            row["cornerErr"] = round(float(np.mean(np.linalg.norm(np.array(corners) - np.array(answer["corners"]), axis=1))), 4)
+            totals["cornerErr"].append(row["cornerErr"])
+            errs = [np.abs(rgb(colours[k]) - rgb(want["colours"][k])).mean() for k in COLOURS if (want.get("colours") or {}).get(k)]
+            row["colourErr"] = round(float(np.mean(errs)), 4)
+            totals["colourErr"].append(row["colourErr"])
+        rows.append(row)
+    summary = {k: {"mean": round(float(np.mean(v)), 4), "n": len(v)} for k, v in totals.items() if v}
+    (HERE.parent / "runs" / run / "gold-scores.json").write_text(json.dumps({"run": run, "summary": summary, "photos": rows}, indent=1, ensure_ascii=False) + "\n")
+    for k, v in summary.items():
+        print(f"{k:10} {v['mean']:.3f}  (n {v['n']})")
+
+
+if __name__ == "__main__":
+    main()

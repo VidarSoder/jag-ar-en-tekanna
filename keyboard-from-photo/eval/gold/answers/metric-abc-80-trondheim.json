@@ -1,0 +1,40 @@
+{
+  "id": "metric-abc-80-trondheim",
+  "corners": [
+    [
+      0.105,
+      0.3
+    ],
+    [
+      0.855,
+      0.3
+    ],
+    [
+      0.915,
+      0.905
+    ],
+    [
+      0.04,
+      0.905
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "sv-SE",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d2c7a4",
+      "alphaCap": "#e8dfc2",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#cd5a26",
+      "accentCap": null
+    }
+  },
+  "notes": "Metric ABC 80 seen from straight above, on a wooden workbench with cables behind it: the keyboard is part of the computer, so the quad is the top face of the computer case (the black vent strip at the back is excluded). Swedish legends (A-ring, A-umlaut, O-umlaut, E-acute and U-umlaut keys) so sv-SE even though this unit was sold in Norway. 55 keys in the ABC 80 layout (orange RETURN, SHIFT, CTRL and arrow keys), ref null, size other, standard none. Cream case and cream caps, orange modifier caps, dark legends; the case is worn and yellowed. Profile null; build null: not visible. Keys in a recessed opening in a raised panel: framed. The case is a little wider at the front than at the back.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

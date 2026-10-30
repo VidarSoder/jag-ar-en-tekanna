@@ -1,0 +1,40 @@
+{
+  "id": "blake-patterson-ibm-model-m-keyboard-space-sav",
+  "corners": [
+    [
+      0.061,
+      0.276
+    ],
+    [
+      0.939,
+      0.281
+    ],
+    [
+      0.961,
+      0.805
+    ],
+    [
+      0.025,
+      0.808
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi_wkl",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": null,
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d7d6cf",
+      "alphaCap": "#dedcd6",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#b0afa8",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Model M Space Saver (1987), US ANSI, 84 keys (the TKL form without Windows or menu keys: five-key bottom row then the arrows): qmk:tkl_ansi_wkl. Light grey case, light grey caps with darker grey modifiers, dark legends, an IBM badge at the back left; the blue cast of the HDR photo is corrected. Profile null: the Model M caps are IBMs own dished shape, no name in the vocab. Rubber-dome membrane is the nearest the builder has to buckling springs on a membrane (identified from the product, not seen). Keys sit in a deep recessed opening: framed. Seen from above on a rough wooden table; the USB cable at the back is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

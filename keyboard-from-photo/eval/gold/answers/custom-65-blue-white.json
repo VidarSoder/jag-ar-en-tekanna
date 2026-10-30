@@ -1,0 +1,40 @@
+{
+  "id": "custom-65-blue-white",
+  "corners": [
+    [
+      0.046,
+      0.114
+    ],
+    [
+      0.954,
+      0.114
+    ],
+    [
+      0.971,
+      0.877
+    ],
+    [
+      0.023,
+      0.877
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "xda",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#757370",
+      "alphaCap": "#d0d1cd",
+      "alphaLegend": "#1a82c4",
+      "modifierCap": "#0a7fc4",
+      "accentCap": null
+    }
+  },
+  "notes": "Compact 96-style board (about 100 keys: six rows incl. a flush F row of 12, the nav keys Print/Home/End/PgUp/PgDn/Delete in the F row, arrow cluster, and a numeric block merged into the main block with no gap), so not a vocab layout: ref null, size other. ANSI shapes (2.25u Return, 2.75u... right shift cut short by the up arrow), US legends in blue. Alphas pale grey-white, modifiers and numpad in two blues (a lighter and a darker one), legends blue. The case is a grey frame round a silver plate; case colour is a rough read of the dark grey bezel. Profile xda from the rounded flat caps (look only); MX-type build is a cue, not seen. Raised bezel round the keys: framed. Photo is straight and flat, on black.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

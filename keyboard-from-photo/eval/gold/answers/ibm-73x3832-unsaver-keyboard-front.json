@@ -1,0 +1,40 @@
+{
+  "id": "ibm-73x3832-unsaver-keyboard-front",
+  "corners": [
+    [
+      0.124,
+      0.225
+    ],
+    [
+      0.878,
+      0.247
+    ],
+    [
+      0.899,
+      0.797
+    ],
+    [
+      0.099,
+      0.764
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#dcd8c8",
+      "alphaCap": "#e8e5da",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#bdbaa9",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM 73X3832 keyboard (a 122-key style terminal board): a raised back panel carrying PF1-PF24 in two rows, a left block of function keys, a main block with US legends, two right-hand blocks, and an IBM badge. Not a vocab layout: ref null, size other, standard none. Light grey-beige case, white alphas, grey modifiers and function keys, dark legends. Profile oem is a look; build null: not visible. Keys in recessed groups: framed. Straight top view on white; the quad is the whole top face (the raised panel at the back is included); the long coiled cable at the top is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

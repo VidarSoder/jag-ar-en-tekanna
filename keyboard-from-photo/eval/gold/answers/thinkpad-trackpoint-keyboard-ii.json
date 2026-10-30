@@ -1,0 +1,40 @@
+{
+  "id": "thinkpad-trackpoint-keyboard-ii",
+  "corners": [
+    [
+      0.245,
+      0.24
+    ],
+    [
+      0.915,
+      0.4
+    ],
+    [
+      0.895,
+      0.965
+    ],
+    [
+      0.075,
+      0.665
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-GB",
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1d1f22",
+      "alphaCap": "#25272b",
+      "alphaLegend": "#e8e8e8",
+      "modifierCap": "#25272b",
+      "accentCap": null
+    }
+  },
+  "notes": "ThinkPad TrackPoint Keyboard II (wireless), UK ISO (pound sign on 3, euro on 4, tall Enter, # key), compact board with a red TrackPoint, three buttons below the space bar and Home/End/Insert/Delete on the F row: ref null, size other. Seen at about 25 degrees from the front on dark red-brown wood, rotated so the F row runs along the upper edge from the Lenovo mark at the left. Black case and caps, white legends. Corners are on the top face of the case; the bottom right is partly in shadow so the front-right corner is approximate (about 0.02). Chiclet profile and scissor-membrane build are cues for a ThinkPad board (not seen).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

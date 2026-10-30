@@ -1,0 +1,40 @@
+{
+  "id": "toshiba-t2100-museum",
+  "corners": [
+    [
+      0.27,
+      0.66
+    ],
+    [
+      0.716,
+      0.655
+    ],
+    [
+      0.806,
+      0.756
+    ],
+    [
+      0.33,
+      0.831
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "iso",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#4a4a46",
+      "alphaCap": "#8e8c80",
+      "alphaLegend": "#2a2a30",
+      "modifierCap": "#4a4a46",
+      "accentCap": null
+    }
+  },
+  "notes": "Toshiba T2100 portable (1980s) in a museum photo (object no. 40627 plate), open, from the front-right. The quad is the base deck only (the keyboard area from behind the TOSHIBA label to the front edge); the plasma screen above is excluded though the gold mask covers the whole machine. The deck sits at an angle and its corners are read off the recessed deck outline, about 0.02 uncertain. Light grey-beige alpha caps, dark grey modifiers and function keys; case dark grey. Language null: the museum text says Swedish legends but they cannot be read in this photo. Standard iso is a guess from the Swedish product, not seen (shift and Enter shapes are not clear). No vocab layout fits (compact laptop, no numpad): ref null, size other. Profile and build null: not visible. Keys sit in a recessed deck: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "lisa-2-museum",
+  "corners": [
+    [
+      0.2297,
+      0.4562
+    ],
+    [
+      0.6813,
+      0.4701
+    ],
+    [
+      0.7646,
+      0.534
+    ],
+    [
+      0.2208,
+      0.5215
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6cfae",
+      "alphaCap": "#aaa592",
+      "alphaLegend": "#3a3a3a",
+      "modifierCap": "#aaa592",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Lisa 2 keyboard seen from the front in a museum case, only the keyboard is outlined (the computer above and the card below are not). The keyboard is a wedge: the top face slopes from the back edge (y about 660) to the front crease (y about 760); its right end is a diagonal edge that runs from the back down to the right, so the quad is a trapezoid; front corners are on the top edge of the front lip. Legends cannot be read at this size (language null); the layout (a main block with a separate numeric keypad, 'none' standard, size other, ref null) is not one the vocab names, and ANSI/ISO shapes cannot be told. Profile and build null (vintage, not visible). Keys sit in a cut-out in the case top: framed. Colours: beige case with grey-beige caps, strong yellow cast in the photo so these are estimates.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

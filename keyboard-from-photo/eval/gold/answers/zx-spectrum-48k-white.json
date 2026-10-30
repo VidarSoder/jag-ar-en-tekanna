@@ -1,0 +1,40 @@
+{
+  "id": "zx-spectrum-48k-white",
+  "corners": [
+    [
+      0.287,
+      0.095
+    ],
+    [
+      0.976,
+      0.336
+    ],
+    [
+      0.814,
+      0.944
+    ],
+    [
+      0.054,
+      0.593
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-GB",
+    "standard": "none",
+    "size": "40",
+    "profile": null,
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#222326",
+      "alphaCap": "#3f464c",
+      "alphaLegend": "#eeeeee",
+      "modifierCap": "#3f464c",
+      "accentCap": "#c8302a"
+    }
+  },
+  "notes": "Sinclair ZX Spectrum 48K (rubber keys) on white, seen from above at about 35 degrees, the long side along the upper right is the back: 40 rubber keys in four rows of ten with the keyword legends, and the rainbow stripe at the front right. Not a vocab layout: ref null, size 40 as the nearest form, standard none, language en-GB (English keywords). Black case, blue-grey rubber keys with white legends, the red SYMBOL SHIFT key as the accent. The quad is the case top; the case has rounded corners and the back-right corner is a little uncertain (about 0.02). Profile null; build null: not visible. Caps stand on a flat top: floating.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

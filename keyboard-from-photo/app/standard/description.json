@@ -1,0 +1,1164 @@
+{
+ "schema": "keyboard/1",
+ "id": "seetangent-standard",
+ "name": "SeeTangent standard keyboard",
+ "form": {
+  "size": "tkl",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "iso",
+  "ref": "qmk:tkl_iso"
+ },
+ "keysMode": "complete",
+ "keys": [
+  {
+   "x": 0.0,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "accent",
+   "id": "esc",
+   "profileRow": "R5",
+   "legend": {
+    "main": "Esc"
+   }
+  },
+  {
+   "x": 2.0,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "function",
+   "iso": "K01",
+   "profileRow": "R5",
+   "legend": {
+    "main": "F1"
+   }
+  },
+  {
+   "x": 3.0,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "function",
+   "iso": "K02",
+   "profileRow": "R5",
+   "legend": {
+    "main": "F2"
+   }
+  },
+  {
+   "x": 4.0,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "function",
+   "iso": "K03",
+   "profileRow": "R5",
+   "legend": {
+    "main": "F3"
+   }
+  },
+  {
+   "x": 5.0,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "function",
+   "iso": "K04",
+   "profileRow": "R5",
+   "legend": {
+    "main": "F4"
+   }
+  },
+  {
+   "x": 6.5,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "function",
+   "iso": "K05",
+   "profileRow": "R5",
+   "legend": {
+    "main": "F5"
+   }
+  },
+  {
+   "x": 7.5,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "function",
+   "iso": "K06",
+   "profileRow": "R5",
+   "legend": {
+    "main": "F6"
+   }
+  },
+  {
+   "x": 8.5,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "function",
+   "iso": "K07",
+   "profileRow": "R5",
+   "legend": {
+    "main": "F7"
+   }
+  },
+  {
+   "x": 9.5,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "function",
+   "iso": "K08",
+   "profileRow": "R5",
+   "legend": {
+    "main": "F8"
+   }
+  },
+  {
+   "x": 11.0,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "function",
+   "iso": "K09",
+   "profileRow": "R5",
+   "legend": {
+    "main": "F9"
+   }
+  },
+  {
+   "x": 12.0,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "function",
+   "iso": "K10",
+   "profileRow": "R5",
+   "legend": {
+    "main": "F10"
+   }
+  },
+  {
+   "x": 13.0,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "function",
+   "iso": "K11",
+   "profileRow": "R5",
+   "legend": {
+    "main": "F11"
+   }
+  },
+  {
+   "x": 14.0,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "function",
+   "iso": "K12",
+   "profileRow": "R5",
+   "legend": {
+    "main": "F12"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "E00",
+   "profileRow": "R1",
+   "legend": {
+    "main": "§",
+    "shift": "½"
+   }
+  },
+  {
+   "x": 1.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "E01",
+   "profileRow": "R1",
+   "legend": {
+    "main": "1",
+    "shift": "!"
+   }
+  },
+  {
+   "x": 2.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "E02",
+   "profileRow": "R1",
+   "legend": {
+    "main": "2",
+    "shift": "\"",
+    "altgr": "@"
+   }
+  },
+  {
+   "x": 3.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "E03",
+   "profileRow": "R1",
+   "legend": {
+    "main": "3",
+    "shift": "#",
+    "altgr": "£"
+   }
+  },
+  {
+   "x": 4.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "E04",
+   "profileRow": "R1",
+   "legend": {
+    "main": "4",
+    "shift": "¤",
+    "altgr": "$"
+   }
+  },
+  {
+   "x": 5.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "E05",
+   "profileRow": "R1",
+   "legend": {
+    "main": "5",
+    "shift": "%",
+    "altgr": "€"
+   }
+  },
+  {
+   "x": 6.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "E06",
+   "profileRow": "R1",
+   "legend": {
+    "main": "6",
+    "shift": "&"
+   }
+  },
+  {
+   "x": 7.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "E07",
+   "profileRow": "R1",
+   "legend": {
+    "main": "7",
+    "shift": "/",
+    "altgr": "{"
+   }
+  },
+  {
+   "x": 8.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "E08",
+   "profileRow": "R1",
+   "legend": {
+    "main": "8",
+    "shift": "(",
+    "altgr": "["
+   }
+  },
+  {
+   "x": 9.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "E09",
+   "profileRow": "R1",
+   "legend": {
+    "main": "9",
+    "shift": ")",
+    "altgr": "]"
+   }
+  },
+  {
+   "x": 10.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "E10",
+   "profileRow": "R1",
+   "legend": {
+    "main": "0",
+    "shift": "=",
+    "altgr": "}"
+   }
+  },
+  {
+   "x": 11.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "E11",
+   "profileRow": "R1",
+   "legend": {
+    "main": "+",
+    "shift": "?",
+    "altgr": "\\"
+   }
+  },
+  {
+   "x": 12.0,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "E12",
+   "profileRow": "R1",
+   "legend": {
+    "main": "´",
+    "shift": "`"
+   }
+  },
+  {
+   "x": 13.0,
+   "y": 1.25,
+   "w": 2.0,
+   "h": 1.0,
+   "role": "modifier",
+   "id": "bksp",
+   "profileRow": "R1",
+   "legend": {
+    "main": "⟵"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 2.25,
+   "w": 1.5,
+   "h": 1.0,
+   "role": "modifier",
+   "id": "tab",
+   "profileRow": "R2",
+   "legend": {
+    "main": "Tab ↹"
+   }
+  },
+  {
+   "x": 1.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "D01",
+   "profileRow": "R2",
+   "legend": {
+    "main": "Q"
+   }
+  },
+  {
+   "x": 2.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "D02",
+   "profileRow": "R2",
+   "legend": {
+    "main": "W"
+   }
+  },
+  {
+   "x": 3.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "D03",
+   "profileRow": "R2",
+   "legend": {
+    "main": "E",
+    "altgr": "€"
+   }
+  },
+  {
+   "x": 4.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "D04",
+   "profileRow": "R2",
+   "legend": {
+    "main": "R"
+   }
+  },
+  {
+   "x": 5.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "D05",
+   "profileRow": "R2",
+   "legend": {
+    "main": "T"
+   }
+  },
+  {
+   "x": 6.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "D06",
+   "profileRow": "R2",
+   "legend": {
+    "main": "Y"
+   }
+  },
+  {
+   "x": 7.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "D07",
+   "profileRow": "R2",
+   "legend": {
+    "main": "U"
+   }
+  },
+  {
+   "x": 8.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "D08",
+   "profileRow": "R2",
+   "legend": {
+    "main": "I"
+   }
+  },
+  {
+   "x": 9.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "D09",
+   "profileRow": "R2",
+   "legend": {
+    "main": "O"
+   }
+  },
+  {
+   "x": 10.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "D10",
+   "profileRow": "R2",
+   "legend": {
+    "main": "P"
+   }
+  },
+  {
+   "x": 11.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "D11",
+   "profileRow": "R2",
+   "legend": {
+    "main": "Å"
+   }
+  },
+  {
+   "x": 12.5,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "D12",
+   "profileRow": "R2",
+   "legend": {
+    "main": "¨",
+    "shift": "^",
+    "altgr": "~"
+   }
+  },
+  {
+   "x": 13.75,
+   "y": 2.25,
+   "w": 1.25,
+   "h": 2,
+   "role": "accent",
+   "x2": -0.25,
+   "y2": 0,
+   "w2": 1.5,
+   "h2": 1,
+   "id": "enter",
+   "profileRow": "R2",
+   "legend": {
+    "main": "Enter ↵"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 3.25,
+   "w": 1.75,
+   "h": 1.0,
+   "role": "modifier",
+   "id": "caps",
+   "profileRow": "R3",
+   "legend": {
+    "main": "Caps Lock"
+   }
+  },
+  {
+   "x": 1.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "C01",
+   "profileRow": "R3",
+   "legend": {
+    "main": "A"
+   }
+  },
+  {
+   "x": 2.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "C02",
+   "profileRow": "R3",
+   "legend": {
+    "main": "S"
+   }
+  },
+  {
+   "x": 3.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "C03",
+   "profileRow": "R3",
+   "legend": {
+    "main": "D"
+   }
+  },
+  {
+   "x": 4.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "C04",
+   "profileRow": "R3",
+   "legend": {
+    "main": "F"
+   }
+  },
+  {
+   "x": 5.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "C05",
+   "profileRow": "R3",
+   "legend": {
+    "main": "G"
+   }
+  },
+  {
+   "x": 6.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "C06",
+   "profileRow": "R3",
+   "legend": {
+    "main": "H"
+   }
+  },
+  {
+   "x": 7.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "C07",
+   "profileRow": "R3",
+   "legend": {
+    "main": "J"
+   }
+  },
+  {
+   "x": 8.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "C08",
+   "profileRow": "R3",
+   "legend": {
+    "main": "K"
+   }
+  },
+  {
+   "x": 9.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "C09",
+   "profileRow": "R3",
+   "legend": {
+    "main": "L"
+   }
+  },
+  {
+   "x": 10.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "C10",
+   "profileRow": "R3",
+   "legend": {
+    "main": "Ö"
+   }
+  },
+  {
+   "x": 11.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "C11",
+   "profileRow": "R3",
+   "legend": {
+    "main": "Ä"
+   }
+  },
+  {
+   "x": 12.75,
+   "y": 3.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "C12",
+   "profileRow": "R3",
+   "legend": {
+    "main": "'",
+    "shift": "*"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 4.25,
+   "w": 1.25,
+   "h": 1.0,
+   "role": "modifier",
+   "id": "lshift",
+   "profileRow": "R4",
+   "legend": {
+    "main": "⇧ Shift"
+   }
+  },
+  {
+   "x": 1.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "B00",
+   "profileRow": "R4",
+   "legend": {
+    "main": "<",
+    "shift": ">",
+    "altgr": "|"
+   }
+  },
+  {
+   "x": 2.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "B01",
+   "profileRow": "R4",
+   "legend": {
+    "main": "Z"
+   }
+  },
+  {
+   "x": 3.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "B02",
+   "profileRow": "R4",
+   "legend": {
+    "main": "X"
+   }
+  },
+  {
+   "x": 4.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "B03",
+   "profileRow": "R4",
+   "legend": {
+    "main": "C"
+   }
+  },
+  {
+   "x": 5.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "B04",
+   "profileRow": "R4",
+   "legend": {
+    "main": "V"
+   }
+  },
+  {
+   "x": 6.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "B05",
+   "profileRow": "R4",
+   "legend": {
+    "main": "B"
+   }
+  },
+  {
+   "x": 7.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "B06",
+   "profileRow": "R4",
+   "legend": {
+    "main": "N"
+   }
+  },
+  {
+   "x": 8.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "B07",
+   "profileRow": "R4",
+   "legend": {
+    "main": "M",
+    "altgr": "µ"
+   }
+  },
+  {
+   "x": 9.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "B08",
+   "profileRow": "R4",
+   "legend": {
+    "main": ",",
+    "shift": ";"
+   }
+  },
+  {
+   "x": 10.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "B09",
+   "profileRow": "R4",
+   "legend": {
+    "main": ".",
+    "shift": ":"
+   }
+  },
+  {
+   "x": 11.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "alpha",
+   "iso": "B10",
+   "profileRow": "R4"
+  },
+  {
+   "x": 12.25,
+   "y": 4.25,
+   "w": 2.75,
+   "h": 1.0,
+   "role": "modifier",
+   "id": "rshift",
+   "profileRow": "R4",
+   "legend": {
+    "main": "⇧ Shift"
+   }
+  },
+  {
+   "x": 0.0,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1.0,
+   "role": "modifier",
+   "id": "lctrl",
+   "profileRow": "R4",
+   "legend": {
+    "main": "Ctrl"
+   }
+  },
+  {
+   "x": 1.25,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1.0,
+   "role": "modifier",
+   "id": "lgui",
+   "profileRow": "R4",
+   "legend": {
+    "main": "⊞"
+   }
+  },
+  {
+   "x": 2.5,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1.0,
+   "role": "modifier",
+   "id": "lalt",
+   "profileRow": "R4",
+   "legend": {
+    "main": "Alt"
+   }
+  },
+  {
+   "x": 3.75,
+   "y": 5.25,
+   "w": 6.25,
+   "h": 1.0,
+   "role": "space",
+   "iso": "A03",
+   "profileRow": "R4"
+  },
+  {
+   "x": 10.0,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1.0,
+   "role": "modifier",
+   "id": "ralt",
+   "profileRow": "R4",
+   "legend": {
+    "main": "Alt Gr"
+   }
+  },
+  {
+   "x": 11.25,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1.0,
+   "role": "modifier",
+   "id": "rgui",
+   "profileRow": "R4",
+   "legend": {
+    "main": "⊞"
+   }
+  },
+  {
+   "x": 12.5,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1.0,
+   "role": "modifier",
+   "id": "menu",
+   "profileRow": "R4",
+   "legend": {
+    "main": "▤"
+   }
+  },
+  {
+   "x": 13.75,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1.0,
+   "role": "modifier",
+   "id": "rctrl",
+   "profileRow": "R4",
+   "legend": {
+    "main": "Ctrl"
+   }
+  },
+  {
+   "x": 15.25,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "nav",
+   "id": "prtsc",
+   "profileRow": "R5",
+   "legend": {
+    "main": "PrtSc"
+   }
+  },
+  {
+   "x": 16.25,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "nav",
+   "id": "scrlk",
+   "profileRow": "R5",
+   "legend": {
+    "main": "ScrLk"
+   }
+  },
+  {
+   "x": 17.25,
+   "y": 0,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "nav",
+   "id": "pause",
+   "profileRow": "R5",
+   "legend": {
+    "main": "Pause"
+   }
+  },
+  {
+   "x": 15.25,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "nav",
+   "id": "ins",
+   "profileRow": "R1",
+   "legend": {
+    "main": "Ins"
+   }
+  },
+  {
+   "x": 16.25,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "nav",
+   "id": "home",
+   "profileRow": "R1",
+   "legend": {
+    "main": "Home"
+   }
+  },
+  {
+   "x": 17.25,
+   "y": 1.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "nav",
+   "id": "pgup",
+   "profileRow": "R1",
+   "legend": {
+    "main": "PgUp"
+   }
+  },
+  {
+   "x": 15.25,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "nav",
+   "id": "del",
+   "profileRow": "R2",
+   "legend": {
+    "main": "Del"
+   }
+  },
+  {
+   "x": 16.25,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "nav",
+   "id": "end",
+   "profileRow": "R2",
+   "legend": {
+    "main": "End"
+   }
+  },
+  {
+   "x": 17.25,
+   "y": 2.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "nav",
+   "id": "pgdn",
+   "profileRow": "R2",
+   "legend": {
+    "main": "PgDn"
+   }
+  },
+  {
+   "x": 16.25,
+   "y": 4.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "nav",
+   "id": "up",
+   "profileRow": "R4",
+   "legend": {
+    "main": "↑"
+   }
+  },
+  {
+   "x": 15.25,
+   "y": 5.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "nav",
+   "id": "left",
+   "profileRow": "R4",
+   "legend": {
+    "main": "←"
+   }
+  },
+  {
+   "x": 16.25,
+   "y": 5.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "nav",
+   "id": "down",
+   "profileRow": "R4",
+   "legend": {
+    "main": "↓"
+   }
+  },
+  {
+   "x": 17.25,
+   "y": 5.25,
+   "w": 1.0,
+   "h": 1.0,
+   "role": "nav",
+   "id": "right",
+   "profileRow": "R4",
+   "legend": {
+    "main": "→"
+   }
+  }
+ ],
+ "keycaps": {
+  "profile": "cherry",
+  "legends": {
+   "language": "sv-SE",
+   "placement": "top-left"
+  },
+  "colourway": {
+   "alpha": {
+    "cap": "#24262c",
+    "legend": "#f2ede3"
+   },
+   "modifier": {
+    "cap": "#3d414b",
+    "legend": "#f2ede3"
+   },
+   "space": {
+    "cap": "#24262c",
+    "legend": "#f2ede3"
+   },
+   "accent": {
+    "cap": "#e5432f",
+    "legend": "#fffaf0"
+   }
+  }
+ },
+ "switches": {
+  "family": "mx",
+  "light": "south"
+ },
+ "case": {
+  "material": "aluminium",
+  "finish": "anodised",
+  "colour": "#18191d",
+  "keyExposure": "recessed",
+  "bezelMm": {
+   "left": 9,
+   "right": 9,
+   "top": 17,
+   "bottom": 10
+  },
+  "decals": [
+   {
+    "kind": "logo",
+    "text": "SeeTangent",
+    "atMm": [
+     328.1,
+     137.6
+    ],
+    "sizeMm": [
+     46,
+     8
+    ],
+    "colour": "#ffd447"
+   }
+  ]
+ },
+ "provenanceDefault": {
+  "source": "inferred",
+  "by": "claude",
+  "note": "SeeTangent's standard keyboard: what is built for a photo that shows a keyboard the reader cannot read yet, and the fallback for every field a reading leaves out. Not a real board."
+ }
+}

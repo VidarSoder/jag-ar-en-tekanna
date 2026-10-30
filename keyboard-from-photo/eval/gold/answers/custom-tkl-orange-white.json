@@ -1,0 +1,40 @@
+{
+  "id": "custom-tkl-orange-white",
+  "corners": [
+    [
+      0.03,
+      0.069
+    ],
+    [
+      0.966,
+      0.064
+    ],
+    [
+      0.971,
+      0.88
+    ],
+    [
+      0.027,
+      0.888
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "xda",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e6e3df",
+      "alphaCap": "#e2dac4",
+      "alphaLegend": "#2c2a2c",
+      "modifierCap": "#d9703c",
+      "accentCap": "#a8c4b4"
+    }
+  },
+  "notes": "TKL (87 keys: Esc, four F-groups, a three-key nav block on top, six-key nav block, arrows) in a white case, with a space-themed keycap set (planet icons, KSP-style legends: STAGE, CUTOFF, GODSPEED, TRANSMIT, DEPLOY). QWERTY alphas and ANSI shapes (2u backspace, 2.25u Enter, 2.75u right shift), so qmk:tkl_ansi; legends are English words, language en-US. Cream alphas with dark legends, orange modifiers, sage-green keys at the top right are the accent. Profile xda from the flat rounded uniform caps (look only); MX-type build is a cue, not seen. Keys sit in a raised bezel: framed. Photo is a straight top view, slightly clipped by a mouse mat at the top.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

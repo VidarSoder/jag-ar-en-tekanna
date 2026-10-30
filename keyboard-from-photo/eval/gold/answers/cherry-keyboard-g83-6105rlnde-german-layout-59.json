@@ -1,0 +1,40 @@
+{
+  "id": "cherry-keyboard-g83-6105rlnde-german-layout-59",
+  "corners": [
+    [
+      0.068,
+      0.279
+    ],
+    [
+      0.909,
+      0.279
+    ],
+    [
+      0.936,
+      0.774
+    ],
+    [
+      0.036,
+      0.749
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e2dcb0",
+      "alphaCap": "#ddd8c0",
+      "alphaLegend": "#3a3a38",
+      "modifierCap": "#bdb8a0",
+      "accentCap": null
+    }
+  },
+  "notes": "Cherry G83-6105 (RealKey), German QWERTZ ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild), 105 keys with Windows and menu keys: qmk:fullsize_iso. Cream-yellow case (yellowed with age), cream alphas, darker grey-beige modifier and function caps, dark legends. Cherry-profile caps and MX-type switches are the product (switches not seen). Keys in recessed groups: framed. The case is seen slightly from the front: the corners are on the top face, the front lip below is excluded. The two cables are not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

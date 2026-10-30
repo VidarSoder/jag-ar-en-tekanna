@@ -1,0 +1,40 @@
+{
+  "id": "logitech-g-pro-tkl",
+  "corners": [
+    [
+      0.0427,
+      0.1396
+    ],
+    [
+      0.9542,
+      0.1334
+    ],
+    [
+      0.975,
+      0.9111
+    ],
+    [
+      0.0271,
+      0.9111
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1c1d",
+      "alphaCap": "#202122",
+      "alphaLegend": "#e9eef5",
+      "modifierCap": "#202122",
+      "accentCap": null
+    }
+  },
+  "notes": "Logitech G Pro tenkeyless: 87-key US ANSI (long left shift, one-row Enter, backslash above it), English legends in Logitech's stylised font, a G logo and two mode buttons on the case above the F-row: qmk:tkl_ansi. Black case, black caps, white backlit legends (one cap colour for alphas and modifiers). Black on black on a dark mat: the case edges are almost invisible and the corners were read from the mask outline's tangent lines and boosted-contrast crops, so they carry a few px of error. The case is slightly wider at the front than the back (perspective): left edge slants 89 at the back to 53 at the front. Build mx-plate-pcb is inferred (GX switches, MX-compatible; not visible); caps stand proud of a flat plate with no raised rim: floating. Profile oem: sculpted tall rows, nearest name.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

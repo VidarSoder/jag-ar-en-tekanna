@@ -1,0 +1,40 @@
+{
+  "id": "magic-keyboard-uk",
+  "corners": [
+    [
+      0.0448,
+      0.0927
+    ],
+    [
+      0.949,
+      0.1034
+    ],
+    [
+      0.9521,
+      0.861
+    ],
+    [
+      0.0437,
+      0.8728
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-GB",
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6d5d3",
+      "alphaCap": "#eeeeee",
+      "alphaLegend": "#58585c",
+      "modifierCap": "#eeeeee",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Magic Keyboard UK ISO: ± § on the first key, @ with a euro sign on 2, £ with # on 3, a narrow ISO Return (an L-shaped tall key) with | \\ below it, an extra ~ ` key beside the left shift, 79 keys. No qmk ref for Apple's compact layout (ref null, size other). Silver case, white caps, grey legends, as in the Apple reference; modifiers match alphas. The case is slightly rotated in the frame (top edge 86 left, 96 right) and its corners are strongly rounded: corners are where the straight edges meet, read on zoomed crops. Build is the known scissor-membrane of this class (not visible).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

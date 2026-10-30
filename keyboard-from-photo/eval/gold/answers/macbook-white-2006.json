@@ -1,0 +1,40 @@
+{
+  "id": "macbook-white-2006",
+  "corners": [
+    [
+      0.1771,
+      0.6588
+    ],
+    [
+      0.6151,
+      0.4475
+    ],
+    [
+      0.9542,
+      0.5685
+    ],
+    [
+      0.525,
+      0.9329
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#f0f0ee",
+      "alphaCap": "#f5f5f3",
+      "alphaLegend": "#8c8c8c",
+      "modifierCap": "#f5f5f3",
+      "accentCap": null
+    }
+  },
+  "notes": "White polycarbonate MacBook (2006) open at an angle, base's top face: back edge along the hinge (from the left end near the ports to the far right), front corners at the top edge of the thin front side. The mask-derived corners lie on the lid and are wrong here, so they were not used. US ANSI (long left shift, one-row return, fn/ctrl/option/cmd bottom row) with very faint grey legends, so en-US is by the English words and shapes, not by punctuation; compact laptop layout, no qmk ref (ref null, size other). Flat-topped island keys on scissors (chiclet + scissor-membrane, the known build of this class); keys stand in holes of a flat deck: floating. White caps on a white case, legends light grey.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

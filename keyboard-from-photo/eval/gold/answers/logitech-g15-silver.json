@@ -1,0 +1,40 @@
+{
+  "id": "logitech-g15-silver",
+  "corners": [
+    [
+      0.0667,
+      0.2682
+    ],
+    [
+      0.926,
+      0.2723
+    ],
+    [
+      0.9844,
+      0.8782
+    ],
+    [
+      0.0104,
+      0.8925
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#2b2d31",
+      "alphaCap": "#1d1e21",
+      "alphaLegend": "#6f86d8",
+      "modifierCap": "#1d1e21",
+      "accentCap": "#c9ccd1"
+    }
+  },
+  "notes": "Logitech G15 (second generation): full-size ISO (tall L-shaped Enter, extra key beside the short left shift, AltGr) with German legends (Strg, Einfg, Entf, Bild, Ä Ö Ü ß: de-DE) plus three columns of six G-keys at the left, three profile buttons M1-M3 and MR above them, a media block and volume wheel, and an LCD on a hinged arm above the F-row. qmk:fullsize_iso is the closest ref but not key for key. GOLD MASK NOTE: the mask follows the case plus the LCD arm (it bulges up to y about 55 at the centre) and wobbles at the left side outside the case by up to 20 px, so it is looser than the case; the corners here are the case's own (the LCD is not included), set on boosted-contrast crops on the dark background (case edges are dark grey on a dark desk), a few px of error. The case flares: narrower at the back (x 128 to 1778) than the front (x 20 to 1890), curved flanks. The silver plate round the keys is the case top (the case is black with a silver insert): case colour is the black rim #2b2d31 and the silver is not a cap. Keys are blue-backlit with blue legends. Build: Logitech's G15 uses rubber domes (membrane) as the known build, not visible. Keys stand in a deep recess of the silver plate: framed. Profile oem is the nearest name. The accent colour is the silver of the M1-M3/MR buttons, not strictly a cap, so accentCap carries the silver as a judgement call.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "appledesign-keyboard-nmb",
+  "corners": [
+    [
+      0.05,
+      0.33
+    ],
+    [
+      0.948,
+      0.33
+    ],
+    [
+      0.957,
+      0.783
+    ],
+    [
+      0.036,
+      0.786
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-GB",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#ddd9c8",
+      "alphaCap": "#e2dece",
+      "alphaLegend": "#3b3b3a",
+      "modifierCap": "#e2dece",
+      "accentCap": null
+    }
+  },
+  "notes": "AppleDesign Keyboard (M2980, NMB build), UK ISO (pound sign on 3, plus-minus/section key, tall Return), full size with F1-F15, three lock lights and a power key, 105-ish keys with Apple bottom row: ref null (closest qmk:fullsize_iso). Cream-beige case and caps, dark grey legends, a dotted-print university label on the case (a decal, not a key legend). Profile oem is the nearest name (look only). Build null: I am not sure which mechanism this build uses and it is not visible. Keys sit in recessed deck openings: framed. Sunlit on tarmac, straight top view with a coiled cable above.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

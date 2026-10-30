@@ -1,8 +1,10 @@
 """Every 3D reference's description is a valid keyboard/1 and, alone, rebuilds its model byte for
-byte: the case, every key and legend, the colours, the internals and the build animation. So the
+byte (with the photo and its camera, for the case's decals): the case, every key and legend, the
+colours, the decals, the internals and the build animation. So the
 reading model only has to output keyboard/1 to get exactly this result. And a description shaped
 like a reader's (fields left out, keys missing or held down, colours by role) still builds a whole
-keyboard that animates, each key as the description says.
+keyboard that animates, each key as the description says. The photo's print lands only on caps the
+description calls special, and only on their tops.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/tests/test_descriptions_build.py
 """
@@ -22,6 +24,9 @@ from building import internals  # noqa: E402
 from building.from_description import key_colours, to_ref  # noqa: E402
 from building.glb import to_glb  # noqa: E402
 from building.model import build  # noqa: E402
+import numpy as np  # noqa: E402
+from PIL import Image, ImageDraw  # noqa: E402
+from viewing.camera import Camera  # noqa: E402
 
 SCHEMA = Draft202012Validator(json.loads((PART / "description" / "keyboard-1.schema.json").read_text()),
                               format_checker=FormatChecker())
@@ -37,14 +42,52 @@ class DescriptionsBuild(unittest.TestCase):
                 self.assertEqual(errors, [])
 
     def test_the_description_alone_rebuilds_the_model(self):
+        """The description, plus the photo and its fitted camera (for the case's decals, whose
+        pixels come from the photo), rebuilds the model byte for byte."""
         for board in BOARDS:
             with self.subTest(board=board.name):
-                kb = json.loads((board / "reference.json").read_text())["keyboard"]
-                points, tris, mats, uvs, atlas = build(to_ref(kb))
+                ref = json.loads((board / "reference.json").read_text())
+                kb = ref["keyboard"]
+                photo = Image.open(PART / "eval" / "gold" / "photos" / f"{board.name}.jpg").convert("RGB")
+                points, tris, mats, uvs, atlas = build(to_ref(kb, photo=photo, camera=Camera.from_json(ref["camera"])))
                 glb = to_glb(points, tris, mats, kb["case"]["colour"], kb["case"].get("finish", "matte"),
                              uvs=uvs, atlas=atlas, parts=build.parts)
                 self.assertTrue(glb == (board / "model.glb").read_bytes(),
                                 "the model built from reference.json's keyboard differs from model.glb")
+
+    def test_the_photo_lands_only_on_special_caps(self):
+        """The photo's print goes onto a cap only when the description calls the cap special (here a
+        sticker in `marks`), only onto that cap's top, and normal caps keep their drawn legends, even
+        with the same sticker in the photo."""
+        board = PART / "eval" / "references" / "boards" / "logitech-k835-norwegian"
+        ref = json.loads((board / "reference.json").read_text())
+        camera = Camera.from_json(ref["camera"])
+        photo = Image.open(PART / "eval" / "gold" / "photos" / f"{board.name}.jpg").convert("RGB")
+        kb = copy.deepcopy(ref["keyboard"])
+        i = next(n for n, k in enumerate(kb["keys"]) if (k.get("legend") or {}).get("main") == "G")
+        points, tris, mats, *_ = build(to_ref(kb, photo=photo, camera=camera))
+        top = [t for t, m, key in zip(tris, mats, build.parts["keyOfTriangle"]) if key == i and m == "keys"]
+        v = points[np.array(top).ravel()]
+        top_z = v[:, 2].max()
+        cx, cy = v[:, 0].mean(), v[:, 1].mean()
+        square = np.array([[cx + dx, cy + dy, top_z] for dx in np.linspace(-3, 3, 13) for dy in np.linspace(-3, 3, 13)])
+        px, _ = camera.project(square)
+        stickered = photo.copy()                             # a magenta sticker on G's cap in the photo
+        draw = ImageDraw.Draw(stickered)
+        draw.polygon([tuple(p) for p in px[[0, 12, 168, 156]]], fill=(230, 20, 200))
+
+        def skins(desc):
+            build(to_ref(desc, photo=stickered, camera=camera))
+            return [sk["label"] for sk in build.parts["skins"]]
+
+        self.assertEqual(skins(kb), [], "a normal cap took the photo")
+        kb["keys"][i]["marks"] = [{"kind": "sticker", "colour": "#e614c8"}]
+        self.assertEqual(skins(kb), [f"skin:key:{i}"], "the sticker's cap, and only it, takes the photo")
+        p2, tris2, *_ = build(to_ref(kb, photo=stickered, camera=camera))
+        skin = p2[tris2[np.array(build.parts["groupOfTriangle"]) == f"skin:key:{i}"].ravel()]
+        self.assertTrue((skin[:, 0] >= v[:, 0].min() - 1e-6).all() and (skin[:, 0] <= v[:, 0].max() + 1e-6).all()
+                        and (skin[:, 1] >= v[:, 1].min() - 1e-6).all() and (skin[:, 1] <= v[:, 1].max() + 1e-6).all(),
+                        "the skin reaches past its cap's top")
 
     def test_a_sparse_description_still_builds_and_animates(self):
         """What a reader may leave out (internals, border, depth, heights, cap shape, legend

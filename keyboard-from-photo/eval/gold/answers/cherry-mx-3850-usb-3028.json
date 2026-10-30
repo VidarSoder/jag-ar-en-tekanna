@@ -1,0 +1,40 @@
+{
+  "id": "cherry-mx-3850-usb-3028",
+  "corners": [
+    [
+      0.018,
+      0.258
+    ],
+    [
+      0.975,
+      0.258
+    ],
+    [
+      0.975,
+      0.765
+    ],
+    [
+      0.018,
+      0.765
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#17181a",
+      "alphaCap": "#202224",
+      "alphaLegend": "#e8e8e8",
+      "modifierCap": "#202224",
+      "accentCap": null
+    }
+  },
+  "notes": "Cherry MX-Board 3.0 (the board name is printed at the front), German QWERTZ ISO (Ae Oe Ue, ss, esc strg alt gr in lower case), full size with numpad and four media keys at the right of the F row: qmk:fullsize_iso. Black case with a raised Cherry badge bump at the back (not covered by the quad: the quad is the main body from the back edge of the F row to the front lip), black caps with white legends. Cherry-profile caps and MX switches are the product, and a red MX switch is seen where one numpad cap is missing, so mx-plate-pcb is seen. Keys in a recessed deck: framed. Straight top view on white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

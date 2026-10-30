@@ -1,0 +1,40 @@
+{
+  "id": "sun-type-7-arabic",
+  "corners": [
+    [
+      0.025,
+      0.105
+    ],
+    [
+      0.975,
+      0.088
+    ],
+    [
+      0.972,
+      0.885
+    ],
+    [
+      0.022,
+      0.895
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d2cab4",
+      "alphaCap": "#dcd5c0",
+      "alphaLegend": "#2c2c2c",
+      "modifierCap": "#d2cab4",
+      "accentCap": null
+    }
+  },
+  "notes": "Sun Type 7 keyboard with Arabic and Latin legends (a yellow ARABIC label sticker is stuck on the case at the top left; Sun logo at the back, lock lights below it): language null (Arabic is not one of the six), ANSI shapes (wide Enter and shifts), full size with numpad and a Sun left block of ten keys (Stop, Again, Props, Undo, Front, Copy, Open, Paste, Find, Cut) plus a Help key: ref null, size 100. Cream case and caps, almost the same colour, dark legends; the case is slightly darker than the caps. Rubber-dome membrane and oem profile are cues for the Type 7 (not seen). Keys in recessed groups: framed. Straight top view on a grey-lilac cloth; the top-left corner is cut off by the label only on the sticker side.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

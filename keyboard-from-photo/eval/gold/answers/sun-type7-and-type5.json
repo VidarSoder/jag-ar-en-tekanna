@@ -1,0 +1,40 @@
+{
+  "id": "sun-type7-and-type5",
+  "corners": [
+    [
+      0.0375,
+      0.0405
+    ],
+    [
+      0.9437,
+      0.0083
+    ],
+    [
+      0.9401,
+      0.4719
+    ],
+    [
+      0.0589,
+      0.4719
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d0d1d0",
+      "alphaCap": "#dddedc",
+      "alphaLegend": "#4a4a4a",
+      "modifierCap": "#cfd0cf",
+      "accentCap": null
+    }
+  },
+  "notes": "Two boards in one photo; the answer is the upper one, the Sun Type 7 (the first one the entry's covers names), whose corners are read on zoomed crops (its top edge is tilted and runs to the frame's top edge at the right; the type 5 below is not outlined, and the gold mask covers both boards together, so the mask outline is not this quad). US ANSI main block with Sun's 10-key function block at the left (Help, Stop, Again ... Find, Cut), so size 100 and fullsize_ansi only the closest ref. The Type 5 below is warmer beige with a wider case. Build inferred from the class (dome keys in a frame, not visible); oem is the nearest name for the profile; colours estimated in a cool-white-balanced photo.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

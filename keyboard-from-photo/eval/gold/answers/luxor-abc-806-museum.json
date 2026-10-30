@@ -1,0 +1,40 @@
+{
+  "id": "luxor-abc-806-museum",
+  "corners": [
+    [
+      0.355,
+      0.675
+    ],
+    [
+      0.805,
+      0.675
+    ],
+    [
+      0.845,
+      0.865
+    ],
+    [
+      0.335,
+      0.885
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#b4a68c",
+      "alphaCap": "#e6dcc0",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#d1693c",
+      "accentCap": null
+    }
+  },
+  "notes": "Luxor ABC 806 with its separate keyboard slab in front of the system box (monitor ABC 812 on top, a card-cage ABC 890 to the left, a floppy unit to the right), museum photo (plate 44831) with a key-function card at the back of the slab. The quad is the slab top including the paper strip at the back. Legends are not readable, so language null. A main block, an orange function block and a numeric block (about 80 keys): ref null, size other, standard none. Taupe slab, cream alpha caps, orange modifier and function caps. Profile null; build null: not visible. Caps stand on the flat slab with no rim: floating.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

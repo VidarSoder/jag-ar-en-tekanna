@@ -1,0 +1,40 @@
+{
+  "id": "keychron-k8-grey-wood",
+  "corners": [
+    [
+      0.132,
+      0.427
+    ],
+    [
+      0.864,
+      0.431
+    ],
+    [
+      0.871,
+      0.795
+    ],
+    [
+      0.127,
+      0.797
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#ababa5",
+      "alphaCap": "#d8d8d6",
+      "alphaLegend": "#262626",
+      "modifierCap": "#9a9b9c",
+      "accentCap": "#8e3a44"
+    }
+  },
+  "notes": "Keychron K8: TKL (87 keys), ANSI, US legends. Champagne-grey aluminium frame whose rim stands above the plate (framed); light grey alphas, mid grey modifiers, dark red Esc. Profile oem and MX build are cues (not seen). Corners on the top face of the frame; the front side face below is excluded. Straight top view on a wooden table.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

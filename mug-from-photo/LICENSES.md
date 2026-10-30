@@ -28,6 +28,7 @@ photo's own author, licence and source sit in the manifests listed below.
 | CommonCatalog | CC BY | `training/mugdata-manifest.json` |
 | Amazon Berkeley Objects | CC BY 4.0, credit Amazon.com | `training/mugdata-manifest.json` |
 | Objaverse, Google Scanned Objects meshes (cup wall profiles) | CC BY / CC BY 4.0 | `training/synth/profile-bank.json` |
+| Poly Haven table textures and room panoramas (the synthetic scenes' tables, light and reflections, from seed 70000) | CC0 | `training/synth/assets-manifest.json`; the files are in `training/data/synth-assets/` (made by `training/synth/make-assets.py`, not in git) |
 | Sketchfab cup models (cup wall profiles; fetched through the Objaverse 1.0 mirror, none tagged NoAI) | per model: CC BY 4.0, CC BY-SA 4.0 or CC BY-NC 4.0, author and link per model | `training/sketchfab-manifest.json`, `training/synth/profile-bank.json`; the meshes stay in `training/data/sketchfab/` (not in git) |
 | Toys4K meshes (cup wall profiles; Stojanov et al. 2021) | no licence stated; its README asks that the data not be distributed. Used in training only: the measurements stay on the training machines (`training/data/profile-bank-local.json`, not in git) | `training/synth/profile-bank.json` keeps only the ids |
 | YCB-Video rig photos and meshes | CC BY 4.0 | `eval/gold3d/` |

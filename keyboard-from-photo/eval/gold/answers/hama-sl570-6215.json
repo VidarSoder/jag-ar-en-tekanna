@@ -1,0 +1,40 @@
+{
+  "id": "hama-sl570-6215",
+  "corners": [
+    [
+      0.25,
+      0.345
+    ],
+    [
+      0.905,
+      0.6
+    ],
+    [
+      0.715,
+      0.878
+    ],
+    [
+      0.045,
+      0.503
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1d1d1f",
+      "alphaCap": "#26262a",
+      "alphaLegend": "#e8e8e8",
+      "modifierCap": "#26262a",
+      "accentCap": null
+    }
+  },
+  "notes": "Hama SL570 slimline keyboard, German QWERTZ ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild, Druck), full size with numpad, media keys at the right of the Num lock row, three orange status lights at the back left and an orange side edge: qmk:fullsize_iso. Seen from the front-left at about 25 degrees (the F row runs from the upper left to the lower right; back-left is the left end of the back edge). Black slim case, black flat caps with white legends. Quad is the top face (the orange side edge on the right end is excluded). Caps stand on a flat deck with no rim: floating. Low-profile and scissor-membrane are cues for a slimline board (not seen). Two caps at the front left are missing, showing the white clips below. The USB cable and the clear acrylic board are not part of the keyboard.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

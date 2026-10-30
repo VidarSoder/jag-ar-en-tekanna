@@ -1,0 +1,687 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-29: Varmilo VA87M, TKL ANSI, a white case with translucent mint-green caps lit from below by white LEDs, photographed from low in front and to the left (about 55 degrees off vertical) with shallow focus: the left and back keys are blurred, the near right side sharp. Standard TKL: Esc, F-row in groups of four (F1 at 2 u), PrtSc/ScrLk/Pause, the nav block, inverted-T arrows; bottom row 1.25 x 3, a 6.25 u space bar, Alt, a Windows key with 'Lock', Fn, and Ctrl with a menu icon (1.25 each). Legends dark green on the caps' tops, main and shifted characters side by side on the number row (2 @, 5 %, 7 &). The far F-row and the left side's legends are read where the blur allows; elsewhere they are the standard ANSI ones (assumed). Key plane from eight keys marked by eye (anchors: legend positions, which sit near the tops' centres), the case from the sourced size (356 x 134 mm round a 18.25 x 6.5 u key grid: about 4.15 mm at the sides, 5.1 mm front and back, split evenly by assumption), not fitted to the silhouette: the camera is too far off for that. keys.json is the anchors' placement as read, with keys.py's seam search held (the blur and the caps' glow pull it half a row off); not gold: the fitted camera does not match the anchors (see check.json).",
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   2,
+   0
+  ],
+  "f5": [
+   6.5,
+   0
+  ],
+  "f9": [
+   11,
+   0
+  ],
+  "fnav": [
+   15.25,
+   0
+  ],
+  "main": [
+   0,
+   0.5
+  ],
+  "nav": [
+   15.25,
+   0.5
+  ],
+  "arrows": [
+   15.25,
+   0.5
+  ]
+ },
+ "guess": [
+  70,
+  15,
+  18,
+  1.0
+ ],
+ "boardU": [
+  18.25,
+  6.5
+ ],
+ "anchors": [
+  {
+   "u": [
+    0.5,
+    0.5
+   ],
+   "px": [
+    128,
+    503
+   ],
+   "key": "Esc"
+  },
+  {
+   "u": [
+    5.5,
+    0.5
+   ],
+   "px": [
+    620,
+    469
+   ],
+   "key": "F4"
+  },
+  {
+   "u": [
+    2.0,
+    3.0
+   ],
+   "px": [
+    348,
+    651
+   ],
+   "key": "Q"
+  },
+  {
+   "u": [
+    8.75,
+    5.0
+   ],
+   "px": [
+    1083,
+    718
+   ],
+   "key": "M"
+  },
+  {
+   "u": [
+    13.875,
+    4.0
+   ],
+   "px": [
+    1420,
+    615
+   ],
+   "key": "Enter"
+  },
+  {
+   "u": [
+    13.125,
+    6.0
+   ],
+   "px": [
+    1500,
+    740
+   ],
+   "key": "Fn"
+  },
+  {
+   "u": [
+    17.75,
+    6.0
+   ],
+   "px": [
+    1852,
+    694
+   ],
+   "key": "Right"
+  },
+  {
+   "u": [
+    15.75,
+    3.0
+   ],
+   "px": [
+    1554,
+    525
+   ],
+   "key": "Delete"
+  }
+ ],
+ "seams": "any",
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fnav",
+   0,
+   "PrtSc:1 | ScrLk:1 | Pause:1"
+  ],
+  [
+   "main",
+   1,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Right Win:1.25 | Fn:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "nav",
+   1,
+   "Insert:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   2,
+   "Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "arrows",
+   4,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "Esc",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "PrtSc": {
+   "main": "PrtSc",
+   "style": "small"
+  },
+  "ScrLk": {
+   "main": "ScrLk",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "Pause",
+   "style": "small"
+  },
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Backspace": {
+   "main": "← Backspace",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "Tab",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "Caps Lock",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "Enter",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "⇧Shift",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "⇧Shift",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Right Win": {
+   "main": "⊞",
+   "extra": [
+    "Lock"
+   ],
+   "style": "letter-altgr"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "extra": [
+    "▤"
+   ],
+   "style": "letter-altgr"
+  },
+  "Insert": {
+   "main": "Insert",
+   "style": "small"
+  },
+  "Home": {
+   "main": "Home",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "PgUp",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "Delete",
+   "style": "small"
+  },
+  "End": {
+   "main": "End",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "PgDn",
+   "style": "small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#3f7a55",
+ "describe": {
+  "colours": {
+   "case": "#ecebe6",
+   "cap": "#a3e2ad",
+   "legend": "#3f7a55"
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "cues",
+    "build": "mx-plate-pcb",
+    "note": "Switch housings and their LEDs show under the floating caps: MX-style switches on a plate and PCB (the switch's make is not sourced; assumed)."
+   }
+  },
+  "name": "Varmilo VA87M, TKL ANSI, white case, translucent green caps",
+  "keepCase": true,
+  "bezelMm": {
+   "left": 4.15,
+   "top": 5.1,
+   "right": 4.15,
+   "bottom": 5.1
+  },
+  "frontHeightMm": 20.0,
+  "backHeightMm": 28.0,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": 0.0,
+  "form": {
+   "size": "tkl",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:tkl_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 4.0,
+   "heightMm": {
+    "front": 20.0,
+    "back": 28.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "assumed",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Translucent 'jelly' caps, sculpted rows as the side view shows; drawn as OEM. Not Varmilo's stock set, so the profile is not sourced."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Translucent mint green: the albedo is read under the caps' own glow (LEDs below brighten them), so the colour is a guess at the plastic in daylight."
+   },
+   "/case/material": {
+    "source": "assumed",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "A white case; the catalog does not state its material."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "US ANSI punctuation where the focus allows (2 @, ; :, ' \", / ?)."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The sourced size, 356 x 134 mm (catalog/boards.json varmilo-va87m), round the key grid."
+   }
+  }
+ }
+}

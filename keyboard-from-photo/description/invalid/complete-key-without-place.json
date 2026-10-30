@@ -1,0 +1,18 @@
+{
+ "schema": "keyboard/1",
+ "detail": "structure",
+ "form": {
+  "size": "other",
+  "arrangement": "ortholinear",
+  "split": "unibody",
+  "height": "standard"
+ },
+ "layout": {
+  "standard": "none"
+ },
+ "keys": [
+  {"x": 0, "y": 0, "legend": {"main": "A"}},
+  {"legend": {"main": "B"}}
+ ],
+ "notes": "Must be rejected: in a complete key array (no keysMode patch) every key needs its place, x and y or a pose; only a patch entry may name its key by what the cap says."
+}

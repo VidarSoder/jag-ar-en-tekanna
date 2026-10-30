@@ -1,0 +1,40 @@
+{
+  "id": "cherry-kc-1000-2490",
+  "corners": [
+    [
+      0.045,
+      0.335
+    ],
+    [
+      0.902,
+      0.335
+    ],
+    [
+      0.896,
+      0.885
+    ],
+    [
+      0.04,
+      0.885
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1d1e20",
+      "alphaCap": "#25272a",
+      "alphaLegend": "#eeeeee",
+      "modifierCap": "#25272a",
+      "accentCap": null
+    }
+  },
+  "notes": "Cherry KC 1000 USB keyboard, German QWERTZ ISO (Ae Oe Ue, ss, esc strg alt gr in lower case), full size with numpad and four shortcut keys at the right of the F row: qmk:fullsize_iso. Flat black board, black caps with white legends, Cherry logo at the front and CHERRY KC 1000 printed at the front left. The case has a deep front lip; the quad ends at its upper edge near the sides. Keys in a raised case: framed. Rubber-dome membrane and oem profile are cues for this office board (not seen). The USB cable and plug are not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "macintosh-plus-keyboard",
+  "corners": [
+    [
+      0.0413,
+      0.495
+    ],
+    [
+      0.785,
+      0.3017
+    ],
+    [
+      0.96,
+      0.5533
+    ],
+    [
+      0.1575,
+      0.8167
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:60_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "60",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e0d8be",
+      "alphaCap": "#958a70",
+      "alphaLegend": "#4a4636",
+      "modifierCap": "#958a70",
+      "accentCap": null
+    }
+  },
+  "notes": "GOLD ENTRY LOOKS WRONG: the photo shows the compact 58-key Apple M0110 (no numeric keypad, long single spacebar, five key rows, no function row), not the M0110A with the integrated numpad that the entry's covers and title say; check identity and title. Reading: a 60%-style layout with a wide Return and long left shift (ANSI shapes); qmk:60_ansi is the closest ref, not key for key (the bottom row has option, command and the long space only). Language is null: QWERTY letters are clear but the symbol legends are too faint at this angle to tell US from UK. Profile and build null: the sculpted Alps-style caps and switches are not names in the vocab and the mechanism is not visible. The case is a stepped wedge; corners are on the top face (back-left at the rounded left corner, front corners at the top edge of the front side), read on zoomed crops. Keys sit in a recessed opening in a wide bevel: framed. The photo has a strong warm cast: case estimated as Apple's platinum-cream, all keys one taupe colour (no separate modifier colour), legends dark brown and faint.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

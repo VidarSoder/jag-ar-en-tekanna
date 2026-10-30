@@ -1,0 +1,40 @@
+{
+  "id": "nec-pc-8801mkii-front",
+  "corners": [
+    [
+      0.168,
+      0.035
+    ],
+    [
+      0.99,
+      0.29
+    ],
+    [
+      0.912,
+      0.795
+    ],
+    [
+      0.005,
+      0.495
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d4ccb6",
+      "alphaCap": "#d9d2b0",
+      "alphaLegend": "#3a3a38",
+      "modifierCap": "#6b6b62",
+      "accentCap": null
+    }
+  },
+  "notes": "NEC PC-8801mkII keyboard with kana legends, five f-keys, a separate numeric block and an arrow row at the right, a NEC PC-8801mkII badge: not a vocab layout, ref null, size other, standard none, language null (Japanese). Cream case, cream-yellow alphas and numpad (lit warm), dark grey-olive modifier and function caps, dark legends. Seen at about 25 degrees on a wooden floor, the F-key row along the upper edge; the front corners are on the top edge of the front lip. Profile and build null: not visible. Keys in a recessed deck: framed. The cable at the top right is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

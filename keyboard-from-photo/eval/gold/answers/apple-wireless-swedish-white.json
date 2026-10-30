@@ -1,0 +1,40 @@
+{
+  "id": "apple-wireless-swedish-white",
+  "corners": [
+    [
+      0.246,
+      0.22
+    ],
+    [
+      0.993,
+      0.47
+    ],
+    [
+      0.793,
+      0.812
+    ],
+    [
+      -0.01,
+      0.47
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "sv-SE",
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#c8c6c0",
+      "alphaCap": "#f6f6f4",
+      "alphaLegend": "#6a6c70",
+      "modifierCap": "#f6f6f4",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Wireless Keyboard (A1314), Swedish ISO (Aa Ae Oe), seen at an angle from the left front on white; F row along the upper right edge, the battery tube at the right end. 78 keys, no nav cluster or numpad: ref null, size other. The board runs out of the frame at the left: the front-left corner is outside the photo (at about -0.01 of the width), an estimate along the front edge line. Back-left corner is where the F-row side meets the left end; back-right is at the tube end at the right edge of the frame. Aluminium case a warm grey-silver, white chiclet caps with grey legends, standing proud of the flat plate: floating. Scissor-membrane is the product build, not seen.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

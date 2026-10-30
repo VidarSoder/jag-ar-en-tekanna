@@ -1,0 +1,925 @@
+{
+ "id": "wooting-two-he-iso",
+ "name": "Wooting Two HE (full size, ISO)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://wooting-website.ams3.cdn.digitaloceanspaces.com/products/keyboards/W2HE/w2he-prebuilt-ISO.webp",
+   "what": "orthographic top-down render of the ISO Wooting Two HE with the keycaps off (2560x1440 px): the 109 switch stems were detected automatically and their centroids give every key centre (92.58 px per u)",
+   "licence": "Wooting product render (c) Wooting; viewed for measurement only, not copied into the repo"
+  },
+  {
+   "url": "https://wooting-website.ams3.cdn.digitaloceanspaces.com/products/keyboards/W2HE/w2he-prebuilt-ANSI.webp",
+   "what": "the same render framing with ANSI keycaps on: cap legends (Prt Sc, Pause, Scr Lk order; Alt, Menu, Fn, Ctrl on the right; A1 A2 A3 Mode) and ANSI layout confirmed by overlay",
+   "licence": "Wooting product render (c) Wooting; viewed for measurement only, not copied into the repo"
+  },
+  {
+   "url": "https://wooting.io/wooting-two-he",
+   "what": "product page offering ANSI and ISO prebuilt versions",
+   "licence": "Wooting product page"
+  }
+ ],
+ "confidence": "high: switch centres detected on an orthographic maker render, +-0.02 u.",
+ "notes": "Key centres measured from switch stem centroids on Wooting's orthographic ISO render https://wooting-website.ams3.cdn.digitaloceanspaces.com/products/keyboards/W2HE/w2he-prebuilt-ISO.webp (automatic blob detection of the stems; scale 92.58 px/u from the 13 number-row switches ` to =, rows are exactly 1.00 u apart). Positions agree with QMK fullsize_iso to within 0.01-0.02 u except: the F row sits 1.32 u above the number row (standard 1.25), so every row below it is 0.07 u lower; the nav cluster is 0.05 u and the numpad 0.07 u further right (gaps 0.30 and 0.27 u); F12 centre measured at 14.54 (+0.04, within error, kept standard). The four extra keys A1, A2, A3 and Mode are 1 u keys on the F-row line, one above each numpad column (centres 19.07-22.07 u, the numpad columns' centres). Origin = top-left of Esc. Labels follow the caps on the ANSI render: the nav top row prints Prt Sc, Pause, Scr Lk (Pause in the middle); the right bottom row is Alt, Menu, Fn, Ctrl; the left Win key prints a Wooting logo (label Win). ISO confirmed on the ISO render (ISO Enter stem at x 14.40 u, 1.47 u below the number-row centres = centre of the 1.25 x 2 part; 1.25 u left Shift plus extra key). Labels are UK ISO legends; Wooting sells ISO boards with legends for several languages including Nordic. Count: 109 keys (Wooting: 108-key ANSI full size, +1 for ISO). No knobs or extra buttons.",
+ "controls": [],
+ "keys": [
+  {
+   "x": 0.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Esc",
+   "role": "modifier"
+  },
+  {
+   "x": 2.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F1",
+   "role": "function"
+  },
+  {
+   "x": 3.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F2",
+   "role": "function"
+  },
+  {
+   "x": 4.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F3",
+   "role": "function"
+  },
+  {
+   "x": 5.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F4",
+   "role": "function"
+  },
+  {
+   "x": 6.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F5",
+   "role": "function"
+  },
+  {
+   "x": 7.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F6",
+   "role": "function"
+  },
+  {
+   "x": 8.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F7",
+   "role": "function"
+  },
+  {
+   "x": 9.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F8",
+   "role": "function"
+  },
+  {
+   "x": 11.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F9",
+   "role": "function"
+  },
+  {
+   "x": 12.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F10",
+   "role": "function"
+  },
+  {
+   "x": 13.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F11",
+   "role": "function"
+  },
+  {
+   "x": 14.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F12",
+   "role": "function"
+  },
+  {
+   "x": 0.0,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "`",
+   "shift": "¬",
+   "role": "alpha"
+  },
+  {
+   "x": 1.0,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 2.0,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "2",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 3.0,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "3",
+   "shift": "£",
+   "role": "alpha"
+  },
+  {
+   "x": 4.0,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 5.0,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 6.0,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 7.0,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 8.0,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 9.0,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 10.0,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 11.0,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 12.0,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 13.0,
+   "y": 1.32,
+   "w": 2.0,
+   "h": 1.0,
+   "label": "Bksp",
+   "role": "modifier"
+  },
+  {
+   "x": 0.0,
+   "y": 2.32,
+   "w": 1.5,
+   "h": 1.0,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1.5,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2.5,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3.5,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 13.75,
+   "y": 2.32,
+   "w": 1.25,
+   "h": 2.0,
+   "x2": -0.25,
+   "y2": 0,
+   "w2": 1.5,
+   "h2": 1,
+   "label": "Enter",
+   "role": "modifier"
+  },
+  {
+   "x": 0.0,
+   "y": 3.32,
+   "w": 1.75,
+   "h": 1.0,
+   "label": "Caps",
+   "role": "modifier"
+  },
+  {
+   "x": 1.75,
+   "y": 3.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 2.75,
+   "y": 3.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 3.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 3.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 3.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 3.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 3.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 3.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 3.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 3.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 3.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "'",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 3.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "#",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 0.0,
+   "y": 4.32,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 2.25,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 3.25,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 4.25,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 5.25,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 6.25,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 7.25,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 8.25,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 9.25,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 10.25,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 11.25,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 12.25,
+   "y": 4.32,
+   "w": 2.75,
+   "h": 1.0,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 0.0,
+   "y": 5.32,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 5.32,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 2.5,
+   "y": 5.32,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 3.75,
+   "y": 5.32,
+   "w": 6.25,
+   "h": 1.0,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 10.0,
+   "y": 5.32,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "AltGr",
+   "role": "modifier"
+  },
+  {
+   "x": 11.25,
+   "y": 5.32,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Menu",
+   "role": "modifier"
+  },
+  {
+   "x": 12.5,
+   "y": 5.32,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Fn",
+   "role": "modifier"
+  },
+  {
+   "x": 13.75,
+   "y": 5.32,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 15.3,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "PrtSc",
+   "role": "nav"
+  },
+  {
+   "x": 16.3,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Pause",
+   "role": "nav"
+  },
+  {
+   "x": 17.3,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "ScrLk",
+   "role": "nav"
+  },
+  {
+   "x": 15.3,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Ins",
+   "role": "nav"
+  },
+  {
+   "x": 16.3,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Home",
+   "role": "nav"
+  },
+  {
+   "x": 17.3,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "PgUp",
+   "role": "nav"
+  },
+  {
+   "x": 15.3,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Del",
+   "role": "nav"
+  },
+  {
+   "x": 16.3,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "End",
+   "role": "nav"
+  },
+  {
+   "x": 17.3,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "PgDn",
+   "role": "nav"
+  },
+  {
+   "x": 16.3,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 15.3,
+   "y": 5.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 16.3,
+   "y": 5.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 17.3,
+   "y": 5.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "→",
+   "role": "nav"
+  },
+  {
+   "x": 18.57,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Num",
+   "role": "numpad"
+  },
+  {
+   "x": 19.57,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "/",
+   "role": "numpad"
+  },
+  {
+   "x": 20.57,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "*",
+   "role": "numpad"
+  },
+  {
+   "x": 21.57,
+   "y": 1.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "-",
+   "role": "numpad"
+  },
+  {
+   "x": 18.57,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "7",
+   "role": "numpad"
+  },
+  {
+   "x": 19.57,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "8",
+   "role": "numpad"
+  },
+  {
+   "x": 20.57,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "9",
+   "role": "numpad"
+  },
+  {
+   "x": 21.57,
+   "y": 2.32,
+   "w": 1.0,
+   "h": 2.0,
+   "label": "+",
+   "role": "numpad"
+  },
+  {
+   "x": 18.57,
+   "y": 3.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "4",
+   "role": "numpad"
+  },
+  {
+   "x": 19.57,
+   "y": 3.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "5",
+   "role": "numpad"
+  },
+  {
+   "x": 20.57,
+   "y": 3.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "6",
+   "role": "numpad"
+  },
+  {
+   "x": 18.57,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "1",
+   "role": "numpad"
+  },
+  {
+   "x": 19.57,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "2",
+   "role": "numpad"
+  },
+  {
+   "x": 20.57,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "3",
+   "role": "numpad"
+  },
+  {
+   "x": 21.57,
+   "y": 4.32,
+   "w": 1.0,
+   "h": 2.0,
+   "label": "Enter",
+   "role": "numpad"
+  },
+  {
+   "x": 18.57,
+   "y": 5.32,
+   "w": 2.0,
+   "h": 1.0,
+   "label": "0",
+   "role": "numpad"
+  },
+  {
+   "x": 20.57,
+   "y": 5.32,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ".",
+   "role": "numpad"
+  },
+  {
+   "x": 18.57,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "A1",
+   "role": "function"
+  },
+  {
+   "x": 19.57,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "A2",
+   "role": "function"
+  },
+  {
+   "x": 20.57,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "A3",
+   "role": "function"
+  },
+  {
+   "x": 21.57,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Mode",
+   "role": "function"
+  }
+ ]
+}

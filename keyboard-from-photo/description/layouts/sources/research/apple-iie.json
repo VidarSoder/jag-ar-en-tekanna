@@ -1,0 +1,554 @@
+{
+ "id": "apple-iie",
+ "name": "Apple IIe built-in keyboard",
+ "unit": "1u = 19.05 mm (standard key pitch assumed; the sources give positions in key units, not millimetres)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://gist.github.com/smotesko/7faa8b1cc5e53c2720e2a7f945b0a991",
+   "what": "KLE raw data 'Apple_IIe_KBD.json': all widths and positions (Del 1.5, Control/Return 1.75, Shift 2.25, bottom row Caps Lock, ~, 1u gap, open apple, 5.5u space, solid apple, four arrows, Reset at x=15)",
+   "licence": "not stated (public gist)"
+  },
+  {
+   "url": "https://github.com/whscullin/apple2js/blob/main/js/components/util/keyboard.ts",
+   "what": "Row order of the IIe (keys2e), incl. ` on the bottom row and the power light between ` and open apple",
+   "licence": "MIT (repository)"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Apple_Museum_(Prague)_Apple_IIe_(1983).jpg",
+   "what": "Top-down photo: confirmed bottom row order and the 5.5u space; Reset is a smaller key right of delete in the top row, ~0.5u gap; viewed in a browser only, not saved; key edges measured relative to 1u keys with perspective corrected by row",
+   "licence": "CC0"
+  }
+ ],
+ "confidence": "medium-high: KLE gist agrees with the emulator's row order and with a museum photo; Reset size (0.75u) is an estimate from the photo",
+ "keyCount": 63,
+ "expectedKeyCount": 63,
+ "notes": "Origin = left edge of esc. The 1u hole at x=2,y=4 is the power light (not a key). Legends are the lower-case words Apple printed. Role note: esc/tab/return/delete tagged modifier.",
+ "keys": [
+  {
+   "x": 0,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "esc",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 0.0,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 0.0,
+   "w": 1.5,
+   "h": 1,
+   "label": "delete",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 1.0,
+   "w": 1.5,
+   "h": 1,
+   "label": "tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1.5,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2.5,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3.5,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 13.5,
+   "y": 1.0,
+   "w": 1,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 0,
+   "y": 2.0,
+   "w": 1.75,
+   "h": 1,
+   "label": "control",
+   "role": "modifier"
+  },
+  {
+   "x": 1.75,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 2.75,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 2.0,
+   "w": 1,
+   "h": 1,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 2.0,
+   "w": 1.75,
+   "h": 1,
+   "label": "return",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 3.0,
+   "w": 2.25,
+   "h": 1,
+   "label": "shift",
+   "role": "modifier"
+  },
+  {
+   "x": 2.25,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 3.25,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 4.25,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 5.25,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 6.25,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 7.25,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 8.25,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 9.25,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 10.25,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 11.25,
+   "y": 3.0,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 12.25,
+   "y": 3.0,
+   "w": 2.25,
+   "h": 1,
+   "label": "shift",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 4.0,
+   "w": 1,
+   "h": 1,
+   "label": "caps lock",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 4.0,
+   "w": 1,
+   "h": 1,
+   "label": "`",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 4.0,
+   "w": 1,
+   "h": 1,
+   "label": "open apple",
+   "role": "modifier"
+  },
+  {
+   "x": 4,
+   "y": 4.0,
+   "w": 5.5,
+   "h": 1,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 9.5,
+   "y": 4.0,
+   "w": 1,
+   "h": 1,
+   "label": "solid apple",
+   "role": "modifier"
+  },
+  {
+   "x": 10.5,
+   "y": 4.0,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 11.5,
+   "y": 4.0,
+   "w": 1,
+   "h": 1,
+   "label": "→",
+   "role": "nav"
+  },
+  {
+   "x": 12.5,
+   "y": 4.0,
+   "w": 1,
+   "h": 1,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 13.5,
+   "y": 4.0,
+   "w": 1,
+   "h": 1,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 15,
+   "y": 0.0,
+   "w": 0.75,
+   "h": 0.75,
+   "label": "reset",
+   "role": "system"
+  }
+ ]
+}

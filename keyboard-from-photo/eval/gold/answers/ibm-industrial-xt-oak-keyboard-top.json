@@ -1,0 +1,40 @@
+{
+  "id": "ibm-industrial-xt-oak-keyboard-top",
+  "corners": [
+    [
+      0.117,
+      0.319
+    ],
+    [
+      0.914,
+      0.299
+    ],
+    [
+      0.928,
+      0.802
+    ],
+    [
+      0.108,
+      0.808
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:ibm-model-f-xt",
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#8a8670",
+      "alphaCap": "#e6e3d4",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#cfccbc",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Industrial XT (Oak) keyboard: dark grey-olive textured case with an IBM badge, F1-F10 in two columns at the left, a main block with US legends, and a numeric block merged at the right: the XT layout (catalog:ibm-model-f-xt, 83 keys). Cream caps with dark legends, slightly darker caps for modifiers. The quad is the whole top face of the case (the back strip, a flat ledge and the right end tab are included); the case is wider at the front than the back. Profile oem is a look; build null: not visible (the catalog lists a buckling-spring board, which has no build in the vocab). Keys in a recessed opening: framed. The coiled cable above is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

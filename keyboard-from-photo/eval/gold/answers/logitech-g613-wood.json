@@ -1,0 +1,40 @@
+{
+  "id": "logitech-g613-wood",
+  "corners": [
+    [
+      0.056,
+      0.229
+    ],
+    [
+      0.949,
+      0.231
+    ],
+    [
+      0.985,
+      0.789
+    ],
+    [
+      0.015,
+      0.783
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#35373b",
+      "alphaCap": "#17181a",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#17181a",
+      "accentCap": "#3ab8e8"
+    }
+  },
+  "notes": "Logitech G613 Lightspeed, full size (104 keys, ANSI shapes: wide Enter and shifts) with six G keys at the left, media keys and a volume roller above the numpad, and a built-in wrist rest. Language null: the legends are Traditional Chinese (Zhuyin and Cangjie) beside Latin ones. Quad covers the whole case top including the integrated wrist rest. Charcoal case, black caps with white legends, the G keys carry cyan legends (accent colour is the cyan of those legends, the caps themselves are black, so accentCap is the cyan as the most distinct colour). Keys in a recessed deck: framed. Romer-G switches in the product, so mx-plate-pcb is only an assumed build (not seen); oem profile is a look. Straight top view on wood.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

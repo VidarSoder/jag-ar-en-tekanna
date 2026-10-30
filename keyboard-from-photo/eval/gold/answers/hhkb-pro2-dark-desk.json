@@ -1,0 +1,40 @@
+{
+  "id": "hhkb-pro2-dark-desk",
+  "corners": [
+    [
+      0.129,
+      0.393
+    ],
+    [
+      0.886,
+      0.392
+    ],
+    [
+      0.969,
+      0.714
+    ],
+    [
+      0.075,
+      0.719
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:60_hhkb",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#313336",
+      "alphaCap": "#3a3c40",
+      "alphaLegend": "#1b1b1d",
+      "modifierCap": "#34363a",
+      "accentCap": "#d6301f"
+    }
+  },
+  "notes": "HHKB Professional 2 (charcoal) on a dark wooden desk, low angle from the front, so the back edge is far and the front edge near: corners are the top face (the front slope below the front edge is excluded). HHKB layout (60_hhkb). Esc is a red cap and W, A, S, D (plus the arrows printed on them) are pale blue caps; red is taken as the accent colour, the blue WASD set is a second accent not captured. Everything else is one dark grey. Topre switches: build is the builder nearest to Topre (rubber-dome-membrane), identified from the product, not seen. Profile oem is the nearest name for the Topre-style caps (look only). Raised case rim: framed. Back-left corner is partly hidden by the red Esc cap which stands above the back edge. Photo is dim and the caps are lit from the left by a bright window.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

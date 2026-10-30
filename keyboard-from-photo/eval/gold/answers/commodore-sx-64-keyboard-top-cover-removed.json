@@ -1,0 +1,40 @@
+{
+  "id": "commodore-sx-64-keyboard-top-cover-removed",
+  "corners": [
+    [
+      0.043,
+      0.35
+    ],
+    [
+      0.945,
+      0.35
+    ],
+    [
+      0.952,
+      0.795
+    ],
+    [
+      0.039,
+      0.795
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-GB",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#8a8c84",
+      "alphaCap": "#cbc8bc",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#b9b5a8",
+      "accentCap": "#6a6a6a"
+    }
+  },
+  "notes": "Commodore SX-64 keyboard with the top cover removed, so the key PCB with its green strip and the screws show round the keys; UK legends (pound sign on the key before Clr/Home, Pi key, Restore, Run Stop, Commodore key at bottom left, four function keys at the right): the C64 layout with a fixed shape (catalog:commodore-64 is the 66-key C64 layout, which fits the key set, but the SX-64 here has a different arrangement of the right column, so not claimed): ref null, size other, standard none. Case frame grey-beige, caps light beige-grey with dark legends; the function keys are darker (accent grey). Seen from above on a grey desk with a cable at the top right. The quad follows the case frame (the cover is off, so the frame outline is the case). Profile null; build null: the PCB shows but no switch mechanism is visible. Caps on an exposed PCB: floating.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

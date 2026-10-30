@@ -1,0 +1,40 @@
+{
+  "id": "dell-sk-8115",
+  "corners": [
+    [
+      0.06,
+      0.31
+    ],
+    [
+      0.971,
+      0.306
+    ],
+    [
+      0.985,
+      0.649
+    ],
+    [
+      0.052,
+      0.661
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "en-GB",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1b1c",
+      "alphaCap": "#262626",
+      "alphaLegend": "#cfcfcb",
+      "modifierCap": "#262626",
+      "accentCap": null
+    }
+  },
+  "notes": "Dell SK-8115, UK ISO (pound sign on 3, euro on 4, tall Enter), 105 keys: qmk:fullsize_iso. Black case and caps with pale grey legends (the exposure is dim and warm, so the caps read brownish). Raised back section round the DELL logo and a small front bump under the space bar are not covered exactly by the quad (main body only). Keys in a recessed deck: framed. Rubber-dome membrane and oem profile are cues (not seen). Cable with ferrite core is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

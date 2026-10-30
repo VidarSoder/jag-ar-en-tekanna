@@ -1,0 +1,40 @@
+{
+  "id": "apple-m0110-top",
+  "corners": [
+    [
+      0.045,
+      0.063
+    ],
+    [
+      0.951,
+      0.063
+    ],
+    [
+      0.975,
+      0.86
+    ],
+    [
+      0.029,
+      0.86
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#cbc6a9",
+      "alphaCap": "#8f8b6d",
+      "alphaLegend": "#1e1e1c",
+      "modifierCap": "#8f8b6d",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple M0110 (1984), the original Macintosh keyboard: 58 keys in five rows (60 percent form), no function row, no numpad, no arrows; Option, Cmd, space, Enter, Option in the bottom row, so ref null (qmk:60_ansi is not key for key) but size 60. ANSI shapes, US legends. Yellowed beige case, darker olive-brown caps (all caps one colour), black legends. No F row, so the back is the number-row side. Alps switches in the real board; mx-plate-pcb is the builder fallback for Alps, not seen. Profile oem is the nearest name (look only). Keys sit in a recessed opening of a large case: framed. Photo has a green-yellow cast.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

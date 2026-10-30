@@ -1,8 +1,22 @@
-# Training: data for the keyboard reader and builder
+# Training: the keyboard reader, and its data
 
-Nothing is trained here yet. This folder gathers what training will need: openly licensed
-3D models of keycaps, keyboard cases and whole keyboards, and materials to render them with.
-They serve three purposes:
+The reader (`reader/`) looks at a photo and says which keyboard it is in keyboard/1 terms (layout,
+legends' language, cap profile, build, colours) and where it lies (mask, the case top's corners);
+`reader/read-photo.py` turns that into a description and builds it. It learns from synthetic
+photos (`synth/`): seeded keyboard/1 descriptions built by the same builder the page uses, drawn
+on desks in headless Chrome with exact masks and labels. The gold set (`eval/gold/`) is only
+scored, never trained on.
+
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --start 1000 --count 500
+    node keyboard-from-photo/training/synth/make-synth.mjs --views 3
+    keyboard-from-photo/training/synth/make-many.sh 1000 8000          # both, in chunks
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/train-reader.py --name r1 --steps 40000 [--input 384] [--extra keyboard-from-photo/training/data/meshes]
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/read-photo.py r1 <photo>
+
+Run training and rendering through `time-tracking/bin/timelog run`.
+
+This folder also gathers openly licensed 3D models of keycaps, keyboard cases and whole keyboards,
+and materials to render them with. They serve three purposes:
 
 1. **Keycap geometry**: profiles and rows `description/keycap-profiles.json` has no numbers for,
    and ISO Enter caps, as references for the builder and for printable Nordic keycaps
@@ -16,11 +30,40 @@ They serve three purposes:
 ```
 training/
 ├── README.md          this map
+├── synth/             the synthetic photos
+│   ├── describe.py    seeded keyboard/1 descriptions (layout, language, colourway, case, profile, build, wear)
+│   │                  built to static GLBs (case, switches, caps) with the reader's labels and the case top's corners
+│   ├── render.html    the page headless Chrome draws in; scene.js: desk or background photo, room light, a hard
+│   │                  light and its shadow, things on the desk, a phone-like camera; the exact mask; corners projected
+│   ├── make-synth.mjs drives Chrome over the built boards: photos/, masks/, scenes.jsonl
+│   ├── make-many.sh   describe + draw in chunks, so the GLBs never pile up
+│   ├── mesh-boards.py the branded Sketchfab models judged good, as boards for make-synth.mjs --meshes (mask and,
+│   │                  where known, size only: which side is a mesh's back is not known)
+│   └── vendor/three@0.169.0/  three.js (MIT) and the loaders render.html uses
+├── reader/            the reader
+│   ├── vocab.py       the names it reads (append only: a trained model depends on the order)
+│   ├── model.py       MobileNetV3 encoder, a decoder for the mask and corner heat maps, heads for names and colours
+│   ├── train-reader.py  training on the synthetic photos, scored on held-out boards and the gold masks
+│   ├── read-photo.py  a photo -> reading -> keyboard/1 description -> model.glb
+│   └── serve-reading.py  the same for the page on this machine (localhost:4822): one's own photos read and built
+│                      until the builder runs in the browser; launch.json "seetangent-reading"
+├── runs/<name>/       a training run: metrics.json, model.pt (best), model-last.pt, readings/
 ├── sources/
-│   └── models3d.json  every downloaded 3D model and material: source, page, credit, licence, what it is
-│                      (profile and rows, ISO Enter, layout), files with sizes and sha256, purposes;
-│                      plus the models looked at and rejected, with the reason
+│   ├── backgrounds.json, scenery.json  the background photos, table surfaces and room panoramas behind the synthetic
+│   │                  boards (copied from mug-from-photo's sets, each with its source, licence and credit)
+│   ├── models3d.json  every downloaded 3D model and material: source, page, credit, licence, what it is
+│   │                  (profile and rows, ISO Enter, layout), files with sizes and sha256, purposes;
+│   │                  plus the models looked at and rejected, with the reason
+│   ├── branded-models.md  the owner's list of 160 branded keyboards on Sketchfab (brand, model, licence, author)
+│   └── sketchfab-keyboards.json  that list looked up: each model's uid, page, author, licence, Objaverse 1.0 path,
+│                      file, size, sha256, faces, the Commons photo's licence, status (fetched, not in Objaverse,
+│                      skipped and why) and what the model is like (whole board? keys separate? legends? scale,
+│                      up axis). The GLBs are NOT in data/: they live on the MacBook Pro's SSD, in
+│                      /Volumes/SSD/seetangent/models3d/sketchfab/ (fetched from Objaverse 1.0 on Hugging Face)
 └── data/              git-ignored: the downloaded files themselves, never committed
+    ├── synth/         boards/ (descriptions and labels), glb/ (until drawn), photos/, masks/, scenes.jsonl
+    ├── meshes/        boards.json, photos/, masks/, scenes.jsonl: the branded models drawn (files/ links to them)
+    ├── scenery/       backgrounds/, tables/, rooms/ (see sources/)
     └── models3d/
         ├── github/<model-id>/     files kept at their path in the source repository (pinned commit)
         └── polyhaven/<slug>/      glTF models, 2k texture maps and 2k HDRIs from api.polyhaven.com

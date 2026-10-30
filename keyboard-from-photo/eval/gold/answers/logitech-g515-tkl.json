@@ -1,0 +1,40 @@
+{
+  "id": "logitech-g515-tkl",
+  "corners": [
+    [
+      0.05,
+      0.1241
+    ],
+    [
+      0.9453,
+      0.1251
+    ],
+    [
+      0.9724,
+      0.8738
+    ],
+    [
+      0.0255,
+      0.8738
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "low-profile",
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#34353a",
+      "alphaCap": "#2c2c2e",
+      "alphaLegend": "#7a7a7c",
+      "modifierCap": "#2c2c2e",
+      "accentCap": null
+    }
+  },
+  "notes": "Logitech G515 Lightspeed TKL: 87-key ANSI (long left shift, one-row Enter, backslash above it, inverted-T arrows), low-profile keys, legends unlit and mostly unreadable in this dim shot, but the readable ones (ESC, F-keys, PRNT, HOME, END, CTRL, Z, B N M, W K) are English, so en-US. A bar above the F-row carries three mode buttons (Lightspeed, Bluetooth, USB) and status LEDs, and the case is wider at the front: left edge x 96 at the back to 49 at the front, right 1815 to 1867 (perspective from a phone held close). Corners read on zoomed crops, the left edge of the case at the back sits clear of a dark object (the mat or box) on the left. Build is null: Logitech's low-profile GL switches are not MX-compatible and the vocab has no name for them. Caps stand proud of a flat plate with a raised bar at the back only: floating. One cap colour (dark grey), legends dim grey print (estimated: dark plastic reads lighter on a bright scene); case a slightly lighter dark grey.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

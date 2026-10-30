@@ -1,0 +1,40 @@
+{
+  "id": "sweex-computer-keyboard-winschoten-2023-01",
+  "corners": [
+    [
+      0.21,
+      0.3
+    ],
+    [
+      0.888,
+      0.312
+    ],
+    [
+      0.921,
+      0.755
+    ],
+    [
+      0.182,
+      0.785
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1b1d",
+      "alphaCap": "#242528",
+      "alphaLegend": "#eeeeee",
+      "modifierCap": "#242528",
+      "accentCap": null
+    }
+  },
+  "notes": "Sweex multimedia keyboard (the logo and a row of media and Office-application keys on the back, a scroll wheel at the left end), US ANSI legends, full size with numpad; many extra keys, so qmk:fullsize_ansi is the closest, not key for key. Black wave-shaped case, black caps, white legends; the silver media buttons are case parts, not caps. The case is a wave (back edge arches over the media panel, front edge dips at the middle), so the quad is the envelope and the corners are approximate by about 0.03. Slightly rotated on a pink-grey cloth; the USB cable lies across the top and is not part of the board. Rubber-dome membrane and oem profile are cues (not seen). Keys in a raised case: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

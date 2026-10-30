@@ -1,0 +1,40 @@
+{
+  "id": "corsair-vengeance-k65-desk",
+  "corners": [
+    [
+      0.141,
+      0.476
+    ],
+    [
+      0.855,
+      0.466
+    ],
+    [
+      0.985,
+      0.9
+    ],
+    [
+      0.012,
+      0.9
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#8c8f93",
+      "alphaCap": "#25283a",
+      "alphaLegend": "#e8e8ea",
+      "modifierCap": "#454a5a",
+      "accentCap": "#8a8c90"
+    }
+  },
+  "notes": "Corsair Vengeance K65 tenkeyless (87 keys, ANSI, US legends) with a brushed grey aluminium top plate, seen from the front at a low angle in front of a curved monitor. Caps are dark navy-black with white legends; the WASD keys are lighter grey in this photo (accent, lit by the desk), as are the arrow keys, so accentCap is the grey; modifier caps are a slightly lighter navy than the alphas. Quad is the top plate: back at the CORSAIR badge edge, front edge on the plate (the vertical front face below it is excluded). The plate has no raised rim, caps stand proud: floating. Cherry MX-type switches are the product (not seen); oem profile is a look. Blue light on the right comes from a crystal lamp, not the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

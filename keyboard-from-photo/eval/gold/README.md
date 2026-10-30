@@ -14,6 +14,10 @@ eval/gold/
 ├── teacher/              the teacher's raw masks (BiRefNet-lite), before fixes
 ├── masks/                the gold silhouettes (white = keyboard), after fixes, checked by eye
 ├── teacher-corners.json  suggested top-face corners per photo, a start for `corners`, never gold by itself
+├── named-coverage.json   every board the goal names (tier 1, tier 2, Apple designs) -> the gold ids that show it, or `missing` with what was searched where and when
+├── answers/<id>.json     what the reader is scored on, read off the photo by eye (below)
+├── check-answers.py      checks the answers against the format and the reader's names; counts what is left
+├── add-entry.py          adds or changes one entry under a lock: every change to gold.json goes through it
 ├── make-masks.py         teacher masks, the recorded fixes, suggested corners
 ├── review-sheet.py       photos with mask outline and corners, many per page; --grid for reading positions
 ├── make-gallery.py       the gold gallery (Swedish): every entry with mask, corners, licence, status
@@ -43,6 +47,42 @@ eval/gold/
 Answers are added as they are checked: `corners` (one quad per keyboard in the photo, left to
 right, each back-left, back-right, front-right, front-left, as shares of width and height) and the
 keyboard's `keyboard/1` description (../../description/) with its provenance and `checks`.
+
+## The answers: what the reader is scored on
+
+`answers/<id>.json`, one per photo, read off the photo by eye (zoomed) and checked:
+
+```json
+{
+  "id": "the gold id",
+  "corners": [[0.1, 0.2], [0.9, 0.21], [0.92, 0.8], [0.08, 0.79]],
+  "reading": {
+    "ref": "qmk:tkl_iso | catalog:... | null",
+    "language": "sv-SE | null", "standard": "ansi | iso | none", "size": "100 | tkl | 75 | 65 | 60 | 40 | other",
+    "profile": "oem | cherry | sa | dsa | xda | kat | mt3 | low-profile | chiclet | null",
+    "build": "mx-plate-pcb | rubber-dome-membrane | scissor-membrane | null",
+    "exposure": "framed | floating", "split": "unibody | split",
+    "colours": {"case": "#rrggbb", "alphaCap": "#rrggbb", "alphaLegend": "#rrggbb", "modifierCap": "#rrggbb", "accentCap": "#rrggbb | null"}
+  },
+  "notes": "what is uncertain, and why a field is null",
+  "review": "date: read and checked by eye (who)"
+}
+```
+
+- `corners`: the case's **top face**, back-left, back-right, front-right, front-left (the back is
+  where the F-row is, wherever it lies in the photo), as shares of the photo's width and height;
+  where the face has rounded corners, where its straight edges meet. Seen at an angle, the front
+  corners are on the top edge of the front side, not its bottom. `measuring/corners.py` (the mask
+  outline's corners) is a start, not the answer. One quad per photo; with two boards, the main one
+  (the one `covers` names) and a note.
+- `reading`: the names in `training/reader/vocab.py`. `ref` is the layout the board is (or is
+  closest to, key for key: a 104/105-key board is `fullsize`, an 87/88-key `tkl`), null when none
+  in the vocab fits (an Apple layout, a vintage terminal); `language` from the printed legends
+  (null if they cannot be read or are not one of the six); `profile` and `build` as they look
+  (`chiclet` + `scissor-membrane` for laptop-style keys; null when unsure); colours are the
+  plastic's own colour (albedo), not the lit pixel: dark plastic reads lighter and bluer in a
+  photo, light plastic darker; `accentCap` only when some caps are in an accent colour.
+- A field the photo cannot answer is null, with the reason in `notes`; never guessed.
 
 ## Making an entry
 

@@ -1,0 +1,40 @@
+{
+  "id": "magic-keyboard-numpad-zhuyin",
+  "corners": [
+    [
+      0.024,
+      0.1154
+    ],
+    [
+      0.9786,
+      0.1252
+    ],
+    [
+      0.988,
+      0.9463
+    ],
+    [
+      0.0141,
+      0.9431
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6d6d3",
+      "alphaCap": "#eeeeee",
+      "alphaLegend": "#58585c",
+      "modifierCap": "#eeeeee",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Magic Keyboard with Numeric Keypad (A1843), ANSI shapes (long one-row Return, 2.25u left shift), Latin plus Zhuyin (bopomofo) and Cangjie radicals on each cap, so language is null (Traditional Chinese is not one of the six). 109 keys (F13-F19, a six-key fn/delete/page block, inverted-T arrows, numpad) so size 100, but ref is null: Apple's extended layout is not key for key the qmk fullsize (it has no right-hand modifiers beyond command/option/control and a different nav block). Silver case, white caps, grey legends, as in the Apple reference. Corners are where the straight edges of the rounded case meet, read on zoomed crops, within 2 px of the mask outline. Build is the known scissor-membrane of this class (not visible).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

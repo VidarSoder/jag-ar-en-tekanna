@@ -1,0 +1,737 @@
+{
+ "about": "Every board the goal names (docs/goal.md: tier 1, tier 2, Apple designs; ErgoDox from the study) -> the gold ids that show it. status: gold (at least one photo), partial (a close relative only, see note), missing (nothing usable found: the owner is asked for a photo of their own, nothing is dropped). Ids are in gold.json (keyboards or wide); some are waiting for their mask. Made by hand from gold.json; not regenerated.",
+ "made": "2026-10-30",
+ "accepted_licences": "CC0, public domain, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA (never ND, never shop or press photos)",
+ "boards": [
+  {
+   "tier": "1",
+   "board": "Keychron Q1",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "Commons has no Q1 file; Flickr tag keychronq1 gave 3 photos, none under an accepted licence. Keychron boards in gold: K2, K8, Q6."
+  },
+  {
+   "tier": "1",
+   "board": "Keychron K2",
+   "status": "gold",
+   "gold": [
+    "keychron-k2-top",
+    "keychron-k2-angled"
+   ]
+  },
+  {
+   "tier": "1",
+   "board": "Keychron Q6",
+   "status": "gold",
+   "gold": [
+    "keychron-q6-wrist-rest"
+   ]
+  },
+  {
+   "tier": "1",
+   "board": "Keychron Q5",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no Commons file, no CC Flickr photo found"
+  },
+  {
+   "tier": "1",
+   "board": "Keychron K8",
+   "status": "gold",
+   "gold": [
+    "keychron-k8-grey-wood",
+    "keychron-k8-lavender-desk"
+   ]
+  },
+  {
+   "tier": "1",
+   "board": "Keychron V1",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "Commons has only an audio file and a trade-show booth photo of Keychron products (Tokyo Game Show 2025, CC BY 4.0), not a V1 on its own"
+  },
+  {
+   "tier": "1",
+   "board": "Glorious GMMK Pro",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "Flickr tag gmmkpro: 20 recent photos, none under an accepted licence; Commons: none"
+  },
+  {
+   "tier": "1",
+   "board": "Glorious GMMK 3",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "1",
+   "board": "Logitech G915",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "Commons has Logitech G Pro TKL, G512 X, G515 TKL and G910 but no G915"
+  },
+  {
+   "tier": "1",
+   "board": "Logitech G915 TKL",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "Commons has Logitech G515 TKL (CC BY-SA 4.0, TaurusEmerald) which is a different model; not used"
+  },
+  {
+   "tier": "1",
+   "board": "Wooting 60HE",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no Commons file; Flickr tag wooting: none under an accepted licence"
+  },
+  {
+   "tier": "1",
+   "board": "Wooting 80HE",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "same as Wooting 60HE"
+  },
+  {
+   "tier": "1",
+   "board": "ASUS ROG Azoth",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "1",
+   "board": "Meletrix Zoom75",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "Flickr tag zoom75: 20 recent photos, none under an accepted licence"
+  },
+  {
+   "tier": "1",
+   "board": "MonsGeek M1",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "1",
+   "board": "Qwertykeys Neo65",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "1",
+   "board": "Qwertykeys Neo75",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Filco Majestouch",
+   "status": "gold",
+   "gold": [
+    "filco-majestouch-105-top"
+   ],
+   "note": "two more Filco photos (a TKL with Korean legends, a TKL under a shelf) were made and removed: the case touches the frame, or a shelf hides the back rows"
+  },
+  {
+   "tier": "2",
+   "board": "HHKB",
+   "status": "gold",
+   "gold": [
+    "hhkb-first-gen",
+    "hhkb-pro-2-angled",
+    "hhkb-pro2-easel",
+    "hhkb-pro-jp-kana",
+    "hhkb-pro2-dark-desk",
+    "hhkb-pro2-white-table",
+    "hhkb-lite2-mac-white",
+    "hhkb-pro2-display-blue",
+    "hhkb-pro2-wood-desk",
+    "hhkb-pro-white-alphas-black",
+    "leopold-fc660c-and-hhkb"
+   ],
+   "note": "some of these are waiting for their mask (see gold.json review lines)"
+  },
+  {
+   "tier": "2",
+   "board": "Ducky Shine",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "a Shine 4 on wood was made and removed (case cut off at the right edge). Whole-board candidates exist on Commons, not made yet: Ducky Shine 4 backlit on white (Sinchen.Lin, CC BY 2.0, 700 x 465)."
+  },
+  {
+   "tier": "2",
+   "board": "Ducky One 2",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Ducky One 3",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "DZ60",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Varmilo VA87",
+   "status": "gold",
+   "gold": [
+    "varmilo-va87m-green"
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Varmilo minilo",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Glorious GMMK 1/2",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "Flickr: two phone-and-keyboard photos tagged gmmk (steevithak, CC BY-SA 2.0), the board is not whole in frame"
+  },
+  {
+   "tier": "2",
+   "board": "Cooler Master CK/SK",
+   "status": "partial",
+   "gold": [
+    "cooler-master-quickfire-ultimate"
+   ],
+   "note": "the photo is a CM Storm QuickFire Ultimate, not a CK or SK model; no CK/SK photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Logitech G815",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Logitech MX Keys",
+   "status": "gold",
+   "gold": [
+    "logitech-mx-keys-top"
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Logitech MX Mechanical",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Planck",
+   "status": "gold",
+   "gold": [
+    "planck-ez-cyan",
+    "planck-rev5-sa-keycaps"
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "IBM Model M",
+   "status": "gold",
+   "gold": [
+    "ibm-model-m-german",
+    "ibm-model-m-uk",
+    "unicomp-spacesaver-104"
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "KBD67",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "KBD75",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Keychron Q2",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Keychron Q3",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Keychron K3",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "Flickr tag keychronk3 gave no CC photo"
+  },
+  {
+   "tier": "2",
+   "board": "Corsair K70",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "Commons has Corsair K60 and K65 only; a Corsair K65 is in the wide photo razer-blackwidow-and-corsair-k65 (not scored, outside the mask)"
+  },
+  {
+   "tier": "2",
+   "board": "Anne Pro 2",
+   "status": "gold",
+   "gold": [
+    "atreus-and-anne-pro-2"
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Tofu60",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Tofu65",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Cherry G80",
+   "status": "gold",
+   "gold": [
+    "cherry-g80-german",
+    "cherry-g80-us"
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Zoom65",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Zoom98",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Razer BlackWidow",
+   "status": "gold",
+   "gold": [
+    "razer-blackwidow-chroma-box",
+    "razer-blackwidow-and-corsair-k65"
+   ],
+   "note": "the Chroma on its box, and an Ultimate out of its box (wide photo with a Corsair K65 below, K65 not scored)"
+  },
+  {
+   "tier": "2",
+   "board": "Razer Huntsman",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Kinesis Advantage",
+   "status": "gold",
+   "gold": [
+    "kinesis-advantage-kb500",
+    "kinesis-advantage-360"
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Qwertykeys QK65",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Qwertykeys QK75",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Qwertykeys QK80",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "SteelSeries Apex Pro",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "Commons has Apex 5 (CC0) only"
+  },
+  {
+   "tier": "2",
+   "board": "ASUS ROG Strix Scope",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Lofree Flow",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "Commons has Lofree 4-Seasons (a different, typewriter-style model); not used"
+  },
+  {
+   "tier": "2",
+   "board": "Corne",
+   "status": "gold",
+   "gold": [
+    "corne-split-oled-wood"
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Epomaker TH80",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "Flickr has Epomaker x Leobog Hi75 (CC BY-NC, kndynt2099), a different model; not used"
+  },
+  {
+   "tier": "2",
+   "board": "ZSA Moonlander",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "Commons 'Moonlander' hits are guitars and lunar landers; no keyboard"
+  },
+  {
+   "tier": "2",
+   "board": "ZSA Voyager",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Lily58",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "Wobkey Crush80",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "no photo found"
+  },
+  {
+   "tier": "2",
+   "board": "ErgoDox",
+   "status": "gold",
+   "gold": [
+    "ergodox-wood"
+   ],
+   "note": "in the study, not in goal.md's lists"
+  },
+  {
+   "tier": "apple",
+   "board": "Apple II (1977)",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "Commons has many Apple II photos, but the monitor sits on the case in each; not made yet. Candidates: Apple Museum Prague Apple II (CC0), Rama & Musee Bolo series (CC BY-SA 2.0 fr)."
+  },
+  {
+   "tier": "apple",
+   "board": "Apple II Plus",
+   "status": "gold",
+   "gold": [
+    "apple-ii-plus-bilby"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "Apple IIe",
+   "status": "gold",
+   "gold": [
+    "apple-iie-bilby",
+    "apple-iie-platinum-bilby"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "Apple IIc",
+   "status": "gold",
+   "gold": [
+    "apple-iic-plus-top"
+   ],
+   "note": "the photo is an IIc Plus; a plain IIc top view is missing"
+  },
+  {
+   "tier": "apple",
+   "board": "Macintosh keyboard M0110 (1984)",
+   "status": "gold",
+   "gold": [
+    "apple-m0110-top"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "Macintosh Plus keyboard M0110A",
+   "status": "gold",
+   "gold": [
+    "macintosh-plus-keyboard"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "Apple Keyboard M0116 (ADB)",
+   "status": "gold",
+   "gold": [
+    "apple-keyboard-m0116"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "Apple Extended Keyboard M0115",
+   "status": "gold",
+   "gold": [
+    "apple-extended-keyboard"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "Apple Extended Keyboard II",
+   "status": "gold",
+   "gold": [
+    "apple-extended-keyboard-ii"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "Apple Adjustable Keyboard",
+   "status": "gold",
+   "gold": [
+    "apple-adjustable-keyboard"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "Apple Keyboard II",
+   "status": "gold",
+   "gold": [
+    "apple-keyboard-ii-blue",
+    "apple-keyboard-ii-mitsumi"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "AppleDesign Keyboard",
+   "status": "gold",
+   "gold": [
+    "appledesign-keyboard-nmb"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "Apple Pro Keyboard",
+   "status": "gold",
+   "gold": [
+    "apple-pro-keyboard"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "Apple USB Keyboard (iMac G3)",
+   "status": "gold",
+   "gold": [
+    "imac-g3-keyboard",
+    "imac-g3-keyboard-italian"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "Apple Keyboard A1048",
+   "status": "gold",
+   "gold": [
+    "apple-keyboard-a1048"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "Apple Keyboard aluminium (2007)",
+   "status": "gold",
+   "gold": [
+    "apple-keyboard-aluminium-numpad",
+    "apple-wireless-keyboard-2007"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "Apple Wireless Keyboard (ISO, Swedish and others)",
+   "status": "gold",
+   "gold": [
+    "apple-wireless-keyboard-german",
+    "apple-wireless-keyboard-korean",
+    "apple-wireless-keyboard-checked-cloth",
+    "apple-wireless-keyboard-swedish"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "Magic Keyboard (2015 and later)",
+   "status": "gold",
+   "gold": [
+    "magic-keyboard-us",
+    "magic-keyboard-uk",
+    "magic-keyboard-arabic",
+    "magic-keyboard-numpad-zhuyin",
+    "magic-keyboard-touch-id-swiss",
+    "magic-keyboard-touch-id-numpad-black",
+    "magic-keyboard-imac-green"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "Lisa keyboard",
+   "status": "gold",
+   "gold": [
+    "lisa-2-museum"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "PowerBook (1990s)",
+   "status": "gold",
+   "gold": [
+    "powerbook-180c",
+    "powerbook-g3-pismo",
+    "powerbook-g4-and-macbook-air"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "iBook",
+   "status": "missing",
+   "gold": [],
+   "searched": "searched 2026-10-29 and 2026-10-30: Wikimedia Commons (search by model name, and a walk through 1,845 keyboard-related categories, about 99,000 file names); Openverse (model-name queries, licence filter by, by-sa, by-nc, by-nc-sa, cc0, pdm; flaky at times); Flickr (tag feeds, the 20 most recent photos per tag, licence read on each photo page; Flickr search page is script-only). No openly licensed photo of this model that shows the whole board was found. Ask the owner for a photo of their own board.",
+   "note": "an iBook G4 deck photo (Commons, public domain) was made and removed: the deck's front edge runs out of the frame. iBook G3 clamshell: Commons has no photo with the keyboard whole."
+  },
+  {
+   "tier": "apple",
+   "board": "MacBook, white and black (2006)",
+   "status": "gold",
+   "gold": [
+    "macbook-white-2006",
+    "macbook-black-2006"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "MacBook Air",
+   "status": "gold",
+   "gold": [
+    "macbook-air-11-table",
+    "powerbook-g4-and-macbook-air"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "MacBook 12-inch (2015)",
+   "status": "gold",
+   "gold": [
+    "macbook-12-gold"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "MacBook Pro",
+   "status": "gold",
+   "gold": [
+    "macbook-pro-thai"
+   ]
+  },
+  {
+   "tier": "apple",
+   "board": "iPad keyboards (Magic Keyboard, Smart Keyboard)",
+   "status": "gold",
+   "gold": [
+    "magic-keyboard-ipad-pro",
+    "ipad-magic-keyboard-store"
+   ]
+  }
+ ]
+}

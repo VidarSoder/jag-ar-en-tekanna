@@ -1,0 +1,40 @@
+{
+  "id": "magic-keyboard-touch-id-numpad-black",
+  "corners": [
+    [
+      0.1448,
+      0.2389
+    ],
+    [
+      0.95,
+      0.5
+    ],
+    [
+      0.9427,
+      0.8269
+    ],
+    [
+      0.0276,
+      0.4426
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d4d4d1",
+      "alphaCap": "#1c1c1e",
+      "alphaLegend": "#c8c8c8",
+      "modifierCap": "#1c1c1e",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Magic Keyboard with Touch ID and Numeric Keypad, black keys on a silver case, Japanese (JIS) legends with kana, so language is null; the tall Return and short right shift make iso the nearest standard. 109 keys (F13-F19, six-key block with the Touch ID key, inverted-T arrows, numpad), size 100, ref null (Apple's extended layout is not key for key the qmk fullsize). Seen at a steep angle on a wooden desk, back edge along the F-row at the upper left, front edge below; the mask-derived corners failed, so corners were set by eye on zoomed crops (front corners at the top edge of the front side; the case corners are strongly rounded, so the corners are virtual). Legends read light grey on black. Build is the known scissor-membrane of this class (not visible).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

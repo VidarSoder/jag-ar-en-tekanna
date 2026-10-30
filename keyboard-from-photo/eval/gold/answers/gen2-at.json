@@ -1,0 +1,40 @@
+{
+  "id": "gen2-at",
+  "corners": [
+    [
+      0.111,
+      0.264
+    ],
+    [
+      0.881,
+      0.287
+    ],
+    [
+      0.943,
+      0.738
+    ],
+    [
+      0.048,
+      0.734
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d8d8d4",
+      "alphaCap": "#dcdcd8",
+      "alphaLegend": "#1e1e1e",
+      "modifierCap": "#bcbcb9",
+      "accentCap": null
+    }
+  },
+  "notes": "NMB Gen 2 AT keyboard (84 keys): F1-F10 in two columns at the left, the main block with ANSI shapes (2.25u Enter, Caps Lock at the Ctrl position, Ctrl above Shift) and a numeric block at the right merged with Esc, Num Lock, Scroll Lock and Sys Req. That is the IBM AT layout, not in the vocab: ref null, size other (an 84-key board with a numpad; not a 104-key fullsize). US legends. Off-white case with the three lock lights top right; caps in two tones, light alphas and slightly darker modifier and keypad keys; black legends. Viewed from the front at an angle: the quad uses the top face (the front slab and the sloping left and right sides are excluded). Profile oem is the nearest name (look only). Build null: mechanism not visible (it is a membrane-or-switch board I cannot tell apart). Keys in a recessed deck: framed. The coiled cable at the back is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

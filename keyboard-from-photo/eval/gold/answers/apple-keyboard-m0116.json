@@ -1,0 +1,40 @@
+{
+  "id": "apple-keyboard-m0116",
+  "corners": [
+    [
+      0.032,
+      0.084
+    ],
+    [
+      0.968,
+      0.084
+    ],
+    [
+      0.968,
+      0.895
+    ],
+    [
+      0.032,
+      0.895
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#dedfd9",
+      "alphaCap": "#dcddd8",
+      "alphaLegend": "#3e3f3c",
+      "modifierCap": "#dcddd8",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Keyboard M0116 (ADB, 1987): US legends, built-in numpad, L-shaped Return with backslash and tilde moved to the bottom row, caps lock at the bottom left, no function row (the power key sits at the top), so ref null and standard none (neither ANSI nor ISO). No F row, so the back is taken as the power-key side. Alps switches in the real board; mx-plate-pcb is the builder fallback for Alps, not seen. Profile oem is the nearest name (look only). Keys in recessed deck openings: framed. Photo is a bright studio shot; plastic is a light platinum grey.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

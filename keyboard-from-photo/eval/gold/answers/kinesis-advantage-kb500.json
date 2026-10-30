@@ -1,0 +1,40 @@
+{
+  "id": "kinesis-advantage-kb500",
+  "corners": [
+    [
+      0.06,
+      0.212
+    ],
+    [
+      0.932,
+      0.23
+    ],
+    [
+      0.905,
+      0.758
+    ],
+    [
+      0.098,
+      0.752
+    ]
+  ],
+  "reading": {
+    "ref": "kle:preset/Kinesis%20Advantage",
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1d1e20",
+      "alphaCap": "#1a1b1d",
+      "alphaLegend": "#e8e8e4",
+      "modifierCap": "#1a1b1d",
+      "accentCap": "#2a4fb8"
+    }
+  },
+  "notes": "Kinesis Advantage KB500 (MPC/USB): one black case with two key wells, F-key row above each well, a thumb cluster for each hand between the wells, and worn palm pads (so unibody, though contoured). The key layout is the Advantage layout; the products list has it as the KLE preset Kinesis Advantage (Advantage2), used as the closest ref (same key positions, not verified key for key). Back is the F-row side (top of the photo). The case top edge is a sloping rim at the back, so the back corners are on the silhouette of that rim; the right-hand side leans a little. Keys are in deep wells: framed. Black caps with white legends; the home-row and side keys are blue, one accent colour. Language en-US from the legends. Profile oem is the nearest name for the concave caps (look only); the Cherry MX-type switch is product knowledge, not seen.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

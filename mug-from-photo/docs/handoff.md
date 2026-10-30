@@ -1,4 +1,4 @@
-# Handoff: where the work stands (2026-10-29, night)
+# Handoff: where the work stands (2026-10-30, morning)
 
 For whoever picks this up next (person or AI). Read `CLAUDE.md` (hard rules: token ledger,
 Swedish UI, no layout shift, folder structure, time log, the about page stays true) first.
@@ -30,6 +30,98 @@ with the right shape, handle and colours. In order:
 6. **Look at the error reports** (`reporting/download.mjs`) often: every failure is a test case.
 7. **Gallery**: shares are kept (`galleri/` in KV); a gallery page comes after the owner has
    looked through them.
+
+## Morning of 2026-10-30: the night's results on the RTX 5070 (nothing shipped)
+
+Three runs, all through the whole app (`/Users/vidar/seekopp-night/trials/<run>-scores.txt`):
+v21-huge (256 px, 300,000 steps from v17hL-saucers), v22-shade (320 px, from v21-huge, 100,000
+steps, --shade 0.3, double handle weight, scenes from 90000), v23-final (320 px, from v22-shade,
+100,000 steps at 0.0003, with the strong-reflection scenes 100000-107999). Averages of late steps
+by `training/average-steps.py`.
+
+| set | shipped v5-occlude | v21-huge | v22-shade | v23-final | v23-final average |
+|---|---|---|---|---|---|
+| main | 94.7 | 94.5 | 94.1 | 94.9 | 95.4 |
+| YCB | 94.1 | 93.9 | 90.1 | 88.2 (15/16) | 92.5 |
+| wide | 67.2 (20/25) | 69.8 | 78.7 (22/25) | 80.7 (22/25) | 73.5 |
+| band | 93.1 | 90.6 (24/25) | 93.6 | 94.1 | 95.2 |
+| extra | 42.8 (15/23) | 55.4 | 61.5 (19/23) | 50.0 | 60.1 |
+| refuse | 14/29 | 16/29 | 16/29 | 14/29 | 12/29 |
+| measured base/rim | 0.064 | 0.028 | 0.081 | 0.105 | 0.187 |
+
+- **None passes the ship rule** (better on average, no set > 1 point worse, no photo stops reading):
+  YCB stays 1.6-6 points down for every 320 px model and the averages; v21-huge loses a band photo.
+  The large models win clearly on wide (+3 to +14) and extra (+8 to +19).
+- **YCB:** the glass turntable's mirror image of the cup is taken for cup (ycb-n1-000/180/315 with
+  v21-huge step 90,000). The strong-reflection scenes (from 100000) did not cure it in v23.
+- **Handle (held-out synthetic, the page's two passes, handles at least 6 % of the cup):** v21-huge
+  90.3 % (median 92.9 %), v23-final at 320 px 89.7 % (median 93.8 %). 320 px and double weight did
+  not move it; the misses are a tail of bad cases. Next: a handle loss that weighs its edges
+  (boundary), real-photo handle labels (none today: the handle is learnt from synthetic scenes
+  only), or a third, handle-only crop pass.
+- **The M3 ran out of memory near 00:30** (swap 38 of 38.4 GB): its render of 90000-99999 stopped
+  at 6,651 scenes; the keyboard session moved its heavy jobs to the Pro.
+
+## Night of 2026-10-29/30: a friend's RTX 5070 (seekopp-gpu)
+
+- **The machine:** Michael's Windows PC (Ryzen 5 7600, 31 GB, RTX 5070 12 GB), Ubuntu 24.04 in WSL2
+  (15 GB) on our own tailnet as `seekopp-gpu`, user `vidar`, ssh with both Macs' keys. Data in
+  `~/seemugg-gpu/mug-from-photo` (sent from the M3 by `training/gpu-box/send.sh`, 3.1 GB),
+  venv `~/seemugg-gpu/venv` (torch 2.14.1+cu130). 0.03-0.05 s a step: 12x the MacBook Pro.
+- **New in train-cutout.py:** `--amp` (bfloat16 on CUDA), `--data-on-host`, `--resample-every`
+  (a new synthetic sample every N steps, so long runs see all 74,000), an in-place loader (peak
+  8.1 GB, was 14.7), `--shade` (hard side light; mask kept).
+- **v21-huge:** 300,000 steps from v17hL-saucers, final labels, resample every 10,000, kept steps every
+  10,000. Started 21:32, about 7 min per 10,000 steps. Training-side gold: 96.7-96.9 % as the page
+  reads, band 91-93.7 %. Through the whole app (step 30,000): real photos 95.5 % (= shipped), band
+  91.9 %, YCB 96.0 %, but plain studio photos 85.7 %, one turned away.
+- **Why plain photos lose:** the large cut-outs drop a cup's own shaded parts (mustard-tall's handle
+  underside in shadow, diner-dark's base); the gold masks are right. Plus the 2 % fit gate
+  (pink-floral: shipped 1.997 %, large 2.6 %). Hence v22-shade: from v21-huge, 100,000 steps,
+  `--shade 0.3`, queued by `/Users/vidar/seekopp-night/gpu-queue.sh`.
+- **Watching and scoring (M3):** `/Users/vidar/seekopp-night/watch-gpu.sh <run>` (errors, restarts,
+  silence, progress), `score-gpu.sh <run> <every> <avg from>` -> `trials/<run>-scores.txt` (main,
+  ycb, wide, band, refuse, measured, examples; at the end the best, the average of the late steps,
+  and the shipped model).
+
+## Evening of 2026-10-29: the long run (v20-long) on fully reviewed labels
+
+- **Labels:** every teacher label was looked at by Claude Sonnet reviewers, three passes:
+  suspects A/B, all on one outline, then every accepted mask cropped to the cup
+  (`review-candidates.py --zoom`). -> `training/labels-teachers-final.jsonl`: 3,493 accepted,
+  969 rejected (mostly MugData photos that were not cups), 131 masks replaced by the model's
+  outline (most often the drink or foam left out of the label).
+- **Photo-like synthetic scenes** (scene.js from seed 70000: Poly Haven tables and rooms, room
+  light): M3 seeds 70000-74429 (stopped after two renderer hangs; the rest is being rendered),
+  Pro 82000-89999.
+- **v20-long** on the Pro from 18:12 (`~/seemugg/night-queue11.sh`): V3-Large from v17hL-saucers,
+  30,000 steps at about 0.43 s/step, page-like crops, handles and openings, a checkpoint every
+  2,500 steps in `runs/v20-long/steps/`. Expected done about 22:00-22:30.
+- **Scoring:** the M3 waits for it (`/Users/vidar/seekopp-night/score-v20.sh`): exports the best
+  and every step as trials and runs gold main/ycb/wide, band, measured and the examples gate
+  against the shipped v5-occlude. Ship one only if it beats v5-occlude everywhere.
+- The MobileNetV4 cut-outs (v19ho4 at 256 and 320) lost clearly (main 84.9 % and 88.4 %).
+- **Why the large cut-outs lose points through the page (found on v20-long's steps):** not the
+  cut-out (the masks are as good or better, with handle and opening) and not the reader's use of
+  the handle or opening outputs (`run-gold.mjs --no-handle-output / --no-opening-output` change
+  nothing). It is the reader's gate `MAX_FIT_RMS = 0.02` (`photo-reader.js`): a few cups sit right
+  at it (white-signature: shipped 1.98 %, step 7,500 2.1 % -> turned away; diner-dark at step
+  2,500: 3.7 %, its base ragged in the shadow). With the gate at 0.03 the shipped model's scores
+  do not change at all, and step 7,500 goes from main 90.4 / wide 72.3 / band 89.5 % to
+  93.8 / 76.6 / 93.4 % (all main and band photos read). Not changed yet: nothing measures what a
+  looser gate lets through. **The refusal set** (`eval/gold/gold.json` `refuse`, 29 Commons photos
+  of teapots, bowls, vases, jugs, jars, bottles, plates, cups from straight above; `run-gold.mjs
+  --set refuse`) says no: at 2 % the shipped model refuses 14/29 and step 7,500 19/29; at 2.5 %
+  13 and 15, at 3 % 13 and 14. The gate stays at 2 %. The reader's refusals are weak either way
+  (half the teapots and bowls read as cups): a learned "is this one cup from the side" check is
+  worth more than any gate. (The 969 rejected training labels were not used: the v20 line's
+  earlier runs trained on them when they were still accepted.)
+- **Ship rule (agreed 2026-10-29):** better on average across the sets, no set more than about 1
+  point worse, and no photo that reads today stops reading.
+- **Averaging:** `training/average-steps.py`; `/Users/vidar/seekopp-night/score-v20-avg.sh` averages
+  steps 20,000-30,000 and 15,000-30,000 after the steps are scored. Results:
+  `/Users/vidar/seekopp-night/trials/v20-scores.txt`.
+- **NVIDIA:** `training/gpu-box/` (setup, send from the Pro, train over ssh); training picks CUDA first.
 
 ## Afternoon of 2026-10-29: v17hL-saucers and v18hoL scored, neither ships
 

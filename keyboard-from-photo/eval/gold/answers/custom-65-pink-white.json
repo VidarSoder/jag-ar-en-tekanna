@@ -1,0 +1,40 @@
+{
+  "id": "custom-65-pink-white",
+  "corners": [
+    [
+      0.069,
+      0.105
+    ],
+    [
+      0.918,
+      0.105
+    ],
+    [
+      0.962,
+      0.924
+    ],
+    [
+      0.03,
+      0.924
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:65_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e8c4d4",
+      "alphaCap": "#e2e6ec",
+      "alphaLegend": "#f07cae",
+      "modifierCap": "#e06fa0",
+      "accentCap": null
+    }
+  },
+  "notes": "65 percent board with the arrow cluster and a Home/PgUp/PgDn/End column at the right (the QMK 65 percent is the closest layout; the bottom row here is Win, Alt, space, AltGr, Win, so not key for key). ANSI shapes (wide Return, 2.25u left shift), US legends in pink, heart/rose/portrait icon keys at the ends of the top row. Light blue-grey white alphas, pink modifiers, the case is a pale rose anodised aluminium. The case is a wedge seen from slightly above the front: the front edge is wider than the back; corners are on the top face. Profile cherry from the sculpted rows (look only); MX-type build is a cue, not seen. Caps sit inside a raised back rim and a thin bezel: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

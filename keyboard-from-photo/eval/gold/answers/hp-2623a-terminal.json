@@ -1,0 +1,40 @@
+{
+  "id": "hp-2623a-terminal",
+  "corners": [
+    [
+      0.05,
+      0.336
+    ],
+    [
+      0.941,
+      0.329
+    ],
+    [
+      0.935,
+      0.919
+    ],
+    [
+      0.056,
+      0.908
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#4a4540",
+      "alphaCap": "#5c5c5a",
+      "alphaLegend": "#e2e2dc",
+      "modifierCap": "#5c5c5a",
+      "accentCap": "#9a9588"
+    }
+  },
+  "notes": "HP 2623A graphics terminal keyboard (1970s-80s): ASCII legends, a main block with a nonstandard return and a long bar space, a separate keypad at the right, two soft-key rows (f1-f8 with AIDS, MODES, USER KEYS) and an edit cluster; no vocab layout fits: ref null, size other, standard none, language en-US from the legends. Dark grey-brown case, grey caps with off-white legends; the f1-f8 caps are a lighter beige (the accent). Profile oem is the nearest name for the dished caps (look only); build null: the mechanism is not visible. Keys sit in recessed groups: framed. Quad is the whole top face. Seen straight from above on a wooden floor, the coiled cable is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

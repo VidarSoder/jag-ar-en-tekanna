@@ -1,0 +1,40 @@
+{
+  "id": "thermaltake-meka-g1",
+  "corners": [
+    [
+      0.0214,
+      0.0794
+    ],
+    [
+      0.9703,
+      0.0794
+    ],
+    [
+      0.9682,
+      0.9098
+    ],
+    [
+      0.0229,
+      0.9098
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#f1f1f1",
+      "alphaCap": "#25262a",
+      "alphaLegend": "#e6e6e8",
+      "modifierCap": "#25262a",
+      "accentCap": "#d8202a"
+    }
+  },
+  "notes": "Thermaltake Meka G1: full-size 105-key ISO (tall L-shaped Enter, extra <> key beside the short left shift, AltGr) with German legends (Strg, Entf, Druck, Bild, ß, Ä Ö Ü: de-DE); qmk:fullsize_iso. A white case with black caps and a red Tt logo (the red is on the case, not a cap, so accentCap is the red of the Tt logo only as a judgement call; there are no accent keys). GOLD MASK PROBLEM: the mask stops at the key rows' bottom edge (y about 605) and misses the case's white front lip, which runs to y about 676, and its sides wobble outside the case at the left front; the mask should be re-made (the lip is white and bright, the teacher dropped it). The corners here are the white case's own edges read on zoomed crops. Build mx-plate-pcb is inferred (Meka G1 uses Cherry MX; not visible); caps stand proud of the flat white plate with no rim: floating. Profile oem: sculpted rows. The caps are black-grey with a satin top that reads grey in the lit photo; albedo near-black.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

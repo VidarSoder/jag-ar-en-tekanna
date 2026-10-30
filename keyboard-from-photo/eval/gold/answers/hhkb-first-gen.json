@@ -1,0 +1,40 @@
+{
+  "id": "hhkb-first-gen",
+  "corners": [
+    [
+      0.03,
+      0.058
+    ],
+    [
+      0.966,
+      0.035
+    ],
+    [
+      0.971,
+      0.879
+    ],
+    [
+      0.021,
+      0.914
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:60_hhkb",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#cfcdc3",
+      "alphaCap": "#d3d0c0",
+      "alphaLegend": "#3a3a3a",
+      "modifierCap": "#b8b7aa",
+      "accentCap": null
+    }
+  },
+  "notes": "Original PFU Happy Hacking Keyboard (Topre). Build is the builder nearest to Topre (rubber-dome-membrane, as in the HHKB Pro 2 reference), identified from the product, not seen. Profile oem is the nearest name for the Topre-style sculpted caps, uncertain. Layout is the HHKB layout (Del at backspace, Fn at right shift, Happy Hacking key at bottom right). Alphas cream, modifiers a greyer beige; legends dark grey.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

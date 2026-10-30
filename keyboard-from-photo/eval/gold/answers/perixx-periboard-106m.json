@@ -1,0 +1,40 @@
+{
+  "id": "perixx-periboard-106m",
+  "corners": [
+    [
+      0.03,
+      0.08
+    ],
+    [
+      0.975,
+      0.08
+    ],
+    [
+      0.978,
+      0.905
+    ],
+    [
+      0.027,
+      0.905
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d9d8d1",
+      "alphaCap": "#e6e6e2",
+      "alphaLegend": "#3a3a3c",
+      "modifierCap": "#8a8a8c",
+      "accentCap": null
+    }
+  },
+  "notes": "Perixx Periboard 106M, German QWERTZ ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild, Druck) in a retro two-tone style: light grey-white case, white alphas, mid grey modifier, function and keypad edge keys, dark legends. 105 keys with a lock-light strip at the top right: qmk:fullsize_iso. Keys in recessed groups: framed. Rubber-dome membrane and oem profile are cues (not seen). Straight top view on a wooden desk.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

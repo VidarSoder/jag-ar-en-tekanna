@@ -1,0 +1,40 @@
+{
+  "id": "dell-rt7d50-top",
+  "corners": [
+    [
+      0.052,
+      0.384
+    ],
+    [
+      0.916,
+      0.262
+    ],
+    [
+      0.96,
+      0.575
+    ],
+    [
+      0.072,
+      0.742
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "en-GB",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1d1d1f",
+      "alphaCap": "#262628",
+      "alphaLegend": "#d6d6d6",
+      "modifierCap": "#262628",
+      "accentCap": null
+    }
+  },
+  "notes": "Dell RT7D50, UK ISO (pound sign on 3, euro on 4, tall Enter), 105 keys: qmk:fullsize_iso. Black case and caps, lighter grey legends in this exposure. Board turned about 8 degrees clockwise on pale wood; corners are the main body (back edge along the F row, front edge along the bottom row), so the front bump under the space bar and the raised back section round the logo are not covered exactly. Keys in a recessed deck: framed. Rubber-dome membrane and oem profile are cues (not seen). Cable at the back is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

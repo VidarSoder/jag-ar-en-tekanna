@@ -1,0 +1,40 @@
+{
+  "id": "custom-60-white-case",
+  "corners": [
+    [
+      0.069,
+      0.19
+    ],
+    [
+      0.909,
+      0.193
+    ],
+    [
+      0.93,
+      0.866
+    ],
+    [
+      0.049,
+      0.862
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:60_hhkb",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#cacbcd",
+      "alphaCap": "#bcbfc0",
+      "alphaLegend": "#6b4e8c",
+      "modifierCap": "#4c5659",
+      "accentCap": null
+    }
+  },
+  "notes": "HHKB-form 60 percent board (Esc, 1-0, minus, equals, backslash, tilde on the top row; Backspace icon ending the Tab row; Shift 2.25u, short right shift and Fn; five-key bottom row with a recessed notch in the case at both ends): qmk:60_hhkb. US legends, purple on the light grey alphas, mint on the slate modifiers. Light grey alphas, dark slate modifiers. Silver aluminium case with a raised rim and a notch beside the bottom row: framed. Profile cherry from the sculpted rows (look only); MX-type build is a cue, not seen. Taken slightly from the front: front edge is wider than the back. The cloth pouch beneath is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

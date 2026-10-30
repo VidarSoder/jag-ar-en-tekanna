@@ -1,0 +1,40 @@
+{
+  "id": "fujitsu-siemens-kbpc-s2-d",
+  "corners": [
+    [
+      0.017,
+      0.225
+    ],
+    [
+      0.969,
+      0.222
+    ],
+    [
+      0.969,
+      0.826
+    ],
+    [
+      0.02,
+      0.826
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6d4cd",
+      "alphaCap": "#d8d8d4",
+      "alphaLegend": "#3b3b3b",
+      "modifierCap": "#cfcdc4",
+      "accentCap": null
+    }
+  },
+  "notes": "Fujitsu Siemens KBPC S2 D, German QWERTZ ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild), 105 keys: qmk:fullsize_iso. Light grey case and caps, dark grey legends, Fujitsu Siemens badge at the back left. Keys sit in recessed openings: framed. Rubber-dome membrane and oem profile are cues (not seen). The mask corner at the back edge was on the PS/2 cable, so the back edge is taken at the case edge instead. Straight top view on wood; the cables are not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

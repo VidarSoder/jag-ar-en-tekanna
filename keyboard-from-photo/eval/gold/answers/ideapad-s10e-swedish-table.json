@@ -1,0 +1,40 @@
+{
+  "id": "ideapad-s10e-swedish-table",
+  "corners": [
+    [
+      0.228,
+      0.56
+    ],
+    [
+      0.79,
+      0.56
+    ],
+    [
+      0.871,
+      0.958
+    ],
+    [
+      0.123,
+      0.975
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "sv-SE",
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#18181a",
+      "alphaCap": "#1c1c1e",
+      "alphaLegend": "#dcdcdc",
+      "modifierCap": "#1c1c1e",
+      "accentCap": null
+    }
+  },
+  "notes": "Lenovo IdeaPad S10e netbook, open on a wooden table, seen from the front: Swedish ISO keys (Aa Ae Oe, tall Enter) with glossy black caps, white legends and cyan Fn-layer legends. Quad is the base only (the hinge strip to the front edge, keyboard deck plus palm rest and touchpad); the screen is excluded, though the gold mask covers the whole machine. 10-inch netbook layout (no numpad, small F row): no vocab layout fits, ref null, size other. Black glossy case. Chiclet caps and scissor-membrane are cues for a netbook (not seen). Caps stand in a flat deck: floating. The base looks wider at the front because of the camera angle.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

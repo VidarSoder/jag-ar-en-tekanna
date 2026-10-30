@@ -1,0 +1,40 @@
+{
+  "id": "ibm-model-m2-swedish-finnish",
+  "corners": [
+    [
+      0.043,
+      0.117
+    ],
+    [
+      0.951,
+      0.114
+    ],
+    [
+      0.954,
+      0.84
+    ],
+    [
+      0.044,
+      0.854
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "sv-SE",
+    "standard": "iso",
+    "size": "100",
+    "profile": null,
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d0d1c9",
+      "alphaCap": "#d8d8d1",
+      "alphaLegend": "#383838",
+      "modifierCap": "#b4b5ab",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Model M2 for Sweden and Finland, ISO with Swedish legends (A-ring, A-umlaut, O-umlaut, section sign, currency sign on 4), 105 keys, lock-light panel and IBM badge at the top right: qmk:fullsize_iso. Light grey case, light caps, darker grey modifier caps; dark legends. The photo is dim with a green-grey cast, so colours are corrected towards a warm light grey. Keys sit in deep openings: framed. Profile null: the Model M caps have IBMs own dished shape, no name in the vocab. Rubber-dome membrane is the nearest the builder has to buckling springs on a membrane (identified from the product, not seen). Straight top view on wood.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

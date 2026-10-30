@@ -1,0 +1,40 @@
+{
+  "id": "ozone-strike-pro-top",
+  "corners": [
+    [
+      0.046,
+      0.24
+    ],
+    [
+      0.956,
+      0.238
+    ],
+    [
+      0.992,
+      0.77
+    ],
+    [
+      0.003,
+      0.764
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1b1d",
+      "alphaCap": "#1e1e20",
+      "alphaLegend": "#c8c8c8",
+      "modifierCap": "#1e1e20",
+      "accentCap": null
+    }
+  },
+  "notes": "Ozone Strike Pro full size (104 keys), ANSI shapes, Korean Hangul legends beside the Latin ones so language is null (Korean is not one of the six). All black with white legends, an Ozone logo panel top right and STRIKEPRO printed on the front wrist rest; the rest is built on (the quad includes it, to the front edge). Cherry MX-type switches are the product (not seen); oem profile is a look. Keys sit in a recessed deck: framed. Low resolution (640 px) on a white background; the cable at the back is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

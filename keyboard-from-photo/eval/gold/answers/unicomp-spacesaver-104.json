@@ -1,0 +1,40 @@
+{
+  "id": "unicomp-spacesaver-104",
+  "corners": [
+    [
+      0.038,
+      0.0305
+    ],
+    [
+      0.9557,
+      0.0464
+    ],
+    [
+      0.9896,
+      0.9549
+    ],
+    [
+      0.0104,
+      0.9549
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#cfcdc6",
+      "alphaCap": "#dddcd8",
+      "alphaLegend": "#222222",
+      "modifierCap": "#a8a59f",
+      "accentCap": null
+    }
+  },
+  "notes": "104-key US ANSI board (Unicomp Space Saver, IBM Model M lineage), two-tone: light grey alphas, darker grey modifiers/Esc/Enter/Backspace/Tab/Caps/Shift/nav keys; a status panel with blue indicators at the top right. The case is wider at the front than at the back and has a raised rear strip narrower than the body; corners are the body's side edges carried up to the top edge of that strip (the top edge is tilted a few pixels, 23 left to 35 right). Profile oem is the nearest name for the cylindrical IBM-style caps (the vocab has no name for it). Build is null: the mechanism is buckling spring, which the vocab does not name. Colours are grey in the photo, the true plastic is a warm light grey.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

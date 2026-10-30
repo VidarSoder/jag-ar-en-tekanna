@@ -1,0 +1,40 @@
+{
+  "id": "twn-logitech-wireless-keyboard-k520r-20150621",
+  "corners": [
+    [
+      0.045,
+      0.257
+    ],
+    [
+      0.955,
+      0.257
+    ],
+    [
+      0.955,
+      0.785
+    ],
+    [
+      0.045,
+      0.785
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1d1d1f",
+      "alphaCap": "#1b1b1d",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#1b1b1d",
+      "accentCap": null
+    }
+  },
+  "notes": "Logitech K520r wireless keyboard (Taiwan version): full size ANSI shapes with Zhuyin and Latin legends (language null: Zhuyin is not one of the six), a row of media keys above the F row, a clear window frame round the keys and a deep wrist rest in front (included in the quad). Black case and caps, white legends. qmk:fullsize_ansi is the closest layout (extra top row). Low-profile and rubber-dome membrane are cues (not seen). Keys in a raised frame: framed. Straight view from above on pale wood.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

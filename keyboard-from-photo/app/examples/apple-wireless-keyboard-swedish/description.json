@@ -1,0 +1,1055 @@
+{
+ "schema": "keyboard/1",
+ "id": "apple-wireless-keyboard-swedish",
+ "name": "Apple Wireless Keyboard (A1314), Swedish",
+ "form": {
+  "size": "other",
+  "arrangement": "row-stagger",
+  "split": "unibody",
+  "height": "chiclet",
+  "keyCount": 79
+ },
+ "layout": {
+  "standard": "iso",
+  "enter": "iso-narrow",
+  "leftShift": "iso",
+  "rightShift": "other",
+  "backspace": "other",
+  "bottomRow": "apple",
+  "functionRow": "half-height",
+  "arrows": "t-half-height-up-down",
+  "navCluster": "none",
+  "numpad": "none"
+ },
+ "keys": [
+  {
+   "x": -0.08,
+   "y": -0.12,
+   "w": 1.0357142857142858,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "esc",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 0.956,
+   "y": -0.12,
+   "w": 1.0357142857142858,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "☼",
+    "extra": [
+     "F1"
+    ],
+    "layout": "fkey-apple"
+   }
+  },
+  {
+   "x": 1.991,
+   "y": -0.12,
+   "w": 1.0357142857142858,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "☀",
+    "extra": [
+     "F2"
+    ],
+    "layout": "fkey-apple"
+   }
+  },
+  {
+   "x": 3.027,
+   "y": -0.12,
+   "w": 1.0357142857142858,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "▦",
+    "extra": [
+     "F3"
+    ],
+    "layout": "fkey-apple"
+   }
+  },
+  {
+   "x": 4.063,
+   "y": -0.12,
+   "w": 1.0357142857142858,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "▤",
+    "extra": [
+     "F4"
+    ],
+    "layout": "fkey-apple"
+   }
+  },
+  {
+   "x": 5.099,
+   "y": -0.12,
+   "w": 1.0357142857142858,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "extra": [
+     "F5"
+    ],
+    "layout": "fkey-apple"
+   }
+  },
+  {
+   "x": 6.134,
+   "y": -0.12,
+   "w": 1.0357142857142858,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "extra": [
+     "F6"
+    ],
+    "layout": "fkey-apple"
+   }
+  },
+  {
+   "x": 7.17,
+   "y": -0.12,
+   "w": 1.0357142857142858,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "⏪",
+    "extra": [
+     "F7"
+    ],
+    "layout": "fkey-apple"
+   }
+  },
+  {
+   "x": 8.206,
+   "y": -0.12,
+   "w": 1.0357142857142858,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "⏯",
+    "extra": [
+     "F8"
+    ],
+    "layout": "fkey-apple"
+   }
+  },
+  {
+   "x": 9.241,
+   "y": -0.12,
+   "w": 1.0357142857142858,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "⏩",
+    "extra": [
+     "F9"
+    ],
+    "layout": "fkey-apple"
+   }
+  },
+  {
+   "x": 10.277,
+   "y": -0.12,
+   "w": 1.0357142857142858,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "🔇",
+    "extra": [
+     "F10"
+    ],
+    "layout": "fkey-apple"
+   }
+  },
+  {
+   "x": 11.313,
+   "y": -0.12,
+   "w": 1.0357142857142858,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "🔉",
+    "extra": [
+     "F11"
+    ],
+    "layout": "fkey-apple"
+   }
+  },
+  {
+   "x": 12.349,
+   "y": -0.12,
+   "w": 1.0357142857142858,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "🔊",
+    "extra": [
+     "F12"
+    ],
+    "layout": "fkey-apple"
+   }
+  },
+  {
+   "x": 13.384,
+   "y": -0.12,
+   "w": 1.0357142857142858,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "⏏"
+   }
+  },
+  {
+   "x": -0.08,
+   "y": 0.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "§",
+    "shift": "°",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 0.92,
+   "y": 0.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "1",
+    "shift": "!",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 1.92,
+   "y": 0.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "2",
+    "shift": "\"",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 2.92,
+   "y": 0.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "3",
+    "shift": "#",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 3.92,
+   "y": 0.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "4",
+    "shift": "€",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 4.92,
+   "y": 0.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "5",
+    "shift": "%",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 5.92,
+   "y": 0.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "6",
+    "shift": "&",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 6.92,
+   "y": 0.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "7",
+    "shift": "/",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 7.92,
+   "y": 0.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "8",
+    "shift": "(",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 8.92,
+   "y": 0.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "9",
+    "shift": ")",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 9.92,
+   "y": 0.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "0",
+    "shift": "=",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 10.92,
+   "y": 0.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "+",
+    "shift": "?",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 11.92,
+   "y": 0.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "´",
+    "shift": "`",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 12.92,
+   "y": 0.5,
+   "w": 1.5,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "⟵",
+    "layout": "right-bottom"
+   }
+  },
+  {
+   "x": -0.08,
+   "y": 1.5,
+   "w": 1.5,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "⇥",
+    "layout": "left-bottom"
+   }
+  },
+  {
+   "x": 1.42,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Q"
+   }
+  },
+  {
+   "x": 2.42,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "W"
+   }
+  },
+  {
+   "x": 3.42,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "E"
+   }
+  },
+  {
+   "x": 4.42,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "R"
+   }
+  },
+  {
+   "x": 5.42,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "T"
+   }
+  },
+  {
+   "x": 6.42,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Y"
+   }
+  },
+  {
+   "x": 7.42,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "U"
+   }
+  },
+  {
+   "x": 8.42,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "I"
+   }
+  },
+  {
+   "x": 9.42,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "O"
+   }
+  },
+  {
+   "x": 10.42,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "P"
+   }
+  },
+  {
+   "x": 11.42,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Å"
+   }
+  },
+  {
+   "x": 12.42,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "¨",
+    "shift": "^",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 13.42,
+   "y": 1.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "↩",
+    "layout": "right-bottom"
+   },
+   "x2": 0.25,
+   "y2": 1.0,
+   "w2": 0.75,
+   "h2": 1.0
+  },
+  {
+   "x": -0.08,
+   "y": 2.5,
+   "w": 1.75,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "⇪",
+    "layout": "left-bottom"
+   }
+  },
+  {
+   "x": 1.67,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "A"
+   }
+  },
+  {
+   "x": 2.67,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "S"
+   }
+  },
+  {
+   "x": 3.67,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "D"
+   }
+  },
+  {
+   "x": 4.67,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "F"
+   }
+  },
+  {
+   "x": 5.67,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "G"
+   }
+  },
+  {
+   "x": 6.67,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "H"
+   }
+  },
+  {
+   "x": 7.67,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "J"
+   }
+  },
+  {
+   "x": 8.67,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "K"
+   }
+  },
+  {
+   "x": 9.67,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "L"
+   }
+  },
+  {
+   "x": 10.67,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Ö"
+   }
+  },
+  {
+   "x": 11.67,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Ä"
+   }
+  },
+  {
+   "x": 12.67,
+   "y": 2.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "'",
+    "shift": "*",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": -0.08,
+   "y": 3.5,
+   "w": 1.25,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "⇧",
+    "layout": "left-bottom"
+   }
+  },
+  {
+   "x": 1.17,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "<",
+    "shift": ">",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 2.17,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "Z"
+   }
+  },
+  {
+   "x": 3.17,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "X"
+   }
+  },
+  {
+   "x": 4.17,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "C"
+   }
+  },
+  {
+   "x": 5.17,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "V"
+   }
+  },
+  {
+   "x": 6.17,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "B"
+   }
+  },
+  {
+   "x": 7.17,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "N"
+   }
+  },
+  {
+   "x": 8.17,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "M"
+   }
+  },
+  {
+   "x": 9.17,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": ",",
+    "shift": ";",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 10.17,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": ".",
+    "shift": ":",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 11.17,
+   "y": 3.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "-",
+    "shift": "_",
+    "layout": "stack"
+   }
+  },
+  {
+   "x": 12.17,
+   "y": 3.5,
+   "w": 2.25,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "⇧",
+    "layout": "right-bottom"
+   }
+  },
+  {
+   "x": -0.08,
+   "y": 4.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "fn",
+    "layout": "left-bottom"
+   }
+  },
+  {
+   "x": 0.92,
+   "y": 4.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "ctrl",
+    "extra": [
+     "^"
+    ],
+    "layout": "apple-mod"
+   }
+  },
+  {
+   "x": 1.92,
+   "y": 4.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "alt",
+    "extra": [
+     "⌥"
+    ],
+    "layout": "apple-mod"
+   }
+  },
+  {
+   "x": 2.92,
+   "y": 4.5,
+   "w": 1.25,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "cmd",
+    "extra": [
+     "⌘"
+    ],
+    "layout": "apple-mod"
+   }
+  },
+  {
+   "x": 4.17,
+   "y": 4.5,
+   "w": 5.0,
+   "h": 1.0,
+   "profileRow": "uniform"
+  },
+  {
+   "x": 9.17,
+   "y": 4.5,
+   "w": 1.25,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "cmd",
+    "extra": [
+     "⌘"
+    ],
+    "layout": "apple-mod"
+   }
+  },
+  {
+   "x": 10.42,
+   "y": 4.5,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "alt",
+    "extra": [
+     "⌥"
+    ],
+    "layout": "apple-mod"
+   }
+  },
+  {
+   "x": 11.52,
+   "y": 4.52,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "◀",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 12.52,
+   "y": 4.52,
+   "w": 1.0,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "▲",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 13.52,
+   "y": 4.52,
+   "w": 1.0,
+   "h": 1.0,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "▶",
+    "layout": "small"
+   }
+  },
+  {
+   "x": 12.42,
+   "y": 5.0,
+   "w": 1.0,
+   "h": 0.5,
+   "profileRow": "uniform",
+   "legend": {
+    "main": "▼",
+    "layout": "small"
+   }
+  }
+ ],
+ "keycaps": {
+  "profile": "chiclet",
+  "sculpt": "uniform",
+  "dish": "flat",
+  "material": "abs",
+  "legends": {
+   "language": "sv-SE",
+   "os": "mac",
+   "method": "unknown",
+   "placement": "centered"
+  },
+  "colourway": {
+   "alpha": {
+    "cap": "#f1f1ef",
+    "legend": "#5c5c5c"
+   }
+  },
+  "profileGeometry": {
+   "basis": "approximation",
+   "note": "Flat chiclet caps in a frame (Apple style), drawn by eye.",
+   "dishDepthMm": 0.0,
+   "bottomMm": {
+    "w": 15.6,
+    "d": 15.6
+   },
+   "topMm": {
+    "w": 15.2,
+    "d": 15.2
+   },
+   "rows": {
+    "uniform": {
+     "heightMm": 2.2,
+     "topTiltDeg": 0
+    }
+   }
+  }
+ },
+ "internals": {
+  "mechanism": "scissor",
+  "resolution": {
+   "step": "cues",
+   "build": "scissor-membrane",
+   "note": "Chiclet caps in an aluminium frame: Apple's Wireless Keyboard (A1314) has scissor keys over a membrane (assumed, not seen)."
+  }
+ },
+ "case": {
+  "material": "aluminium",
+  "finish": "anodised",
+  "keyExposure": "floating",
+  "outline": "rounded-rectangle",
+  "sideProfile": "tube-back",
+  "cornerRadiusMm": 6.0,
+  "heightMm": {
+   "front": 5.0,
+   "back": 18.0
+  },
+  "colour": "#d9d9d6",
+  "footprintMm": {
+   "width": 322.7,
+   "depth": 131.4
+  },
+  "bezelMm": {
+   "left": 21.3,
+   "top": 17.51,
+   "right": 23.24,
+   "bottom": 6.42
+  },
+  "keySinkMm": 0.0
+ },
+ "provenanceDefault": {
+  "source": "measured",
+  "by": "claude",
+  "ref": "eval/gold/photos/apple-wireless-keyboard-swedish.jpg",
+  "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+ },
+ "provenance": {
+  "/keycaps/profile": {
+   "source": "seen",
+   "confidence": 0.9,
+   "by": "claude",
+   "note": "Flat chiclet caps; drawn with the builder's approximate chiclet shape (no sourced numbers)."
+  },
+  "/case/sideProfile": {
+   "source": "seen",
+   "confidence": 0.95,
+   "by": "claude",
+   "note": "The battery tube along the back; the builder draws a wedge to the tube's height."
+  },
+  "/keycaps/legends/language": {
+   "source": "seen",
+   "confidence": 0.9,
+   "by": "claude",
+   "note": "Å, Ö, Ä on their own keys, § top left: Swedish."
+  },
+  "/case/heightMm": {
+   "source": "assumed",
+   "confidence": 0.4,
+   "by": "claude",
+   "note": "Kept, not fitted: from 56 degrees off vertical the silhouette trades the case's heights against its extent (a fit gave 33 mm in front, 4 mm at the back, the wrong way round). Thin in front, the tube at the back, until a spec or a side photo gives them."
+  },
+  "/case/colour": {
+   "source": "seen",
+   "by": "claude",
+   "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+  },
+  "/keycaps/colourway": {
+   "source": "seen",
+   "by": "claude",
+   "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+  },
+  "/case/bezelMm": {
+   "source": "measured",
+   "by": "claude",
+   "note": "The case's outline (gold mask corners) round the fitted key grid."
+  },
+  "/case/keySinkMm": {
+   "source": "inferred",
+   "by": "claude",
+   "note": "Read off the photo by eye (layout.json describe.keySinkMm)."
+  }
+ },
+ "notes": "Read off the photo by Claude, 2026-10-29: Apple Wireless Keyboard (aluminium, 2009-2015, A1314) with Swedish legends, a studio packshot from a steep angle with the board turned about 60 degrees (Esc at the top, the battery tube down the right). Half-height F-row with esc and eject, § ° on the first key, Å Ö Ä, a narrow ISO Enter (1 u above, 0.75 u below), a short left Shift with < >, fn ctrl alt cmd, a 5 u space bar, half-height up and down arrows between full-size left and right. Legends on the far keys are read from what shows; the near ones are clear."
+}

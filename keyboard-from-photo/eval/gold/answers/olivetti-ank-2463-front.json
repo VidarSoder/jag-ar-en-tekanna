@@ -1,0 +1,40 @@
+{
+  "id": "olivetti-ank-2463-front",
+  "corners": [
+    [
+      0.049,
+      0.068
+    ],
+    [
+      0.954,
+      0.068
+    ],
+    [
+      0.954,
+      0.955
+    ],
+    [
+      0.049,
+      0.955
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "iso",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#a9aaa0",
+      "alphaCap": "#b8bcc0",
+      "alphaLegend": "#2a5aa0",
+      "modifierCap": "#a9aaa0",
+      "accentCap": null
+    }
+  },
+  "notes": "Olivetti ANK 2463 (Olivetti Personal Computer Keyboard 1): grey case with a dark blue-green top panel carrying the olivetti name and marker lines, a left block of ten function keys in two columns, the main block in ISO shape (tall Enter, short left shift) with Italian legends (accented vowels: e, o, a, u grave keys), a numeric block at the right: about 86 keys, not a vocab layout. Language null (Italian is not one of the six). Light grey caps with blue legends. Case is a mid grey-green. Profile oem is a look; build null: not visible. Keys in recessed groups: framed. Straight top view on wood; the cable at the top right is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

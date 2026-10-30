@@ -1,0 +1,40 @@
+{
+  "id": "logitech-g810-white-bg",
+  "corners": [
+    [
+      0.049,
+      0.532
+    ],
+    [
+      0.789,
+      0.252
+    ],
+    [
+      0.988,
+      0.485
+    ],
+    [
+      0.175,
+      0.899
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#18191b",
+      "alphaCap": "#1e1f22",
+      "alphaLegend": "#b050d8",
+      "modifierCap": "#1e1f22",
+      "accentCap": null
+    }
+  },
+  "notes": "Logitech G810 Orion Spectrum, full size with a numpad (104 keys), ANSI, per-key RGB backlight (purple/pink in this photo), seen at about 30 degrees from the front-left, with the F row along the upper-left to upper-right edge. Language null: the legends are lit and cannot be read well at 800 px width. Quad follows the case top from the logo corner at the back-left to the numpad end at the right; the front corners are on the top edge of the front side. Black matte case and black caps; the legend colour is the light colour (purple) as seen, the printed colour is not readable. Caps stand proud of a flat plate with only a thin rim: floating. Cherry-type Romer-G switches in the product, so mx-plate-pcb is only an assumed build (not seen). Photo is low resolution (800 px).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

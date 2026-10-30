@@ -1,5 +1,5 @@
 {
- "about": "Gold mugs: openly licensed photos, each with a verified silhouette mask (masks/) and the handle side. Masks start from a teacher model (make-masks.py) and are checked by eye; fixes are listed per photo. The wide set (`wide`, eval/run-gold.mjs --set wide) covers what the main set lacks: other shapes, materials, handles and views, scored apart so the main set's history stays comparable.",
+ "about": "Gold mugs: openly licensed photos, each with a verified silhouette mask (masks/) and the handle side. Masks start from a teacher model (make-masks.py) and are checked by eye; fixes are listed per photo. The wide set (`wide`, eval/run-gold.mjs --set wide) covers what the main set lacks: other shapes, materials, handles and views, scored apart so the main set's history stays comparable. The refusal set (`refuse`, --set refuse, 2026-10-29) holds photos the reader should turn away: things that are not one cup seen from the side (teapots, bowls, vases, jugs, jars, bottles, plates, cups from straight above), fetched from Wikimedia Commons, never in any training list; it shows what a looser reader gate lets through. The extra set (`extra`, --set extra, 2026-10-29) is 23 more cups (Wikimedia Commons, none in any training list): glass, footed and gilt cups, saucers, a hand, views part way from above, shade and bokeh; scored apart so the main set's history stays comparable.",
  "removed": {
   "faience-right": "glass: no opaque outline",
   "green-diner": "bottom cut off by the frame",
@@ -695,6 +695,693 @@
    "credit": "Collection of Auckland Museum Tāmaki Paenga Hira, W3108",
    "fixes": [],
    "review": "2026-10-29: mask checked against the photo on review sheets (Claude); handle checked"
+  }
+ ],
+ "refuse": [
+  {
+   "id": "refuse-teapot-1",
+   "photo": "photos/refuse-teapot-1.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "teapot",
+   "source": "https://commons.wikimedia.org/wiki/File:Teapot_2010_G1.jpg",
+   "license": "Public domain",
+   "credit": "George Chernilevsky",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-teapot-4",
+   "photo": "photos/refuse-teapot-4.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "silver teapot-kettle",
+   "source": "https://commons.wikimedia.org/wiki/File:Silver_Teapot_Whiting_Manufacturing_Co.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Whiting Manufacturing Co.",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-teapot-5",
+   "photo": "photos/refuse-teapot-5.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "teapot",
+   "source": "https://commons.wikimedia.org/wiki/File:Teapot_MET_DP207945.jpg",
+   "license": "CC0",
+   "credit": "American Pottery Manufacturing Company",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-teapot-6",
+   "photo": "photos/refuse-teapot-6.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "teapot",
+   "source": "https://commons.wikimedia.org/wiki/File:Teapot_MET_DP-13600-002.jpg",
+   "license": "CC0",
+   "credit": "Creator:Earls of Plymouth",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-ceramic-bowl-1",
+   "photo": "photos/refuse-ceramic-bowl-1.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "bowl from the side",
+   "source": "https://commons.wikimedia.org/wiki/File:Light_green_ceramic_bowl_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "W.carter",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-ceramic-bowl-2",
+   "photo": "photos/refuse-ceramic-bowl-2.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "bowl from above",
+   "source": "https://commons.wikimedia.org/wiki/File:Bowl_(Brooklyn_Museum_86.227.18).jpg",
+   "license": "CC BY 4.0",
+   "credit": "anonymous",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-ceramic-bowl-3",
+   "photo": "photos/refuse-ceramic-bowl-3.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "bowl at an angle",
+   "source": "https://commons.wikimedia.org/wiki/File:Ceramic_bowl.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "author not named on Commons (see source)",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-ceramic-bowl-4",
+   "photo": "photos/refuse-ceramic-bowl-4.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "bowl from above",
+   "source": "https://commons.wikimedia.org/wiki/File:Light_green_ceramic_bowl_3.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "W.carter",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-ceramic-bowl-5",
+   "photo": "photos/refuse-ceramic-bowl-5.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "bowl from above",
+   "source": "https://commons.wikimedia.org/wiki/File:Light_green_ceramic_bowl_2.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "W.carter",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-flower-vase-ceramic-1",
+   "photo": "photos/refuse-flower-vase-ceramic-1.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "vase",
+   "source": "https://commons.wikimedia.org/wiki/File:Flower_Vase.jpg",
+   "license": "CC0",
+   "credit": "Adbh266",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-flower-vase-ceramic-4",
+   "photo": "photos/refuse-flower-vase-ceramic-4.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "vase with two handles",
+   "source": "https://commons.wikimedia.org/wiki/File:Ceramic_vase_with_uranium_glaze.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Łukasz Karolewski",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-flower-vase-ceramic-5",
+   "photo": "photos/refuse-flower-vase-ceramic-5.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "vase",
+   "source": "https://commons.wikimedia.org/wiki/File:Vase_%C3%A0_fleurs.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Lionel Allorge",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-water-jug-2",
+   "photo": "photos/refuse-water-jug-2.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "silver jug with a spout",
+   "source": "https://commons.wikimedia.org/wiki/File:A_Victorian_%27Komai%27_solid_silver_water_jug_by_Christopher_Dresser,_c.1880.jpg",
+   "license": "CC BY 4.0",
+   "credit": "Pushkin's // Pushkin Antiques",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-water-jug-3",
+   "photo": "photos/refuse-water-jug-3.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "ornate flask",
+   "source": "https://commons.wikimedia.org/wiki/File:Water_jug_in_the_Indian_Museum,_Kolkata.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Xopolino",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-water-jug-4",
+   "photo": "photos/refuse-water-jug-4.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "jug with a spout",
+   "source": "https://commons.wikimedia.org/wiki/File:Toast_Water_Jug,_c.1850_(4).jpg",
+   "license": "CC BY 4.0",
+   "credit": "Random-Treasure",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-glass-jar-food-2",
+   "photo": "photos/refuse-glass-jar-food-2.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "glass jar",
+   "source": "https://commons.wikimedia.org/wiki/File:Mason_Jar_with_Screw_Top.JPG",
+   "license": "CC BY 3.0",
+   "credit": "Dwight Burdette",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-glass-jar-food-4",
+   "photo": "photos/refuse-glass-jar-food-4.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "glass jar with a cloth lid",
+   "source": "https://commons.wikimedia.org/wiki/File:Monarch_Finer_Foods_mason_jar.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Eric Polk",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-wine-bottle-3",
+   "photo": "photos/refuse-wine-bottle-3.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "two bottles",
+   "source": "https://commons.wikimedia.org/wiki/File:Wine_Bottle_MET_62455.jpg",
+   "license": "CC0",
+   "credit": "author not named on Commons (see source)",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-dinner-plate-1",
+   "photo": "photos/refuse-dinner-plate-1.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "cake on a plate",
+   "source": "https://commons.wikimedia.org/wiki/File:Piece_of_chocolate_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg",
+   "license": "CC0",
+   "credit": "Daria Yakovleva (minor edits: Subsidiary account)",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-dinner-plate-2",
+   "photo": "photos/refuse-dinner-plate-2.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "limes on a plate",
+   "source": "https://commons.wikimedia.org/wiki/File:13-09-01-kochtreffen-wien-RalfR-02.jpg",
+   "license": "CC BY 3.0",
+   "credit": "Ralf Roletschek",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-dinner-plate-3",
+   "photo": "photos/refuse-dinner-plate-3.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "plate",
+   "source": "https://commons.wikimedia.org/wiki/File:Dinner_Plate_MET_DT3778.jpg",
+   "license": "CC0",
+   "credit": "Dihl et Guérhard porcelain factory",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-coffee-cup-from-above-1",
+   "photo": "photos/refuse-coffee-cup-from-above-1.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "cup from straight above",
+   "source": "https://commons.wikimedia.org/wiki/File:Coffee_cup_seen_from_above.jpg",
+   "license": "CC0",
+   "credit": "www.Pixel.la Free Stock Photos",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-coffee-cup-from-above-2",
+   "photo": "photos/refuse-coffee-cup-from-above-2.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "cup from straight above",
+   "source": "https://commons.wikimedia.org/wiki/File:Coffee_cup_on_coffee_beans.jpg",
+   "license": "CC0",
+   "credit": "Toni Cuenca",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-flower-pot-2",
+   "photo": "photos/refuse-flower-pot-2.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "flower pot with a tree",
+   "source": "https://commons.wikimedia.org/wiki/File:Flower_pot,_Secession_Hall.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Till Niermann",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-candle-jar-1",
+   "photo": "photos/refuse-candle-jar-1.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "candle jar",
+   "source": "https://commons.wikimedia.org/wiki/File:Candle_in_glass_cylinder_with_inscription_%22Double_Action_Reversible%22_and_split-coloured_face_with_arrows.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Pittigrilli",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-milk-jug-ceramic-1",
+   "photo": "photos/refuse-milk-jug-ceramic-1.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "jug with a spout",
+   "source": "https://commons.wikimedia.org/wiki/File:Jug,_milk_(AM_1966.243-4).jpg",
+   "license": "CC BY 4.0",
+   "credit": "author not named on Commons (see source)",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-milk-jug-ceramic-2",
+   "photo": "photos/refuse-milk-jug-ceramic-2.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "jug",
+   "source": "https://commons.wikimedia.org/wiki/File:K%C3%B6csog,_Ceramic_jug,_Bokal,_Boccale_from_Skorenovac_Laslovarga_(3).jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Laslovarga",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-milk-jug-ceramic-3",
+   "photo": "photos/refuse-milk-jug-ceramic-3.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "jug from the handle side",
+   "source": "https://commons.wikimedia.org/wiki/File:Jug,_milk_(AM_1966.243-2).jpg",
+   "license": "CC BY 4.0",
+   "credit": "author not named on Commons (see source)",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  },
+  {
+   "id": "refuse-cocktail-shaker-1",
+   "photo": "photos/refuse-cocktail-shaker-1.jpg",
+   "expect": "refuse",
+   "background": "real",
+   "handle": null,
+   "covers": "cocktail shaker in parts",
+   "source": "https://commons.wikimedia.org/wiki/File:Shaker_-_2.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Clément Bucco-Lechat",
+   "review": "2026-10-29: picked by eye from a contact sheet (Claude): one thing that is not a cup seen from the side"
+  }
+ ],
+ "extra": [
+  {
+   "id": "extra-tea-cup-3",
+   "photo": "photos/extra-tea-cup-3.jpg",
+   "background": "plain",
+   "handle": null,
+   "tags": [],
+   "covers": "blue glass cup on a foot",
+   "source": "https://commons.wikimedia.org/wiki/File:Hostmaster_Tea_Cup_-_Cobalt.JPG",
+   "license": "Public domain",
+   "credit": "Photo: Nomoreforme (talk) Work: New Martinsville Glass- specfic designer undetermined",
+   "fixes": [],
+   "review": "2026-10-30: mask checked on review sheets (Claude)"
+  },
+  {
+   "id": "extra-tea-cup-4",
+   "photo": "photos/extra-tea-cup-4.jpg",
+   "background": "plain",
+   "handle": null,
+   "tags": [],
+   "covers": "smoked-glass cup on its saucer",
+   "source": "https://commons.wikimedia.org/wiki/File:2023_Fili%C5%BCanka_do_herbaty.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Jacek Halicki",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-30: mask checked on review sheets (Claude); SAM 3's cup (the teacher took the saucer, spoon, bottle or stand too)"
+  },
+  {
+   "id": "extra-tea-cup-5",
+   "photo": "photos/extra-tea-cup-5.jpg",
+   "background": "real",
+   "handle": null,
+   "tags": [],
+   "covers": "teacup on a saucer beside a bottle",
+   "source": "https://commons.wikimedia.org/wiki/File:Hendrick%27s_Gin_1l_with_cup.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "H005",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-30: mask checked on review sheets (Claude); SAM 3's cup (the teacher took the saucer, spoon, bottle or stand too)"
+  },
+  {
+   "id": "extra-tea-cup-10",
+   "photo": "photos/extra-tea-cup-10.jpg",
+   "background": "real",
+   "handle": null,
+   "tags": [],
+   "covers": "cup on a saucer from part way above",
+   "source": "https://commons.wikimedia.org/wiki/File:Milk_Tea_5.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Gaurav Dhwaj Khadka",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-30: mask checked on review sheets (Claude); SAM 3's cup (the teacher took the saucer, spoon, bottle or stand too)"
+  },
+  {
+   "id": "extra-mug-on-table-3",
+   "photo": "photos/extra-mug-on-table-3.jpg",
+   "background": "real",
+   "handle": null,
+   "tags": [],
+   "covers": "dimpled glass beer mug, tilted",
+   "source": "https://commons.wikimedia.org/wiki/File:Glass_beer_mug_full.jpg",
+   "license": "CC BY 4.0",
+   "credit": "AxtImHause",
+   "fixes": [],
+   "review": "2026-10-30: mask checked on review sheets (Claude)"
+  },
+  {
+   "id": "extra-mug-on-table-4",
+   "photo": "photos/extra-mug-on-table-4.jpg",
+   "background": "real",
+   "handle": null,
+   "tags": [],
+   "covers": "dark mug with cream beside bottles",
+   "source": "https://commons.wikimedia.org/wiki/File:Personalized_let_it_snow_mug_on_a_table_with_liqueur_bottles_(15692206507).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Personal Creations",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-30: mask checked on review sheets (Claude); SAM 3's cup (the teacher took the saucer, spoon, bottle or stand too)"
+  },
+  {
+   "id": "extra-mug-on-table-7",
+   "photo": "photos/extra-mug-on-table-7.jpg",
+   "background": "real",
+   "handle": null,
+   "tags": [],
+   "covers": "teal mug on a table, shallow focus",
+   "source": "https://commons.wikimedia.org/wiki/File:Teapot_and_mug_on_table_(Unsplash).jpg",
+   "license": "CC0",
+   "credit": "Jorge Garcia jorgeblah",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-30: mask checked on review sheets (Claude); SAM 3's cup (the teacher took the saucer, spoon, bottle or stand too)"
+  },
+  {
+   "id": "extra-porcelain-cup-2",
+   "photo": "photos/extra-porcelain-cup-2.jpg",
+   "background": "plain",
+   "handle": null,
+   "tags": [],
+   "covers": "blue-and-white cup on black",
+   "source": "https://commons.wikimedia.org/wiki/File:Worcester_Porcelain_Factory_(British)_-_Cup_-_1919.189.a_-_Cleveland_Museum_of_Art.jpg",
+   "license": "CC0",
+   "credit": "author not named on Commons (see source)",
+   "fixes": [],
+   "review": "2026-10-30: mask checked on review sheets (Claude)"
+  },
+  {
+   "id": "extra-porcelain-cup-3",
+   "photo": "photos/extra-porcelain-cup-3.jpg",
+   "background": "plain",
+   "handle": null,
+   "tags": [],
+   "covers": "flared green cup on a stand",
+   "source": "https://commons.wikimedia.org/wiki/File:Tang_Sancai_Porcelain_Cup_01.jpg",
+   "license": "CC0",
+   "credit": "Gary Todd",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-30: mask checked on review sheets (Claude); SAM 3's cup (the teacher took the saucer, spoon, bottle or stand too)"
+  },
+  {
+   "id": "extra-porcelain-cup-8",
+   "photo": "photos/extra-porcelain-cup-8.jpg",
+   "background": "plain",
+   "handle": null,
+   "tags": [],
+   "covers": "footed gilt cup",
+   "source": "https://commons.wikimedia.org/wiki/File:Continental_footed_porcelain_cup,_Delaware_MET_DP274846.jpg",
+   "license": "CC0",
+   "credit": "Creator:Joseph S. Potter",
+   "fixes": [],
+   "review": "2026-10-30: mask checked on review sheets (Claude)"
+  },
+  {
+   "id": "extra-cup-of-coffee-1",
+   "photo": "photos/extra-cup-of-coffee-1.jpg",
+   "background": "real",
+   "handle": null,
+   "tags": [],
+   "covers": "black coffee in a cup on a saucer, from above-ish",
+   "source": "https://commons.wikimedia.org/wiki/File:A_small_cup_of_coffee.JPG",
+   "license": "CC BY-SA 2.0",
+   "credit": "Julius Schorzman",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-30: mask checked on review sheets (Claude); SAM 3's cup (the teacher took the saucer, spoon, bottle or stand too)"
+  },
+  {
+   "id": "extra-cup-of-coffee-7",
+   "photo": "photos/extra-cup-of-coffee-7.jpg",
+   "background": "real",
+   "handle": null,
+   "tags": [],
+   "covers": "cappuccino cup on a saucer, tilted",
+   "source": "https://commons.wikimedia.org/wiki/File:Cup_of_coffee_in_Caf%C3%A9_Butter_-_Prenzlauer_Berg,_Berlin.jpg",
+   "license": "CC0",
+   "credit": "Edward",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-30: mask checked on review sheets (Claude); SAM 3's cup (the teacher took the saucer, spoon, bottle or stand too)"
+  },
+  {
+   "id": "extra-cup-of-coffee-8",
+   "photo": "photos/extra-cup-of-coffee-8.jpg",
+   "background": "plain",
+   "handle": null,
+   "tags": [],
+   "covers": "blue glazed mug, white background",
+   "source": "https://commons.wikimedia.org/wiki/File:A_coffee_cup_hand_painted.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Pixloom",
+   "fixes": [],
+   "review": "2026-10-30: mask checked on review sheets (Claude)"
+  },
+  {
+   "id": "extra-cup-of-coffee-10",
+   "photo": "photos/extra-cup-of-coffee-10.jpg",
+   "background": "real",
+   "handle": null,
+   "tags": [],
+   "covers": "dimpled white cup on a saucer",
+   "source": "https://commons.wikimedia.org/wiki/File:A_cup_of_Turkish_coffee.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Leeturtle",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-30: mask checked on review sheets (Claude); SAM 3's cup (the teacher took the saucer, spoon, bottle or stand too)"
+  },
+  {
+   "id": "extra-cup-of-coffee-11",
+   "photo": "photos/extra-cup-of-coffee-11.jpg",
+   "background": "real",
+   "handle": null,
+   "tags": [],
+   "covers": "cappuccino with a saucer and biscuits",
+   "source": "https://commons.wikimedia.org/wiki/File:A_cup_of_coffee_in_Mohk.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Peachyeung316",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-30: mask checked on review sheets (Claude); SAM 3's cup (the teacher took the saucer, spoon, bottle or stand too)"
+  },
+  {
+   "id": "extra-espresso-cup-1",
+   "photo": "photos/extra-espresso-cup-1.jpg",
+   "background": "plain",
+   "handle": null,
+   "tags": [],
+   "covers": "grey mug on a saucer with a spoon",
+   "source": "https://commons.wikimedia.org/wiki/File:Gray_espresso_cup_with_amaretto.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Friedrich Haag",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-30: mask checked on review sheets (Claude): SAM 3's cup; the biscuit beside it on the saucer is cut out and not scored (ignore)",
+   "ignore": [
+    [
+     0.69,
+     0.6,
+     0.92,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "extra-espresso-cup-6",
+   "photo": "photos/extra-espresso-cup-6.jpg",
+   "background": "real",
+   "handle": null,
+   "tags": [],
+   "covers": "small cup under bokeh lights",
+   "source": "https://commons.wikimedia.org/wiki/File:20241223_tazza_di_bokeh_PD104669.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Paul Danese",
+   "fixes": [],
+   "review": "2026-10-30: mask checked on review sheets (Claude)"
+  },
+  {
+   "id": "extra-espresso-cup-8",
+   "photo": "photos/extra-espresso-cup-8.jpg",
+   "background": "real",
+   "handle": null,
+   "tags": [],
+   "covers": "white cup on a wavy saucer",
+   "source": "https://commons.wikimedia.org/wiki/File:Espresso_cup.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Balise42",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-30: mask checked on review sheets (Claude); SAM 3's cup (the teacher took the saucer, spoon, bottle or stand too)"
+  },
+  {
+   "id": "extra-mug-white-background-7",
+   "photo": "photos/extra-mug-white-background-7.jpg",
+   "background": "real",
+   "handle": null,
+   "tags": [],
+   "covers": "latte cup on a saucer on a wooden table",
+   "source": "https://commons.wikimedia.org/wiki/File:Fifteen_restaurant_flat_white_coffee_George_Street_Stroud_Gloucestershire_England_01.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Acabashi",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-30: mask checked on review sheets (Claude); SAM 3's cup (the teacher took the saucer, spoon, bottle or stand too)"
+  },
+  {
+   "id": "extra-handmade-mug-4",
+   "photo": "photos/extra-handmade-mug-4.jpg",
+   "background": "real",
+   "handle": null,
+   "tags": [],
+   "covers": "mug held in a hand",
+   "source": "https://commons.wikimedia.org/wiki/File:Clay_mug.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Nabunje Leticia",
+   "fixes": [],
+   "review": "2026-10-30: mask checked on review sheets (Claude)"
+  },
+  {
+   "id": "extra-handmade-mug-6",
+   "photo": "photos/extra-handmade-mug-6.jpg",
+   "background": "plain",
+   "handle": null,
+   "tags": [],
+   "covers": "orange footed pottery cup",
+   "source": "https://commons.wikimedia.org/wiki/File:EC_II_pattern-painted_one-handled_footed_cup_from_Chalandriani_-_%CE%A3%CF%8D%CF%81%CE%BF%CF%82_AM_158_-_02.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "ArchaiOptix",
+   "fixes": [],
+   "review": "2026-10-30: mask checked on review sheets (Claude)"
+  },
+  {
+   "id": "extra-cup-and-saucer-3",
+   "photo": "photos/extra-cup-and-saucer-3.jpg",
+   "background": "real",
+   "handle": null,
+   "tags": [],
+   "covers": "cup of black coffee on a saucer, from part way above",
+   "source": "https://commons.wikimedia.org/wiki/File:Cup_and_saucer_20230102_074906.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Ka23 13",
+   "fixes": [
+    "sam3-cup"
+   ],
+   "review": "2026-10-30: mask checked on review sheets (Claude); SAM 3's cup (the teacher took the saucer, spoon, bottle or stand too)"
+  },
+  {
+   "id": "extra-cup-and-saucer-10",
+   "photo": "photos/extra-cup-and-saucer-10.jpg",
+   "background": "real",
+   "handle": null,
+   "tags": [],
+   "covers": "daffodil teacup from part way above",
+   "source": "https://commons.wikimedia.org/wiki/File:Windsor_cup_and_saucer_(daffodils)_-_2024-08-09_-_Andy_Mabbett_-_06.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Andy Mabbett",
+   "fixes": [],
+   "review": "2026-10-30: mask checked on review sheets (Claude)"
   }
  ]
 }

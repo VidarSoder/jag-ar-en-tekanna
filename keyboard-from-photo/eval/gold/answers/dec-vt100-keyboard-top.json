@@ -1,0 +1,40 @@
+{
+  "id": "dec-vt100-keyboard-top",
+  "corners": [
+    [
+      0.058,
+      0.308
+    ],
+    [
+      0.918,
+      0.308
+    ],
+    [
+      0.92,
+      0.862
+    ],
+    [
+      0.058,
+      0.862
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-GB",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#46413c",
+      "alphaCap": "#1b1a1a",
+      "alphaLegend": "#e8e4d0",
+      "modifierCap": "#1b1a1a",
+      "accentCap": null
+    }
+  },
+  "notes": "DEC VT100 keyboard, UK variant (pound sign on 3, # key), cream outer case with a recessed dark grey-brown top panel, black caps with cream legends: ASCII main block with a Return key of the L shape, a separate arrow cluster, a four-key PF group and a numeric block, a SET-UP key and a row of function labels above the keys: not a vocab layout, ref null, size other, standard none, language en-GB from the pound sign. The case colour is the dark top panel (it fills the top face); the cream border is the rim. Profile null: tall dished caps with no clear vocab name; build null: not visible. Keys in a recessed panel: framed. The coiled cable at the top is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

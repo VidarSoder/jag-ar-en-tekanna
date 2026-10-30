@@ -1,0 +1,40 @@
+{
+  "id": "apple-wireless-keyboard-swedish",
+  "corners": [
+    [
+      0.404,
+      0.157
+    ],
+    [
+      0.954,
+      0.57
+    ],
+    [
+      0.504,
+      0.881
+    ],
+    [
+      0.161,
+      0.278
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "sv-SE",
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d0d1d3",
+      "alphaCap": "#ecece9",
+      "alphaLegend": "#76777b",
+      "modifierCap": "#ecece9",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Wireless Keyboard, Swedish (Ae Oe Aa), ISO, 78 keys, so ref null (Apple compact layout) and size other. Studio packshot at a steep angle, turned so that the F row runs along the upper-right edge: back-left is the far Esc end, back-right the near end with the battery tube, and the front edge (space bar) is the lower-left side. Corners on the top face, the front side face excluded. Scissor-membrane is the product build, not seen. Legends are light grey.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

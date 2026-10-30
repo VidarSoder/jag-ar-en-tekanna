@@ -1,0 +1,40 @@
+{
+  "id": "zx-spectrum-museum-sign",
+  "corners": [
+    [
+      0.144,
+      0.147
+    ],
+    [
+      0.937,
+      0.198
+    ],
+    [
+      0.937,
+      0.985
+    ],
+    [
+      0.017,
+      0.858
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-GB",
+    "standard": "none",
+    "size": "40",
+    "profile": null,
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#222326",
+      "alphaCap": "#3f464c",
+      "alphaLegend": "#eeeeee",
+      "modifierCap": "#3f464c",
+      "accentCap": "#c8302a"
+    }
+  },
+  "notes": "Sinclair ZX Spectrum (rubber-key model) in a museum, with a sign above it out of focus: 40 rubber keys with coloured keyword legends (green, red, yellow, blue), the rainbow stripe at the front right and the ZX Spectrum badge at the back left, seen from above and the front. Not a vocab layout: ref null, size 40 as the nearest form, standard none, language en-GB. Black case, blue-grey rubber keys with white legends, red SYMBOL SHIFT as the accent. The quad is the case top; the right front corner is at the bottom edge of the frame. Profile null; build null: not visible. Caps stand on a flat top: floating. The photo is soft and the museum counter below is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

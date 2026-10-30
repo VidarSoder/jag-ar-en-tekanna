@@ -1,0 +1,40 @@
+{
+  "id": "magic-keyboard-arabic",
+  "corners": [
+    [
+      0.0656,
+      0.2854
+    ],
+    [
+      0.9698,
+      0.2833
+    ],
+    [
+      0.9646,
+      0.7667
+    ],
+    [
+      0.0703,
+      0.7757
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6d5d3",
+      "alphaCap": "#eeeeee",
+      "alphaLegend": "#505056",
+      "modifierCap": "#eeeeee",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Magic Keyboard with Arabic and Latin legends on every cap (Arabic letters at the bottom right of each cap, Latin at the top left), ISO shape (tall narrow Return, extra key by the left shift, ± § on the first key). Language is null: Arabic (with English) is not one of the six. No qmk ref for Apple's compact layout (ref null, size other). Silver case on a grey background, white caps, grey legends, as in the Apple reference. Case corners are strongly rounded and the case is low-contrast against the table, so corners were read on zoomed crops where the straight edges of the light band meet; they carry a few pixels of error. Build is the known scissor-membrane of this class (not visible).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

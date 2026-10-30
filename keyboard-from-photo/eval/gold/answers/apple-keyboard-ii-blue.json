@@ -1,0 +1,40 @@
+{
+  "id": "apple-keyboard-ii-blue",
+  "corners": [
+    [
+      0.105,
+      0.354
+    ],
+    [
+      0.895,
+      0.354
+    ],
+    [
+      0.923,
+      0.707
+    ],
+    [
+      0.083,
+      0.705
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#cecbbf",
+      "alphaCap": "#d0cdc2",
+      "alphaLegend": "#3b3b39",
+      "modifierCap": "#d0cdc2",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Keyboard II (M0487, ADB): US legends, built-in numpad, wide Return, no function row (Esc sits in the bottom row beside the arrows), so ref null and size other. Platinum beige, caps and case almost one colour. The raised rear panel (logo, power key) is narrower than the body; the quad uses its top edge as the back edge, so the back corners lie a little outside the body. No F row, so the back is the power-key side. Alps switches in the real board; mx-plate-pcb is the builder fallback for Alps, not seen. Profile oem is the nearest name (look only). Photo is dim and flat on a blue cloth: colours corrected towards platinum.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

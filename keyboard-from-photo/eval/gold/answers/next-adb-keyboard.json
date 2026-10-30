@@ -1,0 +1,40 @@
+{
+  "id": "next-adb-keyboard",
+  "corners": [
+    [
+      0.118,
+      0.52
+    ],
+    [
+      0.93,
+      0.505
+    ],
+    [
+      0.955,
+      0.845
+    ],
+    [
+      0.1,
+      0.855
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1a1a1c",
+      "alphaCap": "#27272a",
+      "alphaLegend": "#e8e8e8",
+      "modifierCap": "#27272a",
+      "accentCap": "#2a9a5a"
+    }
+  },
+  "notes": "NeXT ADB keyboard, US ANSI shapes, black, with a numeric block at the right, power and volume and brightness buttons in the upper right and a Command bar below the space bar; about 100 keys but not a vocab layout: ref null, size other. The power key is green (accent). The quad is the case top (the raised back strip above the F-row-less top row is included up to its lower edge; the keyboard has no F row, so the back is the number-row side). Profile oem is a look; build null: not visible. Keys in a recessed deck: framed. The coiled cable above is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

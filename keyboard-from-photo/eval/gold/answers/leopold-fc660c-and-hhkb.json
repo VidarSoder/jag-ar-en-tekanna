@@ -1,0 +1,40 @@
+{
+  "id": "leopold-fc660c-and-hhkb",
+  "corners": [
+    [
+      0.131,
+      0.2866
+    ],
+    [
+      0.7468,
+      0.2687
+    ],
+    [
+      0.8016,
+      0.5635
+    ],
+    [
+      0.1437,
+      0.5831
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:65_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "65",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1b1d",
+      "alphaCap": "#2d2e31",
+      "alphaLegend": "#8a8a8c",
+      "modifierCap": "#2d2e31",
+      "accentCap": null
+    }
+  },
+  "notes": "Two black boards in one photo, and the gold mask covers both. The answer is the Leopold FC660C (the one the entry names first; it is the one BEHIND, at the top of the photo: the covers text says the Leopold is 'in front of' the Happy Hacking Keyboard, which is wrong, the HHKB Professional 2 lies in front of it and covers its lower right). Corners: back-left, back-right and front-left are read on zoomed crops; the front-right corner is hidden behind the HHKB and is extrapolated from the right edge's direction and the front edge parallel to the back, so it carries a few pixels of error. Reading: Leopold 66-key (Insert/Delete column at the right, arrow cluster), qmk:65_ansi closest; the caps are blank (no legends can be read at all on this photo), so language is null; ANSI is read from the shapes (long left shift, 1.75u right shift with an up arrow). Profile and build null: Topre caps/switches are not names in the vocab. Keys in a case with a deep rim: framed. Black case and caps (dark plastic reads grey in the photo), legends not visible: alphaLegend is a guess at the printed grey, so low confidence. The second board (HHKB Pro 2, 60%, hhkb layout) is not scored.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

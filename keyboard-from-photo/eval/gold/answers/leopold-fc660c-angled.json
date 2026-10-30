@@ -1,0 +1,40 @@
+{
+  "id": "leopold-fc660c-angled",
+  "corners": [
+    [
+      0.0479,
+      0.2951
+    ],
+    [
+      0.9469,
+      0.2936
+    ],
+    [
+      0.9969,
+      0.6984
+    ],
+    [
+      0.0021,
+      0.6984
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:65_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1d1e21",
+      "alphaCap": "#3b3f47",
+      "alphaLegend": "#e8e8e8",
+      "modifierCap": "#1f2126",
+      "accentCap": null
+    }
+  },
+  "notes": "Leopold FC660C, 66 keys: ANSI, 2u Backspace and an Insert/Delete column at the right, 1.75u right shift with an up arrow, Ctrl-Win-Alt-space-Alt-Ctrl-Fn and arrows on the bottom row, legends English with small secondary Fn legends (en-US). qmk:65_ansi is the closest ref (it has two more keys, PgUp/PgDn, where this board has a blank). Profile and build are null: Topre caps and electrostatic-capacitive switches are not names in the vocab, and neither shows from outside. Photographed from the front and above at a slight angle on a wooden table: the case is wider at the front (perspective), corners read on zoomed crops, the front-left corner is 4 px from the frame edge. Keys sit in a case opening with a thick rim: framed. Two-tone: slightly lighter alphas, black modifiers; the photo (blue cast, overexposed) makes the dark plastic read blue-grey and lighter, albedo estimated as near-black neutral greys.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "razer-arctosa-top",
+  "corners": [
+    [
+      0.0375,
+      0.137
+    ],
+    [
+      0.9646,
+      0.1352
+    ],
+    [
+      0.9177,
+      0.875
+    ],
+    [
+      0.0781,
+      0.875
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#0f0f10",
+      "alphaCap": "#1b1b1d",
+      "alphaLegend": "#e8e8e8",
+      "modifierCap": "#1b1b1d",
+      "accentCap": null
+    }
+  },
+  "notes": "Razer Arctosa: a gloss-black gaming board with the wrist rest built in as one piece with the case. Quad is the whole body as the mask outlines it (back edge at y about 148, the cable notch at the back centre is ignored): the sides curve inward in a bow-tie shape so the front corners are the ends of the straight lower edge of the wrist rest (y about 945), not its curved bottom edge, which dips to y 1020 at the centre. German ISO legends (Strg, Entf, Bild, Ä Ö Ü, ß, AltGr: de-DE); full-size with a media/touch strip with Razer logo to the right of the F-row and no Win-key pair beyond what shows, so size 100 and qmk:fullsize_iso (105 keys; the media strip is a printed touch area, not keys). Profile low-profile is the nearest name for the low flat caps; build rubber-dome-membrane is the known build of the Arctosa (not visible). Keys sit in a recessed well: framed. Black everywhere, one cap colour, white legends.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

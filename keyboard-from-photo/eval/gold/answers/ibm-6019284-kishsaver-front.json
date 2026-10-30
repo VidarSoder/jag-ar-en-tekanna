@@ -1,0 +1,40 @@
+{
+  "id": "ibm-6019284-kishsaver-front",
+  "corners": [
+    [
+      0.082,
+      0.095
+    ],
+    [
+      0.916,
+      0.093
+    ],
+    [
+      0.934,
+      0.861
+    ],
+    [
+      0.071,
+      0.868
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "60",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d9d3b8",
+      "alphaCap": "#e5e0cb",
+      "alphaLegend": "#2a2a3c",
+      "modifierCap": "#b9b49c",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM 6019284 (Kishsaver), a small sand-coloured keyboard in a deep case: five rows with US legends (a tilde key, tab with PD1, caps lock icon, shift, a bottom row with Reset, Alt, space and Enter) and PD1-PD3 program keys. About 60 keys but not a vocab layout, so ref null; size 60, standard none. The case is much deeper than the key block, so the quad is the whole top face. Sand-yellow case (aged), cream alphas, grey-beige modifiers, dark blue-grey legends. Profile oem is a look; build null: not visible. Keys in a recessed opening: framed. The cable at the top left is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

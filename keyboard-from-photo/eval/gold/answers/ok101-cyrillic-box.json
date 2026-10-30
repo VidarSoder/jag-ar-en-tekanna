@@ -1,0 +1,40 @@
+{
+  "id": "ok101-cyrillic-box",
+  "corners": [
+    [
+      0.0339,
+      0.3785
+    ],
+    [
+      0.9427,
+      0.3722
+    ],
+    [
+      0.9667,
+      0.8035
+    ],
+    [
+      0.0167,
+      0.8208
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d0cec8",
+      "alphaCap": "#e6e4de",
+      "alphaLegend": "#1c1c1c",
+      "modifierCap": "#8d8984",
+      "accentCap": null
+    }
+  },
+  "notes": "Vintage 101-key-style board still in its box with bubble wrap, Latin QWERTY legends in black with red Cyrillic legends (Russian: not one of the six, so language is null). Layout like optimus-6251: ANSI-length shifts, an ISO-shaped Enter, a 1u backspace beside a 1u backslash key, two blank keys on the bottom row; ansi by the shift length, qmk:fullsize_ansi closest. Two-tone: white alphas, grey modifiers, function and nav blocks. Profile oem is the nearest name; build is null (vintage board, mechanism not visible; the keys are under a clear protective film). The case outline is by eye on zoomed crops (the mask-derived top-left corner was 9 px off); the case is a bit wider at the front.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

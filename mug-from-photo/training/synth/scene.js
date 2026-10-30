@@ -42,7 +42,19 @@ const FAMILIES = {
   2: ["straight", "tapered", "flared", "bellied", "footed", "short", "tall", "barrel", "conical", "tulip", "espresso", "tankard", "wide"],
 };
 
-export function randomMug(r, version = 1, bank = null) {
+// warp (scenes from seed 90000 on): a smooth change to the wall's radius, so no two mugs share
+// a shape even when drawn from the same kind or real cup: [{ k, a, phase }], radius times
+// 1 + Σ a·sin(kπt + phase). A warp the mug would fail validation with is left out.
+export function randomMug(r, version = 1, bank = null, warp = null) {
+  const mug = plainMug(r, version, bank);
+  if (!warp) return mug;
+  const warped = structuredClone(mug), last = warped.body.profile.length - 1;
+  warped.body.profile = warped.body.profile.map((v, i) => +Math.min(Math.max(v * (1 + warp.reduce((sum, w) => sum + w.a * Math.sin(w.k * Math.PI * (i / last) + w.phase), 0)), RANGES.radius[0] + 0.01), RANGES.radius[1]).toFixed(4));
+  warped.body.wall = +Math.min(warped.body.wall, Math.min(...warped.body.profile) / 1.6).toFixed(4);
+  return validate(warped).length ? mug : warped;
+}
+
+function plainMug(r, version, bank) {
   if (version >= 3) return kindMug(r, bank);
   const family = r.pick(FAMILIES[version]);
   const base = family === "tall" ? r.range(0.24, 0.34) : family === "short" ? r.range(0.48, 0.66) : family === "conical" ? r.range(0.26, 0.36)
@@ -279,6 +291,66 @@ export function randomScene(seed) {
     if (t.chance(0.5)) {
       const dark = t.pick([[0.08, 0.08, 0.08], [0.25, 0.15, 0.08], [0.3, 0.28, 0.12], [0.12, 0.16, 0.3], [0.35, 0.1, 0.08], [0.45, 0.4, 0.3]]);
       scene.mug.handleColour = t.chance(0.8) ? hex(dark.map((v) => v * t.range(0.7, 1.2))) : glaze(t);
+    }
+  }
+  // From seed 70000 on, what real photos are made of (make-assets.py): a real room's light in
+  // every scene, glossy glazes reflecting its windows and walls; in most scenes outside the
+  // studio a real surface under the mug (wood, stone, plaster, tiles, cloth) running off into the
+  // photo behind; and in a third the room itself, blurred, as the backdrop. (Its own random
+  // stream, so earlier seeds stay as they were.)
+  if (seed >= 70000) {
+    const v = rng(seed ^ 0x3c6ef372);
+    scene.room = { i: v.next(), yaw: v.next(), gain: v.range(0.6, 1.3) };
+    if (!scene.studio && v.chance(0.7)) scene.table = { i: v.next(), scale: v.range(2.5, 9), turn: v.range(0, 6.3), tint: v.range(0.75, 1.15), shift: [v.next(), v.next()] };
+    if (!scene.studio && v.chance(0.35)) scene.roomBackdrop = { blur: v.range(0, 4) };
+  }
+  // From seed 90000 on, what the large cut-outs still lost on real photos (2026-10-29): a cup's
+  // own shaded parts under hard, low side light with little fill (mustard-tall's handle, the
+  // base in diner-dark's shadow), pale cups on near-white studio paper (pink-floral,
+  // white-signature), a wall of no shape seen before (randomMug's warp), a phone held crooked,
+  // and more views from part way above. (Its own random stream.)
+  if (seed >= 90000) {
+    const w = rng(seed ^ 0x85ebca6b);
+    if (w.chance(0.5)) scene.mug.warp = [1, 2, 3].map((k) => ({ k, a: +(w.range(-0.07, 0.07) / k).toFixed(4), phase: +w.range(0, 2 * Math.PI).toFixed(3) }));
+    if (w.chance(0.4)) Object.assign(scene.light, { ambient: w.range(0.08, 0.3), elevation: w.range(0.12, 0.55), strength: w.range(1.4, 2.2), shadow: w.range(0.35, 0.6) });
+    if (scene.studio && w.chance(0.6)) {
+      const v = w.range(0.9, 1);
+      scene.background.colours = [hex([v, v, v * w.range(0.97, 1)]), hex([v * 0.92, v * 0.92, v * 0.9])];
+      scene.mug.pale = hex([0, 0, 0].map(() => v * w.range(0.94, 1)));
+    }
+    if (w.chance(0.25)) scene.camera.roll = w.range(-0.25, 0.25);
+    if (w.chance(0.12)) scene.camera.tilt = w.range(0.45, 0.95);
+  }
+  // From seed 100000 on, a sharp reflection under the mug (glass, a polished top): the large
+  // cut-outs took YCB's glass turntable's mirror image of the cup for cup (ycb-n1-000: 87 -> 51 %).
+  // The 32000 reflections were faint (0.15-0.5). Most often in studio shots. (Its own stream.)
+  if (seed >= 100000) {
+    const m = rng(seed ^ 0xc2b2ae35);
+    if (m.chance(scene.studio ? 0.6 : 0.35)) scene.mirror = { strength: m.range(0.55, 0.9) };
+  }
+  // From seed 108000 on, a hand round the handle in about half the scenes (a fifth before): where
+  // the large cut-outs still lose the outline round a visible handle is mostly where something
+  // touches it, fingers first (2026-10-30). The renderer draws it only on a mug with a handle.
+  // (Its own random stream.)
+  if (seed >= 108000) {
+    const g = rng(seed ^ 0x27d4eb2d);
+    if (!scene.hand && g.chance(0.38)) scene.hand = { skin: hex(g.pick([[0.96, 0.8, 0.69], [0.87, 0.66, 0.52], [0.72, 0.5, 0.36], [0.5, 0.33, 0.22], [0.33, 0.21, 0.14]]).map((v) => v * g.range(0.92, 1.05))), fingers: g.int(2, 4), grip: g.range(0.2, 0.8), arm: g.range(-0.6, 0.6) };
+  }
+  // From seed 116000 on, in half the scenes, a photo rig like YCB's: a light, even backdrop, a glass
+  // top under the cup showing its faint, clean mirror image (not cup), the camera part way above,
+  // little else about. The large cut-outs took that ghost for cup, handle and all (ycb-n1-000:
+  // 87 -> 51 %); the faint reflections from 32000 were on textured tables. (Its own stream.)
+  if (seed >= 116000) {
+    const y = rng(seed ^ 0x9e3779b1);
+    if (y.chance(0.5)) {
+      const v = y.range(0.72, 0.92), paper = () => hex([v, v * y.range(0.99, 1.01), v * y.range(0.99, 1.03)]);
+      Object.assign(scene.background, { procedural: true, blur: 0, colours: [paper(), paper()] });
+      scene.studio = true;
+      delete scene.table; delete scene.roomBackdrop; delete scene.wallShadow; delete scene.saucer;
+      scene.mirror = { strength: y.range(0.15, 0.45) };
+      scene.camera.tilt = y.range(0.15, 0.7);
+      scene.things = scene.things.filter(() => y.chance(0.25));
+      scene.light.ambient = y.range(0.55, 0.9);
     }
   }
   return scene;

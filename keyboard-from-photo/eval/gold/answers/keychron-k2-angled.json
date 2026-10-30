@@ -1,0 +1,40 @@
+{
+  "id": "keychron-k2-angled",
+  "corners": [
+    [
+      0.174,
+      0.447
+    ],
+    [
+      0.716,
+      0.074
+    ],
+    [
+      0.816,
+      0.412
+    ],
+    [
+      0.246,
+      0.838
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:75_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1c2025",
+      "alphaCap": "#4b4f54",
+      "alphaLegend": "#e8e8e6",
+      "modifierCap": "#33363a",
+      "accentCap": "#e7351f"
+    }
+  },
+  "notes": "Keychron K2 at about 22 degrees, F row along the upper left edge (so back-left is the Esc end). 84-key 75 percent, ANSI, Mac legends; closest layout qmk:75_ansi. Black-navy plastic frame with a raised rim round the deck: framed. Grey alphas and darker modifiers, red Esc. Profile oem and MX build are cues (not seen). Corners on the top edge of the frame, the visible front and left sides are excluded.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

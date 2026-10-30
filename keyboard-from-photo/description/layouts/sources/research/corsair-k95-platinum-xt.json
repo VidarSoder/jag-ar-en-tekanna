@@ -1,0 +1,1016 @@
+{
+ "id": "corsair-k95-platinum-xt",
+ "name": "Corsair K95 RGB PLATINUM XT (full size, ANSI US)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://assets.corsair.com/image/upload/products/Gaming-Keyboards/CH-9127414-NA/Gallery/K95_PLATINUM_RGB_XT_01.png",
+   "what": "top-down render of the US K95 RGB PLATINUM XT (2331x1364 px, 95.5 px per u horizontally from the 1..5 and F-key legend centres, 96.25 vertically from row tops): all keys, G column, F-row grouping, media keys, top buttons, mute, roller",
+   "licence": "Corsair product image (c) Corsair; viewed for measurement only, not copied into the repo"
+  },
+  {
+   "url": "https://www.corsair.com/se/sv/p/keyboards/ch-9127414-nd/k95-rgb-platinum-xt-mechanical-gaming-keyboard-cherry-mx-speed-nd-layout-ch-9127414-nd",
+   "what": "Corsair Swedish page for the Nordic CH-9127414-ND (sold in ISO); its gallery serves the same US images",
+   "licence": "Corsair product page"
+  },
+  {
+   "url": "https://www.corsair.com/us/en/p/keyboards/ch-9127414-na/k95-rgb-platinum-xt-mechanical-gaming-keyboard-cherry-mx-speed-na-layout-ch-9127414-na",
+   "what": "US product page and gallery list",
+   "licence": "Corsair product page"
+  }
+ ],
+ "confidence": "high: maker render near top-down, horizontal positions +-0.03 u, vertical F-row offset and media-strip depth +-0.05 u.",
+ "notes": "Measured on Corsair's top-down render https://assets.corsair.com/image/upload/products/Gaming-Keyboards/CH-9127414-NA/Gallery/K95_PLATINUM_RGB_XT_01.png (slight perspective: front faces of the caps show). Scale 95.5 px/u horizontally (legend centres 1..5, Esc..F12), 96.25 px/u vertically (cap tops ` to Ctrl). Every key checked by overlay (caps centred in their boxes to ~3 px = 0.03 u). Origin = left edge of the G-key column, top of the F row. Main block, nav cluster and numpad follow QMK fullsize_ansi horizontally. Measured differences: G1-G6 (1 u keys) at x 0, 0.25 u left of the main block (G cap centre 0.76 u left of the ` key left edge), G1 on the F-row line, G2-G6 on the five main rows; the F row sits only ~0.06 u above the number row (Esc top to ` top 102 px vs 96.25 px row pitch), so the main rows start at y 1.05; F row spread in thirds: Esc 1.25, F1-F4 from 2.917, F5-F8 from 7.583, F9-F12 from 12.25 (legend centres Esc..F1 = 1.67 u, F4..F5 = 1.67 u); bottom row standard ANSI 1.25 x 3 + 6.25 + Alt, Win, Menu, Ctrl 1.25. Media keys Stop, Prev, Play/Pause, Next: a strip of four low rectangular keys on the F-row line, one per numpad column, outline 1 x 0.75 u (top ~0.68 u plus front face; each cap ~0.92 u wide within its 1 u slot): keys with kind button. Controls: Profile, Brightness and Win Lock buttons in one housing on the top bezel above F2-F4 (each ~0.7 x 0.57 u); Mute button and the volume roller (knurled, horizontal axis, 2.0 u long including chrome end caps, ~11 mm diameter seen from above) top right above the numpad. Not modelled: three indicator LEDs (Num, Caps, Win lock) right of the logo, the 19-zone LightEdge, wrist rest, USB passthrough. Count: 104 standard + 6 G-keys = 110 keys, plus 4 media keys = 114 entries.",
+ "controls": [
+  {
+   "kind": "button",
+   "x": 4.06,
+   "y": -0.88,
+   "w": 0.71,
+   "h": 0.57,
+   "diameterMm": null,
+   "label": "Profile",
+   "source": "https://assets.corsair.com/image/upload/products/Gaming-Keyboards/CH-9127414-NA/Gallery/K95_PLATINUM_RGB_XT_01.png"
+  },
+  {
+   "kind": "button",
+   "x": 4.84,
+   "y": -0.88,
+   "w": 0.67,
+   "h": 0.57,
+   "diameterMm": null,
+   "label": "Brightness",
+   "source": "https://assets.corsair.com/image/upload/products/Gaming-Keyboards/CH-9127414-NA/Gallery/K95_PLATINUM_RGB_XT_01.png"
+  },
+  {
+   "kind": "button",
+   "x": 5.63,
+   "y": -0.88,
+   "w": 0.71,
+   "h": 0.57,
+   "diameterMm": null,
+   "label": "Win Lock",
+   "source": "https://assets.corsair.com/image/upload/products/Gaming-Keyboards/CH-9127414-NA/Gallery/K95_PLATINUM_RGB_XT_01.png"
+  },
+  {
+   "kind": "button",
+   "x": 20.15,
+   "y": -0.87,
+   "w": 1.0,
+   "h": 0.56,
+   "diameterMm": null,
+   "label": "Mute",
+   "source": "https://assets.corsair.com/image/upload/products/Gaming-Keyboards/CH-9127414-NA/Gallery/K95_PLATINUM_RGB_XT_01.png"
+  },
+  {
+   "kind": "roller",
+   "x": 21.67,
+   "y": -0.87,
+   "w": 2.03,
+   "h": 0.56,
+   "diameterMm": 11,
+   "orientation": "horizontal",
+   "label": "volume",
+   "source": "https://assets.corsair.com/image/upload/products/Gaming-Keyboards/CH-9127414-NA/Gallery/K95_PLATINUM_RGB_XT_01.png"
+  }
+ ],
+ "keys": [
+  {
+   "x": 1.25,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Esc",
+   "role": "modifier"
+  },
+  {
+   "x": 2.917,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F1",
+   "role": "function"
+  },
+  {
+   "x": 3.917,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F2",
+   "role": "function"
+  },
+  {
+   "x": 4.917,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F3",
+   "role": "function"
+  },
+  {
+   "x": 5.917,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F4",
+   "role": "function"
+  },
+  {
+   "x": 7.583,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F5",
+   "role": "function"
+  },
+  {
+   "x": 8.583,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F6",
+   "role": "function"
+  },
+  {
+   "x": 9.583,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F7",
+   "role": "function"
+  },
+  {
+   "x": 10.583,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F8",
+   "role": "function"
+  },
+  {
+   "x": 12.25,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F9",
+   "role": "function"
+  },
+  {
+   "x": 13.25,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F10",
+   "role": "function"
+  },
+  {
+   "x": 14.25,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F11",
+   "role": "function"
+  },
+  {
+   "x": 15.25,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F12",
+   "role": "function"
+  },
+  {
+   "x": 1.25,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "`",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 2.25,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 3.25,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 4.25,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha"
+  },
+  {
+   "x": 5.25,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 6.25,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 7.25,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 8.25,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 9.25,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 10.25,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 11.25,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 12.25,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 13.25,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 14.25,
+   "y": 1.05,
+   "w": 2.0,
+   "h": 1.0,
+   "label": "Bksp",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 2.05,
+   "w": 1.5,
+   "h": 1.0,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 2.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 13.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 14.75,
+   "y": 2.05,
+   "w": 1.5,
+   "h": 1.0,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 1.25,
+   "y": 3.05,
+   "w": 1.75,
+   "h": 1.0,
+   "label": "Caps",
+   "role": "modifier"
+  },
+  {
+   "x": 3.0,
+   "y": 3.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 4.0,
+   "y": 3.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 5.0,
+   "y": 3.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 6.0,
+   "y": 3.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 7.0,
+   "y": 3.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 8.0,
+   "y": 3.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 9.0,
+   "y": 3.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 10.0,
+   "y": 3.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 11.0,
+   "y": 3.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 12.0,
+   "y": 3.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 13.0,
+   "y": 3.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 14.0,
+   "y": 3.05,
+   "w": 2.25,
+   "h": 1.0,
+   "label": "Enter",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 4.05,
+   "w": 2.25,
+   "h": 1.0,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 3.5,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 13.5,
+   "y": 4.05,
+   "w": 2.75,
+   "h": 1.0,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 5.05,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 2.5,
+   "y": 5.05,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 3.75,
+   "y": 5.05,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 5.0,
+   "y": 5.05,
+   "w": 6.25,
+   "h": 1.0,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 11.25,
+   "y": 5.05,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 12.5,
+   "y": 5.05,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 13.75,
+   "y": 5.05,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Menu",
+   "role": "modifier"
+  },
+  {
+   "x": 15.0,
+   "y": 5.05,
+   "w": 1.25,
+   "h": 1.0,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 16.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "PrtSc",
+   "role": "nav"
+  },
+  {
+   "x": 17.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "ScrLk",
+   "role": "nav"
+  },
+  {
+   "x": 18.5,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Pause",
+   "role": "nav"
+  },
+  {
+   "x": 16.5,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Ins",
+   "role": "nav"
+  },
+  {
+   "x": 17.5,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Home",
+   "role": "nav"
+  },
+  {
+   "x": 18.5,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "PgUp",
+   "role": "nav"
+  },
+  {
+   "x": 16.5,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Del",
+   "role": "nav"
+  },
+  {
+   "x": 17.5,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "End",
+   "role": "nav"
+  },
+  {
+   "x": 18.5,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "PgDn",
+   "role": "nav"
+  },
+  {
+   "x": 17.5,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 16.5,
+   "y": 5.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 17.5,
+   "y": 5.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 18.5,
+   "y": 5.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "→",
+   "role": "nav"
+  },
+  {
+   "x": 19.75,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "Num",
+   "role": "numpad"
+  },
+  {
+   "x": 20.75,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "/",
+   "role": "numpad"
+  },
+  {
+   "x": 21.75,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "*",
+   "role": "numpad"
+  },
+  {
+   "x": 22.75,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "-",
+   "role": "numpad"
+  },
+  {
+   "x": 19.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "7",
+   "role": "numpad"
+  },
+  {
+   "x": 20.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "8",
+   "role": "numpad"
+  },
+  {
+   "x": 21.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "9",
+   "role": "numpad"
+  },
+  {
+   "x": 22.75,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 2.0,
+   "label": "+",
+   "role": "numpad"
+  },
+  {
+   "x": 19.75,
+   "y": 3.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "4",
+   "role": "numpad"
+  },
+  {
+   "x": 20.75,
+   "y": 3.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "5",
+   "role": "numpad"
+  },
+  {
+   "x": 21.75,
+   "y": 3.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "6",
+   "role": "numpad"
+  },
+  {
+   "x": 19.75,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "1",
+   "role": "numpad"
+  },
+  {
+   "x": 20.75,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "2",
+   "role": "numpad"
+  },
+  {
+   "x": 21.75,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "3",
+   "role": "numpad"
+  },
+  {
+   "x": 22.75,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 2.0,
+   "label": "Enter",
+   "role": "numpad"
+  },
+  {
+   "x": 19.75,
+   "y": 5.05,
+   "w": 2.0,
+   "h": 1.0,
+   "label": "0",
+   "role": "numpad"
+  },
+  {
+   "x": 21.75,
+   "y": 5.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": ".",
+   "role": "numpad"
+  },
+  {
+   "x": 0.0,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "G1",
+   "role": "macro"
+  },
+  {
+   "x": 0.0,
+   "y": 1.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "G2",
+   "role": "macro"
+  },
+  {
+   "x": 0.0,
+   "y": 2.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "G3",
+   "role": "macro"
+  },
+  {
+   "x": 0.0,
+   "y": 3.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "G4",
+   "role": "macro"
+  },
+  {
+   "x": 0.0,
+   "y": 4.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "G5",
+   "role": "macro"
+  },
+  {
+   "x": 0.0,
+   "y": 5.05,
+   "w": 1.0,
+   "h": 1.0,
+   "label": "G6",
+   "role": "macro"
+  },
+  {
+   "x": 19.75,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 0.75,
+   "label": "Stop",
+   "role": "media",
+   "kind": "button"
+  },
+  {
+   "x": 20.75,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 0.75,
+   "label": "Prev",
+   "role": "media",
+   "kind": "button"
+  },
+  {
+   "x": 21.75,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 0.75,
+   "label": "Play",
+   "role": "media",
+   "kind": "button"
+  },
+  {
+   "x": 22.75,
+   "y": 0.0,
+   "w": 1.0,
+   "h": 0.75,
+   "label": "Next",
+   "role": "media",
+   "kind": "button"
+  }
+ ]
+}

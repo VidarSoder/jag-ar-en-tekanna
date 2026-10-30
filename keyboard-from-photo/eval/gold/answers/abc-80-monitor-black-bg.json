@@ -1,0 +1,40 @@
+{
+  "id": "abc-80-monitor-black-bg",
+  "corners": [
+    [
+      0.13,
+      0.555
+    ],
+    [
+      0.985,
+      0.535
+    ],
+    [
+      0.975,
+      0.93
+    ],
+    [
+      0.045,
+      0.935
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "sv-SE",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d3c3a2",
+      "alphaCap": "#e4e1d8",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#d36a26",
+      "accentCap": null
+    }
+  },
+  "notes": "Luxor ABC 80 (Swedish 1978 home computer) with a black-and-white monitor on top, on black cloth, seen from the front at a slight angle: the keyboard is part of the computer, so the quad is the top face of the computer case (the black vent strip at the back and the monitor are excluded, the front slope of the case is included up to its lower edge). Swedish legends (A-ring, A-umlaut, O-umlaut, plus E-acute and U-umlaut keys): sv-SE. 55 keys in a layout of its own (orange RETURN, SHIFT, CTRL and arrow keys), so ref null, size other, standard none. Cream-beige case, near-white alpha caps with dark legends, orange modifier caps. Profile null: no vocab name for the flat-topped caps; build null: not visible. Keys sit in a recessed opening in a raised panel: framed. Corners approximate by about 0.03 because the case has rounded edges.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

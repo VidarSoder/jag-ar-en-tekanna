@@ -1,0 +1,40 @@
+{
+  "id": "bloomberg-terminal-keyboard",
+  "corners": [
+    [
+      0.105,
+      0.485
+    ],
+    [
+      0.905,
+      0.445
+    ],
+    [
+      0.975,
+      0.775
+    ],
+    [
+      0.04,
+      0.822
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "iso",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#c3c4c4",
+      "alphaCap": "#1c1d1f",
+      "alphaLegend": "#d4d4d4",
+      "modifierCap": "#1c1d1f",
+      "accentCap": "#4ab04a"
+    }
+  },
+  "notes": "Bloomberg terminal keyboard (Italian: C-cedilla-style key, o-grave, a-grave, e-grave, u-grave; language null, Italian is not one of the six) seen from the front at a low angle on a desk in front of two monitors: a silver case with BLOOMBERG printed on its left end, two rows of coloured function keys (orange, green, yellow, blue-grey, red) above the QWERTY block, a built-in display strip and a fingerprint reader at the top right, a left speaker grille, and a separate block of green action keys with a numeric block at the right. ISO shapes (tall Enter, short left shift with the < > key): standard iso, but not a vocab layout: ref null, size other. Silver case, black alpha and modifier caps with light legends; the green keys (the most common colour among the odd keys) are the accent, with orange, yellow, blue-grey and red keys as further accents. Quad is the case top (the front side of the aluminium case below the front edge is excluded). Profile null: flat-topped caps with no vocab name; build null: not visible. Keys in recessed groups: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

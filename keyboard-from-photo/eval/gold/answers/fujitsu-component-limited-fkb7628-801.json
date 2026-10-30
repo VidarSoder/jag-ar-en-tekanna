@@ -1,0 +1,40 @@
+{
+  "id": "fujitsu-component-limited-fkb7628-801",
+  "corners": [
+    [
+      0.055,
+      0.265
+    ],
+    [
+      0.962,
+      0.272
+    ],
+    [
+      0.962,
+      0.85
+    ],
+    [
+      0.055,
+      0.852
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": "low-profile",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e8e8e4",
+      "alphaCap": "#e6e9ea",
+      "alphaLegend": "#454545",
+      "modifierCap": "#d8dcdd",
+      "accentCap": null
+    }
+  },
+  "notes": "Fujitsu Component Limited FKB7628-801 (ThumbTouch), a Japanese thumb-shift keyboard: white case with a ThumbTouch badge and two lock lights at the back, a function row, kana legends (hiragana) beside the Latin letters, two wide thumb keys (oya-yubi hidari/migi) and Henkan/Muhenkan beside the space, arrows in the bottom right: a compact 86-key board, not a vocab layout, ref null, size other, standard none (Thumb-shift layout, neither ANSI nor ISO), language null (Japanese). White case and white caps with a slight blue cast, dark grey legends. Profile low-profile is the nearest name for the flat low caps (look only); build null: not visible. Keys sit in a raised edge: framed. The white USB cable above is not part of the board. Photo on a white textured sheet.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

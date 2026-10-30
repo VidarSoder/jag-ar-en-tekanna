@@ -1,0 +1,40 @@
+{
+  "id": "logitech-k270-48918",
+  "corners": [
+    [
+      0.017,
+      0.3
+    ],
+    [
+      0.99,
+      0.302
+    ],
+    [
+      0.995,
+      0.845
+    ],
+    [
+      0.008,
+      0.845
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#202123",
+      "alphaCap": "#26272a",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#2d2e31",
+      "accentCap": "#6b6e72"
+    }
+  },
+  "notes": "Logitech K270 wireless keyboard, German QWERTZ ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild), full size with numpad and a row of eight media keys at the back (light grey: accent), logitech wordmark and an on/off switch at the top right: qmk:fullsize_iso. Black case, dusty black caps with white legends. The case has a curved front lip (dipping in the middle) and runs to the frame edge at the right; the quad ends at its upper edge near the sides. Keys in a raised case: framed. Rubber-dome membrane and low-profile are cues (not seen). Straight top view on white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

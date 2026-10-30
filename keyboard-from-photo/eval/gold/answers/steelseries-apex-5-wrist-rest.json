@@ -1,0 +1,40 @@
+{
+  "id": "steelseries-apex-5-wrist-rest",
+  "corners": [
+    [
+      0.051,
+      0.0878
+    ],
+    [
+      0.9495,
+      0.0965
+    ],
+    [
+      0.9943,
+      0.9006
+    ],
+    [
+      0.0089,
+      0.8697
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#2a2c30",
+      "alphaCap": "#17181b",
+      "alphaLegend": "#f4f7ff",
+      "modifierCap": "#17181b",
+      "accentCap": null
+    }
+  },
+  "notes": "SteelSeries Apex 5 (hybrid mechanical) with its magnetic wrist rest, white-blue backlight in a dim room: ANSI shapes (long left shift, one-row Enter, backslash above it), full size with numpad, an OLED screen and a metal volume wheel at the top right; qmk:fullsize_ansi. Legends English (en-US; the symbols @ # $ % ^ & * ( ) are the US ones). Quad choice: the gold mask covers the keyboard AND the wrist rest (a separate magnetic accessory, y 590 to 933), so the quad follows the mask, whole object; the keyboard alone would end at the front lip at y about 590 (left x 40, right x 1860). The back edge is hidden behind the tall caps, so the back corners sit at the Esc key's top-left and the case's top-right corner (read on zoomed crops), the left edge slants from x 98 at the back to 17 at the front (perspective from a phone held high). Build: SteelSeries' hybrid switches are not MX-compatible by name, but the product is marketed as mechanical; mx-plate-pcb is a weak inference (not visible), kept because the vocab has no other mechanical name. Caps stand proud of a flat grey metal plate: floating. Case a dark gunmetal grey top plate (blue-lit in the photo), caps near-black, legends white (backlit).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

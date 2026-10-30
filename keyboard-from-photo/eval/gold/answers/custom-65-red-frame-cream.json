@@ -1,0 +1,40 @@
+{
+  "id": "custom-65-red-frame-cream",
+  "corners": [
+    [
+      0.04,
+      0.116
+    ],
+    [
+      0.967,
+      0.111
+    ],
+    [
+      0.972,
+      0.862
+    ],
+    [
+      0.037,
+      0.857
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#a01028",
+      "alphaCap": "#d9c597",
+      "alphaLegend": "#2c2848",
+      "modifierCap": "#473b6e",
+      "accentCap": "#8e1428"
+    }
+  },
+  "notes": "65 percent main block (Backspace 2u, Delete/PgUp/PgDn/End column, arrow cluster) with an extra left block of ten F1-F10 keys in two columns, so the key set is not a vocab layout: ref null and size other. ANSI shapes, US legends (Code, Fn keys). Cream alphas with dark purple legends, purple modifiers and F keys (some cream), red Esc and Enter as accents, red anodised case with a raised rim round the keys. Profile cherry from the sculpted rows (look only); MX-type build is a cue, not seen. Photo is a straight top view on black, saturated: the colours are close but approximate.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

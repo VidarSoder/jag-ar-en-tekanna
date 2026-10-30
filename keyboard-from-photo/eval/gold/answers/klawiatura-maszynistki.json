@@ -1,0 +1,40 @@
+{
+  "id": "klawiatura-maszynistki",
+  "corners": [
+    [
+      0.027,
+      0.145
+    ],
+    [
+      0.975,
+      0.148
+    ],
+    [
+      0.972,
+      0.89
+    ],
+    [
+      0.03,
+      0.892
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#c8c5bd",
+      "alphaCap": "#d4d1c9",
+      "alphaLegend": "#3a3a3a",
+      "modifierCap": "#b4b0a7",
+      "accentCap": null
+    }
+  },
+  "notes": "Fujitsu Siemens grey full-size keyboard with the Polish 214 (typist) layout: extra Polish letters and symbols are printed as AltGr legends (an a-ogonek, c-acute, e-ogonek, l-stroke, n-acute, o-acute, s-acute, z-acute, z-dot), Fujitsu Siemens logo and three lock lights at the top right, power-sleep-brightness keys instead of the usual Print/Scroll/Pause row: language null (Polish is not one of the six). ISO shapes (tall Enter, short left shift with the < > key), 105 keys: qmk:fullsize_iso. Grey case, light grey alphas, darker grey modifier and function keys, dark legends. Rubber-dome membrane and oem profile are cues (not seen). Keys in recessed groups: framed. The cable at the top right is not part of the board. Photo on a wooden desk.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "imac-g3-keyboard-italian",
+  "corners": [
+    [
+      0.029,
+      0.137
+    ],
+    [
+      0.789,
+      0.137
+    ],
+    [
+      0.789,
+      0.905
+    ],
+    [
+      0.029,
+      0.905
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6b595",
+      "alphaCap": "#26282a",
+      "alphaLegend": "#bfc0b8",
+      "modifierCap": "#26282a",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple USB Keyboard (iMac G3) with Italian legends (accented vowels, blocco num, aiuto), ISO shapes (tall Return), about 108 keys, so ref null (Apple layout). Language null: Italian is not one of the six. Case is translucent tangerine plastic, frosted grey over the deck with orange showing at the edges, so its colour is a rough read. Back strip narrower than the body (notches at the ends); quad is the circumscribing rectangle with the back edge along the vent strip. Legends are faint grey, not bright. Profile low-profile is the nearest name for the short flat caps (look only); build null, not visible. Mouse on the right is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

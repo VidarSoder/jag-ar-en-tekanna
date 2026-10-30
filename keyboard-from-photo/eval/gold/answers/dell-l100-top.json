@@ -1,0 +1,40 @@
+{
+  "id": "dell-l100-top",
+  "corners": [
+    [
+      0.055,
+      0.372
+    ],
+    [
+      0.92,
+      0.287
+    ],
+    [
+      0.954,
+      0.603
+    ],
+    [
+      0.067,
+      0.721
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "en-GB",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1b1c",
+      "alphaCap": "#222224",
+      "alphaLegend": "#e4e4e2",
+      "modifierCap": "#222224",
+      "accentCap": null
+    }
+  },
+  "notes": "Dell L100, UK ISO (pound sign on 3, euro on 4, tall Enter), 105 keys: qmk:fullsize_iso. Black case, black caps, white legends; DELL logo and three lock lights on the raised back section. Board is turned about 6 degrees clockwise on pale wood; corners are the main body (back edge along the F row, front edge along the bottom row), so the small front bump under the space bar and the raised back section round the logo are not covered exactly. Keys in a recessed deck: framed. Rubber-dome membrane and oem profile are cues for an office board (not seen). Cable at the back is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

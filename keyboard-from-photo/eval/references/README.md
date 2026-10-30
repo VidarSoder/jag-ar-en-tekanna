@@ -36,10 +36,14 @@ eval/references/
 │   └── keys.py             the layout fitted to the photo; keys.json and keys.png
 ├── building/
 │   ├── from_description.py a keyboard/1 description -> the builder's input: the only way in
-│   ├── model.py            builder input -> triangles: the case (tray and deck), the internals, keycaps per profile row
+│   ├── decals.py           logos and text on the case: placed through the camera, their pixels from the photo
+│   ├── model.py            builder input -> triangles: the case (tray and deck), the internals, keycaps per profile row,
+│   │                       knobs (encoder keys) and the case's knobs, rollers and buttons,
+│   │                       and with a photo the special caps' real print (stains, wear, stickers), straightened from it
 │   ├── internals.py        what is inside: the mechanism's layers and every key's switch, stabilizer or dome
 │   ├── legends.py          the legend atlas: one texture cell per cap top, its colour and legends as printed
-│   ├── assembly.py         how a keyboard assembles: plan, exploded stack, assembly bottom up, a typed word
+│   ├── assembly.py         how a keyboard assembles: plan, exploded stack, assembly bottom up, a typed word,
+│   │                       the photo laid on
 │   ├── glb.py              GLB writer: every part a node with its ink outline, the plan, the "build" animation
 │   ├── merge_setting.py    a keyboard's GLB put into the gaming desk (app/scene/setting.glb), its animation kept
 │   └── fonts/              Noto Sans SemiBold, Noto Sans Symbols 2, Noto Sans Math (OFL.txt): the legends' type
@@ -74,13 +78,23 @@ names the choreography and the build inside.
 
 What is inside comes from the description's `internals` (each board's `layout.json` names its
 mechanism and the build it resolves to, with a note on why), else the default chain in
-`description/mechanisms.json`. `building/internals.py` draws three builds:
+`description/mechanisms.json`. `building/internals.py` draws three builds, as they look opened up, from the description and
+`description/mechanisms.json` (sourced numbers; the few approximations named in the file):
 
-- `mx-plate-pcb`: a PCB, a steel plate 5 mm above it, and per key an MX switch (housing, cross
-  stem) with Cherry stabilizers under keys 2 u and wider;
-- `rubber-dome-membrane`: a membrane on the case floor, a dome sheet, and per key a rubber dome
-  with its slider;
-- `scissor-membrane`: a steel base plate, a membrane, and per key a small dome and a scissor.
+- `mx-plate-pcb`: a PCB with the switch matrix routed in copper (rows through a diode per key,
+  columns through the switches' first pins), the MX pin pads and centre-post holes (ai03's
+  footprint), a controller chip and USB-C port in the free space nearest the back, screw holes; a
+  steel plate with a 14.0 mm cut-out per switch and 6.65 x 12.3 mm per stabilizer housing; MX
+  switches (bottom and top housing, cross stem in the description's colours, two pins and the
+  centre post below), Cherry stabilizers with their bent 1.6 mm wire;
+- `rubber-dome-membrane`: the membrane stack from mechanisms.json: a bottom circuit sheet (rows in
+  silver, a pad per key, the controller board with its lock lights), a spacer with a hole per key,
+  a top circuit sheet (columns in silver), the dome sheet, and per key a rubber dome and slider;
+- `scissor-membrane`: a steel base plate with hooks per key, the three sheets, and per key a small
+  dome and a scissor (two frames, crossed arms).
+
+What the builder derives from the layout (the matrix, the controller's and connector's places,
+the screws) is written into the GLB's `extras.assembly.anatomy`, so it is data too.
 
 The caps stay where the measurement put them; the internals are placed down from each cap. A key
 whose `state` says its cap or switch is gone is built without it. Colours the photo cannot show
@@ -111,9 +125,19 @@ length, which the site uses to narrate the build and move its camera.
 | id | what it is | IoU | camera rms | doubts |
 |---|---|---|---|---|
 | office-black-100 | budget 100 % (zebronics): ANSI with an ISO-shaped Enter, 0.75 u F-row flush on the number row, two-row nav with the logo below, a 5.75 u space bar, red Z and arrows; worn legends drawn blank | 94.6 % | 3.0 px |  |
-| logitech-k835-norwegian | Logitech K835 TKL, Norwegian ISO: combined Ø/Ö and Æ/Ä caps, media icons, low caps floating over a grey plate (the F-row placed by hand: the bright plate misleads the seam fit there) | 93.6 % | 2.6 px |  |
-| raspberry-pi-keyboard-norwegian | official Raspberry Pi keyboard, Norwegian: 14.25 u compact, half-height top row, narrow Enter and 0.75 u keys beside it, numpad overlay, the berry key, half-height arrows | 92.6 % | 3.3 px |  |
-| swedish-office-grey | grey 100 % office board, **Swedish** ISO, photographed from 40 degrees up: rows foreshortened (vertical scale 0.82), case extent and heights fitted to the silhouette | 96.8 % | 1.8 px | the fitted back height (54 mm) is too tall for an office board: the raised strip behind the F-keys and the shading pull it up; check against a spec |
+| logitech-k835-norwegian | Logitech K835 TKL, Norwegian ISO: combined Ø/Ö and Æ/Ä caps, media icons, low caps floating over a grey plate (the F-row placed by hand: the bright plate misleads the seam fit there) | 94.5 % | 2.1 px |  |
+| raspberry-pi-keyboard-norwegian | official Raspberry Pi keyboard, Norwegian: 14.25 u compact, half-height top row, narrow Enter and 0.75 u keys beside it, numpad overlay, the berry key, half-height arrows | 93.1 % | 3.2 px |  |
+| swedish-office-grey | grey 100 % office board, **Swedish** ISO, photographed from 40 degrees up: rows foreshortened (vertical scale 0.82), case extent and heights fitted to the silhouette | 98.0 % | 1.8 px | the fitted back height (54 mm) is too tall for an office board: the raised strip behind the F-keys and the shading pull it up; check against a spec |
+| keychron-k2-top | Keychron K2, 75 % ANSI with Mac legends, from above; heights from the K2 Max's sourced numbers less a cap | 96.1 % | 0.06 px | light letters and dark-grey modifiers drawn one colour (the accent threshold) |
+| keychron-k8-grey-wood | Keychron K8 TKL ANSI, grey frame, red Esc, 19 degrees up; heights from the K8 Pro's sourced numbers | 94.4 % | 0.22 px | ten lit dark-grey modifiers drawn light grey |
+| keychron-q6-wrist-rest | Keychron Q6, 100 % German ISO, custom caps, a wide lens close up | 94.4 % | 3.6 px | teal and steel-blue caps sampled as one colour; the knob is not drawn |
+| logitech-mx-keys-top | Logitech MX Keys, US with Mac and Windows legends, Logitech's own key widths; corners by eye (the mask meets the frame) | 96.8 % | 0.21 px | the raised back strip is not drawn |
+| hhkb-pro-2-angled | HHKB Professional 2, charcoal, US; Topre drawn with the rubber-dome build (there is no Topre build) | 99.5 % | 0.89 px | the front-printed Fn layer is not in the description |
+| planck-ez-cyan | Planck EZ, 12 x 4 grid with a 2 u space bar, ZSA icon legends; border by eye | 94.2 % | 0.10 px | no Planck EZ product layout (the library's ortho_4x12 is all 1 u) |
+| cherry-g80-german | Cherry G80-3000, black, German ISO, every legend read; one case (the F-row 1 u up no longer splits it) | 99.2 % | 0.43 px | heights fitted to the outline |
+| realforce-103-top | Realforce 103, US, one Windows key, 7 u space bar; drawn with the rubber-dome build | 98.9 % | 0.74 px | border widened 2.5 mm a side to the case's bottom edge |
+| ibm-model-m-uk | IBM Model M, UK ISO, grey and white caps, the IBM badge and lock lights as decals; one case | 93.7 % | 0.52 px | heights assumed (only the overall 47 mm is sourced) |
+| varmilo-va87m-green | Varmilo VA87M, a steep, turned, shallow-focus photo; eight anchors by eye, case from the sourced size | 53.7 % | 44 px | **not gold**: the camera fit cannot reach a steep, wide-angle view from its start |
 | apple-wireless-keyboard-swedish | Apple Wireless Keyboard (A1314), **Swedish**, a steep packshot (56 degrees) turned 60 degrees: the key plane from four keys marked by eye (anchors), chiclet caps | 78.9 % | 0.9 px | **not gold yet**: the case is a wedge, not the battery tube, and the outline overlaps the photo only 79 %; the photo is the hardest kind (white on white, steep) |
 
 ## Not yet

@@ -27,3 +27,9 @@ keyboard-from-photo/eval/gold/gallery/
 
 # keyboard-from-photo: downloaded 3D models and other training data (each source credited in training/sources/)
 keyboard-from-photo/training/data/
+# keyboard-from-photo: add-entry.py's lock
+keyboard-from-photo/eval/gold/.gold.lock
+# keyboard-from-photo: training runs keep metrics, scores and the best model; the last step and trial runs stay local
+keyboard-from-photo/training/runs/*/model-last.pt
+keyboard-from-photo/training/runs/*/readings/
+keyboard-from-photo/training/runs/smoke/

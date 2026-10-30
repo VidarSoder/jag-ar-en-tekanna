@@ -1,0 +1,40 @@
+{
+  "id": "macbook-air-11-table",
+  "corners": [
+    [
+      0.251,
+      0.5182
+    ],
+    [
+      0.791,
+      0.6094
+    ],
+    [
+      0.7373,
+      0.8698
+    ],
+    [
+      0.0605,
+      0.7201
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d2d0cc",
+      "alphaCap": "#1c1c1e",
+      "alphaLegend": "#d8d8d8",
+      "modifierCap": "#1c1c1e",
+      "accentCap": null
+    }
+  },
+  "notes": "11-inch MacBook Air (2010) open on a table: the answer is the base's top face (hinge line at the back, front lip at the front), the lid above is not outlined, and the mask-derived corners lie on the lid and cut across the table, so were not used. Corners set on zoomed crops; the base is a wedge and the front corners are at the top of its rounded front edge. US ANSI by the long left shift and one-row Return (legends too small to read, en-US from the English words); compact laptop layout, no qmk ref (ref null, size other). Black island keys with flat tops (chiclet) on scissors (the known build of this class, not visible) stand proud of a flat deck: floating. The warm table light tints the aluminium; case albedo is a neutral light silver.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

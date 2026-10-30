@@ -1,0 +1,40 @@
+{
+  "id": "cherry-g84-4400ppagb-01",
+  "corners": [
+    [
+      0.04,
+      0.44
+    ],
+    [
+      0.89,
+      0.3
+    ],
+    [
+      0.966,
+      0.715
+    ],
+    [
+      0.067,
+      0.865
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:cherry-g84-4400",
+    "language": "en-GB",
+    "standard": "iso",
+    "size": "other",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#dedcd4",
+      "alphaCap": "#e4e2da",
+      "alphaLegend": "#3a3a3a",
+      "modifierCap": "#c8c6bc",
+      "accentCap": null
+    }
+  },
+  "notes": "Cherry ML4400 (G84-4400PPAGB/01), compact UK ISO with a trackball and two buttons at the right, a lock-light strip, coiled cable in plastic wrap beside it: catalog:cherry-g84-4400 (the catalog layout is US ANSI 85 keys, so here the UK ISO variant is not key for key; the pound sign on 3, euro on 4, tall Enter and the not-sign key show). White-grey case, near-white alphas, slightly darker modifier and function caps, dark legends. Seen at about 15 degrees on tarmac from the front-left, the F row along the upper edge. Cherry profile and MX-type switches are the product (switches not seen). Keys in a recessed deck: framed. The cables are not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

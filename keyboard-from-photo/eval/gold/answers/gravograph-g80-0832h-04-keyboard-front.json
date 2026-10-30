@@ -1,0 +1,40 @@
+{
+  "id": "gravograph-g80-0832h-04-keyboard-front",
+  "corners": [
+    [
+      0.077,
+      0.26
+    ],
+    [
+      0.918,
+      0.26
+    ],
+    [
+      0.95,
+      0.838
+    ],
+    [
+      0.051,
+      0.838
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e0d8b4",
+      "alphaCap": "#d0ccb6",
+      "alphaLegend": "#2a2a2a",
+      "modifierCap": "#b3b09e",
+      "accentCap": null
+    }
+  },
+  "notes": "Gravograph G80-0832H-04 (a Cherry G80 board for engraving machines): cream case with a wide top panel, rows F1-F19, a QWERTY main block with extra accented marks on the keys (Texte, Control, Alt), and a right-hand block with AE, O-slash, A-ring, Ae, Oe, Ue, N-tilde, C-cedilla and OE keys plus P1-P3 and Del Line: not a vocab layout, ref null, size other, standard none. Language null (a multi-language engraving keyboard). Cream-grey alphas, darker grey modifiers and function caps, dark legends. Profile oem is a look; build null: not visible. Keys sit in a recessed deck: framed. The coiled cable at the top is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

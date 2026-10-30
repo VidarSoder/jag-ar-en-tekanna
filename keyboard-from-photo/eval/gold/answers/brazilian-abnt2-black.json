@@ -1,0 +1,40 @@
+{
+  "id": "brazilian-abnt2-black",
+  "corners": [
+    [
+      0.061,
+      0.156
+    ],
+    [
+      0.936,
+      0.153
+    ],
+    [
+      0.989,
+      0.946
+    ],
+    [
+      0.011,
+      0.946
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1b1d",
+      "alphaCap": "#222224",
+      "alphaLegend": "#e8e8e6",
+      "modifierCap": "#222224",
+      "accentCap": null
+    }
+  },
+  "notes": "Black slim full-size Brazilian ABNT2 board (C-cedilla key, extra key beside the right shift, accents on the number row, ISO tall Enter), the Dell KB216-style frame with blue-printed Fn and hotkey legends. Language null: Portuguese (pt-BR) is not one of the six. qmk:fullsize_iso is the closest layout, not key for key (ABNT2 has 107 keys). All caps black, white legends, blue Fn-layer legends. Photo is a very wide straight view; the case looks wider at the front than at the back because of a slight camera tilt. The USB cable lies along the back edge and is not part of the board (the mask corner touched the plug, so the back edge is corrected to the case edge). Profile low-profile is the nearest name for the flat slim caps; rubber-dome membrane is a cue for an office board (not seen).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

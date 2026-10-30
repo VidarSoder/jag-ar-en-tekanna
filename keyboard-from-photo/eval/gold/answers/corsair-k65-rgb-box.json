@@ -1,0 +1,40 @@
+{
+  "id": "corsair-k65-rgb-box",
+  "corners": [
+    [
+      0.019,
+      0.242
+    ],
+    [
+      0.984,
+      0.252
+    ],
+    [
+      0.984,
+      0.795
+    ],
+    [
+      0.019,
+      0.785
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1a1a1b",
+      "alphaCap": "#1b1b1c",
+      "alphaLegend": "#c8c8c8",
+      "modifierCap": "#1b1b1c",
+      "accentCap": null
+    }
+  },
+  "notes": "Corsair K65 RGB tenkeyless (87 keys, ANSI, US legends) lying on its box, with media keys and a volume roller above the F row; photo is a slightly tilted straight top view (right side a little lower). All caps black, case black brushed aluminium, with per-key rainbow backlight: the legend print colour is not readable under the light, so a pale grey is a guess. The Left Ctrl cap is missing and a red Cherry MX switch shows in its place (so the build is seen, not only assumed: mx-plate-pcb), which is a defect of the photo, not a different cap set; accentCap null. Caps stand proud of a flat plate with no rim: floating. Corners: back = the top edge of the case, front = the front lip; the front face below it (about 0.04 of the height) is excluded. Profile oem is the nearest name (look only). The gold mask for this entry did not exist when I read it.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

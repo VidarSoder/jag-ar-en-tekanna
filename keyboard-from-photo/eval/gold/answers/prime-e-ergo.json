@@ -1,0 +1,40 @@
+{
+  "id": "prime-e-ergo",
+  "corners": [
+    [
+      0.0719,
+      0.1198
+    ],
+    [
+      0.9266,
+      0.1198
+    ],
+    [
+      0.9484,
+      0.8359
+    ],
+    [
+      0.0458,
+      0.8192
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#e4e4e2",
+      "alphaCap": "#1d6bd0",
+      "alphaLegend": "#9dbfe9",
+      "modifierCap": "#4cc6ea",
+      "accentCap": "#0b8f7f"
+    }
+  },
+  "notes": "Prime_E: a 45%-style ergonomic board with two angled halves (Alice-like staggered rows) in one stacked frosted-acrylic case, so unibody; no qmk ref in the vocab (ref null), standard none, size other. Corners are the virtual corners of the acrylic's straight edges (the plate has chamfered corners about 35 px across), carried on the top-face front edge, not the mask's corners; the case is wider at the front (perspective). Legends are faint light blue QWERTY with English words (Ctrl, Enter, Caps Lk): en-US. Profile oem is the best match for sculpted rows, not certain. Build mx-plate-pcb is inferred (hot-swap switches with the plate and standoffs showing around the caps, exposed screws), the caps stand proud of the plate: floating. Colours: cobalt-blue alphas, cyan modifiers, teal accent caps (Esc-column key and one at the right), a wooden artisan key at the top left and a clear resin key. Legends on the cyan caps are darker blue.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

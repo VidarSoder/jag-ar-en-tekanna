@@ -1,0 +1,751 @@
+{
+ "id": "akko-5075b-plus-iso",
+ "name": "Akko 5075B Plus (75 %, ISO UK)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://github.com/vial-kb/vial-qmk/blob/dd43959ae5c08d8a28d38a1acf7b04e86b14a344/keyboards/akko/5075/keymaps/vial/vial.json",
+   "what": "all key positions and sizes: the Vial KLE keymap (rows, x/y offsets, encoder at key 0,15) converted exactly; repo vial-kb/vial-qmk, commit dd43959ae5c08d8a28d38a1acf7b04e86b14a344, path keyboards/akko/5075/keymaps/vial/vial.json",
+   "licence": "vial-qmk, GPL-2.0-or-later"
+  },
+  {
+   "url": "https://github.com/vial-kb/vial-qmk/blob/dd43959ae5c08d8a28d38a1acf7b04e86b14a344/keyboards/akko/5075/info.json",
+   "what": "key legends (LAYOUT labels) and the single rotary encoder; info.json's own LAYOUT has a broken shift row (1.25u shift + gap), so positions come from vial.json",
+   "licence": "GPL-2.0-or-later"
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Black-Silver-5075B-Plus-ISO-DE-1_0f630f69-5f9c-41a4-9b81-98f7879fd71a.png?v=1764207951",
+   "what": "top-down ISO-DE packshot used to confirm the Vial positions on the 5075B Plus (gaps, Del, knob over the right column, right column 0.25u right of the arrows) and the ISO alpha block, plus the three indicator LEDs",
+   "licence": "Akko product photo, used for measurement only, not stored"
+  }
+ ],
+ "confidence": "high for positions: Vial definition for the Akko 5075 family (82 keys + encoder) converted exactly and every key checked against the top-down 5075B Plus packshot (within about 0.1u); medium for the ISO block: same frame with the standard ISO alpha block, confirmed on the ISO-DE photo (ISO Enter, 1.25u left Shift with the extra key, 1.75u right Shift); UK legends are the stock UK set, the photo shows DE caps",
+ "notes": "Converted from the Vial KLE of keyboards/akko/5075 (Akko's own maintainer jonylee@hfd; readme 'Hardware Supported: Akko 5075'). The 5075B Plus is one of the 5075 family; the packshot https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Black-Silver-5075B-Plus-ISO-DE-1_0f630f69-5f9c-41a4-9b81-98f7879fd71a.png?v=1764207951 (2000 px wide, about 98 px/u, Esc centre as anchor) matches it: F-row Esc | F1-F4 | F5-F8 | F9-F12 with 0.25u gaps, Del 0.25u after F12, the round knob (about 1.05u, ~20 mm across) centred over the right column at x 15.5-16.5 (KLE key '0,15' = knob press, Mute; the Vial 'e' encoder entry at x 16.75 is only the UI handle and is not a physical position), a 0.25u gap below the F-row, main block x 0-15, a 0.5u gap with three indicator LEDs, right column Home/PgUp/PgDn/End at x 15.5. Right Shift 1.75u, Up at (14.25, 4.5) dropped 0.25u, right mods Alt/Fn/Ctrl 1u, arrows at y 5.5 from x 13.25 (so the Right arrow sits 0.25u left of the column). Origin: top-left of Esc. ISO: 83 keys = 82 + 1 (ISO extra key beside the 1.25u left Shift; the ISO # key takes the space before Enter). ISO Enter top at x 13.5 (w 1.5) on the Q row, bottom part x 13.75 (w 1.25). Akko sells it as 'ISO-DE/UK/Nordic' with DE caps fitted; labels here are UK ISO. The knob is modelled as an encoder key at its key position; the LEDs are controls kind 'other'; LED centres measured on the photo (x 15.15, y 1.48 / 2.49 / 3.47, about 0.1u error): they sit in the 0.5u gap, level with the upper half of the number, Q and A rows.",
+ "controls": [
+  {
+   "kind": "other",
+   "x": 15.15,
+   "y": 1.48,
+   "diameterMm": null,
+   "label": "indicator LED 1",
+   "source": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Black-Silver-5075B-Plus-ISO-DE-1_0f630f69-5f9c-41a4-9b81-98f7879fd71a.png?v=1764207951"
+  },
+  {
+   "kind": "other",
+   "x": 15.15,
+   "y": 2.49,
+   "diameterMm": null,
+   "label": "indicator LED 2",
+   "source": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Black-Silver-5075B-Plus-ISO-DE-1_0f630f69-5f9c-41a4-9b81-98f7879fd71a.png?v=1764207951"
+  },
+  {
+   "kind": "other",
+   "x": 15.15,
+   "y": 3.47,
+   "diameterMm": null,
+   "label": "indicator LED 3",
+   "source": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Black-Silver-5075B-Plus-ISO-DE-1_0f630f69-5f9c-41a4-9b81-98f7879fd71a.png?v=1764207951"
+  }
+ ],
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Esc",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F1",
+   "role": "function"
+  },
+  {
+   "x": 2.25,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F2",
+   "role": "function"
+  },
+  {
+   "x": 3.25,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F3",
+   "role": "function"
+  },
+  {
+   "x": 4.25,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F4",
+   "role": "function"
+  },
+  {
+   "x": 5.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F5",
+   "role": "function"
+  },
+  {
+   "x": 6.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F6",
+   "role": "function"
+  },
+  {
+   "x": 7.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F7",
+   "role": "function"
+  },
+  {
+   "x": 8.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F8",
+   "role": "function"
+  },
+  {
+   "x": 9.75,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F9",
+   "role": "function"
+  },
+  {
+   "x": 10.75,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F10",
+   "role": "function"
+  },
+  {
+   "x": 11.75,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F11",
+   "role": "function"
+  },
+  {
+   "x": 12.75,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F12",
+   "role": "function"
+  },
+  {
+   "x": 14.0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Del",
+   "role": "nav"
+  },
+  {
+   "x": 15.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "",
+   "role": "media",
+   "kind": "encoder"
+  },
+  {
+   "x": 0,
+   "y": 1.25,
+   "w": 1,
+   "h": 1,
+   "label": "`",
+   "shift": "¬",
+   "role": "alpha"
+  },
+  {
+   "x": 1,
+   "y": 1.25,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 1.25,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 1.25,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "£",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 1.25,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 1.25,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 1.25,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 1.25,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 1.25,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 1.25,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 1.25,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 1.25,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 1.25,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 1.25,
+   "w": 2,
+   "h": 1,
+   "label": "Bksp",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 2.25,
+   "w": 1.5,
+   "h": 1,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1.5,
+   "y": 2.25,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2.5,
+   "y": 2.25,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3.5,
+   "y": 2.25,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 2.25,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 2.25,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 2.25,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 2.25,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 2.25,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 2.25,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 2.25,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 2.25,
+   "w": 1,
+   "h": 1,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 2.25,
+   "w": 1,
+   "h": 1,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 13.75,
+   "y": 2.25,
+   "w": 1.25,
+   "h": 2,
+   "label": "Enter",
+   "role": "modifier",
+   "x2": -0.25,
+   "y2": 0,
+   "w2": 1.5,
+   "h2": 1
+  },
+  {
+   "x": 0,
+   "y": 3.25,
+   "w": 1.75,
+   "h": 1,
+   "label": "Caps",
+   "role": "modifier"
+  },
+  {
+   "x": 1.75,
+   "y": 3.25,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 2.75,
+   "y": 3.25,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 3.25,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 3.25,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 3.25,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 3.25,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 3.25,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 3.25,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 3.25,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 3.25,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 3.25,
+   "w": 1,
+   "h": 1,
+   "label": "'",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 3.25,
+   "w": 1,
+   "h": 1,
+   "label": "#",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 0,
+   "y": 4.25,
+   "w": 1.25,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 4.25,
+   "w": 1,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 2.25,
+   "y": 4.25,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 3.25,
+   "y": 4.25,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 4.25,
+   "y": 4.25,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 5.25,
+   "y": 4.25,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 6.25,
+   "y": 4.25,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 7.25,
+   "y": 4.25,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 8.25,
+   "y": 4.25,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 9.25,
+   "y": 4.25,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 10.25,
+   "y": 4.25,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 11.25,
+   "y": 4.25,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 12.25,
+   "y": 4.25,
+   "w": 1.75,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 15.5,
+   "y": 1.25,
+   "w": 1,
+   "h": 1,
+   "label": "Home",
+   "role": "nav"
+  },
+  {
+   "x": 15.5,
+   "y": 2.25,
+   "w": 1,
+   "h": 1,
+   "label": "PgUp",
+   "role": "nav"
+  },
+  {
+   "x": 15.5,
+   "y": 3.25,
+   "w": 1,
+   "h": 1,
+   "label": "PgDn",
+   "role": "nav"
+  },
+  {
+   "x": 15.5,
+   "y": 4.25,
+   "w": 1,
+   "h": 1,
+   "label": "End",
+   "role": "nav"
+  },
+  {
+   "x": 14.25,
+   "y": 4.5,
+   "w": 1,
+   "h": 1,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 0,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 2.5,
+   "y": 5.25,
+   "w": 1.25,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 3.75,
+   "y": 5.25,
+   "w": 6.25,
+   "h": 1,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 10.0,
+   "y": 5.25,
+   "w": 1,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 11.0,
+   "y": 5.25,
+   "w": 1,
+   "h": 1,
+   "label": "Fn",
+   "role": "modifier"
+  },
+  {
+   "x": 12.0,
+   "y": 5.25,
+   "w": 1,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 13.25,
+   "y": 5.5,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 14.25,
+   "y": 5.5,
+   "w": 1,
+   "h": 1,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 15.25,
+   "y": 5.5,
+   "w": 1,
+   "h": 1,
+   "label": "→",
+   "role": "nav"
+  }
+ ]
+}

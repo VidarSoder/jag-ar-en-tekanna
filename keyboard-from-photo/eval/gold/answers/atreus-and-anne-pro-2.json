@@ -1,0 +1,40 @@
+{
+  "id": "atreus-and-anne-pro-2",
+  "corners": [
+    [
+      0.155,
+      0.126
+    ],
+    [
+      0.847,
+      0.135
+    ],
+    [
+      0.859,
+      0.442
+    ],
+    [
+      0.142,
+      0.434
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:60_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#e4e1d8",
+      "alphaCap": "#e2ded3",
+      "alphaLegend": "#b9b4a8",
+      "modifierCap": "#e2ded3",
+      "accentCap": "#3a382e"
+    }
+  },
+  "notes": "Two boards: the main one here is the Anne Pro 2 60 percent (ANSI, US legends, RGB backlight) at the top; the Atreus 42 on bamboo below it is not scored by these fields. Atreus bounding quad for the record (back-left, back-right, front-right, front-left, shares): 0.187,0.481 0.739,0.481 0.806,0.800 0.116,0.800; its case is V-shaped, so the quad is only the outer extents. Anne Pro 2 case is white plastic with a thin rim, caps stand proud of it (floating); the case sides and back edge are hidden by the caps, so the quad follows the outer edge of the caps, with the back edge estimated just behind the number row. The RGB light washes the colour: caps and case are cream-white, the shine-through legends are lit pink, cyan and green, so the legend colour is a rough unlit grey. The translucent artisan Esc key at the top left (dark resin with pink edge) is the accent. Profile oem and MX-type build are cues (Anne Pro 2 uses Gateron/Kailh MX-type switches), not seen. 61 keys, so qmk:60_ansi.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

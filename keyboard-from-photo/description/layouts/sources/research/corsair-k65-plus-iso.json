@@ -1,0 +1,748 @@
+{
+ "id": "corsair-k65-plus-iso",
+ "name": "Corsair K65 PLUS WIRELESS 75 % (ISO UK)",
+ "pitchMm": 19.05,
+ "sources": [
+  {
+   "url": "https://assets.corsair.com/image/upload/c_pad,b_white,q_90,h_2000,w_2000,f_jpg/products/Gaming-Keyboards/base-k65-plus-wireless-config/gallery/CH-91D401L-NA/K65_PLUS_WIRELESS_01.webp",
+   "what": "US ANSI top-down packshot at 2000 px (about 119 px/u): every key position, the dial and the three indicator LEDs measured",
+   "licence": "Corsair product photo, measured only, not stored"
+  },
+  {
+   "url": "https://assets.corsair.com/image/upload/c_pad,b_white,q_90,h_2000,w_2000,f_jpg/products/Gaming-Keyboards/base-k65-plus-wireless-config/gallery/CH-91D401L-ND/K65_PLUS_WIRELESS_01.webp",
+   "what": "Nordic ISO top-down packshot (2000 px): ISO Enter, 1.25u left Shift + extra key, same frame otherwise",
+   "licence": "Corsair product photo, measured only"
+  },
+  {
+   "url": "https://www.corsair.com/eu/en/p/keyboards/ch-91d401l-nd/k65-plus-wireless-75-percent-rgb-mechanical-gaming-keyboard-nd-ch-91d401l-nd",
+   "what": "Nordic (ND) layout sold, SKU CH-91D401L-ND (US SKU CH-91D401L-NA)",
+   "licence": "facts only"
+  }
+ ],
+ "confidence": "medium: no VIA/QMK definition exists (Corsair iCUE firmware); positions measured on the maker's render, which has mild perspective (caps right of centre show their right walls), so key-top centres were measured relative to neighbouring keys; all keys fall on a 0.25u grid within about 0.06u except the F-row-to-number-row gap, measured 0.2u (could be 0.25u); arrow drop measured 0.2-0.26u and set to 0.25u; dial and LEDs about 0.1u; ISO block confirmed on the Nordic packshot, UK legends assumed",
+ "notes": "Measured on https://assets.corsair.com/image/upload/c_pad,b_white,q_90,h_2000,w_2000,f_jpg/products/Gaming-Keyboards/base-k65-plus-wireless-config/gallery/CH-91D401L-NA/K65_PLUS_WIRELESS_01.webp (US, 2000 px, about 119.2 px/u horizontally, 117.3 px/u row pitch): origin top-left of Esc. F-row Esc | F1-F4 | F5-F8 | F9-F12 | Del with 0.25u gaps (Esc carries the Corsair sails), Del at x 14. Then the control dial (about 16.5 mm, 0.86u across) centred over the right column in the F-row line: modelled as a control kind 'dial', not a key, because it is a smaller case-mounted dial, not a switch in a key slot. Number row at y 1.2 (gap 0.2u measured). Main block x 0-15 (2u Bksp), a 0.25u gap, right column Home/PgUp/PgDn at x 15.25 (no fourth key). Right Shift 1.75u; Up at (14.25, 4.45), dropped 0.25u; three indicator LEDs (short dashes with A / Win-lock / padlock icons) right of Up under PgDn; bottom row 1.25u Ctrl/Win/Alt, 6.25u space, 1u Alt/Fn/Ctrl ending at x 13; arrows at x 13.25/14.25/15.25 dropped 0.25u, Right arrow aligned under the column. ISO: Nordic packshot https://assets.corsair.com/image/upload/c_pad,b_white,q_90,h_2000,w_2000,f_jpg/products/Gaming-Keyboards/base-k65-plus-wireless-config/gallery/CH-91D401L-ND/K65_PLUS_WIRELESS_01.webp shows ISO Enter (top 1.5u at x 13.5 on the Q row, bottom 1.25u), the extra key before Enter and the extra key beside a 1.25u left Shift; right Alt reads 'Alt Gr'. Labels are UK ISO. 82 keys; Corsair states the board as 75 % (no key count found).",
+ "controls": [
+  {
+   "kind": "dial",
+   "x": 15.72,
+   "y": 0.55,
+   "diameterMm": 16.5,
+   "label": "control dial (volume / brightness)",
+   "source": "https://assets.corsair.com/image/upload/c_pad,b_white,q_90,h_2000,w_2000,f_jpg/products/Gaming-Keyboards/base-k65-plus-wireless-config/gallery/CH-91D401L-NA/K65_PLUS_WIRELESS_01.webp"
+  },
+  {
+   "kind": "other",
+   "x": 15.7,
+   "y": 4.4,
+   "diameterMm": null,
+   "w": 0.15,
+   "h": 0.04,
+   "label": "indicator LED 1",
+   "source": "https://assets.corsair.com/image/upload/c_pad,b_white,q_90,h_2000,w_2000,f_jpg/products/Gaming-Keyboards/base-k65-plus-wireless-config/gallery/CH-91D401L-NA/K65_PLUS_WIRELESS_01.webp"
+  },
+  {
+   "kind": "other",
+   "x": 15.7,
+   "y": 4.74,
+   "diameterMm": null,
+   "w": 0.15,
+   "h": 0.04,
+   "label": "indicator LED 2",
+   "source": "https://assets.corsair.com/image/upload/c_pad,b_white,q_90,h_2000,w_2000,f_jpg/products/Gaming-Keyboards/base-k65-plus-wireless-config/gallery/CH-91D401L-NA/K65_PLUS_WIRELESS_01.webp"
+  },
+  {
+   "kind": "other",
+   "x": 15.7,
+   "y": 5.06,
+   "diameterMm": null,
+   "w": 0.15,
+   "h": 0.04,
+   "label": "indicator LED 3",
+   "source": "https://assets.corsair.com/image/upload/c_pad,b_white,q_90,h_2000,w_2000,f_jpg/products/Gaming-Keyboards/base-k65-plus-wireless-config/gallery/CH-91D401L-NA/K65_PLUS_WIRELESS_01.webp"
+  }
+ ],
+ "keys": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Esc",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F1",
+   "role": "function"
+  },
+  {
+   "x": 2.25,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F2",
+   "role": "function"
+  },
+  {
+   "x": 3.25,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F3",
+   "role": "function"
+  },
+  {
+   "x": 4.25,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F4",
+   "role": "function"
+  },
+  {
+   "x": 5.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F5",
+   "role": "function"
+  },
+  {
+   "x": 6.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F6",
+   "role": "function"
+  },
+  {
+   "x": 7.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F7",
+   "role": "function"
+  },
+  {
+   "x": 8.5,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F8",
+   "role": "function"
+  },
+  {
+   "x": 9.75,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F9",
+   "role": "function"
+  },
+  {
+   "x": 10.75,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F10",
+   "role": "function"
+  },
+  {
+   "x": 11.75,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F11",
+   "role": "function"
+  },
+  {
+   "x": 12.75,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "F12",
+   "role": "function"
+  },
+  {
+   "x": 14.0,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Del",
+   "role": "nav"
+  },
+  {
+   "x": 0,
+   "y": 1.2,
+   "w": 1,
+   "h": 1,
+   "label": "`",
+   "shift": "¬",
+   "role": "alpha"
+  },
+  {
+   "x": 1,
+   "y": 1.2,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 1.2,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "\"",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 1.2,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "£",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 1.2,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 1.2,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 1.2,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 1.2,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 1.2,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 1.2,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 1.2,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha"
+  },
+  {
+   "x": 11,
+   "y": 1.2,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 12,
+   "y": 1.2,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 13,
+   "y": 1.2,
+   "w": 2,
+   "h": 1,
+   "label": "Bksp",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 2.2,
+   "w": 1.5,
+   "h": 1,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1.5,
+   "y": 2.2,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 2.5,
+   "y": 2.2,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 3.5,
+   "y": 2.2,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 4.5,
+   "y": 2.2,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 5.5,
+   "y": 2.2,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 6.5,
+   "y": 2.2,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7.5,
+   "y": 2.2,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 8.5,
+   "y": 2.2,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9.5,
+   "y": 2.2,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 10.5,
+   "y": 2.2,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 11.5,
+   "y": 2.2,
+   "w": 1,
+   "h": 1,
+   "label": "[",
+   "shift": "{",
+   "role": "alpha"
+  },
+  {
+   "x": 12.5,
+   "y": 2.2,
+   "w": 1,
+   "h": 1,
+   "label": "]",
+   "shift": "}",
+   "role": "alpha"
+  },
+  {
+   "x": 13.75,
+   "y": 2.2,
+   "w": 1.25,
+   "h": 2,
+   "label": "Enter",
+   "role": "modifier",
+   "x2": -0.25,
+   "y2": 0,
+   "w2": 1.5,
+   "h2": 1
+  },
+  {
+   "x": 0,
+   "y": 3.2,
+   "w": 1.75,
+   "h": 1,
+   "label": "Caps",
+   "role": "modifier"
+  },
+  {
+   "x": 1.75,
+   "y": 3.2,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 2.75,
+   "y": 3.2,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 3.75,
+   "y": 3.2,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4.75,
+   "y": 3.2,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 5.75,
+   "y": 3.2,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 6.75,
+   "y": 3.2,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 7.75,
+   "y": 3.2,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 8.75,
+   "y": 3.2,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 9.75,
+   "y": 3.2,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 10.75,
+   "y": 3.2,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha"
+  },
+  {
+   "x": 11.75,
+   "y": 3.2,
+   "w": 1,
+   "h": 1,
+   "label": "'",
+   "shift": "@",
+   "role": "alpha"
+  },
+  {
+   "x": 12.75,
+   "y": 3.2,
+   "w": 1,
+   "h": 1,
+   "label": "#",
+   "shift": "~",
+   "role": "alpha"
+  },
+  {
+   "x": 0,
+   "y": 4.2,
+   "w": 1.25,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 4.2,
+   "w": 1,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 2.25,
+   "y": 4.2,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 3.25,
+   "y": 4.2,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 4.25,
+   "y": 4.2,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 5.25,
+   "y": 4.2,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 6.25,
+   "y": 4.2,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 7.25,
+   "y": 4.2,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 8.25,
+   "y": 4.2,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 9.25,
+   "y": 4.2,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 10.25,
+   "y": 4.2,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  },
+  {
+   "x": 11.25,
+   "y": 4.2,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha"
+  },
+  {
+   "x": 12.25,
+   "y": 4.2,
+   "w": 1.75,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 15.25,
+   "y": 1.2,
+   "w": 1,
+   "h": 1,
+   "label": "Home",
+   "role": "nav"
+  },
+  {
+   "x": 15.25,
+   "y": 2.2,
+   "w": 1,
+   "h": 1,
+   "label": "PgUp",
+   "role": "nav"
+  },
+  {
+   "x": 15.25,
+   "y": 3.2,
+   "w": 1,
+   "h": 1,
+   "label": "PgDn",
+   "role": "nav"
+  },
+  {
+   "x": 14.25,
+   "y": 4.45,
+   "w": 1,
+   "h": 1,
+   "label": "↑",
+   "role": "nav"
+  },
+  {
+   "x": 0,
+   "y": 5.2,
+   "w": 1.25,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 1.25,
+   "y": 5.2,
+   "w": 1.25,
+   "h": 1,
+   "label": "Win",
+   "role": "modifier"
+  },
+  {
+   "x": 2.5,
+   "y": 5.2,
+   "w": 1.25,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 3.75,
+   "y": 5.2,
+   "w": 6.25,
+   "h": 1,
+   "label": "",
+   "role": "space"
+  },
+  {
+   "x": 10.0,
+   "y": 5.2,
+   "w": 1,
+   "h": 1,
+   "label": "AltGr",
+   "role": "modifier"
+  },
+  {
+   "x": 11.0,
+   "y": 5.2,
+   "w": 1,
+   "h": 1,
+   "label": "Fn",
+   "role": "modifier"
+  },
+  {
+   "x": 12.0,
+   "y": 5.2,
+   "w": 1,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 13.25,
+   "y": 5.45,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "nav"
+  },
+  {
+   "x": 14.25,
+   "y": 5.45,
+   "w": 1,
+   "h": 1,
+   "label": "↓",
+   "role": "nav"
+  },
+  {
+   "x": 15.25,
+   "y": 5.45,
+   "w": 1,
+   "h": 1,
+   "label": "→",
+   "role": "nav"
+  }
+ ]
+}

@@ -1,0 +1,329 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-29: a ZSA Planck EZ, 40 % ortholinear, 12 x 4 keys on one grid with a 2 u space bar in the middle of the bottom row (the MIT layout, 47 keys), photographed straight from above on cyan cloth. Black case, dark charcoal caps with white legends as ZSA prints them: tab arrow, backspace icon, ESC, Shift and Enter as filled arrows, the punctuation keys with shift before the unshifted sign side by side (< ,  > .  ? /  : ;  \" '), a Ψ key at the bottom left, CTRL ALT OS, the two layer keys (stacked squares: Lower lights the bottom one, Raise the top), outline arrows left, down, up, right. Homing bars on F and J. Two small metal tabs show under the front edge below the space bar (not modelled).",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ]
+ },
+ "guess": [
+  124,
+  7,
+  10
+ ],
+ "rows": [
+  [
+   "main",
+   0,
+   "Tab:1 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | Backspace:1"
+  ],
+  [
+   "main",
+   1,
+   "Esc:1 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1"
+  ],
+  [
+   "main",
+   2,
+   "Shift:1 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Enter:1"
+  ],
+  [
+   "main",
+   3,
+   "Backlight:1 | Ctrl:1 | Alt:1 | OS:1 | Lower:1 | Space:2 | Raise:1 | Left:1 | Down:1 | Up:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "Tab": {
+   "main": "⇥",
+   "style": "center"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Backspace": {
+   "main": "⌫",
+   "style": "center"
+  },
+  "Esc": {
+   "main": "ESC",
+   "style": "small"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  "Shift": {
+   "main": "⬆",
+   "style": "center"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Backlight": {
+   "main": "Ψ",
+   "style": "center"
+  },
+  "Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "OS": {
+   "main": "OS",
+   "style": "small"
+  },
+  "Lower": {
+   "main": "≋",
+   "style": "center"
+  },
+  "Raise": {
+   "main": "≋",
+   "style": "center"
+  },
+  "Left": {
+   "main": "⇦",
+   "style": "center"
+  },
+  "Down": {
+   "main": "⇩",
+   "style": "center"
+  },
+  "Up": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "Right": {
+   "main": "⇨",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#e8e8ea",
+ "describe": {
+  "colours": {
+   "case": "#17181a",
+   "cap": "#2e2f33",
+   "legend": "#e8e8ea"
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "cues",
+    "build": "mx-plate-pcb",
+    "note": "The Planck EZ is a hot-swap MX board (switches on a plate over the PCB); the caps float over it. Plate, PCB and stabilizer drawn are the MX build's typical ones (assumed, not seen)."
+   }
+  },
+  "name": "ZSA Planck EZ, black, 40 % ortholinear (MIT layout)",
+  "frontHeightMm": 14.0,
+  "backHeightMm": 14.0,
+  "cornerRadiusMm": 3.0,
+  "bezelMm": {
+   "left": 1.5,
+   "top": 1.5,
+   "right": 1.5,
+   "bottom": 2.5
+  },
+  "keySinkMm": -1.0,
+  "form": {
+   "size": "40",
+   "arrangement": "ortholinear",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "none",
+   "enter": "1u",
+   "leftShift": "other",
+   "rightShift": "none",
+   "backspace": "1u",
+   "bottomRow": "grid",
+   "functionRow": "none",
+   "arrows": "in-row",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "unknown",
+   "sculpt": "unknown",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "both",
+    "method": "unknown",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "flat",
+   "cornerRadiusMm": 3.0,
+   "heightMm": {
+    "front": 14.0,
+    "back": 14.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "assumed",
+    "confidence": 0.2,
+    "by": "claude",
+    "note": "Seen only from straight above; no sourced profile for the Planck EZ's caps (catalog/boards.json olkb-planck has none), so the builder draws its default OEM rows."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.2,
+    "by": "claude",
+    "note": "Not visible from above and not in catalog/boards.json (olkb-planck: no sourced dimensions). A thin flat case is assumed."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "The outline in key units times 19.05 mm (the standard pitch)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US symbols; ZSA's own icons for the layer keys."
+   },
+   "/layout/bottomRow": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "A grid with one 2 u space bar in the middle (MIT layout)."
+   }
+  }
+ }
+}

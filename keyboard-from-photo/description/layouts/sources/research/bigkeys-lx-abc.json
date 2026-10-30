@@ -1,0 +1,556 @@
+{
+ "id": "bigkeys-lx-abc",
+ "name": "BigKeys LX, ABC (alphabetical) layout",
+ "pitchMm": 25.4,
+ "sources": [
+  {
+   "url": "https://azatdemoloanprogram.org/wp-content/uploads/2006/11/LX-Color-ABC.jpg",
+   "what": "top-down product photo of the BigKeys LX Color ABC (640x239 px), viewed in the browser, not saved: every key's legend and position, rows counted (10 + 11 + 11 + 10 + 4 + 10 + 4 = 60), positions measured relative to the ~42 px key pitch"
+  },
+  {
+   "url": "https://www.ergocanada.com/products/keyboards/big_keys/bigkeys_bklx.html",
+   "what": "60 keys, 1 in square keys with 0.75 in legend area, key pitch 25.4 mm, 19 x 7 x 1 in; the F key is the Fn modifier (F + number = F1-F10, F + arrows = Home/End/PgUp/PgDn, F + P = PrtScr); '/' sits under Caps Lock and '`' under Ctrl"
+  },
+  {
+   "url": "https://files.ablenetinc.com/BigCommerce/content/html/Downloads/Computer_Access/bigkeys_lx_quick_start_guide.pdf",
+   "what": "F-key combinations: [ = F+;  ] = F+'  { = F+:  } = F+\"  F11 = F+/  F12 = F+`  € = F+E  PrtScr = F+P"
+  },
+  {
+   "url": "https://www.ergocanada.com/products/keyboards/big_keys/bk_lx_change_keys.pdf",
+   "what": "ABC and QWERTY use the same key positions; only the 26 letter caps move (and a switch on the bottom)"
+  }
+ ],
+ "confidence": "medium: the key set, order and count (60) are read directly from a clear top-down photo of the ABC model and agree with the spec (60 keys, '/' under Caps Lock, '`' under Ctrl); positions are measured from a 640 px photo (about ±0.1u), and the photo's scale suggests a pitch nearer 26.5 mm than the stated 25.4 mm",
+ "notes": "Main block: number row (10 keys, offset 0.45u right, 0.3u gap below it), then A-J + Backspace, K-S + ; + ', Tab + T-Z + , + 2x2 Enter, Shift + Alt + 6u Space + . . Right block (starts 11.35u from the left edge, level with the number row): Caps Lock, Ctrl, Ins, Del, Esc over / ` - = \\. Arrow keys: a diamond of four 1u keys (Up top, Left and Right sides, Down bottom), modelled as a 2x2 grid rotated 45° clockwise about its centre (rx, ry = 13.89, 3.74); x, y of those keys are the unrotated top-left corners in absolute u (KLE rule: rotate the key's rectangle about (rx, ry)). In the photo the diamond's opposite keys sit about 1.33u apart, a little tighter than the 1.41u this gives. 'fn' = the function printed or documented with the F key. The F letter key is the Fn modifier (no separate Fn key). ABC legends: in ABC mode the letter caps are physically in alphabetical order and a switch on the bottom tells the firmware.",
+ "keys": [
+  {
+   "x": 0.45,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "1",
+   "shift": "!",
+   "role": "alpha",
+   "fn": "F1"
+  },
+  {
+   "x": 1.45,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "2",
+   "shift": "@",
+   "role": "alpha",
+   "fn": "F2"
+  },
+  {
+   "x": 2.45,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "3",
+   "shift": "#",
+   "role": "alpha",
+   "fn": "F3"
+  },
+  {
+   "x": 3.45,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "4",
+   "shift": "$",
+   "role": "alpha",
+   "fn": "F4"
+  },
+  {
+   "x": 4.45,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "5",
+   "shift": "%",
+   "role": "alpha",
+   "fn": "F5"
+  },
+  {
+   "x": 5.45,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "6",
+   "shift": "^",
+   "role": "alpha",
+   "fn": "F6"
+  },
+  {
+   "x": 6.45,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "7",
+   "shift": "&",
+   "role": "alpha",
+   "fn": "F7"
+  },
+  {
+   "x": 7.45,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "8",
+   "shift": "*",
+   "role": "alpha",
+   "fn": "F8"
+  },
+  {
+   "x": 8.45,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "9",
+   "shift": "(",
+   "role": "alpha",
+   "fn": "F9"
+  },
+  {
+   "x": 9.45,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "0",
+   "shift": ")",
+   "role": "alpha",
+   "fn": "F10"
+  },
+  {
+   "x": 11.35,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Caps Lock",
+   "role": "modifier"
+  },
+  {
+   "x": 12.35,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Ctrl",
+   "role": "modifier"
+  },
+  {
+   "x": 13.35,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Ins",
+   "role": "nav"
+  },
+  {
+   "x": 14.35,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Del",
+   "role": "nav"
+  },
+  {
+   "x": 15.35,
+   "y": 0,
+   "w": 1,
+   "h": 1,
+   "label": "Esc",
+   "role": "system"
+  },
+  {
+   "x": 11.35,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "/",
+   "shift": "?",
+   "role": "alpha",
+   "fn": "F11"
+  },
+  {
+   "x": 12.35,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "`",
+   "shift": "~",
+   "role": "alpha",
+   "fn": "F12"
+  },
+  {
+   "x": 13.35,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "-",
+   "shift": "_",
+   "role": "alpha"
+  },
+  {
+   "x": 14.35,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "=",
+   "shift": "+",
+   "role": "alpha"
+  },
+  {
+   "x": 15.35,
+   "y": 1,
+   "w": 1,
+   "h": 1,
+   "label": "\\",
+   "shift": "|",
+   "role": "alpha"
+  },
+  {
+   "x": 0,
+   "y": 1.3,
+   "w": 1,
+   "h": 1,
+   "label": "A",
+   "role": "alpha"
+  },
+  {
+   "x": 1,
+   "y": 1.3,
+   "w": 1,
+   "h": 1,
+   "label": "B",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 1.3,
+   "w": 1,
+   "h": 1,
+   "label": "C",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 1.3,
+   "w": 1,
+   "h": 1,
+   "label": "D",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 1.3,
+   "w": 1,
+   "h": 1,
+   "label": "E",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 1.3,
+   "w": 1,
+   "h": 1,
+   "label": "F",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 1.3,
+   "w": 1,
+   "h": 1,
+   "label": "G",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 1.3,
+   "w": 1,
+   "h": 1,
+   "label": "H",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 1.3,
+   "w": 1,
+   "h": 1,
+   "label": "I",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 1.3,
+   "w": 1,
+   "h": 1,
+   "label": "J",
+   "role": "alpha"
+  },
+  {
+   "x": 10,
+   "y": 1.3,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "modifier"
+  },
+  {
+   "x": 0,
+   "y": 2.3,
+   "w": 1,
+   "h": 1,
+   "label": "K",
+   "role": "alpha"
+  },
+  {
+   "x": 1,
+   "y": 2.3,
+   "w": 1,
+   "h": 1,
+   "label": "L",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 2.3,
+   "w": 1,
+   "h": 1,
+   "label": "M",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 2.3,
+   "w": 1,
+   "h": 1,
+   "label": "N",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 2.3,
+   "w": 1,
+   "h": 1,
+   "label": "O",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 2.3,
+   "w": 1,
+   "h": 1,
+   "label": "P",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 2.3,
+   "w": 1,
+   "h": 1,
+   "label": "Q",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 2.3,
+   "w": 1,
+   "h": 1,
+   "label": "R",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 2.3,
+   "w": 1,
+   "h": 1,
+   "label": "S",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 2.3,
+   "w": 1,
+   "h": 1,
+   "label": ";",
+   "shift": ":",
+   "role": "alpha",
+   "fn": "["
+  },
+  {
+   "x": 10,
+   "y": 2.3,
+   "w": 1,
+   "h": 1,
+   "label": "'",
+   "shift": "\"",
+   "role": "alpha",
+   "fn": "]"
+  },
+  {
+   "x": 12.89,
+   "y": 2.74,
+   "w": 1,
+   "h": 1,
+   "label": "↑",
+   "role": "nav",
+   "r": 45,
+   "rx": 13.89,
+   "ry": 3.74,
+   "fn": "PgUp"
+  },
+  {
+   "x": 13.89,
+   "y": 2.74,
+   "w": 1,
+   "h": 1,
+   "label": "→",
+   "role": "nav",
+   "r": 45,
+   "rx": 13.89,
+   "ry": 3.74,
+   "fn": "End"
+  },
+  {
+   "x": 0,
+   "y": 3.3,
+   "w": 1,
+   "h": 1,
+   "label": "Tab",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 3.3,
+   "w": 1,
+   "h": 1,
+   "label": "T",
+   "role": "alpha"
+  },
+  {
+   "x": 2,
+   "y": 3.3,
+   "w": 1,
+   "h": 1,
+   "label": "U",
+   "role": "alpha"
+  },
+  {
+   "x": 3,
+   "y": 3.3,
+   "w": 1,
+   "h": 1,
+   "label": "V",
+   "role": "alpha"
+  },
+  {
+   "x": 4,
+   "y": 3.3,
+   "w": 1,
+   "h": 1,
+   "label": "W",
+   "role": "alpha"
+  },
+  {
+   "x": 5,
+   "y": 3.3,
+   "w": 1,
+   "h": 1,
+   "label": "X",
+   "role": "alpha"
+  },
+  {
+   "x": 6,
+   "y": 3.3,
+   "w": 1,
+   "h": 1,
+   "label": "Y",
+   "role": "alpha"
+  },
+  {
+   "x": 7,
+   "y": 3.3,
+   "w": 1,
+   "h": 1,
+   "label": "Z",
+   "role": "alpha"
+  },
+  {
+   "x": 8,
+   "y": 3.3,
+   "w": 1,
+   "h": 1,
+   "label": ",",
+   "shift": "<",
+   "role": "alpha"
+  },
+  {
+   "x": 9,
+   "y": 3.3,
+   "w": 2,
+   "h": 2,
+   "label": "↵",
+   "role": "modifier"
+  },
+  {
+   "x": 12.89,
+   "y": 3.74,
+   "w": 1,
+   "h": 1,
+   "label": "←",
+   "role": "nav",
+   "r": 45,
+   "rx": 13.89,
+   "ry": 3.74,
+   "fn": "Home"
+  },
+  {
+   "x": 13.89,
+   "y": 3.74,
+   "w": 1,
+   "h": 1,
+   "label": "↓",
+   "role": "nav",
+   "r": 45,
+   "rx": 13.89,
+   "ry": 3.74,
+   "fn": "PgDn"
+  },
+  {
+   "x": 0,
+   "y": 4.3,
+   "w": 1,
+   "h": 1,
+   "label": "Shift",
+   "role": "modifier"
+  },
+  {
+   "x": 1,
+   "y": 4.3,
+   "w": 1,
+   "h": 1,
+   "label": "Alt",
+   "role": "modifier"
+  },
+  {
+   "x": 2,
+   "y": 4.3,
+   "w": 6,
+   "h": 1,
+   "label": "Space",
+   "role": "space"
+  },
+  {
+   "x": 8,
+   "y": 4.3,
+   "w": 1,
+   "h": 1,
+   "label": ".",
+   "shift": ">",
+   "role": "alpha"
+  }
+ ]
+}

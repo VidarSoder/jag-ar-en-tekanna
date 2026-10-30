@@ -1,0 +1,40 @@
+{
+  "id": "imac-g3-keyboard",
+  "corners": [
+    [
+      0.015,
+      0.037
+    ],
+    [
+      0.988,
+      0.078
+    ],
+    [
+      0.988,
+      0.945
+    ],
+    [
+      0.015,
+      0.945
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d2dce4",
+      "alphaCap": "#26272b",
+      "alphaLegend": "#ece9d8",
+      "modifierCap": "#26272b",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple USB Keyboard (iMac G3, 1998) with Polish legends (Pomoc, Cyfry, z-dot, l-stroke, e/a-ogonek, QWERTZ order). Language null: Polish is not one of the six. ISO shapes (tall Return), about 108 keys with function row and numpad, so ref null (Apple layout). Case is translucent ice-blue plastic; back strip is narrower than the front body (notches at both ends), so the quad is the circumscribing rectangle with the back edge along the vent strip; the photo is slightly tilted. Graphite caps with cream legends. Profile low-profile is the nearest name for the short flat caps (look only); build null, mechanism not visible. Caps stand on a flat translucent deck with no real rim, so floating.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

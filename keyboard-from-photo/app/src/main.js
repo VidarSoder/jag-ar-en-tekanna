@@ -77,7 +77,8 @@ async function fromExample(id) {
   progress("build", 0);
   await loaded;
   if (stale()) return;
-  current = { id, name: info.name, keys: info.keys, build: model.build, footprintMm: model.footprintMm };
+  current = { id, name: info.name, keys: info.keys, build: model.build, footprintMm: model.footprintMm,
+              description: `examples/${id}/description.json?v=${info.v}` };
   mv.pause();
   mv.currentTime = 0;
   await wait(reduced ? 0 : 500);                           // the verdict has its moment
@@ -126,7 +127,7 @@ function showModel(bytes) {
   if (modelUrl) URL.revokeObjectURL(modelUrl);
   modelUrl = URL.createObjectURL(new Blob([bytes], { type: "model/gltf-binary" }));
   mv.src = modelUrl;
-  return { build: { internals: a.internals, beats: a.beats ?? [], durationS: a.durationS, liftMm: a.liftMm ?? {} },
+  return { build: { internals: a.internals, beats: a.beats ?? [], durationS: a.durationS, liftMm: a.liftMm ?? {}, anatomy: a.anatomy ?? {} },
            footprintMm: a.footprintMm };
 }
 
@@ -138,6 +139,8 @@ function reveal() {
   $("stamp").classList.remove("show");
   play();
   $("speed").textContent = num(current.keys);
+  $("spec-text").textContent = current.standard ? "tangenter i vårt standardtangentbord – ditt foto läses inte än"
+    : current.read ? "tangenter, lästa från ditt foto (provläsning)" : "tangenter, var och en på sin plats";
   $("spec").classList.add("on");
   setActions("ready");
   window.ready = true;                                     // for capturing the page when it is done
@@ -151,7 +154,8 @@ function reveal() {
 const PARTS = { case: "Hölje", "layer:pcb": "Kretskort", "layer:plate": "Stålplatta", "layer:membrane": "Membran",
   "layer:domeweb": "Kupolmatta", "layer:backplate": "Bottenplatta", stabs: "stabilisatorer", keys: "tangenter" };
 const SWITCHES = { "mx-plate-pcb": "brytare", "rubber-dome-membrane": "gummikupoler", "scissor-membrane": "saxar" };
-const BEATS = { plan: "Ritar planen", anatomy: "Alla delar", assemble: "Monterar", type: "Skriver SEETANGENT", done: "Klart" };
+const BEATS = { plan: "Ritar planen", traces: "Kopparbanorna trycks", components: "Dioder, rad för rad", controller: "Styrkrets och USB-C",
+  anatomy: "Alla delar", assemble: "Monterar", power: "Ström på", type: "Skriver SEETANGENT", texture: "Fotot läggs på", done: "Klart" };
 // Every shot is framed from the board itself (its footprint, the stack's height) and the view's
 // shape, aimed at the keyboard (the setting centres it on the origin): the plan from above, the
 // exploded stack from low at the side, the assembly with the caps still above it, the typing from
@@ -178,6 +182,43 @@ function shot(name, info) {
   const r = s.margin * Math.max(across / 2 / th, tall / 2 / tv) + deep / 2 * Math.sin(p);
   const radius = Math.min(Math.max(r, 0.2), 2.4);
   return { orbit: `${s.az}deg ${s.polar}deg ${radius.toFixed(3)}m`, target: `0m ${(h / 2).toFixed(3)}m ${s.wide ? "-0.03m" : "0m"}` };
+}
+// A close shot: the region w x h (mm) round a point of the board (x right, y back, z up, mm from
+// its front-left corner), or round a point of the room (gl, metres), seen from az and polar.
+function framed(info, { x = 0, y = 0, z = 0, gl = null, w, h, az, polar, margin = 1.08 }) {
+  const W = info.footprintMm?.width ?? 440, D = info.footprintMm?.depth ?? 140;
+  const box = mv.getBoundingClientRect(), aspect = box.width / Math.max(box.height, 1);
+  const tv = Math.tan(16 * Math.PI / 180), th = tv * aspect;
+  const r = Math.min(Math.max(margin * Math.max(w / 2000 / th, h / 2000 / tv), 0.18), 2.4);
+  const [tx, ty, tz] = gl ?? [(x - W / 2) / 1000, z / 1000, -(y - D / 2) / 1000];
+  return { orbit: `${az}deg ${polar}deg ${r.toFixed(3)}m`, target: `${tx.toFixed(4)}m ${ty.toFixed(4)}m ${tz.toFixed(4)}m` };
+}
+
+// The camera's script for a build, from its beats: the stack as it grows; on a board populated
+// on the spot, close on its left half as the traces print, across to its right half as the rows
+// of parts arrive, onto the chip as it lands, out to the stack as the plate comes; close on the
+// board as it assembles; low as the light passes under the caps; the keyboard and the monitor
+// together as it types; over the board as the photo is laid on.
+function script(info, beats, end) {
+  const at = (part) => beats.find((b) => b.part === part)?.at;
+  const W = info.footprintMm?.width ?? 440, D = info.footprintMm?.depth ?? 140;
+  const lift = info.build?.liftMm ?? {}, board = (lift["layer:pcb"] ?? 34) + 2;
+  const chip = info.build?.anatomy?.controller?.atMm;
+  const cues = [];
+  const cue = (t, view) => { if (t != null) cues.push([t, view]); };
+  if (at("traces") != null) {
+    cue(at("layer:pcb"), () => framed(info, { x: W * 0.3, y: D / 2, z: board, w: W * 0.62, h: D * 1.3, az: -30, polar: 56 }));
+    cue(at("components"), () => framed(info, { x: W * 0.68, y: D / 2, z: board, w: W * 0.62, h: D * 1.3, az: -14, polar: 52 }));
+    if (chip) cue(at("controller"), () => framed(info, { x: chip[0], y: chip[1], z: board, w: 120, h: 90, az: -24, polar: 50 }));
+    cue(at("layer:plate"), () => shot("stack", info));
+  } else {
+    cue(at("case") + 0.15, () => shot("stack", info));
+  }
+  cue(at("assemble"), () => shot("board", info));
+  cue(at("power") != null ? at("power") - 0.3 : null, () => framed(info, { x: W / 2, y: D * 0.45, z: 18, w: W * 0.95, h: D * 1.6, az: -10, polar: 58 }));
+  cue(at("type") != null ? at("type") - 0.25 : at("done") - 0.6, () => framed(info, { gl: [0, 0.15, -0.21], w: 860, h: 600, az: -6, polar: 73, margin: 1.02 }));
+  cue(at("texture") != null ? at("texture") - 0.3 : null, () => framed(info, { x: W / 2, y: D * 0.5, z: 12, w: W * 1.02, h: D * 1.5, az: -8, polar: 50 }));
+  return cues.sort((a, b) => a[0] - b[0]);
 }
 const DIM = 0.55;                                          // the room's light while the board is built
 let playing = 0;
@@ -210,13 +251,13 @@ function play() {
     return;
   }
   const at = (part, fallback) => beats.find((b) => b.part === part)?.at ?? fallback;
-  const assemble = at("assemble", end / 2), built = at("type", end);
+  const assemble = at("assemble", end / 2), built = at("power", at("type", end)) + 0.6;   // the room lights up with the power
   mv.interpolationDecay = 260;                              // the camera glides rather than snaps
   aim("plan");
   mv.jumpCameraToGoal();
   mv.exposure = DIM;
   mv.play({ repetitions: 1 });
-  const cues = [[at("case", 0.45) + 0.15, "stack"], [assemble, "board"], [built - 0.35, "keys"]];
+  const cues = script(current, beats, end);
   const tick = () => {
     if (run !== playing) return;
     const t = mv.currentTime;
@@ -227,8 +268,8 @@ function play() {
     $("status-pct").textContent = `${Math.round(f * 100)} %`;
     $("status-bar").style.transform = `scaleX(${f.toFixed(3)})`;
     while (cues.length && t >= cues[0][0]) {               // the next shot, unless the visitor took the camera
-      const [, name] = cues.shift();
-      if (!userMoved) aim(name);
+      const [, view] = cues.shift();
+      if (!userMoved) { const v = view(); mv.cameraOrbit = v.orbit; mv.cameraTarget = v.target; }
     }
     const light = Math.min(Math.max((t - (built - 0.9)) / 0.9, 0), 1);
     mv.exposure = DIM + (1 - DIM) * light * light * (3 - 2 * light);
@@ -269,11 +310,52 @@ async function fromPhoto(file) {
   }
   if (stale()) return;
   showPhotoOnStage(bitmap);
+  // On this machine, the trained reader reads the photo (training/reader/serve-reading.py) and the
+  // builder builds what it read; elsewhere, or with the reader not running, the standard keyboard.
+  const read = readPhoto(file);
+  const bytes = read.then((r) => r?.bytes ?? fetch("standard/model.glb").then((s) => s.arrayBuffer()));
   await sweep("read", reduced ? 200 : 1400, stale);
   if (stale()) return;
-  $("status").classList.remove("on");
-  notice("Egna foton kan SeeTangent inte läsa än", "Vi tränar läsningen just nu. Testa ett av exemplen nedanför så länge.");
-  setActions("ready-photo");
+  // Without the reader, the page builds the standard keyboard (publishing/make-standard.py), the same
+  // build any read keyboard gets, and says so.
+  let model;
+  try {
+    const loaded = new Promise((resolve) => mv.addEventListener("load", resolve, { once: true }));
+    model = showModel(await bytes);
+    progress("build", 0);
+    await loaded;
+  } catch {
+    $("status").classList.remove("on");
+    notice("Egna foton kan SeeTangent inte läsa än", "Vi tränar läsningen just nu. Testa ett av exemplen nedanför så länge.");
+    setActions("ready-photo");
+    return;
+  }
+  if (stale()) return;
+  const reading = await read;
+  current = reading
+    ? { id: "read", read: true, name: "Ditt tangentbord", keys: reading.keys, build: model.build, footprintMm: model.footprintMm }
+    : { id: "standard", standard: true, name: "Standardtangentbord", keys: STANDARD_KEYS, build: model.build,
+        footprintMm: model.footprintMm, description: "standard/description.json" };
+  mv.pause();
+  mv.currentTime = 0;
+  reveal();
+}
+const STANDARD_KEYS = 88;                                  // description/standard/standard-keyboard.json: a TKL ISO
+const READER = "http://127.0.0.1:4822/read";
+
+// The photo read by the local reader: the built keyboard and what was read, or null when the page is
+// not on this machine or the reader is not running (it is tried once per photo, 60 s at most).
+async function readPhoto(file) {
+  if (!["localhost", "127.0.0.1"].includes(location.hostname)) return null;
+  try {
+    const r = await fetch(READER, { method: "POST", body: file, signal: AbortSignal.timeout(60000) });
+    if (!r.ok) return null;
+    const reading = JSON.parse(decodeURIComponent(r.headers.get("X-Reading") ?? "{}"));
+    console.info("read:", reading);                        // the names and how sure, for whoever tries it
+    return { ...reading, bytes: await r.arrayBuffer() };
+  } catch {
+    return null;
+  }
 }
 
 function begin() {
@@ -430,6 +512,18 @@ document.addEventListener("pointerup", (e) => {
 const saveMenu = $("save-menu");
 const openSaveMenu = (open) => { saveMenu.classList.toggle("open", open); $("save").setAttribute("aria-expanded", String(open)); };
 $("save").onclick = () => usable($("save")) && openSaveMenu(!saveMenu.classList.contains("open"));
+// The description: everything read from the photo, as keyboard/1, the input the builder and every
+// later generator takes.
+saveMenu.querySelector('[data-format="json"]').onclick = async (e) => {
+  openSaveMenu(false);
+  e.currentTarget.blur();
+  if (!current?.description) return;
+  const blob = await fetch(current.description).then((r) => r.blob());
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `${current.id}.keyboard.json` });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
 saveMenu.querySelector('[data-format="glb"]').onclick = async (e) => {
   openSaveMenu(false);
   e.currentTarget.blur();

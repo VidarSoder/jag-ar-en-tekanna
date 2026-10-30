@@ -1,0 +1,40 @@
+{
+  "id": "dell-kb522-russian",
+  "corners": [
+    [
+      0.075,
+      0.108
+    ],
+    [
+      0.932,
+      0.11
+    ],
+    [
+      0.966,
+      0.613
+    ],
+    [
+      0.034,
+      0.613
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1c1f",
+      "alphaCap": "#222326",
+      "alphaLegend": "#ececec",
+      "modifierCap": "#222326",
+      "accentCap": null
+    }
+  },
+  "notes": "Dell KB522 with Russian Cyrillic legends beside the Latin ones (ISO shapes: tall Enter, short left shift plus an extra key), 105 keys plus a media-key bump at the back: qmk:fullsize_iso. Language null: Russian is not one of the six. Quad is the keyboard body only (back edge at the main deck level, the media-key bump and the attached wrist rest are excluded; the gold mask includes the wrist rest). Black case and caps with silver trim, white legends. Keys in recessed openings: framed. Rubber-dome membrane and oem profile are cues (not seen). Warm photo on an orange tabletop.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

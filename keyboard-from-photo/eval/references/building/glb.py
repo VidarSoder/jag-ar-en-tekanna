@@ -27,7 +27,13 @@ FINISH = {"matte": 0.75, "satin": 0.5, "glossy": 0.2, "anodised": 0.45}
 
 # What the inside is made of, as it usually looks (colour, metallic, roughness, opacity). The stem's
 # red (an MX Red) and the domes' grey are assumptions: a photo shows neither.
-INTERNALS = {"int:pcb": ("#1d4430", 0.0, 0.55, 1.0), "int:plate": ("#8a9097", 1.0, 0.38, 1.0),
+INTERNALS = {"knob": ("#b4b8be", 1.0, 0.32, 1.0), "knob-mark": ("#f2f2f2", 0.0, 0.5, 1.0),   # an aluminium knob, its pointer
+             "int:copper": ("#c8963e", 1.0, 0.32, 1.0), "int:hole": ("#0b0c0d", 0.0, 0.8, 1.0),
+             "int:chip": ("#151517", 0.0, 0.42, 1.0), "int:solder": ("#c2c6cb", 1.0, 0.3, 1.0),
+             "int:pin": ("#d8b25c", 1.0, 0.28, 1.0), "int:usb": ("#b9bdc2", 1.0, 0.25, 1.0),
+             "int:pet": ("#e6edf2", 0.0, 0.25, 0.55), "int:spacer": ("#d5dce2", 0.0, 0.35, 0.45),
+             "int:silver": ("#c9ced4", 1.0, 0.35, 1.0), "int:led": ("#7ee08a", 0.0, 0.3, 1.0),
+             "int:pcb": ("#1d4430", 0.0, 0.55, 1.0), "int:plate": ("#8a9097", 1.0, 0.38, 1.0),
              "int:housing": ("#232428", 0.0, 0.45, 1.0), "int:stem": ("#c42630", 0.0, 0.5, 1.0),
              "int:membrane": ("#dfe8ee", 0.0, 0.3, 0.6), "int:dome": ("#8a939b", 0.0, 0.6, 0.9),
              "int:backplate": ("#9aa1a8", 1.0, 0.42, 1.0), "int:stab": ("#ededed", 0.0, 0.45, 1.0),
@@ -101,8 +107,8 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
     textured_ok = atlas is not None and uvs is not None
     materials = []
     for name in names:
-        if name in INTERNALS:
-            colour, metallic, rough, alpha = INTERNALS[name]
+        if name in INTERNALS or name.startswith("int:#"):           # a colour the description gives: plastic
+            colour, metallic, rough, alpha = INTERNALS.get(name) or (name[4:], 0.0, 0.45, 1.0)
             m = {"name": name, "pbrMetallicRoughness": {"baseColorFactor": [*map(srgb_to_linear, hex_rgb(colour)), alpha],
                                                          "metallicFactor": metallic, "roughnessFactor": rough}}
             if alpha < 1:
@@ -114,8 +120,15 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
         rough = FINISH.get(case_finish, 0.6) if shell else 0.55
         pbr = {"baseColorFactor": [*map(srgb_to_linear, hex_rgb(colour)), 1.0],
                "metallicFactor": 1.0 if (metal and shell) else 0.0, "roughnessFactor": rough}
-        if name == "keys" and textured_ok:
+        if name in ("keys", "decal") and textured_ok:
             pbr["baseColorTexture"] = {"index": 0}
+        if name == "photo":                                  # the caps' skin from the photo, lit like the caps (texture 1)
+            pbr["baseColorTexture"] = {"index": 1}
+            pbr["baseColorFactor"] = [1, 1, 1, 1]
+        if name == "decal":                                  # print on the case, clear round it (decals.py)
+            pbr.update(metallicFactor=0.0, roughnessFactor=0.6)
+            materials.append({"name": name, "alphaMode": "BLEND", "pbrMetallicRoughness": pbr})
+            continue
         materials.append({"name": name, "pbrMetallicRoughness": pbr})
     mats = np.array(mats)
     gltf = {"asset": {"version": "2.0", "generator": "keyboard-from-photo reference builder"},
@@ -131,30 +144,42 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
         case = parts["case"]
         W, D = case["widthMm"], case["depthMm"]
         ink = _ink(materials)
-        meshes, nodes, children, at = [], [], [], {}
+        meshes, nodes, children, at, pivots = [], [], [], {}, {}
         keys = {k["index"]: k for k in parts["keys"]}
         def lum(name, sel):
             if name.startswith("key:"):
                 return _luminance(keys[int(name[4:])]["cap"])
-            counts = {n: int((mats[sel] == n).sum()) for n in set(mats[sel])}
+            counts = {n: int((mats[sel] == n).sum()) for n in sorted(set(mats[sel]))}   # sorted: ties break the same every run
             base = materials[names.index(max(counts, key=counts.get))]["pbrMetallicRoughness"]["baseColorFactor"]
             return 0.2126 * base[0] + 0.7152 * base[1] + 0.0722 * base[2]
-        def part(label, sel, pivot, extras=None):
-            prims = [w.primitive(points, tris, sel[mats[sel] == n], uvs, names.index(n), n == "keys" and textured_ok, pivot)
+        def line_mat(name):
+            if name not in [m["name"] for m in materials]:
+                materials.append({"name": name, "pbrMetallicRoughness": {"baseColorFactor": [*LINE_RGB[name], 1.0],
+                                                                         "metallicFactor": 0.0, "roughnessFactor": 1.0}})
+            return [m["name"] for m in materials].index(name)
+        def part(label, sel, pivot, extras=None, parent=None):
+            prims = [w.primitive(points, tris, sel[mats[sel] == n], uvs, names.index(n), n in ("keys", "decal", "photo") and textured_ok, pivot)
                      for n in sorted(set(mats[sel]))]
-            segs = feature_edges(points[tris[sel[mats[sel] != "deck"]]])   # the deck's own outline: its holes
+            segs = feature_edges(points[tris[sel[(mats[sel] != "deck") & (mats[sel] != "decal")]]])   # the deck's outline: its holes
             extra = (parts.get("ink") or {}).get(label)
             if extra:
                 segs = np.concatenate([segs.reshape(-1, 2, 3), np.asarray(extra, float).reshape(-1, 2, 3)])
-            if len(segs):                                      # its ink outline, light on dark parts
+            for mat_name, wires in (parts.get("lines") or {}).get(label, []):   # traces, printed circuits
+                prims.append(w.lines(np.asarray(wires, float), pivot, line_mat(mat_name)))
+            if len(segs) and len(sel):                         # its ink outline, light on dark parts
                 prims.append(w.lines(segs, pivot, ink["ink-light"] if lum(label, sel) < 0.03 else ink["ink-dark"]))
             meshes.append({"name": label.replace(":", "-"), "primitives": prims})
             node = {"name": label.replace(":", "-"), "mesh": len(meshes) - 1, "translation": to_gl(pivot).tolist()}
             if extras:
                 node["extras"] = extras
             nodes.append(node)
-            children.append(len(nodes) - 1)
+            if parent is None:
+                children.append(len(nodes) - 1)
+            else:                                              # moves with its parent: placed relative to it
+                node["translation"] = (to_gl(pivot) - to_gl(pivots[parent])).tolist()
+                nodes[at[parent]].setdefault("children", []).append(len(nodes) - 1)
             at[label] = len(nodes) - 1
+            pivots[label] = pivot
         def footing(sel):
             c = points[tris[sel]].reshape(-1, 3)
             lo, hi = c.min(0), c.max(0)
@@ -166,6 +191,17 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
         for label in parts["layers"]:
             sel = np.nonzero(group == label)[0]
             part(label, sel, footing(sel), {"growS": round(S["grow"][label], 4), "landS": round(S["land"][label], 4)})
+            for sub in (p for p in parts.get("subs", []) if p["parent"] == label):   # its parts placed on the spot
+                sel = np.nonzero(group == sub["label"])[0]
+                if len(sel):
+                    pivot = footing(sel)
+                elif (parts.get("lines") or {}).get(sub["label"]):   # lines only (the traces): from their left end
+                    segs = np.concatenate([np.asarray(wires, float).reshape(-1, 3) for _, wires in parts["lines"][sub["label"]]])
+                    lo, hi = segs.min(0), segs.max(0)
+                    pivot = [lo[0], (lo[1] + hi[1]) / 2, lo[2]]
+                else:                                          # nothing to place (a one-key board has no traces)
+                    continue
+                part(sub["label"], sel, pivot, {"placedS": round(S["subs"][sub["label"]], 4), "kind": sub["kind"]}, parent=label)
         for kind, grow, land in (("stab", S["growSwitch"], S["landStab"]), ("switch", S["growSwitch"], S["landSwitch"])):
             for i in sorted(land):
                 sel = np.nonzero(group == f"{kind}:{i}")[0]
@@ -178,12 +214,19 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
             part(f"key:{i}", np.nonzero(group == f"key:{i}")[0], k["pivotMm"],
                  {"key": i, "legend": k["legend"], "u": k["u"], "growS": round(S["growKey"][i], 4),
                   "landS": round(S["landKey"][i], 4), "typedS": [round(t, 4) for t in typed.get(i, [])], "heavy": k["w"] >= 4})
+        for sk in parts.get("skins", []):                    # the photo laid on: each piece riding with its key or the case
+            sel = np.nonzero(group == sk["label"])[0]
+            if len(sel) and sk["parent"] in at:
+                part(sk["label"], sel, pivots[sk["parent"]] if sk["kind"] == "key" else footing(sel), {"laidS": round(S["skin"][sk["label"]], 4)},
+                     parent=sk["parent"])
+                nodes[at[sk["label"]]]["scale"] = [0, 0, 0]
         fx = _effects(w, materials, meshes, nodes, children, parts)
         nodes.append({"name": "keyboard", "children": children})
         gltf.update(scenes=[{"nodes": [len(nodes) - 1], "extras": {"assembly": {
-            "version": 4, "order": "anatomy", "internals": parts.get("internals"),
+            "version": 5, "order": "anatomy", "internals": parts.get("internals"),
             "liftMm": {k: round(v, 2) for k, v in S["lift"].items()},
             "footprintMm": {"width": round(W, 1), "depth": round(D, 1)},
+            "anatomy": parts.get("anatomy"),
             "beats": [{**b, "at": round(b["at"], 3)} for b in S["beats"]],
             "durationS": round(S["duration"], 3)}}}], nodes=nodes, meshes=meshes)
         gltf["animations"] = [_animation(w, nodes, parts, S, fx, at, typed)]
@@ -194,6 +237,9 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
         gltf["images"] = [{"bufferView": w.view(np.frombuffer(png.getvalue(), np.uint8)), "mimeType": "image/png"}]
         gltf["samplers"] = [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}]
         gltf["textures"] = [{"source": 0, "sampler": 0}]
+        if parts and parts.get("skinJpeg"):                  # the caps' skin, straightened from the photo
+            gltf["images"].append({"bufferView": w.view(np.frombuffer(parts["skinJpeg"], np.uint8)), "mimeType": "image/jpeg"})
+            gltf["textures"].append({"source": 1, "sampler": 0})
     gltf["buffers"] = [{"byteLength": w.offset}]
     js = json.dumps(gltf, separators=(",", ":")).encode()
     js += b" " * ((-len(js)) % 4)
@@ -204,7 +250,8 @@ def to_glb(points, tris, mats, case_colour, case_finish="matte", metal=False, uv
 
 
 INK_RGBA = {"ink-dark": ([0.006, 0.007, 0.009], 0.78), "ink-light": ([0.55, 0.6, 0.68], 0.42)}
-LINE_RGB = {"fx-plan": [0.0, 0.55, 1.0], "fx-flash": [0.35, 0.95, 1.0]}     # linear
+LINE_RGB = {"fx-plan": [0.0, 0.55, 1.0], "fx-flash": [0.35, 0.95, 1.0],    # linear
+            "line:copper": [0.85, 0.45, 0.12], "line:silver": [0.62, 0.66, 0.7]}
 
 
 def _luminance(hex_colour):
@@ -300,6 +347,22 @@ def _effects(w, materials, meshes, nodes, children, parts):
         nodes.append({"name": f"fx-frame-{k['index']}", "mesh": shapes[(sx, sy)], "translation": to_gl(k["pivotMm"]).tolist(), "scale": [0, 0, 0]})
         children.append(len(nodes) - 1)
         fx["frames"][k["index"]] = len(nodes) - 1
+    # The power-on light: a bright strip with a soft halo, just over the caps' tops, swept across
+    # the board (the keys lift as it passes).
+    band = np.array([[-0.5, 0, -0.5], [0.5, 0, -0.5], [0.5, 0, 0.5], [-0.5, 0, -0.5], [0.5, 0, 0.5], [-0.5, 0, 0.5]], np.float32)
+    over = float(np.mean([k["pivotMm"][2] for k in parts["keys"]])) + 9.0 if parts["keys"] else 25.0
+    fx["scanNodes"] = []
+    for name, rgba, strength in (("fx-scan-halo", [0.2, 0.75, 1.0, 0.22], 1.5), ("fx-scan", [0.6, 0.97, 1.0, 0.95], 6.0)):
+        materials.append({"name": name, "alphaMode": "BLEND", "doubleSided": True, "emissiveFactor": rgba[:3],
+                          "extensions": {"KHR_materials_emissive_strength": {"emissiveStrength": strength}},
+                          "pbrMetallicRoughness": {"baseColorFactor": rgba, "metallicFactor": 0.0, "roughnessFactor": 1.0}})
+        meshes.append({"name": name, "primitives": [{"attributes": {"POSITION": w.accessor(band, "VEC3", 34962, minmax=True),
+                                                                    "NORMAL": w.accessor(np.tile([[0, 1, 0]], (6, 1)).astype(np.float32), "VEC3", 34962)},
+                                                     "material": len(materials) - 1}]})
+        nodes.append({"name": name, "mesh": len(meshes) - 1, "translation": to_gl([0, D / 2, over]).tolist(), "scale": [0, 0, 0]})
+        children.append(len(nodes) - 1)
+        fx["scanNodes"].append((len(nodes) - 1, 0.024 if name == "fx-scan-halo" else 0.0035))
+    fx["scanZ"] = over
     return fx
 
 
@@ -328,11 +391,13 @@ def _animation(w, nodes, parts, S, fx, at, typed, fps=30, fast=60):
         for t0 in extra:
             ts |= set(span(t0, t0 + assembly.TYPE_DOWN + assembly.TYPE_HOLD + assembly.TYPE_UP, fast))
         return sorted(t for t in ts if t is not None and 0 <= t <= end)
-    def animate(node, start, land, height, level, seat, extra=()):
+    def animate(node, start, land, height, level, seat, extra=(), scanned=None):
         base = np.array(nodes[node]["translation"])
         ts = times(start, land, height, extra)
+        if scanned is not None:
+            ts = sorted(set(ts) | set(span(scanned, scanned + 0.22, fast)))
         lift = [(assembly.drop(t, land, height, seat) if land is not None else height) + assembly.breath(t, hold, level)
-                + assembly.press(t, extra) for t in ts]
+                + assembly.press(t, extra) + (assembly.bump(t, scanned) if scanned is not None else 0.0) for t in ts]
         track(node, "translation", ts, [(base + [0, h / 1000, 0]).tolist() for h in lift], "VEC3")
         track(node, "scale", ts, [grown(t, start) for t in ts], "VEC3")
 
@@ -343,6 +408,38 @@ def _animation(w, nodes, parts, S, fx, at, typed, fps=30, fast=60):
     track(at["case-footprint"], "scale", ts, [[g, 1.0, g] for g in (assembly.grow_share(t, g0) if t >= g0 else 0.0 for t in ts)], "VEC3")
     for n, label in enumerate(parts["layers"]):
         animate(at[label], S["grow"][label], S["land"][label], lift[label], n + 1, assembly.SEAT_MM)
+    for sub in parts.get("subs", []):                        # the board's parts, placed on it as it waits
+        node, t0 = at.get(sub["label"]), S["subs"].get(sub["label"])
+        if node is None or t0 is None:
+            continue
+        if sub["kind"] == "traces":
+            ts = sorted({0.0, end, t0 - 1e-3, *span(t0, t0 + assembly.TRACE_SWEEP)})
+            track(node, "scale", ts, [[max(assembly.sweep(t, t0), 1e-4), 1.0, 1.0] if t >= t0 else [0.0, 0.0, 0.0] for t in ts], "VEC3")
+        elif sub["kind"] == "row":
+            ts = sorted({0.0, end, t0 - 1e-3, *span(t0, t0 + assembly.POP, fast)})
+            track(node, "scale", ts, [[p, p, p] for p in (assembly.pop(t, t0) for t in ts)], "VEC3")
+        else:
+            base = np.array(nodes[node]["translation"])
+            ts = sorted({0.0, end, t0 - 1e-3, *span(t0, t0 + assembly.PLACE + assembly.SETTLE, fast)})
+            track(node, "translation", ts, [(base + [0, assembly.placed(t, t0) / 1000, 0]).tolist() for t in ts], "VEC3")
+            track(node, "scale", ts, [[1.0, 1.0, 1.0] if t >= t0 else [0.0, 0.0, 0.0] for t in ts], "VEC3")
+    for label, t0 in S.get("skin", {}).items():              # the photo, piece by piece behind the light
+        node = at.get(label)
+        if node is None:
+            continue
+        ts = sorted({0.0, end, t0 - 1e-3, *span(t0, t0 + assembly.POP, fast)})
+        track(node, "scale", ts, [[1.0, 1.0, 1.0] if t >= t0 + assembly.POP else ([0.0, 0.0, 0.0] if t < t0 else [p, 1.0, p])
+                                  for t in ts for p in [assembly.ease_out((t - t0) / assembly.POP)]], "VEC3")
+    W, D = parts["case"]["widthMm"], parts["case"]["depthMm"]
+    p0 = S["power"]
+    ts = {0.0, end, *span(p0 - 0.1, p0 + assembly.SCAN + 0.1, fast)}
+    if S.get("texture") is not None:
+        ts |= set(span(S["texture"] - 0.1, S["texture"] + assembly.SKIN_SWEEP + 0.1, fast))
+    ts = sorted(ts)
+    xs = [assembly.scan_x(t, p0, W, S.get("texture")) for t in ts]
+    for node, width in fx["scanNodes"]:
+        track(node, "translation", ts, [to_gl([x if x is not None else 0, D / 2, fx["scanZ"]]).tolist() for x in xs], "VEC3")
+        track(node, "scale", ts, [[width, 1.0, D * 1.02 / 1000] if x is not None else [0.0, 0.0, 0.0] for x in xs], "VEC3")
     level = len(parts["layers"]) + 1
     for i, t0 in S["landSwitch"].items():
         for kind, land in (("switch", t0), ("stab", S["landStab"].get(i))):
@@ -350,12 +447,13 @@ def _animation(w, nodes, parts, S, fx, at, typed, fps=30, fast=60):
                 animate(at[f"{kind}:{i}"], S["growSwitch"][i], land, lift["switch"], level, assembly.SEAT_MM)
     for k in parts["keys"]:
         i = k["index"]
-        animate(at[f"key:{i}"], S["growKey"][i], S["landKey"][i], lift["key"], level + 1, assembly.TRAVEL_MM, typed.get(i, ()))
+        animate(at[f"key:{i}"], S["growKey"][i], S["landKey"][i], lift["key"], level + 1, assembly.TRAVEL_MM, typed.get(i, ()),
+                S["scanKey"].get(i))
         moments = [S["landKey"][i], *typed.get(i, ())]
         ts = sorted({0.0, end, *(x for t0 in moments for x in (t0 - 1e-3, *span(t0, t0 + assembly.FLASH, fast), t0 + assembly.FLASH + 1e-3))})
         ts = [t for t in ts if 0 <= t <= end]
         track(fx["frames"][i], "scale", ts, [[f, 1.0, f] for f in (max(assembly.flash(t, t0) for t0 in moments) for t in ts)], "VEC3")
     folded = S["built"]
-    ts = sorted({0.0, end, *span(*assembly.PLAN), *span(folded, folded + 0.3)})
+    ts = sorted(t for t in {0.0, end, *span(*assembly.PLAN), *span(folded, folded + 0.3)} if t <= end)   # a board that types nothing ends sooner
     track(fx["plan"], "scale", ts, [[p, 1.0, p] if p > 0 else [0.0, 0.0, 0.0] for p in (assembly.plan_share(t, folded) for t in ts)], "VEC3")
     return {"name": "build", "samplers": samplers, "channels": channels}

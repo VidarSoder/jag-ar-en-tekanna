@@ -93,7 +93,8 @@ mug-from-photo/
 │   └── capture.mjs             screenshot a page in headless Chrome when it is ready
 ├── eval/
 │   ├── gold/                   the gold mugs: photos, verified masks, gold.json (sources, licences, review); the main
-│   │                           set and the wide set (other shapes, materials, handles, views; --set wide); teacher/
+│   │                           set, the wide set (other shapes, materials, handles, views; --set wide), extra (23 more
+│   │                           cups: glass, footed, saucers, a hand; --set extra) and refuse (not cups; --set refuse); teacher/
 │   │                           (BiRefNet-lite) and teacher-sam3/ (SAM 3) masks, make-masks.py, review-sheet.py
 │   ├── gold3d/                 mugs with exact 3D truth (YCB, Google Scanned Objects): measured shapes, rig photos;
 │   │                           refine-ycb-masks.py: teacher masks kept where the rig's mask agrees

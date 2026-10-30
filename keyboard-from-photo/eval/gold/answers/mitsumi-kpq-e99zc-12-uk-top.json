@@ -1,0 +1,40 @@
+{
+  "id": "mitsumi-kpq-e99zc-12-uk-top",
+  "corners": [
+    [
+      0.039,
+      0.329
+    ],
+    [
+      0.961,
+      0.329
+    ],
+    [
+      0.971,
+      0.808
+    ],
+    [
+      0.029,
+      0.805
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "en-GB",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6d6cc",
+      "alphaCap": "#e0d8a8",
+      "alphaLegend": "#3a3e44",
+      "modifierCap": "#a9aaa0",
+      "accentCap": null
+    }
+  },
+  "notes": "Mitsumi KPQ-E99ZC-12, UK ISO (pound sign on 3, not sign, tall Enter, # key), 105 keys with Windows and menu keys and a lock-light strip: qmk:fullsize_iso. White-grey case with a ridged top strip and a wave-shaped front lip, cream alphas, grey modifiers and numpad edge keys, dark grey legends. Rubber-dome membrane and oem profile are cues (not seen). Keys in recessed groups: framed. Straight top view on dark gravel; the long cable is not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "fujitsu-siemens-kbpc-p2-start-d-s26381-k240-v9",
+  "corners": [
+    [
+      0.027,
+      0.195
+    ],
+    [
+      0.975,
+      0.195
+    ],
+    [
+      0.97,
+      0.79
+    ],
+    [
+      0.03,
+      0.795
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d5d1c3",
+      "alphaCap": "#dfdccf",
+      "alphaLegend": "#3a3a3a",
+      "modifierCap": "#d3cfc1",
+      "accentCap": null
+    }
+  },
+  "notes": "Fujitsu Siemens KBPC P2 START D (S26381-K240), German QWERTZ ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild), 105 keys plus a round power key and three lock lights at the top right: qmk:fullsize_iso. Off-white case and caps (the same cream) with dark legends; an extra set of small grey application legends (MASKE, TICK, INFO, EVA and others) is printed above the function keys and the main rows, and some Strg legends are blue: these are case and cap print, not colours of caps. Rubber-dome membrane and oem profile are cues (not seen). Keys in recessed groups: framed. The PS/2 cable on the right edge is not part of the board. Photo on black.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

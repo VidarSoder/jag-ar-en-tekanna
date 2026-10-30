@@ -1,0 +1,40 @@
+{
+  "id": "cherry-g80-german",
+  "corners": [
+    [
+      0.041,
+      0.343
+    ],
+    [
+      0.929,
+      0.324
+    ],
+    [
+      0.959,
+      0.795
+    ],
+    [
+      0.037,
+      0.829
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1e1f21",
+      "alphaCap": "#1a1a1b",
+      "alphaLegend": "#e8e3d2",
+      "modifierCap": "#1a1a1b",
+      "accentCap": null
+    }
+  },
+  "notes": "Cherry G80-3000, German ISO (Ae Oe Ue, Strg, Entf, Bild, Druck), 105 keys with Windows and menu keys: qmk:fullsize_iso. Black case and black caps with cream legends, Cherry logo at the back left. Keys sit in a recessed deck inside a slightly raised rim: framed. Cherry-profile caps and MX-type switches are product knowledge (switches not seen). Angled slightly from the front, so the front edge is a little wider; corners on the top face. Dim photo, caps lit warm.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

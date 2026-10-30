@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="sv">
+<head><meta charset="utf-8"><title>Syntetiska tangentbordsfoton</title>
+<script type="importmap">{"imports": {"three": "./vendor/three@0.169.0/build/three.module.js", "three/addons/": "./vendor/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" width="384" height="384"></canvas>
+<script type="module">
+  // Driven by make-synth.mjs: start(scenery) once, then view(board, view, size) per scene. Returns
+  // a base64 JPEG photo, the keyboard's mask as base64 PNG, and what the scene is (the case top's
+  // corners in the photo, the camera, the light).
+  import { createScenes } from "./scene.js";
+  let scenes = null;
+  window.start = async (scenery) => { scenes = await createScenes(document.getElementById("c"), scenery); return true; };
+  window.view = async (board, view, size) => {
+    try { return await scenes.draw(board, view, size); } catch (err) { return { skipped: String(err?.message ?? err) }; }
+  };
+  window.ready = true;
+</script>
+</body>
+</html>

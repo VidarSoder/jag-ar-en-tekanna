@@ -1,0 +1,40 @@
+{
+  "id": "steelseries-apex-7-tkl-desk",
+  "corners": [
+    [
+      0.14,
+      0.58
+    ],
+    [
+      0.727,
+      0.578
+    ],
+    [
+      0.752,
+      0.862
+    ],
+    [
+      0.118,
+      0.862
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1a1a1c",
+      "alphaCap": "#1e1e20",
+      "alphaLegend": "#e8e8e8",
+      "modifierCap": "#1e1e20",
+      "accentCap": null
+    }
+  },
+  "notes": "SteelSeries Apex 7 TKL (87 keys, ANSI, US legends) with per-key colour light (blue at the left, red at the right, which is light, not cap colour: the caps are black) and a small OLED screen above the arrows (No Mans Sky shown). Seen straight from above on a desk below a curved monitor. Quad is the board only (the dark wrist rest below it and the mouse mat beside it are excluded; the gold mask reaches to the mat edge at the right). Black case, black caps; the legend colour is a light grey guess since the lit print takes the backlight colour. The left side of the board is about 0.02 narrower at the back than at the front. Caps stand on a flat plate with a thin rim: floating. SteelSeries red/OmniPoint-type switches are the product (not seen): mx-plate-pcb is an assumed build; oem profile is a look.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

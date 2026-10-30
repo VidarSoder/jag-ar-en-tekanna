@@ -1,0 +1,40 @@
+{
+  "id": "apple-keyboard-aluminium-numpad",
+  "corners": [
+    [
+      0.02,
+      0.541
+    ],
+    [
+      0.837,
+      0.136
+    ],
+    [
+      0.984,
+      0.314
+    ],
+    [
+      0.104,
+      0.824
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-GB",
+    "standard": "iso",
+    "size": "100",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#bfc1c3",
+      "alphaCap": "#eeeeec",
+      "alphaLegend": "#62646a",
+      "modifierCap": "#eeeeec",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Keyboard (A1243-class), UK ISO (pound sign on 3, plus-minus/section key, tall return). Full size with numpad and F13-F19 but 110 keys and Apple bottom row, so ref is null (closest vocab layout is qmk:fullsize_iso). Seen at a steep angle, F row at the upper left edge; corners on the top face of the aluminium plate. Scissor-membrane is the product build, not seen.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

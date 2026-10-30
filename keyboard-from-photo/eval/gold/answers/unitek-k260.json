@@ -1,0 +1,40 @@
+{
+  "id": "unitek-k260",
+  "corners": [
+    [
+      0.0349,
+      0.188
+    ],
+    [
+      0.963,
+      0.189
+    ],
+    [
+      0.9729,
+      0.8415
+    ],
+    [
+      0.0271,
+      0.8526
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d8d4be",
+      "alphaCap": "#e4e0cd",
+      "alphaLegend": "#1e1e1e",
+      "modifierCap": "#aaa692",
+      "accentCap": null
+    }
+  },
+  "notes": "Cyrillic-legend 104-key board with Latin legends in black and Russian in red (language null: Russian is not one of the six). Same layout shape as optimus-6251: ANSI-length shifts, ISO-shaped Enter, 1u backspace beside a backslash key; qmk:fullsize_ansi closest. Status panel at the top right with three lock lamps. Two-tone: cream alphas, grey modifiers/Enter/function blocks. Profile oem is the nearest name; build null (vintage board, mechanism not visible). Corners: the mask's top-right corner sat on the cable; corrected on zoomed crops (the case top is level at y about 185).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

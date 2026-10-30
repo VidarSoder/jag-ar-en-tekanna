@@ -7,6 +7,7 @@ before anything loads, and an outline overlay per photo.
     python3 -m http.server 8771 --bind 127.0.0.1 --directory keyboard-from-photo/eval   # then /gold/gallery/
 """
 
+from datetime import datetime
 import html
 import json
 from pathlib import Path
@@ -73,11 +74,15 @@ def card(entry, set_name, suggested):
         status.append((f"3D-guld: IoU {iou * 100:.1f} %".replace(".", ","), "ok"))
     else:
         status.append(("3D-guld: ej gjord", "todo"))
+    # When the entry last changed: its photo, mask, or 3D reference (the newest of their files).
+    touched = [HERE / entry["photo"], HERE / "masks" / f"{entry['id']}.png"] + ([ref / "model.glb", ref / "check.json"] if has3d else [])
+    updated = max((f.stat().st_mtime for f in touched if f.exists()), default=0)
+    when = datetime.fromtimestamp(updated).strftime("%-d %b %H:%M").replace("Oct", "okt").replace("May", "maj") if updated else ""
     e = html.escape
     three = (f'<button class="show3d" data-glb="../../references/boards/{e(entry["id"])}/model.glb" '
              f'data-compare="../../references/boards/{e(entry["id"])}/compare.jpg" data-title="{e(entry["title_sv"])}">Visa 3D</button>') if has3d else ""
     return f"""
-<article class="card" data-set="{set_name}" data-brand="{brand}">
+<article class="card" data-set="{set_name}" data-brand="{brand}" data-has3d="{int(has3d)}" data-updated="{int(updated)}">
   <button class="figure" style="aspect-ratio:{w}/{h}" data-id="{e(entry['id'])}" aria-label="Visa {e(entry['title_sv'])} större">
     <img src="../{e(entry['photo'])}" width="{w}" height="{h}" alt="{e(entry['title_sv'])}" loading="lazy" decoding="async">
     {f'<img class="mask" src="overlays/{e(entry["id"])}.png" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">' if (HERE / "masks" / f"{entry['id']}.png").exists() else ""}
@@ -85,7 +90,7 @@ def card(entry, set_name, suggested):
   </button>
   <div class="body">
     <h3>{e(entry['title_sv'])}</h3>
-    <p class="id">{e(entry['id'])} · {w}×{h}</p>
+    <p class="id">{e(entry['id'])} · {w}×{h}{f" · uppdaterad {e(when)}" if when else ""}</p>
     <ul class="chips">{''.join(f'<li>{e(c)}</li>' for c in chips if c)}</ul>
     <ul class="status">{''.join(f'<li class="{k}">{e(t)}</li>' for t, k in status)}</ul>
     {f'<p class="fixes">Rättat: {e(", ".join(fixes))}</p>' if fixes else '<p class="fixes">Rättat: inget</p>'}
@@ -158,8 +163,12 @@ dialog {{ border:0; padding:0; background:transparent; max-width:96vw; max-heigh
 dialog::backdrop {{ background:rgba(0,0,0,.85); }}
 dialog .figure {{ width:min(94vw, calc(90vh * var(--ar))); cursor:zoom-out; }}
 .stage3d {{ position:relative; }}
-.rebuild {{ position:absolute; right:12px; bottom:12px; border:0; border-radius:999px; padding:6px 14px; font:inherit;
-  font-size:13px; background:rgba(20,20,22,.78); color:#fff; cursor:pointer; }}
+.scrub {{ position:absolute; left:12px; right:12px; bottom:12px; display:flex; align-items:center; gap:8px; padding:6px 8px;
+  border-radius:999px; background:rgba(20,20,22,.78); color:#fff; font-size:13px; }}
+.scrub button {{ border:0; border-radius:999px; padding:5px 12px; font:inherit; font-size:13px; background:rgba(255,255,255,.14); color:#fff; cursor:pointer; white-space:nowrap; }}
+.scrub button[aria-pressed="true"] {{ background:#fff; color:#111; }}
+.scrub .time {{ flex:1; min-width:0; accent-color:#5ad0ff; }}
+.scrub .clock {{ width:4.5em; text-align:right; font-variant-numeric:tabular-nums; }}
 dialog p {{ color:#eee; text-align:center; margin:8px 0 0; font-size:14px; }}
 @media (max-width:520px) {{ header, main, .bar .in {{ padding-left:16px; padding-right:16px; }} .grid {{ grid-template-columns:1fr; }} }}
 </style>
@@ -184,6 +193,10 @@ dialog p {{ color:#eee; text-align:center; margin:8px 0 0; font-size:14px; }}
   <div class="seg" role="group" aria-label="Märke">
     <button data-brand="all" aria-pressed="true">Alla märken</button><button data-brand="apple" aria-pressed="false">Apple</button><button data-brand="other" aria-pressed="false">Övriga</button>
   </div>
+  <label class="t"><input type="checkbox" id="only3d" checked> Bara med 3D</label>
+  <div class="seg" role="group" aria-label="Ordning">
+    <button data-order="newest" aria-pressed="true">Senast uppdaterad</button><button data-order="set" aria-pressed="false">Som i setet</button>
+  </div>
   <label class="t"><input type="checkbox" id="mask" checked> Visa mask</label>
   <label class="t"><input type="checkbox" id="corners" checked> Visa hörn</label>
 </div></div>
@@ -193,24 +206,33 @@ dialog p {{ color:#eee; text-align:center; margin:8px 0 0; font-size:14px; }}
   <section><h2>Borttagna</h2><ul class="removed">{removed_items}</ul></section>
 </main>
 <dialog id="big"></dialog>
-<dialog id="three"><div class="pair"><div class="stage3d"><model-viewer camera-controls shadow-intensity="1" exposure="1.05" camera-orbit="-10deg 58deg auto" animation-name="build" alt="3D-modell"></model-viewer><button class="rebuild" type="button">Bygg igen</button></div><img alt="Foto, vår modell genom samma kamera, och siluetterna"></div><p></p></dialog>
+<dialog id="three"><div class="pair"><div class="stage3d"><model-viewer camera-controls shadow-intensity="1" exposure="1.05" camera-orbit="-10deg 58deg auto" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 180deg auto" animation-name="build" alt="3D-modell"></model-viewer><div class="scrub"><button class="playpause" type="button" aria-label="Pausa">❚❚</button><input type="range" class="time" min="0" max="1000" value="0" aria-label="Tid i bygget"><span class="clock">0,0 s</span><button class="slow" type="button" aria-pressed="false">1/4 fart</button><button class="rebuild" type="button">Bygg igen</button></div></div><img alt="Foto, vår modell genom samma kamera, och siluetterna"></div><p></p></dialog>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <script>
-const state = {{ set: "all", brand: "all" }};
+const state = {{ set: "all", brand: "all", order: "newest", only3d: true }};
+// Each grid keeps its set order as written, so "Som i setet" can put it back.
+document.querySelectorAll(".grid").forEach(g => [...g.children].forEach((c, i) => c.dataset.pos = i));
 function apply() {{
   document.querySelectorAll(".card").forEach(c => c.classList.toggle("hidden",
-    (state.set !== "all" && c.dataset.set !== state.set) || (state.brand !== "all" && c.dataset.brand !== state.brand)));
+    (state.set !== "all" && c.dataset.set !== state.set) || (state.brand !== "all" && c.dataset.brand !== state.brand)
+    || (state.only3d && c.dataset.has3d !== "1")));
+  document.querySelectorAll(".grid").forEach(g => {{
+    const cards = [...g.children].sort((a, b) => state.order === "newest" ? b.dataset.updated - a.dataset.updated : a.dataset.pos - b.dataset.pos);
+    cards.forEach(c => g.append(c));
+  }});
   document.querySelectorAll("section[data-section]").forEach(s => s.classList.toggle("hidden",
-    state.set !== "all" && s.dataset.section !== state.set));
+    (state.set !== "all" && s.dataset.section !== state.set) || !s.querySelector(".card:not(.hidden)")));
 }}
+document.getElementById("only3d").addEventListener("change", e => {{ state.only3d = e.target.checked; apply(); }});
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {{
-  const key = b.dataset.set ? "set" : "brand";
+  const key = b.dataset.set ? "set" : b.dataset.brand ? "brand" : "order";
   state[key] = b.dataset[key];
   b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
   apply();
 }}));
 document.getElementById("mask").addEventListener("change", e => document.body.classList.toggle("show-mask", e.target.checked));
 document.getElementById("corners").addEventListener("change", e => document.body.classList.toggle("show-corners", e.target.checked));
+apply();                                                   // the defaults: only boards with 3D, newest first
 const big = document.getElementById("big");
 document.querySelectorAll(".card .figure").forEach(f => f.addEventListener("click", () => {{
   const clone = f.cloneNode(true);
@@ -232,9 +254,30 @@ document.querySelectorAll(".show3d").forEach(b => b.addEventListener("click", ()
   three.showModal();
 }}));
 three.addEventListener("click", e => {{ if (e.target === three) three.close(); }});
+// The build, to be looked at: play or pause it, drag through it, slow it to a quarter.
+const mv3 = three.querySelector("model-viewer"), time = three.querySelector(".time"), clock = three.querySelector(".clock");
+const pp = three.querySelector(".playpause"), slow = three.querySelector(".slow");
+const showPlaying = () => {{ pp.textContent = mv3.paused ? "▶" : "❚❚"; pp.setAttribute("aria-label", mv3.paused ? "Spela" : "Pausa"); }};
+const tick = () => {{
+  if (mv3.duration) {{ time.value = String(Math.round(mv3.currentTime / mv3.duration * 1000)); clock.textContent = mv3.currentTime.toLocaleString("sv-SE", {{ minimumFractionDigits: 1, maximumFractionDigits: 1 }}) + " s"; }}
+  showPlaying();
+  requestAnimationFrame(tick);
+}};
+requestAnimationFrame(tick);
+pp.addEventListener("click", () => {{
+  if (mv3.paused) {{ if (mv3.currentTime >= mv3.duration - 0.02) mv3.currentTime = 0; mv3.play({{ repetitions: 1 }}); }} else mv3.pause();
+}});
+time.addEventListener("input", () => {{
+  if (!mv3.paused) mv3.pause();
+  mv3.play(); mv3.currentTime = Number(time.value) / 1000 * mv3.duration; mv3.pause();
+}});
+slow.addEventListener("click", () => {{
+  const on = slow.getAttribute("aria-pressed") !== "true";
+  slow.setAttribute("aria-pressed", String(on));
+  mv3.timeScale = on ? 0.25 : 1;
+}});
 three.querySelector(".rebuild").addEventListener("click", () => {{
-  const mv = three.querySelector("model-viewer");
-  mv.pause(); mv.currentTime = 0; mv.play({{ repetitions: 1 }});
+  mv3.pause(); mv3.currentTime = 0; mv3.play({{ repetitions: 1 }});
 }});
 </script>
 </body>

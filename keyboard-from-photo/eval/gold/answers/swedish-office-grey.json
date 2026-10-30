@@ -1,0 +1,40 @@
+{
+  "id": "swedish-office-grey",
+  "corners": [
+    [
+      0.1068,
+      0.2493
+    ],
+    [
+      0.9307,
+      0.2979
+    ],
+    [
+      0.974,
+      0.6306
+    ],
+    [
+      0.0219,
+      0.5576
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "sv-SE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6d4cc",
+      "alphaCap": "#dddbd4",
+      "alphaLegend": "#3a3a3a",
+      "modifierCap": "#dddbd4",
+      "accentCap": null
+    }
+  },
+  "notes": "Grey Swedish ISO office board: Å Ä Ö, ISO Return, extra key by left shift, AltGr, 105 keys plus three media keys right of F12 (sleep, wake, power). Colours as the reference board's corrected values (single cap colour, light-grey). Build is inferred from the office class (full-height caps in a frame; the mechanism is not visible). Angled photo on a wooden table: corners by eye on zoomed crops, the mask-derived corners lay a little outside at the rounded corners; front corners on the top edge of the front side.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

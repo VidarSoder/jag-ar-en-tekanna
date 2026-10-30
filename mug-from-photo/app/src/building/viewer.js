@@ -587,8 +587,8 @@ export function createViewer(canvas, { tint = [0.07, 0.07, 0.07, 0.9] } = {}) {
   }).observe(canvas);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }).observe(canvas);
 
-  // Dragging sideways turns the mug on its tray; nothing else moves (no tilt, no zoom), and an
-  // up-and-down swipe on a phone scrolls the page (touch-action: pan-y).
+  // Dragging sideways turns the mug on its tray; nothing else moves (no tilt, no zoom). On a
+  // phone the view takes every swipe (stage.css touch-action: none), so the page holds still.
   const clampPhi = (p) => Math.min(Math.max(p, PHI[0]), PHI[1]);
   const pointers = new Map();
   let dragging = false;
