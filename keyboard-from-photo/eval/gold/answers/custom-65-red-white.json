@@ -1,0 +1,40 @@
+{
+  "id": "custom-65-red-white",
+  "corners": [
+    [
+      0.047,
+      0.106
+    ],
+    [
+      0.962,
+      0.106
+    ],
+    [
+      0.962,
+      0.897
+    ],
+    [
+      0.043,
+      0.897
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:75_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "75",
+    "profile": "dsa",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#b8b4ab",
+      "alphaCap": "#ebe7dd",
+      "alphaLegend": "#1c1c1e",
+      "modifierCap": "#d02a38",
+      "accentCap": "#7fc4d0"
+    }
+  },
+  "notes": "Custom board with pixel-glyph legends (same cap set as the KMAC mini entry, DSA Drifter style): 6 rows by 15 columns, a flush F row of 15 keys on top, a right column of icon keys and the arrow cluster in the bottom right, which is the 75 percent layout; ANSI shapes (2.25u left shift, 2.25u cyan Return). Language null (glyphs, not letters). Alphas cream, modifiers red, Esc, Return and space bar cyan as accents. Thin silver aluminium case with only a narrow rim round the caps: framed is a judgement call. Profile dsa and the MX-type build are cues (not seen). Straight top view on black.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

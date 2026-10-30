@@ -1,0 +1,40 @@
+{
+  "id": "apple-pro-keyboard",
+  "corners": [
+    [
+      0.054,
+      0.322
+    ],
+    [
+      0.919,
+      0.326
+    ],
+    [
+      0.925,
+      0.647
+    ],
+    [
+      0.045,
+      0.642
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d9dadb",
+      "alphaCap": "#e4e5e3",
+      "alphaLegend": "#4a4b50",
+      "modifierCap": "#e4e5e3",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Pro Keyboard (M7803), German ISO (Ae Oe Ue, ss), 108 keys with F13-F16, Hilfe/Ende, so ref is null (closest vocab layout qmk:fullsize_iso). Case is clear acrylic, so its colour is a pale, nearly clear grey and the corners follow the acrylic outline (a thin rim); caps stand on a flat plate. Profile low-profile is the nearest name for the short flat Apple caps (look only). Build null: the mechanism is not visible and I am not sure which Apple used. Photo is dim and slightly yellow.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

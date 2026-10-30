@@ -1,0 +1,40 @@
+{
+  "id": "keychron-k8-lavender-desk",
+  "corners": [
+    [
+      0.141,
+      0.44
+    ],
+    [
+      0.681,
+      0.454
+    ],
+    [
+      0.699,
+      0.789
+    ],
+    [
+      0.116,
+      0.797
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#aaa4b6",
+      "alphaCap": "#d4cde0",
+      "alphaLegend": "#3d3c48",
+      "modifierCap": "#d4cde0",
+      "accentCap": null
+    }
+  },
+  "notes": "Keychron K8 TKL with Mac legends (control, option, command), ANSI. Pale lavender caps and a silver-lilac aluminium frame, photographed dim under strong pink/violet light, so every colour is a rough read of the plastic (the lit pixels are much darker and more purple than the plastic). Alphas and modifiers look the same colour. Profile oem and MX build are cues (not seen). Slight perspective: the front edge is wider than the back. A controller, mouse and desk shelf are in frame but not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

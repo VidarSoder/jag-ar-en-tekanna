@@ -1,0 +1,40 @@
+{
+  "id": "razer-blackwidow-chroma-box",
+  "corners": [
+    [
+      0.0443,
+      0.3208
+    ],
+    [
+      0.9573,
+      0.3236
+    ],
+    [
+      0.9885,
+      0.7056
+    ],
+    [
+      0.0,
+      0.6993
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1a1b1c",
+      "alphaCap": "#2d2e30",
+      "alphaLegend": "#e0e0e0",
+      "modifierCap": "#2d2e30",
+      "accentCap": null
+    }
+  },
+  "notes": "GOLD ENTRY NOTE: the covers text says ISO, but the photo shows ANSI shapes (long left shift, one-row Enter, backslash above Enter). Razer BlackWidow Chroma with five macro keys M1-M5 in a column on the left (about 109 keys): size 100, qmk:fullsize_ansi is the closest ref but not key for key. A shop display: the caps are in odd places (an F and a B where S and C belong) and two caps are missing, showing green Razer switches on the flat plate: mx-plate-pcb, floating. Profile oem is the nearest name. The case widens toward the front, so its front-left corner is cut off by the frame at x=0 (placed on the frame edge). The case is dark grey with the Razer logo plate on the front lip; legends are light grey/white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "planck-rev5-sa-keycaps",
+  "corners": [
+    [
+      0.0672,
+      0.3746
+    ],
+    [
+      0.738,
+      0.3735
+    ],
+    [
+      0.738,
+      0.8807
+    ],
+    [
+      0.063,
+      0.8807
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:ortho_4x12",
+    "language": "en-US",
+    "standard": "none",
+    "size": "40",
+    "profile": "sa",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#4a2a1a",
+      "alphaCap": "#2f9f98",
+      "alphaLegend": "#b8efe8",
+      "modifierCap": "#4a2a1a",
+      "accentCap": "#b02a0c"
+    }
+  },
+  "notes": "Planck rev 5 (a handwritten card says so), 4x12 ortholinear, 48 keys all 1u: qmk:ortho_4x12, English QWERTY legends (en-US), standard none, size 40. SA-profile caps (the card says 'SA 1976'): tall, spherical-dished, in a retro gradient from teal on the left through red, orange and yellow-green to brown on the right. There is no single alpha colour: alphaCap is the dominant teal of the left third, modifierCap the brown of the right half's modifier keys, accentCap the red-orange; these are a judgement call. Case is a dark red-brown wood (walnut) with a thin rim around the keys, the caps stand proud of a flat plate: floating. Legends are pale aqua. Build mx-plate-pcb is inferred from the product (the card says 'matched LEDs'; MX-compatible), not visible. Corners are where the case's straight edges meet, read on zoomed crops (the cyan wood rim stands out against the black cloth).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

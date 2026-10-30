@@ -1,0 +1,40 @@
+{
+  "id": "hhkb-pro2-easel",
+  "corners": [
+    [
+      0.113,
+      0.278
+    ],
+    [
+      0.936,
+      0.278
+    ],
+    [
+      0.936,
+      0.678
+    ],
+    [
+      0.113,
+      0.678
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:60_hhkb",
+    "language": null,
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e2e1dd",
+      "alphaCap": "#dddedc",
+      "alphaLegend": "#dddedc",
+      "modifierCap": "#a8aeb8",
+      "accentCap": null
+    }
+  },
+  "notes": "HHKB Professional 2 in white with blank caps on a wooden easel, seen straight on (the board stands upright, so its front is the photo plane; back is the top). Language null: no legends are printed, so nothing says which language; the legend colour is set to the cap colour because nothing is printed. HHKB layout (60_hhkb), ANSI-style shapes. White alphas, blue-grey modifier caps. Topre switches: build is the builder nearest to Topre (rubber-dome-membrane), identified from the product, not seen. Profile oem is the nearest name for the Topre-style caps (look only). Keys sit inside a raised rim: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

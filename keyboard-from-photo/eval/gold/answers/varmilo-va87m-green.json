@@ -1,0 +1,40 @@
+{
+  "id": "varmilo-va87m-green",
+  "corners": [
+    [
+      0.0156,
+      0.3679
+    ],
+    [
+      0.8125,
+      0.2925
+    ],
+    [
+      0.9839,
+      0.5865
+    ],
+    [
+      0.1094,
+      0.7909
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#e8e6df",
+      "alphaCap": "#a4dcae",
+      "alphaLegend": "#2b6b4a",
+      "modifierCap": "#a4dcae",
+      "accentCap": null
+    }
+  },
+  "notes": "Varmilo VA87M, 87-key ANSI TKL, US legends in dark green on translucent mint caps lit from below by RGB. Shallow focus, steep angle: corners are by eye on blurry crops and carry a few percent of error. The back-right corner is hidden behind the nav-cluster keys and the dark background (placed where the visible right edge line meets the back edge line); the back-left and front corners are visible. Keys stand proud of a flat white plate with the switch housings and LEDs showing below the caps: floating, mx-plate-pcb (Cherry-style stems visible at the bottom row). Cap colour is the translucent plastic's pastel green (lit from below it reads brighter); case is white.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

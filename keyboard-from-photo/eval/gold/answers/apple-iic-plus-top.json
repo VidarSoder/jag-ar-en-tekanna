@@ -1,0 +1,40 @@
+{
+  "id": "apple-iic-plus-top",
+  "corners": [
+    [
+      0.112,
+      0.466
+    ],
+    [
+      0.88,
+      0.464
+    ],
+    [
+      0.946,
+      0.919
+    ],
+    [
+      0.06,
+      0.901
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:apple-iic",
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#dcdad4",
+      "alphaCap": "#e2e0da",
+      "alphaLegend": "#4a4a48",
+      "modifierCap": "#e2e0da",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple IIc Plus (1988) from above, photo is low resolution (801 px wide, a clipped white-background cut-out). Compact all-in-one case; the keyboard is the front half, so the quad is the keyboard deck (the strip from the reset/volume row to the front edge), not the ventilated top half of the computer; the gold mask covers the whole computer. 63-key Apple IIc layout (catalog:apple-iic): esc, tab, control, shift, caps lock rows, option and open-apple keys, arrows at the bottom right; US legends. Standard none: the Return and Shift shapes are neither ANSI nor ISO. Platinum-white case and caps almost the same colour (caps a touch lighter), dark grey legends. Profile oem is the nearest name for the dished caps (look only); build null: mechanism not visible (Alps in the real board). Keys sit in the recessed deck opening: framed. Seen slightly from the front, so the front edge is a little wider than the back.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

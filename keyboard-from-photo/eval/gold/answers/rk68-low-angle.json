@@ -1,0 +1,40 @@
+{
+  "id": "rk68-low-angle",
+  "corners": [
+    [
+      0.4578,
+      0.3236
+    ],
+    [
+      0.9464,
+      0.5382
+    ],
+    [
+      0.3328,
+      0.7285
+    ],
+    [
+      0.2036,
+      0.3444
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:65_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "65",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#18191b",
+      "alphaCap": "#26272a",
+      "alphaLegend": "#9a9da1",
+      "modifierCap": "#26272a",
+      "accentCap": null
+    }
+  },
+  "notes": "HARD CASE, corners uncertain: a very low, grazing view from the board's right end, so the long axis runs away into the photo and is strongly foreshortened. The near end (the right column: arrow-key and Del/PgUp/PgDn/End keys, whose front-printed Fn legends read PrtSc, Insert, Pause, Scr...) faces the camera; the board's front edge is the photo's left boundary, the back (F-row) side lies to the right. The corners are placed from the visible rim at the near end and the far end's tips, completed with the vanishing points of the two edge directions (the far back-left corner is hidden behind keys, so it is a construction, a few percent of error). The orientation labelling (which end is near, which side is front) is read from those legends and is not certain. Reading: RK68 65%, 68 keys with a right column, qmk:65_ansi; the ANSI/US main legends cannot be seen from this angle (only front-printed Fn legends), so language is null and standard ansi is the board's known shape, not seen. Black case and caps with sculpted (oem-like) rows; the keys stand in a case with a low rim: framed. Build mx-plate-pcb is inferred from the product (hot-swap MX switches), not visible.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

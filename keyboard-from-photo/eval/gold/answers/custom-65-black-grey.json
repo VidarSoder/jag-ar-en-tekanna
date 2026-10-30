@@ -1,0 +1,40 @@
+{
+  "id": "custom-65-black-grey",
+  "corners": [
+    [
+      0.052,
+      0.174
+    ],
+    [
+      0.946,
+      0.174
+    ],
+    [
+      0.95,
+      0.847
+    ],
+    [
+      0.052,
+      0.847
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#46433f",
+      "alphaCap": "#3b3e44",
+      "alphaLegend": "#d8d1ac",
+      "modifierCap": "#34373c",
+      "accentCap": null
+    }
+  },
+  "notes": "65 percent main block with a different right side: two extra columns at the right (a blue artisan owl cap with + above, Delete with minus below, then the Up arrow and the arrow cluster in the bottom row), and a 2.25u Return, 2.75u... Shift row cut for the arrow, so qmk:65_ansi is the nearest but not key for key: ref null, size 65, ANSI shapes, US legends. Dark slate caps with cream legends, coloured legends on the modifiers (red Esc/Code, green Caps Lock, orange Shift, blue Alt/Control). Bronze-grey anodised aluminium case with a thin rim: framed. The photo is underexposed (dark) so colours are corrected by eye. Profile cherry from the sculpted rows (look only); MX-type build is a cue, not seen.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

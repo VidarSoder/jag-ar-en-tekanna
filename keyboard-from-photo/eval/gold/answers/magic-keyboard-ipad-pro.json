@@ -1,0 +1,40 @@
+{
+  "id": "magic-keyboard-ipad-pro",
+  "corners": [
+    [
+      0.2047,
+      0.0964
+    ],
+    [
+      0.7958,
+      0.0964
+    ],
+    [
+      0.9646,
+      0.9017
+    ],
+    [
+      0.0365,
+      0.9017
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#2c2c2e",
+      "alphaCap": "#1a1a1c",
+      "alphaLegend": "#f2f2f2",
+      "modifierCap": "#1a1a1c",
+      "accentCap": null
+    }
+  },
+  "notes": "Magic Keyboard for iPad Pro 11-inch, Japanese (JIS) legends with kana, so language is null; the tall two-row Return gives iso as the nearest standard; compact layout with trackpad, no qmk ref (ref null, size other). The answer is the base's top face seen from the front: a trapezoid with big rounded front corners, back edge where the base emerges from the hinge under the iPad (the iPad and hinge are above y=98 and not outlined); the mask's top corners sit up in the iPad, so they were not used. Scissor-membrane is the known build of this class (not visible); the keys are flat chiclets in a bezelled recess: framed. Colours: dark grey body, black caps, white legends.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

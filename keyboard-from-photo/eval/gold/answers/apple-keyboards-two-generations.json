@@ -1,0 +1,40 @@
+{
+  "id": "apple-keyboards-two-generations",
+  "corners": [
+    [
+      0.062,
+      0.038
+    ],
+    [
+      0.927,
+      0.038
+    ],
+    [
+      0.982,
+      0.46
+    ],
+    [
+      0.02,
+      0.46
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d0d0ce",
+      "alphaCap": "#e8e7e4",
+      "alphaLegend": "#585a5e",
+      "modifierCap": "#e8e7e4",
+      "accentCap": null
+    }
+  },
+  "notes": "Two Apple aluminium keyboards, German ISO (Ue, Ae, Oe, ss, tall Enter); this answer is for the TOP one (Apple Wireless Keyboard, 2nd generation, with the wedge case: narrower at the back than at the front in this photo). The bottom board (Magic Keyboard, 3rd generation, with a thinner flat case) has corners about 0.084,0.590 0.921,0.590 0.959,0.955 0.044,0.955. Both are 78-key compact boards with no nav cluster or numpad, so ref null and size other. White chiclet caps stand proud of a flat aluminium plate with no rim: floating. Scissor-membrane is the product build, not seen. Top-board front corners are placed on the front lip a little below the last key row, since the rounded front slope has no sharp edge. The mask covers both boards; only the top one is scored.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

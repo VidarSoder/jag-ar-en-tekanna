@@ -1,0 +1,40 @@
+{
+  "id": "ibm-model-m-german",
+  "corners": [
+    [
+      0.043,
+      0.155
+    ],
+    [
+      0.946,
+      0.155
+    ],
+    [
+      0.946,
+      0.905
+    ],
+    [
+      0.043,
+      0.905
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": null,
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e4e2d5",
+      "alphaCap": "#e8e6d9",
+      "alphaLegend": "#2b2b2b",
+      "modifierCap": "#c4bfab",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Model M 1391403, German ISO (Ae Oe Ue, ss, Strg, Entf, Bild), 105 keys with the lock-light panel top right: qmk:fullsize_iso. Profile null: the Model M caps are IBMs own cylindrical-dished shape, which the vocab has no name for. Build is the nearest the builder has to buckling springs over a membrane (rubber-dome-membrane, as in the Model M UK reference), identified from the product, not seen. Keys sit in deep openings of the deck: framed. Alphas cream-white, modifiers a darker beige; the case is nearly the same cream. Straight top view, studio white, slight drop shadow.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

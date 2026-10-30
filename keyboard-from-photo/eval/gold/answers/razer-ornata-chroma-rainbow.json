@@ -1,0 +1,40 @@
+{
+  "id": "razer-ornata-chroma-rainbow",
+  "corners": [
+    [
+      0.0135,
+      0.2479
+    ],
+    [
+      0.9849,
+      0.2479
+    ],
+    [
+      0.9854,
+      0.65
+    ],
+    [
+      0.0109,
+      0.6535
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1b1d",
+      "alphaCap": "#2b2c2f",
+      "alphaLegend": "#e8e8f0",
+      "modifierCap": "#2b2c2f",
+      "accentCap": null
+    }
+  },
+  "notes": "Razer Ornata Chroma with a rainbow spectrum backlight (the space bar is lit white): GOLD ENTRY NOTE: the covers text says ISO layout, but the photo shows ANSI shapes (long left shift, one-row Enter, backslash above it), 104 keys with English legends (en-US; the display card is in English), so qmk:fullsize_ansi. Same board as razer-ornata-chroma-purple, same reading: mecha-membrane mid-height caps over rubber domes (known build, not visible), low-profile as the nearest name, in raised key blocks of a black frame: framed. Case black, caps dark grey, legends white (the printed ink; the backlight tints the letters around them). Corners read on zoomed, brightened crops: back edge y 357 (outer edge of the case's back bevel), the front corners at the top edge of the sloping front side (y about 938); left edge x 26 at the back to 21 at the front, right edge about 1891. The gold mask has wobbles along the back edge and at the lower left; it matches the case within a few px.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

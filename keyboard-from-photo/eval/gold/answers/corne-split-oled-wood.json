@@ -1,0 +1,40 @@
+{
+  "id": "corne-split-oled-wood",
+  "corners": [
+    [
+      0.092,
+      0.14
+    ],
+    [
+      0.927,
+      0.14
+    ],
+    [
+      0.927,
+      0.918
+    ],
+    [
+      0.092,
+      0.918
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:split_3x5_2",
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "dsa",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "split",
+    "colours": {
+      "case": "#12151a",
+      "alphaCap": "#3c4647",
+      "alphaLegend": "#12d8d6",
+      "modifierCap": "#12d8d6",
+      "accentCap": null
+    }
+  },
+  "notes": "Corne (crkbd) 3x5+3 split with OLED screens: two separate halves, left half at about 20 degrees and right half turned about 65 degrees, joined by a TRRS cable (not part of the board). The one quad is the axis-aligned bounding box of both halves (back = the photo top), because the halves are not parallel and no single rotated quad fits; this is the limit of one quad for a split board, so corner scoring on this entry is only approximate. qmk:split_3x5_2 is the closest ref (a 3x5+2 Ferris Sweep; the Corne has three thumb keys per side, so not key for key). Standard none (ortholinear-style column stagger). Legends are letters with a few arrows and dots in cyan, language en-US. Alpha caps dark grey-green with cyan legends and the thumb and edge keys cyan, which is the accent; the black PCB shows round them with no case, so caps stand on a bare PCB: floating. Profile dsa from the flat uniform caps (look only); MX-type build is a cue from the exposed PCB (switches not seen). The cyan caps read pure cyan in the photo; their plastic is a saturated aqua.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

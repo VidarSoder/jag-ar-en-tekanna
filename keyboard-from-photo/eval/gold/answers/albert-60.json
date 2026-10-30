@@ -1,0 +1,40 @@
+{
+  "id": "albert-60",
+  "corners": [
+    [
+      0.176,
+      0.415
+    ],
+    [
+      0.844,
+      0.415
+    ],
+    [
+      0.842,
+      0.74
+    ],
+    [
+      0.165,
+      0.737
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": "sa",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#dcdad3",
+      "alphaCap": "#222324",
+      "alphaLegend": "#f0f0ee",
+      "modifierCap": "#8c8c8a",
+      "accentCap": null
+    }
+  },
+  "notes": "Vintage terminal/computer keyboard (Albert) seen through a window in a white panel; corners follow the keys opening, as the gold mask does. No vocab layout fits: ~66 keys with Help/Function/Caps Unlock keys and an F1-F5 column, so ref null and size other. Language null: legends are plain ASCII with a slashed zero, not one of the six. Profile sa read from the tall spherical sculpted caps (look only). Build null: mechanism not visible. Alpha caps near black, modifier caps mid grey.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "kinesis-advantage-360",
+  "corners": [
+    [
+      0.158,
+      0.325
+    ],
+    [
+      0.897,
+      0.383
+    ],
+    [
+      0.865,
+      0.94
+    ],
+    [
+      0.155,
+      0.907
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:kinesis-advantage-360",
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "split",
+    "colours": {
+      "case": "#3a3f41",
+      "alphaCap": "#1c1b1d",
+      "alphaLegend": "#d6d6d6",
+      "modifierCap": "#1c1b1d",
+      "accentCap": null
+    }
+  },
+  "notes": "Kinesis Advantage360 (contoured split; two halves about 6 cm apart, cable between them above, black palm pads at the front). Back is the key-well side (top of the photo). One quad for both halves: their outer envelope, left half top-left, right half top-right, right half bottom-right, left half bottom-left. The halves are not parallel, so the back edge cuts across the inner tops of both halves a little (they rise to about 0.28 of the height at the middle); that is the limit of a single quad. Keys stand in deep wells in the case: framed. Dark caps with light shine-through legends; a few home-row caps look lighter, which is backlight, not a different cap colour, so accentCap is null. Language en-US from English legends (Backspace, Delete, Page Up). Profile oem and MX-type build are from the product (Gateron/Kailh/Cherry MX-type switches in the catalog), not seen.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

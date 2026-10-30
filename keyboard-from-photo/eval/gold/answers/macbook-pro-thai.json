@@ -1,0 +1,40 @@
+{
+  "id": "macbook-pro-thai",
+  "corners": [
+    [
+      0.0229,
+      0.0491
+    ],
+    [
+      0.9698,
+      0.0484
+    ],
+    [
+      0.974,
+      0.9004
+    ],
+    [
+      0.0198,
+      0.8976
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "ansi",
+    "size": "other",
+    "profile": "low-profile",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#b6bbc2",
+      "alphaCap": "#c9c6be",
+      "alphaLegend": "#3d3d3d",
+      "modifierCap": "#c9c6be",
+      "accentCap": null
+    }
+  },
+  "notes": "2006 MacBook Pro top case (aluminium) from above, with Thai Kedmanee legends: language is null (not one of the six). ANSI shapes (long left shift, one-row Return), full function row with eject, speaker grilles and a power button; no qmk ref for the laptop layout (ref null, size other). The answer is the whole top case (speaker grilles, keys, palm rest, trackpad), edge to edge, as in the mask; front corners at the inner edge of the dark front bevel. Profile low-profile is the nearest name for the flat laptop caps; scissor-membrane is the known build of this class (not visible). Keys sit in a recessed well in the deck: framed. Colours: silver aluminium (the photo makes it bluish-grey in tungsten light), caps a slightly warmer light grey, dark-grey legends.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

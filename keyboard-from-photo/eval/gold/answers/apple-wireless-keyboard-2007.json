@@ -1,0 +1,40 @@
+{
+  "id": "apple-wireless-keyboard-2007",
+  "corners": [
+    [
+      0.154,
+      0.083
+    ],
+    [
+      0.901,
+      0.323
+    ],
+    [
+      0.889,
+      0.896
+    ],
+    [
+      0.046,
+      0.597
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#cbccce",
+      "alphaCap": "#e3e4e6",
+      "alphaLegend": "#666870",
+      "modifierCap": "#e3e4e6",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Wireless Keyboard (2007, A1016-class): ANSI US, 78 keys (F row, no nav cluster, no numpad), so no layout in the vocab fits (ref null) and size is other. Caps stand proud of a flat aluminium plate (floating); the battery tube along the back raises the back edge, corners taken where the top face meets it. Scissor-membrane is the product build, not seen.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

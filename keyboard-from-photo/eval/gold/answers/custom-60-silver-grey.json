@@ -1,0 +1,40 @@
+{
+  "id": "custom-60-silver-grey",
+  "corners": [
+    [
+      0.0234,
+      0.0647
+    ],
+    [
+      0.9818,
+      0.0535
+    ],
+    [
+      0.9818,
+      0.9266
+    ],
+    [
+      0.0225,
+      0.929
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:60_hhkb",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#c9ccd0",
+      "alphaCap": "#b9c6d2",
+      "alphaLegend": "#e0523c",
+      "modifierCap": "#2b2c3a",
+      "accentCap": null
+    }
+  },
+  "notes": "60 percent board with a mirror-polished silver case and a TapClack badge at the back. Rows 2-4 match the HHKB layout (Shift 2.25u, short right shift plus a Fn key), the bottom row is Ctrl, Alt, space, Alt, Ctrl with blocker pieces; but Esc sits at the grave position (no tilde key), Backspace is 2u on the top row and Delete replaces the backslash. So qmk:60_hhkb is only the closest layout, not key for key. ANSI shapes, US legends in orange-red. Pale blue-grey alphas (the photo shows them bluer), dark slate modifiers. The polished case reflects the room so its colour is a rough read (silver). Profile cherry from the sculpted rows (look only); MX-type build is a cue, not seen. Keys sit inside a deep raised rim: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

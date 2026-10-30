@@ -1,0 +1,40 @@
+{
+  "id": "apple-extended-keyboard-ii",
+  "corners": [
+    [
+      0.082,
+      0.251
+    ],
+    [
+      0.909,
+      0.254
+    ],
+    [
+      0.961,
+      0.793
+    ],
+    [
+      0.041,
+      0.793
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d9d08f",
+      "alphaCap": "#d3cfbb",
+      "alphaLegend": "#2c2b28",
+      "modifierCap": "#d3cfbb",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Extended Keyboard II (M3501), German ISO (Hilfe, Entf, section sign, Ae Oe Ue), yellowed case and grubby caps on a black background. 105 keys with F1-F15 and a power key, so ref null (closest qmk:fullsize_iso). Alps switches in the real board; mx-plate-pcb is the builder fallback for Alps, not seen. Profile oem is the nearest name for the sculpted caps (look only). Keys sit in recessed openings of the deck: framed. Case colour is a yellowed cream; the lit photo exaggerates the yellow.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

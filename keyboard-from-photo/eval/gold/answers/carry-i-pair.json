@@ -1,0 +1,40 @@
+{
+  "id": "carry-i-pair",
+  "corners": [
+    [
+      0.191,
+      0.022
+    ],
+    [
+      0.859,
+      0.022
+    ],
+    [
+      0.861,
+      0.448
+    ],
+    [
+      0.187,
+      0.448
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d2cebb",
+      "alphaCap": "#dcd9ca",
+      "alphaLegend": "#1f1f1d",
+      "modifierCap": "#b0ac9a",
+      "accentCap": null
+    }
+  },
+  "notes": "Two Flytech Carry-I boards (the pair covers no single main board); this answer is for the TOP one, with a full function row (Esc, F1-F10, NumLock, PrtSc, ScrollLock, Pause, Insert, Delete), a four-key arrow group and a Fn key. Other board (bottom): corners about 0.152,0.510 0.894,0.510 0.894,0.972 0.152,0.972; it has a split F row, Home/End/PgUp/PgDn column and a moved tilde key. Neither is a vocab layout: ref null, size other, ANSI shapes, US legends. Beige case, cream alphas, darker beige-grey modifiers, black legends; the photo has a grey-green cast. Profile oem is the nearest name (look only). Build null: mechanism not visible. Caps sit in a flat deck inside the case: framed. The quad is the top face of the case (a rounded front slope below the front edge is excluded). Scored on the top board only; the mask covers both.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

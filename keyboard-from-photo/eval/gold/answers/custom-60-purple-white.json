@@ -1,0 +1,40 @@
+{
+  "id": "custom-60-purple-white",
+  "corners": [
+    [
+      0.043,
+      0.115
+    ],
+    [
+      0.965,
+      0.115
+    ],
+    [
+      0.97,
+      0.877
+    ],
+    [
+      0.043,
+      0.877
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:60_hhkb",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#5e3d78",
+      "alphaCap": "#e4e2dc",
+      "alphaLegend": "#5d3a7a",
+      "modifierCap": "#6c4880",
+      "accentCap": "#a898c0"
+    }
+  },
+  "notes": "60 percent board in the HHKB form (rows 1-4: Esc, 1-0, minus, equals, a cherry-icon key where the backslash goes, tilde at the end of the top row; Tab row ending in a 1.5u backspace icon; Shift 2.25u, short right shift plus Fn), but with a standard seven-key bottom row (Ctrl, Win, Alt, space, Alt, Win, Ctrl) instead of the HHKB five-key one: qmk:60_hhkb is closest, not key for key. US legends, purple on cream. Case is purple anodised, modifiers a lighter purple, the Esc key a pale lavender accent. Profile cherry from the sculpted rows (look only); MX-type build is a cue, not seen. Keys sit inside a raised rim: framed. Dark background, straight top view.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

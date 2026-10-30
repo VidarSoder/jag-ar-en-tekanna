@@ -1,0 +1,40 @@
+{
+  "id": "redragon-tkl-german-caps",
+  "corners": [
+    [
+      0.0891,
+      0.3153
+    ],
+    [
+      0.9276,
+      0.3185
+    ],
+    [
+      0.937,
+      0.7606
+    ],
+    [
+      0.0797,
+      0.7606
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#202023",
+      "alphaCap": "#dccfb9",
+      "alphaLegend": "#1a1a1a",
+      "modifierCap": "#c6baa7",
+      "accentCap": null
+    }
+  },
+  "notes": "87-key German ISO board (Ä Ö Ü ß, Strg, Entf, Druck, Rollen, Einfg, Bild): qmk:tkl_iso, de-DE. Retro cream/beige caps on a black case with a Redragon logo plate at the right of the nav block; modifiers are a slightly greyer beige than the alphas. Caps stand proud of a flat plate in a thin black frame: floating. Profile oem: sculpted rows with a steep front, but Cherry vs oem cannot be told from straight above. Build mx-plate-pcb is inferred from the product (mechanical, exposed plate), not visible. No accent caps. Corners are where the straight case edges meet, read on zoomed crops (the mask outline is within 5 px).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

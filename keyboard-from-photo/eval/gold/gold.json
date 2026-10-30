@@ -99,22 +99,6 @@
    "title_sv": "Unicomp SpaceSaver 104, knäckfjädrar (Model M-släkt)"
   },
   {
-   "id": "optimus-6251",
-   "photo": "photos/optimus-6251.jpg",
-   "background": "plain",
-   "view": "top",
-   "tags": [],
-   "covers": "100% beige office board, 1990s",
-   "source": "https://commons.wikimedia.org/wiki/File:Optimus_6251_-_Top.jpg",
-   "license": "Public domain",
-   "credit": "Kajetan Krykwiński",
-   "fixes": [
-    "convex-hull"
-   ],
-   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending",
-   "title_sv": "Optimus 6251, beige kontorstangentbord från 1990-talet"
-  },
-  {
    "id": "albert-60",
    "photo": "photos/albert-60.jpg",
    "background": "plain",
@@ -420,13 +404,13 @@
    "tags": [
     "apple"
    ],
-   "covers": "Macintosh Plus keyboard (M0110A, 1986): brown keys, integrated numpad, beige case",
+   "covers": "Macintosh keyboard M0110 (58 keys, no numpad; read from the photo, which does not show the M0110A the source names), brown keys, beige case",
    "source": "https://commons.wikimedia.org/wiki/File:Apple_Macintosh_Plus_Keyboard.jpg",
    "license": "CC BY-SA 2.5 IT (the museum's grant on Commons) / GFDL",
    "credit": "All About Apple museum (allaboutapple.com)",
    "fixes": [],
    "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
-   "title_sv": "Macintosh Plus-tangentbordet (1986)"
+   "title_sv": "Macintosh-tangentbordet M0110 (utan numerisk del)"
   },
   {
    "id": "imac-g3-keyboard",
@@ -804,7 +788,7 @@
    "tags": [
     "razer"
    ],
-   "covers": "Razer BlackWidow Chroma, full-size, ISO, lying on its box in a shop with lit signs behind",
+   "covers": "Razer BlackWidow Chroma, full-size, ANSI, lying on its box in a shop with lit signs behind",
    "source": "https://commons.wikimedia.org/wiki/File:Razer_Blackwidow_Chroma_1_2017-01-01.jpg",
    "license": "CC BY-SA 4.0",
    "credit": "FASTILY",
@@ -886,6 +870,1018 @@
    ],
    "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the box behind it cut off (keep-box). Corners and the keyboard/1 annotation: pending",
    "title_sv": "Raspberry Pi-tangentbordet, norsk layout, med kartong och dator"
+  },
+  {
+   "id": "apple-keyboard-ii-blue",
+   "photo": "photos/apple-keyboard-ii-blue.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple Keyboard II (1990, M0487): beige ADB board with a numeric keypad and the recessed Apple badge, on a blue cloth",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Keyboard_II.jpg",
+   "license": "CC BY-SA 2.5 AU",
+   "credit": "StephenEdmonds (popcorn.cx/computers)",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Apple Keyboard II (1990), beige med numerisk del, på blått tyg"
+  },
+  {
+   "id": "apple-keyboard-ii-mitsumi",
+   "photo": "photos/apple-keyboard-ii-mitsumi.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple Keyboard II, Mitsumi build, top view with coiled ADB cable on a wooden table",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Keyboard_II_Mitsumi.jpg",
+   "license": "Public domain",
+   "credit": "Daniel Beardsmore",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Apple Keyboard II (Mitsumi-tillverkad) med spiralsladd, på ett träbord"
+  },
+  {
+   "id": "appledesign-keyboard-nmb",
+   "photo": "photos/appledesign-keyboard-nmb.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "AppleDesign Keyboard (1994, NMB build), UK ISO layout (£, ±§ key), cable coiled above it on asphalt",
+   "source": "https://commons.wikimedia.org/wiki/File:AppleDesign_Keyboard_(NMB,B)_--_top.jpg",
+   "license": "Public domain",
+   "credit": "Daniel Beardsmore",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "AppleDesign Keyboard (1994), brittisk ISO, på asfalt"
+  },
+  {
+   "id": "apple-m0110-top",
+   "photo": "photos/apple-m0110-top.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Apple M0110, the original Macintosh keyboard (1984): no numpad, no arrow keys, yellowed case",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_M0110_top_view.JPG",
+   "license": "Public domain",
+   "credit": "seebart",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Apple M0110, det första Macintosh-tangentbordet (1984)"
+  },
+  {
+   "id": "cooler-master-quickfire-ultimate",
+   "photo": "photos/cooler-master-quickfire-ultimate.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "cooler-master"
+   ],
+   "covers": "Cooler Master (CM Storm) QuickFire Ultimate, full size, black, backlight off, on a pale wooden desk",
+   "source": "https://commons.wikimedia.org/wiki/File:Cooler_Master_QuickFire_Ultimate,_backlight_off.jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "Alexander van Loon",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Cooler Master QuickFire Ultimate, svart 100 %, på ett ljust bord"
+  },
+  {
+   "id": "filco-majestouch-105-top",
+   "photo": "photos/filco-majestouch-105-top.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "filco"
+   ],
+   "covers": "Filco Majestouch, full size, black, on a pale wooden table with a silver USB cable coiled above it",
+   "source": "https://www.flickr.com/photos/52042525@N00/36995074",
+   "license": "CC BY-NC-SA 2.0",
+   "credit": "Emil Wu",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Filco Majestouch, svart 100 %, med USB-sladd på ett ljust bord"
+  },
+  {
+   "id": "hhkb-pro2-easel",
+   "photo": "photos/hhkb-pro2-easel.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "hhkb",
+    "pfu"
+   ],
+   "covers": "Happy Hacking Keyboard Professional 2 (60 %, ANSI HHKB layout, 60 keys) standing upright on a small easel, white case with grey keys and the HHKB logo, seen face-on",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(45897443422).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [
+    "polygon:0.108,0.275,0.933,0.272,0.946,0.675,0.101,0.683"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed; outline drawn by eye on a grid (polygon). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Happy Hacking Keyboard Professional 2, vit, stående på ett litet staffli"
+  },
+  {
+   "id": "hhkb-pro-jp-kana",
+   "photo": "photos/hhkb-pro-jp-kana.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "hhkb",
+    "pfu"
+   ],
+   "covers": "Happy Hacking Keyboard Professional with Japanese kana legends: grey keys with a pink space bar, HHKB Professional label on the case",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(44130691080).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Happy Hacking Keyboard Professional med japanska tecken och rosa mellanslag"
+  },
+  {
+   "id": "planck-rev5-sa-keycaps",
+   "photo": "photos/planck-rev5-sa-keycaps.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "olkb",
+    "planck"
+   ],
+   "covers": "Planck (rev 5), 4x12 ortholinear 40 %, multicolour SA keycaps in a retro palette, on a leather pad; a handwritten card names it Rev 5 Planck",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(45034499635).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [
+    "polygon:0.068,0.378,0.73,0.378,0.732,0.875,0.07,0.878"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed; outline drawn by eye on a grid (polygon). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Planck rev 5, ortolinjärt 40 %, med flerfärgade SA-tangenter"
+  },
+  {
+   "id": "kmac-mini-dsa-red-cream",
+   "photo": "photos/kmac-mini-dsa-red-cream.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom",
+    "60-percent"
+   ],
+   "covers": "KMAC mini (named on the sign below it): 60 % ANSI, cream case with red, white and cyan DSA keycaps with symbol legends, on a black cloth with a card",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(31007825087).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [
+    "polygon:0.027,0.078,0.98,0.072,0.988,0.672,0.029,0.672"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed; outline drawn by eye on a grid (polygon). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "KMAC mini, 60 %, gräddvitt hölje med röda och vita DSA-tangenter"
+  },
+  {
+   "id": "custom-96-red-case-green",
+   "photo": "photos/custom-96-red-case-green.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom"
+   ],
+   "covers": "Compact full-size (about 96 %) custom board with a red aluminium case, white keys with green and maroon accents (mountain legends), a grey carry bag above it",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(31007743257).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [
+    "polygon:0.071,0.532,0.937,0.532,0.973,0.937,0.039,0.947"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed; outline drawn by eye on a grid (polygon). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Anpassat 96 %-tangentbord med rött hölje och gröna accenttangenter"
+  },
+  {
+   "id": "custom-60-blue-dsa",
+   "photo": "photos/custom-60-blue-dsa.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom",
+    "60-percent"
+   ],
+   "covers": "60 % custom board, blue and navy keycaps with a cream case rim, on a black cloth",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(32075724648).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Anpassat 60 %-tangentbord i blått, på svart tyg"
+  },
+  {
+   "id": "custom-65-red-white",
+   "photo": "photos/custom-65-red-white.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom"
+   ],
+   "covers": "Custom 75 % board with red and white keycaps, pixel-glyph legends and a cyan space bar, clear case, on black cloth (the id's 65 is wrong; kept)",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(32076475148).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Anpassat 75 %-tangentbord med röda och vita tangenter"
+  },
+  {
+   "id": "custom-65-red-frame-cream",
+   "photo": "photos/custom-65-red-frame-cream.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom"
+   ],
+   "covers": "Custom 65 % board with a red frame, cream and purple keycaps, ANSI layout, on black cloth",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(44130945650).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed; bites the teacher took out of the case filled (convex-hull). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Anpassat 65 %-tangentbord med röd ram och gräddvita tangenter"
+  },
+  {
+   "id": "custom-60-silver-grey",
+   "photo": "photos/custom-60-silver-grey.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom",
+    "60-percent"
+   ],
+   "covers": "60 % custom board, polished silver frame, light grey keys with dark modifiers and red legends",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(45034405535).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Anpassat 60 %-tangentbord med silverram och ljusgrå tangenter"
+  },
+  {
+   "id": "custom-60-purple-white",
+   "photo": "photos/custom-60-purple-white.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom",
+    "60-percent"
+   ],
+   "covers": "60 % custom board with a purple case and purple and white keycaps, HHKB-form keys (split right Shift and Backspace) but a standard bottom row",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(45034754665).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Anpassat 60 %-tangentbord i lila och vitt"
+  },
+  {
+   "id": "custom-60-white-case",
+   "photo": "photos/custom-60-white-case.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom",
+    "60-percent"
+   ],
+   "covers": "60 % custom board with a white case and grey keycaps, HHKB-form keys but a standard bottom row",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(45035112155).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Anpassat 60 %-tangentbord med vitt hölje och gråa tangenter"
+  },
+  {
+   "id": "custom-100-black-easel",
+   "photo": "photos/custom-100-black-easel.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "custom",
+    "topre"
+   ],
+   "covers": "Full-size (100 %) black board with a Realforce badge (Topre), dark grey keycaps, standing upright on a small easel against a white cloth",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(45897435452).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [
+    "polygon:0.0354,0.3817,0.9286,0.0993,0.9594,0.4577,0.1474,0.9092"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed; outline drawn by eye on a grid (polygon). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Svart Realforce, 100 %, stående på ett litet staffli"
+  },
+  {
+   "id": "custom-tkl-purple-brass",
+   "photo": "photos/custom-tkl-purple-brass.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom"
+   ],
+   "covers": "Tenkeyless board with purple keycaps and a brass-coloured frame, on black cloth",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(45947389671).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "TKL med lila tangenter och mässingsfärgad ram"
+  },
+  {
+   "id": "custom-65-dark-grey",
+   "photo": "photos/custom-65-dark-grey.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom"
+   ],
+   "covers": "Compact dark music-workstation keyboard with TEMPO, BEND and REC legends and an irregular layout, dark grey and black keycaps, black cloth below (not a 65 % board; the id is kept)",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(45947384401).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Mörkt kompakt tangentbord för musikstudio med TEMPO-, BEND- och REC-tangenter"
+  },
+  {
+   "id": "custom-65-pink-white",
+   "photo": "photos/custom-65-pink-white.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom"
+   ],
+   "covers": "Compact custom board (about 65 %) in a pink case with pink and white keycaps",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(45946731021).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed; bites the teacher took out of the case filled (convex-hull). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Anpassat kompakt tangentbord i rosa och vitt"
+  },
+  {
+   "id": "custom-tkl-orange-white",
+   "photo": "photos/custom-tkl-orange-white.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom"
+   ],
+   "covers": "Tenkeyless board with a white case and cream and orange keycaps",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(31008008287).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "TKL med vitt hölje och orange accenttangenter"
+  },
+  {
+   "id": "custom-65-blue-white",
+   "photo": "photos/custom-65-blue-white.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom"
+   ],
+   "covers": "Custom 96 %-style board with blue and white keycaps (the id's 65 is wrong; kept)",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(44130528080).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Anpassat tangentbord i 96 %-stil med blå och vita tangenter"
+  },
+  {
+   "id": "custom-40-teal-ortholinear",
+   "photo": "photos/custom-40-teal-ortholinear.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom",
+    "ortholinear"
+   ],
+   "covers": "Row-staggered 40 % board in a teal case, teal and white keycaps (not ortholinear; the id is kept)",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(45223108564).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Radförskjutet 40 %-tangentbord i turkos"
+  },
+  {
+   "id": "custom-65-black-grey",
+   "photo": "photos/custom-65-black-grey.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom"
+   ],
+   "covers": "Dark compact board (about 65 %) with a black case and grey keycaps",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(31007987467).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Mörkt kompakt tangentbord med svart hölje"
+  },
+  {
+   "id": "custom-65-walnut-green",
+   "photo": "photos/custom-65-walnut-green.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom"
+   ],
+   "covers": "Custom 60 % board in a walnut case with white, green and maroon keycaps and mountain legends (the id's 65 is wrong; kept)",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(31007843407).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Anpassat 60 %-tangentbord i valnöt med gröna och vita tangenter"
+  },
+  {
+   "id": "hhkb-pro2-dark-desk",
+   "photo": "photos/hhkb-pro2-dark-desk.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "hhkb",
+    "pfu"
+   ],
+   "covers": "Happy Hacking Keyboard Professional 2 (60 %, HHKB layout), black case and keys with a few light-blue keys, on a dark wooden desk",
+   "source": "https://www.flickr.com/photos/99842842@N00/3556966155",
+   "license": "CC BY-SA 2.0",
+   "credit": "uıɐɾ ʞ ʇɐɯɐs (Flickr)",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask from the teacher (run on the MacBook Pro) checked on a review sheet (Claude); fixes: convex-hull. Corners and the answers: pending",
+   "title_sv": "Happy Hacking Keyboard Professional 2 med blå tangenter, på ett mörkt skrivbord"
+  },
+  {
+   "id": "hhkb-lite2-mac-white",
+   "photo": "photos/hhkb-lite2-mac-white.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "hhkb",
+    "pfu"
+   ],
+   "covers": "Happy Hacking Keyboard Lite 2 for Mac, white/light-grey case and keys, 66 keys (the HHKB block plus arrows), Mac modifier legends, top view",
+   "source": "https://www.flickr.com/photos/96652705@N00/4095316728",
+   "license": "CC BY-NC-SA 2.0",
+   "credit": "Andytn",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask from the teacher (run on the MacBook Pro) checked on a review sheet (Claude); fixes: convex-hull. Corners and the answers: pending",
+   "title_sv": "Happy Hacking Keyboard Lite 2 för Mac, vitt, ovanifrån"
+  },
+  {
+   "id": "hhkb-pro2-wood-desk",
+   "photo": "photos/hhkb-pro2-wood-desk.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "hhkb",
+    "pfu"
+   ],
+   "covers": "Happy Hacking Keyboard Professional 2, black, seen from the front on a wooden desk in front of a laptop",
+   "source": "https://www.flickr.com/photos/78001963@N00/6317706015",
+   "license": "CC BY-NC-SA 2.0",
+   "credit": "森井ゴンザレス",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask from the teacher (run on the MacBook Pro) checked on a review sheet (Claude); fixes: convex-hull. Corners and the answers: pending",
+   "title_sv": "Happy Hacking Keyboard Professional 2, framifrån på ett skrivbord"
+  },
+  {
+   "id": "hhkb-pro-white-alphas-black",
+   "photo": "photos/hhkb-pro-white-alphas-black.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "hhkb",
+    "pfu"
+   ],
+   "covers": "Happy Hacking Keyboard Professional, black case with white alpha keys and black modifiers, top view on a black surface with USB cable",
+   "source": "https://www.flickr.com/photos/7320302@N07/27251421505",
+   "license": "CC BY-SA 2.0",
+   "credit": "Adam Greig",
+   "fixes": [
+    "keep-box:0,0.2,1,1",
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask from the teacher (run on the MacBook Pro) checked on a review sheet (Claude); fixes: keep-box:0,0.2,1,1, convex-hull. Corners and the answers: pending",
+   "title_sv": "Happy Hacking Keyboard Professional med vita bokstavstangenter, ovanifrån"
+  },
+  {
+   "id": "leopold-fc500r-cyrillic-iso",
+   "photo": "photos/leopold-fc500r-cyrillic-iso.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "leopold"
+   ],
+   "covers": "Leopold FC500R, full size, ISO layout with Cyrillic and Latin legends, grey and black two-tone double-shot keycaps, top view on a light wooden table",
+   "source": "https://www.flickr.com/photos/66451944@N03/52798297704",
+   "license": "CC BY 2.0",
+   "credit": "Thomas Vogt",
+   "fixes": [],
+   "review": "2026-10-30: mask from the teacher (run on the MacBook Pro) checked on a review sheet (Claude); no fixes needed. Corners and the answers: pending",
+   "title_sv": "Leopold FC500R, 100 %, ISO med kyrilliska tecken, ovanifrån"
+  },
+  {
+   "id": "razer-arctosa-top",
+   "photo": "photos/razer-arctosa-top.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "razer",
+    "arctosa",
+    "iso",
+    "german"
+   ],
+   "covers": "Razer Arctosa gaming board seen from above on white: German ISO legends, black plastic, curved front rest with the snake logo, cable at the back",
+   "source": "https://commons.wikimedia.org/wiki/File:Razer_Arctosa_keyboard-top-ar_16to9_PNr%C2%B00325.jpg",
+   "license": "CC BY-SA 3.0 AT",
+   "credit": "D-Kuru",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Razer Arctosa, tyskt speltangentbord uppifrån"
+  },
+  {
+   "id": "razer-ornata-chroma-top",
+   "photo": "photos/razer-ornata-chroma-top.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "razer",
+    "ornata-chroma",
+    "iso",
+    "german",
+    "membrane"
+   ],
+   "covers": "Razer Ornata Chroma from above on white: grey low-profile keys, 105-key ISO board with German legends",
+   "source": "https://commons.wikimedia.org/wiki/File:Razer_Ornata_Chroma_keyboard-top_PNr%C2%B00463.jpg",
+   "license": "CC BY-SA 3.0 AT",
+   "credit": "D-Kuru",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); clean. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Razer Ornata Chroma, grått, tyskt tangentbord uppifrån"
+  },
+  {
+   "id": "razer-deathstalker-white",
+   "photo": "photos/razer-deathstalker-white.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "gaming",
+    "razer",
+    "deathstalker",
+    "membrane",
+    "green-backlight"
+   ],
+   "covers": "Razer DeathStalker angled on a white backdrop: dark grey low-profile membrane gaming board with green-lit legends, wrist rest at the front, cable looped at the left",
+   "source": "https://commons.wikimedia.org/wiki/File:Razer_DeathStalker.jpg",
+   "license": "Public domain",
+   "credit": "Вадим Анохин",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Razer DeathStalker, vinklat på vit botten"
+  },
+  {
+   "id": "logitech-g710-plus-desk",
+   "photo": "photos/logitech-g710-plus-desk.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "logitech",
+    "g710",
+    "orange-accent",
+    "iso"
+   ],
+   "covers": "Logitech G710+ on a wooden desk: full size, orange side G-key strips, WASD keys swapped to light grey, grey metal top plate, cable at the back",
+   "source": "https://commons.wikimedia.org/wiki/File:Logitech_g710+_Gaming_Keybord.JPG",
+   "license": "CC BY-SA 3.0",
+   "credit": "Ryanx7",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Logitech G710+ på träskiva, orange sidotangenter"
+  },
+  {
+   "id": "logitech-g-pro-tkl",
+   "photo": "photos/logitech-g-pro-tkl.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "logitech",
+    "g-pro",
+    "tkl",
+    "ansi",
+    "english"
+   ],
+   "covers": "Logitech G Pro tenkeyless, ANSI with English legends, white backlight, black on black, G logo and mode buttons above the F-row",
+   "source": "https://commons.wikimedia.org/wiki/File:Logitech_G_PRO_TKL_gaming_keyboard_-_English_(United_States)_layout.jpg",
+   "license": "CC0",
+   "credit": "AzureSaturn",
+   "fixes": [
+    "keep-box:0.02,0.138,0.985,0.915"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the cable stub at the back cut off (keep-box). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Logitech G Pro TKL, svart på svart, engelskt"
+  },
+  {
+   "id": "logitech-g15-silver",
+   "photo": "photos/logitech-g15-silver.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "logitech",
+    "g15",
+    "iso",
+    "german",
+    "lcd"
+   ],
+   "covers": "Logitech G15 (second generation) with the LCD screen up above the F-row, silver and black, G-key columns on the left, German ISO legends",
+   "source": "https://commons.wikimedia.org/wiki/File:Logitech_Gaming-Keyboard_G15.jpg",
+   "license": "Public domain",
+   "credit": "Der Franke (de.wikipedia)",
+   "fixes": [
+    "polygon:0.079,0.261,0.214,0.244,0.386,0.218,0.614,0.218,0.714,0.235,0.921,0.268,0.984,0.845,0.964,0.897,0.714,0.909,0.286,0.909,0.043,0.894,0.018,0.873,0.036,0.711,0.064,0.43"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the raised LCD arm left out and the shadow and desk the teacher took in at the left and front dropped; outline drawn by eye (polygon). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Logitech G15 med display, silver och svart, tyskt"
+  },
+  {
+   "id": "logitech-g515-tkl",
+   "photo": "photos/logitech-g515-tkl.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "logitech",
+    "g515",
+    "tkl",
+    "low-profile",
+    "ansi"
+   ],
+   "covers": "Logitech G515 Lightspeed TKL, low-profile keys, ANSI, black, legends unlit and hard to read, held on a bright backdrop",
+   "source": "https://commons.wikimedia.org/wiki/File:Logitech_G515_Lightspeed_TKL_Wireless_Keyboard.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "TaurusEmerald",
+   "fixes": [
+    "keep-box:0.04,0.0,1.0,1.0",
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); a sheet of paper at the left edge dropped (keep-box) and the bite the teacher took out of the dark space bar filled (convex-hull). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Logitech G515 Lightspeed, lågprofil, tenkeyless"
+  },
+  {
+   "id": "logitech-mechanical-angled",
+   "photo": "photos/logitech-mechanical-angled.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "gaming",
+    "logitech",
+    "g610",
+    "iso",
+    "nordic"
+   ],
+   "covers": "Logitech G610 Orion Red lying angled on a pink bed cover: full size ISO, Nordic legends (Æ Ø Å), G logo on the top left, cable at the back",
+   "source": "https://commons.wikimedia.org/wiki/File:Mechanical_Logitech_keyboard.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Hedelmätiski",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Logitech G610 Orion, snett på ett överkast, nordiskt"
+  },
+  {
+   "id": "thermaltake-meka-g1",
+   "photo": "photos/thermaltake-meka-g1.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "thermaltake",
+    "meka-g1",
+    "iso",
+    "german",
+    "white-case"
+   ],
+   "covers": "Thermaltake Meka G1 on black: white case, black keys, German ISO legends, red Tt logo",
+   "source": "https://commons.wikimedia.org/wiki/File:Thermaltake_Meka_G1.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Morn",
+   "fixes": [
+    "polygon:0.027,0.078,0.978,0.08,0.978,0.895,0.027,0.895"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the white front lip the teacher missed included; outline drawn by eye (polygon). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Thermaltake Meka G1, vit kropp, svarta tangenter, tyskt"
+  },
+  {
+   "id": "redragon-asura",
+   "photo": "photos/redragon-asura.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "gaming",
+    "redragon",
+    "asura",
+    "red-backlight",
+    "gaming-shape",
+    "ansi"
+   ],
+   "covers": "Redragon Asura with swept-up red side panels and a curved front rest, red legends lit, ANSI English, lit by a blue desk glow",
+   "source": "https://commons.wikimedia.org/wiki/File:Asura_keyboard.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Sahil ravuri",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the swept side panels and front rest are part of the silhouette. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Redragon Asura, röda sidopaneler, engelskt"
+  },
+  {
+   "id": "acer-6312-tw-white",
+   "photo": "photos/acer-6312-tw-white.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "acer"
+   ],
+   "covers": "Acer 6312-TW, off-white full-size office keyboard with a coiled cable, on dark textured ground",
+   "title_sv": "Acer 6312-TW, benvitt kontorstangentbord med spiralsladd",
+   "source": "https://commons.wikimedia.org/wiki/File:Acer_6312-TW_--_top.jpg",
+   "license": "Public domain",
+   "credit": "Daniel beardsmore",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "brazilian-abnt2-black",
+   "photo": "photos/brazilian-abnt2-black.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "abnt2",
+    "portuguese"
+   ],
+   "covers": "black full-size Brazilian ABNT2 keyboard (Ç key, Portuguese legends), cable along the top edge, on white",
+   "title_sv": "Svart brasilianskt ABNT2-tangentbord, 100 %",
+   "source": "https://commons.wikimedia.org/wiki/File:Brazilian_computer_keyboard_(produced_2016).jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Karl432",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "dell-gyiat101-cream",
+   "photo": "photos/dell-gyiat101-cream.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "dell",
+    "vintage"
+   ],
+   "covers": "Dell GYIAT101-102, cream 102-key AT-style keyboard with grey modifier keys, on dark wood",
+   "title_sv": "Dell GYIAT101, gräddvitt AT-tangentbord, på mörkt trä",
+   "source": "https://commons.wikimedia.org/wiki/File:Dell_GYIAT101-102_front.JPG",
+   "license": "Public domain",
+   "credit": "seebart",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "dell-kb522-wrist-rest",
+   "photo": "photos/dell-kb522-wrist-rest.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "dell"
+   ],
+   "covers": "Dell KB522 multimedia keyboard with its wrist rest fitted, black with silver trim, on dark textured ground",
+   "title_sv": "Dell KB522 med handledsstöd, svart med silverkant",
+   "source": "https://commons.wikimedia.org/wiki/File:Dell_KB522_--_top.jpg",
+   "license": "Public domain",
+   "credit": "Daniel beardsmore",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "dell-kb522-russian",
+   "photo": "photos/dell-kb522-russian.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "dell",
+    "cyrillic"
+   ],
+   "covers": "Dell KB522 with Russian Cyrillic legends beside Latin ones, black with silver trim and wrist rest, on an orange desk",
+   "title_sv": "Dell KB522 med ryska tecken, på ett orange skrivbord",
+   "source": "https://commons.wikimedia.org/wiki/File:Dell_KB522_keyboard_with_Russian_layout.JPG",
+   "license": "CC BY-SA 4.0",
+   "credit": "Ilya Plekhanov",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "dell-l100-top",
+   "photo": "photos/dell-l100-top.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "dell"
+   ],
+   "covers": "Dell L100 black wired office keyboard, photographed from above at a slight angle on pale wood, cable at the back",
+   "title_sv": "Dell L100, svart kontorstangentbord på ljust trä",
+   "source": "https://commons.wikimedia.org/wiki/File:Dell_L100_--_top.jpg",
+   "license": "Public domain",
+   "credit": "Daniel beardsmore",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "dell-rt7d50-top",
+   "photo": "photos/dell-rt7d50-top.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "dell"
+   ],
+   "covers": "Dell RT7D50 black wired office keyboard on pale wood, cable at the back",
+   "title_sv": "Dell RT7D50, svart kontorstangentbord på ljust trä",
+   "source": "https://commons.wikimedia.org/wiki/File:Dell_RT7D50_--_top.jpg",
+   "license": "Public domain",
+   "credit": "Daniel beardsmore",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "dell-sk-8115",
+   "photo": "photos/dell-sk-8115.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "dell"
+   ],
+   "covers": "Dell SK-8115 black wired keyboard with a ferrite cable core, on a pale desk",
+   "title_sv": "Dell SK-8115, svart tangentbord med ferritkärna på sladden",
+   "source": "https://commons.wikimedia.org/wiki/File:Dell-SK-8115-keyboard_(52512065638).jpg",
+   "license": "CC0",
+   "credit": "Maarten Tromp from Netherlands",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "silitek-kb216t-top",
+   "photo": "photos/silitek-kb216t-top.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "dell"
+   ],
+   "covers": "Dell KB216 (Silitek KB216t), slim black full-size keyboard with its USB cable looped above it, on wood",
+   "title_sv": "Dell KB216, tunt svart tangentbord med USB-sladd, på trä",
+   "source": "https://commons.wikimedia.org/wiki/File:Silitek_KB216t_--_top.jpg",
+   "license": "Public domain",
+   "credit": "Daniel beardsmore",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "fujitsu-n860-2505-japanese",
+   "photo": "photos/fujitsu-n860-2505-japanese.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "fujitsu",
+    "vintage",
+    "japanese"
+   ],
+   "covers": "Fujitsu N860-2505, grey Japanese keyboard with kana legends on cream and tan keys, big case with vents at the back",
+   "title_sv": "Fujitsu N860-2505, japanskt tangentbord med kana, grå kåpa",
+   "source": "https://commons.wikimedia.org/wiki/File:Fujitsu_Limited_N860-2505-T00201A_Front_view.JPG",
+   "license": "Public domain",
+   "credit": "seebart",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "fujitsu-siemens-kbpc-s2-d",
+   "photo": "photos/fujitsu-siemens-kbpc-s2-d.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "fujitsu",
+    "siemens",
+    "german"
+   ],
+   "covers": "Fujitsu Siemens KBPC S2 D, light grey full-size German QWERTZ keyboard (Ä Ö Ü) with PS/2 cable, on wood",
+   "title_sv": "Fujitsu Siemens KBPC S2 D, tyskt QWERTZ, ljusgrått",
+   "source": "https://commons.wikimedia.org/wiki/File:FujitsuSiemensKBPC-S2-D_top.jpg",
+   "license": "Public domain",
+   "credit": "Kurk",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "hp-slim-wireless-white",
+   "photo": "photos/hp-slim-wireless-white.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "hp"
+   ],
+   "covers": "HP slim black wireless keyboard on a white background, glossy deck",
+   "title_sv": "HP smalt svart trådlöst tangentbord på vit bakgrund",
+   "source": "https://commons.wikimedia.org/wiki/File:Wireless_Computer_Keyboard.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Pixloom",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "hp-2623a-terminal",
+   "photo": "photos/hp-2623a-terminal.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "hp",
+    "vintage"
+   ],
+   "covers": "HP 2623A terminal keyboard, dark grey with soft-key rows and a separate keypad, coiled cable, on a wooden floor",
+   "title_sv": "HP 2623A, terminaltangentbord med spiralsladd, på trägolv",
+   "source": "https://commons.wikimedia.org/wiki/File:Hewlett_Packard_2623A_-_keyboard_top.JPG",
+   "license": "Public domain",
+   "credit": "snuci",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "lenovo-usb-white-bg",
+   "photo": "photos/lenovo-usb-white-bg.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "lenovo"
+   ],
+   "covers": "Lenovo black wired full-size keyboard with blue Enter and Esc keys, on a pale grey desk",
+   "title_sv": "Lenovo svart USB-tangentbord med blå Enter, på ljust skrivbord",
+   "source": "https://commons.wikimedia.org/wiki/File:Keyboard_(29544637393).jpg",
+   "license": "Public domain",
+   "credit": "Carnahan Class",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "lenovo-usb-wood",
+   "photo": "photos/lenovo-usb-wood.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "lenovo"
+   ],
+   "covers": "Lenovo black wired full-size keyboard with blue Enter key and its USB cable coiled above, on white",
+   "title_sv": "Lenovo svart USB-tangentbord, på vit bakgrund",
+   "source": "https://commons.wikimedia.org/wiki/File:LenovoKeyboard.jpg",
+   "license": "CC0",
+   "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "lenovo-510-wireless",
+   "photo": "photos/lenovo-510-wireless.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "lenovo"
+   ],
+   "covers": "Lenovo 510 wireless keyboard, black matte full-size, on grey woodgrain",
+   "title_sv": "Lenovo 510 trådlöst, matt svart tangentbord, på grå träyta",
+   "source": "https://commons.wikimedia.org/wiki/File:Lenovo_510_Wireless_Keyboard.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "TaurusEmerald",
+   "fixes": [],
+   "review": "PENDING"
   }
  ],
  "wide": [
@@ -1068,20 +2064,6 @@
    "title_sv": "Två Sun-tangentbord: Type 7 och Type 5"
   },
   {
-   "id": "sun-1-museum",
-   "photo": "photos/sun-1-museum.jpg",
-   "background": "busy",
-   "view": "angled",
-   "tags": [],
-   "covers": "Sun 1 workstation keyboard on a museum shelf, steep angle, with a label card",
-   "source": "https://commons.wikimedia.org/wiki/File:Sun_1_workstation_keyboard_(2297156863).jpg",
-   "license": "CC BY 2.0",
-   "credit": "Marcin Wichary from San Francisco, Calif.",
-   "fixes": [],
-   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
-   "title_sv": "Sun 1-tangentbordet på en museihylla"
-  },
-  {
    "id": "unitek-k260",
    "photo": "photos/unitek-k260.jpg",
    "background": "plain",
@@ -1230,6 +2212,410 @@
    ],
    "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the cable and its ferrite above the case cut off (keep-box). Corners and the keyboard/1 annotation: pending",
    "title_sv": "Kinesis Advantage, konkavt, på ett trägolv"
+  },
+  {
+   "id": "apple-iie-bilby",
+   "photo": "photos/apple-iie-bilby.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple",
+    "vintage"
+   ],
+   "covers": "Apple IIe (enhanced): the keyboard is part of the computer case, white studio background",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_IIe.jpg",
+   "license": "CC BY 3.0",
+   "credit": "Bilby",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Apple IIe, tangentbordet sitter i datorns hölje"
+  },
+  {
+   "id": "apple-iie-platinum-bilby",
+   "photo": "photos/apple-iie-platinum-bilby.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple",
+    "vintage"
+   ],
+   "covers": "Apple IIe Platinum (1987): light-grey case with a numeric keypad, white studio background",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Platinum_IIe.jpg",
+   "license": "CC BY 3.0",
+   "credit": "Bilby",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Apple IIe Platinum (1987), ljusgrått hölje med numerisk del"
+  },
+  {
+   "id": "apple-ii-plus-bilby",
+   "photo": "photos/apple-ii-plus-bilby.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple",
+    "vintage"
+   ],
+   "covers": "Apple II Plus (1979): dark brown keys in the beige computer case, white studio background",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_II_Plus.jpg",
+   "license": "CC BY 3.0",
+   "credit": "Bilby",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Apple II Plus (1979), bruna tangenter i datorns hölje"
+  },
+  {
+   "id": "apple-iic-plus-top",
+   "photo": "photos/apple-iic-plus-top.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple",
+    "vintage"
+   ],
+   "covers": "Apple IIc Plus (1988) seen from above: compact all-in-one case with the keyboard on the front half",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_IIc_Plus_(front).jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "SCEhardt, Apple2gs (English Wikipedia)",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Apple IIc Plus (1988) ovanifrån"
+  },
+  {
+   "id": "macbook-white-2006",
+   "photo": "photos/macbook-white-2006.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "White polycarbonate MacBook (2006) open at an angle on white, flat-topped island keys",
+   "source": "https://commons.wikimedia.org/wiki/File:Macbook_white_redjar_20060603.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Jared C. Benedict (redjar)",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Vit MacBook (2006) med platta öns-tangenter"
+  },
+  {
+   "id": "macbook-black-2006",
+   "photo": "photos/macbook-black-2006.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "Black polycarbonate MacBook (2006) open at an angle on white",
+   "source": "https://commons.wikimedia.org/wiki/File:MacBook.jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "Jared C. Benedict (redjar)",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Svart MacBook (2006), vit bakgrund"
+  },
+  {
+   "id": "macbook-12-gold",
+   "photo": "photos/macbook-12-gold.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple",
+    "lid-out-of-frame"
+   ],
+   "covers": "12-inch MacBook (2015) in gold: butterfly-mechanism keys edge to edge on the deck",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_MacBook_(16748338753).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Maurizio Pesce from Milan, Italia",
+   "fixes": [
+    "keep-box:0,0.327,1,1"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed; only the board kept (keep-box). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "MacBook 12 tum (2015) i guld"
+  },
+  {
+   "id": "corne-split-oled-wood",
+   "photo": "photos/corne-split-oled-wood.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "corne"
+   ],
+   "covers": "Corne (crkbd) split 3x5+3 halves with OLED screens and cyan thumb keys, linked by a TRRS cable, on dark wood",
+   "source": "https://www.flickr.com/photos/zzkt/50803870366/",
+   "license": "CC BY-SA 2.0",
+   "credit": "nik gaffney (zzkt)",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Corne, delat tangentbord med OLED-skärmar, på mörkt trä"
+  },
+  {
+   "id": "macbook-air-11-table",
+   "photo": "photos/macbook-air-11-table.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "11-inch MacBook Air (2010) open on a wooden table, black island keys on an aluminium deck",
+   "source": "https://www.flickr.com/photos/24926669@N07/5142675763",
+   "license": "CC BY 2.0",
+   "credit": "raneko",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "MacBook Air 11 tum (2010) på ett träbord"
+  },
+  {
+   "id": "powerbook-g4-and-macbook-air",
+   "photo": "photos/powerbook-g4-and-macbook-air.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple"
+   ],
+   "covers": "two Apple laptops in one photo: a 12-inch PowerBook G4 (silver keys) beside an 11-inch MacBook Air (black keys)",
+   "source": "https://www.flickr.com/photos/53472606@N00/5114768212",
+   "license": "CC BY-NC-SA 2.0",
+   "credit": "Josh Russell",
+   "fixes": [],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Två Apple-bärbara: PowerBook G4 12 tum och MacBook Air 11 tum"
+  },
+  {
+   "id": "custom-split-ortho-white",
+   "photo": "photos/custom-split-ortho-white.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "custom",
+    "split"
+   ],
+   "covers": "Split ortholinear board: two white-keyed halves joined by a braided cable, on a resin-art pad",
+   "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(45223405154).jpg",
+   "license": "CC BY 2.0",
+   "credit": "Patrick Breen",
+   "fixes": [
+    "keep-box:0,0.393,1,1"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending 2026-10-30: the cable connectors above the halves boxed out (keep-box), checked on a review sheet (Claude).",
+   "title_sv": "Delat ortolinjärt tangentbord med vita tangenter och flätad sladd"
+  },
+  {
+   "id": "leopold-fc660c-and-hhkb",
+   "photo": "photos/leopold-fc660c-and-hhkb.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "leopold",
+    "hhkb"
+   ],
+   "covers": "two keyboards in one photo: a Happy Hacking Keyboard (60 %) in front of a Leopold FC660C (65 %), with a numpad and small objects beside them",
+   "source": "https://www.flickr.com/photos/46525417@N06/13953617721",
+   "license": "CC BY-NC-SA 2.0",
+   "credit": "amidnightpoem",
+   "fixes": [],
+   "review": "2026-10-30: mask from the teacher (run on the MacBook Pro) checked on a review sheet (Claude); no fixes needed. Corners and the answers: pending",
+   "title_sv": "Två tangentbord: Happy Hacking Keyboard och Leopold FC660C"
+  },
+  {
+   "id": "razer-blackwidow-and-corsair-k65",
+   "photo": "photos/razer-blackwidow-and-corsair-k65.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "razer",
+    "corsair"
+   ],
+   "covers": "two keyboards in one photo: a Razer BlackWidow Ultimate on a desk (scored) above a Corsair K65 on a pull-out tray (not scored: outside the mask)",
+   "source": "https://www.flickr.com/photos/62987738@N04/12486707685",
+   "license": "CC BY-NC-SA 2.0",
+   "credit": "John Salvador (@jyonasaur)",
+   "fixes": [
+    "polygon:0.202,0.204,0.752,0.207,0.761,0.462,0.755,0.474,0.199,0.481"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed; outline drawn by eye on a grid (polygon). the Corsair K65 below is outside the mask and ignored; the BlackWidow's outline drawn by eye because the desk edge merged with it. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Två tangentbord: Razer BlackWidow Ultimate och Corsair K65",
+   "ignore": [
+    [
+     0.09,
+     0.52,
+     0.9,
+     0.95
+    ]
+   ]
+  },
+  {
+   "id": "razer-blackwidow-2014-lit",
+   "photo": "photos/razer-blackwidow-2014-lit.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "razer",
+    "blackwidow",
+    "green-backlight",
+    "lit"
+   ],
+   "covers": "Razer BlackWidow Ultimate 2014, green backlight on in a dim room, 104-key full size, logo plate at the front edge, legends not readable",
+   "source": "https://commons.wikimedia.org/wiki/File:Rbw2014.jpg",
+   "license": "Public domain",
+   "credit": "Findecanor",
+   "fixes": [
+    "polygon:0.04,0.175,0.975,0.18,0.97,0.8,0.955,0.88,0.08,0.88,0.03,0.8"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the dark case against the dark desk is hard to see, so the outline is drawn by eye on a brightened copy of the photo (polygon). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Razer BlackWidow Ultimate 2014 med grönt ljus"
+  },
+  {
+   "id": "corsair-k65-rgb-box",
+   "photo": "photos/corsair-k65-rgb-box.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "corsair",
+    "k65",
+    "rgb",
+    "tkl",
+    "lit"
+   ],
+   "covers": "Corsair K65 RGB tenkeyless on its box, per-key rainbow backlight, ANSI layout with English legends, media keys above the F-row",
+   "source": "https://commons.wikimedia.org/wiki/File:Corsair_K65_1_2017-01-01.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "FASTILY",
+   "fixes": [
+    "polygon:0.017,0.245,0.979,0.25,0.987,0.835,0.012,0.835"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the cable and the ragged front edge against the box replaced by an outline drawn by eye (polygon). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Corsair K65 RGB med regnbågsljus på sin kartong"
+  },
+  {
+   "id": "steelseries-apex-5-wrist-rest",
+   "photo": "photos/steelseries-apex-5-wrist-rest.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "steelseries",
+    "apex-5",
+    "white-backlight",
+    "lit",
+    "wrist-rest",
+    "iso"
+   ],
+   "covers": "SteelSeries Apex 5 full size in a dim room, white backlight glaring, small OLED screen above the numpad, ANSI-style; its separate wrist rest lies in front and is not part of the mask",
+   "source": "https://commons.wikimedia.org/wiki/File:SteelSeries_Apex_5.jpg",
+   "license": "CC0",
+   "credit": "Gregory Karastergios",
+   "fixes": [
+    "keep-box:0.0,0.0,1.0,0.565",
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the separate magnetic wrist rest boxed out so only the keyboard remains (keep-box), and the jagged lit key tops along the back filled (convex-hull). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "SteelSeries Apex 5, vitt ljus i mörker, handledsstöd framför"
+  },
+  {
+   "id": "cooler-master-quickfire-lit",
+   "photo": "photos/cooler-master-quickfire-lit.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "gaming",
+    "cooler-master",
+    "quickfire",
+    "red-backlight",
+    "lit",
+    "tkl"
+   ],
+   "covers": "Cooler Master QuickFire Ultimate, full size (104 keys, numpad), with a red backlight, on a pale wood desk; the same board as the backlight-off entry",
+   "source": "https://commons.wikimedia.org/wiki/File:Cooler_Master_QuickFire_Ultimate,_backlight_on.jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "Alexander van Loon",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the uneven front edge filled (convex-hull); cable removed. Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Cooler Master QuickFire Ultimate (fullstorlek) med rött ljus"
+  },
+  {
+   "id": "razer-ornata-chroma-purple",
+   "photo": "photos/razer-ornata-chroma-purple.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "razer",
+    "ornata-chroma",
+    "rgb",
+    "purple",
+    "lit"
+   ],
+   "covers": "Razer Ornata Chroma with a purple backlight on a dark shop display, with a green Razer logo glow behind it; ANSI layout (one-row Enter), English legends, mid-height keys",
+   "source": "https://commons.wikimedia.org/wiki/File:Razer_Ornata_Chroma_1_2017-03-13.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "FASTILY",
+   "fixes": [
+    "polygon:0.03,0.28,0.966,0.278,0.984,0.692,0.013,0.692"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the teacher found nothing in this dark photo; outline drawn by eye (polygon). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Razer Ornata Chroma med lila ljus"
+  },
+  {
+   "id": "razer-ornata-chroma-rainbow",
+   "photo": "photos/razer-ornata-chroma-rainbow.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "razer",
+    "ornata-chroma",
+    "rgb",
+    "rainbow",
+    "lit"
+   ],
+   "covers": "Razer Ornata Chroma with a rainbow spectrum backlight and a lit white key row, ANSI layout (one-row Enter), English legends, on a black shop display",
+   "source": "https://commons.wikimedia.org/wiki/File:Razer_Ornata_Chroma_1_2018-10-04.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "FASTILY",
+   "fixes": [
+    "keep-box:0.02,0.245,0.985,0.64"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the cable stub at the back and the green cord at the left edge cut off (keep-box). Corners and the keyboard/1 annotation: pending",
+   "title_sv": "Razer Ornata Chroma med regnbågsljus"
+  },
+  {
+   "id": "fujitsu-n860-6116-japanese",
+   "photo": "photos/fujitsu-n860-6116-japanese.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "fujitsu",
+    "vintage"
+   ],
+   "covers": "Fujitsu N860-6116, off-white panel keyboard with tan, orange and cream keys and a separate numeric block, on a dark ground",
+   "title_sv": "Fujitsu N860-6116, vit panel med orange och beige tangenter",
+   "source": "https://commons.wikimedia.org/wiki/File:Fujitsu_Limited_N860-6116-T011_03A_front.JPG",
+   "license": "Public domain",
+   "credit": "seebart",
+   "fixes": [],
+   "review": "PENDING"
+  },
+  {
+   "id": "fujitsu-n860-8282-rack",
+   "photo": "photos/fujitsu-n860-8282-rack.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "fujitsu",
+    "vintage",
+    "japanese"
+   ],
+   "covers": "Fujitsu N860-8282, bare rack-mounted keyboard module on its circuit board with kana legends and coloured function keys",
+   "title_sv": "Fujitsu N860-8282, nakna tangentbordsmodul på kretskort",
+   "source": "https://commons.wikimedia.org/wiki/File:Fujitsu_N860-8282_front_view.jpg",
+   "license": "Public domain",
+   "credit": "Chyros",
+   "fixes": [],
+   "review": "PENDING"
   }
  ],
  "removed": {
@@ -1238,6 +2624,18 @@
   "filco-majestouch-tkl": "the case's front-right corner runs out of the frame on the right",
   "filco-majestouch-full": "the case's front-right corner runs out of the frame on the right",
   "razer-blackwidow-no-keycaps": "the case's front edge runs out of the frame at the bottom left",
-  "hhkb-hybrid-type-s": "the case's left and right edges run out of the frame"
+  "hhkb-hybrid-type-s": "the case's left and right edges run out of the frame",
+  "ducky-shine-4-wood": "the case's right end runs out of the frame (the Enter and numpad keys are cut)",
+  "filco-majestouch-tkl-korean": "the case's front-right corner touches the frame's right edge, and a key ring joins the mask",
+  "filco-majestouch-tkl-on-shelf": "a shelf hides the back rows of the board, so the outline cannot be checked",
+  "ibook-g4-dvorak": "the deck's front edge runs out of the frame at the bottom",
+  "razer-blackwidow-ultimate-glass-desk": "the case's edges fade into the dark: no outline to check, and the teacher cut out a pen instead",
+  "custom-split-half-cable": "the left half runs out of the frame on the left, and the teacher cut out only the small thumb cluster",
+  "hhkb-pro2-white-table": "two figurines behind the board merge into the outline; no clean mask without drawing it by eye",
+  "hhkb-pro2-display-blue": "a display card stands in front of the board's left end, so its outline cannot be checked",
+  "leopold-fc660c-on-macbook-air": "the board sits on a MacBook Air whose deck shows round it; the board's outline cannot be told from the laptop's",
+  "logitech-g910-on-box": "cut off by the frame: the right side of the case runs out of the photo",
+  "optimus-6251": "the case runs off the frame at both ends and the mask stops short of the front lip: the outline cannot be checked (found when its answers were read)",
+  "sun-1-museum": "the right end is cut off by the frame: the outline cannot be checked (found when its answers were read)"
  }
 }

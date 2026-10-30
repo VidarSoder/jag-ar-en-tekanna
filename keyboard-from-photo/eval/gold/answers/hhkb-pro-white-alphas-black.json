@@ -1,0 +1,40 @@
+{
+  "id": "hhkb-pro-white-alphas-black",
+  "corners": [
+    [
+      0.052,
+      0.222
+    ],
+    [
+      0.948,
+      0.222
+    ],
+    [
+      0.948,
+      0.723
+    ],
+    [
+      0.052,
+      0.723
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:60_hhkb",
+    "language": null,
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#252527",
+      "alphaCap": "#e6e6e4",
+      "alphaLegend": "#2a2a2c",
+      "modifierCap": "#2b2b2d",
+      "accentCap": null
+    }
+  },
+  "notes": "Black HHKB Professional 2 on a dark wooden desk, straight top view, greyscale photo with a cable at the back. A set of white blank caps replaces the black alphas: ten on the Q row, nine on the A row, seven on the Z row (the middle of each row), while the rest, including the edge letters, stay black with dark legends. Language null: the white caps carry no legend and the black ones are unreadable. Topre switches: build is the builder nearest to Topre (rubber-dome-membrane), identified from the badge, not seen. Profile oem is the nearest name (look only). Raised case rim: framed. Legend colour is the dark print of the black caps; the white caps are blank. The photo is monochrome, so hue is not readable: black plastic and white caps are neutral values.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

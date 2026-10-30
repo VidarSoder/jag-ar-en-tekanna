@@ -1,0 +1,40 @@
+{
+  "id": "logitech-mechanical-angled",
+  "corners": [
+    [
+      0.0729,
+      0.4148
+    ],
+    [
+      0.8385,
+      0.2213
+    ],
+    [
+      0.9104,
+      0.6685
+    ],
+    [
+      0.0917,
+      0.9269
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1b1d",
+      "alphaCap": "#202022",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#202022",
+      "accentCap": null
+    }
+  },
+  "notes": "Logitech G610 Orion (Red) lying angled on a pink bed cover: 105-key full-size ISO (tall L-shaped Enter, extra <> key beside the short left shift, AltGr, § ½) with a G logo at the top left and media keys above the numpad; qmk:fullsize_iso. Language is null: the legends carry a dual Nordic print (Ø Ö over Æ, Æ Ä over Ø, plus Å) that fits sv-SE, nb-NO and da-DK alike, so no single one of the six can be read. Build mx-plate-pcb is the known product (Cherry MX Red; not visible); caps stand proud of a flat black plate with no rim: floating; profile oem as the nearest name. Black case and caps, white legends. The board is rotated about 12 degrees in the frame (back edge runs up to the right), the corners are read on zoomed crops and are within about 5 px of the mask-derived ones.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

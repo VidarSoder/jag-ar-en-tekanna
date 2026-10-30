@@ -1,0 +1,40 @@
+{
+  "id": "apple-wireless-keyboard-german",
+  "corners": [
+    [
+      0.036,
+      0.032
+    ],
+    [
+      0.952,
+      0.218
+    ],
+    [
+      0.973,
+      0.899
+    ],
+    [
+      0.041,
+      0.93
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#c8c9cb",
+      "alphaCap": "#e8e9ea",
+      "alphaLegend": "#55575a",
+      "modifierCap": "#e8e9ea",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Wireless Keyboard (A1314), German QWERTZ ISO (Ae Oe Ue, ss). Compact 78-key board with no nav cluster, so ref null, size other. The battery tube at the left end rises over the back; corners taken on the top face. Scissor-membrane is the product build, not seen.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

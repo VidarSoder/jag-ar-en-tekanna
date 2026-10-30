@@ -1,0 +1,40 @@
+{
+  "id": "magic-keyboard-touch-id-swiss",
+  "corners": [
+    [
+      0.0115,
+      0.2143
+    ],
+    [
+      0.9823,
+      0.2014
+    ],
+    [
+      0.9792,
+      0.9712
+    ],
+    [
+      0.0104,
+      0.9712
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d8d8d4",
+      "alphaCap": "#f0f0ee",
+      "alphaLegend": "#4a4a4e",
+      "modifierCap": "#f0f0ee",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Magic Keyboard with Touch ID (2021), Swiss legends (è ü, é ö, à ä, ç, § °, £ $, Y/Z swapped: de-CH is not one of the six, so language is null), ISO shape (tall narrow Return, extra key by the short left shift) with a round Touch ID key at the top right. No qmk ref for Apple's compact layout (ref null, size other). Silver case, white caps, grey legends, as in the Apple reference. Low confidence on the corners: the case is white on a near-white table and its dark rim shows only at the left corners; the top edge is read at y 216 left, 203 right and the bottom at 979 from the preview, each within about 6 px, and the corners are strongly rounded so they are virtual (where the straight edges meet). Build is the known scissor-membrane of this class (not visible).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "sun-type7",
+  "corners": [
+    [
+      0.0073,
+      0.1219
+    ],
+    [
+      0.9802,
+      0.0679
+    ],
+    [
+      0.9708,
+      0.8504
+    ],
+    [
+      0.0333,
+      0.8947
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#c9c5b8",
+      "alphaCap": "#d4d0c4",
+      "alphaLegend": "#3a3a3a",
+      "modifierCap": "#c4c0b3",
+      "accentCap": null
+    }
+  },
+  "notes": "Sun/Oracle Type 7 keyboard: US-style ANSI main block (long left shift, one-row Enter, backslash above Enter; the 4 key also has a euro sign and there is an Alt Graph key) with Sun's 10-key function block at the left (Help, Stop, Again, Props, Undo, Front, Copy, Open, Paste, Find, Cut) and extra media keys top right, so size 100 and fullsize_ansi is only the closest ref, not key for key. Legends English, so en-US. Build inferred from the class (dome keys in a frame, not visible); oem is the nearest name for the sculpted caps. Colours: the photo is dim and reads grey-brown; the plastic is Sun's off-white, caps a little lighter than the case, modifiers a little greyer than alphas; estimated. Corners read on zoomed crops: the left edge slants inward toward the bottom (the board is rotated a few degrees), so the quad is not a rectangle.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

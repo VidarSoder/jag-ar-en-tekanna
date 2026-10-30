@@ -140,6 +140,8 @@ def describe(seed):
                                     "modifier": {"cap": c["modifierCap"], "legend": c["modifierLegend"]}}},
           "internals": {"mechanism": MECHANISM[build_kind], "resolution": {"step": "description", "build": build_kind}},
           "case": case, "keys": []}
+    if ref in SPLIT:                                          # how the halves sit: as the layout draws them
+        kb["split"] = {"gapMm": None}
     full, _ = expand(kb)
     keys = full["keys"]
     accents = []

@@ -1,0 +1,40 @@
+{
+  "id": "powerbook-g4-and-macbook-air",
+  "corners": [
+    [
+      0.4551,
+      0.4601
+    ],
+    [
+      0.7441,
+      0.6497
+    ],
+    [
+      0.4365,
+      0.885
+    ],
+    [
+      0.1631,
+      0.5908
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "low-profile",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#b7b8bb",
+      "alphaCap": "#cfd0d2",
+      "alphaLegend": "#3d3d3d",
+      "modifierCap": "#cfd0d2",
+      "accentCap": null
+    }
+  },
+  "notes": "Two laptops in one photo; the answer is the larger, nearer one, the 12-inch PowerBook G4 (silver keys), the first the entry names. The 11-inch MacBook Air (black keys, behind on the left) is not outlined, and the gold mask covers both machines, so the mask-derived corners are not this quad. The PowerBook's base top face: back-left is the least certain (hidden behind the Air's front lip, extended along the left edge's direction to the hinge), back-right at the hinge's right end, front corners at the top edge of the front lip. US ANSI (long left shift, one-row Return), legends too small to read (en-US from the shapes and the English words); compact laptop layout with a full F-row, no qmk ref (ref null, size other). Flat silver chiclet-style caps (low-profile is the nearest name); a keyboard well with a rim around the caps, so framed; scissor-membrane is the known build of this class (not visible). Warm light tints the aluminium: case a neutral silver. The second machine (Air): black caps, aluminium deck, floating, same 'ansi'.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

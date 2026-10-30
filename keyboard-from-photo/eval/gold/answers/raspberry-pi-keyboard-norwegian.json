@@ -1,0 +1,40 @@
+{
+  "id": "raspberry-pi-keyboard-norwegian",
+  "corners": [
+    [
+      0.1677,
+      0.5194
+    ],
+    [
+      0.6625,
+      0.5204
+    ],
+    [
+      0.6625,
+      0.8954
+    ],
+    [
+      0.162,
+      0.8954
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "nb-NO",
+    "standard": "iso",
+    "size": "other",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#232325",
+      "alphaCap": "#29292c",
+      "alphaLegend": "#f2f2f2",
+      "modifierCap": "#29292c",
+      "accentCap": null
+    }
+  },
+  "notes": "Official Raspberry Pi keyboard, black/dark-grey, Norwegian ISO (Æ Ø Å, §, ISO Return, extra key beside the short left shift, Alt without Alt Gr but legends nb-NO), compact 79 keys with half-height function row and a small arrow block (Home/PgUp/PgDn/End beside the arrows): no qmk ref (ref null), size other. Colours as the reference board's corrected values, one cap colour for alphas and modifiers. Low flat caps with a thin gap set into a flat deck, the reference calls it recessed; framed is the nearest name. Build rubber-dome-membrane as in the reference (assumed, not seen). Only the keyboard is outlined; the photo also has its retail box and a Raspberry Pi 4 in a red case. The case has rounded corners (about 12 px) so the corners are where the straight edges meet, read on zoomed crops.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

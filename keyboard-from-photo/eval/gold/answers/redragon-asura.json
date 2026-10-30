@@ -1,0 +1,40 @@
+{
+  "id": "redragon-asura",
+  "corners": [
+    [
+      0.0234,
+      0.2292
+    ],
+    [
+      0.9727,
+      0.2431
+    ],
+    [
+      0.9414,
+      0.8194
+    ],
+    [
+      0.0625,
+      0.8194
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#141414",
+      "alphaCap": "#1a1a1a",
+      "alphaLegend": "#d9482f",
+      "modifierCap": "#1a1a1a",
+      "accentCap": "#a8130c"
+    }
+  },
+  "notes": "Redragon Asura: full-size gaming board with swept-up red macro-key wings on both sides (five red keys each), a curved wrist rest and a dragon logo; English legends in red (backlit, en-US). Layout: ANSI-length left shift, a tall Enter that starts at the QWERTY row (ISO-shaped) with the backslash key beside it, so ansi by the shift as for the other hybrid boards; WASD legends sit on the arrow cluster; qmk:fullsize_ansi is the closest ref, not key for key. COULD NOT BE A GOOD QUAD: the outline is an octagon with wings and a V-shaped wrist rest (mask: width x 22 to 1251 at y 230-400, only x 52-1213 at y 520, back edge a roof that peaks at y 105), so the quad is an approximation of the mask's silhouette, not straight case edges: back edge y 165-175 (the chamfer ends), sides at the wings' outer edges, front edge at the wrist rest's wide part (y 590; its V tip reaches y 662 and lies outside the quad). Build is null: the product's switches are not seen and not named in a way the photo shows. Profile oem as the nearest name for tall sculpted caps. Keys sit in a case with a rim round the field: framed. Black case and caps (dark plastic reads a little lighter), red-lit legends; accentCap is the red of the macro keys.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

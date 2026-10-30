@@ -1,0 +1,40 @@
+{
+  "id": "cherry-g80-us",
+  "corners": [
+    [
+      0.0125,
+      0.26
+    ],
+    [
+      0.976,
+      0.252
+    ],
+    [
+      0.989,
+      0.797
+    ],
+    [
+      0.01,
+      0.8
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1d1d1f",
+      "alphaCap": "#1b1b1d",
+      "alphaLegend": "#eeeeee",
+      "modifierCap": "#1b1b1d",
+      "accentCap": null
+    }
+  },
+  "notes": "Cherry G80-3000 HKMUS, US ANSI, 104 keys with Windows and menu keys: qmk:fullsize_ansi. Black grainy case with the red Cherry logo and a lock-light strip at the top right; all caps black with white legends. One or two caps in the home row (around F and G) are missing or lifted, with a switch showing; not a fault in the reading. Keys sit in a recessed deck in a slightly raised rim: framed. Cherry-profile caps and MX-type switches are product knowledge (switches not seen apart from that gap). Photo is low resolution (800 px wide) with a flash.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

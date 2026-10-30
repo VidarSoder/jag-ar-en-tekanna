@@ -1,0 +1,40 @@
+{
+  "id": "leopold-fc660c-top",
+  "corners": [
+    [
+      0.0422,
+      0.1349
+    ],
+    [
+      0.9609,
+      0.1387
+    ],
+    [
+      0.9609,
+      0.8714
+    ],
+    [
+      0.0422,
+      0.8726
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:65_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "65",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1a1d1c",
+      "alphaCap": "#3c4240",
+      "alphaLegend": "#d4d6d4",
+      "modifierCap": "#1f2322",
+      "accentCap": null
+    }
+  },
+  "notes": "Leopold FC660C from the front and above, on white: 66 keys, ANSI shapes (long left shift, 1.75u right shift with an up arrow, 2u backspace, Insert/Delete column), English legends plus Korean (Hangul) on the alphas and on Alt and Ctrl, so language is null (Korean is not one of the six). Same board family as leopold-fc660c-angled: qmk:65_ansi is the closest ref (two keys more than this board). Profile and build are null: Topre caps and capacitive switches are not names in the vocab. Keys sit in a case opening with a thick rim: framed. Two-tone: slightly lighter dark-grey alphas, near-black modifiers, light-grey legends (estimated from the lit pixels, dark plastic reads lighter).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

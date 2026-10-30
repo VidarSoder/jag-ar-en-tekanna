@@ -1,0 +1,40 @@
+{
+  "id": "apple-keyboard-a1048",
+  "corners": [
+    [
+      0.034,
+      0.309
+    ],
+    [
+      0.934,
+      0.303
+    ],
+    [
+      0.937,
+      0.742
+    ],
+    [
+      0.036,
+      0.744
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "low-profile",
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#dedfe0",
+      "alphaCap": "#e6e4e0",
+      "alphaLegend": "#58595c",
+      "modifierCap": "#e6e4e0",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Keyboard (A1048, 2003): ANSI US, 109 keys with F13-F16 and an Apple bottom row, so ref is null (closest vocab layout qmk:fullsize_ansi). White caps in a clear acrylic case, so case colour is a pale, nearly clear grey; corners on the acrylic outline. Photo is dim and warm. Profile low-profile is the nearest name for the short flat Apple caps (look only). Build null: not visible.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

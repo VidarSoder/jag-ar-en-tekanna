@@ -1,0 +1,40 @@
+{
+  "id": "razer-ornata-chroma-top",
+  "corners": [
+    [
+      0.0411,
+      0.1093
+    ],
+    [
+      0.9589,
+      0.1079
+    ],
+    [
+      0.9589,
+      0.903
+    ],
+    [
+      0.0411,
+      0.903
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1c1c1e",
+      "alphaCap": "#2c2c2e",
+      "alphaLegend": "#bcbcbc",
+      "modifierCap": "#2c2c2e",
+      "accentCap": null
+    }
+  },
+  "notes": "Razer Ornata Chroma: 105-key full-size ISO (tall Enter, extra < key beside the short left shift, AltGr, Fn and Menu) with German legends (ß, Ä Ö Ü, Strg, Entf, Bild, AltGr: de-DE), plus a small status strip with five symbols above the numpad's top row; qmk:fullsize_iso. Razer's 'mecha-membrane' build: tall low-profile caps over rubber domes with a mechanical feel (not visible: the photo shows none of the internals), so rubber-dome-membrane is the known build. Keys stand in raised key blocks of a black frame: framed. Case, caps and legends: the photo shows all in dark greys because the lights are off (dim legends); caps a touch lighter than the case, the legend colour is the white printed ink dimmed in the photo, so alphaLegend is estimated. The top edge is at y 80; the case corners are chamfered (about 20 px) so the corners are the virtual meeting points of the straight edges.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

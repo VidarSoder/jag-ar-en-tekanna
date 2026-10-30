@@ -1,0 +1,40 @@
+{
+  "id": "apple-adjustable-keyboard",
+  "corners": [
+    [
+      0.104,
+      0.066
+    ],
+    [
+      0.909,
+      0.066
+    ],
+    [
+      0.978,
+      0.5
+    ],
+    [
+      0.025,
+      0.5
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "split",
+    "colours": {
+      "case": "#d4d4cf",
+      "alphaCap": "#adb0ab",
+      "alphaLegend": "#2b3450",
+      "modifierCap": "#adb0ab",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Adjustable Keyboard (M1242, 1993) with German legends (Ue, Ae, Oe, ss, section sign). Two hinged halves, each tilted (split) with a central bridge piece; the keypad module is not here. The quad is the envelope of the two key halves only (back edge along the tops of the halves, front edge along the front of the key area); the separate palm rests below it are excluded, and the central bridge and wrist support are inside the front edge. ISO shapes (tall Enter). No vocab layout fits (catalog:apple-m1242 is the split main unit + keypad module of a different arrangement: 111 keys, so not claimed): ref null, size other. Grey caps with dark blue legends on a lighter platinum case. Profile oem is the nearest name (look only). Build null: not visible. Keys sit in recessed openings: framed. Photo has a blue-grey glare on the caps; their albedo is a neutral mid grey.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

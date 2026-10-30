@@ -1,0 +1,40 @@
+{
+  "id": "razer-ornata-chroma-purple",
+  "corners": [
+    [
+      0.0297,
+      0.2806
+    ],
+    [
+      0.9661,
+      0.2799
+    ],
+    [
+      0.9844,
+      0.6722
+    ],
+    [
+      0.0109,
+      0.6722
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1b1d",
+      "alphaCap": "#2b2c2f",
+      "alphaLegend": "#d9a8ff",
+      "modifierCap": "#2b2c2f",
+      "accentCap": null
+    }
+  },
+  "notes": "Razer Ornata Chroma, purple backlight, on a shop display: GOLD ENTRY NOTE: the covers text says ISO layout but this photo shows ANSI shapes (long left shift, one-row Enter, backslash above it), 104 keys with US legends (en-US), so qmk:fullsize_ansi. Five status symbols (C 1 S M and a Razer mark) in a strip above the numpad. Razer's 'mecha-membrane' mid-height caps over rubber domes (the display card says Mecha-Membrane): rubber-dome-membrane, low-profile as the nearest name for the mid-height caps. Keys sit in raised key blocks of a black frame: framed. Case black, caps dark grey (the photo lifts the dark plastic), legends lit purple (the printed ink is white; lit it reads lilac). Corners read on zoomed crops with boosted contrast: top edge y 403, the front edge at the top of the sloping front side (y 968, its bottom edge is at 995); the case is wider at the front (perspective): left edge x 57 at the back to 21 at the front, right 1855 to 1890.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

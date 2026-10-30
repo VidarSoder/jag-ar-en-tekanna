@@ -1,0 +1,40 @@
+{
+  "id": "logitech-g710-plus-desk",
+  "corners": [
+    [
+      0.012,
+      0.3833
+    ],
+    [
+      0.9792,
+      0.3806
+    ],
+    [
+      0.9792,
+      0.7785
+    ],
+    [
+      0.0177,
+      0.7812
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#3b3e44",
+      "alphaCap": "#141516",
+      "alphaLegend": "#eef0f2",
+      "modifierCap": "#141516",
+      "accentCap": "#b4b7bc"
+    }
+  },
+  "notes": "Logitech G710+: full-size US ANSI board (long left shift, one-row Enter, backslash above it) with a column of six G-keys at the left in an orange surround, a media/M-key strip above the F-row and a volume wheel: qmk:fullsize_ansi is the closest ref but not key for key. Legends in Logitech's stylised font, English (en-US). Wide-angle shot with barrel distortion (the top edge bulges 15-20 px at the middle), so corners are the virtual meeting points of the straight left and right edges with the corner regions of the top and bottom edges, read on zoomed crops; the case corners are chamfered. Build is null: Romer-G switches are not MX-compatible and the vocab has no name for them. Profile oem is the nearest name for the sculpted, tall-row caps. Keys sit in a case with a raised grey top plate, rim round them: framed. Case: grey metal-look top plate (photo reads it blue-grey; albedo estimated as a neutral dark grey). The accent caps are the light-grey WASD and arrow keys. Orange G-key surround is not a cap and not given a colour field.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "custom-65-dark-grey",
+  "corners": [
+    [
+      0.057,
+      0.127
+    ],
+    [
+      0.945,
+      0.127
+    ],
+    [
+      0.945,
+      0.851
+    ],
+    [
+      0.057,
+      0.851
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#0d0d0f",
+      "alphaCap": "#5f5f62",
+      "alphaLegend": "#d8cdbf",
+      "modifierCap": "#1e1f22",
+      "accentCap": "#c8483c"
+    }
+  },
+  "notes": "Not a 65 percent: a music-workstation keyboard (Yamaha-style, legends like TEMPO, BEND, REC, RUN, EXIT, note symbols) of five staggered rows (13, 13, 13, 12 and 9 keys) with an irregular layout, so ref null, standard none, size other. Language null: the legends are symbols and abbreviations. Profile null: flat, sculpted-looking caps with no match to a named profile; build null: mechanism not visible. Caps stand on a flat glossy black acrylic plate with no rim: floating. The photo is underexposed and orange-lit, so colours are corrected by eye: the caps on the number and note rows are mid grey, the rest of the caps near black, with red REC and RUN keys and a blue STOP key as accents (blue STOP not captured by accentCap, which holds one colour). The black plate reflects the room. Corners follow the plate (back is the number-row side).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

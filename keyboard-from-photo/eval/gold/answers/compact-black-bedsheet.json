@@ -1,0 +1,40 @@
+{
+  "id": "compact-black-bedsheet",
+  "corners": [
+    [
+      0.303,
+      0.319
+    ],
+    [
+      0.895,
+      0.321
+    ],
+    [
+      0.915,
+      0.566
+    ],
+    [
+      0.303,
+      0.571
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:65_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1d1e20",
+      "alphaCap": "#2a2b2e",
+      "alphaLegend": "#f2f2f2",
+      "modifierCap": "#2a2b2e",
+      "accentCap": null
+    }
+  },
+  "notes": "MadLions-branded 65% (68 keys: Ins above Del, PgUp/PgDn column, arrow cluster), black case and caps, white legends, strap at left. Closest layout qmk:65_ansi though this board has an extra Ins key. Build and profile are cues (MadLions boards are MX-style), the mechanism is not seen. Case top edge/corner read on zoomed crops; the right edge leans outward toward the front because of the camera angle.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

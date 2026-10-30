@@ -1,0 +1,40 @@
+{
+  "id": "filco-majestouch-105-top",
+  "corners": [
+    [
+      0.093,
+      0.564
+    ],
+    [
+      0.945,
+      0.564
+    ],
+    [
+      0.977,
+      0.896
+    ],
+    [
+      0.056,
+      0.906
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#17181a",
+      "alphaCap": "#1f2022",
+      "alphaLegend": "#d4d3cc",
+      "modifierCap": "#1f2022",
+      "accentCap": null
+    }
+  },
+  "notes": "Filco Majestouch full size with Japanese (JIS) legends: half/full-width key, Kana, yen sign, L-shaped Enter, short right shift, 109 keys. Language null (Japanese is not one of the six). Standard iso is the nearest (tall Enter) but JIS adds Muhenkan, Henkan and Kana keys, so ref is null (closest qmk:fullsize_iso, not key for key). Black case and caps, cream-grey legends, FILCO badge at the back right. Keys in a flat deck inside a raised rim: framed. Profile oem and the MX-type build are product knowledge and look (switches not seen). Taken slightly from the front: the front edge is a little wider than the back.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "macbook-12-gold",
+  "corners": [
+    [
+      0.213,
+      0.3234
+    ],
+    [
+      0.8193,
+      0.3234
+    ],
+    [
+      0.8792,
+      0.8193
+    ],
+    [
+      0.1354,
+      0.8202
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "iso",
+    "size": "other",
+    "profile": "chiclet",
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d8b484",
+      "alphaCap": "#1b1b1d",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#1b1b1d",
+      "accentCap": null
+    }
+  },
+  "notes": "12-inch MacBook (2015) in gold, Italian ISO layout (ò à ù è é ç, £, narrow ISO Return, extra key by left shift): language is null (it-IT is not one of the six). Base's top face from the hinge strip (back edge) to the front edge; the lid is above and not outlined; the mask-derived corners are the same ones within a few pixels except they sit slightly off at the rounded ends, so they were corrected on crops. Compact laptop layout, no qmk ref (ref null, size other). Flat wide chiclet caps in black; the build is butterfly, which is not one of the three names, so null. Keys stand proud of a flat deck: floating. Gold aluminium reads warm orange in the photo; albedo estimated as a pale champagne gold.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

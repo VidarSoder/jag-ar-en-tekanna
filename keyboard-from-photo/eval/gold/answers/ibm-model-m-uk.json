@@ -1,0 +1,40 @@
+{
+  "id": "ibm-model-m-uk",
+  "corners": [
+    [
+      0.066,
+      0.307
+    ],
+    [
+      0.938,
+      0.305
+    ],
+    [
+      0.938,
+      0.798
+    ],
+    [
+      0.064,
+      0.802
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "en-GB",
+    "standard": "iso",
+    "size": "100",
+    "profile": null,
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#dcdacf",
+      "alphaCap": "#e6e4da",
+      "alphaLegend": "#2d2d2d",
+      "modifierCap": "#c2bdaa",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Model M 1391406 (1996), UK ISO (pound sign on 3, not sign, tall Enter), 105 keys: qmk:fullsize_iso. Profile null: IBMs own cylindrical-dished caps have no name in the vocab. Build is the nearest the builder has to buckling springs over a membrane (rubber-dome-membrane, as in the Model M UK reference), identified from the product, not seen. Keys sit in deep deck openings: framed. Cream-white alphas, darker beige modifiers, nearly the same cream case. Sunlit on concrete with its cable, straight top view.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

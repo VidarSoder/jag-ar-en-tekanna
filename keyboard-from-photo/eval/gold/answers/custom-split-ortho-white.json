@@ -1,0 +1,40 @@
+{
+  "id": "custom-split-ortho-white",
+  "corners": [
+    [
+      0.056,
+      0.395
+    ],
+    [
+      0.94,
+      0.395
+    ],
+    [
+      0.94,
+      0.925
+    ],
+    [
+      0.056,
+      0.925
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:ortho_4x12",
+    "language": "en-US",
+    "standard": "none",
+    "size": "40",
+    "profile": "dsa",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "split",
+    "colours": {
+      "case": "#c9cbcd",
+      "alphaCap": "#e6e5df",
+      "alphaLegend": "#26262a",
+      "modifierCap": "#505356",
+      "accentCap": "#f5a00e"
+    }
+  },
+  "notes": "Split ortholinear 4x12 board (two 4x6 halves, Esc/Tab/Shift/blank on the left edge, Bksp/Enter/dot/Right on the right edge), qmk:ortho_4x12 and size 40. The one quad is the bounding box of both halves (caps included, which overhang the brushed aluminium plates a little at the outer edges), back = the QWERT row side; the gap between the halves is inside it. Alphas near white with dark legends, modifiers dark grey, thumb-row keys orange and two artisan keys (a grey and an orange monster face), so accentCap is the orange. The plates are brushed aluminium with only a thin lip and the caps stand proud: floating. Profile dsa from the flat uniform caps (look only); MX-type build is a cue (screws and plate), switches not seen. The coiled cable and the resin-art pad above are not part of the board. Mask problem: the gold mask still includes the two gold cable connectors and short stubs of the coiled cable above the halves (it reaches up to 0.225 of the height); they are not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

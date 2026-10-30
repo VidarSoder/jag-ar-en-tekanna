@@ -1,0 +1,40 @@
+{
+  "id": "intel-ipds",
+  "corners": [
+    [
+      0.08,
+      0.052
+    ],
+    [
+      0.979,
+      0.057
+    ],
+    [
+      0.99,
+      0.824
+    ],
+    [
+      0.082,
+      0.853
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#2a2a28",
+      "alphaCap": "#4a4d45",
+      "alphaLegend": "#d8d2b0",
+      "modifierCap": "#4a4d45",
+      "accentCap": null
+    }
+  },
+  "notes": "Intel iPDS (1980s development-system terminal keyboard), seen straight from above: ASCII keyboard with a separate arrow/HOME cross and a RESET key at the right, no numpad, no function row, a wide space bar; legends in cream. Not a vocab layout: ref null, size other, standard none (neither ANSI nor ISO shapes), language null (US-ASCII legends but nonstandard keys: FUNCT, RUB OUT, RESET; en-US not claimed). Black textured case, dark grey-green caps, cream legends. The case is much larger than the key area (a deep empty back and a large right section), so the quad covers the whole top face of the case; the back is the top edge (the cable end). Profile oem is the nearest name (look only). Build null: mechanism not visible. Keys in recessed openings of the deck: framed. The black reads brown-green in the photo; colours are mid-corrected.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

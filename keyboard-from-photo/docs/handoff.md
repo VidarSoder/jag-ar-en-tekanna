@@ -130,6 +130,61 @@ decides, or the mug session's next push carries it.
 - Known limits: per-key height and tilt (the Dactyl's research file has them) are not built, so
   its thumb caps overlap seen from above; only one pitch (x) is used, not pitchYMm.
 
+### The reader's training starts; gold grows (2026-10-30, night)
+
+The owner: more gold after the named-board list, map every photo so the reader can be shown to
+read it right, and start training the format in. Every board in the SweClockers study must get
+good training material.
+
+- **The reader** (`training/reader/`): MobileNetV3-Large, 320 px, outputs the mask, the case top's
+  four corners and the keyboard/1 names in `vocab.py` (layout ref, legend language, standard,
+  size, profile, build, framed or floating, split) plus five colours. `read-photo.py` turns a
+  photo into a keyboard/1 description and builds it (the whole chain works; tested with an
+  untrained run). `score-gold.py` scores a run on the gold answers.
+- **Synthetic photos** (`training/synth/`): `describe.py` (seeded descriptions built by the page's
+  builder, split products named in `SPLIT`), `render.html`/`scene.js` (three.js in headless
+  Chrome: desks, background photos, room light, a hard light, things on the desk, phone-like
+  cameras; exact masks; corners projected). About 1.9 photos a second on the M3, faster on the Pro.
+  4,380 made on the M3 (seeds 1000-2459), then moved to the MacBook Pro (`~/seetangent/`, seeds
+  3000-8999, script in the session's scratchpad `pro-render.sh`), whose photos are copied back
+  when done.
+- **Machines** (agreed with the mug session): the M3 ran out of memory (swap full) with renders,
+  mask teachers and builds together, so heavy work runs elsewhere. The MacBook Pro renders and
+  runs the gold mask teacher (`teacher-on-pro.sh <ids>`: BiRefNet on the Pro with the mug part's
+  weights read only, fixes here with `make-masks.py --fixes-only`); its SSD holds big data under
+  `/Volumes/SSD/seetangent/`. The RTX 5070 trains reader r2 (40,000 steps, batch 64, `--amp`)
+  once the mug session's v23-final has written its `^best` line and no cut-out trains
+  (`gpu-r2.sh`). Never touch `~/seemugg*` or the mug session's processes on either machine.
+- **3D gold**: 15 references, 13 gold (≥ 93 %): the five before, plus Keychron K2, K8, Q6,
+  Logitech MX Keys, HHKB Pro 2, Planck EZ, Cherry G80, Realforce 103 and IBM Model M. Not gold:
+  Varmilo VA87M (steep, wide-angle photo: the camera fit cannot reach it), Apple. A board said to
+  be unibody is one case however far its F-row stands (`bodies(whole=...)`).
+- **Gold photos**: 120+ entries (named boards, 18 custom meetup builds, Apple vintage and laptops,
+  HHKB and Leopold), from helpers that each covered a lane; `named-coverage.json` lists every
+  named board's gold or what was searched. **No tier-1 board except K2, K8 and Q6 has an open
+  photo**: ask the owner for their own (goal.md "Fallback"). Every change to gold.json goes
+  through `add-entry.py` (a lock; `removed` maps an id to its reason).
+- **Gold answers** (`eval/gold/answers/<id>.json`, format in its README, checked by
+  `check-answers.py`): the case top's corners and the reader's names and colours, read by eye.
+- **The owner's lists**: branded Sketchfab models (`training/sources/branded-models.md`; being
+  fetched from Objaverse onto the Pro's SSD, recorded in `sketchfab-keyboards.json`), and the
+  SweClockers study (docs/sweclockers-study.md): `catalog/boards.json` is being completed for all
+  78 study models, with `catalog/looks.json` (each board's factory look as keyboard/1 pieces) for
+  the synthetic data to draw named boards from.
+- **Reader r2** (`training/runs/r2/`, RTX 5070, 40,000 steps, 21,897 synthetic photos, 2 h):
+  held-out synthetic layout 91 %, mask 97 %. On the gold photos (`score-gold.py r2`,
+  `gold-scores.json`): mask IoU 88.4 % main / 67.4 % wide; layout ref 79 % (most-common-answer
+  baseline 28 %), size 68 % (35 %), standard 80 % (58 %), corners 0.069 of the photo; but language
+  69 % (74 %), profile 22 % (50 %) and build 48 % (56 %) are below baseline: the synthetic caps,
+  legends and light are not yet like real ones. Its layout misses are near ones (ANSI/ISO, 60/65,
+  HHKB as a plain 60). Next: named boards drawn from `catalog/looks.json`, the branded Sketchfab
+  meshes as a second kind of synthetic photo, more realistic profiles and legend print.
+- **Builder limits the 3D gold work met** (to do): accents near the cap colour are not told apart
+  (threshold 70; lit dark modifiers read light); `layout.json` cannot pass marks, swaps, roles or
+  a knob; no legend style with main and shift side by side; fonts lack 💡 ᛒ ⌃ ⛶; no Topre build;
+  the front legend field is dropped by `describe()`; the camera fit fails on steep, wide-angle
+  photos; only the wedge case.
+
 ## Next, in order
 
 1. **Deploy on push**: `.github/workflows/deploy-sites.yml` (commit `1c8acbc`) deploys `tangent` and

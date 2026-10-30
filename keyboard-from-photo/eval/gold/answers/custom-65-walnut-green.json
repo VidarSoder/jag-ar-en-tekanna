@@ -1,0 +1,40 @@
+{
+  "id": "custom-65-walnut-green",
+  "corners": [
+    [
+      0.051,
+      0.123
+    ],
+    [
+      0.949,
+      0.127
+    ],
+    [
+      0.951,
+      0.887
+    ],
+    [
+      0.049,
+      0.887
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#583422",
+      "alphaCap": "#e8e7e0",
+      "alphaLegend": "#3a7a58",
+      "modifierCap": "#2f7048",
+      "accentCap": "#7e1a22"
+    }
+  },
+  "notes": "60 percent form (14 keys on the top row, 2u Backspace shown as a fishbone key, Shift row with an arrow cluster squeezed into the bottom right) with a camping-themed set: the F5-F8 caps sit in the number row in place of 5-8, Esc is a campfire icon, and the bottom row is Camp, Super, tent icon, space, Alt, Fn then W-S-E arrow keys. Not key for key a vocab layout: ref null, size 60, ANSI shapes, US legends. Cream alphas with green legends, green modifiers, maroon keys for Esc, the mountain Return and the arrows as accents. Walnut wood case with a raised rim round the keys: framed. Profile cherry from the sculpted rows (look only); MX-type build is a cue, not seen.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

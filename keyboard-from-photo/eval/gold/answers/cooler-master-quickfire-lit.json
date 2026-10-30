@@ -1,0 +1,40 @@
+{
+  "id": "cooler-master-quickfire-lit",
+  "corners": [
+    [
+      0.145,
+      0.347
+    ],
+    [
+      0.89,
+      0.348
+    ],
+    [
+      0.939,
+      0.664
+    ],
+    [
+      0.107,
+      0.662
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#141517",
+      "alphaCap": "#17181a",
+      "alphaLegend": "#d8392a",
+      "modifierCap": "#17181a",
+      "accentCap": null
+    }
+  },
+  "notes": "Cooler Master (CM Storm) QuickFire Ultimate with a red backlight, on a pale desk, photographed dim from the front at a low angle. NOTE for gold.json: the covers text says tenkeyless, but the photo shows a numeric keypad, so it is a FULL-SIZE board (104 keys, ANSI, with the CM Storm logo and lock lights above the numpad), the same as the backlight-off entry. All black plastic; the legends are lit red, so the red is the light, not the print colour, and the legend colour here is the backlight colour as seen. The photo is very dark (read on a brightened copy); the black reads dark blue-grey. Keys sit in a deck inside a raised black rim: framed. Corners are on the top face; the front face below the front edge is excluded and the back edge is the top of the rim. Cherry MX-type switches and oem-style caps are product knowledge and look (switches not seen). The gold mask for this entry did not exist when I read it.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

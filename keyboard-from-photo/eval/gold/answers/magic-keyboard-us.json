@@ -1,0 +1,40 @@
+{
+  "id": "magic-keyboard-us",
+  "corners": [
+    [
+      0.0125,
+      0.0247
+    ],
+    [
+      0.987,
+      0.0247
+    ],
+    [
+      0.9922,
+      0.9666
+    ],
+    [
+      0.0104,
+      0.9679
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6d5d2",
+      "alphaCap": "#eeeeee",
+      "alphaLegend": "#58585c",
+      "modifierCap": "#eeeeee",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple Magic Keyboard (A1644), US ANSI, 78 keys: a full-height F-row with an eject key, ANSI shapes (2.25u shift, one-row return, backslash at the end of the number row), inverted-T half-height arrows, fn key at the far left of the bottom row. Apple's compact layout has no qmk ref, so ref is null and size is other, as for the Apple reference board. The case's corners are strongly rounded (radius about 20 px); the corners are where the straight edges meet. Colours follow the Apple reference's corrected values (silver case, white caps, grey legends); modifiers are the same white as alphas. Chiclet caps stand proud of a flat aluminium deck: floating. Build is the known scissor-membrane of this class (not visible).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

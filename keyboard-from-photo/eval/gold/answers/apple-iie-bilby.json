@@ -1,0 +1,40 @@
+{
+  "id": "apple-iie-bilby",
+  "corners": [
+    [
+      0.155,
+      0.56
+    ],
+    [
+      0.822,
+      0.451
+    ],
+    [
+      0.945,
+      0.622
+    ],
+    [
+      0.21,
+      0.742
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:apple-iie",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6caac",
+      "alphaCap": "#9b8d78",
+      "alphaLegend": "#ece4d0",
+      "modifierCap": "#9b8d78",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple IIe (enhanced, 1983-) seen at an angle on white. The keyboard is part of the computer case, so the quad is the keyboard deck only (the raised bevelled panel round the keys, top face), not the whole computer: back-left, back-right at the far end of the deck, front corners on the top edge of the front slope; the Apple logo plate and lid behind are excluded, whereas the gold mask covers the whole computer. Layout: catalog:apple-iie (63 keys: esc, tab, control, shift, caps lock row, two open-apple keys, arrows, delete, return, reset key), US legends (pound sign on 3 is a UK-ish cap; sticking to en-US from the printed words). Caps are grey-brown with cream-white legends, in a beige case. Switches in this machine are Alps; mx-plate-pcb is the builder fallback for Alps, not seen. Profile oem is the nearest name (look only). Keys sit in a recessed opening in the deck: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "apple-iie-platinum-bilby",
+  "corners": [
+    [
+      0.204,
+      0.549
+    ],
+    [
+      0.828,
+      0.448
+    ],
+    [
+      0.935,
+      0.607
+    ],
+    [
+      0.27,
+      0.706
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:apple-iie-platinum",
+    "language": "en-GB",
+    "standard": "none",
+    "size": "other",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#cdc8bb",
+      "alphaCap": "#a8a196",
+      "alphaLegend": "#ebe6d9",
+      "modifierCap": "#a8a196",
+      "accentCap": null
+    }
+  },
+  "notes": "Apple IIe Platinum (1987) seen at an angle on white: a 63-key main block plus a 17-key numeric keypad on the right, in a platinum-grey computer case (catalog:apple-iie-platinum). The keyboard is part of the computer, so the quad is the keyboard deck only (the raised bevelled panel round the keys, top face), back-left at the Reset key, back-right beyond the keypad, front corners on the top edge of the front slope; the lid and the rest of the computer are excluded, whereas the gold mask covers the whole computer. UK legends (pound sign on 3) so en-GB. Standard none: the Apple IIe layout (return with an inverted L shape, shift and arrow keys) is neither ANSI nor ISO. Caps grey with cream legends; case and caps are two slightly different greys, case lighter. Switches are Alps; mx-plate-pcb is the builder fallback for Alps, not seen. Profile oem is the nearest name (look only). Keys sit in a recessed opening in the deck: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

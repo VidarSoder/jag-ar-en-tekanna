@@ -1,0 +1,40 @@
+{
+  "id": "apple-ii-plus-bilby",
+  "corners": [
+    [
+      0.172,
+      0.575
+    ],
+    [
+      0.823,
+      0.413
+    ],
+    [
+      0.971,
+      0.666
+    ],
+    [
+      0.216,
+      0.833
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:apple-ii-plus",
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#cfc6ab",
+      "alphaCap": "#4f4132",
+      "alphaLegend": "#e6dfc8",
+      "modifierCap": "#4f4132",
+      "accentCap": "#ece7dc"
+    }
+  },
+  "notes": "Apple II Plus (1979) seen at an angle on white: 52 keys, uppercase-only legends, dark brown caps in a beige case (catalog:apple-ii-plus). The keyboard is part of the computer, so the quad is the keyboard deck only (the raised bevelled panel round the keys, top face), back-right at the far corner of the deck, front corners on the top edge of the front slope; the logo plate and lid behind it are excluded, whereas the gold mask covers the whole computer. Standard none: neither ANSI nor ISO shapes (Return and Shift at the right end, Reset key). Language en-US from ASCII legends. All caps one dark brown, a white POWER key at the bottom left is the accent. Profile null: the tall sculpted caps do not clearly match a named profile; build null: the mechanism (Keytronic-style) is not visible. Keys in a recessed opening in the deck: framed.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

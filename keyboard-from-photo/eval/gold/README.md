@@ -14,6 +14,7 @@ eval/gold/
 ├── teacher/              the teacher's raw masks (BiRefNet-lite), before fixes
 ├── masks/                the gold silhouettes (white = keyboard), after fixes, checked by eye
 ├── teacher-corners.json  suggested top-face corners per photo, a start for `corners`, never gold by itself
+├── named-coverage.json   every board the goal names (tier 1, tier 2, Apple designs) -> the gold ids that show it, or `missing` with what was searched where and when
 ├── answers/<id>.json     what the reader is scored on, read off the photo by eye (below)
 ├── check-answers.py      checks the answers against the format and the reader's names; counts what is left
 ├── add-entry.py          adds or changes one entry under a lock: every change to gold.json goes through it

@@ -1,0 +1,40 @@
+{
+  "id": "cooler-master-quickfire-ultimate",
+  "corners": [
+    [
+      0.094,
+      0.306
+    ],
+    [
+      0.927,
+      0.313
+    ],
+    [
+      0.974,
+      0.699
+    ],
+    [
+      0.069,
+      0.699
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#131417",
+      "alphaCap": "#191b1e",
+      "alphaLegend": "#aab2c2",
+      "modifierCap": "#191b1e",
+      "accentCap": null
+    }
+  },
+  "notes": "Cooler Master (CM Storm) QuickFire Ultimate, US ANSI full size (Windows keys, Fn at the right), 104 keys: qmk:fullsize_ansi. All black: case, caps and a black plastic bezel; legends are a pale grey-blue print with the backlight off. Keys sit in a flat deck inside a raised black rim: framed. Cherry MX-type switches and oem-style caps are product knowledge and look (switches not seen). Photo is dim, black reads as dark blue-grey. Taken slightly from the front, so the front edge is a little wider than the back.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}

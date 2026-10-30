@@ -1,0 +1,40 @@
+{
+  "id": "custom-96-red-case-green",
+  "corners": [
+    [
+      0.069,
+      0.533
+    ],
+    [
+      0.941,
+      0.534
+    ],
+    [
+      0.973,
+      0.921
+    ],
+    [
+      0.039,
+      0.926
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-GB",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#c4231f",
+      "alphaCap": "#ebe6d6",
+      "alphaLegend": "#2f6a46",
+      "modifierCap": "#2f7a4a",
+      "accentCap": "#7a1f27"
+    }
+  },
+  "notes": "Custom 96 percent board (about 100 keys with the numpad squeezed against the main block, no gaps), red anodised case, GMK-style green and cream set with maroon accents (Esc, the mountain Return key, WASD arrows). Legends show the pound sign on 3 but ANSI shapes (wide Return, 2.25u left shift), so language en-GB and standard ansi; the 96 percent layout is not one of the vocab layouts: ref null, size other. Cream alphas with green legends, green modifiers, maroon accents. Profile cherry from the sculpted caps (look only); build mx-plate-pcb is what such custom boards use (switches not seen). Keys sit in a raised red rim: framed. The grey carry case above and the cable are not part of the board.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+}
