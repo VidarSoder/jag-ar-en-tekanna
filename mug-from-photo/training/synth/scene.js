@@ -336,5 +336,22 @@ export function randomScene(seed) {
     const g = rng(seed ^ 0x27d4eb2d);
     if (!scene.hand && g.chance(0.38)) scene.hand = { skin: hex(g.pick([[0.96, 0.8, 0.69], [0.87, 0.66, 0.52], [0.72, 0.5, 0.36], [0.5, 0.33, 0.22], [0.33, 0.21, 0.14]]).map((v) => v * g.range(0.92, 1.05))), fingers: g.int(2, 4), grip: g.range(0.2, 0.8), arm: g.range(-0.6, 0.6) };
   }
+  // From seed 116000 on, in half the scenes, a photo rig like YCB's: a light, even backdrop, a glass
+  // top under the cup showing its faint, clean mirror image (not cup), the camera part way above,
+  // little else about. The large cut-outs took that ghost for cup, handle and all (ycb-n1-000:
+  // 87 -> 51 %); the faint reflections from 32000 were on textured tables. (Its own stream.)
+  if (seed >= 116000) {
+    const y = rng(seed ^ 0x9e3779b1);
+    if (y.chance(0.5)) {
+      const v = y.range(0.72, 0.92), paper = () => hex([v, v * y.range(0.99, 1.01), v * y.range(0.99, 1.03)]);
+      Object.assign(scene.background, { procedural: true, blur: 0, colours: [paper(), paper()] });
+      scene.studio = true;
+      delete scene.table; delete scene.roomBackdrop; delete scene.wallShadow; delete scene.saucer;
+      scene.mirror = { strength: y.range(0.15, 0.45) };
+      scene.camera.tilt = y.range(0.15, 0.7);
+      scene.things = scene.things.filter(() => y.chance(0.25));
+      scene.light.ambient = y.range(0.55, 0.9);
+    }
+  }
   return scene;
 }
