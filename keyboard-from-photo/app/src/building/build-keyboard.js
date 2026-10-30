@@ -19,6 +19,7 @@ import { internalsOf } from "./internals.js";
 import { loadFonts, paintAtlas } from "./legends.js";
 import { mergeSetting } from "./merge-setting.js";
 import { build } from "./model.js";
+import { encodePng } from "./png-encoding.js";
 
 export const FONT_FILES = ["NotoSans-SemiBold.ttf", "NotoSansSymbols2-Regular.ttf", "NotoSansMath-Regular.ttf"];
 
@@ -58,17 +59,20 @@ export function loadKit(base = "") {
 
 // The description's keyboard, built: GLB bytes (on the desk when the kit has the setting).
 // caseFinish: the case's finish, else the description's (make-standard.py and read-photo.py leave
-// it to glb.py's default, "matte").
-export async function buildKeyboard(description, kit, { caseFinish = null } = {}) {
+// it to glb.py's default, "matte"). photo (RGB pixels: photo-print.js) and camera (fitted to it):
+// decals and special caps from the photo.
+export async function buildKeyboard(description, kit, { caseFinish = null, photo = null, camera = null } = {}) {
   const ref = description.layout?.ref;
   const own = description.keys?.length && (description.keysMode ?? "complete") === "complete";
   if (!own && ref != null && !Object.hasOwn(kit.library.layouts, ref) && !kit.library.products && kit.fetchProducts) {
     const products = await kit.fetchProducts();
     kit.library.products = products.layouts ?? products;
   }
-  const built = build(toRef(description, kit.library), kit);
+  const built = build(toRef(description, kit.library, { photo, camera }), kit);
   const atlasPng = await paintAtlas(built.atlas.layout, built.atlas.faces, kit.fonts);
+  const skin = built.parts.skinImage;
+  const skinPng = skin ? await encodePng(skin.data, skin.width, skin.height) : null;
   const c = description.case ?? {};
-  const glb = toGlb(built, { caseColour: c.colour ?? "#808080", caseFinish: caseFinish ?? c.finish ?? "matte", atlasPng });
+  const glb = toGlb(built, { caseColour: c.colour ?? "#808080", caseFinish: caseFinish ?? c.finish ?? "matte", atlasPng, skinPng });
   return kit.setting ? mergeSetting(glb, kit.setting, kit.fonts) : glb;
 }

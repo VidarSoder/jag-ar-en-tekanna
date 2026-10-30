@@ -13,6 +13,7 @@
 import { bodies, controlsOf, keyColours, keyRects, keyTurn } from "./from-description.js";
 import { layoutAtlas } from "./legends.js";
 import { cos, pyRound, radians, sin, tan } from "./python-numbers.js";
+import { camera, decalTexture, photoSkin, skinAtlas } from "./photo-print.js";
 import { deck, Mesh, prism, roundedRect } from "./shapes.js";
 
 // The case as a tray: outer walls up to the rim (rim(y)), a band across the rim's top, inner
@@ -140,8 +141,8 @@ const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const MISSING = ["cap-missing", "switch-missing", "empty"];
 
 // Triangles for the case and every key, and the parts (for the GLB's nodes and the animation).
-// (The photo's print on special caps, model.py photo_skin, needs the photo and its camera: not
-// in the browser yet, so parts.skins is empty.)
+// With ref.photo (RGB pixels) and ref.camera (fitted to it), decals take their pixels from the
+// photo and special caps its print (photo-print.js).
 export function build(ref, { profiles, internals }) {
   const kb = ref.keyboard;
   const pitch = ref.pitchMm ?? 19.05;
@@ -246,12 +247,13 @@ export function build(ref, { profiles, internals }) {
     }
     holeInk = holeInk.concat(deck(mesh, area, holes, plane));
   }
-  // What is printed on the case outside the keys (case.decals): drawn from its text (the photo's
-  // pixels need its camera: not in the browser yet), packed into the same atlas.
+  // What is printed on the case outside the keys (case.decals): taken from the photo where there is
+  // one (through its fitted camera), else drawn from its text; packed into the same atlas.
+  const cam = ref.photo && ref.camera ? camera(ref.camera) : null;
   const marks = [];
   for (const decal of kb.case?.decals || []) {
     if (!decal.atMm?.length || !decal.sizeMm?.length) continue;
-    faces.push({ wMm: decal.sizeMm[0], hMm: decal.sizeMm[1], decal });
+    faces.push({ wMm: decal.sizeMm[0], hMm: decal.sizeMm[1], decal, image: cam ? decalTexture(ref.photo, cam, plane, decal) : null });
     marks.push(decal);
   }
   const layout = layoutAtlas(faces);
@@ -304,6 +306,8 @@ export function build(ref, { profiles, internals }) {
       prism(mesh, ring.map(([x, y]) => [x, y, plane(cy)]), ring.map(([x, y]) => [x, y, plane(cy) + 1.6]), mat, mat);
     }
   }
+  const [skins, skinCells] = cam ? photoSkin(mesh, kb, ref.photo, cam, capOf, turns, keyColours) : [[], []];
+  const skinImage = skins.length ? skinAtlas(mesh, skins, skinCells) : null;
   // Each key as a part of its own: its pivot (the middle of its footprint, at its base, in mm) and
   // where it sits in the layout.
   const keys = [...spans].sort((a, b) => a[0] - b[0]).map(([i, [x0, y0, x1, y1, z]]) => {
@@ -319,7 +323,7 @@ export function build(ref, { profiles, internals }) {
     switches.push({ index: i, pivotMm: [pyRound((ax + bx) / 2, 3), pyRound((ay + by) / 2, 3), pyRound(zero((ay + by) / 2), 3)], w: k.w ?? 1 });
   }
   const stabs = [...new Set(mesh.g.filter((g) => g.startsWith("stab:")).map((g) => Number(g.slice(5))))].sort((a, b) => a - b);
-  const parts = { keys, switches, layers: layers.map(([label]) => label), internals: buildName, stabs, ink: { case: holeInk }, skins: [],
+  const parts = { keys, switches, layers: layers.map(([label]) => label), internals: buildName, stabs, ink: { case: holeInk }, skins, skinImage,
     lines, anatomy: anatomyOf, subs,
     case: { widthMm: pyRound(W, 3), depthMm: pyRound(D, 3), frontMm: fh, backMm: bh, cornerMm: r } };
   return { mesh, atlas: { layout, faces }, parts };

@@ -8,8 +8,8 @@
 //   const bytes = toGlb(built, { caseColour, caseFinish, atlasPng });   // built: model.js build()
 //
 // One difference from the Python file, both valid: a SCALAR accessor's min and max are arrays
-// ([0.0]), as glTF asks, where numpy writes plain numbers. The photo's print on special caps
-// (material "photo", beat "texture") needs the photo and its camera: not in the browser yet.
+// ([0.0]), as glTF asks, where numpy writes plain numbers; and the special caps' print from the
+// photo (texture 1) is a PNG, where Python writes a JPEG.
 
 import * as assembly from "./assembly.js";
 import { cos, npMean, pyRound, radians, roundHalfEven } from "./python-numbers.js";
@@ -184,7 +184,7 @@ function plan(parts, z = 0.35) {
 }
 
 // The built keyboard (model.js build) -> GLB bytes.
-export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", metal = false, atlasPng = null } = {}) {
+export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", metal = false, atlasPng = null, skinPng = null } = {}) {
   const { mesh, parts: builtParts } = built;
   const w = new Writer();
   const mats = mesh.m;
@@ -204,6 +204,10 @@ export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", met
     const rough = shell ? FINISH[caseFinish] ?? 0.6 : 0.55;
     const pbr = { baseColorFactor: [...hexRgb(colour).map(srgbToLinear), 1.0], metallicFactor: metal && shell ? 1.0 : 0.0, roughnessFactor: rough };
     if ((name === "keys" || name === "decal") && texturedOk) pbr.baseColorTexture = { index: 0 };
+    if (name === "photo") {                                  // the caps' print from the photo, lit like the caps (texture 1)
+      pbr.baseColorTexture = { index: 1 };
+      pbr.baseColorFactor = [1, 1, 1, 1];
+    }
     if (name === "decal") {                                  // print on the case, clear round it
       Object.assign(pbr, { metallicFactor: 0.0, roughnessFactor: 0.6 });
       materials.push({ name, alphaMode: "BLEND", pbrMetallicRoughness: pbr });
@@ -306,6 +310,13 @@ export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", met
       { key: i, legend: k.legend, u: k.u, growS: pyRound(S.growKey.get(i), 4), landS: pyRound(S.landKey.get(i), 4),
         typedS: (typed.get(i) ?? []).map((t) => pyRound(t, 4)), heavy: k.w >= 4 });
   }
+  for (const sk of parts.skins ?? []) {                      // the photo laid on: each piece riding with its key
+    const sel = selOf(sk.label);
+    if (sel.length && sk.parent in at) {
+      part(sk.label, sel, sk.kind === "key" ? pivots[sk.parent] : footing(sel), { laidS: pyRound(S.skin.get(sk.label), 4) }, sk.parent);
+      nodes[at[sk.label]].scale = [0, 0, 0];
+    }
+  }
   const fx = effects(w, materials, meshes, nodes, children, parts);
   nodes.push({ name: "keyboard", children });
   const liftMm = {};
@@ -325,6 +336,10 @@ export function toGlb(built, { caseColour = "#808080", caseFinish = "matte", met
     gltf.images = [{ bufferView: w.view(atlasPng), mimeType: "image/png" }];
     gltf.samplers = [{ magFilter: 9729, minFilter: 9987, wrapS: 33071, wrapT: 33071 }];
     gltf.textures = [{ source: 0, sampler: 0 }];
+    if (skinPng) {                                           // the caps' print, straightened from the photo
+      gltf.images.push({ bufferView: w.view(skinPng), mimeType: "image/png" });
+      gltf.textures.push({ source: 1, sampler: 0 });
+    }
   }
   gltf.buffers = [{ byteLength: w.offset }];
   return glbBytes(gltf, w.chunks);
@@ -469,6 +484,17 @@ function animation(w, nodes, parts, S, fx, at, typed, fps = 30, fast = 60) {
       track(node, "translation", ts, ts.map((t) => [base[0] + 0, base[1] + assembly.placed(t, t0) / 1000, base[2] + 0]), "VEC3");
       track(node, "scale", ts, ts.map((t) => (t >= t0 ? [1.0, 1.0, 1.0] : [0.0, 0.0, 0.0])), "VEC3");
     }
+  }
+  for (const [label, t0] of S.skin) {                        // the photo, piece by piece behind the light
+    const node = at[label];
+    if (node === undefined) continue;
+    ts = unique([0.0, end, t0 - 1e-3, ...span(t0, t0 + assembly.POP, fast)]);
+    track(node, "scale", ts, ts.map((t) => {
+      if (t >= t0 + assembly.POP) return [1.0, 1.0, 1.0];
+      if (t < t0) return [0.0, 0.0, 0.0];
+      const p = assembly.easeOut((t - t0) / assembly.POP);
+      return [p, 1.0, p];
+    }), "VEC3");
   }
   const W = parts.case.widthMm, D = parts.case.depthMm;
   const p0 = S.power;

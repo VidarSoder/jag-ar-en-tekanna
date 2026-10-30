@@ -231,7 +231,12 @@ export async function paintAtlas(layout, faces, fonts = null) {
   const s = surface(side, side, [128, 128, 128, 255]);
   faces.forEach((f, i) => {
     const [px, py] = places[i], [w, h] = sizes[i];
-    if (f.decal) drawDecal(s, fonts, [px, py, w, h], f.decal);
+    if (f.image) {                                          // a ready picture (a decal from the photo): as it is
+      s.set(px - PAD, py - PAD, w + 2 * PAD, h + 2 * PAD, [0, 0, 0, 0]);
+      for (let y = 0; y < Math.min(h, f.image.height); y++) {
+        s.data.set(f.image.data.subarray(y * f.image.width * 4, (y * f.image.width + Math.min(w, f.image.width)) * 4), ((py + y) * side + px) * 4);
+      }
+    } else if (f.decal) drawDecal(s, fonts, [px, py, w, h], f.decal);
     else {
       drawCell(s, fonts, [px, py, px + w, py + h], f.capRgb, f.legend, f.style ?? "center", f.colour ?? [230, 230, 230], f.worn);
       drawMarks(s, [px, py, px + w, py + h], f.marks);

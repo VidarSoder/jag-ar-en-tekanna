@@ -221,9 +221,9 @@ const DRAWN = ["knob", "dial", "roller", "scroll-wheel", "button"];
 export const controlsOf = (kb) => (kb.features?.controls || []).filter((c) => DRAWN.includes(c.kind) && "x" in c && "y" in c);
 
 // The builder's input from a keyboard/1 description (its key array expanded first). The key pitch:
-// as given, else the layout's, else 19.05 mm. (A photo and its camera, for decals and the photo's
-// print on special caps, are not used in the browser yet.)
-export function toRef(description, library, { pitch = null } = {}) {
+// as given, else the layout's, else 19.05 mm. With the photo (RGB pixels: photo-print.js) and the
+// camera fitted to it, the case's decals and special caps take their pixels from it.
+export function toRef(description, library, { pitch = null, photo = null, camera = null } = {}) {
   const [kb, origin] = expand(description, library);
   pitch = pitch || kb.layout?.pitchMm?.x || PITCH;
   const c = kb.case ?? {};
@@ -256,7 +256,7 @@ export function toRef(description, library, { pitch = null } = {}) {
     legendColour: alpha.legend || DEFAULTS.legend,
     legendDrawing: drawing,
     keysFrom: origin,
-    photo: null,
-    camera: null,
+    photo,
+    camera,
   };
 }
