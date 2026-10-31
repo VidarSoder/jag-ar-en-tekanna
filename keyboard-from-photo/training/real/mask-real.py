@@ -64,6 +64,7 @@ def main():
     ap.add_argument("--part", default="0/1", help="i/n: the photos whose name hashes to i of n")
     ap.add_argument("--root", default=str(PART / "training" / "data" / "real"))
     ap.add_argument("--watch", action="store_true", help="keep going while fetch-real.py still adds photos")
+    ap.add_argument("--reverse", action="store_true", help="from the last photo backwards: a second machine on the same part meets the first")
     a = ap.parse_args()
     i, n = map(int, a.part.split("/"))
     root = Path(a.root)
@@ -72,8 +73,10 @@ def main():
     net = teacher()
     made, quiet, started = 0, 0, time.time()
     while True:
-        names = todo(root, i, n)
+        names = todo(root, i, n)[::-1 if a.reverse else 1]
         for name in names:
+            if (root / "masks" / f"{name}.png").exists():    # made meanwhile by the other machine (synced in)
+                continue
             try:
                 alpha = alpha_of(net, Image.open(root / "photos" / f"{name}.jpg").convert("RGB"))
             except Exception as err:                         # noqa: BLE001 - a photo the teacher cannot read: said, skipped
