@@ -53,9 +53,10 @@ def square(im, size, fill):
 
 
 class Scenes(Dataset):
-    def __init__(self, rows, train, folder=SYNTH):
-        self.rows, self.train, self.folder = rows, train, folder
+    def __init__(self, rows, train, folder=None):
+        self.rows, self.train, self.folder = rows, train, folder or SYNTH
         self.size = SIZE                                     # kept here: spawned workers import the module afresh
+        self.builder = folder is None                        # the main synthetic set: every board labelled by the builder
 
     def __len__(self):
         return len(self.rows)
@@ -86,7 +87,7 @@ class Scenes(Dataset):
                 x = (x + torch.randn_like(x) * rand.uniform(0.005, 0.03)).clamp(0, 1)
         m = torch.from_numpy(np.asarray(mask, np.float32) / 255)[None]
         lab = dict(row["labels"])                            # what a scene does not know is left out (-1, no colour)
-        if self.folder == SYNTH:                             # a builder's board drawn before the named boards came was none of them
+        if self.builder:                                     # a builder's board drawn before the named boards came was none of them
             lab.setdefault("model", 0)
         names = torch.tensor([lab.get(k, -1) for k in VOCAB], dtype=torch.long)
         known = (lab.get("colours") or {})
@@ -178,10 +179,12 @@ def main():
     ap.add_argument("--from-run", help="start from this run's model.pt")
     ap.add_argument("--amp", action="store_true", help="bfloat16 autocast (CUDA)")
     ap.add_argument("--device", default="auto")
+    ap.add_argument("--synth", help="the main synthetic set (photos/, masks/, scenes.jsonl; held-out rows come from it), default training/data/synth")
     ap.add_argument("--resume", action="store_true", help="carry on from the run's checkpoint.pt (written at every score), if there is one")
     a = ap.parse_args()
-    global SIZE
+    global SIZE, SYNTH
     SIZE = a.input
+    SYNTH = Path(a.synth) if a.synth else SYNTH
     device = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
     rows = [json.loads(line) for line in (SYNTH / "scenes.jsonl").read_text().splitlines() if line.strip()]
     rows = [r for r in rows if (SYNTH / "photos" / f"{r['id']}.jpg").exists()]

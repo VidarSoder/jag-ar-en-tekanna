@@ -37,6 +37,7 @@ HERE = Path(__file__).resolve().parent
 PART = HERE.parents[1]
 GOLD = PART / "eval" / "gold"
 OUT = PART / "training" / "data" / "teachers"
+DEVICE = os.environ.get("TEACHER_DEVICE", "")              # cuda where there is one, else the Mac's GPU
 TEACHERS = {"lite": ("ZhengPeng7/BiRefNet_lite", 1024), "hr": ("ZhengPeng7/BiRefNet_HR", 2048), "ben2": ("PramaLLC/BEN2", 1024)}
 
 spec = importlib.util.spec_from_file_location("make_masks", GOLD / "make-masks.py")
@@ -47,6 +48,11 @@ spec.loader.exec_module(make_masks)
 def gold_entries():
     sets = json.loads((GOLD / "gold.json").read_text())
     return sets["keyboards"] + sets.get("wide", [])
+
+
+def device():
+    import torch
+    return DEVICE or ("cuda" if torch.cuda.is_available() else "mps")
 
 
 def load(name, code):
@@ -64,7 +70,7 @@ def load(name, code):
     else:
         from transformers import AutoModelForImageSegmentation
         net = AutoModelForImageSegmentation.from_pretrained(repo, trust_remote_code=True)
-    net = net.to("mps").eval()
+    net = net.to(device()).eval()
     return (net if name == "ben2" else net.half()), side    # BEN2 mixes its own float32 tensors in: run it in float32
 
 
@@ -75,7 +81,7 @@ def alpha_of(name, net, side, photo):
     resample = Image.LANCZOS if name == "ben2" else Image.BILINEAR       # as each model's own loader does
     x = (torch.from_numpy(np.array(photo.resize((side, side), resample))).permute(2, 0, 1).float() / 255 - mean) / std
     with torch.no_grad():
-        out = net(x[None].to("mps", dtype=next(net.parameters()).dtype))
+        out = net(x[None].to(device(), dtype=next(net.parameters()).dtype))
         if name == "ben2":                                   # already a sigmoid; its own post-processing stretches it to 0..1
             prob = out.float().cpu()[0, 0]
             prob = (prob - prob.min()) / (prob.max() - prob.min() + 1e-6)
