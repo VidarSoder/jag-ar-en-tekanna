@@ -19,10 +19,13 @@ a rigid fit of each body's layout onto them gives its turn and shift. The camera
 key's top as the builder places it. Each body's outline is read by eye as corners in the photo
 (layout.json bodies.<id>.outlinePx, on the case's top face) and put on the case top through the
 camera, into the body's own frame. The case's extent is then the placed outlines' (the builder's), and
-refine_case is not used. A body without "rows" (a palm rest; its "role" and "shell", e.g. heightMm,
-given in layout.json) is not fitted or moved: its outlinePx corners are put on its own top (its
+refine_case is not used. A body without "rows" (a palm rest; its "role", "heightMm" and "colour",
+or a whole "shell", given in layout.json) is not fitted or moved: its outlinePx corners are put on its own top (its
 shell's heights, front to back). A one-body board whose case a rounded rectangle cannot draw takes
 the same path with one body, "main", and its outlinePx.
+When no body has rows (one keyed case read at the top level, keyless bodies beside it: a
+raised back section), the board is fitted and its case found as any other, and the keyless bodies
+are added for the final build only (add_keyless).
 """
 
 import json
@@ -158,7 +161,7 @@ def key_photo(fit):
 
 def describe(id_, layout, fit, photo_img, mask):
     """The keyboard/1 description and the case, from the measurement."""
-    split = bool(layout.get("bodies"))
+    split = bool(keyed_bodies(layout))
     ph = None if split else Photo(fit)
     to_photo = key_photo(fit)
     keys = fit["keys"]
@@ -273,10 +276,22 @@ def assemble(id_, layout, keyed, alpha, case_rgb, footprint):
     }
     if not footprint:                                       # set once the bodies are placed and outlined
         del kb["case"]["footprintMm"]
-        kb["bodies"] = [{"id": b, "role": own.get("role", b if b in ("left", "right", "main") else "other"),
-                         **({"shell": own["shell"]} if "shell" in own else {})} for b, own in layout["bodies"].items()]
+        kb["bodies"] = [body_of(b, own) for b, own in layout["bodies"].items()]
     kb["form"]["keyCount"] = len(keyed)
     return kb
+
+
+def keyed_bodies(layout):
+    """The layout's bodies with keys (layout.json bodies.<id>.rows): any make a split board's path
+    (each fitted on its own); a body without rows is keyless (a palm rest, a raised back section)."""
+    return [b for b, own in layout.get("bodies", {}).items() if own.get("rows")]
+
+
+def body_of(id_, own):
+    """A keyboard/1 bodies[] entry from layout.json bodies.<id>: its role, and its shell (own "shell",
+    with "heightMm" and "colour" given beside it taken in)."""
+    shell = {**own.get("shell", {}), **{k: own[k] for k in ("heightMm", "colour") if k in own}}
+    return {"id": id_, "role": own.get("role", id_ if id_ in ("left", "right", "main") else "other"), **({"shell": shell} if shell else {})}
 
 
 def complete(kb, case, layout, fit):
@@ -285,7 +300,7 @@ def complete(kb, case, layout, fit):
     the key grid and how deep the keys sit, the legend colour, every cap's legend arrangement and
     wear as read off the photo, and the approximated cap shape where no sourced one exists."""
     own = layout.get("describe", {}).get("bezelMm")
-    split = bool(layout.get("bodies"))                      # a split board's case is its bodies' outlines: no border round the keys
+    split = bool(keyed_bodies(layout))                      # a split board's case is its bodies' outlines: no border round the keys
     kb["case"]["bezelMm"] = own or ({"left": 0.0, "top": 0.0, "right": 0.0, "bottom": 0.0} if split else bezel_of(kb, case["extentU"], PITCH))
     kb["case"]["keySinkMm"] = case["keySinkMm"]
     kb["case"]["cornerRadiusMm"] = case["cornerRadiusMm"]
@@ -471,26 +486,51 @@ def outline_bodies(kb, layout, fit, size):
     plane = lambda y: case["frontHeightMm"] + (case["backHeightMm"] - case["frontHeightMm"]) * y / D
     for body in kb["bodies"]:
         corners = layout["bodies"][body["id"]].get("outlinePx")
-        if not corners:
-            continue
-        keys = [k for k in kb["keys"] if k.get("body", "main") == body["id"]]
-        world = [ray_to_plane(cam, u, v, plane) for u, v in corners]
-        h = body.get("shell", {}).get("heightMm")
-        if not keys and h:                                   # a palm rest: corners on its own top, front height to back
-            fh, bh = h.get("front", h.get("back")), h.get("back", h.get("front"))
-            world = [ray_to_plane(cam, u, v, lambda y: (fh + bh) / 2) for u, v in corners]
-            y0, y1 = min(p[1] for p in world), max(p[1] for p in world)
-            own = lambda y: fh + (bh - fh) * (y - y0) / max(y1 - y0, 1e-6)   # as the builder draws it
-            world = [ray_to_plane(cam, u, v, own) for u, v in corners]
-        ring = unplace(body, keys, case["extentU"], world)
-        area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1]))
-        ring = ring if area > 0 else ring[::-1]                 # clockwise seen from above (y toward the typist)
-        xs, ys = [p[0] for p in ring], [p[1] for p in ring]
-        body["shell"] = {**body.get("shell", {}), "outline": "polygon", "outlineMm": [[round(x, 2), round(y, 2)] for x, y in ring],
-                         "footprintMm": {"width": round(max(xs) - min(xs), 1), "depth": round(max(ys) - min(ys), 1)}}
+        if corners:
+            outline_body(body, corners, [k for k in kb["keys"] if k.get("body", "main") == body["id"]], cam, case, plane)
     left, back, right, front = to_ref(kb)["case"]["extentU"]
     kb["case"]["footprintMm"] = {"width": round((right - left) * PITCH, 1), "depth": round((front - back) * PITCH, 1)}
     return fit_camera_to_bodies(kb, fit, size)
+
+
+def outline_body(body, corners, keys, cam, case, plane):
+    """A body's outline (corners read by eye in the photo) into its shell (keyboard/1 outlineMm, its own
+    frame, clockwise seen from above): each corner's ray met with the case top (plane(y), the builder's
+    frame) or, for a body without keys and with its own heights, with its own top (front height to
+    back, across its own depth, as the builder draws it); then its move undone (unplace)."""
+    world = [ray_to_plane(cam, u, v, plane) for u, v in corners]
+    h = body.get("shell", {}).get("heightMm")
+    if not keys and h:                                       # a palm rest, a raised back: corners on its own top
+        fh, bh = h.get("front", h.get("back")), h.get("back", h.get("front"))
+        world = [ray_to_plane(cam, u, v, lambda y: (fh + bh) / 2) for u, v in corners]
+        y0, y1 = min(p[1] for p in world), max(p[1] for p in world)
+        own = lambda y: fh + (bh - fh) * (y - y0) / max(y1 - y0, 1e-6)
+        world = [ray_to_plane(cam, u, v, own) for u, v in corners]
+    ring = unplace(body, keys, case["extentU"], world)
+    area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1]))
+    ring = ring if area > 0 else ring[::-1]                 # clockwise seen from above (y toward the typist)
+    xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+    body["shell"] = {**body.get("shell", {}), "outline": "polygon", "outlineMm": [[round(x, 2), round(y, 2)] for x, y in ring],
+                     "footprintMm": {"width": round(max(xs) - min(xs), 1), "depth": round(max(ys) - min(ys), 1)}}
+
+
+def add_keyless(kb, layout, cam, case):
+    """One keyed case with keyless bodies beside it (layout.json bodies without rows: a raised back
+    section, palm rests): the keyed case stays as fitted (its silhouette fit, caseSizeMm and camera
+    do not see them); each keyless body's outlinePx is put on its own top through the final camera
+    and the bodies go into the description for the final build. The builder draws the keyed case
+    as without bodies[] (from-description.js bodyPlaces: solo) and the keyless ones where they lie."""
+    D = (case["extentU"][3] - case["extentU"][1]) * PITCH
+    plane = lambda y: case["frontHeightMm"] + (case["backHeightMm"] - case["frontHeightMm"]) * y / D
+    kb["bodies"] = [{"id": "main", "role": "main"}]
+    for b, own in layout["bodies"].items():
+        body = body_of(b, own)
+        if own.get("outlinePx"):
+            outline_body(body, own["outlinePx"], [], cam, case, plane)
+        kb["bodies"].append(body)
+    kb.setdefault("provenance", {})["/bodies"] = {
+        "source": "measured", "by": "claude",
+        "note": "The keyless bodies' outlines: corners read by eye on each one's top face (layout.json bodies.<id>.outlinePx), put on it through the fitted camera at its own heights (bodies[].shell.heightMm)."}
 
 
 def place_quad(quad_px, cam, plane):
@@ -619,7 +659,7 @@ def make(id_):
     mask = Image.open(GOLD / "masks" / f"{id_}.png").convert("L")
     kb, case = describe(id_, layout, fit, photo, mask)
     complete(kb, case, layout, fit)
-    split = bool(layout.get("bodies"))
+    split = bool(keyed_bodies(layout))
     if split:                                                # a split board: each body placed where it lies
         residual = place_bodies(kb, layout, fit)
         print(id_, "bodies placed, rigid fit residual (mm):", residual)
@@ -668,6 +708,8 @@ def make(id_):
         ref = to_ref(kb)
         case = ref["case"]
         cam, rms = fit_camera_to_keys(fit, case, photo.size, key_h, corners_px)
+    if layout.get("bodies") and not split:                   # one keyed case and keyless bodies beside it
+        add_keyless(kb, layout, cam, case)
     # What is printed on the case (layout.json describe.decals: boxes in the photo, read by eye):
     # placed on the case top through the camera and recorded in the description; then the final
     # build, which takes their pixels from the photo.

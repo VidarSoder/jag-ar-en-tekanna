@@ -941,6 +941,15 @@
    "controls": [
     {
      "kind": "button",
+     "body": "left",
+     "x": -0.63,
+     "y": 0.45,
+     "w": 0.7,
+     "h": 0.35,
+     "label": "short oval button at the left half's back left"
+    },
+    {
+     "kind": "button",
      "body": "right",
      "x": 17.09,
      "y": -0.58,
@@ -1052,7 +1061,7 @@
     "source": "seen",
     "confidence": 0.6,
     "by": "claude",
-    "note": "The right half's buttons, their centres marked in the photo and put on the case top through the fitted camera (the right half is the reference body, so its frame is the layout frame). The long oval is drawn 1 u wide; the builder draws a button as w by 2/3 w and ignores h. What they do is not read. The left half's short oval button is left out: the builder places controls in the layout frame without their body's move, and the left half is moved."
+    "note": "The right half's buttons, their centres marked in the photo and put on the case top through the fitted camera (the right half is the reference body, so its frame is the layout frame). The long oval is drawn 1 u by 0.4 u with round ends. What they do is not read. The left half's short oval button (0.7 u by 0.35 u) was read by eye on a zoomed crop and put into the left half's own frame through its anchors' homography; the builder moves it with the left half (controls[].body)."
    },
    "/case/decals": {
     "source": "seen",

@@ -37,7 +37,10 @@ layout holds (its own rows, blocks, guess, anchors, boardU, hold, ...; anything 
 the top level). Each body's keys are in the one layout frame (u) the description uses, so each
 body's blocks sit where the layout draws that body; the bodies' places in the photo come from each
 body's own fit (make-reference.py turns them into bodies[].placement). keys.json then has the
-combined "keys" (each with its "body") and per body its fit under "bodies".
+combined "keys" (each with its "body") and per body its fit under "bodies". A body without
+"rows" (a palm rest, a raised back section) is not fitted here and is not in keys.json:
+make-reference.py places it by its outline alone. When no body has rows, the top-level layout is
+fitted as on a board without bodies (one keyed case, its keyless bodies beside it).
 
 Writes <out>/keys.json (every key in u, the fit, residuals) and <out>/keys.jpg (the fitted keys
 drawn back on the photo, for checking by eye).
@@ -338,10 +341,12 @@ def main():
     out = REFS / id_
     layout = json.loads((out / "layout.json").read_text())
     photo = Image.open(GOLD / "photos" / f"{id_}.jpg").convert("RGB")
-    if layout.get("bodies"):                                         # a split board: each body fitted on its own
+    if any(own.get("rows") for own in layout.get("bodies", {}).values()):   # a split board: each body fitted on its own
         shared = {k: v for k, v in layout.items() if k not in ("bodies", "rows", "blocks", "anchors")}
         result, drawn = {"bodies": {}, "keys": []}, []
         for body, own in layout["bodies"].items():
+            if not own.get("rows"):                                  # a body without keys (a palm rest): placed by its outline alone
+                continue
             r, dr = fit_layout(id_, {**shared, **own}, photo)
             for k in r["keys"]:
                 k["body"] = body

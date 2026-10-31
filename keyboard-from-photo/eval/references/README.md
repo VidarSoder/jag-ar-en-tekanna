@@ -35,6 +35,46 @@ and scored against the gold mask, so a reference is only gold when it lands on i
    screens; keyboard/1 `features`) goes into the description as it is.
    Where something else hides the board (a wrist rest over the front face), the gold entry's
    `ignore` boxes are left out of the IoU on both sides, and drawn pale in compare.jpg.
+4. **Bodies: split halves, outlines, keyless parts** (layout.json `bodies`; the builder's
+   keyboard/1 `bodies[]`, `placement`, `shell.outlineMm`, `shell.heightMm`).
+   - *Split boards* (two or more bodies with `rows`, e.g. corne-split-oled-wood, ergodox-wood):
+     `bodies: {id: {...}}` holds per body what a whole layout holds (`rows`, `blocks`, `guess`,
+     `anchors`, `boardU`, `hold`, ...; the rest comes from the top level), all in one layout frame
+     (u), each body drawn where the layout draws it. keys.py fits each body on its own and tags its
+     keys with `body`. A block may carry a turn, `[x, y, r]` (degrees clockwise, as KLE's r, round
+     the block's corner), for fanned thumb keys. make-reference keeps one body (`referenceBody`,
+     else the first) where the layout draws it and places the others by a rigid fit of their keys
+     on the key plane (`bodies[].placement`: `yawDeg` round the middle of the body's keys, then
+     `dxMm`, `dyMm` toward the typist). The camera is fitted to every key's top as the builder
+     places it; refine_case is not used.
+   - *Outlines* (`bodies.<id>.outlinePx`): a body's corners read by eye on its case's top face,
+     in photo pixels, in order round it. They are put on the top through the camera, into the
+     body's own frame, as `shell.outlineMm` (layout frame in mm, y toward the typist, clockwise,
+     concave allowed). The builder draws that polygon as the body's case, with walls up to its
+     deck, instead of a rounded rectangle. The case's extent then covers the placed outlines.
+     A one-body board whose case a rounded rectangle cannot draw (a diagonal end) takes the same
+     path with one body, `main`, with `rows` and `outlinePx`; in a hand-written description the
+     top-level `case.outlineMm` does the same.
+   - *Keyless bodies* (a body without `rows`: palm rests, a computer's raised back section):
+     `{"role": "palm-rest" | "other", "outlinePx": [...], "heightMm": {"front": f, "back": b},
+     "colour": ...}` (or a whole `shell`). keys.py skips it, and it is not in keys.json. Its
+     corners are put on its own top (its heights, from front to back across its own depth) and it
+     is drawn as a solid of its outline at those heights, in the case's colour; it is not moved.
+     Beside a split board's halves (the Apple Adjustable's palm rests), it goes through the split
+     path above. Beside one keyed case read at the top level (`rows` at the top, no body with
+     rows: apple-iie-bilby's raised back), the board is fitted and its case found as any other
+     (`caseSizeMm`, `fitHeights`, refine_case), and the keyless bodies are added for the final
+     build only. The builder then draws the keyed case exactly as without `bodies[]` and the
+     keyless bodies where their outlines say, outside its extent if need be. refine_case does not
+     see them, so a mask that includes them pulls the keyed case toward them: hold it
+     (`caseCentred`, `keepCase`, or `fitHeights: false`).
+   - Decals on a turned body take `photoQuadPx` (four corners: top left, top right, bottom right,
+     bottom left) instead of `photoBoxPx`; `legendColours` {label: colour} sets single keys'
+     legend colours. A control (`describe.features.controls`) names its `body` and is given in
+     that body's frame (u); the builder moves it with the body. A button with `h` is drawn w by h
+     with round ends (an oval), without it w by 2/3 w.
+   - Inside a body drawn as a polygon, the internals' controller board and screws go only under
+     the closed deck: every cap's whole footprint is kept clear (a space bar's ends too).
 
 ## Layout
 
@@ -137,14 +177,17 @@ length, which the site uses to narrate the build and move its camera.
 | realforce-103-top | Realforce 103, US, one Windows key, 7 u space bar; drawn with the rubber-dome build | 98.9 % | 0.74 px | border widened 2.5 mm a side to the case's bottom edge |
 | ibm-model-m-uk | IBM Model M, UK ISO, grey and white caps, the IBM badge and lock lights as decals; one case | 93.7 % | 0.52 px | heights assumed (only the overall 47 mm is sourced) |
 | varmilo-va87m-green | Varmilo VA87M, a steep, turned, shallow-focus photo; eight anchors on legends moved 0.4 u back to the cap centres, the camera started from the anchors' homography, the case at its sourced 356 x 134 mm placed front to back only; MX caps floating over a white plate (key sink -7.4 mm) | 94.4 % | 5.3 px | heights assumed (front 9.5, back 14.4 mm); the border is by fit, thin at the front; the shallow focus blurs the far keys |
+| corne-split-oled-wood | Corne (crkbd) split 3x6+3, 42 DSA-like caps, dark grey with cyan accents, two halves turned 18 and 57 degrees apart on a table; per-body fits, thumbs fanned 0/15/30 degrees, each half's PCB outline by eye, the OLED modules as decals | 93.3 % | 3.2 px | the camera's focal length sits at its lower bound (369 px for a 1024 px photo, a near-flat board barely constrains it); heights assumed (11 mm); the OLEDs stand 8 mm proud and the TRRS cable is not drawn |
+| ergodox-wood | hand-built ErgoDox, 76 blank black caps, a wood top plate over clear acrylic, two halves turned apart, seen from about 40 degrees off vertical; anchors per half (the right half held at its anchors), thumb clusters turned 25 degrees, each half's wood outline by eye | 94.5 % | 4.1 px | no sourced size: pitch 19.05 mm, case height 26 mm by eye against the photo's sides (the mask takes in feet and shadow below the front edges); the plate's openings round each key group are drawn as a hole per key |
 | apple-wireless-keyboard-swedish | Apple Wireless Keyboard (A1314), **Swedish**, a steep packshot (56 degrees) turned 60 degrees: the key plane from four keys marked by eye (anchors), the case from the photo's checked corners, the battery tube drawn, scissor internals under the low caps | 94.9 % | 0.9 px | no sourced A1314 size: pitch 19.05 mm and heights assumed (front 5 mm, an AA tube at the back) |
 
 ## Not yet
 
 - The maker's logo on the case (a decal), and the keys tilted with the typing angle.
-- Case shapes beyond the wedge and the battery tube (`case.sideProfile: "tube-back"`): the raised
-  strip behind an office board's F-keys, curved fronts, a laptop's deck and screen, a computer's
-  case round its keyboard.
+- Case shapes beyond the wedge, the battery tube (`case.sideProfile: "tube-back"`), polygon
+  outlines and keyless bodies (step 4): the raised strip behind an office board's F-keys, curved
+  fronts, a laptop's deck and screen; a keyless body is a flat-topped or sloped solid in the case's
+  colour, with no steps, vents or rounding of its own.
 - Sourced cap shapes for low and chiclet caps (`make-reference.py` APPROXIMATE draws them until
   then, marked as approximate in each reference's provenance).
 - The camera refined against the silhouette (the case heights are assumed until a side photo or a

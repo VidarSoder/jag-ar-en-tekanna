@@ -244,7 +244,7 @@ export function build(ref, { profiles, internals }) {
     const poly = places?.[g].outline ? ccw(places[g].outline.map(([x, y]) => toMm(x, y))) : null;
     const inner = poly ? insetRing(poly, 1.5) : null;
     if (inner) area = [Math.min(...inner.map((p) => p[0])), Math.min(...inner.map((p) => p[1])), Math.max(...inner.map((p) => p[0])), Math.max(...inner.map((p) => p[1]))];
-    else if (!places) area = [Math.max(area[0], 2.0), Math.max(area[1], 2.0), Math.min(area[2], W - 2.0), Math.min(area[3], D - 2.0)];
+    else if (!places || places.solo) area = [Math.max(area[0], 2.0), Math.max(area[1], 2.0), Math.min(area[2], W - 2.0), Math.min(area[3], D - 2.0)];
     mesh.xform = move;
     inside = internals.add(mesh, ref, [...mine.keys()].sort((a, b) => a - b).map((i) => [i, slots.get(i)[0], ...mine.get(i), slots.get(i)[5]]), capBase, area, inner);
     mesh.xform = null;
@@ -255,8 +255,8 @@ export function build(ref, { profiles, internals }) {
     const known = new Set(subs.map((q) => q.label));
     subs.push(...inside.subs.filter((p) => !known.has(p.label)));
     anatomy.push(move ? movedAnatomy(inside.anatomy, move) : inside.anatomy);
-    const outer = places ? [area[0] - margin + 1.5, area[1] - margin + 1.5, area[2] + margin - 1.5, area[3] + margin - 1.5]
-      : groups.length === 1 ? [0, 0, W, D] : [Math.max(area[0] - margin + 1.5, 0), Math.max(area[1] - margin + 1.5, 0),
+    const outer = places && !places.solo ? [area[0] - margin + 1.5, area[1] - margin + 1.5, area[2] + margin - 1.5, area[3] + margin - 1.5]
+      : places || groups.length === 1 ? [0, 0, W, D] : [Math.max(area[0] - margin + 1.5, 0), Math.max(area[1] - margin + 1.5, 0),
         Math.min(area[2] + margin - 1.5, W), Math.min(area[3] + margin - 1.5, D)];
     outlines.push([outer, area, members, move, poly]);
   }
@@ -368,21 +368,25 @@ export function build(ref, { profiles, internals }) {
   });
   mesh.key = -1;
   mesh.group = "case";                                       // knobs, dials, rollers and buttons on the case
-  for (const ctl of controlsOf(kb)) {
+  for (const ctl of controlsOf(kb)) {                       // drawn in its body's frame, moved where the body lies
     const [cx, cy] = toMm(ctl.x, ctl.y);
     const mat = ctl.colour ? `int:${ctl.colour}` : "knob";
+    mesh.xform = places ? moves[places.findIndex((b) => b.id === (ctl.body ?? "main"))] ?? null : null;
     if (ctl.kind === "knob" || ctl.kind === "dial") {
       const d = ctl.diameterMm || (ctl.kind === "knob" ? 18.0 : 30.0);
       knob(mesh, cx, cy, plane(cy), d, ctl.kind === "knob" ? 10.0 : 6.0, mat);
     } else if (ctl.kind === "roller" || ctl.kind === "scroll-wheel") {   // a wheel turned by its edge, half sunk in the case
       const d = ctl.diameterMm || 16.0;
       roller(mesh, cx, cy, plane(cy) - d * 0.15, d, (ctl.w || 1.0) * pitch * 0.9, mat);
-    } else {                                                 // a small flat button
+    } else {                                                 // a small flat button: w by 2/3 w, or w by h with round ends
       const w = (ctl.w || 0.5) * pitch;
-      const ring = roundedRect(cx - w / 2, cy - w / 3, cx + w / 2, cy + w / 3, 1.2);
+      const half = ctl.h ? ctl.h * pitch / 2 : w / 3;
+      const ring = ctl.h ? roundedRect(cx - w / 2, cy - half, cx + w / 2, cy + half, Math.min(half, w / 2), 8)
+        : roundedRect(cx - w / 2, cy - w / 3, cx + w / 2, cy + w / 3, 1.2);
       prism(mesh, ring.map(([x, y]) => [x, y, plane(cy)]), ring.map(([x, y]) => [x, y, plane(cy) + 1.6]), mat, mat);
     }
   }
+  mesh.xform = null;
   const unskinned = placeOf.size ? new Map([...turns, ...placeOf]) : turns;   // turned or moved caps keep their drawn legends
   const [skins, skinCells] = cam ? photoSkin(mesh, kb, ref.photo, cam, capOf, unskinned, keyColours) : [[], []];
   const skinImage = skins.length ? skinAtlas(mesh, skins, skinCells) : null;

@@ -1,0 +1,765 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: a hand-built ErgoDox, split in two halves on a cutting mat, seen from the front and above (a phone photo, about 40 degrees off vertical), the halves turned apart (the left a little clockwise, the right counter-clockwise). Each half: a top plate of light-brown wood (Spanish cedar per the gold notes) with two openings, one round the main keys and one round the thumb cluster, over clear acrylic layers; screws at the plate's corners. 76 keys, the ErgoDox layout: per half six columns of four keys (the outer one 1.5 u), an inner column of one 1 u key and two 1 x 1.5 u keys, five 1 u keys in the bottom row and a thumb cluster of six keys (two 1 x 2 u) turned about 30 degrees. Blank black caps with lighter tops (nothing printed). The TRRS and USB cables, the Raspberry Pi in its case and the shoe behind are not part of the board.",
+ "seams": "dark",
+ "legendColour": "#2b2c2e",
+ "referenceBody": "left",
+ "bodies": {
+  "left": {
+   "role": "left",
+   "guess": [
+    60,
+    60,
+    60
+   ],
+   "boardU": [
+    10.5,
+    8.5
+   ],
+   "anchors": [
+    {
+     "u": [
+      0.75,
+      0.875
+     ],
+     "px": [
+      455,
+      546
+     ],
+     "key": "L00"
+    },
+    {
+     "u": [
+      4.0,
+      0.5
+     ],
+     "px": [
+      648,
+      561
+     ],
+     "key": "L30"
+    },
+    {
+     "u": [
+      6.0,
+      0.75
+     ],
+     "px": [
+      762,
+      586
+     ],
+     "key": "L50"
+    },
+    {
+     "u": [
+      0.75,
+      3.875
+     ],
+     "px": [
+      391,
+      707
+     ],
+     "key": "L03"
+    },
+    {
+     "u": [
+      5.0,
+      4.625
+     ],
+     "px": [
+      630,
+      793
+     ],
+     "key": "L44"
+    },
+    {
+     "u": [
+      2.0,
+      4.875
+     ],
+     "px": [
+      441,
+      775
+     ],
+     "key": "L14"
+    },
+    {
+     "u": [
+      7.0,
+      0.75
+     ],
+     "px": [
+      823,
+      593
+     ],
+     "key": "L60"
+    }
+   ],
+   "blocks": {
+    "c0": [
+     0,
+     0.375
+    ],
+    "c1": [
+     1.5,
+     0.375
+    ],
+    "c2": [
+     2.5,
+     0.125
+    ],
+    "c3": [
+     3.5,
+     0.0
+    ],
+    "c4": [
+     4.5,
+     0.125
+    ],
+    "c5": [
+     5.5,
+     0.25
+    ],
+    "c6": [
+     6.5,
+     0.25
+    ],
+    "t": [
+     6.96,
+     3.28,
+     25
+    ]
+   },
+   "rows": [
+    [
+     "c0",
+     0,
+     "L00:1.5"
+    ],
+    [
+     "c0",
+     1,
+     "L01:1.5"
+    ],
+    [
+     "c0",
+     2,
+     "L02:1.5"
+    ],
+    [
+     "c0",
+     3,
+     "L03:1.5"
+    ],
+    [
+     "c0",
+     4,
+     "_:0.5 | L04:1"
+    ],
+    [
+     "c1",
+     0,
+     "L10:1"
+    ],
+    [
+     "c1",
+     1,
+     "L11:1"
+    ],
+    [
+     "c1",
+     2,
+     "L12:1"
+    ],
+    [
+     "c1",
+     3,
+     "L13:1"
+    ],
+    [
+     "c1",
+     4,
+     "L14:1"
+    ],
+    [
+     "c2",
+     0,
+     "L20:1"
+    ],
+    [
+     "c2",
+     1,
+     "L21:1"
+    ],
+    [
+     "c2",
+     2,
+     "L22:1"
+    ],
+    [
+     "c2",
+     3,
+     "L23:1"
+    ],
+    [
+     "c2",
+     4,
+     "L24:1"
+    ],
+    [
+     "c3",
+     0,
+     "L30:1"
+    ],
+    [
+     "c3",
+     1,
+     "L31:1"
+    ],
+    [
+     "c3",
+     2,
+     "L32:1"
+    ],
+    [
+     "c3",
+     3,
+     "L33:1"
+    ],
+    [
+     "c3",
+     4,
+     "L34:1"
+    ],
+    [
+     "c4",
+     0,
+     "L40:1"
+    ],
+    [
+     "c4",
+     1,
+     "L41:1"
+    ],
+    [
+     "c4",
+     2,
+     "L42:1"
+    ],
+    [
+     "c4",
+     3,
+     "L43:1"
+    ],
+    [
+     "c4",
+     4,
+     "L44:1"
+    ],
+    [
+     "c5",
+     0,
+     "L50:1"
+    ],
+    [
+     "c5",
+     1,
+     "L51:1"
+    ],
+    [
+     "c5",
+     2,
+     "L52:1"
+    ],
+    [
+     "c5",
+     3,
+     "L53:1"
+    ],
+    [
+     "c6",
+     0,
+     "L60:1"
+    ],
+    [
+     "c6",
+     1,
+     "L61:1x1.5"
+    ],
+    [
+     "c6",
+     2.5,
+     "L62:1x1.5"
+    ],
+    [
+     "t",
+     0,
+     "_:1 | LT1:1 | LT2:1"
+    ],
+    [
+     "t",
+     1,
+     "LT3:1x2 | LT4:1x2 | LT5:1"
+    ],
+    [
+     "t",
+     2,
+     "_:2 | LT6:1"
+    ]
+   ],
+   "outlinePx": [
+    [
+     435,
+     448
+    ],
+    [
+     908,
+     505
+    ],
+    [
+     855,
+     745
+    ],
+    [
+     955,
+     830
+    ],
+    [
+     735,
+     1165
+    ],
+    [
+     185,
+     1045
+    ]
+   ]
+  },
+  "right": {
+   "role": "right",
+   "guess": [
+    60,
+    60,
+    60
+   ],
+   "boardU": [
+    10.5,
+    8.5
+   ],
+   "anchors": [
+    {
+     "u": [
+      14.5,
+      0.75
+     ],
+     "px": [
+      1214,
+      586
+     ],
+     "key": "R60"
+    },
+    {
+     "u": [
+      15.5,
+      0.75
+     ],
+     "px": [
+      1264,
+      570
+     ],
+     "key": "R50"
+    },
+    {
+     "u": [
+      17.5,
+      0.5
+     ],
+     "px": [
+      1374,
+      536
+     ],
+     "key": "R30"
+    },
+    {
+     "u": [
+      20.5,
+      4.875
+     ],
+     "px": [
+      1664,
+      706
+     ],
+     "key": "R04"
+    },
+    {
+     "u": [
+      16.5,
+      4.625
+     ],
+     "px": [
+      1431,
+      752
+     ],
+     "key": "R44"
+    },
+    {
+     "u": [
+      14.5,
+      3.5
+     ],
+     "px": [
+      1278,
+      724
+     ],
+     "key": "R62"
+    }
+   ],
+   "blocks": {
+    "d0": [
+     20,
+     0.375
+    ],
+    "d1": [
+     19,
+     0.375
+    ],
+    "d2": [
+     18,
+     0.125
+    ],
+    "d3": [
+     17,
+     0.0
+    ],
+    "d4": [
+     16,
+     0.125
+    ],
+    "d5": [
+     15,
+     0.25
+    ],
+    "d6": [
+     14,
+     0.25
+    ],
+    "s": [
+     11.84,
+     4.91,
+     -25
+    ]
+   },
+   "rows": [
+    [
+     "d0",
+     0,
+     "R00:1.5"
+    ],
+    [
+     "d0",
+     1,
+     "R01:1.5"
+    ],
+    [
+     "d0",
+     2,
+     "R02:1.5"
+    ],
+    [
+     "d0",
+     3,
+     "R03:1.5"
+    ],
+    [
+     "d0",
+     4,
+     "R04:1"
+    ],
+    [
+     "d1",
+     0,
+     "R10:1"
+    ],
+    [
+     "d1",
+     1,
+     "R11:1"
+    ],
+    [
+     "d1",
+     2,
+     "R12:1"
+    ],
+    [
+     "d1",
+     3,
+     "R13:1"
+    ],
+    [
+     "d1",
+     4,
+     "R14:1"
+    ],
+    [
+     "d2",
+     0,
+     "R20:1"
+    ],
+    [
+     "d2",
+     1,
+     "R21:1"
+    ],
+    [
+     "d2",
+     2,
+     "R22:1"
+    ],
+    [
+     "d2",
+     3,
+     "R23:1"
+    ],
+    [
+     "d2",
+     4,
+     "R24:1"
+    ],
+    [
+     "d3",
+     0,
+     "R30:1"
+    ],
+    [
+     "d3",
+     1,
+     "R31:1"
+    ],
+    [
+     "d3",
+     2,
+     "R32:1"
+    ],
+    [
+     "d3",
+     3,
+     "R33:1"
+    ],
+    [
+     "d3",
+     4,
+     "R34:1"
+    ],
+    [
+     "d4",
+     0,
+     "R40:1"
+    ],
+    [
+     "d4",
+     1,
+     "R41:1"
+    ],
+    [
+     "d4",
+     2,
+     "R42:1"
+    ],
+    [
+     "d4",
+     3,
+     "R43:1"
+    ],
+    [
+     "d4",
+     4,
+     "R44:1"
+    ],
+    [
+     "d5",
+     0,
+     "R50:1"
+    ],
+    [
+     "d5",
+     1,
+     "R51:1"
+    ],
+    [
+     "d5",
+     2,
+     "R52:1"
+    ],
+    [
+     "d5",
+     3,
+     "R53:1"
+    ],
+    [
+     "d6",
+     0,
+     "R60:1"
+    ],
+    [
+     "d6",
+     1,
+     "R61:1x1.5"
+    ],
+    [
+     "d6",
+     2.5,
+     "R62:1x1.5"
+    ],
+    [
+     "s",
+     0,
+     "RT1:1 | RT2:1"
+    ],
+    [
+     "s",
+     1,
+     "RT5:1 | RT4:1x2 | RT3:1x2"
+    ],
+    [
+     "s",
+     2,
+     "RT6:1"
+    ]
+   ],
+   "outlinePx": [
+    [
+     1110,
+     508
+    ],
+    [
+     1560,
+     402
+    ],
+    [
+     1910,
+     962
+    ],
+    [
+     1420,
+     1135
+    ],
+    [
+     1110,
+     842
+    ],
+    [
+     1208,
+     763
+    ]
+   ],
+   "hold": true
+  }
+ },
+ "legends": {},
+ "worn": {},
+ "describe": {
+  "name": "ErgoDox (hand-built), cedar top plate over clear acrylic, blank black caps",
+  "form": {
+   "size": "other",
+   "arrangement": "column-stagger",
+   "split": "split",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "none",
+   "functionRow": "none",
+   "numpad": "none",
+   "navCluster": "none"
+  },
+  "keycaps": {
+   "profile": "dsa",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "unknown",
+   "legends": {
+    "language": "blank",
+    "os": "unknown",
+    "method": "unknown",
+    "placement": "none"
+   }
+  },
+  "case": {
+   "material": "wood",
+   "bottomMaterial": "acrylic",
+   "finish": "oiled",
+   "keyExposure": "flush",
+   "outline": "halves",
+   "sideProfile": "flat",
+   "heightMm": {
+    "front": 26.0,
+    "back": 26.0
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "An ErgoDox takes MX switches on a plate over its PCB; the switches are not seen. Plate, PCB and stabilizers drawn are the MX build's typical ones (assumed)."
+   },
+   "plate": {
+    "colour": "#18191b"
+   }
+  },
+  "frontHeightMm": 26.0,
+  "backHeightMm": 26.0,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": -3.4,
+  "colours": {
+   "case": "#b3703a",
+   "cap": "#2b2c2e",
+   "legend": "#2b2c2e",
+   "accents": {}
+  },
+  "provenance": {
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The wood top's height above the mat: no sourced size (catalog/boards.json has no hand-built ErgoDox; zsa-split has no dimensions). A wood top plate over a stack of clear acrylic layers, its side about as tall as a key is wide in the photo; checked against the halves' front faces in the overlay."
+   },
+   "/case/keySinkMm": {
+    "source": "assumed",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The caps stand in two openings in the wood top plate, over a black switch plate assumed 4 mm below the wood's top: MX housing 6.6 mm above the plate + 0.8 mm seat - 4 mm."
+   },
+   "/case/keyExposure": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The wood top plate rims each key group with the caps' skirts above it (flush); the gold answer reads it as floating."
+   },
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Uniform blank caps, every row the same height from the front; drawn with the profile table's DSA (7.39 mm, one row)."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "by": "claude",
+    "note": "Key pitch 19.05 mm (MX), no sourced size for this hand-built board: the halves' sizes come from the pitch times the measured layout and their outlines read in the photo through the fitted camera."
+   },
+   "/keys": {
+    "source": "seen",
+    "by": "claude",
+    "note": "76 keys counted in the photo: the ErgoDox layout per half (columns staggered as in the ErgoDox KLE preset, inferred from memory, then fitted per column on the left half; the right half held at the mirrored stagger, its anchors' placement), thumb clusters turned 25 degrees, read on the key plane through the anchors' homography."
+   },
+   "/case/outline": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Each half's wood top plate read by eye as six corners on its top face in the photo (layout.json bodies.<id>.outlinePx); its corners are rounded in the photo, drawn sharp. The openings round the key groups are drawn as one hole per key; the clear acrylic layers under the wood are drawn as part of one solid in the wood's colour. Screws, cables and the rubber feet are not drawn."
+   },
+   "/internals/plate/colour": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Black inside the wood plate's openings round the keys (the switch plate, or a black layer over it)."
+   }
+  }
+ }
+}

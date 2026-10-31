@@ -616,7 +616,7 @@
    },
    "decals": [
     {
-     "kind": "screen",
+     "kind": "other",
      "text": "OLED module and controller (left)",
      "atMm": [
       140.96,
@@ -629,7 +629,7 @@
      "rotationDeg": -6.43
     },
     {
-     "kind": "screen",
+     "kind": "other",
      "text": "OLED module and controller (right)",
      "atMm": [
       200.44,
@@ -667,11 +667,6 @@
     "by": "claude",
     "note": "Uniform, low, spherical-dished caps (DSA-like) seen from above; drawn with the profile table's DSA (7.39 mm, one row)."
    },
-   "/layout/pitchMm": {
-    "source": "spec",
-    "by": "claude",
-    "note": "Key pitch 19.05 mm (MX): catalog/boards.json corne-crkbd has no dimensions, so the size comes from the pitch times the measured layout."
-   },
    "/keys": {
     "source": "seen",
     "by": "claude",
@@ -686,6 +681,11 @@
     "source": "seen",
     "by": "claude",
     "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "by": "claude",
+    "note": "Key pitch 19.05 mm (MX): catalog/boards.json corne-crkbd has no dimensions, so the size comes from the pitch times the measured layout, and the footprint from the halves' outlines where they lie in the photo."
    },
    "/case/colour": {
     "source": "seen",

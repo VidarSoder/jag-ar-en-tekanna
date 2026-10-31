@@ -222,6 +222,10 @@ export function bodies(keys, { gap = 0.8, split = false, whole = false } = {}) {
 // `at(points)` places points of the body's frame (u). A board without bodies[] but with
 // case.outlineMm is one body "main" of all its keys. Null for a board with neither (its keys are then
 // grouped by bodies()). A body with no keys and no outline is left out.
+// The array's `solo` is true when one body holds every key and has neither an outline nor a
+// placement (a board with keyless bodies beside its one keyed case, e.g. a raised back section): its
+// case is then drawn, and its extent found, as on a board without bodies[], and the keyless bodies
+// are drawn where their outlines say, outside that extent if need be.
 export function bodyPlaces(kb, pitch = PITCH) {
   const list = kb.bodies?.length ? kb.bodies : kb.case?.outlineMm?.length >= 3 ? [{ id: "main", role: "main" }] : null;
   if (!list) return null;
@@ -249,6 +253,8 @@ export function bodyPlaces(kb, pitch = PITCH) {
     const at = (points) => (moved ? turned(points, [yaw, ...pivot]).map(([x, y]) => [x + dx, y + dy]) : points);
     out.push({ id, role: body.role ?? null, keys, outline, heights, pivot, yawDeg: yaw, dxMm: p.dxMm || 0, dyMm: p.dyMm || 0, moved, at });
   }
+  const keyed = out.filter((b) => b.keys.length);
+  out.solo = keyed.length === 1 && !keyed[0].outline && !keyed[0].moved;
   return out;
 }
 
@@ -279,7 +285,7 @@ export function toRef(description, library, { pitch = null, photo = null, camera
   for (const side of ["left", "top", "right", "bottom"]) bezel[side] = (c.bezelMm || {})[side] ?? DEFAULTS.bezelMm;
   let extentU = null;
   const places = bodyPlaces(kb, pitch);
-  if (places) {                                                // bodies[] or an outline: the case round the bodies where they lie
+  if (places && !places.solo) {                                // bodies[] or an outline: the case round the bodies where they lie
     const pts = [], loose = [];                                // outlines as given; keys of a body without one, plus the border
     for (const b of places) {
       if (b.outline) pts.push(...b.at(b.outline));

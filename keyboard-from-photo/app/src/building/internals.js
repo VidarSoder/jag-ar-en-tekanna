@@ -126,6 +126,11 @@ function matrix(keysMm) {
 
 // Places (centre x, y) in area where a size (w, d) rectangle, with 1 mm round it, misses every
 // blocked rectangle (and, with an outline, lies inside it); ordered back first, then nearest the middle.
+// With an outline (a body drawn as a polygon, whose case may have no border round its keys), every
+// cap's whole footprint and 1 mm round it: a free spot must lie under the closed deck, not under a
+// long key's hole beside its middle (a space bar's ends). Without one: nothing more (as before).
+const underCaps = (keysMm, outline) => (outline ? keysMm.map(([, , x0, y0, x1, y1]) => [x0 - 1, y0 - 1, x1 + 1, y1 + 1]) : []);
+
 function freeSpots(area, blocked, size, step = 2.0, outline = null) {
   const [x0, y0, x1, y1] = area;
   const w = size[0] / 2 + 1, d = size[1] / 2 + 1;
@@ -271,7 +276,7 @@ export function internalsOf(MECH) {
     const blocked = present.map(([i]) => {
       const [x, y] = centres.get(i);
       return [x - CUT / 2 - 0.5, y - CUT / 2 - 0.5, x + CUT / 2 + 0.5, y + CUT / 2 + 0.5];
-    });
+    }).concat(underCaps(present, outline));
     const spots = freeSpots(area, blocked, CHIP.slice(0, 2), 2.0, outline);
     let mx_, my_, side, zc;
     if (spots.length) {
@@ -447,7 +452,7 @@ export function internalsOf(MECH) {
     const blocked = present.map(([i]) => {
       const [x, y] = centres.get(i);
       return [x - 9, y - 9, x + 9, y + 9];
-    });
+    }).concat(underCaps(present, outline));
     // (A scissor board's deck sits right on the sheets: its controller board goes under them, out of
     // sight through the gaps round the low caps.)
     const spots = build === "scissor-membrane" ? [] : freeSpots(area, blocked, MEMBRANE_BOARD.slice(0, 2), 2.0, outline);

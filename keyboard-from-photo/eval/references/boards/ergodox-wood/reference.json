@@ -1,0 +1,1144 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "ergodox-wood",
+  "name": "ErgoDox (hand-built), cedar top plate over clear acrylic, blank black caps",
+  "form": {
+   "size": "other",
+   "arrangement": "column-stagger",
+   "split": "split",
+   "height": "standard",
+   "keyCount": 76
+  },
+  "layout": {
+   "standard": "none",
+   "functionRow": "none",
+   "numpad": "none",
+   "navCluster": "none"
+  },
+  "keys": [
+   {
+    "x": 0.0,
+    "y": 0.355,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 0.0,
+    "y": 1.355,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "left"
+   },
+   {
+    "x": 0.0,
+    "y": 2.355,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "left"
+   },
+   {
+    "x": 0.0,
+    "y": 3.355,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 0.5,
+    "y": 4.355,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 1.38,
+    "y": 0.335,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 1.38,
+    "y": 1.335,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "left"
+   },
+   {
+    "x": 1.38,
+    "y": 2.335,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "left"
+   },
+   {
+    "x": 1.38,
+    "y": 3.335,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 1.38,
+    "y": 4.335,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 2.44,
+    "y": 0.165,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 2.44,
+    "y": 1.165,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "left"
+   },
+   {
+    "x": 2.44,
+    "y": 2.165,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "left"
+   },
+   {
+    "x": 2.44,
+    "y": 3.165,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 2.44,
+    "y": 4.165,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 3.5,
+    "y": 0.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 3.5,
+    "y": 1.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "left"
+   },
+   {
+    "x": 3.5,
+    "y": 2.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "left"
+   },
+   {
+    "x": 3.5,
+    "y": 3.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 3.5,
+    "y": 4.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 4.52,
+    "y": 0.145,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 4.52,
+    "y": 1.145,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "left"
+   },
+   {
+    "x": 4.52,
+    "y": 2.145,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "left"
+   },
+   {
+    "x": 4.52,
+    "y": 3.145,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 4.52,
+    "y": 4.145,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 5.52,
+    "y": 0.19,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 5.52,
+    "y": 1.19,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "left"
+   },
+   {
+    "x": 5.52,
+    "y": 2.19,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "left"
+   },
+   {
+    "x": 5.52,
+    "y": 3.19,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 6.54,
+    "y": 0.19,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 6.54,
+    "y": 1.19,
+    "w": 1.0,
+    "h": 1.5,
+    "profileRow": "R2",
+    "body": "left"
+   },
+   {
+    "x": 6.54,
+    "y": 2.69,
+    "w": 1.0,
+    "h": 1.5,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 8.0,
+    "y": 3.36,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left",
+    "r": 25,
+    "rx": 7.0,
+    "ry": 3.36
+   },
+   {
+    "x": 9.0,
+    "y": 3.36,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left",
+    "r": 25,
+    "rx": 7.0,
+    "ry": 3.36
+   },
+   {
+    "x": 7.0,
+    "y": 4.36,
+    "w": 1.0,
+    "h": 2.0,
+    "profileRow": "R2",
+    "body": "left",
+    "r": 25,
+    "rx": 7.0,
+    "ry": 3.36
+   },
+   {
+    "x": 8.0,
+    "y": 4.36,
+    "w": 1.0,
+    "h": 2.0,
+    "profileRow": "R2",
+    "body": "left",
+    "r": 25,
+    "rx": 7.0,
+    "ry": 3.36
+   },
+   {
+    "x": 9.0,
+    "y": 4.36,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "left",
+    "r": 25,
+    "rx": 7.0,
+    "ry": 3.36
+   },
+   {
+    "x": 9.0,
+    "y": 5.36,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "left",
+    "r": 25,
+    "rx": 7.0,
+    "ry": 3.36
+   },
+   {
+    "x": 20.0,
+    "y": 0.375,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 20.0,
+    "y": 1.375,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "right"
+   },
+   {
+    "x": 20.0,
+    "y": 2.375,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "right"
+   },
+   {
+    "x": 20.0,
+    "y": 3.375,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 20.0,
+    "y": 4.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 19.0,
+    "y": 0.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 19.0,
+    "y": 1.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "right"
+   },
+   {
+    "x": 19.0,
+    "y": 2.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "right"
+   },
+   {
+    "x": 19.0,
+    "y": 3.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 19.0,
+    "y": 4.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 18.0,
+    "y": 0.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 18.0,
+    "y": 1.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "right"
+   },
+   {
+    "x": 18.0,
+    "y": 2.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "right"
+   },
+   {
+    "x": 18.0,
+    "y": 3.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 18.0,
+    "y": 4.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 17.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 17.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "right"
+   },
+   {
+    "x": 17.0,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "right"
+   },
+   {
+    "x": 17.0,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 17.0,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 16.0,
+    "y": 0.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 16.0,
+    "y": 1.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "right"
+   },
+   {
+    "x": 16.0,
+    "y": 2.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "right"
+   },
+   {
+    "x": 16.0,
+    "y": 3.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 16.0,
+    "y": 4.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 15.0,
+    "y": 0.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 15.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "right"
+   },
+   {
+    "x": 15.0,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "right"
+   },
+   {
+    "x": 15.0,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 14.0,
+    "y": 0.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 14.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.5,
+    "profileRow": "R2",
+    "body": "right"
+   },
+   {
+    "x": 14.0,
+    "y": 2.75,
+    "w": 1.0,
+    "h": 1.5,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 11.84,
+    "y": 4.91,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right",
+    "r": -25,
+    "rx": 11.84,
+    "ry": 4.91
+   },
+   {
+    "x": 12.84,
+    "y": 4.91,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right",
+    "r": -25,
+    "rx": 11.84,
+    "ry": 4.91
+   },
+   {
+    "x": 11.84,
+    "y": 5.91,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "right",
+    "r": -25,
+    "rx": 11.84,
+    "ry": 4.91
+   },
+   {
+    "x": 12.84,
+    "y": 5.91,
+    "w": 1.0,
+    "h": 2.0,
+    "profileRow": "R2",
+    "body": "right",
+    "r": -25,
+    "rx": 11.84,
+    "ry": 4.91
+   },
+   {
+    "x": 13.84,
+    "y": 5.91,
+    "w": 1.0,
+    "h": 2.0,
+    "profileRow": "R2",
+    "body": "right",
+    "r": -25,
+    "rx": 11.84,
+    "ry": 4.91
+   },
+   {
+    "x": 11.84,
+    "y": 6.91,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "right",
+    "r": -25,
+    "rx": 11.84,
+    "ry": 4.91
+   }
+  ],
+  "keycaps": {
+   "profile": "dsa",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "unknown",
+   "legends": {
+    "language": "blank",
+    "os": "unknown",
+    "method": "unknown",
+    "placement": "none"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#2b2c2e",
+     "legend": "#2b2c2e"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "An ErgoDox takes MX switches on a plate over its PCB; the switches are not seen. Plate, PCB and stabilizers drawn are the MX build's typical ones (assumed)."
+   },
+   "plate": {
+    "colour": "#18191b"
+   }
+  },
+  "case": {
+   "material": "wood",
+   "bottomMaterial": "acrylic",
+   "finish": "oiled",
+   "keyExposure": "flush",
+   "outline": "halves",
+   "sideProfile": "flat",
+   "heightMm": {
+    "front": 26.0,
+    "back": 26.0
+   },
+   "colour": "#b3703a",
+   "bezelMm": {
+    "left": 0.0,
+    "top": 0.0,
+    "right": 0.0,
+    "bottom": 0.0
+   },
+   "keySinkMm": -3.4,
+   "cornerRadiusMm": 3.0,
+   "footprintMm": {
+    "width": 486.6,
+    "depth": 314.7
+   }
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/photos/ergodox-wood.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The wood top's height above the mat: no sourced size (catalog/boards.json has no hand-built ErgoDox; zsa-split has no dimensions). A wood top plate over a stack of clear acrylic layers, its side about as tall as a key is wide in the photo; checked against the halves' front faces in the overlay."
+   },
+   "/case/keySinkMm": {
+    "source": "assumed",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The caps stand in two openings in the wood top plate, over a black switch plate assumed 4 mm below the wood's top: MX housing 6.6 mm above the plate + 0.8 mm seat - 4 mm."
+   },
+   "/case/keyExposure": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The wood top plate rims each key group with the caps' skirts above it (flush); the gold answer reads it as floating."
+   },
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Uniform blank caps, every row the same height from the front; drawn with the profile table's DSA (7.39 mm, one row)."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "by": "claude",
+    "note": "Key pitch 19.05 mm (MX), no sourced size for this hand-built board: the halves' sizes come from the pitch times the measured layout and their outlines read in the photo through the fitted camera."
+   },
+   "/keys": {
+    "source": "seen",
+    "by": "claude",
+    "note": "76 keys counted in the photo: the ErgoDox layout per half (columns staggered as in the ErgoDox KLE preset, inferred from memory, then fitted per column on the left half; the right half held at the mirrored stagger, its anchors' placement), thumb clusters turned 25 degrees, read on the key plane through the anchors' homography."
+   },
+   "/case/outline": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Each half's wood top plate read by eye as six corners on its top face in the photo (layout.json bodies.<id>.outlinePx); its corners are rounded in the photo, drawn sharp. The openings round the key groups are drawn as one hole per key; the clear acrylic layers under the wood are drawn as part of one solid in the wood's colour. Screws, cables and the rubber feet are not drawn."
+   },
+   "/internals/plate/colour": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Black inside the wood plate's openings round the keys (the switch plate, or a black layer over it)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "Not used: each body's case is its own outline (bodies[].shell.outlineMm)."
+   },
+   "/bodies": {
+    "source": "measured",
+    "by": "claude",
+    "note": "Each body's keys fitted on their own (measuring/keys.py); placements from a rigid fit of each body's layout onto its keys on the key plane (the reference body, left, where the layout draws it; rms {'left': 1.7, 'right': 1.61} mm). Outlines: corners read by eye on the case's top face, put on it through the fitted camera."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-10-31: a hand-built ErgoDox, split in two halves on a cutting mat, seen from the front and above (a phone photo, about 40 degrees off vertical), the halves turned apart (the left a little clockwise, the right counter-clockwise). Each half: a top plate of light-brown wood (Spanish cedar per the gold notes) with two openings, one round the main keys and one round the thumb cluster, over clear acrylic layers; screws at the plate's corners. 76 keys, the ErgoDox layout: per half six columns of four keys (the outer one 1.5 u), an inner column of one 1 u key and two 1 x 1.5 u keys, five 1 u keys in the bottom row and a thumb cluster of six keys (two 1 x 2 u) turned about 30 degrees. Blank black caps with lighter tops (nothing printed). The TRRS and USB cables, the Raspberry Pi in its case and the shoe behind are not part of the board.",
+  "bodies": [
+   {
+    "id": "left",
+    "role": "left",
+    "shell": {
+     "outline": "polygon",
+     "outlineMm": [
+      [
+       -25.22,
+       -39.95
+      ],
+      [
+       147.68,
+       -40.13
+      ],
+      [
+       152.42,
+       54.89
+      ],
+      [
+       187.11,
+       77.65
+      ],
+      [
+       151.41,
+       182.43
+      ],
+      [
+       -8.98,
+       184.04
+      ]
+     ],
+     "footprintMm": {
+      "width": 212.3,
+      "depth": 224.2
+     }
+    }
+   },
+   {
+    "id": "right",
+    "role": "right",
+    "placement": {
+     "dxMm": -4.52,
+     "dyMm": -53.23,
+     "yawDeg": -26.3
+    },
+    "shell": {
+     "outline": "polygon",
+     "outlineMm": [
+      [
+       259.59,
+       -33.81
+      ],
+      [
+       431.88,
+       -38.3
+      ],
+      [
+       426.55,
+       187.01
+      ],
+      [
+       269.35,
+       187.61
+      ],
+      [
+       219.9,
+       84.89
+      ],
+      [
+       255.65,
+       68.03
+      ]
+     ],
+     "footprintMm": {
+      "width": 212.0,
+      "depth": 225.9
+     }
+    }
+   }
+  ]
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -1.3238845144356954,
+   -6.860572876253302,
+   24.221059020109166,
+   9.660892388451442
+  ],
+  "frontHeightMm": 26.0,
+  "backHeightMm": 26.0,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": -3.4
+ },
+ "legendColour": "#2b2c2e",
+ "legendDrawing": {
+  "0": {
+   "style": "center"
+  },
+  "1": {
+   "style": "center"
+  },
+  "2": {
+   "style": "center"
+  },
+  "3": {
+   "style": "center"
+  },
+  "4": {
+   "style": "center"
+  },
+  "5": {
+   "style": "center"
+  },
+  "6": {
+   "style": "center"
+  },
+  "7": {
+   "style": "center"
+  },
+  "8": {
+   "style": "center"
+  },
+  "9": {
+   "style": "center"
+  },
+  "10": {
+   "style": "center"
+  },
+  "11": {
+   "style": "center"
+  },
+  "12": {
+   "style": "center"
+  },
+  "13": {
+   "style": "center"
+  },
+  "14": {
+   "style": "center"
+  },
+  "15": {
+   "style": "center"
+  },
+  "16": {
+   "style": "center"
+  },
+  "17": {
+   "style": "center"
+  },
+  "18": {
+   "style": "center"
+  },
+  "19": {
+   "style": "center"
+  },
+  "20": {
+   "style": "center"
+  },
+  "21": {
+   "style": "center"
+  },
+  "22": {
+   "style": "center"
+  },
+  "23": {
+   "style": "center"
+  },
+  "24": {
+   "style": "center"
+  },
+  "25": {
+   "style": "center"
+  },
+  "26": {
+   "style": "center"
+  },
+  "27": {
+   "style": "center"
+  },
+  "28": {
+   "style": "center"
+  },
+  "29": {
+   "style": "center"
+  },
+  "30": {
+   "style": "center"
+  },
+  "31": {
+   "style": "center"
+  },
+  "32": {
+   "style": "center"
+  },
+  "33": {
+   "style": "center"
+  },
+  "34": {
+   "style": "center"
+  },
+  "35": {
+   "style": "center"
+  },
+  "36": {
+   "style": "center"
+  },
+  "37": {
+   "style": "center"
+  },
+  "38": {
+   "style": "center"
+  },
+  "39": {
+   "style": "center"
+  },
+  "40": {
+   "style": "center"
+  },
+  "41": {
+   "style": "center"
+  },
+  "42": {
+   "style": "center"
+  },
+  "43": {
+   "style": "center"
+  },
+  "44": {
+   "style": "center"
+  },
+  "45": {
+   "style": "center"
+  },
+  "46": {
+   "style": "center"
+  },
+  "47": {
+   "style": "center"
+  },
+  "48": {
+   "style": "center"
+  },
+  "49": {
+   "style": "center"
+  },
+  "50": {
+   "style": "center"
+  },
+  "51": {
+   "style": "center"
+  },
+  "52": {
+   "style": "center"
+  },
+  "53": {
+   "style": "center"
+  },
+  "54": {
+   "style": "center"
+  },
+  "55": {
+   "style": "center"
+  },
+  "56": {
+   "style": "center"
+  },
+  "57": {
+   "style": "center"
+  },
+  "58": {
+   "style": "center"
+  },
+  "59": {
+   "style": "center"
+  },
+  "60": {
+   "style": "center"
+  },
+  "61": {
+   "style": "center"
+  },
+  "62": {
+   "style": "center"
+  },
+  "63": {
+   "style": "center"
+  },
+  "64": {
+   "style": "center"
+  },
+  "65": {
+   "style": "center"
+  },
+  "66": {
+   "style": "center"
+  },
+  "67": {
+   "style": "center"
+  },
+  "68": {
+   "style": "center"
+  },
+  "69": {
+   "style": "center"
+  },
+  "70": {
+   "style": "center"
+  },
+  "71": {
+   "style": "center"
+  },
+  "72": {
+   "style": "center"
+  },
+  "73": {
+   "style": "center"
+  },
+  "74": {
+   "style": "center"
+  },
+  "75": {
+   "style": "center"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 33.3,
+ "camera": {
+  "focalPx": 1424.96,
+  "rotvec": [
+   -0.576636,
+   0.082786,
+   0.181547
+  ],
+  "translationMm": [
+   -229.554,
+   101.755,
+   396.427
+  ],
+  "k1": -0.14003,
+  "imagePx": [
+   1920,
+   1440
+  ],
+  "positionMm": [
+   261.1,
+   -83.6,
+   380.9
+  ]
+ }
+}

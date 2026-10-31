@@ -1176,11 +1176,11 @@
           "enum": ["knob", "roller", "dial", "button", "slider", "touch-bar", "touch-strip", "trackpoint", "trackball", "touchpad", "joystick", "thumbstick", "dpad", "scroll-wheel", "fingerprint-reader", "toggle-switch", "lever", "crank", "other"],
           "description": "knob: rotary knob on the case. roller: a wheel turned by its edge (G915 volume, Corsair K70). dial: a large flat dial (Logitech Craft crown, Razer command dial). button: a push button (media, profile, G-keys as buttons). slider, touch-bar (MacBook Touch Bar), touch-strip. trackpoint, trackball, touchpad. joystick, thumbstick, dpad. scroll-wheel (Tartarus). fingerprint-reader (not in a key). toggle-switch (mode switches). lever (a typewriter's carriage return). crank. other."
         },
-        "body": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "The body it is on; default 'main'." },
+        "body": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "The body it is on; default 'main'. The builder draws it in that body's frame and moves it with the body's placement." },
         "x": { "type": "number", "description": "Centre x in u." },
         "y": { "type": "number", "description": "Centre y in u." },
         "w": { "type": "number", "exclusiveMinimum": 0, "description": "Width in u (touchpads, bars, sliders)." },
-        "h": { "type": "number", "exclusiveMinimum": 0, "description": "Height in u." },
+        "h": { "type": "number", "exclusiveMinimum": 0, "description": "Height in u. The builder draws a button with h as w by h with round ends, without h as w by 2/3 w." },
         "r": { "type": "number", "description": "Rotation in degrees, clockwise as drawn." },
         "pose": { "$ref": "#/$defs/pose" },
         "diameterMm": { "$ref": "#/$defs/mmOrNull", "description": "Diameter for knobs, rollers, dials, trackballs." },
