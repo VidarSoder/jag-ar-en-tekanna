@@ -19,6 +19,12 @@ Run training and rendering through `time-tracking/bin/timelog run`.
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/review-sheet.py <v1 folder> <v2 folder> --out sheet.jpg --wrap 2
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/realism.py <folder> [<folder> ...]
 
+The second pass's photos (docs/pass-two-renders.md): boards from seed 200000 with every key labelled, drawn
+at 2048 px from two views into data/keys (on the SSD), and a sheet of them straightened with every key's box:
+
+    PURPOSE=keys keyboard-from-photo/training/synth/make-many.sh 200000 6000
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/key-sheet.py <photos folder> --out sheet.jpg
+
 ### The synthetic photos' look (v2, 2026-10-31)
 
 Synthetic photos are drawn as a phone takes them (`synth/scene.js`, `phone-camera.js`,
@@ -75,21 +81,29 @@ training/
 ├── README.md          this map
 ├── synth/             the synthetic photos
 │   ├── describe.py    seeded keyboard/1 descriptions (layout, language, colourway, case, profile, build, wear)
-│   │                  built to static GLBs (case, switches, caps) with the reader's labels and the case top's corners
+│   │                  built to static GLBs (case, switches, caps) with the reader's labels and the case top's corners;
+│   │                  --variety keys: the second pass's boards, with every key's labels and cap top
 │   ├── render.html    the page headless Chrome draws in, with scene.js (look v2) or scene-v1.js (the look before)
 │   ├── scene.js       desk or background photo, room light, a hard light and its shadow, contact shadows, things on
-│   │                  the desk, a phone's framing and photo shapes; the exact mask; corners projected (look v2)
+│   │                  the desk, a phone's framing and photo shapes; the exact mask; corners projected (look v2);
+│   │                  purpose "keys": framed for reading keys, every key's top projected, an ID pass for what hides it
 │   ├── phone-camera.js  what the phone does after the scene: lens, hand, sensor, auto exposure and white balance,
 │   │                  tone curve, sharpening, the reader's letterbox; the same lens warps mask and corners
 │   ├── surfaces.js    keycap plastic (PBT grain, ABS shine), textured or glossy plastic and aluminium cases; colours kept
 │   ├── scene-v1.js    the scene up to 2026-10-31 (look v1), unchanged: old photos redraw the same, the A/B baseline
-│   ├── make-synth.mjs drives Chrome over the built boards: photos/, masks/, scenes.jsonl (--look, --out)
+│   ├── make-synth.mjs drives Chrome over the built boards: photos/, masks/, scenes.jsonl (--look, --out, --boards;
+│   │                  --purpose keys: 2048 px, two views, every key's cap top in the photo and how much shows)
 │   ├── review-sheet.py  photos side by side per folder (e.g. both looks of the same boards), mask outline and corners
+│   ├── straighten.py  the second pass's straightening: the case top's corners -> a rectangle of its proportions
+│   │                  (with room for cap tops standing above it), key tops moved with it, corners misplaced as
+│   │                  the first pass misplaces them (measured on gold)
+│   ├── key-sheet.py   the second pass's photos straightened (true and misplaced corners) with every key's box
 │   ├── realism.py     a folder of synthetic photos measured against gold: framing, look, and the domain gap
 │   │                  (Fréchet distance and a classifier's AUC on neutral ImageNet features)
-│   ├── review/        the look v2 review sheets (the same boards in v1 and v2; v2 with mask and corners) and
-│   │                  realism.json, the measurements of both looks against gold
-│   ├── make-many.sh   describe + draw in chunks, so the GLBs never pile up
+│   ├── review/        the look v2 review sheets (the same boards in v1 and v2; v2 with mask and corners),
+│   │                  realism.json, the measurements of both looks against gold, and keys-straightened.jpg
+│   │                  (the second pass's first photos, straightened, every key's box)
+│   ├── make-many.sh   describe + draw in chunks, so the GLBs never pile up (PURPOSE=keys: the second pass's)
 │   ├── make-many-pro.sh  make-many.sh on the MacBook Pro, in a fresh copy, after its masking
 │   ├── make-many-copy.sh make-many.sh on this Mac into a fresh copy (another size, its own seeds)
 │   ├── relabel.py     new labels for photos already drawn, after a labelling fix in describe.py (same boards, checked)
@@ -133,6 +147,8 @@ training/
 │                      /Volumes/SSD/seetangent/models3d/sketchfab/ (fetched from Objaverse 1.0 on Hugging Face)
 └── data/              git-ignored: the downloaded files themselves, never committed
     ├── synth/         boards/ (descriptions and labels), glb/ (until drawn), photos/, masks/, scenes.jsonl
+    ├── keys/          the same for the second pass (a link to the SSD): boards/ with per-key labels, glb/, photos/,
+    │                  masks/, scenes.jsonl with every key's cap top (or a batch's own folder, --out: test-60/)
     ├── meshes/        boards.json, photos/, masks/, scenes.jsonl: the branded models drawn (files/ links to them)
     ├── real/          a link to /Volumes/SSD/seetangent/real-photos: photos/, teacher/, masks/, fetched.jsonl,
     │                  checks.jsonl, train/ (the good ones, letterboxed, with scenes.jsonl for --extra)

@@ -2,8 +2,59 @@
 
 A plan for `docs/gameplan.md` section 3 ("Pass 2 renders: 2048 px, straightened with the true
 corners and with pass 1's typical corner error, every key labelled exactly by the builder"), to go
-with [second-pass.md](second-pass.md). Nothing here has been rendered yet. The measurements below
-were made on this Mac's CPU. Times for the Pro are estimates until the timed trial (run 1).
+with [second-pass.md](second-pass.md). Run 0 and a first test batch are done (status below); set A
+is not started.
+
+## Status (2026-10-31, 23:40)
+
+- **Run 0 is built:**
+  - `describe.py --variety keys` (seeds 200000+, into `data/keys`) with per-key labels and cap tops;
+  - pulled keys placed from the layout (an affine map from u to mm over the other keys);
+  - `scene.js` purpose `"keys"`: the camera, effects grown with size, key tops projected, the ID pass;
+  - `make-synth.mjs --purpose keys`, `make-many.sh PURPOSE=keys`;
+  - `straighten.py` and `key-sheet.py`.
+- **Test batch:** 60 boards × 2 views at 2048 px on the M3. Photos in
+  `/Volumes/SSD/seetangent/keys-2048/test-60`, boards in `data/keys`. Sheet:
+  `training/synth/review/keys-straightened.jpg`.
+  - **Speed:** 120 photos in 135 s with Chrome's start, **~1.1 s a photo on the M3**. Building
+    takes 7 s for 60 boards (4 jobs). Size: 0.5 MB a photo, 0.1 MB a mask.
+  - **Labels land on their caps** on every photo checked by eye: overhead, 30–40°, sculpted and
+    flat caps, wide keys, ISO. They move with the board when the corners are misplaced. Every key
+    has a box except the empty slots (12 of 4,726).
+  - **Visibility:**
+    - 93 % of keys show whole, 1.8 % are hidden (under half), mostly under things on the desk;
+    - pulled keys read a little lower (0.83–0.89 on average): at an angle, the cap in front hides
+      part of the hole;
+    - key tops measure 45/62/96 px wide (p10/50/90): ~95 px a key pitch at the median.
+  - **Per-key variety over the 60 boards:** see the table below.
+  - **Found and fixed:** straightened on the case top's plane, cap tops at 30–40° moved past the
+    back edge (the back row fell off the board). `straighten.py` now leaves room round the case top
+    (10 % of its depth at the sides and front, 35 % at the back).
+- **Not done yet:**
+  - run 2 (fitting the noise growth; `NOISE_GROWTH = 0.5` stands until then);
+  - the corner-error tool (σ in `straighten.py`, from r4, typed in once);
+  - the counting tool;
+  - `capSwap` other-language is rare (1 in 60 boards): it needs a legend that differs between
+    the two languages, and most positions do not. Raise its weight, or choose among the
+    positions that differ.
+
+Per-key variety over the 60 boards:
+
+| trait | keys |
+|---|---|
+| worn | 63 |
+| marks | 86 |
+| pulled cap | 39 |
+| pulled switch | 21 |
+| empty slot | 12 |
+| pressed | 22 |
+| blank | 44 |
+| moved | 15 |
+| other colour | 40 |
+| other language | 1 |
+| knob | 7 |
+
+The rest of this page is the plan as written before the test, with run 3's estimate updated.
 
 ## The idea: render once, straighten many times
 
@@ -182,7 +233,7 @@ choice, and the photos support both.
 | 0 | `describe.py --variety keys` and per-key cap tops; the counting tool; scene.js `purpose: "keys"`; the ID pass | code, CPU here | 20 boards built | an afternoon | |
 | 1 | timed trial: 20 boards × 2 views at 2048 and 3072 px; a review sheet with every key's quad drawn (on its cap?) and the ID pass's hidden keys | the Pro, after its queue, with the keyboard session's go-ahead | 80 | ~5 min | 60 MB |
 | 2 | the effects' scale: 300 photos at 2048, `realism.py --native` against gold; `a` chosen | the Pro; measuring on CPU here | 300 | ~10 min | 150 MB |
-| 3 | **pass-2 set A:** 6,000 boards × 2 views, 2048 px, seeds 200000–205999 | the Pro's queue (`make-many-pro.sh`, `PURPOSE=keys`) | 12,000 | **~3.5–7 h** at 1–2 s a photo | ~6 GB |
+| 3 | **pass-2 set A:** 6,000 boards × 2 views, 2048 px, seeds 200000–205999 | the Pro's queue (`make-many-pro.sh`, `PURPOSE=keys`) | 12,000 | **~3.5–4 h** (measured 1.1 s a photo on the M3; the Pro's GPU is no slower) | ~7 GB |
 | 4 | the factory: pass-2 chunks alternate with pass 1's in the Pro's queue (2:1 by time while the key reader is new) | the Pro | ~4,000 a day | | ~2 GB a day |
 | (5) | the crop-size trial set: 1,000 boards × 2 views at 3072 px, for 2048 against 1536 straightening | the Pro | 2,000 | ~2–4 h | ~2.5 GB |
 

@@ -8,20 +8,25 @@
 // --look v1 draws with the scene before 2026-10-31 (scene-v1.js), v2 (the default) as a phone takes
 // it (scene.js); --out writes the photos, masks and scenes.jsonl into another folder (the boards are
 // still read from data/synth or data/meshes), e.g. to draw the same boards in both looks.
+// --purpose keys draws the second pass's boards (describe.py --variety keys, in data/keys) for reading
+// their keys: 2048 px and two views by default, and each photo's row also holds every key's cap top in
+// the photo with how much of it shows, and the camera's matrices (docs/pass-two-renders.md).
+// --boards reads the boards (boards/, glb/) from another folder inside keyboard-from-photo/ (e.g. under data/).
 //
-//   node keyboard-from-photo/training/synth/make-synth.mjs [--views 3] [--size 384] [--keep-glb] [--meshes] [--look v2] [--out <folder>]
+//   node keyboard-from-photo/training/synth/make-synth.mjs [--views 3] [--size 384] [--keep-glb] [--meshes] [--look v2] [--out <folder>] [--purpose keys] [--boards <folder>]
 
 import { spawn } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const text = (name, fallback) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : fallback);
 const arg = (name, fallback) => Number(text(name, fallback));
-const PART = join(HERE, "..", ".."), DATA = join(HERE, "..", "data"), BOARDS = join(DATA, process.argv.includes("--meshes") ? "meshes" : "synth"), OUT = text("--out", BOARDS);
-const VIEWS = arg("--views", 3), SIZE = arg("--size", 384), MESHES = process.argv.includes("--meshes"), KEEP = MESHES || process.argv.includes("--keep-glb");
+const PURPOSE = text("--purpose", "photo"), FOR_KEYS = PURPOSE === "keys";
+const PART = join(HERE, "..", ".."), DATA = join(HERE, "..", "data"), BOARDS = text("--boards", join(DATA, process.argv.includes("--meshes") ? "meshes" : FOR_KEYS ? "keys" : "synth")), OUT = text("--out", BOARDS);
+const VIEWS = arg("--views", FOR_KEYS ? 2 : 3), SIZE = arg("--size", FOR_KEYS ? 2048 : 384), MESHES = process.argv.includes("--meshes"), KEEP = MESHES || process.argv.includes("--keep-glb");
 const LOOK = text("--look", "v2");
 for (const d of ["photos", "masks"]) mkdirSync(join(OUT, d), { recursive: true });
 
@@ -74,7 +79,9 @@ try {
   let made = 0, skipped = 0;
   for (const [n, seed] of todo.entries()) {
     const board = MESHES ? listed.get(seed) : JSON.parse(readFileSync(join(BOARDS, "boards", `${seed}.json`), "utf8"));
-    const facts = { seed, cornersGl: board.cornersGl, mesh: board.mesh, widthM: board.widthM, finish: board.keyboard?.case?.finish, split: !!board.labels?.split };
+    const facts = { seed, cornersGl: board.cornersGl, mesh: board.mesh, widthM: board.widthM, finish: board.keyboard?.case?.finish, split: !!board.labels?.split,
+      glb: `/${relative(PART, join(BOARDS, "glb", `${seed}.glb`))}`,      // served from the part's folder: --boards must lie inside it
+      ...(FOR_KEYS ? { purpose: "keys", keyTops: (board.keys ?? []).filter((k) => k.top).map((k) => [k.index, k.top]) } : {}) };
     for (let v = 0; v < VIEWS; v++) {
       const file = join(OUT, "photos", `${name(seed, v)}.jpg`);
       if (existsSync(file)) continue;
