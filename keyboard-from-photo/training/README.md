@@ -44,6 +44,7 @@ training/
 │   ├── fetch-real.py  downloads them politely onto the SSD (data/real), leaving out gold photos; retries failures
 │   ├── mask-real.py   the gold set's teacher (BiRefNet-lite, PyTorch on MPS) and clean-up; --part i/n to share
 │   │                  the work between the two Macs
+│   ├── mask-both.sh   runs it on this Mac and the MacBook Pro at once, syncing photos out and masks back
 │   └── check-real.py  which masks are clean (share, pieces, solidity, frame edges, the teacher's certainty, and
 │                      agreement with our own reader), gold look-alikes left out; writes the training set data/real/train
 ├── reader/            the reader
