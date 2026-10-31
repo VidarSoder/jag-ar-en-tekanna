@@ -39,6 +39,7 @@ training/
 │   ├── make-many.sh   describe + draw in chunks, so the GLBs never pile up
 │   ├── make-many-pro.sh  make-many.sh on the MacBook Pro, in a fresh copy, after its masking
 │   ├── make-many-copy.sh make-many.sh on this Mac into a fresh copy (another size, its own seeds)
+│   ├── relabel.py     new labels for photos already drawn, after a labelling fix in describe.py (same boards, checked)
 │   ├── mesh-boards.py the branded Sketchfab models judged good, as boards for make-synth.mjs --meshes (mask and,
 │   │                  where known, size only: which side is a mesh's back is not known)
 │   └── vendor/three@0.169.0/  three.js (MIT) and the loaders render.html uses
