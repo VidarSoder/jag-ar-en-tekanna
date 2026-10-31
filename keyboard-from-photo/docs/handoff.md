@@ -10,6 +10,72 @@ the training recipe). Tag your session's tokens to this part once:
 `token-accounting/bin/tokenledger tag keyboard`; set the time log's activity with
 `time-tracking/bin/timelog activity "keyboard-from-photo: <what>"`.
 
+## Pick up here (2026-10-31, 09:20)
+
+A new keyboard session takes over from here. The newest state first; the dated sections below
+are the history (newest at their end: "Real photos, RepViT, the second pass").
+
+**Live:** https://tangent-xgm.pages.dev reads one's own photo in the browser with reader **r3**
+(MobileNetV3-Large, 384 px, `app/models/reader/`) and builds it with the one JavaScript builder.
+Main is pushed up to cbde932 and later commits; check `git status` for what is not.
+
+**Running when this was written (all under nohup, so they outlive a session):**
+
+| what | where | check | ends |
+|---|---|---|---|
+| **r5-synth**: RepViT-M0.9, heads keyboard, 384 px, synthetic + meshes, 40,000 steps | RTX 5070 (`vidar@seekopp-gpu`), `~/seetangent-gpu/r5-synth.log`, writes `r5-synth.done` | `ssh vidar@seekopp-gpu 'tail -1 ~/seetangent-gpu/r5-synth.log'` | ~11:15 |
+| real photos, download (retries, Wikimedia one in two seconds) | this Mac (the M3 Air), `/tmp/kb-fetch.log`, `training/data/real/fetched.jsonl` | the log's last line | ~10:30 |
+| real photos, masks: `training/real/mask-both.sh` (this Mac part 1/2, the Pro part 0/2 and a `--reverse` helper on part 1/2) | logs `/tmp/kb-maskboth.log`, `/tmp/kb-mask-air.log`, Pro `~/seetangent/mask.log`, `mask-help.log` | `ls training/data/real/masks \| wc -l` against photos | ~10:45 |
+
+**Agreed with the mug session ("cup man", local_99bcbaf5-8a97-4ee0-bf6f-4823911d1b18):**
+- when our masking on the M3 ends, tell cup man: the M3's GPU is theirs for about 6 hours (20,000 cup
+  scenes); the **Pro** is then ours for the 512 px re-render (below);
+- the **5070** is ours for r5-synth and r5; cup man has it again at about **16:00** (a 75-minute cup
+  fine-tune). Never start anything on a machine the other session uses without asking; message
+  first when a run will overrun.
+
+**Next, in order:**
+1. **Real photos checked:** when masks are done, `mug-from-photo/training/.venv/bin/python
+   keyboard-from-photo/training/real/check-real.py` (all masks; r3 as the second opinion; writes
+   `data/real/checks.jsonl` and the training set `data/real/train/` with `scenes.jsonl`). Expect
+   about one in four good (~1,500). Look at a review sheet of good and doubtful ones before training.
+2. **Synthetic photos at 512 px** on the Pro (the owner: higher resolution): `describe.py` now builds
+   through the JavaScript builder (`app/src/building/cli.mjs`, the port session's 8e80815): check it
+   runs on the Pro (node at `~/.nvm/versions/node/v22.10.0/bin/node`), then
+   `make-many.sh <first seed> <boards> 500 3` with `make-synth.mjs --size 512` (add the size to
+   make-many), new seeds (e.g. 40000 up), about 8,000 boards. A third of them are named boards
+   from catalog/looks.json, now with the knob layouts.
+3. **r5** on the 5070, from r5-synth at 512 px: `train-reader.py --name r5 --from-run r5-synth
+   --backbone repvit_m0_9 --heads keyboard --input 512 --extra <meshes> --extra <real/train>
+   --steps 25000 --batch 32 --lr 5e-4 --amp --workers 6 --every 2000`; rsync the new synthetic
+   photos, `data/real/train` and `runs/r5-synth/model.pt` there first.
+4. **Score** with `training/reader/score-gold.py r5` on all 302 gold photos (r3's numbers are in
+   `runs/r3/gold-scores.json`). Ship only if it beats r3 (layout, size, standard, language, mask)
+   and loses nothing badly.
+5. **Ship r5:** merge the port session's branch `refs/heads/claude/elated-goldstine-907b14`
+   (6af0c95: the page runs a RepViT reader with keyboard heads), export r5 with
+   `training/reader/export-js.py`, build (`node keyboard-from-photo/publishing/build.mjs`), deploy
+   (below), check a photo on the live site.
+6. **The second pass** (docs/second-pass.md): the board straightened at 1536 px, a key reader.
+
+**How merges go here:** first commit the records the hooks keep appending
+(`time-tracking/records/time-log.jsonl`, `token-accounting/records/session-parts.jsonl`,
+`token-accounting/records/token-ledger.jsonl`) in their own commit, then `git merge` the branch. If
+the time log or session parts conflict, keep every line from both sides (ours, then theirs' new
+lines); the ledger has its own merge driver. Never rebase. Write such a script to a file and run
+it: the ledger guard blocks a command line that names the ledger beside redirections.
+
+**Deploy:** `node keyboard-from-photo/publishing/build.mjs`, then from a scratch folder
+`TMPDIR=$PWD/tmp npx -y wrangler@3.114.0 pages deploy <repo>/keyboard-from-photo/dist --project-name
+tangent --branch main --commit-dirty=true`. A push to main deploys SeeKopp (kopp) at once.
+
+**Machines:** the M3 Air (this checkout; the SSD is attached here now, `/Volumes/SSD/seetangent/`),
+the MacBook Pro (`ssh vidarsoderquist@vidars-macbook-pro`, work in `~/seetangent/`, its venv
+`~/seemugg/venv` read-only, extra packages in `~/seetangent/pylib`), the RTX 5070
+(`ssh vidar@seekopp-gpu`, `~/seetangent-gpu/`, venv `~/seemugg-gpu/venv`). Never touch `~/seemugg*`
+or the mug session's processes. The port session ("Port the keyboard builder to the browser",
+local_4c656ef9-a42c-4f74-ada1-0e2213083598) owns `app/` and the builder; ask it for page changes.
+
 ## Now (2026-10-29, evening)
 
 Everything below is committed on `main`. **Not pushed** to GitHub yet; the owner
