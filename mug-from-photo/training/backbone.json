@@ -1,22 +1,21 @@
 {
- "name": "MobileNetV3-Small",
- "weights": "IMAGENET1K_V1",
- "recipe": "https://github.com/pytorch/vision/tree/main/references/classification#mobilenetv3-large--small",
+ "name": "RepViT-M0.9",
+ "weights": "dist_450e_in1k",
+ "licence": "apache-2.0",
+ "recipe": "https://github.com/THU-MIG/RepViT",
  "original": {
-  "parameters": 2542856,
-  "fileMB": 9.829,
-  "gflops": 0.057,
+  "parameters": 5067056,
+  "fileMB": 22.233,
   "classes": 1000,
   "input": 224,
-  "imagenetTop1": 67.668,
-  "stages": 13
+  "stages": 4
  },
  "cutout": {
-  "parameters": 204105,
-  "encoderParameters": 190520,
-  "decoderParameters": 13585,
-  "stagesKept": 9,
+  "parameters": 2646603,
+  "encoderParameters": 2601720,
+  "decoderParameters": 44883,
+  "stagesKept": 3,
   "input": 256,
-  "outputs": "one value per pixel: mug or not"
+  "outputs": "one value per pixel each: mug, handle, opening"
  }
 }

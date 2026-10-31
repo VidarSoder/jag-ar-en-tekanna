@@ -64,6 +64,9 @@ BACKBONES = {
 TIMM_BACKBONES = {
     "mobileone_s1": "mobileone_s1.apple_in1k",
     "repvit_m0_9": "repvit_m0_9.dist_450e_in1k",
+    "repvit_m1_0": "repvit_m1_0.dist_450e_in1k",
+    "repvit_m1_1": "repvit_m1_1.dist_450e_in1k",
+    "repvit_m1_5": "repvit_m1_5.dist_450e_in1k",
     "efficientnet_lite0": "efficientnet_lite0.ra_in1k",
     "ghostnetv3": "ghostnetv3_100.in1k",
     "starnet_s1": "starnet_s1.in1k",

@@ -20,11 +20,17 @@ test("the JavaScript cut-out model gives PyTorch's answer", { skip: !ready && "n
   const [, h, w] = ref.shape;
   const ours = load().run(floats(ref.input), h, w);
   const theirs = floats(ref.logits);
-  let worst = 0;
-  for (let i = 0; i < theirs.length; i++) worst = Math.max(worst, Math.abs(ours[i] - theirs[i]));
-  // Half-precision weights (graph.dtype float16) round to about 1e-3 each: the logits then agree to about 0.05.
+  let worst = 0, flipped = 0;
+  for (let i = 0; i < theirs.length; i++) {
+    worst = Math.max(worst, Math.abs(ours[i] - theirs[i]));
+    if (ours[i] > 0 !== theirs[i] > 0) flipped++;
+  }
+  // Half-precision weights (graph.dtype float16) round to about 1e-3 each. Through MobileNetV3's
+  // few layers the logits then agree to about 0.05; through RepViT's deeper stack the rounding adds
+  // up to about 0.1 (Koppsax-26: 0.11), far from any pixel's side: none may change side.
   const graph = JSON.parse(readFileSync(new URL("model.json", model), "utf8"));
-  assert.ok(worst < (graph.dtype === "float16" ? 0.05 : 1e-3), `largest difference in the logits: ${worst}`);
+  assert.ok(worst < (graph.dtype === "float16" ? 0.15 : 1e-3), `largest difference in the logits: ${worst}`);
+  assert.equal(flipped, 0, "pixels on the other side of the cut than in PyTorch");
 });
 
 test("cutOut returns a mask the size of the photo", { skip: !ready && "no exported model yet" }, () => {

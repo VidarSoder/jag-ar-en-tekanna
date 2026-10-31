@@ -1,11 +1,58 @@
-# Handoff: where the work stands (2026-10-31)
+# Handoff: where the work stands (2026-11-01)
 
 For whoever picks this up next (person or AI, any Claude account). Read `CLAUDE.md` (hard rules:
 token ledger, Swedish UI, no layout shift, folder structure, time log, the about page stays
 true) first. Everything below is on `main` and pushed; the live site deploys from `main`
 (Cloudflare Pages project `kopp`, https://kopp-e2j.pages.dev, every branch gets a preview).
 
-## Start here (2026-10-31)
+## Start here (2026-11-01)
+
+**What is live:** the cut-out model **Koppsax-26** (`app/models/cutout`, run `v26-printed`,
+RepViT-M0.9, 5.3 MB float16), the reading model reading-r1, and the reader with the loose-wall
+retry. Koppsax-26 is the average of two fine-tunes of `repvit-night` on the printed-cup scenes
+(`average-steps.py --runs printed-best:60000 printed-last:60000`): `printed-best` went on from
+repvit-night's best checkpoint (step 161,250, `runs/repvit-night-best`, a copy), `printed-last`
+from its last (step 300,000), each 60,000 steps at lr 0.0002 with half the synthetic draws from
+seed 108000 on (hands and the printed cups) on a rented RTX 5060 Ti. Lineage: ImageNet ->
+bb-repvit_m0_9 (40k) -> repvit-night (300k) -> the two fine-tunes (60k each) -> their average.
+
+**Why it shipped** (the ship rule, through the whole app, `score-ship.sh` / `compare-ship.py`,
+files in `/Users/vidar/seekopp-night/ship/`): against Koppsax-5 it reads main 95.1 % (94.7), YCB
+96.7 % (94.1), wide 85.8 % and 23 of 25 (67.4 %, 20), extra 64.5 % and 18 of 23 (43.1 %, 15), band
+94.8 % (93.2), refusals 14 of 29 (14); 15 photos newly read at 80 % or better and **none that reads
+today stops reading** (the daffodil teacup `extra-cup-and-saucer-10` now reads at 81 %). On the 30
+hand-made references: the first fifteen all read (profile 7.6 % against 7.9 %, IoU 95.0 against
+94.4, tilt 4.3 against 3.4 degrees), the new fifteen 12 read against 8 (tilt 4.1 against 6.8
+degrees, profile 7.5 % against 19.8 %, IoU 75 % against 42 %). The one number that got worse is
+the measured cups (rim/height 0.089 against 0.068): it is the Moomin photo IMG_8052, where the
+tape measure hides the base. Koppsax-5's mask has a notch there and RepViT's is whole, and the fit
+then reads the clean outline at a 6 degree tilt (every RepViT candidate does). That is the fit's
+problem with a hidden base, not a worse cut-out.
+
+**What was tried on the way** (all scored the same way, 2026-10-31):
+- printed-best as the run picked it (main-set best checkpoint): worse than repvit-night (YCB 94.3,
+  measured 0.106/0.271); the pick was a poor checkpoint. Its last step was better on masks.
+- printed-best's last step; printed-best's steps 50k-60k averaged; printed-last; printed-last's
+  steps 50k-60k averaged: each turns away one to three photos that read today, a different one
+  each time (the reads flip on small mask changes; scoring the shipped model twice gives the same
+  result, so it is the models, not the harness). Averaging the two runs kept what both read.
+- Backbone round 2 (`training/backbone-trial.md`): no larger RepViT beats M0.9 by more than two
+  seeds of M0.9 differ. M0.9 stays.
+
+**Running overnight (2026-10-31/11-01):** the RTX 5070 trains `printed2-s7` then `printed2-s8`
+(`/Users/vidar/seekopp-night/gpu-round2.sh`): fine-tunes of Koppsax-26 with every printed scene
+(124000-163999), 60,000 steps each, `--data-on-host --max-synth 3000` beside the keyboard part.
+The MacBook Pro renders printed-cup scenes 164000-193999 (`~/seemugg/mug-from-photo/training/data/synth`,
+log `synth-164000.log`); fetch them into `training/data/synth` and append their `scenes.jsonl`
+lines once (as for 144000-163999, fetched 2026-10-31 23:15). The Pro goes back to the keyboard
+part in the morning.
+
+**Next:** average printed2-s7 and -s8 (and maybe Koppsax-26) and score the average under the ship
+rule; then Koppkik on RepViT with a tilt confidence and a not-a-cup output (the measured cups,
+the from-above calls and the 12 non-cups that pass are where the app loses most); the fit with a
+hidden base (IMG_8052).
+
+## Start here (2026-10-31, morning)
 
 **What is live:** the cut-out model Koppsax-5 (`app/models/cutout`, run v5-occlude,
 MobileNetV3-Small, 0.8 MB), the reading model reading-r1, and the reader with the loose-wall

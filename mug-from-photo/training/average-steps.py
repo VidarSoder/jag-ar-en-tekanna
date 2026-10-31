@@ -7,7 +7,12 @@ statistics belong to.
     mug-from-photo/training/.venv/bin/python mug-from-photo/training/average-steps.py v20-long \\
         --from 20000 [--to 30000] [--name v20-long-avg] [--photos 1024]
 
-Writes runs/<name>/model.pt and metrics.json (the run's own args, and which steps went in), so
+Runs that went on from the same model (a "model soup") average the same way, a kept step of each:
+
+    mug-from-photo/training/.venv/bin/python mug-from-photo/training/average-steps.py \\
+        --runs printed-best:60000 printed-last:60000 --name v26-printed
+
+Writes runs/<name>/model.pt and metrics.json (the (last) run's own args, and which steps went in), so
 export-js.py <name> --out <dir> takes it like any run.
 """
 
@@ -54,21 +59,28 @@ def photos(run_args, n):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("run")
-    ap.add_argument("--from", dest="first", type=int, required=True)
+    ap.add_argument("run", nargs="?")
+    ap.add_argument("--runs", nargs="+", default=[], help="run:step ... (steps/<step>.pt of each) in place of one run's steps")
+    ap.add_argument("--from", dest="first", type=int, default=0)
     ap.add_argument("--to", dest="last", type=int, default=10**9)
     ap.add_argument("--name")
     ap.add_argument("--photos", type=int, default=1024, help="training photos to measure the batch-norm statistics on")
     args = ap.parse_args()
-    src = HERE / "runs" / args.run
-    steps = sorted((p for p in (src / "steps").glob("*.pt") if args.first <= int(p.stem) <= args.last), key=lambda p: int(p.stem))
+    if args.runs:
+        pairs = [r.rsplit(":", 1) for r in args.runs]
+        steps = [HERE / "runs" / r / "steps" / f"{s}.pt" for r, s in pairs]
+        src, record = HERE / "runs" / pairs[-1][0], {"runs": [{"run": r, "step": int(s)} for r, s in pairs]}
+        name = args.name or "+".join(r for r, _ in pairs) + "-avg"
+    else:
+        src = HERE / "runs" / args.run
+        steps = sorted((p for p in (src / "steps").glob("*.pt") if args.first <= int(p.stem) <= args.last), key=lambda p: int(p.stem))
+        record, name = {"run": args.run, "steps": [int(p.stem) for p in steps]}, args.name or f"{args.run}-avg"
     if len(steps) < 2:
-        raise SystemExit(f"{len(steps)} kept steps in {args.first}-{args.last}: nothing to average")
+        raise SystemExit(f"{len(steps)} kept steps: nothing to average")
     run_args = json.loads((src / "metrics.json").read_text())["args"]
-    name = args.name or f"{args.run}-avg"
     out = HERE / "runs" / name
     out.mkdir(parents=True, exist_ok=True)
-    (out / "metrics.json").write_text(json.dumps({"args": run_args, "averaged": {"run": args.run, "steps": [int(p.stem) for p in steps]}}, indent=1))
+    (out / "metrics.json").write_text(json.dumps({"args": run_args, "averaged": record}, indent=1))
     torch.save(averaged(steps), out / "model.pt")
 
     dev = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
@@ -83,7 +95,7 @@ def main():
         for i in range(0, len(x), 32):
             net(x[i:i + 32].to(dev).float() / 255)
     torch.save({k: v.cpu() for k, v in net.state_dict().items()}, out / "model.pt")
-    print(f"runs/{name}/model.pt: the mean of {len(steps)} steps ({', '.join(p.stem for p in steps)}), "
+    print(f"runs/{name}/model.pt: the mean of {len(steps)} steps ({', '.join(f'{p.parent.parent.name}:{p.stem}' for p in steps)}), "
           f"batch norm measured on {len(x)} training photos")
 
 

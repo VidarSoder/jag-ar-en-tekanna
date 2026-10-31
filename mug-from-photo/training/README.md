@@ -114,18 +114,18 @@ training/
 │                          --occlude: things painted in front of the mug; --init: fine-tune a run; --resume: from its checkpoint
 │                          --keep-every <n>: also keep the weights every n steps (runs/<name>/steps/)
 │                          --read <weight>: also the reading, one model for both jobs (backbone-trial.md: not yet as good)
-├── average-steps.py       a run's kept steps averaged into one model, batch norm measured afresh -> runs/<name>-avg/
+├── average-steps.py       a run's kept steps (or a step of several runs, --runs) averaged into one model, batch norm measured afresh -> runs/<name>/
 ├── gpu-box/               training on an NVIDIA machine over ssh: setup, send the data, train and fetch (own README)
 ├── supervise.py           keeps any long run going (training, rendering, labelling): restarts it when it crashes, its log
 │                          stalls, or with --progress when its progress mark stops changing (a run that loops); the log's
 │                          last [supervise] line says done or giving up
 ├── predict-gold.py        a run's cut-outs of the gold photos, for eval/run-gold.mjs --cutout-dir
-├── describe-backbone.py   MobileNetV3-Small as torchvision describes it, against our cut-out model -> backbone.json
+├── describe-backbone.py   the shipped cut-out's backbone (RepViT-M0.9 or MobileNetV3-Small) as its maker describes it, against our model -> backbone.json
 ├── backbone.json          those numbers, for the Hur funkar det page
 ├── backbone-trial.md      newer encoders (model.py TIMM_BACKBONES) against MobileNetV3, on equal terms: protocol, results
 ├── score-cutout-sets.py   cut-out runs on every gold set read as the page reads (two passes), any backbone: mean IoU
 ├── overnight.sh           a night's work in order: more synthetic photos, reading r2, labels, cut-out v3, all scored
-├── export-js.py           a run -> app/models/cutout/ (layers as JSON, weights as float32) + a test reference; MobileNets and RepViT-M0.9
+├── export-js.py           a run -> app/models/cutout/ (layers as JSON, weights as float32, or float16 with --half) + a test reference; MobileNets and RepViT (M0.9 to M1.5)
 ├── make-sources-gallery.mjs  a local page of every source (photos per source and verdict, synthetic, backgrounds,
 │                          gold sets, examples, models) -> data/sources-gallery/; serve mug-from-photo/ on 8790
 │                          (launch config "mug-sources"), open /training/data/sources-gallery/

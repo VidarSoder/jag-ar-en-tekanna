@@ -9,7 +9,7 @@ check that the JavaScript gives the same answer as PyTorch.
 --cutout-model <dir>) and leaves the shipped model and the test's reference alone; the trial's
 own reference goes beside it (<dir>/reference.json).
 
-RepViT-M0.9 (backbone "repvit_m0_9", model.py TIMM_BACKBONES) is exported with its training-time
+RepViT (backbones "repvit_m0_9" to "repvit_m1_5", model.py TIMM_BACKBONES) is exported with its training-time
 branches folded (timm reparameterize_model): plain convolutions, GELU, a squeeze-excite with a
 sigmoid gate, and residual adds; its stem reads the photo itself (encoder.s4From).
 """
@@ -159,7 +159,7 @@ def main():
     net.eval()
     w = Writer()
     args = json.loads((HERE / "runs" / name / "metrics.json").read_text())["args"] if (HERE / "runs" / name / "metrics.json").exists() else {}
-    if args.get("backbone") == "repvit_m0_9":
+    if (args.get("backbone") or "").startswith("repvit_"):  # the larger ones are the same blocks, wider and deeper
         from timm.utils.model import reparameterize_model
         net = reparameterize_model(net)
         encoder = stage_repvit(net, w)

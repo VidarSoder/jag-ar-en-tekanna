@@ -105,25 +105,55 @@ the tilt on real photos too (the fit's tilt on photos it reads well, as a label)
   (GELU, sigmoid squeeze-excite, the stem on the photo), JavaScript and WebGPU giving PyTorch's
   answer. The long run (`repvit-night`, 300,000 steps) beats the live model through the whole app
   but does not yet pass the ship rule: `docs/handoff.md` "Start here" has the numbers and the plan.
-- **Round 2** (after the printed-cup fine-tune of `repvit-night`): RepViT-M1.0, M1.1 and M1.5 with
-  the round-1 recipe, plus M0.9 again with another `--seed`, so the gap between two runs of the same
-  backbone is known before a point or so is read as a win. Each is our whole cut-out model as
-  `CutoutNet` builds it (taps up to stride 16, so the backbone's last stage is not in it), measured
-  2026-10-31 on the M3 (one CPU thread, 256 px, folded; the Mac was busy, so only the ratios count):
+- **Round 2** is done (below): no larger RepViT beats M0.9 by more than two runs of M0.9 differ.
 
-  | backbone | parameters | float16 | CPU time vs M0.9 | page export |
-  |---|---|---|---|---|
-  | RepViT-M0.9 | 2.65 M | 5.3 MB | 1x | done |
-  | RepViT-M1.0 | 3.58 M | 7.2 MB | ~1.4x | same blocks |
-  | RepViT-M1.1 | 4.09 M | 8.2 MB | ~1.5x | same blocks |
-  | RepViT-M1.5 | 7.66 M | 15.3 MB | ~1.8x | same blocks |
-  | RepViT-M2.3 | 16.6 M | 33 MB | ~4x | same blocks; too large for a phone page |
-  | MobileOne-S2 | 4.55 M | 9.1 MB | ~1.2x | close to S1's |
-  | FastViT-T8 | 1.20 M | 2.4 MB | ~2.3x | new (large-kernel blocks) |
-  | FastViT-T12 | 2.90 M | 5.8 MB | ~3.5x | new |
-  | EfficientViT-B1 | 0.89 M | 1.8 MB | ~1.1x | new (linear attention) |
-  | MobileNetV4-Conv-Medium | 7.24 M | 14.5 MB | ~2.2x | new |
+## Round 2 (2026-10-31)
 
-  FastViT and M2.3 are left out: FastViT is slower than RepViT here for its size and needs export
-  work, and M2.3's download is too large. Add the names to `model.py` `TIMM_BACKBONES` first
-  (`repvit_m1_0.dist_450e_in1k` and so on).
+RepViT-M1.0, M1.1 and M1.5 with the round-1 recipe (seed 7), plus M0.9 again with `--seed 8`, so
+the gap between two runs of the same backbone is known. Each on its own rented RTX 5060 Ti; two
+first machines were turned away for uploads under 8 MB/s and replaced. The runs took 55-75 minutes.
+
+Each is our whole cut-out model as `CutoutNet` builds it (taps up to stride 16, so the backbone's
+last stage is not in it), measured on the M3 (one CPU thread, 256 px, folded; the Mac was busy, so
+only the ratios count). FastViT and M2.3 were left out: FastViT is slower than RepViT here for its
+size and needs export work, and M2.3 (33 MB) is too large for a phone page.
+
+| backbone | parameters | float16 | CPU time vs M0.9 |
+|---|---|---|---|
+| RepViT-M0.9 | 2.65 M | 5.3 MB | 1x |
+| RepViT-M1.0 | 3.58 M | 7.2 MB | ~1.4x |
+| RepViT-M1.1 | 4.09 M | 8.2 MB | ~1.5x |
+| RepViT-M1.5 | 7.66 M | 15.3 MB | ~1.8x |
+| RepViT-M2.3 | 16.6 M | 33 MB | ~4x |
+| MobileOne-S2 | 4.55 M | 9.1 MB | ~1.2x |
+| FastViT-T8 | 1.20 M | 2.4 MB | ~2.3x |
+| FastViT-T12 | 2.90 M | 5.8 MB | ~3.5x |
+| EfficientViT-B1 | 0.89 M | 1.8 MB | ~1.1x |
+| MobileNetV4-Conv-Medium | 7.24 M | 14.5 MB | ~2.2x |
+
+`score-cutout-sets.py`, as round 1 (mean mask IoU %, photos under 80 % in brackets; `--last` in the
+second row of each):
+
+| backbone | main | wide | extra | YCB | band | handle outline |
+|---|---|---|---|---|---|---|
+| RepViT-M0.9, seed 7 (round 1) | 97.3 | 91.0 (4) | 83.4 (5) | 98.7 | 96.2 | 97.1 |
+|   last | 97.3 | 91.3 (4) | 83.1 (5) | 98.9 | 96.1 | |
+| RepViT-M0.9, seed 8 | 97.1 | 89.7 (3) | 87.1 (4) | 98.5 | 96.0 | 96.6 |
+|   last | 97.1 | 90.2 (3) | 87.3 (4) | 98.0 (1) | 95.8 | |
+| RepViT-M1.0 | 97.1 | 89.9 (4) | 81.2 (5) | 96.7 (1) | 95.9 | 96.8 |
+|   last | 96.9 | 90.8 (3) | 81.6 (5) | 97.4 (1) | 95.0 | |
+| RepViT-M1.1 | 97.1 | 90.6 (3) | 86.6 (4) | 98.7 | 96.2 | 97.3 |
+|   last | 97.0 | 90.8 (3) | 86.6 (4) | 98.8 | 95.9 | |
+| RepViT-M1.5 | 96.9 | 92.1 (3) | 83.0 (5) | 98.6 | 95.4 | 97.4 |
+|   last | 96.9 | 92.2 (3) | 83.0 (5) | 98.6 | 95.1 | |
+
+**M0.9 stays.** Two runs of M0.9 that differ only in the seed are 1.3 points apart on wide and
+3.7 on extra, so the noise on those sets is several points. No larger RepViT is ahead of both
+M0.9 runs on more than one set. M1.5 leads wide by 1.1 points but is last on main and band. M1.0
+is behind on extra and YCB. M1.1 lies between the two M0.9 runs everywhere. Each larger one costs
+1.4-1.8x the time and 1.4-2.9x the download. Bigger models are not where the next points are: the
+data and the reading are.
+
+The exporter now takes every RepViT size (`export-js.py`, the same blocks wider and deeper):
+M1.1 at float16 is 8.2 MB and gives PyTorch's answer in JavaScript (largest logit difference
+0.022, no pixel changes side).
