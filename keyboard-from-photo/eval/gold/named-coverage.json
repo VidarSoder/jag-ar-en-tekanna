@@ -122,7 +122,7 @@
    "references": [
     {
      "id": "wooting-60he-black-mat",
-     "iou": 0.9264
+     "iou": 0.9575
     }
    ]
   },
@@ -141,7 +141,13 @@
    "gold": [
     "asus-rog-azoth-75-grey"
    ],
-   "note": "Photo found 2026-10-31 (openly licensed, see gold.json)."
+   "note": "Photo found 2026-10-31 (openly licensed, see gold.json).",
+   "references": [
+    {
+     "id": "asus-rog-azoth-75-grey",
+     "iou": 0.9423
+    }
+   ]
   },
   {
    "tier": "1",
@@ -224,7 +230,7 @@
    "references": [
     {
      "id": "ducky-shine-3-yellow-desk",
-     "iou": 0.7053
+     "iou": 0.9823
     }
    ]
   },
@@ -416,7 +422,13 @@
    "gold": [
     "keychron-k3-v2-white"
    ],
-   "note": "Photo found 2026-10-31 (openly licensed, see gold.json)."
+   "note": "Photo found 2026-10-31 (openly licensed, see gold.json).",
+   "references": [
+    {
+     "id": "keychron-k3-v2-white",
+     "iou": 0.9605
+    }
+   ]
   },
   {
    "tier": "2",
@@ -460,7 +472,11 @@
    "references": [
     {
      "id": "tofu65-silver-white-caps",
-     "iou": 0.9226
+     "iou": 0.9867
+    },
+    {
+     "id": "tofu65-black-white-alphas",
+     "iou": 0.9877
     }
    ]
   },
@@ -577,7 +593,13 @@
    "gold": [
     "steelseries-apex-pro-wrist-rest"
    ],
-   "note": "Photo found 2026-10-31 (openly licensed, see gold.json)."
+   "note": "Photo found 2026-10-31 (openly licensed, see gold.json).",
+   "references": [
+    {
+     "id": "steelseries-apex-pro-wrist-rest",
+     "iou": 0.9905
+    }
+   ]
   },
   {
    "tier": "2",
@@ -586,7 +608,13 @@
    "gold": [
     "asus-rog-strix-scope-ii-96-expo"
    ],
-   "note": "Photo found 2026-10-31 (openly licensed, see gold.json)."
+   "note": "Photo found 2026-10-31 (openly licensed, see gold.json).",
+   "references": [
+    {
+     "id": "asus-rog-strix-scope-ii-96-expo",
+     "iou": 0.9894
+    }
+   ]
   },
   {
    "tier": "2",
@@ -602,6 +630,12 @@
    "status": "gold",
    "gold": [
     "corne-split-oled-wood"
+   ],
+   "references": [
+    {
+     "id": "corne-split-oled-wood",
+     "iou": 0.9327
+    }
    ]
   },
   {
@@ -651,7 +685,13 @@
    "gold": [
     "ergodox-wood"
    ],
-   "note": "in the study, not in goal.md's lists"
+   "note": "in the study, not in goal.md's lists",
+   "references": [
+    {
+     "id": "ergodox-wood",
+     "iou": 0.9454
+    }
+   ]
   },
   {
    "tier": "apple",
@@ -660,7 +700,13 @@
    "gold": [
     "apple-ii-1977-chm"
    ],
-   "note": "Photo found 2026-10-31 (openly licensed, see gold.json)."
+   "note": "Photo found 2026-10-31 (openly licensed, see gold.json).",
+   "references": [
+    {
+     "id": "apple-ii-1977-chm",
+     "iou": 0.9592
+    }
+   ]
   },
   {
    "tier": "apple",
@@ -672,7 +718,7 @@
    "references": [
     {
      "id": "apple-ii-plus-bilby",
-     "iou": 0.8952
+     "iou": 0.9221
     }
    ]
   },
@@ -687,7 +733,7 @@
    "references": [
     {
      "id": "apple-iie-bilby",
-     "iou": 0.8539
+     "iou": 0.9154
     }
    ]
   },
@@ -702,7 +748,7 @@
    "references": [
     {
      "id": "apple-iic-plus-top",
-     "iou": 0.9778
+     "iou": 0.9777
     }
    ]
   },
@@ -783,6 +829,12 @@
    "status": "gold",
    "gold": [
     "apple-adjustable-keyboard"
+   ],
+   "references": [
+    {
+     "id": "apple-adjustable-keyboard",
+     "iou": 0.9573
+    }
    ]
   },
   {
@@ -919,7 +971,7 @@
    "references": [
     {
      "id": "lisa-2-museum",
-     "iou": 0.9029
+     "iou": 0.9385
     }
    ]
   },
@@ -947,7 +999,17 @@
     "ibook-g4-12-white",
     "ibook-g3-clamshell-blue"
    ],
-   "note": "Photo found 2026-10-31 (openly licensed, see gold.json)."
+   "note": "Photo found 2026-10-31 (openly licensed, see gold.json).",
+   "references": [
+    {
+     "id": "ibook-g4-12-white",
+     "iou": 0.9905
+    },
+    {
+     "id": "ibook-g3-clamshell-blue",
+     "iou": 0.9548
+    }
+   ]
   },
   {
    "tier": "apple",
