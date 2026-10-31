@@ -4,9 +4,9 @@
 
 import { readMug } from "../reading/read-mug.js";
 import { MIN_CUTOUT_FOR_OWN, cutoutShare, preferNearMiss, readPhoto, readWithCutoutAsync } from "../reading/photo-reader.js";
-import { createCutoutNet, cutOutPartsAsync, modelWeights } from "../reading/cutout-net.js";
+import { createCutoutNet, cutOutParts, cutOutPartsAsync, modelWeights } from "../reading/cutout-net.js";
 import { createCutoutGpu, createReadingGpu } from "../reading/cutout-gpu.js";
-import { readingInput, readingResult, readingWeights } from "../reading/reading-net.js";
+import { createReadingNet, readingInput, readingResult, readingWeights } from "../reading/reading-net.js";
 import { buildMesh } from "../building/mesh.js";
 import { buildSolid } from "../building/solid.js";
 import { to3mf, toStl } from "../building/export.js";
@@ -48,22 +48,29 @@ const cutoutNet = (async () => {
   }
 })();
 
-// The learned reading model (models/reading, training/export-reading.py), on the GPU only:
-// its tilt is the fit's starting point. Loaded after the cut-out model; until then, and
-// without WebGPU, the fit searches every tilt as before.
-let readingNet = null, readingGraph = null;
-cutoutNet.then(async () => {
-  if (!gpuNet) return;
+// The learned reading model (models/reading, training/export-reading.py): its tilt is the
+// fit's starting point. On the GPU where there is one, otherwise in JavaScript (~55 ms on the
+// M3; without it the fit searches every tilt and reads fewer hard cups: wide 75 % against
+// 83 %). Loaded after the cut-out model; until then the fit searches every tilt as before.
+let readingNet = null, readingJs = null, readingGraph = null;
+cutoutNet.then(async (net) => {
+  if (!net) return; // no cut-out, so no mask to read
   try {
     const base = new URL("models/reading/", self.name);
     const [graph, bin] = await Promise.all([fetch(modelFile(base, "model.json")).then((r) => r.json()), fetch(modelFile(base, "model.bin")).then((r) => r.arrayBuffer())]);
+    const weights = readingWeights(graph, bin);
     readingGraph = graph;
     readingRun = graph.run ?? null;
-    readingNet = await createReadingGpu(graph, readingWeights(graph, bin));
-    await readingNet?.run(new Float32Array(4 * graph.input * graph.input)); // compile now, unseen
+    const js = createReadingNet(graph, weights);
+    readingJs = { run: async (x) => js.run(x) };
+    if (gpuNet) {
+      readingNet = await createReadingGpu(graph, weights);
+      await readingNet?.run(new Float32Array(4 * graph.input * graph.input)); // compile now, unseen
+    }
+    readingNet ??= readingJs;
   } catch (err) {
-    console.warn("reading model unavailable, the fit searches every tilt", err);
-    readingNet = null;
+    console.warn("reading model on the GPU unavailable, using JavaScript", err);
+    readingNet = readingJs;
   }
 });
 
@@ -122,18 +129,26 @@ onmessage = async ({ data: job }) => {
     } else if (job.type === "read") {
       const { work, camera: said } = photos.get(job.photo), net = await cutoutNet;
       const camera = READ_WITH_CAMERA ? said : null;
-      // The cut-out on the GPU when there is one; if that fails, JavaScript from then on.
-      let mask = null, handle = null, opening = null, cutMs = 0;
+      // The cut-out on the GPU when there is one; if that fails, JavaScript from then on. Either
+      // way it is made here, before the reading, so the learned tilt and the fit pool get it.
+      let mask = null, handle = null, opening = null, cutMs = 0, cutBackend = "javascript";
       if (gpuNet?.lost) gpuNet = null;
       if (gpuNet) {
         const started = performance.now();
-        try { ({ mask, handle, opening } = await cutOutPartsAsync(gpuNet, work)); cutMs = performance.now() - started; } catch (err) { console.warn("WebGPU cut-out failed, using JavaScript", err); gpuNet = null; }
+        try { ({ mask, handle, opening } = await cutOutPartsAsync(gpuNet, work)); cutMs = performance.now() - started; cutBackend = "webgpu"; } catch (err) { console.warn("WebGPU cut-out failed, using JavaScript", err); gpuNet = null; }
+      }
+      if (!mask && net) {
+        progress("read")(0.02);
+        const started = performance.now();
+        ({ mask, handle, opening } = cutOutParts(net, work));
+        cutMs = performance.now() - started;
       }
       // The learned tilt for the fit, from the photo and its cut-out, when the model is there.
       let hint = null, hintMs = 0;
-      if (mask && readingNet && !readingNet.lost) {
+      if (readingNet?.lost) readingNet = readingJs;
+      if (mask && readingNet) {
         const started = performance.now();
-        try { hint = readingResult(readingGraph, await readingNet.run(readingInput(readingGraph.input, work, mask)), work); hintMs = performance.now() - started; } catch (err) { console.warn("reading model failed", err); readingNet = null; }
+        try { hint = readingResult(readingGraph, await readingNet.run(readingInput(readingGraph.input, work, mask)), work); hintMs = performance.now() - started; } catch (err) { console.warn("reading model failed", err); readingNet = readingNet === readingJs ? null : readingJs; }
       }
       // With the model's cut-out and a fit pool, the fits run side by side; otherwise as before.
       let reading = null;
@@ -153,7 +168,7 @@ onmessage = async ({ data: job }) => {
       if (said) reading.camera35 = Math.round(said.focal * 43.27); // the lens, when the photo says it (for the error report)
       if (said?.pitch != null) reading.cameraPitch = Math.round((said.pitch * 1800) / Math.PI) / 10; // the phone's own tilt (iPhone)
       if (mask) reading.cutShare = cutoutShare(mask, work.width, work.height);
-      reading.cutBackend = mask ? "webgpu" : "javascript";
+      reading.cutBackend = cutBackend;
       console.info(`cut-out: ${reading.cutBackend}, ${Math.round(reading.cutMs ?? 0)} ms`);
       send({ type: "read", reading }, reading.mask ? [reading.mask.buffer] : []);
     } else if (job.type === "print-photo") {

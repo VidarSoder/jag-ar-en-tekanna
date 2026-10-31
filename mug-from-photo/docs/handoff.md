@@ -52,8 +52,31 @@ generator in `/Users/vidar/seekopp-night/compare/make-site.py`). The averaged ve
    changes side); `tests/cutout-net.test.mjs` allows 0.05 for float16, so raise that bound (or
    ship float32, 10.6 MB) with that reason. Then Lighthouse once (CLS 0), commit, push.
 5. **Then:** Koppkik (the reading model) on RepViT (the measured cups and tilts are where the
-   app now loses most); the teapot (a reader gate on a spout or a lidded top); RepViT-M1.0/1.1
-   and FastViT-T8 on equal terms (`training/backbone-trial.md`).
+   app now loses most); the teapot (a reader gate on a spout or a lidded top); backbone round 2
+   on equal terms (`training/backbone-trial.md`, "Round 2"): RepViT-M1.0, M1.1, M1.5 and a second
+   seed of M0.9, on rented vast.ai cards (owner's call 2026-10-31: after the fine-tune, not before).
+   **What a new Koppkik can win** (checked 2026-10-31: repvit-night through the app with and
+   without the learned tilt, `run-gold.mjs --app` vs `--app --learned`): the learned tilt saves 5
+   photos the fit's own search turns away (brass-lug-handle, spur-handle-footed, squat-teacup,
+   extra-cup-of-coffee-11, extra-espresso-cup-8; wide 75.4 -> 82.7, extra 61.5 -> 67.7). But its
+   "from above" call (tilt over 65°) turns away 2 cups the fit reads (top-down-sun 96.0 %,
+   extra-tea-cup-10 86.9 %); the same call rightly refuses 4 refusal-set photos and YCB's 3 top
+   views, so it needs a confidence, not a higher bar: nothing today tells them apart (learned
+   tilt 71-74° for the two cups, 69-78° for the top views and bowls; the free fit reads all of
+   them as cups at 7-52°, under 1.4 % error). The worker now runs the reading model in
+   JavaScript when there is no WebGPU (~55 ms on the M3), with the JavaScript cut-out made first,
+   so phones without WebGPU get the learned tilt and the fit pool too. The two gate misses (extra-tea-cup-3,
+   extra-porcelain-cup-3) and the wrong shapes (extra-cup-of-coffee-7, -white-background-7,
+   teal-tulip-cafe) fail with either start: not a tilt problem. The 12 non-cups that get through
+   (2 teapots, a bowl, a vase, 4 jugs, 3 jars, a cocktail shaker) all fit as cups: only a learned
+   cup check refuses them.
+
+**Shared machines, agreed with the keyboard part on 2026-10-31** (its side is in
+`keyboard-from-photo/docs/handoff.md`, "Pick up here"): the M3's GPU is the cup's from about 10:45
+(the keyboard's photo masking ends then), so step 1's render goes there; the MacBook Pro is the
+keyboard's for a 512 px re-render (3-4 hours); the RTX 5070 is the keyboard's for r5-synth and r5
+and the cup's again from about 16:00, for step 2. Message the keyboard session before using a
+machine outside these times.
 
 **Speed on the web** (M3, WebGPU): photo to 3D about 1.1-1.3 s with the live model, 1.5-1.8 s
 with RepViT (the cut-out's two passes 190-400 ms against 50-230 ms; most of the time is the

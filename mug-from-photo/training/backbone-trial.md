@@ -105,4 +105,25 @@ the tilt on real photos too (the fit's tilt on photos it reads well, as a label)
   (GELU, sigmoid squeeze-excite, the stem on the photo), JavaScript and WebGPU giving PyTorch's
   answer. The long run (`repvit-night`, 300,000 steps) beats the live model through the whole app
   but does not yet pass the ship rule: `docs/handoff.md` "Start here" has the numbers and the plan.
-- **Round 2:** RepViT's larger sizes (M1.0, M1.1) and FastViT-T8 on equal terms, if the page can afford them.
+- **Round 2** (after the printed-cup fine-tune of `repvit-night`): RepViT-M1.0, M1.1 and M1.5 with
+  the round-1 recipe, plus M0.9 again with another `--seed`, so the gap between two runs of the same
+  backbone is known before a point or so is read as a win. Each is our whole cut-out model as
+  `CutoutNet` builds it (taps up to stride 16, so the backbone's last stage is not in it), measured
+  2026-10-31 on the M3 (one CPU thread, 256 px, folded; the Mac was busy, so only the ratios count):
+
+  | backbone | parameters | float16 | CPU time vs M0.9 | page export |
+  |---|---|---|---|---|
+  | RepViT-M0.9 | 2.65 M | 5.3 MB | 1x | done |
+  | RepViT-M1.0 | 3.58 M | 7.2 MB | ~1.4x | same blocks |
+  | RepViT-M1.1 | 4.09 M | 8.2 MB | ~1.5x | same blocks |
+  | RepViT-M1.5 | 7.66 M | 15.3 MB | ~1.8x | same blocks |
+  | RepViT-M2.3 | 16.6 M | 33 MB | ~4x | same blocks; too large for a phone page |
+  | MobileOne-S2 | 4.55 M | 9.1 MB | ~1.2x | close to S1's |
+  | FastViT-T8 | 1.20 M | 2.4 MB | ~2.3x | new (large-kernel blocks) |
+  | FastViT-T12 | 2.90 M | 5.8 MB | ~3.5x | new |
+  | EfficientViT-B1 | 0.89 M | 1.8 MB | ~1.1x | new (linear attention) |
+  | MobileNetV4-Conv-Medium | 7.24 M | 14.5 MB | ~2.2x | new |
+
+  FastViT and M2.3 are left out: FastViT is slower than RepViT here for its size and needs export
+  work, and M2.3's download is too large. Add the names to `model.py` `TIMM_BACKBONES` first
+  (`repvit_m1_0.dist_450e_in1k` and so on).
