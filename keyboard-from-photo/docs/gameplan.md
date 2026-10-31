@@ -12,7 +12,7 @@ steps and seed; scored on gold), written up here with its numbers. Everything el
 
 | | pass 1, the finder | pass 2, the key reader |
 |---|---|---|
-| sees | the whole photo, 512 px | the board straightened from pass 1's corners, 1536 px long side, each key's crop (~96 px) |
+| sees | the whole photo, 512 px (~19 px a key) | the board cut from the **full-resolution** photo by pass 1's corners and straightened, 1536 px long side (~70 px a key), each key's crop ~96 px; 2048 px and 128 px crops tried on equal terms (legends per key on the references), the smallest that reaches the target kept |
 | network | RepViT-M1.1 + our decoder and heads (`training/reader/model.py`), ImageNet start | a small RepViT (M0.9 or M1.1, by trial) on key crops, batched: one call per board |
 | reads | mask, the case top's corners, layout ref, size, standard, build, colours | per key: legend (main, shift, AltGr, front), cap colour, state (complete, cap or switch missing), marks, swapped cap, knob |
 | moves here from pass 1 | | **language** and **cap profile**: at 512 px they are a few pixels (Å Ä Ö, ISO Enter; a cap's side), so pass 1 reads them 69 % and 34 % right even on renders. Pass 1 keeps its guess as a prior; pass 2 decides |
