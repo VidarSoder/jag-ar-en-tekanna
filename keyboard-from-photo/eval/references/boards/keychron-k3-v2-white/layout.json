@@ -1,5 +1,5 @@
 {
- "about": "Read off the photo by Claude, 2026-10-31: a Keychron K3 (version 2), the ultra-slim 75 % with 84 low-profile keys, ANSI, seen low from the front (about 60 degrees off vertical) on white. Light grey alphas and number row, dark grey modifiers, F-row and right column, orange-red Esc and light key. The top row runs flush over the number row as 16 one-unit keys (esc, F1-F12 with Keychron's Mac media icons above the F-number, a screenshot key, del, the light key); a column of page up, page down, home, end at the right; the bottom row control, the Windows mark, alt (1.25 u each), a 6.25 u space bar with a printed line, then 1 u alt, fn, control and the arrows (‹ ˅ ›, ˄ above). The number keys print the unshifted and the shifted sign side by side (1 !, 2 @ ...; drawn with the stack arrangement), with Bluetooth marks under 1, 2, 3; lowercase names on the modifiers. This board wears the Windows caps on the left (control, ⊞, alt), not the Mac ones. The F-row icons are small at this distance and read as Keychron's usual set (as on keychron-k2-top), not each one sharply. Low-profile caps drawn with the approximate low-uniform shape.",
+ "about": "Read off the photo by Claude, 2026-10-31: a Keychron K3 (version 2), the ultra-slim 75 % with 84 low-profile keys, ANSI, seen low from the front (about 60 degrees off vertical) on white. Light grey alphas and number row, dark grey modifiers, F-row and right column, orange-red Esc and light key. The top row runs flush over the number row as 16 one-unit keys (esc, F1-F12 with Keychron's Mac media icons above the F-number, a screenshot key, del, the light key); a column of page up, page down, home, end at the right; the bottom row control, the Windows mark, alt (1.25 u each), a 6.25 u space bar with a printed line, then 1 u alt, fn, control and the arrows (‹ ˅ ›, ˄ above). The number keys print the unshifted and the shifted sign side by side (1 !, 2 @ ...; drawn with the stack arrangement), with Bluetooth marks under 1, 2, 3; lowercase names on the modifiers. This board wears the Windows caps on the left (control, ⊞, alt), not the Mac ones. The F-row icons are small at this distance and read as Keychron's usual set (as on keychron-k2-top), not each one sharply. Low-profile caps drawn with the approximate low-uniform shape. The photo is too steep for the outline: the key plane is placed by five key-top centres marked by eye (anchors: Esc, the light key, left control, down, right), then the seam fit. Cap colours: The darker modifiers (`, Tab, Caps Lock, both Shifts, Ctrl, Win, both Alts, Fn, right Ctrl, Backspace, \\, Enter, the right column, PrtSc, Del) read by eye on a contrast-stretched crop, 2026-11-01; F-row, arrows, alphas and space are the lighter grey. Their colour is the sampled dark caps' median (#434447) brightened as the alphas' by-eye colour is against theirs (#606262 -> #707276): #4e4f55. layout.json describe.colours.keys.",
  "corners": [
   [
    205.4,
@@ -19,8 +19,65 @@
   ]
  ],
  "boardU": [
-  16.06,
-  6.09
+  16.0,
+  6.0
+ ],
+ "anchors": [
+  {
+   "u": [
+    0.5,
+    0.5
+   ],
+   "px": [
+    248,
+    458
+   ],
+   "key": "Esc"
+  },
+  {
+   "u": [
+    15.5,
+    0.5
+   ],
+   "px": [
+    1658,
+    407
+   ],
+   "key": "Light"
+  },
+  {
+   "u": [
+    0.625,
+    5.5
+   ],
+   "px": [
+    130,
+    820
+   ],
+   "key": "Ctrl"
+  },
+  {
+   "u": [
+    14.5,
+    5.5
+   ],
+   "px": [
+    1688,
+    778
+   ],
+   "key": "Down"
+  },
+  {
+   "u": [
+    15.5,
+    5.5
+   ],
+   "px": [
+    1807,
+    775
+   ],
+   "key": "Right"
+  }
  ],
  "blocks": {
   "main": [
@@ -29,12 +86,10 @@
   ]
  },
  "guess": [
-  104,
-  2,
-  2
+  100,
+  30,
+  30
  ],
- "yScaleRange": 0.2,
- "perspective": true,
  "profile": "low-uniform",
  "rows": [
   [
@@ -479,14 +534,36 @@
   "colours": {
    "case": "#1e1f22",
    "cap": "#707276",
-   "legend": "#ececec"
+   "legend": "#ececec",
+   "keys": {
+    "`": "#4e4f55",
+    "Tab": "#4e4f55",
+    "Caps Lock": "#4e4f55",
+    "Shift": "#4e4f55",
+    "Ctrl": "#4e4f55",
+    "Win": "#4e4f55",
+    "Alt": "#4e4f55",
+    "Right Alt": "#4e4f55",
+    "Fn": "#4e4f55",
+    "Right Ctrl": "#4e4f55",
+    "Backspace": "#4e4f55",
+    "\\": "#4e4f55",
+    "Enter": "#4e4f55",
+    "Right Shift": "#4e4f55",
+    "Page Up": "#4e4f55",
+    "Page Down": "#4e4f55",
+    "Home": "#4e4f55",
+    "End": "#4e4f55",
+    "PrtSc": "#4e4f55",
+    "Del": "#4e4f55"
+   }
   },
   "internals": {
-   "mechanism": "unknown",
+   "mechanism": "gateron-low-profile",
    "resolution": {
     "step": "cues",
-    "build": "mx-plate-pcb",
-    "note": "Low-profile mechanical switches (their housings show under the bottom row) on a plate over a PCB: the MX build is the nearest the builder draws (assumed; the builder has no low-profile switch)."
+    "build": "choc-v1-plate-pcb",
+    "note": "The K3 V2 ships with Gateron low-profile switches (mechanical or optical; which one is not visible): drawn with the low-profile plate-and-PCB build, the one that fits under its 8 to 15 mm case (the MX build stood below the case's bottom)."
    }
   },
   "frontHeightMm": 11.0,
@@ -497,7 +574,9 @@
    306,
    116
   ],
-  "fitHeights": true,
+  "fitHeights": "front",
+  "caseCentred": true,
+  "cornersInCamera": true,
   "form": {
    "size": "75",
    "arrangement": "row-stagger",
@@ -566,14 +645,14 @@
     "source": "spec",
     "confidence": 0.5,
     "by": "claude",
-    "note": "catalog/boards.json keychron-k3-k1: 306 x 116 mm for every K3 generation it lists (Max, Pro, Version 3); the V2 itself is not in the entry and is taken as the same case.",
+    "note": "catalog/boards.json keychron-k3-k1: 306 x 116 mm for every K3 generation it lists (Max, Pro, Version 3); the V2 itself is not in the entry and is taken as the same case. Centred on the key grid (caseCentred): a free placement pushed the case 8.7 mm behind the front keys.",
     "ref": "catalog/boards.json keychron-k3-k1"
    },
    "/case/heightMm": {
-    "source": "measured",
+    "source": "spec",
     "confidence": 0.4,
     "by": "claude",
-    "note": "Fitted to the gold silhouette through the camera, started from the K3 Max's sourced heights without caps (11 / 15 mm; the Version 3: 9 / 14 mm, catalog/boards.json keychron-k3-k1)."
+    "note": "The back held at the K3 Max's sourced 15 mm without caps (catalog/boards.json keychron-k3-k1; the Version 3: 14 mm; the V2 is not in the entry); the front fitted to the gold silhouette through the camera (fitHeights front)."
    },
    "/case/keySinkMm": {
     "source": "inferred",

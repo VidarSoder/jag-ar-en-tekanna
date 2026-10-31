@@ -35,6 +35,8 @@ and scored against the gold mask, so a reference is only gold when it lands on i
    screens; keyboard/1 `features`) goes into the description as it is.
    Where something else hides the board (a wrist rest over the front face), the gold entry's
    `ignore` boxes are left out of the IoU on both sides, and drawn pale in compare.jpg.
+   `describe.colours.keys` ({label: colour}) gives single caps their colour read by eye, where
+   sampling cannot part two close shades (modifiers a step darker than the alphas).
 4. **Bodies: split halves, outlines, keyless parts** (layout.json `bodies`; the builder's
    keyboard/1 `bodies[]`, `placement`, `shell.outlineMm`, `shell.heightMm`).
    - *Split boards* (two or more bodies with `rows`, e.g. corne-split-oled-wood, ergodox-wood):

@@ -381,7 +381,11 @@
   "colours": {
    "case": "#1f1f21",
    "cap": "#2a2a2c",
-   "legend": "#e0e0e0"
+   "legend": "#e0e0e0",
+   "accents": {
+    "#aba29b": "#2a2a2c",
+    "#d9d1c1": "#2a2a2c"
+   }
   },
   "internals": {
    "mechanism": "unknown",
@@ -398,14 +402,14 @@
    "name": "Lekker L60"
   },
   "frontHeightMm": 17.0,
-  "backHeightMm": 29.0,
+  "backHeightMm": 24.0,
   "cornerRadiusMm": 4.0,
-  "keySinkMm": 0.0,
+  "keySinkMm": -5.0,
   "caseSizeMm": [
    302,
    116
   ],
-  "fitHeights": false,
+  "fitHeights": "front",
   "form": {
    "size": "60",
    "arrangement": "row-stagger",
@@ -475,13 +479,13 @@
     "source": "spec",
     "confidence": 0.3,
     "by": "claude",
-    "note": "catalog/boards.json wooting-60he: 38 mm overall (taken as with caps) and a 6 degree tilt. The back is 38 mm less the caps' rise over the rim (a 9 mm cap, sink 0): 29 mm; the front is that less 116 mm x tan 6 degrees: 17 mm. Kept, not fitted: the silhouette fit drove both heights to the 4 mm floor and the border in front to 16 mm (it trades the front side for depth), which is unphysical under Hall-effect switches."
+    "note": "catalog/boards.json wooting-60he gives only 38 mm overall (whether with caps is not stated; taken as with caps) and a 6 degree tilt; no front or back height. The back is 38 mm less the keys' rise over the rim (a 9 mm cap on a switch standing 5 mm clear of it): 24 mm, held. The front is fitted to the gold silhouette through the camera (fitHeights front); fitting both drove them to the 4 mm floor, unphysical."
    },
    "/case/keySinkMm": {
     "source": "inferred",
     "confidence": 0.4,
     "by": "claude",
-    "note": "The rim stands about level with the caps' lower edges (by eye)."
+    "note": "The caps' skirts stand wholly above the rim and the plate lies a little below it (by eye): the switch stands about 5 mm clear of the rim."
    },
    "/internals": {
     "source": "spec",

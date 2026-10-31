@@ -1,5 +1,5 @@
 {
- "about": "Read off the photo by Claude, 2026-10-31: an ASUS ROG Azoth (75 %, 81 keys, ANSI, US legends with Mac signs on the modifiers) straight from above in its silver aluminium case on light grey. Light grey alphas, number row, F1-F4, F9-F12 and space bar; mid grey Esc, F5-F8, `, Backspace, Tab, Caps, Enter, both Shifts, the bottom-row modifiers, the right column and the arrows; dark grey legends in ROG's angular type. The F-row runs as 13 one-unit keys without gaps, 0.25 u above the number row, the OLED panel right of F12 (a decal) and the knob on the case's right side (it stands out past the case; not drawn). Number keys: the digit large at the top, its shifted sign below (drawn with the numpad arrangement; `extra` repeats the shift sign), and front-printed I, II, III, IV, V on 1-5 and Default on 6; ` ~, - _, = +, [ {, ] }, \\ |, ; :, ' \", , <, . >, / ? side by side (drawn stacked); Tab ↹ with PC/Mac on its front, P with PrtSc on its front, F12 with the ROG eye on its front (left out); Ctrl, the Windows mark over ⌥, Alt over ⌘, a line on the space bar, Alt over ⌘, Fn, Ctrl; arrows ˄ ‹ ˅ ›. The right column (Del, PgUp, PgDn) stands 0.25 u apart at 15.25 u; its top key's cap is off and shows a clear-housed switch (state cap-missing; its legend is not seen). The arrows sit in their own pocket of the case, a little lower than the rows: up at 14.25 u, the bottom three from 13.25 u.",
+ "about": "Read off the photo by Claude, 2026-10-31: an ASUS ROG Azoth (75 %, 81 keys, ANSI, US legends with Mac signs on the modifiers) straight from above in its silver aluminium case on light grey. Light grey alphas, number row, F1-F4, F9-F12 and space bar; mid grey Esc, F5-F8, `, Backspace, Tab, Caps, Enter, both Shifts, the bottom-row modifiers, the right column and the arrows; dark grey legends in ROG's angular type. The F-row runs as 13 one-unit keys without gaps, 0.25 u above the number row, the OLED panel in its black glass right of F12 (features.screens; the builder draws no screens, so it is also a decal) and the three-way control knob, a wheel turned by its edge, on the case's top right edge (features.controls, as a roller). Number keys: the digit large at the top, its shifted sign below (drawn with the numpad arrangement; `extra` repeats the shift sign), and front-printed I, II, III, IV, V on 1-5 and Default on 6; ` ~, - _, = +, [ {, ] }, \\ |, ; :, ' \", , <, . >, / ? side by side (drawn stacked); Tab ↹ with PC/Mac on its front, P with PrtSc on its front, F12 with the ROG eye on its front (left out); Ctrl, the Windows mark over ⌥, Alt over ⌘, a line on the space bar, Alt over ⌘, Fn, Ctrl; arrows ˄ ‹ ˅ ›. The right column (Del, PgUp, PgDn) stands apart from the main block (fitted at 15.51 u); its top key's cap is off and shows a clear-housed switch (state cap-missing; its legend is not seen). The arrows sit in their own pocket of the case, a little lower than the rows: fitted from 13.37 u, about 0.2 u below the rows.",
  "blocks": {
   "f": [
    0,
@@ -495,6 +495,32 @@
     ]
    }
   ],
+  "features": {
+   "screens": [
+    {
+     "kind": "oled",
+     "x": 13.27,
+     "y": -0.15,
+     "w": 3.06,
+     "h": 1.15,
+     "place": "under-cover",
+     "colourDisplay": false,
+     "touch": false
+    }
+   ],
+   "controls": [
+    {
+     "kind": "roller",
+     "x": 16.54,
+     "y": 0.35,
+     "w": 0.37,
+     "h": 0.44,
+     "diameterMm": 8.4,
+     "label": "three-way control knob (ASUS's name): a wheel on the case's top right edge, rolled up or down and pressed",
+     "colour": "#949089"
+    }
+   ]
+  },
   "colours": {
    "case": "#c9cacb",
    "cap": "#e6e6e4",
@@ -518,7 +544,7 @@
   "backHeightMm": 33.0,
   "cornerRadiusMm": 4.0,
   "keySinkMm": 2.0,
-  "cornersInCamera": true,
+  "cornersInCamera": false,
   "form": {
    "size": "75",
    "arrangement": "row-stagger",
@@ -605,6 +631,18 @@
     "confidence": 0.4,
     "by": "claude",
     "note": "A clear housing and a pale stem where the top right cap is off (the photo is nearly colourless)."
+   },
+   "/features/screens": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "The black glass panel right of F12, boxed in the photo (1500-1835 x 350-470 px) and put in u through the key fit (keys.json photoToStraight); the screen is off. Monochrome by catalog/boards.json asus-rog-azoth (OLED display) and the ASUS page; not drawn by the builder (the decal shows it)."
+   },
+   "/features/controls": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The control knob's top seen past the case's right edge (1828-1868 x 380-425 px), put in u through the key fit; its colour sampled there. catalog/boards.json asus-rog-azoth: three-way control knob. Drawn as a roller (a wheel turned by its edge), the nearest the builder has; its diameter is the extent seen from above (0.44 u), not a sourced size."
    },
    "/case/decals": {
     "source": "seen",

@@ -953,8 +953,8 @@
      "body": "right",
      "x": 17.09,
      "y": -0.58,
-     "w": 1.0,
-     "h": 0.4,
+     "w": 1.4,
+     "h": 0.45,
      "label": "long oval button above Backspace"
     },
     {
@@ -962,32 +962,36 @@
      "body": "right",
      "x": 19.31,
      "y": 0.46,
-     "w": 0.5,
-     "label": "round button"
+     "w": 0.4,
+     "label": "round button",
+     "h": 0.4
     },
     {
      "kind": "button",
      "body": "right",
      "x": 19.43,
      "y": 1.46,
-     "w": 0.5,
-     "label": "round button"
+     "w": 0.4,
+     "label": "round button",
+     "h": 0.4
     },
     {
      "kind": "button",
      "body": "right",
      "x": 19.56,
      "y": 2.46,
-     "w": 0.5,
-     "label": "round button"
+     "w": 0.4,
+     "label": "round button",
+     "h": 0.4
     },
     {
      "kind": "button",
      "body": "right",
      "x": 19.94,
      "y": 4.51,
-     "w": 0.5,
-     "label": "round button"
+     "w": 0.4,
+     "label": "round button",
+     "h": 0.4
     }
    ]
   },
@@ -1061,7 +1065,7 @@
     "source": "seen",
     "confidence": 0.6,
     "by": "claude",
-    "note": "The right half's buttons, their centres marked in the photo and put on the case top through the fitted camera (the right half is the reference body, so its frame is the layout frame). The long oval is drawn 1 u by 0.4 u with round ends. What they do is not read. The left half's short oval button (0.7 u by 0.35 u) was read by eye on a zoomed crop and put into the left half's own frame through its anchors' homography; the builder moves it with the left half (controls[].body)."
+    "note": "The right half's buttons, their centres marked in the photo and put on the case top through the fitted camera (the right half is the reference body, so its frame is the layout frame). The long oval is drawn 1 u by 0.4 u with round ends. What they do is not read. The left half's short oval button (0.7 u by 0.35 u) was read by eye on a zoomed crop and put into the left half's own frame through its anchors' homography; the builder moves it with the left half (controls[].body). Sizes measured on a 10 px zoom crop against the Backspace cap (about 82 px per u), 2026-11-01: the long oval's button 1.4 x 0.45 u (its ring about 1.8 u), the round buttons 0.4 u across (their rings about 0.7 u)."
    },
    "/case/decals": {
     "source": "seen",

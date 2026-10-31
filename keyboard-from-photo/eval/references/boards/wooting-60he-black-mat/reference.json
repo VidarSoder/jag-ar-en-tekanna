@@ -179,7 +179,7 @@
      "layout": "stack"
     },
     "colour": {
-     "cap": "#aba29b"
+     "cap": "#2a2a2c"
     }
    },
    {
@@ -192,7 +192,7 @@
      "main": "⟵"
     },
     "colour": {
-     "cap": "#d9d1c1"
+     "cap": "#2a2a2c"
     }
    },
    {
@@ -317,7 +317,7 @@
      "layout": "stack"
     },
     "colour": {
-     "cap": "#aba29b"
+     "cap": "#2a2a2c"
     }
    },
    {
@@ -332,7 +332,7 @@
      "layout": "stack"
     },
     "colour": {
-     "cap": "#aba29b"
+     "cap": "#2a2a2c"
     }
    },
    {
@@ -347,7 +347,7 @@
      "layout": "stack"
     },
     "colour": {
-     "cap": "#aba29b"
+     "cap": "#2a2a2c"
     }
    },
    {
@@ -475,7 +475,7 @@
      "layout": "stack"
     },
     "colour": {
-     "cap": "#aba29b"
+     "cap": "#2a2a2c"
     }
    },
    {
@@ -488,7 +488,7 @@
      "main": "↵"
     },
     "colour": {
-     "cap": "#d9d1c1"
+     "cap": "#2a2a2c"
     }
    },
    {
@@ -608,7 +608,7 @@
      "layout": "stack"
     },
     "colour": {
-     "cap": "#aba29b"
+     "cap": "#2a2a2c"
     }
    },
    {
@@ -622,7 +622,7 @@
      "layout": "small"
     },
     "colour": {
-     "cap": "#d9d1c1"
+     "cap": "#2a2a2c"
     }
    },
    {
@@ -676,7 +676,7 @@
      "layout": "small"
     },
     "colour": {
-     "cap": "#aba29b"
+     "cap": "#2a2a2c"
     }
    },
    {
@@ -690,7 +690,7 @@
      "layout": "small"
     },
     "colour": {
-     "cap": "#aba29b"
+     "cap": "#2a2a2c"
     }
    },
    {
@@ -704,7 +704,7 @@
      "layout": "small"
     },
     "colour": {
-     "cap": "#aba29b"
+     "cap": "#2a2a2c"
     }
    },
    {
@@ -718,7 +718,7 @@
      "layout": "small"
     },
     "colour": {
-     "cap": "#d9d1c1"
+     "cap": "#2a2a2c"
     }
    }
   ],
@@ -767,15 +767,15 @@
     "depth": 116.0
    },
    "bezelMm": {
-    "left": 7.92,
-    "top": 10.06,
-    "right": 8.32,
-    "bottom": 10.69
+    "left": 9.12,
+    "top": 9.37,
+    "right": 7.12,
+    "bottom": 11.37
    },
-   "keySinkMm": 0.0,
+   "keySinkMm": -5.0,
    "heightMm": {
-    "front": 17.0,
-    "back": 29.0
+    "front": 20.9,
+    "back": 24.0
    }
   },
   "provenanceDefault": {
@@ -809,16 +809,16 @@
     "note": "The case kept at its sourced size (302 x 116 mm, layout.json describe.caseSizeMm, from catalog/boards.json); only its place over the keys fitted to the silhouette."
    },
    "/case/heightMm": {
-    "source": "spec",
-    "confidence": 0.3,
+    "source": "measured",
+    "confidence": 0.5,
     "by": "claude",
-    "note": "catalog/boards.json wooting-60he: 38 mm overall (taken as with caps) and a 6 degree tilt. The back is 38 mm less the caps' rise over the rim (a 9 mm cap, sink 0): 29 mm; the front is that less 116 mm x tan 6 degrees: 17 mm. Kept, not fitted: the silhouette fit drove both heights to the 4 mm floor and the border in front to 16 mm (it trades the front side for depth), which is unphysical under Hall-effect switches."
+    "note": "catalog/boards.json wooting-60he gives only 38 mm overall (whether with caps is not stated; taken as with caps) and a 6 degree tilt; no front or back height. The back is 38 mm less the keys' rise over the rim (a 9 mm cap on a switch standing 5 mm clear of it): 24 mm, held. The front is fitted to the gold silhouette through the camera (fitHeights front); fitting both drove them to the 4 mm floor, unphysical. The front's height fitted to the gold silhouette through the camera (seen from 21 degrees off vertical)."
    },
    "/case/keySinkMm": {
     "source": "inferred",
     "confidence": 0.4,
     "by": "claude",
-    "note": "The rim stands about level with the caps' lower edges (by eye)."
+    "note": "The caps' skirts stand wholly above the rim and the plate lies a little below it (by eye): the switch stands about 5 mm clear of the rim."
    },
    "/internals": {
     "source": "spec",
@@ -853,15 +853,15 @@
  "pitchMm": 19.05,
  "case": {
   "extentU": [
-   -0.415748031496063,
-   -0.5280839895013123,
-   15.436745406824148,
-   5.561154855643045
+   -0.4787401574803149,
+   -0.4918635170603674,
+   15.373753280839894,
+   5.596850393700787
   ],
-  "frontHeightMm": 17.0,
-  "backHeightMm": 29.0,
+  "frontHeightMm": 20.9,
+  "backHeightMm": 24.0,
   "cornerRadiusMm": 4.0,
-  "keySinkMm": 0.0
+  "keySinkMm": -5.0
  },
  "legendColour": "#e0e0e0",
  "legendDrawing": {
@@ -1050,28 +1050,28 @@
   }
  },
  "keysFrom": "keys",
- "cameraTiltDeg": 25.0,
+ "cameraTiltDeg": 21.3,
  "camera": {
-  "focalPx": 2221.19,
+  "focalPx": 2146.6,
   "rotvec": [
-   -0.400174,
-   -0.087105,
-   -0.029083
+   -0.308482,
+   -0.087265,
+   -0.025135
   ],
   "translationMm": [
-   -139.029,
-   36.7,
-   367.064
+   -141.07,
+   37.861,
+   364.583
   ],
-  "k1": 0.02756,
+  "k1": 0.02397,
   "imagePx": [
    1920,
    1440
   ],
   "positionMm": [
-   105.7,
-   -114.9,
-   362.0
+   108.3,
+   -79.4,
+   369.1
   ]
  }
 }

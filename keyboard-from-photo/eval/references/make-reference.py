@@ -342,6 +342,10 @@ def complete(kb, case, layout, fit):
             cap = key.get("colour", {}).get("cap")
             if cap in accents:
                 key["colour"]["cap"] = accents[cap]
+        for i, (key, k) in enumerate(zip(kb["keys"], fit["keys"])):   # a cap's own colour read by eye (colours.keys, by label)
+            if k["label"] in seen.get("keys", {}) and key.get("state", "complete") not in ("cap-missing", "switch-missing", "empty"):
+                key["colour"] = {**key.get("colour", {}), "cap": seen["keys"][k["label"]]}
+                prov[f"/keys/{i}/colour/cap"] = {"source": "seen", "by": "claude", "note": "Read by eye (layout.json describe.colours.keys)."}
         kb["case"]["colour"] = seen.get("case", kb["case"]["colour"])
         alpha["cap"] = seen.get("cap", alpha["cap"])
         alpha["legend"] = seen.get("legend", alpha["legend"])
