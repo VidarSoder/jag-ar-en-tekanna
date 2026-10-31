@@ -18,13 +18,18 @@ and scored against the gold mask, so a reference is only gold when it lands on i
    scale, angle and each block's offset found so key tops land on key tops and gaps on the dark
    seams. The fit's weakest keys point at a misread (a wrong width shows at once); the overlay
    `boards/<id>/keys.jpg` has quarter-u ticks for reading widths. Key pitch 19.05 mm gives the
-   real size.
+   real size; a board with its own pitch (Apple's) sets `describe.pitchMm` from its sourced width.
+   A photo too steep for the outline is placed by `anchors` (key-top centres marked by eye;
+   `anchorOffsetU` when legends were marked instead, `hold` to keep their placement).
 3. **Build and check** (`make-reference.py`): colours sampled from the photo (accent keys found
    and grouped), the keyboard/1 description, a camera fitted to the keys' top centres and the
    case corners (pinhole + one radial lens term), the model built by the one builder (the page's,
    `app/src/building/`, through `building/builder.py`: OEM-style profile rows from
    `description/keycap-profiles.json`, a wedge case, decals and special caps from the photo), and
-   the renders.
+   the renders. The camera starts top-down, and from the key plane's homography when that fails
+   (steep, turned photos). Seen from far off vertical, the case's extent and heights are fitted
+   to the silhouette, unless the board's sourced size holds them (`caseSizeMm`, `caseCentred`,
+   `fitHeights`); `cornersInCamera` adds the photo's checked case corners to the camera fit.
 
 ## Layout
 
@@ -126,14 +131,15 @@ length, which the site uses to narrate the build and move its camera.
 | cherry-g80-german | Cherry G80-3000, black, German ISO, every legend read; one case (the F-row 1 u up no longer splits it) | 99.2 % | 0.43 px | heights fitted to the outline |
 | realforce-103-top | Realforce 103, US, one Windows key, 7 u space bar; drawn with the rubber-dome build | 98.9 % | 0.74 px | border widened 2.5 mm a side to the case's bottom edge |
 | ibm-model-m-uk | IBM Model M, UK ISO, grey and white caps, the IBM badge and lock lights as decals; one case | 93.7 % | 0.52 px | heights assumed (only the overall 47 mm is sourced) |
-| varmilo-va87m-green | Varmilo VA87M, a steep, turned, shallow-focus photo; eight anchors by eye, case from the sourced size | 53.7 % | 44 px | **not gold**: the camera fit cannot reach a steep, wide-angle view from its start |
-| apple-wireless-keyboard-swedish | Apple Wireless Keyboard (A1314), **Swedish**, a steep packshot (56 degrees) turned 60 degrees: the key plane from four keys marked by eye (anchors), chiclet caps | 78.9 % | 0.9 px | **not gold yet**: the case is a wedge, not the battery tube, and the outline overlaps the photo only 79 %; the photo is the hardest kind (white on white, steep) |
+| varmilo-va87m-green | Varmilo VA87M, a steep, turned, shallow-focus photo; eight anchors on legends moved 0.4 u back to the cap centres, the camera started from the anchors' homography, the case at its sourced 356 x 134 mm placed front to back only; MX caps floating over a white plate (key sink -7.4 mm) | 94.4 % | 5.3 px | heights assumed (front 9.5, back 14.4 mm); the border is by fit, thin at the front; the shallow focus blurs the far keys |
+| apple-wireless-keyboard-swedish | Apple Wireless Keyboard (A1314), **Swedish**, a steep packshot (56 degrees) turned 60 degrees: the key plane from four keys marked by eye (anchors), the case from the photo's checked corners, the battery tube drawn, scissor internals under the low caps | 94.9 % | 0.9 px | no sourced A1314 size: pitch 19.05 mm and heights assumed (front 5 mm, an AA tube at the back) |
 
 ## Not yet
 
 - The maker's logo on the case (a decal), and the keys tilted with the typing angle.
-- Case shapes beyond the wedge: Apple's battery tube, the raised strip behind an office board's
-  F-keys, curved fronts.
+- Case shapes beyond the wedge and the battery tube (`case.sideProfile: "tube-back"`): the raised
+  strip behind an office board's F-keys, curved fronts, a laptop's deck and screen, a computer's
+  case round its keyboard.
 - Sourced cap shapes for low and chiclet caps (`make-reference.py` APPROXIMATE draws them until
   then, marked as approximate in each reference's provenance).
 - The camera refined against the silhouette (the case heights are assumed until a side photo or a

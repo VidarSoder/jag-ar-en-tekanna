@@ -1,0 +1,40 @@
+{
+  "id": "asus-rog-strix-scope-ii-96-expo",
+  "corners": [
+    [
+      0.102,
+      0.335
+    ],
+    [
+      0.918,
+      0.394
+    ],
+    [
+      0.971,
+      0.758
+    ],
+    [
+      0.057,
+      0.727
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": null,
+    "standard": "ansi",
+    "size": "other",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#4a4c50",
+      "alphaCap": "#1e1e20",
+      "alphaLegend": "#e6e6e6",
+      "modifierCap": "#1e1e20",
+      "accentCap": null
+    }
+  },
+  "notes": "ASUS ROG Strix Scope II 96 Wireless on a show stand (the sign behind it names it), seen at an angle with per-key RGB lit: a 96 percent board (numpad squeezed against the main block, about 100 keys), so ref null and size other. ANSI shapes. Language null: the alphas carry Korean Hangul beside the Latin legends. Gunmetal grey top plate with the keys standing above it: floating. Black caps, white legends, no accent (the rainbow is the backlight). A volume knob sticks out at the left side, and a switch card (ROG NX Snow V2) rests on the back edge above F1 to F4; neither is part of the quad. Blue tape tabs at the front corners hold it to the stand. Profile oem is a cue; MX-style NX switches.",
+  "review": "2026-10-31: read and checked by eye on zoomed crops (Claude)"
+}

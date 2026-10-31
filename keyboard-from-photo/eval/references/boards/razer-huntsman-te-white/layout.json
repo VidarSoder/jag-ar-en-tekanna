@@ -1,0 +1,782 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: a Razer Huntsman Tournament Edition, black, US ANSI TKL, 87 keys, seen low from the front (steep) on a white sweep, the back edge hidden behind the F-row. Esc, F1-F12 in groups of four with media icons under F1-F3 (mute, volume down, up), F5-F7 (previous, play/pause, next), F9 (macro), F10 (game mode), F11 and F12 (backlight down, up); prt sc, scrlk, pause with a moon. Lower-case names (esc, tab, caps, shift, enter, ctrl, alt, fn, ins, home, pg up, del, end, pg dn), the number and punctuation keys with the unshifted sign and the shifted one side by side (drawn stacked, the nearest arrangement), chevron arrows, Backspace an arrow ←, a Windows logo and a menu icon. Bottom row 1.25 x 3, a 6.25 u space bar, alt, fn, menu, ctrl at 1.25. RAZER printed on the plate above the arrows. See-through legends with the backlight off read grey. Key plane from eight key-top centres marked by eye (anchors: ` 1 ins pg up ctrl Windows up right); the F-row groups and Esc held at their standard places across (the far F-row's seams are too foreshortened to place them), only their rows fitted; the nav block and arrows fitted by the seam search (0.12 and 0.24 u right of standard: likely the caps' visible right side faces, so the drawing may sit that much right).",
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   2,
+   0
+  ],
+  "f5": [
+   6.5,
+   0
+  ],
+  "f9": [
+   11,
+   0
+  ],
+  "fnav": [
+   15.25,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   15.25,
+   0
+  ]
+ },
+ "guess": [
+  80,
+  20,
+  20
+ ],
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fnav",
+   0,
+   "PrtSc:1 | ScrLk:1 | Pause:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Fn:1.25 | Menu:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "nav",
+   1.25,
+   "Ins:1 | Home:1 | PgUp:1"
+  ],
+  [
+   "nav",
+   2.25,
+   "Del:1 | End:1 | PgDn:1"
+  ],
+  [
+   "arrows",
+   4.25,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "esc",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "extra": [
+    "🔇"
+   ],
+   "style": "fkey"
+  },
+  "F2": {
+   "main": "F2",
+   "extra": [
+    "🔉"
+   ],
+   "style": "fkey"
+  },
+  "F3": {
+   "main": "F3",
+   "extra": [
+    "🔊"
+   ],
+   "style": "fkey"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "extra": [
+    "⏮"
+   ],
+   "style": "fkey"
+  },
+  "F6": {
+   "main": "F6",
+   "extra": [
+    "⏯"
+   ],
+   "style": "fkey"
+  },
+  "F7": {
+   "main": "F7",
+   "extra": [
+    "⏭"
+   ],
+   "style": "fkey"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "extra": [
+    "Ⓜ"
+   ],
+   "style": "fkey"
+  },
+  "F10": {
+   "main": "F10",
+   "extra": [
+    "⌖"
+   ],
+   "style": "fkey"
+  },
+  "F11": {
+   "main": "F11",
+   "extra": [
+    "☼"
+   ],
+   "style": "fkey"
+  },
+  "F12": {
+   "main": "F12",
+   "extra": [
+    "☀"
+   ],
+   "style": "fkey"
+  },
+  "PrtSc": {
+   "main": "prt sc",
+   "style": "small"
+  },
+  "ScrLk": {
+   "main": "scrlk",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "pause",
+   "extra": [
+    "☾"
+   ],
+   "style": "fkey"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "stack"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "tab",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "caps",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "enter",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "shift",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "shift",
+   "style": "small"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Ctrl": {
+   "main": "ctrl",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "alt",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "alt",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "fn",
+   "style": "small"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Right Ctrl": {
+   "main": "ctrl",
+   "style": "small"
+  },
+  "Ins": {
+   "main": "ins",
+   "style": "small"
+  },
+  "Home": {
+   "main": "home",
+   "style": "small"
+  },
+  "PgUp": {
+   "main": "pg up",
+   "style": "small"
+  },
+  "Del": {
+   "main": "del",
+   "style": "small"
+  },
+  "End": {
+   "main": "end",
+   "style": "small"
+  },
+  "PgDn": {
+   "main": "pg dn",
+   "style": "small"
+  },
+  "Up": {
+   "main": "∧",
+   "style": "center"
+  },
+  "Left": {
+   "main": "<",
+   "style": "center"
+  },
+  "Down": {
+   "main": "∨",
+   "style": "center"
+  },
+  "Right": {
+   "main": ">",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#9a9a9a",
+ "describe": {
+  "name": "Razer Huntsman Tournament Edition, black, US ANSI TKL",
+  "decals": [
+   {
+    "kind": "logo",
+    "text": "RAZER",
+    "photoBoxPx": [
+     1555,
+     675,
+     1688,
+     699
+    ]
+   }
+  ],
+  "colours": {
+   "case": "#1c1d1f",
+   "cap": "#232426",
+   "legend": "#9a9a9a",
+   "accents": {
+    "#4e5650": "#232426"
+   }
+  },
+  "internals": {
+   "mechanism": "unknown",
+   "resolution": {
+    "step": "description",
+    "build": "mx-plate-pcb",
+    "note": "Razer's linear optical switches with MX-style stems on a plate over a PCB (the Huntsman TE's own; not seen in this photo): the MX build is the nearest the builder draws (assumed)."
+   },
+   "plate": {
+    "colour": "#1c1d1f"
+   }
+  },
+  "switches": {
+   "family": "optical",
+   "feel": "linear"
+  },
+  "frontHeightMm": 12.0,
+  "backHeightMm": 16.0,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": -7.4,
+  "form": {
+   "size": "tkl",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:tkl_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "unknown",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0,
+   "heightMm": {
+    "front": 12.0,
+    "back": 16.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Sculpted OEM-like rows (the stock caps' look, not sourced)."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "No catalog/boards.json size for the Huntsman Tournament Edition: the key grid in key units times the standard 19.05 mm pitch; the case's extent fitted to the gold silhouette through the camera (steep view)."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Caps floating over a flat top plate level with the rim: an MX-style housing's height above the plate (assumed for Razer's optical switch)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI symbols."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Read through the dark, see-through legends (backlight off); number and punctuation pairs printed side by side, drawn with the 'stack' arrangement. F-key icons drawn with the nearest signs the fonts have (🔇 🔉 🔊 ⏮ ⏯ ⏭ Ⓜ ⌖ ☼ ☀); the thin bar on the space bar is not a legend."
+   },
+   "/switches": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Razer linear optical switches (the Tournament Edition's own; not seen)."
+   },
+   "/internals/plate/colour": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The top plate under the floating caps is the case's black."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "RAZER on the plate above the arrows, boxed in the photo by eye."
+   },
+   "/case/heightMm": {
+    "source": "measured",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Front about 12 mm read off the photo: the front face's height in pixels against the key pitch at the front row, divided by the sine of the view's 32 degrees off vertical. The back (hidden behind the F-row) assumed 16 mm. Not fitted: a silhouette fit gave a 31 mm front and a 7 mm back, the case's depth traded against its heights."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "All caps black: the lighter keys at the left edge and the right arrow sampled grey from the white sweep's glare, set back to the cap colour."
+   }
+  },
+  "fitHeights": false
+ },
+ "corners": [
+  [
+   205.4,
+   403.2
+  ],
+  [
+   1706.9,
+   396.0
+  ],
+  [
+   1839.4,
+   907.2
+  ],
+  [
+   67.2,
+   918.7
+  ]
+ ],
+ "anchors": [
+  {
+   "u": [
+    0.5,
+    1.75
+   ],
+   "px": [
+    215,
+    498
+   ],
+   "key": "`"
+  },
+  {
+   "u": [
+    1.5,
+    1.75
+   ],
+   "px": [
+    300,
+    498
+   ],
+   "key": "1"
+  },
+  {
+   "u": [
+    17.75,
+    1.75
+   ],
+   "px": [
+    1699,
+    501
+   ],
+   "key": "PgUp"
+  },
+  {
+   "u": [
+    15.75,
+    1.75
+   ],
+   "px": [
+    1535,
+    501
+   ],
+   "key": "Ins"
+  },
+  {
+   "u": [
+    0.625,
+    5.75
+   ],
+   "px": [
+    147,
+    822
+   ],
+   "key": "Ctrl"
+  },
+  {
+   "u": [
+    1.875,
+    5.75
+   ],
+   "px": [
+    260,
+    822
+   ],
+   "key": "Win"
+  },
+  {
+   "u": [
+    17.75,
+    5.75
+   ],
+   "px": [
+    1772,
+    818
+   ],
+   "key": "Right"
+  },
+  {
+   "u": [
+    16.75,
+    4.75
+   ],
+   "px": [
+    1668,
+    734
+   ],
+   "key": "Up"
+  }
+ ],
+ "boardU": [
+  18.5,
+  6.5
+ ],
+ "fitAxes": {
+  "esc": "y",
+  "f1": "y",
+  "f5": "y",
+  "f9": "y",
+  "fnav": "y"
+ }
+}

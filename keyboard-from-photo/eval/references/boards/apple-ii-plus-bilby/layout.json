@@ -1,0 +1,436 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: Apple II Plus (1979), beige case, dark brown caps with cream uppercase legends, seen from the front left and well above. The whole computer is in the photo; the keyboard sits in a recessed opening in the front deck. 52 keys in the Apple II's own staggered rows: 1-0 (the zero slashed), *: and =- then RESET; ESC, Q-P (@ over P), REPT and a 1.5 u RETURN; CTRL, A-L (BELL over G), +; and the two arrow keys; SHIFT 1.5 u, Z-M (^ over N), <, >, ? / and SHIFT 1.5 u; a long space bar. The white POWER lamp below the left SHIFT is a light, not a key. Rows and stagger read on a straightened copy of the deck. Frame corners: the keyboard deck surround read by eye, then extended backwards on the same plane to the computer's sourced depth (457.2 mm at the pitch), so the case is placed round the whole computer, which is what the gold mask covers; the back corners are virtual points on the deck plane, not seen edges.",
+ "blocks": {
+  "r1": [
+   0.5,
+   0
+  ],
+  "r2": [
+   0,
+   0
+  ],
+  "r3": [
+   0.25,
+   0
+  ],
+  "r4": [
+   0.25,
+   0
+  ],
+  "space": [
+   2.75,
+   0
+  ]
+ },
+ "boardU": [
+  18.6,
+  21.91
+ ],
+ "perspective": true,
+ "yScaleRange": 0.25,
+ "rows": [
+  [
+   "r1",
+   0,
+   "1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | ::1 | -:1 | Reset:1"
+  ],
+  [
+   "r2",
+   1,
+   "Esc:1 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | Rept:1 | Return:1.5"
+  ],
+  [
+   "r3",
+   2,
+   "Ctrl:1 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | Left:1 | Right:1"
+  ],
+  [
+   "r4",
+   3,
+   "Shift:1.5 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.5"
+  ],
+  [
+   "space",
+   4,
+   "Space:8.25"
+  ]
+ ],
+ "legends": {
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "\"",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "&",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "'",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "(",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": ")",
+   "main": "9",
+   "style": "stack"
+  },
+  ":": {
+   "shift": "*",
+   "main": ":",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "=",
+   "main": "-",
+   "style": "stack"
+  },
+  ";": {
+   "shift": "+",
+   "main": ";",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "0": {
+   "main": "Ø",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "P": {
+   "shift": "@",
+   "main": "P",
+   "style": "stack"
+  },
+  "G": {
+   "shift": "BELL",
+   "main": "G",
+   "style": "stack"
+  },
+  "N": {
+   "shift": "^",
+   "main": "N",
+   "style": "stack"
+  },
+  "Reset": {
+   "main": "RESET",
+   "style": "small"
+  },
+  "Esc": {
+   "main": "ESC",
+   "style": "small"
+  },
+  "Rept": {
+   "main": "REPT",
+   "style": "small"
+  },
+  "Return": {
+   "main": "RETURN",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#e6dfc8",
+ "guess": [
+  71.96,
+  208.2,
+  1074.6,
+  0.93
+ ],
+ "corners": [
+  [
+   203.8,
+   227.1
+  ],
+  [
+   1165.5,
+   52.4
+  ],
+  [
+   1864.3,
+   799.2
+  ],
+  [
+   414.7,
+   999.6
+  ]
+ ],
+ "describe": {
+  "name": "Apple II Plus (1979)",
+  "colours": {
+   "case": "#cfc6ab",
+   "cap": "#4f4132",
+   "legend": "#e6dfc8"
+  },
+  "internals": {
+   "mechanism": "unknown",
+   "resolution": {
+    "step": "form",
+    "build": "mx-plate-pcb",
+    "note": "The II Plus's switches are not visible; tall full-travel caps, drawn with the plate-and-PCB build (assumed)."
+   }
+  },
+  "pitchMm": 20.1,
+  "caseSizeMm": [
+   383.5,
+   457.2
+  ],
+  "fitHeights": "front",
+  "frontHeightMm": 20.0,
+  "backHeightMm": 114.3,
+  "cornerRadiusMm": 12.0,
+  "keySinkMm": 14.0,
+  "decals": [
+   {
+    "kind": "logo",
+    "text": "apple ][ plus",
+    "photoBoxPx": [
+     720,
+     384,
+     1075,
+     509
+    ]
+   },
+   {
+    "kind": "light",
+    "text": "POWER",
+    "photoBoxPx": [
+     655,
+     905,
+     755,
+     960
+    ]
+   }
+  ],
+  "form": {
+   "size": "other",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard",
+   "integration": "computer",
+   "blocks": [
+    "alpha",
+    "number-row",
+    "system"
+   ]
+  },
+  "layout": {
+   "standard": "other",
+   "enter": "other",
+   "leftShift": "other",
+   "rightShift": "other",
+   "backspace": "none",
+   "bottomRow": "other",
+   "functionRow": "none",
+   "arrows": "in-row",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "none",
+    "method": "unknown",
+    "placement": "centered"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "textured",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "integrates": [
+    "computer",
+    "power-supply"
+   ]
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Tall sculpted caps; drawn with the builder's OEM-like rows (look only)."
+   },
+   "/layout/pitchMm": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-ii-plus",
+    "note": "Apple's width, 383.5 mm (TIL #105), over the computer's width in key units, 19.1 u. Measured on the photo, the deck's back edge (1265 px) against the number row's key centres (70.1 px per u, 1 to RESET) gives 18.0 u (21.3 mm); the fitted frame gives 17.0 u but carries a 15 % perspective residue. Built at 21.3, 20.1 and 19.05 mm, the gold silhouette matched best at 20.1 mm (IoU 86.3, 89.5, 86.5 %), so 20.1 mm is kept: 5 % above the usual 19.05 mm and uncertain by about a key over the width."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.4,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-ii-plus",
+    "note": "The back at Apple's overall height, 114.3 mm (TIL #105); the front 20 mm, measured on the photo (the front face's height at the front-left corner through the camera's elevation) and the best of the fronts tried against the gold silhouette by hand (make-reference's own height fit rejects any height above 60 mm, so it cannot fit this case). The builder draws the whole computer as one wedge: the lid's raised back, the step down to the keyboard deck and the deck's recessed opening are not drawn."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Boxed in the photo by eye: flat pictures on the case top."
+   },
+   "/keys": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "52 keys as Apple's own count; the white POWER lamp below the left SHIFT is a light, recorded as a decal, not a key."
+   }
+  }
+ }
+}

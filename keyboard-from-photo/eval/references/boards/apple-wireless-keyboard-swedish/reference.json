@@ -989,14 +989,14 @@
    },
    "colour": "#d9d9d6",
    "footprintMm": {
-    "width": 322.7,
-    "depth": 131.4
+    "width": 278.6,
+    "depth": 129.9
    },
    "bezelMm": {
-    "left": 21.3,
-    "top": 17.51,
-    "right": 23.24,
-    "bottom": 6.42
+    "left": 0.9,
+    "top": 17.55,
+    "right": -0.4,
+    "bottom": 4.9
    },
    "keySinkMm": 0.0
   },
@@ -1017,7 +1017,7 @@
     "source": "seen",
     "confidence": 0.95,
     "by": "claude",
-    "note": "The battery tube along the back; the builder draws a wedge to the tube's height."
+    "note": "The battery tube along the back, drawn as a cylinder as tall as the back (the builder's tube-back)."
    },
    "/keycaps/legends/language": {
     "source": "seen",
@@ -1029,7 +1029,13 @@
     "source": "assumed",
     "confidence": 0.4,
     "by": "claude",
-    "note": "Kept, not fitted: from 56 degrees off vertical the silhouette trades the case's heights against its extent (a fit gave 33 mm in front, 4 mm at the back, the wrong way round). Thin in front, the tube at the back, until a spec or a side photo gives them."
+    "note": "Kept, not fitted: from 56 degrees off vertical the silhouette trades the case's heights against its extent. No source gives the A1314's size (catalog/boards.json apple-wireless-keyboard-2009: null); the front edge (5 mm) is read by eye, the back (18 mm) is the tube, assumed to hold an AA cell (14.5 mm) with its walls."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The top face's corners read by eye (eval/gold/answers), on the key plane, then each side fitted to the silhouette; at the key pitch 19.05 mm (no sourced pitch for the A1314: deskthority's uncited 19.1 mm for Apple's aluminium keyboards agrees). 278.6 x 129.9 mm; the 2007 model of the same design (A1255) is 281.9 x 129.5 mm (Macworld, catalog/boards.json apple-wireless-keyboard-2007)."
    },
    "/case/colour": {
     "source": "seen",
@@ -1052,15 +1058,15 @@
     "note": "Read off the photo by eye (layout.json describe.keySinkMm)."
    }
   },
-  "notes": "Read off the photo by Claude, 2026-10-29: Apple Wireless Keyboard (aluminium, 2009-2015, A1314) with Swedish legends, a studio packshot from a steep angle with the board turned about 60 degrees (Esc at the top, the battery tube down the right). Half-height F-row with esc and eject, § ° on the first key, Å Ö Ä, a narrow ISO Enter (1 u above, 0.75 u below), a short left Shift with < >, fn ctrl alt cmd, a 5 u space bar, half-height up and down arrows between full-size left and right. Legends on the far keys are read from what shows; the near ones are clear."
+  "notes": "Read off the photo by Claude, 2026-10-29: Apple Wireless Keyboard (aluminium, 2009-2015, A1314) with Swedish legends, a studio packshot from a steep angle with the board turned about 60 degrees (Esc at the top, the battery tube down the right). Half-height F-row with esc and eject, § ° on the first key, Å Ö Ä, a narrow ISO Enter (1 u above, 0.75 u below), a short left Shift with < >, fn ctrl alt cmd, a 5 u space bar, half-height up and down arrows between full-size left and right. Legends on the far keys are read from what shows; the near ones are clear. Redone 2026-10-31: the case outline from the checked corners (answers/), not the box round the anchors (which made the case 323 mm wide), and the battery tube drawn."
  },
  "pitchMm": 19.05,
  "case": {
   "extentU": [
-   -1.1981102362204725,
-   -1.0391601049868768,
-   15.739947506561679,
-   5.857007874015747
+   -0.12724409448818896,
+   -1.041259842519685,
+   14.499002624671915,
+   5.777217847769029
   ],
   "frontHeightMm": 5.0,
   "backHeightMm": 18.0,
@@ -1308,28 +1314,28 @@
   }
  },
  "keysFrom": "keys",
- "cameraTiltDeg": 56.5,
+ "cameraTiltDeg": 57.0,
  "camera": {
-  "focalPx": 1812.09,
+  "focalPx": 1811.83,
   "rotvec": [
-   -0.906159,
-   0.496548,
-   0.926715
+   -0.907176,
+   0.495983,
+   0.927062
   ],
   "translationMm": [
-   -156.76,
-   -76.396,
-   404.753
+   -144.667,
+   -67.466,
+   390.86
   ],
-  "k1": 0.00662,
+  "k1": 0.00656,
   "imagePx": [
    1920,
    1440
   ],
   "positionMm": [
-   405.5,
-   -69.8,
-   158.0
+   385.0,
+   -71.4,
+   157.8
   ]
  }
 }

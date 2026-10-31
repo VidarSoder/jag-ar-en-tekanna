@@ -1,0 +1,40 @@
+{
+  "id": "ibook-g4-12-white",
+  "corners": [
+    [
+      0.379,
+      0.466
+    ],
+    [
+      0.779,
+      0.585
+    ],
+    [
+      0.651,
+      0.937
+    ],
+    [
+      0.161,
+      0.713
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "low-profile",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#f2f2f0",
+      "alphaCap": "#f4f4f2",
+      "alphaLegend": "#8a8a8a",
+      "modifierCap": "#f4f4f2",
+      "accentCap": null
+    }
+  },
+  "notes": "iBook G4 12-inch, white, open at an angle on a cut-out white background, seen from the front right: the answer is the base's top face, back edge along the hinge from the upper-left corner to the right corner, front edge (latch side) from the left corner to the lowest corner; the lid is excluded. US ANSI shapes (long left shift, one-row return, enter key beside the arrows), compact laptop layout: ref null, size other. White low laptop keys on scissors in a recessed well: low-profile, scissor-membrane, framed. White caps on a white case, grey legends.",
+  "review": "2026-10-31: read and checked by eye on zoomed crops (Claude)"
+}

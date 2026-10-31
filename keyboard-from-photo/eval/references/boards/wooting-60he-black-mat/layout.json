@@ -1,0 +1,500 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: a Wooting 60HE (60 %, 61 keys, ANSI, US legends), black, seen from the front and well above (about 35 degrees off vertical) on a dark grey mat; the case's tall front side with the Wooting badge and the cable notch in the left side show. Black caps with white legends (the right half is washed grey by the light): Esc, the number and punctuation keys with the unshifted and the shifted sign side by side at the top (1 !, 2 @ ..., [ {, ] }, \\ |, ; :, ' \", , <, . >, / ?; drawn with the stack arrangement), letters at the top middle, ⇥ on Tab, filled up-arrows on Caps Lock and both Shifts, a long back-arrow on Backspace, ↵ on Enter, Ctrl, Alt, Menu, Fn in mixed case, and the Wooting mark (a stylised w; written W, drawn with the logo arrangement so its print comes from the photo) on the Windows key. The bracket, backslash and quote keys are under glare: their legends are read faintly and match the US set. The space bar is blank but for a short white line at its back edge (left out). Standard 60 % rows; bottom row Ctrl, Wooting, Alt 1.25 u, a 6.25 u space bar, Alt, Menu, Ctrl, Fn 1.25 u each.",
+ "corners": [
+  [
+   136.3,
+   288.0
+  ],
+  [
+   1816.3,
+   293.8
+  ],
+  [
+   1862.4,
+   807.8
+  ],
+  [
+   101.8,
+   822.2
+  ]
+ ],
+ "blocks": {
+  "main": [
+   0,
+   0
+  ]
+ },
+ "guess": [
+  108,
+  45,
+  12,
+  0.82
+ ],
+ "yScaleRange": 0.25,
+ "perspective": true,
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   2,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   3,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   4,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Menu:1.25 | Right Ctrl:1.25 | Fn:1.25"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "Esc": {
+   "main": "Esc",
+   "style": "small"
+  },
+  "Backspace": {
+   "main": "⟵",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "⇥",
+   "style": "center"
+  },
+  "Caps Lock": {
+   "main": "⬆",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Shift": {
+   "main": "⬆",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "⬆",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Win": {
+   "main": "W",
+   "style": "logo"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Menu": {
+   "main": "Menu",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#e0e0e0",
+ "describe": {
+  "name": "Wooting 60HE, black, US ANSI",
+  "colours": {
+   "case": "#1f1f21",
+   "cap": "#2a2a2c",
+   "legend": "#e0e0e0"
+  },
+  "internals": {
+   "mechanism": "unknown",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json wooting-60he: Lekker Hall-effect switches with MX-style stems on a plate over a PCB; the MX build is the nearest the builder draws (its contacts are not the magnets and sensors)."
+   }
+  },
+  "switches": {
+   "family": "hall-effect",
+   "feel": "linear",
+   "analog": true,
+   "name": "Lekker L60"
+  },
+  "frontHeightMm": 17.0,
+  "backHeightMm": 29.0,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": 0.0,
+  "caseSizeMm": [
+   302,
+   116
+  ],
+  "fitHeights": false,
+  "form": {
+   "size": "60",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:60_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "none",
+   "arrows": "layer",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "double-shot",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "recessed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 4.0
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Sculpted OEM-like rows by their look from the front; not sourced."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "catalog/boards.json wooting-60he: double-shot PBT."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US ANSI signs; the right-hand ones washed by glare but matching."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "catalog/boards.json wooting-60he: 302 x 116 mm (the entry's variant is the 60HE+, its numbers via a search index of the official spec tab; the original 60HE's case is taken as the same).",
+    "ref": "catalog/boards.json wooting-60he"
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json wooting-60he: 38 mm overall (taken as with caps) and a 6 degree tilt. The back is 38 mm less the caps' rise over the rim (a 9 mm cap, sink 0): 29 mm; the front is that less 116 mm x tan 6 degrees: 17 mm. Kept, not fitted: the silhouette fit drove both heights to the 4 mm floor and the border in front to 16 mm (it trades the front side for depth), which is unphysical under Hall-effect switches."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The rim stands about level with the caps' lower edges (by eye)."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "catalog/boards.json wooting-60he: Lekker L60 Hall-effect switches."
+   },
+   "/switches": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "catalog/boards.json wooting-60he: Lekker L60, analog Hall effect; linear by the switch's kind."
+   }
+  }
+ }
+}

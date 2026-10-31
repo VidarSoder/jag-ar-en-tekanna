@@ -1,0 +1,34 @@
+{
+ "iou": 0.7053,
+ "cameraRmsPx": 0.04,
+ "triangles": 55950,
+ "keys": 104,
+ "glbBytes": 7478312,
+ "footprintMm": {
+  "width": 438.2,
+  "depth": 139.9
+ },
+ "camera": {
+  "focalPx": 868.66,
+  "rotvec": [
+   -1.196566,
+   0.222616,
+   0.271939
+  ],
+  "translationMm": [
+   -85.975,
+   189.62,
+   789.752
+  ],
+  "k1": 0.00675,
+  "imagePx": [
+   1024,
+   678
+  ],
+  "positionMm": [
+   310.6,
+   -605.2,
+   452.0
+  ]
+ }
+}

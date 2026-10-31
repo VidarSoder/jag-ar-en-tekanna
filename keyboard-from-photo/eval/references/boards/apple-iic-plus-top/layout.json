@@ -1,0 +1,487 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: Apple IIc Plus (1988), platinum, seen from above and a little from the front (a small, cut-out photo, 801 px wide). The whole computer: the ventilated top half with the reset key, the keyboard and volume switches and the disk-use and power lights, the keyboard in the front half. 63 keys: the reset key at the back left and 62 in five rows, US: esc 1-0 - = and a 1.5 u delete; tab Q-P [ ] and a Return one key wide in that row and 1.75 u in the next (an inverted L); control 1.75 u A-L ; '; shifts 2.25 u; caps lock, option, the open-apple key (1.75 u), ` ~, a 4.75 u space bar, \\ |, and the four arrows in a row (left, right, down, up). Italic grey legends at the left of each cap, the shifted sign above. Widths of the bottom row read against the quarter-u ticks.",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ],
+  "bottom": [
+   0,
+   0
+  ],
+  "reset": [
+   0.3,
+   -1.3
+  ]
+ },
+ "boardU": [
+  13.75,
+  13.17
+ ],
+ "guess": [
+  44,
+  0,
+  363,
+  0.8
+ ],
+ "yScaleRange": 0.3,
+ "perspective": true,
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Delete:1.5"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | Return:L1/1.75"
+  ],
+  [
+   "main",
+   2,
+   "Control:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1"
+  ],
+  [
+   "main",
+   3,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.25"
+  ],
+  [
+   "bottom",
+   4,
+   "Caps Lock:1 | Option:1 | Open Apple:1.75 | `:1 | Space:4.75 | \\:1 | Left:1 | Right:1 | Down:1 | Up:1"
+  ],
+  [
+   "reset",
+   0,
+   "Reset:1.25x0.75"
+  ]
+ ],
+ "legends": {
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "nordic"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "nordic"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "nordic"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "nordic"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "nordic"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "nordic"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "nordic"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "nordic"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "nordic"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "nordic"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "nordic"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "nordic"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "nordic"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "nordic"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "nordic"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "nordic"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "nordic"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "nordic"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "nordic"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "nordic"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "nordic"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "nordic"
+  },
+  "W": {
+   "main": "W",
+   "style": "nordic"
+  },
+  "E": {
+   "main": "E",
+   "style": "nordic"
+  },
+  "R": {
+   "main": "R",
+   "style": "nordic"
+  },
+  "T": {
+   "main": "T",
+   "style": "nordic"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "nordic"
+  },
+  "U": {
+   "main": "U",
+   "style": "nordic"
+  },
+  "I": {
+   "main": "I",
+   "style": "nordic"
+  },
+  "O": {
+   "main": "O",
+   "style": "nordic"
+  },
+  "P": {
+   "main": "P",
+   "style": "nordic"
+  },
+  "A": {
+   "main": "A",
+   "style": "nordic"
+  },
+  "S": {
+   "main": "S",
+   "style": "nordic"
+  },
+  "D": {
+   "main": "D",
+   "style": "nordic"
+  },
+  "F": {
+   "main": "F",
+   "style": "nordic"
+  },
+  "G": {
+   "main": "G",
+   "style": "nordic"
+  },
+  "H": {
+   "main": "H",
+   "style": "nordic"
+  },
+  "J": {
+   "main": "J",
+   "style": "nordic"
+  },
+  "K": {
+   "main": "K",
+   "style": "nordic"
+  },
+  "L": {
+   "main": "L",
+   "style": "nordic"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "nordic"
+  },
+  "X": {
+   "main": "X",
+   "style": "nordic"
+  },
+  "C": {
+   "main": "C",
+   "style": "nordic"
+  },
+  "V": {
+   "main": "V",
+   "style": "nordic"
+  },
+  "B": {
+   "main": "B",
+   "style": "nordic"
+  },
+  "N": {
+   "main": "N",
+   "style": "nordic"
+  },
+  "M": {
+   "main": "M",
+   "style": "nordic"
+  },
+  "Esc": {
+   "main": "esc",
+   "style": "left-small"
+  },
+  "Delete": {
+   "main": "delete",
+   "style": "left-small"
+  },
+  "Tab": {
+   "main": "tab",
+   "style": "left-small"
+  },
+  "Return": {
+   "main": "return",
+   "style": "left-small"
+  },
+  "Control": {
+   "main": "control",
+   "style": "left-small"
+  },
+  "Shift": {
+   "main": "shift",
+   "style": "left-small"
+  },
+  "Right Shift": {
+   "main": "shift",
+   "style": "left-small"
+  },
+  "Caps Lock": {
+   "main": "caps\nlock",
+   "style": "left-small"
+  },
+  "Option": {
+   "main": "option",
+   "style": "left-small"
+  },
+  "Open Apple": {
+   "main": "",
+   "style": "left-small"
+  },
+  "Left": {
+   "main": "⇠",
+   "style": "small"
+  },
+  "Right": {
+   "main": "⇢",
+   "style": "small"
+  },
+  "Down": {
+   "main": "⇣",
+   "style": "small"
+  },
+  "Up": {
+   "main": "⇡",
+   "style": "small"
+  },
+  "Reset": {
+   "main": "reset",
+   "style": "left-small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#4a4a48",
+ "describe": {
+  "name": "Apple IIc Plus (1988)",
+  "colours": {
+   "case": "#dcdad4",
+   "cap": "#e2e0da",
+   "legend": "#4a4a48"
+  },
+  "internals": {
+   "mechanism": "alps-skcm",
+   "resolution": {
+    "step": "cues",
+    "build": "mx-plate-pcb",
+    "note": "The IIc Plus's keyboard uses Alps switches (gold answers note, not seen); drawn with the plate-and-PCB build, the builder's fallback for Alps."
+   }
+  },
+  "pitchMm": 20.2,
+  "caseSizeMm": [
+   304.8,
+   292.0
+  ],
+  "fitHeights": "front",
+  "frontHeightMm": 30.0,
+  "backHeightMm": 63.5,
+  "cornerRadiusMm": 6.0,
+  "keySinkMm": 6.0,
+  "decals": [
+   {
+    "kind": "other",
+    "text": "ventilation slots",
+    "photoBoxPx": [
+     150,
+     60,
+     640,
+     235
+    ]
+   },
+   {
+    "kind": "logo",
+    "text": "Apple",
+    "photoBoxPx": [
+     180,
+     40,
+     205,
+     62
+    ]
+   },
+   {
+    "kind": "text",
+    "text": "Apple IIc Plus",
+    "photoBoxPx": [
+     555,
+     58,
+     640,
+     80
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "keyboard and volume switches",
+    "photoBoxPx": [
+     190,
+     242,
+     270,
+     272
+    ]
+   },
+   {
+    "kind": "light",
+    "text": "disk use, power",
+    "photoBoxPx": [
+     610,
+     260,
+     690,
+     280
+    ]
+   }
+  ],
+  "form": {
+   "size": "other",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard",
+   "integration": "computer",
+   "blocks": [
+    "alpha",
+    "number-row",
+    "arrows",
+    "system"
+   ]
+  },
+  "layout": {
+   "standard": "other",
+   "enter": "other",
+   "leftShift": "ansi",
+   "rightShift": "other",
+   "backspace": "other",
+   "bottomRow": "other",
+   "functionRow": "none",
+   "arrows": "line",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "none",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "textured",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "integrates": [
+    "computer",
+    "storage-drive"
+   ]
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Sculpted dished caps; drawn with the builder's OEM-like rows (look only)."
+   },
+   "/layout/pitchMm": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-iic-plus",
+    "note": "Apple's width, 304.8 mm (TIL #3247), over the computer's width in key units (15.09 u). The photo bounds it: the front edge against the bottom row (737 px against 681 px for the 14.5 u row) gives 15.7 u (19.4 mm), the straightened outline 14.45 u (21.1 mm; it mixes the top-back and bottom-front edges). Built at 19.4, 20.2 and 20.7 mm, the gold silhouette matched best at 20.2 mm (IoU 92.6, 96.6, 95.7 %), so 20.2 mm is kept: 6 % above the usual 19.05 mm, the same as the IIe and II Plus references measure."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.4,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-iic-plus",
+    "note": "The back at Apple's overall 63.5 mm (TIL #3247); the front fitted to the silhouette when the view allows, else assumed 30 mm. The builder draws the whole computer as one wedge: the raised ventilated top half and the step down to the keyboard are not drawn."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "The ventilation slots, the Apple logo, the model name, the switches and the lights boxed in the photo by eye: flat pictures on the case top."
+   }
+  }
+ }
+}

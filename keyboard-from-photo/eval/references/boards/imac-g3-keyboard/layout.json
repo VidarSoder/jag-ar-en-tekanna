@@ -1,0 +1,646 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: Apple USB Keyboard (1998, iMac G3, M2452) with Polish (typewriter QWERTZ) legends, graphite caps with cream italic legends in a translucent ice-blue case, a slightly tilted top view. A half-height F-row: esc, a blank 1 u filler, F1-F4, a half-u filler, F5-F8, a half-u filler, F9-F12 (the fillers are dark caps without legends, modelled as blank keys). Main block 15 u, ISO: ^ * first, Ż, ] [, a 2 u backspace; tab 1.5, Ó/Ź, ( ), an ISO Return; caps lock 1.75 (with its light), Ł, Ą/Ę, $ ;; a 1.25 u left shift with > <, Y first, Ś Ń Ć on the punctuation keys, a 2.75 u right shift; ctrl 1.5, alt 1.25, cmd 1.5, a 6.25 u space bar, cmd 1.5, then half-height arrows: up between two blank half-height fillers over left, down, right. Numpad 0.5 u to the right: half-height Pomoc, home, page up, page down; Cyfry/clear, =, /, *; 1 u minus and plus; a two-row enter; a 2 u zero and a decimal comma. No nav cluster. 98 keys and 5 fillers counted. The back strip with vents and the power button, narrower than the body, is not drawn (one wedge).",
+ "corners": [
+  [
+   28.8,
+   28.3
+  ],
+  [
+   1897.0,
+   59.7
+  ],
+  [
+   1897.0,
+   722.9
+  ],
+  [
+   28.8,
+   722.9
+  ]
+ ],
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "pad": [
+   15.5,
+   0
+  ]
+ },
+ "fitAxes": {
+  "f": "x"
+ },
+ "guess": [
+  93.3,
+  36,
+  117,
+  1.0
+ ],
+ "seams": "any",
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1x0.5 | Blank 1:1x0.5 | F1:1x0.5 | F2:1x0.5 | F3:1x0.5 | F4:1x0.5 | Blank 2:0.5x0.5 | F5:1x0.5 | F6:1x0.5 | F7:1x0.5 | F8:1x0.5 | Blank 3:0.5x0.5 | F9:1x0.5 | F10:1x0.5 | F11:1x0.5 | F12:1x0.5"
+  ],
+  [
+   "main",
+   0.5,
+   "^:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | Ż:1 | [:1 | Backspace:2"
+  ],
+  [
+   "main",
+   1.5,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Z:1 | U:1 | I:1 | O:1 | P:1 | Ó:1 | (:1 | Return:iso"
+  ],
+  [
+   "main",
+   2.5,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | Ł:1 | Ą:1 | ;:1"
+  ],
+  [
+   "main",
+   3.5,
+   "Shift:1.25 | <:1 | Y:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | .:1 | ,:1 | -:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   4.5,
+   "Ctrl:1.5 | Alt:1.25 | Cmd:1.5 | Space:6.25 | Right Cmd:1.5 | Blank 4:1x0.5 | Up:1x0.5 | Blank 5:1x0.5"
+  ],
+  [
+   "main",
+   5.0,
+   "_:12 | Left:1x0.5 | Down:1x0.5 | Right:1x0.5"
+  ],
+  [
+   "pad",
+   0,
+   "Pomoc:1x0.5 | Home:1x0.5 | Page Up:1x0.5 | Page Down:1x0.5"
+  ],
+  [
+   "pad",
+   0.5,
+   "Cyfry:1 | Pad =:1 | Pad /:1 | Pad *:1"
+  ],
+  [
+   "pad",
+   1.5,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2.5,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1 | Pad +:1"
+  ],
+  [
+   "pad",
+   3.5,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   4.5,
+   "Pad 0:2 | Pad ,:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "esc",
+   "style": "left"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "left"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "left"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "left"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "left"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "left"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "left"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "left"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "left"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "left"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "left"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "left"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "left"
+  },
+  "^": {
+   "shift": "*",
+   "main": "^",
+   "style": "nordic"
+  },
+  "1": {
+   "shift": "§",
+   "main": "1",
+   "style": "nordic"
+  },
+  "2": {
+   "shift": "%",
+   "main": "2",
+   "style": "nordic"
+  },
+  "3": {
+   "shift": "!",
+   "main": "3",
+   "style": "nordic"
+  },
+  "4": {
+   "shift": "?",
+   "main": "4",
+   "style": "nordic"
+  },
+  "5": {
+   "shift": "+",
+   "main": "5",
+   "style": "nordic"
+  },
+  "6": {
+   "shift": "=",
+   "main": "6",
+   "style": "nordic"
+  },
+  "7": {
+   "shift": ":",
+   "main": "7",
+   "style": "nordic"
+  },
+  "8": {
+   "shift": "_",
+   "main": "8",
+   "style": "nordic"
+  },
+  "9": {
+   "shift": "/",
+   "main": "9",
+   "style": "nordic"
+  },
+  "0": {
+   "shift": "\"",
+   "main": "0",
+   "style": "nordic"
+  },
+  "[": {
+   "shift": "]",
+   "main": "[",
+   "style": "nordic"
+  },
+  "(": {
+   "shift": ")",
+   "main": "(",
+   "style": "nordic"
+  },
+  ";": {
+   "shift": "$",
+   "main": ";",
+   "style": "nordic"
+  },
+  "<": {
+   "shift": ">",
+   "main": "<",
+   "style": "nordic"
+  },
+  "Ó": {
+   "shift": "Ź",
+   "main": "Ó",
+   "style": "nordic"
+  },
+  "Ą": {
+   "shift": "Ę",
+   "main": "Ą",
+   "style": "nordic"
+  },
+  ".": {
+   "shift": "Ś",
+   "main": ".",
+   "style": "nordic"
+  },
+  ",": {
+   "shift": "Ń",
+   "main": ",",
+   "style": "nordic"
+  },
+  "-": {
+   "shift": "Ć",
+   "main": "-",
+   "style": "nordic"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "left"
+  },
+  "W": {
+   "main": "W",
+   "style": "left"
+  },
+  "E": {
+   "main": "E",
+   "style": "left"
+  },
+  "R": {
+   "main": "R",
+   "style": "left"
+  },
+  "T": {
+   "main": "T",
+   "style": "left"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "left"
+  },
+  "U": {
+   "main": "U",
+   "style": "left"
+  },
+  "I": {
+   "main": "I",
+   "style": "left"
+  },
+  "O": {
+   "main": "O",
+   "style": "left"
+  },
+  "P": {
+   "main": "P",
+   "style": "left"
+  },
+  "A": {
+   "main": "A",
+   "style": "left"
+  },
+  "S": {
+   "main": "S",
+   "style": "left"
+  },
+  "D": {
+   "main": "D",
+   "style": "left"
+  },
+  "F": {
+   "main": "F",
+   "style": "left"
+  },
+  "G": {
+   "main": "G",
+   "style": "left"
+  },
+  "H": {
+   "main": "H",
+   "style": "left"
+  },
+  "J": {
+   "main": "J",
+   "style": "left"
+  },
+  "K": {
+   "main": "K",
+   "style": "left"
+  },
+  "L": {
+   "main": "L",
+   "style": "left"
+  },
+  "Ł": {
+   "main": "Ł",
+   "style": "left"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "left"
+  },
+  "X": {
+   "main": "X",
+   "style": "left"
+  },
+  "C": {
+   "main": "C",
+   "style": "left"
+  },
+  "V": {
+   "main": "V",
+   "style": "left"
+  },
+  "B": {
+   "main": "B",
+   "style": "left"
+  },
+  "N": {
+   "main": "N",
+   "style": "left"
+  },
+  "M": {
+   "main": "M",
+   "style": "left"
+  },
+  "Ż": {
+   "main": "Ż",
+   "style": "left"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "left"
+  },
+  "Tab": {
+   "main": "⇥",
+   "style": "left"
+  },
+  "Return": {
+   "main": "↩",
+   "style": "left"
+  },
+  "Caps Lock": {
+   "main": "⇪",
+   "style": "left"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "left"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "left"
+  },
+  "Ctrl": {
+   "main": "ctrl",
+   "style": "left-bottom"
+  },
+  "Alt": {
+   "main": "alt",
+   "style": "left-top",
+   "extra": [
+    "⌥"
+   ]
+  },
+  "Cmd": {
+   "main": "⌘",
+   "style": "right-bottom"
+  },
+  "Right Cmd": {
+   "main": "⌘",
+   "style": "right-bottom"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  },
+  "Pomoc": {
+   "main": "Pomoc",
+   "style": "center"
+  },
+  "Home": {
+   "main": "↖",
+   "style": "center"
+  },
+  "Page Up": {
+   "main": "⇞",
+   "style": "center"
+  },
+  "Page Down": {
+   "main": "⇟",
+   "style": "center"
+  },
+  "Cyfry": {
+   "main": "Cyfry",
+   "style": "left-top",
+   "extra": [
+    "⌧"
+   ]
+  },
+  "Pad =": {
+   "main": "=",
+   "style": "left"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "left"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "left"
+  },
+  "Pad -": {
+   "main": "-",
+   "style": "left"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "left"
+  },
+  "Pad 7": {
+   "main": "7",
+   "style": "left"
+  },
+  "Pad 8": {
+   "main": "8",
+   "style": "left"
+  },
+  "Pad 9": {
+   "main": "9",
+   "style": "left"
+  },
+  "Pad 4": {
+   "main": "4",
+   "style": "left"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "left"
+  },
+  "Pad 6": {
+   "main": "6",
+   "style": "left"
+  },
+  "Pad 1": {
+   "main": "1",
+   "style": "left"
+  },
+  "Pad 2": {
+   "main": "2",
+   "style": "left"
+  },
+  "Pad 3": {
+   "main": "3",
+   "style": "left"
+  },
+  "Pad 0": {
+   "main": "0",
+   "style": "left"
+  },
+  "Pad ,": {
+   "main": ",",
+   "style": "left"
+  },
+  "Pad Enter": {
+   "main": "⌅",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#ece9d8",
+ "profile": "low-uniform",
+ "describe": {
+  "name": "Apple USB Keyboard (1998, iMac G3), Polish",
+  "colours": {
+   "case": "#d2dce4",
+   "cap": "#26272b",
+   "legend": "#ece9d8"
+  },
+  "bezelMm": {
+   "left": 7.3,
+   "top": 23.6,
+   "right": 7.3,
+   "bottom": 8.2
+  },
+  "internals": {
+   "mechanism": "rubber-dome-membrane",
+   "resolution": {
+    "step": "cues",
+    "build": "rubber-dome-membrane",
+    "note": "Full-travel low caps on a membrane board: rubber domes over a membrane (assumed, not seen)."
+   }
+  },
+  "frontHeightMm": 12.0,
+  "backHeightMm": 18.4,
+  "cornerRadiusMm": 8.0,
+  "keySinkMm": 0.0,
+  "pitchMm": 19.464,
+  "form": {
+   "size": "other",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "low-profile"
+  },
+  "layout": {
+   "standard": "iso",
+   "enter": "iso",
+   "leftShift": "iso",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "apple",
+   "functionRow": "half-height",
+   "arrows": "inverted-t-half-height",
+   "navCluster": "none",
+   "numpad": "separate"
+  },
+  "keycaps": {
+   "profile": "low-profile",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "abs",
+   "legends": {
+    "language": "pl-PL",
+    "os": "mac",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "translucent",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 8.0,
+   "heightMm": {
+    "front": 12.0,
+    "back": 18.4
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "Short caps of one height; drawn with the builder's approximate low-uniform shape (no sourced numbers)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Polish typewriter layout: QWERTZ with Ż Ó Ł Ą Ś Ń Ć Ę Ź, Pomoc and Cyfry on the numpad, a decimal comma."
+   },
+   "/case/heightMm": {
+    "source": "inferred",
+    "confidence": 0.3,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-usb-keyboard-imac-g3",
+    "note": "The back: the museum's overall height, 25.4 mm (1 in), less the 7 mm cap (assumed to include the caps). The front, 12 mm, is assumed: seen from straight above it does not show."
+   },
+   "/layout/pitchMm": {
+    "source": "spec",
+    "confidence": 0.4,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-usb-keyboard-imac-g3",
+    "note": "The museum's width, 393.7 mm (15 1/2 in, one hand measurement), over the case's width in key units from the fit (20.227 u, the outline including the back strip): 19.46 mm."
+   },
+   "/case/outline": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The back strip (vents, power button) is narrower than the body, with notches at both back corners; drawn as one rounded rectangle (the builder has one wedge per body)."
+   },
+   "/form/size": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "A main block, half-height arrows inside it and a numpad, no nav cluster: no standard size name fits."
+   },
+   "/internals": {
+    "source": "assumed",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Mechanism not visible."
+   }
+  }
+ }
+}

@@ -1,0 +1,501 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: an Anne Pro 2, 60 % ANSI, 61 keys, white case and cream-white caps with shine-through legends lit pink, cyan and green by the RGB light, seen from above and a little in front, on a black desk mat above an Atreus 42 on bamboo. The gold mask is the Anne Pro 2 alone (the photo's named board); the Atreus below it is not part of this reference. The Esc key is a translucent artisan cap (dark resin, pink edge, nothing printed). The number and punctuation keys print the two signs side by side on the top line (drawn with the corners arrangement: `extra` repeats the shift sign so it is drawn beside the main one). The bottom row as the caps sit: Ctrl, Alt, Windows, space, Alt, Fn, a key with a menu-like icon (Fn2 on the stock board; drawn as ▤), Ctrl.",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ]
+ },
+ "guess": [
+  88,
+  2,
+  4,
+  0.95
+ ],
+ "yScaleRange": 0.15,
+ "perspective": true,
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   2,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   3,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   4,
+   "Ctrl:1.25 | Alt:1.25 | Win:1.25 | Space:6.25 | Right Alt:1.25 | Fn:1.25 | Fn2:1.25 | Right Ctrl:1.25"
+  ]
+ ],
+ "legends": {
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "extra": [
+    "!"
+   ],
+   "style": "corners"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "extra": [
+    "@"
+   ],
+   "style": "corners"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "extra": [
+    "#"
+   ],
+   "style": "corners"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "extra": [
+    "$"
+   ],
+   "style": "corners"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "extra": [
+    "%"
+   ],
+   "style": "corners"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "extra": [
+    "^"
+   ],
+   "style": "corners"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "extra": [
+    "&"
+   ],
+   "style": "corners"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "extra": [
+    "*"
+   ],
+   "style": "corners"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "extra": [
+    "("
+   ],
+   "style": "corners"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "extra": [
+    ")"
+   ],
+   "style": "corners"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "extra": [
+    "_"
+   ],
+   "style": "corners"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "extra": [
+    "+"
+   ],
+   "style": "corners"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "Tab",
+   "style": "left-small"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "extra": [
+    "{"
+   ],
+   "style": "corners"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "extra": [
+    "}"
+   ],
+   "style": "corners"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "extra": [
+    "|"
+   ],
+   "style": "corners"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "extra": [
+    ":"
+   ],
+   "style": "corners"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "extra": [
+    "\""
+   ],
+   "style": "corners"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "extra": [
+    "<"
+   ],
+   "style": "corners"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "extra": [
+    ">"
+   ],
+   "style": "corners"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "extra": [
+    "?"
+   ],
+   "style": "corners"
+  },
+  "Caps Lock": {
+   "main": "Caps",
+   "style": "left-small"
+  },
+  "Enter": {
+   "main": "Enter",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "⇧Shift",
+   "style": "left-small"
+  },
+  "Right Shift": {
+   "main": "⇧Shift",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "small"
+  },
+  "Fn2": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#c8c2b4",
+ "describe": {
+  "name": "Anne Pro 2, white, US ANSI",
+  "colours": {
+   "case": "#e6e3da",
+   "cap": "#e2ded3",
+   "legend": "#c8c2b4"
+  },
+  "internals": {
+   "mechanism": "unknown",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json anne-pro-2: Gateron (MX-type) switches. Plate, PCB and stabilizers drawn are the MX build's typical ones (assumed, not seen)."
+   }
+  },
+  "frontHeightMm": 24.0,
+  "backHeightMm": 26.0,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": -5.0,
+  "form": {
+   "size": "60",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:60_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "none",
+   "arrows": "layer",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0,
+   "heightMm": {
+    "front": 24.0,
+    "back": 26.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "OEM-like sculpted rows by look (the stock Anne Pro 2 caps are OEM profile)."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json anne-pro-2: 40 mm high overall (with caps). The back is that less the caps' rise over the case (OEM R1 about 9 mm on the switch, 5 mm above the rim): 26 mm; the front (not in the spec) is assumed 2 mm lower."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The key grid (15 x 5 u at 19.05 mm) and the rim read by eye; catalog/boards.json anne-pro-2 gives 284 x 97 mm."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Floating caps over a thin rim; the rim stands a little above the plate."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US symbols."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Cream-white caps; the shine-through legends are lit, so their unlit colour is a guess (a grey a little darker than the cap)."
+   },
+   "/case/bezelMm": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The caps stand nearly flush with the case's thin rim (seen): 0.5 mm round the slots at the sides and back, 1.25 mm at the front lip, so the case comes to 286.8 x 97.0 mm at 19.05 mm pitch; catalog/boards.json anne-pro-2 gives 284 x 97 mm (the 2.8 mm in width is not resolved: the pitch is kept at 19.05 mm)."
+   },
+   "/layout/arrows": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "There are no arrow keys on the board: the Anne Pro 2 reaches its arrows on a layer (Fn with the right-hand modifiers, product behaviour, not seen)."
+   }
+  },
+  "bezelMm": {
+   "left": 0.5,
+   "top": 0.5,
+   "right": 0.5,
+   "bottom": 1.25
+  }
+ },
+ "corners": [
+  [
+   297.6,
+   181.4
+  ],
+  [
+   1626.2,
+   194.4
+  ],
+  [
+   1649.3,
+   636.5
+  ],
+  [
+   272.6,
+   625.0
+  ]
+ ]
+}

@@ -44,8 +44,44 @@ class Camera:
         return cls(j["focalPx"], j["rotvec"], j["translationMm"], j["k1"], j["imagePx"])
 
 
+def plane_starts(world, pixels, size):
+    """Starting cameras for points on about one plane (every key's top centre is; the case's corners
+    lie a little below it): the best plane's homography to the photo, decomposed for a range of focal
+    lengths (Zhang). For a steep or turned photo, which a start from straight above cannot reach.
+    Yields (f, rotvec, t)."""
+    W, H = size
+    X = world - world.mean(0)
+    _, sv, vt = np.linalg.svd(X)
+    if sv[2] > 0.1 * sv[0]:                                  # far from one plane
+        return
+    e1, e2, n = vt[0], vt[1], vt[2]
+    o = world.mean(0)
+    q = np.c_[X @ e1, X @ e2]
+    A = []
+    for (x, y), (u, v) in zip(q, pixels):
+        A += [[x, y, 1, 0, 0, 0, -u * x, -u * y, -u], [0, 0, 0, x, y, 1, -v * x, -v * y, -v]]
+    Hp = np.linalg.svd(np.array(A, float))[2][-1].reshape(3, 3)
+    for f in max(W, H) * np.array([0.6, 0.8, 1.0, 1.2, 1.5, 2.0, 2.6, 3.4]):
+        K = np.array([[f, 0, W / 2], [0, f, H / 2], [0, 0, 1.0]])
+        M = np.linalg.inv(K) @ Hp
+        lam = 1 / np.linalg.norm(M[:, 0])
+        for sign in (1, -1):
+            r1, r2, tt = sign * lam * M[:, 0], sign * lam * M[:, 1], sign * lam * M[:, 2]
+            if tt[2] <= 0:                                   # the plane in front of the camera
+                continue
+            Rp = np.c_[r1, r2, np.cross(r1, r2)]
+            u_, _, v_ = np.linalg.svd(Rp)
+            Rp = u_ @ v_                                     # the nearest rotation
+            Rw = Rp @ np.array([e1, e2, np.cross(e1, e2)])   # world -> camera
+            if np.linalg.det(Rw) < 0:
+                continue
+            t = tt - Rw @ o
+            yield f, Rotation.from_matrix(Rw @ TOP_DOWN).as_rotvec(), t
+
+
 def fit_camera(world, pixels, size, extent_mm):
-    """world (n, 3) mm, pixels (n, 2) -> Camera, rms residual in pixels."""
+    """world (n, 3) mm, pixels (n, 2) -> Camera, rms residual in pixels. From straight above and,
+    when the points lie on a plane, from that plane's homography too; the best fit wins."""
     W, H = size
     centre = world.mean(0)
     f0 = 1.2 * max(W, H)
@@ -62,12 +98,19 @@ def fit_camera(world, pixels, size, extent_mm):
         uv, _ = cam.project(world)
         return (uv - pixels).ravel()
 
-    p0 = np.r_[f0, 0, 0, 0, t0, 0.0]
     lo = np.r_[0.3 * f0, -1.2, -1.2, -np.pi, -np.inf, -np.inf, 1.0, -0.6]
     hi = np.r_[6.0 * f0, 1.2, 1.2, np.pi, np.inf, np.inf, np.inf, 0.6]
-    r = least_squares(residual, p0, bounds=(lo, hi), loss="soft_l1", f_scale=3.0, max_nfev=4000)
-    cam = Camera(r.x[0], r.x[1:4], r.x[4:7], r.x[7], size)
-    res = r.fun.reshape(-1, 2)
+    best = least_squares(residual, np.r_[f0, 0, 0, 0, t0, 0.0], bounds=(lo, hi), loss="soft_l1", f_scale=3.0, max_nfev=4000)
+    if np.sqrt((best.fun.reshape(-1, 2) ** 2).sum(1).mean()) > 2.0:
+        wide_lo, wide_hi = lo.copy(), hi.copy()
+        wide_lo[1:3], wide_hi[1:3] = -np.pi, np.pi
+        for f, rv, t in plane_starts(world, pixels, size):
+            p0 = np.clip(np.r_[f, rv, t, 0.0], wide_lo + 1e-9, wide_hi - 1e-9)
+            r = least_squares(residual, p0, bounds=(wide_lo, wide_hi), loss="soft_l1", f_scale=3.0, max_nfev=4000)
+            if r.cost < best.cost:
+                best = r
+    cam = Camera(best.x[0], best.x[1:4], best.x[4:7], best.x[7], size)
+    res = best.fun.reshape(-1, 2)
     return cam, float(np.sqrt((res ** 2).sum(1).mean()))
 
 
@@ -92,3 +135,18 @@ def place_on_case(bbox_px, camera, plane):
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     return {"atMm": [round((min(xs) + max(xs)) / 2, 2), round((min(ys) + max(ys)) / 2, 2)],
             "sizeMm": [round(max(xs) - min(xs), 2), round(max(ys) - min(ys), 2)]}
+
+
+def ray_to_plane(camera, u, v, plane):
+    """The point (x, y mm) where the ray through pixel (u, v) meets the plane z = plane(y) (a plane
+    rising along y, as the case top): the lens term undone, then the ray met. For points read by
+    eye on the case top (a split board's outline corners)."""
+    x, y = (u - camera.W / 2) / camera.f, (v - camera.H / 2) / camera.f
+    for _ in range(5):                                       # invert x * (1 + k1 r^2) by iteration
+        d = 1 + camera.k1 * (x * x + y * y)
+        x, y = (u - camera.W / 2) / camera.f / d, (v - camera.H / 2) / camera.f / d
+    o, direction = camera.position(), camera.R.T @ np.array([x, y, 1.0])
+    z0, k = plane(0.0), plane(1.0) - plane(0.0)
+    t = (z0 + k * o[1] - o[2]) / (direction[2] - k * direction[1])
+    p = o + t * direction
+    return float(p[0]), float(p[1])

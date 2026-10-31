@@ -1,0 +1,774 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: a SteelSeries Apex Pro, full size (104 keys, ANSI, US legends), from above and a little in front on white paper, its magnetic wrist rest touching the front edge (not part of the board; the mask and the answers' corners stop at the board's front edge) and cables above (not part of it). It wears aftermarket HyperX pudding caps: black tops, translucent white skirts (the builder draws a cap in one colour: the black of the tops), white legends in HyperX's type: ESC, F1-F12, PRTSC, SCRLK, PAUSE, INS, HOME, PGUP, DEL, END, PGDN, TAB, CAPS, SHIFT, ENTER, CTRL, ALT, FN, NUM in capitals; the number and punctuation keys with the unshifted and shifted sign side by side (1!, 2@ ..., drawn stacked); a backspace arrow, the Windows mark, a menu icon, solid triangles on the arrows; the numpad digits large with HOME, ▲, PGUP, ◀, ▶, END, ▼, PGDN, INS, DEL below; the HyperX mark on the space bar (written HyperX, drawn with the logo arrangement so its print comes from the photo). The standard full-size places: F1 at 2, F5 at 6.5, F9 at 11 u, the PrtSc group and the nav block at 15.25 u, the numpad at 18.5 u; the OLED panel, the roller and the media button above the numpad (decals; the builder draws no screen and the roller is not passed on).",
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   2,
+   0
+  ],
+  "f5": [
+   6.5,
+   0
+  ],
+  "f9": [
+   11,
+   0
+  ],
+  "fnav": [
+   15.25,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   15.25,
+   0
+  ],
+  "pad": [
+   18.5,
+   0
+  ]
+ },
+ "guess": [
+  71,
+  14,
+  4
+ ],
+ "perspective": true,
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fnav",
+   0,
+   "Print Screen:1 | Scroll Lock:1 | Pause:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Fn:1.25 | Menu:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "nav",
+   1.25,
+   "Insert:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   2.25,
+   "Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "arrows",
+   4.25,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   1.25,
+   "Num Lock:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2.25,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   3.25,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   4.25,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   5.25,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "Esc": {
+   "main": "ESC",
+   "style": "small"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "TAB",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "CAPS",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "ENTER",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Space": {
+   "main": "HyperX",
+   "style": "logo"
+  },
+  "Right Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "FN",
+   "style": "small"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Right Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Print Screen": {
+   "main": "PRTSC",
+   "style": "small"
+  },
+  "Scroll Lock": {
+   "main": "SCRLK",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "PAUSE",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "INS",
+   "style": "small"
+  },
+  "Home": {
+   "main": "HOME",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "PGUP",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "DEL",
+   "style": "small"
+  },
+  "End": {
+   "main": "END",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "PGDN",
+   "style": "small"
+  },
+  "Up": {
+   "main": "▲",
+   "style": "small"
+  },
+  "Left": {
+   "main": "◀",
+   "style": "small"
+  },
+  "Down": {
+   "main": "▼",
+   "style": "small"
+  },
+  "Right": {
+   "main": "▶",
+   "style": "small"
+  },
+  "Num Lock": {
+   "main": "NUM",
+   "style": "small"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "-",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Pad 7": {
+   "main": "7",
+   "extra": [
+    "HOME"
+   ],
+   "style": "numpad"
+  },
+  "Pad 8": {
+   "main": "8",
+   "extra": [
+    "▲"
+   ],
+   "style": "numpad"
+  },
+  "Pad 9": {
+   "main": "9",
+   "extra": [
+    "PGUP"
+   ],
+   "style": "numpad"
+  },
+  "Pad 4": {
+   "main": "4",
+   "extra": [
+    "◀"
+   ],
+   "style": "numpad"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "numpad"
+  },
+  "Pad 6": {
+   "main": "6",
+   "extra": [
+    "▶"
+   ],
+   "style": "numpad"
+  },
+  "Pad 1": {
+   "main": "1",
+   "extra": [
+    "END"
+   ],
+   "style": "numpad"
+  },
+  "Pad 2": {
+   "main": "2",
+   "extra": [
+    "▼"
+   ],
+   "style": "numpad"
+  },
+  "Pad 3": {
+   "main": "3",
+   "extra": [
+    "PGDN"
+   ],
+   "style": "numpad"
+  },
+  "Pad 0": {
+   "main": "0",
+   "extra": [
+    "INS"
+   ],
+   "style": "numpad"
+  },
+  "Pad .": {
+   "main": ".",
+   "extra": [
+    "DEL"
+   ],
+   "style": "numpad"
+  }
+ },
+ "worn": {},
+ "legendColour": "#d6d6d6",
+ "describe": {
+  "name": "SteelSeries Apex Pro, full size, HyperX pudding caps",
+  "decals": [
+   {
+    "kind": "other",
+    "text": "OLED screen (off)",
+    "photoBoxPx": [
+     1504,
+     556,
+     1669,
+     618
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "volume roller",
+    "photoBoxPx": [
+     1677,
+     554,
+     1773,
+     588
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "media button",
+    "photoBoxPx": [
+     1685,
+     592,
+     1758,
+     625
+    ]
+   }
+  ],
+  "colours": {
+   "case": "#2a2b2d",
+   "cap": "#1c1c1e",
+   "legend": "#d6d6d6"
+  },
+  "internals": {
+   "mechanism": "unknown",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json steelseries-apex-pro: OmniPoint adjustable Hall-effect switches with MX-style stems (HyperX caps fit them) on an aluminium plate over a PCB; the MX build is the nearest the builder draws."
+   }
+  },
+  "switches": {
+   "family": "hall-effect",
+   "feel": "linear",
+   "analog": true
+  },
+  "frontHeightMm": 18.0,
+  "backHeightMm": 25.0,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": -7.4,
+  "cornersInCamera": true,
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:fullsize_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "double-shot",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 4.0
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "HyperX pudding caps are OEM-like sculpted rows (look, not sourced)."
+   },
+   "/keycaps/material": {
+    "source": "assumed",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "HyperX pudding caps are sold as double-shot PBT; not sourced here."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Pudding caps: black tops and translucent white skirts; the builder draws one colour per cap, the tops' black."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US ANSI signs, English capitals."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The case outline (the answers' corners: the front edge where the wrist rest touches) round the fitted key grid at 19.05 mm per u; catalog/boards.json steelseries-apex-pro gives 437 x 139 mm for the full-size Apex Pro Gen 3 (this board's generation is not settled by the photo)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json steelseries-apex-pro: 41 mm overall (Gen 3; whether with caps not stated; taken as with caps): the back about 41 less a 9 mm cap and 7.4 mm of switch over the plate: 25 mm; the front assumed 18 mm. Not visible from above."
+   },
+   "/case/keySinkMm": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "Floating caps over the flat aluminium top plate: the MX housing's 6.6 mm over the plate plus a 0.8 mm seat."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "catalog/boards.json steelseries-apex-pro: OmniPoint Hall-effect switches."
+   },
+   "/switches": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "catalog/boards.json steelseries-apex-pro: OmniPoint adjustable HyperMagnetic (analog Hall effect)."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "The OLED panel, the roller and the media button boxed as decals: the builder draws no screens, and make-reference.py does not pass controls on."
+   }
+  }
+ }
+}

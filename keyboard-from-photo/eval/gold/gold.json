@@ -3878,6 +3878,261 @@
     "keep-box:0.0,0.165,1.0,1.0"
    ],
    "review": "2026-10-30: mask checked against the photo on review sheets (Claude); ribbon cables above the case cut away (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "asus-rog-azoth-75-grey",
+   "photo": "photos/asus-rog-azoth-75-grey.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "asus",
+    "rog-azoth",
+    "75",
+    "oled",
+    "ansi"
+   ],
+   "covers": "ASUS ROG Azoth (75% with OLED and a knob) from above, silver case, white and grey caps, one cap off at the right column, on grey",
+   "title_sv": "ASUS ROG Azoth med silverfärgat hölje, ovanifrån på grå bakgrund",
+   "source": "https://www.ifixit.com/Device/Asus_Rog_Azoth_75",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Yaretzi Mauricio Perez et al. (iFixit, University of North Texas team)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "ducky-one-2-mini-purple",
+   "photo": "photos/ducky-one-2-mini-purple.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "ducky",
+    "one-2-mini",
+    "60",
+    "ansi"
+   ],
+   "covers": "Ducky One 2 Mini (60%, ANSI) from above in a purple frame with grey-white caps and a black Ducky spacebar; the S and D caps are off (two blue switches show), a keycap puller below, on white",
+   "title_sv": "Ducky One 2 Mini med lila ram, två tangenter borttagna, på vit bakgrund",
+   "source": "https://www.ifixit.com/Guide/Ducky+One+2+Mini+Cherry+MX+Switch+Replacement/139980",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Adnan Khan (iFixit)",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); a bite the teacher took out of the front edge at the space bar filled (convex-hull); the keycap puller below is not in the mask. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "ducky-one-2-sf-white-desk",
+   "photo": "photos/ducky-one-2-sf-white-desk.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "ducky",
+    "one-2-sf",
+    "65",
+    "ansi",
+    "white"
+   ],
+   "covers": "Ducky One 2 SF (65%, ANSI) from above, white case and white caps with a blue logo key, white USB-C cable above, on a dark desk under blue light",
+   "title_sv": "Vit Ducky One 2 SF ovanifrån på mörkt skrivbord",
+   "source": "https://www.ifixit.com/Guide/How+to+Fix+Sticky+Keys+on+Ducky+One+2+SF+Mechanical+Keyboard/138830",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "William Rhotenberry (iFixit)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "glorious-gmmk-pro-honey-caps",
+   "photo": "photos/glorious-gmmk-pro-honey-caps.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "glorious",
+    "gmmk-pro",
+    "75",
+    "knob",
+    "custom-keycaps"
+   ],
+   "covers": "Glorious GMMK Pro (75% with a knob) from above, black case with cream and honey-yellow custom keycaps with Japanese sub-legends, a cutting mat with tools in front, on a dark wood desk",
+   "title_sv": "Glorious GMMK Pro med gula och vita tangenter, ovanifrån på mörkt bord",
+   "source": "https://www.ifixit.com/Guide/GMMK+Pro+Keyboard+Switch+Replacement/147598",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Andy Nguyen (iFixit)",
+   "fixes": [
+    "polygon:0.159,0.081,0.820,0.078,0.820,0.431,0.812,0.437,0.161,0.437"
+   ],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); the teacher lost the black case's left strip and back edge on the dark wood and took in a band of shadow at the front, and a cutting mat with tools lies in front, so the case's outline was drawn by eye on a 1 percent grid (polygon; the knob is inside the case). Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "keychron-k3-v2-white",
+   "photo": "photos/keychron-k3-v2-white.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "keychron",
+    "k3",
+    "75",
+    "low-profile",
+    "ansi"
+   ],
+   "covers": "Keychron K3 V2 (low-profile 75%), black case, dark grey and grey caps with orange Esc and light key, at an angle on white",
+   "title_sv": "Keychron K3 V2 med låga tangenter, snett på vit bakgrund",
+   "source": "https://www.ifixit.com/Device/Keychron_K3_V2",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Dane Magpayo et al. (iFixit, UMass Dartmouth team)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "razer-huntsman-elite-german",
+   "photo": "photos/razer-huntsman-elite-german.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "razer",
+    "huntsman-elite",
+    "full-size",
+    "iso",
+    "german"
+   ],
+   "covers": "Razer Huntsman Elite full size from above, German ISO legends (Ä Ö Ü ß), black case and caps with media keys and a dial, on a blue patterned desk mat, cable above",
+   "title_sv": "Razer Huntsman Elite med tysk layout på blå skrivbordsmatta",
+   "source": "https://www.ifixit.com/Guide/Razer+Huntsman+Elite+Keyboard+Disassembly/147019",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "JSE (iFixit)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "razer-huntsman-te-white",
+   "photo": "photos/razer-huntsman-te-white.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "gaming",
+    "razer",
+    "huntsman-te",
+    "tkl",
+    "ansi"
+   ],
+   "covers": "Razer Huntsman Tournament Edition (TKL, ANSI), black case and caps, at an angle on a white sweep",
+   "title_sv": "Razer Huntsman Tournament Edition snett på vit bakgrund",
+   "source": "https://www.ifixit.com/Guide/Razer+Huntsman+Tournament+Edition+Chassis+Replacement/155617",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Ben Altman (iFixit)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "steelseries-apex-pro-wrist-rest",
+   "photo": "photos/steelseries-apex-pro-wrist-rest.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "steelseries",
+    "apex-pro",
+    "full-size",
+    "wrist-rest",
+    "pudding-keycaps"
+   ],
+   "covers": "SteelSeries Apex Pro full size with OLED, fitted with grey HyperX pudding keycaps, magnetic wrist rest in front (not part of the board) and cables above, on white paper",
+   "title_sv": "SteelSeries Apex Pro med handledsstöd, ovanifrån på vitt papper",
+   "source": "https://www.ifixit.com/Guide/How+to+Clean+SteelSeries+Apex+Pro+Gaming+Keyboard/150288",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Luis Espinosa (iFixit)",
+   "fixes": [
+    "keep-box:0.0,0.3,1.0,0.688",
+    "largest-component"
+   ],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); cables removed; the wrist rest that touches the front edge cut off at the board's front edge (keep-box, read on a 1 percent grid: board front at y 0.685 to 0.692). Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "wooting-60he-black-mat",
+   "photo": "photos/wooting-60he-black-mat.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "gaming",
+    "wooting",
+    "60he",
+    "60",
+    "ansi",
+    "hall-effect"
+   ],
+   "covers": "Wooting 60HE (60%, ANSI) at an angle on a dark grey desk mat, black case, black alphas with grey modifiers",
+   "title_sv": "Wooting 60HE snett ovanifrån på grå skrivbordsmatta",
+   "source": "https://www.ifixit.com/Guide/Wooting+60HE+Keycap+Replacement/168154",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Aryav Balia (iFixit)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "asus-rog-strix-scope-ii-96-expo",
+   "photo": "photos/asus-rog-strix-scope-ii-96-expo.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "gaming",
+    "asus",
+    "rog-strix-scope",
+    "96",
+    "korean",
+    "rgb",
+    "lit",
+    "expo"
+   ],
+   "covers": "ASUS ROG Strix Scope II 96 Wireless (96%, a knob on the left, Korean legends, RGB lit) on a white trade-show stand at a keyboard expo, a switch card resting on the F-row and signs beside it; identified from the stand's sign",
+   "title_sv": "ASUS ROG Strix Scope II 96 med koreanska tecken på en mässa",
+   "source": "https://commons.wikimedia.org/wiki/File:20260522_%EA%B8%B0%EA%B3%84%EC%8B%9D_%ED%82%A4%EB%B3%B4%EB%93%9C_6.jpg",
+   "license": "CC0",
+   "credit": "Striker9498",
+   "fixes": [
+    "polygon:0.101,0.335,0.911,0.388,0.978,0.758,0.060,0.733,0.0896,0.446,0.081,0.44,0.081,0.40,0.094,0.395"
+   ],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); the teacher took in the white stand and boxes behind the board, so the case's outline was drawn by eye on a 1 percent grid (polygon): back edge under the switch card that rests on it (card excluded), the volume knob at the left side included, the blue tape tabs at the front corners excluded. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "tofu65-black-white-alphas",
+   "photo": "photos/tofu65-black-white-alphas.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "kbdfans",
+    "tofu65",
+    "65",
+    "ansi"
+   ],
+   "covers": "KBDfans Tofu65 (65%, ANSI) from above, black case, cream alphas and dark grey modifiers, on a light grey sweep",
+   "title_sv": "KBDfans Tofu65 med svart hölje, ljusa bokstavstangenter och mörkgrå modifierare",
+   "source": "https://www.ifixit.com/Guide/Tofu65+Keyboard+PCB+Replacement/171496",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Daniel Payan (iFixit)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "tofu65-silver-white-caps",
+   "photo": "photos/tofu65-silver-white-caps.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "kbdfans",
+    "tofu65",
+    "65",
+    "ansi",
+    "white-keycaps"
+   ],
+   "covers": "KBDfans Tofu65 (65%, ANSI) from above, silver aluminium case with white keycaps and black legends (custom set with wordy modifiers), on a grey sweep",
+   "title_sv": "KBDfans Tofu65 med silverfärgat hölje och vita tangenter, ovanifrån",
+   "source": "https://www.ifixit.com/Guide/Tofu65+Key+Switch+Replacement/157804",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Hanlin Chen (iFixit)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
   }
  ],
  "wide": [
@@ -3891,8 +4146,11 @@
    "source": "https://commons.wikimedia.org/wiki/File:Atreus_42_compared_with_an_Anne_Pro_2_60%25_keyboard.jpg",
    "license": "CC BY-SA 4.0",
    "credit": "BareSphereMass",
-   "fixes": [],
-   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "fixes": [
+    "keep-box:0.0,0.121,1.0,0.466",
+    "largest-component"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. 2026-10-31: the mask held both boards; it is now the Anne Pro 2 alone, the one the answer scores: the Atreus below cut off in the gap between them (Anne's front at y 0.443 to 0.453, Atreus's back at y 0.478) and the USB plug above the number row cut at the caps' top (keep-box, read on a 1 percent grid). Corners and the reading are in answers/<id>.json (the Anne Pro 2's).",
    "title_sv": "Två tangentbord: Anne Pro 2 och Atreus 42"
   },
   {
@@ -4289,8 +4547,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Macbook_white_redjar_20060603.jpg",
    "license": "CC BY-SA 3.0",
    "credit": "Jared C. Benedict (redjar)",
-   "fixes": [],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "fixes": [
+    "polygon:0.181,0.663,0.190,0.659,0.282,0.613,0.542,0.483,0.609,0.4505,0.619,0.447,0.625,0.449,0.80,0.514,0.952,0.573,0.955,0.578,0.954,0.605,0.948,0.612,0.64,0.86,0.54,0.942,0.52,0.9495,0.50,0.94,0.40,0.865,0.30,0.78,0.18,0.688"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. 2026-10-31: the mask is now the base only, as for the other laptops scored against their base: cut along the hinge slot where the lid meets the base (from (0.190,0.659) to (0.609,0.4505), read on a 1 percent grid), keeping the base's top face, the ports side and the front and right faces; the lid and screen are left out. The outline was drawn by eye (polygon), since no fix cuts along a slanted line. Corners and the reading are in answers/<id>.json (the base's top face).",
    "title_sv": "Vit MacBook (2006) med platta öns-tangenter"
   },
   {
@@ -4356,8 +4616,10 @@
    "source": "https://www.flickr.com/photos/24926669@N07/5142675763",
    "license": "CC BY 2.0",
    "credit": "raneko",
-   "fixes": [],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "fixes": [
+    "polygon:0.223,0.534,0.257,0.513,0.305,0.524,0.726,0.605,0.788,0.617,0.789,0.624,0.782,0.655,0.758,0.763,0.737,0.861,0.725,0.878,0.71,0.881,0.36,0.789,0.08,0.729,0.068,0.726,0.066,0.708"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. 2026-10-31: the mask is now the base only, as for the other laptops scored against their base: cut along the hinge slot where the lid meets the base (from (0.257,0.513) to (0.788,0.617), read on a 1 percent grid), keeping the base's top face, its left back corner beside the hinge and its front and right faces; the lid and screen, the charger plug at the right and the gadget on the table are left out. The outline was drawn by eye (polygon), since no fix cuts along a slanted line. Corners and the reading are in answers/<id>.json (the base's top face).",
    "title_sv": "MacBook Air 11 tum (2010) på ett träbord"
   },
   {
@@ -4731,9 +4993,9 @@
    "license": "CC BY 2.0",
    "credit": "Blake Patterson",
    "fixes": [
-    "keep-box:0.115,0.58,0.81,0.86"
+    "polygon:0.145,0.589,0.727,0.587,0.734,0.600,0.748,0.875,0.746,0.885,0.118,0.886,0.116,0.875,0.140,0.600"
    ],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the lamp, mouse and monitor around the keyboard boxed out and the wrist rest that runs out of the frame left out (keep-box). Corners and the keyboard/1 annotation: pending",
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude). 2026-10-31: the earlier keep-box (0.115,0.58,0.81,0.86) cut the case across the bottom row and reached over the mouse mat at the right; the teacher runs the dark case into the wrist rest and the desk, so the case's outline was drawn by eye on a brightened 1 percent grid (polygon): back edge at y 0.587, front edge where the case meets the wrist rest at y 0.886, right edge at x 0.748 (the wrist rest starts at y 0.889 and reaches x 0.752). Corners and the reading are in answers/<id>.json.",
    "title_sv": "SteelSeries Apex 7 TKL med färgat ljus på skrivbord"
   },
   {
@@ -4801,10 +5063,9 @@
    "license": "CC BY-NC-SA 2.0",
    "credit": "I-Ta Tsai",
    "fixes": [
-    "keep-box:0.39,0.64,0.95,0.885",
-    "convex-hull"
+    "polygon:0.462,0.660,0.518,0.674,0.583,0.687,0.654,0.703,0.70,0.711,0.808,0.732,0.894,0.752,0.912,0.765,0.916,0.769,0.938,0.917,0.934,0.921,0.409,0.797,0.407,0.778,0.417,0.76,0.441,0.712,0.451,0.698,0.461,0.668"
    ],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the laptop and monitor boxed out and the loose wrist rest left out (keep-box), the gap filled (convex-hull). Corners and the keyboard/1 annotation: pending",
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude). 2026-10-31: the earlier keep-box (0.39,0.64,0.95,0.885) with convex-hull took in the laptop corner, the desk and the wrist rest at the left and cut off the board's front right; the teacher cannot part the yellow case from the wrist rest, so the case's outline was drawn by eye on a brightened 1 percent grid (polygon): back edge along the tops of the F-row caps, the right rim of the case down to its front-right corner at (0.938,0.917), the yellow front face down to its lower edge, a straight line from (0.409,0.797) to (0.934,0.921). The wrist rest lies against the front face, so the face's lowest strip may be hidden behind it; the mask ends where the yellow ends. Corners and the reading are in answers/<id>.json.",
    "title_sv": "Ducky Shine 3 med gula tangenter på skrivbord"
   },
   {
@@ -5425,6 +5686,68 @@
     "keep-box:0.16,0.735,0.74,0.92"
    ],
    "review": "2026-10-30: mask checked against the photo on review sheets (Claude); only the keyboard in front kept, the system unit and monitor cut away (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "ibook-g4-12-white",
+   "photo": "photos/ibook-g4-12-white.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple",
+    "laptop",
+    "ibook",
+    "vintage"
+   ],
+   "covers": "Apple iBook G4 12-inch open at an angle on white, white keys on a white deck, black screen",
+   "title_sv": "Apple iBook G4 12 tum, öppen, snett på vit bakgrund",
+   "source": "https://www.ifixit.com/Device/iBook_G4_12%22_1.33_GHz",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Miroslav Djuric (iFixit)",
+   "fixes": [
+    "polygon:0.374,0.466,0.606,0.533,0.777,0.583,0.781,0.592,0.779,0.600,0.777,0.616,0.708,0.805,0.666,0.932,0.650,0.968,0.641,0.971,0.272,0.801,0.169,0.761,0.160,0.725,0.161,0.715,0.170,0.705,0.365,0.470"
+   ],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude). 2026-10-31: the mask is now the base only, as for the other laptops scored against their base: cut along the line where the lid meets the base (from (0.374,0.466) to (0.777,0.583), read on a 1 percent grid), keeping the base's top face and its left, front and right faces down to the bottom corner at (0.641,0.971); the lid and screen are left out. Drawn by eye (polygon), since no fix cuts along a slanted line. Corners and the reading are in answers/<id>.json (the base's top face)."
+  },
+  {
+   "id": "apple-ii-1977-chm",
+   "photo": "photos/apple-ii-1977-chm.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "apple",
+    "apple-ii",
+    "vintage",
+    "computer"
+   ],
+   "covers": "Apple II (1977) at the Computer History Museum without a monitor: beige case with the built-in keyboard (dark brown keys, RESET top right, POWER light), seen from the front at an angle",
+   "title_sv": "Apple II (1977) på Computer History Museum, utan bildskärm",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_II,_1977,_Computer_History_Museum.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "The wub",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); the whole computer is the mask, as for the other Apple II entries; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "ibook-g3-clamshell-blue",
+   "photo": "photos/ibook-g3-clamshell-blue.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple",
+    "laptop",
+    "ibook",
+    "clamshell",
+    "vintage"
+   ],
+   "covers": "Apple iBook G3 clamshell (M6411, Blueberry) open from the front, translucent white and blue shell, yellowed white keys, on a dark table",
+   "title_sv": "Apple iBook G3 (snäckskal, blåbär), öppen framifrån",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_iBook_M6411_Blue.jpg",
+   "license": "CC BY 4.0",
+   "credit": "Akbkuku (Tech Tangents wiki)",
+   "fixes": [
+    "polygon:0.209,0.664,0.252,0.670,0.302,0.665,0.52,0.634,0.58,0.625,0.651,0.617,0.690,0.610,0.700,0.596,0.708,0.592,0.765,0.610,0.826,0.638,0.866,0.670,0.903,0.703,0.943,0.748,0.962,0.788,0.968,0.823,0.934,0.853,0.857,0.879,0.734,0.902,0.611,0.915,0.52,0.934,0.428,0.947,0.335,0.944,0.258,0.921,0.222,0.892,0.191,0.853,0.169,0.807,0.163,0.768,0.166,0.732,0.182,0.693"
+   ],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude). 2026-10-31: the mask is now the base only, as for the other laptops scored against their base: cut along the lower edge of the hinge slot (from (0.252,0.670) to (0.651,0.617), read on a 1 percent grid), leaving out the lid, the screen and the lid's two blue hinge barrels; the base's rounded shell is kept with its blue rim down to the table, and the raised back-right corner of the base behind the right hinge (to (0.708,0.592)). Drawn by eye (polygon), since no fix cuts along a slanted line. Corners and the reading are in answers/<id>.json (the base's top face)."
   }
  ],
  "removed": {
@@ -5463,6 +5786,7 @@
   "thinkpad-t460-low-frontal": "2026-10-30: the teacher's outline includes the bench's reflection and shadow at the base, so the silhouette is not clean",
   "thinkpad-t430-frontal": "2026-10-30: the teacher's outline includes the bench's reflection and shadow at the base, so the silhouette is not clean",
   "c64-breadbin-beige-cohen": "2026-10-30: the dark function keys at the right are lost by the teacher and the case runs into the frame's right edge, so no clean outline can be told",
-  "c64-museum-glass": "2026-10-30: dusty glass in front of the case hides its right end, which runs into the frame, so no clean outline can be told"
+  "c64-museum-glass": "2026-10-30: dusty glass in front of the case hides its right end, which runs into the frame, so no clean outline can be told",
+  "ducky-one-3-white-rgb": "2026-10-31: the iFixit guide image (800x600, grey studio sweep with the backlight in a rainbow, file passed through an online compressor) looks like a shop or press photo, not the author's own, so it is not used"
  }
 }

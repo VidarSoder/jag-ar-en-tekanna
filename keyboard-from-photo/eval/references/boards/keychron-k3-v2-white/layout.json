@@ -1,0 +1,592 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: a Keychron K3 (version 2), the ultra-slim 75 % with 84 low-profile keys, ANSI, seen low from the front (about 60 degrees off vertical) on white. Light grey alphas and number row, dark grey modifiers, F-row and right column, orange-red Esc and light key. The top row runs flush over the number row as 16 one-unit keys (esc, F1-F12 with Keychron's Mac media icons above the F-number, a screenshot key, del, the light key); a column of page up, page down, home, end at the right; the bottom row control, the Windows mark, alt (1.25 u each), a 6.25 u space bar with a printed line, then 1 u alt, fn, control and the arrows (‹ ˅ ›, ˄ above). The number keys print the unshifted and the shifted sign side by side (1 !, 2 @ ...; drawn with the stack arrangement), with Bluetooth marks under 1, 2, 3; lowercase names on the modifiers. This board wears the Windows caps on the left (control, ⊞, alt), not the Mac ones. The F-row icons are small at this distance and read as Keychron's usual set (as on keychron-k2-top), not each one sharply. Low-profile caps drawn with the approximate low-uniform shape.",
+ "corners": [
+  [
+   205.4,
+   437.8
+  ],
+  [
+   1735.7,
+   430.6
+  ],
+  [
+   1868.2,
+   832.0
+  ],
+  [
+   57.6,
+   864.0
+  ]
+ ],
+ "boardU": [
+  16.06,
+  6.09
+ ],
+ "blocks": {
+  "main": [
+   0,
+   0
+  ]
+ },
+ "guess": [
+  104,
+  2,
+  2
+ ],
+ "yScaleRange": 0.2,
+ "perspective": true,
+ "profile": "low-uniform",
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | F1:1 | F2:1 | F3:1 | F4:1 | F5:1 | F6:1 | F7:1 | F8:1 | F9:1 | F10:1 | F11:1 | F12:1 | PrtSc:1 | Del:1 | Light:1"
+  ],
+  [
+   "main",
+   1,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2 | Page Up:1"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5 | Page Down:1"
+  ],
+  [
+   "main",
+   3,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25 | Home:1"
+  ],
+  [
+   "main",
+   4,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75 | Up:1 | End:1"
+  ],
+  [
+   "main",
+   5,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1 | Fn:1 | Right Ctrl:1 | Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack",
+   "extra": [
+    "ᛒ"
+   ]
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack",
+   "extra": [
+    "ᛒ"
+   ]
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack",
+   "extra": [
+    "ᛒ"
+   ]
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "F1": {
+   "main": "☼",
+   "extra": [
+    "F1"
+   ],
+   "style": "fkey"
+  },
+  "F2": {
+   "main": "☀",
+   "extra": [
+    "F2"
+   ],
+   "style": "fkey"
+  },
+  "F3": {
+   "main": "⧉",
+   "extra": [
+    "F3"
+   ],
+   "style": "fkey"
+  },
+  "F4": {
+   "main": "▦",
+   "extra": [
+    "F4"
+   ],
+   "style": "fkey"
+  },
+  "F5": {
+   "main": "◡",
+   "extra": [
+    "F5"
+   ],
+   "style": "fkey"
+  },
+  "F6": {
+   "main": "◠",
+   "extra": [
+    "F6"
+   ],
+   "style": "fkey"
+  },
+  "F7": {
+   "main": "⏪",
+   "extra": [
+    "F7"
+   ],
+   "style": "fkey"
+  },
+  "F8": {
+   "main": "⏯",
+   "extra": [
+    "F8"
+   ],
+   "style": "fkey"
+  },
+  "F9": {
+   "main": "⏩",
+   "extra": [
+    "F9"
+   ],
+   "style": "fkey"
+  },
+  "F10": {
+   "main": "🔇",
+   "extra": [
+    "F10"
+   ],
+   "style": "fkey"
+  },
+  "F11": {
+   "main": "🔉",
+   "extra": [
+    "F11"
+   ],
+   "style": "fkey"
+  },
+  "F12": {
+   "main": "🔊",
+   "extra": [
+    "F12"
+   ],
+   "style": "fkey"
+  },
+  "Esc": {
+   "main": "esc",
+   "style": "fkey"
+  },
+  "PrtSc": {
+   "main": "⧄",
+   "style": "fkey"
+  },
+  "Del": {
+   "main": "del",
+   "style": "fkey"
+  },
+  "Light": {
+   "main": "💡",
+   "style": "fkey"
+  },
+  "Backspace": {
+   "main": "⟵",
+   "style": "center"
+  },
+  "Page Up": {
+   "main": "page\nup",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "tab",
+   "style": "fkey"
+  },
+  "Page Down": {
+   "main": "page\ndown",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "caps",
+   "style": "fkey"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Home": {
+   "main": "home",
+   "style": "fkey"
+  },
+  "Shift": {
+   "main": "shift",
+   "style": "fkey"
+  },
+  "Right Shift": {
+   "main": "shift",
+   "style": "fkey"
+  },
+  "Up": {
+   "main": "˄",
+   "style": "center"
+  },
+  "End": {
+   "main": "end",
+   "style": "fkey"
+  },
+  "Ctrl": {
+   "main": "control",
+   "style": "fkey"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "fkey"
+  },
+  "Alt": {
+   "main": "alt",
+   "style": "fkey"
+  },
+  "Space": {
+   "main": "⎯⎯⎯⎯",
+   "style": "fkey"
+  },
+  "Right Alt": {
+   "main": "alt",
+   "style": "fkey"
+  },
+  "Fn": {
+   "main": "fn",
+   "style": "fkey"
+  },
+  "Right Ctrl": {
+   "main": "control",
+   "style": "fkey"
+  },
+  "Left": {
+   "main": "‹",
+   "style": "center"
+  },
+  "Down": {
+   "main": "˅",
+   "style": "center"
+  },
+  "Right": {
+   "main": "›",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#ececec",
+ "describe": {
+  "name": "Keychron K3 V2, low profile, grey caps, orange Esc and light key",
+  "colours": {
+   "case": "#1e1f22",
+   "cap": "#707276",
+   "legend": "#ececec"
+  },
+  "internals": {
+   "mechanism": "unknown",
+   "resolution": {
+    "step": "cues",
+    "build": "mx-plate-pcb",
+    "note": "Low-profile mechanical switches (their housings show under the bottom row) on a plate over a PCB: the MX build is the nearest the builder draws (assumed; the builder has no low-profile switch)."
+   }
+  },
+  "frontHeightMm": 11.0,
+  "backHeightMm": 15.0,
+  "cornerRadiusMm": 2.0,
+  "keySinkMm": 0.5,
+  "caseSizeMm": [
+   306,
+   116
+  ],
+  "fitHeights": true,
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "low-profile"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:keychron-k3-max",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "flush",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "lsa",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 2.0
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "catalog/boards.json keychron-k3-k1: LSA low-profile caps on the K3 line (sourced for the Max, Pro and Version 3; the V2 taken as alike). Drawn with the approximate low-uniform shape (no sourced LSA geometry)."
+   },
+   "/keycaps/material": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The K3 Version 3's caps are listed as ABS (catalog/boards.json keychron-k3-k1); the V2's are not sourced."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US ANSI signs, lowercase English names."
+   },
+   "/keycaps/legends/os": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The left modifiers wear the Windows mark and alt."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "catalog/boards.json keychron-k3-k1: 306 x 116 mm for every K3 generation it lists (Max, Pro, Version 3); the V2 itself is not in the entry and is taken as the same case.",
+    "ref": "catalog/boards.json keychron-k3-k1"
+   },
+   "/case/heightMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Fitted to the gold silhouette through the camera, started from the K3 Max's sourced heights without caps (11 / 15 mm; the Version 3: 9 / 14 mm, catalog/boards.json keychron-k3-k1)."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The low caps and their switches stand on a flat frame with no rim (the housings show under the bottom row); the builder's 7 mm low cap stands for cap and switch together."
+   },
+   "/internals": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Low-profile switch housings under the bottom row's caps."
+   }
+  }
+ }
+}

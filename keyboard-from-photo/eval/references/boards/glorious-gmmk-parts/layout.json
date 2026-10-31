@@ -1,0 +1,886 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: a Glorious GMMK full size, US ANSI, black, per-key RGB lit, straight from above on a desk among loose switches and caps. 104 key places in the standard ANSI arrangement (Esc, F1 at 2, F5 at 6.5, F9 at 11 u, PrtSc/ScrLk/Pause and the nav block at 15.25 u, the numpad at 18.5 u; bottom row 1.25 u keys round a 6.25 u space bar, Alt, Fn, Menu, Ctrl on the right). Five caps are off: V, B, N, M (four lit switches show) and the space bar (its switch and the two stabilizer housings and wire show on the plate). Those five keys carry state cap-missing (layout.json states): built with the switch (and the space bar's stabilizers) and no cap. The Esc is a red ASCEND cap. Legends: digits and their shifted signs side by side at the top (the corners arrangement), the lighting functions printed under the nav keys (BREATH, TOUCH, DRAWING, WAVE #1, K-EFFECT, WAVE #2), 6KEY/NKEY under PrtSc and Pause, icons under F1-F11, a lock under the Windows key. The lit legends' many colours are the RGB light, not print: one light grey legend colour is drawn. Three small lock lights at the back right over the numpad.",
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   2,
+   0
+  ],
+  "f5": [
+   6.5,
+   0
+  ],
+  "f9": [
+   11,
+   0
+  ],
+  "fnav": [
+   15.25,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   15.25,
+   0
+  ],
+  "pad": [
+   18.5,
+   0
+  ]
+ },
+ "guess": [
+  44.7,
+  2,
+  3,
+  0.97
+ ],
+ "yScaleRange": 0.06,
+ "fitAxes": {
+  "esc": ""
+ },
+ "perspective": true,
+ "corners": [
+  [
+   25.6,
+   334.8
+  ],
+  [
+   1003.5,
+   332.8
+  ],
+  [
+   1015.8,
+   612.4
+  ],
+  [
+   12.3,
+   612.4
+  ]
+ ],
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fnav",
+   0,
+   "Print Screen:1 | Scroll Lock:1 | Pause:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Fn:1.25 | Menu:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "nav",
+   1.25,
+   "Insert:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   2.25,
+   "Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "arrows",
+   4.25,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   1.25,
+   "Num Lock:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2.25,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   3.25,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   4.25,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   5.25,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "ASCEND",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "extra": [
+    "▭"
+   ],
+   "style": "fkey"
+  },
+  "F2": {
+   "main": "F2",
+   "extra": [
+    "◎"
+   ],
+   "style": "fkey"
+  },
+  "F3": {
+   "main": "F3",
+   "extra": [
+    "▤"
+   ],
+   "style": "fkey"
+  },
+  "F4": {
+   "main": "F4",
+   "extra": [
+    "♫"
+   ],
+   "style": "fkey"
+  },
+  "F5": {
+   "main": "F5",
+   "extra": [
+    "⏮"
+   ],
+   "style": "fkey"
+  },
+  "F6": {
+   "main": "F6",
+   "extra": [
+    "⏭"
+   ],
+   "style": "fkey"
+  },
+  "F7": {
+   "main": "F7",
+   "extra": [
+    "⏯"
+   ],
+   "style": "fkey"
+  },
+  "F8": {
+   "main": "F8",
+   "extra": [
+    "■"
+   ],
+   "style": "fkey"
+  },
+  "F9": {
+   "main": "F9",
+   "extra": [
+    "🔈"
+   ],
+   "style": "fkey"
+  },
+  "F10": {
+   "main": "F10",
+   "extra": [
+    "🔉"
+   ],
+   "style": "fkey"
+  },
+  "F11": {
+   "main": "F11",
+   "extra": [
+    "🔊"
+   ],
+   "style": "fkey"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "Print Screen": {
+   "main": "PrtSc",
+   "extra": [
+    "6KEY"
+   ],
+   "style": "fkey"
+  },
+  "Scroll Lock": {
+   "main": "ScrLk",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "Pause",
+   "extra": [
+    "NKEY"
+   ],
+   "style": "fkey"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "extra": [
+    "~",
+    "SET/SELECT"
+   ],
+   "style": "corners"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "extra": [
+    "!"
+   ],
+   "style": "corners"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "extra": [
+    "@"
+   ],
+   "style": "corners"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "extra": [
+    "#"
+   ],
+   "style": "corners"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "extra": [
+    "$"
+   ],
+   "style": "corners"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "extra": [
+    "%"
+   ],
+   "style": "corners"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "extra": [
+    "^"
+   ],
+   "style": "corners"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "extra": [
+    "&"
+   ],
+   "style": "corners"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "extra": [
+    "*"
+   ],
+   "style": "corners"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "extra": [
+    "("
+   ],
+   "style": "corners"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "extra": [
+    ")"
+   ],
+   "style": "corners"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "extra": [
+    "_",
+    "<◇>"
+   ],
+   "style": "corners"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "extra": [
+    "+",
+    "☼"
+   ],
+   "style": "corners"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "Tab",
+   "style": "small"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "extra": [
+    "{"
+   ],
+   "style": "corners"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "extra": [
+    "}"
+   ],
+   "style": "corners"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "extra": [
+    "|"
+   ],
+   "style": "corners"
+  },
+  "Caps Lock": {
+   "main": "Caps",
+   "style": "small"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "extra": [
+    ":"
+   ],
+   "style": "corners"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "extra": [
+    "\""
+   ],
+   "style": "corners"
+  },
+  "Enter": {
+   "main": "Enter",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "Shift",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "Shift",
+   "style": "small"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "extra": [
+    "<"
+   ],
+   "style": "corners"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "extra": [
+    ">"
+   ],
+   "style": "corners"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "extra": [
+    "?"
+   ],
+   "style": "corners"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "extra": [
+    "🔒"
+   ],
+   "style": "fkey"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "small"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Insert": {
+   "main": "Ins",
+   "extra": [
+    "BREATH"
+   ],
+   "style": "fkey"
+  },
+  "Home": {
+   "main": "Home",
+   "extra": [
+    "TOUCH"
+   ],
+   "style": "fkey"
+  },
+  "Page Up": {
+   "main": "PgUp",
+   "extra": [
+    "DRAWING"
+   ],
+   "style": "fkey"
+  },
+  "Delete": {
+   "main": "Del",
+   "extra": [
+    "WAVE #1"
+   ],
+   "style": "fkey"
+  },
+  "End": {
+   "main": "End",
+   "extra": [
+    "K-EFFECT"
+   ],
+   "style": "fkey"
+  },
+  "Page Down": {
+   "main": "PgDn",
+   "extra": [
+    "WAVE #2"
+   ],
+   "style": "fkey"
+  },
+  "Up": {
+   "main": "▲",
+   "style": "center"
+  },
+  "Left": {
+   "main": "◀",
+   "style": "center"
+  },
+  "Down": {
+   "main": "▼",
+   "style": "center"
+  },
+  "Right": {
+   "main": "▶",
+   "style": "center"
+  },
+  "Num Lock": {
+   "main": "Num",
+   "style": "small"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "-",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad Enter": {
+   "main": "Enter",
+   "style": "small"
+  },
+  "Pad 7": {
+   "main": "7",
+   "extra": [
+    "Home"
+   ],
+   "style": "corners"
+  },
+  "Pad 8": {
+   "main": "8",
+   "extra": [
+    "▲"
+   ],
+   "style": "corners"
+  },
+  "Pad 9": {
+   "main": "9",
+   "extra": [
+    "PgUp"
+   ],
+   "style": "corners"
+  },
+  "Pad 4": {
+   "main": "4",
+   "extra": [
+    "◀"
+   ],
+   "style": "corners"
+  },
+  "Pad 6": {
+   "main": "6",
+   "extra": [
+    "▶"
+   ],
+   "style": "corners"
+  },
+  "Pad 1": {
+   "main": "1",
+   "extra": [
+    "End"
+   ],
+   "style": "corners"
+  },
+  "Pad 2": {
+   "main": "2",
+   "extra": [
+    "▼"
+   ],
+   "style": "corners"
+  },
+  "Pad 3": {
+   "main": "3",
+   "extra": [
+    "PgDn"
+   ],
+   "style": "corners"
+  },
+  "Pad 0": {
+   "main": "0",
+   "extra": [
+    "Ins"
+   ],
+   "style": "corners"
+  },
+  "Pad .": {
+   "main": ".",
+   "extra": [
+    "Del"
+   ],
+   "style": "corners"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "states": {
+  "V": "cap-missing",
+  "B": "cap-missing",
+  "N": "cap-missing",
+  "M": "cap-missing",
+  "Space": "cap-missing"
+ },
+ "legendColour": "#d8d8d8",
+ "describe": {
+  "name": "Glorious GMMK, full size, black, US ANSI, five caps off",
+  "colours": {
+   "case": "#0c0c0e",
+   "cap": "#16161a",
+   "legend": "#d8d8d8",
+   "accents": {
+    "#1d32d1": "#16161a",
+    "#b92f40": "#c8202c"
+   }
+  },
+  "caseSizeMm": [
+   440,
+   129
+  ],
+  "caseCentred": true,
+  "cornersInCamera": true,
+  "bezelMm": {
+   "left": 5.5,
+   "top": 5.0,
+   "right": 5.5,
+   "bottom": 0.0
+  },
+  "decals": [],
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json glorious-gmmk: hot-swap MX-style switches (Gateron on the prebuilt GMMK), seen in the photo where caps are off. The plate, PCB and stabilizers drawn are the MX build's typical ones (assumed); the plate black, as seen."
+   },
+   "plate": {
+    "colour": "#141416"
+   }
+  },
+  "frontHeightMm": 15.0,
+  "backHeightMm": 20.0,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": -7.4,
+  "switches": {
+   "family": "mx",
+   "feel": "tactile",
+   "housingTopColour": "#dde4ec",
+   "housingBottomColour": "#dde4ec",
+   "stemColour": "#5a4038"
+  },
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:fullsize_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "double-shot",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "bottomMaterial": "plastic",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0,
+   "heightMm": {
+    "front": 15.0,
+    "back": 20.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "catalog/boards.json glorious-gmmk: OEM profile (sourced for the GMMK 2; the original GMMK assumed alike)."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "catalog/boards.json glorious-gmmk: ABS, double-shot shine-through legends."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json glorious-gmmk, GMMK (original, full size): 36 mm high overall (with caps). The back is that less the floating caps' rise over the case top (about 9 mm cap plus 7.4 mm of switch over the plate, level with the rim): about 20 mm at the back; the front (not sourced) assumed 15 mm."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "catalog/boards.json glorious-gmmk, GMMK (original, full size): 440 x 129 mm (layout.json describe.caseSizeMm), centred across the key grid; front to back the border is read against the photo (describe.bezelMm: 5 mm behind the F-row, none in front of the bottom row, where the floating caps reach the frame's front edge). The outline's corners lie 16 mm under the floating caps' tops, so straightened on the key plane they came out inside the key grid (a negative border); the sourced size is used instead."
+   },
+   "/case/keySinkMm": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "Floating caps on MX switches over a plate level with the frame (the bare switches show it): MX housing 6.6 mm above the plate plus a 0.8 mm seat."
+   },
+   "/switches": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Seen where five caps are off: clear housings (lit blue by the RGB) and a dark brown stem: Gateron Brown, the prebuilt GMMK's switch (catalog/boards.json glorious-gmmk); the feel is that switch's."
+   },
+   "/internals": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "MX-style switches seen where caps are off; hot-swap (catalog/boards.json glorious-gmmk)."
+   }
+  }
+ }
+}

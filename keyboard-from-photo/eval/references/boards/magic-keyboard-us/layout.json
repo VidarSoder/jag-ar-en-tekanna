@@ -1,0 +1,547 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: Apple Magic Keyboard (2015, A1644), US ANSI, a straight top view on wood. Six full-height rows, every one 14.5 u: a 1.5 u esc, F1-F12 with their icons (F-number centred under the icon), eject; a 1.5 u delete; a 1.5 u tab and a 1 u backslash; 1.75 u caps lock (with its light) and return; 2.25 u shifts; fn, control, option, 1.25 u command, a 5 u space bar, 1.25 u command, option, full-height left and right arrows with half-height up and down stacked between them. 78 keys counted.",
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ]
+ },
+ "fitAxes": {
+  "f": "x"
+ },
+ "guess": [
+  127.6,
+  17,
+  18,
+  0.97
+ ],
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1.5 | F1:1 | F2:1 | F3:1 | F4:1 | F5:1 | F6:1 | F7:1 | F8:1 | F9:1 | F10:1 | F11:1 | F12:1 | Eject:1"
+  ],
+  [
+   "main",
+   1,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Delete:1.5"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1"
+  ],
+  [
+   "main",
+   3,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Return:1.75"
+  ],
+  [
+   "main",
+   4,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.25"
+  ],
+  [
+   "main",
+   5,
+   "Fn:1 | Control:1 | Option:1 | Command:1.25 | Space:5 | Right Command:1.25 | Right Option:1 | Left:1 | Up:1x0.5 | Right:1"
+  ],
+  [
+   "main",
+   5.5,
+   "_:12.5 | Down:1x0.5"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "esc",
+   "style": "left-bottom"
+  },
+  "Eject": {
+   "main": "⏏",
+   "style": "center"
+  },
+  "F1": {
+   "main": "☼",
+   "extra": [
+    "F1"
+   ],
+   "style": "fkey-apple"
+  },
+  "F2": {
+   "main": "☀",
+   "extra": [
+    "F2"
+   ],
+   "style": "fkey-apple"
+  },
+  "F3": {
+   "main": "▭",
+   "extra": [
+    "F3"
+   ],
+   "style": "fkey-apple"
+  },
+  "F4": {
+   "main": "▦",
+   "extra": [
+    "F4"
+   ],
+   "style": "fkey-apple"
+  },
+  "F5": {
+   "main": "",
+   "extra": [
+    "F5"
+   ],
+   "style": "fkey-apple"
+  },
+  "F6": {
+   "main": "",
+   "extra": [
+    "F6"
+   ],
+   "style": "fkey-apple"
+  },
+  "F7": {
+   "main": "⏪",
+   "extra": [
+    "F7"
+   ],
+   "style": "fkey-apple"
+  },
+  "F8": {
+   "main": "⏯",
+   "extra": [
+    "F8"
+   ],
+   "style": "fkey-apple"
+  },
+  "F9": {
+   "main": "⏩",
+   "extra": [
+    "F9"
+   ],
+   "style": "fkey-apple"
+  },
+  "F10": {
+   "main": "🔈",
+   "extra": [
+    "F10"
+   ],
+   "style": "fkey-apple"
+  },
+  "F11": {
+   "main": "🔉",
+   "extra": [
+    "F11"
+   ],
+   "style": "fkey-apple"
+  },
+  "F12": {
+   "main": "🔊",
+   "extra": [
+    "F12"
+   ],
+   "style": "fkey-apple"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "stack"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "—",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Delete": {
+   "main": "delete",
+   "style": "right-bottom"
+  },
+  "Tab": {
+   "main": "tab",
+   "style": "left-bottom"
+  },
+  "Caps Lock": {
+   "main": "caps lock",
+   "style": "left-bottom"
+  },
+  "Return": {
+   "main": "return",
+   "style": "right-bottom"
+  },
+  "Shift": {
+   "main": "shift",
+   "style": "left-bottom"
+  },
+  "Right Shift": {
+   "main": "shift",
+   "style": "right-bottom"
+  },
+  "Fn": {
+   "main": "fn",
+   "style": "left-bottom"
+  },
+  "Control": {
+   "main": "control",
+   "extra": [
+    "^"
+   ],
+   "style": "apple-mod"
+  },
+  "Option": {
+   "main": "option",
+   "extra": [
+    "⌥"
+   ],
+   "style": "apple-mod"
+  },
+  "Command": {
+   "main": "command",
+   "extra": [
+    "⌘"
+   ],
+   "style": "apple-mod"
+  },
+  "Right Command": {
+   "main": "command",
+   "extra": [
+    "⌘"
+   ],
+   "style": "apple-mod"
+  },
+  "Right Option": {
+   "main": "option",
+   "extra": [
+    "⌥"
+   ],
+   "style": "apple-mod"
+  },
+  "Left": {
+   "main": "◀",
+   "style": "small"
+  },
+  "Right": {
+   "main": "▶",
+   "style": "small"
+  },
+  "Up": {
+   "main": "▲",
+   "style": "small"
+  },
+  "Down": {
+   "main": "▼",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#58585c",
+ "profile": "chiclet",
+ "describe": {
+  "name": "Apple Magic Keyboard (2015, A1644), US",
+  "colours": {
+   "case": "#d6d5d2",
+   "cap": "#eeeeee",
+   "legend": "#58585c"
+  },
+  "internals": {
+   "mechanism": "apple-magic-keyboard-scissor",
+   "resolution": {
+    "step": "cues",
+    "build": "scissor-membrane",
+    "note": "Chiclet caps standing on an aluminium deck: Apple's Magic Keyboard (A1644) has scissor keys over a membrane (assumed, not seen)."
+   }
+  },
+  "frontHeightMm": 4.1,
+  "backHeightMm": 10.9,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": 1.0,
+  "pitchMm": 18.978,
+  "form": {
+   "size": "other",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "chiclet"
+  },
+  "layout": {
+   "standard": "ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "other",
+   "backspace": "other",
+   "bottomRow": "apple",
+   "functionRow": "flush",
+   "arrows": "t-half-height-up-down",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "chiclet",
+   "sculpt": "uniform",
+   "dish": "flat",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "mac",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "anodised",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 4.0,
+   "heightMm": {
+    "front": 4.1,
+    "back": 10.9
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Flat chiclet caps; drawn with the builder's approximate chiclet shape (no sourced numbers)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US punctuation (@ on 2, ~ on `, | \\ at the end of the tab row), Mac names spelled out (control, option, command)."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.8,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-magic-keyboard-a1644",
+    "note": "Apple's height range, 0.41 to 1.09 cm, taken as front and back."
+   },
+   "/layout/pitchMm": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-magic-keyboard-a1644",
+    "note": "Apple's width, 279.0 mm, over the case's width in key units from the fit (14.701 u): Apple's pitch is not 19.05 mm. One pitch for both axes (the builder's); the photo's rows run about 3 % closer than its columns (the fit's vertical scale), which the camera takes up."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Caps stand about a millimetre above the flat deck (floating), read by eye at the caps' shadows."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The case's corners read off the zoomed photo against the key pitch."
+   }
+  }
+ }
+}

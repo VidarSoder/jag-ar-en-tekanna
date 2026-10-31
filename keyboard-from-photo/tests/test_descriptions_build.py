@@ -29,7 +29,8 @@ from viewing.camera import Camera  # noqa: E402
 
 SCHEMA = Draft202012Validator(json.loads((PART / "description" / "keyboard-1.schema.json").read_text()),
                               format_checker=FormatChecker())
-BOARDS = sorted((PART / "eval" / "references" / "boards").iterdir())
+# Built references only: a board still being read has its layout and no model yet.
+BOARDS = sorted(b for b in (PART / "eval" / "references" / "boards").iterdir() if (b / "model.glb").exists())
 B = None
 
 
@@ -111,7 +112,9 @@ class DescriptionsBuild(unittest.TestCase):
                     (key.get("legend") or {}).pop("layout", None)
                 gltf = glb_json(B.build(kb).glb)
                 names = {n.get("name") for n in gltf["nodes"]}
-                self.assertTrue(all(f"key-{i}" in names and f"switch-{i}" in names for i in range(len(kb["keys"]))))
+                state = [key.get("state", "complete") for key in kb["keys"]]   # a pulled cap or switch has no node
+                self.assertTrue(all((f"key-{i}" in names or s in ("cap-missing", "switch-missing", "empty"))
+                                    and (f"switch-{i}" in names or s in ("switch-missing", "empty")) for i, s in enumerate(state)))
                 assembly = gltf["scenes"][0]["extras"]["assembly"]
                 beats = [b["part"] for b in assembly["beats"]]
                 self.assertTrue({"plan", "case", "switches", "keys", "anatomy", "assemble"} <= set(beats) and beats[-1] == "done")

@@ -3,7 +3,10 @@
 // Millimetres; x to the right, y toward the back, z up; the case's front-left bottom corner near the
 // origin. Keys come in key units (u, top-left origin, y down, as keyboard/1 and KLE), placed at the
 // pitch. The case is a rounded-rectangle wedge (its top a plane rising from the front height to the
-// back height), per body a tray round the mechanism with a top deck that has a hole per keycap. The
+// back height), per body a tray round the mechanism with a top deck that has a hole per keycap; a
+// body with its own outline (bodies[].shell.outlineMm, or case.outlineMm on a board of one body) is
+// that polygon instead, walls up to the deck, a body with a placement is drawn in its own frame and
+// moved where it lies, and a body with no keys (a palm rest) is its outline as a solid. The
 // keycaps follow their profile's row heights and top tilts (description/keycap-profiles.json, or
 // keycaps.profileGeometry): a frustum with rounded corners, the top tilted per row and dished. Every
 // triangle carries a material; the keycaps share "keys", textured with the legend atlas (legends.js).
@@ -13,11 +16,11 @@
 //   const built = build(ref, { profiles, internals });   // internals: internalsOf(mechanisms)
 //   built.mesh (shapes.js Mesh), built.atlas ({ layout, faces }, painted by legends.js), built.parts
 
-import { bodies, controlsOf, keyColours, keyRects, keyTurn } from "./from-description.js";
+import { bodies, bodyPlaces, controlsOf, keyColours, keyRects, keyTurn } from "./from-description.js";
 import { layoutAtlas } from "./legends.js";
 import { cos, pyRound, radians, sin, tan } from "./python-numbers.js";
 import { camera, decalTexture, photoSkin, skinAtlas } from "./photo-print.js";
-import { deck, Mesh, prism, roundedRect } from "./shapes.js";
+import { ccw, deck, insetRing, Mesh, outlineDeck, prism, roundedRect, walls } from "./shapes.js";
 
 // The case as a tray: outer walls up to the rim (rim(y)), a band across the rim's top, inner
 // walls down to the floor (floor(y)), the floor, and the bottom.
@@ -196,31 +199,66 @@ export function build(ref, { profiles, internals }) {
     const [mx, my] = turns.get(i)([(ax + bx) / 2, (ay + by) / 2]);
     return [mx - (bx - ax) / 2, my - (by - ay) / 2, mx + (bx - ax) / 2, my + (by - ay) / 2];
   };
+  // The description's own bodies (bodies[], from-description.js bodyPlaces): each drawn in its own
+  // frame (the layout as drawn) and moved where it lies by mesh.xform, turned yawDeg (clockwise seen
+  // from above) round the middle of its keys, then shifted dxMm, dyMm (toward the typist). A key on a
+  // moved body has its cap turned by its own turn first. Without bodies[] nothing moves.
+  const places = bodyPlaces(kb, pitch);
+  const moveOf = (b) => {
+    if (!b.moved) return null;
+    const [cx, cy] = toMm(...b.pivot);
+    const a = -radians(b.yawDeg);
+    return (q) => [cx + (q[0] - cx) * cos(a) - (q[1] - cy) * sin(a) + b.dxMm, cy + (q[0] - cx) * sin(a) + (q[1] - cy) * cos(a) - b.dyMm, ...q.slice(2)];
+  };
+  const moves = places ? places.map(moveOf) : [];
+  const placeOf = new Map();                                 // key -> its body's move
+  moves.forEach((move, g) => { if (move) for (const i of places[g].keys) placeOf.set(i, move); });
+  const seated = (i, ax, ay, bx, by) => {                    // settled, then where its body lies
+    const q = settled(i, ax, ay, bx, by);
+    if (!placeOf.has(i)) return q;
+    const [mx, my] = placeOf.get(i)([(q[0] + q[2]) / 2, (q[1] + q[3]) / 2]);
+    return [mx - (q[2] - q[0]) / 2, my - (q[3] - q[1]) / 2, mx + (q[2] - q[0]) / 2, my + (q[3] - q[1]) / 2];
+  };
+  const movedAnatomy = (a, move) => {                        // what the internals place, where the body lies
+    const at = (p) => move(p).slice(0, 2).map((v) => pyRound(v, 2));
+    return { ...a, ...(a.controller ? { controller: { ...a.controller, atMm: at(a.controller.atMm) } } : {}),
+      ...(a.connector ? { connector: { ...a.connector, atMm: at(a.connector.atMm) } } : {}), ...(a.screws ? { screws: a.screws.map(at) } : {}) };
+  };
   // What is inside, per body (a split board's halves each have theirs): the mechanism's layers and
   // every key's switch, under its cap.
   const formSplit = kb.form?.split;
-  const groups = kb.keys.length > 1 ? bodies(kb.keys, { split: formSplit === "split", whole: formSplit === "unibody" }) : [kb.keys.map((_, i) => i)];
+  const groups = places ? places.map((b) => b.keys)
+    : kb.keys.length > 1 ? bodies(kb.keys, { split: formSplit === "split", whole: formSplit === "unibody" }) : [kb.keys.map((_, i) => i)];
   const bezel = kb.case?.bezelMm || {};
   const margin = ["left", "top", "right", "bottom"].reduce((s, side) => s + (bezel[side] || 8.0), 0) / 4;
   const lines = new Map(), subs = [], anatomy = [], outlines = [];
   let inside = null;
-  for (const members of groups) {
+  for (const [g, members] of groups.entries()) {
     const mine = new Map(members.filter((i) => slots.has(i)).map((i) => [i, settled(i, ...slots.get(i).slice(1, 5))]));
     if (!mine.size) continue;
     const v = [...mine.values()];
     let area = [Math.min(...v.map((q) => q[0])) - 1.5, Math.min(...v.map((q) => q[1])) - 1.5, Math.max(...v.map((q) => q[2])) + 1.5, Math.max(...v.map((q) => q[3])) + 1.5];
-    area = [Math.max(area[0], 2.0), Math.max(area[1], 2.0), Math.min(area[2], W - 2.0), Math.min(area[3], D - 2.0)];
-    inside = internals.add(mesh, ref, [...mine.keys()].sort((a, b) => a - b).map((i) => [i, slots.get(i)[0], ...mine.get(i), slots.get(i)[5]]), capBase, area);
+    const move = places ? moves[g] : null;
+    // A body's own outline (in its frame, mm, counter-clockwise from above): the internals fill it,
+    // 1.5 mm in from its walls.
+    const poly = places?.[g].outline ? ccw(places[g].outline.map(([x, y]) => toMm(x, y))) : null;
+    const inner = poly ? insetRing(poly, 1.5) : null;
+    if (inner) area = [Math.min(...inner.map((p) => p[0])), Math.min(...inner.map((p) => p[1])), Math.max(...inner.map((p) => p[0])), Math.max(...inner.map((p) => p[1]))];
+    else if (!places) area = [Math.max(area[0], 2.0), Math.max(area[1], 2.0), Math.min(area[2], W - 2.0), Math.min(area[3], D - 2.0)];
+    mesh.xform = move;
+    inside = internals.add(mesh, ref, [...mine.keys()].sort((a, b) => a - b).map((i) => [i, slots.get(i)[0], ...mine.get(i), slots.get(i)[5]]), capBase, area, inner);
+    mesh.xform = null;
     for (const [group, items] of inside.lines) {
       if (!lines.has(group)) lines.set(group, []);
-      lines.get(group).push(...items);
+      lines.get(group).push(...(move ? items.map(([mat, segs]) => [mat, segs.map((s) => s.map(move))]) : items));
     }
     const known = new Set(subs.map((q) => q.label));
     subs.push(...inside.subs.filter((p) => !known.has(p.label)));
-    anatomy.push(inside.anatomy);
-    const outer = groups.length === 1 ? [0, 0, W, D] : [Math.max(area[0] - margin + 1.5, 0), Math.max(area[1] - margin + 1.5, 0),
-      Math.min(area[2] + margin - 1.5, W), Math.min(area[3] + margin - 1.5, D)];
-    outlines.push([outer, area, members]);
+    anatomy.push(move ? movedAnatomy(inside.anatomy, move) : inside.anatomy);
+    const outer = places ? [area[0] - margin + 1.5, area[1] - margin + 1.5, area[2] + margin - 1.5, area[3] + margin - 1.5]
+      : groups.length === 1 ? [0, 0, W, D] : [Math.max(area[0] - margin + 1.5, 0), Math.max(area[1] - margin + 1.5, 0),
+        Math.min(area[2] + margin - 1.5, W), Math.min(area[3] + margin - 1.5, D)];
+    outlines.push([outer, area, members, move, poly]);
   }
   const { build: buildName, layers, zero } = inside;
   const anatomyOf = anatomy.length === 1 ? anatomy[0] : { build: anatomy[0].build, bodies: anatomy };
@@ -232,8 +270,20 @@ export function build(ref, { profiles, internals }) {
   const { dw, dd } = capSizes(profile);
   const gw = dw / 2 - 0.35, gd = dd / 2 - 0.35;
   let holeInk = [];
-  for (const [outer, area, members] of outlines) {
-    tray(mesh, outer, r, area, plane, floor);
+  // A tube along the back (Apple's battery tube, case.sideProfile "tube-back"): a cylinder as tall
+  // as the back, the tray ending at its axis, under it.
+  const tubeR = kb.case?.sideProfile === "tube-back" && outlines.length === 1 ? bh / 2 : 0;
+  const rims = [];                                           // each body's outline where it lies (the plan's)
+  for (const [outer, area, members, move, poly] of outlines) {
+    mesh.xform = move;
+    if (poly) {                                              // its own outline: walls up to the deck, a bottom
+      walls(mesh, poly, () => 0.0, plane, "case");
+      outlineDeck({ tri: (a, b, c, m) => mesh.tri(a, c, b, m) }, poly, [], () => 0.0, "case");
+    } else if (tubeR) {
+      tray(mesh, [outer[0], outer[1], outer[2], outer[3] - tubeR], r, area, plane, floor);
+      const ring = (x) => Array.from({ length: 32 }, (_, k) => [x, D - tubeR + tubeR * cos(k * Math.PI / 16), tubeR + tubeR * sin(k * Math.PI / 16)]);
+      prism(mesh, ring(outer[0]), ring(outer[2]), "case", "case", null, "case");
+    } else tray(mesh, outer, r, area, plane, floor);
     const holes = [];
     for (const i of members) {
       const key = kb.keys[i];
@@ -248,8 +298,31 @@ export function build(ref, { profiles, internals }) {
         holes.push([Math.max(ax + gw, area[0]), Math.max(ay + gd, area[1]), Math.min(bx - gw, area[2]), Math.min(by - gd, area[3])]);
       }
     }
-    holeInk = holeInk.concat(deck(mesh, area, holes, plane));
+    const ink = poly ? outlineDeck(mesh, poly, holes, plane) : deck(mesh, area, holes, plane);
+    mesh.xform = null;
+    holeInk = holeInk.concat(move ? ink.map((s) => s.map(move)) : ink);
+    if (places) {
+      const ring = poly ?? roundedRect(...outer, r, 6);
+      rims.push(move ? ring.map(move) : ring);
+    }
   }
+  // A body with no keys (a palm rest): its outline as a solid, its top a plane from its own front
+  // height to its back height (shell.heightMm, else the case's) across its own depth, moved where it
+  // lies.
+  (places ?? []).forEach((b, g) => {
+    if (b.keys.length || !b.outline) return;
+    const poly = ccw(b.outline.map(([x, y]) => toMm(x, y)));
+    const y0 = Math.min(...poly.map((q) => q[1])), y1 = Math.max(...poly.map((q) => q[1]));
+    const [f, k] = b.heights ? [b.heights.front, b.heights.back] : [fh, bh];
+    const top = (y) => f + (k - f) * (y - y0) / Math.max(y1 - y0, 1e-6);
+    mesh.group = "case";
+    mesh.xform = moves[g];
+    walls(mesh, poly, () => 0.0, top, "case");
+    outlineDeck(mesh, poly, [], top, "case");
+    outlineDeck({ tri: (a, c, d, m) => mesh.tri(a, d, c, m) }, poly, [], () => 0.0, "case");
+    mesh.xform = null;
+    rims.push(moves[g] ? poly.map(moves[g]) : poly);
+  });
   // What is printed on the case outside the keys (case.decals): taken from the photo where there is
   // one (through its fitted camera), else drawn from its text; packed into the same atlas.
   const cam = ref.photo && ref.camera ? camera(ref.camera) : null;
@@ -280,7 +353,8 @@ export function build(ref, { profiles, internals }) {
   caps.forEach(([i, key, ax, ay, bx, by], n) => {
     const base = capBase((ay + by) / 2) - (key.pressed ? travel : 0.0);   // held down in the photo
     mesh.key = i;
-    mesh.xform = turns.get(i) ?? null;
+    const turn = turns.get(i) ?? null, move = placeOf.get(i) ?? null;
+    mesh.xform = move ? (turn ? (q) => move(turn(q)) : move) : turn;
     if (key.kind === "encoder") {                            // a knob in the key's place, its own colour or metal
       const own = key.colour?.cap;
       knob(mesh, (ax + bx) / 2, (ay + by) / 2, base, Math.min(bx - ax, by - ay) * 0.92, (rowOf(key, profile).heightMm || 9.0) + 3.0, own ? `int:${own}` : "knob");
@@ -288,7 +362,7 @@ export function build(ref, { profiles, internals }) {
       keycap(mesh, ax, ay, bx, by, base, profile, rowOf(key, profile), "keys", cells[n]);
     }
     mesh.xform = null;
-    const [sx0, sy0, sx1, sy1] = settled(i, ax, ay, bx, by);
+    const [sx0, sy0, sx1, sy1] = seated(i, ax, ay, bx, by);
     const [x0, y0, x1, y1, z] = spans.get(i) ?? [sx0, sy0, sx1, sy1, base];
     spans.set(i, [Math.min(x0, sx0), Math.min(y0, sy0), Math.max(x1, sx1), Math.max(y1, sy1), Math.min(z, base)]);
   });
@@ -309,7 +383,8 @@ export function build(ref, { profiles, internals }) {
       prism(mesh, ring.map(([x, y]) => [x, y, plane(cy)]), ring.map(([x, y]) => [x, y, plane(cy) + 1.6]), mat, mat);
     }
   }
-  const [skins, skinCells] = cam ? photoSkin(mesh, kb, ref.photo, cam, capOf, turns, keyColours) : [[], []];
+  const unskinned = placeOf.size ? new Map([...turns, ...placeOf]) : turns;   // turned or moved caps keep their drawn legends
+  const [skins, skinCells] = cam ? photoSkin(mesh, kb, ref.photo, cam, capOf, unskinned, keyColours) : [[], []];
   const skinImage = skins.length ? skinAtlas(mesh, skins, skinCells) : null;
   // Each key as a part of its own: its pivot (the middle of its footprint, at its base, in mm) and
   // where it sits in the layout.
@@ -323,11 +398,12 @@ export function build(ref, { profiles, internals }) {
   for (const [i, [k, ax0, ay0, bx0, by0, st]] of [...slots].sort((a, b) => a[0] - b[0])) {
     if (st === "switch-missing" || st === "empty") continue;
     const [ax, ay, bx, by] = settled(i, ax0, ay0, bx0, by0);
-    switches.push({ index: i, pivotMm: [pyRound((ax + bx) / 2, 3), pyRound((ay + by) / 2, 3), pyRound(zero((ay + by) / 2), 3)], w: k.w ?? 1 });
+    const [px, py] = placeOf.has(i) ? placeOf.get(i)([(ax + bx) / 2, (ay + by) / 2]) : [(ax + bx) / 2, (ay + by) / 2];
+    switches.push({ index: i, pivotMm: [pyRound(px, 3), pyRound(py, 3), pyRound(zero((ay + by) / 2), 3)], w: k.w ?? 1 });
   }
   const stabs = [...new Set(mesh.g.filter((g) => g.startsWith("stab:")).map((g) => Number(g.slice(5))))].sort((a, b) => a - b);
   const parts = { keys, switches, layers: layers.map(([label]) => label), internals: buildName, travelMm: travel, stabs, ink: { case: holeInk }, skins, skinImage,
     lines, anatomy: anatomyOf, subs,
-    case: { widthMm: pyRound(W, 3), depthMm: pyRound(D, 3), frontMm: fh, backMm: bh, cornerMm: r } };
+    case: { widthMm: pyRound(W, 3), depthMm: pyRound(D, 3), frontMm: fh, backMm: bh, cornerMm: r, ...(places ? { outlinesMm: rims } : {}) } };
   return { mesh, atlas: { layout, faces }, parts };
 }

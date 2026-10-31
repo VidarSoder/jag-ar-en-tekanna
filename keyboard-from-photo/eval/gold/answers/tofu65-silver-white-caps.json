@@ -1,0 +1,40 @@
+{
+  "id": "tofu65-silver-white-caps",
+  "corners": [
+    [
+      0.161,
+      0.318
+    ],
+    [
+      0.799,
+      0.32
+    ],
+    [
+      0.844,
+      0.583
+    ],
+    [
+      0.123,
+      0.587
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:65_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#b9bbbd",
+      "alphaCap": "#ecebe6",
+      "alphaLegend": "#1a1a1a",
+      "modifierCap": "#ecebe6",
+      "accentCap": null
+    }
+  },
+  "notes": "KBDfans Tofu65 in a silver aluminium case, seen from the front and above on white: 65 percent, 68 keys, ANSI shapes, US legends. Aftermarket white caps with black legends (a big H on Esc, a novelty Enter legend), one colour for alphas and modifiers, no accent. Low sculpted caps: cherry profile, read from their height in this view. MX build. The case's high walls stand round the plate: framed. Front corners on the top edge of the case's front side.",
+  "review": "2026-10-31: read and checked by eye on zoomed crops (Claude)"
+}

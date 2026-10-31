@@ -344,7 +344,7 @@
         "placement": {
           "type": "object",
           "additionalProperties": false,
-          "description": "Where the body lies relative to where the layout source draws it, in this photo: a shift in mm and a rotation about the vertical axis (splay).",
+          "description": "Where the body lies relative to where the layout source draws it, in this photo: a shift in mm and a rotation about the vertical axis (splay). The builder turns the body yawDeg (clockwise seen from above, the same sign as a key's r) about the middle of its keys' bounding box in the layout frame (rotated keys by their corners), then shifts it dxMm to the right and dyMm towards the typist.",
           "properties": {
             "dxMm": { "$ref": "#/$defs/offsetMm" },
             "dyMm": { "$ref": "#/$defs/offsetMm" },
@@ -1096,7 +1096,7 @@
           "type": "array",
           "minItems": 3,
           "maxItems": 512,
-          "description": "Closed polygon of the outline seen from above, in mm in the body frame (origin at the layout frame's top-left), clockwise.",
+          "description": "Closed polygon of the outline seen from above, in mm in the body frame (origin at the layout frame's top-left, y towards the typist), clockwise; concave outlines are allowed. The builder draws this polygon as the case (a body's shell; the top-level case's on a board of one body) (walls up to the deck) instead of a rounded rectangle round its keys or, on a body with no keys such as a palm rest, as a solid at the shell's own heights; the case's extent covers the placed outlines.",
           "items": { "$ref": "#/$defs/point" }
         },
         "sideProfile": {

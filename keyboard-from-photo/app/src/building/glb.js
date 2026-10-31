@@ -165,13 +165,14 @@ export function featureEdges(P, sel, angleDeg = 38.0) {
 
 const loop = (pts) => pts.map((p, i) => [p, pts[(i + 1) % pts.length]]);
 
-// The board's plan on the mat (mm): the case's outline, every key's outline, and dimension lines
-// along the front and the right side with their ticks and extension lines.
+// The board's plan on the mat (mm): the case's outline (each body's where they lie, when the build
+// gives them), every key's outline, and dimension lines along the front and the right side with
+// their ticks and extension lines.
 function plan(parts, z = 0.35) {
   const c = parts.case;
   const W = c.widthMm, D = c.depthMm, r = c.cornerMm ?? 6.0;
   const flat = ([a, b]) => [[a[0], a[1], z], [b[0], b[1], z]];
-  const segs = loop(roundedRect(0, 0, W, D, r, 6)).map(flat);
+  const segs = c.outlinesMm ? c.outlinesMm.flatMap((ring) => loop(ring).map(flat)) : loop(roundedRect(0, 0, W, D, r, 6)).map(flat);
   for (const k of parts.keys) {
     const [x, y] = k.pivotMm, [sx, sy] = k.sizeMm;
     segs.push(...loop(roundedRect(x - sx / 2 + 0.7, y - sy / 2 + 0.7, x + sx / 2 - 0.7, y + sy / 2 - 0.7, 1.2, 2)).map(flat));

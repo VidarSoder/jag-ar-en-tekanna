@@ -1,0 +1,228 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: the Apple Lisa 2's keyboard in a museum case, seen from in front at a very steep angle (about 70 degrees off vertical) under the computer; only the keyboard is the answer. A main block of five rows and a separate numeric keypad of 4 x 5 keys about 1 u to its right. The main block's rows read as the Macintosh M0110's (the Mac's keyboard was derived from the Lisa's): 14 keys in the back row (13 seams counted), a 1.5 u Tab, a 2.25 u left Shift, and a bottom row set in 1 u from the left, a 1 u key, a 1.5 u key, a long space bar, then a 1.5 u and a 1 u key. The keypad: four rows of four and a bottom row with a 2 u key; its last column's front two keys read as one tall key (enter). Legends cannot be read at this size and angle, so none are drawn. Beige case with a front lip, grey-beige caps, a strong yellow cast. The case's right end is a diagonal edge (not drawn: the builder's case is a rounded rectangle).",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ],
+  "pad": [
+   15.5,
+   0
+  ]
+ },
+ "guess": [
+  40,
+  40,
+  40
+ ],
+ "boardU": [
+  20.5,
+  6.0
+ ],
+ "hold": true,
+ "anchors": [
+  {
+   "u": [
+    0.5,
+    0.5
+   ],
+   "px": [
+    551,
+    659
+   ],
+   "key": "`"
+  },
+  {
+   "u": [
+    1.5,
+    4.5
+   ],
+   "px": [
+    598,
+    716
+   ],
+   "key": "Option"
+  },
+  {
+   "u": [
+    16.0,
+    0.5
+   ],
+   "px": [
+    1180,
+    670
+   ],
+   "key": "Pad Clear"
+  },
+  {
+   "u": [
+    19.0,
+    4.5
+   ],
+   "px": [
+    1355,
+    722
+   ],
+   "key": "Pad Enter"
+  }
+ ],
+ "rows": [
+  [
+   "main",
+   0,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:1.5"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1"
+  ],
+  [
+   "main",
+   2,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Return:1.75"
+  ],
+  [
+   "main",
+   3,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.25"
+  ],
+  [
+   "main",
+   4,
+   "_:1 | Option:1 | Cmd:1.5 | Space:7.5 | Enter:1.5 | Right Option:1"
+  ],
+  [
+   "pad",
+   0,
+   "Pad Clear:1 | Pad a:1 | Pad b:1 | Pad c:1"
+  ],
+  [
+   "pad",
+   1,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad d:1"
+  ],
+  [
+   "pad",
+   2,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1 | Pad e:1"
+  ],
+  [
+   "pad",
+   3,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   4,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {},
+ "worn": {},
+ "legendColour": "#3a3a3a",
+ "describe": {
+  "name": "Apple Lisa keyboard (A6MB101), in front of a Lisa 2",
+  "internals": {
+   "mechanism": "rubber-dome-membrane",
+   "resolution": {
+    "step": "description",
+    "build": "rubber-dome-membrane",
+    "note": "Key Tronic foam-and-foil switches (deskthority, Apple A6MB101); the builder has no foam-and-foil build, so the membrane stack is drawn."
+   }
+  },
+  "frontHeightMm": 20.0,
+  "backHeightMm": 32.0,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": 4.0,
+  "form": {
+   "size": "other",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "none",
+   "enter": "unknown",
+   "leftShift": "unknown",
+   "rightShift": "unknown",
+   "backspace": "unknown",
+   "bottomRow": "apple",
+   "functionRow": "none",
+   "arrows": "unknown",
+   "navCluster": "none",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "other",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "unknown",
+    "os": "unknown",
+    "method": "unknown",
+    "placement": "unknown"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "textured",
+   "keyExposure": "recessed",
+   "outline": "polygon",
+   "sideProfile": "wedge"
+  },
+  "provenance": {
+   "/layout": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Seen at about 70 degrees off vertical: the back row's 14 keys, the left keys' widths and the bottom row's 1 u inset read on zoomed crops; the rest of the main block taken as the Macintosh M0110's rows (assumed: the Mac keyboard came from the Lisa's). The keypad's 4 x 5 grid seen; its keys' names assumed (Pad a-e for the unread ones)."
+   },
+   "/keycaps/legends": {
+    "source": "assumed",
+    "confidence": 0.2,
+    "by": "claude",
+    "note": "Legends cannot be read at this size and angle; none drawn."
+   },
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Sculpted caps seen; drawn with the builder's OEM-like rows (look only)."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "deskthority.net/wiki/Apple_A6MB101: Key Tronic foam and foil; drawn with the membrane build."
+   },
+   "/case/outline": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The right end is a diagonal edge; drawn as a rounded rectangle."
+   },
+   "/case/heightMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Fitted to the silhouette (no sourced size)."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Fitted to the photo through the camera; the key pitch is 19.05 mm (assumed: no sourced size or pitch for the Lisa keyboard)."
+   }
+  },
+  "colours": {
+   "case": "#d6cfae",
+   "cap": "#aaa592",
+   "legend": "#3a3a3a",
+   "accents": {
+    "#434336": "#aaa592"
+   }
+  }
+ }
+}

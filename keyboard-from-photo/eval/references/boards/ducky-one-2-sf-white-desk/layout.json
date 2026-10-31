@@ -1,0 +1,526 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: a Ducky One 2 SF (65 %, 67 keys, ANSI, US legends), white case and white caps, straight from above (a little from the front: the caps' fronts show) on a dark desk under blue light, a white USB-C cable above (not part of the board). Grey see-through legends: the number and punctuation keys print the unshifted and the shifted sign side by side at the top (1!, 2@ ... ;: '\" ,< .> /?), drawn here with the stack arrangement; letters at the top middle; icons for Tab (⇆), Caps Lock (⇩), both Shifts (⇧), Enter (↵) and Backspace (←); Ctrl, Alt, Fn, Del, PgUp, PgDn in mixed case; the Windows mark; solid triangles on the arrows. The blue Esc-place key carries Ducky's white emblem (written 🦆, drawn with the logo arrangement so the model takes its print from the photo). The number row's front faces carry F1-F12 (F8-F12 read; F1-F7 faint, read as the run). Rows: Esc, 1-0, -, =, 2 u Backspace, Del; 1.5 u Tab and backslash, PgUp; 1.75 u Caps, 2.25 u Enter, PgDn; 2.25 u left Shift, a 2 u right Shift, the up arrow at 14.25 u and nothing right of it; 1.25 u Ctrl, Win, Alt, a 6.25 u space bar, 1 u Alt and Fn, a 1.25 u right Ctrl and the three arrows from 13.25 u. The Del/PgUp/PgDn column stands 0.25 u apart at 15.25 u (a dark strip of the plate shows between), and the up arrow and the arrows line up with it (widths measured on the caps' bases: the right Shift's is twice a 1 u cap's, the right Ctrl's 1.3 times Fn's).",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ],
+  "col": [
+   15.25,
+   0
+  ]
+ },
+ "guess": [
+  112,
+  6,
+  22
+ ],
+ "fitAxes": {
+  "col": "y"
+ },
+ "perspective": true,
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   2,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   3,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2 | Up:1"
+  ],
+  [
+   "main",
+   4,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1 | Fn:1 | Right Ctrl:1.25 | Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "col",
+   0,
+   "Del:1"
+  ],
+  [
+   "col",
+   1,
+   "Page Up:1"
+  ],
+  [
+   "col",
+   2,
+   "Page Down:1"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack",
+   "front": "F1"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack",
+   "front": "F2"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack",
+   "front": "F3"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack",
+   "front": "F4"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack",
+   "front": "F5"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack",
+   "front": "F6"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack",
+   "front": "F7"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack",
+   "front": "F8"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack",
+   "front": "F9"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack",
+   "front": "F10"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack",
+   "front": "F11"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack",
+   "front": "F12"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "Esc": {
+   "main": "🦆",
+   "style": "logo"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "⇆",
+   "style": "center"
+  },
+  "Caps Lock": {
+   "main": "⇩",
+   "style": "center"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "small"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Del": {
+   "main": "Del",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "PgUp",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "PgDn",
+   "style": "small"
+  },
+  "Up": {
+   "main": "▲",
+   "style": "small"
+  },
+  "Left": {
+   "main": "◀",
+   "style": "small"
+  },
+  "Down": {
+   "main": "▼",
+   "style": "small"
+  },
+  "Right": {
+   "main": "▶",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#8c8c8e",
+ "describe": {
+  "name": "Ducky One 2 SF, white, blue logo key",
+  "colours": {
+   "case": "#e9e9e7",
+   "cap": "#f0f0ee",
+   "legend": "#8c8c8e"
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "cues",
+    "build": "mx-plate-pcb",
+    "note": "Ducky's One 2 boards ship with Cherry MX switches (catalog/boards.json ducky-one-2 lists PBT caps; the One line lists Cherry MX). Not seen; the plate, PCB and stabilizers are the MX build's typical ones (assumed)."
+   }
+  },
+  "frontHeightMm": 16.0,
+  "backHeightMm": 22.0,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": -3.0,
+  "cornersInCamera": true,
+  "form": {
+   "size": "65",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "none",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "double-shot",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Sculpted rows seen on the caps' fronts; Ducky's stock caps are OEM-like (look, not sourced)."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "catalog/boards.json ducky-one-2: the One 2 SF Pure White is listed with double-shot PBT caps."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI signs."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The case outline (gold mask corners) round the fitted key grid at 19.05 mm per u. catalog/boards.json has no One 2 SF size (ducky-one-2 SF: null); the One 3 SF's 335 x 110 mm (ducky-one) is another model and is not used."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.2,
+    "by": "claude",
+    "note": "Not visible from above and not sourced for the One 2 SF: a low case with floating caps assumed (front 16, back 22 mm)."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The caps' skirts stand clear of the white rim, which rises a few mm round the plate (by eye): -3 mm."
+   },
+   "/internals": {
+    "source": "assumed",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Cherry MX on Ducky's One 2 line; not seen."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "White, read by eye through the photo's blue cast."
+   }
+  }
+ }
+}

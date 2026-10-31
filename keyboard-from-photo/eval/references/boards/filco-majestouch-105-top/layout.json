@@ -1,0 +1,773 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: a Filco Majestouch (full size, black) with a Japanese JIS layout printed in Latin letters only (no kana on the caps): 108 keys counted. Number row of fifteen 1 u keys (E/J, 1-0, - =, ^ ~, ¥ |, a 1 u Backspace with ←), Q row ending @ ` and [ { before a JIS (ISO-shaped) Enter, home row ending ; +, : *, ] }, a 2.25 u left Shift and a 1.75 u right Shift with \\ _ (ro) before it, and a bottom row Ctrl, Windows, Alt, Muhenkan (⊗), a short space bar, Henkan (○), Kana, Alt, Menu, Ctrl (no right Windows key). Letters printed at the upper left, shifted signs above the main one at the left. Standard places: Esc, F1 at 2, F5 at 6.5, F9 at 11 u, PrtSc/ScrLk/Pause and the nav block at 15.25 u, the numpad at 18.5 u. FILCO logo at the back right over the numpad, a 'Lock' line with the num, caps, scroll lights under it. Photographed from a little in front of straight above.",
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   2,
+   0
+  ],
+  "f5": [
+   6.5,
+   0
+  ],
+  "f9": [
+   11,
+   0
+  ],
+  "fnav": [
+   15.25,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   15.25,
+   0
+  ],
+  "pad": [
+   18.5,
+   0
+  ]
+ },
+ "guess": [
+  40,
+  8,
+  6
+ ],
+ "perspective": true,
+ "corners": [
+  [
+   95.2,
+   433.2
+  ],
+  [
+   967.7,
+   433.2
+  ],
+  [
+   1000.4,
+   688.1
+  ],
+  [
+   57.3,
+   695.8
+  ]
+ ],
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fnav",
+   0,
+   "Print Screen:1 | Scroll Lock:1 | Pause:1"
+  ],
+  [
+   "main",
+   1.5,
+   "E/J:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | ^:1 | ¥:1 | Backspace:1"
+  ],
+  [
+   "main",
+   2.5,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | @:1 | [:1 | Enter:iso"
+  ],
+  [
+   "main",
+   3.5,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ::1 | ]:1"
+  ],
+  [
+   "main",
+   4.5,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | \\:1 | Right Shift:1.75"
+  ],
+  [
+   "main",
+   5.5,
+   "Ctrl:1.25 | Win:1 | Alt:1.25 | Muhenkan:1 | Space:4.5 | Henkan:1.25 | Kana:1.25 | Right Alt:1.25 | Menu:1 | Right Ctrl:1.25"
+  ],
+  [
+   "nav",
+   1.5,
+   "Insert:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   2.5,
+   "Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "arrows",
+   4.5,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.5,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   1.5,
+   "Num Lock:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2.5,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   3.5,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   4.5,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   5.5,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "Esc",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "Print Screen": {
+   "main": "Print\nScreen",
+   "extra": [
+    "SysRq"
+   ],
+   "style": "fkey"
+  },
+  "Scroll Lock": {
+   "main": "Scroll\nLock",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "Pause",
+   "extra": [
+    "Break"
+   ],
+   "style": "fkey"
+  },
+  "E/J": {
+   "main": "E/J",
+   "style": "left-small"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "nordic"
+  },
+  "2": {
+   "shift": "\"",
+   "main": "2",
+   "style": "nordic"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "nordic"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "nordic"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "nordic"
+  },
+  "6": {
+   "shift": "&",
+   "main": "6",
+   "style": "nordic"
+  },
+  "7": {
+   "shift": "'",
+   "main": "7",
+   "style": "nordic"
+  },
+  "8": {
+   "shift": "(",
+   "main": "8",
+   "style": "nordic"
+  },
+  "9": {
+   "shift": ")",
+   "main": "9",
+   "style": "nordic"
+  },
+  "0": {
+   "shift": "",
+   "main": "0",
+   "style": "nordic"
+  },
+  "-": {
+   "shift": "=",
+   "main": "-",
+   "style": "nordic"
+  },
+  "^": {
+   "shift": "~",
+   "main": "^",
+   "style": "nordic"
+  },
+  "¥": {
+   "shift": "|",
+   "main": "¥",
+   "style": "nordic"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "Tab",
+   "extra": [
+    "⇤",
+    "⇥"
+   ],
+   "style": "tab"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "left-top"
+  },
+  "W": {
+   "main": "W",
+   "style": "left-top"
+  },
+  "E": {
+   "main": "E",
+   "style": "left-top"
+  },
+  "R": {
+   "main": "R",
+   "style": "left-top"
+  },
+  "T": {
+   "main": "T",
+   "style": "left-top"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "left-top"
+  },
+  "U": {
+   "main": "U",
+   "style": "left-top"
+  },
+  "I": {
+   "main": "I",
+   "style": "left-top"
+  },
+  "O": {
+   "main": "O",
+   "style": "left-top"
+  },
+  "P": {
+   "main": "P",
+   "style": "left-top"
+  },
+  "A": {
+   "main": "A",
+   "style": "left-top"
+  },
+  "S": {
+   "main": "S",
+   "style": "left-top"
+  },
+  "D": {
+   "main": "D",
+   "style": "left-top"
+  },
+  "F": {
+   "main": "F",
+   "style": "left-top"
+  },
+  "G": {
+   "main": "G",
+   "style": "left-top"
+  },
+  "H": {
+   "main": "H",
+   "style": "left-top"
+  },
+  "J": {
+   "main": "J",
+   "style": "left-top"
+  },
+  "K": {
+   "main": "K",
+   "style": "left-top"
+  },
+  "L": {
+   "main": "L",
+   "style": "left-top"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "left-top"
+  },
+  "X": {
+   "main": "X",
+   "style": "left-top"
+  },
+  "C": {
+   "main": "C",
+   "style": "left-top"
+  },
+  "V": {
+   "main": "V",
+   "style": "left-top"
+  },
+  "B": {
+   "main": "B",
+   "style": "left-top"
+  },
+  "N": {
+   "main": "N",
+   "style": "left-top"
+  },
+  "M": {
+   "main": "M",
+   "style": "left-top"
+  },
+  "@": {
+   "shift": "`",
+   "main": "@",
+   "style": "nordic"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "nordic"
+  },
+  "Enter": {
+   "main": "Enter\n↵",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "CapsLock",
+   "style": "left-small"
+  },
+  ";": {
+   "shift": "+",
+   "main": ";",
+   "style": "nordic"
+  },
+  ":": {
+   "shift": "*",
+   "main": ":",
+   "style": "nordic"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "nordic"
+  },
+  "Shift": {
+   "main": "⇧Shift",
+   "style": "left-small"
+  },
+  "Right Shift": {
+   "main": "⇧Shift",
+   "style": "left-small"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "nordic"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "nordic"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "nordic"
+  },
+  "\\": {
+   "shift": "_",
+   "main": "\\",
+   "style": "nordic"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Muhenkan": {
+   "main": "⊗",
+   "style": "center"
+  },
+  "Henkan": {
+   "main": "○",
+   "style": "center"
+  },
+  "Kana": {
+   "main": "Kana",
+   "style": "small"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Insert": {
+   "main": "Insert",
+   "style": "small"
+  },
+  "Home": {
+   "main": "Home",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "Page\nUp",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "Delete",
+   "style": "small"
+  },
+  "End": {
+   "main": "End",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "Page\nDown",
+   "style": "small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  },
+  "Num Lock": {
+   "main": "Num\nLock",
+   "style": "small"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "−",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad Enter": {
+   "main": "Enter",
+   "style": "small"
+  },
+  "Pad 7": {
+   "main": "7",
+   "extra": [
+    "Home"
+   ],
+   "style": "numpad"
+  },
+  "Pad 8": {
+   "main": "8",
+   "extra": [
+    "↑"
+   ],
+   "style": "numpad"
+  },
+  "Pad 9": {
+   "main": "9",
+   "extra": [
+    "Pg Up"
+   ],
+   "style": "numpad"
+  },
+  "Pad 4": {
+   "main": "4",
+   "extra": [
+    "←"
+   ],
+   "style": "numpad"
+  },
+  "Pad 6": {
+   "main": "6",
+   "extra": [
+    "→"
+   ],
+   "style": "numpad"
+  },
+  "Pad 1": {
+   "main": "1",
+   "extra": [
+    "End"
+   ],
+   "style": "numpad"
+  },
+  "Pad 2": {
+   "main": "2",
+   "extra": [
+    "↓"
+   ],
+   "style": "numpad"
+  },
+  "Pad 3": {
+   "main": "3",
+   "extra": [
+    "Pg Dn"
+   ],
+   "style": "numpad"
+  },
+  "Pad 0": {
+   "main": "0",
+   "extra": [
+    "Ins"
+   ],
+   "style": "numpad"
+  },
+  "Pad .": {
+   "main": ".",
+   "extra": [
+    "Del"
+   ],
+   "style": "numpad"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#d4d3cc",
+ "describe": {
+  "name": "Filco Majestouch, black, Japanese (JIS)",
+  "colours": {
+   "case": "#17181a",
+   "cap": "#24252a",
+   "legend": "#d4d3cc"
+  },
+  "decals": [
+   {
+    "kind": "logo",
+    "text": "FILCO",
+    "photoBoxPx": [
+     860,
+     437,
+     962,
+     463
+    ]
+   },
+   {
+    "kind": "light",
+    "text": "Lock: num, caps, scroll",
+    "photoBoxPx": [
+     814,
+     468,
+     958,
+     492
+    ]
+   }
+  ],
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json filco-majestouch-2: Cherry MX switches. The plate, PCB and stabilizers drawn are the MX build's typical ones (assumed)."
+   }
+  },
+  "frontHeightMm": 22.0,
+  "backHeightMm": 32.0,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": 3.0,
+  "fitHeights": "front",
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "jis",
+   "enter": "iso",
+   "leftShift": "ansi",
+   "rightShift": "other",
+   "backspace": "1u",
+   "bottomRow": "jis",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "other",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "ja-JP",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "top-left"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 4.0,
+   "heightMm": {
+    "front": 22.0,
+    "back": 32.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "assumed",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "A top-down photo shows no side profile; the Majestouch ships with OEM-height sculpted caps (product knowledge, not in boards.json)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "JIS keys seen (E/J, ¥, @ and [ beside P, : and ] on the home row, \\ _ before right Shift, Muhenkan ⊗, Henkan ○, Kana) but no kana printed: a Japanese layout with Latin-only legends."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json filco-majestouch-2 notes: full size 38.6 mm high overall (iFixit, with caps). The back is that less the caps' rise over the case top (9 mm OEM cap less the 3 mm sink): about 32 mm; the front (not sourced) fitted to the silhouette."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Small rounded corners read off the zoomed photo (about 4 px at 40 px per 19.05 mm)."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Cherry MX switches (catalog/boards.json filco-majestouch-2)."
+   }
+  }
+ }
+}

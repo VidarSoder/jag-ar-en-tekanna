@@ -47,7 +47,9 @@ catalog/
 `heightBack` are case heights, and `notes` says whether keycaps are included. A model sold in
 several sizes keeps one block per size inside `dimensionsMm` (e.g. `"tkl": {...}`), and `variants`
 where the source lists them. `priority` 1-39 follows the named boards' order in the goal; 40-74 are the
-rest of the study's models in the study table's order.
+rest of the study's models in the study table's order. The Apple designs the goal names (`apple-...`, added
+2026-10-31) have `priority` null and a `pitchMm` ({value, source}) where a source gives the key pitch;
+a computer's or laptop's size is the whole machine.
 
 ## An entry in looks.json
 

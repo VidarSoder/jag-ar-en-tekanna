@@ -1,0 +1,593 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: Magic Keyboard for iPad Pro 11-inch, black, Japanese (JIS) legends with kana, seen from the front and well above, the iPad and hinge behind it at the top. No function row. The 11-inch board squeezes its edge keys: a 1.125 u 1, three 0.75 u keys (- ^ ¥) and a 0.875 u delete; a 0.625 u tab, @ and [ at 0.75 u and an inverted-L Return (1.125 u above, 1 u below); ctrl 0.75 u, : and ] at 0.75 u; shifts 1.125 u with the ろ key beside the right one; caps lock 0.75 u, option, cmd, 英数, a 3.625 u space bar, かな, cmd, the globe key (0.875 u) and half-height arrows (left, down, right below, up above down). Widths read on a straightened copy of the deck at 96 px per key; the trackpad below. Kana on every key's lower right.",
+ "corners": [
+  [
+   393.0,
+   98.0
+  ],
+  [
+   1528.0,
+   98.0
+  ],
+  [
+   1852.0,
+   917.0
+  ],
+  [
+   70.0,
+   917.0
+  ]
+ ],
+ "blocks": {
+  "main": [
+   0,
+   0
+  ],
+  "arrows": [
+   10.25,
+   0
+  ],
+  "arrows2": [
+   11.25,
+   0
+  ]
+ },
+ "boardU": [
+  13.54,
+  9.375
+ ],
+ "perspective": true,
+ "guess": [
+  107.7,
+  28,
+  135
+ ],
+ "rows": [
+  [
+   "main",
+   0,
+   "1:1.125 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:0.75 | ^:0.75 | ¥:0.75 | Delete:0.875"
+  ],
+  [
+   "main",
+   1,
+   "Tab:0.625 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | @:0.75 | [:0.75 | Return:L1.125/1"
+  ],
+  [
+   "main",
+   2,
+   "Ctrl:0.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ::0.75 | ]:0.75"
+  ],
+  [
+   "main",
+   3,
+   "Shift:1.125 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Ro:1 | Right Shift:1.125"
+  ],
+  [
+   "main",
+   4,
+   "Caps Lock:0.75 | Option:1 | Command:1 | Eisu:1 | Space:3.625 | Kana:1 | Right Command:1 | Globe:0.875"
+  ],
+  [
+   "arrows",
+   4.5,
+   "Left:1x0.5 | Down:1x0.5 | Right:1x0.5"
+  ],
+  [
+   "arrows2",
+   4,
+   "Up:1x0.5"
+  ]
+ ],
+ "legends": {
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "altgr": "ぬ",
+   "style": "nordic"
+  },
+  "2": {
+   "shift": "\"",
+   "main": "2",
+   "altgr": "ふ",
+   "style": "nordic"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "altgr": "あ",
+   "extra": [
+    "ぁ"
+   ],
+   "style": "nordic"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "altgr": "う",
+   "extra": [
+    "ぅ"
+   ],
+   "style": "nordic"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "altgr": "え",
+   "extra": [
+    "ぇ"
+   ],
+   "style": "nordic"
+  },
+  "6": {
+   "shift": "&",
+   "main": "6",
+   "altgr": "お",
+   "extra": [
+    "ぉ"
+   ],
+   "style": "nordic"
+  },
+  "7": {
+   "shift": "'",
+   "main": "7",
+   "altgr": "や",
+   "extra": [
+    "ゃ"
+   ],
+   "style": "nordic"
+  },
+  "8": {
+   "shift": "(",
+   "main": "8",
+   "altgr": "ゆ",
+   "extra": [
+    "ゅ"
+   ],
+   "style": "nordic"
+  },
+  "9": {
+   "shift": ")",
+   "main": "9",
+   "altgr": "よ",
+   "extra": [
+    "ょ"
+   ],
+   "style": "nordic"
+  },
+  "0": {
+   "main": "0",
+   "altgr": "わ",
+   "extra": [
+    "を"
+   ],
+   "style": "nordic"
+  },
+  "-": {
+   "shift": "=",
+   "main": "-",
+   "altgr": "ほ",
+   "style": "nordic"
+  },
+  "^": {
+   "shift": "~",
+   "main": "^",
+   "altgr": "へ",
+   "style": "nordic"
+  },
+  "¥": {
+   "shift": "|",
+   "main": "¥",
+   "altgr": "ー",
+   "style": "nordic"
+  },
+  "@": {
+   "shift": "`",
+   "main": "@",
+   "altgr": "゛",
+   "style": "nordic"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "altgr": "゜",
+   "extra": [
+    "「"
+   ],
+   "style": "nordic"
+  },
+  ";": {
+   "shift": "+",
+   "main": ";",
+   "altgr": "れ",
+   "style": "nordic"
+  },
+  ":": {
+   "shift": "*",
+   "main": ":",
+   "altgr": "け",
+   "style": "nordic"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "altgr": "む",
+   "extra": [
+    "」"
+   ],
+   "style": "nordic"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "altgr": "ね",
+   "extra": [
+    "、"
+   ],
+   "style": "nordic"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "altgr": "る",
+   "extra": [
+    "。"
+   ],
+   "style": "nordic"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "altgr": "め",
+   "extra": [
+    "・"
+   ],
+   "style": "nordic"
+  },
+  "Ro": {
+   "shift": "_",
+   "main": "\\",
+   "altgr": "ろ",
+   "style": "nordic"
+  },
+  "Q": {
+   "main": "Q",
+   "altgr": "た",
+   "style": "nordic"
+  },
+  "W": {
+   "main": "W",
+   "altgr": "て",
+   "style": "nordic"
+  },
+  "E": {
+   "main": "E",
+   "altgr": "い",
+   "extra": [
+    "ぃ"
+   ],
+   "style": "nordic"
+  },
+  "R": {
+   "main": "R",
+   "altgr": "す",
+   "style": "nordic"
+  },
+  "T": {
+   "main": "T",
+   "altgr": "か",
+   "style": "nordic"
+  },
+  "Y": {
+   "main": "Y",
+   "altgr": "ん",
+   "style": "nordic"
+  },
+  "U": {
+   "main": "U",
+   "altgr": "な",
+   "style": "nordic"
+  },
+  "I": {
+   "main": "I",
+   "altgr": "に",
+   "style": "nordic"
+  },
+  "O": {
+   "main": "O",
+   "altgr": "ら",
+   "style": "nordic"
+  },
+  "P": {
+   "main": "P",
+   "altgr": "せ",
+   "style": "nordic"
+  },
+  "A": {
+   "main": "A",
+   "altgr": "ち",
+   "style": "nordic"
+  },
+  "S": {
+   "main": "S",
+   "altgr": "と",
+   "style": "nordic"
+  },
+  "D": {
+   "main": "D",
+   "altgr": "し",
+   "style": "nordic"
+  },
+  "F": {
+   "main": "F",
+   "altgr": "は",
+   "style": "nordic"
+  },
+  "G": {
+   "main": "G",
+   "altgr": "き",
+   "style": "nordic"
+  },
+  "H": {
+   "main": "H",
+   "altgr": "く",
+   "style": "nordic"
+  },
+  "J": {
+   "main": "J",
+   "altgr": "ま",
+   "style": "nordic"
+  },
+  "K": {
+   "main": "K",
+   "altgr": "の",
+   "style": "nordic"
+  },
+  "L": {
+   "main": "L",
+   "altgr": "り",
+   "style": "nordic"
+  },
+  "Z": {
+   "main": "Z",
+   "altgr": "つ",
+   "extra": [
+    "っ"
+   ],
+   "style": "nordic"
+  },
+  "X": {
+   "main": "X",
+   "altgr": "さ",
+   "style": "nordic"
+  },
+  "C": {
+   "main": "C",
+   "altgr": "そ",
+   "style": "nordic"
+  },
+  "V": {
+   "main": "V",
+   "altgr": "ひ",
+   "style": "nordic"
+  },
+  "B": {
+   "main": "B",
+   "altgr": "こ",
+   "style": "nordic"
+  },
+  "N": {
+   "main": "N",
+   "altgr": "み",
+   "style": "nordic"
+  },
+  "M": {
+   "main": "M",
+   "altgr": "も",
+   "style": "nordic"
+  },
+  "Delete": {
+   "main": "⌫",
+   "style": "right-bottom"
+  },
+  "Tab": {
+   "main": "⇥",
+   "style": "left-bottom"
+  },
+  "Return": {
+   "main": "↩",
+   "style": "right-bottom"
+  },
+  "Ctrl": {
+   "main": "ctrl",
+   "extra": [
+    "^"
+   ],
+   "style": "apple-mod"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "left-bottom"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "right-bottom"
+  },
+  "Caps Lock": {
+   "main": "⇪",
+   "extra": [
+    "●"
+   ],
+   "style": "left-bottom"
+  },
+  "Option": {
+   "main": "option",
+   "extra": [
+    "⌥"
+   ],
+   "style": "apple-mod"
+  },
+  "Command": {
+   "main": "cmd",
+   "extra": [
+    "⌘"
+   ],
+   "style": "apple-mod"
+  },
+  "Right Command": {
+   "main": "cmd",
+   "extra": [
+    "⌘"
+   ],
+   "style": "apple-mod"
+  },
+  "Eisu": {
+   "main": "英数",
+   "style": "small"
+  },
+  "Kana": {
+   "main": "かな",
+   "style": "small"
+  },
+  "Globe": {
+   "main": "🌐",
+   "style": "center"
+  },
+  "Up": {
+   "main": "▲",
+   "style": "small"
+  },
+  "Down": {
+   "main": "▼",
+   "style": "small"
+  },
+  "Left": {
+   "main": "◀",
+   "style": "small"
+  },
+  "Right": {
+   "main": "▶",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#f2f2f2",
+ "profile": "chiclet",
+ "describe": {
+  "name": "Magic Keyboard for iPad Pro 11-inch, Japanese",
+  "colours": {
+   "case": "#2c2c2e",
+   "cap": "#1a1a1c",
+   "legend": "#f2f2f2"
+  },
+  "internals": {
+   "mechanism": "scissor",
+   "resolution": {
+    "step": "cues",
+    "build": "scissor-membrane",
+    "note": "Island keys on a laptop deck: scissor keys over a membrane, the known build of this class (assumed, not visible)."
+   }
+  },
+  "fitHeights": false,
+  "frontHeightMm": 4.0,
+  "backHeightMm": 6.0,
+  "cornerRadiusMm": 12.0,
+  "keySinkMm": 1.0,
+  "decals": [
+   {
+    "kind": "other",
+    "text": "trackpad",
+    "photoBoxPx": [
+     610,
+     586,
+     1329,
+     887
+    ]
+   }
+  ],
+  "form": {
+   "size": "65",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "chiclet",
+   "integration": "tablet-cover"
+  },
+  "layout": {
+   "standard": "jis",
+   "enter": "other",
+   "leftShift": "other",
+   "rightShift": "other",
+   "backspace": "other",
+   "bottomRow": "jis",
+   "functionRow": "none",
+   "arrows": "inverted-t-half-height",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "chiclet",
+   "sculpt": "uniform",
+   "dish": "flat",
+   "material": "abs",
+   "legends": {
+    "language": "ja-JP",
+    "languages": [
+     "ja-JP",
+     "en-US"
+    ],
+    "os": "mac",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "other",
+   "finish": "textured",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "flat"
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Flat island caps; drawn with the builder's approximate chiclet shape (no sourced numbers)."
+   },
+   "/keycaps/legends/languages": {
+    "source": "seen",
+    "confidence": 0.85,
+    "by": "claude",
+    "note": "JIS kana on every key's lower right (altgr; the small kana in extra) beside the Latin legends. The builder's fonts have no Japanese, so kana, 英数 and かな are in the description but not drawn."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The base's top face (answers' corners) in key units times 19.05 mm: catalog/boards.json has no size for the 11-inch Magic Keyboard (Apple publishes none), and its pitch is not 19.05 mm."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Not sourced; 4-6 mm assumed for the keyboard base. The cantilevered iPad and its hinge behind (part of the gold mask's top strip) cannot be drawn."
+   },
+   "/case/material": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Polyurethane-covered deck (looks like fabric-free soft plastic)."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "The trackpad boxed in the photo by eye: a flat picture on the case top."
+   }
+  }
+ },
+ "seams": "any",
+ "fitAxes": {
+  "arrows": "",
+  "arrows2": ""
+ }
+}

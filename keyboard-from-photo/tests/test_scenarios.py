@@ -30,7 +30,8 @@ sys.path.insert(0, str(PART / "building"))
 from builder import Builder  # noqa: E402
 
 SCHEMA = Draft202012Validator(json.loads((PART / "description" / "keyboard-1.schema.json").read_text()), format_checker=FormatChecker())
-BOARDS = sorted((PART / "eval" / "references" / "boards").iterdir())
+# Built references only: a board still being read has its layout and no model yet.
+BOARDS = sorted(b for b in (PART / "eval" / "references" / "boards").iterdir() if (b / "model.glb").exists())
 REFERENCES = {b.name: json.loads((b / "reference.json").read_text())["keyboard"] for b in BOARDS}
 MARK_KINDS = ["stain", "dirt", "scratch", "shine", "sticker", "discoloration"]
 

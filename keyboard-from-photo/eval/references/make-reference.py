@@ -9,6 +9,17 @@
     check.json       IoU against the gold mask, the camera's residual, counts
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/eval/references/make-reference.py <id> [...]
+
+A split board (layout.json "bodies", fitted per body by measuring/keys.py) is described with
+keyboard/1 bodies[]: every key names its body, and each body gets its placement (where it lies,
+relative to where the layout draws it) and its outline. One body (layout.json "referenceBody", else
+the first) stays where the layout draws it; the others' key centres go back through the key plane
+(a homography from u to the photo, fitted to every key once the bodies are placed, a few rounds) and
+a rigid fit of each body's layout onto them gives its turn and shift. The camera is fitted to every
+key's top as the builder places it. Each body's outline is read by eye as corners in the photo
+(layout.json bodies.<id>.outlinePx, on the case's top face) and put on the case top through the
+camera, into the body's own frame. The case's extent is then the placed outlines' (the builder's), and
+refine_case is not used.
 """
 
 import json
@@ -24,12 +35,12 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "measuring"))
 sys.path.insert(0, str(HERE.parent.parent / "building"))
 from builder import Builder  # noqa: E402
-from keys import apply_h, homography, parse, to_straight  # noqa: E402
-from viewing.camera import Camera, fit_camera, place_on_case  # noqa: E402
+from keys import apply_h, corners_of, homography, parse, to_straight, turn  # noqa: E402
+from viewing.camera import Camera, fit_camera, place_on_case, ray_to_plane  # noqa: E402
 from viewing.render import edges, rasterize, shade  # noqa: E402
 
 GOLD = HERE.parent / "gold"
-PITCH = 19.05
+PITCH = 19.05                                                # the key pitch; a board with its own (layout.json describe.pitchMm) sets it in make()
 BUILDER = None                                               # the one builder (building/builder.py), started by make()
 
 # Shapes the profile table has no sourced numbers for, drawn so a board looks like itself until a
@@ -44,9 +55,10 @@ APPROXIMATE = {
 }
 
 
-def bezel_of(kb, extent_u, pitch=PITCH):
+def bezel_of(kb, extent_u, pitch=None):
     """The border (mm) between the key grid (the builder's, rotated keys by their corners) and a case
     outline given in u (left, back, right, front)."""
+    pitch = pitch or PITCH
     _, (gx0, gy0, gx1, gy1) = BUILDER.ref(kb)
     left, back, right, front = extent_u
     return {"left": round((gx0 - left) * pitch, 2), "top": round((gy0 - back) * pitch, 2),
@@ -125,19 +137,32 @@ def profile_row(key, layout):
         return "uniform"
     if key["block"] in ROWS:
         return ROWS[key["block"]]
-    rows = sorted({float(y) for b, y, _ in layout["rows"] if b not in ROWS})
+    own = layout["bodies"][key["body"]]["rows"] if key.get("body") else layout["rows"]   # a split board: its body's rows
+    rows = sorted({float(y) for b, y, _ in own if b not in ROWS})
     rank = min(range(len(rows)), key=lambda i: abs(rows[i] - key["layoutY"]))
     return ("R1", "R2", "R3")[rank] if rank < 3 else "R4"
 
 
+def key_photo(fit):
+    """(key, points in u on the key, unturned) -> photo pixels: through the key fit (a split board's
+    through its body's fit, the key's turn applied)."""
+    if not fit.get("bodies"):
+        ph = Photo(fit)
+        return lambda k, uv: ph.to_photo(uv)
+    photos = {b: Photo(f) for b, f in fit["bodies"].items()}
+    return lambda k, uv: photos[k["body"]].to_photo(turn(uv, k.get("r", 0), k.get("rx", 0), k.get("ry", 0)))
+
+
 def describe(id_, layout, fit, photo_img, mask):
     """The keyboard/1 description and the case, from the measurement."""
-    ph = Photo(fit)
+    split = bool(layout.get("bodies"))
+    ph = None if split else Photo(fit)
+    to_photo = key_photo(fit)
     keys = fit["keys"]
     rgb = []
     for k in keys:
         uu, vv = np.meshgrid(np.linspace(k["x"] + 0.3, k["x"] + k["w"] - 0.3, 7), np.linspace(k["y"] + 0.3, k["y"] + k["h"] - 0.3, 7))
-        px = ph.to_photo(np.c_[uu.ravel(), vv.ravel()])
+        px = to_photo(k, np.c_[uu.ravel(), vv.ravel()])
         v = sample(photo_img, px)
         bright = v.sum(1)
         rgb.append(np.median(v[bright <= np.percentile(bright, 70)], 0))     # leave the legend's pixels out
@@ -155,6 +180,10 @@ def describe(id_, layout, fit, photo_img, mask):
             entry["legend"] = legend
         if "x2" in k:
             entry.update(x2=k["x2"], y2=k["y2"], w2=k["w2"], h2=k["h2"])
+        if k.get("body"):                                   # a split board: the key's body, and its turn
+            entry["body"] = k["body"]
+        if k.get("r"):
+            entry.update(r=k["r"], rx=k["rx"], ry=k["ry"])
         if own:
             entry["colour"] = {"cap": c}
         keyed.append(entry)
@@ -173,10 +202,22 @@ def describe(id_, layout, fit, photo_img, mask):
         for e in g:
             e["colour"] = {"cap": c}
     # the case: mask pixels outside every key slot
-    Wc, Hc = ph.size
     ys, xs = np.nonzero(np.asarray(mask) > 127)
     pick = np.random.default_rng(0).choice(len(xs), min(40000, len(xs)), replace=False)
     pts = np.c_[xs[pick], ys[pick]].astype(float)
+    if split:                                               # each key's slot drawn in the photo through its body's fit
+        slots = Image.new("L", photo_img.size, 0)
+        draw = ImageDraw.Draw(slots)
+        for k in keys:
+            for (x, y, w, h) in [(k["x"], k["y"], k["w"], k["h"])] + ([(k["x"] + k["x2"], k["y"] + k["y2"], k["w2"], k["h2"])] if "x2" in k else []):
+                q = to_photo(k, np.array([[x - 0.08, y - 0.08], [x + w + 0.08, y - 0.08], [x + w + 0.08, y + h + 0.08], [x - 0.08, y + h + 0.08]]))
+                draw.polygon([tuple(p) for p in q], fill=255)
+        case_rgb = np.median(sample(photo_img, pts[sample(slots, pts) < 128]), 0)
+        meta = layout.get("describe", {})
+        case = {"extentU": None, "frontHeightMm": meta.get("frontHeightMm", 18.0), "backHeightMm": meta.get("backHeightMm", 26.0),
+                "cornerRadiusMm": meta.get("cornerRadiusMm", 7.0), "keySinkMm": meta.get("keySinkMm", 3.0)}
+        return assemble(id_, layout, keyed, alpha, case_rgb, None), case
+    Wc, Hc = ph.size
     u = ph.straight_to_u(apply_h(ph.H, pts))
     outside = np.ones(len(u), bool)
     for k in keys:
@@ -184,6 +225,19 @@ def describe(id_, layout, fit, photo_img, mask):
             outside &= ~((u[:, 0] > x - 0.08) & (u[:, 0] < x + w + 0.08) & (u[:, 1] > y - 0.08) & (u[:, 1] < y + h + 0.08))
     case_rgb = np.median(sample(photo_img, pts[outside]), 0)
     corners_u = ph.straight_to_u(np.array([[0, 0], [Wc, 0], [Wc, Hc], [0, Hc]], float))
+    if layout.get("anchors"):
+        # anchors place the keys' plane, and the straightened frame is only a box round it: the
+        # case's outline is the top face's corners read by eye (answers/<id>.json), on that plane
+        ans = json.loads((GOLD / "answers" / f"{id_}.json").read_text())
+        quad = np.array(ans["corners"], float) * photo_img.size
+        corners_u = ph.straight_to_u(apply_h(ph.H, quad))
+    if layout.get("describe", {}).get("caseCentred") and layout["describe"].get("caseSizeMm"):
+        # the case at its sourced size, centred on the key grid
+        gx = [v for k in keys for v in (k["x"], k["x"] + k["w"])]
+        gy = [v for k in keys for v in (k["y"], k["y"] + k["h"])]
+        cx, cy = (min(gx) + max(gx)) / 2, (min(gy) + max(gy)) / 2
+        wu, du = (v / PITCH / 2 for v in layout["describe"]["caseSizeMm"])
+        corners_u = np.array([[cx - wu, cy - du], [cx + wu, cy - du], [cx + wu, cy + du], [cx - wu, cy + du]])
     left, back = corners_u[:, 0].min(), corners_u[:, 1].min()
     right, front = corners_u[:, 0].max(), corners_u[:, 1].max()
     meta = layout.get("describe", {})
@@ -191,12 +245,21 @@ def describe(id_, layout, fit, photo_img, mask):
             "frontHeightMm": meta.get("frontHeightMm", 18.0), "backHeightMm": meta.get("backHeightMm", 26.0),
             "cornerRadiusMm": meta.get("cornerRadiusMm", 7.0), "keySinkMm": meta.get("keySinkMm", 3.0)}
     width_mm, depth_mm = (right - left) * PITCH, (front - back) * PITCH
+    return assemble(id_, layout, keyed, alpha, case_rgb, (width_mm, depth_mm)), case
+
+
+def assemble(id_, layout, keyed, alpha, case_rgb, footprint):
+    """The description from the keys, their colours and the case's (footprint: width, depth in mm;
+    None for a split board, whose case the bodies' outlines make)."""
+    meta = layout.get("describe", {})
+    width_mm, depth_mm = footprint or (0.0, 0.0)
     kb = {
         "schema": "keyboard/1", "id": id_, "name": meta.get("name", id_),
-        "form": meta["form"], "layout": meta["layout"],
+        "form": meta["form"], "layout": {**meta["layout"], **({"pitchMm": {"x": PITCH, "y": PITCH}} if PITCH != 19.05 else {})},
         "keys": keyed,
         "keycaps": {**meta["keycaps"], "colourway": {"alpha": {"cap": hex_of(alpha)}}},
         **({"internals": meta["internals"]} if "internals" in meta else {}),
+        **({"switches": meta["switches"]} if "switches" in meta else {}),
         "case": {**meta.get("case", {}), "colour": hex_of(case_rgb),
                  "footprintMm": {"width": round(float(width_mm), 1), "depth": round(float(depth_mm), 1)}},
         "provenanceDefault": {"source": "measured", "by": "claude", "ref": f"eval/gold/photos/{id_}.jpg",
@@ -204,8 +267,11 @@ def describe(id_, layout, fit, photo_img, mask):
         "provenance": meta.get("provenance", {}),
         "notes": layout.get("about", ""),
     }
+    if not footprint:                                       # set once the bodies are placed and outlined
+        del kb["case"]["footprintMm"]
+        kb["bodies"] = [{"id": b, "role": own.get("role", b if b in ("left", "right") else "other")} for b, own in layout["bodies"].items()]
     kb["form"]["keyCount"] = len(keyed)
-    return kb, case
+    return kb
 
 
 def complete(kb, case, layout, fit):
@@ -214,13 +280,17 @@ def complete(kb, case, layout, fit):
     the key grid and how deep the keys sit, the legend colour, every cap's legend arrangement and
     wear as read off the photo, and the approximated cap shape where no sourced one exists."""
     own = layout.get("describe", {}).get("bezelMm")
-    kb["case"]["bezelMm"] = own or bezel_of(kb, case["extentU"], PITCH)
+    split = bool(layout.get("bodies"))                      # a split board's case is its bodies' outlines: no border round the keys
+    kb["case"]["bezelMm"] = own or ({"left": 0.0, "top": 0.0, "right": 0.0, "bottom": 0.0} if split else bezel_of(kb, case["extentU"], PITCH))
     kb["case"]["keySinkMm"] = case["keySinkMm"]
     kb["case"]["cornerRadiusMm"] = case["cornerRadiusMm"]
     kb["case"]["heightMm"] = {"front": case["frontHeightMm"], "back": case["backHeightMm"]}
     kb["keycaps"]["colourway"]["alpha"]["legend"] = layout.get("legendColour", "#e6e6e6")
     if layout.get("profile"):
         kb["keycaps"]["profileGeometry"] = APPROXIMATE[layout["profile"]]
+    for key, k in zip(kb["keys"], fit["keys"]):              # a legend in another colour than the board's (layout.json legendColours)
+        if k["label"] in layout.get("legendColours", {}):
+            key["colour"] = {**key.get("colour", {}), "legend": layout["legendColours"][k["label"]]}
     worn = layout.get("worn", {})
     for key, k in zip(kb["keys"], fit["keys"]):
         style = layout.get("legends", {}).get(k["label"], {}).get("style", "center")
@@ -228,6 +298,19 @@ def complete(kb, case, layout, fit):
             key["legend"] = {**key.get("legend", {}), **({"layout": style} if style != "center" else {}),
                              **({"worn": worn[k["label"]]} if k["label"] in worn else {})}
     prov = kb.setdefault("provenance", {})
+    # What is physically there, read off the photo (layout.json "states": label -> keyboard/1 state):
+    # a pulled cap shows its switch, so the key carries no cap fields.
+    for i, (key, k) in enumerate(zip(kb["keys"], fit["keys"])):
+        state = layout.get("states", {}).get(k["label"])
+        if state:
+            key["state"] = state
+            if state in ("cap-missing", "switch-missing", "empty"):        # keyboard/1: no cap fields
+                for field in ("capSwap", "legend", "colour", "profile", "profileRow", "capHeightMm", "homing",
+                              "material", "construction", "geometryRef", "display"):
+                    key.pop(field, None)
+            if state in ("switch-missing", "empty"):
+                key.pop("switch", None)
+            prov[f"/keys/{i}/state"] = {"source": "seen", "by": "claude", "note": "Read off the photo by eye (layout.json states)."}
     seen = layout.get("describe", {}).get("colours")
     if seen:                                                 # colours read by eye, where the sampled ones are off
         alpha = kb["keycaps"]["colourway"]["alpha"]
@@ -244,8 +327,9 @@ def complete(kb, case, layout, fit):
         for path in ("/case/colour", "/keycaps/colourway"):
             prov[path] = {"source": "seen", "by": "claude", "note": note}
     prov["/case/bezelMm"] = ({"source": "seen", "by": "claude", "note": "Read off the photo by eye against the key pitch (layout.json describe.bezelMm): the corners' fit is unreliable from this angle."}
-                             if own else {"source": "measured", "by": "claude", "note": "The case's outline (gold mask corners) round the fitted key grid."})
-    prov["/case/keySinkMm"] = {"source": "inferred", "by": "claude", "note": "Read off the photo by eye (layout.json describe.keySinkMm)."}
+                             if own else {"source": "inferred", "by": "claude", "note": "Not used: each body's case is its own outline (bodies[].shell.outlineMm)."}
+                             if split else {"source": "measured", "by": "claude", "note": "The case's outline (gold mask corners) round the fitted key grid."})
+    prov.setdefault("/case/keySinkMm", {"source": "inferred", "by": "claude", "note": "Read off the photo by eye (layout.json describe.keySinkMm)."})
 
 
 def key_height(layout):
@@ -255,9 +339,10 @@ def key_height(layout):
     return next(iter(shape["rows"].values()))["heightMm"] if shape else 9.0
 
 
-def fit_camera_to_keys(fit, case, size, key_h=9.0):
+def fit_camera_to_keys(fit, case, size, key_h=9.0, corners_px=None):
     """The camera from each key's top centre (where the key fit puts it in the photo) and the
-    case's outline corners, in the frame the builder uses (x from the case's left, y from its front)."""
+    case's outline corners, in the frame the builder uses (x from the case's left, y from its front).
+    corners_px: the case top's corners read by eye (answers/<id>.json), for a key fit by anchors."""
     ph = Photo(fit)
     left, back, right, front = case["extentU"]
     D = (front - back) * PITCH
@@ -268,12 +353,135 @@ def fit_camera_to_keys(fit, case, size, key_h=9.0):
         x, y = (cu - left) * PITCH, (front - cv) * PITCH
         world.append([x, y, plane(y) - case["keySinkMm"] + key_h])
         pix.append(ph.to_photo([[cu, cv]])[0])
-    if not case.get("silhouetteFitted") and not fit.get("photoToStraight"):  # the outline's corners, unless the silhouette or anchors place the case
-        for (cu, cv), (px, py) in zip([[left, back], [right, back], [right, front], [left, front]], fit["corners"]):
+    if corners_px is not None or (not case.get("silhouetteFitted") and not fit.get("photoToStraight")):  # the outline's corners, unless the silhouette or anchors place the case
+        for (cu, cv), (px, py) in zip([[left, back], [right, back], [right, front], [left, front]], fit["corners"] if corners_px is None else corners_px):
             x, y = (cu - left) * PITCH, (front - cv) * PITCH
             world.append([x, y, plane(y)])
             pix.append([px, py])
     return fit_camera(np.array(world), np.array(pix), size, (right - left) * PITCH)
+
+
+def body_pivot(keys):
+    """Where the builder turns a body (from-description.js bodyPlaces): the middle of its keys'
+    bounds in the layout frame (u), turned keys by their corners."""
+    pts = np.vstack([c for k in keys for c in corners_of(k)])
+    return (pts.min(0) + pts.max(0)) / 2
+
+
+def place_bodies(kb, layout, fit):
+    """A split board's bodies placed (keyboard/1 bodies[].placement): the reference body stays where
+    the layout draws it; each other body's key centres (from its own fit) go back onto the key plane
+    through the homography from u to the photo, and a rigid fit (Procrustes) of its layout onto them
+    gives its turn and shift. The homography starts from the reference body's keys and is fitted
+    again to every key once the others are placed, six rounds. Returns each body's fit residual (mm)."""
+    to_photo = key_photo(fit)
+    keys = fit["keys"]
+    mid = lambda k: [[k["x"] + k["w"] / 2, k["y"] + k["h"] / 2]]
+    centres = np.array([turn(mid(k), k.get("r", 0), k.get("rx", 0), k.get("ry", 0))[0] for k in keys])
+    px = np.array([to_photo(k, mid(k))[0] for k in keys])
+    of = np.array([k["body"] for k in keys])
+    ids = list(layout["bodies"])
+    first = layout.get("referenceBody", ids[0])
+    moves = {b: (np.eye(2), np.zeros(2)) for b in ids}
+    H = homography(centres[of == first], px[of == first])     # u -> photo
+    for _ in range(6):
+        Hinv = np.linalg.inv(H)
+        for b in ids:
+            if b == first:
+                continue
+            src, dst = centres[of == b], apply_h(Hinv, px[of == b])
+            a, c = src - src.mean(0), dst - dst.mean(0)
+            th = math.atan2((a[:, 0] * c[:, 1] - a[:, 1] * c[:, 0]).sum(), (a * c).sum())
+            R = np.array([[math.cos(th), -math.sin(th)], [math.sin(th), math.cos(th)]])
+            moves[b] = (R, dst.mean(0) - R @ src.mean(0))
+        placed = np.array([moves[b][0] @ u + moves[b][1] for u, b in zip(centres, of)])
+        H = homography(placed, px)
+    Hinv = np.linalg.inv(H)
+    residual = {}
+    for body in kb["bodies"]:
+        b = body["id"]
+        R, t = moves[b]
+        if b != first:                                       # turned round the pivot, then shifted
+            p = body_pivot([k for k in kb["keys"] if k.get("body") == b])
+            d = t - p + R @ p
+            body["placement"] = {"dxMm": round(float(d[0] * PITCH), 2), "dyMm": round(float(d[1] * PITCH), 2),
+                                 "yawDeg": round(math.degrees(math.atan2(R[1, 0], R[0, 0])), 2)}
+        on_plane = apply_h(Hinv, px[of == b])
+        residual[b] = round(float(np.sqrt((((centres[of == b] @ R.T + t) - on_plane) ** 2).sum(1).mean()) * PITCH), 2)
+    return residual
+
+
+def unplace(body, keys, extent, pts):
+    """Points (x, y mm, the builder's frame: x from the case's left, y from its front) on a moved body
+    -> its own frame (the layout frame in mm, y toward the typist): the body's move undone."""
+    left, back, right, front = extent
+    p = body_pivot(keys)
+    cx, cy = (p[0] - left) * PITCH, (front - p[1]) * PITCH
+    pl = body.get("placement") or {}
+    a = math.radians(pl.get("yawDeg", 0.0))                  # the builder turns by -yaw in its frame (y back): undo it
+    out = []
+    for x, y in pts:
+        x, y = x - pl.get("dxMm", 0.0) - cx, y + pl.get("dyMm", 0.0) - cy
+        x, y = cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a)
+        out.append([left * PITCH + x, front * PITCH - y])
+    return out
+
+
+def fit_camera_to_bodies(kb, fit, size):
+    """A split board's camera: every key's top centre where the builder places it (its body moved
+    where it lies; the top the highest point of its cap) against its centre in the photo (its body's
+    fit)."""
+    b = BUILDER.build(kb, mesh=True, parts=True)
+    tri = b.points.reshape(-1, 3, 3)
+    caps = (b.key_ids >= 0) & (np.array(b.mats) == "keys")
+    top = {}
+    for i, z in zip(b.key_ids[caps], tri[caps][:, :, 2].max(1)):
+        top[i] = max(top.get(i, -1e9), z)
+    to_photo = key_photo(fit)
+    world, pix = [], []
+    for k in b.parts["keys"]:
+        i = k["index"]
+        f = fit["keys"][i]
+        world.append([k["pivotMm"][0], k["pivotMm"][1], top[i]])
+        pix.append(to_photo(f, [[f["x"] + f["w"] / 2, f["y"] + f["h"] / 2]])[0])
+    return fit_camera(np.array(world), np.array(pix), size, b.parts["case"]["widthMm"])
+
+
+def outline_bodies(kb, layout, fit, size):
+    """A split board's bodies outlined and its camera fitted: the camera to the placed keys, each
+    body's outline (layout.json bodies.<id>.outlinePx, corners on the case's top face read by eye) put
+    on the case top through it and into the body's own frame (bodies[].shell.outlineMm, clockwise
+    seen from above), then the camera again (the outlines move the builder's frame)."""
+    cam, rms = fit_camera_to_bodies(kb, fit, size)
+    case = to_ref(kb)["case"]
+    left, back, right, front = case["extentU"]
+    D = (front - back) * PITCH
+    plane = lambda y: case["frontHeightMm"] + (case["backHeightMm"] - case["frontHeightMm"]) * y / D
+    for body in kb["bodies"]:
+        corners = layout["bodies"][body["id"]].get("outlinePx")
+        if not corners:
+            continue
+        world = [ray_to_plane(cam, u, v, plane) for u, v in corners]
+        ring = unplace(body, [k for k in kb["keys"] if k.get("body") == body["id"]], case["extentU"], world)
+        area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1]))
+        ring = ring if area > 0 else ring[::-1]                 # clockwise seen from above (y toward the typist)
+        xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+        body["shell"] = {**body.get("shell", {}), "outline": "polygon", "outlineMm": [[round(x, 2), round(y, 2)] for x, y in ring],
+                         "footprintMm": {"width": round(max(xs) - min(xs), 1), "depth": round(max(ys) - min(ys), 1)}}
+    left, back, right, front = to_ref(kb)["case"]["extentU"]
+    kb["case"]["footprintMm"] = {"width": round((right - left) * PITCH, 1), "depth": round((front - back) * PITCH, 1)}
+    return fit_camera_to_bodies(kb, fit, size)
+
+
+def place_quad(quad_px, cam, plane):
+    """A turned decal (layout.json describe.decals[].photoQuadPx: its corners in the photo, top left,
+    top right, bottom right, bottom left, read by eye) on the case top: its middle, size and turn
+    (keyboard/1 case.decals atMm, sizeMm, rotationDeg: counter-clockwise seen from above)."""
+    p = np.array([ray_to_plane(cam, u, v, plane) for u, v in quad_px])
+    across = ((p[1] - p[0]) + (p[2] - p[3])) / 2
+    down = ((p[0] - p[3]) + (p[1] - p[2])) / 2
+    return {"atMm": [round(float(v), 2) for v in p.mean(0)], "sizeMm": [round(float(np.linalg.norm(across)), 2), round(float(np.linalg.norm(down)), 2)],
+            "rotationDeg": round(math.degrees(math.atan2(across[1], across[0])), 2)}
 
 
 def case_mesh(case):
@@ -295,28 +503,46 @@ def case_mesh(case):
     return pts, np.arange(len(pts)).reshape(-1, 3)
 
 
-def refine_case(case, fit, size, gold, shrink=4, key_h=9.0, heights=True):
+def refine_case(case, fit, size, gold, shrink=4, key_h=9.0, heights=True, size_mm=None, centred=False, corners_px=None):
     """For a photo from well off vertical, where the case's front face and thickness show: the
     case's extent (each side, in u) and its front and back heights chosen so its silhouette
     matches the gold mask (IoU, at 1/shrink size). For every candidate case the camera is fitted
-    to the keys again (their height rides on the case), so case and camera are found together."""
+    to the keys again (their height rides on the case), so case and camera are found together.
+    With size_mm (the case's sourced width and depth), the case keeps that size, centred on its
+    first extent, and only its place (within 1 u) and heights are fitted: from a steep view the
+    silhouette alone trades the case's size against its heights. centred: and its place too (centred
+    on its first extent, the key grid's middle), so only the heights are fitted."""
     from scipy import optimize
     left0, back0, right0, front0 = case["extentU"]
+    if size_mm:
+        wu, du = size_mm[0] / PITCH, size_mm[1] / PITCH
+        cx, cy = (left0 + right0) / 2, (back0 + front0) / 2
+        left0, right0, back0, front0 = cx - wu / 2, cx + wu / 2, cy - du / 2, cy + du / 2
     W, H = size[0] // shrink, size[1] // shrink
     mask = np.asarray(Image.fromarray(gold.astype(np.uint8) * 255).resize((W, H))) > 127
 
     def candidate(p):
         dl, db, dr, df, fh, bh = p
+        if size_mm:                                          # one shift across, one front to back
+            dr, df = dl, db
+        if centred:                                          # True: in both directions; "x": across only
+            dl = dr = 0.0
+            if centred is True:
+                db = df = 0.0
         if not heights:
             fh, bh = case["frontHeightMm"], case["backHeightMm"]
+        elif heights == "front":                             # the back's height is sourced: only the front's fitted
+            bh = case["backHeightMm"]
         return {**case, "extentU": [left0 + dl, back0 + db, right0 + dr, front0 + df],
                 "frontHeightMm": fh, "backHeightMm": bh, "silhouetteFitted": True}
 
+    fitted = [4, 5] if heights is True else [4] if heights == "front" else []   # a sourced height is not bounded
+
     def loss(p):
-        if min(p[4], p[5]) < 4 or max(p[4], p[5]) > 60 or max(abs(v) for v in p[:4]) > 1.0:
+        if any(not 4 <= p[i] <= 60 for i in fitted) or max(abs(v) for v in p[:4]) > 1.0:
             return 1.0
         c = candidate(p)
-        cam, _ = fit_camera_to_keys(fit, c, size, key_h)
+        cam, _ = fit_camera_to_keys(fit, c, size, key_h, corners_px)
         small = Camera(cam.f / shrink, cam.rotvec, cam.t, cam.k1, (W, H))
         small.R = cam.R
         pts, tris = case_mesh(c)
@@ -355,24 +581,51 @@ def make(id_):
     out = HERE / "boards" / id_
     layout = json.loads((out / "layout.json").read_text())
     fit = json.loads((out / "keys.json").read_text())
+    global PITCH
+    PITCH = layout.get("describe", {}).get("pitchMm", 19.05)
     photo = Image.open(GOLD / "photos" / f"{id_}.jpg").convert("RGB")
     mask = Image.open(GOLD / "masks" / f"{id_}.png").convert("L")
     kb, case = describe(id_, layout, fit, photo, mask)
     complete(kb, case, layout, fit)
+    split = bool(layout.get("bodies"))
+    if split:                                                # a split board: each body placed where it lies
+        residual = place_bodies(kb, layout, fit)
+        print(id_, "bodies placed, rigid fit residual (mm):", residual)
+        kb.setdefault("provenance", {})["/bodies"] = {
+            "source": "measured", "by": "claude",
+            "note": f"Each body's keys fitted on their own (measuring/keys.py); placements from a rigid fit of each body's layout onto its keys on the key plane (the reference body, {layout.get('referenceBody', next(iter(layout['bodies'])))}, where the layout draws it; rms {residual} mm). Outlines: corners read by eye on the case's top face, put on it through the fitted camera."}
     ref = to_ref(kb)                                         # the builder's input, from the description alone
     case = ref["case"]
 
     # the camera from the keys; for a photo from well off vertical, the case's extent and heights
     # from the silhouette, then the camera again with that case (twice)
     key_h = key_height(layout)
-    cam, rms = fit_camera_to_keys(fit, case, photo.size, key_h)
+    corners_px = None
+    if layout.get("describe", {}).get("cornersInCamera"):
+        ans = json.loads((GOLD / "answers" / f"{id_}.json").read_text())
+        corners_px = (np.array(ans["corners"], float) * photo.size).tolist()
+    if split:                                                # the camera to the placed keys, the outlines through it
+        cam, rms = outline_bodies(kb, layout, fit, photo.size)
+        ref = to_ref(kb)
+        case = ref["case"]
+    else:
+        cam, rms = fit_camera_to_keys(fit, case, photo.size, key_h, corners_px)
     gold_mask = np.asarray(mask) > 127
     tilt = math.degrees(math.acos(min(1.0, abs(cam.R[2] @ np.array([0, 0, -1.0])))))
-    if tilt > 20 and not layout.get("describe", {}).get("keepCase"):
+    if tilt > 20 and not layout.get("describe", {}).get("keepCase") and not split:
         fit_heights = layout.get("describe", {}).get("fitHeights", True)
-        case, _ = refine_case(case, fit, photo.size, gold_mask, key_h=key_h, heights=fit_heights)
+        size_mm = layout.get("describe", {}).get("caseSizeMm")
+        case, _ = refine_case(case, fit, photo.size, gold_mask, key_h=key_h, heights=fit_heights, size_mm=size_mm,
+                              centred=layout.get("describe", {}).get("caseCentred", False), corners_px=corners_px)
         prov = kb.setdefault("provenance", {})
-        if fit_heights:
+        if size_mm:
+            prov["/case/footprintMm"] = {"source": "spec", "by": "claude",
+                                         "note": f"The case kept at its sourced size ({size_mm[0]} x {size_mm[1]} mm, layout.json describe.caseSizeMm, from catalog/boards.json)"
+                                                 + ("; centred on the key grid (assumed), only its heights fitted to the silhouette." if layout.get("describe", {}).get("caseCentred") else "; only its place over the keys fitted to the silhouette.")}
+        if fit_heights == "front":
+            prov["/case/heightMm"] = {**prov.get("/case/heightMm", {}), "source": "measured", "confidence": 0.5, "by": "claude",
+                                      "note": prov.get("/case/heightMm", {}).get("note", "") + f" The front's height fitted to the gold silhouette through the camera (seen from {tilt:.0f} degrees off vertical)."}
+        elif fit_heights:
             prov["/case/heightMm"] = {"source": "measured", "confidence": 0.6, "by": "claude",
                                       "note": f"Fitted to the gold silhouette through the camera (seen from {tilt:.0f} degrees off vertical)."}
         kb["case"]["heightMm"] = {"front": case["frontHeightMm"], "back": case["backHeightMm"]}
@@ -381,7 +634,7 @@ def make(id_):
         kb["case"]["footprintMm"] = {"width": round((right - left) * PITCH, 1), "depth": round((front - back) * PITCH, 1)}
         ref = to_ref(kb)
         case = ref["case"]
-        cam, rms = fit_camera_to_keys(fit, case, photo.size, key_h)
+        cam, rms = fit_camera_to_keys(fit, case, photo.size, key_h, corners_px)
     # What is printed on the case (layout.json describe.decals: boxes in the photo, read by eye):
     # placed on the case top through the camera and recorded in the description; then the final
     # build, which takes their pixels from the photo.
@@ -389,7 +642,8 @@ def make(id_):
     if boxes:
         depth = (case["extentU"][3] - case["extentU"][1]) * PITCH
         top = lambda y: case["frontHeightMm"] + (case["backHeightMm"] - case["frontHeightMm"]) * y / depth
-        kb["case"]["decals"] = [{**{k: v for k, v in d.items() if k != "photoBoxPx"}, **place_on_case(d["photoBoxPx"], cam, top)} for d in boxes]
+        kb["case"]["decals"] = [{**{k: v for k, v in d.items() if k not in ("photoBoxPx", "photoQuadPx")},
+                                 **(place_on_case(d["photoBoxPx"], cam, top) if "photoBoxPx" in d else place_quad(d["photoQuadPx"], cam, top))} for d in boxes]
         kb.setdefault("provenance", {})["/case/decals"] = {"source": "seen", "by": "claude",
                                                              "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."}
     ref = to_ref(kb)                                          # the camera as recorded, so a rebuild matches byte for byte

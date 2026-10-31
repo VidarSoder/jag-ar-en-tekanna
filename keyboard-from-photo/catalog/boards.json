@@ -1,5 +1,5 @@
 {
- "about": "Sourced spec catalogue of keyboard models for photo-to-3D keyboard reconstruction. Built 2026-10-29. Conventions: dimensionsMm.width = long (left-right) side, depth = front-to-back, height = overall thickness as the source states it; heightFront/heightBack are case heights (each model's notes say whether keycaps are included). Values are null when no fetched source states them -- never estimated. Inch/lb conversions use 1 in = 25.4 mm and 1 lb = 453.59237 g, rounded to 0.1. Some values were read via web-search snippets of the cited page when the page itself was client-rendered or blocked; such cases are flagged in notes. Manufacturer pages first, reviews/retailers second; conflicts recorded in notes. Extended 2026-10-30 with the remaining models of the SweClockers study (docs/sweclockers-study.md): priorities 40-74 are those models in the study table's order; priorities 1-39 keep the goal's order. drop.com pages now redirect, so Drop values come from Wayback Machine snapshots (cited).",
+ "about": "Sourced spec catalogue of keyboard models for photo-to-3D keyboard reconstruction. Built 2026-10-29. Conventions: dimensionsMm.width = long (left-right) side, depth = front-to-back, height = overall thickness as the source states it; heightFront/heightBack are case heights (each model's notes say whether keycaps are included). Values are null when no fetched source states them -- never estimated. Inch/lb conversions use 1 in = 25.4 mm and 1 lb = 453.59237 g, rounded to 0.1. Some values were read via web-search snippets of the cited page when the page itself was client-rendered or blocked; such cases are flagged in notes. Manufacturer pages first, reviews/retailers second; conflicts recorded in notes. Extended 2026-10-30 with the remaining models of the SweClockers study (docs/sweclockers-study.md): priorities 40-74 are those models in the study table's order; priorities 1-39 keep the goal's order. drop.com pages now redirect, so Drop values come from Wayback Machine snapshots (cited). Extended 2026-10-31 with the Apple designs the goal names (priority null, after the study's models): size, weight, key count and, where a source gives it, the key pitch (pitchMm: {value, source}); for computers and laptops the size is the whole machine (closed), as each entry's notes say.",
  "models": [
   {
    "id": "keychron-q1",
@@ -6598,6 +6598,1757 @@
    "colours": null,
    "sources": [],
    "notes": "Identity not established. Three web searches ('GDK TK1', 'Mode TK1', 'TK1 TKL') found no product of that name; nearest hits were the Mode Loop TKL (Mode Designs) and a 'GDK Lab DK1' (copper-case 80% board, seen only on a keeb-finder comparison page). Mode's own catalogue (modedesigns.com/products.json, 73 products) has no TK1. The study row may mean the Mode Loop TKL or the GDK Lab DK1; formFactor 'tkl' is only from the study row."
+  },
+  {
+   "id": "apple-ii",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple II",
+   "variant": null,
+   "modelNumbers": [],
+   "releaseYear": 1977,
+   "formFactor": "integrated computer (keyboard built into the case)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 52,
+   "dimensionsMm": {
+    "width": 383.5,
+    "depth": 457.2,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 114.3
+   },
+   "typingAngleDeg": null,
+   "weightG": 5443.1,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "http://absurdengineering.org/library/MASTER%20Tech%20Info%20Library/Apple%20II%20Hardware/Hardware%20Specifications/TIL00105%20-%20Apple%20II%20and%20Apple%20II%20Plus%20-%20Hardware%20Specs%20%28Discontinued%206-83%29.pdf",
+     "what": "Apple Tech Info Library #105 'Apple II and Apple II Plus: Hardware Specs': Height 4.5 in, Width 15.1 in, Length 18.0 in, Weight 12.0 lbs (whole computer)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Apple_II_(original)",
+     "what": "release June 10, 1977; 'Upper-case keyboard, 52 keys' (infobox, no citation)"
+    }
+   ],
+   "notes": "The keyboard is part of the computer case, so the size is the whole Apple II (like a laptop deck). TIL calls the front-back axis 'Length'; it is taken as depth. TIL covers both Apple II and II Plus with one set of numbers. Key count is from Wikipedia without a citation."
+  },
+  {
+   "id": "apple-ii-plus",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple II Plus",
+   "variant": null,
+   "modelNumbers": [
+    "A2S1048"
+   ],
+   "releaseYear": 1979,
+   "formFactor": "integrated computer (keyboard built into the case)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 383.5,
+    "depth": 457.2,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 114.3
+   },
+   "typingAngleDeg": null,
+   "weightG": 5443.1,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "http://absurdengineering.org/library/MASTER%20Tech%20Info%20Library/Apple%20II%20Hardware/Hardware%20Specifications/TIL00105%20-%20Apple%20II%20and%20Apple%20II%20Plus%20-%20Hardware%20Specs%20%28Discontinued%206-83%29.pdf",
+     "what": "Apple TIL #105 (Apple II and Apple II Plus): 4.5 in H, 15.1 in W, 18.0 in length, 12.0 lbs"
+    },
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102735398",
+     "what": "Computer History Museum, Apple II Plus computer, model A2S1048, made 1979: '15w x 4 1/2h x 18l (in)', weight 15 (lb)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Apple_II_(original)",
+     "what": "II Plus introduced June 1979"
+    }
+   ],
+   "notes": "Whole-computer size (keyboard is in the case). Conflict: weight 12.0 lb (Apple TIL) vs 15 lb (CHM museum record; CHM width 15 in vs TIL 15.1 in). Apple's TIL values used. No source fetched gives the II Plus key count."
+  },
+  {
+   "id": "apple-iie",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple IIe",
+   "variant": null,
+   "modelNumbers": [
+    "A2S2064"
+   ],
+   "releaseYear": 1983,
+   "formFactor": "integrated computer (keyboard built into the case)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 63,
+   "dimensionsMm": {
+    "width": 384.3,
+    "depth": 457.2,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 114.3
+   },
+   "typingAngleDeg": null,
+   "weightG": 5450.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "http://absurdengineering.org/library/MASTER%20Tech%20Info%20Library/Apple%20II%20Hardware/Hardware%20Specifications/TIL00382%20-%20Apple%20IIe%20-%20Specifications%20%28Discontinued%29.pdf",
+     "what": "Apple TIL #382 'Apple IIe: Specifications': Order # A2S2064; Height 4.5 in (11.43 cm), Width 15.13 in (38.43 cm), Depth 18.0 in (45.72 cm), Weight 12.0 lbs (5.45 kg)"
+    },
+    {
+     "url": "https://deskthority.net/wiki/Apple_IIe",
+     "what": "years 1983-1993; layout '63-key custom ANSI or ISO (IIe/IIe Enhanced)', '81-key custom ISO (IIe Platinum)'"
+    }
+   ],
+   "notes": "Whole-computer size. Apple's own metric figures used (12.0 lb converts exactly to 5443.1 g; Apple printed 5.45 kg). Key count 63 is deskthority's; the later IIe Platinum has 81 keys."
+  },
+  {
+   "id": "apple-iic",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple IIc",
+   "variant": null,
+   "modelNumbers": [
+    "A2S4000"
+   ],
+   "releaseYear": 1984,
+   "formFactor": "integrated compact computer (keyboard built into the case)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 304.8,
+    "depth": 292.1,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 63.5
+   },
+   "typingAngleDeg": null,
+   "weightG": 3400.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "http://absurdengineering.org/library/MASTER%20Tech%20Info%20Library/Apple%20II%20Hardware/Hardware%20Specifications/TIL00313%20-%20Apple%20IIc%20-%20Specifications%20%282%20of%202%29%20%28Discontinued%209-88%29.pdf",
+     "what": "Apple TIL #313 'Apple IIc: Specifications (2 of 2)': Height 2.5 in (6.35 cm), Width 12.0 in (30.48 cm), Depth 11.5 in (29.21 cm), Weight 7.5 lbs (3.40 kg)"
+    },
+    {
+     "url": "http://absurdengineering.org/library/MASTER%20Tech%20Info%20Library/Apple%20II%20Hardware/Hardware%20Specifications/TIL00312%20-%20Apple%20IIc%20-%20Specifications%20%281%20of%202%29%20%28Discontinued%209-88%29.pdf",
+     "what": "Apple TIL #312: Order # A2S4000; keyboard features (no key count)"
+    },
+    {
+     "url": "https://deskthority.net/wiki/Apple_IIc",
+     "what": "years 1984-1990; layout 'Custom 65-key ISO or ANSI (IIc)'; weight 7.5 lb"
+    }
+   ],
+   "notes": "Whole-computer size. keyCount left null: Apple's IIc TIL gives no count, deskthority says 65 while Apple's IIc Plus documents say 63 for the IIc Plus; not resolved for the IIc."
+  },
+  {
+   "id": "apple-iic-plus",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple IIc Plus",
+   "variant": null,
+   "modelNumbers": [],
+   "releaseYear": 1988,
+   "formFactor": "integrated compact computer (keyboard built into the case)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 63,
+   "dimensionsMm": {
+    "width": 304.8,
+    "depth": 292.0,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 63.5
+   },
+   "typingAngleDeg": null,
+   "weightG": 3200.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "http://absurdengineering.org/library/MASTER%20Tech%20Info%20Library/Apple%20II%20Hardware/Hardware%20Specifications/TIL03247%20-%20Apple%20IIc%20Plus%20-%20Specifications%20%28Discontinued%2011-90%29.pdf",
+     "what": "Apple TIL #3247 'Apple IIc Plus: Specifications' (last reviewed 13 Sep 1988): '63-key full-sized keyboard'; Height 2.5 in (6.35 cm), Width 12 in (30.48 cm), Depth 11.5 in (29.2 cm), Weight 7 lb (3.2 kg)"
+    },
+    {
+     "url": "https://fsck.technology/documentation/Apple/Product%20Data%20%28Information%20Exchange%29%20-%201990/apple-ii/appleiicplus.pdf",
+     "what": "Apple IIc Plus product data sheet: same size/weight and '63-key full-size keyboard'"
+    }
+   ],
+   "notes": "Whole-computer size; same case size as the IIc, 0.5 lb lighter. releaseYear 1988 is inferred from the TIL article date (13 Sep 1988), not stated as a launch date."
+  },
+  {
+   "id": "apple-lisa-keyboard",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Lisa keyboard",
+   "variant": null,
+   "modelNumbers": [
+    "A6MB101",
+    "A6NB101"
+   ],
+   "releaseYear": 1983,
+   "formFactor": "detached keyboard with numeric keypad",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": 1814.4,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102633843",
+     "what": "CHM 'Lisa keyboard', model A6MB101, made 1983: weight 4 (lb); no dimensions"
+    },
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102638277",
+     "what": "CHM 'Apple Lisa keyboard', model A6MB101, made 1983: weight 3 (lb)"
+    },
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102626733",
+     "what": "CHM 'Apple Lisa 2 keyboard', model A6NB101, made 1984: weight 4 (lb). SEARCH SNIPPET ONLY: a web-search summary said this record lists '3 x 19 3/4 x 6 1/2 in'; the fetched page shows no dimension field"
+    },
+    {
+     "url": "https://deskthority.net/wiki/Apple_A6MB101",
+     "what": "A6MB101 = Lisa keyboard, Key Tronic foam-and-foil, 1983-1986"
+    }
+   ],
+   "notes": "No fetched page states the Lisa keyboard's size, so dimensions are null. The '3 x 19 3/4 x 6 1/2 in' figure (axes unlabeled) came only from a search snippet for CHM 102626733 and is NOT used. Weight conflict between museum records: 4 lb (two records) vs 3 lb (one); 4 lb used. Museum weights are given to the whole pound."
+  },
+  {
+   "id": "apple-macintosh-keyboard-m0110",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Macintosh keyboard (Macintosh 128K/512K)",
+   "variant": null,
+   "modelNumbers": [
+    "M0110"
+   ],
+   "releaseYear": 1984,
+   "formFactor": "compact keyboard, no arrow keys or keypad",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 336.6,
+    "depth": 146.1,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 50.8
+   },
+   "typingAngleDeg": null,
+   "weightG": 1134.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102688774",
+     "what": "CHM 'Mac 512K keyboard', M0110, 1984: '13 1/4w x 2h x 5 3/4l (in)', weight 3 (lb)"
+    },
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102674335",
+     "what": "CHM keyboard M0110, 1984: '13 1/4w x 5 3/4h x 2l (in)' (h and l evidently swapped), weight 2.5 (lb)"
+    },
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102674337",
+     "what": "CHM keyboard M0110, 1984: '13 1/4w x 5 3/4h x 2l (in)', weight 2.5 (lb)"
+    },
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102672987",
+     "what": "CHM 'MAC 128 KB keyboard', M0110, 1984: '13 1/4w x 2 1/4h x 6 3/4l (in)', weight 2 (lb)"
+    },
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102674366",
+     "what": "CHM keyboard M0110, 1984: '13 1/2w x 2 1/4h x 6l (in)', weight 2 (lb)"
+    },
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102756927",
+     "what": "CHM keyboard M0110, 1984: '13 3/8w x 2 1/2h x 5 3/4l (in)', no weight"
+    }
+   ],
+   "notes": "No Apple document with the M0110's size was found; all values are Computer History Museum hand measurements (quarter-inch precision, whole/half-pound weights). Chosen values are the ones most records agree on (width 13 1/4 in in 4 of 6, depth 5 3/4 in in 4 of 6 counting the swapped records, height 2 in in 3 of 6); weight 2.5 lb from the two records whose dimensions match. Spread across records: width 13 1/4-13 1/2 in, depth 5 3/4-6 3/4 in, height 2-2 1/2 in, weight 2-3 lb. Height is the thickest point as measured by the museum. Key count not stated by any fetched source."
+  },
+  {
+   "id": "apple-macintosh-plus-keyboard-m0110a",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Macintosh Plus keyboard",
+   "variant": null,
+   "modelNumbers": [
+    "M0110A"
+   ],
+   "releaseYear": 1986,
+   "formFactor": "full keyboard with numeric keypad and arrow keys",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 78,
+   "dimensionsMm": {
+    "width": 395.0,
+    "depth": 145.0,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 62.5
+   },
+   "typingAngleDeg": null,
+   "weightG": 1240.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://deskthority.net/wiki/Apple_M0110A",
+     "what": "deskthority infobox: Alps/SMK versions W 395 mm, D 145 mm, H 62.5 mm; weight 1240 g (Alps), 1230 g (SMK); years 1986-1990 (no citation for the size/weight)"
+    },
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102674368",
+     "what": "CHM keyboard M0110A, 1986: '15 1/2w x 2 1/2h x 6l (in)', weight 2 (lb)"
+    },
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102674330",
+     "what": "CHM keyboard M0110A, 1986: '15 1/2w x 5 3/4h x 2l (in)' (h/l swapped), weight 2.5 (lb)"
+    },
+    {
+     "url": "https://fsck.technology/documentation/Apple/Product%20Data%20%28Information%20Exchange%29%20-%201990/macintosh/macintosh-plus-8707.pdf",
+     "what": "Apple Macintosh Plus product data sheet (1987): Keyboard '78 keys, including numeric keypad and cursor keys; detachable'"
+    }
+   ],
+   "notes": "Size from deskthority (no citation given on the page); museum records agree within their quarter-inch rounding on width (15 1/2 in = 393.7 mm) and height (2 1/2 in = 63.5 mm), and give depth 5 3/4-6 in (146.1-152.4 mm). Weight conflict: 1240 g (deskthority) vs 2 lb = 907.2 g / 2.5 lb = 1134.0 g (CHM). Key count 78 from Apple's data sheet."
+  },
+  {
+   "id": "apple-keyboard-m0116",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple Keyboard (ADB)",
+   "variant": null,
+   "modelNumbers": [
+    "M0116",
+    "M0118"
+   ],
+   "releaseYear": 1987,
+   "formFactor": "full keyboard with numeric keypad (ADB)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 81,
+   "dimensionsMm": {
+    "width": 418.0,
+    "depth": 142.0,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 44.5
+   },
+   "typingAngleDeg": null,
+   "weightG": 1000.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://fsck.technology/documentation/Apple/Product%20Data%20%28Information%20Exchange%29%20-%201990/keyboards/apple-keyboard-8703.pdf",
+     "what": "Apple product data sheet 'Apple Keyboard', March 1987, Order No. M0116: 81 keys incl. numeric pad and four cursor keys; Height 1.75 in (44.5 mm), Width 16.5 in (418 mm), Depth 5.6 in (142 mm), Weight 2.25 lbs (1 kg)"
+    },
+    {
+     "url": "http://absurdengineering.org/library/MASTER%20Tech%20Info%20Library/Peripherals/Keyboards/TIL00115%20-%20Apple%20ADB%20Keyboard%20-%20Specifications%20%28Discontinued%29.pdf",
+     "what": "Apple TIL #115 'Apple ADB Keyboard: Specifications': 81 keys; 1.75 in (44.5 mm) H, 16.5 in (418 mm) W, 5.6 in (142 mm) D, 2.25 lbs (1 kg); replaced by the Apple Keyboard II"
+    },
+    {
+     "url": "https://savagetaylor.com/TIL/TIL03504.pdf",
+     "what": "Apple TIL #3504 (Macintosh SE/30 specs): Apple Keyboard 1.8 in (44.5 mm) H, 16.5 in (418.3 mm) W, 5.6 in (142.0 mm) D, 2 lb 2 oz (1 kg)"
+    },
+    {
+     "url": "https://deskthority.net/wiki/Apple_Standard_Keyboard",
+     "what": "part numbers M0116 and M0118 (ISO); 1987-1990"
+    }
+   ],
+   "notes": "Apple's stated metric values used. Exact conversion of the inch figures would give width 419.1 mm, depth 142.2 mm, height 44.5 mm. Conflict: weight 2.25 lb (1020.6 g; data sheet and TIL #115) vs 2 lb 2 oz (963.9 g; SE/30 TIL); all three say 1 kg. Height is a single (maximum) value."
+  },
+  {
+   "id": "apple-extended-keyboard-m0115",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple Extended Keyboard",
+   "variant": null,
+   "modelNumbers": [
+    "M0115"
+   ],
+   "releaseYear": 1987,
+   "formFactor": "extended keyboard with function row, nav cluster and keypad (ADB)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 105,
+   "dimensionsMm": {
+    "width": 486.0,
+    "depth": 188.0,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 56.4
+   },
+   "typingAngleDeg": null,
+   "weightG": 1600.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://fsck.technology/documentation/Apple/Product%20Data%20%28Information%20Exchange%29%20-%201990/keyboards/apple-extended-keyboard-8707.pdf",
+     "what": "Apple product data sheet 'Apple Extended Keyboard' (July 1987): total 105 keys; Width 19.13 in (486 mm), Height 2.25 in (56.4 mm), Depth 7.4 in (188 mm), Weight 3.63 lbs (1.6 kg)"
+    },
+    {
+     "url": "https://savagetaylor.com/TIL/TIL03504.pdf",
+     "what": "Apple TIL #3504 (SE/30 specs): Apple Extended Keyboard Height 2.3 in (56.4 mm), Width 19.1 in (486 mm), Depth 7.4 in (188 mm), Weight 3 lb 10 oz (1.6 kg)"
+    },
+    {
+     "url": "https://deskthority.net/wiki/Apple_Extended_Keyboard",
+     "what": "model M0115, 1987-1990; infobox repeats the data sheet values"
+    }
+   ],
+   "notes": "Apple's metric values used. Apple's own inch and mm heights disagree: 2.25 in = 57.2 mm (2.3 in = 58.4 mm) vs printed 56.4 mm. Weight 3.63 lb = 1646.5 g vs printed 1.6 kg. Single height value (no tilt foot)."
+  },
+  {
+   "id": "apple-extended-keyboard-ii",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple Extended Keyboard II",
+   "variant": null,
+   "modelNumbers": [
+    "M0312",
+    "M3501"
+   ],
+   "releaseYear": 1990,
+   "formFactor": "extended keyboard with adjustable rear foot (ADB)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 105,
+   "dimensionsMm": {
+    "width": 475.0,
+    "depth": 195.0,
+    "heightFront": 19.0,
+    "heightBack": 41.0,
+    "height": 41.0
+   },
+   "typingAngleDeg": null,
+   "weightG": 1800.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "http://absurdengineering.org/library/MASTER%20Tech%20Info%20Library/Peripherals/Keyboards/TIL05214%20-%20Apple%20Extended%20Keyboard%20II%20-%20Specifications%20%2810-94%29.pdf",
+     "what": "Apple TIL #5214 'Apple Extended Keyboard II: Specifications' (created 15 June 1990, rev. Oct 1994): packing list M0312; total 105 keys; Front Height 0.75 in (19 mm), Rear Height 1.6 in (41 mm), angle 6-14 degrees, Width 18.7 in (475 mm), Depth 7.7 in (195 mm), Weight 4.8 lbs (1.8 kg)"
+    },
+    {
+     "url": "https://savagetaylor.com/TIL/TIL04478.pdf",
+     "what": "Apple TIL #4478 ISO layout (M0312Z): 106 keys; same size and weight (metric first)"
+    },
+    {
+     "url": "http://absurdengineering.org/library/MASTER%20Tech%20Info%20Library/Peripherals/Keyboards/TIL00112%20-%20Apple%20Extended%20Keyboard%20-%20Specifications%20%28Discontinued%29.pdf",
+     "what": "Apple TIL #112 (titled Apple Extended Keyboard, content is the Extended Keyboard II): same figures"
+    },
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102731033",
+     "what": "CHM keyboard, model M3501 (label also shows M0312), circa 1995: '18 1/2w x 1 1/2h x 7 1/2l (in)', weight 4 (lb)"
+    },
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102730899",
+     "what": "CHM keyboard, model M3501: '18 3/4w x 2h x 7 3/4l (in)', weight 2 (lb)"
+    }
+   ],
+   "notes": "Rear height 41 mm is with the tilt foot retracted (6 degree); foot extends to 14 degrees. Apple's 4.8 lb does not match its 1.8 kg (4.8 lb = 2177.2 g; 1.8 kg = 3.97 lb); the kg value is used. The M3501 is the later revision of this design (CHM units carry both M3501 and M0312 labels); museum sizes agree within quarter-inch rounding. ANSI 105 keys, ISO 106."
+  },
+  {
+   "id": "apple-adjustable-keyboard",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple Adjustable Keyboard",
+   "variant": null,
+   "modelNumbers": [
+    "M1242"
+   ],
+   "releaseYear": 1993,
+   "formFactor": "split hinged ergonomic keyboard plus separate extended keypad (ADB)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 111,
+   "dimensionsMm": {
+    "width": 385.6,
+    "depth": 159.0,
+    "heightFront": null,
+    "heightBack": 37.5,
+    "height": 37.5
+   },
+   "typingAngleDeg": null,
+   "weightG": 1055.0,
+   "pitchMm": {
+    "value": 19.05,
+    "source": "http://absurdengineering.org/library/MASTER%20Tech%20Info%20Library/Peripherals/Keyboards/Apple%20Adjustable%20Keyboard/TIL11225%20-%20Apple%20Adjustable%20Keyboard%20-%20Specifications%20%28Discontinued%29%20%285-95%29.pdf"
+   },
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "http://absurdengineering.org/library/MASTER%20Tech%20Info%20Library/Peripherals/Keyboards/Apple%20Adjustable%20Keyboard/TIL11225%20-%20Apple%20Adjustable%20Keyboard%20-%20Specifications%20%28Discontinued%29%20%285-95%29.pdf",
+     "what": "Apple TIL #11225 'Apple Adjustable Keyboard: Specifications' (created 6 Jan 1993): total keys 111 (ANSI), 112 (ISO); 'Typical distance between keys: 0.75 in. (19.05 mm)'; main keyboard Height (rear) 37.5 +/- 1 mm with flip feet closed, Width 385.6 +/- 1 mm, Depth 159 +/- 1 mm, Weight 1.055 kg without palm rests, 1.223 kg with; keypad 248.3 x 143.7 mm, 37.5 mm high, 0.405 kg (0.481 kg with palm rest); home row height 'minimum'; opening angle 0-30 degrees"
+    },
+    {
+     "url": "https://deskthority.net/wiki/Apple_Adjustable_Keyboard",
+     "what": "deskthority: weight 1005 g (keyboard), 372 g (keypad); introduced 1993"
+    }
+   ],
+   "notes": "Dimensions/weight are the main keyboard (closed, 0 degree opening) without palm rests; the separate keypad is 248.3 W x 143.7 D x 37.5 H mm, 405 g. Key count 111 is keyboard (68 ANSI) + keypad (43). Pitch is Apple's stated metric value (exact conversion of 0.75 in = 19.05 mm). Conflict: deskthority weights 1005 g / 372 g vs Apple 1055 g / 405 g; Apple used. TIL gives home-row height as '1.77 in (30 mm)', which do not match each other (1.77 in = 45.0 mm)."
+  },
+  {
+   "id": "apple-keyboard-ii",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple Keyboard II",
+   "variant": null,
+   "modelNumbers": [
+    "M0487",
+    "M0487LL/A"
+   ],
+   "releaseYear": 1990,
+   "formFactor": "compact full keyboard with numeric keypad, two-level tilt (ADB)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 81,
+   "dimensionsMm": {
+    "width": 405.0,
+    "depth": 151.0,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 32.5
+   },
+   "typingAngleDeg": null,
+   "weightG": 890.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "http://absurdengineering.org/library/MASTER%20Tech%20Info%20Library/Peripherals/Keyboards/TIL09446%20-%20Apple%20Keyboard%20II%20-%20Specifications%20%28Discontinued%206-94%29.pdf",
+     "what": "Apple TIL #9446 'Apple Keyboard II: Specifications': packing list M0487LL/A; total 81 keys; Height 1.3 in (32.5 mm), Width 16.0 in (405 mm), Depth 5.9 in (151 mm), Weight 2.0 lbs (0.89 kg)"
+    },
+    {
+     "url": "https://fsck.technology/documentation/Apple/Product%20Data%20%28Information%20Exchange%29%20-%201990/macintosh/macintosh-classic-9008.pdf",
+     "what": "Apple Macintosh Classic data sheet (Aug 1990): Keyboard Height 1.3 in (3.3 cm), Width 16.0 in (40.5 cm), Depth 5.9 in (15.1 cm), Weight 1.96 lb (.89 kg); 'Two-level tilt adjustment'"
+    },
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102674371",
+     "what": "CHM Apple Keyboard II, M0487, 1990: '15 7/8w x 1 1/4h x 5 7/8l (in)', weight 2 (lb)"
+    }
+   ],
+   "notes": "Apple's metric values (TIL) used. Classic data sheet gives height 3.3 cm vs TIL 32.5 mm. M0488 was not found in any fetched source, so it is not listed."
+  },
+  {
+   "id": "apple-appledesign-keyboard",
+   "priority": null,
+   "brand": "Apple",
+   "model": "AppleDesign Keyboard",
+   "variant": null,
+   "modelNumbers": [
+    "M2980"
+   ],
+   "releaseYear": 1994,
+   "formFactor": "extended keyboard with function row and nav cluster (ADB)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 105,
+   "dimensionsMm": {
+    "width": 475.0,
+    "depth": 175.0,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 41.0
+   },
+   "typingAngleDeg": null,
+   "weightG": 1200.0,
+   "pitchMm": {
+    "value": 19.1,
+    "source": "http://absurdengineering.org/library/MASTER%20Tech%20Info%20Library/Peripherals/Keyboards/TIL15984%20-%20AppleDesign%20Keyboard%20-%20Technical%20Specifications%20%288-94%29.pdf"
+   },
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "http://absurdengineering.org/library/MASTER%20Tech%20Info%20Library/Peripherals/Keyboards/TIL15984%20-%20AppleDesign%20Keyboard%20-%20Technical%20Specifications%20%288-94%29.pdf",
+     "what": "Apple TIL #15984 'AppleDesign Keyboard: Technical Specifications' (2 Aug 1994): total 105 keys; Height (maximum) 1.6 in (4.1 cm), Width 18.7 in (47.5 cm), Depth 6.9 in (17.5 cm), Weight 2.7 lb (1.2 kg); angle 6-12 degrees; home row 1.2 in (3.0 cm); 'Typical distance between keys: 0.75-in (1.9 cm)'"
+    },
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102730902",
+     "what": "CHM keyboard, model M2980: '18 3/4w x 1 1/2h x 6 3/4l (in)', weight 2 (lb)"
+    }
+   ],
+   "notes": "Apple's metric dims used; pitch converted exactly from 0.75 in (19.05 mm, rounded to 19.1; Apple printed 1.9 cm). Height is maximum (feet up); front height not stated."
+  },
+  {
+   "id": "apple-usb-keyboard-imac-g3",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple USB Keyboard (iMac G3)",
+   "variant": null,
+   "modelNumbers": [
+    "M2452"
+   ],
+   "releaseYear": 1998,
+   "formFactor": "compact full keyboard with numeric keypad (USB)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 393.7,
+    "depth": 177.8,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 25.4
+   },
+   "typingAngleDeg": null,
+   "weightG": 907.2,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102696792",
+     "what": "CHM 'IMAC keyboard', model M2452, made 1998: '15 1/2w x 1h x 7l (in)', weight 2 (lb)"
+    },
+    {
+     "url": "https://deskthority.net/wiki/Apple_USB_Keyboard",
+     "what": "model M2452; years 1998-2000"
+    }
+   ],
+   "notes": "Single museum hand measurement (quarter-inch / whole-pound precision); no Apple spec found. Key count not stated by any fetched source."
+  },
+  {
+   "id": "apple-pro-keyboard",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple Pro Keyboard",
+   "variant": null,
+   "modelNumbers": [
+    "M7803"
+   ],
+   "releaseYear": 2000,
+   "formFactor": "extended keyboard with function row, nav cluster and keypad (USB)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 109,
+   "dimensionsMm": {
+    "width": 457.2,
+    "depth": 152.4,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 31.8
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102711439",
+     "what": "CHM 'Pro keyboard', M7803, circa 2002: '18w x 1 1/4h x 6l (in)', weight 1 (lb)"
+    },
+    {
+     "url": "https://www.computerhistory.org/collections/catalog/102716905",
+     "what": "CHM 'Pro Keyboard', M7803, 2002: '18w x 1 1/2h x 6l (in)', weight 2 (lb)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Apple_Keyboard",
+     "what": "introduced 2000 as the Apple Pro Keyboard; 'This keyboard contained 109 keys (ANSI)' (no citation)"
+    }
+   ],
+   "notes": "Museum measurements; two records agree on 18 x 6 in but differ on height (1 1/4 vs 1 1/2 in = 38.1 mm) and weight (1 lb vs 2 lb), so weightG is null. Key count from Wikipedia without citation."
+  },
+  {
+   "id": "apple-keyboard-a1048",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple Keyboard (white, 2003)",
+   "variant": null,
+   "modelNumbers": [
+    "A1048"
+   ],
+   "releaseYear": 2003,
+   "formFactor": "extended keyboard with function row, nav cluster and keypad (USB)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 109,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://www.ifixit.com/Device/Apple_Keyboard_A1048",
+     "what": "'In May 2003, Apple released the model A1048 keyboard'; '109 keys total'; no dimensions"
+    },
+    {
+     "url": "https://config-mac27.squarespace.com/keyboard-a1048",
+     "what": "Model # A1048; Introduced May 6, 2003; Keys: 109 (no dimensions)"
+    }
+   ],
+   "notes": "No fetched non-shop source states size or weight. Only retail/resale listings gave figures (e.g. Back Market 1400 g, eBay '4 cm' height); not used per the sources rule."
+  },
+  {
+   "id": "apple-keyboard-aluminium-a1243",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple Keyboard with Numeric Keypad (aluminium, wired)",
+   "variant": null,
+   "modelNumbers": [
+    "A1243",
+    "MB110LL/A",
+    "MB110LL/B"
+   ],
+   "releaseYear": 2007,
+   "formFactor": "full-size low-profile keyboard with keypad (USB)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 109,
+   "dimensionsMm": {
+    "width": 429.3,
+    "depth": 127.0,
+    "heightFront": 8.4,
+    "heightBack": 12.7,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "pitchMm": {
+    "value": 19.1,
+    "source": "https://deskthority.net/wiki/Apple_Aluminium_Keyboard"
+   },
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://www.macworld.com/article/192869/applekeyboards.html",
+     "what": "Macworld (Dan Frakes, 16 Oct 2008): wired Apple Keyboard 'At 16.9 inches wide by 5 inches deep'; 'just over a quarter of an inch thick'; rear 'a half-inch-thick bar'"
+    },
+    {
+     "url": "https://everymac.com/systems/apple/imac/imac-aluminum-faq/imac-aluminum-keyboard-differences-feel-usability.html",
+     "what": "EveryMac: aluminium keyboards (wired and wireless) 'are a mere 0.33 inches at the front edge'"
+    },
+    {
+     "url": "https://www.ifixit.com/Device/Apple_Extended_Keyboard_A1243",
+     "what": "A1243, released 2007, '109 keys'"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Apple_Keyboard",
+     "what": "A1243, aluminium, 109 keys, MB110LL/A and MB110LL/B; introduced 2007, discontinued 5 June 2017"
+    },
+    {
+     "url": "https://deskthority.net/wiki/Apple_Aluminium_Keyboard",
+     "what": "'each normal key is a standard 3/4 inch (19 mm) on the horizontal, it is smaller than standard on the vertical' (no citation)"
+    }
+   ],
+   "notes": "Width/depth from Macworld's review text (one decimal inch). Front height 0.33 in from EveryMac. heightBack 12.7 mm comes from Macworld's loose phrase 'a half-inch-thick bar' - approximate. Pitch is the horizontal 3/4 in from deskthority (uncited), converted exactly; vertical pitch is smaller and unstated. No non-shop weight found."
+  },
+  {
+   "id": "apple-wireless-keyboard-2007",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple Wireless Keyboard (aluminium, 2007, three AA)",
+   "variant": null,
+   "modelNumbers": [
+    "A1255",
+    "MB167LL/A"
+   ],
+   "releaseYear": 2007,
+   "formFactor": "compact low-profile keyboard, no keypad (Bluetooth)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 281.9,
+    "depth": 129.5,
+    "heightFront": 8.4,
+    "heightBack": 12.7,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "pitchMm": {
+    "value": 19.1,
+    "source": "https://deskthority.net/wiki/Apple_Aluminium_Keyboard"
+   },
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://www.macworld.com/article/192869/applekeyboards.html",
+     "what": "Macworld (16 Oct 2008): Apple Wireless Keyboard 'at 11.1 inches wide by 5.1 inches deep'; 'light weight (less than a pound)'; rear bar 'elevates the rear of the keyboard approximately half an inch'"
+    },
+    {
+     "url": "https://everymac.com/systems/apple/imac/imac-aluminum-faq/imac-aluminum-keyboard-differences-feel-usability.html",
+     "what": "'0.33 inches at the front edge' (wired and wireless)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Apple_Wireless_Keyboard",
+     "what": "A1255, MB167LL/A, released 7 August 2007; three AA batteries"
+    },
+    {
+     "url": "https://deskthority.net/wiki/Apple_Aluminium_Keyboard",
+     "what": "horizontal key size 3/4 inch (19 mm), uncited"
+    }
+   ],
+   "notes": "Macworld's Oct 2008 article predates the Oct 2009 two-AA model, so it describes this A1255. Weight only 'less than a pound' (not a number) -> null. heightBack 12.7 mm from 'approximately half an inch' - approximate. No key count stated by a fetched source."
+  },
+  {
+   "id": "apple-wireless-keyboard-2009",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Apple Wireless Keyboard (aluminium, 2009/2011, two AA)",
+   "variant": null,
+   "modelNumbers": [
+    "A1314",
+    "MC184LL/A",
+    "MC184LL/B"
+   ],
+   "releaseYear": 2009,
+   "formFactor": "compact low-profile keyboard, no keypad (Bluetooth)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "pitchMm": {
+    "value": 19.1,
+    "source": "https://deskthority.net/wiki/Apple_Aluminium_Keyboard"
+   },
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Apple_Wireless_Keyboard",
+     "what": "A1314, MC184LL/A, October 2009, two AA batteries; MC184LL/B 20 July 2011; no dimensions"
+    },
+    {
+     "url": "https://deskthority.net/wiki/Apple_Aluminium_Keyboard",
+     "what": "horizontal key size 3/4 inch (19 mm), uncited"
+    }
+   ],
+   "notes": "No Apple, museum or review page with the A1314's size or weight was found; only shop listings (e.g. 11.25 x 5.25 x 1 in, 10.58 oz), which disagree with each other and are not used. Not assumed equal to the A1255."
+  },
+  {
+   "id": "apple-magic-keyboard-a1644",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Magic Keyboard (2015)",
+   "variant": null,
+   "modelNumbers": [
+    "A1644",
+    "MLA22LL/A"
+   ],
+   "releaseYear": 2015,
+   "formFactor": "compact low-profile keyboard, no keypad (Bluetooth, Lightning)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 279.0,
+    "depth": 114.9,
+    "heightFront": 4.1,
+    "heightBack": 10.9,
+    "height": 10.9
+   },
+   "typingAngleDeg": null,
+   "weightG": 231.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://support.apple.com/en-us/112443",
+     "what": "Apple Tech Specs 'Magic Keyboard': Height 0.16-0.43 inch (0.41-1.09 cm), Width 10.98 inches (27.9 cm), Depth 4.52 inches (11.49 cm), Weight 0.51 pound (0.231 kg)"
+    },
+    {
+     "url": "https://deskthority.net/wiki/Apple_Magic_Keyboard",
+     "what": "A1644 MLA22LL/A compact silver/white; introduced 2015 (compact)"
+    }
+   ],
+   "notes": "Apple's height range taken as front (0.41 cm) to back (1.09 cm). Apple states no key count."
+  },
+  {
+   "id": "apple-magic-keyboard-numeric-a1843",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Magic Keyboard with Numeric Keypad",
+   "variant": null,
+   "modelNumbers": [
+    "A1843",
+    "MQ052LL/A",
+    "MRMH2LL/A"
+   ],
+   "releaseYear": 2017,
+   "formFactor": "full-size low-profile keyboard with keypad (Bluetooth, Lightning)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 418.7,
+    "depth": 114.9,
+    "heightFront": 4.1,
+    "heightBack": 10.9,
+    "height": 10.9
+   },
+   "typingAngleDeg": null,
+   "weightG": 390.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://support.apple.com/en-us/112037",
+     "what": "Apple Tech Specs 'Magic Keyboard with Numeric Keypad': Height 0.16-0.43 inch (0.41-1.09 cm), Width 16.48 inches (41.87 cm), Depth 4.52 inches (11.49 cm), Weight 0.86 pound (0.39 kg)"
+    },
+    {
+     "url": "https://deskthority.net/wiki/Apple_Magic_Keyboard",
+     "what": "A1843 MQ052LL/A (silver/white), MRMH2LL/A (grey/black); introduced June 2017"
+    }
+   ],
+   "notes": "Weight varies by configuration per Apple. No key count from Apple."
+  },
+  {
+   "id": "apple-magic-keyboard-touch-id-a2449",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Magic Keyboard with Touch ID",
+   "variant": null,
+   "modelNumbers": [
+    "A2449"
+   ],
+   "releaseYear": 2021,
+   "formFactor": "compact low-profile keyboard with Touch ID, no keypad (Bluetooth)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 278.9,
+    "depth": 114.9,
+    "heightFront": 4.1,
+    "heightBack": 10.9,
+    "height": 10.9
+   },
+   "typingAngleDeg": null,
+   "weightG": 243.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://support.apple.com/en-us/121954",
+     "what": "Apple Tech Specs 'Magic Keyboard with Touch ID for Mac models with Apple silicon (USB-C)', Year introduced 2024: Height 0.16-0.43 inch (0.41-1.09 cm), Width 10.98 inches (27.89 cm), Depth 4.52 inches (11.49 cm), Weight 0.54 pound (0.243 kg)"
+    },
+    {
+     "url": "https://deskthority.net/wiki/Apple_Magic_Keyboard",
+     "what": "A2449 (compact, 2021, with fingerprint sensor); revised design announced April 2021"
+    }
+   ],
+   "notes": "FLAG: Apple's only live page found is for the 2024 USB-C revision; the 2021 Lightning A2449 page was not found. Values apply to the A2449 only if the 2024 revision kept the same body (not confirmed by a fetched source for the compact model; it is confirmed for the numeric version, see A2520)."
+  },
+  {
+   "id": "apple-magic-keyboard-touch-id-numeric-a2520",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Magic Keyboard with Touch ID and Numeric Keypad",
+   "variant": null,
+   "modelNumbers": [
+    "A2520"
+   ],
+   "releaseYear": 2021,
+   "formFactor": "full-size low-profile keyboard with Touch ID and keypad (Bluetooth)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 418.7,
+    "depth": 114.9,
+    "heightFront": 4.1,
+    "heightBack": 10.9,
+    "height": 10.9
+   },
+   "typingAngleDeg": null,
+   "weightG": 369.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://support.apple.com/en-gb/121953",
+     "what": "Apple Tech Specs 'Magic Keyboard with Touch ID and Numeric Keypad for Mac models with Apple silicon (USB-C)', Year introduced 2024: Height 0.41-1.09 cm, Width 41.87 cm, Depth 11.49 cm, Weight 0.369 kg"
+    },
+    {
+     "url": "https://smccd.edu/dsgs/docs/MagicKeyboard.pdf",
+     "what": "San Mateo CCD document copying Apple's specs for the Lightning version (Lightning port, macOS 11.4 or later): Height 0.16-0.43 inch (0.41-1.09 cm), Width 16.48 inches (41.87 cm), Depth 4.52 inches (11.49 cm), Weight 0.81 pound (0.369 kg)"
+    }
+   ],
+   "notes": "The Lightning (2021) values come from a third-party copy of Apple's specs and match Apple's 2024 USB-C page exactly. Model number A2520 is from the request; no fetched source printed it."
+  },
+  {
+   "id": "apple-powerbook-180c",
+   "priority": null,
+   "brand": "Apple",
+   "model": "PowerBook 180c",
+   "variant": null,
+   "modelNumbers": [
+    "M7940"
+   ],
+   "releaseYear": 1993,
+   "formFactor": "laptop (closed laptop size; keyboard deck is the laptop)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": 286.0,
+    "depth": 236.0,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 59.0
+   },
+   "typingAngleDeg": null,
+   "weightG": 3200.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "http://absurdengineering.org/library/MASTER%20Tech%20Info%20Library/Macintosh%20Hardware/Macintosh%20PowerBook%20Family/PowerBook%20180c/TIL12225%20-%20PowerBook%20180c%20-%20Specifications%20%28Discontinued%29.pdf",
+     "what": "Apple TIL #12225 'PowerBook 180c: Specifications' (created 7 June 1993): Height 2.34 in (5.9 cm), Width 11.25 in (28.6 cm), Depth 9.3 in (23.6 cm), Weight 7.1 lb (3.2 kg); 'standard Macintosh layout and two-level tilt adjustment'"
+    },
+    {
+     "url": "https://discmaster.textfiles.com/view/13455/September 93.iso/Apple/Apple Systems/Apple Releases 93/Apple PowerBook 180c",
+     "what": "Apple 1993 release text: same size and weight"
+    },
+    {
+     "url": "https://everymac.com/systems/apple/powerbook/specs/mac_powerbook180c.html",
+     "what": "EveryMac: model M7940, introduced June 7, 1993; dimensions '2.25 x 11.25 x 9.3' in; 7.1 lbs (3.2 kg)"
+    },
+    {
+     "url": "https://apple-history.com/180c",
+     "what": "2.25 in H x 11.25 in W x 9.3 in D, 7.1 lbs"
+    }
+   ],
+   "notes": "Closed laptop. Conflict on height: Apple 2.34 in (5.9 cm) vs EveryMac/apple-history 2.25 in (57.2 mm); Apple used. 7.1 lb converts exactly to 3220.5 g (Apple printed 3.2 kg). Key count not stated."
+  },
+  {
+   "id": "apple-powerbook-g3-pismo",
+   "priority": null,
+   "brand": "Apple",
+   "model": "PowerBook (FireWire) 'Pismo'",
+   "variant": null,
+   "modelNumbers": [
+    "M7572",
+    "M7630LL/A"
+   ],
+   "releaseYear": 2000,
+   "formFactor": "laptop (closed laptop size; keyboard deck is the laptop)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 77,
+   "dimensionsMm": {
+    "width": 322.6,
+    "depth": 264.2,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 43.2
+   },
+   "typingAngleDeg": null,
+   "weightG": 2766.9,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://support.apple.com/en-us/112178",
+     "what": "Apple 'PowerBook (FireWire)' tech specs: Dimensions (in) '10.4 H x 12.7 W x 1.7 D' (axis labels as printed), Weight 6.1 lbs; 5.7 lb with DVD module removed and weight-saver installed"
+    },
+    {
+     "url": "https://apple-history.com/pg3sfirewire",
+     "what": "1.7 in H x 12.7 in W x 10.4 in D; 6.1 lbs; February 2000"
+    },
+    {
+     "url": "https://everymac.com/systems/apple/powerbook_g3/specs/powerbook_g3_400_fw.html",
+     "what": "EveryMac: model M7572, introduced Feb 16, 2000; '1.7 x 10.4 x 12.7' in; 5.7-6.1 lbs (2.6-2.8 kg); '77 (US) or 78 (ISO) keys, including 12 function keys, 4 arrow keys'"
+    }
+   ],
+   "notes": "Closed laptop. Apple's page mislabels the axes ('10.4 H ... 1.7 D'); apple-history gives 1.7 H x 12.7 W x 10.4 D, which is used. EveryMac lists the same three numbers with width/depth in the other order. keyCount 77 is US (78 ISO). Weight 6.1 lb with DVD drive."
+  },
+  {
+   "id": "apple-macbook-2006",
+   "priority": null,
+   "brand": "Apple",
+   "model": "MacBook (13-inch, 2006, white/black polycarbonate)",
+   "variant": null,
+   "modelNumbers": [
+    "A1181",
+    "MA254LL/A"
+   ],
+   "releaseYear": 2006,
+   "formFactor": "laptop (closed laptop size; keyboard deck is the laptop)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 78,
+   "dimensionsMm": {
+    "width": 325.0,
+    "depth": 227.0,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 27.5
+   },
+   "typingAngleDeg": null,
+   "weightG": 2360.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://support.apple.com/kb/SP23",
+     "what": "Apple 'MacBook (13-inch, Late 2006)' tech specs: Height 1.08 inches (2.75 cm), Width 12.78 inches (32.5 cm), Depth 8.92 inches (22.7 cm), Weight 5.2 pounds (2.36 kg); '78 (U.S.) or 79 (ISO) keys'"
+    },
+    {
+     "url": "https://everymac.com/systems/apple/macbook/specs/macbook_1.83.html",
+     "what": "EveryMac MacBook Core Duo 1.83 13\" (May 16, 2006), model A1181, MA254LL/A: 1.08 x 12.78 x 8.92 in closed; 5.2 lbs (2.36 kg); 78 (US) / 79 (ISO) keys"
+    }
+   ],
+   "notes": "Closed laptop. Same case for the original (May 2006) and Late 2006 models and for white and black. keyCount 78 US / 79 ISO."
+  },
+  {
+   "id": "apple-macbook-air-11",
+   "priority": null,
+   "brand": "Apple",
+   "model": "MacBook Air (11-inch, Mid 2011)",
+   "variant": null,
+   "modelNumbers": [
+    "A1370"
+   ],
+   "releaseYear": 2011,
+   "formFactor": "laptop, wedge (closed laptop size; keyboard deck is the laptop)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 78,
+   "dimensionsMm": {
+    "width": 300.0,
+    "depth": 192.0,
+    "heightFront": 3.0,
+    "heightBack": 17.0,
+    "height": 17.0
+   },
+   "typingAngleDeg": null,
+   "weightG": 1080.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://support.apple.com/kb/SP631",
+     "what": "Apple 'MacBook Air (11-inch, Mid 2011)' tech specs: Height 0.11-0.68 inch (0.3-1.7 cm), Width 11.8 inches (30 cm), Depth 7.56 inches (19.2 cm), Weight 2.38 pounds (1.08 kg)"
+    },
+    {
+     "url": "https://everymac.com/systems/apple/macbook-air/specs/macbook-air-core-i5-1.6-11-mid-2011-specs.html",
+     "what": "EveryMac: A1370, introduced July 20, 2011; .11-.68 x 11.8 x 7.56 in; 2.38 lbs; 78 (US) or 79 (ISO) keys"
+    }
+   ],
+   "notes": "Closed laptop; wedge from 0.3 cm (front) to 1.7 cm (back). Mid 2011 model chosen (the 11-inch line ran 2010-2015). keyCount 78 US / 79 ISO."
+  },
+  {
+   "id": "apple-macbook-12-2015",
+   "priority": null,
+   "brand": "Apple",
+   "model": "MacBook (Retina, 12-inch, Early 2015)",
+   "variant": null,
+   "modelNumbers": [
+    "MacBook8,1"
+   ],
+   "releaseYear": 2015,
+   "formFactor": "laptop, wedge (closed laptop size; keyboard deck is the laptop)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 78,
+   "dimensionsMm": {
+    "width": 280.5,
+    "depth": 196.5,
+    "heightFront": 3.5,
+    "heightBack": 13.1,
+    "height": 13.1
+   },
+   "typingAngleDeg": null,
+   "weightG": 920.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://support.apple.com/kb/SP712",
+     "what": "Apple tech specs: Height 0.14-0.52 inch (0.35-1.31 cm), Width 11.04 inches (28.05 cm), Depth 7.74 inches (19.65 cm), Weight 2.03 pounds (0.92 kg); '78 (U.S.) or 79 (ISO) individual LED backlit keys'"
+    },
+    {
+     "url": "https://support.apple.com/en-us/103257",
+     "what": "Identify your MacBook model: MacBook (Retina, 12-inch, Early 2015) = Model Identifier MacBook8,1"
+    }
+   ],
+   "notes": "Closed laptop. modelNumbers holds Apple's model identifier; the A-number was not found on a fetched page."
+  },
+  {
+   "id": "apple-macbook-pro-14-2026",
+   "priority": null,
+   "brand": "Apple",
+   "model": "MacBook Pro 14-inch (2026; M6 / M5 Pro / M5 Max)",
+   "variant": null,
+   "modelNumbers": [],
+   "releaseYear": 2026,
+   "formFactor": "laptop (closed laptop size; keyboard deck is the laptop)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 78,
+   "dimensionsMm": {
+    "width": 312.6,
+    "depth": 221.2,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 15.5
+   },
+   "typingAngleDeg": null,
+   "weightG": 1550.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://www.apple.com/macbook-pro/specs/",
+     "what": "Apple MacBook Pro specs (live page, fetched 2026-10-31): 14-inch Height 0.61 inch (1.55 cm), Width 12.31 inches (31.26 cm), Depth 8.71 inches (22.12 cm); Weight M6 3.4 pounds (1.55 kg), M5 Pro 1.60 kg, M5 Max 1.62 kg; '78 (ANSI) or 79 (ISO) keys including 12 full-height function keys', Touch ID"
+    }
+   ],
+   "notes": "Closed laptop; the current 14-inch model on apple.com at fetch time (live page, may change). Weight is the M6 model; M5 Pro 1600 g, M5 Max 1620 g. 16-inch on the same page: 1.68 x 35.57 x 24.81 cm, 2.14-2.15 kg."
+  },
+  {
+   "id": "apple-ipad-pro-magic-keyboard-12-9-2020",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Magic Keyboard for iPad Pro 12.9-inch (2020)",
+   "variant": null,
+   "modelNumbers": [],
+   "releaseYear": 2020,
+   "formFactor": "iPad keyboard case with floating cantilever stand and trackpad",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": null,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": null
+   },
+   "typingAngleDeg": null,
+   "weightG": 710.0,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://www.macrumors.com/2020/04/20/magic-keyboard-ipad-pro-heavier-macbook/",
+     "what": "MacRumors: 'Apple hasn't specified the weight of its new Magic Keyboard'; a reader weighed the 12.9-inch model and 'found it to be 710 grams'"
+    },
+    {
+     "url": "https://www.notebookcheck.net/The-new-Magic-Keyboard-for-the-Apple-iPad-Pro-is-a-real-heavyweight.462280.0.html",
+     "what": "Notebookcheck: 710 g (MacRumors forum) and Marques Brownlee 'has demonstrated that the same case weighs 702 g'"
+    },
+    {
+     "url": "https://support.apple.com/en-gb/120125",
+     "what": "Apple Tech Specs for the 2024 Magic Keyboard for iPad Pro 11-inch: no size or weight listed; '14-key function row'"
+    }
+   ],
+   "notes": "Apple publishes no size or weight for any iPad Magic Keyboard. Weight is a user measurement (710 g) with a second measurement of 702 g. No fetched source gives dimensions; model number (A1998 appears only in a resale listing) not used."
+  },
+  {
+   "id": "apple-ipad-pro-smart-keyboard-2015",
+   "priority": null,
+   "brand": "Apple",
+   "model": "Smart Keyboard for iPad Pro (12.9-inch, 2015)",
+   "variant": null,
+   "modelNumbers": [],
+   "releaseYear": 2015,
+   "formFactor": "fabric folding keyboard cover (Smart Connector)",
+   "layouts": [],
+   "nordicIso": {
+    "value": null,
+    "note": "not researched for the Apple designs",
+    "source": null
+   },
+   "keyCount": 64,
+   "dimensionsMm": {
+    "width": null,
+    "depth": null,
+    "heightFront": null,
+    "heightBack": null,
+    "height": 4.0
+   },
+   "typingAngleDeg": null,
+   "weightG": null,
+   "pitchMm": null,
+   "caseMaterial": null,
+   "mount": null,
+   "keycaps": {
+    "profile": null,
+    "material": null,
+    "legends": null
+   },
+   "switches": null,
+   "extras": [],
+   "connectivity": [],
+   "colours": null,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20150911103334/http://www.apple.com/smart-keyboard/",
+     "what": "Apple Smart Keyboard page (Wayback, Sept 2015): 'the Smart Keyboard is just 4 mm thin'; '64 seamless keys'; cover layers '3.2 mm thin'"
+    }
+   ],
+   "notes": "Height is the keyboard section's thickness per Apple (4 mm); the folding cover panels are 3.2 mm. No fetched non-shop source gives width, depth or weight. Model number (A1636 / MJYR2LL/A) appears only on shop listings, not used."
   }
  ]
 }

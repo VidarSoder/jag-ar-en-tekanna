@@ -1,0 +1,596 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: 12-inch MacBook (2015), gold, from the front and above, the lid's lower edge at the top. Italian ISO legends: \\ | first, £ on 3, ì ^, è é [ and + * ], ò ç @, à ° #, ù §, < > beside a 1.25 u left Shift, € on E. Butterfly keys edge to edge: a half-height F-row of 14 (esc, F1-F12 with Apple's icons, the power key) over 14.5 u, backspace 1.5 u, tab 1.5 u, a narrow ISO Return (1 u above, 0.75 u below), caps lock 1.75 u with its light, right Shift 2.25 u, fn control option command(1.25) space(5) command(1.25) option, full-height left and right arrows with half-height up and down between them. The trackpad below the keys.",
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "arrows": [
+   11.5,
+   0
+  ],
+  "arrows2": [
+   12.5,
+   0
+  ]
+ },
+ "guess": [
+  88,
+  6,
+  86
+ ],
+ "perspective": true,
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1.0357142857142858x0.55 | F1:1.0357142857142858x0.55 | F2:1.0357142857142858x0.55 | F3:1.0357142857142858x0.55 | F4:1.0357142857142858x0.55 | F5:1.0357142857142858x0.55 | F6:1.0357142857142858x0.55 | F7:1.0357142857142858x0.55 | F8:1.0357142857142858x0.55 | F9:1.0357142857142858x0.55 | F10:1.0357142857142858x0.55 | F11:1.0357142857142858x0.55 | F12:1.0357142857142858x0.55 | Power:1.0357142857142858x0.55"
+  ],
+  [
+   "main",
+   0.55,
+   "\\:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | ':1 | ì:1 | Backspace:1.5"
+  ],
+  [
+   "main",
+   1.55,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | è:1 | +:1 | Return:L1/0.75"
+  ],
+  [
+   "main",
+   2.55,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ò:1 | à:1 | ù:1"
+  ],
+  [
+   "main",
+   3.55,
+   "Shift:1.25 | <:1 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | -:1 | Right Shift:2.25"
+  ],
+  [
+   "main",
+   4.55,
+   "Fn:1 | Control:1 | Option:1 | Command:1.25 | Space:5 | Right Command:1.25 | Right Option:1"
+  ],
+  [
+   "arrows",
+   4.55,
+   "Left:1 | Up:1x0.5 | Right:1"
+  ],
+  [
+   "arrows2",
+   5.05,
+   "Down:1x0.5"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "esc",
+   "style": "small"
+  },
+  "F1": {
+   "main": "☼",
+   "extra": [
+    "F1"
+   ],
+   "style": "fkey-apple"
+  },
+  "F2": {
+   "main": "☀",
+   "extra": [
+    "F2"
+   ],
+   "style": "fkey-apple"
+  },
+  "F3": {
+   "main": "⧉",
+   "extra": [
+    "F3"
+   ],
+   "style": "fkey-apple"
+  },
+  "F4": {
+   "main": "▦",
+   "extra": [
+    "F4"
+   ],
+   "style": "fkey-apple"
+  },
+  "F5": {
+   "main": "◡",
+   "extra": [
+    "F5"
+   ],
+   "style": "fkey-apple"
+  },
+  "F6": {
+   "main": "◠",
+   "extra": [
+    "F6"
+   ],
+   "style": "fkey-apple"
+  },
+  "F7": {
+   "main": "⏪",
+   "extra": [
+    "F7"
+   ],
+   "style": "fkey-apple"
+  },
+  "F8": {
+   "main": "⏯",
+   "extra": [
+    "F8"
+   ],
+   "style": "fkey-apple"
+  },
+  "F9": {
+   "main": "⏩",
+   "extra": [
+    "F9"
+   ],
+   "style": "fkey-apple"
+  },
+  "F10": {
+   "main": "🔇",
+   "extra": [
+    "F10"
+   ],
+   "style": "fkey-apple"
+  },
+  "F11": {
+   "main": "🔉",
+   "extra": [
+    "F11"
+   ],
+   "style": "fkey-apple"
+  },
+  "F12": {
+   "main": "🔊",
+   "extra": [
+    "F12"
+   ],
+   "style": "fkey-apple"
+  },
+  "Power": {
+   "main": "⏻",
+   "style": "center"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "\"",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "£",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "&",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "/",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "(",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": ")",
+   "main": "9",
+   "style": "stack"
+  },
+  "0": {
+   "shift": "=",
+   "main": "0",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "?",
+   "main": "'",
+   "style": "stack"
+  },
+  "ì": {
+   "shift": "^",
+   "main": "ì",
+   "style": "stack"
+  },
+  "<": {
+   "shift": ">",
+   "main": "<",
+   "style": "stack"
+  },
+  ",": {
+   "shift": ";",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ":",
+   "main": ".",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "è": {
+   "shift": "é",
+   "main": "è",
+   "altgr": "[",
+   "style": "stack"
+  },
+  "+": {
+   "shift": "*",
+   "main": "+",
+   "altgr": "]",
+   "style": "stack"
+  },
+  "ò": {
+   "shift": "ç",
+   "main": "ò",
+   "altgr": "@",
+   "style": "stack"
+  },
+  "à": {
+   "shift": "°",
+   "main": "à",
+   "altgr": "#",
+   "style": "stack"
+  },
+  "ù": {
+   "shift": "§",
+   "main": "ù",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "extra": [
+    "€"
+   ],
+   "style": "letter-altgr"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "right-bottom"
+  },
+  "Tab": {
+   "main": "→|",
+   "style": "left-bottom"
+  },
+  "Return": {
+   "main": "↩",
+   "style": "right-bottom"
+  },
+  "Caps Lock": {
+   "main": "⇪",
+   "extra": [
+    "●"
+   ],
+   "style": "left-bottom"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "left-bottom"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "right-bottom"
+  },
+  "Fn": {
+   "main": "fn",
+   "style": "left-bottom"
+  },
+  "Control": {
+   "main": "control",
+   "style": "left-bottom"
+  },
+  "Option": {
+   "main": "option",
+   "extra": [
+    "alt"
+   ],
+   "style": "apple-mod"
+  },
+  "Command": {
+   "main": "command",
+   "extra": [
+    "⌘"
+   ],
+   "style": "apple-mod"
+  },
+  "Right Command": {
+   "main": "command",
+   "extra": [
+    "⌘"
+   ],
+   "style": "apple-mod"
+  },
+  "Right Option": {
+   "main": "option",
+   "extra": [
+    "alt"
+   ],
+   "style": "apple-mod"
+  },
+  "Up": {
+   "main": "▲",
+   "style": "small"
+  },
+  "Down": {
+   "main": "▼",
+   "style": "small"
+  },
+  "Left": {
+   "main": "◀",
+   "style": "small"
+  },
+  "Right": {
+   "main": "▶",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#f0f0f0",
+ "profile": "chiclet",
+ "describe": {
+  "name": "MacBook 12-inch (2015), gold, Italian",
+  "colours": {
+   "case": "#d8b484",
+   "cap": "#1b1b1d",
+   "legend": "#f0f0f0"
+  },
+  "internals": {
+   "mechanism": "apple-butterfly",
+   "resolution": {
+    "step": "cues",
+    "build": "scissor-membrane",
+    "note": "Apple's butterfly keys (the 12-inch MacBook's own mechanism); there is no butterfly build, so the scissor build is drawn (assumed)."
+   }
+  },
+  "pitchMm": 18.957,
+  "caseSizeMm": [
+   280.5,
+   196.5
+  ],
+  "fitHeights": false,
+  "frontHeightMm": 2.5,
+  "backHeightMm": 8.0,
+  "cornerRadiusMm": 10.0,
+  "keySinkMm": 1.6,
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "chiclet",
+   "integration": "laptop"
+  },
+  "layout": {
+   "standard": "iso",
+   "enter": "iso-narrow",
+   "leftShift": "iso",
+   "rightShift": "other",
+   "backspace": "other",
+   "bottomRow": "apple",
+   "functionRow": "half-height",
+   "arrows": "t-half-height-up-down",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "chiclet",
+   "sculpt": "uniform",
+   "dish": "flat",
+   "material": "abs",
+   "legends": {
+    "language": "it-IT",
+    "os": "mac",
+    "method": "unknown",
+    "placement": "centered"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "anodised",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "integrates": [
+    "computer",
+    "battery",
+    "speakers"
+   ]
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Wide flat butterfly caps; drawn with the builder's approximate chiclet shape (no sourced numbers)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "ò ç @, à ° #, ù §, è é [, ì ^ and £ on 3: Italian."
+   },
+   "/layout/pitchMm": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-macbook-12-2015",
+    "note": "Apple's width, 280.5 mm (support.apple.com/kb/SP712), over the base's width in key units from the fit (14.8 u)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Apple gives 3.5-13.1 mm for the closed laptop (SP712), lid included; the base alone assumed 2.5 mm in front and 8 mm at the back. Kept, not fitted: from this steep view the silhouette trades the heights against the depth."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "None. The trackpad was tried as a photo decal (box 682,662-1258,879), but on this sloped top (2.5 to 8 mm) the render showed it cut diagonally, half buried in the case top; left out until the builder places decals on a sloped top cleanly. The trackpad is gold on gold and barely shows in the photo."
+   }
+  }
+ },
+ "boardU": [
+  14.85,
+  10.4
+ ],
+ "corners": [
+  [
+   409,
+   349
+  ],
+  [
+   1573,
+   349
+  ],
+  [
+   1688,
+   884
+  ],
+  [
+   260,
+   885
+  ]
+ ],
+ "yScaleRange": 0.2,
+ "seams": "any",
+ "fitAxes": {
+  "f": "",
+  "arrows": "",
+  "arrows2": ""
+ }
+}

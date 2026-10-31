@@ -1,0 +1,40 @@
+{
+  "id": "ducky-one-2-sf-white-desk",
+  "corners": [
+    [
+      0.016,
+      0.437
+    ],
+    [
+      0.961,
+      0.451
+    ],
+    [
+      0.962,
+      0.872
+    ],
+    [
+      0.006,
+      0.852
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:ducky-one-2-sf",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e9e9e7",
+      "alphaCap": "#f0f0ee",
+      "alphaLegend": "#8c8c8e",
+      "modifierCap": "#f0f0ee",
+      "accentCap": "#1d3f9a"
+    }
+  },
+  "notes": "Ducky One 2 SF (65 percent: Del, PgUp, PgDn column and arrows, ANSI shapes, US legends) in white from straight above on a dark desk under blue light; the photo's blue cast was discounted, so case and caps are read as white. White caps with grey see-through legends; the blue Ducky logo key in place of Esc is the accent. Profile oem and the MX build are cues (not seen). Case rim round the plate: framed. The white USB-C cable above the board is not part of it. The left end of the case comes within about 1 percent of the photo's left edge but is inside it.",
+  "review": "2026-10-31: read and checked by eye on zoomed crops (Claude)"
+}

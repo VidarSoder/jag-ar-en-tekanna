@@ -1,0 +1,40 @@
+{
+  "id": "glorious-gmmk-pro-honey-caps",
+  "corners": [
+    [
+      0.159,
+      0.081
+    ],
+    [
+      0.82,
+      0.078
+    ],
+    [
+      0.818,
+      0.437
+    ],
+    [
+      0.161,
+      0.437
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:glorious-gmmk-pro",
+    "language": null,
+    "standard": "ansi",
+    "size": "75",
+    "profile": "xda",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#232325",
+      "alphaCap": "#efe9dc",
+      "alphaLegend": "#333333",
+      "modifierCap": "#efe9dc",
+      "accentCap": "#f2ab32"
+    }
+  },
+  "notes": "Glorious GMMK Pro (75 percent, ANSI shapes: 2u backspace, wide one-row Enter, 2.25u left shift, rotary knob at the top right) seen from straight above, black aluminium case with a raised rim round the plate: framed. Honey-and-milk keycap set: cream caps with dark legends, honey-yellow Esc, Backspace, Enter, left Shift, space bar and arrows (accent). Uniform rows with wide flat square tops: xda. Language null: every alpha carries Japanese kana beside the US Latin legend, and Japanese is not one of the six. MX build is the board's known build (switches not seen). A cutting mat with a keycap puller, a switch puller and a loose switch lies in front of the board and is not part of it; the quad is the case's top face.",
+  "review": "2026-10-31: read and checked by eye on zoomed crops (Claude)"
+}

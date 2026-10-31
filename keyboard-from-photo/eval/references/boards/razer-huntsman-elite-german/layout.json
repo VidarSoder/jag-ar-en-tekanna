@@ -1,0 +1,834 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: a Razer Huntsman Elite, black, German ISO (QWERTZ), from nearly straight above on a blue patterned desk mat, without its wrist rest, the braided cable running off the back. 105 keys: Esc, F1-F12 in groups of four (F9 macro record, F10 game mode, F11 and F12 the backlight down and up, as icons under the names), druck/s-abf, pause/untbr with a moon (sleep), rollen; the number row with the unshifted sign on top and the shifted one below at the left, the AltGr sign below at the right (² ³ { [ ] } \\ ~ |), @ on Q, € on E, µ on M; Ü Ö Ä ß; icons for Tab, Caps Lock (⇩), both Shifts (⇧) and Backspace (←); 'enter' over ↵ on the ISO Enter; the bottom row is Razer's own: strg 1.5, Windows 1, alt 1.5, a 6 u space bar, alt gr 1.5, menu 1, fn 1, strg 1.5 (cap tops measured on a zoomed grid against 1 u caps and the 2.75 u right Shift); German nav names in lower case (einfg, pos 1, bild ∧, entf, ende, bild ∨), chevron arrows, the numpad with its second functions beside the digits. The F-row sits about 1.35 u above the number row. Over the numpad: three round media buttons and the large volume dial (photo pictures on the case, decals: the builder can draw controls, but make-reference.py does not pass them); five indicator lights between the nav block and the arrows. The caps float over a flat black top plate. Wide-angle view: the caps' side faces show towards the edges, so the seam fit's slots sit a little outward of the tops. Esc held 0.08 u right of the number row's first key (its cap's left edge measured on a zoomed grid; the seam fit drifts onto its lit side face), only its row fitted.",
+ "blocks": {
+  "esc": [
+   0.08,
+   -0.1
+  ],
+  "f1": [
+   2,
+   0
+  ],
+  "f5": [
+   6.5,
+   0
+  ],
+  "f9": [
+   11,
+   0
+  ],
+  "fnav": [
+   15.25,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   15.25,
+   0
+  ],
+  "pad": [
+   18.5,
+   0
+  ]
+ },
+ "guess": [
+  79.2,
+  -7.3,
+  23.7
+ ],
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fnav",
+   0,
+   "Druck:1 | Pause:1 | Rollen:1"
+  ],
+  [
+   "main",
+   1.25,
+   "^:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | ß:1 | ´:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Z:1 | U:1 | I:1 | O:1 | P:1 | Ü:1 | +:1 | Enter:iso"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | Ö:1 | Ä:1 | #:1"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:1.25 | <:1 | Y:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | -:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Strg:1.5 | Win:1 | Alt:1.5 | Space:6 | Alt Gr:1.5 | Menu:1 | Fn:1 | Right Strg:1.5"
+  ],
+  [
+   "nav",
+   1.25,
+   "Einfg:1 | Pos 1:1 | Bild Up:1"
+  ],
+  [
+   "nav",
+   2.25,
+   "Entf:1 | Ende:1 | Bild Down:1"
+  ],
+  [
+   "arrows",
+   4.25,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   1.25,
+   "Num:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2.25,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   3.25,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   4.25,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   5.25,
+   "Pad 0:2 | Pad ,:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "esc",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "extra": [
+    "Ⓜ"
+   ],
+   "style": "fkey"
+  },
+  "F10": {
+   "main": "F10",
+   "extra": [
+    "⌖"
+   ],
+   "style": "fkey"
+  },
+  "F11": {
+   "main": "F11",
+   "extra": [
+    "☼"
+   ],
+   "style": "fkey"
+  },
+  "F12": {
+   "main": "F12",
+   "extra": [
+    "☀"
+   ],
+   "style": "fkey"
+  },
+  "Druck": {
+   "main": "druck\ns-abf",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "pause\nuntbr",
+   "extra": [
+    "☾"
+   ],
+   "style": "fkey"
+  },
+  "Rollen": {
+   "main": "rollen",
+   "extra": [
+    "⇩"
+   ],
+   "style": "fkey"
+  },
+  "^": {
+   "shift": "°",
+   "main": "^",
+   "style": "nordic"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "nordic"
+  },
+  "2": {
+   "shift": "\"",
+   "main": "2",
+   "altgr": "²",
+   "style": "nordic"
+  },
+  "3": {
+   "shift": "§",
+   "main": "3",
+   "altgr": "³",
+   "style": "nordic"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "nordic"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "nordic"
+  },
+  "6": {
+   "shift": "&",
+   "main": "6",
+   "style": "nordic"
+  },
+  "7": {
+   "shift": "/",
+   "main": "7",
+   "altgr": "{",
+   "style": "nordic"
+  },
+  "8": {
+   "shift": "(",
+   "main": "8",
+   "altgr": "[",
+   "style": "nordic"
+  },
+  "9": {
+   "shift": ")",
+   "main": "9",
+   "altgr": "]",
+   "style": "nordic"
+  },
+  "0": {
+   "shift": "=",
+   "main": "0",
+   "altgr": "}",
+   "style": "nordic"
+  },
+  "ß": {
+   "shift": "?",
+   "main": "ß",
+   "altgr": "\\",
+   "style": "nordic"
+  },
+  "´": {
+   "shift": "`",
+   "main": "´",
+   "style": "nordic"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "",
+   "extra": [
+    "⇤",
+    "⇥"
+   ],
+   "style": "tab"
+  },
+  "Q": {
+   "main": "Q",
+   "extra": [
+    "@"
+   ],
+   "style": "letter-altgr"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "extra": [
+    "€"
+   ],
+   "style": "letter-altgr"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "Ü": {
+   "main": "Ü",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Ö": {
+   "main": "Ö",
+   "style": "center"
+  },
+  "Ä": {
+   "main": "Ä",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "extra": [
+    "µ"
+   ],
+   "style": "letter-altgr"
+  },
+  "+": {
+   "shift": "*",
+   "main": "+",
+   "altgr": "~",
+   "style": "nordic"
+  },
+  "Enter": {
+   "main": "enter",
+   "extra": [
+    "↵"
+   ],
+   "style": "fkey"
+  },
+  "Caps Lock": {
+   "main": "⇩",
+   "style": "center"
+  },
+  "#": {
+   "shift": "'",
+   "main": "#",
+   "style": "nordic"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "<": {
+   "shift": ">",
+   "main": "<",
+   "altgr": "|",
+   "style": "nordic"
+  },
+  ",": {
+   "shift": ";",
+   "main": ",",
+   "style": "nordic"
+  },
+  ".": {
+   "shift": ":",
+   "main": ".",
+   "style": "nordic"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "nordic"
+  },
+  "Strg": {
+   "main": "strg",
+   "style": "small"
+  },
+  "Right Strg": {
+   "main": "strg",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "alt",
+   "style": "small"
+  },
+  "Alt Gr": {
+   "main": "alt gr",
+   "style": "small"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Fn": {
+   "main": "fn",
+   "style": "small"
+  },
+  "Einfg": {
+   "main": "einfg",
+   "style": "small"
+  },
+  "Pos 1": {
+   "main": "pos 1",
+   "style": "small"
+  },
+  "Bild Up": {
+   "main": "bild ∧",
+   "style": "small"
+  },
+  "Entf": {
+   "main": "entf",
+   "style": "small"
+  },
+  "Ende": {
+   "main": "ende",
+   "style": "small"
+  },
+  "Bild Down": {
+   "main": "bild ∨",
+   "style": "small"
+  },
+  "Up": {
+   "main": "∧",
+   "style": "center"
+  },
+  "Left": {
+   "main": "<",
+   "style": "center"
+  },
+  "Down": {
+   "main": "∨",
+   "style": "center"
+  },
+  "Right": {
+   "main": ">",
+   "style": "center"
+  },
+  "Num": {
+   "main": "num",
+   "extra": [
+    "⇩"
+   ],
+   "style": "fkey"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "-",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "small"
+  },
+  "Pad Enter": {
+   "main": "enter",
+   "style": "small"
+  },
+  "Pad 7": {
+   "main": "7",
+   "extra": [
+    "pos 1"
+   ],
+   "style": "numpad"
+  },
+  "Pad 8": {
+   "main": "8",
+   "extra": [
+    "∧"
+   ],
+   "style": "numpad"
+  },
+  "Pad 9": {
+   "main": "9",
+   "extra": [
+    "bild∧"
+   ],
+   "style": "numpad"
+  },
+  "Pad 4": {
+   "main": "4",
+   "extra": [
+    "<"
+   ],
+   "style": "numpad"
+  },
+  "Pad 6": {
+   "main": "6",
+   "extra": [
+    ">"
+   ],
+   "style": "numpad"
+  },
+  "Pad 1": {
+   "main": "1",
+   "extra": [
+    "ende"
+   ],
+   "style": "numpad"
+  },
+  "Pad 2": {
+   "main": "2",
+   "extra": [
+    "∨"
+   ],
+   "style": "numpad"
+  },
+  "Pad 3": {
+   "main": "3",
+   "extra": [
+    "bild∨"
+   ],
+   "style": "numpad"
+  },
+  "Pad 0": {
+   "main": "0",
+   "extra": [
+    "einfg"
+   ],
+   "style": "numpad"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "center"
+  },
+  "Pad ,": {
+   "main": ",",
+   "extra": [
+    "entf"
+   ],
+   "style": "numpad"
+  }
+ },
+ "worn": {},
+ "legendColour": "#d8d8d8",
+ "describe": {
+  "name": "Razer Huntsman Elite, black, German ISO",
+  "decals": [
+   {
+    "kind": "other",
+    "text": "three media buttons (round)",
+    "photoBoxPx": [
+     1538,
+     445,
+     1762,
+     527
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "volume dial (digital, multi-function)",
+    "photoBoxPx": [
+     1768,
+     437,
+     1872,
+     537
+    ]
+   },
+   {
+    "kind": "light",
+    "text": "five indicator lights",
+    "photoBoxPx": [
+     1305,
+     722,
+     1485,
+     745
+    ]
+   }
+  ],
+  "colours": {
+   "case": "#1c1c1e",
+   "cap": "#1e1e20",
+   "legend": "#d8d8d8",
+   "accents": {
+    "#20281f": "#1e1e20"
+   }
+  },
+  "internals": {
+   "mechanism": "unknown",
+   "resolution": {
+    "step": "description",
+    "build": "mx-plate-pcb",
+    "note": "Razer opto-mechanical switches with MX-style stems on a plate over a PCB (the board's own product line; not seen in this photo): the MX build is the nearest the builder draws (assumed)."
+   },
+   "plate": {
+    "colour": "#1c1c1e"
+   }
+  },
+  "switches": {
+   "family": "optical"
+  },
+  "frontHeightMm": 18.0,
+  "backHeightMm": 24.0,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": -7.4,
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "iso",
+   "ref": "qmk:fullsize_iso",
+   "enter": "iso",
+   "leftShift": "iso",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "de-DE",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "unknown",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 4.0,
+   "heightMm": {
+    "front": 18.0,
+    "back": 24.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Seen from above only: sculpted OEM-like rows (the stock caps' look, not sourced)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.2,
+    "by": "claude",
+    "note": "Not visible from straight above and not in catalog/boards.json (razer-blackwidow-huntsman has the Huntsman V3 Pro and BlackWidow V4 Pro only): a thin floating-key case assumed, 18 mm in front, 24 mm at the back."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "No catalog/boards.json size for the Huntsman Elite: the key grid in key units times the standard 19.05 mm pitch, plus the border read by eye (describe.bezelMm)."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Caps floating over a flat top plate level with the rim: an MX-style housing's height above the plate (assumed for Razer's optical switch)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.97,
+    "by": "claude",
+    "note": "QWERTZ, Ü Ö Ä ß, strg, entf, einfg, pos 1, bild, druck, rollen: German."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.85,
+    "by": "claude",
+    "note": "Razer prints the unshifted sign on top and the shifted one below at the left, the AltGr sign below at the right; the description keeps main/shift/altgr as printed and draws them with the 'nordic' arrangement (shift above), the nearest the builder has. @ € µ sit at the lower left of Q E M (drawn lower right, 'letter-altgr'). F9-F12 icons drawn with the nearest signs the fonts have (Ⓜ, ⌖, ☼, ☀). The thin bar on the space bar and the homing bars on F and J are not legends."
+   },
+   "/layout/bottomRow": {
+    "source": "seen",
+    "confidence": 0.85,
+    "by": "claude",
+    "note": "1.5 / 1 / 1.5 / 6 / 1.5 / 1 / 1 / 1.5: the cap tops measured on a zoomed grid (alt gr and strg as wide as each other, menu and fn as wide as a letter)."
+   },
+   "/switches": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Razer opto-mechanical switches (the Huntsman line's own; not seen in the photo)."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "The three media buttons, the volume dial and the five indicator lights boxed in the photo by eye; flat pictures on the case top (the builder draws knobs and buttons from features.controls, but make-reference.py does not pass them through)."
+   },
+   "/internals/plate/colour": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The flat top plate under the floating caps is the case's black."
+   }
+  },
+  "cornersInCamera": true,
+  "bezelMm": {
+   "left": 0.8,
+   "top": 7.0,
+   "right": 0.8,
+   "bottom": 9.5
+  }
+ },
+ "perspective": true,
+ "fitAxes": {
+  "esc": "y"
+ }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "tofu65-black-white-alphas",
+  "corners": [
+    [
+      0.041,
+      0.313
+    ],
+    [
+      0.94,
+      0.304
+    ],
+    [
+      0.956,
+      0.7
+    ],
+    [
+      0.029,
+      0.706
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:65_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1b1b1d",
+      "alphaCap": "#e8e2d0",
+      "alphaLegend": "#1a1a1a",
+      "modifierCap": "#3b3d3a",
+      "accentCap": null
+    }
+  },
+  "notes": "KBDfans Tofu65 in a black case from straight above on grey: 65 percent, ANSI shapes, US legends. A GMK-style set: cream alphas and space bar with black legends, dark grey modifiers with cream legends (Code keys in the bottom row, a laurel novelty in the top-right corner). Cherry profile is a cue (the set's style); MX build. High case walls round the plate: framed. Front corners on the top edge of the case's front side.",
+  "review": "2026-10-31: read and checked by eye on zoomed crops (Claude)"
+}

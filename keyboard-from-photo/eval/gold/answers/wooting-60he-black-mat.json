@@ -1,0 +1,40 @@
+{
+  "id": "wooting-60he-black-mat",
+  "corners": [
+    [
+      0.071,
+      0.2
+    ],
+    [
+      0.946,
+      0.204
+    ],
+    [
+      0.97,
+      0.561
+    ],
+    [
+      0.053,
+      0.571
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:60_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1f1f21",
+      "alphaCap": "#2a2a2c",
+      "alphaLegend": "#e0e0e0",
+      "modifierCap": "#2a2a2c",
+      "accentCap": null
+    }
+  },
+  "notes": "Wooting 60HE (60 percent, 61 keys, ANSI shapes, US legends) in black, seen from the front and above on a dark grey desk mat. All caps black (they read grey in the lit photo), white legends, no accent. Hall-effect switches on MX-style stems, so the build head is mx-plate-pcb; profile oem is a cue. The case walls rise round the plate: framed. Front corners on the top edge of the case's front side (its lower edge, with the Wooting badge, is excluded).",
+  "review": "2026-10-31: read and checked by eye on zoomed crops (Claude)"
+}

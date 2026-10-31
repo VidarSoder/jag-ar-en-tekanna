@@ -1,0 +1,1219 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "ducky-shine-3-yellow-desk",
+  "name": "Ducky Shine 3, yellow",
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard",
+   "keyCount": 104
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:fullsize_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "integrated"
+  },
+  "keys": [
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 2.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 3.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 4.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 5.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 6.5,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 7.5,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 8.5,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 9.5,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 11.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 12.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 13.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 14.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 15.25,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 16.25,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 17.25,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5"
+   },
+   {
+    "x": 0.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 1.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 2.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 3.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 4.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 5.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 6.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 7.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 8.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 9.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 10.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 11.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 12.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 13.0,
+    "y": 1.5,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 0.0,
+    "y": 2.5,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 1.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 2.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 3.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 4.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 5.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 6.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 7.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 8.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 9.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 10.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 11.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 12.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 13.5,
+    "y": 2.5,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 0.0,
+    "y": 3.5,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 1.75,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 2.75,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 3.75,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 4.75,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 5.75,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 6.75,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 7.75,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 8.75,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 9.75,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 10.75,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 11.75,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 12.75,
+    "y": 3.5,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 0.0,
+    "y": 4.5,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 2.25,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 3.25,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 4.25,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 5.25,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 6.25,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 7.25,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 8.25,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 9.25,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 10.25,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 11.25,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 12.25,
+    "y": 4.5,
+    "w": 2.75,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 0.0,
+    "y": 5.5,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 1.25,
+    "y": 5.5,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 2.5,
+    "y": 5.5,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 3.75,
+    "y": 5.5,
+    "w": 6.25,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 10.0,
+    "y": 5.5,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 11.25,
+    "y": 5.5,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 12.5,
+    "y": 5.5,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 13.75,
+    "y": 5.5,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 15.25,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 16.25,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 17.25,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 15.25,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 16.25,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 17.25,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 16.25,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 15.25,
+    "y": 5.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 16.25,
+    "y": 5.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 17.25,
+    "y": 5.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 18.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 19.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 20.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 21.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1"
+   },
+   {
+    "x": 18.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 19.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 20.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 21.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 2.0,
+    "profileRow": "R2"
+   },
+   {
+    "x": 18.5,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 19.5,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 20.5,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3"
+   },
+   {
+    "x": 18.5,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 19.5,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 20.5,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 21.5,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 2.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 18.5,
+    "y": 5.5,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 20.5,
+    "y": 5.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   }
+  ],
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "unknown",
+    "os": "unknown",
+    "method": "unknown",
+    "placement": "unknown"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#e8b830",
+     "legend": "#e6e6e6"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "The Shine series is sold with Cherry MX switches (catalog/boards.json ducky-shine, for the Shine 7; assumed for the Shine 3). The plate, PCB and stabilizers drawn are the MX build's typical ones (assumed)."
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "glossy",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 4.0,
+   "heightMm": {
+    "front": 22.0,
+    "back": 30.0
+   },
+   "colour": "#e0ac1c",
+   "footprintMm": {
+    "width": 438.2,
+    "depth": 139.9
+   },
+   "bezelMm": {
+    "left": 6.0,
+    "top": 8.0,
+    "right": 6.0,
+    "bottom": 10.0
+   },
+   "keySinkMm": 3.0
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/photos/ducky-shine-3-yellow-desk.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Sculpted rows seen from the side in this low photo; OEM is the nearest name."
+   },
+   "/keycaps/legends/language": {
+    "source": "assumed",
+    "confidence": 0.2,
+    "by": "claude",
+    "note": "No legend can be read in the photo; the caps are drawn blank, as they look."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json ducky-shine gives 38 mm high for the Shine 7 (not said whether with caps); the Shine 3 is not specced. Assumed 22 mm front, 30 mm back."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The key grid (standard layout, 19.05 mm pitch) plus a border read by eye (layout.json describe.bezelMm); catalog/boards.json ducky-shine has only the Shine 7 (458 x 134 mm), not this model."
+   },
+   "/internals": {
+    "source": "assumed",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Cherry MX switches, as the Shine line is sold (catalog/boards.json ducky-shine, Shine 7)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read off the photo by eye against the key pitch (layout.json describe.bezelMm): the corners' fit is unreliable from this angle."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "Read off the photo by eye (layout.json describe.keySinkMm)."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-10-31: a Ducky Shine 3, full size, yellow case and yellow caps, on an office desk from the front left and low (the board turned about 8 degrees, small in the frame: about 530 px wide), a black wrist rest in front (not part of the board). 104 keys counted in the standard ANSI places (Esc, F1-F12 in groups of four, PrtSc/ScrLk/Pause, the nav block, inverted-T arrows, the numpad with 2 u + and Enter; a 2.25 u Enter, 2.75 u right Shift, bottom row 1.25 u keys round a 6.25 u space bar). No legend can be read: the caps show none at this size and light (yellow on yellow, or the backlight's shine-through, unlit), so the caps are drawn without legends, as they look. The photo is too low and turned for the outline's straightening (keys.py's fit could only place the nav block and numpad 0.25 and 0.5 u off their places), so the key plane comes from fourteen key centres (anchors) spread over every block: their places in the photo from a first seam fit with the blocks left free (which lands on the caps by eye), their places in u from the standard layout; one plane maps the whole standard layout onto that fit's 104 keys to 1.3 px rms (3.3 px at most), so the board is the standard one. The anchors are held as marked. The gold mask is wrong for this photo: its keep-box and convex-hull fix filled a box that takes in the laptop's corner, the desk and the wrist rest at the left and cuts off the board's front right, so the case is not fitted to it (keepCase): its border is read by eye against the key pitch (describe.bezelMm) and its heights assumed; the IoU against that mask says nothing about the model."
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.31496062992125984,
+   -0.4199475065616798,
+   22.81496062992126,
+   7.024934383202099
+  ],
+  "frontHeightMm": 22.0,
+  "backHeightMm": 30.0,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": 3.0
+ },
+ "legendColour": "#e6e6e6",
+ "legendDrawing": {
+  "0": {
+   "style": "center"
+  },
+  "1": {
+   "style": "center"
+  },
+  "2": {
+   "style": "center"
+  },
+  "3": {
+   "style": "center"
+  },
+  "4": {
+   "style": "center"
+  },
+  "5": {
+   "style": "center"
+  },
+  "6": {
+   "style": "center"
+  },
+  "7": {
+   "style": "center"
+  },
+  "8": {
+   "style": "center"
+  },
+  "9": {
+   "style": "center"
+  },
+  "10": {
+   "style": "center"
+  },
+  "11": {
+   "style": "center"
+  },
+  "12": {
+   "style": "center"
+  },
+  "13": {
+   "style": "center"
+  },
+  "14": {
+   "style": "center"
+  },
+  "15": {
+   "style": "center"
+  },
+  "16": {
+   "style": "center"
+  },
+  "17": {
+   "style": "center"
+  },
+  "18": {
+   "style": "center"
+  },
+  "19": {
+   "style": "center"
+  },
+  "20": {
+   "style": "center"
+  },
+  "21": {
+   "style": "center"
+  },
+  "22": {
+   "style": "center"
+  },
+  "23": {
+   "style": "center"
+  },
+  "24": {
+   "style": "center"
+  },
+  "25": {
+   "style": "center"
+  },
+  "26": {
+   "style": "center"
+  },
+  "27": {
+   "style": "center"
+  },
+  "28": {
+   "style": "center"
+  },
+  "29": {
+   "style": "center"
+  },
+  "30": {
+   "style": "center"
+  },
+  "31": {
+   "style": "center"
+  },
+  "32": {
+   "style": "center"
+  },
+  "33": {
+   "style": "center"
+  },
+  "34": {
+   "style": "center"
+  },
+  "35": {
+   "style": "center"
+  },
+  "36": {
+   "style": "center"
+  },
+  "37": {
+   "style": "center"
+  },
+  "38": {
+   "style": "center"
+  },
+  "39": {
+   "style": "center"
+  },
+  "40": {
+   "style": "center"
+  },
+  "41": {
+   "style": "center"
+  },
+  "42": {
+   "style": "center"
+  },
+  "43": {
+   "style": "center"
+  },
+  "44": {
+   "style": "center"
+  },
+  "45": {
+   "style": "center"
+  },
+  "46": {
+   "style": "center"
+  },
+  "47": {
+   "style": "center"
+  },
+  "48": {
+   "style": "center"
+  },
+  "49": {
+   "style": "center"
+  },
+  "50": {
+   "style": "center"
+  },
+  "51": {
+   "style": "center"
+  },
+  "52": {
+   "style": "center"
+  },
+  "53": {
+   "style": "center"
+  },
+  "54": {
+   "style": "center"
+  },
+  "55": {
+   "style": "center"
+  },
+  "56": {
+   "style": "center"
+  },
+  "57": {
+   "style": "center"
+  },
+  "58": {
+   "style": "center"
+  },
+  "59": {
+   "style": "center"
+  },
+  "60": {
+   "style": "center"
+  },
+  "61": {
+   "style": "center"
+  },
+  "62": {
+   "style": "center"
+  },
+  "63": {
+   "style": "center"
+  },
+  "64": {
+   "style": "center"
+  },
+  "65": {
+   "style": "center"
+  },
+  "66": {
+   "style": "center"
+  },
+  "67": {
+   "style": "center"
+  },
+  "68": {
+   "style": "center"
+  },
+  "69": {
+   "style": "center"
+  },
+  "70": {
+   "style": "center"
+  },
+  "71": {
+   "style": "center"
+  },
+  "72": {
+   "style": "center"
+  },
+  "73": {
+   "style": "center"
+  },
+  "74": {
+   "style": "center"
+  },
+  "75": {
+   "style": "center"
+  },
+  "76": {
+   "style": "center"
+  },
+  "77": {
+   "style": "center"
+  },
+  "78": {
+   "style": "center"
+  },
+  "79": {
+   "style": "center"
+  },
+  "80": {
+   "style": "center"
+  },
+  "81": {
+   "style": "center"
+  },
+  "82": {
+   "style": "center"
+  },
+  "83": {
+   "style": "center"
+  },
+  "84": {
+   "style": "center"
+  },
+  "85": {
+   "style": "center"
+  },
+  "86": {
+   "style": "center"
+  },
+  "87": {
+   "style": "center"
+  },
+  "88": {
+   "style": "center"
+  },
+  "89": {
+   "style": "center"
+  },
+  "90": {
+   "style": "center"
+  },
+  "91": {
+   "style": "center"
+  },
+  "92": {
+   "style": "center"
+  },
+  "93": {
+   "style": "center"
+  },
+  "94": {
+   "style": "center"
+  },
+  "95": {
+   "style": "center"
+  },
+  "96": {
+   "style": "center"
+  },
+  "97": {
+   "style": "center"
+  },
+  "98": {
+   "style": "center"
+  },
+  "99": {
+   "style": "center"
+  },
+  "100": {
+   "style": "center"
+  },
+  "101": {
+   "style": "center"
+  },
+  "102": {
+   "style": "center"
+  },
+  "103": {
+   "style": "center"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 69.5,
+ "camera": {
+  "focalPx": 868.66,
+  "rotvec": [
+   -1.196566,
+   0.222616,
+   0.271939
+  ],
+  "translationMm": [
+   -85.975,
+   189.62,
+   789.752
+  ],
+  "k1": 0.00675,
+  "imagePx": [
+   1024,
+   678
+  ],
+  "positionMm": [
+   310.6,
+   -605.2,
+   452.0
+  ]
+ }
+}

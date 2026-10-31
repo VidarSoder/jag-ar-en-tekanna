@@ -1,0 +1,758 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: Apple Keyboard (2007, A1243 class, aluminium, wired, with numpad), UK ISO, white chiclet caps on an aluminium deck, a steep view along the board with the F-row at the upper left. Half-height F-row: esc, F1-F12 with their icons, eject (14 keys over 14.5 u, as on the Wireless Keyboard); F13-F15 over the nav block, F16-F19 over the numpad. ± § first, @ € on 2, £ on 3, a 1.5 u delete; a 1.5 u tab and a narrow Return (1 u above, 0.75 u below) with | \\ beside it; 1.75 u caps lock with its light; a 1.25 u left shift with ~ `, a 2.25 u right shift; ctrl, alt, cmd, space, cmd, alt, ctrl. Nav: fn, home, page up, forward delete, end, page down, full-size inverted-T arrows. Numpad: clear, =, /, *, 1 u minus and plus, a two-row enter, a 2 u zero. 110 keys counted.",
+ "corners": [
+  [
+   38.4,
+   779.0
+  ],
+  [
+   1607.0,
+   195.8
+  ],
+  [
+   1889.3,
+   452.2
+  ],
+  [
+   199.7,
+   1186.6
+  ]
+ ],
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "navf": [
+   15.0,
+   0
+  ],
+  "nav": [
+   15.0,
+   0
+  ],
+  "padf": [
+   18.5,
+   0
+  ],
+  "pad": [
+   18.5,
+   0
+  ]
+ },
+ "fitAxes": {
+  "f": "x",
+  "navf": "x",
+  "padf": "x"
+ },
+ "guess": [
+  76.0,
+  15,
+  12,
+  1.0
+ ],
+ "boardU": [
+  23.0,
+  6.1
+ ],
+ "yScaleRange": 0.2,
+ "perspective": true,
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1.0357142857142858x0.5 | F1:1.0357142857142858x0.5 | F2:1.0357142857142858x0.5 | F3:1.0357142857142858x0.5 | F4:1.0357142857142858x0.5 | F5:1.0357142857142858x0.5 | F6:1.0357142857142858x0.5 | F7:1.0357142857142858x0.5 | F8:1.0357142857142858x0.5 | F9:1.0357142857142858x0.5 | F10:1.0357142857142858x0.5 | F11:1.0357142857142858x0.5 | F12:1.0357142857142858x0.5 | Eject:1.0357142857142858x0.5"
+  ],
+  [
+   "main",
+   0.5,
+   "§:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Delete:1.5"
+  ],
+  [
+   "main",
+   1.5,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | Return:L1/0.75"
+  ],
+  [
+   "main",
+   2.5,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | \\:1"
+  ],
+  [
+   "main",
+   3.5,
+   "Shift:1.25 | `:1 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.25"
+  ],
+  [
+   "main",
+   4.5,
+   "Ctrl:1.5 | Alt:1.25 | Cmd:1.5 | Space:6 | Right Cmd:1.5 | Right Alt:1.25 | Right Ctrl:1.5"
+  ],
+  [
+   "navf",
+   0,
+   "F13:1x0.5 | F14:1x0.5 | F15:1x0.5"
+  ],
+  [
+   "nav",
+   0.5,
+   "Fn:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   1.5,
+   "Forward Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "nav",
+   3.5,
+   "_:1 | Up:1"
+  ],
+  [
+   "nav",
+   4.5,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "padf",
+   0,
+   "F16:1x0.5 | F17:1x0.5 | F18:1x0.5 | F19:1x0.5"
+  ],
+  [
+   "pad",
+   0.5,
+   "Clear:1 | Pad =:1 | Pad /:1 | Pad *:1"
+  ],
+  [
+   "pad",
+   1.5,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2.5,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1 | Pad +:1"
+  ],
+  [
+   "pad",
+   3.5,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   4.5,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "esc",
+   "style": "left-bottom"
+  },
+  "F1": {
+   "main": "☼",
+   "style": "fkey-apple",
+   "extra": [
+    "F1"
+   ]
+  },
+  "F2": {
+   "main": "☀",
+   "style": "fkey-apple",
+   "extra": [
+    "F2"
+   ]
+  },
+  "F3": {
+   "main": "▭",
+   "style": "fkey-apple",
+   "extra": [
+    "F3"
+   ]
+  },
+  "F4": {
+   "main": "◷",
+   "style": "fkey-apple",
+   "extra": [
+    "F4"
+   ]
+  },
+  "F5": {
+   "main": "",
+   "style": "fkey-apple",
+   "extra": [
+    "F5"
+   ]
+  },
+  "F6": {
+   "main": "",
+   "style": "fkey-apple",
+   "extra": [
+    "F6"
+   ]
+  },
+  "F7": {
+   "main": "⏪",
+   "style": "fkey-apple",
+   "extra": [
+    "F7"
+   ]
+  },
+  "F8": {
+   "main": "⏯",
+   "style": "fkey-apple",
+   "extra": [
+    "F8"
+   ]
+  },
+  "F9": {
+   "main": "⏩",
+   "style": "fkey-apple",
+   "extra": [
+    "F9"
+   ]
+  },
+  "F10": {
+   "main": "🔇",
+   "style": "fkey-apple",
+   "extra": [
+    "F10"
+   ]
+  },
+  "F11": {
+   "main": "🔉",
+   "style": "fkey-apple",
+   "extra": [
+    "F11"
+   ]
+  },
+  "F12": {
+   "main": "🔊",
+   "style": "fkey-apple",
+   "extra": [
+    "F12"
+   ]
+  },
+  "F13": {
+   "main": "F13",
+   "style": "center"
+  },
+  "F14": {
+   "main": "F14",
+   "style": "center"
+  },
+  "F15": {
+   "main": "F15",
+   "style": "center"
+  },
+  "F16": {
+   "main": "F16",
+   "style": "center"
+  },
+  "F17": {
+   "main": "F17",
+   "style": "center"
+  },
+  "F18": {
+   "main": "F18",
+   "style": "center"
+  },
+  "F19": {
+   "main": "F19",
+   "style": "center"
+  },
+  "Eject": {
+   "main": "⏏",
+   "style": "center"
+  },
+  "§": {
+   "shift": "±",
+   "main": "§",
+   "style": "stack"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack",
+   "altgr": "€"
+  },
+  "3": {
+   "shift": "£",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Delete": {
+   "main": "⟵",
+   "style": "right-bottom"
+  },
+  "Tab": {
+   "main": "⇥",
+   "style": "left-bottom"
+  },
+  "Return": {
+   "main": "↩",
+   "style": "right-bottom"
+  },
+  "Caps Lock": {
+   "main": "⇪",
+   "style": "left-bottom"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "left-bottom"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "right-bottom"
+  },
+  "Ctrl": {
+   "main": "ctrl",
+   "style": "left-bottom"
+  },
+  "Right Ctrl": {
+   "main": "ctrl",
+   "style": "right-bottom"
+  },
+  "Alt": {
+   "main": "alt",
+   "style": "apple-mod",
+   "extra": [
+    "⌥"
+   ]
+  },
+  "Right Alt": {
+   "main": "alt",
+   "style": "apple-mod",
+   "extra": [
+    "⌥"
+   ]
+  },
+  "Cmd": {
+   "main": "cmd",
+   "style": "apple-mod",
+   "extra": [
+    "⌘"
+   ]
+  },
+  "Right Cmd": {
+   "main": "cmd",
+   "style": "apple-mod",
+   "extra": [
+    "⌘"
+   ]
+  },
+  "Fn": {
+   "main": "fn",
+   "style": "small"
+  },
+  "Home": {
+   "main": "↖",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "⇞",
+   "style": "small"
+  },
+  "Forward Delete": {
+   "main": "delete ⌦",
+   "style": "small"
+  },
+  "End": {
+   "main": "↘",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "⇟",
+   "style": "small"
+  },
+  "Up": {
+   "main": "▲",
+   "style": "small"
+  },
+  "Down": {
+   "main": "▼",
+   "style": "small"
+  },
+  "Left": {
+   "main": "◀",
+   "style": "small"
+  },
+  "Right": {
+   "main": "▶",
+   "style": "small"
+  },
+  "Clear": {
+   "main": "⌧",
+   "style": "center"
+  },
+  "Pad =": {
+   "main": "=",
+   "style": "center"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "-",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad 7": {
+   "main": "7",
+   "style": "center"
+  },
+  "Pad 8": {
+   "main": "8",
+   "style": "center"
+  },
+  "Pad 9": {
+   "main": "9",
+   "style": "center"
+  },
+  "Pad 4": {
+   "main": "4",
+   "style": "center"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "center"
+  },
+  "Pad 6": {
+   "main": "6",
+   "style": "center"
+  },
+  "Pad 1": {
+   "main": "1",
+   "style": "center"
+  },
+  "Pad 2": {
+   "main": "2",
+   "style": "center"
+  },
+  "Pad 3": {
+   "main": "3",
+   "style": "center"
+  },
+  "Pad 0": {
+   "main": "0",
+   "style": "center"
+  },
+  "Pad .": {
+   "main": ".",
+   "style": "center"
+  },
+  "Pad Enter": {
+   "main": "⌅",
+   "style": "right-bottom"
+  }
+ },
+ "worn": {},
+ "legendColour": "#62646a",
+ "profile": "chiclet",
+ "describe": {
+  "name": "Apple Keyboard (2007, A1243), aluminium with numpad, UK",
+  "colours": {
+   "case": "#bfc1c3",
+   "cap": "#eeeeec",
+   "legend": "#62646a",
+   "accents": {
+    "#aaa8a3": "#eeeeec"
+   }
+  },
+  "internals": {
+   "mechanism": "scissor",
+   "resolution": {
+    "step": "cues",
+    "build": "scissor-membrane",
+    "note": "Chiclet caps on an aluminium deck: Apple's aluminium keyboard has scissor keys over a membrane (assumed, not seen)."
+   }
+  },
+  "frontHeightMm": 8.4,
+  "backHeightMm": 12.7,
+  "cornerRadiusMm": 5.0,
+  "keySinkMm": 0.0,
+  "pitchMm": 18.87,
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "chiclet"
+  },
+  "layout": {
+   "standard": "iso",
+   "enter": "iso-narrow",
+   "leftShift": "iso",
+   "rightShift": "other",
+   "backspace": "other",
+   "bottomRow": "apple",
+   "functionRow": "half-height",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "separate"
+  },
+  "keycaps": {
+   "profile": "chiclet",
+   "sculpt": "uniform",
+   "dish": "flat",
+   "material": "abs",
+   "legends": {
+    "language": "en-GB",
+    "os": "mac",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "anodised",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 5.0,
+   "heightMm": {
+    "front": 8.4,
+    "back": 12.7
+   }
+  },
+  "fitHeights": false,
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Flat chiclet caps; drawn with the builder's approximate chiclet shape (no sourced numbers)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "£ on 3, @ € on 2, ± § top left, ~ ` beside the left shift: UK (Mac)."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-keyboard-aluminium-a1243",
+    "note": "Front 8.4 mm (EveryMac), back 12.7 mm (Macworld's 'half-inch-thick bar', approximate); kept, not fitted to the silhouette."
+   },
+   "/layout/pitchMm": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-keyboard-aluminium-a1243",
+    "note": "Macworld's width, 429.3 mm, over the case's width in key units from the fit (22.751 u): 18.87 mm (deskthority's uncited 3/4 in would be 1.2 % more). The sourced depth, 127 mm, is not used: the photo gives 5.96 u, 112.5 mm at this pitch."
+   }
+  }
+ }
+}

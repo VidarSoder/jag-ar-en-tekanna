@@ -1,5 +1,5 @@
 {
- "about": "Read off the photo by Claude, 2026-10-29: Apple Wireless Keyboard (aluminium, 2009-2015, A1314) with Swedish legends, a studio packshot from a steep angle with the board turned about 60 degrees (Esc at the top, the battery tube down the right). Half-height F-row with esc and eject, § ° on the first key, Å Ö Ä, a narrow ISO Enter (1 u above, 0.75 u below), a short left Shift with < >, fn ctrl alt cmd, a 5 u space bar, half-height up and down arrows between full-size left and right. Legends on the far keys are read from what shows; the near ones are clear.",
+ "about": "Read off the photo by Claude, 2026-10-29: Apple Wireless Keyboard (aluminium, 2009-2015, A1314) with Swedish legends, a studio packshot from a steep angle with the board turned about 60 degrees (Esc at the top, the battery tube down the right). Half-height F-row with esc and eject, § ° on the first key, Å Ö Ä, a narrow ISO Enter (1 u above, 0.75 u below), a short left Shift with < >, fn ctrl alt cmd, a 5 u space bar, half-height up and down arrows between full-size left and right. Legends on the far keys are read from what shows; the near ones are clear. Redone 2026-10-31: the case outline from the checked corners (answers/), not the box round the anchors (which made the case 323 mm wide), and the battery tube drawn.",
  "cornerRotate": 1,
  "blocks": {
   "f": [
@@ -457,8 +457,19 @@
  "legendColour": "#3c3c3c",
  "profile": "chiclet",
  "describe": {
-  "colours": {"case": "#d9d9d6", "cap": "#f1f1ef", "legend": "#5c5c5c"},
-  "internals": {"mechanism": "scissor", "resolution": {"step": "cues", "build": "scissor-membrane", "note": "Chiclet caps in an aluminium frame: Apple's Wireless Keyboard (A1314) has scissor keys over a membrane (assumed, not seen)."}},
+  "colours": {
+   "case": "#d9d9d6",
+   "cap": "#f1f1ef",
+   "legend": "#5c5c5c"
+  },
+  "internals": {
+   "mechanism": "scissor",
+   "resolution": {
+    "step": "cues",
+    "build": "scissor-membrane",
+    "note": "Chiclet caps in an aluminium frame: Apple's Wireless Keyboard (A1314) has scissor keys over a membrane (assumed, not seen)."
+   }
+  },
   "name": "Apple Wireless Keyboard (A1314), Swedish",
   "frontHeightMm": 5.0,
   "backHeightMm": 18.0,
@@ -517,7 +528,7 @@
     "source": "seen",
     "confidence": 0.95,
     "by": "claude",
-    "note": "The battery tube along the back; the builder draws a wedge to the tube's height."
+    "note": "The battery tube along the back, drawn as a cylinder as tall as the back (the builder's tube-back)."
    },
    "/keycaps/legends/language": {
     "source": "seen",
@@ -529,7 +540,13 @@
     "source": "assumed",
     "confidence": 0.4,
     "by": "claude",
-    "note": "Kept, not fitted: from 56 degrees off vertical the silhouette trades the case's heights against its extent (a fit gave 33 mm in front, 4 mm at the back, the wrong way round). Thin in front, the tube at the back, until a spec or a side photo gives them."
+    "note": "Kept, not fitted: from 56 degrees off vertical the silhouette trades the case's heights against its extent. No source gives the A1314's size (catalog/boards.json apple-wireless-keyboard-2009: null); the front edge (5 mm) is read by eye, the back (18 mm) is the tube, assumed to hold an AA cell (14.5 mm) with its walls."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The top face's corners read by eye (eval/gold/answers), on the key plane, then each side fitted to the silhouette; at the key pitch 19.05 mm (no sourced pitch for the A1314: deskthority's uncited 19.1 mm for Apple's aluminium keyboards agrees). 278.6 x 129.9 mm; the 2007 model of the same design (A1255) is 281.9 x 129.5 mm (Macworld, catalog/boards.json apple-wireless-keyboard-2007)."
    }
   },
   "fitHeights": false

@@ -1,0 +1,1551 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "glorious-gmmk-pro-honey-caps",
+  "name": "Glorious GMMK Pro, black, honey and milk caps with kana",
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard",
+   "keyCount": 82
+  },
+  "layout": {
+   "standard": "ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keys": [
+   {
+    "x": 0.1,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "🐝",
+     "layout": "logo"
+    },
+    "colour": {
+     "cap": "#f0aa4c"
+    }
+   },
+   {
+    "x": 1.25,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F1",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 2.25,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F2",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 3.25,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F3",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 4.25,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F4",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 5.58,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F5",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 6.58,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F6",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 7.58,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F7",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 8.58,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F8",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 9.77,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F9",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 10.77,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F10",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 11.77,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F11",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 12.77,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F12",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 13.88,
+    "y": 0.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "🐝",
+     "layout": "logo"
+    },
+    "colour": {
+     "cap": "#f0aa4c"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "`",
+     "shift": "~",
+     "extra": [
+      "ろ"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "1",
+     "shift": "!",
+     "extra": [
+      "ぬ"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 2.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "2",
+     "shift": "@",
+     "extra": [
+      "ふ"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 3.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "3",
+     "shift": "#",
+     "extra": [
+      "あ",
+      "ぁ"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 4.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "4",
+     "shift": "$",
+     "extra": [
+      "う",
+      "ぅ"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 5.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "5",
+     "shift": "%",
+     "extra": [
+      "え",
+      "ぇ"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 6.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "6",
+     "shift": "^",
+     "extra": [
+      "お",
+      "ぉ"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 7.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "7",
+     "shift": "&",
+     "extra": [
+      "や",
+      "ゃ"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 8.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "8",
+     "shift": "*",
+     "extra": [
+      "ゆ",
+      "ゅ"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 9.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "9",
+     "shift": "(",
+     "extra": [
+      "よ",
+      "ょ"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "0",
+     "shift": ")",
+     "extra": [
+      "わ",
+      "を"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "-",
+     "shift": "_",
+     "extra": [
+      "ほ"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "=",
+     "shift": "+",
+     "extra": [
+      "へ"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 1.25,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Bee",
+     "layout": "logo"
+    },
+    "colour": {
+     "cap": "#f0aa4c"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 2.25,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "TAB",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "Q",
+     "extra": [
+      "た"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "W",
+     "extra": [
+      "て"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 3.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "E",
+     "extra": [
+      "い",
+      "ぃ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 4.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "R",
+     "extra": [
+      "す"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 5.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "T",
+     "extra": [
+      "か"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 6.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "Y",
+     "extra": [
+      "ん"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 7.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "U",
+     "extra": [
+      "な"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 8.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "I",
+     "extra": [
+      "に"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 9.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "O",
+     "extra": [
+      "ら"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 10.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "P",
+     "extra": [
+      "せ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 11.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "[",
+     "shift": "{",
+     "extra": [
+      "゛",
+      "「"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "]",
+     "shift": "}",
+     "extra": [
+      "゜",
+      "」"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 13.5,
+    "y": 2.25,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "\\",
+     "shift": "|",
+     "extra": [
+      "む"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 3.25,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "CAPSLOCK",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "A",
+     "extra": [
+      "ち"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 2.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "S",
+     "extra": [
+      "と"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "D",
+     "extra": [
+      "し"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 4.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "F",
+     "extra": [
+      "は"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 5.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "G",
+     "extra": [
+      "き"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 6.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "H",
+     "extra": [
+      "く"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 7.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "J",
+     "extra": [
+      "ま"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 8.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "K",
+     "extra": [
+      "の"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 9.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "L",
+     "extra": [
+      "り"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 10.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ";",
+     "shift": ":",
+     "extra": [
+      "れ"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "'",
+     "shift": "\"",
+     "extra": [
+      "け"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.75,
+    "y": 3.25,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "ミツバチ",
+     "layout": "logo"
+    },
+    "colour": {
+     "cap": "#f0aa4c"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 4.25,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "⬡",
+     "layout": "logo"
+    },
+    "colour": {
+     "cap": "#f0aa4c"
+    }
+   },
+   {
+    "x": 2.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Z",
+     "extra": [
+      "つ",
+      "っ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 3.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "X",
+     "extra": [
+      "さ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 4.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "C",
+     "extra": [
+      "そ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 5.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "V",
+     "extra": [
+      "ひ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 6.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "B",
+     "extra": [
+      "こ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 7.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "N",
+     "extra": [
+      "み"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 8.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "M",
+     "extra": [
+      "も"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 9.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "extra": [
+      "ね",
+      "、"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "extra": [
+      "る",
+      "。"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "extra": [
+      "め",
+      "・"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.25,
+    "y": 4.25,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "SHIFT",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "CTRL",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.25,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "WIN",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "ALT",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 5.25,
+    "w": 6.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "colour": {
+     "cap": "#f0aa4c"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 5.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "🍳",
+     "layout": "logo"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 5.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "🍙",
+     "layout": "logo"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 5.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "🥛",
+     "layout": "logo"
+    }
+   },
+   {
+    "x": 15.29,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "HOME",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.29,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "PGUP",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.29,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "PGDN",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.29,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "MILK",
+     "layout": "logo"
+    }
+   },
+   {
+    "x": 14.16,
+    "y": 4.42,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "↑"
+    },
+    "colour": {
+     "cap": "#f0aa4c"
+    }
+   },
+   {
+    "x": 13.16,
+    "y": 5.42,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "←"
+    },
+    "colour": {
+     "cap": "#f0aa4c"
+    }
+   },
+   {
+    "x": 14.16,
+    "y": 5.42,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "↓"
+    },
+    "colour": {
+     "cap": "#f0aa4c"
+    }
+   },
+   {
+    "x": 15.16,
+    "y": 5.42,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "→"
+    },
+    "colour": {
+     "cap": "#f0aa4c"
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "xda",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#efe9dc",
+     "legend": "#3a3632"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json glorious-gmmk-pro: 5-pin MX hot-swap (Glorious Fox linear on the prebuilt). The plate, PCB and stabilizers drawn are the MX build's typical ones (assumed, not seen)."
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "recessed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0,
+   "heightMm": {
+    "front": 12.0,
+    "back": 26.0
+   },
+   "colour": "#232325",
+   "footprintMm": {
+    "width": 324.1,
+    "depth": 132.0
+   },
+   "bezelMm": {
+    "left": 5.71,
+    "top": 5.12,
+    "right": 8.08,
+    "bottom": 7.22
+   },
+   "keySinkMm": 3.0,
+   "decals": [
+    {
+     "kind": "other",
+     "text": "rotary knob (aluminium, not drawn by the builder as a control)",
+     "atMm": [
+      307.33,
+      119.01
+     ],
+     "sizeMm": [
+      29.26,
+      24.88
+     ]
+    }
+   ]
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/photos/glorious-gmmk-pro-honey-caps.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Uniform rows with wide flat square tops (an aftermarket XDA-style honey set). The builder has no sourced XDA shape and draws OEM rows."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "US ANSI legends with JIS kana on every alpha and punctuation key; keyboard/1 has no Japanese-kana-on-US language, so en-US (the kana are in each key's legend.extra)."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json glorious-gmmk-pro: 32 mm high overall and a 6 degree angle (whether the 32 mm includes caps is not stated; taken as including them). The back is 32 mm less the caps' rise over the rim (about 6 mm: a 9 mm cap sunk 3 mm): 26 mm; the front is the back less 134.8 mm x tan 6 degrees: 12 mm. Not visible from above."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The case outline (the gold mask, drawn by eye) round the fitted key grid at 19.05 mm per u; catalog/boards.json glorious-gmmk-pro gives 332 x 134.8 mm."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The aluminium rim stands round the plate; the caps' lower edges sit a little below it (by eye)."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "catalog/boards.json glorious-gmmk-pro: MX-style hot-swap switches."
+   },
+   "/layout/navCluster": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "A column of HOME, PGUP, PGDN and the MILK key at the right; the 14th top-row key and the knob above it."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "by": "claude",
+    "note": "The case's outline (gold mask corners) round the fitted key grid."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-10-31: a Glorious GMMK Pro (75 %, ANSI shapes) in its black aluminium case, straight from above on dark wood, fitted with a 'honey and milk' XDA-style set: cream caps with dark legends, honey-yellow Esc, the key right of F12, Backspace, Enter, left Shift, space bar and the four arrows. Every alpha and punctuation key carries the US legend and its Japanese kana (JIS kana assignment: Q た, A ち, Z つ/っ, 3 あ/ぁ ...), kept in `extra` (main kana first, then the small shifted one); the builder's fonts have no kana, so they are not drawn. Picture legends: a bee on Esc and on the key right of F12, 'Bee' in script on Backspace, ミツバチ on Enter, a honeycomb on left Shift, an egg, a rice ball and a milk bottle with faces on the three 1 u keys right of the space bar, a milk carton printed MILK on the right column's fourth key (End's place); written as the nearest Unicode signs (🐝 ⬡ 🍳 🍙 🥛) and drawn with the `logo` arrangement, so the model takes their print from the photo. Measured: the top row Esc, F1-F4 at 1.25 u, F5-F8 at 5.5 u, F9-F12 at 9.75 u, the 14th key at 14 u (0.25 u gaps), the number row 0.25 u below it; the right column (HOME, PGUP, PGDN, MILK) at 15.25 u; bottom row 1.25/1.25/1.25, a 6.25 u space bar, three 1 u keys; the arrows set apart, a little right of and below the grid. 82 keys and the rotary knob at the top right (a decal: make-reference.py does not pass describe.features.controls to the builder)."
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.29973753280839893,
+   -0.12876640419947505,
+   16.714146981627295,
+   6.799002624671916
+  ],
+  "frontHeightMm": 12.0,
+  "backHeightMm": 26.0,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": 3.0
+ },
+ "legendColour": "#3a3632",
+ "legendDrawing": {
+  "0": {
+   "style": "logo"
+  },
+  "1": {
+   "style": "small"
+  },
+  "2": {
+   "style": "small"
+  },
+  "3": {
+   "style": "small"
+  },
+  "4": {
+   "style": "small"
+  },
+  "5": {
+   "style": "small"
+  },
+  "6": {
+   "style": "small"
+  },
+  "7": {
+   "style": "small"
+  },
+  "8": {
+   "style": "small"
+  },
+  "9": {
+   "style": "small"
+  },
+  "10": {
+   "style": "small"
+  },
+  "11": {
+   "style": "small"
+  },
+  "12": {
+   "style": "small"
+  },
+  "13": {
+   "style": "logo"
+  },
+  "14": {
+   "style": "stack"
+  },
+  "15": {
+   "style": "stack"
+  },
+  "16": {
+   "style": "stack"
+  },
+  "17": {
+   "style": "stack"
+  },
+  "18": {
+   "style": "stack"
+  },
+  "19": {
+   "style": "stack"
+  },
+  "20": {
+   "style": "stack"
+  },
+  "21": {
+   "style": "stack"
+  },
+  "22": {
+   "style": "stack"
+  },
+  "23": {
+   "style": "stack"
+  },
+  "24": {
+   "style": "stack"
+  },
+  "25": {
+   "style": "stack"
+  },
+  "26": {
+   "style": "stack"
+  },
+  "27": {
+   "style": "logo"
+  },
+  "28": {
+   "style": "small"
+  },
+  "29": {
+   "style": "letter-altgr"
+  },
+  "30": {
+   "style": "letter-altgr"
+  },
+  "31": {
+   "style": "letter-altgr"
+  },
+  "32": {
+   "style": "letter-altgr"
+  },
+  "33": {
+   "style": "letter-altgr"
+  },
+  "34": {
+   "style": "letter-altgr"
+  },
+  "35": {
+   "style": "letter-altgr"
+  },
+  "36": {
+   "style": "letter-altgr"
+  },
+  "37": {
+   "style": "letter-altgr"
+  },
+  "38": {
+   "style": "letter-altgr"
+  },
+  "39": {
+   "style": "stack"
+  },
+  "40": {
+   "style": "stack"
+  },
+  "41": {
+   "style": "stack"
+  },
+  "42": {
+   "style": "small"
+  },
+  "43": {
+   "style": "letter-altgr"
+  },
+  "44": {
+   "style": "letter-altgr"
+  },
+  "45": {
+   "style": "letter-altgr"
+  },
+  "46": {
+   "style": "letter-altgr"
+  },
+  "47": {
+   "style": "letter-altgr"
+  },
+  "48": {
+   "style": "letter-altgr"
+  },
+  "49": {
+   "style": "letter-altgr"
+  },
+  "50": {
+   "style": "letter-altgr"
+  },
+  "51": {
+   "style": "letter-altgr"
+  },
+  "52": {
+   "style": "stack"
+  },
+  "53": {
+   "style": "stack"
+  },
+  "54": {
+   "style": "logo"
+  },
+  "55": {
+   "style": "logo"
+  },
+  "56": {
+   "style": "letter-altgr"
+  },
+  "57": {
+   "style": "letter-altgr"
+  },
+  "58": {
+   "style": "letter-altgr"
+  },
+  "59": {
+   "style": "letter-altgr"
+  },
+  "60": {
+   "style": "letter-altgr"
+  },
+  "61": {
+   "style": "letter-altgr"
+  },
+  "62": {
+   "style": "letter-altgr"
+  },
+  "63": {
+   "style": "stack"
+  },
+  "64": {
+   "style": "stack"
+  },
+  "65": {
+   "style": "stack"
+  },
+  "66": {
+   "style": "small"
+  },
+  "67": {
+   "style": "small"
+  },
+  "68": {
+   "style": "small"
+  },
+  "69": {
+   "style": "small"
+  },
+  "70": {
+   "style": "center"
+  },
+  "71": {
+   "style": "logo"
+  },
+  "72": {
+   "style": "logo"
+  },
+  "73": {
+   "style": "logo"
+  },
+  "74": {
+   "style": "small"
+  },
+  "75": {
+   "style": "small"
+  },
+  "76": {
+   "style": "small"
+  },
+  "77": {
+   "style": "logo"
+  },
+  "78": {
+   "style": "center"
+  },
+  "79": {
+   "style": "center"
+  },
+  "80": {
+   "style": "center"
+  },
+  "81": {
+   "style": "center"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 8.7,
+ "camera": {
+  "focalPx": 8970.21,
+  "rotvec": [
+   -0.149071,
+   0.025789,
+   -0.000188
+  ],
+  "translationMm": [
+   -166.822,
+   -19.526,
+   2318.252
+  ],
+  "k1": 0.58931,
+  "imagePx": [
+   1920,
+   1440
+  ],
+  "positionMm": [
+   226.3,
+   -363.3,
+   2284.6
+  ]
+ }
+}
