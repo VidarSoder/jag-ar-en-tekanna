@@ -19,7 +19,10 @@ a rigid fit of each body's layout onto them gives its turn and shift. The camera
 key's top as the builder places it. Each body's outline is read by eye as corners in the photo
 (layout.json bodies.<id>.outlinePx, on the case's top face) and put on the case top through the
 camera, into the body's own frame. The case's extent is then the placed outlines' (the builder's), and
-refine_case is not used.
+refine_case is not used. A body without "rows" (a palm rest; its "role" and "shell", e.g. heightMm,
+given in layout.json) is not fitted or moved: its outlinePx corners are put on its own top (its
+shell's heights, front to back). A one-body board whose case a rounded rectangle cannot draw takes
+the same path with one body, "main", and its outlinePx.
 """
 
 import json
@@ -270,7 +273,8 @@ def assemble(id_, layout, keyed, alpha, case_rgb, footprint):
     }
     if not footprint:                                       # set once the bodies are placed and outlined
         del kb["case"]["footprintMm"]
-        kb["bodies"] = [{"id": b, "role": own.get("role", b if b in ("left", "right") else "other")} for b, own in layout["bodies"].items()]
+        kb["bodies"] = [{"id": b, "role": own.get("role", b if b in ("left", "right", "main") else "other"),
+                         **({"shell": own["shell"]} if "shell" in own else {})} for b, own in layout["bodies"].items()]
     kb["form"]["keyCount"] = len(keyed)
     return kb
 
@@ -386,7 +390,7 @@ def place_bodies(kb, layout, fit):
     centres = np.array([turn(mid(k), k.get("r", 0), k.get("rx", 0), k.get("ry", 0))[0] for k in keys])
     px = np.array([to_photo(k, mid(k))[0] for k in keys])
     of = np.array([k["body"] for k in keys])
-    ids = list(layout["bodies"])
+    ids = [b for b in layout["bodies"] if b in fit["bodies"]]   # a body without keys (a palm rest) is placed by its outline alone
     first = layout.get("referenceBody", ids[0])
     moves = {b: (np.eye(2), np.zeros(2)) for b in ids}
     H = homography(centres[of == first], px[of == first])     # u -> photo
@@ -406,6 +410,8 @@ def place_bodies(kb, layout, fit):
     residual = {}
     for body in kb["bodies"]:
         b = body["id"]
+        if b not in moves:
+            continue
         R, t = moves[b]
         if b != first:                                       # turned round the pivot, then shifted
             p = body_pivot([k for k in kb["keys"] if k.get("body") == b])
@@ -421,7 +427,7 @@ def unplace(body, keys, extent, pts):
     """Points (x, y mm, the builder's frame: x from the case's left, y from its front) on a moved body
     -> its own frame (the layout frame in mm, y toward the typist): the body's move undone."""
     left, back, right, front = extent
-    p = body_pivot(keys)
+    p = body_pivot(keys) if keys else (left, front)          # a body without keys is not moved: its pivot does not matter
     cx, cy = (p[0] - left) * PITCH, (front - p[1]) * PITCH
     pl = body.get("placement") or {}
     a = math.radians(pl.get("yawDeg", 0.0))                  # the builder turns by -yaw in its frame (y back): undo it
@@ -467,8 +473,16 @@ def outline_bodies(kb, layout, fit, size):
         corners = layout["bodies"][body["id"]].get("outlinePx")
         if not corners:
             continue
+        keys = [k for k in kb["keys"] if k.get("body", "main") == body["id"]]
         world = [ray_to_plane(cam, u, v, plane) for u, v in corners]
-        ring = unplace(body, [k for k in kb["keys"] if k.get("body") == body["id"]], case["extentU"], world)
+        h = body.get("shell", {}).get("heightMm")
+        if not keys and h:                                   # a palm rest: corners on its own top, front height to back
+            fh, bh = h.get("front", h.get("back")), h.get("back", h.get("front"))
+            world = [ray_to_plane(cam, u, v, lambda y: (fh + bh) / 2) for u, v in corners]
+            y0, y1 = min(p[1] for p in world), max(p[1] for p in world)
+            own = lambda y: fh + (bh - fh) * (y - y0) / max(y1 - y0, 1e-6)   # as the builder draws it
+            world = [ray_to_plane(cam, u, v, own) for u, v in corners]
+        ring = unplace(body, keys, case["extentU"], world)
         area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1]))
         ring = ring if area > 0 else ring[::-1]                 # clockwise seen from above (y toward the typist)
         xs, ys = [p[0] for p in ring], [p[1] for p in ring]
@@ -509,7 +523,7 @@ def case_mesh(case):
     return pts, np.arange(len(pts)).reshape(-1, 3)
 
 
-def refine_case(case, fit, size, gold, shrink=4, key_h=9.0, heights=True, size_mm=None, centred=False, corners_px=None):
+def refine_case(case, fit, size, gold, shrink=4, key_h=9.0, heights=True, size_mm=None, centred=False, corners_px=None, hidden=None):
     """For a photo from well off vertical, where the case's front face and thickness show: the
     case's extent (each side, in u) and its front and back heights chosen so its silhouette
     matches the gold mask (IoU, at 1/shrink size). For every candidate case the camera is fitted
@@ -526,6 +540,7 @@ def refine_case(case, fit, size, gold, shrink=4, key_h=9.0, heights=True, size_m
         left0, right0, back0, front0 = cx - wu / 2, cx + wu / 2, cy - du / 2, cy + du / 2
     W, H = size[0] // shrink, size[1] // shrink
     mask = np.asarray(Image.fromarray(gold.astype(np.uint8) * 255).resize((W, H))) > 127
+    keep = ~(np.asarray(Image.fromarray(hidden.astype(np.uint8) * 255).resize((W, H))) > 127) if hidden is not None else True
 
     def candidate(p):
         dl, db, dr, df, fh, bh = p
@@ -554,7 +569,7 @@ def refine_case(case, fit, size, gold, shrink=4, key_h=9.0, heights=True, size_m
         pts, tris = case_mesh(c)
         _, tid = rasterize(pts, tris, small)
         sil = tid >= 0
-        return 1 - (sil & mask).sum() / max((sil | mask).sum(), 1)
+        return 1 - (sil & mask & keep).sum() / max(((sil | mask) & keep).sum(), 1)
 
     p0 = np.array([0, 0, 0, 0, case["frontHeightMm"], case["backHeightMm"]], float)
     simplex = np.array([p0] + [p0 + np.eye(6)[i] * (0.15 if i < 4 else 4.0) for i in range(6)])
@@ -581,6 +596,17 @@ def look_at(eye, target, f, size):
 def to_image(rgb, background=(246, 245, 242)):
     out = np.where(np.isnan(rgb), np.array(background) / 255, rgb)
     return Image.fromarray((np.clip(out, 0, 1) ** (1 / 1.0) * 255).astype(np.uint8))
+
+
+def hidden_of(id_, shape):
+    """Where something else hides the board in the photo (gold.json "ignore" boxes, shares of width and
+    height, cut from the mask by make-masks.py): left out of the score on both sides."""
+    entry = next((e for s in ("keyboards", "wide") for e in json.loads((GOLD / "gold.json").read_text())[s] if e["id"] == id_), {})
+    hidden = np.zeros(shape, bool)
+    h, w = shape
+    for x0, y0, x1, y1 in entry.get("ignore", []):
+        hidden[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)] = True
+    return hidden
 
 
 def make(id_):
@@ -617,12 +643,13 @@ def make(id_):
     else:
         cam, rms = fit_camera_to_keys(fit, case, photo.size, key_h, corners_px)
     gold_mask = np.asarray(mask) > 127
+    hidden = hidden_of(id_, gold_mask.shape)
     tilt = math.degrees(math.acos(min(1.0, abs(cam.R[2] @ np.array([0, 0, -1.0])))))
     if tilt > 20 and not layout.get("describe", {}).get("keepCase") and not split:
         fit_heights = layout.get("describe", {}).get("fitHeights", True)
         size_mm = layout.get("describe", {}).get("caseSizeMm")
         case, _ = refine_case(case, fit, photo.size, gold_mask, key_h=key_h, heights=fit_heights, size_mm=size_mm,
-                              centred=layout.get("describe", {}).get("caseCentred", False), corners_px=corners_px)
+                              centred=layout.get("describe", {}).get("caseCentred", False), corners_px=corners_px, hidden=hidden)
         prov = kb.setdefault("provenance", {})
         if size_mm:
             prov["/case/footprintMm"] = {"source": "spec", "by": "claude",
@@ -670,7 +697,7 @@ def make(id_):
     depth, tri_id = rasterize(points, tris, cam)
     sil = tri_id >= 0
     gold = np.asarray(mask) > 127
-    iou = float((sil & gold).sum() / max((sil | gold).sum(), 1))
+    iou = float((sil & gold & ~hidden).sum() / max(((sil | gold) & ~hidden).sum(), 1))
     render = shade(points, tris, mats, colours, tri_id, uvs=uvs, atlas=atlas)
 
     # overlay: photo, model edges magenta, mask outline green
@@ -685,6 +712,7 @@ def make(id_):
     diff[sil & gold] = (150, 150, 150)
     diff[sil & ~gold] = (230, 40, 230)
     diff[~sil & gold] = (40, 200, 120)
+    diff[hidden] = (205, 205, 215)                          # not scored: something else hides the board there
     w = 900
     tiles = [photo, to_image(render), Image.fromarray(diff)]
     tiles = [t.resize((w, round(t.height * w / t.width))) for t in tiles]

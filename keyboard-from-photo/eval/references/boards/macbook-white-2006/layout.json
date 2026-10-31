@@ -490,6 +490,18 @@
   "backHeightMm": 20.0,
   "cornerRadiusMm": 8.0,
   "keySinkMm": 0.5,
+  "decals": [
+   {
+    "kind": "other",
+    "text": "trackpad and button",
+    "photoBoxPx": [
+     1342,
+     1018,
+     1342,
+     1286
+    ]
+   }
+  ],
   "form": {
    "size": "75",
    "arrangement": "row-stagger",
@@ -562,7 +574,7 @@
    "/case/decals": {
     "source": "seen",
     "by": "claude",
-    "note": "None: the white trackpad and power button barely show on the white deck, and a box round them in this steep photo would hang over the case's edge."
+    "note": "The trackpad and its button: corners read by eye on a contrast-stretched crop (1350,1020; 1580,1115; 1325,1280; 1100,1160 px), put on the case top through the fitted camera (about 96 x 71 mm, 4 mm from the front). The photo box is chosen so that its corners' bounds on the case top are that rectangle; with the board turned about 45 degrees in the photo it is a vertical line (x 1342, y 1018-1286). The power button is not drawn (barely visible)."
    },
    "/keys": {
     "source": "seen",

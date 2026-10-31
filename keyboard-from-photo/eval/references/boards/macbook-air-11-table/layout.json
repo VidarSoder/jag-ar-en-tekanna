@@ -492,6 +492,18 @@
   "backHeightMm": 11.0,
   "cornerRadiusMm": 8.0,
   "keySinkMm": 1.2,
+  "decals": [
+   {
+    "kind": "other",
+    "text": "trackpad",
+    "photoBoxPx": [
+     294,
+     552,
+     537,
+     584
+    ]
+   }
+  ],
   "form": {
    "size": "75",
    "arrangement": "row-stagger",
@@ -569,7 +581,7 @@
    "/case/decals": {
     "source": "seen",
     "by": "claude",
-    "note": "None. The trackpad was tried as a photo decal (box 268,517-548,623), but the board is turned about 9 degrees in this steep photo, so any photo box round the trackpad also takes in the space bar and the table past the front edge, and the decal hung off the case. Left out."
+    "note": "The trackpad: corners read by eye (328,518; 545,553; 515,620; 270,580 px), put on the case top through the fitted camera (about 107 x 62 mm). The photo box is chosen so that its corners' bounds on the case top are that rectangle (a plain box round the turned trackpad took in the space bar and the table)."
    }
   }
  },

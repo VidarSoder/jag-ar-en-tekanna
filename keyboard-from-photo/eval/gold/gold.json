@@ -5065,8 +5065,82 @@
    "fixes": [
     "polygon:0.462,0.660,0.518,0.674,0.583,0.687,0.654,0.703,0.70,0.711,0.808,0.732,0.894,0.752,0.912,0.765,0.916,0.769,0.938,0.917,0.934,0.921,0.409,0.797,0.407,0.778,0.417,0.76,0.441,0.712,0.451,0.698,0.461,0.668"
    ],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude). 2026-10-31: the earlier keep-box (0.39,0.64,0.95,0.885) with convex-hull took in the laptop corner, the desk and the wrist rest at the left and cut off the board's front right; the teacher cannot part the yellow case from the wrist rest, so the case's outline was drawn by eye on a brightened 1 percent grid (polygon): back edge along the tops of the F-row caps, the right rim of the case down to its front-right corner at (0.938,0.917), the yellow front face down to its lower edge, a straight line from (0.409,0.797) to (0.934,0.921). The wrist rest lies against the front face, so the face's lowest strip may be hidden behind it; the mask ends where the yellow ends. Corners and the reading are in answers/<id>.json.",
-   "title_sv": "Ducky Shine 3 med gula tangenter på skrivbord"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude). 2026-10-31: the earlier keep-box (0.39,0.64,0.95,0.885) with convex-hull took in the laptop corner, the desk and the wrist rest at the left and cut off the board's front right; the teacher cannot part the yellow case from the wrist rest, so the case's outline was drawn by eye on a brightened 1 percent grid (polygon): back edge along the tops of the F-row caps, the right rim of the case down to its front-right corner at (0.938,0.917), the yellow front face down to its lower edge, a straight line from (0.409,0.797) to (0.934,0.921). The wrist rest lies against the front face, so the face's lowest strip may be hidden behind it; the mask ends where the yellow ends. Corners and the reading are in answers/<id>.json. 2026-10-31: the wrist rest hides the case's front face below the yellow edge, so a 3D model's full face would be scored as wrong there: twelve ignore boxes stepped along the front edge (from just above it to 34 px below, over the rest) are cut from the mask and not scored (wrist rest hides the case front).",
+   "title_sv": "Ducky Shine 3 med gula tangenter på skrivbord",
+   "ignore": [
+    [
+     0.395,
+     0.7917,
+     0.4408,
+     0.8545
+    ],
+    [
+     0.4408,
+     0.8025,
+     0.4867,
+     0.8653
+    ],
+    [
+     0.4867,
+     0.8133,
+     0.5325,
+     0.8762
+    ],
+    [
+     0.5325,
+     0.8242,
+     0.5783,
+     0.887
+    ],
+    [
+     0.5783,
+     0.835,
+     0.6242,
+     0.8978
+    ],
+    [
+     0.6242,
+     0.8458,
+     0.67,
+     0.9086
+    ],
+    [
+     0.67,
+     0.8566,
+     0.7158,
+     0.9195
+    ],
+    [
+     0.7158,
+     0.8675,
+     0.7617,
+     0.9303
+    ],
+    [
+     0.7617,
+     0.8783,
+     0.8075,
+     0.9411
+    ],
+    [
+     0.8075,
+     0.8891,
+     0.8533,
+     0.9519
+    ],
+    [
+     0.8533,
+     0.8999,
+     0.8992,
+     0.9628
+    ],
+    [
+     0.8992,
+     0.9108,
+     0.945,
+     0.9736
+    ]
+   ]
   },
   {
    "id": "surface-pen-keyboard",

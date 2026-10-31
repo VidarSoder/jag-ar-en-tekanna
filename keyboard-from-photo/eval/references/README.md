@@ -33,6 +33,8 @@ and scored against the gold mask, so a reference is only gold when it lands on i
    A border read by eye (`describe.bezelMm`) sets the case round the key grid, and the
    footprint is then the key grid plus that border. `describe.features` (knobs, rollers,
    screens; keyboard/1 `features`) goes into the description as it is.
+   Where something else hides the board (a wrist rest over the front face), the gold entry's
+   `ignore` boxes are left out of the IoU on both sides, and drawn pale in compare.jpg.
 
 ## Layout
 

@@ -1003,7 +1003,21 @@
    "heightMm": {
     "front": 2.0,
     "back": 11.0
-   }
+   },
+   "decals": [
+    {
+     "kind": "other",
+     "text": "trackpad",
+     "atMm": [
+      151.85,
+      35.57
+     ],
+     "sizeMm": [
+      107.33,
+      61.33
+     ]
+    }
+   ]
   },
   "provenanceDefault": {
    "source": "measured",
@@ -1046,7 +1060,7 @@
    "/case/decals": {
     "source": "seen",
     "by": "claude",
-    "note": "None. The trackpad was tried as a photo decal (box 268,517-548,623), but the board is turned about 9 degrees in this steep photo, so any photo box round the trackpad also takes in the space bar and the table past the front edge, and the decal hung off the case. Left out."
+    "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."
    },
    "/case/colour": {
     "source": "seen",

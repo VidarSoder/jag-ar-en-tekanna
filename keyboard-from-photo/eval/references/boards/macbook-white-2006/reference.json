@@ -1005,7 +1005,21 @@
    "heightMm": {
     "front": 18.0,
     "back": 20.0
-   }
+   },
+   "decals": [
+    {
+     "kind": "other",
+     "text": "trackpad and button",
+     "atMm": [
+      155.06,
+      39.52
+     ],
+     "sizeMm": [
+      95.26,
+      72.9
+     ]
+    }
+   ]
   },
   "provenanceDefault": {
    "source": "measured",
@@ -1042,7 +1056,7 @@
    "/case/decals": {
     "source": "seen",
     "by": "claude",
-    "note": "None: the white trackpad and power button barely show on the white deck, and a box round them in this steep photo would hang over the case's edge."
+    "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."
    },
    "/keys": {
     "source": "seen",
