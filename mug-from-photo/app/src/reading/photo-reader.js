@@ -106,8 +106,8 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
   try {
     if (aboveBy(hint, camera, mask, image)) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
     // Read once per way of finding the axis (AXES); the reading that fits best is kept.
-    const read = (h, cam = null, open = opening) => {
-      const rs = axesFor(handle).map((axisFrom) => interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress, hint: h, camera: cam, axisFrom, handleMask: handle, openingMask: open }));
+    const read = (h, cam = null, open = opening, smoothing = undefined) => {
+      const rs = axesFor(handle).map((axisFrom) => interpret({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: onProgress, hint: h, camera: cam, axisFrom, handleMask: handle, openingMask: open, smoothing }));
       for (const r of rs) r.method = cam ? "camera" : h ? "hinted" : "given";
       return choose(byAxis(rs), { sideView: !!(hint || cam) }); // a hint here is a side view: one from above was turned away
     };
@@ -123,6 +123,7 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
       near ??= result.nearMiss;
     }
     if (result.status !== "mug") result.nearMiss ??= near;
+    if (result.status !== "mug" && result.nearMiss) result = looser(result, read(hint, camera, opening, LOOSE_SMOOTHING));
     result.readMs = performance.now() - started;
     return result;
   } catch (err) {
@@ -130,6 +131,13 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
     return { status: "error", message: "kunde inte läsa fotot", detail: err.message, readMs: performance.now() - started };
   }
 }
+
+// A reading turned away that only just missed the fit gate (nearMiss) is read once more with a
+// looser wall (LOOSE_SMOOTHING), which can follow a stemmed foot the usual smoothing rounds off
+// (a handmade goblet missed by 2.6 %, then fitted to 0.5 %). It must still pass every gate;
+// readings that pass today never get here, so none of them changes.
+const LOOSE_SMOOTHING = 0.3;
+const looser = (turnedAway, loose) => (loose.status === "mug" ? { ...loose, looseWall: true } : turnedAway);
 
 // The free search's reading, unless it lands far from the learned tilt while the hinted one only
 // just missed the fit gate (NEAR_MISS_FIT_RMS): then the hinted one, whose tilt the learned
@@ -154,8 +162,8 @@ export async function readWithCutoutAsync(image, mask, fitAll, { hint = null, ca
   try {
     if (aboveBy(hint, camera, mask, image)) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
     // The readings per axis run side by side: their fit jobs go to fitAll together.
-    const read = async (h, cam = null, open = opening) => {
-      const readings = axesFor(handle).map((axisFrom) => interpretSteps({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: () => {}, hint: h, camera: cam, axisFrom, handleMask: handle, openingMask: open }));
+    const read = async (h, cam = null, open = opening, smoothing = undefined) => {
+      const readings = axesFor(handle).map((axisFrom) => interpretSteps({ fg: Uint8Array.from(mask), holes: [], data: image.data, W: image.width, Hh: image.height, trace: null, onFit: () => {}, hint: h, camera: cam, axisFrom, handleMask: handle, openingMask: open, smoothing }));
       let steps = readings.map((r) => r.next());
       while (steps.some((s) => !s.done)) {
         const jobs = steps.map((s) => (s.done ? [] : s.value)), fits = await fitAll(jobs.flat());
@@ -175,6 +183,7 @@ export async function readWithCutoutAsync(image, mask, fitAll, { hint = null, ca
       near ??= result.nearMiss;
     }
     if (result.status !== "mug") result.nearMiss ??= near;
+    if (result.status !== "mug" && result.nearMiss) result = looser(result, await read(hint, camera, opening, LOOSE_SMOOTHING));
     result.readMs = performance.now() - started;
     return result;
   } catch (err) {
@@ -221,7 +230,7 @@ function choose(results, { sideView = false } = {}) {
 // shape and the straight walls, independent of each other) and goes on with their results.
 // interpret runs the jobs here, one after another; readWithCutoutAsync can run them in
 // parallel elsewhere (the worker's fit pool). Same jobs, same answers.
-export const fitJobs = (observed, hint) => [{ observed, hint, shape: {} }, ...STRAIGHT_CLOSENESS.map((closeness) => ({ observed, hint, shape: { straight: true, closeness } }))];
+export const fitJobs = (observed, hint, smoothing) => [{ observed, hint, shape: smoothing ? { smoothing } : {} }, ...STRAIGHT_CLOSENESS.map((closeness) => ({ observed, hint, shape: { straight: true, closeness } }))];
 const runFits = (jobs, trace, onFit) => jobs.map((j, k) => fitBody(j.observed, trace, k ? () => {} : onFit, j.hint, j.shape));
 
 function interpret(args) {
@@ -231,7 +240,7 @@ function interpret(args) {
   return step.value;
 }
 
-function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null, camera = null, axisFrom = "ends", handleMask = null, openingMask = null }) {
+function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null, camera = null, axisFrom = "ends", handleMask = null, openingMask = null, smoothing = undefined }) {
   const mug = mainComponent(close3(fg, W, Hh), W, Hh);
   if (!mug) return reject("ingen kopp hittades: inget sticker ut från bakgrunden");
   fillSmallHoles(mug.mask, W, Hh, mug.area * 0.003);
@@ -336,7 +345,7 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null, ca
     ?? (hint ? rimFront(toLab(data, W * Hh), m, W, Hh, { axis, top: observed.top + 0.5, rimR: rimGuess, tilts: [hint.tilt - span, hint.tilt + span] }) : null);
   if (front) observed.front = { ...front, rimR: rimGuess };
   if (trace) trace.observed = observed;
-  const fit = straightWalls(yield (camera ? [{ observed, hint, shape: { focal } }, { observed, hint, shape: { straight: true, focal } }] : fitJobs(observed, hint)));
+  const fit = straightWalls(yield (camera ? [{ observed, hint, shape: { focal, smoothing } }, { observed, hint, shape: { straight: true, focal } }] : fitJobs(observed, hint, smoothing)));
   const sinTilt = Math.sin(fit.tilt), cosTilt = Math.cos(fit.tilt);
   const { baseY, heightPx } = fit;
   const rimY = baseY - riseAt(fit.tilt, fit.near, heightPx, 1);

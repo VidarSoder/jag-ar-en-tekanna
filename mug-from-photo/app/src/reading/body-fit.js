@@ -101,7 +101,7 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
       const rimY = obs.top + drop * rimR * sinRim;
       const heightPx = Math.max((baseY - rimY) / (cos * (scale(1) + scale(0)) / 2), 5);
       const start = () => initialProfile(obs, baseY, rimY, heightPx).map((r, i) => r / scale(i / (PROFILE_POINTS - 1)));
-      guess = correctProfile({ tilt, persp, near, baseY, heightPx, profile: guess ? guess.profile : start() }, obs);
+      guess = correctProfile({ tilt, persp, near, baseY, heightPx, profile: guess ? guess.profile : start() }, obs, shape.smoothing ?? SMOOTHING);
       if (straight) guess.profile = straightProfile(guess.profile);
       baseR = guess.profile[0] * heightPx * scale(0); // as seen
       rimR = guess.profile[PROFILE_POINTS - 1] * heightPx * scale(1);
@@ -207,7 +207,7 @@ function initialProfile(observed, baseY, rimY, heightPx) {
 // Each point is scaled by how much too wide or narrow the drawing is around its row
 // (a median over nearby rows, so a ragged cut-out doesn't jolt it), then the profile is
 // smoothed: real mug walls don't zigzag between 16 points.
-function correctProfile(guess, observed) {
+function correctProfile(guess, observed, lambda = SMOOTHING) {
   const { width } = drawOutline(guess, observed.rows, []);
   const cos = Math.cos(guess.tilt);
   const band = Math.max(1, Math.round((guess.heightPx * cos) / (PROFILE_POINTS - 1) / 3));
@@ -220,16 +220,17 @@ function correctProfile(guess, observed) {
     }
     return ratios.length ? Math.min(Math.max(p * median(ratios), 0.05), 1.2) : p;
   });
-  return { ...guess, profile: smooth(scaled, SMOOTHING) };
+  return { ...guess, profile: smooth(scaled, lambda) };
 }
 
 // Penalised least squares: the profile closest to `values` with small second differences,
-// (I + λ·DᵀD) p = values, solved directly (16 unknowns).
+// (I + λ·DᵀD) p = values, solved directly (16 unknowns). shape.smoothing gives a looser wall
+// (photo-reader.js LOOSE_SMOOTHING, for a stemmed foot the usual λ rounds off).
 const SMOOTHING = 0.6;
-let smoother = null;
+const smoothers = new Map();
 function smooth(values, lambda) {
-  smoother ??= smoothingMatrix(values.length, lambda);
-  return smoother.map((row) => row.reduce((s, m, j) => s + m * values[j], 0));
+  if (!smoothers.has(lambda)) smoothers.set(lambda, smoothingMatrix(values.length, lambda));
+  return smoothers.get(lambda).map((row) => row.reduce((s, m, j) => s + m * values[j], 0));
 }
 
 // The inverse of (I + λ·DᵀD), computed once: every smoothing is then one product.
