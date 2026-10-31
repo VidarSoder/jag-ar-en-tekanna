@@ -1,0 +1,256 @@
+{
+ "gold": {
+  "photos": 302,
+  "framing": {
+   "area": {
+    "p25": 0.37,
+    "median": 0.474,
+    "p75": 0.64
+   },
+   "width": {
+    "p25": 0.859,
+    "median": 0.921,
+    "p75": 0.957
+   },
+   "height": {
+    "p25": 0.507,
+    "median": 0.618,
+    "p75": 0.806
+   },
+   "offEdge": 0.066
+  },
+  "look": {
+   "brightness": {
+    "p25": 0.4,
+    "median": 0.512,
+    "p75": 0.621
+   },
+   "contrast": {
+    "p25": 0.19,
+    "median": 0.243,
+    "p75": 0.297
+   },
+   "saturation": {
+    "p25": 0.079,
+    "median": 0.159,
+    "p75": 0.281
+   },
+   "warmth": {
+    "p25": 0.001,
+    "median": 0.026,
+    "p75": 0.086
+   },
+   "sharpness": {
+    "p25": 0.047,
+    "median": 0.062,
+    "p75": 0.077
+   },
+   "noise": {
+    "p25": 0.004,
+    "median": 0.008,
+    "p75": 0.014
+   }
+  }
+ },
+ "/Volumes/SSD/seetangent/synth-look/ab-v1": {
+  "photos": 3000,
+  "frechet": 57.85,
+  "auc": 0.987,
+  "draws": {
+   "frechet": [
+    58.55,
+    57.6,
+    57.41
+   ],
+   "auc": [
+    0.987,
+    0.987,
+    0.987
+   ]
+  },
+  "framing": {
+   "area": {
+    "p25": 0.136,
+    "median": 0.183,
+    "p75": 0.245
+   },
+   "width": {
+    "p25": 0.678,
+    "median": 0.803,
+    "p75": 0.91
+   },
+   "height": {
+    "p25": 0.319,
+    "median": 0.437,
+    "p75": 0.591
+   },
+   "offEdge": 0.265
+  },
+  "look": {
+   "brightness": {
+    "p25": 0.271,
+    "median": 0.364,
+    "p75": 0.44
+   },
+   "contrast": {
+    "p25": 0.116,
+    "median": 0.149,
+    "p75": 0.205
+   },
+   "saturation": {
+    "p25": 0.233,
+    "median": 0.345,
+    "p75": 0.454
+   },
+   "warmth": {
+    "p25": 0.055,
+    "median": 0.103,
+    "p75": 0.157
+   },
+   "sharpness": {
+    "p25": 0.028,
+    "median": 0.039,
+    "p75": 0.053
+   },
+   "noise": {
+    "p25": 0.008,
+    "median": 0.012,
+    "p75": 0.02
+   }
+  }
+ },
+ "/Volumes/SSD/seetangent/synth-look/ab-v2": {
+  "photos": 3000,
+  "frechet": 42.56,
+  "auc": 0.972,
+  "draws": {
+   "frechet": [
+    44.35,
+    42.35,
+    40.99
+   ],
+   "auc": [
+    0.972,
+    0.974,
+    0.969
+   ]
+  },
+  "framing": {
+   "area": {
+    "p25": 0.173,
+    "median": 0.28,
+    "p75": 0.383
+   },
+   "width": {
+    "p25": 0.69,
+    "median": 0.854,
+    "p75": 0.914
+   },
+   "height": {
+    "p25": 0.46,
+    "median": 0.636,
+    "p75": 0.806
+   },
+   "offEdge": 0.033
+  },
+  "look": {
+   "brightness": {
+    "p25": 0.448,
+    "median": 0.521,
+    "p75": 0.594
+   },
+   "contrast": {
+    "p25": 0.166,
+    "median": 0.217,
+    "p75": 0.279
+   },
+   "saturation": {
+    "p25": 0.1,
+    "median": 0.18,
+    "p75": 0.26
+   },
+   "warmth": {
+    "p25": 0.005,
+    "median": 0.031,
+    "p75": 0.062
+   },
+   "sharpness": {
+    "p25": 0.039,
+    "median": 0.055,
+    "p75": 0.077
+   },
+   "noise": {
+    "p25": 0.007,
+    "median": 0.012,
+    "p75": 0.023
+   }
+  }
+ },
+ "/Users/vidar/personal/jag-ar-en-tekanna/keyboard-from-photo/training/data/synth": {
+  "photos": 30897,
+  "frechet": 60.76,
+  "auc": 0.987,
+  "draws": {
+   "frechet": [
+    61.99,
+    59.61,
+    60.7
+   ],
+   "auc": [
+    0.987,
+    0.987,
+    0.988
+   ]
+  },
+  "framing": {
+   "area": {
+    "p25": 0.13,
+    "median": 0.187,
+    "p75": 0.253
+   },
+   "width": {
+    "p25": 0.669,
+    "median": 0.768,
+    "p75": 0.893
+   },
+   "height": {
+    "p25": 0.328,
+    "median": 0.445,
+    "p75": 0.596
+   },
+   "offEdge": 0.243
+  },
+  "look": {
+   "brightness": {
+    "p25": 0.276,
+    "median": 0.371,
+    "p75": 0.462
+   },
+   "contrast": {
+    "p25": 0.12,
+    "median": 0.166,
+    "p75": 0.208
+   },
+   "saturation": {
+    "p25": 0.234,
+    "median": 0.314,
+    "p75": 0.435
+   },
+   "warmth": {
+    "p25": 0.042,
+    "median": 0.092,
+    "p75": 0.147
+   },
+   "sharpness": {
+    "p25": 0.028,
+    "median": 0.038,
+    "p75": 0.051
+   },
+   "noise": {
+    "p25": 0.008,
+    "median": 0.011,
+    "p75": 0.016
+   }
+  }
+ }
+}

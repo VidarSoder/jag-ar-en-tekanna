@@ -87,6 +87,8 @@ training/
 │   ├── review-sheet.py  photos side by side per folder (e.g. both looks of the same boards), mask outline and corners
 │   ├── realism.py     a folder of synthetic photos measured against gold: framing, look, and the domain gap
 │   │                  (Fréchet distance and a classifier's AUC on neutral ImageNet features)
+│   ├── review/        the look v2 review sheets (the same boards in v1 and v2; v2 with mask and corners) and
+│   │                  realism.json, the measurements of both looks against gold
 │   ├── make-many.sh   describe + draw in chunks, so the GLBs never pile up
 │   ├── make-many-pro.sh  make-many.sh on the MacBook Pro, in a fresh copy, after its masking
 │   ├── mesh-boards.py the branded Sketchfab models judged good, as boards for make-synth.mjs --meshes (mask and,

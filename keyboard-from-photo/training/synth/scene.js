@@ -114,7 +114,7 @@ export async function createScenes(canvas, scenery) {
         [() => new THREE.Color().setHSL(r(), between(r, 0, 0.06), between(r, 0.45, 0.82)), 22], [() => new THREE.Color().setHSL(r(), between(r, 0, 0.08), between(r, 0.03, 0.2)), 15],
         [() => new THREE.Color().setHSL(between(r, 0.06, 0.12), between(r, 0.2, 0.45), between(r, 0.4, 0.75)), 9], [() => new THREE.Color().setHSL(r(), between(r, 0.4, 0.85), between(r, 0.35, 0.6)), 9]]);
       desk.material = new THREE.MeshStandardMaterial({ color: colour.convertSRGBToLinear(), roughness: between(r, 0.5, 0.95), normalMap: surfaces.plain(between(r, 30, 120)) });
-      desk.material.normalScale.setScalar(between(r, 0, 0.5));
+      desk.material.normalScale.setScalar(between(r, 0, 0.2));
     } else {
       desk.material = new THREE.ShadowMaterial({ opacity: between(r, 0.15, 0.5) });
       scene.background = await texture(pick(r, scenery.backgrounds));

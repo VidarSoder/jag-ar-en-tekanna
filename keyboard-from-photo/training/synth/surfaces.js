@@ -52,7 +52,7 @@ export function createSurfaces() {
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) streak[y * n + x] = 0.6 * lines[y] + 0.25 * lines[(y + 1) % n] + 0.15 * fine[y * n + x] * 0.3;
   const brushed = reliefMaps(n, streak, (h) => 0.85 + 0.3 * (h - 0.5));
   // The caps' coordinates are the legend atlas's (a cap is a small part of it): the grain repeats more there.
-  const capGrain = Object.fromEntries(Object.entries(grain).map(([k, t]) => { const c = t.clone(); c.repeat.set(4, 4); c.needsUpdate = true; return [k, c]; }));
+  const capGrain = Object.fromEntries(Object.entries(grain).map(([k, t]) => { const c = t.clone(); c.repeat.set(12, 12); c.needsUpdate = true; return [k, c]; }));
 
   // Texture coordinates for a mesh that has none: each vertex projected along its normal's main axis, in units of `scale` metres.
   function projectUv(geometry, scale) {
@@ -70,11 +70,11 @@ export function createSurfaces() {
   function dress(keyboard, board, rs) {
     const caps = rs() < 0.6 ? "pbt" : "abs";
     const capRough = caps === "pbt" ? between(rs, 0.55, 0.85) : between(rs, 0.25, 0.5);
-    const capRelief = caps === "pbt" ? between(rs, 0.15, 0.45) : between(rs, 0.0, 0.08);
+    const capRelief = caps === "pbt" ? between(rs, 0.03, 0.1) : between(rs, 0.0, 0.02);
     const finish = board.finish ?? "matte";
     const metal = finish === "brushed" || finish === "anodised";
     const caseRough = metal ? between(rs, 0.22, 0.5) : finish === "glossy" ? between(rs, 0.04, 0.18) : between(rs, 0.45, 0.85);
-    const caseRelief = finish === "glossy" ? 0 : finish === "brushed" ? between(rs, 0.2, 0.5) : between(rs, 0.05, 0.3);
+    const caseRelief = finish === "glossy" ? 0 : finish === "brushed" ? between(rs, 0.08, 0.25) : between(rs, 0.02, 0.12);
     keyboard.traverse((o) => {
       if (!o.isMesh || !o.material?.isMeshStandardMaterial) return;
       const m = o.material;
@@ -82,7 +82,7 @@ export function createSurfaces() {
         Object.assign(m, { roughness: capRough, roughnessMap: capGrain.rough, normalMap: capRelief > 0 ? capGrain.normal : null });
         m.normalScale.setScalar(capRelief);
       } else if (m.name === "case" || m.name === "deck") {
-        projectUv(o.geometry, finish === "brushed" ? 0.25 : 0.03);
+        projectUv(o.geometry, finish === "brushed" ? 0.08 : 0.03);
         const maps = finish === "brushed" ? brushed : grain;
         Object.assign(m, { roughness: caseRough, metalness: metal ? between(rs, 0.75, 1) : 0, roughnessMap: maps.rough, normalMap: caseRelief > 0 ? maps.normal : null });
         m.normalScale.setScalar(caseRelief);
