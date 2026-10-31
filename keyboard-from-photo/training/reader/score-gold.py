@@ -23,6 +23,17 @@ PART = HERE.parents[1]
 GOLD = PART / "eval" / "gold"
 
 
+def scored(e, size):
+    """Where the mask is scored: everywhere but the entry's ignore boxes (a hand, a wrist rest hiding
+    the case: shares of width and height), which gold leaves out on both sides."""
+    from PIL import ImageDraw
+    w, h = size
+    keep = Image.new("L", size, 255)
+    for x0, y0, x1, y1 in e.get("ignore", []):
+        ImageDraw.Draw(keep).rectangle([x0 * w, y0 * h, x1 * w, y1 * h], fill=0)
+    return keep
+
+
 def rgb(h):
     return np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)])
 
@@ -49,11 +60,12 @@ def main():
             continue
         photo, (nw, nh, ox, oy) = letterbox(Image.open(GOLD / e["photo"]).convert("RGB"), (128, 128, 128), size)
         mask, _ = letterbox(Image.open(mask_file).convert("L"), 0, size)
+        keep, _ = letterbox(scored(e, Image.open(mask_file).size), 255, size)
         x = torch.from_numpy(np.asarray(photo, np.float32) / 255).permute(2, 0, 1)[None]
         with torch.no_grad():
             out = net(x)
-        p, m = out["mask"][0, 0].numpy() > 0, np.asarray(mask) > 127
-        row = {"id": e["id"], "set": "keyboards" if e in gold["keyboards"] else "wide", "maskIoU": round(float((p & m).sum() / max(1, (p | m).sum())), 4)}
+        p, m, k = out["mask"][0, 0].numpy() > 0, np.asarray(mask) > 127, np.asarray(keep) > 127
+        row = {"id": e["id"], "set": "keyboards" if e in gold["keyboards"] else "wide", "maskIoU": round(float((p & m & k).sum() / max(1, ((p | m) & k).sum())), 4)}
         totals["maskIoU"].append(row["maskIoU"])
         read = {k: VOCAB[k][int(v[0].argmax())] for k, v in out["names"].items()}
         corners = [[(float(cx) * size - ox) / nw, (float(cy) * size - oy) / nh] for cx, cy in out["corners"][0]]

@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 import torch
 import torch.nn.functional as F
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 from torch.utils.data import DataLoader, Dataset
 
 from model import INPUT, ReaderNet, fit_vocab
@@ -101,17 +101,23 @@ class Scenes(Dataset):
 def gold_set():
     """The gold photos and masks, letterboxed: for the score only."""
     gold = json.loads((GOLD / "gold.json").read_text())
-    xs, ms, ids = [], [], []
+    xs, ms, ids, keeps = [], [], [], []
     for e in gold["keyboards"] + gold["wide"]:
         mask_file = GOLD / "masks" / f"{e['id']}.png"
         if not mask_file.exists():
             continue
         photo, _ = square(Image.open(GOLD / e["photo"]).convert("RGB"), SIZE, (128, 128, 128))
-        mask, _ = square(Image.open(mask_file).convert("L"), SIZE, 0)
+        raw = Image.open(mask_file).convert("L")
+        mask, _ = square(raw, SIZE, 0)
+        keep = Image.new("L", raw.size, 255)                 # the entry's ignore boxes are left out on both sides
+        for x0, y0, x1, y1 in e.get("ignore", []):
+            ImageDraw.Draw(keep).rectangle([x0 * raw.width, y0 * raw.height, x1 * raw.width, y1 * raw.height], fill=0)
+        keep, _ = square(keep, SIZE, 255)
         xs.append(torch.from_numpy(np.asarray(photo, np.float32) / 255).permute(2, 0, 1))
         ms.append(torch.from_numpy(np.asarray(mask, np.float32) / 255 > 0.5))
+        keeps.append(torch.from_numpy(np.asarray(keep, np.float32) / 255 > 0.5))
         ids.append(e["id"])
-    return torch.stack(xs), torch.stack(ms), ids
+    return torch.stack(xs), torch.stack(ms), ids, torch.stack(keeps)
 
 
 def losses(out, m, corners, inside, names, colours, weight):
@@ -154,12 +160,12 @@ def score_held(net, loader, device):
 @torch.no_grad()
 def score_gold(net, gold, device):
     net.eval()
-    xs, ms, _ = gold
+    xs, ms, _, keeps = gold
     ious = []
     for i in range(0, len(xs), 16):                         # in batches, without gradients
         p = net(xs[i:i + 16].to(device))["mask"][:, 0] > 0
-        m = ms[i:i + 16].to(device)
-        ious += ((p & m).sum((1, 2)) / ((p | m).sum((1, 2)) + 1e-6)).tolist()
+        m, k = ms[i:i + 16].to(device), keeps[i:i + 16].to(device)
+        ious += ((p & m & k).sum((1, 2)) / (((p | m) & k).sum((1, 2)) + 1e-6)).tolist()
     net.train()
     return round(float(np.mean(ious)), 4)
 

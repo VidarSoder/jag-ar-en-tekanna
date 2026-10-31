@@ -2,7 +2,7 @@
  "run": "r3",
  "summary": {
   "maskIoU": {
-   "mean": 0.816,
+   "mean": 0.8172,
    "n": 302
   },
   "cornerErr": {
@@ -17337,7 +17337,7 @@
   {
    "id": "razer-blackwidow-and-corsair-k65",
    "set": "wide",
-   "maskIoU": 0.5114,
+   "maskIoU": 0.8899,
    "read": {
     "ref": "qmk:fullsize_ansi",
     "language": "en-US",
