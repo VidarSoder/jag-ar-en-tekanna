@@ -166,7 +166,8 @@ def score_gold(net, gold, device):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
-    ap.add_argument("--backbone", default="mnv3l")
+    ap.add_argument("--backbone", default="mnv3l", help="mnv3s, mnv3l or repvit_m0_9")
+    ap.add_argument("--heads", default="mean", help="mean, or keyboard: the names and colours also pooled over the model's own mask")
     ap.add_argument("--input", type=int, default=INPUT, help="the photos' side in pixels")
     ap.add_argument("--extra", action="append", default=[], help="another scene folder (photos/, masks/, scenes.jsonl) to train on too, e.g. the branded meshes")
     ap.add_argument("--steps", type=int, default=20000)
@@ -196,7 +197,7 @@ def main():
     print(f"{len(train)} training photos, {len(held)} held out, {len(gold[2])} gold; device {device}", flush=True)
     loader = DataLoader(torch.utils.data.ConcatDataset([Scenes(train, True), *extra]), batch_size=a.batch, shuffle=True, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
     held_loader = DataLoader(Scenes(held, False), batch_size=32, num_workers=a.workers)
-    net = ReaderNet(pretrained=not a.from_run, backbone=a.backbone, input=a.input).to(device)
+    net = ReaderNet(pretrained=not a.from_run, backbone=a.backbone, input=a.input, heads=a.heads).to(device)
     if a.from_run:
         state, grown = fit_vocab(net, torch.load(RUNS / a.from_run / "model.pt", map_location=device))
         net.load_state_dict(state)
