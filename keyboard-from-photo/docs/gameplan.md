@@ -89,16 +89,45 @@ on 2026-10-31 and cost r5-synth 12,200 steps), renders and judges carry on where
    only for a new backbone), on the 5070.
 3. Score on gold (pass 1) and the references (pass 2). Write the numbers into the run's
    `gold-scores.json` and the history below.
-4. Promote it if it beats the best on the targets' measures and loses nothing badly; else keep the
+4. Promote it only through the ratchet (section 7); else keep the
    best and look at the failures on review sheets: they say what data to make next.
 5. The failures feed the factory and the judges (more of the boards, angles or light that fail).
 
-## 7. Order from here
+## 7. Only ever better: the ratchet
+
+The owner's first requirement for this plan: the more we work on it, the more accurate the keyboard
+gets. Not usually: every time. So nothing reaches "best" without passing the ratchet:
+
+- **One number for the whole chain, per board.** The end-to-end score reads a photo with pass 1 and
+  pass 2, builds the description with the one builder and compares the result with the board's
+  reference: every key (legend, colour, state, place), the layout, the size, and the built model's
+  silhouette on the photo. This is what "a more accurate keyboard" means. The heads' own scores
+  explain it but do not replace it.
+- **The scoreboard only grows.** Gold photos and references are added, never removed or eased; a
+  correction to gold is written down with its reason. Every result is kept per board and per model
+  (`eval/scoreboard/`), so any two models can be compared on exactly the same boards.
+- **Promotion is a ratchet.** A candidate becomes the best only if its end-to-end score beats the
+  best's by more than the noise (measured: the gap between two seeds of the same recipe), and no
+  board that read right before reads wrong now. **A board that passes stays passing**: a regression
+  on any one named board blocks the promotion, however good the average.
+- **The builder too.** A builder change must leave every reference at least as close to its photo
+  (`check.json`) and every test passing; the end-to-end score is re-run with the best model.
+- **Data only gets cleaner.** Labels are added where two judges agree; a wrong label found in review
+  is fixed or dropped, never left; a render setting is adopted only after its A/B fine-tune wins.
+- **Every failure becomes work.** After each cycle the worst boards and keys go on a review sheet,
+  and each failure gets a cause (data, label, render, model, builder) and a fix in the next cycle,
+  recorded in the history below.
+
+So time spent can only move the best model forward or leave it where it is: never backwards.
+
+## 8. Order from here
 
 1. r5-m11 (M1.1, 384 then 512 px) today; the M0.9 twin tonight; the backbone fixed by gold.
 2. The mask teacher fixed (bake-off with HR on the 5070); real masks relabelled with the winner
    where the two best agree.
-3. `--resume` and checkpoints in `train-reader.py`; the render queue on the Pro.
+3. `--resume` and checkpoints in `train-reader.py`; the render queue on the Pro; the scoreboard
+   (`eval/scoreboard/`: per board, per model) and the promotion check, first for pass 1 on gold, then
+   end to end as the references and pass 2 arrive.
 4. The names judge (Claude plus a local VLM) on the ~1,800 clean real photos; r6 trained with them.
 5. Pass 2: straightening and key boxes on the references, 2048 px renders, the key reader, the
    keys judge on real crops.
