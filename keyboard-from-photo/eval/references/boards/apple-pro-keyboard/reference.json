@@ -1368,8 +1368,8 @@
    },
    "colour": "#d9dadb",
    "footprintMm": {
-    "width": 457.2,
-    "depth": 124.7
+    "width": 460.2,
+    "depth": 128.2
    },
    "bezelMm": {
     "left": 2.0,
@@ -1438,6 +1438,11 @@
     "source": "seen",
     "by": "claude",
     "note": "Read off the photo by eye against the key pitch (layout.json describe.bezelMm): the corners' fit is unreliable from this angle."
+   },
+   "/case/footprintMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "The fitted key grid plus the border read by eye (layout.json describe.bezelMm)."
    },
    "/case/keySinkMm": {
     "source": "inferred",

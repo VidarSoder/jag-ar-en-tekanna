@@ -260,6 +260,7 @@ def assemble(id_, layout, keyed, alpha, case_rgb, footprint):
         "keycaps": {**meta["keycaps"], "colourway": {"alpha": {"cap": hex_of(alpha)}}},
         **({"internals": meta["internals"]} if "internals" in meta else {}),
         **({"switches": meta["switches"]} if "switches" in meta else {}),
+        **({"features": meta["features"]} if "features" in meta else {}),   # knobs, rollers, screens off the key grid (keyboard/1 features)
         "case": {**meta.get("case", {}), "colour": hex_of(case_rgb),
                  "footprintMm": {"width": round(float(width_mm), 1), "depth": round(float(depth_mm), 1)}},
         "provenanceDefault": {"source": "measured", "by": "claude", "ref": f"eval/gold/photos/{id_}.jpg",
@@ -285,6 +286,9 @@ def complete(kb, case, layout, fit):
     kb["case"]["keySinkMm"] = case["keySinkMm"]
     kb["case"]["cornerRadiusMm"] = case["cornerRadiusMm"]
     kb["case"]["heightMm"] = {"front": case["frontHeightMm"], "back": case["backHeightMm"]}
+    if own and not split:                                   # a border read by eye: the case is the key grid plus it, not the corners'
+        left, back, right, front = to_ref(kb)["case"]["extentU"]
+        kb["case"]["footprintMm"] = {"width": round((right - left) * PITCH, 1), "depth": round((front - back) * PITCH, 1)}
     kb["keycaps"]["colourway"]["alpha"]["legend"] = layout.get("legendColour", "#e6e6e6")
     if layout.get("profile"):
         kb["keycaps"]["profileGeometry"] = APPROXIMATE[layout["profile"]]
@@ -329,6 +333,8 @@ def complete(kb, case, layout, fit):
     prov["/case/bezelMm"] = ({"source": "seen", "by": "claude", "note": "Read off the photo by eye against the key pitch (layout.json describe.bezelMm): the corners' fit is unreliable from this angle."}
                              if own else {"source": "inferred", "by": "claude", "note": "Not used: each body's case is its own outline (bodies[].shell.outlineMm)."}
                              if split else {"source": "measured", "by": "claude", "note": "The case's outline (gold mask corners) round the fitted key grid."})
+    if own and not split:
+        prov.setdefault("/case/footprintMm", {"source": "inferred", "by": "claude", "note": "The fitted key grid plus the border read by eye (layout.json describe.bezelMm)."})
     prov.setdefault("/case/keySinkMm", {"source": "inferred", "by": "claude", "note": "Read off the photo by eye (layout.json describe.keySinkMm)."})
 
 

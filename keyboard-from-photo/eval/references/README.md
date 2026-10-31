@@ -30,6 +30,9 @@ and scored against the gold mask, so a reference is only gold when it lands on i
    (steep, turned photos). Seen from far off vertical, the case's extent and heights are fitted
    to the silhouette, unless the board's sourced size holds them (`caseSizeMm`, `caseCentred`,
    `fitHeights`); `cornersInCamera` adds the photo's checked case corners to the camera fit.
+   A border read by eye (`describe.bezelMm`) sets the case round the key grid, and the
+   footprint is then the key grid plus that border. `describe.features` (knobs, rollers,
+   screens; keyboard/1 `features`) goes into the description as it is.
 
 ## Layout
 
