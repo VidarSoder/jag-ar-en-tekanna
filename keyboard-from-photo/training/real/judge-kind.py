@@ -6,7 +6,10 @@ with its label, a single keycap, two stacked boards).
 The judge is SigLIP so400m (google/siglip-so400m-patch14-384, Apache-2.0), offline, zero-shot: each
 photo against the descriptions in KINDS; its logits, softmaxed over the kinds, give how sure it is
 of each. Every kind is a specific thing: catch-alls ("a keyboard in its box", "some other object")
-took most straight-on product shots of fine keyboards on a first try, so there are none. A photo counts as a keyboard when the keyboard kinds together hold at least
+took most straight-on product shots of fine keyboards on a first try, so there are none; the
+whole machines the mask teachers outline as one object (a computer with its monitor, a server, a
+terminal, a typewriter, a desk of them) each have a kind of their own, so a home computer counts
+only when it is the keyboard-shaped kind. A photo counts as a keyboard when the keyboard kinds together hold at least
 KEYBOARD (home computers such as a Commodore 64 or an ABC 80 count, as in gold).
 
 Writes training/data/real/kind.jsonl: id, keyboard (0-1), the most likely kind, every kind's logit
@@ -39,9 +42,19 @@ KINDS = {                                                    # kind -> descripti
     "underside": "a photo of the underside of a keyboard with a label",
     "label": "a photo of a label, a sticker or a card",
     "several": "a photo of several keyboards",
+    "monitor": "a photo of a computer monitor or a computer terminal with a screen",
+    "computer": "a photo of a desktop computer case or a server",
+    "typewriter": "a photo of a typewriter",
+    "desk": "a photo of a desk with several computers",
 }
 KEYBOARDS = ("keyboard", "mechanical", "home-computer")
 KEYBOARD = 0.6
+
+
+def features(out):
+    """The embedding, normalised: a tensor, or (newer transformers) an output holding it."""
+    out = out if torch.is_tensor(out) else out.pooler_output
+    return out / out.norm(dim=-1, keepdim=True)
 
 
 def main():
@@ -57,8 +70,7 @@ def main():
     processor = AutoProcessor.from_pretrained(MODEL)
     text = processor(text=list(KINDS.values()), padding="max_length", return_tensors="pt").to(device)
     with torch.no_grad():
-        t = model.get_text_features(**text)
-        t = t / t.norm(dim=-1, keepdim=True)
+        t = features(model.get_text_features(**text))
     started = time.time()
     with out.open("a") as f:
         for i in range(0, len(names), 16):
@@ -66,8 +78,7 @@ def main():
             images = [Image.open(REAL / "photos" / f"{n}.jpg").convert("RGB") for n in batch]
             pixels = processor(images=images, return_tensors="pt")["pixel_values"].to(device, torch.float16)
             with torch.no_grad():
-                v = model.get_image_features(pixel_values=pixels)
-                v = v / v.norm(dim=-1, keepdim=True)
+                v = features(model.get_image_features(pixel_values=pixels))
                 logits = (v @ t.T) * model.logit_scale.exp() + model.logit_bias
                 logits = logits.float().cpu()
             for name, row in zip(batch, logits):

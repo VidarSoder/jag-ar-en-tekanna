@@ -138,3 +138,6 @@ So time spent can only move the best model forward or leave it where it is: neve
 | date | what | gold numbers |
 |---|---|---|
 | 2026-10-31 | plan set; r3 live (MobileNetV3-Large, 384 px) | mask 0.816, layout 0.83, language 0.62, size 0.74, profile 0.22 |
+| 2026-10-31 | r5-m11-synth (RepViT-M1.1, 384 px, synthetic and meshes, 40,000 steps) | gold mask 0.831 (r3 0.816); held-out synthetic: layout 0.96, language 0.74, profile 0.55 |
+| 2026-10-31 | the mask teachers on gold: lite and BEN2 tie on the 112 hand-fixed photos (0.825) and fail in different places; lite stays, BEN2 is the second judge | |
+| 2026-10-31 | render look v2 (kb-synth-realism) against v1: the same fine-tune from r5-m11-synth, 2,000 steps at 512 px on 3,000 photos each, seed 7 | gold mask v1 0.811 best / 0.808 last, v2 **0.851 / 0.849**: v2 adopted |

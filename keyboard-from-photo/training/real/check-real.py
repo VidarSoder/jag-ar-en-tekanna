@@ -10,7 +10,10 @@ Per photo, from its mask and the teacher's soft alpha:
 - unsure: the share of the mask's pixels the teacher put between 0.25 and 0.75;
 - agree: with --second <teacher> (the owner's rule: two independent judges), the IoU of the
   teacher's mask and a second teacher's (mask-second.py), good from 0.95: lite and BEN2 fail in
-  different places, so where they agree both are right. Without it, how well the teacher's mask
+  different places, so where they agree both are right; and our own reader (--reader, a run that
+  beats r3 on gold) must see roughly the same thing (IoU from 0.5, "reader"): the teachers outline
+  the most prominent object, so a whole computer, a monitor or a toy on the keys can satisfy both of
+  them while the reader, which looks for a keyboard, does not agree. Without it, how well the teacher's mask
   matches our own reader's (training/runs/<--reader>, IoU, both letterboxed), a weaker judge;
 - kind: with training/data/real/kind.jsonl (judge-kind.py), a photo the image-text judge does not
   see as one computer keyboard (a switch, a keycap, a piano, an underside, several boards) is bad,
@@ -27,7 +30,7 @@ the training set: train/photos/<id>.jpg and train/masks/<id>.png, the good photo
 trainer reads with `--extra keyboard-from-photo/training/data/real/train` (mask only: no corners,
 no names).
 
-    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/real/check-real.py [--second ben2 | --reader r3]
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/real/check-real.py [--second ben2] [--reader r3]
 """
 
 import csv
@@ -54,6 +57,7 @@ NEAR = {"share": (0.025, 0.96), "largest": (0.8, 1.01), "solidity": (0.7, 1.01),
         "agree": (0.6, 1.01)}
 SECOND = {"agree": (0.95, 1.01)}, {"agree": (0.9, 1.01)}   # RANGES and NEAR for agree when a second teacher judges
 KIND = 0.5                                                 # judge-kind.py's keyboard share a photo needs
+READER = 0.5                                               # with --second: our reader's IoU with the teachers' mask, a coarse check
 
 
 def dhash(photo, size=8):
@@ -117,10 +121,8 @@ def main():
     if second:
         RANGES.update(SECOND[0])
         NEAR.update(SECOND[1])
-        net = None
-    else:
-        reader = sys.argv[sys.argv.index("--reader") + 1] if "--reader" in sys.argv else "r3"
-        net = load_run(PART / "training" / "runs" / reader)
+    reader = sys.argv[sys.argv.index("--reader") + 1] if "--reader" in sys.argv else "r3"
+    net = load_run(PART / "training" / "runs" / reader)
     kinds = {}
     if (REAL / "kind.jsonl").exists():
         kinds = {r["id"]: r for r in map(json.loads, (REAL / "kind.jsonl").open())}
@@ -149,6 +151,10 @@ def main():
             agree = agreement(net, photo, mask)
         m = {**measures(mask, alpha), "agree": agree}
         v, why = verdict(m)
+        if other:
+            m["reader"] = agreement(net, photo, mask)
+            if m["reader"] < READER:
+                v, why = "bad", why + ["reader"]
         if kinds:
             m["keyboard"] = kinds[name]["keyboard"]
             if m["keyboard"] < KIND:

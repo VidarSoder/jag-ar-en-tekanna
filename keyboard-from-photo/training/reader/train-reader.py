@@ -66,7 +66,7 @@ class Scenes(Dataset):
         photo = Image.open(self.folder / "photos" / f"{row['id']}.jpg").convert("RGB")
         mask = Image.open(self.folder / "masks" / f"{row['id']}.png").convert("L")
         corners = np.array(row.get("corners") or [[0.5, 0.5]] * 4, np.float32)   # a scene may have none
-        rand = random.Random() if self.train else random.Random(i)
+        rand = random.Random(f"{torch.initial_seed()}-{i}") if self.train else random.Random(i)   # seeded per worker, step and photo
         size = photo.size[0]
         if self.train:                                      # a zoom and shift: corners move with it
             s = rand.uniform(0.75, 1.15)
@@ -180,8 +180,12 @@ def main():
     ap.add_argument("--amp", action="store_true", help="bfloat16 autocast (CUDA)")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--synth", help="the main synthetic set (photos/, masks/, scenes.jsonl; held-out rows come from it), default training/data/synth")
+    ap.add_argument("--seed", type=int, default=0, help="the run's seed: the same seed and arguments give the same run (equal-terms trials)")
     ap.add_argument("--resume", action="store_true", help="carry on from the run's checkpoint.pt (written at every score), if there is one")
     a = ap.parse_args()
+    torch.manual_seed(a.seed)
+    random.seed(a.seed)
+    np.random.seed(a.seed)
     global SIZE, SYNTH
     SIZE = a.input
     SYNTH = Path(a.synth) if a.synth else SYNTH
