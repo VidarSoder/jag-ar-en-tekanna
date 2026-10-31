@@ -532,9 +532,9 @@ def add_keyless(kb, layout, cam, case):
         if own.get("outlinePx"):
             outline_body(body, own["outlinePx"], [], cam, case, plane)
         kb["bodies"].append(body)
-    kb.setdefault("provenance", {})["/bodies"] = {
+    kb.setdefault("provenance", {}).setdefault("/bodies", {   # the layout's own note, when it gives one
         "source": "measured", "by": "claude",
-        "note": "The keyless bodies' outlines: corners read by eye on each one's top face (layout.json bodies.<id>.outlinePx), put on it through the fitted camera at its own heights (bodies[].shell.heightMm)."}
+        "note": "The keyless bodies' outlines: corners read by eye on each one's top face (layout.json bodies.<id>.outlinePx), put on it through the fitted camera at its own heights (bodies[].shell.heightMm)."})
 
 
 def place_quad(quad_px, cam, plane):
@@ -667,9 +667,9 @@ def make(id_):
     if split:                                                # a split board: each body placed where it lies
         residual = place_bodies(kb, layout, fit)
         print(id_, "bodies placed, rigid fit residual (mm):", residual)
-        kb.setdefault("provenance", {})["/bodies"] = {
+        kb.setdefault("provenance", {}).setdefault("/bodies", {   # the layout's own note, when it gives one
             "source": "measured", "by": "claude",
-            "note": f"Each body's keys fitted on their own (measuring/keys.py); placements from a rigid fit of each body's layout onto its keys on the key plane (the reference body, {layout.get('referenceBody', next(iter(layout['bodies'])))}, where the layout draws it; rms {residual} mm). Outlines: corners read by eye on the case's top face, put on it through the fitted camera."}
+            "note": f"Each body's keys fitted on their own (measuring/keys.py); placements from a rigid fit of each body's layout onto its keys on the key plane (the reference body, {layout.get('referenceBody', next(iter(layout['bodies'])))}, where the layout draws it; rms {residual} mm). Outlines: corners read by eye on the case's top face, put on it through the fitted camera."})
     ref = to_ref(kb)                                         # the builder's input, from the description alone
     case = ref["case"]
 

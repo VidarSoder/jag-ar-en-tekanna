@@ -1,5 +1,5 @@
 {
- "about": "Read off the photo by Claude, 2026-10-31: Apple II Plus (1979), beige case, dark brown caps with cream uppercase legends, seen from the front left and well above. The whole computer is in the photo; the keyboard sits in a recessed opening in the front deck. 52 keys in the Apple II's own staggered rows: 1-0 (the zero slashed), *: and =- then RESET; ESC, Q-P (@ over P), REPT and a 1.5 u RETURN; CTRL, A-L (BELL over G), +; and the two arrow keys; SHIFT 1.5 u, Z-M (^ over N), <, >, ? / and SHIFT 1.5 u; a long space bar. The white POWER lamp below the left SHIFT is a light, not a key. Rows and stagger read on a straightened copy of the deck. Frame corners: the keyboard deck surround read by eye, then extended backwards on the same plane to the computer's sourced depth (457.2 mm at the pitch), so the case is placed round the whole computer, which is what the gold mask covers; the back corners are virtual points on the deck plane, not seen edges.",
+ "about": "Read off the photo by Claude, 2026-10-31: Apple II Plus (1979), beige case, dark brown caps with cream uppercase legends, seen from the front left and well above. The whole computer is in the photo; the keyboard sits in a recessed opening in the front deck. 52 keys in the Apple II's own staggered rows: 1-0 (the zero slashed), *: and =- then RESET; ESC, Q-P (@ over P), REPT and a 1.5 u RETURN; CTRL, A-L (BELL over G), +; and the two arrow keys; SHIFT 1.5 u, Z-M (^ over N), <, >, ? / and SHIFT 1.5 u; a long space bar. The white POWER lamp below the left SHIFT is a light, not a key. Rows and stagger read on a straightened copy of the deck. Frame corners: the keyboard deck surround read by eye; the deck's border then set on the photo's outer silhouette through the fitted camera. The raised back section is a keyless body (layout.json bodies.back): a rectangle flush with the deck at Apple's depth, projected onto its top through the camera.",
  "blocks": {
   "r1": [
    0.5,
@@ -24,7 +24,7 @@
  },
  "boardU": [
   18.6,
-  21.91
+  6.9
  ],
  "perspective": true,
  "yScaleRange": 0.25,
@@ -281,30 +281,6 @@
  },
  "worn": {},
  "legendColour": "#e6dfc8",
- "guess": [
-  71.96,
-  208.2,
-  1074.6,
-  0.93
- ],
- "corners": [
-  [
-   203.8,
-   227.1
-  ],
-  [
-   1165.5,
-   52.4
-  ],
-  [
-   1864.3,
-   799.2
-  ],
-  [
-   414.7,
-   999.6
-  ]
- ],
  "describe": {
   "name": "Apple II Plus (1979)",
   "colours": {
@@ -320,27 +296,13 @@
     "note": "The II Plus's switches are not visible; tall full-travel caps, drawn with the plate-and-PCB build (assumed)."
    }
   },
-  "pitchMm": 20.1,
-  "caseSizeMm": [
-   383.5,
-   457.2
-  ],
-  "fitHeights": "front",
-  "frontHeightMm": 20.0,
-  "backHeightMm": 114.3,
+  "pitchMm": 18.8,
+  "keepCase": true,
+  "frontHeightMm": 20,
+  "backHeightMm": 58,
   "cornerRadiusMm": 12.0,
-  "keySinkMm": 14.0,
+  "keySinkMm": 0.0,
   "decals": [
-   {
-    "kind": "logo",
-    "text": "apple ][ plus",
-    "photoBoxPx": [
-     720,
-     384,
-     1075,
-     509
-    ]
-   },
    {
     "kind": "light",
     "text": "POWER",
@@ -411,25 +373,97 @@
     "confidence": 0.5,
     "by": "claude",
     "ref": "catalog/boards.json apple-ii-plus",
-    "note": "Apple's width, 383.5 mm (TIL #105), over the computer's width in key units, 19.1 u. Measured on the photo, the deck's back edge (1265 px) against the number row's key centres (70.1 px per u, 1 to RESET) gives 18.0 u (21.3 mm); the fitted frame gives 17.0 u but carries a 15 % perspective residue. Built at 21.3, 20.1 and 19.05 mm, the gold silhouette matched best at 20.1 mm (IoU 86.3, 89.5, 86.5 %), so 20.1 mm is kept: 5 % above the usual 19.05 mm and uncertain by about a key over the width."
+    "note": "Apple's width, 383.5 mm (TIL #105), over the case's width in key units from the fit (20.4 u: the deck's sides on the photo's outer silhouette through the camera fitted to the keys). 18.8 mm, a little under the usual 19.05 mm; the case's rounded, flared sides make the silhouette's width uncertain by about 1 %."
    },
    "/case/heightMm": {
-    "source": "spec",
+    "source": "inferred",
+    "confidence": 0.35,
+    "by": "claude",
+    "note": "The keyboard deck (the keyed case, keepCase): front 20 mm, the front face's height at the front-left corner read on the photo through the camera's elevation (the bottom silhouette meets the deck's front plane within 2 mm of the floor); back 58 mm at the step, assumed as apple-ii-1977-chm reads the same Apple II shell (15 to 58 mm). The deck's rounded front lip and recessed keyboard opening are not drawn."
+   },
+   "/bodies": {
+    "source": "inferred",
     "confidence": 0.4,
     "by": "claude",
-    "ref": "catalog/boards.json apple-ii-plus",
-    "note": "The back at Apple's overall height, 114.3 mm (TIL #105); the front 20 mm, measured on the photo (the front face's height at the front-left corner through the camera's elevation) and the best of the fronts tried against the gold silhouette by hand (make-reference's own height fit rejects any height above 60 mm, so it cannot fit this case). The builder draws the whole computer as one wedge: the lid's raised back, the step down to the keyboard deck and the deck's recessed opening are not drawn."
+    "note": "The raised back section (lid and case behind the keyboard) as a keyless body: a rectangle flush with the deck's sides, its front at the step (read by eye where the lid's front edge meets the step) and its back where Apple's depth, 457.2 mm (TIL #105), puts it from the deck's front; layout.json bodies.back.outlinePx is that rectangle projected through the fitted camera onto the body's top. The photo through the camera puts the top's back edge about 55 mm (12 %) further back: the camera's depth is weakly held from this angle, so the sourced depth is used. Heights 83 mm at its front edge to 114.3 mm at the back (Apple's overall height, TIL #105); the front as apple-ii-1977-chm reads the same shell (assumed). The step's sloped face, the vented bevelled sides and the lid's seams are not drawn: each part is a wedge."
    },
    "/case/decals": {
     "source": "seen",
     "by": "claude",
-    "note": "Boxed in the photo by eye: flat pictures on the case top."
+    "note": "Boxed in the photo by eye on the keyboard deck. The Apple badge on the raised section is not drawn: decals go on the keyed case's top only."
    },
    "/keys": {
     "source": "seen",
     "confidence": 0.8,
     "by": "claude",
     "note": "52 keys as Apple's own count; the white POWER lamp below the left SHIFT is a light, recorded as a decal, not a key."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The border round the key grid: left, right and front where the photo's outer silhouette (the gold mask's edge: the side wall's foot, the deck top's right edge, the front's foot) meets the floor or the deck top through the camera fitted to the keys, so the deck's sides are flush with the raised back section's as on the real case; back at the deck surround's back edge read by eye. The rounded edges and the flared base make it a box round the widest outline."
+   },
+   "/case/footprintMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "The fitted key grid plus the border (layout.json describe.bezelMm); its width matches Apple's."
+   }
+  },
+  "bezelMm": {
+   "left": 71.1,
+   "top": 36.1,
+   "right": 58.2,
+   "bottom": 9.9
+  }
+ },
+ "guess": [
+  73.5,
+  236,
+  71
+ ],
+ "corners": [
+  [
+   330.2,
+   690.0
+  ],
+  [
+   1580.2,
+   495.6
+  ],
+  [
+   1864.3,
+   799.2
+  ],
+  [
+   414.7,
+   999.6
+  ]
+ ],
+ "bodies": {
+  "back": {
+   "role": "other",
+   "outlinePx": [
+    [
+     76.9,
+     245.2
+    ],
+    [
+     1201.1,
+     87.1
+    ],
+    [
+     1625.6,
+     395.9
+    ],
+    [
+     246.9,
+     627.6
+    ]
+   ],
+   "heightMm": {
+    "front": 83,
+    "back": 114.3
    }
   }
  }

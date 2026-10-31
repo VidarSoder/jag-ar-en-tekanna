@@ -748,9 +748,10 @@
     "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."
    },
    "/bodies": {
-    "source": "measured",
+    "source": "seen",
+    "confidence": 0.6,
     "by": "claude",
-    "note": "Each body's keys fitted on their own (measuring/keys.py); placements from a rigid fit of each body's layout onto its keys on the key plane (the reference body, main, where the layout draws it; rms {'main': 0.0} mm). Outlines: corners read by eye on the case's top face, put on it through the fitted camera."
+    "note": "The computer as two wedges: the keyboard deck (main, with the keys, its case the key grid plus the border) and a keyless body for the lid and the case behind it, outlined on its top face by eye (its right back corner on the lid's edge, inside the vented bevel); the gold mask covers the whole computer. Width ~381 mm (deck) and 376 mm (lid) against the sourced 383.5 mm, at pitch 19.05 mm."
    },
    "/case/bezelMm": {
     "source": "seen",

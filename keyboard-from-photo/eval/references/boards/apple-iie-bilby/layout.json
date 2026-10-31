@@ -1,5 +1,5 @@
 {
- "about": "Read off the photo by Claude, 2026-10-31: Apple IIe (enhanced), beige case, grey-brown caps with cream legends, seen from the front left and well above. The whole computer is in the photo; the keyboard sits in a recessed opening in the front deck, the reset key in its own well at the back right. A UK (ISO) board: £ on 3, a 1.25 u left shift with \\ | beside it, a narrow Return two rows tall (1 u above, 0.75 u below). 63 keys: esc, 1-0, - =, delete 1.5 u; tab 1.5 u, Q-P, [ ], Return; control 1.75 u, A-L, ; ' ` and the Return's lower part; shift 1.25 u, \\, Z-M, , . /, shift 2.25 u; caps lock 2 u, the 'Enhanced' badge in a key-sized frame (not a key), open apple, a 5.5 u space bar, closed apple, left, right, down, up; and reset. Rows and stagger read on a straightened copy of the deck. Frame corners: the keyboard deck surround read by eye, then extended backwards on the same plane to the computer's sourced depth (457.2 mm at the pitch), so the case is placed round the whole computer, which is what the gold mask covers; the back corners are virtual points on the deck plane, not seen edges.",
+ "about": "Read off the photo by Claude, 2026-10-31: Apple IIe (enhanced), beige case, grey-brown caps with cream legends, seen from the front left and well above. The whole computer is in the photo; the keyboard sits in a recessed opening in the front deck, the reset key in its own well at the back right. A UK (ISO) board: £ on 3, a 1.25 u left shift with \\ | beside it, a narrow Return two rows tall (1 u above, 0.75 u below). 63 keys: esc, 1-0, - =, delete 1.5 u; tab 1.5 u, Q-P, [ ], Return; control 1.75 u, A-L, ; ' ` and the Return's lower part; shift 1.25 u, \\, Z-M, , . /, shift 2.25 u; caps lock 2 u, the 'Enhanced' badge in a key-sized frame (not a key), open apple, a 5.5 u space bar, closed apple, left, right, down, up; and reset. Rows and stagger read on a straightened copy of the deck. Frame corners: the keyboard deck surround read by eye; the deck's border then set on the photo's outer silhouette through the fitted camera. The raised back section is a keyless body (layout.json bodies.back): a rectangle flush with the deck at Apple's depth, projected onto its top through the camera.",
  "blocks": {
   "main": [
    0,
@@ -11,8 +11,8 @@
   ]
  },
  "boardU": [
-  18.1,
-  21.44
+  18.8,
+  7.0
  ],
  "perspective": true,
  "yScaleRange": 0.25,
@@ -327,29 +327,6 @@
  },
  "worn": {},
  "legendColour": "#3a3530",
- "guess": [
-  69.3,
-  187.0,
-  1068.8
- ],
- "corners": [
-  [
-   123.6,
-   499.6
-  ],
-  [
-   1189.2,
-   325.2
-  ],
-  [
-   1814.4,
-   1194.2
-  ],
-  [
-   403.2,
-   1424.6
-  ]
- ],
  "describe": {
   "name": "Apple IIe (enhanced), UK",
   "colours": {
@@ -365,27 +342,13 @@
     "note": "The IIe's switches are Alps (gold answers note, not seen); drawn with the plate-and-PCB build, the builder's fallback for Alps."
    }
   },
-  "pitchMm": 20.12,
-  "caseSizeMm": [
-   384.3,
-   457.2
-  ],
-  "fitHeights": "front",
-  "frontHeightMm": 25.0,
-  "backHeightMm": 114.3,
+  "pitchMm": 18.5,
+  "keepCase": true,
+  "frontHeightMm": 15.0,
+  "backHeightMm": 58.0,
   "cornerRadiusMm": 12.0,
-  "keySinkMm": 14.0,
+  "keySinkMm": 0.0,
   "decals": [
-   {
-    "kind": "logo",
-    "text": "apple IIe",
-    "photoBoxPx": [
-     425,
-     880,
-     740,
-     945
-    ]
-   },
    {
     "kind": "label",
     "text": "Enhanced",
@@ -457,25 +420,97 @@
     "confidence": 0.5,
     "by": "claude",
     "ref": "catalog/boards.json apple-iie",
-    "note": "Apple's width, 384.3 mm (TIL #382), over the computer's width in key units measured on the photo: 19.1 u (the deck's back edge, 1298 px, against the number row's key centres, 67.9 px per u from esc to reset; the fitted frame gives 18.1 u but carries an 8 % perspective residue). Built at 19.05, 20.12 and 21.2 mm, the gold silhouette matched best at 20.12 mm (IoU 81.9, 85.4, 79.9 %), so it is kept: 5 % above the usual 19.05 mm, like the II Plus and IIc Plus references, and uncertain by about half a key over the width."
+    "note": "Apple's width, 384.3 mm (TIL #382), over the case's width in key units from the fit (20.77 u: the deck's sides on the photo's outer silhouette through the camera fitted to the keys). 18.5 mm, a little under the usual 19.05 mm; the case's rounded, flared sides make the silhouette's width uncertain by about 1 %."
    },
    "/case/heightMm": {
-    "source": "spec",
+    "source": "inferred",
+    "confidence": 0.35,
+    "by": "claude",
+    "note": "The keyboard deck (the keyed case, keepCase): front 15 mm: the photo's bottom silhouette, through the fitted camera, meets the deck's front plane 14 mm below a 25 mm front, so the face below the deck's front edge is about 15 mm (apple-ii-1977-chm reads 15 mm on the same shell); back 58 mm at the step, assumed as apple-ii-1977-chm reads the same Apple II shell (15 to 58 mm). The deck's rounded front lip and recessed keyboard opening are not drawn."
+   },
+   "/bodies": {
+    "source": "inferred",
     "confidence": 0.4,
     "by": "claude",
-    "ref": "catalog/boards.json apple-iie",
-    "note": "The back at Apple's overall height, 114.3 mm (TIL #382); the front 25 mm, measured on the photo (the front face's height at the front-left corner through the camera's elevation) and the best of the fronts tried against the gold silhouette by hand (make-reference's own height fit rejects any height above 60 mm, so it cannot fit this case). The builder draws the whole computer as one wedge: the lid's raised back, the step down to the keyboard deck and the deck's recessed opening are not drawn."
+    "note": "The raised back section (lid and case behind the keyboard) as a keyless body: a rectangle flush with the deck's sides, its front at the step (read by eye where the lid's front edge meets the step) and its back where Apple's depth, 457.2 mm (TIL #382), puts it from the deck's front; layout.json bodies.back.outlinePx is that rectangle projected through the fitted camera onto the body's top. The photo through the camera puts the top's back edge about 30 mm (6 %) further back: the camera's depth is weakly held from this angle, so the sourced depth is used. Heights 83 mm at its front edge to 114.3 mm at the back (Apple's overall height, TIL #382); the front as apple-ii-1977-chm reads the same shell (assumed). The step's sloped face, the vented bevelled sides and the lid's seams are not drawn: each part is a wedge."
    },
    "/case/decals": {
     "source": "seen",
     "by": "claude",
-    "note": "Boxed in the photo by eye: flat pictures on the case top."
+    "note": "Boxed in the photo by eye on the keyboard deck. The Apple badge on the raised section is not drawn: decals go on the keyed case's top only."
    },
    "/keycaps/legends/language": {
     "source": "seen",
     "confidence": 0.7,
     "by": "claude",
     "note": "£ on 3 and an ISO left shift with \\ |: a UK board (the gold answers read en-US from the words)."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The border round the key grid: left, right and front where the photo's outer silhouette (the gold mask's edge: the side wall's foot, the deck top's right edge, the front's foot) meets the floor or the deck top through the camera fitted to the keys, so the deck's sides are flush with the raised back section's as on the real case; back at the deck surround's back edge read by eye. The rounded edges and the flared base make it a box round the widest outline."
+   },
+   "/case/footprintMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "The fitted key grid plus the border (layout.json describe.bezelMm); its width matches Apple's."
+   }
+  },
+  "bezelMm": {
+   "left": 68.3,
+   "top": 25.0,
+   "right": 27.3,
+   "bottom": 16.5
+  }
+ },
+ "guess": [
+  72.5,
+  205,
+  37
+ ],
+ "corners": [
+  [
+   297.6,
+   1075.2
+  ],
+  [
+   1578.2,
+   865.9
+  ],
+  [
+   1814.4,
+   1194.2
+  ],
+  [
+   403.2,
+   1424.6
+  ]
+ ],
+ "bodies": {
+  "back": {
+   "role": "other",
+   "outlinePx": [
+    [
+     56.2,
+     622.0
+    ],
+    [
+     1179.0,
+     460.5
+    ],
+    [
+     1606.0,
+     774.8
+    ],
+    [
+     214.0,
+     1008.7
+    ]
+   ],
+   "heightMm": {
+    "front": 83.0,
+    "back": 114.3
    }
   }
  }

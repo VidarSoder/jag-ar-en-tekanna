@@ -228,6 +228,8 @@ length, which the site uses to narrate the build and move its camera.
 | apple-ii-1977-chm | Apple II (1977), the whole computer: the deck as one keyed case, the lid a keyless body at the sourced 114.3 mm | 95.9 % | 2.30 px | the deck's slope inferred from the sourced depth; vents, the step and the badge not drawn |
 | lisa-2-museum | Apple Lisa keyboard under a Lisa 2, about 70 degrees steep; the case from its own outline (the diagonal right end); fixed mask | 93.8 % | 1.05 px | rows read as the M0110's; no legends readable; pitch 19.05 mm (no sourced size) |
 | apple-adjustable-keyboard | Apple Adjustable Keyboard M1242, German ISO, opened: two turned halves, the space bar's centre piece and two palm rests as bodies; buttons as features | 95.7 % | 5.64 px | heights assumed; the curved space bar and fronts drawn straight; camera rms 5.6 px (one key plane for all bodies) |
+| apple-iie-bilby | Apple IIe (enhanced, UK ISO), the whole computer from the front left: the keyed deck and the raised back section as a keyless body at the sourced 457.2 mm depth and 114.3 mm height | 96.5 % | 0.09 px | pitch 18.5 mm from Apple's width; the camera alone reads the depth about 6 % deeper; front 15 mm inferred; step face, vents and badge not drawn |
+| apple-ii-plus-bilby | Apple II Plus (1979), the whole computer from the front left: the keyed deck and the raised back section as a keyless body at the sourced depth and height | 93.8 % | 0.15 px | pitch 18.8 mm from Apple's width; the camera alone reads the depth about 12 % deeper (the main loss); bevelled vents not drawn |
 
 ## Not yet
 
