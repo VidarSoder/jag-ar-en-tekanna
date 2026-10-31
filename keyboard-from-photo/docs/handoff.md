@@ -10,7 +10,103 @@ the training recipe). Tag your session's tokens to this part once:
 `token-accounting/bin/tokenledger tag keyboard`; set the time log's activity with
 `time-tracking/bin/timelog activity "keyboard-from-photo: <what>"`.
 
-## Pick up here (2026-10-31, 09:20)
+## Pick up here (2026-10-31, 16:30)
+
+A new keyboard session takes over from here. **Read [gameplan.md](gameplan.md) first**: the owner's
+fixed plan (two passes, the judges, one render factory, the machines, the loop, the ratchet,
+targets). The owner's priorities today: the model before the site (no deploy work until asked);
+"work absolutely flawlessly on all keyboards"; more work must only ever make the keyboard more
+accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
+the history.
+
+**Live:** https://tangent-xgm.pages.dev still runs r3 (MobileNetV3-Large, 384 px). Not to be
+touched until the owner asks.
+
+**Decided today (each in gameplan.md's history):**
+- Pass 1's backbone is **RepViT-M1.1** (`model.py` `repvit_m1_1`), final size 512 px, batch 32 on the
+  5070. The page export (the port branch's `export-js.py`) runs it: JS gives PyTorch's answer in
+  float16 and float32 (16.9 MB). The M0.9 twin (`r5-m09`) runs tonight on equal terms; M1.1 stays
+  unless M0.9 beats it on gold by more than the noise.
+- **Render look v2** (session kb-synth-realism, branch `refs/heads/claude/wizardly-knuth-fdf4a3`,
+  not merged): the same fine-tune scored gold mask 0.851 / 0.849 (best / last) on v2 against 0.811 /
+  0.808 on v1, so v2 is adopted. Its plan for pass 2's 2048 px renders: `docs/pass-two-renders.md`
+  on that branch.
+- **Real photos need judges that agree** (the owner's rule). `check-real.py --second ben2 --reader
+  r5-m11-synth`: the two mask teachers agree (lite against BEN2, IoU 0.95; `mask-second.py`), the
+  kind judge sees one computer keyboard (`judge-kind.py`, SigLIP, v3 kinds), and our reader roughly
+  agrees (0.5). 966 good of the 2,967 judged (review sheets: from 28 % wrong objects at the start of
+  the day to about 4 %). The other 4,509 photos are unjudged (never trained on). The teacher test
+  on gold (`eval/teachers/`): lite and BEN2 tie (0.825 on the 112 hand-fixed photos) and fail in
+  different places; BiRefNet_HR's alphas are made (`training/data/teachers/hr`), its scores pending.
+- Trainer: `--resume` with a checkpoint at every score (the 5070 rebooted at 09:20 today and cost
+  r5-synth 12,200 steps), `--seed`, `--synth` (the main set's folder). `train-on-gpu.sh` runs a run
+  on the 5070, always resuming.
+
+**Running (16:30):**
+
+| what | where | ends |
+|---|---|---|
+| r5-m09-synth: the M0.9 twin's 384 px stage (synthetic and meshes, 40,000 steps) | 5070, `~/seetangent-gpu/r5-m09-synth.log` | ~18:05 |
+| look v2 renders, 512 px, seeds 50000–57999 (24,000) | Pro, `~/seetangent/r512v2/make.log` | ~17:00 |
+| look v2 renders, 512 px, seeds 58000–59999 (6,000) | M3 from 16:41, `/tmp/kb-m3-v2.log`, `/Volumes/SSD/seetangent/r512v2-m3` | ~18:00 |
+| the evening chain: both render sets merged on the 5070 (`data/synth512v2`), then **r5-m11** (M1.1 from r5-m11-synth, 512 px, v2 renders, meshes, the 966 real photos, 25,000 steps, seed 1), then **r5-m09** (the twin, same arguments) | this Mac, `/tmp/kb-evening.log` (a scratch script; the commands are in the log's runs' metrics.json) | r5-m11 ~21:30, r5-m09 ~01:00 |
+
+If the 5070 drops off the tailnet: run the same `train-on-gpu.sh` command again when it is back
+(it resumes from the last score).
+
+**Next, in order:**
+1. **Score both** on all gold: `training/reader/score-gold.py r5-m11` and `r5-m09` (r3's numbers in
+   `runs/r3/gold-scores.json`), best and last checkpoints. Fix the backbone (gameplan section 1), write
+   the history line. r5-m11-synth scored gold mask 0.831 at 384 px (r3 0.816).
+2. **The scoreboard and the promotion check** (gameplan section 7): `eval/scoreboard/`, per board and
+   model, pass 1 on gold first.
+3. **The names judge** (gameplan section 2): Claude through the API (every call's usage into the token
+   ledger) plus a local VLM, on the judged real photos: layout, size, standard, build, colours, and a
+   second opinion on "one whole computer keyboard". The owner has not yet said yes to the API; ask.
+4. The other 4,509 real photos through the judges (BEN2 on the 5070 takes ~15 min; the kind judge on
+   the Pro 9 min).
+5. Merge the side sessions' branches **when the owner says so** (never without): look v2
+   (`claude/wizardly-knuth-fdf4a3`) and the references (`claude/kb-references-6040d4`, below).
+6. Pass 2 (second-pass.md, pass-two-renders.md).
+
+**Side sessions (started from this one):**
+- **kb-references** (local_6c12b7c1-c3de-4e7c-a360-072ffff4b65a, branch
+  `claude/kb-references-6040d4`): a 3D reference for every named board with a photo. Apple Swedish
+  78.9 → 94.9 %, Varmilo 53.7 → 94.4 %, Apex 7 TKL 96.6, Anne Pro 2 96.5, Corsair K65 94.0, Kinesis 95.0,
+  six modern Apple boards 96–98, Keyboard II and M0110 done; split bodies (Corne, ErgoDox, Apple IIe)
+  in the builder, every existing model byte-identical. Gold mask changes go through `add-entry.py`
+  with the reason, and its report lists them (rescore readers on the same footing after a merge).
+- **kb-synth-realism** (local_623712fe-0221-441c-be4c-e33267a15116, branch
+  `claude/wizardly-knuth-fdf4a3`): look v2, the A/B, the pass-2 render plan. Idle.
+
+**The mug session ("cupman", local_65c7d9fe-51a5-4913-a06e-3e5f6ce0106f):** its renders and
+fine-tunes run on rented vast.ai boxes (all deleted by 16:30); it does not need the 5070 tonight.
+It uses the M3's GPU for app scoring now and then: agree each window by message. Never start
+anything on a machine the other session uses without asking.
+
+**The port session** ("Port the keyboard builder to the browser", local_4c656ef9-…) no longer exists.
+Its order for shipping r5 still holds, when the owner asks: `export-js.py <run> --out <scratch>` and
+`READER_MODEL=<scratch> node --test keyboard-from-photo/tests/reader-in-javascript.test.mjs`, then
+merge `refs/heads/claude/elated-goldstine-907b14` (6af0c95), then the export into the app and the
+full tests.
+
+**How merges go here:** first commit the records the hooks keep appending
+(`time-tracking/records/time-log.jsonl`, `token-accounting/records/session-parts.jsonl`,
+`token-accounting/records/token-ledger.jsonl`) in their own commit, then `git merge` the branch. If
+the time log or session parts conflict, keep every line from both sides (ours, then theirs' new
+lines); the ledger has its own merge driver. Never rebase. Write such a script to a file and run
+it: the ledger guard blocks a command line that names the ledger beside redirections.
+
+**Machines:** the M3 Air (this checkout; the SSD at `/Volumes/SSD/seetangent/`; extra Python
+packages in `/Volumes/SSD/seetangent/pylib`, HF cache `/Volumes/SSD/seetangent/hf`), the MacBook Pro
+(`ssh vidarsoderquist@vidars-macbook-pro`, `~/seetangent/`, its venv `~/seemugg/venv` read-only,
+extra packages in `~/seetangent/pylib`, HF cache `~/seetangent/hf`), the RTX 5070 (`ssh
+vidar@seekopp-gpu`, `~/seetangent-gpu/`, venv `~/seemugg-gpu/venv` read-only, extra packages in
+`~/seetangent-gpu/pylib`, nvidia-smi at `/usr/lib/wsl/lib/nvidia-smi`). Never install into or touch
+`~/seemugg*` or the mug session's processes. In zsh, write `${P}:path`, not `$P:path` (`:s` is a
+modifier).
+
+## The morning of 2026-10-31 (09:20): where the day started
 
 A new keyboard session takes over from here. The newest state first; the dated sections below
 are the history (newest at their end: "Real photos, RepViT, the second pass").

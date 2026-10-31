@@ -46,6 +46,8 @@ KINDS = {                                                    # kind -> descripti
     "computer": "a photo of a desktop computer case or a server",
     "typewriter": "a photo of a typewriter",
     "desk": "a photo of a desk with several computers",
+    "keypad": "a photo of a numeric keypad or a calculator",
+    "panel": "a photo of a control panel or a box with buttons and switches",
 }
 KEYBOARDS = ("keyboard", "mechanical", "home-computer")
 KEYBOARD = 0.6
