@@ -52,10 +52,12 @@ Main is pushed up to cbde932 and later commits; check `git status` for what is n
 4. **Score** with `training/reader/score-gold.py r5` on all 302 gold photos (r3's numbers are in
    `runs/r3/gold-scores.json`). Ship only if it beats r3 (layout, size, standard, language, mask)
    and loses nothing badly.
-5. **Ship r5:** merge the port session's branch `refs/heads/claude/elated-goldstine-907b14`
-   (6af0c95: the page runs a RepViT reader with keyboard heads), export r5 with
-   `training/reader/export-js.py`, build (`node keyboard-from-photo/publishing/build.mjs`), deploy
-   (below), check a photo on the live site.
+5. **Ship r5**, in the port session's order: first `export-js.py r5 --out <a scratch dir>` and its
+   trial test against PyTorch; then merge the port session's branch
+   `refs/heads/claude/elated-goldstine-907b14` (6af0c95: the page runs a RepViT reader with keyboard
+   heads); then `export-js.py r5` into the app and the full tests (`node --test keyboard-from-photo/tests/`
+   and the Python suites); build (`node keyboard-from-photo/publishing/build.mjs`), deploy (below),
+   check a photo on the live site. r5's float16 weights are about 10.5 MB (r3's 7.2).
 6. **The second pass** (docs/second-pass.md): the board straightened at 1536 px, a key reader.
 
 **How merges go here:** first commit the records the hooks keep appending
