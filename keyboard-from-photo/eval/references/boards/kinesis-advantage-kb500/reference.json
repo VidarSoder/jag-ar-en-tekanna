@@ -427,6 +427,9 @@
     "profileRow": "R1",
     "legend": {
      "main": "D"
+    },
+    "colour": {
+     "cap": "#2a4fb8"
     }
    },
    {
@@ -437,6 +440,9 @@
     "profileRow": "R1",
     "legend": {
      "main": "F"
+    },
+    "colour": {
+     "cap": "#2a4fb8"
     }
    },
    {
@@ -700,7 +706,7 @@
      "layout": "stack"
     },
     "colour": {
-     "cap": "#2a4fb8"
+     "cap": "#1a1b1d"
     }
    },
    {
@@ -1205,6 +1211,21 @@
     "source": "seen",
     "by": "claude",
     "note": "Read off the photo by eye against the key pitch (layout.json describe.bezelMm): the corners' fit is unreliable from this angle."
+   },
+   "/keys/33/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/34/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/57/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
    },
    "/case/colour": {
     "source": "seen",

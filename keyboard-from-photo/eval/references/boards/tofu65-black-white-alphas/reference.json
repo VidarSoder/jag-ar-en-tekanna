@@ -950,7 +950,7 @@
     "source": "seen",
     "confidence": 0.85,
     "by": "claude",
-    "note": "Cream legends on the dark modifiers, black on the cream keys; the description has one legend colour (black): make-reference.py writes no per-key legend colour, so the modifiers' legends are drawn black. Letters printed at the upper left (drawn centred). The laurel novelty (top right) has no character: recorded as a logo, not drawn. The key under PgDn is printed '<2'."
+    "note": "Cream legends on the dark modifiers, black on the cream keys; the board's legend colour is black and the modifiers' cream legends (#e8e2d0) are set per key (layout.json legendColours). Letters printed at the upper left (drawn centred). The laurel novelty (top right) has no character: recorded as a logo, not drawn. The key under PgDn is printed '<2'."
    },
    "/keycaps/colourway": {
     "source": "seen",

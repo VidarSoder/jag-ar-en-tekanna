@@ -4047,7 +4047,15 @@
     "keep-box:0.0,0.3,1.0,0.688",
     "largest-component"
    ],
-   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); cables removed; the wrist rest that touches the front edge cut off at the board's front edge (keep-box, read on a 1 percent grid: board front at y 0.685 to 0.692). Corners and the reading are in answers/<id>.json (read on grid sheets)."
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); cables removed; the wrist rest that touches the front edge cut off at the board's front edge (keep-box, read on a 1 percent grid: board front at y 0.685 to 0.692). Corners and the reading are in answers/<id>.json (read on grid sheets). 2026-11-01: the wrist rest hides the case's front face below the mask's straight front edge (y 989 px), so one ignore box over that band (x 150-1900, y 990-1032 px), cut from the mask and not scored (wrist rest hides the case front); the answers' front-right corner moved out to the case's corner the same day (Claude).",
+   "ignore": [
+    [
+     0.078,
+     0.6875,
+     0.99,
+     0.717
+    ]
+   ]
   },
   {
    "id": "wooting-60he-black-mat",

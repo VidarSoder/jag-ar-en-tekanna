@@ -1253,6 +1253,11 @@
     "#113782": "#2a4fb8",
     "#547dc4": "#2a4fb8",
     "#6686c0": "#2a4fb8"
+   },
+   "keys": {
+    "D": "#2a4fb8",
+    "F": "#2a4fb8",
+    "Backslash": "#1a1b1d"
    }
   },
   "internals": {
@@ -1353,7 +1358,7 @@
     "source": "seen",
     "confidence": 0.6,
     "by": "claude",
-    "note": "Black caps and blue home-row caps read by eye (layout.json describe.colours.accents): the sampled colours of the black caps' shiny sides read as grey and are set back to black; the blue groups set to one blue. D and F are blue in the photo but sampled too dark to count as accents, so they are drawn black; the right \\ key is grouped with the blue L and ; and drawn blue (both errors of the sampling, not of the board)."
+    "note": "Black caps and blue home-row caps read by eye (layout.json describe.colours.accents): the sampled colours of the black caps' shiny sides read as grey and are set back to black; the blue groups set to one blue. D and F are blue in the photo but sampled too dark to count as accents, and the right \\ key was grouped with the blue L and ;: both set by eye (describe.colours.keys, 2026-11-01): D and F blue, \\ black."
    },
    "/case/bezelMm": {
     "source": "measured",
