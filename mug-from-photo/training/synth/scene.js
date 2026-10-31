@@ -353,5 +353,19 @@ export function randomScene(seed) {
       scene.light.ambient = y.range(0.55, 0.9);
     }
   }
+  // From seed 124000 on, printed cups in about two thirds of the scenes: decals (flowers with
+  // leaves, sprigs, lettering, emblems, soft-edged photo patches) anywhere round the cup, beside
+  // the handle too, or a small all-over print, mostly on white porcelain, often with gold or
+  // silver lines at rim and foot (render.js decorationTexture). The "picture" decoration only
+  // ever sat opposite the handle, and RepViT cut holes in a daffodil print beside one
+  // (extra-cup-and-saucer-10, 2026-10-31). (Its own random stream.)
+  if (seed >= 124000) {
+    const p = rng(seed ^ 0x7feb352d);
+    if (p.chance(0.66)) {
+      scene.mug.decoration = { kind: p.chance(0.7) ? "decal" : "allover", seed: p.int(0, 1e9), photo: p.next(), glossy: p.range(0.55, 1), colours: [glaze(p), glaze(p), glaze(p)],
+                               lines: p.chance(0.45) ? p.pick(["gold", "gold", "silver", "dark"]) : null };
+      if (p.chance(0.6)) { const v = p.range(0.9, 0.99); scene.mug.pale = hex([v, v * p.range(0.98, 1), v * p.range(0.94, 1)]); }
+    }
+  }
   return scene;
 }

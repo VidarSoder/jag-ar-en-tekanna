@@ -366,8 +366,116 @@ function decorationTexture(gl, d, base, photos) {
     const w = p.width * s * 0.6, h = p.height * s * 0.6, x = (p.width - w) * d.crop[0], y = (p.height - h) * d.crop[1];
     const across = 512 * (0.3 + 0.5 * d.crop[2]);
     g.drawImage(p, x, y, w, h, 256 - across / 2, 30, across, 196);
+  } else if (d.kind === "decal" || d.kind === "allover") {
+    printed(g, d, photos);
   }
   return canvasTexture(gl, c, true);
+}
+
+// --- printed decorations (scene.js, from seed 124000) ------------------------------------
+// The texture runs round the cup from the handle (u = 0 at the handle, x = 0 and 512 here), so a
+// motif near either end sits beside it; each is drawn twice, 512 apart, to wrap across.
+
+const INKS = ["#e8b51f", "#f4efe2", "#4c7a34", "#2c4f8f", "#b5303b", "#e49cb3", "#6a4a8c", "#e07a28", "#1f1f1f", "#1d3557",
+  "#2a7f7a", "#8c1c2c", "#c8a14a", "#7da34a", "#d9d2c0", "#3a2a1f"];
+const LEAVES = ["#4c7a34", "#2f5d2a", "#7da34a", "#5f7f5a", "#3b6b4f", "#6b8f3a"];
+const WORDS = ["COFFEE", "TEA", "Bonjour", "Good Morning", "LOVE", "Paris", "Est. 1923", "Kaffe", "Fika", "Café", "MOM", "Hello",
+  "BEST DAD", "Earl Grey", "Espresso", "Cheers", "Home", "Sunday", "Merci", "London", "Bloom", "Garden", "1984", "No. 7"];
+const FONTS = ["serif", "sans-serif", "cursive", "fantasy", "monospace", "Georgia", "Times New Roman", "Arial Black", "Courier New"];
+
+function printed(g, d, photos) {
+  const r = rng(d.seed), ink = () => r.pick(INKS);
+  // Each motif is drawn once on its own canvas (centre E, E), then stamped at x, x - 512 and
+  // x + 512, so the copies either side of the handle are the same print.
+  const stamp = (x, y, E, draw) => {
+    const c = new OffscreenCanvas(Math.ceil(2 * E), Math.ceil(2 * E)), q = c.getContext("2d");
+    draw(q, E, E);
+    for (const dx of [0, -512, 512]) g.drawImage(c, x - E + dx, y - E);
+  };
+  const leaf = (q, x, y, s, a, colour) => {
+    q.save(); q.translate(x, y); q.rotate(a); q.fillStyle = colour;
+    q.beginPath(); q.moveTo(-s / 2, 0); q.quadraticCurveTo(0, -s * 0.38, s / 2, 0); q.quadraticCurveTo(0, s * 0.38, -s / 2, 0); q.fill();
+    q.strokeStyle = "rgba(255,255,255,0.35)"; q.lineWidth = Math.max(1, s / 30); q.beginPath(); q.moveTo(-s / 2, 0); q.lineTo(s / 2, 0); q.stroke();
+    q.restore();
+  };
+  const flower = (q, x, y, s, petal, centre) => {
+    const n = r.int(5, 12), turn = r.next() * 6.3, layers = r.chance(0.4) ? 2 : 1, leaves = 2 + r.int(0, 2);
+    for (let k = 0; k < leaves; k++) leaf(q, x + Math.cos(turn + k * 2.1) * s * 0.9, y + Math.sin(turn + k * 2.1) * s * 0.9, s * r.range(0.5, 0.9), turn + k * 2.1, r.pick(LEAVES));
+    for (let l = 0; l < layers; l++) for (let i = 0; i < n; i++) {
+      const a = turn + (i + l * 0.5) * (2 * Math.PI) / n, len = s * (l ? 0.65 : 1) * r.range(0.85, 1.1);
+      q.save(); q.translate(x + Math.cos(a) * len * 0.5, y + Math.sin(a) * len * 0.5); q.rotate(a);
+      const grad = q.createLinearGradient(-len / 2, 0, len / 2, 0);
+      grad.addColorStop(0, centre); grad.addColorStop(0.35, petal); grad.addColorStop(1, petal);
+      q.fillStyle = grad; q.beginPath(); q.ellipse(0, 0, len / 2, len * r.range(0.16, 0.3), 0, 0, 7); q.fill(); q.restore();
+    }
+    q.fillStyle = centre; q.beginPath(); q.arc(x, y, s * r.range(0.12, 0.25), 0, 7); q.fill();
+  };
+  const sprig = (q, x, y, s, colour) => {
+    const a = r.range(-1.2, 1.2) - Math.PI / 2, n = r.int(4, 9);
+    q.strokeStyle = colour; q.lineWidth = Math.max(1.5, s / 25);
+    q.beginPath(); q.moveTo(x, y); q.quadraticCurveTo(x + Math.cos(a + 0.4) * s, y + Math.sin(a + 0.4) * s, x + Math.cos(a) * s * 2, y + Math.sin(a) * s * 2); q.stroke();
+    for (let i = 1; i <= n; i++) { const t = i / (n + 1); leaf(q, x + Math.cos(a) * s * 2 * t, y + Math.sin(a) * s * 2 * t, s * 0.45 * (1.2 - t * 0.6), a + (i % 2 ? 0.9 : -0.9), colour); }
+  };
+  const word = (q, x, y, s, colour, text, font, outline) => {
+    q.save(); q.translate(x, y); q.rotate(r.range(-0.12, 0.12)); q.font = `${r.chance(0.5) ? "bold " : ""}${Math.round(s)}px ${font}`;
+    q.textAlign = "center"; q.textBaseline = "middle";
+    if (outline) { q.lineWidth = Math.max(1, s / 12); q.strokeStyle = outline; q.strokeText(text, 0, 0); }
+    q.fillStyle = colour; q.fillText(text, 0, 0); q.restore();
+  };
+  const emblem = (q, x, y, s, colour, text) => {
+    q.save(); q.translate(x, y); q.strokeStyle = colour; q.fillStyle = colour; q.lineWidth = Math.max(1.5, s / 14);
+    if (r.chance(0.5)) { q.beginPath(); q.arc(0, 0, s, 0, 7); q.stroke(); q.beginPath(); q.arc(0, 0, s * 0.82, 0, 7); q.stroke(); }
+    else { q.beginPath(); q.moveTo(-s * 0.8, -s); q.lineTo(s * 0.8, -s); q.lineTo(s * 0.8, s * 0.2); q.quadraticCurveTo(0, s * 1.2, -s * 0.8, s * 0.2); q.closePath(); q.stroke(); }
+    q.font = `bold ${Math.round(s * 0.42)}px ${r.pick(FONTS)}`; q.textAlign = "center"; q.textBaseline = "middle"; q.fillText(text.slice(0, 7), 0, 0); q.restore();
+  };
+  const patch = (q, x, y, s, bitmap, crop) => {
+    const pc = new OffscreenCanvas(Math.ceil(s * 2), Math.ceil(s * 2)), m = pc.getContext("2d");
+    const w = bitmap.width * crop[2], h = bitmap.height * crop[2];
+    m.drawImage(bitmap, (bitmap.width - w) * crop[0], (bitmap.height - h) * crop[1], w, h, 0, 0, s * 2, s * 2);
+    m.globalCompositeOperation = "destination-in";
+    const fade = m.createRadialGradient(s, s, s * r.range(0.3, 0.7), s, s, s); fade.addColorStop(0, "rgba(0,0,0,1)"); fade.addColorStop(1, "rgba(0,0,0,0)");
+    m.fillStyle = fade; m.beginPath(); m.ellipse(s, s, s, s * r.range(0.6, 1), r.next(), 0, 7); m.fill();
+    q.drawImage(pc, x - s, y - s);
+  };
+  const motif = (x, y, s) => {
+    const kind = r.pick(["flower", "flower", "flower", "sprig", "word", "word", "emblem", "patch"]);
+    if (kind === "flower") { const a = ink(), b = ink(); stamp(x, y, s * 2.2, (q, cx, cy) => flower(q, cx, cy, s, a, b)); }
+    else if (kind === "sprig") { const c = r.pick(LEAVES); stamp(x, y, s * 2.6, (q, cx, cy) => sprig(q, cx, cy, s, c)); }
+    else if (kind === "word") { const size = s * r.range(0.6, 1.1), c = ink(), t = r.pick(WORDS), f = r.pick(FONTS), o = r.chance(0.3) ? ink() : null; stamp(x, y, Math.max(size * t.length * 0.45, size), (q, cx, cy) => word(q, cx, cy, size, c, t, f, o)); }
+    else if (kind === "emblem") { const c = ink(), t = r.pick(WORDS); stamp(x, y, s * 1.2, (q, cx, cy) => emblem(q, cx, cy, s, c, t)); }
+    else if (photos.length) { const b = photos[Math.floor(r.next() * photos.length)].bitmap, crop = [r.next(), r.next(), r.range(0.3, 0.8)]; stamp(x, y, s * 1.3, (q, cx, cy) => patch(q, cx, cy, s * 1.3, b, crop)); }
+  };
+  if (d.kind === "decal") {
+    const n = r.int(1, 4);
+    for (let i = 0; i < n; i++) {
+      // most cups get one motif beside the handle (the texture's ends), the rest anywhere
+      const x = i === 0 && r.chance(0.6) ? (r.chance(0.5) ? r.range(10, 140) : r.range(372, 502)) : r.range(0, 512);
+      motif(x, r.range(55, 200), r.range(28, 85));
+    }
+  } else {
+    const size = r.range(8, 22), step = size * r.range(2.2, 3.6), kind = r.pick(["flower", "sprig", "dot", "heart", "star"]), a = ink(), b = ink();
+    for (let y = step / 2; y < 256; y += step) for (let x = Math.round(y / step) % 2 ? step / 2 : 0; x < 512; x += step) {
+      const jx = x + r.range(-step, step) * 0.2, jy = y + r.range(-step, step) * 0.2;
+      if (kind === "flower") stamp(jx, jy, size * 2.2, (q, cx, cy) => flower(q, cx, cy, size, a, b));
+      else if (kind === "sprig") { const c = r.pick(LEAVES); stamp(jx, jy, size * 1.6, (q, cx, cy) => sprig(q, cx, cy, size * 0.6, c)); }
+      else {
+        const colour = r.chance(0.5) ? a : b;
+        stamp(jx, jy, size, (q, cx, cy) => {
+          q.fillStyle = colour; q.beginPath();
+          if (kind === "dot") q.arc(cx, cy, size * 0.4, 0, 7);
+          else if (kind === "heart") { q.moveTo(cx, cy + size * 0.4); q.bezierCurveTo(cx - size, cy - size * 0.3, cx - size * 0.3, cy - size * 0.8, cx, cy - size * 0.25); q.bezierCurveTo(cx + size * 0.3, cy - size * 0.8, cx + size, cy - size * 0.3, cx, cy + size * 0.4); }
+          else for (let k = 0; k < 10; k++) { const rr = k % 2 ? size * 0.2 : size * 0.5, aa = (k * Math.PI) / 5 - Math.PI / 2; q[k ? "lineTo" : "moveTo"](cx + Math.cos(aa) * rr, cy + Math.sin(aa) * rr); }
+          q.fill();
+        });
+      }
+    }
+  }
+  if (d.lines) {
+    const colour = d.lines === "gold" ? "#c9a14a" : d.lines === "silver" ? "#b9bcc0" : "#2a2a2a";
+    g.fillStyle = colour;
+    g.fillRect(0, r.range(1, 6), 512, r.range(2, 5));
+    if (r.chance(0.6)) g.fillRect(0, r.range(238, 250), 512, r.range(2, 4));
+  }
 }
 
 // The background: a crop of a background photo (tables, counters, cafés), sometimes blurred

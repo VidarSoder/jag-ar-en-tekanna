@@ -1,25 +1,77 @@
-# Handoff: where the work stands (2026-10-30, morning)
+# Handoff: where the work stands (2026-10-31)
 
-For whoever picks this up next (person or AI). Read `CLAUDE.md` (hard rules: token ledger,
-Swedish UI, no layout shift, folder structure, time log, the about page stays true) first.
-Everything below is on `main` and pushed; the live site deploys from `main`
+For whoever picks this up next (person or AI, any Claude account). Read `CLAUDE.md` (hard rules:
+token ledger, Swedish UI, no layout shift, folder structure, time log, the about page stays
+true) first. Everything below is on `main` and pushed; the live site deploys from `main`
 (Cloudflare Pages project `kopp`, https://kopp-e2j.pages.dev, every branch gets a preview).
 
-## Backbone trial and one model (2026-10-30, evening)
+## Start here (2026-10-31)
 
-- **RepViT-M0.9 is the next cut-out backbone.** Seven backbones trained on equal terms from
-  ImageNet (rented RTX 5060 Ti cards, about $1.55): RepViT leads on every gold set, 2-7 points
-  over MobileNetV3-Small, and its handle outline is 97.1 %. Full table and protocol:
-  `training/backbone-trial.md`; scorer for any backbone: `training/score-cutout-sets.py`.
-  Before it can ship, its layers need adding to the page's runner (`export-js.py`,
-  `cutout-net.js`), then a long run and the full reading under the ship rule.
-- **One model for both jobs is not ready.** `train-cutout.py --read` trains the cut-out and the
-  reading in one RepViT: the cut-out nearly holds, but its tilt on real YCB photos is ±7.1°
-  against ±3.1° for the shipped reading model. Two models stay.
-- **vast.ai:** the scripts are in `/Users/vidar/seekopp-night/` (`trial-one.sh` checks a machine,
-  `trial-run.sh` trains and deletes it, `vast-watch.sh` watches cost). Pick machines by total
-  cost, inbound data price included. A machine is deleted from the M3, so the M3 must stay online
-  while one runs.
+**What is live:** the cut-out model Koppsax-5 (`app/models/cutout`, run v5-occlude,
+MobileNetV3-Small, 0.8 MB), the reading model reading-r1, and the reader with the loose-wall
+retry (a reading that just misses the fit gate is tried once more with a looser wall:
+`photo-reader.js` LOOSE_SMOOTHING; it reads the handmade goblet).
+
+**The candidate that should ship next: `repvit-night`** (RepViT-M0.9, 300,000 steps on the RTX
+5070 from the backbone trial's run; best checkpoint at step 161,250; weights in
+`training/runs/repvit-night/`, not in git). Through the whole app it beats the live model on every
+set (main 94.7 -> 95.5, YCB 94.1 -> 96.8, wide 67.4 -> 82.7 and 20 -> 23 read, extra 43.1 -> 67.7
+and 15 -> 18 read, band 93.2 -> 95.4, refusals 14 -> 17 of 29) and reads 18 photos it did not,
+but fails the strict ship rule on:
+- `extra-cup-and-saucer-10` (a daffodil-printed teacup, 81.8 % today) turned away: the cut-out
+  tears holes in the print beside the handle. Synthetic cups never had a print there (the
+  "picture" decoration sat opposite the handle), hence the new scenes below.
+- the measured cups slightly worse (rim/height error 0.081 against 0.068; the Moomin photos).
+- example `white-tall-wood` reads a straighter wall (taper 0.82 -> 0.97; can't tell which is
+  right). `black-glossy-ladc` also changes, and that one is better (it follows the straight sides).
+- smaller losses: `hand-enamel-tea` 95 -> 83 (fingers on the handle taken for cup), two
+  refusals let through (a teapot whose spout is lost, a cocktail shaker's tumbler).
+
+Every photo, both models side by side: the comparison page (an Artifact the owner has;
+generator in `/Users/vidar/seekopp-night/compare/make-site.py`). The averaged version
+(`repvit-night-avg`, steps 200,000-300,000) is worse (YCB 90.7); don't use it.
+
+**Next, in order:**
+1. **Render the printed-cup scenes.** From seed 124000, `synth/scene.js` gives two thirds of
+   the cups decals (flowers, sprigs, lettering, emblems, soft photo patches) anywhere round the
+   cup, beside the handle too, or an all-over print, mostly on white porcelain, sometimes with
+   gold lines (`render.js` printed()). 29 trial scenes looked right. Render ~20,000 (about 6 h at
+   55 a minute on the M3; check the keyboard part isn't using the GPU):
+   `time-tracking/bin/timelog run --activity "mug-from-photo: printed-cup scenes" -- python3 mug-from-photo/training/supervise.py --log mug-from-photo/training/data/synth-124000.log --stall 5 --tries 30 --resume-flag "" --progress '(\d+)/\d+  ' -- node mug-from-photo/training/synth/make-synth.mjs --start 124000 --count 20000`
+2. **Fine-tune repvit-night on them** (and the hands from 108000) on the RTX 5070, about
+   40,000-60,000 steps at --lr 0.0002, --recent-from 108000, with `--data-on-host --max-synth 3000`
+   while anything else uses the card (12 GB; it is shared with the keyboard part: ask that
+   session first). Recipe and driver: `/Users/vidar/seekopp-night/gpu-repvit.sh` (send, train,
+   average, export, score). Fetch, export `--half`, check `node /Users/vidar/seekopp-night/check-js.mjs <dir>`.
+3. **Score it under the ship rule:** `bash mug-from-photo/eval/score-ship.sh <label> <export dir>`
+   for the candidate and `... shipped` for the live model, then
+   `python3 mug-from-photo/eval/compare-ship.py shipped <label>`.
+4. **Ship when it passes:** copy the export into `app/models/cutout`, regenerate the about page
+   (`node mug-from-photo/publishing/make-about.mjs`), `node --test mug-from-photo/tests/*.test.mjs`.
+   With float16 weights the long run's logits differ from PyTorch's by up to 0.08 (no pixel
+   changes side); `tests/cutout-net.test.mjs` allows 0.05 for float16, so raise that bound (or
+   ship float32, 10.6 MB) with that reason. Then Lighthouse once (CLS 0), commit, push.
+5. **Then:** Koppkik (the reading model) on RepViT (the measured cups and tilts are where the
+   app now loses most); the teapot (a reader gate on a spout or a lidded top); RepViT-M1.0/1.1
+   and FastViT-T8 on equal terms (`training/backbone-trial.md`).
+
+**Speed on the web** (M3, WebGPU): photo to 3D about 1.1-1.3 s with the live model, 1.5-1.8 s
+with RepViT (the cut-out's two passes 190-400 ms against 50-230 ms; most of the time is the
+fit). Without WebGPU RepViT is about ten times slower in JavaScript. Download 5.3 MB (float16).
+
+**Machines:** the friend's RTX 5070 is `seekopp-gpu` on Tailscale (user vidar, `~/seemugg-gpu`;
+WSL, 12 GB, 15 GB RAM; `gpu-box/` scripts; shared with the keyboard part, coordinate with it).
+The MacBook Pro (`vidarsoderquist@vidars-macbook-pro`, `~/seemugg`) needs `--contiguous`, and its
+Hugging Face cache lives on the SSD, now on the M3: fine-tune there with `--init` (no download).
+Big data sits on `/Volumes/SSD` behind links in `training/data/` (synth, lvis, openimages, ...):
+with the SSD unplugged, photos go missing silently. vast.ai (rented GPUs) works too: scripts in
+`/Users/vidar/seekopp-night/` (`trial-one.sh` checks and deletes bad machines, `vast-watch.sh`
+watches cost); pick by total cost including the per-GB upload price, and keep the M3 online.
+
+**Reference:** the backbone trial (RepViT won on equal terms), the one-model try (not ready) and
+their tables: `training/backbone-trial.md`. Any backbone's cut-out on every set:
+`training/score-cutout-sets.py`. The ship rule: better on average, no set more than about a point
+worse, and no photo read at 80 % or better today that stops reading.
 
 ## The plan from here (2026-10-28, evening)
 

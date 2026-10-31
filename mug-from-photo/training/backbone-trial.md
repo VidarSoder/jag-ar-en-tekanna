@@ -101,6 +101,8 @@ the tilt on real photos too (the fit's tilt on photos it reads well, as a label)
 
 ## Next
 
-- **The export:** RepViT's layers in the page's runners (`export-js.py`, `cutout-net.js`), then a
-  long run and the full reading (`eval/run-gold.mjs`) under the ship rule.
-- **Round 2:** RepViT's larger sizes (M1.0, M1.1) on equal terms, if the page can afford them.
+- **The export is done** (2026-10-30): `export-js.py` folds RepViT and the page's runners run it
+  (GELU, sigmoid squeeze-excite, the stem on the photo), JavaScript and WebGPU giving PyTorch's
+  answer. The long run (`repvit-night`, 300,000 steps) beats the live model through the whole app
+  but does not yet pass the ship rule: `docs/handoff.md` "Start here" has the numbers and the plan.
+- **Round 2:** RepViT's larger sizes (M1.0, M1.1) and FastViT-T8 on equal terms, if the page can afford them.

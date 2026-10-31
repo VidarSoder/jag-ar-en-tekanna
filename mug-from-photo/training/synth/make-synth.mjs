@@ -12,12 +12,12 @@
 // seeds are left out. So are scenes whose mask no longer redraws the same (--handles-only), so
 // a restart does not draw them again.
 //
-//   node mug-from-photo/training/synth/make-synth.mjs [--count 2000] [--start 0] [--step 1] [--size 384] [--handles-only]
+//   node mug-from-photo/training/synth/make-synth.mjs [--count 2000] [--start 0] [--step 1] [--size 384] [--handles-only] [--out <dir>]
 
 import { execFileSync, spawn } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -25,7 +25,8 @@ const PART = join(HERE, "..", ".."), DATA = join(HERE, "..", "data");
 const arg = (name, fallback) => (process.argv.includes(name) ? Number(process.argv[process.argv.indexOf(name) + 1]) : fallback);
 const COUNT = arg("--count", 2000), START = arg("--start", 0), STEP = arg("--step", 1), SIZE = arg("--size", 384), BATCH = 16;
 // --parts-only (or its old name --handles-only): the part masks alone, for scenes already made.
-const OUT = join(DATA, "synth"), HANDLES_ONLY = process.argv.includes("--parts-only") || process.argv.includes("--handles-only");
+// --out <dir>: somewhere else than data/synth (a look at new scenes before they join the training set).
+const OUT = process.argv.includes("--out") ? resolve(process.argv[process.argv.indexOf("--out") + 1]) : join(DATA, "synth"), HANDLES_ONLY = process.argv.includes("--parts-only") || process.argv.includes("--handles-only");
 for (const d of ["photos", "masks", "handles", "openings"]) mkdirSync(join(OUT, d), { recursive: true });
 
 // Photos: the mug photos for printed motifs, the background set (collect-photos.py --set

@@ -75,7 +75,8 @@ training/
 ├── real-labels.json       the teacher's statistics per photo, and a flag for likely junk
 ├── real-review.json       photos excluded after review, with the reason
 ├── synth/                 synthetic photos with exact labels: the middle mug among clutter, partly covered
-│   ├── scene.js               random scenes from a seed: a mug/1 mug, decoration, things around and in front, camera, light
+│   ├── scene.js               random scenes from a seed: a mug/1 mug, decoration, things around and in front, camera, light;
+│   │                          each later seed block adds one kind of scene (from 124000: printed cups, beside the handle too)
 │   │                          (from seed 24000 a third are close phone shots; from 28000 half the mugs have a real cup's
 │   │                          wall from profile-bank.json; from 32000 a third have the mug's shadow on a wall behind
 │   │                          and a third its reflection in a glossy table, neither in the mask; from 36000 a saucer under the cup (a quarter,
@@ -88,7 +89,8 @@ training/
 │   ├── freeze-kinds.mjs       catalog -> kinds-v3.json (only for a new generator version, never to update one)
 │   ├── render.js              WebGL: draws a scene (the app's own builder makes the mugs) and the exact mask
 │   ├── render.html            the page make-synth.mjs drives
-│   ├── make-synth.mjs         headless Chrome (GPU) -> data/synth/: photos, masks, scenes.jsonl (each scene's truth)
+│   ├── make-synth.mjs         headless Chrome (GPU) -> data/synth/: photos, masks, scenes.jsonl (each scene's truth);
+│   │                          --out <dir> renders elsewhere, to look at new scenes first
 │   │                          handles/ and openings/ (the handle's part of each mask, and what is seen through the rim);
 │   │                          --parts-only adds them to scenes already made
 │   ├── camera.js              the synthetic camera, shared by the renderer and the targets
