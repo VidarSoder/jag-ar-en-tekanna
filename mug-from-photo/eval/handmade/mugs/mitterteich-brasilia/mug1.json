@@ -1,0 +1,78 @@
+{
+  "about": "The closest mug/1 to the reference mitterteich-brasilia (building/to-mug1.js). 'lost': what mug/1 cannot hold.",
+  "mug": {
+    "schema": "mug/1",
+    "body": {
+      "profile": [
+        0.3437,
+        0.3446,
+        0.4415,
+        0.5131,
+        0.5533,
+        0.5731,
+        0.5791,
+        0.5871,
+        0.5868,
+        0.5812,
+        0.5892,
+        0.5942,
+        0.595,
+        0.5976,
+        0.5978,
+        0.5952
+      ],
+      "wall": 0.0488,
+      "floor": 0.09,
+      "lip": "rounded",
+      "foot": {
+        "recess": 0.02,
+        "ring": 0.1455
+      }
+    },
+    "handle": {
+      "kind": "c",
+      "path": [
+        [
+          0,
+          0.7434
+        ],
+        [
+          0.2252,
+          0.7819
+        ],
+        [
+          0.3895,
+          0.6447
+        ],
+        [
+          0.3839,
+          0.4182
+        ],
+        [
+          0.2353,
+          0.293
+        ],
+        [
+          0,
+          0.3123
+        ]
+      ],
+      "thickness": 0.092,
+      "width": 0.0982
+    },
+    "surface": {
+      "outside": "#333436",
+      "inside": "#57b3a8",
+      "rim": "#96948f",
+      "handle": "#333436",
+      "print": null
+    }
+  },
+  "lost": [
+    "base edge radius 0.05: mug/1's builder uses a fixed chamfer",
+    "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
+    "handle thickness and width vary along the handle: mug/1 has one of each",
+    "handle fillets into the wall",
+    "camera: perspective (distance 14.8 heights); the app assumes a distant camera"
+  ]
+}

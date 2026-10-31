@@ -1,0 +1,79 @@
+{
+  "about": "The closest mug/1 to the reference driehoek-laren (building/to-mug1.js). 'lost': what mug/1 cannot hold.",
+  "mug": {
+    "schema": "mug/1",
+    "body": {
+      "profile": [
+        0.3613,
+        0.3613,
+        0.3613,
+        0.3613,
+        0.3613,
+        0.3598,
+        0.3553,
+        0.3576,
+        0.36,
+        0.3613,
+        0.3615,
+        0.3698,
+        0.3989,
+        0.4132,
+        0.4164,
+        0.4167
+      ],
+      "wall": 0.0458,
+      "floor": 0.09,
+      "lip": "rounded",
+      "foot": {
+        "recess": 0.02,
+        "ring": 0.1384
+      }
+    },
+    "handle": {
+      "kind": "c",
+      "path": [
+        [
+          0,
+          0.7206
+        ],
+        [
+          0.1237,
+          0.7393
+        ],
+        [
+          0.2215,
+          0.6539
+        ],
+        [
+          0.1887,
+          0.5314
+        ],
+        [
+          0.1051,
+          0.4321
+        ],
+        [
+          0,
+          0.3502
+        ]
+      ],
+      "thickness": 0.0969,
+      "width": 0.1123
+    },
+    "surface": {
+      "outside": "#487647",
+      "inside": "#183918",
+      "rim": "#2f5021",
+      "handle": "#487647",
+      "print": null
+    }
+  },
+  "lost": [
+    "wall thickness varies with height; mug/1 has one value",
+    "base edge radius 0.05: mug/1's builder uses a fixed chamfer",
+    "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
+    "handle thickness and width vary along the handle: mug/1 has one of each",
+    "handle fillets into the wall",
+    "camera: perspective (distance 24.8 heights); the app assumes a distant camera"
+  ]
+}

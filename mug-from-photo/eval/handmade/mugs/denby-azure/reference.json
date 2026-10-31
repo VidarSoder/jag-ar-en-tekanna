@@ -1,0 +1,272 @@
+{
+  "schema": "mug-ref/1",
+  "id": "denby-azure",
+  "why": "Denby Azure Coffee Beaker (330 ml): a tall stoneware mug that narrows to its base, with Denby's reactive two-tone glaze (pale grey-blue running into cream at the rim) and a big round C handle on the left; very close camera from above (strong perspective), a real kitchen table and tiled wall.",
+  "photo": {
+    "file": "eval/gold/photos/pale-blue-table.jpg",
+    "mask": "eval/gold/masks/pale-blue-table.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          700,
+          302
+        ]
+      },
+      {
+        "what": "rim-front",
+        "at": [
+          700,
+          314
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:-2019-09-16_Denby_%CE%84Azure%CE%84_Coffee_mug_(1).JPG",
+    "license": "CC BY-SA 4.0",
+    "credit": "Kolforn",
+    "set": "eval/gold (verified mask; gold id pale-blue-table)"
+  },
+  "realSize": {
+    "heightMm": 105,
+    "rimDiameterMm": 90,
+    "widthWithHandleMm": 120,
+    "capacityMl": 330,
+    "maker": "Denby",
+    "product": "Azure Coffee Beaker/Mug (123010018)",
+    "basis": "Denby's product page for the Azure Coffee Beaker/Mug 123010018: length 12 cm (with the handle), width 9 cm (the rim's diameter), height 10.5 cm, 330 ml. Denby's Canadian page for the two-mug set gives 10 cm high; a UK retailer 12 x 9 x 10 cm. Identified as the Coffee Beaker (not the 9 cm Azure Mug 123010101, 9.5 cm across) by its height to rim ratio in the photo (about 1.1 even with the camera's perspective enlarging the rim).",
+    "sources": [
+      {
+        "url": "https://www.denbypottery.com/product/Azure-Coffee-Beaker-Mug-123010018",
+        "what": "length 12 cm, width 9 cm, height 10.5 cm, 330 ml"
+      },
+      {
+        "url": "https://www.denbypottery.com/fr-ca/product/Azure-Coffee-Beaker-Mug-2pc-Mugs-Set-123040018",
+        "what": "the two-mug set: 12 x 9 cm, height 10 cm, 330 ml"
+      },
+      {
+        "url": "https://www.caterkwik.co.uk/shop/shop-by-brand/denby-pottery/azure/",
+        "what": "123010018, discontinued: L 12 x W 9 x D 10 cm"
+      }
+    ]
+  },
+  "camera": {
+    "elevationDeg": 12.70156,
+    "azimuthDeg": -90,
+    "rollDeg": 1.42365,
+    "distance": 91.49083,
+    "scale": 607.35941,
+    "target": [
+      706.24522,
+      541.96876
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.2,
+        0
+      ],
+      [
+        0.235,
+        0.04
+      ],
+      [
+        0.26426,
+        0.1
+      ],
+      [
+        0.33289,
+        0.2
+      ],
+      [
+        0.34814,
+        0.3
+      ],
+      [
+        0.36038,
+        0.4
+      ],
+      [
+        0.37883,
+        0.5
+      ],
+      [
+        0.3975,
+        0.6
+      ],
+      [
+        0.41015,
+        0.7
+      ],
+      [
+        0.42699,
+        0.8
+      ],
+      [
+        0.44362,
+        0.9
+      ],
+      [
+        0.42857,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.05
+      ],
+      [
+        1,
+        0.0352
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.05,
+      "footWidth": 0.05,
+      "recess": 0.02,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.09,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "c",
+    "path": [
+      [
+        0.39457,
+        0.60781
+      ],
+      [
+        0.56841,
+        0.8992
+      ],
+      [
+        0.73805,
+        0.87656
+      ],
+      [
+        0.77031,
+        0.81554
+      ],
+      [
+        0.77802,
+        0.6376
+      ],
+      [
+        0.61847,
+        0.39414
+      ],
+      [
+        0.36468,
+        0.45194
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.10266,
+        "width": 0.11302,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.08663,
+        "width": 0.11302,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 1,
+        "thickness": 0.11219,
+        "width": 0.11302,
+        "outer": 2.4,
+        "inner": 2.6
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.02
+    }
+  },
+  "surface": {
+    "outside": "#74868b",
+    "inside": "#c3bcaf",
+    "rim": "#b69a8a",
+    "handle": "#6a7175",
+    "base": "#74868b",
+    "finish": "gloss",
+    "bands": [
+      {
+        "from": 0.58,
+        "to": 1,
+        "colour": "#afb3b0"
+      }
+    ],
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            720,
+            700
+          ],
+          "r": 20
+        },
+        {
+          "name": "cream band",
+          "at": [
+            650,
+            385
+          ],
+          "r": 12
+        },
+        {
+          "name": "inside",
+          "at": [
+            700,
+            250
+          ],
+          "r": 10
+        },
+        {
+          "name": "rim",
+          "at": [
+            600,
+            305
+          ],
+          "r": 2
+        },
+        {
+          "name": "handle",
+          "at": [
+            225,
+            450
+          ],
+          "r": 5
+        }
+      ],
+      "note": "A reactive glaze: grey-blue below, running into streaked cream over the upper 40 %; the band's lower edge is ragged (drips), modelled as a straight edge at 0.58 of the height. The rim shows the brown stoneware body through a thin glaze."
+    }
+  },
+  "notes": [
+    "Seeded by hand on gridded crops and fitted with fit.mjs persp profile persp handle handle --keep-rim: the rim radius is the published 90 mm over 105 mm and stays; the camera, the wall below the rim and the handle were fitted to the verified mask and checked by eye on the check picture.",
+    "The photo is the gold set's pale-blue-table (verified mask).",
+    "Wall: 0.05 of the height at the base and 3.7 mm at the rim, typical for the material and set by hand: the inner-rim mark sits only a few pixels inside the outer one, too close to measure the lip (fit.mjs lip ran to its bounds on several cups).",
+    "The base radius (0.20, 21 mm) and the next point were set by hand: the seed's base (0.009) was a point that hid the height disagreement below, and the profile fit kept the base (--keep-base). IoU at full size 94.9 % after that (96.2 % with the pointed base)."
+  ],
+  "doubts": [
+    "With Denby's published height (105 mm) and rim (90 mm) the model's base sits about 25 px (5 % of the height) below the photo's: the photo shows a cup about 5 % lower than the product page, or a close camera's perspective this fit does not fully explain.",
+    "The inner-rim-front mark is hard to place on the cream glaze; the lip thickness is by hand.",
+    "The product is identified by its proportions (height to rim about 1.1); Denby's Azure Mug 123010101 is 9 cm tall and 9.5 cm across, which the photo does not fit."
+  ]
+}

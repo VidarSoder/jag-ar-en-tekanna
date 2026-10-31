@@ -1,0 +1,80 @@
+{
+  "about": "The closest mug/1 to the reference marimekko-oiva (building/to-mug1.js). 'lost': what mug/1 cannot hold.",
+  "mug": {
+    "schema": "mug/1",
+    "body": {
+      "profile": [
+        0.3,
+        0.3193,
+        0.3432,
+        0.358,
+        0.3635,
+        0.3668,
+        0.3704,
+        0.3778,
+        0.3841,
+        0.3888,
+        0.3943,
+        0.399,
+        0.403,
+        0.4073,
+        0.4134,
+        0.4211
+      ],
+      "wall": 0.0408,
+      "floor": 0.09,
+      "lip": "rounded",
+      "foot": {
+        "recess": 0.02,
+        "ring": 0.1667
+      }
+    },
+    "handle": {
+      "kind": "d",
+      "path": [
+        [
+          0,
+          0.7564
+        ],
+        [
+          0.0837,
+          0.7047
+        ],
+        [
+          0.1022,
+          0.6022
+        ],
+        [
+          0.1187,
+          0.5009
+        ],
+        [
+          0.0884,
+          0.4146
+        ],
+        [
+          0,
+          0.3957
+        ]
+      ],
+      "thickness": 0.0902,
+      "width": 0.0828
+    },
+    "surface": {
+      "outside": "#b0b1cf",
+      "inside": "#aea8c2",
+      "rim": "#b8afdc",
+      "handle": "#b0b1cf",
+      "print": null
+    }
+  },
+  "lost": [
+    "wall thickness varies with height; mug/1 has one value",
+    "base edge radius 0.05: mug/1's builder uses a fixed chamfer",
+    "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
+    "handle thickness and width vary along the handle: mug/1 has one of each",
+    "handle fillets into the wall",
+    "handle path: 9 points, mug/1 holds 4-8 (resampled to 6)",
+    "camera: perspective (distance 15.2 heights); the app assumes a distant camera"
+  ]
+}

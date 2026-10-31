@@ -1,0 +1,144 @@
+# Game plan: the best keyboard reader our machines can carry, kept rolling
+
+Set 2026-10-31 at the owner's request: "the absolute best we can handle for our setup, and that we
+can keep rolling", "so we don't need to keep switching things all the time". The owner's bar: it
+works flawlessly on every keyboard, the SweClockers study's boards first. The model comes before
+the site: no deploy work until the owner asks.
+
+This page fixes the choices. A choice here changes only through an equal-terms trial (same data,
+steps and seed; scored on gold), written up here with its numbers. Everything else is the loop.
+
+## 1. The model: two passes, fixed
+
+| | pass 1, the finder | pass 2, the key reader |
+|---|---|---|
+| sees | the whole photo, 512 px (~19 px a key) | the board cut from the **full-resolution** photo by pass 1's corners and straightened, 1536 px long side (~70 px a key), each key's crop ~96 px; 2048 px and 128 px crops tried on equal terms (legends per key on the references), the smallest that reaches the target kept |
+| network | RepViT-M1.1 + our decoder and heads (`training/reader/model.py`), ImageNet start | a small RepViT (M0.9 or M1.1, by trial) on key crops, batched: one call per board |
+| reads | mask, the case top's corners, layout ref, size, standard, build, colours | per key: legend (main, shift, AltGr, front), cap colour, state (complete, cap or switch missing), marks, swapped cap, knob |
+| moves here from pass 1 | | **language** and **cap profile**: at 512 px they are a few pixels (Å Ä Ö, ISO Enter; a cap's side), so pass 1 reads them 69 % and 34 % right even on renders. Pass 1 keeps its guess as a prior; pass 2 decides |
+| download | ~17 MB float16 | to be measured; budget ~10 MB |
+
+The plan for pass 2 is [second-pass.md](second-pass.md). M1.1 against M0.9 is being settled on
+equal terms (r5-m11 against its M0.9 twin, 2026-10-31/11-01); after that, the backbone is fixed.
+
+## 2. The judges: offline teachers, never shipped
+
+Big models label what our own data cannot. None ships; size does not matter, only how right they
+are. One rule everywhere (the owner's): **a label is trained on only where two independent judges
+agree**; where they differ, the case goes to a review sheet, never to training.
+
+| what | main judge | second judge | status |
+|---|---|---|---|
+| masks (real photos) | the winner of the bake-off on gold (`eval/teachers/`): BiRefNet-lite, BEN2, BiRefNet_HR, scored at 512 px on the 112 hand-fixed gold photos and by eye | the runner-up | lite and BEN2 done on the Pro; HR on the 5070 at night (2048 px needs CUDA) |
+| pass 1 names (real photos: layout, size, standard, build, colours) | Claude (claude-opus-5-5) through the API, given the photo and our vocab, every call's usage recorded in the token ledger (`tokenledger.record_usage`) | an open vision-language model run locally (4-bit on the 5070) | to build (`training/judges/`) |
+| pass 2 keys (real crops: legends, state, colour) | Claude, reading the straightened board key by key against the layout | a local OCR model for legends; colour from pixels | after pass 2's straightening works |
+
+The real photos then carry names and keys too, not only masks: today everything but the outline is
+learned from renders alone, which is the reader's largest gap.
+
+## 3. The renders: one factory, two sizes, always running
+
+- **The factory** is `training/synth/` (the one builder, three.js in headless Chrome), with the
+  realism upgrade (session `kb-synth-realism`: camera noise, defocus, white balance, lens, contact
+  shadows, materials, low camera angles), adopted once its A/B fine-tune beats the old renders on
+  gold.
+- **Pass 1 renders:** 512 px, 3 views a board, a third of the boards named ones (`catalog/looks.json`).
+- **Pass 2 renders:** 2048 px, straightened with the true corners and with pass 1's typical corner
+  error, every key labelled exactly by the builder.
+- **Photo-real share:** a path-traced share (Blender Cycles) only if `kb-synth-realism`'s plan shows
+  it pays and fits the machines; until then, none.
+- The factory never stops: the MacBook Pro renders in chunks from a queue (seeds counting up), so new
+  data is always arriving.
+
+## 4. Gold: what "flawless" is measured on
+
+- **302 gold photos** (`eval/gold/`): pass 1's scoreboard.
+- **3D references** (`eval/references/`), one for every named board with a photo (session
+  `kb-references`): pass 2's scoreboard, every key read by eye.
+- **Missing boards:** the 46 named boards without a photo are listed for the owner to photograph;
+  each new photo goes into gold, never into training.
+
+Targets (a model is "done" only when it meets them; until then it ships only if it beats the live one):
+
+| | target |
+|---|---|
+| pass 1 mask IoU on gold | mean ≥ 0.92, no photo under 0.75 |
+| pass 1 corners | mean error ≤ 0.03 of the photo |
+| pass 1 layout ref, size, standard | ≥ 95 % each |
+| pass 2 legends, per key, on the references | ≥ 99 % |
+| pass 2 cap colour within one step, key state | ≥ 98 %, ≥ 99 % |
+| every named board with gold | its reference's every key right |
+
+## 5. The machines: a standing schedule
+
+| machine | its job | shared with |
+|---|---|---|
+| RTX 5070 (`seekopp-gpu`, 12 GB) | training only, and GPU-only judging at night (HR masks, the local VLM) | cupman: agreed windows by message; nights are ours unless agreed |
+| MacBook Pro (M1 Pro, 16 GB) | the render factory and MPS teachers (masks), from a queue | ours |
+| M3 Air (this Mac) | coordination, references (CPU, one at a time), light checks | cupman's renders by day |
+| vast.ai | bursts only: equal-terms trials, a backlog of judging; by total cost, checked, deleted when fetched | |
+| Claude API | the names and keys judge; every call in the token ledger | |
+
+Every long job is restartable: `train-reader.py` gets checkpoints and `--resume` (the 5070 rebooted
+on 2026-10-31 and cost r5-synth 12,200 steps), renders and judges carry on where they stopped.
+
+## 6. The loop, every cycle (about every two days)
+
+1. New data in: renders since the last cycle, real photos newly labelled where judges agree.
+2. Train the candidate from the last best with the fixed recipe (512 px stage; the 384 px stage
+   only for a new backbone), on the 5070.
+3. Score on gold (pass 1) and the references (pass 2). Write the numbers into the run's
+   `gold-scores.json` and the history below.
+4. Promote it only through the ratchet (section 7); else keep the
+   best and look at the failures on review sheets: they say what data to make next.
+5. The failures feed the factory and the judges (more of the boards, angles or light that fail).
+
+## 7. Only ever better: the ratchet
+
+The owner's first requirement for this plan: the more we work on it, the more accurate the keyboard
+gets. Not usually: every time. So nothing reaches "best" without passing the ratchet:
+
+- **One number for the whole chain, per board.** The end-to-end score reads a photo with pass 1 and
+  pass 2, builds the description with the one builder and compares the result with the board's
+  reference: every key (legend, colour, state, place), the layout, the size, and the built model's
+  silhouette on the photo. This is what "a more accurate keyboard" means. The heads' own scores
+  explain it but do not replace it.
+- **The scoreboard only grows.** Gold photos and references are added, never removed or eased; a
+  correction to gold is written down with its reason. Every result is kept per board and per model
+  (`eval/scoreboard/`), so any two models can be compared on exactly the same boards.
+- **Promotion is a ratchet.** A candidate becomes the best only if its end-to-end score beats the
+  best's by more than the noise (measured: the gap between two seeds of the same recipe), and no
+  board that read right before reads wrong now. **A board that passes stays passing**: a regression
+  on any one named board blocks the promotion, however good the average.
+- **The builder too.** A builder change must leave every reference at least as close to its photo
+  (`check.json`) and every test passing; the end-to-end score is re-run with the best model.
+- **Data only gets cleaner.** Labels are added where two judges agree; a wrong label found in review
+  is fixed or dropped, never left; a render setting is adopted only after its A/B fine-tune wins.
+- **Every failure becomes work.** After each cycle the worst boards and keys go on a review sheet,
+  and each failure gets a cause (data, label, render, model, builder) and a fix in the next cycle,
+  recorded in the history below.
+
+So time spent can only move the best model forward or leave it where it is: never backwards.
+
+## 8. Order from here
+
+1. r5-m11 (M1.1, 384 then 512 px) today; the M0.9 twin tonight; the backbone fixed by gold.
+2. The mask teacher fixed (bake-off with HR on the 5070); real masks relabelled with the winner
+   where the two best agree.
+3. `--resume` and checkpoints in `train-reader.py`; the render queue on the Pro; the scoreboard
+   (`eval/scoreboard/`: per board, per model) and the promotion check, first for pass 1 on gold, then
+   end to end as the references and pass 2 arrive.
+4. The names judge (Claude plus a local VLM) on the ~1,800 clean real photos; r6 trained with them.
+5. Pass 2: straightening and key boxes on the references, 2048 px renders, the key reader, the
+   keys judge on real crops.
+6. Then the loop, until the targets hold.
+
+## History
+
+| date | what | gold numbers |
+|---|---|---|
+| 2026-10-31 | plan set; r3 live (MobileNetV3-Large, 384 px) | mask 0.816, layout 0.83, language 0.62, size 0.74, profile 0.22 |
+| 2026-10-31 | r5-m11-synth (RepViT-M1.1, 384 px, synthetic and meshes, 40,000 steps) | gold mask 0.831 (r3 0.816); held-out synthetic: layout 0.96, language 0.74, profile 0.55 |
+| 2026-10-31 | the mask teachers on gold: lite and BEN2 tie on the 112 hand-fixed photos (0.825) and fail in different places; lite stays, BEN2 is the second judge | |
+| 2026-10-31 | render look v2 (kb-synth-realism) against v1: the same fine-tune from r5-m11-synth, 2,000 steps at 512 px on 3,000 photos each, seed 7 | gold mask v1 0.811 best / 0.808 last, v2 **0.851 / 0.849**: v2 adopted |
+| 2026-10-31 | r5-m11 / r5-m09 at 512 px (look v2, real photos): gold mask 0.905 both, but layout 0.56 / 0.61, standard 0.61, size 0.64 / 0.68 against r3's 0.83 / 0.84 / 0.74: **not promoted** (the ratchet). Cause: describe.py labelled named boards on product layouts as size "other", standard "none"; gold names them by their generic layout. Fixed (`named_labels`), the 30,000 v2 renders relabelled (4,557 rows; every board reproduced from its seed). At 384 px M1.1 beat M0.9 on gold names (layout 0.871 / 0.822), so M1.1 stays | r5-m11-synth: mask 0.831, layout 0.871, standard 0.825, size 0.778 |

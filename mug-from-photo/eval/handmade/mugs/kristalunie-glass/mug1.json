@@ -1,0 +1,79 @@
+{
+  "about": "The closest mug/1 to the reference kristalunie-glass (building/to-mug1.js). 'lost': what mug/1 cannot hold.",
+  "mug": {
+    "schema": "mug/1",
+    "body": {
+      "profile": [
+        0.6267,
+        0.6493,
+        0.6719,
+        0.6945,
+        0.717,
+        0.7396,
+        0.7622,
+        0.7848,
+        0.8074,
+        0.83,
+        0.8536,
+        0.8747,
+        0.8948,
+        0.9312,
+        0.9331,
+        0.902
+      ],
+      "wall": 0.0564,
+      "floor": 0.09,
+      "lip": "rounded",
+      "foot": {
+        "recess": 0.02,
+        "ring": 0.0798
+      }
+    },
+    "handle": {
+      "kind": "square",
+      "path": [
+        [
+          0,
+          0.8145
+        ],
+        [
+          0.059,
+          0.7581
+        ],
+        [
+          0.0797,
+          0.6883
+        ],
+        [
+          0.097,
+          0.6189
+        ],
+        [
+          0.0644,
+          0.5737
+        ],
+        [
+          0,
+          0.5622
+        ]
+      ],
+      "thickness": 0.0684,
+      "width": 0.08
+    },
+    "surface": {
+      "outside": "#c4c3c3",
+      "inside": "#bebebe",
+      "rim": "#a49c8e",
+      "handle": "#bdb8b5",
+      "print": null
+    }
+  },
+  "lost": [
+    "wall thickness varies with height; mug/1 has one value",
+    "base edge radius 0.05: mug/1's builder uses a fixed chamfer",
+    "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
+    "handle thickness and width vary along the handle: mug/1 has one of each",
+    "handle fillets into the wall",
+    "camera: perspective (distance 48.5 heights); the app assumes a distant camera"
+  ]
+}

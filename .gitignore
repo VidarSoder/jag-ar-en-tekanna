@@ -31,5 +31,7 @@ keyboard-from-photo/training/data/
 keyboard-from-photo/eval/gold/.gold.lock
 # keyboard-from-photo: training runs keep metrics, scores and the best model; the last step and trial runs stay local
 keyboard-from-photo/training/runs/*/model-last.pt
+keyboard-from-photo/training/runs/*/checkpoint.pt
+keyboard-from-photo/training/runs/*/*.tmp
 keyboard-from-photo/training/runs/*/readings/
 keyboard-from-photo/training/runs/smoke/

@@ -53,9 +53,10 @@ def square(im, size, fill):
 
 
 class Scenes(Dataset):
-    def __init__(self, rows, train, folder=SYNTH):
-        self.rows, self.train, self.folder = rows, train, folder
+    def __init__(self, rows, train, folder=None):
+        self.rows, self.train, self.folder = rows, train, folder or SYNTH
         self.size = SIZE                                     # kept here: spawned workers import the module afresh
+        self.builder = folder is None                        # the main synthetic set: every board labelled by the builder
 
     def __len__(self):
         return len(self.rows)
@@ -65,7 +66,7 @@ class Scenes(Dataset):
         photo = Image.open(self.folder / "photos" / f"{row['id']}.jpg").convert("RGB")
         mask = Image.open(self.folder / "masks" / f"{row['id']}.png").convert("L")
         corners = np.array(row.get("corners") or [[0.5, 0.5]] * 4, np.float32)   # a scene may have none
-        rand = random.Random() if self.train else random.Random(i)
+        rand = random.Random(f"{torch.initial_seed()}-{i}") if self.train else random.Random(i)   # seeded per worker, step and photo
         size = photo.size[0]
         if self.train:                                      # a zoom and shift: corners move with it
             s = rand.uniform(0.75, 1.15)
@@ -86,7 +87,7 @@ class Scenes(Dataset):
                 x = (x + torch.randn_like(x) * rand.uniform(0.005, 0.03)).clamp(0, 1)
         m = torch.from_numpy(np.asarray(mask, np.float32) / 255)[None]
         lab = dict(row["labels"])                            # what a scene does not know is left out (-1, no colour)
-        if self.folder == SYNTH:                             # a builder's board drawn before the named boards came was none of them
+        if self.builder:                                     # a builder's board drawn before the named boards came was none of them
             lab.setdefault("model", 0)
         names = torch.tensor([lab.get(k, -1) for k in VOCAB], dtype=torch.long)
         known = (lab.get("colours") or {})
@@ -178,9 +179,16 @@ def main():
     ap.add_argument("--from-run", help="start from this run's model.pt")
     ap.add_argument("--amp", action="store_true", help="bfloat16 autocast (CUDA)")
     ap.add_argument("--device", default="auto")
+    ap.add_argument("--synth", help="the main synthetic set (photos/, masks/, scenes.jsonl; held-out rows come from it), default training/data/synth")
+    ap.add_argument("--seed", type=int, default=0, help="the run's seed: the same seed and arguments give the same run (equal-terms trials)")
+    ap.add_argument("--resume", action="store_true", help="carry on from the run's checkpoint.pt (written at every score), if there is one")
     a = ap.parse_args()
-    global SIZE
+    torch.manual_seed(a.seed)
+    random.seed(a.seed)
+    np.random.seed(a.seed)
+    global SIZE, SYNTH
     SIZE = a.input
+    SYNTH = Path(a.synth) if a.synth else SYNTH
     device = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
     rows = [json.loads(line) for line in (SYNTH / "scenes.jsonl").read_text().splitlines() if line.strip()]
     rows = [r for r in rows if (SYNTH / "photos" / f"{r['id']}.jpg").exists()]
@@ -208,6 +216,18 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     metrics = {"args": vars(a), "data": {"train": len(train), "extra": sum(len(e) for e in extra), "held": len(held), "gold": len(gold[2])}, "history": []}
     best, step, started, running = -1, 0, time.time(), {}
+    checkpoint = out_dir / "checkpoint.pt"
+    if a.resume and checkpoint.exists():                   # a machine that went down: on from the last score
+        saved = torch.load(checkpoint, map_location=device, weights_only=False)
+        net.load_state_dict(saved["net"])
+        opt.load_state_dict(saved["opt"])
+        sched.load_state_dict(saved["sched"])
+        best, step, running = saved["best"], saved["step"], saved["running"]
+        metrics["history"], metrics["resumed"] = saved["history"], metrics.get("resumed", []) + [step]
+        if saved["bestRow"]:
+            metrics["best"] = saved["bestRow"]
+        print(f"resumed at step {step}", flush=True)
+    first = step
     while step < a.steps:
         for x, m, corners, inside, names, colours, weight in loader:
             x, m, corners, inside = x.to(device), m.to(device), corners.to(device), inside.to(device)
@@ -226,7 +246,7 @@ def main():
             for k, v in parts.items():
                 running[k] = 0.98 * running.get(k, v.item()) + 0.02 * v.item()
             if step % 50 == 0:
-                print(f"step {step} {(time.time() - started) / step:.2f} s/step " + " ".join(f"{k} {v:.3f}" for k, v in running.items()), flush=True)
+                print(f"step {step} {(time.time() - started) / (step - first):.2f} s/step " + " ".join(f"{k} {v:.3f}" for k, v in running.items()), flush=True)
             if step % a.every == 0 or step == a.steps:
                 held_score = score_held(net, held_loader, device)
                 gold_iou = score_gold(net, gold, device)
@@ -239,6 +259,9 @@ def main():
                     metrics["best"] = metrics["history"][-1]
                 torch.save(net.state_dict(), out_dir / "model-last.pt")
                 (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=1) + "\n")
+                torch.save({"net": net.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "step": step, "best": best,
+                            "bestRow": metrics.get("best"), "running": running, "history": metrics["history"]}, checkpoint.with_suffix(".tmp"))
+                checkpoint.with_suffix(".tmp").replace(checkpoint)  # whole or not at all, even if the machine stops mid-write
             if step >= a.steps:
                 break
 

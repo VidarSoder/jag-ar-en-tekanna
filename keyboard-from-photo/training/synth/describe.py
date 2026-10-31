@@ -114,6 +114,22 @@ NAMED = [(model_name(m["studyRow"]), b) for m in LOOKS for b in m["boards"]
          if b["layout"].get("ref") in VOCAB["ref"] and b.get("colourways")]
 NAMED_SHARE = 0.35
 # A look's cap profile -> the name the reader says for it (the builder draws the profile itself).
+GENERIC = {"100": "fullsize", "tkl": "tkl", "75": "75", "65": "65", "60": "60"}   # a size -> its generic layout's name
+
+
+def named_labels(ref, look, size):
+    """The layout, standard and size a reading names, as the gold answers name them: a named board on a
+    product layout whose size has a generic layout is that generic layout (ANSI, or ISO for the product's
+    ISO version; the board itself is the model label); one with no generic match (a Kinesis, a C64) keeps
+    its product layout. Before 2026-10-31 these boards were labelled 'other' and 'none', so a reader
+    trained with many of them read every full-size board as a product with no size and no standard."""
+    if not (look and ref.startswith("catalog:") and look["form"]["size"] in GENERIC):
+        return ref, standard_of(ref), size
+    std = "iso" if ref == look["layout"].get("isoRef") else "ansi"
+    generic = f"qmk:{GENERIC[look['form']['size']]}_{std}"
+    return (generic if generic in VOCAB["ref"] else ref), std, look["form"]["size"]
+
+
 PROFILE_SAID = {"ksa": "sa", "asa": "sa", "osa": "oem", "dcs": "cherry", "topre": "oem", "ibm-cylindrical": "oem"}
 # A look's build -> how it is drawn and described (choc boards: drawn, but not one of the reader's builds).
 BUILDS = {"choc-v1-plate-pcb": ("kailh-choc-v1", None)}
@@ -230,8 +246,9 @@ def describe(seed):
     errors = sorted(e.message for e in SCHEMA.iter_errors(kb))
     if errors:
         raise ValueError(f"seed {seed}: not keyboard/1: {errors[:3]}")
-    labels = {"ref": VOCAB["ref"].index(ref), "language": VOCAB["language"].index(lang), "standard": VOCAB["standard"].index(std),
-              "size": VOCAB["size"].index(kb["form"]["size"]),
+    said_ref, said_std, said_size = named_labels(ref, look, kb["form"]["size"])
+    labels = {"ref": VOCAB["ref"].index(said_ref), "language": VOCAB["language"].index(lang), "standard": VOCAB["standard"].index(said_std),
+              "size": VOCAB["size"].index(said_size),
               "profile": VOCAB["profile"].index(PROFILE_SAID.get(profile, profile)), "model": VOCAB["model"].index(named),
               **({"build": VOCAB["build"].index(build_kind)} if build_kind in VOCAB["build"] else {}), "exposure": VOCAB["exposure"].index(case["keyExposure"]),
               "split": int(ref in SPLIT),

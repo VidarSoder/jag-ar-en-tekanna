@@ -14,6 +14,7 @@
 //              --width scales its width: only seen from well above or turned)
 //   lip        the wall's thickness at the rim, from the inner-rim-front mark
 //   (--keep-base keeps the profile's base radius, e.g. one set from a tape measurement)
+//   (--keep-rim keeps the rim radius, e.g. one set from a published rim diameter / height)
 //   cylinder   a straight-walled body (one radius, base edge rounding) with the camera fitted to
 //              explain the outline (perspective); --radius R fixes the radius (known size)
 // --principal lets the camera's optical axis sit off the mug (off-centre shots).
@@ -231,7 +232,8 @@ async function fitProfile(rounds = 4) {
       return sw > 2 ? sv / sw : 0;
     });
     // --keep-base: the base radius is known (measured by tape), only the wall above it moves.
-    pts.forEach((p, j) => { if (!(j === 0 && args.includes("--keep-base"))) p[0] += 0.8 * moves[j]; });
+    // --keep-rim: the rim radius is published (rim diameter / height), only the wall below it moves.
+    pts.forEach((p, j) => { if (!(j === 0 && args.includes("--keep-base")) && !(j === pts.length - 1 && args.includes("--keep-rim"))) p[0] += 0.8 * moves[j]; });
     console.log(`profile ${round + 1}: mean edge error ${(errSum / Math.max(errN, 1) / work.scale).toFixed(2)} px (photo), IoU ${(100 * iou(sil, mask, work.skip)).toFixed(2)}%, moves ${moves.map((m) => (m * 1000).toFixed(1)).join(" ")} (‰ of height)`);
   }
 }

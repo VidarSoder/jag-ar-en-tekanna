@@ -1,0 +1,79 @@
+{
+  "about": "The closest mug/1 to the reference kronester-cafe-florian (building/to-mug1.js). 'lost': what mug/1 cannot hold.",
+  "mug": {
+    "schema": "mug/1",
+    "body": {
+      "profile": [
+        0.3354,
+        0.3902,
+        0.4355,
+        0.4488,
+        0.4466,
+        0.4478,
+        0.4558,
+        0.4594,
+        0.4627,
+        0.4659,
+        0.469,
+        0.4713,
+        0.4733,
+        0.4776,
+        0.4797,
+        0.48
+      ],
+      "wall": 0.045,
+      "floor": 0.09,
+      "lip": "rounded",
+      "foot": {
+        "recess": 0.02,
+        "ring": 0.1491
+      }
+    },
+    "handle": {
+      "kind": "c",
+      "path": [
+        [
+          0,
+          0.7696
+        ],
+        [
+          0.1771,
+          0.817
+        ],
+        [
+          0.2899,
+          0.6721
+        ],
+        [
+          0.2872,
+          0.4864
+        ],
+        [
+          0.1733,
+          0.3564
+        ],
+        [
+          0,
+          0.2997
+        ]
+      ],
+      "thickness": 0.0818,
+      "width": 0.0932
+    },
+    "surface": {
+      "outside": "#aea795",
+      "inside": "#d3cfc6",
+      "rim": "#9c9a8d",
+      "handle": "#aea795",
+      "print": null
+    }
+  },
+  "lost": [
+    "wall thickness varies with height; mug/1 has one value",
+    "base edge radius 0.05: mug/1's builder uses a fixed chamfer",
+    "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
+    "handle thickness and width vary along the handle: mug/1 has one of each",
+    "handle fillets into the wall",
+    "camera: perspective (distance 26.0 heights); the app assumes a distant camera"
+  ]
+}

@@ -8,13 +8,21 @@ Per photo, from its mask and the teacher's soft alpha:
 - solidity: the mask's area over its convex hull's (a keyboard is a solid block, about 0.85 and up);
 - edges: how much of the mask's outline lies on the photo's border (cut off by the frame);
 - unsure: the share of the mask's pixels the teacher put between 0.25 and 0.75;
-- agree: how well the teacher's mask matches our own reader's (training/runs/<--reader>, IoU, both
-  letterboxed): the teacher outlines whatever stands out, the reader looks for a keyboard, so a
-  teacher mask of a space bar, a monitor or a whole desk shows up here;
+- agree: with --second <teacher> (the owner's rule: two independent judges), the IoU of the
+  teacher's mask and a second teacher's (mask-second.py), good from 0.95: lite and BEN2 fail in
+  different places, so where they agree both are right; and our own reader (--reader, a run that
+  beats r3 on gold) must see roughly the same thing (IoU from 0.5, "reader"): the teachers outline
+  the most prominent object, so a whole computer, a monitor or a toy on the keys can satisfy both of
+  them while the reader, which looks for a keyboard, does not agree. Without it, how well the teacher's mask
+  matches our own reader's (training/runs/<--reader>, IoU, both letterboxed), a weaker judge;
+- kind: with training/data/real/kind.jsonl (judge-kind.py), a photo the image-text judge does not
+  see as one computer keyboard (a switch, a keycap, a piano, an underside, several boards) is bad,
+  whatever its mask;
 - gold: the photo is the same picture as a gold photo (a difference hash within 6 bits), whatever
   its name; gold is never trained on. Repeats within the set keep their first.
 A photo is `good` when every measure is in range, `doubtful` when one is near the edge of it (for
-review sheets), else `bad`, with the reasons.
+review sheets), else `bad`, with the reasons; `unjudged` when a judge has not seen it yet (never
+trained on).
 
 Writes training/data/real/checks.jsonl (every photo and its measures, verdict and reasons) and
 the training set: train/photos/<id>.jpg and train/masks/<id>.png, the good photos letterboxed to
@@ -22,7 +30,7 @@ the training set: train/photos/<id>.jpg and train/masks/<id>.png, the good photo
 trainer reads with `--extra keyboard-from-photo/training/data/real/train` (mask only: no corners,
 no names).
 
-    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/real/check-real.py [--reader r3]
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/real/check-real.py [--second ben2] [--reader r3]
 """
 
 import csv
@@ -47,6 +55,9 @@ RANGES = {"share": (0.04, 0.92), "largest": (0.9, 1.01), "solidity": (0.8, 1.01)
           "agree": (0.75, 1.01)}
 NEAR = {"share": (0.025, 0.96), "largest": (0.8, 1.01), "solidity": (0.7, 1.01), "edges": (0.0, 0.08), "unsure": (0.0, 0.12),
         "agree": (0.6, 1.01)}
+SECOND = {"agree": (0.95, 1.01)}, {"agree": (0.9, 1.01)}   # RANGES and NEAR for agree when a second teacher judges
+KIND = 0.5                                                 # judge-kind.py's keyboard share a photo needs
+READER = 0.5                                               # with --second: our reader's IoU with the teachers' mask, a coarse check
 
 
 def dhash(photo, size=8):
@@ -106,8 +117,15 @@ def letterbox(im, fill, side=SIDE):
 
 
 def main():
+    second = sys.argv[sys.argv.index("--second") + 1] if "--second" in sys.argv else None
+    if second:
+        RANGES.update(SECOND[0])
+        NEAR.update(SECOND[1])
     reader = sys.argv[sys.argv.index("--reader") + 1] if "--reader" in sys.argv else "r3"
     net = load_run(PART / "training" / "runs" / reader)
+    kinds = {}
+    if (REAL / "kind.jsonl").exists():
+        kinds = {r["id"]: r for r in map(json.loads, (REAL / "kind.jsonl").open())}
     gold = json.loads((GOLD / "gold.json").read_text())
     gold_hashes = [dhash(Image.open(GOLD / e["photo"])) for e in gold["keyboards"] + gold["wide"]]
     seen, rows = {}, []
@@ -122,8 +140,25 @@ def main():
         photo = Image.open(REAL / "photos" / f"{name}.jpg").convert("RGB")
         mask = np.asarray(Image.open(REAL / "masks" / f"{name}.png").convert("L")) > 127
         alpha = Image.open(REAL / "teacher" / f"{name}.png").convert("L")
-        m = {**measures(mask, alpha), "agree": agreement(net, photo, mask)}
+        other = REAL / f"masks-{second}" / f"{name}.png" if second else None
+        if (other and not other.exists()) or (kinds and name not in kinds):
+            rows.append({"id": name, "verdict": "unjudged", "why": ["no second mask" if other and not other.exists() else "no kind"]})
+            continue
+        if other:
+            theirs = np.asarray(Image.open(other).convert("L")) > 127
+            agree = round(float((mask & theirs).sum() / max(1, (mask | theirs).sum())), 4)
+        else:
+            agree = agreement(net, photo, mask)
+        m = {**measures(mask, alpha), "agree": agree}
         v, why = verdict(m)
+        if other:
+            m["reader"] = agreement(net, photo, mask)
+            if m["reader"] < READER:
+                v, why = "bad", why + ["reader"]
+        if kinds:
+            m["keyboard"] = kinds[name]["keyboard"]
+            if m["keyboard"] < KIND:
+                v, why = "bad", why + [f"kind:{kinds[name]['kind']}"]
         h = dhash(photo)
         if min(bin(h ^ g).count("1") for g in gold_hashes) <= 6:
             v, why = "gold", ["the same picture as a gold photo"]
@@ -140,7 +175,7 @@ def main():
     good = [r for r in rows if r["verdict"] == "good"]
     (REAL / "train" / "scenes.jsonl").write_text("".join(json.dumps({"id": r["id"], "seed": int(r["id"].rsplit("-", 1)[1], 16), "labels": {},
                                                                        "area": r["share"], "corners": None}) + "\n" for r in good))
-    counts = {v: sum(1 for r in rows if r["verdict"] == v) for v in ("good", "doubtful", "bad", "gold", "repeat")}
+    counts = {v: sum(1 for r in rows if r["verdict"] == v) for v in ("good", "doubtful", "bad", "gold", "repeat", "unjudged")}
     print(json.dumps(counts), f"of {len(rows)}; training set: {len(good)} in {REAL / 'train'}")
 
 

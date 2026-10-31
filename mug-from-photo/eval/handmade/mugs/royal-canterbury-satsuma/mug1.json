@@ -1,0 +1,80 @@
+{
+  "about": "The closest mug/1 to the reference royal-canterbury-satsuma (building/to-mug1.js). 'lost': what mug/1 cannot hold.",
+  "mug": {
+    "schema": "mug/1",
+    "body": {
+      "profile": [
+        0.217,
+        0.3234,
+        0.3245,
+        0.3658,
+        0.4148,
+        0.4552,
+        0.4838,
+        0.5152,
+        0.5173,
+        0.4964,
+        0.4747,
+        0.4736,
+        0.4958,
+        0.5308,
+        0.5569,
+        0.5714
+      ],
+      "wall": 0.0393,
+      "floor": 0.09,
+      "lip": "rounded",
+      "foot": {
+        "recess": 0.02,
+        "ring": 0.2304
+      }
+    },
+    "handle": {
+      "kind": "ear",
+      "path": [
+        [
+          0,
+          0.8189
+        ],
+        [
+          0.1513,
+          0.9027
+        ],
+        [
+          0.3625,
+          0.8713
+        ],
+        [
+          0.3387,
+          0.6653
+        ],
+        [
+          0.0827,
+          0.5835
+        ],
+        [
+          0,
+          0.3714
+        ]
+      ],
+      "thickness": 0.0792,
+      "width": 0.0642
+    },
+    "surface": {
+      "outside": "#bbb9b5",
+      "inside": "#bbb9b5",
+      "rim": "#a1a4a3",
+      "handle": "#bbb9b5",
+      "print": null
+    }
+  },
+  "lost": [
+    "wall thickness varies with height; mug/1 has one value",
+    "base edge radius 0.05: mug/1's builder uses a fixed chamfer",
+    "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
+    "handle thickness and width vary along the handle: mug/1 has one of each",
+    "handle fillets into the wall",
+    "handle path: 10 points, mug/1 holds 4-8 (resampled to 6)",
+    "camera: perspective (distance 7.5 heights); the app assumes a distant camera"
+  ]
+}

@@ -1,0 +1,4826 @@
+{
+ "teachers": {
+  "lite": {
+   "repo": "ZhengPeng7/BiRefNet_lite",
+   "side": 1024
+  },
+  "ben2": {
+   "repo": "PramaLLC/BEN2",
+   "side": 1024
+  }
+ },
+ "summary": {
+  "fixed": {
+   "photos": 112,
+   "lite": {
+    "meanIoU": 0.8251,
+    "meanIoU512": 0.8253,
+    "under95": 64
+   },
+   "ben2": {
+    "meanIoU": 0.8246,
+    "meanIoU512": 0.8249,
+    "under95": 60
+   }
+  },
+  "unfixed": {
+   "photos": 190,
+   "lite": {
+    "meanIoU": 0.9983,
+    "meanIoU512": 0.9983,
+    "under95": 0
+   },
+   "ben2": {
+    "meanIoU": 0.9858,
+    "meanIoU512": 0.9858,
+    "under95": 10
+   }
+  },
+  "all": {
+   "photos": 302,
+   "lite": {
+    "meanIoU": 0.9341,
+    "meanIoU512": 0.9342,
+    "under95": 64
+   },
+   "ben2": {
+    "meanIoU": 0.926,
+    "meanIoU512": 0.9261,
+    "under95": 70
+   }
+  },
+  "pairs": {
+   "lite-ben2": {
+    "meanIoU": 0.9569,
+    "under97": 63
+   }
+  }
+ },
+ "photos": [
+  {
+   "id": "office-black-100",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9822,
+    "ben2": 0.9836
+   },
+   "gold512": {
+    "lite": 0.9816,
+    "ben2": 0.9839
+   },
+   "pairs": {
+    "lite-ben2": 0.9928
+   }
+  },
+  {
+   "id": "hhkb-first-gen",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9692,
+    "ben2": 0.9859
+   },
+   "gold512": {
+    "lite": 0.9692,
+    "ben2": 0.9858
+   },
+   "pairs": {
+    "lite-ben2": 0.9708
+   }
+  },
+  {
+   "id": "redragon-tkl-german-caps",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9425,
+    "ben2": 0.9576
+   },
+   "gold512": {
+    "lite": 0.9435,
+    "ben2": 0.9578
+   },
+   "pairs": {
+    "lite-ben2": 0.9717
+   }
+  },
+  {
+   "id": "compact-black-bedsheet",
+   "fixes": [
+    "keep-box:0.295,0.28,0.96,0.67",
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9173,
+    "ben2": 0.9116
+   },
+   "gold512": {
+    "lite": 0.9185,
+    "ben2": 0.9099
+   },
+   "pairs": {
+    "lite-ben2": 0.9894
+   }
+  },
+  {
+   "id": "sun-type7",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9869,
+    "ben2": 0.985
+   },
+   "gold512": {
+    "lite": 0.987,
+    "ben2": 0.9852
+   },
+   "pairs": {
+    "lite-ben2": 0.9972
+   }
+  },
+  {
+   "id": "unicomp-spacesaver-104",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9097,
+    "ben2": 0.984
+   },
+   "gold512": {
+    "lite": 0.9097,
+    "ben2": 0.9856
+   },
+   "pairs": {
+    "lite-ben2": 0.9108
+   }
+  },
+  {
+   "id": "albert-60",
+   "fixes": [
+    "keep-box:0.165,0.415,0.845,0.75",
+    "largest-component",
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.664,
+    "ben2": 0.4158
+   },
+   "gold512": {
+    "lite": 0.6642,
+    "ben2": 0.4171
+   },
+   "pairs": {
+    "lite-ben2": 0.6069
+   }
+  },
+  {
+   "id": "magic-keyboard-us",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.7837
+   },
+   "gold512": {
+    "lite": 0.9992,
+    "ben2": 0.783
+   },
+   "pairs": {
+    "lite-ben2": 0.7841
+   }
+  },
+  {
+   "id": "magic-keyboard-uk",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9979
+   },
+   "gold512": {
+    "lite": 0.999,
+    "ben2": 0.9978
+   },
+   "pairs": {
+    "lite-ben2": 0.9978
+   }
+  },
+  {
+   "id": "magic-keyboard-arabic",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9989,
+    "ben2": 0.9953
+   },
+   "gold512": {
+    "lite": 0.9989,
+    "ben2": 0.995
+   },
+   "pairs": {
+    "lite-ben2": 0.996
+   }
+  },
+  {
+   "id": "magic-keyboard-numpad-zhuyin",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9992,
+    "ben2": 0.9972
+   },
+   "gold512": {
+    "lite": 0.9984,
+    "ben2": 0.9962
+   },
+   "pairs": {
+    "lite-ben2": 0.9975
+   }
+  },
+  {
+   "id": "magic-keyboard-touch-id-swiss",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9987,
+    "ben2": 0.9809
+   },
+   "gold512": {
+    "lite": 0.999,
+    "ben2": 0.9811
+   },
+   "pairs": {
+    "lite-ben2": 0.9815
+   }
+  },
+  {
+   "id": "magic-keyboard-touch-id-numpad-black",
+   "fixes": [
+    "largest-component"
+   ],
+   "gold": {
+    "lite": 0.7825,
+    "ben2": 0.9933
+   },
+   "gold512": {
+    "lite": 0.7824,
+    "ben2": 0.993
+   },
+   "pairs": {
+    "lite-ben2": 0.7782
+   }
+  },
+  {
+   "id": "magic-keyboard-imac-green",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9984,
+    "ben2": 0.9873
+   },
+   "gold512": {
+    "lite": 0.9985,
+    "ben2": 0.9873
+   },
+   "pairs": {
+    "lite-ben2": 0.9879
+   }
+  },
+  {
+   "id": "apple-wireless-keyboard-2007",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9958
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9958
+   },
+   "pairs": {
+    "lite-ben2": 0.9959
+   }
+  },
+  {
+   "id": "apple-wireless-keyboard-german",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9977
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9981
+   },
+   "pairs": {
+    "lite-ben2": 0.9978
+   }
+  },
+  {
+   "id": "apple-wireless-keyboard-korean",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.994
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9944
+   },
+   "pairs": {
+    "lite-ben2": 0.9942
+   }
+  },
+  {
+   "id": "apple-wireless-keyboard-checked-cloth",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9987,
+    "ben2": 0.9909
+   },
+   "gold512": {
+    "lite": 0.9986,
+    "ben2": 0.991
+   },
+   "pairs": {
+    "lite-ben2": 0.9904
+   }
+  },
+  {
+   "id": "apple-keyboard-aluminium-numpad",
+   "fixes": [],
+   "gold": {
+    "lite": 0.999,
+    "ben2": 0.9908
+   },
+   "gold512": {
+    "lite": 0.999,
+    "ben2": 0.9907
+   },
+   "pairs": {
+    "lite-ben2": 0.991
+   }
+  },
+  {
+   "id": "apple-pro-keyboard",
+   "fixes": [
+    "keep-box:0.0,0.322,1.0,0.72"
+   ],
+   "gold": {
+    "lite": 0.9921,
+    "ben2": 0.991
+   },
+   "gold512": {
+    "lite": 0.99,
+    "ben2": 0.9897
+   },
+   "pairs": {
+    "lite-ben2": 0.9966
+   }
+  },
+  {
+   "id": "apple-keyboard-a1048",
+   "fixes": [
+    "keep-box:0.0,0.305,1.0,0.80"
+   ],
+   "gold": {
+    "lite": 0.9741,
+    "ben2": 0.9711
+   },
+   "gold512": {
+    "lite": 0.9765,
+    "ben2": 0.9737
+   },
+   "pairs": {
+    "lite-ben2": 0.9957
+   }
+  },
+  {
+   "id": "apple-extended-keyboard",
+   "fixes": [
+    "keep-box:0.05,0.27,0.95,0.797"
+   ],
+   "gold": {
+    "lite": 0.9911,
+    "ben2": 0.9871
+   },
+   "gold512": {
+    "lite": 0.9925,
+    "ben2": 0.9888
+   },
+   "pairs": {
+    "lite-ben2": 0.9941
+   }
+  },
+  {
+   "id": "apple-extended-keyboard-ii",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9991,
+    "ben2": 0.9947
+   },
+   "gold512": {
+    "lite": 0.9989,
+    "ben2": 0.9939
+   },
+   "pairs": {
+    "lite-ben2": 0.9941
+   }
+  },
+  {
+   "id": "apple-keyboard-m0116",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9979,
+    "ben2": 0.9943
+   },
+   "gold512": {
+    "lite": 0.9961,
+    "ben2": 0.9926
+   },
+   "pairs": {
+    "lite-ben2": 0.9957
+   }
+  },
+  {
+   "id": "macintosh-plus-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9993,
+    "ben2": 0.9923
+   },
+   "gold512": {
+    "lite": 0.9992,
+    "ben2": 0.9921
+   },
+   "pairs": {
+    "lite-ben2": 0.9926
+   }
+  },
+  {
+   "id": "imac-g3-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.997,
+    "ben2": 0.9949
+   },
+   "gold512": {
+    "lite": 0.9972,
+    "ben2": 0.9946
+   },
+   "pairs": {
+    "lite-ben2": 0.9934
+   }
+  },
+  {
+   "id": "imac-g3-keyboard-italian",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9993,
+    "ben2": 0.9963
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9975
+   },
+   "pairs": {
+    "lite-ben2": 0.9961
+   }
+  },
+  {
+   "id": "powerbook-180c",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9997,
+    "ben2": 0.9956
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9958
+   },
+   "pairs": {
+    "lite-ben2": 0.9958
+   }
+  },
+  {
+   "id": "powerbook-g3-pismo",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9938,
+    "ben2": 0.9983
+   },
+   "gold512": {
+    "lite": 0.9938,
+    "ben2": 0.9982
+   },
+   "pairs": {
+    "lite-ben2": 0.9924
+   }
+  },
+  {
+   "id": "keychron-k2-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9992,
+    "ben2": 0.9938
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9972
+   },
+   "pairs": {
+    "lite-ben2": 0.9944
+   }
+  },
+  {
+   "id": "keychron-k2-angled",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9997,
+    "ben2": 0.9941
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9942
+   },
+   "pairs": {
+    "lite-ben2": 0.9943
+   }
+  },
+  {
+   "id": "keychron-q6-wrist-rest",
+   "fixes": [
+    "keep-box:0.0,0.128,0.984,0.636"
+   ],
+   "gold": {
+    "lite": 0.9718,
+    "ben2": 0.6312
+   },
+   "gold512": {
+    "lite": 0.9699,
+    "ben2": 0.6294
+   },
+   "pairs": {
+    "lite-ben2": 0.6481
+   }
+  },
+  {
+   "id": "keychron-k8-grey-wood",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9988,
+    "ben2": 0.9909
+   },
+   "gold512": {
+    "lite": 0.9989,
+    "ben2": 0.9919
+   },
+   "pairs": {
+    "lite-ben2": 0.9916
+   }
+  },
+  {
+   "id": "keychron-k8-lavender-desk",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9993,
+    "ben2": 0.9939
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9949
+   },
+   "pairs": {
+    "lite-ben2": 0.9943
+   }
+  },
+  {
+   "id": "logitech-mx-keys-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9984,
+    "ben2": 0.9909
+   },
+   "gold512": {
+    "lite": 0.9989,
+    "ben2": 0.9904
+   },
+   "pairs": {
+    "lite-ben2": 0.9913
+   }
+  },
+  {
+   "id": "varmilo-va87m-green",
+   "fixes": [
+    "polygon:0.1234,0.8141,0.1115,0.8109,0.1055,0.7948,0.0128,0.4552,0.0138,0.3970,0.0169,0.3679,0.0359,0.3518,0.0365,0.3447,0.0401,0.3471,0.0458,0.3408,0.0766,0.3384,0.0870,0.3636,0.1198,0.3612,0.1427,0.3581,0.1432,0.3353,0.1635,0.3274,0.1646,0.3314,0.2349,0.3314,0.2354,0.3274,0.2432,0.3463,0.2547,0.3219,0.2823,0.3204,0.2906,0.3392,0.3026,0.3188,0.3292,0.3149,0.3378,0.3357,0.3422,0.3384,0.3604,0.3361,0.3711,0.3145,0.3760,0.3101,0.3995,0.3109,0.4083,0.3251,0.4193,0.3070,0.4437,0.3054,0.4510,0.3204,0.4625,0.3023,0.4865,0.3007,0.4943,0.3149,0.5047,0.2983,0.5234,0.2960,0.5310,0.2995,0.5453,0.3306,0.5497,0.3270,0.5513,0.3176,0.5672,0.2921,0.6250,0.2889,0.6255,0.2826,0.6349,0.2968,0.6391,0.2976,0.6464,0.2842,0.6667,0.2826,0.6745,0.2936,0.6823,0.2811,0.7016,0.2779,0.7073,0.2811,0.7172,0.2991,0.7328,0.2756,0.7521,0.2748,0.7604,0.2826,0.7677,0.2732,0.7849,0.2708,0.7953,0.2787,0.8031,0.2685,0.8193,0.2669,0.8255,0.2708,0.8388,0.2940,0.8409,0.3176,0.8536,0.3196,0.8669,0.3404,0.8695,0.3475,0.8695,0.3640,0.8776,0.3683,0.8935,0.3954,0.8961,0.4316,0.9331,0.4945,0.9396,0.5051,0.9557,0.5035,0.9747,0.5259,0.9768,0.5519,0.9753,0.5645,0.9857,0.5841,0.9794,0.6116,0.9745,0.6160,0.4208,0.7402"
+   ],
+   "gold": {
+    "lite": 0.9515,
+    "ben2": 0.9845
+   },
+   "gold512": {
+    "lite": 0.9517,
+    "ben2": 0.9841
+   },
+   "pairs": {
+    "lite-ben2": 0.9412
+   }
+  },
+  {
+   "id": "ibm-model-m-german",
+   "fixes": [
+    "polygon:0.0414,0.1585,0.0445,0.1556,0.946,0.1528,0.949,0.1565,0.949,0.92,0.9455,0.924,0.0455,0.922,0.043,0.918"
+   ],
+   "gold": {
+    "lite": 0.9518,
+    "ben2": 0.9926
+   },
+   "gold512": {
+    "lite": 0.9525,
+    "ben2": 0.9932
+   },
+   "pairs": {
+    "lite-ben2": 0.9551
+   }
+  },
+  {
+   "id": "ibm-model-m-uk",
+   "fixes": [
+    "keep-box:0.0,0.3028,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.999,
+    "ben2": 0.9958
+   },
+   "gold512": {
+    "lite": 0.9988,
+    "ben2": 0.9934
+   },
+   "pairs": {
+    "lite-ben2": 0.9961
+   }
+  },
+  {
+   "id": "planck-ez-cyan",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9992,
+    "ben2": 0.9945
+   },
+   "gold512": {
+    "lite": 0.9987,
+    "ben2": 0.9936
+   },
+   "pairs": {
+    "lite-ben2": 0.9951
+   }
+  },
+  {
+   "id": "hhkb-pro-2-angled",
+   "fixes": [
+    "keep-box:0.0,0.0,1.0,0.672"
+   ],
+   "gold": {
+    "lite": 0.8661,
+    "ben2": 0.8639
+   },
+   "gold512": {
+    "lite": 0.8661,
+    "ben2": 0.8634
+   },
+   "pairs": {
+    "lite-ben2": 0.992
+   }
+  },
+  {
+   "id": "ergodox-wood",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9957,
+    "ben2": 0.9804
+   },
+   "gold512": {
+    "lite": 0.9958,
+    "ben2": 0.9803
+   },
+   "pairs": {
+    "lite-ben2": 0.9802
+   }
+  },
+  {
+   "id": "leopold-fc660c-angled",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9931
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9932
+   },
+   "pairs": {
+    "lite-ben2": 0.9932
+   }
+  },
+  {
+   "id": "leopold-fc660c-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9965
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9971
+   },
+   "pairs": {
+    "lite-ben2": 0.9967
+   }
+  },
+  {
+   "id": "realforce-103-top",
+   "fixes": [
+    "polygon:0.9625,0.7793,0.5089,0.7762,0.0302,0.7660,0.0234,0.7637,0.0185,0.7578,0.0164,0.7516,0.0154,0.7180,0.0289,0.3180,0.0310,0.2742,0.0331,0.2562,0.0357,0.2484,0.0401,0.2418,0.0479,0.2363,0.6391,0.2387,0.9260,0.2418,0.9536,0.2426,0.9594,0.2457,0.9664,0.2547,0.9716,0.2703,0.9716,0.3195,0.9732,0.3219,0.9732,0.3531,0.9763,0.4359,0.9820,0.7383,0.9820,0.7562,0.9799,0.7719,0.9755,0.7777"
+   ],
+   "gold": {
+    "lite": 0.997,
+    "ben2": 0.9944
+   },
+   "gold512": {
+    "lite": 0.9964,
+    "ben2": 0.9937
+   },
+   "pairs": {
+    "lite-ben2": 0.9968
+   }
+  },
+  {
+   "id": "realforce-87u-orange",
+   "fixes": [],
+   "gold": {
+    "lite": 0.999,
+    "ben2": 0.9939
+   },
+   "gold512": {
+    "lite": 0.999,
+    "ben2": 0.9938
+   },
+   "pairs": {
+    "lite-ben2": 0.9942
+   }
+  },
+  {
+   "id": "cherry-g80-german",
+   "fixes": [
+    "keep-box:0.0,0.3233,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9986,
+    "ben2": 0.9867
+   },
+   "gold512": {
+    "lite": 0.9986,
+    "ben2": 0.9864
+   },
+   "pairs": {
+    "lite-ben2": 0.9871
+   }
+  },
+  {
+   "id": "cherry-g80-us",
+   "fixes": [
+    "keep-box:0.0,0.25,1.0,0.805"
+   ],
+   "gold": {
+    "lite": 0.9955,
+    "ben2": 0.8459
+   },
+   "gold512": {
+    "lite": 0.9951,
+    "ben2": 0.8453
+   },
+   "pairs": {
+    "lite-ben2": 0.8454
+   }
+  },
+  {
+   "id": "razer-blackwidow-chroma-box",
+   "fixes": [
+    "keep-box:0.0,0.3223,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9965,
+    "ben2": 0.9091
+   },
+   "gold512": {
+    "lite": 0.9968,
+    "ben2": 0.9088
+   },
+   "pairs": {
+    "lite-ben2": 0.9116
+   }
+  },
+  {
+   "id": "swedish-office-grey",
+   "fixes": [
+    "polygon:0.9630,0.6365,0.5349,0.6101,0.5219,0.6080,0.3510,0.5955,0.0859,0.5698,0.0661,0.5691,0.0286,0.5642,0.0242,0.5597,0.0211,0.5521,0.0211,0.5424,0.0232,0.5299,0.0352,0.4833,0.0591,0.3979,0.0820,0.3243,0.0904,0.2875,0.1013,0.2549,0.1047,0.2503,0.1094,0.2476,0.3083,0.2469,0.4255,0.2503,0.5760,0.2594,0.7063,0.2719,0.7359,0.2760,0.7406,0.2747,0.7495,0.2753,0.7562,0.2788,0.7682,0.2788,0.8969,0.2976,0.9099,0.2983,0.9193,0.3010,0.9237,0.3056,0.9305,0.3340,0.9352,0.3771,0.9393,0.3958,0.9539,0.4819,0.9706,0.5924,0.9721,0.6069,0.9716,0.6243,0.9685,0.6319"
+   ],
+   "gold": {
+    "lite": 0.9961,
+    "ben2": 0.9913
+   },
+   "gold512": {
+    "lite": 0.996,
+    "ben2": 0.9915
+   },
+   "pairs": {
+    "lite-ben2": 0.9941
+   }
+  },
+  {
+   "id": "apple-wireless-keyboard-swedish",
+   "fixes": [
+    "polygon:0.1609,0.2757,0.1719,0.2604,0.4135,0.1528,0.4281,0.1507,0.5729,0.2771,0.7812,0.4285,0.9437,0.5514,0.9568,0.5861,0.9490,0.6194,0.9323,0.6354,0.5781,0.8458,0.5625,0.8764,0.5365,0.8903,0.5104,0.8889,0.4922,0.8736,0.1589,0.2861"
+   ],
+   "gold": {
+    "lite": 0.9287,
+    "ben2": 0.955
+   },
+   "gold512": {
+    "lite": 0.9286,
+    "ben2": 0.9549
+   },
+   "pairs": {
+    "lite-ben2": 0.9568
+   }
+  },
+  {
+   "id": "logitech-k835-norwegian",
+   "fixes": [],
+   "gold": {
+    "lite": 0.999,
+    "ben2": 0.995
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9957
+   },
+   "pairs": {
+    "lite-ben2": 0.9949
+   }
+  },
+  {
+   "id": "raspberry-pi-keyboard-norwegian",
+   "fixes": [
+    "keep-box:0.0,0.49,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.4524,
+    "ben2": 0.4502
+   },
+   "gold512": {
+    "lite": 0.4531,
+    "ben2": 0.4513
+   },
+   "pairs": {
+    "lite-ben2": 0.9943
+   }
+  },
+  {
+   "id": "apple-keyboard-ii-blue",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9932
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9949
+   },
+   "pairs": {
+    "lite-ben2": 0.9935
+   }
+  },
+  {
+   "id": "apple-keyboard-ii-mitsumi",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9957
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9958
+   },
+   "pairs": {
+    "lite-ben2": 0.9962
+   }
+  },
+  {
+   "id": "appledesign-keyboard-nmb",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9991,
+    "ben2": 0.9971
+   },
+   "gold512": {
+    "lite": 0.9993,
+    "ben2": 0.9979
+   },
+   "pairs": {
+    "lite-ben2": 0.9967
+   }
+  },
+  {
+   "id": "apple-m0110-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9973
+   },
+   "gold512": {
+    "lite": 0.9992,
+    "ben2": 0.9978
+   },
+   "pairs": {
+    "lite-ben2": 0.9973
+   }
+  },
+  {
+   "id": "cooler-master-quickfire-ultimate",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9987,
+    "ben2": 0.9931
+   },
+   "gold512": {
+    "lite": 0.9991,
+    "ben2": 0.9939
+   },
+   "pairs": {
+    "lite-ben2": 0.994
+   }
+  },
+  {
+   "id": "filco-majestouch-105-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9991,
+    "ben2": 0.9979
+   },
+   "gold512": {
+    "lite": 0.9992,
+    "ben2": 0.9976
+   },
+   "pairs": {
+    "lite-ben2": 0.998
+   }
+  },
+  {
+   "id": "hhkb-pro2-easel",
+   "fixes": [
+    "polygon:0.108,0.275,0.933,0.272,0.946,0.675,0.101,0.683"
+   ],
+   "gold": {
+    "lite": 0.8234,
+    "ben2": 0.8233
+   },
+   "gold512": {
+    "lite": 0.825,
+    "ben2": 0.8237
+   },
+   "pairs": {
+    "lite-ben2": 0.9949
+   }
+  },
+  {
+   "id": "hhkb-pro-jp-kana",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9918,
+    "ben2": 0.9881
+   },
+   "gold512": {
+    "lite": 0.9917,
+    "ben2": 0.9874
+   },
+   "pairs": {
+    "lite-ben2": 0.9958
+   }
+  },
+  {
+   "id": "planck-rev5-sa-keycaps",
+   "fixes": [
+    "polygon:0.068,0.378,0.73,0.378,0.732,0.875,0.07,0.878"
+   ],
+   "gold": {
+    "lite": 0.5954,
+    "ben2": 0.6711
+   },
+   "gold512": {
+    "lite": 0.598,
+    "ben2": 0.6743
+   },
+   "pairs": {
+    "lite-ben2": 0.775
+   }
+  },
+  {
+   "id": "kmac-mini-dsa-red-cream",
+   "fixes": [
+    "polygon:0.027,0.078,0.98,0.072,0.988,0.672,0.029,0.672"
+   ],
+   "gold": {
+    "lite": 0.8915,
+    "ben2": 0.881
+   },
+   "gold512": {
+    "lite": 0.8915,
+    "ben2": 0.8803
+   },
+   "pairs": {
+    "lite-ben2": 0.8038
+   }
+  },
+  {
+   "id": "custom-96-red-case-green",
+   "fixes": [
+    "polygon:0.071,0.532,0.937,0.532,0.973,0.937,0.039,0.947"
+   ],
+   "gold": {
+    "lite": 0.0,
+    "ben2": 0.462
+   },
+   "gold512": {
+    "lite": 0.0,
+    "ben2": 0.4621
+   },
+   "pairs": {
+    "lite-ben2": 0.5116
+   }
+  },
+  {
+   "id": "custom-60-blue-dsa",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9653,
+    "ben2": 0.9174
+   },
+   "gold512": {
+    "lite": 0.9649,
+    "ben2": 0.9183
+   },
+   "pairs": {
+    "lite-ben2": 0.9493
+   }
+  },
+  {
+   "id": "custom-65-red-white",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9981,
+    "ben2": 0.9863
+   },
+   "gold512": {
+    "lite": 0.9981,
+    "ben2": 0.9858
+   },
+   "pairs": {
+    "lite-ben2": 0.9868
+   }
+  },
+  {
+   "id": "custom-65-red-frame-cream",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9671,
+    "ben2": 0.9945
+   },
+   "gold512": {
+    "lite": 0.9676,
+    "ben2": 0.9945
+   },
+   "pairs": {
+    "lite-ben2": 0.9635
+   }
+  },
+  {
+   "id": "custom-60-silver-grey",
+   "fixes": [],
+   "gold": {
+    "lite": 0.996,
+    "ben2": 0.9809
+   },
+   "gold512": {
+    "lite": 0.996,
+    "ben2": 0.9796
+   },
+   "pairs": {
+    "lite-ben2": 0.9825
+   }
+  },
+  {
+   "id": "custom-60-purple-white",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9965,
+    "ben2": 0.9744
+   },
+   "gold512": {
+    "lite": 0.9963,
+    "ben2": 0.9751
+   },
+   "pairs": {
+    "lite-ben2": 0.973
+   }
+  },
+  {
+   "id": "custom-60-white-case",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9951,
+    "ben2": 0.9921
+   },
+   "gold512": {
+    "lite": 0.9957,
+    "ben2": 0.9934
+   },
+   "pairs": {
+    "lite-ben2": 0.9964
+   }
+  },
+  {
+   "id": "custom-100-black-easel",
+   "fixes": [
+    "polygon:0.0354,0.3817,0.9286,0.0993,0.9594,0.4577,0.1474,0.9092"
+   ],
+   "gold": {
+    "lite": 0.8898,
+    "ben2": 0.8919
+   },
+   "gold512": {
+    "lite": 0.8898,
+    "ben2": 0.8919
+   },
+   "pairs": {
+    "lite-ben2": 0.9953
+   }
+  },
+  {
+   "id": "custom-tkl-purple-brass",
+   "fixes": [],
+   "gold": {
+    "lite": 0.998,
+    "ben2": 0.9938
+   },
+   "gold512": {
+    "lite": 0.998,
+    "ben2": 0.993
+   },
+   "pairs": {
+    "lite-ben2": 0.9933
+   }
+  },
+  {
+   "id": "custom-65-dark-grey",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9992,
+    "ben2": 0.9949
+   },
+   "gold512": {
+    "lite": 0.9988,
+    "ben2": 0.9965
+   },
+   "pairs": {
+    "lite-ben2": 0.9948
+   }
+  },
+  {
+   "id": "custom-65-pink-white",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.8276,
+    "ben2": 0.9898
+   },
+   "gold512": {
+    "lite": 0.8279,
+    "ben2": 0.9905
+   },
+   "pairs": {
+    "lite-ben2": 0.8225
+   }
+  },
+  {
+   "id": "custom-tkl-orange-white",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9948,
+    "ben2": 0.7292
+   },
+   "gold512": {
+    "lite": 0.995,
+    "ben2": 0.7299
+   },
+   "pairs": {
+    "lite-ben2": 0.731
+   }
+  },
+  {
+   "id": "custom-65-blue-white",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9958,
+    "ben2": 0.9522
+   },
+   "gold512": {
+    "lite": 0.995,
+    "ben2": 0.9533
+   },
+   "pairs": {
+    "lite-ben2": 0.9523
+   }
+  },
+  {
+   "id": "custom-40-teal-ortholinear",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9851,
+    "ben2": 0.9827
+   },
+   "gold512": {
+    "lite": 0.9847,
+    "ben2": 0.9809
+   },
+   "pairs": {
+    "lite-ben2": 0.9971
+   }
+  },
+  {
+   "id": "custom-65-black-grey",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9984,
+    "ben2": 0.9943
+   },
+   "gold512": {
+    "lite": 0.9992,
+    "ben2": 0.9936
+   },
+   "pairs": {
+    "lite-ben2": 0.994
+   }
+  },
+  {
+   "id": "custom-65-walnut-green",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9958,
+    "ben2": 0.9138
+   },
+   "gold512": {
+    "lite": 0.9963,
+    "ben2": 0.9139
+   },
+   "pairs": {
+    "lite-ben2": 0.9158
+   }
+  },
+  {
+   "id": "hhkb-pro2-dark-desk",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9727,
+    "ben2": 0.966
+   },
+   "gold512": {
+    "lite": 0.9737,
+    "ben2": 0.966
+   },
+   "pairs": {
+    "lite-ben2": 0.9903
+   }
+  },
+  {
+   "id": "hhkb-lite2-mac-white",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9705,
+    "ben2": 0.9648
+   },
+   "gold512": {
+    "lite": 0.971,
+    "ben2": 0.9647
+   },
+   "pairs": {
+    "lite-ben2": 0.9935
+   }
+  },
+  {
+   "id": "hhkb-pro2-wood-desk",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9866,
+    "ben2": 0.937
+   },
+   "gold512": {
+    "lite": 0.9864,
+    "ben2": 0.9367
+   },
+   "pairs": {
+    "lite-ben2": 0.9493
+   }
+  },
+  {
+   "id": "hhkb-pro-white-alphas-black",
+   "fixes": [
+    "keep-box:0,0.2,1,1",
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9736,
+    "ben2": 0.9694
+   },
+   "gold512": {
+    "lite": 0.9743,
+    "ben2": 0.9688
+   },
+   "pairs": {
+    "lite-ben2": 0.9932
+   }
+  },
+  {
+   "id": "leopold-fc500r-cyrillic-iso",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9922
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9931
+   },
+   "pairs": {
+    "lite-ben2": 0.992
+   }
+  },
+  {
+   "id": "razer-arctosa-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9819
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9821
+   },
+   "pairs": {
+    "lite-ben2": 0.9815
+   }
+  },
+  {
+   "id": "razer-ornata-chroma-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9976,
+    "ben2": 0.994
+   },
+   "gold512": {
+    "lite": 0.9975,
+    "ben2": 0.9906
+   },
+   "pairs": {
+    "lite-ben2": 0.992
+   }
+  },
+  {
+   "id": "logitech-g710-plus-desk",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9962
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9963
+   },
+   "pairs": {
+    "lite-ben2": 0.9962
+   }
+  },
+  {
+   "id": "logitech-g-pro-tkl",
+   "fixes": [
+    "keep-box:0.02,0.138,0.985,0.915"
+   ],
+   "gold": {
+    "lite": 0.9929,
+    "ben2": 0.9899
+   },
+   "gold512": {
+    "lite": 0.9938,
+    "ben2": 0.9897
+   },
+   "pairs": {
+    "lite-ben2": 0.9938
+   }
+  },
+  {
+   "id": "logitech-g15-silver",
+   "fixes": [
+    "polygon:0.079,0.261,0.214,0.244,0.386,0.218,0.614,0.218,0.714,0.235,0.921,0.268,0.984,0.845,0.964,0.897,0.714,0.909,0.286,0.909,0.043,0.894,0.018,0.873,0.036,0.711,0.064,0.43"
+   ],
+   "gold": {
+    "lite": 0.9008,
+    "ben2": 0.8912
+   },
+   "gold512": {
+    "lite": 0.899,
+    "ben2": 0.8894
+   },
+   "pairs": {
+    "lite-ben2": 0.9797
+   }
+  },
+  {
+   "id": "logitech-g515-tkl",
+   "fixes": [
+    "keep-box:0.04,0.0,1.0,1.0",
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9229,
+    "ben2": 0.9097
+   },
+   "gold512": {
+    "lite": 0.924,
+    "ben2": 0.9109
+   },
+   "pairs": {
+    "lite-ben2": 0.8692
+   }
+  },
+  {
+   "id": "logitech-mechanical-angled",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9949
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9949
+   },
+   "pairs": {
+    "lite-ben2": 0.9951
+   }
+  },
+  {
+   "id": "thermaltake-meka-g1",
+   "fixes": [
+    "polygon:0.027,0.078,0.978,0.08,0.978,0.895,0.027,0.895"
+   ],
+   "gold": {
+    "lite": 0.8828,
+    "ben2": 0.9579
+   },
+   "gold512": {
+    "lite": 0.8824,
+    "ben2": 0.9551
+   },
+   "pairs": {
+    "lite-ben2": 0.8582
+   }
+  },
+  {
+   "id": "redragon-asura",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9958
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9959
+   },
+   "pairs": {
+    "lite-ben2": 0.9959
+   }
+  },
+  {
+   "id": "acer-6312-tw-white",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9899
+   },
+   "gold512": {
+    "lite": 0.9988,
+    "ben2": 0.9862
+   },
+   "pairs": {
+    "lite-ben2": 0.9901
+   }
+  },
+  {
+   "id": "brazilian-abnt2-black",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9992,
+    "ben2": 0.9946
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9959
+   },
+   "pairs": {
+    "lite-ben2": 0.9946
+   }
+  },
+  {
+   "id": "dell-gyiat101-cream",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9992,
+    "ben2": 0.9957
+   },
+   "gold512": {
+    "lite": 0.9983,
+    "ben2": 0.9954
+   },
+   "pairs": {
+    "lite-ben2": 0.9956
+   }
+  },
+  {
+   "id": "dell-kb522-wrist-rest",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9984,
+    "ben2": 0.9954
+   },
+   "gold512": {
+    "lite": 0.9986,
+    "ben2": 0.9956
+   },
+   "pairs": {
+    "lite-ben2": 0.9945
+   }
+  },
+  {
+   "id": "dell-kb522-russian",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9997,
+    "ben2": 0.9963
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.997
+   },
+   "pairs": {
+    "lite-ben2": 0.9963
+   }
+  },
+  {
+   "id": "dell-l100-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9951
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9953
+   },
+   "pairs": {
+    "lite-ben2": 0.9955
+   }
+  },
+  {
+   "id": "dell-rt7d50-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9955
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9955
+   },
+   "pairs": {
+    "lite-ben2": 0.9961
+   }
+  },
+  {
+   "id": "dell-sk-8115",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9959
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9948
+   },
+   "pairs": {
+    "lite-ben2": 0.9961
+   }
+  },
+  {
+   "id": "silitek-kb216t-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9989,
+    "ben2": 0.9945
+   },
+   "gold512": {
+    "lite": 0.9988,
+    "ben2": 0.9931
+   },
+   "pairs": {
+    "lite-ben2": 0.9941
+   }
+  },
+  {
+   "id": "fujitsu-siemens-kbpc-s2-d",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9905
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9904
+   },
+   "pairs": {
+    "lite-ben2": 0.9906
+   }
+  },
+  {
+   "id": "hp-slim-wireless-white",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9918
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9919
+   },
+   "pairs": {
+    "lite-ben2": 0.9919
+   }
+  },
+  {
+   "id": "hp-2623a-terminal",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9984,
+    "ben2": 0.9927
+   },
+   "gold512": {
+    "lite": 0.9985,
+    "ben2": 0.9929
+   },
+   "pairs": {
+    "lite-ben2": 0.9925
+   }
+  },
+  {
+   "id": "lenovo-usb-white-bg",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9938
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9939
+   },
+   "pairs": {
+    "lite-ben2": 0.9943
+   }
+  },
+  {
+   "id": "lenovo-usb-wood",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9971
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9974
+   },
+   "pairs": {
+    "lite-ben2": 0.9972
+   }
+  },
+  {
+   "id": "lenovo-510-wireless",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9989,
+    "ben2": 0.9942
+   },
+   "gold512": {
+    "lite": 0.9992,
+    "ben2": 0.9937
+   },
+   "pairs": {
+    "lite-ben2": 0.9939
+   }
+  },
+  {
+   "id": "ibm-model-m2-swedish-finnish",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9939
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9952
+   },
+   "pairs": {
+    "lite-ben2": 0.9937
+   }
+  },
+  {
+   "id": "silver-multimedia-danish",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9934
+   },
+   "gold512": {
+    "lite": 0.9993,
+    "ben2": 0.9927
+   },
+   "pairs": {
+    "lite-ben2": 0.9935
+   }
+  },
+  {
+   "id": "apple-wireless-swedish-white",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9888,
+    "ben2": 0.948
+   },
+   "gold512": {
+    "lite": 0.9889,
+    "ben2": 0.9482
+   },
+   "pairs": {
+    "lite-ben2": 0.9576
+   }
+  },
+  {
+   "id": "corsair-vengeance-k65-desk",
+   "fixes": [
+    "keep-box:0.0,0.47,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.8776,
+    "ben2": 0.8763
+   },
+   "gold512": {
+    "lite": 0.8771,
+    "ben2": 0.8748
+   },
+   "pairs": {
+    "lite-ben2": 0.995
+   }
+  },
+  {
+   "id": "logitech-g810-white-bg",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9941
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9938
+   },
+   "pairs": {
+    "lite-ben2": 0.9941
+   }
+  },
+  {
+   "id": "logitech-g910-white-bg",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9979,
+    "ben2": 0.9973
+   },
+   "gold512": {
+    "lite": 0.9975,
+    "ben2": 0.9974
+   },
+   "pairs": {
+    "lite-ben2": 0.9961
+   }
+  },
+  {
+   "id": "steelseries-6gv2-wood",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9987,
+    "ben2": 0.9976
+   },
+   "gold512": {
+    "lite": 0.9985,
+    "ben2": 0.9975
+   },
+   "pairs": {
+    "lite-ben2": 0.9977
+   }
+  },
+  {
+   "id": "cm-storm-novatouch-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9949
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9943
+   },
+   "pairs": {
+    "lite-ben2": 0.995
+   }
+  },
+  {
+   "id": "cm-storm-quickfire-xt-floor",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.992
+   },
+   "gold512": {
+    "lite": 0.9991,
+    "ben2": 0.9889
+   },
+   "pairs": {
+    "lite-ben2": 0.9915
+   }
+  },
+  {
+   "id": "cooler-master-mech-expo",
+   "fixes": [
+    "polygon:0.063,0.489,0.115,0.394,0.292,0.363,0.6875,0.379,0.754,0.41,0.775,0.536,0.783,0.631,0.521,0.662,0.104,0.615"
+   ],
+   "gold": {
+    "lite": 0.696,
+    "ben2": 0.6378
+   },
+   "gold512": {
+    "lite": 0.6973,
+    "ben2": 0.6385
+   },
+   "pairs": {
+    "lite-ben2": 0.8955
+   }
+  },
+  {
+   "id": "roccat-ryos-mk-pro-film",
+   "fixes": [
+    "keep-box:0.0,0.335,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9331,
+    "ben2": 0.9257
+   },
+   "gold512": {
+    "lite": 0.9338,
+    "ben2": 0.9266
+   },
+   "pairs": {
+    "lite-ben2": 0.9899
+   }
+  },
+  {
+   "id": "logitech-g613-wood",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9981,
+    "ben2": 0.9908
+   },
+   "gold512": {
+    "lite": 0.9973,
+    "ben2": 0.9895
+   },
+   "pairs": {
+    "lite-ben2": 0.9923
+   }
+  },
+  {
+   "id": "ducky-dk1087-nordic",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9983,
+    "ben2": 0.9712
+   },
+   "gold512": {
+    "lite": 0.9981,
+    "ben2": 0.9731
+   },
+   "pairs": {
+    "lite-ben2": 0.9703
+   }
+  },
+  {
+   "id": "logitech-g110-in-box",
+   "fixes": [
+    "keep-box:0.0,0.33,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9496,
+    "ben2": 0.8123
+   },
+   "gold512": {
+    "lite": 0.9482,
+    "ben2": 0.8112
+   },
+   "pairs": {
+    "lite-ben2": 0.8306
+   }
+  },
+  {
+   "id": "ozone-strike-pro-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9989,
+    "ben2": 0.9881
+   },
+   "gold512": {
+    "lite": 0.9985,
+    "ben2": 0.9866
+   },
+   "pairs": {
+    "lite-ben2": 0.989
+   }
+  },
+  {
+   "id": "ozone-strike-pro-orange-lit",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9981,
+    "ben2": 0.9867
+   },
+   "gold512": {
+    "lite": 0.9976,
+    "ben2": 0.9853
+   },
+   "pairs": {
+    "lite-ben2": 0.9871
+   }
+  },
+  {
+   "id": "cm-storm-quickfire-rapid-yellow-angled",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9958,
+    "ben2": 0.9656
+   },
+   "gold512": {
+    "lite": 0.9959,
+    "ben2": 0.9654
+   },
+   "pairs": {
+    "lite-ben2": 0.9626
+   }
+  },
+  {
+   "id": "cm-storm-quickfire-rapid-yellow-front",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9286,
+    "ben2": 0.9372
+   },
+   "gold512": {
+    "lite": 0.9277,
+    "ben2": 0.9375
+   },
+   "pairs": {
+    "lite-ben2": 0.9587
+   }
+  },
+  {
+   "id": "ducky-9087-white-keys-desk",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9992,
+    "ben2": 0.9966
+   },
+   "gold512": {
+    "lite": 0.9993,
+    "ben2": 0.9967
+   },
+   "pairs": {
+    "lite-ben2": 0.9971
+   }
+  },
+  {
+   "id": "logitech-g710-plus-white-bg",
+   "fixes": [
+    "keep-box:0.0,0.185,1.0,0.555"
+   ],
+   "gold": {
+    "lite": 0.6563,
+    "ben2": 0.57
+   },
+   "gold512": {
+    "lite": 0.6574,
+    "ben2": 0.5715
+   },
+   "pairs": {
+    "lite-ben2": 0.8512
+   }
+  },
+  {
+   "id": "lenovo-g500s-keyboard-t6e1-ge-9666",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9964
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9963
+   },
+   "pairs": {
+    "lite-ben2": 0.9963
+   }
+  },
+  {
+   "id": "lenovo-n20-chrome-keyboard-gs2-0-ge-49752",
+   "fixes": [],
+   "gold": {
+    "lite": 0.999,
+    "ben2": 0.9961
+   },
+   "gold512": {
+    "lite": 0.9986,
+    "ben2": 0.9946
+   },
+   "pairs": {
+    "lite-ben2": 0.9969
+   }
+  },
+  {
+   "id": "thinkpad-2009-usb-keyboard",
+   "fixes": [
+    "polygon:0.030,0.075,0.060,0.058,0.500,0.053,0.940,0.068,0.957,0.095,0.957,0.915,0.940,0.938,0.060,0.938,0.030,0.918"
+   ],
+   "gold": {
+    "lite": 0.7838,
+    "ben2": 0.974
+   },
+   "gold512": {
+    "lite": 0.7844,
+    "ben2": 0.9747
+   },
+   "pairs": {
+    "lite-ben2": 0.8019
+   }
+  },
+  {
+   "id": "thinkpad-trackpoint-keyboard-ii",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9933
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9935
+   },
+   "pairs": {
+    "lite-ben2": 0.9935
+   }
+  },
+  {
+   "id": "thinkpad-usb-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9993,
+    "ben2": 0.9962
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9962
+   },
+   "pairs": {
+    "lite-ben2": 0.9965
+   }
+  },
+  {
+   "id": "logitech-bluetooth-illuminated-wireless-keyboa",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9939
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.994
+   },
+   "pairs": {
+    "lite-ben2": 0.9943
+   }
+  },
+  {
+   "id": "logitech-mk320-computer-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9959
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9959
+   },
+   "pairs": {
+    "lite-ben2": 0.9962
+   }
+  },
+  {
+   "id": "twn-logitech-wireless-keyboard-k520r-20150621",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9989,
+    "ben2": 0.9908
+   },
+   "gold512": {
+    "lite": 0.999,
+    "ben2": 0.9907
+   },
+   "pairs": {
+    "lite-ben2": 0.9907
+   }
+  },
+  {
+   "id": "logitech-k120-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9993,
+    "ben2": 0.996
+   },
+   "gold512": {
+    "lite": 0.9991,
+    "ben2": 0.9957
+   },
+   "pairs": {
+    "lite-ben2": 0.9957
+   }
+  },
+  {
+   "id": "logitech-k270-computer-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9993,
+    "ben2": 0.9948
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9955
+   },
+   "pairs": {
+    "lite-ben2": 0.9954
+   }
+  },
+  {
+   "id": "logitech-y-rj20-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9926
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9925
+   },
+   "pairs": {
+    "lite-ben2": 0.9929
+   }
+  },
+  {
+   "id": "logitec-logitech-k480-bluetooth-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.998
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9973
+   },
+   "pairs": {
+    "lite-ben2": 0.9981
+   }
+  },
+  {
+   "id": "logitech-k400-plus-computer-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9944
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9947
+   },
+   "pairs": {
+    "lite-ben2": 0.9944
+   }
+  },
+  {
+   "id": "logitech-mx-3200-cordless-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9997,
+    "ben2": 0.9964
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9965
+   },
+   "pairs": {
+    "lite-ben2": 0.9966
+   }
+  },
+  {
+   "id": "ms-digital-media-pro-keyboard-model-1031",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9991,
+    "ben2": 0.9941
+   },
+   "gold512": {
+    "lite": 0.9991,
+    "ben2": 0.9942
+   },
+   "pairs": {
+    "lite-ben2": 0.9948
+   }
+  },
+  {
+   "id": "microsoft-arc-wireless-computer-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9812
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9814
+   },
+   "pairs": {
+    "lite-ben2": 0.9813
+   }
+  },
+  {
+   "id": "microsoft-universal-foldable-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9997,
+    "ben2": 0.9957
+   },
+   "gold512": {
+    "lite": 0.9998,
+    "ben2": 0.9952
+   },
+   "pairs": {
+    "lite-ben2": 0.9957
+   }
+  },
+  {
+   "id": "microsoft-wired-keyboard-200-5454",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9986,
+    "ben2": 0.9926
+   },
+   "gold512": {
+    "lite": 0.9982,
+    "ben2": 0.9925
+   },
+   "pairs": {
+    "lite-ben2": 0.9932
+   }
+  },
+  {
+   "id": "nec-a-vx-n8606-06-front",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9959
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9952
+   },
+   "pairs": {
+    "lite-ben2": 0.9961
+   }
+  },
+  {
+   "id": "nec-apc-h412-front-view",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9993,
+    "ben2": 0.992
+   },
+   "gold512": {
+    "lite": 0.9993,
+    "ben2": 0.9917
+   },
+   "pairs": {
+    "lite-ben2": 0.9923
+   }
+  },
+  {
+   "id": "nec-pc-8801mkii-front",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9997,
+    "ben2": 0.9956
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9957
+   },
+   "pairs": {
+    "lite-ben2": 0.9958
+   }
+  },
+  {
+   "id": "next-adb-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9991,
+    "ben2": 0.995
+   },
+   "gold512": {
+    "lite": 0.9993,
+    "ben2": 0.9952
+   },
+   "pairs": {
+    "lite-ben2": 0.9953
+   }
+  },
+  {
+   "id": "ank-27-102-n-keyboard-front-olivetti",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9959
+   },
+   "gold512": {
+    "lite": 0.9993,
+    "ben2": 0.9971
+   },
+   "pairs": {
+    "lite-ben2": 0.9959
+   }
+  },
+  {
+   "id": "olivetti-ank-2463-front",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9991,
+    "ben2": 0.9959
+   },
+   "gold512": {
+    "lite": 0.9987,
+    "ben2": 0.993
+   },
+   "pairs": {
+    "lite-ben2": 0.9958
+   }
+  },
+  {
+   "id": "olivetti-ank-25-101-front",
+   "fixes": [],
+   "gold": {
+    "lite": 0.998,
+    "ben2": 0.9932
+   },
+   "gold512": {
+    "lite": 0.9976,
+    "ben2": 0.9927
+   },
+   "pairs": {
+    "lite-ben2": 0.9941
+   }
+  },
+  {
+   "id": "siemens-tabs1200-front",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9998,
+    "ben2": 0.9981
+   },
+   "gold512": {
+    "lite": 0.9998,
+    "ben2": 0.9977
+   },
+   "pairs": {
+    "lite-ben2": 0.9981
+   }
+  },
+  {
+   "id": "5140-focus-front",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9963
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9988
+   },
+   "pairs": {
+    "lite-ben2": 0.9965
+   }
+  },
+  {
+   "id": "zenith-zfa-161-416-keyboard-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9929
+   },
+   "gold512": {
+    "lite": 0.9998,
+    "ben2": 0.9918
+   },
+   "pairs": {
+    "lite-ben2": 0.9933
+   }
+  },
+  {
+   "id": "keyboard-german-layout-lenovo-thinkpad-cs12bl",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9997,
+    "ben2": 0.9961
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9969
+   },
+   "pairs": {
+    "lite-ben2": 0.9963
+   }
+  },
+  {
+   "id": "keyboard-cherry-stream-wireless-german-layout",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9993,
+    "ben2": 0.9963
+   },
+   "gold512": {
+    "lite": 0.9987,
+    "ben2": 0.9953
+   },
+   "pairs": {
+    "lite-ben2": 0.9964
+   }
+  },
+  {
+   "id": "cherry-keyboard-g83-6105rlnde-german-layout-59",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9954
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9953
+   },
+   "pairs": {
+    "lite-ben2": 0.9954
+   }
+  },
+  {
+   "id": "cherry-kfn3-8358-keyboard-top",
+   "fixes": [
+    "keep-box:0.0,0.25,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9756,
+    "ben2": 0.9742
+   },
+   "gold512": {
+    "lite": 0.9756,
+    "ben2": 0.974
+   },
+   "pairs": {
+    "lite-ben2": 0.9925
+   }
+  },
+  {
+   "id": "gravograph-g80-0832h-04-keyboard-front",
+   "fixes": [
+    "keep-box:0.0,0.245,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9554,
+    "ben2": 0.9833
+   },
+   "gold512": {
+    "lite": 0.9555,
+    "ben2": 0.9844
+   },
+   "pairs": {
+    "lite-ben2": 0.9656
+   }
+  },
+  {
+   "id": "chicony-keyboard-1",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9939,
+    "ben2": 0.8633
+   },
+   "gold512": {
+    "lite": 0.9941,
+    "ben2": 0.8633
+   },
+   "pairs": {
+    "lite-ben2": 0.8592
+   }
+  },
+  {
+   "id": "mitsumi-kpq-e99zc-12-uk-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.997
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9957
+   },
+   "pairs": {
+    "lite-ben2": 0.997
+   }
+  },
+  {
+   "id": "nmb-hi-tek-111942-rev-a-front-view",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9585,
+    "ben2": 0.954
+   },
+   "gold512": {
+    "lite": 0.9569,
+    "ben2": 0.9537
+   },
+   "pairs": {
+    "lite-ben2": 0.9801
+   }
+  },
+  {
+   "id": "sweex-computer-keyboard-winschoten-2023-01",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9993,
+    "ben2": 0.9941
+   },
+   "gold512": {
+    "lite": 0.9992,
+    "ben2": 0.9938
+   },
+   "pairs": {
+    "lite-ben2": 0.9939
+   }
+  },
+  {
+   "id": "ibm-1389262-keyboard",
+   "fixes": [
+    "keep-box:0.0,0.32,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9685,
+    "ben2": 0.9654
+   },
+   "gold512": {
+    "lite": 0.9681,
+    "ben2": 0.9646
+   },
+   "pairs": {
+    "lite-ben2": 0.9945
+   }
+  },
+  {
+   "id": "ibm-6019284-kishsaver-front",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9973
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9978
+   },
+   "pairs": {
+    "lite-ben2": 0.9975
+   }
+  },
+  {
+   "id": "ibm-ultranav-usb-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9976
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9976
+   },
+   "pairs": {
+    "lite-ben2": 0.9976
+   }
+  },
+  {
+   "id": "ibm-6052101-keyboard-front",
+   "fixes": [
+    "keep-box:0.0,0.32,1.0,1.0",
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9456,
+    "ben2": 0.6474
+   },
+   "gold512": {
+    "lite": 0.9452,
+    "ben2": 0.648
+   },
+   "pairs": {
+    "lite-ben2": 0.6312
+   }
+  },
+  {
+   "id": "ibm-3277-typewriter-keyboard-keyboard-top",
+   "fixes": [
+    "keep-box:0.0,0.14,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9987,
+    "ben2": 0.9936
+   },
+   "gold512": {
+    "lite": 0.9991,
+    "ben2": 0.9962
+   },
+   "pairs": {
+    "lite-ben2": 0.9944
+   }
+  },
+  {
+   "id": "ibm-6247440-keyboard-front",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.996
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9961
+   },
+   "pairs": {
+    "lite-ben2": 0.9962
+   }
+  },
+  {
+   "id": "ibm-73x3832-unsaver-keyboard-front",
+   "fixes": [
+    "keep-box:0.08,0.225,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9357,
+    "ben2": 0.9953
+   },
+   "gold512": {
+    "lite": 0.9359,
+    "ben2": 0.9956
+   },
+   "pairs": {
+    "lite-ben2": 0.9337
+   }
+  },
+  {
+   "id": "ibm-industrial-xt-oak-keyboard-top",
+   "fixes": [
+    "keep-box:0.0,0.285,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9487,
+    "ben2": 0.9404
+   },
+   "gold512": {
+    "lite": 0.949,
+    "ben2": 0.9411
+   },
+   "pairs": {
+    "lite-ben2": 0.9859
+   }
+  },
+  {
+   "id": "ibm-model-f-122-key-keyboard",
+   "fixes": [
+    "keep-box:0.0,0.17,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9664,
+    "ben2": 0.9857
+   },
+   "gold512": {
+    "lite": 0.9662,
+    "ben2": 0.9861
+   },
+   "pairs": {
+    "lite-ben2": 0.9679
+   }
+  },
+  {
+   "id": "blake-patterson-ibm-model-m-keyboard-space-sav",
+   "fixes": [
+    "keep-box:0.0,0.265,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9882,
+    "ben2": 0.9824
+   },
+   "gold512": {
+    "lite": 0.9881,
+    "ben2": 0.9829
+   },
+   "pairs": {
+    "lite-ben2": 0.9899
+   }
+  },
+  {
+   "id": "ibm-model-f-xt-keyboard-german-qwertz-layout-u",
+   "fixes": [
+    "keep-box:0.0,0.27,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9992,
+    "ben2": 0.9777
+   },
+   "gold512": {
+    "lite": 0.9988,
+    "ben2": 0.9787
+   },
+   "pairs": {
+    "lite-ben2": 0.978
+   }
+  },
+  {
+   "id": "ibm-pc-model-f-type-1-top",
+   "fixes": [
+    "keep-box:0.0,0.3,1.0,0.86"
+   ],
+   "gold": {
+    "lite": 0.9232,
+    "ben2": 0.9293
+   },
+   "gold512": {
+    "lite": 0.9249,
+    "ben2": 0.9317
+   },
+   "pairs": {
+    "lite-ben2": 0.9877
+   }
+  },
+  {
+   "id": "ibm-industrial-model-m-space-saving-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9997,
+    "ben2": 0.9959
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9959
+   },
+   "pairs": {
+    "lite-ben2": 0.9959
+   }
+  },
+  {
+   "id": "ibm-model-m-1395622-keyboard",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.78,
+    "ben2": 0.9039
+   },
+   "gold512": {
+    "lite": 0.7802,
+    "ben2": 0.9031
+   },
+   "pairs": {
+    "lite-ben2": 0.7069
+   }
+  },
+  {
+   "id": "ibm-model-m-spanish-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.993
+   },
+   "gold512": {
+    "lite": 0.9999,
+    "ben2": 0.9942
+   },
+   "pairs": {
+    "lite-ben2": 0.9932
+   }
+  },
+  {
+   "id": "ibm-model-m-keyboard-us-layout-with-101-keys",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9683,
+    "ben2": 0.8135
+   },
+   "gold512": {
+    "lite": 0.9686,
+    "ben2": 0.8138
+   },
+   "pairs": {
+    "lite-ben2": 0.8171
+   }
+  },
+  {
+   "id": "zenith-turbosport-386-keyboard-top",
+   "fixes": [
+    "keep-box:0.0,0.27,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.831,
+    "ben2": 0.8306
+   },
+   "gold512": {
+    "lite": 0.8303,
+    "ben2": 0.8301
+   },
+   "pairs": {
+    "lite-ben2": 0.9956
+   }
+  },
+  {
+   "id": "commodore-cdtv-keyboard-top",
+   "fixes": [
+    "keep-box:0.0,0.375,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.974,
+    "ben2": 0.9918
+   },
+   "gold512": {
+    "lite": 0.9743,
+    "ben2": 0.9913
+   },
+   "pairs": {
+    "lite-ben2": 0.9756
+   }
+  },
+  {
+   "id": "commodore-sx-64-keyboard-top-cover-removed",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9885
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.989
+   },
+   "pairs": {
+    "lite-ben2": 0.9885
+   }
+  },
+  {
+   "id": "amiga-1000-mitsumi-keyboard-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9993,
+    "ben2": 0.9963
+   },
+   "gold512": {
+    "lite": 0.9988,
+    "ben2": 0.9948
+   },
+   "pairs": {
+    "lite-ben2": 0.9966
+   }
+  },
+  {
+   "id": "die-regeln-brechen-004-2022-12-15",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9992,
+    "ben2": 0.9927
+   },
+   "gold512": {
+    "lite": 0.9992,
+    "ben2": 0.9921
+   },
+   "pairs": {
+    "lite-ben2": 0.9928
+   }
+  },
+  {
+   "id": "lenovocanfrenc44501",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9957
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.996
+   },
+   "pairs": {
+    "lite-ben2": 0.9959
+   }
+  },
+  {
+   "id": "logitech-k260-0006",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9988,
+    "ben2": 0.9956
+   },
+   "gold512": {
+    "lite": 0.999,
+    "ben2": 0.9927
+   },
+   "pairs": {
+    "lite-ben2": 0.9961
+   }
+  },
+  {
+   "id": "logitech-k270-48918",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9993,
+    "ben2": 0.9956
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9952
+   },
+   "pairs": {
+    "lite-ben2": 0.9959
+   }
+  },
+  {
+   "id": "logitech-k750-3466",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9969
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9974
+   },
+   "pairs": {
+    "lite-ben2": 0.9968
+   }
+  },
+  {
+   "id": "logitech-k760-3471",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9973
+   },
+   "gold512": {
+    "lite": 0.9988,
+    "ben2": 0.998
+   },
+   "pairs": {
+    "lite-ben2": 0.9972
+   }
+  },
+  {
+   "id": "cherry-g84-4400ppagb-01",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9993,
+    "ben2": 0.994
+   },
+   "gold512": {
+    "lite": 0.9992,
+    "ben2": 0.9941
+   },
+   "pairs": {
+    "lite-ben2": 0.9943
+   }
+  },
+  {
+   "id": "cherry-jk-0210de-49763",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9983,
+    "ben2": 0.9907
+   },
+   "gold512": {
+    "lite": 0.9986,
+    "ben2": 0.989
+   },
+   "pairs": {
+    "lite-ben2": 0.9891
+   }
+  },
+  {
+   "id": "cherry-kc-1000-2490",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9989,
+    "ben2": 0.9973
+   },
+   "gold512": {
+    "lite": 0.9976,
+    "ben2": 0.9957
+   },
+   "pairs": {
+    "lite-ben2": 0.9981
+   }
+  },
+  {
+   "id": "cherry-mx-3850-usb-3028",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9906
+   },
+   "gold512": {
+    "lite": 0.9999,
+    "ben2": 0.9903
+   },
+   "pairs": {
+    "lite-ben2": 0.9906
+   }
+  },
+  {
+   "id": "kbd-ibmjp",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.996
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9967
+   },
+   "pairs": {
+    "lite-ben2": 0.9961
+   }
+  },
+  {
+   "id": "turkish-q-computer-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9997,
+    "ben2": 0.9968
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9976
+   },
+   "pairs": {
+    "lite-ben2": 0.9968
+   }
+  },
+  {
+   "id": "perixx-periboard-106m",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9997,
+    "ben2": 0.9963
+   },
+   "gold512": {
+    "lite": 0.9998,
+    "ben2": 0.996
+   },
+   "pairs": {
+    "lite-ben2": 0.9962
+   }
+  },
+  {
+   "id": "tastatur-aufrollbar",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9955
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9965
+   },
+   "pairs": {
+    "lite-ben2": 0.9953
+   }
+  },
+  {
+   "id": "kye-systems-genius-kb-06xe-0534",
+   "fixes": [
+    "keep-box:0.0,0.43,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9048,
+    "ben2": 0.9227
+   },
+   "gold512": {
+    "lite": 0.9081,
+    "ben2": 0.926
+   },
+   "pairs": {
+    "lite-ben2": 0.9779
+   }
+  },
+  {
+   "id": "sun-type-7-arabic",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9969
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9973
+   },
+   "pairs": {
+    "lite-ben2": 0.9969
+   }
+  },
+  {
+   "id": "fujitsu-component-limited-fkb7628-801",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9969
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9972
+   },
+   "pairs": {
+    "lite-ben2": 0.9971
+   }
+  },
+  {
+   "id": "klawiatura-maszynistki",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.995
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9959
+   },
+   "pairs": {
+    "lite-ben2": 0.9952
+   }
+  },
+  {
+   "id": "fujitsu-siemens-kbpc-p2-start-d-s26381-k240-v9",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9997,
+    "ben2": 0.995
+   },
+   "gold512": {
+    "lite": 0.9998,
+    "ben2": 0.9951
+   },
+   "pairs": {
+    "lite-ben2": 0.9952
+   }
+  },
+  {
+   "id": "hama-k210-4462",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9976
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9977
+   },
+   "pairs": {
+    "lite-ben2": 0.9976
+   }
+  },
+  {
+   "id": "hama-sl570-6215",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9643,
+    "ben2": 0.9627
+   },
+   "gold512": {
+    "lite": 0.9644,
+    "ben2": 0.9629
+   },
+   "pairs": {
+    "lite-ben2": 0.9951
+   }
+  },
+  {
+   "id": "amiga-2000-keyboard",
+   "fixes": [
+    "keep-box:0.0,0.215,1.0,0.64"
+   ],
+   "gold": {
+    "lite": 0.6758,
+    "ben2": 0.7028
+   },
+   "gold512": {
+    "lite": 0.6788,
+    "ben2": 0.7059
+   },
+   "pairs": {
+    "lite-ben2": 0.9517
+   }
+  },
+  {
+   "id": "dec-vt100-keyboard-top",
+   "fixes": [
+    "keep-box:0.0,0.335,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9242,
+    "ben2": 0.9236
+   },
+   "gold512": {
+    "lite": 0.9241,
+    "ben2": 0.9243
+   },
+   "pairs": {
+    "lite-ben2": 0.9936
+   }
+  },
+  {
+   "id": "hama-keyboard-rossano-0053",
+   "fixes": [
+    "keep-box:0.0,0.465,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9767,
+    "ben2": 0.9766
+   },
+   "gold512": {
+    "lite": 0.9772,
+    "ben2": 0.9778
+   },
+   "pairs": {
+    "lite-ben2": 0.9967
+   }
+  },
+  {
+   "id": "klawiatura-polski-214",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9909
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9915
+   },
+   "pairs": {
+    "lite-ben2": 0.9909
+   }
+  },
+  {
+   "id": "c64-brown-desk",
+   "fixes": [
+    "polygon:0.139,0.206,0.881,0.202,0.910,0.355,0.979,0.753,0.949,0.792,0.090,0.835,0.109,0.408"
+   ],
+   "gold": {
+    "lite": 0.9617,
+    "ben2": 0.8812
+   },
+   "gold512": {
+    "lite": 0.962,
+    "ben2": 0.8813
+   },
+   "pairs": {
+    "lite-ben2": 0.8997
+   }
+  },
+  {
+   "id": "c64-vintage-pink-wall",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9992,
+    "ben2": 0.9818
+   },
+   "gold512": {
+    "lite": 0.9992,
+    "ben2": 0.9819
+   },
+   "pairs": {
+    "lite-ben2": 0.9824
+   }
+  },
+  {
+   "id": "c64-on-carpet",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9959
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9958
+   },
+   "pairs": {
+    "lite-ben2": 0.9957
+   }
+  },
+  {
+   "id": "c64-grey-whole",
+   "fixes": [
+    "keep-box:0.0,0.185,0.985,1.0",
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9599,
+    "ben2": 0.9572
+   },
+   "gold512": {
+    "lite": 0.9593,
+    "ben2": 0.9579
+   },
+   "pairs": {
+    "lite-ben2": 0.9952
+   }
+  },
+  {
+   "id": "atari-st-book-open",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9939,
+    "ben2": 0.9923
+   },
+   "gold512": {
+    "lite": 0.9942,
+    "ben2": 0.9929
+   },
+   "pairs": {
+    "lite-ben2": 0.9978
+   }
+  },
+  {
+   "id": "sun-type-5-on-pc",
+   "fixes": [
+    "keep-box:0.0,0.265,1.0,0.685",
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.7008,
+    "ben2": 0.7021
+   },
+   "gold512": {
+    "lite": 0.702,
+    "ben2": 0.7035
+   },
+   "pairs": {
+    "lite-ben2": 0.9927
+   }
+  },
+  {
+   "id": "ibm-model-m-space-saving-blue",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.7968,
+    "ben2": 0.8207
+   },
+   "gold512": {
+    "lite": 0.7997,
+    "ben2": 0.8228
+   },
+   "pairs": {
+    "lite-ben2": 0.656
+   }
+  },
+  {
+   "id": "ibm-model-m-1391401-wood",
+   "fixes": [
+    "keep-box:0.0,0.29,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9278,
+    "ben2": 0.9274
+   },
+   "gold512": {
+    "lite": 0.9277,
+    "ben2": 0.9275
+   },
+   "pairs": {
+    "lite-ben2": 0.995
+   }
+  },
+  {
+   "id": "acrobat-486c-keyboard-german",
+   "fixes": [
+    "keep-box:0.0,0.165,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9867,
+    "ben2": 0.9839
+   },
+   "gold512": {
+    "lite": 0.9873,
+    "ben2": 0.9837
+   },
+   "pairs": {
+    "lite-ben2": 0.9955
+   }
+  },
+  {
+   "id": "atreus-and-anne-pro-2",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9915
+   },
+   "gold512": {
+    "lite": 0.9993,
+    "ben2": 0.9912
+   },
+   "pairs": {
+    "lite-ben2": 0.9919
+   }
+  },
+  {
+   "id": "atreus-42-bamboo",
+   "fixes": [
+    "polygon:0.125,0.345,0.15,0.33,0.46,0.41,0.85,0.35,0.87,0.365,0.935,0.81,0.92,0.84,0.47,0.87,0.06,0.72,0.05,0.69"
+   ],
+   "gold": {
+    "lite": 0.8102,
+    "ben2": 0.9278
+   },
+   "gold512": {
+    "lite": 0.8105,
+    "ben2": 0.9279
+   },
+   "pairs": {
+    "lite-ben2": 0.7749
+   }
+  },
+  {
+   "id": "prime-e-ergo",
+   "fixes": [
+    "polygon:0.075,0.12,0.90,0.12,0.94,0.18,0.955,0.78,0.925,0.855,0.09,0.855,0.045,0.79,0.07,0.15"
+   ],
+   "gold": {
+    "lite": 0.6206,
+    "ben2": 0.9542
+   },
+   "gold512": {
+    "lite": 0.6203,
+    "ben2": 0.9545
+   },
+   "pairs": {
+    "lite-ben2": 0.6498
+   }
+  },
+  {
+   "id": "carry-i-pair",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9959
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9957
+   },
+   "pairs": {
+    "lite-ben2": 0.996
+   }
+  },
+  {
+   "id": "intel-ipds",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9633,
+    "ben2": 0.9592
+   },
+   "gold512": {
+    "lite": 0.9633,
+    "ben2": 0.9594
+   },
+   "pairs": {
+    "lite-ben2": 0.9944
+   }
+  },
+  {
+   "id": "juki-datum",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9951
+   },
+   "gold512": {
+    "lite": 0.9992,
+    "ben2": 0.9955
+   },
+   "pairs": {
+    "lite-ben2": 0.9955
+   }
+  },
+  {
+   "id": "gen2-at",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9961
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9961
+   },
+   "pairs": {
+    "lite-ben2": 0.9963
+   }
+  },
+  {
+   "id": "macbook-pro-thai",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.82,
+    "ben2": 0.9566
+   },
+   "gold512": {
+    "lite": 0.8194,
+    "ben2": 0.9564
+   },
+   "pairs": {
+    "lite-ben2": 0.8395
+   }
+  },
+  {
+   "id": "ok101-cyrillic-box",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9984,
+    "ben2": 0.9902
+   },
+   "gold512": {
+    "lite": 0.9984,
+    "ben2": 0.9907
+   },
+   "pairs": {
+    "lite-ben2": 0.9891
+   }
+  },
+  {
+   "id": "qtronix-trackball",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9948,
+    "ben2": 0.9884
+   },
+   "gold512": {
+    "lite": 0.9946,
+    "ben2": 0.9888
+   },
+   "pairs": {
+    "lite-ben2": 0.9935
+   }
+  },
+  {
+   "id": "rk68-low-angle",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9977,
+    "ben2": 0.9872
+   },
+   "gold512": {
+    "lite": 0.9977,
+    "ben2": 0.9871
+   },
+   "pairs": {
+    "lite-ben2": 0.9893
+   }
+  },
+  {
+   "id": "sun-type7-and-type5",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9949,
+    "ben2": 0.9824
+   },
+   "gold512": {
+    "lite": 0.9949,
+    "ben2": 0.9818
+   },
+   "pairs": {
+    "lite-ben2": 0.9863
+   }
+  },
+  {
+   "id": "unitek-k260",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9762,
+    "ben2": 0.9756
+   },
+   "gold512": {
+    "lite": 0.9768,
+    "ben2": 0.9761
+   },
+   "pairs": {
+    "lite-ben2": 0.9976
+   }
+  },
+  {
+   "id": "vds-kb620jv",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9749,
+    "ben2": 0.9727
+   },
+   "gold512": {
+    "lite": 0.9748,
+    "ben2": 0.9729
+   },
+   "pairs": {
+    "lite-ben2": 0.9973
+   }
+  },
+  {
+   "id": "apple-adjustable-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9891
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9893
+   },
+   "pairs": {
+    "lite-ben2": 0.9893
+   }
+  },
+  {
+   "id": "apple-keyboards-two-generations",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9955
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9953
+   },
+   "pairs": {
+    "lite-ben2": 0.9956
+   }
+  },
+  {
+   "id": "lisa-2-museum",
+   "fixes": [
+    "polygon:0.239,0.457,0.75,0.459,0.77,0.535,0.77,0.562,0.221,0.583,0.221,0.50"
+   ],
+   "gold": {
+    "lite": 0.2139,
+    "ben2": 0.2153
+   },
+   "gold512": {
+    "lite": 0.2132,
+    "ben2": 0.2147
+   },
+   "pairs": {
+    "lite-ben2": 0.9772
+   }
+  },
+  {
+   "id": "magic-keyboard-ipad-pro",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9985,
+    "ben2": 0.9588
+   },
+   "gold512": {
+    "lite": 0.9987,
+    "ben2": 0.9592
+   },
+   "pairs": {
+    "lite-ben2": 0.9582
+   }
+  },
+  {
+   "id": "ipad-magic-keyboard-store",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9987,
+    "ben2": 0.9949
+   },
+   "gold512": {
+    "lite": 0.9986,
+    "ben2": 0.9945
+   },
+   "pairs": {
+    "lite-ben2": 0.9951
+   }
+  },
+  {
+   "id": "kinesis-advantage-360",
+   "fixes": [
+    "keep-box:0.0,0.2735,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9971,
+    "ben2": 0.9929
+   },
+   "gold512": {
+    "lite": 0.9971,
+    "ben2": 0.9929
+   },
+   "pairs": {
+    "lite-ben2": 0.9949
+   }
+  },
+  {
+   "id": "kinesis-advantage-kb500",
+   "fixes": [
+    "keep-box:0.0,0.2006,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9929,
+    "ben2": 0.989
+   },
+   "gold512": {
+    "lite": 0.9926,
+    "ben2": 0.989
+   },
+   "pairs": {
+    "lite-ben2": 0.995
+   }
+  },
+  {
+   "id": "apple-iie-bilby",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9928
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9926
+   },
+   "pairs": {
+    "lite-ben2": 0.993
+   }
+  },
+  {
+   "id": "apple-iie-platinum-bilby",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9926
+   },
+   "gold512": {
+    "lite": 0.9993,
+    "ben2": 0.9927
+   },
+   "pairs": {
+    "lite-ben2": 0.993
+   }
+  },
+  {
+   "id": "apple-ii-plus-bilby",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9997,
+    "ben2": 0.9954
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9956
+   },
+   "pairs": {
+    "lite-ben2": 0.9957
+   }
+  },
+  {
+   "id": "apple-iic-plus-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9985,
+    "ben2": 0.9954
+   },
+   "gold512": {
+    "lite": 0.9985,
+    "ben2": 0.9951
+   },
+   "pairs": {
+    "lite-ben2": 0.9943
+   }
+  },
+  {
+   "id": "macbook-white-2006",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9978,
+    "ben2": 0.9802
+   },
+   "gold512": {
+    "lite": 0.9979,
+    "ben2": 0.9803
+   },
+   "pairs": {
+    "lite-ben2": 0.9788
+   }
+  },
+  {
+   "id": "macbook-black-2006",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9997,
+    "ben2": 0.994
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9939
+   },
+   "pairs": {
+    "lite-ben2": 0.9942
+   }
+  },
+  {
+   "id": "macbook-12-gold",
+   "fixes": [
+    "keep-box:0,0.327,1,1"
+   ],
+   "gold": {
+    "lite": 0.9297,
+    "ben2": 0.6363
+   },
+   "gold512": {
+    "lite": 0.9296,
+    "ben2": 0.6359
+   },
+   "pairs": {
+    "lite-ben2": 0.6841
+   }
+  },
+  {
+   "id": "corne-split-oled-wood",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9978,
+    "ben2": 0.9859
+   },
+   "gold512": {
+    "lite": 0.9977,
+    "ben2": 0.986
+   },
+   "pairs": {
+    "lite-ben2": 0.9854
+   }
+  },
+  {
+   "id": "macbook-air-11-table",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9993,
+    "ben2": 0.9936
+   },
+   "gold512": {
+    "lite": 0.9992,
+    "ben2": 0.9935
+   },
+   "pairs": {
+    "lite-ben2": 0.994
+   }
+  },
+  {
+   "id": "powerbook-g4-and-macbook-air",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9991,
+    "ben2": 0.9948
+   },
+   "gold512": {
+    "lite": 0.9991,
+    "ben2": 0.995
+   },
+   "pairs": {
+    "lite-ben2": 0.9946
+   }
+  },
+  {
+   "id": "custom-split-ortho-white",
+   "fixes": [
+    "keep-box:0,0.393,1,1"
+   ],
+   "gold": {
+    "lite": 0.979,
+    "ben2": 0.9767
+   },
+   "gold512": {
+    "lite": 0.9791,
+    "ben2": 0.977
+   },
+   "pairs": {
+    "lite-ben2": 0.9944
+   }
+  },
+  {
+   "id": "leopold-fc660c-and-hhkb",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9989,
+    "ben2": 0.8094
+   },
+   "gold512": {
+    "lite": 0.9988,
+    "ben2": 0.8094
+   },
+   "pairs": {
+    "lite-ben2": 0.8096
+   }
+  },
+  {
+   "id": "razer-blackwidow-and-corsair-k65",
+   "fixes": [
+    "polygon:0.202,0.204,0.752,0.207,0.761,0.462,0.755,0.474,0.199,0.481"
+   ],
+   "gold": {
+    "lite": 0.8655,
+    "ben2": 0.9429
+   },
+   "gold512": {
+    "lite": 0.862,
+    "ben2": 0.9406
+   },
+   "pairs": {
+    "lite-ben2": 0.9094
+   }
+  },
+  {
+   "id": "corsair-k65-rgb-box",
+   "fixes": [
+    "polygon:0.017,0.245,0.979,0.25,0.987,0.835,0.012,0.835"
+   ],
+   "gold": {
+    "lite": 0.9563,
+    "ben2": 0.9755
+   },
+   "gold512": {
+    "lite": 0.9563,
+    "ben2": 0.976
+   },
+   "pairs": {
+    "lite-ben2": 0.9611
+   }
+  },
+  {
+   "id": "steelseries-apex-5-wrist-rest",
+   "fixes": [
+    "keep-box:0.0,0.0,1.0,0.565",
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.5737,
+    "ben2": 0.5722
+   },
+   "gold512": {
+    "lite": 0.5747,
+    "ben2": 0.573
+   },
+   "pairs": {
+    "lite-ben2": 0.9955
+   }
+  },
+  {
+   "id": "cooler-master-quickfire-lit",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9716,
+    "ben2": 0.9657
+   },
+   "gold512": {
+    "lite": 0.9697,
+    "ben2": 0.9644
+   },
+   "pairs": {
+    "lite-ben2": 0.9939
+   }
+  },
+  {
+   "id": "razer-ornata-chroma-purple",
+   "fixes": [
+    "polygon:0.03,0.28,0.966,0.278,0.984,0.692,0.013,0.692"
+   ],
+   "gold": {
+    "lite": 0.0,
+    "ben2": 0.1452
+   },
+   "gold512": {
+    "lite": 0.0,
+    "ben2": 0.1446
+   },
+   "pairs": {
+    "lite-ben2": 0.0
+   }
+  },
+  {
+   "id": "razer-ornata-chroma-rainbow",
+   "fixes": [
+    "keep-box:0.02,0.245,0.985,0.64"
+   ],
+   "gold": {
+    "lite": 0.8479,
+    "ben2": 0.7814
+   },
+   "gold512": {
+    "lite": 0.8473,
+    "ben2": 0.7825
+   },
+   "pairs": {
+    "lite-ben2": 0.6857
+   }
+  },
+  {
+   "id": "fujitsu-n860-8282-rack",
+   "fixes": [
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.9019,
+    "ben2": 0.8954
+   },
+   "gold512": {
+    "lite": 0.9008,
+    "ben2": 0.8953
+   },
+   "pairs": {
+    "lite-ben2": 0.9925
+   }
+  },
+  {
+   "id": "thinkpad-x220-norwegian-open",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9966,
+    "ben2": 0.9085
+   },
+   "gold512": {
+    "lite": 0.9965,
+    "ben2": 0.9087
+   },
+   "pairs": {
+    "lite-ben2": 0.9074
+   }
+  },
+  {
+   "id": "ideapad-s10e-swedish-table",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9971,
+    "ben2": 0.9702
+   },
+   "gold512": {
+    "lite": 0.997,
+    "ben2": 0.9704
+   },
+   "pairs": {
+    "lite-ben2": 0.9688
+   }
+  },
+  {
+   "id": "asus-chromebook-c201-nordic",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9961
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9961
+   },
+   "pairs": {
+    "lite-ben2": 0.9963
+   }
+  },
+  {
+   "id": "toshiba-t2100-museum",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9947
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9947
+   },
+   "pairs": {
+    "lite-ben2": 0.995
+   }
+  },
+  {
+   "id": "corsair-k68-wet-wood-a",
+   "fixes": [],
+   "gold": {
+    "lite": 0.999,
+    "ben2": 0.9931
+   },
+   "gold512": {
+    "lite": 0.9991,
+    "ben2": 0.9934
+   },
+   "pairs": {
+    "lite-ben2": 0.9929
+   }
+  },
+  {
+   "id": "corsair-k68-wet-wood-b",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9988,
+    "ben2": 0.9544
+   },
+   "gold512": {
+    "lite": 0.9989,
+    "ben2": 0.9546
+   },
+   "pairs": {
+    "lite-ben2": 0.954
+   }
+  },
+  {
+   "id": "corsair-k68-wet-wood-c",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9969,
+    "ben2": 0.9767
+   },
+   "gold512": {
+    "lite": 0.9971,
+    "ben2": 0.9765
+   },
+   "pairs": {
+    "lite-ben2": 0.9749
+   }
+  },
+  {
+   "id": "steelseries-apex-7-tkl-desk",
+   "fixes": [
+    "keep-box:0.115,0.58,0.81,0.86"
+   ],
+   "gold": {
+    "lite": 0.4354,
+    "ben2": 0.3165
+   },
+   "gold512": {
+    "lite": 0.4367,
+    "ben2": 0.3175
+   },
+   "pairs": {
+    "lite-ben2": 0.6976
+   }
+  },
+  {
+   "id": "roccat-ryos-mk-pro-box",
+   "fixes": [
+    "keep-box:0.0,0.30,1.0,0.715"
+   ],
+   "gold": {
+    "lite": 0.8333,
+    "ben2": 0.4735
+   },
+   "gold512": {
+    "lite": 0.835,
+    "ben2": 0.475
+   },
+   "pairs": {
+    "lite-ben2": 0.512
+   }
+  },
+  {
+   "id": "glorious-gmmk-parts",
+   "fixes": [
+    "keep-box:0.0,0.31,1.0,0.60"
+   ],
+   "gold": {
+    "lite": 0.6427,
+    "ben2": 0.7277
+   },
+   "gold512": {
+    "lite": 0.6427,
+    "ben2": 0.7289
+   },
+   "pairs": {
+    "lite-ben2": 0.7875
+   }
+  },
+  {
+   "id": "ducky-shine-3-yellow-desk",
+   "fixes": [
+    "keep-box:0.39,0.64,0.95,0.885",
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.1837,
+    "ben2": 0.1421
+   },
+   "gold512": {
+    "lite": 0.1838,
+    "ben2": 0.1425
+   },
+   "pairs": {
+    "lite-ben2": 0.6781
+   }
+  },
+  {
+   "id": "surface-pen-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9965
+   },
+   "gold512": {
+    "lite": 0.9992,
+    "ben2": 0.997
+   },
+   "pairs": {
+    "lite-ben2": 0.9968
+   }
+  },
+  {
+   "id": "nec-pc-8201a-top",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9955
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9957
+   },
+   "pairs": {
+    "lite-ben2": 0.9956
+   }
+  },
+  {
+   "id": "keyboard-lx20-laptop",
+   "fixes": [
+    "keep-box:0.0,0.28,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9434,
+    "ben2": 0.9097
+   },
+   "gold512": {
+    "lite": 0.9433,
+    "ben2": 0.9095
+   },
+   "pairs": {
+    "lite-ben2": 0.9636
+   }
+  },
+  {
+   "id": "toshiba-dynabook-j-3100ss-laptop-computer-note",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9958
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9954
+   },
+   "pairs": {
+    "lite-ben2": 0.9958
+   }
+  },
+  {
+   "id": "atari-xegs-with-keyboard-7949",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9998,
+    "ben2": 0.9964
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9964
+   },
+   "pairs": {
+    "lite-ben2": 0.9963
+   }
+  },
+  {
+   "id": "stevnsfortet",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9974,
+    "ben2": 0.9495
+   },
+   "gold512": {
+    "lite": 0.9977,
+    "ben2": 0.9497
+   },
+   "pairs": {
+    "lite-ben2": 0.9494
+   }
+  },
+  {
+   "id": "amstrad-cpc464-keyboard",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9948
+   },
+   "gold512": {
+    "lite": 0.9994,
+    "ben2": 0.9949
+   },
+   "pairs": {
+    "lite-ben2": 0.9947
+   }
+  },
+  {
+   "id": "psion-series-3-azerty-en-fran-ais",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9966
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9967
+   },
+   "pairs": {
+    "lite-ben2": 0.9965
+   }
+  },
+  {
+   "id": "amstrad-cpc-6128",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9992,
+    "ben2": 0.9964
+   },
+   "gold512": {
+    "lite": 0.9991,
+    "ben2": 0.9962
+   },
+   "pairs": {
+    "lite-ben2": 0.9965
+   }
+  },
+  {
+   "id": "lenovo-g500s-laptop-2905",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9941
+   },
+   "gold512": {
+    "lite": 0.9995,
+    "ben2": 0.9941
+   },
+   "pairs": {
+    "lite-ben2": 0.9943
+   }
+  },
+  {
+   "id": "bloomberg-terminal-keyboard",
+   "fixes": [
+    "keep-box:0.03,0.45,0.99,0.93"
+   ],
+   "gold": {
+    "lite": 0.6236,
+    "ben2": 0.943
+   },
+   "gold512": {
+    "lite": 0.6227,
+    "ben2": 0.9422
+   },
+   "pairs": {
+    "lite-ben2": 0.6491
+   }
+  },
+  {
+   "id": "casio-pb-770-pocket-computer",
+   "fixes": [
+    "polygon:0.094,0.283,0.865,0.206,0.979,0.608,0.063,0.831"
+   ],
+   "gold": {
+    "lite": 0.8789,
+    "ben2": 0.9208
+   },
+   "gold512": {
+    "lite": 0.8792,
+    "ben2": 0.9208
+   },
+   "pairs": {
+    "lite-ben2": 0.9506
+   }
+  },
+  {
+   "id": "abc-80-monitor-black-bg",
+   "fixes": [
+    "keep-box:0.0,0.52,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.5348,
+    "ben2": 0.5328
+   },
+   "gold512": {
+    "lite": 0.5349,
+    "ben2": 0.5331
+   },
+   "pairs": {
+    "lite-ben2": 0.9901
+   }
+  },
+  {
+   "id": "abc-80-museum-white",
+   "fixes": [
+    "keep-box:0.14,0.62,0.70,0.95"
+   ],
+   "gold": {
+    "lite": 0.4054,
+    "ben2": 0.4049
+   },
+   "gold512": {
+    "lite": 0.4064,
+    "ben2": 0.4061
+   },
+   "pairs": {
+    "lite-ben2": 0.9945
+   }
+  },
+  {
+   "id": "metric-abc-80-trondheim",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9717,
+    "ben2": 0.8514
+   },
+   "gold512": {
+    "lite": 0.9715,
+    "ben2": 0.8513
+   },
+   "pairs": {
+    "lite-ben2": 0.8743
+   }
+  },
+  {
+   "id": "luxor-abc-800-museum",
+   "fixes": [
+    "keep-box:0.03,0.6,0.68,0.99"
+   ],
+   "gold": {
+    "lite": 0.3733,
+    "ben2": 0.372
+   },
+   "gold512": {
+    "lite": 0.3719,
+    "ben2": 0.3705
+   },
+   "pairs": {
+    "lite-ben2": 0.9905
+   }
+  },
+  {
+   "id": "luxor-abc-802-museum",
+   "fixes": [
+    "keep-box:0.14,0.59,0.88,0.99"
+   ],
+   "gold": {
+    "lite": 0.4883,
+    "ben2": 0.4891
+   },
+   "gold512": {
+    "lite": 0.4889,
+    "ben2": 0.4895
+   },
+   "pairs": {
+    "lite-ben2": 0.987
+   }
+  },
+  {
+   "id": "luxor-abc-806-museum",
+   "fixes": [
+    "keep-box:0.32,0.67,0.87,0.98"
+   ],
+   "gold": {
+    "lite": 0.2426,
+    "ben2": 0.2429
+   },
+   "gold512": {
+    "lite": 0.2439,
+    "ben2": 0.2437
+   },
+   "pairs": {
+    "lite-ben2": 0.9931
+   }
+  },
+  {
+   "id": "luxor-abc-1600-museum",
+   "fixes": [
+    "keep-box:0.18,0.76,0.68,0.99"
+   ],
+   "gold": {
+    "lite": 0.2408,
+    "ben2": 0.2387
+   },
+   "gold512": {
+    "lite": 0.2406,
+    "ben2": 0.2382
+   },
+   "pairs": {
+    "lite-ben2": 0.9912
+   }
+  },
+  {
+   "id": "c64-museum-blue-case",
+   "fixes": [
+    "keep-box:0.0,0.0,1.0,0.69",
+    "convex-hull"
+   ],
+   "gold": {
+    "lite": 0.8484,
+    "ben2": 0.9203
+   },
+   "gold512": {
+    "lite": 0.8485,
+    "ben2": 0.9201
+   },
+   "pairs": {
+    "lite-ben2": 0.8073
+   }
+  },
+  {
+   "id": "zx-spectrum-plus-128-white",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9895
+   },
+   "gold512": {
+    "lite": 0.9997,
+    "ben2": 0.9892
+   },
+   "pairs": {
+    "lite-ben2": 0.9894
+   }
+  },
+  {
+   "id": "zx-spectrum-plus-white",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9994,
+    "ben2": 0.9918
+   },
+   "gold512": {
+    "lite": 0.9993,
+    "ben2": 0.9917
+   },
+   "pairs": {
+    "lite-ben2": 0.9919
+   }
+  },
+  {
+   "id": "zx-spectrum-plus-2-desk",
+   "fixes": [
+    "polygon:0.153,0.189,0.55,0.262,0.925,0.349,0.900,0.792,0.051,0.525,0.026,0.473"
+   ],
+   "gold": {
+    "lite": 0.9578,
+    "ben2": 0.9718
+   },
+   "gold512": {
+    "lite": 0.9578,
+    "ben2": 0.9717
+   },
+   "pairs": {
+    "lite-ben2": 0.977
+   }
+  },
+  {
+   "id": "zx-spectrum-rubber-keys-white",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9898
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9896
+   },
+   "pairs": {
+    "lite-ben2": 0.99
+   }
+  },
+  {
+   "id": "zx-spectrum-48k-white",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9823,
+    "ben2": 0.9942
+   },
+   "gold512": {
+    "lite": 0.9823,
+    "ben2": 0.994
+   },
+   "pairs": {
+    "lite-ben2": 0.9795
+   }
+  },
+  {
+   "id": "zx-spectrum-museum-sign",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9987,
+    "ben2": 0.9931
+   },
+   "gold512": {
+    "lite": 0.9987,
+    "ben2": 0.9935
+   },
+   "pairs": {
+    "lite-ben2": 0.9941
+   }
+  },
+  {
+   "id": "ibm-model-m-usb-controller-desk",
+   "fixes": [
+    "keep-box:0.15,0.05,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9432,
+    "ben2": 0.5937
+   },
+   "gold512": {
+    "lite": 0.943,
+    "ben2": 0.5938
+   },
+   "pairs": {
+    "lite-ben2": 0.6256
+   }
+  },
+  {
+   "id": "ibm-thinkpad-365e-open-helsinki",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9996,
+    "ben2": 0.9958
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9958
+   },
+   "pairs": {
+    "lite-ben2": 0.9959
+   }
+  },
+  {
+   "id": "trs-80-model-100-museum",
+   "fixes": [
+    "polygon:0.448,0.447,0.917,0.494,0.906,0.84,0.39,0.735"
+   ],
+   "gold": {
+    "lite": 0.4053,
+    "ben2": 0.4065
+   },
+   "gold512": {
+    "lite": 0.4051,
+    "ben2": 0.4066
+   },
+   "pairs": {
+    "lite-ben2": 0.9926
+   }
+  },
+  {
+   "id": "seven-s-terminal-computer",
+   "fixes": [
+    "keep-box:0.24,0.0,1.0,1.0"
+   ],
+   "gold": {
+    "lite": 0.9995,
+    "ben2": 0.9951
+   },
+   "gold512": {
+    "lite": 0.9996,
+    "ben2": 0.9954
+   },
+   "pairs": {
+    "lite-ben2": 0.9952
+   }
+  },
+  {
+   "id": "ericsson-pc-1984",
+   "fixes": [
+    "keep-box:0.255,0.72,0.845,0.94"
+   ],
+   "gold": {
+    "lite": 0.28,
+    "ben2": 0.2786
+   },
+   "gold512": {
+    "lite": 0.2816,
+    "ben2": 0.2801
+   },
+   "pairs": {
+    "lite-ben2": 0.9925
+   }
+  },
+  {
+   "id": "data-general-one-model-2",
+   "fixes": [],
+   "gold": {
+    "lite": 0.9991,
+    "ben2": 0.9932
+   },
+   "gold512": {
+    "lite": 0.9992,
+    "ben2": 0.9933
+   },
+   "pairs": {
+    "lite-ben2": 0.9939
+   }
+  },
+  {
+   "id": "ibm-5150-museum-stockholm",
+   "fixes": [
+    "keep-box:0.16,0.735,0.74,0.92"
+   ],
+   "gold": {
+    "lite": 0.2369,
+    "ben2": 0.2359
+   },
+   "gold512": {
+    "lite": 0.2387,
+    "ben2": 0.2374
+   },
+   "pairs": {
+    "lite-ben2": 0.9941
+   }
+  }
+ ]
+}

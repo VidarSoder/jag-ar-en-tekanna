@@ -91,6 +91,8 @@ training/
 │   │                  realism.json, the measurements of both looks against gold
 │   ├── make-many.sh   describe + draw in chunks, so the GLBs never pile up
 │   ├── make-many-pro.sh  make-many.sh on the MacBook Pro, in a fresh copy, after its masking
+│   ├── make-many-copy.sh make-many.sh on this Mac into a fresh copy (another size, its own seeds)
+│   ├── relabel.py     new labels for photos already drawn, after a labelling fix in describe.py (same boards, checked)
 │   ├── mesh-boards.py the branded Sketchfab models judged good, as boards for make-synth.mjs --meshes (mask and,
 │   │                  where known, size only: which side is a mesh's back is not known)
 │   └── vendor/three@0.169.0/  three.js (MIT) and the loaders render.html uses
@@ -99,8 +101,11 @@ training/
 │   ├── mask-real.py   the gold set's teacher (BiRefNet-lite, PyTorch on MPS) and clean-up; --part i/n to share
 │   │                  the work between the two Macs
 │   ├── mask-both.sh   runs it on this Mac and the MacBook Pro at once, syncing photos out and masks back
+│   ├── mask-second.py a second mask teacher (BEN2, from eval/teachers/) over them, on CUDA or MPS: masks-<name>/
+│   ├── judge-kind.py  whether each photo shows one computer keyboard (SigLIP, zero-shot): data/real/kind.jsonl
 │   └── check-real.py  which masks are clean (share, pieces, solidity, frame edges, the teacher's certainty, and
-│                      agreement with our own reader), gold look-alikes left out; writes the training set data/real/train
+│                      --second: the two teachers agree; the kind judge says keyboard), gold look-alikes left
+│                      out; writes the training set data/real/train
 ├── reader/            the reader
 │   ├── vocab.json     the names it reads, one list per head (append only: a trained model depends on the order),
 │   │                  each layout's form size and standard, the build's mechanism: shared with the page and the builder

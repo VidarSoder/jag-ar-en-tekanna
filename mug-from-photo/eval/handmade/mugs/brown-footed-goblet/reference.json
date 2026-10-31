@@ -1,0 +1,263 @@
+{
+  "schema": "mug-ref/1",
+  "id": "brown-footed-goblet",
+  "why": "A tall footed beaker (Irish-coffee shape): a ribbed stem on a round foot, a flaring cup, dark brown glaze with a cream band, a ring handle; the only footed cup with a measured size we found with a usable licence.",
+  "photo": {
+    "file": "eval/handmade/photos/brown-footed-goblet.jpg",
+    "mask": "eval/handmade/masks/brown-footed-goblet.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          480,
+          327
+        ]
+      },
+      {
+        "what": "rim-front",
+        "at": [
+          480,
+          334
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Donkerbruine_aardewerken_beker_op_standvoet,_objectnr_82104-A.JPG",
+    "license": "CC BY-SA 3.0",
+    "credit": "Museum Rotterdam (the object's maker is not recorded)",
+    "set": "eval/handmade/photos (1600 px, metadata stripped), mask made here (measuring/make-masks.py)"
+  },
+  "realSize": {
+    "heightMm": 130,
+    "rimDiameterMm": 70,
+    "widthWithHandleMm": 98,
+    "maker": "unknown (Museum Rotterdam records no maker)",
+    "product": "dark brown earthenware footed beaker with a ring handle",
+    "basis": "Museum Rotterdam collection record (the object in the photo, measured by the museum): height 13.0 cm, width 9.8 cm (with the handle), diameter 7.0 cm",
+    "sources": [
+      {
+        "url": "https://museumrotterdam.nl/collectie/item/82104-A",
+        "what": "height 13.0 cm, width 9.8 cm (with the handle), diameter 7.0 cm"
+      }
+    ]
+  },
+  "camera": {
+    "elevationDeg": 11.27973,
+    "azimuthDeg": 90,
+    "rollDeg": -2.64586,
+    "distance": 7.26797,
+    "scale": 1068.00857,
+    "target": [
+      460.64565,
+      802.24161
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.18229,
+        0
+      ],
+      [
+        0.23103,
+        0.04
+      ],
+      [
+        0.25682,
+        0.1
+      ],
+      [
+        0.17346,
+        0.2
+      ],
+      [
+        0.12981,
+        0.3
+      ],
+      [
+        0.21206,
+        0.4
+      ],
+      [
+        0.23055,
+        0.5
+      ],
+      [
+        0.23466,
+        0.6
+      ],
+      [
+        0.24602,
+        0.7
+      ],
+      [
+        0.25323,
+        0.8
+      ],
+      [
+        0.26302,
+        0.9
+      ],
+      [
+        0.26923,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.05
+      ],
+      [
+        1,
+        0.0308
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.05,
+      "footWidth": 0.05,
+      "recess": 0.02,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.09,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "loop",
+    "path": [
+      [
+        0.24759,
+        0.71866
+      ],
+      [
+        0.35104,
+        0.74509
+      ],
+      [
+        0.41761,
+        0.65993
+      ],
+      [
+        0.41918,
+        0.63018
+      ],
+      [
+        0.40425,
+        0.54262
+      ],
+      [
+        0.31193,
+        0.47402
+      ],
+      [
+        0.23143,
+        0.51005
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.06063,
+        "width": 0.06675,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.05414,
+        "width": 0.06675,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 1,
+        "thickness": 0.05375,
+        "width": 0.06675,
+        "outer": 2.4,
+        "inner": 2.6
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.02
+    }
+  },
+  "surface": {
+    "outside": "#1d1b1c",
+    "inside": "#563422",
+    "rim": "#2b2623",
+    "handle": "#1d1b1c",
+    "base": "#1d1b1c",
+    "finish": "gloss",
+    "bands": [
+      {
+        "from": 0.62,
+        "to": 0.8,
+        "colour": "#9b8564"
+      }
+    ],
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            300,
+            450
+          ],
+          "r": 12
+        },
+        {
+          "name": "band",
+          "at": [
+            300,
+            640
+          ],
+          "r": 10
+        },
+        {
+          "name": "inside",
+          "at": [
+            470,
+            262
+          ],
+          "r": 6
+        },
+        {
+          "name": "rim",
+          "at": [
+            480,
+            331
+          ],
+          "r": 2
+        },
+        {
+          "name": "handle",
+          "at": [
+            930,
+            690
+          ],
+          "r": 5
+        }
+      ],
+      "note": "Dark brown glaze with a cream band (0.62-0.80 of the height, its edges run); the inside is the bare reddish-brown clay; the ring handle is dark with a cream patch, taken as the body's glaze."
+    }
+  },
+  "notes": [
+    "Seeded with measuring/seed.mjs (the rim-front mark read on a gridded crop) and fitted with fit.mjs persp profile persp handle handle lip --keep-rim: the rim radius is the published rim diameter over the published height and stays; the camera, the wall below the rim and the handle were fitted to the mask and checked by eye on the check picture.",
+    "The axis was given by hand (--axis 480, the middle of the rim's ends): the top rows sit off-centre because the camera is rolled about 2.6 degrees.",
+    "IoU at full size 95.9 % (fit.mjs), tilt 11.3 degrees, camera 7.3 heights away.",
+    "Wall: 0.05 of the height at the base and 4 mm at the rim, typical for the material and set by hand: the inner-rim mark sits only a few pixels inside the outer one, too close to measure the lip (fit.mjs lip ran to its bounds on several cups)."
+  ],
+  "doubts": [
+    "The maker is not recorded by the museum.",
+    "The ribs on the lower cup, stem and foot are not modelled (a smooth 12-point profile); the ring handle is a round tube.",
+    "Floor, foot ring and recess are not visible: typical values."
+  ]
+}

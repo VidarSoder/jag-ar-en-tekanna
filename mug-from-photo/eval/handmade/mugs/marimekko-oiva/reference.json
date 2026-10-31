@@ -1,0 +1,263 @@
+{
+  "schema": "mug-ref/1",
+  "id": "marimekko-oiva",
+  "why": "Marimekko Oiva mug 2.5 dl with a black city print that runs up to the handle, handle left, on a dark glossy table that mirrors it, a polished wooden wall behind; cropped from a photo of four Oiva mugs in a row (the neighbour's handle touches this one's).",
+  "photo": {
+    "file": "eval/handmade/photos/marimekko-oiva.jpg",
+    "mask": "eval/handmade/masks/marimekko-oiva.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          615,
+          229
+        ]
+      },
+      {
+        "what": "rim-front",
+        "at": [
+          615,
+          236
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Marimekko_Mukit.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Grigur",
+    "set": "eval/handmade/photos (cropped to the rightmost mug: 1188 x 1472 px from x 2700, y 750 of the 3888 x 2592 original; metadata stripped), mask made here (measuring/make-masks.py)"
+  },
+  "realSize": {
+    "heightMm": 95,
+    "rimDiameterMm": 80,
+    "widthWithHandleMm": null,
+    "capacityMl": 250,
+    "maker": "Marimekko",
+    "product": "Oiva mug 2.5 dl (Siirtolapuutarha-style city print)",
+    "basis": "Marimekko Oiva mug 2.5 dl: height 9.5 cm, diameter 8 cm (David Jones and Finnish Design Shop list Marimekko's figures)",
+    "sources": [
+      {
+        "url": "https://www.finnishdesignshop.com/en-gb/product/oiva-mug-2-5-dl-white",
+        "what": "Oiva mug 2.5 dl: height 9.5 cm, diameter 8 cm"
+      },
+      {
+        "url": "https://davidjones.com/product/marimekko-oiva-|-melooni-mug-25-dl-26711443",
+        "what": "Oiva mug 2.5 dl: height 9.50 cm, diameter 8.00 cm"
+      }
+    ]
+  },
+  "camera": {
+    "elevationDeg": 9.74403,
+    "azimuthDeg": -90.01337,
+    "rollDeg": -2.13924,
+    "distance": 15.15367,
+    "scale": 951.87596,
+    "target": [
+      599.28318,
+      631.927
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.3,
+        0
+      ],
+      [
+        0.30868,
+        0.04
+      ],
+      [
+        0.33312,
+        0.1
+      ],
+      [
+        0.35799,
+        0.2
+      ],
+      [
+        0.36509,
+        0.3
+      ],
+      [
+        0.37037,
+        0.4
+      ],
+      [
+        0.38141,
+        0.5
+      ],
+      [
+        0.38875,
+        0.6
+      ],
+      [
+        0.39691,
+        0.7
+      ],
+      [
+        0.40297,
+        0.8
+      ],
+      [
+        0.41002,
+        0.9
+      ],
+      [
+        0.42105,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.05
+      ],
+      [
+        1,
+        0.0316
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.05,
+      "footWidth": 0.05,
+      "recess": 0.02,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.09,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "d",
+    "path": [
+      [
+        0.39752,
+        0.75645
+      ],
+      [
+        0.42862,
+        0.75028
+      ],
+      [
+        0.46839,
+        0.72588
+      ],
+      [
+        0.48291,
+        0.69862
+      ],
+      [
+        0.48703,
+        0.64446
+      ],
+      [
+        0.49817,
+        0.45765
+      ],
+      [
+        0.48082,
+        0.42759
+      ],
+      [
+        0.44938,
+        0.41054
+      ],
+      [
+        0.35861,
+        0.39569
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.09593,
+        "width": 0.09,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.08956,
+        "width": 0.08,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 1,
+        "thickness": 0.08791,
+        "width": 0.09,
+        "outer": 2.4,
+        "inner": 2.6
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.02
+    }
+  },
+  "surface": {
+    "outside": "#b0b1cf",
+    "inside": "#aea8c2",
+    "rim": "#b8afdc",
+    "handle": "#b0b1cf",
+    "base": "#b0b1cf",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            379,
+            750
+          ],
+          "r": 15
+        },
+        {
+          "name": "inside",
+          "at": [
+            609,
+            170
+          ],
+          "r": 8
+        },
+        {
+          "name": "rim",
+          "at": [
+            614,
+            233
+          ],
+          "r": 2
+        },
+        {
+          "name": "handle",
+          "at": [
+            125,
+            580
+          ],
+          "r": 6
+        }
+      ],
+      "note": "White glaze with a black and orange print (not modelled); the white reads lavender under the room's light; handle the same white."
+    }
+  },
+  "notes": [
+    "Seeded with measuring/seed.mjs (the rim-front mark read on a gridded crop) and fitted with fit.mjs persp profile persp handle handle lip --keep-rim: the rim radius is the published rim diameter over the published height and stays; the camera, the wall below the rim and the handle were fitted to the mask and checked by eye on the check picture.",
+    "Cropped from a photo of three mugs: the neighbouring mug's handle stands just behind this one's and was cut out along its outer edge (masks/edits.json).",
+    "The handle's centre line was seeded by hand (the ray seed fell inside the bar), then fitted.",
+    "Wall: 0.05 of the height at the base and 3 mm at the rim, typical for the material and set by hand: the inner-rim mark sits only a few pixels inside the outer one, too close to measure the lip (fit.mjs lip ran to its bounds on several cups).",
+    "The base radius (0.30, 28 mm) and the next point were set by hand: the seed's base (0.14) hid the height disagreement below; the profile fit kept the base (--keep-base). IoU at full size 95.5 % after that (97.2 % with the narrow base)."
+  ],
+  "doubts": [
+    "With Marimekko's published height (95 mm) and rim (80 mm) the model's base sits about 35 px (4 % of the height) below the photo's: the photo shows a mug about 4 % lower than published, or perspective from the close camera.",
+    "Marimekko publishes height 95 mm and rim 80 mm but not the width with the handle.",
+    "The handle's arms run onto the body as flat strap ends in front of the outline (not modelled); the handle is kept straight to the side.",
+    "Floor, foot ring and recess are not visible: typical values."
+  ]
+}

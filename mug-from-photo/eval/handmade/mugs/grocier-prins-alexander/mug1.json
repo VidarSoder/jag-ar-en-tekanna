@@ -1,0 +1,79 @@
+{
+  "about": "The closest mug/1 to the reference grocier-prins-alexander (building/to-mug1.js). 'lost': what mug/1 cannot hold.",
+  "mug": {
+    "schema": "mug/1",
+    "body": {
+      "profile": [
+        0.3586,
+        0.3717,
+        0.3849,
+        0.398,
+        0.4111,
+        0.4244,
+        0.4374,
+        0.4489,
+        0.4614,
+        0.4746,
+        0.4861,
+        0.4954,
+        0.5027,
+        0.5108,
+        0.5125,
+        0.5118
+      ],
+      "wall": 0.0427,
+      "floor": 0.09,
+      "lip": "rounded",
+      "foot": {
+        "recess": 0.02,
+        "ring": 0.1394
+      }
+    },
+    "handle": {
+      "kind": "square",
+      "path": [
+        [
+          0,
+          0.8393
+        ],
+        [
+          0.1696,
+          0.8446
+        ],
+        [
+          0.312,
+          0.7813
+        ],
+        [
+          0.2706,
+          0.6222
+        ],
+        [
+          0.1662,
+          0.5166
+        ],
+        [
+          0,
+          0.4977
+        ]
+      ],
+      "thickness": 0.0793,
+      "width": 0.1047
+    },
+    "surface": {
+      "outside": "#dfdbda",
+      "inside": "#c0bbb8",
+      "rim": "#c3c1bf",
+      "handle": "#dfdbda",
+      "print": null
+    }
+  },
+  "lost": [
+    "wall thickness varies with height; mug/1 has one value",
+    "base edge radius 0.05: mug/1's builder uses a fixed chamfer",
+    "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
+    "handle thickness and width vary along the handle: mug/1 has one of each",
+    "handle fillets into the wall",
+    "camera: perspective (distance 38.1 heights); the app assumes a distant camera"
+  ]
+}

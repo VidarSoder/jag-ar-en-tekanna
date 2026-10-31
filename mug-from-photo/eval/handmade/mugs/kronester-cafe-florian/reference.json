@@ -1,0 +1,245 @@
+{
+  "schema": "mug-ref/1",
+  "id": "kronester-cafe-florian",
+  "why": "A straight porcelain mug (Kronester for Van Nelle) printed all round with a busy caf\u00e9 scene that runs up to the handle, D handle, black background.",
+  "photo": {
+    "file": "eval/handmade/photos/kronester-cafe-florian.jpg",
+    "mask": "eval/handmade/masks/kronester-cafe-florian.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          743,
+          250
+        ]
+      },
+      {
+        "what": "rim-front",
+        "at": [
+          743,
+          258
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Beker_van_Van_Nelle_met_afbeelding_Caf\u00e9_Florian,_objectnr_89525-1.JPG",
+    "license": "CC BY-SA 3.0",
+    "credit": "Museum Rotterdam (Commons author field: Kronester, for Van Nelle, the object's maker)",
+    "set": "eval/handmade/photos (1600 px, metadata stripped), mask made here (measuring/make-masks.py)"
+  },
+  "realSize": {
+    "heightMm": 75,
+    "rimDiameterMm": 72,
+    "widthWithHandleMm": 97,
+    "maker": "Kronester, for Van Nelle",
+    "product": "mug 'Caf\u00e9 Florian'",
+    "basis": "Museum Rotterdam collection record (the object in the photo, measured by the museum): height 7.5 cm, width 9.7 cm (with the handle), diameter 7.2 cm",
+    "sources": [
+      {
+        "url": "https://museumrotterdam.nl/collectie/item/89525-1",
+        "what": "height 7.5 cm, width 9.7 cm (with the handle), diameter 7.2 cm"
+      }
+    ]
+  },
+  "camera": {
+    "elevationDeg": 14.63066,
+    "azimuthDeg": 90,
+    "rollDeg": 0.07746,
+    "distance": 25.96199,
+    "scale": 779.71425,
+    "target": [
+      745.58021,
+      532.64786
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.33536,
+        0
+      ],
+      [
+        0.36492,
+        0.04
+      ],
+      [
+        0.41883,
+        0.1
+      ],
+      [
+        0.44883,
+        0.2
+      ],
+      [
+        0.44579,
+        0.3
+      ],
+      [
+        0.45576,
+        0.4
+      ],
+      [
+        0.46098,
+        0.5
+      ],
+      [
+        0.46593,
+        0.6
+      ],
+      [
+        0.47035,
+        0.7
+      ],
+      [
+        0.47334,
+        0.8
+      ],
+      [
+        0.47916,
+        0.9
+      ],
+      [
+        0.48,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.05
+      ],
+      [
+        1,
+        0.04
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.05,
+      "footWidth": 0.05,
+      "recess": 0.02,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.09,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "c",
+    "path": [
+      [
+        0.47227,
+        0.76936
+      ],
+      [
+        0.65537,
+        0.81598
+      ],
+      [
+        0.74733,
+        0.71177
+      ],
+      [
+        0.7651,
+        0.57235
+      ],
+      [
+        0.75479,
+        0.51147
+      ],
+      [
+        0.70466,
+        0.40381
+      ],
+      [
+        0.44579,
+        0.29932
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.09462,
+        "width": 0.09322,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.07441,
+        "width": 0.09322,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 1,
+        "thickness": 0.10712,
+        "width": 0.09322,
+        "outer": 2.4,
+        "inner": 2.6
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.02
+    }
+  },
+  "surface": {
+    "outside": "#aea795",
+    "inside": "#d3cfc6",
+    "rim": "#9c9a8d",
+    "handle": "#aea795",
+    "base": "#aea795",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            600,
+            240
+          ],
+          "r": 8
+        },
+        {
+          "name": "inside",
+          "at": [
+            750,
+            130
+          ],
+          "r": 10
+        },
+        {
+          "name": "rim",
+          "at": [
+            743,
+            256
+          ],
+          "r": 2
+        },
+        {
+          "name": "handle",
+          "at": [
+            1345,
+            600
+          ],
+          "r": 5
+        }
+      ],
+      "note": "White porcelain with a printed scene over most of the outside (not modelled: the outside colour is the white glaze above the print, in the light's shade); handle the same white."
+    }
+  },
+  "notes": [
+    "Seeded with measuring/seed.mjs (the rim-front mark read on a gridded crop) and fitted with fit.mjs persp profile persp handle handle lip --keep-rim: the rim radius is the published rim diameter over the published height and stays; the camera, the wall below the rim and the handle were fitted to the mask and checked by eye on the check picture.",
+    "IoU at full size 97.4 % (fit.mjs), tilt 14.6 degrees, camera 26.0 heights away.",
+    "Wall: 0.05 of the height at the base and 3 mm at the rim, typical for the material and set by hand: the inner-rim mark sits only a few pixels inside the outer one, too close to measure the lip (fit.mjs lip ran to its bounds on several cups)."
+  ],
+  "doubts": [
+    "Floor, foot ring and recess are not visible: typical values."
+  ]
+}

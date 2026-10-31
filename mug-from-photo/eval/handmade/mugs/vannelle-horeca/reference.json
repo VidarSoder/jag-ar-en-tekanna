@@ -1,0 +1,238 @@
+{
+  "schema": "mug-ref/1",
+  "id": "vannelle-horeca",
+  "why": "A heavy caf\u00e9-porcelain coffee cup for Van Nelle (1925-1940, imported by Eduard Reens, design Jac. Jongert): conical, straight above and curving in below, a thick rim, a handle that stands out square at the top and curves below, a round black 'VAN NELLE'S KOFFIE' medallion on the side, on its saucer; seen clearly from above (about 30 degrees), grey background.",
+  "photo": {
+    "file": "eval/handmade/photos/vannelle-horeca.jpg",
+    "mask": "eval/handmade/masks/vannelle-horeca.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          809,
+          288
+        ]
+      },
+      {
+        "what": "rim-front",
+        "at": [
+          809,
+          296
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Kop_en_schotel_met_zwarte_opdruk_Van_Nelle%C2%B4s_koffie,_objectnr_88014-A-B.JPG",
+    "license": "CC BY-SA 3.0",
+    "credit": "Museum Rotterdam (Commons author field: importer N.V. Handelmaatschappij v/h Eduard Reens / design Jac. Jongert, the object's maker)",
+    "set": "eval/handmade/photos (1600 px, metadata stripped), mask made here (measuring/make-masks.py)"
+  },
+  "realSize": {
+    "heightMm": 67,
+    "rimDiameterMm": 77,
+    "widthWithHandleMm": 100,
+    "saucerDiameterMm": 136,
+    "maker": "importer N.V. Handelmaatschappij v/h Eduard Reens, design Jac. Jongert, for Van Nelle",
+    "product": "caf\u00e9 coffee cup with the 'VAN NELLE'S KOFFIE' medallion",
+    "basis": "Museum Rotterdam collection record (the object in the photo, measured by the museum): cup height 6.7 cm, width 10.0 cm (with the handle), diameter 7.7 cm; saucer height 2.1 cm, diameter 13.6 cm",
+    "sources": [
+      {
+        "url": "https://museumrotterdam.nl/collectie/item/88014-A-B",
+        "what": "cup height 6.7 cm, width 10.0 cm, diameter 7.7 cm; saucer height 2.1 cm, diameter 13.6 cm"
+      }
+    ]
+  },
+  "camera": {
+    "elevationDeg": 16.89569,
+    "azimuthDeg": 180,
+    "rollDeg": -1.92779,
+    "distance": 5.94246,
+    "scale": 590.8796,
+    "target": [
+      801.41364,
+      489.38294
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.38308,
+        0
+      ],
+      [
+        0.44175,
+        0.04
+      ],
+      [
+        0.45256,
+        0.1
+      ],
+      [
+        0.46288,
+        0.2
+      ],
+      [
+        0.47788,
+        0.3
+      ],
+      [
+        0.49158,
+        0.4
+      ],
+      [
+        0.50674,
+        0.5
+      ],
+      [
+        0.52662,
+        0.6
+      ],
+      [
+        0.5414,
+        0.7
+      ],
+      [
+        0.55319,
+        0.8
+      ],
+      [
+        0.56427,
+        0.9
+      ],
+      [
+        0.57463,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.05
+      ],
+      [
+        1,
+        0.0448
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.05,
+      "footWidth": 0.05,
+      "recess": 0.02,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.09,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "c",
+    "path": [
+      [
+        0.55,
+        0.8
+      ],
+      [
+        0.65,
+        0.8
+      ],
+      [
+        0.7,
+        0.7
+      ],
+      [
+        0.69,
+        0.52
+      ],
+      [
+        0.6,
+        0.38
+      ],
+      [
+        0.49,
+        0.32
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.1,
+        "width": 0.11,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.09,
+        "width": 0.1,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 1,
+        "thickness": 0.1,
+        "width": 0.11,
+        "outer": 2.4,
+        "inner": 2.6
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.02
+    }
+  },
+  "surface": {
+    "outside": "#ecece9",
+    "inside": "#d4d2cd",
+    "rim": "#bcb9b2",
+    "handle": "#ecece9",
+    "base": "#ecece9",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            600,
+            250
+          ],
+          "r": 10
+        },
+        {
+          "name": "inside",
+          "at": [
+            800,
+            170
+          ],
+          "r": 8
+        },
+        {
+          "name": "rim",
+          "at": [
+            809,
+            292
+          ],
+          "r": 2
+        }
+      ],
+      "note": "White with the black Van Nelle medallion (not modelled); the handle is not seen."
+    }
+  },
+  "notes": [
+    "Seeded with measuring/seed.mjs (the rim-front mark read on a gridded crop) and fitted with fit.mjs persp profile persp lip --keep-rim: the rim radius is the published rim diameter over the published height and stays; the camera, the wall below the rim and the handle were fitted to the mask and checked by eye on the check picture.",
+    "The saucer: the cup's lower part was traced back into the mask by hand (masks/edits.json), so the whole cup is fitted and the saucer is scored as background.",
+    "Seen from about 17 degrees; the handle is hidden behind the cup (camera azimuth 180).",
+    "IoU at full size 98.1 % (fit.mjs), tilt 16.9 degrees, camera 5.9 heights away.",
+    "Wall: 0.05 of the height at the base and 3 mm at the rim, typical for the material and set by hand: the inner-rim mark sits only a few pixels inside the outer one, too close to measure the lip (fit.mjs lip ran to its bounds on several cups)."
+  ],
+  "doubts": [
+    "The handle is not seen: its shape (a C) is assumed and only its reach comes from the published width (100 mm with the handle against a 77 mm rim).",
+    "The fitted wall has small ripples (a few per cent of the radius) that follow the outline's noise, not the cup, which is smooth.",
+    "Floor, foot ring and recess are not visible: typical values."
+  ]
+}

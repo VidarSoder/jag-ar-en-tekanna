@@ -22,7 +22,8 @@ trained yet; the page says so when given one.
     node keyboard-from-photo/publishing/build.mjs
     npx wrangler@3.114.0 pages deploy keyboard-from-photo/dist --project-name tangent --branch main   # by hand; a push does it
 Start with [docs/handoff.md](docs/handoff.md): where the work stands and what comes next. Whoever
-works here updates its "Now" section at the end of every session. Then
+works here updates its "Now" section at the end of every session. The fixed plan (model, judges,
+renders, machines, the loop) is [docs/gameplan.md](docs/gameplan.md). Then
 [docs/goal.md](docs/goal.md) and [docs/approach.md](docs/approach.md).
 
 ## Layout
@@ -32,6 +33,7 @@ keyboard-from-photo/
 ├── README.md              this map
 ├── docs/
 │   ├── handoff.md         where the work stands, what comes next, how to run it: read first, update last
+│   ├── gameplan.md        the fixed plan: two passes, the judges, the renders, the machines, the loop, the targets
 │   ├── reading-contract.md  what the reading model must output for the exact keyboard and build, and what is left
 │   ├── second-pass.md     the plan for reading key by key: the board straightened at 1536 px, a key reader per cap
 │   ├── path-traced-photos.md  the plan (not run) for a Blender Cycles share of the synthetic photos, with its cost

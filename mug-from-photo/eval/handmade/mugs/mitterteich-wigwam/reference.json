@@ -1,0 +1,250 @@
+{
+  "schema": "mug-ref/1",
+  "id": "mitterteich-wigwam",
+  "why": "A squat, wide, rounded teacup (Mitterteich 'Wigwam'), much wider than tall, with a printed coloured band under the rim and a C handle, on its saucer, black background.",
+  "photo": {
+    "file": "eval/handmade/photos/mitterteich-wigwam.jpg",
+    "mask": "eval/handmade/masks/mitterteich-wigwam.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          814,
+          403
+        ]
+      },
+      {
+        "what": "rim-front",
+        "at": [
+          814,
+          410
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Kop_(A)_en_schotel_(B)_van_Van_Nelle,_wit_porselein_met_kleurrijk_decor,_deel_van_twee_identieke_kop_en_schotels_\u2018Wigwam\u2019,_objectnr_90890-1.A-B(1).JPG",
+    "license": "CC BY-SA 3.0",
+    "credit": "Museum Rotterdam (Commons author field: Mitterteich, for Van Nelle, the object's maker)",
+    "set": "eval/handmade/photos (1600 px, metadata stripped), mask made here (measuring/make-masks.py)"
+  },
+  "realSize": {
+    "heightMm": 50,
+    "rimDiameterMm": 88,
+    "widthWithHandleMm": 115,
+    "saucerDiameterMm": 145,
+    "maker": "Mitterteich, for Van Nelle",
+    "product": "cup 'Wigwam'",
+    "basis": "Museum Rotterdam collection record (the object in the photo, measured by the museum): cup height 5.0 cm, width 11.5 cm (with the handle), diameter 8.8 cm; saucer 14.5 cm",
+    "sources": [
+      {
+        "url": "https://museumrotterdam.nl/collectie/item/90890-1.A-B",
+        "what": "cup height 5.0 cm, width 11.5 cm (with the handle), diameter 8.8 cm; saucer 14.5 cm"
+      }
+    ]
+  },
+  "camera": {
+    "elevationDeg": 18.07957,
+    "azimuthDeg": 90,
+    "rollDeg": -0.39656,
+    "distance": 5621.95719,
+    "scale": 467.4194,
+    "target": [
+      813.13054,
+      498.9101
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.59394,
+        0
+      ],
+      [
+        0.65072,
+        0.04
+      ],
+      [
+        0.68188,
+        0.1
+      ],
+      [
+        0.76644,
+        0.2
+      ],
+      [
+        0.83262,
+        0.3
+      ],
+      [
+        0.85569,
+        0.4
+      ],
+      [
+        0.87346,
+        0.5
+      ],
+      [
+        0.88246,
+        0.6
+      ],
+      [
+        0.8863,
+        0.7
+      ],
+      [
+        0.89574,
+        0.8
+      ],
+      [
+        0.89281,
+        0.9
+      ],
+      [
+        0.88,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.05
+      ],
+      [
+        1,
+        0.05
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.05,
+      "footWidth": 0.05,
+      "recess": 0.02,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.09,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "c",
+    "path": [
+      [
+        0.89573,
+        0.80836
+      ],
+      [
+        1.09224,
+        0.77871
+      ],
+      [
+        1.16951,
+        0.64501
+      ],
+      [
+        1.15484,
+        0.57488
+      ],
+      [
+        1.14389,
+        0.52842
+      ],
+      [
+        1.07035,
+        0.37515
+      ],
+      [
+        0.78487,
+        0.22445
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.11982,
+        "width": 0.12078,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.09701,
+        "width": 0.12078,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 1,
+        "thickness": 0.065,
+        "width": 0.12078,
+        "outer": 2.4,
+        "inner": 2.6
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.02
+    }
+  },
+  "surface": {
+    "outside": "#e1e3e2",
+    "inside": "#cbcecf",
+    "rim": "#dcdddd",
+    "handle": "#e1e3e2",
+    "base": "#e1e3e2",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            560,
+            380
+          ],
+          "r": 6
+        },
+        {
+          "name": "inside",
+          "at": [
+            817,
+            250
+          ],
+          "r": 12
+        },
+        {
+          "name": "rim",
+          "at": [
+            817,
+            404
+          ],
+          "r": 2
+        },
+        {
+          "name": "handle",
+          "at": [
+            1230,
+            380
+          ],
+          "r": 5
+        }
+      ],
+      "note": "White with a band of coloured triangles below the rim (not modelled); handle the same white."
+    }
+  },
+  "notes": [
+    "Seeded with measuring/seed.mjs (the rim-front mark read on a gridded crop) and fitted with fit.mjs persp profile persp handle handle lip --keep-rim: the rim radius is the published rim diameter over the published height and stays; the camera, the wall below the rim and the handle were fitted to the mask and checked by eye on the check picture.",
+    "The saucer: the cup's lower part was traced back into the mask by hand (masks/edits.json), so the whole cup is fitted and the saucer is scored as background.",
+    "IoU at full size 94.3 % (fit.mjs), tilt 18.1 degrees, camera 5622.0 heights away.",
+    "Wall: 0.05 of the height at the base and 2.5 mm at the rim, typical for the material and set by hand: the inner-rim mark sits only a few pixels inside the outer one, too close to measure the lip (fit.mjs lip ran to its bounds on several cups)."
+  ],
+  "doubts": [
+    "The traced lower outline (white on white) is uncertain by about 5 px.",
+    "The model's foot sits about 15 px below the traced foot: the published height (50 mm against a 88 mm rim) looks about 5 % more than the photo shows.",
+    "The fitted wall has small ripples (a few per cent of the radius) that follow the outline's noise, not the cup, which is smooth.",
+    "Floor, foot ring and recess are not visible: typical values."
+  ]
+}
