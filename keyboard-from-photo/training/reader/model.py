@@ -3,8 +3,9 @@ of a keyboard/1 description (reader/vocab.py), and where it lies in the photo.
 
 The encoder is torchvision's MobileNetV3 (BSD-3, ImageNet weights; Large up to r4), or a timm
 backbone: RepViT-M0.9 (Apache-2.0), which won the mug part's equal-terms trial of seven phone
-backbones by 2-7 points of mask IoU (mug-from-photo/training/backbone-trial.md); TimmTaps below
-follows that part's model.py. Two kinds of output:
+backbones by 2-7 points of mask IoU (mug-from-photo/training/backbone-trial.md), or the wider
+RepViT-M1.1 (the owner's pick for the names, 2026-10-31: 81 % on ImageNet against 79 %, at 1.3x the
+time and 16.9 MB in float16 against 10.5 at 512 px); TimmTaps below follows that part's model.py. Two kinds of output:
 
 - per pixel, from a decoder that adds the encoder's stride 8, 4 and 2 features back in (as the mug
   cut-out does): the keyboard's mask and four heat maps, one per corner of the case's top
@@ -37,7 +38,7 @@ BACKBONES = {
 }
 
 
-TIMM_BACKBONES = {"repvit_m0_9": "repvit_m0_9.dist_450e_in1k"}
+TIMM_BACKBONES = {"repvit_m0_9": "repvit_m0_9.dist_450e_in1k", "repvit_m1_1": "repvit_m1_1.dist_450e_in1k"}
 
 
 class TimmTaps(nn.Module):

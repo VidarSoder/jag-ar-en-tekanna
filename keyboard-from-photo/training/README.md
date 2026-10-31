@@ -37,10 +37,11 @@ training/
 │   │                  light and its shadow, things on the desk, a phone-like camera; the exact mask; corners projected
 │   ├── make-synth.mjs drives Chrome over the built boards: photos/, masks/, scenes.jsonl
 │   ├── make-many.sh   describe + draw in chunks, so the GLBs never pile up
+│   ├── make-many-pro.sh  make-many.sh on the MacBook Pro, in a fresh copy, after its masking
 │   ├── mesh-boards.py the branded Sketchfab models judged good, as boards for make-synth.mjs --meshes (mask and,
 │   │                  where known, size only: which side is a mesh's back is not known)
 │   └── vendor/three@0.169.0/  three.js (MIT) and the loaders render.html uses
-├── real/              real photos for training (the owner's list, sources/real-photos.csv: 7,628 openly licensed)
+├── real/              real photos for training (the owner's list, sources/real-photos.csv: 7,710 openly licensed)
 │   ├── fetch-real.py  downloads them politely onto the SSD (data/real), leaving out gold photos; retries failures
 │   ├── mask-real.py   the gold set's teacher (BiRefNet-lite, PyTorch on MPS) and clean-up; --part i/n to share
 │   │                  the work between the two Macs

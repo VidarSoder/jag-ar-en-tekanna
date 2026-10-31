@@ -1,4 +1,4 @@
-"""Real keyboard photos for training, from the owner's list (training/sources/real-photos.csv: 7,628
+"""Real keyboard photos for training, from the owner's list (training/sources/real-photos.csv: 7,710
 openly licensed photos with their source, licence, author, kind and confidence). Downloads each
 one, politely (one request a second per host, hosts in parallel), into training/data/real/photos/
 (a link to the SSD), the longest side at most 1600 px, EXIF stripped, as JPEG.

@@ -166,7 +166,7 @@ def score_gold(net, gold, device):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
-    ap.add_argument("--backbone", default="mnv3l", help="mnv3s, mnv3l or repvit_m0_9")
+    ap.add_argument("--backbone", default="mnv3l", help="mnv3s, mnv3l, repvit_m0_9 or repvit_m1_1")
     ap.add_argument("--heads", default="mean", help="mean, or keyboard: the names and colours also pooled over the model's own mask")
     ap.add_argument("--input", type=int, default=INPUT, help="the photos' side in pixels")
     ap.add_argument("--extra", action="append", default=[], help="another scene folder (photos/, masks/, scenes.jsonl) to train on too, e.g. the branded meshes")

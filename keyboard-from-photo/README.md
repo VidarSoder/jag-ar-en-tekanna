@@ -95,8 +95,9 @@ keyboard-from-photo/
 └── eval/
     ├── gold/              the gold set: openly licensed keyboard photos with checked answers (own README:
     │                      photos/, teacher/, masks/, gold.json, make-masks.py, review-sheet.py, make-gallery.py)
-    └── references/        the 3D gold: our own model of each gold keyboard, measured from its photo and
-                           scored against it (own README)
+    ├── references/        the 3D gold: our own model of each gold keyboard, measured from its photo and
+    │                      scored against it (own README)
+    └── teachers/          which offline mask teacher labels the real training photos, tried on gold (own README)
 ```
 
 Add folders as the work needs them, grouped by responsibility as in mug-from-photo (`app/`,
