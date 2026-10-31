@@ -301,6 +301,20 @@ good training material.
 - **Not the camera's**: on a phone held sideways the stage leaves the viewer a strip (643 x 102 px
   at 667 x 375, the shared stage layout); the board fills its height, but the strip is small.
 
+### Real photos, RepViT, the second pass (2026-10-31)
+
+- **Real photos for training:** the owner's list of 7,628 (training/sources/real-photos.csv) is fetched
+  onto the SSD (training/data/real, a link to /Volumes/SSD/seetangent/real-photos), masked with the
+  gold teacher on both Macs (training/real/mask-both.sh), and checked (check-real.py, with r3 as a
+  second opinion). About one in four is a clean whole keyboard: expect about 1,500 for training.
+- **r4** (named boards) did not beat r3 on gold; r3 stays live. **r5:** RepViT-M0.9 (the mug part's
+  backbone trial winner) with keyboard-weighted heads; r5-synth (synthetic and meshes, 384 px) trains
+  on the 5070, then r5 at 512 px from it with re-rendered synthetic photos and the clean real photos.
+  The page can already run a RepViT reader (the port session's 6af0c95, not yet merged).
+- **The second pass** (the owner, 2026-10-31: "really high quality on the viewing on the second
+  pass"): docs/second-pass.md. The board straightened from the first pass's corners at 1536 px across
+  (about 70 px a key) and read key by key; next after r5.
+
 ## Next, in order
 
 1. **Deploy on push**: `.github/workflows/deploy-sites.yml` (commit `1c8acbc`) deploys `tangent` and

@@ -33,6 +33,7 @@ keyboard-from-photo/
 ├── docs/
 │   ├── handoff.md         where the work stands, what comes next, how to run it: read first, update last
 │   ├── reading-contract.md  what the reading model must output for the exact keyboard and build, and what is left
+│   ├── second-pass.md     the plan for reading key by key: the board straightened at 1536 px, a key reader per cap
 │   ├── goal.md            what the gold set must hold before anything is built; the named boards
 │   ├── sweclockers-study.md  the owner's study of what Swedish keyboard owners use: the priorities
 │   ├── taxonomy.md        how keyboards are categorised (form, layout, keys, keycaps, switches, case), with sources
