@@ -35,6 +35,8 @@ keyboard-from-photo/
 │   ├── reading-contract.md  what the reading model must output for the exact keyboard and build, and what is left
 │   ├── second-pass.md     the plan for reading key by key: the board straightened at 1536 px, a key reader per cap
 │   ├── path-traced-photos.md  the plan (not run) for a Blender Cycles share of the synthetic photos, with its cost
+│   ├── pass-two-renders.md  the plan (not run) for the second pass's 2048 px renders: per-key labels, straightening
+│   │                      and pass 1's corner error applied at crop time, the runs and their cost
 │   ├── goal.md            what the gold set must hold before anything is built; the named boards
 │   ├── sweclockers-study.md  the owner's study of what Swedish keyboard owners use: the priorities
 │   ├── taxonomy.md        how keyboards are categorised (form, layout, keys, keycaps, switches, case), with sources
