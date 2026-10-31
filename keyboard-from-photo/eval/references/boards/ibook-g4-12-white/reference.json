@@ -1,0 +1,1445 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "ibook-g4-12-white",
+  "name": "Apple iBook G4 12-inch, white, US",
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "chiclet",
+   "integration": "laptop",
+   "keyCount": 82
+  },
+  "layout": {
+   "standard": "ansi",
+   "enter": "other",
+   "leftShift": "ansi",
+   "rightShift": "other",
+   "backspace": "other",
+   "bottomRow": "apple",
+   "functionRow": "half-height",
+   "arrows": "inverted-t-half-height",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keys": [
+   {
+    "x": 0.0,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "esc",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 0.08,
+    "w": 0.5,
+    "h": 0.5,
+    "profileRow": "uniform"
+   },
+   {
+    "x": 1.5,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "☼",
+     "extra": [
+      "F1"
+     ],
+     "layout": "fkey-apple"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "☀",
+     "extra": [
+      "F2"
+     ],
+     "layout": "fkey-apple"
+    }
+   },
+   {
+    "x": 3.5,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "🔇",
+     "extra": [
+      "F3"
+     ],
+     "layout": "fkey-apple"
+    }
+   },
+   {
+    "x": 4.5,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "🔉",
+     "extra": [
+      "F4"
+     ],
+     "layout": "fkey-apple"
+    }
+   },
+   {
+    "x": 5.5,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "🔊",
+     "extra": [
+      "F5"
+     ],
+     "layout": "fkey-apple"
+    }
+   },
+   {
+    "x": 6.5,
+    "y": 0.08,
+    "w": 0.5,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "●",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#f4f4f2"
+    }
+   },
+   {
+    "x": 7.0,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "num\nlock",
+     "extra": [
+      "F6"
+     ],
+     "layout": "fkey-apple"
+    }
+   },
+   {
+    "x": 8.0,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "extra": [
+      "F7"
+     ],
+     "layout": "fkey-apple"
+    }
+   },
+   {
+    "x": 9.0,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "extra": [
+      "F8"
+     ],
+     "layout": "fkey-apple"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "extra": [
+      "F9"
+     ],
+     "layout": "fkey-apple"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "extra": [
+      "F10"
+     ],
+     "layout": "fkey-apple"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "extra": [
+      "F11"
+     ],
+     "layout": "fkey-apple"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 0.08,
+    "w": 0.5,
+    "h": 0.5,
+    "profileRow": "uniform"
+   },
+   {
+    "x": 13.5,
+    "y": 0.08,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "⏏",
+     "extra": [
+      "F12"
+     ],
+     "layout": "fkey-apple"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "`",
+     "shift": "~",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "1",
+     "shift": "!",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 2.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "2",
+     "shift": "@",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 3.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "3",
+     "shift": "#",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 4.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "4",
+     "shift": "$",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 5.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "5",
+     "shift": "%",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 6.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "6",
+     "shift": "^",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 7.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "7",
+     "shift": "&",
+     "altgr": "7",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 8.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "8",
+     "shift": "*",
+     "altgr": "8",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 9.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "9",
+     "shift": "(",
+     "altgr": "9",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "0",
+     "shift": ")",
+     "altgr": "/",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "-",
+     "shift": "_",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "=",
+     "shift": "+",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 0.5,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "delete",
+     "layout": "right-bottom"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 1.5,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "tab",
+     "layout": "left-bottom"
+    }
+   },
+   {
+    "x": 1.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "Q"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "W"
+    }
+   },
+   {
+    "x": 3.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "E"
+    }
+   },
+   {
+    "x": 4.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "R"
+    }
+   },
+   {
+    "x": 5.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "T"
+    }
+   },
+   {
+    "x": 6.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "Y"
+    }
+   },
+   {
+    "x": 7.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "U",
+     "altgr": "4"
+    }
+   },
+   {
+    "x": 8.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "I",
+     "altgr": "5"
+    }
+   },
+   {
+    "x": 9.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "O",
+     "altgr": "6"
+    }
+   },
+   {
+    "x": 10.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "P",
+     "altgr": "*"
+    }
+   },
+   {
+    "x": 11.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "[",
+     "shift": "{",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "]",
+     "shift": "}",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 13.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "\\",
+     "shift": "|",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 2.5,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "caps lock",
+     "extra": [
+      "●"
+     ],
+     "layout": "left-bottom"
+    }
+   },
+   {
+    "x": 1.75,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "A"
+    }
+   },
+   {
+    "x": 2.75,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "S"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "D"
+    }
+   },
+   {
+    "x": 4.75,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F"
+    }
+   },
+   {
+    "x": 5.75,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "G"
+    }
+   },
+   {
+    "x": 6.75,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "H"
+    }
+   },
+   {
+    "x": 7.75,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "J",
+     "altgr": "1"
+    }
+   },
+   {
+    "x": 8.75,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "K",
+     "altgr": "2"
+    }
+   },
+   {
+    "x": 9.75,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "L",
+     "altgr": "3"
+    }
+   },
+   {
+    "x": 10.75,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": ";",
+     "shift": ":",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.75,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "'",
+     "shift": "\"",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.75,
+    "y": 2.5,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "return",
+     "extra": [
+      "enter"
+     ],
+     "layout": "right-bottom"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 3.5,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "shift",
+     "layout": "left-bottom"
+    }
+   },
+   {
+    "x": 2.25,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "Z"
+    }
+   },
+   {
+    "x": 3.25,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "X"
+    }
+   },
+   {
+    "x": 4.25,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "C"
+    }
+   },
+   {
+    "x": 5.25,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "V"
+    }
+   },
+   {
+    "x": 6.25,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "B"
+    }
+   },
+   {
+    "x": 7.25,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "N"
+    }
+   },
+   {
+    "x": 8.25,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "M",
+     "altgr": "0"
+    }
+   },
+   {
+    "x": 9.25,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.25,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "altgr": "+",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.25,
+    "y": 3.5,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "shift",
+     "layout": "right-bottom"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "fn",
+     "layout": "left-bottom"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "ctrl",
+     "layout": "left-bottom"
+    }
+   },
+   {
+    "x": 2.0,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "option",
+     "extra": [
+      "alt"
+     ],
+     "layout": "apple-mod"
+    }
+   },
+   {
+    "x": 3.0,
+    "y": 4.5,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "",
+     "extra": [
+      "⌘"
+     ],
+     "layout": "apple-mod"
+    }
+   },
+   {
+    "x": 4.25,
+    "y": 4.5,
+    "w": 5.0,
+    "h": 1.0,
+    "profileRow": "uniform"
+   },
+   {
+    "x": 9.25,
+    "y": 4.5,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "",
+     "extra": [
+      "⌘"
+     ],
+     "layout": "apple-mod"
+    }
+   },
+   {
+    "x": 10.5,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "enter",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 11.58,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform"
+   },
+   {
+    "x": 12.58,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "page ▲",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 13.58,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform"
+   },
+   {
+    "x": 11.58,
+    "y": 5.0,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "◀ home",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 12.58,
+    "y": 5.0,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "page ▼",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 13.58,
+    "y": 5.0,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "end ▶",
+     "layout": "small"
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "chiclet",
+   "sculpt": "uniform",
+   "dish": "flat",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "mac",
+    "method": "unknown",
+    "placement": "mixed"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#f4f4f2",
+     "legend": "#8a8a8a"
+    }
+   },
+   "profileGeometry": {
+    "basis": "approximation",
+    "note": "Flat chiclet caps in a frame (Apple style), drawn by eye.",
+    "dishDepthMm": 0.0,
+    "bottomMm": {
+     "w": 15.6,
+     "d": 15.6
+    },
+    "topMm": {
+     "w": 15.2,
+     "d": 15.2
+    },
+    "rows": {
+     "uniform": {
+      "heightMm": 2.2,
+      "topTiltDeg": 0
+     }
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "scissor",
+   "resolution": {
+    "step": "cues",
+    "build": "scissor-membrane",
+    "note": "Island keys on a laptop deck: scissor keys over a membrane, the known build of this class (assumed, not visible)."
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "glossy",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "flat",
+   "integrates": [
+    "computer",
+    "battery",
+    "storage-drive",
+    "speakers"
+   ],
+   "colour": "#f2f2f0",
+   "footprintMm": {
+    "width": 283.6,
+    "depth": 224.1
+   },
+   "bezelMm": {
+    "left": 5.22,
+    "top": 28.08,
+    "right": 0.59,
+    "bottom": 92.77
+   },
+   "keySinkMm": 1.0,
+   "cornerRadiusMm": 6.0,
+   "heightMm": {
+    "front": 22.0,
+    "back": 24.0
+   },
+   "decals": [
+    {
+     "kind": "other",
+     "text": "trackpad and button",
+     "atMm": [
+      147.43,
+      45.68
+     ],
+     "sizeMm": [
+      81.78,
+      72.75
+     ],
+     "rotationDeg": 2.69
+    },
+    {
+     "kind": "other",
+     "text": "power button",
+     "atMm": [
+      221.4,
+      213.66
+     ],
+     "sizeMm": [
+      16.3,
+      22.57
+     ]
+    },
+    {
+     "kind": "other",
+     "text": "speaker grille",
+     "atMm": [
+      32.55,
+      215.77
+     ],
+     "sizeMm": [
+      21.78,
+      18.3
+     ]
+    },
+    {
+     "kind": "other",
+     "text": "speaker grille",
+     "atMm": [
+      252.94,
+      216.13
+     ],
+     "sizeMm": [
+      15.86,
+      15.65
+     ]
+    }
+   ]
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/photos/ibook-g4-12-white.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Flat laptop caps; drawn with the builder's approximate chiclet shape (no sourced numbers)."
+   },
+   "/form/integration": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "The gold mask is the base only (cut where the lid meets it); the lid and screen are left out of the reference, and the builder could not draw them."
+   },
+   "/layout/pitchMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "No catalog/boards.json entry for the iBook G4: the standard 19.05 mm pitch, so the base comes out at the key grid's scale, not Apple's size."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.25,
+    "by": "claude",
+    "note": "The base assumed 22 mm in front and 24 mm at the back (not sourced); kept, not fitted to the silhouette."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."
+   },
+   "/keys": {
+    "source": "seen",
+    "confidence": 0.65,
+    "by": "claude",
+    "note": "The three half-width caps in the F-row are blank (one carries a dark dot after F5), read as separate caps from the gaps on both sides of each; the numeric-pad legends recorded (altgr) only where read; the F-key icons after F6 were not readable and are left blank."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "by": "claude",
+    "note": "The case's outline (gold mask corners) round the fitted key grid."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "Read off the photo by eye (layout.json describe.keySinkMm)."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-11-01: Apple iBook G4 12-inch, white, open, seen from the front left and above on a white background; the gold mask is the base only (cut at the hinge), so the reference is the base and its keyboard. US English, flat white laptop keys with grey legends, read on straightened and contrast-stretched crops. A half-height F-row of esc, F1-F5, F6 (num lock) to F11 and F12 (with the eject symbol), with three half-width blank caps between them: after esc, after F5 (it carries a dark dot) and before F12; ` 1-0 - = and a 1.5 u delete; tab 1.5 u, \\ 1 u; caps lock 1.75 u with its light, return 1.75 u (enter above it); shifts 2.25 u; fn, ctrl, option (alt), the Apple-and-⌘ key 1.25 u, a 5 u space bar, the right ⌘ 1.25 u, enter, then half-height arrows: a blank, page up, a blank over home (left), page down, end (right). The small numeric-pad legends on 7 8 9 0, U I O P, J K L, M and / where they could be read. The trackpad and its button in the palm rest, the power button at the deck's back right and two speaker grilles behind the keys."
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.27401574803149603,
+   -1.3940157480314959,
+   14.610971128608924,
+   10.369816272965878
+  ],
+  "frontHeightMm": 22.0,
+  "backHeightMm": 24.0,
+  "cornerRadiusMm": 6.0,
+  "keySinkMm": 1.0
+ },
+ "legendColour": "#8a8a8a",
+ "legendDrawing": {
+  "0": {
+   "style": "small"
+  },
+  "1": {
+   "style": "center"
+  },
+  "2": {
+   "style": "fkey-apple"
+  },
+  "3": {
+   "style": "fkey-apple"
+  },
+  "4": {
+   "style": "fkey-apple"
+  },
+  "5": {
+   "style": "fkey-apple"
+  },
+  "6": {
+   "style": "fkey-apple"
+  },
+  "7": {
+   "style": "small"
+  },
+  "8": {
+   "style": "fkey-apple"
+  },
+  "9": {
+   "style": "fkey-apple"
+  },
+  "10": {
+   "style": "fkey-apple"
+  },
+  "11": {
+   "style": "fkey-apple"
+  },
+  "12": {
+   "style": "fkey-apple"
+  },
+  "13": {
+   "style": "fkey-apple"
+  },
+  "14": {
+   "style": "center"
+  },
+  "15": {
+   "style": "fkey-apple"
+  },
+  "16": {
+   "style": "stack"
+  },
+  "17": {
+   "style": "stack"
+  },
+  "18": {
+   "style": "stack"
+  },
+  "19": {
+   "style": "stack"
+  },
+  "20": {
+   "style": "stack"
+  },
+  "21": {
+   "style": "stack"
+  },
+  "22": {
+   "style": "stack"
+  },
+  "23": {
+   "style": "stack"
+  },
+  "24": {
+   "style": "stack"
+  },
+  "25": {
+   "style": "stack"
+  },
+  "26": {
+   "style": "stack"
+  },
+  "27": {
+   "style": "stack"
+  },
+  "28": {
+   "style": "stack"
+  },
+  "29": {
+   "style": "right-bottom"
+  },
+  "30": {
+   "style": "left-bottom"
+  },
+  "31": {
+   "style": "center"
+  },
+  "32": {
+   "style": "center"
+  },
+  "33": {
+   "style": "center"
+  },
+  "34": {
+   "style": "center"
+  },
+  "35": {
+   "style": "center"
+  },
+  "36": {
+   "style": "center"
+  },
+  "37": {
+   "style": "center"
+  },
+  "38": {
+   "style": "center"
+  },
+  "39": {
+   "style": "center"
+  },
+  "40": {
+   "style": "center"
+  },
+  "41": {
+   "style": "stack"
+  },
+  "42": {
+   "style": "stack"
+  },
+  "43": {
+   "style": "stack"
+  },
+  "44": {
+   "style": "left-bottom"
+  },
+  "45": {
+   "style": "center"
+  },
+  "46": {
+   "style": "center"
+  },
+  "47": {
+   "style": "center"
+  },
+  "48": {
+   "style": "center"
+  },
+  "49": {
+   "style": "center"
+  },
+  "50": {
+   "style": "center"
+  },
+  "51": {
+   "style": "center"
+  },
+  "52": {
+   "style": "center"
+  },
+  "53": {
+   "style": "center"
+  },
+  "54": {
+   "style": "stack"
+  },
+  "55": {
+   "style": "stack"
+  },
+  "56": {
+   "style": "right-bottom"
+  },
+  "57": {
+   "style": "left-bottom"
+  },
+  "58": {
+   "style": "center"
+  },
+  "59": {
+   "style": "center"
+  },
+  "60": {
+   "style": "center"
+  },
+  "61": {
+   "style": "center"
+  },
+  "62": {
+   "style": "center"
+  },
+  "63": {
+   "style": "center"
+  },
+  "64": {
+   "style": "center"
+  },
+  "65": {
+   "style": "stack"
+  },
+  "66": {
+   "style": "stack"
+  },
+  "67": {
+   "style": "stack"
+  },
+  "68": {
+   "style": "right-bottom"
+  },
+  "69": {
+   "style": "left-bottom"
+  },
+  "70": {
+   "style": "left-bottom"
+  },
+  "71": {
+   "style": "apple-mod"
+  },
+  "72": {
+   "style": "apple-mod"
+  },
+  "73": {
+   "style": "center"
+  },
+  "74": {
+   "style": "apple-mod"
+  },
+  "75": {
+   "style": "small"
+  },
+  "76": {
+   "style": "center"
+  },
+  "77": {
+   "style": "small"
+  },
+  "78": {
+   "style": "center"
+  },
+  "79": {
+   "style": "small"
+  },
+  "80": {
+   "style": "small"
+  },
+  "81": {
+   "style": "small"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 59.5,
+ "camera": {
+  "focalPx": 1808.72,
+  "rotvec": [
+   -1.012404,
+   0.264382,
+   0.389998
+  ],
+  "translationMm": [
+   -186.221,
+   107.89,
+   622.446
+  ],
+  "k1": -0.10349,
+  "imagePx": [
+   1600,
+   1200
+  ],
+  "positionMm": [
+   389.8,
+   -346.6,
+   402.1
+  ]
+ }
+}

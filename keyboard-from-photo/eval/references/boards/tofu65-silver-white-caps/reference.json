@@ -792,21 +792,21 @@
    "sideProfile": "wedge",
    "cornerRadiusMm": 2.0,
    "heightMm": {
-    "front": 18.5,
-    "back": 32.5
+    "front": 19.0,
+    "back": 31.0
    },
    "colour": "#b9bbbd",
    "footprintMm": {
-    "width": 313.7,
-    "depth": 115.7
+    "width": 318.2,
+    "depth": 107.0
    },
    "bezelMm": {
-    "left": 4.46,
-    "top": 17.74,
-    "right": 4.46,
-    "bottom": 2.71
+    "left": 5.71,
+    "top": 7.12,
+    "right": 7.73,
+    "bottom": 4.59
    },
-   "keySinkMm": -3.0
+   "keySinkMm": 1.0
   },
   "provenanceDefault": {
    "source": "measured",
@@ -822,17 +822,16 @@
     "note": "Low sculpted caps, read from their height in this view: Cherry-like (the set is not identified)."
    },
    "/case/heightMm": {
-    "source": "spec",
-    "confidence": 0.5,
+    "source": "measured",
+    "confidence": 0.4,
     "by": "claude",
-    "ref": "catalog/boards.json kbdfans-kbd67-tofu65",
-    "note": "The Tofu65 2.0's front 18.5 mm and back 32.5 mm (kbdfans.com); this photo's case may be the first Tofu65, which is not specced."
+    "note": "Front 19 mm read off the photo: the front face's 45 px against the front row's key pitch (4.1 px/mm), divided by the sine of the view's 33 degrees off vertical. The back (not visible) assumed 31 mm: the front plus a 7 degree typing angle over the case's depth (the angle sourced for the Tofu65 2.0 only, catalog/boards.json kbdfans-kbd67-tofu65)."
    },
    "/case/keySinkMm": {
     "source": "inferred",
-    "confidence": 0.3,
+    "confidence": 0.4,
     "by": "claude",
-    "note": "The caps' skirts stand a little above the case's rim (the front row's front faces show whole above it): -3 mm, read by eye; the sourced heights then hold (a silhouette fit of the heights gives an unphysical 4 mm front)."
+    "note": "The case's high walls stand round the plate: the caps' skirts end about level with the rim's inner edge (read on the front row)."
    },
    "/keycaps/legends/language": {
     "source": "seen",
@@ -852,6 +851,12 @@
     "by": "claude",
     "note": "control, system, alt 1.25 u, a 6.25 u space bar, alt, fn, ctrl 1 u each, then the arrows."
    },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Not the Tofu65 2.0 of catalog/boards.json (313.7 x 115.7 mm): its 115.7 mm depth leaves about 20 mm of border front and back, but this photo, taken from the front and above, shows only a thin rim behind the number row and in front of the bottom row (a few mm each, the top face that a deep back border would show is not there); the width (about 4.5 mm a side) fits either. catalog/boards.json has no entry for the first Tofu65, so the size is the key grid in key units times 19.05 mm plus the border fitted to the gold silhouette through the camera, the heights held."
+   },
    "/case/colour": {
     "source": "seen",
     "by": "claude",
@@ -866,11 +871,6 @@
     "source": "measured",
     "by": "claude",
     "note": "The case's outline (gold mask corners) round the fitted key grid."
-   },
-   "/case/footprintMm": {
-    "source": "spec",
-    "by": "claude",
-    "note": "The case kept at its sourced size (313.7 x 115.7 mm, layout.json describe.caseSizeMm, from catalog/boards.json); centred on the key grid (assumed), only its heights fitted to the silhouette."
    }
   },
   "notes": "Read off the photo by Claude, 2026-10-31: a KBDfans Tofu65 in a silver aluminium case, seen from the front and above on a grey sweep. 65 %, 68 keys, ANSI: the number row with Esc and a 2 u backspace, then home, pg up, pg dn, end down the right column; tab 1.5, \\ 1.5; caps lock 1.75, a 2.25 u Enter; shift 2.25, a 1.75 u right shift, the up arrow; control, system, alt at 1.25, a 6.25 u space bar, alt, fn, ctrl at 1 u and the arrows. Aftermarket white caps with black legends in one colour: a large H on Esc, an 'operation hennessey' novelty on Enter, letters at the upper left, the shifted sign above the unshifted one at the left on the number and punctuation keys (drawn centred, 'stack'), lower-case words at the left (tab, caps lock, shift, control, system, alt, backspace) and small words on the 1 u keys, arrows as arrows. Fitted by the outline's corners (the answers', front corners on the top edge of the front side) with two projective terms; every key fits."
@@ -878,15 +878,15 @@
  "pitchMm": 19.05,
  "case": {
   "extentU": [
-   -0.23412073490813648,
-   -0.9312335958005248,
-   16.234120734908135,
-   5.142257217847769
+   -0.29973753280839893,
+   -0.373753280839895,
+   16.405774278215222,
+   5.240944881889764
   ],
-  "frontHeightMm": 18.5,
-  "backHeightMm": 32.5,
+  "frontHeightMm": 19.0,
+  "backHeightMm": 31.0,
   "cornerRadiusMm": 2.0,
-  "keySinkMm": -3.0
+  "keySinkMm": 1.0
  },
  "legendColour": "#1a1a1a",
  "legendDrawing": {
@@ -1096,28 +1096,28 @@
   }
  },
  "keysFrom": "keys",
- "cameraTiltDeg": 33.1,
+ "cameraTiltDeg": 32.5,
  "camera": {
-  "focalPx": 1694.97,
+  "focalPx": 1686.39,
   "rotvec": [
-   -0.578163,
-   -0.020513,
-   0.001956
+   -0.567426,
+   -0.020401,
+   0.002086
   ],
   "translationMm": [
-   -166.792,
-   38.393,
-   409.74
+   -167.972,
+   37.927,
+   404.167
   ],
-  "k1": -0.01399,
+  "k1": -0.01389,
   "imagePx": [
    1920,
    1440
   ],
   "positionMm": [
-   158.7,
-   -192.4,
-   367.4
+   160.1,
+   -185.8,
+   364.5
   ]
  }
 }

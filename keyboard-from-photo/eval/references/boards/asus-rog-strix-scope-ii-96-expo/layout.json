@@ -1,0 +1,924 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: an ASUS ROG Strix Scope II 96 Wireless on a white trade-show stand (the sign beside it names it), seen from the front left and above, per-key RGB lit. 99 keys, ANSI shapes, Korean legends. F-row: Esc (Reset on its front), F1-F4, F5-F8, F9-F12 in groups with media and light icons on the caps' fronts, Home (End), then Ins (ScrLk), Del (Pause), PgUp, PgDn over the numpad. Main block: ` 1-= and a 2 u backspace; Tab 1.5 ... a 1.5 u \\ | with ₩; Caps 1.75 ... a 2.25 u Enter; Shift 2.25 ... a 1.75 u right Shift; Ctrl, Windows, Alt 1.25, a 6.25 u space bar printed REPUBLIC OF GAMERS with the ROG eye, then Alt (한/영), Fn and a 한자 key with a Copilot-like logo, each 1 u. The arrows sit under the right Shift (up at 14 u) and run on to the numpad's first column; the numpad (Num / * -, 7 8 9 and a tall +, 4 5 6, 1 2 3 and a tall Enter, 0 and . at the second and third columns) stands about 0.25 u right of the main block, a column of lock and mode lights between them. Letters carry the Latin letter at the top and the dubeolsik Hangul jamo below (the shifted jamo at the left where printed); number keys the digit and its shifted sign side by side, a second Fn-layer legend printed on many caps' front faces (I-V, Default, Pair, $1-$3, Fn Lock, PC/Mac, Speed Tap, Lock, Macro, PrtSc, Light+/-, Mode). A volume knob sticks out of the case's left side (in the mask); a ROG NX Snow V2 switch card rests on the back edge over F1-F4 and blue tape tabs hold the front corners (both out of the mask, not drawn). Fitted by the answers' corners with two projective terms; the F-row groups placed by the seam fit (F1 at 1.35 u, F5 5.8, F9 9.83, Home 14.18, Ins 15.31).",
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   1.25,
+   0
+  ],
+  "f5": [
+   5.5,
+   0
+  ],
+  "f9": [
+   9.75,
+   0
+  ],
+  "home": [
+   14,
+   0
+  ],
+  "fnav": [
+   15.25,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "arrows": [
+   13,
+   0
+  ],
+  "pad": [
+   15.25,
+   0
+  ]
+ },
+ "guess": [
+  84,
+  67,
+  20,
+  0.95
+ ],
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "home",
+   0,
+   "Home:1"
+  ],
+  [
+   "fnav",
+   0,
+   "Ins:1 | Del:1 | PgUp:1 | PgDn:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1 | Fn:1 | Hanja:1"
+  ],
+  [
+   "arrows",
+   4.25,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   1.25,
+   "Num:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2.25,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   3.25,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   4.25,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   5.25,
+   "_:1 | Pad 0:1 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "Esc",
+   "extra": [
+    "Reset"
+   ],
+   "style": "fkey"
+  },
+  "F1": {
+   "main": "F1",
+   "extra": [
+    "☼"
+   ],
+   "style": "fkey"
+  },
+  "F2": {
+   "main": "F2",
+   "extra": [
+    "☀"
+   ],
+   "style": "fkey"
+  },
+  "F3": {
+   "main": "F3",
+   "extra": [
+    "⁂"
+   ],
+   "style": "fkey"
+  },
+  "F4": {
+   "main": "F4",
+   "extra": [
+    "🔍"
+   ],
+   "style": "fkey"
+  },
+  "F5": {
+   "main": "F5",
+   "extra": [
+    "☼"
+   ],
+   "style": "fkey"
+  },
+  "F6": {
+   "main": "F6",
+   "extra": [
+    "☀"
+   ],
+   "style": "fkey"
+  },
+  "F7": {
+   "main": "F7",
+   "extra": [
+    "⏮"
+   ],
+   "style": "fkey"
+  },
+  "F8": {
+   "main": "F8",
+   "extra": [
+    "⏯"
+   ],
+   "style": "fkey"
+  },
+  "F9": {
+   "main": "F9",
+   "extra": [
+    "⏭"
+   ],
+   "style": "fkey"
+  },
+  "F10": {
+   "main": "F10",
+   "extra": [
+    "🔇"
+   ],
+   "style": "fkey"
+  },
+  "F11": {
+   "main": "F11",
+   "extra": [
+    "🔉"
+   ],
+   "style": "fkey"
+  },
+  "F12": {
+   "main": "F12",
+   "extra": [
+    "🔊"
+   ],
+   "style": "fkey"
+  },
+  "Home": {
+   "main": "Home",
+   "extra": [
+    "End"
+   ],
+   "style": "fkey"
+  },
+  "Ins": {
+   "main": "Ins",
+   "extra": [
+    "ScrLk"
+   ],
+   "style": "fkey"
+  },
+  "Del": {
+   "main": "Del",
+   "extra": [
+    "Pause"
+   ],
+   "style": "fkey"
+  },
+  "PgUp": {
+   "main": "PgUp",
+   "style": "small"
+  },
+  "PgDn": {
+   "main": "PgDn",
+   "style": "small"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "stack"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "extra": [
+    "I"
+   ],
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "extra": [
+    "II"
+   ],
+   "style": "stack"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "extra": [
+    "III"
+   ],
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "extra": [
+    "IV"
+   ],
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "extra": [
+    "V"
+   ],
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "extra": [
+    "Default"
+   ],
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "extra": [
+    "Pair"
+   ],
+   "style": "stack"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "extra": [
+    "$1"
+   ],
+   "style": "stack"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "extra": [
+    "$2"
+   ],
+   "style": "stack"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "extra": [
+    "$3"
+   ],
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "extra": [
+    "Fn Lock"
+   ],
+   "style": "stack"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "extra": [
+    "₩"
+   ],
+   "style": "stack"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "↹",
+   "extra": [
+    "PC/Mac"
+   ],
+   "style": "center"
+  },
+  "Caps Lock": {
+   "main": "Caps",
+   "extra": [
+    "Speed Tap"
+   ],
+   "style": "small"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "Q": {
+   "main": "Q",
+   "altgr": "ㅂ",
+   "extra": [
+    "ㅃ"
+   ],
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "altgr": "ㅈ",
+   "extra": [
+    "ㅉ"
+   ],
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "altgr": "ㄷ",
+   "extra": [
+    "ㄸ"
+   ],
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "altgr": "ㄱ",
+   "extra": [
+    "ㄲ"
+   ],
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "altgr": "ㅅ",
+   "extra": [
+    "ㅆ"
+   ],
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "altgr": "ㅛ",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "altgr": "ㅕ",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "altgr": "ㅑ",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "altgr": "ㅐ",
+   "extra": [
+    "ㅒ"
+   ],
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "altgr": "ㅔ",
+   "extra": [
+    "ㅖ",
+    "PrtSc"
+   ],
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "altgr": "ㅁ",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "altgr": "ㄴ",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "altgr": "ㅇ",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "altgr": "ㄹ",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "altgr": "ㅎ",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "altgr": "ㅗ",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "altgr": "ㅓ",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "altgr": "ㅏ",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "altgr": "ㅣ",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "altgr": "ㅋ",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "altgr": "ㅌ",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "altgr": "ㅊ",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "altgr": "ㅍ",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "altgr": "ㅠ",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "altgr": "ㅜ",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "altgr": "ㅡ",
+   "style": "center"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "extra": [
+    "⌥",
+    "Lock"
+   ],
+   "style": "center"
+  },
+  "Alt": {
+   "main": "Alt",
+   "extra": [
+    "⌘",
+    "Macro"
+   ],
+   "style": "small"
+  },
+  "Space": {
+   "main": "REPUBLIC OF GAMERS",
+   "style": "left-small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "extra": [
+    "한/영"
+   ],
+   "style": "fkey"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "small"
+  },
+  "Hanja": {
+   "main": "한자",
+   "extra": [
+    "▤"
+   ],
+   "style": "small"
+  },
+  "Up": {
+   "main": "∧",
+   "extra": [
+    "Light+"
+   ],
+   "style": "center"
+  },
+  "Left": {
+   "main": "<",
+   "extra": [
+    "< Mode"
+   ],
+   "style": "center"
+  },
+  "Down": {
+   "main": "∨",
+   "extra": [
+    "Light-"
+   ],
+   "style": "center"
+  },
+  "Right": {
+   "main": ">",
+   "extra": [
+    "Mode >"
+   ],
+   "style": "center"
+  },
+  "Num": {
+   "main": "Num",
+   "style": "small"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "-",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Pad 7": {
+   "main": "7",
+   "extra": [
+    "Home"
+   ],
+   "style": "numpad"
+  },
+  "Pad 8": {
+   "main": "8",
+   "extra": [
+    "∧"
+   ],
+   "style": "numpad"
+  },
+  "Pad 9": {
+   "main": "9",
+   "extra": [
+    "PgUp"
+   ],
+   "style": "numpad"
+  },
+  "Pad 4": {
+   "main": "4",
+   "extra": [
+    "<"
+   ],
+   "style": "numpad"
+  },
+  "Pad 6": {
+   "main": "6",
+   "extra": [
+    ">"
+   ],
+   "style": "numpad"
+  },
+  "Pad 1": {
+   "main": "1",
+   "extra": [
+    "End"
+   ],
+   "style": "numpad"
+  },
+  "Pad 2": {
+   "main": "2",
+   "extra": [
+    "∨"
+   ],
+   "style": "numpad"
+  },
+  "Pad 3": {
+   "main": "3",
+   "extra": [
+    "PgDn"
+   ],
+   "style": "numpad"
+  },
+  "Pad 0": {
+   "main": "0",
+   "extra": [
+    "Ins"
+   ],
+   "style": "numpad"
+  },
+  "Pad .": {
+   "main": ".",
+   "extra": [
+    "Del"
+   ],
+   "style": "numpad"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#e6e6e6",
+ "describe": {
+  "name": "ASUS ROG Strix Scope II 96 Wireless, Korean, at an expo",
+  "decals": [
+   {
+    "kind": "light",
+    "text": "lock and mode lights between the main block and the numpad",
+    "photoBoxPx": [
+     1440,
+     665,
+     1480,
+     845
+    ]
+   }
+  ],
+  "features": {
+   "controls": [
+    {
+     "kind": "knob",
+     "label": "volume knob on the case's left side, turned about a horizontal axis (not drawn: the builder draws knobs standing on the case top)"
+    }
+   ]
+  },
+  "colours": {
+   "case": "#4a4c50",
+   "cap": "#1e1e20",
+   "legend": "#e6e6e6"
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json asus-rog-strix-scope (Strix Scope II): ROG NX MX-style switches (the switch card on the board names the NX Snow V2) on a plate over a PCB."
+   },
+   "plate": {
+    "colour": "#4a4c50"
+   }
+  },
+  "switches": {
+   "family": "mx",
+   "name": "ROG NX Snow V2",
+   "feel": "linear"
+  },
+  "frontHeightMm": 12.0,
+  "backHeightMm": 18.0,
+  "fitHeights": false,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": -7.4,
+  "form": {
+   "size": "96",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "other",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "ko-KR",
+    "languages": [
+     "en-US",
+     "ko-KR"
+    ],
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "unknown",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0,
+   "heightMm": {
+    "front": 12.0,
+    "back": 18.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Sculpted OEM-like rows (the stock caps' look, not sourced)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json asus-rog-strix-scope has the full-size Scope II at 37 mm overall, not the 96. Read as including the caps: the back is 37 less the F-row cap (OEM R5 11.2 mm) and the caps' 7.4 mm over the plate, about 18 mm; the front assumed 12 mm. Held, not fitted (a silhouette fit trades the heights against the case's depth from this angle)."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "No catalog/boards.json size for the Strix Scope II 96: the key grid in key units times 19.05 mm, the case's extent fitted to the gold silhouette through the camera (the mask's outline drawn by eye: the knob in, the switch card and tape tabs out)."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Caps floating over a gunmetal plate level with the rim: an MX housing's height above the plate."
+   },
+   "/keycaps/legends/languages": {
+    "source": "seen",
+    "confidence": 0.85,
+    "by": "claude",
+    "note": "Latin letters with the dubeolsik Hangul jamo (unshifted in altgr, the shifted double consonant or vowel first in extra where printed); the builder's fonts have no Hangul, so the jamo, 한/영 and 한자 are in the description but not drawn. Fn-layer legends printed on the caps' front faces follow in extra (drawn under the main legend on F-keys and nav keys, not drawn elsewhere). F-key icons drawn with the nearest signs the fonts have; the Copilot-like logo on the 한자 key and the icons on PgUp and PgDn are not recorded as characters. The ROG eye on the space bar is not drawn."
+   },
+   "/features/controls": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "A volume knob on the left side of the case; recorded without a place: the builder draws a knob standing on the case top, not one turned about a horizontal axis out of the side."
+   },
+   "/switches": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The switch card resting on the board names ROG NX Snow V2 (refined linear); that the board carries them is inferred."
+   },
+   "/internals/plate/colour": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The gunmetal top plate under the floating caps is the case's colour."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "The column of lock and mode lights between the main block and the numpad, boxed in the photo by eye."
+   }
+  }
+ },
+ "corners": [
+  [
+   195.8,
+   482.4
+  ],
+  [
+   1762.6,
+   567.4
+  ],
+  [
+   1864.3,
+   1091.5
+  ],
+  [
+   109.4,
+   1046.9
+  ]
+ ],
+ "perspective": true,
+ "yScaleRange": 0.25
+}

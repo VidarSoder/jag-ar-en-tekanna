@@ -346,16 +346,11 @@
     "note": "catalog/boards.json kbdfans-kbd67-tofu65: a kit for MX-style switches on a plate over a PCB (the switches themselves are not seen)."
    }
   },
-  "caseSizeMm": [
-   313.7,
-   115.7
-  ],
-  "caseCentred": "x",
   "fitHeights": false,
-  "frontHeightMm": 18.5,
-  "backHeightMm": 32.5,
+  "frontHeightMm": 19.0,
+  "backHeightMm": 31.0,
   "cornerRadiusMm": 2.0,
-  "keySinkMm": -3.0,
+  "keySinkMm": 1.0,
   "form": {
    "size": "65",
    "arrangement": "row-stagger",
@@ -395,8 +390,8 @@
    "sideProfile": "wedge",
    "cornerRadiusMm": 2.0,
    "heightMm": {
-    "front": 18.5,
-    "back": 32.5
+    "front": 19.0,
+    "back": 31.0
    }
   },
   "provenance": {
@@ -407,17 +402,16 @@
     "note": "Low sculpted caps, read from their height in this view: Cherry-like (the set is not identified)."
    },
    "/case/heightMm": {
-    "source": "spec",
-    "confidence": 0.5,
+    "source": "measured",
+    "confidence": 0.4,
     "by": "claude",
-    "ref": "catalog/boards.json kbdfans-kbd67-tofu65",
-    "note": "The Tofu65 2.0's front 18.5 mm and back 32.5 mm (kbdfans.com); this photo's case may be the first Tofu65, which is not specced."
+    "note": "Front 19 mm read off the photo: the front face's 45 px against the front row's key pitch (4.1 px/mm), divided by the sine of the view's 33 degrees off vertical. The back (not visible) assumed 31 mm: the front plus a 7 degree typing angle over the case's depth (the angle sourced for the Tofu65 2.0 only, catalog/boards.json kbdfans-kbd67-tofu65)."
    },
    "/case/keySinkMm": {
     "source": "inferred",
-    "confidence": 0.3,
+    "confidence": 0.4,
     "by": "claude",
-    "note": "The caps' skirts stand a little above the case's rim (the front row's front faces show whole above it): -3 mm, read by eye; the sourced heights then hold (a silhouette fit of the heights gives an unphysical 4 mm front)."
+    "note": "The case's high walls stand round the plate: the caps' skirts end about level with the rim's inner edge (read on the front row)."
    },
    "/keycaps/legends/language": {
     "source": "seen",
@@ -436,6 +430,12 @@
     "confidence": 0.9,
     "by": "claude",
     "note": "control, system, alt 1.25 u, a 6.25 u space bar, alt, fn, ctrl 1 u each, then the arrows."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Not the Tofu65 2.0 of catalog/boards.json (313.7 x 115.7 mm): its 115.7 mm depth leaves about 20 mm of border front and back, but this photo, taken from the front and above, shows only a thin rim behind the number row and in front of the bottom row (a few mm each, the top face that a deep back border would show is not there); the width (about 4.5 mm a side) fits either. catalog/boards.json has no entry for the first Tofu65, so the size is the key grid in key units times 19.05 mm plus the border fitted to the gold silhouette through the camera, the heights held."
    }
   }
  },
