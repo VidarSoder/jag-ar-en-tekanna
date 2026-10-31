@@ -1,0 +1,252 @@
+{
+  "schema": "mug-ref/1",
+  "id": "teema-cup-yellow",
+  "why": "Iittala Teema cup 0.22 l (Kaj Franck): a squat, wide, straight cup with a ring handle, yellow on a pale ground, with the matching yellow saucer standing behind it (the same colour as the cup, touching its outline). Studio photo by the Nasjonalmuseet (Oslo), slightly from above.",
+  "photo": {
+    "file": "eval/handmade/photos/teema-cup-yellow.jpg",
+    "mask": "eval/handmade/masks/teema-cup-yellow.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          932,
+          941
+        ]
+      },
+      {
+        "what": "rim-front",
+        "at": [
+          932,
+          949
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Teema_Kaj_Franck.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Nasjonalmuseet",
+    "set": "eval/handmade/photos (1600 px, metadata stripped), mask made here (measuring/make-masks.py)"
+  },
+  "realSize": {
+    "heightMm": 61,
+    "rimDiameterMm": 80,
+    "widthWithHandleMm": 105,
+    "capacityMl": 220,
+    "maker": "Iittala (Arabia), design Kaj Franck",
+    "product": "Teema cup 0.22 l",
+    "basis": "Iittala's product page for the Teema cup 0.22 l: height 6.1 cm, length 8 cm (the rim's diameter), width 10.5 cm (with the handle), 0.22 l",
+    "sources": [
+      {
+        "url": "https://www.iittala.com/en-gb/tableware/drinkware/mugs-and-cups/teema-cup-022l-white-1005482",
+        "what": "height 6.1 cm, length 8 cm, width 10.5 cm, volume 0.22 l (the white cup; the yellow is the same shape)"
+      },
+      {
+        "url": "https://www.finnstyle.com/iittala-teema-blue-teacup-saucer.html",
+        "what": "cup 6 x 8 cm, 22 cl (a retailer, agrees)"
+      }
+    ]
+  },
+  "camera": {
+    "elevationDeg": 12.32919,
+    "azimuthDeg": 90,
+    "rollDeg": -0.5842,
+    "distance": 17.79109,
+    "scale": 511.36171,
+    "target": [
+      931.71468,
+      1123.38086
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.54496,
+        0
+      ],
+      [
+        0.56845,
+        0.04
+      ],
+      [
+        0.57943,
+        0.1
+      ],
+      [
+        0.58441,
+        0.2
+      ],
+      [
+        0.59374,
+        0.3
+      ],
+      [
+        0.60404,
+        0.4
+      ],
+      [
+        0.61309,
+        0.5
+      ],
+      [
+        0.62125,
+        0.6
+      ],
+      [
+        0.63079,
+        0.7
+      ],
+      [
+        0.63814,
+        0.8
+      ],
+      [
+        0.64663,
+        0.9
+      ],
+      [
+        0.65574,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.05
+      ],
+      [
+        1,
+        0.0492
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.05,
+      "footWidth": 0.05,
+      "recess": 0.02,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.09,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "c",
+    "path": [
+      [
+        0.63624,
+        0.77452
+      ],
+      [
+        0.84767,
+        0.79084
+      ],
+      [
+        0.95564,
+        0.69476
+      ],
+      [
+        0.98651,
+        0.62501
+      ],
+      [
+        0.98492,
+        0.50211
+      ],
+      [
+        0.86445,
+        0.36082
+      ],
+      [
+        0.59823,
+        0.34357
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.10707,
+        "width": 0.09777,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.08223,
+        "width": 0.09777,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 1,
+        "thickness": 0.11484,
+        "width": 0.09777,
+        "outer": 2.4,
+        "inner": 2.6
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.02
+    }
+  },
+  "surface": {
+    "outside": "#f0d87e",
+    "inside": "#b7941f",
+    "rim": "#deca74",
+    "handle": "#f0d87e",
+    "base": "#f0d87e",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            800,
+            1200
+          ],
+          "r": 15
+        },
+        {
+          "name": "inside",
+          "at": [
+            850,
+            880
+          ],
+          "r": 8
+        },
+        {
+          "name": "rim",
+          "at": [
+            932,
+            945
+          ],
+          "r": 2
+        },
+        {
+          "name": "handle",
+          "at": [
+            1440,
+            1060
+          ],
+          "r": 5
+        }
+      ],
+      "note": "Yellow glaze throughout; the inside spot is in the cup's own shadow; handle the same glaze."
+    }
+  },
+  "notes": [
+    "Seeded with measuring/seed.mjs (the rim-front mark read on a gridded crop) and fitted with fit.mjs persp profile persp handle handle lip --keep-rim: the rim radius is the published rim diameter over the published height and stays; the camera, the wall below the rim and the handle were fitted to the mask and checked by eye on the check picture.",
+    "The matching yellow plate behind the cup was cut out of the mask along the cup's back rim and left wall (masks/edits.json).",
+    "IoU at full size 98.6 % (fit.mjs), tilt 12.3 degrees, camera 17.8 heights away.",
+    "Wall: 0.05 of the height at the base and 3 mm at the rim, typical for the material and set by hand: the inner-rim mark sits only a few pixels inside the outer one, too close to measure the lip (fit.mjs lip ran to its bounds on several cups)."
+  ],
+  "doubts": [
+    "Iittala lists the cup's 'length' as 80 mm; read here as the rim diameter (the width with the handle is 105 mm).",
+    "Floor, foot ring and recess are not visible: typical values."
+  ]
+}

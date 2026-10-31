@@ -1,0 +1,80 @@
+{
+  "about": "The closest mug/1 to the reference brown-footed-goblet (building/to-mug1.js). 'lost': what mug/1 cannot hold.",
+  "mug": {
+    "schema": "mug/1",
+    "body": {
+      "profile": [
+        0.1823,
+        0.2486,
+        0.2399,
+        0.1735,
+        0.1364,
+        0.1474,
+        0.2121,
+        0.228,
+        0.2326,
+        0.2347,
+        0.2422,
+        0.2486,
+        0.2532,
+        0.2599,
+        0.2654,
+        0.2692
+      ],
+      "wall": 0.0404,
+      "floor": 0.09,
+      "lip": "rounded",
+      "foot": {
+        "recess": 0.02,
+        "ring": 0.2743
+      }
+    },
+    "handle": {
+      "kind": "loop",
+      "path": [
+        [
+          0,
+          0.7187
+        ],
+        [
+          0.1028,
+          0.7447
+        ],
+        [
+          0.1762,
+          0.66
+        ],
+        [
+          0.1761,
+          0.5524
+        ],
+        [
+          0.1018,
+          0.4793
+        ],
+        [
+          0,
+          0.5097
+        ]
+      ],
+      "thickness": 0.055,
+      "width": 0.0667
+    },
+    "surface": {
+      "outside": "#1d1b1c",
+      "inside": "#563422",
+      "rim": "#2b2623",
+      "handle": "#1d1b1c",
+      "print": null
+    }
+  },
+  "lost": [
+    "wall thickness varies with height; mug/1 has one value",
+    "base edge radius 0.05: mug/1's builder uses a fixed chamfer",
+    "colour bands (stripes): mug/1 has one outside colour",
+    "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
+    "handle thickness and width vary along the handle: mug/1 has one of each",
+    "handle fillets into the wall",
+    "camera: perspective (distance 7.3 heights); the app assumes a distant camera"
+  ]
+}

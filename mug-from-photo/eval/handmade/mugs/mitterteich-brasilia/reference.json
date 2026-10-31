@@ -1,0 +1,250 @@
+{
+  "schema": "mug-ref/1",
+  "id": "mitterteich-brasilia",
+  "why": "A glossy black cup with a mint-green inside (Mitterteich 'Brasilia'), black handle, on a black saucer: a dark glaze, the outline shown only by reflections, a bright inside.",
+  "photo": {
+    "file": "eval/handmade/photos/mitterteich-brasilia.jpg",
+    "mask": "eval/handmade/masks/mitterteich-brasilia.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          785,
+          365
+        ]
+      },
+      {
+        "what": "rim-front",
+        "at": [
+          785,
+          372
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Kop_(A)_en_schotel_(B)_van_Van_Nelle,_zwarte_buitenkant_en_mintgroene_binnenkant,_deel_van_set_van_twee_kop_en_schotels_\u2018Brasilia\u2019,_objectnr_90889-1.A-B(1).JPG",
+    "license": "CC BY-SA 3.0",
+    "credit": "Museum Rotterdam (Commons author field: Mitterteich, for Van Nelle, the object's maker)",
+    "set": "eval/handmade/photos (1600 px, metadata stripped), mask made here (measuring/make-masks.py)"
+  },
+  "realSize": {
+    "heightMm": 63,
+    "rimDiameterMm": 75,
+    "widthWithHandleMm": 100,
+    "saucerDiameterMm": 133,
+    "maker": "Mitterteich, for Van Nelle",
+    "product": "cup 'Brasilia'",
+    "basis": "Museum Rotterdam collection record (the object in the photo, measured by the museum): cup height 6.3 cm, width 10.0 cm (with the handle), diameter 7.5 cm; saucer 13.3 cm",
+    "sources": [
+      {
+        "url": "https://museumrotterdam.nl/collectie/item/90889-1.A-B",
+        "what": "cup height 6.3 cm, width 10.0 cm (with the handle), diameter 7.5 cm; saucer 13.3 cm"
+      }
+    ]
+  },
+  "camera": {
+    "elevationDeg": 23.33425,
+    "azimuthDeg": 90,
+    "rollDeg": -1.3261,
+    "distance": 14.80806,
+    "scale": 508.7479,
+    "target": [
+      784.36249,
+      481.3205
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.34369,
+        0
+      ],
+      [
+        0.31907,
+        0.04
+      ],
+      [
+        0.39998,
+        0.1
+      ],
+      [
+        0.51312,
+        0.2
+      ],
+      [
+        0.56564,
+        0.3
+      ],
+      [
+        0.57906,
+        0.4
+      ],
+      [
+        0.58874,
+        0.5
+      ],
+      [
+        0.58123,
+        0.6
+      ],
+      [
+        0.59307,
+        0.7
+      ],
+      [
+        0.59496,
+        0.8
+      ],
+      [
+        0.59836,
+        0.9
+      ],
+      [
+        0.59524,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.05
+      ],
+      [
+        1,
+        0.0476
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.05,
+      "footWidth": 0.05,
+      "recess": 0.02,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.09,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "c",
+    "path": [
+      [
+        0.59435,
+        0.74337
+      ],
+      [
+        0.87752,
+        0.77622
+      ],
+      [
+        0.96503,
+        0.68051
+      ],
+      [
+        0.97926,
+        0.53864
+      ],
+      [
+        0.97497,
+        0.44862
+      ],
+      [
+        0.89265,
+        0.31117
+      ],
+      [
+        0.56922,
+        0.31253
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.13374,
+        "width": 0.09816,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.0814,
+        "width": 0.09816,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 1,
+        "thickness": 0.10451,
+        "width": 0.09816,
+        "outer": 2.4,
+        "inner": 2.6
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.02
+    }
+  },
+  "surface": {
+    "outside": "#333436",
+    "inside": "#57b3a8",
+    "rim": "#96948f",
+    "handle": "#333436",
+    "base": "#333436",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            650,
+            430
+          ],
+          "r": 8
+        },
+        {
+          "name": "inside",
+          "at": [
+            782,
+            250
+          ],
+          "r": 10
+        },
+        {
+          "name": "rim",
+          "at": [
+            782,
+            368
+          ],
+          "r": 2
+        },
+        {
+          "name": "handle",
+          "at": [
+            1120,
+            400
+          ],
+          "r": 5
+        }
+      ],
+      "note": "Black glaze outside, turquoise inside, a white line at the lip; handle the same black."
+    }
+  },
+  "notes": [
+    "Seeded with measuring/seed.mjs (the rim-front mark read on a gridded crop) and fitted with fit.mjs persp profile persp handle handle lip --keep-rim: the rim radius is the published rim diameter over the published height and stays; the camera, the wall below the rim and the handle were fitted to the mask and checked by eye on the check picture.",
+    "The saucer: the cup's lower part was traced back into the mask by hand (masks/edits.json), so the whole cup is fitted and the saucer is scored as background.",
+    "IoU at full size 93.9 % (fit.mjs), tilt 23.3 degrees, camera 14.8 heights away.",
+    "Wall: 0.05 of the height at the base and 3 mm at the rim, typical for the material and set by hand: the inner-rim mark sits only a few pixels inside the outer one, too close to measure the lip (fit.mjs lip ran to its bounds on several cups)."
+  ],
+  "doubts": [
+    "Black glaze on a black saucer: the traced lower outline and the handle's lower arm are uncertain by about 8 px.",
+    "The model's foot sits about 20 px below the traced foot (the published height looks about 5 % more than the photo shows, or the foot is in the saucer's well).",
+    "The fitted wall has small ripples (a few per cent of the radius) that follow the outline's noise, not the cup, which is smooth.",
+    "Floor, foot ring and recess are not visible: typical values."
+  ]
+}

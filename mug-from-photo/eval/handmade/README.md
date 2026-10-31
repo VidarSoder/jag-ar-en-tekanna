@@ -1,7 +1,8 @@
 # Hand-made reference mugs
 
-Ten real mugs from photos we hold with known licences (plus five of the owner's own cups with
-tape-measured sizes, below), each measured by hand from its photo
+Ten real mugs from photos we hold with known licences, five of the owner's own cups with
+tape-measured sizes, and fifteen real, identifiable cups sized to their published measurements
+(maker or museum record, 2026-10-31; below): thirty in all, each measured by hand from its photo
 and built as a careful 3D model: the source of truth for what SeeMugg should produce. They are
 used to
 
@@ -32,16 +33,20 @@ eval/handmade/
 │   ├── grid.mjs                a photo crop with a labelled pixel grid (and the mask's outline) to read positions off
 │   ├── colours.mjs             glaze colours from hand-picked spots (--show draws them on the photo)
 │   ├── fit.mjs                 refines camera, profile (or a straight wall: cylinder/cone), lip and handle against the mask
+│   ├── seed.mjs                a first reference read off the mask (tilt, axis, scale from the published size, profile, handle)
+│   ├── make-masks.py           masks for photos/: the teacher (BiRefNet-lite, CPU) plus the hand edits in masks/edits.json
 │   ├── nelder-mead.js          the optimiser fit.mjs uses
 │   └── context.js              loading a reference with its photo and mask; IoU
 ├── scoring/
 │   ├── score-app.mjs           the app's reading (read-mug.js, shipped cut-out model) against the references
 │   └── baseline.json           the recorded baseline (score-app.mjs --record)
+├── photos/                 the fifteen published-size cups' photos not in eval/gold (1600 px, metadata stripped)
+├── masks/                  their masks (make-masks.py) and edits.json: each photo's hand edits and why
 ├── own/                    the owner's own cups (photographed at home, 900 px, metadata stripped)
 │   ├── photos/                 the side views IMG_8007-8011 (the tape photos are not in git)
 │   └── masks/                  their silhouettes, made here (cut-out model, refined by colour, hand cuts at the base)
 └── mugs/
-    ├── mugs.json               every id and why each was picked (ten from photos, five own-* cups)
+    ├── mugs.json               every id and why each was picked (ten from photos, five own-* cups, fifteen published-size cups)
     └── <id>/
         ├── reference.json      the measured description (mug-ref/1) with its camera, notes and doubts
         ├── mug1.json           the closest mug/1 and what was lost in it
@@ -84,8 +89,8 @@ Wrap long runs in `time-tracking/bin/timelog run --activity "mug-from-photo: han
 IoU: our model rendered through the measured camera at the photo's full size, against the
 verified mask (check.json). The full reasons are in `mugs/mugs.json` and each reference's `why`.
 No true espresso cup with a usable licence and a clean side view was among the photos we
-hold (the accepted training photos with espresso cups are top views with saucers);
-white-on-white is the nearest shape.
+held then; white-on-white was the nearest shape. Two espresso-size cups (vb-bouquet-mocha,
+driehoek-laren) are among the fifteen added on 2026-10-31.
 
 ## The owner's own cups (own-*, 2026-10-27)
 
@@ -154,9 +159,9 @@ Open questions for the owner (each would make a reference exact):
    in shade and is visibly the same glaze as another, e.g. most handles, it takes that glaze).
    Every choice and its spot is in `surface.seen` and the reference's `notes` and `doubts`.
 
-Real size: only the Moomin mugs' is known (Teema 0.3 l, catalog/products.json and 1stdibs: 81 mm
+Real size: of the first fifteen only the Moomin mugs' is known (Teema 0.3 l, catalog/products.json and 1stdibs: 81 mm
 tall, 83 mm rim, 70 mm base, 110-112 mm with the handle); the Moomin bodies are built to it. The other GLBs
-are scaled to 100 mm tall.
+of the first fifteen are scaled to 100 mm tall (the own-* cups and the fifteen published-size cups are at their real height).
 
 ## The mug-ref/1 format (superset of mug/1)
 
@@ -246,6 +251,100 @@ photo the lower left edge is still 10-15 px (1.2-1.8 % of the height) inside our
 its bottom-left corner less round: the photo looks more tapered than a 70 mm base allows even
 with distortion, and the camera bends to fit (strong pincushion, an off-centre axis in what
 looks like an uncropped photo), so that camera is less certain than the body.
+
+## Fifteen cups sized to published measurements (2026-10-31)
+
+Real, identifiable products whose sizes are published, picked for where the app is weak: a
+print next to the handle, teacups on saucers, a footed cup, a glass cup, espresso-size cups,
+squat wide cups, a tall latte-style mug, strongly tapered cups, unusual handles, dark glazes,
+a busy setting and a view from above. None of the photos is in the training data: each was
+checked against `training/real-manifest.json`, `labels.jsonl`, `own-manifest.json` and the
+Open Images, LVIS, Openverse and MugData sources (same file or URL). No maker or shop
+photos: every photo is from Wikimedia Commons under CC BY-SA.
+
+Sizes: three are the maker's own product pages (Denby, Iittala, Marimekko). Makers rarely
+publish sizes for cups they no longer sell, so the other twelve use Museum Rotterdam's
+collection records, which give the measured height, width (with the handle) and diameter of
+the very object in the photo (`realSize.sources` in each reference has the URL and what it
+says). One is by an unrecorded maker (the footed goblet). Every body is built to its
+published rim diameter / height (`seed.mjs`, then `fit.mjs --keep-rim`); the camera, the wall
+below the rim and the handle were fitted to the photo. The wall at the rim is a typical value
+for the material (the inner-rim marks sit too close to the outer ones to measure it). The GLBs
+are at the published height. Colours: `measuring/colours.mjs`; prints are not modelled.
+
+| id | covers | sizes, mm (source) | photo, credit, licence | handle | IoU |
+|---|---|---|---|---|---|
+| denby-azure | tall stoneware beaker narrowing to its base, two-tone reactive glaze, big C handle left, close camera from above, real table and wall | H 105, rim 90, 120 with handle, 330 ml ([maker](https://www.denbypottery.com/product/Azure-Coffee-Beaker-Mug-123010018)) | [-2019-09-16 Denby ΄Azure΄ Coffee mug (1).JPG](https://commons.wikimedia.org/wiki/File:-2019-09-16_Denby_%CE%84Azure%CE%84_Coffee_mug_(1).JPG), Kolforn, CC BY-SA 4.0 | left | 94.9 % |
+| teema-cup-yellow | squat, wide, straight-tapered cup, ring handle, yellow on yellow with the matching plate right behind it | H 61, rim 80, 105 with handle, 220 ml ([maker](https://www.iittala.com/en-gb/tableware/drinkware/mugs-and-cups/teema-cup-022l-white-1005482)) | [Teema Kaj Franck.jpg](https://commons.wikimedia.org/wiki/File:Teema_Kaj_Franck.jpg), Nasjonalmuseet, CC BY-SA 4.0 | right | 98.6 % |
+| marimekko-oiva | print running up to the handle, D handle left, three mugs on a dark reflecting table (busy setting), nearly level | H 95, rim 80, 250 ml ([maker](https://www.finnishdesignshop.com/en-gb/product/oiva-mug-2-5-dl-white)) | [Marimekko Mukit.jpg](https://commons.wikimedia.org/wiki/File:Marimekko_Mukit.jpg), Grigur, CC BY-SA 4.0 | left | 95.5 % |
+| vb-bouquet-mocha | espresso (mocha) size, tapered, flower print beside the handle, on a saucer | H 60, rim 67, 87 with handle, saucer 135 ([museum record](https://museumrotterdam.nl/collectie/item/90792-4.A-B)) | [Kop met schotel van Van Nelle, mokkaservies ‘Bouquet’, objectnr 90792-4.A-B.JPG](https://commons.wikimedia.org/wiki/File:Kop_met_schotel_van_Van_Nelle,_mokkaservies_‘Bouquet’,_objectnr_90792-4.A-B.JPG), Museum Rotterdam, CC BY-SA 3.0 | right | 97.9 % |
+| kristalunie-glass | clear pressed glass, squat and wide, angular handle, on a glass saucer | H 51, rim 92, 110 with handle, saucer 150 ([museum record](https://museumrotterdam.nl/collectie/item/50534-A-B)) | [Bewerkte glazen kop en schotel “KRISTALUNIE MAASTRICHT”, objectnr 50534-A-B.JPG](https://commons.wikimedia.org/wiki/File:Bewerkte_glazen_kop_en_schotel_“KRISTALUNIE_MAASTRICHT”,_objectnr_50534-A-B.JPG), Museum Rotterdam, CC BY-SA 3.0 | right | 91.5 % |
+| winterling-coffee-time | flared coffee cup with a tree print, on a saucer | H 70, rim 70, 90 with handle, saucer 140 ([museum record](https://museumrotterdam.nl/collectie/item/90843-2.A-B)) | [Hoge koffiekop (A) en schotel (B) van Van Nelle, afbeelding van blauwe bomen op kop en blauwe lijn op schotel, deel van vier kop en schotels ‘Coffee Time’, objectnr 90843-2.A-B.JPG](https://commons.wikimedia.org/wiki/File:Hoge_koffiekop_(A)_en_schotel_(B)_van_Van_Nelle,_afbeelding_van_blauwe_bomen_op_kop_en_blauwe_lijn_op_schotel,_deel_van_vier_kop_en_schotels_‘Coffee_Time’,_objectnr_90843-2.A-B.JPG), Museum Rotterdam, CC BY-SA 3.0 | right | 96.7 % |
+| mitterteich-brasilia | dark (black) glaze outside, turquoise inside, wide bowl from 23 degrees, black on a black saucer | H 63, rim 75, 100 with handle, saucer 133 ([museum record](https://museumrotterdam.nl/collectie/item/90889-1.A-B)) | [Kop (A) en schotel (B) van Van Nelle, zwarte buitenkant en mintgroene binnenkant, deel van set van twee kop en schotels ‘Brasilia’, objectnr 90889-1.A-B(1).JPG](https://commons.wikimedia.org/wiki/File:Kop_(A)_en_schotel_(B)_van_Van_Nelle,_zwarte_buitenkant_en_mintgroene_binnenkant,_deel_van_set_van_twee_kop_en_schotels_‘Brasilia’,_objectnr_90889-1.A-B(1).JPG), Museum Rotterdam, CC BY-SA 3.0 | right | 94.6 % |
+| driehoek-laren | espresso-size, narrow and tall, ridge below the rim, scrolled handle, one dark green glaze, on a saucer | H 72, rim 60, 76 with handle, saucer 131 ([museum record](https://museumrotterdam.nl/collectie/item/88106-1.A-B)) | [Felgroene kop (A) en schotel (B), model Laren, objectnr 88106-1.A-B(1).JPG](https://commons.wikimedia.org/wiki/File:Felgroene_kop_(A)_en_schotel_(B),_model_Laren,_objectnr_88106-1.A-B(1).JPG), Museum Rotterdam, CC BY-SA 3.0 | right | 97.5 % |
+| kronester-swing | strongly tapered conical cup (a V), line print running to the handle, on a saucer | H 68, rim 85, 105 with handle, saucer 143 ([museum record](https://museumrotterdam.nl/collectie/item/90864-1.A-B)) | [Kop en schotel van Van Nelle met zwarte lijn en blauwe driehoek, deel van drie kop en schotels ‘Swing’, vanaf 1991 ‘Bologna’, objectnr 90864-1.A-B(1).JPG](https://commons.wikimedia.org/wiki/File:Kop_en_schotel_van_Van_Nelle_met_zwarte_lijn_en_blauwe_driehoek,_deel_van_drie_kop_en_schotels_‘Swing’,_vanaf_1991_‘Bologna’,_objectnr_90864-1.A-B(1).JPG), Museum Rotterdam, CC BY-SA 3.0 | right | 98.2 % |
+| mitterteich-wigwam | squat, very wide breakfast bowl (rim 1.76 x the height), coloured band at the rim, on a saucer | H 50, rim 88, 115 with handle, saucer 145 ([museum record](https://museumrotterdam.nl/collectie/item/90890-1.A-B)) | [Kop (A) en schotel (B) van Van Nelle, wit porselein met kleurrijk decor, deel van twee identieke kop en schotels ‘Wigwam’, objectnr 90890-1.A-B(1).JPG](https://commons.wikimedia.org/wiki/File:Kop_(A)_en_schotel_(B)_van_Van_Nelle,_wit_porselein_met_kleurrijk_decor,_deel_van_twee_identieke_kop_en_schotels_‘Wigwam’,_objectnr_90890-1.A-B(1).JPG), Museum Rotterdam, CC BY-SA 3.0 | right | 94.3 % |
+| brown-footed-goblet | footed goblet (stem and wide foot), tall latte/Irish-coffee shape, dark brown glaze with a cream band, high ring handle | H 130, rim 70, 98 with handle ([museum record](https://museumrotterdam.nl/collectie/item/82104-A)) | [Donkerbruine aardewerken beker op standvoet, objectnr 82104-A.JPG](https://commons.wikimedia.org/wiki/File:Donkerbruine_aardewerken_beker_op_standvoet,_objectnr_82104-A.JPG), Museum Rotterdam (the object's maker is not recorded), CC BY-SA 3.0 | right | 95.9 % |
+| kronester-cafe-florian | straight mug with a busy printed scene all round, up to the handle | H 75, rim 72, 97 with handle ([museum record](https://museumrotterdam.nl/collectie/item/89525-1)) | [Beker van Van Nelle met afbeelding Café Florian, objectnr 89525-1.JPG](https://commons.wikimedia.org/wiki/File:Beker_van_Van_Nelle_met_afbeelding_Café_Florian,_objectnr_89525-1.JPG), Museum Rotterdam, CC BY-SA 3.0 | right | 97.4 % |
+| grocier-prins-alexander | tulip cup with an angular, square-cornered handle, on a deep saucer | H 85, rim 87 (read, see doubts), 112 with handle, saucer 155 ([museum record](https://museumrotterdam.nl/collectie/item/91479-A-B)) | [Kop (A) en schotel (B) met blauw logo deelgemeente Prins Alexander, objectnr 91479-A-B.JPG](https://commons.wikimedia.org/wiki/File:Kop_(A)_en_schotel_(B)_met_blauw_logo_deelgemeente_Prins_Alexander,_objectnr_91479-A-B.JPG), Museum Rotterdam, CC BY-SA 3.0 | right | 97.0 % |
+| royal-canterbury-satsuma | flared, footed bone-china teacup, gold rim, ornate scroll handle with a thumb spur, on a saucer | H 70, rim 80, 110 with handle, saucer 130 ([museum record](https://museumrotterdam.nl/collectie/item/90872-2.A-B)) | [Kop (A) en schotel (B) van Van Nelle met roze bloemen op kop en schotel, deel van twee identieke kop en schotels “Satsuma”, objectnr 90872-2.A-B.JPG](https://commons.wikimedia.org/wiki/File:Kop_(A)_en_schotel_(B)_van_Van_Nelle_met_roze_bloemen_op_kop_en_schotel,_deel_van_twee_identieke_kop_en_schotels_“Satsuma”,_objectnr_90872-2.A-B.JPG), Museum Rotterdam, CC BY-SA 3.0 | right | 95.0 % |
+| vannelle-horeca | strongly tapered cup seen from 17 degrees, handle hidden behind it, foot visible in the saucer's well (saucer scored) | H 67, rim 77, 100 with handle, saucer 136 ([museum record](https://museumrotterdam.nl/collectie/item/88014-A-B)) | [Kop en schotel met zwarte opdruk Van Nelle´s koffie, objectnr 88014-A-B.JPG](https://commons.wikimedia.org/wiki/File:Kop_en_schotel_met_zwarte_opdruk_Van_Nelle%C2%B4s_koffie,_objectnr_88014-A-B.JPG), Museum Rotterdam, CC BY-SA 3.0 | hidden (behind) | 98.1 % |
+
+**Masks.** Photos that are not in eval/gold went through `measuring/make-masks.py`: the
+teacher (BiRefNet-lite, as for the gold set) and then the hand edits in `masks/edits.json`,
+each with why. The Teema cup's matching plate stands behind it and was cut along the cup's
+back rim and wall; the glass cup's handle opening, which the teacher filled, was cut.
+
+**Saucers.** A saucer hides the foot of a cup seen from the side. For nine cups every row
+from where the saucer's back rim meets the cup down is cleared in the mask and listed in
+`photo.ignore`, so it is neither fitted nor scored; there the body's lower part follows the
+published height and the slope above it, and the base was checked by eye on the check
+picture. vannelle-horeca is seen from higher up and its foot stands visibly in the saucer's
+well, so its cup was traced back in and nothing is ignored: there the saucer is scored as
+background, which tests whether the app keeps the saucer out of the cup.
+
+**Seeds.** `measuring/seed.mjs` reads a first reference off the mask, the way the first
+fifteen were read by hand: tilt from the rim-front mark, the rim's ends and axis, the scale
+from the published rim diameter / height, the profile at 12 heights, and the handle from rays
+out of its hole. Where the handle reaches the rim's height the axis comes from the top rows,
+or by hand (`--axis`, read off the rim's ends on a grid). Each rim-front mark was read on a
+gridded crop and checked against the rim ellipse through the outline's free end (a printed
+line on kronester-swing had first been taken for the rim).
+
+**Where the photo and the record disagree** (also in each reference's `doubts`):
+- see each reference's `doubts`: Denby, Marimekko, Wigwam, Brasilia and Satsuma show cups 4-10 % lower than the published height over rim; Prins Alexander's rim is read from its saucer; Kristalunie's rim is the record's depth.
+
+**The app on these fifteen (2026-10-31, `score-app.mjs --learned`, not recorded: `baseline.json`
+stays the 2026-10-27 run).** Per mug: tilt error (degrees) / profile error (share of the rim
+radius) / silhouette IoU against the mask. "refused" counts as IoU 0.
+
+| id | the app today (shipped cut-out) | candidate repvit-night (`--cutout-model`) |
+|---|---|---|
+| denby-azure | 13.6 / 17.3 % / 92.1 % | 12.1 / 16.0 % / 92.2 % |
+| teema-cup-yellow | refused | 0.5 / 0.6 % / 96.0 % |
+| marimekko-oiva | 0.6 / 6.0 % / 93.2 % | 0.7 / 7.3 % / 95.6 % |
+| vb-bouquet-mocha | refused | 1.0 / 4.6 % / 96.5 % |
+| kristalunie-glass | refused | 6.6 / 12.0 % / 90.6 % |
+| winterling-coffee-time | refused | 6.2 / 2.9 % / 93.9 % |
+| mitterteich-brasilia | 9.3 / 32.1 % / 53.3 % | 3.6 / 6.4 % / 92.2 % |
+| driehoek-laren | refused | 1.0 / 3.7 % / 95.3 % |
+| kronester-swing | refused | 12.2 / 12.4 % / 96.6 % |
+| mitterteich-wigwam | 8.9 / 44.1 % / 53.2 % | 8.2 / 33.0 % / 90.1 % |
+| brown-footed-goblet | 2.8 / 7.5 % / 89.2 % | 13.6 / 7.0 % / 84.9 % |
+| kronester-cafe-florian | 6.2 / 6.3 % / 97.1 % | 12.9 / 17.1 % / 97.3 % |
+| grocier-prins-alexander | refused | 5.9 / 14.4 % / 95.7 % |
+| royal-canterbury-satsuma | 6.1 / 35.9 % / 56.9 % | refused |
+| vannelle-horeca | 7.2 / 9.5 % / 95.6 % | 0.3 / 5.0 % / 94.6 % |
+| **the first fifteen** | 15 read; tilt 3.4, profile 7.9 %, IoU 94.4 % | 15 read; tilt 4.8, profile 8.0 %, IoU 95.1 % |
+| **these fifteen** | 8 read; tilt 6.8, profile 19.8 %, IoU 42.0 % | 14 read; tilt 6.1, profile 10.2 %, IoU 87.4 % |
+
+The app today refuses seven of the new cups, six of them on saucers ("too wide and flat for a
+side view", "doesn't look like a cup seen from the side"): its cut-out takes the saucer with
+the cup. Where it does read a saucer cup (brasilia, wigwam, satsuma) the saucer becomes the
+cup's lower half (IoU 53-57 %, profile 32-44 %). The candidate keeps the saucer out on all
+but satsuma (refused) and wigwam (profile 33 %), and reads the glass cup. Both are weakest on
+the close, high Denby shot (tilt 12-14 degrees off), and the candidate's tilt is worse than
+today's on the goblet, Florian and Swing (12-14 degrees).
 
 ## Baseline: the app against the references (2026-10-27, `scoring/baseline.json`)
 

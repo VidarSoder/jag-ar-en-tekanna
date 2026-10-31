@@ -1,0 +1,255 @@
+{
+  "schema": "mug-ref/1",
+  "id": "driehoek-laren",
+  "why": "A narrow, tall bright green earthenware cup (De Driehoek 'Laren') with horizontal ribs and a small curled handle that rolls back at its top: an unusual handle, a cup taller than wide.",
+  "photo": {
+    "file": "eval/handmade/photos/driehoek-laren.jpg",
+    "mask": "eval/handmade/masks/driehoek-laren.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          798,
+          208
+        ]
+      },
+      {
+        "what": "rim-front",
+        "at": [
+          798,
+          220
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Felgroene_kop_(A)_en_schotel_(B),_model_Laren,_objectnr_88106-1.A-B(1).JPG",
+    "license": "CC BY-SA 3.0",
+    "credit": "Museum Rotterdam (Commons author field: Potterie De Driehoek (Huizen), the object's maker)",
+    "set": "eval/handmade/photos (1600 px, metadata stripped), mask made here (measuring/make-masks.py)",
+    "ignore": [
+      [
+        0,
+        0.4622,
+        1,
+        1
+      ]
+    ]
+  },
+  "realSize": {
+    "heightMm": 72,
+    "rimDiameterMm": 60,
+    "widthWithHandleMm": 76,
+    "saucerDiameterMm": 131,
+    "maker": "Potterie De Driehoek (Huizen)",
+    "product": "cup model 'Laren'",
+    "basis": "Museum Rotterdam collection record (the object in the photo, measured by the museum): cup height 7.2 cm, width 6.0 cm (the diameter), length 7.6 cm (with the handle); saucer 13.1 cm",
+    "sources": [
+      {
+        "url": "https://museumrotterdam.nl/collectie/item/88106-1.A-B",
+        "what": "cup height 7.2 cm, width 6.0 cm (the diameter), length 7.6 cm (with the handle); saucer 13.1 cm"
+      }
+    ]
+  },
+  "camera": {
+    "elevationDeg": 12.96352,
+    "azimuthDeg": 90,
+    "rollDeg": -1.03164,
+    "distance": 24.84886,
+    "scale": 614.29637,
+    "target": [
+      794.80357,
+      452.40549
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.36133,
+        0
+      ],
+      [
+        0.36133,
+        0.04
+      ],
+      [
+        0.36133,
+        0.1
+      ],
+      [
+        0.36133,
+        0.2
+      ],
+      [
+        0.36133,
+        0.3
+      ],
+      [
+        0.35534,
+        0.4
+      ],
+      [
+        0.35896,
+        0.5
+      ],
+      [
+        0.36131,
+        0.6
+      ],
+      [
+        0.36195,
+        0.7
+      ],
+      [
+        0.39891,
+        0.8
+      ],
+      [
+        0.41594,
+        0.9
+      ],
+      [
+        0.41667,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.05
+      ],
+      [
+        1,
+        0.0417
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.05,
+      "footWidth": 0.05,
+      "recess": 0.02,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.09,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "c",
+    "path": [
+      [
+        0.36537,
+        0.72067
+      ],
+      [
+        0.50365,
+        0.73861
+      ],
+      [
+        0.55577,
+        0.71298
+      ],
+      [
+        0.58582,
+        0.63211
+      ],
+      [
+        0.56413,
+        0.56016
+      ],
+      [
+        0.52232,
+        0.49649
+      ],
+      [
+        0.35838,
+        0.34945
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.1765,
+        "width": 0.1123,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.08444,
+        "width": 0.1123,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 1,
+        "thickness": 0.08114,
+        "width": 0.1123,
+        "outer": 2.4,
+        "inner": 2.6
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.02
+    }
+  },
+  "surface": {
+    "outside": "#487647",
+    "inside": "#183918",
+    "rim": "#2f5021",
+    "handle": "#487647",
+    "base": "#487647",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            700,
+            300
+          ],
+          "r": 10
+        },
+        {
+          "name": "inside",
+          "at": [
+            798,
+            140
+          ],
+          "r": 8
+        },
+        {
+          "name": "rim",
+          "at": [
+            798,
+            216
+          ],
+          "r": 2
+        },
+        {
+          "name": "handle",
+          "at": [
+            1165,
+            300
+          ],
+          "r": 4
+        }
+      ],
+      "note": "One dark green glaze; the inside reads darker in its own shadow; handle the same glaze."
+    }
+  },
+  "notes": [
+    "Seeded with measuring/seed.mjs (the rim-front mark read on a gridded crop) and fitted with fit.mjs persp profile persp handle handle lip --keep-rim: the rim radius is the published rim diameter over the published height and stays; the camera, the wall below the rim and the handle were fitted to the mask and checked by eye on the check picture.",
+    "The saucer: rows from where its back rim meets the cup down are cleared in the mask and not fitted or scored (photo.ignore); below them the body follows the published height and the slope above, and by eye its lower outline sits on the cup's visible foot.",
+    "IoU at full size 97.3 % (fit.mjs), tilt 13.0 degrees, camera 24.8 heights away.",
+    "Wall: 0.05 of the height at the base and 3 mm at the rim, typical for the material and set by hand: the inner-rim mark sits only a few pixels inside the outer one, too close to measure the lip (fit.mjs lip ran to its bounds on several cups)."
+  ],
+  "doubts": [
+    "Floor, foot ring and recess are not visible: typical values."
+  ]
+}

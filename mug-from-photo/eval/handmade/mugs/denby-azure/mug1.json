@@ -1,0 +1,80 @@
+{
+  "about": "The closest mug/1 to the reference denby-azure (building/to-mug1.js). 'lost': what mug/1 cannot hold.",
+  "mug": {
+    "schema": "mug/1",
+    "body": {
+      "profile": [
+        0.2,
+        0.2489,
+        0.2876,
+        0.3329,
+        0.3453,
+        0.3522,
+        0.3604,
+        0.3724,
+        0.3853,
+        0.3975,
+        0.4058,
+        0.4155,
+        0.427,
+        0.4405,
+        0.4408,
+        0.4286
+      ],
+      "wall": 0.0426,
+      "floor": 0.09,
+      "lip": "rounded",
+      "foot": {
+        "recess": 0.02,
+        "ring": 0.25
+      }
+    },
+    "handle": {
+      "kind": "c",
+      "path": [
+        [
+          0,
+          0.6092
+        ],
+        [
+          0.0824,
+          0.8416
+        ],
+        [
+          0.307,
+          0.8682
+        ],
+        [
+          0.3703,
+          0.6094
+        ],
+        [
+          0.2601,
+          0.3947
+        ],
+        [
+          0,
+          0.4514
+        ]
+      ],
+      "thickness": 0.0925,
+      "width": 0.113
+    },
+    "surface": {
+      "outside": "#74868b",
+      "inside": "#c3bcaf",
+      "rim": "#b69a8a",
+      "handle": "#6a7175",
+      "print": null
+    }
+  },
+  "lost": [
+    "wall thickness varies with height; mug/1 has one value",
+    "base edge radius 0.05: mug/1's builder uses a fixed chamfer",
+    "colour bands (stripes): mug/1 has one outside colour",
+    "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
+    "handle thickness and width vary along the handle: mug/1 has one of each",
+    "handle fillets into the wall",
+    "camera: perspective (distance 91.5 heights); the app assumes a distant camera"
+  ]
+}

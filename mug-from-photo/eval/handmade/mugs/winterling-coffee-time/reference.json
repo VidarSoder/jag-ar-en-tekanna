@@ -1,0 +1,247 @@
+{
+  "schema": "mug-ref/1",
+  "id": "winterling-coffee-time",
+  "why": "A tall, straight coffee cup (Winterling for Van Nelle, 'Coffee Time', 1984) as tall as it is wide, with blue printed trees and a round C handle, on its saucer, black background.",
+  "photo": {
+    "file": "eval/handmade/photos/winterling-coffee-time.jpg",
+    "mask": "eval/handmade/masks/winterling-coffee-time.png",
+    "marks": [
+      {
+        "what": "inner-rim-front",
+        "at": [
+          778,
+          298
+        ]
+      },
+      {
+        "what": "rim-front",
+        "at": [
+          778,
+          304
+        ]
+      }
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Hoge_koffiekop_(A)_en_schotel_(B)_van_Van_Nelle,_afbeelding_van_blauwe_bomen_op_kop_en_blauwe_lijn_op_schotel,_deel_van_vier_kop_en_schotels_\u2018Coffee_Time\u2019,_objectnr_90843-2.A-B.JPG",
+    "license": "CC BY-SA 3.0",
+    "credit": "Museum Rotterdam (Commons author field: Winterling (Marktleuthen), for Van Nelle, the object's maker)",
+    "set": "eval/handmade/photos (1600 px, metadata stripped), mask made here (measuring/make-masks.py)",
+    "ignore": [
+      [
+        0,
+        0.4248,
+        1,
+        1
+      ]
+    ]
+  },
+  "realSize": {
+    "heightMm": 70,
+    "rimDiameterMm": 70,
+    "widthWithHandleMm": 90,
+    "saucerDiameterMm": 140,
+    "maker": "Winterling (Marktleuthen), for Van Nelle",
+    "product": "tall coffee cup 'Coffee Time'",
+    "basis": "Museum Rotterdam collection record (the object in the photo, measured by the museum): cup height 7.0 cm, width 9.0 cm (with the handle), diameter 7.0 cm; saucer 14.0 cm",
+    "sources": [
+      {
+        "url": "https://museumrotterdam.nl/collectie/item/90843-2.A-B",
+        "what": "cup height 7.0 cm, width 9.0 cm (with the handle), diameter 7.0 cm; saucer 14.0 cm"
+      }
+    ]
+  },
+  "camera": {
+    "elevationDeg": 19.78611,
+    "azimuthDeg": 90,
+    "rollDeg": -1.58885,
+    "distance": 24.7265,
+    "scale": 581.71795,
+    "target": [
+      776.07446,
+      474.53854
+    ],
+    "targetHeight": 0.5
+  },
+  "body": {
+    "outer": [
+      [
+        0.46723,
+        0
+      ],
+      [
+        0.46869,
+        0.04
+      ],
+      [
+        0.47088,
+        0.1
+      ],
+      [
+        0.47452,
+        0.2
+      ],
+      [
+        0.47816,
+        0.3
+      ],
+      [
+        0.4818,
+        0.4
+      ],
+      [
+        0.46135,
+        0.5
+      ],
+      [
+        0.46192,
+        0.6
+      ],
+      [
+        0.47125,
+        0.7
+      ],
+      [
+        0.47463,
+        0.8
+      ],
+      [
+        0.50483,
+        0.9
+      ],
+      [
+        0.5,
+        1
+      ]
+    ],
+    "wall": [
+      [
+        0,
+        0.05
+      ],
+      [
+        1,
+        0.0357
+      ]
+    ],
+    "lip": {
+      "shape": "rounded",
+      "squareness": 2.2
+    },
+    "base": {
+      "edge": 0.05,
+      "footWidth": 0.05,
+      "recess": 0.02,
+      "footEdge": 0.01
+    },
+    "floor": {
+      "height": 0.09,
+      "fillet": 0.06
+    }
+  },
+  "handle": {
+    "kind": "c",
+    "path": [
+      [
+        0.46936,
+        0.67496
+      ],
+      [
+        0.6342,
+        0.80074
+      ],
+      [
+        0.77696,
+        0.75927
+      ],
+      [
+        0.80709,
+        0.56624
+      ],
+      [
+        0.48082,
+        0.35889
+      ]
+    ],
+    "section": [
+      {
+        "s": 0,
+        "thickness": 0.07974,
+        "width": 0.08519,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 0.5,
+        "thickness": 0.06412,
+        "width": 0.08519,
+        "outer": 2.4,
+        "inner": 2.6
+      },
+      {
+        "s": 1,
+        "thickness": 0.09699,
+        "width": 0.08519,
+        "outer": 2.4,
+        "inner": 2.6
+      }
+    ],
+    "fillet": {
+      "top": 0.02,
+      "bottom": 0.02
+    }
+  },
+  "surface": {
+    "outside": "#bdbdbb",
+    "inside": "#b6b3ae",
+    "rim": "#9e9a8f",
+    "handle": "#bdbdbb",
+    "base": "#bdbdbb",
+    "finish": "gloss",
+    "seen": {
+      "how": "measuring/colours.mjs: median of the 40-80 % brightness band in each disc [x, y] r (photo pixels)",
+      "spots": [
+        {
+          "name": "outside",
+          "at": [
+            600,
+            400
+          ],
+          "r": 12
+        },
+        {
+          "name": "inside",
+          "at": [
+            780,
+            160
+          ],
+          "r": 8
+        },
+        {
+          "name": "rim",
+          "at": [
+            778,
+            301
+          ],
+          "r": 2
+        },
+        {
+          "name": "handle",
+          "at": [
+            1250,
+            417
+          ],
+          "r": 5
+        }
+      ],
+      "note": "White with a blue tree print (not modelled); handle the same white."
+    }
+  },
+  "notes": [
+    "Seeded with measuring/seed.mjs (the rim-front mark read on a gridded crop) and fitted with fit.mjs persp profile persp handle handle lip --keep-rim: the rim radius is the published rim diameter over the published height and stays; the camera, the wall below the rim and the handle were fitted to the mask and checked by eye on the check picture.",
+    "The saucer: rows from where its back rim meets the cup down are cleared in the mask and not fitted or scored (photo.ignore); below them the body follows the published height and the slope above, and by eye its lower outline sits on the cup's visible foot.",
+    "IoU at full size 96.6 % (fit.mjs), tilt 19.8 degrees, camera 24.7 heights away.",
+    "Wall: 0.05 of the height at the base and 2.5 mm at the rim, typical for the material and set by hand: the inner-rim mark sits only a few pixels inside the outer one, too close to measure the lip (fit.mjs lip ran to its bounds on several cups)."
+  ],
+  "doubts": [
+    "Floor, foot ring and recess are not visible: typical values."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "about": "The closest mug/1 to the reference vb-bouquet-mocha (building/to-mug1.js). 'lost': what mug/1 cannot hold.",
+  "mug": {
+    "schema": "mug/1",
+    "body": {
+      "profile": [
+        0.3552,
+        0.3699,
+        0.3847,
+        0.3995,
+        0.4143,
+        0.4291,
+        0.4439,
+        0.459,
+        0.4722,
+        0.4843,
+        0.5008,
+        0.5162,
+        0.5293,
+        0.54,
+        0.5495,
+        0.5583
+      ],
+      "wall": 0.0458,
+      "floor": 0.09,
+      "lip": "rounded",
+      "foot": {
+        "recess": 0.02,
+        "ring": 0.1408
+      }
+    },
+    "handle": {
+      "kind": "c",
+      "path": [
+        [
+          0,
+          0.7751
+        ],
+        [
+          0.1546,
+          0.8396
+        ],
+        [
+          0.3071,
+          0.7324
+        ],
+        [
+          0.2873,
+          0.565
+        ],
+        [
+          0.1557,
+          0.468
+        ],
+        [
+          0,
+          0.4071
+        ]
+      ],
+      "thickness": 0.0965,
+      "width": 0.1086
+    },
+    "surface": {
+      "outside": "#cfc6bd",
+      "inside": "#d3c6b6",
+      "rim": "#bcb2a6",
+      "handle": "#cfc6bd",
+      "print": null
+    }
+  },
+  "lost": [
+    "wall thickness varies with height; mug/1 has one value",
+    "base edge radius 0.05: mug/1's builder uses a fixed chamfer",
+    "handle cross-section shape (flattened or D-shaped faces): mug/1 sweeps an ellipse",
+    "handle thickness and width vary along the handle: mug/1 has one of each",
+    "handle fillets into the wall",
+    "camera: perspective (distance 27.5 heights); the app assumes a distant camera"
+  ]
+}

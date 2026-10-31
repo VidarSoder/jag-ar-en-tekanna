@@ -1,5 +1,5 @@
 {
-  "about": "The hand-made reference mugs: which photo, and why each was picked. own-*: the owner's own cups, with tape-measured sizes. Details per mug in <id>/reference.json.",
+  "about": "The hand-made reference mugs: which photo, and why each was picked. own-*: the owner's own cups, with tape-measured sizes. The fifteen added on 2026-10-31 are sized to published measurements (maker or museum record). Details per mug in <id>/reference.json.",
   "mugs": [
     {
       "id": "moomin-stripes-a",
@@ -60,6 +60,66 @@
     {
       "id": "own-swedish-grace",
       "why": "The owner's own pale blue ribbed handleless cup widening to the rim (looks like R\u00f6rstrand Swedish Grace); no handle, ribbed porcelain; sizes from the catalog, not measured."
+    },
+    {
+      "id": "denby-azure",
+      "why": "Denby Azure Coffee Beaker (maker's sizes): tall stoneware mug narrowing to its base, dark-to-pale reactive glaze, big C handle on the left; very close camera from above, a busy real kitchen table and tiled wall."
+    },
+    {
+      "id": "teema-cup-yellow",
+      "why": "Iittala Teema cup 0.22 l (maker's sizes): a squat, wide, strongly tapered cup with a ring handle, yellow on yellow: the matching plate stands right behind it, the same colour as the cup."
+    },
+    {
+      "id": "marimekko-oiva",
+      "why": "Marimekko Oiva 2.5 dl mug (maker's sizes) with the Siirtolapuutarha print running up to the handle, handle left, a dark wooden table with the mug's reflection and other mugs beside it (busy setting), nearly level camera."
+    },
+    {
+      "id": "vb-bouquet-mocha",
+      "why": "Villeroy & Boch mocha (espresso-size) cup on its saucer, museum-measured: small tapered cup, floral print beside the handle, black background."
+    },
+    {
+      "id": "kristalunie-glass",
+      "why": "Clear pressed-glass cup on a glass saucer (Kristalunie Maastricht), museum-measured: glass, squat and wide (1.8 times as wide as tall), an angular handle."
+    },
+    {
+      "id": "winterling-coffee-time",
+      "why": "Winterling coffee cup on its saucer, museum-measured: a waisted, flared cup with a tree print and a C handle, black background."
+    },
+    {
+      "id": "mitterteich-brasilia",
+      "why": "Mitterteich 'Brasilia' cup on a black saucer, museum-measured: a dark (black) glaze outside, turquoise inside, a wide bowl seen from about 26 degrees."
+    },
+    {
+      "id": "driehoek-laren",
+      "why": "Potterie De Driehoek (Huizen) 'Laren' cup in green, espresso-size, on its saucer, museum-measured: a narrow, tall little cup with a ridge below the rim and a scrolled handle, all one dark green glaze."
+    },
+    {
+      "id": "kronester-swing",
+      "why": "Kronester 'Swing' cup on its saucer, museum-measured: a strongly tapered conical cup (a V) with a thin line print running to the handle."
+    },
+    {
+      "id": "mitterteich-wigwam",
+      "why": "Mitterteich 'Wigwam' breakfast cup on its saucer, museum-measured: a squat, very wide bowl (rim 1.76 times the height) with a coloured triangle band at the rim, black background."
+    },
+    {
+      "id": "brown-footed-goblet",
+      "why": "A tall stoneware footed goblet (Irish coffee shape), museum-measured: a stem and a wide foot, a dark brown glaze with a cream band, ribs, and a ring handle set high."
+    },
+    {
+      "id": "kronester-cafe-florian",
+      "why": "Kronester mug with the Caff\u00e8 Florian print, museum-measured: a straight mug whose busy printed scene runs all the way round to the handle, black background."
+    },
+    {
+      "id": "grocier-prins-alexander",
+      "why": "Grocier cup with the Prins Alexander logo on its saucer, museum-measured (no rim diameter: read from the saucer's): a tulip cup with an angular, square-cornered handle."
+    },
+    {
+      "id": "royal-canterbury-satsuma",
+      "why": "Royal Canterbury 'Satsuma' bone-china teacup on its saucer, museum-measured: a flared, footed teacup with a gold rim and an ornate handle with a thumb spur."
+    },
+    {
+      "id": "vannelle-horeca",
+      "why": "A caf\u00e9 cup with the Van Nelle's Koffie medallion on its saucer, museum-measured: a strongly tapered cup, the handle hidden behind it, the foot standing visibly in the saucer's well (the saucer is scored as background)."
     }
   ]
 }
