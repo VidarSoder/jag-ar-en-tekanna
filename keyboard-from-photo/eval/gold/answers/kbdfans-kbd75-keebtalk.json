@@ -1,0 +1,40 @@
+{
+  "id": "kbdfans-kbd75-keebtalk",
+  "corners": [
+    [
+      0.2042,
+      0.0944
+    ],
+    [
+      0.9479,
+      0.4684
+    ],
+    [
+      0.8033,
+      0.9036
+    ],
+    [
+      0.0212,
+      0.4199
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:kbdfans-kbd75",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1a62d6",
+      "alphaCap": "#1f56a8",
+      "alphaLegend": "#40d0f0",
+      "modifierCap": "#1c2a52",
+      "accentCap": "#f5b800"
+    }
+  },
+  "notes": "KBDfans KBD75 (the version is not seen) in blue anodized aluminium, on white, seen from the front left at about 45 degrees off vertical and turned about 25 degrees. 75 percent ANSI, 84 keys, key for key the KBD75 (catalog:kbdfans-kbd75): a flush F-row of 16 keys (Esc, F1-F12, Print, Scroll Lock, Pause) with no gap above the number row, a 2 u Backspace and Home, Tab 1.5, \\ 1.5, PgUp, Caps Lock 1.75, a 2.25 u Enter, PgDn, Shift 2.25, a 1.75 u right Shift, Up, End, the bottom row three 1.25 u keys, a 6.25 u space bar, three 1 u keys and the arrows. A GMK Nautilus-style set (Cherry profile from the look, sculpted rows seen from the side): royal blue alphas, number row, F1-F4, F9-F12 and space bar with cyan legends; navy modifiers, F5-F8, nav column and arrows with yellow legends; a yellow Esc (accentCap). The F7 and F8 caps are swapped (F8 printed where F7 sits); two picture caps on the bottom left (a sextant, concentric rings), Code on the third and on the first key right of the space bar, Delete where right Ctrl would be; Enter is a navy novelty cap with a red squid. Build mx-plate-pcb from the look (tall MX caps over a plate in a framed aluminium case; the KBD75 is an MX kit). Colours are the plastic's own: the anodized case reads sky blue on its lit rim and royal blue on its sides. Corners: lines fitted to the checked mask's left, back and right edges (the case top's rim; its sides do not show from this side) and to the rim's front edge found in brightness profiles across the front at seven columns (a bright rim top, then the darker front face); the rounded corners are where those lines meet.",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude); corners from lines fitted to the checked mask and the rim's front edge in brightness profiles"
+}

@@ -1,0 +1,620 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-02: a KBDfans KBD75 in a blue anodized aluminium case on white, seen from the front left at about 45 degrees off vertical and turned about 25 degrees. 75 % ANSI, 84 keys, key for key the KBD75: a flush F-row of 16 1 u keys (Esc, F1-F12, Print/SysRq, Scroll Lock, Pause/Break) with no gap above the number row; the number row with a 2 u Backspace and Home; Tab 1.5, \\ 1.5, PgUp; Caps Lock 1.75, a 2.25 u Enter, PgDn; Shift 2.25, a 1.75 u right Shift, Up, End; the bottom row three 1.25 u keys (a sextant picture, a concentric-rings picture, Code), a 6.25 u space bar, Code, Fn and Delete at 1 u, Left, Down, Right. A GMK Nautilus-style set: royal blue alphas, number row, F1-F4, F9-F12 and space bar with cyan legends; navy modifiers, F5-F8, the nav column and arrows with yellow legends; a yellow Esc with a navy legend; the F7 and F8 caps swapped (labels follow the printed caps); a navy novelty Enter with a red squid. Fitted by the case top's outline corners (answers file) with perspective.",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ]
+ },
+ "guess": [
+  93.5,
+  45,
+  45
+ ],
+ "perspective": true,
+ "corners": [
+  [
+   392.1,
+   136.1
+  ],
+  [
+   1820.0,
+   675.4
+  ],
+  [
+   1542.3,
+   1303.0
+  ],
+  [
+   40.7,
+   605.5
+  ]
+ ],
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | F1:1 | F2:1 | F3:1 | F4:1 | F5:1 | F6:1 | F8:1 | F7:1 | F9:1 | F10:1 | F11:1 | F12:1 | Print:1 | Scroll Lock:1 | Pause:1"
+  ],
+  [
+   "main",
+   1,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2 | Home:1"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5 | PgUp:1"
+  ],
+  [
+   "main",
+   3,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25 | PgDn:1"
+  ],
+  [
+   "main",
+   4,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75 | Up:1 | End:1"
+  ],
+  [
+   "main",
+   5,
+   "Sextant:1.25 | Rings:1.25 | Code:1.25 | Space:6.25 | Right Code:1 | Fn:1 | Delete:1 | Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "states": {},
+ "legends": {
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "stack"
+  },
+  "Esc": {
+   "main": "Esc",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "Print": {
+   "main": "Print\nSysRq",
+   "style": "small"
+  },
+  "Scroll Lock": {
+   "main": "Scroll\nLock",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "Pause\nBreak",
+   "style": "small"
+  },
+  "Backspace": {
+   "main": "← Backspace",
+   "style": "small"
+  },
+  "Home": {
+   "main": "Home",
+   "style": "small"
+  },
+  "PgUp": {
+   "main": "PgUp",
+   "style": "small"
+  },
+  "PgDn": {
+   "main": "Pg Dn",
+   "style": "small"
+  },
+  "End": {
+   "main": "End",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "⇧ Shift",
+   "style": "small"
+  },
+  "Right Code": {
+   "main": "Code",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "Delete",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "⇤\nTab\n⇥",
+   "style": "left-small"
+  },
+  "Caps Lock": {
+   "main": "Caps Lock",
+   "style": "left-small"
+  },
+  "Shift": {
+   "main": "⇧ Shift",
+   "style": "left-small"
+  },
+  "Code": {
+   "main": "Code",
+   "style": "small"
+  },
+  "Sextant": {
+   "main": "",
+   "extra": [
+    "sextant icon"
+   ],
+   "style": "logo"
+  },
+  "Rings": {
+   "main": "",
+   "extra": [
+    "concentric rings icon"
+   ],
+   "style": "logo"
+  },
+  "Enter": {
+   "main": "",
+   "extra": [
+    "red squid picture (novelty Enter)"
+   ],
+   "style": "logo"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#40d0f0",
+ "legendColours": {
+  "`": "#f2c21a",
+  "F5": "#f2c21a",
+  "F6": "#f2c21a",
+  "F7": "#f2c21a",
+  "F8": "#f2c21a",
+  "Print": "#f2c21a",
+  "Scroll Lock": "#f2c21a",
+  "Pause": "#f2c21a",
+  "Backspace": "#f2c21a",
+  "Home": "#f2c21a",
+  "Tab": "#f2c21a",
+  "\\": "#f2c21a",
+  "PgUp": "#f2c21a",
+  "Caps Lock": "#f2c21a",
+  "Enter": "#e8333a",
+  "PgDn": "#f2c21a",
+  "Shift": "#f2c21a",
+  "Right Shift": "#f2c21a",
+  "Up": "#f2c21a",
+  "End": "#f2c21a",
+  "Sextant": "#f2c21a",
+  "Rings": "#f2c21a",
+  "Code": "#f2c21a",
+  "Right Code": "#f2c21a",
+  "Fn": "#f2c21a",
+  "Delete": "#f2c21a",
+  "Left": "#f2c21a",
+  "Down": "#f2c21a",
+  "Right": "#f2c21a",
+  "Esc": "#1c2a52"
+ },
+ "describe": {
+  "name": "KBDfans KBD75, blue aluminium case, GMK Nautilus-style caps",
+  "colours": {
+   "case": "#1a62d6",
+   "cap": "#1f56a8",
+   "legend": "#40d0f0",
+   "keys": {
+    "`": "#1c2a52",
+    "F5": "#1c2a52",
+    "F6": "#1c2a52",
+    "F7": "#1c2a52",
+    "F8": "#1c2a52",
+    "Print": "#1c2a52",
+    "Scroll Lock": "#1c2a52",
+    "Pause": "#1c2a52",
+    "Backspace": "#1c2a52",
+    "Home": "#1c2a52",
+    "Tab": "#1c2a52",
+    "\\": "#1c2a52",
+    "PgUp": "#1c2a52",
+    "Caps Lock": "#1c2a52",
+    "Enter": "#1c2a52",
+    "PgDn": "#1c2a52",
+    "Shift": "#1c2a52",
+    "Right Shift": "#1c2a52",
+    "Up": "#1c2a52",
+    "End": "#1c2a52",
+    "Sextant": "#1c2a52",
+    "Rings": "#1c2a52",
+    "Code": "#1c2a52",
+    "Right Code": "#1c2a52",
+    "Fn": "#1c2a52",
+    "Delete": "#1c2a52",
+    "Left": "#1c2a52",
+    "Down": "#1c2a52",
+    "Right": "#1c2a52",
+    "Esc": "#f5b800"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "cues",
+    "build": "mx-plate-pcb",
+    "note": "Tall MX-style caps over a plate in a framed aluminium case; the KBD75 is an MX kit (description/layouts/products.json, KBD75 V3.1 kit). Switch stems glint between the caps; the switches themselves are not seen."
+   }
+  },
+  "frontHeightMm": 16.5,
+  "backHeightMm": 28.0,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": 1.0,
+  "cornersInCamera": true,
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "high"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:kbdfans-kbd75",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "1.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "flush",
+   "arrows": "in-row",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "unknown",
+    "method": "unknown",
+    "placement": "top-left"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0
+  },
+  "provenance": {
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Every key read off the photo (84 keys); key for key the KBD75 (description/layouts/products.json catalog:kbdfans-kbd75: flush F-row, arrows in the row, nav column, 6.25 u bottom row). The F7 and F8 caps are swapped on the board (F8 printed in F7's place); the layout's labels follow the printed caps."
+   },
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "A GMK Nautilus-style set (royal blue and navy with cyan and yellow legends, Code keys, picture modifiers): Cherry profile from the look (low sculpted rows seen from the side). Drawn with the builder's OEM-like rows."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "US legends, cyan on the blue caps, yellow on the navy ones, navy on the yellow Esc; letters drawn centred, the number row and punctuation stacked. Not drawn: the two picture caps on the bottom left (a sextant, concentric rings) and the red squid on the novelty Enter (recorded as logos; the builder draws no such pictures). Logos and printed text are left out (a private photo: no decals from it)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Set by eye from samples taken out of the bright light: blue caps #1f56a8 (sampled #1857ae-#2c63af on the tops), navy caps #1c2a52 (sampled #1d2e5b-#243b68), yellow Esc #f5b800 (sampled #fec503), legends cyan #40d0f0 and yellow #f2c21a (describe.colours.keys, legendColours)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Blue anodized aluminium: the lit rim reads #3aaffb, the back rim #3996fd, the right rim in shade #1063ce; set #1a62d6 as the metal's own colour."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Small rounded corners on the case top, read by eye on zoom crops."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "A high frame round the plate; the caps' skirts about level with its rim (switch stems glint between the caps and the front rim)."
+   },
+   "/case/heightMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "catalog/boards.json has no KBD75 entry (kbdfans-kbd67-tofu65 covers the KBD67 and Tofu65 only), so no sourced heights. Front 16.5 mm: checked against the photo's front face through the fitted camera (its top and bottom edges land within a few px of the photo's along the front: 43 px rendered vs about 40 px in the photo at the left third, 33 vs about 40 near the right end), and above the MX stack (floor, PCB, plate, a 6.6 mm housing and the caps' seat: about 16 mm). Back 28.0 mm assumed (about a 5 degree wedge over the 128 mm depth): the back face does not show. Fitting both heights to the silhouette gave front 31.4 above back 30.3 (extent free) and front 52.5 (extent held): unphysical, not used (describe.keepCase, fitHeights false)."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "No sourced size (no catalog/boards.json entry for the KBD75). The key grid (16 x 6 u at 19.05 mm) plus borders read off the photo (describe.bezelMm: 7.8 left, 7.0 behind, 7.6 right, 7.0 in front), set so the case top's corners land on the answers' corners through the fitted camera (within 5 px): 320.2 x 128.3 mm. The case's chamfered edges are drawn as plain square edges with rounded corners."
+   }
+  },
+  "fitHeights": false,
+  "keepCase": true,
+  "bezelMm": {
+   "left": 7.8,
+   "top": 7.0,
+   "right": 7.6,
+   "bottom": 7.0
+  }
+ }
+}
