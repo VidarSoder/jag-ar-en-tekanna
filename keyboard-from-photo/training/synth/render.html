@@ -6,12 +6,15 @@
 <body>
 <canvas id="c" width="384" height="384"></canvas>
 <script type="module">
-  // Driven by make-synth.mjs: start(scenery) once, then view(board, view, size) per scene. Returns
+  // Driven by make-synth.mjs: start(scenery, look) once, then view(board, view, size) per scene. Returns
   // a base64 JPEG photo, the keyboard's mask as base64 PNG, and what the scene is (the case top's
-  // corners in the photo, the camera, the light).
-  import { createScenes } from "./scene.js";
+  // corners in the photo, the camera, the light). look: "v2" (scene.js, the default) or "v1" (scene-v1.js).
   let scenes = null;
-  window.start = async (scenery) => { scenes = await createScenes(document.getElementById("c"), scenery); return true; };
+  window.start = async (scenery, look = "v2") => {
+    const { createScenes } = await import(look === "v1" ? "./scene-v1.js" : "./scene.js");
+    scenes = await createScenes(document.getElementById("c"), scenery);
+    return true;
+  };
   window.view = async (board, view, size) => {
     try { return await scenes.draw(board, view, size); } catch (err) { return { skipped: String(err?.message ?? err) }; }
   };

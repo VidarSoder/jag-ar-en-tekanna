@@ -15,6 +15,55 @@ scored, never trained on.
 
 Run training and rendering through `time-tracking/bin/timelog run`.
 
+    node keyboard-from-photo/training/synth/make-synth.mjs --look v1 --out <folder> --keep-glb   # the old look, same boards
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/review-sheet.py <v1 folder> <v2 folder> --out sheet.jpg --wrap 2
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/realism.py <folder> [<folder> ...]
+
+The second pass's photos (docs/pass-two-renders.md): boards from seed 200000 with every key labelled, drawn
+at 2048 px from two views into data/keys (on the SSD), and a sheet of them straightened with every key's box:
+
+    PURPOSE=keys keyboard-from-photo/training/synth/make-many.sh 200000 6000
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/key-sheet.py <photos folder> --out sheet.jpg
+
+### The synthetic photos' look (v2, 2026-10-31)
+
+Synthetic photos are drawn as a phone takes them (`synth/scene.js`, `phone-camera.js`,
+`surfaces.js`). The look before (v1) is kept in `scene-v1.js` and drawn with `--look v1`. Every
+choice is seeded by the board's seed and view number, in three streams (scene, camera, effects),
+and written to `scenes.jsonl` (`camera`, `ground`, `cable`, `surface`, `effects`), so a photo redraws
+the same. What each part does, in the order the light goes through it:
+
+- **Framing and photo shape:** either a phone's whole photo (4:3, 16:9, either way up) or, as most
+  gold photos are, a crop round the board: the board spans ~92 % of the width and the photo's shape
+  follows the board's (up to 3.4:1). The board is placed off centre by shifting the lens (a crop,
+  not a turn). The photo is letterboxed into the square with the reader's grey (128), as the reader
+  pads every real photo; the mask is black and the corners are shares of the square there.
+- **Views:** mostly overhead and straight on, as gold is (yaw within ±3° for half the boards), plus
+  angled, low (16–31°) and side-on (6–16°, a tenth) views so cap profiles show.
+- **Ground:** a table texture, a plain surface (white paper, grey desk, dark mat, beige, a coloured
+  sheet, with a fine cloth or paper relief), or a background photo; a cable from the board's back
+  across the desk for about half the boards (left out of the mask, as gold's masks leave it out);
+  desk things never stand through the board (a hand-sized lump may lie on it).
+- **Contact shadows:** a soft dark patch under the board where room light cannot reach, and
+  screen-space ambient occlusion from the depth buffer (keys into the case, the case onto the desk).
+- **Surfaces:** caps are PBT (rough, fine grain) or ABS (smooth, shinier); cases are textured or
+  matte plastic, glossy plastic or aluminium (bead-blasted, or brushed streaks). Only roughness,
+  metalness and relief change: every colour stays the builder's, so the colour labels hold.
+- **Lens:** drawn at twice the size and averaged down (as a phone's large photo is shrunk for the
+  reader); radial distortion (a corrected main lens, or an ultrawide's barrel), applied to photo,
+  mask and corners alike (the corners through the warp's inverse); lateral colour fringes;
+  vignetting; depth of field from the depth buffer (mostly slight, sometimes a portrait mode's).
+- **Hand:** slight motion blur (0.5–2.5 px) in about a third of the photos.
+- **Sensor:** shot and read noise growing with ISO, luma per pixel and chroma in blotches, after
+  the phone's denoising.
+- **Processing:** auto exposure (centre-weighted, to mid grey, with the scene's or the user's
+  bias), auto white balance (most of the room's colour cast removed), the ACES curve, the phone's
+  contrast and a slightly lower saturation, unsharp-mask sharpening, JPEG at 60–97 %.
+
+`realism.py` measures a folder against gold without training anything: framing, brightness,
+contrast, saturation, warmth, sharpness and noise, and the domain gap on neutral ImageNet features
+(the Fréchet distance, and the ROC AUC of a classifier telling synthetic from gold).
+
 This folder also gathers openly licensed 3D models of keycaps, keyboard cases and whole keyboards,
 and materials to render them with. They serve three purposes:
 
@@ -32,12 +81,30 @@ training/
 ├── README.md          this map
 ├── synth/             the synthetic photos
 │   ├── describe.py    seeded keyboard/1 descriptions (layout, language, colourway, case, profile, build, wear)
-│   │                  built to static GLBs (case, switches, caps) with the reader's labels and the case top's corners
+│   │                  built to static GLBs (case, switches, caps) with the reader's labels and the case top's corners;
+│   │                  --variety keys: the second pass's boards, with every key's labels and cap top
 │   ├── legend_layouts.py how a board prints its legends (centred, top left, Apple, plain): a layout per key
-│   ├── render.html    the page headless Chrome draws in; scene.js: desk or background photo, room light, a hard
-│   │                  light and its shadow, things on the desk, a phone-like camera; the exact mask; corners projected
-│   ├── make-synth.mjs drives Chrome over the built boards: photos/, masks/, scenes.jsonl
-│   ├── make-many.sh   describe + draw in chunks, so the GLBs never pile up
+│   ├── render.html    the page headless Chrome draws in, with scene.js (look v2) or scene-v1.js (the look before)
+│   ├── scene.js       desk or background photo, room light, a hard light and its shadow, contact shadows, things on
+│   │                  the desk, a phone's framing and photo shapes; the exact mask; corners projected (look v2);
+│   │                  purpose "keys": framed for reading keys, every key's top projected, an ID pass for what hides it
+│   ├── phone-camera.js  what the phone does after the scene: lens, hand, sensor, auto exposure and white balance,
+│   │                  tone curve, sharpening, the reader's letterbox; the same lens warps mask and corners
+│   ├── surfaces.js    keycap plastic (PBT grain, ABS shine), textured or glossy plastic and aluminium cases; colours kept
+│   ├── scene-v1.js    the scene up to 2026-10-31 (look v1), unchanged: old photos redraw the same, the A/B baseline
+│   ├── make-synth.mjs drives Chrome over the built boards: photos/, masks/, scenes.jsonl (--look, --out, --boards;
+│   │                  --purpose keys: 2048 px, two views, every key's cap top in the photo and how much shows)
+│   ├── review-sheet.py  photos side by side per folder (e.g. both looks of the same boards), mask outline and corners
+│   ├── straighten.py  the second pass's straightening: the case top's corners -> a rectangle of its proportions
+│   │                  (with room for cap tops standing above it), key tops moved with it, corners misplaced as
+│   │                  the first pass misplaces them (measured on gold)
+│   ├── key-sheet.py   the second pass's photos straightened (true and misplaced corners) with every key's box
+│   ├── realism.py     a folder of synthetic photos measured against gold: framing, look, and the domain gap
+│   │                  (Fréchet distance and a classifier's AUC on neutral ImageNet features)
+│   ├── review/        the look v2 review sheets (the same boards in v1 and v2; v2 with mask and corners),
+│   │                  realism.json, the measurements of both looks against gold, and keys-straightened.jpg
+│   │                  (the second pass's first photos, straightened, every key's box)
+│   ├── make-many.sh   describe + draw in chunks, so the GLBs never pile up (PURPOSE=keys: the second pass's)
 │   ├── make-many-pro.sh  make-many.sh on the MacBook Pro, in a fresh copy, after its masking
 │   ├── make-many-copy.sh make-many.sh on this Mac into a fresh copy (another size, its own seeds)
 │   ├── relabel.py     new labels for photos already drawn, after a labelling fix in describe.py (same boards, checked)
@@ -92,7 +159,10 @@ training/
 │                      /Volumes/SSD/seetangent/models3d/sketchfab/ (fetched from Objaverse 1.0 on Hugging Face)
 └── data/              git-ignored: the downloaded files themselves, never committed
     ├── synth/         boards/ (descriptions and labels), glb/ (until drawn), photos/, masks/, scenes.jsonl
-    ├── keys-a/        pass 2's set A: boards/, photos/ (2048 px), masks/, scenes.jsonl (every key's cap top)
+    ├── keys/          the same for the second pass (a link to the SSD): boards/ with per-key labels, glb/, photos/,
+    │                  masks/, scenes.jsonl with every key's cap top (or a batch's own folder, --out: test-60/)
+    ├── keys-a/, keys-b/, keys-c/  pass 2's sets A, B and C (links to the SSD), each as keys/ is (C from seed 212750
+    │                  with legend_layouts.py)
     ├── meshes/        boards.json, photos/, masks/, scenes.jsonl: the branded models drawn (files/ links to them)
     ├── real/          a link to /Volumes/SSD/seetangent/real-photos: photos/, teacher/, masks/, fetched.jsonl,
     │                  checks.jsonl, train/ (the good ones, letterboxed, with scenes.jsonl for --extra)

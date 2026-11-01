@@ -13,7 +13,12 @@ outlines and the build animation are left out, as a photo shows none of them) an
 training/data/synth/boards/<seed>.json (the description, the labels, and the case top's four
 corners in the GLB's metres, for the renderer to project).
 
-    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --count 2000 [--start 0] [--jobs 8]
+--variety keys makes the second pass's boards (docs/pass-two-renders.md), into training/data/keys/ by
+default: languages and profiles drawn evenly, many more keys that differ from the set (key_traits), and
+per key what the key reader learns (key_labels): legends, colours, state and what is special, its place
+in the layout and its cap top in the GLB's metres, from the builder's own triangles.
+
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --count 2000 [--start 0] [--jobs 8] [--variety keys] [--out <folder>]
 """
 
 import argparse
@@ -22,6 +27,7 @@ import copy
 import json
 import random
 import sys
+from functools import partial
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -145,10 +151,13 @@ def bezel(rand, floating):
     return {"left": round(side, 1), "right": round(side, 1), "top": round(max(0.5, back), 1), "bottom": round(side + rand.uniform(-1, 4), 1)}
 
 
-def describe(seed, before=False):
-    """A seeded keyboard/1 description and its labels. before: a product drawn as before 2026-11-01
-    (standard "none", so US legends on an ISO product), to label the photos made then again."""
+def describe(seed, variety="photo", before=False):
+    """A seeded keyboard/1 description and its labels. variety "keys" (the second pass's boards): languages
+    and profiles drawn evenly, and many more keys that differ from the set (key_traits). before: a product
+    drawn as before 2026-11-01 (standard "none", so US legends on an ISO product), to label the photos
+    made then again."""
     rand = random.Random(seed)
+    even = variety == "keys"
     refs = VOCAB["ref"]
     standard_refs = [r for r in refs if r.startswith("qmk:") and r != "qmk:split_3x5_2"]
     ref = rand.choice(standard_refs) if rand.random() < 0.8 else rand.choice([r for r in refs if r not in standard_refs])
@@ -158,13 +167,13 @@ def describe(seed, before=False):
     product = ref in PRODUCTS
     std = "none" if before and product else standard_of(ref)
     if std == "iso":
-        lang = rand.choices(["en-GB", "sv-SE", "nb-NO", "da-DK", "de-DE"], [2, 4, 1, 1, 2])[0]
+        lang = rand.choices(["en-GB", "sv-SE", "nb-NO", "da-DK", "de-DE"], [1] * 5 if even else [2, 4, 1, 1, 2])[0]
     elif std == "ansi":
         lang = "en-US"
     else:
         lang = "en-US"
     c = colourway(rand)
-    profile = rand.choices(list(PROFILE_WEIGHT), list(PROFILE_WEIGHT.values()))[0]
+    profile = rand.choice(list(PROFILE_WEIGHT)) if even else rand.choices(list(PROFILE_WEIGHT), list(PROFILE_WEIGHT.values()))[0]
     if look:                                                  # its stock caps and colours
         if look["keycaps"].get("profile") not in (None, "other", "unknown"):
             profile = look["keycaps"]["profile"]
@@ -240,6 +249,8 @@ def describe(seed, before=False):
                                               "size": round(rand.uniform(0.2, 0.7), 2), "opacity": round(rand.uniform(0.4, 1), 2), "seed": seed + n}]})
             elif roll < 0.88 and "legend" not in at:          # a product's key is found by its legend, so stays capped
                 used.append({**at, "state": "cap-missing"})
+    if even:                                                  # the second pass's boards: their own, wider set of differences
+        used = key_traits(rand, seed, kb, keys, lang, c)
     kb["keys"] = accents + used + legend_layouts(seed, keys)[1]   # how its legends are printed (legend_layouts.py)
     if not kb["keys"]:                                       # the layout as it is
         del kb["keys"], kb["keysMode"]
@@ -256,27 +267,156 @@ def describe(seed, before=False):
     return kb, labels
 
 
+ISO_LANGUAGES = ["en-GB", "sv-SE", "nb-NO", "da-DK", "de-DE"]
+
+
+def key_traits(rand, seed, kb, keys, lang, c):
+    """The second pass's per-key variety: on 60 % of boards up to 25 keys differ from the set, each in one
+    way the key reader must see: a worn legend, marks, a pulled cap or switch, an empty slot, a key held
+    down, a cap from another language's set or another position, a blank cap, a cap in another colour,
+    or a knob in the key's place. Keys are found by their ISO position or id (a product layout's keys by
+    legend are left alone)."""
+    if rand.random() >= 0.6:
+        return []
+    placed = [i for i, k in enumerate(keys) if k.get("iso") or k.get("id")]
+    picks = rand.sample(placed, min(len(placed), rand.randint(1, 25)))
+    other = None
+    if kb["layout"]["standard"] == "iso":                     # the same positions' legends in another language
+        theirs = rand.choice([g for g in ISO_LANGUAGES if g != lang])
+        swapped = copy.deepcopy(kb)
+        swapped["keycaps"]["legends"]["language"] = theirs
+        swapped.pop("keys", None)
+        swapped.pop("keysMode", None)
+        other = (theirs, {k["iso"]: k.get("legend") for k in builder().expand(swapped)[0]["keys"] if k.get("iso")})
+    out = []
+    for n, i in enumerate(picks):
+        k = keys[i]
+        at = {"iso": k["iso"]} if k.get("iso") else {"id": k["id"]}
+        legend = k.get("legend") or {}
+        kinds = [("worn", 15 if legend.get("main") else 0), ("marks", 20), ("cap-missing", 10), ("switch-missing", 6), ("empty", 3),
+                 ("pressed", 6), ("language", 10 if other and other[1].get(k.get("iso")) and other[1][k["iso"]] != legend else 0),
+                 ("moved", 8 if k.get("iso") and (k.get("w") or 1) == 1 else 0), ("blank", 8 if legend.get("main") else 0), ("colour", 10),
+                 ("knob", 2 if (k.get("w") or 1) == 1 else 0)]
+        kind = rand.choices([x for x, _ in kinds], [w for _, w in kinds])[0]
+        if kind == "worn":
+            out.append({**at, "legend": {**legend, "worn": rand.choice(["all", "main"])}})
+        elif kind == "marks":
+            out.append({**at, "marks": [{"kind": rand.choice(MARKS), "at": [round(rand.uniform(0.2, 0.8), 2), round(rand.uniform(0.2, 0.8), 2)],
+                                         "size": round(rand.uniform(0.2, 0.7), 2), "opacity": round(rand.uniform(0.4, 1), 2), "seed": seed + n}]})
+        elif kind in ("cap-missing", "switch-missing", "empty"):
+            out.append({**at, "state": kind})
+        elif kind == "pressed":
+            out.append({**at, "pressed": True})
+        elif kind == "language":
+            out.append({**at, "legend": other[1][k["iso"]], "capSwap": {"kind": "other-language", "fromLanguage": other[0]}})
+        elif kind == "moved":                                 # another 1u cap of this board, moved here
+            donors = [d for d in keys if d.get("iso") and (d.get("w") or 1) == 1 and d.get("legend") and d is not k and d.get("legend") != legend]
+            if donors:
+                d = rand.choice(donors)
+                out.append({**at, "legend": d["legend"], "capSwap": {"kind": "moved", "fromIso": d["iso"]}})
+        elif kind == "blank":
+            out.append({**at, "legend": {"main": ""}, "capSwap": {"kind": "blank"}})
+        elif kind == "colour":                                # an accent or replacement cap in a colour of its own
+            out.append({**at, "colour": {"cap": hsl(rand, rand.random(), rand.uniform(0.3, 0.9), rand.uniform(0.2, 0.8))}, "capSwap": {"kind": "other-set"}})
+        else:
+            out.append({**at, "kind": "encoder"})
+    return out
+
+
 SEEN = ("case", "deck", "decal", "key:", "switch:", "stab:")
 
 
-def make(seed):
+def cap_tops(built, keys):
+    """Each key's cap top from the builder's triangles (each tagged with its key): the up-facing ones in the
+    key's upper half (a dished or sculpted top is not flat), as four corners in mm (z up) at their own
+    heights. A key with no cap (pulled, or no switch) gets its footprint at its highest point."""
+    tri, kid = built.points.reshape(-1, 3, 3), built.key_ids
+    normal = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    normal /= np.linalg.norm(normal, axis=1, keepdims=True) + 1e-12
+    tops = {}
+    for k in keys:
+        mine = kid == k["index"]
+        if not mine.any():
+            continue
+        z0, z1 = k["pivotMm"][2], tri[mine][..., 2].max()
+        up = mine & (normal[:, 2] > 0.6) & (tri[..., 2].mean(1) > z0 + 0.5 * (z1 - z0))
+        if up.sum() >= 2 and z1 - z0 > 3:
+            p = tri[up].reshape(-1, 3)
+            x0, y0, x1, y1 = p[:, 0].min(), p[:, 1].min(), p[:, 0].max(), p[:, 1].max()
+            near = lambda x, y: p[np.argmin((p[:, 0] - x) ** 2 + (p[:, 1] - y) ** 2), 2]   # noqa: E731 - the top's height at a corner
+        else:
+            (cx, cy), (sx, sy) = k["pivotMm"][:2], k["sizeMm"]
+            x0, y0, x1, y1 = cx - sx / 2, cy - sy / 2, cx + sx / 2, cy + sy / 2
+            near = lambda x, y: z1                            # noqa: E731
+        tops[k["index"]] = [[x0, y1, near(x0, y1)], [x1, y1, near(x1, y1)], [x1, y0, near(x1, y0)], [x0, y0, near(x0, y0)]]
+    return tops
+
+
+def missing_tops(built, layout_keys, tops):
+    """Where a key with no cap (pulled, or its switch gone too) is: its layout rectangle placed by the
+    affine map from the other keys' layout centres (u) to their pivots (mm), at its switch's height, or
+    the plate's (the lowest key base). Rotated keys are left out of the fit and get no place."""
+    parts = built.parts["keys"]
+    plain = [p for p in parts if not layout_keys[p["index"]].get("r")]
+    if len(plain) < 3:
+        return {}
+    u = np.array([[layout_keys[p["index"]].get("x", 0) + layout_keys[p["index"]].get("w", 1) / 2,
+                   layout_keys[p["index"]].get("y", 0) + layout_keys[p["index"]].get("h", 1) / 2, 1] for p in plain])
+    fit, *_ = np.linalg.lstsq(u, np.array([p["pivotMm"][:2] for p in plain]), rcond=None)
+    switch_z = {s["index"]: s["pivotMm"][2] for s in built.parts["switches"]}
+    floor = min(p["pivotMm"][2] for p in parts)
+    out = {}
+    for i, k in enumerate(layout_keys):
+        if i in tops or k.get("state") == "empty" or k.get("r"):
+            continue
+        x, y, w, h = k.get("x", 0), k.get("y", 0), k.get("w", 1), k.get("h", 1)
+        z = switch_z.get(i, floor)
+        (x0, y1), (x1, y0) = np.array([x, y, 1]) @ fit, np.array([x + w, y + h, 1]) @ fit
+        out[i] = [[x0, y1, z], [x1, y1, z], [x1, y0, z], [x0, y0, z]]
+    return out
+
+
+def key_labels(kb, built, tops):
+    """What the key reader learns per key, from the description as built: legends, colours, state and what
+    is special, its place in the layout (u) and its cap top in the GLB's metres (back-left, back-right,
+    front-right, front-left, as the case top's corners)."""
+    full = builder().expand(kb)[0]
+    tops = {**tops, **missing_tops(built, full["keys"], tops)}
+    caps = {k["index"]: k["cap"] for k in built.parts["keys"]}
+    way = kb["keycaps"]["colourway"]
+    out = []
+    for i, k in enumerate(full["keys"]):
+        group = "alpha" if (k.get("role") or "alpha") == "alpha" else "modifier"
+        legend = k.get("legend") or {}
+        out.append({"index": i, **({"iso": k["iso"]} if k.get("iso") else {}), **({"id": k["id"]} if k.get("id") else {}),
+                    "u": [k.get("x", 0), k.get("y", 0), k.get("w", 1), k.get("h", 1)], "role": k.get("role"),
+                    "legend": {f: legend[f] for f in ("main", "shift", "altgr", "front", "layout", "worn") if f in legend},
+                    "cap": caps.get(i), "legendColour": (k.get("colour") or {}).get("legend") or way[group]["legend"],
+                    "state": k.get("state", "complete"), "pressed": bool(k.get("pressed")), "kind": k.get("kind", "key"),
+                    "marks": [m["kind"] for m in k.get("marks") or []], "capSwap": (k.get("capSwap") or {}).get("kind"),
+                    "top": to_gl(np.array(tops[i])).round(5).tolist() if i in tops else None})
+    return out
+
+
+def make(seed, variety="photo", out_dir=OUT):
     """Build one seed: its static GLB and board file. Returns None, or why it was skipped."""
-    out = OUT / "boards" / f"{seed}.json"
+    out = out_dir / "boards" / f"{seed}.json"
     if out.exists():
         return None
     try:
-        kb, labels = describe(seed)
-        built = builder().build(kb, keep=list(SEEN), finish=kb["case"]["finish"], metal=kb["case"]["finish"] == "brushed", parts=True)
+        kb, labels = describe(seed, variety)
+        built = builder().build(kb, keep=list(SEEN), finish=kb["case"]["finish"], metal=kb["case"]["finish"] == "brushed", parts=True, mesh=variety == "keys")
         data = built.glb
         case = built.parts["case"]
         W, D = case["widthMm"], case["depthMm"]
         fh, bh = built.ref["case"]["frontHeightMm"], built.ref["case"]["backHeightMm"]
         corners = [[0, D, bh], [W, D, bh], [W, 0, fh], [0, 0, fh]]     # back-left, back-right, front-right, front-left
+        keys = key_labels(kb, built, cap_tops(built, built.parts["keys"])) if variety == "keys" else None
     except Exception as err:                                  # noqa: BLE001 - a seed the builder refuses is skipped and said
         return f"{seed}: {type(err).__name__}: {err}"
-    (OUT / "glb" / f"{seed}.glb").write_bytes(data)
+    (out_dir / "glb" / f"{seed}.glb").write_bytes(data)
     out.write_text(json.dumps({"seed": seed, "keyboard": kb, "labels": labels, "cornersGl": to_gl(np.array(corners, float)).round(5).tolist(),
-                               "sizeMm": [round(W, 1), round(D, 1)]}, ensure_ascii=False))
+                               "sizeMm": [round(W, 1), round(D, 1)], **({"variety": variety, "keys": keys} if keys else {})}, ensure_ascii=False))
     return None
 
 
@@ -285,15 +425,18 @@ def main():
     ap.add_argument("--count", type=int, default=100)
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--variety", choices=["photo", "keys"], default="photo", help="keys: the second pass's boards, with per-key labels")
+    ap.add_argument("--out", type=Path, help="where boards/ and glb/ go (default data/synth; data/keys for --variety keys)")
     a = ap.parse_args()
+    out = a.out or (OUT.parent / "keys" if a.variety == "keys" else OUT)
     for d in ("glb", "boards"):
-        (OUT / d).mkdir(parents=True, exist_ok=True)
+        (out / d).mkdir(parents=True, exist_ok=True)
     seeds = range(a.start, a.start + a.count)
     with Pool(a.jobs) as pool:
-        skipped = [s for s in pool.imap_unordered(make, seeds, chunksize=4) if s]
+        skipped = [s for s in pool.imap_unordered(partial(make, variety=a.variety, out_dir=out), seeds, chunksize=4) if s]
     for s in skipped:
         print("skipped", s)
-    print(f"{a.count - len(skipped)} of {a.count} boards in {OUT}")
+    print(f"{a.count - len(skipped)} of {a.count} boards in {out}")
 
 
 if __name__ == "__main__":
