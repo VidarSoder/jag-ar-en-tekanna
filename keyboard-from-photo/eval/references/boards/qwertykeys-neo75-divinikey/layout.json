@@ -1,0 +1,584 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01: a Qwertykeys Neo75 in slate blue, straight from above, a retailer's cut-out on pure white, padded, with a soft drop shadow under the front edge. Judged a product render, not a photograph (checked on zoom crops: flawless even light, no grain, dust or reflections, perfectly sharp black gaps and smooth gradients on every cap). 75 %, ANSI, 80 keys: a gapped F-row (Esc, a 1 u gap, F1-F4, 0.5 u, F5-F8, 0.5 u, F9-F12, 0.25 u, Delete) 0.25 u above the number row; a 2 u Backspace, Tab 1.5, \\ 1.5, Caps Lock 1.75, a 2.25 u Enter, Shift 2.25, a 1.75 u right Shift; Control, Win, Alt at 1.25, a 6.25 u space bar, Alt and Fn at 1.5 u. The right column (Delete, Home, PgUp, PgDn) stands 0.25 u off the main block; the arrows sit in their own pocket of the case, 0.2 u below the rows, Up at 14.25 u and Right under the column. A GMK-style set in three colours: white alphas, number row, punctuation, F1-F4, F9-F12 and space bar with dark slate legends at the upper left (letters drawn centred, the number row stacked); slate blue modifiers, F5-F8, the right column and arrows with white legends (words at the left: Control, Win, Alt, Fn, ⇧ Shift, Caps Lock, ⇤ Tab ⇥, ← Backspace); navy Esc and Enter (↵ Enter). A thin silver bar lies in the case right of the Up arrow, and two small bumps (a switch or port) stand behind the back edge above F11-F12 (neither drawn). Fitted by the outline's corners.",
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "col": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   13.25,
+   0.2
+  ]
+ },
+ "guess": [
+  58.8,
+  13,
+  29
+ ],
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1 | _:1 | F1:1 | F2:1 | F3:1 | F4:1 | _:0.5 | F5:1 | F6:1 | F7:1 | F8:1 | _:0.5 | F9:1 | F10:1 | F11:1 | F12:1 | _:0.25 | Delete:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.5 | Fn:1.5"
+  ],
+  [
+   "col",
+   1.25,
+   "Home:1"
+  ],
+  [
+   "col",
+   2.25,
+   "PgUp:1"
+  ],
+  [
+   "col",
+   3.25,
+   "PgDn:1"
+  ],
+  [
+   "arrows",
+   4.25,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "left-small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "left-small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "left-small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "left-small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "left-small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "left-small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "left-small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "left-small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "left-small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "left-small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "left-small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "left-small"
+  },
+  "Esc": {
+   "main": "Esc",
+   "style": "left-small"
+  },
+  "Delete": {
+   "main": "Delete",
+   "style": "small"
+  },
+  "Backspace": {
+   "main": "← Backspace",
+   "style": "small"
+  },
+  "Home": {
+   "main": "Home",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "Tab",
+   "extra": [
+    "⇤",
+    "⇥"
+   ],
+   "style": "tab"
+  },
+  "PgUp": {
+   "main": "PgUp",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "Caps Lock",
+   "style": "left-small"
+  },
+  "Enter": {
+   "main": "↵ Enter",
+   "style": "small"
+  },
+  "PgDn": {
+   "main": "PgDn",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "⇧ Shift",
+   "style": "left-small"
+  },
+  "Right Shift": {
+   "main": "⇧ Shift",
+   "style": "left-small"
+  },
+  "Ctrl": {
+   "main": "Control",
+   "style": "left-small"
+  },
+  "Win": {
+   "main": "Win",
+   "style": "left-small"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "left-small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  }
+ },
+ "states": {},
+ "worn": {},
+ "legendColour": "#3a4556",
+ "legendColours": {
+  "Esc": "#f2f2f2",
+  "Delete": "#f2f2f2",
+  "Backspace": "#f2f2f2",
+  "Home": "#f2f2f2",
+  "Tab": "#f2f2f2",
+  "PgUp": "#f2f2f2",
+  "Caps Lock": "#f2f2f2",
+  "Enter": "#f2f2f2",
+  "PgDn": "#f2f2f2",
+  "Shift": "#f2f2f2",
+  "Right Shift": "#f2f2f2",
+  "Ctrl": "#f2f2f2",
+  "Win": "#f2f2f2",
+  "Alt": "#f2f2f2",
+  "Right Alt": "#f2f2f2",
+  "Fn": "#f2f2f2",
+  "Up": "#f2f2f2",
+  "Left": "#f2f2f2",
+  "Down": "#f2f2f2",
+  "Right": "#f2f2f2",
+  "F5": "#f2f2f2",
+  "F6": "#f2f2f2",
+  "F7": "#f2f2f2",
+  "F8": "#f2f2f2"
+ },
+ "describe": {
+  "name": "Qwertykeys Neo75, slate blue, white alphas, slate blue modifiers, navy Esc and Enter",
+  "colours": {
+   "case": "#7f96ae",
+   "cap": "#e6e6e6",
+   "legend": "#3a4556",
+   "keys": {
+    "Esc": "#4e5b6e",
+    "Enter": "#4e5b6e"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json qwertykeys-neo (Neo75): a kit for MX-style switches on an aluminium or PP plate over a PCB, gasket or top mount (the switches are not seen; the gasket is not drawn)."
+   }
+  },
+  "frontHeightMm": 17.6,
+  "backHeightMm": 34.0,
+  "cornerRadiusMm": 2.0,
+  "keySinkMm": 1.0,
+  "cornersInCamera": false,
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "high"
+  },
+  "layout": {
+   "standard": "ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "1.75u",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t-dropped",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "anodised",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 2.0,
+   "heightMm": {
+    "front": 17.6,
+    "back": 34.0
+   }
+  },
+  "provenance": {
+   "/notes": {
+    "source": "inferred",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "The picture is judged a product render, not a photograph: even studio light with no grain, dust or reflections and perfectly sharp gaps and gradients (zoom crops). It shows the product's designed shape and colours, so it serves as a reference, but colours and legends are the render's, not a built board's."
+   },
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "A GMK-style set (Cherry profile is that style's); the rows' heights cannot be seen from straight above."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI signs, Windows modifiers (Win, Alt)."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.85,
+    "by": "claude",
+    "note": "Dark slate legends on the white caps, white on the slate blue and navy ones (layout.json legendColours). Letters and signs printed at the upper left (drawn centred and stacked). The printed text and any logo are left out: the model is built without the private photo."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "White alphas, slate blue modifiers (#9aa9bf sampled), navy Esc and Enter (sampled #556174 to #5c697b, set a step darker by eye: describe.colours.keys)."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "The case outline (the gold mask's corners) round the fitted key grid at 19.05 mm per u: 318.4 x 135.7 mm; catalog/boards.json qwertykeys-neo, variant Neo75 gives 317.4 x 133.8 mm (Divinikey), within 1 and 2 mm (the depth takes in the edge of the front side)."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "catalog/boards.json qwertykeys-neo, variant Neo75: 17.6 mm at the front and a 7 degree typing angle; the back is 17.6 + 133.8 x tan 7 = 34.0 mm (derived). Not visible from straight above."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "A high case: the rim stands round the plate, the caps' skirts a little above it (assumed)."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "catalog/boards.json qwertykeys-neo: MX-style kit."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "The thin silver bar in the case right of the Up arrow is not drawn: no decals from a private photo, and the builder draws no inset strips."
+   }
+  }
+ }
+}
