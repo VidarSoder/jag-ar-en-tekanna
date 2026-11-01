@@ -143,8 +143,8 @@ the references (`training/keys/score-references.py`), with 65 references on main
    really important"). RepViT-M1.1 has never run in the page: it needs GELU, which the page's engine lacks, and at
    512 px it computes about 7.0 billion multiply-adds a photo, 11x the live model. MobileNetV4-Medium (ImageNet-12k,
    only convolutions and ReLU, 4.3 billion) is tried on equal terms after r6 (m4-synth then m4d, r5d's recipe
-   and real set). Before any backbone ships, it is exported and timed in a real browser. **The bar: under one
-   second for a photo on an ordinary phone.**
+   and real set). Before any backbone ships, it is exported and timed in a real browser. **The bar (the owner,
+   2026-11-01): under three seconds for a photo.** r5d-soup, exported: 1.03 s in a MacBook Air's browser (WebGPU), r3 0.17 s.
 7. **A big teacher, then a student that copies it** (distillation, the owner's go on 2026-11-01): after r6,
    the biggest ConvNeXt that fits the 5070 at 512 px, preferably one trained from DINOv3 (Meta's 7B model, 1.7
    billion photos, distilled into ConvNeXt; free), trains on all the data for 150,000
