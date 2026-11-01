@@ -18,7 +18,6 @@ import io
 import json
 import threading
 import time
-import urllib.parse
 from collections import defaultdict
 from pathlib import Path
 
@@ -55,10 +54,13 @@ def main():
 
     by_host = defaultdict(list)
     for row in rows:
-        by_host[urllib.parse.urlparse(row["image_url"]).netloc].append(row)
+        try:
+            by_host[fetch_real.host_of(row["image_url"])].append(row)
+        except ValueError as err:                             # a malformed link in the catalogue: said, not fatal
+            record(row, "failed", f"bad link: {err}")
 
     def worker(rows):
-        pace = fetch_real.PACE.get(urllib.parse.urlparse(rows[0]["image_url"]).netloc, 1.0)
+        pace = fetch_real.PACE.get(fetch_real.host_of(rows[0]["image_url"]), 1.0)
         for row in rows:
             started = time.time()
             name = row["id"] + ".jpg"
