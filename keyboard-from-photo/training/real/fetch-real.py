@@ -123,7 +123,10 @@ def main():
         if (keys_of(row["landing_page_url"]) | keys_of(row["image_url"])) & gold:
             record(row, "left-out", "in the gold set (same source)")
             continue
-        by_host[host_of(row["image_url"])].append(row)
+        try:
+            by_host[host_of(row["image_url"])].append(row)
+        except ValueError as err:                             # a malformed link in the catalogue: said, not fatal
+            record(row, "failed", f"bad link: {err}")
 
     def worker(rows):
         pace = PACE.get(host_of(rows[0]["image_url"]), 1.0)
