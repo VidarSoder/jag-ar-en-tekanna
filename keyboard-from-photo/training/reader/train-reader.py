@@ -170,6 +170,36 @@ def score_gold(net, gold, device):
     return round(float(np.mean(ious)), 4)
 
 
+def balanced(rows, spec, rounds=30):
+    """Per row, how often to draw it (mean 1) so each group of heads in spec comes out tempered: a class's
+    share becomes its count ** 0.5 over the sum, and with '/' each nested head is tempered within its parent
+    (languages within each standard: ANSI boards are all en-US, so a flat language target would push ISO).
+    Groups (',') are raked: fitted in turn until they all hold."""
+    def targets(group, rows, share=1.0):
+        counts = {}
+        for r in rows:
+            counts.setdefault(r["labels"].get(group[0], -1), []).append(r)
+        total = sum(len(v) ** 0.5 for v in counts.values())
+        out = {}
+        for c, sub in counts.items():
+            part = share * len(sub) ** 0.5 / total
+            out.update({(c, *k): v for k, v in targets(group[1:], sub, part).items()} if len(group) > 1 else {(c,): part})
+        return out
+    weight, n = np.ones(len(rows)), len(rows)
+    fits = []
+    for group in (g.split("/") for g in spec.split(",")):
+        where = {}
+        for i, r in enumerate(rows):
+            where.setdefault(tuple(r["labels"].get(h, -1) for h in group), []).append(i)
+        goal = targets(group, rows)
+        fits.append([(np.array(ii), goal[k] * n) for k, ii in where.items()])
+    for _ in range(rounds):
+        for fit in fits:
+            for ii, want in fit:
+                weight[ii] *= want / weight[ii].sum()
+    return weight * n / weight.sum()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
@@ -188,6 +218,8 @@ def main():
     ap.add_argument("--synth", help="the main synthetic set (photos/, masks/, scenes.jsonl; held-out rows come from it), default training/data/synth")
     ap.add_argument("--seed", type=int, default=0, help="the run's seed: the same seed and arguments give the same run (equal-terms trials)")
     ap.add_argument("--resume", action="store_true", help="carry on from the run's checkpoint.pt (written at every score), if there is one")
+    ap.add_argument("--balance", default="", help="the main set's rows drawn so each head's classes come out tempered (shares ** 0.5, normalised; no gold numbers), "
+                    "e.g. standard/language,build: '/' nests (languages tempered within each standard), ',' rakes groups together")
     a = ap.parse_args()
     torch.manual_seed(a.seed)
     random.seed(a.seed)
@@ -209,7 +241,13 @@ def main():
         extra.append(Scenes([r for r in found if (folder / "photos" / f"{r['id']}.jpg").exists()], True, folder))
         assert not set(gold[2]) & {r["id"] for r in extra[-1].rows}, "gold photos among the extra scenes"
     print(f"{len(train)} training photos, {len(held)} held out, {len(gold[2])} gold; device {device}", flush=True)
-    loader = DataLoader(torch.utils.data.ConcatDataset([Scenes(train, True), *extra]), batch_size=a.batch, shuffle=True, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
+    sets = torch.utils.data.ConcatDataset([Scenes(train, True), *extra])
+    sampler = None
+    if a.balance:
+        weight = np.ones(len(sets))
+        weight[:len(train)] = balanced(train, a.balance)
+        sampler = torch.utils.data.WeightedRandomSampler(weight, len(sets), generator=torch.Generator().manual_seed(a.seed))
+    loader = DataLoader(sets, batch_size=a.batch, shuffle=sampler is None, sampler=sampler, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
     held_loader = DataLoader(Scenes(held, False), batch_size=32, num_workers=a.workers)
     net = ReaderNet(pretrained=not a.from_run, backbone=a.backbone, input=a.input, heads=a.heads).to(device)
     if a.from_run:
