@@ -18,7 +18,7 @@ Per photo, from its mask and the teacher's soft alpha:
 - kind: with training/data/real/kind.jsonl (judge-kind.py), a photo the image-text judge does not
   see as one computer keyboard (a switch, a keycap, a piano, an underside, several boards) is bad,
   whatever its mask;
-- gold: the photo is the same picture as a gold photo (a difference hash within 6 bits), whatever
+- gold: the photo is the same picture as a gold photo, public or private (a difference hash within 6 bits), whatever
   its name; gold is never trained on. Repeats within the set keep their first.
 A photo is `good` when every measure is in range, `doubtful` when one is near the edge of it (for
 review sheets), else `bad`, with the reasons; `unjudged` when a judge has not seen it yet (never
@@ -134,7 +134,11 @@ def main():
     if (REAL / "kind.jsonl").exists():
         kinds = {r["id"]: r for r in map(json.loads, (REAL / "kind.jsonl").open())}
     gold = json.loads((GOLD / "gold.json").read_text())
-    gold_hashes = [dhash(Image.open(GOLD / e["photo"])) for e in gold["keyboards"] + gold["wide"]]
+    private = [e for e in gold.get("private", []) if (GOLD / e["photo"]).exists()]   # on this Mac only (eval/gold/private)
+    if len(private) < len(gold.get("private", [])):
+        sys.exit(f"only {len(private)} of {len(gold['private'])} private gold photos found (eval/gold/private): "
+                 "without them a private reference could reach training")
+    gold_hashes = [dhash(Image.open(GOLD / e["photo"])) for e in gold["keyboards"] + gold["wide"] + private]
     seen, rows = {}, []
     for d in ("photos", "masks"):
         (REAL / "train" / d).mkdir(parents=True, exist_ok=True)

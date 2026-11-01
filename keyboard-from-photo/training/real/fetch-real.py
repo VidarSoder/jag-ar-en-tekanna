@@ -70,7 +70,7 @@ def keys_of(url):
 def gold_keys():
     gold = json.loads(GOLD.read_text())
     keys = set()
-    for e in gold["keyboards"] + gold["wide"]:
+    for e in gold["keyboards"] + gold["wide"] + gold.get("private", []):   # the private references are gold too
         keys |= keys_of(e.get("source", ""))
     return keys
 
