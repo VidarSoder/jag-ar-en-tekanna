@@ -1,0 +1,1521 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "logitech-g915-tkl-techradar",
+  "name": "Logitech G915 TKL, white, US",
+  "form": {
+   "size": "tkl",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "low-profile",
+   "keyCount": 87
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:tkl_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "none"
+  },
+  "keys": [
+   {
+    "x": -0.1,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "ESC",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.55,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F1",
+     "extra": [
+      "M1"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 2.55,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F2",
+     "extra": [
+      "M2"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 3.55,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F3",
+     "extra": [
+      "M3"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 4.55,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F4",
+     "extra": [
+      "MR"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 6.2,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F5",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 7.2,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F6",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 8.2,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F7",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 9.2,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F8",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 10.9,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F9",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 11.9,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F10",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 12.9,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F11",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 13.9,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F12",
+     "layout": "small"
+    }
+   },
+   {
+    "x": -0.12,
+    "y": 1.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "`",
+     "shift": "~",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 0.88,
+    "y": 1.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "1",
+     "shift": "!",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 1.88,
+    "y": 1.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "2",
+     "shift": "@",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 2.88,
+    "y": 1.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "3",
+     "shift": "#",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 3.88,
+    "y": 1.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "4",
+     "shift": "$",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 4.88,
+    "y": 1.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "5",
+     "shift": "%",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 5.88,
+    "y": 1.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "6",
+     "shift": "^",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 6.88,
+    "y": 1.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "7",
+     "shift": "&",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 7.88,
+    "y": 1.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "8",
+     "shift": "*",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 8.88,
+    "y": 1.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "9",
+     "shift": "(",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 9.88,
+    "y": 1.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "0",
+     "shift": ")",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.88,
+    "y": 1.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "-",
+     "shift": "_",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.88,
+    "y": 1.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "=",
+     "shift": "+",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.88,
+    "y": 1.15,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "←"
+    }
+   },
+   {
+    "x": -0.12,
+    "y": 2.15,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "TAB",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.38,
+    "y": 2.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "Q"
+    }
+   },
+   {
+    "x": 2.38,
+    "y": 2.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "W"
+    }
+   },
+   {
+    "x": 3.38,
+    "y": 2.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "E"
+    }
+   },
+   {
+    "x": 4.38,
+    "y": 2.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "R"
+    }
+   },
+   {
+    "x": 5.38,
+    "y": 2.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "T"
+    }
+   },
+   {
+    "x": 6.38,
+    "y": 2.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "Y"
+    }
+   },
+   {
+    "x": 7.38,
+    "y": 2.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "U"
+    }
+   },
+   {
+    "x": 8.38,
+    "y": 2.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "I"
+    }
+   },
+   {
+    "x": 9.38,
+    "y": 2.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "O"
+    }
+   },
+   {
+    "x": 10.38,
+    "y": 2.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "P"
+    }
+   },
+   {
+    "x": 11.38,
+    "y": 2.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "[",
+     "shift": "{",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.38,
+    "y": 2.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "]",
+     "shift": "}",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 13.38,
+    "y": 2.15,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "\\",
+     "shift": "|",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": -0.12,
+    "y": 3.15,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "CAPS",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.63,
+    "y": 3.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "A"
+    }
+   },
+   {
+    "x": 2.63,
+    "y": 3.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "S"
+    }
+   },
+   {
+    "x": 3.63,
+    "y": 3.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "D"
+    }
+   },
+   {
+    "x": 4.63,
+    "y": 3.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F"
+    }
+   },
+   {
+    "x": 5.63,
+    "y": 3.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "G"
+    }
+   },
+   {
+    "x": 6.63,
+    "y": 3.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "H"
+    }
+   },
+   {
+    "x": 7.63,
+    "y": 3.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "J"
+    }
+   },
+   {
+    "x": 8.63,
+    "y": 3.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "K"
+    }
+   },
+   {
+    "x": 9.63,
+    "y": 3.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "L"
+    }
+   },
+   {
+    "x": 10.63,
+    "y": 3.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": ";",
+     "shift": ":",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.63,
+    "y": 3.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "'",
+     "shift": "\"",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.63,
+    "y": 3.15,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "ENTER",
+     "layout": "small"
+    }
+   },
+   {
+    "x": -0.12,
+    "y": 4.15,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "SHIFT",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 2.13,
+    "y": 4.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "Z"
+    }
+   },
+   {
+    "x": 3.13,
+    "y": 4.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "X"
+    }
+   },
+   {
+    "x": 4.13,
+    "y": 4.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "C"
+    }
+   },
+   {
+    "x": 5.13,
+    "y": 4.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "V"
+    }
+   },
+   {
+    "x": 6.13,
+    "y": 4.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "B"
+    }
+   },
+   {
+    "x": 7.13,
+    "y": 4.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "N"
+    }
+   },
+   {
+    "x": 8.13,
+    "y": 4.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "M"
+    }
+   },
+   {
+    "x": 9.13,
+    "y": 4.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.13,
+    "y": 4.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.13,
+    "y": 4.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.13,
+    "y": 4.15,
+    "w": 2.75,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "SHIFT",
+     "layout": "small"
+    }
+   },
+   {
+    "x": -0.12,
+    "y": 5.15,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "CTRL",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.38,
+    "y": 5.15,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "⊞"
+    }
+   },
+   {
+    "x": 2.63,
+    "y": 5.15,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "ALT",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 3.88,
+    "y": 5.15,
+    "w": 5.75,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "▬",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 9.63,
+    "y": 5.15,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "ALT",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 10.88,
+    "y": 5.15,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "FN",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 12.13,
+    "y": 5.15,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "▤"
+    }
+   },
+   {
+    "x": 13.38,
+    "y": 5.15,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "CTRL",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.36,
+    "y": -0.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "PRTSC",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 16.36,
+    "y": -0.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "SCRLK",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 17.36,
+    "y": -0.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "PAUSE",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.36,
+    "y": 1.17,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "INS",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 16.36,
+    "y": 1.17,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "HOME",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 17.36,
+    "y": 1.17,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "PG UP",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.36,
+    "y": 2.17,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "DEL",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 16.36,
+    "y": 2.17,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "END",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 17.36,
+    "y": 2.17,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "PG DN",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 16.36,
+    "y": 4.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "↑"
+    }
+   },
+   {
+    "x": 15.36,
+    "y": 5.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "←"
+    }
+   },
+   {
+    "x": 16.36,
+    "y": 5.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "↓"
+    }
+   },
+   {
+    "x": 17.36,
+    "y": 5.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "→"
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "low-profile",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#ebebed",
+     "legend": "#c64fce"
+    }
+   },
+   "profileGeometry": {
+    "basis": "approximation",
+    "note": "Low uniform caps with a shallow dish (K835, Raspberry Pi style), drawn by eye.",
+    "dishDepthMm": 0.4,
+    "bottomMm": {
+     "w": 18.0,
+     "d": 18.0
+    },
+    "topMm": {
+     "w": 14.8,
+     "d": 14.4
+    },
+    "rows": {
+     "uniform": {
+      "heightMm": 7.0,
+      "topTiltDeg": 0
+     }
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "logitech-gl",
+   "resolution": {
+    "step": "catalogue",
+    "build": "choc-v1-plate-pcb",
+    "note": "catalog/boards.json logitech-g915: GL low-profile switches (linear, tactile or clicky; which one is not visible): drawn with the GL's fallback build, the low-profile plate and PCB (mechanisms.json logitech-gl)."
+   }
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "button",
+     "x": 2.24,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "LIGHTSPEED wireless button",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "button",
+     "x": 3.17,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "Bluetooth button",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "button",
+     "x": 4.1,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "game mode button",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "button",
+     "x": 5.04,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "lighting brightness button",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "button",
+     "x": 11.46,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "media: previous track",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "button",
+     "x": 12.41,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "media: play/pause",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "button",
+     "x": 13.35,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "media: next track",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "button",
+     "x": 14.29,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "media: mute",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "roller",
+     "x": 16.73,
+     "y": -0.96,
+     "w": 1.8,
+     "diameterMm": null,
+     "orientation": "horizontal",
+     "label": "aluminium volume roller, axis left to right, in a raised white housing at the back right (the housing is not drawn)",
+     "colour": "#a4a6aa",
+     "h": 0.4
+    }
+   ],
+   "lighting": {
+    "type": "rgb",
+    "litInPhoto": true,
+    "extras": [
+     "logo",
+     "indicators"
+    ]
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "brushed",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 2.0,
+   "colour": "#d6d6d8",
+   "footprintMm": {
+    "width": 368.0,
+    "depth": 150.0
+   },
+   "bezelMm": {
+    "left": 8.06,
+    "top": 4.34,
+    "right": 7.87,
+    "bottom": 6.4
+   },
+   "keySinkMm": 0.5,
+   "heightMm": {
+    "front": 13.0,
+    "back": 15.5
+   }
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/private/photos/logitech-g915-tkl-techradar.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "ref": "catalog/boards.json logitech-g915",
+    "note": "Low-profile caps (boards.json keycaps.profile 'low profile'); drawn with the builder's approximate low-uniform shape."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json logitech-g915",
+    "note": "ABS (RTINGS, via boards.json)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US punctuation (@ on 2, \" on ', | on \\), English names."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.75,
+    "by": "claude",
+    "ref": "catalog/boards.json logitech-g915",
+    "note": "catalog/boards.json logitech-g915 gives the TKL as 368 x 150 mm (dimensionsMm.tkl); the case is drawn at that size through bezelMm round the builder's grid (which reaches round the bezel's buttons and roller, the roller's back edge at -1.16 u), at the standard 19.05 mm pitch. The mask's outline, put into u through the key fit (the plane of the key tops), measures 18.96 x 7.62 u (361 x 145 mm), 2-3 % short both ways: the case top lies about 7 mm below the key tops and the fitted camera is close (about 0.28 m), so it looks that much smaller there. A first build with the outline as measured left a ring of mask all round the render (IoU 92.8 %), so the outline was grown to the sourced size about the point under the camera (-0.54 to 18.77 u, -1.39 to 6.49 u). caseSizeMm with caseCentred was tried and rejected: it centres the case front to back, but this board's back border (behind the F-row, with the buttons) is far wider than its front one (IoU 86.6 %)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "ref": "catalog/boards.json logitech-g915",
+    "note": "boards.json gives only the overall height, 22 mm (whether with caps is not stated): the back is set so the caps reach about it (case + 7 mm low cap and switch - 0.5 mm sink); the front (13 mm) is assumed. From above, the heights barely change the outline."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/features": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The four mode buttons, the four media buttons and the roller: centres read on zoom crops of the photo (photo px) and put into u through keys.py's photo-to-straightened map (they lie on the case top, the plane of that map); the round buttons about 0.66 u across (48 px). The roller's visible cylinder is about 1.8 u long; its diameter is not visible from above (null: the builder's default). The roller's raised white housing, the G logo, the LIGHTSPEED badge plate and the two status lights are left out (the builder has no raised housing on a case top; a private photo gives no decals)."
+   },
+   "/case/bezelMm": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read off the photo by eye against the key pitch (layout.json describe.bezelMm): the corners' fit is unreliable from this angle."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "Read off the photo by eye (layout.json describe.keySinkMm)."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-11-01 (a3): a Logitech G915 TKL, white, US ANSI, from above and a little in front on light grey. 87 keys counted: Esc and three groups of four F-keys with gaps (F1-F4 also print M1, M2, M3, MR on their front), PrtSc, ScrLk and Pause over the nav block; ANSI main block (2 u backspace with an arrow, 1.5 u \\, 2.25 u Enter, 2.75 u right Shift); bottom row Ctrl 1.5, Win, Alt, a 5.75 u space bar, Alt, Fn, Menu (1.25 u each) and Ctrl 1.5 (read against the front row's own pitch); the nav block 0.3 u right of the main block with inverted-T arrows. The F-row stands about 0.15 u above the number row (the photo foreshortens the depth a little; the fit's vertical scale takes it). On the bezel behind the F-row: the G logo, four round buttons (LIGHTSPEED, Bluetooth, game mode, brightness), the LIGHTSPEED badge plate and two status lights, four round media buttons and the volume roller in a raised white housing at the back right. The round buttons and the roller are drawn as features (positions in u through keys.py's photo-to-straightened map); the logo, the badge plate, the lights and the roller's housing are left out (a private photo: no decals from it). Legends are lit magenta by the RGB light and drawn in that colour, as the photo shows them. Low caps drawn with the approximate low-uniform shape. Logitech prints the unshifted sign above the shifted one on the number and punctuation keys; the builder's stack style draws shift above, so those keys show the two signs swapped (the legend data is right). The case is the sourced 368 x 150 mm, placed by bezelMm round the grid and the bezel's controls (see the footprint's provenance)."
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.5430971128608924,
+   -1.3878215223097112,
+   18.77312335958005,
+   6.485958005249344
+  ],
+  "frontHeightMm": 13.0,
+  "backHeightMm": 15.5,
+  "cornerRadiusMm": 2.0,
+  "keySinkMm": 0.5
+ },
+ "legendColour": "#c64fce",
+ "legendDrawing": {
+  "0": {
+   "style": "small"
+  },
+  "1": {
+   "style": "fkey"
+  },
+  "2": {
+   "style": "fkey"
+  },
+  "3": {
+   "style": "fkey"
+  },
+  "4": {
+   "style": "fkey"
+  },
+  "5": {
+   "style": "small"
+  },
+  "6": {
+   "style": "small"
+  },
+  "7": {
+   "style": "small"
+  },
+  "8": {
+   "style": "small"
+  },
+  "9": {
+   "style": "small"
+  },
+  "10": {
+   "style": "small"
+  },
+  "11": {
+   "style": "small"
+  },
+  "12": {
+   "style": "small"
+  },
+  "13": {
+   "style": "stack"
+  },
+  "14": {
+   "style": "stack"
+  },
+  "15": {
+   "style": "stack"
+  },
+  "16": {
+   "style": "stack"
+  },
+  "17": {
+   "style": "stack"
+  },
+  "18": {
+   "style": "stack"
+  },
+  "19": {
+   "style": "stack"
+  },
+  "20": {
+   "style": "stack"
+  },
+  "21": {
+   "style": "stack"
+  },
+  "22": {
+   "style": "stack"
+  },
+  "23": {
+   "style": "stack"
+  },
+  "24": {
+   "style": "stack"
+  },
+  "25": {
+   "style": "stack"
+  },
+  "26": {
+   "style": "center"
+  },
+  "27": {
+   "style": "small"
+  },
+  "28": {
+   "style": "center"
+  },
+  "29": {
+   "style": "center"
+  },
+  "30": {
+   "style": "center"
+  },
+  "31": {
+   "style": "center"
+  },
+  "32": {
+   "style": "center"
+  },
+  "33": {
+   "style": "center"
+  },
+  "34": {
+   "style": "center"
+  },
+  "35": {
+   "style": "center"
+  },
+  "36": {
+   "style": "center"
+  },
+  "37": {
+   "style": "center"
+  },
+  "38": {
+   "style": "stack"
+  },
+  "39": {
+   "style": "stack"
+  },
+  "40": {
+   "style": "stack"
+  },
+  "41": {
+   "style": "small"
+  },
+  "42": {
+   "style": "center"
+  },
+  "43": {
+   "style": "center"
+  },
+  "44": {
+   "style": "center"
+  },
+  "45": {
+   "style": "center"
+  },
+  "46": {
+   "style": "center"
+  },
+  "47": {
+   "style": "center"
+  },
+  "48": {
+   "style": "center"
+  },
+  "49": {
+   "style": "center"
+  },
+  "50": {
+   "style": "center"
+  },
+  "51": {
+   "style": "stack"
+  },
+  "52": {
+   "style": "stack"
+  },
+  "53": {
+   "style": "small"
+  },
+  "54": {
+   "style": "small"
+  },
+  "55": {
+   "style": "center"
+  },
+  "56": {
+   "style": "center"
+  },
+  "57": {
+   "style": "center"
+  },
+  "58": {
+   "style": "center"
+  },
+  "59": {
+   "style": "center"
+  },
+  "60": {
+   "style": "center"
+  },
+  "61": {
+   "style": "center"
+  },
+  "62": {
+   "style": "stack"
+  },
+  "63": {
+   "style": "stack"
+  },
+  "64": {
+   "style": "stack"
+  },
+  "65": {
+   "style": "small"
+  },
+  "66": {
+   "style": "small"
+  },
+  "67": {
+   "style": "center"
+  },
+  "68": {
+   "style": "small"
+  },
+  "69": {
+   "style": "small"
+  },
+  "70": {
+   "style": "small"
+  },
+  "71": {
+   "style": "small"
+  },
+  "72": {
+   "style": "center"
+  },
+  "73": {
+   "style": "small"
+  },
+  "74": {
+   "style": "small"
+  },
+  "75": {
+   "style": "small"
+  },
+  "76": {
+   "style": "small"
+  },
+  "77": {
+   "style": "small"
+  },
+  "78": {
+   "style": "small"
+  },
+  "79": {
+   "style": "small"
+  },
+  "80": {
+   "style": "small"
+  },
+  "81": {
+   "style": "small"
+  },
+  "82": {
+   "style": "small"
+  },
+  "83": {
+   "style": "center"
+  },
+  "84": {
+   "style": "center"
+  },
+  "85": {
+   "style": "center"
+  },
+  "86": {
+   "style": "center"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 10.6,
+ "camera": {
+  "focalPx": 1021.41,
+  "rotvec": [
+   -0.185649,
+   0.003926,
+   -0.000117
+  ],
+  "translationMm": [
+   -178.578,
+   74.587,
+   264.572
+  ],
+  "k1": 7e-05,
+  "imagePx": [
+   1920,
+   823
+  ],
+  "positionMm": [
+   179.6,
+   24.5,
+   273.1
+  ]
+ }
+}
