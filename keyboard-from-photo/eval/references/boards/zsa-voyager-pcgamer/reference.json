@@ -1,0 +1,1822 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "zsa-voyager-pcgamer",
+  "name": "ZSA Voyager, black, split low-profile with two thumb keys a half",
+  "form": {
+   "size": "other",
+   "arrangement": "column-stagger",
+   "split": "split",
+   "height": "low-profile",
+   "keyCount": 52
+  },
+  "layout": {
+   "standard": "none",
+   "functionRow": "none",
+   "numpad": "none",
+   "navCluster": "none"
+  },
+  "keys": [
+   {
+    "x": 0.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "="
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#7a3ffb"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "•"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#7e3cf0"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "•"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#6e36f4"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "•"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#8733f2"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "1"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#f61bfa"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "Q"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#fb19f7"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "A"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#f60efa"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "Z"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#f113f9"
+    }
+   },
+   {
+    "x": 2.0,
+    "y": 0.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "2"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#fa35f5"
+    }
+   },
+   {
+    "x": 2.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "W"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#fc25f8"
+    }
+   },
+   {
+    "x": 2.0,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "S"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#f717f3"
+    }
+   },
+   {
+    "x": 2.0,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "X"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#f529f1"
+    }
+   },
+   {
+    "x": 3.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "3"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#fc38eb"
+    }
+   },
+   {
+    "x": 3.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "E"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#f72ee9"
+    }
+   },
+   {
+    "x": 3.0,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "D"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#fb33f6"
+    }
+   },
+   {
+    "x": 3.0,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "C"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#f844e6"
+    }
+   },
+   {
+    "x": 4.0,
+    "y": 0.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "4"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#fd4acd"
+    }
+   },
+   {
+    "x": 4.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "R"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#fa3ec7"
+    }
+   },
+   {
+    "x": 4.0,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#f844cd"
+    }
+   },
+   {
+    "x": 4.0,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "V"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#fa47d0"
+    }
+   },
+   {
+    "x": 5.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "5"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#fa676d"
+    }
+   },
+   {
+    "x": 5.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "T"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#fa6c75"
+    }
+   },
+   {
+    "x": 5.0,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "G"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#f66861"
+    }
+   },
+   {
+    "x": 5.0,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "B"
+    },
+    "body": "left",
+    "colour": {
+     "legend": "#f6776a"
+    }
+   },
+   {
+    "x": 5.477,
+    "y": 4.442,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "•"
+    },
+    "body": "left",
+    "r": 30.0,
+    "rx": 5.477,
+    "ry": 4.442,
+    "colour": {
+     "legend": "#f8ad86"
+    }
+   },
+   {
+    "x": 6.477,
+    "y": 4.442,
+    "w": 1.0,
+    "h": 1.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "•"
+    },
+    "body": "left",
+    "r": 30.0,
+    "rx": 5.477,
+    "ry": 4.442,
+    "colour": {
+     "legend": "#f9d6ad"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "6"
+    },
+    "body": "right",
+    "colour": {
+     "cap": "#3a3a3d",
+     "legend": "#fbea8f"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "Y"
+    },
+    "body": "right",
+    "colour": {
+     "cap": "#3a3a3d",
+     "legend": "#fcf687"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "H"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#f9f68a"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "N"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#f9f285"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 0.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "7"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#e9fa8a"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "U"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#e1f87c"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "J"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#e5f983"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "M"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#daf874"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "8"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#1bf6a9"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "I"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#05f7af"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "K"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#01fcb5"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": ","
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#20f6a2"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 0.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "9"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#00fafb"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "O"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#02f6fd"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "L"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#01fbfc"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "."
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#13f4f0"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "0"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#00f2fe"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "P"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#00f6fe"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": ";"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#02ebfb"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "/"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#01f3fc"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "-"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#0be0fb"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "\\"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#01d5fe"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "'"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#0ed7f6"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "•"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#3de1f5"
+    }
+   },
+   {
+    "x": 8.955,
+    "y": 5.535,
+    "w": 1.0,
+    "h": 1.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "•"
+    },
+    "body": "right",
+    "r": -30.0,
+    "rx": 8.955,
+    "ry": 5.535,
+    "colour": {
+     "legend": "#f6f3c5"
+    }
+   },
+   {
+    "x": 9.955,
+    "y": 5.535,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "•"
+    },
+    "body": "right",
+    "r": -30.0,
+    "rx": 8.955,
+    "ry": 5.535,
+    "colour": {
+     "cap": "#3a3a3d",
+     "legend": "#faf9b9"
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "low-profile",
+   "sculpt": "uniform",
+   "dish": "unknown",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "unknown",
+    "method": "unknown",
+    "placement": "top-center"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#3a3a3d",
+     "legend": "#f61bfa"
+    }
+   },
+   "profileGeometry": {
+    "basis": "approximation",
+    "note": "Low uniform caps with a shallow dish (K835, Raspberry Pi style), drawn by eye.",
+    "dishDepthMm": 0.4,
+    "bottomMm": {
+     "w": 18.0,
+     "d": 18.0
+    },
+    "topMm": {
+     "w": 14.8,
+     "d": 14.4
+    },
+    "rows": {
+     "uniform": {
+      "heightMm": 7.0,
+      "topTiltDeg": 0
+     }
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "kailh-choc-v1",
+   "resolution": {
+    "step": "catalogue",
+    "build": "choc-v1-plate-pcb",
+    "note": "catalog/boards.json zsa-split, variant Voyager: four low-profile Kailh Choc switch types, hot-swappable; which one is not visible. Drawn with the Choc v1 low-profile plate-and-PCB build (mechanisms.json kailh-choc-v1); the plate is drawn in the case's black, which is what shows between the floating caps."
+   },
+   "plate": {
+    "colour": "#1e1e20"
+   }
+  },
+  "case": {
+   "material": "unknown",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "halves",
+   "sideProfile": "flat",
+   "heightMm": {
+    "front": 9.0,
+    "back": 9.0
+   },
+   "colour": "#1e1e20",
+   "bezelMm": {
+    "left": 0.0,
+    "top": 0.0,
+    "right": 0.0,
+    "bottom": 0.0
+   },
+   "keySinkMm": 0.0,
+   "cornerRadiusMm": 2.0,
+   "footprintMm": {
+    "width": 297.3,
+    "depth": 218.2
+   }
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/private/photos/zsa-voyager-pcgamer.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/case/heightMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "ref": "catalog/boards.json zsa-split",
+    "note": "catalog/boards.json zsa-split, variant Voyager: 14 x 14.5 x 1.6 cm a half including keycaps. The case top (the plate the caps float over) is that height less the low cap and Choc switch above it (7 mm, the low-uniform shape with no sink): 9 mm, flat (the tenting legs are folded)."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "The caps float over a plate level with the case top: no sink (0)."
+   },
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Low, uniform caps with steep sides (ZSA's own Voyager caps), drawn with make-reference's approximate low-uniform shape (7 mm with the switch; not ZSA's measured shape)."
+   },
+   "/keys": {
+    "source": "seen",
+    "by": "claude",
+    "note": "52 keys counted in the photo, 26 a half: six columns of four and two thumb keys. The column stagger is QMK's zsa/voyager LAYOUT (description/layouts/products.json catalog:zsa-voyager, pitch 19.05 mm), checked against the photo: a homography from the 24 legends of each half to that grid leaves about 3 px rms, and each column's free offset is within 0.05 u of QMK's. Each half is held at its 24 anchors (legend centres, 0.2 u behind the key top's centre, measured on the = key's top face; hold: true). The thumb keys read on zoomed crops through those homographies: turned about 30 degrees clockwise on the left (32 and 34 measured) and counter-clockwise on the right (26 and 27), drawn mirrored at 30; the inner thumb key's top is about 1.5 times as deep as the outer's (a 1 x 1.5 u cap), its back edge level with the outer key's."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Legends read key by key on zoomed crops: digits, letters, = (left outer column, top), - \\ ' (right outer column) and , . ; /; one legend per cap, near the top's back. The outer columns' other keys and all four thumb keys carry only a dot (drawn as a bullet). The legends shine through and are lit by the RGB: drawn in their lit colours (sampled per key at the legend), not the translucent plastic's near-white. ZSA's logo and anything printed on the case are left out (a private photo: nothing printed is taken from it)."
+   },
+   "/case/outline": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Each half's case top as a polygon (layout.json bodies.<id>.outlinePx) from the checked gold mask's outline (simplified to 1.5 px), with the front walls taken off: the mask eroded along the image direction of the case's 9 mm height at the fitted camera (about 28 px, straight down and 8 px outward), so the front corners lie on the top face. Along the back the caps' tops hide the case's edge in places, so there the outline follows the caps and the case may stand a few mm too deep. The thin chamfered edges, the cables and the plugs are not drawn."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "by": "claude",
+    "note": "Key pitch 19.05 mm: the Voyager keeps MX spacing with its Choc switches (description/layouts/products.json catalog:zsa-voyager, pitchMm 19.05; reviewers measure 19 mm key to key, not Choc's 18 mm), no other scale. Checked against catalog/boards.json zsa-split, variant Voyager (14 x 14.5 x 1.6 cm a half including keycaps): each half's outline measures about 136 x 135 mm along its own axes, width within 3 % and depth about 7 % under the sourced 145 mm; the photo shows no border that would make up the depth, so the pitch is kept and the outlines are not scaled. check.json's footprint is both halves as they lie on the mat, not one half."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "Not used: each body's case is its own outline (bodies[].shell.outlineMm)."
+   },
+   "/bodies": {
+    "source": "measured",
+    "by": "claude",
+    "note": "Each body's keys fitted on their own (measuring/keys.py); placements from a rigid fit of each body's layout onto its keys on the key plane (the reference body, left, where the layout draws it; rms {'left': 2.29, 'right': 2.84} mm). Outlines: corners read by eye on the case's top face, put on it through the fitted camera."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-11-01 (a private gold photo: pcgamer.com, no open licence). A ZSA Voyager, black, the two halves side by side on a dark mousepad seen from the front at a steep angle (the left half turned about 30 degrees counter-clockwise in the photo, the right about 22 clockwise), the inner thumb keys almost touching; the USB-C cable at the left half's back, the link cable between the halves and the right half's plug (none modelled). 52 keys counted in the photo, 26 a half: six columns of four (column-staggered as QMK's zsa/voyager LAYOUT) and two thumb keys turned about 30 degrees, the inner one a taller 1 x 1.5 u cap. Dark grey low-profile caps on Kailh Choc switches, floating over the thin black case; legends shine through and are lit by the RGB (violet, magenta, pink and red on the left; yellow, green, cyan and blue on the right), the outer columns' modifiers and the thumb keys marked with a dot.",
+  "bodies": [
+   {
+    "id": "left",
+    "role": "left",
+    "shell": {
+     "outline": "polygon",
+     "outlineMm": [
+      [
+       0.9,
+       84.32
+      ],
+      [
+       -0.6,
+       82.95
+      ],
+      [
+       -0.75,
+       82.07
+      ],
+      [
+       -0.36,
+       78.22
+      ],
+      [
+       -0.64,
+       74.36
+      ],
+      [
+       -0.58,
+       52.52
+      ],
+      [
+       -0.39,
+       36.19
+      ],
+      [
+       -0.87,
+       29.69
+      ],
+      [
+       -0.56,
+       27.45
+      ],
+      [
+       -1.21,
+       20.34
+      ],
+      [
+       -0.92,
+       11.39
+      ],
+      [
+       -1.42,
+       8.39
+      ],
+      [
+       -1.53,
+       -4.98
+      ],
+      [
+       5.43,
+       -4.37
+      ],
+      [
+       16.82,
+       -4.7
+      ],
+      [
+       25.11,
+       -3.57
+      ],
+      [
+       32.93,
+       -3.47
+      ],
+      [
+       37.79,
+       -4.83
+      ],
+      [
+       39.79,
+       -6.76
+      ],
+      [
+       41.63,
+       -4.7
+      ],
+      [
+       50.96,
+       -4.56
+      ],
+      [
+       54.65,
+       -2.08
+      ],
+      [
+       57.38,
+       -1.34
+      ],
+      [
+       58.74,
+       -4.49
+      ],
+      [
+       61.0,
+       -6.33
+      ],
+      [
+       69.03,
+       -6.01
+      ],
+      [
+       76.25,
+       -7.08
+      ],
+      [
+       78.71,
+       -5.19
+      ],
+      [
+       80.46,
+       -4.91
+      ],
+      [
+       81.21,
+       -3.98
+      ],
+      [
+       81.57,
+       -0.57
+      ],
+      [
+       82.78,
+       0.35
+      ],
+      [
+       91.67,
+       0.14
+      ],
+      [
+       95.41,
+       -0.9
+      ],
+      [
+       96.83,
+       0.53
+      ],
+      [
+       97.29,
+       2.99
+      ],
+      [
+       100.0,
+       3.63
+      ],
+      [
+       111.99,
+       3.41
+      ],
+      [
+       115.05,
+       2.46
+      ],
+      [
+       116.49,
+       6.06
+      ],
+      [
+       117.67,
+       6.95
+      ],
+      [
+       118.43,
+       10.18
+      ],
+      [
+       117.8,
+       18.78
+      ],
+      [
+       117.87,
+       26.26
+      ],
+      [
+       117.35,
+       28.87
+      ],
+      [
+       117.0,
+       50.14
+      ],
+      [
+       116.51,
+       52.51
+      ],
+      [
+       116.86,
+       54.56
+      ],
+      [
+       115.96,
+       65.66
+      ],
+      [
+       116.33,
+       66.5
+      ],
+      [
+       116.25,
+       69.86
+      ],
+      [
+       115.52,
+       76.35
+      ],
+      [
+       115.84,
+       79.47
+      ],
+      [
+       118.7,
+       81.72
+      ],
+      [
+       121.02,
+       82.79
+      ],
+      [
+       121.37,
+       83.58
+      ],
+      [
+       121.05,
+       91.57
+      ],
+      [
+       121.37,
+       93.52
+      ],
+      [
+       128.46,
+       97.62
+      ],
+      [
+       131.14,
+       98.41
+      ],
+      [
+       133.92,
+       100.32
+      ],
+      [
+       134.76,
+       102.09
+      ],
+      [
+       117.7,
+       127.23
+      ],
+      [
+       113.82,
+       124.57
+      ],
+      [
+       113.15,
+       123.16
+      ],
+      [
+       103.35,
+       116.91
+      ],
+      [
+       102.9,
+       116.37
+      ],
+      [
+       102.65,
+       114.41
+      ],
+      [
+       103.05,
+       111.57
+      ],
+      [
+       102.28,
+       108.5
+      ],
+      [
+       91.75,
+       102.75
+      ],
+      [
+       90.96,
+       101.73
+      ],
+      [
+       91.64,
+       91.2
+      ],
+      [
+       91.53,
+       89.48
+      ],
+      [
+       91.01,
+       88.62
+      ],
+      [
+       87.22,
+       86.01
+      ],
+      [
+       86.57,
+       86.08
+      ],
+      [
+       83.54,
+       84.25
+      ],
+      [
+       83.04,
+       84.41
+      ],
+      [
+       71.21,
+       77.81
+      ],
+      [
+       68.63,
+       77.3
+      ],
+      [
+       61.58,
+       78.01
+      ],
+      [
+       54.01,
+       77.82
+      ],
+      [
+       52.55,
+       78.31
+      ],
+      [
+       46.5,
+       77.9
+      ],
+      [
+       44.76,
+       78.79
+      ],
+      [
+       44.14,
+       80.06
+      ],
+      [
+       43.77,
+       82.46
+      ],
+      [
+       41.59,
+       83.03
+      ],
+      [
+       34.69,
+       83.19
+      ],
+      [
+       31.62,
+       83.75
+      ],
+      [
+       19.49,
+       83.76
+      ],
+      [
+       9.54,
+       84.51
+      ]
+     ],
+     "footprintMm": {
+      "width": 136.3,
+      "depth": 134.3
+     }
+    }
+   },
+   {
+    "id": "right",
+    "role": "right",
+    "placement": {
+     "dxMm": -34.47,
+     "dyMm": 78.13,
+     "yawDeg": 60.5
+    },
+    "shell": {
+     "outline": "polygon",
+     "outlineMm": [
+      [
+       305.55,
+       83.09
+      ],
+      [
+       303.37,
+       83.84
+      ],
+      [
+       276.25,
+       82.55
+      ],
+      [
+       263.73,
+       82.52
+      ],
+      [
+       261.42,
+       81.67
+      ],
+      [
+       261.04,
+       78.34
+      ],
+      [
+       259.75,
+       77.67
+      ],
+      [
+       236.35,
+       76.92
+      ],
+      [
+       220.92,
+       84.51
+      ],
+      [
+       220.75,
+       85.08
+      ],
+      [
+       214.79,
+       88.24
+      ],
+      [
+       214.14,
+       91.3
+      ],
+      [
+       214.65,
+       98.53
+      ],
+      [
+       214.08,
+       99.5
+      ],
+      [
+       214.25,
+       101.14
+      ],
+      [
+       213.28,
+       102.98
+      ],
+      [
+       203.01,
+       107.74
+      ],
+      [
+       202.68,
+       110.73
+      ],
+      [
+       203.17,
+       114.96
+      ],
+      [
+       202.22,
+       116.86
+      ],
+      [
+       194.8,
+       121.11
+      ],
+      [
+       187.18,
+       124.82
+      ],
+      [
+       185.1,
+       125.17
+      ],
+      [
+       184.78,
+       125.88
+      ],
+      [
+       185.17,
+       128.86
+      ],
+      [
+       171.26,
+       100.98
+      ],
+      [
+       174.44,
+       98.33
+      ],
+      [
+       183.6,
+       93.85
+      ],
+      [
+       184.1,
+       93.0
+      ],
+      [
+       183.64,
+       89.26
+      ],
+      [
+       183.66,
+       84.09
+      ],
+      [
+       185.34,
+       82.0
+      ],
+      [
+       188.95,
+       80.21
+      ],
+      [
+       189.47,
+       79.32
+      ],
+      [
+       188.79,
+       57.26
+      ],
+      [
+       187.53,
+       35.58
+      ],
+      [
+       187.41,
+       20.7
+      ],
+      [
+       186.85,
+       16.13
+      ],
+      [
+       186.82,
+       9.86
+      ],
+      [
+       187.86,
+       6.78
+      ],
+      [
+       189.74,
+       5.77
+      ],
+      [
+       191.61,
+       2.03
+      ],
+      [
+       195.62,
+       3.28
+      ],
+      [
+       202.08,
+       2.49
+      ],
+      [
+       207.36,
+       3.64
+      ],
+      [
+       208.78,
+       3.2
+      ],
+      [
+       209.24,
+       -0.42
+      ],
+      [
+       210.98,
+       -1.38
+      ],
+      [
+       214.54,
+       0.03
+      ],
+      [
+       216.36,
+       -0.65
+      ],
+      [
+       222.23,
+       -0.56
+      ],
+      [
+       224.09,
+       -3.61
+      ],
+      [
+       227.52,
+       -5.2
+      ],
+      [
+       229.66,
+       -7.44
+      ],
+      [
+       233.21,
+       -6.06
+      ],
+      [
+       244.28,
+       -6.66
+      ],
+      [
+       249.41,
+       -3.3
+      ],
+      [
+       252.52,
+       -3.77
+      ],
+      [
+       266.59,
+       -3.04
+      ],
+      [
+       268.85,
+       -4.66
+      ],
+      [
+       272.91,
+       -4.42
+      ],
+      [
+       277.06,
+       -5.2
+      ],
+      [
+       277.88,
+       -3.91
+      ],
+      [
+       279.57,
+       -3.13
+      ],
+      [
+       301.58,
+       -3.76
+      ],
+      [
+       304.69,
+       -3.35
+      ],
+      [
+       306.52,
+       -2.06
+      ],
+      [
+       305.1,
+       11.42
+      ],
+      [
+       305.12,
+       14.92
+      ],
+      [
+       305.91,
+       18.52
+      ],
+      [
+       305.12,
+       24.31
+      ],
+      [
+       304.84,
+       32.7
+      ],
+      [
+       305.74,
+       37.86
+      ],
+      [
+       304.82,
+       49.21
+      ],
+      [
+       305.57,
+       55.37
+      ],
+      [
+       304.84,
+       62.82
+      ],
+      [
+       306.31,
+       70.69
+      ],
+      [
+       305.85,
+       76.48
+      ],
+      [
+       306.06,
+       82.07
+      ]
+     ],
+     "footprintMm": {
+      "width": 135.3,
+      "depth": 136.3
+     }
+    }
+   }
+  ]
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.08031496062992126,
+   -0.3716535433070866,
+   15.526846452892963,
+   11.08359850332177
+  ],
+  "frontHeightMm": 9.0,
+  "backHeightMm": 9.0,
+  "cornerRadiusMm": 2.0,
+  "keySinkMm": 0.0
+ },
+ "legendColour": "#f61bfa",
+ "legendDrawing": {
+  "0": {
+   "style": "center"
+  },
+  "1": {
+   "style": "center"
+  },
+  "2": {
+   "style": "center"
+  },
+  "3": {
+   "style": "center"
+  },
+  "4": {
+   "style": "center"
+  },
+  "5": {
+   "style": "center"
+  },
+  "6": {
+   "style": "center"
+  },
+  "7": {
+   "style": "center"
+  },
+  "8": {
+   "style": "center"
+  },
+  "9": {
+   "style": "center"
+  },
+  "10": {
+   "style": "center"
+  },
+  "11": {
+   "style": "center"
+  },
+  "12": {
+   "style": "center"
+  },
+  "13": {
+   "style": "center"
+  },
+  "14": {
+   "style": "center"
+  },
+  "15": {
+   "style": "center"
+  },
+  "16": {
+   "style": "center"
+  },
+  "17": {
+   "style": "center"
+  },
+  "18": {
+   "style": "center"
+  },
+  "19": {
+   "style": "center"
+  },
+  "20": {
+   "style": "center"
+  },
+  "21": {
+   "style": "center"
+  },
+  "22": {
+   "style": "center"
+  },
+  "23": {
+   "style": "center"
+  },
+  "24": {
+   "style": "center"
+  },
+  "25": {
+   "style": "center"
+  },
+  "26": {
+   "style": "center"
+  },
+  "27": {
+   "style": "center"
+  },
+  "28": {
+   "style": "center"
+  },
+  "29": {
+   "style": "center"
+  },
+  "30": {
+   "style": "center"
+  },
+  "31": {
+   "style": "center"
+  },
+  "32": {
+   "style": "center"
+  },
+  "33": {
+   "style": "center"
+  },
+  "34": {
+   "style": "center"
+  },
+  "35": {
+   "style": "center"
+  },
+  "36": {
+   "style": "center"
+  },
+  "37": {
+   "style": "center"
+  },
+  "38": {
+   "style": "center"
+  },
+  "39": {
+   "style": "center"
+  },
+  "40": {
+   "style": "center"
+  },
+  "41": {
+   "style": "center"
+  },
+  "42": {
+   "style": "center"
+  },
+  "43": {
+   "style": "center"
+  },
+  "44": {
+   "style": "center"
+  },
+  "45": {
+   "style": "center"
+  },
+  "46": {
+   "style": "center"
+  },
+  "47": {
+   "style": "center"
+  },
+  "48": {
+   "style": "center"
+  },
+  "49": {
+   "style": "center"
+  },
+  "50": {
+   "style": "center"
+  },
+  "51": {
+   "style": "center"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 33.4,
+ "camera": {
+  "focalPx": 1758.59,
+  "rotvec": [
+   -0.570324,
+   -0.155986,
+   -0.579222
+  ],
+  "translationMm": [
+   -44.661,
+   133.314,
+   228.516
+  ],
+  "k1": -0.34484,
+  "imagePx": [
+   1920,
+   1080
+  ],
+  "positionMm": [
+   32.8,
+   -39.4,
+   263.4
+  ]
+ }
+}

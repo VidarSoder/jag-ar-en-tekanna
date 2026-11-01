@@ -456,7 +456,15 @@ export function internalsOf(MECH) {
     // (A scissor board's deck sits right on the sheets: its controller board goes under them, out of
     // sight through the gaps round the low caps.)
     const spots = build === "scissor-membrane" ? [] : freeSpots(area, blocked, MEMBRANE_BOARD.slice(0, 2), 2.0, outline);
-    const [bx, by] = spots.length ? spots[0] : [area[2] - MEMBRANE_BOARD[0] / 2 - 2, area[3] - MEMBRANE_BOARD[1] / 2 - 2];
+    // With no free spot it goes under the sheets: in the back corner, or (a polygon outline, where that
+    // corner may lie outside the case) under the middle of the keys.
+    const keysMid = () => {
+      const cs = present.map(([i]) => centres.get(i));
+      return [cs.reduce((s, c) => s + c[0], 0) / cs.length, cs.reduce((s, c) => s + c[1], 0) / cs.length];
+    };
+    const [bx, by] = spots.length ? spots[0]
+      : outline && present.length ? keysMid()
+      : [area[2] - MEMBRANE_BOARD[0] / 2 - 2, area[3] - MEMBRANE_BOARD[1] / 2 - 2];
     const side = spots.length ? "top" : "bottom";
     const W2 = MEMBRANE_BOARD[0] / 2, D2 = MEMBRANE_BOARD[1] / 2;
     // Under the sheets it hangs below a backplate too, from the sloping stack's lowest point over it.
