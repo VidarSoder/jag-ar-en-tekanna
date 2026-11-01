@@ -44,8 +44,11 @@ training/
 │   ├── mesh-boards.py the branded Sketchfab models judged good, as boards for make-synth.mjs --meshes (mask and,
 │   │                  where known, size only: which side is a mesh's back is not known)
 │   └── vendor/three@0.169.0/  three.js (MIT) and the loaders render.html uses
-├── real/              real photos for training (the owner's list, sources/real-photos.csv: 7,710 openly licensed)
+├── real/              real photos for training (the owner's lists in sources/: 7,710 openly licensed, then 863 more)
+│   ├── photo_lists.py the owner's lists read as one (the later lists' repeats left out); fetch and check use it
 │   ├── fetch-real.py  downloads them politely onto the SSD (data/real), leaving out gold photos; retries failures
+│   ├── fetch-reference.py  the catalogue's 14,279 pictures onto the SSD (data/reference), fetched once:
+│   │                  shop and forum pictures, reference only, never trained on
 │   ├── mask-real.py   the gold set's teacher (BiRefNet-lite, PyTorch on MPS) and clean-up; --part i/n to share
 │   │                  the work between the two Macs
 │   ├── mask-both.sh   runs it on this Mac and the MacBook Pro at once, syncing photos out and masks back
@@ -71,6 +74,11 @@ training/
 ├── sources/
 │   ├── real-photos.csv  the owner's list of real keyboard photos (2026-10-30), kept as given: link, licence,
 │   │                  author, source, brand, kind, confidence; every licence used (ND too: the owner's call)
+│   ├── keyboard-photos-2026-11-01.csv  the owner's photo list of 2026-11-01, kept as given: the same 7,710 and
+│   │                  726 more from Open Images (Flickr, CC BY)
+│   ├── keyboard-catalog-2026-11-01.csv  the owner's catalogue of 20,067 keyboard models and keycap sets (specs,
+│   │                  sizes, layouts sold, a QMK folder for 3,402, one picture each: 225 free, the rest reference only)
+│   ├── keyboard-dataset-2026-11-01.md  the README that came with those two
 │   ├── backgrounds.json, scenery.json  the background photos, table surfaces and room panoramas behind the synthetic
 │   │                  boards (copied from mug-from-photo's sets, each with its source, licence and credit)
 │   ├── models3d.json  every downloaded 3D model and material: source, page, credit, licence, what it is
@@ -88,6 +96,8 @@ training/
     ├── meshes/        boards.json, photos/, masks/, scenes.jsonl: the branded models drawn (files/ links to them)
     ├── real/          a link to /Volumes/SSD/seetangent/real-photos: photos/, teacher/, masks/, fetched.jsonl,
     │                  checks.jsonl, train/ (the good ones, letterboxed, with scenes.jsonl for --extra)
+    ├── reference/     a link to /Volumes/SSD/seetangent/reference: the catalogue's pictures (photos/<id>.jpg,
+    │                  fetched.jsonl), reference only
     ├── scenery/       backgrounds/, tables/, rooms/ (see sources/)
     └── models3d/
         ├── github/<model-id>/     files kept at their path in the source repository (pinned commit)

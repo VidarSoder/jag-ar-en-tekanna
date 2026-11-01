@@ -33,7 +33,6 @@ no names).
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/real/check-real.py [--second ben2] [--reader r3]
 """
 
-import csv
 import json
 import sys
 from pathlib import Path
@@ -48,6 +47,8 @@ HERE = Path(__file__).resolve().parent
 PART = HERE.parents[1]
 sys.path.insert(0, str(PART / "training" / "reader"))
 from model import load_run  # noqa: E402
+import photo_lists  # noqa: E402  (this folder)
+
 REAL = PART / "training" / "data" / "real"
 GOLD = PART / "eval" / "gold"
 SIDE = 512
@@ -132,7 +133,7 @@ def main():
     for d in ("photos", "masks"):
         (REAL / "train" / d).mkdir(parents=True, exist_ok=True)
     # only photos still on the owner's list: one taken off it is left out, whatever was fetched
-    listed = {r["id"] for r in csv.DictReader((PART / "training" / "sources" / "real-photos.csv").open(newline="", encoding="utf-8"))}
+    listed = {r["id"] for r in photo_lists.rows()}
     fetched = [json.loads(line) for line in (REAL / "fetched.jsonl").open()]
     keep = {Path(r["file"]).stem for r in fetched if r["id"] in listed and r.get("file")}
     names = sorted(p.stem for p in (REAL / "masks").glob("*.png") if p.stem in keep)

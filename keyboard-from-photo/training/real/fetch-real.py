@@ -1,5 +1,5 @@
-"""Real keyboard photos for training, from the owner's list (training/sources/real-photos.csv: 7,710
-openly licensed photos with their source, licence, author, kind and confidence). Downloads each
+"""Real keyboard photos for training, from the owner's lists (photo_lists.py: real-photos.csv, 7,710
+openly licensed photos, and the 2026-11-01 photo list and catalogue, 863 more). Downloads each
 one, politely (one request a second per host, hosts in parallel), into training/data/real/photos/
 (a link to the SSD), the longest side at most 1600 px, EXIF stripped, as JPEG.
 
@@ -15,7 +15,6 @@ carries on where it stopped.
 """
 
 import argparse
-import csv
 import hashlib
 import io
 import json
@@ -30,9 +29,10 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+from photo_lists import rows as listed
+
 HERE = Path(__file__).resolve().parent
 PART = HERE.parents[1]
-LIST = PART / "training" / "sources" / "real-photos.csv"
 GOLD = PART / "eval" / "gold" / "gold.json"
 OUT = PART / "training" / "data" / "real"
 AGENT = "keyboard-from-photo/0.1 (training data for an open-source photo-to-3D keyboard tool; https://github.com/VidarSoder/jag-ar-en-tekanna)"
@@ -94,7 +94,7 @@ def main():
     # (most are a dropped network or Wikimedia's 429, not dead links)
     again = {r["id"] for r in seen if r["why"].startswith("no-derivatives") or r["status"] == "failed"}
     done = ({r["id"] for r in seen} - again) | {r["id"] for r in seen if r["status"] == "fetched"}
-    rows = list(csv.DictReader(LIST.open(newline="", encoding="utf-8")))
+    rows = listed(keys_of)
     if a.limit:
         rows = rows[:a.limit]
     gold = gold_keys()
