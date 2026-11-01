@@ -1,0 +1,463 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-02 (a private gold photo: no open licence, scored here only): a KBDfans Tofu 60 % in a silver aluminium case with a GMK Pristine style set, from straight above on a wooden desk (the separate numpad on the left and the cable behind are not part of the board). 60 %, 61 keys, ANSI, key for key qmk:60_ansi: Esc in the first slot of the number row, a 2 u Backspace; Tab 1.5, backslash 1.5; Caps Lock 1.75, a 2.25 u Enter; Shift 2.25, a 2.75 u right Shift; Ctrl, Code, Alt at 1.25, a 6.25 u blank space bar, Alt, Code, Menu, Ctrl at 1.25. Every cap the same white with black legends: letters at the upper left (drawn centred), number row and punctuation stacked, an outline arrow before Shift, arrows on Backspace and Enter, Tab between two arrows (drawn as three lines at the left), a menu icon. Fitted by the case top's outline corners (answers file) with two projective terms.",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ]
+ },
+ "guess": [
+  80,
+  20,
+  27
+ ],
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   2,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   3,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   4,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Right Win:1.25 | Menu:1.25 | Right Ctrl:1.25"
+  ]
+ ],
+ "legends": {
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Esc": {
+   "main": "Esc",
+   "style": "left-small"
+  },
+  "Backspace": {
+   "main": "← Backspace",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "⇤\nTab\n⇥",
+   "style": "left-small"
+  },
+  "Caps Lock": {
+   "main": "Caps Lock",
+   "style": "left-small"
+  },
+  "Enter": {
+   "main": "↵ Enter",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "⇧ Shift",
+   "style": "left-small"
+  },
+  "Right Shift": {
+   "main": "⇧ Shift",
+   "style": "left-small"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Win": {
+   "main": "Code",
+   "style": "left-small"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Space": {
+   "main": "",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Right Win": {
+   "main": "Code",
+   "style": "left-small"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  }
+ },
+ "states": {},
+ "worn": {},
+ "legendColour": "#1a1a1a",
+ "perspective": true,
+ "describe": {
+  "name": "KBDfans Tofu 60 %, silver aluminium case, white GMK-style caps",
+  "colours": {
+   "case": "#c0bfbc",
+   "cap": "#e8e6df",
+   "legend": "#1a1a1a"
+  },
+  "features": {
+   "lighting": {
+    "type": "unknown",
+    "litInPhoto": false
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "cues",
+    "build": "mx-plate-pcb",
+    "note": "MX-style caps in a KBDfans Tofu60 tray-mount case (catalog/boards.json dz60-gh60, variant Tofu60 Redux case: a case for 60 % MX PCBs); the PCB and switches are not seen."
+   }
+  },
+  "frontHeightMm": 18.5,
+  "backHeightMm": 31.8,
+  "cornerRadiusMm": 1.5,
+  "keySinkMm": 1.0,
+  "cornersInCamera": true,
+  "fitHeights": false,
+  "keepCase": true,
+  "form": {
+   "size": "60",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "high"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:60_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "none",
+   "arrows": "layer",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "unknown",
+    "method": "unknown",
+    "placement": "top-left"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "anodised",
+   "keyExposure": "framed",
+   "outline": "rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 1.5,
+   "heightMm": {
+    "front": 18.5,
+    "back": 31.8
+   }
+  },
+  "provenance": {
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "Every key read off the photo (61 keys); key for key qmk:60_ansi: Esc in the number row's first slot, a 2 u Backspace, Tab and backslash 1.5, Caps Lock 1.75, Enter 2.25, left Shift 2.25, right Shift 2.75, seven 1.25 u modifiers round a 6.25 u space bar."
+   },
+   "/layout/arrows": {
+    "source": "inferred",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "A 60 % board has no arrow keys; they are on a layer (not printed)."
+   },
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "A GMK Pristine style set (white caps, black legends, Code keys), so Cherry profile is assumed; seen from straight above the row sculpt cannot be checked. Drawn with the builder's OEM-like rows."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.85,
+    "by": "claude",
+    "note": "US legends, every one read on zoomed crops: letters at the upper left (drawn centred), the number row and punctuation stacked, an outline arrow before both Shifts, arrows before Backspace and Enter, Tab between two arrows (drawn as three lines at the left), Code on both Super places, a menu icon. Left out (the model is built without the private photo): no logos or printed text on the case are drawn (none is seen)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Every cap the same white with black legends (no accent); the warm room light makes them read cream (#e1d9c6 sampled), set #e8e6df by eye."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Silver aluminium: it reads beige at the back (#c2b6a9) and bluish on the right (#a5a4b7) with the light; set #c0bfbc by eye."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "catalog/boards.json has no Tofu60 size (dz60-gh60: PCB sizes null; its Tofu60 Redux case variant gives angle, weight and tray mount only). The 15 x 5 u key grid at 19.05 mm plus borders read off the photo (describe.bezelMm): the straightened outline's border at the cap tops' scale (5.9 left, 5.1 right, 6.0 behind, 7.4 in front) grown about 0.9 mm at the sides and 0.8 mm behind, where the model's top edge sat 3 to 4 px inside the checked mask (the rim lies about 10 mm below the cap tops, so it reads small at their scale); 298.6 x 109.4 mm. The camera fitted to the keys and the answers' corners together (describe.cornersInCamera)."
+   },
+   "/case/heightMm": {
+    "source": "inferred",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Not seen from straight above; catalog/boards.json has no Tofu60 heights. Its dz60-gh60 entry gives the Tofu60 Redux case a 7 degree typing angle (this older Tofu60 assumed the same). The front 18.5 mm is the Tofu65 2.0's sourced front (catalog/boards.json kbdfans-kbd67-tofu65, the same family's case); the back is the front plus 7 degrees over the 109 mm depth. Held, not fitted (as in dz60-tofu-keebtalk, the same case)."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The Tofu's walls rise round the plate (framed); the caps' skirts end about level with the rim; 1 mm assumed."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The case top's corners are nearly square on 6x zoom crops (a radius of a few px); 1.5 mm."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "A private gold photo: built without the photo (no decals); no logo or printed text is seen on the case top."
+   },
+   "/internals": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "MX-style caps in a Tofu60, a case for 60 % MX PCBs (catalog/boards.json dz60-gh60, variant Tofu60 Redux case). The PCB, plate and switches are not seen."
+   }
+  },
+  "bezelMm": {
+   "left": 6.8,
+   "top": 6.8,
+   "right": 6.0,
+   "bottom": 7.4
+  }
+ }
+}
