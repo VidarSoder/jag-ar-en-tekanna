@@ -378,7 +378,7 @@ def main():
     if args.more_cups:  # cups from the not-a-cup photos' own sources, so their look does not decide; kind and side unknown
         more = [{"id": m["id"], "photo": f"commons-cups/{m['id']}.jpg"} for m in json.loads((HERE / "commons-cups-manifest.json").read_text())]
         more += [{"id": r["id"], "photo": r["photo"]} for r in labels if r["status"] == "rejected" and (r.get("review") or {}).get("mugs_in_photo") == 1]
-        more = [r for r in more if (HERE / "data" / args.real_masks / f"{r['id']}.png").exists()]
+        more = [r for r in more if (HERE / "data" / args.real_masks / f"{r['id']}.png").exists() and (HERE / "data" / r["photo"]).exists()]
         real = sorted(real + more, key=lambda r: r["id"])
     real_train = [r for i, r in enumerate(real) if i % 10]
     real_held = [r for i, r in enumerate(real) if not i % 10]

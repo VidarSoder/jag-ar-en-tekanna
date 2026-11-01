@@ -1,0 +1,45 @@
+{
+ "name": "smoke-r6",
+ "kind": "reading",
+ "args": {
+  "name": "smoke-r6",
+  "steps": 100,
+  "batch": 48,
+  "lr": 0.002,
+  "seed": 7,
+  "max_hidden": 0.35,
+  "input": 224,
+  "max_scenes": 800,
+  "real_share": 0.25,
+  "kinds_share": 0.5,
+  "bank_share": 0.0,
+  "close_share": 0.0,
+  "backbone": "repvit_m0_9",
+  "not_cups": false,
+  "real_masks": "v26-printed-masks",
+  "init": "",
+  "resume": false
+ },
+ "trainingScenes": 758,
+ "heldOut": 42,
+ "history": [
+  {
+   "step": 100,
+   "loss": 10.5046,
+   "tilt_deg": 3.814,
+   "points": 0.0594,
+   "profile": 0.1784,
+   "side": 0.7619,
+   "kind": 0.04,
+   "above": 1.0,
+   "realKind": 0.6579,
+   "realSide": 0.8684,
+   "realCup": 1.0,
+   "realNotCup": null,
+   "seconds": 137
+  }
+ ],
+ "seconds": 167,
+ "device": "mps",
+ "parameters": 4849207
+}

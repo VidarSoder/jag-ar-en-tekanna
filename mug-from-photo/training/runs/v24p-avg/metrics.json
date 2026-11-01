@@ -1,0 +1,39 @@
+{
+ "args": {
+  "name": "v24p",
+  "steps": 20000,
+  "batch": 32,
+  "lr": 0.0005,
+  "seed": 7,
+  "synth_share": 0.5,
+  "max_hidden": 0.4,
+  "max_synth": 6000,
+  "labels": "labels-teachers-final.jsonl",
+  "recent_from": 100000,
+  "recent_share": 0.5,
+  "contiguous": true,
+  "data_on_host": false,
+  "resample_every": 5000,
+  "shade": 0.2,
+  "handle_edge": 1.0,
+  "amp": false,
+  "occlude": 0.35,
+  "init": "v21-huge",
+  "backbone": "mnv3l",
+  "input": 256,
+  "resume": true,
+  "handles": 1.0,
+  "openings": 0.5,
+  "page_crop": 0.3,
+  "keep_every": 5000,
+  "two_pass": true
+ },
+ "averaged": {
+  "run": "v24p",
+  "steps": [
+   10000,
+   15000,
+   20000
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "args": {
+  "name": "v21-huge",
+  "steps": 300000,
+  "batch": 32,
+  "lr": 0.0008,
+  "seed": 7,
+  "synth_share": 0.5,
+  "max_hidden": 0.4,
+  "max_synth": 8000,
+  "labels": "labels-teachers-final.jsonl",
+  "recent_from": 60000,
+  "recent_share": 0.5,
+  "contiguous": false,
+  "data_on_host": false,
+  "resample_every": 10000,
+  "amp": true,
+  "occlude": 0.35,
+  "init": "v17hL-saucers",
+  "backbone": "mnv3l",
+  "input": 256,
+  "resume": true,
+  "handles": 0.5,
+  "openings": 0.5,
+  "page_crop": 0.3,
+  "keep_every": 10000,
+  "two_pass": true
+ },
+ "averaged": {
+  "run": "v21-huge",
+  "steps": [
+   250000,
+   260000,
+   270000,
+   280000,
+   290000,
+   300000
+  ]
+ }
+}

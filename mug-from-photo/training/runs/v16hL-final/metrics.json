@@ -1,0 +1,23 @@
+{
+ "name": "v16hL-final",
+ "args": {
+  "name": "v16hL-teachers",
+  "steps": 6000,
+  "batch": 32,
+  "lr": 0.0008,
+  "seed": 7,
+  "synth_share": 0.5,
+  "max_hidden": 0.4,
+  "max_synth": 4000,
+  "labels": "labels-teachers.jsonl",
+  "recent_from": 36000,
+  "recent_share": 0.5,
+  "contiguous": true,
+  "occlude": 0.35,
+  "init": "v15hL-teachers",
+  "backbone": "mnv3l",
+  "resume": true,
+  "handles": 0.5
+ },
+ "note": "v16hL-teachers last weights (step 6000)"
+}

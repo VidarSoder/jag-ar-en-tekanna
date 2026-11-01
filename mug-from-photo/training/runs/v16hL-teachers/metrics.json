@@ -1,0 +1,281 @@
+{
+ "name": "v16hL-teachers",
+ "args": {
+  "name": "v16hL-teachers",
+  "steps": 6000,
+  "batch": 32,
+  "lr": 0.0008,
+  "seed": 7,
+  "synth_share": 0.5,
+  "max_hidden": 0.4,
+  "max_synth": 4000,
+  "labels": "labels-teachers.jsonl",
+  "recent_from": 36000,
+  "recent_share": 0.5,
+  "contiguous": true,
+  "occlude": 0.35,
+  "init": "v15hL-teachers",
+  "backbone": "mnv3l",
+  "resume": true,
+  "handles": 0.5
+ },
+ "trainingPhotos": 4462,
+ "syntheticPhotos": 3696,
+ "heldOutSynthetic": 304,
+ "bestGoldIou": 0.96,
+ "bestScore": 1.0079,
+ "bestScoreIs": "mean of gold and gold with a band",
+ "perGold": {
+  "brown-square-handle": 0.8921,
+  "tiki-relief": 0.983,
+  "brown-relief": 0.9657,
+  "yellow-tall": 0.985,
+  "mustard-tall": 0.8873,
+  "silver-tapered": 0.9771,
+  "blue-floral": 0.9624,
+  "pink-floral": 0.9276,
+  "bird-floral": 0.9312,
+  "reed-floral": 0.9338,
+  "pink-ruler": 0.968,
+  "enamel-blue-rim": 0.9678,
+  "ibm": 0.9764,
+  "blue-onion": 0.9735,
+  "white-on-white": 0.9566,
+  "white-signature": 0.9723,
+  "moomin-stripes-a": 0.9735,
+  "moomin-stripes-b": 0.9755,
+  "pale-blue-table": 0.9416,
+  "diner-dark": 0.9639,
+  "raa-dark": 0.9641,
+  "diner-shadow": 0.984,
+  "white-wood": 0.9791,
+  "blue-high-angle": 0.9769,
+  "white-high-angle": 0.9823
+ },
+ "history": [
+  {
+   "step": 250,
+   "loss": 0.1361,
+   "goldIou": 0.9509,
+   "goldBandIou": 0.901,
+   "heldOutSynthIou": 0.9523,
+   "heldOutHandleIou": 0.6228,
+   "seconds": 84.0
+  },
+  {
+   "step": 500,
+   "loss": 0.2387,
+   "goldIou": 0.9564,
+   "goldBandIou": 0.8994,
+   "heldOutSynthIou": 0.9534,
+   "heldOutHandleIou": 0.6273,
+   "seconds": 172.8
+  },
+  {
+   "step": 750,
+   "loss": 0.2107,
+   "goldIou": 0.9513,
+   "goldBandIou": 0.9098,
+   "heldOutSynthIou": 0.956,
+   "heldOutHandleIou": 0.5851,
+   "seconds": 428.1
+  },
+  {
+   "step": 1000,
+   "loss": 0.1594,
+   "goldIou": 0.9541,
+   "goldBandIou": 0.9026,
+   "heldOutSynthIou": 0.9549,
+   "heldOutHandleIou": 0.6208,
+   "seconds": 633.9
+  },
+  {
+   "step": 1250,
+   "loss": 0.1292,
+   "goldIou": 0.9484,
+   "goldBandIou": 0.9077,
+   "heldOutSynthIou": 0.9476,
+   "heldOutHandleIou": 0.6117,
+   "seconds": 926.1
+  },
+  {
+   "step": 1500,
+   "loss": 0.1876,
+   "goldIou": 0.9449,
+   "goldBandIou": 0.8943,
+   "heldOutSynthIou": 0.9568,
+   "heldOutHandleIou": 0.5963,
+   "seconds": 1081.8
+  },
+  {
+   "step": 1750,
+   "loss": 0.1428,
+   "goldIou": 0.949,
+   "goldBandIou": 0.8959,
+   "heldOutSynthIou": 0.9531,
+   "heldOutHandleIou": 0.5965,
+   "seconds": 1249.4
+  },
+  {
+   "step": 2000,
+   "loss": 0.2668,
+   "goldIou": 0.9486,
+   "goldBandIou": 0.8995,
+   "heldOutSynthIou": 0.955,
+   "heldOutHandleIou": 0.603,
+   "seconds": 2201.2
+  },
+  {
+   "step": 2250,
+   "loss": 0.2051,
+   "goldIou": 0.9542,
+   "goldBandIou": 0.8956,
+   "heldOutSynthIou": 0.9595,
+   "heldOutHandleIou": 0.6273,
+   "seconds": 2284.6
+  },
+  {
+   "step": 2500,
+   "loss": 0.1097,
+   "goldIou": 0.954,
+   "goldBandIou": 0.9005,
+   "heldOutSynthIou": 0.9606,
+   "heldOutHandleIou": 0.6922,
+   "seconds": 2371.3
+  },
+  {
+   "step": 2750,
+   "loss": 0.1872,
+   "goldIou": 0.9541,
+   "goldBandIou": 0.9024,
+   "heldOutSynthIou": 0.9623,
+   "heldOutHandleIou": 0.5976,
+   "seconds": 2477.2
+  },
+  {
+   "step": 3000,
+   "loss": 0.2962,
+   "goldIou": 0.9583,
+   "goldBandIou": 0.9034,
+   "heldOutSynthIou": 0.965,
+   "heldOutHandleIou": 0.6548,
+   "seconds": 2698.7
+  },
+  {
+   "step": 3250,
+   "loss": 0.13,
+   "goldIou": 0.9615,
+   "goldBandIou": 0.9115,
+   "heldOutSynthIou": 0.9624,
+   "heldOutHandleIou": 0.699,
+   "seconds": 2810.3
+  },
+  {
+   "step": 3500,
+   "loss": 0.124,
+   "goldIou": 0.96,
+   "goldBandIou": 0.9114,
+   "heldOutSynthIou": 0.9668,
+   "heldOutHandleIou": 0.679,
+   "seconds": 3080.5
+  },
+  {
+   "step": 3750,
+   "loss": 0.2234,
+   "goldIou": 0.9612,
+   "goldBandIou": 0.9117,
+   "heldOutSynthIou": 0.9676,
+   "heldOutHandleIou": 0.7024,
+   "seconds": 3186.9
+  },
+  {
+   "step": 4000,
+   "loss": 0.1536,
+   "goldIou": 0.9593,
+   "goldBandIou": 0.904,
+   "heldOutSynthIou": 0.9664,
+   "heldOutHandleIou": 0.7101,
+   "seconds": 4820.3
+  },
+  {
+   "step": 4250,
+   "loss": 0.131,
+   "goldIou": 0.96,
+   "goldBandIou": 0.9078,
+   "heldOutSynthIou": 0.9663,
+   "heldOutHandleIou": 0.7195,
+   "seconds": 5125.5
+  },
+  {
+   "step": 4500,
+   "loss": 0.1858,
+   "goldIou": 0.956,
+   "goldBandIou": 0.9077,
+   "heldOutSynthIou": 0.9673,
+   "heldOutHandleIou": 0.7117,
+   "seconds": 6934.4
+  },
+  {
+   "step": 4750,
+   "loss": 0.2047,
+   "goldIou": 0.9578,
+   "goldBandIou": 0.9078,
+   "heldOutSynthIou": 0.9674,
+   "heldOutHandleIou": 0.7165,
+   "seconds": 7221.4
+  },
+  {
+   "step": 5000,
+   "loss": 0.1907,
+   "goldIou": 0.9599,
+   "goldBandIou": 0.9108,
+   "heldOutSynthIou": 0.9689,
+   "heldOutHandleIou": 0.7198,
+   "seconds": 7337.3
+  },
+  {
+   "step": 5250,
+   "loss": 0.1326,
+   "goldIou": 0.9597,
+   "goldBandIou": 0.9112,
+   "heldOutSynthIou": 0.9685,
+   "heldOutHandleIou": 0.7188,
+   "seconds": 7568.5
+  },
+  {
+   "step": 5500,
+   "loss": 0.1718,
+   "goldIou": 0.96,
+   "goldBandIou": 0.9113,
+   "heldOutSynthIou": 0.9686,
+   "heldOutHandleIou": 0.7227,
+   "seconds": 7801.8
+  },
+  {
+   "step": 5750,
+   "loss": 0.1136,
+   "goldIou": 0.9599,
+   "goldBandIou": 0.9105,
+   "heldOutSynthIou": 0.9684,
+   "heldOutHandleIou": 0.722,
+   "seconds": 9597.1
+  },
+  {
+   "step": 6000,
+   "loss": 0.1685,
+   "goldIou": 0.96,
+   "goldBandIou": 0.9108,
+   "heldOutSynthIou": 0.9682,
+   "heldOutHandleIou": 0.7221,
+   "seconds": 11605.1
+  }
+ ],
+ "timings": {
+  "data": 41.8,
+  "train": 11605.3,
+  "export": 1.0,
+  "total": 9447.2
+ },
+ "onnxBytes": 3298157,
+ "device": "mps"
+}

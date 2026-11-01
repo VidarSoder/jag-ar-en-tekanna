@@ -1,0 +1,148 @@
+{
+ "name": "reading-v4",
+ "kind": "reading",
+ "args": {
+  "name": "reading-v4",
+  "steps": 6000,
+  "batch": 48,
+  "lr": 0.002,
+  "seed": 7,
+  "max_hidden": 0.35,
+  "input": 224,
+  "max_scenes": 10000,
+  "real_share": 0.0,
+  "kinds_share": 0.5,
+  "bank_share": 0.2,
+  "close_share": 0.2,
+  "backbone": "mnv4s",
+  "init": "",
+  "resume": false
+ },
+ "trainingScenes": 9495,
+ "heldOut": 505,
+ "history": [
+  {
+   "step": 500,
+   "loss": 6.588,
+   "tilt_deg": 8.0137,
+   "points": 0.0349,
+   "profile": 0.1484,
+   "side": 0.695,
+   "kind": 0.1789,
+   "seconds": 140
+  },
+  {
+   "step": 1000,
+   "loss": 5.6678,
+   "tilt_deg": 4.9976,
+   "points": 0.0376,
+   "profile": 0.1094,
+   "side": 0.7287,
+   "kind": 0.3394,
+   "seconds": 277
+  },
+  {
+   "step": 1500,
+   "loss": 6.1426,
+   "tilt_deg": 4.2991,
+   "points": 0.0321,
+   "profile": 0.0909,
+   "side": 0.7347,
+   "kind": 0.367,
+   "seconds": 414
+  },
+  {
+   "step": 2000,
+   "loss": 4.6525,
+   "tilt_deg": 4.0836,
+   "points": 0.0258,
+   "profile": 0.0964,
+   "side": 0.7861,
+   "kind": 0.4312,
+   "seconds": 550
+  },
+  {
+   "step": 2500,
+   "loss": 3.9155,
+   "tilt_deg": 3.7565,
+   "points": 0.0283,
+   "profile": 0.0818,
+   "side": 0.7901,
+   "kind": 0.4587,
+   "seconds": 686
+  },
+  {
+   "step": 3000,
+   "loss": 4.07,
+   "tilt_deg": 3.2626,
+   "points": 0.0214,
+   "profile": 0.0789,
+   "side": 0.7881,
+   "kind": 0.5046,
+   "seconds": 823
+  },
+  {
+   "step": 3500,
+   "loss": 3.9012,
+   "tilt_deg": 3.5391,
+   "points": 0.0235,
+   "profile": 0.076,
+   "side": 0.7782,
+   "kind": 0.4725,
+   "seconds": 930
+  },
+  {
+   "step": 4000,
+   "loss": 3.1122,
+   "tilt_deg": 3.006,
+   "points": 0.0208,
+   "profile": 0.074,
+   "side": 0.796,
+   "kind": 0.5321,
+   "seconds": 1045
+  },
+  {
+   "step": 4500,
+   "loss": 2.8756,
+   "tilt_deg": 2.8985,
+   "points": 0.0187,
+   "profile": 0.065,
+   "side": 0.798,
+   "kind": 0.5413,
+   "seconds": 1171
+  },
+  {
+   "step": 5000,
+   "loss": 2.6887,
+   "tilt_deg": 2.6809,
+   "points": 0.0176,
+   "profile": 0.0623,
+   "side": 0.8,
+   "kind": 0.5321,
+   "seconds": 1287
+  },
+  {
+   "step": 5500,
+   "loss": 3.4141,
+   "tilt_deg": 2.6521,
+   "points": 0.0172,
+   "profile": 0.0604,
+   "side": 0.7861,
+   "kind": 0.5367,
+   "seconds": 1396
+  },
+  {
+   "step": 6000,
+   "loss": 2.929,
+   "tilt_deg": 2.6401,
+   "points": 0.0169,
+   "profile": 0.0601,
+   "side": 0.7921,
+   "kind": 0.5413,
+   "seconds": 1512
+  }
+ ],
+ "seconds": 1535,
+ "device": "mps",
+ "parameters": 1535724
+}

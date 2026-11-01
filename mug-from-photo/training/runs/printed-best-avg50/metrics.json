@@ -1,0 +1,41 @@
+{
+ "args": {
+  "name": "printed-best",
+  "steps": 60000,
+  "batch": 32,
+  "lr": 0.0002,
+  "seed": 7,
+  "synth_share": 0.5,
+  "max_hidden": 0.4,
+  "max_synth": 8000,
+  "labels": "labels-teachers-final.jsonl",
+  "recent_from": 108000,
+  "recent_share": 0.5,
+  "contiguous": false,
+  "data_on_host": false,
+  "resample_every": 10000,
+  "shade": 0.2,
+  "handle_edge": 1.0,
+  "amp": true,
+  "occlude": 0.35,
+  "init": "repvit-night-best",
+  "backbone": "repvit_m0_9",
+  "input": 256,
+  "resume": true,
+  "handles": 1.0,
+  "openings": 0.5,
+  "page_crop": 0.3,
+  "keep_every": 10000,
+  "two_pass": true,
+  "read": 0.0,
+  "read_batch": 32,
+  "read_scenes": 6000
+ },
+ "averaged": {
+  "run": "printed-best",
+  "steps": [
+   50000,
+   60000
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "name": "v13L-teachers",
+ "args": {
+  "backbone": "mnv3l",
+  "steps": 6000,
+  "labels": "labels-teachers.jsonl",
+  "occlude": 0.35,
+  "synth_share": 0.5,
+  "max_synth": 4000
+ },
+ "note": "stopped at step 3750 on the M3 (swapping, 2026-10-29); model.pt is the best checkpoint, step 3000: gold IoU 97.0 %, with a band 93.2 % (data/v13L-teachers.log)"
+}

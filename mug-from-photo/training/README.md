@@ -147,6 +147,9 @@ training/
 │                              the functions and files, why, and what could be used instead
 ├── data/                  photos and masks (not in git)
 ├── models/                the teacher's weights (not in git)
+├── runs/                  one folder per training run: metrics.json and scores (ycb.json, gold) in git; the weights
+│                          (model.pt, model-last.pt, model.onnx, steps/) only for shipped and earlier runs, the
+│                          rest local with a copy of every run on the SSD (/Volumes/SSD/seekopp/mug-runs)
 └── .venv/                 Python environment: torch, torchvision, transformers (the teacher), onnx (not in git)
 ```
 

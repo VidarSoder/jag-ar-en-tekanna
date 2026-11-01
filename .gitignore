@@ -18,6 +18,14 @@ mug-from-photo/eval/handmade/mugs/*/*.png
 # training checkpoints (train-cutout.py --resume): large and remade by every run
 mug-from-photo/training/runs/*/checkpoint.pt
 mug-from-photo/training/runs/*/*.tmp
+# mug-from-photo: runs keep their metrics and scores in git; trial weights stay local, with a copy
+# of every run on the SSD (/Volumes/SSD/seekopp/mug-runs). Weights already in git (the shipped
+# models, earlier runs) stay tracked; a newly shipped run's model.pt is added with `git add -f`.
+mug-from-photo/training/runs/*/model.pt
+mug-from-photo/training/runs/*/model-last.pt
+mug-from-photo/training/runs/*/model.onnx
+mug-from-photo/training/runs/*/steps/
+mug-from-photo/training/labeling/cleaned/
 
 # Error reports and photos downloaded from Cloudflare: other people's, never committed.
 mug-from-photo/reporting/inbox/
