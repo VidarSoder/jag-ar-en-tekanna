@@ -1,0 +1,28 @@
+{
+  "id": "glorious-gmmk-3-gamesradar",
+  "corners": [
+    [0.1172, 0.1009],
+    [0.8365, 0.1019],
+    [0.8464, 0.6685],
+    [0.1036, 0.6722]
+  ],
+  "reading": {
+    "ref": "catalog:glorious-gmmk-3-pro-75",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": null,
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e8e8e6",
+      "alphaCap": "#8ccad3",
+      "alphaLegend": "#1d1f24",
+      "modifierCap": "#8ccad3",
+      "accentCap": "#173f7a"
+    }
+  },
+  "notes": "Glorious GMMK 3 75 % (80 keys, ANSI shapes: 2u backspace, one-row Enter, 1.75u right Shift, bottom row 1.25u Ctrl/Win/Alt, 6.25u space, 1.25u Alt and Fn, a 0.5u strip of case, then the arrows in their own pocket; Del/PgUp/PgDn/End column flush at 15u; the badge tile and the knob right of F12), white aluminium case with a rim round the plate: framed; seen straight from above on wood. The layout is key for key the GMMK 3 PRO 75 (ANSI US) in the catalog. It wears an aftermarket gradient set in four shades (navy at the left, a mid blue, a sky blue, pale aqua over most of the right half and the space bar) with dark legends: alphaCap and modifierCap are the most common shade (pale aqua, as Enter, Backspace and the right modifiers), accentCap the navy of the left columns; the gradient itself has no field. Profile null: aftermarket sculpted caps whose height cannot be read from straight above. Build mx-plate-pcb from the catalog (Fox HE or MX switches; not seen). The corners are where the top's straight edges meet, at the outer edge of its thin chamfer.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "logitech-g915-tkl-techradar",
+  "corners": [
+    [
+      0.1552,
+      0.1555
+    ],
+    [
+      0.8682,
+      0.1531
+    ],
+    [
+      0.9042,
+      0.8445
+    ],
+    [
+      0.1214,
+      0.8433
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "low-profile",
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6d6d8",
+      "alphaCap": "#ebebed",
+      "alphaLegend": "#d8d8dc",
+      "modifierCap": "#ebebed",
+      "accentCap": null
+    }
+  },
+  "notes": "Logitech G915 TKL, white, US ANSI (87 keys: one-row Enter, \\ above it, long left Shift; bottom row Ctrl 1.5, Win, Alt, space, Alt, Fn, Menu, Ctrl 1.5), M1-M3 and MR printed on the front of F1-F4, four mode buttons, a LIGHTSPEED badge, four media buttons and the roller on the bezel; from above and a little in front, on light grey. qmk:tkl_ansi is the closest ref (the G915 TKL has no product layout in the vocab). Corners: back corners where the straight back and side edges meet (the corners are rounded); front corners on the top edge of the dark front face (y 694-695; the face runs to y 708). Build null: GL low-profile switches are not a vocab build. Floating low caps over a flat brushed top. Colours as albedo: silver-white brushed aluminium top, white caps (they read light grey in the photo's soft light); the legends are lit magenta by RGB, so the legend colour given is the pale grey of the unlit shine-through print.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+}

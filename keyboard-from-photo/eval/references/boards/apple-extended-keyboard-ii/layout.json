@@ -1,0 +1,856 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: the Apple Extended Keyboard II (M3501), German ISO, yellowed, from in front and above on black. 106 keys: esc, F1-F15 in groups of four (F13-F15 with Druck, Syst. Anfr. and Pause above), three lock lights (Num., Groß, scroll) and the power key (◁) over the numpad's last column, all 2 u above the number row; the main block 15 u, German ISO: ^ ° to ´ ` and a 2 u backspace (←), a 1.5 u tab (→|), QWERTZ with Ü and + *, an ISO Enter (↵), caps lock (⇪) 1.75 with Ö Ä and # ', a 1.25 u left shift (⇧) with < >, a 2.75 u right shift, bottom row ctrl 1.5, alt (⌥) 1.25, the Apple/command key 1.5, a 6.5 u space bar, command 1.5, alt gr (⌥) 1.25, ctrl 1.5; Hilfe (Einf.), ↖, ⇞ / Entf. (⌦), ↘, ⇟ about 15.5 u from the left, arrows in an inverted T below; the numpad about 18.9 u from the left: Num. (⌧) = / *, 7 8 9 -, 4 5 6 +, 1 2 3 and a 2 u tall enter (⌅), a 2 u 0 and the point. Legends in Apple's condensed italic at the lower left, dark on grubby light-grey caps; the rainbow Apple logo at the back left. The case flares out towards the front with curved sides (not drawn: the builder's case is a rounded rectangle). Fitted first by the key area's corners (read by eye) and the seam search; that placement is then held through ten key centres it gives (anchors, hold), so the case comes from the answers' top-face corners. Two grubby caps (F7, T) sample darker than the rest; drawn the set's colour.",
+ "blocks": {
+  "esc": [
+   -0.2,
+   0.0
+  ],
+  "f1": [
+   1.8,
+   0.0
+  ],
+  "f5": [
+   6.32,
+   -0.02
+  ],
+  "f9": [
+   10.94,
+   -0.04
+  ],
+  "fnav": [
+   15.42,
+   -0.02
+  ],
+  "main": [
+   0.06,
+   0.0
+  ],
+  "nav": [
+   15.4,
+   0.14
+  ],
+  "arrows": [
+   15.44,
+   0.12
+  ],
+  "pad": [
+   18.93,
+   0.02
+  ]
+ },
+ "guess": [
+  68.75,
+  90,
+  180
+ ],
+ "yScaleRange": 0.15,
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fnav",
+   0,
+   "F13:1 | F14:1 | F15:1 | _:3.45 | Power:1"
+  ],
+  [
+   "main",
+   2,
+   "^:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | ß:1 | ´:1 | Backspace:2"
+  ],
+  [
+   "main",
+   3,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Z:1 | U:1 | I:1 | O:1 | P:1 | Ü:1 | +:1 | Enter:iso"
+  ],
+  [
+   "main",
+   4,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | Ö:1 | Ä:1 | #:1"
+  ],
+  [
+   "main",
+   5,
+   "Shift:1.25 | <:1 | Y:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | -:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   6,
+   "Control:1.5 | Option:1.25 | Cmd:1.5 | Space:6.5 | Right Cmd:1.5 | Right Option:1.25 | Right Control:1.5"
+  ],
+  [
+   "nav",
+   2,
+   "Help:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   3,
+   "Del:1 | End:1 | Page Down:1"
+  ],
+  [
+   "arrows",
+   5,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   6,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   2,
+   "Clear:1 | Pad =:1 | Pad /:1 | Pad *:1"
+  ],
+  [
+   "pad",
+   3,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   4,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1 | Pad +:1"
+  ],
+  [
+   "pad",
+   5,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   6,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "^": {
+   "main": "^",
+   "style": "nordic",
+   "shift": "°"
+  },
+  "1": {
+   "main": "1",
+   "style": "nordic",
+   "shift": "!"
+  },
+  "2": {
+   "main": "2",
+   "style": "nordic",
+   "shift": "\""
+  },
+  "3": {
+   "main": "3",
+   "style": "nordic",
+   "shift": "§"
+  },
+  "4": {
+   "main": "4",
+   "style": "nordic",
+   "shift": "$"
+  },
+  "5": {
+   "main": "5",
+   "style": "nordic",
+   "shift": "%"
+  },
+  "6": {
+   "main": "6",
+   "style": "nordic",
+   "shift": "&"
+  },
+  "7": {
+   "main": "7",
+   "style": "nordic",
+   "shift": "/"
+  },
+  "8": {
+   "main": "8",
+   "style": "nordic",
+   "shift": "("
+  },
+  "9": {
+   "main": "9",
+   "style": "nordic",
+   "shift": ")"
+  },
+  "0": {
+   "main": "0",
+   "style": "nordic",
+   "shift": "="
+  },
+  "ß": {
+   "main": "ß",
+   "style": "nordic",
+   "shift": "?"
+  },
+  "´": {
+   "main": "´",
+   "style": "nordic",
+   "shift": "`"
+  },
+  "+": {
+   "main": "+",
+   "style": "nordic",
+   "shift": "*"
+  },
+  "#": {
+   "main": "#",
+   "style": "nordic",
+   "shift": "'"
+  },
+  "<": {
+   "main": "<",
+   "style": "nordic",
+   "shift": ">"
+  },
+  ",": {
+   "main": ",",
+   "style": "nordic",
+   "shift": ";"
+  },
+  ".": {
+   "main": ".",
+   "style": "nordic",
+   "shift": ":"
+  },
+  "-": {
+   "main": "-",
+   "style": "nordic",
+   "shift": "_"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "nordic"
+  },
+  "W": {
+   "main": "W",
+   "style": "nordic"
+  },
+  "E": {
+   "main": "E",
+   "style": "nordic"
+  },
+  "R": {
+   "main": "R",
+   "style": "nordic"
+  },
+  "T": {
+   "main": "T",
+   "style": "nordic"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "nordic"
+  },
+  "U": {
+   "main": "U",
+   "style": "nordic"
+  },
+  "I": {
+   "main": "I",
+   "style": "nordic"
+  },
+  "O": {
+   "main": "O",
+   "style": "nordic"
+  },
+  "P": {
+   "main": "P",
+   "style": "nordic"
+  },
+  "Ü": {
+   "main": "Ü",
+   "style": "nordic"
+  },
+  "A": {
+   "main": "A",
+   "style": "nordic"
+  },
+  "S": {
+   "main": "S",
+   "style": "nordic"
+  },
+  "D": {
+   "main": "D",
+   "style": "nordic"
+  },
+  "F": {
+   "main": "F",
+   "style": "nordic"
+  },
+  "G": {
+   "main": "G",
+   "style": "nordic"
+  },
+  "H": {
+   "main": "H",
+   "style": "nordic"
+  },
+  "J": {
+   "main": "J",
+   "style": "nordic"
+  },
+  "K": {
+   "main": "K",
+   "style": "nordic"
+  },
+  "L": {
+   "main": "L",
+   "style": "nordic"
+  },
+  "Ö": {
+   "main": "Ö",
+   "style": "nordic"
+  },
+  "Ä": {
+   "main": "Ä",
+   "style": "nordic"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "nordic"
+  },
+  "X": {
+   "main": "X",
+   "style": "nordic"
+  },
+  "C": {
+   "main": "C",
+   "style": "nordic"
+  },
+  "V": {
+   "main": "V",
+   "style": "nordic"
+  },
+  "B": {
+   "main": "B",
+   "style": "nordic"
+  },
+  "N": {
+   "main": "N",
+   "style": "nordic"
+  },
+  "M": {
+   "main": "M",
+   "style": "nordic"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "nordic"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "nordic"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "nordic"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "nordic"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "nordic"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "nordic"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "nordic"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "nordic"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "nordic"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "nordic"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "nordic"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "nordic"
+  },
+  "F13": {
+   "main": "F13",
+   "style": "nordic",
+   "shift": "Druck"
+  },
+  "F14": {
+   "main": "F14",
+   "style": "nordic",
+   "shift": "Syst.\nAnfr."
+  },
+  "F15": {
+   "main": "F15",
+   "style": "nordic",
+   "shift": "Pause"
+  },
+  "Esc": {
+   "main": "esc",
+   "style": "left-bottom"
+  },
+  "Control": {
+   "main": "ctrl",
+   "style": "left-bottom"
+  },
+  "Right Control": {
+   "main": "ctrl",
+   "style": "left-bottom"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "→|",
+   "style": "left"
+  },
+  "Caps Lock": {
+   "main": "⇪",
+   "style": "left"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "left"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "left"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Option": {
+   "main": "⌥",
+   "style": "nordic",
+   "shift": "alt"
+  },
+  "Right Option": {
+   "main": "⌥",
+   "style": "nordic",
+   "shift": "alt gr"
+  },
+  "Cmd": {
+   "main": "⌘",
+   "style": "right-bottom"
+  },
+  "Right Cmd": {
+   "main": "⌘",
+   "style": "right-bottom"
+  },
+  "Help": {
+   "main": "Hilfe",
+   "style": "nordic",
+   "shift": "Einf."
+  },
+  "Home": {
+   "main": "↖",
+   "style": "center"
+  },
+  "Page Up": {
+   "main": "⇞",
+   "style": "center"
+  },
+  "Del": {
+   "main": "⌦",
+   "style": "nordic",
+   "shift": "Entf."
+  },
+  "End": {
+   "main": "↘",
+   "style": "center"
+  },
+  "Page Down": {
+   "main": "⇟",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Clear": {
+   "main": "⌧",
+   "style": "nordic",
+   "shift": "Num."
+  },
+  "Pad =": {
+   "main": "=",
+   "style": "center"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "−",
+   "style": "center"
+  },
+  "Pad 0": {
+   "main": "0",
+   "style": "nordic"
+  },
+  "Pad 1": {
+   "main": "1",
+   "style": "nordic"
+  },
+  "Pad 2": {
+   "main": "2",
+   "style": "nordic"
+  },
+  "Pad 3": {
+   "main": "3",
+   "style": "nordic"
+  },
+  "Pad 4": {
+   "main": "4",
+   "style": "nordic"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "nordic"
+  },
+  "Pad 6": {
+   "main": "6",
+   "style": "nordic"
+  },
+  "Pad 7": {
+   "main": "7",
+   "style": "nordic"
+  },
+  "Pad 8": {
+   "main": "8",
+   "style": "nordic"
+  },
+  "Pad 9": {
+   "main": "9",
+   "style": "nordic"
+  },
+  "Pad .": {
+   "main": ".",
+   "style": "nordic"
+  },
+  "Pad Enter": {
+   "main": "⌅",
+   "style": "center"
+  },
+  "Power": {
+   "main": "◁",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#2c2b28",
+ "describe": {
+  "name": "Apple Extended Keyboard II (M3501), German",
+  "decals": [
+   {
+    "kind": "logo",
+    "text": "Apple (rainbow)",
+    "photoBoxPx": [
+     246,
+     293,
+     282,
+     325
+    ]
+   },
+   {
+    "kind": "light",
+    "text": "Num., Groß, scroll",
+    "photoBoxPx": [
+     1440,
+     400,
+     1615,
+     440
+    ]
+   }
+  ],
+  "internals": {
+   "mechanism": "alps-skcm",
+   "resolution": {
+    "step": "description",
+    "build": "mx-plate-pcb",
+    "note": "Alps switches (the gold answers' reading, not seen); the builder has no Alps build, so the MX plate and PCB build (alps-skcm's fallbackBuild) is drawn."
+   }
+  },
+  "frontHeightMm": 19.0,
+  "backHeightMm": 41.0,
+  "cornerRadiusMm": 8.0,
+  "keySinkMm": 4.0,
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "iso",
+   "enter": "iso",
+   "leftShift": "iso",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "apple",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "other",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "other",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "de-DE",
+    "os": "mac",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "textured",
+   "keyExposure": "recessed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge"
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Apple's own sculpted caps of the period, seen in the photo; no sourced shape, so the builder's OEM-like rows draw them (look only)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.97,
+    "by": "claude",
+    "note": "QWERTZ, Ü Ö Ä ß, § on 3, Hilfe, Entf., Einf., Groß: German."
+   },
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.93,
+    "by": "claude",
+    "note": "Every key counted on the photo (106 with the power key) and its width read on zoomed crops against the 1 u pitch."
+   },
+   "/internals": {
+    "source": "assumed",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Switches not visible; Alps assumed (gold answers), drawn with the MX build."
+   },
+   "/case/outline": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "The real case flares out to the front with curved sides; drawn as a rounded rectangle, the only outline the builder has."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "catalog/boards.json apple-extended-keyboard-ii (Apple TIL #5214): 19 mm at the front, 41 mm at the back with the tilt foot retracted; taken as the case's own heights."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "catalog/boards.json apple-extended-keyboard-ii (Apple TIL #5214): 475 x 195 mm, kept at that size (describe.caseSizeMm). The key pitch (describe.pitchMm 18.9 mm) is that width over the case's width in u (25.1 u: the answers' top-face corners on the fitted key plane)."
+   },
+   "/case/keySinkMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Each group of keys sits in its own recessed opening; the depth is assumed."
+   },
+   "/layout/pitchMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Sourced width 475 mm / 25.1 u measured on the photo."
+   }
+  },
+  "pitchMm": 18.9,
+  "caseSizeMm": [
+   475.0,
+   195.0
+  ],
+  "fitHeights": false,
+  "colours": {
+   "case": "#e4d894",
+   "cap": "#d3cfbb",
+   "legend": "#2c2b28",
+   "accents": {
+    "#a59c6a": "#d3cfbb"
+   }
+  }
+ },
+ "boardU": [
+  23.2,
+  7.3
+ ],
+ "anchors": [
+  {
+   "u": [
+    0.56,
+    2.5
+   ],
+   "px": [
+    236.5,
+    541.4
+   ],
+   "key": "^"
+  },
+  {
+   "u": [
+    14.06,
+    2.5
+   ],
+   "px": [
+    1144.5,
+    543.1
+   ],
+   "key": "Backspace"
+  },
+  {
+   "u": [
+    0.81,
+    6.5
+   ],
+   "px": [
+    229.1,
+    782.2
+   ],
+   "key": "Control"
+  },
+  {
+   "u": [
+    14.31,
+    6.5
+   ],
+   "px": [
+    1172.2,
+    781.2
+   ],
+   "key": "Right Control"
+  },
+  {
+   "u": [
+    19.43,
+    2.52
+   ],
+   "px": [
+    1500.3,
+    544.9
+   ],
+   "key": "Clear"
+  },
+  {
+   "u": [
+    21.43,
+    6.52
+   ],
+   "px": [
+    1661.2,
+    781.9
+   ],
+   "key": "Pad ."
+  },
+  {
+   "u": [
+    0.3,
+    0.5
+   ],
+   "px": [
+    230.9,
+    427.6
+   ],
+   "key": "Esc"
+  },
+  {
+   "u": [
+    22.37,
+    0.48
+   ],
+   "px": [
+    1678.7,
+    431.2
+   ],
+   "key": "Power"
+  },
+  {
+   "u": [
+    7.56,
+    6.5
+   ],
+   "px": [
+    703.3,
+    781.7
+   ],
+   "key": "Space"
+  },
+  {
+   "u": [
+    19.43,
+    3.52
+   ],
+   "px": [
+    1506.2,
+    602.5
+   ],
+   "key": "Pad 7"
+  }
+ ],
+ "hold": true
+}

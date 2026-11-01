@@ -1,0 +1,978 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: a Corne (crkbd) split keyboard, 3x6 column-staggered keys and three thumb keys per half (42 keys), on a wooden table seen from nearly straight above, the halves turned about 18 and 57 degrees clockwise apart (left half turned a little counter-clockwise, right half much clockwise) and joined by a TRRS cable (not modelled). DSA-like uniform caps: dark grey alphas with cyan letters printed at the cap's top left, dual legends left-aligned ({ [, < ,, > ., : ;, ? /, } ]), cyan caps with dark grey arrows and dots on the outer bottom corners and most thumbs. Each half has a Pro Micro with an OLED module at its inner top corner (drawn as a decal from the photo), on a black PCB sandwich; the caps float over the plate. The thumb keys fan out: the outer thumb square to its half, the middle one turned about 15 degrees, the inner one (a taller cap) about 30 degrees.",
+ "legendColour": "#22d6d4",
+ "seams": "dark",
+ "referenceBody": "left",
+ "bodies": {
+  "left": {
+   "role": "left",
+   "guess": [
+    60,
+    60,
+    60
+   ],
+   "boardU": [
+    7.6,
+    5.4
+   ],
+   "anchors": [
+    {
+     "u": [
+      0.5,
+      0.8
+     ],
+     "px": [
+      116,
+      235
+     ],
+     "key": "LBRC"
+    },
+    {
+     "u": [
+      1.5,
+      0.8
+     ],
+     "px": [
+      170,
+      213.6
+     ],
+     "key": "Q"
+    },
+    {
+     "u": [
+      5.5,
+      0.7
+     ],
+     "px": [
+      397,
+      136
+     ],
+     "key": "T"
+    },
+    {
+     "u": [
+      5.5,
+      2.7
+     ],
+     "px": [
+      435,
+      253
+     ],
+     "key": "B"
+    },
+    {
+     "u": [
+      1.5,
+      2.8
+     ],
+     "px": [
+      210.7,
+      330
+     ],
+     "key": "Z"
+    },
+    {
+     "u": [
+      0.5,
+      1.8
+     ],
+     "px": [
+      135,
+      291
+     ],
+     "key": "LDOT"
+    },
+    {
+     "u": [
+      4.5,
+      0.6
+     ],
+     "px": [
+      338.6,
+      145
+     ],
+     "key": "R"
+    },
+    {
+     "u": [
+      5.5,
+      1.7
+     ],
+     "px": [
+      416,
+      195
+     ],
+     "key": "G"
+    }
+   ],
+   "blocks": {
+    "c0": [
+     0,
+     0.3
+    ],
+    "c1": [
+     1,
+     0.3
+    ],
+    "c2": [
+     2,
+     0.1
+    ],
+    "c3": [
+     3,
+     0.0
+    ],
+    "c4": [
+     4,
+     0.1
+    ],
+    "c5": [
+     5,
+     0.2
+    ],
+    "t1": [
+     3.6,
+     3.18
+    ],
+    "t2": [
+     4.83,
+     3.22,
+     15
+    ],
+    "t3": [
+     6.23,
+     3.09,
+     30
+    ]
+   },
+   "rows": [
+    [
+     "c0",
+     0,
+     "LBRC:1"
+    ],
+    [
+     "c0",
+     1,
+     "LDOT:1"
+    ],
+    [
+     "c0",
+     2,
+     "LUP:1"
+    ],
+    [
+     "c1",
+     0,
+     "Q:1"
+    ],
+    [
+     "c1",
+     1,
+     "A:1"
+    ],
+    [
+     "c1",
+     2,
+     "Z:1"
+    ],
+    [
+     "c2",
+     0,
+     "W:1"
+    ],
+    [
+     "c2",
+     1,
+     "S:1"
+    ],
+    [
+     "c2",
+     2,
+     "X:1"
+    ],
+    [
+     "c3",
+     0,
+     "E:1"
+    ],
+    [
+     "c3",
+     1,
+     "D:1"
+    ],
+    [
+     "c3",
+     2,
+     "C:1"
+    ],
+    [
+     "c4",
+     0,
+     "R:1"
+    ],
+    [
+     "c4",
+     1,
+     "F:1"
+    ],
+    [
+     "c4",
+     2,
+     "V:1"
+    ],
+    [
+     "c5",
+     0,
+     "T:1"
+    ],
+    [
+     "c5",
+     1,
+     "G:1"
+    ],
+    [
+     "c5",
+     2,
+     "B:1"
+    ],
+    [
+     "t1",
+     0,
+     "LT1:1"
+    ],
+    [
+     "t2",
+     0,
+     "LT2:1"
+    ],
+    [
+     "t3",
+     0,
+     "LT3:1x1.5"
+    ]
+   ],
+   "outlinePx": [
+    [
+     97,
+     219
+    ],
+    [
+     145,
+     204
+    ],
+    [
+     200,
+     185
+    ],
+    [
+     201,
+     165
+    ],
+    [
+     255,
+     150
+    ],
+    [
+     257,
+     137
+    ],
+    [
+     310,
+     125
+    ],
+    [
+     370,
+     112
+    ],
+    [
+     430,
+     112
+    ],
+    [
+     485,
+     102
+    ],
+    [
+     520,
+     222
+    ],
+    [
+     538,
+     235
+    ],
+    [
+     530,
+     360
+    ],
+    [
+     355,
+     368
+    ],
+    [
+     318,
+     338
+    ],
+    [
+     262,
+     352
+    ],
+    [
+     150,
+     388
+    ]
+   ]
+  },
+  "right": {
+   "role": "right",
+   "guess": [
+    60,
+    60,
+    60
+   ],
+   "boardU": [
+    14.6,
+    5.4
+   ],
+   "anchors": [
+    {
+     "u": [
+      8.5,
+      0.7
+     ],
+     "px": [
+      782.9,
+      327
+     ],
+     "key": "Y"
+    },
+    {
+     "u": [
+      8.5,
+      2.7
+     ],
+     "px": [
+      684.3,
+      395.7
+     ],
+     "key": "N"
+    },
+    {
+     "u": [
+      13.5,
+      0.8
+     ],
+     "px": [
+      920,
+      581.6
+     ],
+     "key": "RBRC"
+    },
+    {
+     "u": [
+      13.5,
+      2.8
+     ],
+     "px": [
+      814,
+      636
+     ],
+     "key": "RLEFT"
+    },
+    {
+     "u": [
+      8.5,
+      1.7
+     ],
+     "px": [
+      734.9,
+      362
+     ],
+     "key": "H"
+    },
+    {
+     "u": [
+      12.5,
+      0.8
+     ],
+     "px": [
+      893.8,
+      533
+     ],
+     "key": "P"
+    },
+    {
+     "u": [
+      12.5,
+      2.8
+     ],
+     "px": [
+      796.9,
+      592.5
+     ],
+     "key": "SLSH"
+    },
+    {
+     "u": [
+      9.5,
+      1.6
+     ],
+     "px": [
+      765.7,
+      404.3
+     ],
+     "key": "J"
+    }
+   ],
+   "blocks": {
+    "d0": [
+     8,
+     0.2
+    ],
+    "d1": [
+     9,
+     0.1
+    ],
+    "d2": [
+     10,
+     0.0
+    ],
+    "d3": [
+     11,
+     0.1
+    ],
+    "d4": [
+     12,
+     0.3
+    ],
+    "d5": [
+     13,
+     0.3
+    ],
+    "s1": [
+     6.76,
+     3.76,
+     -30
+    ],
+    "s2": [
+     8.12,
+     3.57,
+     -15
+    ],
+    "s3": [
+     9.35,
+     3.2
+    ]
+   },
+   "rows": [
+    [
+     "d0",
+     0,
+     "Y:1"
+    ],
+    [
+     "d0",
+     1,
+     "H:1"
+    ],
+    [
+     "d0",
+     2,
+     "N:1"
+    ],
+    [
+     "d1",
+     0,
+     "U:1"
+    ],
+    [
+     "d1",
+     1,
+     "J:1"
+    ],
+    [
+     "d1",
+     2,
+     "M:1"
+    ],
+    [
+     "d2",
+     0,
+     "I:1"
+    ],
+    [
+     "d2",
+     1,
+     "K:1"
+    ],
+    [
+     "d2",
+     2,
+     "COMM:1"
+    ],
+    [
+     "d3",
+     0,
+     "O:1"
+    ],
+    [
+     "d3",
+     1,
+     "L:1"
+    ],
+    [
+     "d3",
+     2,
+     "DOT:1"
+    ],
+    [
+     "d4",
+     0,
+     "P:1"
+    ],
+    [
+     "d4",
+     1,
+     "SCLN:1"
+    ],
+    [
+     "d4",
+     2,
+     "SLSH:1"
+    ],
+    [
+     "d5",
+     0,
+     "RBRC:1"
+    ],
+    [
+     "d5",
+     1,
+     "RDOT:1"
+    ],
+    [
+     "d5",
+     2,
+     "RLEFT:1"
+    ],
+    [
+     "s1",
+     0,
+     "RT1:1x1.5"
+    ],
+    [
+     "s2",
+     0,
+     "RT2:1"
+    ],
+    [
+     "s3",
+     0,
+     "RT3:1"
+    ]
+   ],
+   "outlinePx": [
+    [
+     607.5,
+     320
+    ],
+    [
+     732.5,
+     254
+    ],
+    [
+     772.5,
+     300
+    ],
+    [
+     812,
+     340
+    ],
+    [
+     850,
+     395
+    ],
+    [
+     885,
+     435
+    ],
+    [
+     900,
+     480
+    ],
+    [
+     920,
+     530
+    ],
+    [
+     950,
+     582
+    ],
+    [
+     900,
+     610
+    ],
+    [
+     805,
+     670
+    ],
+    [
+     750,
+     570
+    ],
+    [
+     715,
+     530
+    ],
+    [
+     665,
+     530
+    ],
+    [
+     630,
+     480
+    ],
+    [
+     595,
+     437
+    ],
+    [
+     552,
+     415
+    ],
+    [
+     587,
+     357
+    ]
+   ]
+  }
+ },
+ "legends": {
+  "Q": {
+   "main": "Q",
+   "style": "corners"
+  },
+  "W": {
+   "main": "W",
+   "style": "corners"
+  },
+  "E": {
+   "main": "E",
+   "style": "corners"
+  },
+  "R": {
+   "main": "R",
+   "style": "corners"
+  },
+  "T": {
+   "main": "T",
+   "style": "corners"
+  },
+  "A": {
+   "main": "A",
+   "style": "corners"
+  },
+  "S": {
+   "main": "S",
+   "style": "corners"
+  },
+  "D": {
+   "main": "D",
+   "style": "corners"
+  },
+  "F": {
+   "main": "F",
+   "style": "corners"
+  },
+  "G": {
+   "main": "G",
+   "style": "corners"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "corners"
+  },
+  "X": {
+   "main": "X",
+   "style": "corners"
+  },
+  "C": {
+   "main": "C",
+   "style": "corners"
+  },
+  "V": {
+   "main": "V",
+   "style": "corners"
+  },
+  "B": {
+   "main": "B",
+   "style": "corners"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "corners"
+  },
+  "U": {
+   "main": "U",
+   "style": "corners"
+  },
+  "I": {
+   "main": "I",
+   "style": "corners"
+  },
+  "O": {
+   "main": "O",
+   "style": "corners"
+  },
+  "P": {
+   "main": "P",
+   "style": "corners"
+  },
+  "H": {
+   "main": "H",
+   "style": "corners"
+  },
+  "J": {
+   "main": "J",
+   "style": "corners"
+  },
+  "K": {
+   "main": "K",
+   "style": "corners"
+  },
+  "L": {
+   "main": "L",
+   "style": "corners"
+  },
+  "N": {
+   "main": "N",
+   "style": "corners"
+  },
+  "M": {
+   "main": "M",
+   "style": "corners"
+  },
+  "LBRC": {
+   "shift": "{",
+   "main": "[",
+   "style": "nordic"
+  },
+  "LDOT": {
+   "main": "●",
+   "style": "center"
+  },
+  "LUP": {
+   "main": "↑",
+   "style": "center"
+  },
+  "LT1": {
+   "main": "→",
+   "style": "center"
+  },
+  "LT2": {
+   "main": "●",
+   "style": "center"
+  },
+  "LT3": {
+   "main": "●",
+   "style": "center"
+  },
+  "COMM": {
+   "shift": "<",
+   "main": ",",
+   "style": "nordic"
+  },
+  "DOT": {
+   "shift": ">",
+   "main": ".",
+   "style": "nordic"
+  },
+  "SCLN": {
+   "shift": ":",
+   "main": ";",
+   "style": "nordic"
+  },
+  "SLSH": {
+   "shift": "?",
+   "main": "/",
+   "style": "nordic"
+  },
+  "RBRC": {
+   "shift": "}",
+   "main": "]",
+   "style": "nordic"
+  },
+  "RDOT": {
+   "main": "●",
+   "style": "center"
+  },
+  "RLEFT": {
+   "main": "←",
+   "style": "center"
+  },
+  "RT1": {
+   "main": "●",
+   "style": "center"
+  },
+  "RT2": {
+   "main": "●",
+   "style": "center"
+  },
+  "RT3": {
+   "main": "↑",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColours": {
+  "LUP": "#3d4446",
+  "LT1": "#3d4446",
+  "LT2": "#3d4446",
+  "LT3": "#3d4446",
+  "RDOT": "#3d4446",
+  "RLEFT": "#3d4446",
+  "RT1": "#3d4446",
+  "RT3": "#3d4446"
+ },
+ "describe": {
+  "name": "Corne (crkbd), split 3x6+3, OLEDs, dark grey and cyan DSA-like caps",
+  "form": {
+   "size": "other",
+   "arrangement": "column-stagger",
+   "split": "split",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "none",
+   "functionRow": "none",
+   "numpad": "none",
+   "navCluster": "none"
+  },
+  "keycaps": {
+   "profile": "dsa",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "unknown",
+    "method": "unknown",
+    "placement": "top-left"
+   }
+  },
+  "case": {
+   "material": "pcb",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "halves",
+   "sideProfile": "flat",
+   "heightMm": {
+    "front": 11.0,
+    "back": 11.0
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "The Corne's cherry version takes MX switches on a plate over the PCB (catalog/boards.json corne-crkbd: switches); the caps' stems are not seen. Plate, PCB and stabilizers drawn are the MX build's typical ones (assumed)."
+   }
+  },
+  "frontHeightMm": 11.0,
+  "backHeightMm": 11.0,
+  "cornerRadiusMm": 2.0,
+  "keySinkMm": -7.4,
+  "colours": {
+   "case": "#141618",
+   "cap": "#474e51",
+   "legend": "#22d6d4",
+   "accents": {}
+  },
+  "decals": [
+   {
+    "kind": "other",
+    "text": "OLED module and controller (left)",
+    "photoQuadPx": [
+     [
+      435,
+      112
+     ],
+     [
+      485,
+      102
+     ],
+     [
+      520,
+      225
+     ],
+     [
+      470,
+      235
+     ]
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "OLED module and controller (right)",
+    "photoQuadPx": [
+     [
+      730,
+      255
+     ],
+     [
+      762.5,
+      280
+     ],
+     [
+      645,
+      342.5
+     ],
+     [
+      615,
+      317.5
+     ]
+    ]
+   }
+  ],
+  "provenance": {
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The top plate's height above the table: catalog/boards.json corne-crkbd has no dimensions (THIN). Assumed from the usual Corne sandwich (bottom plate, standoffs, 1.6 mm PCB, the MX plate 5 mm above it): about 11 mm. Seen from nearly above, so the photo barely constrains it."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "MX switches on a plate level with the case top, caps floating over it: housing 6.6 mm above the plate + 0.8 mm seat."
+   },
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Uniform, low, spherical-dished caps (DSA-like) seen from above; drawn with the profile table's DSA (7.39 mm, one row)."
+   },
+   "/keys": {
+    "source": "seen",
+    "by": "claude",
+    "note": "42 keys counted in the photo: 3x6 per half plus three thumb keys each; the column stagger started from QMK's crkbd LAYOUT_split_3x6_3 (inferred, from memory of the library) and fitted per column; the thumbs' turns (0, 15, 30 degrees, mirrored on the right) read by eye; the innermost thumb cap is a taller one (1 x 1.5 u assumed)."
+   },
+   "/case/outline": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Each half's PCB outline read by eye as corners in the photo (layout.json bodies.<id>.outlinePx) on the top plate's plane; caps hide most of its edge, so it follows the caps' outer edges. The OLED module stands about 8 mm above the plate (drawn flat, as a decal); the TRRS cable and plug are not drawn. The halves are a sandwich of plates on standoffs, drawn as one solid each."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "The OLED modules and controllers, quads read by eye in the photo, put on the case top through the fitted camera."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "by": "claude",
+    "note": "Key pitch 19.05 mm (MX): catalog/boards.json corne-crkbd has no dimensions, so the size comes from the pitch times the measured layout, and the footprint from the halves' outlines where they lie in the photo."
+   }
+  }
+ }
+}

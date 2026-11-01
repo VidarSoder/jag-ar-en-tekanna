@@ -1,0 +1,40 @@
+{
+  "id": "keychron-q3-imore",
+  "corners": [
+    [
+      0.0205,
+      0.2713
+    ],
+    [
+      0.9824,
+      0.2706
+    ],
+    [
+      0.9865,
+      0.7553
+    ],
+    [
+      0.0167,
+      0.7499
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:keychron-q3-max",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1d2546",
+      "alphaCap": "#4f7fd0",
+      "alphaLegend": "#f2f2f2",
+      "modifierCap": "#56648c",
+      "accentCap": "#8fe0e0"
+    }
+  },
+  "notes": "Keychron Q3 with the knob, TKL ANSI with Mac legends (control, option, command, fn), 87 keys plus the knob between F12 and the screenshot, mic and light keys over the nav block. catalog:keychron-q3-max is the same arrangement. Navy aluminium case with a rim round the keys (framed). Bright blue alphas, F1-F4, F9-F12 and arrows; grey-blue modifiers, F5-F8 and the nav keys; mint Esc and Enter; white legends. The caps look OSA-like: oem is the nearest name. MX build from the catalog, not seen. Straight top view on a patterned dark mat.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude); corners from the checked mask's edges (lines fitted to the case's sides), on the top face"
+}

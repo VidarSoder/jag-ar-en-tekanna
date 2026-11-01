@@ -1,0 +1,40 @@
+{
+  "id": "razer-huntsman-te-white",
+  "corners": [
+    [
+      0.107,
+      0.28
+    ],
+    [
+      0.889,
+      0.275
+    ],
+    [
+      0.958,
+      0.63
+    ],
+    [
+      0.035,
+      0.638
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1c1d1f",
+      "alphaCap": "#232426",
+      "alphaLegend": "#9a9a9a",
+      "modifierCap": "#232426",
+      "accentCap": null
+    }
+  },
+  "notes": "Razer Huntsman Tournament Edition (TKL, 87 keys, ANSI shapes, US legends, RAZER printed on the plate above the arrows) seen low from the front on a white sweep. Black case and black caps with see-through legends (the backlight is off, so they read grey). Opto-mechanical switches with MX-style stems: mx-plate-pcb; profile oem is a cue. Keys stand above a flat top plate: floating. The back edge is hidden behind the F row; the back corners are read where the case's sides meet it. Front corners on the top edge of the thin front side.",
+  "review": "2026-10-31: read and checked by eye on zoomed crops (Claude)"
+}

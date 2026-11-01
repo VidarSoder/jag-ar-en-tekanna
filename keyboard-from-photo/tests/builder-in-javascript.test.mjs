@@ -6,8 +6,8 @@
 // (app/examples/<id>/model.glb, the monitor's terminal included), and the standard keyboard is
 // app/standard/model.glb. The references were made with their photo (decals' pixels); here they are
 // built without it, so the pixels of the atlas are not compared, only the texture coordinates.
-// office-black-100's special caps take the photo's print (more nodes), so it is left out here
-// (SKINNED): tests/test_descriptions_build.py rebuilds it with its photo, byte for byte.
+// Boards whose special caps take the photo's print (skin-key-* nodes, office-black-100 among them)
+// are left out here (SKINNED): tests/test_descriptions_build.py rebuilds them with their photo, byte for byte.
 // When the builder changes on purpose, rebuild the models (make-reference.py, make-examples.py,
 // make-standard.py) and this checks the change stays put.
 // The page's copies of the tables and layouts are description/'s own.
@@ -15,7 +15,7 @@
 //   node --test keyboard-from-photo/tests/
 
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -28,8 +28,9 @@ const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 const LAYOUTS = join(PART, "description", "layouts");
 const tables = { profiles: json(join(PART, "description", "keycap-profiles.json")), mechanisms: json(join(PART, "description", "mechanisms.json")),
   layouts: json(join(LAYOUTS, "layouts.json")), legends: json(join(LAYOUTS, "legends.json")), products: json(join(LAYOUTS, "products.json")) };
-const SKINNED = ["office-black-100"];
-const ids = readdirSync(BOARDS).filter((id) => !id.startsWith(".") && !SKINNED.includes(id)).sort();
+const SKINNED = readdirSync(BOARDS).filter((id) => existsSync(join(BOARDS, id, "model.glb")) && readFileSync(join(BOARDS, id, "model.glb")).includes("skin-key-"));
+// Built references only: a board still being read has its layout and no model yet.
+const ids = readdirSync(BOARDS).filter((id) => !id.startsWith(".") && !SKINNED.includes(id) && existsSync(join(BOARDS, id, "model.glb"))).sort();
 const examples = json(join(PART, "app", "examples", "examples.json")).map((e) => e.id).filter((id) => !SKINNED.includes(id));
 
 const COMPONENTS = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };

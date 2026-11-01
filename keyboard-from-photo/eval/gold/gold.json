@@ -3878,6 +3878,269 @@
     "keep-box:0.0,0.165,1.0,1.0"
    ],
    "review": "2026-10-30: mask checked against the photo on review sheets (Claude); ribbon cables above the case cut away (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "asus-rog-azoth-75-grey",
+   "photo": "photos/asus-rog-azoth-75-grey.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "asus",
+    "rog-azoth",
+    "75",
+    "oled",
+    "ansi"
+   ],
+   "covers": "ASUS ROG Azoth (75% with OLED and a knob) from above, silver case, white and grey caps, one cap off at the right column, on grey",
+   "title_sv": "ASUS ROG Azoth med silverfärgat hölje, ovanifrån på grå bakgrund",
+   "source": "https://www.ifixit.com/Device/Asus_Rog_Azoth_75",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Yaretzi Mauricio Perez et al. (iFixit, University of North Texas team)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "ducky-one-2-mini-purple",
+   "photo": "photos/ducky-one-2-mini-purple.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "ducky",
+    "one-2-mini",
+    "60",
+    "ansi"
+   ],
+   "covers": "Ducky One 2 Mini (60%, ANSI) from above in a purple frame with grey-white caps and a black Ducky spacebar; the S and D caps are off (two blue switches show), a keycap puller below, on white",
+   "title_sv": "Ducky One 2 Mini med lila ram, två tangenter borttagna, på vit bakgrund",
+   "source": "https://www.ifixit.com/Guide/Ducky+One+2+Mini+Cherry+MX+Switch+Replacement/139980",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Adnan Khan (iFixit)",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); a bite the teacher took out of the front edge at the space bar filled (convex-hull); the keycap puller below is not in the mask. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "ducky-one-2-sf-white-desk",
+   "photo": "photos/ducky-one-2-sf-white-desk.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "ducky",
+    "one-2-sf",
+    "65",
+    "ansi",
+    "white"
+   ],
+   "covers": "Ducky One 2 SF (65%, ANSI) from above, white case and white caps with a blue logo key, white USB-C cable above, on a dark desk under blue light",
+   "title_sv": "Vit Ducky One 2 SF ovanifrån på mörkt skrivbord",
+   "source": "https://www.ifixit.com/Guide/How+to+Fix+Sticky+Keys+on+Ducky+One+2+SF+Mechanical+Keyboard/138830",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "William Rhotenberry (iFixit)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "glorious-gmmk-pro-honey-caps",
+   "photo": "photos/glorious-gmmk-pro-honey-caps.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "glorious",
+    "gmmk-pro",
+    "75",
+    "knob",
+    "custom-keycaps"
+   ],
+   "covers": "Glorious GMMK Pro (75% with a knob) from above, black case with cream and honey-yellow custom keycaps with Japanese sub-legends, a cutting mat with tools in front, on a dark wood desk",
+   "title_sv": "Glorious GMMK Pro med gula och vita tangenter, ovanifrån på mörkt bord",
+   "source": "https://www.ifixit.com/Guide/GMMK+Pro+Keyboard+Switch+Replacement/147598",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Andy Nguyen (iFixit)",
+   "fixes": [
+    "polygon:0.159,0.081,0.820,0.078,0.820,0.431,0.812,0.437,0.161,0.437"
+   ],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); the teacher lost the black case's left strip and back edge on the dark wood and took in a band of shadow at the front, and a cutting mat with tools lies in front, so the case's outline was drawn by eye on a 1 percent grid (polygon; the knob is inside the case). Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "keychron-k3-v2-white",
+   "photo": "photos/keychron-k3-v2-white.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "keychron",
+    "k3",
+    "75",
+    "low-profile",
+    "ansi"
+   ],
+   "covers": "Keychron K3 V2 (low-profile 75%), black case, dark grey and grey caps with orange Esc and light key, at an angle on white",
+   "title_sv": "Keychron K3 V2 med låga tangenter, snett på vit bakgrund",
+   "source": "https://www.ifixit.com/Device/Keychron_K3_V2",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Dane Magpayo et al. (iFixit, UMass Dartmouth team)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "razer-huntsman-elite-german",
+   "photo": "photos/razer-huntsman-elite-german.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "razer",
+    "huntsman-elite",
+    "full-size",
+    "iso",
+    "german"
+   ],
+   "covers": "Razer Huntsman Elite full size from above, German ISO legends (Ä Ö Ü ß), black case and caps with media keys and a dial, on a blue patterned desk mat, cable above",
+   "title_sv": "Razer Huntsman Elite med tysk layout på blå skrivbordsmatta",
+   "source": "https://www.ifixit.com/Guide/Razer+Huntsman+Elite+Keyboard+Disassembly/147019",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "JSE (iFixit)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "razer-huntsman-te-white",
+   "photo": "photos/razer-huntsman-te-white.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "gaming",
+    "razer",
+    "huntsman-te",
+    "tkl",
+    "ansi"
+   ],
+   "covers": "Razer Huntsman Tournament Edition (TKL, ANSI), black case and caps, at an angle on a white sweep",
+   "title_sv": "Razer Huntsman Tournament Edition snett på vit bakgrund",
+   "source": "https://www.ifixit.com/Guide/Razer+Huntsman+Tournament+Edition+Chassis+Replacement/155617",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Ben Altman (iFixit)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "steelseries-apex-pro-wrist-rest",
+   "photo": "photos/steelseries-apex-pro-wrist-rest.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "gaming",
+    "steelseries",
+    "apex-pro",
+    "full-size",
+    "wrist-rest",
+    "pudding-keycaps"
+   ],
+   "covers": "SteelSeries Apex Pro full size with OLED, fitted with grey HyperX pudding keycaps, magnetic wrist rest in front (not part of the board) and cables above, on white paper",
+   "title_sv": "SteelSeries Apex Pro med handledsstöd, ovanifrån på vitt papper",
+   "source": "https://www.ifixit.com/Guide/How+to+Clean+SteelSeries+Apex+Pro+Gaming+Keyboard/150288",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Luis Espinosa (iFixit)",
+   "fixes": [
+    "keep-box:0.0,0.3,1.0,0.688",
+    "largest-component"
+   ],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); cables removed; the wrist rest that touches the front edge cut off at the board's front edge (keep-box, read on a 1 percent grid: board front at y 0.685 to 0.692). Corners and the reading are in answers/<id>.json (read on grid sheets). 2026-11-01: the wrist rest hides the case's front face below the mask's straight front edge (y 989 px), so one ignore box over that band (x 150-1900, y 990-1032 px), cut from the mask and not scored (wrist rest hides the case front); the answers' front-right corner moved out to the case's corner the same day (Claude).",
+   "ignore": [
+    [
+     0.078,
+     0.6875,
+     0.99,
+     0.717
+    ]
+   ]
+  },
+  {
+   "id": "wooting-60he-black-mat",
+   "photo": "photos/wooting-60he-black-mat.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "gaming",
+    "wooting",
+    "60he",
+    "60",
+    "ansi",
+    "hall-effect"
+   ],
+   "covers": "Wooting 60HE (60%, ANSI) at an angle on a dark grey desk mat, black case, black alphas with grey modifiers",
+   "title_sv": "Wooting 60HE snett ovanifrån på grå skrivbordsmatta",
+   "source": "https://www.ifixit.com/Guide/Wooting+60HE+Keycap+Replacement/168154",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Aryav Balia (iFixit)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "asus-rog-strix-scope-ii-96-expo",
+   "photo": "photos/asus-rog-strix-scope-ii-96-expo.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "gaming",
+    "asus",
+    "rog-strix-scope",
+    "96",
+    "korean",
+    "rgb",
+    "lit",
+    "expo"
+   ],
+   "covers": "ASUS ROG Strix Scope II 96 Wireless (96%, a knob on the left, Korean legends, RGB lit) on a white trade-show stand at a keyboard expo, a switch card resting on the F-row and signs beside it; identified from the stand's sign",
+   "title_sv": "ASUS ROG Strix Scope II 96 med koreanska tecken på en mässa",
+   "source": "https://commons.wikimedia.org/wiki/File:20260522_%EA%B8%B0%EA%B3%84%EC%8B%9D_%ED%82%A4%EB%B3%B4%EB%93%9C_6.jpg",
+   "license": "CC0",
+   "credit": "Striker9498",
+   "fixes": [
+    "polygon:0.101,0.335,0.911,0.388,0.978,0.758,0.060,0.733,0.0896,0.446,0.081,0.44,0.081,0.40,0.094,0.395"
+   ],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); the teacher took in the white stand and boxes behind the board, so the case's outline was drawn by eye on a 1 percent grid (polygon): back edge under the switch card that rests on it (card excluded), the volume knob at the left side included, the blue tape tabs at the front corners excluded. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "tofu65-black-white-alphas",
+   "photo": "photos/tofu65-black-white-alphas.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "kbdfans",
+    "tofu65",
+    "65",
+    "ansi"
+   ],
+   "covers": "KBDfans Tofu65 (65%, ANSI) from above, black case, cream alphas and dark grey modifiers, on a light grey sweep",
+   "title_sv": "KBDfans Tofu65 med svart hölje, ljusa bokstavstangenter och mörkgrå modifierare",
+   "source": "https://www.ifixit.com/Guide/Tofu65+Keyboard+PCB+Replacement/171496",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Daniel Payan (iFixit)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "tofu65-silver-white-caps",
+   "photo": "photos/tofu65-silver-white-caps.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "kbdfans",
+    "tofu65",
+    "65",
+    "ansi",
+    "white-keycaps"
+   ],
+   "covers": "KBDfans Tofu65 (65%, ANSI) from above, silver aluminium case with white keycaps and black legends (custom set with wordy modifiers), on a grey sweep",
+   "title_sv": "KBDfans Tofu65 med silverfärgat hölje och vita tangenter, ovanifrån",
+   "source": "https://www.ifixit.com/Guide/Tofu65+Key+Switch+Replacement/157804",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Hanlin Chen (iFixit)",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
   }
  ],
  "wide": [
@@ -3891,8 +4154,11 @@
    "source": "https://commons.wikimedia.org/wiki/File:Atreus_42_compared_with_an_Anne_Pro_2_60%25_keyboard.jpg",
    "license": "CC BY-SA 4.0",
    "credit": "BareSphereMass",
-   "fixes": [],
-   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "fixes": [
+    "keep-box:0.0,0.121,1.0,0.466",
+    "largest-component"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. 2026-10-31: the mask held both boards; it is now the Anne Pro 2 alone, the one the answer scores: the Atreus below cut off in the gap between them (Anne's front at y 0.443 to 0.453, Atreus's back at y 0.478) and the USB plug above the number row cut at the caps' top (keep-box, read on a 1 percent grid). Corners and the reading are in answers/<id>.json (the Anne Pro 2's).",
    "title_sv": "Två tangentbord: Anne Pro 2 och Atreus 42"
   },
   {
@@ -4136,9 +4402,9 @@
    "license": "CC BY-SA 2.0",
    "credit": "Jeff Keyzer from Austin, TX, USA",
    "fixes": [
-    "polygon:0.239,0.457,0.75,0.459,0.77,0.535,0.77,0.562,0.221,0.583,0.221,0.50"
+    "polygon:0.2391,0.4569,0.676,0.4597,0.7552,0.5264,0.7615,0.5333,0.7698,0.5465,0.7708,0.5736,0.7417,0.575,0.2208,0.5833,0.2208,0.5"
    ],
-   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the keyboard alone outlined by eye on a 2.5 % grid (polygon). Corners and the keyboard/1 annotation: pending",
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; the keyboard alone outlined by eye on a 2.5 % grid (polygon). Corners and the keyboard/1 annotation: pending. 2026-11-01: the polygon's right end followed the Lisa's grey stand behind the keyboard, and its bottom edge rose 12 to 20 px above the case's foot toward the right; redrawn on 10 px zoom crops: the right end is the case's diagonal (1298,662)-(1450,758) and its end lip down to (1480,826), the bottom edge from (424,840) to (1478,828) (Claude).",
    "title_sv": "Apple Lisa 2 med tangentbord, i en museimonter"
   },
   {
@@ -4289,8 +4555,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Macbook_white_redjar_20060603.jpg",
    "license": "CC BY-SA 3.0",
    "credit": "Jared C. Benedict (redjar)",
-   "fixes": [],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "fixes": [
+    "polygon:0.181,0.663,0.190,0.659,0.282,0.613,0.542,0.483,0.609,0.4505,0.619,0.447,0.625,0.449,0.80,0.514,0.952,0.573,0.955,0.578,0.954,0.605,0.948,0.612,0.64,0.86,0.54,0.942,0.52,0.9495,0.50,0.94,0.40,0.865,0.30,0.78,0.18,0.688"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. 2026-10-31: the mask is now the base only, as for the other laptops scored against their base: cut along the hinge slot where the lid meets the base (from (0.190,0.659) to (0.609,0.4505), read on a 1 percent grid), keeping the base's top face, the ports side and the front and right faces; the lid and screen are left out. The outline was drawn by eye (polygon), since no fix cuts along a slanted line. Corners and the reading are in answers/<id>.json (the base's top face).",
    "title_sv": "Vit MacBook (2006) med platta öns-tangenter"
   },
   {
@@ -4356,8 +4624,10 @@
    "source": "https://www.flickr.com/photos/24926669@N07/5142675763",
    "license": "CC BY 2.0",
    "credit": "raneko",
-   "fixes": [],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "fixes": [
+    "polygon:0.223,0.534,0.257,0.513,0.305,0.524,0.726,0.605,0.788,0.617,0.789,0.624,0.782,0.655,0.758,0.763,0.737,0.861,0.725,0.878,0.71,0.881,0.36,0.789,0.08,0.729,0.068,0.726,0.066,0.708"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. 2026-10-31: the mask is now the base only, as for the other laptops scored against their base: cut along the hinge slot where the lid meets the base (from (0.257,0.513) to (0.788,0.617), read on a 1 percent grid), keeping the base's top face, its left back corner beside the hinge and its front and right faces; the lid and screen, the charger plug at the right and the gadget on the table are left out. The outline was drawn by eye (polygon), since no fix cuts along a slanted line. Corners and the reading are in answers/<id>.json (the base's top face).",
    "title_sv": "MacBook Air 11 tum (2010) på ett träbord"
   },
   {
@@ -4731,9 +5001,9 @@
    "license": "CC BY 2.0",
    "credit": "Blake Patterson",
    "fixes": [
-    "keep-box:0.115,0.58,0.81,0.86"
+    "polygon:0.145,0.589,0.727,0.587,0.734,0.600,0.748,0.875,0.746,0.885,0.118,0.886,0.116,0.875,0.140,0.600"
    ],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the lamp, mouse and monitor around the keyboard boxed out and the wrist rest that runs out of the frame left out (keep-box). Corners and the keyboard/1 annotation: pending",
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude). 2026-10-31: the earlier keep-box (0.115,0.58,0.81,0.86) cut the case across the bottom row and reached over the mouse mat at the right; the teacher runs the dark case into the wrist rest and the desk, so the case's outline was drawn by eye on a brightened 1 percent grid (polygon): back edge at y 0.587, front edge where the case meets the wrist rest at y 0.886, right edge at x 0.748 (the wrist rest starts at y 0.889 and reaches x 0.752). Corners and the reading are in answers/<id>.json.",
    "title_sv": "SteelSeries Apex 7 TKL med färgat ljus på skrivbord"
   },
   {
@@ -4801,11 +5071,84 @@
    "license": "CC BY-NC-SA 2.0",
    "credit": "I-Ta Tsai",
    "fixes": [
-    "keep-box:0.39,0.64,0.95,0.885",
-    "convex-hull"
+    "polygon:0.462,0.660,0.518,0.674,0.583,0.687,0.654,0.703,0.70,0.711,0.808,0.732,0.894,0.752,0.912,0.765,0.916,0.769,0.938,0.917,0.934,0.921,0.409,0.797,0.407,0.778,0.417,0.76,0.441,0.712,0.451,0.698,0.461,0.668"
    ],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the laptop and monitor boxed out and the loose wrist rest left out (keep-box), the gap filled (convex-hull). Corners and the keyboard/1 annotation: pending",
-   "title_sv": "Ducky Shine 3 med gula tangenter på skrivbord"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude). 2026-10-31: the earlier keep-box (0.39,0.64,0.95,0.885) with convex-hull took in the laptop corner, the desk and the wrist rest at the left and cut off the board's front right; the teacher cannot part the yellow case from the wrist rest, so the case's outline was drawn by eye on a brightened 1 percent grid (polygon): back edge along the tops of the F-row caps, the right rim of the case down to its front-right corner at (0.938,0.917), the yellow front face down to its lower edge, a straight line from (0.409,0.797) to (0.934,0.921). The wrist rest lies against the front face, so the face's lowest strip may be hidden behind it; the mask ends where the yellow ends. Corners and the reading are in answers/<id>.json. 2026-10-31: the wrist rest hides the case's front face below the yellow edge, so a 3D model's full face would be scored as wrong there: twelve ignore boxes stepped along the front edge (from just above it to 34 px below, over the rest) are cut from the mask and not scored (wrist rest hides the case front).",
+   "title_sv": "Ducky Shine 3 med gula tangenter på skrivbord",
+   "ignore": [
+    [
+     0.395,
+     0.7917,
+     0.4408,
+     0.8545
+    ],
+    [
+     0.4408,
+     0.8025,
+     0.4867,
+     0.8653
+    ],
+    [
+     0.4867,
+     0.8133,
+     0.5325,
+     0.8762
+    ],
+    [
+     0.5325,
+     0.8242,
+     0.5783,
+     0.887
+    ],
+    [
+     0.5783,
+     0.835,
+     0.6242,
+     0.8978
+    ],
+    [
+     0.6242,
+     0.8458,
+     0.67,
+     0.9086
+    ],
+    [
+     0.67,
+     0.8566,
+     0.7158,
+     0.9195
+    ],
+    [
+     0.7158,
+     0.8675,
+     0.7617,
+     0.9303
+    ],
+    [
+     0.7617,
+     0.8783,
+     0.8075,
+     0.9411
+    ],
+    [
+     0.8075,
+     0.8891,
+     0.8533,
+     0.9519
+    ],
+    [
+     0.8533,
+     0.8999,
+     0.8992,
+     0.9628
+    ],
+    [
+     0.8992,
+     0.9108,
+     0.945,
+     0.9736
+    ]
+   ]
   },
   {
    "id": "surface-pen-keyboard",
@@ -5425,6 +5768,68 @@
     "keep-box:0.16,0.735,0.74,0.92"
    ],
    "review": "2026-10-30: mask checked against the photo on review sheets (Claude); only the keyboard in front kept, the system unit and monitor cut away (keep-box). Corners and the keyboard/1 annotation: pending"
+  },
+  {
+   "id": "ibook-g4-12-white",
+   "photo": "photos/ibook-g4-12-white.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple",
+    "laptop",
+    "ibook",
+    "vintage"
+   ],
+   "covers": "Apple iBook G4 12-inch open at an angle on white, white keys on a white deck, black screen",
+   "title_sv": "Apple iBook G4 12 tum, öppen, snett på vit bakgrund",
+   "source": "https://www.ifixit.com/Device/iBook_G4_12%22_1.33_GHz",
+   "license": "CC BY-NC-SA 3.0",
+   "credit": "Miroslav Djuric (iFixit)",
+   "fixes": [
+    "polygon:0.374,0.466,0.606,0.533,0.777,0.583,0.781,0.592,0.779,0.600,0.777,0.616,0.708,0.805,0.666,0.932,0.650,0.968,0.641,0.971,0.272,0.801,0.169,0.761,0.160,0.725,0.161,0.715,0.170,0.705,0.365,0.470"
+   ],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude). 2026-10-31: the mask is now the base only, as for the other laptops scored against their base: cut along the line where the lid meets the base (from (0.374,0.466) to (0.777,0.583), read on a 1 percent grid), keeping the base's top face and its left, front and right faces down to the bottom corner at (0.641,0.971); the lid and screen are left out. Drawn by eye (polygon), since no fix cuts along a slanted line. Corners and the reading are in answers/<id>.json (the base's top face)."
+  },
+  {
+   "id": "apple-ii-1977-chm",
+   "photo": "photos/apple-ii-1977-chm.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "apple",
+    "apple-ii",
+    "vintage",
+    "computer"
+   ],
+   "covers": "Apple II (1977) at the Computer History Museum without a monitor: beige case with the built-in keyboard (dark brown keys, RESET top right, POWER light), seen from the front at an angle",
+   "title_sv": "Apple II (1977) på Computer History Museum, utan bildskärm",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_II,_1977,_Computer_History_Museum.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "The wub",
+   "fixes": [],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude); the whole computer is the mask, as for the other Apple II entries; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "ibook-g3-clamshell-blue",
+   "photo": "photos/ibook-g3-clamshell-blue.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "apple",
+    "laptop",
+    "ibook",
+    "clamshell",
+    "vintage"
+   ],
+   "covers": "Apple iBook G3 clamshell (M6411, Blueberry) open from the front, translucent white and blue shell, yellowed white keys, on a dark table",
+   "title_sv": "Apple iBook G3 (snäckskal, blåbär), öppen framifrån",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_iBook_M6411_Blue.jpg",
+   "license": "CC BY 4.0",
+   "credit": "Akbkuku (Tech Tangents wiki)",
+   "fixes": [
+    "polygon:0.209,0.664,0.252,0.670,0.302,0.665,0.52,0.634,0.58,0.625,0.651,0.617,0.690,0.610,0.700,0.596,0.708,0.592,0.765,0.610,0.826,0.638,0.866,0.670,0.903,0.703,0.943,0.748,0.962,0.788,0.968,0.823,0.934,0.853,0.857,0.879,0.734,0.902,0.611,0.915,0.52,0.934,0.428,0.947,0.335,0.944,0.258,0.921,0.222,0.892,0.191,0.853,0.169,0.807,0.163,0.768,0.166,0.732,0.182,0.693"
+   ],
+   "review": "2026-10-31: mask checked against the photo on review sheets (Claude). 2026-10-31: the mask is now the base only, as for the other laptops scored against their base: cut along the lower edge of the hinge slot (from (0.252,0.670) to (0.651,0.617), read on a 1 percent grid), leaving out the lid, the screen and the lid's two blue hinge barrels; the base's rounded shell is kept with its blue rim down to the table, and the raised back-right corner of the base behind the right hinge (to (0.708,0.592)). Drawn by eye (polygon), since no fix cuts along a slanted line. Corners and the reading are in answers/<id>.json (the base's top face)."
   }
  ],
  "removed": {
@@ -5463,6 +5868,687 @@
   "thinkpad-t460-low-frontal": "2026-10-30: the teacher's outline includes the bench's reflection and shadow at the base, so the silhouette is not clean",
   "thinkpad-t430-frontal": "2026-10-30: the teacher's outline includes the bench's reflection and shadow at the base, so the silhouette is not clean",
   "c64-breadbin-beige-cohen": "2026-10-30: the dark function keys at the right are lost by the teacher and the case runs into the frame's right edge, so no clean outline can be told",
-  "c64-museum-glass": "2026-10-30: dusty glass in front of the case hides its right end, which runs into the frame, so no clean outline can be told"
- }
+  "c64-museum-glass": "2026-10-30: dusty glass in front of the case hides its right end, which runs into the frame, so no clean outline can be told",
+  "ducky-one-3-white-rgb": "2026-10-31: the iFixit guide image (800x600, grey studio sweep with the backlight in a rainbow, file passed through an online compressor) looks like a shop or press photo, not the author's own, so it is not used"
+ },
+ "private": [
+  {
+   "id": "cooler-master-sk630-tomshardware",
+   "photo": "private/photos/cooler-master-sk630-tomshardware.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "low-profile",
+    "tkl"
+   ],
+   "covers": "Cooler Master SK630: a low-profile TKL on an open aluminium plate, angled, desk clutter near the edges",
+   "title_sv": "Cooler Master SK630",
+   "source": "https://www.tomshardware.com/reviews/cooler-master-sk630-sk650-mechanical-keyboards,5980.html",
+   "fetched": "2026-11-01",
+   "private": "No open licence (tomshardware.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.2933,0.9995,0.2727,0.9995,0.2707,0.9973,0.0983,0.7143,0.0877,0.6844,0.0857,0.6759,0.0857,0.6684,0.0927,0.6583,0.1010,0.6503,0.1010,0.6418,0.1033,0.6370,0.1313,0.6093,0.1347,0.6093,0.1380,0.6125,0.1413,0.6114,0.1820,0.5730,0.1830,0.5629,0.1853,0.5581,0.2100,0.5346,0.2160,0.5336,0.2200,0.5378,0.2210,0.5352,0.2210,0.5256,0.2233,0.5219,0.2473,0.4973,0.2520,0.4963,0.2547,0.4995,0.2580,0.4995,0.2590,0.4893,0.2607,0.4856,0.2867,0.4600,0.2907,0.4611,0.2940,0.4654,0.2957,0.4627,0.2957,0.4542,0.2980,0.4494,0.3193,0.4280,0.3247,0.4248,0.3307,0.4280,0.3447,0.4142,0.3480,0.4131,0.3497,0.4072,0.3497,0.4019,0.3520,0.3971,0.3733,0.3758,0.3767,0.3737,0.3840,0.3779,0.3843,0.3689,0.3880,0.3619,0.4000,0.3513,0.4017,0.3486,0.4003,0.3465,0.4020,0.3438,0.4173,0.3257,0.4193,0.3246,0.4220,0.3289,0.4233,0.3289,0.4427,0.3086,0.4473,0.3086,0.4507,0.3118,0.4517,0.3102,0.4517,0.3017,0.4567,0.2948,0.4780,0.2756,0.4827,0.2788,0.4960,0.2681,0.4997,0.2633,0.5003,0.2548,0.5027,0.2511,0.5240,0.2297,0.5300,0.2329,0.5317,0.2292,0.5317,0.2239,0.5340,0.2201,0.5560,0.1988,0.5607,0.2020,0.5630,0.1972,0.5630,0.1930,0.5660,0.1882,0.5820,0.1722,0.5860,0.1690,0.5887,0.1690,0.5920,0.1722,0.5947,0.1604,0.6140,0.1402,0.6180,0.1391,0.6233,0.1434,0.6260,0.1423,0.6277,0.1397,0.6283,0.1311,0.6307,0.1253,0.6507,0.1050,0.6567,0.1061,0.6583,0.0991,0.6613,0.0943,0.6767,0.0784,0.6813,0.0762,0.6860,0.0784,0.6870,0.0704,0.6900,0.0656,0.7080,0.0485,0.7127,0.0496,0.7330,0.0746,0.7317,0.0874,0.7317,0.0928,0.7327,0.0943,0.7387,0.0922,0.7433,0.0880,0.7480,0.0901,0.7670,0.1130,0.7673,0.1263,0.7713,0.1231,0.7760,0.1231,0.7973,0.1477,0.7983,0.1493,0.7977,0.1642,0.7993,0.1668,0.8407,0.2138,0.8540,0.2297,0.8573,0.2361,0.8600,0.2361,0.8653,0.2308,0.8693,0.2308,0.8930,0.2580,0.8923,0.2740,0.9020,0.2852,0.9043,0.2900,0.9037,0.3006,0.8990,0.3134,0.8960,0.3182,0.8567,0.3609,0.8433,0.3779,0.8367,0.3833,0.7340,0.5027,0.7033,0.5346,0.6860,0.5560,0.6667,0.5762,0.5053,0.7607,0.4860,0.7809,0.4473,0.8268,0.4100,0.8683,0.3893,0.8939,0.3580,0.9280,0.3273,0.9654"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon: the teacher's outline traced, largest piece only (the monitor foot dropped), the cable plug behind F6 cut away along F6's back edge) and checked by eye on zoom crops (claude). The case's outer front-left tip is cut by the photo's bottom edge (about 12 px deep, 31 px wide, under 0.1 % of the mask); the top face's front-left corner is inside the frame."
+  },
+  {
+   "id": "corsair-k70-rgb-pro-rtings",
+   "photo": "private/photos/corsair-k70-rgb-pro-rtings.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "fullsize",
+    "wrist-rest"
+   ],
+   "covers": "Corsair K70 RGB Pro: full size with media keys, volume roller and an attached wrist rest, steep angle",
+   "title_sv": "Corsair K70 RGB Pro",
+   "source": "https://www.rtings.com/keyboard/reviews/corsair/k70-rgb-pro",
+   "fetched": "2026-11-01",
+   "private": "No open licence (rtings.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.1641,0.9060,0.1583,0.9060,0.1536,0.9032,0.1513,0.9000,0.1482,0.8898,0.1471,0.8815,0.1435,0.8685,0.1414,0.8556,0.1367,0.8370,0.1357,0.8287,0.1284,0.7981,0.1201,0.7574,0.1148,0.7380,0.1122,0.7324,0.1102,0.7176,0.1034,0.6843,0.1023,0.6824,0.0966,0.6537,0.0914,0.6333,0.0878,0.6130,0.0857,0.6074,0.0846,0.5991,0.0836,0.5972,0.0799,0.5778,0.0789,0.5759,0.0779,0.5676,0.0768,0.5657,0.0721,0.5417,0.0711,0.5398,0.0711,0.5370,0.0701,0.5352,0.0701,0.5324,0.0690,0.5306,0.0690,0.5278,0.0654,0.5139,0.0654,0.5111,0.0622,0.5000,0.0612,0.4917,0.0602,0.4898,0.0497,0.4426,0.0388,0.4046,0.0378,0.3963,0.0352,0.3889,0.0326,0.3741,0.0310,0.3704,0.0268,0.3407,0.0268,0.3287,0.0258,0.3213,0.0266,0.3199,0.0802,0.3014,0.1208,0.2894,0.2708,0.2394,0.2911,0.2338,0.3182,0.2236,0.3500,0.2144,0.4052,0.1949,0.4229,0.1903,0.4271,0.1875,0.4557,0.1792,0.5568,0.1449,0.5724,0.1384,0.5813,0.1366,0.6354,0.1171,0.6385,0.1171,0.7203,0.0894,0.7281,0.0856,0.7885,0.0662,0.7909,0.0694,0.8060,0.1093,0.8065,0.1157,0.8055,0.1231,0.8055,0.1333,0.8096,0.1454,0.8151,0.1579,0.8187,0.1588,0.8211,0.1611,0.8279,0.1796,0.8299,0.1963,0.8367,0.2074,0.8513,0.2444,0.8523,0.2454,0.8581,0.2602,0.8591,0.2676,0.8633,0.2796,0.8893,0.3361,0.8930,0.3528,0.9003,0.3713,0.9026,0.3755,0.9062,0.3764,0.9094,0.3792,0.9159,0.3917,0.9461,0.4704,0.9685,0.5250,0.9763,0.5454,0.9768,0.5491,0.9763,0.5657,0.9745,0.5690,0.9656,0.5736,0.9604,0.5745,0.9339,0.5866,0.9198,0.5912,0.9094,0.5968,0.9047,0.5977,0.8984,0.6014,0.8938,0.6023,0.8896,0.6051,0.8661,0.6144,0.8604,0.6181,0.8505,0.6208,0.8344,0.6292,0.8313,0.6292,0.8135,0.6375,0.8109,0.6375,0.8078,0.6403,0.7922,0.6458,0.7875,0.6495,0.7635,0.6579,0.7620,0.6597,0.7568,0.6606,0.7495,0.6653,0.7380,0.6690,0.7323,0.6727,0.7167,0.6773,0.7130,0.6801,0.7099,0.6801,0.6974,0.6856,0.6937,0.6884,0.6906,0.6884,0.6865,0.6912,0.6818,0.6921,0.6766,0.6958,0.6615,0.7005,0.6578,0.7032,0.6526,0.7042,0.6458,0.7079,0.6427,0.7079,0.6302,0.7144,0.6240,0.7153,0.5953,0.7292,0.5875,0.7310,0.5734,0.7384,0.5672,0.7394,0.5609,0.7431,0.5464,0.7477,0.5406,0.7514,0.5281,0.7551,0.5021,0.7681,0.4917,0.7708,0.4797,0.7773,0.4714,0.7792,0.4661,0.7829,0.4526,0.7866,0.4458,0.7903,0.4313,0.7949,0.4255,0.7986,0.4141,0.8023,0.4073,0.8069,0.3974,0.8097,0.3885,0.8153,0.3578,0.8273,0.3438,0.8347,0.3271,0.8403,0.3135,0.8468,0.3083,0.8477,0.2859,0.8579,0.2781,0.8597,0.2552,0.8699,0.2505,0.8708,0.2464,0.8736,0.2245,0.8810,0.2141,0.8866,0.1734,0.9014"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon: the teacher's outline traced, with the cable plug at the back cut away along the case's back edge; the attached wrist rest kept: part of the product) and checked by eye on zoom crops (claude)."
+  },
+  {
+   "id": "glorious-gmmk-3-gamesradar",
+   "photo": "private/photos/glorious-gmmk-3-gamesradar.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "75",
+    "knob"
+   ],
+   "covers": "Glorious GMMK 3 75 %: white case, knob, gradient blue aftermarket caps, from above",
+   "title_sv": "Glorious GMMK 3 75 %",
+   "source": "https://www.gamesradar.com/hardware/gaming-keyboards/glorious-gmmk-3-review/",
+   "fetched": "2026-11-01",
+   "private": "No open licence (gamesradar.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask checked by eye on zoom crops, no fix needed (claude)."
+  },
+  {
+   "id": "keychron-q1-inverse",
+   "photo": "private/photos/keychron-q1-inverse.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "75",
+    "mac"
+   ],
+   "covers": "Keychron Q1: the original 75 % aluminium case, Mac legends, from above on a cutting mat",
+   "title_sv": "Keychron Q1",
+   "source": "https://www.inverse.com/input/reviews/keychron-q1-review-customizable-mechanical-keyboard-everyone-can-love",
+   "fetched": "2026-11-01",
+   "private": "No open licence (inverse.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.1017,0.3072,0.1025,0.3043,0.1047,0.3030,0.8951,0.3000,0.8973,0.3012,0.8981,0.3042,0.8880,0.7566,0.8870,0.7596,0.8848,0.7608,0.1162,0.7628,0.1139,0.7616,0.1130,0.7587"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon: the case's four edges (lines fitted to the teacher's good stretches and the photo's edge, corners rounded 6 px) in place of the teacher's mask, which took in the cable's plug at the back left and lost a strip of the dark front edge on the dark mat) and checked by eye on zoom crops (claude)."
+  },
+  {
+   "id": "keychron-q2-inverse",
+   "photo": "private/photos/keychron-q2-inverse.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "65",
+    "knob",
+    "mac"
+   ],
+   "covers": "Keychron Q2: 65 % with a knob, turned about 20 degrees on patterned red cloth",
+   "title_sv": "Keychron Q2",
+   "source": "https://www.inverse.com/input/reviews/keychron-q2-review-mechanical-keyboard-pc-mac",
+   "fetched": "2026-11-01",
+   "private": "No open licence (inverse.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.2078,0.1694,0.2099,0.1663,0.2131,0.1662,0.9120,0.5076,0.9144,0.5105,0.9144,0.5146,0.8166,0.8336,0.8144,0.8367,0.8112,0.8368,0.1217,0.5020,0.1193,0.4992,0.1192,0.4950"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon: the case's four edges fitted to the teacher's mask with the cable's plug at the back left left out, corners rounded 8 px; the left end checked brightened against the shadow (not cut: its border matches the right end's)) and checked by eye on zoom crops (claude)."
+  },
+  {
+   "id": "keychron-q3-imore",
+   "photo": "private/photos/keychron-q3-imore.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "tkl",
+    "knob",
+    "mac"
+   ],
+   "covers": "Keychron Q3: navy TKL with a knob, from above on a patterned mat",
+   "title_sv": "Keychron Q3",
+   "source": "https://www.imore.com/keychron-q3-mechanical-keyboard-review",
+   "fetched": "2026-11-01",
+   "private": "No open licence (imore.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask checked by eye on zoom crops of every edge and corner, no fix: the teacher's outline lies on the case's edges all round (default cable removal only) (claude)."
+  },
+  {
+   "id": "keychron-q5-nextrift",
+   "photo": "private/photos/keychron-q5-nextrift.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "96",
+    "mac"
+   ],
+   "covers": "Keychron Q5: silver 96 % (1800) layout, from above on a wave-pattern mat",
+   "title_sv": "Keychron Q5",
+   "source": "https://nextrift.com/202221363/",
+   "fetched": "2026-11-01",
+   "private": "No open licence (nextrift.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.0511,0.2390,0.0523,0.2337,0.0552,0.2316,0.9360,0.2320,0.9389,0.2342,0.9401,0.2394,0.9386,0.8099,0.9374,0.8152,0.9344,0.8173,0.0582,0.8105,0.0552,0.8083,0.0540,0.8031"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon: the case's four edges fitted to the teacher's good stretches, corners rounded 8 px; the teacher lost the left end against the light wave on the mat and took in a light wave tip below the front edge) and checked by eye on zoom crops (claude)."
+  },
+  {
+   "id": "keychron-v1-rtings",
+   "photo": "private/photos/keychron-v1-rtings.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "75",
+    "mac"
+   ],
+   "covers": "Keychron V1: 75 % in a translucent dark case, steep angle on plain wood",
+   "title_sv": "Keychron V1",
+   "source": "https://www.rtings.com/keyboard/reviews/keychron/v1",
+   "fetched": "2026-11-01",
+   "private": "No open licence (rtings.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.1542,0.8968,0.1505,0.8958,0.1461,0.8898,0.1445,0.8815,0.1404,0.8713,0.1404,0.8685,0.1372,0.8583,0.1362,0.8509,0.1289,0.8269,0.1268,0.8148,0.1216,0.7981,0.1211,0.7935,0.1102,0.7537,0.1044,0.7287,0.0805,0.6407,0.0747,0.6157,0.0701,0.6009,0.0643,0.5750,0.0555,0.5435,0.0544,0.5352,0.0409,0.4861,0.0393,0.4731,0.0388,0.4426,0.0398,0.4389,0.0398,0.4269,0.0432,0.4227,0.0552,0.4171,0.0859,0.4069,0.0880,0.4051,0.1266,0.3921,0.1286,0.3903,0.1406,0.3866,0.1594,0.3782,0.1865,0.3690,0.1979,0.3634,0.3604,0.3014,0.3755,0.2968,0.3896,0.2903,0.4156,0.2819,0.4833,0.2551,0.5010,0.2495,0.6260,0.2014,0.6516,0.1931,0.6729,0.1838,0.6859,0.1801,0.7250,0.1644,0.7401,0.1597,0.7755,0.1449,0.7849,0.1440,0.7909,0.1519,0.7956,0.1630,0.8221,0.2148,0.9419,0.4602,0.9591,0.4935,0.9602,0.4981,0.9596,0.5111,0.9586,0.5167,0.9586,0.5333,0.9568,0.5384,0.9531,0.5412,0.7464,0.6329,0.7323,0.6403,0.7130,0.6477,0.7073,0.6514,0.6927,0.6569,0.6875,0.6606,0.6818,0.6616,0.6656,0.6699,0.6427,0.6792,0.6370,0.6829,0.6073,0.6949,0.5656,0.7153,0.5328,0.7282,0.5172,0.7366,0.4823,0.7514,0.4766,0.7551,0.4422,0.7690,0.4182,0.7810,0.3448,0.8134,0.3318,0.8208,0.3229,0.8236,0.2641,0.8514,0.2307,0.8653,0.2109,0.8755,0.1969,0.8810,0.1911,0.8819,0.1651,0.8940"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon: the teacher's outline traced, with the USB-C plug behind the back-left edge cut away along the case's back edge) and checked by eye on zoom crops (claude)."
+  },
+  {
+   "id": "logitech-g815-sypnotix",
+   "photo": "private/photos/logitech-g815-sypnotix.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "fullsize",
+    "low-profile"
+   ],
+   "covers": "Logitech G815: white low-profile full size with G keys and media keys, lit RGB, on a dark desk",
+   "title_sv": "Logitech G815",
+   "source": "https://www.sypnotix.com/reviews/logitech-g815-mechanical-gaming-keyboard-review",
+   "fetched": "2026-11-01",
+   "private": "No open licence (sypnotix.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (ignore box over the cable plug standing on the back edge above F12, cut out and not scored) and checked by eye on zoom crops (claude).",
+   "ignore": [
+    [
+     0.6016,
+     0.1898,
+     0.6214,
+     0.2315
+    ]
+   ]
+  },
+  {
+   "id": "logitech-g915-tkl-techradar",
+   "photo": "private/photos/logitech-g915-tkl-techradar.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "tkl",
+    "low-profile"
+   ],
+   "covers": "Logitech G915 TKL: white low-profile TKL from above on light grey (low contrast)",
+   "title_sv": "Logitech G915 TKL",
+   "source": "https://www.techradar.com/reviews/logitech-g915-tkl-lightspeed-gaming-keyboard",
+   "fetched": "2026-11-01",
+   "private": "No open licence (techradar.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (convex-hull: the white case right of the nav cluster and round the arrows, white on light grey, was missing) and checked by eye on zoom crops (claude)."
+  },
+  {
+   "id": "logitech-g915-trustedreviews",
+   "photo": "private/photos/logitech-g915-trustedreviews.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "fullsize",
+    "low-profile",
+    "iso"
+   ],
+   "covers": "Logitech G915: black low-profile full size, UK ISO, G keys and roller, angled on white",
+   "title_sv": "Logitech G915",
+   "source": "https://www.trustedreviews.com/reviews/logitech-g915-lightspeed",
+   "fetched": "2026-11-01",
+   "private": "No open licence (trustedreviews.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask checked by eye on zoom crops, no fix needed (claude)."
+  },
+  {
+   "id": "logitech-mx-mechanical-tomsguide",
+   "photo": "private/photos/logitech-mx-mechanical-tomsguide.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "fullsize",
+    "low-profile"
+   ],
+   "covers": "Logitech MX Mechanical: graphite low-profile full size, Win/Mac legends, from above on wood",
+   "title_sv": "Logitech MX Mechanical",
+   "source": "https://www.tomsguide.com/reviews/logitech-mx-mechanical-keyboard",
+   "fetched": "2026-11-01",
+   "private": "No open licence (tomsguide.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask checked by eye on zoom crops, no fix needed (claude)."
+  },
+  {
+   "id": "wooting-80he-rtings",
+   "photo": "private/photos/wooting-80he-rtings.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "80",
+    "hall-effect"
+   ],
+   "covers": "Wooting 80HE: black 80 % hall-effect board on an acrylic stand, seen steeply from the front",
+   "title_sv": "Wooting 80HE",
+   "source": "https://www.rtings.com/keyboard/reviews/wooting/80he",
+   "fetched": "2026-11-01",
+   "private": "No open licence (rtings.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.1719,0.7977,0.1557,0.7977,0.1536,0.7968,0.1500,0.7931,0.1482,0.7889,0.1461,0.7750,0.1461,0.7620,0.1451,0.7528,0.1435,0.7167,0.1424,0.7083,0.1414,0.6713,0.1404,0.6657,0.1404,0.6500,0.1398,0.6491,0.1398,0.6370,0.1393,0.6361,0.1393,0.6074,0.1388,0.6065,0.1388,0.5907,0.1383,0.5898,0.1383,0.5556,0.1378,0.5546,0.1378,0.5454,0.1372,0.5444,0.1372,0.5269,0.1367,0.5259,0.1367,0.5102,0.1362,0.5093,0.1367,0.5009,0.1362,0.5000,0.1362,0.4889,0.1357,0.4880,0.1357,0.4778,0.1346,0.4685,0.1346,0.4593,0.1336,0.4519,0.1326,0.4148,0.1315,0.4083,0.1315,0.3935,0.1305,0.3843,0.1299,0.3574,0.1294,0.3565,0.1289,0.3389,0.1284,0.3380,0.1284,0.3222,0.1279,0.3213,0.1273,0.3065,0.1268,0.3056,0.1268,0.2861,0.1284,0.2750,0.1294,0.2704,0.1339,0.2644,0.1370,0.2625,0.1635,0.2625,0.1641,0.2644,0.2057,0.2644,0.2062,0.2625,0.2182,0.2625,0.2188,0.2634,0.3276,0.2634,0.3281,0.2644,0.3531,0.2644,0.3536,0.2634,0.4031,0.2634,0.4036,0.2644,0.4057,0.2634,0.4161,0.2634,0.4167,0.2644,0.4292,0.2644,0.4297,0.2634,0.4495,0.2634,0.4500,0.2644,0.4531,0.2644,0.4536,0.2634,0.4552,0.2644,0.8083,0.2644,0.8141,0.2671,0.8180,0.2731,0.8190,0.2769,0.8190,0.2806,0.8221,0.2991,0.8221,0.3056,0.8232,0.3102,0.8247,0.3287,0.8258,0.3333,0.8258,0.3370,0.8268,0.3398,0.8268,0.3454,0.8279,0.3491,0.8279,0.3556,0.8289,0.3583,0.8289,0.3630,0.8299,0.3657,0.8315,0.3843,0.8336,0.3963,0.8336,0.4009,0.8346,0.4046,0.8346,0.4111,0.8357,0.4148,0.8367,0.4287,0.8378,0.4315,0.8378,0.4370,0.8404,0.4537,0.8404,0.4583,0.8414,0.4620,0.8414,0.4676,0.8424,0.4713,0.8424,0.4778,0.8435,0.4815,0.8445,0.4944,0.8456,0.4972,0.8456,0.5037,0.8461,0.5046,0.8466,0.5148,0.8482,0.5222,0.8492,0.5380,0.8503,0.5407,0.8503,0.5463,0.8513,0.5491,0.8513,0.5546,0.8523,0.5574,0.8523,0.5620,0.8534,0.5657,0.8534,0.5704,0.8555,0.5843,0.8570,0.6019,0.8591,0.6111,0.8591,0.6176,0.8602,0.6222,0.8602,0.6269,0.8612,0.6306,0.8612,0.6380,0.8638,0.6537,0.8638,0.6593,0.8648,0.6620,0.8659,0.6759,0.8669,0.6787,0.8669,0.6852,0.8680,0.6889,0.8680,0.6935,0.8690,0.6972,0.8690,0.7028,0.8701,0.7065,0.8701,0.7111,0.8711,0.7167,0.8711,0.7222,0.8701,0.7278,0.8667,0.7338,0.8630,0.7366,0.8594,0.7375,0.8570,0.7509,0.8547,0.7551,0.8526,0.7569,0.8495,0.7569,0.8490,0.7579,0.8339,0.7579,0.8333,0.7588,0.8177,0.7588,0.8172,0.7597,0.8021,0.7597,0.8016,0.7606,0.7865,0.7606,0.7859,0.7616,0.7708,0.7616,0.7703,0.7625,0.7474,0.7625,0.7469,0.7616,0.7292,0.7597,0.7286,0.7588,0.7245,0.7588,0.7193,0.7569,0.7026,0.7560,0.7021,0.7551,0.6943,0.7551,0.6937,0.7542,0.6898,0.7565,0.6898,0.7593,0.6914,0.7657,0.6911,0.7671,0.6286,0.7699,0.6281,0.7708,0.5974,0.7718,0.5969,0.7727,0.5964,0.7718,0.5938,0.7718,0.5932,0.7727,0.5818,0.7727,0.5813,0.7736,0.5500,0.7745,0.5495,0.7755,0.5344,0.7755,0.5339,0.7764,0.5031,0.7773,0.5026,0.7782,0.4870,0.7782,0.4865,0.7792,0.4401,0.7810,0.4396,0.7819,0.4240,0.7819,0.4234,0.7829,0.3453,0.7866,0.3448,0.7875,0.2984,0.7894,0.2979,0.7903,0.2958,0.7903,0.2956,0.7880,0.2938,0.7856,0.2901,0.7875,0.2703,0.7903,0.2698,0.7912,0.2646,0.7912,0.2641,0.7921,0.1880,0.7958,0.1875,0.7968,0.1724,0.7968"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon: the teacher's outline with the acrylic stand's feet cut off below the case's bottom edge, a line read by eye from (300, 862) to (1600, 819) px, and the USB plug cut off above the back edge; ignore box over the case's front face behind the stand's clear crossbar and lips, x 620-1340, y 812-856 px, where its bottom edge cannot be read) and checked by eye on zoom crops (claude)",
+   "ignore": [
+    [
+     0.3229,
+     0.7519,
+     0.6979,
+     0.7926
+    ]
+   ]
+  },
+  {
+   "id": "ducky-one-3-rtings",
+   "photo": "private/photos/ducky-one-3-rtings.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "fullsize"
+   ],
+   "covers": "Ducky One 3 Yellow: yellow full size, yellow caps on light wood (low contrast)",
+   "title_sv": "Ducky One 3 Yellow",
+   "source": "https://www.rtings.com/keyboard/reviews/ducky/one-3",
+   "fetched": "2026-11-01",
+   "private": "No open licence (rtings.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.1021,0.8681,0.0997,0.8657,0.0982,0.8611,0.0971,0.8519,0.0956,0.8444,0.0945,0.8426,0.0935,0.8343,0.0904,0.8222,0.0888,0.8111,0.0857,0.7991,0.0857,0.7963,0.0846,0.7944,0.0846,0.7917,0.0826,0.7843,0.0810,0.7741,0.0779,0.7620,0.0779,0.7593,0.0768,0.7574,0.0768,0.7546,0.0737,0.7426,0.0732,0.7380,0.0622,0.6917,0.0622,0.6889,0.0612,0.6870,0.0523,0.6463,0.0508,0.6417,0.0487,0.6306,0.0466,0.6250,0.0466,0.6222,0.0424,0.6065,0.0419,0.6019,0.0388,0.5917,0.0341,0.5694,0.0263,0.5407,0.0253,0.5343,0.0242,0.5324,0.0232,0.5250,0.0221,0.5231,0.0195,0.5130,0.0195,0.5083,0.0211,0.5019,0.0250,0.4940,0.0310,0.4852,0.0315,0.4824,0.0333,0.4792,0.0359,0.4773,0.0385,0.4773,0.0510,0.4727,0.0534,0.4676,0.0544,0.4620,0.0568,0.4588,0.0698,0.4551,0.0786,0.4495,0.0810,0.4528,0.0828,0.4597,0.0875,0.4606,0.1000,0.4551,0.1156,0.4495,0.1182,0.4495,0.1234,0.4468,0.1260,0.4468,0.1305,0.4435,0.1315,0.4407,0.1326,0.4333,0.1339,0.4310,0.1469,0.4273,0.1562,0.4227,0.1578,0.4236,0.1596,0.4269,0.1602,0.4306,0.1615,0.4319,0.1667,0.4319,0.1685,0.4306,0.1716,0.4204,0.1716,0.4185,0.1734,0.4162,0.1828,0.4144,0.1875,0.4125,0.1927,0.4088,0.1964,0.4088,0.1977,0.4111,0.1982,0.4148,0.2000,0.4181,0.2031,0.4181,0.2062,0.4162,0.2076,0.4139,0.2096,0.4037,0.2109,0.4023,0.2245,0.3986,0.2313,0.3940,0.2339,0.3949,0.2357,0.3981,0.2362,0.4019,0.2375,0.4042,0.2385,0.4051,0.2427,0.4042,0.2451,0.4000,0.2471,0.3907,0.2500,0.3875,0.2552,0.3875,0.2698,0.3801,0.2708,0.3801,0.2732,0.3843,0.2745,0.3894,0.2766,0.3903,0.2870,0.3875,0.2995,0.3819,0.3013,0.3778,0.3023,0.3713,0.3052,0.3662,0.3172,0.3634,0.3250,0.3588,0.3276,0.3606,0.3307,0.3690,0.3339,0.3699,0.3367,0.3676,0.3406,0.3523,0.3510,0.3505,0.3536,0.3486,0.3557,0.3486,0.3604,0.3449,0.3635,0.3458,0.3659,0.3500,0.3669,0.3546,0.3682,0.3569,0.3693,0.3569,0.3727,0.3546,0.3763,0.3407,0.3792,0.3384,0.3833,0.3384,0.3865,0.3366,0.3891,0.3366,0.3948,0.3329,0.4000,0.3329,0.4013,0.3352,0.4031,0.3421,0.4042,0.3431,0.4047,0.3421,0.4078,0.3421,0.4102,0.3389,0.4117,0.3324,0.4117,0.3296,0.4135,0.3264,0.4167,0.3245,0.4208,0.3245,0.4260,0.3227,0.4297,0.3199,0.4359,0.3190,0.4378,0.3213,0.4383,0.3250,0.4401,0.3282,0.4443,0.3282,0.4505,0.3255,0.4508,0.3204,0.4531,0.3190,0.4594,0.3181,0.4609,0.3208,0.4630,0.3208,0.4646,0.3171,0.4659,0.3167,0.4659,0.3093,0.4672,0.3069,0.4698,0.3051,0.4734,0.3051,0.4786,0.3032,0.4849,0.2995,0.4901,0.3005,0.4919,0.3046,0.4919,0.3065,0.4938,0.3097,0.4948,0.3097,0.4969,0.3088,0.4997,0.3028,0.5008,0.2972,0.5026,0.2940,0.5052,0.2921,0.5120,0.2912,0.5146,0.2894,0.5188,0.2884,0.5203,0.2866,0.5234,0.2866,0.5263,0.2907,0.5281,0.2958,0.5307,0.2958,0.5336,0.2935,0.5357,0.2861,0.5357,0.2833,0.5370,0.2810,0.5396,0.2792,0.5469,0.2782,0.5526,0.2755,0.5557,0.2727,0.5583,0.2727,0.5607,0.2759,0.5612,0.2787,0.5635,0.2829,0.5651,0.2829,0.5680,0.2796,0.5711,0.2685,0.5734,0.2662,0.5833,0.2644,0.5922,0.2597,0.5945,0.2620,0.5958,0.2671,0.5974,0.2690,0.6000,0.2699,0.6026,0.2681,0.6073,0.2671,0.6109,0.2644,0.6133,0.2583,0.6143,0.2528,0.6156,0.2505,0.6177,0.2495,0.6245,0.2486,0.6292,0.2458,0.6359,0.2440,0.6380,0.2458,0.6411,0.2532,0.6427,0.2542,0.6461,0.2491,0.6482,0.2417,0.6505,0.2375,0.6604,0.2356,0.6646,0.2338,0.6661,0.2319,0.6703,0.2310,0.6716,0.2324,0.6740,0.2403,0.6781,0.2403,0.6805,0.2352,0.6815,0.2296,0.6833,0.2264,0.6870,0.2245,0.6932,0.2236,0.7010,0.2190,0.7031,0.2190,0.7052,0.2208,0.7060,0.2241,0.7089,0.2282,0.7167,0.2264,0.7203,0.2236,0.7216,0.2213,0.7242,0.2120,0.7266,0.2097,0.7333,0.2088,0.7401,0.2051,0.7453,0.2042,0.7484,0.2106,0.7526,0.2125,0.7565,0.2019,0.7594,0.1977,0.7698,0.1949,0.7760,0.1912,0.7786,0.1921,0.7828,0.2005,0.7849,0.2005,0.7878,0.1954,0.7893,0.1889,0.7906,0.1866,0.8026,0.1829,0.8063,0.1801,0.8115,0.1801,0.8146,0.1894,0.8167,0.1894,0.8190,0.1861,0.8190,0.1843,0.8211,0.1796,0.8211,0.1778,0.8234,0.1736,0.8318,0.1718,0.8380,0.1681,0.8427,0.1671,0.8469,0.1755,0.8521,0.1792,0.8534,0.1815,0.8591,0.1981,0.8617,0.2028,0.8669,0.2176,0.8773,0.2426,0.8951,0.2917,0.9008,0.3056,0.9018,0.3102,0.9081,0.3250,0.9180,0.3537,0.9273,0.3778,0.9294,0.3815,0.9294,0.3833,0.9315,0.3870,0.9320,0.3898,0.9430,0.4176,0.9451,0.4250,0.9461,0.4259,0.9487,0.4324,0.9586,0.4602,0.9617,0.4667,0.9617,0.4685,0.9643,0.4741,0.9654,0.4787,0.9654,0.4870,0.9664,0.4907,0.9659,0.4972,0.9641,0.5005,0.9604,0.5023,0.9552,0.5079,0.9464,0.5125,0.9422,0.5134,0.9292,0.5199,0.9271,0.5199,0.8583,0.5505,0.8516,0.5523,0.8453,0.5560,0.8365,0.5588,0.8208,0.5662,0.8187,0.5662,0.7990,0.5755,0.7969,0.5755,0.7797,0.5838,0.7750,0.5847,0.7729,0.5866,0.7667,0.5884,0.7536,0.5949,0.7516,0.5949,0.7406,0.6005,0.7385,0.6005,0.7302,0.6051,0.7281,0.6051,0.6885,0.6227,0.6729,0.6282,0.6604,0.6347,0.6495,0.6384,0.6411,0.6431,0.6391,0.6431,0.6130,0.6551,0.6089,0.6560,0.6047,0.6588,0.6026,0.6588,0.5589,0.6782,0.5479,0.6819,0.5224,0.6940,0.5089,0.6986,0.5068,0.7005,0.4943,0.7060,0.4922,0.7060,0.4880,0.7088,0.4859,0.7088,0.4771,0.7134,0.4750,0.7134,0.4682,0.7171,0.4573,0.7208,0.4469,0.7264,0.4380,0.7292,0.3583,0.7644,0.3448,0.7690,0.3099,0.7847,0.3078,0.7847,0.2943,0.7912,0.2922,0.7912,0.2818,0.7968,0.2682,0.8014,0.2578,0.8069,0.2448,0.8116,0.2208,0.8227,0.2115,0.8255,0.2052,0.8292,0.1964,0.8319,0.1922,0.8347,0.1833,0.8375,0.1724,0.8431,0.1609,0.8468,0.1505,0.8514,0.1484,0.8532,0.1437,0.8542,0.1182,0.8653,0.1089,0.8644"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon: the teacher's outline with the cable's stub cut off at the case's back edge, x 864-894 px, above a line from (860, 346) to (900, 342) px) and checked by eye on zoom crops of every edge, the light-wood edges included (claude)"
+  },
+  {
+   "id": "epomaker-th80-rtings",
+   "photo": "private/photos/epomaker-th80-rtings.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "75",
+    "knob"
+   ],
+   "covers": "Epomaker TH80 Pro: white 75 % with a red knob, angled on light wood",
+   "title_sv": "Epomaker TH80 Pro",
+   "source": "https://www.rtings.com/keyboard/reviews/epomaker/th80-pro",
+   "fetched": "2026-11-01",
+   "private": "No open licence (rtings.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask checked by eye on zoom crops of every edge (claude): the teacher's outline holds the case and caps and nothing else; no fix beyond the default cable drop"
+  },
+  {
+   "id": "meletrix-zoom75-imore",
+   "photo": "private/photos/meletrix-zoom75-imore.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "75",
+    "screen",
+    "aftermarket-caps"
+   ],
+   "covers": "Meletrix Zoom75: yellow case with a screen, aftermarket caps, angled on dark wood",
+   "title_sv": "Meletrix Zoom75",
+   "source": "https://www.imore.com/mac/meletrix-zoom75-keyboard-review-top-tier-mechanical-keyboard-kit-and-it-comes-in-yellow",
+   "fetched": "2026-11-01",
+   "private": "No open licence (imore.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); 2026-11-01: mask checked by eye on zoom crops of every edge (case and caps whole, no cable, desk or shadow in it): the teacher mask kept unchanged, no fix needed (claude)."
+  },
+  {
+   "id": "meletrix-zoom65-input",
+   "photo": "private/photos/meletrix-zoom65-input.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "65",
+    "knob"
+   ],
+   "covers": "Meletrix Zoom65: dark green 65 % with a brass knob, studio shot",
+   "title_sv": "Meletrix Zoom65",
+   "source": "https://www.inputmag.com/reviews/meletrix-zoom65-review-best-200-dollar-custom-keyboard-i-ever-used",
+   "fetched": "2026-11-01",
+   "private": "No open licence (inputmag.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); 2026-11-01: mask checked by eye on zoom crops of every edge (case and caps whole, no cable, desk or shadow in it): the teacher mask kept unchanged, no fix needed (claude)."
+  },
+  {
+   "id": "meletrix-zoom98-kfa",
+   "photo": "private/photos/meletrix-zoom98-kfa.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "96",
+    "screen"
+   ],
+   "covers": "Meletrix Zoom98: light blue 98 % with a screen module, from above on concrete (a retailer's photo)",
+   "title_sv": "Meletrix Zoom98",
+   "source": "https://keebsforall.com/products/zoom98-by-meletrix",
+   "fetched": "2026-11-01",
+   "private": "No open licence (keebsforall.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); 2026-11-01: mask checked by eye on zoom crops of every edge (case and caps whole, no cable, desk or shadow in it): the teacher mask kept unchanged, no fix needed (claude)."
+  },
+  {
+   "id": "monsgeek-m1-hlplanet",
+   "photo": "private/photos/monsgeek-m1-hlplanet.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "75",
+    "knob",
+    "side-printed"
+   ],
+   "covers": "MonsGeek M1 V5 TMR: black 75 % with a knob, side-printed legends (blank tops), from above on wood",
+   "title_sv": "MonsGeek M1 V5 TMR",
+   "source": "https://www.hlplanet.com/?p=5128",
+   "fetched": "2026-11-01",
+   "private": "No open licence (hlplanet.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask checked by eye on zoom crops of every edge (claude): the teacher's outline holds the case and caps and nothing else; no fix beyond the default cable drop"
+  },
+  {
+   "id": "qwertykeys-neo65-hlplanet",
+   "photo": "private/photos/qwertykeys-neo65-hlplanet.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "65"
+   ],
+   "covers": "Qwertykeys Neo65 (Sonic HE+): silver 65 % with black caps, from above on blue",
+   "title_sv": "Qwertykeys Neo65",
+   "source": "https://www.hlplanet.com/neo65-sonic-he-keyboard-review",
+   "fetched": "2026-11-01",
+   "private": "No open licence (hlplanet.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); 2026-11-01: mask checked by eye on zoom crops of every edge (case and caps whole, no cable, desk or shadow in it): the teacher mask kept unchanged, no fix needed (claude)."
+  },
+  {
+   "id": "qwertykeys-neo75-divinikey",
+   "photo": "private/photos/qwertykeys-neo75-divinikey.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "75",
+    "render"
+   ],
+   "covers": "Qwertykeys Neo75: slate blue 75 %, a retailer's image on white (likely a render), small in the frame",
+   "title_sv": "Qwertykeys Neo75",
+   "source": "https://divinikey.com/products/qwertykeys-neo75-prebuilt-keyboard",
+   "fetched": "2026-11-01",
+   "private": "No open licence (divinikey.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "keep-box:0,0,1,0.6967"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (keep-box cuts the pasted drop shadow below the case's front edge at y 835 px; the teacher took up to 5 px of it at the right) and checked by eye on zoom crops (claude). The image is a retailer's cut-out on pure white (#ffffff everywhere off the board, a soft drop shadow below): a studio photo or render cut out and padded, not a real background."
+  },
+  {
+   "id": "qwertykeys-qk65-tinhte",
+   "photo": "private/photos/qwertykeys-qk65-tinhte.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "65",
+    "screen"
+   ],
+   "covers": "Qwertykeys QK65 Mk3: 65 % with a colour screen and a game-key column, on a kitchen scale over a busy mat",
+   "title_sv": "Qwertykeys QK65 Mk3",
+   "source": "https://tinhte.vn/thread/review-ban-phim-co-qk65-mk3-phien-ban-pre-built.4167091/",
+   "fetched": "2026-11-01",
+   "private": "No open licence (tinhte.vn): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.8747,0.6885,0.8482,0.6877,0.8477,0.6870,0.8148,0.6870,0.8143,0.6862,0.7555,0.6862,0.7549,0.6854,0.6982,0.6854,0.6977,0.6846,0.6966,0.6854,0.6935,0.6854,0.6930,0.6846,0.6747,0.6846,0.6742,0.6854,0.5815,0.6854,0.5810,0.6846,0.4951,0.6846,0.4945,0.6838,0.4435,0.6838,0.4430,0.6831,0.3961,0.6831,0.3956,0.6823,0.3638,0.6831,0.3633,0.6823,0.3346,0.6823,0.3341,0.6815,0.2367,0.6815,0.2362,0.6807,0.2346,0.6815,0.2253,0.6815,0.2247,0.6807,0.2221,0.6807,0.2216,0.6815,0.2138,0.6815,0.2133,0.6807,0.2044,0.6807,0.2039,0.6815,0.1664,0.6815,0.1659,0.6807,0.1643,0.6815,0.1596,0.6815,0.1591,0.6807,0.1560,0.6807,0.1555,0.6815,0.1388,0.6815,0.1383,0.6807,0.1357,0.6807,0.1352,0.6815,0.1201,0.6815,0.1195,0.6807,0.0862,0.6807,0.0857,0.6799,0.0732,0.6792,0.0727,0.6784,0.0680,0.6776,0.0628,0.6745,0.0547,0.6616,0.0547,0.6600,0.0516,0.6538,0.0500,0.6483,0.0490,0.6468,0.0490,0.6452,0.0479,0.6436,0.0479,0.6413,0.0469,0.6390,0.0469,0.6358,0.0458,0.6327,0.0453,0.6155,0.0458,0.6148,0.0458,0.6062,0.0464,0.6054,0.0464,0.6007,0.0469,0.5999,0.0469,0.5882,0.0479,0.5835,0.0479,0.5718,0.0484,0.5710,0.0484,0.5617,0.0490,0.5609,0.0490,0.5445,0.0495,0.5437,0.0495,0.5343,0.0500,0.5336,0.0500,0.5258,0.0505,0.5250,0.0516,0.4953,0.0521,0.4945,0.0521,0.4891,0.0526,0.4883,0.0531,0.4508,0.0536,0.4500,0.0536,0.4383,0.0542,0.4375,0.0542,0.4297,0.0547,0.4290,0.0547,0.4180,0.0557,0.4126,0.0563,0.3829,0.0549,0.3802,0.0508,0.3802,0.0471,0.3778,0.0437,0.3728,0.0411,0.3642,0.0411,0.3454,0.0417,0.3447,0.0417,0.3400,0.0422,0.3392,0.0432,0.3165,0.0458,0.3103,0.0477,0.3084,0.0508,0.3060,0.0583,0.3041,0.0594,0.3002,0.0594,0.2869,0.0599,0.2861,0.0604,0.2775,0.0651,0.2635,0.0672,0.2588,0.0716,0.2521,0.0753,0.2482,0.0815,0.2436,0.0862,0.2412,0.0945,0.2404,0.0951,0.2397,0.1237,0.2397,0.1242,0.2404,0.1997,0.2404,0.2003,0.2412,0.2018,0.2412,0.2023,0.2404,0.2034,0.2412,0.2044,0.2404,0.2221,0.2404,0.2227,0.2397,0.2424,0.2397,0.2430,0.2404,0.2742,0.2412,0.2747,0.2420,0.2815,0.2420,0.2820,0.2412,0.3065,0.2412,0.3070,0.2420,0.3383,0.2420,0.3388,0.2428,0.4263,0.2428,0.4268,0.2436,0.4930,0.2436,0.4935,0.2443,0.5555,0.2443,0.5560,0.2451,0.5659,0.2451,0.5664,0.2443,0.8185,0.2451,0.8190,0.2443,0.8414,0.2443,0.8419,0.2436,0.8471,0.2436,0.8477,0.2428,0.8508,0.2428,0.8513,0.2420,0.8586,0.2420,0.8591,0.2412,0.8930,0.2412,0.8935,0.2420,0.8945,0.2412,0.9065,0.2412,0.9070,0.2420,0.9122,0.2420,0.9128,0.2428,0.9190,0.2443,0.9221,0.2467,0.9232,0.2467,0.9299,0.2521,0.9354,0.2596,0.9396,0.2681,0.9432,0.2814,0.9437,0.3275,0.9443,0.3283,0.9443,0.3610,0.9448,0.3618,0.9448,0.3696,0.9453,0.3704,0.9453,0.3962,0.9458,0.3970,0.9464,0.4235,0.9474,0.4274,0.9474,0.4461,0.9479,0.4469,0.9479,0.4610,0.9484,0.4617,0.9490,0.5008,0.9495,0.5016,0.9495,0.5148,0.9500,0.5156,0.9500,0.5375,0.9505,0.5383,0.9505,0.5539,0.9510,0.5546,0.9510,0.6015,0.9516,0.6023,0.9516,0.6077,0.9521,0.6085,0.9521,0.6374,0.9510,0.6413,0.9510,0.6460,0.9479,0.6553,0.9464,0.6624,0.9453,0.6639,0.9453,0.6655,0.9414,0.6729,0.9346,0.6831,0.9326,0.6846,0.9263,0.6854,0.9258,0.6862,0.9201,0.6870,0.9195,0.6877,0.8753,0.6877"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon from the teacher's outline with the front edge redrawn: the case's dark front face taken in to its bottom (874-876 px) over the kitchen scale, where the teacher stopped 10-14 px short at the chamfer, and the shadow under the front right corner cut off (880 px); the scale itself stays out) and checked by eye on zoom crops (claude). The red part on the left side is the board's own (kept)."
+  },
+  {
+   "id": "qwertykeys-qk75-milktooth",
+   "photo": "private/photos/qwertykeys-qk75-milktooth.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "75",
+    "aftermarket-caps",
+    "kana"
+   ],
+   "covers": "Qwertykeys QK75: navy case, aftermarket blue caps with kana and artisans, angled on dark wood (small photo)",
+   "title_sv": "Qwertykeys QK75",
+   "source": "https://milktooth.com/catalog/item/qwertykeys-qk75-0068-anodized-navy",
+   "fetched": "2026-11-01",
+   "private": "No open licence (milktooth.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.2192,0.8828,0.2031,0.8535,0.1973,0.8483,0.1953,0.8418,0.1943,0.8327,0.1914,0.8236,0.1904,0.8132,0.1885,0.8079,0.1885,0.8027,0.1836,0.7832,0.1826,0.7728,0.1807,0.7676,0.1787,0.7533,0.1768,0.7480,0.1748,0.7337,0.1729,0.7285,0.1719,0.7181,0.1680,0.7038,0.1650,0.6842,0.1631,0.6790,0.1621,0.6699,0.1602,0.6647,0.1602,0.6608,0.1562,0.6439,0.1562,0.6400,0.1533,0.6309,0.1514,0.6165,0.1494,0.6113,0.1494,0.6061,0.1475,0.6009,0.1436,0.5775,0.1416,0.5723,0.1406,0.5618,0.1377,0.5527,0.1367,0.5423,0.1338,0.5332,0.1279,0.4993,0.1221,0.4759,0.1172,0.4460,0.1104,0.4186,0.1094,0.4082,0.1055,0.3952,0.1016,0.3691,0.0996,0.3639,0.0996,0.3600,0.0977,0.3561,0.0967,0.3470,0.0947,0.3431,0.0928,0.3275,0.0918,0.3262,0.0942,0.3177,0.1060,0.3125,0.1108,0.3125,0.1167,0.3099,0.1216,0.3099,0.1226,0.3086,0.1333,0.3073,0.1343,0.3060,0.1440,0.3047,0.1499,0.3021,0.1606,0.3008,0.1616,0.2995,0.1812,0.2956,0.1909,0.2917,0.1948,0.2917,0.1958,0.2904,0.2056,0.2891,0.2104,0.2865,0.2153,0.2865,0.2163,0.2852,0.2349,0.2812,0.2358,0.2799,0.2407,0.2799,0.2466,0.2773,0.2515,0.2773,0.2524,0.2760,0.2661,0.2734,0.2710,0.2708,0.2827,0.2695,0.2837,0.2682,0.2876,0.2682,0.2935,0.2656,0.2993,0.2656,0.3071,0.2617,0.3140,0.2617,0.3237,0.2578,0.3423,0.2539,0.3472,0.2513,0.3618,0.2487,0.3667,0.2461,0.3774,0.2448,0.3843,0.2422,0.3911,0.2422,0.4009,0.2383,0.4067,0.2383,0.4155,0.2344,0.4224,0.2344,0.4272,0.2318,0.4409,0.2305,0.4458,0.2279,0.4575,0.2279,0.4585,0.2266,0.4595,0.2279,0.4673,0.2279,0.4800,0.2214,0.4888,0.2214,0.4956,0.2188,0.5000,0.2220,0.5000,0.2285,0.5010,0.2311,0.5024,0.2318,0.5068,0.2272,0.5068,0.2246,0.5103,0.2201,0.5151,0.2201,0.5161,0.2188,0.5210,0.2188,0.5220,0.2174,0.5356,0.2148,0.5376,0.2161,0.5415,0.2227,0.5444,0.2227,0.5562,0.2083,0.5688,0.2070,0.5737,0.2044,0.5796,0.2044,0.5830,0.2090,0.5845,0.2135,0.5884,0.2148,0.6001,0.2018,0.6099,0.1940,0.6177,0.1927,0.6187,0.1914,0.6235,0.1914,0.6274,0.1888,0.6353,0.1927,0.6401,0.1901,0.6450,0.1849,0.6606,0.1823,0.6616,0.1810,0.6743,0.1823,0.6851,0.1745,0.7017,0.1706,0.7026,0.1693,0.7144,0.1680,0.7319,0.1615,0.7368,0.1615,0.7393,0.1582,0.7393,0.1530,0.7427,0.1497,0.7583,0.1484,0.7671,0.1445,0.7769,0.1432,0.7827,0.1406,0.7983,0.1406,0.8013,0.1432,0.8169,0.1432,0.8286,0.1484,0.8350,0.1569,0.8389,0.1673,0.8389,0.1829,0.8408,0.1882,0.8516,0.2038,0.8525,0.2077,0.8574,0.2129,0.8584,0.2168,0.8623,0.2233,0.8623,0.2272,0.8682,0.2350,0.8682,0.2415,0.8672,0.2428,0.8682,0.2467,0.8784,0.2565,0.8828,0.2624,0.8838,0.2676,0.8857,0.2702,0.8877,0.2767,0.8877,0.2897,0.8892,0.2917,0.8940,0.2930,0.8965,0.2962,0.8975,0.3027,0.9043,0.3105,0.9097,0.3255,0.9175,0.3281,0.9189,0.3301,0.9170,0.3327,0.9160,0.3379,0.9131,0.3444,0.9141,0.3496,0.9180,0.3574,0.9287,0.3730,0.9326,0.3848,0.9365,0.3900,0.9414,0.4056,0.9492,0.4186,0.9609,0.4342,0.9629,0.4395,0.9609,0.4473,0.9619,0.4486,0.9619,0.4525,0.9639,0.4551,0.9629,0.4590,0.9629,0.4720,0.9619,0.4733,0.9629,0.4759,0.9497,0.5013,0.9478,0.5013,0.9302,0.5117,0.9253,0.5130,0.9077,0.5234,0.9028,0.5247,0.8804,0.5378,0.8755,0.5391,0.8579,0.5495,0.8530,0.5508,0.8354,0.5612,0.8306,0.5625,0.8130,0.5729,0.8081,0.5742,0.8052,0.5768,0.8032,0.5768,0.7856,0.5872,0.7808,0.5885,0.7632,0.5990,0.7583,0.6003,0.7407,0.6107,0.7358,0.6120,0.7183,0.6224,0.7134,0.6237,0.6958,0.6341,0.6909,0.6354,0.6685,0.6484,0.6636,0.6497,0.6460,0.6602,0.6411,0.6615,0.6235,0.6719,0.6187,0.6732,0.6011,0.6836,0.5962,0.6849,0.5737,0.6979,0.5688,0.6992,0.5513,0.7096,0.5464,0.7109,0.5288,0.7214,0.5239,0.7227,0.5063,0.7331,0.5015,0.7344,0.4790,0.7474,0.4741,0.7487,0.4565,0.7591,0.4517,0.7604,0.4341,0.7708,0.4292,0.7721,0.4116,0.7826,0.4067,0.7839,0.3892,0.7943,0.3843,0.7956,0.3618,0.8086,0.3569,0.8099,0.3394,0.8203,0.3345,0.8216,0.3169,0.8320,0.3120,0.8333,0.3091,0.8359,0.3071,0.8359,0.2944,0.8438,0.2896,0.8451,0.2866,0.8477,0.2847,0.8477,0.2817,0.8503,0.2749,0.8529,0.2671,0.8581,0.2622,0.8594,0.2593,0.8620,0.2573,0.8620,0.2446,0.8698,0.2397,0.8711"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon from the teacher's outline plus the case's front face: seen from in front and above, the dark navy front face shows as a band about 24 px deep below the top's front edge, its left end a sharp vertical edge at the front left corner; the teacher had only the top. Its bottom drawn from (207,654)/(224,677) to (972,384)/(985,365) px; at the right end the face and the soft shadow cannot be told apart, so the band's depth there is scaled from the left) and checked by eye on zoom crops (claude). The artisans in the right column are caps and stay in."
+  },
+  {
+   "id": "qwertykeys-qk80-geektopia",
+   "photo": "private/photos/qwertykeys-qk80-geektopia.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "tkl",
+    "screen",
+    "aftermarket-caps"
+   ],
+   "covers": "Qwertykeys QK80 Mk2 (Eneba edition): TKL with a screen, themed purple caps, from above on white",
+   "title_sv": "Qwertykeys QK80 Mk2",
+   "source": "https://www.geektopia.es/es/technology/2024/07/19/analisis/qwertykey80-x-eneba-edition-review-qk80-eneba.html",
+   "fetched": "2026-11-01",
+   "private": "No open licence (geektopia.es): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.1888,0.7586,0.1799,0.7586,0.1794,0.7576,0.1701,0.7576,0.1695,0.7586,0.1013,0.7576,0.1008,0.7567,0.0956,0.7567,0.0951,0.7558,0.0919,0.7558,0.0914,0.7549,0.0872,0.7549,0.0836,0.7530,0.0810,0.7493,0.0802,0.7461,0.0768,0.7419,0.0714,0.7322,0.0693,0.7220,0.0693,0.6989,0.0698,0.6980,0.0698,0.6896,0.0703,0.6887,0.0703,0.6721,0.0708,0.6711,0.0714,0.6471,0.0719,0.6462,0.0719,0.6397,0.0724,0.6388,0.0724,0.6230,0.0729,0.6221,0.0729,0.6129,0.0734,0.6119,0.0734,0.5879,0.0740,0.5870,0.0740,0.5731,0.0745,0.5722,0.0745,0.5601,0.0750,0.5592,0.0750,0.5435,0.0755,0.5426,0.0766,0.5000,0.0771,0.4991,0.0771,0.4658,0.0776,0.4648,0.0781,0.4362,0.0786,0.4352,0.0792,0.3945,0.0797,0.3936,0.0797,0.3853,0.0802,0.3844,0.0802,0.3640,0.0807,0.3631,0.0807,0.3529,0.0813,0.3520,0.0818,0.3113,0.0823,0.3104,0.0828,0.2780,0.0833,0.2771,0.0833,0.2660,0.0839,0.2650,0.0839,0.2521,0.0844,0.2512,0.0844,0.2391,0.0849,0.2382,0.0849,0.2206,0.0854,0.2197,0.0854,0.2114,0.0859,0.2105,0.0859,0.1994,0.0870,0.1938,0.0906,0.1846,0.0977,0.1767,0.0992,0.1767,0.0997,0.1758,0.1112,0.1758,0.1117,0.1748,0.2997,0.1739,0.3003,0.1730,0.3794,0.1730,0.3799,0.1721,0.3982,0.1721,0.3987,0.1730,0.4049,0.1730,0.4055,0.1721,0.4706,0.1730,0.4711,0.1721,0.4763,0.1721,0.4768,0.1730,0.4784,0.1730,0.4789,0.1721,0.5872,0.1721,0.5878,0.1711,0.6826,0.1711,0.6831,0.1702,0.7701,0.1702,0.7706,0.1693,0.9503,0.1693,0.9508,0.1702,0.9544,0.1711,0.9581,0.1748,0.9630,0.1836,0.9641,0.1873,0.9651,0.1929,0.9651,0.1966,0.9656,0.1975,0.9656,0.2077,0.9661,0.2086,0.9661,0.2188,0.9667,0.2197,0.9667,0.2354,0.9677,0.2419,0.9677,0.2558,0.9688,0.2623,0.9688,0.2734,0.9693,0.2743,0.9693,0.2817,0.9698,0.2826,0.9698,0.3048,0.9703,0.3057,0.9708,0.3270,0.9714,0.3279,0.9724,0.3566,0.9729,0.3575,0.9734,0.3862,0.9740,0.3871,0.9740,0.3955,0.9745,0.3964,0.9745,0.4075,0.9750,0.4084,0.9750,0.4140,0.9755,0.4149,0.9755,0.4297,0.9760,0.4306,0.9760,0.4362,0.9766,0.4371,0.9766,0.4528,0.9771,0.4537,0.9771,0.4611,0.9776,0.4621,0.9776,0.4806,0.9781,0.4815,0.9786,0.5019,0.9792,0.5028,0.9792,0.5102,0.9797,0.5111,0.9797,0.5278,0.9802,0.5287,0.9802,0.5370,0.9807,0.5379,0.9807,0.5490,0.9812,0.5500,0.9818,0.5694,0.9823,0.5703,0.9823,0.5842,0.9828,0.5851,0.9828,0.5934,0.9833,0.5944,0.9833,0.6082,0.9844,0.6147,0.9844,0.6258,0.9849,0.6267,0.9849,0.6369,0.9854,0.6378,0.9854,0.6573,0.9859,0.6582,0.9859,0.6665,0.9865,0.6674,0.9865,0.6785,0.9870,0.6795,0.9870,0.6887,0.9875,0.6896,0.9875,0.7035,0.9880,0.7044,0.9880,0.7137,0.9865,0.7220,0.9844,0.7276,0.9826,0.7299,0.9763,0.7419,0.9732,0.7447,0.9685,0.7456,0.9680,0.7465,0.9638,0.7465,0.9633,0.7475,0.9201,0.7484,0.9195,0.7493,0.9112,0.7493,0.9107,0.7484,0.9055,0.7484,0.9049,0.7493,0.8404,0.7493,0.8398,0.7484,0.8362,0.7484,0.8357,0.7493,0.7482,0.7493,0.7477,0.7484,0.7404,0.7484,0.7398,0.7493,0.7039,0.7493,0.7034,0.7502,0.6513,0.7502,0.6508,0.7512,0.5737,0.7512,0.5732,0.7521,0.5211,0.7521,0.5195,0.7512,0.5190,0.7521,0.4930,0.7530,0.4924,0.7539,0.4008,0.7539,0.4003,0.7549,0.3680,0.7549,0.3674,0.7558,0.3503,0.7558,0.3497,0.7567,0.3154,0.7567,0.3148,0.7576,0.1893,0.7576"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon from the teacher's outline with the grey front face of the bottom case taken in to its bottom (812-809 px) between x 1000 and 1420 px, where the teacher cut it 5-7 px short) and checked by eye on zoom crops (claude)."
+  },
+  {
+   "id": "dz60-tofu-keebtalk",
+   "photo": "private/photos/dz60-tofu-keebtalk.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "60"
+   ],
+   "covers": "DZ60: a DZ60 PCB build in a silver Tofu 60 % case, grey caps with yellow accents, angled on a dark mat",
+   "title_sv": "DZ60 i Tofu-chassi",
+   "source": "https://www.keebtalk.com/t/post-your-keyboards/743/192",
+   "fetched": "2026-11-01",
+   "private": "No open licence (keebtalk.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (convex-hull: the teacher bit into the lit front face under the space bar) and checked by eye on zoom crops (claude)."
+  },
+  {
+   "id": "varmilo-minilo-pcworld",
+   "photo": "private/photos/varmilo-minilo-pcworld.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "65"
+   ],
+   "covers": "Varmilo minilo: 65 % (67 keys), steep angle with strong perspective",
+   "title_sv": "Varmilo minilo",
+   "source": "https://www.pcworld.com/article/1948170/varmilo-minilo-keyboard-review.html",
+   "fetched": "2026-11-01",
+   "private": "No open licence (pcworld.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask checked by eye on zoom crops, no fix needed (claude)."
+  },
+  {
+   "id": "kbdfans-kbd67-lite-cultists",
+   "photo": "private/photos/kbdfans-kbd67-lite-cultists.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "65"
+   ],
+   "covers": "KBDfans KBD67 Lite R2: teal see-through case, white and dark grey caps, from above on granite",
+   "title_sv": "KBDfans KBD67 Lite",
+   "source": "https://cultists.network/7934/kbdfans-kbd67-lite-r2-review/",
+   "fetched": "2026-11-01",
+   "private": "No open licence (cultists.network): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask checked by eye on zoom crops, no fix needed (claude)."
+  },
+  {
+   "id": "kbdfans-kbd75-keebtalk",
+   "photo": "private/photos/kbdfans-kbd75-keebtalk.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "75",
+    "aftermarket-caps"
+   ],
+   "covers": "KBDfans KBD75: blue case, GMK Nautilus caps (F7/F8 swapped, a novelty Enter cap), angled on white",
+   "title_sv": "KBDfans KBD75",
+   "source": "https://www.keebtalk.com/t/what-did-you-get-in-the-mail-today-part-1/1572/103",
+   "fetched": "2026-11-01",
+   "private": "No open licence (keebtalk.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask checked by eye on zoom crops, no fix needed (claude)."
+  },
+  {
+   "id": "kbdfans-tofu60-keebtalk",
+   "photo": "private/photos/kbdfans-tofu60-keebtalk.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "60",
+    "second-object"
+   ],
+   "covers": "KBDfans Tofu 60 %: GMK Pristine caps, from above on wood, a separate numpad beside it (not part of the board)",
+   "title_sv": "KBDfans Tofu60",
+   "source": "https://www.keebtalk.com/t/post-your-keyboards/743/22",
+   "fetched": "2026-11-01",
+   "private": "No open licence (keebtalk.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "keep-box:0.258,0.4035,1,1"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (keep-box: the separate numpad on the left and the USB plug behind the back edge cut off) and checked by eye on zoom crops (claude)."
+  },
+  {
+   "id": "lofree-flow-windowscentral",
+   "photo": "private/photos/lofree-flow-windowscentral.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "75",
+    "low-profile"
+   ],
+   "covers": "Lofree Flow: white low-profile 84-key board, from above on a red and blue background",
+   "title_sv": "Lofree Flow",
+   "source": "https://www.windowscentral.com/accessories/keyboards/lofree-flow-review",
+   "fetched": "2026-11-01",
+   "private": "No open licence (windowscentral.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask checked by eye on zoom crops, all four corners and edges; no fix needed beyond the default cable and hole pass (claude)."
+  },
+  {
+   "id": "zsa-moonlander-tomsguide",
+   "photo": "private/photos/zsa-moonlander-tomsguide.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "split",
+    "ortholinear",
+    "thumb-cluster"
+   ],
+   "covers": "ZSA Moonlander Mark I: white split board with thumb clusters and palm rests, backlit, nearly from above",
+   "title_sv": "ZSA Moonlander",
+   "source": "https://www.tomsguide.com/computing/peripherals/zsa-moonlander-review-the-most-customizable-keyboard-ive-ever-used",
+   "fetched": "2026-11-01",
+   "private": "No open licence (tomsguide.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.4404,0.4630,0.4414,0.4685,0.4430,0.4824,0.4440,0.4843,0.4440,0.4880,0.4451,0.4898,0.4451,0.4935,0.4461,0.4963,0.4461,0.5019,0.4471,0.5046,0.4497,0.5222,0.4539,0.5417,0.4539,0.5463,0.4560,0.5565,0.4570,0.5713,0.4576,0.5722,0.4570,0.5833,0.4539,0.5935,0.4508,0.5981,0.4393,0.6213,0.4313,0.6356,0.4266,0.6403,0.4188,0.6431,0.4182,0.6421,0.4156,0.6421,0.4094,0.6366,0.3917,0.6162,0.3901,0.6134,0.3682,0.5894,0.3667,0.5866,0.3542,0.5736,0.3492,0.5667,0.3474,0.5597,0.3443,0.5579,0.3370,0.5477,0.3341,0.5519,0.3346,0.5602,0.3357,0.5639,0.3357,0.5759,0.3367,0.5833,0.3367,0.5926,0.3357,0.5972,0.3357,0.6074,0.3346,0.6120,0.3346,0.6194,0.3336,0.6250,0.3336,0.6324,0.3326,0.6380,0.3326,0.6463,0.3320,0.6472,0.3320,0.6630,0.3315,0.6639,0.3310,0.6898,0.3305,0.6907,0.3305,0.7157,0.3310,0.7167,0.3310,0.7231,0.3305,0.7241,0.3310,0.7269,0.3305,0.7287,0.3310,0.7296,0.3326,0.7833,0.3336,0.7898,0.3346,0.8083,0.3367,0.8231,0.3362,0.8241,0.3367,0.8259,0.3362,0.8315,0.3346,0.8361,0.3336,0.8435,0.3279,0.8620,0.3182,0.8792,0.3104,0.8884,0.3057,0.8921,0.2979,0.8958,0.2901,0.8968,0.2896,0.8977,0.2781,0.8968,0.2703,0.8940,0.2656,0.8903,0.2641,0.8903,0.2568,0.8838,0.2474,0.8727,0.2430,0.8657,0.2362,0.8519,0.2305,0.8352,0.2299,0.8306,0.2263,0.8194,0.2263,0.8167,0.2242,0.8111,0.2221,0.8000,0.2195,0.7917,0.2195,0.7889,0.2185,0.7870,0.2174,0.7787,0.2164,0.7769,0.2128,0.7602,0.2117,0.7509,0.2107,0.7491,0.2107,0.7454,0.2076,0.7324,0.2070,0.7241,0.2039,0.7102,0.2029,0.6981,0.2018,0.6954,0.1997,0.6806,0.1987,0.6657,0.1961,0.6509,0.1961,0.6444,0.1951,0.6398,0.1951,0.6315,0.1930,0.6167,0.1930,0.6102,0.1924,0.6093,0.1919,0.5954,0.1914,0.5944,0.1914,0.5880,0.1924,0.5806,0.1958,0.5782,0.1971,0.5759,0.1971,0.5731,0.1961,0.5685,0.1961,0.5519,0.1951,0.5463,0.1951,0.5315,0.1940,0.5241,0.1940,0.5065,0.1930,0.4972,0.1930,0.4787,0.1919,0.4713,0.1914,0.4435,0.1909,0.4426,0.1909,0.4324,0.1904,0.4315,0.1904,0.4120,0.1898,0.4111,0.1893,0.3963,0.1888,0.3954,0.1883,0.3741,0.1872,0.3685,0.1872,0.3519,0.1867,0.3509,0.1867,0.3407,0.1862,0.3398,0.1852,0.3037,0.1826,0.2861,0.1826,0.2731,0.1836,0.2657,0.1841,0.2528,0.1852,0.2491,0.1896,0.2412,0.1922,0.2384,0.1974,0.2356,0.2229,0.2292,0.2260,0.2273,0.2276,0.2245,0.2432,0.2218,0.2437,0.2208,0.2484,0.2227,0.2552,0.2199,0.2589,0.2199,0.2687,0.2162,0.2760,0.2153,0.2766,0.2144,0.2896,0.2116,0.2901,0.2106,0.2938,0.2106,0.2974,0.2088,0.3010,0.2088,0.3047,0.2069,0.3115,0.2060,0.3146,0.2042,0.3245,0.2023,0.3354,0.1986,0.3359,0.2005,0.3365,0.1995,0.3411,0.1995,0.3417,0.1986,0.3464,0.1986,0.3469,0.1977,0.3516,0.1977,0.3521,0.1968,0.3568,0.1968,0.3573,0.1958,0.3620,0.1958,0.3625,0.1949,0.3672,0.1949,0.3677,0.1940,0.3724,0.1940,0.3729,0.1931,0.3776,0.1931,0.3781,0.1921,0.3828,0.1921,0.3833,0.1912,0.3953,0.1894,0.3992,0.1944,0.3997,0.1981,0.4039,0.2065,0.4060,0.2120,0.4091,0.2250,0.4096,0.2426,0.4086,0.2444,0.4086,0.2472,0.4102,0.2611,0.4102,0.2778,0.4117,0.2852,0.4117,0.3037,0.4138,0.3222,0.4138,0.3370,0.4148,0.3417,0.4148,0.3491,0.4159,0.3537,0.4169,0.3806,0.4174,0.3833,0.4193,0.3856,0.4221,0.3806,0.4326,0.4259,0.4352,0.4343,0.4352,0.4380,0.4362,0.4398,0.4362,0.4426,0.4383,0.4500,0.4393,0.4593,0.4404,0.4630,0.6190,0.4630,0.6227,0.4389,0.6247,0.4306,0.6247,0.4259,0.6294,0.4065,0.6312,0.4032,0.6331,0.4028,0.6388,0.3759,0.6430,0.3741,0.6440,0.3241,0.6445,0.3231,0.6451,0.3046,0.6461,0.2954,0.6461,0.2759,0.6471,0.2667,0.6471,0.2509,0.6482,0.2472,0.6482,0.2380,0.6487,0.2370,0.6487,0.2352,0.6477,0.2333,0.6477,0.2296,0.6503,0.2093,0.6510,0.2060,0.6542,0.2060,0.6549,0.2046,0.6549,0.2000,0.6560,0.1981,0.6586,0.1843,0.6620,0.1782,0.6661,0.1745,0.6896,0.1773,0.6901,0.1782,0.6964,0.1782,0.7010,0.1801,0.7021,0.1792,0.7031,0.1801,0.7120,0.1801,0.7125,0.1810,0.7151,0.1810,0.7167,0.1829,0.7245,0.1838,0.7312,0.1866,0.7396,0.1875,0.7401,0.1884,0.7438,0.1884,0.7443,0.1894,0.7479,0.1894,0.7526,0.1912,0.7573,0.1912,0.7578,0.1921,0.7745,0.1949,0.7750,0.1958,0.7792,0.1958,0.7797,0.1968,0.7875,0.1977,0.7880,0.1986,0.7932,0.1986,0.7974,0.2005,0.8052,0.2014,0.8057,0.2023,0.8286,0.2060,0.8292,0.2069,0.8323,0.2069,0.8401,0.2097,0.8578,0.2125,0.8625,0.2144,0.8667,0.2181,0.8706,0.2259,0.8727,0.2343,0.8727,0.2389,0.8737,0.2454,0.8737,0.2657,0.8727,0.2685,0.8727,0.2722,0.8716,0.2769,0.8716,0.2889,0.8711,0.2898,0.8711,0.3009,0.8706,0.3019,0.8711,0.3028,0.8711,0.3176,0.8706,0.3185,0.8695,0.3472,0.8690,0.3481,0.8690,0.3870,0.8680,0.3963,0.8680,0.4287,0.8674,0.4296,0.8669,0.4611,0.8664,0.4620,0.8669,0.4676,0.8659,0.4741,0.8659,0.5046,0.8654,0.5056,0.8654,0.5185,0.8648,0.5194,0.8654,0.5287,0.8648,0.5296,0.8643,0.5472,0.8633,0.5519,0.8651,0.5560,0.8682,0.5579,0.8701,0.5611,0.8706,0.5657,0.8701,0.5667,0.8690,0.6009,0.8680,0.6056,0.8680,0.6176,0.8669,0.6222,0.8669,0.6306,0.8659,0.6352,0.8648,0.6491,0.8638,0.6528,0.8638,0.6583,0.8622,0.6676,0.8612,0.6824,0.8602,0.6861,0.8591,0.6954,0.8581,0.6981,0.8570,0.7111,0.8555,0.7167,0.8544,0.7278,0.8513,0.7426,0.8513,0.7454,0.8471,0.7620,0.8456,0.7731,0.8424,0.7852,0.8424,0.7880,0.8398,0.7963,0.8383,0.8065,0.8305,0.8315,0.8214,0.8505,0.8078,0.8681,0.7953,0.8782,0.7849,0.8819,0.7745,0.8819,0.7635,0.8782,0.7536,0.8699,0.7490,0.8644,0.7451,0.8583,0.7388,0.8435,0.7362,0.8352,0.7362,0.8333,0.7352,0.8315,0.7352,0.8296,0.7341,0.8278,0.7341,0.8259,0.7331,0.8241,0.7331,0.8213,0.7320,0.8176,0.7320,0.7991,0.7331,0.7935,0.7341,0.7574,0.7346,0.7565,0.7352,0.7417,0.7362,0.7352,0.7362,0.6991,0.7357,0.6981,0.7357,0.6870,0.7352,0.6861,0.7352,0.6685,0.7341,0.6611,0.7341,0.6500,0.7331,0.6426,0.7320,0.6176,0.7310,0.6130,0.7310,0.6074,0.7294,0.5963,0.7294,0.5898,0.7284,0.5843,0.7284,0.5611,0.7294,0.5546,0.7294,0.5454,0.7305,0.5417,0.7305,0.5333,0.7297,0.5319,0.7286,0.5319,0.7271,0.5356,0.7250,0.5366,0.7224,0.5421,0.7167,0.5486,0.7120,0.5588,0.6990,0.5745,0.6708,0.6051,0.6521,0.6282,0.6490,0.6310,0.6432,0.6338,0.6359,0.6319,0.6307,0.6264,0.6234,0.6125,0.6193,0.6069,0.6081,0.5870,0.6049,0.5796,0.6044,0.5685,0.6039,0.5676,0.6039,0.5509,0.6070,0.5343,0.6070,0.5315,0.6081,0.5287,0.6081,0.5250,0.6091,0.5222,0.6091,0.5185,0.6102,0.5157,0.6102,0.5130,0.6112,0.5111,0.6128,0.4981,0.6138,0.4944,0.6138,0.4907,0.6159,0.4815,0.6159,0.4778,0.6169,0.4750,0.6169,0.4722,0.6190,0.4639,0.6190,0.4630"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon traced from the teacher: the USB-C and TRRS plugs at both halves' backs, the folded tenting legs at the back outer corners and the legs' knurled feet at the thumb modules cut (cable and legs, not the case); the two halves joined by a zero-width bridge on row 500 px, whose one-pixel line the ignore box takes out (a strip of desk, unscored); wings (palm rests, part of the case) kept) and checked by eye on zoom crops (claude).",
+   "ignore": [
+    [
+     0.4419,
+     0.4602,
+     0.6174,
+     0.4657
+    ]
+   ]
+  },
+  {
+   "id": "zsa-voyager-pcgamer",
+   "photo": "private/photos/zsa-voyager-pcgamer.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "split",
+    "low-profile",
+    "thumb-cluster"
+   ],
+   "covers": "ZSA Voyager: black low-profile split board, angled on a dark mousepad (low contrast)",
+   "title_sv": "ZSA Voyager",
+   "source": "https://www.pcgamer.com/hardware/gaming-keyboards/zsa-voyager-navigator-review",
+   "fetched": "2026-11-01",
+   "private": "No open licence (pcgamer.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.5268,0.5185,0.5276,0.6042,0.5224,0.6042,0.5219,0.6051,0.5130,0.6042,0.5078,0.6005,0.4724,0.6023,0.4708,0.6014,0.4674,0.5954,0.4628,0.5824,0.4583,0.5745,0.4542,0.5727,0.4536,0.5736,0.4443,0.5736,0.4437,0.5745,0.4396,0.5745,0.4354,0.5764,0.4193,0.5782,0.4161,0.5764,0.4148,0.5741,0.4091,0.5556,0.4013,0.5343,0.3990,0.5301,0.3958,0.5273,0.3818,0.5282,0.3812,0.5292,0.3698,0.5310,0.3693,0.5319,0.3641,0.5319,0.3589,0.5338,0.3536,0.5338,0.3531,0.5347,0.3292,0.5384,0.3234,0.5421,0.3042,0.5634,0.2854,0.5819,0.2823,0.5866,0.2661,0.6014,0.2638,0.6056,0.2628,0.6093,0.2628,0.6130,0.2654,0.6213,0.2654,0.6241,0.2604,0.6329,0.2406,0.6542,0.2349,0.6616,0.2224,0.6736,0.2141,0.6838,0.2042,0.6931,0.1786,0.7227,0.1729,0.7273,0.1625,0.7384,0.1594,0.7403,0.1578,0.7431,0.1526,0.7412,0.1503,0.7352,0.1503,0.7324,0.1471,0.7185,0.1435,0.7074,0.1424,0.7000,0.1414,0.6981,0.1414,0.6963,0.1383,0.6861,0.1346,0.6685,0.1315,0.6583,0.1315,0.6565,0.1305,0.6546,0.1294,0.6481,0.1227,0.6222,0.1169,0.5963,0.1159,0.5944,0.1133,0.5815,0.1102,0.5713,0.1102,0.5685,0.1091,0.5667,0.1091,0.5648,0.1023,0.5398,0.1013,0.5324,0.0982,0.5231,0.0966,0.5148,0.0956,0.5130,0.0924,0.4972,0.0904,0.4907,0.0893,0.4824,0.0857,0.4713,0.0846,0.4648,0.0836,0.4630,0.0826,0.4556,0.0799,0.4472,0.0789,0.4398,0.0779,0.4380,0.0779,0.4352,0.0768,0.4333,0.0768,0.4315,0.0742,0.4231,0.0721,0.4111,0.0732,0.4093,0.0732,0.4074,0.0750,0.4051,0.0870,0.3940,0.1047,0.3745,0.1167,0.3634,0.1187,0.3625,0.1214,0.3588,0.1318,0.3514,0.1484,0.3356,0.1570,0.3231,0.1604,0.3125,0.1620,0.3144,0.1656,0.3144,0.1667,0.3125,0.1693,0.3116,0.1703,0.3097,0.1714,0.3097,0.1807,0.3014,0.1865,0.2949,0.1979,0.2931,0.2042,0.2894,0.2044,0.2778,0.2073,0.2690,0.2234,0.2542,0.2245,0.2542,0.2271,0.2505,0.2354,0.2431,0.2411,0.2356,0.2427,0.2347,0.2479,0.2356,0.2495,0.2338,0.2521,0.2329,0.2526,0.2338,0.2552,0.2338,0.2589,0.2421,0.2630,0.2421,0.2656,0.2384,0.2833,0.2227,0.2901,0.2134,0.2943,0.2144,0.2984,0.2199,0.3010,0.2171,0.3057,0.2153,0.3099,0.2106,0.3109,0.2106,0.3203,0.2023,0.3318,0.1912,0.3370,0.1838,0.3448,0.1903,0.3484,0.1903,0.3534,0.1963,0.3549,0.2019,0.3659,0.2296,0.3669,0.2306,0.3727,0.2444,0.3727,0.2463,0.3805,0.2639,0.3836,0.2731,0.3857,0.2769,0.3961,0.3037,0.3971,0.3046,0.3982,0.3083,0.4003,0.3120,0.4034,0.3213,0.4060,0.3259,0.4206,0.3639,0.4216,0.3648,0.4242,0.3722,0.4263,0.3759,0.4352,0.4000,0.4362,0.4009,0.4372,0.4046,0.4396,0.4088,0.4422,0.4106,0.4490,0.4106,0.4536,0.4088,0.4583,0.4088,0.4604,0.4106,0.4711,0.4352,0.4716,0.4380,0.4755,0.4440,0.4781,0.4449,0.4786,0.4440,0.4870,0.4431,0.4875,0.4421,0.5000,0.4412,0.5078,0.4384,0.5172,0.4384,0.5224,0.4421,0.5263,0.4481,0.5268,0.5185,0.5315,0.5185,0.5315,0.4926,0.5310,0.4917,0.5310,0.4454,0.5305,0.4444,0.5305,0.4398,0.5323,0.4366,0.5359,0.4338,0.5427,0.4329,0.5464,0.4310,0.5766,0.4301,0.5789,0.4278,0.5826,0.4120,0.5846,0.4065,0.5846,0.4037,0.5880,0.3949,0.5917,0.3912,0.5943,0.3903,0.6042,0.3903,0.6081,0.3880,0.6102,0.3824,0.6159,0.3583,0.6201,0.3454,0.6211,0.3389,0.6289,0.3130,0.6326,0.2954,0.6336,0.2935,0.6383,0.2741,0.6393,0.2722,0.6393,0.2694,0.6404,0.2676,0.6404,0.2657,0.6414,0.2639,0.6461,0.2454,0.6471,0.2435,0.6471,0.2407,0.6529,0.2222,0.6549,0.2120,0.6591,0.1991,0.6638,0.1787,0.6690,0.1620,0.6714,0.1579,0.6734,0.1560,0.6781,0.1560,0.6823,0.1505,0.6859,0.1486,0.6937,0.1569,0.7094,0.1653,0.7120,0.1681,0.7156,0.1699,0.7208,0.1755,0.7245,0.1773,0.7286,0.1681,0.7333,0.1681,0.7354,0.1718,0.7401,0.1764,0.7448,0.1782,0.7479,0.1810,0.7495,0.1810,0.7594,0.1875,0.7646,0.1819,0.7729,0.1829,0.7755,0.1810,0.7802,0.1801,0.7865,0.1884,0.7891,0.1894,0.8026,0.1995,0.8042,0.1995,0.8057,0.2014,0.8130,0.2051,0.8174,0.2120,0.8180,0.2157,0.8219,0.2218,0.8271,0.2245,0.8609,0.2505,0.8625,0.2514,0.8667,0.2505,0.8750,0.2569,0.8849,0.2625,0.8862,0.2667,0.8891,0.2718,0.9375,0.3088,0.9432,0.3144,0.9461,0.3204,0.9461,0.3269,0.9451,0.3352,0.9440,0.3407,0.9409,0.3500,0.9404,0.3574,0.9393,0.3620,0.9393,0.3685,0.9383,0.3731,0.9388,0.3889,0.9362,0.3991,0.9367,0.4037,0.9357,0.4074,0.9357,0.4102,0.9326,0.4194,0.9326,0.4241,0.9315,0.4306,0.9315,0.4454,0.9310,0.4463,0.9315,0.4472,0.9315,0.4546,0.9289,0.4648,0.9279,0.4787,0.9247,0.4880,0.9247,0.4972,0.9237,0.5028,0.9237,0.5176,0.9227,0.5231,0.9227,0.5287,0.9216,0.5333,0.9190,0.5380,0.9185,0.5407,0.9180,0.5713,0.9159,0.5880,0.9133,0.5991,0.9128,0.6074,0.9117,0.6111,0.9102,0.6352,0.9091,0.6407,0.9057,0.6458,0.8995,0.6449,0.8974,0.6421,0.8948,0.6412,0.8880,0.6347,0.8833,0.6319,0.8781,0.6264,0.8755,0.6255,0.8734,0.6227,0.8661,0.6181,0.8620,0.6134,0.8490,0.6042,0.8323,0.5894,0.8224,0.5829,0.8052,0.5681,0.8005,0.5653,0.7964,0.5616,0.7940,0.5565,0.7945,0.5509,0.7956,0.5481,0.7956,0.5435,0.7932,0.5384,0.7698,0.5208,0.7583,0.5106,0.7495,0.5051,0.7438,0.5005,0.7427,0.4986,0.7297,0.4903,0.6818,0.4912,0.6813,0.4921,0.6661,0.4921,0.6656,0.4931,0.6630,0.4931,0.6609,0.4949,0.6581,0.5009,0.6549,0.5139,0.6544,0.5204,0.6503,0.5343,0.6482,0.5370,0.6471,0.5426,0.6453,0.5458,0.6422,0.5486,0.6125,0.5486,0.6120,0.5477,0.6083,0.5486,0.6070,0.5500,0.6044,0.5583,0.6003,0.5778,0.5979,0.5819,0.5958,0.5838,0.5885,0.5847,0.5880,0.5856,0.5698,0.5856,0.5693,0.5866,0.5437,0.5866,0.5375,0.5838,0.5352,0.5870,0.5352,0.5926,0.5328,0.5995,0.5326,0.5880,0.5320,0.5870,0.5320,0.5407,0.5315,0.5398,0.5315,0.5185"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon traced from the teacher: the USB-C plug and cable at the left half's back left, the link cable and its plug along the left half's number row, and the plug at the right half's back cut; the narrow gap of desk between the halves' inner thumb keys (x 1010-1022 px) cut so the halves are apart, joined by a zero-width bridge on row 560 px that the ignore box takes out) and checked by eye on zoom crops (claude).",
+   "ignore": [
+    [
+     0.5284,
+     0.5157,
+     0.5299,
+     0.5213
+    ]
+   ]
+  },
+  {
+   "id": "lily58-pro-fisenko",
+   "photo": "private/photos/lily58-pro-fisenko.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [
+    "split",
+    "thumb-cluster"
+   ],
+   "covers": "Lily58 Pro: both halves built, angled on a busy blueprint mat",
+   "title_sv": "Lily58 Pro",
+   "source": "https://fisenko-net.pages.dev/posts/build-lily58-pro",
+   "fetched": "2026-11-01",
+   "private": "No open licence (fisenko.net (personal blog)): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.3992,0.5828,0.3992,0.5828,0.3969,0.5839,0.3828,0.5828,0.3695,0.5776,0.3594,0.5776,0.3586,0.5786,0.3461,0.5776,0.3414,0.5797,0.3359,0.5797,0.3258,0.5839,0.3211,0.5839,0.3172,0.5859,0.2820,0.5953,0.2734,0.5995,0.2664,0.6005,0.2602,0.6036,0.2562,0.6036,0.2406,0.6099,0.2336,0.6109,0.2234,0.6161,0.2156,0.6172,0.2047,0.6214,0.1996,0.6156,0.1996,0.6125,0.1973,0.6062,0.1973,0.6000,0.1934,0.5958,0.1902,0.5844,0.1875,0.5818,0.1867,0.5828,0.1820,0.5828,0.1773,0.5849,0.1641,0.5870,0.1492,0.5932,0.1359,0.5964,0.1266,0.6005,0.1125,0.6036,0.0969,0.6099,0.0930,0.6099,0.0789,0.6151,0.0742,0.6151,0.0707,0.6104,0.0699,0.5958,0.0688,0.5911,0.0648,0.5901,0.0586,0.5922,0.0566,0.5896,0.0535,0.5719,0.0535,0.5615,0.0520,0.5521,0.0527,0.5500,0.0520,0.5396,0.0535,0.5333,0.0535,0.5271,0.0551,0.5229,0.0551,0.5135,0.0535,0.5094,0.0535,0.5021,0.0527,0.5010,0.0527,0.4896,0.0551,0.4771,0.0590,0.4698,0.0590,0.4604,0.0559,0.4437,0.0559,0.4292,0.0566,0.4281,0.0559,0.4229,0.0582,0.4167,0.0582,0.4135,0.0551,0.4010,0.0543,0.3885,0.0527,0.3812,0.0527,0.3740,0.0543,0.3646,0.0602,0.3589,0.0641,0.3578,0.0664,0.3557,0.0719,0.3557,0.0727,0.3547,0.0852,0.3547,0.0938,0.3599,0.0992,0.3609,0.1016,0.3630,0.1027,0.3615,0.1020,0.3521,0.1062,0.3443,0.1141,0.3401,0.1180,0.3401,0.1234,0.3380,0.1344,0.3380,0.1453,0.3453,0.1477,0.3484,0.1523,0.3495,0.1520,0.3250,0.1547,0.3203,0.1648,0.3161,0.1742,0.3151,0.1750,0.3141,0.1820,0.3151,0.2000,0.3307,0.1996,0.3083,0.2016,0.3047,0.2109,0.3005,0.2273,0.2984,0.2375,0.3068,0.2418,0.3146,0.2437,0.3151,0.2449,0.3125,0.2449,0.3010,0.2469,0.2974,0.2516,0.2943,0.2578,0.2922,0.2703,0.2901,0.2805,0.2974,0.2879,0.3083,0.2895,0.3156,0.2887,0.3250,0.2906,0.3297,0.2910,0.3271,0.2934,0.3260,0.2910,0.3198,0.2910,0.3146,0.2918,0.3135,0.2910,0.2979,0.2918,0.2938,0.2938,0.2891,0.2992,0.2859,0.3180,0.2818,0.3227,0.2849,0.3297,0.2953,0.3328,0.2974,0.3352,0.2953,0.3445,0.2932,0.3484,0.2911,0.3609,0.2901,0.3680,0.2880,0.3930,0.2870,0.3937,0.2859,0.3949,0.2885,0.3949,0.2927,0.3965,0.2958,0.3980,0.3094,0.4004,0.3167,0.4035,0.3354,0.4090,0.3552,0.4113,0.3708,0.4129,0.3740,0.4137,0.3802,0.4160,0.3875,0.4168,0.3969,0.4230,0.4281,0.4246,0.4385,0.4246,0.4479,0.4254,0.4490,0.4246,0.4854,0.4223,0.4958,0.4215,0.5062,0.4184,0.5177,0.4152,0.5396,0.4129,0.5448,0.4129,0.5479,0.4105,0.5552,0.4082,0.5615,0.4059,0.5646,0.4066,0.5677,0.4020,0.5792,0.3992,0.5828,0.5613,0.5833,0.5598,0.5760,0.5598,0.5677,0.5582,0.5625,0.5582,0.5563,0.5566,0.5500,0.5566,0.5323,0.5590,0.5177,0.5590,0.5094,0.5605,0.5042,0.5629,0.4844,0.5668,0.4688,0.5699,0.4604,0.5707,0.4542,0.5762,0.4437,0.5762,0.4375,0.5746,0.4344,0.5746,0.4302,0.5777,0.4219,0.5785,0.4167,0.5840,0.4042,0.5902,0.3833,0.5957,0.3719,0.5980,0.3625,0.6105,0.3292,0.6113,0.3240,0.6133,0.3214,0.6312,0.3286,0.6398,0.3307,0.6430,0.3328,0.6523,0.3349,0.6562,0.3370,0.6578,0.3349,0.6664,0.3391,0.6715,0.3438,0.6734,0.3526,0.6805,0.3432,0.6859,0.3380,0.6891,0.3370,0.6945,0.3380,0.7094,0.3443,0.7145,0.3490,0.7176,0.3583,0.7176,0.3635,0.7184,0.3646,0.7160,0.3708,0.7164,0.3776,0.7176,0.3771,0.7191,0.3698,0.7215,0.3688,0.7230,0.3625,0.7289,0.3547,0.7359,0.3495,0.7461,0.3516,0.7625,0.3599,0.7645,0.3635,0.7652,0.3771,0.7672,0.3807,0.7742,0.3724,0.7836,0.3651,0.7883,0.3651,0.7945,0.3672,0.8078,0.3734,0.8121,0.3781,0.8129,0.3802,0.8129,0.3937,0.8121,0.3948,0.8121,0.4000,0.8105,0.4031,0.8109,0.4047,0.8125,0.4016,0.8156,0.4016,0.8180,0.3974,0.8219,0.3943,0.8297,0.3891,0.8336,0.3891,0.8344,0.3880,0.8469,0.3922,0.8586,0.3984,0.8613,0.4021,0.8613,0.4135,0.8590,0.4240,0.8590,0.4313,0.8609,0.4328,0.8750,0.4234,0.8797,0.4214,0.8852,0.4214,0.9039,0.4286,0.9086,0.4318,0.9109,0.4349,0.9121,0.4375,0.9121,0.4448,0.9105,0.4500,0.9105,0.4552,0.9125,0.4578,0.9203,0.4516,0.9289,0.4495,0.9320,0.4474,0.9367,0.4474,0.9555,0.4547,0.9629,0.4604,0.9637,0.4625,0.9629,0.4802,0.9598,0.4969,0.9582,0.5000,0.9559,0.5125,0.9535,0.5188,0.9535,0.5240,0.9543,0.5250,0.9535,0.5260,0.9535,0.5354,0.9473,0.5687,0.9457,0.5729,0.9457,0.5823,0.9465,0.5833,0.9465,0.5990,0.9457,0.6000,0.9457,0.6146,0.9465,0.6156,0.9457,0.6188,0.9488,0.6240,0.9488,0.6312,0.9504,0.6385,0.9484,0.6432,0.9445,0.6432,0.9426,0.6458,0.9410,0.6646,0.9363,0.6896,0.9324,0.7042,0.9289,0.7068,0.9250,0.7036,0.9211,0.7047,0.9215,0.7135,0.9207,0.7177,0.9133,0.7276,0.9102,0.7276,0.9047,0.7245,0.9000,0.7234,0.8898,0.7172,0.8648,0.7057,0.8531,0.6984,0.8469,0.6964,0.8273,0.6849,0.8102,0.6776,0.7891,0.6661,0.7867,0.6661,0.7840,0.6687,0.7832,0.6760,0.7785,0.6865,0.7770,0.6969,0.7738,0.7021,0.7730,0.7063,0.7711,0.7078,0.7672,0.7078,0.7570,0.7016,0.7406,0.6943,0.7312,0.6880,0.7102,0.6786,0.6984,0.6714,0.6742,0.6599,0.6625,0.6526,0.6430,0.6443,0.6250,0.6328,0.6219,0.6328,0.6156,0.6297,0.6062,0.6297,0.6055,0.6307,0.5891,0.6328,0.5844,0.6349,0.5711,0.6349,0.5676,0.6312,0.5660,0.6177,0.5637,0.6104,0.5637,0.6000,0.5621,0.5927,0.5621,0.5854,0.5613,0.5833"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon traced from the teacher (its default cable drop removes the coiled cable): the TRRS and USB-C plugs behind the left half's controller and the USB-C plug at the right half's back left cut; the halves joined by a zero-width bridge on row 560 px that the ignore box takes out) and checked by eye on zoom crops (claude).",
+   "ignore": [
+    [
+     0.4016,
+     0.5797,
+     0.559,
+     0.5865
+    ]
+   ]
+  },
+  {
+   "id": "wobkey-crush80-tomshardware",
+   "photo": "private/photos/wobkey-crush80-tomshardware.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "tkl"
+   ],
+   "covers": "Wobkey Crush80 Reboot Pro: 80 % with an F13 key, from above",
+   "title_sv": "Wobkey Crush80",
+   "source": "https://www.tomshardware.com/peripherals/mechanical-keyboards/wobkey-crush-80-reboot-pro-review",
+   "fetched": "2026-11-01",
+   "private": "No open licence (tomshardware.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask checked by eye on zoom crops, all four corners and edges; no fix needed beyond the default cable and hole pass (claude)."
+  },
+  {
+   "id": "apple-m0110a-keebtalk",
+   "photo": "private/photos/apple-m0110a-keebtalk.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "apple",
+    "vintage",
+    "japanese",
+    "kana"
+   ],
+   "covers": "Apple Macintosh Plus keyboard M0110A J: the Japanese-market M0110A with kana legends and keypad, from above on black",
+   "title_sv": "Apple M0110A (japansk)",
+   "source": "https://www.keebtalk.com/t/experiments-with-the-apple-m0110-keyboard/7129/5",
+   "fetched": "2026-11-01",
+   "private": "No open licence (keebtalk.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.03490,0.27593,0.03542,0.22778,0.03802,0.21759,0.04115,0.21111,0.04323,0.20833,0.04792,0.20463,0.05104,0.20370,0.12760,0.20278,0.67969,0.20185,0.71406,0.20185,0.88802,0.20278,0.94740,0.20370,0.95156,0.20463,0.95521,0.20648,0.95990,0.21111,0.96250,0.21574,0.96458,0.22222,0.96615,0.23148,0.96667,0.23889,0.96667,0.25926,0.96458,0.56574,0.96302,0.75926,0.96250,0.78056,0.96198,0.78796,0.96094,0.79352,0.95885,0.80000,0.95625,0.80463,0.95260,0.80926,0.94844,0.81204,0.94427,0.81296,0.77604,0.81296,0.05312,0.80880,0.05000,0.80787,0.04479,0.80417,0.04036,0.79676,0.03917,0.79176,0.03802,0.78148,0.03698,0.65833,0.03542,0.43333,0.03490,0.32685"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon: the teacher's outline's convex hull plus the front-left rounded corner and bottom edge read by eye at 4x, where the teacher bit out the shadowed front face) and checked by eye on zoom crops (claude)."
+  }
+ ]
 }

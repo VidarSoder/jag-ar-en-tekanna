@@ -1,0 +1,40 @@
+{
+  "id": "keychron-q5-nextrift",
+  "corners": [
+    [
+      0.051,
+      0.2316
+    ],
+    [
+      0.9402,
+      0.232
+    ],
+    [
+      0.9386,
+      0.8173
+    ],
+    [
+      0.054,
+      0.8105
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:keychron-q5-max",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#c8c4bc",
+      "alphaCap": "#8a8780",
+      "alphaLegend": "#f2f2f2",
+      "modifierCap": "#cdc8bd",
+      "accentCap": "#f0cf4a"
+    }
+  },
+  "notes": "Keychron Q5 (the original, without a knob), a 96 % (1800) ANSI layout with Mac legends, 100 keys: the F-row flush from Esc to Del and Home, then End, PgUp, PgDn and a light key over the numpad; the arrows tucked 0.25 u low beside the numpad. catalog:keychron-q5-max is the nearest (the same main block, numpad and arrows; the Max has a gapped F-row and a knob). Size other: 96 % has no name in the vocab (the catalog ref's form is other too). Silver aluminium case with a rim round the keys (framed). Dark grey alphas and numpad digits, light grey modifiers, F5-F8, the nav keys and the numpad's operators, yellow Esc and Enter; white legends on both greys. The caps look OSA-like: oem is the nearest name. MX build from the catalog, not seen. Straight top view on a wave-print mat; the photo has black bars at top and bottom.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude); corners from the checked mask's edges (lines fitted to the case's sides), on the top face"
+}

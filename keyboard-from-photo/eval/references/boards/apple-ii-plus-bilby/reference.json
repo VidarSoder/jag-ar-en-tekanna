@@ -1,0 +1,973 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "apple-ii-plus-bilby",
+  "name": "Apple II Plus (1979)",
+  "form": {
+   "size": "other",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard",
+   "integration": "computer",
+   "blocks": [
+    "alpha",
+    "number-row",
+    "system"
+   ],
+   "keyCount": 52
+  },
+  "layout": {
+   "standard": "other",
+   "enter": "other",
+   "leftShift": "other",
+   "rightShift": "other",
+   "backspace": "none",
+   "bottomRow": "other",
+   "functionRow": "none",
+   "arrows": "in-row",
+   "navCluster": "none",
+   "numpad": "none",
+   "pitchMm": {
+    "x": 18.8,
+    "y": 18.8
+   }
+  },
+  "keys": [
+   {
+    "x": 0.56,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "1",
+     "shift": "!",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 1.56,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "2",
+     "shift": "\"",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 2.56,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "3",
+     "shift": "#",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 3.56,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "4",
+     "shift": "$",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 4.56,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "5",
+     "shift": "%",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 5.56,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "6",
+     "shift": "&",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 6.56,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "7",
+     "shift": "'",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 7.56,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "8",
+     "shift": "(",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 8.56,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "9",
+     "shift": ")",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 9.56,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "Ø",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.56,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": ":",
+     "shift": "*",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.56,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "-",
+     "shift": "=",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.56,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "RESET",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 0.04,
+    "y": 1.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "ESC",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.04,
+    "y": 1.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Q"
+    }
+   },
+   {
+    "x": 2.04,
+    "y": 1.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "W"
+    }
+   },
+   {
+    "x": 3.04,
+    "y": 1.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "E"
+    }
+   },
+   {
+    "x": 4.04,
+    "y": 1.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "R"
+    }
+   },
+   {
+    "x": 5.04,
+    "y": 1.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "T"
+    }
+   },
+   {
+    "x": 6.04,
+    "y": 1.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Y"
+    }
+   },
+   {
+    "x": 7.04,
+    "y": 1.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "U"
+    }
+   },
+   {
+    "x": 8.04,
+    "y": 1.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "I"
+    }
+   },
+   {
+    "x": 9.04,
+    "y": 1.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "O"
+    }
+   },
+   {
+    "x": 10.04,
+    "y": 1.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "P",
+     "shift": "@",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.04,
+    "y": 1.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "REPT",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 12.04,
+    "y": 1.04,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "RETURN",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 0.25,
+    "y": 2.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "CTRL",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.25,
+    "y": 2.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "A"
+    }
+   },
+   {
+    "x": 2.25,
+    "y": 2.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "S"
+    }
+   },
+   {
+    "x": 3.25,
+    "y": 2.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "D"
+    }
+   },
+   {
+    "x": 4.25,
+    "y": 2.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "F"
+    }
+   },
+   {
+    "x": 5.25,
+    "y": 2.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "G",
+     "shift": "BELL",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 6.25,
+    "y": 2.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "H"
+    }
+   },
+   {
+    "x": 7.25,
+    "y": 2.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "J"
+    }
+   },
+   {
+    "x": 8.25,
+    "y": 2.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "K"
+    }
+   },
+   {
+    "x": 9.25,
+    "y": 2.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "L"
+    }
+   },
+   {
+    "x": 10.25,
+    "y": 2.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": ";",
+     "shift": "+",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 2.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "←"
+    }
+   },
+   {
+    "x": 12.25,
+    "y": 2.14,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "→"
+    }
+   },
+   {
+    "x": 0.23,
+    "y": 3.26,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "SHIFT",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.73,
+    "y": 3.26,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Z"
+    }
+   },
+   {
+    "x": 2.73,
+    "y": 3.26,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "X"
+    }
+   },
+   {
+    "x": 3.73,
+    "y": 3.26,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "C"
+    }
+   },
+   {
+    "x": 4.73,
+    "y": 3.26,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "V"
+    }
+   },
+   {
+    "x": 5.73,
+    "y": 3.26,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "B"
+    }
+   },
+   {
+    "x": 6.73,
+    "y": 3.26,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "N",
+     "shift": "^",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 7.73,
+    "y": 3.26,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "M"
+    }
+   },
+   {
+    "x": 8.73,
+    "y": 3.26,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 9.73,
+    "y": 3.26,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.73,
+    "y": 3.26,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.73,
+    "y": 3.26,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "SHIFT",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 2.67,
+    "y": 4.38,
+    "w": 8.25,
+    "h": 1.0,
+    "profileRow": "R4"
+   }
+  ],
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "none",
+    "method": "unknown",
+    "placement": "centered"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#4f4132",
+     "legend": "#e6dfc8"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "unknown",
+   "resolution": {
+    "step": "form",
+    "build": "mx-plate-pcb",
+    "note": "The II Plus's switches are not visible; tall full-travel caps, drawn with the plate-and-PCB build (assumed)."
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "textured",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "integrates": [
+    "computer",
+    "power-supply"
+   ],
+   "colour": "#cfc6ab",
+   "footprintMm": {
+    "width": 383.5,
+    "depth": 147.1
+   },
+   "bezelMm": {
+    "left": 71.1,
+    "top": 36.1,
+    "right": 58.2,
+    "bottom": 9.9
+   },
+   "keySinkMm": 0.0,
+   "cornerRadiusMm": 12.0,
+   "heightMm": {
+    "front": 20,
+    "back": 58
+   },
+   "decals": [
+    {
+     "kind": "light",
+     "text": "POWER",
+     "atMm": [
+      86.17,
+      28.13
+     ],
+     "sizeMm": [
+      28.54,
+      27.03
+     ]
+    }
+   ]
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/photos/apple-ii-plus-bilby.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Tall sculpted caps; drawn with the builder's OEM-like rows (look only)."
+   },
+   "/layout/pitchMm": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-ii-plus",
+    "note": "Apple's width, 383.5 mm (TIL #105), over the case's width in key units from the fit (20.4 u: the deck's sides on the photo's outer silhouette through the camera fitted to the keys). 18.8 mm, a little under the usual 19.05 mm; the case's rounded, flared sides make the silhouette's width uncertain by about 1 %."
+   },
+   "/case/heightMm": {
+    "source": "inferred",
+    "confidence": 0.35,
+    "by": "claude",
+    "note": "The keyboard deck (the keyed case, keepCase): front 20 mm, the front face's height at the front-left corner read on the photo through the camera's elevation (the bottom silhouette meets the deck's front plane within 2 mm of the floor); back 58 mm at the step, assumed as apple-ii-1977-chm reads the same Apple II shell (15 to 58 mm). The deck's rounded front lip and recessed keyboard opening are not drawn."
+   },
+   "/bodies": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The raised back section (lid and case behind the keyboard) as a keyless body: a rectangle flush with the deck's sides, its front at the step (read by eye where the lid's front edge meets the step) and its back where Apple's depth, 457.2 mm (TIL #105), puts it from the deck's front; layout.json bodies.back.outlinePx is that rectangle projected through the fitted camera onto the body's top. The photo through the camera puts the top's back edge about 55 mm (12 %) further back: the camera's depth is weakly held from this angle, so the sourced depth is used. Heights 83 mm at its front edge to 114.3 mm at the back (Apple's overall height, TIL #105); the front as apple-ii-1977-chm reads the same shell (assumed). The step's sloped face, the vented bevelled sides and the lid's seams are not drawn: each part is a wedge."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."
+   },
+   "/keys": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "52 keys as Apple's own count; the white POWER lamp below the left SHIFT is a light, recorded as a decal, not a key."
+   },
+   "/case/bezelMm": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read off the photo by eye against the key pitch (layout.json describe.bezelMm): the corners' fit is unreliable from this angle."
+   },
+   "/case/footprintMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "The fitted key grid plus the border (layout.json describe.bezelMm); its width matches Apple's."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "Read off the photo by eye (layout.json describe.keySinkMm)."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-10-31: Apple II Plus (1979), beige case, dark brown caps with cream uppercase legends, seen from the front left and well above. The whole computer is in the photo; the keyboard sits in a recessed opening in the front deck. 52 keys in the Apple II's own staggered rows: 1-0 (the zero slashed), *: and =- then RESET; ESC, Q-P (@ over P), REPT and a 1.5 u RETURN; CTRL, A-L (BELL over G), +; and the two arrow keys; SHIFT 1.5 u, Z-M (^ over N), <, >, ? / and SHIFT 1.5 u; a long space bar. The white POWER lamp below the left SHIFT is a light, not a key. Rows and stagger read on a straightened copy of the deck. Frame corners: the keyboard deck surround read by eye; the deck's border then set on the photo's outer silhouette through the fitted camera. The raised back section is a keyless body (layout.json bodies.back): a rectangle flush with the deck at Apple's depth, projected onto its top through the camera.",
+  "bodies": [
+   {
+    "id": "main",
+    "role": "main"
+   },
+   {
+    "id": "back",
+    "role": "other",
+    "shell": {
+     "heightMm": {
+      "front": 83,
+      "back": 114.3
+     },
+     "outline": "polygon",
+     "outlineMm": [
+      [
+       -70.36,
+       -346.13
+      ],
+      [
+       313.14,
+       -346.2
+      ],
+      [
+       313.13,
+       -23.72
+      ],
+      [
+       -70.36,
+       -23.69
+      ]
+     ],
+     "footprintMm": {
+      "width": 383.5,
+      "depth": 322.5
+     }
+    }
+   }
+  ]
+ },
+ "pitchMm": 18.8,
+ "case": {
+  "extentU": [
+   -3.741914893617021,
+   -1.9202127659574468,
+   16.655744680851065,
+   5.906595744680851
+  ],
+  "frontHeightMm": 20,
+  "backHeightMm": 58,
+  "cornerRadiusMm": 12.0,
+  "keySinkMm": 0.0
+ },
+ "legendColour": "#e6dfc8",
+ "legendDrawing": {
+  "0": {
+   "style": "stack"
+  },
+  "1": {
+   "style": "stack"
+  },
+  "2": {
+   "style": "stack"
+  },
+  "3": {
+   "style": "stack"
+  },
+  "4": {
+   "style": "stack"
+  },
+  "5": {
+   "style": "stack"
+  },
+  "6": {
+   "style": "stack"
+  },
+  "7": {
+   "style": "stack"
+  },
+  "8": {
+   "style": "stack"
+  },
+  "9": {
+   "style": "stack"
+  },
+  "10": {
+   "style": "stack"
+  },
+  "11": {
+   "style": "stack"
+  },
+  "12": {
+   "style": "small"
+  },
+  "13": {
+   "style": "small"
+  },
+  "14": {
+   "style": "center"
+  },
+  "15": {
+   "style": "center"
+  },
+  "16": {
+   "style": "center"
+  },
+  "17": {
+   "style": "center"
+  },
+  "18": {
+   "style": "center"
+  },
+  "19": {
+   "style": "center"
+  },
+  "20": {
+   "style": "center"
+  },
+  "21": {
+   "style": "center"
+  },
+  "22": {
+   "style": "center"
+  },
+  "23": {
+   "style": "stack"
+  },
+  "24": {
+   "style": "small"
+  },
+  "25": {
+   "style": "small"
+  },
+  "26": {
+   "style": "small"
+  },
+  "27": {
+   "style": "center"
+  },
+  "28": {
+   "style": "center"
+  },
+  "29": {
+   "style": "center"
+  },
+  "30": {
+   "style": "center"
+  },
+  "31": {
+   "style": "stack"
+  },
+  "32": {
+   "style": "center"
+  },
+  "33": {
+   "style": "center"
+  },
+  "34": {
+   "style": "center"
+  },
+  "35": {
+   "style": "center"
+  },
+  "36": {
+   "style": "stack"
+  },
+  "37": {
+   "style": "center"
+  },
+  "38": {
+   "style": "center"
+  },
+  "39": {
+   "style": "small"
+  },
+  "40": {
+   "style": "center"
+  },
+  "41": {
+   "style": "center"
+  },
+  "42": {
+   "style": "center"
+  },
+  "43": {
+   "style": "center"
+  },
+  "44": {
+   "style": "center"
+  },
+  "45": {
+   "style": "stack"
+  },
+  "46": {
+   "style": "center"
+  },
+  "47": {
+   "style": "stack"
+  },
+  "48": {
+   "style": "stack"
+  },
+  "49": {
+   "style": "stack"
+  },
+  "50": {
+   "style": "small"
+  },
+  "51": {
+   "style": "center"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 70.4,
+ "camera": {
+  "focalPx": 4219.43,
+  "rotvec": [
+   -1.227688,
+   -0.133866,
+   -0.315752
+  ],
+  "translationMm": [
+   -132.295,
+   127.979,
+   974.113
+  ],
+  "k1": 0.10994,
+  "imagePx": [
+   1920,
+   1200
+  ],
+  "positionMm": [
+   -115.8,
+   -881.9,
+   437.8
+  ]
+ }
+}

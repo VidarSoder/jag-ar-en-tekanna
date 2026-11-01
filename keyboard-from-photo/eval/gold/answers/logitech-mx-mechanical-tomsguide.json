@@ -1,0 +1,40 @@
+{
+  "id": "logitech-mx-mechanical-tomsguide",
+  "corners": [
+    [
+      0.0615,
+      0.2574
+    ],
+    [
+      0.9411,
+      0.2537
+    ],
+    [
+      0.9469,
+      0.7278
+    ],
+    [
+      0.0521,
+      0.7259
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:logitech-mx-mechanical",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "low-profile",
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#bfbfbd",
+      "alphaCap": "#787674",
+      "alphaLegend": "#e2e2e0",
+      "modifierCap": "#4f4e4c",
+      "accentCap": null
+    }
+  },
+  "notes": "Logitech MX Mechanical (full size, graphite), US ANSI with Mac and Windows legends on the modifiers (opt|start, cmd|alt), 15 keys in the F-row flush on the number row (Esc, F1-F12 with media icons, two volume keys), three Easy-Switch keys over the nav block, calculator, screenshot, search and lock keys over the numpad; from straight above on wood. Corners: the case has large rounded corners, so each corner is where the straight edges, taken from the mask at five places each, meet; the sides lean out about 13 px toward the front (the camera is a little in front). Build null: the MX Mechanical's low-profile switches (tactile quiet, clicky or linear) are not a vocab build. Low caps stand proud of the flat top: floating. Colours: case is the light grey top plate round the keys (the dark graphite bar at the back with the logi logo is narrower); alpha caps mid grey, modifiers, F-row, nav and numpad edges dark grey; legends light grey.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+}

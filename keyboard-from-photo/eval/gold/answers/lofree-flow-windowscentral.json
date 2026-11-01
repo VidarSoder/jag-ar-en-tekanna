@@ -1,0 +1,40 @@
+{
+  "id": "lofree-flow-windowscentral",
+  "corners": [
+    [
+      0.0932,
+      0.1881
+    ],
+    [
+      0.9327,
+      0.181
+    ],
+    [
+      0.9349,
+      0.7748
+    ],
+    [
+      0.0954,
+      0.7815
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:lofree-flow84",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "low-profile",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d8d8da",
+      "alphaCap": "#eeeeec",
+      "alphaLegend": "#3a3a3c",
+      "modifierCap": "#eeeeec",
+      "accentCap": null
+    }
+  },
+  "notes": "Lofree Flow 84, white, from straight above on a red and blue background: 84 keys, 16 u wide, the F-row flush on the number row, a right column (Home, End, Pgup, Pgdn), US ANSI legends with dual Mac/PC modifier names; the Flow84 in the vocab (catalog:lofree-flow84) key for key. Low-profile caps; the switches are Kailh low-profile ones (catalog/boards.json lofree-flow), which no build in the vocab names (mx-plate-pcb, rubber dome or scissor), so build is null. The caps stand inside a thin aluminium frame: framed. Colours are the plastic's own: the photo's red and blue light tints the white caps and silver-white frame pink and violet; read as white caps (#eeeeec) with dark grey legends, the F-row's icons and Fn in orange (legend colour only, so no accent cap). Corners: tangents of the gold mask's straight sides (corners.py), where the rounded corners' straight edges meet, checked on zoomed crops; from straight above the top face's outline is the case's.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+}

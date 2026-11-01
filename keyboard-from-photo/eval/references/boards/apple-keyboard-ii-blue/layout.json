@@ -1,0 +1,568 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: the Apple Keyboard II (M0487, ADB, 1990), platinum, US, from above and a little in front on a blue cloth (a dim, soft photo). A main block 15 u wide and a numeric keypad 4 u wide about 0.9 u to its right (a plain strip of the case between them); the power key (2 u, blank at this size) on a raised panel behind the board, narrower than it, with the rainbow Apple logo. Main block: a 1.25 u ` ~ key, 1-0, - =, a 1.75 u delete; a 1.75 u tab, the letters, [ ], a 1.25 u backslash; 2 u caps lock and return; 2.5 u shifts; bottom row ctrl 1, option 1.25, the Apple/command key 1.75, a 6 u space bar, esc and four arrows (left, right, down, up), each 1 u. Keypad: clear = / *, 7 8 9 -, 4 5 6 +, 1 2 3 and a 2 u tall enter, a 2 u 0 and the point. Legends in Apple's condensed italic at the lower left, dark grey on platinum caps.",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ],
+  "pad": [
+   15.9,
+   0
+  ],
+  "f": [
+   4.75,
+   -1.7
+  ]
+ },
+ "guess": [
+  49.9,
+  24,
+  85,
+  1.0
+ ],
+ "yScaleRange": 0.12,
+ "perspective": true,
+ "rows": [
+  [
+   "f",
+   0,
+   "Power:2"
+  ],
+  [
+   "main",
+   0,
+   "`:1.25 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Delete:1.75"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.75 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.25"
+  ],
+  [
+   "main",
+   2,
+   "Caps Lock:2 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Return:2"
+  ],
+  [
+   "main",
+   3,
+   "Shift:2.5 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.5"
+  ],
+  [
+   "main",
+   4,
+   "Control:1 | Option:1.25 | Cmd:1.75 | Space:6 | Esc:1 | Left:1 | Right:1 | Down:1 | Up:1"
+  ],
+  [
+   "pad",
+   0,
+   "Clear:1 | Pad =:1 | Pad /:1 | Pad *:1"
+  ],
+  [
+   "pad",
+   1,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1 | Pad +:1"
+  ],
+  [
+   "pad",
+   3,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   4,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "main": "`",
+   "style": "nordic",
+   "shift": "~"
+  },
+  "1": {
+   "main": "1",
+   "style": "nordic",
+   "shift": "!"
+  },
+  "2": {
+   "main": "2",
+   "style": "nordic",
+   "shift": "@"
+  },
+  "3": {
+   "main": "3",
+   "style": "nordic",
+   "shift": "#"
+  },
+  "4": {
+   "main": "4",
+   "style": "nordic",
+   "shift": "$"
+  },
+  "5": {
+   "main": "5",
+   "style": "nordic",
+   "shift": "%"
+  },
+  "6": {
+   "main": "6",
+   "style": "nordic",
+   "shift": "^"
+  },
+  "7": {
+   "main": "7",
+   "style": "nordic",
+   "shift": "&"
+  },
+  "8": {
+   "main": "8",
+   "style": "nordic",
+   "shift": "*"
+  },
+  "9": {
+   "main": "9",
+   "style": "nordic",
+   "shift": "("
+  },
+  "0": {
+   "main": "0",
+   "style": "nordic",
+   "shift": ")"
+  },
+  "-": {
+   "main": "-",
+   "style": "nordic",
+   "shift": "_"
+  },
+  "=": {
+   "main": "=",
+   "style": "nordic",
+   "shift": "+"
+  },
+  "[": {
+   "main": "[",
+   "style": "nordic",
+   "shift": "{"
+  },
+  "]": {
+   "main": "]",
+   "style": "nordic",
+   "shift": "}"
+  },
+  "\\": {
+   "main": "\\",
+   "style": "nordic",
+   "shift": "|"
+  },
+  ";": {
+   "main": ";",
+   "style": "nordic",
+   "shift": ":"
+  },
+  "'": {
+   "main": "'",
+   "style": "nordic",
+   "shift": "\""
+  },
+  ",": {
+   "main": ",",
+   "style": "nordic",
+   "shift": "<"
+  },
+  ".": {
+   "main": ".",
+   "style": "nordic",
+   "shift": ">"
+  },
+  "/": {
+   "main": "/",
+   "style": "nordic",
+   "shift": "?"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "nordic"
+  },
+  "W": {
+   "main": "W",
+   "style": "nordic"
+  },
+  "E": {
+   "main": "E",
+   "style": "nordic"
+  },
+  "R": {
+   "main": "R",
+   "style": "nordic"
+  },
+  "T": {
+   "main": "T",
+   "style": "nordic"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "nordic"
+  },
+  "U": {
+   "main": "U",
+   "style": "nordic"
+  },
+  "I": {
+   "main": "I",
+   "style": "nordic"
+  },
+  "O": {
+   "main": "O",
+   "style": "nordic"
+  },
+  "P": {
+   "main": "P",
+   "style": "nordic"
+  },
+  "A": {
+   "main": "A",
+   "style": "nordic"
+  },
+  "S": {
+   "main": "S",
+   "style": "nordic"
+  },
+  "D": {
+   "main": "D",
+   "style": "nordic"
+  },
+  "F": {
+   "main": "F",
+   "style": "nordic"
+  },
+  "G": {
+   "main": "G",
+   "style": "nordic"
+  },
+  "H": {
+   "main": "H",
+   "style": "nordic"
+  },
+  "J": {
+   "main": "J",
+   "style": "nordic"
+  },
+  "K": {
+   "main": "K",
+   "style": "nordic"
+  },
+  "L": {
+   "main": "L",
+   "style": "nordic"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "nordic"
+  },
+  "X": {
+   "main": "X",
+   "style": "nordic"
+  },
+  "C": {
+   "main": "C",
+   "style": "nordic"
+  },
+  "V": {
+   "main": "V",
+   "style": "nordic"
+  },
+  "B": {
+   "main": "B",
+   "style": "nordic"
+  },
+  "N": {
+   "main": "N",
+   "style": "nordic"
+  },
+  "M": {
+   "main": "M",
+   "style": "nordic"
+  },
+  "Esc": {
+   "main": "esc",
+   "style": "left-bottom"
+  },
+  "Delete": {
+   "main": "delete",
+   "style": "left-bottom"
+  },
+  "Tab": {
+   "main": "tab",
+   "style": "left-bottom"
+  },
+  "Caps Lock": {
+   "main": "caps\nlock",
+   "style": "left-bottom"
+  },
+  "Shift": {
+   "main": "shift",
+   "style": "left-bottom"
+  },
+  "Right Shift": {
+   "main": "shift",
+   "style": "left-bottom"
+  },
+  "Return": {
+   "main": "return",
+   "style": "left-bottom"
+  },
+  "Control": {
+   "main": "ctrl",
+   "style": "left-bottom"
+  },
+  "Option": {
+   "main": "option",
+   "style": "left-bottom"
+  },
+  "Clear": {
+   "main": "clear",
+   "style": "left-bottom"
+  },
+  "Pad Enter": {
+   "main": "enter",
+   "style": "left-bottom"
+  },
+  "Cmd": {
+   "main": "⌘",
+   "style": "right-bottom"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Pad =": {
+   "main": "=",
+   "style": "center"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "−",
+   "style": "center"
+  },
+  "Pad 0": {
+   "main": "0",
+   "style": "nordic"
+  },
+  "Pad 1": {
+   "main": "1",
+   "style": "nordic"
+  },
+  "Pad 2": {
+   "main": "2",
+   "style": "nordic"
+  },
+  "Pad 3": {
+   "main": "3",
+   "style": "nordic"
+  },
+  "Pad 4": {
+   "main": "4",
+   "style": "nordic"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "nordic"
+  },
+  "Pad 6": {
+   "main": "6",
+   "style": "nordic"
+  },
+  "Pad 7": {
+   "main": "7",
+   "style": "nordic"
+  },
+  "Pad 8": {
+   "main": "8",
+   "style": "nordic"
+  },
+  "Pad 9": {
+   "main": "9",
+   "style": "nordic"
+  },
+  "Pad .": {
+   "main": ".",
+   "style": "nordic"
+  }
+ },
+ "worn": {},
+ "legendColour": "#3b3b39",
+ "describe": {
+  "name": "Apple Keyboard II (M0487, ADB)",
+  "decals": [
+   {
+    "kind": "logo",
+    "text": "Apple (rainbow)",
+    "photoBoxPx": [
+     304,
+     368,
+     336,
+     399
+    ]
+   }
+  ],
+  "internals": {
+   "mechanism": "alps-skcm",
+   "resolution": {
+    "step": "description",
+    "build": "mx-plate-pcb",
+    "note": "Alps switches (the gold answers' reading, not seen); the builder has no Alps build, so the MX plate and PCB build (alps-skcm's fallbackBuild) is drawn."
+   }
+  },
+  "frontHeightMm": 12.0,
+  "backHeightMm": 27.0,
+  "cornerRadiusMm": 5.0,
+  "keySinkMm": 4.0,
+  "form": {
+   "size": "other",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "enter": "ansi",
+   "leftShift": "other",
+   "rightShift": "other",
+   "backspace": "other",
+   "bottomRow": "apple",
+   "functionRow": "none",
+   "arrows": "line",
+   "navCluster": "none",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "other",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "mac",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "textured",
+   "keyExposure": "recessed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "stepped"
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Apple's own sculpted caps of the period, seen in the photo; no sourced shape, so the builder's OEM-like rows draw them (look only)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US punctuation (@ on 2, \" on '), English modifier names."
+   },
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Every key counted on the photo (81 with the power key) and its width read on zoomed crops against the 1 u pitch; the photo is soft, so the odd widths (1.25 u ` and backslash, 2.5 u shifts) were checked against the row totals (15 u each)."
+   },
+   "/internals": {
+    "source": "assumed",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Switches not visible; Alps assumed (gold answers), drawn with the MX build."
+   },
+   "/case/sideProfile": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "A raised panel behind the board (logo, power key), narrower than it; the builder draws one wedge as wide as the board and as deep as both, so the panel's sides are filled in."
+   },
+   "/case/heightMm": {
+    "source": "inferred",
+    "confidence": 0.35,
+    "by": "claude",
+    "note": "catalog/boards.json apple-keyboard-ii: 32.5 mm high (one value, taken as the back with the caps); the back is that less the caps' rise over the rim (about 5.5 mm). The front (12 mm) is read by eye: its face shows thin in the photo."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "catalog/boards.json apple-keyboard-ii (Apple TIL #9446): 405 x 151 mm. The key pitch (describe.pitchMm 19.29 mm) is that width over the case's width from the fit (21.0 u at 19.05 mm, the outline's corners read by eye on a dim photo); 19.29 mm is more than Apple's usual 19.0-19.05 mm, so the outline read here is likely about 1 % narrow."
+   },
+   "/case/keySinkMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The keys sit in recessed openings of the deck; the depth is assumed."
+   },
+   "/layout/pitchMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Sourced width 405 mm / 21.0 u measured on the photo."
+   }
+  },
+  "pitchMm": 19.29,
+  "keepCase": true,
+  "colours": {
+   "case": "#cecbbf",
+   "cap": "#d0cdc2",
+   "legend": "#3b3b39"
+  }
+ },
+ "corners": [
+  [
+   134,
+   362
+  ],
+  [
+   1146,
+   362
+  ],
+  [
+   1181,
+   724
+  ],
+  [
+   106,
+   722
+  ]
+ ]
+}

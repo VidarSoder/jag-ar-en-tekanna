@@ -1,0 +1,40 @@
+{
+  "id": "razer-huntsman-elite-german",
+  "corners": [
+    [
+      0.05,
+      0.304
+    ],
+    [
+      0.968,
+      0.292
+    ],
+    [
+      0.977,
+      0.678
+    ],
+    [
+      0.044,
+      0.688
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1c1c1e",
+      "alphaCap": "#1e1e20",
+      "alphaLegend": "#d8d8d8",
+      "modifierCap": "#1e1e20",
+      "accentCap": null
+    }
+  },
+  "notes": "Razer Huntsman Elite with German legends (Strg, Entf, Einfg, Druck, Ü Ö Ä ß, Y and Z swapped, AltGr): ISO shapes (tall Enter, short left shift with the < key), 105 keys plus media keys and the volume dial at the top right, from straight above on a blue patterned desk mat (busy). Without its wrist rest. All black caps and case, backlight off, white legends, no accent. Opto-mechanical switches with MX-style stems: mx-plate-pcb; profile oem is a cue. Keys stand above a flat top plate: floating. The braided cable above is not part of the board.",
+  "review": "2026-10-31: read and checked by eye on zoomed crops (Claude)"
+}

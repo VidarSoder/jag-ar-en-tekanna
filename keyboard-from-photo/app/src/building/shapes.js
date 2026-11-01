@@ -107,3 +107,108 @@ export function deck(mesh, area, holes, top, mat = "deck") {
   }
   return segs;
 }
+
+// --- outlines (a split board's halves, read as polygons) ------------------------------------------
+
+// A polygon's signed area (mm^2): positive when counter-clockwise seen from above (x right, y back).
+export function signedArea(ring) {
+  let s = 0;
+  for (let i = 0; i < ring.length; i++) {
+    const [ax, ay] = ring[i], [bx, by] = ring[(i + 1) % ring.length];
+    s += ax * by - bx * ay;
+  }
+  return s / 2;
+}
+
+// The ring counter-clockwise seen from above.
+export const ccw = (ring) => (signedArea(ring) < 0 ? [...ring].reverse() : ring);
+
+// Whether (x, y) is inside the polygon (even-odd).
+export function insidePolygon(ring, x, y) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+// A counter-clockwise ring moved `by` mm inward: each edge shifted along its inner normal, the
+// corners where the shifted edges meet (a mitre).
+export function insetRing(ring, by) {
+  const n = ring.length;
+  const shifted = ring.map((a, i) => {
+    const b = ring[(i + 1) % n];
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+    const nx = -dy / l * by, ny = dx / l * by;               // the left normal: inward on a ccw ring
+    return [[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny]];
+  });
+  return shifted.map((e, i) => {
+    const [[x1, y1], [x2, y2]] = shifted[(i + n - 1) % n], [[x3, y3], [x4, y4]] = e;
+    const d = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+    if (Math.abs(d) < 1e-9) return [x3, y3];                 // straight on: the shifted point
+    const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / d;
+    return [x1 + t * (x2 - x1), y1 + t * (y2 - y1)];
+  });
+}
+
+// The walls round a counter-clockwise ring, from zb(y) up to zt(y), facing out.
+export function walls(mesh, ring, zb, zt, mat) {
+  const n = ring.length;
+  for (let i = 0; i < n; i++) {
+    const [ax, ay] = ring[i], [bx, by] = ring[(i + 1) % n];
+    mesh.quad([ax, ay, zb(ay)], [bx, by, zb(by)], [bx, by, zt(by)], [ax, ay, zt(ay)], mat);
+  }
+}
+
+// The face of a polygon (concave allowed) at height top(y), less rectangular holes, facing up:
+// cut into bands at every corner's and hole edge's y, each band's inside spans (between pairs of
+// the outline's edges) less the holes, one quad each. Returns the holes' outlines, as deck does.
+export function outlineDeck(mesh, ring, holes, top, mat = "deck") {
+  const n = ring.length;
+  const y0 = Math.min(...ring.map((p) => p[1])), y1 = Math.max(...ring.map((p) => p[1]));
+  const ys = [...new Set([...ring.map((p) => p[1]), ...holes.flatMap((h) => [h[1], h[3]]).filter((v) => y0 < v && v < y1)])].sort((a, b) => a - b);
+  const tri = (a, b, c) => {
+    if (Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) > 1e-9) mesh.tri(a, b, c, mat);
+  };
+  for (let j = 0; j + 1 < ys.length; j++) {
+    const ya = ys[j], yb = ys[j + 1], ym = (ya + yb) / 2;
+    const cross = [];
+    for (let i = 0; i < n; i++) {
+      const [px, py] = ring[i], [qx, qy] = ring[(i + 1) % n];
+      if ((py < ym) === (qy < ym)) continue;
+      const at = (y) => px + (qx - px) * (y - py) / (qy - py);
+      cross.push([at(ym), at(ya), at(yb)]);
+    }
+    cross.sort((a, b) => a[0] - b[0]);
+    const band = holes.filter((h) => h[1] < ym && ym < h[3]).map((h) => [h[0], h[2]]).sort((a, b) => a[0] - b[0]);
+    const cuts = [];                                         // the band's holes, overlapping ones merged
+    for (const h of band) {
+      if (cuts.length && h[0] <= cuts[cuts.length - 1][1]) cuts[cuts.length - 1][1] = Math.max(cuts[cuts.length - 1][1], h[1]);
+      else cuts.push([...h]);
+    }
+    for (let k = 0; k + 1 < cross.length; k += 2) {
+      const L = cross[k], R = cross[k + 1];
+      let left = [L[1], L[2]];                               // the piece's left side at ya and yb
+      for (const [h0, h1] of cuts) {
+        if (h1 <= L[0] || h0 >= R[0]) continue;
+        const right = [Math.min(h0, R[1]), Math.min(h0, R[2])];
+        const a = [left[0], ya], b = [Math.max(right[0], left[0]), ya], c = [Math.max(right[1], left[1]), yb], d = [left[1], yb];
+        tri([a[0], a[1], top(ya)], [b[0], b[1], top(ya)], [c[0], c[1], top(yb)]);
+        tri([a[0], a[1], top(ya)], [c[0], c[1], top(yb)], [d[0], d[1], top(yb)]);
+        left = [Math.max(h1, L[1]), Math.max(h1, L[2])];
+      }
+      const a = [left[0], ya], b = [Math.max(R[1], left[0]), ya], c = [Math.max(R[2], left[1]), yb], d = [left[1], yb];
+      tri([a[0], a[1], top(ya)], [b[0], b[1], top(ya)], [c[0], c[1], top(yb)]);
+      tri([a[0], a[1], top(ya)], [c[0], c[1], top(yb)], [d[0], d[1], top(yb)]);
+    }
+  }
+  const lift = 0.05;
+  const segs = [];
+  for (const [hx0, hy0, hx1, hy1] of holes) {
+    for (const [a, b] of [[[hx0, hy0], [hx1, hy0]], [[hx1, hy0], [hx1, hy1]], [[hx1, hy1], [hx0, hy1]], [[hx0, hy1], [hx0, hy0]]]) {
+      segs.push([[a[0], a[1], top(a[1]) + lift], [b[0], b[1], top(b[1]) + lift]]);
+    }
+  }
+  return segs;
+}

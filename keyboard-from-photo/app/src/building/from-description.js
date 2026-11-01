@@ -8,8 +8,9 @@
 // layout and worn, role and colour, state, pressed, marks, kind "encoder") or layout.ref and its patch
 // entries (expand), keycaps.profile / profileGeometry, keycaps.colourway, case.heightMm, case.bezelMm,
 // case.cornerRadiusMm, case.keySinkMm, case.colour, case.finish, case.decals, features.controls,
-// form.split and internals. Where a field is missing the defaults below are used; a description from
-// a photo should say which of its values are assumed (provenance), as the references do.
+// form.split, internals, case.outlineMm, and bodies[] (placement, shell.outlineMm, shell.heightMm) with
+// keys[].body. Where a field is missing the defaults below are used; a description from a photo
+// should say which of its values are assumed (provenance), as the references do.
 
 import { cos, radians, sin } from "./python-numbers.js";
 
@@ -211,6 +212,52 @@ export function bodies(keys, { gap = 0.8, split = false, whole = false } = {}) {
   return [...groups.values()].sort((a, b) => left(a) - left(b));
 }
 
+// A description's own bodies (keyboard/1 bodies[], each key naming its own by key.body, else
+// "main"), in bodies[] order, then any body a key names that bodies[] does not: per body its id,
+// its keys (indices), its outline (shell.outlineMm, u in the layout frame, or null; a board of one
+// body takes case.outlineMm when its shell has none), its heights (shell.heightMm, or null: the
+// case's) and its placement in the layout frame in u: turned yawDeg clockwise seen from above (as a
+// key's r) round the middle of its keys' bounds (rotated keys by their corners; a body with no keys,
+// a palm rest, round the middle of its outline's), then shifted (dxMm, dyMm: y toward the typist).
+// `at(points)` places points of the body's frame (u). A board without bodies[] but with
+// case.outlineMm is one body "main" of all its keys. Null for a board with neither (its keys are then
+// grouped by bodies()). A body with no keys and no outline is left out.
+// The array's `solo` is true when one body holds every key and has neither an outline nor a
+// placement (a board with keyless bodies beside its one keyed case, e.g. a raised back section): its
+// case is then drawn, and its extent found, as on a board without bodies[], and the keyless bodies
+// are drawn where their outlines say, outside that extent if need be.
+export function bodyPlaces(kb, pitch = PITCH) {
+  const list = kb.bodies?.length ? kb.bodies : kb.case?.outlineMm?.length >= 3 ? [{ id: "main", role: "main" }] : null;
+  if (!list) return null;
+  const ids = list.map((b) => b.id);
+  const members = new Map(ids.map((id) => [id, []]));
+  kb.keys.forEach((k, i) => {
+    const id = k.body ?? (kb.bodies?.length ? "main" : ids[0]);
+    if (!members.has(id)) members.set(id, []);
+    members.get(id).push(i);
+  });
+  const own = (body) => body.shell?.outlineMm ?? (list.length === 1 ? kb.case?.outlineMm : null);
+  const out = [];
+  for (const [id, keys] of members) {
+    const body = list.find((b) => b.id === id) ?? {};
+    const outline = own(body)?.length >= 3 ? own(body).map(([x, y]) => [x / pitch, y / pitch]) : null;
+    if (!keys.length && !outline) continue;
+    const p = body.placement ?? {};
+    const yaw = p.yawDeg || 0, dx = (p.dxMm || 0) / pitch, dy = (p.dyMm || 0) / pitch;
+    const [gx0, gy0, gx1, gy1] = keys.length ? keyGrid(keys.map((i) => kb.keys[i]))
+      : [Math.min(...outline.map((q) => q[0])), Math.min(...outline.map((q) => q[1])), Math.max(...outline.map((q) => q[0])), Math.max(...outline.map((q) => q[1]))];
+    const pivot = [(gx0 + gx1) / 2, (gy0 + gy1) / 2];
+    const h = body.shell?.heightMm;
+    const heights = h && (h.front != null || h.back != null) ? { front: h.front ?? h.back, back: h.back ?? h.front } : null;
+    const moved = Boolean(yaw || dx || dy);
+    const at = (points) => (moved ? turned(points, [yaw, ...pivot]).map(([x, y]) => [x + dx, y + dy]) : points);
+    out.push({ id, role: body.role ?? null, keys, outline, heights, pivot, yawDeg: yaw, dxMm: p.dxMm || 0, dyMm: p.dyMm || 0, moved, at });
+  }
+  const keyed = out.filter((b) => b.keys.length);
+  out.solo = keyed.length === 1 && !keyed[0].outline && !keyed[0].moved;
+  return out;
+}
+
 // The key grid's bounds (u): left, top, right, bottom (rotated keys by their corners).
 export function keyGrid(keys) {
   const pts = keys.flatMap((k) => keyCorners(k).flat());
@@ -236,6 +283,20 @@ export function toRef(description, library, { pitch = null, photo = null, camera
   }
   const bezel = {};
   for (const side of ["left", "top", "right", "bottom"]) bezel[side] = (c.bezelMm || {})[side] ?? DEFAULTS.bezelMm;
+  let extentU = null;
+  const places = bodyPlaces(kb, pitch);
+  if (places && !places.solo) {                                // bodies[] or an outline: the case round the bodies where they lie
+    const pts = [], loose = [];                                // outlines as given; keys of a body without one, plus the border
+    for (const b of places) {
+      if (b.outline) pts.push(...b.at(b.outline));
+      else loose.push(...b.keys.flatMap((i) => b.at(keyCorners(kb.keys[i]).flat())));
+    }
+    if (loose.length) {
+      const [lx0, ly0, lx1, ly1] = [Math.min(...loose.map((p) => p[0])), Math.min(...loose.map((p) => p[1])), Math.max(...loose.map((p) => p[0])), Math.max(...loose.map((p) => p[1]))];
+      pts.push([lx0 - bezel.left / pitch, ly0 - bezel.top / pitch], [lx1 + bezel.right / pitch, ly1 + bezel.bottom / pitch]);
+    }
+    extentU = [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];
+  }
   const height = { ...DEFAULTS.heightMm };
   for (const [k, v] of Object.entries(c.heightMm || {})) if (v != null) height[k] = v;
   const alpha = (kb.keycaps?.colourway || {}).alpha || {};
@@ -249,7 +310,7 @@ export function toRef(description, library, { pitch = null, photo = null, camera
     keyboard: kb,
     pitchMm: pitch,
     case: {
-      extentU: [gx0 - bezel.left / pitch, gy0 - bezel.top / pitch, gx1 + bezel.right / pitch, gy1 + bezel.bottom / pitch],
+      extentU: extentU ?? [gx0 - bezel.left / pitch, gy0 - bezel.top / pitch, gx1 + bezel.right / pitch, gy1 + bezel.bottom / pitch],
       frontHeightMm: height.front, backHeightMm: height.back,
       cornerRadiusMm: c.cornerRadiusMm || DEFAULTS.cornerRadiusMm,
       keySinkMm: sink == null ? DEFAULTS.keySinkMm : sink,

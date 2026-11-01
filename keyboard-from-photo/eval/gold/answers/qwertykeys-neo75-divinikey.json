@@ -1,0 +1,40 @@
+{
+  "id": "qwertykeys-neo75-divinikey",
+  "corners": [
+    [
+      0.0875,
+      0.3492
+    ],
+    [
+      0.9058,
+      0.3483
+    ],
+    [
+      0.905,
+      0.6933
+    ],
+    [
+      0.0883,
+      0.6933
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:75_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": null,
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#7f96ae",
+      "alphaCap": "#e6e6e6",
+      "alphaLegend": "#3a4556",
+      "modifierCap": "#94a4ba",
+      "accentCap": "#4e5b6e"
+    }
+  },
+  "notes": "Qwertykeys Neo75 in slate blue, straight from above: a retailer's cut-out on pure white (#ffffff off the board, a soft drop shadow under the front edge), a studio photo or render padded into a square, the board small in the frame (980 px of 1200). 75 percent ANSI, 80 keys: a gapped F-row (Esc, F1-F4, F5-F8, F9-F12, Delete), a 2 u Backspace, a 2.25 u Enter, a 1.75 u right Shift, Control, Win, Alt at 1.25 u, a 6.25 u space bar, Alt and Fn at 1.5 u, the right column (Home, PgUp, PgDn) 0.25 u off the main block and the arrows dropped about 0.2 u in their own pocket. ref qmk:75_ansi is the nearest in the vocab (84 keys: it has no gaps in the F-row and three right-hand modifiers). White alphas with dark slate legends, slate blue modifiers with white legends; Esc and Enter navy (accent). Profile null: from straight above the rows' heights cannot be seen (a GMK-style set, probably Cherry). Build mx-plate-pcb: a kit for MX-style switches (catalog/boards.json qwertykeys-neo). The rim stands round the keys: framed. Corners where the case's straight edges meet; the front edge at the top face's front (832 px), above the front side's bottom (835 px).",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+}

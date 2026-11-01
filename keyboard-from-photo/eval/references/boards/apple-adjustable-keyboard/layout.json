@@ -1,0 +1,1077 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: the Apple Adjustable Keyboard (M1242, 1993), German ISO, opened, seen from in front and above. Five bodies: the two key halves (each turned about 10 degrees, the left clockwise, the right counter-clockwise), the centre piece under them that carries the long curved space bar alone, and the two palm rests in front. The keypad module is not in the photo. Left half: ^ 1.5 u, 1-5; Tab 2 u, QWERT; Caps Lock 2.25 u, ASDFG; Shift 1.75 u, <, YXCVB; ctrl 1.5 u, option 1.25 u, command 1.5 u. Right half: 6-0, ß, ´, Backspace 2 u; ZUIOPÜ+ from 0.5 u in, ISO Enter; HJKLÖÄ# from 0.75 u in; NM,.- from 1.25 u in, Shift 1.75 u, up; command 1.25 u from 4.75 u in, left, right, down (up sits above down). Space bar 7 u, curved in the photo, drawn straight and 1.5 u deep. Six buttons on the case: a short oval at the left half's back left, a long oval and four round ones on the right half (the round ones down its right end).",
+ "corners": [
+  [
+   200,
+   84
+  ],
+  [
+   1745,
+   84
+  ],
+  [
+   1878,
+   638
+  ],
+  [
+   48,
+   638
+  ]
+ ],
+ "guess": [
+  40,
+  40,
+  40
+ ],
+ "boardU": [
+  19.0,
+  7.5
+ ],
+ "referenceBody": "right",
+ "bodies": {
+  "right": {
+   "role": "right",
+   "blocks": {
+    "rh": [
+     9.5,
+     0
+    ]
+   },
+   "rows": [
+    [
+     "rh",
+     0,
+     "6:1 | 7:1 | 8:1 | 9:1 | 0:1 | ß:1 | ´:1 | Backspace:2"
+    ],
+    [
+     "rh",
+     1,
+     "_:0.5 | Z:1 | U:1 | I:1 | O:1 | P:1 | Ü:1 | +:1 | Enter:iso"
+    ],
+    [
+     "rh",
+     2,
+     "_:0.75 | H:1 | J:1 | K:1 | L:1 | Ö:1 | Ä:1 | #:1"
+    ],
+    [
+     "rh",
+     3,
+     "_:1.25 | N:1 | M:1 | ,:1 | .:1 | -:1 | Right Shift:1.75 | Up:1"
+    ],
+    [
+     "rh",
+     4,
+     "_:4.75 | Right Cmd:1.25 | Left:1 | Right:1 | Down:1"
+    ]
+   ],
+   "anchors": [
+    {
+     "u": [
+      10.0,
+      0.5
+     ],
+     "px": [
+      930,
+      368
+     ],
+     "key": "6"
+    },
+    {
+     "u": [
+      17.5,
+      0.5
+     ],
+     "px": [
+      1555,
+      285
+     ],
+     "key": "Backspace"
+    },
+    {
+     "u": [
+      15.5,
+      1.5
+     ],
+     "px": [
+      1403,
+      394
+     ],
+     "key": "Ü"
+    },
+    {
+     "u": [
+      11.25,
+      3.5
+     ],
+     "px": [
+      1066,
+      609
+     ],
+     "key": "N"
+    },
+    {
+     "u": [
+      18.0,
+      4.5
+     ],
+     "px": [
+      1645,
+      616
+     ],
+     "key": "Down"
+    }
+   ],
+   "outlinePx": [
+    [
+     927,
+     232
+    ],
+    [
+     1718,
+     82
+    ],
+    [
+     1869,
+     655
+    ],
+    [
+     1336,
+     745
+    ],
+    [
+     1318,
+     655
+    ],
+    [
+     1030,
+     655
+    ],
+    [
+     1030,
+     566
+    ],
+    [
+     975,
+     566
+    ],
+    [
+     975,
+     489
+    ],
+    [
+     939,
+     485
+    ],
+    [
+     939,
+     407
+    ],
+    [
+     889,
+     407
+    ],
+    [
+     889,
+     325
+    ],
+    [
+     936,
+     325
+    ]
+   ]
+  },
+  "left": {
+   "role": "left",
+   "blocks": {
+    "lh": [
+     0,
+     0
+    ]
+   },
+   "rows": [
+    [
+     "lh",
+     0,
+     "^:1.5 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1"
+    ],
+    [
+     "lh",
+     1,
+     "Tab:2 | Q:1 | W:1 | E:1 | R:1 | T:1"
+    ],
+    [
+     "lh",
+     2,
+     "Caps Lock:2.25 | A:1 | S:1 | D:1 | F:1 | G:1"
+    ],
+    [
+     "lh",
+     3,
+     "Shift:1.75 | <:1 | Y:1 | X:1 | C:1 | V:1 | B:1"
+    ],
+    [
+     "lh",
+     4,
+     "Ctrl:1.5 | Option:1.25 | Cmd:1.5"
+    ]
+   ],
+   "anchors": [
+    {
+     "u": [
+      0.75,
+      0.5
+     ],
+     "px": [
+      359,
+      279
+     ],
+     "key": "^"
+    },
+    {
+     "u": [
+      6.0,
+      0.5
+     ],
+     "px": [
+      799,
+      350
+     ],
+     "key": "5"
+    },
+    {
+     "u": [
+      2.75,
+      2.5
+     ],
+     "px": [
+      500,
+      475
+     ],
+     "key": "A"
+    },
+    {
+     "u": [
+      0.75,
+      4.5
+     ],
+     "px": [
+      309,
+      614
+     ],
+     "key": "Ctrl"
+    },
+    {
+     "u": [
+      7.25,
+      3.5
+     ],
+     "px": [
+      856,
+      621
+     ],
+     "key": "B"
+    }
+   ],
+   "outlinePx": [
+    [
+     204,
+     76
+    ],
+    [
+     914,
+     236
+    ],
+    [
+     902,
+     330
+    ],
+    [
+     870,
+     400
+    ],
+    [
+     875,
+     490
+    ],
+    [
+     902,
+     585
+    ],
+    [
+     902,
+     662
+    ],
+    [
+     608,
+     640
+    ],
+    [
+     605,
+     752
+    ],
+    [
+     45,
+     622
+    ]
+   ]
+  },
+  "centre": {
+   "role": "centre",
+   "blocks": {
+    "sp": [
+     5.0,
+     5.5
+    ]
+   },
+   "hold": true,
+   "rows": [
+    [
+     "sp",
+     0,
+     "Space:7x1.5"
+    ]
+   ],
+   "anchors": [
+    {
+     "u": [
+      5.05,
+      5.55
+     ],
+     "px": [
+      676,
+      666
+     ],
+     "key": "Space"
+    },
+    {
+     "u": [
+      11.95,
+      5.55
+     ],
+     "px": [
+      1247,
+      673
+     ],
+     "key": "Space"
+    },
+    {
+     "u": [
+      11.95,
+      6.95
+     ],
+     "px": [
+      1247,
+      800
+     ],
+     "key": "Space"
+    },
+    {
+     "u": [
+      5.05,
+      6.95
+     ],
+     "px": [
+      676,
+      795
+     ],
+     "key": "Space"
+    }
+   ],
+   "outlinePx": [
+    [
+     650,
+     205
+    ],
+    [
+     870,
+     172
+    ],
+    [
+     1090,
+     165
+    ],
+    [
+     1310,
+     172
+    ],
+    [
+     1530,
+     205
+    ],
+    [
+     1560,
+     600
+    ],
+    [
+     1340,
+     765
+    ],
+    [
+     1255,
+     815
+    ],
+    [
+     1136,
+     842
+    ],
+    [
+     955,
+     846
+    ],
+    [
+     773,
+     818
+    ],
+    [
+     600,
+     758
+    ],
+    [
+     600,
+     600
+    ]
+   ]
+  },
+  "palm-left": {
+   "role": "palm-rest",
+   "shell": {
+    "heightMm": {
+     "front": 12.0,
+     "back": 20.0
+    }
+   },
+   "outlinePx": [
+    [
+     48,
+     638
+    ],
+    [
+     300,
+     690
+    ],
+    [
+     520,
+     742
+    ],
+    [
+     603,
+     800
+    ],
+    [
+     694,
+     840
+    ],
+    [
+     835,
+     880
+    ],
+    [
+     846,
+     890
+    ],
+    [
+     820,
+     1040
+    ],
+    [
+     792,
+     1200
+    ],
+    [
+     770,
+     1240
+    ],
+    [
+     700,
+     1246
+    ],
+    [
+     600,
+     1212
+    ],
+    [
+     500,
+     1182
+    ],
+    [
+     400,
+     1140
+    ],
+    [
+     320,
+     1090
+    ],
+    [
+     250,
+     1010
+    ],
+    [
+     190,
+     950
+    ],
+    [
+     140,
+     880
+    ],
+    [
+     85,
+     780
+    ],
+    [
+     55,
+     700
+    ]
+   ]
+  },
+  "palm-right": {
+   "role": "palm-rest",
+   "shell": {
+    "heightMm": {
+     "front": 12.0,
+     "back": 20.0
+    }
+   },
+   "outlinePx": [
+    [
+     1068,
+     877
+    ],
+    [
+     1202,
+     840
+    ],
+    [
+     1310,
+     800
+    ],
+    [
+     1395,
+     752
+    ],
+    [
+     1580,
+     705
+    ],
+    [
+     1740,
+     680
+    ],
+    [
+     1875,
+     655
+    ],
+    [
+     1862,
+     710
+    ],
+    [
+     1830,
+     780
+    ],
+    [
+     1790,
+     860
+    ],
+    [
+     1740,
+     930
+    ],
+    [
+     1670,
+     1000
+    ],
+    [
+     1570,
+     1080
+    ],
+    [
+     1470,
+     1140
+    ],
+    [
+     1370,
+     1190
+    ],
+    [
+     1270,
+     1222
+    ],
+    [
+     1160,
+     1242
+    ],
+    [
+     1118,
+     1222
+    ],
+    [
+     1105,
+     1180
+    ],
+    [
+     1085,
+     1000
+    ]
+   ]
+  }
+ },
+ "legends": {
+  "^": {
+   "main": "^",
+   "shift": "°",
+   "style": "nordic"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "nordic"
+  },
+  "2": {
+   "main": "2",
+   "shift": "\"",
+   "style": "nordic"
+  },
+  "3": {
+   "main": "3",
+   "shift": "§",
+   "style": "nordic"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "nordic"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "nordic"
+  },
+  "6": {
+   "main": "6",
+   "shift": "&",
+   "style": "nordic"
+  },
+  "7": {
+   "main": "7",
+   "shift": "/",
+   "style": "nordic"
+  },
+  "8": {
+   "main": "8",
+   "shift": "(",
+   "style": "nordic"
+  },
+  "9": {
+   "main": "9",
+   "shift": ")",
+   "style": "nordic"
+  },
+  "0": {
+   "main": "0",
+   "shift": "=",
+   "style": "nordic"
+  },
+  "ß": {
+   "main": "ß",
+   "shift": "?",
+   "style": "nordic"
+  },
+  "´": {
+   "main": "´",
+   "shift": "`",
+   "style": "nordic"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "left"
+  },
+  "Tab": {
+   "main": "→|",
+   "style": "left"
+  },
+  "Caps Lock": {
+   "main": "⇪",
+   "style": "left"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "left"
+  },
+  "<": {
+   "main": "<",
+   "shift": ">",
+   "style": "nordic"
+  },
+  "Ctrl": {
+   "main": "ctrl",
+   "style": "left-bottom"
+  },
+  "Option": {
+   "main": "⌥",
+   "style": "left"
+  },
+  "Cmd": {
+   "main": "⌘",
+   "style": "center"
+  },
+  "Right Cmd": {
+   "main": "⌘",
+   "style": "center"
+  },
+  "+": {
+   "main": "+",
+   "shift": "*",
+   "style": "nordic"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "#": {
+   "main": "#",
+   "shift": "'",
+   "style": "nordic"
+  },
+  ",": {
+   "main": ",",
+   "shift": ";",
+   "style": "nordic"
+  },
+  ".": {
+   "main": ".",
+   "shift": ":",
+   "style": "nordic"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "nordic"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "left"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "nordic"
+  },
+  "W": {
+   "main": "W",
+   "style": "nordic"
+  },
+  "E": {
+   "main": "E",
+   "style": "nordic"
+  },
+  "R": {
+   "main": "R",
+   "style": "nordic"
+  },
+  "T": {
+   "main": "T",
+   "style": "nordic"
+  },
+  "A": {
+   "main": "A",
+   "style": "nordic"
+  },
+  "S": {
+   "main": "S",
+   "style": "nordic"
+  },
+  "D": {
+   "main": "D",
+   "style": "nordic"
+  },
+  "F": {
+   "main": "F",
+   "style": "nordic"
+  },
+  "G": {
+   "main": "G",
+   "style": "nordic"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "nordic"
+  },
+  "X": {
+   "main": "X",
+   "style": "nordic"
+  },
+  "C": {
+   "main": "C",
+   "style": "nordic"
+  },
+  "V": {
+   "main": "V",
+   "style": "nordic"
+  },
+  "B": {
+   "main": "B",
+   "style": "nordic"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "nordic"
+  },
+  "U": {
+   "main": "U",
+   "style": "nordic"
+  },
+  "I": {
+   "main": "I",
+   "style": "nordic"
+  },
+  "O": {
+   "main": "O",
+   "style": "nordic"
+  },
+  "P": {
+   "main": "P",
+   "style": "nordic"
+  },
+  "Ü": {
+   "main": "Ü",
+   "style": "nordic"
+  },
+  "H": {
+   "main": "H",
+   "style": "nordic"
+  },
+  "J": {
+   "main": "J",
+   "style": "nordic"
+  },
+  "K": {
+   "main": "K",
+   "style": "nordic"
+  },
+  "L": {
+   "main": "L",
+   "style": "nordic"
+  },
+  "Ö": {
+   "main": "Ö",
+   "style": "nordic"
+  },
+  "Ä": {
+   "main": "Ä",
+   "style": "nordic"
+  },
+  "N": {
+   "main": "N",
+   "style": "nordic"
+  },
+  "M": {
+   "main": "M",
+   "style": "nordic"
+  }
+ },
+ "worn": {},
+ "legendColour": "#2b3450",
+ "describe": {
+  "name": "Apple Adjustable Keyboard (M1242), German",
+  "frontHeightMm": 12.0,
+  "backHeightMm": 32.0,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": 3.0,
+  "form": {
+   "size": "other",
+   "arrangement": "row-stagger",
+   "split": "split",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "iso",
+   "enter": "iso",
+   "leftShift": "other",
+   "rightShift": "1.75u",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "none",
+   "arrows": "unknown",
+   "navCluster": "none",
+   "numpad": "separate"
+  },
+  "keycaps": {
+   "profile": "other",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "de-DE",
+    "os": "mac",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "internals": {
+   "mechanism": "rubber-dome-membrane",
+   "resolution": {
+    "step": "description",
+    "build": "rubber-dome-membrane",
+    "note": "Assumed, not seen and not sourced here: rubber domes over a membrane."
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "textured",
+   "keyExposure": "recessed",
+   "outline": "polygon",
+   "sideProfile": "wedge"
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "button",
+     "body": "left",
+     "x": -0.63,
+     "y": 0.45,
+     "w": 0.7,
+     "h": 0.35,
+     "label": "short oval button at the left half's back left"
+    },
+    {
+     "kind": "button",
+     "body": "right",
+     "x": 17.09,
+     "y": -0.58,
+     "w": 1.4,
+     "h": 0.45,
+     "label": "long oval button above Backspace"
+    },
+    {
+     "kind": "button",
+     "body": "right",
+     "x": 19.31,
+     "y": 0.46,
+     "w": 0.4,
+     "label": "round button",
+     "h": 0.4
+    },
+    {
+     "kind": "button",
+     "body": "right",
+     "x": 19.43,
+     "y": 1.46,
+     "w": 0.4,
+     "label": "round button",
+     "h": 0.4
+    },
+    {
+     "kind": "button",
+     "body": "right",
+     "x": 19.56,
+     "y": 2.46,
+     "w": 0.4,
+     "label": "round button",
+     "h": 0.4
+    },
+    {
+     "kind": "button",
+     "body": "right",
+     "x": 19.94,
+     "y": 4.51,
+     "w": 0.4,
+     "label": "round button",
+     "h": 0.4
+    }
+   ]
+  },
+  "decals": [
+   {
+    "kind": "logo",
+    "text": "Apple (rainbow)",
+    "photoBoxPx": [
+     391,
+     173,
+     436,
+     209
+    ]
+   }
+  ],
+  "colours": {
+   "case": "#d4d4cf",
+   "cap": "#adb0ab",
+   "legend": "#2b3450"
+  },
+  "provenance": {
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.85,
+    "by": "claude",
+    "note": "Every key counted on the photo (63: 28 left, 34 right, the space bar) and its width read on zoomed crops against the 1 u pitch (about 84 px)."
+   },
+   "/layout/arrows": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Up sits above Down at the right end, Left and Right beside Down: no enum value fits, so unknown."
+   },
+   "/layout/pitchMm": {
+    "source": "spec",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "catalog/boards.json apple-adjustable-keyboard (Apple TIL #11225): typical distance between keys 19.05 mm."
+   },
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Apple's sculpted caps of the period, seen; drawn with the builder's OEM-like rows (look only). The space bar is curved in the photo; drawn straight."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "German legends read: Z/Y swapped, Ü Ö Ä ß, § on 3, ° over ^."
+   },
+   "/internals": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Switches not visible and not sourced here; rubber domes over a membrane assumed."
+   },
+   "/case/heightMm": {
+    "source": "inferred",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json apple-adjustable-keyboard: rear height 37.5 mm with the flip feet closed (TIL #11225), taken to include the caps; the case top's back is that less the caps' rise (about 5.5 mm). The front is assumed (not visible from above). The case top is one plane over all keyed bodies (the builder's), so the halves' fronts sit at about 22 mm."
+   },
+   "/bodies/3/shell": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The palm rests (bodies 3 and 4, the same for both)' outlines read by eye in the photo (layout.json bodies.palm-*.outlinePx, many points along their curves); heights 12 mm front, 20 mm back assumed (not visible from above, not sourced)."
+   },
+   "/features/controls": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The right half's buttons, their centres marked in the photo and put on the case top through the fitted camera (the right half is the reference body, so its frame is the layout frame). The long oval is drawn 1 u by 0.4 u with round ends. What they do is not read. The left half's short oval button (0.7 u by 0.35 u) was read by eye on a zoomed crop and put into the left half's own frame through its anchors' homography; the builder moves it with the left half (controls[].body). Sizes measured on a 10 px zoom crop against the Backspace cap (about 82 px per u), 2026-11-01: the long oval's button 1.4 x 0.45 u (its ring about 1.8 u), the round buttons 0.4 u across (their rings about 0.7 u)."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "The rainbow Apple logo on the left half's back left, boxed in the photo."
+   }
+  }
+ }
+}

@@ -2,20 +2,20 @@
   "id": "steelseries-apex-7-tkl-desk",
   "corners": [
     [
-      0.14,
-      0.58
+      0.145,
+      0.589
     ],
     [
-      0.727,
-      0.578
+      0.728,
+      0.587
     ],
     [
-      0.752,
-      0.862
+      0.748,
+      0.884
     ],
     [
-      0.118,
-      0.862
+      0.117,
+      0.886
     ]
   ],
   "reading": {
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "SteelSeries Apex 7 TKL (87 keys, ANSI, US legends) with per-key colour light (blue at the left, red at the right, which is light, not cap colour: the caps are black) and a small OLED screen above the arrows (No Mans Sky shown). Seen straight from above on a desk below a curved monitor. Quad is the board only (the dark wrist rest below it and the mouse mat beside it are excluded; the gold mask reaches to the mat edge at the right). Black case, black caps; the legend colour is a light grey guess since the lit print takes the backlight colour. The left side of the board is about 0.02 narrower at the back than at the front. Caps stand on a flat plate with a thin rim: floating. SteelSeries red/OmniPoint-type switches are the product (not seen): mx-plate-pcb is an assumed build; oem profile is a look.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "SteelSeries Apex 7 TKL (87 keys, ANSI, US legends) with per-key colour light (blue at the left, red at the right, which is light, not cap colour: the caps are black) and a small OLED screen above the arrows (No Mans Sky shown). Seen straight from above on a desk below a curved monitor. Quad is the board only (the dark wrist rest below it and the mouse mat beside it are excluded; ). Corners corrected 2026-10-31 on a brightened 1 percent grid: the front corners were on the bottom row of caps (y 0.862); they are now at the case's front edge where it meets the wrist rest (y 0.884 to 0.886), back corners at the case's back edge (y 0.587 to 0.589). Black case, black caps; the legend colour is a light grey guess since the lit print takes the backlight colour. The left side of the board is about 0.02 narrower at the back than at the front. Caps stand on a flat plate with a thin rim: floating. SteelSeries red/OmniPoint-type switches are the product (not seen): mx-plate-pcb is an assumed build; oem profile is a look.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-10-31: corners corrected to the case's edges (Claude)"
 }

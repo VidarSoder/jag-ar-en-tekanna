@@ -1,0 +1,728 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: a SteelSeries Apex 7 TKL, black, US ANSI, 84 keys, seen from nearly straight above (a little from the front: the back is drawn smaller) on a desk, its wrist rest below it (not part of the board or the mask). SteelSeries' print: the number and punctuation keys with the unshifted sign on top and the shifted one small below (drawn with the numpad arrangement: `extra` repeats the shift sign so it is drawn below), icons for Tab, Caps Lock, Shift, Enter and Backspace, CTRL / ALT in capitals, the SteelSeries mark on the Fn key (drawn as a gear sign, the nearest the fonts have), F9-F12 with media icons, the nav block printed M1-M6 over INS HOME PG UP / DEL END PG DN. There are no Print Screen, Scroll Lock and Pause keys: their place holds the OLED screen (showing No Man's Sky) and, beside it, the metal volume roller and the media button. Per-key light, blue at the left to red at the right: light, not cap colour (the caps are black). The gold mask is the whole case, from the back edge to the front edge at the wrist rest; the answers' corners (the case's outline) straighten the photo for the key fit and anchor the camera (describe.cornersInCamera).",
+ "blocks": {
+  "esc": [
+   0.2,
+   0
+  ],
+  "f1": [
+   2,
+   0
+  ],
+  "f5": [
+   6.5,
+   0
+  ],
+  "f9": [
+   11,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   15.25,
+   0
+  ]
+ },
+ "guess": [
+  34.7,
+  -11.0,
+  -4.2,
+  1.035
+ ],
+ "perspective": true,
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Right Win:1.25 | Fn:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "nav",
+   1.25,
+   "M1:1 | M2:1 | M3:1"
+  ],
+  [
+   "nav",
+   2.25,
+   "M4:1 | M5:1 | M6:1"
+  ],
+  [
+   "arrows",
+   4.25,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "ESC",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "extra": [
+    "⊙"
+   ],
+   "style": "fkey"
+  },
+  "F10": {
+   "main": "F10",
+   "extra": [
+    "◎"
+   ],
+   "style": "fkey"
+  },
+  "F11": {
+   "main": "F11",
+   "extra": [
+    "☼"
+   ],
+   "style": "fkey"
+  },
+  "F12": {
+   "main": "F12",
+   "extra": [
+    "☀"
+   ],
+   "style": "fkey"
+  },
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "extra": [
+    "~"
+   ],
+   "style": "numpad"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "extra": [
+    "!"
+   ],
+   "style": "numpad"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "extra": [
+    "@"
+   ],
+   "style": "numpad"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "extra": [
+    "#"
+   ],
+   "style": "numpad"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "extra": [
+    "$"
+   ],
+   "style": "numpad"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "extra": [
+    "%"
+   ],
+   "style": "numpad"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "extra": [
+    "^"
+   ],
+   "style": "numpad"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "extra": [
+    "&"
+   ],
+   "style": "numpad"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "extra": [
+    "*"
+   ],
+   "style": "numpad"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "extra": [
+    "("
+   ],
+   "style": "numpad"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "extra": [
+    ")"
+   ],
+   "style": "numpad"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "extra": [
+    "_"
+   ],
+   "style": "numpad"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "extra": [
+    "+"
+   ],
+   "style": "numpad"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "⇥",
+   "style": "left"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "extra": [
+    "{"
+   ],
+   "style": "numpad"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "extra": [
+    "}"
+   ],
+   "style": "numpad"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "extra": [
+    "|"
+   ],
+   "style": "numpad"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "extra": [
+    ":"
+   ],
+   "style": "numpad"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "extra": [
+    "\""
+   ],
+   "style": "numpad"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "extra": [
+    "<"
+   ],
+   "style": "numpad"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "extra": [
+    ">"
+   ],
+   "style": "numpad"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "extra": [
+    "?"
+   ],
+   "style": "numpad"
+  },
+  "Caps Lock": {
+   "main": "⇪",
+   "style": "left"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "left"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Right Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Fn": {
+   "main": "⚙",
+   "style": "center"
+  },
+  "Right Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "M1": {
+   "main": "M1\nINS",
+   "style": "small"
+  },
+  "M2": {
+   "main": "M2\nHOME",
+   "style": "small"
+  },
+  "M3": {
+   "main": "M3\nPG UP",
+   "style": "small"
+  },
+  "M4": {
+   "main": "M4\nDEL",
+   "style": "small"
+  },
+  "M5": {
+   "main": "M5\nEND",
+   "style": "small"
+  },
+  "M6": {
+   "main": "M6\nPG DN",
+   "style": "small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#e4e4e8",
+ "describe": {
+  "name": "SteelSeries Apex 7 TKL, black, US ANSI",
+  "decals": [
+   {
+    "kind": "other",
+    "text": "OLED screen (No Man's Sky)",
+    "photoBoxPx": [
+     643,
+     453,
+     710,
+     490
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "volume roller",
+    "photoBoxPx": [
+     718,
+     451,
+     740,
+     474
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "media button",
+    "photoBoxPx": [
+     718,
+     480,
+     739,
+     499
+    ]
+   }
+  ],
+  "colours": {
+   "case": "#1b1b1d",
+   "cap": "#1c1c1e",
+   "legend": "#e4e4e8",
+   "accents": {
+    "#700a03": "#1c1c1e"
+   }
+  },
+  "internals": {
+   "mechanism": "unknown",
+   "resolution": {
+    "step": "description",
+    "build": "mx-plate-pcb",
+    "note": "SteelSeries QX2 / OmniPoint-type mechanical switches (catalog/boards.json steelseries-apex lists QX2 for the full-size Apex 7) on a plate over a PCB: the MX build is the nearest the builder draws (assumed, the switches are not seen)."
+   },
+   "plate": {
+    "colour": "#1b1b1d"
+   }
+  },
+  "frontHeightMm": 18.0,
+  "backHeightMm": 24.0,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": -7.4,
+  "form": {
+   "size": "tkl",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:tkl_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "other",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 4.0,
+   "heightMm": {
+    "front": 18.0,
+    "back": 24.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Seen only from above; the stock caps are OEM-like sculpted rows (look, not sourced)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.2,
+    "by": "claude",
+    "note": "Not visible from above; catalog/boards.json steelseries-apex gives 40.3 mm overall for the full-size Apex 7 only (the TKL is not specced). A thin floating-key case is assumed."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The case's top face round the key grid in key units times 19.05 mm: the borders read against the key pitch (describe.bezelMm), the outline checked against the answers' corners, which keys.py straightens by and the camera is fitted to. catalog/boards.json has the full-size Apex 7 (436.7 x 139.2 mm), not the TKL."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Caps floating over a plate level with the thin rim: the MX housing's height above the plate."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US ANSI symbols."
+   },
+   "/layout/navCluster": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Six nav keys printed M1-M6 with INS/HOME/PG UP/DEL/END/PG DN; no Print Screen group (the OLED and the roller are there)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Black caps under blue-to-red per-key light; the legends' own colour is not visible, a light grey is assumed. M5's sampled red (#700a03) is the per-key light, set back to the black cap (describe.colours.accents)."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The thin rim round the floating caps read against the key grid: 1.5 mm at the sides (the caps' feet nearly reach the frame's edge), 4.5 mm behind the F-row, 7.3 mm in front of the bottom row (to the front lip, the answers' front corners at y 679-680 px). The corners' own fit would give a negative side border: the caps' tops stand above the frame and look larger from the camera. The camera is 16.5 degrees off vertical, so no silhouette fit runs; the drawn outline lies on the gold mask's edge all round."
+   },
+   "/internals/plate/colour": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Floating caps over a black top plate: the plate between the caps is as black as the case (the builder's default steel grey showed between the blocks)."
+   }
+  },
+  "bezelMm": {
+   "left": 1.5,
+   "top": 4.5,
+   "right": 1.5,
+   "bottom": 7.3
+  },
+  "cornersInCamera": true
+ },
+ "corners": [
+  [
+   148.5,
+   452.4
+  ],
+  [
+   745.5,
+   450.8
+  ],
+  [
+   766.0,
+   678.9
+  ],
+  [
+   119.8,
+   680.4
+  ]
+ ],
+ "fitAxes": {
+  "arrows": "x",
+  "esc": "",
+  "f1": "x",
+  "f5": "x",
+  "f9": "x"
+ }
+}

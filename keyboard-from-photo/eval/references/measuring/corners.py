@@ -77,8 +77,15 @@ def fit_quad(points, quad, skip=0.08, reach=0.33, rounds=3):
     return quad
 
 
+def gold_file(kind, name):
+    """A gold photo's or mask's file: in eval/gold/<kind>/, or for a private photo (no open licence,
+    never committed) in eval/gold/private/<kind>/."""
+    own = GOLD / kind / name
+    return own if own.exists() else GOLD / "private" / kind / name
+
+
 def corners(id_, piece=0):
-    mask = np.array(Image.open(GOLD / "masks" / f"{id_}.png")) > 127
+    mask = np.array(Image.open(gold_file("masks", f"{id_}.png"))) > 127
     h, w = mask.shape
     start = json.loads((GOLD / "teacher-corners.json").read_text())[id_][piece]
     quad = np.array(start) * [w, h]

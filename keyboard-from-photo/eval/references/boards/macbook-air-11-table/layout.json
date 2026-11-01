@@ -1,0 +1,606 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: 11-inch MacBook Air (late 2010), aluminium, open on a wooden table, seen from the front left and above. Black island keys on the silver deck; the legends are too small and blurred to read one by one, so the US English set is assumed from the long left shift, one-row return and the readable words (shift, return, command, option, control). Read on a straightened copy of the deck: a short F-row of 14 (esc, F1-F12, eject), ` 1-0 - = and a 1.5 u delete; tab 1.5 u, \\ 1 u; caps lock 1.75 u, return 1.75 u; shifts 2.25 u; fn, control, option, command 1.25 u, a 5 u space bar, command 1.25 u, option, half-height arrows (left, down, right below, up above down). The trackpad below; the lid with its screen behind.",
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "arrows": [
+   11.5,
+   0
+  ],
+  "arrows2": [
+   12.5,
+   0
+  ]
+ },
+ "boardU": [
+  15.66,
+  10.12
+ ],
+ "perspective": true,
+ "seams": "any",
+ "fitAxes": {
+  "f": "x",
+  "arrows": "",
+  "arrows2": ""
+ },
+ "guess": [
+  40.2,
+  22,
+  13.6
+ ],
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1.0357142857142858x0.7 | F1:1.0357142857142858x0.7 | F2:1.0357142857142858x0.7 | F3:1.0357142857142858x0.7 | F4:1.0357142857142858x0.7 | F5:1.0357142857142858x0.7 | F6:1.0357142857142858x0.7 | F7:1.0357142857142858x0.7 | F8:1.0357142857142858x0.7 | F9:1.0357142857142858x0.7 | F10:1.0357142857142858x0.7 | F11:1.0357142857142858x0.7 | F12:1.0357142857142858x0.7 | Eject:1.0357142857142858x0.7"
+  ],
+  [
+   "main",
+   0.7,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Delete:1.5"
+  ],
+  [
+   "main",
+   1.7,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1"
+  ],
+  [
+   "main",
+   2.7,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Return:1.75"
+  ],
+  [
+   "main",
+   3.7,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.25"
+  ],
+  [
+   "main",
+   4.7,
+   "Fn:1 | Control:1 | Option:1 | Command:1.25 | Space:5 | Right Command:1.25 | Right Option:1"
+  ],
+  [
+   "arrows",
+   5.2,
+   "Left:1x0.5 | Down:1x0.5 | Right:1x0.5"
+  ],
+  [
+   "arrows2",
+   4.7,
+   "Up:1x0.5"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "esc",
+   "style": "small"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "stack"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Delete": {
+   "main": "delete",
+   "style": "right-bottom"
+  },
+  "Tab": {
+   "main": "tab",
+   "style": "left-bottom"
+  },
+  "Caps Lock": {
+   "main": "caps lock",
+   "extra": [
+    "●"
+   ],
+   "style": "left-bottom"
+  },
+  "Return": {
+   "main": "return",
+   "extra": [
+    "enter"
+   ],
+   "style": "right-bottom"
+  },
+  "Shift": {
+   "main": "shift",
+   "style": "left-bottom"
+  },
+  "Right Shift": {
+   "main": "shift",
+   "style": "right-bottom"
+  },
+  "Fn": {
+   "main": "fn",
+   "style": "left-bottom"
+  },
+  "F1": {
+   "main": "☼",
+   "extra": [
+    "F1"
+   ],
+   "style": "fkey-apple"
+  },
+  "F2": {
+   "main": "☀",
+   "extra": [
+    "F2"
+   ],
+   "style": "fkey-apple"
+  },
+  "F3": {
+   "main": "⧉",
+   "extra": [
+    "F3"
+   ],
+   "style": "fkey-apple"
+  },
+  "F4": {
+   "main": "▦",
+   "extra": [
+    "F4"
+   ],
+   "style": "fkey-apple"
+  },
+  "F5": {
+   "main": "",
+   "extra": [
+    "F5"
+   ],
+   "style": "fkey-apple"
+  },
+  "F6": {
+   "main": "",
+   "extra": [
+    "F6"
+   ],
+   "style": "fkey-apple"
+  },
+  "F7": {
+   "main": "⏪",
+   "extra": [
+    "F7"
+   ],
+   "style": "fkey-apple"
+  },
+  "F8": {
+   "main": "⏯",
+   "extra": [
+    "F8"
+   ],
+   "style": "fkey-apple"
+  },
+  "F9": {
+   "main": "⏩",
+   "extra": [
+    "F9"
+   ],
+   "style": "fkey-apple"
+  },
+  "F10": {
+   "main": "🔇",
+   "extra": [
+    "F10"
+   ],
+   "style": "fkey-apple"
+  },
+  "F11": {
+   "main": "🔉",
+   "extra": [
+    "F11"
+   ],
+   "style": "fkey-apple"
+  },
+  "F12": {
+   "main": "🔊",
+   "extra": [
+    "F12"
+   ],
+   "style": "fkey-apple"
+  },
+  "Eject": {
+   "main": "⏏",
+   "style": "center"
+  },
+  "Control": {
+   "main": "control",
+   "style": "left-bottom"
+  },
+  "Option": {
+   "main": "option",
+   "extra": [
+    "alt"
+   ],
+   "style": "apple-mod"
+  },
+  "Command": {
+   "main": "command",
+   "extra": [
+    "⌘"
+   ],
+   "style": "apple-mod"
+  },
+  "Right Command": {
+   "main": "command",
+   "extra": [
+    "⌘"
+   ],
+   "style": "apple-mod"
+  },
+  "Right Option": {
+   "main": "option",
+   "extra": [
+    "alt"
+   ],
+   "style": "apple-mod"
+  },
+  "Left": {
+   "main": "◀",
+   "style": "small"
+  },
+  "Up": {
+   "main": "▲",
+   "style": "small"
+  },
+  "Down": {
+   "main": "▼",
+   "style": "small"
+  },
+  "Right": {
+   "main": "▶",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#d8d8d8",
+ "profile": "chiclet",
+ "describe": {
+  "name": "MacBook Air 11-inch (late 2010), US",
+  "colours": {
+   "case": "#d2d0cc",
+   "cap": "#1c1c1e",
+   "legend": "#d8d8d8",
+   "accents": {
+    "#5f5754": "#1c1c1e"
+   }
+  },
+  "internals": {
+   "mechanism": "scissor",
+   "resolution": {
+    "step": "cues",
+    "build": "scissor-membrane",
+    "note": "Island keys on a laptop deck: scissor keys over a membrane, the known build of this class (assumed, not visible)."
+   }
+  },
+  "pitchMm": 19.065,
+  "caseSizeMm": [
+   300.0,
+   192.0
+  ],
+  "fitHeights": false,
+  "frontHeightMm": 2.0,
+  "backHeightMm": 11.0,
+  "cornerRadiusMm": 8.0,
+  "keySinkMm": 1.2,
+  "decals": [
+   {
+    "kind": "other",
+    "text": "trackpad",
+    "photoBoxPx": [
+     294,
+     552,
+     537,
+     584
+    ]
+   }
+  ],
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "chiclet",
+   "integration": "laptop"
+  },
+  "layout": {
+   "standard": "ansi",
+   "enter": "other",
+   "leftShift": "ansi",
+   "rightShift": "other",
+   "backspace": "other",
+   "bottomRow": "apple",
+   "functionRow": "half-height",
+   "arrows": "inverted-t-half-height",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "chiclet",
+   "sculpt": "uniform",
+   "dish": "flat",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "mac",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "brushed",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "integrates": [
+    "computer",
+    "battery"
+   ]
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Flat island caps; drawn with the builder's approximate chiclet shape (no sourced numbers)."
+   },
+   "/form/integration": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "The gold mask covers the whole open laptop, screen and lid included; the builder draws only the base as a wedge and cannot draw a lid or a screen, so the reference covers the base alone and its IoU against the mask is low by construction."
+   },
+   "/keycaps/legends/language": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Legends too small to read one by one; US English from the ANSI shapes and the English words that can be read. Every key's legend is the US Apple set (assumed)."
+   },
+   "/layout/pitchMm": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-macbook-air-11",
+    "note": "Apple's width for the 11-inch Air, 300 mm (support.apple.com/kb/SP631, the mid-2011 model in the same case), over the base's width in key units from the fit (15.74 u)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Apple gives 3-17 mm for the closed laptop (SP631); the base alone assumed 2 mm in front and 11 mm at the back. Kept, not fitted: the gold mask holds the lid."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "The trackpad: corners read by eye (328,518; 545,553; 515,620; 270,580 px), put on the case top through the fitted camera (about 107 x 62 mm). The photo box is chosen so that its corners' bounds on the case top are that rectangle (a plain box round the turned trackpad took in the space bar and the table)."
+   }
+  }
+ },
+ "corners": [
+  [
+   257.0,
+   398.0
+  ],
+  [
+   810.0,
+   468.0
+  ],
+  [
+   755.0,
+   668.0
+  ],
+  [
+   62.0,
+   553.0
+  ]
+ ]
+}

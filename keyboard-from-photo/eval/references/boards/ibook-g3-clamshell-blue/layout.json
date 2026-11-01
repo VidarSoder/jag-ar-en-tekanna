@@ -1,0 +1,750 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01: Apple iBook G3 clamshell (M6411, Blueberry), open, seen from the front left on a dark table; the gold mask is the base only (cut at the hinge slot), so the reference is the base and its keyboard. US English, low laptop keys yellowed with age, dark grey legends, on a frosted white top case with a blue rim. A half-height F-row of esc and F1-F12 in three groups of four, half a key apart; ` 1-0 - = and a 1.5 u delete; tab 1.5 u, \\ 1 u; caps lock 1.75 u, return 1.75 u (enter above it); shifts 2.25 u; fn, ctrl, option, the Apple-and-⌘ key 1.25 u, a 5 u space bar, enter 1.25 u, option, then the left arrow, up over down (half height) and the right arrow. Small blue numeric-pad legends on the right-hand keys are seen but too small to read, so they are not recorded; the F-key icons are not recorded either. Key plane from eleven key centres marked by eye on a gridded crop (anchors). The trackpad with its blue button in the palm rest, the power button behind the keys at the right and a speaker grille at the back left.",
+ "corners": [
+  [
+   410.9,
+   1192.5
+  ],
+  [
+   1367.0,
+   1080.0
+  ],
+  [
+   1833.6,
+   1470.2
+  ],
+  [
+   432.0,
+   1678.9
+  ]
+ ],
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "arrows": [
+   12.5,
+   0
+  ],
+  "right": [
+   13.5,
+   0
+  ]
+ },
+ "boardU": [
+  14.5,
+  5.5
+ ],
+ "perspective": true,
+ "guess": [
+  60,
+  40,
+  40
+ ],
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1x0.5 | _:0.5 | F1:1x0.5 | F2:1x0.5 | F3:1x0.5 | F4:1x0.5 | _:0.5 | F5:1x0.5 | F6:1x0.5 | F7:1x0.5 | F8:1x0.5 | _:0.5 | F9:1x0.5 | F10:1x0.5 | F11:1x0.5 | F12:1x0.5"
+  ],
+  [
+   "main",
+   0.5,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Delete:1.5"
+  ],
+  [
+   "main",
+   1.5,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1"
+  ],
+  [
+   "main",
+   2.5,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Return:1.75"
+  ],
+  [
+   "main",
+   3.5,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.25"
+  ],
+  [
+   "main",
+   4.5,
+   "Fn:1 | Ctrl:1 | Option:1 | Command:1.25 | Space:5 | Enter:1.25 | Right Option:1 | Left:1"
+  ],
+  [
+   "arrows",
+   4.5,
+   "Up:1x0.5"
+  ],
+  [
+   "arrows",
+   5.0,
+   "Down:1x0.5"
+  ],
+  [
+   "right",
+   4.5,
+   "Right:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "esc",
+   "style": "small"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "stack"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Delete": {
+   "main": "delete",
+   "style": "right-bottom"
+  },
+  "Tab": {
+   "main": "tab",
+   "style": "left-bottom"
+  },
+  "Caps Lock": {
+   "main": "caps lock",
+   "extra": [
+    "●"
+   ],
+   "style": "left-bottom"
+  },
+  "Return": {
+   "main": "return",
+   "extra": [
+    "enter"
+   ],
+   "style": "right-bottom"
+  },
+  "Shift": {
+   "main": "shift",
+   "style": "left-bottom"
+  },
+  "Right Shift": {
+   "main": "shift",
+   "style": "right-bottom"
+  },
+  "Fn": {
+   "main": "fn",
+   "style": "left-bottom"
+  },
+  "F1": {
+   "main": "",
+   "extra": [
+    "F1"
+   ],
+   "style": "fkey-apple"
+  },
+  "F2": {
+   "main": "",
+   "extra": [
+    "F2"
+   ],
+   "style": "fkey-apple"
+  },
+  "F3": {
+   "main": "",
+   "extra": [
+    "F3"
+   ],
+   "style": "fkey-apple"
+  },
+  "F4": {
+   "main": "",
+   "extra": [
+    "F4"
+   ],
+   "style": "fkey-apple"
+  },
+  "F5": {
+   "main": "",
+   "extra": [
+    "F5"
+   ],
+   "style": "fkey-apple"
+  },
+  "F6": {
+   "main": "",
+   "extra": [
+    "F6"
+   ],
+   "style": "fkey-apple"
+  },
+  "F7": {
+   "main": "",
+   "extra": [
+    "F7"
+   ],
+   "style": "fkey-apple"
+  },
+  "F8": {
+   "main": "",
+   "extra": [
+    "F8"
+   ],
+   "style": "fkey-apple"
+  },
+  "F9": {
+   "main": "",
+   "extra": [
+    "F9"
+   ],
+   "style": "fkey-apple"
+  },
+  "F10": {
+   "main": "",
+   "extra": [
+    "F10"
+   ],
+   "style": "fkey-apple"
+  },
+  "F11": {
+   "main": "",
+   "extra": [
+    "F11"
+   ],
+   "style": "fkey-apple"
+  },
+  "F12": {
+   "main": "",
+   "extra": [
+    "F12"
+   ],
+   "style": "fkey-apple"
+  },
+  "Ctrl": {
+   "main": "ctrl",
+   "style": "left-bottom"
+  },
+  "Option": {
+   "main": "option",
+   "style": "small"
+  },
+  "Command": {
+   "main": "",
+   "extra": [
+    "⌘"
+   ],
+   "style": "apple-mod"
+  },
+  "Enter": {
+   "main": "enter",
+   "style": "small"
+  },
+  "Left": {
+   "main": "◀",
+   "style": "center"
+  },
+  "Up": {
+   "main": "▲",
+   "style": "center"
+  },
+  "Down": {
+   "main": "▼",
+   "style": "center"
+  },
+  "Right": {
+   "main": "▶",
+   "style": "center"
+  },
+  "Right Option": {
+   "main": "option",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#4a4a48",
+ "profile": "chiclet",
+ "describe": {
+  "name": "Apple iBook G3 (clamshell, Blueberry), US",
+  "internals": {
+   "mechanism": "scissor",
+   "resolution": {
+    "step": "cues",
+    "build": "scissor-membrane",
+    "note": "Island keys on a laptop deck: scissor keys over a membrane, the known build of this class (assumed, not visible)."
+   }
+  },
+  "fitHeights": false,
+  "frontHeightMm": 28.0,
+  "backHeightMm": 34.0,
+  "cornerRadiusMm": 45.0,
+  "keySinkMm": 1.0,
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "chiclet",
+   "integration": "laptop"
+  },
+  "layout": {
+   "standard": "ansi",
+   "enter": "other",
+   "leftShift": "ansi",
+   "rightShift": "other",
+   "backspace": "other",
+   "bottomRow": "apple",
+   "functionRow": "half-height",
+   "arrows": "inverted-t-half-height",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "chiclet",
+   "sculpt": "uniform",
+   "dish": "flat",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "mac",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "glossy",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "flat",
+   "integrates": [
+    "computer",
+    "battery",
+    "storage-drive",
+    "speakers"
+   ]
+  },
+  "colours": {
+   "case": "#eeece4",
+   "cap": "#e6dcbc",
+   "legend": "#4a4a48"
+  },
+  "decals": [
+   {
+    "kind": "other",
+    "text": "trackpad",
+    "photoQuadPx": [
+     [
+      970,
+      1405
+     ],
+     [
+      1205,
+      1398
+     ],
+     [
+      1212,
+      1500
+     ],
+     [
+      985,
+      1507
+     ]
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "trackpad button",
+    "photoBoxPx": [
+     1022,
+     1535,
+     1415,
+     1603
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "power button",
+    "photoBoxPx": [
+     1222,
+     1150,
+     1262,
+     1182
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "speaker grille",
+    "photoBoxPx": [
+     530,
+     1225,
+     650,
+     1285
+    ]
+   }
+  ],
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "Low flat laptop caps; drawn with the builder's approximate chiclet shape (no sourced numbers)."
+   },
+   "/form/integration": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "The gold mask is the base only (cut at the hinge slot); the lid, the screen and the blue hinge barrels are left out of the reference, and the builder could not draw them."
+   },
+   "/layout/pitchMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "No catalog/boards.json entry for the iBook G3: the standard 19.05 mm pitch, so the base comes out at the key grid's scale, not Apple's size."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "The trackpad (corners read by eye), its blue button, the power button and the speaker grille, boxed in the photo by eye and put on the case top through the fitted camera; the builder has no trackpad part, so they are flat prints of the photo on the deck."
+   },
+   "/case/outline": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The clamshell base is a rounded, bulging shell with a blue rim and a raised back corner behind the right hinge; the builder draws a rounded-rectangle wedge, so the shell's curves and the blue rim are not drawn (the rim takes the top case's colour)."
+   },
+   "/keys": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "Every key read on contrast-stretched crops; the blue numeric-pad legends and the F-key icons could not be read and are not recorded."
+   }
+  }
+ },
+ "anchors": [
+  {
+   "u": [
+    1.5,
+    1.0
+   ],
+   "px": [
+    548,
+    1321
+   ],
+   "key": "1"
+  },
+  {
+   "u": [
+    10.5,
+    1.0
+   ],
+   "px": [
+    1231,
+    1237
+   ],
+   "key": "0"
+  },
+  {
+   "u": [
+    2.0,
+    2.0
+   ],
+   "px": [
+    602,
+    1344
+   ],
+   "key": "Q"
+  },
+  {
+   "u": [
+    11.0,
+    2.0
+   ],
+   "px": [
+    1287,
+    1254
+   ],
+   "key": "P"
+  },
+  {
+   "u": [
+    2.25,
+    3.0
+   ],
+   "px": [
+    644,
+    1369
+   ],
+   "key": "A"
+  },
+  {
+   "u": [
+    10.25,
+    3.0
+   ],
+   "px": [
+    1258,
+    1290
+   ],
+   "key": "L"
+  },
+  {
+   "u": [
+    2.75,
+    4.0
+   ],
+   "px": [
+    704,
+    1392
+   ],
+   "key": "Z"
+  },
+  {
+   "u": [
+    8.75,
+    4.0
+   ],
+   "px": [
+    1171,
+    1331
+   ],
+   "key": "M"
+  },
+  {
+   "u": [
+    1.5,
+    5.0
+   ],
+   "px": [
+    619,
+    1448
+   ],
+   "key": "Ctrl"
+  },
+  {
+   "u": [
+    11.0,
+    5.0
+   ],
+   "px": [
+    1375,
+    1348
+   ],
+   "key": "Right Option"
+  },
+  {
+   "u": [
+    14.0,
+    5.0
+   ],
+   "px": [
+    1600,
+    1321
+   ],
+   "key": "Right"
+  }
+ ]
+}

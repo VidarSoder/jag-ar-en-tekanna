@@ -1,0 +1,605 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: white polycarbonate MacBook (13-inch, 2006), open, seen from the front right and well above on a white background. US English, flat white island keys with faint grey legends, read on a straightened copy of the deck. An F-row of 14 shorter keys (esc, F1-F12: brightness, mute and volume, num lock on F6, Exposé; eject); ` 1-0 - = and a 1.5 u delete; tab 1.5 u, \\ 1 u; caps lock 1.75 u with its light, return 1.75 u (enter above); shifts 2.25 u; fn, ctrl, option (alt), the Apple-and-⌘ key 1.25 u, a 5 u space bar, the right ⌘ 1.25 u, enter, then half-height arrows with home, page up, page down, end. A small numeric pad printed on 7 8 9, U I O, J K L, M (only the clearly read ones recorded). The power button at the deck's back right, the trackpad below.",
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "arrows": [
+   11.5,
+   0
+  ],
+  "arrows2": [
+   12.5,
+   0
+  ]
+ },
+ "boardU": [
+  16.9,
+  11.83
+ ],
+ "perspective": true,
+ "guess": [
+  57.5,
+  60,
+  91
+ ],
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1.0357142857142858x0.8 | F1:1.0357142857142858x0.8 | F2:1.0357142857142858x0.8 | F3:1.0357142857142858x0.8 | F4:1.0357142857142858x0.8 | F5:1.0357142857142858x0.8 | F6:1.0357142857142858x0.8 | F7:1.0357142857142858x0.8 | F8:1.0357142857142858x0.8 | F9:1.0357142857142858x0.8 | F10:1.0357142857142858x0.8 | F11:1.0357142857142858x0.8 | F12:1.0357142857142858x0.8 | Eject:1.0357142857142858x0.8"
+  ],
+  [
+   "main",
+   0.8,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Delete:1.5"
+  ],
+  [
+   "main",
+   1.8,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1"
+  ],
+  [
+   "main",
+   2.8,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Return:1.75"
+  ],
+  [
+   "main",
+   3.8,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.25"
+  ],
+  [
+   "main",
+   4.8,
+   "Fn:1 | Ctrl:1 | Option:1 | Command:1.25 | Space:5 | Right Command:1.25 | Enter:1"
+  ],
+  [
+   "arrows",
+   5.3,
+   "Left:1x0.5 | Down:1x0.5 | Right:1x0.5"
+  ],
+  [
+   "arrows2",
+   4.8,
+   "Up:1x0.5"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "esc",
+   "style": "small"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "stack"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack",
+   "altgr": "7"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack",
+   "altgr": "8"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack",
+   "altgr": "9"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center",
+   "altgr": "4"
+  },
+  "I": {
+   "main": "I",
+   "style": "center",
+   "altgr": "5"
+  },
+  "O": {
+   "main": "O",
+   "style": "center",
+   "altgr": "6"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center",
+   "altgr": "1"
+  },
+  "K": {
+   "main": "K",
+   "style": "center",
+   "altgr": "2"
+  },
+  "L": {
+   "main": "L",
+   "style": "center",
+   "altgr": "3"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center",
+   "altgr": "0"
+  },
+  "Delete": {
+   "main": "delete",
+   "style": "right-bottom"
+  },
+  "Tab": {
+   "main": "tab",
+   "style": "left-bottom"
+  },
+  "Caps Lock": {
+   "main": "caps lock",
+   "extra": [
+    "●"
+   ],
+   "style": "left-bottom"
+  },
+  "Return": {
+   "main": "return",
+   "extra": [
+    "enter"
+   ],
+   "style": "right-bottom"
+  },
+  "Shift": {
+   "main": "shift",
+   "style": "left-bottom"
+  },
+  "Right Shift": {
+   "main": "shift",
+   "style": "right-bottom"
+  },
+  "Fn": {
+   "main": "fn",
+   "style": "left-bottom"
+  },
+  "F1": {
+   "main": "☼",
+   "extra": [
+    "F1"
+   ],
+   "style": "fkey-apple"
+  },
+  "F2": {
+   "main": "☀",
+   "extra": [
+    "F2"
+   ],
+   "style": "fkey-apple"
+  },
+  "F3": {
+   "main": "🔇",
+   "extra": [
+    "F3"
+   ],
+   "style": "fkey-apple"
+  },
+  "F4": {
+   "main": "🔉",
+   "extra": [
+    "F4"
+   ],
+   "style": "fkey-apple"
+  },
+  "F5": {
+   "main": "🔊",
+   "extra": [
+    "F5"
+   ],
+   "style": "fkey-apple"
+  },
+  "F6": {
+   "main": "num\nlock",
+   "extra": [
+    "F6"
+   ],
+   "style": "fkey-apple"
+  },
+  "F7": {
+   "main": "⧉",
+   "extra": [
+    "F7"
+   ],
+   "style": "fkey-apple"
+  },
+  "F8": {
+   "main": "",
+   "extra": [
+    "F8"
+   ],
+   "style": "fkey-apple"
+  },
+  "F9": {
+   "main": "",
+   "extra": [
+    "F9"
+   ],
+   "style": "fkey-apple"
+  },
+  "F10": {
+   "main": "",
+   "extra": [
+    "F10"
+   ],
+   "style": "fkey-apple"
+  },
+  "F11": {
+   "main": "",
+   "extra": [
+    "F11"
+   ],
+   "style": "fkey-apple"
+  },
+  "F12": {
+   "main": "",
+   "extra": [
+    "F12"
+   ],
+   "style": "fkey-apple"
+  },
+  "Eject": {
+   "main": "⏏",
+   "style": "center"
+  },
+  "Ctrl": {
+   "main": "ctrl",
+   "style": "left-bottom"
+  },
+  "Option": {
+   "main": "option",
+   "extra": [
+    "alt"
+   ],
+   "style": "apple-mod"
+  },
+  "Command": {
+   "main": "",
+   "extra": [
+    "⌘"
+   ],
+   "style": "apple-mod"
+  },
+  "Right Command": {
+   "main": "",
+   "extra": [
+    "⌘"
+   ],
+   "style": "apple-mod"
+  },
+  "Enter": {
+   "main": "enter",
+   "style": "small"
+  },
+  "Left": {
+   "main": "◀ home",
+   "style": "small"
+  },
+  "Up": {
+   "main": "page ▲",
+   "style": "small"
+  },
+  "Down": {
+   "main": "page ▼",
+   "style": "small"
+  },
+  "Right": {
+   "main": "end ▶",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#8c8c8c",
+ "profile": "chiclet",
+ "describe": {
+  "name": "MacBook 13-inch (2006), white, US",
+  "colours": {
+   "case": "#f0f0ee",
+   "cap": "#f5f5f3",
+   "legend": "#8c8c8c"
+  },
+  "internals": {
+   "mechanism": "scissor",
+   "resolution": {
+    "step": "cues",
+    "build": "scissor-membrane",
+    "note": "Island keys on a laptop deck: scissor keys over a membrane, the known build of this class (assumed, not visible)."
+   }
+  },
+  "pitchMm": 19.1,
+  "caseSizeMm": [
+   325.0,
+   227.0
+  ],
+  "fitHeights": false,
+  "frontHeightMm": 18.0,
+  "backHeightMm": 20.0,
+  "cornerRadiusMm": 8.0,
+  "keySinkMm": 0.5,
+  "decals": [
+   {
+    "kind": "other",
+    "text": "trackpad and button",
+    "photoBoxPx": [
+     1342,
+     1018,
+     1342,
+     1286
+    ]
+   }
+  ],
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "chiclet",
+   "integration": "laptop"
+  },
+  "layout": {
+   "standard": "ansi",
+   "enter": "other",
+   "leftShift": "ansi",
+   "rightShift": "other",
+   "backspace": "other",
+   "bottomRow": "apple",
+   "functionRow": "half-height",
+   "arrows": "inverted-t-half-height",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "chiclet",
+   "sculpt": "uniform",
+   "dish": "flat",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "mac",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "glossy",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "flat",
+   "integrates": [
+    "computer",
+    "battery",
+    "storage-drive"
+   ]
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Flat island caps; drawn with the builder's approximate chiclet shape (no sourced numbers)."
+   },
+   "/form/integration": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "The gold mask covers the whole open laptop, screen and lid included; the builder draws only the base as a wedge and cannot draw a lid or a screen, so the reference covers the base alone and its IoU against the mask is low by construction."
+   },
+   "/layout/pitchMm": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-macbook-2006",
+    "note": "Apple's width, 325 mm (support.apple.com/kb/SP23), over the base's width in key units from the fit (17.02 u)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Apple gives 27.5 mm for the closed laptop (SP23); the base alone assumed 18 mm in front and 20 mm at the back. Kept, not fitted: the gold mask holds the lid, which would pull a fitted back far too tall."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "The trackpad and its button: corners read by eye on a contrast-stretched crop (1350,1020; 1580,1115; 1325,1280; 1100,1160 px), put on the case top through the fitted camera (about 96 x 71 mm, 4 mm from the front). The photo box is chosen so that its corners' bounds on the case top are that rectangle; with the board turned about 45 degrees in the photo it is a vertical line (x 1342, y 1018-1286). The power button is not drawn (barely visible)."
+   },
+   "/keys": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The small numeric-pad legends are recorded (altgr) only on 7 8 9, U I O, J K L and M, where they could be read; the F-key icons beyond F7 were not readable and are left blank."
+   }
+  }
+ },
+ "corners": [
+  [
+   340.0,
+   1110.1
+  ],
+  [
+   1181.0,
+   754.0
+  ],
+  [
+   1832.1,
+   957.9
+  ],
+  [
+   1008.0,
+   1571.9
+  ]
+ ]
+}

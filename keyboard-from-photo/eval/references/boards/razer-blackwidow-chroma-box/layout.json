@@ -1,0 +1,877 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: a Razer BlackWidow Chroma (the first, 2014 model), US ANSI, on its box in a shop, photographed from a little in front of straight above. 109 key places: Esc, F1-F12 in groups of four with Razer's function icons under the F-keys (mute, volume, media, macro record, gaming mode, light), PrtSc/ScrLk/Pause (a moon on Pause), a column of five macro keys M1-M5 left of the main block, the standard ANSI main block, nav block, arrows and numpad. Razer's own type: lower-case names, the number row's digit above its shifted sign (carried as extra[0] so the numpad arrangement draws it below). A shop display: some caps moved, read as they sit: home row A, (no cap), D, F, G, H, K, M, L; bottom row Z, B, (no cap), X, N, J, S. Two caps are gone (the S and C places), showing green Razer switches; the C and V caps are nowhere on the board. Those two keys carry state cap-missing (layout.json states): built with the switch and no cap. The F-row sits off the standard places: F1 at about 2.5 u, F5 at 6.7, F9 at 11.05 u (measured), with narrow gaps between the groups. The case flares toward the front (its sides slant out); the builder's case is a rectangle, so its border (describe.bezelMm, read against the silhouette) is a compromise between the narrower back and the wider front, and the deep front lip with the Razer logo is in the front border.",
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   2.65,
+   0
+  ],
+  "f5": [
+   6.85,
+   0
+  ],
+  "f9": [
+   11.05,
+   0
+  ],
+  "fnav": [
+   15.25,
+   0
+  ],
+  "macro": [
+   -1.25,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   15.25,
+   0
+  ],
+  "pad": [
+   18.5,
+   0
+  ]
+ },
+ "guess": [
+  75,
+  100,
+  62
+ ],
+ "perspective": true,
+ "corners": [
+  [
+   85.1,
+   462.0
+  ],
+  [
+   1838.0,
+   466.0
+  ],
+  [
+   1897.9,
+   1016.1
+  ],
+  [
+   0.0,
+   1007.0
+  ]
+ ],
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fnav",
+   0,
+   "Print Screen:1 | Scroll Lock:1 | Pause:1"
+  ],
+  [
+   "macro",
+   1.25,
+   "M1:1"
+  ],
+  [
+   "macro",
+   2.25,
+   "M2:1"
+  ],
+  [
+   "macro",
+   3.25,
+   "M3:1"
+  ],
+  [
+   "macro",
+   4.25,
+   "M4:1"
+  ],
+  [
+   "macro",
+   5.25,
+   "M5:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | No cap 1:1 | D:1 | F:1 | G:1 | H:1 | K:1 | M:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:2.25 | Z:1 | B:1 | No cap 2:1 | X:1 | N:1 | J:1 | S:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Fn:1.25 | Menu:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "nav",
+   1.25,
+   "Insert:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   2.25,
+   "Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "arrows",
+   4.25,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   1.25,
+   "Num Lock:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2.25,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   3.25,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   4.25,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   5.25,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "esc",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "extra": [
+    "🔇"
+   ],
+   "style": "fkey"
+  },
+  "F2": {
+   "main": "F2",
+   "extra": [
+    "🔉"
+   ],
+   "style": "fkey"
+  },
+  "F3": {
+   "main": "F3",
+   "extra": [
+    "🔊"
+   ],
+   "style": "fkey"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "extra": [
+    "⏮"
+   ],
+   "style": "fkey"
+  },
+  "F6": {
+   "main": "F6",
+   "extra": [
+    "⏯"
+   ],
+   "style": "fkey"
+  },
+  "F7": {
+   "main": "F7",
+   "extra": [
+    "⏭"
+   ],
+   "style": "fkey"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "extra": [
+    "Ⓜ"
+   ],
+   "style": "fkey"
+  },
+  "F10": {
+   "main": "F10",
+   "extra": [
+    "◎"
+   ],
+   "style": "fkey"
+  },
+  "F11": {
+   "main": "F11",
+   "extra": [
+    "▭"
+   ],
+   "style": "fkey"
+  },
+  "F12": {
+   "main": "F12",
+   "extra": [
+    "▭"
+   ],
+   "style": "fkey"
+  },
+  "Print Screen": {
+   "main": "prt sc\nsys rq",
+   "style": "small"
+  },
+  "Scroll Lock": {
+   "main": "scr\nlk",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "pause\nbreak",
+   "extra": [
+    "☾"
+   ],
+   "style": "fkey"
+  },
+  "M1": {
+   "main": "M1",
+   "style": "small"
+  },
+  "M2": {
+   "main": "M2",
+   "style": "small"
+  },
+  "M3": {
+   "main": "M3",
+   "style": "small"
+  },
+  "M4": {
+   "main": "M4",
+   "style": "small"
+  },
+  "M5": {
+   "main": "M5",
+   "style": "small"
+  },
+  "`": {
+   "main": "`",
+   "extra": [
+    "~"
+   ],
+   "style": "numpad"
+  },
+  "1": {
+   "main": "1",
+   "extra": [
+    "!"
+   ],
+   "style": "numpad"
+  },
+  "2": {
+   "main": "2",
+   "extra": [
+    "@"
+   ],
+   "style": "numpad"
+  },
+  "3": {
+   "main": "3",
+   "extra": [
+    "#"
+   ],
+   "style": "numpad"
+  },
+  "4": {
+   "main": "4",
+   "extra": [
+    "$"
+   ],
+   "style": "numpad"
+  },
+  "5": {
+   "main": "5",
+   "extra": [
+    "%"
+   ],
+   "style": "numpad"
+  },
+  "6": {
+   "main": "6",
+   "extra": [
+    "^"
+   ],
+   "style": "numpad"
+  },
+  "7": {
+   "main": "7",
+   "extra": [
+    "&"
+   ],
+   "style": "numpad"
+  },
+  "8": {
+   "main": "8",
+   "extra": [
+    "*"
+   ],
+   "style": "numpad"
+  },
+  "9": {
+   "main": "9",
+   "extra": [
+    "("
+   ],
+   "style": "numpad"
+  },
+  "0": {
+   "main": "0",
+   "extra": [
+    ")"
+   ],
+   "style": "numpad"
+  },
+  "-": {
+   "main": "-",
+   "extra": [
+    "_"
+   ],
+   "style": "numpad"
+  },
+  "=": {
+   "main": "=",
+   "extra": [
+    "+"
+   ],
+   "style": "numpad"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "tab",
+   "style": "small"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "[": {
+   "main": "[",
+   "extra": [
+    "{"
+   ],
+   "style": "numpad"
+  },
+  "]": {
+   "main": "]",
+   "extra": [
+    "}"
+   ],
+   "style": "numpad"
+  },
+  "\\": {
+   "main": "\\",
+   "extra": [
+    "|"
+   ],
+   "style": "numpad"
+  },
+  "Caps Lock": {
+   "main": "caps\nlock",
+   "style": "small"
+  },
+  ";": {
+   "main": ";",
+   "extra": [
+    ":"
+   ],
+   "style": "numpad"
+  },
+  "'": {
+   "main": "'",
+   "extra": [
+    "\""
+   ],
+   "style": "numpad"
+  },
+  "Enter": {
+   "main": "enter\n↵",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "shift",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "shift",
+   "style": "small"
+  },
+  ",": {
+   "main": ",",
+   "extra": [
+    "<"
+   ],
+   "style": "numpad"
+  },
+  ".": {
+   "main": ".",
+   "extra": [
+    ">"
+   ],
+   "style": "numpad"
+  },
+  "/": {
+   "main": "/",
+   "extra": [
+    "?"
+   ],
+   "style": "numpad"
+  },
+  "Ctrl": {
+   "main": "ctrl",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "ctrl",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "alt",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "alt",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "FN",
+   "style": "small"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Insert": {
+   "main": "ins",
+   "style": "small"
+  },
+  "Home": {
+   "main": "home",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "page\nup",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "del",
+   "style": "small"
+  },
+  "End": {
+   "main": "end",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "page\ndown",
+   "style": "small"
+  },
+  "Up": {
+   "main": "^",
+   "style": "center"
+  },
+  "Left": {
+   "main": "<",
+   "style": "center"
+  },
+  "Down": {
+   "main": "v",
+   "style": "center"
+  },
+  "Right": {
+   "main": ">",
+   "style": "center"
+  },
+  "Num Lock": {
+   "main": "num\nlk",
+   "style": "small"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "-",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad Enter": {
+   "main": "enter",
+   "style": "small"
+  },
+  "Pad 7": {
+   "main": "7",
+   "extra": [
+    "home"
+   ],
+   "style": "numpad"
+  },
+  "Pad 8": {
+   "main": "8",
+   "extra": [
+    "^"
+   ],
+   "style": "numpad"
+  },
+  "Pad 9": {
+   "main": "9",
+   "extra": [
+    "pg up"
+   ],
+   "style": "numpad"
+  },
+  "Pad 4": {
+   "main": "4",
+   "extra": [
+    "<"
+   ],
+   "style": "numpad"
+  },
+  "Pad 6": {
+   "main": "6",
+   "extra": [
+    ">"
+   ],
+   "style": "numpad"
+  },
+  "Pad 1": {
+   "main": "1",
+   "extra": [
+    "end"
+   ],
+   "style": "numpad"
+  },
+  "Pad 2": {
+   "main": "2",
+   "extra": [
+    "v"
+   ],
+   "style": "numpad"
+  },
+  "Pad 3": {
+   "main": "3",
+   "extra": [
+    "pg dn"
+   ],
+   "style": "numpad"
+  },
+  "Pad 0": {
+   "main": "0",
+   "extra": [
+    "ins"
+   ],
+   "style": "numpad"
+  },
+  "Pad .": {
+   "main": ".",
+   "extra": [
+    "del"
+   ],
+   "style": "numpad"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "states": {
+  "No cap 1": "cap-missing",
+  "No cap 2": "cap-missing"
+ },
+ "legendColour": "#e0e0e0",
+ "describe": {
+  "name": "Razer BlackWidow Chroma, US ANSI, two caps gone and some moved",
+  "colours": {
+   "case": "#2a2b2e",
+   "cap": "#35373a",
+   "legend": "#e0e0e0",
+   "accents": {
+    "#cac9c1": "#35373a",
+    "#3e3d39": "#35373a"
+   }
+  },
+  "bezelMm": {
+   "left": 17.0,
+   "top": 24.0,
+   "right": 19.0,
+   "bottom": 33.0
+  },
+  "decals": [],
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "Razer's own MX-style mechanical switches (green, seen through the two missing caps) on a plate over a PCB; the plate, PCB and stabilizers drawn are the MX build's typical ones (assumed); the plate black, as seen between the caps."
+   },
+   "plate": {
+    "colour": "#161719"
+   }
+  },
+  "frontHeightMm": 14.0,
+  "backHeightMm": 20.0,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": -7.4,
+  "switches": {
+   "family": "mx",
+   "feel": "clicky",
+   "housingTopColour": "#1e1f21",
+   "housingBottomColour": "#1e1f21",
+   "stemColour": "#5cc93a"
+  },
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:fullsize_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "other",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "laser",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 4.0,
+   "heightMm": {
+    "front": 14.0,
+    "back": 20.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "assumed",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "A near top view shows little of the side profile; OEM-height sculpted rows (look)."
+   },
+   "/keycaps/legends/method": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Shine-through backlit legends on a Chroma board: laser-etched coating (product knowledge, not sourced)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json razer-blackwidow-huntsman has no numbers for the BlackWidow Chroma (only the V4 Pro and Huntsman V3 Pro, other cases); heights assumed (low: the caps float 16 mm over the case top)."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The key grid in key units times 19.05 mm plus a border read by eye (layout.json describe.bezelMm): the outline corners lie 16 mm under the floating caps' tops, so the key plane's straightening puts them too far in; the deep front lip carries the Razer logo. catalog/boards.json has no size for this model (its V4 Pro and Huntsman V3 Pro entries are other cases)."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Floating caps over a plate level with the rim (seen: the switches' housings stand on the flat deck): MX housing 6.6 mm above the plate plus a 0.8 mm seat."
+   },
+   "/switches": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Seen where two caps are gone: black housings and the large green stem of Razer's green (clicky) switches; the feel is the Razer Green's (product knowledge)."
+   },
+   "/internals": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "Green MX-style switches seen where two caps are gone."
+   }
+  }
+ }
+}

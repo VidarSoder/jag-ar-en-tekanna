@@ -1,0 +1,572 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: a Leopold FC660C (Topre), black case, dark grey caps, from straight in front and above on white. 66 keys counted: a 15 u block of five rows (Esc in the number row's first place, a 2 u Backspace, a 1.5 u \\ with ₩, a 2.25 u Enter, 2.25 u Shifts on both sides, a bottom row Ctrl, Windows, Alt 1.25 each, a 6 u space bar, Alt 한/영, Ctrl 한자, Fn 1.25 each), Insert and Delete in a column 0.5 u to the right, the up arrow at 14.5 u over a three-key arrow row at 13.5-16.5 u, flush against Fn (all measured off the photo's cap edges). Legends: English with Hangul at the lower right of the letters (the doubled consonants of Q W E R T O P at the upper right), shifted signs above the main one; F1-F12, PSc/SRq, ScrLk, Pse/Brk, Home, PgUp, End, PgDn, Del printed on the caps' fronts (the Fn layer), not in the description. A small Caps Lock light on the Caps Lock cap. The case border is read against the photo's outline (describe.bezelMm): the key fit, which lands on the caps' skirts as much as their tops in this view from in front, sits about 0.2 u right of the caps' true centres against the outline, so the border from the outline's corners came out 3.7 mm too wide on the left and about 2 mm too narrow on the right. Hangul is not drawn: the legend fonts have no Hangul (the characters stay in the description).",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ],
+  "ins": [
+   15.5,
+   0
+  ],
+  "arrows": [
+   13.5,
+   0
+  ]
+ },
+ "guess": [
+  105,
+  14,
+  16
+ ],
+ "corners": [
+  [
+   81.0,
+   107.0
+  ],
+  [
+   1844.9,
+   110.0
+  ],
+  [
+   1844.9,
+   691.0
+  ],
+  [
+   81.0,
+   692.0
+  ]
+ ],
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   2,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   3,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.25"
+  ],
+  [
+   "main",
+   4,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6 | Right Alt:1.25 | Right Ctrl:1.25 | Fn:1.25"
+  ],
+  [
+   "ins",
+   0,
+   "Insert:1"
+  ],
+  [
+   "ins",
+   1,
+   "Delete:1"
+  ],
+  [
+   "arrows",
+   3,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   4,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "Esc",
+   "style": "small"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack"
+  },
+  "Backspace": {
+   "main": "← Backspace",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "Tab ⇆",
+   "style": "small"
+  },
+  "Q": {
+   "main": "Q",
+   "extra": [
+    "ㅂ",
+    "ㅃ"
+   ],
+   "style": "letter-altgr"
+  },
+  "W": {
+   "main": "W",
+   "extra": [
+    "ㅈ",
+    "ㅉ"
+   ],
+   "style": "letter-altgr"
+  },
+  "E": {
+   "main": "E",
+   "extra": [
+    "ㄷ",
+    "ㄸ"
+   ],
+   "style": "letter-altgr"
+  },
+  "R": {
+   "main": "R",
+   "extra": [
+    "ㄱ",
+    "ㄲ"
+   ],
+   "style": "letter-altgr"
+  },
+  "T": {
+   "main": "T",
+   "extra": [
+    "ㅅ",
+    "ㅆ"
+   ],
+   "style": "letter-altgr"
+  },
+  "Y": {
+   "main": "Y",
+   "extra": [
+    "ㅛ"
+   ],
+   "style": "letter-altgr"
+  },
+  "U": {
+   "main": "U",
+   "extra": [
+    "ㅕ"
+   ],
+   "style": "letter-altgr"
+  },
+  "I": {
+   "main": "I",
+   "extra": [
+    "ㅑ"
+   ],
+   "style": "letter-altgr"
+  },
+  "O": {
+   "main": "O",
+   "extra": [
+    "ㅐ",
+    "ㅒ"
+   ],
+   "style": "letter-altgr"
+  },
+  "P": {
+   "main": "P",
+   "extra": [
+    "ㅔ",
+    "ㅖ"
+   ],
+   "style": "letter-altgr"
+  },
+  "A": {
+   "main": "A",
+   "extra": [
+    "ㅁ"
+   ],
+   "style": "letter-altgr"
+  },
+  "S": {
+   "main": "S",
+   "extra": [
+    "ㄴ"
+   ],
+   "style": "letter-altgr"
+  },
+  "D": {
+   "main": "D",
+   "extra": [
+    "ㅇ"
+   ],
+   "style": "letter-altgr"
+  },
+  "F": {
+   "main": "F",
+   "extra": [
+    "ㄹ"
+   ],
+   "style": "letter-altgr"
+  },
+  "G": {
+   "main": "G",
+   "extra": [
+    "ㅎ"
+   ],
+   "style": "letter-altgr"
+  },
+  "H": {
+   "main": "H",
+   "extra": [
+    "ㅗ"
+   ],
+   "style": "letter-altgr"
+  },
+  "J": {
+   "main": "J",
+   "extra": [
+    "ㅓ"
+   ],
+   "style": "letter-altgr"
+  },
+  "K": {
+   "main": "K",
+   "extra": [
+    "ㅏ"
+   ],
+   "style": "letter-altgr"
+  },
+  "L": {
+   "main": "L",
+   "extra": [
+    "ㅣ"
+   ],
+   "style": "letter-altgr"
+  },
+  "Z": {
+   "main": "Z",
+   "extra": [
+    "ㅋ"
+   ],
+   "style": "letter-altgr"
+  },
+  "X": {
+   "main": "X",
+   "extra": [
+    "ㅌ"
+   ],
+   "style": "letter-altgr"
+  },
+  "C": {
+   "main": "C",
+   "extra": [
+    "ㅊ"
+   ],
+   "style": "letter-altgr"
+  },
+  "V": {
+   "main": "V",
+   "extra": [
+    "ㅍ"
+   ],
+   "style": "letter-altgr"
+  },
+  "B": {
+   "main": "B",
+   "extra": [
+    "ㅠ"
+   ],
+   "style": "letter-altgr"
+  },
+  "N": {
+   "main": "N",
+   "extra": [
+    "ㅜ"
+   ],
+   "style": "letter-altgr"
+  },
+  "M": {
+   "main": "M",
+   "extra": [
+    "ㅡ"
+   ],
+   "style": "letter-altgr"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\ ₩",
+   "style": "stack"
+  },
+  "Caps Lock": {
+   "main": "CapsLock",
+   "style": "small"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  "Enter": {
+   "main": "Enter\n↵",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "⇧Shift",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "⇧Shift",
+   "style": "small"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "Alt 한/영",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl 한자",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "Insert",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "Delete",
+   "style": "small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#d4d6d4",
+ "describe": {
+  "name": "Leopold FC660C, black, US with Korean legends",
+  "decals": [],
+  "colours": {
+   "case": "#1c1e1e",
+   "cap": "#3e4442",
+   "legend": "#d4d6d4",
+   "accents": {
+    "#7c9089": "#3e4442",
+    "#2e3434": "#3e4442"
+   }
+  },
+  "bezelMm": {
+   "left": 2.5,
+   "top": 3.4,
+   "right": 6.4,
+   "bottom": 5.5
+  },
+  "internals": {
+   "mechanism": "topre",
+   "resolution": {
+    "step": "cues",
+    "build": "rubber-dome-membrane",
+    "note": "Topre electrostatic capacitive switches (the FC660C's, product knowledge) have no build of their own yet; the rubber-dome build is the nearest (assumed)."
+   }
+  },
+  "frontHeightMm": 20.0,
+  "backHeightMm": 28.0,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": 4.0,
+  "form": {
+   "size": "65",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:65_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "other",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "none",
+   "arrows": "inverted-t-dropped",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "topre",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "pbt",
+   "legends": {
+    "language": "ko-KR",
+    "languages": [
+     "ko-KR",
+     "en-US"
+    ],
+    "os": "windows",
+    "method": "dye-sublimation",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0,
+   "heightMm": {
+    "front": 20.0,
+    "back": 28.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Topre caps on a Topre board (product knowledge); no sourced Topre geometry yet, so the builder draws OEM rows."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Hangul on the letters, 한/영 and 한자 on the right Alt and Ctrl, ₩ on the backslash key: Korean, with US English."
+   },
+   "/keycaps/legends/method": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Leopold's PBT caps are dye-sublimated or double-shot (catalog/boards.json leopold-fc: double-shot for the FC750R, a sibling); not sourced for the FC660C."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json leopold-fc gives 33 mm high only for the FC750R (a sibling); the FC660C's heights are not sourced. Assumed 20 mm front, 28 mm back."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The outline in key units times 19.05 mm: catalog/boards.json leopold-fc has no FC660 size (only the FC750R's)."
+   },
+   "/internals": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The FC660C is Leopold's Topre (electrostatic capacitive) model; drawn with the rubber-dome build."
+   }
+  }
+ }
+}

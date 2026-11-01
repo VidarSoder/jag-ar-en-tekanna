@@ -1,0 +1,40 @@
+{
+  "id": "meletrix-zoom65-input",
+  "corners": [
+    [
+      0.0823,
+      0.4996
+    ],
+    [
+      0.7661,
+      0.1704
+    ],
+    [
+      0.9208,
+      0.3997
+    ],
+    [
+      0.1938,
+      0.819
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:meletrix-zoom65",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#2f3d3c",
+      "alphaCap": "#2c3836",
+      "alphaLegend": "#e8e8e6",
+      "modifierCap": "#2c3836",
+      "accentCap": "#e9e1d4"
+    }
+  },
+  "notes": "Meletrix Zoom65 in dark green with a brass knob (the knob module) at the top right, a studio shot on grey from the front left, steep (about 60 degrees off vertical) and turned about 30 degrees: the back (behind the number row) runs from the left up to the right. 65 percent ANSI with a blocker, 67 keys; the right column reads Pgup, Del, End from the back (the catalog layout has Del, PgUp, End): otherwise catalog:meletrix-zoom65 key for key. Dark green caps with white legends; cream Esc, Enter and space bar (the accent). Profile cherry is a cue (low sculpted caps in the side view, a GMK-style set). Corners: the back ones where the top face's edges meet (the back-right one behind the knob, from the edges either side of it), the front ones on the top edge of the front side, a front height above the silhouette's bottom corners (read less sharply: the dark case's edges are soft).",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+}

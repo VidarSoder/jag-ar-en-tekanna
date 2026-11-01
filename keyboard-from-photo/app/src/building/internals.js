@@ -20,11 +20,11 @@
 // Triangles carry a group label ("layer:pcb", "switch:12", "stab:12") so each is a part of its own.
 //
 //   const inside = internalsOf(mechanisms);   // mechanisms: description/mechanisms.json, parsed
-//   inside.TRAVEL, inside.buildName(ref), inside.add(mesh, ref, keysMm, planeZ, area)
+//   inside.TRAVEL, inside.buildName(ref), inside.add(mesh, ref, keysMm, planeZ, area, outline)
 //   // -> { build, layers, zero, lines, subs, anatomy }
 
 import { cos, dist, pyRound, radians, sin } from "./python-numbers.js";
-import { deck, prism, roundedRect } from "./shapes.js";
+import { deck, insidePolygon, outlineDeck, prism, roundedRect, walls } from "./shapes.js";
 
 export const CAP_SEAT_MM = 0.8;          // cap bottom above the switch housing's top (approximation)
 
@@ -68,15 +68,22 @@ function disc(mesh, cx, cy, r, z, mat, n = 10) {
 }
 
 // A flat sheet over area from zb(y) to zt(y), less rectangular holes: its top and bottom faces
-// (cut into bands at the holes' edges), its outer edges and the holes' walls.
-function sheet(mesh, area, holes, zb, zt, mat) {
+// (cut into bands at the holes' edges), its outer edges and the holes' walls. With an outline (a
+// counter-clockwise ring in area), the sheet is that polygon.
+function sheet(mesh, area, holes, zb, zt, mat, outline = null) {
   holes = holes.map(([a, b, c, d]) => [Math.max(a, area[0] + 0.3), Math.max(b, area[1] + 0.3), Math.min(c, area[2] - 0.3), Math.min(d, area[3] - 0.3)])
     .filter((h) => h[0] < h[2] && h[1] < h[3]);
-  deck(mesh, area, holes, zt, mat);
-  deck({ quad: (a, b, c, d, m) => mesh.quad(a, d, c, b, m) }, area, holes, zb, mat);   // the underside, facing down
-  const [x0, y0, x1, y1] = area;
   const wall = ([ax, ay], [bx, by]) => mesh.quad([ax, ay, zb(ay)], [bx, by, zb(by)], [bx, by, zt(by)], [ax, ay, zt(ay)], mat);
-  for (const [a, b] of [[[x0, y0], [x1, y0]], [[x1, y0], [x1, y1]], [[x1, y1], [x0, y1]], [[x0, y1], [x0, y0]]]) wall(a, b);
+  if (outline) {
+    outlineDeck(mesh, outline, holes, zt, mat);
+    outlineDeck({ tri: (a, b, c, m) => mesh.tri(a, c, b, m) }, outline, holes, zb, mat);
+    walls(mesh, outline, zb, zt, mat);
+  } else {
+    deck(mesh, area, holes, zt, mat);
+    deck({ quad: (a, b, c, d, m) => mesh.quad(a, d, c, b, m) }, area, holes, zb, mat);   // the underside, facing down
+    const [x0, y0, x1, y1] = area;
+    for (const [a, b] of [[[x0, y0], [x1, y0]], [[x1, y0], [x1, y1]], [[x1, y1], [x0, y1]], [[x0, y1], [x0, y0]]]) wall(a, b);
+  }
   for (const [hx0, hy0, hx1, hy1] of holes) {
     for (const [a, b] of [[[hx1, hy0], [hx0, hy0]], [[hx1, hy1], [hx1, hy0]], [[hx0, hy1], [hx1, hy1]], [[hx0, hy0], [hx0, hy1]]]) wall(a, b);
   }
@@ -118,14 +125,20 @@ function matrix(keysMm) {
 }
 
 // Places (centre x, y) in area where a size (w, d) rectangle, with 1 mm round it, misses every
-// blocked rectangle; ordered back first, then nearest the middle.
-function freeSpots(area, blocked, size, step = 2.0) {
+// blocked rectangle (and, with an outline, lies inside it); ordered back first, then nearest the middle.
+// With an outline (a body drawn as a polygon, whose case may have no border round its keys), every
+// cap's whole footprint and 1 mm round it: a free spot must lie under the closed deck, not under a
+// long key's hole beside its middle (a space bar's ends). Without one: nothing more (as before).
+const underCaps = (keysMm, outline) => (outline ? keysMm.map(([, , x0, y0, x1, y1]) => [x0 - 1, y0 - 1, x1 + 1, y1 + 1]) : []);
+
+function freeSpots(area, blocked, size, step = 2.0, outline = null) {
   const [x0, y0, x1, y1] = area;
   const w = size[0] / 2 + 1, d = size[1] / 2 + 1;
   const out = [];
+  const inside = (x, y) => !outline || [[-w, -d], [w, -d], [w, d], [-w, d]].every(([sx, sy]) => insidePolygon(outline, x + sx, y + sy));
   for (let y = y1 - d; y >= y0 + d; y -= step) {
     for (let x = x0 + w; x <= x1 - w; x += step) {
-      if (!blocked.some(([bx0, by0, bx1, by1]) => bx0 < x + w && x - w < bx1 && by0 < y + d && y - d < by1)) out.push([x, y]);
+      if (!blocked.some(([bx0, by0, bx1, by1]) => bx0 < x + w && x - w < bx1 && by0 < y + d && y - d < by1) && inside(x, y)) out.push([x, y]);
     }
   }
   const mid = (x0 + x1) / 2;
@@ -188,8 +201,9 @@ export function internalsOf(MECH) {
   }
 
   // Add the internals to mesh. keysMm: [[index, key, x0, y0, x1, y1, state]]; planeZ(y): the cap
-  // base's height at y (mm); area: the key area's bbox [x0, y0, x1, y1].
-  function add(mesh, ref, keysMm, planeZ, area) {
+  // base's height at y (mm); area: the key area's bbox [x0, y0, x1, y1]; outline: the body's own
+  // outline inside its walls (a counter-clockwise ring, mm, within area), which the layers then fill.
+  function add(mesh, ref, keysMm, planeZ, area, outline = null) {
     const kb = ref.keyboard;
     const build = buildName(ref);
     const [top, layers] = stack(build);
@@ -209,20 +223,23 @@ export function internalsOf(MECH) {
     for (const i of [...m.where.keys()].sort((a, b) => a - b)) of[String(i)] = m.where.get(i);
     const anatomy = { build, matrix: { rows: m.rows.size, cols: m.cols.size, of } };
     const subs = [];
-    const ctx = { mesh, present, zero, area, layers, line, colours, paint, own, anatomy, subs, ...m };
+    const ctx = { mesh, present, zero, area, outline, layers, line, colours, paint, own, anatomy, subs, ...m };
     if (build === "mx-plate-pcb") mx(ctx);
     else membrane(ctx, build);
     mesh.group = "case";
     return { build, layers, zero, lines, subs, anatomy };
   }
 
-  function mx({ mesh, present, zero, area, rows, cols, centres, line, colours, paint, own, anatomy, subs }) {
+  function mx({ mesh, present, zero, area, outline, rows, cols, centres, line, colours, paint, own, anatomy, subs }) {
     const pcbMat = own.pcb?.colour ? paint(own.pcb.colour) : "int:pcb";
     const plateMat = own.plate?.colour ? paint(own.plate.colour) : "int:plate";
     // The PCB, its pads, holes, diodes and the matrix in copper.
     mesh.group = "layer:pcb";
-    const outline = roundedRect(...area, 1.5, 2);
-    prism(mesh, outline.map(([x, y]) => [x, y, zero(y) + -PCB_T]), outline.map(([x, y]) => [x, y, zero(y) + 0.0]), pcbMat, pcbMat, null, pcbMat);
+    if (outline) sheet(mesh, area, [], (y) => zero(y) + -PCB_T, (y) => zero(y) + 0.0, pcbMat, outline);
+    else {
+      const ring = roundedRect(...area, 1.5, 2);
+      prism(mesh, ring.map(([x, y]) => [x, y, zero(y) + -PCB_T]), ring.map(([x, y]) => [x, y, zero(y) + 0.0]), pcbMat, pcbMat, null, pcbMat);
+    }
     const pins = new Map();
     const rowOf = new Map();
     for (const [r, members] of rows) for (const i of members) rowOf.set(i, r);
@@ -259,8 +276,8 @@ export function internalsOf(MECH) {
     const blocked = present.map(([i]) => {
       const [x, y] = centres.get(i);
       return [x - CUT / 2 - 0.5, y - CUT / 2 - 0.5, x + CUT / 2 + 0.5, y + CUT / 2 + 0.5];
-    });
-    const spots = freeSpots(area, blocked, CHIP.slice(0, 2));
+    }).concat(underCaps(present, outline));
+    const spots = freeSpots(area, blocked, CHIP.slice(0, 2), 2.0, outline);
     let mx_, my_, side, zc;
     if (spots.length) {
       [mx_, my_] = spots[0];
@@ -280,7 +297,16 @@ export function internalsOf(MECH) {
         box(mesh, px - 0.15, py - 0.15, px + 0.15, py + 0.15, zc, zc + 0.15, "int:solder", 0.02);
       }
     }
-    const ux = Math.min(Math.max(mx_, area[0] + USB_C[0]), area[2] - USB_C[0]), uy = area[3] - USB_C[1] / 2 + 1.0;
+    const ux = Math.min(Math.max(mx_, area[0] + USB_C[0]), area[2] - USB_C[0]);
+    let uy = area[3] - USB_C[1] / 2 + 1.0;
+    if (outline) {                                           // at the outline's back edge over it
+      const backs = outline.flatMap((p, k) => {
+        const q = outline[(k + 1) % outline.length];
+        return (p[0] - ux) * (q[0] - ux) <= 0 && p[0] !== q[0] ? [p[1] + (q[1] - p[1]) * (ux - p[0]) / (q[0] - p[0])] : [];
+      });
+      const above = backs.filter((y) => y >= my_);         // the nearest edge behind the chip
+      if (above.length) uy = Math.min(...above) - USB_C[1] / 2 + 1.0;
+    }
     const zu = zero(uy) + (side === "top" ? 0.02 : -PCB_T - USB_C[2] - 0.02);
     box(mesh, ux - USB_C[0] / 2, uy - USB_C[1] / 2, ux + USB_C[0] / 2, uy + USB_C[1] / 2, zu, zu + USB_C[2], "int:usb", 0.8);
     for (let k = 0; k < 4; k++) {                            // its lines to the chip
@@ -288,7 +314,7 @@ export function internalsOf(MECH) {
       line("layer:pcb:controller", "line:copper", route([ux + off, uy - USB_C[1] / 2], [mx_ + off, my_ + CHIP[1] / 2 + 0.6], zero(uy) + 0.05));
     }
     mesh.group = "layer:pcb";
-    const screws = freeSpots(area, blocked.concat([[mx_ - 6, my_ - 6, mx_ + 6, my_ + 6]]), [2 * SCREW + 2, 2 * SCREW + 2], 6.0);
+    const screws = freeSpots(area, blocked.concat([[mx_ - 6, my_ - 6, mx_ + 6, my_ + 6]]), [2 * SCREW + 2, 2 * SCREW + 2], 6.0, outline);
     const picked = [];
     for (const p of screws) {
       if (picked.every((q) => dist(p, q) > 60)) picked.push(p);
@@ -324,7 +350,7 @@ export function internalsOf(MECH) {
       }
     }
     cuts = cuts.map(([a, b, c, d]) => [Math.max(a, area[0] + 0.5), Math.max(b, area[1] + 0.5), Math.min(c, area[2] - 0.5), Math.min(d, area[3] - 0.5)]);
-    sheet(mesh, area, cuts, (y) => zero(y) + MX_BELOW - PLATE_T, (y) => zero(y) + MX_BELOW, plateMat);
+    sheet(mesh, area, cuts, (y) => zero(y) + MX_BELOW - PLATE_T, (y) => zero(y) + MX_BELOW, plateMat, outline);
     // The switches and stabilizers.
     for (const [i, key] of present) {
       const [cx, cy] = centres.get(i);
@@ -374,17 +400,22 @@ export function internalsOf(MECH) {
     }
   }
 
-  function membrane({ mesh, present, zero, area, layers, rows, cols, centres, line, anatomy }, build) {
+  function membrane({ mesh, present, zero, area, outline, layers, rows, cols, centres, line, anatomy }, build) {
     const spanOf = new Map(layers.map(([label, b, t]) => [label, [b, t]]));
     // The steel base plate (scissor boards), with a pair of hooks per key for its scissor.
     if (spanOf.has("layer:backplate")) {
       const [b, t] = spanOf.get("layer:backplate");
       mesh.group = "layer:backplate";
-      const outline = roundedRect(...area, 1.0, 2);
-      prism(mesh, outline.map(([x, y]) => [x, y, zero(y) + b]), outline.map(([x, y]) => [x, y, zero(y) + t]), "int:backplate", "int:backplate", null, "int:backplate");
-      for (const [i] of present) {
+      if (outline) sheet(mesh, area, [], (y) => zero(y) + b, (y) => zero(y) + t, "int:backplate", outline);
+      else {
+        const ring = roundedRect(...area, 1.0, 2);
+        prism(mesh, ring.map(([x, y]) => [x, y, zero(y) + b]), ring.map(([x, y]) => [x, y, zero(y) + t]), "int:backplate", "int:backplate", null, "int:backplate");
+      }
+      for (const [i, , kx0, ky0, kx1, ky1] of present) {
         const [cx, cy] = centres.get(i);
-        for (const sx of [-5.2, 5.2]) box(mesh, cx + sx - 0.6, cy - 4.6, cx + sx + 0.6, cy - 3.4, zero(cy) + t, zero(cy) + t + 1.2, "int:backplate", 0.1);
+        // Kept under the cap: half-height keys pull their hooks in.
+        const hx = Math.min(5.2, (kx1 - kx0) / 2 - 1.5), hy = Math.min(4.6, (ky1 - ky0) / 2 - 0.6);
+        for (const sx of [-hx, hx]) box(mesh, cx + sx - 0.6, cy - hy, cx + sx + 0.6, cy - hy + 1.2, zero(cy) + t, zero(cy) + t + 1.2, "int:backplate", 0.1);
       }
     }
     // The three membrane sheets: rows printed on the bottom one, columns on the top one, a contact
@@ -396,7 +427,7 @@ export function internalsOf(MECH) {
         const [x, y] = centres.get(i);
         return [x - 4.5, y - 4.5, x + 4.5, y + 4.5];
       }) : [];
-      sheet(mesh, area, holes, (y) => zero(y) + b, (y) => zero(y) + t, mat);
+      sheet(mesh, area, holes, (y) => zero(y) + b, (y) => zero(y) + t, mat, outline);
       if (label === "layer:spacer") continue;
       for (const [i] of present) {
         const [cx, cy] = centres.get(i);
@@ -413,7 +444,7 @@ export function internalsOf(MECH) {
     if (spanOf.has("layer:domeweb")) {
       const [b, t] = spanOf.get("layer:domeweb");
       mesh.group = "layer:domeweb";
-      sheet(mesh, area, [], (y) => zero(y) + b, (y) => zero(y) + t, "int:dome");
+      sheet(mesh, area, [], (y) => zero(y) + b, (y) => zero(y) + t, "int:dome", outline);
     }
     // The controller board on the bottom sheet's tail, where there is room (else under the sheets).
     const [b, t] = spanOf.get("layer:membrane-bottom");
@@ -421,17 +452,24 @@ export function internalsOf(MECH) {
     const blocked = present.map(([i]) => {
       const [x, y] = centres.get(i);
       return [x - 9, y - 9, x + 9, y + 9];
-    });
-    const spots = freeSpots(area, blocked, MEMBRANE_BOARD.slice(0, 2));
+    }).concat(underCaps(present, outline));
+    // (A scissor board's deck sits right on the sheets: its controller board goes under them, out of
+    // sight through the gaps round the low caps.)
+    const spots = build === "scissor-membrane" ? [] : freeSpots(area, blocked, MEMBRANE_BOARD.slice(0, 2), 2.0, outline);
     const [bx, by] = spots.length ? spots[0] : [area[2] - MEMBRANE_BOARD[0] / 2 - 2, area[3] - MEMBRANE_BOARD[1] / 2 - 2];
     const side = spots.length ? "top" : "bottom";
-    const zb = zero(by) + (spots.length ? t + 0.02 : b - MEMBRANE_BOARD[2] - 0.02);
     const W2 = MEMBRANE_BOARD[0] / 2, D2 = MEMBRANE_BOARD[1] / 2;
+    // Under the sheets it hangs below a backplate too, from the sloping stack's lowest point over it.
+    const under = spanOf.get("layer:backplate")?.[0] ?? b;
+    const low = build === "scissor-membrane" ? Math.min(zero(by - D2), zero(by + D2)) : zero(by);
+    const zb = spots.length ? zero(by) + (t + 0.02) : low + (under - MEMBRANE_BOARD[2] - 0.02);
     box(mesh, bx - W2, by - D2, bx + W2, by + D2, zb, zb + MEMBRANE_BOARD[2], "int:pcb", 0.8);
-    box(mesh, bx - 4, by - 4, bx + 4, by + 4, zb + MEMBRANE_BOARD[2], zb + MEMBRANE_BOARD[2] + 0.8, "int:chip", 0.3);
+    // Its parts on the face away from the sheets (below a board under them, so none pokes through).
+    const face = (h) => (spots.length || build !== "scissor-membrane" ? [zb + MEMBRANE_BOARD[2], zb + MEMBRANE_BOARD[2] + h] : [zb - h, zb]);
+    box(mesh, bx - 4, by - 4, bx + 4, by + 4, ...face(0.8), "int:chip", 0.3);
     for (let k = 0; k < 3; k++) {                            // its three lock lights
       const lx = bx + W2 - 6 - k * 6;
-      box(mesh, lx - 1, by + D2 - 4, lx + 1, by + D2 - 2, zb + MEMBRANE_BOARD[2], zb + MEMBRANE_BOARD[2] + 0.8, "int:led", 0.2);
+      box(mesh, lx - 1, by + D2 - 4, lx + 1, by + D2 - 2, ...face(0.8), "int:led", 0.2);
     }
     for (let k = 0; k < 8; k++) {                            // the sheet's traces running onto it
       const off = (k - 3.5) * 1.6;
@@ -439,9 +477,11 @@ export function internalsOf(MECH) {
     }
     anatomy.controller = { atMm: [pyRound(bx, 2), pyRound(by, 2)], side, package: "membrane controller board (approximation)" };
     // Per key: a rubber dome (and the key's slider) or a scissor's small dome and two frames.
-    for (const [i] of present) {
+    for (const [i, , kx0, ky0, kx1, ky1] of present) {
       const [cx, cy] = centres.get(i);
       const z = zero(cy);
+      // a scissor no wider or deeper than its cap less 1.5 mm a side (half-height keys: Apple's F-row, arrows)
+      const fit = (half, span) => Math.min(half, Math.max(1.2, span / 2 - 1.5));
       mesh.group = `switch:${i}`;
       if (build === "rubber-dome-membrane") {
         const c = spanOf.get("layer:domeweb")[1];
@@ -454,13 +494,14 @@ export function internalsOf(MECH) {
         const angles = Array.from({ length: 12 }, (_, k) => k * Math.PI / 6);
         prism(mesh, at(angles.map((a) => [cx + 3.2 * cos(a), cy + 3.2 * sin(a)]), z + c),
           at(angles.map((a) => [cx + 1.8 * cos(a), cy + 1.8 * sin(a)]), z + 1.4), "int:dome", "int:dome", null);
-        for (const [hw, hd, z0, z1] of [[6.2, 4.8, 0.3, 1.0], [4.6, 3.4, 1.1, 1.8]]) {   // outer and inner frame
+        for (const [w0, d0, z0, z1] of [[6.2, 4.8, 0.3, 1.0], [4.6, 3.4, 1.1, 1.8]]) {   // outer and inner frame
+          const hw = fit(w0, kx1 - kx0), hd = fit(d0, ky1 - ky0);
           for (const [bx0, by0, bx1, by1] of [[cx - hw, cy - hd, cx + hw, cy - hd + 0.9], [cx - hw, cy + hd - 0.9, cx + hw, cy + hd],
             [cx - hw, cy - hd, cx - hw + 0.9, cy + hd], [cx + hw - 0.9, cy - hd, cx + hw, cy + hd]]) box(mesh, bx0, by0, bx1, by1, z + z0, z + z1, "int:scissor", 0.1);
         }
         for (const ang of [32, -32]) {                       // the crossed arms
           const a = radians(ang);
-          const hw = 6.0, hd = 0.6;
+          const hw = Math.min(6.0, fit(4.8, ky1 - ky0) / Math.sin(radians(32))), hd = 0.6;
           const ring = [[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]].map(([px, py]) => [cx + px * cos(a) - py * sin(a), cy + px * sin(a) + py * cos(a)]);
           prism(mesh, at(ring, z + 0.6), at(ring, z + 1.6), "int:scissor", "int:scissor", null, "int:scissor");
         }

@@ -1,0 +1,1273 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "magic-keyboard-ipad-pro",
+  "name": "Magic Keyboard for iPad Pro 11-inch, Japanese",
+  "form": {
+   "size": "65",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "chiclet",
+   "integration": "tablet-cover",
+   "keyCount": 66
+  },
+  "layout": {
+   "standard": "jis",
+   "enter": "other",
+   "leftShift": "other",
+   "rightShift": "other",
+   "backspace": "other",
+   "bottomRow": "jis",
+   "functionRow": "none",
+   "arrows": "inverted-t-half-height",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keys": [
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.125,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "1",
+     "shift": "!",
+     "altgr": "ぬ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 1.125,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "2",
+     "shift": "\"",
+     "altgr": "ふ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 2.125,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "3",
+     "shift": "#",
+     "altgr": "あ",
+     "extra": [
+      "ぁ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 3.125,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "4",
+     "shift": "$",
+     "altgr": "う",
+     "extra": [
+      "ぅ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 4.125,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "5",
+     "shift": "%",
+     "altgr": "え",
+     "extra": [
+      "ぇ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 5.125,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "6",
+     "shift": "&",
+     "altgr": "お",
+     "extra": [
+      "ぉ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 6.125,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "7",
+     "shift": "'",
+     "altgr": "や",
+     "extra": [
+      "ゃ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 7.125,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "8",
+     "shift": "(",
+     "altgr": "ゆ",
+     "extra": [
+      "ゅ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 8.125,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "9",
+     "shift": ")",
+     "altgr": "よ",
+     "extra": [
+      "ょ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 9.125,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "0",
+     "altgr": "わ",
+     "extra": [
+      "を"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 10.125,
+    "y": 0.0,
+    "w": 0.75,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "-",
+     "shift": "=",
+     "altgr": "ほ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 10.875,
+    "y": 0.0,
+    "w": 0.75,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "^",
+     "shift": "~",
+     "altgr": "へ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 11.625,
+    "y": 0.0,
+    "w": 0.75,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "¥",
+     "shift": "|",
+     "altgr": "ー",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 12.375,
+    "y": 0.0,
+    "w": 0.875,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "⌫",
+     "layout": "right-bottom"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 1.0,
+    "w": 0.625,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "⇥",
+     "layout": "left-bottom"
+    }
+   },
+   {
+    "x": 0.625,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "Q",
+     "altgr": "た",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 1.625,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "W",
+     "altgr": "て",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 2.625,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "E",
+     "altgr": "い",
+     "extra": [
+      "ぃ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 3.625,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "R",
+     "altgr": "す",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 4.625,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "T",
+     "altgr": "か",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 5.625,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "Y",
+     "altgr": "ん",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 6.625,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "U",
+     "altgr": "な",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 7.625,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "I",
+     "altgr": "に",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 8.625,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "O",
+     "altgr": "ら",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 9.625,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "P",
+     "altgr": "せ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 10.625,
+    "y": 1.0,
+    "w": 0.75,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "@",
+     "shift": "`",
+     "altgr": "゛",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 11.375,
+    "y": 1.0,
+    "w": 0.75,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "[",
+     "shift": "{",
+     "altgr": "゜",
+     "extra": [
+      "「"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 12.125,
+    "y": 1.0,
+    "w": 1.125,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "↩",
+     "layout": "right-bottom"
+    },
+    "x2": 0.125,
+    "y2": 1.0,
+    "w2": 1.0,
+    "h2": 1.0
+   },
+   {
+    "x": 0.0,
+    "y": 2.0,
+    "w": 0.75,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "ctrl",
+     "extra": [
+      "^"
+     ],
+     "layout": "apple-mod"
+    }
+   },
+   {
+    "x": 0.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "A",
+     "altgr": "ち",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 1.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "S",
+     "altgr": "と",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 2.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "D",
+     "altgr": "し",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "F",
+     "altgr": "は",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 4.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "G",
+     "altgr": "き",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 5.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "H",
+     "altgr": "く",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 6.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "J",
+     "altgr": "ま",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 7.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "K",
+     "altgr": "の",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 8.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "L",
+     "altgr": "り",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 9.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": ";",
+     "shift": "+",
+     "altgr": "れ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 10.75,
+    "y": 2.0,
+    "w": 0.75,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": ":",
+     "shift": "*",
+     "altgr": "け",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 11.5,
+    "y": 2.0,
+    "w": 0.75,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "]",
+     "shift": "}",
+     "altgr": "む",
+     "extra": [
+      "」"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 3.0,
+    "w": 1.125,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "⇧",
+     "layout": "left-bottom"
+    }
+   },
+   {
+    "x": 1.125,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "Z",
+     "altgr": "つ",
+     "extra": [
+      "っ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 2.125,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "X",
+     "altgr": "さ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 3.125,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "C",
+     "altgr": "そ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 4.125,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "V",
+     "altgr": "ひ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 5.125,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "B",
+     "altgr": "こ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 6.125,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "N",
+     "altgr": "み",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 7.125,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "M",
+     "altgr": "も",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 8.125,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "altgr": "ね",
+     "extra": [
+      "、"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 9.125,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "altgr": "る",
+     "extra": [
+      "。"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 10.125,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "altgr": "め",
+     "extra": [
+      "・"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 11.125,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "\\",
+     "shift": "_",
+     "altgr": "ろ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 12.125,
+    "y": 3.0,
+    "w": 1.125,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "⇧",
+     "layout": "right-bottom"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 4.0,
+    "w": 0.75,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "⇪",
+     "extra": [
+      "●"
+     ],
+     "layout": "left-bottom"
+    }
+   },
+   {
+    "x": 0.75,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "option",
+     "extra": [
+      "⌥"
+     ],
+     "layout": "apple-mod"
+    }
+   },
+   {
+    "x": 1.75,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "cmd",
+     "extra": [
+      "⌘"
+     ],
+     "layout": "apple-mod"
+    }
+   },
+   {
+    "x": 2.75,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "英数",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 4.0,
+    "w": 3.625,
+    "h": 1.0,
+    "profileRow": "uniform"
+   },
+   {
+    "x": 7.375,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "かな",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 8.375,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "cmd",
+     "extra": [
+      "⌘"
+     ],
+     "layout": "apple-mod"
+    }
+   },
+   {
+    "x": 9.375,
+    "y": 4.0,
+    "w": 0.875,
+    "h": 1.0,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "🌐"
+    }
+   },
+   {
+    "x": 10.25,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "◀",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "▼",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 12.25,
+    "y": 4.5,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "▶",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 0.5,
+    "profileRow": "uniform",
+    "legend": {
+     "main": "▲",
+     "layout": "small"
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "chiclet",
+   "sculpt": "uniform",
+   "dish": "flat",
+   "material": "abs",
+   "legends": {
+    "language": "ja-JP",
+    "languages": [
+     "ja-JP",
+     "en-US"
+    ],
+    "os": "mac",
+    "method": "unknown",
+    "placement": "mixed"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#1a1a1c",
+     "legend": "#f2f2f2"
+    }
+   },
+   "profileGeometry": {
+    "basis": "approximation",
+    "note": "Flat chiclet caps in a frame (Apple style), drawn by eye.",
+    "dishDepthMm": 0.0,
+    "bottomMm": {
+     "w": 15.6,
+     "d": 15.6
+    },
+    "topMm": {
+     "w": 15.2,
+     "d": 15.2
+    },
+    "rows": {
+     "uniform": {
+      "heightMm": 2.2,
+      "topTiltDeg": 0
+     }
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "scissor",
+   "resolution": {
+    "step": "cues",
+    "build": "scissor-membrane",
+    "note": "Island keys on a laptop deck: scissor keys over a membrane, the known build of this class (assumed, not visible)."
+   }
+  },
+  "case": {
+   "material": "other",
+   "finish": "textured",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "flat",
+   "colour": "#2c2c2e",
+   "footprintMm": {
+    "width": 263.4,
+    "depth": 198.7
+   },
+   "bezelMm": {
+    "left": 7.47,
+    "top": 42.37,
+    "right": 3.49,
+    "bottom": 61.13
+   },
+   "keySinkMm": 1.0,
+   "cornerRadiusMm": 12.0,
+   "heightMm": {
+    "front": 4.0,
+    "back": 6.0
+   },
+   "decals": [
+    {
+     "kind": "other",
+     "text": "trackpad",
+     "atMm": [
+      132.27,
+      29.59
+     ],
+     "sizeMm": [
+      123.11,
+      50.49
+     ]
+    }
+   ]
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/photos/magic-keyboard-ipad-pro.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Flat island caps; drawn with the builder's approximate chiclet shape (no sourced numbers)."
+   },
+   "/keycaps/legends/languages": {
+    "source": "seen",
+    "confidence": 0.85,
+    "by": "claude",
+    "note": "JIS kana on every key's lower right (altgr; the small kana in extra) beside the Latin legends. The builder's fonts have no Japanese, so kana, 英数 and かな are in the description but not drawn."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The base's top face (answers' corners) in key units times 19.05 mm: catalog/boards.json has no size for the 11-inch Magic Keyboard (Apple publishes none), and its pitch is not 19.05 mm."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Not sourced; 4-6 mm assumed for the keyboard base. The cantilevered iPad and its hinge behind (part of the gold mask's top strip) cannot be drawn."
+   },
+   "/case/material": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Polyurethane-covered deck (looks like fabric-free soft plastic)."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "by": "claude",
+    "note": "The case's outline (gold mask corners) round the fitted key grid."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "Read off the photo by eye (layout.json describe.keySinkMm)."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-10-31: Magic Keyboard for iPad Pro 11-inch, black, Japanese (JIS) legends with kana, seen from the front and well above, the iPad and hinge behind it at the top. No function row. The 11-inch board squeezes its edge keys: a 1.125 u 1, three 0.75 u keys (- ^ ¥) and a 0.875 u delete; a 0.625 u tab, @ and [ at 0.75 u and an inverted-L Return (1.125 u above, 1 u below); ctrl 0.75 u, : and ] at 0.75 u; shifts 1.125 u with the ろ key beside the right one; caps lock 0.75 u, option, cmd, 英数, a 3.625 u space bar, かな, cmd, the globe key (0.875 u) and half-height arrows (left, down, right below, up above down). Widths read on a straightened copy of the deck at 96 px per key; the trackpad below. Kana on every key's lower right."
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.3921259842519685,
+   -2.2241469816272965,
+   13.433202099737533,
+   8.208923884514435
+  ],
+  "frontHeightMm": 4.0,
+  "backHeightMm": 6.0,
+  "cornerRadiusMm": 12.0,
+  "keySinkMm": 1.0
+ },
+ "legendColour": "#f2f2f2",
+ "legendDrawing": {
+  "0": {
+   "style": "nordic"
+  },
+  "1": {
+   "style": "nordic"
+  },
+  "2": {
+   "style": "nordic"
+  },
+  "3": {
+   "style": "nordic"
+  },
+  "4": {
+   "style": "nordic"
+  },
+  "5": {
+   "style": "nordic"
+  },
+  "6": {
+   "style": "nordic"
+  },
+  "7": {
+   "style": "nordic"
+  },
+  "8": {
+   "style": "nordic"
+  },
+  "9": {
+   "style": "nordic"
+  },
+  "10": {
+   "style": "nordic"
+  },
+  "11": {
+   "style": "nordic"
+  },
+  "12": {
+   "style": "nordic"
+  },
+  "13": {
+   "style": "right-bottom"
+  },
+  "14": {
+   "style": "left-bottom"
+  },
+  "15": {
+   "style": "nordic"
+  },
+  "16": {
+   "style": "nordic"
+  },
+  "17": {
+   "style": "nordic"
+  },
+  "18": {
+   "style": "nordic"
+  },
+  "19": {
+   "style": "nordic"
+  },
+  "20": {
+   "style": "nordic"
+  },
+  "21": {
+   "style": "nordic"
+  },
+  "22": {
+   "style": "nordic"
+  },
+  "23": {
+   "style": "nordic"
+  },
+  "24": {
+   "style": "nordic"
+  },
+  "25": {
+   "style": "nordic"
+  },
+  "26": {
+   "style": "nordic"
+  },
+  "27": {
+   "style": "right-bottom"
+  },
+  "28": {
+   "style": "apple-mod"
+  },
+  "29": {
+   "style": "nordic"
+  },
+  "30": {
+   "style": "nordic"
+  },
+  "31": {
+   "style": "nordic"
+  },
+  "32": {
+   "style": "nordic"
+  },
+  "33": {
+   "style": "nordic"
+  },
+  "34": {
+   "style": "nordic"
+  },
+  "35": {
+   "style": "nordic"
+  },
+  "36": {
+   "style": "nordic"
+  },
+  "37": {
+   "style": "nordic"
+  },
+  "38": {
+   "style": "nordic"
+  },
+  "39": {
+   "style": "nordic"
+  },
+  "40": {
+   "style": "nordic"
+  },
+  "41": {
+   "style": "left-bottom"
+  },
+  "42": {
+   "style": "nordic"
+  },
+  "43": {
+   "style": "nordic"
+  },
+  "44": {
+   "style": "nordic"
+  },
+  "45": {
+   "style": "nordic"
+  },
+  "46": {
+   "style": "nordic"
+  },
+  "47": {
+   "style": "nordic"
+  },
+  "48": {
+   "style": "nordic"
+  },
+  "49": {
+   "style": "nordic"
+  },
+  "50": {
+   "style": "nordic"
+  },
+  "51": {
+   "style": "nordic"
+  },
+  "52": {
+   "style": "nordic"
+  },
+  "53": {
+   "style": "right-bottom"
+  },
+  "54": {
+   "style": "left-bottom"
+  },
+  "55": {
+   "style": "apple-mod"
+  },
+  "56": {
+   "style": "apple-mod"
+  },
+  "57": {
+   "style": "small"
+  },
+  "58": {
+   "style": "center"
+  },
+  "59": {
+   "style": "small"
+  },
+  "60": {
+   "style": "apple-mod"
+  },
+  "61": {
+   "style": "center"
+  },
+  "62": {
+   "style": "small"
+  },
+  "63": {
+   "style": "small"
+  },
+  "64": {
+   "style": "small"
+  },
+  "65": {
+   "style": "small"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 32.5,
+ "camera": {
+  "focalPx": 1150.85,
+  "rotvec": [
+   -0.566675,
+   -0.000702,
+   -0.000911
+  ],
+  "translationMm": [
+   -130.582,
+   62.026,
+   171.364
+  ],
+  "k1": -9e-05,
+  "imagePx": [
+   1920,
+   1017
+  ],
+  "positionMm": [
+   130.5,
+   -39.8,
+   177.9
+  ]
+ }
+}

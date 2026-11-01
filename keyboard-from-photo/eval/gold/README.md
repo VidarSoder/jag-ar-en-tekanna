@@ -9,7 +9,7 @@ Never used for training. What it must grow to, and which boards it must hold:
 ```
 eval/gold/
 ├── README.md
-├── gold.json             the entries: `keyboards` (main), `wide` (hard cases, scored apart), `removed` (and why)
+├── gold.json             the entries: `keyboards` (main), `wide` (hard cases, scored apart), `private` (below), `removed` (and why)
 ├── photos/               the photos (EXIF stripped, longest side at most 1920 px)
 ├── teacher/              the teacher's raw masks (BiRefNet-lite), before fixes
 ├── masks/                the gold silhouettes (white = keyboard), after fixes, checked by eye
@@ -21,9 +21,30 @@ eval/gold/
 ├── make-masks.py         teacher masks, the recorded fixes, suggested corners
 ├── review-sheet.py       photos with mask outline and corners, many per page; --grid for reading positions
 ├── make-gallery.py       the gold gallery (Swedish): every entry with mask, corners, licence, status
+├── private               a git-ignored link to the private photos (below): photos/, teacher/, masks/
 └── gallery/              what make-gallery.py writes (git-ignored); served by .claude/launch.json "keyboard-gold" (the eval/ folder)
                           at http://localhost:8771/gold/gallery/
 ```
+
+## Private photos
+
+Boards with no openly licensed photo are scored on photos we found elsewhere (a maker's or a
+review's page), which we may use for our own testing but not publish. They are the `private` set:
+
+- The photo, its teacher mask and its mask live outside git, in
+  `/Users/vidar/personal/jag-ar-en-tekanna-private/keyboard-gold/{photos,teacher,masks}` (the
+  internal disk: the external SSD comes and goes), reached through the git-ignored link
+  `eval/gold/private` (make it in a new checkout:
+  `ln -s /Users/vidar/personal/jag-ar-en-tekanna-private/keyboard-gold keyboard-from-photo/eval/gold/private`).
+  The entry's `photo` is `private/photos/<id>.jpg`; its `source` is the page it came from, and it
+  has `fetched` (the date) instead of `license` and `credit`.
+- Committed: the entry, the answers (our reading), the teacher's suggested corners, and the 3D
+  reference's layout, description and model. The model is built without the photo (no decals
+  or caps printed from it), and the reference's pictures that show the photo (keys.jpg,
+  overlay.jpg, compare.jpg) are git-ignored by a `.gitignore` in its board folder.
+- Never shown: not in the gallery, not on the about page, never in training, never in the
+  examples. Scores on them are reported apart, as the private set, since no one else can check
+  them. Without the link, the tools skip them.
 
 ## An entry in gold.json
 

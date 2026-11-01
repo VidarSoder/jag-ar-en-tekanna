@@ -1,0 +1,40 @@
+{
+  "id": "asus-rog-azoth-75-grey",
+  "corners": [
+    [
+      0.032,
+      0.223
+    ],
+    [
+      0.97,
+      0.223
+    ],
+    [
+      0.97,
+      0.742
+    ],
+    [
+      0.032,
+      0.742
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:asus-rog-azoth",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#c9cacb",
+      "alphaCap": "#e6e6e4",
+      "alphaLegend": "#4b4b4d",
+      "modifierCap": "#9b9c9e",
+      "accentCap": null
+    }
+  },
+  "notes": "ASUS ROG Azoth (75 percent with the OLED panel and the side knob at the top right, ANSI shapes, US legends with Mac symbols on the modifiers) from straight above in a silver aluminium case. Light grey alphas, mid grey modifiers and F5 to F8, dark grey legends, no accent. One cap at the right column is off and shows the switch. Profile oem and the MX build are cues. The case rim stands round the keys: framed. The photo has a lighter band where the background was edited; the board is inside it. The knob sticks out past the case's right edge and is not part of the quad.",
+  "review": "2026-10-31: read and checked by eye on zoomed crops (Claude)"
+}

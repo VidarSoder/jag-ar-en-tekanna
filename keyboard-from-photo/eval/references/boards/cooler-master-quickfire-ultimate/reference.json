@@ -1,0 +1,1776 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "cooler-master-quickfire-ultimate",
+  "name": "CM Storm QuickFire Ultimate, black, US ANSI",
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard",
+   "keyCount": 104
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:fullsize_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "integrated"
+  },
+  "keys": [
+   {
+    "x": -0.08,
+    "y": -0.2,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "ESC",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 2.04,
+    "y": -0.38,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F1",
+     "extra": [
+      "☀=☼"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 3.04,
+    "y": -0.38,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F2",
+     "extra": [
+      "☀−"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 4.04,
+    "y": -0.38,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F3",
+     "extra": [
+      "☀+"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 5.04,
+    "y": -0.38,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F4",
+     "extra": [
+      "☀Mode"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 6.52,
+    "y": -0.36,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F5",
+     "extra": [
+      "⏯"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 7.52,
+    "y": -0.36,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F6",
+     "extra": [
+      "■"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 8.52,
+    "y": -0.36,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F7",
+     "extra": [
+      "⏮"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 9.52,
+    "y": -0.36,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F8",
+     "extra": [
+      "⏭"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": -0.36,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F9",
+     "extra": [
+      "🔇"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": -0.36,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F10",
+     "extra": [
+      "🔉"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": -0.36,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F11",
+     "extra": [
+      "🔊"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": -0.36,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F12",
+     "extra": [
+      "⊞🔒"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 15.29,
+    "y": -0.22,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "PRT\nSC",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 16.29,
+    "y": -0.22,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "SCR\nLK",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 17.29,
+    "y": -0.22,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "PAUSE",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 1.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "`",
+     "shift": "~",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 1.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "1",
+     "extra": [
+      "!"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 2.0,
+    "y": 1.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "2",
+     "extra": [
+      "@"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 3.0,
+    "y": 1.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "3",
+     "extra": [
+      "#"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 4.0,
+    "y": 1.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "4",
+     "extra": [
+      "$"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 5.0,
+    "y": 1.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "5",
+     "extra": [
+      "%€"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 6.0,
+    "y": 1.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "6",
+     "extra": [
+      "^"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 7.0,
+    "y": 1.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "7",
+     "extra": [
+      "&"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 8.0,
+    "y": 1.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "8",
+     "extra": [
+      "*"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 9.0,
+    "y": 1.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "9",
+     "extra": [
+      "("
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 1.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "0",
+     "extra": [
+      ")"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 1.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "-",
+     "extra": [
+      "_"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 1.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "=",
+     "shift": "+",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 1.52,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "←"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 2.52,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "TAB",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.5,
+    "y": 2.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Q"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 2.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "W"
+    }
+   },
+   {
+    "x": 3.5,
+    "y": 2.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "E"
+    }
+   },
+   {
+    "x": 4.5,
+    "y": 2.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "R"
+    }
+   },
+   {
+    "x": 5.5,
+    "y": 2.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "T"
+    }
+   },
+   {
+    "x": 6.5,
+    "y": 2.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Y"
+    }
+   },
+   {
+    "x": 7.5,
+    "y": 2.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "U"
+    }
+   },
+   {
+    "x": 8.5,
+    "y": 2.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "I"
+    }
+   },
+   {
+    "x": 9.5,
+    "y": 2.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "O"
+    }
+   },
+   {
+    "x": 10.5,
+    "y": 2.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "P"
+    }
+   },
+   {
+    "x": 11.5,
+    "y": 2.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "[",
+     "shift": "{",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.5,
+    "y": 2.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "]",
+     "shift": "}",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 13.5,
+    "y": 2.52,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "\\",
+     "shift": "|",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 3.52,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "CAPS\nLOCK",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.75,
+    "y": 3.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "A"
+    }
+   },
+   {
+    "x": 2.75,
+    "y": 3.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "S"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 3.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "D"
+    }
+   },
+   {
+    "x": 4.75,
+    "y": 3.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "F"
+    }
+   },
+   {
+    "x": 5.75,
+    "y": 3.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "G"
+    }
+   },
+   {
+    "x": 6.75,
+    "y": 3.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "H"
+    }
+   },
+   {
+    "x": 7.75,
+    "y": 3.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "J"
+    }
+   },
+   {
+    "x": 8.75,
+    "y": 3.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "K"
+    }
+   },
+   {
+    "x": 9.75,
+    "y": 3.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "L"
+    }
+   },
+   {
+    "x": 10.75,
+    "y": 3.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": ";",
+     "shift": ":",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.75,
+    "y": 3.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "'",
+     "shift": "\"",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.75,
+    "y": 3.52,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "↵"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 4.52,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "SHIFT",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 2.25,
+    "y": 4.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Z"
+    }
+   },
+   {
+    "x": 3.25,
+    "y": 4.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "X"
+    }
+   },
+   {
+    "x": 4.25,
+    "y": 4.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "C"
+    }
+   },
+   {
+    "x": 5.25,
+    "y": 4.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "V"
+    }
+   },
+   {
+    "x": 6.25,
+    "y": 4.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "B"
+    }
+   },
+   {
+    "x": 7.25,
+    "y": 4.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "N"
+    }
+   },
+   {
+    "x": 8.25,
+    "y": 4.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "M"
+    }
+   },
+   {
+    "x": 9.25,
+    "y": 4.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.25,
+    "y": 4.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 4.52,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.25,
+    "y": 4.52,
+    "w": 2.75,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "SHIFT",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 5.52,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "CTRL",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.25,
+    "y": 5.52,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "WIN",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 5.52,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "ALT",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 5.52,
+    "w": 6.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "QUICK FIRE",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 5.52,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "ALT",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 5.52,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "WIN",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 12.5,
+    "y": 5.52,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "🔒",
+     "extra": [
+      "FN"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 13.75,
+    "y": 5.52,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "CTRL",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.25,
+    "y": 1.46,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "INS",
+     "extra": [
+      "6"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 16.25,
+    "y": 1.46,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "HOME",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 17.25,
+    "y": 1.46,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "PAGE\nUP",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.25,
+    "y": 2.46,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "DEL",
+     "extra": [
+      "N"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 16.25,
+    "y": 2.46,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "END",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 17.25,
+    "y": 2.46,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "PAGE\nDOWN",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 16.25,
+    "y": 4.58,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "^"
+    }
+   },
+   {
+    "x": 15.25,
+    "y": 5.58,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "<"
+    }
+   },
+   {
+    "x": 16.25,
+    "y": 5.58,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "v"
+    }
+   },
+   {
+    "x": 17.25,
+    "y": 5.58,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ">"
+    }
+   },
+   {
+    "x": 18.5,
+    "y": 1.48,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "NUMLK",
+     "extra": [
+      "8MS"
+     ],
+     "layout": "fkey"
+    },
+    "colour": {
+     "cap": "#1a1c1f"
+    }
+   },
+   {
+    "x": 19.5,
+    "y": 1.48,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "/",
+     "extra": [
+      "4MS"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 20.5,
+    "y": 1.48,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "*",
+     "extra": [
+      "2MS"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 21.5,
+    "y": 1.48,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "−",
+     "extra": [
+      "1MS"
+     ],
+     "layout": "fkey"
+    }
+   },
+   {
+    "x": 18.5,
+    "y": 2.48,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "7",
+     "extra": [
+      "HOME"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 19.5,
+    "y": 2.48,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "8",
+     "extra": [
+      "^"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 20.5,
+    "y": 2.48,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "9",
+     "extra": [
+      "PGUP"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 21.5,
+    "y": 2.48,
+    "w": 1.0,
+    "h": 2.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "+"
+    }
+   },
+   {
+    "x": 18.5,
+    "y": 3.48,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "4",
+     "extra": [
+      "<"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 19.5,
+    "y": 3.48,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "5"
+    }
+   },
+   {
+    "x": 20.5,
+    "y": 3.48,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "6",
+     "extra": [
+      ">"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 18.5,
+    "y": 4.48,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "1",
+     "extra": [
+      "END"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 19.5,
+    "y": 4.48,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "2",
+     "extra": [
+      "v"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 20.5,
+    "y": 4.48,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "3",
+     "extra": [
+      "PGDN"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 21.5,
+    "y": 4.48,
+    "w": 1.0,
+    "h": 2.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "↵"
+    }
+   },
+   {
+    "x": 18.5,
+    "y": 5.48,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "0",
+     "extra": [
+      "INS"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 20.5,
+    "y": 5.48,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "extra": [
+      "DEL"
+     ],
+     "layout": "numpad"
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "laser",
+    "placement": "top-center"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#1a1c1f",
+     "legend": "#c4cad4"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "The QuickFire Ultimate is sold with Cherry MX switches on a steel plate (product knowledge; catalog/boards.json has no entry for it). The plate, PCB and stabilizers drawn are the MX build's typical ones (assumed)."
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 5.0,
+   "heightMm": {
+    "front": 22.0,
+    "back": 30.0
+   },
+   "colour": "#131417",
+   "footprintMm": {
+    "width": 444.6,
+    "depth": 146.5
+   },
+   "bezelMm": {
+    "left": 8.84,
+    "top": 9.87,
+    "right": 5.66,
+    "bottom": 4.02
+   },
+   "keySinkMm": 3.0,
+   "decals": [
+    {
+     "kind": "logo",
+     "text": "CM Storm swirl",
+     "atMm": [
+      373.05,
+      123.31
+     ],
+     "sizeMm": [
+      16.07,
+      19.63
+     ]
+    },
+    {
+     "kind": "light",
+     "text": "NUM LOCK, CAPS LOCK, SCR LOCK",
+     "atMm": [
+      416.01,
+      125.16
+     ],
+     "sizeMm": [
+      60.76,
+      26.42
+     ]
+    },
+    {
+     "kind": "logo",
+     "text": "CMSTORM",
+     "atMm": [
+      327.19,
+      52.92
+     ],
+     "sizeMm": [
+      55.8,
+      10.04
+     ]
+    }
+   ]
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/photos/cooler-master-quickfire-ultimate.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Sculpted rows seen from the side in this angled photo; OEM is the nearest name."
+   },
+   "/keycaps/legends/method": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Shine-through legends of a backlit board: laser-etched coating (not sourced)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json has no QuickFire Ultimate (cooler-master-sk-ck is the SK622, a different, low-profile 60 %); heights assumed for a full-size MX board."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The outline in key units times 19.05 mm: catalog/boards.json has no size for the QuickFire Ultimate (cooler-master-sk-ck's numbers are the SK622's)."
+   },
+   "/internals": {
+    "source": "assumed",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Cherry MX switches (product knowledge, not seen, not in boards.json)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "by": "claude",
+    "note": "The case's outline (gold mask corners) round the fitted key grid."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "Read off the photo by eye (layout.json describe.keySinkMm)."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-10-31: a CM Storm (Cooler Master) QuickFire Ultimate, black, US ANSI full size, backlight off, from in front and above. 104 keys counted, in the standard places (Esc, F1 at 2, F5 at 6.5, F9 at 11 u, PrtSc/ScrLk/Pause and the nav block at 15.25 u, the numpad at 18.5 u); bottom row Ctrl, Win, Alt 1.25 each, a 6.25 u space bar printed QUICK FIRE, Alt, Win, Fn (with a lock), Ctrl. Legends in CM Storm's square type, the digits (and -) above their shifted signs on the number row (carried as main with extra[0], drawn by the numpad arrangement), the shifted sign above the main one on the punctuation keys; the F-keys' white icon panels (lighting on F1-F4, media on F5-F8, volume on F9-F11, a Windows lock on F12), 6/N on Insert and Delete (rollover) and 8MS/4MS/2MS/1MS (polling rate) on the numpad's top row. The CM Storm swirl and three lock lights with their names (NUM, CAPS, SCR LOCK) at the back right, the CMSTORM word on the deck between the nav block and the arrows."
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.5440419947506562,
+   -0.8981102362204724,
+   22.797112860892387,
+   6.791023622047244
+  ],
+  "frontHeightMm": 22.0,
+  "backHeightMm": 30.0,
+  "cornerRadiusMm": 5.0,
+  "keySinkMm": 3.0
+ },
+ "legendColour": "#c4cad4",
+ "legendDrawing": {
+  "0": {
+   "style": "small"
+  },
+  "1": {
+   "style": "fkey"
+  },
+  "2": {
+   "style": "fkey"
+  },
+  "3": {
+   "style": "fkey"
+  },
+  "4": {
+   "style": "fkey"
+  },
+  "5": {
+   "style": "fkey"
+  },
+  "6": {
+   "style": "fkey"
+  },
+  "7": {
+   "style": "fkey"
+  },
+  "8": {
+   "style": "fkey"
+  },
+  "9": {
+   "style": "fkey"
+  },
+  "10": {
+   "style": "fkey"
+  },
+  "11": {
+   "style": "fkey"
+  },
+  "12": {
+   "style": "fkey"
+  },
+  "13": {
+   "style": "small"
+  },
+  "14": {
+   "style": "small"
+  },
+  "15": {
+   "style": "small"
+  },
+  "16": {
+   "style": "stack"
+  },
+  "17": {
+   "style": "numpad"
+  },
+  "18": {
+   "style": "numpad"
+  },
+  "19": {
+   "style": "numpad"
+  },
+  "20": {
+   "style": "numpad"
+  },
+  "21": {
+   "style": "numpad"
+  },
+  "22": {
+   "style": "numpad"
+  },
+  "23": {
+   "style": "numpad"
+  },
+  "24": {
+   "style": "numpad"
+  },
+  "25": {
+   "style": "numpad"
+  },
+  "26": {
+   "style": "numpad"
+  },
+  "27": {
+   "style": "numpad"
+  },
+  "28": {
+   "style": "stack"
+  },
+  "29": {
+   "style": "center"
+  },
+  "30": {
+   "style": "small"
+  },
+  "31": {
+   "style": "center"
+  },
+  "32": {
+   "style": "center"
+  },
+  "33": {
+   "style": "center"
+  },
+  "34": {
+   "style": "center"
+  },
+  "35": {
+   "style": "center"
+  },
+  "36": {
+   "style": "center"
+  },
+  "37": {
+   "style": "center"
+  },
+  "38": {
+   "style": "center"
+  },
+  "39": {
+   "style": "center"
+  },
+  "40": {
+   "style": "center"
+  },
+  "41": {
+   "style": "stack"
+  },
+  "42": {
+   "style": "stack"
+  },
+  "43": {
+   "style": "stack"
+  },
+  "44": {
+   "style": "small"
+  },
+  "45": {
+   "style": "center"
+  },
+  "46": {
+   "style": "center"
+  },
+  "47": {
+   "style": "center"
+  },
+  "48": {
+   "style": "center"
+  },
+  "49": {
+   "style": "center"
+  },
+  "50": {
+   "style": "center"
+  },
+  "51": {
+   "style": "center"
+  },
+  "52": {
+   "style": "center"
+  },
+  "53": {
+   "style": "center"
+  },
+  "54": {
+   "style": "stack"
+  },
+  "55": {
+   "style": "stack"
+  },
+  "56": {
+   "style": "center"
+  },
+  "57": {
+   "style": "small"
+  },
+  "58": {
+   "style": "center"
+  },
+  "59": {
+   "style": "center"
+  },
+  "60": {
+   "style": "center"
+  },
+  "61": {
+   "style": "center"
+  },
+  "62": {
+   "style": "center"
+  },
+  "63": {
+   "style": "center"
+  },
+  "64": {
+   "style": "center"
+  },
+  "65": {
+   "style": "stack"
+  },
+  "66": {
+   "style": "stack"
+  },
+  "67": {
+   "style": "stack"
+  },
+  "68": {
+   "style": "small"
+  },
+  "69": {
+   "style": "small"
+  },
+  "70": {
+   "style": "small"
+  },
+  "71": {
+   "style": "small"
+  },
+  "72": {
+   "style": "small"
+  },
+  "73": {
+   "style": "small"
+  },
+  "74": {
+   "style": "small"
+  },
+  "75": {
+   "style": "fkey"
+  },
+  "76": {
+   "style": "small"
+  },
+  "77": {
+   "style": "fkey"
+  },
+  "78": {
+   "style": "small"
+  },
+  "79": {
+   "style": "small"
+  },
+  "80": {
+   "style": "fkey"
+  },
+  "81": {
+   "style": "small"
+  },
+  "82": {
+   "style": "small"
+  },
+  "83": {
+   "style": "center"
+  },
+  "84": {
+   "style": "center"
+  },
+  "85": {
+   "style": "center"
+  },
+  "86": {
+   "style": "center"
+  },
+  "87": {
+   "style": "fkey"
+  },
+  "88": {
+   "style": "fkey"
+  },
+  "89": {
+   "style": "fkey"
+  },
+  "90": {
+   "style": "fkey"
+  },
+  "91": {
+   "style": "numpad"
+  },
+  "92": {
+   "style": "numpad"
+  },
+  "93": {
+   "style": "numpad"
+  },
+  "94": {
+   "style": "center"
+  },
+  "95": {
+   "style": "numpad"
+  },
+  "96": {
+   "style": "center"
+  },
+  "97": {
+   "style": "numpad"
+  },
+  "98": {
+   "style": "numpad"
+  },
+  "99": {
+   "style": "numpad"
+  },
+  "100": {
+   "style": "numpad"
+  },
+  "101": {
+   "style": "center"
+  },
+  "102": {
+   "style": "numpad"
+  },
+  "103": {
+   "style": "numpad"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 32.8,
+ "camera": {
+  "focalPx": 3560.77,
+  "rotvec": [
+   -0.571833,
+   -0.057942,
+   -0.015571
+  ],
+  "translationMm": [
+   -209.845,
+   71.451,
+   920.175
+  ],
+  "k1": 0.05124,
+  "imagePx": [
+   1920,
+   1272
+  ],
+  "positionMm": [
+   155.0,
+   -443.7,
+   821.6
+  ]
+ }
+}

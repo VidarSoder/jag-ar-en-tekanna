@@ -1,0 +1,517 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: Apple IIe (enhanced), beige case, grey-brown caps with cream legends, seen from the front left and well above. The whole computer is in the photo; the keyboard sits in a recessed opening in the front deck, the reset key in its own well at the back right. A UK (ISO) board: £ on 3, a 1.25 u left shift with \\ | beside it, a narrow Return two rows tall (1 u above, 0.75 u below). 63 keys: esc, 1-0, - =, delete 1.5 u; tab 1.5 u, Q-P, [ ], Return; control 1.75 u, A-L, ; ' ` and the Return's lower part; shift 1.25 u, \\, Z-M, , . /, shift 2.25 u; caps lock 2 u, the 'Enhanced' badge in a key-sized frame (not a key), open apple, a 5.5 u space bar, closed apple, left, right, down, up; and reset. Rows and stagger read on a straightened copy of the deck. Frame corners: the keyboard deck surround read by eye; the deck's border then set on the photo's outer silhouette through the fitted camera. The raised back section is a keyless body (layout.json bodies.back): a rectangle flush with the deck at Apple's depth, projected onto its top through the camera.",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ],
+  "reset": [
+   14.75,
+   0
+  ]
+ },
+ "boardU": [
+  18.8,
+  7.0
+ ],
+ "perspective": true,
+ "yScaleRange": 0.25,
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Delete:1.5"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | Return:L1/0.75"
+  ],
+  [
+   "main",
+   2,
+   "Control:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | `:1"
+  ],
+  [
+   "main",
+   3,
+   "Shift:1.25 | \\:1 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.25"
+  ],
+  [
+   "main",
+   4,
+   "Caps Lock:2 | _:1 | Open Apple:1 | Space:5.5 | Closed Apple:1 | Left:1 | Right:1 | Down:1 | Up:1"
+  ],
+  [
+   "reset",
+   0,
+   "Reset:1"
+  ]
+ ],
+ "legends": {
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "£",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "small"
+  },
+  "W": {
+   "main": "W",
+   "style": "small"
+  },
+  "E": {
+   "main": "E",
+   "style": "small"
+  },
+  "R": {
+   "main": "R",
+   "style": "small"
+  },
+  "T": {
+   "main": "T",
+   "style": "small"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "small"
+  },
+  "U": {
+   "main": "U",
+   "style": "small"
+  },
+  "I": {
+   "main": "I",
+   "style": "small"
+  },
+  "O": {
+   "main": "O",
+   "style": "small"
+  },
+  "P": {
+   "main": "P",
+   "style": "small"
+  },
+  "A": {
+   "main": "A",
+   "style": "small"
+  },
+  "S": {
+   "main": "S",
+   "style": "small"
+  },
+  "D": {
+   "main": "D",
+   "style": "small"
+  },
+  "F": {
+   "main": "F",
+   "style": "small"
+  },
+  "G": {
+   "main": "G",
+   "style": "small"
+  },
+  "H": {
+   "main": "H",
+   "style": "small"
+  },
+  "J": {
+   "main": "J",
+   "style": "small"
+  },
+  "K": {
+   "main": "K",
+   "style": "small"
+  },
+  "L": {
+   "main": "L",
+   "style": "small"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "small"
+  },
+  "X": {
+   "main": "X",
+   "style": "small"
+  },
+  "C": {
+   "main": "C",
+   "style": "small"
+  },
+  "V": {
+   "main": "V",
+   "style": "small"
+  },
+  "B": {
+   "main": "B",
+   "style": "small"
+  },
+  "N": {
+   "main": "N",
+   "style": "small"
+  },
+  "M": {
+   "main": "M",
+   "style": "small"
+  },
+  "Esc": {
+   "main": "esc",
+   "style": "left-top"
+  },
+  "Delete": {
+   "main": "delete",
+   "style": "left-top"
+  },
+  "Tab": {
+   "main": "tab",
+   "style": "left-top"
+  },
+  "Return": {
+   "main": "return",
+   "style": "left-top"
+  },
+  "Control": {
+   "main": "control",
+   "style": "left-top"
+  },
+  "Shift": {
+   "main": "shift",
+   "style": "left-top"
+  },
+  "Right Shift": {
+   "main": "shift",
+   "style": "left-top"
+  },
+  "Caps Lock": {
+   "main": "caps\nlock",
+   "style": "left-top"
+  },
+  "Reset": {
+   "main": "reset",
+   "style": "small"
+  },
+  "Open Apple": {
+   "main": "",
+   "extra": [
+    "open apple"
+   ],
+   "style": "small"
+  },
+  "Closed Apple": {
+   "main": "",
+   "extra": [
+    "closed apple"
+   ],
+   "style": "small"
+  },
+  "Left": {
+   "main": "←",
+   "style": "small"
+  },
+  "Right": {
+   "main": "→",
+   "style": "small"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#3a3530",
+ "describe": {
+  "name": "Apple IIe (enhanced), UK",
+  "colours": {
+   "case": "#d6caac",
+   "cap": "#9b8d78",
+   "legend": "#ece4d0"
+  },
+  "internals": {
+   "mechanism": "alps-skcm",
+   "resolution": {
+    "step": "cues",
+    "build": "mx-plate-pcb",
+    "note": "The IIe's switches are Alps (gold answers note, not seen); drawn with the plate-and-PCB build, the builder's fallback for Alps."
+   }
+  },
+  "pitchMm": 18.5,
+  "keepCase": true,
+  "frontHeightMm": 15.0,
+  "backHeightMm": 58.0,
+  "cornerRadiusMm": 12.0,
+  "keySinkMm": 0.0,
+  "decals": [
+   {
+    "kind": "label",
+    "text": "Enhanced",
+    "photoBoxPx": [
+     733,
+     1258,
+     813,
+     1310
+    ]
+   }
+  ],
+  "form": {
+   "size": "other",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard",
+   "integration": "computer",
+   "blocks": [
+    "alpha",
+    "number-row",
+    "arrows",
+    "system"
+   ]
+  },
+  "layout": {
+   "standard": "iso",
+   "enter": "iso-narrow",
+   "leftShift": "iso",
+   "rightShift": "other",
+   "backspace": "other",
+   "bottomRow": "other",
+   "functionRow": "none",
+   "arrows": "line",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "abs",
+   "legends": {
+    "language": "en-GB",
+    "os": "none",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "textured",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "integrates": [
+    "computer",
+    "power-supply"
+   ]
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Tall sculpted caps; drawn with the builder's OEM-like rows (look only)."
+   },
+   "/layout/pitchMm": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-iie",
+    "note": "Apple's width, 384.3 mm (TIL #382), over the case's width in key units from the fit (20.77 u: the deck's sides on the photo's outer silhouette through the camera fitted to the keys). 18.5 mm, a little under the usual 19.05 mm; the case's rounded, flared sides make the silhouette's width uncertain by about 1 %."
+   },
+   "/case/heightMm": {
+    "source": "inferred",
+    "confidence": 0.35,
+    "by": "claude",
+    "note": "The keyboard deck (the keyed case, keepCase): front 15 mm: the photo's bottom silhouette, through the fitted camera, meets the deck's front plane 14 mm below a 25 mm front, so the face below the deck's front edge is about 15 mm (apple-ii-1977-chm reads 15 mm on the same shell); back 58 mm at the step, assumed as apple-ii-1977-chm reads the same Apple II shell (15 to 58 mm). The deck's rounded front lip and recessed keyboard opening are not drawn."
+   },
+   "/bodies": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The raised back section (lid and case behind the keyboard) as a keyless body: a rectangle flush with the deck's sides, its front at the step (read by eye where the lid's front edge meets the step) and its back where Apple's depth, 457.2 mm (TIL #382), puts it from the deck's front; layout.json bodies.back.outlinePx is that rectangle projected through the fitted camera onto the body's top. The photo through the camera puts the top's back edge about 30 mm (6 %) further back: the camera's depth is weakly held from this angle, so the sourced depth is used. Heights 83 mm at its front edge to 114.3 mm at the back (Apple's overall height, TIL #382); the front as apple-ii-1977-chm reads the same shell (assumed). The step's sloped face, the vented bevelled sides and the lid's seams are not drawn: each part is a wedge."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Boxed in the photo by eye on the keyboard deck. The Apple badge on the raised section is not drawn: decals go on the keyed case's top only."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "£ on 3 and an ISO left shift with \\ |: a UK board (the gold answers read en-US from the words)."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The border round the key grid: left, right and front where the photo's outer silhouette (the gold mask's edge: the side wall's foot, the deck top's right edge, the front's foot) meets the floor or the deck top through the camera fitted to the keys, so the deck's sides are flush with the raised back section's as on the real case; back at the deck surround's back edge read by eye. The rounded edges and the flared base make it a box round the widest outline."
+   },
+   "/case/footprintMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "The fitted key grid plus the border (layout.json describe.bezelMm); its width matches Apple's."
+   }
+  },
+  "bezelMm": {
+   "left": 68.3,
+   "top": 25.0,
+   "right": 27.3,
+   "bottom": 16.5
+  }
+ },
+ "guess": [
+  72.5,
+  205,
+  37
+ ],
+ "corners": [
+  [
+   297.6,
+   1075.2
+  ],
+  [
+   1578.2,
+   865.9
+  ],
+  [
+   1814.4,
+   1194.2
+  ],
+  [
+   403.2,
+   1424.6
+  ]
+ ],
+ "bodies": {
+  "back": {
+   "role": "other",
+   "outlinePx": [
+    [
+     56.2,
+     622.0
+    ],
+    [
+     1179.0,
+     460.5
+    ],
+    [
+     1606.0,
+     774.8
+    ],
+    [
+     214.0,
+     1008.7
+    ]
+   ],
+   "heightMm": {
+    "front": 83.0,
+    "back": 114.3
+   }
+  }
+ }
+}

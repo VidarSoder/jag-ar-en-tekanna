@@ -1,0 +1,40 @@
+{
+  "id": "keychron-k3-v2-white",
+  "corners": [
+    [
+      0.107,
+      0.304
+    ],
+    [
+      0.904,
+      0.299
+    ],
+    [
+      0.973,
+      0.578
+    ],
+    [
+      0.03,
+      0.6
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:keychron-k3-max",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "low-profile",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1e1f22",
+      "alphaCap": "#707276",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#3c3e42",
+      "accentCap": "#e8432c"
+    }
+  },
+  "notes": "Keychron K3 (version 2) seen low from the front on white: an 84-key ultra-slim 75 percent with Mac legends (control, option, command) and ANSI shapes. The K3 V2 has the same 84-key layout as the K3 Max in the vocab, so ref catalog:keychron-k3-max. Low-profile caps on low-profile mechanical switches (switch housings visible under the bottom row): low-profile, mx-plate-pcb. Keys stand above a flat black frame with no rim: floating. Light grey alphas, dark grey modifiers, orange-red Esc and light key (accent). The back edge is hidden behind the F row; the back corners are read where the case's side edges meet it.",
+  "review": "2026-10-31: read and checked by eye on zoomed crops (Claude)"
+}

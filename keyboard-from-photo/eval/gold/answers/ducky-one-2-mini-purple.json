@@ -1,0 +1,40 @@
+{
+  "id": "ducky-one-2-mini-purple",
+  "corners": [
+    [
+      0.05,
+      0.244
+    ],
+    [
+      0.937,
+      0.231
+    ],
+    [
+      0.965,
+      0.645
+    ],
+    [
+      0.018,
+      0.643
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:60_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#4a2c91",
+      "alphaCap": "#ececec",
+      "alphaLegend": "#9a9a9a",
+      "modifierCap": "#ececec",
+      "accentCap": "#1f1f21"
+    }
+  },
+  "notes": "Ducky One 2 Mini (60 percent, 61 keys, ANSI shapes, US legends) in a purple case, seen from above and a little in front (the front edge reads wider than the back). White caps with grey see-through legends; the black space bar with a printed Ducky design is the accent. The S and D caps are off and show blue Cherry MX switches: mx-plate-pcb. Profile oem is a cue (not measured). The case rim stands round the plate: framed. A keycap puller below the board is not part of it. Front corners on the top edge of the case's thin front side.",
+  "review": "2026-10-31: read and checked by eye on zoomed crops (Claude)"
+}

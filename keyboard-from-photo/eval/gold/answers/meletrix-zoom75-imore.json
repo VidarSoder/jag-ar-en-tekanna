@@ -1,0 +1,40 @@
+{
+  "id": "meletrix-zoom75-imore",
+  "corners": [
+    [
+      0.0948,
+      0.3019
+    ],
+    [
+      0.8411,
+      0.0898
+    ],
+    [
+      0.9563,
+      0.5907
+    ],
+    [
+      0.1302,
+      0.8731
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:meletrix-zoom75",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": null,
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e9cf3a",
+      "alphaCap": "#eef0f2",
+      "alphaLegend": "#1c1c1c",
+      "modifierCap": "#eef0f2",
+      "accentCap": "#f2c98c"
+    }
+  },
+  "notes": "Meletrix Zoom75 in yellow on dark wood, seen from the front left at about 50 degrees off vertical, turned about 15 degrees. 75 percent ANSI, 79 keys; the screen module (a lit colour LCD) sits where the catalog layout has F13 and the knob, otherwise the board is catalog:meletrix-zoom75 key for key (the right column carries three icon caps: a fried egg, bees, a milk carton). An aftermarket honey-and-milk set: white caps with black legends, peach honey caps (Esc, space bar, the bees cap, Up and the arrows). The photo has a strong cool cast (the white caps read sky blue, clipped; the case olive): colours read with the cast taken out, the caps' white as neutral. Profile null: tall spherical, sculpted caps like MDA, which is none of the vocab's profiles. Caps Lock is a stepped cap. Front corners on the top edge of the front side; the back corners where the case's straight edges meet (rounded corners).",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+}

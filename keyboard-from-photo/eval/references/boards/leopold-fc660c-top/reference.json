@@ -1,0 +1,1218 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "leopold-fc660c-top",
+  "name": "Leopold FC660C, black, US with Korean legends",
+  "form": {
+   "size": "65",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard",
+   "keyCount": 66
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:65_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "other",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "none",
+   "arrows": "inverted-t-dropped",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keys": [
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "Esc",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "1",
+     "shift": "!",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 2.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "2",
+     "shift": "@",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 3.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "3",
+     "shift": "#",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 4.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "4",
+     "shift": "$",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 5.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "5",
+     "shift": "%",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 6.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "6",
+     "shift": "^",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 7.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "7",
+     "shift": "&",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 8.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "8",
+     "shift": "*",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 9.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "9",
+     "shift": "(",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "0",
+     "shift": ")",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "-",
+     "shift": "_",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "=",
+     "shift": "+",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 0.0,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "← Backspace",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 1.0,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Tab ⇆",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Q",
+     "extra": [
+      "ㅂ",
+      "ㅃ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "W",
+     "extra": [
+      "ㅈ",
+      "ㅉ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 3.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "E",
+     "extra": [
+      "ㄷ",
+      "ㄸ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 4.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "R",
+     "extra": [
+      "ㄱ",
+      "ㄲ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 5.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "T",
+     "extra": [
+      "ㅅ",
+      "ㅆ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 6.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Y",
+     "extra": [
+      "ㅛ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 7.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "U",
+     "extra": [
+      "ㅕ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 8.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "I",
+     "extra": [
+      "ㅑ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 9.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "O",
+     "extra": [
+      "ㅐ",
+      "ㅒ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 10.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "P",
+     "extra": [
+      "ㅔ",
+      "ㅖ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 11.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "[",
+     "shift": "{",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "]",
+     "shift": "}",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 13.5,
+    "y": 1.0,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "\\ ₩",
+     "shift": "|",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 2.0,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "CapsLock",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "A",
+     "extra": [
+      "ㅁ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 2.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "S",
+     "extra": [
+      "ㄴ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "D",
+     "extra": [
+      "ㅇ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 4.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "F",
+     "extra": [
+      "ㄹ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 5.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "G",
+     "extra": [
+      "ㅎ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 6.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "H",
+     "extra": [
+      "ㅗ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 7.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "J",
+     "extra": [
+      "ㅓ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 8.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "K",
+     "extra": [
+      "ㅏ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 9.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "L",
+     "extra": [
+      "ㅣ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 10.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": ";",
+     "shift": ":",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "'",
+     "shift": "\"",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.75,
+    "y": 2.0,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "Enter\n↵",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 3.0,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "⇧Shift",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 2.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Z",
+     "extra": [
+      "ㅋ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 3.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "X",
+     "extra": [
+      "ㅌ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 4.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "C",
+     "extra": [
+      "ㅊ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 5.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "V",
+     "extra": [
+      "ㅍ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 6.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "B",
+     "extra": [
+      "ㅠ"
+     ],
+     "layout": "letter-altgr"
+    },
+    "colour": {
+     "cap": "#3e4442"
+    }
+   },
+   {
+    "x": 7.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "N",
+     "extra": [
+      "ㅜ"
+     ],
+     "layout": "letter-altgr"
+    },
+    "colour": {
+     "cap": "#3e4442"
+    }
+   },
+   {
+    "x": 8.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "M",
+     "extra": [
+      "ㅡ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 9.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.25,
+    "y": 3.0,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "⇧Shift",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Ctrl",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 1.25,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "⊞"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Alt",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 4.0,
+    "w": 6.0,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 9.75,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Alt 한/영",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Ctrl 한자",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 12.25,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Fn",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.62,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "Insert",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#3e4442"
+    }
+   },
+   {
+    "x": 15.62,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Delete",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 14.58,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "↑"
+    }
+   },
+   {
+    "x": 13.58,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "←"
+    }
+   },
+   {
+    "x": 14.58,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "↓"
+    }
+   },
+   {
+    "x": 15.58,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "→"
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "topre",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "pbt",
+   "legends": {
+    "language": "ko-KR",
+    "languages": [
+     "ko-KR",
+     "en-US"
+    ],
+    "os": "windows",
+    "method": "dye-sublimation",
+    "placement": "mixed"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#3e4442",
+     "legend": "#d4d6d4"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "topre",
+   "resolution": {
+    "step": "cues",
+    "build": "rubber-dome-membrane",
+    "note": "Topre electrostatic capacitive switches (the FC660C's, product knowledge) have no build of their own yet; the rubber-dome build is the nearest (assumed)."
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0,
+   "heightMm": {
+    "front": 20.0,
+    "back": 28.0
+   },
+   "colour": "#1c1e1e",
+   "footprintMm": {
+    "width": 325.5,
+    "depth": 104.2
+   },
+   "bezelMm": {
+    "left": 2.5,
+    "top": 3.4,
+    "right": 6.4,
+    "bottom": 5.5
+   },
+   "keySinkMm": 4.0
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/photos/leopold-fc660c-top.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Topre caps on a Topre board (product knowledge); no sourced Topre geometry yet, so the builder draws OEM rows."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Hangul on the letters, 한/영 and 한자 on the right Alt and Ctrl, ₩ on the backslash key: Korean, with US English."
+   },
+   "/keycaps/legends/method": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Leopold's PBT caps are dye-sublimated or double-shot (catalog/boards.json leopold-fc: double-shot for the FC750R, a sibling); not sourced for the FC660C."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json leopold-fc gives 33 mm high only for the FC750R (a sibling); the FC660C's heights are not sourced. Assumed 20 mm front, 28 mm back."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The outline in key units times 19.05 mm: catalog/boards.json leopold-fc has no FC660 size (only the FC750R's)."
+   },
+   "/internals": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The FC660C is Leopold's Topre (electrostatic capacitive) model; drawn with the rubber-dome build."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read off the photo by eye against the key pitch (layout.json describe.bezelMm): the corners' fit is unreliable from this angle."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "Read off the photo by eye (layout.json describe.keySinkMm)."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-10-31: a Leopold FC660C (Topre), black case, dark grey caps, from straight in front and above on white. 66 keys counted: a 15 u block of five rows (Esc in the number row's first place, a 2 u Backspace, a 1.5 u \\ with ₩, a 2.25 u Enter, 2.25 u Shifts on both sides, a bottom row Ctrl, Windows, Alt 1.25 each, a 6 u space bar, Alt 한/영, Ctrl 한자, Fn 1.25 each), Insert and Delete in a column 0.5 u to the right, the up arrow at 14.5 u over a three-key arrow row at 13.5-16.5 u, flush against Fn (all measured off the photo's cap edges). Legends: English with Hangul at the lower right of the letters (the doubled consonants of Q W E R T O P at the upper right), shifted signs above the main one; F1-F12, PSc/SRq, ScrLk, Pse/Brk, Home, PgUp, End, PgDn, Del printed on the caps' fronts (the Fn layer), not in the description. A small Caps Lock light on the Caps Lock cap. The case border is read against the photo's outline (describe.bezelMm): the key fit, which lands on the caps' skirts as much as their tops in this view from in front, sits about 0.2 u right of the caps' true centres against the outline, so the border from the outline's corners came out 3.7 mm too wide on the left and about 2 mm too narrow on the right. Hangul is not drawn: the legend fonts have no Hangul (the characters stay in the description)."
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.13123359580052493,
+   -0.1784776902887139,
+   16.955958005249343,
+   5.288713910761155
+  ],
+  "frontHeightMm": 20.0,
+  "backHeightMm": 28.0,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": 4.0
+ },
+ "legendColour": "#d4d6d4",
+ "legendDrawing": {
+  "0": {
+   "style": "small"
+  },
+  "1": {
+   "style": "stack"
+  },
+  "2": {
+   "style": "stack"
+  },
+  "3": {
+   "style": "stack"
+  },
+  "4": {
+   "style": "stack"
+  },
+  "5": {
+   "style": "stack"
+  },
+  "6": {
+   "style": "stack"
+  },
+  "7": {
+   "style": "stack"
+  },
+  "8": {
+   "style": "stack"
+  },
+  "9": {
+   "style": "stack"
+  },
+  "10": {
+   "style": "stack"
+  },
+  "11": {
+   "style": "stack"
+  },
+  "12": {
+   "style": "stack"
+  },
+  "13": {
+   "style": "small"
+  },
+  "14": {
+   "style": "small"
+  },
+  "15": {
+   "style": "letter-altgr"
+  },
+  "16": {
+   "style": "letter-altgr"
+  },
+  "17": {
+   "style": "letter-altgr"
+  },
+  "18": {
+   "style": "letter-altgr"
+  },
+  "19": {
+   "style": "letter-altgr"
+  },
+  "20": {
+   "style": "letter-altgr"
+  },
+  "21": {
+   "style": "letter-altgr"
+  },
+  "22": {
+   "style": "letter-altgr"
+  },
+  "23": {
+   "style": "letter-altgr"
+  },
+  "24": {
+   "style": "letter-altgr"
+  },
+  "25": {
+   "style": "stack"
+  },
+  "26": {
+   "style": "stack"
+  },
+  "27": {
+   "style": "stack"
+  },
+  "28": {
+   "style": "small"
+  },
+  "29": {
+   "style": "letter-altgr"
+  },
+  "30": {
+   "style": "letter-altgr"
+  },
+  "31": {
+   "style": "letter-altgr"
+  },
+  "32": {
+   "style": "letter-altgr"
+  },
+  "33": {
+   "style": "letter-altgr"
+  },
+  "34": {
+   "style": "letter-altgr"
+  },
+  "35": {
+   "style": "letter-altgr"
+  },
+  "36": {
+   "style": "letter-altgr"
+  },
+  "37": {
+   "style": "letter-altgr"
+  },
+  "38": {
+   "style": "stack"
+  },
+  "39": {
+   "style": "stack"
+  },
+  "40": {
+   "style": "small"
+  },
+  "41": {
+   "style": "small"
+  },
+  "42": {
+   "style": "letter-altgr"
+  },
+  "43": {
+   "style": "letter-altgr"
+  },
+  "44": {
+   "style": "letter-altgr"
+  },
+  "45": {
+   "style": "letter-altgr"
+  },
+  "46": {
+   "style": "letter-altgr"
+  },
+  "47": {
+   "style": "letter-altgr"
+  },
+  "48": {
+   "style": "letter-altgr"
+  },
+  "49": {
+   "style": "stack"
+  },
+  "50": {
+   "style": "stack"
+  },
+  "51": {
+   "style": "stack"
+  },
+  "52": {
+   "style": "small"
+  },
+  "53": {
+   "style": "small"
+  },
+  "54": {
+   "style": "center"
+  },
+  "55": {
+   "style": "small"
+  },
+  "56": {
+   "style": "center"
+  },
+  "57": {
+   "style": "small"
+  },
+  "58": {
+   "style": "small"
+  },
+  "59": {
+   "style": "small"
+  },
+  "60": {
+   "style": "small"
+  },
+  "61": {
+   "style": "small"
+  },
+  "62": {
+   "style": "center"
+  },
+  "63": {
+   "style": "center"
+  },
+  "64": {
+   "style": "center"
+  },
+  "65": {
+   "style": "center"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 9.8,
+ "camera": {
+  "focalPx": 13824.0,
+  "rotvec": [
+   -0.083647,
+   -0.149472,
+   -0.005674
+  ],
+  "translationMm": [
+   -160.47,
+   54.047,
+   2532.277
+  ],
+  "k1": -0.45187,
+  "imagePx": [
+   1920,
+   793
+  ],
+  "positionMm": [
+   -218.6,
+   -157.8,
+   2523.6
+  ]
+ }
+}

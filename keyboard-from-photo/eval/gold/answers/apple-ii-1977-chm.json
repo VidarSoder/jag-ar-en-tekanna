@@ -1,0 +1,40 @@
+{
+  "id": "apple-ii-1977-chm",
+  "corners": [
+    [
+      0.089,
+      0.54
+    ],
+    [
+      0.886,
+      0.535
+    ],
+    [
+      0.954,
+      0.858
+    ],
+    [
+      0.07,
+      0.853
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:apple-ii-plus",
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d6cba8",
+      "alphaCap": "#4f4434",
+      "alphaLegend": "#e6dfc8",
+      "modifierCap": "#4f4434",
+      "accentCap": "#ece7dc"
+    }
+  },
+  "notes": "Apple II (1977) at the Computer History Museum, seen from the front and above: 52 keys, uppercase-only legends, dark brown caps in a beige case. The original Apple II keyboard has the same 52-key layout as the Apple II Plus in the vocab (REPT, RESET at the top right, BELL on G), so ref catalog:apple-ii-plus. As in apple-ii-plus-bilby, the quad is the keyboard deck only (the raised panel round the keys, top face), front corners on the top edge of the front slope; the lid with the rainbow apple badge behind it is excluded, whereas the gold mask covers the whole computer. Standard none: neither ANSI nor ISO shapes. All caps one dark brown; the white POWER light-key at the bottom left is the accent. Profile and build null: the tall sculpted caps match no named profile, and the mechanism is not visible. Keys in a recessed opening: framed.",
+  "review": "2026-10-31: read and checked by eye on zoomed crops (Claude)"
+}

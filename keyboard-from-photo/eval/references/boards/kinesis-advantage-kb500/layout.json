@@ -1,0 +1,1377 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: a Kinesis Advantage (KB500, MPC/USB), black, US legends, 86 keys, seen from straight above on a wooden floor: two concave key wells, each with a row of nine small function keys above it, a thumb cluster of six keys beside each well (turned about 25 degrees), the blue home-row keys A S D F and J K L ;, the Advantage / KINESIS label between the wells, a small sticker above it and two worn palm pads at the front. The builder cannot draw key wells, so this is a flat approximation, drawn as the photo sees it from above: every key is placed where it lands in the photo (each key its own block, fitted on its own), at the size it shows from above (the index-stretch and inner columns on the wells' walls look narrower, the rows a little shorter: 0.85 u), all on one flat deck; the thumb keys are drawn square to the board, not turned. The case is a rounded rectangle round the outline (the real one narrows to the front and has concave sides, a bowl round the wells and a raised back); the palm pads, the label and the sticker are decals from the photo.",
+ "blocks": {
+  "k-esc": [
+   -0.022,
+   0.926
+  ],
+  "k-f1": [
+   0.608,
+   0.926
+  ],
+  "k-f2": [
+   1.238,
+   0.926
+  ],
+  "k-f3": [
+   1.895,
+   0.885
+  ],
+  "k-f4": [
+   2.58,
+   0.858
+  ],
+  "k-f5": [
+   3.238,
+   0.83
+  ],
+  "k-f6": [
+   3.923,
+   0.83
+  ],
+  "k-f7": [
+   4.594,
+   0.776
+  ],
+  "k-f8": [
+   5.293,
+   0.721
+  ],
+  "k-f9": [
+   16.265,
+   0.748
+  ],
+  "k-f10": [
+   16.95,
+   0.721
+  ],
+  "k-f11": [
+   17.608,
+   0.721
+  ],
+  "k-f12": [
+   18.265,
+   0.748
+  ],
+  "k-prtsc": [
+   18.923,
+   0.776
+  ],
+  "k-scrlk": [
+   19.608,
+   0.789
+  ],
+  "k-pause": [
+   20.293,
+   0.83
+  ],
+  "k-keypad": [
+   20.978,
+   0.858
+  ],
+  "k-program": [
+   21.608,
+   0.899
+  ],
+  "k-3d": [
+   0.423,
+   2.205
+  ],
+  "k-1": [
+   1.541,
+   2.274
+  ],
+  "k-2": [
+   2.678,
+   2.068
+  ],
+  "k-3": [
+   3.753,
+   1.959
+  ],
+  "k-4": [
+   4.593,
+   2.041
+  ],
+  "k-5": [
+   5.307,
+   2.096
+  ],
+  "k-tab": [
+   0.518,
+   3.068
+  ],
+  "k-q": [
+   1.705,
+   3.15
+  ],
+  "k-w": [
+   2.788,
+   2.904
+  ],
+  "k-e": [
+   3.863,
+   2.904
+  ],
+  "k-r": [
+   4.716,
+   2.959
+  ],
+  "k-t": [
+   5.568,
+   2.986
+  ],
+  "k-caps20lock": [
+   0.738,
+   3.931
+  ],
+  "k-a": [
+   1.966,
+   4.164
+  ],
+  "k-s": [
+   3.13,
+   3.931
+  ],
+  "k-d": [
+   4.205,
+   3.931
+  ],
+  "k-f": [
+   5.017,
+   3.931
+  ],
+  "k-g": [
+   5.732,
+   3.931
+  ],
+  "k-shift": [
+   0.683,
+   4.78
+  ],
+  "k-z": [
+   1.842,
+   5.068
+  ],
+  "k-x": [
+   2.897,
+   4.671
+  ],
+  "k-c": [
+   3.931,
+   4.616
+  ],
+  "k-v": [
+   4.853,
+   4.671
+  ],
+  "k-b": [
+   5.568,
+   4.726
+  ],
+  "k-60": [
+   1.602,
+   5.835
+  ],
+  "k-left20backslash": [
+   2.616,
+   5.616
+  ],
+  "k-left": [
+   3.726,
+   5.52
+  ],
+  "k-right": [
+   4.602,
+   5.575
+  ],
+  "k-6": [
+   16.17,
+   2.15
+  ],
+  "k-7": [
+   16.965,
+   2.096
+  ],
+  "k-8": [
+   17.623,
+   2.041
+  ],
+  "k-9": [
+   18.363,
+   2.096
+  ],
+  "k-0": [
+   19.5,
+   2.301
+  ],
+  "k-2d": [
+   20.477,
+   2.301
+  ],
+  "k-y": [
+   15.828,
+   2.89
+  ],
+  "k-u": [
+   16.568,
+   2.835
+  ],
+  "k-i": [
+   17.294,
+   2.835
+  ],
+  "k-o": [
+   18.24,
+   2.78
+  ],
+  "k-p": [
+   19.294,
+   3.15
+  ],
+  "k-backslash": [
+   20.299,
+   3.041
+  ],
+  "k-h": [
+   15.65,
+   3.89
+  ],
+  "k-j": [
+   16.39,
+   3.904
+  ],
+  "k-k": [
+   17.17,
+   3.835
+  ],
+  "k-l": [
+   17.966,
+   3.835
+  ],
+  "k-3b": [
+   19.048,
+   4.26
+  ],
+  "k-27": [
+   20.258,
+   4.013
+  ],
+  "k-n": [
+   15.787,
+   4.835
+  ],
+  "k-m": [
+   16.568,
+   4.698
+  ],
+  "k-2c": [
+   17.431,
+   4.671
+  ],
+  "k-2e": [
+   18.24,
+   4.78
+  ],
+  "k-2f": [
+   19.308,
+   4.986
+  ],
+  "k-right20shift": [
+   20.34,
+   4.835
+  ],
+  "k-up": [
+   16.643,
+   5.698
+  ],
+  "k-down": [
+   17.548,
+   5.643
+  ],
+  "k-5b": [
+   18.438,
+   5.671
+  ],
+  "k-5d": [
+   19.575,
+   6.013
+  ],
+  "k-ctrl": [
+   6.892,
+   5.934
+  ],
+  "k-alt": [
+   7.975,
+   6.276
+  ],
+  "k-backspace": [
+   5.577,
+   6.502
+  ],
+  "k-delete": [
+   6.632,
+   7.009
+  ],
+  "k-home": [
+   7.673,
+   7.386
+  ],
+  "k-end": [
+   7.358,
+   8.235
+  ],
+  "k-win": [
+   13.249,
+   6.44
+  ],
+  "k-right20ctrl": [
+   14.276,
+   6.139
+  ],
+  "k-pgup": [
+   13.55,
+   7.317
+  ],
+  "k-pgdn": [
+   13.851,
+   8.235
+  ],
+  "k-enter": [
+   14.646,
+   7.009
+  ],
+  "k-space": [
+   15.632,
+   6.516
+  ]
+ },
+ "guess": [
+  73.0,
+  0,
+  0
+ ],
+ "corners": [
+  [
+   150,
+   300
+  ],
+  [
+   1750,
+   300
+  ],
+  [
+   1750,
+   1104
+  ],
+  [
+   150,
+   1104
+  ]
+ ],
+ "rows": [
+  [
+   "k-esc",
+   0,
+   "Esc:0.62x0.75"
+  ],
+  [
+   "k-f1",
+   0,
+   "F1:0.62x0.75"
+  ],
+  [
+   "k-f2",
+   0,
+   "F2:0.62x0.75"
+  ],
+  [
+   "k-f3",
+   0,
+   "F3:0.62x0.75"
+  ],
+  [
+   "k-f4",
+   0,
+   "F4:0.62x0.75"
+  ],
+  [
+   "k-f5",
+   0,
+   "F5:0.62x0.75"
+  ],
+  [
+   "k-f6",
+   0,
+   "F6:0.62x0.75"
+  ],
+  [
+   "k-f7",
+   0,
+   "F7:0.62x0.75"
+  ],
+  [
+   "k-f8",
+   0,
+   "F8:0.62x0.75"
+  ],
+  [
+   "k-f9",
+   0,
+   "F9:0.62x0.75"
+  ],
+  [
+   "k-f10",
+   0,
+   "F10:0.62x0.75"
+  ],
+  [
+   "k-f11",
+   0,
+   "F11:0.62x0.75"
+  ],
+  [
+   "k-f12",
+   0,
+   "F12:0.62x0.75"
+  ],
+  [
+   "k-prtsc",
+   0,
+   "PrtSc:0.62x0.75"
+  ],
+  [
+   "k-scrlk",
+   0,
+   "ScrLk:0.62x0.75"
+  ],
+  [
+   "k-pause",
+   0,
+   "Pause:0.62x0.75"
+  ],
+  [
+   "k-keypad",
+   0,
+   "Keypad:0.62x0.75"
+  ],
+  [
+   "k-program",
+   0,
+   "Program:0.62x0.75"
+  ],
+  [
+   "k-3d",
+   0,
+   "=:1.1x0.85"
+  ],
+  [
+   "k-1",
+   0,
+   "1:1.0x0.85"
+  ],
+  [
+   "k-2",
+   0,
+   "2:1.0x0.85"
+  ],
+  [
+   "k-3",
+   0,
+   "3:0.85x0.85"
+  ],
+  [
+   "k-4",
+   0,
+   "4:0.65x0.85"
+  ],
+  [
+   "k-5",
+   0,
+   "5:0.7x0.85"
+  ],
+  [
+   "k-tab",
+   0,
+   "Tab:1.1x0.85"
+  ],
+  [
+   "k-q",
+   0,
+   "Q:1.0x0.85"
+  ],
+  [
+   "k-w",
+   0,
+   "W:1.0x0.85"
+  ],
+  [
+   "k-e",
+   0,
+   "E:0.85x0.85"
+  ],
+  [
+   "k-r",
+   0,
+   "R:0.65x0.85"
+  ],
+  [
+   "k-t",
+   0,
+   "T:0.7x0.85"
+  ],
+  [
+   "k-caps20lock",
+   0,
+   "Caps Lock:1.1x0.85"
+  ],
+  [
+   "k-a",
+   0,
+   "A:1.0x0.85"
+  ],
+  [
+   "k-s",
+   0,
+   "S:1.0x0.85"
+  ],
+  [
+   "k-d",
+   0,
+   "D:0.85x0.85"
+  ],
+  [
+   "k-f",
+   0,
+   "F:0.65x0.85"
+  ],
+  [
+   "k-g",
+   0,
+   "G:0.7x0.85"
+  ],
+  [
+   "k-shift",
+   0,
+   "Shift:1.1x0.85"
+  ],
+  [
+   "k-z",
+   0,
+   "Z:1.0x0.85"
+  ],
+  [
+   "k-x",
+   0,
+   "X:1.0x0.85"
+  ],
+  [
+   "k-c",
+   0,
+   "C:0.85x0.85"
+  ],
+  [
+   "k-v",
+   0,
+   "V:0.65x0.85"
+  ],
+  [
+   "k-b",
+   0,
+   "B:0.7x0.85"
+  ],
+  [
+   "k-60",
+   0,
+   "`:0.85x0.85"
+  ],
+  [
+   "k-left20backslash",
+   0,
+   "Left Backslash:0.85x0.85"
+  ],
+  [
+   "k-left",
+   0,
+   "Left:0.85x0.85"
+  ],
+  [
+   "k-right",
+   0,
+   "Right:0.85x0.85"
+  ],
+  [
+   "k-6",
+   0,
+   "6:0.7x0.85"
+  ],
+  [
+   "k-7",
+   0,
+   "7:0.7x0.85"
+  ],
+  [
+   "k-8",
+   0,
+   "8:0.7x0.85"
+  ],
+  [
+   "k-9",
+   0,
+   "9:1.0x0.85"
+  ],
+  [
+   "k-0",
+   0,
+   "0:1.0x0.85"
+  ],
+  [
+   "k-2d",
+   0,
+   "-:1.1x0.85"
+  ],
+  [
+   "k-y",
+   0,
+   "Y:0.7x0.85"
+  ],
+  [
+   "k-u",
+   0,
+   "U:0.7x0.85"
+  ],
+  [
+   "k-i",
+   0,
+   "I:0.7x0.85"
+  ],
+  [
+   "k-o",
+   0,
+   "O:1.0x0.85"
+  ],
+  [
+   "k-p",
+   0,
+   "P:1.0x0.85"
+  ],
+  [
+   "k-backslash",
+   0,
+   "Backslash:1.1x0.85"
+  ],
+  [
+   "k-h",
+   0,
+   "H:0.7x0.85"
+  ],
+  [
+   "k-j",
+   0,
+   "J:0.7x0.85"
+  ],
+  [
+   "k-k",
+   0,
+   "K:0.7x0.85"
+  ],
+  [
+   "k-l",
+   0,
+   "L:1.0x0.85"
+  ],
+  [
+   "k-3b",
+   0,
+   ";:1.0x0.85"
+  ],
+  [
+   "k-27",
+   0,
+   "':1.1x0.85"
+  ],
+  [
+   "k-n",
+   0,
+   "N:0.7x0.85"
+  ],
+  [
+   "k-m",
+   0,
+   "M:0.7x0.85"
+  ],
+  [
+   "k-2c",
+   0,
+   ",:0.7x0.85"
+  ],
+  [
+   "k-2e",
+   0,
+   ".:1.0x0.85"
+  ],
+  [
+   "k-2f",
+   0,
+   "/:1.0x0.85"
+  ],
+  [
+   "k-right20shift",
+   0,
+   "Right Shift:1.1x0.85"
+  ],
+  [
+   "k-up",
+   0,
+   "Up:0.85x0.85"
+  ],
+  [
+   "k-down",
+   0,
+   "Down:0.85x0.85"
+  ],
+  [
+   "k-5b",
+   0,
+   "[:0.85x0.85"
+  ],
+  [
+   "k-5d",
+   0,
+   "]:0.85x0.85"
+  ],
+  [
+   "k-ctrl",
+   0,
+   "Ctrl:0.9x0.9"
+  ],
+  [
+   "k-alt",
+   0,
+   "Alt:0.9x0.9"
+  ],
+  [
+   "k-backspace",
+   0,
+   "Backspace:0.9x1.9"
+  ],
+  [
+   "k-delete",
+   0,
+   "Delete:0.9x1.9"
+  ],
+  [
+   "k-home",
+   0,
+   "Home:0.9x0.9"
+  ],
+  [
+   "k-end",
+   0,
+   "End:0.9x0.9"
+  ],
+  [
+   "k-win",
+   0,
+   "Win:0.9x0.9"
+  ],
+  [
+   "k-right20ctrl",
+   0,
+   "Right Ctrl:0.9x0.9"
+  ],
+  [
+   "k-pgup",
+   0,
+   "PgUp:0.9x0.9"
+  ],
+  [
+   "k-pgdn",
+   0,
+   "PgDn:0.9x0.9"
+  ],
+  [
+   "k-enter",
+   0,
+   "Enter:0.9x1.9"
+  ],
+  [
+   "k-space",
+   0,
+   "Space:0.9x1.9"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "Esc",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "Repeat\nRate",
+   "extra": [
+    "F9"
+   ],
+   "style": "fkey"
+  },
+  "F10": {
+   "main": "Disable\nMacro",
+   "extra": [
+    "F10"
+   ],
+   "style": "fkey"
+  },
+  "F11": {
+   "main": "Macro",
+   "extra": [
+    "F11"
+   ],
+   "style": "fkey"
+  },
+  "F12": {
+   "main": "Remap",
+   "extra": [
+    "F12"
+   ],
+   "style": "fkey"
+  },
+  "PrtSc": {
+   "main": "PrintScr\nSysReq",
+   "style": "small"
+  },
+  "ScrLk": {
+   "main": "Scroll\nLock",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "Pause\nBreak",
+   "style": "small"
+  },
+  "Keypad": {
+   "main": "Keypad",
+   "style": "small"
+  },
+  "Program": {
+   "main": "Progrm",
+   "style": "small"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "Tab": {
+   "main": "Tab",
+   "extra": [
+    "⇤⇥"
+   ],
+   "style": "left-top"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Caps Lock": {
+   "main": "Caps",
+   "extra": [
+    "Lock"
+   ],
+   "style": "left-top"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "Shift": {
+   "main": "Shift ⇧",
+   "style": "left-small"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "Left Backslash": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "Backslash": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Right Shift": {
+   "main": "Shift ⇧",
+   "style": "left-small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Backspace": {
+   "main": "Back\nSpace",
+   "extra": [
+    "←"
+   ],
+   "style": "fkey"
+  },
+  "Delete": {
+   "main": "Delete",
+   "style": "small"
+  },
+  "Home": {
+   "main": "Home",
+   "style": "small"
+  },
+  "End": {
+   "main": "End",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⌘",
+   "extra": [
+    "⊞"
+   ],
+   "style": "fkey"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "PgUp": {
+   "main": "Page\nUp",
+   "style": "small"
+  },
+  "PgDn": {
+   "main": "Page\nDown",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "Enter",
+   "extra": [
+    "↵"
+   ],
+   "style": "fkey"
+  },
+  "Space": {
+   "main": "Space",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#e8e8e4",
+ "describe": {
+  "name": "Kinesis Advantage (KB500), black, US",
+  "pitchMm": 19.04,
+  "decals": [
+   {
+    "kind": "label",
+    "text": "Advantage MPC/USB  KINESIS",
+    "photoBoxPx": [
+     669,
+     600,
+     1050,
+     686
+    ]
+   },
+   {
+    "kind": "sticker",
+    "text": "sticker",
+    "photoBoxPx": [
+     755,
+     528,
+     853,
+     594
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "left palm pad",
+    "photoBoxPx": [
+     198,
+     818,
+     540,
+     1092
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "right palm pad",
+    "photoBoxPx": [
+     1385,
+     826,
+     1722,
+     1092
+    ]
+   }
+  ],
+  "colours": {
+   "case": "#1e1f21",
+   "cap": "#1a1b1d",
+   "legend": "#e8e8e4",
+   "accents": {
+    "#626865": "#1a1b1d",
+    "#060606": "#1a1b1d",
+    "#113782": "#2a4fb8",
+    "#547dc4": "#2a4fb8",
+    "#6686c0": "#2a4fb8"
+   },
+   "keys": {
+    "D": "#2a4fb8",
+    "F": "#2a4fb8",
+    "Backslash": "#1a1b1d"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "The Advantage uses Cherry MX-type switches (product knowledge; catalog/boards.json kinesis-advantage lists MX-type switches for the line). The plate, PCB and stabilizers drawn are the MX build's typical flat ones (the real board has curved plates in each well: not drawn)."
+   }
+  },
+  "frontHeightMm": 35.0,
+  "backHeightMm": 60.0,
+  "cornerRadiusMm": 12.0,
+  "keySinkMm": 3.0,
+  "form": {
+   "size": "other",
+   "arrangement": "contoured",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "none",
+   "ref": "kle:preset/Kinesis%20Advantage",
+   "functionRow": "half-height",
+   "arrows": "split",
+   "bottomRow": "thumb-cluster",
+   "navCluster": "other",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "both",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "contoured",
+   "sideProfile": "bowl",
+   "cornerRadiusMm": 12.0,
+   "heightMm": {
+    "front": 35.0,
+    "back": 60.0
+   }
+  },
+  "provenance": {
+   "/keys": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "A flat approximation of contoured key wells: each key placed where its top lands in the photo seen from straight above and sized as it looks from there (the wells' walls foreshorten the outer columns and rows); the thumb keys drawn square to the board though they sit turned about 25 degrees. Not the keys' real 3D places."
+   },
+   "/keycaps/profile": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Concave sculpted caps; OEM is the nearest the builder draws (look only)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.2,
+    "by": "claude",
+    "note": "catalog/boards.json kinesis-advantage: the Advantage2 is 73.7 mm high overall (2.9 in, retailers; conflicts 69.9-73.7 mm). The case is a bowl round the wells, drawn as a wedge: the palm rest's front about 35 mm and the back 60 mm are assumed."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The case's width set to catalog/boards.json kinesis-advantage's Advantage2 width (419.1 mm, 16.5 in): describe.pitchMm is that width over the outline's width in u at the key tops. The depth then follows the photo (the catalogue gives 203.2 mm). The outline is a rounded rectangle round the real one, which narrows to the front with concave sides."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "By eye: the back corners are nearly square where the F-rows reach them, the front ones much rounder; one radius (12 mm) for all four (the builder has one), so the front corners overhang the photo's a little."
+   },
+   "/layout/pitchMm": {
+    "source": "spec",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The photo's scale: the case's sourced width (419.1 mm, catalog/boards.json kinesis-advantage, Advantage2) over its outline's width in u at the key tops (22.012 u, keys.json sizeU): 19.04 mm, as good as the standard 19.05 mm."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US legends; the Kinesis function names (Repeat Rate, Disable Macro, Macro, Remap, Keypad, Progrm)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Black caps and blue home-row caps read by eye (layout.json describe.colours.accents): the sampled colours of the black caps' shiny sides read as grey and are set back to black; the blue groups set to one blue. D and F are blue in the photo but sampled too dark to count as accents, and the right \\ key was grouped with the blue L and ;: both set by eye (describe.colours.keys, 2026-11-01): D and F blue, \\ black."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The rounded rectangle round the outline (gold mask) against the key grid: the F-rows' outer keys reach the case's flared back corners (0.5 mm at the sides, where the outline's own fit would leave the Program key 4.7 mm outside the case), 13.8 mm behind the F-rows, 36.9 mm in front of the thumb keys (the palm rests)."
+   }
+  },
+  "bezelMm": {
+   "left": 0.5,
+   "top": 13.8,
+   "right": 0.5,
+   "bottom": 36.9
+  }
+ }
+}

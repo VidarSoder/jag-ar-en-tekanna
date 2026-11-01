@@ -35,3 +35,6 @@ keyboard-from-photo/training/runs/*/checkpoint.pt
 keyboard-from-photo/training/runs/*/*.tmp
 keyboard-from-photo/training/runs/*/readings/
 keyboard-from-photo/training/runs/smoke/
+# keyboard-from-photo: private gold photos (no open licence; scored here, never committed or shown).
+# A link to /Users/vidar/personal/jag-ar-en-tekanna-private/keyboard-gold (photos/, teacher/, masks/).
+keyboard-from-photo/eval/gold/private

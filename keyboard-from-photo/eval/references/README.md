@@ -18,13 +18,65 @@ and scored against the gold mask, so a reference is only gold when it lands on i
    scale, angle and each block's offset found so key tops land on key tops and gaps on the dark
    seams. The fit's weakest keys point at a misread (a wrong width shows at once); the overlay
    `boards/<id>/keys.jpg` has quarter-u ticks for reading widths. Key pitch 19.05 mm gives the
-   real size.
+   real size; a board with its own pitch (Apple's) sets `describe.pitchMm` from its sourced width.
+   A photo too steep for the outline is placed by `anchors` (key-top centres marked by eye;
+   `anchorOffsetU` when legends were marked instead, `hold` to keep their placement).
 3. **Build and check** (`make-reference.py`): colours sampled from the photo (accent keys found
    and grouped), the keyboard/1 description, a camera fitted to the keys' top centres and the
    case corners (pinhole + one radial lens term), the model built by the one builder (the page's,
    `app/src/building/`, through `building/builder.py`: OEM-style profile rows from
    `description/keycap-profiles.json`, a wedge case, decals and special caps from the photo), and
-   the renders.
+   the renders. The camera starts top-down, and from the key plane's homography when that fails
+   (steep, turned photos). Seen from far off vertical, the case's extent and heights are fitted
+   to the silhouette, unless the board's sourced size holds them (`caseSizeMm`, `caseCentred`,
+   `fitHeights`); `cornersInCamera` adds the photo's checked case corners to the camera fit.
+   A border read by eye (`describe.bezelMm`) sets the case round the key grid, and the
+   footprint is then the key grid plus that border. `describe.features` (knobs, rollers,
+   screens; keyboard/1 `features`) goes into the description as it is.
+   Where something else hides the board (a wrist rest over the front face), the gold entry's
+   `ignore` boxes are left out of the IoU on both sides, and drawn pale in compare.jpg.
+   `describe.colours.keys` ({label: colour}) gives single caps their colour read by eye, where
+   sampling cannot part two close shades (modifiers a step darker than the alphas).
+4. **Bodies: split halves, outlines, keyless parts** (layout.json `bodies`; the builder's
+   keyboard/1 `bodies[]`, `placement`, `shell.outlineMm`, `shell.heightMm`).
+   - *Split boards* (two or more bodies with `rows`, e.g. corne-split-oled-wood, ergodox-wood):
+     `bodies: {id: {...}}` holds per body what a whole layout holds (`rows`, `blocks`, `guess`,
+     `anchors`, `boardU`, `hold`, ...; the rest comes from the top level), all in one layout frame
+     (u), each body drawn where the layout draws it. keys.py fits each body on its own and tags its
+     keys with `body`. A block may carry a turn, `[x, y, r]` (degrees clockwise, as KLE's r, round
+     the block's corner), for fanned thumb keys. make-reference keeps one body (`referenceBody`,
+     else the first) where the layout draws it and places the others by a rigid fit of their keys
+     on the key plane (`bodies[].placement`: `yawDeg` round the middle of the body's keys, then
+     `dxMm`, `dyMm` toward the typist). The camera is fitted to every key's top as the builder
+     places it; refine_case is not used.
+   - *Outlines* (`bodies.<id>.outlinePx`): a body's corners read by eye on its case's top face,
+     in photo pixels, in order round it. They are put on the top through the camera, into the
+     body's own frame, as `shell.outlineMm` (layout frame in mm, y toward the typist, clockwise,
+     concave allowed). The builder draws that polygon as the body's case, with walls up to its
+     deck, instead of a rounded rectangle. The case's extent then covers the placed outlines.
+     A one-body board whose case a rounded rectangle cannot draw (a diagonal end) takes the same
+     path with one body, `main`, with `rows` and `outlinePx`; in a hand-written description the
+     top-level `case.outlineMm` does the same.
+   - *Keyless bodies* (a body without `rows`: palm rests, a computer's raised back section):
+     `{"role": "palm-rest" | "other", "outlinePx": [...], "heightMm": {"front": f, "back": b},
+     "colour": ...}` (or a whole `shell`). keys.py skips it, and it is not in keys.json. Its
+     corners are put on its own top (its heights, from front to back across its own depth) and it
+     is drawn as a solid of its outline at those heights, in the case's colour; it is not moved.
+     Beside a split board's halves (the Apple Adjustable's palm rests), it goes through the split
+     path above. Beside one keyed case read at the top level (`rows` at the top, no body with
+     rows: apple-iie-bilby's raised back), the board is fitted and its case found as any other
+     (`caseSizeMm`, `fitHeights`, refine_case), and the keyless bodies are added for the final
+     build only. The builder then draws the keyed case exactly as without `bodies[]` and the
+     keyless bodies where their outlines say, outside its extent if need be. refine_case does not
+     see them, so a mask that includes them pulls the keyed case toward them: hold it
+     (`caseCentred`, `keepCase`, or `fitHeights: false`).
+   - Decals on a turned body take `photoQuadPx` (four corners: top left, top right, bottom right,
+     bottom left) instead of `photoBoxPx`; `legendColours` {label: colour} sets single keys'
+     legend colours. A control (`describe.features.controls`) names its `body` and is given in
+     that body's frame (u); the builder moves it with the body. A button with `h` is drawn w by h
+     with round ends (an oval), without it w by 2/3 w.
+   - Inside a body drawn as a polygon, the internals' controller board and screws go only under
+     the closed deck: every cap's whole footprint is kept clear (a space bar's ends too).
 
 ## Layout
 
@@ -126,16 +178,84 @@ length, which the site uses to narrate the build and move its camera.
 | cherry-g80-german | Cherry G80-3000, black, German ISO, every legend read; one case (the F-row 1 u up no longer splits it) | 99.2 % | 0.43 px | heights fitted to the outline |
 | realforce-103-top | Realforce 103, US, one Windows key, 7 u space bar; drawn with the rubber-dome build | 98.9 % | 0.74 px | border widened 2.5 mm a side to the case's bottom edge |
 | ibm-model-m-uk | IBM Model M, UK ISO, grey and white caps, the IBM badge and lock lights as decals; one case | 93.7 % | 0.52 px | heights assumed (only the overall 47 mm is sourced) |
-| varmilo-va87m-green | Varmilo VA87M, a steep, turned, shallow-focus photo; eight anchors by eye, case from the sourced size | 53.7 % | 44 px | **not gold**: the camera fit cannot reach a steep, wide-angle view from its start |
-| apple-wireless-keyboard-swedish | Apple Wireless Keyboard (A1314), **Swedish**, a steep packshot (56 degrees) turned 60 degrees: the key plane from four keys marked by eye (anchors), chiclet caps | 78.9 % | 0.9 px | **not gold yet**: the case is a wedge, not the battery tube, and the outline overlaps the photo only 79 %; the photo is the hardest kind (white on white, steep) |
+| varmilo-va87m-green | Varmilo VA87M, a steep, turned, shallow-focus photo; eight anchors on legends moved 0.4 u back to the cap centres, the camera started from the anchors' homography, the case at its sourced 356 x 134 mm placed front to back only; MX caps floating over a white plate (key sink -7.4 mm) | 94.4 % | 5.3 px | heights assumed (front 9.5, back 14.4 mm); the border is by fit, thin at the front; the shallow focus blurs the far keys |
+| corne-split-oled-wood | Corne (crkbd) split 3x6+3, 42 DSA-like caps, dark grey with cyan accents, two halves turned 18 and 57 degrees apart on a table; per-body fits, thumbs fanned 0/15/30 degrees, each half's PCB outline by eye, the OLED modules as decals | 93.3 % | 3.2 px | the camera's focal length sits at its lower bound (369 px for a 1024 px photo, a near-flat board barely constrains it); heights assumed (11 mm); the OLEDs stand 8 mm proud and the TRRS cable is not drawn |
+| ergodox-wood | hand-built ErgoDox, 76 blank black caps, a wood top plate over clear acrylic, two halves turned apart, seen from about 40 degrees off vertical; anchors per half (the right half held at its anchors), thumb clusters turned 25 degrees, each half's wood outline by eye | 94.5 % | 4.1 px | no sourced size: pitch 19.05 mm, case height 26 mm by eye against the photo's sides (the mask takes in feet and shadow below the front edges); the plate's openings round each key group are drawn as a hole per key |
+| apple-wireless-keyboard-swedish | Apple Wireless Keyboard (A1314), **Swedish**, a steep packshot (56 degrees) turned 60 degrees: the key plane from four keys marked by eye (anchors), the case from the photo's checked corners, the battery tube drawn, scissor internals under the low caps | 94.9 % | 0.9 px | no sourced A1314 size: pitch 19.05 mm and heights assumed (front 5 mm, an AA tube at the back) |
+| filco-majestouch-105-top | Filco Majestouch, black, JIS layout in Latin letters only (no kana), 108 keys read key by key, from above | 99.0 % | 0.77 px | pitch 19.05 mm; heights assumed |
+| cooler-master-quickfire-ultimate | CM Storm QuickFire Ultimate, black, US ANSI full size, backlight off, the QUICK FIRE space bar | 99.1 % | 1.40 px | heights assumed; the badge strip not drawn |
+| leopold-fc660c-top | Leopold FC660C (Topre), Korean legends (한/영, 한자), 66 keys, from above; border by eye | 97.8 % | 1.86 px | Topre drawn with the rubber-dome build (no Topre build) |
+| corsair-k65-rgb-box | Corsair K65 RGB (first TKL), caps floating over a black aluminium plate, US ANSI, Corsair's stacked print; one cap pulled (state cap-missing) | 94.0 % | 1.90 px | heights and border by eye; the plate's brushed finish drawn flat |
+| atreus-and-anne-pro-2 | Anne Pro 2, 60 % ANSI, white with shine-through legends lit by RGB; the mask is the Anne alone (an Atreus lies below) | 96.5 % | 0.45 px | legends drawn in one colour, not lit; heights assumed |
+| kinesis-advantage-kb500 | Kinesis Advantage (KB500), black with blue home-row caps, two key wells, turned thumb clusters, from above | 95.0 % | 0.56 px | the concave wells drawn flat; footprint 425 x 211 mm against the sourced two halves |
+| steelseries-apex-7-tkl-desk | SteelSeries Apex 7 TKL, black, US ANSI, per-key light, OLED and roller; the wrist rest outside the mask | 96.6 % | 1.34 px | legend colour assumed (lit); heights assumed |
+| apple-extended-keyboard | Apple Extended Keyboard M0115 (1987), platinum, US ANSI, 105 keys with F13-F15, lock lights and the power key, from above | 99.2 % | 0.39 px | heights from the sourced overall height |
+| apple-extended-keyboard-ii | Apple Extended Keyboard II (M3501), German ISO, yellowed, 106 keys, from in front and above | 97.3 % | 0.82 px | the flared sides drawn straight |
+| apple-keyboard-ii-blue | Apple Keyboard II (M0487, ADB), platinum, US, the power key on a raised panel, dim soft photo | 93.9 % | 0.34 px | the raised rear panel not drawn; just over 93 % |
+| apple-keyboard-m0116 | Apple Keyboard M0116 (ADB, 1987), platinum, US, the power key alone in the border, from above | 99.3 % | 0.61 px | the L-shaped Return's legend placement approximate |
+| apple-m0110-top | Apple M0110, the original Macintosh keyboard (1984), 58 keys, from above | 99.5 % | 0.79 px |  |
+| macintosh-plus-keyboard | the Macintosh Plus keyboard's photo, which shows an M0110 (58 keys), steep and turned, on a wooden desk | 95.8 % | 6.62 px | the gold source names the M0110A; coverage marks the Plus keyboard partial; camera rms high on a steep, soft photo |
+| ducky-one-2-mini-purple | Ducky One 2 Mini, 60 % ANSI, purple frame, white caps with see-through legends; two caps pulled (state cap-missing) | 98.8 % | 0.12 px | heights assumed |
+| ducky-one-2-sf-white-desk | Ducky One 2 SF, 65 % ANSI, white case and caps, under blue light, from above | 98.1 % | 3.18 px | heights assumed |
+| glorious-gmmk-pro-honey-caps | Glorious GMMK Pro, 75 % ANSI, black, honey-and-milk XDA-style caps with US legends and kana, from above | 96.9 % | 1.54 px | XDA drawn with the nearest approximate profile; kana recorded, not drawn; the knob is a decal |
+| glorious-gmmk-parts | Glorious GMMK full size, US ANSI, black, RGB lit, among loose parts; five caps off (V B N M and the space bar: state cap-missing); case at the sourced 440 x 129 mm | 95.8 % | 1.49 px | legends lit, colour assumed |
+| ducky-shine-3-yellow-desk | Ducky Shine 3, full-size ANSI, yellow case and caps, on a desk behind a wrist rest, seen low from the front left; the hidden front strip not scored (gold ignore boxes) | 98.2 % | 0.04 px | heights assumed (22/30 mm); border by eye; no sourced Shine 3 size; legends unreadable |
+| razer-blackwidow-chroma-box | Razer BlackWidow Chroma, US ANSI, on its box in a shop: M1-M5 macro column, Razer's own F-row places, two caps gone (state cap-missing) | 96.8 % | 1.87 px | the flared case drawn straight; border by eye (footprint 487 x 177 mm, no sourced size) |
+| razer-huntsman-elite-german | Razer Huntsman Elite, German ISO, the media dial and buttons as decals | 95.8 % | 1.53 px | pitch 19.05 mm (no sourced size); border by eye; wrist rest not drawn |
+| razer-huntsman-te-white | Razer Huntsman Tournament Edition, white, TKL, placed by eight anchors | 97.9 % | 3.07 px | pitch 19.05 mm (no sourced size); heights assumed 12/16 mm |
+| wooting-60he-black-mat | Wooting 60HE, black, on a mat; the glare on the caps mapped back to black | 95.8 % | 3.99 px | heights not sourced (38 mm overall only); front badge not drawn |
+| keychron-k3-v2-white | Keychron K3 V2, low-profile 75 %, Gateron low-profile switches on the low-profile build, darker modifiers set by eye, a low front view | 96.0 % | 7.26 px | the approximate low cap shape; the V2 size taken from the K3 Max; camera rms 7 px on a steep photo |
+| asus-rog-azoth-75-grey | ASUS ROG Azoth, silver, from above, one cap pulled (state cap-missing); the OLED and the roller as features | 94.2 % | 1.27 px | heights from the 40 mm overall height; the screen also a decal |
+| steelseries-apex-pro-wrist-rest | SteelSeries Apex Pro, full size, HyperX pudding caps, 15 anchors at the caps' tops; the front behind the wrist rest not scored (gold ignore box) | 99.1 % | 4.77 px | depth 127.8 mm from the photo against the Gen 3's sourced 139 mm; pudding skirts drawn in the caps' one colour |
+| tofu65-silver-white-caps | KBDfans Tofu65 (the original), silver, white caps | 98.7 % | 0.98 px | not the 2.0, and boards.json has no original: extent from the silhouette; heights assumed |
+| tofu65-black-white-alphas | KBDfans Tofu65, black, cream alphas, dark modifiers with cream legends | 98.8 % | 0.29 px | as the silver one; border by eye |
+| asus-rog-strix-scope-ii-96-expo | ASUS ROG Strix Scope II 96, Korean legends, RGB lit at a trade show | 98.9 % | 0.87 px | Hangul recorded, not drawn (no glyphs); the side knob not drawn; heights assumed |
+| apple-keyboard-a1048 | Apple Keyboard (2003, A1048), US, white caps in clear acrylic, names spelled out, legends at the lower left | 96.2 % | 2.59 px | no sourced size: pitch 19.05 mm assumed; heights copied from the Pro |
+| apple-keyboard-aluminium-numpad | Apple Keyboard (2007, A1243) with numpad, UK ISO, seen from 41 degrees: half-height F-row with F13-F19, chiclet caps | 98.4 % | 1.89 px | the sourced depth (127 mm) disagrees with the photo |
+| apple-pro-keyboard | Apple Pro Keyboard (2000), German ISO, white caps in clear acrylic, F13-F16 and the media keys; acrylic border by eye | 96.2 % | 0.74 px | pitch 19.72 mm from a museum width, probably too large; depth 128 mm against the museum's 152 mm |
+| appledesign-keyboard-nmb | AppleDesign Keyboard (1994, M2980), UK ISO, cream, lock-light window and power key, the logo and a label as decals | 96.0 % | 0.11 px | the outline gives 466 mm against Apple's 475 mm |
+| imac-g3-keyboard | Apple USB Keyboard (1998, iMac G3), Polish QWERTZ, graphite caps in translucent ice blue, half-height F-row and arrows | 96.3 % | 0.54 px | the back strip's notches and vents not drawn |
+| magic-keyboard-us | Apple Magic Keyboard (2015, A1644), US, chiclet caps; pitch 18.98 mm from Apple's width | 98.1 % | 0.66 px | rows about 3 % closer than columns, one pitch for both |
+| magic-keyboard-ipad-pro | Magic Keyboard for iPad Pro 11-inch, Japanese JIS, the base | 97.8 % | 0.11 px | pitch 19.05 mm assumed; kana recorded, not drawn |
+| macbook-pro-thai | MacBook Pro 15-inch (late 2006) top case, Thai Kedmanee, from above | 97.4 % | 1.70 px | pitch 19.05 mm assumed; Thai legends recorded, not drawn |
+| macbook-white-2006 | MacBook 13-inch (2006), white, US, the base seen from the side (base-only mask); trackpad decal | 96.7 % | 0.46 px | base heights 18/20 mm assumed; the decal is white on white |
+| macbook-air-11-table | MacBook Air 11-inch (late 2010), US, the base on a table, steep (base-only mask); trackpad decal | 97.5 % | 0.40 px | heights 2/11 mm assumed; legends too small to read one by one |
+| macbook-12-gold | MacBook 12-inch (2015), gold, Italian, the base | 99.2 % | 0.16 px | butterfly drawn as scissor; no trackpad (a decal does not lie on the sloped top) |
+| powerbook-180c | Apple PowerBook 180c, US, the base with its trackball | 94.3 % | 0.07 px | heights 40/44 mm assumed |
+| ibook-g4-12-white | iBook G4 12-inch, the base (base-only mask); trackpad, power button and grilles as decals | 99.1 % | 0.82 px | pitch 19.05 mm (no sourced size); three blank half caps in the F-row read as caps |
+| ibook-g3-clamshell-blue | iBook G3 clamshell, blue, the base (base-only mask), placed by 11 anchors | 95.5 % | 0.44 px | the bulging shell and blue rim approximated by a wedge; keypad legends unread |
+| apple-iic-plus-top | Apple IIc Plus, the whole computer from above | 97.8 % | 0.39 px | pitch 20.2 mm picked by silhouette (19.4 to 21.1 measured); the step to the vented top not drawn |
+| apple-ii-1977-chm | Apple II (1977), the whole computer: the deck as one keyed case, the lid a keyless body at the sourced 114.3 mm | 95.9 % | 2.30 px | the deck's slope inferred from the sourced depth; vents, the step and the badge not drawn |
+| lisa-2-museum | Apple Lisa keyboard under a Lisa 2, about 70 degrees steep; the case from its own outline (the diagonal right end); fixed mask | 93.8 % | 1.05 px | rows read as the M0110's; no legends readable; pitch 19.05 mm (no sourced size) |
+| apple-adjustable-keyboard | Apple Adjustable Keyboard M1242, German ISO, opened: two turned halves, the space bar's centre piece and two palm rests as bodies; buttons as features | 95.7 % | 5.64 px | heights assumed; the curved space bar and fronts drawn straight; camera rms 5.6 px (one key plane for all bodies) |
+| apple-iie-bilby | Apple IIe (enhanced, UK ISO), the whole computer from the front left: the keyed deck and the raised back section as a keyless body at the sourced 457.2 mm depth and 114.3 mm height | 96.5 % | 0.09 px | pitch 18.5 mm from Apple's width; the camera alone reads the depth about 6 % deeper; front 15 mm inferred; step face, vents and badge not drawn |
+| apple-ii-plus-bilby | Apple II Plus (1979), the whole computer from the front left: the keyed deck and the raised back section as a keyless body at the sourced depth and height | 93.8 % | 0.15 px | pitch 18.8 mm from Apple's width; the camera alone reads the depth about 12 % deeper (the main loss); bevelled vents not drawn |
 
 ## Not yet
 
 - The maker's logo on the case (a decal), and the keys tilted with the typing angle.
-- Case shapes beyond the wedge: Apple's battery tube, the raised strip behind an office board's
-  F-keys, curved fronts.
+- Case shapes beyond the wedge, the battery tube (`case.sideProfile: "tube-back"`), polygon
+  outlines and keyless bodies (step 4): the raised strip behind an office board's F-keys, curved
+  fronts, a laptop's deck and screen; a keyless body is a flat-topped or sloped solid in the case's
+  colour, with no steps, vents or rounding of its own.
 - Sourced cap shapes for low and chiclet caps (`make-reference.py` APPROXIMATE draws them until
   then, marked as approximate in each reference's provenance).
 - The camera refined against the silhouette (the case heights are assumed until a side photo or a
   spec gives them; they shift the outline).
 - Profiles other than OEM-like rows in the builder (SA, DSA, XDA, Cherry, low-profile, chiclet).
+- Found while building the named and study boards (2026-11-01):
+  - Shells: stepped computer cases (the Apple II family's steps and vents), flared sides
+    (Extended Keyboard II, BlackWidow), bulging or bevelled shells (iBook G3).
+  - Laptops: a trackpad as a recessed part, not a decal; a decal that follows a sloped top
+    (MacBook 12).
+  - Caps: the Kinesis's concave key wells; two-colour caps (pudding skirts).
+  - Switches and builds: a Topre build (drawn as rubber dome) and a butterfly build (drawn as
+    scissor).
+  - Fonts: kana, Hangul and Thai legends (recorded, not drawn).
+  - Controls: knobs on a side face.
+  - Bodies: decals on keyless bodies; each keyed body's own key-plane heights (today one plane runs
+    under every keyed body).
+  - Scoring: occlusion where no `ignore` box is set (a wrist rest, a hand).
+  - Tools: `capSwap` is not passed from layout.json into the description; a rubber-dome board with
+    no free spot puts its controller board under the sheets with the chip on top, which can poke
+    through.

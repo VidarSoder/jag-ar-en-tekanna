@@ -1,0 +1,28 @@
+{
+  "id": "varmilo-minilo-pcworld",
+  "corners": [
+    [0.1625, 0.0509],
+    [0.9802, 0.3996],
+    [0.8865, 0.8557],
+    [0.0229, 0.4228]
+  ],
+  "reading": {
+    "ref": "qmk:65_ansi_blocker",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e7e3dc",
+      "alphaCap": "#efeeeb",
+      "alphaLegend": "#5f7290",
+      "modifierCap": "#8f9fd0",
+      "accentCap": "#6fb3a0"
+    }
+  },
+  "notes": "Varmilo Minilo 65 % (67 keys), white plastic case with a mint-green inner frame, RGB lit white, seen steeply from the front left and turned. 65 % ANSI with a blocker: Ctrl, Windows, Alt 1.25, 6.25 u space bar, Alt, Fn 1.25, a half-unit gap (the frame with two indicator holes), then the arrows; nav column Insert, PgUp, PgDn, Delete. US legends: number keys with F1-F12 below, media and app icons on T-P and F-J, PSc/SRq, ScrLk, Pus/Brk, Home, End on L ; ' , . . White alphas with grey-blue legends, lavender-blue modifiers (case colours as albedo: the blue caps read lighter at the skirts under the light), mint Esc and Enter. Cherry profile from the maker's spec for the Minilo line and the rows' look. The corners are where the straight edges meet (the case's corners are well rounded); the front corners on the top edge of the front face, read on contrast-stretched crops.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+}

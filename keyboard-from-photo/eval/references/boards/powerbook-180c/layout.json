@@ -1,0 +1,480 @@
+{
+ "about": "Read off the photo by Claude, 2026-10-31: Apple PowerBook 180c (1993), dark grey, seen from above and a little from the front (the back is drawn smaller), the lid out of frame at the top. The keyboard is pushed back against the hinge, the palm rest in front holds a central trackball with a crescent button above and below it. US English, 63 keys in five rows and no F-row: ` 1-0 - = and a 1.5 u delete; tab 1.5 u ... \\ 1 u; caps lock 1.75 u ... return 1.75 u; both shifts 2.25 u; then ctrl, option, a 1.75 u command key (the Apple logo and the cloverleaf), esc, a 4.75 u space bar, enter and the four arrows in a row (left, right, down, up, dashed arrows). Italic cream legends, the shifted sign above the unshifted one at the left; words small at the left. The bottom row's widths are read against the quarter-u ticks.",
+ "corners": [
+  [
+   242,
+   45
+  ],
+  [
+   1715,
+   103
+  ],
+  [
+   1875,
+   1215
+  ],
+  [
+   38,
+   1195
+  ]
+ ],
+ "blocks": {
+  "main": [
+   0,
+   0
+  ],
+  "bottom": [
+   0,
+   0
+  ]
+ },
+ "guess": [
+  110,
+  38,
+  262
+ ],
+ "perspective": true,
+ "rows": [
+  [
+   "main",
+   0,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Delete:1.5"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1"
+  ],
+  [
+   "main",
+   2,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Return:1.75"
+  ],
+  [
+   "main",
+   3,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.25"
+  ],
+  [
+   "bottom",
+   4,
+   "Ctrl:1 | Option:1 | Command:1.75 | Esc:1 | Space:4.75 | Enter:1 | Left:1 | Right:1 | Down:1 | Up:1"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "nordic"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "nordic"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "nordic"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "nordic"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "nordic"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "nordic"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "nordic"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "nordic"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "nordic"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "nordic"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "nordic"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "nordic"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "nordic"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "nordic"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "nordic"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "nordic"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "nordic"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "nordic"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "nordic"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "nordic"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "nordic"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "nordic"
+  },
+  "W": {
+   "main": "W",
+   "style": "nordic"
+  },
+  "E": {
+   "main": "E",
+   "style": "nordic"
+  },
+  "R": {
+   "main": "R",
+   "style": "nordic"
+  },
+  "T": {
+   "main": "T",
+   "style": "nordic"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "nordic"
+  },
+  "U": {
+   "main": "U",
+   "style": "nordic"
+  },
+  "I": {
+   "main": "I",
+   "style": "nordic"
+  },
+  "O": {
+   "main": "O",
+   "style": "nordic"
+  },
+  "P": {
+   "main": "P",
+   "style": "nordic"
+  },
+  "A": {
+   "main": "A",
+   "style": "nordic"
+  },
+  "S": {
+   "main": "S",
+   "style": "nordic"
+  },
+  "D": {
+   "main": "D",
+   "style": "nordic"
+  },
+  "F": {
+   "main": "F",
+   "style": "nordic"
+  },
+  "G": {
+   "main": "G",
+   "style": "nordic"
+  },
+  "H": {
+   "main": "H",
+   "style": "nordic"
+  },
+  "J": {
+   "main": "J",
+   "style": "nordic"
+  },
+  "K": {
+   "main": "K",
+   "style": "nordic"
+  },
+  "L": {
+   "main": "L",
+   "style": "nordic"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "nordic"
+  },
+  "X": {
+   "main": "X",
+   "style": "nordic"
+  },
+  "C": {
+   "main": "C",
+   "style": "nordic"
+  },
+  "V": {
+   "main": "V",
+   "style": "nordic"
+  },
+  "B": {
+   "main": "B",
+   "style": "nordic"
+  },
+  "N": {
+   "main": "N",
+   "style": "nordic"
+  },
+  "M": {
+   "main": "M",
+   "style": "nordic"
+  },
+  "Delete": {
+   "main": "delete",
+   "style": "left-small"
+  },
+  "Tab": {
+   "main": "tab",
+   "style": "left-small"
+  },
+  "Caps Lock": {
+   "main": "caps\nlock",
+   "style": "left-small"
+  },
+  "Return": {
+   "main": "return",
+   "style": "left-small"
+  },
+  "Shift": {
+   "main": "shift",
+   "style": "left-small"
+  },
+  "Right Shift": {
+   "main": "shift",
+   "style": "left-small"
+  },
+  "Ctrl": {
+   "main": "ctrl",
+   "style": "left-small"
+  },
+  "Option": {
+   "main": "option",
+   "style": "left-small"
+  },
+  "Command": {
+   "main": "",
+   "extra": [
+    "⌘"
+   ],
+   "style": "apple-mod"
+  },
+  "Esc": {
+   "main": "esc",
+   "style": "left-small"
+  },
+  "Enter": {
+   "main": "enter",
+   "style": "left-small"
+  },
+  "Left": {
+   "main": "⇠",
+   "style": "left-small"
+  },
+  "Right": {
+   "main": "⇢",
+   "style": "left-small"
+  },
+  "Down": {
+   "main": "⇣",
+   "style": "left-small"
+  },
+  "Up": {
+   "main": "⇡",
+   "style": "left-small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#e0ded0",
+ "describe": {
+  "name": "Apple PowerBook 180c (1993), US",
+  "colours": {
+   "case": "#383a3a",
+   "cap": "#43443f",
+   "legend": "#e0ded0"
+  },
+  "internals": {
+   "mechanism": "unknown",
+   "resolution": {
+    "step": "form",
+    "build": "rubber-dome-membrane",
+    "note": "The PowerBook 180c's key mechanism is not visible and not sourced; drawn with the rubber-dome build (assumed)."
+   }
+  },
+  "pitchMm": 18.88,
+  "caseSizeMm": [
+   286.0,
+   236.0
+  ],
+  "fitHeights": false,
+  "frontHeightMm": 40.0,
+  "backHeightMm": 44.0,
+  "cornerRadiusMm": 8.0,
+  "keySinkMm": 6.0,
+  "decals": [
+   {
+    "kind": "other",
+    "text": "trackball and upper button",
+    "photoBoxPx": [
+     739,
+     787,
+     1200,
+     1046
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "lower trackball button",
+    "photoBoxPx": [
+     778,
+     1104,
+     1162,
+     1229
+    ]
+   },
+   {
+    "kind": "other",
+    "text": "hinge and display clutch",
+    "photoBoxPx": [
+     245,
+     100,
+     1705,
+     232
+    ]
+   }
+  ],
+  "form": {
+   "size": "65",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard",
+   "integration": "laptop"
+  },
+  "layout": {
+   "standard": "ansi",
+   "enter": "other",
+   "leftShift": "ansi",
+   "rightShift": "other",
+   "backspace": "other",
+   "bottomRow": "other",
+   "functionRow": "none",
+   "arrows": "line",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "mac",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "textured",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "integrates": [
+    "computer",
+    "battery",
+    "storage-drive"
+   ]
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Short sculpted laptop caps with a cylindrical dish; drawn with the builder's OEM-like rows, the nearest it has (taller than the real caps)."
+   },
+   "/layout/pitchMm": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-powerbook-180c",
+    "note": "Apple's width, 286 mm (TIL #12225), over the case's width in key units from the silhouette fit (15.15 u): 18.88 mm. The width is the closed laptop's, which the base shares."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json apple-powerbook-180c",
+    "note": "Apple's 286 x 236 mm (TIL #12225, the closed laptop, which the base shares), kept; only its place fitted to the gold silhouette."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Apple gives 59 mm for the closed laptop (TIL #12225), lid included; the base alone assumed 40 mm in front and 44 mm at the hinge (the lid's share assumed about 15 mm). Kept, not fitted: from 29 degrees off vertical a fit gave 50 mm in front and 42 mm at the back, the front face's height traded against the depth. The builder draws a wedge: the hinge's barrels and the palm rest's step above the keyboard well are not drawn."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "by": "claude",
+    "note": "The trackball with its two crescent buttons and the hinge strip boxed in the photo by eye: flat pictures on the case top, since the builder cannot draw a trackball or a hinge."
+   },
+   "/keys": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Bottom row widths (ctrl 1, option 1, command 1.75, esc 1, space 4.75, enter 1, arrows 1) read against the quarter-u ticks."
+   }
+  }
+ }
+}

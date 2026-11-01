@@ -1,0 +1,40 @@
+{
+  "id": "meletrix-zoom98-kfa",
+  "corners": [
+    [
+      0.0682,
+      0.2958
+    ],
+    [
+      0.9464,
+      0.2979
+    ],
+    [
+      0.9453,
+      0.6944
+    ],
+    [
+      0.0693,
+      0.6937
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:leopold-fc980m",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#a9c0d8",
+      "alphaCap": "#ecebe3",
+      "alphaLegend": "#1d2b5c",
+      "modifierCap": "#a2b6cf",
+      "accentCap": null
+    }
+  },
+  "notes": "Meletrix Zoom98 in sky blue from straight above on concrete. A 98 percent (1800-compact) ANSI board with 103 keys and the screen module in the F-row over the navigation pair: F13 and four keys (Scroll, Print, Pause, End) in the F-row, the navigation pair set apart from the alphas and the numpad, the arrows tucked under the right Shift. No layout in the vocab is this board key for key; the closest is the 1800-compact catalog:leopold-fc980m (size other: a 96/98 percent is none of the vocab's sizes). A GMK-style two-colour set: cream alphas with navy legends, light blue modifiers with navy legends (no accent). Profile cherry is a cue (the GMK-style set; the rows' heights cannot be seen from above). The rim stands round the keys: framed. A small round light shows on the case between the navigation keys and the Up arrow.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+}
