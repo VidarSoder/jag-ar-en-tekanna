@@ -25,7 +25,7 @@
 //   { "op": "describe", "picked": {...}, "colours": {...}, "run": "r3" }   -> { "description" }
 // Every answer has "ok" (and "error" when false) and the job's "id" if it gave one.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,9 +40,13 @@ const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 const bytes = (path) => { const b = readFileSync(path); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); };
 
 const LAYOUTS = join(PART, "description", "layouts");
+// The owner's catalogue's QMK layouts (make-catalog-layouts.py) beside the standard ones, for the synthetic
+// photos: a description names one by its layout.ref and gets its language's legends; the page never loads them.
+const CATALOG = join(LAYOUTS, "catalog-layouts.json");
+const catalog = existsSync(CATALOG) ? Object.entries(json(CATALOG).layouts).map(([ref, entry]) => [ref, entry.keys]) : [];
 const kit = await makeKit({
   profiles: json(join(PART, "description", "keycap-profiles.json")), mechanisms: json(join(PART, "description", "mechanisms.json")),
-  layouts: json(join(LAYOUTS, "layouts.json")), legends: json(join(LAYOUTS, "legends.json")), products: json(join(LAYOUTS, "products.json")),
+  layouts: { ...json(join(LAYOUTS, "layouts.json")).layouts, ...Object.fromEntries(catalog) }, legends: json(join(LAYOUTS, "legends.json")), products: json(join(LAYOUTS, "products.json")),
   fonts: FONT_FILES.map((f) => bytes(join(PART, "app", "src", "building", "data", "fonts", f))),
   setting: new Uint8Array(readFileSync(join(PART, "app", "scene", "setting.glb"))),
 });

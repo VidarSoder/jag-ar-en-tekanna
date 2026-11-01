@@ -7,7 +7,7 @@ photos (`synth/`): seeded keyboard/1 descriptions built by the same builder the 
 on desks in headless Chrome with exact masks and labels. The gold set (`eval/gold/`) is only
 scored, never trained on.
 
-    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --start 1000 --count 500
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --start 1000 --count 500 [--catalog-share 0.3]
     node keyboard-from-photo/training/synth/make-synth.mjs --views 3
     keyboard-from-photo/training/synth/make-many.sh 1000 8000          # both, in chunks
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/train-reader.py --name r1 --steps 40000 [--input 384] [--extra keyboard-from-photo/training/data/meshes]
@@ -84,6 +84,12 @@ training/
 │   │                  built to static GLBs (case, switches, caps) with the reader's labels and the case top's corners;
 │   │                  --variety keys: the second pass's boards, with every key's labels and cap top
 │   ├── legend_layouts.py how a board prints its legends (centred, top left, Apple, plain): a layout per key
+│   ├── catalog_layouts.py the owner's catalogue's QMK layouts (description/layouts/catalog-layouts.json) as boards:
+│   │                  a share of the unnamed boards when asked (describe.py --catalog-share, default 0), labelled
+│   │                  with their standard, their size where two witnesses agree, a layout name only where gold has one
+│   ├── check-catalog-layouts.py  every catalogue layout drawn once through describe() and the builder; drawn sizes
+│   │                  against the catalogue's measured ones; --sheet N describes boards for a contact sheet
+│   ├── catalog-layouts-sheet.py  those boards, once make-synth.mjs drew them, tiled with names and forms
 │   ├── render.html    the page headless Chrome draws in, with scene.js (look v2) or scene-v1.js (the look before)
 │   ├── scene.js       desk or background photo, room light, a hard light and its shadow, contact shadows, things on
 │   │                  the desk, a phone's framing and photo shapes; the exact mask; corners projected (look v2);
@@ -103,7 +109,8 @@ training/
 │   │                  (Fréchet distance and a classifier's AUC on neutral ImageNet features)
 │   ├── review/        the look v2 review sheets (the same boards in v1 and v2; v2 with mask and corners),
 │   │                  realism.json, the measurements of both looks against gold, and keys-straightened.jpg
-│   │                  (the second pass's first photos, straightened, every key's box)
+│   │                  (the second pass's first photos, straightened, every key's box); catalog-layouts.json (that
+│   │                  check's numbers and failures) and catalog-layouts-sheet.jpg
 │   ├── make-many.sh   describe + draw in chunks, so the GLBs never pile up (PURPOSE=keys: the second pass's)
 │   ├── make-many-pro.sh  make-many.sh on the MacBook Pro, in a fresh copy, after its masking
 │   ├── make-many-copy.sh make-many.sh on this Mac into a fresh copy (another size, its own seeds)

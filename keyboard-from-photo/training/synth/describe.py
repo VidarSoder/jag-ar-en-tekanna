@@ -18,13 +18,18 @@ default: languages and profiles drawn evenly, many more keys that differ from th
 per key what the key reader learns (key_labels): legends, colours, state and what is special, its place
 in the layout and its cap top in the GLB's metres, from the builder's own triangles.
 
-    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --count 2000 [--start 0] [--jobs 8] [--variety keys] [--out <folder>]
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --count 2000 [--start 0] [--jobs 8] [--variety keys] [--out <folder>] [--catalog-share 0.3]
+
+--catalog-share draws that share of the unnamed boards on the owner's catalogue's QMK layouts
+(catalog_layouts.py); without it every seed is drawn as before. A board on one says so in its layout.ref
+("qmk:keyboards/..."); to draw such a seed again, give the same share.
 """
 
 import argparse
 import colorsys
 import copy
 import json
+import os
 import random
 import sys
 from functools import partial
@@ -38,6 +43,7 @@ HERE = Path(__file__).resolve().parent
 PART = HERE.parents[1]
 sys.path.insert(0, str(PART / "building"))
 sys.path.insert(0, str(HERE.parent / "reader"))
+import catalog_layouts  # noqa: E402
 from builder import Builder  # noqa: E402
 from legend_layouts import legend_layouts  # noqa: E402
 from vocab import COLOURS, LOOKS, MECHANISM, VOCAB, model_name, size_of, standard_of  # noqa: E402
@@ -62,7 +68,7 @@ SCHEMA = Draft202012Validator(json.loads((PART / "description" / "keyboard-1.sch
 # The product layouts that are two halves (each its own case); every other board is one piece.
 SPLIT = {"catalog:dactyl-manuform-4x5", "catalog:dygma-defy", "catalog:glove80", "catalog:keyboardio-model-100",
          "catalog:kinesis-advantage-360", "catalog:kinesis-freestyle2", "catalog:kyria", "catalog:lily58", "catalog:lotus58",
-         "catalog:sofle", "catalog:zsa-moonlander", "catalog:zsa-voyager", "kle:preset/ErgoDox", "qmk:split_3x5_2"}
+         "catalog:sofle", "catalog:zsa-moonlander", "catalog:zsa-voyager", "kle:preset/ErgoDox", "qmk:split_3x5_2"} | catalog_layouts.SPLIT
 MARKS = ["stain", "dirt", "scratch", "shine", "sticker", "discoloration"]
 # How often each kind of board is drawn: the standard layouts are what people own.
 LANGUAGE_WEIGHT = {"en-US": 4, "en-GB": 1, "sv-SE": 3, "nb-NO": 1, "da-DK": 1, "de-DE": 2}
@@ -164,8 +170,10 @@ def describe(seed, variety="photo", before=False):
     named, look = rand.choice(NAMED) if rand.random() < NAMED_SHARE else ("none", None)
     if look:                                                  # a named board: its layout, sometimes its ISO version
         ref = look["layout"]["isoRef"] if look["layout"].get("isoRef") in refs and rand.random() < 0.4 else look["layout"]["ref"]
-    product = ref in PRODUCTS
-    std = "none" if before and product else standard_of(ref)
+    else:                                                     # a share on the owner's catalogue's layouts, when asked (catalog_layouts.py)
+        ref = catalog_layouts.pick(seed, ref)
+    product, catalog = ref in PRODUCTS, ref in catalog_layouts.LAYOUTS
+    std = "none" if before and product else (catalog_layouts.form(ref)["standard"] if catalog else standard_of(ref))
     if std == "iso":
         lang = rand.choices(["en-GB", "sv-SE", "nb-NO", "da-DK", "de-DE"], [1] * 5 if even else [2, 4, 1, 1, 2])[0]
     elif std == "ansi":
@@ -208,8 +216,9 @@ def describe(seed, variety="photo", before=False):
             "cornerRadiusMm": round(rand.uniform(1, 9), 1),
             "keySinkMm": round(rand.uniform(-2, 0.5) if floating else rand.uniform(1.5, 4.5), 1)}
     kb = {"schema": "keyboard/1", "id": f"synth-{seed}",
-          "form": {"size": size_of(ref) if not product else "other",
-                   "arrangement": "ortholinear" if "ortho" in ref else ("row-stagger" if not product else "unknown"),
+          "form": {"size": catalog_layouts.form(ref)["size"] if catalog else size_of(ref) if not product else "other",
+                   "arrangement": catalog_layouts.form(ref)["arrangement"] if catalog else
+                   "ortholinear" if "ortho" in ref else ("row-stagger" if not product else "unknown"),
                    "split": "split" if ref in SPLIT else "unibody", "height": "low-profile" if low else "standard"},
           "layout": {"standard": std, "ref": ref}, "keysMode": "patch",
           "keycaps": {"profile": profile, "legends": {"language": lang},
@@ -257,9 +266,10 @@ def describe(seed, variety="photo", before=False):
     errors = sorted(e.message for e in SCHEMA.iter_errors(kb))
     if errors:
         raise ValueError(f"seed {seed}: not keyboard/1: {errors[:3]}")
-    said_ref, said_std, said_size = named_labels(ref)
-    labels = {"ref": VOCAB["ref"].index(said_ref), "language": VOCAB["language"].index(lang), "standard": VOCAB["standard"].index(said_std),
-              "size": VOCAB["size"].index(said_size),
+    said_ref, said_std, said_size = catalog_layouts.labels(ref) if catalog else named_labels(ref)
+    labels = {**({"ref": VOCAB["ref"].index(said_ref)} if said_ref in VOCAB["ref"] else {}),   # a catalogue board may have neither
+              "language": VOCAB["language"].index(lang), "standard": VOCAB["standard"].index(said_std),
+              **({"size": VOCAB["size"].index(said_size)} if said_size in VOCAB["size"] else {}),
               "profile": VOCAB["profile"].index(PROFILE_SAID.get(profile, profile)), "model": VOCAB["model"].index(named),
               **({"build": VOCAB["build"].index(build_kind)} if build_kind in VOCAB["build"] else {}), "exposure": VOCAB["exposure"].index(case["keyExposure"]),
               "split": int(ref in SPLIT),
@@ -427,7 +437,10 @@ def main():
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--variety", choices=["photo", "keys"], default="photo", help="keys: the second pass's boards, with per-key labels")
     ap.add_argument("--out", type=Path, help="where boards/ and glb/ go (default data/synth; data/keys for --variety keys)")
+    ap.add_argument("--catalog-share", type=float, help="the share of boards on the catalogue's layouts (catalog_layouts.py; default 0)")
     a = ap.parse_args()
+    if a.catalog_share is not None:                           # the pool's workers read it from the environment
+        os.environ["KB_CATALOG_SHARE"] = str(a.catalog_share)
     out = a.out or (OUT.parent / "keys" if a.variety == "keys" else OUT)
     for d in ("glb", "boards"):
         (out / d).mkdir(parents=True, exist_ok=True)

@@ -31,6 +31,13 @@ description/
 │   │                        a knob in a key's place is a key of kind encoder, knobs, rollers and dials on the
 │   │                        case are the entry's controls (centre in u, diameterMm, source). Its order is kept
 │   │                        and new layouts go at the end: the reader's layout names index it
+│   ├── make-catalog-layouts.py  writes catalog-layouts.json from the owner's catalogue (training/sources/
+│   │                        keyboard-catalog-2026-11-01.csv, its QMK folders) and QMK's keyboard data at a pinned commit
+│   │                        (a sparse clone on the SSD, not in the repository)
+│   ├── catalog-layouts.json the catalogue's 2,751 distinct QMK key arrays (3,333 boards), each key with its ISO/IEC 9995
+│   │                        place or name from the default keymap, so legends follow the language as on layouts.json;
+│   │                        each layout's form from its keys (ANSI/ISO by the key shapes), its size checked against the catalogue's form_factor. For the
+│   │                        synthetic photos only (building/cli.mjs loads it beside layouts.json; the page never does)
 │   └── sources/             what products.json is made from: qmk/ (QMK's info.json or keyboard.json and default
 │                            keymap per board, GPL-2.0; newer ones fetched raw at a pinned commit of
 │                            qmk/qmk_firmware or Keychron's fork, recorded in make-products.py QMK_PINNED),
