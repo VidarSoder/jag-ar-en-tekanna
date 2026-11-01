@@ -1,0 +1,40 @@
+{
+  "id": "keychron-q1-inverse",
+  "corners": [
+    [
+      0.1016,
+      0.3031
+    ],
+    [
+      0.8982,
+      0.3
+    ],
+    [
+      0.8879,
+      0.7608
+    ],
+    [
+      0.1131,
+      0.7628
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:keychron-q1-max",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#26292e",
+      "alphaCap": "#e6e4df",
+      "alphaLegend": "#2a2d33",
+      "modifierCap": "#4b5162",
+      "accentCap": "#d8574d"
+    }
+  },
+  "notes": "Keychron Q1 (the original, without a knob: an Ins key stands where the Q1 Max has its knob), 75 % ANSI with Mac legends (control, option, command), 82 keys: the F-row in groups 0.25 u apart, Del and Ins after it, a PgUp/PgDn/Home column, the arrows 0.25 u low. catalog:keychron-q1-max is the same arrangement key for key with the knob in place of Ins. Dark grey aluminium case with a rim round the keys (framed). White alphas, number row and F1-F4/F9-F12 with dark legends; dark slate-grey modifiers, F5-F8, Del, Ins and the nav column with white legends; a red Esc. The caps look OSA-like (round, sculpted): oem is the nearest name. MX build from the catalog (gasket-mounted MX board), not seen. Straight top view on a green cutting mat; the cable is not part of the board.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude); corners from the checked mask's edges (lines fitted to the case's sides), on the top face"
+}

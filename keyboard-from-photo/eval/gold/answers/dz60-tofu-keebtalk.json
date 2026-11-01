@@ -1,0 +1,28 @@
+{
+  "id": "dz60-tofu-keebtalk",
+  "corners": [
+    [0.0781, 0.3563],
+    [0.8516, 0.3042],
+    [0.9177, 0.6681],
+    [0.0479, 0.7563]
+  ],
+  "reading": {
+    "ref": "qmk:60_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": null,
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#c4c6c4",
+      "alphaCap": "#e6e8e8",
+      "alphaLegend": "#1a1a1a",
+      "modifierCap": "#a8abae",
+      "accentCap": "#f0d63c"
+    }
+  },
+  "notes": "A DZ60 PCB in a silver KBDfans Tofu 60 % aluminium case, from the front and above on a black mat (the coiled cable behind is not the board). 60 % ANSI, 61 keys, US legends with Windows marks: Esc in the number row's first slot, 2 u Backspace, 2.75 u right Shift, a 6.25 u space bar and four 1.25 u keys right of it (Alt, Windows, Menu, Ctrl). Light grey-white alphas (and the backslash key), mid-grey modifiers, yellow Esc, Enter and space bar; black legends throughout. Profile null: sculpted rows of medium height that could be OEM or Cherry from this angle. Front corners on the top edge of the case's front face (read on contrast-stretched crops: the lit front face is a shade darker than the top rim).",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+}

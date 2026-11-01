@@ -1,0 +1,40 @@
+{
+  "id": "lily58-pro-fisenko",
+  "corners": [
+    [
+      0.0609,
+      0.3729
+    ],
+    [
+      0.393,
+      0.2885
+    ],
+    [
+      0.4,
+      0.5688
+    ],
+    [
+      0.0703,
+      0.601
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:lily58",
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "split",
+    "colours": {
+      "case": "#1c1c20",
+      "alphaCap": "#e6e1d4",
+      "alphaLegend": "#2a2a2c",
+      "modifierCap": "#bdbab1",
+      "accentCap": "#d8432e"
+    }
+  },
+  "notes": "Lily58 Pro, both halves built (black PCB sandwich with clear bottom plates, Pro Micro and OLED under clear covers), on a blueprint desk mat, seen from the front right at an angle. Split board: the one quad is the main piece, the left half's PCB top: back-left under the Esc cap, back-right at the controller's back corner, front corners on the PCB's front edge above the bottom plate; the back edge is stepped with the column stagger. 58 keys counted (29 a half: four rows of six, the inner [ or ] key and four thumb keys). Legends in US: !1 @2 #3 $4 %5, ^6 &7 *8 (9 )0, ; : ' \" , < . > / ?, Esc, Tab, Ctrl, Alt, the Windows logo, LWR and RSE, arrow and Backspace icons. Profile null: tall sculpted caps with round dishes (MDA or KAT-like), not certain from the photo. Build mx-plate-pcb from the MX-style switches seen under the caps at the front. Caps float over the PCB: floating. Cream alphas, light grey modifiers (Tab, Shift, Ctrl, Alt, Windows, LWR, RSE, the bracket keys), two red accent caps (Esc and the right half's up-arrow thumb key).",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "keychron-q2-inverse",
+  "corners": [
+    [
+      0.2092,
+      0.1643
+    ],
+    [
+      0.9159,
+      0.5095
+    ],
+    [
+      0.8151,
+      0.8387
+    ],
+    [
+      0.1178,
+      0.5001
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:keychron-q2-max",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1e1f22",
+      "alphaCap": "#6f7c8c",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#3a3b3e",
+      "accentCap": "#d9483f"
+    }
+  },
+  "notes": "Keychron Q2 with the knob, 65 % ANSI with Mac legends (control, option, command, fn1, fn2), 67 keys and the knob over Del at the right end, turned about 20 degrees in the photo. catalog:keychron-q2-max is the same arrangement. Black aluminium case with a rim round the keys (framed); a spotlight makes its right half look silver. Blue-grey alphas, dark grey modifiers and the right column, red Esc and Enter, white legends. The caps look OSA-like: oem is the nearest name. MX build from the catalog, not seen. Top view on red patterned cloth with a hard shadow to the left; the cable is not part of the board.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude); corners from the checked mask's edges (lines fitted to the case's sides), on the top face"
+}
