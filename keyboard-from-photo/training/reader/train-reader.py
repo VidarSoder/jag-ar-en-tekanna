@@ -248,7 +248,7 @@ def main():
     SYNTH = Path(a.synth) if a.synth else SYNTH
     device = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
     rows = [slim(json.loads(line)) for line in (SYNTH / "scenes.jsonl").read_text().splitlines() if line.strip()]
-    rows = [r for r in rows if (SYNTH / "photos" / f"{r['id']}.jpg").exists()]
+    rows = [r for r in rows if (SYNTH / "photos" / f"{r['id']}.jpg").exists() and (SYNTH / "masks" / f"{r['id']}.png").exists()]
     gold = gold_set()
     clash = set(gold[2]) & {r["id"] for r in rows}
     assert not clash, f"gold photos among the training rows: {sorted(clash)[:5]}"
@@ -257,7 +257,8 @@ def main():
     extra = []
     for folder in map(Path, a.extra):                      # other scenes, labelled as far as they are known
         found = [slim(json.loads(line)) for line in (folder / "scenes.jsonl").read_text().splitlines() if line.strip()]
-        extra.append(Scenes([r for r in found if (folder / "photos" / f"{r['id']}.jpg").exists()], True, folder))
+        extra.append(Scenes([r for r in found if (folder / "photos" / f"{r['id']}.jpg").exists()   # a photo whose mask was lost
+                             and (folder / "masks" / f"{r['id']}.png").exists()], True, folder))  # (an SSD drop) is left out
         assert not set(gold[2]) & {r["id"] for r in extra[-1].rows}, "gold photos among the extra scenes"
     print(f"{len(train)} training photos, {len(held)} held out, {len(gold[2])} gold; device {device}", flush=True)
     sets = torch.utils.data.ConcatDataset([Scenes(train, True), *extra])
