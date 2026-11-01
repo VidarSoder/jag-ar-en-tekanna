@@ -51,8 +51,11 @@ export function readingInput(S, { width: W, height: H, data }, mask) {
 // The outputs read as the fit's hint: the tilt (radians), and the base and rim centres in
 // the image's own pixels. From reading-r6 also how sure it is that the photo is taken from above
 // (`above`: the share of its tilt bins, 5 degrees each, from FROM_ABOVE_BIN up) and that it shows
-// a cup at all (`cup`, 0 to 1).
+// a cup at all (`cup`, 0 to 1). The bins' spread also sets the fit's window around the tilt:
+// twice their standard deviation, never under the usual 8 degrees nor over 20 (reading-r7 put a
+// handmade mug at 16° with its bins split between 0–5° and higher, and ±8° missed its real tilt).
 export const FROM_ABOVE_BIN = 13; // 65 degrees, photo-reader.js FROM_ABOVE
+const BIN_DEG = 5, MIN_WINDOW = 8, MAX_WINDOW = 20;
 export function readingResult(graph, out, { width: W, height: H }) {
   const at = (name, i = 0) => out[graph.outputs[name][0] + i];
   const side = Math.max(W, H), ox = Math.floor((side - W) / 2), oy = Math.floor((side - H) / 2);
@@ -62,6 +65,9 @@ export function readingResult(graph, out, { width: W, height: H }) {
     const [from, to] = graph.outputs.bins, top = Math.max(...out.slice(from, to));
     const e = Array.from(out.slice(from, to), (v) => Math.exp(v - top)), total = e.reduce((a, b) => a + b, 0);
     result.above = e.slice(FROM_ABOVE_BIN).reduce((a, b) => a + b, 0) / total;
+    const mean = e.reduce((s, w, i) => s + w * (i + 0.5) * BIN_DEG, 0) / total;
+    const sd = Math.sqrt(e.reduce((s, w, i) => s + w * ((i + 0.5) * BIN_DEG - mean) ** 2, 0) / total);
+    result.window = Math.min(Math.max(2 * sd, MIN_WINDOW), MAX_WINDOW);
   }
   if (graph.outputs.cup) result.cup = 1 / (1 + Math.exp(-at("cup")));
   return result;

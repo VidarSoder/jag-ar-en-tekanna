@@ -58,11 +58,13 @@ export const MIN_CUTOUT_FOR_OWN = 0.05;
 // from above at 69–74°.
 const FROM_ABOVE = (65 * Math.PI) / 180;
 // A reading model with tilt bins (reading-r6 on) says how sure it is instead: a photo counts as
-// taken from above when at least this share of its tilt lies above FROM_ABOVE.
-const ABOVE_SURE = 0.8;
+// taken from above when at least this share of its tilt lies above FROM_ABOVE. (reading-r7 on
+// the scored sets: the views from above 0.995 and up, the steepest side view read today 0.83.)
+const ABOVE_SURE = 0.95;
 // And whether the photo shows a cup at all: under this, it is turned away as something else
-// (a teapot, a jug, a vase, a bowl, a jar), which the fit alone would read as a cup.
-const CUP_SURE = 0.2;
+// (a teapot, a jug, a vase, a bowl, a jar), which the fit alone would read as a cup. (reading-r7:
+// no scored cup under 0.69; 21 of the 27 things that are not cups under 0.3.)
+const CUP_SURE = 0.3;
 // Straight walls (straightWalls): how close the camera may be (1 / its distance in mug
 // heights: far away, 4, 2.2 and 1.5 heights; a phone close-up is ~1.5–2), and how much
 // worse the outline may fit for a straight wall (as a share of the free fit's RMS error).

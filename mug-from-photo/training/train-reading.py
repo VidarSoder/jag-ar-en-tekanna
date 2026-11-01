@@ -311,13 +311,22 @@ def evaluate_real(net, x, m, y, gen):
     return {"realKind": rate(kinds), "realSide": rate(sides), "realCup": rate(cups), "realNotCup": rate(not_cups)}
 
 
-def scene_sample(max_scenes, max_hidden=0.35, kinds_share=0.5, bank_share=0.0, close_share=0.0):
+# The high views, 40 to 65 degrees: a twentieth of the pool (three in four scenes are at 25° or
+# less), and reading-r7 read high views of real mugs (40-50°) as low ones.
+STEEP = (math.radians(40), math.radians(65))
+
+
+def scene_sample(max_scenes, max_hidden=0.35, kinds_share=0.5, bank_share=0.0, close_share=0.0, steep_share=0.0):
     """The synthetic scenes to learn from (targets.jsonl): an even sample of max_scenes, the
-    catalog-kind scenes up to kinds_share, the close shots and real-wall mugs up to theirs; every
-    20th held out. Also used by train-cutout.py --read."""
+    high views (STEEP) up to steep_share, the catalog-kind scenes up to kinds_share, the close
+    shots and real-wall mugs up to theirs; every 20th held out. Also used by train-cutout.py --read."""
     targets = [json.loads(l) for l in (SYNTH / "targets.jsonl").read_text().splitlines()]
     targets = [t for t in targets if t["hidden"] <= max_hidden and (SYNTH / "photos" / f"{t['id']}.jpg").exists()]  # a scene whose drawing failed has a target but no photo
     even = lambda ts, k: ts if len(ts) <= k else [ts[round(i * len(ts) / k)] for i in range(k)]  # noqa: E731
+    steep = [t for t in targets if STEEP[0] <= t["tilt"] < STEEP[1]] if steep_share else []
+    targets = [t for t in targets if not (steep_share and STEEP[0] <= t["tilt"] < STEEP[1])]
+    n_steep = min(len(steep), round(max_scenes * steep_share))
+    max_scenes -= n_steep
     close = [t for t in targets if t.get("close")] if close_share else []
     targets = [t for t in targets if not (close_share and t.get("close"))]
     n_close = min(len(close), round(max_scenes * close_share))
@@ -332,7 +341,7 @@ def scene_sample(max_scenes, max_hidden=0.35, kinds_share=0.5, bank_share=0.0, c
         targets = even(kinds, k) + even(rest, rest_scenes - k)
     else:
         targets = even(targets, rest_scenes)
-    targets += even(close, n_close) + even(bank, n_bank)
+    targets += even(close, n_close) + even(bank, n_bank) + even(steep, n_steep)
     return [t for t in targets if int(t["id"][1:]) % 20 != 0], [t for t in targets if int(t["id"][1:]) % 20 == 0]
 
 
@@ -350,6 +359,7 @@ def main():
     ap.add_argument("--kinds-share", type=float, default=0.5, help="share of the synthetic sample drawn from the catalog-kind scenes (version 3)")
     ap.add_argument("--bank-share", type=float, default=0.0, help="share of the synthetic sample from the mugs with a real cup's wall (scenes from seed 28000 with a bank profile)")
     ap.add_argument("--close-share", type=float, default=0.0, help="share of the synthetic sample from the close phone shots (scenes from seed 24000 marked close)")
+    ap.add_argument("--steep-share", type=float, default=0.0, help="share of the synthetic sample from the high views (40-65 degrees), which the pool has few of")
     ap.add_argument("--backbone", default="mnv3s", choices=sorted(BACKBONES), help="mnv3s: MobileNetV3-Small; mnv4s: MobileNetV4-Conv-Small; repvit_m0_9: RepViT-M0.9 (timm)")
     ap.add_argument("--not-cups", action="store_true", help="add the not-a-cup photos (not-cups-manifest.json) to the real ones")
     ap.add_argument("--more-cups", action="store_true", help="for the cup check also the Commons cups (commons-cups-manifest.json) and the rejected labels that show one mug, as cups only")
@@ -364,7 +374,7 @@ def main():
     run = HERE / "runs" / args.name
     run.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    train, held = scene_sample(args.max_scenes, args.max_hidden, args.kinds_share, args.bank_share, args.close_share)
+    train, held = scene_sample(args.max_scenes, args.max_hidden, args.kinds_share, args.bank_share, args.close_share, args.steep_share)
     x, m, y = (a.to(dev) for a in load(train))
     hx, hm, hy = (a.to(dev) for a in load(held))
     labels = [json.loads(l) for l in (HERE / "labels.jsonl").read_text().splitlines()]
