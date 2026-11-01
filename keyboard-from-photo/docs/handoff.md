@@ -19,6 +19,18 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**Overnight to 2026-11-01, 06:20.** The 512 px runs lost names against r3 because of labels, fixed in
+three steps (gameplan history: r5b, r5c, r5d). The last cause: vocab.json `refForm` gave every product
+standard "none" and size "other"; it now gives each its form as gold counts it (`vocab.py --forms`),
+and `describe(seed, before=True)` redraws the old renders for `relabel.py`. **r5d-m11** is the best r5:
+mask 0.902, layout and standard equal to r3 (0.828 / 0.838), size, language, profile, build and colours
+better; not promoted (swaps on names, 31 boards' corners worse). Running at 06:20: **r5d-m11-s2** (seed 2,
+the noise; 5070, `/tmp/kb-r5d-s2.log`, ~08:30, then scored), and the 4,511 unjudged real photos
+(`/tmp/kb-judge-rest.log`: BEN2 on the 5070, the kind judge here, then check-real rewrites
+`data/real/train`; the old set is at `/Volumes/SSD/seetangent/real-train-before-rest`). Next: soup
+r5d s1+s2 (same start, so weights average), corners fitted to the predicted mask, then r5e on the
+larger real set. The Pro is cupman's tonight.
+
 **Live:** https://tangent-xgm.pages.dev still runs r3 (MobileNetV3-Large, 384 px). Not to be
 touched until the owner asks.
 
