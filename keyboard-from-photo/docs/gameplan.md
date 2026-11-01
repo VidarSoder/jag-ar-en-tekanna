@@ -122,16 +122,33 @@ So time spent can only move the best model forward or leave it where it is: neve
 
 ## 8. Order from here
 
-1. r5-m11 (M1.1, 384 then 512 px) today; the M0.9 twin tonight; the backbone fixed by gold.
-2. The mask teacher fixed (bake-off with HR on the 5070); real masks relabelled with the winner
-   where the two best agree.
-3. `--resume` and checkpoints in `train-reader.py`; the render queue on the Pro; the scoreboard
-   (`eval/scoreboard/`: per board, per model) and the promotion check, first for pass 1 on gold, then
-   end to end as the references and pass 2 arrive.
-4. The names judge (Claude plus a local VLM) on the ~1,800 clean real photos; r6 trained with them.
-5. Pass 2: straightening and key boxes on the references, 2048 px renders, the key reader, the
-   keys judge on real crops.
-6. Then the loop, until the targets hold.
+Updated 2026-11-01, 14:00. Done since the plan was set: the backbone (RepViT-M1.1, fixed by gold), the
+render look v2 (adopted, merged), `--resume` and checkpoints, the render queue on the Pro, and pass 2's
+start: 2048 px renders (sets A-C), the key reader (k1, k2), the aligner (a1) and the real-photo score on
+the references (`training/keys/score-references.py`), with 65 references on main since the merge.
+
+1. **Pass 2 reads real keys.** k3 on the renders with real legend layouts (set C), judged on the
+   references' keys; then the aligner's fit on boards with badly misplaced corners, and the caps'
+   shading in the renders.
+2. **Pass 1's corner failures** (read upside down, warped quads) fixed, so r5d's line can pass the
+   ratchet.
+3. **The scoreboard and the one end-to-end number** (section 7: pass 1, pass 2 and the builder against
+   each reference), the ratchet's measure. Not built yet; it decides every promotion after this.
+4. **More real photos and labels:** the owner's 2026-11-01 list (863 new photos) through the judges;
+   the list's keyboard kinds tried as a build label (88 % right on the gold photos it shares).
+5. **More boards in the renders:** the catalogue's models (QMK layouts for 3,402 custom boards, sizes,
+   layouts sold) as product layouts (session `catalogue-renders`).
+6. **Gold for every SweClockers board:** the 35 private references, one agent at a time.
+7. **A big teacher, then a student that copies it** (distillation, the owner's go on 2026-11-01): after r6,
+   the biggest ConvNeXt (ImageNet-22k) that fits the 5070 at 512 px trains on all the data for 150,000
+   steps, as long as it takes (it resumes if stopped); it is never shipped. r7 is r6 taught by it, the
+   browser-sized model the ratchet then judges.
+8. **The names judge** (Claude plus a local VLM) on the clean real photos, when the owner says yes to
+   its API use.
+9. Then the loop (section 6), until every board passes.
+
+Heavy token work runs one piece at a time (the owner, 2026-11-01); renders and training run all the
+time on the machines.
 
 ## History
 
@@ -152,3 +169,4 @@ So time spent can only move the best model forward or leave it where it is: neve
 | 2026-11-01 | k1 (key reader, set A, 20,000 steps): held-out main legend 0.852, shift 0.914, state 0.999, not-complete keys found 0.94, marks found 0.66 (precision 0.92), cap colour 0.066. Split: **0.970 through true corners, 0.729 through misplaced ones**, and nearly every error is the key beside it (N/M, Y/U, 5/6): the reading works, the crops miss. So the aligner (`training/keys/aligner.py`): a network marks every cap top's centre on the straightened board, and the layout is fitted to the marks (FFT placing over scale along and across, the placing and its eight one-key neighbours each refined by a homography grown from the middle, the best kept by matches both ways, each key snapped to its mark). With the true centres as marks (jittered, 5 % missed, false ones added), 120 held-out photos: 99.6 % of keys within half a key, k1 reads **0.966**. Three fixes on the way, each measured: one scale for both directions (95.8 %), the one-key neighbours (98.3 %), growing from the middle (99.6 %). The aligner network a1 trains after r5e | |
 | 2026-11-01 | r5e-m11 (r5d's recipe, `--balance standard/language,build`): mask 0.904, layout 0.847, standard 0.828, size 0.781, language 0.681, profile 0.317, build 0.470, corners 0.066: **not promoted** (192 answers won against r3, 138 lost; standard under r3). The balance did not reach the classes it aimed at: standard "none" 0.68 (r5d 0.66 / 0.58, r3 0.78), rubber dome 0.09 (r5d 0.19, r3 0.13), German 0.38 (r5d 0.40, r3 0.50), and British 0.03 in every r5 (r3 0.23). So these losses are not the renders' class shares but what a 512 px board shows: German, British and US boards differ by a few legends, rubber dome and MX by what is under the caps. Language moves to pass 2 (the legends read key by key, gameplan section 1); build stays on pass 1, with the key reader's crops as its next evidence | r3: standard 0.838, language 0.615, build 0.440 |
 | 2026-11-01 | Pass 2 on real photos for the first time (`keys/score-references.py`: the 15 reference boards' keys, each cut where its hand fit puts it): k1 reads **42 %** of one-character main legends (letters alone on a cap 55 %, keys with two legends 16 %), against 97 % on renders. The crops sit on their caps; the renders were the gap: every key in sets A and B had the builder's default layout, one large legend centred, so k1 never saw a legend in a cap's corner or two on one cap (and was taught shifted signs the caps did not show). Fixed at both ends: labels are what the cap shows (`keycrops.legend_of`: not drawn or worn → blank), and from set C's seed 212750 each board prints its legends in one of the families the references show (`synth/legend_layouts.py`: centred with stacked digits, top left with Nordic-style digits, Apple, plain; the builder's own layouts, its own random stream so no other label moves). Pass 2's gold is now the references' keys: k2 (A+B, honest labels) and k3 (with the new looks) are measured on it | k1: 0.42 |
+| 2026-11-01 | Both side branches merged into main on the owner's go: the render look v2 with pass 2's renders and `straighten.py` (`claude/wizardly-knuth-fdf4a3`), and the 3D references (`claude/kb-references-6040d4`: 65 boards, the builder's split and keyless bodies, 15 more gold photos). `describe.py` joined as the merged copy that drew sets A-C. All 73 JavaScript and 13 Python tests pass after the merge | |

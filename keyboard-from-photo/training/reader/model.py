@@ -38,7 +38,9 @@ BACKBONES = {
 }
 
 
-TIMM_BACKBONES = {"repvit_m0_9": "repvit_m0_9.dist_450e_in1k", "repvit_m1_1": "repvit_m1_1.dist_450e_in1k"}
+TIMM_BACKBONES = {"repvit_m0_9": "repvit_m0_9.dist_450e_in1k", "repvit_m1_1": "repvit_m1_1.dist_450e_in1k",
+                  "convnext_small": "convnext_small.fb_in22k_ft_in1k",   # the ConvNeXts: teachers, never shipped (too big for a page)
+                  "convnext_base": "convnext_base.fb_in22k_ft_in1k", "convnext_large": "convnext_large.fb_in22k_ft_in1k"}
 
 
 class TimmTaps(nn.Module):

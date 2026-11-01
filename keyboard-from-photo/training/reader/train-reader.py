@@ -23,7 +23,7 @@ import torch.nn.functional as F
 from PIL import Image, ImageDraw, ImageFilter
 from torch.utils.data import DataLoader, Dataset
 
-from model import INPUT, ReaderNet, fit_vocab
+from model import INPUT, ReaderNet, fit_vocab, load_run
 
 SIZE = INPUT                                                  # this run's input (--input)
 from vocab import COLOURS, VOCAB
@@ -137,6 +137,17 @@ def losses(out, m, corners, inside, names, colours, weight):
     return {"mask": mask, "corner": 5 * corner, "name": name, "colour": 3 * colour}
 
 
+def teaching(out, taught, temperature=2.0):
+    """What the student learns from a teacher (a bigger run, --teacher): its mask, corners and colours, and
+    how sure it is of each name (softened by the temperature), on the same photo."""
+    mask = F.binary_cross_entropy_with_logits(out["mask"], torch.sigmoid(taught["mask"]))
+    corner = (out["corners"] - taught["corners"]).abs().sum(-1).mean()
+    name = sum(F.kl_div(F.log_softmax(out["names"][k] / temperature, -1), F.softmax(taught["names"][k] / temperature, -1),
+                        reduction="batchmean") * temperature ** 2 for k in VOCAB)
+    colour = (out["colours"] - taught["colours"]).abs().sum(-1).mean()
+    return {"teachMask": mask, "teachCorner": 5 * corner, "teachName": name, "teachColour": 3 * colour}
+
+
 @torch.no_grad()
 def score_held(net, loader, device):
     net.eval()
@@ -214,6 +225,8 @@ def main():
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--from-run", help="start from this run's model.pt")
     ap.add_argument("--amp", action="store_true", help="bfloat16 autocast (CUDA)")
+    ap.add_argument("--teacher", help="a bigger run whose answers the student also learns to match (distillation)")
+    ap.add_argument("--teach", type=float, default=1.0, help="the weight of the teacher's answers against the true ones")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--synth", help="the main synthetic set (photos/, masks/, scenes.jsonl; held-out rows come from it), default training/data/synth")
     ap.add_argument("--seed", type=int, default=0, help="the run's seed: the same seed and arguments give the same run (equal-terms trials)")
@@ -254,6 +267,12 @@ def main():
         state, grown = fit_vocab(net, torch.load(RUNS / a.from_run / "model.pt", map_location=device))
         net.load_state_dict(state)
         print(f"from {a.from_run}; heads grown since: {grown}", flush=True)   # names the vocab gained since
+    teacher = None
+    if a.teacher:                                            # the teacher's answers on every training photo (distillation)
+        teacher = load_run(RUNS / a.teacher, map_location=device).to(device).eval()
+        for t in teacher.parameters():
+            t.requires_grad_(False)
+        print(f"taught by {a.teacher} (weight {a.teach})", flush=True)
     opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 500) * 0.5 * (1 + math.cos(math.pi * min(s, a.steps) / a.steps)))
     out_dir = RUNS / a.name
@@ -278,8 +297,14 @@ def main():
             names, colours, weight = names.to(device), colours.to(device), weight.to(device)
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=a.amp and device == "cuda"):
                 out = net(x)
+                if teacher is not None:
+                    with torch.no_grad():
+                        taught = teacher(x)
             out = {k: ({n: t.float() for n, t in v.items()} if isinstance(v, dict) else v.float()) for k, v in out.items()}
             parts = losses(out, m, corners, inside, names, colours, weight)
+            if teacher is not None:
+                taught = {k: ({n: t.float() for n, t in v.items()} if isinstance(v, dict) else v.float()) for k, v in taught.items()}
+                parts.update({k: a.teach * v for k, v in teaching(out, taught).items()})
             loss = sum(parts.values())
             opt.zero_grad(set_to_none=True)
             loss.backward()

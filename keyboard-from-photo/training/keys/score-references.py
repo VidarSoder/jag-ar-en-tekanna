@@ -75,9 +75,11 @@ def main():
         layout = json.loads((folder / "layout.json").read_text())
         fit = json.loads((folder / "keys.json").read_text())
         photo = Image.open(GOLD / "photos" / f"{folder.name}.jpg").convert("RGB")
-        g = placing(fit)
         keys = [k for k in fit["keys"] if k["label"] not in layout.get("worn", {})]
-        crops = cut(photo, np.linalg.inv(straightening(fit)), [(n, cap_box(k, g)) for n, k in enumerate(keys)])
+        crops = []
+        for body, part in (fit["bodies"].items() if "bodies" in fit else [(None, fit)]):   # a split board: each half its own fit
+            g = placing(part)
+            crops += cut(photo, np.linalg.inv(straightening(part)), [(n, cap_box(k, g)) for n, k in enumerate(keys) if k.get("body") == body])
         x = torch.from_numpy(np.stack([np.asarray(c, np.float32) for _, c in crops]) / 255).permute(0, 3, 1, 2)
         with torch.no_grad():
             out = reader(x)["legends"]
