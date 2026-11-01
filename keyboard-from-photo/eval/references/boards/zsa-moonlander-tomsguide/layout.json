@@ -1,0 +1,1576 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01 (a private gold photo: tomsguide.com, no open licence). A ZSA Moonlander Mark I, white, the two halves apart on a wooden desk seen from nearly straight above (the left half turned about 5 degrees counter-clockwise, the right about 4 clockwise), each with its USB-C or TRRS cable plugged in at the back and its tenting legs folded (neither modelled). 36 keys a half, counted in the photo: a column-staggered block of rows of 7, 7, 7, 6 and 5 keys and a thumb module turned about 45 degrees (the right one about 43 the other way) (the red thumb key over three 1 x 1.5 u keys). White caps with shine-through legends lit by the RGB (pink on the left, cyan to blue on the right), the outer and inner columns' modifiers marked with a short bar. Each half's wing (palm rest) is part of its case: a keyless body.",
+ "seams": "dark",
+ "referenceBody": "left",
+ "legendColour": "#e58fd6",
+ "bodies": {
+  "left": {
+   "role": "left",
+   "guess": [
+    60,
+    60,
+    60
+   ],
+   "boardU": [
+    9.6,
+    8.0
+   ],
+   "anchors": [
+    {
+     "u": [
+      1.5,
+      0.875
+     ],
+     "px": [
+      435,
+      319.5
+     ],
+     "key": "L10"
+    },
+    {
+     "u": [
+      5.5,
+      0.75
+     ],
+     "px": [
+      660,
+      290
+     ],
+     "key": "L50"
+    },
+    {
+     "u": [
+      1.5,
+      3.875
+     ],
+     "px": [
+      448.6,
+      483.2
+     ],
+     "key": "L13"
+    },
+    {
+     "u": [
+      5.5,
+      3.75
+     ],
+     "px": [
+      673.6,
+      460.5
+     ],
+     "key": "L53"
+    },
+    {
+     "u": [
+      0.5,
+      4.875
+     ],
+     "px": [
+      403.2,
+      553.6
+     ],
+     "key": "L04"
+    },
+    {
+     "u": [
+      6.5,
+      0.75
+     ],
+     "px": [
+      719,
+      285.5
+     ],
+     "key": "L60"
+    },
+    {
+     "u": [
+      4.5,
+      4.625
+     ],
+     "px": [
+      628,
+      521.8
+     ],
+     "key": "L44"
+    }
+   ],
+   "corners": [
+    [
+     348,
+     257
+    ],
+    [
+     780,
+     197
+    ],
+    [
+     815,
+     576
+    ],
+    [
+     378,
+     626
+    ]
+   ],
+   "blocks": {
+    "c0": [
+     0,
+     0.375
+    ],
+    "c1": [
+     1,
+     0.375
+    ],
+    "c2": [
+     2,
+     0.125
+    ],
+    "c3": [
+     3,
+     0.0
+    ],
+    "c4": [
+     4,
+     0.125
+    ],
+    "c5": [
+     5,
+     0.25
+    ],
+    "c6": [
+     6,
+     0.25
+    ],
+    "lt": [
+     7.05,
+     3.98,
+     45.5
+    ]
+   },
+   "rows": [
+    [
+     "c0",
+     0,
+     "L00:1"
+    ],
+    [
+     "c0",
+     1,
+     "L01:1"
+    ],
+    [
+     "c0",
+     2,
+     "L02:1"
+    ],
+    [
+     "c0",
+     3,
+     "L03:1"
+    ],
+    [
+     "c0",
+     4,
+     "L04:1"
+    ],
+    [
+     "c1",
+     0,
+     "L10:1"
+    ],
+    [
+     "c1",
+     1,
+     "L11:1"
+    ],
+    [
+     "c1",
+     2,
+     "L12:1"
+    ],
+    [
+     "c1",
+     3,
+     "L13:1"
+    ],
+    [
+     "c1",
+     4,
+     "L14:1"
+    ],
+    [
+     "c2",
+     0,
+     "L20:1"
+    ],
+    [
+     "c2",
+     1,
+     "L21:1"
+    ],
+    [
+     "c2",
+     2,
+     "L22:1"
+    ],
+    [
+     "c2",
+     3,
+     "L23:1"
+    ],
+    [
+     "c2",
+     4,
+     "L24:1"
+    ],
+    [
+     "c3",
+     0,
+     "L30:1"
+    ],
+    [
+     "c3",
+     1,
+     "L31:1"
+    ],
+    [
+     "c3",
+     2,
+     "L32:1"
+    ],
+    [
+     "c3",
+     3,
+     "L33:1"
+    ],
+    [
+     "c3",
+     4,
+     "L34:1"
+    ],
+    [
+     "c4",
+     0,
+     "L40:1"
+    ],
+    [
+     "c4",
+     1,
+     "L41:1"
+    ],
+    [
+     "c4",
+     2,
+     "L42:1"
+    ],
+    [
+     "c4",
+     3,
+     "L43:1"
+    ],
+    [
+     "c4",
+     4,
+     "L44:1"
+    ],
+    [
+     "c5",
+     0,
+     "L50:1"
+    ],
+    [
+     "c5",
+     1,
+     "L51:1"
+    ],
+    [
+     "c5",
+     2,
+     "L52:1"
+    ],
+    [
+     "c5",
+     3,
+     "L53:1"
+    ],
+    [
+     "c6",
+     0,
+     "L60:1"
+    ],
+    [
+     "c6",
+     1,
+     "L61:1"
+    ],
+    [
+     "c6",
+     2,
+     "L62:1"
+    ],
+    [
+     "lt",
+     0,
+     "LRED:2"
+    ],
+    [
+     "lt",
+     1,
+     "LT1:1x1.5 | LT2:1x1.5 | LT3:1x1.5"
+    ]
+   ],
+   "outlinePx": [
+    [
+     804.0,
+     694.5
+    ],
+    [
+     784.0,
+     686.5
+    ],
+    [
+     683.0,
+     621.5
+    ],
+    [
+     669.5,
+     612.0
+    ],
+    [
+     666.0,
+     603.5
+    ],
+    [
+     647.0,
+     591.5
+    ],
+    [
+     640.0,
+     596.5
+    ],
+    [
+     369.0,
+     627.5
+    ],
+    [
+     377.5,
+     621.0
+    ],
+    [
+     377.5,
+     617.0
+    ],
+    [
+     371.5,
+     567.0
+    ],
+    [
+     355.5,
+     337.0
+    ],
+    [
+     349.5,
+     309.0
+    ],
+    [
+     354.5,
+     269.0
+    ],
+    [
+     369.0,
+     256.5
+    ],
+    [
+     426.0,
+     247.5
+    ],
+    [
+     436.0,
+     241.5
+    ],
+    [
+     467.0,
+     237.5
+    ],
+    [
+     479.0,
+     239.5
+    ],
+    [
+     643.0,
+     213.5
+    ],
+    [
+     645.0,
+     215.5
+    ],
+    [
+     758.0,
+     203.5
+    ],
+    [
+     766.0,
+     208.5
+    ],
+    [
+     785.5,
+     242.0
+    ],
+    [
+     784.5,
+     268.0
+    ],
+    [
+     800.5,
+     412.0
+    ],
+    [
+     805.0,
+     415.5
+    ],
+    [
+     810.5,
+     411.0
+    ],
+    [
+     837.5,
+     474.0
+    ],
+    [
+     843.5,
+     497.0
+    ],
+    [
+     847.5,
+     500.0
+    ],
+    [
+     845.5,
+     501.0
+    ],
+    [
+     849.5,
+     517.0
+    ],
+    [
+     871.5,
+     584.0
+    ],
+    [
+     878.5,
+     617.0
+    ],
+    [
+     877.5,
+     629.0
+    ],
+    [
+     872.5,
+     639.0
+    ],
+    [
+     846.5,
+     668.0
+    ],
+    [
+     828.0,
+     686.5
+    ]
+   ],
+   "hold": true
+  },
+  "right": {
+   "role": "right",
+   "guess": [
+    60,
+    60,
+    60
+   ],
+   "boardU": [
+    20.2,
+    8.0
+   ],
+   "anchors": [
+    {
+     "u": [
+      14.5,
+      0.75
+     ],
+     "px": [
+      1381,
+      264.3
+     ],
+     "key": "R10"
+    },
+    {
+     "u": [
+      18.5,
+      0.875
+     ],
+     "px": [
+      1601.4,
+      290.5
+     ],
+     "key": "R50"
+    },
+    {
+     "u": [
+      14.5,
+      3.75
+     ],
+     "px": [
+      1370.5,
+      444.3
+     ],
+     "key": "R13"
+    },
+    {
+     "u": [
+      18.5,
+      3.875
+     ],
+     "px": [
+      1590.5,
+      464.3
+     ],
+     "key": "R53"
+    },
+    {
+     "u": [
+      19.5,
+      4.875
+     ],
+     "px": [
+      1644.3,
+      528.6
+     ],
+     "key": "R64"
+    },
+    {
+     "u": [
+      13.5,
+      0.75
+     ],
+     "px": [
+      1323.8,
+      261.9
+     ],
+     "key": "R00"
+    },
+    {
+     "u": [
+      15.5,
+      4.625
+     ],
+     "px": [
+      1423.8,
+      499
+     ],
+     "key": "R24"
+    }
+   ],
+   "corners": [
+    [
+     1262,
+     190
+    ],
+    [
+     1690,
+     240
+    ],
+    [
+     1680,
+     590
+    ],
+    [
+     1240,
+     560
+    ]
+   ],
+   "blocks": {
+    "d0": [
+     13,
+     0.25
+    ],
+    "d1": [
+     14,
+     0.25
+    ],
+    "d2": [
+     15,
+     0.125
+    ],
+    "d3": [
+     16,
+     0.0
+    ],
+    "d4": [
+     17,
+     0.125
+    ],
+    "d5": [
+     18,
+     0.375
+    ],
+    "d6": [
+     19,
+     0.375
+    ],
+    "rt": [
+     10.52,
+     6.24,
+     -42.6
+    ]
+   },
+   "rows": [
+    [
+     "d0",
+     0,
+     "R00:1"
+    ],
+    [
+     "d0",
+     1,
+     "R01:1"
+    ],
+    [
+     "d0",
+     2,
+     "R02:1"
+    ],
+    [
+     "d1",
+     0,
+     "R10:1"
+    ],
+    [
+     "d1",
+     1,
+     "R11:1"
+    ],
+    [
+     "d1",
+     2,
+     "R12:1"
+    ],
+    [
+     "d1",
+     3,
+     "R13:1"
+    ],
+    [
+     "d2",
+     0,
+     "R20:1"
+    ],
+    [
+     "d2",
+     1,
+     "R21:1"
+    ],
+    [
+     "d2",
+     2,
+     "R22:1"
+    ],
+    [
+     "d2",
+     3,
+     "R23:1"
+    ],
+    [
+     "d2",
+     4,
+     "R24:1"
+    ],
+    [
+     "d3",
+     0,
+     "R30:1"
+    ],
+    [
+     "d3",
+     1,
+     "R31:1"
+    ],
+    [
+     "d3",
+     2,
+     "R32:1"
+    ],
+    [
+     "d3",
+     3,
+     "R33:1"
+    ],
+    [
+     "d3",
+     4,
+     "R34:1"
+    ],
+    [
+     "d4",
+     0,
+     "R40:1"
+    ],
+    [
+     "d4",
+     1,
+     "R41:1"
+    ],
+    [
+     "d4",
+     2,
+     "R42:1"
+    ],
+    [
+     "d4",
+     3,
+     "R43:1"
+    ],
+    [
+     "d4",
+     4,
+     "R44:1"
+    ],
+    [
+     "d5",
+     0,
+     "R50:1"
+    ],
+    [
+     "d5",
+     1,
+     "R51:1"
+    ],
+    [
+     "d5",
+     2,
+     "R52:1"
+    ],
+    [
+     "d5",
+     3,
+     "R53:1"
+    ],
+    [
+     "d5",
+     4,
+     "R54:1"
+    ],
+    [
+     "d6",
+     0,
+     "R60:1"
+    ],
+    [
+     "d6",
+     1,
+     "R61:1"
+    ],
+    [
+     "d6",
+     2,
+     "R62:1"
+    ],
+    [
+     "d6",
+     3,
+     "R63:1"
+    ],
+    [
+     "d6",
+     4,
+     "R64:1"
+    ],
+    [
+     "rt",
+     0,
+     "_:1 | RRED:2"
+    ],
+    [
+     "rt",
+     1,
+     "RT1:1x1.5 | RT2:1x1.5 | RT3:1x1.5"
+    ]
+   ],
+   "outlinePx": [
+    [
+     1234.0,
+     684.5
+    ],
+    [
+     1220.0,
+     682.5
+    ],
+    [
+     1210.0,
+     676.5
+    ],
+    [
+     1165.5,
+     632.0
+    ],
+    [
+     1160.5,
+     625.0
+    ],
+    [
+     1158.5,
+     593.0
+    ],
+    [
+     1187.5,
+     502.0
+    ],
+    [
+     1184.5,
+     500.0
+    ],
+    [
+     1188.5,
+     498.0
+    ],
+    [
+     1198.5,
+     466.0
+    ],
+    [
+     1198.5,
+     458.0
+    ],
+    [
+     1209.5,
+     436.0
+    ],
+    [
+     1215.5,
+     433.0
+    ],
+    [
+     1225.5,
+     405.0
+    ],
+    [
+     1233.5,
+     404.0
+    ],
+    [
+     1239.5,
+     295.0
+    ],
+    [
+     1244.5,
+     256.0
+    ],
+    [
+     1242.5,
+     245.0
+    ],
+    [
+     1248.5,
+     222.0
+    ],
+    [
+     1256.5,
+     221.0
+    ],
+    [
+     1263.5,
+     199.0
+    ],
+    [
+     1278.0,
+     187.5
+    ],
+    [
+     1367.0,
+     193.5
+    ],
+    [
+     1404.0,
+     201.5
+    ],
+    [
+     1646.0,
+     228.5
+    ],
+    [
+     1664.0,
+     234.5
+    ],
+    [
+     1675.5,
+     252.0
+    ],
+    [
+     1677.5,
+     286.0
+    ],
+    [
+     1673.5,
+     298.0
+    ],
+    [
+     1668.5,
+     375.0
+    ],
+    [
+     1661.5,
+     570.0
+    ],
+    [
+     1657.5,
+     595.0
+    ],
+    [
+     1659.5,
+     599.0
+    ],
+    [
+     1405.0,
+     588.5
+    ],
+    [
+     1400.5,
+     587.0
+    ],
+    [
+     1401.5,
+     575.0
+    ],
+    [
+     1398.0,
+     574.5
+    ],
+    [
+     1366.0,
+     604.5
+    ],
+    [
+     1291.0,
+     650.5
+    ],
+    [
+     1252.0,
+     678.5
+    ]
+   ],
+   "hold": true
+  },
+  "wing-left": {
+   "role": "palm-rest",
+   "heightMm": {
+    "front": 12.0,
+    "back": 12.0
+   },
+   "outlinePx": [
+    [
+     556.0,
+     969.5
+    ],
+    [
+     518.0,
+     965.5
+    ],
+    [
+     493.0,
+     954.5
+    ],
+    [
+     469.0,
+     937.5
+    ],
+    [
+     443.5,
+     906.0
+    ],
+    [
+     407.5,
+     822.0
+    ],
+    [
+     390.5,
+     768.0
+    ],
+    [
+     369.5,
+     667.0
+    ],
+    [
+     366.5,
+     641.0
+    ],
+    [
+     369.0,
+     627.5
+    ],
+    [
+     641.5,
+     596.0
+    ],
+    [
+     646.5,
+     640.0
+    ],
+    [
+     637.5,
+     699.0
+    ],
+    [
+     634.5,
+     786.0
+    ],
+    [
+     638.5,
+     846.0
+    ],
+    [
+     646.5,
+     894.0
+    ],
+    [
+     630.5,
+     929.0
+    ],
+    [
+     610.0,
+     949.5
+    ],
+    [
+     586.0,
+     963.5
+    ]
+   ]
+  },
+  "wing-right": {
+   "role": "palm-rest",
+   "heightMm": {
+    "front": 12.0,
+    "back": 12.0
+   },
+   "outlinePx": [
+    [
+     1507.0,
+     952.5
+    ],
+    [
+     1465.0,
+     948.5
+    ],
+    [
+     1446.0,
+     939.5
+    ],
+    [
+     1428.5,
+     925.0
+    ],
+    [
+     1406.5,
+     890.0
+    ],
+    [
+     1404.5,
+     862.0
+    ],
+    [
+     1412.5,
+     795.0
+    ],
+    [
+     1412.5,
+     754.0
+    ],
+    [
+     1405.5,
+     674.0
+    ],
+    [
+     1397.5,
+     632.0
+    ],
+    [
+     1399.5,
+     589.0
+    ],
+    [
+     1645.0,
+     598.5
+    ],
+    [
+     1666.0,
+     601.5
+    ],
+    [
+     1671.5,
+     608.0
+    ],
+    [
+     1669.5,
+     638.0
+    ],
+    [
+     1654.5,
+     732.0
+    ],
+    [
+     1634.5,
+     806.0
+    ],
+    [
+     1626.5,
+     821.0
+    ],
+    [
+     1610.5,
+     869.0
+    ],
+    [
+     1595.5,
+     897.0
+    ],
+    [
+     1576.0,
+     919.5
+    ],
+    [
+     1546.0,
+     939.5
+    ],
+    [
+     1526.0,
+     948.5
+    ]
+   ]
+  }
+ },
+ "legends": {
+  "L00": {
+   "main": "–",
+   "style": "center"
+  },
+  "L01": {
+   "main": "–",
+   "style": "center"
+  },
+  "L02": {
+   "main": "–",
+   "style": "center"
+  },
+  "L03": {
+   "main": "–",
+   "style": "center"
+  },
+  "L04": {
+   "main": "~",
+   "style": "center"
+  },
+  "L10": {
+   "main": "1",
+   "style": "center"
+  },
+  "L11": {
+   "main": "Q",
+   "style": "center"
+  },
+  "L12": {
+   "main": "A",
+   "style": "center"
+  },
+  "L13": {
+   "main": "Z",
+   "style": "center"
+  },
+  "L14": {
+   "main": "–",
+   "style": "center"
+  },
+  "L20": {
+   "main": "2",
+   "style": "center"
+  },
+  "L21": {
+   "main": "W",
+   "style": "center"
+  },
+  "L22": {
+   "main": "S",
+   "style": "center"
+  },
+  "L23": {
+   "main": "X",
+   "style": "center"
+  },
+  "L24": {
+   "main": "–",
+   "style": "center"
+  },
+  "L30": {
+   "main": "3",
+   "style": "center"
+  },
+  "L31": {
+   "main": "E",
+   "style": "center"
+  },
+  "L32": {
+   "main": "D",
+   "style": "center"
+  },
+  "L33": {
+   "main": "C",
+   "style": "center"
+  },
+  "L34": {
+   "main": "◁",
+   "style": "center"
+  },
+  "L40": {
+   "main": "4",
+   "style": "center"
+  },
+  "L41": {
+   "main": "R",
+   "style": "center"
+  },
+  "L42": {
+   "main": "F",
+   "style": "center"
+  },
+  "L43": {
+   "main": "V",
+   "style": "center"
+  },
+  "L44": {
+   "main": "▷",
+   "style": "center"
+  },
+  "L50": {
+   "main": "5",
+   "style": "center"
+  },
+  "L51": {
+   "main": "T",
+   "style": "center"
+  },
+  "L52": {
+   "main": "G",
+   "style": "center"
+  },
+  "L53": {
+   "main": "B",
+   "style": "center"
+  },
+  "L60": {
+   "main": "–",
+   "style": "center"
+  },
+  "L61": {
+   "main": "–",
+   "style": "center"
+  },
+  "L62": {
+   "main": "–",
+   "style": "center"
+  },
+  "R00": {
+   "main": "–",
+   "style": "center"
+  },
+  "R01": {
+   "main": "–",
+   "style": "center"
+  },
+  "R02": {
+   "main": "–",
+   "style": "center"
+  },
+  "R10": {
+   "main": "6",
+   "style": "center"
+  },
+  "R11": {
+   "main": "Y",
+   "style": "center"
+  },
+  "R12": {
+   "main": "H",
+   "style": "center"
+  },
+  "R13": {
+   "main": "N",
+   "style": "center"
+  },
+  "R20": {
+   "main": "7",
+   "style": "center"
+  },
+  "R21": {
+   "main": "U",
+   "style": "center"
+  },
+  "R22": {
+   "main": "J",
+   "style": "center"
+  },
+  "R23": {
+   "main": "M",
+   "style": "center"
+  },
+  "R24": {
+   "main": "△",
+   "style": "center"
+  },
+  "R30": {
+   "main": "8",
+   "style": "center"
+  },
+  "R31": {
+   "main": "I",
+   "style": "center"
+  },
+  "R32": {
+   "main": "K",
+   "style": "center"
+  },
+  "R33": {
+   "shift": "<",
+   "main": ",",
+   "style": "nordic"
+  },
+  "R34": {
+   "main": "▽",
+   "style": "center"
+  },
+  "R40": {
+   "main": "9",
+   "style": "center"
+  },
+  "R41": {
+   "main": "O",
+   "style": "center"
+  },
+  "R42": {
+   "main": "L",
+   "style": "center"
+  },
+  "R43": {
+   "shift": ">",
+   "main": ".",
+   "style": "nordic"
+  },
+  "R44": {
+   "shift": "{",
+   "main": "[",
+   "style": "nordic"
+  },
+  "R50": {
+   "main": "0",
+   "style": "center"
+  },
+  "R51": {
+   "main": "P",
+   "style": "center"
+  },
+  "R52": {
+   "shift": ":",
+   "main": ";",
+   "style": "nordic"
+  },
+  "R53": {
+   "shift": "?",
+   "main": "/",
+   "style": "nordic"
+  },
+  "R54": {
+   "shift": "}",
+   "main": "]",
+   "style": "nordic"
+  },
+  "R60": {
+   "main": "–",
+   "style": "center"
+  },
+  "R61": {
+   "main": "–",
+   "style": "center"
+  },
+  "R62": {
+   "main": "–",
+   "style": "center"
+  },
+  "R63": {
+   "main": "–",
+   "style": "center"
+  },
+  "R64": {
+   "main": "–",
+   "style": "center"
+  },
+  "LT1": {
+   "main": "–",
+   "style": "center"
+  },
+  "LT2": {
+   "main": "–",
+   "style": "center"
+  },
+  "LT3": {
+   "main": "–",
+   "style": "center"
+  },
+  "RT1": {
+   "main": "–",
+   "style": "center"
+  },
+  "RT2": {
+   "main": "–",
+   "style": "center"
+  },
+  "RT3": {
+   "main": "–",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColours": {
+  "R00": "#62b6f2",
+  "R01": "#62b6f2",
+  "R02": "#62b6f2",
+  "R10": "#62b6f2",
+  "R11": "#62b6f2",
+  "R12": "#62b6f2",
+  "R13": "#62b6f2",
+  "R20": "#62b6f2",
+  "R21": "#62b6f2",
+  "R22": "#62b6f2",
+  "R23": "#62b6f2",
+  "R24": "#62b6f2",
+  "R30": "#62b6f2",
+  "R31": "#62b6f2",
+  "R32": "#62b6f2",
+  "R33": "#62b6f2",
+  "R34": "#62b6f2",
+  "R40": "#62b6f2",
+  "R41": "#62b6f2",
+  "R42": "#62b6f2",
+  "R43": "#62b6f2",
+  "R44": "#62b6f2",
+  "R50": "#62b6f2",
+  "R51": "#62b6f2",
+  "R52": "#62b6f2",
+  "R53": "#62b6f2",
+  "R54": "#62b6f2",
+  "R60": "#62b6f2",
+  "R61": "#62b6f2",
+  "R62": "#62b6f2",
+  "R63": "#62b6f2",
+  "R64": "#62b6f2",
+  "RT1": "#62b6f2",
+  "RT2": "#62b6f2",
+  "RT3": "#62b6f2"
+ },
+ "describe": {
+  "name": "ZSA Moonlander Mark I, white, split with thumb modules and wings",
+  "form": {
+   "size": "other",
+   "arrangement": "column-stagger",
+   "split": "split",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "none",
+   "functionRow": "none",
+   "numpad": "none",
+   "navCluster": "none"
+  },
+  "keycaps": {
+   "profile": "dsa",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "unknown",
+    "method": "double-shot",
+    "placement": "centered"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "halves",
+   "sideProfile": "flat",
+   "heightMm": {
+    "front": 13.0,
+    "back": 13.0
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "The Moonlander takes hot-swap MX-style switches (catalog/boards.json zsa-split: Moonlander, ten switch types, hot-swappable); the switches are not seen. Plate, PCB and stabilizers drawn are the MX build's typical ones (assumed). The plate is drawn in the case's white: what shows between the floating caps is the case's white top."
+   },
+   "plate": {
+    "colour": "#e6e4dc"
+   }
+  },
+  "frontHeightMm": 13.0,
+  "backHeightMm": 13.0,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": -7.4,
+  "colours": {
+   "case": "#e6e4dc",
+   "cap": "#ecebe5",
+   "legend": "#e58fd6",
+   "accents": {},
+   "keys": {
+    "LRED": "#d8301c",
+    "RRED": "#d8301c"
+   }
+  },
+  "provenance": {
+   "/case/heightMm": {
+    "source": "inferred",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json zsa-split (Moonlander) gives 30 mm a half including keycaps; the top's height is inferred from that less the caps over MX switches (about 7.4 mm to the cap's seat and 9 mm of cap): about 13 mm, flat. Seen from nearly above, so the photo barely constrains it."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "MX switches on a plate level with the case top, caps floating over it: housing 6.6 mm above the plate + 0.8 mm seat."
+   },
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Uniform-height caps with steep sides and small dished tops (ZSA's uniform profile), drawn with the profile table's DSA (uniform, one row): the nearest shape it has, not ZSA's own."
+   },
+   "/keys": {
+    "source": "seen",
+    "by": "claude",
+    "note": "72 keys counted in the photo, 36 a half: columns of 5, 5, 5, 5, 5, 4 and 3 keys (left, mirrored on the right) and the thumb module's red key and three 1 x 1.5 u keys. The column stagger started from QMK's zsa/moonlander LAYOUT (description/layouts/products.json catalog:zsa-moonlander) and fitted per column; the thumb modules' turns (45.5 and -42.6 degrees against their halves) and places fitted to the three thumb keys' top centres read on zoomed crops (each half held at its seven anchors on key-top centres, hold: true, since the seam search pulled the grid off the caps). The red key's pentagonal cap is drawn as a 2 x 1 u key (approximation)."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Legends read key by key: letters, digits, ; : , < . > / ? [ { ] } and arrows; the outer and inner columns' and the thumb keys' modifiers carry only a short bar (drawn as an en dash). The legends shine through and are lit by the RGB: drawn in their lit colours (pink on the left, blue on the right), not the translucent plastic's near-white. ZSA's logo and the LEDs' window are left out (a private photo: nothing printed is taken from it)."
+   },
+   "/case/outline": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Each half's case with its thumb module, and each wing, read as corners in the photo (layout.json bodies.<id>.outlinePx) from the checked gold mask's outline (simplified to 2 px) split where the wing meets the case. The thumb module is a separate hinged part, drawn as one solid with its half; the wings are keyless palm-rest bodies at 12 mm (assumed: a little lower than the key deck). The tenting legs, the cables and the plugs are not drawn."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "by": "claude",
+    "note": "Key pitch 19.05 mm (MX), no other scale. Checked against catalog/boards.json zsa-split, variant Moonlander (170 x 250 mm a half with the wing, 170 mm deep without it, 30 mm high with caps): measured along the left half's own axes in the photo at the anchors' 57 px per u, the half is about 167 mm wide (thumb module included), about 165 mm deep without the wing and about 249 mm with it, within 3 % of the sourced numbers, so the pitch is kept and the outlines are not scaled. check.json's footprint is both halves as they lie on the desk (apart), not one half."
+   }
+  }
+ }
+}
