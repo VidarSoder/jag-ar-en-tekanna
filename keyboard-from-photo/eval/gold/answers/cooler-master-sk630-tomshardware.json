@@ -1,0 +1,40 @@
+{
+  "id": "cooler-master-sk630-tomshardware",
+  "corners": [
+    [
+      0.0887,
+      0.6695
+    ],
+    [
+      0.7147,
+      0.0533
+    ],
+    [
+      0.9013,
+      0.2932
+    ],
+    [
+      0.2787,
+      0.9872
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "low-profile",
+    "build": null,
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#a9aaad",
+      "alphaCap": "#303133",
+      "alphaLegend": "#d8d8dc",
+      "modifierCap": "#303133",
+      "accentCap": null
+    }
+  },
+  "notes": "Cooler Master SK630, US ANSI, 87 keys (Esc and F-keys in groups of four with 0.5 u gaps; 2 u Backspace with an arrow, 1.5 u | \\, 2.25 u Enter, 2.25 u left Shift, 2.75 u right Shift; bottom row eight keys of 1.25 u round a 6.25 u space bar: Ctrl, Win, Alt, space, Alt, Win, the Cooler Master logo key (Fn), Ctrl; PrtSc/ScrLk/Pause, the nav block and inverted-T arrows). Seen from the front left at a steep angle, the board turned about 37 degrees, low-profile dark caps floating over a brushed aluminium top plate, lit by RGB (violet at the left through blue to cyan at the right). US punctuation (@ on 2, \" on ', | over \\) with a € on 5 (AltGr): en-US. The number row prints the digit above its shifted sign; the brackets and punctuation print the shifted sign on top. F1-F12 carry lighting and media icons (Red+, Green+, Blue+ on F2-F4 readable). Corners: the back edge is hidden under the F-row and the nav block's caps (they overhang it), so the back-right corner is read where the straight back edge would meet the right side, under Pause; the back-left corner at the highlight left of Esc; the front corners on the top edge of the front side (the front-left one 12 px above the photo's bottom edge, the case's lower tip cut by the frame). Build null: Cherry MX Low Profile switches (the SK630's, not visible) are not a vocab build. Colours as albedo: silver-grey brushed aluminium; dark grey caps (they read lighter in the photo's bright exposure); the legends are shine-through, lit by the RGB, so the legend colour given is the pale grey of an unlit shine-through print (assumed).",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+}
