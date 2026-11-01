@@ -138,6 +138,8 @@ training/
 │   ├── mask-both.sh   runs it on this Mac and the MacBook Pro at once, syncing photos out and masks back
 │   ├── mask-second.py a second mask teacher (BEN2, from eval/teachers/) over them, on CUDA or MPS: masks-<name>/
 │   ├── judge-kind.py  whether each photo shows one computer keyboard (SigLIP, zero-shot): data/real/kind.jsonl
+│   ├── catalog-labels.py  conservative class labels from catalogue facts, with provenance for each head
+│   ├── catalog-labels-run.md  its first run: labels per head, the check against the 3D references, the rules
 │   └── check-real.py  which masks are clean (share, pieces, solidity, frame edges, the teacher's certainty, and
 │                      --second: the two teachers agree; the kind judge says keyboard), gold look-alikes left
 │                      out; writes the training set data/real/train

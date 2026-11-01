@@ -35,6 +35,7 @@ no names).
 
 import json
 import sys
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -118,11 +119,16 @@ def letterbox(im, fill, side=SIDE):
 
 
 def main():
-    second = sys.argv[sys.argv.index("--second") + 1] if "--second" in sys.argv else None
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--second")
+    parser.add_argument("--reader", default="r3")
+    parser.add_argument("--labels", type=Path)
+    args, _ = parser.parse_known_args()
+    second = args.second
     if second:
         RANGES.update(SECOND[0])
         NEAR.update(SECOND[1])
-    reader = sys.argv[sys.argv.index("--reader") + 1] if "--reader" in sys.argv else "r3"
+    reader = args.reader
     net = load_run(PART / "training" / "runs" / reader)
     kinds = {}
     if (REAL / "kind.jsonl").exists():
@@ -134,7 +140,12 @@ def main():
         (REAL / "train" / d).mkdir(parents=True, exist_ok=True)
     # only photos still on the owner's list: one taken off it is left out, whatever was fetched
     listed = {r["id"] for r in photo_lists.rows()}
+    catalog_labels = {}
+    if args.labels:
+        catalog_labels = {r["id"]: r["labels"] for r in map(json.loads, args.labels.open())}
     fetched = [json.loads(line) for line in (REAL / "fetched.jsonl").open()]
+    # the labels are keyed by the list's id (catalog:<id>), the training rows by the photo's file
+    catalog_labels = {Path(r["file"]).stem: catalog_labels[r["id"]] for r in fetched if r.get("file") and r["id"] in catalog_labels}
     keep = {Path(r["file"]).stem for r in fetched if r["id"] in listed and r.get("file")}
     names = sorted(p.stem for p in (REAL / "masks").glob("*.png") if p.stem in keep)
     for k, name in enumerate(names):
@@ -174,7 +185,7 @@ def main():
             print(k + 1, "checked", flush=True)
     (REAL / "checks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     good = [r for r in rows if r["verdict"] == "good"]
-    (REAL / "train" / "scenes.jsonl").write_text("".join(json.dumps({"id": r["id"], "seed": int(r["id"].rsplit("-", 1)[1], 16), "labels": {},
+    (REAL / "train" / "scenes.jsonl").write_text("".join(json.dumps({"id": r["id"], "seed": int(r["id"].rsplit("-", 1)[1], 16), "labels": catalog_labels.get(r["id"], {}),
                                                                        "area": r["share"], "corners": None}) + "\n" for r in good))
     counts = {v: sum(1 for r in rows if r["verdict"] == v) for v in ("good", "doubtful", "bad", "gold", "repeat", "unjudged")}
     print(json.dumps(counts), f"of {len(rows)}; training set: {len(good)} in {REAL / 'train'}")
