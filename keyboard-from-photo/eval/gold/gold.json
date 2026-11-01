@@ -6549,6 +6549,24 @@
     "polygon:0.03490,0.27593,0.03542,0.22778,0.03802,0.21759,0.04115,0.21111,0.04323,0.20833,0.04792,0.20463,0.05104,0.20370,0.12760,0.20278,0.67969,0.20185,0.71406,0.20185,0.88802,0.20278,0.94740,0.20370,0.95156,0.20463,0.95521,0.20648,0.95990,0.21111,0.96250,0.21574,0.96458,0.22222,0.96615,0.23148,0.96667,0.23889,0.96667,0.25926,0.96458,0.56574,0.96302,0.75926,0.96250,0.78056,0.96198,0.78796,0.96094,0.79352,0.95885,0.80000,0.95625,0.80463,0.95260,0.80926,0.94844,0.81204,0.94427,0.81296,0.77604,0.81296,0.05312,0.80880,0.05000,0.80787,0.04479,0.80417,0.04036,0.79676,0.03917,0.79176,0.03802,0.78148,0.03698,0.65833,0.03542,0.43333,0.03490,0.32685"
    ],
    "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon: the teacher's outline's convex hull plus the front-left rounded corner and bottom edge read by eye at 4x, where the teacher bit out the shadowed front face) and checked by eye on zoom crops (claude)."
+  },
+  {
+   "id": "vortex-pok3r-pokde",
+   "photo": "private/photos/vortex-pok3r-pokde.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "60-percent",
+    "ansi"
+   ],
+   "covers": "Vortex Pok3r",
+   "title_sv": "Vortex Pok3r",
+   "source": "https://pokde.net/review/vortex-pok3r-mechanical-keyboard-review",
+   "image": "https://cdn.pokde.net/wp-content/uploads/2016/03/Vortex-Pok3r-6.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (pokde.net): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask checked by eye on zoom crops, all four corners and edges; no fix needed beyond the default cable and hole pass (claude)."
   }
  ]
 }
