@@ -33,6 +33,7 @@ PART = HERE.parents[1]
 sys.path.insert(0, str(PART / "building"))
 sys.path.insert(0, str(HERE.parent / "reader"))
 from builder import Builder  # noqa: E402
+from legend_layouts import legend_layouts  # noqa: E402
 from vocab import COLOURS, LOOKS, MECHANISM, VOCAB, model_name, size_of, standard_of  # noqa: E402
 
 OUT = HERE.parent / "data" / "synth"
@@ -239,7 +240,7 @@ def describe(seed, before=False):
                                               "size": round(rand.uniform(0.2, 0.7), 2), "opacity": round(rand.uniform(0.4, 1), 2), "seed": seed + n}]})
             elif roll < 0.88 and "legend" not in at:          # a product's key is found by its legend, so stays capped
                 used.append({**at, "state": "cap-missing"})
-    kb["keys"] = accents + used
+    kb["keys"] = accents + used + legend_layouts(seed, keys)[1]   # how its legends are printed (legend_layouts.py)
     if not kb["keys"]:                                       # the layout as it is
         del kb["keys"], kb["keysMode"]
     errors = sorted(e.message for e in SCHEMA.iter_errors(kb))

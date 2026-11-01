@@ -19,6 +19,17 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-01, 11:45.** r5e (the class balance) is not promoted: it did not lift the classes it aimed at
+(gameplan history); language moves to pass 2 as planned. **Pass 2 on real photos** (`training/keys/score-references.py`,
+the 15 references' keys): k1 reads 42 % of characters, against 97 % on renders, because every render drew one
+centred legend. Labels now say what the cap shows, and `synth/legend_layouts.py` gives each new board a real
+family's legend layout. Running: **a1** on the 5070 (97 % of keys within half a key by step 3,000;
+`~/seetangent-gpu/a1.log`), then **k2** (sets A+B, honest labels; `/tmp/kb-k2.log`, scored on the references
+when done). **Set C** on the Pro: 1,250 old-look photos, then seeds 212750-217999 with the new legends
+(`/tmp/kb-keys-c.log`, into `/Volumes/SSD/seetangent/keys-c`, ~13:45). Set B is on the 5070. Next: a1 end to
+end (`training/keys/score-keys.py --find true corners ideal a1`, run from `/Volumes/SSD/seetangent/pass2-copy`,
+which has straighten.py), then k3 on A+B+C, judged on the references.
+
 **2026-11-01, 11:20.** k1 is done (main legend 0.97 through true corners, 0.73 through pass 1's corner
 error). The aligner (`training/keys/aligner.py`) fixes the crops: with true centres as marks, 0.966. Queued on
 the 5070: r5e-m11 (r5d's recipe with `--balance standard/language,build`; scored on gold when it ends, ~12:00),

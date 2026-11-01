@@ -14,9 +14,17 @@ import numpy as np
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location("straighten", HERE.parent / "synth" / "straighten.py")
-straighten = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(straighten)
+
+
+def _synth(name):
+    spec = importlib.util.spec_from_file_location(name, HERE.parent / "synth" / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+straighten = _synth("straighten")
+legend_layouts = _synth("legend_layouts")
 
 LEGENDS = ("main", "shift", "altgr")
 LONG_SIDE = 1536                                              # the straightened board's long side, px (second-pass.md)
@@ -25,7 +33,13 @@ SEEN = 0.5                                                    # keys less visibl
 
 
 def legend_of(key, which):
-    return (key["legend"] or {}).get(which) or ""
+    """The legend `which` as the cap shows it: "" where the key's layout does not print it (the default
+    layout, centre, prints the main legend alone; sets A and B were drawn so throughout) or it is worn off
+    (worn "all": every legend, "main": that one)."""
+    legend = key["legend"] or {}
+    if legend.get("worn") == "all" or (legend.get("worn") == "main" and which == "main"):
+        return ""
+    return (legend.get(which) or "") if legend_layouts.drawn(legend.get("layout"), which) else ""
 
 
 def key_boxes(row, board, photo_size, long_side=LONG_SIDE):

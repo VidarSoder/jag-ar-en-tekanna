@@ -33,6 +33,7 @@ training/
 ├── synth/             the synthetic photos
 │   ├── describe.py    seeded keyboard/1 descriptions (layout, language, colourway, case, profile, build, wear)
 │   │                  built to static GLBs (case, switches, caps) with the reader's labels and the case top's corners
+│   ├── legend_layouts.py how a board prints its legends (centred, top left, Apple, plain): a layout per key
 │   ├── render.html    the page headless Chrome draws in; scene.js: desk or background photo, room light, a hard
 │   │                  light and its shadow, things on the desk, a phone-like camera; the exact mask; corners projected
 │   ├── make-synth.mjs drives Chrome over the built boards: photos/, masks/, scenes.jsonl

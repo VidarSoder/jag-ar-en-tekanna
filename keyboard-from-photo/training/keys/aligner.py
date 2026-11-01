@@ -161,6 +161,8 @@ def fit(marks, centres_u, px_per_mm, tolerance=0.3):
             if both > best[0]:
                 best = (both, g)
     g = best[1]
+    if g is None:                                             # no placing laid six keys on marks
+        return None, 0.0
     _, d = _nearest(_apply(g, u), marks)
     shift = np.eye(3)
     shift[:2, 2] = -low                                       # back to the layout's own u

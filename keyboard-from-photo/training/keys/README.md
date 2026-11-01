@@ -18,11 +18,23 @@ Straightening is done when crops are cut, not when photos are drawn: a share of 
 corners moved the way the first pass misplaces them (`synth/straighten.py`), so a crop can sit off its
 cap as it will on a real photo. Every 20th board (by seed) is held out and scored.
 
+A key's legend label is what its cap shows (`keycrops.legend_of`): a layout that prints the main legend
+alone (the builder's default, centre) shows no shifted sign, and a worn legend shows nothing. Sets A and B
+were drawn with every legend centred; from set C's seed 212750 each board prints its legends in one of the
+families real boards come in (`synth/legend_layouts.py`).
+
+**On real photos** (`score-references.py`: the 15 reference boards, every key read by eye and fitted to its
+photo by hand, cut where the fit puts it): k1 reads 42 % of main legends that are one character (letters
+with one legend 55 %, keys with two legends 16 %), against 97 % on renders. The crops sit on their caps; the
+renders' legends were the gap (one large centred legend in one font on every key).
+
 Needs `synth/straighten.py`, which comes with the look-v2 branch (`claude/wizardly-knuth-fdf4a3`).
 
     python3 keyboard-from-photo/training/keys/make-vocab.py <set folder>      # vocab.json, append only
-    keyboard-from-photo/training/keys/train-on-gpu.sh train-keys.py k1 --keys keyboard-from-photo/training/data/keys-a --amp
+    keyboard-from-photo/training/keys/train-on-gpu.sh train-keys.py k1 --keys keyboard-from-photo/training/data/keys-a [more sets] --amp
     keyboard-from-photo/training/keys/train-on-gpu.sh train-aligner.py a1 --keys keyboard-from-photo/training/data/keys-a --amp
+    python keyboard-from-photo/training/keys/score-keys.py --keys <set folder> --reader k1 --find true corners ideal a1
+    python keyboard-from-photo/training/keys/score-references.py --reader k1 [--sheet <out.jpg>]
 
 | file | what |
 |---|---|
@@ -34,3 +46,5 @@ Needs `synth/straighten.py`, which comes with the look-v2 branch (`claude/wizard
 | `keynet.py` | the network: a timm backbone (RepViT-M0.9 by default), one head per question |
 | `train-keys.py` | training, scored on held-out boards; runs go to `training/runs/<name>/` |
 | `train-on-gpu.sh` | either trainer on the RTX 5070 |
+| `score-keys.py` | pass 2 end to end on a set's held-out photos, by how keys are found (true corners, misplaced ones, the fit on ideal marks, an aligner run) |
+| `score-references.py` | the key reader on the reference boards' real photos, keys where their hand fit puts them |

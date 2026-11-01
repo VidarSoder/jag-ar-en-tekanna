@@ -31,7 +31,8 @@ PAD = (LONG_SIDE, 768)                                        # every straighten
 
 def board_view(photo, row, board, rng, misplaced, wide=0.1):
     """The board straightened through (maybe misplaced) corners and padded to PAD; each visible key's
-    cap-top centre in it (px); the case top's rect and px per mm in it."""
+    cap-top centre in it (px); the case top's rect and px per mm in it; the homography used (photo px ->
+    board px)."""
     w, h = photo.size
     corners = np.asarray(row["corners"], float) * [w, h]
     size, rect = straighten.target(board["sizeMm"], LONG_SIDE)
@@ -47,7 +48,7 @@ def board_view(photo, row, board, rng, misplaced, wide=0.1):
     seen = {k["i"]: k for k in row["keys"] if k["seen"] >= SEEN}
     centres = {i: straighten.apply(hu, np.asarray(k["top"], float) * [w, h]).mean(0) for i, k in seen.items()}
     px_per_mm = (rect[1][0] - rect[0][0]) / board["sizeMm"][0]
-    return canvas, centres, rect, px_per_mm
+    return canvas, centres, rect, px_per_mm, hu
 
 
 class Boards(Dataset):
@@ -64,7 +65,7 @@ class Boards(Dataset):
         board = json.loads((self.folder / "boards" / f"{row['seed']}.json").read_text())
         if self.train and rng.random() < 0.3:
             photo = photo.filter(ImageFilter.GaussianBlur(rng.uniform(0.3, 2.0)))
-        canvas, centres, rect, px_per_mm = board_view(photo, row, board, rng, 0.7 if self.train else 0.8)
+        canvas, centres, rect, px_per_mm, _ = board_view(photo, row, board, rng, 0.7 if self.train else 0.8)
         x = torch.from_numpy(np.asarray(canvas, np.float32) / 255).permute(2, 0, 1)
         if self.train:
             x = (x * rng.uniform(0.8, 1.2) + rng.uniform(-0.08, 0.08)).clamp(0, 1)
@@ -84,7 +85,7 @@ def score_held(net, data, device):
         row = data.rows[i]
         board = json.loads((data.folder / "boards" / f"{row['seed']}.json").read_text())
         size = Image.open(data.folder / "photos" / f"{row['id']}.jpg").size           # the same draw as data[i] made
-        _, centres, rect, px_per_mm = board_view(Image.new("RGB", size), row, board, np.random.default_rng([i]), 0.8)
+        _, centres, rect, px_per_mm, _ = board_view(Image.new("RGB", size), row, board, np.random.default_rng([i]), 0.8)
         keys = [k for k in board["keys"] if k["index"] in centres]
         u = [[k["u"][0] + k["u"][2] / 2, k["u"][1] + k["u"][3] / 2] for k in keys]
         g, share = fit(marks, u, px_per_mm)

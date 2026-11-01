@@ -1,9 +1,9 @@
-"""Train the key reader (keynet.py) on a pass-2 set (photos/, boards/, scenes.jsonl, made by
+"""Train the key reader (keynet.py) on pass-2 sets (each photos/, boards/, scenes.jsonl, made by
 describe.py --variety keys and make-many.sh PURPOSE=keys): each photo straightened, some of its keys cut
 out (keycrops.py), every key labelled by the builder. Scored as it goes on held-out boards, straightened
 through misplaced corners as often as in training (a fixed draw, so scores compare).
 
-    python keyboard-from-photo/training/keys/train-keys.py --name k1 --keys <set folder> [--steps 20000]
+    python keyboard-from-photo/training/keys/train-keys.py --name k1 --keys <set folder> [<set folder> ...] [--steps 20000]
 
 Writes training/runs/<name>/ as the reader does: model.pt (best score), model-last.pt, metrics.json,
 checkpoint.pt (for --resume).
@@ -41,7 +41,7 @@ def labels(key):
     whole = key["state"] == "complete"
     legends = [LEGEND.get(legend_of(key, k), LEGEND["?"]) if whole else -1 for k in LEGENDS]
     classes = [VOCAB["state"].index(key["state"]), VOCAB["kind"].index(key["kind"]), int(key["pressed"]),
-               int(bool((key["legend"] or {}).get("worn"))) if whole and legend_of(key, "main") else -1]
+               int(bool((key["legend"] or {}).get("worn"))) if whole and (key["legend"] or {}).get("main") else -1]
     marks = [float(m in key["marks"]) for m in VOCAB["marks"]]
     colours = [*(rgb(key["cap"]) if whole and key["cap"] else [0] * 3), *(rgb(key["legendColour"]) if whole and legend_of(key, "main") and key["legendColour"] else [0] * 3)]
     weights = [float(whole), float(whole and bool(key["cap"])), float(whole and bool(legend_of(key, "main")) and bool(key["legendColour"]))]
@@ -49,8 +49,8 @@ def labels(key):
 
 
 class Photos(Dataset):
-    def __init__(self, rows, folder, train, keys):
-        self.rows, self.folder, self.train, self.keys = rows, folder, train, keys
+    def __init__(self, rows, train, keys):
+        self.rows, self.train, self.keys = rows, train, keys      # each row with its set's folder ("folder")
 
     def __len__(self):
         return len(self.rows)
@@ -58,8 +58,9 @@ class Photos(Dataset):
     def __getitem__(self, i):
         row = self.rows[i]
         rng = np.random.default_rng([torch.initial_seed() % 2**32, i] if self.train else [i])   # seeded per worker, step and photo
-        photo = Image.open(self.folder / "photos" / f"{row['id']}.jpg").convert("RGB")
-        board = json.loads((self.folder / "boards" / f"{row['seed']}.json").read_text())
+        folder = row["folder"]
+        photo = Image.open(folder / "photos" / f"{row['id']}.jpg").convert("RGB")
+        board = json.loads((folder / "boards" / f"{row['seed']}.json").read_text())
         if self.train and rng.random() < 0.3:
             photo = photo.filter(ImageFilter.GaussianBlur(rng.uniform(0.3, 1.5)))
         cut = crops(photo, row, board, rng, jitter=0.12 if self.train else 0.0, keys=self.keys if self.train else None, crop=CROP)
@@ -118,7 +119,7 @@ def score_held(net, loader, device):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
-    ap.add_argument("--keys", required=True, help="the pass-2 set: photos/, boards/, scenes.jsonl")
+    ap.add_argument("--keys", required=True, nargs="+", help="the pass-2 sets: each photos/, boards/, scenes.jsonl")
     ap.add_argument("--backbone", default="repvit_m0_9", help="repvit_m0_9 or repvit_m1_1")
     ap.add_argument("--steps", type=int, default=20000)
     ap.add_argument("--batch", type=int, default=8, help="photos a step")
@@ -136,15 +137,17 @@ def main():
     random.seed(a.seed)
     np.random.seed(a.seed)
     device = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
-    folder = Path(a.keys)
-    rows = [json.loads(line) for line in (folder / "scenes.jsonl").read_text().splitlines() if line.strip()]
-    rows = [r for r in rows if (folder / "photos" / f"{r['id']}.jpg").exists() and r.get("corners") and r.get("keys")]
-    train = [r for r in rows if r["seed"] % HELD_OUT]
-    held = [r for r in rows if not r["seed"] % HELD_OUT][:a.held]
+    train, held_by_set = [], []
+    for folder in map(Path, a.keys):
+        rows = [{**json.loads(line), "folder": folder} for line in (folder / "scenes.jsonl").read_text().splitlines() if line.strip()]
+        rows = [r for r in rows if (folder / "photos" / f"{r['id']}.jpg").exists() and r.get("corners") and r.get("keys")]
+        train += [r for r in rows if r["seed"] % HELD_OUT]
+        held_by_set.append([r for r in rows if not r["seed"] % HELD_OUT])
+    held = [r for group in zip(*held_by_set) for r in group][:a.held]   # the sets in turn (a set's own look is scored too)
     print(f"{len(train)} training photos, {len(held)} held out; device {device}", flush=True)
-    loader = DataLoader(Photos(train, folder, True, a.per_photo), batch_size=a.batch, shuffle=True, num_workers=a.workers,
+    loader = DataLoader(Photos(train, True, a.per_photo), batch_size=a.batch, shuffle=True, num_workers=a.workers,
                         drop_last=True, persistent_workers=a.workers > 0, collate_fn=joined)
-    held_loader = DataLoader(Photos(held, folder, False, None), batch_size=2, num_workers=a.workers, collate_fn=joined)
+    held_loader = DataLoader(Photos(held, False, None), batch_size=2, num_workers=a.workers, collate_fn=joined)
     net = KeyNet(a.backbone).to(device)
     opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 500) * 0.5 * (1 + math.cos(math.pi * min(s, a.steps) / a.steps)))
