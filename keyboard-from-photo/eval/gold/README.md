@@ -32,9 +32,10 @@ Boards with no openly licensed photo are scored on photos we found elsewhere (a 
 review's page), which we may use for our own testing but not publish. They are the `private` set:
 
 - The photo, its teacher mask and its mask live outside git, in
-  `/Volumes/SSD/keyboard-from-photo/gold-private/{photos,teacher,masks}`, reached through the
-  git-ignored link `eval/gold/private` (make it in a new checkout:
-  `ln -s /Volumes/SSD/keyboard-from-photo/gold-private keyboard-from-photo/eval/gold/private`).
+  `/Users/vidar/personal/jag-ar-en-tekanna-private/keyboard-gold/{photos,teacher,masks}` (the
+  internal disk: the external SSD comes and goes), reached through the git-ignored link
+  `eval/gold/private` (make it in a new checkout:
+  `ln -s /Users/vidar/personal/jag-ar-en-tekanna-private/keyboard-gold keyboard-from-photo/eval/gold/private`).
   The entry's `photo` is `private/photos/<id>.jpg`; its `source` is the page it came from, and it
   has `fetched` (the date) instead of `license` and `credit`.
 - Committed: the entry, the answers (our reading), the teacher's suggested corners, and the 3D
