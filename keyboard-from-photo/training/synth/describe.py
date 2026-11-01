@@ -117,24 +117,14 @@ NAMED_SHARE = 0.35
 GENERIC = {"100": "fullsize", "tkl": "tkl", "75": "75", "65": "65", "60": "60"}   # a size -> its generic layout's name
 
 
-def named_labels(ref, look, size):
-    """The layout, standard and size a reading names, as the gold answers name them: a named board on a
-    product layout whose size has a generic layout is that generic layout (ANSI, or ISO for the product's
-    ISO version; the board itself is the model label); one with no generic match keeps its product
-    layout, still ANSI or ISO when the product is sold as both (a 96 %, a full-size with extra keys),
-    else its product's standard (gold calls a C64 or a Kinesis "none"). Its size is the catalogue's
-    where the vocab has it. Before 2026-10-31 these boards were labelled 'other' and 'none', so a reader
-    trained with many of them read every full-size board as a product with no size and no standard."""
-    if not (look and ref.startswith("catalog:")):
-        return ref, standard_of(ref), size
-    if look["layout"].get("isoRef"):                         # sold as ANSI and ISO: a modern board of either, whatever its size
-        std = "iso" if ref == look["layout"]["isoRef"] else "ansi"
-    elif look["form"]["size"] in GENERIC:                    # a row-staggered board of a common size, sold as ANSI
-        std = "ansi"
-    else:                                                    # an odd layout (gold calls a C64 or a Kinesis "none")
-        std = standard_of(ref)
-    size = look["form"]["size"] if look["form"]["size"] in VOCAB["size"] else size
-    generic = f"qmk:{GENERIC[look['form']['size']]}_{std}" if look["form"]["size"] in GENERIC and std != "none" else None
+def named_labels(ref):
+    """The layout, standard and size a reading names, as the gold answers name them: a board on a product
+    layout whose size has a generic layout is that generic layout (the board itself is the model label),
+    else its product layout; its standard and size are the product's form (vocab.json refForm: ANSI or
+    ISO as the product is sold, at any size). Until 2026-11-01 every product was standard "none" and
+    nearly every one size "other", so a reader trained on them read many ordinary boards that way."""
+    std, size = standard_of(ref), size_of(ref)
+    generic = f"qmk:{GENERIC[size]}_{std}" if ref.startswith("catalog:") and size in GENERIC and std != "none" else None
     return (generic if generic in VOCAB["ref"] else ref), std, size
 
 
@@ -154,8 +144,9 @@ def bezel(rand, floating):
     return {"left": round(side, 1), "right": round(side, 1), "top": round(max(0.5, back), 1), "bottom": round(side + rand.uniform(-1, 4), 1)}
 
 
-def describe(seed):
-    """A seeded keyboard/1 description and its labels."""
+def describe(seed, before=False):
+    """A seeded keyboard/1 description and its labels. before: a product drawn as before 2026-11-01
+    (standard "none", so US legends on an ISO product), to label the photos made then again."""
     rand = random.Random(seed)
     refs = VOCAB["ref"]
     standard_refs = [r for r in refs if r.startswith("qmk:") and r != "qmk:split_3x5_2"]
@@ -163,8 +154,8 @@ def describe(seed):
     named, look = rand.choice(NAMED) if rand.random() < NAMED_SHARE else ("none", None)
     if look:                                                  # a named board: its layout, sometimes its ISO version
         ref = look["layout"]["isoRef"] if look["layout"].get("isoRef") in refs and rand.random() < 0.4 else look["layout"]["ref"]
-    std = standard_of(ref)
     product = ref in PRODUCTS
+    std = "none" if before and product else standard_of(ref)
     if std == "iso":
         lang = rand.choices(["en-GB", "sv-SE", "nb-NO", "da-DK", "de-DE"], [2, 4, 1, 1, 2])[0]
     elif std == "ansi":
@@ -254,7 +245,7 @@ def describe(seed):
     errors = sorted(e.message for e in SCHEMA.iter_errors(kb))
     if errors:
         raise ValueError(f"seed {seed}: not keyboard/1: {errors[:3]}")
-    said_ref, said_std, said_size = named_labels(ref, look, kb["form"]["size"])
+    said_ref, said_std, said_size = named_labels(ref)
     labels = {"ref": VOCAB["ref"].index(said_ref), "language": VOCAB["language"].index(lang), "standard": VOCAB["standard"].index(said_std),
               "size": VOCAB["size"].index(said_size),
               "profile": VOCAB["profile"].index(PROFILE_SAID.get(profile, profile)), "model": VOCAB["model"].index(named),
