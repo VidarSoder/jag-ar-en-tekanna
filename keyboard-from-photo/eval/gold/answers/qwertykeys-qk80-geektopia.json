@@ -1,0 +1,28 @@
+{
+  "id": "qwertykeys-qk80-geektopia",
+  "corners": [
+    [0.0864, 0.1742],
+    [0.9636, 0.1691],
+    [0.9882, 0.7284],
+    [0.0684, 0.7378]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": null,
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#34343e",
+      "alphaCap": "#62659c",
+      "alphaLegend": "#e4e4ee",
+      "modifierCap": "#62659c",
+      "accentCap": "#d9606a"
+    }
+  },
+  "notes": "Qwertykeys QK80 x Eneba edition, the original QK80 (Mk1), not the QK80 Mk2: it has the full nine-key nav cluster (three icon caps in the F-row line, then two rows of three) and its colour LCD sits in a small blue module right of the Up arrow, where the Mk2 has only two nav rows with its LCD and dot-matrix LED panel in place of the third (catalog:qwertykeys-qk80-mk2, measured from Qwertykeys' own photo). So catalog:qwertykeys-qk80-mk2 is not this board; its keys are the standard 87-key TKL ANSI, key for key (qmk:tkl_ansi): Esc, F1-F12 in groups of four, number row with a 2 u Backspace, 1.5 u Tab and \\, 1.75 u Caps Lock, 2.25 u Enter, 2.25 u left and 2.75 u right Shift, 1.25 u Ctrl/Game/Alt, 6.25 u space, 1.25 u Alt/Fn/Op/Ctrl, inverted-T arrows. Three lock lights labelled Caps, Scr, Win between Esc and F1. Legends US, light grey at the upper left; Esc, Backspace, Caps Lock, both Shifts and the nav caps carry Eneba artwork or icons instead of words. Profile null: translucent periwinkle caps with purple skirts, rounded tops, profile not tellable from above. Build mx-plate-pcb from the look (tall caps over a plate in a framed aluminium case; the QK80 is a hot-swap MX kit). Case: a dark charcoal top case (reads blue-purple under the caps' glow) over a lighter grey bottom case seen as a band on the front. accentCap is the red space bar (the OP cap is peach, not counted). Seen from nearly straight above, a little in front: the front corners are on the top face's front edge (where the dark front side starts, 788-798 px), the sides and back from lines fitted to the mask's outline.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude); corners from lines fitted to the checked mask's sides and back, the front edge from brightness profiles across it at three columns"
+}
