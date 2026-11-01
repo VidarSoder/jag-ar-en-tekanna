@@ -15,7 +15,7 @@
 //   node mug-from-photo/training/synth/make-synth.mjs [--count 2000] [--start 0] [--step 1] [--size 384] [--handles-only] [--out <dir>]
 
 import { execFileSync, spawn } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -47,9 +47,10 @@ const photos = [...listed("real-manifest.json", "real", false), ...listed("backg
 // Serve the part's folder, start Chrome, open the page.
 const port = 8800 + Math.floor(Math.random() * 100);
 const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1", "--directory", PART], { stdio: "ignore" });
+const profile = mkdtempSync(join(tmpdir(), "synth-"));   // Chrome's own profile, removed when the run ends
 const chrome = spawn(process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", ["--headless=new", `--remote-debugging-port=${port + 100}`,
-  `--user-data-dir=${mkdtempSync(join(tmpdir(), "synth-"))}`, "--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "about:blank"], { stdio: "ignore" });
-const stop = () => { chrome.kill(); server.kill(); };
+  `--user-data-dir=${profile}`, "--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "about:blank"], { stdio: "ignore" });
+const stop = () => { chrome.kill("SIGKILL"); server.kill(); rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); };
 process.on("exit", stop);
 
 try {
