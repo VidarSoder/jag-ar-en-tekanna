@@ -19,6 +19,20 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-01, 21:20 (the night's queues).** The personal-things branch is merged (`4ce03c9`; personalise.py from
+seed 220000, so set D's seeds 220000-223999 were drawn before it and keep their labels as rendered). Running:
+**the big teacher** t1-large-dinov3 (ConvNeXt-Large DINOv3, 150,000 steps) on a rented RTX 5090 in Estonia
+(vast 58695527, $0.62/h), step 15,000 at gold mask 0.853 by step 10,000, about 9 h left; the runner
+(`teacher-cloud.sh`, session scratchpad) copies the run to `/Volumes/SSD/seetangent/runs-keyboard/t1-large-dinov3`
+and writes `/Volumes/SSD/seetangent/teacher-heartbeat.log` every 10 minutes, and when done scores gold and deletes
+the machine. This Mac's connections drop in bursts ("Network is unreachable"): the runner retries, and never
+deletes a machine that does not answer. **Set E** (pass 1, 300,000 photos at 512) on the Pro, 63,000 done.
+**This Mac** from 23:00: the 2026-11-01 photos and then the catalogue pictures through every judge (mask teacher,
+BEN2, kind, check-real; BEN2 needs ~7.5 GB, so not while the Mac is in use), then **set F** (pass 2, the first
+boards with personal things, seeds 224000-229999, 12,000 photos at 2048, `/Volumes/SSD/seetangent/keys-f`).
+The 5070 is offline (the owner's friend uses it); its queue (m4 trial, r6, r6s2, then r7 taught by the
+teacher) waits.
+
 **2026-11-01, 11:45.** r5e (the class balance) is not promoted: it did not lift the classes it aimed at
 (gameplan history); language moves to pass 2 as planned. **Pass 2 on real photos** (`training/keys/score-references.py`,
 the 15 references' keys): k1 reads 42 % of characters, against 97 % on renders, because every render drew one
