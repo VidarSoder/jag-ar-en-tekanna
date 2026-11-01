@@ -6567,6 +6567,27 @@
    "private": "No open licence (pokde.net): scored here only, never committed, shown or trained on (README.md, Private photos).",
    "fixes": [],
    "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask checked by eye on zoom crops, all four corners and edges; no fix needed beyond the default cable and hole pass (claude)."
+  },
+  {
+   "id": "varmilo-va69-inet",
+   "photo": "private/photos/varmilo-va69-inet.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "65",
+    "iso",
+    "nordic",
+    "swedish",
+    "varmilo"
+   ],
+   "covers": "Varmilo VA69",
+   "title_sv": "Varmilo VA69 med svenska tangenter",
+   "source": "https://www.inet.se/produkt/6101942/varmilo-va69-special-edition-65-rgb-mx-silver",
+   "image": "https://cdn.inet.se/product/1600x900/6101942_0.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (inet.se): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-02: photo chosen and checked by eye (claude). 2026-11-02: mask checked by eye on zoom crops of every edge and corner, no fix: the teacher's outline lies on the case's edges all round, no cable in the photo (claude)."
   }
  ]
 }
