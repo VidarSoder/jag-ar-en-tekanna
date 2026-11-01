@@ -71,7 +71,7 @@ def gold_keys():
     gold = json.loads(GOLD.read_text())
     keys = set()
     for e in gold["keyboards"] + gold["wide"] + gold.get("private", []):   # the private references are gold too
-        keys |= keys_of(e.get("source", ""))
+        keys |= keys_of(e.get("source", "")) | keys_of(e.get("image", ""))   # the page, and a private entry's image URL
     return keys
 
 
