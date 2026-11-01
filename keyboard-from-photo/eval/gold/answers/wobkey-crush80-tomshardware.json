@@ -1,0 +1,28 @@
+{
+  "id": "wobkey-crush80-tomshardware",
+  "corners": [
+    [0.1, 0.2155],
+    [0.8929, 0.2213],
+    [0.896, 0.7629],
+    [0.0951, 0.7608]
+  ],
+  "reading": {
+    "ref": "catalog:wobkey-crush80",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e2dace",
+      "alphaCap": "#efe6d4",
+      "alphaLegend": "#2e2c2a",
+      "modifierCap": "#c8baa2",
+      "accentCap": "#e2967e"
+    }
+  },
+  "notes": "Wobkey Crush 80 Reboot Pro (the review's board; the heartbeat-line light in the case right of Enter is the Reboot's decoration), warm silver case, a retro cap set in cream, warm grey and salmon. 88 keys, catalog:wobkey-crush80 key for key: a TKL ANSI with F13, the F-row in five groups (Esc; F1-F4; F5-F8; F9-F12; F13) plus Print/Scroll/Pause, each group in its own opening of the top frame; 2 u Backspace, 1.5 u Tab and \\, 1.75 u Caps Lock, 2.25 u Enter, 2.25 u left and 2.75 u right Shift, seven 1.25 u modifiers (Ctrl, Win, Alt, Alt, Fn, Super, Ctrl) round a 6.25 u space bar, inverted-T arrows. US legends in dark grey. Profile cherry: the caps' low, sculpted look from above and the catalog's Cherry-profile spec (the set itself not identified). accentCap is the salmon Esc and Enter; modifierCap the warm grey (also F5-F8, Print-Pause, nav, arrows). Seen straight from above: no side of the case shows, so the corners are where lines fitted to the checked mask's sides and back and front meet (front edge confirmed by brightness profiles at three columns, 820-824 px).",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude); corners from lines fitted to the checked mask's four sides"
+}
