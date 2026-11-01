@@ -39,18 +39,35 @@ problem with a hidden base, not a worse cut-out.
 - Backbone round 2 (`training/backbone-trial.md`): no larger RepViT beats M0.9 by more than two
   seeds of M0.9 differ. M0.9 stays.
 
-**Running overnight (2026-10-31/11-01):** the RTX 5070 trains `printed2-s7` then `printed2-s8`
-(`/Users/vidar/seekopp-night/gpu-round2.sh`): fine-tunes of Koppsax-26 with every printed scene
-(124000-163999), 60,000 steps each, `--data-on-host --max-synth 3000` beside the keyboard part.
-The MacBook Pro renders printed-cup scenes 164000-193999 (`~/seemugg/mug-from-photo/training/data/synth`,
-log `synth-164000.log`); fetch them into `training/data/synth` and append their `scenes.jsonl`
-lines once (as for 144000-163999, fetched 2026-10-31 23:15). The Pro goes back to the keyboard
-part in the morning.
+**The night of 2026-10-31/11-01 (nothing shipped):** the RTX 5070 trained `printed2-s7` and
+`printed2-s8` (`/Users/vidar/seekopp-night/gpu-round2.sh`): fine-tunes of Koppsax-26 with every
+printed scene (124000-163999), 60,000 steps each at lr 0.0002, `--data-on-host --max-synth 3000`,
+seeds 7 and 8, beside the keyboard part. Three averages, scored against Koppsax-26
+(`ship/<name>-vs-v26.txt`; Koppsax-26's own scores are the label `printed-pair-avg`):
 
-**Next:** average printed2-s7 and -s8 (and maybe Koppsax-26) and score the average under the ship
-rule; then Koppkik on RepViT with a tilt confidence and a not-a-cup output (the measured cups,
+| | main | YCB | wide | extra | refused | stops reading |
+|---|---|---|---|---|---|---|
+| Koppsax-26 | 95.1 | 96.7 | 85.8 (23) | 64.5 (18) | 14/29 | - |
+| `p2-avg` (s7 + s8 at 60k) | 94.9 | 96.8 | 79.1 (22) | 63.3 (17) | 19/29 | 4 |
+| `p2-avg4` (s7, s8 at 50k + 60k) | 95.0 | 96.7 | 75.5 (21) | 67.1 (18) | 18/29 | 4 |
+| `p2-soup4` (printed-best, printed-last, s7, s8 at 60k) | 95.0 | 96.7 | 81.2 (22) | 67.8 (18) | 17/29 | 3 |
+
+None passes: each loses `glazed-dark-steam` and `glass-footed-cafe` in the wide set (the dark glaze
+and the glass), and the wide set falls 4-10 points. What a second round on printed cups does buy:
+3-5 more non-cups turned away, a better measured fit (base/rim 0.074-0.103 against 0.115) and
+three or four extra photos newly read. So more of the same scenes tips the model towards printed
+cups and away from the wide set's odd ones (glass, dark glaze, facets). A next round should mix
+in more of the older varied scenes (a lower `--recent-share`) instead of more printed ones, or
+take the not-a-cup gain from Koppkik instead.
+
+The MacBook Pro rendered printed-cup scenes 164000-193999. Its disk filled at 172329 (460 GB, of
+which the mug part is 11 GB); `/Users/vidar/seekopp-night/pro-drain.sh` now moves each new scene
+to the M3's SSD as it is made. All are in `training/data/synth` with their `scenes.jsonl` lines
+appended once. The Pro is the keyboard part's again from 2026-11-01 06:40.
+
+**Next:** Koppkik on RepViT with a tilt confidence and a not-a-cup output (the measured cups,
 the from-above calls and the 12 non-cups that pass are where the app loses most); the fit with a
-hidden base (IMG_8052).
+hidden base (IMG_8052); a cut-out round that keeps the wide set (see the table above).
 
 ## Start here (2026-10-31, morning)
 
