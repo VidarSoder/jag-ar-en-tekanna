@@ -1,0 +1,641 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01 (a private gold photo: gamesradar.com's GMMK 3 review): a Glorious GMMK 3, 75 % (80 keys, ANSI, US legends), straight from above on light wood, in its white aluminium case. It wears an aftermarket gradient set (sculpted caps in four shades, read by eye: navy on the left, then a mid blue, a sky blue and a pale aqua over most of the right half), dark grey legends in a plain sans: letters large at the upper left, the number and punctuation keys with their shifted sign above the plain one at the left, F1-F12 small at the upper left, lower-case modifier names (tab, caps lock, shift, ctrl, alt, fn, enter at the left; backspace, delete, pgup, pgdn, end centred), the Windows mark, arrow chevrons; the Glorious mark on Esc (style logo: not drawn, since a private board's model takes nothing from its photo). Measured: Esc, then F1-F4 at 1.25 u, F5-F8 at 5.5 u, F9-F12 at 9.75 u, the number row 0.25 u below; the right column (delete, pgup, pgdn, end) at 15 u flush with the main block; bottom row ctrl, win, alt 1.25 u, a 6.25 u space bar, alt and fn 1.25 u, then a 0.5 u strip of case before the arrows, which sit in their own pocket at 13 u. Right of F12: a brushed metal badge plate with a dark slot (features.controls 'other': the builder does not draw it) and the knurled aluminium knob (features.controls knob, drawn). Homing bars on F and J.",
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   1.25,
+   0
+  ],
+  "f5": [
+   5.5,
+   0
+  ],
+  "f9": [
+   9.75,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "col": [
+   15,
+   0
+  ],
+  "arrows": [
+   13,
+   0
+  ]
+ },
+ "guess": [
+  82.75,
+  45,
+  50
+ ],
+ "perspective": true,
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Fn:1.25"
+  ],
+  [
+   "col",
+   1.25,
+   "Delete:1"
+  ],
+  [
+   "col",
+   2.25,
+   "Page Up:1"
+  ],
+  [
+   "col",
+   3.25,
+   "Page Down:1"
+  ],
+  [
+   "col",
+   4.25,
+   "End:1"
+  ],
+  [
+   "arrows",
+   4.25,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "nordic"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "nordic"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "nordic"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "nordic"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "nordic"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "nordic"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "nordic"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "nordic"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "nordic"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "nordic"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "nordic"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "nordic"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "nordic"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "nordic"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "nordic"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "nordic"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "nordic"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "nordic"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "nordic"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "nordic"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "nordic"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "left"
+  },
+  "W": {
+   "main": "W",
+   "style": "left"
+  },
+  "E": {
+   "main": "E",
+   "style": "left"
+  },
+  "R": {
+   "main": "R",
+   "style": "left"
+  },
+  "T": {
+   "main": "T",
+   "style": "left"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "left"
+  },
+  "U": {
+   "main": "U",
+   "style": "left"
+  },
+  "I": {
+   "main": "I",
+   "style": "left"
+  },
+  "O": {
+   "main": "O",
+   "style": "left"
+  },
+  "P": {
+   "main": "P",
+   "style": "left"
+  },
+  "A": {
+   "main": "A",
+   "style": "left"
+  },
+  "S": {
+   "main": "S",
+   "style": "left"
+  },
+  "D": {
+   "main": "D",
+   "style": "left"
+  },
+  "F": {
+   "main": "F",
+   "style": "left"
+  },
+  "G": {
+   "main": "G",
+   "style": "left"
+  },
+  "H": {
+   "main": "H",
+   "style": "left"
+  },
+  "J": {
+   "main": "J",
+   "style": "left"
+  },
+  "K": {
+   "main": "K",
+   "style": "left"
+  },
+  "L": {
+   "main": "L",
+   "style": "left"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "left"
+  },
+  "X": {
+   "main": "X",
+   "style": "left"
+  },
+  "C": {
+   "main": "C",
+   "style": "left"
+  },
+  "V": {
+   "main": "V",
+   "style": "left"
+  },
+  "B": {
+   "main": "B",
+   "style": "left"
+  },
+  "N": {
+   "main": "N",
+   "style": "left"
+  },
+  "M": {
+   "main": "M",
+   "style": "left"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "left-top"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "left-top"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "left-top"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "left-top"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "left-top"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "left-top"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "left-top"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "left-top"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "left-top"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "left-top"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "left-top"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "left-top"
+  },
+  "Esc": {
+   "main": "Glorious",
+   "style": "logo"
+  },
+  "Tab": {
+   "main": "tab",
+   "style": "left-small"
+  },
+  "Caps Lock": {
+   "main": "caps lock",
+   "style": "left-small"
+  },
+  "Shift": {
+   "main": "shift",
+   "style": "left-small"
+  },
+  "Right Shift": {
+   "main": "shift",
+   "style": "left-small"
+  },
+  "Enter": {
+   "main": "enter",
+   "style": "left-small"
+  },
+  "Ctrl": {
+   "main": "ctrl",
+   "style": "left-small"
+  },
+  "Alt": {
+   "main": "alt",
+   "style": "left-small"
+  },
+  "Right Alt": {
+   "main": "alt",
+   "style": "left-small"
+  },
+  "Fn": {
+   "main": "fn",
+   "style": "left-small"
+  },
+  "Backspace": {
+   "main": "backspace",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "delete",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "pgup",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "pgdn",
+   "style": "small"
+  },
+  "End": {
+   "main": "end",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "left"
+  },
+  "Up": {
+   "main": "˄",
+   "style": "left"
+  },
+  "Left": {
+   "main": "‹",
+   "style": "left"
+  },
+  "Down": {
+   "main": "˅",
+   "style": "left"
+  },
+  "Right": {
+   "main": "›",
+   "style": "left"
+  }
+ },
+ "worn": {},
+ "legendColour": "#1d1f24",
+ "describe": {
+  "name": "Glorious GMMK 3 75 %, white, gradient blue aftermarket caps",
+  "features": {
+   "controls": [
+    {
+     "kind": "knob",
+     "x": 15.54,
+     "y": 0.5,
+     "diameterMm": 22.0,
+     "label": "rotary knob (volume), knurled aluminium",
+     "colour": "#c4c6c8"
+    },
+    {
+     "kind": "other",
+     "x": 14.35,
+     "y": 0.14,
+     "w": 0.76,
+     "h": 1.48,
+     "label": "brushed metal badge plate with a dark slot, left of the knob (not drawn by the builder)",
+     "colour": "#b9bbbd"
+    }
+   ]
+  },
+  "colours": {
+   "case": "#e8e8e6",
+   "cap": "#8ccad3",
+   "legend": "#1d1f24",
+   "keys": {
+    "Esc": "#173f7a",
+    "F1": "#173f7a",
+    "F2": "#173f7a",
+    "F3": "#173f7a",
+    "`": "#173f7a",
+    "1": "#173f7a",
+    "2": "#173f7a",
+    "3": "#173f7a",
+    "Tab": "#173f7a",
+    "Q": "#173f7a",
+    "W": "#173f7a",
+    "Caps Lock": "#173f7a",
+    "A": "#173f7a",
+    "Shift": "#173f7a",
+    "Ctrl": "#173f7a",
+    "F4": "#1866b8",
+    "4": "#1866b8",
+    "5": "#1866b8",
+    "E": "#1866b8",
+    "R": "#1866b8",
+    "S": "#1866b8",
+    "D": "#1866b8",
+    "Z": "#1866b8",
+    "X": "#1866b8",
+    "Win": "#1866b8",
+    "Alt": "#1866b8",
+    "F5": "#3d95ca",
+    "F6": "#3d95ca",
+    "6": "#3d95ca",
+    "7": "#3d95ca",
+    "T": "#3d95ca",
+    "Y": "#3d95ca",
+    "F": "#3d95ca",
+    "G": "#3d95ca",
+    "C": "#3d95ca",
+    "V": "#3d95ca"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json glorious-gmmk-3: Glorious Fox HE (Hall effect) or 3/5-pin MX mechanical switches; which this review unit has is not seen. The MX build is the nearest the builder draws."
+   }
+  },
+  "frontHeightMm": 22.0,
+  "backHeightMm": 34.0,
+  "cornerRadiusMm": 6.0,
+  "keySinkMm": 3.0,
+  "cornersInCamera": true,
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "top-left"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "recessed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 6.0
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Aftermarket caps, sculpted (rows tilt) with a cylindrical look; their height cannot be read from straight above. Cherry assumed; the builder draws OEM-like rows."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "Four shades read by eye per key (layout.json describe.colours.keys), sampled on the photo's cap tops and set a step darker (navy) or lighter (aqua) for the photo's light."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US ANSI signs, lower-case English modifier names, the Windows mark."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The fitted key grid plus the border read by eye (describe.bezelMm): the top face's corners read on zoom crops (answers) taken to u through the key fit: 0.5 u left, 0.55 u right, 0.65 u behind the F-row, 0.73 u in front of the bottom row. catalog/boards.json glorious-gmmk-3 gives 338 x 152 mm for the 75 % (the GMMK 3 PRO HE guide; the family shares sizes): about 13 mm wider and 7 mm deeper than this top face measures; with that size the border would be 0.87 u a side, where the photo shows 0.5 u. Kept as a doubt (the catalog may count the lower case, or the plastic GMMK 3 differs)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.25,
+    "by": "claude",
+    "note": "catalog/boards.json glorious-gmmk-3: 44.5 mm high for the 75 % (whether with caps not stated; taken as with them, about 10 mm of cap over the rim at the back): back 34 mm, front 22 mm assumed. Not visible from above. From the photo (13 degrees off vertical) only a band of about 9 px shows below the top face's front edge, where the 22 mm front face renders about 18 px deeper: the front may be lower than assumed or the lower case may tuck in (not seen); kept at the assumed heights rather than fitting the band, and the builder draws only a straight wedge."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The white rim stands round the dark plate; the caps' lower edges sit a little below it (by eye)."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "catalog/boards.json glorious-gmmk-3: Hall-effect or MX switches (not seen)."
+   },
+   "/features/controls": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The knob's and the badge plate's boxes read on the photo and taken to u through the key fit (centre, size); knob diameter from its base circle (about 94 px, 1.15 u); its centre at the right column (15.5 u), as the catalog layout catalog:glorious-gmmk-3-pro-75 also has it."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "No decals: a private board's model takes nothing from its photo. The Glorious mark on Esc and the badge's print are left out."
+   }
+  },
+  "bezelMm": {
+   "left": 10.8,
+   "top": 12.3,
+   "right": 9.4,
+   "bottom": 13.4
+  }
+ },
+ "fitAxes": {
+  "esc": "",
+  "f1": "y"
+ }
+}
