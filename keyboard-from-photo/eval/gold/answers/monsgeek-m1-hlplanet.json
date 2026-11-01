@@ -1,0 +1,40 @@
+{
+  "id": "monsgeek-m1-hlplanet",
+  "corners": [
+    [
+      0.1823,
+      0.3391
+    ],
+    [
+      0.9026,
+      0.3305
+    ],
+    [
+      0.9266,
+      0.7852
+    ],
+    [
+      0.1714,
+      0.7867
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:monsgeek-m1",
+    "language": null,
+    "standard": "ansi",
+    "size": "75",
+    "profile": null,
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1e1f20",
+      "alphaCap": "#4f524f",
+      "alphaLegend": "#4f524f",
+      "modifierCap": "#4f524f",
+      "accentCap": null
+    }
+  },
+  "notes": "MonsGeek M1 V5 TMR (the source, hlplanet.com's 'Monsgeek M1 V5 TMR Review', names this version; not the original wired M1 that catalog/boards.json monsgeek-m1 describes, whose layout it shares and which is the nearest ref). Compact 75 % ANSI, 82 keys counted and a black knob at the top right: Esc and F1-F12 in groups of four, then Del; number row with a 2 u Backspace; 1.5 u Tab and backslash; 1.75 u Caps and a 2.25 u Enter; 2.25 u left Shift and 1.75 u right Shift; bottom row 1.25/1.25/1.25, a 6.25 u space bar and three 1 u keys; a right column of four keys under the knob and the arrows in a pocket below Up, all about 0.25 u apart from the main block. Black aluminium case with a rim round the keys (framed). The caps are one gradient set, light grey at the top right to near black at the bottom left, with no separate modifier or accent colour (modifierCap is the alphas' middle shade); their tops are blank. Language null: the legends are side-printed (the source says so) and are not readable on the front faces in this photo; nothing is printed on the tops, so the legend colour is set to the cap colour. Profile null: tall sculpted caps, Cherry- or OEM-like, not tellable from above. MX build from the product (hot-swap magnetic TMR switches, MX stems), not seen. Seen from nearly straight above, a little from the front: the front corners are on the top edge of the front side, which shows as a thin band below.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude); corners read on 3x crops of each corner where the straight edges of the top face meet"
+}
