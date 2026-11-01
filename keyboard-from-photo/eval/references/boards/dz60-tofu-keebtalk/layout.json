@@ -1,0 +1,476 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01 (a private gold photo: no open licence, scored here only): a DZ60 PCB build in a silver KBDfans Tofu 60 % aluminium case, seen from the front and above on a black desk mat (the coiled cable behind it is not part of the board). 60 %, 61 keys, ANSI, US legends: Esc in the first slot of the number row (no grave key), a 2 u Backspace; Tab 1.5, backslash 1.5; Caps Lock 1.75, a 2.25 u Enter; Shift 2.25, a 2.75 u right Shift; Ctrl, Windows, Alt at 1.25, a 6.25 u space bar, Alt, Windows, Menu, Ctrl at 1.25. A two-tone dye-sub style set: light grey-white alphas, number row and punctuation with black legends (letters at the upper left, drawn centred; shifted sign above the unshifted one at the left, drawn 'stack'), mid-grey modifiers with black legends (an outlined up-arrow before Shift, a back-arrow on Backspace, the Tab arrows stacked round the word, the Windows mark, a menu icon), yellow accents on Esc, Enter and the blank space bar. The backslash key is in the alpha colour. Fitted by the outline's corners (the answers', front corners on the top edge of the front face) with two projective terms.",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ]
+ },
+ "guess": [
+  100,
+  8,
+  12,
+  0.92
+ ],
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   2,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   3,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   4,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Right Win:1.25 | Menu:1.25 | Right Ctrl:1.25"
+  ]
+ ],
+ "legends": {
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Esc": {
+   "main": "Esc",
+   "style": "left-small"
+  },
+  "Backspace": {
+   "main": "← Backspace",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "Tab",
+   "extra": [
+    "⇤",
+    "⇥"
+   ],
+   "style": "tab"
+  },
+  "Caps Lock": {
+   "main": "Caps Lock",
+   "style": "left-small"
+  },
+  "Enter": {
+   "main": "↵ Enter",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "⇧ Shift",
+   "style": "left-small"
+  },
+  "Right Shift": {
+   "main": "⇧ Shift",
+   "style": "left-small"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Space": {
+   "main": "",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Right Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#1a1a1a",
+ "corners": [
+  [
+   150,
+   513
+  ],
+  [
+   1635,
+   438
+  ],
+  [
+   1762,
+   962
+  ],
+  [
+   92,
+   1089
+  ]
+ ],
+ "perspective": true,
+ "yScaleRange": 0.3,
+ "describe": {
+  "name": "DZ60 in a KBDfans Tofu 60 % case, silver, grey and white caps with yellow accents",
+  "colours": {
+   "case": "#c9c8c2",
+   "cap": "#e9e9e6",
+   "legend": "#1a1a1a",
+   "keys": {
+    "Backspace": "#a9a9a7",
+    "Tab": "#a9a9a7",
+    "Caps Lock": "#a9a9a7",
+    "Shift": "#a9a9a7",
+    "Right Shift": "#a9a9a7",
+    "Ctrl": "#a9a9a7",
+    "Win": "#a9a9a7",
+    "Alt": "#a9a9a7",
+    "Right Alt": "#a9a9a7",
+    "Right Win": "#a9a9a7",
+    "Menu": "#a9a9a7",
+    "Right Ctrl": "#a9a9a7",
+    "Esc": "#f0d33a",
+    "Enter": "#f0d33a",
+    "Space": "#f0d33a"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json dz60-gh60: a 60 % PCB for Cherry MX compatible switches (soldered or hot-swap by version), in a Tofu60 tray-mount case; the switches themselves are not seen."
+   }
+  },
+  "fitHeights": false,
+  "frontHeightMm": 18.5,
+  "backHeightMm": 31.8,
+  "cornerRadiusMm": 2.0,
+  "keySinkMm": 1.0,
+  "form": {
+   "size": "60",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "high"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:60_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "none",
+   "arrows": "layer",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "anodised",
+   "keyExposure": "framed",
+   "outline": "rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 2.0,
+   "heightMm": {
+    "front": 18.5,
+    "back": 31.8
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Sculpted rows of medium height, as an OEM-profile dye-sub set looks from this angle; Cherry profile cannot be ruled out."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI symbols, Windows marks."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.85,
+    "by": "claude",
+    "note": "Every legend read on zoomed crops. Letters printed at the upper left (drawn centred); number and punctuation pairs at the left, shifted above (drawn 'stack')."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "Light grey-white alphas, mid-grey modifiers, yellow Esc, Enter and space bar: set per key (describe.colours.keys) where sampling cannot part the two greys."
+   },
+   "/layout/arrows": {
+    "source": "inferred",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "A 60 % board has no arrow keys; they are on a layer (not printed)."
+   },
+   "/case/heightMm": {
+    "source": "inferred",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json has no Tofu60 heights; its dz60-gh60 entry gives the Tofu60 Redux case a 7 degree typing angle. The front 18.5 mm is the Tofu65 2.0's sourced front (catalog/boards.json kbdfans-kbd67-tofu65, the same family's case); the back is the front plus 7 degrees over the case's depth."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "catalog/boards.json has no Tofu60 size (dz60-gh60: a PCB, sizes null; its Tofu60 Redux case variant gives angle, weight and tray mount only). The case's extent is the photo's top-face corners (the checked answers) fitted through the camera round the 15 x 5 u key grid at 19.05 mm: about 6 mm of border at the left, 8.6 at the right, 11 at the back and 2 at the front. The left-right difference is within the fit's error from this angle; the case is not centred on the grid by assumption."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The Tofu's high walls stand round the plate: the caps' skirts end about level with the rim (read on the front row)."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "A private gold photo: built without the photo (no decals); no logo or printed text is visible on the case top anyway."
+   }
+  }
+ }
+}
