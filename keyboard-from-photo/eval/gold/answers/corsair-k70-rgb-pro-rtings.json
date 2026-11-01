@@ -1,0 +1,40 @@
+{
+  "id": "corsair-k70-rgb-pro-rtings",
+  "corners": [
+    [
+      0.026,
+      0.3213
+    ],
+    [
+      0.7865,
+      0.0676
+    ],
+    [
+      0.901,
+      0.3704
+    ],
+    [
+      0.1068,
+      0.6787
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#2c2c2e",
+      "alphaCap": "#1c1c1e",
+      "alphaLegend": "#e0e0e4",
+      "modifierCap": "#1c1c1e",
+      "accentCap": null
+    }
+  },
+  "notes": "Corsair K70 RGB PRO, black, full size, US ANSI (104 keys: @ on 2, \\ above a one-row Enter, long left Shift; standard 1.25 u bottom row with Fn in place of the right Win), with the stop/previous/play/next media keys over the numpad, the mute button and the volume roller at the back right, three buttons at the back left (profile, brightness, Windows lock) and its attached soft-touch wrist rest, from the front right and about 45 degrees above, on a light wooden desk. Corners: the keyed case's top face only (the wrist rest is a separate clip-on part, as on steelseries-apex-pro-wrist-rest); the back corners are sharp and read on zoom crops; the case's front edge is hidden behind the wrist rest, so the front corners are where the rest's back edge crosses the case's left and right edges (about 0.5 u in front of the bottom row on the key plane): the front edge is uncertain by some millimetres. The right edge is almost under the numpad's caps. Profile oem and build mx-plate-pcb as they look (sculpted rows; floating caps on Cherry MX over a flat brushed aluminium top). Colours as albedo: the brushed black aluminium and black PBT caps read grey in the bright studio light; the double-shot legends are lit by the per-key RGB (lavender on the left and right, green-white in the middle), read as their unlit pale white. The cable plug at the back is not part of the mask.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+}
