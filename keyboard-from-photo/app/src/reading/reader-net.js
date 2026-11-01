@@ -55,7 +55,8 @@ export function createReaderNet(graph, weights) {
       const x = { c: 3, h, w, data: new Float32Array(rgb.length) };
       for (let c = 0; c < 3; c++) for (let i = 0; i < h * w; i++) x.data[c * h * w + i] = (rgb[c * h * w + i] - graph.mean[c]) / graph.std[c];
       const e = graph.encoder, d = graph.decoder;
-      const f2 = runStage(x, e.s2), f4 = runStage(f2, e.s4), f8 = runStage(f4, e.s8), f16 = runStage(f8, e.s16), f32 = runStage(f16, e.s32);
+      const f2 = runStage(x, blocksOf(e.s2)), f4 = runStage(fromInput(e.s4) ? x : f2, blocksOf(e.s4));
+      const f8 = runStage(f4, blocksOf(e.s8)), f16 = runStage(f8, blocksOf(e.s16)), f32 = runStage(f16, blocksOf(e.s32));
       let y = runSeparable(f16, d.up16);
       y = runSeparable(concat(resize(y, f8.h, f8.w), f8), d.up8);
       y = runSeparable(concat(resize(y, f4.h, f4.w), f4), d.up4);
@@ -63,11 +64,12 @@ export function createReaderNet(graph, weights) {
       const pix = conv(y, graph.pixels, W(graph.pixels.w), W(graph.pixels.b));
       const pooled = new Float32Array(f32.c), n = f32.h * f32.w;
       for (let c = 0; c < f32.c; c++) { let s = 0; for (let i = c * n; i < (c + 1) * n; i++) s += f32.data[i]; pooled[c] = s / n; }
-      return [pooled, pix];
+      return [pooled, pix, f32];
     },
     // The heads, from the pooled features and the pixel maps: the names' logits per head, the
     // colours (sRGB 0..1, one [r, g, b] per colour name) and the four corners (shares of width and height).
-    heads(pooled, pix) {
+    heads(pooled, pix, f32) {
+      if (graph.heads === "keyboard") pooled = overKeyboard(pooled, pix, f32);
       const g = linear(pooled, graph.trunk, "hardswish");
       const names = Object.fromEntries(Object.entries(graph.names).map(([k, head]) => [k, linear(g, head)]));
       const raw = linear(g, graph.colours);
@@ -89,10 +91,43 @@ export async function createReader(graph, weights, { gpu = true } = {}) {
     ...net, backend: "webgpu",
     async forward(rgb, h, w) {
       if (h !== onGpu.input || w !== onGpu.input || onGpu.lost) return net.forward(rgb, h, w);
-      const [pooled, pix] = await onGpu.run(rgb);
-      return net.heads(pooled, { ...onGpu.pixels, data: pix });
+      const [pooled, pix, last] = await onGpu.run(rgb);
+      return net.heads(pooled, { ...onGpu.pixels, data: pix }, last && { ...onGpu.last, data: last });
     },
   };
+}
+
+// An encoder stage: its blocks, and whether it starts from the photo (RepViT's stride-4 stage) or the stage before.
+const blocksOf = (s) => (Array.isArray(s) ? s : s.blocks);
+const fromInput = (s) => !Array.isArray(s) && s.from === "input";
+
+// heads "keyboard": the last stage's means over the whole photo, then over the keyboard, each pixel weighted by
+// the model's own mask (its sigmoid, area-averaged down to the last stage), as model.py does.
+function overKeyboard(pooled, pix, f32) {
+  const n = f32.h * f32.w, weight = new Float32Array(n);
+  for (let y = 0; y < f32.h; y++) {
+    const y0 = Math.floor(y * pix.h / f32.h), y1 = Math.ceil((y + 1) * pix.h / f32.h);
+    for (let x = 0; x < f32.w; x++) {
+      const x0 = Math.floor(x * pix.w / f32.w), x1 = Math.ceil((x + 1) * pix.w / f32.w);
+      let s = 0;
+      for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) s += 1 / (1 + Math.exp(-pix.data[yy * pix.w + xx]));
+      weight[y * f32.w + x] = s / ((y1 - y0) * (x1 - x0));
+    }
+  }
+  let total = 0;
+  for (const v of weight) total += v;
+  total = Math.max(total, 1e-3);
+  const out = new Float32Array(2 * f32.c);
+  out.set(pooled);
+  for (let c = 0; c < f32.c; c++) { let s = 0; for (let i = 0; i < n; i++) s += f32.data[c * n + i] * weight[i]; out[f32.c + c] = s / total; }
+  return out;
+}
+
+// GELU, exact (PyTorch's default): x Φ(x), the error function by Abramowitz and Stegun 7.1.26 (error under 1.5e-7).
+export function gelu(v) {
+  const z = Math.abs(v) / Math.SQRT2, t = 1 / (1 + 0.3275911 * z);
+  const erf = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z);
+  return 0.5 * v * (1 + (v < 0 ? -erf : erf));
 }
 
 // N heat maps (channels from `first` on) -> a point each (x, y as shares of width and height).
@@ -162,6 +197,7 @@ function conv(t, l, w, b) {
   }
   if (l.act === "relu") for (let i = 0; i < out.length; i++) out[i] = out[i] > 0 ? out[i] : 0;
   else if (l.act === "hardswish") for (let i = 0; i < out.length; i++) { const v = out[i]; out[i] = v <= -3 ? 0 : v >= 3 ? v : v * (v + 3) / 6; }
+  else if (l.act === "gelu") for (let i = 0; i < out.length; i++) out[i] = gelu(out[i]);
   return { c: cout, h, w: wd, data: out };
 }
 
@@ -175,7 +211,7 @@ function squeezeExcite(t, l, W) {
   for (let c = 0; c < t.c; c++) {
     let s = b2[c];
     for (let j = 0; j < l.sq; j++) s += w2[c * l.sq + j] * mid[j];
-    const scale = Math.min(Math.max(s + 3, 0), 6) / 6;
+    const scale = l.gate === "sigmoid" ? 1 / (1 + Math.exp(-s)) : Math.min(Math.max(s + 3, 0), 6) / 6;
     for (let i = c * n, e = i + n; i < e; i++) data[i] *= scale;
   }
   return t;

@@ -150,6 +150,15 @@ the references (`training/keys/score-references.py`), with 65 references on main
    billion photos, distilled into ConvNeXt; free), trains on all the data for 150,000
    steps, as long as it takes (it resumes if stopped); it is never shipped. r7 is r6 taught by it, the
    browser-sized model the ratchet then judges.
+7b. **Personal things in the final model** (the owner, 2026-11-01: "people can have their own things on the
+   keyboard that need to be in the final render"; faked for now, no real photos yet). Two kinds: what can be
+   named goes in the keyboard/1 JSON (own legend text, per-key colours, mixed sets, blank caps, knobs); what is
+   one of a kind (artisan caps, icons, a sticker's picture, logos) is copied from the photo onto the model (the
+   builder's photo print). The factory gets a personalise step: custom label text in many fonts, icons from free
+   icon fonts, stickers and decals on keys and case, random per-key colours, artisan-style caps, all recorded in
+   the JSON. The key reader gets a "custom" answer and a small text reader; pass 1 or 2 gets a special-area
+   detector (where to copy pixels). Checked without hand labels: the built model drawn back through the photo's
+   fitted camera and compared key by key and patch by patch with the photo.
 8. **The names judge** (Claude plus a local VLM) on the clean real photos, when the owner says yes to
    its API use.
 9. Then the loop (section 6), until every board passes.

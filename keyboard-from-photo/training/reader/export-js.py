@@ -6,7 +6,7 @@ with the names it was trained on (vocab.json, with each layout's form for descri
 test can check the JavaScript gives the same answer, and the reading of some gold photos (what
 read-photo.py reads and describes), for checking the page's reading against Python's.
 
-    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/export-js.py <run> [--float32]
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/export-js.py <run> [--float32] [--out <folder>]
 
 Writes app/models/reader/model.json, model.bin, tests/fixtures/reader-reference.json and
 tests/fixtures/reader-gold.json.
@@ -34,6 +34,9 @@ from vocab import COLOURS, DATA, MECHANISM, VOCAB  # noqa: E402
 OUT = PART / "app" / "models" / "reader"
 REFERENCE = PART / "tests" / "fixtures" / "reader-reference.json"
 GOLD = PART / "tests" / "fixtures" / "reader-gold.json"
+if "--out" in sys.argv:                          # a preview beside the live model: app/models/<name>/, its checks inside it
+    OUT = PART / "app" / "models" / sys.argv[sys.argv.index("--out") + 1]
+    REFERENCE, GOLD = OUT / "reference.json", OUT / "gold.json"
 # The gold photos read for the check: the site's examples and a few more of different makes.
 GOLD_PHOTOS = ["swedish-office-grey", "apple-wireless-keyboard-swedish", "logitech-k835-norwegian", "raspberry-pi-keyboard-norwegian",
                "office-black-100", "cherry-g80-german", "hhkb-pro-2-angled", "keychron-k8-grey-wood"]
@@ -52,7 +55,8 @@ class Writer:
 
 
 def act_name(module):
-    return "hardswish" if isinstance(module, nn.Hardswish) else "relu" if isinstance(module, nn.ReLU) else None
+    return ("hardswish" if isinstance(module, nn.Hardswish) else "relu" if isinstance(module, nn.ReLU)
+            else "gelu" if isinstance(module, nn.GELU) else None)
 
 
 def conv_bn(conv, bn, act, w):
@@ -88,6 +92,52 @@ def stage(seq, w):
     return blocks
 
 
+def timm_se(se, w):
+    """timm's squeeze-and-excitation (RepViT): ReLU inside, a sigmoid gate (torchvision's has a hard sigmoid)."""
+    return {"op": "se", "gate": "sigmoid", "c": se.fc1.in_channels, "sq": se.fc1.out_channels,
+            "w1": w.add(se.fc1.weight.detach().numpy()), "b1": w.add(se.fc1.bias.detach().numpy()),
+            "w2": w.add(se.fc2.weight.detach().numpy()), "b2": w.add(se.fc2.bias.detach().numpy())}
+
+
+def repvit_mlp(m, w):
+    return [conv_bn(m.conv1.fuse(), None, "gelu", w), conv_bn(m.conv2.fuse(), None, None, w)]
+
+
+def repvit_block(b, w):
+    """A RepViT block as two of the page's blocks: the token mixer (its three branches fused into one
+    depthwise convolution) and squeeze-and-excitation, then the channel mixer with its residual."""
+    first = [conv_bn(b.token_mixer.fuse(), None, None, w)]
+    if not isinstance(b.se, nn.Identity):
+        first.append(timm_se(b.se, w))
+    return [{"residual": False, "layers": first}, {"residual": True, "layers": repvit_mlp(b.channel_mixer, w)}]
+
+
+def repvit_stage(st, w):
+    blocks = []
+    if not isinstance(st.downsample, nn.Identity):
+        d = st.downsample
+        blocks += repvit_block(d.pre_block, w)
+        blocks.append({"residual": False, "layers": [conv_bn(d.spatial_downsample.fuse(), None, None, w),
+                                                     conv_bn(d.channel_downsample.fuse(), None, None, w)]})
+        blocks.append({"residual": True, "layers": repvit_mlp(d.ffn, w)})
+    for b in st.blocks:
+        blocks += repvit_block(b, w)
+    return blocks
+
+
+def repvit_encoder(taps, w):
+    """RepViT's features as the page's five stages. The stride-2 stage is the reader's own small stem on
+    the photo; the stride-4 one starts from the photo too (RepViT's stem, then its first stage)."""
+    body = taps.body
+    stem = body.stem
+    s4 = [{"residual": False, "layers": [conv_bn(stem.conv1.fuse(), None, "gelu", w), conv_bn(stem.conv2.fuse(), None, None, w)]}]
+    stages = [m for name, m in body.named_children() if name.startswith("stages")]
+    assert len(stages) == 4, [name for name, _ in body.named_children()]
+    s2 = [{"residual": False, "layers": [conv_bn(taps.stem[0], taps.stem[1], act_name(taps.stem[2]), w)]}]
+    return {"s2": {"from": "input", "blocks": s2}, "s4": {"from": "input", "blocks": s4 + repvit_stage(stages[0], w)},
+            "s8": repvit_stage(stages[1], w), "s16": repvit_stage(stages[2], w), "s32": repvit_stage(stages[3], w)}
+
+
 def separable(seq, w):
     return [conv_bn(seq[0], seq[1], "relu", w), conv_bn(seq[3], seq[4], "relu", w)]
 
@@ -103,7 +153,8 @@ def main():
     graph = {
         "format": "reader-net/1", "run": run, "input": net.input, "dtype": "float16" if HALF else "float32",
         "mean": net.mean.view(-1).tolist(), "std": net.std.view(-1).tolist(),
-        "encoder": {k: stage(getattr(net, k), w) for k in ("s2", "s4", "s8", "s16", "s32")},
+        "heads": net.heads,
+        "encoder": repvit_encoder(net.taps, w) if net.taps is not None else {k: stage(getattr(net, k), w) for k in ("s2", "s4", "s8", "s16", "s32")},
         "decoder": {k: separable(getattr(net, k), w) for k in ("up16", "up8", "up4", "up2")},
         "pixels": conv_bn(net.pixels, None, None, w),
         "trunk": linear(net.trunk[0], w),

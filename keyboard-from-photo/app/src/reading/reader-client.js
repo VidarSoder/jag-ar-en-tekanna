@@ -23,7 +23,11 @@ function start() {
   };
 }
 
-const folder = () => new URL("models/reader/", document.baseURI).href;
+// models/reader/ by default; ?reader=reader-preview (a model exported with --out) tries another beside it.
+const folder = () => {
+  const asked = new URLSearchParams(location.search).get("reader");
+  return new URL(`models/${asked && /^reader[-a-z0-9]*$/.test(asked) ? asked : "reader"}/`, document.baseURI).href;
+};
 
 // Loads the model in the background, unless the visitor saves data or is on a slow connection
 // (then it loads with the first photo).

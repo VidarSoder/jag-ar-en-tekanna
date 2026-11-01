@@ -21,12 +21,13 @@ import { createReaderNet, modelWeights, pillowBilinear } from "../app/src/readin
 
 const PART = join(dirname(fileURLToPath(import.meta.url)), "..");
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
-const MODEL = join(PART, "app", "models", "reader");
+const PREVIEW = process.env.READER_MODEL;               // e.g. reader-preview: a model exported with --out, its checks inside it
+const MODEL = join(PART, "app", "models", PREVIEW ?? "reader");
 const graph = json(join(MODEL, "model.json"));
 const bin = readFileSync(join(MODEL, "model.bin"));
 const net = createReaderNet(graph, modelWeights(graph, bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.length)));
-const reference = json(join(PART, "tests", "fixtures", "reader-reference.json"));
-const gold = json(join(PART, "tests", "fixtures", "reader-gold.json"));
+const reference = json(PREVIEW ? join(MODEL, "reference.json") : join(PART, "tests", "fixtures", "reader-reference.json"));
+const gold = json(PREVIEW ? join(MODEL, "gold.json") : join(PART, "tests", "fixtures", "reader-gold.json"));
 const floats = (b64) => new Float32Array(Uint8Array.from(Buffer.from(b64, "base64")).buffer);
 
 test("the network gives PyTorch's answer", () => {

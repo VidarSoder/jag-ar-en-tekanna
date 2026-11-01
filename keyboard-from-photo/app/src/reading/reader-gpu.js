@@ -18,9 +18,16 @@ struct P { a: u32, b: u32, c: u32, d: u32, e: u32, f: u32, g: u32, h: u32, i: u3
 @group(0) @binding(3) var<storage, read> B: array<f32>;
 @group(0) @binding(4) var<storage, read_write> Y: array<f32>;
 
+// The error function by Abramowitz and Stegun 7.1.26 (error under 1.5e-7), for the exact GELU (RepViT's).
+fn erf1(x: f32) -> f32 {
+  let z = abs(x); let t = 1.0 / (1.0 + 0.3275911 * z);
+  let y = 1.0 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * exp(-z * z);
+  return select(y, -y, x < 0.0);
+}
 fn act(v: f32, kind: u32) -> f32 {
   if (kind == 1u) { return max(v, 0.0); }
   if (kind == 2u) { return v * clamp(v + 3.0, 0.0, 6.0) / 6.0; }
+  if (kind == 3u) { return 0.5 * v * (1.0 + erf1(v * 0.70710678)); }
   return v;
 }
 fn index(id: vec3u) -> u32 { return id.x + id.y * 65535u * 64u; }
@@ -48,7 +55,8 @@ fn index(id: vec3u) -> u32 { return id.x + id.y * 65535u * 64u; }
 }
 
 // Squeeze-and-excitation, in three passes over a tensor of a channels, b pixels each:
-// the channel means; the two small layers to a scale per channel (c sq, d w1, e b1, f w2, g b2);
+// the channel means; the two small layers to a scale per channel (c sq, d w1, e b1, f w2, g b2; h 1: a sigmoid
+// gate, RepViT's, else MobileNetV3's hard sigmoid);
 // then the tensor scaled in place.
 @compute @workgroup_size(64) fn seMean(@builtin(global_invocation_id) id: vec3u) {
   let c = index(id);
@@ -66,7 +74,7 @@ fn index(id: vec3u) -> u32 { return id.x + id.y * 65535u * 64u; }
     for (var k = 0u; k < p.a; k++) { m += W[p.d + j * p.a + k] * A[k]; }
     s += W[p.f + c * p.c + j] * max(m, 0.0);
   }
-  Y[c] = clamp(s + 3.0, 0.0, 6.0) / 6.0;
+  Y[c] = select(clamp(s + 3.0, 0.0, 6.0) / 6.0, 1.0 / (1.0 + exp(-s)), p.h == 1u);
 }
 @compute @workgroup_size(64) fn seApply(@builtin(global_invocation_id) id: vec3u) {
   let i = index(id);
@@ -99,7 +107,7 @@ fn index(id: vec3u) -> u32 { return id.x + id.y * 65535u * 64u; }
 }
 `;
 
-const ACT = { relu: 1, hardswish: 2 };
+const ACT = { relu: 1, hardswish: 2, gelu: 3 };
 
 let devicePromise = null;
 const gpuDevice = () => (devicePromise ??= (async () => {
@@ -114,13 +122,16 @@ export async function createReaderGpu(graph, weights) {
     const device = await gpuDevice();
     return device ? build(device, graph, weights, (net) => {
       const N = graph.input, input = net.tensor(3, N, N), e = graph.encoder, d = graph.decoder;
-      const f2 = net.stage(input, e.s2), f4 = net.stage(f2, e.s4), f8 = net.stage(f4, e.s8), f16 = net.stage(f8, e.s16), f32 = net.stage(f16, e.s32);
+      const blocksOf = (s) => (Array.isArray(s) ? s : s.blocks), fromInput = (s) => !Array.isArray(s) && s.from === "input";
+      const f2 = net.stage(input, blocksOf(e.s2)), f4 = net.stage(fromInput(e.s4) ? input : f2, blocksOf(e.s4));
+      const f8 = net.stage(f4, blocksOf(e.s8)), f16 = net.stage(f8, blocksOf(e.s16)), f32 = net.stage(f16, blocksOf(e.s32));
       let y = net.separable(f16, d.up16);
       y = net.separable(net.resizeConcat(y, f8, f8.h, f8.w), d.up8);
       y = net.separable(net.resizeConcat(y, f4, f4.h, f4.w), d.up4);
       y = net.separable(net.resizeConcat(y, f2, f2.h, f2.w), d.up2);
       const pix = net.conv(y, graph.pixels);
-      return { input, outputs: [net.pool(f32), pix] };
+      // heads "keyboard" also pool the last stage over the model's own mask (reader-net.js), so it comes back whole
+      return { input, outputs: graph.heads === "keyboard" ? [net.pool(f32), pix, f32] : [net.pool(f32), pix], last: f32 };
     }) : null;
   } catch (err) {
     console.warn("WebGPU unavailable for the reader, using JavaScript", err);
@@ -165,7 +176,7 @@ function build(device, graph, weights, describe) {
   const squeezeExcite = (t, l) => {
     const means = buffer(t.c), scale = buffer(t.c);
     pass("seMean", t.c, [t.c, t.h * t.w], means, t.buf);
-    pass("seScale", t.c, [t.c, 0, l.sq, l.w1[0], l.b1[0], l.w2[0], l.b2[0]], scale, means);
+    pass("seScale", t.c, [t.c, 0, l.sq, l.w1[0], l.b1[0], l.w2[0], l.b2[0], l.gate === "sigmoid" ? 1 : 0], scale, means);
     pass("seApply", t.c * t.h * t.w, [t.c, t.h * t.w], t.buf, scale);
     return t;
   };
@@ -191,7 +202,7 @@ function build(device, graph, weights, describe) {
     return out;
   };
 
-  const { input, outputs } = describe({ tensor, conv, stage, separable, resizeConcat, pool });
+  const { input, outputs, last } = describe({ tensor, conv, stage, separable, resizeConcat, pool });
   const plane = input.h * input.w, counts = outputs.map((o) => o.c * o.h * o.w), count = counts.reduce((a, b) => a + b, 0);
   const readback = device.createBuffer({ size: count * 4, usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST });
   const normalised = new Float32Array(input.c * plane);
@@ -202,6 +213,7 @@ function build(device, graph, weights, describe) {
     input: input.h,
     backend: "webgpu",
     pixels: { c: graph.pixels.cout, h: Math.ceil(input.h / 2), w: Math.ceil(input.w / 2) },
+    last: { c: last.c, h: last.h, w: last.w },
     get lost() { return lost; },
     // x: Float32Array, 3×N×N in 0..1. Resolves to the outputs, each a Float32Array.
     run(x) {
