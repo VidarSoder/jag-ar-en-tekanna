@@ -1,0 +1,639 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-02: the Apple Macintosh Plus keyboard M0110A in its Japanese-market version (M0110A J, 1986), from above and a little in front, on a black desk. 78 keys: a main block 14.5 u wide and an 18-key keypad about 0.6 u to its right. Main block: ` ~ and the number row, a 1.5 u Backspace; 1.5 u Tab, the letters, [ ] and the upper part of an inverted-L Return (1 u above, 1.75 u below); a 1.75 u カナ key in the Caps Lock place; 2.25 u left Shift, a 1.25 u right Shift and the up arrow; bottom row Option 1.5, the command key 2 (⌘), a 7 u space bar, ¥ | and the left, right and down arrows. Keypad: Clear = / *, 7 8 9 -, 4 5 6 +, 1 2 3 and a 2 u tall Enter, a 2 u 0 and the point. US Latin legends at the upper left (shifted signs above), katakana at the lower right of every letter, number and punctuation key (small and shifted kana at the upper right), all black on warm-grey sculpted caps; homing dots on D, K and the keypad 5. The space bar is yellowed much more than the other caps. Yellowed beige case: a flat border round a recessed key well, the front face seen as a darker band.",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ],
+  "pad": [
+   15.1,
+   0
+  ]
+ },
+ "guess": [
+  87.0,
+  60,
+  111
+ ],
+ "rows": [
+  [
+   "main",
+   0,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:1.5"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | Return:L1/1.75"
+  ],
+  [
+   "main",
+   2,
+   "Kana:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1"
+  ],
+  [
+   "main",
+   3,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.25 | Up:1"
+  ],
+  [
+   "main",
+   4,
+   "Option:1.5 | Cmd:2 | Space:7 | Yen:1 | Left:1 | Right:1 | Down:1"
+  ],
+  [
+   "pad",
+   0,
+   "Clear:1 | Pad =:1 | Pad /:1 | Pad *:1"
+  ],
+  [
+   "pad",
+   1,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1 | Pad +:1"
+  ],
+  [
+   "pad",
+   3,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   4,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "nordic"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "altgr": "ヌ",
+   "style": "nordic"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "altgr": "フ",
+   "style": "nordic"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "altgr": "ア",
+   "extra": [
+    "ァ"
+   ],
+   "style": "nordic"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "altgr": "ウ",
+   "extra": [
+    "ゥ"
+   ],
+   "style": "nordic"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "altgr": "エ",
+   "extra": [
+    "ェ"
+   ],
+   "style": "nordic"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "altgr": "オ",
+   "extra": [
+    "ォ"
+   ],
+   "style": "nordic"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "altgr": "ヤ",
+   "extra": [
+    "ャ"
+   ],
+   "style": "nordic"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "altgr": "ユ",
+   "extra": [
+    "ュ"
+   ],
+   "style": "nordic"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "altgr": "ヨ",
+   "extra": [
+    "ョ"
+   ],
+   "style": "nordic"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "altgr": "ワ",
+   "extra": [
+    "ヲ"
+   ],
+   "style": "nordic"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "altgr": "ホ",
+   "style": "nordic"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "altgr": "゜",
+   "extra": [
+    "「"
+   ],
+   "style": "nordic"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "altgr": "゛",
+   "extra": [
+    "」"
+   ],
+   "style": "nordic"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "altgr": "ム",
+   "extra": [
+    "ー"
+   ],
+   "style": "nordic"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "altgr": "レ",
+   "style": "nordic"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "altgr": "ケ",
+   "extra": [
+    "ロ"
+   ],
+   "style": "nordic"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "altgr": "ネ",
+   "extra": [
+    "、"
+   ],
+   "style": "nordic"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "altgr": "ル",
+   "extra": [
+    "。"
+   ],
+   "style": "nordic"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "altgr": "メ",
+   "extra": [
+    "・"
+   ],
+   "style": "nordic"
+  },
+  "Yen": {
+   "main": "¥",
+   "shift": "|",
+   "altgr": "ヘ",
+   "style": "nordic"
+  },
+  "Q": {
+   "main": "Q",
+   "altgr": "タ",
+   "style": "letter-altgr"
+  },
+  "W": {
+   "main": "W",
+   "altgr": "テ",
+   "style": "letter-altgr"
+  },
+  "E": {
+   "main": "E",
+   "altgr": "イ",
+   "style": "letter-altgr",
+   "extra": [
+    "ィ"
+   ]
+  },
+  "R": {
+   "main": "R",
+   "altgr": "ス",
+   "style": "letter-altgr"
+  },
+  "T": {
+   "main": "T",
+   "altgr": "カ",
+   "style": "letter-altgr"
+  },
+  "Y": {
+   "main": "Y",
+   "altgr": "ン",
+   "style": "letter-altgr"
+  },
+  "U": {
+   "main": "U",
+   "altgr": "ナ",
+   "style": "letter-altgr"
+  },
+  "I": {
+   "main": "I",
+   "altgr": "ニ",
+   "style": "letter-altgr"
+  },
+  "O": {
+   "main": "O",
+   "altgr": "ラ",
+   "style": "letter-altgr"
+  },
+  "P": {
+   "main": "P",
+   "altgr": "セ",
+   "style": "letter-altgr"
+  },
+  "A": {
+   "main": "A",
+   "altgr": "チ",
+   "style": "letter-altgr"
+  },
+  "S": {
+   "main": "S",
+   "altgr": "ト",
+   "style": "letter-altgr"
+  },
+  "D": {
+   "main": "D",
+   "altgr": "シ",
+   "style": "letter-altgr"
+  },
+  "F": {
+   "main": "F",
+   "altgr": "ハ",
+   "style": "letter-altgr"
+  },
+  "G": {
+   "main": "G",
+   "altgr": "キ",
+   "style": "letter-altgr"
+  },
+  "H": {
+   "main": "H",
+   "altgr": "ク",
+   "style": "letter-altgr"
+  },
+  "J": {
+   "main": "J",
+   "altgr": "マ",
+   "style": "letter-altgr"
+  },
+  "K": {
+   "main": "K",
+   "altgr": "ノ",
+   "style": "letter-altgr"
+  },
+  "L": {
+   "main": "L",
+   "altgr": "リ",
+   "style": "letter-altgr"
+  },
+  "Z": {
+   "main": "Z",
+   "altgr": "ツ",
+   "style": "letter-altgr",
+   "extra": [
+    "ッ"
+   ]
+  },
+  "X": {
+   "main": "X",
+   "altgr": "サ",
+   "style": "letter-altgr"
+  },
+  "C": {
+   "main": "C",
+   "altgr": "ソ",
+   "style": "letter-altgr"
+  },
+  "V": {
+   "main": "V",
+   "altgr": "ヒ",
+   "style": "letter-altgr"
+  },
+  "B": {
+   "main": "B",
+   "altgr": "コ",
+   "style": "letter-altgr"
+  },
+  "N": {
+   "main": "N",
+   "altgr": "ミ",
+   "style": "letter-altgr"
+  },
+  "M": {
+   "main": "M",
+   "altgr": "モ",
+   "style": "letter-altgr"
+  },
+  "Backspace": {
+   "main": "Backspace",
+   "style": "left-top"
+  },
+  "Tab": {
+   "main": "Tab",
+   "style": "left-top"
+  },
+  "Kana": {
+   "main": "カナ",
+   "style": "left-top"
+  },
+  "Return": {
+   "main": "Return",
+   "style": "left-top"
+  },
+  "Shift": {
+   "main": "Shift",
+   "style": "left-top"
+  },
+  "Right Shift": {
+   "main": "Shift",
+   "style": "left-top"
+  },
+  "Option": {
+   "main": "Option",
+   "style": "left-top"
+  },
+  "Cmd": {
+   "main": "⌘",
+   "style": "left-top"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Clear": {
+   "main": "Clear",
+   "style": "small"
+  },
+  "Pad Enter": {
+   "main": "Enter",
+   "style": "small"
+  },
+  "Pad =": {
+   "main": "=",
+   "style": "center"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad 7": {
+   "main": "7",
+   "style": "center"
+  },
+  "Pad 8": {
+   "main": "8",
+   "style": "center"
+  },
+  "Pad 9": {
+   "main": "9",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "−",
+   "style": "center"
+  },
+  "Pad 4": {
+   "main": "4",
+   "style": "center"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "center"
+  },
+  "Pad 6": {
+   "main": "6",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad 1": {
+   "main": "1",
+   "style": "center"
+  },
+  "Pad 2": {
+   "main": "2",
+   "style": "center"
+  },
+  "Pad 3": {
+   "main": "3",
+   "style": "center"
+  },
+  "Pad 0": {
+   "main": "0",
+   "style": "center"
+  },
+  "Pad .": {
+   "main": ".",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#1e1e1c",
+ "describe": {
+  "name": "Apple Macintosh Plus keyboard M0110A J (Japanese, 1986)",
+  "colours": {
+   "case": "#d2c9a2",
+   "cap": "#c4bfac",
+   "legend": "#1e1e1c",
+   "keys": {
+    "Space": "#bfa86a"
+   }
+  },
+  "internals": {
+   "mechanism": "alps-skcm",
+   "resolution": {
+    "step": "description",
+    "build": "mx-plate-pcb",
+    "note": "Assumed, not seen: the M0110A's Alps (or SMK) switches, as on the M0110 sibling references; the builder has no Alps build, so the MX plate and PCB build (alps-skcm's fallbackBuild) is drawn."
+   }
+  },
+  "frontHeightMm": 16.7,
+  "backHeightMm": 45.0,
+  "fitHeights": false,
+  "cornerRadiusMm": 6.0,
+  "keySinkMm": 5.0,
+  "caseSizeMm": [
+   395.0,
+   145.0
+  ],
+  "caseCentred": true,
+  "pitchMm": 19.24,
+  "form": {
+   "size": "other",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "other",
+   "enter": "other",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "other",
+   "bottomRow": "apple",
+   "functionRow": "none",
+   "arrows": "in-row",
+   "navCluster": "none",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "other",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "ja-JP",
+    "languages": [
+     "ja-JP",
+     "en-US"
+    ],
+    "os": "mac",
+    "method": "unknown",
+    "placement": "top-left"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "textured",
+   "keyExposure": "recessed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge"
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Apple's own sculpted caps of the 1980s (cylindrical dish, rows sculpted), seen in the photo; no sourced shape, so the builder's OEM-like rows draw them (look only), as on the M0110 and M0116 references."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.97,
+    "by": "claude",
+    "note": "Japanese: katakana printed on every letter, number and punctuation key (Q タ, A チ, Z ツ, 1 ヌ, 0 ワ ヲ, - ホ, ¥ ヘ), a カナ key in the Caps Lock place and a ¥ | key, read on zoomed crops; the Latin legends are US (@ on 2, \" on ', ~ on `)."
+   },
+   "/keycaps/legends/languages": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Katakana at the lower right of each key (layout.json legends altgr; the small and shifted kana at the upper right, ァ ィ ッ 「 」 ー ロ 、 。 ・ ヲ, in extra) beside the US Latin legends at the upper left. The builder's fonts have no Japanese, so the kana and the カナ key's word are in the description but not drawn."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Read key by key on zoomed crops. Doubts: the [ key's lower-right mark is read as the dakuten ゛ (it looks like one stroke), the - key's shifted sign as _ (printed as a bar near the top), the ] key's upper-right mark as ー. Words (Tab, カナ, Shift, Option, Return, Backspace, Clear, Enter) small at the upper left or top."
+   },
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "Every key counted on the photo (78: 60 in the main block, 18 in the keypad, Apple's data sheet for the Macintosh Plus also says 78) and its width read on zoomed crops against the 1 u pitch."
+   },
+   "/internals": {
+    "source": "assumed",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Switches not visible; Alps-type assumed for the M0110A (as for its M0110 sibling), drawn with the MX build."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.35,
+    "by": "claude",
+    "note": "Not visible from above, not fitted (fitHeights false: a top view). Front 16.7 mm and back 45.0 mm taken from the apple-m0110-top reference (the M0110, the same case design without the keypad: heights fitted to its silhouette there, its museum height 50.8 mm with the caps). catalog/boards.json apple-macintosh-plus-keyboard-m0110a gives a height of 62.5 mm (deskthority, uncited; CHM 2 1/2 in) without saying whether caps or the extended feet are included, so it is not used for the case."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "catalog/boards.json apple-macintosh-plus-keyboard-m0110a: 395 x 145 mm (deskthority; CHM 15 1/2 in wide, 5 3/4-6 in deep), held with caseSizeMm and centred on the key grid."
+   },
+   "/case/keySinkMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The keys sit in a recessed well below the border; its depth is not visible from above (5 mm, as on the M0110 reference)."
+   },
+   "/layout/pitchMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Sourced case width 395 mm / the case's width in key units in this photo's fit (keys.json sizeU, the outline straightened at the case's level)."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "A private gold photo (no open licence): no decals, logos or printed text are taken from it; the model is built without the photo, so the Apple logo on the case is left out."
+   }
+  }
+ }
+}

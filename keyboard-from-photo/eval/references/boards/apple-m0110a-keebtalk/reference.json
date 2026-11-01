@@ -1,0 +1,1415 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "apple-m0110a-keebtalk",
+  "name": "Apple Macintosh Plus keyboard M0110A J (Japanese, 1986)",
+  "form": {
+   "size": "other",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard",
+   "keyCount": 78
+  },
+  "layout": {
+   "standard": "other",
+   "enter": "other",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "other",
+   "bottomRow": "apple",
+   "functionRow": "none",
+   "arrows": "in-row",
+   "navCluster": "none",
+   "numpad": "integrated",
+   "pitchMm": {
+    "x": 19.24,
+    "y": 19.24
+   }
+  },
+  "keys": [
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "`",
+     "shift": "~",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "1",
+     "shift": "!",
+     "altgr": "ヌ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 2.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "2",
+     "shift": "@",
+     "altgr": "フ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 3.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "3",
+     "shift": "#",
+     "altgr": "ア",
+     "extra": [
+      "ァ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 4.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "4",
+     "shift": "$",
+     "altgr": "ウ",
+     "extra": [
+      "ゥ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 5.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "5",
+     "shift": "%",
+     "altgr": "エ",
+     "extra": [
+      "ェ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 6.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "6",
+     "shift": "^",
+     "altgr": "オ",
+     "extra": [
+      "ォ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 7.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "7",
+     "shift": "&",
+     "altgr": "ヤ",
+     "extra": [
+      "ャ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 8.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "8",
+     "shift": "*",
+     "altgr": "ユ",
+     "extra": [
+      "ュ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 9.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "9",
+     "shift": "(",
+     "altgr": "ヨ",
+     "extra": [
+      "ョ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "0",
+     "shift": ")",
+     "altgr": "ワ",
+     "extra": [
+      "ヲ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "-",
+     "shift": "_",
+     "altgr": "ホ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "=",
+     "shift": "+",
+     "altgr": "゜",
+     "extra": [
+      "「"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 0.0,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "Backspace",
+     "layout": "left-top"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 1.0,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Tab",
+     "layout": "left-top"
+    }
+   },
+   {
+    "x": 1.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Q",
+     "altgr": "タ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "W",
+     "altgr": "テ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 3.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "E",
+     "altgr": "イ",
+     "extra": [
+      "ィ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 4.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "R",
+     "altgr": "ス",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 5.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "T",
+     "altgr": "カ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 6.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Y",
+     "altgr": "ン",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 7.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "U",
+     "altgr": "ナ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 8.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "I",
+     "altgr": "ニ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 9.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "O",
+     "altgr": "ラ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 10.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "P",
+     "altgr": "セ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 11.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "[",
+     "shift": "{",
+     "altgr": "゛",
+     "extra": [
+      "」"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 12.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "]",
+     "shift": "}",
+     "altgr": "ム",
+     "extra": [
+      "ー"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 13.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Return",
+     "layout": "left-top"
+    },
+    "x2": -0.75,
+    "y2": 1.0,
+    "w2": 1.75,
+    "h2": 1.0
+   },
+   {
+    "x": 0.0,
+    "y": 2.0,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "カナ",
+     "layout": "left-top"
+    }
+   },
+   {
+    "x": 1.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "A",
+     "altgr": "チ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 2.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "S",
+     "altgr": "ト",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "D",
+     "altgr": "シ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 4.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "F",
+     "altgr": "ハ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 5.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "G",
+     "altgr": "キ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 6.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "H",
+     "altgr": "ク",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 7.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "J",
+     "altgr": "マ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 8.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "K",
+     "altgr": "ノ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 9.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "L",
+     "altgr": "リ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 10.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": ";",
+     "shift": ":",
+     "altgr": "レ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 11.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "'",
+     "shift": "\"",
+     "altgr": "ケ",
+     "extra": [
+      "ロ"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 3.0,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Shift",
+     "layout": "left-top"
+    }
+   },
+   {
+    "x": 2.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Z",
+     "altgr": "ツ",
+     "extra": [
+      "ッ"
+     ],
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 3.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "X",
+     "altgr": "サ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 4.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "C",
+     "altgr": "ソ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 5.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "V",
+     "altgr": "ヒ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 6.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "B",
+     "altgr": "コ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 7.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "N",
+     "altgr": "ミ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 8.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "M",
+     "altgr": "モ",
+     "layout": "letter-altgr"
+    }
+   },
+   {
+    "x": 9.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "altgr": "ネ",
+     "extra": [
+      "、"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 10.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "altgr": "ル",
+     "extra": [
+      "。"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "altgr": "メ",
+     "extra": [
+      "・"
+     ],
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 12.25,
+    "y": 3.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Shift",
+     "layout": "left-top"
+    }
+   },
+   {
+    "x": 13.5,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "↑"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 4.0,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Option",
+     "layout": "left-top"
+    }
+   },
+   {
+    "x": 1.5,
+    "y": 4.0,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "⌘",
+     "layout": "left-top"
+    }
+   },
+   {
+    "x": 3.5,
+    "y": 4.0,
+    "w": 7.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "colour": {
+     "cap": "#bfa86a"
+    }
+   },
+   {
+    "x": 10.5,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "¥",
+     "shift": "|",
+     "altgr": "ヘ",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 11.5,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "←"
+    }
+   },
+   {
+    "x": 12.5,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "→"
+    }
+   },
+   {
+    "x": 13.5,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "↓"
+    }
+   },
+   {
+    "x": 15.2,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "Clear",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 16.2,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "="
+    }
+   },
+   {
+    "x": 17.2,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "/"
+    }
+   },
+   {
+    "x": 18.2,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "*"
+    }
+   },
+   {
+    "x": 15.2,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "7"
+    }
+   },
+   {
+    "x": 16.2,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "8"
+    }
+   },
+   {
+    "x": 17.2,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "9"
+    }
+   },
+   {
+    "x": 18.2,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "−"
+    }
+   },
+   {
+    "x": 15.2,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "4"
+    }
+   },
+   {
+    "x": 16.2,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "5"
+    }
+   },
+   {
+    "x": 17.2,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "6"
+    }
+   },
+   {
+    "x": 18.2,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "+"
+    }
+   },
+   {
+    "x": 15.2,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "1"
+    }
+   },
+   {
+    "x": 16.2,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "2"
+    }
+   },
+   {
+    "x": 17.2,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "3"
+    }
+   },
+   {
+    "x": 18.2,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 2.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Enter",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.2,
+    "y": 4.0,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "0"
+    }
+   },
+   {
+    "x": 17.2,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "."
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "other",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "ja-JP",
+    "languages": [
+     "ja-JP",
+     "en-US"
+    ],
+    "os": "mac",
+    "method": "unknown",
+    "placement": "top-left"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#c4bfac",
+     "legend": "#1e1e1c"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "alps-skcm",
+   "resolution": {
+    "step": "description",
+    "build": "mx-plate-pcb",
+    "note": "Assumed, not seen: the M0110A's Alps (or SMK) switches, as on the M0110 sibling references; the builder has no Alps build, so the MX plate and PCB build (alps-skcm's fallbackBuild) is drawn."
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "textured",
+   "keyExposure": "recessed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "colour": "#d2c9a2",
+   "footprintMm": {
+    "width": 395.0,
+    "depth": 145.0
+   },
+   "bezelMm": {
+    "left": 12.79,
+    "top": 24.4,
+    "right": 12.79,
+    "bottom": 24.4
+   },
+   "keySinkMm": 5.0,
+   "cornerRadiusMm": 6.0,
+   "heightMm": {
+    "front": 16.7,
+    "back": 45.0
+   }
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/private/photos/apple-m0110a-keebtalk.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Apple's own sculpted caps of the 1980s (cylindrical dish, rows sculpted), seen in the photo; no sourced shape, so the builder's OEM-like rows draw them (look only), as on the M0110 and M0116 references."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.97,
+    "by": "claude",
+    "note": "Japanese: katakana printed on every letter, number and punctuation key (Q タ, A チ, Z ツ, 1 ヌ, 0 ワ ヲ, - ホ, ¥ ヘ), a カナ key in the Caps Lock place and a ¥ | key, read on zoomed crops; the Latin legends are US (@ on 2, \" on ', ~ on `)."
+   },
+   "/keycaps/legends/languages": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Katakana at the lower right of each key (layout.json legends altgr; the small and shifted kana at the upper right, ァ ィ ッ 「 」 ー ロ 、 。 ・ ヲ, in extra) beside the US Latin legends at the upper left. The builder's fonts have no Japanese, so the kana and the カナ key's word are in the description but not drawn."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Read key by key on zoomed crops. Doubts: the [ key's lower-right mark is read as the dakuten ゛ (it looks like one stroke), the - key's shifted sign as _ (printed as a bar near the top), the ] key's upper-right mark as ー. Words (Tab, カナ, Shift, Option, Return, Backspace, Clear, Enter) small at the upper left or top."
+   },
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "Every key counted on the photo (78: 60 in the main block, 18 in the keypad, Apple's data sheet for the Macintosh Plus also says 78) and its width read on zoomed crops against the 1 u pitch."
+   },
+   "/internals": {
+    "source": "assumed",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Switches not visible; Alps-type assumed for the M0110A (as for its M0110 sibling), drawn with the MX build."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.35,
+    "by": "claude",
+    "note": "Not visible from above, not fitted (fitHeights false: a top view). Front 16.7 mm and back 45.0 mm taken from the apple-m0110-top reference (the M0110, the same case design without the keypad: heights fitted to its silhouette there, its museum height 50.8 mm with the caps). catalog/boards.json apple-macintosh-plus-keyboard-m0110a gives a height of 62.5 mm (deskthority, uncited; CHM 2 1/2 in) without saying whether caps or the extended feet are included, so it is not used for the case."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "catalog/boards.json apple-macintosh-plus-keyboard-m0110a: 395 x 145 mm (deskthority; CHM 15 1/2 in wide, 5 3/4-6 in deep), held with caseSizeMm and centred on the key grid."
+   },
+   "/case/keySinkMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The keys sit in a recessed well below the border; its depth is not visible from above (5 mm, as on the M0110 reference)."
+   },
+   "/layout/pitchMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Sourced case width 395 mm / the case's width in key units in this photo's fit (keys.json sizeU, the outline straightened at the case's level)."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "A private gold photo (no open licence): no decals, logos or printed text are taken from it; the model is built without the photo, so the Apple logo on the case is left out."
+   },
+   "/keys/55/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "by": "claude",
+    "note": "The case's outline (gold mask corners) round the fitted key grid."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-11-02: the Apple Macintosh Plus keyboard M0110A in its Japanese-market version (M0110A J, 1986), from above and a little in front, on a black desk. 78 keys: a main block 14.5 u wide and an 18-key keypad about 0.6 u to its right. Main block: ` ~ and the number row, a 1.5 u Backspace; 1.5 u Tab, the letters, [ ] and the upper part of an inverted-L Return (1 u above, 1.75 u below); a 1.75 u カナ key in the Caps Lock place; 2.25 u left Shift, a 1.25 u right Shift and the up arrow; bottom row Option 1.5, the command key 2 (⌘), a 7 u space bar, ¥ | and the left, right and down arrows. Keypad: Clear = / *, 7 8 9 -, 4 5 6 +, 1 2 3 and a 2 u tall Enter, a 2 u 0 and the point. US Latin legends at the upper left (shifted signs above), katakana at the lower right of every letter, number and punctuation key (small and shifted kana at the upper right), all black on warm-grey sculpted caps; homing dots on D, K and the keypad 5. The space bar is yellowed much more than the other caps. Yellowed beige case: a flat border round a recessed key well, the front face seen as a darker band."
+ },
+ "pitchMm": 19.24,
+ "case": {
+  "extentU": [
+   -0.6647609147609148,
+   -1.2681912681912682,
+   19.864760914760915,
+   6.268191268191268
+  ],
+  "frontHeightMm": 16.7,
+  "backHeightMm": 45.0,
+  "cornerRadiusMm": 6.0,
+  "keySinkMm": 5.0
+ },
+ "legendColour": "#1e1e1c",
+ "legendDrawing": {
+  "0": {
+   "style": "nordic"
+  },
+  "1": {
+   "style": "nordic"
+  },
+  "2": {
+   "style": "nordic"
+  },
+  "3": {
+   "style": "nordic"
+  },
+  "4": {
+   "style": "nordic"
+  },
+  "5": {
+   "style": "nordic"
+  },
+  "6": {
+   "style": "nordic"
+  },
+  "7": {
+   "style": "nordic"
+  },
+  "8": {
+   "style": "nordic"
+  },
+  "9": {
+   "style": "nordic"
+  },
+  "10": {
+   "style": "nordic"
+  },
+  "11": {
+   "style": "nordic"
+  },
+  "12": {
+   "style": "nordic"
+  },
+  "13": {
+   "style": "left-top"
+  },
+  "14": {
+   "style": "left-top"
+  },
+  "15": {
+   "style": "letter-altgr"
+  },
+  "16": {
+   "style": "letter-altgr"
+  },
+  "17": {
+   "style": "letter-altgr"
+  },
+  "18": {
+   "style": "letter-altgr"
+  },
+  "19": {
+   "style": "letter-altgr"
+  },
+  "20": {
+   "style": "letter-altgr"
+  },
+  "21": {
+   "style": "letter-altgr"
+  },
+  "22": {
+   "style": "letter-altgr"
+  },
+  "23": {
+   "style": "letter-altgr"
+  },
+  "24": {
+   "style": "letter-altgr"
+  },
+  "25": {
+   "style": "nordic"
+  },
+  "26": {
+   "style": "nordic"
+  },
+  "27": {
+   "style": "left-top"
+  },
+  "28": {
+   "style": "left-top"
+  },
+  "29": {
+   "style": "letter-altgr"
+  },
+  "30": {
+   "style": "letter-altgr"
+  },
+  "31": {
+   "style": "letter-altgr"
+  },
+  "32": {
+   "style": "letter-altgr"
+  },
+  "33": {
+   "style": "letter-altgr"
+  },
+  "34": {
+   "style": "letter-altgr"
+  },
+  "35": {
+   "style": "letter-altgr"
+  },
+  "36": {
+   "style": "letter-altgr"
+  },
+  "37": {
+   "style": "letter-altgr"
+  },
+  "38": {
+   "style": "nordic"
+  },
+  "39": {
+   "style": "nordic"
+  },
+  "40": {
+   "style": "left-top"
+  },
+  "41": {
+   "style": "letter-altgr"
+  },
+  "42": {
+   "style": "letter-altgr"
+  },
+  "43": {
+   "style": "letter-altgr"
+  },
+  "44": {
+   "style": "letter-altgr"
+  },
+  "45": {
+   "style": "letter-altgr"
+  },
+  "46": {
+   "style": "letter-altgr"
+  },
+  "47": {
+   "style": "letter-altgr"
+  },
+  "48": {
+   "style": "nordic"
+  },
+  "49": {
+   "style": "nordic"
+  },
+  "50": {
+   "style": "nordic"
+  },
+  "51": {
+   "style": "left-top"
+  },
+  "52": {
+   "style": "center"
+  },
+  "53": {
+   "style": "left-top"
+  },
+  "54": {
+   "style": "left-top"
+  },
+  "55": {
+   "style": "center"
+  },
+  "56": {
+   "style": "nordic"
+  },
+  "57": {
+   "style": "center"
+  },
+  "58": {
+   "style": "center"
+  },
+  "59": {
+   "style": "center"
+  },
+  "60": {
+   "style": "small"
+  },
+  "61": {
+   "style": "center"
+  },
+  "62": {
+   "style": "center"
+  },
+  "63": {
+   "style": "center"
+  },
+  "64": {
+   "style": "center"
+  },
+  "65": {
+   "style": "center"
+  },
+  "66": {
+   "style": "center"
+  },
+  "67": {
+   "style": "center"
+  },
+  "68": {
+   "style": "center"
+  },
+  "69": {
+   "style": "center"
+  },
+  "70": {
+   "style": "center"
+  },
+  "71": {
+   "style": "center"
+  },
+  "72": {
+   "style": "center"
+  },
+  "73": {
+   "style": "center"
+  },
+  "74": {
+   "style": "center"
+  },
+  "75": {
+   "style": "small"
+  },
+  "76": {
+   "style": "center"
+  },
+  "77": {
+   "style": "center"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 3.4,
+ "camera": {
+  "focalPx": 8215.27,
+  "rotvec": [
+   -0.055346,
+   0.021282,
+   0.001405
+  ],
+  "translationMm": [
+   -197.328,
+   74.942,
+   1855.54
+  ],
+  "k1": 0.05858,
+  "imagePx": [
+   1920,
+   1080
+  ],
+  "positionMm": [
+   236.8,
+   -27.4,
+   1852.2
+  ]
+ }
+}
