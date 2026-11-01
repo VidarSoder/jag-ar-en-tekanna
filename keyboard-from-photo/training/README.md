@@ -159,7 +159,9 @@ training/
 │                      skipped and why) and what the model is like (whole board? keys separate? legends? scale,
 │                      up axis). The GLBs are NOT in data/: they live on the MacBook Pro's SSD, in
 │                      /Volumes/SSD/seetangent/models3d/sketchfab/ (fetched from Objaverse 1.0 on Hugging Face)
-└── data/              git-ignored: the downloaded files themselves, never committed
+└── data/              git-ignored: the downloaded files themselves, never committed. Their home is the SSD,
+                       /Volumes/SSD/seetangent (its README.md maps it): every set has a copy there, so nothing is
+                       downloaded or rendered twice; this folder links there or holds working copies
     ├── synth/         boards/ (descriptions and labels), glb/ (until drawn), photos/, masks/, scenes.jsonl
     ├── keys/          the same for the second pass (a link to the SSD): boards/ with per-key labels, glb/, photos/,
     │                  masks/, scenes.jsonl with every key's cap top (or a batch's own folder, --out: test-60/)
