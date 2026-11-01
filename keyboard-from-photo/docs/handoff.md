@@ -29,7 +29,12 @@ the noise; 5070, `/tmp/kb-r5d-s2.log`, ~08:30, then scored), and the 4,511 unjud
 (`/tmp/kb-judge-rest.log`: BEN2 on the 5070, the kind judge here, then check-real rewrites
 `data/real/train`; the old set is at `/Volumes/SSD/seetangent/real-train-before-rest`). Next: soup
 r5d s1+s2 (same start, so weights average), corners fitted to the predicted mask, then r5e on the
-larger real set. The Pro is cupman's tonight.
+larger real set. Corners fitted to the mask were tried and are worse (gameplan history).
+**Pass 2's set A** renders on the Pro from about 06:35 (`/tmp/kb-keys-a.log`; 6,000 boards × 2 views,
+2048 px, seeds 200000+), drawn from `/Volumes/SSD/seetangent/pass2-copy`: the tree `git merge-tree` makes
+of main and the realism branch, with describe.py's one conflict (the signature: `variety` and `before`)
+joined. No branch was moved; the merge itself waits for the owner. Each chunk's photos move to
+`/Volumes/SSD/seetangent/keys-a` (the Pro has 6 GB free).
 
 **Live:** https://tangent-xgm.pages.dev still runs r3 (MobileNetV3-Large, 384 px). Not to be
 touched until the owner asks.

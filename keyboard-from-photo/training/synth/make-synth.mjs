@@ -27,9 +27,10 @@ const scenery = { tables: files("tables"), rooms: files("rooms"), backgrounds: f
 
 const port = 4900 + Math.floor(Math.random() * 50);
 const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1", "--directory", PART], { stdio: "ignore" });
+const profile = mkdtempSync(join(tmpdir(), "kb-synth-"));   // Chrome's own profile: over 1 GB after a run, so removed when it ends
 const chrome = spawn(process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", ["--headless=new", `--remote-debugging-port=${port + 100}`,
-  `--user-data-dir=${mkdtempSync(join(tmpdir(), "kb-synth-"))}`, "--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "about:blank"], { stdio: "ignore" });
-const stop = () => { chrome.kill(); server.kill(); };
+  `--user-data-dir=${profile}`, "--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "about:blank"], { stdio: "ignore" });
+const stop = () => { chrome.kill("SIGKILL"); server.kill(); rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); };
 process.on("exit", stop);
 
 try {
