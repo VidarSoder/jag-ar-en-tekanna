@@ -1,0 +1,28 @@
+{
+  "id": "keychron-v1-rtings",
+  "corners": [
+    [0.0401, 0.425],
+    [0.7844, 0.1426],
+    [0.9589, 0.4944],
+    [0.1479, 0.8537]
+  ],
+  "reading": {
+    "ref": "catalog:keychron-v1-max",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#2b3036",
+      "alphaCap": "#5f7089",
+      "alphaLegend": "#f2f2f2",
+      "modifierCap": "#2a2b2e",
+      "accentCap": "#e5404f"
+    }
+  },
+  "notes": "Keychron V1 (the version without a knob: an Ins key stands where the V1 Max has its knob), 75 % ANSI with Mac legends (control, option, command), 82 keys counted: the F-row in groups 0.25 u apart, Del and Ins after it, a PgUp/PgDn/Home column 0.25 u right of the main block, the arrows 0.25 u low. catalog:keychron-v1-max is the same arrangement key for key with the knob in place of Ins. Translucent smoke-grey plastic case with a rim round the keys (framed). Slate-blue alphas, number row, F1-F4, F9-F12, space and arrows; black modifiers, `~, \\|, Backspace, F5-F8, Del, Ins and the nav column; red Esc and Enter; all legends white. Caps look OSA-like (round, sculpted): oem is the nearest name. MX build from the catalog (gasket-mounted MX board), not seen. Steep view from the front left on plain wood; the USB-C cable at the back left is not part of the board.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude); corners read on 3x zoom crops of each corner, on the top face (front corners on the top edge of the front side)"
+}
