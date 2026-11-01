@@ -20,9 +20,9 @@ photo's own author, licence and source sit in the manifests listed below.
 
 | What | Licence | Where |
 |---|---|---|
-| Wikimedia Commons photos | CC0, public domain, CC BY, CC BY-SA, per photo (credited there) | `training/real-manifest.json`, `eval/gold/gold.json` (main and wide sets) |
+| Wikimedia Commons photos | CC0, public domain, CC BY, CC BY-SA, per photo (credited there) | `training/real-manifest.json`, `eval/gold/gold.json` (main and wide sets); for the reading model's cup check `training/commons-cups-manifest.json` (cups) and `training/not-cups-manifest.json` (teapots, jugs, vases and the like, `provider: wikimedia`) |
 | Openverse photos | per photo | `training/openverse-manifest.json` |
-| LVIS masks on COCO photos | masks CC BY 4.0; photos per Flickr licence | `training/collect-lvis.py`, `training/real-manifest.json` |
+| LVIS masks on COCO photos | masks CC BY 4.0; photos per Flickr licence | `training/collect-lvis.py`, `training/real-manifest.json`; the not-a-cup crops in `training/not-cups-manifest.json` (no provider) |
 | More COCO and Open Images photos, masks drawn by SAM 3 and BiRefNet-lite | photos per Flickr licence, some non-commercial only (CC BY-NC, CC BY-NC-SA) | `training/mugdata-manifest.json` (`noncommercial` per photo) |
 | Open Images V7 masks and photos | masks CC BY 4.0; photos CC BY 2.0 | `training/openimages-manifest.json` |
 | PD12M, Megalith | CC0, Public Domain Mark | `training/mugdata-manifest.json` |

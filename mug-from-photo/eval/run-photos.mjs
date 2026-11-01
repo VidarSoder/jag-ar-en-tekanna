@@ -11,7 +11,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createCutoutNet, cutOut, modelWeightsOf } from "../app/src/reading/cutout-net.js";
+import { createCutoutNet, cutOutParts, modelWeightsOf } from "../app/src/reading/cutout-net.js";
 import { createReadingNet, readingInput, readingResult, readingWeights } from "../app/src/reading/reading-net.js";
 import { fitToWorkSize } from "../app/src/reading/photo-reader.js";
 import { readMug } from "../app/src/reading/read-mug.js";
@@ -40,8 +40,10 @@ let flags = 0;
 for (const p of manifest) {
   const file = join(APP, "examples", p.file);
   const [W, H] = fitToWorkSize(...imageSize(file)), image = { width: W, height: H, data: pageRgba(file, W, H) };
-  const mask = cutOut(net, image), hint = readingResult(rgraph, rnet.run(readingInput(rgraph.input, image, mask)), image);
-  const r = readMug(image, net, { mask, hint });
+  // (with the handle's and the opening's masks, as the page's worker passes them: without the
+  // opening the fit reads the green tumbler 15° steeper than the page does)
+  const { mask, handle, opening } = cutOutParts(net, image), hint = readingResult(rgraph, rnet.run(readingInput(rgraph.input, image, mask)), image);
+  const r = readMug(image, net, { mask, handle, opening, hint });
   const prof = r.mug?.body.profile;
   const row = r.status === "mug"
     ? { status: "mug", tilt: +deg(Math.asin(r.camera.sinTilt)).toFixed(1), taper: +(prof[0] / prof[prof.length - 1]).toFixed(3), aspect: +(2 * Math.max(...prof)).toFixed(3), side: r.camera.handleSide > 0 ? "right" : r.camera.handleSide < 0 ? "left" : "none", fitRms: +(100 * r.fitRms).toFixed(2) }
