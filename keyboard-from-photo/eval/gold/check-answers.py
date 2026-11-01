@@ -44,7 +44,7 @@ def problems(answer, ids):
 
 def main():
     gold = json.loads((HERE / "gold.json").read_text())
-    ids = {e["id"] for e in gold["keyboards"] + gold["wide"]}
+    ids = {e["id"] for e in gold["keyboards"] + gold["wide"] + gold.get("private", [])}
     bad, done = 0, set()
     for f in sorted((HERE / "answers").glob("*.json")):
         answer = json.loads(f.read_text())

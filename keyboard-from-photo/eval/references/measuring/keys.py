@@ -43,7 +43,8 @@ make-reference.py places it by its outline alone. When no body has rows, the top
 fitted as on a board without bodies (one keyed case, its keyless bodies beside it).
 
 Writes <out>/keys.json (every key in u, the fit, residuals) and <out>/keys.jpg (the fitted keys
-drawn back on the photo, for checking by eye).
+drawn back on the photo, for checking by eye). A private gold photo (eval/gold/README.md) is read from
+eval/gold/private/, and the pictures that show it are kept out of git (private_board below).
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/eval/references/measuring/keys.py <id>
 """
@@ -60,7 +61,19 @@ HERE = Path(__file__).resolve().parent
 REFS = HERE.parent / "boards"
 GOLD = HERE.parents[1] / "gold"
 sys.path.insert(0, str(HERE))
-from corners import corners as fit_corners  # noqa: E402
+from corners import corners as fit_corners, gold_file  # noqa: E402
+
+PICTURES_OF_THE_PHOTO = ("keys.jpg", "overlay.jpg", "compare.jpg")
+
+
+def private_board(id_, out):
+    """True for a private gold photo (gold.json `private`: no open licence). Its board folder gets a
+    .gitignore for the pictures that show the photo, so they stay on this machine."""
+    private = any(e["id"] == id_ for e in json.loads((GOLD / "gold.json").read_text()).get("private", []))
+    if private:
+        (out / ".gitignore").write_text("# a private gold photo (eval/gold/README.md): the pictures that show it stay local\n"
+                                        + "".join(f"{n}\n" for n in PICTURES_OF_THE_PHOTO))
+    return private
 
 
 def homography(src, dst):
@@ -340,7 +353,8 @@ def main():
     id_ = sys.argv[1]
     out = REFS / id_
     layout = json.loads((out / "layout.json").read_text())
-    photo = Image.open(GOLD / "photos" / f"{id_}.jpg").convert("RGB")
+    private_board(id_, out)
+    photo = Image.open(gold_file("photos", f"{id_}.jpg")).convert("RGB")
     if any(own.get("rows") for own in layout.get("bodies", {}).values()):   # a split board: each body fitted on its own
         shared = {k: v for k, v in layout.items() if k not in ("bodies", "rows", "blocks", "anchors")}
         result, drawn = {"bodies": {}, "keys": []}, []

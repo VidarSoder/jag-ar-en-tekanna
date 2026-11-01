@@ -31,6 +31,8 @@ SCHEMA = Draft202012Validator(json.loads((PART / "description" / "keyboard-1.sch
                               format_checker=FormatChecker())
 # Built references only: a board still being read has its layout and no model yet.
 BOARDS = sorted(b for b in (PART / "eval" / "references" / "boards").iterdir() if (b / "model.glb").exists())
+# Private gold photos (no open licence, never committed): their models are built without the photo.
+PRIVATE = {e["id"] for e in json.loads((PART / "eval" / "gold" / "gold.json").read_text()).get("private", [])}
 B = None
 
 
@@ -58,7 +60,7 @@ class DescriptionsBuild(unittest.TestCase):
             with self.subTest(board=board.name):
                 ref = json.loads((board / "reference.json").read_text())
                 kb = ref["keyboard"]
-                photo = Image.open(PART / "eval" / "gold" / "photos" / f"{board.name}.jpg").convert("RGB")
+                photo = None if board.name in PRIVATE else Image.open(PART / "eval" / "gold" / "photos" / f"{board.name}.jpg").convert("RGB")
                 glb = B.build(kb, photo=photo, camera=ref["camera"]).glb
                 self.assertTrue(glb == (board / "model.glb").read_bytes(),
                                 "the model built from reference.json's keyboard differs from model.glb")

@@ -128,8 +128,9 @@ def about(made):
     apple = sum("apple" in x.get("tags", []) for x in everything)
     polygons = sum(any(f.startswith("polygon") for f in x.get("fixes", [])) for x in everything)
     refs = []
+    private = {x["id"] for x in gold.get("private", [])}     # scored on photos only we have: not on the page
     for board in sorted(REFS.iterdir()):
-        if (board / "check.json").exists():
+        if (board / "check.json").exists() and board.name not in private:
             check = json.loads((board / "check.json").read_text())
             name = next((x["title_sv"] for x in everything if x["id"] == board.name), board.name)
             refs.append((board.name, name, check))

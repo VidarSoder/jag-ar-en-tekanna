@@ -41,7 +41,8 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "measuring"))
 sys.path.insert(0, str(HERE.parent.parent / "building"))
 from builder import Builder  # noqa: E402
-from keys import apply_h, corners_of, homography, parse, to_straight, turn  # noqa: E402
+from corners import gold_file  # noqa: E402
+from keys import apply_h, corners_of, homography, parse, private_board, to_straight, turn  # noqa: E402
 from viewing.camera import Camera, fit_camera, place_on_case, ray_to_plane  # noqa: E402
 from viewing.render import edges, rasterize, shade  # noqa: E402
 
@@ -269,7 +270,7 @@ def assemble(id_, layout, keyed, alpha, case_rgb, footprint):
         **({"features": meta["features"]} if "features" in meta else {}),   # knobs, rollers, screens off the key grid (keyboard/1 features)
         "case": {**meta.get("case", {}), "colour": hex_of(case_rgb),
                  "footprintMm": {"width": round(float(width_mm), 1), "depth": round(float(depth_mm), 1)}},
-        "provenanceDefault": {"source": "measured", "by": "claude", "ref": f"eval/gold/photos/{id_}.jpg",
+        "provenanceDefault": {"source": "measured", "by": "claude", "ref": str(gold_file("photos", f"{id_}.jpg").relative_to(GOLD.parents[1])),
                               "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."},
         "provenance": meta.get("provenance", {}),
         "notes": layout.get("about", ""),
@@ -645,7 +646,7 @@ def to_image(rgb, background=(246, 245, 242)):
 def hidden_of(id_, shape):
     """Where something else hides the board in the photo (gold.json "ignore" boxes, shares of width and
     height, cut from the mask by make-masks.py): left out of the score on both sides."""
-    entry = next((e for s in ("keyboards", "wide") for e in json.loads((GOLD / "gold.json").read_text())[s] if e["id"] == id_), {})
+    entry = next((e for s in ("keyboards", "wide", "private") for e in json.loads((GOLD / "gold.json").read_text()).get(s, []) if e["id"] == id_), {})
     hidden = np.zeros(shape, bool)
     h, w = shape
     for x0, y0, x1, y1 in entry.get("ignore", []):
@@ -659,8 +660,11 @@ def make(id_):
     fit = json.loads((out / "keys.json").read_text())
     global PITCH
     PITCH = layout.get("describe", {}).get("pitchMm", 19.05)
-    photo = Image.open(GOLD / "photos" / f"{id_}.jpg").convert("RGB")
-    mask = Image.open(GOLD / "masks" / f"{id_}.png").convert("L")
+    private = private_board(id_, out)                        # no open licence: none of its pixels go into the model
+    if private and any("photoBoxPx" in d or "photoQuadPx" in d for d in layout.get("describe", {}).get("decals") or []):
+        sys.exit(f"{id_}: a private photo's decals would carry its pixels into model.glb; leave them out and note them")
+    photo = Image.open(gold_file("photos", f"{id_}.jpg")).convert("RGB")
+    mask = Image.open(gold_file("masks", f"{id_}.png")).convert("L")
     kb, case = describe(id_, layout, fit, photo, mask)
     complete(kb, case, layout, fit)
     split = bool(keyed_bodies(layout))
@@ -727,7 +731,7 @@ def make(id_):
                                                              "note": "Boxed in the photo by eye; placed on the case top through the fitted camera."}
     ref = to_ref(kb)                                          # the camera as recorded, so a rebuild matches byte for byte
     case = ref["case"]
-    glb, points, tris, mats, uvs, atlas, plain = build(kb, photo=photo, camera=cam.as_json())
+    glb, points, tris, mats, uvs, atlas, plain = build(kb, photo=None if private else photo, camera=cam.as_json())
     (out / "model.glb").write_bytes(glb)
     colours = {m: np.array([int(m[i:i + 2], 16) for i in (5, 7, 9)]) / 255 for m in set(mats) if m.startswith("key:")}
     colours["case"] = colours["deck"] = colours["decal"] = np.array([int(kb["case"]["colour"][i:i + 2], 16) for i in (1, 3, 5)]) / 255

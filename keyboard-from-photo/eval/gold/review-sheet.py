@@ -62,12 +62,13 @@ def main():
     sets = json.loads((HERE / "gold.json").read_text())
     gold = sets["wide" if "--set" in flags else "keyboards"]
     if ids:
-        gold = [g for g in sets["keyboards"] + sets["wide"] if g["id"] in ids]
+        gold = [g for g in sets["keyboards"] + sets["wide"] + sets.get("private", []) if g["id"] in ids]
     suggested = json.loads((HERE / "teacher-corners.json").read_text()) if (HERE / "teacher-corners.json").exists() else {}
     size = (1400, 1050) if len(ids) == 1 else (TILE_W, TILE_H)
     tiles = []
     for g in gold:
         m = HERE / "masks" / f"{g['id']}.png"
+        m = m if m.exists() else HERE / "private" / "masks" / m.name   # a private photo's mask (README.md)
         corners = g.get("corners")
         tiles.append(draw(Image.open(HERE / g["photo"]), Image.open(m) if m.exists() else None, corners,
                           None if corners else suggested.get(g["id"]), g["id"], size, grid))

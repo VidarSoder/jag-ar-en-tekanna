@@ -13,6 +13,9 @@ quads, one per piece of the mask, left to right): the piece's convex hull simpli
 and moved by eye on the review sheet, never copied unchecked.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/eval/gold/make-masks.py [--fixes-only] [ids...]
+
+A private photo's (gold.json `private`) teacher mask and mask go to private/teacher/ and
+private/masks/ beside it, out of git; with private/ not linked, it is skipped.
 """
 
 import json
@@ -146,24 +149,29 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     fixes_only = "--fixes-only" in sys.argv
     sets = json.loads((HERE / "gold.json").read_text())
-    gold = sets["keyboards"] + sets.get("wide", [])
+    gold = sets["keyboards"] + sets.get("wide", []) + sets.get("private", [])
+    private = {g["id"] for g in sets.get("private", [])}
     wanted = set(args)
-    (HERE / "teacher").mkdir(exist_ok=True)
-    (HERE / "masks").mkdir(exist_ok=True)
     corners_path = HERE / "teacher-corners.json"
     corners = json.loads(corners_path.read_text()) if corners_path.exists() else {}
     session = None
     for g in gold:
         if wanted and g["id"] not in wanted:
             continue
+        base = HERE / "private" if g["id"] in private else HERE   # a private photo's masks stay with it, out of git
+        if not (HERE / g["photo"]).exists():
+            print(g["id"], "skipped: its photo is not here (a private photo: eval/gold/private is not linked)")
+            continue
+        (base / "teacher").mkdir(exist_ok=True)
+        (base / "masks").mkdir(exist_ok=True)
         if not fixes_only:
             from rembg import new_session, remove
             session = session or new_session(MODEL)
             photo = Image.open(HERE / g["photo"]).convert("RGB")
             alpha = remove(photo, session=session, only_mask=True)
-            alpha.point(lambda v: 255 if v >= 128 else 0).convert("L").save(HERE / "teacher" / f"{g['id']}.png", optimize=True)
-        mask = apply_fixes(np.array(Image.open(HERE / "teacher" / f"{g['id']}.png")) > 127, g)
-        Image.fromarray((mask * 255).astype(np.uint8)).save(HERE / "masks" / f"{g['id']}.png", optimize=True)
+            alpha.point(lambda v: 255 if v >= 128 else 0).convert("L").save(base / "teacher" / f"{g['id']}.png", optimize=True)
+        mask = apply_fixes(np.array(Image.open(base / "teacher" / f"{g['id']}.png")) > 127, g)
+        Image.fromarray((mask * 255).astype(np.uint8)).save(base / "masks" / f"{g['id']}.png", optimize=True)
         lab, n = ndimage.label(mask)
         pieces = sorted((lab == i for i in range(1, n + 1)), key=lambda p: np.nonzero(p)[1].mean())
         corners[g["id"]] = [q for q in (four_corners(p) for p in pieces) if q]
