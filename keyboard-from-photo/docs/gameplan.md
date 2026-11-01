@@ -146,7 +146,8 @@ the references (`training/keys/score-references.py`), with 65 references on main
    and real set). Before any backbone ships, it is exported and timed in a real browser. **The bar: under one
    second for a photo on an ordinary phone.**
 7. **A big teacher, then a student that copies it** (distillation, the owner's go on 2026-11-01): after r6,
-   the biggest ConvNeXt (ImageNet-22k) that fits the 5070 at 512 px trains on all the data for 150,000
+   the biggest ConvNeXt that fits the 5070 at 512 px, preferably one trained from DINOv3 (Meta's 7B model, 1.7
+   billion photos, distilled into ConvNeXt; free), trains on all the data for 150,000
    steps, as long as it takes (it resumes if stopped); it is never shipped. r7 is r6 taught by it, the
    browser-sized model the ratchet then judges.
 8. **The names judge** (Claude plus a local VLM) on the clean real photos, when the owner says yes to

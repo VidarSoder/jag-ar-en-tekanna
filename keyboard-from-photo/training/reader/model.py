@@ -41,7 +41,9 @@ BACKBONES = {
 TIMM_BACKBONES = {"repvit_m0_9": "repvit_m0_9.dist_450e_in1k", "repvit_m1_1": "repvit_m1_1.dist_450e_in1k",
                   "mnv4m": "mobilenetv4_conv_medium.e250_r384_in12k_ft_in1k",   # ImageNet-12k; only convolutions and ReLU
                   "convnext_small": "convnext_small.fb_in22k_ft_in1k",   # the ConvNeXts: teachers, never shipped (too big for a page)
-                  "convnext_base": "convnext_base.fb_in22k_ft_in1k", "convnext_large": "convnext_large.fb_in22k_ft_in1k"}
+                  "convnext_base": "convnext_base.fb_in22k_ft_in1k", "convnext_large": "convnext_large.fb_in22k_ft_in1k",
+                  "convnext_base_dinov3": "convnext_base.dinov3_lvd1689m",     # DINOv3 7B distilled (1.7 billion photos)
+                  "convnext_large_dinov3": "convnext_large.dinov3_lvd1689m"}
 
 
 class TimmTaps(nn.Module):
