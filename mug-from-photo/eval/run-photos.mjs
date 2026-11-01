@@ -5,7 +5,7 @@
 // tilt by more than 8°. A new model or reading change is not shipped with a flag it cannot
 // explain (Koppsax-12 shipped a cone for the striped Moomin; the gold sets did not show it).
 //
-//   node mug-from-photo/eval/run-photos.mjs [--cutout-model <dir>] [--overlays <dir>] [--record]
+//   node mug-from-photo/eval/run-photos.mjs [--cutout-model <dir>] [--reading-model <dir>] [--overlays <dir>] [--record]
 // --record writes the baseline. Decoding uses ImageMagick, as the other harnesses do.
 
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
@@ -27,7 +27,7 @@ const LIMITS = { taper: 1 / 6, aspect: 1 / 6, tilt: 8 };
 const cdir = option("--cutout-model") ?? join(APP, "models", "cutout"), cbin = readFileSync(join(cdir, "model.bin"));
 const cgraph = JSON.parse(readFileSync(join(cdir, "model.json"), "utf8"));
 const net = createCutoutNet(cgraph, modelWeightsOf(cgraph, cbin));
-const rdir = join(APP, "models", "reading"), rgraph = JSON.parse(readFileSync(join(rdir, "model.json"), "utf8")), rbin = readFileSync(join(rdir, "model.bin"));
+const rdir = option("--reading-model") ?? join(APP, "models", "reading"), rgraph = JSON.parse(readFileSync(join(rdir, "model.json"), "utf8")), rbin = readFileSync(join(rdir, "model.bin"));
 const rnet = createReadingNet(rgraph, readingWeights(rgraph, rbin.buffer.slice(rbin.byteOffset, rbin.byteOffset + rbin.length)));
 const overlays = option("--overlays");
 if (overlays) mkdirSync(overlays, { recursive: true });

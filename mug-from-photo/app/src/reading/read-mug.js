@@ -17,10 +17,10 @@ export function readMug(image, net, { onProgress = () => {}, mask: given = null,
   onProgress(0.3);
   const byModel = readWithCutout(image, mask, { onProgress: (f) => onProgress(0.3 + 0.6 * f), hint, camera, handle, opening });
   byModel.cutMs = cutMs;
-  // A photo the learned reading sees from above stays turned away: the reader's own
-  // cut-outs would only find the same mug again, without the hint. Nor are they tried when
+  // A photo the learned reading sees from above, or as no cup, stays turned away: the reader's
+  // own cut-outs would only find the same thing again, without the hint. Nor are they tried when
   // the trained cut-out found next to nothing (MIN_CUTOUT_FOR_OWN).
-  if (byModel.status === "mug" || byModel.fromAbove || cutoutShare(mask, image.width, image.height) < MIN_CUTOUT_FOR_OWN) return byModel;
+  if (byModel.status === "mug" || byModel.fromAbove || byModel.notCup || cutoutShare(mask, image.width, image.height) < MIN_CUTOUT_FOR_OWN) return byModel;
   const own = preferNearMiss(byModel, readPhoto(image, { onProgress: (f) => onProgress(0.9 + 0.1 * f) }));
   return own.status === "mug" ? { ...own, cutMs } : byModel;
 }

@@ -145,8 +145,9 @@ const name = (seed) => `s${String(seed).padStart(6, "0")}`;
     process.exit(0);
   }
   const made = readdirSync(join(OUT, "photos")).length;
-  // How many exist, in git (the photos are not), for the "Hur funkar det" page.
-  writeFileSync(join(HERE, "..", "synth-made.json"), JSON.stringify({ photos: made, size: SIZE, note: "synthetic photos in data/synth, counted by make-synth.mjs" }, null, 1) + "\n");
+  // How many exist, in git (the photos are not), for the "Hur funkar det" page; a look elsewhere
+  // (--out) is not the training set and leaves the count alone.
+  if (OUT === join(DATA, "synth")) writeFileSync(join(HERE, "..", "synth-made.json"), JSON.stringify({ photos: made, size: SIZE, note: "synthetic photos in data/synth, counted by make-synth.mjs" }, null, 1) + "\n");
   console.log(`\n${made} synthetic photos in ${OUT} (${skipped} seeds skipped: mugs the builder refuses)`);
   ws.close();
 } finally {

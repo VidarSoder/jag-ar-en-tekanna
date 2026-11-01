@@ -1,9 +1,10 @@
 """Export a trained reading model (train-reading.py) for the browser, like export-js.py does for
 the cut-out model: the layers as JSON (batch norm folded in) and the weights as one file at
 half precision (float16, half the size; the page widens them to float32 on load), read by
-app/src/reading/reading-net.js and reading-gpu.js. The network is MobileNetV3-Small with a fourth
-input channel (the cut-out mask), a global average, and two fully connected layers; the
-JSON names where each output sits (tilt, base and rim points, profile, handle). Also writes a
+app/src/reading/reading-net.js and cutout-gpu.js. The network is MobileNetV3-Small, MobileNetV4 or
+RepViT (reparameterised first) with a fourth input channel (the cut-out mask), a global average,
+and two fully connected layers; the JSON names where each output sits (tilt, base and rim points,
+profile, handle, and from r6 the tilt's bins and the cup check). Also writes a
 reference input and output for the test.
 
     mug-from-photo/training/.venv/bin/python mug-from-photo/training/export-reading.py <run name> [--out <dir>]
@@ -55,11 +56,17 @@ def main():
     net.load_state_dict(state)
     net.eval()
     w = ex.Writer()
+    if backbone.startswith("repvit_"):
+        from timm.utils.model import reparameterize_model
+        net = reparameterize_model(net)
+        features = ex.repvit_stem(net.features[0], w) + [b for st in net.features[1:] for b in ex.repvit_stage(st, w)]
+    else:
+        features = ex.stage_timm(net.features, w) if backbone == "mnv4s" else ex.stage(net.features, w)
     slices = {k: [s.start, min(s.stop, tr.N_OUT)] for k, s in tr.SLICES.items() if s.start < tr.N_OUT}
     graph = {
         "format": "reading-net/1", "run": name, "input": size, "dtype": "float16",
         "mean": net.mean.view(-1).tolist(), "std": net.std.view(-1).tolist(),
-        "features": ex.stage_timm(net.features, w) if backbone == "mnv4s" else ex.stage(net.features, w),
+        "features": features,
         "head": [linear(net.head[0], "hardswish", w), linear(net.head[3], None, w)],
         "outputs": slices,
     }

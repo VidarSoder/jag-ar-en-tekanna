@@ -155,7 +155,7 @@ onmessage = async ({ data: job }) => {
       if (mask && fitPool) {
         progress("read")(0.3);
         reading = await readWithCutoutAsync(work, mask, fitPool, { hint, camera, handle, opening });
-        if (reading.status !== "mug" && !reading.fromAbove && cutoutShare(mask, work.width, work.height) >= MIN_CUTOUT_FOR_OWN) { // the reader's own cut-outs, as readMug does
+        if (reading.status !== "mug" && !reading.fromAbove && !reading.notCup && cutoutShare(mask, work.width, work.height) >= MIN_CUTOUT_FOR_OWN) { // the reader's own cut-outs, as readMug does
           const own = preferNearMiss(reading, readPhoto(work, { onProgress: (f) => progress("read")(0.9 + 0.1 * f) }));
           if (own.status === "mug") reading = own;
         }

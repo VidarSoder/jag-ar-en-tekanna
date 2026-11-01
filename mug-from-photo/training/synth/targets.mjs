@@ -6,7 +6,10 @@
 // it is a close phone shot (scene.js, from seed 24000); from seed 28000, which real cup's wall it
 // has (profile-bank.json), if any. -> data/synth/targets.jsonl
 //
-//   node mug-from-photo/training/synth/targets.mjs
+//   node mug-from-photo/training/synth/targets.mjs [--synth <dir>]
+//
+// --synth reads scenes.jsonl from, and writes targets.jsonl to, another folder than data/synth
+// (a copy of the scenes elsewhere, when the drive that holds data/synth is away).
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -15,7 +18,7 @@ import { buildMesh } from "../../app/src/building/mesh.js";
 import { kindOf, randomMug, randomScene, rng } from "./scene.js";
 import { cameraOf, project } from "./camera.js";
 
-const SYNTH = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "synth");
+const SYNTH = process.argv.includes("--synth") ? process.argv[process.argv.indexOf("--synth") + 1] : join(dirname(fileURLToPath(import.meta.url)), "..", "data", "synth");
 const out = [];
 for (const line of readFileSync(join(SYNTH, "scenes.jsonl"), "utf8").split("\n").filter(Boolean)) {
   const meta = JSON.parse(line), scene = randomScene(meta.seed);

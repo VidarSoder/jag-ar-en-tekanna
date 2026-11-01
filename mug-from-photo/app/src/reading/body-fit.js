@@ -126,7 +126,8 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
     // Every HINT_STEP degrees across the window first, then refined around the best: the error
     // need not have one valley in a window this wide (a mug at eye level in a cluttered cupboard
     // settled at 20° where 12° fits best, with the learned guess at 14°).
-    const deg = (hint.tilt * 180) / Math.PI, window = hint.window ?? 8;
+    // (clamped: a hint above 68° would leave the window empty past the 60° the fit goes to)
+    const deg = Math.min(Math.max((hint.tilt * 180) / Math.PI, 0), 60), window = hint.window ?? 8;
     const lo = Math.max(deg - window, 0), hi = Math.min(deg + window, 60);
     let best = null, bestOutline = null;
     for (let d = lo; d <= hi + 1e-9; d += HINT_STEP) {

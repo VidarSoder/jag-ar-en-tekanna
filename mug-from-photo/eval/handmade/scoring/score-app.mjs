@@ -86,7 +86,7 @@ for (const id of ids) {
   // Tilt.
   const appTilt = (Math.asin(cam.sinTilt) * 180) / Math.PI;
   row.tilt = { app: +appTilt.toFixed(2), ref: +ref.camera.elevationDeg.toFixed(2), error: +Math.abs(appTilt - ref.camera.elevationDeg).toFixed(2) };
-  row.camera = { front: cam.front ? { b: +cam.front.b.toFixed(1), contrast: +cam.front.contrast.toFixed(2) } : null, near: +(cam.near || 0).toFixed(3), persp: +(cam.persp || 0).toFixed(3), heightPx: +cam.heightPx.toFixed(1), rimY: +cam.rimY.toFixed(1), baseY: +cam.baseY.toFixed(1) };
+  row.camera = { front: cam.front ? { b: cam.front.b != null ? +cam.front.b.toFixed(1) : null, contrast: +cam.front.contrast.toFixed(2) } : null, near: +(cam.near || 0).toFixed(3), persp: +(cam.persp || 0).toFixed(3), heightPx: +cam.heightPx.toFixed(1), rimY: +cam.rimY.toFixed(1), baseY: +cam.baseY.toFixed(1) };
   // Profile.
   const rim = R(1);
   let sum = 0, n = 0, signed = 0;

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 import { EXAMPLES } from "../app/src/description/examples.js";
 import { radiusAt } from "../app/src/description/mug.js";
-import { readPhoto } from "../app/src/reading/photo-reader.js";
+import { readPhoto, readWithCutout } from "../app/src/reading/photo-reader.js";
 
 // Draws a mug the way a camera tilted down by `tiltDeg` sees it (orthographic), on a plain background.
 // persp: how much steeper (radians) the camera looks at the base than at the rim (a close camera).
@@ -62,6 +62,16 @@ for (const [name, tilt, side, persp = 0] of cases) {
     }
   });
 }
+
+test("a learned tilt steeper than the fit searches, not seen as from above, is read, not a crash", () => {
+  // Koppkik r6 read a half-covered mug at 70°+ while its tilt bins said "not from above"; the
+  // fit's window around the hint was then empty and the reading threw.
+  const image = draw(EXAMPLES.latte, { tiltDeg: 40, side: 1 });
+  const mask = new Uint8Array(image.width * image.height);
+  for (let i = 0; i < mask.length; i++) mask[i] = image.data[i * 4] !== 232 ? 1 : 0;
+  const result = readWithCutout(image, mask, { hint: { tilt: (75 * Math.PI) / 180, above: 0 } });
+  assert.notEqual(result.message, "kunde inte läsa fotot", "the reading threw");
+});
 
 test("a blank photo is rejected with a reason", () => {
   const W = 200, data = new Uint8ClampedArray(W * W * 4).fill(200);

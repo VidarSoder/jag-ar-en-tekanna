@@ -57,6 +57,12 @@ export const MIN_CUTOUT_FOR_OWN = 0.05;
 // the YCB rig photos it reads side views at 9–44°, the borderline ones at 59–64° and those
 // from above at 69–74°.
 const FROM_ABOVE = (65 * Math.PI) / 180;
+// A reading model with tilt bins (reading-r6 on) says how sure it is instead: a photo counts as
+// taken from above when at least this share of its tilt lies above FROM_ABOVE.
+const ABOVE_SURE = 0.8;
+// And whether the photo shows a cup at all: under this, it is turned away as something else
+// (a teapot, a jug, a vase, a bowl, a jar), which the fit alone would read as a cup.
+const CUP_SURE = 0.2;
 // Straight walls (straightWalls): how close the camera may be (1 / its distance in mug
 // heights: far away, 4, 2.2 and 1.5 heights; a phone close-up is ~1.5–2), and how much
 // worse the outline may fit for a straight wall (as a share of the free fit's RMS error).
@@ -104,6 +110,7 @@ function read(image, trace, onProgress) {
 export function readWithCutout(image, mask, { onProgress = () => {}, hint = null, camera = null, handle = null, opening = null } = {}) {
   const started = performance.now();
   try {
+    if (notCup(hint)) return { ...reject(NOT_CUP), notCup: true, readMs: performance.now() - started };
     if (aboveBy(hint, camera, mask, image)) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
     // Read once per way of finding the axis (AXES); the reading that fits best is kept.
     const read = (h, cam = null, open = opening, smoothing = undefined) => {
@@ -160,6 +167,7 @@ export const preferNearMiss = (byModel, own) => (own.status === "mug" && byModel
 export async function readWithCutoutAsync(image, mask, fitAll, { hint = null, camera = null, handle = null, opening = null } = {}) {
   const started = performance.now();
   try {
+    if (notCup(hint)) return { ...reject(NOT_CUP), notCup: true, readMs: performance.now() - started };
     if (aboveBy(hint, camera, mask, image)) return { ...reject("fotot verkar vara taget uppifrån: ta det från sidan, så att koppens profil syns"), fromAbove: true, readMs: performance.now() - started };
     // The readings per axis run side by side: their fit jobs go to fitAll together.
     const read = async (h, cam = null, open = opening, smoothing = undefined) => {
@@ -400,8 +408,12 @@ function aboveBy(hint, camera, mask, { width: W, height: Hh }) {
     for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) if (mask[y * W + x]) { if (first < 0) first = y; last = y; break; }
     return first >= 0 && cameraTilt(camera, (first + last) / 2, W, Hh) > FROM_ABOVE;
   }
-  return !!hint && hint.tilt > FROM_ABOVE;
+  return !!hint && (hint.above != null ? hint.above >= ABOVE_SURE : hint.tilt > FROM_ABOVE);
 }
+
+// The reading model's call that the photo shows something else than a cup.
+const notCup = (hint) => hint?.cup != null && hint.cup < CUP_SURE;
+const NOT_CUP = "det här ser inte ut som en kopp: fotografera en kopp från sidan";
 
 // Most mugs have straight walls, but a fit that may shape the wall freely bends it inward
 // at the base (a V where the mug is a straight cone or cylinder): from a close camera the

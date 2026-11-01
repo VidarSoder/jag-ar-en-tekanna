@@ -39,7 +39,7 @@ def main():
     size = json.loads(metrics.read_text())["args"].get("input", 224) if metrics.exists() else 224
     state = torch.load(run / "model.pt", map_location="cpu")
     tr.N_OUT = state["head.3.weight"].shape[0]
-    net = tr.ReadingNet(pretrained=False)
+    net = tr.ReadingNet(pretrained=False, backbone=json.loads(metrics.read_text())["args"].get("backbone", "mnv3s") if metrics.exists() else "mnv3s")
     net.load_state_dict(state)
     net.eval()
     S = tr.SLICES

@@ -47,7 +47,7 @@ def main():
     else:
         state = torch.load(run / "model.pt", map_location="cpu")
         tr.N_OUT = state["head.3.weight"].shape[0]  # earlier runs had no side classes
-        net = tr.ReadingNet(pretrained=False)
+        net = tr.ReadingNet(pretrained=False, backbone=json.loads(metrics.read_text())["args"].get("backbone", "mnv3s") if metrics.exists() else "mnv3s")
         net.load_state_dict(state)
         net.eval()
     rows = []

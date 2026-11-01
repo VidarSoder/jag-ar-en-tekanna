@@ -104,48 +104,60 @@ def stage_timm(seq, w):
     return blocks
 
 
+def repvit_conv(c, w, act=None):
+    assert isinstance(c, nn.Conv2d), type(c)
+    return conv_bn(c, None, act, w)
+
+
+def repvit_mlp(m, w):
+    """A channel mixer (1x1, GELU, 1x1) with its skip."""
+    assert isinstance(m.act, nn.GELU) and m.act.approximate == "none"
+    return {"residual": True, "layers": [repvit_conv(m.conv1, w, "gelu"), repvit_conv(m.conv2, w)]}
+
+
+def repvit_block(b, w):
+    """A RepViT block is two of ours: the depthwise token mixer with its squeeze-excite, then the
+    channel mixer with its skip."""
+    layers = [repvit_conv(b.token_mixer, w)]
+    if not isinstance(b.se, nn.Identity):
+        se = b.se
+        assert not se.add_maxpool and isinstance(se.bn, nn.Identity) and isinstance(se.act, nn.ReLU) and type(se.gate).__name__ == "Sigmoid"  # torch's or timm's
+        layers.append({"op": "se", "gate": "sigmoid", "c": se.fc1.in_channels, "sq": se.fc1.out_channels,
+                       "w1": w.add(se.fc1.weight.detach().numpy()), "b1": w.add(se.fc1.bias.detach().numpy()),
+                       "w2": w.add(se.fc2.weight.detach().numpy()), "b2": w.add(se.fc2.bias.detach().numpy())})
+    return [{"residual": False, "layers": layers}, repvit_mlp(b.channel_mixer, w)]
+
+
+def repvit_stage(st, w):
+    """A RepViT stage as the browser's blocks; a downsample is a block, the strided depthwise and
+    1x1 convolutions, and its feed-forward with a skip. After reparameterize_model."""
+    blocks, d = [], st.downsample
+    if not isinstance(d, nn.Identity):
+        blocks += repvit_block(d.pre_block, w)
+        blocks.append({"residual": False, "layers": [repvit_conv(d.spatial_downsample, w), repvit_conv(d.channel_downsample, w)]})
+        blocks.append(repvit_mlp(d.ffn, w))
+    for b in st.blocks:
+        blocks += repvit_block(b, w)
+    return blocks
+
+
+def repvit_stem(stem, w):
+    """RepViT's stem: a strided 3x3 with GELU, then another."""
+    assert isinstance(stem.act1, nn.GELU)
+    return [{"residual": False, "layers": [repvit_conv(stem.conv1, w, "gelu"), repvit_conv(stem.conv2, w)]}]
+
+
 def stage_repvit(net, w):
     """RepViT as the browser's blocks, after reparameterize_model: our stride-2 stem on the photo
     (s2), then RepViT's stem and first stage, also on the photo (s4), and its next two stages
-    (s8, s16). A RepViT block is two of ours: the depthwise token mixer with its squeeze-excite,
-    then the channel mixer (1x1, GELU, 1x1) with its skip; a downsample is a block, the strided
-    depthwise and 1x1 convolutions, and its feed-forward with a skip."""
+    (s8, s16)."""
     body = net.taps.body
-
-    def conv(c, act=None):
-        assert isinstance(c, nn.Conv2d), type(c)
-        return conv_bn(c, None, act, w)
-
-    def mlp(m):
-        assert isinstance(m.act, nn.GELU) and m.act.approximate == "none"
-        return {"residual": True, "layers": [conv(m.conv1, "gelu"), conv(m.conv2)]}
-
-    def block(b):
-        layers = [conv(b.token_mixer)]
-        if not isinstance(b.se, nn.Identity):
-            se = b.se
-            assert not se.add_maxpool and isinstance(se.bn, nn.Identity) and isinstance(se.act, nn.ReLU) and type(se.gate).__name__ == "Sigmoid"  # torch's or timm's
-            layers.append({"op": "se", "gate": "sigmoid", "c": se.fc1.in_channels, "sq": se.fc1.out_channels,
-                           "w1": w.add(se.fc1.weight.detach().numpy()), "b1": w.add(se.fc1.bias.detach().numpy()),
-                           "w2": w.add(se.fc2.weight.detach().numpy()), "b2": w.add(se.fc2.bias.detach().numpy())})
-        return [{"residual": False, "layers": layers}, mlp(b.channel_mixer)]
-
-    def stage(st):
-        blocks, d = [], st.downsample
-        if not isinstance(d, nn.Identity):
-            blocks += block(d.pre_block)
-            blocks.append({"residual": False, "layers": [conv(d.spatial_downsample), conv(d.channel_downsample)]})
-            blocks.append(mlp(d.ffn))
-        for b in st.blocks:
-            blocks += block(b)
-        return blocks
-
-    assert net.taps.at == {4: 0, 8: 1, 16: 2} and isinstance(body.stem.act1, nn.GELU)
+    assert net.taps.at == {4: 0, 8: 1, 16: 2}
     stem = net.taps.stem
     return {"s2": [{"residual": False, "layers": [conv_bn(stem[0], stem[1], "relu", w)]}],
             "s4From": "input",
-            "s4": [{"residual": False, "layers": [conv(body.stem.conv1, "gelu"), conv(body.stem.conv2)]}] + stage(body.stages_0),
-            "s8": stage(body.stages_1), "s16": stage(body.stages_2)}
+            "s4": repvit_stem(body.stem, w) + repvit_stage(body.stages_0, w),
+            "s8": repvit_stage(body.stages_1, w), "s16": repvit_stage(body.stages_2, w)}
 
 
 def separable(seq, w):

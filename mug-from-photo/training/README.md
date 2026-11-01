@@ -17,10 +17,20 @@ training/
 ├── collect-photos.py      openly licensed photos from Wikimedia Commons (never the gold ones): mugs -> data/real/,
 │                          --set backgrounds (tables, counters, cafés, no mugs) -> data/backgrounds/
 ├── collect-openverse.py   more mug photos from Openverse (Flickr, Commons, museums), searched with photo-queries.json;
-│                          licences and links from Openverse itself -> data/openverse/, openverse-manifest.json
+│                          licences and links from Openverse itself -> data/openverse/, openverse-manifest.json;
+│                          --not-cups: teapots, jugs, vases, bowls, jars (not-cup-queries.json) -> data/not-cups/,
+│                          not-cups-manifest.json; --cups: cups from the same sources (cup-queries.json) ->
+│                          data/commons-cups/, commons-cups-manifest.json; --commons: from Wikimedia Commons directly
 ├── photo-queries.json     the search queries, written by DeepSeek (labeling/suggest-queries.py)
+├── not-cup-queries.json   the not-a-cup queries (by hand), for the reading model's cup check
+├── not-cups-manifest.json the not-a-cup photos' sources, licences and credits (Commons and LVIS)
+├── cup-queries.json       the cup queries (by hand), so the cup check does not learn "a Commons photo is not a cup"
+├── commons-cups-manifest.json  those cups' sources, licences and credits
 ├── collect-lvis.py        mug photos with masks drawn by people: LVIS v1 on COCO photos with a usable licence,
-│                          each cropped around one mug -> data/lvis/, lvis-manifest.json
+│                          each cropped around one mug -> data/lvis/, lvis-manifest.json; --not-cups: LVIS's
+│                          teapots, jugs, vases, bowls, jars, ... with no cup in the crop -> data/not-cups/
+├── cutout-masks.py        the shipped cut-out's masks (two passes, as the page) of the accepted real photos, the
+│                          rejected one-mug photos, the Commons cups and the not-a-cup photos -> data/<run>-masks/, what train-reading.py --real-masks reads them through
 ├── collect-openimages.py  cups with masks drawn by people: Open Images v7 (CC BY 2.0 photos), read from the
 │                          owner's MugData copy on the external disk -> data/openimages/, openimages-manifest.json
 ├── collect-mugdata.py     the owner's MugData photos without masks (CC0, public domain, CC BY), metadata
@@ -105,7 +115,10 @@ training/
 │                              distributed, merged in by scene.js): each profile with source, licence, credit, url, proportions, handle, and
 │                              the rejected meshes with the reason (in git)
 ├── train-reading.py       the reading model: photo + mask -> tilt, base/rim points, profile, handle (side, curve,
-│                          size), wall, in one pass; trained on the synthetic truth (synth/targets.mjs)
+│                          size), wall, in one pass; trained on the synthetic truth (synth/targets.mjs); from r6
+│                          also the tilt as 5-degree bins (how sure "from above" is) and a cup check (cup or not),
+│                          on MobileNetV3-Small, MobileNetV4 or RepViT-M0.9 (three stages); --not-cups and
+│                          --more-cups add the not-a-cup photos and cups from the same sources, read through --real-masks
 ├── eval-reading.py        a reading run scored on the YCB rig photos (exact tilt and profile) -> runs/<name>/ycb.json
 ├── predict-reading.py     a reading run's readings of the gold photos, for eval/run-gold.mjs --reading or --hint
 ├── train-cutout.py        training on CUDA or MPS, real and synthetic photos mixed, scored on the gold set (never trained on) -> runs/<name>/
