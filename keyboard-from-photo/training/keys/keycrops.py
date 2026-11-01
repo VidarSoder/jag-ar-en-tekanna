@@ -49,8 +49,7 @@ def crops(photo, row, board, rng, misplaced=0.5, wide=0.05, jitter=0.0, keys=Non
     photos is straightened through corners moved as the first pass moves them (a share `wide` of those
     with 3x the error); `jitter` moves and sizes each crop by up to that share of its key; `keys`, if
     given, is how many keys to draw (all otherwise). Each crop is drawn straight from the photo through
-    the straightening (no whole straightened board is made), from a half-size copy when the key is
-    more than twice the crop there, so a big key is not aliased."""
+    the straightening (cut below; no whole straightened board is made)."""
     size, corners, rect, boxes = key_boxes(row, board, photo.size, long_side)
     used = corners
     if rng.random() < misplaced:
@@ -58,6 +57,12 @@ def crops(photo, row, board, rng, misplaced=0.5, wide=0.05, jitter=0.0, keys=Non
     back = np.linalg.inv(straighten.homography(used, rect))   # board px -> photo px
     if keys is not None and len(boxes) > keys:
         boxes = [boxes[i] for i in rng.choice(len(boxes), keys, replace=False)]
+    return cut(photo, back, boxes, rng, jitter, crop)
+
+
+def cut(photo, back, boxes, rng=None, jitter=0.0, crop=96):
+    """Each (key index, box in board px) cut from the photo through `back` (board px -> photo px), its box
+    and a quarter more, from a half-size copy when the key is more than twice the crop there (no aliasing)."""
     half = None
     out = []
     for i, (x0, y0, x1, y1) in boxes:

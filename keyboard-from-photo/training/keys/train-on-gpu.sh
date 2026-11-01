@@ -1,18 +1,18 @@
 #!/bin/bash
-# train-keys.py on the RTX 5070, as reader/train-on-gpu.sh runs the reader: the key reader's code (and the
+# train-keys.py or train-aligner.py on the RTX 5070, as reader/train-on-gpu.sh runs the reader: the key reader's code (and the
 # straightener it uses, synth/straighten.py) goes there, the run starts under nohup, this script waits for
 # it and brings the run's folder back (without its checkpoint). The pass-2 set must be there already
 # (rsync photos/, boards/, scenes.jsonl to ~/seetangent-gpu/keyboard-from-photo/training/data/<set>/).
 #
 #   nohup time-tracking/bin/timelog run --activity "keyboard-from-photo: key reader <name>" -- \
-#     keyboard-from-photo/training/keys/train-on-gpu.sh <name> --keys keyboard-from-photo/training/data/<set> [...] > /tmp/kb-<name>.log 2>&1 &
+#     keyboard-from-photo/training/keys/train-on-gpu.sh train-keys.py <name> --keys keyboard-from-photo/training/data/<set> [...] > /tmp/kb-<name>.log 2>&1 &
 BOX=vidar@seekopp-gpu
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=20"
 cd "$(dirname "$0")/../../.."
-name=$1; shift
+script=$1; name=$2; shift 2
 rsync -a --exclude __pycache__ keyboard-from-photo/training/keys/ $BOX:seetangent-gpu/keyboard-from-photo/training/keys/
 rsync -a keyboard-from-photo/training/synth/straighten.py $BOX:seetangent-gpu/keyboard-from-photo/training/synth/
-$SSH $BOX "cd ~/seetangent-gpu && rm -f $name.done && nohup sh -c 'PYTHONPATH=~/seetangent-gpu/pylib ~/seemugg-gpu/venv/bin/python -u keyboard-from-photo/training/keys/train-keys.py --name $name --resume $* >> $name.log 2>&1; echo \$? > $name.done' > /dev/null 2>&1 &"
+$SSH $BOX "cd ~/seetangent-gpu && rm -f $name.done && nohup sh -c 'PYTHONPATH=~/seetangent-gpu/pylib ~/seemugg-gpu/venv/bin/python -u keyboard-from-photo/training/keys/$script --name $name --resume $* >> $name.log 2>&1; echo \$? > $name.done' > /dev/null 2>&1 &"
 until $SSH $BOX "test -f ~/seetangent-gpu/$name.done" 2> /dev/null; do sleep 300; done
 status=$($SSH $BOX "cat ~/seetangent-gpu/$name.done")
 rsync -a --exclude checkpoint.pt --exclude '*.tmp' $BOX:seetangent-gpu/keyboard-from-photo/training/runs/$name keyboard-from-photo/training/runs/

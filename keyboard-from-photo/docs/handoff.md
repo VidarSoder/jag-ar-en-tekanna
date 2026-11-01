@@ -19,6 +19,14 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-01, 11:20.** k1 is done (main legend 0.97 through true corners, 0.73 through pass 1's corner
+error). The aligner (`training/keys/aligner.py`) fixes the crops: with true centres as marks, 0.966. Queued on
+the 5070: r5e-m11 (r5d's recipe with `--balance standard/language,build`; scored on gold when it ends, ~12:00),
+then **a1**, the aligner's network (`/tmp/kb-a1.log`). Set B renders on the Pro (cupman said yes) into
+`/Volumes/SSD/seetangent/keys-b` (`/tmp/kb-keys-b.log`, to ~12:40). The rest of the real photos: none good.
+Next: a1's marks end to end (aligner + k1 on held-out photos), then a key-reader gold set from the 3D
+references (second-pass.md), so pass 2 is scored on real photos.
+
 **2026-11-01, 09:20.** Set A is done (12,000 photos at 2048 px, `/Volumes/SSD/seetangent/keys-a`, linked as
 `training/data/keys-a`, and on the 5070). The key reader is written (`training/keys/`, README there) and **k1**
 trains on the 5070 (`~/seetangent-gpu/k1.log`, ~20,000 steps). It imports `synth/straighten.py`, which is on the
