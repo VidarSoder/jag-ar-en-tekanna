@@ -1,0 +1,132 @@
+{
+ "args": {
+  "name": "a1",
+  "keys": "keyboard-from-photo/training/data/keys-a",
+  "steps": 15000,
+  "batch": 8,
+  "lr": 0.001,
+  "every": 1500,
+  "held": 150,
+  "workers": 10,
+  "amp": true,
+  "device": "auto",
+  "seed": 1,
+  "resume": true
+ },
+ "data": {
+  "train": 11400,
+  "held": 150
+ },
+ "history": [
+  {
+   "step": 1500,
+   "keyErr": 0.063,
+   "within25": 0.9684,
+   "within50": 0.9736,
+   "matched": 0.9752,
+   "noFit": 0,
+   "score": 1.942,
+   "minutes": 5.2
+  },
+  {
+   "step": 3000,
+   "keyErr": 0.0687,
+   "within25": 0.9682,
+   "within50": 0.9737,
+   "matched": 0.9746,
+   "noFit": 0,
+   "score": 1.9419,
+   "minutes": 10.3
+  },
+  {
+   "step": 4500,
+   "keyErr": 0.0688,
+   "within25": 0.9676,
+   "within50": 0.9727,
+   "matched": 0.9736,
+   "noFit": 0,
+   "score": 1.9403,
+   "minutes": 15.3
+  },
+  {
+   "step": 6000,
+   "keyErr": 0.063,
+   "within25": 0.9681,
+   "within50": 0.9738,
+   "matched": 0.9764,
+   "noFit": 0,
+   "score": 1.9419,
+   "minutes": 20.3
+  },
+  {
+   "step": 7500,
+   "keyErr": 0.0562,
+   "within25": 0.9684,
+   "within50": 0.9738,
+   "matched": 0.9791,
+   "noFit": 0,
+   "score": 1.9422,
+   "minutes": 25.4
+  },
+  {
+   "step": 9000,
+   "keyErr": 0.0643,
+   "within25": 0.9681,
+   "within50": 0.9735,
+   "matched": 0.9791,
+   "noFit": 0,
+   "score": 1.9416,
+   "minutes": 30.5
+  },
+  {
+   "step": 10500,
+   "keyErr": 0.0575,
+   "within25": 0.9679,
+   "within50": 0.9732,
+   "matched": 0.9786,
+   "noFit": 0,
+   "score": 1.9411,
+   "minutes": 35.6
+  },
+  {
+   "step": 12000,
+   "keyErr": 0.0604,
+   "within25": 0.9681,
+   "within50": 0.9738,
+   "matched": 0.9771,
+   "noFit": 0,
+   "score": 1.9419,
+   "minutes": 40.7
+  },
+  {
+   "step": 13500,
+   "keyErr": 0.0592,
+   "within25": 0.9679,
+   "within50": 0.9738,
+   "matched": 0.9735,
+   "noFit": 0,
+   "score": 1.9417,
+   "minutes": 45.8
+  },
+  {
+   "step": 15000,
+   "keyErr": 0.0599,
+   "within25": 0.9679,
+   "within50": 0.9738,
+   "matched": 0.9741,
+   "noFit": 0,
+   "score": 1.9417,
+   "minutes": 50.8
+  }
+ ],
+ "best": {
+  "step": 7500,
+  "keyErr": 0.0562,
+  "within25": 0.9684,
+  "within50": 0.9738,
+  "matched": 0.9791,
+  "noFit": 0,
+  "score": 1.9422,
+  "minutes": 25.4
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "args": {
+  "name": "r5d-m11",
+  "backbone": "repvit_m1_1",
+  "heads": "keyboard",
+  "input": 512,
+  "extra": [
+   "keyboard-from-photo/training/data/meshes",
+   "keyboard-from-photo/training/data/real/train"
+  ],
+  "steps": 40000,
+  "batch": 16,
+  "lr": 0.00035,
+  "every": 4000,
+  "workers": 4,
+  "from_run": "r5-m11-synth",
+  "amp": true,
+  "device": "auto",
+  "synth": "keyboard-from-photo/training/data/synth512v2",
+  "seed": 1,
+  "resume": true
+ },
+ "soup": [
+  "r5d-m11/model-last.pt",
+  "r5d-m11-s2/model-last.pt"
+ ]
+}
