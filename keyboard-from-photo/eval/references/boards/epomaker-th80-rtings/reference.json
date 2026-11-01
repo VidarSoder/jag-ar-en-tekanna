@@ -1,0 +1,1545 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "epomaker-th80-rtings",
+  "name": "Epomaker TH80 Pro (original), 75 % ANSI, white case, off-white and grey caps, yellow Esc, Enter and space, red knob",
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard",
+   "keyCount": 80
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:epomaker-th80-v2-pro",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keys": [
+   {
+    "x": 0.0,
+    "y": -0.05,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "ESC",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#fdd894"
+    }
+   },
+   {
+    "x": 1.9,
+    "y": -0.05,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F1",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 2.9,
+    "y": -0.05,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F2",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 3.9,
+    "y": -0.05,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F3",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 4.9,
+    "y": -0.05,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F4",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 6.25,
+    "y": -0.05,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F5",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 7.25,
+    "y": -0.05,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F6",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 8.25,
+    "y": -0.05,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F7",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 9.25,
+    "y": -0.05,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F8",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 10.6,
+    "y": -0.05,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F9",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 11.6,
+    "y": -0.05,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F10",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 12.6,
+    "y": -0.05,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F11",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 13.6,
+    "y": -0.05,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F12",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "`",
+     "shift": "~",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "1",
+     "shift": "!",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 2.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "2",
+     "shift": "@",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 3.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "3",
+     "shift": "#",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 4.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "4",
+     "shift": "$",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 5.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "5",
+     "shift": "%",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 6.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "6",
+     "shift": "^",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 7.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "7",
+     "shift": "&",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 8.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "8",
+     "shift": "*",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 9.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "9",
+     "shift": "(",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "0",
+     "shift": ")",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "-",
+     "shift": "_",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "=",
+     "shift": "+",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 1.25,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "BACKSPACE",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 2.25,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "TAB",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 1.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Q"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "W"
+    }
+   },
+   {
+    "x": 3.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "E"
+    }
+   },
+   {
+    "x": 4.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "R"
+    }
+   },
+   {
+    "x": 5.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "T"
+    }
+   },
+   {
+    "x": 6.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Y"
+    }
+   },
+   {
+    "x": 7.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "U"
+    }
+   },
+   {
+    "x": 8.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "I"
+    }
+   },
+   {
+    "x": 9.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "O"
+    }
+   },
+   {
+    "x": 10.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "P"
+    }
+   },
+   {
+    "x": 11.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "[",
+     "shift": "{",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "]",
+     "shift": "}",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 13.5,
+    "y": 2.25,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "\\",
+     "shift": "|",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 3.25,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "CAPS LOCK",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 1.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "A"
+    }
+   },
+   {
+    "x": 2.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "S"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "D"
+    }
+   },
+   {
+    "x": 4.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "F"
+    }
+   },
+   {
+    "x": 5.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "G"
+    }
+   },
+   {
+    "x": 6.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "H"
+    }
+   },
+   {
+    "x": 7.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "J"
+    }
+   },
+   {
+    "x": 8.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "K"
+    }
+   },
+   {
+    "x": 9.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "L"
+    }
+   },
+   {
+    "x": 10.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": ";",
+     "shift": ":",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "'",
+     "shift": "\"",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.75,
+    "y": 3.25,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "ENTER",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#fdd894"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 4.25,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 2.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Z"
+    }
+   },
+   {
+    "x": 3.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "X"
+    }
+   },
+   {
+    "x": 4.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "C"
+    }
+   },
+   {
+    "x": 5.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "V"
+    }
+   },
+   {
+    "x": 6.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "B"
+    }
+   },
+   {
+    "x": 7.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "N"
+    }
+   },
+   {
+    "x": 8.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "M"
+    }
+   },
+   {
+    "x": 9.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.25,
+    "y": 4.25,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "SHIFT",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "CTRL",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 1.25,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "SUPER",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "ALT",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 5.25,
+    "w": 6.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "colour": {
+     "cap": "#fdd894"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 5.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "ALT",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 5.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "FUNC",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 5.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "CTRL",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 15.2,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "DEL",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 15.2,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "PAGE\nUP",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 15.2,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "PAGE\nDN",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "UP",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#5f8fb8",
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 5.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "LEFT",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#5f8fb8",
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": 5.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "DOWN",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#5f8fb8",
+     "cap": "#dde1e0"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 5.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "RIGHT",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#5f8fb8",
+     "cap": "#dde1e0"
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "mda",
+   "sculpt": "sculpted",
+   "dish": "spherical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "dye-sublimation",
+    "placement": "top-center"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#ecece8",
+     "legend": "#484a58"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "The TH80 Pro is a hot-swap, gasket-mounted MX board (catalog/boards.json epomaker-th80 describes the V2 Pro: gasket, PC plate); drawn with the MX build's plate and PCB (the gasket is not drawn)."
+   }
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "knob",
+     "x": 15.7,
+     "y": 0.45,
+     "diameterMm": 21.0,
+     "label": "red metal rotary knob (encoder) in the right column's F-row place, above Del",
+     "colour": "#d8243c"
+    }
+   ]
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "flush",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0,
+   "colour": "#f3f3f1",
+   "footprintMm": {
+    "width": 323.9,
+    "depth": 139.3
+   },
+   "bezelMm": {
+    "left": 5.6,
+    "top": 16.15,
+    "right": 9.73,
+    "bottom": 3.11
+   },
+   "keySinkMm": -1.5,
+   "heightMm": {
+    "front": 17.9,
+    "back": 27.1
+   }
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/private/photos/epomaker-th80-rtings.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Tall sculpted caps with wide, round (spherical) tops, MDA-like as seen; the original TH80 Pro is sold with MDA caps (not in catalog/boards.json, whose epomaker-th80 entry is the V2 Pro with Cherry caps). The builder draws its OEM-like rows, an approximation."
+   },
+   "/keycaps/material": {
+    "source": "assumed",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "PBT with dye-sub legends assumed for the stock MDA set (not in the catalog for this version); the legends' print is not readable from the photo."
+   },
+   "/keycaps/legends/os": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "SUPER on the key beside Ctrl and Alt: a Windows/Linux layout with no logo."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI punctuation and English modifier names."
+   },
+   "/case/material": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "White matte plastic case (the TH80 line is ABS; catalog/boards.json epomaker-th80 for the V2 Pro)."
+   },
+   "/case/heightMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Fitted to the gold silhouette through the camera (seen from 51 degrees off vertical)."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The case extent fitted to the silhouette at 19.05 mm per u: 323.9 x 139.3 mm (borders about 5.6 mm left, 9.7 right, 16.2 back round the knob, 3.1 front). catalog/boards.json epomaker-th80 gives 323.37 x 140.72 mm for the TH80 V2 Pro, a different version, so it is not the source; the fit agrees with it within 0.2 % in width and 1 % in depth."
+   },
+   "/case/keySinkMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The caps' lower edges stand a little above the white rim: a thin line of the plate's glow shows between each front cap's skirt and the rim (zoomed crops of the bottom row). -1.5 mm by eye; with the silhouette-fitted heights this leaves the plate about 9 mm above the desk at the front, room for MX switches, a PCB and the bottom shell (a first build with the caps sunk 2.5 mm gave a 14.8 mm front, too low for MX on a plate under sunk caps)."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "About 15 px at about 5 px per mm on the front corners: 3 mm."
+   },
+   "/features/controls/0": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The knob above Del, drawn as a feature control: layout.json cannot give a key kind 'encoder'. Its place from the anchors' plane allowing for its height; its diameter read by eye (about 1.1 u, 21 mm)."
+   },
+   "/layout/ref": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "catalog:epomaker-th80-v2-pro is the nearest layout in the vocabulary (same F-row, knob and main block); this original TH80 Pro has PgDn where the V2 Pro has its screen, Del/PgUp where it has Home/Del, and 1 u Alt, Func and Ctrl where it has 1.25 u Alt and Fn."
+   },
+   "/keys/legend": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Legends read key by key; the left Shift carries a robot-arm icon and no word: it is left without a legend (make-reference.py passes only main/shift/altgr/extra, not icon glyphs)."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 1.0,
+    "by": "claude",
+    "note": "A private gold photo (no open licence): no decals, logos or printed text are taken from it; the model is built without the photo."
+   },
+   "/keys/0/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/5/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/6/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/7/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/8/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/26/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/27/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/41/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/53/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/54/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/65/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/66/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/67/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/68/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/69/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/70/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/71/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/72/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/73/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/74/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/75/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/76/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/77/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/78/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/79/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "by": "claude",
+    "note": "The case's outline (gold mask corners) round the fitted key grid."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-11-01: an Epomaker TH80 Pro, the original (2022) model (no screen; PgDn and a right Ctrl where the TH80 V2 Pro has its screen and wider Alt/Fn), compact 75 % ANSI, 80 keys counted and a red metal knob, seen steeply from the front left on light wood. The F-row in groups (Esc; F1-F4; F5-F8; F9-F12), about 0.3 u above the number row; a 2 u Backspace, 1.75 u right Shift with Up straight after it, bottom row 1.25/1.25/1.25, a 6.25 u space bar and 1 u Alt, Func and Ctrl, the arrows under Up; the right column (Del, PgUp, PgDn) stands about 0.2 u right of and 0.25 u below the main block's rows, the knob above Del. White case with a rim round the keys; off-white alphas, F1-F4 and F9-F12; light grey modifiers, F5-F8, Backspace, the column and arrows; yellow Esc, Enter and space bar; dark slate legends, light blue on the arrows; a robot-arm icon on the left Shift. The keys' plane is fitted by anchors on key-top centres of the alpha, bottom and arrow rows and the column, held (the photo is too steep for the outline; the taller number and F rows stand off that plane). A private gold photo: no decals, logos or printed text from the photo."
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.29396325459317585,
+   -0.9489501312335957,
+   16.761942257217846,
+   6.413254593175853
+  ],
+  "frontHeightMm": 17.9,
+  "backHeightMm": 27.1,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": -1.5
+ },
+ "legendColour": "#484a58",
+ "legendDrawing": {
+  "0": {
+   "style": "small"
+  },
+  "1": {
+   "style": "small"
+  },
+  "2": {
+   "style": "small"
+  },
+  "3": {
+   "style": "small"
+  },
+  "4": {
+   "style": "small"
+  },
+  "5": {
+   "style": "small"
+  },
+  "6": {
+   "style": "small"
+  },
+  "7": {
+   "style": "small"
+  },
+  "8": {
+   "style": "small"
+  },
+  "9": {
+   "style": "small"
+  },
+  "10": {
+   "style": "small"
+  },
+  "11": {
+   "style": "small"
+  },
+  "12": {
+   "style": "small"
+  },
+  "13": {
+   "style": "stack"
+  },
+  "14": {
+   "style": "stack"
+  },
+  "15": {
+   "style": "stack"
+  },
+  "16": {
+   "style": "stack"
+  },
+  "17": {
+   "style": "stack"
+  },
+  "18": {
+   "style": "stack"
+  },
+  "19": {
+   "style": "stack"
+  },
+  "20": {
+   "style": "stack"
+  },
+  "21": {
+   "style": "stack"
+  },
+  "22": {
+   "style": "stack"
+  },
+  "23": {
+   "style": "stack"
+  },
+  "24": {
+   "style": "stack"
+  },
+  "25": {
+   "style": "stack"
+  },
+  "26": {
+   "style": "small"
+  },
+  "27": {
+   "style": "small"
+  },
+  "28": {
+   "style": "center"
+  },
+  "29": {
+   "style": "center"
+  },
+  "30": {
+   "style": "center"
+  },
+  "31": {
+   "style": "center"
+  },
+  "32": {
+   "style": "center"
+  },
+  "33": {
+   "style": "center"
+  },
+  "34": {
+   "style": "center"
+  },
+  "35": {
+   "style": "center"
+  },
+  "36": {
+   "style": "center"
+  },
+  "37": {
+   "style": "center"
+  },
+  "38": {
+   "style": "stack"
+  },
+  "39": {
+   "style": "stack"
+  },
+  "40": {
+   "style": "stack"
+  },
+  "41": {
+   "style": "small"
+  },
+  "42": {
+   "style": "center"
+  },
+  "43": {
+   "style": "center"
+  },
+  "44": {
+   "style": "center"
+  },
+  "45": {
+   "style": "center"
+  },
+  "46": {
+   "style": "center"
+  },
+  "47": {
+   "style": "center"
+  },
+  "48": {
+   "style": "center"
+  },
+  "49": {
+   "style": "center"
+  },
+  "50": {
+   "style": "center"
+  },
+  "51": {
+   "style": "stack"
+  },
+  "52": {
+   "style": "stack"
+  },
+  "53": {
+   "style": "small"
+  },
+  "54": {
+   "style": "center"
+  },
+  "55": {
+   "style": "center"
+  },
+  "56": {
+   "style": "center"
+  },
+  "57": {
+   "style": "center"
+  },
+  "58": {
+   "style": "center"
+  },
+  "59": {
+   "style": "center"
+  },
+  "60": {
+   "style": "center"
+  },
+  "61": {
+   "style": "center"
+  },
+  "62": {
+   "style": "stack"
+  },
+  "63": {
+   "style": "stack"
+  },
+  "64": {
+   "style": "stack"
+  },
+  "65": {
+   "style": "small"
+  },
+  "66": {
+   "style": "small"
+  },
+  "67": {
+   "style": "small"
+  },
+  "68": {
+   "style": "small"
+  },
+  "69": {
+   "style": "center"
+  },
+  "70": {
+   "style": "small"
+  },
+  "71": {
+   "style": "small"
+  },
+  "72": {
+   "style": "small"
+  },
+  "73": {
+   "style": "small"
+  },
+  "74": {
+   "style": "small"
+  },
+  "75": {
+   "style": "small"
+  },
+  "76": {
+   "style": "small"
+  },
+  "77": {
+   "style": "small"
+  },
+  "78": {
+   "style": "small"
+  },
+  "79": {
+   "style": "small"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 51.2,
+ "camera": {
+  "focalPx": 5444.72,
+  "rotvec": [
+   -0.871151,
+   -0.254485,
+   -0.404145
+  ],
+  "translationMm": [
+   -111.485,
+   87.481,
+   952.216
+  ],
+  "k1": -0.00989,
+  "imagePx": [
+   1920,
+   1080
+  ],
+  "positionMm": [
+   -238.0,
+   -653.6,
+   665.6
+  ]
+ }
+}

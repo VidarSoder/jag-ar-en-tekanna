@@ -1,0 +1,1106 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01: an Epomaker TH80 Pro, the original (2022) model (no screen; PgDn and a right Ctrl where the TH80 V2 Pro has its screen and wider Alt/Fn), compact 75 % ANSI, 80 keys counted and a red metal knob, seen steeply from the front left on light wood. The F-row in groups (Esc; F1-F4; F5-F8; F9-F12), about 0.3 u above the number row; a 2 u Backspace, 1.75 u right Shift with Up straight after it, bottom row 1.25/1.25/1.25, a 6.25 u space bar and 1 u Alt, Func and Ctrl, the arrows under Up; the right column (Del, PgUp, PgDn) stands about 0.2 u right of and 0.25 u below the main block's rows, the knob above Del. White case with a rim round the keys; off-white alphas, F1-F4 and F9-F12; light grey modifiers, F5-F8, Backspace, the column and arrows; yellow Esc, Enter and space bar; dark slate legends, light blue on the arrows; a robot-arm icon on the left Shift. The keys' plane is fitted by anchors on key-top centres of the alpha, bottom and arrow rows and the column, held (the photo is too steep for the outline; the taller number and F rows stand off that plane). A private gold photo: no decals, logos or printed text from the photo.",
+ "corners": [
+  [
+   66,
+   461
+  ],
+  [
+   1514,
+   114
+  ],
+  [
+   1875,
+   513
+  ],
+  [
+   300,
+   957
+  ]
+ ],
+ "boardU": [
+  17.0,
+  7.3
+ ],
+ "blocks": {
+  "esc": [
+   0,
+   -0.05
+  ],
+  "f1": [
+   1.9,
+   -0.05
+  ],
+  "f5": [
+   6.25,
+   -0.05
+  ],
+  "f9": [
+   10.6,
+   -0.05
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "col": [
+   15.2,
+   0.25
+  ],
+  "arrows": [
+   13,
+   0
+  ]
+ },
+ "guess": [
+  90,
+  40,
+  40
+ ],
+ "perspective": true,
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Ctrl:1.25 | Super:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1 | Func:1 | Right Ctrl:1"
+  ],
+  [
+   "col",
+   1.25,
+   "Delete:1"
+  ],
+  [
+   "col",
+   2.25,
+   "Page Up:1"
+  ],
+  [
+   "col",
+   3.25,
+   "Page Down:1"
+  ],
+  [
+   "arrows",
+   4.25,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "anchors": [
+  {
+   "u": [
+    0.75,
+    2.75
+   ],
+   "px": [
+    280,
+    629
+   ],
+   "key": "Tab"
+  },
+  {
+   "u": [
+    2.0,
+    2.75
+   ],
+   "px": [
+    405,
+    600
+   ],
+   "key": "Q"
+  },
+  {
+   "u": [
+    3.0,
+    2.75
+   ],
+   "px": [
+    501,
+    571
+   ],
+   "key": "W"
+  },
+  {
+   "u": [
+    4.0,
+    2.75
+   ],
+   "px": [
+    597,
+    550
+   ],
+   "key": "E"
+  },
+  {
+   "u": [
+    0.875,
+    3.75
+   ],
+   "px": [
+    334,
+    696
+   ],
+   "key": "Caps Lock"
+  },
+  {
+   "u": [
+    2.25,
+    3.75
+   ],
+   "px": [
+    472,
+    662
+   ],
+   "key": "A"
+  },
+  {
+   "u": [
+    3.25,
+    3.75
+   ],
+   "px": [
+    567,
+    637
+   ],
+   "key": "S"
+  },
+  {
+   "u": [
+    2.75,
+    4.75
+   ],
+   "px": [
+    559,
+    717
+   ],
+   "key": "Z"
+  },
+  {
+   "u": [
+    1.125,
+    4.75
+   ],
+   "px": [
+    392,
+    758
+   ],
+   "key": "Shift"
+  },
+  {
+   "u": [
+    0.625,
+    5.75
+   ],
+   "px": [
+    388,
+    842
+   ],
+   "key": "Ctrl"
+  },
+  {
+   "u": [
+    1.875,
+    5.75
+   ],
+   "px": [
+    513,
+    808
+   ],
+   "key": "Super"
+  },
+  {
+   "u": [
+    3.125,
+    5.75
+   ],
+   "px": [
+    642,
+    775
+   ],
+   "key": "Alt"
+  },
+  {
+   "u": [
+    6.0,
+    2.75
+   ],
+   "px": [
+    783,
+    501
+   ],
+   "key": "T"
+  },
+  {
+   "u": [
+    7.0,
+    2.75
+   ],
+   "px": [
+    871,
+    476
+   ],
+   "key": "Y"
+  },
+  {
+   "u": [
+    8.0,
+    2.75
+   ],
+   "px": [
+    967,
+    455
+   ],
+   "key": "U"
+  },
+  {
+   "u": [
+    9.0,
+    2.75
+   ],
+   "px": [
+    1054,
+    434
+   ],
+   "key": "I"
+  },
+  {
+   "u": [
+    10.0,
+    2.75
+   ],
+   "px": [
+    1142,
+    409
+   ],
+   "key": "O"
+  },
+  {
+   "u": [
+    4.25,
+    3.75
+   ],
+   "px": [
+    662,
+    613
+   ],
+   "key": "D"
+  },
+  {
+   "u": [
+    5.25,
+    3.75
+   ],
+   "px": [
+    754,
+    588
+   ],
+   "key": "F"
+  },
+  {
+   "u": [
+    6.25,
+    3.75
+   ],
+   "px": [
+    850,
+    563
+   ],
+   "key": "G"
+  },
+  {
+   "u": [
+    7.25,
+    3.75
+   ],
+   "px": [
+    942,
+    538
+   ],
+   "key": "H"
+  },
+  {
+   "u": [
+    8.25,
+    3.75
+   ],
+   "px": [
+    1033,
+    513
+   ],
+   "key": "J"
+  },
+  {
+   "u": [
+    9.25,
+    3.75
+   ],
+   "px": [
+    1121,
+    492
+   ],
+   "key": "K"
+  },
+  {
+   "u": [
+    5.75,
+    4.75
+   ],
+   "px": [
+    842,
+    638
+   ],
+   "key": "V"
+  },
+  {
+   "u": [
+    6.75,
+    4.75
+   ],
+   "px": [
+    942,
+    613
+   ],
+   "key": "B"
+  },
+  {
+   "u": [
+    7.75,
+    4.75
+   ],
+   "px": [
+    1033,
+    588
+   ],
+   "key": "N"
+  },
+  {
+   "u": [
+    8.75,
+    4.75
+   ],
+   "px": [
+    1121,
+    563
+   ],
+   "key": "M"
+  },
+  {
+   "u": [
+    14.25,
+    2.75
+   ],
+   "px": [
+    1496,
+    308
+   ],
+   "key": "\\"
+  },
+  {
+   "u": [
+    15.7,
+    3.0
+   ],
+   "px": [
+    1629,
+    300
+   ],
+   "key": "Page Up"
+  },
+  {
+   "u": [
+    13.875,
+    3.75
+   ],
+   "px": [
+    1517,
+    383
+   ],
+   "key": "Enter"
+  },
+  {
+   "u": [
+    15.7,
+    4.0
+   ],
+   "px": [
+    1679,
+    358
+   ],
+   "key": "Page Down"
+  },
+  {
+   "u": [
+    12.25,
+    3.75
+   ],
+   "px": [
+    1379,
+    421
+   ],
+   "key": "'"
+  },
+  {
+   "u": [
+    11.75,
+    4.75
+   ],
+   "px": [
+    1383,
+    492
+   ],
+   "key": "/"
+  },
+  {
+   "u": [
+    13.125,
+    4.75
+   ],
+   "px": [
+    1504,
+    458
+   ],
+   "key": "Right Shift"
+  },
+  {
+   "u": [
+    14.5,
+    4.75
+   ],
+   "px": [
+    1617,
+    429
+   ],
+   "key": "Up"
+  },
+  {
+   "u": [
+    10.5,
+    5.75
+   ],
+   "px": [
+    1321,
+    588
+   ],
+   "key": "Right Alt"
+  },
+  {
+   "u": [
+    11.5,
+    5.75
+   ],
+   "px": [
+    1417,
+    558
+   ],
+   "key": "Func"
+  },
+  {
+   "u": [
+    12.5,
+    5.75
+   ],
+   "px": [
+    1500,
+    533
+   ],
+   "key": "Right Ctrl"
+  },
+  {
+   "u": [
+    13.5,
+    5.75
+   ],
+   "px": [
+    1583,
+    508
+   ],
+   "key": "Left"
+  },
+  {
+   "u": [
+    14.5,
+    5.75
+   ],
+   "px": [
+    1671,
+    488
+   ],
+   "key": "Down"
+  },
+  {
+   "u": [
+    15.5,
+    5.75
+   ],
+   "px": [
+    1750,
+    463
+   ],
+   "key": "Right"
+  }
+ ],
+ "hold": true,
+ "legends": {
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "Esc": {
+   "main": "ESC",
+   "style": "small"
+  },
+  "Backspace": {
+   "main": "BACKSPACE",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "TAB",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "CAPS LOCK",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "ENTER",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Super": {
+   "main": "SUPER",
+   "style": "small"
+  },
+  "Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Func": {
+   "main": "FUNC",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "DEL",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "PAGE\nUP",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "PAGE\nDN",
+   "style": "small"
+  },
+  "Up": {
+   "main": "UP",
+   "style": "small"
+  },
+  "Left": {
+   "main": "LEFT",
+   "style": "small"
+  },
+  "Down": {
+   "main": "DOWN",
+   "style": "small"
+  },
+  "Right": {
+   "main": "RIGHT",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "legendColour": "#484a58",
+ "legendColours": {
+  "Up": "#5f8fb8",
+  "Left": "#5f8fb8",
+  "Down": "#5f8fb8",
+  "Right": "#5f8fb8"
+ },
+ "describe": {
+  "name": "Epomaker TH80 Pro (original), 75 % ANSI, white case, off-white and grey caps, yellow Esc, Enter and space, red knob",
+  "colours": {
+   "case": "#f3f3f1",
+   "cap": "#ecece8",
+   "legend": "#484a58",
+   "keys": {
+    "F5": "#dde1e0",
+    "F6": "#dde1e0",
+    "F7": "#dde1e0",
+    "F8": "#dde1e0",
+    "Backspace": "#dde1e0",
+    "Delete": "#dde1e0",
+    "Page Up": "#dde1e0",
+    "Page Down": "#dde1e0",
+    "Tab": "#dde1e0",
+    "Caps Lock": "#dde1e0",
+    "Shift": "#dde1e0",
+    "Right Shift": "#dde1e0",
+    "Ctrl": "#dde1e0",
+    "Super": "#dde1e0",
+    "Alt": "#dde1e0",
+    "Right Alt": "#dde1e0",
+    "Func": "#dde1e0",
+    "Right Ctrl": "#dde1e0",
+    "Up": "#dde1e0",
+    "Left": "#dde1e0",
+    "Down": "#dde1e0",
+    "Right": "#dde1e0",
+    "Esc": "#fdd894",
+    "Enter": "#fdd894",
+    "Space": "#fdd894"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "The TH80 Pro is a hot-swap, gasket-mounted MX board (catalog/boards.json epomaker-th80 describes the V2 Pro: gasket, PC plate); drawn with the MX build's plate and PCB (the gasket is not drawn)."
+   }
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "knob",
+     "x": 15.7,
+     "y": 0.45,
+     "diameterMm": 21.0,
+     "label": "red metal rotary knob (encoder) in the right column's F-row place, above Del",
+     "colour": "#d8243c"
+    }
+   ]
+  },
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": -1.5,
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:epomaker-th80-v2-pro",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "mda",
+   "sculpt": "sculpted",
+   "dish": "spherical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "dye-sublimation",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "flush",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Tall sculpted caps with wide, round (spherical) tops, MDA-like as seen; the original TH80 Pro is sold with MDA caps (not in catalog/boards.json, whose epomaker-th80 entry is the V2 Pro with Cherry caps). The builder draws its OEM-like rows, an approximation."
+   },
+   "/keycaps/material": {
+    "source": "assumed",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "PBT with dye-sub legends assumed for the stock MDA set (not in the catalog for this version); the legends' print is not readable from the photo."
+   },
+   "/keycaps/legends/os": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "SUPER on the key beside Ctrl and Alt: a Windows/Linux layout with no logo."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI punctuation and English modifier names."
+   },
+   "/case/material": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "White matte plastic case (the TH80 line is ABS; catalog/boards.json epomaker-th80 for the V2 Pro)."
+   },
+   "/case/heightMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Fitted to the photo's silhouette (seen about 51 degrees off vertical): front 17.9 mm, back 27.1 mm (about 3.8 degrees), with the caps' lower edges 1.5 mm above the rim; the plate then sits about 12 mm above the desk at the front, room for MX switches and a PCB. catalog/boards.json epomaker-th80 is the TH80 V2 Pro (front 18.5 / back 32.5 mm case heights; its 46.34 mm overall height includes caps and knob), a different version: a comparison only, not used. A first fit with the caps sunk 2.5 mm gave 14.8 / 27.6 mm, too low for MX on a plate under sunk caps, and was not kept."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The case extent fitted to the silhouette at 19.05 mm per u: 323.9 x 139.3 mm (borders about 5.6 mm left, 9.7 right, 16.2 back round the knob, 3.1 front). catalog/boards.json epomaker-th80 gives 323.37 x 140.72 mm for the TH80 V2 Pro, a different version, so it is not the source; the fit agrees with it within 0.2 % in width and 1 % in depth."
+   },
+   "/case/keySinkMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The caps' lower edges stand a little above the white rim: a thin line of the plate's glow shows between each front cap's skirt and the rim (zoomed crops of the bottom row). -1.5 mm by eye; with the silhouette-fitted heights this leaves the plate about 9 mm above the desk at the front, room for MX switches, a PCB and the bottom shell (a first build with the caps sunk 2.5 mm gave a 14.8 mm front, too low for MX on a plate under sunk caps)."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "About 15 px at about 5 px per mm on the front corners: 3 mm."
+   },
+   "/features/controls/0": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The knob above Del, drawn as a feature control: layout.json cannot give a key kind 'encoder'. Its place from the anchors' plane allowing for its height; its diameter read by eye (about 1.1 u, 21 mm)."
+   },
+   "/layout/ref": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "catalog:epomaker-th80-v2-pro is the nearest layout in the vocabulary (same F-row, knob and main block); this original TH80 Pro has PgDn where the V2 Pro has its screen, Del/PgUp where it has Home/Del, and 1 u Alt, Func and Ctrl where it has 1.25 u Alt and Fn."
+   },
+   "/keys/legend": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Legends read key by key; the left Shift carries a robot-arm icon and no word: it is left without a legend (make-reference.py passes only main/shift/altgr/extra, not icon glyphs)."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 1.0,
+    "by": "claude",
+    "note": "A private gold photo (no open licence): no decals, logos or printed text are taken from it; the model is built without the photo."
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "epomaker-th80-rtings",
+  "corners": [
+    [0.0344, 0.4269],
+    [0.7886, 0.1057],
+    [0.9766, 0.475],
+    [0.1563, 0.8861]
+  ],
+  "reading": {
+    "ref": "catalog:epomaker-th80-v2-pro",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": null,
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#f3f3f1",
+      "alphaCap": "#ecece8",
+      "alphaLegend": "#484a58",
+      "modifierCap": "#dde1e0",
+      "accentCap": "#fdd894"
+    }
+  },
+  "notes": "Epomaker TH80 Pro, the original (2022) model, not the TH80 V2 Pro: no screen, and the keys the V2 Pro lacks are here (PgDn where the V2 Pro has its screen, a right Ctrl). Compact 75 % ANSI, 80 keys counted and a red metal knob in the top right corner: Esc and F1-F12 in groups of four; number row with a 2 u Backspace and Del; Tab row with PgUp; Caps row with PgDn; shift row with a 1.75 u right Shift and Up (nothing to its right); bottom row 1.25 u Ctrl, Super, Alt, 6.25 u space, 1 u Alt, Func, Ctrl, then Left, Down, Right. catalog:epomaker-th80-v2-pro is the nearest layout (same F-row, knob and main block) but differs in the right column (screen instead of PgDn, Home/Del instead of Del/PgUp) and the bottom row (1.25 u Alt and Fn, no right Ctrl). White case with a rim round the keys (framed). Off-white alphas and F1-F4, F9-F12; light grey modifiers, F5-F8, Backspace, Del, PgUp, PgDn and arrows; yellow Esc, Enter and space; dark slate legends (light blue on the arrows); the left Shift shows a robot-arm icon instead of a word. Profile null: tall sculpted caps with wide round tops, MDA-like, which is none of the vocab's profiles. MX build from the product (hot-swap gasket board), not seen. Steep view from the front left on light wood; the back-right corner is behind the knob and was set where the back and right edges of the top face meet (lines fitted to the mask's outline); the front corners are on the top edge of the front side.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude); corners read on 2-3x contrast-stretched crops of each corner, back-right from the fitted back and right edges"
+}
