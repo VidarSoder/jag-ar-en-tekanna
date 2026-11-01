@@ -120,6 +120,12 @@ def gold_set():
     return torch.stack(xs), torch.stack(ms), ids, torch.stack(keeps)
 
 
+def slim(row):
+    """A scene row with only what training reads: pass 2's rows also carry every key, which every data
+    worker would otherwise hold a copy of (k3 ran out of memory so with three sets)."""
+    return {k: row[k] for k in ("id", "seed", "labels", "corners", "area") if k in row}
+
+
 def losses(out, m, corners, inside, names, colours, weight):
     logit = out["mask"]
     p = torch.sigmoid(logit)
@@ -241,7 +247,7 @@ def main():
     SIZE = a.input
     SYNTH = Path(a.synth) if a.synth else SYNTH
     device = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
-    rows = [json.loads(line) for line in (SYNTH / "scenes.jsonl").read_text().splitlines() if line.strip()]
+    rows = [slim(json.loads(line)) for line in (SYNTH / "scenes.jsonl").read_text().splitlines() if line.strip()]
     rows = [r for r in rows if (SYNTH / "photos" / f"{r['id']}.jpg").exists()]
     gold = gold_set()
     clash = set(gold[2]) & {r["id"] for r in rows}
@@ -250,7 +256,7 @@ def main():
     held = [r for r in rows if not r["seed"] % HELD_OUT][:1500]
     extra = []
     for folder in map(Path, a.extra):                      # other scenes, labelled as far as they are known
-        found = [json.loads(line) for line in (folder / "scenes.jsonl").read_text().splitlines() if line.strip()]
+        found = [slim(json.loads(line)) for line in (folder / "scenes.jsonl").read_text().splitlines() if line.strip()]
         extra.append(Scenes([r for r in found if (folder / "photos" / f"{r['id']}.jpg").exists()], True, folder))
         assert not set(gold[2]) & {r["id"] for r in extra[-1].rows}, "gold photos among the extra scenes"
     print(f"{len(train)} training photos, {len(held)} held out, {len(gold[2])} gold; device {device}", flush=True)

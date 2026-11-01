@@ -2,48 +2,48 @@
  "run": "r3",
  "summary": {
   "maskIoU": {
-   "mean": 0.8172,
-   "n": 302
+   "mean": 0.8202,
+   "n": 317
   },
   "cornerErr": {
-   "mean": 0.0611,
-   "n": 302
+   "mean": 0.0596,
+   "n": 317
   },
   "colourErr": {
-   "mean": 0.1251,
-   "n": 302
+   "mean": 0.1274,
+   "n": 317
   },
   "ref": {
-   "mean": 0.8282,
-   "n": 163
+   "mean": 0.8171,
+   "n": 175
   },
   "language": {
-   "mean": 0.615,
-   "n": 213
+   "mean": 0.6239,
+   "n": 226
   },
   "standard": {
-   "mean": 0.8377,
-   "n": 302
+   "mean": 0.8454,
+   "n": 317
   },
   "size": {
-   "mean": 0.7384,
-   "n": 302
+   "mean": 0.7382,
+   "n": 317
   },
   "profile": {
-   "mean": 0.2217,
-   "n": 230
+   "mean": 0.2172,
+   "n": 244
   },
   "build": {
-   "mean": 0.44,
-   "n": 200
+   "mean": 0.4533,
+   "n": 214
   },
   "exposure": {
-   "mean": 0.6556,
-   "n": 302
+   "mean": 0.6593,
+   "n": 317
   },
   "split": {
-   "mean": 0.9834,
-   "n": 302
+   "mean": 0.9842,
+   "n": 317
   }
  },
  "photos": [
@@ -15072,9 +15072,846 @@
    "colourErr": 0.0562
   },
   {
+   "id": "asus-rog-azoth-75-grey",
+   "set": "keyboards",
+   "maskIoU": 0.9274,
+   "read": {
+    "ref": "qmk:75_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.0272,
+     0.2142
+    ],
+    [
+     0.9677,
+     0.223
+    ],
+    [
+     0.9697,
+     0.7465
+    ],
+    [
+     0.0272,
+     0.7458
+    ]
+   ],
+   "colours": {
+    "case": "#e3e4e2",
+    "alphaCap": "#e4e3e0",
+    "alphaLegend": "#3b3a3c",
+    "modifierCap": "#928e98",
+    "accentCap": "#7c5f62"
+   },
+   "answer": {
+    "ref": "catalog:asus-rog-azoth",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#c9cacb",
+     "alphaCap": "#e6e6e4",
+     "alphaLegend": "#4b4b4d",
+     "modifierCap": "#9b9c9e",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "ref": false,
+    "language": true,
+    "standard": true,
+    "size": false,
+    "profile": false,
+    "build": true,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0057,
+   "colourErr": 0.0533
+  },
+  {
+   "id": "ducky-one-2-mini-purple",
+   "set": "keyboards",
+   "maskIoU": 0.9519,
+   "read": {
+    "ref": "qmk:60_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.0491,
+     0.2385
+    ],
+    [
+     0.9383,
+     0.2293
+    ],
+    [
+     0.9796,
+     0.6486
+    ],
+    [
+     0.011,
+     0.6613
+    ]
+   ],
+   "colours": {
+    "case": "#78797e",
+    "alphaCap": "#e0dddf",
+    "alphaLegend": "#2c2c2a",
+    "modifierCap": "#c2c0c2",
+    "accentCap": "#3d8c98"
+   },
+   "answer": {
+    "ref": "qmk:60_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#4a2c91",
+     "alphaCap": "#ececec",
+     "alphaLegend": "#9a9a9a",
+     "modifierCap": "#ececec",
+     "accentCap": "#1f1f21"
+    }
+   },
+   "right": {
+    "ref": true,
+    "language": true,
+    "standard": true,
+    "size": true,
+    "profile": false,
+    "build": false,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0106,
+   "colourErr": 0.2353
+  },
+  {
+   "id": "ducky-one-2-sf-white-desk",
+   "set": "keyboards",
+   "maskIoU": 0.9915,
+   "read": {
+    "ref": "qmk:65_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "kat",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.013,
+     0.434
+    ],
+    [
+     0.9627,
+     0.452
+    ],
+    [
+     0.9677,
+     0.8855
+    ],
+    [
+     0.0039,
+     0.8408
+    ]
+   ],
+   "colours": {
+    "case": "#c9ccd3",
+    "alphaCap": "#dce6f4",
+    "alphaLegend": "#51483a",
+    "modifierCap": "#e4dfec",
+    "accentCap": "#608c8d"
+   },
+   "answer": {
+    "ref": "catalog:ducky-one-2-sf",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#e9e9e7",
+     "alphaCap": "#f0f0ee",
+     "alphaLegend": "#8c8c8e",
+     "modifierCap": "#f0f0ee",
+     "accentCap": "#1d3f9a"
+    }
+   },
+   "right": {
+    "ref": false,
+    "language": true,
+    "standard": true,
+    "size": true,
+    "profile": false,
+    "build": true,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0081,
+   "colourErr": 0.1349
+  },
+  {
+   "id": "glorious-gmmk-pro-honey-caps",
+   "set": "keyboards",
+   "maskIoU": 0.9004,
+   "read": {
+    "ref": "qmk:75_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.1703,
+     0.0922
+    ],
+    [
+     0.8107,
+     0.0856
+    ],
+    [
+     0.8187,
+     0.4351
+    ],
+    [
+     0.1706,
+     0.4214
+    ]
+   ],
+   "colours": {
+    "case": "#37352f",
+    "alphaCap": "#ded3d9",
+    "alphaLegend": "#2d392f",
+    "modifierCap": "#d1c7b7",
+    "accentCap": "#cbb919"
+   },
+   "answer": {
+    "ref": "catalog:glorious-gmmk-pro",
+    "language": null,
+    "standard": "ansi",
+    "size": "75",
+    "profile": "xda",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#232325",
+     "alphaCap": "#efe9dc",
+     "alphaLegend": "#333333",
+     "modifierCap": "#efe9dc",
+     "accentCap": "#f2ab32"
+    }
+   },
+   "right": {
+    "ref": false,
+    "standard": true,
+    "size": true,
+    "profile": false,
+    "build": true,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0121,
+   "colourErr": 0.0745
+  },
+  {
+   "id": "keychron-k3-v2-white",
+   "set": "keyboards",
+   "maskIoU": 0.9825,
+   "read": {
+    "ref": "qmk:75_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.1124,
+     0.2986
+    ],
+    [
+     0.8817,
+     0.2655
+    ],
+    [
+     0.9752,
+     0.5983
+    ],
+    [
+     0.0261,
+     0.6294
+    ]
+   ],
+   "colours": {
+    "case": "#7a8683",
+    "alphaCap": "#bec0c5",
+    "alphaLegend": "#3e3e39",
+    "modifierCap": "#989797",
+    "accentCap": "#d43a17"
+   },
+   "answer": {
+    "ref": "catalog:keychron-k3-max",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "low-profile",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+     "case": "#1e1f22",
+     "alphaCap": "#707276",
+     "alphaLegend": "#f0f0f0",
+     "modifierCap": "#3c3e42",
+     "accentCap": "#e8432c"
+    }
+   },
+   "right": {
+    "ref": false,
+    "language": true,
+    "standard": true,
+    "size": true,
+    "profile": false,
+    "build": true,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0245,
+   "colourErr": 0.3613
+  },
+  {
+   "id": "razer-huntsman-elite-german",
+   "set": "keyboards",
+   "maskIoU": 0.9828,
+   "read": {
+    "ref": "qmk:fullsize_iso",
+    "language": "sv-SE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.0495,
+     0.3058
+    ],
+    [
+     0.9653,
+     0.2965
+    ],
+    [
+     0.9809,
+     0.6776
+    ],
+    [
+     0.0404,
+     0.6907
+    ]
+   ],
+   "colours": {
+    "case": "#424746",
+    "alphaCap": "#32362f",
+    "alphaLegend": "#dcdadc",
+    "modifierCap": "#353c39",
+    "accentCap": "#5e7c96"
+   },
+   "answer": {
+    "ref": "qmk:fullsize_iso",
+    "language": "de-DE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+     "case": "#1c1c1e",
+     "alphaCap": "#1e1e20",
+     "alphaLegend": "#d8d8d8",
+     "modifierCap": "#1e1e20",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "ref": true,
+    "language": false,
+    "standard": true,
+    "size": true,
+    "profile": true,
+    "build": true,
+    "exposure": false,
+    "split": true
+   },
+   "cornerErr": 0.0039,
+   "colourErr": 0.0876
+  },
+  {
+   "id": "razer-huntsman-te-white",
+   "set": "keyboards",
+   "maskIoU": 0.9769,
+   "read": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "low-profile",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.1123,
+     0.2623
+    ],
+    [
+     0.881,
+     0.2683
+    ],
+    [
+     0.959,
+     0.6292
+    ],
+    [
+     0.0351,
+     0.6493
+    ]
+   ],
+   "colours": {
+    "case": "#4f544a",
+    "alphaCap": "#5b6963",
+    "alphaLegend": "#636569",
+    "modifierCap": "#4f5e53",
+    "accentCap": "#7e584a"
+   },
+   "answer": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+     "case": "#1c1d1f",
+     "alphaCap": "#232426",
+     "alphaLegend": "#9a9a9a",
+     "modifierCap": "#232426",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "ref": true,
+    "language": true,
+    "standard": true,
+    "size": true,
+    "profile": false,
+    "build": true,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0104,
+   "colourErr": 0.2088
+  },
+  {
+   "id": "steelseries-apex-pro-wrist-rest",
+   "set": "keyboards",
+   "maskIoU": 0.9886,
+   "read": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "cherry",
+    "build": "scissor-membrane",
+    "exposure": "floating",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.1344,
+     0.3619
+    ],
+    [
+     0.9235,
+     0.3879
+    ],
+    [
+     0.9683,
+     0.6867
+    ],
+    [
+     0.0764,
+     0.6621
+    ]
+   ],
+   "colours": {
+    "case": "#bbbba9",
+    "alphaCap": "#bab3bd",
+    "alphaLegend": "#3b423d",
+    "modifierCap": "#a2a290",
+    "accentCap": "#a58625"
+   },
+   "answer": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+     "case": "#1e1f21",
+     "alphaCap": "#1c1c1e",
+     "alphaLegend": "#cfcfcf",
+     "modifierCap": "#1c1c1e",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "ref": true,
+    "language": true,
+    "standard": true,
+    "size": true,
+    "profile": false,
+    "build": false,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0187,
+   "colourErr": 0.5667
+  },
+  {
+   "id": "wooting-60he-black-mat",
+   "set": "keyboards",
+   "maskIoU": 0.9472,
+   "read": {
+    "ref": "qmk:60_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.072,
+     0.2057
+    ],
+    [
+     0.9329,
+     0.2042
+    ],
+    [
+     0.9867,
+     0.5843
+    ],
+    [
+     0.0488,
+     0.6054
+    ]
+   ],
+   "colours": {
+    "case": "#b6b2b1",
+    "alphaCap": "#463d38",
+    "alphaLegend": "#c0c2c4",
+    "modifierCap": "#585752",
+    "accentCap": "#7e6e41"
+   },
+   "answer": {
+    "ref": "qmk:60_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#1f1f21",
+     "alphaCap": "#2a2a2c",
+     "alphaLegend": "#e0e0e0",
+     "modifierCap": "#2a2a2c",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "ref": true,
+    "language": true,
+    "standard": true,
+    "size": true,
+    "profile": false,
+    "build": true,
+    "exposure": false,
+    "split": true
+   },
+   "cornerErr": 0.0205,
+   "colourErr": 0.2353
+  },
+  {
+   "id": "asus-rog-strix-scope-ii-96-expo",
+   "set": "keyboards",
+   "maskIoU": 0.8961,
+   "read": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "chiclet",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.131,
+     0.327
+    ],
+    [
+     0.9006,
+     0.3197
+    ],
+    [
+     0.9401,
+     0.73
+    ],
+    [
+     0.0506,
+     0.7293
+    ]
+   ],
+   "colours": {
+    "case": "#919b9d",
+    "alphaCap": "#39433d",
+    "alphaLegend": "#e2e2e1",
+    "modifierCap": "#3d4142",
+    "accentCap": "#7d3468"
+   },
+   "answer": {
+    "ref": null,
+    "language": null,
+    "standard": "ansi",
+    "size": "other",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+     "case": "#4a4c50",
+     "alphaCap": "#1e1e20",
+     "alphaLegend": "#e6e6e6",
+     "modifierCap": "#1e1e20",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "standard": true,
+    "size": false,
+    "profile": false,
+    "build": false,
+    "exposure": false,
+    "split": true
+   },
+   "cornerErr": 0.0387,
+   "colourErr": 0.1415
+  },
+  {
+   "id": "tofu65-black-white-alphas",
+   "set": "keyboards",
+   "maskIoU": 0.9816,
+   "read": {
+    "ref": "qmk:65_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.0406,
+     0.3123
+    ],
+    [
+     0.9433,
+     0.2976
+    ],
+    [
+     0.9583,
+     0.7237
+    ],
+    [
+     0.0242,
+     0.7266
+    ]
+   ],
+   "colours": {
+    "case": "#221d1c",
+    "alphaCap": "#d7dcd5",
+    "alphaLegend": "#2c2d30",
+    "modifierCap": "#24332f",
+    "accentCap": "#aa7237"
+   },
+   "answer": {
+    "ref": "qmk:65_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#1b1b1d",
+     "alphaCap": "#e8e2d0",
+     "alphaLegend": "#1a1a1a",
+     "modifierCap": "#3b3d3a",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "ref": true,
+    "language": true,
+    "standard": true,
+    "size": true,
+    "profile": false,
+    "build": true,
+    "exposure": false,
+    "split": true
+   },
+   "cornerErr": 0.0132,
+   "colourErr": 0.0461
+  },
+  {
+   "id": "tofu65-silver-white-caps",
+   "set": "keyboards",
+   "maskIoU": 0.977,
+   "read": {
+    "ref": "qmk:65_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.1605,
+     0.3143
+    ],
+    [
+     0.7985,
+     0.3186
+    ],
+    [
+     0.8404,
+     0.5936
+    ],
+    [
+     0.1195,
+     0.5944
+    ]
+   ],
+   "colours": {
+    "case": "#777772",
+    "alphaCap": "#dbd8d6",
+    "alphaLegend": "#28292c",
+    "modifierCap": "#d3d3d0",
+    "accentCap": "#9e7947"
+   },
+   "answer": {
+    "ref": "qmk:65_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#b9bbbd",
+     "alphaCap": "#ecebe6",
+     "alphaLegend": "#1a1a1a",
+     "modifierCap": "#ecebe6",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "ref": true,
+    "language": true,
+    "standard": true,
+    "size": true,
+    "profile": true,
+    "build": true,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0062,
+   "colourErr": 0.1239
+  },
+  {
    "id": "atreus-and-anne-pro-2",
    "set": "wide",
-   "maskIoU": 0.9266,
+   "maskIoU": 0.4406,
    "read": {
     "ref": "kle:preset/ErgoDox",
     "language": "da-DK",
@@ -16169,7 +17006,7 @@
   {
    "id": "lisa-2-museum",
    "set": "wide",
-   "maskIoU": 0.52,
+   "maskIoU": 0.569,
    "read": {
     "ref": "catalog:logitech-dinovo-edge",
     "language": "en-US",
@@ -16787,7 +17624,7 @@
   {
    "id": "macbook-white-2006",
    "set": "wide",
-   "maskIoU": 0.2882,
+   "maskIoU": 0.5094,
    "read": {
     "ref": "qmk:60_ansi",
     "language": "en-US",
@@ -17062,7 +17899,7 @@
   {
    "id": "macbook-air-11-table",
    "set": "wide",
-   "maskIoU": 0.4341,
+   "maskIoU": 0.8188,
    "read": {
     "ref": "qmk:60_hhkb",
     "language": "en-US",
@@ -18303,7 +19140,7 @@
   {
    "id": "steelseries-apex-7-tkl-desk",
    "set": "wide",
-   "maskIoU": 0.6215,
+   "maskIoU": 0.6947,
    "read": {
     "ref": "qmk:tkl_ansi",
     "language": "en-US",
@@ -18367,7 +19204,7 @@
     "exposure": false,
     "split": true
    },
-   "cornerErr": 0.0403,
+   "cornerErr": 0.0262,
    "colourErr": 0.0827
   },
   {
@@ -18512,7 +19349,7 @@
   {
    "id": "ducky-shine-3-yellow-desk",
    "set": "wide",
-   "maskIoU": 0.6574,
+   "maskIoU": 0.9679,
    "read": {
     "ref": "qmk:fullsize_ansi",
     "language": "en-US",
@@ -20784,6 +21621,212 @@
    },
    "cornerErr": 0.0296,
    "colourErr": 0.0546
+  },
+  {
+   "id": "ibook-g4-12-white",
+   "set": "wide",
+   "maskIoU": 0.5038,
+   "read": {
+    "ref": "qmk:60_iso",
+    "language": "en-GB",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.384,
+     0.4631
+    ],
+    [
+     0.7895,
+     0.5889
+    ],
+    [
+     0.6975,
+     0.7955
+    ],
+    [
+     0.4911,
+     0.6089
+    ]
+   ],
+   "colours": {
+    "case": "#e5e8e8",
+    "alphaCap": "#dadee6",
+    "alphaLegend": "#43433d",
+    "modifierCap": "#e8e8e9",
+    "accentCap": "#567b67"
+   },
+   "answer": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "low-profile",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#f2f2f0",
+     "alphaCap": "#f4f4f2",
+     "alphaLegend": "#8a8a8a",
+     "modifierCap": "#f4f4f2",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "language": false,
+    "standard": true,
+    "size": false,
+    "profile": false,
+    "build": false,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.128,
+   "colourErr": 0.1121
+  },
+  {
+   "id": "apple-ii-1977-chm",
+   "set": "wide",
+   "maskIoU": 0.3292,
+   "read": {
+    "ref": "catalog:apple-ii-plus",
+    "language": "en-GB",
+    "standard": "none",
+    "size": "other",
+    "profile": "low-profile",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.2116,
+     0.5854
+    ],
+    [
+     0.7688,
+     0.5712
+    ],
+    [
+     0.9452,
+     0.8311
+    ],
+    [
+     0.1348,
+     0.8111
+    ]
+   ],
+   "colours": {
+    "case": "#c2c3b6",
+    "alphaCap": "#3d3530",
+    "alphaLegend": "#dddfe0",
+    "modifierCap": "#53544b",
+    "accentCap": "#ad3436"
+   },
+   "answer": {
+    "ref": "catalog:apple-ii-plus",
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#d6cba8",
+     "alphaCap": "#4f4434",
+     "alphaLegend": "#e6dfc8",
+     "modifierCap": "#4f4434",
+     "accentCap": "#ece7dc"
+    }
+   },
+   "right": {
+    "ref": true,
+    "language": false,
+    "standard": true,
+    "size": true,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0897,
+   "colourErr": 0.1472
+  },
+  {
+   "id": "ibook-g3-clamshell-blue",
+   "set": "wide",
+   "maskIoU": 0.3164,
+   "read": {
+    "ref": "qmk:60_hhkb",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.2067,
+     0.7251
+    ],
+    [
+     0.7773,
+     0.6486
+    ],
+    [
+     0.8866,
+     0.7715
+    ],
+    [
+     0.2692,
+     0.8308
+    ]
+   ],
+   "colours": {
+    "case": "#c8ced0",
+    "alphaCap": "#dfdacf",
+    "alphaLegend": "#2f3238",
+    "modifierCap": "#d7dbd3",
+    "accentCap": "#356bb1"
+   },
+   "answer": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "other",
+    "profile": "low-profile",
+    "build": "scissor-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#eeece4",
+     "alphaCap": "#e6dcbc",
+     "alphaLegend": "#4a4a48",
+     "modifierCap": "#e6dcbc",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "language": true,
+    "standard": true,
+    "size": false,
+    "profile": false,
+    "build": false,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0839,
+   "colourErr": 0.0725
   }
  ]
 }

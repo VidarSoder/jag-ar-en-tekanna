@@ -1,5 +1,6 @@
 """Real keyboard photos for training, from the owner's lists (photo_lists.py: real-photos.csv, 7,710
-openly licensed photos, and the 2026-11-01 photo list and catalogue, 863 more). Downloads each
+openly licensed photos; the 2026-11-01 photo list's 726 more; the catalogue's 14,279 pictures, kept
+private: the owner's call, 2026-11-01). Downloads each
 one, politely (one request a second per host, hosts in parallel), into training/data/real/photos/
 (a link to the SSD), the longest side at most 1600 px, EXIF stripped, as JPEG.
 
@@ -35,9 +36,17 @@ HERE = Path(__file__).resolve().parent
 PART = HERE.parents[1]
 GOLD = PART / "eval" / "gold" / "gold.json"
 OUT = PART / "training" / "data" / "real"
+REFERENCE = PART / "training" / "data" / "reference" / "photos"          # the catalogue's pictures, if already saved
 AGENT = "keyboard-from-photo/0.1 (training data for an open-source photo-to-3D keyboard tool; https://github.com/VidarSoder/jag-ar-en-tekanna)"
 LONGEST = 1600
-PACE = {"upload.wikimedia.org": 2.0}                         # seconds between requests to a host (default 1)
+PACE = {"upload.wikimedia.org": 2.0, "staticflickr.com": 3.0}                         # seconds between requests to a host (default 1)
+
+
+def host_of(url):
+    """The host a request is paced by: Flickr's many image servers count as one (paced apart, they still drew
+    "429 Too Many Requests" for most of the Open Images photos)."""
+    host = urllib.parse.urlparse(url).netloc
+    return "staticflickr.com" if host.endswith("staticflickr.com") else host
 
 
 def file_id(row):
@@ -114,15 +123,16 @@ def main():
         if (keys_of(row["landing_page_url"]) | keys_of(row["image_url"])) & gold:
             record(row, "left-out", "in the gold set (same source)")
             continue
-        by_host[urllib.parse.urlparse(row["image_url"]).netloc].append(row)
+        by_host[host_of(row["image_url"])].append(row)
 
     def worker(rows):
-        pace = PACE.get(urllib.parse.urlparse(rows[0]["image_url"]).netloc, 1.0)
+        pace = PACE.get(host_of(rows[0]["image_url"]), 1.0)
         for row in rows:
             started = time.time()
             name = file_id(row) + ".jpg"
             try:
-                data = fetch(row["image_url"])
+                kept = REFERENCE / (row["id"].removeprefix("catalog:") + ".jpg")
+                data = kept.read_bytes() if row["id"].startswith("catalog:") and kept.exists() else fetch(row["image_url"])   # saved by fetch-reference.py
                 photo = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
                 photo.thumbnail((LONGEST, LONGEST), Image.LANCZOS)
                 photo.save(OUT / "photos" / name, quality=90)        # saved without EXIF

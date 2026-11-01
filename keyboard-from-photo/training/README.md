@@ -114,8 +114,9 @@ training/
 ├── real/              real photos for training (the owner's lists in sources/: 7,710 openly licensed, then 863 more)
 │   ├── photo_lists.py the owner's lists read as one (the later lists' repeats left out); fetch and check use it
 │   ├── fetch-real.py  downloads them politely onto the SSD (data/real), leaving out gold photos; retries failures
-│   ├── fetch-reference.py  the catalogue's 14,279 pictures onto the SSD (data/reference), fetched once:
-│   │                  shop and forum pictures, reference only, never trained on
+│   ├── fetch-reference.py  the catalogue's 14,279 pictures onto the SSD (data/reference), fetched once: shop
+│   │                  and forum pictures, trained on but kept private (the owner, 2026-11-01): never committed,
+│   │                  shown on a page or used as test photos; fetch-real.py copies them into data/real from here
 │   ├── mask-real.py   the gold set's teacher (BiRefNet-lite, PyTorch on MPS) and clean-up; --part i/n to share
 │   │                  the work between the two Macs
 │   ├── mask-both.sh   runs it on this Mac and the MacBook Pro at once, syncing photos out and masks back
