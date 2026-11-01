@@ -32,14 +32,40 @@ MARGIN = 1.25                                                 # a crop is its ca
 SEEN = 0.5                                                    # keys less visible than this are left out
 
 
+CUSTOM = "<custom>"                                           # the main legend of a cap printed with its own words or picture
+
+
 def legend_of(key, which):
     """The legend `which` as the cap shows it: "" where the key's layout does not print it (the default
     layout, centre, prints the main legend alone; sets A and B were drawn so throughout) or it is worn off
-    (worn "all": every legend, "main": that one)."""
+    (worn "all": every legend, "main": that one). A cap whose own print (custom_of) stands where the set's
+    main legend would is CUSTOM as its main legend, as is one under a sticker with a picture (personalise.py
+    lays those over the legend: the set's legends are hidden); a set's legend with a small picture beside
+    it stays that legend."""
     legend = key["legend"] or {}
+    if key.get("stickers"):
+        return CUSTOM if which == "main" else ""
     if legend.get("worn") == "all" or (legend.get("worn") == "main" and which == "main"):
         return ""
-    return (legend.get(which) or "") if legend_layouts.drawn(legend.get("layout"), which) else ""
+    shown = (legend.get(which) or "") if legend_layouts.drawn(legend.get("layout"), which) else ""
+    return CUSTOM if which == "main" and not shown and custom_of(key) else shown
+
+
+def custom_of(key):
+    """What a person's own print on the cap says, for a text reader: a sticker's picture over it (as the
+    cap shows), else its texts in reading order (top to bottom, then left to right, as their places put
+    them), each icon as ":name:", joined by spaces; "" when there is none or it is worn off. Boards
+    before personalise.py have no "custom" or "stickers"."""
+    if key.get("stickers"):
+        return " ".join(s["text"] if "text" in s else f":{s['icon']}:" for s in key["stickers"])
+    if (key["legend"] or {}).get("worn") == "all":
+        return ""
+    order = {"top": 0, "center": 1, "bottom": 2}, {"left": 0, "center": 1, "right": 2}
+    def place(g):
+        pos = g.get("pos", "center")
+        row, _, col = pos.partition("-") if pos != "center" else ("center", "", "center")
+        return order[0].get(row, 1), order[1].get(col or "center", 1)
+    return " ".join(g["text"] if "text" in g else f":{g['icon']}:" for g in sorted(key.get("custom") or [], key=place))
 
 
 def key_boxes(row, board, photo_size, long_side=LONG_SIDE):

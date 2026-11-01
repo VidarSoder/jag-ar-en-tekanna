@@ -8,8 +8,10 @@
 // that polygon instead, walls up to the deck, a body with a placement is drawn in its own frame and
 // moved where it lies, and a body with no keys (a palm rest) is its outline as a solid. The
 // keycaps follow their profile's row heights and top tilts (description/keycap-profiles.json, or
-// keycaps.profileGeometry): a frustum with rounded corners, the top tilted per row and dished. Every
-// triangle carries a material; the keycaps share "keys", textured with the legend atlas (legends.js).
+// keycaps.profileGeometry; a key's own profile for a cap from another set): a frustum with rounded
+// corners, the top tilted per row and dished; an artisan is drawn in its own form (dome, block,
+// cylinder, gem). Every triangle carries a material; the keycaps share "keys", textured with the
+// legend atlas (legends.js).
 // A rotated key's cap is drawn turned; a key of kind "encoder" is a knob; knobs, rollers and buttons
 // off the grid sit on the case; decals and special caps can take their pixels from the photo.
 //
@@ -143,6 +145,48 @@ export function keycap(mesh, x0, y0, x1, y1, baseZ, profile, row, mat, cell = nu
   mesh.uvOf = null;
 }
 
+// An artisan (keys[].artisan) over the slot (x0..x1, y0..y1) in mm, base at baseZ, on the board
+// profile's footprint: dome (a short base under a resin dome), block (straight sides, a flat top),
+// cylinder (a round column) or gem (a block under a faceted crown with a flat table). Its picture
+// (the cell) is seen from above: every point above the base maps onto the cell by where it lies
+// over the footprint; the base's sides take the plain spot.
+export const ARTISAN_HEIGHT = { dome: 14.0, block: 13.0, cylinder: 12.0, gem: 13.0 };
+
+export function artisanTop(x0, y0, x1, y1, profile, shape) {
+  const { dw, dd } = capSizes(profile);
+  const [bx0, bx1] = inset(x0, x1, dw / 2), [by0, by1] = inset(y0, y1, dd / 2);
+  if (shape !== "cylinder") return [bx0, by0, bx1, by1];
+  const r = Math.min(bx1 - bx0, by1 - by0) / 2, cx = (bx0 + bx1) / 2, cy = (by0 + by1) / 2;
+  return [cx - r, cy - r, cx + r, cy + r];
+}
+
+export function artisan(mesh, x0, y0, x1, y1, baseZ, profile, { shape, heightMm }, mat, cell = null) {
+  const [fx0, fy0, fx1, fy1] = artisanTop(x0, y0, x1, y1, profile, shape);
+  const H = heightMm ?? ARTISAN_HEIGHT[shape] ?? 13.0;
+  const side = Math.min(fx1 - fx0, fy1 - fy0);
+  const ringAt = (t, z, r = 1.2, seg = 4) => roundedRect(fx0 + t, fy0 + t, fx1 - t, fy1 - t, r, seg).map(([x, y]) => [x, y, baseZ + z]);
+  const round = shape === "cylinder" ? side / 2 : shape === "gem" ? 2.4 : 1.2;
+  const seg = shape === "cylinder" ? 10 : shape === "gem" ? 1 : 4;
+  const baseH = shape === "dome" ? 4.0 : shape === "gem" ? 0.5 * H : H;
+  if (cell) {
+    const [u0, v0, u1, v1] = cell.rect;
+    mesh.uvOf = (q) => (q[2] < baseZ + baseH - 0.5 ? cell.plain
+      : [u0 + Math.min(Math.max((q[0] - fx0) / (fx1 - fx0), 0), 1) * (u1 - u0), v0 + Math.min(Math.max((fy1 - q[1]) / (fy1 - fy0), 0), 1) * (v1 - v0)]);
+  }
+  const rings = [ringAt(0, 0, round, seg), ringAt(0.3, baseH, round, seg)];
+  if (shape === "dome") {                                    // a quarter circle's profile, inset as it rises
+    const R = H - baseH, inward = Math.min(side * 0.42, R);
+    for (let k = 1; k <= 6; k++) {
+      const a = (k / 6) * Math.PI / 2;
+      rings.push(ringAt(0.3 + inward * (1 - Math.cos(a)), baseH + R * Math.sin(a), Math.max(1.2, side * 0.42 * (1 - Math.cos(a))), 4));
+    }
+  } else if (shape === "gem") {                               // the crown's facets up to its table
+    rings.push(ringAt(side * 0.16, 0.8 * H, round, 1), ringAt(side * 0.3, H, round, 1));
+  }
+  for (let k = 0; k + 1 < rings.length; k++) prism(mesh, rings[k], rings[k + 1], mat, k + 2 === rings.length ? mat : null);   // the top closed
+  mesh.uvOf = null;
+}
+
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const MISSING = ["cap-missing", "switch-missing", "empty"];
 
@@ -166,6 +210,8 @@ export function build(ref, { profiles, internals }) {
   const sink = c.keySinkMm ?? 2.0;
   const capBase = (y) => plane(y) - sink;
   const drawing = ref.legendDrawing ?? {};
+  // A key's own profile (keys[].profile: a cap from another set) when the table has it, else the board's.
+  const profileOf = (key) => (key.profile && Object.hasOwn(profiles, key.profile) && profiles[key.profile].basis !== "unknown" ? profiles[key.profile] : profile);
   const caps = [], faces = [], slots = new Map(), capOf = new Map();
   kb.keys.forEach((key, i) => {
     const state = key.state ?? "complete";
@@ -175,7 +221,7 @@ export function build(ref, { profiles, internals }) {
       const [bx, by] = toMm(x + w, y);
       if (j === 0) slots.set(i, [key, ax, ay, bx, by, state]);
       if (MISSING.includes(state)) return;                  // no cap on it: the board as it is
-      const [tx0, ty0, tx1, ty1] = capTop(ax, ay, bx, by, profile);
+      const [tx0, ty0, tx1, ty1] = key.artisan ? artisanTop(ax, ay, bx, by, profile, key.artisan.shape) : capTop(ax, ay, bx, by, profileOf(key));
       const draw = drawing[String(i)] ?? {};
       faces.push({ wMm: tx1 - tx0, hMm: ty1 - ty0, capRgb: rgb(cap), legend: j === 0 ? key.legend : null,
         style: draw.style ?? "center", worn: draw.worn, colour: rgb(legendColour), marks: j === 0 ? key.marks : null });
@@ -358,8 +404,11 @@ export function build(ref, { profiles, internals }) {
     if (key.kind === "encoder") {                            // a knob in the key's place, its own colour or metal
       const own = key.colour?.cap;
       knob(mesh, (ax + bx) / 2, (ay + by) / 2, base, Math.min(bx - ax, by - ay) * 0.92, (rowOf(key, profile).heightMm || 9.0) + 3.0, own ? `int:${own}` : "knob");
+    } else if (key.artisan) {
+      artisan(mesh, ax, ay, bx, by, base, profile, key.artisan, "keys", cells[n]);
     } else {
-      keycap(mesh, ax, ay, bx, by, base, profile, rowOf(key, profile), "keys", cells[n]);
+      const own = profileOf(key);
+      keycap(mesh, ax, ay, bx, by, base, own, rowOf(key, own), "keys", cells[n]);
     }
     mesh.xform = null;
     const [sx0, sy0, sx1, sy1] = seated(i, ax, ay, bx, by);

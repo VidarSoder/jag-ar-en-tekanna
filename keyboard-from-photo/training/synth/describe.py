@@ -16,7 +16,9 @@ corners in the GLB's metres, for the renderer to project).
 --variety keys makes the second pass's boards (docs/pass-two-renders.md), into training/data/keys/ by
 default: languages and profiles drawn evenly, many more keys that differ from the set (key_traits), and
 per key what the key reader learns (key_labels): legends, colours, state and what is special, its place
-in the layout and its cap top in the GLB's metres, from the builder's own triangles.
+in the layout and its cap top in the GLB's metres, from the builder's own triangles. From seed 220000 a
+share of them carry what people put on their own boards (personalise.py: custom legends, icons,
+stickers, caps from other sets, artisans), all in the description and in the key labels.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --count 2000 [--start 0] [--jobs 8] [--variety keys] [--out <folder>]
 """
@@ -40,6 +42,7 @@ sys.path.insert(0, str(PART / "building"))
 sys.path.insert(0, str(HERE.parent / "reader"))
 from builder import Builder  # noqa: E402
 from legend_layouts import legend_layouts  # noqa: E402
+from personalise import personalise  # noqa: E402
 from vocab import COLOURS, LOOKS, MECHANISM, VOCAB, model_name, size_of, standard_of  # noqa: E402
 
 OUT = HERE.parent / "data" / "synth"
@@ -249,9 +252,15 @@ def describe(seed, variety="photo", before=False):
                                               "size": round(rand.uniform(0.2, 0.7), 2), "opacity": round(rand.uniform(0.4, 1), 2), "seed": seed + n}]})
             elif roll < 0.88 and "legend" not in at:          # a product's key is found by its legend, so stays capped
                 used.append({**at, "state": "cap-missing"})
+    personal = []
     if even:                                                  # the second pass's boards: their own, wider set of differences
         used = key_traits(rand, seed, kb, keys, lang, c)
-    kb["keys"] = accents + used + legend_layouts(seed, keys)[1]   # how its legends are printed (legend_layouts.py)
+        # and what people put on their own (personalise.py: its own stream, from its first seed)
+        personal, decals = personalise(seed, kb, keys, {e.get("iso") or e.get("id") for e in used},
+                                       PRODUCTS[ref]["pitchMm"] if product else 19.05)
+        if decals:
+            case["decals"] = decals
+    kb["keys"] = accents + used + legend_layouts(seed, keys)[1] + personal   # how its legends are printed (legend_layouts.py)
     if not kb["keys"]:                                       # the layout as it is
         del kb["keys"], kb["keysMode"]
     errors = sorted(e.message for e in SCHEMA.iter_errors(kb))
@@ -379,7 +388,10 @@ def missing_tops(built, layout_keys, tops):
 def key_labels(kb, built, tops):
     """What the key reader learns per key, from the description as built: legends, colours, state and what
     is special, its place in the layout (u) and its cap top in the GLB's metres (back-left, back-right,
-    front-right, front-left, as the case top's corners)."""
+    front-right, front-left, as the case top's corners). What a person added says what the cap shows:
+    custom (the glyphs printed on its top: text or icon, with place, size and typeface), font (the
+    legends' typeface when not the set's sans), stickers (each sticker's picture: icon or text),
+    artisan (its form) and profile (a cap from another set's)."""
     full = builder().expand(kb)[0]
     tops = {**tops, **missing_tops(built, full["keys"], tops)}
     caps = {k["index"]: k["cap"] for k in built.parts["keys"]}
@@ -394,6 +406,12 @@ def key_labels(kb, built, tops):
                     "cap": caps.get(i), "legendColour": (k.get("colour") or {}).get("legend") or way[group]["legend"],
                     "state": k.get("state", "complete"), "pressed": bool(k.get("pressed")), "kind": k.get("kind", "key"),
                     "marks": [m["kind"] for m in k.get("marks") or []], "capSwap": (k.get("capSwap") or {}).get("kind"),
+                    **({"custom": custom} if (custom := [{f: g[f] for f in ("text", "icon", "pos", "size", "font") if f in g}
+                                                         for g in legend.get("glyphs") or [] if g.get("surface", "top") == "top"]) else {}),
+                    **({"font": legend["font"]} if legend.get("font", "sans") != "sans" else {}),
+                    **({"stickers": stickers} if (stickers := [{f: m[f] for f in ("icon", "text") if f in m} for m in k.get("marks") or []
+                                                               if m["kind"] == "sticker" and (m.get("icon") or m.get("text"))]) else {}),
+                    **({"artisan": k["artisan"]["shape"]} if k.get("artisan") else {}), **({"profile": k["profile"]} if k.get("profile") else {}),
                     "top": to_gl(np.array(tops[i])).round(5).tolist() if i in tops else None})
     return out
 

@@ -12,26 +12,38 @@
 // legends.json, and products.json, 1.8 MB, fetched only for a description that names a product),
 // copies under data/ that the tests check against the originals; the legend fonts (data/fonts/) and
 // the desk (scene/setting.glb). Without fonts the legends are left off; without a setting the
-// keyboard comes alone.
+// keyboard comes alone. The custom caps' typefaces and icon fonts (data/fonts/sources.json, 1.5 MB)
+// are fetched only for a description that names a font or an icon.
 
 import { toRef } from "./from-description.js";
 import { toGlb } from "./glb.js";
 import { internalsOf } from "./internals.js";
-import { loadFonts, paintAtlas } from "./legends.js";
+import { loadExtra, loadFonts, paintAtlas } from "./legends.js";
 import { mergeSetting } from "./merge-setting.js";
 import { build } from "./model.js";
 import { encodePng } from "./png-encoding.js";
 
 export const FONT_FILES = ["NotoSans-SemiBold.ttf", "NotoSansSymbols2-Regular.ttf", "NotoSansMath-Regular.ttf"];
+// keyboard/1's font families (legend.font, glyph.font) other than sans, and the icon fonts (icons.json).
+export const FAMILY_FILES = { serif: "DMSerifDisplay-Regular.ttf", mono: "SpaceMono-Bold.ttf", rounded: "VarelaRound-Regular.ttf",
+  condensed: "BebasNeue-Regular.ttf", script: "Pacifico-Regular.ttf", pixel: "PressStart2P-Regular.ttf",
+  blackletter: "UnifrakturMaguntia-Book.ttf", hand: "GochiHand-Regular.ttf" };
+export const ICON_FILES = { solid: "fa-solid-900.ttf", brands: "fa-brands-400.ttf" };
+
+// Whether a description names a typeface or an icon (so needs the extra fonts).
+const needsExtra = (description) => /"(font|icon)":/.test(JSON.stringify(description));
 
 // The kit from its raw parts: profiles and mechanisms (parsed JSON), the layout library's layouts,
 // legends and products (parsed, or products as a function that fetches them), fonts (ArrayBuffers
-// in FONT_FILES' order, or null), setting (setting.glb's bytes, or null).
-export async function makeKit({ profiles, mechanisms, layouts, legends, products = null, fonts = null, setting = null }) {
+// in FONT_FILES' order, or null), extra (the custom caps' fonts: { families, icons } of ArrayBuffers
+// by FAMILY_FILES' and ICON_FILES' names and names, icons.json parsed; or a function that fetches
+// them; or null: drawn in the three, icons left out), setting (setting.glb's bytes, or null).
+export async function makeKit({ profiles, mechanisms, layouts, legends, products = null, fonts = null, extra = null, setting = null }) {
   return { profiles: profiles.profiles ?? profiles, internals: internalsOf(mechanisms),
     library: { layouts: layouts.layouts ?? layouts, legends, products: typeof products === "function" ? null : products?.layouts ?? products },
     fetchProducts: typeof products === "function" ? products : null,
-    fonts: fonts ? await loadFonts(fonts) : null, setting };
+    fonts: fonts ? await loadFonts(fonts) : null, extra: extra && typeof extra !== "function" ? await loadExtra(extra) : null,
+    fetchExtra: typeof extra === "function" ? extra : null, setting };
 }
 
 // The page's kit, fetched once, relative to the page (app/ and the built site alike).
@@ -51,8 +63,11 @@ export function loadKit(base = "") {
       get("scene/setting.glb").then((r) => r.arrayBuffer()),
       ...FONT_FILES.map((f) => get(`${data}fonts/${f}`).then((r) => r.arrayBuffer())),
     ]);
+    const buffers = (files) => Promise.all(Object.entries(files).map(async ([k, f]) => [k, await get(`${data}fonts/${f}`).then((r) => r.arrayBuffer())]))
+      .then(Object.fromEntries);
+    const extra = async () => ({ families: await buffers(FAMILY_FILES), icons: await buffers(ICON_FILES), names: await get(`${data}fonts/icons.json`).then((r) => r.json()) });
     return makeKit({ profiles, mechanisms, layouts, legends, products: () => get(`${data}layouts/products.json`).then((r) => r.json()),
-      fonts, setting: new Uint8Array(setting) });
+      fonts, extra, setting: new Uint8Array(setting) });
   })();
   pageKit.catch(() => { pageKit = null; });
   return pageKit;
@@ -76,9 +91,18 @@ export async function buildAll(description, kit, { caseFinish = null, photo = nu
     const products = await kit.fetchProducts();
     kit.library.products = products.layouts ?? products;
   }
+  if (!kit.extra && kit.fetchExtra && kit.fonts && needsExtra(description)) {
+    const fetching = kit.fetchExtra;
+    kit.fetchExtra = null;                                   // fetched once
+    kit.extra = await fetching().then(loadExtra).catch((err) => {   // not reached: drawn in the three, tried again next build
+      console.warn("custom caps' fonts:", err);
+      kit.fetchExtra = fetching;
+      return null;
+    });
+  }
   const input = toRef(description, kit.library, { photo, camera });
   const built = build(input, kit);
-  const atlasPng = await paintAtlas(built.atlas.layout, built.atlas.faces, kit.fonts);
+  const atlasPng = await paintAtlas(built.atlas.layout, built.atlas.faces, kit.fonts, kit.extra);
   const skin = built.parts.skinImage;
   const skinPng = skin ? await encodePng(skin.data, skin.width, skin.height) : null;
   const c = description.case ?? {};

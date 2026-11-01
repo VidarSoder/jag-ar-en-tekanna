@@ -56,14 +56,16 @@ keyboard-from-photo/
 │   │   ├── from-description.js  the only way in: expand (layout library, patches), rotated keys, bodies, controls
 │   │   ├── model.js       the triangles: case trays and decks, keycaps per profile row, knobs, rollers, decals
 │   │   ├── internals.js   what is inside: PCB and plate, MX switches and stabilizers; membranes, domes, scissors
-│   │   ├── legends.js     the legend atlas (19 arrangements, marks, decals); raster.js paints it, fonts and all
+│   │   ├── legends.js     the legend atlas (19 arrangements, marks, decals, custom glyphs and typefaces, icons,
+│   │   │                  sticker pictures); raster.js paints it, fonts and all
 │   │   ├── photo-print.js decals and special caps' print from the photo, through its fitted camera
 │   │   ├── assembly.js    the build's timing (v5); glb.js the GLB (parts, outlines, animation); merge-setting.js the desk
 │   │   ├── shapes.js      Mesh, rounded rectangles, prisms, the deck
 │   │   ├── python-numbers.js, libm-values.js  the numbers as the builder's first (Python) version made them
 │   │   ├── png-encoding.js    PNG without a canvas
 │   │   └── data/          copies of description/keycap-profiles.json, mechanisms.json and layouts/ (the test checks
-│   │                      they are the originals) and the legend fonts (Noto Sans, OFL), fetched by the page
+│   │                      they are the originals) and the legend fonts (fonts/: Noto Sans; eight OFL typefaces and
+│   │                      Font Awesome Free for custom caps, fetched only when used; sources.json, icons.json, licences/)
 │   ├── src/reading/       the reader in the browser: reader-net.js (the network in JS, Pillow's resize, readPhoto),
 │   │                      reader-gpu.js (the same on WebGPU), describe.js (the one describe()), reader-worker.js
 │   │                      and reader-client.js (it runs in a worker, which loads the model once the page is idle)
@@ -78,6 +80,8 @@ keyboard-from-photo/
 ├── tests/
 │   ├── test_descriptions_build.py   descriptions alone (with the photo) rebuild the models byte for byte; sparse ones,
 │   │                      key states, special caps and colour roles build right (through building/builder.py)
+│   ├── test_personalise.py   the personalise step: nothing before its first seed, valid boards, honest key labels
+│   ├── personal-things.test.mjs   custom legends, icons, stickers, artisans and other sets' caps draw from keyboard/1
 │   ├── test_scenarios.py   seeded scenarios (missing, recoloured, swapped, marked, pressed caps; layouts with changes; every product layout) build as described
 │   ├── builder-in-javascript.test.mjs   the builder still builds each committed model (and the examples on the desk,
 │   │                      the standard keyboard): nodes, animation, positions, extras (`node --test keyboard-from-photo/tests/`)

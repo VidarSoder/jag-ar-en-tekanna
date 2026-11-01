@@ -552,7 +552,11 @@
               "at": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0, "maximum": 1 }, "description": "Its middle on the cap's top: across (0 left .. 1 right) and down (0 back edge .. 1 front edge). Default the middle." },
               "size": { "type": "number", "minimum": 0, "maximum": 1.5, "description": "Its size as a share of the cap top's shorter side. Default 0.35." },
               "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
-              "seed": { "type": "integer", "minimum": 0, "description": "Which pattern of speckles or scratches (the builder draws the same one for the same seed)." }
+              "seed": { "type": "integer", "minimum": 0, "description": "Which pattern of speckles or scratches (the builder draws the same one for the same seed)." },
+              "icon": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "A sticker's picture, when it is a pictogram the icon names have (as a glyph's icon); else the photo's print gives it." },
+              "text": { "type": "string", "maxLength": 12, "description": "A sticker's text, as printed." },
+              "ink": { "$ref": "#/$defs/colour", "description": "The colour a sticker's icon or text is printed in (colour is the sticker's paper)." },
+              "shape": { "type": "string", "enum": ["rect", "round"], "default": "rect", "description": "A sticker's outline: a rounded rectangle or a circle." }
             }
           }
         },
@@ -640,7 +644,17 @@
             }
           }
         },
-        "geometryRef": { "$ref": "#/$defs/geometryRef", "description": "A sourced mesh or model of this cap (artisans, odd shapes)." }
+        "geometryRef": { "$ref": "#/$defs/geometryRef", "description": "A sourced mesh or model of this cap (artisans, odd shapes)." },
+        "artisan": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "An art cap's form when the cap on this key is an artisan (capSwap kind artisan), as near as the builder draws it: dome (a clear resin dome on a short base), block (a tall straight-sided block), cylinder (a round column), gem (a cut stone's facets). Its colour is the key's colour.cap, its picture the legend's glyphs (an icon) or the photo's print.",
+          "required": ["shape"],
+          "properties": {
+            "shape": { "type": "string", "enum": ["dome", "block", "cylinder", "gem"] },
+            "heightMm": { "type": "number", "exclusiveMinimum": 0, "maximum": 40, "description": "Its height above its switch's top, mm (default: by shape, 11 to 14)." }
+          }
+        }
       },
       "allOf": [
         { "if": { "required": ["shape"], "properties": { "shape": { "const": "polygon" } } }, "then": { "required": ["polygon"] } },
@@ -694,8 +708,14 @@
           "type": "string",
           "enum": ["all", "main"],
           "description": "Printed legends worn off so they no longer show in the photo: all of them, or only the main one. The legend fields still say what the key is; the builder draws the cap as it looks."
-        }
+        },
+        "font": { "$ref": "#/$defs/fontFamily", "description": "The typeface the legend fields are printed in when it is not the set's usual sans: a cap from another set, a custom print. Glyphs carry their own." }
       }
+    },
+    "fontFamily": {
+      "type": "string",
+      "enum": ["sans", "serif", "mono", "rounded", "condensed", "script", "pixel", "blackletter", "hand"],
+      "description": "A legend's typeface by family, as the photo shows it: sans (the usual print, default), serif, mono (typewriter-like), rounded, condensed (tall narrow capitals), script (joined handwriting), pixel (a bitmap font), blackletter (gothic), hand (marker or pen). The builder draws each with one free font (app/src/building/data/fonts/sources.json)."
     },
     "glyph": {
       "type": "object",
@@ -703,7 +723,7 @@
       "anyOf": [{ "required": ["text"] }, { "required": ["icon"] }],
       "properties": {
         "text": { "type": "string", "maxLength": 40, "description": "The glyphs as printed, e.g. 'あ', 'ㄅ', 'LOAD', 'ש'." },
-        "icon": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "A pictogram by name: windows-logo, apple-logo, command, option, volume-up, play-pause, brightness-down, microphone, lock, power, globe, fingerprint ..." },
+        "icon": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "A pictogram by name: windows-logo, apple-logo, command, option, volume-up, play-pause, brightness-down, microphone, lock, power, globe, fingerprint ... The builder draws those in app/src/building/data/fonts/icons.json (Font Awesome Free's names, brands with -logo) and leaves others out." },
         "pos": {
           "type": "string",
           "enum": ["top-left", "top-center", "top-right", "center-left", "center", "center-right", "bottom-left", "bottom-center", "bottom-right", "front-left", "front-center", "front-right", "north", "east", "south", "west"],
@@ -717,7 +737,8 @@
         },
         "lang": { "$ref": "#/$defs/language", "description": "Language/script of this glyph when the cap carries several (Latin + Cyrillic, Latin + kana, Latin + Zhuyin + Cangjie)." },
         "colour": { "$ref": "#/$defs/colour" },
-        "size": { "type": "string", "enum": ["small", "normal", "large"] }
+        "size": { "type": "string", "enum": ["small", "normal", "large"] },
+        "font": { "$ref": "#/$defs/fontFamily" }
       }
     },
     "profileName": {
@@ -1138,7 +1159,9 @@
               "atMm": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" }, "description": "Its middle on the case's top: mm from the case's left edge and from its front edge." },
               "sizeMm": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 }, "description": "Its width (along the case) and depth, mm." },
               "rotationDeg": { "type": "number", "minimum": -180, "maximum": 180 },
-              "colour": { "$ref": "#/$defs/colour", "description": "Its ink, for drawing it when there is no photo." }
+              "colour": { "$ref": "#/$defs/colour", "description": "Its ink, for drawing it when there is no photo." },
+              "icon": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Its picture when it is a pictogram the icon names have (a glyph's icon names): a sticker's, a logo's." },
+              "background": { "$ref": "#/$defs/colour", "description": "A sticker's or label's paper; clear when absent (printed on the case)." }
             }
           }
         },
