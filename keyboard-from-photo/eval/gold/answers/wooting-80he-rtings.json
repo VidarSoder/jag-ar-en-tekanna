@@ -1,0 +1,28 @@
+{
+  "id": "wooting-80he-rtings",
+  "corners": [
+    [0.1271, 0.262],
+    [0.8167, 0.263],
+    [0.8724, 0.7352],
+    [0.1453, 0.7704]
+  ],
+  "reading": {
+    "ref": "catalog:wooting-80he",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#26272b",
+      "alphaCap": "#4e4f55",
+      "alphaLegend": "#d8dae6",
+      "modifierCap": "#4e4f55",
+      "accentCap": null
+    }
+  },
+  "notes": "Wooting 80HE, black case with dark grey caps, US ANSI, 84 keys counted (the 80 % layout: Esc and F-key groups 0.25 u apart with Mode, PrtSc and Pause; a two-column nav block Ins/PgUp, Del/PgDn 0.25 u right of the main block; the status LED bar between PgDn and the Up arrow; Up right of a 2.75 u right Shift; Ctrl, Wooting key, Alt, 6.25 u space, Alt, Ctrl, Fn, then the arrows 0.5 u on). Standing steeply on a clear acrylic stand, seen almost face-on from the front; the stand's feet and crossbar are not the board (mask polygon and ignore box). Corners where the top face's straight edges meet: the back edge is the top of the photo outline; the front corners are on the top face's front edge (left about y 832 px, right about y 794 px), above the dark band of the front side and lower shell. Size tkl: the nearest vocab size for an 80 % board with an F-row and a cut-down nav block. Build mx-plate-pcb: Lekker Hall-effect switches with MX-style stems on a plate. Colours as albedo: the black ABS case reads mid grey in the studio light and the caps a lighter grey (they are lighter than the case); the shine-through legends are lit blue-violet by the RGB backlight (read as their white-ish print). Caps Lock's legend is lit (its light on).",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+}
