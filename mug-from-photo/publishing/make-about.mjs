@@ -40,6 +40,8 @@ function tokenUse() {
 }
 // Every way of reading the gold photos that the harness has scored (eval/history.jsonl), in
 // Swedish, in the order shown: the latest run of each series.
+// The encoders a model may be trained from (training/model.py and train-reading.py BACKBONES).
+const BACKBONES = { mnv3l: "MobileNetV3-Large", mnv4s: "MobileNetV4-Conv-Small", repvit_m0_9: "RepViT-M0.9" };
 const VARIANTS = [
   [/^app$/, "Appen idag: utskärningsmodellen, sedan passningen"],
   [/^cutout:cutouts-(.+)$/, "Utskärningsmodell $1, sedan passningen"],
@@ -69,7 +71,7 @@ const CLIMB = [
   [/handle thickness along/, "Handtaget mäts längs hela sin längd"], [/tilt grid/, "Vinkeln prövas i hela fönstret"], [/two-teacher/, "Koppsax-12 lär av två lärares masker"], [/back to cut-out v5/, "Tillbaka till Koppsax-5"], [/smooth heel/, "Rundad botten i stället för fot"], [/v5-occlude/, "Koppsax-5 ser förbi saker framför"], [/photos shrunk/, "Fotot förminskas som i träningen"],
   [/rim front edge/, "Kantens framsida"], [/handle's hole/, "Axeln från handtagets hål"],
   [/spills clearly less onto background wins either way/, "Axeln som täcker minst bakgrund vinner"], [/cut-out in two passes/, "Utskärningen i två steg"],
-  [/^Koppsax-26/, "Koppsax-26 på RepViT, med tryckta koppar"],
+  [/^Koppsax-26/, "Koppsax-26 på RepViT, med tryckta koppar"], [/^Koppkik-8/, "Koppkik-8, och fri sökning när gissningen är fel"],
 ];
 
 export function compute() {
@@ -107,11 +109,13 @@ export function compute() {
   const app = latest("app+learned") ?? latest("app"), ycb = latest("app+learned@ycb") ?? latest("app@ycb");
   // The wide set (gold.json's wide: saucers, glass, odd shapes and handles), scored apart.
   const wide = latest("app+learned@wide");
+  const readingMetricsPath = join(TRAINING, "runs", json(join(APP, "models/reading/model.json")).run, "metrics.json");
+  const readingMetrics = existsSync(readingMetricsPath) ? json(readingMetricsPath) : null;
   const synthMade = existsSync(join(TRAINING, "synth-made.json")) ? json(join(TRAINING, "synth-made.json")).photos : 0;
   return {
     // The encoder the shipped cut-out model was trained from (training/model.py BACKBONES).
     model: { run: model.run, input: model.input, parameters: Math.round(modelBytes / (model.dtype === "float16" ? 2 : 4)), bytes: modelBytes,
-      backbone: { mnv3l: "MobileNetV3-Large", mnv4s: "MobileNetV4-Conv-Small", repvit_m0_9: "RepViT-M0.9" }[run.args.backbone] ?? "MobileNetV3-Small",
+      backbone: BACKBONES[run.args.backbone] ?? "MobileNetV3-Small",
       parts: run.args.openings ? 3 : run.args.handles ? 2 : 1 },
     training: { steps, batch, learningRate: run.args.lr, realPhotos: real, syntheticPhotos: synth, syntheticShare: share,
       realPasses: real ? +((steps * batch * (1 - share)) / real).toFixed(0) : 0, syntheticPasses: synth ? +((steps * batch * share) / synth).toFixed(1) : 0,
@@ -125,6 +129,7 @@ export function compute() {
       lvis: { all: count("lvis"), accepted: pooled("lvis") }, mugdata: { all: tried.filter((t) => t.source === "mugdata").length, accepted: pooled("mugdata") },
       openimages: { all: tried.filter((t) => t.source === "openimages").length, accepted: pooled("openimages") } },
     readingRun: json(join(APP, "models/reading/model.json")).run,
+    readingBackbone: BACKBONES[readingMetrics?.args.backbone] ?? "MobileNetV3-Small", // reading-r1 left no metrics: MobileNetV3-Small
     reading: readdirSync(join(TRAINING, "runs")).filter((r) => r.startsWith("reading-") && existsSync(join(TRAINING, "runs", r, "ycb.json"))).sort().map((r) => {
       const y = json(join(TRAINING, "runs", r, "ycb.json")), mp = join(TRAINING, "runs", r, "metrics.json"), m = existsSync(mp) ? json(mp) : null;
       // A run that left no metrics (stopped early) has only its wall time, from the time log.
@@ -283,7 +288,7 @@ export function render(n, made = new Date()) {
         pic("1-photo.webp", "Exempelfotot: en metallmugg med handtaget till höger"), `${sv(st.photo.original[0])} × ${sv(st.photo.original[1])} pixlar in, läses i ${sv(st.photo.read[0])} × ${sv(st.photo.read[1])}.`)}
       ${step(2, "Utskärningen", `${esc(nick(n.model.run))}, vår egen lilla modell, säger för varje pixel om den är ${answers}.`, `Den börjar som ${n.model.backbone}, ett nätverk som lärt sig känna igen ${sv(bb.original.classes)} sorters saker på foton. Vi behåller bara dess första steg, sätter på en egen lätt avkodare och tränar om alltihop på koppar: från ${sv(bb.original.classes)} svar till ${n.model.parts === 1 ? "ett enda" : sv(n.model.parts)} för varje pixel: ${answers}. Den körs i två steg: först på hela fotot, för att hitta koppen, sedan en gång till på ett utsnitt runt koppen, så att den ser koppen, handtaget och kanten med två till tre gånger fler pixlar. Står koppen redan nästan kant i kant räcker det första steget. Den körs på grafikkortet med WebGPU där webbläsaren har det, på några tiondels sekunder, och annars i vanlig JavaScript med samma svar. Utan något ramverk, och den funkar offline.`, [n.model.backbone, "två steg", `${sv(n.model.parameters)} parametrar`, `${kb(n.model.bytes)}`, "WebGPU"],
         pic("2-cutout.webp", "Samma foto där allt utom koppen är nedtonat, med utskärningens kant inritad"), `${sv(st.cutout.pixels)} av ${sv(st.cutout.of)} pixlar är kopp (${pct(st.cutout.pixels / st.cutout.of)}).`, versus)}
-      ${step(3, "Formen", "Koppkik gissar vinkeln. Sedan ritas en kopp, jämförs med fotots kontur och rättas tills de stämmer.", "Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten. En tränad läsmodell (MobileNetV3-Small, på grafikkortet) gissar först kamerans vinkel i ett svep, så passningen bara behöver putsa runt den, och den känner igen foton tagna uppifrån. Passningen prövar både en fri form och en rak vägg sedd genom en kamera nära koppen, där kanten ser större ut än botten. De körs sida vid sida, och den raka väggen vinner när den förklarar konturen nästan lika bra. Konturen ensam skiljer dåligt en hög kopp sedd rakt från sidan från en låg sedd lite uppifrån, så läsaren letar också upp kantens framsida inne i konturen, där läppen går framför insidan, och passningen dras mot den. Har fotot kamerans egna uppgifter används de: brännvidden (som nästan alla telefoner sparar) ger hur nära kameran var, så perspektivet mäts i stället för att gissas, och från en iPhone ger telefonens lutning vinkeln. På koppar uppmätta med måttband minskade det felet i hur koppen smalnar mot botten till en tredjedel. Koppens mittaxel läses på två sätt, från raderna nära kanten och botten och från hålet genom handtaget, och den läsning vars kopp inte täcker bakgrund vinner.", ["analys genom syntes", "16 profilpunkter", "kantens framsida", "passningar sida vid sida"],
+      ${step(3, "Formen", "Koppkik gissar vinkeln. Sedan ritas en kopp, jämförs med fotots kontur och rättas tills de stämmer.", "Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten. En tränad läsmodell (" + n.readingBackbone + ", på grafikkortet) gissar först kamerans vinkel i ett svep, både som ett tal och som en fördelning över vinklar i steg om 5°: ju säkrare den är, desto snävare putsar passningen runt gissningen. Den känner igen foton tagna uppifrån och säger om det alls är en kopp, så att en vas eller en burk inte blir en mugg. Passar koppen bara hyggligt nära gissningen prövas också en fri sökning över alla vinklar, och den vinner om den förklarar konturen klart bättre: då var gissningen fel. Passningen prövar både en fri form och en rak vägg sedd genom en kamera nära koppen, där kanten ser större ut än botten. De körs sida vid sida, och den raka väggen vinner när den förklarar konturen nästan lika bra. Konturen ensam skiljer dåligt en hög kopp sedd rakt från sidan från en låg sedd lite uppifrån, så läsaren letar också upp kantens framsida inne i konturen, där läppen går framför insidan, och passningen dras mot den. Har fotot kamerans egna uppgifter används de: brännvidden (som nästan alla telefoner sparar) ger hur nära kameran var, så perspektivet mäts i stället för att gissas, och från en iPhone ger telefonens lutning vinkeln. På koppar uppmätta med måttband minskade det felet i hur koppen smalnar mot botten till en tredjedel. Koppens mittaxel läses på två sätt, från raderna nära kanten och botten och från hålet genom handtaget, och den läsning vars kopp inte täcker bakgrund vinner.", ["analys genom syntes", "16 profilpunkter", "kantens framsida", "passningar sida vid sida"],
         pic("3-shape.webp", "Den passade konturen, kanten och botten som ellipser, axeln och de 16 profilpunkterna över fotot"), `Kameran lutar ${sv(st.shape.tiltDeg, 1)}°. Den passade koppens kontur ligger i snitt ${sv(100 * st.shape.fitRms, 1)} % av höjden från fotots.`)}
       ${step(4, "Handtaget", "Handtaget passas som en jämn kurva med tjocklek mot pixlarna bredvid kroppen.", "Det som sticker ut utanför den passade kroppen på handtagssidan är handtaget. En kurva med fästen upptill och nedtill, utsträckning, form, lutning och tjocklek passas mot de pixlarna, så att också tunna och vikta handtag blir hela. Sedan mäts handtagets tjocklek längs hela dess längd, tvärs över kurvan, så att röret blir tjockare där det möter koppen och smalare ute i bågen, som riktiga handtag. Sett lite uppifrån visar fotot också handtagets ovansida, och det räknas bort med kamerans vinkel.", ["parametrisk kurva"],
         pic("4-handle.webp", "Handtagets pixlar och kurvan som passats till dem"), st.handle ? `Ett handtag format som ${HANDLES[st.handle.kind] ?? st.handle.kind}, beskrivet med ${sv(st.handle.points)} punkter.` : "")}

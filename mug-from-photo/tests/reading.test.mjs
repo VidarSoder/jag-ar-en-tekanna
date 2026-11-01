@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 
 import { EXAMPLES } from "../app/src/description/examples.js";
 import { radiusAt } from "../app/src/description/mug.js";
-import { readPhoto, readWithCutout } from "../app/src/reading/photo-reader.js";
+import { readPhoto, readWithCutout, readWithCutoutAsync } from "../app/src/reading/photo-reader.js";
+import { fitBody } from "../app/src/reading/body-fit.js";
 
 // Draws a mug the way a camera tilted down by `tiltDeg` sees it (orthographic), on a plain background.
 // persp: how much steeper (radians) the camera looks at the base than at the rim (a close camera).
@@ -71,6 +72,23 @@ test("a learned tilt steeper than the fit searches, not seen as from above, is r
   for (let i = 0; i < mask.length; i++) mask[i] = image.data[i * 4] !== 232 ? 1 : 0;
   const result = readWithCutout(image, mask, { hint: { tilt: (75 * Math.PI) / 180, above: 0 } });
   assert.notEqual(result.message, "kunde inte läsa fotot", "the reading threw");
+});
+
+test("a learned tilt wrong by more than its window: the free search reads it, in the page's reader too", async () => {
+  // reading-r8 guessed white-tall-wood at 18.5° (±8°); held there, the fit ended at 10.5° with
+  // five times the free search's error (27.5°, the truth 28°).
+  const image = draw(EXAMPLES.latte, { tiltDeg: 30, side: 1 });
+  const mask = new Uint8Array(image.width * image.height);
+  for (let i = 0; i < mask.length; i++) mask[i] = image.data[i * 4] !== 232 ? 1 : 0;
+  const hint = { tilt: (10 * Math.PI) / 180, window: 8, above: 0 };
+  const deg = (r) => (Math.asin(r.camera.sinTilt) * 180) / Math.PI;
+  const sync = readWithCutout(image, mask, { hint });
+  assert.equal(sync.status, "mug", sync.message);
+  assert.ok(Math.abs(deg(sync) - 30) < 5, `tilt read as ${deg(sync).toFixed(1)}°, drawn at 30°`);
+  const fitAll = async (jobs) => jobs.map((j) => fitBody(j.observed, null, () => {}, j.hint, j.shape));
+  const page = await readWithCutoutAsync(image, mask, fitAll, { hint });
+  assert.equal(page.status, "mug", page.message);
+  assert.ok(Math.abs(deg(page) - deg(sync)) < 0.01, `the page's reader: ${deg(page).toFixed(1)}°, readWithCutout: ${deg(sync).toFixed(1)}°`);
 });
 
 test("a blank photo is rejected with a reason", () => {

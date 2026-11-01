@@ -8,13 +8,38 @@ true) first. Everything below is on `main` and pushed; the live site deploys fro
 ## Start here (2026-11-01)
 
 **What is live:** the cut-out model **Koppsax-26** (`app/models/cutout`, run `v26-printed`,
-RepViT-M0.9, 5.3 MB float16), the reading model reading-r1, and the reader with the loose-wall
-retry. Koppsax-26 is the average of two fine-tunes of `repvit-night` on the printed-cup scenes
+RepViT-M0.9, 5.3 MB float16), the reading model **Koppkik-8** (`app/models/reading`, run
+`reading-r8`, see below), and the reader with the loose-wall retry. Koppsax-26 is the average of two fine-tunes of `repvit-night` on the printed-cup scenes
 (`average-steps.py --runs printed-best:60000 printed-last:60000`): `printed-best` went on from
 repvit-night's best checkpoint (step 161,250, `runs/repvit-night-best`, a copy), `printed-last`
 from its last (step 300,000), each 60,000 steps at lr 0.0002 with half the synthetic draws from
 seed 108000 on (hands and the printed cups) on a rented RTX 5060 Ti. Lineage: ImageNet ->
 bb-repvit_m0_9 (40k) -> repvit-night (300k) -> the two fine-tunes (60k each) -> their average.
+
+**Koppkik-8 (2026-11-01 evening).** `reading-r8`: RepViT-M0.9, 30,000 steps, batch 64, on
+18,984 scenes with the tilt bins (5 degrees each), the from-above share and the cup check,
+`--not-cups --more-cups --real-masks v26-printed-masks --steep-share 0.25` (a quarter of the
+sample from 40-65 degree scenes), on a rented GPU (65 min). 5.4 MB float16, so the footer now
+says under 10,5 MB (gzip total 10.3 MB). The page's gates: `ABOVE_SURE` 0.95, `CUP_SURE` 0.3
+(photo-reader.js); the fit's window is the bins' spread, 2 sd clamped to 8-20 degrees.
+
+It needed a reader fix to ship: r8's tilt is wrong by more than its window on some real photos
+(white-tall-wood guessed 18.5 for 28, white-from-above 22.6 for 42), and the polish, held near the
+guess, settled at 10.5 degrees with five times the free search's error. Now a hinted reading that
+passes with a so-so fit (over 1 %) is searched again freely (with and without the opening), and
+the free one wins at 1.2x lower error (`caged` / `freeIfBetter`, both readers;
+tests/reading.test.mjs checks the page's async reader gives the same). Through the whole app
+against r1 on the old reader (`ship/app-now` vs `ship/r8-free`): main 95.5 (95.1), YCB 96.7
+(96.7), wide 89.5 and 24 of 25 (85.8, 23), extra 70.6 and 19 of 23 (64.5, 18), band 95.1 (94.8),
+refused 24 of 29 (14), measured 0.090/0.116 (0.089/0.115); four photos newly read at 80 % or
+better and none stops reading. References with the learned tilt: IoU 85.1 (85.0), profile 7.5 %
+(7.5), tilt 5.3 degrees (4.2): the free search trades tilt for outline on a few (white-signature,
+own-swedish-grace, vannelle-horeca read 4-7 degrees off where the hint was closer, with an equal
+or better profile). Examples: one flag, the green tumbler (18.6 -> 36.4 degrees, taper 0.30 ->
+0.68), which is the better reading: r1's taper 0.30 pinched the base into a small foot, the photo
+shows a base about two thirds of the rim. Every model since r6 guesses it at 27-29 degrees. The
+free search costs time only where the hinted fit is so-so: the page read white-tall-wood in 0.7 s.
+r1 with the new reader alone passes too (no example flagged, references IoU 85.1, tilt 4.9).
 
 **Why it shipped** (the ship rule, through the whole app, `score-ship.sh` / `compare-ship.py`,
 files in `/Users/vidar/seekopp-night/ship/`): against Koppsax-5 it reads main 95.1 % (94.7), YCB

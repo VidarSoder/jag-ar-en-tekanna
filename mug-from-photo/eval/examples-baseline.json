@@ -1,40 +1,40 @@
 {
  "about": "The shipped reading of the page's example photos (eval/run-photos.mjs --record).",
- "made": "2026-11-01T20:19:40.057Z",
+ "made": "2026-11-01T22:28:47.162Z",
  "cutout": "v26-printed",
- "reading": "reading-r1",
+ "reading": "reading-r8",
  "examples": {
   "white-tall-wood": {
    "status": "mug",
-   "tilt": 28,
-   "taper": 0.961,
-   "aspect": 0.793,
+   "tilt": 27.5,
+   "taper": 0.959,
+   "aspect": 0.792,
    "side": "right",
-   "fitRms": 0.37
+   "fitRms": 0.36
   },
   "print-dark-background": {
    "status": "mug",
-   "tilt": 33.7,
-   "taper": 0.856,
-   "aspect": 0.931,
+   "tilt": 34.6,
+   "taper": 0.853,
+   "aspect": 0.906,
    "side": "right",
    "fitRms": 0.63
   },
   "black-glossy-ladc": {
    "status": "mug",
-   "tilt": 16,
-   "taper": 0.911,
-   "aspect": 0.757,
+   "tilt": 19.8,
+   "taper": 0.961,
+   "aspect": 0.778,
    "side": "right",
-   "fitRms": 1.22
+   "fitRms": 0.42
   },
   "green-tumbler": {
    "status": "mug",
-   "tilt": 18.6,
-   "taper": 0.302,
-   "aspect": 0.835,
+   "tilt": 36.4,
+   "taper": 0.677,
+   "aspect": 0.678,
    "side": "none",
-   "fitRms": 1
+   "fitRms": 0.68
   },
   "navy-gold-print": {
    "status": "mug",
@@ -46,15 +46,15 @@
   },
   "leach-stoneware": {
    "status": "mug",
-   "tilt": 12.4,
-   "taper": 0.484,
-   "aspect": 1.158,
+   "tilt": 14.9,
+   "taper": 0.523,
+   "aspect": 1.193,
    "side": "right",
-   "fitRms": 1.55
+   "fitRms": 1.47
   },
   "brown-spatterware": {
    "status": "mug",
-   "tilt": 14,
+   "tilt": 14.1,
    "taper": 0.864,
    "aspect": 1.262,
    "side": "left",
@@ -62,19 +62,19 @@
   },
   "white-from-above": {
    "status": "mug",
-   "tilt": 41.9,
-   "taper": 0.807,
-   "aspect": 1.047,
+   "tilt": 47.4,
+   "taper": 0.825,
+   "aspect": 1.038,
    "side": "right",
-   "fitRms": 1.41
+   "fitRms": 0.71
   },
   "diner-hard-shadow": {
    "status": "mug",
-   "tilt": 18.9,
-   "taper": 0.729,
-   "aspect": 0.883,
+   "tilt": 24.7,
+   "taper": 0.795,
+   "aspect": 0.927,
    "side": "right",
-   "fitRms": 1.27
+   "fitRms": 1.07
   }
  }
 }
