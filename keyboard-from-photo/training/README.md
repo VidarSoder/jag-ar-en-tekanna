@@ -59,10 +59,13 @@ training/
 │   ├── vocab.py       reads vocab.json; --append adds new layouts, products and study boards at the end
 │   ├── model.py       MobileNetV3 encoder, a decoder for the mask and corner heat maps, heads for names and colours
 │   ├── train-reader.py  training on the synthetic photos, scored on held-out boards and the gold masks
+│   ├── soup.py        several runs from one start averaged into a new run (a weight soup), scored like any run
 │   ├── read-photo.py  a photo -> reading -> keyboard/1 description (the builder's describe()) -> model.glb
 │   ├── export-js.py   a run -> app/models/reader/ (the page reads in the browser) and the JS tests' fixtures
 │   └── serve-reading.py  the same over HTTP on this machine (localhost:4822); the page no longer uses it, it reads
 │                      in the browser; launch.json "seetangent-reading"
+├── keys/              the key reader (pass 2): each key's crop from the straightened board -> its legends, state,
+│                      marks and colours (own README)
 ├── runs/<name>/       a training run: metrics.json, model.pt (best), model-last.pt, readings/
 ├── sources/
 │   ├── real-photos.csv  the owner's list of real keyboard photos (2026-10-30), kept as given: link, licence,
@@ -80,6 +83,7 @@ training/
 │                      /Volumes/SSD/seetangent/models3d/sketchfab/ (fetched from Objaverse 1.0 on Hugging Face)
 └── data/              git-ignored: the downloaded files themselves, never committed
     ├── synth/         boards/ (descriptions and labels), glb/ (until drawn), photos/, masks/, scenes.jsonl
+    ├── keys-a/        pass 2's set A: boards/, photos/ (2048 px), masks/, scenes.jsonl (every key's cap top)
     ├── meshes/        boards.json, photos/, masks/, scenes.jsonl: the branded models drawn (files/ links to them)
     ├── real/          a link to /Volumes/SSD/seetangent/real-photos: photos/, teacher/, masks/, fetched.jsonl,
     │                  checks.jsonl, train/ (the good ones, letterboxed, with scenes.jsonl for --extra)

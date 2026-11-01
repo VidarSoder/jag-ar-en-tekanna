@@ -19,6 +19,16 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-01, 09:20.** Set A is done (12,000 photos at 2048 px, `/Volumes/SSD/seetangent/keys-a`, linked as
+`training/data/keys-a`, and on the 5070). The key reader is written (`training/keys/`, README there) and **k1**
+trains on the 5070 (`~/seetangent-gpu/k1.log`, ~20,000 steps). It imports `synth/straighten.py`, which is on the
+look-v2 branch only: until that merge, the box has a copy from `/Volumes/SSD/seetangent/pass2-copy`. r5d's
+seed-2 twin and the soup are scored (gameplan history): the soup has the best corners yet (0.058) but standard
+under r3, so not promoted; and two seeds of one recipe disagree on 185 gold answers, so the ratchet's "no board
+that read right reads wrong" cannot be met by any single retrain today. **Asked the owner** how to apply it
+(e.g. only a loss both seeds share counts, or per named board). check-real (every judge, the rest of the real
+photos) runs on this Mac; then r5e on the larger real set.
+
 **Overnight to 2026-11-01, 06:20.** The 512 px runs lost names against r3 because of labels, fixed in
 three steps (gameplan history: r5b, r5c, r5d). The last cause: vocab.json `refForm` gave every product
 standard "none" and size "other"; it now gives each its form as gold counts it (`vocab.py --forms`),
