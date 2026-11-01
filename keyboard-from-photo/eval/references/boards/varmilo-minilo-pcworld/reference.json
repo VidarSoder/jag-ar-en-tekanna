@@ -1,0 +1,1383 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "varmilo-minilo-pcworld",
+  "name": "Varmilo Minilo 65 %, white case with a mint frame, white and lavender-blue caps, mint Esc and Enter",
+  "form": {
+   "size": "65",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "high",
+   "keyCount": 67
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:65_ansi_blocker",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "none",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keys": [
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "Esc",
+     "layout": "left-small"
+    },
+    "colour": {
+     "cap": "#6fb3a0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "1",
+     "shift": "!",
+     "extra": [
+      "F1"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 2.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "2",
+     "shift": "@",
+     "extra": [
+      "F2"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 3.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "3",
+     "shift": "#",
+     "extra": [
+      "F3"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 4.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "4",
+     "shift": "$",
+     "extra": [
+      "F4"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 5.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "5",
+     "shift": "%",
+     "extra": [
+      "F5"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 6.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "6",
+     "shift": "^",
+     "extra": [
+      "F6"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 7.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "7",
+     "shift": "&",
+     "extra": [
+      "F7"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 8.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "8",
+     "shift": "*",
+     "extra": [
+      "F8"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 9.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "9",
+     "shift": "(",
+     "extra": [
+      "F9"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "0",
+     "shift": ")",
+     "extra": [
+      "F10"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "-",
+     "shift": "_",
+     "extra": [
+      "F11"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "=",
+     "shift": "+",
+     "extra": [
+      "F12"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 0.0,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "← Backspace",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "Insert",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 1.0,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Tab",
+     "extra": [
+      "⇤",
+      "⇥"
+     ],
+     "layout": "tab"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 1.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Q"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "W"
+    }
+   },
+   {
+    "x": 3.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "E"
+    }
+   },
+   {
+    "x": 4.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "R"
+    }
+   },
+   {
+    "x": 5.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "T",
+     "extra": [
+      "⏪"
+     ]
+    }
+   },
+   {
+    "x": 6.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Y",
+     "extra": [
+      "⏯"
+     ]
+    }
+   },
+   {
+    "x": 7.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "U",
+     "extra": [
+      "⏩"
+     ]
+    }
+   },
+   {
+    "x": 8.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "I",
+     "extra": [
+      "🔇"
+     ]
+    }
+   },
+   {
+    "x": 9.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "O",
+     "extra": [
+      "🔈"
+     ]
+    }
+   },
+   {
+    "x": 10.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "P",
+     "extra": [
+      "🔊"
+     ]
+    }
+   },
+   {
+    "x": 11.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "[",
+     "shift": "{",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "]",
+     "shift": "}",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 13.5,
+    "y": 1.0,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "\\",
+     "shift": "|",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "PgUp",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 2.0,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "CapsLock",
+     "layout": "left-small"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 1.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "A"
+    }
+   },
+   {
+    "x": 2.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "S"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "D"
+    }
+   },
+   {
+    "x": 4.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "F",
+     "extra": [
+      "♫"
+     ]
+    }
+   },
+   {
+    "x": 5.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "G",
+     "extra": [
+      "✉"
+     ]
+    }
+   },
+   {
+    "x": 6.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "H",
+     "extra": [
+      "+− ×÷"
+     ]
+    }
+   },
+   {
+    "x": 7.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "J",
+     "extra": [
+      "🖳"
+     ]
+    }
+   },
+   {
+    "x": 8.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "K"
+    }
+   },
+   {
+    "x": 9.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "L",
+     "extra": [
+      "PSc/SRq"
+     ]
+    }
+   },
+   {
+    "x": 10.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": ";",
+     "shift": ":",
+     "extra": [
+      "ScrLk"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "'",
+     "shift": "\"",
+     "extra": [
+      "Pus/Brk"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.75,
+    "y": 2.0,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "↵ Enter",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#6fb3a0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "PgDn",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 3.0,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "⇧ Shift",
+     "layout": "left-small"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 2.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Z"
+    }
+   },
+   {
+    "x": 3.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "X"
+    }
+   },
+   {
+    "x": 4.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "C"
+    }
+   },
+   {
+    "x": 5.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "V"
+    }
+   },
+   {
+    "x": 6.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "B"
+    }
+   },
+   {
+    "x": 7.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "N"
+    }
+   },
+   {
+    "x": 8.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "M"
+    }
+   },
+   {
+    "x": 9.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "extra": [
+      "Home"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "extra": [
+      "End"
+     ],
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.25,
+    "y": 3.0,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "⇧ Shift",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "↑"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Delete",
+     "layout": "small"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Ctrl",
+     "layout": "left-small"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 1.25,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "⊞"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Alt",
+     "layout": "left-small"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 4.0,
+    "w": 6.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "layout": "small"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Alt",
+     "layout": "left-small"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Fn",
+     "layout": "left-small"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "←"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "↓"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "→"
+    },
+    "colour": {
+     "cap": "#8f9fd0",
+     "legend": "#f2f2ef"
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "double-shot",
+    "placement": "top-left"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#efeeeb",
+     "legend": "#5f7290"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json varmilo-minilo-muse-vxt (Minilo 65 %): a bottom-mount board with Cherry-profile caps on MX-style switches; the switches themselves are not seen (only their light)."
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 8.0,
+   "heightMm": {
+    "front": 15.0,
+    "back": 23.0
+   },
+   "colour": "#e7e3dc",
+   "footprintMm": {
+    "width": 318.8,
+    "depth": 109.5
+   },
+   "bezelMm": {
+    "left": 6.72,
+    "top": 5.43,
+    "right": 7.32,
+    "bottom": 8.84
+   },
+   "keySinkMm": 0.0
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/private/photos/varmilo-minilo-pcworld.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "catalog/boards.json varmilo-minilo-muse-vxt: Minilo caps are double-shot ABS, Cherry profile (stated for the 75 %; the 65 % is the same line); the rows' sculpt matches."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Double-shot ABS (catalog/boards.json, the Minilo line)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI symbols, the Windows mark."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Every legend read on zoomed crops. Second legends (F1-F12 under the digits; media and app icons under T Y U I O P F G H J; PSc/SRq, ScrLk, Pus/Brk, Home, End under L ; ' , .) are printed on the caps' front faces: recorded in extra, not drawn (the builder draws legends on the cap tops only). Icons named by the nearest Unicode sign; the I key's icon (a struck speaker or similar) is uncertain."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Fitted to the silhouette through the camera: 318.8 x 109.5 mm, against catalog/boards.json varmilo-minilo-muse-vxt, variant Minilo 65 %: 320 x 113 mm (-0.4 % wide, -3.1 % deep). Held at the sourced size (caseSizeMm, centred on the key grid or slid in depth), the case's back edge came out about 10 px behind the photo's, where the photo shows the floor right behind the number row's caps (IoU 97 %); fitted, the back border is 5.4 mm and the front 8.8 mm (IoU 99.4 %). The 3.5 mm may be the case's rounded back edge or how the maker measures; the fitted extent is kept because it matches the photo."
+   },
+   "/case/heightMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Held, not fitted. Back 23 mm: catalog/boards.json varmilo-minilo-muse-vxt, variant Minilo 65 %, gives 33 mm high overall, taken as including the back row's Cherry-profile caps (about 10 mm above the rim; the source does not say). Front 15 mm: the front face measured by eye on the photo (about 65 px tall where the arrows are about 100 px per u, seen about 32 degrees above the horizon); fitting the front alone to the silhouette agreed (15.2 mm). Fitting both heights gave an unphysical 8 mm front and 47 mm back."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The caps' skirts end about level with the mint frame's top, the switches' light showing below them."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "A private gold photo: built without the photo (no decals). The VARMILO badge on the front face and the two indicator holes in the blocker are left out."
+   },
+   "/keys/0/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/13/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/14/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/15/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/29/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/30/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/42/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/43/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/44/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/55/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/56/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/57/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/58/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/59/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/60/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/62/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/63/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/64/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/65/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/66/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "by": "claude",
+    "note": "The case's outline (gold mask corners) round the fitted key grid."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-11-01 (a private gold photo: no open licence, scored here only): a Varmilo Minilo 65 % (67 keys, ANSI, US legends) in its white plastic case with a mint-green inner frame, RGB lit white, seen steeply from the front left (about 50 degrees off vertical) and turned about 15 degrees on a grey-black stone surface. 65 % with a blocker: Esc in the number row's first slot, a 2 u Backspace and Insert; Tab 1.5, backslash 1.5, PgUp; CapsLock 1.75, a 2.25 u Enter, PgDn; Shift 2.25, a 1.75 u right Shift, the up arrow and Delete; Ctrl, Windows, Alt at 1.25, a 6.25 u space bar, Alt and Fn at 1.25, a half-unit blocker (the frame, with two indicator holes) and the arrows. White alphas and space bar with grey-blue legends; lavender-blue modifiers, nav column and arrows with white legends; mint-green Esc and Enter with white legends; the backslash key is white. The number keys print the shifted sign above the digit at the left and the F-key (F1-F12) below (recorded as extra, drawn 'stack' without it); letters at the upper left (drawn centred); T Y U I O P F G H J carry a media or app icon and L ; ' , . PSc/SRq, ScrLk, Pus/Brk, Home, End, all printed on the caps' front faces (side-printed, like the F-keys under the digits): recorded in extra, not drawn (the builder has no front legends). Placed by 19 key-top centres marked by eye on zoom crops (anchors, held): the photo is too steep for the case outline to place the caps' tops."
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.352755905511811,
+   -0.28503937007874014,
+   16.384251968503936,
+   5.464041994750656
+  ],
+  "frontHeightMm": 15.0,
+  "backHeightMm": 23.0,
+  "cornerRadiusMm": 8.0,
+  "keySinkMm": 0.0
+ },
+ "legendColour": "#5f7290",
+ "legendDrawing": {
+  "0": {
+   "style": "left-small"
+  },
+  "1": {
+   "style": "stack"
+  },
+  "2": {
+   "style": "stack"
+  },
+  "3": {
+   "style": "stack"
+  },
+  "4": {
+   "style": "stack"
+  },
+  "5": {
+   "style": "stack"
+  },
+  "6": {
+   "style": "stack"
+  },
+  "7": {
+   "style": "stack"
+  },
+  "8": {
+   "style": "stack"
+  },
+  "9": {
+   "style": "stack"
+  },
+  "10": {
+   "style": "stack"
+  },
+  "11": {
+   "style": "stack"
+  },
+  "12": {
+   "style": "stack"
+  },
+  "13": {
+   "style": "small"
+  },
+  "14": {
+   "style": "small"
+  },
+  "15": {
+   "style": "tab"
+  },
+  "16": {
+   "style": "center"
+  },
+  "17": {
+   "style": "center"
+  },
+  "18": {
+   "style": "center"
+  },
+  "19": {
+   "style": "center"
+  },
+  "20": {
+   "style": "center"
+  },
+  "21": {
+   "style": "center"
+  },
+  "22": {
+   "style": "center"
+  },
+  "23": {
+   "style": "center"
+  },
+  "24": {
+   "style": "center"
+  },
+  "25": {
+   "style": "center"
+  },
+  "26": {
+   "style": "stack"
+  },
+  "27": {
+   "style": "stack"
+  },
+  "28": {
+   "style": "stack"
+  },
+  "29": {
+   "style": "small"
+  },
+  "30": {
+   "style": "left-small"
+  },
+  "31": {
+   "style": "center"
+  },
+  "32": {
+   "style": "center"
+  },
+  "33": {
+   "style": "center"
+  },
+  "34": {
+   "style": "center"
+  },
+  "35": {
+   "style": "center"
+  },
+  "36": {
+   "style": "center"
+  },
+  "37": {
+   "style": "center"
+  },
+  "38": {
+   "style": "center"
+  },
+  "39": {
+   "style": "center"
+  },
+  "40": {
+   "style": "stack"
+  },
+  "41": {
+   "style": "stack"
+  },
+  "42": {
+   "style": "small"
+  },
+  "43": {
+   "style": "small"
+  },
+  "44": {
+   "style": "left-small"
+  },
+  "45": {
+   "style": "center"
+  },
+  "46": {
+   "style": "center"
+  },
+  "47": {
+   "style": "center"
+  },
+  "48": {
+   "style": "center"
+  },
+  "49": {
+   "style": "center"
+  },
+  "50": {
+   "style": "center"
+  },
+  "51": {
+   "style": "center"
+  },
+  "52": {
+   "style": "stack"
+  },
+  "53": {
+   "style": "stack"
+  },
+  "54": {
+   "style": "stack"
+  },
+  "55": {
+   "style": "small"
+  },
+  "56": {
+   "style": "center"
+  },
+  "57": {
+   "style": "small"
+  },
+  "58": {
+   "style": "left-small"
+  },
+  "59": {
+   "style": "center"
+  },
+  "60": {
+   "style": "left-small"
+  },
+  "61": {
+   "style": "small"
+  },
+  "62": {
+   "style": "left-small"
+  },
+  "63": {
+   "style": "left-small"
+  },
+  "64": {
+   "style": "center"
+  },
+  "65": {
+   "style": "center"
+  },
+  "66": {
+   "style": "center"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 42.6,
+ "camera": {
+  "focalPx": 4692.56,
+  "rotvec": [
+   -0.703856,
+   0.250583,
+   0.365742
+  ],
+  "translationMm": [
+   -170.963,
+   -4.361,
+   886.431
+  ],
+  "k1": 0.02516,
+  "imagePx": [
+   1920,
+   1081
+  ],
+  "positionMm": [
+   461.2,
+   -449.4,
+   632.7
+  ]
+ }
+}
