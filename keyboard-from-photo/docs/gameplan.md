@@ -139,6 +139,12 @@ the references (`training/keys/score-references.py`), with 65 references on main
 5. **More boards in the renders:** the catalogue's models (QMK layouts for 3,402 custom boards, sizes,
    layouts sold) as product layouts (session `catalogue-renders`).
 6. **Gold for every SweClockers board:** the 35 private references, one agent at a time.
+6b. **The backbone against the browser** (the owner, 2026-11-01: "will it still work fast in the browser, that's
+   really important"). RepViT-M1.1 has never run in the page: it needs GELU, which the page's engine lacks, and at
+   512 px it computes about 7.0 billion multiply-adds a photo, 11x the live model. MobileNetV4-Medium (ImageNet-12k,
+   only convolutions and ReLU, 4.3 billion) is tried on equal terms after r6 (m4-synth then m4d, r5d's recipe
+   and real set). Before any backbone ships, it is exported and timed in a real browser. **The bar: under one
+   second for a photo on an ordinary phone.**
 7. **A big teacher, then a student that copies it** (distillation, the owner's go on 2026-11-01): after r6,
    the biggest ConvNeXt (ImageNet-22k) that fits the 5070 at 512 px trains on all the data for 150,000
    steps, as long as it takes (it resumes if stopped); it is never shipped. r7 is r6 taught by it, the
