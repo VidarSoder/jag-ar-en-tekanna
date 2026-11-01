@@ -120,14 +120,22 @@ GENERIC = {"100": "fullsize", "tkl": "tkl", "75": "75", "65": "65", "60": "60"} 
 def named_labels(ref, look, size):
     """The layout, standard and size a reading names, as the gold answers name them: a named board on a
     product layout whose size has a generic layout is that generic layout (ANSI, or ISO for the product's
-    ISO version; the board itself is the model label); one with no generic match (a Kinesis, a C64) keeps
-    its product layout. Before 2026-10-31 these boards were labelled 'other' and 'none', so a reader
+    ISO version; the board itself is the model label); one with no generic match keeps its product
+    layout, still ANSI or ISO when the product is sold as both (a 96 %, a full-size with extra keys),
+    else its product's standard (gold calls a C64 or a Kinesis "none"). Its size is the catalogue's
+    where the vocab has it. Before 2026-10-31 these boards were labelled 'other' and 'none', so a reader
     trained with many of them read every full-size board as a product with no size and no standard."""
-    if not (look and ref.startswith("catalog:") and look["form"]["size"] in GENERIC):
+    if not (look and ref.startswith("catalog:")):
         return ref, standard_of(ref), size
-    std = "iso" if ref == look["layout"].get("isoRef") else "ansi"
-    generic = f"qmk:{GENERIC[look['form']['size']]}_{std}"
-    return (generic if generic in VOCAB["ref"] else ref), std, look["form"]["size"]
+    if look["layout"].get("isoRef"):                         # sold as ANSI and ISO: a modern board of either, whatever its size
+        std = "iso" if ref == look["layout"]["isoRef"] else "ansi"
+    elif look["form"]["size"] in GENERIC:                    # a row-staggered board of a common size, sold as ANSI
+        std = "ansi"
+    else:                                                    # an odd layout (gold calls a C64 or a Kinesis "none")
+        std = standard_of(ref)
+    size = look["form"]["size"] if look["form"]["size"] in VOCAB["size"] else size
+    generic = f"qmk:{GENERIC[look['form']['size']]}_{std}" if look["form"]["size"] in GENERIC and std != "none" else None
+    return (generic if generic in VOCAB["ref"] else ref), std, size
 
 
 PROFILE_SAID = {"ksa": "sa", "asa": "sa", "osa": "oem", "dcs": "cherry", "topre": "oem", "ibm-cylindrical": "oem"}
