@@ -25,6 +25,11 @@ at 2048 px from two views into data/keys (on the SSD), and a sheet of them strai
     PURPOSE=keys keyboard-from-photo/training/synth/make-many.sh 200000 6000
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/key-sheet.py <photos folder> --out sheet.jpg
 
+From seed 220000 a share of them carry what people put on their own boards (`personalise.py`), and a
+sheet of those keys as the key reader cuts them, with their labels:
+
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/personal-sheet.py <set folder> --out sheet.jpg
+
 ### The synthetic photos' look (v2, 2026-10-31)
 
 Synthetic photos are drawn as a phone takes them (`synth/scene.js`, `phone-camera.js`,
@@ -90,6 +95,8 @@ training/
 │   ├── check-catalog-layouts.py  every catalogue layout drawn once through describe() and the builder; drawn sizes
 │   │                  against the catalogue's measured ones; --sheet N describes boards for a contact sheet
 │   ├── catalog-layouts-sheet.py  those boards, once make-synth.mjs drew them, tiled with names and forms
+│   ├── personalise.py what people put on their own boards (pass 2, from seed 220000): custom legends in other
+│   │                  typefaces, icons, stickers on caps and case, other sets' caps, artisans
 │   ├── render.html    the page headless Chrome draws in, with scene.js (look v2) or scene-v1.js (the look before)
 │   ├── scene.js       desk or background photo, room light, a hard light and its shadow, contact shadows, things on
 │   │                  the desk, a phone's framing and photo shapes; the exact mask; corners projected (look v2);
@@ -105,12 +112,14 @@ training/
 │   │                  (with room for cap tops standing above it), key tops moved with it, corners misplaced as
 │   │                  the first pass misplaces them (measured on gold)
 │   ├── key-sheet.py   the second pass's photos straightened (true and misplaced corners) with every key's box
+│   ├── personal-sheet.py  the personalised keys of a pass-2 set as the key reader cuts them, with their labels
 │   ├── realism.py     a folder of synthetic photos measured against gold: framing, look, and the domain gap
 │   │                  (Fréchet distance and a classifier's AUC on neutral ImageNet features)
 │   ├── review/        the look v2 review sheets (the same boards in v1 and v2; v2 with mask and corners),
 │   │                  realism.json, the measurements of both looks against gold, and keys-straightened.jpg
 │   │                  (the second pass's first photos, straightened, every key's box); catalog-layouts.json (that
-│   │                  check's numbers and failures) and catalog-layouts-sheet.jpg
+│   │                  check's numbers and failures) and catalog-layouts-sheet.jpg; personal-keys.jpg
+│   │                  (personalise.py's first 24 boards' own keys, with their labels)
 │   ├── make-many.sh   describe + draw in chunks, so the GLBs never pile up (PURPOSE=keys: the second pass's)
 │   ├── make-many-pro.sh  make-many.sh on the MacBook Pro, in a fresh copy, after its masking
 │   ├── make-many-copy.sh make-many.sh on this Mac into a fresh copy (another size, its own seeds)

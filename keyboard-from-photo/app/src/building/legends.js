@@ -24,11 +24,18 @@
 //   left-bottom / right-bottom  main small in that corner (Apple's Shift, Tab, Return, Delete)
 //   apple-mod    extra[0] (⌘ ⌥ ^) at the top right, main (cmd, alt, ctrl) at the bottom left
 // Worn legends (legend.worn: "all" or "main") are left out, as the board looks. Marks (keys[].marks:
-// stains, dirt, scratches, shine, stickers, discoloration) are painted over the cell; a case decal's
-// cell is its picture from the photo, or its text in type, clear round it.
+// stains, dirt, scratches, shine, stickers, discoloration) are painted over the cell, a sticker with
+// its picture (an icon or text in its ink); a case decal's cell is its picture from the photo, or its
+// icon or text in type, on its paper or clear.
+// What people print on their own caps: legend.font draws the legend fields in another typeface
+// (serif, mono, rounded, condensed, script, pixel, blackletter, hand: one free font each, then the
+// three above for what it lacks), and legend.glyphs (top surface) draw over the arrangement, each at
+// its pos (KLE's nine places on the top), size and colour, a text in its font or an icon by name
+// (Font Awesome Free, data/fonts/icons.json). Those fonts are `extra` (loadExtra); without it they
+// fall back to the three and icons are left out.
 //
 //   const layout = layoutAtlas(faces);              // the cells, without drawing
-//   const png = await paintAtlas(layout, faces, fonts);   // fonts: loadFonts([...]), or null: no legends
+//   const png = await paintAtlas(layout, faces, fonts, extra);   // fonts: loadFonts([...]), or null: no legends
 
 import { pyRound } from "./python-numbers.js";
 import { encodePng } from "./png-encoding.js";
@@ -71,6 +78,55 @@ export async function loadFonts(buffers) {
   return buffers.map(readFont);
 }
 
+// The custom caps' fonts, read for drawing: families { serif: ArrayBuffer, ... }, icons { solid, brands }
+// (ArrayBuffers) and names (icons.json: name -> [font, code point], font "text" for a legend font's).
+export async function loadExtra({ families, icons, names }) {
+  const read = (o) => Object.fromEntries(Object.entries(o).map(([k, b]) => [k, readFont(b)]));
+  return { families: read(families), icons: read(icons), names: names.icons ?? names };
+}
+
+// The fonts a legend in this family is drawn with: its own first, then the three.
+const typeface = (fonts, extra, family) => (family && extra?.families[family] ? [extra.families[family], ...fonts] : fonts);
+
+// An icon by name, its outline's box centred on [x, y] (anchor "mm"; "lm" / "rm": its left or right
+// edge there), `size` px tall as a glyph of that font. Left out when no font has it.
+function icon(s, fonts, extra, name, [x, y], size, fill, anchor = "mm") {
+  const [which, cp] = extra?.names[name] ?? [];
+  const font = which === "text" ? fonts.find((f) => f.chars.has(cp)) : extra?.icons[which];
+  if (!font || !font.chars.has(cp)) return;
+  const path = font.path(font.glyph(cp), size, 0, 0);
+  const xs = path.flat().map((q) => q[0]), ys = path.flat().map((q) => q[1]);
+  if (!xs.length) return;
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const dx = anchor[0] === "l" ? x - x0 : anchor[0] === "r" ? x - x1 : x - (x0 + x1) / 2;
+  s.fill(path.map((c) => c.map(([px, py]) => [px + dx, py + y - (y0 + y1) / 2])), [...fill, 255]);
+}
+
+// legend.glyphs' places on a cap's top: across (share of the top from its left, or 0.14 u in from
+// an edge), down (share of its depth) and the anchor.
+const PLACES = { "top-left": ["l", 0.28], "top-center": ["m", 0.28], "top-right": ["r", 0.28], "center-left": ["l", 0.5], center: ["m", 0.45],
+  "center-right": ["r", 0.5], "bottom-left": ["l", 0.72], "bottom-center": ["m", 0.72], "bottom-right": ["r", 0.72] };
+const GLYPH_SIZE = { small: 0.21, normal: 0.30, large: 0.42 };
+
+function drawGlyphs(s, fonts, extra, [x0, y0, x1, y1], glyphs, colour) {
+  const w = x1 - x0, h = y1 - y0, u = Math.min(w, h);
+  for (const g of glyphs) {
+    if ((g.surface ?? "top") !== "top" || !((g.pos ?? "center") in PLACES)) continue;
+    const [across, down] = PLACES[g.pos ?? "center"];
+    const x = across === "l" ? x0 + 0.14 * u : across === "r" ? x1 - 0.14 * u : (x0 + x1) / 2;
+    const fill = g.colour ? rgbOf(g.colour) : colour;
+    if (g.icon) {
+      icon(s, fonts, extra, g.icon, [x, y0 + down * h], pyRound((GLYPH_SIZE[g.size ?? "normal"] + 0.06) * u), fill, `${across}m`);
+    } else if (g.text) {
+      const faces = typeface(fonts, extra, g.font);
+      let size = pyRound(GLYPH_SIZE[g.size ?? "normal"] * u);
+      const widest = Math.max(...String(g.text).split("\n").map((line) => runs(line, faces).reduce((n, [f, t]) => n + runWidth(faces[f], t, size), 0)));
+      if (widest > 0.84 * w) size = Math.max(6, Math.trunc(size * 0.84 * w / widest));   // a word fitted to its cap
+      text(s, faces, [x, y0 + down * h], g.text, size, fill, `${across}m`);
+    }
+  }
+}
+
 // The line cut into runs that one font draws, chosen per character by the fonts' character maps.
 function runs(line, fonts) {
   const out = [];
@@ -109,9 +165,11 @@ export function text(s, fonts, [x, y], value, size, fill, anchor) {
 }
 
 // box: [x0, y0, x1, y1] px of the cap's top face in the atlas.
-function drawCell(s, fonts, [x0, y0, x1, y1], capRgb, legend, style, colour, worn) {
+function drawCell(s, base, [x0, y0, x1, y1], capRgb, legend, style, colour, worn, custom = null) {
   s.set(x0 - PAD, y0 - PAD, x1 - x0 + 2 * PAD + 1, y1 - y0 + 2 * PAD + 1, [...capRgb, 255]);
-  if (worn === "all" || !legend || !fonts) return;
+  if (worn === "all" || !legend || !base) return;
+  if (legend.glyphs?.length) drawGlyphs(s, base, custom, [x0, y0, x1, y1], legend.glyphs, colour);
+  const fonts = typeface(base, custom, legend.font);
   const w = x1 - x0, h = y1 - y0;
   const u = Math.min(w, h);                                 // the size legends scale with: a 1 u cap's top
   const main = worn === "main" ? "" : legend.main ?? "";
@@ -183,14 +241,17 @@ function drawCell(s, fonts, [x0, y0, x1, y1], capRgb, legend, style, colour, wor
 
 const rgbOf = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 
-// A case decal with no photo to take it from (decals.py drawn): its text in type, fitted to its
-// cell, on clear; else fully clear.
-function drawDecal(s, fonts, [px, py, w, h], decal) {
+// A case decal with no photo to take it from (decals.py drawn): on its paper (background) or clear,
+// its icon, else its text in type, fitted to its cell; else fully clear.
+function drawDecal(s, fonts, [px, py, w, h], decal, extra = null) {
   s.set(px - PAD, py - PAD, w + 2 * PAD, h + 2 * PAD, [0, 0, 0, 0]);
+  if (decal.background) s.fill(roundedBox(px, py, px + w, py + h, Math.min(w, h) * 0.12), [...rgbOf(decal.background), 255]);
+  const ink = rgbOf(decal.colour || (decal.background ? "#202020" : "#d8d8d8"));
+  if (decal.icon && fonts) return icon(s, fonts, extra, decal.icon, [px + w / 2, py + h / 2], Math.min(w, h) * 0.7, ink);
   if (!decal.text || !fonts) return;
   let size = Math.max(8, Math.trunc(h * 0.8));
   while (runWidth(fonts[0], decal.text, size) > w * 0.95 && size > 8) size -= 2;
-  text(s, [fonts[0]], [px + w / 2, py + h / 2], decal.text, size, rgbOf(decal.colour || "#d8d8d8"), "mm");
+  text(s, [fonts[0]], [px + w / 2, py + h / 2], decal.text, size, ink, "mm");
 }
 
 // Marks on a cap's top as the photo shows them: what each kind draws, its colour and strength
@@ -207,7 +268,7 @@ function* lcg(seed) {
   }
 }
 
-function drawMarks(atlas, [x0, y0, x1, y1], marks) {
+function drawMarks(atlas, [x0, y0, x1, y1], marks, fonts = null, extra = null) {
   if (!marks?.length) return;
   const w = x1 - x0, h = y1 - y0, u = Math.min(w, h);
   const cell = surface(w, h);
@@ -222,8 +283,17 @@ function drawMarks(atlas, [x0, y0, x1, y1], marks) {
     const rand = lcg(mark.seed ?? 1);
     const next = () => rand.next().value;
     if (kind === "discoloration") cell.fill([[[0, 0], [w, 0], [w, h], [0, h]]], fill);
-    else if (kind === "sticker") cell.fill(roundedBox(cx - r, cy - r * 0.7, cx + r, cy + r * 0.7, r * 0.12), fill);
-    else if (kind === "dirt") {
+    else if (kind === "sticker") {                           // its paper, then its picture in its ink
+      const round = mark.shape === "round";
+      cell.fill(round ? ellipse(cx, cy, r, r) : roundedBox(cx - r, cy - r * 0.7, cx + r, cy + r * 0.7, r * 0.12), fill);
+      const ink = rgbOf(mark.ink || "#202020");
+      if (mark.icon && fonts) icon(cell, fonts, extra, mark.icon, [cx, cy], r * (round ? 1.1 : 1.0), ink);
+      else if (mark.text && fonts) {
+        let size = Math.max(6, Math.trunc(r * 0.9));
+        while (runWidth(fonts[0], mark.text, size) > r * (round ? 1.5 : 1.8) && size > 6) size -= 1;
+        text(cell, fonts, [cx, cy], mark.text, size, ink, "mm");
+      }
+    } else if (kind === "dirt") {
       for (let n = Math.trunc(20 + 80 * Number(mark.size ?? 0.35)); n > 0; n--) {
         const a = next() * 6.2832, dist = next() ** 0.5 * r, sz = 0.6 + next() * 1.6;
         cell.fill(ellipse(cx + dist * Math.cos(a), cy + dist * Math.sin(a), sz, sz, 12), fill);
@@ -239,7 +309,7 @@ function drawMarks(atlas, [x0, y0, x1, y1], marks) {
 }
 
 // The atlas as PNG bytes.
-export async function paintAtlas(layout, faces, fonts = null) {
+export async function paintAtlas(layout, faces, fonts = null, extra = null) {
   const { side, sizes, places } = layout;
   const s = surface(side, side, [128, 128, 128, 255]);
   faces.forEach((f, i) => {
@@ -249,10 +319,10 @@ export async function paintAtlas(layout, faces, fonts = null) {
       for (let y = 0; y < Math.min(h, f.image.height); y++) {
         s.data.set(f.image.data.subarray(y * f.image.width * 4, (y * f.image.width + Math.min(w, f.image.width)) * 4), ((py + y) * side + px) * 4);
       }
-    } else if (f.decal) drawDecal(s, fonts, [px, py, w, h], f.decal);
+    } else if (f.decal) drawDecal(s, fonts, [px, py, w, h], f.decal, extra);
     else {
-      drawCell(s, fonts, [px, py, px + w, py + h], f.capRgb, f.legend, f.style ?? "center", f.colour ?? [230, 230, 230], f.worn);
-      drawMarks(s, [px, py, px + w, py + h], f.marks);
+      drawCell(s, fonts, [px, py, px + w, py + h], f.capRgb, f.legend, f.style ?? "center", f.colour ?? [230, 230, 230], f.worn, extra);
+      drawMarks(s, [px, py, px + w, py + h], f.marks, fonts, extra);
     }
   });
   return encodePng(s.data, side, side);

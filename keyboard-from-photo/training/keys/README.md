@@ -21,7 +21,11 @@ cap as it will on a real photo. Every 20th board (by seed) is held out and score
 A key's legend label is what its cap shows (`keycrops.legend_of`): a layout that prints the main legend
 alone (the builder's default, centre) shows no shifted sign, and a worn legend shows nothing. Sets A and B
 were drawn with every legend centred; from set C's seed 212750 each board prints its legends in one of the
-families real boards come in (`synth/legend_layouts.py`).
+families real boards come in (`synth/legend_layouts.py`). From seed 220000 a share of boards carries
+what people put on their own (`synth/personalise.py`): a cap with its own print where the set's legend
+would be has main legend `<custom>` (`keycrops.CUSTOM`), and `keycrops.custom_of` gives what it says
+(texts in reading order, icons as `:name:`) for a text reader; a picture sticker laid over the legend hides
+it (`<custom>`, the sticker's picture); a set's legend with a small icon beside it stays that legend. The board's key entries carry `custom`, `font`, `stickers`, `artisan` and `profile`.
 
 **On real photos** (`score-references.py`: the 15 reference boards, every key read by eye and fitted to its
 photo by hand, cut where the fit puts it): k1 reads 42 % of main legends that are one character (letters

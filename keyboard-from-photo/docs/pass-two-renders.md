@@ -160,7 +160,9 @@ raised until they reach it.
 
 **What `boards/<seed>.json` gains:** a `keys` list. Each entry holds the expanded key's traits
 (legends, role, colour, state, marks, swap, kind), its layout place (u), and its cap top in the
-GLB's metres:
+GLB's metres; from seed 220000 (`synth/personalise.py`) also what a person put on it: `custom` (the
+glyphs printed on its top, text or icon, with pos, size and font), `font` (the legends' typeface when
+not sans), `stickers` (each sticker's icon or text), `artisan` (its form) and `profile` (another set's):
 - four corners at their own heights, since a sculpted top tilts;
 - the top's height above the case top.
 

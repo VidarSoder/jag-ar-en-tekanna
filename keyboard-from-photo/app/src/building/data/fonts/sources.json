@@ -1,0 +1,162 @@
+{
+ "about": "The legend fonts the builder draws with (legends.js), all free to use and share: Noto Sans (and its Symbols 2 and Math, for signs) is every set's usual print; the others are the typefaces of custom and mixed caps (keyboard/1 legend.font and glyph.font: the family named here); Font Awesome Free's two icon fonts draw icons by name (icons.json). Files are as downloaded, unmodified (no subsetting, so the OFL's reserved names stay theirs); sizes and sha256 are of those bytes. The page fetches the extra families and the icons only for a description that uses them.",
+ "fetched": {
+  "date": "2026-11-01",
+  "how": "raw.githubusercontent.com/google/fonts at the pinned commit; Font Awesome Free from the npm package @fortawesome/fontawesome-free@6.7.2 on cdn.jsdelivr.net (webfonts/, css/ for the icon names, LICENSE.txt)"
+ },
+ "fonts": [
+  {
+   "file": "NotoSans-SemiBold.ttf",
+   "title": "Noto Sans SemiBold",
+   "family": "sans",
+   "credit": "The Noto Project Authors",
+   "pageUrl": "https://github.com/notofonts",
+   "licence": "OFL-1.1",
+   "licenceFile": "licences/noto-OFL.txt",
+   "bytes": 625052,
+   "sha256": "a4e91fd530ac2b4ef5367240144ff37d7d65d66cf76f2e9a2187b93c676f92d0"
+  },
+  {
+   "file": "NotoSansSymbols2-Regular.ttf",
+   "title": "Noto Sans Symbols 2",
+   "family": "sans",
+   "credit": "The Noto Project Authors",
+   "pageUrl": "https://github.com/notofonts",
+   "licence": "OFL-1.1",
+   "licenceFile": "licences/noto-OFL.txt",
+   "bytes": 671568,
+   "sha256": "c4a0a80f0041ce4be81e2478faad22776d23edb98ae3f0d19bd37044820ecf9d"
+  },
+  {
+   "file": "NotoSansMath-Regular.ttf",
+   "title": "Noto Sans Math",
+   "family": "sans",
+   "credit": "The Noto Project Authors",
+   "pageUrl": "https://github.com/notofonts",
+   "licence": "OFL-1.1",
+   "licenceFile": "licences/noto-OFL.txt",
+   "bytes": 990564,
+   "sha256": "d51afd5739c7ba6c44fcab35a88160e25dfb69a2d4ad0bd99533f8d894af1f96"
+  },
+  {
+   "file": "DMSerifDisplay-Regular.ttf",
+   "title": "DM Serif Display",
+   "family": "serif",
+   "credit": "Colophon Foundry; Adobe (Source Serif)",
+   "pageUrl": "https://fonts.google.com/specimen/DM+Serif+Display",
+   "pinnedUrl": "https://raw.githubusercontent.com/google/fonts/6c1dbe27dcf7d817d4b62cec033ba77fa8e2a5ec/ofl/dmserifdisplay/DMSerifDisplay-Regular.ttf",
+   "licence": "OFL-1.1",
+   "licenceFile": "licences/dmserifdisplay-OFL.txt",
+   "bytes": 76580,
+   "sha256": "8cc3643535edf039aa5d95440a8542735e9197e4f4b8d9303e980fefbf5ab616"
+  },
+  {
+   "file": "SpaceMono-Bold.ttf",
+   "title": "Space Mono Bold",
+   "family": "mono",
+   "credit": "Colophon Foundry",
+   "pageUrl": "https://fonts.google.com/specimen/Space+Mono",
+   "pinnedUrl": "https://raw.githubusercontent.com/google/fonts/6c1dbe27dcf7d817d4b62cec033ba77fa8e2a5ec/ofl/spacemono/SpaceMono-Bold.ttf",
+   "licence": "OFL-1.1",
+   "licenceFile": "licences/spacemono-OFL.txt",
+   "bytes": 98232,
+   "sha256": "405e73d41afb7e5906efce206a326af5c956f38e255f35421c260e861e599c59"
+  },
+  {
+   "file": "VarelaRound-Regular.ttf",
+   "title": "Varela Round",
+   "family": "rounded",
+   "credit": "Joe Prince; The Varela Round Project Authors",
+   "pageUrl": "https://fonts.google.com/specimen/Varela+Round",
+   "pinnedUrl": "https://raw.githubusercontent.com/google/fonts/6c1dbe27dcf7d817d4b62cec033ba77fa8e2a5ec/ofl/varelaround/VarelaRound-Regular.ttf",
+   "licence": "OFL-1.1",
+   "licenceFile": "licences/varelaround-OFL.txt",
+   "bytes": 132748,
+   "sha256": "e1e47eb66dbc2ddc106661338e712d9176c9e83c669a82fde155324823d03aa2"
+  },
+  {
+   "file": "BebasNeue-Regular.ttf",
+   "title": "Bebas Neue",
+   "family": "condensed",
+   "credit": "Dharma Type",
+   "pageUrl": "https://fonts.google.com/specimen/Bebas+Neue",
+   "pinnedUrl": "https://raw.githubusercontent.com/google/fonts/6c1dbe27dcf7d817d4b62cec033ba77fa8e2a5ec/ofl/bebasneue/BebasNeue-Regular.ttf",
+   "licence": "OFL-1.1",
+   "licenceFile": "licences/bebasneue-OFL.txt",
+   "bytes": 61400,
+   "sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73"
+  },
+  {
+   "file": "Pacifico-Regular.ttf",
+   "title": "Pacifico",
+   "family": "script",
+   "credit": "Vernon Adams; The Pacifico Project Authors",
+   "pageUrl": "https://fonts.google.com/specimen/Pacifico",
+   "pinnedUrl": "https://raw.githubusercontent.com/google/fonts/6c1dbe27dcf7d817d4b62cec033ba77fa8e2a5ec/ofl/pacifico/Pacifico-Regular.ttf",
+   "licence": "OFL-1.1",
+   "licenceFile": "licences/pacifico-OFL.txt",
+   "bytes": 329380,
+   "sha256": "5b6c0d5334a7bf77dea52b975c5a0c408878c0f7115ed5b6fb151f634b7bf701"
+  },
+  {
+   "file": "PressStart2P-Regular.ttf",
+   "title": "Press Start 2P",
+   "family": "pixel",
+   "credit": "CodeMan38 (Cody Boisclair)",
+   "pageUrl": "https://fonts.google.com/specimen/Press+Start+2P",
+   "pinnedUrl": "https://raw.githubusercontent.com/google/fonts/6c1dbe27dcf7d817d4b62cec033ba77fa8e2a5ec/ofl/pressstart2p/PressStart2P-Regular.ttf",
+   "licence": "OFL-1.1",
+   "licenceFile": "licences/pressstart2p-OFL.txt",
+   "bytes": 118204,
+   "sha256": "034c77f1f05ec89421e4a63f0e3a4ca1ecf852cc6d2bf611f126f275728e017d"
+  },
+  {
+   "file": "UnifrakturMaguntia-Book.ttf",
+   "title": "UnifrakturMaguntia",
+   "family": "blackletter",
+   "credit": "j. 'mach' wust",
+   "pageUrl": "https://fonts.google.com/specimen/UnifrakturMaguntia",
+   "pinnedUrl": "https://raw.githubusercontent.com/google/fonts/6c1dbe27dcf7d817d4b62cec033ba77fa8e2a5ec/ofl/unifrakturmaguntia/UnifrakturMaguntia-Book.ttf",
+   "licence": "OFL-1.1",
+   "licenceFile": "licences/unifrakturmaguntia-OFL.txt",
+   "bytes": 88508,
+   "sha256": "d64afc0547059dd2e4a78da48bda0aba0a9901be58c7f8c201a8b2b6b4492cc8"
+  },
+  {
+   "file": "GochiHand-Regular.ttf",
+   "title": "Gochi Hand",
+   "family": "hand",
+   "credit": "Juan Pablo del Peral, Huerta Tipográfica",
+   "pageUrl": "https://fonts.google.com/specimen/Gochi+Hand",
+   "pinnedUrl": "https://raw.githubusercontent.com/google/fonts/6c1dbe27dcf7d817d4b62cec033ba77fa8e2a5ec/ofl/gochihand/GochiHand-Regular.ttf",
+   "licence": "OFL-1.1",
+   "licenceFile": "licences/gochihand-OFL.txt",
+   "bytes": 37352,
+   "sha256": "c46b029ab4846b2935e301af0b2cf85a1d74d2858e6a33636a3e64cf3cc4696b"
+  },
+  {
+   "file": "fa-solid-900.ttf",
+   "title": "Font Awesome Free 6.7.2 Solid",
+   "family": "icons",
+   "credit": "Fonticons, Inc. (https://fontawesome.com)",
+   "pageUrl": "https://fontawesome.com/download",
+   "pinnedUrl": "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/webfonts/fa-solid-900.ttf",
+   "licence": "OFL-1.1 (the font files); the icons CC-BY-4.0",
+   "licenceFile": "licences/fontawesome-free-LICENSE.txt",
+   "bytes": 426112,
+   "sha256": "d2f0593540b0e33ba6de255a54f272d466e31144806956bea8cfdbf7edffc9bd"
+  },
+  {
+   "file": "fa-brands-400.ttf",
+   "title": "Font Awesome Free 6.7.2 Brands",
+   "family": "icons",
+   "credit": "Fonticons, Inc. (https://fontawesome.com)",
+   "pageUrl": "https://fontawesome.com/download",
+   "pinnedUrl": "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/webfonts/fa-brands-400.ttf",
+   "licence": "OFL-1.1 (the font files); the icons CC-BY-4.0",
+   "licenceFile": "licences/fontawesome-free-LICENSE.txt",
+   "bytes": 210792,
+   "sha256": "808443ae6c8204395add8543da8a90a60b9376fb0f87ed8e8ea37d109596d805"
+  }
+ ]
+}
