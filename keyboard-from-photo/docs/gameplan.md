@@ -5,6 +5,12 @@ can keep rolling", "so we don't need to keep switching things all the time". The
 works flawlessly on every keyboard, the SweClockers study's boards first. The model comes before
 the site: no deploy work until the owner asks.
 
+**The goal, in the owner's words (2026-11-01): the 3D model must look like the real keyboard.** "The model is
+secondary, since the important part is that it looks like the real thing." Naming the product is a shortcut to its
+true shape, not the aim: a board that looks right without a name beats a named board that looks wrong. So the main
+measure is visual: the built model drawn back through the photo's camera and compared with the photo (outline,
+case and key colours, each key's size, place and legend, personal things); the name heads are helpers.
+
 This page fixes the choices. A choice here changes only through an equal-terms trial (same data,
 steps and seed; scored on gold), written up here with its numbers. Everything else is the loop.
 
@@ -132,7 +138,7 @@ the references (`training/keys/score-references.py`), with 65 references on main
    shading in the renders.
 2. **Pass 1's corner failures** (read upside down, warped quads) fixed, so r5d's line can pass the
    ratchet.
-3. **The scoreboard and the one end-to-end number** (section 7: pass 1, pass 2 and the builder against
+3. **The scoreboard and the one end-to-end number, visual first** (the built model drawn through the photo's camera against the photo: outline, colours, keys) (section 7: pass 1, pass 2 and the builder against
    each reference), the ratchet's measure. Not built yet; it decides every promotion after this.
 4. **More real photos and labels:** the owner's 2026-11-01 list (863 new photos) through the judges;
    the list's keyboard kinds tried as a build label (88 % right on the gold photos it shares).
