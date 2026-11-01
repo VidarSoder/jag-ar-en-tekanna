@@ -1,0 +1,794 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01: a Meletrix Zoom75 in a yellow aluminium case, angled on a dark wood table (seen from the front left, about 50 degrees off vertical, the board turned about 15 degrees). 75 % ANSI, 79 keys: the F-row 1.25 u above the number row in groups (Esc, F1-F4, F5-F8, F9-F12) with the case between them, then the screen module (a lit colour LCD) in the place of F13 and the knob; the number row with a 2 u Backspace, Tab 1.5, \\ 1.5, Caps Lock 1.75 (a stepped cap: a 1.25 u top and a lower step), a 2.25 u Enter, Shift 2.25 and a 1.75 u right Shift, the bottom row Ctrl, Func, Alt at 1.25, a 6.25 u space bar, Alt and Ctrl at 1.25, half a unit of case and the arrows; the right column (three icon caps: a fried egg, bees, a milk carton) at 15 u over the arrows, with case where a key would sit right of the Up arrow. A honey-and-milk aftermarket set with spherical, sculpted caps (MDA-like): white caps with black legends, peach (honey) Esc, space bar, bees cap, Up and arrows. Legends: letters and words centred, shifted signs above the unshifted. The photo has a cool cast (the white caps read sky blue, clipped in blue; the yellow case reads olive): colours read by eye with the cast taken out. Placed by anchors (key-top centres marked by eye).",
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   1.25,
+   0
+  ],
+  "f5": [
+   5.5,
+   0
+  ],
+  "f9": [
+   9.75,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "col": [
+   15,
+   0
+  ],
+  "arrows": [
+   13,
+   0
+  ]
+ },
+ "guess": [
+  95,
+  10,
+  10
+ ],
+ "boardU": [
+  16.6,
+  7.4
+ ],
+ "corners": [
+  [
+   182.0,
+   326.1
+  ],
+  [
+   1614.9,
+   97.0
+  ],
+  [
+   1836.1,
+   638.0
+  ],
+  [
+   250.0,
+   942.9
+  ]
+ ],
+ "anchors": [
+  {
+   "u": [
+    0.5,
+    0.5
+   ],
+   "px": [
+    274,
+    371
+   ],
+   "key": "Esc"
+  },
+  {
+   "u": [
+    6.0,
+    0.5
+   ],
+   "px": [
+    775,
+    289
+   ],
+   "key": "F5"
+  },
+  {
+   "u": [
+    13.25,
+    0.5
+   ],
+   "px": [
+    1387,
+    199
+   ],
+   "key": "F12"
+  },
+  {
+   "u": [
+    0.5,
+    1.75
+   ],
+   "px": [
+    285,
+    469
+   ],
+   "key": "`"
+  },
+  {
+   "u": [
+    8.5,
+    1.75
+   ],
+   "px": [
+    1009,
+    345
+   ],
+   "key": "8"
+  },
+  {
+   "u": [
+    15.5,
+    1.75
+   ],
+   "px": [
+    1612,
+    249
+   ],
+   "key": "Egg"
+  },
+  {
+   "u": [
+    2.0,
+    2.75
+   ],
+   "px": [
+    441,
+    531
+   ],
+   "key": "Q"
+  },
+  {
+   "u": [
+    11.0,
+    2.75
+   ],
+   "px": [
+    1256,
+    396
+   ],
+   "key": "P"
+  },
+  {
+   "u": [
+    13.875,
+    3.75
+   ],
+   "px": [
+    1521,
+    417
+   ],
+   "key": "Enter"
+  },
+  {
+   "u": [
+    15.5,
+    3.75
+   ],
+   "px": [
+    1667,
+    399
+   ],
+   "key": "Milk"
+  },
+  {
+   "u": [
+    2.75,
+    4.75
+   ],
+   "px": [
+    541,
+    692
+   ],
+   "key": "Z"
+  },
+  {
+   "u": [
+    8.75,
+    4.75
+   ],
+   "px": [
+    1112,
+    574
+   ],
+   "key": "M"
+  },
+  {
+   "u": [
+    14.5,
+    4.75
+   ],
+   "px": [
+    1612,
+    494
+   ],
+   "key": "Up"
+  },
+  {
+   "u": [
+    0.625,
+    5.75
+   ],
+   "px": [
+    341,
+    819
+   ],
+   "key": "Ctrl"
+  },
+  {
+   "u": [
+    3.125,
+    5.75
+   ],
+   "px": [
+    595,
+    767
+   ],
+   "key": "Alt"
+  },
+  {
+   "u": [
+    15.5,
+    5.75
+   ],
+   "px": [
+    1731,
+    556
+   ],
+   "key": "Right"
+  }
+ ],
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Ctrl:1.25 | Func:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "col",
+   1.25,
+   "Egg:1"
+  ],
+  [
+   "col",
+   2.25,
+   "Bees:1"
+  ],
+  [
+   "col",
+   3.25,
+   "Milk:1"
+  ],
+  [
+   "arrows",
+   4.25,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Esc": {
+   "main": "ESC",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "Backspace": {
+   "main": "BACKSPACE",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "TAB",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "CAPS\nLOCK",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "ENTER",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Func": {
+   "main": "FUNC",
+   "style": "small"
+  },
+  "Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Egg": {
+   "main": "",
+   "extra": [
+    "fried egg icon"
+   ],
+   "style": "logo"
+  },
+  "Bees": {
+   "main": "",
+   "extra": [
+    "bees icon"
+   ],
+   "style": "logo"
+  },
+  "Milk": {
+   "main": "",
+   "extra": [
+    "milk carton icon"
+   ],
+   "style": "logo"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#1c1c1c",
+ "describe": {
+  "name": "Meletrix Zoom75, yellow, honey-and-milk caps, screen module",
+  "colours": {
+   "case": "#e9cf3a",
+   "cap": "#eef0f2",
+   "legend": "#1c1c1c",
+   "keys": {
+    "Esc": "#f2c98c",
+    "Space": "#f2c98c",
+    "Bees": "#f2c98c",
+    "Up": "#f2c98c",
+    "Left": "#f2c98c",
+    "Down": "#f2c98c",
+    "Right": "#f2c98c"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json meletrix-zoom75: a gasket-mounted kit for MX-style switches on a PC plate over a PCB (the switches are not seen; the gasket is not drawn)."
+   }
+  },
+  "features": {
+   "screens": [
+    {
+     "kind": "lcd",
+     "x": 14.1,
+     "y": 0.05,
+     "w": 1.8,
+     "h": 0.9,
+     "place": "inset",
+     "colourDisplay": true,
+     "touch": false
+    }
+   ]
+  },
+  "frontHeightMm": 22.14,
+  "backHeightMm": 34.73,
+  "cornerRadiusMm": 5.0,
+  "keySinkMm": 1.0,
+  "fitHeights": false,
+  "cornersInCamera": false,
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "high"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:meletrix-zoom75",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "1.75u",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "spherical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 5.0,
+   "heightMm": {
+    "front": 22.14,
+    "back": 34.73
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "An aftermarket honey-and-milk set with tall spherical, sculpted caps (MDA-like, seen from the side); drawn with the builder's OEM rows (no MDA shape)."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "catalog/boards.json meletrix-zoom75: 22.14 mm at the front and 34.73 mm high (the kit, without caps: the back), a 5 degree typing angle."
+   },
+   "/case/footprintMm": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The case extent fitted to the silhouette (photo seen about 50 degrees off vertical), with the sourced heights: 326.5 x 139.2 mm. catalog/boards.json meletrix-zoom75 gives 323.6 x 145.78 mm; held at that size the case stood about 0.6 u too far behind the F-row and past the photo's back edge (IoU 95.6 %), so the sourced depth likely measures more than the top face (the lower case or feet). Width within 0.9 %, depth 4.5 % under the sourced figure."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "A high rim round the plate; the caps' skirts about level with it."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI signs."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Black legends, letters and words centred on the tops, shifted signs above the unshifted. The three icon caps in the right column (a fried egg, bees, a milk carton) are recorded as logos and not drawn. Caps Lock is a stepped cap (a 1.25 u top, a lower 0.5 u step): drawn as a plain 1.75 u cap. Logos and printed text on the case are left out (a private photo: no decals from it)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The photo has a strong cool cast: the white caps read sky blue (154, 200, 255, clipped in blue), the yellow case olive (174, 179, 89), the honey caps grey-beige (186, 184, 172). Taken out by eye (the caps' white as neutral): white caps, peach honey caps (Esc, space bar, bees, Up and the arrows), a lemon-yellow case."
+   },
+   "/features/screens": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "The screen module in the place of F13 and the knob, lit with a colour picture (catalog/boards.json meletrix-zoom75: an optional screen module). The builder draws no screens (and a keyless body takes the case's colour): the module zone is drawn as plain case top. Place and size read by eye through the key fit."
+   }
+  }
+ }
+}
