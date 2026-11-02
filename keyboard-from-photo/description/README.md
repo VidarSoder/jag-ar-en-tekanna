@@ -19,8 +19,9 @@ description/
 ├── mechanisms.schema.json   the shape of mechanisms.json
 ├── layouts/                 the layout library a description can name instead of listing keys (layout.ref):
 │   ├── make-layouts.py      writes the two files below
-│   ├── layouts.json         16 standard key arrays (QMK community layout names: fullsize, tkl, 75, 65, 60,
-│   │                        hhkb, ortho 4x12; ANSI and ISO) and Apple's (catalog:apple-magic-keyboard-ansi/-iso,
+│   ├── layouts.json         18 standard key arrays (QMK community layout names: fullsize, tkl, 75, 65, 60,
+│   │                        hhkb, ortho 4x12; ANSI and ISO; full size and TKL also without Windows keys, the classic
+│   │                        101/102-key boards) and Apple's (catalog:apple-magic-keyboard-ansi/-iso,
 │   │                        catalog:apple-macbook-ansi/-iso: the 14.5 u boards since 2021, measured on a gold photo),
 │   │                        each key with its ISO/IEC 9995 position or id; a key's own legend (Apple's modifiers)
 │   │                        stands where the language tables have none

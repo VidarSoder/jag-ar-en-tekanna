@@ -144,8 +144,10 @@ def tkl(iso, wkl=False):
     return rows_named([q for q in keys if q.get("id") != "gap"], {0: "R5", 1.25: "R1", 2.25: "R2", 3.25: "R3", 4.25: "R4", 5.25: "R4", 6.25: "R4"})
 
 
-def fullsize(iso):
-    return rows_named(tkl(iso) + numpad(18.5, 1.25), {0: "R5", 1.25: "R1", 2.25: "R2", 3.25: "R3", 4.25: "R4", 5.25: "R4", 6.25: "R4"})
+def fullsize(iso, wkl=False):
+    """The full-size board; wkl: the classic 101/102-key one with no Windows or Menu keys (IBM Model M style:
+    Ctrl, a gap, Alt, a 7 u space bar, Alt, a gap, Ctrl), as most older and office boards are."""
+    return rows_named(tkl(iso, wkl) + numpad(18.5, 1.25), {0: "R5", 1.25: "R1", 2.25: "R2", 3.25: "R3", 4.25: "R4", 5.25: "R4", 6.25: "R4"})
 
 
 def seventy_five(iso):
@@ -243,6 +245,7 @@ def apple(iso, laptop):
 
 LAYOUTS = {
     "qmk:fullsize_ansi": fullsize(False), "qmk:fullsize_iso": fullsize(True),
+    "qmk:fullsize_ansi_wkl": fullsize(False, wkl=True), "qmk:fullsize_iso_wkl": fullsize(True, wkl=True),
     "qmk:tkl_ansi": tkl(False), "qmk:tkl_iso": tkl(True), "qmk:tkl_ansi_wkl": tkl(False, wkl=True), "qmk:tkl_iso_wkl": tkl(True, wkl=True),
     "qmk:75_ansi": seventy_five(False), "qmk:75_iso": seventy_five(True),
     "qmk:65_ansi": sixty_five(False), "qmk:65_iso": sixty_five(True),

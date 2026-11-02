@@ -21,7 +21,8 @@ share of them carry what people put on their own boards (personalise.py: custom 
 stickers, caps from other sets, artisans), all in the description and in the key labels. From seed 342000
 5 % of the unnamed boards are Apple's (the Magic Keyboard and the MacBooks' layouts, catalog:apple-*), in Apple's
 look: chiclet caps on scissors, aluminium, black caps on every MacBook, drawn from their own random stream so
-every other draw of a seed stays as it was.
+every other draw of a seed stays as it was. From seed 380000, 8 % are the classic 101/102-key full-size boards (no
+Windows keys), the same way.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --count 2000 [--start 0] [--jobs 8] [--variety keys] [--out <folder>] [--catalog-share 0.3]
 
@@ -154,6 +155,11 @@ BUILDS = {"choc-v1-plate-pcb": ("kailh-choc-v1", None)}
 
 APPLE = ["catalog:apple-magic-keyboard-ansi", "catalog:apple-magic-keyboard-iso", "catalog:apple-macbook-ansi", "catalog:apple-macbook-iso"]
 APPLE_FROM, APPLE_SHARE = 342000, 0.05
+# The classic 101/102-key full-size boards (no Windows keys), from seed 380000, 8 % of the unnamed boards, from their
+# own random stream like Apple's; kept out of the standard pool so that every earlier seed draws as before.
+WKL_FULL = ["qmk:fullsize_ansi_wkl", "qmk:fullsize_iso_wkl"]
+WKL_FROM, WKL_SHARE = 380000, 0.08
+APPLE_POOL_FROM = 340500
 # Apple's finishes (case, caps, legends): silver, space grey, midnight and starlight MacBooks, always with
 # black caps; the Magic Keyboard white on silver, or black caps on a black case.
 MACBOOK_CASES = ["#c9cbcd", "#7d7f82", "#2e3239", "#e3dccf"]
@@ -198,8 +204,11 @@ def describe(seed, variety="photo", before=False):
     rand = random.Random(seed)
     even = variety == "keys"
     refs = VOCAB["ref"]
-    standard_refs = [r for r in refs if r.startswith("qmk:") and r != "qmk:split_3x5_2"]
-    ref = rand.choice(standard_refs) if rand.random() < 0.8 else rand.choice([r for r in refs if r not in standard_refs])
+    standard_refs = [r for r in refs if r.startswith("qmk:") and r != "qmk:split_3x5_2" and r not in WKL_FULL]
+    # the product pool as each seed was drawn: Apple's layouts joined it from seed 340500 (set E's chunks after the 2026-11-02
+    # 10:12 sync); the 101/102-key ones never do (their own share below)
+    pool = [r for r in refs if r not in standard_refs and r not in WKL_FULL and (seed >= APPLE_POOL_FROM or r not in APPLE)]
+    ref = rand.choice(standard_refs) if rand.random() < 0.8 else rand.choice(pool)
     named, look = rand.choice(NAMED) if rand.random() < NAMED_SHARE else ("none", None)
     if look:                                                  # a named board: its layout, sometimes its ISO version
         ref = look["layout"]["isoRef"] if look["layout"].get("isoRef") in refs and rand.random() < 0.4 else look["layout"]["ref"]
@@ -209,6 +218,9 @@ def describe(seed, variety="photo", before=False):
     apple = not look and seed >= APPLE_FROM and arand.random() < APPLE_SHARE
     if apple:
         ref = arand.choice(APPLE)
+    wrand = random.Random(f"wkl-{seed}")
+    if not look and not apple and seed >= WKL_FROM and wrand.random() < WKL_SHARE:
+        ref = wrand.choice(WKL_FULL)
     product, catalog = ref in PRODUCTS, ref in catalog_layouts.LAYOUTS
     std = "none" if before and product else (catalog_layouts.form(ref)["standard"] if catalog else standard_of(ref))
     if std == "iso":

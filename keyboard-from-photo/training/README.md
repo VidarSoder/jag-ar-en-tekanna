@@ -88,7 +88,8 @@ training/
 │   ├── describe.py    seeded keyboard/1 descriptions (layout, language, colourway, case, profile, build, wear)
 │   │                  built to static GLBs (case, switches, caps) with the reader's labels and the case top's corners;
 │   │                  --variety keys: the second pass's boards, with every key's labels and cap top; from
-│   │                  seed 342000, 5 % Apple boards (Magic Keyboard, MacBook) in Apple's look
+│   │                  seed 342000, 5 % Apple boards (Magic Keyboard, MacBook) in Apple's look; from seed 380000, 8 %
+│   │                  classic 101/102-key boards (no Windows keys); every earlier seed draws as it was drawn
 │   ├── legend_layouts.py how a board prints its legends (centred, top left, Apple, plain): a layout per key
 │   ├── catalog_layouts.py the owner's catalogue's QMK layouts (description/layouts/catalog-layouts.json) as boards:
 │   │                  a share of the unnamed boards when asked (describe.py --catalog-share, default 0), labelled
@@ -130,6 +131,8 @@ training/
 │   └── vendor/three@0.169.0/  three.js (MIT) and the loaders render.html uses
 ├── real/              real photos for training (the owner's lists in sources/: 7,710 openly licensed, then 863 more)
 │   ├── photo_lists.py the owner's lists and ours read as one (the later lists' repeats left out); fetch and check use it
+│   ├── box-check.py   is each key's box on its key? SigLIP so400m against descriptions of a whole key and of a missed box
+│   │                  (test: confirmed boxes against the same boxes moved half a key; run: every box in judged.jsonl)
 │   ├── find-dataset-photos.py  keyboard photos in public datasets (COCO, LVIS, Open Images, Openverse) with their
 │   │                  keyboard boxes, written by Codex: the list sources/keyboard-photos-datasets-2026-11-02.csv
 │   ├── fetch-real.py  downloads them politely onto the SSD (data/real), leaving out gold photos; retries failures

@@ -150,7 +150,9 @@
    "catalog:apple-magic-keyboard-ansi",
    "catalog:apple-magic-keyboard-iso",
    "catalog:apple-macbook-ansi",
-   "catalog:apple-macbook-iso"
+   "catalog:apple-macbook-iso",
+   "qmk:fullsize_ansi_wkl",
+   "qmk:fullsize_iso_wkl"
   ],
   "language": [
    "en-US",
@@ -887,6 +889,14 @@
   },
   "catalog:apple-macbook-iso": {
    "size": "other",
+   "standard": "iso"
+  },
+  "qmk:fullsize_ansi_wkl": {
+   "size": "100",
+   "standard": "ansi"
+  },
+  "qmk:fullsize_iso_wkl": {
+   "size": "100",
    "standard": "iso"
   }
  }
