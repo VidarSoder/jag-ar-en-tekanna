@@ -74,9 +74,10 @@ test("a learned tilt steeper than the fit searches, not seen as from above, is r
   assert.notEqual(result.message, "kunde inte läsa fotot", "the reading threw");
 });
 
-test("a learned tilt wrong by more than its window: the free search reads it, in the page's reader too", async () => {
-  // reading-r8 guessed white-tall-wood at 18.5° (±8°); held there, the fit ended at 10.5° with
-  // five times the free search's error (27.5°, the truth 28°).
+test("a learned tilt wrong by more than its window: the outline overrules it, in the page's reader too", async () => {
+  // reading-r8 guessed white-tall-wood at 18.5° (±8°); held within the window, the fit ended at
+  // 10.5° with five times the error the fit finds at 27.5° (the truth 28°). The guess pulls
+  // (body-fit.js PULL) rather than fences.
   const image = draw(EXAMPLES.latte, { tiltDeg: 30, side: 1 });
   const mask = new Uint8Array(image.width * image.height);
   for (let i = 0; i < mask.length; i++) mask[i] = image.data[i * 4] !== 232 ? 1 : 0;

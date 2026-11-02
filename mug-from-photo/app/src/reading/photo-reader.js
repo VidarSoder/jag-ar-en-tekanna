@@ -127,8 +127,8 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
     for (const open of opening ? [opening, null] : [null]) {
       result = camera ? read(hint, camera, open) : { status: "reject" };
       if (result.status !== "mug") result = read(hint, null, open);
+      if (hint && result.status !== "mug") result = mugOr(read(heldTo(hint), null, open), result);
       if (hint && result.status !== "mug") result = trustHint(result, read(null, null, open), hint);
-      else if (caged(result)) result = freeIfBetter(result, open ? [open, null] : [null], (o) => read(null, null, o));
       if (result.status === "mug") break;
       near ??= result.nearMiss;
     }
@@ -141,6 +141,12 @@ export function readWithCutout(image, mask, { onProgress = () => {}, hint = null
     return { status: "error", message: "kunde inte läsa fotot", detail: err.message, readMs: performance.now() - started };
   }
 }
+
+// A reading with the learned tilt that finds no mug is read once more held to the tilt's window,
+// trusting the rim's front edge there (body-fit.js, pull: Infinity): the outline alone, free to
+// pinch the rim, can fit a silhouette at a wrong tilt better than any mug does (top-down-sun).
+const heldTo = (hint) => ({ ...hint, pull: Infinity });
+const mugOr = (reading, otherwise) => (reading.status === "mug" ? reading : otherwise);
 
 // A reading turned away that only just missed the fit gate (nearMiss) is read once more with a
 // looser wall (LOOSE_SMOOTHING), which can follow a stemmed foot the usual smoothing rounds off
@@ -156,31 +162,6 @@ function trustHint(hinted, free, hint) {
   if (free.status !== "mug") return { ...free, nearMiss: hinted.nearMiss ?? free.nearMiss }; // the hinted near miss first
   if (!hinted.nearMiss) return free;
   return Math.abs(Math.asin(free.camera.sinTilt) - hint.tilt) > TILT_TRUST ? hinted.nearMiss : free;
-}
-
-// A hinted reading that passes but only fits so-so (more than CAGED_FIT_RMS) may be held near a
-// learned tilt that is wrong by more than the window: the polish stops at the best it can find
-// near the hint (white-tall-wood under reading-r8: 10.5° at 1.96 %, the free search 27.5° at
-// 0.36 %). There the free search's reading wins if it explains the outline clearly better
-// (FREE_BETTER times lower error); near ties stay with the learned tilt, where the outline alone
-// can't tell a steeper view from a narrower base (the green tumbler: 34° at 0.92 % against 36.4°
-// at 0.68 % hinted). It runs only for so-so fits: a good hinted fit is never searched again.
-const CAGED_FIT_RMS = 0.01, FREE_BETTER = 1.2;
-const caged = (r) => r.status === "mug" && r.method === "hinted" && r.fitRms > CAGED_FIT_RMS;
-// The free search, like the main reading, once more without the opening if that turns it away.
-function freeIfBetter(hinted, opens, readFree) {
-  for (const open of opens) {
-    const free = readFree(open);
-    if (free.status === "mug") return free.fitRms * FREE_BETTER < hinted.fitRms ? free : hinted;
-  }
-  return hinted;
-}
-async function freeIfBetterAsync(hinted, opens, readFree) {
-  for (const open of opens) {
-    const free = await readFree(open);
-    if (free.status === "mug") return free.fitRms * FREE_BETTER < hinted.fitRms ? free : hinted;
-  }
-  return hinted;
 }
 
 // After a model reading that was turned away, the reader's own colour and edge cut-outs get a
@@ -214,8 +195,8 @@ export async function readWithCutoutAsync(image, mask, fitAll, { hint = null, ca
     for (const open of opening ? [opening, null] : [null]) { // as readWithCutout: once more without the opening
       result = camera ? await read(hint, camera, open) : { status: "reject" };
       if (result.status !== "mug") result = await read(hint, null, open);
+      if (hint && result.status !== "mug") result = mugOr(await read(heldTo(hint), null, open), result);
       if (hint && result.status !== "mug") result = trustHint(result, await read(null, null, open), hint);
-      else if (caged(result)) result = await freeIfBetterAsync(result, open ? [open, null] : [null], (o) => read(null, null, o));
       if (result.status === "mug") break;
       near ??= result.nearMiss;
     }

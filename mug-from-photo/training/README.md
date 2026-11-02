@@ -118,7 +118,13 @@ training/
 │                          size), wall, in one pass; trained on the synthetic truth (synth/targets.mjs); from r6
 │                          also the tilt as 5-degree bins (how sure "from above" is) and a cup check (cup or not),
 │                          on MobileNetV3-Small, MobileNetV4 or RepViT-M0.9 (three stages); --not-cups and
-│                          --more-cups add the not-a-cup photos and cups from the same sources, read through --real-masks
+│                          --more-cups add the not-a-cup photos and cups from the same sources, read through --real-masks;
+│                          --real-tilts teaches the tilt on real photos too, where the fit alone was sure of it
+├── label-tilts.mjs        real photos' tilts from the fit alone (no learned guess), with how sure it is (error,
+│                          the error pinned 8 degrees either side, the opening as an ellipse) -> rows (jsonl)
+├── pick-tilts.py          the rows the reading model may learn from -> real-tilts.json (id -> degrees)
+├── real-tilts.json        the picked real tilts, for train-reading.py --real-tilts (428 of 3,416, made 2026-11-02
+│                          before pinned fits placed the rim row by the front edge; a rerun may pick a few differently)
 ├── eval-reading.py        a reading run scored on the YCB rig photos (exact tilt and profile) -> runs/<name>/ycb.json
 ├── predict-reading.py     a reading run's readings of the gold photos, for eval/run-gold.mjs --reading or --hint
 ├── train-cutout.py        training on CUDA or MPS, real and synthetic photos mixed, scored on the gold set (never trained on) -> runs/<name>/

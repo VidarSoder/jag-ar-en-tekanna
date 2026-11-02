@@ -1,80 +1,80 @@
 {
  "about": "The shipped reading of the page's example photos (eval/run-photos.mjs --record).",
- "made": "2026-11-01T22:28:47.162Z",
+ "made": "2026-11-02T04:01:20.010Z",
  "cutout": "v26-printed",
  "reading": "reading-r8",
  "examples": {
   "white-tall-wood": {
    "status": "mug",
-   "tilt": 27.5,
-   "taper": 0.959,
+   "tilt": 27,
+   "taper": 0.957,
    "aspect": 0.792,
    "side": "right",
-   "fitRms": 0.36
+   "fitRms": 0.37
   },
   "print-dark-background": {
    "status": "mug",
-   "tilt": 34.6,
+   "tilt": 30.8,
    "taper": 0.853,
-   "aspect": 0.906,
+   "aspect": 0.925,
    "side": "right",
-   "fitRms": 0.63
+   "fitRms": 0.38
   },
   "black-glossy-ladc": {
    "status": "mug",
-   "tilt": 19.8,
-   "taper": 0.961,
-   "aspect": 0.778,
+   "tilt": 20.1,
+   "taper": 0.963,
+   "aspect": 0.779,
    "side": "right",
    "fitRms": 0.42
   },
   "green-tumbler": {
    "status": "mug",
-   "tilt": 36.4,
-   "taper": 0.677,
-   "aspect": 0.678,
+   "tilt": 37.7,
+   "taper": 0.686,
+   "aspect": 0.67,
    "side": "none",
-   "fitRms": 0.68
+   "fitRms": 0.48
   },
   "navy-gold-print": {
    "status": "mug",
-   "tilt": 29.1,
-   "taper": 1.181,
-   "aspect": 0.974,
+   "tilt": 28.4,
+   "taper": 1.161,
+   "aspect": 0.949,
    "side": "right",
-   "fitRms": 0.41
+   "fitRms": 0.47
   },
   "leach-stoneware": {
    "status": "mug",
-   "tilt": 14.9,
-   "taper": 0.523,
-   "aspect": 1.193,
+   "tilt": 20.7,
+   "taper": 0.588,
+   "aspect": 1.249,
    "side": "right",
-   "fitRms": 1.47
+   "fitRms": 1.81
   },
   "brown-spatterware": {
    "status": "mug",
-   "tilt": 14.1,
-   "taper": 0.864,
-   "aspect": 1.262,
+   "tilt": 14.9,
+   "taper": 0.866,
+   "aspect": 1.275,
    "side": "left",
-   "fitRms": 0.92
+   "fitRms": 0.97
   },
   "white-from-above": {
    "status": "mug",
-   "tilt": 47.4,
+   "tilt": 47,
    "taper": 0.825,
-   "aspect": 1.038,
+   "aspect": 1.041,
    "side": "right",
    "fitRms": 0.71
   },
   "diner-hard-shadow": {
    "status": "mug",
-   "tilt": 24.7,
-   "taper": 0.795,
-   "aspect": 0.927,
+   "tilt": 23.4,
+   "taper": 0.778,
+   "aspect": 0.92,
    "side": "right",
-   "fitRms": 1.07
+   "fitRms": 1.06
   }
  }
 }

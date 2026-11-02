@@ -77,9 +77,10 @@ SLICES = {"tilt": slice(0, 1), "points": slice(1, 5), "profile": slice(5, 21), "
           "dir": slice(23, 25), "path": slice(25, 25 + 2 * PATH_POINTS), "size": slice(25 + 2 * PATH_POINTS, N_TARGET),
           "side": slice(N_TARGET, N_TARGET + 4), "kind": slice(N_TARGET + 4, N_KINDED),
           "bins": slice(N_KINDED, N_KINDED + TILT_BINS), "cup": slice(N_KINDED + TILT_BINS, N_OUT)}
-# Four columns after the targets: the kind's index (-1 unknown), 1 for a real photo (no exact
-# shape), a real photo's handle side as a class (-1 unknown), and whether it shows a cup (1, 0).
-KIND, REAL, REAL_SIDE, CUP = N_TARGET, N_TARGET + 1, N_TARGET + 2, N_TARGET + 3
+# Five columns after the targets: the kind's index (-1 unknown), 1 for a real photo (no exact
+# shape), a real photo's handle side as a class (-1 unknown), whether it shows a cup (1, 0), and
+# a real photo's tilt in radians where the fit alone was sure of it (--real-tilts; -1 unknown).
+KIND, REAL, REAL_SIDE, CUP, REAL_TILT = N_TARGET, N_TARGET + 1, N_TARGET + 2, N_TARGET + 3, N_TARGET + 4
 REVIEW_SIDE = {"none": 0, "left": 1, "right": 2, "behind or in front": 3}
 
 
@@ -132,8 +133,8 @@ class ReadingNet(nn.Module):
         return self.head(F.adaptive_avg_pool2d(f, 1).flatten(1))
 
 
-def with_extra(v, kind, real, side, cup):
-    return np.concatenate([v, np.array([kind, real, side, cup], dtype=np.float32)])
+def with_extra(v, kind, real, side, cup, tilt=-1.0):
+    return np.concatenate([v, np.array([kind, real, side, cup, tilt], dtype=np.float32)])
 
 
 def load(entries):
@@ -156,9 +157,10 @@ def square(im, fill):
     return out
 
 
-def load_real(labels, real_masks=None):
+def load_real(labels, real_masks=None, tilts=None):
     """Real photos with their masks (the cut-out model's from real_masks/<id>.png where there is
-    one, else the label's); targets only the kind, the handle's side and whether it is a cup."""
+    one, else the label's); targets the kind, the handle's side, whether it is a cup and, where
+    tilts (id -> degrees, label-tilts) has one, the tilt."""
     imgs, masks, ys = [], [], []
     for r in labels:
         photo = Image.open(HERE / "data" / r["photo"]).convert("RGB")
@@ -169,7 +171,8 @@ def load_real(labels, real_masks=None):
         masks.append(np.array(square(mask, 0).resize((INPUT + 32, INPUT + 32), Image.NEAREST)) > 127)
         kind = r.get("type") if r.get("type") in KINDS else ("other" if (r.get("review") or {}).get("type") == "other" else None)
         side = REVIEW_SIDE.get((r.get("review") or {}).get("handle"), -1)
-        ys.append(with_extra(np.zeros(N_TARGET, np.float32), KINDS.index(kind) if kind else -1, 1, side, 0 if r.get("notCup") else 1))
+        tilt = math.radians(tilts[r["id"]]) if tilts and r["id"] in tilts else -1.0
+        ys.append(with_extra(np.zeros(N_TARGET, np.float32), KINDS.index(kind) if kind else -1, 1, side, 0 if r.get("notCup") else 1, tilt))
     x = torch.from_numpy(np.stack(imgs)).permute(0, 3, 1, 2).contiguous()
     m = torch.from_numpy(np.stack(masks)).unsqueeze(1).contiguous()
     return x, m, torch.from_numpy(np.stack(ys))
@@ -232,6 +235,9 @@ def save(obj, path):
     os.replace(tmp, path)
 
 
+REAL_TILT_WEIGHT = 1.0  # main() sets it from --real-tilt-weight
+
+
 def loss_fn(out, y):
     # MPS wants contiguous inputs for these losses
     out, y = out.contiguous(), y.contiguous()
@@ -255,6 +261,14 @@ def loss_fn(out, y):
         l = l + (-(soft * F.log_softmax(part(out, "bins"), 1)).sum(1) * synth).sum() / n * 2
         cup_weight = 0.25 + 2.75 * y[:, REAL]  # the synthetic cups are three quarters of a batch
         l = l + (F.binary_cross_entropy_with_logits(out[:, SLICES["cup"].start].contiguous(), y[:, CUP].contiguous(), reduction="none") * cup_weight).sum() / cup_weight.sum()
+        # A real photo's tilt where the fit alone was sure (--real-tilts): the regression and the
+        # bins, as for a synthetic photo, so the network learns to read the angle off real photos.
+        rt = (y[:, REAL_TILT] >= 0).float()
+        if rt.sum() > 0:
+            nr = rt.sum()
+            l = l + (F.smooth_l1_loss(out[:, 0], y[:, REAL_TILT], beta=0.02, reduction="none") * rt).sum() / nr * 4 * REAL_TILT_WEIGHT
+            soft_r = torch.softmax(-((y[:, REAL_TILT:REAL_TILT + 1] - centres) / BIN) ** 2 * 2, 1)
+            l = l + (-(soft_r * F.log_softmax(part(out, "bins"), 1)).sum(1) * rt).sum() / nr * 2 * REAL_TILT_WEIGHT
     hm = (has * synth).unsqueeze(1)
     for k, w in (("dir", 2), ("path", 3), ("size", 2)):
         l = l + (F.smooth_l1_loss(part(out, k), part(y, k), beta=0.01, reduction="none") * hm).sum() / hm.sum().clamp(min=1) / (SLICES[k].stop - SLICES[k].start) * w
@@ -295,7 +309,7 @@ def evaluate(net, x, m, y, gen):
 def evaluate_real(net, x, m, y, gen):
     """Held-out real photos: how often the kind, the handle's side and cup or not are right."""
     net.eval()
-    kinds, sides, cups, not_cups = [], [], [], []
+    kinds, sides, cups, not_cups, tilts = [], [], [], [], []
     for i in range(0, x.shape[0], 64):
         idx = torch.arange(i, min(i + 64, x.shape[0]), device=x.device)
         xb, yb = batch(x, m, y, idx, gen, train=False)
@@ -306,9 +320,11 @@ def evaluate_real(net, x, m, y, gen):
         if o.shape[1] >= R6_OUT:
             said = o[:, SLICES["cup"].start] > 0
             cups.append(said[yb[:, CUP] == 1].float()); not_cups.append((~said[yb[:, CUP] == 0]).float())
+        t = yb[:, REAL_TILT] >= 0
+        tilts.append((o[t][:, 0] - yb[t][:, REAL_TILT]).abs() * 180 / math.pi)
     net.train()
     rate = lambda v: round(float(torch.cat(v).mean()), 4) if v and torch.cat(v).numel() else None  # noqa: E731
-    return {"realKind": rate(kinds), "realSide": rate(sides), "realCup": rate(cups), "realNotCup": rate(not_cups)}
+    return {"realKind": rate(kinds), "realSide": rate(sides), "realCup": rate(cups), "realNotCup": rate(not_cups), "realTilt": rate(tilts)}
 
 
 # The high views, 40 to 65 degrees: a twentieth of the pool (three in four scenes are at 25° or
@@ -364,11 +380,14 @@ def main():
     ap.add_argument("--not-cups", action="store_true", help="add the not-a-cup photos (not-cups-manifest.json) to the real ones")
     ap.add_argument("--more-cups", action="store_true", help="for the cup check also the Commons cups (commons-cups-manifest.json) and the rejected labels that show one mug, as cups only")
     ap.add_argument("--real-masks", default="", help="read the real photos through these masks (data/<dir>/<id>.png, cutout-masks.py) where there are some")
+    ap.add_argument("--real-tilts", default="", help="real photos' tilts where the fit alone was sure (label-tilts.mjs, a JSON {id: degrees}): learnt like a synthetic tilt")
+    ap.add_argument("--real-tilt-weight", type=float, default=1.0, help="how much a real photo's tilt counts against a synthetic one's")
     ap.add_argument("--init", default="", help="start from this run's weights (runs/<name>/model.pt); its number of outputs is kept")
     ap.add_argument("--resume", action="store_true", help="carry on from runs/<name>/checkpoint.pt if there is one")
     args = ap.parse_args()
-    global INPUT
+    global INPUT, REAL_TILT_WEIGHT
     INPUT = args.input
+    REAL_TILT_WEIGHT = args.real_tilt_weight
     torch.manual_seed(args.seed)
     dev = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
     run = HERE / "runs" / args.name
@@ -393,10 +412,11 @@ def main():
     real_train = [r for i, r in enumerate(real) if i % 10]
     real_held = [r for i, r in enumerate(real) if not i % 10]
     masks_dir = HERE / "data" / args.real_masks if args.real_masks else None
-    rx, rm, ry = (a.to(dev) for a in load_real(real_train, masks_dir)) if args.real_share and real_train else (None, None, None)
-    rhx, rhm, rhy = (a.to(dev) for a in load_real(real_held, masks_dir)) if args.real_share and real_held else (None, None, None)
+    tilts = json.loads(Path(args.real_tilts).read_text()) if args.real_tilts else None
+    rx, rm, ry = (a.to(dev) for a in load_real(real_train, masks_dir, tilts)) if args.real_share and real_train else (None, None, None)
+    rhx, rhm, rhy = (a.to(dev) for a in load_real(real_held, masks_dir, tilts)) if args.real_share and real_held else (None, None, None)
     print(f"{len(train)} training scenes ({sum(1 for t in train if t.get('kind'))} of catalog kinds), {len(held)} held out; "
-          f"{len(real_train)} real photos, {len(real_held)} held out; data ready in {time.time() - t0:.0f} s on {dev}", flush=True)
+          f"{len(real_train)} real photos, {len(real_held)} held out ({sum(1 for r in real if tilts and r['id'] in tilts)} with a tilt); data ready in {time.time() - t0:.0f} s on {dev}", flush=True)
 
     global N_OUT
     start = torch.load(HERE / "runs" / args.init / "model.pt", map_location="cpu") if args.init else None
@@ -434,9 +454,11 @@ def main():
             if rhx is not None:
                 e.update(evaluate_real(net, rhx, rhm, rhy, gen))
             history.append({"step": step, "loss": round(float(loss), 4), **e, "seconds": round(time.time() - t_train)})
-            print(f"step {step:5d}  loss {float(loss):.3f}  tilt ±{e['tilt_deg']:.1f}°  points {100 * e['points']:.1f}%  profile {100 * e['profile']:.1f}%  handle side {100 * (e['side'] or 0):.0f}%  kind {100 * (e['kind'] or 0):.0f}%  above {100 * (e['above'] or 0):.0f}%  real: kind {100 * (e.get('realKind') or 0):.0f}%, side {100 * (e.get('realSide') or 0):.0f}%, cups {100 * (e.get('realCup') or 0):.0f}%, not cups {100 * (e.get('realNotCup') or 0):.0f}%  ({time.time() - t_train:.0f} s)", flush=True)
-            if best is None or e["tilt_deg"] + 100 * e["profile"] < best:
-                best = e["tilt_deg"] + 100 * e["profile"]
+            print(f"step {step:5d}  loss {float(loss):.3f}  tilt ±{e['tilt_deg']:.1f}°  points {100 * e['points']:.1f}%  profile {100 * e['profile']:.1f}%  handle side {100 * (e['side'] or 0):.0f}%  kind {100 * (e['kind'] or 0):.0f}%  above {100 * (e['above'] or 0):.0f}%  real: kind {100 * (e.get('realKind') or 0):.0f}%, side {100 * (e.get('realSide') or 0):.0f}%, cups {100 * (e.get('realCup') or 0):.0f}%, not cups {100 * (e.get('realNotCup') or 0):.0f}%, tilt ±{e.get('realTilt') or 0:.1f}°  ({time.time() - t_train:.0f} s)", flush=True)
+            # with real tilts, the held-out real photos' tilt counts too: it is what the page reads
+            score = e["tilt_deg"] + 100 * e["profile"] + (e.get("realTilt") or 0)
+            if best is None or score < best:
+                best = score
                 save(net.state_dict(), run / "model.pt")
         if step % 50 == 0:
             mps = torch.mps.current_allocated_memory() / 1e9 if dev.type == "mps" else torch.cuda.memory_allocated() / 1e9 if dev.type == "cuda" else 0

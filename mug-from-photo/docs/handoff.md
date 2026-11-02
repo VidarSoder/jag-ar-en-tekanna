@@ -1,11 +1,46 @@
-# Handoff: where the work stands (2026-11-01)
+# Handoff: where the work stands (2026-11-02)
 
 For whoever picks this up next (person or AI, any Claude account). Read `CLAUDE.md` (hard rules:
 token ledger, Swedish UI, no layout shift, folder structure, time log, the about page stays
 true) first. Everything below is on `main` and pushed; the live site deploys from `main`
 (Cloudflare Pages project `kopp`, https://kopp-e2j.pages.dev, every branch gets a preview).
 
-## Start here (2026-11-01)
+## Start here (2026-11-02)
+
+**The learned tilt pulls the fit instead of fencing it (2026-11-02 night).** body-fit.js: with a
+hint, every tilt of the free grid (0-52 every 4 degrees) and every 2 degrees across the window is
+scored by its outline error times 1 + PULL·((tilt - hint)/sd)², sd half the window, PULL 0.5
+(tuned on the examples and references: 0.25 gave 5.1 degrees off, 0.5 and 1 4.9). That search
+leaves the rim row free, because the rim's front edge is only searched for inside the window and a
+wrong guess put a false edge there that pulled the rim row at every tilt. The edge then settles
+near-ties inside the window as before (FRONT_TRUST). It replaces the `caged`/`freeIfBetter`
+second pass. One catch: an outline-only fit free to place the rim row can close the rim
+(top-down-sun: a rim 0.09 under a 0.53 belly at 25 degrees fits almost perfectly), and the reader
+then turns it away. So a hinted reading that finds no mug is read once more held to the window
+(`heldTo`, `pull: Infinity`: exactly the shipped search, the edge placing the rim row in both
+searches). Through the whole app against Koppkik-8 as shipped (`ship/r8-free` vs `ship/r8-pull`):
+main 95.7 (95.5), YCB 96.7, wide 89.3 (89.5), extra 70.4 (70.6), band 95.2 (95.1), refused 24 of
+29, measured 0.079/0.089 (0.090/0.116), references tilt 5.1 degrees (5.3), no example flagged
+(one), none stops reading.
+
+**Round 9: teaching the reading model tilt on real photos (not shipped).** `training/label-tilts.mjs`
+reads every accepted real photo freely and pinned 8 degrees either side; `pick-tilts.py` keeps a
+photo whose free fit is under 1.2 % and clearly sharper than the pinned ones (1.15x): 428 of
+3,416 (`training/real-tilts.json`; most under 30 degrees, 24 over 40). On the references these
+labels are about 4.5 degrees off. `train-reading.py --real-tilts` adds a tilt loss on them (value
+and bins). Four runs on rented RTX 5060 Ti ($4): r9a (r8 fine-tuned 10k, lr 3e-4), r9b (+ real
+tilt weight 3), r9d (+ real share 0.5), r9c (from scratch, 30k). Raw tilt on the references:
+3.97 / 3.71 / 4.05 / 3.77 degrees against r8's 6.43, bias +1-1.5 against +5.7: the high-views-low
+bias is mostly gone. None passes the ship rule: r9a and r9b each let one non-cup through, r9d
+two (dinner-plate-3, candle-jar-1; refused 22 of 29); r9c refuses 25 of 29 and reads the
+references best (tilt 4.4, IoU 88.3 against 85.1), but stops reading extra-cup-and-saucer-3.
+That photo is taken from about 40 degrees and r9c says 41.9, the others 11-25. At 41 degrees the
+fit misses the outline by 3.6 % (gate 2 %); it read before only at a wrong 8.6 degrees. Same for
+top-down-sun (about 55 degrees: 3.3 % there). **So for steep views the body fit is now the
+bottleneck, not the guess**: a better tilt model cannot ship until the fit matches a squat cup
+seen from 40-55 degrees within the gate. Look there first (perspective of a close camera, the
+inside of the rim in the silhouette), then ship r9c (or a cup-check-safe r9d). The trials are in
+`runs/reading-r9{a,b,c,d}`.
 
 **What is live:** the cut-out model **Koppsax-26** (`app/models/cutout`, run `v26-printed`,
 RepViT-M0.9, 5.3 MB float16), the reading model **Koppkik-8** (`app/models/reading`, run

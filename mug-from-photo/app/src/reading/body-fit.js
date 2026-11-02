@@ -70,8 +70,8 @@ export function drawOutline({ tilt, persp = 0, near = 0, baseY, heightPx, profil
 // than derived, because a narrow rim over a wide belly misleads any estimate from the
 // top rows. Coarse grid first, then refined around the best.
 //
-// With a hint (the learned reading's tilt, in radians), the coarse grid is skipped: only
-// tilts within ±hint.window degrees of it are searched, a polish rather than a search.
+// With a hint (the learned reading's tilt, in radians, and its window), the tilts near it are
+// tried finer and every tilt's error is weighed by how far it lies from the hint (PULL).
 //
 // shape.straight: the wall is held to a straight line (with a small rounding at the base).
 // shape.focal: the lens's focal length in pixels, when the photo says it (camera data): the
@@ -79,10 +79,16 @@ export function drawOutline({ tilt, persp = 0, near = 0, baseY, heightPx, profil
 // by φ sees the tilt steepen toward the base (persp ≈ closeness·cos φ) and the rim, nearer
 // the lens, magnified (nearScale). photo-reader.js tries these beside the free shape.
 const HINT_STEP = 2; // degrees between the tilts first tried inside a hint's window
+const FREE_STEP = 4, FREE_TOP = 52; // the free search's grid, also tried around a hint
+// How hard the hint pulls: a tilt one sd (half the window) from it must fit 1 + PULL times
+// better, in squared outline error, to win; two sd, 1 + 4·PULL. Tuned on the examples and the
+// hand-made references with reading-r8 (0.25: tilt off by 5.1°, 0.5: 4.9°, 1: 4.9° but
+// white-from-above held at 22° by a guess 25° low).
+const PULL = 0.5;
 const FRONT_TRUST = 1.3; // how much worse (squared outline error) the rim's front edge may make the fit
 export function fitBody(observed, trace = null, onProgress = () => {}, hint = null, shape = {}) {
   const straight = !!shape.straight, focal = shape.focal ?? 0;
-  const evaluate = (tilt, drop, perspGiven, obs = observed, steps = 8) => {
+  const evaluate = (tilt, drop, perspGiven, obs = observed, steps = 8, useFront = true) => {
     // shape.focal (the lens's focal length in pixels, from the photo's own data): closeness is
     // then no guess but the mug's height over it, worked out again as the height settles.
     let C = focal ? Math.min((obs.lowest - obs.top) / Math.max(Math.cos(tilt), 0.3) / focal, 1) : shape.closeness ?? 0;
@@ -112,7 +118,7 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
     // wall inside the rim, crosses the axis below the rim's centre. Tilt and rim row trade
     // height for width with hardly any change to the outline; this settles the trade. It moves
     // the search only: the gates read the outline's own error.
-    const f = obs.front && obs.front.contrast >= FRONT_CONTRAST ? obs.front : null;
+    const f = useFront && obs.front && obs.front.contrast >= FRONT_CONTRAST ? obs.front : null;
     const front = f ? FRONT_WEIGHT * (obs.top + (1 + drop) * rimR * sinRim - WALL * guess.heightPx * sinRim - f.row) ** 2 : 0;
     const error = outline + front;
     if (trace) trace.push([(tilt * 180) / Math.PI, drop, error, persp]);
@@ -121,31 +127,43 @@ export function fitBody(observed, trace = null, onProgress = () => {}, hint = nu
   // For a tilt, the best rim row (golden-section search over `drop`); then the best tilt,
   // on a coarse grid and refined the same way around the winner. (Cheaper searches, on a
   // thinned outline or with fewer correction steps, picked worse tilts on the gold set.)
-  const atTilt = (deg, persp, tolerance = 0.01) => golden((drop) => evaluate((deg * Math.PI) / 180, drop, persp), 0, 1.3, tolerance);
+  const atTilt = (deg, persp, tolerance = 0.01, useFront = true) => golden((drop) => evaluate((deg * Math.PI) / 180, drop, persp, observed, 8, useFront), 0, 1.3, tolerance);
   if (hint) {
-    // Every HINT_STEP degrees across the window first, then refined around the best: the error
-    // need not have one valley in a window this wide (a mug at eye level in a cluttered cupboard
-    // settled at 20° where 12° fits best, with the learned guess at 14°).
-    // (clamped: a hint above 68° would leave the window empty past the 60° the fit goes to)
+    // The learned tilt pulls rather than fences. On the outline alone, every tilt the free search
+    // tries is scored, and every HINT_STEP degrees across the window, each by its error times a
+    // penalty that grows with the distance from the hint in the hint's own spread (window = 2 sd):
+    // a wrong guess the outline clearly disagrees with is overruled (white-tall-wood, guessed
+    // 18.5° by reading-r8, fits 27.5° four times better), near ties go the guess's way.
+    // (clamped: a hint above 60° would pull past the 60° the fit goes to)
     const deg = Math.min(Math.max((hint.tilt * 180) / Math.PI, 0), 60), window = hint.window ?? 8;
+    const sd = window / 2, pull = hint.pull ?? PULL;
     const lo = Math.max(deg - window, 0), hi = Math.min(deg + window, 60);
-    let best = null, bestOutline = null;
-    for (let d = lo; d <= hi + 1e-9; d += HINT_STEP) {
-      const r = { ...atTilt(d), deg: d };
-      if (!best || r.error < best.error) best = r;
-      if (!bestOutline || r.outline < bestOutline.outline) bestOutline = r;
-    }
-    onProgress(0.6);
-    const refine = (from, key) => {
-      const r = golden((d) => { const t = atTilt(d); return { ...t, deg: d, error: t[key] }; }, Math.max(from.deg - HINT_STEP, lo), Math.min(from.deg + HINT_STEP, hi), hint.tolerance ?? 0.08);
-      return r[key] < from[key] ? r : from;
+    const penalty = (d) => (Number.isFinite(pull) ? 1 + pull * ((d - deg) / sd) ** 2 : 1);
+    const inWindow = [], tried = new Set();
+    for (let d = lo; d <= hi + 1e-9; d += HINT_STEP) { inWindow.push(d); tried.add(+d.toFixed(3)); }
+    if (Number.isFinite(pull)) for (let d = 0; d <= FREE_TOP; d += FREE_STEP) if (d < lo - FREE_STEP / 2 || d > hi + FREE_STEP / 2) tried.add(d);
+    // pull: Infinity holds the tilt to the window, as before the pull, with the rim row placed by the
+    // front edge in both searches; otherwise the outline's own search leaves the rim row free too,
+    // since an edge searched for around a wrong guess would pull it at every tilt.
+    const plain = (d) => { const t = atTilt(d, undefined, 0.01, !Number.isFinite(pull)); return { ...t, deg: d, score: t.outline * penalty(d) }; };
+    const edged = (d) => { const t = atTilt(d); return { ...t, deg: d, score: t.error * penalty(d) }; };
+    const search = (tilts, at, step, from, to) => {
+      let best = null;
+      for (const d of tilts) { const r = at(d); if (!best || r.score < best.score) best = r; }
+      const r = golden((d) => { const t = at(d); return { ...t, error: t.score }; }, Math.max(best.deg - step(best.deg), from), Math.min(best.deg + step(best.deg), to), hint.tolerance ?? 0.08);
+      return r.score < best.score ? r : best;
     };
-    // The rim's front edge only settles near-ties: where following it fits the outline clearly
-    // worse than the outline's own best, the edge found is not the rim's (a mug at eye level shows
-    // none, and a stripe or the background passed for it), and the outline decides.
-    let winner = refine(best, "error");
-    if (winner.outline > FRONT_TRUST * bestOutline.outline) winner = refine(bestOutline, "outline");
+    // Refined between the neighbours tried: HINT_STEP apart inside the window, FREE_STEP outside.
+    const outline = search([...tried].sort((a, b) => a - b), plain, (d) => (d >= lo && d <= hi ? HINT_STEP : FREE_STEP), 0, 60);
+    onProgress(0.6);
+    // The rim's front edge (found within the window: a logo or a coffee line makes edges too) only
+    // settles near-ties: where following it fits the outline clearly worse than the outline's own
+    // best, the edge found is not the rim's (a mug at eye level shows none, a stripe or the
+    // background passed for it, or the guess was wrong and the edge searched for in the wrong
+    // place), and the outline decides.
+    const front = observed.front && observed.front.contrast >= FRONT_CONTRAST ? search(inWindow, edged, () => HINT_STEP, lo, hi) : null;
     onProgress(1);
+    const winner = front && front.outline <= FRONT_TRUST * outline.outline ? front : outline;
     return { ...winner.guess, error: winner.outline };
   }
   let best = null;

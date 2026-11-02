@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="src/style.css">
 <link rel="stylesheet" href="shell/about.css">
 <script>document.documentElement.classList.add("js")</script>
-<script type="application/json" id="numbers" data-made="2026-11-01T23:00:52.784Z">{"model":{"run":"v26-printed","input":256,"parameters":2645787,"bytes":5291574,"backbone":"RepViT-M0.9","parts":3},"training":{"steps":460000,"batch":32,"learningRate":0.0002,"realPhotos":3488,"syntheticPhotos":7528,"syntheticShare":0.5,"realPasses":2110,"syntheticPasses":977.7,"seconds":38407,"device":"cuda","goldIou":0.9725,"runs":["printed-best","repvit-night","bb-repvit_m0_9","printed-last"],"averaged":2},"labels":{"commons":{"all":627,"accepted":269,"rejected":357},"lvis":{"all":237,"accepted":92,"rejected":145},"openverse":{"all":295,"accepted":66,"rejected":228}},"pool":{"real":4462,"synthetic":167905},"teachers":{"commons":{"all":627,"accepted":269},"openverse":{"all":295,"accepted":66},"lvis":{"all":237,"accepted":92},"mugdata":{"all":7513,"accepted":2729},"openimages":{"all":2016,"accepted":1302}},"readingRun":"reading-r8","readingBackbone":"RepViT-M0.9","reading":[{"run":"reading-r1","steps":null,"batch":null,"scenes":null,"init":null,"seconds":8401.864,"tilt":3.14,"profile":0.0946,"above":3,"aboveOf":3},{"run":"reading-r2","steps":12000,"batch":48,"scenes":5949,"init":null,"seconds":14469,"tilt":3.6,"profile":0.1672,"above":3,"aboveOf":3},{"run":"reading-r3","steps":8000,"batch":48,"scenes":9491,"init":null,"seconds":6526,"tilt":4.91,"profile":0.1014,"above":3,"aboveOf":3},{"run":"reading-r4","steps":4000,"batch":48,"scenes":9507,"init":"reading-r1","seconds":3178,"tilt":5.47,"profile":0.0889,"above":3,"aboveOf":3},{"run":"reading-r5","steps":4000,"batch":48,"scenes":9495,"init":"reading-r1","seconds":3134,"tilt":2.71,"profile":0.0713,"above":3,"aboveOf":3},{"run":"reading-r6","steps":30000,"batch":64,"scenes":19006,"init":"","seconds":3831,"tilt":1.71,"profile":0.1116,"above":3,"aboveOf":3},{"run":"reading-r6m","steps":30000,"batch":64,"scenes":19006,"init":"","seconds":1733,"tilt":4.13,"profile":0.0662,"above":3,"aboveOf":3},{"run":"reading-r7","steps":30000,"batch":64,"scenes":19006,"init":"","seconds":3919,"tilt":1.88,"profile":0.0614,"above":3,"aboveOf":3},{"run":"reading-r8","steps":30000,"batch":64,"scenes":18984,"init":"","seconds":3926,"tilt":2.38,"profile":0.0726,"above":3,"aboveOf":3}],"variants":[{"series":"app","label":"Appen idag: utskärningsmodellen, sedan passningen","read":24,"of":25,"iou":0.8656},{"series":"cutout:cutouts-v1-pipeline","label":"Utskärningsmodell v1-pipeline, sedan passningen","read":21,"of":25,"iou":0.7794},{"series":"cutout:cutouts-v2a-synth","label":"Utskärningsmodell v2a-synth, sedan passningen","read":21,"of":25,"iou":0.7838},{"series":"cutout:cutouts-v2b-reviewed","label":"Utskärningsmodell v2b-reviewed, sedan passningen","read":21,"of":25,"iou":0.7722},{"series":"cutout:cutouts-v4","label":"Utskärningsmodell v4, sedan passningen","read":16,"of":25,"iou":0.5945},{"series":"hint:reading-r1±8:cutout:cutouts-v1-pipeline","label":"Utskärning v1-pipeline, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":21,"of":25,"iou":0.7815},{"series":"fit-on-gold-cutout","label":"Passningen på facitmasken","read":24,"of":25,"iou":0.9132},{"series":"hint:reading-r1±8:fit-on-gold-cutout","label":"Facitmasken, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":24,"of":25,"iou":0.915},{"series":"reading:reading-r1:gold","label":"Facitmasken, läsmodellen reading-r1 ensam (ingen passning)","read":24,"of":25,"iou":0.7266},{"series":"full","label":"Utan modell: egna utskärningar efter färg och kanter","read":12,"of":25,"iou":0.4066}],"reviews":{"count":1460,"model":"DeepSeek v4.1 flash"},"steps":{"example":{"id":"white-tall-wood","label":"Hög vit mugg på mörkt trä","credit":"Henning Makholm (engelska Wikipedia)","license":"Allmän egendom","source":"https://commons.wikimedia.org/wiki/File:PlainMug.jpg"},"photo":{"original":[960,992],"read":[495,512]},"cutout":{"pixels":125238,"of":253440},"shape":{"tiltDeg":27.5,"profilePoints":16,"fitRms":0.0036},"handle":{"kind":"c","points":8},"model":{"triangles":37144,"sizeMm":{"x":80,"y":57.2,"z":72.3}}},"backbone":{"name":"RepViT-M0.9","weights":"dist_450e_in1k","licence":"apache-2.0","recipe":"https://github.com/THU-MIG/RepViT","original":{"parameters":5067056,"fileMB":22.233,"classes":1000,"input":224,"stages":4},"cutout":{"parameters":2646603,"encoderParameters":2601720,"decoderParameters":44883,"stagesKept":3,"input":256,"outputs":"one value per pixel each: mug, handle, opening"}},"tokens":{"since":"2026-10-26","requests":25631,"fresh":114299134,"reread":7202771429,"written":24719045,"thinking":12238769,"total":7341789608,"models":[{"id":"claude-opus-5-5","name":"Claude Opus 5.5","requests":22023,"fresh":98994586,"reread":6868723234,"written":18263556,"thinking":6805700,"total":6985981376},{"id":"claude-sonnet-5-5","name":"Claude Sonnet 5.5","requests":1476,"fresh":13239887,"reread":329942083,"written":1598629,"thinking":728867,"total":344780599},{"id":"deepseek-v4.1-flash","name":"DeepSeek v4.1 flash","requests":2128,"fresh":1919326,"reread":720128,"written":4816153,"thinking":4691824,"total":7455607},{"id":"gpt-6-luna","name":"gpt-6-luna","requests":4,"fresh":145335,"reread":3385984,"written":40707,"thinking":12378,"total":3572026}],"tasks":[{"name":"Granska masker","requests":1526,"total":6655715},{"name":"Sålla nya foton","requests":593,"total":759302},{"name":"Prov av uppkopplingen","requests":8,"total":36265},{"name":"Skriva sökfrågor","requests":1,"total":4325}]},"gold":{"photos":25,"wide":25,"rig":23,"meshes":5},"results":{"read":25,"of":25,"iou":0.9554,"ms":6451},"climb":[{"date":"2026-10-26","iou":0.8656,"label":"Första versionen"},{"date":"2026-10-27","iou":0.8668,"label":"Skymda rader räknas bort"},{"date":"2026-10-27","iou":0.9035,"label":"Hack i botten räknas bort"},{"date":"2026-10-27","iou":0.9353,"label":"Koppsax-5 ser förbi saker framför"},{"date":"2026-10-28","iou":0.9398,"label":"Axeln från handtagets hål"},{"date":"2026-10-28","iou":0.9424,"label":"Rundad botten i stället för fot"},{"date":"2026-10-28","iou":0.9429,"label":"Handtaget mäts längs hela sin längd"},{"date":"2026-10-28","iou":0.9436,"label":"Axeln som täcker minst bakgrund vinner"},{"date":"2026-10-29","iou":0.9468,"label":"Utskärningen i två steg"},{"date":"2026-10-31","iou":0.9506,"label":"Koppsax-26 på RepViT, med tryckta koppar"},{"date":"2026-11-01","iou":0.9554,"label":"Koppkik-8, och fri sökning när gissningen är fel"}],"wide":{"read":24,"of":25,"iou":0.8948},"rig":{"read":16,"of":16,"refused":3,"refusals":3},"sizes":{"code":{"raw":329305,"gz":120802},"model":{"raw":5305868,"gz":4984052},"reading":{"raw":5380242,"gz":5035960},"fonts":{"raw":38800,"gz":38844},"examples":{"raw":632950,"gz":633327},"scene":{"raw":112050,"gz":112126}}}</script>
+<script type="application/json" id="numbers" data-made="2026-11-02T04:01:44.482Z">{"model":{"run":"v26-printed","input":256,"parameters":2645787,"bytes":5291574,"backbone":"RepViT-M0.9","parts":3},"training":{"steps":460000,"batch":32,"learningRate":0.0002,"realPhotos":3488,"syntheticPhotos":7528,"syntheticShare":0.5,"realPasses":2110,"syntheticPasses":977.7,"seconds":38407,"device":"cuda","goldIou":0.9725,"runs":["printed-best","repvit-night","bb-repvit_m0_9","printed-last"],"averaged":2},"labels":{"commons":{"all":627,"accepted":269,"rejected":357},"lvis":{"all":237,"accepted":92,"rejected":145},"openverse":{"all":295,"accepted":66,"rejected":228}},"pool":{"real":4462,"synthetic":167905},"teachers":{"commons":{"all":627,"accepted":269},"openverse":{"all":295,"accepted":66},"lvis":{"all":237,"accepted":92},"mugdata":{"all":7513,"accepted":2729},"openimages":{"all":2016,"accepted":1302}},"readingRun":"reading-r8","readingBackbone":"RepViT-M0.9","reading":[{"run":"reading-r1","steps":null,"batch":null,"scenes":null,"init":null,"seconds":8401.864,"tilt":3.14,"profile":0.0946,"above":3,"aboveOf":3},{"run":"reading-r2","steps":12000,"batch":48,"scenes":5949,"init":null,"seconds":14469,"tilt":3.6,"profile":0.1672,"above":3,"aboveOf":3},{"run":"reading-r3","steps":8000,"batch":48,"scenes":9491,"init":null,"seconds":6526,"tilt":4.91,"profile":0.1014,"above":3,"aboveOf":3},{"run":"reading-r4","steps":4000,"batch":48,"scenes":9507,"init":"reading-r1","seconds":3178,"tilt":5.47,"profile":0.0889,"above":3,"aboveOf":3},{"run":"reading-r5","steps":4000,"batch":48,"scenes":9495,"init":"reading-r1","seconds":3134,"tilt":2.71,"profile":0.0713,"above":3,"aboveOf":3},{"run":"reading-r6","steps":30000,"batch":64,"scenes":19006,"init":"","seconds":3831,"tilt":1.71,"profile":0.1116,"above":3,"aboveOf":3},{"run":"reading-r6m","steps":30000,"batch":64,"scenes":19006,"init":"","seconds":1733,"tilt":4.13,"profile":0.0662,"above":3,"aboveOf":3},{"run":"reading-r7","steps":30000,"batch":64,"scenes":19006,"init":"","seconds":3919,"tilt":1.88,"profile":0.0614,"above":3,"aboveOf":3},{"run":"reading-r8","steps":30000,"batch":64,"scenes":18984,"init":"","seconds":3926,"tilt":2.38,"profile":0.0726,"above":3,"aboveOf":3}],"variants":[{"series":"app","label":"Appen idag: utskärningsmodellen, sedan passningen","read":24,"of":25,"iou":0.8656},{"series":"cutout:cutouts-v1-pipeline","label":"Utskärningsmodell v1-pipeline, sedan passningen","read":21,"of":25,"iou":0.7794},{"series":"cutout:cutouts-v2a-synth","label":"Utskärningsmodell v2a-synth, sedan passningen","read":21,"of":25,"iou":0.7838},{"series":"cutout:cutouts-v2b-reviewed","label":"Utskärningsmodell v2b-reviewed, sedan passningen","read":21,"of":25,"iou":0.7722},{"series":"cutout:cutouts-v4","label":"Utskärningsmodell v4, sedan passningen","read":16,"of":25,"iou":0.5945},{"series":"hint:reading-r1±8:cutout:cutouts-v1-pipeline","label":"Utskärning v1-pipeline, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":21,"of":25,"iou":0.7815},{"series":"fit-on-gold-cutout","label":"Passningen på facitmasken","read":24,"of":25,"iou":0.9132},{"series":"hint:reading-r1±8:fit-on-gold-cutout","label":"Facitmasken, läsmodellen reading-r1 gissar vinkeln, passningen putsar (±8°)","read":24,"of":25,"iou":0.915},{"series":"reading:reading-r1:gold","label":"Facitmasken, läsmodellen reading-r1 ensam (ingen passning)","read":24,"of":25,"iou":0.7266},{"series":"full","label":"Utan modell: egna utskärningar efter färg och kanter","read":12,"of":25,"iou":0.4066}],"reviews":{"count":1460,"model":"DeepSeek v4.1 flash"},"steps":{"example":{"id":"white-tall-wood","label":"Hög vit mugg på mörkt trä","credit":"Henning Makholm (engelska Wikipedia)","license":"Allmän egendom","source":"https://commons.wikimedia.org/wiki/File:PlainMug.jpg"},"photo":{"original":[960,992],"read":[495,512]},"cutout":{"pixels":125238,"of":253440},"shape":{"tiltDeg":27.5,"profilePoints":16,"fitRms":0.0036},"handle":{"kind":"c","points":8},"model":{"triangles":37144,"sizeMm":{"x":80,"y":57.2,"z":72.3}}},"backbone":{"name":"RepViT-M0.9","weights":"dist_450e_in1k","licence":"apache-2.0","recipe":"https://github.com/THU-MIG/RepViT","original":{"parameters":5067056,"fileMB":22.233,"classes":1000,"input":224,"stages":4},"cutout":{"parameters":2646603,"encoderParameters":2601720,"decoderParameters":44883,"stagesKept":3,"input":256,"outputs":"one value per pixel each: mug, handle, opening"}},"tokens":{"since":"2026-10-26","requests":27806,"fresh":119736724,"reread":7536237664,"written":26241355,"thinking":12827732,"total":7682215743,"models":[{"id":"claude-opus-5-5","name":"Claude Opus 5.5","requests":24198,"fresh":104432176,"reread":7202189469,"written":19785866,"thinking":7394663,"total":7326407511},{"id":"claude-sonnet-5-5","name":"Claude Sonnet 5.5","requests":1476,"fresh":13239887,"reread":329942083,"written":1598629,"thinking":728867,"total":344780599},{"id":"deepseek-v4.1-flash","name":"DeepSeek v4.1 flash","requests":2128,"fresh":1919326,"reread":720128,"written":4816153,"thinking":4691824,"total":7455607},{"id":"gpt-6-luna","name":"gpt-6-luna","requests":4,"fresh":145335,"reread":3385984,"written":40707,"thinking":12378,"total":3572026}],"tasks":[{"name":"Granska masker","requests":1526,"total":6655715},{"name":"Sålla nya foton","requests":593,"total":759302},{"name":"Prov av uppkopplingen","requests":8,"total":36265},{"name":"Skriva sökfrågor","requests":1,"total":4325}]},"gold":{"photos":25,"wide":25,"rig":23,"meshes":5},"results":{"read":25,"of":25,"iou":0.9571,"ms":2282},"climb":[{"date":"2026-10-26","iou":0.8656,"label":"Första versionen"},{"date":"2026-10-27","iou":0.8668,"label":"Skymda rader räknas bort"},{"date":"2026-10-27","iou":0.9035,"label":"Hack i botten räknas bort"},{"date":"2026-10-27","iou":0.9353,"label":"Koppsax-5 ser förbi saker framför"},{"date":"2026-10-28","iou":0.9398,"label":"Axeln från handtagets hål"},{"date":"2026-10-28","iou":0.9424,"label":"Rundad botten i stället för fot"},{"date":"2026-10-28","iou":0.9429,"label":"Handtaget mäts längs hela sin längd"},{"date":"2026-10-28","iou":0.9436,"label":"Axeln som täcker minst bakgrund vinner"},{"date":"2026-10-29","iou":0.9468,"label":"Utskärningen i två steg"},{"date":"2026-10-31","iou":0.9506,"label":"Koppsax-26 på RepViT, med tryckta koppar"},{"date":"2026-11-01","iou":0.9554,"label":"Koppkik-8, och fri sökning när gissningen är fel"},{"date":"2026-11-02","iou":0.9571,"label":"Gissad vinkel drar i passningen i stället för att stänga in den"}],"wide":{"read":24,"of":25,"iou":0.8934},"rig":{"read":16,"of":16,"refused":3,"refusals":3},"sizes":{"code":{"raw":330317,"gz":121227},"model":{"raw":5305868,"gz":4984052},"reading":{"raw":5380242,"gz":5035960},"fonts":{"raw":38800,"gz":38844},"examples":{"raw":632950,"gz":633327},"scene":{"raw":112050,"gz":112126}}}</script>
 </head>
 <body class="about">
 <!--shell:top hur-funkar-det-->
@@ -311,7 +311,7 @@
 7
 8
 9</span></span> kB</span></span></b><span>Koppsax-26, utskärningsmodellen</span></div>
-      <div class="stat"><b><span class="odo"><span class="sr">95,5 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
+      <div class="stat"><b><span class="odo"><span class="sr">95,7 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -349,7 +349,7 @@
 6
 7
 8
-9</span></span>,<span class="dg" style="--i:15;--k:2"><span class="ph">5</span><span class="st">0
+9</span></span>,<span class="dg" style="--i:17;--k:2"><span class="ph">7</span><span class="st">0
 1
 2
 3
@@ -390,7 +390,7 @@
         <tr><th scope="row">Bild in</th><td>224 × 224</td><td>256 × 256</td></tr>
         <tr><th scope="row">Lager</th><td>4 steg och en klassificerare</td><td>de 3 första stegen och en egen avkodare (44 883 parametrar)</td></tr>
       </table></details></div></li>
-      <li class="step reveal"><figure class="shot"><img src="about/3-shape.webp" alt="Den passade konturen, kanten och botten som ellipser, axeln och de 16 profilpunkterna över fotot" width="495" height="512" decoding="async"></figure><div><h3><span class="no">3</span>Formen</h3><p class="sum">Koppkik gissar vinkeln. Sedan ritas en kopp, jämförs med fotots kontur och rättas tills de stämmer.</p><p class="fact">Kameran lutar 27,5°. Den passade koppens kontur ligger i snitt 0,4 % av höjden från fotots.</p><div class="chips"><span>analys genom syntes</span><span>16 profilpunkter</span><span>kantens framsida</span><span>passningar sida vid sida</span></div><details><summary>Så går det till</summary><p>Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten. En tränad läsmodell (RepViT-M0.9, på grafikkortet) gissar först kamerans vinkel i ett svep, både som ett tal och som en fördelning över vinklar i steg om 5°: ju säkrare den är, desto snävare putsar passningen runt gissningen. Den känner igen foton tagna uppifrån och säger om det alls är en kopp, så att en vas eller en burk inte blir en mugg. Passar koppen bara hyggligt nära gissningen prövas också en fri sökning över alla vinklar, och den vinner om den förklarar konturen klart bättre: då var gissningen fel. Passningen prövar både en fri form och en rak vägg sedd genom en kamera nära koppen, där kanten ser större ut än botten. De körs sida vid sida, och den raka väggen vinner när den förklarar konturen nästan lika bra. Konturen ensam skiljer dåligt en hög kopp sedd rakt från sidan från en låg sedd lite uppifrån, så läsaren letar också upp kantens framsida inne i konturen, där läppen går framför insidan, och passningen dras mot den. Har fotot kamerans egna uppgifter används de: brännvidden (som nästan alla telefoner sparar) ger hur nära kameran var, så perspektivet mäts i stället för att gissas, och från en iPhone ger telefonens lutning vinkeln. På koppar uppmätta med måttband minskade det felet i hur koppen smalnar mot botten till en tredjedel. Koppens mittaxel läses på två sätt, från raderna nära kanten och botten och från hålet genom handtaget, och den läsning vars kopp inte täcker bakgrund vinner.</p></details></div></li>
+      <li class="step reveal"><figure class="shot"><img src="about/3-shape.webp" alt="Den passade konturen, kanten och botten som ellipser, axeln och de 16 profilpunkterna över fotot" width="495" height="512" decoding="async"></figure><div><h3><span class="no">3</span>Formen</h3><p class="sum">Koppkik gissar vinkeln. Sedan ritas en kopp, jämförs med fotots kontur och rättas tills de stämmer.</p><p class="fact">Kameran lutar 27,5°. Den passade koppens kontur ligger i snitt 0,4 % av höjden från fotots.</p><div class="chips"><span>analys genom syntes</span><span>16 profilpunkter</span><span>kantens framsida</span><span>passningar sida vid sida</span></div><details><summary>Så går det till</summary><p>Formen läses genom att rita: en gissad profil och kameravinkel ger en kontur, som jämförs med fotots och rättas tills de stämmer (analys genom syntes). Profilen är 16 radier från botten till kanten. En tränad läsmodell (RepViT-M0.9, på grafikkortet) gissar först kamerans vinkel i ett svep, både som ett tal och som en fördelning över vinklar i steg om 5°: ju säkrare den är, desto hårdare drar gissningen i passningen. Den känner igen foton tagna uppifrån och säger om det alls är en kopp, så att en vas eller en burk inte blir en mugg. Passningen prövar alla vinklar, men en vinkel långt från gissningen måste förklara konturen klart bättre för att vinna: då var gissningen fel. Hittar den ingen kopp så prövas vinklarna nära gissningen en gång till, som förut. Passningen prövar både en fri form och en rak vägg sedd genom en kamera nära koppen, där kanten ser större ut än botten. De körs sida vid sida, och den raka väggen vinner när den förklarar konturen nästan lika bra. Konturen ensam skiljer dåligt en hög kopp sedd rakt från sidan från en låg sedd lite uppifrån, så läsaren letar också upp kantens framsida inne i konturen, där läppen går framför insidan, och den avgör när vinklar nära gissningen förklarar konturen nästan lika bra. Har fotot kamerans egna uppgifter används de: brännvidden (som nästan alla telefoner sparar) ger hur nära kameran var, så perspektivet mäts i stället för att gissas, och från en iPhone ger telefonens lutning vinkeln. På koppar uppmätta med måttband minskade det felet i hur koppen smalnar mot botten till en tredjedel. Koppens mittaxel läses på två sätt, från raderna nära kanten och botten och från hålet genom handtaget, och den läsning vars kopp inte täcker bakgrund vinner.</p></details></div></li>
       <li class="step reveal"><figure class="shot"><img src="about/4-handle.webp" alt="Handtagets pixlar och kurvan som passats till dem" width="495" height="512" decoding="async"></figure><div><h3><span class="no">4</span>Handtaget</h3><p class="sum">Handtaget passas som en jämn kurva med tjocklek mot pixlarna bredvid kroppen.</p><p class="fact">Ett handtag format som C-format, beskrivet med 8 punkter.</p><div class="chips"><span>parametrisk kurva</span></div><details><summary>Så går det till</summary><p>Det som sticker ut utanför den passade kroppen på handtagssidan är handtaget. En kurva med fästen upptill och nedtill, utsträckning, form, lutning och tjocklek passas mot de pixlarna, så att också tunna och vikta handtag blir hela. Sedan mäts handtagets tjocklek längs hela dess längd, tvärs över kurvan, så att röret blir tjockare där det möter koppen och smalare ute i bågen, som riktiga handtag. Sett lite uppifrån visar fotot också handtagets ovansida, och det räknas bort med kamerans vinkel.</p></details></div></li>
       <li class="step reveal"><figure class="shot"><img src="about/5-model.webp" alt="Den byggda 3D-koppen utan glasyr och tryck, sedd från fotots vinkel" width="520" height="520" decoding="async"></figure><div><h3><span class="no">5</span>3D-modellen</h3><p class="sum">Tvärsnittet svarvas runt axeln och handtaget sveps som ett rör, på några hundradels sekunder.</p><p class="fact">37 144 trianglar, 80 × 57 × 72 mm.</p><div class="chips"><span>svarvad yta</span><span>GLB, 3MF, STL</span></div><details><summary>Så går det till</summary><p>Kroppens tvärsnitt svarvas runt axeln och handtaget sveps som ett rör längs sin kurva, direkt till det som ritas. Skuggningen räknas en gång längs profilen (kroppen är rund) och delas runt om. Handtagets ändar lämnar väggen rakt ut och sjunker in till mitten av godset, så att röret aldrig sticker in i koppen. Den går att ladda ner som GLB att titta på, eller som 3MF eller STL för 3D-utskrift: då förenas kropp och handtag till en enda tät kropp (manifold, som laddas först när den behövs).</p></details></div></li>
       <li class="step reveal"><figure class="shot"><img src="about/6-view.webp" alt="Den färdiga koppen i appen, med glasyr, skugga och fotots tryck" width="520" height="520" decoding="async"></figure><div><h3><span class="no">6</span>Visningen</h3><p class="sum">Koppen ritas med egna WebGL-program: en lugn, matt yta där fotots tryck får synas som på fotot.</p><div class="chips"><span>WebGL 2</span><span>egna shaders</span><span>espressomaskin i kod</span><span>skuggkarta</span></div><details><summary>Så går det till</summary><p>Muggen ritas med WebGL direkt. Ljuset kommer snett bakifrån betraktaren och följer med när du vrider, så att sidan du tittar på visar trycket och färgerna ungefär som på fotot; formen syns bara som en mjuk skuggning mot kanterna. Glasyren speglar rummet svagt, mest där väggen ses snett, så att trycket syns som på fotot. Trycket läggs på genom samma kamera som tog fotot. Först fylls allt runt koppen i fotot med koppens egna färger, så att bordet och väggen aldrig hamnar på glasyren. Baksidan får samma tryck vänt ett halvt varv, som på en kopp med tryck på båda sidor, så att text läses rätt. Mot sidorna, där fotot ser väggen snett, går trycket mjukt över i sin egen kantfärg, så att ränder och bakgrund fortsätter runt koppen. Insidan är lite mörkare mot botten och får kantens mjuka skugga. Skuggningen bakas in med strålar mot koppens exakta form, även där handtaget möter kroppen, och en mjuk skugga faller på bordet. Koppen står på droppbrickans galler under en espressomaskin, som byggs i koden av enkla former: krom och borstat stål, en grupp med spak, en portafilter med trähandtag, ångrör, vattenrör, en tryckmätare och små koppar på kopphyllan. Maskinen följer koppens höjd: pipen hamnar alltid strax över kanten, så en hög mugg lyfter gruppen och toppen i stället för att krocka med dem. När du drar i sidled vrids koppen på brickan; maskinen, lampan och rummet står still. Vill du se den från ett annat håll drar du i den genomskinliga spaken till höger, så flyttar kameran runt maskinen och upp eller ner. En ny kopp kommer alltid tom. Bakom står en restaurang en kväll, ett riktigt fotograferat panorama suddat som av ett objektiv med full bländare, så att lamporna blir runda ljusfläckar som speglas i kromen, och disken går ur fokus längre bort. En varm lampa snett framifrån lyser upp koppen, och koppens skugga, med handtaget, faller på gallret. Rummet och disken är tillsammans 109 kB och hämtas medan sidan startar; maskinen kostar ingenting att ladda, den byggs på plats. Koppen visas tom. Trycker du på kaffeknappen rinner nybryggt kaffe ur maskinens två pipar ner i koppen, med lite crema mot kanten, och en tunn ånga stiger över det. Kameran står lågt, som när man fotograferar en produkt. Koppens egen yta mörknar varsamt där den vänder sig bort, så att trycket vid sidorna, där fotot ser väggen snett, träder tillbaka. Inget 3D-bibliotek, så sidan är liten och snabb.</p></details></div></li>
@@ -2003,7 +2003,7 @@
 
   <section class="part p3">
     <header class="chapter c3 reveal" id="hur-bra"><span class="big">3</span><div><p class="kicker">Del 3 av 3</p><h2>Hur bra den är</h2><p>Hur stor del av koppens kontur som hamnar rätt, och hur det har gått uppåt.</p></div></header>
-    <div class="score reveal"><b><span class="odo"><span class="sr">95,5 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
+    <div class="score reveal"><b><span class="odo"><span class="sr">95,7 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -2041,7 +2041,7 @@
 6
 7
 8
-9</span></span>,<span class="dg" style="--i:15;--k:2"><span class="ph">5</span><span class="st">0
+9</span></span>,<span class="dg" style="--i:17;--k:2"><span class="ph">7</span><span class="st">0
 1
 2
 3
@@ -2061,8 +2061,8 @@
 7
 8
 9</span></span> %</span></span></b><span>av koppens kontur hamnar rätt på våra testfoton, och 25 av 25 blir en kopp. På foton där formen är uppmätt blir 16 av 16 en kopp.</span></div>
-    <p class="note reveal">På ett svårare testset, 25 koppar av sorter de vanliga testfotona saknar (på fat, i glas, med ovanliga former och handtag, uppifrån, i handen), hamnar 89,5 % rätt och 24 av 25 blir en kopp. Kopparna på fat är svårast: fatet följer ofta med i utskärningen.</p>
-    <div class="climb reveal" role="img" aria-label="Första versionen: 86,6 %, Skymda rader räknas bort: 86,7 %, Hack i botten räknas bort: 90,4 %, Koppsax-5 ser förbi saker framför: 93,5 %, Axeln från handtagets hål: 94,0 %, Rundad botten i stället för fot: 94,2 %, Handtaget mäts längs hela sin längd: 94,3 %, Axeln som täcker minst bakgrund vinner: 94,4 %, Utskärningen i två steg: 94,7 %, Koppsax-26 på RepViT, med tryckta koppar: 95,1 %, Koppkik-8, och fri sökning när gissningen är fel: 95,5 %">
+    <p class="note reveal">På ett svårare testset, 25 koppar av sorter de vanliga testfotona saknar (på fat, i glas, med ovanliga former och handtag, uppifrån, i handen), hamnar 89,3 % rätt och 24 av 25 blir en kopp. Kopparna på fat är svårast: fatet följer ofta med i utskärningen.</p>
+    <div class="climb reveal" role="img" aria-label="Första versionen: 86,6 %, Skymda rader räknas bort: 86,7 %, Hack i botten räknas bort: 90,4 %, Koppsax-5 ser förbi saker framför: 93,5 %, Axeln från handtagets hål: 94,0 %, Rundad botten i stället för fot: 94,2 %, Handtaget mäts längs hela sin längd: 94,3 %, Axeln som täcker minst bakgrund vinner: 94,4 %, Utskärningen i två steg: 94,7 %, Koppsax-26 på RepViT, med tryckta koppar: 95,1 %, Koppkik-8, och fri sökning när gissningen är fel: 95,5 %, Gissad vinkel drar i passningen i stället för att stänga in den: 95,7 %">
       <div class="col"><span class="v"><span class="odo"><span class="sr">86,6 %</span><span aria-hidden="true"><span class="dg" style="--i:18;--k:0"><span class="ph">8</span><span class="st">0
 1
 2
@@ -2120,7 +2120,7 @@
 6
 7
 8
-9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:30.8%"></span></span><span class="t">Första versionen<small>26 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">86,7 %</span><span aria-hidden="true"><span class="dg" style="--i:18;--k:0"><span class="ph">8</span><span class="st">0
+9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:30.4%"></span></span><span class="t">Första versionen<small>26 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">86,7 %</span><span aria-hidden="true"><span class="dg" style="--i:18;--k:0"><span class="ph">8</span><span class="st">0
 1
 2
 3
@@ -2177,7 +2177,7 @@
 6
 7
 8
-9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:31.7%"></span></span><span class="t">Skymda rader räknas bort<small>27 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">90,4 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
+9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:31.3%"></span></span><span class="t">Skymda rader räknas bort<small>27 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">90,4 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -2234,7 +2234,7 @@
 6
 7
 8
-9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:60.0%"></span></span><span class="t">Hack i botten räknas bort<small>27 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">93,5 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
+9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:59.2%"></span></span><span class="t">Hack i botten räknas bort<small>27 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">93,5 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -2291,7 +2291,7 @@
 6
 7
 8
-9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:84.5%"></span></span><span class="t">Koppsax-5 ser förbi saker framför<small>27 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">94,0 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
+9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:83.4%"></span></span><span class="t">Koppsax-5 ser förbi saker framför<small>27 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">94,0 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -2348,7 +2348,7 @@
 6
 7
 8
-9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:88.0%"></span></span><span class="t">Axeln från handtagets hål<small>28 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">94,2 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
+9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:86.8%"></span></span><span class="t">Axeln från handtagets hål<small>28 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">94,2 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -2405,7 +2405,7 @@
 6
 7
 8
-9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:90.0%"></span></span><span class="t">Rundad botten i stället för fot<small>28 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">94,3 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
+9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:88.8%"></span></span><span class="t">Rundad botten i stället för fot<small>28 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">94,3 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -2462,7 +2462,7 @@
 6
 7
 8
-9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:90.4%"></span></span><span class="t">Handtaget mäts längs hela sin längd<small>28 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">94,4 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
+9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:89.2%"></span></span><span class="t">Handtaget mäts längs hela sin längd<small>28 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">94,4 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -2519,7 +2519,7 @@
 6
 7
 8
-9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:90.9%"></span></span><span class="t">Axeln som täcker minst bakgrund vinner<small>28 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">94,7 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
+9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:89.7%"></span></span><span class="t">Axeln som täcker minst bakgrund vinner<small>28 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">94,7 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -2576,7 +2576,7 @@
 6
 7
 8
-9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:93.4%"></span></span><span class="t">Utskärningen i två steg<small>29 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">95,1 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
+9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:92.2%"></span></span><span class="t">Utskärningen i två steg<small>29 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">95,1 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -2633,7 +2633,7 @@
 6
 7
 8
-9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:96.3%"></span></span><span class="t">Koppsax-26 på RepViT, med tryckta koppar<small>31 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">95,5 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
+9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:95.1%"></span></span><span class="t">Koppsax-26 på RepViT, med tryckta koppar<small>31 okt.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">95,5 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
 1
 2
 3
@@ -2690,7 +2690,64 @@
 6
 7
 8
-9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:100.0%"></span></span><span class="t">Koppkik-8, och fri sökning när gissningen är fel<small>1 nov.</small></span></div>
+9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:98.7%"></span></span><span class="t">Koppkik-8, och fri sökning när gissningen är fel<small>1 nov.</small></span></div><div class="col"><span class="v"><span class="odo"><span class="sr">95,7 %</span><span aria-hidden="true"><span class="dg" style="--i:19;--k:0"><span class="ph">9</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span><span class="dg" style="--i:15;--k:1"><span class="ph">5</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span>,<span class="dg" style="--i:17;--k:2"><span class="ph">7</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span> %</span></span></span><span class="track"><span class="fill" style="height:100.0%"></span></span><span class="t">Gissad vinkel drar i passningen i stället för att stänga in den<small>2 nov.</small></span></div>
     </div>
     <details class="more"><summary>Hur mäter vi?</summary>
     <p>Vi har 25 riktiga testfoton där koppens kontur är ritad och kontrollerad för hand, 25 svårare som mäts för sig, och 23 foton från en kalibrerad rigg där koppens form och kamerans vinkel är exakt uppmätta (5 3D-skannade muggar). Procenten är överlappet mellan konturen appen ritar och den kontrollerade (IoU): hur mycket som är rätt av allt som någon av dem säger är kopp. En ny modell eller ett nytt sätt tas bara in om siffrorna blir bättre.</p>
@@ -3268,7 +3325,7 @@
 9</span></span> %</span></span></b></div></div>
     </details>
     <h3>Vad som laddas</h3>
-    <div class="stack reveal" role="img" aria-label="Koppkik: 5 035 960, Koppsax: 4 984 052, kod: 120 802, typsnitt: 38 844"><div class="segments"><span class="seg s0" style="width:49.47%"></span><span class="seg s1" style="width:48.96%"></span><span class="seg s2" style="width:1.19%"></span><span class="seg s3" style="width:0.38%"></span></div><ul class="legend"><li><i class="s0"></i><b><span class="odo"><span class="sr">4 918 kB</span><span aria-hidden="true"><span class="dg" style="--i:14;--k:0"><span class="ph">4</span><span class="st">0
+    <div class="stack reveal" role="img" aria-label="Koppkik: 5 035 960, Koppsax: 4 984 052, kod: 121 227, typsnitt: 38 844"><div class="segments"><span class="seg s0" style="width:49.47%"></span><span class="seg s1" style="width:48.96%"></span><span class="seg s2" style="width:1.19%"></span><span class="seg s3" style="width:0.38%"></span></div><ul class="legend"><li><i class="s0"></i><b><span class="odo"><span class="sr">4 918 kB</span><span aria-hidden="true"><span class="dg" style="--i:14;--k:0"><span class="ph">4</span><span class="st">0
 1
 2
 3
@@ -3518,9 +3575,9 @@
 9</span></span> kB</span></span></b> typsnitt</li></ul></div>
     <p class="note">Komprimerat, 9 941 kB allt som behövs för att göra en kopp. Exempelfotona (618 kB) laddas bara när du klickar på dem, och rummet och bordet i 3D-vyn (109 kB) först när sidan har startat.</p>
     <h3 id="tokens">Vad det har kostat i tokens</h3>
-    <p>Varje anrop till en språkmodell bokförs med exakt de siffror leverantören skickade tillbaka, i en hashkedjad liggare som bara kan växa. Inget är uppskattat. Från 26 oktober 2026 till 2 november 2026 kl. 00:00:</p>
+    <p>Varje anrop till en språkmodell bokförs med exakt de siffror leverantören skickade tillbaka, i en hashkedjad liggare som bara kan växa. Inget är uppskattat. Från 26 oktober 2026 till 2 november 2026 kl. 05:01:</p>
     <div class="stats">
-      <div class="stat"><b><span class="odo"><span class="sr">7 341,8 milj.</span><span aria-hidden="true"><span class="dg" style="--i:17;--k:0"><span class="ph">7</span><span class="st">0
+      <div class="stat"><b><span class="odo"><span class="sr">7 682,2 milj.</span><span aria-hidden="true"><span class="dg" style="--i:17;--k:0"><span class="ph">7</span><span class="st">0
 1
 2
 3
@@ -3539,200 +3596,7 @@
 6
 7
 8
-9</span></span> <span class="dg" style="--i:13;--k:1"><span class="ph">3</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span><span class="dg" style="--i:14;--k:2"><span class="ph">4</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span><span class="dg" style="--i:11;--k:3"><span class="ph">1</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span>,<span class="dg" style="--i:18;--k:4"><span class="ph">8</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span> milj.</span></span></b><span>tokens totalt</span></div>
-      <div class="stat"><b><span class="odo"><span class="sr">25 631</span><span aria-hidden="true"><span class="dg" style="--i:12;--k:0"><span class="ph">2</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span><span class="dg" style="--i:15;--k:1"><span class="ph">5</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span> <span class="dg" style="--i:16;--k:2"><span class="ph">6</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span><span class="dg" style="--i:13;--k:3"><span class="ph">3</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span><span class="dg" style="--i:11;--k:4"><span class="ph">1</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span></span></span></b><span>anrop</span></div>
-    </div>
-    <div class="bars"><div class="bar reveal"><span class="label">Claude Opus 5.5<small>Skrev appen, träningen och den här sidan, 22 023 anrop</small></span><span class="track"><span class="fill" style="width:100.0%"></span></span><b><span class="odo"><span class="sr">6 986,0 milj.</span><span aria-hidden="true"><span class="dg" style="--i:16;--k:0"><span class="ph">6</span><span class="st">0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9</span></span> <span class="dg" style="--i:19;--k:1"><span class="ph">9</span><span class="st">0
+9</span></span> <span class="dg" style="--i:16;--k:1"><span class="ph">6</span><span class="st">0
 1
 2
 3
@@ -3770,6 +3634,199 @@
 6
 7
 8
+9</span></span><span class="dg" style="--i:12;--k:3"><span class="ph">2</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span>,<span class="dg" style="--i:12;--k:4"><span class="ph">2</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span> milj.</span></span></b><span>tokens totalt</span></div>
+      <div class="stat"><b><span class="odo"><span class="sr">27 806</span><span aria-hidden="true"><span class="dg" style="--i:12;--k:0"><span class="ph">2</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span><span class="dg" style="--i:17;--k:1"><span class="ph">7</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span> <span class="dg" style="--i:18;--k:2"><span class="ph">8</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span><span class="dg" style="--i:10;--k:3"><span class="ph">0</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span><span class="dg" style="--i:16;--k:4"><span class="ph">6</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span></span></span></b><span>anrop</span></div>
+    </div>
+    <div class="bars"><div class="bar reveal"><span class="label">Claude Opus 5.5<small>Skrev appen, träningen och den här sidan, 24 198 anrop</small></span><span class="track"><span class="fill" style="width:100.0%"></span></span><b><span class="odo"><span class="sr">7 326,4 milj.</span><span aria-hidden="true"><span class="dg" style="--i:17;--k:0"><span class="ph">7</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span> <span class="dg" style="--i:13;--k:1"><span class="ph">3</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span><span class="dg" style="--i:12;--k:2"><span class="ph">2</span><span class="st">0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
 9</span></span><span class="dg" style="--i:16;--k:3"><span class="ph">6</span><span class="st">0
 1
 2
@@ -3789,7 +3846,7 @@
 6
 7
 8
-9</span></span>,<span class="dg" style="--i:10;--k:4"><span class="ph">0</span><span class="st">0
+9</span></span>,<span class="dg" style="--i:14;--k:4"><span class="ph">4</span><span class="st">0
 1
 2
 3
@@ -3808,7 +3865,7 @@
 6
 7
 8
-9</span></span> milj.</span></span></b></div><div class="bar reveal"><span class="label">Claude Sonnet 5.5<small>1 476 anrop</small></span><span class="track"><span class="fill" style="width:4.9%"></span></span><b><span class="odo"><span class="sr">344,8 milj.</span><span aria-hidden="true"><span class="dg" style="--i:13;--k:0"><span class="ph">3</span><span class="st">0
+9</span></span> milj.</span></span></b></div><div class="bar reveal"><span class="label">Claude Sonnet 5.5<small>1 476 anrop</small></span><span class="track"><span class="fill" style="width:4.7%"></span></span><b><span class="odo"><span class="sr">344,8 milj.</span><span aria-hidden="true"><span class="dg" style="--i:13;--k:0"><span class="ph">3</span><span class="st">0
 1
 2
 3
@@ -3922,7 +3979,7 @@
 6
 7
 8
-9</span></span> milj.</span></span></b></div><div class="bar reveal"><span class="label">gpt-6-luna<small>4 anrop</small></span><span class="track"><span class="fill" style="width:0.1%"></span></span><b><span class="odo"><span class="sr">3,6 milj.</span><span aria-hidden="true"><span class="dg" style="--i:13;--k:0"><span class="ph">3</span><span class="st">0
+9</span></span> milj.</span></span></b></div><div class="bar reveal"><span class="label">gpt-6-luna<small>4 anrop</small></span><span class="track"><span class="fill" style="width:0.0%"></span></span><b><span class="odo"><span class="sr">3,6 milj.</span><span aria-hidden="true"><span class="dg" style="--i:13;--k:0"><span class="ph">3</span><span class="st">0
 1
 2
 3
@@ -3965,10 +4022,10 @@
     <p>Nästan allt Claude Opus 5.5 läser är samtalet hittills: varje anrop läser om det från en cache, vilket är snabbare och billigare än att läsa det på nytt. Det som faktiskt skrevs är en liten del.</p>
     <table>
       <tr><th scope="col">Slag</th><th scope="col">Tokens</th></tr>
-      <tr><th scope="row">Nytt in (frågor, filer, svar från verktyg)</th><td>99,0 milj.</td></tr>
-      <tr><th scope="row">Återläst ur cachen</th><td>6 868,7 milj.</td></tr>
-      <tr><th scope="row">Skrivet (kod, text, verktygsanrop)</th><td>18,3 milj.</td></tr>
-      <tr><th scope="row">– varav tänkande</th><td>6,8 milj.</td></tr>
+      <tr><th scope="row">Nytt in (frågor, filer, svar från verktyg)</th><td>104,4 milj.</td></tr>
+      <tr><th scope="row">Återläst ur cachen</th><td>7 202,2 milj.</td></tr>
+      <tr><th scope="row">Skrivet (kod, text, verktygsanrop)</th><td>19,8 milj.</td></tr>
+      <tr><th scope="row">– varav tänkande</th><td>7,4 milj.</td></tr>
     </table>
     <p>Nästan allt Claude Sonnet 5.5 läser är samtalet hittills: varje anrop läser om det från en cache, vilket är snabbare och billigare än att läsa det på nytt. Det som faktiskt skrevs är en liten del.</p>
     <table>
