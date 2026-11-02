@@ -101,8 +101,8 @@ without k3):
   Razer's front-left corner: the map's peak is right, but holds 23 % of the mass; the mean sits near the
   back-left). All 9 collapses have a corner more than 0.1 of the photo from its peak (r6-m11: 7 boards over
   0.15, r3: 3). Different, rarer: a confident wrong corner (r6-m11 puts the MacBook's front-right on the lid's
-  top corner, 97 % of the mass), which needs laptops in training. A decode around the peak (no retraining) and
-  a sanity check (a convex quad that agrees with the mask) are the next things to try.
+  top corner, 97 % of the mass), which needs laptops in training. The decode around the peak, tried below,
+  rescues the split maps; the confident wrong corners stay.
 - **Made-up keys**: about 600 of about 9,800 the chain builds (precision 0.81-0.83); half of them on ten boards,
   mostly vintage, Apple and split boards read as another layout (an Apple IIc read as a TKL, a Voyager as a 4x12). Step 1 alone makes up four times as many
   (2,420): pass 2's fit is what puts keys where the keys are.
@@ -113,3 +113,33 @@ without k3):
 - **Agreement predicts the score without a reference**: over the public boards, the agreement of a1's marks with
   the fitted keys and the true F1 correlate 0.98 (r3) and 0.98 (r6-m11); boards at 0.8 or more have F1 0.97.
   This is what lets the pseudo-labels trust a real photo, and check-photos.py judge any photo.
+
+### Step 1 from the teacher, and the corners decoded round the peak (2026-11-02)
+
+`score.py --step1` runs the chain from readings made elsewhere (training/real/read-step1.py on the RTX 5070),
+so the big teacher t1-large-dinov3 (too slow for the page) and the decodes can be scored without changing a
+run. `@peak` takes each corner as the mean of a small window round its heat map's peak in place of the
+soft-argmax; `@mask` takes the peak's corners only where their quad covers the reader's own mask better
+(labelling/fields.py `best_corners`). "Collapses": boards under 0.3. With a1 and k3, pass 2, e2e fit:
+
+| step 1 | public (65) | collapses | quad IoU | private (52) |
+|---|---|---|---|---|
+| r6-m11 | 0.687 | 12 | 0.789 | 0.832 |
+| r6-m11@peak | **0.721** | 8 | 0.830 | **0.835** |
+| r6-m11@mask | 0.706 | 9 | 0.831 | 0.833 |
+| t1-large-dinov3 | **0.737** | 7 | 0.839 | |
+| t1-large-dinov3@peak | 0.722 | 8 | 0.833 | |
+| t1-large-dinov3@mask | 0.732 | 7 | 0.841 | |
+| consensus (labelling/fields.py) | 0.737 | | | |
+
+- **The peak decode is worth 3.4 points to r6-m11 on the public boards and costs nothing on the private
+  ones**: it rescues the split heat maps (the Razer on its box 0.00 to 0.88, the Asus ROG 0.13 to 0.94, the Raspberry
+  Pi keyboard 0.01 to 0.46, the Apple IIc 0.15 to 0.35). Over all 117 boards r6-m11@peak comes to about 0.77, against 0.75 for r3 and for
+  r6-m11 as it decodes now. No retraining: it is a change to how the corners are read off the maps.
+- **The teacher does not need it**: its maps are rarely split, and where the peak moves a good corner it costs
+  a little (0.737 to 0.722). The mask-picked decode sits between for both.
+- **What is left are wrong objects**: r6-m11's other collapses (both Apple II, the Lisa 2, the MacBook Air 11,
+  the iPad Pro's Magic Keyboard) are confident outlines of the wrong thing (the computer's case, the lid) with
+  most of the mass at the peak. The teacher outlines the laptops right; built-in keyboards in the training
+  data (the real photos, the pseudo-labels) are the way to fix the small reader.
+

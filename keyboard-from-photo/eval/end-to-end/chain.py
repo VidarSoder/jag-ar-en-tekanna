@@ -57,9 +57,9 @@ MATCH = 0.3                                                    # a key and a mar
 class Readers:
     """The networks one chain runs: the step-1 reader, and optionally the aligner and the key reader."""
 
-    def __init__(self, reader, aligner=None, keys=None, device="cpu"):
+    def __init__(self, reader, aligner=None, keys=None, device="cpu", load_reader=True):
         self.name, self.device = reader, device
-        self.reader = load_run(RUNS / reader)
+        self.reader = load_run(RUNS / reader) if load_reader else None   # None: step 1 read elsewhere (run's reading=)
         self.aligner = self.keys = None
         if aligner:
             self.aligner = AlignNet(pretrained=False)
@@ -202,7 +202,7 @@ def hexof(c):
     return "#" + "".join(f"{round(float(v) * 255):02x}" for v in c)
 
 
-def run(photo, readers, builder, pass2=True, outline=True):
+def run(photo, readers, builder, pass2=True, outline=True, reading=None):
     """The chain on a photo (PIL RGB). Returns a dict: reading (names, sureness, colours, corners in photo
     px), description (keyboard/1, patched by pass 2 where it read a key with confidence), case (W, D,
     front and back heights, mm), camera (and the focal found from the corners, or None), keys (per key of
@@ -210,9 +210,14 @@ def run(photo, readers, builder, pass2=True, outline=True):
     the camera draws it, and with pass 2 the quad and centre where the aligner's fit puts it and what the
     key reader read), silhouette (the built model's outline through that camera, a bool array at most
     1024 px across) and, with pass 2, the marks' agreement with the layout. outline=False skips the mesh,
-    the cap tops through the camera and the silhouette (what a photo without a reference does not need)."""
+    the cap tops through the camera and the silhouette (what a photo without a reference does not need).
+    reading: step 1 read elsewhere (training/real/read-step1.py; picked, sure, colours, corners as shares of
+    the photo), in place of readers' own reader."""
     w, h = photo.size
-    picked, sure, colours, corners = read_photo.read(readers.reader, photo)
+    if reading is None:
+        picked, sure, colours, corners = read_photo.read(readers.reader, photo)
+    else:
+        picked, sure, colours, corners = (reading[k] for k in ("picked", "sure", "colours", "corners"))
     corners_px = np.asarray(corners, float) * [w, h]
     kb = read_photo.describe(builder, picked, colours, readers.name)
     full, _ = builder.expand(kb)

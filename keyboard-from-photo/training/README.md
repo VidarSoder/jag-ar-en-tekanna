@@ -143,10 +143,15 @@ training/
 │   ├── check-real.py  which masks are clean (share, pieces, solidity, frame edges, the teacher's certainty, and
 │                      --second: the two teachers agree; the kind judge says keyboard), gold look-alikes left
 │                      out; writes the training set data/real/train
-│   └── pseudo-labels.py  the whole chain on every photo of data/real/train (eval/end-to-end/chain.py); where the
-│                      aligner's marks and the named layout agree, step 1's layout, size and standard, the key
-│                      reader's legends and the cap centres become labels: reader/, keys/ and aligner/ sets for the
-│                      trainers' --share, and a review list where they disagree
+│   ├── read-step1.py  step 1 by several readers at once (t1-large-dinov3 and r6-m11), on the RTX 5070
+│   ├── pseudo-labels.py  real photos labelled by several witnesses (labelling/): the rest of the chain from
+│   │                  read-step1.py's readings (eval/end-to-end/chain.py), every field and legend with its
+│   │                  sources and a status; only what is confirmed becomes a label: reader/, keys/ and aligner/
+│   │                  sets for the trainers' --share, a review list where the witnesses disagree, and every
+│   │                  settled value kept for good (labels-settled.jsonl, complete.jsonl)
+│   └── labelling/     how a field or a legend is settled (own README): fields.py, legends.py, the independent
+│                      legend readers' benchmark (bench-readers.py), the changed caps' catch rate (catch-rate.py)
+│                      and the top rung, Claude reading the hard keys (claude-reads.py)
 ├── reader/            the reader
 │   ├── vocab.json     the names it reads, one list per head (append only: a trained model depends on the order),
 │   │                  each layout's form size and standard, the build's mechanism: shared with the page and the builder

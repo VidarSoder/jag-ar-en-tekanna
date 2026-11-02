@@ -116,21 +116,21 @@ def e2e(m, outline):
     return round(float(np.mean(parts)), 4)
 
 
-def board(folder, readers, builder, sheet_dir, pass2, which="all"):
+def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None):
     id_ = folder.name
     entry, private = gold_entry(id_)
     if (which == "public" and private) or (which == "private" and not private):
         return None
     base = GOLD / ("private" if private else "")
     photo_file, mask_file = base / "photos" / f"{id_}.jpg", base / "masks" / f"{id_}.png"
-    if entry is None or not photo_file.exists() or not mask_file.exists():
+    if entry is None or not photo_file.exists() or not mask_file.exists() or (readings is not None and id_ not in readings):
         return None
     photo = Image.open(photo_file).convert("RGB")
     gold_mask = Image.open(mask_file).convert("L")
     hidden = hidden_of(entry, photo.size)
     ref = reference_keys(folder, builder)
     try:
-        got = chain.run(photo, readers, builder, pass2)
+        got = chain.run(photo, readers, builder, pass2, reading=None if readings is None else readings[id_])
     except Exception as err:                                  # noqa: BLE001 - the page would show its standard keyboard: nothing of this board
         m, _ = matching.compare(ref, [], [])
         m["e2e"] = 0.0
@@ -264,6 +264,10 @@ def main():
     ap.add_argument("--no-sheets", action="store_true")
     ap.add_argument("--set", choices=("all", "public", "private"), default="all", help="which boards (the private ones only where their photos are)")
     ap.add_argument("--out", help="the summary file (default results/<label>.json)")
+    ap.add_argument("--step1", help="step 1 read elsewhere (training/real/read-step1.py's file, by photo id): --reader names which "
+                    "reader's reading to take, or 'consensus' for the fields the pseudo-labels settle on (training/real/labelling); "
+                    "<reader>@peak takes its corners decoded round each heat map's peak (cornersPeak) in place of the soft-argmax, "
+                    "<reader>@mask the peak's only where its quad covers the reader's own mask better (labelling/fields.py best_corners)")
     ap.add_argument("--merge", nargs="+", metavar="PART", help="join summary files of one label scored apart (public on one Mac, private on another) into --out")
     a = ap.parse_args()
     if a.merge:
@@ -272,14 +276,25 @@ def main():
         rows = sorted((r for p in parts for r in p["boards"]), key=lambda r: r["id"])
         write(Path(a.out or HERE / "results" / f"{parts[0]['label']}.json"), parts[0]["label"], rows, sum(p["seconds"] for p in parts))
         return
-    readers = chain.Readers(a.reader, a.aligner, a.keys)
+    readings = None
+    if a.step1:
+        sys.path.insert(0, str(PART / "training" / "real"))
+        from labelling import fields
+        rows1 = [json.loads(line) for line in Path(a.step1).read_text().splitlines() if line.strip()]
+        name, _, decode = a.reader.partition("@")             # <reader>@peak: its corners decoded round each heat map's peak
+        readings = {r["id"]: fields.chain_reading(r) if name == "consensus" else r["readers"][name] for r in rows1 if "readers" in r}
+        if decode == "peak":
+            readings = {k: {**v, "corners": v["cornersPeak"]} for k, v in readings.items()}
+        elif decode == "mask":
+            readings = {k: {**v, "corners": fields.best_corners(v)} for k, v in readings.items()}
+    readers = chain.Readers(a.reader, a.aligner, a.keys, load_reader=readings is None)
     sheet_dir = None if a.no_sheets else HERE / "sheets" / readers.label
     rows, started = [], time.time()
     with Builder() as builder:
         for folder in sorted((REFS / "boards").iterdir()):
             if a.boards and folder.name not in a.boards:
                 continue
-            row = board(folder, readers, builder, sheet_dir, bool(a.aligner), a.set)
+            row = board(folder, readers, builder, sheet_dir, bool(a.aligner), a.set, readings)
             if row is None:
                 continue
             rows.append(row)

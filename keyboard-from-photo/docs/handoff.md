@@ -19,6 +19,28 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-02, 14:20 (labels from the teacher; the legend ladder up to Claude; paused).** The owner asked for
+"a way better way of labeling". `training/real/labelling/` (own README) settles every field and legend from
+witnesses that fail differently, each value with its sources and a status; only what is confirmed is trained on.
+- Step 1 from t1-large-dinov3 with r6-m11 as a second opinion (`training/real/read-step1.py`, on the 5070); a
+  board field is confirmed where they agree (and a1's marks fit, for the layout), or the catalogue confirms it.
+- Legends on a ladder: the layout expects, k3 confirms; a disputed key goes to an independent reader,
+  Qwen3-VL-4B (benchmarked against Florence-2, Qwen2.5-VL, Qwen3-VL-2B on 5,415 reference keys). On fake sets
+  C/D/F the ladder catches 98-100 % of changed caps, with 0.2 % wrong labels on unchanged keys after a new
+  rule: nothing read proves nothing (an empty reading never confirms a legend).
+- The top rung, Claude (the owner's go, "no errors on these ones"; `labelling/claude-reads.py`): Sonnet and
+  Opus read each hard key with its row in view, Opus again with the whole board for a changed key.
+  **Acceptance test on 1,200 reference keys: 758 labelled (63 %), 0 wrong** (after fixing 16 reference keys:
+  Apple's Command caps print the logo). Custom and new keys get a kind, colours and a place in
+  `new-legends.jsonl`. **Paused by the owner** before any real-photo run: about 35,000 hard keys at
+  1,000-1,500 tokens each; k4 on the settled keys first is the cheaper next step.
+- The morning's 947 settled photos: `labels-settled.jsonl` keeps every final value (54,338 legends; 21,899 keys
+  fully settled; board fields on up to 935 photos); `complete.jsonl` is empty (no photo has 90 % of its keys
+  settled). The real set has grown to 2,269 photos: step 1 and the judge have not run on the new ones.
+- Corners: decoding round the heat map's peak (`score.py --step1 ... --reader r6-m11@peak`) lifts r6-m11 from
+  0.687 to 0.721 on the public boards and 0.832 to 0.835 on the private ones, no retraining; the teacher does
+  not need it. Its remaining collapses outline the wrong object (built-in keyboards).
+
 **2026-11-02, 11:50 (the end-to-end check; real photos as training sets).** `eval/end-to-end/` (own README)
 puts a photo through the whole chain (step 1, describe(), build, pass 2 with a1 and k3), lays the built keyboard
 back on the photo through a camera recovered from the four corners, and scores it against every 3D reference
