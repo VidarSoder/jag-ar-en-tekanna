@@ -6753,6 +6753,25 @@
     "keep-box:0,0.1555,1,1"
    ],
    "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask fixed (keep-box cuts the cable plug that stands above the back edge at the top centre; the case top edge is at y 128-132 px) and checked by eye on zoom crops of every edge and corner (claude)."
+  },
+  {
+   "id": "keychron-q1-max-kitguru",
+   "photo": "private/photos/keychron-q1-max-kitguru.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "75",
+    "knob",
+    "ansi"
+   ],
+   "covers": "Keychron Q1 Pro/Max",
+   "title_sv": "Keychron Q1 Max",
+   "source": "https://www.kitguru.net/peripherals/mat-mynett/keychron-q1-max-keyboard-review/",
+   "image": "https://www.kitguru.net/wp-content/uploads/2024/06/1-4.png",
+   "fetched": "2026-11-02",
+   "private": "No open licence (kitguru.net): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask checked by eye on zoom crops of every edge and corner, no fix: the teacher's outline lies on the case's edges all round; the teacher also took in the KitGuru logo below the board, a separate piece the default clean-up drops (default cable removal only) (claude). 2026-11-02: the published image is stretched sideways (outline aspect 2.40 against the sourced 2.26, key rows 0.94 of the columns' pitch, no keystone): the photo remade at 1920 x 1536, which undoes a 5:4-to-4:3 resize (source.json notes), and the teacher rerun; the new mask checked again by eye on zoom crops of its edges and corners, no fix (outline aspect now 2.26) (claude)."
   }
  ]
 }
