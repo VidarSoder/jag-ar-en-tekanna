@@ -27,6 +27,45 @@ language (0.611) and size (0.757) are below r6. r6s2 (r6's seed-2 twin) is on th
 (`r7-after-r6s2.sh`, session scratchpad); the judging of the new photos on the Pro runs into the afternoon and
 goes into a later run.
 
+**2026-11-02, 15:00 (data day; Claude reading paused by the owner).**
+- **The second mask judge is the big teacher.** BEN2 let 33 of lite's 64 wrong masks through on the hand-fixed gold
+  photos (both outline whole museum computers). t1 at agreement ≥ 0.95 lets 3 of 67 through (worst 0.90) and keeps
+  73 % of the good ones. The trim to t1's mask at 4 % barely matters on the photos that pass.
+- The new real set: **2,269 photos** (was 960), on the SSD `real-photos/train`.
+- t1 can't outline **laptops** (0.25–0.42 on gold); there are no laptops in the fake photos. A proposed session
+  ("Laptops in the fake keyboard photos") adds them.
+- **Labels** (end-to-end session, branch `claude/kb-end-to-end`, not merged):
+  - t1 reads the board and r6 is the second opinion; each field has a status and sources.
+  - Legends go up a ladder (layout → k3 → Qwen3-VL-4B → Claude). On the 960 photos: 44,364 legends confirmed,
+    4,650 confirmed changed caps, 38,190 open.
+  - Real corner labels exist for the first time (421–492 photos).
+- **Key readers on 1,200 real reference keys:**
+
+  | Reader | Main legend |
+  |---|---|
+  | Florence-2 | 54 % |
+  | Qwen2.5-VL-3B | 52 % |
+  | Qwen3-VL-4B | 66 % |
+  | Claude Sonnet | 85 % |
+  | Claude Opus | 88 % |
+
+  Sonnet and Opus agreeing and both sure: 72 % of keys, about 0.4 % really wrong (italic "I" read as "/", a
+  chevron read as "V"). Neighbouring keys in view should settle those. The zero-error acceptance test, with two
+  readers plus an Opus board view for changed caps, ran in the end-to-end session.
+- **Claude reading at scale is paused by the owner.** The cheaper next step: train k4 on the ~49,000 settled real
+  keys, rerun the ladder, then let Claude read only what is left. Settled labels are kept as final; photos 100 %
+  done are listed in `complete.jsonl` there.
+- Cursor's CLI (`cursor-agent --print --output-format stream-json`) can read key sheets with the owner's Cursor
+  credits. It reports exact usage, a request id and the model name, and three test calls are in the ledger
+  (provider `cursor`). Each call carries about 17k tokens of Cursor's own prompt, so it only pays when many keys
+  go in one call.
+- **Multi-GPU training** is built and tested on branch `worktree-agent-a468c60d1de46f674` (1bd9504), not merged.
+  On 4 GPUs: `--batch 16` per GPU, `--steps 37500`, `--lr-scale sqrt`. The teacher's next round is planned for
+  the night of 2026-11-03 on a rented 4× RTX 5090, after the data work.
+- The 5070 restarted at 11:12 (its friend's WSL memory change). r7 stopped at step 12,650 and resumes from
+  10,000 by itself once the GPU is free of labelling jobs (`~/seetangent-gpu/r7-resume-when-free.sh`).
+- Open Images: 2,866 photos in the dataset list (38bcadd), fetching on the Pro. Openverse now requires an account.
+
 **2026-11-02, 09:15 (the SSD moved to the MacBook Pro; the Air moves).** Before the eject, set E's loop
 (`set-e-pro.sh`) and the night-photos queue (`pro-night-photos.sh`) were stopped on the Air; Spotlight held the
 SSD, so it was force-unmounted after `sync` with nothing of ours open. The judging on the Pro (mask-real, then
