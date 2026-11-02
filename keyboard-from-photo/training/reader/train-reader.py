@@ -8,11 +8,23 @@ score alone, and a synthetic id (k<seed>-<view>) can never be a gold id (checked
 
 Writes training/runs/<name>/: model.pt (best score), model-last.pt, metrics.json (args, the
 held-out and gold scores over time).
+
+On several GPUs, launched by torchrun (one process per GPU; --batch stays the batch of each GPU):
+
+    torchrun --nproc_per_node=4 keyboard-from-photo/training/reader/train-reader.py --name t2 --batch 16 --lr-scale sqrt ...
+
+Each rank draws its own share of the batches (DistributedSampler, or DistributedWeightedSampler with
+--balance/--share), runs the teacher on its own batch, and DDP averages the gradients. Only rank 0
+scores, prints and writes the run folder; with --resume every rank loads the same checkpoint. The
+weights are saved without DDP's wrapper, so a run carries on with one GPU or several either way.
+Without torchrun (no LOCAL_RANK in the environment) nothing of this happens: the run is as before.
 """
 
 import argparse
+import datetime
 import json
 import math
+import os
 import random
 import time
 from pathlib import Path
@@ -21,7 +33,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from PIL import Image, ImageDraw, ImageFilter
-from torch.utils.data import DataLoader, Dataset
+from torch.utils.data import DataLoader, Dataset, Sampler
 
 from model import INPUT, ReaderNet, fit_vocab, load_run
 
@@ -98,14 +110,17 @@ class Scenes(Dataset):
         return x, m, torch.from_numpy(corners.astype(np.float32)), torch.tensor(inside), names, colours, weight
 
 
+def gold_entries():
+    """The gold entries that have a mask (the ones scored)."""
+    gold = json.loads((GOLD / "gold.json").read_text())
+    return [e for e in gold["keyboards"] + gold["wide"] if (GOLD / "masks" / f"{e['id']}.png").exists()]
+
+
 def gold_set():
     """The gold photos and masks, letterboxed: for the score only."""
-    gold = json.loads((GOLD / "gold.json").read_text())
     xs, ms, ids, keeps = [], [], [], []
-    for e in gold["keyboards"] + gold["wide"]:
+    for e in gold_entries():
         mask_file = GOLD / "masks" / f"{e['id']}.png"
-        if not mask_file.exists():
-            continue
         photo, _ = square(Image.open(GOLD / e["photo"]).convert("RGB"), SIZE, (128, 128, 128))
         raw = Image.open(mask_file).convert("L")
         mask, _ = square(raw, SIZE, 0)
@@ -227,6 +242,41 @@ def shared(weights, shares):
     return np.concatenate([w * (shares[i] * free / rest / w.sum()) if i in shares else w for i, w in enumerate(weights)])
 
 
+class DistributedWeightedSampler(Sampler):
+    """WeightedRandomSampler split across the ranks of a torchrun job: each epoch one draw of
+    num_samples rows (with replacement, by weight) is made from a generator seeded by the seed and
+    the epoch, alike on every rank, and rank r takes draws r, r + world, r + 2 world, ...: the ranks
+    share the draws between them without overlap, and together they draw the weights' distribution
+    as the one-GPU sampler does. Every rank gets the same count (the draw is padded up to a multiple
+    of world), so no rank waits for a batch that never comes. Call set_epoch() before each epoch."""
+
+    def __init__(self, weights, num_samples, rank, world, seed=0):
+        self.weights = torch.as_tensor(np.asarray(weights), dtype=torch.double)
+        self.rank, self.world, self.seed, self.epoch = rank, world, seed, 0
+        self.per_rank = math.ceil(num_samples / world)
+
+    def set_epoch(self, epoch):
+        self.epoch = epoch
+
+    def __len__(self):
+        return self.per_rank
+
+    def __iter__(self):
+        draw = torch.multinomial(self.weights, self.per_rank * self.world, replacement=True,
+                                 generator=torch.Generator().manual_seed(self.seed * 1_000_003 + self.epoch))
+        return iter(draw[self.rank::self.world].tolist())
+
+
+def distributed():
+    """(rank, local rank, world size) under torchrun, else None: torchrun sets LOCAL_RANK for each process."""
+    if "LOCAL_RANK" not in os.environ:
+        return None
+    return int(os.environ["RANK"]), int(os.environ["LOCAL_RANK"]), int(os.environ["WORLD_SIZE"])
+
+
+LR_SCALES = {"none": lambda world: 1.0, "linear": lambda world: float(world), "sqrt": lambda world: world ** 0.5}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
@@ -237,6 +287,9 @@ def main():
     ap.add_argument("--steps", type=int, default=20000)
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--lr-scale", default="none", choices=sorted(LR_SCALES),
+                    help="under torchrun: the learning rate times the GPU count (linear) or its square root (sqrt), "
+                    "as the global batch is --batch times the GPU count; none (the default) keeps --lr. One GPU: no change")
     ap.add_argument("--every", type=int, default=1000, help="score every this many steps")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--from-run", help="start from this run's model.pt")
@@ -253,17 +306,31 @@ def main():
                     help="draw this --extra folder's photos this fraction of the time, whatever the other sets' sizes, e.g. "
                     "keyboard-from-photo/training/data/real/train=0.1; the other sets split the rest by size")
     a = ap.parse_args()
-    torch.manual_seed(a.seed)
-    random.seed(a.seed)
-    np.random.seed(a.seed)
+    ddp = distributed()                                      # (rank, local rank, world) under torchrun, else None
+    rank, world = (ddp[0], ddp[2]) if ddp else (0, 1)
+    lead = rank == 0                                         # the one process that scores, prints and writes
+    torch.manual_seed(a.seed + rank)                         # rank 0 (and one GPU) as before; DDP copies rank 0's weights
+    random.seed(a.seed + rank)                               # to the others, and their dropout and photo changes differ
+    np.random.seed(a.seed + rank)
     global SIZE, SYNTH
     SIZE = a.input
     SYNTH = Path(a.synth) if a.synth else SYNTH
-    device = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
+    if ddp:                                                  # one GPU per process; CPU (gloo) for a test run
+        if a.device == "auto":
+            a.device = "cuda" if torch.cuda.is_available() else "cpu"
+        assert a.device in ("cuda", "cpu"), f"under torchrun --device is cuda or cpu, not {a.device}"
+        device = f"cuda:{ddp[1]}" if a.device == "cuda" else "cpu"
+        if a.device == "cuda":
+            torch.cuda.set_device(ddp[1])
+        torch.distributed.init_process_group("nccl" if a.device == "cuda" else "gloo", timeout=datetime.timedelta(minutes=30))
+    else:
+        device = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
+    cuda = torch.device(device).type == "cuda"
     rows = [slim(json.loads(line)) for line in (SYNTH / "scenes.jsonl").read_text().splitlines() if line.strip()]
     rows = [r for r in rows if (SYNTH / "photos" / f"{r['id']}.jpg").exists() and (SYNTH / "masks" / f"{r['id']}.png").exists()]
-    gold = gold_set()
-    clash = set(gold[2]) & {r["id"] for r in rows}
+    gold = gold_set() if lead else None                      # the photos only where they are scored
+    gold_ids = set(gold[2]) if lead else {e["id"] for e in gold_entries()}
+    clash = gold_ids & {r["id"] for r in rows}
     assert not clash, f"gold photos among the training rows: {sorted(clash)[:5]}"
     train = [r for r in rows if r["seed"] % HELD_OUT]
     held = [r for r in rows if not r["seed"] % HELD_OUT][:1500]
@@ -272,8 +339,11 @@ def main():
         found = [slim(json.loads(line)) for line in (folder / "scenes.jsonl").read_text().splitlines() if line.strip()]
         extra.append(Scenes([r for r in found if (folder / "photos" / f"{r['id']}.jpg").exists()   # a photo whose mask was lost
                              and (folder / "masks" / f"{r['id']}.png").exists()], True, folder))  # (an SSD drop) is left out
-        assert not set(gold[2]) & {r["id"] for r in extra[-1].rows}, "gold photos among the extra scenes"
-    print(f"{len(train)} training photos, {len(held)} held out, {len(gold[2])} gold; device {device}", flush=True)
+        assert not gold_ids & {r["id"] for r in extra[-1].rows}, "gold photos among the extra scenes"
+    if lead:
+        print(f"{len(train)} training photos, {len(held)} held out, {len(gold_ids)} gold; device {device}", flush=True)
+    if ddp and lead:
+        print(f"torchrun: {world} processes ({'nccl' if cuda else 'gloo'}), batch {a.batch} each, {a.batch * world} in all", flush=True)
     sets = torch.utils.data.ConcatDataset([Scenes(train, True), *extra])
     sampler, shares = None, {}
     for spec in a.share:                                     # index into sets: the main set is 0, the extras follow
@@ -284,28 +354,42 @@ def main():
     if a.balance or shares:
         weights = [balanced(train, a.balance) if a.balance else np.ones(len(train)), *(np.ones(len(e)) for e in extra)]
         weight = shared(weights, shares)
-        sampler = torch.utils.data.WeightedRandomSampler(weight, len(sets), generator=torch.Generator().manual_seed(a.seed))
+        if ddp:
+            sampler = DistributedWeightedSampler(weight, len(sets), rank, world, seed=a.seed)
+        else:
+            sampler = torch.utils.data.WeightedRandomSampler(weight, len(sets), generator=torch.Generator().manual_seed(a.seed))
         ends = np.cumsum([0, *map(len, weights)])
         drawn = [round(float(weight[s:e].sum() / weight.sum()), 4) for s, e in zip(ends, ends[1:])]
-        print(f"drawn per set (main, then extras): {drawn}", flush=True)
+        if lead:
+            print(f"drawn per set (main, then extras): {drawn}", flush=True)
+    elif ddp:                                                # shuffled, each rank its own part
+        sampler = torch.utils.data.distributed.DistributedSampler(sets, num_replicas=world, rank=rank, shuffle=True, seed=a.seed)
     loader = DataLoader(sets, batch_size=a.batch, shuffle=sampler is None, sampler=sampler, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
-    held_loader = DataLoader(Scenes(held, False), batch_size=32, num_workers=a.workers)
+    held_loader = DataLoader(Scenes(held, False), batch_size=32, num_workers=a.workers) if lead else None
     net = ReaderNet(pretrained=not a.from_run, backbone=a.backbone, input=a.input, heads=a.heads).to(device)
     if a.from_run:
         state, grown = fit_vocab(net, torch.load(RUNS / a.from_run / "model.pt", map_location=device))
         net.load_state_dict(state)
-        print(f"from {a.from_run}; heads grown since: {grown}", flush=True)   # names the vocab gained since
+        if lead:
+            print(f"from {a.from_run}; heads grown since: {grown}", flush=True)   # names the vocab gained since
     teacher = None
     if a.teacher:                                            # the teacher's answers on every training photo (distillation)
         teacher = load_run(RUNS / a.teacher, map_location=device).to(device).eval()
         for t in teacher.parameters():
             t.requires_grad_(False)
-        print(f"taught by {a.teacher} (weight {a.teach})", flush=True)
-    opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=1e-4)
+        if lead:
+            print(f"taught by {a.teacher} (weight {a.teach})", flush=True)
+    lr = a.lr * (LR_SCALES[a.lr_scale](world) if ddp else 1.0)
+    if ddp and lead:
+        print(f"learning rate {lr:g} (--lr {a.lr:g}, --lr-scale {a.lr_scale})", flush=True)
+    opt = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 500) * 0.5 * (1 + math.cos(math.pi * min(s, a.steps) / a.steps)))
     out_dir = RUNS / a.name
-    out_dir.mkdir(parents=True, exist_ok=True)
-    metrics = {"args": vars(a), "data": {"train": len(train), "extra": sum(len(e) for e in extra), "held": len(held), "gold": len(gold[2])}, "history": []}
+    if lead:
+        out_dir.mkdir(parents=True, exist_ok=True)
+    metrics = {"args": vars(a), "data": {"train": len(train), "extra": sum(len(e) for e in extra), "held": len(held), "gold": len(gold_ids)}, "history": []}
+    if ddp:
+        metrics["distributed"] = {"world": world, "globalBatch": a.batch * world, "lr": lr}
     best, step, started, running = -1, 0, time.time(), {}
     checkpoint = out_dir / "checkpoint.pt"
     if a.resume and checkpoint.exists():                   # a machine that went down: on from the last score
@@ -317,13 +401,23 @@ def main():
         metrics["history"], metrics["resumed"] = saved["history"], metrics.get("resumed", []) + [step]
         if saved["bestRow"]:
             metrics["best"] = saved["bestRow"]
-        print(f"resumed at step {step}", flush=True)
+        if lead:
+            print(f"resumed at step {step}", flush=True)
+    model = net                                              # the bare network: scored and saved (no "module." prefix)
+    if ddp:                                                  # every head gets a gradient at every step (tests/test_reader_ddp.py),
+        net = torch.nn.parallel.DistributedDataParallel(     # so no find_unused_parameters
+            net, device_ids=[ddp[1]] if cuda else None, find_unused_parameters=False)
+        torch.distributed.barrier()                          # everyone has read the checkpoint before rank 0 writes the next one
     first = step
+    epoch = step // max(1, len(loader))                      # a resumed run goes on to a new order of draws
     while step < a.steps:
+        if ddp:
+            sampler.set_epoch(epoch)
+        epoch += 1
         for x, m, corners, inside, names, colours, weight in loader:
             x, m, corners, inside = x.to(device), m.to(device), corners.to(device), inside.to(device)
             names, colours, weight = names.to(device), colours.to(device), weight.to(device)
-            with torch.autocast("cuda", dtype=torch.bfloat16, enabled=a.amp and device == "cuda"):
+            with torch.autocast("cuda", dtype=torch.bfloat16, enabled=a.amp and cuda):
                 out = net(x)
                 if teacher is not None:
                     with torch.no_grad():
@@ -342,25 +436,28 @@ def main():
             step += 1
             for k, v in parts.items():
                 running[k] = 0.98 * running.get(k, v.item()) + 0.02 * v.item()
-            if step % 50 == 0:
+            if step % 50 == 0 and lead:
                 print(f"step {step} {(time.time() - started) / (step - first):.2f} s/step " + " ".join(f"{k} {v:.3f}" for k, v in running.items()), flush=True)
-            if step % a.every == 0 or step == a.steps:
-                held_score = score_held(net, held_loader, device)
-                gold_iou = score_gold(net, gold, device)
+            if (step % a.every == 0 or step == a.steps) and lead:   # the others go on and wait at the next gradient
+                held_score = score_held(model, held_loader, device)
+                gold_iou = score_gold(model, gold, device)
                 score = gold_iou + held_score["refAcc"] + held_score["languageAcc"] - 2 * held_score["cornerErr"] - 2 * held_score["colourErr"]
                 metrics["history"].append({"step": step, "goldMaskIoU": gold_iou, **held_score, "score": round(score, 4), "minutes": round((time.time() - started) / 60, 1)})
                 print(json.dumps(metrics["history"][-1]), flush=True)
                 if score > best:
                     best = score
-                    torch.save(net.state_dict(), out_dir / "model.pt")
+                    torch.save(model.state_dict(), out_dir / "model.pt")
                     metrics["best"] = metrics["history"][-1]
-                torch.save(net.state_dict(), out_dir / "model-last.pt")
+                torch.save(model.state_dict(), out_dir / "model-last.pt")
                 (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=1) + "\n")
-                torch.save({"net": net.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "step": step, "best": best,
+                torch.save({"net": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "step": step, "best": best,
                             "bestRow": metrics.get("best"), "running": running, "history": metrics["history"]}, checkpoint.with_suffix(".tmp"))
                 checkpoint.with_suffix(".tmp").replace(checkpoint)  # whole or not at all, even if the machine stops mid-write
             if step >= a.steps:
                 break
+    if ddp:
+        torch.distributed.barrier()                          # rank 0 has written the last score
+        torch.distributed.destroy_process_group()
 
 
 if __name__ == "__main__":
