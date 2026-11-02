@@ -1,0 +1,683 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-02: an Akko 5075B Plus, Black & Silver (Nextrift's review unit), 75 % ANSI with Windows names, 82 keys and the knob, from above (about 14 degrees from vertical toward the front) on a light grey concrete-look mat. The F-row in groups 0.25 u apart (ESC; F1-F4; F5-F8; F9-F12), DEL 0.25 u on, the knob over the nav column; the number row 0.25 u below; a column of HOME, PGUP, PGDN and END 0.5 u right of the main block, in its own pocket of the case; the arrows 0.25 u below the bottom row under a 1.75 u right Shift; the bottom row 1.25/1.25/1.25 (CTRL, WIN, ALT), a 6.25 u space bar and 1 u ALT, FN and CTRL. Dark grey alphas, digits, punctuation, F1-F4, F9-F12, \\ and space bar; black ESC, F5-F8, DEL, modifiers, Backspace, Enter, nav column and arrows; white legends: letters large, shifted signs above the digits and punctuation, arrows on Tab, Caps, Shift, Backspace and Enter, names in capitals on the rest. RGB backlight glows between the caps (not drawn). A private gold photo: no decals, logos or printed text from the photo.",
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   1.25,
+   0
+  ],
+  "f5": [
+   5.5,
+   0
+  ],
+  "f9": [
+   9.75,
+   0
+  ],
+  "fdel": [
+   14,
+   0
+  ],
+  "main": [
+   0,
+   0.25
+  ],
+  "nav": [
+   15.5,
+   0.25
+  ],
+  "arrows": [
+   13.25,
+   0.5
+  ]
+ },
+ "guess": [
+  89.6,
+  39.8,
+  46.6
+ ],
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fdel",
+   0,
+   "Del:1"
+  ],
+  [
+   "main",
+   1,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75"
+  ],
+  [
+   "main",
+   5,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1 | Fn:1 | Right Ctrl:1"
+  ],
+  [
+   "nav",
+   1,
+   "Home:1"
+  ],
+  [
+   "nav",
+   2,
+   "PgUp:1"
+  ],
+  [
+   "nav",
+   3,
+   "PgDn:1"
+  ],
+  [
+   "nav",
+   4,
+   "End:1"
+  ],
+  [
+   "arrows",
+   4,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "Esc": {
+   "main": "ESC",
+   "style": "small"
+  },
+  "Del": {
+   "main": "DEL",
+   "style": "small"
+  },
+  "Home": {
+   "main": "HOME",
+   "style": "small"
+  },
+  "PgUp": {
+   "main": "PGUP",
+   "style": "small"
+  },
+  "PgDn": {
+   "main": "PGDN",
+   "style": "small"
+  },
+  "End": {
+   "main": "END",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Win": {
+   "main": "WIN",
+   "style": "small"
+  },
+  "Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "FN",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "⇄",
+   "style": "center"
+  },
+  "Caps Lock": {
+   "main": "⇩",
+   "style": "center"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "Backspace": {
+   "main": "⟵",
+   "style": "center"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Up": {
+   "main": "▲",
+   "style": "center"
+  },
+  "Left": {
+   "main": "◀",
+   "style": "center"
+  },
+  "Down": {
+   "main": "▼",
+   "style": "center"
+  },
+  "Right": {
+   "main": "▶",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#e8e8e8",
+ "fitAxes": {
+  "esc": "",
+  "f1": "",
+  "f5": "",
+  "f9": "",
+  "fdel": "",
+  "nav": "",
+  "arrows": ""
+ },
+ "perspective": true,
+ "describe": {
+  "name": "Akko 5075B Plus with knob, 75 % ANSI Windows, black case, dark grey and black caps",
+  "colours": {
+   "case": "#1a1b1c",
+   "cap": "#45474a",
+   "legend": "#e8e8e8",
+   "keys": {
+    "Esc": "#161718",
+    "F5": "#161718",
+    "F6": "#161718",
+    "F7": "#161718",
+    "F8": "#161718",
+    "Del": "#161718",
+    "Tab": "#161718",
+    "Caps Lock": "#161718",
+    "Shift": "#161718",
+    "Right Shift": "#161718",
+    "Ctrl": "#161718",
+    "Win": "#161718",
+    "Alt": "#161718",
+    "Right Alt": "#161718",
+    "Fn": "#161718",
+    "Right Ctrl": "#161718",
+    "Backspace": "#161718",
+    "Enter": "#161718",
+    "Home": "#161718",
+    "PgUp": "#161718",
+    "PgDn": "#161718",
+    "End": "#161718",
+    "Up": "#161718",
+    "Left": "#161718",
+    "Down": "#161718",
+    "Right": "#161718"
+   }
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "knob",
+     "x": 16.0,
+     "y": 0.5,
+     "diameterMm": 20.0,
+     "label": "rotary knob in the F-row over the nav column, black",
+     "colour": "#1e1f20"
+    }
+   ]
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "The 5075B Plus is a gasket-mounted MX board with 5-pin hot-swap sockets (catalog/boards.json akko); drawn with the MX build's plate and PCB (the gaskets are not drawn)."
+   }
+  },
+  "frontHeightMm": 18.0,
+  "backHeightMm": 31.0,
+  "cornerRadiusMm": 2.0,
+  "keySinkMm": 1.0,
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:akko-5075b-plus",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "asa",
+   "sculpt": "sculpted",
+   "dish": "spherical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "double-shot",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "flush",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 2.0,
+   "heightMm": {
+    "front": 18.0,
+    "back": 31.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "ref": "catalog/boards.json akko",
+    "note": "The 5075B Plus ships with ASA double-shot PBT caps (catalog akko, variant '5075B Plus'); the photo's round-dished tops agree. ASA is Akko's spherical sculpted profile; drawn as the builder's OEM-like rows."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "ref": "catalog/boards.json akko",
+    "note": "PBT double-shot."
+   },
+   "/case/heightMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "ref": "catalog/boards.json akko",
+    "note": "Not measurable from above. boards.json has only an overall height of 42 mm for the 5075B Plus, and its notes say it is not stated whether that includes keycaps, so it is not used as the case's. The same review's side photo of this unit (nextrift.com, gallery photo 10) shows the case about 0.6 as tall at the front as at the back, with the caps standing about 9 mm above the rim: read as front 18 mm and back 31 mm without caps (31 mm plus the caps is about the 42 mm overall). Rough, by eye."
+   },
+   "/case/material": {
+    "source": "spec",
+    "confidence": 0.8,
+    "by": "claude",
+    "ref": "catalog/boards.json akko",
+    "note": "ABS frame (akkogear.eu listing, catalog akko); black as seen."
+   },
+   "/case/keySinkMm": {
+    "source": "measured",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The rim stands about 1 mm above the caps' lower edge in the review's side photo of the same unit; rough."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "About 8-10 px at about 4.7 px per mm: about 2 mm."
+   },
+   "/features/controls/0": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The knob in the F-row, over the nav column (centre 16.0 u, 0.5 u), drawn as a feature control; its top read on zoom crops as 94 px across at 89 px per u: about 20 mm."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI punctuation and Windows modifier names (CTRL, WIN, ALT; ALT, FN, CTRL)."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "Legends as printed (double-shot); the arrow legends on Tab, Caps, Shift, Backspace and Enter drawn with the nearest characters the legend fonts have."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 1.0,
+    "by": "claude",
+    "note": "A private gold photo (no open licence): no decals, logos or printed text are taken from it; the model is built without the photo."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.8,
+    "by": "claude",
+    "ref": "catalog/boards.json akko",
+    "note": "The case at the 5075B Plus's sourced size, 335 x 146 mm (catalog/boards.json akko, variant '5075B Plus', akkogear.de spec page), as the key grid (16.5 x 6.5 u at 19.05 mm) plus a border (layout.json describe.bezelMm). The border read on zoom crops: equal at the left and right (the rim from the case edge to the caps is 48-49 px on both ends of the Shift row), deeper at the back than the front (52 px from the back edge to the F-row pocket, 35 px from the arrows' pocket to the top's front edge), so the 22.2 mm of depth beyond the grid split 13.2 back, 9.0 front. The photo's outline straightened by its corners is 334 x 147 mm, the sourced size within the front face's strip; its aspect (2.36 against 2.29) is the camera's ~14 degree tilt (keystone 3.7 %, the knob's top 0.97 as tall as wide)."
+   },
+   "/case/outline": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The case's top has separate pockets for the F-row, the main block with the arrows and the nav column, with strips of case between them; the builder draws one frame round the key grid, so the strips are not drawn. The front wall leans in toward its foot (the side photo shows the lower edge set back from the top edge, with an RGB strip along the bottom), so from this camera only about 9 px of it shows; the builder draws a vertical wall, which shows about 20 px more along the front than the photo (the magenta strip in compare.jpg). The light strip is not drawn either."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Read on zoom crops against the key pitch (see /case/footprintMm): left and right 10.35 mm, back 13.2 mm, front 9.0 mm, to the sourced 335 x 146 mm."
+   }
+  },
+  "caseSizeMm": [
+   335,
+   146
+  ],
+  "cornersInCamera": true,
+  "bezelMm": {
+   "left": 10.35,
+   "top": 13.2,
+   "right": 10.35,
+   "bottom": 9.0
+  }
+ },
+ "seams": "any"
+}

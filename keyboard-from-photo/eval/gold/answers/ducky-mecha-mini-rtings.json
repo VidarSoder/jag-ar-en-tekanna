@@ -1,0 +1,28 @@
+{
+  "id": "ducky-mecha-mini-rtings",
+  "corners": [
+    [0.0146, 0.4269],
+    [0.8633, 0.0770],
+    [0.9896, 0.4935],
+    [0.1000, 0.8991]
+  ],
+  "reading": {
+    "ref": "qmk:60_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1d1d1f",
+      "alphaCap": "#2e2e30",
+      "alphaLegend": "#dfe6ec",
+      "modifierCap": "#2e2e30",
+      "accentCap": "#e2575b"
+    }
+  },
+  "notes": "Ducky Mecha Mini V2 (60 percent, 61 keys, ANSI shapes: 2 u Backspace, 1.5 u Tab and backslash, 1.75 u Caps, 2.25 u Enter and left Shift, 2.75 u right Shift, 6.25 u space bar with Ctrl, Win, Alt / Alt, Win, Fn, Ctrl at 1.25 u), US legends (@ on 2, # on 3, backslash above a one-row Enter). Seen from the front left at about 45 degrees on light wood, RGB backlight on (blue at the left, green at the right). Black caps with light legends on top, the Fn layer printed on the caps' front faces (F1-F12, Macro, REC, mouse keys, PgUp, Home...); one red Enter (the accent). Black aluminium frame round a light plate. The black cable and its plug at the back left are not part of the board (the mask cuts them at the case's back edge). Corners where the top face's straight edges meet: back-left and the two front corners read on zoom crops (the front ones on the top edge of the front face, not on the foot below); the back-right corner is hidden behind the Backspace cap and is the meeting of the back edge (through the back-left corner) and the right edge (through the front-right corner), their directions taken from the key plane's vanishing points (keys.py fit); the same construction puts the front-left corner within 4 px of where it was read. Profile oem and the MX build are cues (sculpted rows; MX-style clear housings under the bottom-row caps); the caps sit in a rim round the plate: framed. Colours as albedo: the dark caps read lighter in the photo.",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude)"
+}

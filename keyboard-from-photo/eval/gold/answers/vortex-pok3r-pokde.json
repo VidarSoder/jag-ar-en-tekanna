@@ -1,0 +1,28 @@
+{
+  "id": "vortex-pok3r-pokde",
+  "corners": [
+    [0.028, 0.3434],
+    [0.981, 0.3434],
+    [0.996, 0.866],
+    [0.011, 0.86]
+  ],
+  "reading": {
+    "ref": "qmk:60_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1c1c1e",
+      "alphaCap": "#2f3237",
+      "alphaLegend": "#d6d6d4",
+      "modifierCap": "#2f3237",
+      "accentCap": null
+    }
+  },
+  "notes": "A classic Vortex POK3R (VTG-6100, black, Cherry MX Red, no backlight) from straight above on a light beige desk. 60 % ANSI, 61 keys, key for key qmk:60_ansi: Esc in the number row's first slot, a 2 u Backspace; Tab 1.5, backslash 1.5; Caps Lock 1.75, Enter 2.25; left Shift 2.25, right Shift 2.75; Ctrl, Win, Alt at 1.25 u, a 6.25 u blank space bar, Alt, Fn, Pn, Ctrl at 1.25 u. Every cap the same dark grey with light grey top-printed legends (modifier names spelled out in small caps near the left or right edge) and the Fn layer printed on the caps' fronts (F1-F12, arrows, Home/End, PgUp/PgDn, Ins/Del, Layer 2-4); no accent caps. Profile oem from the maker's spec and the review's side photos (not judged from straight above). Build mx-plate-pcb: Cherry MX on a plate in an aluminium case (spec, the review's box label); switches not seen here. Exposure floating: the case rim stands about level with the plate, and the switch housings show above it in the review's side and front photos (lanoc.org, the 2016 Pok3r RGB in the same case); from straight above the rim is seen round the caps. Colours: the caps read navy blue under the cool light; the plastic is dark grey, the case black anodised aluminium, judged by eye. Corners: the outer outline of the case's top rim, where its straight edges meet (rounded corners), read on 3x zoom crops and the mask's edge rows; the board looks about 1.5 % wider at the front than at the back, a slight keystone from the camera, and no side face is seen.",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude)"
+}

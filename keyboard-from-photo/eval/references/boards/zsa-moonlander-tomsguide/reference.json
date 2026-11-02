@@ -1,0 +1,1892 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "zsa-moonlander-tomsguide",
+  "name": "ZSA Moonlander Mark I, white, split with thumb modules and wings",
+  "form": {
+   "size": "other",
+   "arrangement": "column-stagger",
+   "split": "split",
+   "height": "standard",
+   "keyCount": 72
+  },
+  "layout": {
+   "standard": "none",
+   "functionRow": "none",
+   "numpad": "none",
+   "navCluster": "none"
+  },
+  "keys": [
+   {
+    "x": 0.0,
+    "y": 0.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "–"
+    },
+    "body": "left"
+   },
+   {
+    "x": 0.0,
+    "y": 1.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "–"
+    },
+    "body": "left"
+   },
+   {
+    "x": 0.0,
+    "y": 2.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "–"
+    },
+    "body": "left"
+   },
+   {
+    "x": 0.0,
+    "y": 3.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "–"
+    },
+    "body": "left"
+   },
+   {
+    "x": 0.0,
+    "y": 4.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "~"
+    },
+    "body": "left"
+   },
+   {
+    "x": 1.0,
+    "y": 0.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "1"
+    },
+    "body": "left"
+   },
+   {
+    "x": 1.0,
+    "y": 1.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Q"
+    },
+    "body": "left"
+   },
+   {
+    "x": 1.0,
+    "y": 2.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "A"
+    },
+    "body": "left"
+   },
+   {
+    "x": 1.0,
+    "y": 3.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Z"
+    },
+    "body": "left"
+   },
+   {
+    "x": 1.0,
+    "y": 4.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "–"
+    },
+    "body": "left"
+   },
+   {
+    "x": 2.0,
+    "y": 0.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "2"
+    },
+    "body": "left"
+   },
+   {
+    "x": 2.0,
+    "y": 1.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "W"
+    },
+    "body": "left"
+   },
+   {
+    "x": 2.0,
+    "y": 2.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "S"
+    },
+    "body": "left"
+   },
+   {
+    "x": 2.0,
+    "y": 3.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "X"
+    },
+    "body": "left"
+   },
+   {
+    "x": 2.0,
+    "y": 4.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "–"
+    },
+    "body": "left"
+   },
+   {
+    "x": 3.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "3"
+    },
+    "body": "left"
+   },
+   {
+    "x": 3.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "E"
+    },
+    "body": "left"
+   },
+   {
+    "x": 3.0,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "D"
+    },
+    "body": "left"
+   },
+   {
+    "x": 3.0,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "C"
+    },
+    "body": "left"
+   },
+   {
+    "x": 3.0,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "◁"
+    },
+    "body": "left"
+   },
+   {
+    "x": 4.0,
+    "y": 0.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "4"
+    },
+    "body": "left"
+   },
+   {
+    "x": 4.0,
+    "y": 1.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "R"
+    },
+    "body": "left"
+   },
+   {
+    "x": 4.0,
+    "y": 2.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "F"
+    },
+    "body": "left"
+   },
+   {
+    "x": 4.0,
+    "y": 3.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "V"
+    },
+    "body": "left"
+   },
+   {
+    "x": 4.0,
+    "y": 4.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "▷"
+    },
+    "body": "left"
+   },
+   {
+    "x": 5.0,
+    "y": 0.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "5"
+    },
+    "body": "left"
+   },
+   {
+    "x": 5.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "T"
+    },
+    "body": "left"
+   },
+   {
+    "x": 5.0,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "G"
+    },
+    "body": "left"
+   },
+   {
+    "x": 5.0,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "B"
+    },
+    "body": "left"
+   },
+   {
+    "x": 6.0,
+    "y": 0.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "–"
+    },
+    "body": "left"
+   },
+   {
+    "x": 6.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "–"
+    },
+    "body": "left"
+   },
+   {
+    "x": 6.0,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "–"
+    },
+    "body": "left"
+   },
+   {
+    "x": 7.05,
+    "y": 3.98,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left",
+    "r": 45.5,
+    "rx": 7.05,
+    "ry": 3.98,
+    "colour": {
+     "cap": "#d8301c"
+    }
+   },
+   {
+    "x": 7.05,
+    "y": 4.98,
+    "w": 1.0,
+    "h": 1.5,
+    "profileRow": "R2",
+    "legend": {
+     "main": "–"
+    },
+    "body": "left",
+    "r": 45.5,
+    "rx": 7.05,
+    "ry": 3.98
+   },
+   {
+    "x": 8.05,
+    "y": 4.98,
+    "w": 1.0,
+    "h": 1.5,
+    "profileRow": "R2",
+    "legend": {
+     "main": "–"
+    },
+    "body": "left",
+    "r": 45.5,
+    "rx": 7.05,
+    "ry": 3.98
+   },
+   {
+    "x": 9.05,
+    "y": 4.98,
+    "w": 1.0,
+    "h": 1.5,
+    "profileRow": "R2",
+    "legend": {
+     "main": "–"
+    },
+    "body": "left",
+    "r": 45.5,
+    "rx": 7.05,
+    "ry": 3.98
+   },
+   {
+    "x": 13.0,
+    "y": 0.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "–"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "–"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "–"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": 0.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "6"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Y"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "H"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "N"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 0.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "7"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 1.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "U"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 2.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "J"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 3.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "M"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 4.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "△"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 16.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "8"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 16.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "I"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 16.0,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "K"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 16.0,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "layout": "nordic"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 16.0,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "▽"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 17.0,
+    "y": 0.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "9"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 17.0,
+    "y": 1.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "O"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 17.0,
+    "y": 2.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "L"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 17.0,
+    "y": 3.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "layout": "nordic"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 17.0,
+    "y": 4.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "[",
+     "shift": "{",
+     "layout": "nordic"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 18.0,
+    "y": 0.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "0"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 18.0,
+    "y": 1.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "P"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 18.0,
+    "y": 2.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": ";",
+     "shift": ":",
+     "layout": "nordic"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 18.0,
+    "y": 3.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "layout": "nordic"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 18.0,
+    "y": 4.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "]",
+     "shift": "}",
+     "layout": "nordic"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 19.0,
+    "y": 0.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "–"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 19.0,
+    "y": 1.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "–"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 19.0,
+    "y": 2.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "–"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 19.0,
+    "y": 3.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "–"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 19.0,
+    "y": 4.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "–"
+    },
+    "body": "right",
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 11.52,
+    "y": 6.24,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right",
+    "r": -42.6,
+    "rx": 10.52,
+    "ry": 6.24,
+    "colour": {
+     "cap": "#d8301c"
+    }
+   },
+   {
+    "x": 10.52,
+    "y": 7.24,
+    "w": 1.0,
+    "h": 1.5,
+    "profileRow": "R2",
+    "legend": {
+     "main": "–"
+    },
+    "body": "right",
+    "r": -42.6,
+    "rx": 10.52,
+    "ry": 6.24,
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 11.52,
+    "y": 7.24,
+    "w": 1.0,
+    "h": 1.5,
+    "profileRow": "R2",
+    "legend": {
+     "main": "–"
+    },
+    "body": "right",
+    "r": -42.6,
+    "rx": 10.52,
+    "ry": 6.24,
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   },
+   {
+    "x": 12.52,
+    "y": 7.24,
+    "w": 1.0,
+    "h": 1.5,
+    "profileRow": "R2",
+    "legend": {
+     "main": "–"
+    },
+    "body": "right",
+    "r": -42.6,
+    "rx": 10.52,
+    "ry": 6.24,
+    "colour": {
+     "legend": "#62b6f2"
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "dsa",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "unknown",
+    "method": "double-shot",
+    "placement": "centered"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#ecebe5",
+     "legend": "#e58fd6"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "The Moonlander takes hot-swap MX-style switches (catalog/boards.json zsa-split: Moonlander, ten switch types, hot-swappable); the switches are not seen. Plate, PCB and stabilizers drawn are the MX build's typical ones (assumed). The plate is drawn in the case's white: what shows between the floating caps is the case's white top."
+   },
+   "plate": {
+    "colour": "#e6e4dc"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "halves",
+   "sideProfile": "flat",
+   "heightMm": {
+    "front": 13.0,
+    "back": 13.0
+   },
+   "colour": "#e6e4dc",
+   "bezelMm": {
+    "left": 0.0,
+    "top": 0.0,
+    "right": 0.0,
+    "bottom": 0.0
+   },
+   "keySinkMm": -7.4,
+   "cornerRadiusMm": 4.0,
+   "footprintMm": {
+    "width": 446.3,
+    "depth": 276.7
+   }
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/private/photos/zsa-moonlander-tomsguide.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/case/heightMm": {
+    "source": "inferred",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "catalog/boards.json zsa-split (Moonlander) gives 30 mm a half including keycaps; the top's height is inferred from that less the caps over MX switches (about 7.4 mm to the cap's seat and 9 mm of cap): about 13 mm, flat. Seen from nearly above, so the photo barely constrains it."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "MX switches on a plate level with the case top, caps floating over it: housing 6.6 mm above the plate + 0.8 mm seat."
+   },
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Uniform-height caps with steep sides and small dished tops (ZSA's uniform profile), drawn with the profile table's DSA (uniform, one row): the nearest shape it has, not ZSA's own."
+   },
+   "/keys": {
+    "source": "seen",
+    "by": "claude",
+    "note": "72 keys counted in the photo, 36 a half: columns of 5, 5, 5, 5, 5, 4 and 3 keys (left, mirrored on the right) and the thumb module's red key and three 1 x 1.5 u keys. The column stagger started from QMK's zsa/moonlander LAYOUT (description/layouts/products.json catalog:zsa-moonlander) and fitted per column; the thumb modules' turns (45.5 and -42.6 degrees against their halves) and places fitted to the three thumb keys' top centres read on zoomed crops (each half held at its seven anchors on key-top centres, hold: true, since the seam search pulled the grid off the caps). The red key's pentagonal cap is drawn as a 2 x 1 u key (approximation)."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Legends read key by key: letters, digits, ; : , < . > / ? [ { ] } and arrows; the outer and inner columns' and the thumb keys' modifiers carry only a short bar (drawn as an en dash). The legends shine through and are lit by the RGB: drawn in their lit colours (pink on the left, blue on the right), not the translucent plastic's near-white. ZSA's logo and the LEDs' window are left out (a private photo: nothing printed is taken from it)."
+   },
+   "/case/outline": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Each half's case with its thumb module, and each wing, read as corners in the photo (layout.json bodies.<id>.outlinePx) from the checked gold mask's outline (simplified to 2 px) split where the wing meets the case. The thumb module is a separate hinged part, drawn as one solid with its half; the wings are keyless palm-rest bodies at 12 mm (assumed: a little lower than the key deck). The tenting legs, the cables and the plugs are not drawn."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "by": "claude",
+    "note": "Key pitch 19.05 mm (MX), no other scale. Checked against catalog/boards.json zsa-split, variant Moonlander (170 x 250 mm a half with the wing, 170 mm deep without it, 30 mm high with caps): measured along the left half's own axes in the photo at the anchors' 57 px per u, the half is about 167 mm wide (thumb module included), about 165 mm deep without the wing and about 249 mm with it, within 3 % of the sourced numbers, so the pitch is kept and the outlines are not scaled. check.json's footprint is both halves as they lie on the desk (apart), not one half."
+   },
+   "/keys/32/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/68/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "Not used: each body's case is its own outline (bodies[].shell.outlineMm)."
+   },
+   "/bodies": {
+    "source": "measured",
+    "by": "claude",
+    "note": "Each body's keys fitted on their own (measuring/keys.py); placements from a rigid fit of each body's layout onto its keys on the key plane (the reference body, left, where the layout draws it; rms {'left': 3.19, 'right': 4.14} mm). Outlines: corners read by eye on the case's top face, put on it through the fitted camera."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-11-01 (a private gold photo: tomsguide.com, no open licence). A ZSA Moonlander Mark I, white, the two halves apart on a wooden desk seen from nearly straight above (the left half turned about 5 degrees counter-clockwise, the right about 4 clockwise), each with its USB-C or TRRS cable plugged in at the back and its tenting legs folded (neither modelled). 36 keys a half, counted in the photo: a column-staggered block of rows of 7, 7, 7, 6 and 5 keys and a thumb module turned about 45 degrees (the right one about 43 the other way) (the red thumb key over three 1 x 1.5 u keys). White caps with shine-through legends lit by the RGB (pink on the left, cyan to blue on the right), the outer and inner columns' modifiers marked with a short bar. Each half's wing (palm rest) is part of its case: a keyless body.",
+  "bodies": [
+   {
+    "id": "left",
+    "role": "left",
+    "shell": {
+     "outline": "polygon",
+     "outlineMm": [
+      [
+       131.08,
+       152.14
+      ],
+      [
+       125.0,
+       149.0
+      ],
+      [
+       95.17,
+       125.09
+      ],
+      [
+       91.19,
+       121.64
+      ],
+      [
+       90.44,
+       118.76
+      ],
+      [
+       84.76,
+       114.36
+      ],
+      [
+       82.21,
+       115.81
+      ],
+      [
+       -15.85,
+       119.34
+      ],
+      [
+       -12.11,
+       117.3
+      ],
+      [
+       -11.84,
+       115.91
+      ],
+      [
+       -10.93,
+       98.6
+      ],
+      [
+       -5.08,
+       21.12
+      ],
+      [
+       -6.23,
+       11.5
+      ],
+      [
+       -2.83,
+       -1.53
+      ],
+      [
+       3.09,
+       -4.83
+      ],
+      [
+       24.28,
+       -4.6
+      ],
+      [
+       28.05,
+       -6.02
+      ],
+      [
+       39.09,
+       -5.7
+      ],
+      [
+       43.18,
+       -4.45
+      ],
+      [
+       98.23,
+       -5.32
+      ],
+      [
+       98.8,
+       -4.61
+      ],
+      [
+       134.48,
+       -4.04
+      ],
+      [
+       136.78,
+       -2.21
+      ],
+      [
+       141.7,
+       8.81
+      ],
+      [
+       140.56,
+       16.78
+      ],
+      [
+       140.66,
+       61.7
+      ],
+      [
+       141.92,
+       62.92
+      ],
+      [
+       143.77,
+       61.69
+      ],
+      [
+       149.92,
+       82.05
+      ],
+      [
+       150.97,
+       89.42
+      ],
+      [
+       152.1,
+       90.47
+      ],
+      [
+       151.45,
+       90.73
+      ],
+      [
+       152.13,
+       95.87
+      ],
+      [
+       156.61,
+       117.72
+      ],
+      [
+       157.62,
+       128.52
+      ],
+      [
+       156.88,
+       132.38
+      ],
+      [
+       154.95,
+       135.51
+      ],
+      [
+       145.68,
+       144.37
+      ],
+      [
+       139.08,
+       150.04
+      ]
+     ],
+     "footprintMm": {
+      "width": 173.5,
+      "depth": 158.2
+     }
+    }
+   },
+   {
+    "id": "right",
+    "role": "right",
+    "placement": {
+     "dxMm": 33.87,
+     "dyMm": 14.31,
+     "yawDeg": 8.37
+    },
+    "shell": {
+     "outline": "polygon",
+     "outlineMm": [
+      [
+       243.94,
+       154.47
+      ],
+      [
+       239.39,
+       154.04
+      ],
+      [
+       236.02,
+       152.22
+      ],
+      [
+       220.71,
+       138.41
+      ],
+      [
+       218.96,
+       136.23
+      ],
+      [
+       217.54,
+       125.94
+      ],
+      [
+       224.39,
+       96.5
+      ],
+      [
+       223.42,
+       95.93
+      ],
+      [
+       224.61,
+       95.22
+      ],
+      [
+       226.97,
+       85.01
+      ],
+      [
+       226.79,
+       82.51
+      ],
+      [
+       229.7,
+       75.44
+      ],
+      [
+       231.49,
+       74.39
+      ],
+      [
+       233.96,
+       65.49
+      ],
+      [
+       236.41,
+       65.01
+      ],
+      [
+       236.05,
+       31.24
+      ],
+      [
+       236.87,
+       19.1
+      ],
+      [
+       236.07,
+       15.76
+      ],
+      [
+       237.52,
+       8.51
+      ],
+      [
+       239.96,
+       7.99
+      ],
+      [
+       241.76,
+       0.99
+      ],
+      [
+       246.07,
+       -2.98
+      ],
+      [
+       274.13,
+       -3.79
+      ],
+      [
+       286.15,
+       -2.5
+      ],
+      [
+       371.56,
+       -4.36
+      ],
+      [
+       378.74,
+       -3.38
+      ],
+      [
+       383.56,
+       1.85
+      ],
+      [
+       384.87,
+       13.18
+      ],
+      [
+       383.47,
+       17.41
+      ],
+      [
+       383.29,
+       43.28
+      ],
+      [
+       388.26,
+       108.81
+      ],
+      [
+       387.97,
+       117.44
+      ],
+      [
+       388.99,
+       118.78
+      ],
+      [
+       296.44,
+       119.96
+      ],
+      [
+       294.89,
+       119.56
+      ],
+      [
+       294.8,
+       115.63
+      ],
+      [
+       293.62,
+       115.53
+      ],
+      [
+       284.1,
+       125.89
+      ],
+      [
+       261.21,
+       142.27
+      ],
+      [
+       249.53,
+       152.18
+      ]
+     ],
+     "footprintMm": {
+      "width": 171.4,
+      "depth": 158.8
+     }
+    }
+   },
+   {
+    "id": "wing-left",
+    "role": "palm-rest",
+    "shell": {
+     "heightMm": {
+      "front": 12.0,
+      "back": 12.0
+     },
+     "outline": "polygon",
+     "outlineMm": [
+      [
+       28.8,
+       248.84
+      ],
+      [
+       14.49,
+       247.22
+      ],
+      [
+       5.69,
+       242.78
+      ],
+      [
+       -2.25,
+       235.93
+      ],
+      [
+       -9.47,
+       223.32
+      ],
+      [
+       -16.23,
+       190.6
+      ],
+      [
+       -18.41,
+       170.24
+      ],
+      [
+       -18.87,
+       133.47
+      ],
+      [
+       -18.18,
+       124.26
+      ],
+      [
+       -16.26,
+       119.6
+      ],
+      [
+       82.49,
+       115.95
+      ],
+      [
+       82.03,
+       130.59
+      ],
+      [
+       76.02,
+       150.22
+      ],
+      [
+       70.17,
+       180.35
+      ],
+      [
+       67.94,
+       202.03
+      ],
+      [
+       67.68,
+       219.97
+      ],
+      [
+       59.58,
+       233.18
+      ],
+      [
+       50.62,
+       241.04
+      ],
+      [
+       40.63,
+       246.49
+      ]
+     ],
+     "footprintMm": {
+      "width": 101.4,
+      "depth": 132.9
+     }
+    }
+   },
+   {
+    "id": "wing-right",
+    "role": "palm-rest",
+    "shell": {
+     "heightMm": {
+      "front": 12.0,
+      "back": 12.0
+     },
+     "outline": "polygon",
+     "outlineMm": [
+      [
+       361.71,
+       270.67
+      ],
+      [
+       345.52,
+       266.31
+      ],
+      [
+       338.26,
+       261.53
+      ],
+      [
+       331.65,
+       254.77
+      ],
+      [
+       323.46,
+       240.03
+      ],
+      [
+       322.65,
+       229.33
+      ],
+      [
+       325.41,
+       205.06
+      ],
+      [
+       325.5,
+       190.45
+      ],
+      [
+       323.55,
+       162.55
+      ],
+      [
+       321.24,
+       148.16
+      ],
+      [
+       322.38,
+       134.0
+      ],
+      [
+       410.32,
+       145.57
+      ],
+      [
+       418.74,
+       147.46
+      ],
+      [
+       421.01,
+       149.97
+      ],
+      [
+       420.43,
+       160.49
+      ],
+      [
+       415.6,
+       193.85
+      ],
+      [
+       409.02,
+       220.66
+      ],
+      [
+       406.11,
+       225.96
+      ],
+      [
+       400.9,
+       243.85
+      ],
+      [
+       395.6,
+       254.11
+      ],
+      [
+       388.32,
+       261.92
+      ],
+      [
+       376.79,
+       268.02
+      ],
+      [
+       369.08,
+       270.33
+      ]
+     ],
+     "footprintMm": {
+      "width": 99.8,
+      "depth": 136.7
+     }
+    }
+   }
+  ]
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.9905511811023622,
+   -0.316010498687664,
+   22.43798631993264,
+   14.208398950131233
+  ],
+  "frontHeightMm": 13.0,
+  "backHeightMm": 13.0,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": -7.4
+ },
+ "legendColour": "#e58fd6",
+ "legendDrawing": {
+  "0": {
+   "style": "center"
+  },
+  "1": {
+   "style": "center"
+  },
+  "2": {
+   "style": "center"
+  },
+  "3": {
+   "style": "center"
+  },
+  "4": {
+   "style": "center"
+  },
+  "5": {
+   "style": "center"
+  },
+  "6": {
+   "style": "center"
+  },
+  "7": {
+   "style": "center"
+  },
+  "8": {
+   "style": "center"
+  },
+  "9": {
+   "style": "center"
+  },
+  "10": {
+   "style": "center"
+  },
+  "11": {
+   "style": "center"
+  },
+  "12": {
+   "style": "center"
+  },
+  "13": {
+   "style": "center"
+  },
+  "14": {
+   "style": "center"
+  },
+  "15": {
+   "style": "center"
+  },
+  "16": {
+   "style": "center"
+  },
+  "17": {
+   "style": "center"
+  },
+  "18": {
+   "style": "center"
+  },
+  "19": {
+   "style": "center"
+  },
+  "20": {
+   "style": "center"
+  },
+  "21": {
+   "style": "center"
+  },
+  "22": {
+   "style": "center"
+  },
+  "23": {
+   "style": "center"
+  },
+  "24": {
+   "style": "center"
+  },
+  "25": {
+   "style": "center"
+  },
+  "26": {
+   "style": "center"
+  },
+  "27": {
+   "style": "center"
+  },
+  "28": {
+   "style": "center"
+  },
+  "29": {
+   "style": "center"
+  },
+  "30": {
+   "style": "center"
+  },
+  "31": {
+   "style": "center"
+  },
+  "32": {
+   "style": "center"
+  },
+  "33": {
+   "style": "center"
+  },
+  "34": {
+   "style": "center"
+  },
+  "35": {
+   "style": "center"
+  },
+  "36": {
+   "style": "center"
+  },
+  "37": {
+   "style": "center"
+  },
+  "38": {
+   "style": "center"
+  },
+  "39": {
+   "style": "center"
+  },
+  "40": {
+   "style": "center"
+  },
+  "41": {
+   "style": "center"
+  },
+  "42": {
+   "style": "center"
+  },
+  "43": {
+   "style": "center"
+  },
+  "44": {
+   "style": "center"
+  },
+  "45": {
+   "style": "center"
+  },
+  "46": {
+   "style": "center"
+  },
+  "47": {
+   "style": "center"
+  },
+  "48": {
+   "style": "center"
+  },
+  "49": {
+   "style": "center"
+  },
+  "50": {
+   "style": "center"
+  },
+  "51": {
+   "style": "nordic"
+  },
+  "52": {
+   "style": "center"
+  },
+  "53": {
+   "style": "center"
+  },
+  "54": {
+   "style": "center"
+  },
+  "55": {
+   "style": "center"
+  },
+  "56": {
+   "style": "nordic"
+  },
+  "57": {
+   "style": "nordic"
+  },
+  "58": {
+   "style": "center"
+  },
+  "59": {
+   "style": "center"
+  },
+  "60": {
+   "style": "nordic"
+  },
+  "61": {
+   "style": "nordic"
+  },
+  "62": {
+   "style": "nordic"
+  },
+  "63": {
+   "style": "center"
+  },
+  "64": {
+   "style": "center"
+  },
+  "65": {
+   "style": "center"
+  },
+  "66": {
+   "style": "center"
+  },
+  "67": {
+   "style": "center"
+  },
+  "68": {
+   "style": "center"
+  },
+  "69": {
+   "style": "center"
+  },
+  "70": {
+   "style": "center"
+  },
+  "71": {
+   "style": "center"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 14.4,
+ "camera": {
+  "focalPx": 2020.97,
+  "rotvec": [
+   0.244516,
+   0.061937,
+   -0.090977
+  ],
+  "translationMm": [
+   -186.342,
+   172.71,
+   688.278
+  ],
+  "k1": -0.6,
+  "imagePx": [
+   1920,
+   1080
+  ],
+  "positionMm": [
+   249.2,
+   313.1,
+   615.0
+  ]
+ }
+}

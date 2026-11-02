@@ -1,0 +1,735 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01: a Meletrix Zoom65 in a dark green aluminium case with a brass knob, a studio shot on grey from the front left, steep (about 60 degrees off vertical) and turned about 30 degrees (the back runs up to the right). 65 % ANSI with a blocker, 66 keys and the knob: Esc and the number row with a 2 u Backspace, then the knob module (a brass knob) at the top right; Tab 1.5, \\ 1.5, Pgup; Caps Lock 1.75, a 2.25 u Enter, Del; Shift 2.25, a 1.75 u right Shift, Up, End; Ctrl, Win, Alt at 1.25, a 6.25 u space bar, Alt and Fn at 1.25, half a unit of case, the arrows (the seam fit sets the arrow cluster about 0.2 u towards the front of the rows' line; seen on zoom crops: End sits higher than Up by more than the row's slope). A two-colour set: dark green caps with white legends, cream Esc, Enter and space bar with grey legends. Legends at the upper left (letters and words; the shifted sign above the digit or the unshifted sign); the right column reads Pgup, Del, End from the back (not the catalog's Del, PgUp order). Placed by anchors (key-top centres marked by eye on brightened zoom crops). The case corners for straightening are the answers' corners (the mask-outline corner fit fails on this steep photo); the anchors place the keys.",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ],
+  "col": [
+   15,
+   0
+  ],
+  "arrows": [
+   13,
+   0
+  ]
+ },
+ "guess": [
+  70,
+  10,
+  10
+ ],
+ "boardU": [
+  16.6,
+  5.8
+ ],
+ "corners": [
+  [
+   158.0,
+   610.0
+  ],
+  [
+   1470.9,
+   208.1
+  ],
+  [
+   1767.9,
+   488.0
+  ],
+  [
+   372.1,
+   1000.0
+  ]
+ ],
+ "anchors": [
+  {
+   "u": [
+    0.75,
+    1.5
+   ],
+   "px": [
+    322,
+    669
+   ],
+   "key": "Tab"
+  },
+  {
+   "u": [
+    0.875,
+    2.5
+   ],
+   "px": [
+    374,
+    722
+   ],
+   "key": "Caps Lock"
+  },
+  {
+   "u": [
+    1.125,
+    3.5
+   ],
+   "px": [
+    438,
+    783
+   ],
+   "key": "Shift"
+  },
+  {
+   "u": [
+    0.625,
+    4.5
+   ],
+   "px": [
+    437,
+    871
+   ],
+   "key": "Ctrl"
+  },
+  {
+   "u": [
+    1.875,
+    4.5
+   ],
+   "px": [
+    559,
+    825
+   ],
+   "key": "Win"
+  },
+  {
+   "u": [
+    2.25,
+    2.5
+   ],
+   "px": [
+    504,
+    682
+   ],
+   "key": "A"
+  },
+  {
+   "u": [
+    6.0,
+    1.5
+   ],
+   "px": [
+    792,
+    511
+   ],
+   "key": "T"
+  },
+  {
+   "u": [
+    6.25,
+    2.5
+   ],
+   "px": [
+    859,
+    566
+   ],
+   "key": "G"
+  },
+  {
+   "u": [
+    5.75,
+    3.5
+   ],
+   "px": [
+    867,
+    635
+   ],
+   "key": "V"
+  },
+  {
+   "u": [
+    8.0,
+    1.5
+   ],
+   "px": [
+    955,
+    460
+   ],
+   "key": "U"
+  },
+  {
+   "u": [
+    10.0,
+    1.5
+   ],
+   "px": [
+    1118,
+    408
+   ],
+   "key": "O"
+  },
+  {
+   "u": [
+    14.0,
+    0.5
+   ],
+   "px": [
+    1342,
+    264
+   ],
+   "key": "Backspace"
+  },
+  {
+   "u": [
+    14.25,
+    1.5
+   ],
+   "px": [
+    1419,
+    312
+   ],
+   "key": "\\"
+  },
+  {
+   "u": [
+    13.125,
+    3.5
+   ],
+   "px": [
+    1430,
+    445
+   ],
+   "key": "Right Shift"
+  },
+  {
+   "u": [
+    14.5,
+    3.5
+   ],
+   "px": [
+    1540,
+    405
+   ],
+   "key": "Up"
+  },
+  {
+   "u": [
+    15.5,
+    3.5
+   ],
+   "px": [
+    1615,
+    382
+   ],
+   "key": "End"
+  },
+  {
+   "u": [
+    13.5,
+    4.5
+   ],
+   "px": [
+    1525,
+    480
+   ],
+   "key": "Left"
+  },
+  {
+   "u": [
+    15.5,
+    4.5
+   ],
+   "px": [
+    1672,
+    432
+   ],
+   "key": "Right"
+  },
+  {
+   "u": [
+    11.875,
+    4.5
+   ],
+   "px": [
+    1405,
+    525
+   ],
+   "key": "Fn"
+  },
+  {
+   "u": [
+    15.5,
+    1.5
+   ],
+   "px": [
+    1510,
+    285
+   ],
+   "key": "Pgup"
+  }
+ ],
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   2,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   3,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75"
+  ],
+  [
+   "main",
+   4,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Fn:1.25"
+  ],
+  [
+   "col",
+   1,
+   "Pgup:1"
+  ],
+  [
+   "col",
+   2,
+   "Del:1"
+  ],
+  [
+   "col",
+   3,
+   "End:1"
+  ],
+  [
+   "arrows",
+   3,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   4,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Esc": {
+   "main": "Esc",
+   "style": "left-small"
+  },
+  "Backspace": {
+   "main": "Backspace",
+   "style": "left-small"
+  },
+  "Tab": {
+   "main": "Tab",
+   "style": "left-small"
+  },
+  "Caps Lock": {
+   "main": "CapsLock",
+   "style": "left-small"
+  },
+  "Enter": {
+   "main": "Enter",
+   "style": "left-small"
+  },
+  "Shift": {
+   "main": "Shift",
+   "style": "left-small"
+  },
+  "Right Shift": {
+   "main": "Shift",
+   "style": "left-small"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Win": {
+   "main": "Win",
+   "style": "left-small"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "left-small"
+  },
+  "Pgup": {
+   "main": "Pgup",
+   "style": "left-small"
+  },
+  "Del": {
+   "main": "Del",
+   "style": "left-small"
+  },
+  "End": {
+   "main": "End",
+   "style": "left-small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#e8e8e6",
+ "legendColours": {
+  "Esc": "#8a8580",
+  "Enter": "#8a8580"
+ },
+ "describe": {
+  "name": "Meletrix Zoom65, dark green, dark green and cream caps, brass knob",
+  "colours": {
+   "case": "#2f3d3c",
+   "cap": "#2c3836",
+   "legend": "#e8e8e6",
+   "keys": {
+    "Esc": "#e9e1d4",
+    "Enter": "#e9e1d4",
+    "Space": "#e9e1d4"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json meletrix-zoom65: a kit for MX-style switches on a plate over a PCB (the switches are not seen)."
+   }
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "knob",
+     "x": 15.5,
+     "y": 0.5,
+     "diameterMm": 16.0,
+     "label": "the knob module's rotary knob (volume by default)",
+     "colour": "#c9b27a"
+    }
+   ]
+  },
+  "frontHeightMm": 18.0,
+  "backHeightMm": 30.0,
+  "cornerRadiusMm": 6.0,
+  "keySinkMm": 1.0,
+  "caseCentred": false,
+  "fitHeights": true,
+  "cornersInCamera": false,
+  "form": {
+   "size": "65",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "high"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:meletrix-zoom65",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "none",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "top-left"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 6.0
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Low sculpted caps in the side view, a GMK-style set: Cherry profile (a cue; the kit is sold without caps)."
+   },
+   "/case/heightMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "catalog/boards.json meletrix-zoom65 gives a 6.5 degree typing angle and a 'forehead height' of 22.33 mm it does not define (the front height there is a typo); no usable height, so both heights are fitted to the gold silhouette through the camera."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "catalog/boards.json meletrix-zoom65 gives no width or depth: the key grid at 19.05 mm per u and the case's extent fitted to the gold silhouette (a steep photo)."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "A high rim round the plate; the caps' skirts about level with it (seen at the front)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US ANSI signs."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "White legends on the green caps, grey on the cream ones; letters, digits and words at the upper left (drawn centred for letters, at the left for words). Logos and printed text on the case are left out (a private photo: no decals from it)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Dark green caps (sampled #354343 on lit tops), cream Esc, Enter and space bar; dark plastic taken a little darker than its lit pixels."
+   },
+   "/features/controls": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "A brass knob in the module zone at the top right (catalog/boards.json meletrix-zoom65: an LCD module by default, knob modules sold separately); its size read by eye against the keys, drawn as the builder's simple knob."
+   }
+  }
+ }
+}

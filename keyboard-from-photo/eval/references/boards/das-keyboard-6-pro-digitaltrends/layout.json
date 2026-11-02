@@ -1,0 +1,851 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-02: a Das Keyboard 6 Professional, black, US ANSI, full size, seen nearly from above and a little from the front (the fitted camera about 27 degrees off vertical) on a light wooden floor, its white backlight on (the legends read pale cyan-white, blue light between the caps). 104 keys counted: Esc and three groups of four F-keys (1, 0.5 and 0.5 u gaps), the F-row 0.25 u above the number row; ANSI main block (2 u Backspace with an arrow, 1.5 u Tab and \\, 1.75 u Caps Lock, 2.25 u Enter and left Shift, 2.75 u right Shift); bottom row Ctrl, Win (the Das chevron), Alt at 1.25 u, a 6.25 u space bar, Alt, Win, Menu, Ctrl at 1.25 u; PrtSc/ScrLk/Pause and the nav block 0.25 u right of the main block, inverted-T arrows; the numpad 0.25 u right of the nav block (2-row + and Enter, 2 u 0). Fitted by the seam search with the outline's corners read by eye; the nav, arrow and numpad blocks held at their standard places (15.25 and 18.5 u: the seam search put them 0.1 to 0.2 u apart from each other, which a standard 104-key board does not do). The case's outline steps back behind the numpad (a raised-looking corner that holds the sleep button, three indicator lights, a three-part button bar and the volume knob): read as one body `main` with its top face's outline in photo px (outlinePx), the back-right corner extrapolated under the knob. The knob and the buttons are features (centres read on zoom crops, put into u through keys.py's fit); the indicator lights and the Das Keyboard wordmark on the back edge are left out (a private photo: no decals). Das prints the unshifted sign above the shifted one on the number row and punctuation; the builder's stack style draws shift above, so those keys show the two signs swapped (the legend data is right).",
+ "corners": [
+  [
+   85,
+   485
+  ],
+  [
+   1804,
+   444
+  ],
+  [
+   1882,
+   953
+  ],
+  [
+   20,
+   976
+  ]
+ ],
+ "guess": [
+  76,
+  22,
+  8
+ ],
+ "perspective": true,
+ "legends": {
+  "Esc": {
+   "main": "ESC",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "`": {
+   "main": "`",
+   "style": "stack",
+   "shift": "~"
+  },
+  "1": {
+   "main": "1",
+   "style": "stack",
+   "shift": "!"
+  },
+  "2": {
+   "main": "2",
+   "style": "stack",
+   "shift": "@"
+  },
+  "3": {
+   "main": "3",
+   "style": "stack",
+   "shift": "#"
+  },
+  "4": {
+   "main": "4",
+   "style": "stack",
+   "shift": "$"
+  },
+  "5": {
+   "main": "5",
+   "style": "stack",
+   "shift": "%"
+  },
+  "6": {
+   "main": "6",
+   "style": "stack",
+   "shift": "^"
+  },
+  "7": {
+   "main": "7",
+   "style": "stack",
+   "shift": "&"
+  },
+  "8": {
+   "main": "8",
+   "style": "stack",
+   "shift": "*"
+  },
+  "9": {
+   "main": "9",
+   "style": "stack",
+   "shift": "("
+  },
+  "0": {
+   "main": "0",
+   "style": "stack",
+   "shift": ")"
+  },
+  "-": {
+   "main": "-",
+   "style": "stack",
+   "shift": "_"
+  },
+  "=": {
+   "main": "=",
+   "style": "stack",
+   "shift": "+"
+  },
+  "[": {
+   "main": "[",
+   "style": "stack",
+   "shift": "{"
+  },
+  "]": {
+   "main": "]",
+   "style": "stack",
+   "shift": "}"
+  },
+  ";": {
+   "main": ";",
+   "style": "stack",
+   "shift": ":"
+  },
+  "'": {
+   "main": "'",
+   "style": "stack",
+   "shift": "\""
+  },
+  ",": {
+   "main": ",",
+   "style": "stack",
+   "shift": "<"
+  },
+  ".": {
+   "main": ".",
+   "style": "stack",
+   "shift": ">"
+  },
+  "/": {
+   "main": "/",
+   "style": "stack",
+   "shift": "?"
+  },
+  "\\": {
+   "main": "\\",
+   "style": "stack",
+   "shift": "|"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "↹",
+   "style": "center"
+  },
+  "Caps Lock": {
+   "main": "⇪",
+   "style": "center"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Win": {
+   "main": "❯",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Space": {
+   "main": "▬",
+   "style": "center"
+  },
+  "Right Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Right Win": {
+   "main": "❯",
+   "style": "center"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Right Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "PrtSc": {
+   "main": "PRT SC",
+   "style": "small"
+  },
+  "ScrLk": {
+   "main": "SCR LK",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "PAUSE",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "INS",
+   "style": "small"
+  },
+  "Home": {
+   "main": "HOME",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "PG ▲",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "DEL",
+   "style": "small"
+  },
+  "End": {
+   "main": "END",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "PG ▼",
+   "style": "small"
+  },
+  "Up": {
+   "main": "▲",
+   "style": "center"
+  },
+  "Left": {
+   "main": "◀",
+   "style": "center"
+  },
+  "Down": {
+   "main": "▼",
+   "style": "center"
+  },
+  "Right": {
+   "main": "▶",
+   "style": "center"
+  },
+  "Num Lock": {
+   "main": "NUM",
+   "style": "small"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "–",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Pad 7": {
+   "main": "7",
+   "style": "numpad",
+   "extra": [
+    "HOME"
+   ]
+  },
+  "Pad 8": {
+   "main": "8",
+   "style": "numpad",
+   "extra": [
+    "▲"
+   ]
+  },
+  "Pad 9": {
+   "main": "9",
+   "style": "numpad",
+   "extra": [
+    "PG UP"
+   ]
+  },
+  "Pad 4": {
+   "main": "4",
+   "style": "numpad",
+   "extra": [
+    "◀"
+   ]
+  },
+  "Pad 6": {
+   "main": "6",
+   "style": "numpad",
+   "extra": [
+    "▶"
+   ]
+  },
+  "Pad 1": {
+   "main": "1",
+   "style": "numpad",
+   "extra": [
+    "END"
+   ]
+  },
+  "Pad 2": {
+   "main": "2",
+   "style": "numpad",
+   "extra": [
+    "▼"
+   ]
+  },
+  "Pad 3": {
+   "main": "3",
+   "style": "numpad",
+   "extra": [
+    "PG DN"
+   ]
+  },
+  "Pad 0": {
+   "main": "0",
+   "style": "numpad",
+   "extra": [
+    "INS"
+   ]
+  },
+  "Pad .": {
+   "main": ".",
+   "style": "numpad",
+   "extra": [
+    "DEL"
+   ]
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "numpad"
+  }
+ },
+ "worn": {},
+ "states": {},
+ "legendColour": "#c4e6f4",
+ "bodies": {
+  "main": {
+   "role": "main",
+   "rows": [
+    [
+     "f",
+     0,
+     "Esc:1 | _:1 | F1:1 | F2:1 | F3:1 | F4:1 | _:0.5 | F5:1 | F6:1 | F7:1 | F8:1 | _:0.5 | F9:1 | F10:1 | F11:1 | F12:1"
+    ],
+    [
+     "main",
+     1.25,
+     "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+    ],
+    [
+     "main",
+     2.25,
+     "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+    ],
+    [
+     "main",
+     3.25,
+     "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+    ],
+    [
+     "main",
+     4.25,
+     "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+    ],
+    [
+     "main",
+     5.25,
+     "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Right Win:1.25 | Menu:1.25 | Right Ctrl:1.25"
+    ],
+    [
+     "fnav",
+     0,
+     "PrtSc:1 | ScrLk:1 | Pause:1"
+    ],
+    [
+     "nav",
+     1.25,
+     "Insert:1 | Home:1 | Page Up:1"
+    ],
+    [
+     "nav",
+     2.25,
+     "Delete:1 | End:1 | Page Down:1"
+    ],
+    [
+     "arrows",
+     4.25,
+     "_:1 | Up:1"
+    ],
+    [
+     "arrows",
+     5.25,
+     "Left:1 | Down:1 | Right:1"
+    ],
+    [
+     "pad",
+     1.25,
+     "Num Lock:1 | Pad /:1 | Pad *:1 | Pad -:1"
+    ],
+    [
+     "pad",
+     2.25,
+     "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+    ],
+    [
+     "pad",
+     3.25,
+     "Pad 4:1 | Pad 5:1 | Pad 6:1"
+    ],
+    [
+     "pad",
+     4.25,
+     "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+    ],
+    [
+     "pad",
+     5.25,
+     "Pad 0:2 | Pad .:1"
+    ]
+   ],
+   "blocks": {
+    "f": [
+     0,
+     0
+    ],
+    "main": [
+     0,
+     0
+    ],
+    "fnav": [
+     15.25,
+     0
+    ],
+    "nav": [
+     15.25,
+     0
+    ],
+    "arrows": [
+     15.25,
+     0
+    ],
+    "pad": [
+     18.5,
+     0
+    ]
+   },
+   "fitAxes": {
+    "fnav": "",
+    "nav": "",
+    "arrows": "",
+    "pad": "y"
+   },
+   "outlinePx": [
+    [
+     85,
+     485
+    ],
+    [
+     1385,
+     466
+    ],
+    [
+     1405,
+     460
+    ],
+    [
+     1425,
+     448
+    ],
+    [
+     1445,
+     436
+    ],
+    [
+     1463,
+     430
+    ],
+    [
+     1802,
+     427
+    ],
+    [
+     1882,
+     953
+    ],
+    [
+     20,
+     976
+    ]
+   ]
+  }
+ },
+ "describe": {
+  "name": "Das Keyboard 6 Professional, black, US",
+  "colours": {
+   "case": "#3c3f42",
+   "cap": "#1c1d20",
+   "legend": "#c4e6f4"
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json das-keyboard (variant Das Keyboard 6 Professional): Cherry MX2A Brown or Cherry MX Blue switches (which one is not visible): MX switches on a plate over a PCB."
+   },
+   "plate": {
+    "colour": "#232527"
+   }
+  },
+  "frontHeightMm": 10.0,
+  "backHeightMm": 20.0,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": 2.0,
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:fullsize_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "laser",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "anodised",
+   "keyExposure": "recessed",
+   "outline": "polygon",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 4.0
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "knob",
+     "x": 22.12,
+     "y": 0.49,
+     "diameterMm": 28.0,
+     "label": "oversized aluminium volume knob (press to mute) at the back right corner, overhanging the case's right edge",
+     "colour": "#2a2c2f"
+    },
+    {
+     "kind": "button",
+     "x": 18.76,
+     "y": 0.04,
+     "w": 0.39,
+     "h": 0.39,
+     "label": "sleep button (moon icon)",
+     "colour": "#2a2c2f"
+    },
+    {
+     "kind": "button",
+     "x": 19.03,
+     "y": 0.8,
+     "w": 0.77,
+     "h": 0.4,
+     "label": "backlight brightness button (left part of a three-part bar)",
+     "colour": "#2a2c2f"
+    },
+    {
+     "kind": "button",
+     "x": 19.83,
+     "y": 0.82,
+     "w": 0.77,
+     "h": 0.4,
+     "label": "media: play/pause (middle of the bar)",
+     "colour": "#2a2c2f"
+    },
+    {
+     "kind": "button",
+     "x": 20.64,
+     "y": 0.84,
+     "w": 0.77,
+     "h": 0.4,
+     "label": "media: next track (right part of the bar)",
+     "colour": "#2a2c2f"
+    }
+   ],
+   "lighting": {
+    "type": "single-colour",
+    "litInPhoto": true,
+    "extras": [
+     "indicators"
+    ]
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Sculpted rows of OEM-like height as they look from above; not sourced (boards.json gives no profile for the 6 Pro)."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.8,
+    "by": "claude",
+    "ref": "catalog/boards.json das-keyboard",
+    "note": "ABS caps with laser-etched, backlit (shine-through) legends: boards.json, variant Das Keyboard 6 Professional."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US punctuation (@ on 2, \" on ', | on \\ above a one-row Enter), English names (CTRL, ALT, PRT SC, PG UP)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Black caps (read as the plastic: the top faces catch a grey sheen); legends drawn in the backlight's pale cyan-white as the photo shows them lit."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Dark grey anodised aluminium top (boards.json: aluminium top enclosure), read as albedo; the photo's light border reads lighter."
+   },
+   "/case/outline": {
+    "source": "measured",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The top face's outline read by eye on zoom crops (layout.json bodies.main.outlinePx): straight back, front and sides, the back stepping about 9 mm further back from behind Pause to the right edge in an S-shaped ramp; the back-right corner is hidden under the knob and taken where the back and right edges meet. Drawn as a polygon: the case's 4 mm rounded corners are not drawn."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.7,
+    "by": "claude",
+    "ref": "catalog/boards.json das-keyboard",
+    "note": "From the outline through the fitted camera: 446.0 mm wide, 135.5 mm deep at the main case and 144.5 mm at the stepped back-right section. boards.json, variant Das Keyboard 6 Professional, gives 444.5 x 134.9 mm (17.5 x 5.31 in): width within 0.3 %, and the main case's depth within 0.5 %, so the sourced depth is taken to leave out the stepped section (not stated on the page). The outline's size did not change between the heights tried (16/21 and 10/20 mm); it was not scaled to the sourced size."
+   },
+   "/case/heightMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "ref": "catalog/boards.json das-keyboard",
+    "note": "Back 20 mm: boards.json gives 29.7 mm high (35.0 mm with feet), not said whether with caps; a review's photo of the back (pcgamer.com, the two USB-C ports as a scale) shows the back face about 18-20 mm tall with the caps about 10 mm above it, so the 29.7 mm is taken as the overall height with caps. Front 10 mm: the front face shows 14 px below the top's front edge along its whole length, which the fitted camera gives for a 9-10 mm wall. The switch stack under the front row is tight at 10 mm; the base may be undercut, which the photo cannot show."
+   },
+   "/case/keySinkMm": {
+    "source": "assumed",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The caps' skirts sit in the aluminium frame's well with the frame about level with their lower edge: 2 mm sunk, by eye."
+   },
+   "/features": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Centres read on zoom crops of the photo (photo px) and put into u through keys.py's fit (the key tops' plane; the controls stand on the case top a little lower, a small error this near vertical). The knob's top reads 1.6 u (30 mm) across from above and about 25 mm on a review's photo of the back (pcgamer.com), so 28 mm is taken; its height is the builder's default. The sleep button 0.39 u round; the three-part button bar drawn as three 0.77 x 0.4 u round-ended buttons. The three indicator lights (Num, Caps, Scroll) and the wordmark are left out."
+   },
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Read key by key off the photo: 104 keys, a standard US ANSI full size. Placed by keys.py's seam search from the outline's corners (perspective on); the nav, arrows and numpad blocks held at the standard 15.25 and 18.5 u."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json das-keyboard",
+    "note": "Cherry MX2A Brown or Cherry MX Blue (boards.json, variant 6 Professional); which one is not visible."
+   }
+  }
+ }
+}

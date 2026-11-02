@@ -1,0 +1,28 @@
+{
+  "id": "varmilo-va109-inet",
+  "corners": [
+    [0.1333, 0.3283],
+    [0.8741, 0.3256],
+    [0.8767, 0.6611],
+    [0.1322, 0.6622]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso",
+    "language": "sv-SE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#34363b",
+      "alphaCap": "#c5c8cd",
+      "alphaLegend": "#2b2c30",
+      "modifierCap": "#6c7079",
+      "accentCap": "#7fdaee"
+    }
+  },
+  "notes": "Varmilo VEA109M Moonlight V2 (the VA109M's V2 revision; inet.se studio photo), 109 keys, straight from above on a light grey-white backdrop. Nordic ISO with Swedish legends (Å, Ö Ä with Ø Æ sub-legends, ¤ on 4, ½ § | left of 1, ´ ` beside Backspace, ¨ ^ ~ beside Å, * ' beside Enter, < > | left of Z). qmk:fullsize_iso key for key plus four media keys (music, mail, calculator, my computer) over the numpad in the F-row; the F-row sits closer to the number row than usual (about 0.375 u gap). Every key group in its own window of the frame. Black case (reads #595a5d in the bright studio light; albedo darker), light grey alphas, number row, F1-F4, F9-F12 and numpad digits, dark grey modifiers, F5-F8 and nav groups, cyan accents on Esc, Enter, space bar and numpad Enter; dark legends on light caps, light legends on dark caps. Cherry profile from the rows' look (Varmilo's stock caps); MX switches per the listing (Cherry MX Red). The corners are where the straight edges meet (slightly rounded case corners), read on 8x zoom crops; the board is turned very slightly (back edge 2.5 px higher at the right).",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude)"
+}

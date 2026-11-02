@@ -1,0 +1,539 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-02: a Varmilo VA69 Special Edition (inet.se's studio photo of the MX Silver version), straight from above on white. Dark grey plastic case, white PBT alphas and space bar, red modifiers, Esc, cluster and arrows. Nordic ISO with Swedish legends, 69 keys: 65 % ISO with a two-column cluster (Insert/Page Up, Delete/Page Down) in its own window of the frame, an empty plate under it, Up under Delete, and Left/Down/Right after half a unit of frame behind the right Ctrl. Fitted by the case's outline corners (answers file).",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ]
+ },
+ "guess": [
+  53.4,
+  11.5,
+  15
+ ],
+ "corners": [
+  [
+   202,
+   302
+  ],
+  [
+   1148,
+   302.5
+  ],
+  [
+   1147,
+   598
+  ],
+  [
+   202,
+   598
+  ]
+ ],
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | +:1 | ´:1 | Backspace:2 | _:0.25 | Insert:1 | PgUp:1"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | Å:1 | ¨:1 | Enter:iso | _:0.25 | Delete:1 | PgDn:1"
+  ],
+  [
+   "main",
+   2,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | Ö:1 | Ä:1 | ':1"
+  ],
+  [
+   "main",
+   3,
+   "Shift:1.25 | <:1 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | -:1 | Right Shift:2.75 | _:0.25 | Up:1"
+  ],
+  [
+   "main",
+   4,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Alt Gr:1.25 | Fn:1.25 | Right Ctrl:1.25 | _:0.5 | Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "nordic"
+  },
+  "2": {
+   "shift": "\"",
+   "main": "2",
+   "style": "nordic",
+   "altgr": "@"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "nordic",
+   "altgr": "£"
+  },
+  "4": {
+   "shift": "¤",
+   "main": "4",
+   "style": "nordic",
+   "altgr": "$"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "nordic"
+  },
+  "6": {
+   "shift": "&",
+   "main": "6",
+   "style": "nordic"
+  },
+  "7": {
+   "shift": "/",
+   "main": "7",
+   "style": "nordic",
+   "altgr": "{"
+  },
+  "8": {
+   "shift": "(",
+   "main": "8",
+   "style": "nordic",
+   "altgr": "["
+  },
+  "9": {
+   "shift": ")",
+   "main": "9",
+   "style": "nordic",
+   "altgr": "]"
+  },
+  "0": {
+   "shift": "=",
+   "main": "0",
+   "style": "nordic",
+   "altgr": "}"
+  },
+  "+": {
+   "shift": "?",
+   "main": "+",
+   "style": "nordic",
+   "altgr": "\\"
+  },
+  "´": {
+   "shift": "` \\",
+   "main": "´",
+   "style": "nordic",
+   "altgr": "|"
+  },
+  "¨": {
+   "shift": "^",
+   "main": "¨",
+   "style": "nordic",
+   "altgr": "~"
+  },
+  "'": {
+   "shift": "*",
+   "main": "'",
+   "style": "nordic"
+  },
+  "<": {
+   "shift": ">",
+   "main": "<",
+   "style": "nordic",
+   "altgr": "|"
+  },
+  ",": {
+   "shift": ";",
+   "main": ",",
+   "style": "nordic"
+  },
+  ".": {
+   "shift": ":",
+   "main": ".",
+   "style": "nordic"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "nordic"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "Å": {
+   "main": "Å",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "extra": [
+    "€"
+   ],
+   "style": "letter-altgr"
+  },
+  "Ö": {
+   "main": "Ö",
+   "extra": [
+    "",
+    "Ø Æ"
+   ],
+   "style": "corners"
+  },
+  "Ä": {
+   "main": "Ä",
+   "extra": [
+    "",
+    "Æ Ø"
+   ],
+   "style": "corners"
+  },
+  "Esc": {
+   "main": "Esc",
+   "style": "left-small"
+  },
+  "Backspace": {
+   "main": "← Backspace",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "Insert",
+   "style": "small"
+  },
+  "PgUp": {
+   "main": "Page\nUp",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "Delete",
+   "style": "small"
+  },
+  "PgDn": {
+   "main": "Page\nDown",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "Enter\n↵",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "CapsLock",
+   "style": "left-small"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Win": {
+   "main": "Win",
+   "style": "left-small"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Alt Gr": {
+   "main": "Alt Gr",
+   "style": "left-small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "left-small"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Tab": {
+   "main": "⇤\n⇥",
+   "style": "left-small"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "left"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  }
+ },
+ "states": {},
+ "worn": {},
+ "legendColour": "#2b2c30",
+ "describe": {
+  "name": "Varmilo VA69 Special Edition, dark grey case, white and red caps, Swedish legends",
+  "colours": {
+   "case": "#3c3e45",
+   "cap": "#f0efeb",
+   "legend": "#2b2c30",
+   "keys": {
+    "Esc": "#c53a50",
+    "Backspace": "#c53a50",
+    "Insert": "#c53a50",
+    "PgUp": "#c53a50",
+    "Tab": "#c53a50",
+    "Enter": "#c53a50",
+    "Delete": "#c53a50",
+    "PgDn": "#c53a50",
+    "Caps Lock": "#c53a50",
+    "Shift": "#c53a50",
+    "Right Shift": "#c53a50",
+    "Up": "#c53a50",
+    "Ctrl": "#c53a50",
+    "Win": "#c53a50",
+    "Alt": "#c53a50",
+    "Alt Gr": "#c53a50",
+    "Fn": "#c53a50",
+    "Right Ctrl": "#c53a50",
+    "Left": "#c53a50",
+    "Down": "#c53a50",
+    "Right": "#c53a50",
+    "Space": "#f0efeb"
+   }
+  },
+  "features": {
+   "lighting": {
+    "type": "rgb",
+    "litInPhoto": false
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json varmilo-va69: the MX Silver listing; Cherry MX switches, not seen."
+   }
+  },
+  "frontHeightMm": 17.0,
+  "backHeightMm": 23.5,
+  "cornerRadiusMm": 2.5,
+  "keySinkMm": 1.0,
+  "cornersInCamera": true,
+  "fitHeights": false,
+  "keepCase": true,
+  "caseSizeMm": [
+   341,
+   108
+  ],
+  "caseCentred": true,
+  "form": {
+   "size": "65",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "high"
+  },
+  "layout": {
+   "standard": "iso",
+   "ref": "qmk:65_iso_blocker",
+   "enter": "iso",
+   "leftShift": "iso",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "none",
+   "arrows": "inverted-t-dropped",
+   "navCluster": "other",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "pbt",
+   "legends": {
+    "language": "sv-SE",
+    "os": "windows",
+    "method": "dye-sublimation",
+    "placement": "front-and-top"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 2.5,
+   "heightMm": {
+    "front": 17.0,
+    "back": 23.5
+   }
+  },
+  "provenance": {
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Every key read off the photo (69 keys, measured on zoom crops at about 53.4 px per u): Esc, the number row and a 2 u Backspace, a quarter unit of frame, Insert and Page Up; Tab 1.5, an ISO Enter, Delete and Page Down; Caps Lock 1.75; left Shift 1.25 with <> beside it, a 2.75 u right Shift ending at 15 u, Up at 15.25 u under Insert/Delete; Ctrl, Win, Alt 1.25, a 6.25 u space bar, Alt Gr, Fn, Ctrl 1.25 ending at 13.75 u, half a unit of frame, then Left, Down, Right at 14.25-17.25 u. Nearest vocab layout qmk:65_iso_blocker, but one column wider: the two-column cluster sits in its own window of the frame, with an empty plate area under Delete/Page Down."
+   },
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Varmilo's stock PBT caps, low and sculpted (close to Cherry profile; a Deskthority owner calls the VA69M's caps SS2, between Cherry and OEM). From straight above the sculpt cannot be checked; drawn with the builder's OEM-like rows."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Nordic legends, dye-sublimated dark grey: letters at the upper left (drawn centred), number and punctuation keys with shift top left, main bottom left and AltGr bottom right (@ £ $ { [ ] } \\ ~ |), € on E, Ö with Ø Æ and Ä with Æ Ø below; the key left of Backspace carries ` \\ / ´ |. Names in English (Esc, CapsLock, Ctrl, Win, Alt, Alt Gr, Fn, ← Backspace, Enter ↵, Insert, Delete, Page Up, Page Down), icons on Tab and both Shifts. Left out: F1-F12 and the nav functions (PScrSRq, ScrLK, Pus/Brk, Home, End) printed small on the caps' front faces (the builder draws legends on cap tops only); no logos or printed text (the model is built without the private photo)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "White alphas and space bar (#f0efeb; sampled #f7f7f7-#f8f8f8 in the bright studio light), red modifiers, Esc, the right-hand cluster and the arrows (#c53a50; sampled #ab4f62-#db566b), set by eye (describe.colours.keys)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "A dark grey matte plastic case; reads #5b5d69-#5e6067 under the studio light, set darker (#3c3e45) for the plastic's own colour."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "catalog/boards.json varmilo-va69 (inet.se sheet for this very VA69 Special Edition, the photo's own page): 341 x 108 mm, held (caseSizeMm) and centred on the key grid (17.25 x 5 u at 19.05 mm: 328.6 x 95.3 mm, so about 6.2 mm of frame left and right and 6.4 mm behind and in front). Measured on the photo at the caps' scale the case is about 337 x 106 mm, within the 2 % the straightening loses."
+   },
+   "/case/heightMm": {
+    "source": "inferred",
+    "confidence": 0.35,
+    "by": "claude",
+    "note": "Held, not fitted (a top view says nothing of heights). catalog/boards.json varmilo-va69 gives 35 mm high, not said whether with keycaps; taken as overall height at the back including the caps, since the shop's side photo of the same board (inet.se image 6101942_8) shows the caps standing about 0.63 of the front wall's height above the rim and the back wall about 1.37 times the front's: front 17 mm, back 23.5 mm, caps about 11 mm above the back rim."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Framed: the frame's dark inner wall shows round every key group; the caps' skirts end about level with the rim; 1 mm assumed."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The case's corners are only slightly rounded on 6x zoom crops (about 6 px, 2-3 mm)."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The listing is the MX Silver version (Cherry MX switches, soldered, plate-mounted); the switches are not seen."
+   }
+  }
+ }
+}

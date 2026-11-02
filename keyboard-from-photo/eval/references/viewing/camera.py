@@ -79,9 +79,10 @@ def plane_starts(world, pixels, size):
             yield f, Rotation.from_matrix(Rw @ TOP_DOWN).as_rotvec(), t
 
 
-def fit_camera(world, pixels, size, extent_mm):
+def fit_camera(world, pixels, size, extent_mm, focal=None):
     """world (n, 3) mm, pixels (n, 2) -> Camera, rms residual in pixels. From straight above and,
-    when the points lie on a plane, from that plane's homography too; the best fit wins."""
+    when the points lie on a plane, from that plane's homography too; the best fit wins. focal (px):
+    then held (hold_focal)."""
     W, H = size
     centre = world.mean(0)
     f0 = 1.2 * max(W, H)
@@ -111,7 +112,25 @@ def fit_camera(world, pixels, size, extent_mm):
                 best = r
     cam = Camera(best.x[0], best.x[1:4], best.x[4:7], best.x[7], size)
     res = best.fun.reshape(-1, 2)
+    if focal:
+        return hold_focal(cam, world, pixels, size, focal)
     return cam, float(np.sqrt((res ** 2).sum(1).mean()))
+
+
+def hold_focal(cam, world, pixels, size, focal):
+    """The camera refitted with its focal held (px): points on one plane seen from straight above
+    cannot part focal from distance, so the free fit may end on a bound. Starts from the free fit,
+    moved along its axis so the points keep their size in the photo."""
+    zc = cam.to_camera(world)[:, 2].mean()
+    t0 = cam.t.copy()
+    t0[2] += zc * (focal / cam.f - 1)
+
+    def residual(p):
+        return (Camera(focal, p[0:3], p[3:6], p[6], size).project(world)[0] - pixels).ravel()
+
+    r = least_squares(residual, np.r_[cam.rotvec, t0, cam.k1], loss="soft_l1", f_scale=3.0, max_nfev=4000)
+    res = r.fun.reshape(-1, 2)
+    return Camera(focal, r.x[0:3], r.x[3:6], r.x[6], size), float(np.sqrt((res ** 2).sum(1).mean()))
 
 
 def place_on_case(bbox_px, camera, plane):

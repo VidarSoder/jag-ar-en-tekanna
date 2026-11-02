@@ -1,0 +1,775 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-02: a HyperX Alloy Origins (full size), black, US ANSI, straight from above on white (techpowerup.com; private), LEDs off. 104 keys counted: Esc, a 1 u gap, three groups of four F-keys with 0.5 u gaps, PRINT SCREEN / SCROLL LOCK / PAUSE BREAK over the nav block, the F-row a little above the number row; ANSI main block (2 u Backspace with an arrow, 1.5 u Tab and \\, 1.75 u CAPS, 2.25 u Enter and left Shift, 2.75 u right Shift); bottom row CTRL, Win, ALT at 1.25 u, a 6.25 u space bar (the HyperX mark on it), ALT, FN, Menu, CTRL at 1.25 u; the nav block 0.25 u right of the main block, inverted-T arrows (brightness icons on Up and Down); the numpad 0.25 u right of the nav block (2-row + and ENTER, 2 u 0, nav legends under the digits). Floating keys over the black aluminium top. HyperX prints the shifted sign beside the unshifted one (1 !); the builder's stack style draws it above (the legend data is right). The HyperX logo and the LED window over the numpad are left out (a private photo: no decals).",
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "fnav": [
+   15.25,
+   0
+  ],
+  "nav": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   15.25,
+   0
+  ],
+  "pad": [
+   18.5,
+   0
+  ]
+ },
+ "guess": [
+  38.5,
+  8,
+  12
+ ],
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1 | _:1 | F1:1 | F2:1 | F3:1 | F4:1 | _:0.5 | F5:1 | F6:1 | F7:1 | F8:1 | _:0.5 | F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Fn:1.25 | Menu:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "fnav",
+   0,
+   "PrtSc:1 | ScrLk:1 | Pause:1"
+  ],
+  [
+   "nav",
+   1.25,
+   "Insert:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   2.25,
+   "Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "arrows",
+   4.25,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   1.25,
+   "Num Lock:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2.25,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   3.25,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   4.25,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   5.25,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "ESC",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "fkey",
+   "extra": [
+    "◐"
+   ]
+  },
+  "F2": {
+   "main": "F2",
+   "style": "fkey",
+   "extra": [
+    "◐"
+   ]
+  },
+  "F3": {
+   "main": "F3",
+   "style": "fkey",
+   "extra": [
+    "◐"
+   ]
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "fkey",
+   "extra": [
+    "⏮"
+   ]
+  },
+  "F7": {
+   "main": "F7",
+   "style": "fkey",
+   "extra": [
+    "⏯"
+   ]
+  },
+  "F8": {
+   "main": "F8",
+   "style": "fkey",
+   "extra": [
+    "⏭"
+   ]
+  },
+  "F9": {
+   "main": "F9",
+   "style": "fkey",
+   "extra": [
+    "⊗"
+   ]
+  },
+  "F10": {
+   "main": "F10",
+   "style": "fkey",
+   "extra": [
+    "−"
+   ]
+  },
+  "F11": {
+   "main": "F11",
+   "style": "fkey",
+   "extra": [
+    "+"
+   ]
+  },
+  "F12": {
+   "main": "F12",
+   "style": "fkey",
+   "extra": [
+    "⌖"
+   ]
+  },
+  "`": {
+   "main": "`",
+   "style": "stack",
+   "shift": "~"
+  },
+  "1": {
+   "main": "1",
+   "style": "stack",
+   "shift": "!"
+  },
+  "2": {
+   "main": "2",
+   "style": "stack",
+   "shift": "@"
+  },
+  "3": {
+   "main": "3",
+   "style": "stack",
+   "shift": "#"
+  },
+  "4": {
+   "main": "4",
+   "style": "stack",
+   "shift": "$"
+  },
+  "5": {
+   "main": "5",
+   "style": "stack",
+   "shift": "%"
+  },
+  "6": {
+   "main": "6",
+   "style": "stack",
+   "shift": "^"
+  },
+  "7": {
+   "main": "7",
+   "style": "stack",
+   "shift": "&"
+  },
+  "8": {
+   "main": "8",
+   "style": "stack",
+   "shift": "*"
+  },
+  "9": {
+   "main": "9",
+   "style": "stack",
+   "shift": "("
+  },
+  "0": {
+   "main": "0",
+   "style": "stack",
+   "shift": ")"
+  },
+  "-": {
+   "main": "-",
+   "style": "stack",
+   "shift": "_"
+  },
+  "=": {
+   "main": "=",
+   "style": "stack",
+   "shift": "+"
+  },
+  "[": {
+   "main": "[",
+   "style": "stack",
+   "shift": "{"
+  },
+  "]": {
+   "main": "]",
+   "style": "stack",
+   "shift": "}"
+  },
+  ";": {
+   "main": ";",
+   "style": "stack",
+   "shift": ":"
+  },
+  "'": {
+   "main": "'",
+   "style": "stack",
+   "shift": "\""
+  },
+  ",": {
+   "main": ",",
+   "style": "stack",
+   "shift": "<"
+  },
+  ".": {
+   "main": ".",
+   "style": "stack",
+   "shift": ">"
+  },
+  "/": {
+   "main": "/",
+   "style": "stack",
+   "shift": "?"
+  },
+  "\\": {
+   "main": "\\",
+   "style": "stack",
+   "shift": "|"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "TAB",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "CAPS",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "ENTER",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "FN",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "PrtSc": {
+   "main": "PRINT\nSCREEN",
+   "style": "small"
+  },
+  "ScrLk": {
+   "main": "SCROLL\nLOCK",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "PAUSE\nBREAK",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "INS",
+   "style": "small"
+  },
+  "Home": {
+   "main": "HOME",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "PGUP",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "DEL",
+   "style": "small"
+  },
+  "End": {
+   "main": "END",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "PGDN",
+   "style": "small"
+  },
+  "Num Lock": {
+   "main": "NUMLK",
+   "style": "small"
+  },
+  "Pad Enter": {
+   "main": "ENTER",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Up": {
+   "main": "▲",
+   "style": "fkey",
+   "extra": [
+    "☼"
+   ]
+  },
+  "Down": {
+   "main": "▼",
+   "style": "fkey",
+   "extra": [
+    "☼"
+   ]
+  },
+  "Left": {
+   "main": "◀",
+   "style": "center"
+  },
+  "Right": {
+   "main": "▶",
+   "style": "center"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "-",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "numpad"
+  },
+  "Pad 7": {
+   "main": "7",
+   "style": "numpad",
+   "extra": [
+    "HOME"
+   ]
+  },
+  "Pad 8": {
+   "main": "8",
+   "style": "numpad",
+   "extra": [
+    "▲"
+   ]
+  },
+  "Pad 9": {
+   "main": "9",
+   "style": "numpad",
+   "extra": [
+    "PGUP"
+   ]
+  },
+  "Pad 4": {
+   "main": "4",
+   "style": "numpad",
+   "extra": [
+    "◀"
+   ]
+  },
+  "Pad 6": {
+   "main": "6",
+   "style": "numpad",
+   "extra": [
+    "▶"
+   ]
+  },
+  "Pad 1": {
+   "main": "1",
+   "style": "numpad",
+   "extra": [
+    "END"
+   ]
+  },
+  "Pad 2": {
+   "main": "2",
+   "style": "numpad",
+   "extra": [
+    "▼"
+   ]
+  },
+  "Pad 3": {
+   "main": "3",
+   "style": "numpad",
+   "extra": [
+    "PGDN"
+   ]
+  },
+  "Pad 0": {
+   "main": "0",
+   "style": "numpad",
+   "extra": [
+    "INS"
+   ]
+  },
+  "Pad .": {
+   "main": ".",
+   "style": "numpad",
+   "extra": [
+    "DEL"
+   ]
+  }
+ },
+ "worn": {},
+ "states": {},
+ "legendColour": "#b4b4b4",
+ "describe": {
+  "name": "HyperX Alloy Origins, full size, black, US",
+  "colours": {
+   "case": "#1f1f1f",
+   "cap": "#262626",
+   "legend": "#b4b4b4"
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json hyperx-alloy (variant Alloy Origins): HyperX Red / Aqua mechanical switches, MX-style stems with exposed LEDs (vocab look: drawAs mx-plate-pcb), on the aluminium top plate over a PCB."
+   },
+   "plate": {
+    "colour": "#1f1f1f"
+   }
+  },
+  "frontHeightMm": 14.0,
+  "backHeightMm": 18.0,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": -7.4,
+  "caseSizeMm": [
+   442.5,
+   132.5
+  ],
+  "caseCentred": true,
+  "fitHeights": false,
+  "cornersInCamera": true,
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:fullsize_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "laser",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0
+  },
+  "features": {
+   "lighting": {
+    "type": "rgb",
+    "litInPhoto": false,
+    "extras": [
+     "logo",
+     "indicators"
+    ]
+   }
+  },
+  "provenance": {
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Read key by key off the photo: 104 keys, a standard full-size ANSI layout; block offsets fitted by keys.py's seam search on the straightened top view."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US punctuation (@ on 2, \" on ', | on \\ over a one-row Enter), English names (CAPS, SHIFT, CTRL, ALT, FN, NUMLK, PRINT SCREEN)."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Legends as printed, read on zoom crops. HyperX prints the shifted sign beside the unshifted one; drawn stacked (the builder's stack style). The small icons (lighting modes on F1-F3, media on F6-F8, game mode on F9, volume on F10-F11, a target on F12, brightness on Up/Down) are drawn as the nearest Unicode signs, not the printed shapes. The HyperX mark on the space bar is left out (a private photo: no decals)."
+   },
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Sculpted OEM-like caps as seen (no side view in this photo); vocab look hyperx-alloy: oem, profile not stated by the maker."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "ABS with laser-etched translucent legends (vocab look hyperx-alloy, from the tech-critter review; a PBT edition is sold separately)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Black caps with light grey translucent legends, LEDs off; the studio light makes the black plastic read mid grey, so the colours are its albedo."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Black matte aluminium top, read as albedo (the white studio light makes it look grey)."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "442.5 x 132.5 mm (catalog/boards.json hyperx-alloy, variant 'Alloy Origins (full size)', from hyperx.com): layout.json describe.caseSizeMm, centred on the key grid. The photo's outline has the same proportions (3.34 : 1).",
+    "ref": "catalog/boards.json hyperx-alloy"
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "boards.json gives only an overall height, 36.4 mm, not saying whether caps are included; taken as including them (floating MX-style keys): the back set so an OEM F-row cap on the switch stands at about it (18 mm case + 7.4 mm switch and seat + about 11 mm cap). The front, 14 mm, is assumed (a thin wedge); a top view cannot measure heights.",
+    "ref": "catalog/boards.json hyperx-alloy"
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Floating keys: switches on a plate level with the case top (6.6 mm housing above the plate + 0.8 mm seat)."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "About 6 px at about 2 px per mm on the photo's corners: about 3 mm."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 1.0,
+    "by": "claude",
+    "note": "A private gold photo (no open licence): no decals, logos or printed text are taken from it; the HyperX logo and the LED indicator window over the numpad are not drawn; the model is built without the photo."
+   }
+  }
+ }
+}

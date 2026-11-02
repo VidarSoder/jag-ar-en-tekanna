@@ -1,0 +1,28 @@
+{
+  "id": "nuphy-air75-v2-trustedreviews",
+  "corners": [
+    [0.11, 0.2807],
+    [0.8882, 0.2807],
+    [0.9045, 0.7919],
+    [0.088, 0.7835]
+  ],
+  "reading": {
+    "ref": "catalog:nuphy-air75-v2",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "low-profile",
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1a1a1c",
+      "alphaCap": "#1e1e20",
+      "alphaLegend": "#f2f2f2",
+      "modifierCap": "#4a4c4d",
+      "accentCap": "#f0603f"
+    }
+  },
+  "notes": "NuPhy Air75 V2, black, nearly straight from above (a little from the front) on a grey low-poly desk mat: 84 keys counted, 16 u wide, the F-row flush on the number row (Esc, F1-F12 with media icons above the F names, a screenshot icon on the PrtSc cap, Ins, Del), a 2 u Backspace, ANSI Enter and Shifts, a right column (PgUp, PgDn, Home, End), Ctrl/Opt/Cmd at 1.25 u, a 6.25 u space bar, Cmd, Fn, Ctrl at 1 u and the arrows; the maker's layout in the vocab (catalog:nuphy-air75-v2) key for key. US ANSI signs with Mac modifier names (OPT, CMD). Low-profile caps (NuPhy's nSA-like low caps); the switches are Gateron low-profile ones, which no build in the vocab names (mx-plate-pcb, rubber dome, scissor), so build is null. The caps stand in the aluminium top case's opening, their skirts a little below its rim: framed. Colours are the plastic's own: dark charcoal alphas (and F1-F4, F9-F12, the number and punctuation keys), mid grey modifiers (F5-F8, PrtSc, Ins, Del, Backspace, Tab, Caps, the Shifts, the bottom-row modifiers, the right column and the arrows), white legends; accent caps in three colours: a mint Esc, a coral Enter (accentCap, the one given) and a yellow space bar. The RGB side light strips at the back corners and the backlight between the keys are lights, not caps. Corners: tangents of the gold mask's straight sides, where the rounded corners' straight edges meet, checked on zoomed crops; the front face is not visible as a separate band at this nearly top-down view, so the front corners lie on the outline's front edge.",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude)"
+}

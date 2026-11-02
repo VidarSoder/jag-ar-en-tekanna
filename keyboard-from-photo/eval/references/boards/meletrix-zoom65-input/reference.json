@@ -1,0 +1,1134 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "meletrix-zoom65-input",
+  "name": "Meletrix Zoom65, dark green, dark green and cream caps, brass knob",
+  "form": {
+   "size": "65",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "high",
+   "keyCount": 66
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:meletrix-zoom65",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "none",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keys": [
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "Esc",
+     "layout": "left-small"
+    },
+    "colour": {
+     "cap": "#e9e1d4",
+     "legend": "#8a8580"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "1",
+     "shift": "!",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 2.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "2",
+     "shift": "@",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 3.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "3",
+     "shift": "#",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 4.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "4",
+     "shift": "$",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 5.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "5",
+     "shift": "%",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 6.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "6",
+     "shift": "^",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 7.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "7",
+     "shift": "&",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 8.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "8",
+     "shift": "*",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 9.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "9",
+     "shift": "(",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "0",
+     "shift": ")",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "-",
+     "shift": "_",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "=",
+     "shift": "+",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 0.0,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "Backspace",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 1.0,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Tab",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 1.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Q"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "W"
+    }
+   },
+   {
+    "x": 3.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "E"
+    }
+   },
+   {
+    "x": 4.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "R"
+    }
+   },
+   {
+    "x": 5.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "T"
+    }
+   },
+   {
+    "x": 6.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Y"
+    }
+   },
+   {
+    "x": 7.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "U"
+    }
+   },
+   {
+    "x": 8.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "I"
+    }
+   },
+   {
+    "x": 9.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "O"
+    }
+   },
+   {
+    "x": 10.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "P"
+    }
+   },
+   {
+    "x": 11.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "[",
+     "shift": "{",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "]",
+     "shift": "}",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 13.5,
+    "y": 1.0,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "\\",
+     "shift": "|",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 2.0,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "CapsLock",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 1.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "A"
+    }
+   },
+   {
+    "x": 2.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "S"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "D"
+    }
+   },
+   {
+    "x": 4.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "F"
+    }
+   },
+   {
+    "x": 5.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "G"
+    }
+   },
+   {
+    "x": 6.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "H"
+    }
+   },
+   {
+    "x": 7.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "J"
+    }
+   },
+   {
+    "x": 8.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "K"
+    }
+   },
+   {
+    "x": 9.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "L"
+    }
+   },
+   {
+    "x": 10.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": ";",
+     "shift": ":",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.75,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "'",
+     "shift": "\"",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.75,
+    "y": 2.0,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "Enter",
+     "layout": "left-small"
+    },
+    "colour": {
+     "cap": "#e9e1d4",
+     "legend": "#8a8580"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 3.0,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Shift",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 2.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Z"
+    }
+   },
+   {
+    "x": 3.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "X"
+    }
+   },
+   {
+    "x": 4.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "C"
+    }
+   },
+   {
+    "x": 5.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "V"
+    }
+   },
+   {
+    "x": 6.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "B"
+    }
+   },
+   {
+    "x": 7.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "N"
+    }
+   },
+   {
+    "x": 8.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "M"
+    }
+   },
+   {
+    "x": 9.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 12.25,
+    "y": 3.0,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Shift",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Ctrl",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 1.25,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Win",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Alt",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 4.0,
+    "w": 6.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "colour": {
+     "cap": "#e9e1d4"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Alt",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 4.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Fn",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 0.98,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Pgup",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 1.98,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "Del",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 2.98,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "End",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": 3.22,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "↑"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 4.22,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "←"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": 4.22,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "↓"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 4.22,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "→"
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "top-left"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#2c3836",
+     "legend": "#e8e8e6"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json meletrix-zoom65: a kit for MX-style switches on a plate over a PCB (the switches are not seen)."
+   }
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "knob",
+     "x": 15.5,
+     "y": 0.5,
+     "diameterMm": 16.0,
+     "label": "the knob module's rotary knob (volume by default)",
+     "colour": "#c9b27a"
+    }
+   ]
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 6.0,
+   "colour": "#2f3d3c",
+   "footprintMm": {
+    "width": 326.1,
+    "depth": 114.4
+   },
+   "bezelMm": {
+    "left": 10.78,
+    "top": 11.83,
+    "right": 10.52,
+    "bottom": 3.11
+   },
+   "keySinkMm": 1.0,
+   "heightMm": {
+    "front": 17.9,
+    "back": 32.6
+   }
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/private/photos/meletrix-zoom65-input.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Low sculpted caps in the side view, a GMK-style set: Cherry profile (a cue; the kit is sold without caps)."
+   },
+   "/case/heightMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Fitted to the gold silhouette through the camera (seen from 53 degrees off vertical)."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "catalog/boards.json meletrix-zoom65 gives no width or depth: the key grid at 19.05 mm per u and the case's extent fitted to the gold silhouette (a steep photo)."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "A high rim round the plate; the caps' skirts about level with it (seen at the front)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US ANSI signs."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "White legends on the green caps, grey on the cream ones; letters, digits and words at the upper left (drawn centred for letters, at the left for words). Logos and printed text on the case are left out (a private photo: no decals from it)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/features/controls": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "A brass knob in the module zone at the top right (catalog/boards.json meletrix-zoom65: an LCD module by default, knob modules sold separately); its size read by eye against the keys, drawn as the builder's simple knob."
+   },
+   "/keys/0/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/40/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/56/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "by": "claude",
+    "note": "The case's outline (gold mask corners) round the fitted key grid."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-11-01: a Meletrix Zoom65 in a dark green aluminium case with a brass knob, a studio shot on grey from the front left, steep (about 60 degrees off vertical) and turned about 30 degrees (the back runs up to the right). 65 % ANSI with a blocker, 66 keys and the knob: Esc and the number row with a 2 u Backspace, then the knob module (a brass knob) at the top right; Tab 1.5, \\ 1.5, Pgup; Caps Lock 1.75, a 2.25 u Enter, Del; Shift 2.25, a 1.75 u right Shift, Up, End; Ctrl, Win, Alt at 1.25, a 6.25 u space bar, Alt and Fn at 1.25, half a unit of case, the arrows (the seam fit sets the arrow cluster about 0.2 u towards the front of the rows' line; seen on zoom crops: End sits higher than Up by more than the row's slope). A two-colour set: dark green caps with white legends, cream Esc, Enter and space bar with grey legends. Legends at the upper left (letters and words; the shifted sign above the digit or the unshifted sign); the right column reads Pgup, Del, End from the back (not the catalog's Del, PgUp order). Placed by anchors (key-top centres marked by eye on brightened zoom crops). The case corners for straightening are the answers' corners (the mask-outline corner fit fails on this steep photo); the anchors place the keys."
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.5658792650918635,
+   -0.620997375328084,
+   16.55223097112861,
+   5.383254593175852
+  ],
+  "frontHeightMm": 17.9,
+  "backHeightMm": 32.6,
+  "cornerRadiusMm": 6.0,
+  "keySinkMm": 1.0
+ },
+ "legendColour": "#e8e8e6",
+ "legendDrawing": {
+  "0": {
+   "style": "left-small"
+  },
+  "1": {
+   "style": "stack"
+  },
+  "2": {
+   "style": "stack"
+  },
+  "3": {
+   "style": "stack"
+  },
+  "4": {
+   "style": "stack"
+  },
+  "5": {
+   "style": "stack"
+  },
+  "6": {
+   "style": "stack"
+  },
+  "7": {
+   "style": "stack"
+  },
+  "8": {
+   "style": "stack"
+  },
+  "9": {
+   "style": "stack"
+  },
+  "10": {
+   "style": "stack"
+  },
+  "11": {
+   "style": "stack"
+  },
+  "12": {
+   "style": "stack"
+  },
+  "13": {
+   "style": "left-small"
+  },
+  "14": {
+   "style": "left-small"
+  },
+  "15": {
+   "style": "center"
+  },
+  "16": {
+   "style": "center"
+  },
+  "17": {
+   "style": "center"
+  },
+  "18": {
+   "style": "center"
+  },
+  "19": {
+   "style": "center"
+  },
+  "20": {
+   "style": "center"
+  },
+  "21": {
+   "style": "center"
+  },
+  "22": {
+   "style": "center"
+  },
+  "23": {
+   "style": "center"
+  },
+  "24": {
+   "style": "center"
+  },
+  "25": {
+   "style": "stack"
+  },
+  "26": {
+   "style": "stack"
+  },
+  "27": {
+   "style": "stack"
+  },
+  "28": {
+   "style": "left-small"
+  },
+  "29": {
+   "style": "center"
+  },
+  "30": {
+   "style": "center"
+  },
+  "31": {
+   "style": "center"
+  },
+  "32": {
+   "style": "center"
+  },
+  "33": {
+   "style": "center"
+  },
+  "34": {
+   "style": "center"
+  },
+  "35": {
+   "style": "center"
+  },
+  "36": {
+   "style": "center"
+  },
+  "37": {
+   "style": "center"
+  },
+  "38": {
+   "style": "stack"
+  },
+  "39": {
+   "style": "stack"
+  },
+  "40": {
+   "style": "left-small"
+  },
+  "41": {
+   "style": "left-small"
+  },
+  "42": {
+   "style": "center"
+  },
+  "43": {
+   "style": "center"
+  },
+  "44": {
+   "style": "center"
+  },
+  "45": {
+   "style": "center"
+  },
+  "46": {
+   "style": "center"
+  },
+  "47": {
+   "style": "center"
+  },
+  "48": {
+   "style": "center"
+  },
+  "49": {
+   "style": "stack"
+  },
+  "50": {
+   "style": "stack"
+  },
+  "51": {
+   "style": "stack"
+  },
+  "52": {
+   "style": "left-small"
+  },
+  "53": {
+   "style": "left-small"
+  },
+  "54": {
+   "style": "left-small"
+  },
+  "55": {
+   "style": "left-small"
+  },
+  "56": {
+   "style": "center"
+  },
+  "57": {
+   "style": "left-small"
+  },
+  "58": {
+   "style": "left-small"
+  },
+  "59": {
+   "style": "left-small"
+  },
+  "60": {
+   "style": "left-small"
+  },
+  "61": {
+   "style": "left-small"
+  },
+  "62": {
+   "style": "center"
+  },
+  "63": {
+   "style": "center"
+  },
+  "64": {
+   "style": "center"
+  },
+  "65": {
+   "style": "center"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 53.3,
+ "camera": {
+  "focalPx": 3200.0,
+  "rotvec": [
+   -0.930742,
+   -0.23273,
+   -0.487066
+  ],
+  "translationMm": [
+   -104.501,
+   84.614,
+   567.228
+  ],
+  "k1": -0.05396,
+  "imagePx": [
+   1920,
+   1221
+  ],
+  "positionMm": [
+   -108.5,
+   -412.3,
+   397.6
+  ]
+ }
+}

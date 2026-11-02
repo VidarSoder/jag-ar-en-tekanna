@@ -1,0 +1,706 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01 (a3): a Logitech G915 TKL, white, US ANSI, from above and a little in front on light grey. 87 keys counted: Esc and three groups of four F-keys with gaps (F1-F4 also print M1, M2, M3, MR on their front), PrtSc, ScrLk and Pause over the nav block; ANSI main block (2 u backspace with an arrow, 1.5 u \\, 2.25 u Enter, 2.75 u right Shift); bottom row Ctrl 1.5, Win, Alt, a 5.75 u space bar, Alt, Fn, Menu (1.25 u each) and Ctrl 1.5 (read against the front row's own pitch); the nav block 0.3 u right of the main block with inverted-T arrows. The F-row stands about 0.15 u above the number row (the photo foreshortens the depth a little; the fit's vertical scale takes it). On the bezel behind the F-row: the G logo, four round buttons (LIGHTSPEED, Bluetooth, game mode, brightness), the LIGHTSPEED badge plate and two status lights, four round media buttons and the volume roller in a raised white housing at the back right. The round buttons and the roller are drawn as features (positions in u through keys.py's photo-to-straightened map); the logo, the badge plate, the lights and the roller's housing are left out (a private photo: no decals from it). Legends are lit magenta by the RGB light and drawn in that colour, as the photo shows them. Low caps drawn with the approximate low-uniform shape. Logitech prints the unshifted sign above the shifted one on the number and punctuation keys; the builder's stack style draws shift above, so those keys show the two signs swapped (the legend data is right). The case is the sourced 368 x 150 mm, placed by bezelMm round the grid and the bezel's controls (see the footprint's provenance).",
+ "corners": [
+  [
+   298,
+   128
+  ],
+  [
+   1667,
+   126
+  ],
+  [
+   1736,
+   695
+  ],
+  [
+   233,
+   694
+  ]
+ ],
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "fnav": [
+   15.3,
+   0
+  ],
+  "nav": [
+   15.3,
+   0
+  ],
+  "arrows": [
+   15.3,
+   0
+  ]
+ },
+ "guess": [
+  74.4,
+  6,
+  91
+ ],
+ "perspective": true,
+ "profile": "low-uniform",
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1 | _:0.65 | F1:1 | F2:1 | F3:1 | F4:1 | _:0.65 | F5:1 | F6:1 | F7:1 | F8:1 | _:0.7 | F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "main",
+   1.15,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.15,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.15,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.15,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5.15,
+   "Ctrl:1.5 | Win:1.25 | Alt:1.25 | Space:5.75 | Right Alt:1.25 | Fn:1.25 | Menu:1.25 | Right Ctrl:1.5"
+  ],
+  [
+   "fnav",
+   0,
+   "PrtSc:1 | ScrLk:1 | Pause:1"
+  ],
+  [
+   "nav",
+   1.15,
+   "Insert:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   2.15,
+   "Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "arrows",
+   4.15,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.15,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "ESC",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "extra": [
+    "M1"
+   ],
+   "style": "fkey"
+  },
+  "F2": {
+   "main": "F2",
+   "extra": [
+    "M2"
+   ],
+   "style": "fkey"
+  },
+  "F3": {
+   "main": "F3",
+   "extra": [
+    "M3"
+   ],
+   "style": "fkey"
+  },
+  "F4": {
+   "main": "F4",
+   "extra": [
+    "MR"
+   ],
+   "style": "fkey"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "TAB",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "CAPS",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "ENTER",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Space": {
+   "main": "▬",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "FN",
+   "style": "small"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Right Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "PrtSc": {
+   "main": "PRTSC",
+   "style": "small"
+  },
+  "ScrLk": {
+   "main": "SCRLK",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "PAUSE",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "INS",
+   "style": "small"
+  },
+  "Home": {
+   "main": "HOME",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "PG UP",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "DEL",
+   "style": "small"
+  },
+  "End": {
+   "main": "END",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "PG DN",
+   "style": "small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#c64fce",
+ "describe": {
+  "name": "Logitech G915 TKL, white, US",
+  "colours": {
+   "case": "#d6d6d8",
+   "cap": "#ebebed",
+   "legend": "#c64fce"
+  },
+  "internals": {
+   "mechanism": "logitech-gl",
+   "resolution": {
+    "step": "catalogue",
+    "build": "choc-v1-plate-pcb",
+    "note": "catalog/boards.json logitech-g915: GL low-profile switches (linear, tactile or clicky; which one is not visible): drawn with the GL's fallback build, the low-profile plate and PCB (mechanisms.json logitech-gl)."
+   }
+  },
+  "frontHeightMm": 13.0,
+  "backHeightMm": 15.5,
+  "cornerRadiusMm": 2.0,
+  "keySinkMm": 0.5,
+  "form": {
+   "size": "tkl",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "low-profile"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:tkl_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "low-profile",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "brushed",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 2.0
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "ref": "catalog/boards.json logitech-g915",
+    "note": "Low-profile caps (boards.json keycaps.profile 'low profile'); drawn with the builder's approximate low-uniform shape."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json logitech-g915",
+    "note": "ABS (RTINGS, via boards.json)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US punctuation (@ on 2, \" on ', | on \\), English names."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "White caps, read as the plastic (the photo's soft light greys them). The legends are shine-through, lit magenta by the RGB light: drawn in the lit colour as the photo shows them, not the unlit print."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.75,
+    "by": "claude",
+    "ref": "catalog/boards.json logitech-g915",
+    "note": "catalog/boards.json logitech-g915 gives the TKL as 368 x 150 mm (dimensionsMm.tkl); the case is drawn at that size through bezelMm round the builder's grid (which reaches round the bezel's buttons and roller, the roller's back edge at -1.16 u), at the standard 19.05 mm pitch. The mask's outline, put into u through the key fit (the plane of the key tops), measures 18.96 x 7.62 u (361 x 145 mm), 2-3 % short both ways: the case top lies about 7 mm below the key tops and the fitted camera is close (about 0.28 m), so it looks that much smaller there. A first build with the outline as measured left a ring of mask all round the render (IoU 92.8 %), so the outline was grown to the sourced size about the point under the camera (-0.54 to 18.77 u, -1.39 to 6.49 u). caseSizeMm with caseCentred was tried and rejected: it centres the case front to back, but this board's back border (behind the F-row, with the buttons) is far wider than its front one (IoU 86.6 %)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "ref": "catalog/boards.json logitech-g915",
+    "note": "boards.json gives only the overall height, 22 mm (whether with caps is not stated): the back is set so the caps reach about it (case + 7 mm low cap and switch - 0.5 mm sink); the front (13 mm) is assumed. From above, the heights barely change the outline."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Silver-white brushed aluminium top (boards.json: aluminium alloy top case)."
+   },
+   "/features": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The four mode buttons, the four media buttons and the roller: centres read on zoom crops of the photo (photo px) and put into u through keys.py's photo-to-straightened map (they lie on the case top, the plane of that map); the round buttons about 0.66 u across (48 px). The roller's visible cylinder is about 1.8 u long; its diameter is not visible from above (null: the builder's default). The roller's raised white housing, the G logo, the LIGHTSPEED badge plate and the two status lights are left out (the builder has no raised housing on a case top; a private photo gives no decals)."
+   }
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "button",
+     "x": 2.24,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "LIGHTSPEED wireless button",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "button",
+     "x": 3.17,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "Bluetooth button",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "button",
+     "x": 4.1,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "game mode button",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "button",
+     "x": 5.04,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "lighting brightness button",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "button",
+     "x": 11.46,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "media: previous track",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "button",
+     "x": 12.41,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "media: play/pause",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "button",
+     "x": 13.35,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "media: next track",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "button",
+     "x": 14.29,
+     "y": -0.64,
+     "w": 0.66,
+     "h": 0.66,
+     "label": "media: mute",
+     "colour": "#e6e6e8"
+    },
+    {
+     "kind": "roller",
+     "x": 16.73,
+     "y": -0.96,
+     "w": 1.8,
+     "diameterMm": null,
+     "orientation": "horizontal",
+     "label": "aluminium volume roller, axis left to right, in a raised white housing at the back right (the housing is not drawn)",
+     "colour": "#a4a6aa",
+     "h": 0.4
+    }
+   ],
+   "lighting": {
+    "type": "rgb",
+    "litInPhoto": true,
+    "extras": [
+     "logo",
+     "indicators"
+    ]
+   }
+  },
+  "bezelMm": {
+   "left": 8.06,
+   "top": 4.34,
+   "right": 7.87,
+   "bottom": 6.4
+  }
+ }
+}

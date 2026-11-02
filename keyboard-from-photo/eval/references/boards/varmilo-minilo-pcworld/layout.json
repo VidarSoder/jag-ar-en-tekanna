@@ -1,0 +1,828 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01 (a private gold photo: no open licence, scored here only): a Varmilo Minilo 65 % (67 keys, ANSI, US legends) in its white plastic case with a mint-green inner frame, RGB lit white, seen steeply from the front left (about 50 degrees off vertical) and turned about 15 degrees on a grey-black stone surface. 65 % with a blocker: Esc in the number row's first slot, a 2 u Backspace and Insert; Tab 1.5, backslash 1.5, PgUp; CapsLock 1.75, a 2.25 u Enter, PgDn; Shift 2.25, a 1.75 u right Shift, the up arrow and Delete; Ctrl, Windows, Alt at 1.25, a 6.25 u space bar, Alt and Fn at 1.25, a half-unit blocker (the frame, with two indicator holes) and the arrows. White alphas and space bar with grey-blue legends; lavender-blue modifiers, nav column and arrows with white legends; mint-green Esc and Enter with white legends; the backslash key is white. The number keys print the shifted sign above the digit at the left and the F-key (F1-F12) below (recorded as extra, drawn 'stack' without it); letters at the upper left (drawn centred); T Y U I O P F G H J carry a media or app icon and L ; ' , . PSc/SRq, ScrLk, Pus/Brk, Home, End, all printed on the caps' front faces (side-printed, like the F-keys under the digits): recorded in extra, not drawn (the builder has no front legends). Placed by 19 key-top centres marked by eye on zoom crops (anchors, held): the photo is too steep for the case outline to place the caps' tops.",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ]
+ },
+ "guess": [
+  100,
+  40,
+  40
+ ],
+ "boardU": [
+  16,
+  5
+ ],
+ "anchors": [
+  {
+   "u": [
+    0.5,
+    0.5
+   ],
+   "px": [
+    340,
+    90
+   ],
+   "key": "Esc"
+  },
+  {
+   "u": [
+    1.5,
+    0.5
+   ],
+   "px": [
+    425,
+    107
+   ],
+   "key": "1"
+  },
+  {
+   "u": [
+    14,
+    0.5
+   ],
+   "px": [
+    1594,
+    395
+   ],
+   "key": "Backspace"
+  },
+  {
+   "u": [
+    15.5,
+    0.5
+   ],
+   "px": [
+    1751,
+    428
+   ],
+   "key": "Insert"
+  },
+  {
+   "u": [
+    2.0,
+    1.5
+   ],
+   "px": [
+    425,
+    190
+   ],
+   "key": "Q"
+  },
+  {
+   "u": [
+    15.5,
+    1.5
+   ],
+   "px": [
+    1725,
+    517
+   ],
+   "key": "PgUp"
+  },
+  {
+   "u": [
+    6.25,
+    2.5
+   ],
+   "px": [
+    762,
+    365
+   ],
+   "key": "G"
+  },
+  {
+   "u": [
+    7.25,
+    2.5
+   ],
+   "px": [
+    850,
+    392
+   ],
+   "key": "H"
+  },
+  {
+   "u": [
+    11.25,
+    2.5
+   ],
+   "px": [
+    1245,
+    492
+   ],
+   "key": ";"
+  },
+  {
+   "u": [
+    6.75,
+    3.5
+   ],
+   "px": [
+    760,
+    455
+   ],
+   "key": "B"
+  },
+  {
+   "u": [
+    11.75,
+    3.5
+   ],
+   "px": [
+    1250,
+    580
+   ],
+   "key": "/"
+  },
+  {
+   "u": [
+    14.5,
+    3.5
+   ],
+   "px": [
+    1545,
+    657
+   ],
+   "key": "Up"
+  },
+  {
+   "u": [
+    15.5,
+    3.5
+   ],
+   "px": [
+    1650,
+    695
+   ],
+   "key": "Delete"
+  },
+  {
+   "u": [
+    0.625,
+    4.5
+   ],
+   "px": [
+    150,
+    382
+   ],
+   "key": "Ctrl"
+  },
+  {
+   "u": [
+    1.875,
+    4.5
+   ],
+   "px": [
+    262,
+    410
+   ],
+   "key": "Win"
+  },
+  {
+   "u": [
+    3.125,
+    4.5
+   ],
+   "px": [
+    375,
+    440
+   ],
+   "key": "Alt"
+  },
+  {
+   "u": [
+    13.5,
+    4.5
+   ],
+   "px": [
+    1405,
+    712
+   ],
+   "key": "Left"
+  },
+  {
+   "u": [
+    14.5,
+    4.5
+   ],
+   "px": [
+    1505,
+    745
+   ],
+   "key": "Down"
+  },
+  {
+   "u": [
+    15.5,
+    4.5
+   ],
+   "px": [
+    1612,
+    772
+   ],
+   "key": "Right"
+  }
+ ],
+ "hold": true,
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2 | Insert:1"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5 | PgUp:1"
+  ],
+  [
+   "main",
+   2,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25 | PgDn:1"
+  ],
+  [
+   "main",
+   3,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75 | Up:1 | Delete:1"
+  ],
+  [
+   "main",
+   4,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Fn:1.25 | _:0.5 | Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack",
+   "extra": [
+    "F1"
+   ]
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack",
+   "extra": [
+    "F2"
+   ]
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "stack",
+   "extra": [
+    "F3"
+   ]
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack",
+   "extra": [
+    "F4"
+   ]
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack",
+   "extra": [
+    "F5"
+   ]
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack",
+   "extra": [
+    "F6"
+   ]
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack",
+   "extra": [
+    "F7"
+   ]
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack",
+   "extra": [
+    "F8"
+   ]
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack",
+   "extra": [
+    "F9"
+   ]
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack",
+   "extra": [
+    "F10"
+   ]
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack",
+   "extra": [
+    "F11"
+   ]
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack",
+   "extra": [
+    "F12"
+   ]
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack",
+   "extra": [
+    "ScrLk"
+   ]
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack",
+   "extra": [
+    "Pus/Brk"
+   ]
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack",
+   "extra": [
+    "Home"
+   ]
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack",
+   "extra": [
+    "End"
+   ]
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "extra": [
+    "⏪"
+   ],
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "extra": [
+    "⏯"
+   ],
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "extra": [
+    "⏩"
+   ],
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "extra": [
+    "🔇"
+   ],
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "extra": [
+    "🔈"
+   ],
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "extra": [
+    "🔊"
+   ],
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "extra": [
+    "♫"
+   ],
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "extra": [
+    "✉"
+   ],
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "extra": [
+    "+− ×÷"
+   ],
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "extra": [
+    "🖳"
+   ],
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "extra": [
+    "PSc/SRq"
+   ],
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Esc": {
+   "main": "Esc",
+   "style": "left-small"
+  },
+  "Backspace": {
+   "main": "← Backspace",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "Insert",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "Tab",
+   "extra": [
+    "⇤",
+    "⇥"
+   ],
+   "style": "tab"
+  },
+  "PgUp": {
+   "main": "PgUp",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "CapsLock",
+   "style": "left-small"
+  },
+  "Enter": {
+   "main": "↵ Enter",
+   "style": "small"
+  },
+  "PgDn": {
+   "main": "PgDn",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "⇧ Shift",
+   "style": "left-small"
+  },
+  "Right Shift": {
+   "main": "⇧ Shift",
+   "style": "small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Delete": {
+   "main": "Delete",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Space": {
+   "main": "",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "left-small"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  }
+ },
+ "legendColours": {
+  "Backspace": "#f2f2ef",
+  "Insert": "#f2f2ef",
+  "Tab": "#f2f2ef",
+  "PgUp": "#f2f2ef",
+  "Caps Lock": "#f2f2ef",
+  "PgDn": "#f2f2ef",
+  "Shift": "#f2f2ef",
+  "Right Shift": "#f2f2ef",
+  "Up": "#f2f2ef",
+  "Delete": "#f2f2ef",
+  "Ctrl": "#f2f2ef",
+  "Win": "#f2f2ef",
+  "Alt": "#f2f2ef",
+  "Right Alt": "#f2f2ef",
+  "Fn": "#f2f2ef",
+  "Left": "#f2f2ef",
+  "Down": "#f2f2ef",
+  "Right": "#f2f2ef",
+  "Esc": "#f2f2ef",
+  "Enter": "#f2f2ef"
+ },
+ "worn": {},
+ "legendColour": "#5f7290",
+ "corners": [
+  [
+   312,
+   55
+  ],
+  [
+   1882,
+   432
+  ],
+  [
+   1702,
+   925
+  ],
+  [
+   44,
+   457
+  ]
+ ],
+ "describe": {
+  "name": "Varmilo Minilo 65 %, white case with a mint frame, white and lavender-blue caps, mint Esc and Enter",
+  "colours": {
+   "case": "#e7e3dc",
+   "cap": "#efeeeb",
+   "legend": "#5f7290",
+   "keys": {
+    "Backspace": "#8f9fd0",
+    "Insert": "#8f9fd0",
+    "Tab": "#8f9fd0",
+    "PgUp": "#8f9fd0",
+    "Caps Lock": "#8f9fd0",
+    "PgDn": "#8f9fd0",
+    "Shift": "#8f9fd0",
+    "Right Shift": "#8f9fd0",
+    "Up": "#8f9fd0",
+    "Delete": "#8f9fd0",
+    "Ctrl": "#8f9fd0",
+    "Win": "#8f9fd0",
+    "Alt": "#8f9fd0",
+    "Right Alt": "#8f9fd0",
+    "Fn": "#8f9fd0",
+    "Left": "#8f9fd0",
+    "Down": "#8f9fd0",
+    "Right": "#8f9fd0",
+    "Esc": "#6fb3a0",
+    "Enter": "#6fb3a0"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json varmilo-minilo-muse-vxt (Minilo 65 %): a bottom-mount board with Cherry-profile caps on MX-style switches; the switches themselves are not seen (only their light)."
+   }
+  },
+  "fitHeights": false,
+  "frontHeightMm": 15.0,
+  "backHeightMm": 23.0,
+  "cornerRadiusMm": 8.0,
+  "keySinkMm": 0.0,
+  "cornersInCamera": true,
+  "form": {
+   "size": "65",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "high"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:65_ansi_blocker",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "none",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "double-shot",
+    "placement": "top-left"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 8.0,
+   "heightMm": {
+    "front": 15.0,
+    "back": 23.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "catalog/boards.json varmilo-minilo-muse-vxt: Minilo caps are double-shot ABS, Cherry profile (stated for the 75 %; the 65 % is the same line); the rows' sculpt matches."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Double-shot ABS (catalog/boards.json, the Minilo line)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI symbols, the Windows mark."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Every legend read on zoomed crops. Second legends (F1-F12 under the digits; media and app icons under T Y U I O P F G H J; PSc/SRq, ScrLk, Pus/Brk, Home, End under L ; ' , .) are printed on the caps' front faces: recorded in extra, not drawn (the builder draws legends on the cap tops only). Icons named by the nearest Unicode sign; the I key's icon (a struck speaker or similar) is uncertain."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "White alphas with grey-blue legends, lavender-blue modifiers (a gradient to light blue at the skirts, drawn one colour) with white legends, mint Esc and Enter; set per key (describe.colours.keys, legendColours)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Two-tone case: a white tray and a mint-green inner frame round the plate. The builder draws one case colour: white; the mint frame is not drawn."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Fitted to the silhouette through the camera: 318.8 x 109.5 mm, against catalog/boards.json varmilo-minilo-muse-vxt, variant Minilo 65 %: 320 x 113 mm (-0.4 % wide, -3.1 % deep). Held at the sourced size (caseSizeMm, centred on the key grid or slid in depth), the case's back edge came out about 10 px behind the photo's, where the photo shows the floor right behind the number row's caps (IoU 97 %); fitted, the back border is 5.4 mm and the front 8.8 mm (IoU 99.4 %). The 3.5 mm may be the case's rounded back edge or how the maker measures; the fitted extent is kept because it matches the photo."
+   },
+   "/case/heightMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Held, not fitted. Back 23 mm: catalog/boards.json varmilo-minilo-muse-vxt, variant Minilo 65 %, gives 33 mm high overall, taken as including the back row's Cherry-profile caps (about 10 mm above the rim; the source does not say). Front 15 mm: the front face measured by eye on the photo (about 65 px tall where the arrows are about 100 px per u, seen about 32 degrees above the horizon); fitting the front alone to the silhouette agreed (15.2 mm). Fitting both heights gave an unphysical 8 mm front and 47 mm back."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The caps' skirts end about level with the mint frame's top, the switches' light showing below them."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "A private gold photo: built without the photo (no decals). The VARMILO badge on the front face and the two indicator holes in the blocker are left out."
+   }
+  }
+ }
+}

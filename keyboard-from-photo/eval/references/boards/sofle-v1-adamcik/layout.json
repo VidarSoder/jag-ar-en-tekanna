@@ -1,0 +1,1867 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-02 (a private gold photo: the Sofle project's own docs gallery, josefadamcik.github.io, no open licence). A Sofle v1, the designer Josef Adamcik's own early build (photo dated 2019-11-10), both halves on a black mat straight from above, the right half turned about 4.6 degrees counter-clockwise against the left (the bodies' rigid fit), a red TRRS cable between them and a USB-C cable from the right controller (none modelled). 58 keys counted in the photo, 29 a half: six columns of four (column-staggered) and five thumb keys, the fourth turned about 15 degrees and the innermost a 1 x 1.5 u cap turned about 30 degrees. Uniform DSA-like caps: white alphas with dark slate legends (a Colemak-like arrangement as printed), blue modifiers. White PCB sandwich: MX switches in a white plate, a Pro Micro with a bare 128 x 32 OLED at each half's inner top, an aluminium knob on the right half's encoder, the left half's encoder footprint empty.",
+ "seams": "dark",
+ "referenceBody": "left",
+ "bodies": {
+  "left": {
+   "role": "left",
+   "guess": [
+    111,
+    100,
+    300
+   ],
+   "boardU": [
+    7.3,
+    5.6
+   ],
+   "anchors": [
+    {
+     "u": [
+      0.5,
+      0.875
+     ],
+     "px": [
+      110.0,
+      321.0
+     ],
+     "key": "GRV"
+    },
+    {
+     "u": [
+      0.5,
+      1.875
+     ],
+     "px": [
+      110.0,
+      433.0
+     ],
+     "key": "ESC"
+    },
+    {
+     "u": [
+      0.5,
+      2.875
+     ],
+     "px": [
+      110.0,
+      543.0
+     ],
+     "key": "LGT"
+    },
+    {
+     "u": [
+      0.5,
+      3.875
+     ],
+     "px": [
+      108.0,
+      653.0
+     ],
+     "key": "LUP"
+    },
+    {
+     "u": [
+      1.5,
+      0.8200000000000001
+     ],
+     "px": [
+      223.0,
+      317.0
+     ],
+     "key": "N1"
+    },
+    {
+     "u": [
+      1.5,
+      1.82
+     ],
+     "px": [
+      222.0,
+      427.0
+     ],
+     "key": "Q"
+    },
+    {
+     "u": [
+      1.5,
+      2.82
+     ],
+     "px": [
+      220.0,
+      535.0
+     ],
+     "key": "A"
+    },
+    {
+     "u": [
+      1.5,
+      3.82
+     ],
+     "px": [
+      219.0,
+      648.0
+     ],
+     "key": "Z"
+    },
+    {
+     "u": [
+      2.5,
+      0.575
+     ],
+     "px": [
+      335.0,
+      290.0
+     ],
+     "key": "N2"
+    },
+    {
+     "u": [
+      2.5,
+      1.575
+     ],
+     "px": [
+      335.0,
+      397.0
+     ],
+     "key": "W"
+    },
+    {
+     "u": [
+      2.5,
+      2.575
+     ],
+     "px": [
+      330.0,
+      508.0
+     ],
+     "key": "R"
+    },
+    {
+     "u": [
+      2.5,
+      3.575
+     ],
+     "px": [
+      330.0,
+      623.0
+     ],
+     "key": "X"
+    },
+    {
+     "u": [
+      3.5,
+      0.5
+     ],
+     "px": [
+      445.0,
+      281.0
+     ],
+     "key": "N3"
+    },
+    {
+     "u": [
+      3.5,
+      1.5
+     ],
+     "px": [
+      444.0,
+      389.0
+     ],
+     "key": "F"
+    },
+    {
+     "u": [
+      3.5,
+      2.5
+     ],
+     "px": [
+      444.0,
+      502.0
+     ],
+     "key": "S"
+    },
+    {
+     "u": [
+      3.5,
+      3.5
+     ],
+     "px": [
+      441.0,
+      612.0
+     ],
+     "key": "C"
+    },
+    {
+     "u": [
+      4.5,
+      0.5700000000000001
+     ],
+     "px": [
+      555.0,
+      290.0
+     ],
+     "key": "N4"
+    },
+    {
+     "u": [
+      4.5,
+      1.57
+     ],
+     "px": [
+      555.0,
+      397.0
+     ],
+     "key": "P"
+    },
+    {
+     "u": [
+      4.5,
+      2.57
+     ],
+     "px": [
+      555.0,
+      508.0
+     ],
+     "key": "T"
+    },
+    {
+     "u": [
+      4.5,
+      3.57
+     ],
+     "px": [
+      555.0,
+      619.0
+     ],
+     "key": "V"
+    },
+    {
+     "u": [
+      5.5,
+      0.71
+     ],
+     "px": [
+      668.0,
+      303.0
+     ],
+     "key": "N5"
+    },
+    {
+     "u": [
+      5.5,
+      1.71
+     ],
+     "px": [
+      667.0,
+      415.0
+     ],
+     "key": "G"
+    },
+    {
+     "u": [
+      5.5,
+      2.71
+     ],
+     "px": [
+      667.0,
+      525.0
+     ],
+     "key": "D"
+    },
+    {
+     "u": [
+      5.5,
+      3.71
+     ],
+     "px": [
+      667.0,
+      633.0
+     ],
+     "key": "B"
+    }
+   ],
+   "blocks": {
+    "c0": [
+     0,
+     0.375
+    ],
+    "c1": [
+     1,
+     0.32
+    ],
+    "c2": [
+     2,
+     0.075
+    ],
+    "c3": [
+     3,
+     0.0
+    ],
+    "c4": [
+     4,
+     0.07
+    ],
+    "c5": [
+     5,
+     0.21
+    ],
+    "t0": [
+     1.5,
+     4.26
+    ],
+    "t1": [
+     2.5,
+     4.05
+    ],
+    "t2": [
+     3.5,
+     4.06
+    ],
+    "t3": [
+     4.796,
+     4.108,
+     15
+    ],
+    "t4": [
+     6.242,
+     3.98,
+     30
+    ]
+   },
+   "rows": [
+    [
+     "c0",
+     0,
+     "GRV:1"
+    ],
+    [
+     "c0",
+     1,
+     "ESC:1"
+    ],
+    [
+     "c0",
+     2,
+     "LGT:1"
+    ],
+    [
+     "c0",
+     3,
+     "LUP:1"
+    ],
+    [
+     "c1",
+     0,
+     "N1:1"
+    ],
+    [
+     "c1",
+     1,
+     "Q:1"
+    ],
+    [
+     "c1",
+     2,
+     "A:1"
+    ],
+    [
+     "c1",
+     3,
+     "Z:1"
+    ],
+    [
+     "c2",
+     0,
+     "N2:1"
+    ],
+    [
+     "c2",
+     1,
+     "W:1"
+    ],
+    [
+     "c2",
+     2,
+     "R:1"
+    ],
+    [
+     "c2",
+     3,
+     "X:1"
+    ],
+    [
+     "c3",
+     0,
+     "N3:1"
+    ],
+    [
+     "c3",
+     1,
+     "F:1"
+    ],
+    [
+     "c3",
+     2,
+     "S:1"
+    ],
+    [
+     "c3",
+     3,
+     "C:1"
+    ],
+    [
+     "c4",
+     0,
+     "N4:1"
+    ],
+    [
+     "c4",
+     1,
+     "P:1"
+    ],
+    [
+     "c4",
+     2,
+     "T:1"
+    ],
+    [
+     "c4",
+     3,
+     "V:1"
+    ],
+    [
+     "c5",
+     0,
+     "N5:1"
+    ],
+    [
+     "c5",
+     1,
+     "G:1"
+    ],
+    [
+     "c5",
+     2,
+     "D:1"
+    ],
+    [
+     "c5",
+     3,
+     "B:1"
+    ],
+    [
+     "t0",
+     0,
+     "CTRL:1"
+    ],
+    [
+     "t1",
+     0,
+     "ALT:1"
+    ],
+    [
+     "t2",
+     0,
+     "CART:1"
+    ],
+    [
+     "t3",
+     0,
+     "DOWN:1"
+    ],
+    [
+     "t4",
+     0,
+     "ENT:1x1.5"
+    ]
+   ],
+   "outlinePx": [
+    [
+     759.0,
+     857.5
+    ],
+    [
+     752.0,
+     857.5
+    ],
+    [
+     704.0,
+     827.5
+    ],
+    [
+     633.0,
+     799.5
+    ],
+    [
+     563.0,
+     780.5
+    ],
+    [
+     443.0,
+     780.5
+    ],
+    [
+     354.0,
+     805.5
+    ],
+    [
+     236.0,
+     806.5
+    ],
+    [
+     229.5,
+     802.0
+    ],
+    [
+     230.5,
+     766.0
+    ],
+    [
+     208.5,
+     726.0
+    ],
+    [
+     202.0,
+     720.5
+    ],
+    [
+     124.0,
+     715.5
+    ],
+    [
+     96.0,
+     712.5
+    ],
+    [
+     90.0,
+     708.5
+    ],
+    [
+     72.0,
+     708.5
+    ],
+    [
+     66.5,
+     701.0
+    ],
+    [
+     65.5,
+     659.0
+    ],
+    [
+     68.5,
+     618.0
+    ],
+    [
+     74.5,
+     601.0
+    ],
+    [
+     68.5,
+     589.0
+    ],
+    [
+     66.5,
+     558.0
+    ],
+    [
+     69.5,
+     507.0
+    ],
+    [
+     75.5,
+     495.0
+    ],
+    [
+     69.5,
+     471.0
+    ],
+    [
+     69.5,
+     444.0
+    ],
+    [
+     71.5,
+     403.0
+    ],
+    [
+     78.5,
+     387.0
+    ],
+    [
+     71.5,
+     364.0
+    ],
+    [
+     73.5,
+     298.0
+    ],
+    [
+     77.5,
+     285.0
+    ],
+    [
+     90.0,
+     279.5
+    ],
+    [
+     115.0,
+     279.5
+    ],
+    [
+     274.0,
+     252.5
+    ],
+    [
+     290.0,
+     252.5
+    ],
+    [
+     301.0,
+     244.5
+    ],
+    [
+     402.0,
+     246.5
+    ],
+    [
+     403.5,
+     239.0
+    ],
+    [
+     407.0,
+     236.5
+    ],
+    [
+     505.0,
+     239.5
+    ],
+    [
+     513.0,
+     245.5
+    ],
+    [
+     534.0,
+     247.5
+    ],
+    [
+     714.0,
+     248.5
+    ],
+    [
+     730.0,
+     249.5
+    ],
+    [
+     737.0,
+     254.5
+    ],
+    [
+     744.0,
+     247.5
+    ],
+    [
+     768.0,
+     247.5
+    ],
+    [
+     777.0,
+     240.5
+    ],
+    [
+     804.0,
+     240.5
+    ],
+    [
+     820.0,
+     248.5
+    ],
+    [
+     841.0,
+     248.5
+    ],
+    [
+     847.0,
+     255.5
+    ],
+    [
+     855.0,
+     257.5
+    ],
+    [
+     860.5,
+     265.0
+    ],
+    [
+     861.5,
+     540.0
+    ],
+    [
+     858.5,
+     679.0
+    ],
+    [
+     833.5,
+     733.0
+    ]
+   ],
+   "hold": true
+  },
+  "right": {
+   "role": "right",
+   "guess": [
+    110,
+    1100,
+    270
+   ],
+   "boardU": [
+    7.3,
+    5.6
+   ],
+   "anchors": [
+    {
+     "u": [
+      11.0,
+      0.71
+     ],
+     "px": [
+      1247.0,
+      311.0
+     ],
+     "key": "N6"
+    },
+    {
+     "u": [
+      11.0,
+      1.71
+     ],
+     "px": [
+      1255.0,
+      422.0
+     ],
+     "key": "J"
+    },
+    {
+     "u": [
+      11.0,
+      2.71
+     ],
+     "px": [
+      1267.0,
+      531.0
+     ],
+     "key": "H"
+    },
+    {
+     "u": [
+      11.0,
+      3.71
+     ],
+     "px": [
+      1277.0,
+      639.0
+     ],
+     "key": "K"
+    },
+    {
+     "u": [
+      12.0,
+      0.5700000000000001
+     ],
+     "px": [
+      1353.0,
+      290.0
+     ],
+     "key": "N7"
+    },
+    {
+     "u": [
+      12.0,
+      1.57
+     ],
+     "px": [
+      1365.0,
+      400.0
+     ],
+     "key": "L"
+    },
+    {
+     "u": [
+      12.0,
+      2.57
+     ],
+     "px": [
+      1377.0,
+      507.0
+     ],
+     "key": "N"
+    },
+    {
+     "u": [
+      12.0,
+      3.57
+     ],
+     "px": [
+      1385.0,
+      620.0
+     ],
+     "key": "M"
+    },
+    {
+     "u": [
+      13.0,
+      0.5
+     ],
+     "px": [
+      1465.0,
+      270.0
+     ],
+     "key": "N8"
+    },
+    {
+     "u": [
+      13.0,
+      1.5
+     ],
+     "px": [
+      1475.0,
+      381.0
+     ],
+     "key": "U"
+    },
+    {
+     "u": [
+      13.0,
+      2.5
+     ],
+     "px": [
+      1486.0,
+      492.0
+     ],
+     "key": "E"
+    },
+    {
+     "u": [
+      13.0,
+      3.5
+     ],
+     "px": [
+      1496.0,
+      601.0
+     ],
+     "key": "COMM"
+    },
+    {
+     "u": [
+      14.0,
+      0.575
+     ],
+     "px": [
+      1575.0,
+      270.0
+     ],
+     "key": "N9"
+    },
+    {
+     "u": [
+      14.0,
+      1.575
+     ],
+     "px": [
+      1585.0,
+      380.0
+     ],
+     "key": "Y"
+    },
+    {
+     "u": [
+      14.0,
+      2.575
+     ],
+     "px": [
+      1597.0,
+      493.0
+     ],
+     "key": "I"
+    },
+    {
+     "u": [
+      14.0,
+      3.575
+     ],
+     "px": [
+      1605.0,
+      601.0
+     ],
+     "key": "DOT"
+    },
+    {
+     "u": [
+      15.0,
+      0.8200000000000001
+     ],
+     "px": [
+      1687.0,
+      287.0
+     ],
+     "key": "N0"
+    },
+    {
+     "u": [
+      15.0,
+      1.82
+     ],
+     "px": [
+      1698.0,
+      403.0
+     ],
+     "key": "SCLN"
+    },
+    {
+     "u": [
+      15.0,
+      2.82
+     ],
+     "px": [
+      1710.0,
+      513.0
+     ],
+     "key": "O"
+    },
+    {
+     "u": [
+      15.0,
+      3.82
+     ],
+     "px": [
+      1717.0,
+      615.0
+     ],
+     "key": "SLSH"
+    },
+    {
+     "u": [
+      16.0,
+      0.875
+     ],
+     "px": [
+      1797.0,
+      287.0
+     ],
+     "key": "EQL"
+    },
+    {
+     "u": [
+      16.0,
+      1.875
+     ],
+     "px": [
+      1806.0,
+      396.0
+     ],
+     "key": "RLT"
+    },
+    {
+     "u": [
+      16.0,
+      2.875
+     ],
+     "px": [
+      1822.0,
+      506.0
+     ],
+     "key": "BSLS"
+    },
+    {
+     "u": [
+      16.0,
+      3.875
+     ],
+     "px": [
+      1827.0,
+      613.0
+     ],
+     "key": "RUP"
+    }
+   ],
+   "blocks": {
+    "d0": [
+     10.5,
+     0.21
+    ],
+    "d1": [
+     11.5,
+     0.07
+    ],
+    "d2": [
+     12.5,
+     0.0
+    ],
+    "d3": [
+     13.5,
+     0.075
+    ],
+    "d4": [
+     14.5,
+     0.32
+    ],
+    "d5": [
+     15.5,
+     0.375
+    ],
+    "s0": [
+     14.0,
+     4.26
+    ],
+    "s1": [
+     13.0,
+     4.05
+    ],
+    "s2": [
+     12.0,
+     4.06
+    ],
+    "s3": [
+     10.738,
+     4.366,
+     -15
+    ],
+    "s4": [
+     9.392,
+     4.48,
+     -30
+    ]
+   },
+   "rows": [
+    [
+     "d0",
+     0,
+     "N6:1"
+    ],
+    [
+     "d0",
+     1,
+     "J:1"
+    ],
+    [
+     "d0",
+     2,
+     "H:1"
+    ],
+    [
+     "d0",
+     3,
+     "K:1"
+    ],
+    [
+     "d1",
+     0,
+     "N7:1"
+    ],
+    [
+     "d1",
+     1,
+     "L:1"
+    ],
+    [
+     "d1",
+     2,
+     "N:1"
+    ],
+    [
+     "d1",
+     3,
+     "M:1"
+    ],
+    [
+     "d2",
+     0,
+     "N8:1"
+    ],
+    [
+     "d2",
+     1,
+     "U:1"
+    ],
+    [
+     "d2",
+     2,
+     "E:1"
+    ],
+    [
+     "d2",
+     3,
+     "COMM:1"
+    ],
+    [
+     "d3",
+     0,
+     "N9:1"
+    ],
+    [
+     "d3",
+     1,
+     "Y:1"
+    ],
+    [
+     "d3",
+     2,
+     "I:1"
+    ],
+    [
+     "d3",
+     3,
+     "DOT:1"
+    ],
+    [
+     "d4",
+     0,
+     "N0:1"
+    ],
+    [
+     "d4",
+     1,
+     "SCLN:1"
+    ],
+    [
+     "d4",
+     2,
+     "O:1"
+    ],
+    [
+     "d4",
+     3,
+     "SLSH:1"
+    ],
+    [
+     "d5",
+     0,
+     "EQL:1"
+    ],
+    [
+     "d5",
+     1,
+     "RLT:1"
+    ],
+    [
+     "d5",
+     2,
+     "BSLS:1"
+    ],
+    [
+     "d5",
+     3,
+     "RUP:1"
+    ],
+    [
+     "s0",
+     0,
+     "FN2:1"
+    ],
+    [
+     "s1",
+     0,
+     "FN1:1"
+    ],
+    [
+     "s2",
+     0,
+     "BLANK:1"
+    ],
+    [
+     "s3",
+     0,
+     "CARET:1"
+    ],
+    [
+     "s4",
+     0,
+     "BIG:1x1.5"
+    ]
+   ],
+   "outlinePx": [
+    [
+     1204.0,
+     873.5
+    ],
+    [
+     1194.5,
+     866.0
+    ],
+    [
+     1136.5,
+     785.0
+    ],
+    [
+     1128.5,
+     769.0
+    ],
+    [
+     1105.5,
+     740.0
+    ],
+    [
+     1082.5,
+     699.0
+    ],
+    [
+     1076.5,
+     656.0
+    ],
+    [
+     1069.5,
+     555.0
+    ],
+    [
+     1064.5,
+     552.0
+    ],
+    [
+     1063.5,
+     485.0
+    ],
+    [
+     1046.5,
+     316.0
+    ],
+    [
+     1046.5,
+     286.0
+    ],
+    [
+     1055.0,
+     280.5
+    ],
+    [
+     1084.0,
+     275.5
+    ],
+    [
+     1091.0,
+     266.5
+    ],
+    [
+     1096.5,
+     266.0
+    ],
+    [
+     1091.0,
+     254.5
+    ],
+    [
+     1147.0,
+     254.5
+    ],
+    [
+     1158.0,
+     266.5
+    ],
+    [
+     1173.0,
+     266.5
+    ],
+    [
+     1189.0,
+     261.5
+    ],
+    [
+     1272.0,
+     255.5
+    ],
+    [
+     1294.0,
+     249.5
+    ],
+    [
+     1382.0,
+     245.5
+    ],
+    [
+     1391.0,
+     243.5
+    ],
+    [
+     1397.0,
+     234.5
+    ],
+    [
+     1442.0,
+     232.5
+    ],
+    [
+     1496.0,
+     224.5
+    ],
+    [
+     1503.0,
+     231.5
+    ],
+    [
+     1518.0,
+     231.5
+    ],
+    [
+     1603.0,
+     222.5
+    ],
+    [
+     1612.0,
+     228.5
+    ],
+    [
+     1629.0,
+     230.5
+    ],
+    [
+     1723.0,
+     235.5
+    ],
+    [
+     1786.0,
+     242.5
+    ],
+    [
+     1820.0,
+     241.5
+    ],
+    [
+     1828.5,
+     253.0
+    ],
+    [
+     1836.5,
+     303.0
+    ],
+    [
+     1836.5,
+     334.0
+    ],
+    [
+     1833.5,
+     345.0
+    ],
+    [
+     1840.5,
+     358.0
+    ],
+    [
+     1849.5,
+     422.0
+    ],
+    [
+     1848.5,
+     440.0
+    ],
+    [
+     1843.5,
+     451.0
+    ],
+    [
+     1853.5,
+     470.0
+    ],
+    [
+     1861.5,
+     530.0
+    ],
+    [
+     1859.5,
+     550.0
+    ],
+    [
+     1853.5,
+     560.0
+    ],
+    [
+     1864.5,
+     584.0
+    ],
+    [
+     1872.5,
+     636.0
+    ],
+    [
+     1870.5,
+     659.0
+    ],
+    [
+     1865.0,
+     664.5
+    ],
+    [
+     1848.0,
+     664.5
+    ],
+    [
+     1832.0,
+     670.5
+    ],
+    [
+     1753.0,
+     681.5
+    ],
+    [
+     1735.0,
+     686.5
+    ],
+    [
+     1715.5,
+     726.0
+    ],
+    [
+     1719.5,
+     770.0
+    ],
+    [
+     1713.0,
+     774.5
+    ],
+    [
+     1590.0,
+     782.5
+    ],
+    [
+     1524.0,
+     768.5
+    ],
+    [
+     1502.0,
+     767.5
+    ],
+    [
+     1497.0,
+     770.5
+    ],
+    [
+     1460.0,
+     770.5
+    ],
+    [
+     1393.0,
+     776.5
+    ],
+    [
+     1325.0,
+     800.5
+    ],
+    [
+     1278.0,
+     823.5
+    ],
+    [
+     1249.0,
+     840.5
+    ]
+   ],
+   "hold": true
+  }
+ },
+ "legends": {
+  "GRV": {
+   "main": "`",
+   "style": "stack",
+   "shift": "~"
+  },
+  "ESC": {
+   "main": "ESC",
+   "style": "small"
+  },
+  "LGT": {
+   "main": ">",
+   "style": "center"
+  },
+  "LUP": {
+   "main": "^",
+   "style": "center"
+  },
+  "N1": {
+   "main": "1",
+   "style": "stack",
+   "shift": "!"
+  },
+  "N2": {
+   "main": "2",
+   "style": "stack",
+   "shift": "@"
+  },
+  "N3": {
+   "main": "3",
+   "style": "stack",
+   "shift": "#"
+  },
+  "N4": {
+   "main": "4",
+   "style": "stack",
+   "shift": "$"
+  },
+  "N5": {
+   "main": "5",
+   "style": "stack",
+   "shift": "%"
+  },
+  "N6": {
+   "main": "6",
+   "style": "stack",
+   "shift": "^"
+  },
+  "N7": {
+   "main": "7",
+   "style": "stack",
+   "shift": "&"
+  },
+  "N8": {
+   "main": "8",
+   "style": "stack",
+   "shift": "*"
+  },
+  "N9": {
+   "main": "9",
+   "style": "stack",
+   "shift": "("
+  },
+  "N0": {
+   "main": "0",
+   "style": "stack",
+   "shift": ")"
+  },
+  "EQL": {
+   "main": "=",
+   "style": "stack",
+   "shift": "+"
+  },
+  "SCLN": {
+   "main": ";",
+   "style": "stack",
+   "shift": ":"
+  },
+  "COMM": {
+   "main": ",",
+   "style": "stack",
+   "shift": "<"
+  },
+  "DOT": {
+   "main": ".",
+   "style": "stack",
+   "shift": ">"
+  },
+  "SLSH": {
+   "main": "/",
+   "style": "stack",
+   "shift": "?"
+  },
+  "BSLS": {
+   "main": "\\",
+   "style": "stack",
+   "shift": "|"
+  },
+  "RLT": {
+   "main": "<",
+   "style": "center"
+  },
+  "RUP": {
+   "main": "^",
+   "style": "center"
+  },
+  "CTRL": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "ALT": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "DOWN": {
+   "main": "v",
+   "style": "center"
+  },
+  "ENT": {
+   "main": "ENTER",
+   "style": "small"
+  },
+  "CARET": {
+   "main": "^",
+   "style": "center"
+  },
+  "FN1": {
+   "main": "FN",
+   "style": "small"
+  },
+  "FN2": {
+   "main": "FN",
+   "style": "small"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "describe": {
+  "name": "Sofle v1, split 6x4+5, OLEDs, one knob, white and blue DSA-like caps",
+  "form": {
+   "size": "other",
+   "arrangement": "column-stagger",
+   "split": "split",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "none",
+   "functionRow": "none",
+   "numpad": "none",
+   "navCluster": "none"
+  },
+  "keycaps": {
+   "profile": "dsa",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "unknown",
+    "method": "unknown",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "pcb",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "halves",
+   "sideProfile": "flat",
+   "heightMm": {
+    "front": 11.0,
+    "back": 11.0
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "cues",
+    "build": "mx-plate-pcb",
+    "note": "MX-style switches under floating caps on a white plate; the Sofle build guide (josefadamcik.github.io/SofleKeyboard/build_guide.html) lists top (switch) plates and bottom plates for a sandwich build on M2 spacers (6 mm used by the author with MX). Plate, PCB and the rest of the stack drawn are the MX build's typical ones (assumed); the plate is drawn in the case's white. No stabilizers: the Sofle has no key 2 u or more; the two 1 x 1.5 u thumb caps sit on their switch alone."
+   },
+   "plate": {
+    "colour": "#e4e4e0"
+   },
+   "stabilizers": {
+    "type": "none"
+   }
+  },
+  "features": {
+   "screens": [
+    {
+     "body": "left",
+     "kind": "oled",
+     "x": 6.37,
+     "y": 0.68,
+     "w": 0.6,
+     "h": 1.36,
+     "place": "raised",
+     "colourDisplay": false,
+     "touch": false
+    },
+    {
+     "body": "right",
+     "kind": "oled",
+     "x": 9.42,
+     "y": 0.5,
+     "w": 0.6,
+     "h": 1.36,
+     "place": "raised",
+     "colourDisplay": false,
+     "touch": false
+    }
+   ],
+   "controls": [
+    {
+     "kind": "knob",
+     "body": "right",
+     "x": 9.82,
+     "y": 3.54,
+     "diameterMm": 18.5,
+     "colour": "#c4c6c8",
+     "label": "encoder knob (EC11) on the right half's inner side, below the controller"
+    }
+   ]
+  },
+  "frontHeightMm": 11.0,
+  "backHeightMm": 11.0,
+  "cornerRadiusMm": 1.0,
+  "keySinkMm": -7.4,
+  "fitHeights": false,
+  "colours": {
+   "case": "#e4e4e0",
+   "cap": "#ebe9e4",
+   "legend": "#36364a",
+   "accents": {},
+   "keys": {
+    "ESC": "#2e5d8c",
+    "LGT": "#2e5d8c",
+    "LUP": "#2e5d8c",
+    "CTRL": "#2e5d8c",
+    "ALT": "#2e5d8c",
+    "CART": "#2e5d8c",
+    "DOWN": "#2e5d8c",
+    "ENT": "#2e5d8c",
+    "RLT": "#2e5d8c",
+    "RUP": "#2e5d8c",
+    "BIG": "#2e5d8c",
+    "CARET": "#2e5d8c",
+    "BLANK": "#2e5d8c",
+    "FN2": "#2e5d8c"
+   }
+  },
+  "provenance": {
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "ref": "catalog/boards.json sofle",
+    "note": "The plate's height above the mat: catalog/boards.json sofle has no dimensions (THIN; its 15 mm is the Sofle Choc's only, desktop to cap tops). Assumed from the build guide's sandwich (bottom plate, the author's 6 mm M2 spacers, the top plate, rubber feet): about 11 mm, as the Lily58 and Corne references. A photo from straight above cannot measure it. Flat: no tenting seen."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "MX switches in a plate that is the case's top, caps floating over it: housing 6.6 mm above the plate + 0.8 mm seat."
+   },
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Uniform low caps with round dishes, alike in every row and on the thumbs (DSA or a close uniform profile; their height cannot be read from straight above)."
+   },
+   "/keys": {
+    "source": "seen",
+    "by": "claude",
+    "note": "58 keys counted in the photo, 29 a half: six columns of four and five thumb keys. The column stagger was measured, not taken from QMK's sofle layout (which is v2-like and fits this v1 board worse: 3.6 px rms against 1.6 px): a homography from the 24 main keys' top centres (read on their legends, which DSA caps print in the middle) to a grid with per-column offsets leaves 1.6 px rms on the left half and 2.4 px on the right, with the stagger 0.375, 0.32, 0.075, 0, 0.07, 0.21 u (outer to inner; the right half its mirror; the fit cannot tell a column stagger rising evenly across the board from a turn, so the left half's outer column, which stands square in the photo, sets it). Thumb keys (centres in u, from the same homographies, the two halves averaged as mirror images): 2.0/4.76, 3.0/4.55, 4.0/4.56, 5.15/4.72 turned 15 degrees and the 1 x 1.5 u cap at 6.3/4.88 turned 30 degrees (left half; turns read on the caps' edges, 15 and 17 degrees on the right). Each half is held at its 24 anchors (hold: true)."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Legends read key by key on zoomed crops: letters in a Colemak-like arrangement as printed (QWFPG ARSTD ZXCVB, JLUY; HNEIO KM), shifted pairs stacked on the numbers and punctuation (~` !1 ... )0 += :; |\\ <, >. ?/), ESC, CTRL, ALT, ENTER (printed along the turned cap's length; drawn level), FN on two thumb caps, chevrons on the outer columns' blue caps and two thumbs (drawn as > ^ < ^ v). One thumb cap carries a cartoon (a face with leaves), not drawn; two blue caps are blank. Nothing printed on the PCB is drawn (a private photo: nothing printed is taken from it)."
+   },
+   "/case/outline": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Each half's case top as a polygon (layout.json bodies.<id>.outlinePx) from the checked gold mask's outline (simplified to 2 px), not eroded (straight from above, the case's walls hardly show). The caps overhang the PCB at the outer column and the thumb row, so there the outline follows the caps. The PCB beside the controller (the Pro Micro on headers, the reset switch, TRRS jack) and the plate are one white solid: the step between the switch plate and the PCB is not drawn; the controller, the OLED module on its headers, the cables and the left half's empty encoder footprint are not drawn."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "by": "claude",
+    "note": "Key pitch 19.05 mm (QMK's sofle layout, products.json catalog:sofle pitchMm 19.05), no other scale: catalog/boards.json sofle has no dimensions. check.json's footprint is both halves as they lie on the mat, not one half."
+   },
+   "/features/screens": {
+    "source": "seen",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "A bare 128 x 32 OLED module on headers over the Pro Micro at each half's inner top (no cover in this build), long side front to back; place and size in u read through each half's key plane (the module stands above the plate, so approximate). The builder does not draw screens: passed into the description only."
+   },
+   "/features/controls": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "One aluminium knob on the right half (centre and about 18.5 mm diameter read through the right half's key plane); the left half's encoder footprint is empty in this build. The builder draws it as its simple knob."
+   }
+  }
+ }
+}

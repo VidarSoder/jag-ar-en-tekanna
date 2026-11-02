@@ -1,0 +1,1637 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "glorious-gmmk-3-gamesradar",
+  "name": "Glorious GMMK 3 75 %, white, gradient blue aftermarket caps",
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard",
+   "keyCount": 80
+  },
+  "layout": {
+   "standard": "ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keys": [
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "Glorious",
+     "layout": "logo"
+    },
+    "colour": {
+     "cap": "#173f7a"
+    }
+   },
+   {
+    "x": 1.25,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F1",
+     "layout": "left-top"
+    },
+    "colour": {
+     "cap": "#173f7a"
+    }
+   },
+   {
+    "x": 2.25,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F2",
+     "layout": "left-top"
+    },
+    "colour": {
+     "cap": "#173f7a"
+    }
+   },
+   {
+    "x": 3.25,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F3",
+     "layout": "left-top"
+    },
+    "colour": {
+     "cap": "#173f7a"
+    }
+   },
+   {
+    "x": 4.25,
+    "y": -0.04,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F4",
+     "layout": "left-top"
+    },
+    "colour": {
+     "cap": "#1866b8"
+    }
+   },
+   {
+    "x": 5.5,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F5",
+     "layout": "left-top"
+    },
+    "colour": {
+     "cap": "#3d95ca"
+    }
+   },
+   {
+    "x": 6.5,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F6",
+     "layout": "left-top"
+    },
+    "colour": {
+     "cap": "#3d95ca"
+    }
+   },
+   {
+    "x": 7.5,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F7",
+     "layout": "left-top"
+    }
+   },
+   {
+    "x": 8.5,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F8",
+     "layout": "left-top"
+    }
+   },
+   {
+    "x": 9.77,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F9",
+     "layout": "left-top"
+    }
+   },
+   {
+    "x": 10.77,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F10",
+     "layout": "left-top"
+    }
+   },
+   {
+    "x": 11.77,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F11",
+     "layout": "left-top"
+    }
+   },
+   {
+    "x": 12.77,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F12",
+     "layout": "left-top"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "`",
+     "shift": "~",
+     "layout": "nordic"
+    },
+    "colour": {
+     "cap": "#173f7a"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "1",
+     "shift": "!",
+     "layout": "nordic"
+    },
+    "colour": {
+     "cap": "#173f7a"
+    }
+   },
+   {
+    "x": 2.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "2",
+     "shift": "@",
+     "layout": "nordic"
+    },
+    "colour": {
+     "cap": "#173f7a"
+    }
+   },
+   {
+    "x": 3.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "3",
+     "shift": "#",
+     "layout": "nordic"
+    },
+    "colour": {
+     "cap": "#173f7a"
+    }
+   },
+   {
+    "x": 4.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "4",
+     "shift": "$",
+     "layout": "nordic"
+    },
+    "colour": {
+     "cap": "#1866b8"
+    }
+   },
+   {
+    "x": 5.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "5",
+     "shift": "%",
+     "layout": "nordic"
+    },
+    "colour": {
+     "cap": "#1866b8"
+    }
+   },
+   {
+    "x": 6.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "6",
+     "shift": "^",
+     "layout": "nordic"
+    },
+    "colour": {
+     "cap": "#3d95ca"
+    }
+   },
+   {
+    "x": 7.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "7",
+     "shift": "&",
+     "layout": "nordic"
+    },
+    "colour": {
+     "cap": "#3d95ca"
+    }
+   },
+   {
+    "x": 8.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "8",
+     "shift": "*",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 9.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "9",
+     "shift": "(",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "0",
+     "shift": ")",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "-",
+     "shift": "_",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "=",
+     "shift": "+",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 1.25,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "backspace",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 2.25,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "tab",
+     "layout": "left-small"
+    },
+    "colour": {
+     "cap": "#173f7a"
+    }
+   },
+   {
+    "x": 1.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Q",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#173f7a"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "W",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#173f7a"
+    }
+   },
+   {
+    "x": 3.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "E",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#1866b8"
+    }
+   },
+   {
+    "x": 4.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "R",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#1866b8"
+    }
+   },
+   {
+    "x": 5.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "T",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#3d95ca"
+    }
+   },
+   {
+    "x": 6.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Y",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#3d95ca"
+    }
+   },
+   {
+    "x": 7.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "U",
+     "layout": "left"
+    }
+   },
+   {
+    "x": 8.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "I",
+     "layout": "left"
+    }
+   },
+   {
+    "x": 9.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "O",
+     "layout": "left"
+    }
+   },
+   {
+    "x": 10.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "P",
+     "layout": "left"
+    }
+   },
+   {
+    "x": 11.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "[",
+     "shift": "{",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 12.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "]",
+     "shift": "}",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 13.5,
+    "y": 2.25,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "\\",
+     "shift": "|",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 3.25,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "caps lock",
+     "layout": "left-small"
+    },
+    "colour": {
+     "cap": "#173f7a"
+    }
+   },
+   {
+    "x": 1.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "A",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#173f7a"
+    }
+   },
+   {
+    "x": 2.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "S",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#1866b8"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "D",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#1866b8"
+    }
+   },
+   {
+    "x": 4.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "F",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#3d95ca"
+    }
+   },
+   {
+    "x": 5.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "G",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#3d95ca"
+    }
+   },
+   {
+    "x": 6.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "H",
+     "layout": "left"
+    }
+   },
+   {
+    "x": 7.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "J",
+     "layout": "left"
+    }
+   },
+   {
+    "x": 8.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "K",
+     "layout": "left"
+    }
+   },
+   {
+    "x": 9.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "L",
+     "layout": "left"
+    }
+   },
+   {
+    "x": 10.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": ";",
+     "shift": ":",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 11.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "'",
+     "shift": "\"",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 12.75,
+    "y": 3.25,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "enter",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 4.25,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "shift",
+     "layout": "left-small"
+    },
+    "colour": {
+     "cap": "#173f7a"
+    }
+   },
+   {
+    "x": 2.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Z",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#1866b8"
+    }
+   },
+   {
+    "x": 3.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "X",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#1866b8"
+    }
+   },
+   {
+    "x": 4.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "C",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#3d95ca"
+    }
+   },
+   {
+    "x": 5.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "V",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#3d95ca"
+    }
+   },
+   {
+    "x": 6.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "B",
+     "layout": "left"
+    }
+   },
+   {
+    "x": 7.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "N",
+     "layout": "left"
+    }
+   },
+   {
+    "x": 8.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "M",
+     "layout": "left"
+    }
+   },
+   {
+    "x": 9.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 10.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "layout": "nordic"
+    }
+   },
+   {
+    "x": 12.25,
+    "y": 4.25,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "shift",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "ctrl",
+     "layout": "left-small"
+    },
+    "colour": {
+     "cap": "#173f7a"
+    }
+   },
+   {
+    "x": 1.25,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "⊞",
+     "layout": "left"
+    },
+    "colour": {
+     "cap": "#1866b8"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "alt",
+     "layout": "left-small"
+    },
+    "colour": {
+     "cap": "#1866b8"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 5.25,
+    "w": 6.25,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 10.0,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "alt",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "fn",
+     "layout": "left-small"
+    }
+   },
+   {
+    "x": 15.02,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "delete",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.02,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "pgup",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.02,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "pgdn",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.02,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "end",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 14.02,
+    "y": 4.27,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "˄",
+     "layout": "left"
+    }
+   },
+   {
+    "x": 13.02,
+    "y": 5.27,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "‹",
+     "layout": "left"
+    }
+   },
+   {
+    "x": 14.02,
+    "y": 5.27,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "˅",
+     "layout": "left"
+    }
+   },
+   {
+    "x": 15.02,
+    "y": 5.27,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "›",
+     "layout": "left"
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "top-left"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#8ccad3",
+     "legend": "#1d1f24"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json glorious-gmmk-3: Glorious Fox HE (Hall effect) or 3/5-pin MX mechanical switches; which this review unit has is not seen. The MX build is the nearest the builder draws."
+   }
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "knob",
+     "x": 15.54,
+     "y": 0.5,
+     "diameterMm": 22.0,
+     "label": "rotary knob (volume), knurled aluminium",
+     "colour": "#c4c6c8"
+    },
+    {
+     "kind": "other",
+     "x": 14.35,
+     "y": 0.14,
+     "w": 0.76,
+     "h": 1.48,
+     "label": "brushed metal badge plate with a dark slot, left of the knob (not drawn by the builder)",
+     "colour": "#b9bbbd"
+    }
+   ]
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "recessed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 6.0,
+   "colour": "#e8e8e6",
+   "footprintMm": {
+    "width": 327.2,
+    "depth": 146.6
+   },
+   "bezelMm": {
+    "left": 10.8,
+    "top": 12.3,
+    "right": 9.4,
+    "bottom": 13.4
+   },
+   "keySinkMm": 3.0,
+   "heightMm": {
+    "front": 22.0,
+    "back": 34.0
+   }
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/private/photos/glorious-gmmk-3-gamesradar.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Aftermarket caps, sculpted (rows tilt) with a cylindrical look; their height cannot be read from straight above. Cherry assumed; the builder draws OEM-like rows."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US ANSI signs, lower-case English modifier names, the Windows mark."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The fitted key grid plus the border read by eye (describe.bezelMm): the top face's corners read on zoom crops (answers) taken to u through the key fit: 0.5 u left, 0.55 u right, 0.65 u behind the F-row, 0.73 u in front of the bottom row. catalog/boards.json glorious-gmmk-3 gives 338 x 152 mm for the 75 % (the GMMK 3 PRO HE guide; the family shares sizes): about 13 mm wider and 7 mm deeper than this top face measures; with that size the border would be 0.87 u a side, where the photo shows 0.5 u. Kept as a doubt (the catalog may count the lower case, or the plastic GMMK 3 differs)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.25,
+    "by": "claude",
+    "note": "catalog/boards.json glorious-gmmk-3: 44.5 mm high for the 75 % (whether with caps not stated; taken as with them, about 10 mm of cap over the rim at the back): back 34 mm, front 22 mm assumed. Not visible from above. From the photo (13 degrees off vertical) only a band of about 9 px shows below the top face's front edge, where the 22 mm front face renders about 18 px deeper: the front may be lower than assumed or the lower case may tuck in (not seen); kept at the assumed heights rather than fitting the band, and the builder draws only a straight wedge."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The white rim stands round the dark plate; the caps' lower edges sit a little below it (by eye)."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "catalog/boards.json glorious-gmmk-3: Hall-effect or MX switches (not seen)."
+   },
+   "/features/controls": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The knob's and the badge plate's boxes read on the photo and taken to u through the key fit (centre, size); knob diameter from its base circle (about 94 px, 1.15 u); its centre at the right column (15.5 u), as the catalog layout catalog:glorious-gmmk-3-pro-75 also has it."
+   },
+   "/case/decals": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "No decals: a private board's model takes nothing from its photo. The Glorious mark on Esc and the badge's print are left out."
+   },
+   "/keys/0/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/1/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/2/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/3/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/4/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/5/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/6/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/13/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/14/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/15/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/16/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/17/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/18/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/19/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/20/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/27/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/28/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/29/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/30/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/31/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/32/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/33/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/41/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/42/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/43/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/44/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/45/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/46/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/54/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/55/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/56/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/57/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/58/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/66/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/67/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/68/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read off the photo by eye against the key pitch (layout.json describe.bezelMm): the corners' fit is unreliable from this angle."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-11-01 (a private gold photo: gamesradar.com's GMMK 3 review): a Glorious GMMK 3, 75 % (80 keys, ANSI, US legends), straight from above on light wood, in its white aluminium case. It wears an aftermarket gradient set (sculpted caps in four shades, read by eye: navy on the left, then a mid blue, a sky blue and a pale aqua over most of the right half), dark grey legends in a plain sans: letters large at the upper left, the number and punctuation keys with their shifted sign above the plain one at the left, F1-F12 small at the upper left, lower-case modifier names (tab, caps lock, shift, ctrl, alt, fn, enter at the left; backspace, delete, pgup, pgdn, end centred), the Windows mark, arrow chevrons; the Glorious mark on Esc (style logo: not drawn, since a private board's model takes nothing from its photo). Measured: Esc, then F1-F4 at 1.25 u, F5-F8 at 5.5 u, F9-F12 at 9.75 u, the number row 0.25 u below; the right column (delete, pgup, pgdn, end) at 15 u flush with the main block; bottom row ctrl, win, alt 1.25 u, a 6.25 u space bar, alt and fn 1.25 u, then a 0.5 u strip of case before the arrows, which sit in their own pocket at 13 u. Right of F12: a brushed metal badge plate with a dark slot (features.controls 'other': the builder does not draw it) and the knurled aluminium knob (features.controls knob, drawn). Homing bars on F and J."
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.5669291338582677,
+   -0.7230971128608923,
+   16.610866141732284,
+   6.973412073490813
+  ],
+  "frontHeightMm": 22.0,
+  "backHeightMm": 34.0,
+  "cornerRadiusMm": 6.0,
+  "keySinkMm": 3.0
+ },
+ "legendColour": "#1d1f24",
+ "legendDrawing": {
+  "0": {
+   "style": "logo"
+  },
+  "1": {
+   "style": "left-top"
+  },
+  "2": {
+   "style": "left-top"
+  },
+  "3": {
+   "style": "left-top"
+  },
+  "4": {
+   "style": "left-top"
+  },
+  "5": {
+   "style": "left-top"
+  },
+  "6": {
+   "style": "left-top"
+  },
+  "7": {
+   "style": "left-top"
+  },
+  "8": {
+   "style": "left-top"
+  },
+  "9": {
+   "style": "left-top"
+  },
+  "10": {
+   "style": "left-top"
+  },
+  "11": {
+   "style": "left-top"
+  },
+  "12": {
+   "style": "left-top"
+  },
+  "13": {
+   "style": "nordic"
+  },
+  "14": {
+   "style": "nordic"
+  },
+  "15": {
+   "style": "nordic"
+  },
+  "16": {
+   "style": "nordic"
+  },
+  "17": {
+   "style": "nordic"
+  },
+  "18": {
+   "style": "nordic"
+  },
+  "19": {
+   "style": "nordic"
+  },
+  "20": {
+   "style": "nordic"
+  },
+  "21": {
+   "style": "nordic"
+  },
+  "22": {
+   "style": "nordic"
+  },
+  "23": {
+   "style": "nordic"
+  },
+  "24": {
+   "style": "nordic"
+  },
+  "25": {
+   "style": "nordic"
+  },
+  "26": {
+   "style": "small"
+  },
+  "27": {
+   "style": "left-small"
+  },
+  "28": {
+   "style": "left"
+  },
+  "29": {
+   "style": "left"
+  },
+  "30": {
+   "style": "left"
+  },
+  "31": {
+   "style": "left"
+  },
+  "32": {
+   "style": "left"
+  },
+  "33": {
+   "style": "left"
+  },
+  "34": {
+   "style": "left"
+  },
+  "35": {
+   "style": "left"
+  },
+  "36": {
+   "style": "left"
+  },
+  "37": {
+   "style": "left"
+  },
+  "38": {
+   "style": "nordic"
+  },
+  "39": {
+   "style": "nordic"
+  },
+  "40": {
+   "style": "nordic"
+  },
+  "41": {
+   "style": "left-small"
+  },
+  "42": {
+   "style": "left"
+  },
+  "43": {
+   "style": "left"
+  },
+  "44": {
+   "style": "left"
+  },
+  "45": {
+   "style": "left"
+  },
+  "46": {
+   "style": "left"
+  },
+  "47": {
+   "style": "left"
+  },
+  "48": {
+   "style": "left"
+  },
+  "49": {
+   "style": "left"
+  },
+  "50": {
+   "style": "left"
+  },
+  "51": {
+   "style": "nordic"
+  },
+  "52": {
+   "style": "nordic"
+  },
+  "53": {
+   "style": "left-small"
+  },
+  "54": {
+   "style": "left-small"
+  },
+  "55": {
+   "style": "left"
+  },
+  "56": {
+   "style": "left"
+  },
+  "57": {
+   "style": "left"
+  },
+  "58": {
+   "style": "left"
+  },
+  "59": {
+   "style": "left"
+  },
+  "60": {
+   "style": "left"
+  },
+  "61": {
+   "style": "left"
+  },
+  "62": {
+   "style": "nordic"
+  },
+  "63": {
+   "style": "nordic"
+  },
+  "64": {
+   "style": "nordic"
+  },
+  "65": {
+   "style": "left-small"
+  },
+  "66": {
+   "style": "left-small"
+  },
+  "67": {
+   "style": "left"
+  },
+  "68": {
+   "style": "left-small"
+  },
+  "69": {
+   "style": "center"
+  },
+  "70": {
+   "style": "left-small"
+  },
+  "71": {
+   "style": "left-small"
+  },
+  "72": {
+   "style": "small"
+  },
+  "73": {
+   "style": "small"
+  },
+  "74": {
+   "style": "small"
+  },
+  "75": {
+   "style": "small"
+  },
+  "76": {
+   "style": "left"
+  },
+  "77": {
+   "style": "left"
+  },
+  "78": {
+   "style": "left"
+  },
+  "79": {
+   "style": "left"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 13.2,
+ "camera": {
+  "focalPx": 2310.99,
+  "rotvec": [
+   -0.228488,
+   -0.034555,
+   -0.007481
+  ],
+  "translationMm": [
+   -172.42,
+   48.989,
+   547.906
+  ],
+  "k1": 0.05438,
+  "imagePx": [
+   1920,
+   1080
+  ],
+  "positionMm": [
+   153.3,
+   -78.2,
+   550.2
+  ]
+ }
+}

@@ -1,0 +1,610 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-02: a NuPhy Air75 V2, black, US ANSI with Mac modifier names, nearly straight from above (a little from the front) on a grey low-poly desk mat (a private gold photo: no decals, logos or printed text from it in the model). 84 low-profile keys in six rows, 16 u wide, no gaps: the F-row flush on the number row (Esc, F1-F12 each with a media icon above its F name: brightness down and up, the window overview, search, dictation, do not disturb, previous, play/pause, next, mute, volume down and up; a screenshot icon on the PrtSc cap, Ins, Del); the number row with a 2 u Backspace and PgUp; Tab 1.5, \\ 1.5, PgDn; Caps 1.75, Enter 2.25, Home; Shift 2.25, right Shift 1.75, Up, End; Ctrl, Opt, Cmd at 1.25 u, a 6.25 u space bar, Cmd, Fn, Ctrl at 1 u and Left, Down, Right (chevrons; the up arrow has a small bar under it). Letters centred, the number row and punctuation print the shifted sign above (drawn 'stack'), the modifiers' names small and centred. Dark charcoal alphas, mid grey modifiers (also `, F5-F8, PrtSc, Ins, Del), a mint Esc, a coral Enter and a yellow space bar, white legends; RGB light strips at the back corners and backlight between the keys (lights, not drawn). Low-profile nSA-like caps drawn with the approximate low-uniform shape.",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ]
+ },
+ "guess": [
+  91.5,
+  26,
+  34
+ ],
+ "perspective": true,
+ "profile": "low-uniform",
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | F1:1 | F2:1 | F3:1 | F4:1 | F5:1 | F6:1 | F7:1 | F8:1 | F9:1 | F10:1 | F11:1 | F12:1 | PrtSc:1 | Ins:1 | Del:1"
+  ],
+  [
+   "main",
+   1,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2 | PgUp:1"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5 | PgDn:1"
+  ],
+  [
+   "main",
+   3,
+   "Caps:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25 | Home:1"
+  ],
+  [
+   "main",
+   4,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75 | Up:1 | End:1"
+  ],
+  [
+   "main",
+   5,
+   "Ctrl:1.25 | Opt:1.25 | Cmd:1.25 | Space:6.25 | Right Cmd:1 | Fn:1 | Right Ctrl:1 | Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "ESC",
+   "style": "small"
+  },
+  "F1": {
+   "main": "☼",
+   "extra": [
+    "F1"
+   ],
+   "style": "fkey"
+  },
+  "F2": {
+   "main": "☀",
+   "extra": [
+    "F2"
+   ],
+   "style": "fkey"
+  },
+  "F3": {
+   "main": "⧉",
+   "extra": [
+    "F3"
+   ],
+   "style": "fkey"
+  },
+  "F4": {
+   "main": "⌕",
+   "extra": [
+    "F4"
+   ],
+   "style": "fkey"
+  },
+  "F5": {
+   "main": "🎙",
+   "extra": [
+    "F5"
+   ],
+   "style": "fkey"
+  },
+  "F6": {
+   "main": "🔔",
+   "extra": [
+    "F6"
+   ],
+   "style": "fkey"
+  },
+  "F7": {
+   "main": "◁◁",
+   "extra": [
+    "F7"
+   ],
+   "style": "fkey"
+  },
+  "F8": {
+   "main": "▷‖",
+   "extra": [
+    "F8"
+   ],
+   "style": "fkey"
+  },
+  "F9": {
+   "main": "▷▷",
+   "extra": [
+    "F9"
+   ],
+   "style": "fkey"
+  },
+  "F10": {
+   "main": "🔇",
+   "extra": [
+    "F10"
+   ],
+   "style": "fkey"
+  },
+  "F11": {
+   "main": "🔉",
+   "extra": [
+    "F11"
+   ],
+   "style": "fkey"
+  },
+  "F12": {
+   "main": "🔊",
+   "extra": [
+    "F12"
+   ],
+   "style": "fkey"
+  },
+  "PrtSc": {
+   "main": "⎙",
+   "style": "center"
+  },
+  "Ins": {
+   "main": "INS",
+   "style": "small"
+  },
+  "Del": {
+   "main": "DEL",
+   "style": "small"
+  },
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Backspace": {
+   "main": "BACKSPACE",
+   "style": "small"
+  },
+  "PgUp": {
+   "main": "PGUP",
+   "style": "small"
+  },
+  "PgDn": {
+   "main": "PGDN",
+   "style": "small"
+  },
+  "Home": {
+   "main": "HOME",
+   "style": "small"
+  },
+  "End": {
+   "main": "END",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "TAB",
+   "style": "small"
+  },
+  "Caps": {
+   "main": "CAPS",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "ENTER",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Opt": {
+   "main": "OPT",
+   "style": "small"
+  },
+  "Cmd": {
+   "main": "CMD",
+   "style": "small"
+  },
+  "Right Cmd": {
+   "main": "CMD",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "FN",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Up": {
+   "main": "∧",
+   "style": "center"
+  },
+  "Down": {
+   "main": "∨",
+   "style": "center"
+  },
+  "Left": {
+   "main": "‹",
+   "style": "center"
+  },
+  "Right": {
+   "main": "›",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#f2f2f2",
+ "describe": {
+  "name": "NuPhy Air75 V2, black, US ANSI (Mac caps)",
+  "colours": {
+   "case": "#1a1a1c",
+   "cap": "#1e1e20",
+   "legend": "#f2f2f2",
+   "keys": {
+    "`": "#4a4c4d",
+    "F5": "#4a4c4d",
+    "F6": "#4a4c4d",
+    "F7": "#4a4c4d",
+    "F8": "#4a4c4d",
+    "PrtSc": "#4a4c4d",
+    "Ins": "#4a4c4d",
+    "Del": "#4a4c4d",
+    "Backspace": "#4a4c4d",
+    "PgUp": "#4a4c4d",
+    "Tab": "#4a4c4d",
+    "PgDn": "#4a4c4d",
+    "Caps": "#4a4c4d",
+    "Home": "#4a4c4d",
+    "Shift": "#4a4c4d",
+    "Right Shift": "#4a4c4d",
+    "Up": "#4a4c4d",
+    "End": "#4a4c4d",
+    "Ctrl": "#4a4c4d",
+    "Opt": "#4a4c4d",
+    "Cmd": "#4a4c4d",
+    "Right Cmd": "#4a4c4d",
+    "Fn": "#4a4c4d",
+    "Right Ctrl": "#4a4c4d",
+    "Left": "#4a4c4d",
+    "Down": "#4a4c4d",
+    "Right": "#4a4c4d",
+    "Esc": "#8ed8c8",
+    "Enter": "#f0603f",
+    "Space": "#f5c842"
+   }
+  },
+  "internals": {
+   "mechanism": "gateron-low-profile",
+   "resolution": {
+    "step": "catalogue",
+    "build": "choc-v1-plate-pcb",
+    "note": "NuPhy fits Gateron low-profile switches (which one is not visible): mechanisms.json gateron-low-profile, drawn with its fallback build, the low-profile plate and PCB (choc-v1-plate-pcb); catalog/boards.json nuphy-air75 has switches null."
+   }
+  },
+  "frontHeightMm": 13.5,
+  "backHeightMm": 19.3,
+  "cornerRadiusMm": 7.5,
+  "keySinkMm": 1.5,
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "low-profile"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:nuphy-air75-v2",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "flush",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "low-profile",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "mac",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "recessed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 7.5
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json nuphy-air75",
+    "note": "Low-profile caps (boards.json keycaps.profile 'low profile'; NuPhy's nSA-like low caps); seen as low, nearly flat caps from above. Drawn with the approximate low-uniform shape (no sourced cap geometry)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US punctuation (@ on 2, \" on ', | on \\), English names."
+   },
+   "/keycaps/legends/os": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "OPT and CMD printed on the bottom-row modifiers (the Mac caps NuPhy fits as shipped)."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Every legend read on zoomed crops. The F-row's icons are recorded as the nearest Unicode signs (F3's window overview as ⧉, F4's magnifier as ⌕, F5's microphone, F6's bell for do-not-disturb, the media and volume signs; PrtSc's screenshot icon, its only legend, as ⎙); a sign the builder's fonts lack is left out. The arrows' chevrons are drawn as ‹ › ∧ ∨; the small bar under the up arrow is not recorded. NuPhy's logo and anything printed on the case are left out (a private photo: nothing printed is taken from it)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours, per key in colours.keys): dark charcoal alphas, F1-F4 and F9-F12; mid grey `, F5-F8, PrtSc, Ins, Del, Backspace, Tab, Caps, the Shifts, the bottom-row modifiers, the right column and the arrows; a mint Esc, a coral Enter and a yellow space bar; white legends. The photo is dimly lit, which darkens every cap; the RGB backlight between the keys and the side light strips are lights, not drawn."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "ref": "catalog/boards.json nuphy-air75",
+    "note": "catalog/boards.json nuphy-air75 (variant Air75 V2: 316.4 x 132.5 mm, Creative Bloq; Tom's Guide 316 x 132): the case drawn at that size through bezelMm round the fitted 16 x 6 u key grid at 19.05 mm (left 6.15, right 5.45, back 14.0, front 4.2 mm; the grid sits 0.35 mm left of centre and well forward, as the photo shows the wide border behind the F-row). A first build from the outline's corners (the answers', on the gold mask) measured 309.7 x 132.4 mm (IoU 97.3 %), its case about 1.7 mm too far forward and a little narrow; the sourced size with the borders read against the silhouette gives 98.2 %. The sides now stand about 1 mm a side past the photo's outline, within the sourced width's reach; the sourced size is kept."
+   },
+   "/case/heightMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "ref": "catalog/boards.json nuphy-air75",
+    "note": "catalog/boards.json nuphy-air75 (variant Air75 V2) gives 13.5 mm height and, from RTINGS, a minimum incline of 2.5 degrees; its notes do not say whether the 13.5 mm includes the caps. It cannot: a Gateron low-profile switch is 11.75-12.2 mm tall (mechanisms.json gateron-low-profile) and stands on a PCB with a cap over it, so 13.5 mm is read as the case without caps, at its thin front. The back is the front plus 132.5 mm x tan 2.5 degrees = 5.8 mm higher, 19.3 mm. With the low caps' 5.5 mm rise above the rim (the 7 mm low-uniform stack less a 1.5 mm sink) the board stands about 19 mm at the front and 25 mm at the back with caps. Not visible from straight above."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The caps stand in the aluminium top case's opening with their skirts a little below its rim (the review's side photos show the rim reaching the caps' lower edge): 1.5 mm, the caps standing about 5.5 mm above the rim."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "NuPhy Air75 V2: Gateron low-profile switches (mechanisms.json gateron-low-profile), drawn with its fallback low-profile plate-and-PCB build; which switch is not visible."
+   },
+   "/case": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Black aluminium top case over a plastic bottom (the review's side photos show the two parts); drawn as one wedge in black. The RGB side light strips at the back corners, the side switches, the logo and the case's printing are not drawn."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Read on zoom crops: the back corners about 8 mm, the front ones about 6 mm; the builder draws one radius, 7.5 mm."
+   }
+  },
+  "cornersInCamera": true,
+  "bezelMm": {
+   "left": 6.15,
+   "top": 14.0,
+   "right": 5.45,
+   "bottom": 4.2
+  }
+ }
+}

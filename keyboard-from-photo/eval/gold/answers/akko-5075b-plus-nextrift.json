@@ -1,0 +1,28 @@
+{
+  "id": "akko-5075b-plus-nextrift",
+  "corners": [
+    [0.1019, 0.2006],
+    [0.893, 0.1953],
+    [0.9109, 0.802],
+    [0.0871, 0.8073]
+  ],
+  "reading": {
+    "ref": "catalog:akko-5075b-plus",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "sa",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1a1b1c",
+      "alphaCap": "#45474a",
+      "alphaLegend": "#e8e8e8",
+      "modifierCap": "#161718",
+      "accentCap": null
+    }
+  },
+  "notes": "Akko 5075B Plus, Black & Silver (the Nextrift review's unit), 75 % ANSI with Windows names (CTRL, WIN, ALT; ALT, FN, CTRL), 82 keys and the knob: the F-row in groups 0.25 u apart (ESC; F1-F4; F5-F8; F9-F12), DEL 0.25 u on, then the knob over the nav column; the number row 0.25 u below; a column of HOME, PGUP, PGDN, END 0.5 u right of the main block in its own pocket of the case; the arrows 0.25 u below the bottom row under a 1.75 u right Shift; the bottom row 1.25/1.25/1.25, a 6.25 u space bar and three 1 u keys. Dark grey alphas, digits, punctuation, F1-F4, F9-F12, \\ and space bar; black ESC, F5-F8, DEL, modifiers, Backspace, Enter, nav column and arrows; white legends, the modifiers as arrows (tab, caps, shift, backspace, enter) or capitals. The caps are ASA (Akko's spherical sculpted profile, catalog akko 5075B Plus): sa is the nearest name. MX build from the catalog, not seen. RGB backlight glows red and purple between the caps. From above, about 14 degrees from vertical toward the front: the thin front face shows below the top's front edge (the corners are on the top face). Light grey concrete-look mat; the site's logo in the bottom right corner is off the board.",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude); corners from lines fitted to the checked mask's left, right and back edges, the front on the top's front edge read on zoom crops (the mask's front edge holds the thin front face)"
+}

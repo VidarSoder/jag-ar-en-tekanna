@@ -6549,6 +6549,338 @@
     "polygon:0.03490,0.27593,0.03542,0.22778,0.03802,0.21759,0.04115,0.21111,0.04323,0.20833,0.04792,0.20463,0.05104,0.20370,0.12760,0.20278,0.67969,0.20185,0.71406,0.20185,0.88802,0.20278,0.94740,0.20370,0.95156,0.20463,0.95521,0.20648,0.95990,0.21111,0.96250,0.21574,0.96458,0.22222,0.96615,0.23148,0.96667,0.23889,0.96667,0.25926,0.96458,0.56574,0.96302,0.75926,0.96250,0.78056,0.96198,0.78796,0.96094,0.79352,0.95885,0.80000,0.95625,0.80463,0.95260,0.80926,0.94844,0.81204,0.94427,0.81296,0.77604,0.81296,0.05312,0.80880,0.05000,0.80787,0.04479,0.80417,0.04036,0.79676,0.03917,0.79176,0.03802,0.78148,0.03698,0.65833,0.03542,0.43333,0.03490,0.32685"
    ],
    "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-01: mask fixed (polygon: the teacher's outline's convex hull plus the front-left rounded corner and bottom edge read by eye at 4x, where the teacher bit out the shadowed front face) and checked by eye on zoom crops (claude)."
+  },
+  {
+   "id": "vortex-pok3r-pokde",
+   "photo": "private/photos/vortex-pok3r-pokde.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "60-percent",
+    "ansi"
+   ],
+   "covers": "Vortex Pok3r",
+   "title_sv": "Vortex Pok3r",
+   "source": "https://pokde.net/review/vortex-pok3r-mechanical-keyboard-review",
+   "image": "https://cdn.pokde.net/wp-content/uploads/2016/03/Vortex-Pok3r-6.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (pokde.net): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask checked by eye on zoom crops, all four corners and edges; no fix needed beyond the default cable and hole pass (claude)."
+  },
+  {
+   "id": "varmilo-va69-inet",
+   "photo": "private/photos/varmilo-va69-inet.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "65",
+    "iso",
+    "nordic",
+    "swedish",
+    "varmilo"
+   ],
+   "covers": "Varmilo VA69",
+   "title_sv": "Varmilo VA69 med svenska tangenter",
+   "source": "https://www.inet.se/produkt/6101942/varmilo-va69-special-edition-65-rgb-mx-silver",
+   "image": "https://cdn.inet.se/product/1600x900/6101942_0.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (inet.se): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-02: photo chosen and checked by eye (claude). 2026-11-02: mask checked by eye on zoom crops of every edge and corner, no fix: the teacher's outline lies on the case's edges all round, no cable in the photo (claude)."
+  },
+  {
+   "id": "ducky-mecha-mini-rtings",
+   "photo": "private/photos/ducky-mecha-mini-rtings.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "60-percent",
+    "ansi"
+   ],
+   "covers": "Ducky Mini/Mecha",
+   "title_sv": "Ducky Mecha Mini",
+   "source": "https://www.rtings.com/keyboard/reviews/ducky/mecha-mini-v2",
+   "image": "https://i.rtings.com/assets/products/QYVPYy6k/ducky-mecha-mini-v2/design-medium.jpg?format=auto",
+   "fetched": "2026-11-02",
+   "private": "No open licence (rtings.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.1102,0.9389,0.1060,0.9389,0.1049,0.9380,0.1026,0.9319,0.1026,0.9301,0.1016,0.9273,0.1016,0.9236,0.1005,0.9208,0.1005,0.9153,0.1000,0.9144,0.0995,0.9069,0.0984,0.9042,0.0948,0.8829,0.0938,0.8801,0.0938,0.8773,0.0927,0.8745,0.0927,0.8718,0.0896,0.8569,0.0896,0.8542,0.0875,0.8449,0.0875,0.8421,0.0823,0.8162,0.0818,0.8097,0.0792,0.7986,0.0781,0.7894,0.0771,0.7866,0.0771,0.7838,0.0760,0.7810,0.0750,0.7727,0.0740,0.7699,0.0724,0.7579,0.0703,0.7495,0.0703,0.7468,0.0693,0.7440,0.0661,0.7245,0.0635,0.7134,0.0625,0.7042,0.0615,0.7014,0.0615,0.6977,0.0604,0.6949,0.0604,0.6921,0.0568,0.6745,0.0568,0.6718,0.0557,0.6690,0.0557,0.6662,0.0547,0.6634,0.0526,0.6523,0.0510,0.6394,0.0479,0.6264,0.0479,0.6236,0.0469,0.6208,0.0469,0.6171,0.0458,0.6144,0.0458,0.6116,0.0432,0.5995,0.0432,0.5968,0.0422,0.5940,0.0422,0.5912,0.0401,0.5838,0.0391,0.5755,0.0380,0.5727,0.0380,0.5699,0.0359,0.5616,0.0349,0.5523,0.0323,0.5412,0.0312,0.5319,0.0302,0.5292,0.0266,0.5097,0.0266,0.5069,0.0234,0.4921,0.0224,0.4838,0.0214,0.4810,0.0203,0.4718,0.0177,0.4588,0.0177,0.4560,0.0167,0.4532,0.0167,0.4495,0.0156,0.4468,0.0146,0.4356,0.0135,0.4329,0.0135,0.4301,0.0146,0.4273,0.0159,0.4259,0.0206,0.4250,0.0336,0.4185,0.0354,0.4144,0.0359,0.4088,0.0370,0.4051,0.0370,0.4014,0.0380,0.3995,0.0380,0.3968,0.0391,0.3940,0.0391,0.3903,0.0404,0.3870,0.0424,0.3852,0.0549,0.3824,0.0555,0.3815,0.0576,0.3815,0.0586,0.3796,0.0602,0.3796,0.0607,0.3787,0.0628,0.3787,0.0654,0.3769,0.0674,0.3769,0.0680,0.3759,0.0773,0.3731,0.0799,0.3713,0.0846,0.3704,0.0849,0.3958,0.0966,0.3963,0.0969,0.3745,0.0984,0.3718,0.0995,0.3644,0.1018,0.3611,0.1148,0.3583,0.1154,0.3574,0.1211,0.3556,0.1232,0.3537,0.1247,0.3537,0.1326,0.3481,0.1372,0.3481,0.1396,0.3523,0.1396,0.3542,0.1406,0.3560,0.1406,0.3579,0.1417,0.3597,0.1417,0.3616,0.1427,0.3634,0.1437,0.3690,0.1451,0.3713,0.1523,0.3694,0.1542,0.3662,0.1589,0.3412,0.1607,0.3370,0.1638,0.3352,0.1711,0.3343,0.1716,0.3333,0.1763,0.3324,0.1810,0.3296,0.1831,0.3296,0.1935,0.3231,0.1961,0.3231,0.1984,0.3264,0.2021,0.3412,0.2021,0.3431,0.2039,0.3472,0.2081,0.3463,0.2112,0.3444,0.2130,0.3403,0.2130,0.3366,0.2156,0.3255,0.2156,0.3218,0.2167,0.3190,0.2167,0.3162,0.2190,0.3120,0.2378,0.3065,0.2430,0.3028,0.2477,0.3009,0.2503,0.2981,0.2529,0.2981,0.2544,0.2991,0.2557,0.3014,0.2557,0.3032,0.2568,0.3051,0.2568,0.3069,0.2578,0.3097,0.2578,0.3116,0.2589,0.3134,0.2589,0.3162,0.2599,0.3199,0.2633,0.3250,0.2643,0.3250,0.2654,0.3213,0.2669,0.3213,0.2703,0.3171,0.2724,0.3051,0.2745,0.2995,0.2745,0.2968,0.2755,0.2949,0.2760,0.2912,0.2773,0.2889,0.2810,0.2870,0.2852,0.2870,0.2857,0.2861,0.2888,0.2861,0.2940,0.2833,0.2961,0.2833,0.3102,0.2750,0.3128,0.2769,0.3141,0.2792,0.3146,0.2829,0.3161,0.2875,0.3172,0.2958,0.3193,0.3005,0.3193,0.3032,0.3203,0.3069,0.3211,0.3083,0.3221,0.3083,0.3240,0.3060,0.3245,0.2986,0.3260,0.2968,0.3260,0.2949,0.3271,0.2931,0.3271,0.2903,0.3292,0.2856,0.3292,0.2838,0.3302,0.2810,0.3302,0.2782,0.3312,0.2764,0.3312,0.2745,0.3333,0.2671,0.3367,0.2639,0.3451,0.2630,0.3497,0.2602,0.3544,0.2593,0.3622,0.2546,0.3648,0.2519,0.3685,0.2519,0.3714,0.2569,0.3719,0.2616,0.3729,0.2644,0.3729,0.2671,0.3740,0.2690,0.3740,0.2718,0.3768,0.2769,0.3779,0.2750,0.3799,0.2741,0.3839,0.2699,0.3849,0.2662,0.3849,0.2634,0.3859,0.2616,0.3859,0.2597,0.3875,0.2551,0.3875,0.2532,0.3885,0.2514,0.3885,0.2495,0.3909,0.2426,0.3935,0.2407,0.3961,0.2407,0.3966,0.2398,0.4039,0.2389,0.4065,0.2370,0.4122,0.2352,0.4159,0.2324,0.4174,0.2324,0.4227,0.2287,0.4253,0.2296,0.4276,0.2338,0.4286,0.2403,0.4307,0.2458,0.4307,0.2495,0.4320,0.2519,0.4341,0.2519,0.4352,0.2537,0.4354,0.2514,0.4372,0.2500,0.4396,0.2458,0.4396,0.2440,0.4422,0.2356,0.4422,0.2338,0.4432,0.2319,0.4443,0.2255,0.4466,0.2194,0.4487,0.2176,0.4560,0.2167,0.4565,0.2157,0.4612,0.2148,0.4617,0.2139,0.4638,0.2139,0.4664,0.2120,0.4701,0.2111,0.4716,0.2093,0.4779,0.2056,0.4805,0.2065,0.4823,0.2097,0.4833,0.2153,0.4854,0.2208,0.4865,0.2292,0.4898,0.2333,0.4943,0.2227,0.4943,0.2208,0.4953,0.2190,0.4953,0.2171,0.4979,0.2097,0.4990,0.2032,0.5010,0.1977,0.5023,0.1954,0.5049,0.1935,0.5102,0.1935,0.5107,0.1926,0.5159,0.1917,0.5164,0.1907,0.5242,0.1880,0.5315,0.1824,0.5346,0.1824,0.5362,0.1843,0.5380,0.1884,0.5380,0.1903,0.5411,0.2005,0.5411,0.2032,0.5440,0.2065,0.5456,0.2065,0.5458,0.2051,0.5484,0.2014,0.5516,0.1894,0.5526,0.1875,0.5526,0.1856,0.5536,0.1838,0.5536,0.1819,0.5547,0.1801,0.5547,0.1782,0.5557,0.1755,0.5581,0.1722,0.5612,0.1722,0.5617,0.1713,0.5648,0.1713,0.5680,0.1694,0.5706,0.1694,0.5747,0.1667,0.5799,0.1648,0.5846,0.1611,0.5888,0.1602,0.5917,0.1644,0.5917,0.1662,0.5948,0.1755,0.5948,0.1782,0.5958,0.1810,0.5958,0.1829,0.5966,0.1843,0.5971,0.1833,0.5992,0.1833,0.6005,0.1819,0.6036,0.1745,0.6036,0.1727,0.6062,0.1634,0.6073,0.1616,0.6083,0.1560,0.6107,0.1509,0.6138,0.1491,0.6174,0.1491,0.6180,0.1481,0.6258,0.1463,0.6320,0.1426,0.6336,0.1426,0.6383,0.1389,0.6419,0.1389,0.6424,0.1380,0.6448,0.1412,0.6464,0.1458,0.6464,0.1477,0.6474,0.1495,0.6495,0.1597,0.6513,0.1620,0.6552,0.1560,0.6552,0.1532,0.6583,0.1458,0.6630,0.1301,0.6659,0.1269,0.6701,0.1269,0.6706,0.1259,0.6768,0.1250,0.6773,0.1241,0.6831,0.1222,0.6930,0.1157,0.6951,0.1157,0.6966,0.1167,0.6990,0.1218,0.7000,0.1264,0.7010,0.1282,0.7021,0.1347,0.7034,0.1370,0.7055,0.1380,0.7109,0.1236,0.7109,0.1218,0.7125,0.1190,0.7151,0.1097,0.7169,0.1056,0.7180,0.1046,0.7310,0.1019,0.7414,0.0963,0.7440,0.0935,0.7487,0.0935,0.7521,0.1014,0.7521,0.1032,0.7531,0.1051,0.7557,0.1153,0.7576,0.1157,0.7599,0.1106,0.7625,0.1014,0.7667,0.0912,0.7682,0.0847,0.7706,0.0815,0.7742,0.0806,0.7747,0.0796,0.7773,0.0796,0.7779,0.0787,0.7805,0.0787,0.7810,0.0778,0.7836,0.0778,0.7867,0.0759,0.7893,0.0759,0.7898,0.0750,0.7945,0.0741,0.7997,0.0713,0.8018,0.0713,0.8086,0.0676,0.8107,0.0676,0.8195,0.0630,0.8237,0.0620,0.8279,0.0593,0.8299,0.0593,0.8336,0.0565,0.8372,0.0556,0.8461,0.0500,0.8513,0.0500,0.8542,0.0542,0.8573,0.0662,0.8583,0.0681,0.8583,0.0699,0.8604,0.0745,0.8672,0.0968,0.8672,0.0986,0.8682,0.1014,0.8682,0.1069,0.8693,0.1106,0.8693,0.1134,0.8719,0.1236,0.8750,0.1310,0.8786,0.1440,0.8875,0.1681,0.8885,0.1727,0.8896,0.1745,0.8917,0.1847,0.8984,0.2042,0.8984,0.2060,0.9010,0.2116,0.9031,0.2199,0.9083,0.2338,0.9099,0.2403,0.9130,0.2477,0.9141,0.2523,0.9151,0.2542,0.9151,0.2560,0.9161,0.2579,0.9161,0.2597,0.9172,0.2616,0.9172,0.2634,0.9219,0.2755,0.9219,0.2773,0.9234,0.2829,0.9286,0.2968,0.9297,0.3014,0.9318,0.3051,0.9323,0.3079,0.9354,0.3144,0.9375,0.3208,0.9396,0.3245,0.9396,0.3264,0.9406,0.3292,0.9411,0.3356,0.9432,0.3431,0.9453,0.3477,0.9495,0.3625,0.9531,0.3718,0.9589,0.3903,0.9651,0.4051,0.9667,0.4134,0.9677,0.4153,0.9677,0.4171,0.9698,0.4218,0.9729,0.4338,0.9766,0.4431,0.9766,0.4449,0.9776,0.4468,0.9812,0.4597,0.9844,0.4671,0.9854,0.4727,0.9865,0.4745,0.9901,0.4875,0.9901,0.4912,0.9880,0.5014,0.9844,0.5116,0.9844,0.5134,0.9823,0.5181,0.9794,0.5231,0.9706,0.5296,0.9690,0.5296,0.9643,0.5324,0.9612,0.5296,0.9581,0.5222,0.9560,0.5213,0.9544,0.5231,0.9534,0.5231,0.9523,0.5250,0.9471,0.5269,0.9414,0.5306,0.9398,0.5306,0.9362,0.5333,0.9305,0.5352,0.9284,0.5370,0.9268,0.5370,0.9206,0.5407,0.9148,0.5426,0.9128,0.5444,0.9070,0.5463,0.9034,0.5491,0.8872,0.5556,0.8852,0.5574,0.8773,0.5602,0.8753,0.5620,0.8716,0.5630,0.8622,0.5685,0.8508,0.5731,0.8471,0.5759,0.8336,0.5815,0.8227,0.5880,0.8164,0.5898,0.8070,0.5954,0.8008,0.5972,0.7914,0.6028,0.7898,0.6028,0.7794,0.6083,0.7773,0.6083,0.7716,0.6120,0.7659,0.6139,0.7638,0.6157,0.7602,0.6167,0.7565,0.6194,0.7523,0.6204,0.7378,0.6278,0.7357,0.6278,0.7247,0.6343,0.7232,0.6343,0.7169,0.6380,0.7091,0.6407,0.7070,0.6426,0.7013,0.6444,0.6977,0.6472,0.6956,0.6472,0.6898,0.6509,0.6857,0.6519,0.6820,0.6546,0.6763,0.6565,0.6742,0.6583,0.6701,0.6593,0.6659,0.6620,0.6602,0.6639,0.6581,0.6657,0.6523,0.6676,0.6487,0.6704,0.6430,0.6722,0.6393,0.6750,0.6372,0.6750,0.6352,0.6769,0.6289,0.6787,0.6232,0.6824,0.6211,0.6824,0.6190,0.6843,0.6174,0.6843,0.6154,0.6861,0.6133,0.6861,0.6076,0.6898,0.5940,0.6954,0.5919,0.6972,0.5857,0.6991,0.5820,0.7019,0.5799,0.7019,0.5763,0.7046,0.5706,0.7065,0.5648,0.7102,0.5628,0.7102,0.5570,0.7139,0.5549,0.7139,0.5487,0.7176,0.5430,0.7194,0.5409,0.7213,0.5357,0.7231,0.5320,0.7259,0.5299,0.7259,0.5242,0.7296,0.5206,0.7306,0.5185,0.7324,0.5044,0.7380,0.5003,0.7407,0.4961,0.7417,0.4940,0.7435,0.4862,0.7463,0.4826,0.7491,0.4805,0.7491,0.4784,0.7509,0.4628,0.7574,0.4591,0.7602,0.4456,0.7657,0.4419,0.7685,0.4398,0.7685,0.4357,0.7713,0.4294,0.7731,0.4273,0.7750,0.4216,0.7769,0.4180,0.7796,0.4102,0.7824,0.4081,0.7843,0.4060,0.7843,0.4003,0.7880,0.3982,0.7880,0.3924,0.7917,0.3904,0.7917,0.3841,0.7954,0.3784,0.7972,0.3763,0.7991,0.3706,0.8009,0.3685,0.8028,0.3607,0.8056,0.3586,0.8074,0.3544,0.8083,0.3487,0.8120,0.3466,0.8120,0.3409,0.8157,0.3372,0.8167,0.3336,0.8194,0.3279,0.8213,0.3258,0.8231,0.3216,0.8241,0.3180,0.8269,0.3138,0.8278,0.3117,0.8296,0.3081,0.8306,0.3034,0.8333,0.3018,0.8333,0.2940,0.8380,0.2924,0.8380,0.2919,0.8389,0.2862,0.8407,0.2841,0.8426,0.2805,0.8435,0.2784,0.8454,0.2727,0.8472,0.2669,0.8509,0.2628,0.8519,0.2586,0.8546,0.2529,0.8565,0.2440,0.8620,0.2378,0.8639,0.2357,0.8657,0.2299,0.8676,0.2242,0.8713,0.2221,0.8713,0.2185,0.8741,0.2143,0.8750,0.2122,0.8769,0.2044,0.8796,0.2003,0.8824,0.1982,0.8824,0.1924,0.8861,0.1784,0.8917,0.1742,0.8944,0.1721,0.8944,0.1685,0.8972,0.1643,0.8981,0.1622,0.9000,0.1607,0.9000,0.1497,0.9056,0.1341,0.9102,0.1310,0.9130,0.1292,0.9162,0.1253,0.9296,0.1227,0.9324,0.1102,0.9389"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask fixed (polygon: the teacher's outline with the cable's plug cut off behind the Esc and 1 caps, x 95-192 px, above the Esc cap's back edge and, between the two caps, down to the case's back edge at y 428 px) and checked by eye on zoom crops of every edge (claude)."
+  },
+  {
+   "id": "vortex-tab-75-mechkeys",
+   "photo": "private/photos/vortex-tab-75-mechkeys.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "75",
+    "ansi"
+   ],
+   "covers": "Vortex Race 3/Tab 75",
+   "title_sv": "Vortex Tab 75",
+   "source": "https://mechanicalkeyboards.com/products/vortex-tab-75",
+   "image": "https://cdn.shopify.com/s/files/1/0835/9706/6540/files/2223-YU4FH-Tab-75.jpg?v=1708469679",
+   "fetched": "2026-11-02",
+   "private": "No open licence (mechanicalkeyboards.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-11-02: photo chosen and checked by eye (claude). 2026-11-02: mask fixed (convex-hull: the teacher bit into the black front rim) and checked by eye on zoom crops, all four corners and edges (claude)"
+  },
+  {
+   "id": "das-keyboard-6-pro-digitaltrends",
+   "photo": "private/photos/das-keyboard-6-pro-digitaltrends.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "fullsize"
+   ],
+   "covers": "Das Keyboard 6 Professional: black full size with a volume knob and media buttons on a raised back corner, backlit, nearly from above on a wooden floor",
+   "title_sv": "Das Keyboard 6 Professional",
+   "source": "https://www.digitaltrends.com/computing/das-keyboard-6-professional-review/",
+   "image": "https://i0.wp.com/cdn.dtmg.xyz/uploads/2022/10/IMG_0988.jpeg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (digitaltrends.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.0714,0.6878,0.0260,0.6878,0.0234,0.6872,0.0198,0.6844,0.0154,0.6778,0.0154,0.6764,0.0117,0.6701,0.0112,0.6632,0.0107,0.6625,0.0112,0.6618,0.0133,0.6340,0.0143,0.6306,0.0143,0.6250,0.0154,0.6215,0.0154,0.6153,0.0164,0.6111,0.0174,0.5917,0.0185,0.5882,0.0195,0.5757,0.0201,0.5750,0.0201,0.5701,0.0211,0.5667,0.0211,0.5604,0.0221,0.5563,0.0221,0.5500,0.0232,0.5458,0.0242,0.5299,0.0253,0.5257,0.0253,0.5208,0.0263,0.5160,0.0279,0.4965,0.0289,0.4924,0.0289,0.4868,0.0299,0.4826,0.0299,0.4778,0.0310,0.4743,0.0310,0.4667,0.0320,0.4632,0.0331,0.4486,0.0341,0.4444,0.0341,0.4375,0.0352,0.4319,0.0357,0.4215,0.0367,0.4181,0.0367,0.4132,0.0378,0.4097,0.0388,0.3924,0.0398,0.3889,0.0398,0.3840,0.0409,0.3806,0.0409,0.3757,0.0419,0.3715,0.0430,0.3549,0.0445,0.3486,0.0466,0.3444,0.0495,0.3413,0.0552,0.3378,0.0620,0.3378,0.0625,0.3372,0.0776,0.3372,0.0786,0.3378,0.0792,0.3372,0.0958,0.3372,0.0964,0.3365,0.1297,0.3365,0.1302,0.3358,0.1688,0.3358,0.1693,0.3351,0.1911,0.3351,0.1917,0.3344,0.2047,0.3351,0.2052,0.3344,0.2255,0.3344,0.2260,0.3337,0.2687,0.3337,0.2693,0.3330,0.2714,0.3337,0.2719,0.3330,0.2906,0.3330,0.2911,0.3323,0.3052,0.3323,0.3057,0.3316,0.3083,0.3316,0.3089,0.3323,0.3109,0.3316,0.3490,0.3316,0.3495,0.3309,0.3792,0.3309,0.3797,0.3302,0.3922,0.3302,0.3927,0.3295,0.4328,0.3295,0.4333,0.3288,0.4396,0.3295,0.4401,0.3288,0.5099,0.3274,0.5104,0.3267,0.6151,0.3260,0.6156,0.3253,0.6516,0.3247,0.6521,0.3240,0.7214,0.3233,0.7219,0.3226,0.7292,0.3219,0.7344,0.3191,0.7521,0.3031,0.7568,0.3003,0.7646,0.2983,0.8156,0.2976,0.8161,0.2969,0.8828,0.2955,0.8833,0.2948,0.9083,0.2948,0.9089,0.2941,0.9109,0.2948,0.9266,0.2941,0.9307,0.2955,0.9339,0.2976,0.9383,0.3035,0.9393,0.3063,0.9482,0.3174,0.9518,0.3243,0.9518,0.3257,0.9529,0.3271,0.9529,0.3292,0.9539,0.3306,0.9549,0.3361,0.9549,0.3451,0.9529,0.3535,0.9492,0.3597,0.9461,0.3681,0.9471,0.3694,0.9487,0.3785,0.9497,0.3958,0.9518,0.4069,0.9518,0.4146,0.9529,0.4181,0.9529,0.4236,0.9539,0.4271,0.9539,0.4313,0.9549,0.4347,0.9549,0.4396,0.9560,0.4437,0.9565,0.4549,0.9570,0.4556,0.9576,0.4646,0.9586,0.4681,0.9586,0.4729,0.9596,0.4771,0.9596,0.4833,0.9607,0.4868,0.9607,0.4924,0.9617,0.4958,0.9617,0.4993,0.9628,0.5021,0.9643,0.5250,0.9648,0.5257,0.9654,0.5340,0.9664,0.5375,0.9664,0.5417,0.9674,0.5451,0.9674,0.5528,0.9685,0.5569,0.9685,0.5625,0.9695,0.5653,0.9695,0.5694,0.9706,0.5715,0.9706,0.5743,0.9716,0.5778,0.9732,0.6021,0.9753,0.6132,0.9763,0.6299,0.9773,0.6326,0.9773,0.6382,0.9784,0.6417,0.9784,0.6493,0.9753,0.6576,0.9719,0.6649,0.9688,0.6684,0.9661,0.6698,0.9531,0.6712,0.9526,0.6719,0.9354,0.6726,0.9349,0.6733,0.9099,0.6733,0.9094,0.6740,0.9083,0.6733,0.8714,0.6733,0.8708,0.6740,0.8328,0.6740,0.8323,0.6733,0.8224,0.6733,0.8219,0.6740,0.8083,0.6740,0.8078,0.6733,0.7667,0.6740,0.7661,0.6733,0.7609,0.6733,0.7604,0.6740,0.7401,0.6740,0.7396,0.6747,0.6870,0.6747,0.6865,0.6753,0.6057,0.6760,0.6052,0.6767,0.3792,0.6788,0.3786,0.6795,0.2896,0.6809,0.2891,0.6816,0.2156,0.6830,0.2151,0.6837,0.1875,0.6837,0.1870,0.6830,0.1823,0.6830,0.1818,0.6837,0.1672,0.6837,0.1667,0.6844,0.1615,0.6844,0.1609,0.6851,0.1500,0.6851,0.1495,0.6844,0.1396,0.6837,0.1391,0.6844,0.1286,0.6844,0.1281,0.6851,0.1010,0.6851,0.1005,0.6858,0.0922,0.6865,0.0917,0.6872,0.0719,0.6872"
+   ],
+   "review": "2026-11-02: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask fixed (polygon: the teacher's outline with the cable's stub cut at the back edge, x 921-984 px, and the case's front face added from x 360 to 1420 px, 14 px below the top's front edge found per column, where the teacher had stopped at the top's edge; the face is 14 px tall where the teacher kept it) and checked by eye on zoom crops of every edge (claude)."
+  },
+  {
+   "id": "varmilo-va109-inet",
+   "photo": "private/photos/varmilo-va109-inet.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "full-size",
+    "iso",
+    "nordic",
+    "swedish",
+    "varmilo"
+   ],
+   "covers": "Varmilo VA108/VA109",
+   "title_sv": "Varmilo VA109 med svenska tangenter",
+   "source": "https://www.inet.se/produkt/6102825/varmilo-vea109m-moonlight-v2-mx-red",
+   "image": "https://cdn.inet.se/product/1600x900/6102825_0.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (inet.se): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-02: photo chosen and checked by eye (claude). 2026-11-02: mask checked by eye on the review sheet and zoom crops of every corner, no fix: the teacher's outline lies on the case's edges all round, no cable in the photo (claude)."
+  },
+  {
+   "id": "hyperx-alloy-origins-techpowerup",
+   "photo": "private/photos/hyperx-alloy-origins-techpowerup.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "fullsize",
+    "ansi"
+   ],
+   "covers": "HyperX Alloy",
+   "title_sv": "HyperX Alloy Origins",
+   "source": "https://www.techpowerup.com/review/hyperx-alloy-origins-keyboard/3.html",
+   "image": "https://tpucdn.com/review/hyperx-alloy-origins-keyboard/images/keyboard-2.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (techpowerup.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask checked by eye on zoom crops of every edge and corner, no fix: the teacher's outline lies on the case's edges all round (default cable removal only) (claude)."
+  },
+  {
+   "id": "corsair-k100-rgb-tomshardware",
+   "photo": "private/photos/corsair-k100-rgb-tomshardware.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "fullsize"
+   ],
+   "covers": "Corsair K95/K100: Corsair K100 RGB, full size plus a G1-G6 macro column, iCUE wheel, media keys and volume roller, lit RGB, no wrist rest, angled from the front on a wooden desk",
+   "title_sv": "Corsair K100 RGB",
+   "source": "https://www.tomshardware.com/reviews/corsair-k100-rgb-gaming-keyboard",
+   "image": "https://cdn.mos.cms.futurecdn.net/zyUWgh2z3FDdxAJAjBg363.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (tomshardware.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask fixed (ignore box over the cable stub standing above the back edge behind F8/F9, cut out and not scored; the iCUE wheel standing over the back edge kept: part of the board) and checked by eye on zoom crops (claude).",
+   "ignore": [
+    [
+     0.4818,
+     0.3423,
+     0.5094,
+     0.3728
+    ]
+   ]
+  },
+  {
+   "id": "nuphy-air75-v2-trustedreviews",
+   "photo": "private/photos/nuphy-air75-v2-trustedreviews.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "75",
+    "low-profile",
+    "ansi",
+    "mac"
+   ],
+   "covers": "NuPhy Air75/60/96",
+   "title_sv": "NuPhy Air75 V2",
+   "source": "https://www.trustedreviews.com/reviews/nuphy-air75-v2",
+   "image": "https://www.trustedreviews.com/wp-content/uploads/sites/7/2024/02/NuPhy-Air75-V2-12-scaled.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (trustedreviews.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask fixed (convex-hull: fills the teacher's bite out of the front edge under the left of the space bar, where the black case meets a dark patch of the mat) and checked by eye on zoom crops of every edge and corner (claude)."
+  },
+  {
+   "id": "mode-sonnet-tomshardware",
+   "photo": "private/photos/mode-sonnet-tomshardware.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "75",
+    "ansi"
+   ],
+   "covers": "Mode Envoy/Sonnet/Eighty",
+   "title_sv": "Mode Sonnet",
+   "source": "https://www.tomshardware.com/peripherals/mechanical-keyboards/mode-sonnet-custom-mechanical-keyboard-review-refined-elegance",
+   "image": "https://cdn.mos.cms.futurecdn.net/E4K8wLK37BbT8uhLNbcYwR.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (tomshardware.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "keep-box:0,0.1555,1,1"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask fixed (keep-box cuts the cable plug that stands above the back edge at the top centre; the case top edge is at y 128-132 px) and checked by eye on zoom crops of every edge and corner (claude)."
+  },
+  {
+   "id": "keychron-q1-max-kitguru",
+   "photo": "private/photos/keychron-q1-max-kitguru.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "75",
+    "knob",
+    "ansi"
+   ],
+   "covers": "Keychron Q1 Pro/Max",
+   "title_sv": "Keychron Q1 Max",
+   "source": "https://www.kitguru.net/peripherals/mat-mynett/keychron-q1-max-keyboard-review/",
+   "image": "https://www.kitguru.net/wp-content/uploads/2024/06/1-4.png",
+   "fetched": "2026-11-02",
+   "private": "No open licence (kitguru.net): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask checked by eye on zoom crops of every edge and corner, no fix: the teacher's outline lies on the case's edges all round; the teacher also took in the KitGuru logo below the board, a separate piece the default clean-up drops (default cable removal only) (claude). 2026-11-02: the published image is stretched sideways (outline aspect 2.40 against the sourced 2.26, key rows 0.94 of the columns' pitch, no keystone): the photo remade at 1920 x 1536, which undoes a 5:4-to-4:3 resize (source.json notes), and the teacher rerun; the new mask checked again by eye on zoom crops of its edges and corners, no fix (outline aspect now 2.26) (claude)."
+  },
+  {
+   "id": "drop-ctrl-v2-gamesradar",
+   "photo": "private/photos/drop-ctrl-v2-gamesradar.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "tkl",
+    "ansi"
+   ],
+   "covers": "Drop CTRL/ALT: Drop CTRL V2 TKL, black aluminium case with an RGB edge light strip, grey and black stock caps lit blue, nearly from above (camera in front) on light wood",
+   "title_sv": "Drop CTRL V2",
+   "source": "https://www.gamesradar.com/drop-ctrl-v2-review/",
+   "image": "https://cdn.mos.cms.futurecdn.net/T9zUoPZMwHcxiHH8WjqzTV.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (gamesradar.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "keep-box:0,0.108,1,1"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask fixed (keep-box: the USB-C cable at the back right cut off at the case's back edge) and checked by eye on zoom crops, all four corners and edges (claude). 2026-11-02: view set to top: the 3D reference's camera fit puts the camera about 10 degrees off vertical (claude)"
+  },
+  {
+   "id": "wooting-two-he-techpowerup",
+   "photo": "private/photos/wooting-two-he-techpowerup.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "fullsize",
+    "ansi",
+    "hall-effect"
+   ],
+   "covers": "Wooting Two HE",
+   "title_sv": "Wooting Two HE",
+   "source": "https://www.techpowerup.com/review/wooting-two-he/3.html",
+   "image": "https://tpucdn.com/review/wooting-two-he/images/keyboard-11.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (techpowerup.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask checked by eye on the review sheet and zoom crops of the four corners, no fix: the teacher's outline lies on the case's edges all round (default cable removal only; no cable in the photo) (claude)."
+  },
+  {
+   "id": "sofle-v1-adamcik",
+   "photo": "private/photos/sofle-v1-adamcik.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "split",
+    "thumb-cluster",
+    "knob",
+    "oled",
+    "custom"
+   ],
+   "covers": "Sofle",
+   "title_sv": "Sofle v1",
+   "source": "https://josefadamcik.github.io/SofleKeyboard/",
+   "image": "https://josefadamcik.github.io/SofleKeyboard/images/IMG_20191110_131443.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (josefadamcik.github.io (the Sofle project's own docs, gallery)): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "polygon:0.4475,0.5556,0.4471,0.6287,0.4451,0.6407,0.4352,0.6750,0.4195,0.7213,0.4117,0.7481,0.3958,0.7940,0.3917,0.7940,0.3839,0.7838,0.3672,0.7671,0.3344,0.7449,0.3307,0.7412,0.3167,0.7329,0.2974,0.7264,0.2922,0.7227,0.2313,0.7227,0.2281,0.7255,0.2219,0.7273,0.1995,0.7394,0.1844,0.7458,0.1234,0.7468,0.1214,0.7458,0.1201,0.7435,0.1206,0.7093,0.1102,0.6787,0.1091,0.6731,0.1062,0.6681,0.0745,0.6625,0.0651,0.6625,0.0505,0.6597,0.0474,0.6569,0.0380,0.6560,0.0352,0.6491,0.0346,0.6194,0.0357,0.5815,0.0367,0.5694,0.0393,0.5602,0.0393,0.5565,0.0367,0.5500,0.0352,0.5250,0.0367,0.4704,0.0398,0.4583,0.0378,0.4509,0.0378,0.4426,0.0367,0.4361,0.0367,0.4148,0.0378,0.4019,0.0378,0.3750,0.0388,0.3657,0.0409,0.3611,0.0414,0.3574,0.0388,0.3472,0.0388,0.3417,0.0378,0.3370,0.0378,0.3222,0.0388,0.3019,0.0388,0.2778,0.0398,0.2676,0.0414,0.2630,0.0469,0.2597,0.0573,0.2597,0.1307,0.2394,0.1432,0.2347,0.1516,0.2338,0.1568,0.2273,0.2089,0.2292,0.2107,0.2269,0.2107,0.2222,0.2120,0.2199,0.2422,0.2227,0.2635,0.2227,0.2667,0.2273,0.2781,0.2292,0.3125,0.2310,0.3719,0.2310,0.3807,0.2319,0.3839,0.2366,0.3880,0.2301,0.4010,0.2292,0.4047,0.2236,0.4188,0.2236,0.4234,0.2255,0.4266,0.2301,0.4385,0.2310,0.4411,0.2366,0.4458,0.2394,0.4482,0.2454,0.4477,0.4759,0.4487,0.4787,0.4487,0.4981,0.4477,0.5111,0.4475,0.5556,0.5592,0.5556,0.5591,0.5546,0.5591,0.5389,0.5581,0.5324,0.5576,0.5148,0.5549,0.5120,0.5544,0.4500,0.5534,0.4444,0.5534,0.4296,0.5523,0.4250,0.5523,0.4120,0.5513,0.4056,0.5513,0.3898,0.5497,0.3694,0.5497,0.3574,0.5487,0.3500,0.5487,0.3370,0.5477,0.3324,0.5477,0.3194,0.5466,0.3120,0.5466,0.2972,0.5456,0.2926,0.5456,0.2657,0.5466,0.2630,0.5495,0.2606,0.5557,0.2597,0.5604,0.2560,0.5656,0.2551,0.5687,0.2477,0.5708,0.2477,0.5716,0.2463,0.5711,0.2435,0.5690,0.2407,0.5687,0.2366,0.5974,0.2366,0.5982,0.2398,0.6036,0.2477,0.6109,0.2477,0.6156,0.2440,0.6193,0.2431,0.6635,0.2366,0.6740,0.2319,0.6953,0.2310,0.7208,0.2273,0.7250,0.2255,0.7281,0.2181,0.7516,0.2153,0.7792,0.2088,0.7807,0.2097,0.7833,0.2153,0.7859,0.2153,0.8354,0.2069,0.8391,0.2116,0.8484,0.2134,0.8823,0.2171,0.8885,0.2190,0.8979,0.2190,0.9354,0.2255,0.9484,0.2245,0.9518,0.2315,0.9539,0.2500,0.9549,0.2722,0.9565,0.2815,0.9565,0.3074,0.9560,0.3148,0.9549,0.3176,0.9555,0.3213,0.9576,0.3259,0.9586,0.3333,0.9633,0.3944,0.9628,0.4083,0.9602,0.4148,0.9602,0.4185,0.9628,0.4241,0.9654,0.4370,0.9664,0.4602,0.9695,0.4935,0.9685,0.5093,0.9654,0.5167,0.9654,0.5194,0.9695,0.5315,0.9695,0.5352,0.9711,0.5417,0.9732,0.5750,0.9753,0.5907,0.9753,0.6074,0.9742,0.6111,0.9714,0.6153,0.9620,0.6162,0.9542,0.6208,0.9130,0.6319,0.9073,0.6338,0.9036,0.6366,0.9013,0.6426,0.9003,0.6491,0.8982,0.6537,0.8971,0.6611,0.8935,0.6731,0.8956,0.7130,0.8922,0.7171,0.8578,0.7208,0.8427,0.7245,0.8286,0.7245,0.7943,0.7125,0.7833,0.7106,0.7797,0.7134,0.7604,0.7144,0.7250,0.7199,0.6901,0.7421,0.6677,0.7616,0.6536,0.7755,0.6276,0.8088,0.6260,0.8079,0.6232,0.8028,0.6164,0.7870,0.6102,0.7694,0.5930,0.7278,0.5878,0.7120,0.5841,0.7046,0.5799,0.6926,0.5768,0.6870,0.5669,0.6583,0.5643,0.6463,0.5622,0.6213,0.5622,0.6120,0.5612,0.6074,0.5602,0.5630,0.5592,0.5556"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask fixed (polygon traced from the teacher after its default cable drop: the red TRRS plugs past both halves' inner edges and the USB-C plug and cable above the right half's controller cut, the controllers and their sockets kept; the halves joined by a zero-width bridge on row 600 px that the ignore box takes out) and checked by eye on zoom crops (claude).",
+   "ignore": [
+    [
+     0.448,
+     0.5537,
+     0.5587,
+     0.5583
+    ]
+   ]
+  },
+  {
+   "id": "akko-5075b-plus-nextrift",
+   "photo": "private/photos/akko-5075b-plus-nextrift.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "75",
+    "knob",
+    "ansi",
+    "rgb"
+   ],
+   "covers": "Akko 5075",
+   "title_sv": "Akko 5075B Plus",
+   "source": "https://nextrift.com/202433429/",
+   "image": "https://nextrift.com/wp-content/uploads/2024/03/akko-black-silver-5075b-plus-review-12.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (nextrift.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-02: photo chosen and checked by eye (claude). 2026-11-02: mask checked by eye on zoom crops of every edge and corner, no fix: the teacher's outline lies on the case's edges all round (taking in the thin front face below the top's front edge) and leaves out the backlight's blue glow on the mat; default cable removal only (claude)."
+  },
+  {
+   "id": "lotus-58-oppi",
+   "photo": "private/photos/lotus-58-oppi.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "split",
+    "thumb-cluster",
+    "custom"
+   ],
+   "covers": "Lotus58",
+   "title_sv": "Lotus 58",
+   "source": "https://oppi.li/posts/lotus58/",
+   "image": "https://cdn.oppi.li/i8k.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (oppi.li (personal blog, formerly peppe.rs)): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask checked by eye on zoom crops of every edge (both halves whole, no cable or desk object in it), no fix needed (claude)."
   }
  ]
 }

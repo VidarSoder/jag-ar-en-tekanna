@@ -1,0 +1,1253 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "lotus-58-oppi",
+  "name": "Lotus 58 Glow (v1.11 PCB), split 6x4+5, acrylic sandwich, blank black DSA caps with mint and pink accents",
+  "form": {
+   "size": "other",
+   "arrangement": "column-stagger",
+   "split": "split",
+   "height": "standard",
+   "keyCount": 58
+  },
+  "layout": {
+   "standard": "none",
+   "functionRow": "none",
+   "numpad": "none",
+   "navCluster": "none"
+  },
+  "keys": [
+   {
+    "x": 0.0,
+    "y": 0.345,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 0.0,
+    "y": 1.345,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "left"
+   },
+   {
+    "x": 0.0,
+    "y": 2.345,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "left",
+    "colour": {
+     "cap": "#9fd0b6"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 3.345,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 1.0,
+    "y": 0.29,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 1.0,
+    "y": 1.29,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "left"
+   },
+   {
+    "x": 1.0,
+    "y": 2.29,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "left"
+   },
+   {
+    "x": 1.0,
+    "y": 3.29,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 2.0,
+    "y": 0.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 2.0,
+    "y": 1.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "left"
+   },
+   {
+    "x": 2.0,
+    "y": 2.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "left"
+   },
+   {
+    "x": 2.0,
+    "y": 3.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 3.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 3.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "left"
+   },
+   {
+    "x": 3.0,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "left"
+   },
+   {
+    "x": 3.0,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 4.0,
+    "y": 0.09,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 4.0,
+    "y": 1.09,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "left"
+   },
+   {
+    "x": 4.0,
+    "y": 2.09,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "left"
+   },
+   {
+    "x": 4.0,
+    "y": 3.09,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 5.0,
+    "y": 0.23,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 5.0,
+    "y": 1.23,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "left"
+   },
+   {
+    "x": 5.0,
+    "y": 2.23,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "left"
+   },
+   {
+    "x": 5.0,
+    "y": 3.23,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 6.218,
+    "y": 2.791,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left",
+    "colour": {
+     "cap": "#f07896"
+    }
+   },
+   {
+    "x": 2.495,
+    "y": 4.053,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 3.492,
+    "y": 4.129,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 4.488,
+    "y": 4.211,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left"
+   },
+   {
+    "x": 6.1,
+    "y": 4.034,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "left",
+    "r": 30.0,
+    "rx": 6.1,
+    "ry": 4.034,
+    "colour": {
+     "cap": "#f07896"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 0.23,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 10.0,
+    "y": 1.23,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "right"
+   },
+   {
+    "x": 10.0,
+    "y": 2.23,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "right"
+   },
+   {
+    "x": 10.0,
+    "y": 3.23,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 11.0,
+    "y": 0.09,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 11.0,
+    "y": 1.09,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "right"
+   },
+   {
+    "x": 11.0,
+    "y": 2.09,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "right"
+   },
+   {
+    "x": 11.0,
+    "y": 3.09,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 12.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 12.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "right"
+   },
+   {
+    "x": 12.0,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "right"
+   },
+   {
+    "x": 12.0,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 13.0,
+    "y": 0.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 13.0,
+    "y": 1.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "right"
+   },
+   {
+    "x": 13.0,
+    "y": 2.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "right"
+   },
+   {
+    "x": 13.0,
+    "y": 3.06,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 14.0,
+    "y": 0.29,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 14.0,
+    "y": 1.29,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "right"
+   },
+   {
+    "x": 14.0,
+    "y": 2.29,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "right"
+   },
+   {
+    "x": 14.0,
+    "y": 3.29,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 15.0,
+    "y": 0.345,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 15.0,
+    "y": 1.345,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "body": "right"
+   },
+   {
+    "x": 15.0,
+    "y": 2.345,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "body": "right",
+    "colour": {
+     "cap": "#9fd0b6"
+    }
+   },
+   {
+    "x": 15.0,
+    "y": 3.345,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "body": "right"
+   },
+   {
+    "x": 8.782,
+    "y": 2.791,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right",
+    "colour": {
+     "cap": "#f07896"
+    }
+   },
+   {
+    "x": 10.512,
+    "y": 4.211,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 11.508,
+    "y": 4.129,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 12.505,
+    "y": 4.053,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right"
+   },
+   {
+    "x": 9.034,
+    "y": 4.534,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "body": "right",
+    "r": -30.0,
+    "rx": 9.034,
+    "ry": 4.534,
+    "colour": {
+     "cap": "#f07896"
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "dsa",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "unknown",
+   "legends": {
+    "language": "blank",
+    "os": "unknown",
+    "method": "unknown",
+    "placement": "none"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#232427",
+     "legend": "#232427"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "cues",
+    "build": "mx-plate-pcb",
+    "note": "MX-style switches under floating caps; the builder's post names Gateron Oil King switches and an acrylic sandwich (top and bottom acrylic plates per half), and the Lotus 58 takes MX-style switches only. The clear top plate lets the black PCB show; plate, PCB and the rest of the stack drawn are the MX build's typical ones (assumed), the plate drawn in the PCB's black. No stabilizers: every key is 1 u (the turned thumb key is a 1 u cap)."
+   },
+   "plate": {
+    "colour": "#18191c"
+   },
+   "stabilizers": {
+    "type": "none"
+   }
+  },
+  "case": {
+   "material": "pcb",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "halves",
+   "sideProfile": "flat",
+   "heightMm": {
+    "front": 11.0,
+    "back": 11.0
+   },
+   "colour": "#18191c",
+   "bezelMm": {
+    "left": 0.0,
+    "top": 0.0,
+    "right": 0.0,
+    "bottom": 0.0
+   },
+   "keySinkMm": -7.4,
+   "cornerRadiusMm": 1.0,
+   "footprintMm": {
+    "width": 252.8,
+    "depth": 142.4
+   }
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/private/photos/lotus-58-oppi.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "ref": "catalog/boards.json lotus-58",
+    "note": "The top plate's height above the laptop lid: catalog/boards.json lotus-58 (variant Lotus 58 Glow, v1.2x PCB) has no dimensions (THIN). Assumed from the acrylic sandwich (bottom plate, spacers, PCB, MX plate): about 11 mm, as the Lily58 and Sofle references. A photo from straight above cannot measure it. Flat: no tenting in this photo (the builder's other photo shows laptop stands as tents)."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "MX switches in a plate that is the case's top, caps floating over it: housing 6.6 mm above the plate + 0.8 mm seat."
+   },
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Uniform low caps with round dishes, alike in every row and on the thumbs; the builder's post names DSA blanks. Drawn with the profile table's DSA (one row). Their height cannot be read from straight above."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Blank caps: nothing printed on any cap. The PCB's silkscreen (model name, licence, jumper notes) is not drawn (a private photo: nothing printed is taken from it)."
+   },
+   "/keys": {
+    "source": "seen",
+    "by": "claude",
+    "note": "58 keys counted in the photo, 29 a half: six columns of four, the inner key beside the controller, three thumb keys and the innermost thumb key, a 1 u cap turned about 30 degrees (31 on the left half, 30 on the right, read on the caps' edges). The column stagger was measured, not taken from QMK's lotus58 layout (products.json catalog:lotus58: 0.75, 0.5, 0.25, 0, 0.25, 0.5 u, which the photo does not show): key-top centres (across: the bright top face's run; along: from its lit back rim to its front edge) fitted by a homography to a grid with per-column offsets leave 1.9 px rms on the left half (20 keys) and 2.0 px on the right (19 keys), every column's mean within 0.01 u of the grid; the stagger 0.345, 0.29, 0.06, 0, 0.09, 0.23 u outer to inner, both halves alike as mirror images (each alone within 0.03 u). Thumb keys, the inner key and the turned key from the same homographies, the halves averaged as mirror images: the inner key's corner at 6.22/2.79 u (left), thumbs' corners at 2.5/4.05, 3.49/4.13, 4.49/4.21, the turned key's centre at 6.28/4.72 (left; right 9.72/4.72). The outer column was left out of the anchors (its tops lit unevenly against the laptop); its offset checked on its two clean keys (within 0.04 u). Each half is held at its anchors (hold: true). Labels are positions (L<column><row>, R<column inner to outer><row>), the caps being blank."
+   },
+   "/case/outline": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Each half's case top (the PCB under its clear acrylic plate) as a polygon (layout.json bodies.<id>.outlinePx): where the PCB's top edge lies in the photo, not the mask's outline, which here is mostly the caps' tops thrown outward by the close camera. Made in each half's key frame (u): the gold mask's outline (simplified to 2 px) taken onto the key-top plane through the half's key homography; where it is a cap's silhouette (within 0.12 u of a key cell) moved out to the cell's edge plus 0.03 u (the PCB under the switch); where it is the PCB itself, moved down its ray from the key tops (25.8 mm) to the case top (11 mm); then joined with every key cell grown by 0.03 u (the PCB holds every switch), simplified, and put into photo px through a camera read off the caps' lean: the two mint caps' side faces put it about 234 mm above the desk (focal about 1400 px; held at 1400 px it fits the keys at 233 mm, 2.1 px rms). That outline is about 142 x 109 mm a half. make-reference's own camera fit cannot tell focal from distance here (every key top lies on one plane) and stopped at its lowest focal (691 px, 128 mm above), which drew the same outline about 152 x 116 mm a half (IoU 93.9 %); describe.focalPx holds it at 1400 px (2026-11-02). The bare controller footprints, slide switch, empty encoder and OLED footprints and the plates' separate layers are not drawn."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "by": "claude",
+    "note": "Key pitch 19.05 mm (QMK's lotus58 layout, products.json catalog:lotus58 pitchMm 19.05), no other scale: catalog/boards.json lotus-58 has no dimensions. The outline read is about 142 x 109 mm a half (see /case/outline: the fitted camera inflates it to about 152 x 116); the maker's shop page states about 145 x 115 mm a half (not in boards.json, so only a cross-check). check.json's footprint is both halves as they lie, the right turned 90 degrees, not one half."
+   },
+   "/colours": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Read by eye with the photo's blue cast taken out (the space-grey laptop lid reads #5e6871): black caps, a black PCB, mint and pink caps; the plastic's own colours, approximate."
+   },
+   "/keys/2/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/24/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/28/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/51/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/53/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/57/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "Not used: each body's case is its own outline (bodies[].shell.outlineMm)."
+   },
+   "/bodies": {
+    "source": "measured",
+    "by": "claude",
+    "note": "Each body's keys fitted on their own (measuring/keys.py); placements from a rigid fit of each body's layout onto its keys on the key plane (the reference body, left, where the layout draws it; rms {'left': 0.32, 'right': 0.28} mm). Outlines: corners read by eye on the case's top face, put on it through the fitted camera."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-11-02 (a private gold photo: oppi.li, the builder's own blog, no open licence). A Lotus 58 Glow (PCB silkscreen v1.11), both halves built, straight from above on a silver laptop lid, no cables: the left half lies as typed, the right half turned 90 degrees clockwise (its number row facing right, its thumb keys at its top left). 58 keys counted in the photo, 29 a half: six columns of four (column-staggered), the inner key beside the controller and four thumb keys, the innermost a 1 u cap turned about 30 degrees. Blank uniform DSA-like caps: black, a mint cap on each half's outer column home-row key, pink caps on the inner key and the turned thumb key. Black PCB under clear acrylic plates (the builder's acrylic sandwich), MX switches, the Pro Micro footprints bare; no encoder or OLED fitted in this build (their footprints are empty).",
+  "bodies": [
+   {
+    "id": "left",
+    "role": "left",
+    "shell": {
+     "outline": "polygon",
+     "outlineMm": [
+      [
+       121.8,
+       106.45
+      ],
+      [
+       117.95,
+       104.55
+      ],
+      [
+       110.56,
+       96.4
+      ],
+      [
+       107.97,
+       98.63
+      ],
+      [
+       105.27,
+       97.0
+      ],
+      [
+       105.18,
+       100.08
+      ],
+      [
+       84.77,
+       100.15
+      ],
+      [
+       84.48,
+       98.61
+      ],
+      [
+       65.6,
+       98.66
+      ],
+      [
+       65.31,
+       97.5
+      ],
+      [
+       46.44,
+       97.23
+      ],
+      [
+       46.45,
+       82.68
+      ],
+      [
+       19.3,
+       82.5
+      ],
+      [
+       19.0,
+       83.56
+      ],
+      [
+       -1.27,
+       83.55
+      ],
+      [
+       0.17,
+       6.23
+      ],
+      [
+       16.09,
+       6.14
+      ],
+      [
+       19.04,
+       5.66
+      ],
+      [
+       19.15,
+       5.11
+      ],
+      [
+       22.83,
+       5.09
+      ],
+      [
+       38.04,
+       2.73
+      ],
+      [
+       38.17,
+       0.76
+      ],
+      [
+       57.05,
+       0.75
+      ],
+      [
+       57.17,
+       -0.36
+      ],
+      [
+       77.28,
+       -0.36
+      ],
+      [
+       77.37,
+       1.25
+      ],
+      [
+       96.24,
+       1.37
+      ],
+      [
+       96.3,
+       2.17
+      ],
+      [
+       96.61,
+       2.31
+      ],
+      [
+       115.0,
+       4.04
+      ],
+      [
+       137.38,
+       -2.13
+      ],
+      [
+       139.73,
+       -1.75
+      ],
+      [
+       140.45,
+       -0.77
+      ],
+      [
+       140.01,
+       41.89
+      ],
+      [
+       140.97,
+       43.6
+      ],
+      [
+       141.07,
+       46.82
+      ],
+      [
+       138.33,
+       52.9
+      ],
+      [
+       139.43,
+       77.04
+      ],
+      [
+       138.09,
+       80.97
+      ],
+      [
+       132.86,
+       85.6
+      ],
+      [
+       133.81,
+       86.16
+      ],
+      [
+       133.52,
+       86.75
+      ],
+      [
+       123.76,
+       103.7
+      ],
+      [
+       122.62,
+       103.42
+      ]
+     ],
+     "footprintMm": {
+      "width": 142.3,
+      "depth": 108.6
+     }
+    }
+   },
+   {
+    "id": "right",
+    "role": "right",
+    "placement": {
+     "dxMm": -38.63,
+     "dyMm": -14.59,
+     "yawDeg": 90.16
+    },
+    "shell": {
+     "outline": "polygon",
+     "outlineMm": [
+      [
+       182.0,
+       106.34
+      ],
+      [
+       180.76,
+       106.05
+      ],
+      [
+       179.67,
+       104.83
+      ],
+      [
+       181.57,
+       103.58
+      ],
+      [
+       180.81,
+       103.78
+      ],
+      [
+       170.84,
+       86.18
+      ],
+      [
+       172.76,
+       85.03
+      ],
+      [
+       164.47,
+       78.92
+      ],
+      [
+       163.77,
+       76.28
+      ],
+      [
+       170.82,
+       72.73
+      ],
+      [
+       166.34,
+       72.64
+      ],
+      [
+       166.47,
+       52.4
+      ],
+      [
+       170.97,
+       52.34
+      ],
+      [
+       171.02,
+       52.1
+      ],
+      [
+       164.06,
+       -2.49
+      ],
+      [
+       207.85,
+       3.92
+      ],
+      [
+       208.75,
+       3.68
+      ],
+      [
+       208.81,
+       1.29
+      ],
+      [
+       227.7,
+       1.28
+      ],
+      [
+       227.79,
+       -0.4
+      ],
+      [
+       247.95,
+       -0.38
+      ],
+      [
+       248.05,
+       0.76
+      ],
+      [
+       267.01,
+       0.83
+      ],
+      [
+       267.33,
+       5.14
+      ],
+      [
+       286.1,
+       5.27
+      ],
+      [
+       286.21,
+       6.03
+      ],
+      [
+       305.22,
+       6.53
+      ],
+      [
+       306.16,
+       84.04
+      ],
+      [
+       259.49,
+       84.58
+      ],
+      [
+       258.13,
+       89.26
+      ],
+      [
+       258.17,
+       97.41
+      ],
+      [
+       256.67,
+       97.45
+      ],
+      [
+       255.71,
+       98.59
+      ],
+      [
+       219.72,
+       99.65
+      ],
+      [
+       219.63,
+       100.24
+      ],
+      [
+       203.76,
+       100.16
+      ],
+      [
+       195.51,
+       100.51
+      ],
+      [
+       187.84,
+       105.02
+      ],
+      [
+       185.63,
+       105.88
+      ],
+      [
+       183.34,
+       105.57
+      ]
+     ],
+     "footprintMm": {
+      "width": 142.4,
+      "depth": 108.8
+     }
+    }
+   }
+  ]
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.06666666666666667,
+   -1.8636433475154348,
+   13.204441543581693,
+   5.6097306591648906
+  ],
+  "frontHeightMm": 11.0,
+  "backHeightMm": 11.0,
+  "cornerRadiusMm": 1.0,
+  "keySinkMm": -7.4
+ },
+ "legendColour": "#232427",
+ "legendDrawing": {
+  "0": {
+   "style": "center"
+  },
+  "1": {
+   "style": "center"
+  },
+  "2": {
+   "style": "center"
+  },
+  "3": {
+   "style": "center"
+  },
+  "4": {
+   "style": "center"
+  },
+  "5": {
+   "style": "center"
+  },
+  "6": {
+   "style": "center"
+  },
+  "7": {
+   "style": "center"
+  },
+  "8": {
+   "style": "center"
+  },
+  "9": {
+   "style": "center"
+  },
+  "10": {
+   "style": "center"
+  },
+  "11": {
+   "style": "center"
+  },
+  "12": {
+   "style": "center"
+  },
+  "13": {
+   "style": "center"
+  },
+  "14": {
+   "style": "center"
+  },
+  "15": {
+   "style": "center"
+  },
+  "16": {
+   "style": "center"
+  },
+  "17": {
+   "style": "center"
+  },
+  "18": {
+   "style": "center"
+  },
+  "19": {
+   "style": "center"
+  },
+  "20": {
+   "style": "center"
+  },
+  "21": {
+   "style": "center"
+  },
+  "22": {
+   "style": "center"
+  },
+  "23": {
+   "style": "center"
+  },
+  "24": {
+   "style": "center"
+  },
+  "25": {
+   "style": "center"
+  },
+  "26": {
+   "style": "center"
+  },
+  "27": {
+   "style": "center"
+  },
+  "28": {
+   "style": "center"
+  },
+  "29": {
+   "style": "center"
+  },
+  "30": {
+   "style": "center"
+  },
+  "31": {
+   "style": "center"
+  },
+  "32": {
+   "style": "center"
+  },
+  "33": {
+   "style": "center"
+  },
+  "34": {
+   "style": "center"
+  },
+  "35": {
+   "style": "center"
+  },
+  "36": {
+   "style": "center"
+  },
+  "37": {
+   "style": "center"
+  },
+  "38": {
+   "style": "center"
+  },
+  "39": {
+   "style": "center"
+  },
+  "40": {
+   "style": "center"
+  },
+  "41": {
+   "style": "center"
+  },
+  "42": {
+   "style": "center"
+  },
+  "43": {
+   "style": "center"
+  },
+  "44": {
+   "style": "center"
+  },
+  "45": {
+   "style": "center"
+  },
+  "46": {
+   "style": "center"
+  },
+  "47": {
+   "style": "center"
+  },
+  "48": {
+   "style": "center"
+  },
+  "49": {
+   "style": "center"
+  },
+  "50": {
+   "style": "center"
+  },
+  "51": {
+   "style": "center"
+  },
+  "52": {
+   "style": "center"
+  },
+  "53": {
+   "style": "center"
+  },
+  "54": {
+   "style": "center"
+  },
+  "55": {
+   "style": "center"
+  },
+  "56": {
+   "style": "center"
+  },
+  "57": {
+   "style": "center"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 0.8,
+ "camera": {
+  "focalPx": 1400.0,
+  "rotvec": [
+   -0.014439,
+   0.001061,
+   0.003771
+  ],
+  "translationMm": [
+   -126.353,
+   56.442,
+   232.315
+  ],
+  "k1": 0.02309,
+  "imagePx": [
+   1920,
+   1446
+  ],
+  "positionMm": [
+   126.4,
+   53.6,
+   233.0
+  ]
+ }
+}

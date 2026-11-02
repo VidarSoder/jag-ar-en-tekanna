@@ -1,0 +1,1022 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-02: a Qwertykeys QK75 in anodized navy (the source's listing), on dark wood, seen from the front left at about 30 degrees off vertical and turned about 12 degrees; a small photo (1024 px). 75 % ANSI, 80 keys and a round knob: the F-row (Esc, F1-F4, F5-F8, F9-F12, one key right of F12, 0.25 u of case between the groups) 0.25 u above the number row, the knob at the top right over the right column; a 2 u Backspace, Tab 1.5, \\ 1.5, a stepped Caps Lock (a 1.25 u top and a lower step, drawn as a plain 1.75 u cap), a 2.25 u Enter, Shift 2.25 and a 1.75 u right Shift; the bottom row 1.25/1.25/1.25, a 6.25 u space bar and two 1.5 u keys. The right column (three keys) stands 0.25 u off the main block and the arrows sit in their own pocket 0.2 u below the rows, Up at 14.25 u, case where a key would sit right of Up (the fit put the column at 15.27 u and the arrows 0.2 u down, as the Neo75 sibling). An aftermarket set: royal blue caps with white US legends at the upper left and pink Japanese kana at the lower right (JIS kana assignment, kept in `extra`; the builder's fonts have no kana, so they are not drawn); a navy Esc with a GMK logo; picture caps (Dreaming in script on left Shift, a wave, a panda and a carrot carton left of the space bar, a carrot carton and a wave right of it, a cat's face on right Shift, a blocky word too small to read on Enter) and four sculpted artisans (a blue creature on the key right of F12, a black cloud cap and two grey cats on the right column) plus a round gold-and-black cap on the knob. Placed by anchors (key-top centres marked by eye), refined by the seam search.",
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "col": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   13.25,
+   0.0
+  ]
+ },
+ "guess": [
+  50,
+  3,
+  4
+ ],
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1 | _:0.25 | F1:1 | F2:1 | F3:1 | F4:1 | _:0.25 | F5:1 | F6:1 | F7:1 | F8:1 | _:0.25 | F9:1 | F10:1 | F11:1 | F12:1 | _:0.25 | Creature:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Dreaming:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Cat face:1.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Wave:1.25 | Panda:1.25 | Carrot:1.25 | Space:6.25 | Carrot 2:1.5 | Wave 2:1.5"
+  ],
+  [
+   "col",
+   1.25,
+   "Cloud:1"
+  ],
+  [
+   "col",
+   2.25,
+   "Grey cat:1"
+  ],
+  [
+   "col",
+   3.25,
+   "Grey cat 2:1"
+  ],
+  [
+   "arrows",
+   4.25,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack",
+   "extra": [
+    "ろ"
+   ]
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack",
+   "extra": [
+    "ぬ"
+   ]
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack",
+   "extra": [
+    "ふ"
+   ]
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack",
+   "extra": [
+    "あ",
+    "ぁ"
+   ]
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack",
+   "extra": [
+    "う",
+    "ぅ"
+   ]
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack",
+   "extra": [
+    "え",
+    "ぇ"
+   ]
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack",
+   "extra": [
+    "お",
+    "ぉ"
+   ]
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack",
+   "extra": [
+    "や",
+    "ゃ"
+   ]
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack",
+   "extra": [
+    "ゆ",
+    "ゅ"
+   ]
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack",
+   "extra": [
+    "よ",
+    "ょ"
+   ]
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack",
+   "extra": [
+    "わ",
+    "を"
+   ]
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack",
+   "extra": [
+    "ほ"
+   ]
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack",
+   "extra": [
+    "へ"
+   ]
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack",
+   "extra": [
+    "゛"
+   ]
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack",
+   "extra": [
+    "゜",
+    "「"
+   ]
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack",
+   "extra": [
+    "む"
+   ]
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack",
+   "extra": [
+    "れ"
+   ]
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack",
+   "extra": [
+    "け"
+   ]
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack",
+   "extra": [
+    "ね",
+    "、"
+   ]
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack",
+   "extra": [
+    "る",
+    "。"
+   ]
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack",
+   "extra": [
+    "め",
+    "・"
+   ]
+  },
+  "Q": {
+   "main": "Q",
+   "style": "letter-altgr",
+   "extra": [
+    "た"
+   ]
+  },
+  "W": {
+   "main": "W",
+   "style": "letter-altgr",
+   "extra": [
+    "て"
+   ]
+  },
+  "E": {
+   "main": "E",
+   "style": "letter-altgr",
+   "extra": [
+    "い"
+   ]
+  },
+  "R": {
+   "main": "R",
+   "style": "letter-altgr",
+   "extra": [
+    "す"
+   ]
+  },
+  "T": {
+   "main": "T",
+   "style": "letter-altgr",
+   "extra": [
+    "か"
+   ]
+  },
+  "Y": {
+   "main": "Y",
+   "style": "letter-altgr",
+   "extra": [
+    "ん"
+   ]
+  },
+  "U": {
+   "main": "U",
+   "style": "letter-altgr",
+   "extra": [
+    "な"
+   ]
+  },
+  "I": {
+   "main": "I",
+   "style": "letter-altgr",
+   "extra": [
+    "に"
+   ]
+  },
+  "O": {
+   "main": "O",
+   "style": "letter-altgr",
+   "extra": [
+    "ら"
+   ]
+  },
+  "P": {
+   "main": "P",
+   "style": "letter-altgr",
+   "extra": [
+    "せ"
+   ]
+  },
+  "A": {
+   "main": "A",
+   "style": "letter-altgr",
+   "extra": [
+    "ち"
+   ]
+  },
+  "S": {
+   "main": "S",
+   "style": "letter-altgr",
+   "extra": [
+    "と"
+   ]
+  },
+  "D": {
+   "main": "D",
+   "style": "letter-altgr",
+   "extra": [
+    "し"
+   ]
+  },
+  "F": {
+   "main": "F",
+   "style": "letter-altgr",
+   "extra": [
+    "は"
+   ]
+  },
+  "G": {
+   "main": "G",
+   "style": "letter-altgr",
+   "extra": [
+    "き"
+   ]
+  },
+  "H": {
+   "main": "H",
+   "style": "letter-altgr",
+   "extra": [
+    "く"
+   ]
+  },
+  "J": {
+   "main": "J",
+   "style": "letter-altgr",
+   "extra": [
+    "ま"
+   ]
+  },
+  "K": {
+   "main": "K",
+   "style": "letter-altgr",
+   "extra": [
+    "の"
+   ]
+  },
+  "L": {
+   "main": "L",
+   "style": "letter-altgr",
+   "extra": [
+    "り"
+   ]
+  },
+  "Z": {
+   "main": "Z",
+   "style": "letter-altgr",
+   "extra": [
+    "つ",
+    "っ"
+   ]
+  },
+  "X": {
+   "main": "X",
+   "style": "letter-altgr",
+   "extra": [
+    "さ"
+   ]
+  },
+  "C": {
+   "main": "C",
+   "style": "letter-altgr",
+   "extra": [
+    "そ"
+   ]
+  },
+  "V": {
+   "main": "V",
+   "style": "letter-altgr",
+   "extra": [
+    "ひ"
+   ]
+  },
+  "B": {
+   "main": "B",
+   "style": "letter-altgr",
+   "extra": [
+    "こ"
+   ]
+  },
+  "N": {
+   "main": "N",
+   "style": "letter-altgr",
+   "extra": [
+    "み"
+   ]
+  },
+  "M": {
+   "main": "M",
+   "style": "letter-altgr",
+   "extra": [
+    "も"
+   ]
+  },
+  "F1": {
+   "main": "F1",
+   "style": "left-small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "left-small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "left-small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "left-small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "left-small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "left-small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "left-small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "left-small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "left-small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "left-small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "left-small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "left-small"
+  },
+  "Esc": {
+   "main": "",
+   "extra": [
+    "GMK logo"
+   ],
+   "style": "logo"
+  },
+  "Creature": {
+   "main": "",
+   "extra": [
+    "artisan: blue-and-white creature"
+   ],
+   "style": "logo"
+  },
+  "Backspace": {
+   "main": "← Backspace",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "Tab",
+   "extra": [
+    "⇤",
+    "⇥"
+   ],
+   "style": "tab"
+  },
+  "Caps Lock": {
+   "main": "Caps\nLock",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "",
+   "extra": [
+    "blocky printed word, unreadable"
+   ],
+   "style": "logo"
+  },
+  "Dreaming": {
+   "main": "Dreaming",
+   "style": "small"
+  },
+  "Cat face": {
+   "main": "",
+   "extra": [
+    "a cat's face"
+   ],
+   "style": "logo"
+  },
+  "Wave": {
+   "main": "",
+   "extra": [
+    "a wave (three swooshes)"
+   ],
+   "style": "logo"
+  },
+  "Panda": {
+   "main": "",
+   "extra": [
+    "a panda's face"
+   ],
+   "style": "logo"
+  },
+  "Carrot": {
+   "main": "",
+   "extra": [
+    "a carrot in a carton"
+   ],
+   "style": "logo"
+  },
+  "Carrot 2": {
+   "main": "",
+   "extra": [
+    "a carrot in a carton"
+   ],
+   "style": "logo"
+  },
+  "Wave 2": {
+   "main": "",
+   "extra": [
+    "a wave (three swooshes)"
+   ],
+   "style": "logo"
+  },
+  "Cloud": {
+   "main": "",
+   "extra": [
+    "artisan: black with cream clouds"
+   ],
+   "style": "logo"
+  },
+  "Grey cat": {
+   "main": "",
+   "extra": [
+    "artisan: grey sculpted cat"
+   ],
+   "style": "logo"
+  },
+  "Grey cat 2": {
+   "main": "",
+   "extra": [
+    "artisan: grey sculpted cat"
+   ],
+   "style": "logo"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  }
+ },
+ "states": {},
+ "worn": {},
+ "legendColour": "#f0f0f0",
+ "anchors": [
+  {
+   "u": [
+    0.5,
+    0.5
+   ],
+   "px": [
+    150,
+    259
+   ],
+   "key": "Esc"
+  },
+  {
+   "u": [
+    6.0,
+    0.5
+   ],
+   "px": [
+    447,
+    203
+   ],
+   "key": "F5"
+  },
+  {
+   "u": [
+    13.25,
+    0.5
+   ],
+   "px": [
+    750,
+    142
+   ],
+   "key": "F12"
+  },
+  {
+   "u": [
+    0.5,
+    1.75
+   ],
+   "px": [
+    161,
+    325
+   ],
+   "key": "`"
+  },
+  {
+   "u": [
+    1.5,
+    1.75
+   ],
+   "px": [
+    225,
+    311
+   ],
+   "key": "1"
+  },
+  {
+   "u": [
+    9.5,
+    1.75
+   ],
+   "px": [
+    633,
+    216
+   ],
+   "key": "9"
+  },
+  {
+   "u": [
+    14.0,
+    1.75
+   ],
+   "px": [
+    805,
+    182
+   ],
+   "key": "Backspace"
+  },
+  {
+   "u": [
+    2.0,
+    2.75
+   ],
+   "px": [
+    267,
+    358
+   ],
+   "key": "Q"
+  },
+  {
+   "u": [
+    6.0,
+    2.75
+   ],
+   "px": [
+    496,
+    306
+   ],
+   "key": "T"
+  },
+  {
+   "u": [
+    11.0,
+    2.75
+   ],
+   "px": [
+    702,
+    249
+   ],
+   "key": "P"
+  },
+  {
+   "u": [
+    2.25,
+    3.75
+   ],
+   "px": [
+    302,
+    412
+   ],
+   "key": "A"
+  },
+  {
+   "u": [
+    6.25,
+    3.75
+   ],
+   "px": [
+    526,
+    352
+   ],
+   "key": "G"
+  },
+  {
+   "u": [
+    13.875,
+    3.75
+   ],
+   "px": [
+    838,
+    262
+   ],
+   "key": "Enter"
+  },
+  {
+   "u": [
+    2.75,
+    4.75
+   ],
+   "px": [
+    352,
+    457
+   ],
+   "key": "Z"
+  },
+  {
+   "u": [
+    6.75,
+    4.75
+   ],
+   "px": [
+    567,
+    390
+   ],
+   "key": "B"
+  },
+  {
+   "u": [
+    8.75,
+    4.75
+   ],
+   "px": [
+    662,
+    361
+   ],
+   "key": "M"
+  },
+  {
+   "u": [
+    14.75,
+    4.75
+   ],
+   "px": [
+    889,
+    300
+   ],
+   "key": "Up"
+  },
+  {
+   "u": [
+    0.625,
+    5.75
+   ],
+   "px": [
+    235,
+    557
+   ],
+   "key": "Wave"
+  },
+  {
+   "u": [
+    3.125,
+    5.75
+   ],
+   "px": [
+    397,
+    506
+   ],
+   "key": "Carrot"
+  },
+  {
+   "u": [
+    13.75,
+    5.75
+   ],
+   "px": [
+    888,
+    352
+   ],
+   "key": "Left"
+  },
+  {
+   "u": [
+    15.75,
+    5.75
+   ],
+   "px": [
+    958,
+    331
+   ],
+   "key": "Right"
+  }
+ ],
+ "corners": [
+  [
+   92,
+   241
+  ],
+  [
+   836,
+   113
+  ],
+  [
+   993,
+   362
+  ],
+  [
+   203,
+   653
+  ]
+ ],
+ "boardU": [
+  16.9,
+  6.9
+ ],
+ "describe": {
+  "name": "Qwertykeys QK75, anodized navy, blue kana caps with artisans",
+  "colours": {
+   "case": "#232a45",
+   "cap": "#2a45b8",
+   "legend": "#f0f0f0",
+   "keys": {
+    "Esc": "#1e2235",
+    "Creature": "#7fb0dc",
+    "Cloud": "#23252c",
+    "Grey cat": "#8a857e",
+    "Grey cat 2": "#8a857e"
+   },
+   "accents": {
+    "#90a2d5": "#2a45b8"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "cues",
+    "build": "mx-plate-pcb",
+    "note": "From the look: tall MX-style caps over a plate in a framed aluminium case (the QK75 is sold as a kit for MX-style switches; catalog/boards.json qwertykeys, variant QK75, records no values). The switches are not seen."
+   }
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "knob",
+     "x": 15.75,
+     "y": 0.5,
+     "diameterMm": 17.0,
+     "label": "rotary knob at the top right, over the right column, under a round gold-and-black artisan cap",
+     "colour": "#2a2620"
+    }
+   ]
+  },
+  "frontHeightMm": 16.0,
+  "backHeightMm": 32.0,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": 1.0,
+  "cornersInCamera": false,
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "high"
+  },
+  "layout": {
+   "standard": "ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "1.75u",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t-dropped",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "anodised",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0,
+   "heightMm": {
+    "front": 16.0,
+    "back": 32.0
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Sculpted rows of medium height with cylindrical tops seen from the side, a GMK logo on the Esc: a Cherry-profile (GMK-style) set; the photo is too small to tell for sure."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.85,
+    "by": "claude",
+    "note": "US ANSI signs (white) with Japanese kana (pink) beside them, JIS kana assignment (Q た, A ち, 1 ぬ, 0 わ を). The kana are in layout.json legends `extra`; the builder's fonts have no kana, so they are not drawn."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.75,
+    "by": "claude",
+    "note": "White letters and signs at the upper left (letters drawn large, the number row and punctuation stacked), pink kana at the lower right (not drawn). Picture caps in place of the modifiers' words, recorded as logos and not drawn: a wave, a panda, a carrot carton left of the space bar, a carrot carton and a wave right of it, a cat's face on right Shift, Dreaming in script on left Shift (drawn as the word), a blocky printed word on Enter too small to read at 1024 px, a GMK logo on Esc. Caps Lock is a stepped cap (a 1.25 u top, a lower step), drawn as a plain 1.75 u cap. Printed text and logos are left out: the model is built without the private photo."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Royal blue caps (lit tops sample about #3360c3, shaded sides darker; the plastic's own colour set by eye), a navy Esc. Artisans read by eye and drawn as plain caps in their main colour (the builder draws no sculpted artisans): a light blue-and-white creature with an orange crest on the key right of F12, a black cap with cream clouds, two grey sculpted cats on the right column. The sampler took the 16 caps at the left (lit by the window, they read lavender: #90a2d5) for a second colour; they are the same royal blue as the rest (describe.colours.accents maps them back)."
+   },
+   "/features/controls/0": {
+    "source": "seen",
+    "confidence": 0.55,
+    "by": "claude",
+    "note": "A round gold-and-black piece at the top right over the right column (15.25 u in the F-row line): read as the QK75's rotary knob under an artisan knob cap, since it is round where every other piece is a square cap; its diameter by eye (about 0.9 u). It may be a round artisan on a key instead."
+   },
+   "/case/footprintMm": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "No sourced size: catalog/boards.json qwertykeys, variant QK75, records no dimensions (its notes: the product pages are gone). The key grid (16.25 u wide) at 19.05 mm per u, the case's extent fitted to the silhouette through the camera (about 30 degrees off vertical): 325.3 x 140.2 mm, borders about 5.5 mm left, 6 mm back, 8 mm right, 10 mm front."
+   },
+   "/case/heightMm": {
+    "source": "measured",
+    "confidence": 0.35,
+    "by": "claude",
+    "note": "No sourced heights (catalog/boards.json qwertykeys, variant QK75: no values). Fitted freely to the silhouette the front came out 10.4 mm (back 32.3 mm), too low for a framed MX plate-and-PCB stack, so held instead: the front 16 mm from the dark front face's depth on the photo (22 to 29 px below the lit rim's front edge, at about 3 px per mm and a camera about 30 degrees off vertical: 15 to 17 mm, possibly with some shadow), the back 32 mm (about a 6.5 degree typing angle, as the free fit's back)."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "A high rim round the plate; the caps' skirts about level with it."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "seen",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Small rounded corners read on zoom crops of the back-left and front-left corners (about 3 mm)."
+   },
+   "/internals": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "MX-style kit from the look (switches not seen)."
+   }
+  },
+  "fitHeights": false
+ }
+}

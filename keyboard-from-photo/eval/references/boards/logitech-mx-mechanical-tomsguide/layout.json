@@ -1,0 +1,854 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01 (a3): a Logitech MX Mechanical, full size, graphite, US ANSI with Mac and Windows names on the modifiers (⌥|start, ⌘|alt), from straight above on wood. 110 keys counted: a 15-key top row flush on the number row (esc with the fn-lock mark, F1-F12 with their icons under the media signs, volume down with a bulb and volume up), the three Easy-Switch keys over the nav block, calculator, screenshot, search and lock over the numpad; ANSI main block (2 u back, 1.5 u \\, 2.25 u enter, 2.75 u right shift); an 8-key bottom row of 1.25 u keys round a 6.25 u space bar (ctrl, ⌥|start, ⌘|alt, space, ⌘|alt, fn, ⌥|start, ctrl); nav block 0.2 u and numpad 0.15 u apart (the nav block and arrows held where read: over the light plate the seam fit pulled them 0.2 u left, fitAxes), numpad with a two-row + and a two-row enter (= printed under it), 2 u 0. Two cap colours: light grey on the digits, letters, punctuation, numpad digits and . , and on F1-F4 and F9-F12; dark grey on everything else (describe.colours.keys). The F-row icons are drawn with the nearest Unicode signs; legends printed side by side (1 !) drawn stacked. Low caps drawn with the approximate low-uniform shape. Logos and the status light are left out (a private photo: no decals from it). The dark graphite bar along the back (the logi mark) is not drawn: the builder draws one case colour, the light grey top round the keys.",
+ "corners": [
+  [
+   118,
+   278
+  ],
+  [
+   1807,
+   274
+  ],
+  [
+   1818,
+   786
+  ],
+  [
+   100,
+   784
+  ]
+ ],
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15.2,
+   0
+  ],
+  "arrows": [
+   15.2,
+   0
+  ],
+  "pad": [
+   18.35,
+   0
+  ]
+ },
+ "guess": [
+  73.6,
+  11,
+  46
+ ],
+ "fitAxes": {
+  "nav": "",
+  "arrows": ""
+ },
+ "profile": "low-uniform",
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1 | F1:1 | F2:1 | F3:1 | F4:1 | F5:1 | F6:1 | F7:1 | F8:1 | F9:1 | F10:1 | F11:1 | F12:1 | Vol Down:1 | Vol Up:1"
+  ],
+  [
+   "main",
+   1,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5,
+   "Ctrl:1.25 | Opt:1.25 | Cmd:1.25 | Space:6.25 | Right Cmd:1.25 | Fn:1.25 | Right Opt:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "nav",
+   0,
+   "Dev 1:1 | Dev 2:1 | Dev 3:1"
+  ],
+  [
+   "nav",
+   1,
+   "Insert:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   2,
+   "Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "arrows",
+   4,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   0,
+   "Calc:1 | Shot:1 | Search:1 | Lock:1"
+  ],
+  [
+   "pad",
+   1,
+   "Clear:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   3,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   4,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   5,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "esc",
+   "extra": [
+    "🔓"
+   ],
+   "style": "fkey"
+  },
+  "F1": {
+   "main": "☼",
+   "extra": [
+    "F1"
+   ],
+   "style": "fkey"
+  },
+  "F2": {
+   "main": "☀",
+   "extra": [
+    "F2"
+   ],
+   "style": "fkey"
+  },
+  "F3": {
+   "main": "⌓",
+   "extra": [
+    "F3"
+   ],
+   "style": "fkey"
+  },
+  "F4": {
+   "main": "⌓⁺",
+   "extra": [
+    "F4"
+   ],
+   "style": "fkey"
+  },
+  "F5": {
+   "main": "🗣",
+   "extra": [
+    "F5"
+   ],
+   "style": "fkey"
+  },
+  "F6": {
+   "main": "☺",
+   "extra": [
+    "F6"
+   ],
+   "style": "fkey"
+  },
+  "F7": {
+   "main": "⧉",
+   "extra": [
+    "F7"
+   ],
+   "style": "fkey"
+  },
+  "F8": {
+   "main": "🎙×",
+   "extra": [
+    "F8"
+   ],
+   "style": "fkey"
+  },
+  "F9": {
+   "main": "⏪",
+   "extra": [
+    "F9"
+   ],
+   "style": "fkey"
+  },
+  "F10": {
+   "main": "⏯",
+   "extra": [
+    "F10"
+   ],
+   "style": "fkey"
+  },
+  "F11": {
+   "main": "⏩",
+   "extra": [
+    "F11"
+   ],
+   "style": "fkey"
+  },
+  "F12": {
+   "main": "🔇",
+   "extra": [
+    "F12"
+   ],
+   "style": "fkey"
+  },
+  "Vol Down": {
+   "main": "🔉",
+   "extra": [
+    "💡"
+   ],
+   "style": "fkey"
+  },
+  "Vol Up": {
+   "main": "🔊",
+   "style": "fkey"
+  },
+  "Dev 1": {
+   "main": "1 ▭",
+   "style": "small"
+  },
+  "Dev 2": {
+   "main": "2 ▭",
+   "style": "small"
+  },
+  "Dev 3": {
+   "main": "3 ▭",
+   "style": "small"
+  },
+  "Calc": {
+   "main": "▦",
+   "style": "small"
+  },
+  "Shot": {
+   "main": "⧉",
+   "extra": [
+    "🔓 sc"
+   ],
+   "style": "fkey"
+  },
+  "Search": {
+   "main": "🔍",
+   "extra": [
+    "▤"
+   ],
+   "style": "fkey"
+  },
+  "Lock": {
+   "main": "🔒",
+   "style": "small"
+  },
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Backspace": {
+   "main": "back",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "tab",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "caps",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "enter",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "shift",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "shift",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "ctrl",
+   "style": "small"
+  },
+  "Opt": {
+   "main": "⌥|start",
+   "style": "small"
+  },
+  "Cmd": {
+   "main": "⌘|alt",
+   "style": "small"
+  },
+  "Space": {
+   "main": "⎯⎯⎯",
+   "style": "fkey"
+  },
+  "Right Cmd": {
+   "main": "⌘|alt",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "fn",
+   "style": "small"
+  },
+  "Right Opt": {
+   "main": "⌥|start",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "ctrl",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "ins",
+   "style": "small"
+  },
+  "Home": {
+   "main": "home",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "pg up",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "del",
+   "style": "small"
+  },
+  "End": {
+   "main": "end",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "pg dn",
+   "style": "small"
+  },
+  "Up": {
+   "main": "▲",
+   "style": "small"
+  },
+  "Left": {
+   "main": "◀",
+   "style": "small"
+  },
+  "Down": {
+   "main": "▼",
+   "style": "small"
+  },
+  "Right": {
+   "main": "▶",
+   "style": "small"
+  },
+  "Clear": {
+   "main": "clear 🔒",
+   "style": "small"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "–",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad 7": {
+   "main": "7",
+   "extra": [
+    "home"
+   ],
+   "style": "numpad"
+  },
+  "Pad 8": {
+   "main": "8",
+   "extra": [
+    "▲"
+   ],
+   "style": "numpad"
+  },
+  "Pad 9": {
+   "main": "9",
+   "extra": [
+    "pg up"
+   ],
+   "style": "numpad"
+  },
+  "Pad 4": {
+   "main": "4",
+   "extra": [
+    "◀"
+   ],
+   "style": "numpad"
+  },
+  "Pad 6": {
+   "main": "6",
+   "extra": [
+    "▶"
+   ],
+   "style": "numpad"
+  },
+  "Pad 1": {
+   "main": "1",
+   "extra": [
+    "end"
+   ],
+   "style": "numpad"
+  },
+  "Pad 2": {
+   "main": "2",
+   "extra": [
+    "▼"
+   ],
+   "style": "numpad"
+  },
+  "Pad 3": {
+   "main": "3",
+   "extra": [
+    "pg dn"
+   ],
+   "style": "numpad"
+  },
+  "Pad 0": {
+   "main": "0",
+   "extra": [
+    "ins"
+   ],
+   "style": "numpad"
+  },
+  "Pad .": {
+   "main": ".",
+   "extra": [
+    "del"
+   ],
+   "style": "numpad"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "numpad"
+  },
+  "Pad Enter": {
+   "main": "enter",
+   "extra": [
+    "="
+   ],
+   "style": "fkey"
+  }
+ },
+ "worn": {},
+ "legendColour": "#e2e2e0",
+ "describe": {
+  "name": "Logitech MX Mechanical, full size, US, graphite",
+  "colours": {
+   "case": "#bfbfbd",
+   "cap": "#787674",
+   "legend": "#e2e2e0",
+   "keys": {
+    "Esc": "#4f4e4c",
+    "F5": "#4f4e4c",
+    "F6": "#4f4e4c",
+    "F7": "#4f4e4c",
+    "F8": "#4f4e4c",
+    "Vol Down": "#4f4e4c",
+    "Vol Up": "#4f4e4c",
+    "Dev 1": "#4f4e4c",
+    "Dev 2": "#4f4e4c",
+    "Dev 3": "#4f4e4c",
+    "Calc": "#4f4e4c",
+    "Shot": "#4f4e4c",
+    "Search": "#4f4e4c",
+    "Lock": "#4f4e4c",
+    "`": "#4f4e4c",
+    "Backspace": "#4f4e4c",
+    "Tab": "#4f4e4c",
+    "\\": "#4f4e4c",
+    "Caps Lock": "#4f4e4c",
+    "Enter": "#4f4e4c",
+    "Shift": "#4f4e4c",
+    "Right Shift": "#4f4e4c",
+    "Ctrl": "#4f4e4c",
+    "Opt": "#4f4e4c",
+    "Cmd": "#4f4e4c",
+    "Space": "#4f4e4c",
+    "Right Cmd": "#4f4e4c",
+    "Fn": "#4f4e4c",
+    "Right Opt": "#4f4e4c",
+    "Right Ctrl": "#4f4e4c",
+    "Insert": "#4f4e4c",
+    "Home": "#4f4e4c",
+    "Page Up": "#4f4e4c",
+    "Delete": "#4f4e4c",
+    "End": "#4f4e4c",
+    "Page Down": "#4f4e4c",
+    "Up": "#4f4e4c",
+    "Left": "#4f4e4c",
+    "Down": "#4f4e4c",
+    "Right": "#4f4e4c",
+    "Clear": "#4f4e4c",
+    "Pad /": "#4f4e4c",
+    "Pad *": "#4f4e4c",
+    "Pad -": "#4f4e4c",
+    "Pad +": "#4f4e4c",
+    "Pad Enter": "#4f4e4c"
+   }
+  },
+  "internals": {
+   "mechanism": "unknown",
+   "resolution": {
+    "step": "form",
+    "build": "choc-v1-plate-pcb",
+    "note": "Low-profile mechanical switches (catalog/boards.json logitech-mx-mechanical: tactile quiet, clicky or linear; the maker of the switch is not sourced): drawn with the low-profile plate-and-PCB build."
+   }
+  },
+  "frontHeightMm": 11.0,
+  "backHeightMm": 19.6,
+  "cornerRadiusMm": 5.5,
+  "keySinkMm": 0.5,
+  "pitchMm": 19.22,
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "low-profile"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:logitech-mx-mechanical",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "flush",
+   "arrows": "inverted-t",
+   "navCluster": "other",
+   "numpad": "separate"
+  },
+  "keycaps": {
+   "profile": "low-profile",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "both",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 5.5
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json logitech-mx-mechanical",
+    "note": "Low-profile caps (boards.json keycaps.profile 'low profile'); drawn with the builder's approximate low-uniform shape."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US punctuation (@ on 2, \" on ', | on \\), lowercase English names."
+   },
+   "/keycaps/legends/os": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Both Mac and Windows names on the modifiers (⌥|start, ⌘|alt)."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.7,
+    "by": "claude",
+    "ref": "catalog/boards.json logitech-mx-mechanical",
+    "note": "The straightened outline in key units times the pitch; catalog/boards.json logitech-mx-mechanical gives 433.85 x 131.55 mm."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "ref": "catalog/boards.json logitech-mx-mechanical",
+    "note": "boards.json gives only the overall thickness, 26.1 mm: the back is set so the back caps reach about it (case + 7 mm low cap and switch - 0.5 mm sink); the front (11 mm) is assumed. Seen from above, the heights barely change the outline."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "About 22 px at 74 px per u on the zoomed corners."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The light grey top round the keys; the dark graphite bar along the back with the logi mark is not drawn (one case colour)."
+   },
+   "/internals": {
+    "source": "assumed",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Switches not visible under the caps; the low-profile build by the board's form."
+   },
+   "/layout/pitchMm": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json logitech-mx-mechanical",
+    "note": "Pitch 19.22 mm: the sourced width 433.85 mm over the case's width in u from the fit (the product layout's notes give 19.2 +- 0.2 mm the same way)."
+   }
+  }
+ }
+}

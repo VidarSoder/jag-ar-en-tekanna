@@ -1,0 +1,28 @@
+{
+  "id": "kbdfans-kbd67-lite-cultists",
+  "corners": [
+    [0.0799, 0.2120],
+    [0.9580, 0.2111],
+    [0.9594, 0.7431],
+    [0.0802, 0.7648]
+  ],
+  "reading": {
+    "ref": "qmk:65_ansi_blocker",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "65",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#52aca8",
+      "alphaCap": "#eceae6",
+      "alphaLegend": "#858a94",
+      "modifierCap": "#4a4b4f",
+      "accentCap": null
+    }
+  },
+  "notes": "KBDfans KBD67 Lite R2 in the teal see-through ABS case, from straight above on a granite slab. 65 percent ANSI with blockers, key for key qmk:65_ansi_blocker (67 keys): Esc, the number row, a 2 u Backspace and Home; Tab 1.5, [ ] white, \\ 1.5 dark, PgUp; Caps Lock 1.75, Enter 2.25, PgDn; left Shift 2.25, right Shift 1.75, Up, End; Control, Code, Alt at 1.25 u, a 6.25 u white space bar, Fn and Code at 1.25 u ending at 12.5 u, a half unit of case, then Left, Down, Right. A GMK-style set: white alphas with grey legends at the upper left (number row and punctuation stacked, homing bars on F and J), dark grey modifiers (Esc, the nav column and the arrows too) with white legends. Profile cherry is a cue (the GMK-style set with Code keys), not seen from straight above. Build mx-plate-pcb: the KBD67 Lite is an MX hot-swap kit. Case colour: the see-through teal's own colour is uncertain (it reads from #3c8d8e to #72bdbc with the light and what lies under it). Corners: the case top's outer outline (the checked mask's sides, back and front fitted as lines; rounded corners where the straight edges meet); the teacher's suggestion sat on the inner wall seen through the clear plastic (about 30 px in). The front edge rises about 24 px from left to right while the back is level: a slight camera tilt.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude); corners from lines fitted to the checked mask's outline, checked on zoom crops of the four corners"
+}

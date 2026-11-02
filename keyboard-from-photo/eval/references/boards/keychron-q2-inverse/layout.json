@@ -1,0 +1,548 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01: a Keychron Q2 with the knob, 65 % ANSI with Mac legends, 66 keys and the knob, from above, turned about 20 degrees on red patterned cloth under a spotlight (the case's right half looks silver in the light; it is black). The number row starts with Esc; a 2 u backspace; the knob in its own recess at the right end, 0.25 u above the number row, over a column of Del and Home 0.25 u right of the main block; a 1.75 u right Shift, the arrows 0.25 u below the bottom row; the bottom row 1.25/1.25/1.25, a 6.25 u space bar and 1 u command, fn1 and fn2. Blue-grey alphas, digits 1-4 and 9-0, punctuation, space bar and arrows; dark grey 5-8, modifiers, Del and Home; red Esc and Enter; white legends, shifted signs above the digits and punctuation. Homing bars on F, J and the up arrow (not drawn). A private gold photo: no decals, logos or printed text from the photo.",
+ "blocks": {
+  "main": [
+   0,
+   0.25
+  ],
+  "rcol": [
+   15.25,
+   0.25
+  ],
+  "arrows": [
+   13.25,
+   0.5
+  ]
+ },
+ "guess": [
+  84.3,
+  39,
+  46
+ ],
+ "fitAxes": {
+  "rcol": "",
+  "arrows": ""
+ },
+ "corners": [
+  [
+   401.6,
+   242.6
+  ],
+  [
+   1758.6,
+   752.6
+  ],
+  [
+   1565.0,
+   1238.7
+  ],
+  [
+   226.2,
+   738.7
+  ]
+ ],
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   2,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   3,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75"
+  ],
+  [
+   "main",
+   4,
+   "Ctrl:1.25 | Alt:1.25 | Cmd:1.25 | Space:6.25 | Right Cmd:1 | Fn1:1 | Fn2:1"
+  ],
+  [
+   "rcol",
+   1,
+   "Del:1"
+  ],
+  [
+   "rcol",
+   2,
+   "Home:1"
+  ],
+  [
+   "arrows",
+   3,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   4,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Esc": {
+   "main": "esc",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "caps lock",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "⇧ shift",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "⇧ shift",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "control",
+   "style": "small"
+  },
+  "Alt": {
+   "main": "option",
+   "style": "small"
+  },
+  "Cmd": {
+   "main": "⌘",
+   "style": "small"
+  },
+  "Right Cmd": {
+   "main": "⌘",
+   "style": "small"
+  },
+  "Fn1": {
+   "main": "fn1",
+   "style": "small"
+  },
+  "Fn2": {
+   "main": "fn2",
+   "style": "small"
+  },
+  "Backspace": {
+   "main": "← backspace",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "↵ enter",
+   "style": "small"
+  },
+  "Del": {
+   "main": "del",
+   "style": "small"
+  },
+  "Home": {
+   "main": "home",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "tab",
+   "extra": [
+    "⇆"
+   ],
+   "style": "tab"
+  },
+  "Up": {
+   "main": "˄",
+   "style": "center"
+  },
+  "Left": {
+   "main": "‹",
+   "style": "center"
+  },
+  "Down": {
+   "main": "˅",
+   "style": "center"
+  },
+  "Right": {
+   "main": "›",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#f2f2f2",
+ "describe": {
+  "name": "Keychron Q2 with knob, 65 % ANSI Mac, black with blue-grey, dark grey and red caps",
+  "colours": {
+   "case": "#1e1f22",
+   "cap": "#62707f",
+   "legend": "#f2f2f2",
+   "keys": {
+    "5": "#353639",
+    "6": "#353639",
+    "7": "#353639",
+    "8": "#353639",
+    "Tab": "#353639",
+    "Caps Lock": "#353639",
+    "Shift": "#353639",
+    "Ctrl": "#353639",
+    "Alt": "#353639",
+    "Cmd": "#353639",
+    "Right Cmd": "#353639",
+    "Fn1": "#353639",
+    "Fn2": "#353639",
+    "Right Shift": "#353639",
+    "Backspace": "#353639",
+    "\\": "#353639",
+    "Del": "#353639",
+    "Home": "#353639",
+    "Esc": "#d9483f",
+    "Enter": "#d9483f"
+   }
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "knob",
+     "x": 15.75,
+     "y": 0.5,
+     "diameterMm": 16.0,
+     "label": "rotary knob (encoder) in its key place over Del, in its own recess, black aluminium",
+     "colour": "#2a2b2e"
+    }
+   ]
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "The Q2 is a gasket-mounted MX board (Gateron G Pro on the original, catalog/boards.json keychron-q2); drawn with the MX build's plate and PCB (the gasket is not drawn)."
+   }
+  },
+  "frontHeightMm": 20.0,
+  "backHeightMm": 33.8,
+  "cornerRadiusMm": 2.5,
+  "keySinkMm": 3.0,
+  "caseSizeMm": [
+   327.5,
+   121
+  ],
+  "caseCentred": true,
+  "cornersInCamera": true,
+  "form": {
+   "size": "65",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:keychron-q2-max",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "none",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "osa",
+   "sculpt": "sculpted",
+   "dish": "spherical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "mac",
+    "method": "double-shot",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "anodised",
+   "keyExposure": "flush",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 2.5,
+   "heightMm": {
+    "front": 20.0,
+    "back": 33.8
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "ref": "catalog/boards.json keychron-q2",
+    "note": "The original Q2 came with OSA caps (catalog, variant 'Q2 (original, wired, knob or no knob)'); the photo's round, sculpted caps agree."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json keychron-q2",
+    "note": "PBT double-shot."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.8,
+    "by": "claude",
+    "ref": "catalog/boards.json keychron-q2",
+    "note": "Q2 (original, knob): front 20 mm and back 33.8 mm without keycaps."
+   },
+   "/case/material": {
+    "source": "spec",
+    "confidence": 0.9,
+    "by": "claude",
+    "ref": "catalog/boards.json keychron-q2",
+    "note": "CNC aluminium; black (Carbon Black), the right half lit silver by a spotlight."
+   },
+   "/case/keySinkMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The rim stands about at the caps' lower edge; not measurable from straight above (as the Q6 reference)."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "About 8 px at about 84 px per 19.05 mm."
+   },
+   "/features/controls/0": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The knob in its key place (15.25 u, 0.25 u above the number row), drawn as a feature control: layout.json cannot give a key kind 'encoder'. Its diameter read by eye."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI punctuation and Mac modifier names (control, option, command)."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 1.0,
+    "by": "claude",
+    "note": "A private gold photo (no open licence): no decals, logos or printed text are taken from it; the model is built without the photo."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.9,
+    "by": "claude",
+    "ref": "catalog/boards.json keychron-q2",
+    "note": "The case kept at the original Q2's sourced size, 327.5 x 121 mm (catalog/boards.json keychron-q2, variant 'Q2 (original, wired, knob or no knob)': the photo's OSA caps and wired cable fit the original; layout.json describe.caseSizeMm), centred on the key grid (assumed: the borders look about even on the photo). The straightened outline in key units gave 327.8 x 123.2 mm."
+   }
+  }
+ }
+}

@@ -1,0 +1,1890 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01 (a private gold photo: fisenko.net, no open licence). A Lily58 Pro, both halves built, on a blueprint desk mat seen from the front right at an angle: the left half turned a little counter-clockwise in the photo, the right half clockwise, joined by a coiled TRRS cable, with a USB-C cable at the left half (none modelled). 58 keys counted in the photo, 29 a half: six columns of four (column-staggered), the inner bracket key and four thumb keys, the innermost a 1 x 1.5 u cap. Tall sculpted cream caps with round dishes, light grey modifiers, red Esc and right big thumb key, dark legends. Black PCB sandwich: MX switches in a black plate, clear acrylic bottom plates, a Pro Micro with an OLED under a clear cover at each half's inner top.",
+ "seams": "dark",
+ "referenceBody": "left",
+ "bodies": {
+  "left": {
+   "role": "left",
+   "guess": [
+    60,
+    60,
+    60
+   ],
+   "boardU": [
+    7.4,
+    6.2
+   ],
+   "anchors": [
+    {
+     "u": [
+      0.5,
+      1.0
+     ],
+     "px": [
+      91.0,
+      362.5
+     ],
+     "key": "ESC"
+    },
+    {
+     "u": [
+      1.5,
+      0.875
+     ],
+     "px": [
+      156.0,
+      345.0
+     ],
+     "key": "N1"
+    },
+    {
+     "u": [
+      2.5,
+      0.625
+     ],
+     "px": [
+      216.5,
+      322.5
+     ],
+     "key": "N2"
+    },
+    {
+     "u": [
+      3.5,
+      0.5
+     ],
+     "px": [
+      277.5,
+      307.5
+     ],
+     "key": "N3"
+    },
+    {
+     "u": [
+      4.5,
+      0.625
+     ],
+     "px": [
+      335.0,
+      300.0
+     ],
+     "key": "N4"
+    },
+    {
+     "u": [
+      5.5,
+      0.75
+     ],
+     "px": [
+      395.0,
+      292.5
+     ],
+     "key": "N5"
+    },
+    {
+     "u": [
+      0.5,
+      2.0
+     ],
+     "px": [
+      95.0,
+      415.0
+     ],
+     "key": "TAB"
+    },
+    {
+     "u": [
+      1.5,
+      1.875
+     ],
+     "px": [
+      160.0,
+      396.0
+     ],
+     "key": "Q"
+    },
+    {
+     "u": [
+      2.5,
+      1.625
+     ],
+     "px": [
+      222.5,
+      372.5
+     ],
+     "key": "W"
+    },
+    {
+     "u": [
+      3.5,
+      1.5
+     ],
+     "px": [
+      282.5,
+      357.5
+     ],
+     "key": "E"
+    },
+    {
+     "u": [
+      4.5,
+      1.625
+     ],
+     "px": [
+      344.0,
+      349.0
+     ],
+     "key": "R"
+    },
+    {
+     "u": [
+      5.5,
+      1.75
+     ],
+     "px": [
+      404.0,
+      341.0
+     ],
+     "key": "T"
+    },
+    {
+     "u": [
+      0.5,
+      3.0
+     ],
+     "px": [
+      87.5,
+      465.0
+     ],
+     "key": "LSFT"
+    },
+    {
+     "u": [
+      1.5,
+      2.875
+     ],
+     "px": [
+      161.0,
+      447.5
+     ],
+     "key": "A"
+    },
+    {
+     "u": [
+      2.5,
+      2.625
+     ],
+     "px": [
+      225.0,
+      422.5
+     ],
+     "key": "S"
+    },
+    {
+     "u": [
+      3.5,
+      2.5
+     ],
+     "px": [
+      287.5,
+      406.5
+     ],
+     "key": "D"
+    },
+    {
+     "u": [
+      4.5,
+      2.625
+     ],
+     "px": [
+      350.0,
+      395.0
+     ],
+     "key": "F"
+    },
+    {
+     "u": [
+      5.5,
+      2.75
+     ],
+     "px": [
+      413.5,
+      388.5
+     ],
+     "key": "G"
+    },
+    {
+     "u": [
+      0.5,
+      4.0
+     ],
+     "px": [
+      92.5,
+      520.0
+     ],
+     "key": "CTRL"
+    },
+    {
+     "u": [
+      1.5,
+      3.875
+     ],
+     "px": [
+      160.0,
+      500.0
+     ],
+     "key": "Z"
+    },
+    {
+     "u": [
+      2.5,
+      3.625
+     ],
+     "px": [
+      227.5,
+      471.0
+     ],
+     "key": "X"
+    },
+    {
+     "u": [
+      3.5,
+      3.5
+     ],
+     "px": [
+      291.5,
+      454.0
+     ],
+     "key": "C"
+    },
+    {
+     "u": [
+      4.5,
+      3.625
+     ],
+     "px": [
+      355.0,
+      444.0
+     ],
+     "key": "V"
+    },
+    {
+     "u": [
+      5.5,
+      3.75
+     ],
+     "px": [
+      422.5,
+      435.0
+     ],
+     "key": "B"
+    }
+   ],
+   "corners": [
+    [
+     78,
+     358
+    ],
+    [
+     503,
+     277
+    ],
+    [
+     512,
+     546
+    ],
+    [
+     90,
+     577
+    ]
+   ],
+   "blocks": {
+    "c0": [
+     0,
+     0.5
+    ],
+    "c1": [
+     1,
+     0.375
+    ],
+    "c2": [
+     2,
+     0.125
+    ],
+    "c3": [
+     3,
+     0
+    ],
+    "c4": [
+     4,
+     0.125
+    ],
+    "c5": [
+     5,
+     0.25
+    ],
+    "ib": [
+     6,
+     0.75
+    ],
+    "ta": [
+     2.5,
+     1.125
+    ],
+    "tb": [
+     3.5,
+     1.15
+    ],
+    "tc": [
+     4.5,
+     1.25
+    ],
+    "td": [
+     6,
+     1.1
+    ]
+   },
+   "rows": [
+    [
+     "c0",
+     0,
+     "ESC:1"
+    ],
+    [
+     "c0",
+     1,
+     "TAB:1"
+    ],
+    [
+     "c0",
+     2,
+     "LSFT:1"
+    ],
+    [
+     "c0",
+     3,
+     "CTRL:1"
+    ],
+    [
+     "c1",
+     0,
+     "N1:1"
+    ],
+    [
+     "c1",
+     1,
+     "Q:1"
+    ],
+    [
+     "c1",
+     2,
+     "A:1"
+    ],
+    [
+     "c1",
+     3,
+     "Z:1"
+    ],
+    [
+     "c2",
+     0,
+     "N2:1"
+    ],
+    [
+     "c2",
+     1,
+     "W:1"
+    ],
+    [
+     "c2",
+     2,
+     "S:1"
+    ],
+    [
+     "c2",
+     3,
+     "X:1"
+    ],
+    [
+     "c3",
+     0,
+     "N3:1"
+    ],
+    [
+     "c3",
+     1,
+     "E:1"
+    ],
+    [
+     "c3",
+     2,
+     "D:1"
+    ],
+    [
+     "c3",
+     3,
+     "C:1"
+    ],
+    [
+     "c4",
+     0,
+     "N4:1"
+    ],
+    [
+     "c4",
+     1,
+     "R:1"
+    ],
+    [
+     "c4",
+     2,
+     "F:1"
+    ],
+    [
+     "c4",
+     3,
+     "V:1"
+    ],
+    [
+     "c5",
+     0,
+     "N5:1"
+    ],
+    [
+     "c5",
+     1,
+     "T:1"
+    ],
+    [
+     "c5",
+     2,
+     "G:1"
+    ],
+    [
+     "c5",
+     3,
+     "B:1"
+    ],
+    [
+     "ib",
+     2,
+     "LBRC:1"
+    ],
+    [
+     "ta",
+     3,
+     "LALT:1"
+    ],
+    [
+     "tb",
+     3,
+     "LWIN:1"
+    ],
+    [
+     "tc",
+     3,
+     "LWR:1"
+    ],
+    [
+     "td",
+     3,
+     "LSPC:1x1.5"
+    ]
+   ],
+   "outlinePx": [
+    [
+     252.0,
+     581.5
+    ],
+    [
+     242.5,
+     561.0
+    ],
+    [
+     227.0,
+     543.5
+    ],
+    [
+     197.0,
+     547.5
+    ],
+    [
+     90.0,
+     573.5
+    ],
+    [
+     87.5,
+     567.0
+    ],
+    [
+     67.5,
+     551.0
+    ],
+    [
+     65.5,
+     517.0
+    ],
+    [
+     69.5,
+     492.0
+    ],
+    [
+     66.5,
+     469.0
+    ],
+    [
+     74.5,
+     451.0
+    ],
+    [
+     70.5,
+     426.0
+    ],
+    [
+     70.5,
+     405.0
+    ],
+    [
+     73.5,
+     395.0
+    ],
+    [
+     66.5,
+     366.0
+    ],
+    [
+     68.5,
+     350.0
+    ],
+    [
+     77.0,
+     343.5
+    ],
+    [
+     93.0,
+     339.5
+    ],
+    [
+     109.0,
+     339.5
+    ],
+    [
+     130.0,
+     347.5
+    ],
+    [
+     129.5,
+     338.0
+    ],
+    [
+     135.0,
+     329.5
+    ],
+    [
+     157.0,
+     323.5
+    ],
+    [
+     172.0,
+     323.5
+    ],
+    [
+     193.0,
+     334.5
+    ],
+    [
+     193.5,
+     312.0
+    ],
+    [
+     198.0,
+     306.5
+    ],
+    [
+     210.0,
+     302.5
+    ],
+    [
+     232.0,
+     301.5
+    ],
+    [
+     255.0,
+     316.5
+    ],
+    [
+     254.5,
+     295.0
+    ],
+    [
+     269.0,
+     287.5
+    ],
+    [
+     290.0,
+     285.5
+    ],
+    [
+     304.0,
+     293.5
+    ],
+    [
+     311.0,
+     301.5
+    ],
+    [
+     312.5,
+     288.0
+    ],
+    [
+     316.0,
+     284.5
+    ],
+    [
+     345.0,
+     277.5
+    ],
+    [
+     361.5,
+     287.0
+    ],
+    [
+     361.5,
+     294.0
+    ],
+    [
+     371.0,
+     315.5
+    ],
+    [
+     374.5,
+     312.0
+    ],
+    [
+     371.5,
+     305.0
+    ],
+    [
+     371.5,
+     284.0
+    ],
+    [
+     374.5,
+     278.0
+    ],
+    [
+     382.0,
+     273.5
+    ],
+    [
+     407.0,
+     269.5
+    ],
+    [
+     424.0,
+     284.5
+    ],
+    [
+     445.0,
+     278.5
+    ],
+    [
+     503.0,
+     273.5
+    ],
+    [
+     531.5,
+     369.0
+    ],
+    [
+     541.5,
+     417.0
+    ],
+    [
+     540.5,
+     449.0
+    ],
+    [
+     536.5,
+     469.0
+    ],
+    [
+     531.5,
+     479.0
+    ],
+    [
+     531.5,
+     504.0
+    ],
+    [
+     519.5,
+     548.0
+    ],
+    [
+     503.0,
+     545.5
+    ],
+    [
+     484.0,
+     544.5
+    ],
+    [
+     469.0,
+     539.5
+    ],
+    [
+     433.0,
+     539.5
+    ],
+    [
+     352.0,
+     555.5
+    ]
+   ],
+   "hold": true
+  },
+  "right": {
+   "role": "right",
+   "guess": [
+    60,
+    60,
+    60
+   ],
+   "boardU": [
+    16.8,
+    6.2
+   ],
+   "anchors": [
+    {
+     "u": [
+      11.0,
+      0.75
+     ],
+     "px": [
+      887.5,
+      347.5
+     ],
+     "key": "N6"
+    },
+    {
+     "u": [
+      12.0,
+      0.625
+     ],
+     "px": [
+      950.0,
+      357.5
+     ],
+     "key": "N7"
+    },
+    {
+     "u": [
+      13.0,
+      0.5
+     ],
+     "px": [
+      1012.5,
+      370.0
+     ],
+     "key": "N8"
+    },
+    {
+     "u": [
+      14.0,
+      0.625
+     ],
+     "px": [
+      1074.0,
+      395.0
+     ],
+     "key": "N9"
+    },
+    {
+     "u": [
+      15.0,
+      0.875
+     ],
+     "px": [
+      1137.5,
+      427.5
+     ],
+     "key": "N0"
+    },
+    {
+     "u": [
+      16.0,
+      1.0
+     ],
+     "px": [
+      1205.0,
+      452.5
+     ],
+     "key": "BSPC"
+    },
+    {
+     "u": [
+      11.0,
+      1.75
+     ],
+     "px": [
+      872.5,
+      395.0
+     ],
+     "key": "Y"
+    },
+    {
+     "u": [
+      12.0,
+      1.625
+     ],
+     "px": [
+      935.0,
+      410.0
+     ],
+     "key": "U"
+    },
+    {
+     "u": [
+      13.0,
+      1.5
+     ],
+     "px": [
+      997.5,
+      425.0
+     ],
+     "key": "I"
+    },
+    {
+     "u": [
+      14.0,
+      1.625
+     ],
+     "px": [
+      1061.0,
+      450.0
+     ],
+     "key": "O"
+    },
+    {
+     "u": [
+      15.0,
+      1.875
+     ],
+     "px": [
+      1125.0,
+      482.5
+     ],
+     "key": "P"
+    },
+    {
+     "u": [
+      16.0,
+      2.0
+     ],
+     "px": [
+      1195.0,
+      510.0
+     ],
+     "key": "BSLS"
+    },
+    {
+     "u": [
+      11.0,
+      2.75
+     ],
+     "px": [
+      852.5,
+      442.5
+     ],
+     "key": "H"
+    },
+    {
+     "u": [
+      12.0,
+      2.625
+     ],
+     "px": [
+      916.0,
+      457.5
+     ],
+     "key": "J"
+    },
+    {
+     "u": [
+      13.0,
+      2.5
+     ],
+     "px": [
+      981.0,
+      475.0
+     ],
+     "key": "K"
+    },
+    {
+     "u": [
+      14.0,
+      2.625
+     ],
+     "px": [
+      1045.0,
+      504.0
+     ],
+     "key": "L"
+    },
+    {
+     "u": [
+      15.0,
+      2.875
+     ],
+     "px": [
+      1112.5,
+      535.0
+     ],
+     "key": "SCLN"
+    },
+    {
+     "u": [
+      16.0,
+      3.0
+     ],
+     "px": [
+      1184.0,
+      565.0
+     ],
+     "key": "QUOT"
+    },
+    {
+     "u": [
+      11.0,
+      3.75
+     ],
+     "px": [
+      832.5,
+      492.5
+     ],
+     "key": "N"
+    },
+    {
+     "u": [
+      12.0,
+      3.625
+     ],
+     "px": [
+      900.0,
+      509.0
+     ],
+     "key": "M"
+    },
+    {
+     "u": [
+      13.0,
+      3.5
+     ],
+     "px": [
+      967.5,
+      525.0
+     ],
+     "key": "COMM"
+    },
+    {
+     "u": [
+      14.0,
+      3.625
+     ],
+     "px": [
+      1034.0,
+      555.0
+     ],
+     "key": "DOT"
+    },
+    {
+     "u": [
+      15.0,
+      3.875
+     ],
+     "px": [
+      1102.5,
+      590.0
+     ],
+     "key": "SLSH"
+    },
+    {
+     "u": [
+      16.0,
+      4.0
+     ],
+     "px": [
+      1175.0,
+      622.5
+     ],
+     "key": "RSFT"
+    }
+   ],
+   "corners": [
+    [
+     795,
+     330
+    ],
+    [
+     1215,
+     470
+    ],
+    [
+     1170,
+     700
+    ],
+    [
+     745,
+     560
+    ]
+   ],
+   "blocks": {
+    "d0": [
+     10.5,
+     0.25
+    ],
+    "d1": [
+     11.5,
+     0.125
+    ],
+    "d2": [
+     12.5,
+     0
+    ],
+    "d3": [
+     13.5,
+     0.125
+    ],
+    "d4": [
+     14.5,
+     0.375
+    ],
+    "d5": [
+     15.5,
+     0.5
+    ],
+    "jb": [
+     9.5,
+     0.75
+    ],
+    "te": [
+     9.55,
+     1.1
+    ],
+    "tf": [
+     11,
+     1.25
+    ],
+    "tg": [
+     12,
+     1.15
+    ],
+    "th": [
+     13,
+     1.15
+    ]
+   },
+   "rows": [
+    [
+     "d0",
+     0,
+     "N6:1"
+    ],
+    [
+     "d0",
+     1,
+     "Y:1"
+    ],
+    [
+     "d0",
+     2,
+     "H:1"
+    ],
+    [
+     "d0",
+     3,
+     "N:1"
+    ],
+    [
+     "d1",
+     0,
+     "N7:1"
+    ],
+    [
+     "d1",
+     1,
+     "U:1"
+    ],
+    [
+     "d1",
+     2,
+     "J:1"
+    ],
+    [
+     "d1",
+     3,
+     "M:1"
+    ],
+    [
+     "d2",
+     0,
+     "N8:1"
+    ],
+    [
+     "d2",
+     1,
+     "I:1"
+    ],
+    [
+     "d2",
+     2,
+     "K:1"
+    ],
+    [
+     "d2",
+     3,
+     "COMM:1"
+    ],
+    [
+     "d3",
+     0,
+     "N9:1"
+    ],
+    [
+     "d3",
+     1,
+     "O:1"
+    ],
+    [
+     "d3",
+     2,
+     "L:1"
+    ],
+    [
+     "d3",
+     3,
+     "DOT:1"
+    ],
+    [
+     "d4",
+     0,
+     "N0:1"
+    ],
+    [
+     "d4",
+     1,
+     "P:1"
+    ],
+    [
+     "d4",
+     2,
+     "SCLN:1"
+    ],
+    [
+     "d4",
+     3,
+     "SLSH:1"
+    ],
+    [
+     "d5",
+     0,
+     "BSPC:1"
+    ],
+    [
+     "d5",
+     1,
+     "BSLS:1"
+    ],
+    [
+     "d5",
+     2,
+     "QUOT:1"
+    ],
+    [
+     "d5",
+     3,
+     "RSFT:1"
+    ],
+    [
+     "jb",
+     2,
+     "RBRC:1"
+    ],
+    [
+     "te",
+     3,
+     "RENT:1x1.5"
+    ],
+    [
+     "tf",
+     3,
+     "RSE:1"
+    ],
+    [
+     "tg",
+     3,
+     "RWIN:1"
+    ],
+    [
+     "th",
+     3,
+     "RALT:1"
+    ]
+   ],
+   "outlinePx": [
+    [
+     1179.0,
+     684.5
+    ],
+    [
+     1023.0,
+     626.5
+    ],
+    [
+     1016.0,
+     626.5
+    ],
+    [
+     1003.5,
+     640.0
+    ],
+    [
+     993.0,
+     667.5
+    ],
+    [
+     978.0,
+     659.5
+    ],
+    [
+     872.0,
+     621.5
+    ],
+    [
+     853.0,
+     611.5
+    ],
+    [
+     828.0,
+     604.5
+    ],
+    [
+     806.0,
+     593.5
+    ],
+    [
+     780.0,
+     590.5
+    ],
+    [
+     733.0,
+     595.5
+    ],
+    [
+     724.0,
+     595.0
+    ],
+    [
+     716.5,
+     573.0
+    ],
+    [
+     720.5,
+     545.0
+    ],
+    [
+     713.5,
+     513.0
+    ],
+    [
+     719.5,
+     464.0
+    ],
+    [
+     729.5,
+     436.0
+    ],
+    [
+     736.5,
+     425.0
+    ],
+    [
+     739.5,
+     400.0
+    ],
+    [
+     781.5,
+     311.0
+    ],
+    [
+     785.0,
+     307.5
+    ],
+    [
+     824.0,
+     319.5
+    ],
+    [
+     837.0,
+     322.5
+    ],
+    [
+     841.0,
+     320.5
+    ],
+    [
+     858.0,
+     328.5
+    ],
+    [
+     861.0,
+     336.5
+    ],
+    [
+     882.0,
+     322.5
+    ],
+    [
+     908.0,
+     329.5
+    ],
+    [
+     918.5,
+     343.0
+    ],
+    [
+     917.0,
+     361.5
+    ],
+    [
+     928.5,
+     343.0
+    ],
+    [
+     941.0,
+     334.5
+    ],
+    [
+     976.0,
+     344.5
+    ],
+    [
+     982.0,
+     364.5
+    ],
+    [
+     1003.0,
+     349.5
+    ],
+    [
+     1016.0,
+     351.5
+    ],
+    [
+     1039.5,
+     362.0
+    ],
+    [
+     1040.0,
+     384.5
+    ],
+    [
+     1068.0,
+     371.5
+    ],
+    [
+     1099.0,
+     381.5
+    ],
+    [
+     1102.5,
+     386.0
+    ],
+    [
+     1100.0,
+     414.5
+    ],
+    [
+     1120.0,
+     405.5
+    ],
+    [
+     1133.0,
+     403.5
+    ],
+    [
+     1163.0,
+     413.5
+    ],
+    [
+     1167.5,
+     420.0
+    ],
+    [
+     1165.5,
+     436.0
+    ],
+    [
+     1168.0,
+     438.5
+    ],
+    [
+     1177.0,
+     432.5
+    ],
+    [
+     1198.0,
+     428.5
+    ],
+    [
+     1232.0,
+     440.5
+    ],
+    [
+     1232.5,
+     462.0
+    ],
+    [
+     1220.5,
+     497.0
+    ],
+    [
+     1220.5,
+     514.0
+    ],
+    [
+     1210.5,
+     548.0
+    ],
+    [
+     1210.5,
+     594.0
+    ],
+    [
+     1214.5,
+     599.0
+    ],
+    [
+     1216.5,
+     611.0
+    ],
+    [
+     1206.5,
+     619.0
+    ],
+    [
+     1198.5,
+     663.0
+    ],
+    [
+     1179.5,
+     676.0
+    ]
+   ],
+   "hold": true
+  }
+ },
+ "legends": {
+  "ESC": {
+   "main": "ESC",
+   "style": "small"
+  },
+  "TAB": {
+   "main": "TAB",
+   "style": "small"
+  },
+  "LSFT": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "CTRL": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "N1": {
+   "main": "1",
+   "style": "stack",
+   "shift": "!"
+  },
+  "N2": {
+   "main": "2",
+   "style": "stack",
+   "shift": "@"
+  },
+  "N3": {
+   "main": "3",
+   "style": "stack",
+   "shift": "#"
+  },
+  "N4": {
+   "main": "4",
+   "style": "stack",
+   "shift": "$"
+  },
+  "N5": {
+   "main": "5",
+   "style": "stack",
+   "shift": "%"
+  },
+  "N6": {
+   "main": "6",
+   "style": "stack",
+   "shift": "^"
+  },
+  "N7": {
+   "main": "7",
+   "style": "stack",
+   "shift": "&"
+  },
+  "N8": {
+   "main": "8",
+   "style": "stack",
+   "shift": "*"
+  },
+  "N9": {
+   "main": "9",
+   "style": "stack",
+   "shift": "("
+  },
+  "N0": {
+   "main": "0",
+   "style": "stack",
+   "shift": ")"
+  },
+  "LBRC": {
+   "main": "[",
+   "style": "stack",
+   "shift": "{"
+  },
+  "RBRC": {
+   "main": "]",
+   "style": "stack",
+   "shift": "}"
+  },
+  "COMM": {
+   "main": ",",
+   "style": "stack",
+   "shift": "<"
+  },
+  "DOT": {
+   "main": ".",
+   "style": "stack",
+   "shift": ">"
+  },
+  "SLSH": {
+   "main": "/",
+   "style": "stack",
+   "shift": "?"
+  },
+  "SCLN": {
+   "main": ";",
+   "style": "stack",
+   "shift": ":"
+  },
+  "QUOT": {
+   "main": "'",
+   "style": "stack",
+   "shift": "\""
+  },
+  "BSLS": {
+   "main": "\\",
+   "style": "stack",
+   "shift": "|"
+  },
+  "BSPC": {
+   "main": "⌫",
+   "style": "center"
+  },
+  "RSFT": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "RENT": {
+   "main": "↑",
+   "style": "center"
+  },
+  "LALT": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "RALT": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "LWIN": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "RWIN": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "LWR": {
+   "main": "LWR",
+   "style": "small"
+  },
+  "RSE": {
+   "main": "RSE",
+   "style": "small"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "describe": {
+  "name": "Lily58 Pro, split 6x4+5, OLEDs, cream and grey sculpted caps",
+  "form": {
+   "size": "other",
+   "arrangement": "column-stagger",
+   "split": "split",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "none",
+   "functionRow": "none",
+   "numpad": "none",
+   "navCluster": "none"
+  },
+  "keycaps": {
+   "profile": "sa",
+   "sculpt": "sculpted",
+   "dish": "spherical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "pcb",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "halves",
+   "sideProfile": "flat",
+   "heightMm": {
+    "front": 11.0,
+    "back": 11.0
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "cues",
+    "build": "mx-plate-pcb",
+    "note": "MX-style switch housings seen under the caps at the front; the Lily58 Pro build guide (github.com/kata0510/Lily58, Pro/Doc/buildguide_en.md) lists a top plate with switch holes and switch sockets on the PCB. Plate, PCB and stabilizers drawn are the MX build's typical ones (assumed); the plate is drawn in the case's black. No stabilizers: the Lily58 has no key 2 u or more; the two 1 x 1.5 u thumb caps sit on their switch alone."
+   },
+   "plate": {
+    "colour": "#1c1c20"
+   },
+   "stabilizers": {
+    "type": "none"
+   }
+  },
+  "features": {
+   "screens": [
+    {
+     "body": "left",
+     "kind": "oled",
+     "x": 6.35,
+     "y": 0.75,
+     "w": 0.6,
+     "h": 1.6,
+     "place": "under-cover",
+     "colourDisplay": false,
+     "touch": false
+    },
+    {
+     "body": "right",
+     "kind": "oled",
+     "x": 9.45,
+     "y": 1.1,
+     "w": 0.6,
+     "h": 1.6,
+     "place": "under-cover",
+     "colourDisplay": false,
+     "touch": false
+    }
+   ]
+  },
+  "frontHeightMm": 11.0,
+  "backHeightMm": 11.0,
+  "cornerRadiusMm": 2.0,
+  "keySinkMm": -7.4,
+  "fitHeights": false,
+  "colours": {
+   "case": "#1c1c20",
+   "cap": "#e6e1d4",
+   "legend": "#2a2a2c",
+   "accents": {},
+   "keys": {
+    "ESC": "#d8432e",
+    "TAB": "#bdbab1",
+    "LSFT": "#bdbab1",
+    "CTRL": "#bdbab1",
+    "LALT": "#bdbab1",
+    "LWIN": "#bdbab1",
+    "LWR": "#bdbab1",
+    "LBRC": "#bdbab1",
+    "RBRC": "#bdbab1",
+    "RSE": "#bdbab1",
+    "RWIN": "#bdbab1",
+    "RALT": "#bdbab1",
+    "BSPC": "#bdbab1",
+    "BSLS": "#bdbab1",
+    "QUOT": "#bdbab1",
+    "RSFT": "#bdbab1",
+    "RENT": "#d8432e"
+   }
+  },
+  "provenance": {
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "ref": "catalog/boards.json lily58",
+    "note": "The switch plate's height above the mat: catalog/boards.json lily58 (variant Lily58 Pro / Lite Rev2) has no dimensions (THIN). Assumed from the Pro's sandwich (clear bottom plate, sockets under a 1.6 mm PCB, the MX plate about 5 mm above it, as the build guide's top-plate spacers set it): about 11 mm, the same as the Corne reference; the photo's front edge (plate to the bright bottom-plate edge, about 15 to 20 px) agrees roughly. Flat: no tenting or feet seen."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "MX switches in a plate that is the case's top, caps floating over it: housing 6.6 mm above the plate + 0.8 mm seat."
+   },
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Tall sculpted caps with round (spherical) dishes, MDA- or KAT-like; which profile is not certain from the photo (answers: profile null). Drawn with the profile table's SA, the nearest spherical sculpted profile it can draw (KAT and MDA have no sourced shape), rows R1 numbers, R2, R3 home (the inner bracket keys), R4 bottom and thumbs; SA stands somewhat taller than MDA or KAT."
+   },
+   "/keys": {
+    "source": "seen",
+    "by": "claude",
+    "note": "58 keys counted in the photo, 29 a half: six columns of four, the inner bracket key and four thumb keys (the innermost a 1 x 1.5 u cap). Placed at QMK's lily58 LAYOUT (description/layouts/products.json catalog:lily58, pitch 19.05 mm) and checked against the photo: a homography from 24 key-top centres of each half (marked on the legends, which sit near the middle of these caps' tops) to that grid leaves about 2.8 px rms on each half; the inner and thumb keys sit within about 0.1 u (the thumbs' caps stand at another height, off the fitted plane). Each half is held at its 24 anchors (hold: true). The two 1 x 1.5 u thumb caps are drawn 0.15 u further back than QMK's places (and the right one 0.05 u outward), where the render through the fitted camera put their tops a little in front of the photo's. The left outer column reads ESC, TAB, a Shift arrow and CTRL, top to bottom, as printed (not QMK's default keymap)."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Legends read key by key on zoomed crops: letters, shifted pairs stacked on the numbers and punctuation, ESC, TAB, CTRL, ALT, LWR, RSE in small capitals, the Windows logo (drawn as ⊞), outline Shift arrows, a Backspace arrow (⌫); the right big thumb key's red cap carries an up arrow with a hooked tail (drawn as ↑); the left big thumb key is blank. Nothing printed on the PCB or covers is drawn (a private photo: nothing printed is taken from it)."
+   },
+   "/case/outline": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Each half's case top as a polygon (layout.json bodies.<id>.outlinePx) from the checked gold mask's outline (simplified to 2 px), with the front walls taken off: the mask eroded along the image direction of the case's 11 mm height at the fitted camera, taken per pixel. The caps hide the case's back edge in places, so there the outline follows the caps. At each half's inner front corner, round the big thumb key, two outline points are moved out by up to 10 px (inside the mask's clear bottom plate) so the plate holds that key's switch. The controller's clear cover on 10 mm spacers, the OLED, the reset switch, the TRRS and USB jacks and the cables are not drawn; the case is the plate's black (the clear bottom plates are not drawn apart)."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "by": "claude",
+    "note": "Key pitch 19.05 mm (QMK's lily58 layout, products.json catalog:lily58 pitchMm 19.05), no other scale: catalog/boards.json lily58 has no dimensions. check.json's footprint is both halves as they lie on the mat, not one half."
+   },
+   "/features/screens": {
+    "source": "seen",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "A 128 x 32 OLED (the Lily58 Pro's) over the Pro Micro at each half's inner top, under a clear cover, long side front to back; its place and size in u read by eye through each half's key plane (the OLED stands about 10 mm above the plate, so this is approximate). The builder does not draw screens: passed into the description only."
+   }
+  }
+ }
+}

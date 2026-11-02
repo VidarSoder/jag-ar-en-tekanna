@@ -1,0 +1,740 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01: a Meletrix Zoom98 in a light blue (sky blue) aluminium case, from straight above on grey concrete (a retailer's photo). 98 % ANSI, 103 keys and the screen module. The F-row 1.25 u above the number row: Esc, F1-F4, F5-F8, F9-F12 and F13 with a quarter unit between groups, then the screen module (a black LCD about 2 u by 1 u over the navigation pair, showing a sun and 0°C), then Scroll, Print, Pause, End over the numpad. The alphas as a 60 % with a 2 u Backspace, a 2.75 u right Shift and a 1.25 u bottom row (Ctrl, Win, Alt, 6.25 u space bar, Alt, Fn, Ctrl), ending at 13.75 u; the arrows tucked in below the right Shift: Up under the navigation pair (Insert, PgUp / Delete, PgDn), Left one unit left of it. Between the navigation pair and the Up arrow the round Zoom logo badge with a light in its middle. The numpad 0.25 u right of the navigation pair: Num ÷ × −, 7 8 9 and a 2 u +, 4 5 6, 1 2 3 and a 2 u Enter, a 2 u 0 and the point. A GMK-style two-colour set: cream alphas, F1-F4, F9-F12, number row, punctuation, numpad digits and space bar; light blue Esc, F5-F8, F13, the top-right four, the modifiers, the navigation keys, the numpad's operators and Enter, and the arrows; dark navy legends throughout (letters large at the upper left, drawn centred; shifted signs above the unshifted, stack; modifier names at the left, small).",
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "fnav": [
+   17.5,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   14.25,
+   0
+  ],
+  "numpad": [
+   17.5,
+   0
+  ]
+ },
+ "guess": [
+  76,
+  10,
+  15
+ ],
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1 | _:0.25 | F1:1 | F2:1 | F3:1 | F4:1 | _:0.25 | F5:1 | F6:1 | F7:1 | F8:1 | _:0.25 | F9:1 | F10:1 | F11:1 | F12:1 | _:0.25 | F13:1"
+  ],
+  [
+   "fnav",
+   0,
+   "Scroll:1 | Print:1 | Pause:1 | End:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Fn:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "nav",
+   1.25,
+   "Insert:1 | PgUp:1"
+  ],
+  [
+   "nav",
+   2.25,
+   "Delete:1 | PgDn:1"
+  ],
+  [
+   "arrows",
+   4.25,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "numpad",
+   1.25,
+   "Num:1 | P/:1 | P*:1 | P-:1"
+  ],
+  [
+   "numpad",
+   2.25,
+   "P7:1 | P8:1 | P9:1 | P+:1x2"
+  ],
+  [
+   "numpad",
+   3.25,
+   "P4:1 | P5:1 | P6:1"
+  ],
+  [
+   "numpad",
+   4.25,
+   "P1:1 | P2:1 | P3:1 | PEnter:1x2"
+  ],
+  [
+   "numpad",
+   5.25,
+   "P0:2 | P.:1"
+  ]
+ ],
+ "legends": {
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Esc": {
+   "main": "Esc",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "F13": {
+   "main": "F13",
+   "style": "small"
+  },
+  "Scroll": {
+   "main": "Scroll",
+   "style": "small"
+  },
+  "Print": {
+   "main": "Print",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "Pause",
+   "style": "small"
+  },
+  "End": {
+   "main": "End",
+   "style": "small"
+  },
+  "Backspace": {
+   "main": "← Backspace",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "Insert",
+   "style": "small"
+  },
+  "PgUp": {
+   "main": "PgUp",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "Delete",
+   "style": "small"
+  },
+  "PgDn": {
+   "main": "PgDn",
+   "style": "small"
+  },
+  "Num": {
+   "main": "Num",
+   "style": "small"
+  },
+  "P/": {
+   "main": "÷",
+   "style": "center"
+  },
+  "P*": {
+   "main": "×",
+   "style": "center"
+  },
+  "P-": {
+   "main": "−",
+   "style": "center"
+  },
+  "P+": {
+   "main": "+",
+   "style": "center"
+  },
+  "PEnter": {
+   "main": "Enter\n↵",
+   "style": "small"
+  },
+  "P0": {
+   "main": "0",
+   "style": "center"
+  },
+  "P1": {
+   "main": "1",
+   "style": "center"
+  },
+  "P2": {
+   "main": "2",
+   "style": "center"
+  },
+  "P3": {
+   "main": "3",
+   "style": "center"
+  },
+  "P4": {
+   "main": "4",
+   "style": "center"
+  },
+  "P5": {
+   "main": "5",
+   "style": "center"
+  },
+  "P6": {
+   "main": "6",
+   "style": "center"
+  },
+  "P7": {
+   "main": "7",
+   "style": "center"
+  },
+  "P8": {
+   "main": "8",
+   "style": "center"
+  },
+  "P9": {
+   "main": "9",
+   "style": "center"
+  },
+  "P.": {
+   "main": ".",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "Tab",
+   "extra": [
+    "⇤",
+    "⇥"
+   ],
+   "style": "tab"
+  },
+  "Caps Lock": {
+   "main": "Caps Lock",
+   "style": "left-small"
+  },
+  "Enter": {
+   "main": "↵ Enter",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "⇧ Shift",
+   "style": "left-small"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "left"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Win": {
+   "main": "Win",
+   "style": "left-small"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "left-small"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#1d2b5c",
+ "corners": [
+  [
+   131,
+   426
+  ],
+  [
+   1817,
+   429
+  ],
+  [
+   1815,
+   1000
+  ],
+  [
+   133,
+   999
+  ]
+ ],
+ "perspective": true,
+ "describe": {
+  "name": "Meletrix Zoom98, sky blue, cream and blue GMK-style caps, screen module",
+  "colours": {
+   "case": "#a9c0d8",
+   "cap": "#ecebe3",
+   "legend": "#1d2b5c",
+   "keys": {
+    "Esc": "#a2b6cf",
+    "F5": "#a2b6cf",
+    "F6": "#a2b6cf",
+    "F7": "#a2b6cf",
+    "F8": "#a2b6cf",
+    "F13": "#a2b6cf",
+    "Scroll": "#a2b6cf",
+    "Print": "#a2b6cf",
+    "Pause": "#a2b6cf",
+    "End": "#a2b6cf",
+    "Backspace": "#a2b6cf",
+    "Insert": "#a2b6cf",
+    "PgUp": "#a2b6cf",
+    "Delete": "#a2b6cf",
+    "PgDn": "#a2b6cf",
+    "Num": "#a2b6cf",
+    "P/": "#a2b6cf",
+    "P*": "#a2b6cf",
+    "P-": "#a2b6cf",
+    "P+": "#a2b6cf",
+    "PEnter": "#a2b6cf",
+    "Tab": "#a2b6cf",
+    "Caps Lock": "#a2b6cf",
+    "Enter": "#a2b6cf",
+    "Shift": "#a2b6cf",
+    "Right Shift": "#a2b6cf",
+    "Ctrl": "#a2b6cf",
+    "Win": "#a2b6cf",
+    "Alt": "#a2b6cf",
+    "Right Alt": "#a2b6cf",
+    "Fn": "#a2b6cf",
+    "Right Ctrl": "#a2b6cf",
+    "Up": "#a2b6cf",
+    "Left": "#a2b6cf",
+    "Down": "#a2b6cf",
+    "Right": "#a2b6cf"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json meletrix-zoom98: a gasket-mounted kit for MX-style switches on a PC plate over a hot-swap PCB (the switches are not seen; the gasket is not drawn)."
+   }
+  },
+  "features": {
+   "screens": [
+    {
+     "kind": "lcd",
+     "x": 15.25,
+     "y": -0.03,
+     "w": 2.04,
+     "h": 1.05,
+     "place": "inset",
+     "colourDisplay": true,
+     "touch": false
+    }
+   ],
+   "lighting": {
+    "type": "rgb",
+    "litInPhoto": true,
+    "extras": [
+     "indicators"
+    ]
+   }
+  },
+  "frontHeightMm": 22.0,
+  "backHeightMm": 41.7,
+  "cornerRadiusMm": 6.0,
+  "keySinkMm": 1.0,
+  "cornersInCamera": true,
+  "form": {
+   "size": "96",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "high"
+  },
+  "layout": {
+   "standard": "ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "other",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 6.0
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "A GMK-style two-colour set (the kit is sold without caps): Cherry profile is the set's style; from straight above the rows' heights cannot be seen."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "catalog/boards.json meletrix-zoom98: 22 mm at the front (the case without caps, as the Zoom series states it) and a 7.7 degree typing angle; the back is the front plus the case's depth times tan 7.7 degrees (taken as the case top's slope). Not visible from above."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "catalog/boards.json meletrix-zoom98 gives no width or depth: the case's corners read on the photo round the fitted key grid at 19.05 mm per u, the corners in the camera fit."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "A high aluminium rim round the plate; the caps' skirts about level with it."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI signs."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.85,
+    "by": "claude",
+    "note": "Dark navy legends on both colours; letters printed at the upper left (drawn centred); the right Shift carries only ⇧. Logos and printed text on the case are left out (a private photo: no decals from it)."
+   },
+   "/features/screens": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "The Zoom98's module zone holds the LCD screen module (catalog/boards.json meletrix-zoom98: the screen by default), lit with a weather picture. The builder draws no screens, and a keyless body (bodies[]) is drawn in the case's colour, so the module cannot be drawn as the dark block it is: the module zone is left as plain case top (its place and size here, read by eye: 2.04 by 1.05 u, its top left at 15.25, -0.03 u)."
+   },
+   "/features/lighting": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The round Zoom logo badge between the navigation pair and the Up arrow, with a light in its middle (drawn as nothing: the builder has no lights, and logos are left out for a private photo); the numpad's right edge glows (per-key RGB and side light bars, catalog/boards.json)."
+   }
+  }
+ }
+}

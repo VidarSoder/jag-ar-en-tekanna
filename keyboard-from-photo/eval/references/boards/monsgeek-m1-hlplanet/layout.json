@@ -1,0 +1,364 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01: a MonsGeek M1 V5 TMR (the source, hlplanet.com's 'Monsgeek M1 V5 TMR Review', names this version), compact 75 % ANSI, 82 keys counted and a black knob, seen from nearly straight above (a little from the front) on light wood. Esc and F1-F12 in groups of four, then Del, 0.25 u apart; the knob above the right column; a 2 u Backspace, 1.5 u Tab and backslash, 1.75 u Caps, 2.25 u Enter, 2.25 u and 1.75 u Shifts; bottom row 1.25/1.25/1.25, a 6.25 u space bar and three 1 u keys; the right column (four keys) 0.25 u right of the main block and the arrows in a pocket 0.25 u below the rows, Right under the column and Up over Down. Black aluminium case with a rim round the keys. The caps are one gradient set, light grey at the top right to near black at the bottom left, each cap its own shade as sampled; blank tops (the legends are side-printed and not readable here). Esc, the column and the arrows are held at the 0.25 u steps read by eye (fitAxes): the seam search drifted them by 0.1-0.15 u on the dark caps. A private gold photo: no decals, logos or printed text from the photo.",
+ "corners": [
+  [
+   350,
+   434
+  ],
+  [
+   1733,
+   423
+  ],
+  [
+   1779,
+   1005
+  ],
+  [
+   329,
+   1007
+  ]
+ ],
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   1.25,
+   0
+  ],
+  "f5": [
+   5.5,
+   0
+  ],
+  "f9": [
+   9.75,
+   0
+  ],
+  "del": [
+   14,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "col": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   13.25,
+   0
+  ]
+ },
+ "guess": [
+  80,
+  40,
+  30
+ ],
+ "perspective": true,
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "del",
+   0,
+   "Delete:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1 | Fn:1 | Right Ctrl:1"
+  ],
+  [
+   "col",
+   1.25,
+   "Home:1"
+  ],
+  [
+   "col",
+   2.25,
+   "Page Up:1"
+  ],
+  [
+   "col",
+   3.25,
+   "Page Down:1"
+  ],
+  [
+   "col",
+   4.25,
+   "End:1"
+  ],
+  [
+   "arrows",
+   4.5,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.5,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "worn": {},
+ "legends": {},
+ "describe": {
+  "name": "MonsGeek M1 V5 TMR, 75 % ANSI, black aluminium case, grey-to-black gradient caps with side-printed legends, black knob",
+  "colours": {
+   "case": "#1e1f20",
+   "cap": "#666866",
+   "legend": "#666866",
+   "keys": {
+    "Esc": "#8a8c89",
+    "F1": "#8f928f",
+    "F2": "#959895",
+    "F3": "#9a9c9b",
+    "F4": "#9b9e9b",
+    "F5": "#9ea19e",
+    "F6": "#a1a4a2",
+    "F7": "#a4a6a4",
+    "F8": "#a8aaa7",
+    "F9": "#b2b5b2",
+    "F10": "#b1b4b1",
+    "F11": "#b0b3b2",
+    "F12": "#b3b7b5",
+    "Delete": "#babebd",
+    "`": "#707370",
+    "1": "#767876",
+    "2": "#7d7f7c",
+    "3": "#80837f",
+    "4": "#848684",
+    "5": "#878987",
+    "6": "#8d8f8c",
+    "7": "#929592",
+    "8": "#909390",
+    "9": "#939694",
+    "0": "#9a9f9b",
+    "-": "#9da09d",
+    "=": "#9ea09e",
+    "Backspace": "#a5a8a5",
+    "Tab": "#444644",
+    "Q": "#494b49",
+    "W": "#505250",
+    "E": "#525553",
+    "R": "#585a58",
+    "T": "#5c5e5c",
+    "Y": "#666866",
+    "U": "#686b69",
+    "I": "#6a6c6a",
+    "O": "#707371",
+    "P": "#767876",
+    "[": "#6e706e",
+    "]": "#767876",
+    "\\": "#828583",
+    "Caps Lock": "#353735",
+    "A": "#3d3e3d",
+    "S": "#3f403e",
+    "D": "#434442",
+    "F": "#454644",
+    "G": "#4e4f4c",
+    "H": "#50514f",
+    "J": "#515452",
+    "K": "#585957",
+    "L": "#60625f",
+    ";": "#656563",
+    "'": "#5d5f5d",
+    "Enter": "#727372",
+    "Shift": "#2b2c2b",
+    "Z": "#2f302f",
+    "X": "#323332",
+    "C": "#333432",
+    "V": "#373837",
+    "B": "#3f3f3e",
+    "N": "#424240",
+    "M": "#454544",
+    ",": "#474845",
+    ".": "#4e4e4d",
+    "/": "#585857",
+    "Right Shift": "#585755",
+    "Ctrl": "#141615",
+    "Win": "#181918",
+    "Alt": "#232323",
+    "Space": "#2d2d2c",
+    "Right Alt": "#40403f",
+    "Fn": "#424341",
+    "Right Ctrl": "#494948",
+    "Home": "#a6a8a6",
+    "Page Up": "#868887",
+    "Page Down": "#7f807f",
+    "End": "#676767",
+    "Up": "#535452",
+    "Left": "#3f3f3e",
+    "Down": "#4a4a4a",
+    "Right": "#4a4a49"
+   }
+  },
+  "internals": {
+   "mechanism": "unknown",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "The M1 V5 TMR takes magnetic (TMR) switches with MX-style stems in hot-swap sockets on a plate over a PCB (the source review; not in catalog/boards.json); the MX build is the nearest the builder draws (its contacts are not the magnets and sensors)."
+   }
+  },
+  "switches": {
+   "family": "hall-effect",
+   "analog": true
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "knob",
+     "x": 15.75,
+     "y": 0.5,
+     "diameterMm": 18.5,
+     "label": "black rotary knob (encoder) in the right column's F-row place, above the column",
+     "colour": "#1e1f20"
+    }
+   ]
+  },
+  "frontHeightMm": 20.0,
+  "backHeightMm": 29.0,
+  "fitHeights": false,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": 0.0,
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:monsgeek-m1",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "unknown",
+   "sculpt": "sculpted",
+   "material": "unknown",
+   "legends": {
+    "method": "unknown",
+    "placement": "front"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "anodised",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0
+  },
+  "provenance": {
+   "/form/size": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "82 keys counted in the photo: a 75 % board with a knob; the source review names the MonsGeek M1 V5 TMR."
+   },
+   "/layout/ref": {
+    "source": "inferred",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "catalog:monsgeek-m1 (the original wired M1) is the nearest layout the vocabulary has; the M1 V5 TMR seen here has the same 82-key arrangement as far as the photo shows. The right column's names (Home, PgUp, PgDn, End) and Del are assumed from the M1's stock layout: the legends cannot be read here."
+   },
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Tall sculpted caps, Cherry- or OEM-like; which one cannot be told from straight above. The builder draws its OEM-like rows, an approximation."
+   },
+   "/keycaps/legends/placement": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Blank tops; the source review says the stock caps are side-printed. The front-face legends are not readable in this photo and the builder draws only tops, so the model's caps are blank. Their language is left out (unknown); the shapes are ANSI (wide Enter, 1.5 u backslash, 2.25 u left Shift)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "One gradient set, light grey at the top right to near black at the bottom left; each cap's colour sampled from its top in the photo and taken half-way to neutral grey (the photo's light is a little warmer-green). The desk is about 15 % brighter on the right than on the left, so a small part of the left-to-right shading is the light."
+   },
+   "/case/material": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "Black metal case with crisp edges; the source review calls it aluminium."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "No sourced heights for the M1 V5 TMR: catalog/boards.json monsgeek-m1 is the original wired M1 (333 x 146 x 32.6 mm, not said whether with caps), a different version, so not used. A near top view cannot measure heights. Assumed front 20 mm / back 29 mm without caps (an aluminium gasket 75 % board's usual range, e.g. catalog/boards.json keychron-q1 20.7 / 31.8 mm, a different board), with the caps' lower edges level with the rim (keySinkMm 0): the plate then sits about 12.6 mm above the desk at the front, room for MX-size switches, a PCB and the case floor."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "No sourced size for this version (catalog/boards.json monsgeek-m1 is the original M1): the case's top-face corners read by eye on 3x crops (answers/monsgeek-m1-hlplanet.json), straightened with the key grid at 19.05 mm pitch."
+   },
+   "/features/controls/0": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Black knob over the right column, about 18.5 mm across as seen from above; its height is not measurable from this view."
+   }
+  }
+ },
+ "fitAxes": {
+  "esc": "",
+  "col": "y",
+  "arrows": "y"
+ },
+ "legendColour": "#666866"
+}

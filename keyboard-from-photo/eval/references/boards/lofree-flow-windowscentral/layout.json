@@ -1,0 +1,587 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01: a Lofree Flow 84, white, straight from above on a red and blue background (a private gold photo: no decals, logos or printed text from it in the model). 84 low-profile keys in six rows, 16 u wide, no gaps: the F-row flush on the number row (Esc, F1-F12, PrtSc, Ins, Del, every F-key with an orange icon above its grey name: brightness down and up, the window overview, search, key light down and up, back, play/pause, forward, mute, volume down and up; a screenshot icon on PrtSc, a microphone on Ins, a lock on Del); the number row with a 2 u Backspace and Home; Tab 1.5, \\ 1.5, End; Caps 1.75 (an LED dot), Enter 2.25, Pgup; Shift 2.25, right Shift 1.75, the up arrow, Pgdn; Ctrl, Option/Win, Command/Alt at 1.25 u, a 6.25 u space bar, then ⌘/Alt, Fn (orange), Option/Ctrl at 1 u and the three arrows (outline triangles). Dual Mac/PC legends stacked on the left modifiers and the right Alt and Ctrl (the Mac name above a line, the PC name below). Letters small and centred (drawn 'small'); the number row and punctuation print the shifted sign above (drawn 'stack'); [ ] \\ ; ' , . / print both signs side by side (drawn 'stack'). White caps, dark grey legends, a white aluminium frame round the keys; the light-bar strip on the right end not drawn. Low-profile caps drawn with the approximate low-uniform shape.",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ]
+ },
+ "guess": [
+  97.5,
+  28,
+  28
+ ],
+ "profile": "low-uniform",
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | F1:1 | F2:1 | F3:1 | F4:1 | F5:1 | F6:1 | F7:1 | F8:1 | F9:1 | F10:1 | F11:1 | F12:1 | PrtSc:1 | Ins:1 | Del:1"
+  ],
+  [
+   "main",
+   1,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2 | Home:1"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5 | End:1"
+  ],
+  [
+   "main",
+   3,
+   "Caps:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25 | Pgup:1"
+  ],
+  [
+   "main",
+   4,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75 | Up:1 | Pgdn:1"
+  ],
+  [
+   "main",
+   5,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1 | Fn:1 | Right Ctrl:1 | Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "Esc",
+   "style": "small"
+  },
+  "F1": {
+   "main": "☼",
+   "extra": [
+    "F1"
+   ],
+   "style": "fkey"
+  },
+  "F2": {
+   "main": "☀",
+   "extra": [
+    "F2"
+   ],
+   "style": "fkey"
+  },
+  "F3": {
+   "main": "⧉",
+   "extra": [
+    "F3"
+   ],
+   "style": "fkey"
+  },
+  "F4": {
+   "main": "⌕",
+   "extra": [
+    "F4"
+   ],
+   "style": "fkey"
+  },
+  "F5": {
+   "main": "◡",
+   "extra": [
+    "F5"
+   ],
+   "style": "fkey"
+  },
+  "F6": {
+   "main": "◡",
+   "extra": [
+    "F6"
+   ],
+   "style": "fkey"
+  },
+  "F7": {
+   "main": "◁",
+   "extra": [
+    "F7"
+   ],
+   "style": "fkey"
+  },
+  "F8": {
+   "main": "⏸",
+   "extra": [
+    "F8"
+   ],
+   "style": "fkey"
+  },
+  "F9": {
+   "main": "▷",
+   "extra": [
+    "F9"
+   ],
+   "style": "fkey"
+  },
+  "F10": {
+   "main": "🔇",
+   "extra": [
+    "F10"
+   ],
+   "style": "fkey"
+  },
+  "F11": {
+   "main": "🔉",
+   "extra": [
+    "F11"
+   ],
+   "style": "fkey"
+  },
+  "F12": {
+   "main": "🔊",
+   "extra": [
+    "F12"
+   ],
+   "style": "fkey"
+  },
+  "PrtSc": {
+   "main": "⎙",
+   "extra": [
+    "PrtSc"
+   ],
+   "style": "fkey"
+  },
+  "Ins": {
+   "main": "🎙",
+   "extra": [
+    "Ins"
+   ],
+   "style": "fkey"
+  },
+  "Del": {
+   "main": "🔒",
+   "extra": [
+    "Del"
+   ],
+   "style": "fkey"
+  },
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "small"
+  },
+  "W": {
+   "main": "W",
+   "style": "small"
+  },
+  "E": {
+   "main": "E",
+   "style": "small"
+  },
+  "R": {
+   "main": "R",
+   "style": "small"
+  },
+  "T": {
+   "main": "T",
+   "style": "small"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "small"
+  },
+  "U": {
+   "main": "U",
+   "style": "small"
+  },
+  "I": {
+   "main": "I",
+   "style": "small"
+  },
+  "O": {
+   "main": "O",
+   "style": "small"
+  },
+  "P": {
+   "main": "P",
+   "style": "small"
+  },
+  "A": {
+   "main": "A",
+   "style": "small"
+  },
+  "S": {
+   "main": "S",
+   "style": "small"
+  },
+  "D": {
+   "main": "D",
+   "style": "small"
+  },
+  "F": {
+   "main": "F",
+   "style": "small"
+  },
+  "G": {
+   "main": "G",
+   "style": "small"
+  },
+  "H": {
+   "main": "H",
+   "style": "small"
+  },
+  "J": {
+   "main": "J",
+   "style": "small"
+  },
+  "K": {
+   "main": "K",
+   "style": "small"
+  },
+  "L": {
+   "main": "L",
+   "style": "small"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "small"
+  },
+  "X": {
+   "main": "X",
+   "style": "small"
+  },
+  "C": {
+   "main": "C",
+   "style": "small"
+  },
+  "V": {
+   "main": "V",
+   "style": "small"
+  },
+  "B": {
+   "main": "B",
+   "style": "small"
+  },
+  "N": {
+   "main": "N",
+   "style": "small"
+  },
+  "M": {
+   "main": "M",
+   "style": "small"
+  },
+  "Backspace": {
+   "main": "Backspace",
+   "style": "small"
+  },
+  "Home": {
+   "main": "Home",
+   "style": "small"
+  },
+  "End": {
+   "main": "End",
+   "style": "small"
+  },
+  "Pgup": {
+   "main": "Pgup",
+   "style": "small"
+  },
+  "Pgdn": {
+   "main": "Pgdn",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "Enter",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "Tab",
+   "style": "left-small"
+  },
+  "Caps": {
+   "main": "Caps",
+   "style": "left-small"
+  },
+  "Shift": {
+   "main": "Shift",
+   "style": "left-small"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Right Shift": {
+   "main": "Shift",
+   "style": "small"
+  },
+  "Win": {
+   "main": "Option",
+   "extra": [
+    "Win"
+   ],
+   "style": "fkey"
+  },
+  "Alt": {
+   "main": "Command",
+   "extra": [
+    "Alt"
+   ],
+   "style": "fkey"
+  },
+  "Right Alt": {
+   "main": "⌘",
+   "extra": [
+    "Alt"
+   ],
+   "style": "fkey"
+  },
+  "Right Ctrl": {
+   "main": "Option",
+   "extra": [
+    "Ctrl"
+   ],
+   "style": "fkey"
+  },
+  "Up": {
+   "main": "△",
+   "style": "center"
+  },
+  "Down": {
+   "main": "▽",
+   "style": "center"
+  },
+  "Left": {
+   "main": "◁",
+   "style": "center"
+  },
+  "Right": {
+   "main": "▷",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#3a3a3c",
+ "legendColours": {
+  "Fn": "#e8643c"
+ },
+ "describe": {
+  "name": "Lofree Flow 84, white",
+  "colours": {
+   "case": "#d8d8da",
+   "cap": "#eeeeec",
+   "legend": "#3a3a3c"
+  },
+  "internals": {
+   "mechanism": "unknown",
+   "resolution": {
+    "step": "catalogue",
+    "build": "choc-v1-plate-pcb",
+    "note": "catalog/boards.json lofree-flow: Kailh full-POM low-profile switches (Ghost, linear, on the white board); mechanisms.json has no entry for them, so the low-profile plate-and-PCB build is drawn (it fits under the 10 to 20 mm case; the MX build would stand below it)."
+   }
+  },
+  "frontHeightMm": 11.0,
+  "backHeightMm": 19.5,
+  "cornerRadiusMm": 8.0,
+  "keySinkMm": 2.0,
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "low-profile"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:lofree-flow84",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "flush",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "low-profile",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "both",
+    "method": "dye-sublimation",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 8.0
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "catalog/boards.json lofree-flow: low-profile PBT caps; seen as low, nearly flat caps from above. Drawn with the approximate low-uniform shape (no sourced cap geometry)."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "catalog/boards.json lofree-flow: PBT, dye-sub legends."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI signs; dual Mac/PC modifier names."
+   },
+   "/keycaps/legends/os": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Option/Win, Command/Alt, ⌘/Alt and Option/Ctrl printed on the modifiers: both systems."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Every legend read on zoomed crops; the letters are printed small and centred (drawn 'small'). The F-row's orange icons are recorded as the nearest Unicode signs (F3's window overview as ⧉, F4's magnifier as ⌕, the key light's icons on F5 and F6 both as ◡, PrtSc's screenshot icon as ⎙); a sign the builder's fonts lack is left out. Each key has one legend colour: the F-keys are drawn in the grey of their names (the icons are orange), Fn in orange (layout.json legendColours); the small orange icon beside Ctrl on the right Option/Ctrl key is not recorded. The side-by-side pairs ([{ ]} \\| ;: '\" ,< .> /?) are drawn stacked. Logos and printed text on the case are left out (a private photo: nothing printed from it)."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The outline's corners (the answers', on the gold mask) round the fitted key grid at 19.05 mm: 314.7 x 125.1 mm, within 1.3 x 0.9 mm of catalog/boards.json lofree-flow (316 x 126 mm, Lofree's page). The key grid is not centred in the case (the right border holds the side light bar), so the sourced size is not centred on it (caseCentred) but checked against.",
+    "ref": "catalog/boards.json lofree-flow"
+   },
+   "/case/heightMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "catalog/boards.json lofree-flow: 24.5 mm overall and a 3.9 degree typing angle. The back is that less the caps' rise above the frame (the 7 mm low cap less a 2 mm sink: 5 mm), 19.5 mm; the front 126 mm x tan 3.9 degrees = 8.6 mm lower, 11 mm. Not visible from straight above."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The low caps stand in an opening of the frame with their skirts a little below its rim (seen from above: the frame's inner edge hides the caps' bottoms)."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "catalog/boards.json lofree-flow: Kailh full-POM low-profile switches, gasket mount; drawn with the low-profile plate-and-PCB build (no Kailh-Lofree entry in mechanisms.json)."
+   },
+   "/case": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "catalog/boards.json lofree-flow: aluminium alloy frame. The side light bar on the right end, the logo and the case's printing are not drawn."
+   }
+  },
+  "cornersInCamera": true
+ }
+}

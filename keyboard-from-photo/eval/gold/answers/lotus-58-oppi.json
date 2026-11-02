@@ -1,0 +1,28 @@
+{
+  "id": "lotus-58-oppi",
+  "corners": [
+    [0.089, 0.3057],
+    [0.5493, 0.2746],
+    [0.4891, 0.747],
+    [0.0813, 0.6452]
+  ],
+  "reading": {
+    "ref": "catalog:lotus58",
+    "language": null,
+    "standard": "none",
+    "size": "other",
+    "profile": "dsa",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "split",
+    "colours": {
+      "case": "#18191c",
+      "alphaCap": "#232427",
+      "alphaLegend": "#232427",
+      "modifierCap": "#232427",
+      "accentCap": "#f07896"
+    }
+  },
+  "notes": "Lotus 58 Glow (PCB silkscreen v1.11), the blog author's own build: black PCB under clear acrylic plates (an acrylic sandwich, no case), MX switches, both halves straight from above on a silver laptop lid, no cables; the left half lies as typed, the right half turned 90 degrees clockwise. No encoder and no OLED fitted (their footprints are empty), Pro Micro footprints bare. Split board: the one quad is the left half's PCB top: back-left at the outer column's back corner, back-right at the controller strip's back corner, front-right at the PCB corner under the turned thumb key, front-left at the outer column's front corner. The camera is close (about 234 mm above, read off the caps' lean), so the caps' tops stand well outward of the PCB at the edges and hide its outer corners: the corners were put where the PCB lies under the caps (the key cells plus a 0.6 mm margin, through that camera), not on the mask's outline; the back edge is stepped with the column stagger and the thumb row hangs below the front edge, so the quad is only a summary. 58 keys counted (29 a half: four rows of six, the inner key and four thumb keys, the innermost a 1 u cap turned about 30 degrees). Caps are blank, so language is null and the legend colour is the cap colour (nothing printed). Profile dsa: uniform low caps with round dishes, alike in every row (the builder's post names DSA blanks). Caps float over the plate: floating. Black caps, a mint cap on each half's outer home-row key, pink caps on the inner key and the turned thumb key (accentCap pink; mint is a second accent). Colours are the plastic's own, read with the photo's blue cast taken out.",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude)"
+}

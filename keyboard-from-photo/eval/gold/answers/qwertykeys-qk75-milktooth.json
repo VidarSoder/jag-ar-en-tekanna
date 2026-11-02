@@ -1,0 +1,40 @@
+{
+  "id": "qwertykeys-qk75-milktooth",
+  "corners": [
+    [
+      0.0898,
+      0.3138
+    ],
+    [
+      0.8164,
+      0.1471
+    ],
+    [
+      0.9697,
+      0.4714
+    ],
+    [
+      0.1982,
+      0.8503
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:75_ansi",
+    "language": null,
+    "standard": "ansi",
+    "size": "75",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#232a45",
+      "alphaCap": "#2a45b8",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#2a45b8",
+      "accentCap": "#1e2235"
+    }
+  },
+  "notes": "Qwertykeys QK75 in anodized navy (the source's listing), on dark wood, seen from the front left at about 45 degrees off vertical and turned about 12 degrees, a small photo (1024 px). 75 percent ANSI, 80 keys and a round knob: an F-row of Esc, F1-F4, F5-F8, F9-F12 in groups with about 0.25 u of case between them, then one key right of F12 and the knob at the top right; a 2 u Backspace, Tab 1.5, \\ 1.5, a stepped Caps Lock (1.75 u: a 1.25 u top and a lower step), a 2.25 u Enter, Shift 2.25 and a 1.75 u right Shift, the bottom row 1.25/1.25/1.25, a 6.25 u space bar and two 1.5 u keys; the right column (three keys) over the arrows, with case where a key would sit right of the Up arrow. ref qmk:75_ansi is the nearest in the vocab (its F-row has a key where this board has the knob, and its right column one more key, End, right of Up). An aftermarket blue set (Cherry-like, the rows sculpted, seen from the side; profile from the look, a GMK logo on the navy Esc): royal blue caps with white US legends at the upper left and pink Japanese kana (JIS kana assignment: Q た, A ち, 1 ぬ) at the lower right; picture caps instead of words on the modifiers (Dreaming in script on left Shift, a wave, a panda, a carrot carton on the bottom row, a cat's face on right Shift, Enter a blocky printed word too small to read) and five artisans (a blue creature on the key right of F12, a gold-and-black coin on the knob, a cloud and two grey cats on the right column); accentCap is the navy Esc. language null: Japanese kana beside the US legends, not one of the six. Build mx-plate-pcb from the look (tall caps over a plate in a framed aluminium case; the QK75 is an MX kit). Colours are the plastic's own: the anodized navy case reads grey-blue on its lit rim and near black on its front face. Corners: the left side, back and front edge from lines fitted to the checked mask (sides and back) and brightness profiles across the lit rim's front edge at eight columns; the right side, navy on dark wood, from the case-against-wood colour boundary beside the Up arrow (y 270-310 px) and the right end of the front edge; the back-right corner lies behind the artisans, so it is where those lines meet.",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude); corners from lines fitted to the checked mask, the rim's front edge and the case-against-wood boundary on the right"
+}

@@ -1,0 +1,649 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-02: a Mode Sonnet (Tom's Hardware's review unit, published 2023-12-02): navy aluminium top case with a copper accent bar along the back of the top face, Mode Anthracite caps (Cherry profile), straight from above on a walnut desk, the cable's plug above the back edge (not part of the board). 75 % ANSI with US legends, 80 keys. The F-row 0.25 u above the number row in groups with half a unit of case between them: Esc; F1-F4 from 1.5 u; F5-F8 from 6 u; F9-F12 from 10.5 u; Print at 15 u. The number row with a 2 u Backspace, Tab 1.5, \\ 1.5, Caps Lock 1.75, a 2.25 u Return, Shift 2.25 and a 1.75 u right Shift; a column of Del, PgUp, PgDn and End at 15 u, Up at 14 u beside End; a Tsangan-style bottom row (Control 1.5, Mode 1, Alt 1.5, a 7 u space bar, Control 1.5), half a unit of case and the arrows at 13 u. Two-tone caps: cream alphas, digits, F1-F4, F9-F12 and space bar with dark grey legends; mid grey `, Esc, F5-F8, Print, the modifiers, the nav column and the arrows with light legends. Letters at the upper left of the tops, shifted signs over the unshifted at the left, modifier names small at the left with their arrows. A private gold photo: no decals, logos or printed text from the photo.",
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   1.5,
+   0
+  ],
+  "f5": [
+   6,
+   0
+  ],
+  "f9": [
+   10.5,
+   0
+  ],
+  "fprint": [
+   15,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15,
+   0
+  ],
+  "arrows": [
+   13,
+   0
+  ]
+ },
+ "guess": [
+  74.5,
+  16,
+  53
+ ],
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fprint",
+   0,
+   "Print:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Return:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Ctrl:1.5 | Mode:1 | Alt:1.5 | Space:7 | Right Ctrl:1.5"
+  ],
+  [
+   "nav",
+   1.25,
+   "Del:1"
+  ],
+  [
+   "nav",
+   2.25,
+   "PgUp:1"
+  ],
+  [
+   "nav",
+   3.25,
+   "PgDn:1"
+  ],
+  [
+   "arrows",
+   4.25,
+   "_:1 | Up:1 | End:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "left"
+  },
+  "W": {
+   "main": "W",
+   "style": "left"
+  },
+  "E": {
+   "main": "E",
+   "style": "left"
+  },
+  "R": {
+   "main": "R",
+   "style": "left"
+  },
+  "T": {
+   "main": "T",
+   "style": "left"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "left"
+  },
+  "U": {
+   "main": "U",
+   "style": "left"
+  },
+  "I": {
+   "main": "I",
+   "style": "left"
+  },
+  "O": {
+   "main": "O",
+   "style": "left"
+  },
+  "P": {
+   "main": "P",
+   "style": "left"
+  },
+  "A": {
+   "main": "A",
+   "style": "left"
+  },
+  "S": {
+   "main": "S",
+   "style": "left"
+  },
+  "D": {
+   "main": "D",
+   "style": "left"
+  },
+  "F": {
+   "main": "F",
+   "style": "left"
+  },
+  "G": {
+   "main": "G",
+   "style": "left"
+  },
+  "H": {
+   "main": "H",
+   "style": "left"
+  },
+  "J": {
+   "main": "J",
+   "style": "left"
+  },
+  "K": {
+   "main": "K",
+   "style": "left"
+  },
+  "L": {
+   "main": "L",
+   "style": "left"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "left"
+  },
+  "X": {
+   "main": "X",
+   "style": "left"
+  },
+  "C": {
+   "main": "C",
+   "style": "left"
+  },
+  "V": {
+   "main": "V",
+   "style": "left"
+  },
+  "B": {
+   "main": "B",
+   "style": "left"
+  },
+  "N": {
+   "main": "N",
+   "style": "left"
+  },
+  "M": {
+   "main": "M",
+   "style": "left"
+  },
+  "Esc": {
+   "main": "Esc",
+   "style": "left-small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "left-small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "left-small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "left-small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "left-small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "left-small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "left-small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "left-small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "left-small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "left-small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "left-small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "left-small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "left-small"
+  },
+  "Print": {
+   "main": "Print",
+   "style": "small"
+  },
+  "Del": {
+   "main": "Del",
+   "style": "small"
+  },
+  "PgUp": {
+   "main": "PgUp",
+   "style": "small"
+  },
+  "PgDn": {
+   "main": "PgDn",
+   "style": "small"
+  },
+  "End": {
+   "main": "End",
+   "style": "small"
+  },
+  "Backspace": {
+   "main": "← Backspace",
+   "style": "left-small"
+  },
+  "Tab": {
+   "main": "⇥ Tab",
+   "style": "left-small"
+  },
+  "Caps Lock": {
+   "main": "Caps Lock",
+   "style": "left-small"
+  },
+  "Return": {
+   "main": "↵ Return",
+   "style": "left-small"
+  },
+  "Shift": {
+   "main": "⇧ Shift",
+   "style": "left-small"
+  },
+  "Right Shift": {
+   "main": "⇧ Shift",
+   "style": "left-small"
+  },
+  "Ctrl": {
+   "main": "Control",
+   "style": "left-small"
+  },
+  "Mode": {
+   "main": "Mode",
+   "style": "left-small"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Right Ctrl": {
+   "main": "Control",
+   "style": "left-small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  },
+  "Space": {
+   "main": "",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#4a4d55",
+ "legendColours": {
+  "`": "#eceae4",
+  "Esc": "#eceae4",
+  "F5": "#eceae4",
+  "F6": "#eceae4",
+  "F7": "#eceae4",
+  "F8": "#eceae4",
+  "Print": "#eceae4",
+  "Backspace": "#eceae4",
+  "Del": "#eceae4",
+  "Tab": "#eceae4",
+  "\\": "#eceae4",
+  "PgUp": "#eceae4",
+  "Caps Lock": "#eceae4",
+  "Return": "#eceae4",
+  "PgDn": "#eceae4",
+  "Shift": "#eceae4",
+  "Right Shift": "#eceae4",
+  "Up": "#eceae4",
+  "End": "#eceae4",
+  "Ctrl": "#eceae4",
+  "Mode": "#eceae4",
+  "Alt": "#eceae4",
+  "Right Ctrl": "#eceae4",
+  "Left": "#eceae4",
+  "Down": "#eceae4",
+  "Right": "#eceae4"
+ },
+ "perspective": true,
+ "describe": {
+  "name": "Mode Sonnet, navy with a copper accent bar, Mode Anthracite caps (75 % ANSI, Tsangan bottom row)",
+  "colours": {
+   "case": "#26304a",
+   "cap": "#dcdbd2",
+   "legend": "#4a4d55",
+   "keys": {
+    "`": "#9c9ea4",
+    "Esc": "#9c9ea4",
+    "F5": "#9c9ea4",
+    "F6": "#9c9ea4",
+    "F7": "#9c9ea4",
+    "F8": "#9c9ea4",
+    "Print": "#9c9ea4",
+    "Backspace": "#9c9ea4",
+    "Del": "#9c9ea4",
+    "Tab": "#9c9ea4",
+    "\\": "#9c9ea4",
+    "PgUp": "#9c9ea4",
+    "Caps Lock": "#9c9ea4",
+    "Return": "#9c9ea4",
+    "PgDn": "#9c9ea4",
+    "Shift": "#9c9ea4",
+    "Right Shift": "#9c9ea4",
+    "Up": "#9c9ea4",
+    "End": "#9c9ea4",
+    "Ctrl": "#9c9ea4",
+    "Mode": "#9c9ea4",
+    "Alt": "#9c9ea4",
+    "Right Ctrl": "#9c9ea4",
+    "Left": "#9c9ea4",
+    "Down": "#9c9ea4",
+    "Right": "#9c9ea4"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json mode-designs, variant Sonnet: an MX-style PCB kit with a choice of plates and mounting blocks; the review unit had Mode Obscura long-pole linear switches (not seen; drawn with the MX build's plate and PCB)."
+   }
+  },
+  "frontHeightMm": 19,
+  "backHeightMm": 24,
+  "cornerRadiusMm": 2.0,
+  "keySinkMm": 3.0,
+  "caseSizeMm": [
+   315,
+   143
+  ],
+  "caseCentred": "x",
+  "fitHeights": false,
+  "cornersInCamera": true,
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:mode-sonnet",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "none",
+    "method": "double-shot",
+    "placement": "top-left"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 2.0,
+   "heightMm": {
+    "front": 19,
+    "back": 24
+   }
+  },
+  "provenance": {
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.85,
+    "by": "claude",
+    "ref": "catalog/boards.json mode-designs",
+    "note": "The case kept at the Sonnet's sourced size, 315 x 143 mm (catalog/boards.json mode-designs, variant 'Sonnet (current, 75%)', from Mode's page; the Tom's Hardware review gives the same 143 x 315 x 19 mm for this unit), centred across the key grid; its place front to back fitted (the back border, which holds the accent bar, is much deeper than the front one)."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.8,
+    "by": "claude",
+    "ref": "catalog/boards.json mode-designs",
+    "note": "Sonnet: front 19 mm, back 24 mm, 5.5 degrees, case heights without keycaps (the entry's notes: kits); not measurable from straight above."
+   },
+   "/case/keySinkMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The rim stands about at the caps' lower edge; not measurable from straight above."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "About 5 px at about 74.5 px per 19.05 mm: nearly square corners, read on zoom crops."
+   },
+   "/keycaps/profile": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The review names Mode's Anthracite keycaps; Mode's Anthracite page gives Cherry profile. Drawn with the builder's OEM-like rows (no Cherry shape of its own)."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Double-shot legends (the review). Letters at the upper left of the tops (drawn at the left, a little lower than printed); shifted signs over the unshifted, printed at the left, drawn centred (the builder's stack); modifier names small at the left with their arrows (Tab, Shift, Backspace, Return), the nav names centred."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI signs; Control, Mode, Alt words, no OS marks."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The photo has a cool cast (the cream caps read grey-blue, about #b4c2c4); colours read by eye with the cast taken out: cream and mid-grey caps, a navy case, a copper bar."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 1.0,
+    "by": "claude",
+    "note": "A private gold photo (no open licence): no decals, logos or printed text are taken from it; the model is built without the photo. A copper accent bar runs along the back of the top face (the review: an accent bar in 11 colours and materials, copper on this unit), about 301 x 4 mm, an inlay about flush with the top. Not drawn: the builder draws keyless bodies in the case colour and a private board takes no decals, so the case top is plain navy there."
+   }
+  }
+ }
+}

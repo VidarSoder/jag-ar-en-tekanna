@@ -1,0 +1,40 @@
+{
+  "id": "keychron-q1-max-kitguru",
+  "corners": [
+    [
+      0.0965,
+      0.2748
+    ],
+    [
+      0.9034,
+      0.2816
+    ],
+    [
+      0.8985,
+      0.7245
+    ],
+    [
+      0.096,
+      0.7226
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:keychron-q1-max",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "sa",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1a1c1c",
+      "alphaCap": "#d3dadb",
+      "alphaLegend": "#3a4048",
+      "modifierCap": "#243040",
+      "accentCap": "#4fb3ad"
+    }
+  },
+  "notes": "Keychron Q1 Max (the KitGuru review's unit), 75 % ANSI with Windows legends (control, the Windows mark, alt; alt, fn, ctrl), 81 keys and the knob: the F-row in groups 0.25 u apart (Esc; F1-F4; F5-F8; F9-F12), Del, then the knob in the last place; the number row 0.25 u below; a PgUp/PgDn/Home column; the arrows 0.25 u low under a 1.75 u right Shift; the bottom row 1.25/1.25/1.25, a 6.25 u space bar and three 1 u keys. Black aluminium case with a rim round the keys (framed). Light grey alphas, digits, F1-F4, F9-F12, space bar and arrows with dark grey legends; navy modifiers, the ` key, F5-F8, Del and the nav column with white legends; teal Esc and Enter. The caps are KSA (catalog keychron-q1, round spherical tops): sa is the nearest name (the synthetic describer maps ksa to sa too). MX build from the catalog, not seen. Blue south-facing backlight shows between the caps. Straight top view on a plain white studio background; the KitGuru logo below the board is not part of it. The gold photo is the published image with its sideways stretch undone (1920 x 1536; source.json).",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude); corners from the checked mask's edges (lines fitted to the case's sides), on the top face"
+}

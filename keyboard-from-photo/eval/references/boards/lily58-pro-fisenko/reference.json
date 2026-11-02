@@ -1,0 +1,1735 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "lily58-pro-fisenko",
+  "name": "Lily58 Pro, split 6x4+5, OLEDs, cream and grey sculpted caps",
+  "form": {
+   "size": "other",
+   "arrangement": "column-stagger",
+   "split": "split",
+   "height": "standard",
+   "keyCount": 58
+  },
+  "layout": {
+   "standard": "none",
+   "functionRow": "none",
+   "numpad": "none",
+   "navCluster": "none"
+  },
+  "keys": [
+   {
+    "x": 0.0,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "ESC",
+     "layout": "small"
+    },
+    "body": "left",
+    "colour": {
+     "cap": "#d8432e"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "TAB",
+     "layout": "small"
+    },
+    "body": "left",
+    "colour": {
+     "cap": "#bdbab1"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "⇧"
+    },
+    "body": "left",
+    "colour": {
+     "cap": "#bdbab1"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "CTRL",
+     "layout": "small"
+    },
+    "body": "left",
+    "colour": {
+     "cap": "#bdbab1"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 0.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "1",
+     "shift": "!",
+     "layout": "stack"
+    },
+    "body": "left"
+   },
+   {
+    "x": 1.0,
+    "y": 1.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Q"
+    },
+    "body": "left"
+   },
+   {
+    "x": 1.0,
+    "y": 2.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "A"
+    },
+    "body": "left"
+   },
+   {
+    "x": 1.0,
+    "y": 3.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Z"
+    },
+    "body": "left"
+   },
+   {
+    "x": 2.0,
+    "y": 0.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "2",
+     "shift": "@",
+     "layout": "stack"
+    },
+    "body": "left"
+   },
+   {
+    "x": 2.0,
+    "y": 1.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "W"
+    },
+    "body": "left"
+   },
+   {
+    "x": 2.0,
+    "y": 2.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "S"
+    },
+    "body": "left"
+   },
+   {
+    "x": 2.0,
+    "y": 3.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "X"
+    },
+    "body": "left"
+   },
+   {
+    "x": 3.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "3",
+     "shift": "#",
+     "layout": "stack"
+    },
+    "body": "left"
+   },
+   {
+    "x": 3.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "E"
+    },
+    "body": "left"
+   },
+   {
+    "x": 3.0,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "D"
+    },
+    "body": "left"
+   },
+   {
+    "x": 3.0,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "C"
+    },
+    "body": "left"
+   },
+   {
+    "x": 4.0,
+    "y": 0.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "4",
+     "shift": "$",
+     "layout": "stack"
+    },
+    "body": "left"
+   },
+   {
+    "x": 4.0,
+    "y": 1.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "R"
+    },
+    "body": "left"
+   },
+   {
+    "x": 4.0,
+    "y": 2.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "F"
+    },
+    "body": "left"
+   },
+   {
+    "x": 4.0,
+    "y": 3.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "V"
+    },
+    "body": "left"
+   },
+   {
+    "x": 5.0,
+    "y": 0.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "5",
+     "shift": "%",
+     "layout": "stack"
+    },
+    "body": "left"
+   },
+   {
+    "x": 5.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "T"
+    },
+    "body": "left"
+   },
+   {
+    "x": 5.0,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "G"
+    },
+    "body": "left"
+   },
+   {
+    "x": 5.0,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "B"
+    },
+    "body": "left"
+   },
+   {
+    "x": 6.0,
+    "y": 2.75,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "[",
+     "shift": "{",
+     "layout": "stack"
+    },
+    "body": "left",
+    "colour": {
+     "cap": "#bdbab1"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 4.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "ALT",
+     "layout": "small"
+    },
+    "body": "left",
+    "colour": {
+     "cap": "#bdbab1"
+    }
+   },
+   {
+    "x": 3.5,
+    "y": 4.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "⊞"
+    },
+    "body": "left",
+    "colour": {
+     "cap": "#bdbab1"
+    }
+   },
+   {
+    "x": 4.5,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "LWR",
+     "layout": "small"
+    },
+    "body": "left",
+    "colour": {
+     "cap": "#bdbab1"
+    }
+   },
+   {
+    "x": 6.0,
+    "y": 4.1,
+    "w": 1.0,
+    "h": 1.5,
+    "profileRow": "R4",
+    "body": "left"
+   },
+   {
+    "x": 10.5,
+    "y": 0.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "6",
+     "shift": "^",
+     "layout": "stack"
+    },
+    "body": "right"
+   },
+   {
+    "x": 10.5,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Y"
+    },
+    "body": "right"
+   },
+   {
+    "x": 10.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "H"
+    },
+    "body": "right"
+   },
+   {
+    "x": 10.5,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "N"
+    },
+    "body": "right"
+   },
+   {
+    "x": 11.5,
+    "y": 0.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "7",
+     "shift": "&",
+     "layout": "stack"
+    },
+    "body": "right"
+   },
+   {
+    "x": 11.5,
+    "y": 1.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "U"
+    },
+    "body": "right"
+   },
+   {
+    "x": 11.5,
+    "y": 2.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "J"
+    },
+    "body": "right"
+   },
+   {
+    "x": 11.5,
+    "y": 3.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "M"
+    },
+    "body": "right"
+   },
+   {
+    "x": 12.5,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "8",
+     "shift": "*",
+     "layout": "stack"
+    },
+    "body": "right"
+   },
+   {
+    "x": 12.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "I"
+    },
+    "body": "right"
+   },
+   {
+    "x": 12.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "K"
+    },
+    "body": "right"
+   },
+   {
+    "x": 12.5,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "layout": "stack"
+    },
+    "body": "right"
+   },
+   {
+    "x": 13.5,
+    "y": 0.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "9",
+     "shift": "(",
+     "layout": "stack"
+    },
+    "body": "right"
+   },
+   {
+    "x": 13.5,
+    "y": 1.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "O"
+    },
+    "body": "right"
+   },
+   {
+    "x": 13.5,
+    "y": 2.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "L"
+    },
+    "body": "right"
+   },
+   {
+    "x": 13.5,
+    "y": 3.125,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "layout": "stack"
+    },
+    "body": "right"
+   },
+   {
+    "x": 14.5,
+    "y": 0.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "0",
+     "shift": ")",
+     "layout": "stack"
+    },
+    "body": "right"
+   },
+   {
+    "x": 14.5,
+    "y": 1.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "P"
+    },
+    "body": "right"
+   },
+   {
+    "x": 14.5,
+    "y": 2.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": ";",
+     "shift": ":",
+     "layout": "stack"
+    },
+    "body": "right"
+   },
+   {
+    "x": 14.5,
+    "y": 3.375,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "layout": "stack"
+    },
+    "body": "right"
+   },
+   {
+    "x": 15.5,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "⌫"
+    },
+    "body": "right",
+    "colour": {
+     "cap": "#bdbab1"
+    }
+   },
+   {
+    "x": 15.5,
+    "y": 1.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "\\",
+     "shift": "|",
+     "layout": "stack"
+    },
+    "body": "right",
+    "colour": {
+     "cap": "#bdbab1"
+    }
+   },
+   {
+    "x": 15.5,
+    "y": 2.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "'",
+     "shift": "\"",
+     "layout": "stack"
+    },
+    "body": "right",
+    "colour": {
+     "cap": "#bdbab1"
+    }
+   },
+   {
+    "x": 15.5,
+    "y": 3.5,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "⇧"
+    },
+    "body": "right",
+    "colour": {
+     "cap": "#bdbab1"
+    }
+   },
+   {
+    "x": 9.5,
+    "y": 2.75,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "]",
+     "shift": "}",
+     "layout": "stack"
+    },
+    "body": "right",
+    "colour": {
+     "cap": "#bdbab1"
+    }
+   },
+   {
+    "x": 9.55,
+    "y": 4.1,
+    "w": 1.0,
+    "h": 1.5,
+    "profileRow": "R4",
+    "legend": {
+     "main": "↑"
+    },
+    "body": "right",
+    "colour": {
+     "cap": "#d8432e"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "RSE",
+     "layout": "small"
+    },
+    "body": "right",
+    "colour": {
+     "cap": "#bdbab1"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 4.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "⊞"
+    },
+    "body": "right",
+    "colour": {
+     "cap": "#bdbab1"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 4.15,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "ALT",
+     "layout": "small"
+    },
+    "body": "right",
+    "colour": {
+     "cap": "#bdbab1"
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "sa",
+   "sculpt": "sculpted",
+   "dish": "spherical",
+   "material": "unknown",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "top-center"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#e6e1d4",
+     "legend": "#2a2a2c"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "cues",
+    "build": "mx-plate-pcb",
+    "note": "MX-style switch housings seen under the caps at the front; the Lily58 Pro build guide (github.com/kata0510/Lily58, Pro/Doc/buildguide_en.md) lists a top plate with switch holes and switch sockets on the PCB. Plate, PCB and stabilizers drawn are the MX build's typical ones (assumed); the plate is drawn in the case's black. No stabilizers: the Lily58 has no key 2 u or more; the two 1 x 1.5 u thumb caps sit on their switch alone."
+   },
+   "plate": {
+    "colour": "#1c1c20"
+   },
+   "stabilizers": {
+    "type": "none"
+   }
+  },
+  "features": {
+   "screens": [
+    {
+     "body": "left",
+     "kind": "oled",
+     "x": 6.35,
+     "y": 0.75,
+     "w": 0.6,
+     "h": 1.6,
+     "place": "under-cover",
+     "colourDisplay": false,
+     "touch": false
+    },
+    {
+     "body": "right",
+     "kind": "oled",
+     "x": 9.45,
+     "y": 1.1,
+     "w": 0.6,
+     "h": 1.6,
+     "place": "under-cover",
+     "colourDisplay": false,
+     "touch": false
+    }
+   ]
+  },
+  "case": {
+   "material": "pcb",
+   "finish": "matte",
+   "keyExposure": "floating",
+   "outline": "halves",
+   "sideProfile": "flat",
+   "heightMm": {
+    "front": 11.0,
+    "back": 11.0
+   },
+   "colour": "#1c1c20",
+   "bezelMm": {
+    "left": 0.0,
+    "top": 0.0,
+    "right": 0.0,
+    "bottom": 0.0
+   },
+   "keySinkMm": -7.4,
+   "cornerRadiusMm": 2.0,
+   "footprintMm": {
+    "width": 367.3,
+    "depth": 214.4
+   }
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/private/photos/lily58-pro-fisenko.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "ref": "catalog/boards.json lily58",
+    "note": "The switch plate's height above the mat: catalog/boards.json lily58 (variant Lily58 Pro / Lite Rev2) has no dimensions (THIN). Assumed from the Pro's sandwich (clear bottom plate, sockets under a 1.6 mm PCB, the MX plate about 5 mm above it, as the build guide's top-plate spacers set it): about 11 mm, the same as the Corne reference; the photo's front edge (plate to the bright bottom-plate edge, about 15 to 20 px) agrees roughly. Flat: no tenting or feet seen."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "MX switches in a plate that is the case's top, caps floating over it: housing 6.6 mm above the plate + 0.8 mm seat."
+   },
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Tall sculpted caps with round (spherical) dishes, MDA- or KAT-like; which profile is not certain from the photo (answers: profile null). Drawn with the profile table's SA, the nearest spherical sculpted profile it can draw (KAT and MDA have no sourced shape), rows R1 numbers, R2, R3 home (the inner bracket keys), R4 bottom and thumbs; SA stands somewhat taller than MDA or KAT."
+   },
+   "/keys": {
+    "source": "seen",
+    "by": "claude",
+    "note": "58 keys counted in the photo, 29 a half: six columns of four, the inner bracket key and four thumb keys (the innermost a 1 x 1.5 u cap). Placed at QMK's lily58 LAYOUT (description/layouts/products.json catalog:lily58, pitch 19.05 mm) and checked against the photo: a homography from 24 key-top centres of each half (marked on the legends, which sit near the middle of these caps' tops) to that grid leaves about 2.8 px rms on each half; the inner and thumb keys sit within about 0.1 u (the thumbs' caps stand at another height, off the fitted plane). Each half is held at its 24 anchors (hold: true). The two 1 x 1.5 u thumb caps are drawn 0.15 u further back than QMK's places (and the right one 0.05 u outward), where the render through the fitted camera put their tops a little in front of the photo's. The left outer column reads ESC, TAB, a Shift arrow and CTRL, top to bottom, as printed (not QMK's default keymap)."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Legends read key by key on zoomed crops: letters, shifted pairs stacked on the numbers and punctuation, ESC, TAB, CTRL, ALT, LWR, RSE in small capitals, the Windows logo (drawn as ⊞), outline Shift arrows, a Backspace arrow (⌫); the right big thumb key's red cap carries an up arrow with a hooked tail (drawn as ↑); the left big thumb key is blank. Nothing printed on the PCB or covers is drawn (a private photo: nothing printed is taken from it)."
+   },
+   "/case/outline": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Each half's case top as a polygon (layout.json bodies.<id>.outlinePx) from the checked gold mask's outline (simplified to 2 px), with the front walls taken off: the mask eroded along the image direction of the case's 11 mm height at the fitted camera, taken per pixel. The caps hide the case's back edge in places, so there the outline follows the caps. At each half's inner front corner, round the big thumb key, two outline points are moved out by up to 10 px (inside the mask's clear bottom plate) so the plate holds that key's switch. The controller's clear cover on 10 mm spacers, the OLED, the reset switch, the TRRS and USB jacks and the cables are not drawn; the case is the plate's black (the clear bottom plates are not drawn apart)."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "by": "claude",
+    "note": "Key pitch 19.05 mm (QMK's lily58 layout, products.json catalog:lily58 pitchMm 19.05), no other scale: catalog/boards.json lily58 has no dimensions. check.json's footprint is both halves as they lie on the mat, not one half."
+   },
+   "/features/screens": {
+    "source": "seen",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "A 128 x 32 OLED (the Lily58 Pro's) over the Pro Micro at each half's inner top, under a clear cover, long side front to back; its place and size in u read by eye through each half's key plane (the OLED stands about 10 mm above the plate, so this is approximate). The builder does not draw screens: passed into the description only."
+   },
+   "/keys/0/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/1/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/2/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/3/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/24/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/25/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/26/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/27/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/49/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/50/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/51/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/52/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/53/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/54/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/55/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/56/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/keys/57/colour/cap": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye (layout.json describe.colours.keys)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/bezelMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "Not used: each body's case is its own outline (bodies[].shell.outlineMm)."
+   },
+   "/bodies": {
+    "source": "measured",
+    "by": "claude",
+    "note": "Each body's keys fitted on their own (measuring/keys.py); placements from a rigid fit of each body's layout onto its keys on the key plane (the reference body, left, where the layout draws it; rms {'left': 1.15, 'right': 1.15} mm). Outlines: corners read by eye on the case's top face, put on it through the fitted camera."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-11-01 (a private gold photo: fisenko.net, no open licence). A Lily58 Pro, both halves built, on a blueprint desk mat seen from the front right at an angle: the left half turned a little counter-clockwise in the photo, the right half clockwise, joined by a coiled TRRS cable, with a USB-C cable at the left half (none modelled). 58 keys counted in the photo, 29 a half: six columns of four (column-staggered), the inner bracket key and four thumb keys, the innermost a 1 x 1.5 u cap. Tall sculpted cream caps with round dishes, light grey modifiers, red Esc and right big thumb key, dark legends. Black PCB sandwich: MX switches in a black plate, clear acrylic bottom plates, a Pro Micro with an OLED under a clear cover at each half's inner top.",
+  "bodies": [
+   {
+    "id": "left",
+    "role": "left",
+    "shell": {
+     "outline": "polygon",
+     "outlineMm": [
+      [
+       46.01,
+       96.33
+      ],
+      [
+       43.55,
+       88.55
+      ],
+      [
+       39.24,
+       81.2
+      ],
+      [
+       30.39,
+       80.32
+      ],
+      [
+       -0.26,
+       81.32
+      ],
+      [
+       -1.03,
+       78.88
+      ],
+      [
+       -6.86,
+       71.76
+      ],
+      [
+       -7.88,
+       59.31
+      ],
+      [
+       -7.02,
+       50.27
+      ],
+      [
+       -8.17,
+       41.22
+      ],
+      [
+       -5.99,
+       34.76
+      ],
+      [
+       -7.44,
+       24.41
+      ],
+      [
+       -7.65,
+       15.75
+      ],
+      [
+       -6.82,
+       11.78
+      ],
+      [
+       -9.26,
+       -1.18
+      ],
+      [
+       -8.77,
+       -8.07
+      ],
+      [
+       -6.12,
+       -10.32
+      ],
+      [
+       -1.02,
+       -10.89
+      ],
+      [
+       4.13,
+       -9.66
+      ],
+      [
+       10.9,
+       -4.46
+      ],
+      [
+       10.77,
+       -8.74
+      ],
+      [
+       12.59,
+       -12.15
+      ],
+      [
+       19.86,
+       -13.16
+      ],
+      [
+       24.82,
+       -11.98
+      ],
+      [
+       31.61,
+       -5.32
+      ],
+      [
+       32.15,
+       -15.55
+      ],
+      [
+       33.76,
+       -17.74
+      ],
+      [
+       37.88,
+       -18.64
+      ],
+      [
+       45.37,
+       -17.32
+      ],
+      [
+       52.77,
+       -8.5
+      ],
+      [
+       53.24,
+       -18.53
+      ],
+      [
+       58.48,
+       -20.88
+      ],
+      [
+       65.83,
+       -20.08
+      ],
+      [
+       70.38,
+       -15.12
+      ],
+      [
+       72.47,
+       -10.79
+      ],
+      [
+       73.56,
+       -17.0
+      ],
+      [
+       74.94,
+       -18.36
+      ],
+      [
+       85.45,
+       -19.23
+      ],
+      [
+       90.76,
+       -13.3
+      ],
+      [
+       90.39,
+       -10.01
+      ],
+      [
+       92.55,
+       0.75
+      ],
+      [
+       93.95,
+       -0.55
+      ],
+      [
+       93.29,
+       -4.03
+      ],
+      [
+       94.45,
+       -13.86
+      ],
+      [
+       95.85,
+       -16.45
+      ],
+      [
+       98.77,
+       -17.95
+      ],
+      [
+       107.93,
+       -17.68
+      ],
+      [
+       112.99,
+       -9.05
+      ],
+      [
+       120.88,
+       -10.03
+      ],
+      [
+       142.05,
+       -7.2
+      ],
+      [
+       144.01,
+       38.13
+      ],
+      [
+       143.51,
+       58.73
+      ],
+      [
+       140.72,
+       71.21
+      ],
+      [
+       137.94,
+       78.51
+      ],
+      [
+       135.63,
+       81.84
+      ],
+      [
+       133.88,
+       91.03
+      ],
+      [
+       127.26,
+       105.62
+      ],
+      [
+       122.37,
+       103.46
+      ],
+      [
+       116.61,
+       101.62
+      ],
+      [
+       112.3,
+       98.7
+      ],
+      [
+       101.29,
+       95.86
+      ],
+      [
+       76.14,
+       95.11
+      ]
+     ],
+     "footprintMm": {
+      "width": 153.3,
+      "depth": 126.5
+     }
+    }
+   },
+   {
+    "id": "right",
+    "role": "right",
+    "placement": {
+     "dxMm": 16.77,
+     "dyMm": 76.7,
+     "yawDeg": 36.22
+    },
+    "shell": {
+     "outline": "polygon",
+     "outlineMm": [
+      [
+       315.41,
+       82.42
+      ],
+      [
+       272.87,
+       81.56
+      ],
+      [
+       271.01,
+       82.34
+      ],
+      [
+       268.55,
+       87.92
+      ],
+      [
+       267.51,
+       97.41
+      ],
+      [
+       263.08,
+       96.67
+      ],
+      [
+       231.81,
+       96.92
+      ],
+      [
+       225.71,
+       95.97
+      ],
+      [
+       218.13,
+       96.63
+      ],
+      [
+       210.92,
+       95.69
+      ],
+      [
+       203.28,
+       97.74
+      ],
+      [
+       190.5,
+       104.72
+      ],
+      [
+       187.9,
+       105.61
+      ],
+      [
+       183.25,
+       99.55
+      ],
+      [
+       181.11,
+       90.01
+      ],
+      [
+       175.13,
+       80.11
+      ],
+      [
+       170.65,
+       62.17
+      ],
+      [
+       170.02,
+       50.65
+      ],
+      [
+       170.72,
+       45.63
+      ],
+      [
+       168.25,
+       35.64
+      ],
+      [
+       169.33,
+       -6.43
+      ],
+      [
+       169.99,
+       -8.41
+      ],
+      [
+       184.65,
+       -8.24
+      ],
+      [
+       189.34,
+       -8.61
+      ],
+      [
+       190.4,
+       -9.99
+      ],
+      [
+       197.01,
+       -8.7
+      ],
+      [
+       199.0,
+       -5.65
+      ],
+      [
+       204.11,
+       -14.32
+      ],
+      [
+       213.41,
+       -14.56
+      ],
+      [
+       218.34,
+       -10.08
+      ],
+      [
+       219.92,
+       -2.1
+      ],
+      [
+       221.54,
+       -11.31
+      ],
+      [
+       224.61,
+       -16.5
+      ],
+      [
+       236.81,
+       -16.49
+      ],
+      [
+       240.67,
+       -8.77
+      ],
+      [
+       245.79,
+       -17.63
+      ],
+      [
+       250.04,
+       -18.34
+      ],
+      [
+       258.26,
+       -16.7
+      ],
+      [
+       260.32,
+       -7.41
+      ],
+      [
+       267.76,
+       -16.07
+      ],
+      [
+       277.87,
+       -15.52
+      ],
+      [
+       279.24,
+       -14.07
+      ],
+      [
+       280.51,
+       -2.25
+      ],
+      [
+       285.76,
+       -8.15
+      ],
+      [
+       289.43,
+       -10.43
+      ],
+      [
+       298.75,
+       -9.8
+      ],
+      [
+       300.41,
+       -7.72
+      ],
+      [
+       300.75,
+       -1.19
+      ],
+      [
+       301.6,
+       -0.5
+      ],
+      [
+       303.81,
+       -3.84
+      ],
+      [
+       309.54,
+       -7.75
+      ],
+      [
+       319.61,
+       -6.78
+      ],
+      [
+       320.69,
+       1.44
+      ],
+      [
+       318.92,
+       15.81
+      ],
+      [
+       319.62,
+       21.98
+      ],
+      [
+       318.35,
+       35.07
+      ],
+      [
+       320.09,
+       50.63
+      ],
+      [
+       321.29,
+       51.85
+      ],
+      [
+       322.22,
+       55.55
+      ],
+      [
+       319.97,
+       59.19
+      ],
+      [
+       319.48,
+       73.85
+      ],
+      [
+       315.24,
+       79.81
+      ]
+     ],
+     "footprintMm": {
+      "width": 154.0,
+      "depth": 123.9
+     }
+    }
+   }
+  ]
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.4860892388451443,
+   -1.0960629921259841,
+   18.792554884214347,
+   10.159524078645155
+  ],
+  "frontHeightMm": 11.0,
+  "backHeightMm": 11.0,
+  "cornerRadiusMm": 2.0,
+  "keySinkMm": -7.4
+ },
+ "legendColour": "#2a2a2c",
+ "legendDrawing": {
+  "0": {
+   "style": "small"
+  },
+  "1": {
+   "style": "small"
+  },
+  "2": {
+   "style": "center"
+  },
+  "3": {
+   "style": "small"
+  },
+  "4": {
+   "style": "stack"
+  },
+  "5": {
+   "style": "center"
+  },
+  "6": {
+   "style": "center"
+  },
+  "7": {
+   "style": "center"
+  },
+  "8": {
+   "style": "stack"
+  },
+  "9": {
+   "style": "center"
+  },
+  "10": {
+   "style": "center"
+  },
+  "11": {
+   "style": "center"
+  },
+  "12": {
+   "style": "stack"
+  },
+  "13": {
+   "style": "center"
+  },
+  "14": {
+   "style": "center"
+  },
+  "15": {
+   "style": "center"
+  },
+  "16": {
+   "style": "stack"
+  },
+  "17": {
+   "style": "center"
+  },
+  "18": {
+   "style": "center"
+  },
+  "19": {
+   "style": "center"
+  },
+  "20": {
+   "style": "stack"
+  },
+  "21": {
+   "style": "center"
+  },
+  "22": {
+   "style": "center"
+  },
+  "23": {
+   "style": "center"
+  },
+  "24": {
+   "style": "stack"
+  },
+  "25": {
+   "style": "small"
+  },
+  "26": {
+   "style": "center"
+  },
+  "27": {
+   "style": "small"
+  },
+  "28": {
+   "style": "center"
+  },
+  "29": {
+   "style": "stack"
+  },
+  "30": {
+   "style": "center"
+  },
+  "31": {
+   "style": "center"
+  },
+  "32": {
+   "style": "center"
+  },
+  "33": {
+   "style": "stack"
+  },
+  "34": {
+   "style": "center"
+  },
+  "35": {
+   "style": "center"
+  },
+  "36": {
+   "style": "center"
+  },
+  "37": {
+   "style": "stack"
+  },
+  "38": {
+   "style": "center"
+  },
+  "39": {
+   "style": "center"
+  },
+  "40": {
+   "style": "stack"
+  },
+  "41": {
+   "style": "stack"
+  },
+  "42": {
+   "style": "center"
+  },
+  "43": {
+   "style": "center"
+  },
+  "44": {
+   "style": "stack"
+  },
+  "45": {
+   "style": "stack"
+  },
+  "46": {
+   "style": "center"
+  },
+  "47": {
+   "style": "stack"
+  },
+  "48": {
+   "style": "stack"
+  },
+  "49": {
+   "style": "center"
+  },
+  "50": {
+   "style": "stack"
+  },
+  "51": {
+   "style": "stack"
+  },
+  "52": {
+   "style": "center"
+  },
+  "53": {
+   "style": "stack"
+  },
+  "54": {
+   "style": "center"
+  },
+  "55": {
+   "style": "small"
+  },
+  "56": {
+   "style": "center"
+  },
+  "57": {
+   "style": "small"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 29.7,
+ "camera": {
+  "focalPx": 982.88,
+  "rotvec": [
+   -0.516613,
+   -0.049994,
+   -0.240941
+  ],
+  "translationMm": [
+   -149.292,
+   130.365,
+   263.701
+  ],
+  "k1": 0.10619,
+  "imagePx": [
+   1280,
+   960
+  ],
+  "positionMm": [
+   144.5,
+   -53.5,
+   291.7
+  ]
+ }
+}

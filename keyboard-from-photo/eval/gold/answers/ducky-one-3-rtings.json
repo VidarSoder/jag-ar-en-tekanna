@@ -1,0 +1,28 @@
+{
+  "id": "ducky-one-3-rtings",
+  "corners": [
+    [0.0328, 0.4741],
+    [0.8484, 0.1778],
+    [0.9635, 0.4833],
+    [0.1068, 0.8528]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#f2b21e",
+      "alphaCap": "#f7be30",
+      "alphaLegend": "#f6f3ea",
+      "modifierCap": "#f7be30",
+      "accentCap": "#ececea"
+    }
+  },
+  "notes": "Ducky One 3 Yellow, full size, US ANSI (@ on 2, a 2.25 u Enter, backslash above it, a 2.25 u left Shift), seen from the front left and turned about 12 degrees on a light wood desk, its backlight on (pink at the left, blue at the right). 108 keys: the 104 of a full-size ANSI board plus four media keys over the numpad (Calc, mute, volume down, volume up); a 1.25 u Fn key in the right Win's neighbour place (Alt, Win, Fn, Ctrl). All caps yellow except the white Enter with a red arrow (the accent); white legends. The yellow cable at the back is not part of the board (the mask cuts it at the case's back edge). Corners where the top face's straight edges meet: the back-left and back-right corners lie behind the Esc and volume-up caps and are read as the meeting of the visible back edge with the left and right edges; the front corners on the top edge of the front face. Profile oem and the MX build are cues (Ducky sells the One 3 with Cherry MX switches); the caps sit in a rim round the plate: framed. Colours as albedo: the lit yellow plastic reads paler and more saturated in the photo.",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+}

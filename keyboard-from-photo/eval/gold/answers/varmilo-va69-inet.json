@@ -1,0 +1,28 @@
+{
+  "id": "varmilo-va69-inet",
+  "corners": [
+    [0.15, 0.3356],
+    [0.8523, 0.3361],
+    [0.8515, 0.6644],
+    [0.15, 0.6644]
+  ],
+  "reading": {
+    "ref": "qmk:65_iso_blocker",
+    "language": "sv-SE",
+    "standard": "iso",
+    "size": "65",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#3c3e45",
+      "alphaCap": "#f0efeb",
+      "alphaLegend": "#2b2c30",
+      "modifierCap": "#c53a50",
+      "accentCap": null
+    }
+  },
+  "notes": "Varmilo VA69 Special Edition (inet.se studio photo), 69 keys, straight from above on white. Nordic ISO with Swedish legends (Å, Ö Ä with Ø Æ sub-legends, ¤ on 4, ´ ` on the key left of Backspace, ¨ ^ ~ beside Å, * ' beside Enter, < > | left of Z). 65 % ISO with a 0.5 u gap after the right Ctrl, but one column wider than qmk:65_iso_blocker: a two-column cluster (Insert/Page Up, Delete/Page Down) set 0.25 u right of the main block, an empty plate under it, Up above Down; Left arrow under the end of the 2.75 u right Shift. ref is the closest vocab layout, not exact. Dark grey case (reads #5e6067 in the bright studio light; albedo darker), white alphas and space bar, red modifiers and cluster, dark grey legends; F-keys and nav functions printed on the front of the number and right-hand alpha keys. Cherry profile from the rows' look (low, sculpted; Varmilo's stock caps are close to Cherry); MX switches per the listing (Cherry MX Silver). The corners are where the straight edges meet (slightly rounded case corners), read on 6x zoom crops.",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude)"
+}

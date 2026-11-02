@@ -1,0 +1,1071 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01: a Corsair K70 RGB PRO, black, US ANSI, full size, with its clip-on soft-touch wrist rest, seen from the front right about 45 degrees above on a light wooden desk (rtings.com; private), its per-key RGB on. 104 keys counted: Esc, a 1 u gap, three groups of four F-keys with 0.5 u gaps, PrtSc/ScrLk/Pause over the nav block; the F-row sits right against the number row (measured gap about 0.05 u on the key plane, read as none); ANSI main block (2 u Backspace with an arrow, 1.5 u \\, 2.25 u Enter, 2.25 u left Shift, 2.75 u right Shift); a standard 1.25 u bottom row (Ctrl, Win, Alt, 6.25 u space, Alt, Fn, Menu, Ctrl: measured on the key plane, centres within 0.05 u); the nav block 0.25 u right of the main block, inverted-T arrows; the numpad 0.25 u right of the nav block (2-row + and Enter, 2 u 0). Placed by fourteen key-top centres marked on zoom crops (anchors, held; a homography through them leaves 2 px rms). Corsair prints the shifted sign beside the unshifted one (1 !); the builder's stack style draws it above (the legend data is right). Off the grid: the stop/previous/play/next media keys over the numpad, the mute button and the volume roller at the back right, three buttons at the back left (profile, brightness, Windows lock): features. The Corsair sails logo and the lock lights are left out (a private photo: no decals).",
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "fnav": [
+   15.25,
+   0
+  ],
+  "nav": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   15.25,
+   0
+  ],
+  "pad": [
+   18.5,
+   0
+  ]
+ },
+ "guess": [
+  72,
+  150,
+  400
+ ],
+ "perspective": true,
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1 | _:1 | F1:1 | F2:1 | F3:1 | F4:1 | _:0.5 | F5:1 | F6:1 | F7:1 | F8:1 | _:0.5 | F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "main",
+   1,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Fn:1.25 | Menu:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "fnav",
+   0,
+   "PrtSc:1 | ScrLk:1 | Pause:1"
+  ],
+  [
+   "nav",
+   1,
+   "Insert:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   2,
+   "Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "arrows",
+   4,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   1,
+   "Num Lock:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   3,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   4,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   5,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "ESC",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "`": {
+   "main": "`",
+   "style": "stack",
+   "shift": "~"
+  },
+  "1": {
+   "main": "1",
+   "style": "stack",
+   "shift": "!"
+  },
+  "2": {
+   "main": "2",
+   "style": "stack",
+   "shift": "@"
+  },
+  "3": {
+   "main": "3",
+   "style": "stack",
+   "shift": "#"
+  },
+  "4": {
+   "main": "4",
+   "style": "stack",
+   "shift": "$"
+  },
+  "5": {
+   "main": "5",
+   "style": "stack",
+   "shift": "%"
+  },
+  "6": {
+   "main": "6",
+   "style": "stack",
+   "shift": "^"
+  },
+  "7": {
+   "main": "7",
+   "style": "stack",
+   "shift": "&"
+  },
+  "8": {
+   "main": "8",
+   "style": "stack",
+   "shift": "*"
+  },
+  "9": {
+   "main": "9",
+   "style": "stack",
+   "shift": "("
+  },
+  "0": {
+   "main": "0",
+   "style": "stack",
+   "shift": ")"
+  },
+  "-": {
+   "main": "-",
+   "style": "stack",
+   "shift": "_"
+  },
+  "=": {
+   "main": "=",
+   "style": "stack",
+   "shift": "+"
+  },
+  "[": {
+   "main": "[",
+   "style": "stack",
+   "shift": "{"
+  },
+  "]": {
+   "main": "]",
+   "style": "stack",
+   "shift": "}"
+  },
+  ";": {
+   "main": ";",
+   "style": "stack",
+   "shift": ":"
+  },
+  "'": {
+   "main": "'",
+   "style": "stack",
+   "shift": "\""
+  },
+  ",": {
+   "main": ",",
+   "style": "stack",
+   "shift": "<"
+  },
+  ".": {
+   "main": ".",
+   "style": "stack",
+   "shift": ">"
+  },
+  "/": {
+   "main": "/",
+   "style": "stack",
+   "shift": "?"
+  },
+  "\\": {
+   "main": "\\",
+   "style": "stack",
+   "shift": "|"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "TAB",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "CAPS",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "ENTER",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "FN",
+   "style": "small"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Right Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "PrtSc": {
+   "main": "PRTSC",
+   "style": "small"
+  },
+  "ScrLk": {
+   "main": "SCRLK",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "PAUSE",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "INS",
+   "style": "small"
+  },
+  "Home": {
+   "main": "HOME",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "PG UP",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "DEL",
+   "style": "small"
+  },
+  "End": {
+   "main": "END",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "PG DN",
+   "style": "small"
+  },
+  "Up": {
+   "main": "˄",
+   "style": "small"
+  },
+  "Left": {
+   "main": "˂",
+   "style": "small"
+  },
+  "Down": {
+   "main": "˅",
+   "style": "small"
+  },
+  "Right": {
+   "main": "˃",
+   "style": "small"
+  },
+  "Num Lock": {
+   "main": "NUMLK",
+   "style": "small"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "-",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad 7": {
+   "main": "7",
+   "style": "numpad",
+   "extra": [
+    "HOME"
+   ]
+  },
+  "Pad 8": {
+   "main": "8",
+   "style": "numpad",
+   "extra": [
+    "˄"
+   ]
+  },
+  "Pad 9": {
+   "main": "9",
+   "style": "numpad",
+   "extra": [
+    "PG UP"
+   ]
+  },
+  "Pad 4": {
+   "main": "4",
+   "style": "numpad",
+   "extra": [
+    "˂"
+   ]
+  },
+  "Pad 6": {
+   "main": "6",
+   "style": "numpad",
+   "extra": [
+    "˃"
+   ]
+  },
+  "Pad 1": {
+   "main": "1",
+   "style": "numpad",
+   "extra": [
+    "END"
+   ]
+  },
+  "Pad 2": {
+   "main": "2",
+   "style": "numpad",
+   "extra": [
+    "˅"
+   ]
+  },
+  "Pad 3": {
+   "main": "3",
+   "style": "numpad",
+   "extra": [
+    "PG DN"
+   ]
+  },
+  "Pad 0": {
+   "main": "0",
+   "style": "numpad",
+   "extra": [
+    "INS"
+   ]
+  },
+  "Pad .": {
+   "main": ".",
+   "style": "numpad",
+   "extra": [
+    "DEL"
+   ]
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "numpad"
+  },
+  "Pad Enter": {
+   "main": "ENT",
+   "style": "small"
+  }
+ },
+ "worn": {},
+ "anchors": [
+  {
+   "u": [
+    0.5,
+    0.5
+   ],
+   "px": [
+    151.7,
+    408.3
+   ],
+   "key": "Esc"
+  },
+  {
+   "u": [
+    0.5,
+    1.5
+   ],
+   "px": [
+    170,
+    458
+   ],
+   "key": "`"
+  },
+  {
+   "u": [
+    0.625,
+    5.5
+   ],
+   "px": [
+    256.7,
+    660
+   ],
+   "key": "Ctrl"
+  },
+  {
+   "u": [
+    6,
+    2.5
+   ],
+   "px": [
+    572.3,
+    436.7
+   ],
+   "key": "T"
+  },
+  {
+   "u": [
+    2.75,
+    4.5
+   ],
+   "px": [
+    390,
+    578.3
+   ],
+   "key": "Z"
+  },
+  {
+   "u": [
+    12.5,
+    1.5
+   ],
+   "px": [
+    976.7,
+    301.7
+   ],
+   "key": "="
+  },
+  {
+   "u": [
+    11.75,
+    4.5
+   ],
+   "px": [
+    1005,
+    451.7
+   ],
+   "key": "/"
+  },
+  {
+   "u": [
+    10.625,
+    5.5
+   ],
+   "px": [
+    956.7,
+    513.3
+   ],
+   "key": "Right Alt"
+  },
+  {
+   "u": [
+    17.75,
+    0.5
+   ],
+   "px": [
+    1275,
+    193.3
+   ],
+   "key": "Pause"
+  },
+  {
+   "u": [
+    17.75,
+    2.5
+   ],
+   "px": [
+    1333.3,
+    283.3
+   ],
+   "key": "Page Down"
+  },
+  {
+   "u": [
+    17.75,
+    5.5
+   ],
+   "px": [
+    1413.3,
+    420
+   ],
+   "key": "Right"
+  },
+  {
+   "u": [
+    19,
+    1.5
+   ],
+   "px": [
+    1382.3,
+    221.5
+   ],
+   "key": "Num Lock"
+  },
+  {
+   "u": [
+    22,
+    1.5
+   ],
+   "px": [
+    1566.9,
+    188.8
+   ],
+   "key": "Pad -"
+  },
+  {
+   "u": [
+    21,
+    5.5
+   ],
+   "px": [
+    1622.7,
+    380.8
+   ],
+   "key": "Pad ."
+  }
+ ],
+ "boardU": [
+  22.5,
+  6.0
+ ],
+ "hold": true,
+ "legendColour": "#a3a2f0",
+ "legendColours": {
+  "5": "#9ad0dc",
+  "6": "#9ad0dc",
+  "7": "#9ad0dc",
+  "8": "#9ad0dc",
+  "T": "#9ad0dc",
+  "Y": "#9ad0dc",
+  "U": "#9ad0dc",
+  "I": "#9ad0dc",
+  "F": "#9ad0dc",
+  "G": "#9ad0dc",
+  "H": "#9ad0dc",
+  "J": "#9ad0dc",
+  "V": "#9ad0dc",
+  "B": "#9ad0dc",
+  "N": "#9ad0dc",
+  "M": "#9ad0dc",
+  "Space": "#9ad0dc",
+  "F5": "#9ad0dc",
+  "F6": "#9ad0dc",
+  "F7": "#9ad0dc",
+  "F8": "#9ad0dc",
+  "9": "#ddd6cc",
+  "0": "#ddd6cc",
+  "-": "#ddd6cc",
+  "=": "#ddd6cc",
+  "Backspace": "#ddd6cc",
+  "O": "#ddd6cc",
+  "P": "#ddd6cc",
+  "[": "#ddd6cc",
+  "]": "#ddd6cc",
+  "\\": "#ddd6cc",
+  "K": "#ddd6cc",
+  "L": "#ddd6cc",
+  ";": "#ddd6cc",
+  "'": "#ddd6cc",
+  "Enter": "#ddd6cc",
+  ",": "#ddd6cc",
+  ".": "#ddd6cc",
+  "/": "#ddd6cc",
+  "Right Shift": "#ddd6cc",
+  "Right Alt": "#ddd6cc",
+  "Fn": "#ddd6cc",
+  "Menu": "#ddd6cc",
+  "Right Ctrl": "#ddd6cc",
+  "F9": "#ddd6cc",
+  "F10": "#ddd6cc",
+  "F11": "#ddd6cc",
+  "F12": "#ddd6cc",
+  "PrtSc": "#bea2e6",
+  "ScrLk": "#bea2e6",
+  "Pause": "#bea2e6",
+  "Insert": "#bea2e6",
+  "Home": "#bea2e6",
+  "Page Up": "#bea2e6",
+  "Delete": "#bea2e6",
+  "End": "#bea2e6",
+  "Page Down": "#bea2e6",
+  "Up": "#bea2e6",
+  "Left": "#bea2e6",
+  "Down": "#bea2e6",
+  "Right": "#bea2e6"
+ },
+ "describe": {
+  "name": "Corsair K70 RGB PRO, black, US",
+  "colours": {
+   "case": "#2c2c2e",
+   "cap": "#1c1c1e",
+   "legend": "#a3a2f0"
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json corsair-k70 (K70 RGB PRO): Cherry MX switches (the Red SKU named; other MX SKUs exist and the switch is not visible): MX switches on the aluminium top plate over a PCB."
+   },
+   "plate": {
+    "colour": "#2c2c2e"
+   }
+  },
+  "frontHeightMm": 16.0,
+  "backHeightMm": 21.5,
+  "cornerRadiusMm": 2.0,
+  "keySinkMm": -7.4,
+  "keepCase": true,
+  "bezelMm": {
+   "left": 7.5,
+   "top": 8.0,
+   "right": 7.9,
+   "bottom": 13.7
+  },
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:fullsize_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "double-shot",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "brushed",
+   "keyExposure": "floating",
+   "outline": "rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 2.0
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Sculpted rows as they look from the front (Corsair's PBT double-shot PRO caps; the profile is not sourced): drawn as the builder's OEM-like rows."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.8,
+    "by": "claude",
+    "ref": "catalog/boards.json corsair-k70",
+    "note": "PBT, double-shot legends (boards.json: 'double-shot (1.5 mm thick)')."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US punctuation (@ on 2, \" on ', | on \\ above a one-row Enter), English names (CAPS, SHIFT, CTRL, ALT, FN, PRTSC, SCRLK, NUMLK)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Black caps. The legends are lit by the per-key RGB: drawn in the light's colours read by eye per area (layout.json legendColours: lavender at the left, the nav block and the numpad, pale cyan in the middle, warm white at the right of the main block), not their unlit white. Corsair prints the shifted sign beside the unshifted one; drawn stacked (the builder's stack style). The space bar's small mark is not drawn."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "ref": "catalog/boards.json corsair-k70",
+    "note": "444 x 166 mm (boards.json corsair-k70, variant K70 RGB PRO: guru3d 444 x 166 x 40; RTINGS measured 443 x 165 x 39). Placed by bezelMm round the builder's grid (keys, bezel buttons and roller): the back and the left and right edges set to the photo's through the fitted camera (the case top's back corners and its left edge read on zoom crops land within 1 mm of the model's edges at these heights); the front edge is hidden under the wrist rest and follows from the sourced depth."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "ref": "catalog/boards.json corsair-k70",
+    "note": "boards.json gives only the overall height, 40 mm (39 measured by RTINGS), taken as including the caps: the back is set so an OEM F-row cap on MX stands at about it (21.5 mm case + 7.4 mm switch and seat + about 11 mm cap); the front (16 mm) is assumed. The base's sides are inset below the aluminium top in the photo (the left face's lower edge lands 3 to 6 mm inside the top's edge through the camera); the builder draws straight sides, so the model's left face shows a little wider than the photo's."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Black brushed aluminium top (boards.json: aluminium frame), read as its albedo; the studio light makes it look mid grey."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Floating caps: MX switches on a plate level with the case top (6.6 mm housing above the plate + 0.8 mm seat)."
+   },
+   "/features": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Centres and sizes read on zoom crops of the photo and put into u through the fitted camera at their own heights (buttons and roller on the back strip, about 24 to 26 mm up; the media keys' tops about 28 mm): the media keys stand over the numpad's four columns; the back-left buttons are about 1 u wide. The roller's visible cylinder is about 1.9 u long, its diameter not visible (null: the builder's default). Buttons are drawn as the builder's rounded buttons (the real ones are rectangular, low keys for the media keys). The raised back strip with its step behind the F-row, the Corsair sails logo on its glossy black insert, the lock lights and the roller's recess are not drawn (the builder has no raised strip on one case; a private photo gives no decals)."
+   },
+   "/bodies": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The clip-on wrist rest as a keyless palm-rest body: its top face's corners read on zoom crops (layout.json bodies.wrist-rest.outlinePx) and put on its top through the fitted camera. Front height 8 mm measured (its visible front face through the camera: 7.4 to 8.6 mm); back 16 mm assumed, flush with the case's front (the photo shows no step where the rest meets the case; it hides the case's front lip). The rest's soft-touch texture, its rounded corners and the CORSAIR print are not drawn."
+   },
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.85,
+    "by": "claude",
+    "note": "Read key by key off the photo: 104 keys. Placed by fourteen key-top centres (keys.py anchors, held); block offsets and the bottom row measured through a homography of 24 main-block key centres (2 px rms): nav 15.25 u, numpad 18.5 u, the F-row directly in front of the number row (gap under 0.1 u), a standard 1.25 u bottom row with Fn for the right Win."
+   }
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "button",
+     "x": 0.59,
+     "y": -1.3,
+     "w": 0.95,
+     "h": 0.5,
+     "label": "profile button",
+     "colour": "#2a2a2c"
+    },
+    {
+     "kind": "button",
+     "x": 1.6,
+     "y": -1.3,
+     "w": 0.95,
+     "h": 0.5,
+     "label": "lighting brightness button",
+     "colour": "#2a2a2c"
+    },
+    {
+     "kind": "button",
+     "x": 2.55,
+     "y": -1.3,
+     "w": 0.95,
+     "h": 0.5,
+     "label": "Windows lock button",
+     "colour": "#2a2a2c"
+    },
+    {
+     "kind": "button",
+     "x": 19.0,
+     "y": 0.15,
+     "w": 0.95,
+     "h": 0.6,
+     "label": "media: stop",
+     "colour": "#2a2a2c"
+    },
+    {
+     "kind": "button",
+     "x": 20.0,
+     "y": 0.15,
+     "w": 0.95,
+     "h": 0.6,
+     "label": "media: previous track",
+     "colour": "#2a2a2c"
+    },
+    {
+     "kind": "button",
+     "x": 21.0,
+     "y": 0.15,
+     "w": 0.95,
+     "h": 0.6,
+     "label": "media: play/pause",
+     "colour": "#2a2a2c"
+    },
+    {
+     "kind": "button",
+     "x": 22.0,
+     "y": 0.15,
+     "w": 0.95,
+     "h": 0.6,
+     "label": "media: next track",
+     "colour": "#2a2a2c"
+    },
+    {
+     "kind": "button",
+     "x": 19.88,
+     "y": -1.3,
+     "w": 0.9,
+     "h": 0.5,
+     "label": "media: mute",
+     "colour": "#2a2a2c"
+    },
+    {
+     "kind": "roller",
+     "x": 21.51,
+     "y": -1.3,
+     "w": 1.94,
+     "h": 0.55,
+     "diameterMm": null,
+     "orientation": "horizontal",
+     "label": "volume roller, knurled, axis left to right, in a recess of the back strip",
+     "colour": "#3a3a3c"
+    }
+   ],
+   "lighting": {
+    "type": "rgb",
+    "litInPhoto": true,
+    "extras": [
+     "logo",
+     "indicators"
+    ]
+   }
+  }
+ },
+ "bodies": {
+  "wrist-rest": {
+   "role": "palm-rest",
+   "outlinePx": [
+    [
+     207,
+     737
+    ],
+    [
+     1740,
+     408
+    ],
+    [
+     1876,
+     592
+    ],
+    [
+     287,
+     960
+    ]
+   ],
+   "heightMm": {
+    "front": 8.0,
+    "back": 16.0
+   },
+   "colour": "#2a2a2c"
+  }
+ }
+}

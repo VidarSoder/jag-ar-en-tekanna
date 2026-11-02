@@ -1,0 +1,626 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01: a Wooting 80HE, black case with dark grey caps, US ANSI, standing steeply on a clear acrylic stand and seen almost face-on from the front, in RTINGS' studio (a private gold photo: no decals, logos or printed text from it in the model). 84 keys counted: the F-row in five groups 0.25 u apart (Esc; F1-F4; F5-F8; F9-F12; Mode; PrtSc and Pause), each in its own opening of the top case, 0.25 u above the number row; the ANSI main block (2 u Backspace with a left arrow, 1.5 u Tab and \\, 1.75 u Caps Lock, 2.25 u Enter, 2.25 u left Shift, 2.75 u right Shift); bottom row Ctrl, the Wooting key, Alt (1.25 u each), a 6.25 u space bar, Alt, Ctrl, Fn (1.25 u each); a two-column nav block (Ins, Pg Up; Del, Pg Dn) 0.25 u right of the main block, the status LED bar under it (not drawn), the Up arrow under Del and Left, Down, Right 0.5 u right of Fn. Every key's place measured on the photo (cap-top centres along each row) and matching description/layouts/products.json catalog:wooting-80he. Legends: shine-through, lit blue-violet by the RGB backlight and drawn in that lit colour as the photo shows them; the number and punctuation keys print the unshifted and shifted sign side by side at the top (drawn with the stack arrangement); letters centred at the top; names small (Esc, F-keys, Mode, Prt Sc, Pause, Ins, Pg Up, Del, Pg Dn, Ctrl, Alt, Fn); arrows as filled triangles; ← on Backspace, ⇥ on Tab, ⇪ on Caps Lock (lit: its light is on), ⬆ on both Shifts, ↵ on Enter; the Wooting mark on the Windows key (style logo: left out, a private photo); the space bar's short line left out. The F-row, nav and arrow blocks are held at their read places (fitAxes): a free fit drew the nav and arrows 0.14 u left, onto the caps' skirts lit by the backlight, against the 0.25 u gap measured on the cap tops.",
+ "corners": [
+  [
+   244,
+   283
+  ],
+  [
+   1568,
+   284
+  ],
+  [
+   1675,
+   794
+  ],
+  [
+   279,
+   832
+  ]
+ ],
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   14.25,
+   0
+  ]
+ },
+ "guess": [
+  75,
+  34,
+  45
+ ],
+ "perspective": true,
+ "fitAxes": {
+  "f": "",
+  "nav": "",
+  "arrows": ""
+ },
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1 | _:0.25 | F1:1 | F2:1 | F3:1 | F4:1 | _:0.25 | F5:1 | F6:1 | F7:1 | F8:1 | _:0.25 | F9:1 | F10:1 | F11:1 | F12:1 | _:0.25 | Mode:1 | _:0.25 | PrtSc:1 | Pause:1"
+  ],
+  [
+   "main",
+   1.25,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.25,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.25,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.25,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5.25,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Right Ctrl:1.25 | Fn:1.25"
+  ],
+  [
+   "nav",
+   1.25,
+   "Insert:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   2.25,
+   "Delete:1 | Page Down:1"
+  ],
+  [
+   "nav",
+   4.25,
+   "Up:1"
+  ],
+  [
+   "arrows",
+   5.25,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "Esc": {
+   "main": "Esc",
+   "style": "small"
+  },
+  "Mode": {
+   "main": "Mode",
+   "style": "small"
+  },
+  "PrtSc": {
+   "main": "Prt Sc",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "Pause",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "Ins",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "Pg Up",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "Del",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "Pg Dn",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "small"
+  },
+  "Up": {
+   "main": "▲",
+   "style": "small"
+  },
+  "Left": {
+   "main": "◀",
+   "style": "small"
+  },
+  "Down": {
+   "main": "▼",
+   "style": "small"
+  },
+  "Right": {
+   "main": "▶",
+   "style": "small"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "⇥",
+   "style": "center"
+  },
+  "Caps Lock": {
+   "main": "⇪",
+   "style": "center"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Shift": {
+   "main": "⬆",
+   "style": "center"
+  },
+  "Right Shift": {
+   "main": "⬆",
+   "style": "center"
+  },
+  "Win": {
+   "main": "W",
+   "style": "logo"
+  }
+ },
+ "worn": {},
+ "legendColour": "#aab2f8",
+ "describe": {
+  "name": "Wooting 80HE, black, US ANSI",
+  "colours": {
+   "case": "#26272b",
+   "cap": "#4e4f55",
+   "legend": "#aab2f8"
+  },
+  "internals": {
+   "mechanism": "unknown",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json wooting-80he: Lekker L60 v2 Hall-effect switches with MX-style stems, a PC switch plate, silicone gasket mount; drawn with the MX plate-and-PCB build, the nearest the builder draws (its contacts are not the magnets and sensors)."
+   }
+  },
+  "switches": {
+   "family": "hall-effect",
+   "feel": "linear",
+   "analog": true,
+   "name": "Lekker L60 v2"
+  },
+  "frontHeightMm": 19.4,
+  "backHeightMm": 26.3,
+  "fitHeights": false,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": 0.25,
+  "caseSizeMm": [
+   346,
+   142
+  ],
+  "caseCentred": true,
+  "form": {
+   "size": "tkl",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:wooting-80he",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "other",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "double-shot",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "textured",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 4.0
+  },
+  "features": {
+   "lighting": {
+    "type": "rgb",
+    "litInPhoto": true,
+    "extras": [
+     "light-bar"
+    ]
+   }
+  },
+  "provenance": {
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "Every key counted on the photo (84) and its place measured along each row on cap-top centres: the F-row groups and the nav block 0.25 u apart, the arrows 0.5 u right of Fn, as in description/layouts/products.json catalog:wooting-80he."
+   },
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Sculpted OEM-like rows by their look from the front; not sourced (boards.json gives no profile)."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json wooting-80he",
+    "note": "catalog/boards.json wooting-80he: double-shot PBT, backlit."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI signs (@ on 2, \" on ', | on \\), English names."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.85,
+    "by": "claude",
+    "note": "Every legend read on zoomed crops. Shine-through legends drawn in their lit blue-violet as the photo shows them. The Wooting mark on the Windows key and the space bar's short line are left out (a private photo: nothing printed from it); the case's printed text and badge likewise."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Dark grey caps on a black case, read as plastic albedo: the caps read clearly lighter than the case in the photo (about #878892 against #4d4d55-#636670 lit), so a grey cap over a near-black case. All caps one colour."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.8,
+    "by": "claude",
+    "ref": "catalog/boards.json wooting-80he",
+    "note": "catalog/boards.json wooting-80he: 346 x 142 mm (official page; RTINGS 34.6 x 14.3 cm agrees), held with caseSizeMm and centred round the key grid (17.25 x 6.25 u at 19.05 mm: about 8.7 mm border at the sides, 11.5 mm front and back; the photo shows the side borders a little narrower than front and back, as that gives)."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "ref": "catalog/boards.json wooting-80he",
+    "note": "catalog/boards.json wooting-80he: front 19.4 mm without caps (28.4 mm with OEM caps); no back height. The back is assumed from the lowest 2.8 degree typing angle (feet in) over the 142 mm depth: 19.4 + 6.9 = 26.3 mm, which with the caps' 9 mm gives RTINGS' 35 mm (1.4 in) overall. Both held (fitHeights false): the photo sees the board almost face-on, so the silhouette says little about heights."
+   },
+   "/case/keySinkMm": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "ref": "catalog/boards.json wooting-80he",
+    "note": "From the sourced front heights: 28.4 mm with OEM caps less 19.4 mm without puts the bottom-row cap's top 9.0 mm over the front rim; the builder's OEM R4 cap is 9.25 mm tall, so its base sits 0.25 mm below the rim. The photo agrees: the caps stand clear above the top case, the plate and LEDs seen between them."
+   },
+   "/case": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json wooting-80he",
+    "note": "catalog/boards.json wooting-80he: PCR ABS case (Black), textured. Drawn as one rounded wedge; the top case's separate openings per F-row group, the lower shell's step at the front, the status LED bar, the USB-C port and the printed badge are not drawn. The acrylic stand is not part of the board (not modelled; the gold mask leaves it out)."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "ref": "catalog/boards.json wooting-80he",
+    "note": "catalog/boards.json wooting-80he: Lekker L60 v2 Hall-effect switches; Hall-effect switches are drawn as the MX build (MX-style stems on a plate over a PCB)."
+   },
+   "/switches": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "ref": "catalog/boards.json wooting-80he",
+    "note": "catalog/boards.json wooting-80he: Lekker L60 v2, analog Hall effect; linear by the switch's kind."
+   },
+   "/features/lighting": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "RGB backlight lit blue in the photo; the status LED bar right of Enter lit cyan (not drawn by the builder)."
+   }
+  }
+ }
+}

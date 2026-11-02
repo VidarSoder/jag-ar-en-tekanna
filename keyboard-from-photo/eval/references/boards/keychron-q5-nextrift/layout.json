@@ -1,0 +1,713 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01: a Keychron Q5 (the original, without a knob), a 96 % (1800) ANSI layout with Mac legends, 100 keys, straight from above on a wave-print mat. The F-row flush from Esc to Del and Home (15 keys), then End, PgUp, PgDn and a light key over the numpad; the number row 0.25 u below; the numpad (Num Lock printed num clear, / * -, 7-9 and a 2 u tall +, 4-6, 1-3 and a 2 u tall Enter, a 1 u 0 under the 2 and . under the 3) beside the main block; the arrows 0.25 u below the bottom row, the right arrow under the numpad's first column; a 1.75 u right Shift; the bottom row 1.25/1.25/1.25, a 6.25 u space bar and 1 u command, fn and control. Silver case; dark grey alphas, digits, F1-F4, F9-F12, space bar, arrows and the whole numpad; light grey modifiers, the ` key, F5-F8 and the nav keys; yellow Esc and Enter; white legends, shifted signs above the digits and punctuation. Homing bars on F, J, the numpad 5 and the up arrow (not drawn). A private gold photo: no decals, logos or printed text from the photo.",
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "fpad": [
+   15.6,
+   0
+  ],
+  "main": [
+   0,
+   0.25
+  ],
+  "pad": [
+   15.6,
+   0.25
+  ],
+  "arrows": [
+   13.25,
+   0.5
+  ]
+ },
+ "guess": [
+  85,
+  30,
+  45
+ ],
+ "perspective": true,
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1 | F1:1 | F2:1 | F3:1 | F4:1 | F5:1 | F6:1 | F7:1 | F8:1 | F9:1 | F10:1 | F11:1 | F12:1 | Del:1 | Home:1"
+  ],
+  [
+   "fpad",
+   0,
+   "End:1 | PgUp:1 | PgDn:1 | Light:1"
+  ],
+  [
+   "main",
+   1,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75"
+  ],
+  [
+   "main",
+   5,
+   "Ctrl:1.25 | Alt:1.25 | Cmd:1.25 | Space:6.25 | Right Cmd:1 | Fn:1 | Right Ctrl:1"
+  ],
+  [
+   "pad",
+   1,
+   "Num:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   3,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   4,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   5,
+   "_:1 | Pad 0:1 | Pad .:1"
+  ],
+  [
+   "arrows",
+   4,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "F1": {
+   "main": "☼",
+   "extra": [
+    "F1"
+   ],
+   "style": "fkey"
+  },
+  "F2": {
+   "main": "☀",
+   "extra": [
+    "F2"
+   ],
+   "style": "fkey"
+  },
+  "F3": {
+   "main": "⧉",
+   "extra": [
+    "F3"
+   ],
+   "style": "fkey"
+  },
+  "F4": {
+   "main": "▦",
+   "extra": [
+    "F4"
+   ],
+   "style": "fkey"
+  },
+  "F5": {
+   "main": "◡",
+   "extra": [
+    "F5"
+   ],
+   "style": "fkey"
+  },
+  "F6": {
+   "main": "◠",
+   "extra": [
+    "F6"
+   ],
+   "style": "fkey"
+  },
+  "F7": {
+   "main": "⏪",
+   "extra": [
+    "F7"
+   ],
+   "style": "fkey"
+  },
+  "F8": {
+   "main": "⏯",
+   "extra": [
+    "F8"
+   ],
+   "style": "fkey"
+  },
+  "F9": {
+   "main": "⏩",
+   "extra": [
+    "F9"
+   ],
+   "style": "fkey"
+  },
+  "F10": {
+   "main": "🔇",
+   "extra": [
+    "F10"
+   ],
+   "style": "fkey"
+  },
+  "F11": {
+   "main": "🔉",
+   "extra": [
+    "F11"
+   ],
+   "style": "fkey"
+  },
+  "F12": {
+   "main": "🔊",
+   "extra": [
+    "F12"
+   ],
+   "style": "fkey"
+  },
+  "Esc": {
+   "main": "esc",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "caps lock",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "⇧ shift",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "⇧ shift",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "control",
+   "style": "small"
+  },
+  "Alt": {
+   "main": "option",
+   "style": "small"
+  },
+  "Cmd": {
+   "main": "⌘",
+   "style": "small"
+  },
+  "Right Cmd": {
+   "main": "⌘",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "fn",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "ctrl",
+   "style": "small"
+  },
+  "Backspace": {
+   "main": "← backspace",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "↵ enter",
+   "style": "small"
+  },
+  "Del": {
+   "main": "del",
+   "style": "small"
+  },
+  "Home": {
+   "main": "home",
+   "style": "small"
+  },
+  "End": {
+   "main": "end",
+   "style": "small"
+  },
+  "PgUp": {
+   "main": "pgup",
+   "style": "small"
+  },
+  "PgDn": {
+   "main": "pgdn",
+   "style": "small"
+  },
+  "Light": {
+   "main": "💡",
+   "style": "small"
+  },
+  "Num": {
+   "main": "num\nclear",
+   "style": "small"
+  },
+  "Pad Enter": {
+   "main": "enter",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "tab",
+   "extra": [
+    "⇆"
+   ],
+   "style": "tab"
+  },
+  "Up": {
+   "main": "˄",
+   "style": "center"
+  },
+  "Left": {
+   "main": "‹",
+   "style": "center"
+  },
+  "Down": {
+   "main": "˅",
+   "style": "center"
+  },
+  "Right": {
+   "main": "›",
+   "style": "center"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "-",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad .": {
+   "main": ".",
+   "style": "center"
+  },
+  "Pad 0": {
+   "main": "0",
+   "style": "center"
+  },
+  "Pad 1": {
+   "main": "1",
+   "style": "center"
+  },
+  "Pad 2": {
+   "main": "2",
+   "style": "center"
+  },
+  "Pad 3": {
+   "main": "3",
+   "style": "center"
+  },
+  "Pad 4": {
+   "main": "4",
+   "style": "center"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "center"
+  },
+  "Pad 6": {
+   "main": "6",
+   "style": "center"
+  },
+  "Pad 7": {
+   "main": "7",
+   "style": "center"
+  },
+  "Pad 8": {
+   "main": "8",
+   "style": "center"
+  },
+  "Pad 9": {
+   "main": "9",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#f2f2f2",
+ "describe": {
+  "name": "Keychron Q5 (original, no knob), 96 % ANSI Mac, silver with dark and light grey caps, yellow Esc and Enter",
+  "colours": {
+   "case": "#c8c4bc",
+   "cap": "#6c6a68",
+   "legend": "#f2f2f2",
+   "keys": {
+    "F5": "#bdb9b2",
+    "F6": "#bdb9b2",
+    "F7": "#bdb9b2",
+    "F8": "#bdb9b2",
+    "Del": "#bdb9b2",
+    "Home": "#bdb9b2",
+    "End": "#bdb9b2",
+    "PgUp": "#bdb9b2",
+    "PgDn": "#bdb9b2",
+    "Light": "#bdb9b2",
+    "Backspace": "#bdb9b2",
+    "Tab": "#bdb9b2",
+    "Caps Lock": "#bdb9b2",
+    "Shift": "#bdb9b2",
+    "Right Shift": "#bdb9b2",
+    "\\": "#bdb9b2",
+    "Ctrl": "#bdb9b2",
+    "Alt": "#bdb9b2",
+    "Cmd": "#bdb9b2",
+    "Right Cmd": "#bdb9b2",
+    "Fn": "#bdb9b2",
+    "Right Ctrl": "#bdb9b2",
+    "Esc": "#e8c23a",
+    "Enter": "#e8c23a",
+    "`": "#bdb9b2"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "The Q5 is a gasket-mounted MX board (catalog/boards.json keychron-q5); drawn with the MX build's plate and PCB (the gasket is not drawn)."
+   }
+  },
+  "frontHeightMm": 22.6,
+  "backHeightMm": 35.8,
+  "cornerRadiusMm": 2.5,
+  "keySinkMm": 3.0,
+  "form": {
+   "size": "other",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:keychron-q5-max",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "flush",
+   "arrows": "inverted-t",
+   "navCluster": "other",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "osa",
+   "sculpt": "sculpted",
+   "dish": "spherical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "mac",
+    "method": "double-shot",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "anodised",
+   "keyExposure": "flush",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 2.5,
+   "heightMm": {
+    "front": 22.6,
+    "back": 35.8
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "ref": "catalog/boards.json keychron-q5",
+    "note": "The original Q-series boards came with OSA caps (the Q5 Max with KSA, catalog); the photo's round, sculpted caps look OSA."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json keychron-q5",
+    "note": "PBT double-shot."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json keychron-q5",
+    "note": "The Q5 Max's front 22.6 mm and back 35.8 mm without keycaps; the original Q5's own heights are not in the catalog (assumed alike)."
+   },
+   "/case/material": {
+    "source": "spec",
+    "confidence": 0.9,
+    "by": "claude",
+    "ref": "catalog/boards.json keychron-q5",
+    "note": "Aluminium; silver as seen."
+   },
+   "/case/keySinkMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The rim stands about at the caps' lower edge; not measurable from straight above (as the Q6 reference)."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "About 8 px at about 85 px per 19.05 mm."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI punctuation and Mac modifier names (control, option, command)."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 1.0,
+    "by": "claude",
+    "note": "A private gold photo (no open licence): no decals, logos or printed text are taken from it; the model is built without the photo."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "The straightened outline in key units times 19.05 mm (measured). catalog/boards.json keychron-q5 sources only the Q5 Max (408 x 145 mm), a wider board with a gapped F-row and a knob, so its size is not used for this original Q5 with a flush F-row; the original's own size is not in the catalog."
+   }
+  }
+ }
+}

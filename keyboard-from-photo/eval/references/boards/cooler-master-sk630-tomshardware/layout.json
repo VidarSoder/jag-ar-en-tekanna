@@ -1,0 +1,1620 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01 (sk630): a Cooler Master SK630, US ANSI, low profile, seen from the front left at a steep angle and turned about 37 degrees on a wooden desk (a monitor foot, glasses and a mouse round it), its RGB light on (violet at the left through blue to cyan at the right). 87 keys counted, read key by key: Esc and three groups of four F-keys (F1 at 2 u, gaps 0.5 u; F12 ends over Backspace's end), the F-row 1.2 u from the number row (measured: 1.19 u); ANSI main block (2 u Backspace with an arrow, 1.5 u | \\, 2.25 u Enter with a return arrow, 2.25 u left Shift, 2.75 u right Shift); bottom row Ctrl, Win, Alt (1.25 u each), a 6.25 u space bar, Alt, Win, the Cooler Master logo key (Fn) and Ctrl (1.25 u each); PrtSc, ScrLk, Pause and the nav block 0.25 u right of the main block, inverted-T arrows. The board is placed by 84 key-top centres (keys.py anchors, held): each cap's top face found as the grey patch between its darker front face, the lit gaps and the plate (a threshold on brightness and saturation, its connected pieces' centroids), matched to the layout through a homography fitted to the main block (rms 0.8 px); the space bar (its top split by a reflection) and F6/F7 (merged with the cable's plug behind them) are not anchors. Legends as printed: the number row and ` - = print the unshifted sign above the shifted one (the builder's stack style draws shift above, so those keys show the two swapped; the legend data is right); brackets and punctuation print the shifted sign on top; € on 5 (AltGr). F1 (a sun), F2-F4 (Red+, Green+, Blue+), F5 (sun M) and F8 (sun D) carry their lighting legends; the icons on F6, F7, F9-F12, PrtSc, ScrLk, Pause, the nav keys (media) and the arrows are too small to read and are left out. The arrows print chevrons (drawn as ∧ ∨ < >); the Fn key's Cooler Master logo is drawn as a hexagon outline. Legend colours per key are the lit colours sampled from each cap's legend pixels (the brightest third), as the photo shows them. The light under the caps on the plate is not drawn. A private photo: no logos or decals from it. Low caps drawn with the approximate low-uniform shape.",
+ "blocks": {
+  "f": [
+   0,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "fnav": [
+   15.25,
+   0
+  ],
+  "nav": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   15.25,
+   0
+  ]
+ },
+ "guess": [
+  60,
+  60,
+  60
+ ],
+ "boardU": [
+  18.25,
+  6.2
+ ],
+ "hold": true,
+ "anchors": [
+  {
+   "u": [
+    0.5,
+    0.5
+   ],
+   "px": [
+    194.1,
+    604.4
+   ],
+   "key": "Esc"
+  },
+  {
+   "u": [
+    2.5,
+    0.5
+   ],
+   "px": [
+    315.8,
+    531.5
+   ],
+   "key": "F1"
+  },
+  {
+   "u": [
+    3.5,
+    0.5
+   ],
+   "px": [
+    372.6,
+    495.5
+   ],
+   "key": "F2"
+  },
+  {
+   "u": [
+    4.5,
+    0.5
+   ],
+   "px": [
+    428.8,
+    462.2
+   ],
+   "key": "F3"
+  },
+  {
+   "u": [
+    5.5,
+    0.5
+   ],
+   "px": [
+    483.3,
+    427.8
+   ],
+   "key": "F4"
+  },
+  {
+   "u": [
+    7.0,
+    0.5
+   ],
+   "px": [
+    562.9,
+    379.4
+   ],
+   "key": "F5"
+  },
+  {
+   "u": [
+    10.0,
+    0.5
+   ],
+   "px": [
+    715.7,
+    286.0
+   ],
+   "key": "F8"
+  },
+  {
+   "u": [
+    11.5,
+    0.5
+   ],
+   "px": [
+    786.6,
+    241.7
+   ],
+   "key": "F9"
+  },
+  {
+   "u": [
+    12.5,
+    0.5
+   ],
+   "px": [
+    834.0,
+    212.9
+   ],
+   "key": "F10"
+  },
+  {
+   "u": [
+    13.5,
+    0.5
+   ],
+   "px": [
+    879.8,
+    183.9
+   ],
+   "key": "F11"
+  },
+  {
+   "u": [
+    14.5,
+    0.5
+   ],
+   "px": [
+    924.8,
+    156.1
+   ],
+   "key": "F12"
+  },
+  {
+   "u": [
+    0.5,
+    1.7
+   ],
+   "px": [
+    245.7,
+    657.0
+   ],
+   "key": "`"
+  },
+  {
+   "u": [
+    1.5,
+    1.7
+   ],
+   "px": [
+    306.6,
+    618.7
+   ],
+   "key": "1"
+  },
+  {
+   "u": [
+    2.5,
+    1.7
+   ],
+   "px": [
+    366.5,
+    581.2
+   ],
+   "key": "2"
+  },
+  {
+   "u": [
+    3.5,
+    1.7
+   ],
+   "px": [
+    423.7,
+    545.3
+   ],
+   "key": "3"
+  },
+  {
+   "u": [
+    4.5,
+    1.7
+   ],
+   "px": [
+    478.9,
+    510.0
+   ],
+   "key": "4"
+  },
+  {
+   "u": [
+    5.5,
+    1.7
+   ],
+   "px": [
+    535.1,
+    475.8
+   ],
+   "key": "5"
+  },
+  {
+   "u": [
+    6.5,
+    1.7
+   ],
+   "px": [
+    588.7,
+    442.6
+   ],
+   "key": "6"
+  },
+  {
+   "u": [
+    7.5,
+    1.7
+   ],
+   "px": [
+    640.3,
+    409.6
+   ],
+   "key": "7"
+  },
+  {
+   "u": [
+    8.5,
+    1.7
+   ],
+   "px": [
+    691.7,
+    377.0
+   ],
+   "key": "8"
+  },
+  {
+   "u": [
+    9.5,
+    1.7
+   ],
+   "px": [
+    741.6,
+    346.1
+   ],
+   "key": "9"
+  },
+  {
+   "u": [
+    10.5,
+    1.7
+   ],
+   "px": [
+    790.4,
+    314.5
+   ],
+   "key": "0"
+  },
+  {
+   "u": [
+    11.5,
+    1.7
+   ],
+   "px": [
+    838.5,
+    283.6
+   ],
+   "key": "-"
+  },
+  {
+   "u": [
+    12.5,
+    1.7
+   ],
+   "px": [
+    884.9,
+    254.3
+   ],
+   "key": "="
+  },
+  {
+   "u": [
+    14.0,
+    1.7
+   ],
+   "px": [
+    954.3,
+    210.9
+   ],
+   "key": "Backspace"
+  },
+  {
+   "u": [
+    0.75,
+    2.7
+   ],
+   "px": [
+    304.9,
+    692.6
+   ],
+   "key": "Tab"
+  },
+  {
+   "u": [
+    2.0,
+    2.7
+   ],
+   "px": [
+    381.2,
+    644.1
+   ],
+   "key": "Q"
+  },
+  {
+   "u": [
+    3.0,
+    2.7
+   ],
+   "px": [
+    439.9,
+    606.2
+   ],
+   "key": "W"
+  },
+  {
+   "u": [
+    4.0,
+    2.7
+   ],
+   "px": [
+    496.4,
+    569.8
+   ],
+   "key": "E"
+  },
+  {
+   "u": [
+    5.0,
+    2.7
+   ],
+   "px": [
+    552.6,
+    533.7
+   ],
+   "key": "R"
+  },
+  {
+   "u": [
+    6.0,
+    2.7
+   ],
+   "px": [
+    606.6,
+    499.2
+   ],
+   "key": "T"
+  },
+  {
+   "u": [
+    7.0,
+    2.7
+   ],
+   "px": [
+    660.0,
+    465.4
+   ],
+   "key": "Y"
+  },
+  {
+   "u": [
+    8.0,
+    2.7
+   ],
+   "px": [
+    710.7,
+    432.2
+   ],
+   "key": "U"
+  },
+  {
+   "u": [
+    9.0,
+    2.7
+   ],
+   "px": [
+    761.3,
+    399.7
+   ],
+   "key": "I"
+  },
+  {
+   "u": [
+    10.0,
+    2.7
+   ],
+   "px": [
+    811.2,
+    367.6
+   ],
+   "key": "O"
+  },
+  {
+   "u": [
+    11.0,
+    2.7
+   ],
+   "px": [
+    859.4,
+    336.2
+   ],
+   "key": "P"
+  },
+  {
+   "u": [
+    12.0,
+    2.7
+   ],
+   "px": [
+    907.5,
+    305.8
+   ],
+   "key": "["
+  },
+  {
+   "u": [
+    13.0,
+    2.7
+   ],
+   "px": [
+    953.4,
+    275.1
+   ],
+   "key": "]"
+  },
+  {
+   "u": [
+    14.25,
+    2.7
+   ],
+   "px": [
+    1010.1,
+    238.5
+   ],
+   "key": "\\"
+  },
+  {
+   "u": [
+    0.875,
+    3.7
+   ],
+   "px": [
+    358.1,
+    734.9
+   ],
+   "key": "Caps Lock"
+  },
+  {
+   "u": [
+    2.25,
+    3.7
+   ],
+   "px": [
+    440.4,
+    679.0
+   ],
+   "key": "A"
+  },
+  {
+   "u": [
+    3.25,
+    3.7
+   ],
+   "px": [
+    499.4,
+    640.9
+   ],
+   "key": "S"
+  },
+  {
+   "u": [
+    4.25,
+    3.7
+   ],
+   "px": [
+    556.3,
+    603.9
+   ],
+   "key": "D"
+  },
+  {
+   "u": [
+    5.25,
+    3.7
+   ],
+   "px": [
+    610.9,
+    566.7
+   ],
+   "key": "F"
+  },
+  {
+   "u": [
+    6.25,
+    3.7
+   ],
+   "px": [
+    665.2,
+    531.9
+   ],
+   "key": "G"
+  },
+  {
+   "u": [
+    7.25,
+    3.7
+   ],
+   "px": [
+    717.7,
+    497.6
+   ],
+   "key": "H"
+  },
+  {
+   "u": [
+    8.25,
+    3.7
+   ],
+   "px": [
+    768.9,
+    463.1
+   ],
+   "key": "J"
+  },
+  {
+   "u": [
+    9.25,
+    3.7
+   ],
+   "px": [
+    819.5,
+    430.6
+   ],
+   "key": "K"
+  },
+  {
+   "u": [
+    10.25,
+    3.7
+   ],
+   "px": [
+    868.5,
+    398.1
+   ],
+   "key": "L"
+  },
+  {
+   "u": [
+    11.25,
+    3.7
+   ],
+   "px": [
+    917.2,
+    366.3
+   ],
+   "key": ";"
+  },
+  {
+   "u": [
+    12.25,
+    3.7
+   ],
+   "px": [
+    964.9,
+    334.8
+   ],
+   "key": "'"
+  },
+  {
+   "u": [
+    13.875,
+    3.7
+   ],
+   "px": [
+    1039.8,
+    284.4
+   ],
+   "key": "Enter"
+  },
+  {
+   "u": [
+    1.125,
+    4.7
+   ],
+   "px": [
+    418.5,
+    772.3
+   ],
+   "key": "Shift"
+  },
+  {
+   "u": [
+    2.75,
+    4.7
+   ],
+   "px": [
+    517.0,
+    705.6
+   ],
+   "key": "Z"
+  },
+  {
+   "u": [
+    3.75,
+    4.7
+   ],
+   "px": [
+    574.2,
+    666.9
+   ],
+   "key": "X"
+  },
+  {
+   "u": [
+    4.75,
+    4.7
+   ],
+   "px": [
+    630.6,
+    628.7
+   ],
+   "key": "C"
+  },
+  {
+   "u": [
+    5.75,
+    4.7
+   ],
+   "px": [
+    684.9,
+    592.3
+   ],
+   "key": "V"
+  },
+  {
+   "u": [
+    6.75,
+    4.7
+   ],
+   "px": [
+    738.1,
+    556.0
+   ],
+   "key": "B"
+  },
+  {
+   "u": [
+    7.75,
+    4.7
+   ],
+   "px": [
+    790.1,
+    521.4
+   ],
+   "key": "N"
+  },
+  {
+   "u": [
+    8.75,
+    4.7
+   ],
+   "px": [
+    841.0,
+    487.3
+   ],
+   "key": "M"
+  },
+  {
+   "u": [
+    9.75,
+    4.7
+   ],
+   "px": [
+    891.0,
+    453.3
+   ],
+   "key": ","
+  },
+  {
+   "u": [
+    10.75,
+    4.7
+   ],
+   "px": [
+    939.7,
+    420.8
+   ],
+   "key": "."
+  },
+  {
+   "u": [
+    11.75,
+    4.7
+   ],
+   "px": [
+    987.2,
+    388.4
+   ],
+   "key": "/"
+  },
+  {
+   "u": [
+    13.625,
+    4.7
+   ],
+   "px": [
+    1074.6,
+    329.8
+   ],
+   "key": "Right Shift"
+  },
+  {
+   "u": [
+    0.625,
+    5.7
+   ],
+   "px": [
+    436.4,
+    841.1
+   ],
+   "key": "Ctrl"
+  },
+  {
+   "u": [
+    1.875,
+    5.7
+   ],
+   "px": [
+    512.6,
+    788.7
+   ],
+   "key": "Win"
+  },
+  {
+   "u": [
+    3.125,
+    5.7
+   ],
+   "px": [
+    585.7,
+    736.4
+   ],
+   "key": "Alt"
+  },
+  {
+   "u": [
+    10.625,
+    5.7
+   ],
+   "px": [
+    981.1,
+    463.3
+   ],
+   "key": "Right Alt"
+  },
+  {
+   "u": [
+    11.875,
+    5.7
+   ],
+   "px": [
+    1041.6,
+    422.3
+   ],
+   "key": "Right Win"
+  },
+  {
+   "u": [
+    13.125,
+    5.7
+   ],
+   "px": [
+    1100.2,
+    382.4
+   ],
+   "key": "Fn"
+  },
+  {
+   "u": [
+    14.375,
+    5.7
+   ],
+   "px": [
+    1156.5,
+    342.7
+   ],
+   "key": "Right Ctrl"
+  },
+  {
+   "u": [
+    15.75,
+    0.5
+   ],
+   "px": [
+    978.2,
+    123.2
+   ],
+   "key": "PrtSc"
+  },
+  {
+   "u": [
+    16.75,
+    0.5
+   ],
+   "px": [
+    1021.5,
+    95.5
+   ],
+   "key": "ScrLk"
+  },
+  {
+   "u": [
+    17.75,
+    0.5
+   ],
+   "px": [
+    1064.6,
+    68.9
+   ],
+   "key": "Pause"
+  },
+  {
+   "u": [
+    15.75,
+    1.7
+   ],
+   "px": [
+    1029.9,
+    162.5
+   ],
+   "key": "Insert"
+  },
+  {
+   "u": [
+    16.75,
+    1.7
+   ],
+   "px": [
+    1073.9,
+    134.5
+   ],
+   "key": "Home"
+  },
+  {
+   "u": [
+    17.75,
+    1.7
+   ],
+   "px": [
+    1116.0,
+    106.8
+   ],
+   "key": "Page Up"
+  },
+  {
+   "u": [
+    15.75,
+    2.7
+   ],
+   "px": [
+    1075.0,
+    196.6
+   ],
+   "key": "Delete"
+  },
+  {
+   "u": [
+    16.75,
+    2.7
+   ],
+   "px": [
+    1119.1,
+    167.8
+   ],
+   "key": "End"
+  },
+  {
+   "u": [
+    17.75,
+    2.7
+   ],
+   "px": [
+    1161.8,
+    139.8
+   ],
+   "key": "Page Down"
+  },
+  {
+   "u": [
+    16.75,
+    4.7
+   ],
+   "px": [
+    1211.7,
+    236.3
+   ],
+   "key": "Up"
+  },
+  {
+   "u": [
+    15.75,
+    5.7
+   ],
+   "px": [
+    1215.9,
+    302.3
+   ],
+   "key": "Left"
+  },
+  {
+   "u": [
+    16.75,
+    5.7
+   ],
+   "px": [
+    1259.9,
+    272.0
+   ],
+   "key": "Down"
+  },
+  {
+   "u": [
+    17.75,
+    5.7
+   ],
+   "px": [
+    1302.2,
+    242.3
+   ],
+   "key": "Right"
+  }
+ ],
+ "profile": "low-uniform",
+ "rows": [
+  [
+   "f",
+   0,
+   "Esc:1 | _:1 | F1:1 | F2:1 | F3:1 | F4:1 | _:0.5 | F5:1 | F6:1 | F7:1 | F8:1 | _:0.5 | F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "main",
+   1.2,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.2,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.2,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5.2,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Right Win:1.25 | Fn:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "fnav",
+   0,
+   "PrtSc:1 | ScrLk:1 | Pause:1"
+  ],
+  [
+   "nav",
+   1.2,
+   "Insert:1 | Home:1 | Page Up:1"
+  ],
+  [
+   "nav",
+   2.2,
+   "Delete:1 | End:1 | Page Down:1"
+  ],
+  [
+   "arrows",
+   4.2,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.2,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "ESC",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "extra": [
+    "☼"
+   ],
+   "style": "fkey"
+  },
+  "F2": {
+   "main": "F2",
+   "extra": [
+    "Red+"
+   ],
+   "style": "fkey"
+  },
+  "F3": {
+   "main": "F3",
+   "extra": [
+    "Green+"
+   ],
+   "style": "fkey"
+  },
+  "F4": {
+   "main": "F4",
+   "extra": [
+    "Blue+"
+   ],
+   "style": "fkey"
+  },
+  "F5": {
+   "main": "F5",
+   "extra": [
+    "☼M"
+   ],
+   "style": "fkey"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "extra": [
+    "☼D"
+   ],
+   "style": "fkey"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "altgr": "€",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "left"
+  },
+  "Tab": {
+   "main": "TAB",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "CAPSLK",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "SHIFT",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Space": {
+   "main": "—",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "ALT",
+   "style": "small"
+  },
+  "Right Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Fn": {
+   "main": "⬡",
+   "style": "center"
+  },
+  "Right Ctrl": {
+   "main": "CTRL",
+   "style": "small"
+  },
+  "PrtSc": {
+   "main": "PRT\nSC",
+   "style": "small"
+  },
+  "ScrLk": {
+   "main": "SCR\nLK",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "PAUSE",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "INS",
+   "style": "small"
+  },
+  "Home": {
+   "main": "HOME",
+   "style": "small"
+  },
+  "Page Up": {
+   "main": "PGUP",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "DEL",
+   "style": "small"
+  },
+  "End": {
+   "main": "END",
+   "style": "small"
+  },
+  "Page Down": {
+   "main": "PGDN",
+   "style": "small"
+  },
+  "Up": {
+   "main": "∧",
+   "style": "center"
+  },
+  "Left": {
+   "main": "<",
+   "style": "center"
+  },
+  "Down": {
+   "main": "∨",
+   "style": "center"
+  },
+  "Right": {
+   "main": ">",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#8c96e8",
+ "legendColours": {
+  "Esc": "#9383db",
+  "F1": "#7f89a6",
+  "F2": "#9198a7",
+  "F3": "#828ab1",
+  "F4": "#8da2ed",
+  "F5": "#8ea5f1",
+  "F8": "#85b8e7",
+  "F9": "#7bb8dc",
+  "F10": "#96a3a5",
+  "F11": "#68b5be",
+  "F12": "#49b6be",
+  "`": "#7678a6",
+  "1": "#9294dd",
+  "2": "#9398d9",
+  "3": "#9eabed",
+  "4": "#9caaf4",
+  "5": "#9aaef6",
+  "6": "#9eb2f7",
+  "7": "#92aee1",
+  "8": "#a2c0f8",
+  "9": "#91c0ef",
+  "0": "#8dcaeb",
+  "-": "#78abc8",
+  "=": "#74bccb",
+  "Backspace": "#62d5e0",
+  "Tab": "#9395c1",
+  "Q": "#abadfc",
+  "W": "#a4aec4",
+  "E": "#a5b4fc",
+  "R": "#a8aec3",
+  "T": "#9fb4fd",
+  "Y": "#a0a8b9",
+  "U": "#9daff0",
+  "I": "#96acd4",
+  "O": "#9fb6d5",
+  "P": "#9ebedc",
+  "[": "#99a7ab",
+  "]": "#88b0be",
+  "\\": "#8d9291",
+  "Caps Lock": "#9a92dc",
+  "A": "#aab0f6",
+  "S": "#a4aefa",
+  "D": "#a8b8fe",
+  "F": "#aebbff",
+  "G": "#a8bafe",
+  "H": "#a0bbff",
+  "J": "#98b8fc",
+  "K": "#9ac0fc",
+  "L": "#97c5f6",
+  ";": "#82b2ce",
+  "'": "#78bde0",
+  "Enter": "#6dd8d8",
+  "Shift": "#9d96dd",
+  "Z": "#a8a9f2",
+  "X": "#a6affc",
+  "C": "#9badfa",
+  "V": "#a8b4fe",
+  "B": "#afc1ff",
+  "N": "#9dbeff",
+  "M": "#9fc2fe",
+  ",": "#97bef2",
+  ".": "#93c2f7",
+  "/": "#8dc0e4",
+  "Right Shift": "#74d3d5",
+  "Ctrl": "#8e89dd",
+  "Win": "#b4b6f4",
+  "Alt": "#9b9ded",
+  "Right Alt": "#95bff2",
+  "Right Win": "#9bcdf6",
+  "Fn": "#89bacf",
+  "Right Ctrl": "#67d2d3",
+  "PrtSc": "#0fb2a9",
+  "ScrLk": "#2aa797",
+  "Pause": "#778b82",
+  "Insert": "#3fc0bd",
+  "Home": "#25c4b6",
+  "Page Up": "#1ebea3",
+  "Delete": "#5bbcb8",
+  "End": "#909e98",
+  "Page Down": "#50bcae",
+  "Up": "#43c2b7",
+  "Left": "#6fc9c0",
+  "Down": "#4bc9bb",
+  "Right": "#4fc4a9"
+ },
+ "describe": {
+  "name": "Cooler Master SK630, US",
+  "colours": {
+   "case": "#a9aaad",
+   "cap": "#303133",
+   "legend": "#8c96e8"
+  },
+  "internals": {
+   "mechanism": "cherry-mx-low-profile",
+   "resolution": {
+    "step": "global",
+    "build": "choc-v1-plate-pcb",
+    "note": "The SK630 is sold with Cherry MX Low Profile RGB switches (general knowledge; catalog/boards.json has no SK630 entry and the photo does not show the switches): drawn with the mechanism's fallback build, the low-profile plate and PCB (mechanisms.json cherry-mx-low-profile)."
+   }
+  },
+  "frontHeightMm": 10.3,
+  "backHeightMm": 13.5,
+  "cornerRadiusMm": 3.0,
+  "keySinkMm": -2.5,
+  "form": {
+   "size": "tkl",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "low-profile"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:tkl_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "low-profile",
+   "sculpt": "uniform",
+   "dish": "spherical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "unknown",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "brushed",
+   "keyExposure": "floating",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 3.0
+  },
+  "features": {
+   "lighting": {
+    "type": "rgb",
+    "litInPhoto": true,
+    "extras": []
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Low, flat-topped caps floating over the plate; drawn with the builder's approximate low-uniform shape."
+   },
+   "/keycaps/material": {
+    "source": "assumed",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "ABS assumed (shine-through legends, a matte finish); not in catalog/boards.json."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US punctuation (@ on 2, \" on ', | over \\), English names, € on 5 as an extra sign."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Dark grey caps, read as the plastic (the photo's bright exposure lightens them). The legends are shine-through, lit violet to cyan by the RGB light: drawn per key in the lit colour sampled from the photo, not the unlit print."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.55,
+    "by": "claude",
+    "note": "catalog/boards.json has no SK630 entry (cooler-master-sk-ck is the SK622, a 60 %): the size is the key grid at the standard 19.05 mm pitch with the case's extent fitted to the gold silhouette through the fitted camera (seen about 41 degrees off vertical, make-reference's refine_case, heights held), starting from the top face's corners read by eye (answers file); 356.6 x 126.4 mm. The back edge lies under the F-row's caps (they overhang it), so the back-right corner is inferred; the borders came out 4.4 mm left, 5.5 mm back, 4.5 mm right and 2.8 mm front of the key grid, which matches the photo's thin front and side borders by eye."
+   },
+   "/case/heightMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "catalog/boards.json has no SK630 entry. A first build fitted both heights to the gold silhouette (10.3 mm front, 19.4 mm back, IoU 98.60 %); the back's height is not settled by the silhouette from this view (the back edge lies under the F-row's caps), and the case's left end face reads about as thick at the back as at the front in the photo, so a mild wedge is held instead: the fitted 10.3 mm front and 13.5 mm back (IoU 98.66 %). Both clear the low-profile switch stack below the plate (Cherry MX Low Profile, 11.9 mm overall)."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Caps float over the plate: their tops about 9.5 mm above it (the 7 mm approximate low-uniform cap set 2.5 mm proud of the case top), judged on the photo against the caps' size and in line with Cherry MX Low Profile's 11.9 mm overall switch height (mechanisms.json)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Silver-grey brushed aluminium top plate."
+   },
+   "/features": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "RGB lighting, lit in the photo. No buttons or rollers on the case top. The Cooler Master logo and any printing on the case are left out (a private photo gives no decals)."
+   }
+  },
+  "fitHeights": false
+ }
+}

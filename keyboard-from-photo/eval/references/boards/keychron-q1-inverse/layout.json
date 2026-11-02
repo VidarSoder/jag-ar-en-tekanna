@@ -1,0 +1,754 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-01: a Keychron Q1 (the original, without a knob: an Ins key stands where the Q1 Max has its knob), 75 % ANSI with Mac legends, 82 keys, straight from above on a green cutting mat. The F-row in groups 0.25 u apart (Esc; F1-F4; F5-F8; F9-F12; Del; Ins), the number row 0.25 u below it, a column of PgUp, PgDn and Home 0.25 u right of the main block, the arrows 0.25 u below the bottom row under a 1.75 u right Shift; the bottom row 1.25/1.25/1.25, a 6.25 u space bar and 1 u command, fn and control. White caps with dark legends (letters, digits, punctuation, F1-F4, F9-F12, space bar and arrows), dark slate-grey caps with white legends (F5-F8, Del, Ins, the modifiers, the nav column), a red Esc. Legends at the top of each cap, centred; digits and their shifted signs side by side. Homing bars on F and J (not drawn). A private gold photo: no decals, logos or printed text from the photo.",
+ "blocks": {
+  "esc": [
+   0.06,
+   -0.12
+  ],
+  "f1": [
+   1.25,
+   -0.12
+  ],
+  "f5": [
+   5.5,
+   -0.12
+  ],
+  "f9": [
+   9.75,
+   -0.12
+  ],
+  "fdel": [
+   13.96,
+   -0.12
+  ],
+  "main": [
+   0,
+   0.25
+  ],
+  "nav": [
+   15.25,
+   0.25
+  ],
+  "arrows": [
+   13.25,
+   0.5
+  ]
+ },
+ "guess": [
+  89,
+  30,
+  62
+ ],
+ "fitAxes": {
+  "esc": "x",
+  "f1": "x",
+  "f5": "x",
+  "f9": "x",
+  "fdel": "x"
+ },
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fdel",
+   0,
+   "Del:1 | _:0.25 | Ins:1"
+  ],
+  [
+   "main",
+   1,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:1.75"
+  ],
+  [
+   "main",
+   5,
+   "Ctrl:1.25 | Alt:1.25 | Cmd:1.25 | Space:6.25 | Right Cmd:1 | Fn:1 | Right Ctrl:1"
+  ],
+  [
+   "nav",
+   1,
+   "PgUp:1"
+  ],
+  [
+   "nav",
+   2,
+   "PgDn:1"
+  ],
+  [
+   "nav",
+   3,
+   "Home:1"
+  ],
+  [
+   "arrows",
+   4,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "extra": [
+    "~"
+   ],
+   "style": "corners"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "extra": [
+    "!"
+   ],
+   "style": "corners"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "extra": [
+    "@"
+   ],
+   "style": "corners"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "extra": [
+    "#"
+   ],
+   "style": "corners"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "extra": [
+    "$"
+   ],
+   "style": "corners"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "extra": [
+    "%"
+   ],
+   "style": "corners"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "extra": [
+    "^"
+   ],
+   "style": "corners"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "extra": [
+    "&"
+   ],
+   "style": "corners"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "extra": [
+    "*"
+   ],
+   "style": "corners"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "extra": [
+    "("
+   ],
+   "style": "corners"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "extra": [
+    ")"
+   ],
+   "style": "corners"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "extra": [
+    "_"
+   ],
+   "style": "corners"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "extra": [
+    "+"
+   ],
+   "style": "corners"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "extra": [
+    "{"
+   ],
+   "style": "corners"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "extra": [
+    "}"
+   ],
+   "style": "corners"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "extra": [
+    "|"
+   ],
+   "style": "corners"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "extra": [
+    ":"
+   ],
+   "style": "corners"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "extra": [
+    "\""
+   ],
+   "style": "corners"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "extra": [
+    "<"
+   ],
+   "style": "corners"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "extra": [
+    ">"
+   ],
+   "style": "corners"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "extra": [
+    "?"
+   ],
+   "style": "corners"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "F1": {
+   "main": "☼",
+   "extra": [
+    "F1"
+   ],
+   "style": "fkey"
+  },
+  "F2": {
+   "main": "☀",
+   "extra": [
+    "F2"
+   ],
+   "style": "fkey"
+  },
+  "F3": {
+   "main": "⧉",
+   "extra": [
+    "F3"
+   ],
+   "style": "fkey"
+  },
+  "F4": {
+   "main": "▦",
+   "extra": [
+    "F4"
+   ],
+   "style": "fkey"
+  },
+  "F5": {
+   "main": "◡",
+   "extra": [
+    "F5"
+   ],
+   "style": "fkey"
+  },
+  "F6": {
+   "main": "◠",
+   "extra": [
+    "F6"
+   ],
+   "style": "fkey"
+  },
+  "F7": {
+   "main": "⏪",
+   "extra": [
+    "F7"
+   ],
+   "style": "fkey"
+  },
+  "F8": {
+   "main": "⏯",
+   "extra": [
+    "F8"
+   ],
+   "style": "fkey"
+  },
+  "F9": {
+   "main": "⏩",
+   "extra": [
+    "F9"
+   ],
+   "style": "fkey"
+  },
+  "F10": {
+   "main": "🔇",
+   "extra": [
+    "F10"
+   ],
+   "style": "fkey"
+  },
+  "F11": {
+   "main": "🔉",
+   "extra": [
+    "F11"
+   ],
+   "style": "fkey"
+  },
+  "F12": {
+   "main": "🔊",
+   "extra": [
+    "F12"
+   ],
+   "style": "fkey"
+  },
+  "Esc": {
+   "main": "esc",
+   "style": "fkey"
+  },
+  "Del": {
+   "main": "del",
+   "style": "fkey"
+  },
+  "Ins": {
+   "main": "ins",
+   "style": "fkey"
+  },
+  "PgUp": {
+   "main": "pgup",
+   "style": "fkey"
+  },
+  "PgDn": {
+   "main": "pgdn",
+   "style": "fkey"
+  },
+  "Home": {
+   "main": "home",
+   "style": "fkey"
+  },
+  "Tab": {
+   "main": "tab",
+   "style": "fkey"
+  },
+  "Caps Lock": {
+   "main": "caps",
+   "style": "fkey"
+  },
+  "Shift": {
+   "main": "shift",
+   "style": "fkey"
+  },
+  "Right Shift": {
+   "main": "shift",
+   "style": "fkey"
+  },
+  "Ctrl": {
+   "main": "ctrl",
+   "style": "fkey"
+  },
+  "Alt": {
+   "main": "option",
+   "style": "fkey"
+  },
+  "Cmd": {
+   "main": "⌘",
+   "style": "fkey"
+  },
+  "Right Cmd": {
+   "main": "⌘",
+   "style": "fkey"
+  },
+  "Fn": {
+   "main": "fn",
+   "style": "fkey"
+  },
+  "Right Ctrl": {
+   "main": "ctrl",
+   "style": "fkey"
+  },
+  "Backspace": {
+   "main": "⟵",
+   "style": "center"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Space": {
+   "main": "⎯⎯⎯",
+   "style": "fkey"
+  },
+  "Up": {
+   "main": "˄",
+   "style": "center"
+  },
+  "Left": {
+   "main": "‹",
+   "style": "center"
+  },
+  "Down": {
+   "main": "˅",
+   "style": "center"
+  },
+  "Right": {
+   "main": "›",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#2a2d33",
+ "legendColours": {
+  "F5": "#f2f2f2",
+  "F6": "#f2f2f2",
+  "F7": "#f2f2f2",
+  "F8": "#f2f2f2",
+  "Del": "#f2f2f2",
+  "Ins": "#f2f2f2",
+  "`": "#f2f2f2",
+  "Backspace": "#f2f2f2",
+  "PgUp": "#f2f2f2",
+  "Tab": "#f2f2f2",
+  "\\": "#f2f2f2",
+  "PgDn": "#f2f2f2",
+  "Caps Lock": "#f2f2f2",
+  "Enter": "#f2f2f2",
+  "Home": "#f2f2f2",
+  "Shift": "#f2f2f2",
+  "Right Shift": "#f2f2f2",
+  "Ctrl": "#f2f2f2",
+  "Alt": "#f2f2f2",
+  "Cmd": "#f2f2f2",
+  "Right Cmd": "#f2f2f2",
+  "Fn": "#f2f2f2",
+  "Right Ctrl": "#f2f2f2",
+  "Esc": "#f2f2f2"
+ },
+ "describe": {
+  "name": "Keychron Q1 (original, no knob), 75 % ANSI Mac, white and slate caps, red Esc",
+  "colours": {
+   "case": "#26292e",
+   "cap": "#e6e4df",
+   "legend": "#2a2d33",
+   "keys": {
+    "F5": "#4b5162",
+    "F6": "#4b5162",
+    "F7": "#4b5162",
+    "F8": "#4b5162",
+    "Del": "#4b5162",
+    "Ins": "#4b5162",
+    "`": "#4b5162",
+    "Backspace": "#4b5162",
+    "PgUp": "#4b5162",
+    "Tab": "#4b5162",
+    "\\": "#4b5162",
+    "PgDn": "#4b5162",
+    "Caps Lock": "#4b5162",
+    "Enter": "#4b5162",
+    "Home": "#4b5162",
+    "Shift": "#4b5162",
+    "Right Shift": "#4b5162",
+    "Ctrl": "#4b5162",
+    "Alt": "#4b5162",
+    "Cmd": "#4b5162",
+    "Right Cmd": "#4b5162",
+    "Fn": "#4b5162",
+    "Right Ctrl": "#4b5162",
+    "Esc": "#d8574d"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "The Q1 is a gasket-mounted MX board (Gateron G Pro on the original, catalog/boards.json keychron-q1 notes); drawn with the MX build's plate and PCB (the gasket is not drawn)."
+   }
+  },
+  "frontHeightMm": 20.7,
+  "backHeightMm": 31.8,
+  "cornerRadiusMm": 2.5,
+  "keySinkMm": 3.0,
+  "cornersInCamera": true,
+  "form": {
+   "size": "75",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "catalog:keychron-q1-max",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "short-with-arrow",
+   "backspace": "2u",
+   "bottomRow": "other",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "column",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "osa",
+   "sculpt": "sculpted",
+   "dish": "spherical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "mac",
+    "method": "double-shot",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "anodised",
+   "keyExposure": "flush",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 2.5,
+   "heightMm": {
+    "front": 20.7,
+    "back": 31.8
+   }
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "spec",
+    "confidence": 0.5,
+    "by": "claude",
+    "ref": "catalog/boards.json keychron-q1",
+    "note": "The original Q1 came with OSA caps (catalog notes); the photo's round, sculpted caps agree. The builder draws OSA from its profile table."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json keychron-q1",
+    "note": "PBT double-shot, as the Q-series' stock caps."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json keychron-q1",
+    "note": "The Q1 Max's front 20.7 mm and back 31.8 mm without keycaps; the original Q1's own heights are not in the catalog (assumed alike: the same case design)."
+   },
+   "/case/material": {
+    "source": "spec",
+    "confidence": 0.9,
+    "by": "claude",
+    "ref": "catalog/boards.json keychron-q1",
+    "note": "CNC aluminium, dark grey (Carbon Black) as seen."
+   },
+   "/case/keySinkMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The rim stands about at the caps' lower edge; not measurable from straight above (as the Q6 reference)."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "About 6 px at about 89 px per 19.05 mm: nearly square corners."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI punctuation and Mac modifier names (ctrl, option, the command sign)."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 1.0,
+    "by": "claude",
+    "note": "A private gold photo (no open licence): no decals, logos or printed text are taken from it; the model is built without the photo."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "The straightened outline in key units times 19.05 mm; the Q1 Max's sourced size is 327.5 x 145 mm (catalog/boards.json keychron-q1)."
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "kbdfans-tofu60-keebtalk",
+  "corners": [
+    [0.2667, 0.4035],
+    [0.9094, 0.4056],
+    [0.9099, 0.7264],
+    [0.2635, 0.7146]
+  ],
+  "reading": {
+    "ref": "qmk:60_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#c0bfbc",
+      "alphaCap": "#e8e6df",
+      "alphaLegend": "#1a1a1a",
+      "modifierCap": "#e8e6df",
+      "accentCap": null
+    }
+  },
+  "notes": "A KBDfans Tofu 60 % in a silver aluminium case with a GMK Pristine style set, from straight above on a wooden desk; the separate numpad on the left and the cable and USB plug behind the back edge are not part of the board. 60 % ANSI, 61 keys, key for key qmk:60_ansi: Esc in the number row's first slot, a 2 u Backspace; Tab 1.5, backslash 1.5; Caps Lock 1.75, Enter 2.25; left Shift 2.25, right Shift 2.75; Ctrl, Code, Alt at 1.25 u, a 6.25 u blank space bar, Alt, Code, a menu icon and Ctrl at 1.25 u. Every cap the same white with black legends (modifiers too, no accent): letters at the upper left, the number row and punctuation stacked, an outline arrow before Shift, arrows on Backspace and Enter, Tab between two arrows. Profile cherry is a cue (a GMK set with Code keys), not seen from straight above. Build mx-plate-pcb: MX-style caps in a Tofu60 tray-mount case; the switches are not seen. Colours read under a warm light: the white caps read cream, the case's silver reads beige at the back and bluish on the right; the colours given are the plastic's and metal's own as judged by eye. Corners: the outer outline of the case's top rim, read on 6x zoom crops of the four corners; from straight above no side face is seen. The front edge lies about 17 px lower at the right than at the left while the back is nearly level: a slight camera tilt, the key grid skews with it.",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude)"
+}
