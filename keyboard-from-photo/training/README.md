@@ -174,7 +174,8 @@ training/
 │   │                  sizes, layouts sold, a QMK folder for 3,402, one picture each: 225 free, the rest reference only)
 │   ├── keyboard-dataset-2026-11-01.md  the README that came with those two
 │   ├── keyboard-photos-datasets-2026-11-02.csv  our list from public datasets (find-dataset-photos.py), with each
-│   │                  keyboard's box; photos where it covers under 4 % are not fetched
+│   │                  keyboard's box; photos where it covers under 4 % are not fetched. 5,717 photos: COCO 2,208,
+│   │                  LVIS 643, Open Images (train, validation, test) 2,866; 3,805 at 4 % or more
 │   ├── shop-photos-2026-11-02.csv  the shops' product pictures of catalogue models (retail.py), saved on the SSD;
 │   │                  private like the catalogue's (only the links are here)
 │   ├── catalogue-photo-finds-2026-11-02.csv  more pictures of catalogue models (Commons, product pages); links only
