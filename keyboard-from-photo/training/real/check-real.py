@@ -9,8 +9,9 @@ Per photo, from its mask and the teacher's soft alpha:
 - edges: how much of the mask's outline lies on the photo's border (cut off by the frame);
 - unsure: the share of the mask's pixels the teacher put between 0.25 and 0.75;
 - agree: with --second <teacher> (the owner's rule: two independent judges), the IoU of the
-  teacher's mask and a second teacher's (mask-second.py), good from 0.95: lite and BEN2 fail in
-  different places, so where they agree both are right; and our own reader (--reader, a run that
+  teacher's mask and a second teacher's (mask-second.py), good from --agree (0.95 for BEN2; the big
+  teacher t1-large-dinov3 since 2026-11-02, its threshold measured on the gold photos), and with --trim the
+  mask trained on is cut to the second's (cables and plugs at the case off); and our own reader (--reader, a run that
   beats r3 on gold) must see roughly the same thing (IoU from 0.5, "reader"): the teachers outline
   the most prominent object, so a whole computer, a monitor or a toy on the keys can satisfy both of
   them while the reader, which looks for a keyboard, does not agree. Without it, how well the teacher's mask
@@ -121,8 +122,15 @@ def letterbox(im, fill, side=SIDE):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--second")
+    parser.add_argument("--agree", type=float, default=SECOND[0]["agree"][0],
+                        help="the IoU the second teacher must reach with the first (good; near the edge from 0.05 under): "
+                        "0.95 for BEN2, measured per teacher on the gold photos")
     parser.add_argument("--reader", default="r3")
     parser.add_argument("--labels", type=Path)
+    parser.add_argument("--trim", type=float, default=0.0,
+                        help="with --second: the mask trained on is the first teacher's cut to the second's grown by this share of "
+                        "the photo's longer side (what the second does not see as keyboard, a cable or a plug at the case, is cut "
+                        "off; lite's sharper edge kept); the checks are made on the first teacher's mask as it is")
     parser.add_argument("--write-private-hashes", type=Path, help="write the private gold photos' hashes (JSON) here and stop: "
                         "made where the photos are, so the check can run on a machine that never gets them")
     parser.add_argument("--private-hashes", type=Path, help="the private gold photos' hashes from --write-private-hashes, "
@@ -130,8 +138,8 @@ def main():
     args, _ = parser.parse_known_args()
     second = args.second
     if second:
-        RANGES.update(SECOND[0])
-        NEAR.update(SECOND[1])
+        RANGES.update({"agree": (args.agree, 1.01)})
+        NEAR.update({"agree": (args.agree - 0.05, 1.01)})
     gold = json.loads((GOLD / "gold.json").read_text())
     if args.private_hashes:
         made = json.loads(args.private_hashes.read_text())
@@ -175,9 +183,13 @@ def main():
         if (other and not other.exists()) or (kinds and name not in kinds):
             rows.append({"id": name, "verdict": "unjudged", "why": ["no second mask" if other and not other.exists() else "no kind"]})
             continue
+        trained = mask
         if other:
             theirs = np.asarray(Image.open(other).convert("L")) > 127
             agree = round(float((mask & theirs).sum() / max(1, (mask | theirs).sum())), 4)
+            if args.trim > 0:
+                grown = ndimage.binary_dilation(theirs, structure=np.ones((3, 3), bool), iterations=max(1, round(args.trim * max(mask.shape))))
+                trained = mask & grown
         else:
             agree = agreement(net, photo, mask)
         m = {**measures(mask, alpha), "agree": agree}
@@ -199,7 +211,7 @@ def main():
         rows.append({"id": name, **m, "verdict": v, "why": why})
         if v == "good":
             letterbox(photo, (128, 128, 128)).save(REAL / "train" / "photos" / f"{name}.jpg", quality=90)
-            letterbox(Image.fromarray((mask * 255).astype(np.uint8)), 0).save(REAL / "train" / "masks" / f"{name}.png", optimize=True)
+            letterbox(Image.fromarray((trained * 255).astype(np.uint8)), 0).save(REAL / "train" / "masks" / f"{name}.png", optimize=True)
         if (k + 1) % 500 == 0:
             print(k + 1, "checked", flush=True)
     (REAL / "checks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))

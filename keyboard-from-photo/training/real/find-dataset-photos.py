@@ -179,6 +179,22 @@ for subset,url in meta_urls:
         for row in csv.DictReader(f):
             iid=row.get('ImageID')
             if iid in need and row.get('OriginalURL'): meta[iid]=row
+if INCLUDE_OI_TRAIN:                                       # the train image table (~0.6 GB): streamed, only keyboard rows kept
+    kept=CACHE/'openimages-train-keyboard-image-info.csv'
+    if not kept.exists():
+        print('Streaming Open Images train image information (retaining only keyboard IDs)',flush=True)
+        try:
+            response=request('https://storage.googleapis.com/openimages/2018_04/train/train-images-boxable-with-rotation.csv',timeout=300)
+            with response, io.TextIOWrapper(response,encoding='utf-8-sig',newline='') as src, open(kept.with_suffix('.csv.part'),'w',encoding='utf-8',newline='') as dst:
+                rd=csv.DictReader(src); wr=csv.DictWriter(dst,fieldnames=rd.fieldnames); wr.writeheader()
+                for row in rd:
+                    if row.get('ImageID') in need: wr.writerow(row)
+            kept.with_suffix('.csv.part').replace(kept)
+        except Exception as e: print(f'Open Images train image information skipped: {e}',flush=True)
+    if kept.exists():
+        with open(kept,encoding='utf-8-sig',newline='') as f:
+            for row in csv.DictReader(f):
+                if row.get('OriginalURL'): meta[row['ImageID']]=row
 print(f'Open Images image metadata loaded: {len(meta)} of {len(need)} keyboard IDs',flush=True)
 for iid,boxes in oi_boxes.items():
     m=meta.get(iid,{})
