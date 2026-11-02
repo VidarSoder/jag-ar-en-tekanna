@@ -17,8 +17,10 @@ REPO=$(cd "$(dirname "$0")/../../.." && pwd)
 PRO=vidarsoderquist@vidars-macbook-pro
 SSD=/Volumes/SSD/seetangent
 GPU=vidar@seekopp-gpu
-# where the sets' 1024 px copies are: machine and folder whose keys-* folders are sets (photos/, scenes.jsonl, boards/)
-SOURCES="$PRO:$SSD/training-data/keys-1024 $PRO:$SSD/training-data/keys-night-1024 $GPU:seetangent-gpu/keys-night-1024"
+# where the sets' 1024 px copies are: machine and folder whose keys-* folders are sets (photos/, scenes.jsonl, boards/),
+# or machine and one set's folder (named keys-*). SOURCES in the environment overrides it, e.g. to leave out a machine
+# that is offline, or a set still being copied.
+SOURCES=${SOURCES:-"$PRO:$SSD/training-data/keys-1024 $PRO:$SSD/training-data/keys-night-1024 $GPU:seetangent-gpu/keys-night-1024"}
 HB=/tmp/kb-finder-heartbeat.log
 H=vast-$ID                                       # the mug part's cost watch (vast-watch.sh) deletes a machine no process names
 ( exec -a "vast-$ID finder-driver" sleep 1209600 ) &
@@ -52,7 +54,7 @@ if [ "$($SSH $H 'test -f /root/kb/ready && echo yes || echo no' 2>/dev/null)" = 
     log "REJECTED $H; deleting it"; $V destroy instance $ID -y; exit 2
   fi
   $SSH $H "pip install -q timm==1.0.30 scipy pillow 2>&1 | tail -1; python -c 'import torch; print(torch.__version__, torch.cuda.get_device_name(0))'" | tee -a $HB
-  for m in $PRO $GPU; do                          # the machines send the data themselves
+  for m in $PRO $(for src in $SOURCES; do echo ${src%%:*}; done | sort -u | grep -vx "$PRO"); do   # the machines send the data themselves
     key=$(ssh $m 'cat ~/.ssh/id_ed25519.pub 2>/dev/null || cat ~/.ssh/id_rsa.pub')
     [ -n "$key" ] || { log "ALERT: $m has no ssh key to send data with"; exit 3; }
     $V attach ssh $ID "$key" > /dev/null
@@ -71,7 +73,11 @@ if [ "$($SSH $H 'test -f /root/kb/ready && echo yes || echo no' 2>/dev/null)" = 
     rsync -a --files-from=/tmp/finder-real.txt -e 'ssh -p $PORT' . root@$IP:$R/training/data/real-finder/" || { log "upload of the real photos failed"; exit 3; }
   for src in $SOURCES; do
     m=${src%%:*}; folder=${src#*:}
-    for s in $($SSH $m "cd $folder 2>/dev/null && ls -d keys-*"); do
+    case $(basename $folder) in
+      keys-*) sets=$(basename $folder); folder=$(dirname $folder) ;;
+      *) sets=$($SSH $m "cd $folder 2>/dev/null && ls -d keys-*") ;;
+    esac
+    for s in $sets; do
       ok=0; for t in 1 2 3; do
         $SSH $m "cd $folder && rsync -a --partial -e 'ssh -p $PORT -o StrictHostKeyChecking=accept-new' $s root@$IP:$R/training/data/" && { ok=1; break; }
         log "upload of $s from $m: try $t failed"; sleep 60
