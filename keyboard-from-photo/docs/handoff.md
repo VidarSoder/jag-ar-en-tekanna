@@ -19,6 +19,20 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-02, 04:20 (r6 not shipped).** r6-m11 (RepViT-M1.1 at 512) is better than the live r3 on 8 of
+the 11 gold questions (mask 0.908 vs 0.820, colour error 0.100 vs 0.127, language 0.712 vs 0.624, size 0.779
+vs 0.738, profile 0.275 vs 0.217, ref, build, exposure) but worse on three, so by the ratchet r3 stays live:
+- **corner error** 0.0739 vs 0.0596. The median is far better (0.016 vs 0.027); the mean is lost to a few
+  photos where r6's corners land somewhere else entirely (siemens-tabs1200-front +0.96, the K480, the Casio
+  PB-770, Juki Datum, custom-65-blue-white: errors near 1). A check that catches a wild corner guess (e.g.
+  corners far from the mask's outline) is the cheap fix to try.
+- **standard** 0.836 vs 0.845: 21 lost, 18 won; most losses read ISO boards as ANSI (Magic Keyboard numpad,
+  Apple German, Filco 105, IBM Model M Spanish).
+- **split** 0.975 vs 0.984: 5 unibody boards read as split (HP 2623A, MS foldable, Atreus 42, Prime-E, Casio).
+r7 (r6 taught by the teacher, on the 5070) is queued after the teacher; shipping it needs the owner's go.
+Set F (12,000 photos) finished on the Pro at 01:00; the 2026-11-01 photos and the catalogue pictures (19,729
+in the pool) are being judged on the Pro, not this Mac.
+
 **2026-11-01, 21:20 (the night's queues).** The personal-things branch is merged (`4ce03c9`; personalise.py from
 seed 220000, so set D's seeds 220000-223999 were drawn before it and keep their labels as rendered). Running:
 **the big teacher** t1-large-dinov3 (ConvNeXt-Large DINOv3, 150,000 steps) on a rented RTX 5090 in Estonia
