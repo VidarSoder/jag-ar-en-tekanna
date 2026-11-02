@@ -1,0 +1,861 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-02: a Ducky Mecha Mini V2 (60 %, black aluminium frame), US ANSI, seen from the front left at about 45 degrees on light wood (RTINGS review photo, private), its RGB backlight on (blue at the left, green at the right), the black cable and its plug at the back left (not part of the board). 61 keys counted, read key by key: the standard 60 % ANSI rows (2 u Backspace, 1.5 u Tab and backslash, 1.75 u Caps Lock, 2.25 u Enter and left Shift, 2.75 u right Shift; bottom row Ctrl, Win, Alt at 1.25 u, a 6.25 u space bar, Alt, Win, Fn, Ctrl at 1.25 u). Black caps, the Enter red. Light legends on the tops: Esc, letters at the top middle, the number and punctuation keys with the unshifted and shifted sign side by side at the top (drawn with the stack arrangement, shift above main, which the builder has instead), icons on Backspace (a left arrow), Tab (two arrows), Caps Lock (a hollow down arrow), both Shifts and Enter, Ctrl/Alt/Fn in small type and the Windows mark. The Fn layer printed on the caps' front faces (F1-F12, Macro, REC, REC Over, Delete, mouse and media icons, Insert, ScrLk, Pause, PgUp, Home, PrtSc, End, PgDn, CM1, CM2, Cal) and the Ducky logo on the space bar are not drawn: the builder prints legends on cap tops only, and a private gold photo gives no decals. The key plane comes from 37 legend centroids (Esc, 1-0 and the 26 letters; layout.json anchors, held), found as the bright legend pixels next to a first plane through eight keys marked by eye; anchorOffsetU [-0.04, -0.15] puts them back on the caps' top-face centres, measured on the 5, G and Z caps (legends sit up and a little left of the top's middle). The case: a rounded rectangle whose extent was fitted to the silhouette at held heights (12 mm front, 17 mm back, assumed; see provenance). The frame's front face is undercut between two corner feet, which the builder cannot draw: the model's straight front face stands a little below the photo's between the feet and short of the feet themselves.",
+ "blocks": {
+  "main": [
+   0,
+   0
+  ]
+ },
+ "anchors": [
+  {
+   "u": [
+    0.5,
+    0.5
+   ],
+   "px": [
+    114.7,
+    425.8
+   ],
+   "key": "Esc"
+  },
+  {
+   "u": [
+    1.5,
+    0.5
+   ],
+   "px": [
+    227.7,
+    399.0
+   ],
+   "key": "1"
+  },
+  {
+   "u": [
+    2.5,
+    0.5
+   ],
+   "px": [
+    345.0,
+    372.8
+   ],
+   "key": "2"
+  },
+  {
+   "u": [
+    3.5,
+    0.5
+   ],
+   "px": [
+    457.0,
+    345.0
+   ],
+   "key": "3"
+  },
+  {
+   "u": [
+    4.5,
+    0.5
+   ],
+   "px": [
+    568.2,
+    320.9
+   ],
+   "key": "4"
+  },
+  {
+   "u": [
+    5.5,
+    0.5
+   ],
+   "px": [
+    671.8,
+    296.0
+   ],
+   "key": "5"
+  },
+  {
+   "u": [
+    6.5,
+    0.5
+   ],
+   "px": [
+    784.8,
+    270.6
+   ],
+   "key": "6"
+  },
+  {
+   "u": [
+    7.5,
+    0.5
+   ],
+   "px": [
+    893.6,
+    244.4
+   ],
+   "key": "7"
+  },
+  {
+   "u": [
+    8.5,
+    0.5
+   ],
+   "px": [
+    997.6,
+    219.2
+   ],
+   "key": "8"
+  },
+  {
+   "u": [
+    9.5,
+    0.5
+   ],
+   "px": [
+    1099.1,
+    196.1
+   ],
+   "key": "9"
+  },
+  {
+   "u": [
+    10.5,
+    0.5
+   ],
+   "px": [
+    1203.6,
+    171.7
+   ],
+   "key": "0"
+  },
+  {
+   "u": [
+    2.0,
+    1.5
+   ],
+   "px": [
+    318.8,
+    480.6
+   ],
+   "key": "Q"
+  },
+  {
+   "u": [
+    3.0,
+    1.5
+   ],
+   "px": [
+    434.3,
+    453.7
+   ],
+   "key": "W"
+  },
+  {
+   "u": [
+    4.0,
+    1.5
+   ],
+   "px": [
+    540.9,
+    424.4
+   ],
+   "key": "E"
+  },
+  {
+   "u": [
+    5.0,
+    1.5
+   ],
+   "px": [
+    654.3,
+    398.3
+   ],
+   "key": "R"
+  },
+  {
+   "u": [
+    6.0,
+    1.5
+   ],
+   "px": [
+    760.2,
+    367.6
+   ],
+   "key": "T"
+  },
+  {
+   "u": [
+    7.0,
+    1.5
+   ],
+   "px": [
+    871.7,
+    345.3
+   ],
+   "key": "Y"
+  },
+  {
+   "u": [
+    8.0,
+    1.5
+   ],
+   "px": [
+    983.7,
+    324.6
+   ],
+   "key": "U"
+  },
+  {
+   "u": [
+    9.0,
+    1.5
+   ],
+   "px": [
+    1087.5,
+    297.2
+   ],
+   "key": "I"
+  },
+  {
+   "u": [
+    10.0,
+    1.5
+   ],
+   "px": [
+    1193.1,
+    274.6
+   ],
+   "key": "O"
+  },
+  {
+   "u": [
+    11.0,
+    1.5
+   ],
+   "px": [
+    1296.3,
+    247.5
+   ],
+   "key": "P"
+  },
+  {
+   "u": [
+    2.25,
+    2.5
+   ],
+   "px": [
+    384.0,
+    572.9
+   ],
+   "key": "A"
+  },
+  {
+   "u": [
+    3.25,
+    2.5
+   ],
+   "px": [
+    498.0,
+    543.5
+   ],
+   "key": "S"
+  },
+  {
+   "u": [
+    4.25,
+    2.5
+   ],
+   "px": [
+    611.7,
+    515.3
+   ],
+   "key": "D"
+  },
+  {
+   "u": [
+    5.25,
+    2.5
+   ],
+   "px": [
+    720.5,
+    487.0
+   ],
+   "key": "F"
+  },
+  {
+   "u": [
+    6.25,
+    2.5
+   ],
+   "px": [
+    834.9,
+    461.9
+   ],
+   "key": "G"
+  },
+  {
+   "u": [
+    7.25,
+    2.5
+   ],
+   "px": [
+    942.6,
+    434.8
+   ],
+   "key": "H"
+  },
+  {
+   "u": [
+    8.25,
+    2.5
+   ],
+   "px": [
+    1053.5,
+    410.2
+   ],
+   "key": "J"
+  },
+  {
+   "u": [
+    9.25,
+    2.5
+   ],
+   "px": [
+    1156.6,
+    382.7
+   ],
+   "key": "K"
+  },
+  {
+   "u": [
+    10.25,
+    2.5
+   ],
+   "px": [
+    1262.4,
+    359.0
+   ],
+   "key": "L"
+  },
+  {
+   "u": [
+    2.75,
+    3.5
+   ],
+   "px": [
+    471.9,
+    642.4
+   ],
+   "key": "Z"
+  },
+  {
+   "u": [
+    3.75,
+    3.5
+   ],
+   "px": [
+    586.3,
+    614.1
+   ],
+   "key": "X"
+  },
+  {
+   "u": [
+    4.75,
+    3.5
+   ],
+   "px": [
+    698.6,
+    585.9
+   ],
+   "key": "C"
+  },
+  {
+   "u": [
+    5.75,
+    3.5
+   ],
+   "px": [
+    810.5,
+    557.1
+   ],
+   "key": "V"
+  },
+  {
+   "u": [
+    6.75,
+    3.5
+   ],
+   "px": [
+    927.0,
+    533.3
+   ],
+   "key": "B"
+  },
+  {
+   "u": [
+    7.75,
+    3.5
+   ],
+   "px": [
+    1036.4,
+    506.5
+   ],
+   "key": "N"
+  },
+  {
+   "u": [
+    8.75,
+    3.5
+   ],
+   "px": [
+    1147.6,
+    480.9
+   ],
+   "key": "M"
+  }
+ ],
+ "anchorOffsetU": [
+  -0.04,
+  -0.15
+ ],
+ "hold": true,
+ "guess": [
+  100,
+  40,
+  40
+ ],
+ "boardU": [
+  15,
+  5
+ ],
+ "rows": [
+  [
+   "main",
+   0,
+   "Esc:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   1,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   2,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   3,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   4,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Right Win:1.25 | Fn:1.25 | Right Ctrl:1.25"
+  ]
+ ],
+ "legends": {
+  "Esc": {
+   "main": "Esc",
+   "style": "small"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "⇆",
+   "style": "center"
+  },
+  "Caps Lock": {
+   "main": "⇩",
+   "style": "center"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "center"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Right Win": {
+   "main": "⊞",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#dfe6ec",
+ "legendColours": {
+  "Enter": "#f3f0ec"
+ },
+ "describe": {
+  "name": "Ducky Mecha Mini V2, black, US",
+  "colours": {
+   "case": "#1d1d1f",
+   "cap": "#2e2e30",
+   "legend": "#dfe6ec",
+   "keys": {
+    "Enter": "#e2575b"
+   }
+  },
+  "decals": [],
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "cues",
+    "build": "mx-plate-pcb",
+    "note": "MX-style switches with clear housings seen under the bottom-row caps, on a light plate inside the frame; the PCB and stabilizers drawn are the MX build's typical ones (assumed)."
+   }
+  },
+  "frontHeightMm": 12.0,
+  "backHeightMm": 17.0,
+  "cornerRadiusMm": 2.0,
+  "keySinkMm": -5.4,
+  "fitHeights": false,
+  "form": {
+   "size": "60",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:60_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "none",
+   "arrows": "layer",
+   "navCluster": "none",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "double-shot",
+    "placement": "top-center"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 2.0
+  },
+  "provenance": {
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Read key by key off the photo: 61 keys, standard 60 % ANSI widths; placed by 37 measured legend centroids moved onto the top-face centres (layout.json anchors, anchorOffsetU, held)."
+   },
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Sculpted rows, tall caps seen from the front; OEM is the nearest name (catalog/boards.json ducky-mini-mecha: profile null)."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json ducky-mini-mecha",
+    "note": "Double-shot PBT (the Mecha Mini variant's entry, from the HardwareCanucks review)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US punctuation read on the caps: @ on 2, # on 3, ^ on 6, backslash above a one-row Enter, ' and \" beside it; English names."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "Top legends as printed (layout.json legends); the side-by-side signs drawn stacked. The Fn layer printed on the caps' front faces is left out (the builder draws legends on tops only)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Black caps, light legends, a red Enter (describe.colours.keys); albedo read by eye: dark plastic reads lighter in the photo, the lit legends bluish."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Black aluminium frame (material: catalog/boards.json ducky-mini-mecha, Mecha Mini variant: cast aluminium frame), as the gold answers' albedo."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "ref": "catalog/boards.json ducky-mini-mecha",
+    "note": "The case's extent fitted to the gold silhouette through the camera at held heights: about 294 x 104 mm. catalog/boards.json ducky-mini-mecha has no size for the Mecha Mini (its 302 x 108 x 40 mm is the plastic One 2 Mini's, a retailer sheet), so it is not used; the fit is 3 % narrower and 4 % shallower than the One 2 Mini, in line with the Mecha's thin frame seen in the photo."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "ref": "catalog/boards.json ducky-mini-mecha",
+    "note": "No sourced height for the Mecha Mini (the One 2 Mini's 40 mm overall is another case and does not say whether it includes caps). Front 12 mm: about the least that holds MX switches on a plate about 2 mm below the rim over a PCB and a case floor; the front face seen in the photo is about that tall at the feet. Back 17 mm: a few degrees of typing angle, assumed. Held, not fitted: a silhouette fit gave a front of 25 mm over a back of 21.6 mm and a front edge inside the key grid, because the frame's lower front is undercut between corner feet (not drawable)."
+   },
+   "/case/keySinkMm": {
+    "source": "seen",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The light plate sits about 2 mm below the frame's rim (the rim's black inner wall shows above it at the front and left, by eye): MX housings 6.6 mm above the plate plus the 0.8 mm seat put the caps' lower edges about 5.4 mm above the rim: -5.4 mm."
+   },
+   "/internals": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "MX-style switches with clear housings seen under the bottom-row caps on a light plate; which switch is not visible. PCB and stabilizers as the MX build's typical parts (assumed)."
+   }
+  }
+ }
+}
