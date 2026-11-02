@@ -19,6 +19,14 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-02, 07:00 (the teacher is back).** t1-large-dinov3 finished its 150,000 steps at 06:00 (10.2 h on the
+rented 5090, deleted at 06:49). On gold it is the best reader we have on corners (0.038 vs r3's 0.060), standard
+(0.855) and split (0.987), the three questions r6 lost, with mask 0.908, colour 0.097, ref 0.863, build 0.486;
+language (0.611) and size (0.757) are below r6. r6s2 (r6's seed-2 twin) is on the 5070, step 56,000 of
+120,000, done about 09:45; **r7** (r6 taught by the teacher) starts right after it on the real set r6 had
+(`r7-after-r6s2.sh`, session scratchpad); the judging of the new photos on the Pro runs into the afternoon and
+goes into a later run.
+
 **2026-11-02, 04:20 (r6 not shipped).** r6-m11 (RepViT-M1.1 at 512) is better than the live r3 on 8 of
 the 11 gold questions (mask 0.908 vs 0.820, colour error 0.100 vs 0.127, language 0.712 vs 0.624, size 0.779
 vs 0.738, profile 0.275 vs 0.217, ref, build, exposure) but worse on three, so by the ratchet r3 stays live:
