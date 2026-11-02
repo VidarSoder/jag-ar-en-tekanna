@@ -5,7 +5,7 @@
 #   keyboard-from-photo/training/synth/keys-night.sh <out folder> <name>:<first seed>:<boards> ...
 #
 # - macOS (the MacBook Pro): make-many.sh in chunks of 500 boards straight into <out folder>/<name> (data/keys
-#   points there); a chunk still drawing after 75 minutes is taken as hung (a headless Chrome that stopped
+#   points there); a chunk still drawing after 30 minutes is taken as hung (a headless Chrome that stopped
 #   answering, as set E's loop saw): it is stopped, said and skipped.
 # - Linux (the 5070's WSL, Chrome on its GPU through D3D12): make-many-linux.sh, PARTS parts at once, into
 #   data/<name>-<part>/ here (its drawing is stopped after 20 minutes a chunk of 100).
@@ -42,9 +42,9 @@ for spec in "$@"; do
       m=$(( first + boards - at < 500 ? first + boards - at : 500 ))
       PURPOSE=keys keyboard-from-photo/training/synth/make-many.sh $at $m 500 2 > "$OUT/$name-chunk.log" 2>&1 &
       pid=$!
-      for ((t = 0; t < 4500; t += 30)); do kill -0 $pid 2> /dev/null || break; sleep 30; done
+      for ((t = 0; t < 1800; t += 30)); do kill -0 $pid 2> /dev/null || break; sleep 30; done
       if kill -0 $pid 2> /dev/null; then
-        echo "$(date +%H:%M) $name: seeds $at-$((at + m - 1)) hung after 75 minutes: stopped, skipped"
+        echo "$(date +%H:%M) $name: seeds $at-$((at + m - 1)) hung after 30 minutes: stopped, skipped"
         pkill -f "make-synth.mjs"; pkill -f "headless=new --remote-debugging-port"; pkill -P $pid; kill $pid
       fi
       wait $pid 2> /dev/null
