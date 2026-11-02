@@ -6711,6 +6711,28 @@
      0.3728
     ]
    ]
+  },
+  {
+   "id": "nuphy-air75-v2-trustedreviews",
+   "photo": "private/photos/nuphy-air75-v2-trustedreviews.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "75",
+    "low-profile",
+    "ansi",
+    "mac"
+   ],
+   "covers": "NuPhy Air75/60/96",
+   "title_sv": "NuPhy Air75 V2",
+   "source": "https://www.trustedreviews.com/reviews/nuphy-air75-v2",
+   "image": "https://www.trustedreviews.com/wp-content/uploads/sites/7/2024/02/NuPhy-Air75-V2-12-scaled.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (trustedreviews.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "convex-hull"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask fixed (convex-hull: fills the teacher's bite out of the front edge under the left of the space bar, where the black case meets a dark patch of the mat) and checked by eye on zoom crops of every edge and corner (claude)."
   }
  ]
 }
