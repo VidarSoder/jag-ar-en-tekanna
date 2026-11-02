@@ -105,6 +105,8 @@ training/
 │   │                  icons, blank, rainbow, artisans, stickers, heavy wear), stepped Caps, split space bars, knobs;
 │   │                  its boards say `finder`, and scene.js then also draws whole phone photos with the board small,
 │   │                  things lying on the keys and glossy caps under a hard light
+│   ├── printed_icons.py  from seed 606000: icons where real boards print them (Windows and Menu keys, a laptop's
+│   │                  F-row, multimedia keys) and retro pictures on a few caps, from the fonts' icons (icons.json)
 │   ├── render.html    the page headless Chrome draws in, with scene.js (look v2) or scene-v1.js (the look before)
 │   ├── scene.js       desk or background photo, room light, a hard light and its shadow, contact shadows, things on
 │   │                  the desk, a phone's framing and photo shapes; the exact mask; corners projected (look v2);

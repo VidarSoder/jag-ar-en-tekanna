@@ -24,7 +24,8 @@ look: chiclet caps on scissors, aluminium, black caps on every MacBook, drawn fr
 every other draw of a seed stays as it was. From seed 380000, 8 % are the classic 101/102-key full-size boards (no
 Windows keys), the same way. From seed 600000 a share carries a cap theme over many keys (custom prints, icons,
 blank, rainbow, artisans, stickers, heavy wear) and odd cap shapes (stepped Caps, split space bars, knobs), for the
-key finder (finder_variety.py, its own stream).
+key finder (finder_variety.py, its own stream); from seed 606000 also icons where real boards print them (Windows
+and Menu keys, a laptop's F-row, multimedia keys) and retro pictures (printed_icons.py, its own stream).
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --count 2000 [--start 0] [--jobs 8] [--variety keys] [--out <folder>] [--catalog-share 0.3]
 
@@ -56,6 +57,7 @@ from builder import Builder  # noqa: E402
 from legend_layouts import legend_layouts  # noqa: E402
 from finder_variety import FIRST_SEED as FINDER_FROM, finder_variety  # noqa: E402
 from personalise import personalise  # noqa: E402
+from printed_icons import printed_icons  # noqa: E402
 from vocab import COLOURS, LOOKS, MECHANISM, VOCAB, model_name, size_of, standard_of  # noqa: E402
 
 OUT = HERE.parent / "data" / "synth"
@@ -326,6 +328,8 @@ def describe(seed, variety="photo", before=False):
             case["decals"] = decals
         # and, from its first seed, cap themes and odd shapes for the key finder (finder_variety.py: its own stream)
         personal += finder_variety(seed, kb, keys, {e.get("iso") or e.get("id") for e in used + personal})
+        # and, from its first seed, icons where real boards print them and retro pictures (printed_icons.py: its own stream)
+        personal += printed_icons(seed, keys, {e.get("iso") or e.get("id") for e in used + personal})
     kb["keys"] = accents + used + legend_layouts(seed, keys)[1] + personal   # how its legends are printed (legend_layouts.py)
     if not kb["keys"]:                                       # the layout as it is
         del kb["keys"], kb["keysMode"]
