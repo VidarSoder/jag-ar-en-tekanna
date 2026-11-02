@@ -6862,6 +6862,25 @@
    "private": "No open licence (nextrift.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
    "fixes": [],
    "review": "2026-11-02: photo chosen and checked by eye (claude). 2026-11-02: mask checked by eye on zoom crops of every edge and corner, no fix: the teacher's outline lies on the case's edges all round (taking in the thin front face below the top's front edge) and leaves out the backlight's blue glow on the mat; default cable removal only (claude)."
+  },
+  {
+   "id": "lotus-58-oppi",
+   "photo": "private/photos/lotus-58-oppi.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "split",
+    "thumb-cluster",
+    "custom"
+   ],
+   "covers": "Lotus58",
+   "title_sv": "Lotus 58",
+   "source": "https://oppi.li/posts/lotus58/",
+   "image": "https://cdn.oppi.li/i8k.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (oppi.li (personal blog, formerly peppe.rs)): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask checked by eye on zoom crops of every edge (both halves whole, no cable or desk object in it), no fix needed (claude)."
   }
  ]
 }

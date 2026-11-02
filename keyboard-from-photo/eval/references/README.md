@@ -48,7 +48,8 @@ and scored against the gold mask, so a reference is only gold when it lands on i
      else the first) where the layout draws it and places the others by a rigid fit of their keys
      on the key plane (`bodies[].placement`: `yawDeg` round the middle of the body's keys, then
      `dxMm`, `dyMm` toward the typist). The camera is fitted to every key's top as the builder
-     places it; refine_case is not used.
+     places it; refine_case is not used. From straight above those tops lie on one plane and the
+     fit cannot part focal from distance; `describe.focalPx` (read from the caps' lean) holds it.
    - *Outlines* (`bodies.<id>.outlinePx`): a body's corners read by eye on its case's top face,
      in photo pixels, in order round it. They are put on the top through the camera, into the
      body's own frame, as `shell.outlineMm` (layout frame in mm, y toward the typist, clockwise,

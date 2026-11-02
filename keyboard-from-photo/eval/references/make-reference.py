@@ -459,10 +459,11 @@ def unplace(body, keys, extent, pts):
     return out
 
 
-def fit_camera_to_bodies(kb, fit, size):
+def fit_camera_to_bodies(kb, fit, size, focal=None):
     """A split board's camera: every key's top centre where the builder places it (its body moved
     where it lies; the top the highest point of its cap) against its centre in the photo (its body's
-    fit)."""
+    fit). focal (px, describe.focalPx): held, for a photo from straight above, where all the key
+    tops lie on one plane and the free fit cannot part focal from distance."""
     b = BUILDER.build(kb, mesh=True, parts=True)
     tri = b.points.reshape(-1, 3, 3)
     caps = (b.key_ids >= 0) & (np.array(b.mats) == "keys")
@@ -476,7 +477,7 @@ def fit_camera_to_bodies(kb, fit, size):
         f = fit["keys"][i]
         world.append([k["pivotMm"][0], k["pivotMm"][1], top[i]])
         pix.append(to_photo(f, [[f["x"] + f["w"] / 2, f["y"] + f["h"] / 2]])[0])
-    return fit_camera(np.array(world), np.array(pix), size, b.parts["case"]["widthMm"])
+    return fit_camera(np.array(world), np.array(pix), size, b.parts["case"]["widthMm"], focal)
 
 
 def outline_bodies(kb, layout, fit, size):
@@ -484,7 +485,8 @@ def outline_bodies(kb, layout, fit, size):
     body's outline (layout.json bodies.<id>.outlinePx, corners on the case's top face read by eye) put
     on the case top through it and into the body's own frame (bodies[].shell.outlineMm, clockwise
     seen from above), then the camera again (the outlines move the builder's frame)."""
-    cam, rms = fit_camera_to_bodies(kb, fit, size)
+    focal = layout.get("describe", {}).get("focalPx")
+    cam, rms = fit_camera_to_bodies(kb, fit, size, focal)
     case = to_ref(kb)["case"]
     left, back, right, front = case["extentU"]
     D = (front - back) * PITCH
@@ -495,7 +497,7 @@ def outline_bodies(kb, layout, fit, size):
             outline_body(body, corners, [k for k in kb["keys"] if k.get("body", "main") == body["id"]], cam, case, plane)
     left, back, right, front = to_ref(kb)["case"]["extentU"]
     kb["case"]["footprintMm"] = {"width": round((right - left) * PITCH, 1), "depth": round((front - back) * PITCH, 1)}
-    return fit_camera_to_bodies(kb, fit, size)
+    return fit_camera_to_bodies(kb, fit, size, focal)
 
 
 def outline_body(body, corners, keys, cam, case, plane):
