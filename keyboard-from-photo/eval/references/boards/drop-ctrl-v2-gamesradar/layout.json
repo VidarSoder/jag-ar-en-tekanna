@@ -1,0 +1,776 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-02: a Drop CTRL V2 (GamesRadar's review unit) in a black anodized aluminium case on light wood, seen nearly from above with the camera a little in front (a close phone lens). TKL ANSI, 87 keys, key for key a standard tenkeyless: Esc, a 1 u gap, F1-F4, F5-F8, F9-F12 in groups with 0.5 u gaps, PrtSc/ScrLk/Pause; a 0.5 u gap above the number row; 2 u Backspace, 1.5 u Tab and \\, 1.75 u Caps Lock, 2.25 u Enter, 2.25 and 2.75 u Shifts; the bottom row Ctrl, Windows, Alt, 6.25 u space, Alt, Fn, Menu, Ctrl (1.25 u each); the six-key nav cluster and inverted-T arrows 0.25 u right of the main block. Two-tone stock caps: light grey alphas, number row, \\, F1-F4 and F9-F12; dark grey Esc, F5-F8, the right three of the F-row, nav, arrows and modifiers (Backspace, Tab, Caps Lock, Enter, both Shifts, the bottom row); a mid-grey space bar. Shine-through legends lit by the per-key RGB: cyan-blue at the back, blue in the middle rows, violet at the front. Fitted by the case top's outline corners (answers file) with perspective.",
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   2,
+   0
+  ],
+  "f5": [
+   6.5,
+   0
+  ],
+  "f9": [
+   11,
+   0
+  ],
+  "fnav": [
+   15.5,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15.5,
+   0
+  ],
+  "arrows": [
+   15.5,
+   0
+  ]
+ },
+ "guess": [
+  92.8,
+  15.7,
+  31.2
+ ],
+ "perspective": true,
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fnav",
+   0,
+   "Print:1 | Scroll Lock:1 | Pause:1"
+  ],
+  [
+   "main",
+   1.5,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.5,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3.5,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Enter:2.25"
+  ],
+  [
+   "main",
+   4.5,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5.5,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Right Alt:1.25 | Fn:1.25 | Menu:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "nav",
+   1.5,
+   "Insert:1 | Home:1 | PgUp:1"
+  ],
+  [
+   "nav",
+   2.5,
+   "Delete:1 | End:1 | PgDn:1"
+  ],
+  [
+   "arrows",
+   4.5,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.5,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "states": {},
+ "legends": {
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "stack"
+  },
+  "2": {
+   "shift": "@",
+   "main": "2",
+   "style": "stack"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "stack"
+  },
+  "4": {
+   "shift": "$",
+   "main": "4",
+   "style": "stack"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "stack"
+  },
+  "6": {
+   "shift": "^",
+   "main": "6",
+   "style": "stack"
+  },
+  "7": {
+   "shift": "&",
+   "main": "7",
+   "style": "stack"
+  },
+  "8": {
+   "shift": "*",
+   "main": "8",
+   "style": "stack"
+  },
+  "9": {
+   "shift": "(",
+   "main": "9",
+   "style": "stack"
+  },
+  "0": {
+   "shift": ")",
+   "main": "0",
+   "style": "stack"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "stack"
+  },
+  "=": {
+   "shift": "+",
+   "main": "=",
+   "style": "stack"
+  },
+  "[": {
+   "shift": "{",
+   "main": "[",
+   "style": "stack"
+  },
+  "]": {
+   "shift": "}",
+   "main": "]",
+   "style": "stack"
+  },
+  "\\": {
+   "shift": "|",
+   "main": "\\",
+   "style": "stack"
+  },
+  ";": {
+   "shift": ":",
+   "main": ";",
+   "style": "stack"
+  },
+  "'": {
+   "shift": "\"",
+   "main": "'",
+   "style": "stack"
+  },
+  ",": {
+   "shift": "<",
+   "main": ",",
+   "style": "stack"
+  },
+  ".": {
+   "shift": ">",
+   "main": ".",
+   "style": "stack"
+  },
+  "/": {
+   "shift": "?",
+   "main": "/",
+   "style": "stack"
+  },
+  "`": {
+   "shift": "~",
+   "main": "`",
+   "style": "stack"
+  },
+  "Esc": {
+   "main": "Esc",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "Print": {
+   "main": "PrtSc",
+   "style": "small"
+  },
+  "Scroll Lock": {
+   "main": "ScrLk",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "Pause",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "Ins",
+   "style": "small"
+  },
+  "Home": {
+   "main": "Home",
+   "style": "small"
+  },
+  "PgUp": {
+   "main": "PgUp",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "Del",
+   "style": "small"
+  },
+  "End": {
+   "main": "End",
+   "style": "small"
+  },
+  "PgDn": {
+   "main": "PgDn",
+   "style": "small"
+  },
+  "Backspace": {
+   "main": "⟵",
+   "style": "center"
+  },
+  "Tab": {
+   "main": "Tab ⇆",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "CapsLock",
+   "style": "small"
+  },
+  "Enter": {
+   "main": "Enter ↵",
+   "style": "small"
+  },
+  "Shift": {
+   "main": "⇧Shift",
+   "style": "small"
+  },
+  "Right Shift": {
+   "main": "⇧Shift",
+   "style": "small"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Win": {
+   "main": "⊞",
+   "style": "center"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Space": {
+   "main": "",
+   "style": "small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "small"
+  },
+  "Menu": {
+   "main": "▤",
+   "style": "center"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#2f72f0",
+ "legendColours": {
+  "Shift": "#5a62f2",
+  "Z": "#5a62f2",
+  "X": "#5a62f2",
+  "C": "#5a62f2",
+  "V": "#5a62f2",
+  "B": "#5a62f2",
+  "N": "#5a62f2",
+  "M": "#5a62f2",
+  ",": "#5a62f2",
+  ".": "#5a62f2",
+  "/": "#5a62f2",
+  "Right Shift": "#5a62f2",
+  "Up": "#5a62f2",
+  "Ctrl": "#9a5cf0",
+  "Win": "#9a5cf0",
+  "Alt": "#9a5cf0",
+  "Right Alt": "#9a5cf0",
+  "Fn": "#9a5cf0",
+  "Menu": "#9a5cf0",
+  "Right Ctrl": "#9a5cf0",
+  "Left": "#9a5cf0",
+  "Down": "#9a5cf0",
+  "Right": "#9a5cf0",
+  "Esc": "#3e9ef0",
+  "F1": "#3e9ef0",
+  "F2": "#3e9ef0",
+  "F3": "#3e9ef0",
+  "F4": "#3e9ef0",
+  "F5": "#3e9ef0",
+  "F6": "#3e9ef0",
+  "F7": "#3e9ef0",
+  "F8": "#3e9ef0",
+  "F9": "#3e9ef0",
+  "F10": "#3e9ef0",
+  "F11": "#3e9ef0",
+  "F12": "#3e9ef0",
+  "Print": "#3e9ef0",
+  "Scroll Lock": "#3e9ef0",
+  "Pause": "#3e9ef0",
+  "`": "#3e9ef0",
+  "1": "#3e9ef0",
+  "2": "#3e9ef0",
+  "3": "#3e9ef0",
+  "4": "#3e9ef0",
+  "5": "#3e9ef0",
+  "6": "#3e9ef0",
+  "7": "#3e9ef0",
+  "8": "#3e9ef0",
+  "9": "#3e9ef0",
+  "0": "#3e9ef0",
+  "-": "#3e9ef0",
+  "=": "#3e9ef0",
+  "Backspace": "#3e9ef0",
+  "Insert": "#3e9ef0",
+  "Home": "#3e9ef0",
+  "PgUp": "#3e9ef0"
+ },
+ "describe": {
+  "name": "Drop CTRL V2, black aluminium TKL, grey two-tone caps, US ANSI",
+  "colours": {
+   "case": "#1c1c1f",
+   "cap": "#b4b7bc",
+   "legend": "#2f72f0",
+   "keys": {
+    "Esc": "#2c2e33",
+    "F5": "#2c2e33",
+    "F6": "#2c2e33",
+    "F7": "#2c2e33",
+    "F8": "#2c2e33",
+    "Print": "#2c2e33",
+    "Scroll Lock": "#2c2e33",
+    "Pause": "#2c2e33",
+    "Insert": "#2c2e33",
+    "Home": "#2c2e33",
+    "PgUp": "#2c2e33",
+    "Delete": "#2c2e33",
+    "End": "#2c2e33",
+    "PgDn": "#2c2e33",
+    "Backspace": "#2c2e33",
+    "Tab": "#2c2e33",
+    "Caps Lock": "#2c2e33",
+    "Enter": "#2c2e33",
+    "Shift": "#2c2e33",
+    "Right Shift": "#2c2e33",
+    "Ctrl": "#2c2e33",
+    "Win": "#2c2e33",
+    "Alt": "#2c2e33",
+    "Right Alt": "#2c2e33",
+    "Fn": "#2c2e33",
+    "Menu": "#2c2e33",
+    "Right Ctrl": "#2c2e33",
+    "Up": "#2c2e33",
+    "Down": "#2c2e33",
+    "Left": "#2c2e33",
+    "Right": "#2c2e33",
+    "Space": "#9c9fa5"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json drop-ctrl-alt-shift (V2): Gateron Yellow KS3 or Drop Holy Panda X switches in hot-swap MX sockets, on a plate in the CNC aluminium case. The switches are not seen; the caps sit over a dark plate recessed in the case's frame."
+   }
+  },
+  "frontHeightMm": 16.5,
+  "backHeightMm": 16.5,
+  "cornerRadiusMm": 5.0,
+  "keySinkMm": -3.5,
+  "fitHeights": false,
+  "cornersInCamera": true,
+  "form": {
+   "size": "tkl",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:tkl_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "double-shot",
+    "placement": "mixed"
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "flat",
+   "cornerRadiusMm": 5.0
+  },
+  "features": {
+   "lighting": {
+    "type": "rgb",
+    "litInPhoto": true,
+    "extras": [
+     "side-strip"
+    ]
+   },
+   "connector": {
+    "type": "usb-c",
+    "edge": "back",
+    "offset": "right"
+   }
+  },
+  "provenance": {
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Read key by key off the photo: 87 keys, a standard ANSI tenkeyless. The fit put the nav cluster and arrows 0.5 u right of the main block (15.5 u), as QMK's drop/ctrl/v2 keyboard.json has them; the F-row groups at 0, 2, 6.5, 11 and 15.5 u. The F-row's place across the board is held at the reading's row (0.5 u gap above the number row): the fit pulled it 0.2 u back, the parallax of tall caps seen from in front."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US punctuation (@ on 2, | on \\ over a one-row Enter), English names (Esc, PrtSc, ScrLk, Pause, Ins, Home, PgUp, Del, End, PgDn, Tab, CapsLock, Enter, Shift, Ctrl, Alt, Fn), a Windows logo and a menu icon."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "Legends as printed, read on zoom crops. Drop prints the shifted sign beside the unshifted one on one line (1 !, [ {); drawn stacked (the builder's stack style). Backspace is a long left arrow, Tab carries a double-arrow icon, both Shifts an outlined up arrow; the menu key's icon is drawn as the nearest Unicode sign. Logos and printed text off the caps are left out (a private photo: no decals, model built without it)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Two-tone stock caps read by eye as the plastic's own colours (the per-key RGB tints everything blue): light grey #b4b7bc on the alphas, number row, \\ and F1-F4, F9-F12; dark grey #2c2e33 on Esc, F5-F8, PrtSc/ScrLk/Pause, nav, arrows and modifiers; the space bar a mid grey #9c9fa5. The legends are double-shot shine-through and lit: drawn in the light's colour by row as seen (cyan-blue at the back two rows, blue in the middle, blue-violet on the Shift row, violet on the bottom row; layout.json legendColours), not their unlit translucent white."
+   },
+   "/keycaps/profile": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "OEM profile, doubleshot PBT shine-through caps (catalog/boards.json drop-ctrl-alt-shift, V2 spec); sculpted rows as seen.",
+    "ref": "catalog/boards.json drop-ctrl-alt-shift"
+   },
+   "/case/colour": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Black anodized aluminium (Drop's Black; the other V2 colour is Space Gray), read as its albedo: the border reads #0f121b-#2a2f30 in the photo."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.8,
+    "by": "claude",
+    "ref": "catalog/boards.json drop-ctrl-alt-shift",
+    "note": "368.3 x 139.4 mm (catalog/boards.json drop-ctrl-alt-shift, variant CTRL V2 (TKL): 14.50 x 5.49 in from the archived Drop V2 page), reached as the fitted key grid (18.54 x 6.5 u at 19.05 mm) plus a border per side (describe.bezelMm: 7.55 left and right, 10.1 behind, 5.5 in front). The split between back and front was read on the silhouette panel of compare.jpg (centred on the key grid, the case stood about 2 mm too far forward against the checked mask; the back border is wider than the front's)."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "boards.json gives no case height: the archived V2 page's overall height with OEM keycaps conflicts (1.20 in = 30.5 mm vs 3.32 cm) and is left null; the photo, nearly from above, cannot measure the sides. Front and back 16.5 mm (a flat slab as the CTRL is drawn; its magnetic feet are not seen), chosen so the case, the caps' 3.5 mm stand above the rim and an OEM cap of about 12 mm come to about 32 mm, between the page's two figures.",
+    "ref": "catalog/boards.json drop-ctrl-alt-shift"
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Framed: the caps stand over a dark plate recessed inside a border of the aluminium top; their skirts sit a little above the rim (about 3.5 mm, read on the bottom row's zoom crops)."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "About 22-25 px at about 4.7 px per mm on the case's corners in the photo: about 5 mm."
+   },
+   "/features/lighting": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Per-key RGB lit blue to violet, and the RGB edge light strip round the bottom of the case glowing violet on the desk at the front (side-strip). The builder draws neither light; legends are drawn in the light's colour."
+   },
+   "/features/connector": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "A USB-C cable plugged in at the back, toward the right (the V2 has two USB-C ports; only this one is used)."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 1.0,
+    "by": "claude",
+    "note": "A private gold photo (no open licence): no decals, logos or printed text are taken from it; the model is built without the photo."
+   },
+   "/case/bezelMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Per side, so the case comes to its sourced size (catalog/boards.json drop-ctrl-alt-shift, CTRL V2): left and right equal, the depth's 15.6 mm of border split 10.1 behind and 5.5 in front from the silhouette against the checked mask."
+   }
+  },
+  "bezelMm": {
+   "left": 7.55,
+   "top": 10.1,
+   "right": 7.55,
+   "bottom": 5.5
+  }
+ },
+ "corners": [
+  [
+   110.2,
+   127.6
+  ],
+  [
+   1814.9,
+   118.8
+  ],
+  [
+   1857.7,
+   764.9
+  ],
+  [
+   77.4,
+   778.1
+  ]
+ ],
+ "fitAxes": {
+  "esc": "x",
+  "f1": "x",
+  "f5": "x",
+  "f9": "x",
+  "fnav": "x"
+ }
+}

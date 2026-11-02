@@ -1,0 +1,28 @@
+{
+  "id": "drop-ctrl-v2-gamesradar",
+  "corners": [
+    [0.0574, 0.1181],
+    [0.9453, 0.11],
+    [0.9675, 0.7083],
+    [0.0403, 0.7205]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1c1c1f",
+      "alphaCap": "#b4b7bc",
+      "alphaLegend": "#e8e8e8",
+      "modifierCap": "#2c2e33",
+      "accentCap": null
+    }
+  },
+  "notes": "Drop CTRL V2 (GamesRadar's review of the V2), black anodized aluminium TKL on light wood, seen nearly from above with the camera a little in front of the board (a phone lens close by: the caps' front faces show, more so at the back rows, the case's sides do not). 87 keys, ANSI, key for key a TKL (qmk:tkl_ansi): Esc, F1-F12 in groups of four, Print Screen, Scroll Lock, Pause; a 2 u Backspace, a 1.5 u \\ , a 2.25 u Enter, 2.25 and 2.75 u Shifts; a bottom row of Ctrl, Windows (logo), Alt, a 6.25 u space bar, Alt, Fn, a menu key, Ctrl (all 1.25 u); the nav cluster and inverted-T arrows. Two-tone stock caps: light grey alphas, number row, F1-F4 and F9-F12; dark grey modifiers, Esc, F5-F8, nav cluster and arrows; the space bar a mid grey between the two (read as the alpha colour, so no accentCap). Legends are double-shot shine-through (translucent white plastic), lit blue to violet by the per-key RGB in the photo; the RGB edge strip glows violet on the desk at the front. Profile OEM from the look (tall sculpted caps) and Drop's spec; build mx-plate-pcb (MX switches on a plate in a framed aluminium case). Colours are the plastic's own, read by eye: the lit photo is blue throughout, so sampled pixels are not used. Corners: lines fitted to the checked mask's straight back, front, left and right edges (the case's top face; its front side does not show from this camera), rounded corners where those lines meet; the front edge bows by a few px (lens distortion).",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude); corners from lines fitted to the checked mask's straight edges"
+}

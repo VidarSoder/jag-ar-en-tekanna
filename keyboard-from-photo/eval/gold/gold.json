@@ -6772,6 +6772,26 @@
    "private": "No open licence (kitguru.net): scored here only, never committed, shown or trained on (README.md, Private photos).",
    "fixes": [],
    "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask checked by eye on zoom crops of every edge and corner, no fix: the teacher's outline lies on the case's edges all round; the teacher also took in the KitGuru logo below the board, a separate piece the default clean-up drops (default cable removal only) (claude). 2026-11-02: the published image is stretched sideways (outline aspect 2.40 against the sourced 2.26, key rows 0.94 of the columns' pitch, no keystone): the photo remade at 1920 x 1536, which undoes a 5:4-to-4:3 resize (source.json notes), and the teacher rerun; the new mask checked again by eye on zoom crops of its edges and corners, no fix (outline aspect now 2.26) (claude)."
+  },
+  {
+   "id": "drop-ctrl-v2-gamesradar",
+   "photo": "private/photos/drop-ctrl-v2-gamesradar.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "tkl",
+    "ansi"
+   ],
+   "covers": "Drop CTRL/ALT: Drop CTRL V2 TKL, black aluminium case with an RGB edge light strip, grey and black stock caps lit blue, nearly from above (camera in front) on light wood",
+   "title_sv": "Drop CTRL V2",
+   "source": "https://www.gamesradar.com/drop-ctrl-v2-review/",
+   "image": "https://cdn.mos.cms.futurecdn.net/T9zUoPZMwHcxiHH8WjqzTV.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (gamesradar.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "keep-box:0,0.108,1,1"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask fixed (keep-box: the USB-C cable at the back right cut off at the case's back edge) and checked by eye on zoom crops, all four corners and edges (claude). 2026-11-02: view set to top: the 3D reference's camera fit puts the camera about 10 degrees off vertical (claude)"
   }
  ]
 }
