@@ -1,6 +1,9 @@
 """Train the key finder (finder.py) on pass-2 sets (every cap top labelled by the builder) and, as they are
 trusted, real photos' key boxes (real-boxes.py). Scored as it goes on held-out fake boards (every 20th seed,
-never trained on): key recall, precision, box IoU.
+never trained on): key recall, precision, box IoU, how far the found keys' cap and legend colours are from the
+true ones, and how well stickers are told (finder.py's own head for them). The true colours and stickers come from
+the set's boards/<seed>.json (what the board was made of), so every pass-2 set has them; the real photos have
+none, and teach only where keys are.
 
     python keyboard-from-photo/training/keys/train-finder.py --name f1 --keys <set> [<set> ...] \\
         [--real <real-boxes.jsonl>] [--share real=0.15] [--init <teacher run>/model.pt] [--input 1024] [--amp]
@@ -33,7 +36,7 @@ from torch.utils.data import ConcatDataset, DataLoader, Dataset
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "reader"))
-from finder import INPUT, SEEN, FinderNet, decode, focal, letterbox, load_body, lr_lambda, quad_loss, score_photo, summary, targets  # noqa: E402
+from finder import INPUT, SEEN, FinderNet, board_labels, colour_loss, decode, focal, letterbox, load_body, lr_lambda, quad_loss, score_photo, sticker_loss, summary, targets  # noqa: E402
 
 RUNS = HERE.parent / "runs"
 HELD_OUT = 20
@@ -69,20 +72,21 @@ def view(photo, quads, rng, size, zoom):
 
 
 def split_in_view(quads, size):
-    """Quads whose cap top lies in the view (keys), and those cut by its edge (ignored)."""
-    keys, cut = [], []
-    for q in quads:
+    """Quads whose cap top lies in the view (keys), those cut by its edge (ignored), and the keys' places in quads."""
+    keys, cut, kept = [], [], []
+    for n, q in enumerate(quads):
         inside = ((q >= 0) & (q <= size)).all(1)
         if inside.all():
             keys.append(q)
+            kept.append(n)
         elif inside.any() or (0 <= q.mean(0)).all() and (q.mean(0) <= size).all():
             cut.append(q)
-    return keys, cut
+    return keys, cut, kept
 
 
 class FakeBoards(Dataset):
     """A pass-2 set's photos (photos/, scenes.jsonl): every key at least SEEN visible is one to find, the
-    others are not judged."""
+    others are not judged; each key's true colours and sticker from the set's boards/."""
 
     def __init__(self, folder, rows, size, train):
         self.folder, self.rows, self.size, self.train = Path(folder), rows, size, train
@@ -95,15 +99,19 @@ class FakeBoards(Dataset):
         photo = Image.open(self.folder / "photos" / f"{row['id']}.jpg").convert("RGB")
         w, h = photo.size
         tops = [(np.asarray(k["top"], float) * [w, h], k["seen"] >= SEEN) for k in row["keys"]]
-        return photo, [q for q, ok in tops if ok], [q for q, ok in tops if not ok], False
+        known = board_labels(self.folder, row["seed"])
+        labels = [known.get(k["i"], {"cap": None, "legend": None, "sticker": None}) for k in row["keys"] if k["seen"] >= SEEN] if known else None
+        return photo, [q for q, ok in tops if ok], [q for q, ok in tops if not ok], False, labels
 
     def __getitem__(self, i):
         rng = np.random.default_rng([torch.initial_seed() % 2**32, i] if self.train else [i])
-        photo, keys, hidden, partial = self.item(i, rng)
+        photo, keys, hidden, partial, labels = self.item(i, rng)
         img, quads = view(photo, keys + hidden, rng, self.size, self.train and rng.random() < 0.5)
-        found, cut = split_in_view(quads[:len(keys)], self.size)
+        found, cut, kept = split_in_view(quads[:len(keys)], self.size)
         ignore = cut + [q for q in quads[len(keys):]]
-        heat, quad, qw, hw = targets(found, self.size, ignore)
+        mine = [labels[n] for n in kept] if labels else None
+        heat, quad, qw, hw, col, cw, st, sw = targets(found, self.size, ignore, [(l["cap"], l["legend"]) for l in mine] if mine else None,
+                                                     [l["sticker"] for l in mine] if mine else None)
         if partial:                                           # only round the labelled keys is anything judged
             near = np.zeros_like(hw)
             for q in found:
@@ -114,7 +122,8 @@ class FakeBoards(Dataset):
                 near[max(0, y0):max(0, y1 + 1), max(0, x0):max(0, x1 + 1)] = 1
             hw = hw * near
         x = jitter(img, rng) if self.train else torch.from_numpy(np.asarray(img, np.float32) / 255).permute(2, 0, 1)
-        return x, torch.from_numpy(heat)[None], torch.from_numpy(quad), torch.from_numpy(qw)[None], torch.from_numpy(hw)[None]
+        return (x, torch.from_numpy(heat)[None], torch.from_numpy(quad), torch.from_numpy(qw)[None], torch.from_numpy(hw)[None],
+                torch.from_numpy(col), torch.from_numpy(cw), torch.from_numpy(st), torch.from_numpy(sw))
 
 
 class RealBoxes(FakeBoards):
@@ -131,7 +140,7 @@ class RealBoxes(FakeBoards):
         row = self.rows[i]
         photo = Image.open(self.base / row["photo"]).convert("RGB")
         w, h = photo.size
-        return photo, [np.asarray(q, float) * [w, h] for q in row["keys"]], [], True
+        return photo, [np.asarray(q, float) * [w, h] for q in row["keys"]], [], True, None
 
 
 def set_rows(folder):
@@ -148,11 +157,11 @@ def score_held(net, sets, device, threshold=0.5):
     for name, data in sets.items():
         rows = []
         for i in range(len(data)):
-            photo, keys, hidden, _ = data.item(i, None)
+            photo, keys, hidden, _, labels = data.item(i, None)
             img, quads = view(photo, keys + hidden, None, data.size, False)
             x = torch.from_numpy(np.asarray(img, np.float32) / 255).permute(2, 0, 1)[None].to(device)
-            heat, quad = net(x)
-            rows.append(score_photo(decode(heat[0], quad[0]), quads[:len(keys)], quads[len(keys):], threshold))
+            heat, quad, colour, sticker = net(x)
+            rows.append(score_photo(decode(heat[0], quad[0], colour=colour[0], sticker=sticker[0]), quads[:len(keys)], quads[len(keys):], threshold, labels))
         out[name] = summary(rows)
         every += rows
     out["all"] = summary(every)
@@ -196,6 +205,8 @@ def main():
     ap.add_argument("--body-lr", type=float, default=0.25, help="the backbone's learning rate, a share of --lr")
     ap.add_argument("--lr-scale", default="none", choices=sorted(LR_SCALES))
     ap.add_argument("--quad-weight", type=float, default=1.0)
+    ap.add_argument("--colour-weight", type=float, default=0.5, help="the cap and legend colour loss's weight")
+    ap.add_argument("--sticker-weight", type=float, default=0.5, help="the sticker head's loss's weight")
     ap.add_argument("--every", type=int, default=2000)
     ap.add_argument("--held", type=int, default=100, help="held-out photos per set")
     ap.add_argument("--workers", type=int, default=8)
@@ -277,24 +288,25 @@ def main():
     while step < a.steps:
         sampler.set_epoch(epoch)
         epoch += 1
-        for x, heat, quad, qw, hw in loader:
-            x, heat, quad, qw, hw = (t.to(device, non_blocking=True) for t in (x, heat, quad, qw, hw))
+        for batch in loader:
+            x, heat, quad, qw, hw, col, cw, st, sw = (t.to(device, non_blocking=True) for t in batch)
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=a.amp and device.startswith("cuda")):
-                out_heat, out_quad = model(x)
-            lh, lq = focal(out_heat.float(), heat, hw), quad_loss(out_quad.float(), quad, qw)
-            loss = lh + a.quad_weight * lq
+                out_heat, out_quad, out_colour, out_sticker = model(x)
+            lh, lq, lc = focal(out_heat.float(), heat, hw), quad_loss(out_quad.float(), quad, qw), colour_loss(out_colour.float(), col, cw)
+            ls = sticker_loss(out_sticker.float(), st, sw)
+            loss = lh + a.quad_weight * lq + a.colour_weight * lc + a.sticker_weight * ls
             opt.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(net.parameters(), 5.0)
             opt.step()
             sched.step()
             step += 1
-            now = np.array([loss.item(), lh.item(), lq.item()])
-            running = now if running is None else 0.98 * np.asarray(running) + 0.02 * now
+            now = np.array([loss.item(), lh.item(), lq.item(), lc.item(), ls.item()])
+            running = now if running is None or len(running) != len(now) else 0.98 * np.asarray(running) + 0.02 * now
             if lead and step % 50 == 0:
                 mem = f" {torch.cuda.max_memory_allocated(device) / 2**30:.1f} GB" if device.startswith("cuda") else ""
                 print(f"step {step} {(time.time() - started) / (step - first):.2f} s/step loss {running[0]:.3f} "
-                      f"(heat {running[1]:.3f} quad {running[2]:.3f}){mem}", flush=True)
+                      f"(heat {running[1]:.3f} quad {running[2]:.3f} colour {running[3]:.3f} sticker {running[4]:.3f}){mem}", flush=True)
             if lead and (step % a.every == 0 or step == a.steps):
                 scores = score_held(net, held, device)
                 s = scores["all"]

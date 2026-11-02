@@ -41,7 +41,7 @@ class FinderTest(unittest.TestCase):
 
     def test_targets_decode_to_every_key(self):
         keys = grid()
-        heat, quad, qw, hw = self.f.targets(keys, 1024)
+        heat, quad, qw, hw, *_ = self.f.targets(keys, 1024)
         logits = torch.logit(torch.from_numpy(heat).clamp(1e-4, 1 - 1e-4))[None]
         found = self.f.decode(logits, torch.from_numpy(quad))
         row = self.f.score_photo(found, keys)
@@ -50,7 +50,7 @@ class FinderTest(unittest.TestCase):
 
     def test_hidden_keys_are_not_judged(self):
         keys = grid()
-        heat, _, _, hw = self.f.targets(keys[1:], 1024, ignore=keys[:1])
+        heat, _, _, hw, *_ = self.f.targets(keys[1:], 1024, ignore=keys[:1])
         c = (keys[0].mean(0) / self.f.STRIDE).astype(int)
         self.assertEqual(hw[c[1], c[0]], 0)
         self.assertEqual(heat[c[1], c[0]], 0)
@@ -76,9 +76,60 @@ class FinderTest(unittest.TestCase):
 
     def test_net_shapes(self):
         net = self.f.FinderNet("repvit_m0_9", pretrained=False, width=32)
-        heat, quad = net(torch.zeros(1, 3, 128, 128))
+        heat, quad, colour, sticker = net(torch.zeros(1, 3, 128, 128))
         self.assertEqual(tuple(heat.shape), (1, 1, 32, 32))
         self.assertEqual(tuple(quad.shape), (1, 8, 32, 32))
+        self.assertEqual(tuple(colour.shape), (1, 6, 32, 32))
+        self.assertEqual(tuple(sticker.shape), (1, 8, 32, 32))
+
+    def test_colours_round_trip(self):
+        keys = grid(4, 2)
+        colours = [([0.9, 0.1, 0.2], [1.0, 1.0, 1.0]), (None, None), ([0.1, 0.2, 0.3], None)] + [([0.5, 0.5, 0.5], [0, 0, 0])] * 5
+        heat, quad, _, _, col, cw, _, _ = self.f.targets(keys, 1024, colours=colours)
+        self.assertEqual(cw.shape, (2, 256, 256))
+        logits = torch.logit(torch.from_numpy(heat).clamp(1e-4, 1 - 1e-4))[None]
+        rgb = torch.logit(torch.from_numpy(col).clamp(1e-4, 1 - 1e-4))
+        found = self.f.decode(logits, torch.from_numpy(quad), colour=rgb)
+        row = self.f.score_photo(found, keys, labels=[{"cap": c, "legend": l, "sticker": None} for c, l in colours])
+        self.assertEqual(len(row["capErr"]), 7)                 # the key with no cap colour is not judged on it
+        self.assertEqual(len(row["legendErr"]), 6)
+        self.assertLess(max(row["capErr"] + row["legendErr"]), 0.5)
+        c = (keys[1].mean(0) / self.f.STRIDE).astype(int)
+        self.assertEqual(cw[:, c[1], c[0]].tolist(), [0, 0])
+        loss = self.f.colour_loss(rgb[None], torch.from_numpy(col)[None], torch.from_numpy(cw)[None])
+        self.assertLess(float(loss), 1e-2)
+
+    def test_stickers_round_trip(self):
+        keys = grid(3, 2)
+        corner = {"on": True, "rgb": [1.0, 1.0, 1.0], "cover": 0.1, "content": "text", "clear": False}
+        stickers = [corner, {"on": False}, None, {"on": True, "rgb": [0.9, 0.8, 0.1], "cover": 0.9, "content": "icon", "clear": False},
+                    {"on": True, "rgb": [1.0, 1.0, 1.0], "cover": 0.1, "content": "text", "clear": True}, {"on": False}]
+        heat, quad, *_, st, sw = self.f.targets(keys, 1024, stickers=stickers)
+        c = [(q.mean(0) / self.f.STRIDE).astype(int) for q in keys]
+        self.assertEqual([sw[0, y, x] for x, y in c], [1, 1, 0, 1, 1, 1])       # unknown: not judged
+        self.assertEqual([sw[1, y, x] for x, y in c], [1, 0, 0, 1, 0, 0])       # details only on paper stickers
+        logits = torch.logit(torch.from_numpy(heat).clamp(1e-4, 1 - 1e-4))[None]
+        raw = torch.from_numpy(st).clone()
+        raw[:5] = torch.logit(raw[:5].clamp(1e-4, 1 - 1e-4))
+        raw[5:] = raw[5:] * 20
+        found = self.f.decode(logits, torch.from_numpy(quad), sticker=raw)
+        self.assertEqual(sorted(e["sticker"]["content"] for _, _, e in found if e["sticker"]["p"] > 0.5), ["icon", "text", "text"])
+        row = self.f.score_photo(found, keys, labels=[{"cap": None, "legend": None, "sticker": s} for s in stickers])
+        self.assertEqual(row["stickers"], [3, 0, 0])
+        self.assertLess(float(self.f.sticker_loss(raw[None], torch.from_numpy(st)[None], torch.from_numpy(sw)[None])), 0.05)
+
+    def test_sticker_cover(self):
+        self.assertAlmostEqual(self.f.sticker_cover({"size": 1.0}, [0, 0, 1, 1]), 0.7)
+        self.assertAlmostEqual(self.f.sticker_cover({"size": 0.4}, [0, 0, 1, 1]), 0.112)
+        self.assertAlmostEqual(self.f.sticker_cover({"size": 1.0}, [0, 0, 2, 1]), 0.35)
+
+    def test_measured_colour_leaves_the_legend_out(self):
+        pixels = np.zeros((100, 100, 3), np.uint8)
+        pixels[:] = (200, 40, 40)
+        pixels[45:55, 30:70] = (250, 250, 250)                  # a legend across the middle
+        got = self.f.measured_colour(pixels, np.array([[10, 10], [90, 10], [90, 90], [10, 90]], float))
+        self.assertLess(np.abs(got * 255 - [200, 40, 40]).max(), 1)
+        self.assertEqual(self.f.rgb_hex(self.f.hex_rgb("#c82828")), "#c82828")
 
 
 class FinderVarietyTest(unittest.TestCase):

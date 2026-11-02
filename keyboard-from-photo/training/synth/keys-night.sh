@@ -7,11 +7,13 @@
 # - macOS (the MacBook Pro): make-many.sh in chunks of 500 boards straight into <out folder>/<name> (data/keys
 #   points there); a chunk still drawing after 75 minutes is taken as hung (a headless Chrome that stopped
 #   answering, as set E's loop saw): it is stopped, said and skipped.
-# - Linux (the 5070's WSL, Chrome on SwiftShader): make-many-linux.sh, PARTS parts at once, into
+# - Linux (the 5070's WSL, Chrome on its GPU through D3D12): make-many-linux.sh, PARTS parts at once, into
 #   data/<name>-<part>/ here (its drawing is stopped after 75 minutes a chunk of 100).
 #
-# Each set ends with <out folder>/<name>.done (0, or the failing step's code). The loop stops before the next
-# chunk when <out folder>/keys-night.stop exists or less than MIN_GB is free there, and ends with keys-night.done.
+# Each set ends with <out folder>/<name>.done (0, or the failing step's code), and then gets a copy at 1024 px for
+# training in <out folder>-1024/<name> (or <name>-<part>; shrink-set.py), made while the next set draws. The loop
+# stops before the next chunk when <out folder>/keys-night.stop exists or less than MIN_GB is free there, and ends
+# with keys-night.done.
 # A restart carries on (finished boards and photos are kept); a set with its .done is passed over.
 cd "$(dirname "$0")/../../.."
 OUT=$1; shift
@@ -52,5 +54,10 @@ for spec in "$@"; do
   fi
   echo $status > "$OUT/$name.done"
   echo "$(date +%H:%M) $name done ($status): $n photos; $(free_gb) GB free"
+  # its 1024 px copy for training (shrink-set.py), beside the next set's drawing
+  for folder in "$OUT/$name" keyboard-from-photo/training/data/$name-*; do
+    [ -d "$folder/photos" ] && nice -n 10 $PY keyboard-from-photo/training/keys/shrink-set.py "$folder" "$OUT-1024/$(basename "$folder")" >> "$OUT/$name-1024.log" 2>&1 &
+  done
 done
+wait
 touch "$OUT/keys-night.done"

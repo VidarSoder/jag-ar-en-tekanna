@@ -113,6 +113,8 @@ training/
 │   │                  things lying on the keys and glossy caps under a hard light
 │   ├── printed_icons.py  from seed 606000: icons where real boards print them (Windows and Menu keys, a laptop's
 │   │                  F-row, multimedia keys) and retro pictures on a few caps, from the fonts' icons (icons.json)
+│   ├── language_stickers.py  from seed 620000: language stickers on 22 % of boards' letter keys (Cyrillic,
+│   │                  Greek, Swedish, Norwegian, German), small in a corner on clear film or paper, or whole-cap
 │   ├── layout_mix.py  from seed 620000: 45 % of unnamed boards on a layout drawn evenly by kind (60 %, 65 %, 75 %,
 │   │                  TKL, full-size, split, ortholinear, Apple); those boards say `finder: 2`, and scene.js then
 │   │                  also draws sun through blinds, coloured light, dim rooms, a flash on glossy caps, hands on the

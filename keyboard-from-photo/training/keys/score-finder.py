@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 PART = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent / "reader"))
 from aligner import GAP_U  # noqa: E402
-from finder import FinderNet, decode, letterbox, score_photo, summary  # noqa: E402
+from finder import FinderNet, board_labels, decode, letterbox, score_photo, summary  # noqa: E402
 
 REFS = PART / "eval" / "references"
 spec = importlib.util.spec_from_file_location("fitted", REFS / "measuring" / "keys.py")
@@ -41,17 +41,23 @@ def load(run, device):
     run = Path(run)
     args = json.loads((run / "metrics.json").read_text())["args"]
     net = FinderNet(args.get("backbone", "convnext_large_dinov3"), pretrained=False)
-    net.load_state_dict(torch.load(run / "model.pt", map_location="cpu"))
+    missing = net.load_state_dict(torch.load(run / "model.pt", map_location="cpu"), strict=False).missing_keys
+    if any(not k.startswith(("colour.", "sticker.")) for k in missing):
+        raise ValueError(f"{run}: missing weights {missing[:3]}")
+    net.colour_known = not missing                            # a run from before the colour and sticker heads (2026-11-02) has neither
     return net.to(device).eval(), args.get("input", 1024)
 
 
 @torch.no_grad()
 def find(net, size, photo, device, threshold=0.3):
-    """The keys found in a PIL photo: [(quad in photo px, confidence)]."""
+    """The keys found in a PIL photo: [(quad in photo px, confidence, decode's colour and sticker calls)] (none from a
+    run without those heads)."""
     img, (s, ox, oy) = letterbox(photo, size)
     x = torch.from_numpy(np.asarray(img, np.float32) / 255).permute(2, 0, 1)[None].to(device)
-    heat, quad = net(x)
-    return [((q - [ox, oy]) / s, c) for q, c in decode(heat[0], quad[0], threshold)]
+    heat, quad, colour, sticker = net(x)
+    known = getattr(net, "colour_known", True)
+    found = decode(heat[0], quad[0], threshold, colour=colour[0] if known else None, sticker=sticker[0] if known else None)
+    return [((f[0] - [ox, oy]) / s, *f[1:]) for f in found]
 
 
 def reference_tops(folder):
@@ -87,7 +93,7 @@ def draw(path, photo, found, truth, ignore, threshold, width=1400):
     tc = np.array([q.mean(0) for q in truth]).reshape(-1, 2)
     ts = np.array([finder.short_side(q) for q in truth])
     taken = np.zeros(len(truth), bool)
-    for q, c in sorted([f for f in found if f[1] >= threshold], key=lambda f: -f[1]):
+    for q, c, *_ in sorted([f for f in found if f[1] >= threshold], key=lambda f: -f[1]):
         dist = np.linalg.norm(tc - q.mean(0), axis=1) / np.maximum(ts, 1e-6) if len(truth) else np.array([])
         dist[taken] = np.inf
         j = int(np.argmin(dist)) if len(dist) else -1
@@ -139,7 +145,9 @@ def score_set(net, size, device, folder, threshold, limit=None):
         photo = Image.open(folder / "photos" / f"{r['id']}.jpg").convert("RGB")
         w, h = photo.size
         tops = [(np.asarray(k["top"], float) * [w, h], k["seen"] >= 0.5) for k in r["keys"]]
-        out.append(score_photo(find(net, size, photo, device), [q for q, ok in tops if ok], [q for q, ok in tops if not ok], threshold))
+        known = board_labels(folder, r["seed"])
+        labels = [known.get(k["i"], {"cap": None, "legend": None, "sticker": None}) for k in r["keys"] if k["seen"] >= 0.5] if known else None
+        out.append(score_photo(find(net, size, photo, device), [q for q, ok in tops if ok], [q for q, ok in tops if not ok], threshold, labels))
     return out
 
 

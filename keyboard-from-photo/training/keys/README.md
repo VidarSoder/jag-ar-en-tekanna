@@ -53,7 +53,15 @@ main legend final in the settled labels, SAM 3's keycap outline agreeing where i
 the owner; never a gold photo, by id or dhash). A real photo's list is partial, so only round its listed keys is
 anything judged. Set G (from seed 600000, `synth/finder_variety.py`) widens the caps: whole custom, icon, blank and
 rainbow sets, artisans, stickers, heavy wear, stepped Caps, split space bars, knobs, small boards in whole phone
-photos, things lying on the keys, glare.
+photos, things lying on the keys, glare. From seed 606000 printed icons; from 620000 (the night sets G4 on) layouts
+drawn evenly by kind, harder light, hands, close, far and low shots, and language stickers.
+
+Two more heads say what each found key looks like (2026-11-02): **colour**, the cap's true colour and its
+legend's, as the board was made (the cap under any sticker), set against the photo's own average inside the cap
+top to tell a lamp or the sun from a cap that really is another colour; and **sticker**, whether one is on the cap,
+its paper's colour, how much of the top it covers (a whole-cap sticker or a small corner one) and whether text or
+a picture is on it. Both are learned from the sets' board files (`finder.board_labels`), so every pass-2 set has
+them without being drawn again; `key-labels.py` writes them out per set with the measured average.
 
 Scored (`score-finder.py`) by key recall, precision (made-up keys), box IoU and the share of photos with every
 key found and none made up, on held-out fake boards and on the 117 reference boards' gold photos (every key fitted
@@ -83,4 +91,6 @@ matches a true one when its centre lies within half the true cap top's short sid
 | `score-finder.py` | a finder run on the reference boards' gold photos and sets' held-out photos; `--sheets` draws found, missed and made-up keys |
 | `finder-real-boxes.py` | the real photos' trusted key boxes for the finder (finder-boxes.jsonl) |
 | `finder-variety.py` | what a pass-2 set's boards, keys and photos carry, as shares (plain Python) |
+| `key-labels.py` | each key's colour (cap, legend, the photo's own average) and sticker labels for a set, as key-labels.jsonl |
+| `shrink-set.py` | a set's copy at 1024 px (photos, scenes, boards) for training and for a rented machine's upload |
 | `score-references.py` | the key reader on the reference boards' real photos, keys where their hand fit puts them |

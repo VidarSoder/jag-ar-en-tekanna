@@ -1,6 +1,7 @@
 #!/bin/bash
-# Pass-2 photos on a Linux box with no display GPU (the RTX 5070's WSL): headless Chrome draws WebGL on SwiftShader,
-# on the CPU (about 10 s a 2048 px photo each), so several parts draw at once, each its own boards folder
+# Pass-2 photos on a Linux box with no display (the RTX 5070's WSL): headless Chrome draws WebGL on the GPU through
+# WSL's D3D12 (Mesa's d3d12 driver under ANGLE's GL), or with GPU=0 or no /dev/dxg on SwiftShader, on the CPU (about
+# 20 s a 2048 px photo each); several parts draw at once, each its own boards folder
 # (data/<name>-<part>/) and its own Chrome. Run from the part's copy on that box (this checkout's tracked files and
 # training/data/scenery), with node and Chrome in user space:
 #
@@ -17,11 +18,19 @@ name=$1; first=$2; total=$3; parts=${4:-4}
 TOOLS=${TOOLS:-$HOME/seetangent-gpu/tools}
 PY=${PY:-python3}
 export PATH=$TOOLS/node-v22.10.0-linux-x64/bin:$PATH CHROME=$TOOLS/chrome.sh
-cat > $TOOLS/chrome.sh <<EOF
+if [ -e /dev/dxg ] && [ "${GPU:-1}" = 1 ]; then          # WSL with the GPU's D3D12: ANGLE's GL on Mesa's d3d12 driver
+  cat > $TOOLS/chrome.sh <<EOF
+#!/bin/bash
+export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$TOOLS/root/usr/lib/x86_64-linux-gnu GALLIUM_DRIVER=d3d12 MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
+exec $TOOLS/chrome-headless-shell-linux64/chrome-headless-shell "\$@" --no-sandbox --use-angle=gl-egl --use-gl=angle --ignore-gpu-blocklist
+EOF
+else
+  cat > $TOOLS/chrome.sh <<EOF
 #!/bin/bash
 export LD_LIBRARY_PATH=$TOOLS/root/usr/lib/x86_64-linux-gnu
 exec $TOOLS/chrome-headless-shell-linux64/chrome-headless-shell "\$@" --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader
 EOF
+fi
 chmod +x $TOOLS/chrome.sh
 rm -f $name.done
 each=$(( (total + parts - 1) / parts ))

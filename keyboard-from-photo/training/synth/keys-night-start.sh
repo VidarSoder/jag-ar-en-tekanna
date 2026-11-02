@@ -11,14 +11,15 @@
 #
 # <copy> is a folder in ~/seetangent (Pro) or ~/seetangent-gpu (5070); <out> takes the sets on the Pro (the SSD); on
 # the 5070 the sets stay in the copy (data/<name>-<part>/) and <out> is the copy itself. To stop after the current
-# chunk (Pro) or set (5070): touch <out>/keys-night.stop there.
+# chunk (Pro) or set (5070): touch <out>/keys-night.stop there. PARTS: the 5070's Chromes at once (6: its GPU is
+# far from busy, each Chrome is held up by a CPU core).
 cd "$(dirname "$0")/../../.."
 machine=$1; copy=$2; out=$3; shift 3
 case $machine in
   pro)  H=vidarsoderquist@vidars-macbook-pro; home=seetangent
         ENV="PATH=\$HOME/.nvm/versions/node/v22.10.0/bin:\$PATH PYTHONPATH=\$HOME/seetangent/pylib PY=\$HOME/seemugg/venv/bin/python SIZE=2048" ;;
   5070) H=vidar@seekopp-gpu; home=seetangent-gpu
-        ENV="PY=\"env PYTHONPATH=\$HOME/seetangent-gpu/pylib \$HOME/seemugg-gpu/venv/bin/python\" TOOLS=\$HOME/seetangent-gpu/tools" ;;
+        ENV="PY=\"env PYTHONPATH=\$HOME/seetangent-gpu/pylib \$HOME/seemugg-gpu/venv/bin/python\" TOOLS=\$HOME/seetangent-gpu/tools PARTS=${PARTS:-6}" ;;
   *) echo "pro or 5070"; exit 2 ;;
 esac
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=60"

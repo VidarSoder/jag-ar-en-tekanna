@@ -28,7 +28,8 @@ key finder (finder_variety.py, its own stream); from seed 606000 also icons wher
 and Menu keys, a laptop's F-row, multimedia keys) and retro pictures (printed_icons.py, its own stream).
 From seed 620000 45 % of the unnamed boards' layouts are drawn evenly by kind (60 %, 65 %, 75 %, TKL, full-size, split,
 ortholinear, Apple: layout_mix.py, its own stream), and their scenes get hard light, hands, close-ups, far and low shots
-(scene.js, `finder: 2`).
+(scene.js, `finder: 2`); 22 % carry language stickers on their letter keys (Cyrillic, Greek, Swedish, Norwegian,
+German: in a corner on clear film or paper, or over the whole cap; language_stickers.py, its own stream).
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --count 2000 [--start 0] [--jobs 8] [--variety keys] [--out <folder>] [--catalog-share 0.3]
 
@@ -59,6 +60,7 @@ import catalog_layouts  # noqa: E402
 from builder import Builder  # noqa: E402
 from legend_layouts import legend_layouts  # noqa: E402
 from finder_variety import FIRST_SEED as FINDER_FROM, finder_variety  # noqa: E402
+from language_stickers import language_stickers  # noqa: E402
 from layout_mix import FIRST_SEED as SCENES_FROM, kinds, mixed_ref  # noqa: E402
 from personalise import personalise  # noqa: E402
 from printed_icons import printed_icons  # noqa: E402
@@ -337,6 +339,8 @@ def describe(seed, variety="photo", before=False):
         personal += finder_variety(seed, kb, keys, {e.get("iso") or e.get("id") for e in used + personal})
         # and, from its first seed, icons where real boards print them and retro pictures (printed_icons.py: its own stream)
         personal += printed_icons(seed, keys, {e.get("iso") or e.get("id") for e in used + personal})
+        # and, from its first seed, language stickers over the letter keys (language_stickers.py: its own stream)
+        personal += language_stickers(seed, keys, {e.get("iso") or e.get("id") for e in used + personal})
     kb["keys"] = accents + used + legend_layouts(seed, keys)[1] + personal   # how its legends are printed (legend_layouts.py)
     if not kb["keys"]:                                       # the layout as it is
         del kb["keys"], kb["keysMode"]
