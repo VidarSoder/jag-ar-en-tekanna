@@ -38,15 +38,23 @@ for ((i = 0; i < parts; i++)); do
   (
     start=$(( first + i * each )); n=$(( first + total - start < each ? first + total - start : each ))
     out=keyboard-from-photo/training/data/$name-$i
-    for ((at = start; at < start + n; at += 100)); do   # chunks of 100 boards: the GLBs never pile up
-      m=$(( start + n - at < 100 ? start + n - at : 100 ))
-      $PY keyboard-from-photo/training/synth/describe.py --variety keys --start $at --count $m --jobs 2 --out $out | tail -1
+    chunk() { echo $(( start + n - $1 < 100 ? start + n - $1 : 100 )); }
+    describe() { $PY keyboard-from-photo/training/synth/describe.py --variety keys --start $1 --count $(chunk $1) --jobs 2 --out $out | tail -1; }
+    describe $start
+    # chunks of 100 boards (the GLBs never pile up past two chunks), the next one built while this one is drawn:
+    # make-synth.mjs lists the boards whose file is written (after its GLB) when it starts, the rest next time
+    for ((at = start; at < start + n; at += 100)); do
+      ahead=""
+      if [ $(( at + 100 )) -lt $(( start + n )) ]; then describe $(( at + 100 )) & ahead=$!; fi
       for try in 1 2 3; do
         timeout 4500 node keyboard-from-photo/training/synth/make-synth.mjs --views 2 --size 2048 --purpose keys --boards $out > /tmp/make-linux-$name-$i.log 2>&1 && break
         echo "part $i: drawing failed (try $try): $(tail -1 /tmp/make-linux-$name-$i.log)"; sleep $(( 20 + i * 7 ))
       done
       tail -1 /tmp/make-linux-$name-$i.log
+      [ -n "$ahead" ] && wait $ahead
     done
+    node keyboard-from-photo/training/synth/make-synth.mjs --views 2 --size 2048 --purpose keys --boards $out > /tmp/make-linux-$name-$i.log 2>&1
+    tail -1 /tmp/make-linux-$name-$i.log                 # boards the last chunk's drawing started before they were written
   ) > $name-$i.log 2>&1 &
 done
 status=0
