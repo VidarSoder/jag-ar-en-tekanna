@@ -1,0 +1,40 @@
+{
+  "id": "hyperx-alloy-origins-techpowerup",
+  "corners": [
+    [
+      0.0314,
+      0.3535
+    ],
+    [
+      0.957,
+      0.3532
+    ],
+    [
+      0.9534,
+      0.6314
+    ],
+    [
+      0.0352,
+      0.6286
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1f1f1f",
+      "alphaCap": "#262626",
+      "alphaLegend": "#b4b4b4",
+      "modifierCap": "#262626",
+      "accentCap": null
+    }
+  },
+  "notes": "HyperX Alloy Origins, full-size ANSI US, 104 keys: gapped F-row, nav cluster, inverted-T arrows, numpad, 6.25u space with the HyperX logo; English legends (secondary icons on F1-F3, F5-F8, F9, F12 and numpad nav legends). Floating keys on a black aluminium top plate with narrow bezels; HyperX logo and an LED window top right. Black caps with light grey translucent legends, LEDs off; the white studio light makes the plastic read mid grey, so colours are the black plastic's (catalogue look colours). Profile OEM-like as seen (no side view); MX-style HyperX switches per the maker. Straight top-down studio shot on white.",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude); corners from the checked mask's edges (lines fitted to the case's sides), on the top face (top-down: the sides are not seen)"
+}
