@@ -1,0 +1,40 @@
+{
+  "id": "sofle-v1-adamcik",
+  "corners": [
+    [
+      0.0396,
+      0.2639
+    ],
+    [
+      0.4474,
+      0.2435
+    ],
+    [
+      0.3948,
+      0.7944
+    ],
+    [
+      0.0365,
+      0.6509
+    ]
+  ],
+  "reading": {
+    "ref": "catalog:sofle",
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "dsa",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "split",
+    "colours": {
+      "case": "#e4e4e0",
+      "alphaCap": "#ebe9e4",
+      "alphaLegend": "#36364a",
+      "modifierCap": "#2e5d8c",
+      "accentCap": null
+    }
+  },
+  "notes": "Sofle v1, the designer's own early build (photo dated 2019-11-10), both halves straight from above on a black mat. White PCB top plate (the case) with MX switches, a Pro Micro with a 128x32 OLED on headers at each half's inner top (no cover), one encoder knob fitted on the right half (the left half's encoder footprint is empty), red TRRS cable between the halves and a USB-C cable from the right controller (both outside the mask). Split board: the one quad is the left half's top: back-left at the outer column's top cap (the PCB edge is under the caps there), back-right at the PCB's corner beside the controller, front-right at the Enter thumb cap's front corner (the PCB corner under it), front-left where the outer column's caps meet the PCB's front edge; the back edge is stepped with the column stagger and the thumb row hangs below the front edge, so the quad is only a summary. 58 keys counted (29 a half: four rows of six and five thumb keys, the innermost a 1.5 u cap turned about 30 degrees). Legends US (~` !1 @2 #3 $4 %5, ^6 &7 *8 (9 )0 += :; |\\ <, >. ?/) on a Colemak-like alpha arrangement as printed; Esc, Ctrl, Alt, Enter, FN, arrow marks and a cartoon on one thumb cap. Profile dsa: uniform low caps with round dishes, the same in every row (DSA or a close uniform profile; height not readable from straight above). Caps float over the PCB: floating. White alphas with dark slate legends, blue modifiers (Esc, the outer columns' arrow keys, thumb keys); no third accent colour.",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude)"
+}
