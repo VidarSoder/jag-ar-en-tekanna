@@ -100,6 +100,14 @@ What runs (every run through timelog; each set has a `.done`):
   as it ends, in `…/keys-night-1024/` on the Pro's SSD and in `~/seetangent-gpu/keys-night-1024/` on the 5070. The
   old sets A–D, F and G go to `/Volumes/SSD/seetangent/training-data/keys-1024/`, and G2 to the 5070's
   `keys-night-1024/` (`shrink-old-sets.sh`, session scratchpad).
+- **Colour and sticker labels written out** (`keys/key-labels.py`; the loader doesn't need them, they are for
+  checking). Each copy gets `key-labels.jsonl`, queued machine-side after the night and the copies.
+  - Pro: `~/seetangent/key-labels.done`.
+  - 5070: `~/seetangent-gpu/key-labels.done`.
+- **Seeds 800000–899999 are kept for the path-traced set** (`keys-cycles`, Blender on the 5070). The finder reads
+  its labels the same way, from its board files. Train it as a realism share.
+- Nothing waits on the Air. Its timelog followers only time the runs, so if the Air sleeps, those runs' wall
+  times in the time log stop short.
 - **To stop early:** `touch /Volumes/SSD/seetangent/training-data/keys-night/keys-night.stop` on the Pro stops it
   after the current chunk. `touch ~/seetangent-gpu/keys-night/keys-night.stop` on the 5070 stops it after the
   current set. Each loop ends with `keys-night.done` there.
