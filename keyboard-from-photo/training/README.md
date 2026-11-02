@@ -149,7 +149,9 @@ training/
 │   ├── vocab.py       reads vocab.json; --append adds new layouts, products and study boards at the end
 │   ├── model.py       MobileNetV3 encoder, a decoder for the mask and corner heat maps, heads for names and colours
 │   ├── train-reader.py  training on the synthetic photos, scored on held-out boards and the gold masks
-│   │                  (--teacher <run>: also learn to match a bigger run's answers, distillation)
+│   │                  (--teacher <run>: also learn to match a bigger run's answers, distillation;
+│   │                  --share <extra folder>=<fraction>: draw that set a fixed share, so the real photos
+│   │                  aren't drowned out when big render sets join)
 │   ├── fit-probe.py   which backbone and batch fit a GPU for training (the ConvNeXt teachers: never shipped)
 │   ├── soup.py        several runs from one start averaged into a new run (a weight soup), scored like any run
 │   ├── read-photo.py  a photo -> reading -> keyboard/1 description (the builder's describe()) -> model.glb

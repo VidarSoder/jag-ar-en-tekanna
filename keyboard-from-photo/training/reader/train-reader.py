@@ -217,6 +217,16 @@ def balanced(rows, spec, rounds=30):
     return weight * n / weight.sum()
 
 
+def shared(weights, shares):
+    """The sets' row weights joined into one, with each set in shares (index: fraction) drawn that fraction of the
+    time; the other sets split the rest as their weights stand (by size, unless balanced). Keeps a small set, such
+    as the real photos, from being drowned out when big synthetic sets join."""
+    rest = 1 - sum(shares.values())
+    assert 0 < rest <= 1 and all(f > 0 for f in shares.values()), f"shares must be positive and sum below 1: {shares}"
+    free = sum(w.sum() for i, w in enumerate(weights) if i not in shares)
+    return np.concatenate([w * (shares[i] * free / rest / w.sum()) if i in shares else w for i, w in enumerate(weights)])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
@@ -239,6 +249,9 @@ def main():
     ap.add_argument("--resume", action="store_true", help="carry on from the run's checkpoint.pt (written at every score), if there is one")
     ap.add_argument("--balance", default="", help="the main set's rows drawn so each head's classes come out tempered (shares ** 0.5, normalised; no gold numbers), "
                     "e.g. standard/language,build: '/' nests (languages tempered within each standard), ',' rakes groups together")
+    ap.add_argument("--share", action="append", default=[], metavar="FOLDER=FRACTION",
+                    help="draw this --extra folder's photos this fraction of the time, whatever the other sets' sizes, e.g. "
+                    "keyboard-from-photo/training/data/real/train=0.1; the other sets split the rest by size")
     a = ap.parse_args()
     torch.manual_seed(a.seed)
     random.seed(a.seed)
@@ -262,11 +275,19 @@ def main():
         assert not set(gold[2]) & {r["id"] for r in extra[-1].rows}, "gold photos among the extra scenes"
     print(f"{len(train)} training photos, {len(held)} held out, {len(gold[2])} gold; device {device}", flush=True)
     sets = torch.utils.data.ConcatDataset([Scenes(train, True), *extra])
-    sampler = None
-    if a.balance:
-        weight = np.ones(len(sets))
-        weight[:len(train)] = balanced(train, a.balance)
+    sampler, shares = None, {}
+    for spec in a.share:                                     # index into sets: the main set is 0, the extras follow
+        folder, fraction = spec.rsplit("=", 1)
+        found = [i for i, f in enumerate(a.extra) if Path(f).resolve() == Path(folder).resolve()]
+        assert found, f"--share names a folder that is not an --extra: {folder}"
+        shares[found[0] + 1] = float(fraction)
+    if a.balance or shares:
+        weights = [balanced(train, a.balance) if a.balance else np.ones(len(train)), *(np.ones(len(e)) for e in extra)]
+        weight = shared(weights, shares)
         sampler = torch.utils.data.WeightedRandomSampler(weight, len(sets), generator=torch.Generator().manual_seed(a.seed))
+        ends = np.cumsum([0, *map(len, weights)])
+        drawn = [round(float(weight[s:e].sum() / weight.sum()), 4) for s, e in zip(ends, ends[1:])]
+        print(f"drawn per set (main, then extras): {drawn}", flush=True)
     loader = DataLoader(sets, batch_size=a.batch, shuffle=sampler is None, sampler=sampler, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
     held_loader = DataLoader(Scenes(held, False), batch_size=32, num_workers=a.workers)
     net = ReaderNet(pretrained=not a.from_run, backbone=a.backbone, input=a.input, heads=a.heads).to(device)
