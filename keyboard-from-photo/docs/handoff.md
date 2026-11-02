@@ -27,6 +27,20 @@ language (0.611) and size (0.757) are below r6. r6s2 (r6's seed-2 twin) is on th
 (`r7-after-r6s2.sh`, session scratchpad); the judging of the new photos on the Pro runs into the afternoon and
 goes into a later run.
 
+**2026-11-02, 09:15 (the SSD moved to the MacBook Pro; the Air moves).** Before the eject, set E's loop
+(`set-e-pro.sh`) and the night-photos queue (`pro-night-photos.sh`) were stopped on the Air; Spotlight held the
+SSD, so it was force-unmounted after `sync` with nothing of ours open. The judging on the Pro (mask-real, then
+BEN2, then kind) runs on by itself; its last steps (check-real, which compares with the private photos on the Air,
+and the hold-out) and set E's loop need restarting once the SSD is on the Pro. **r7 starts on the 5070 by
+itself** when r6s2 ends (`~/seetangent-gpu/r7-after-r6s2-box.sh`; the teacher's model.pt was sent there); the
+Air's `r7-follow.sh` only times it, fetches it and scores it. The 5070's real/train was re-checked against all 52
+private photos' fingerprints: **24 rows left out** (942 kept; the old scenes are kept as
+`scenes-before-private-check.jsonl`); r6 and r6s2 had trained on them, so their scores on the private references
+are not clean. `train-reader.py --share FOLDER=FRACTION` (`28a4ad0`) is ready for the run with every photo.
+Codex is listing keyboard photos in COCO, LVIS, Open Images V7 and Openverse
+(`~/seetangent-work/dataset-photo-search` on the Air, `candidates.csv` with keyboard boxes); `fetch-real.py`
+then downloads them to the SSD.
+
 **2026-11-02, 08:30.** The 51 private references are merged (`0dd6b07`). Set E hung from 23:45 to 08:20 on a
 headless Chrome that stopped answering (make-synth.mjs at 0 % CPU); killing it lost one 500-seed chunk
 (335,500-335,999) and the loop went on; a watchdog for that is worth adding. **Not every set is trained on yet:**
