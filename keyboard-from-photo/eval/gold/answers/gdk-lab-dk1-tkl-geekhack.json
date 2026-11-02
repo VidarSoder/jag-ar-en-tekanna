@@ -1,0 +1,28 @@
+{
+  "id": "gdk-lab-dk1-tkl-geekhack",
+  "corners": [
+    [0.1371, 0.2637],
+    [0.8721, 0.2626],
+    [0.8729, 0.686],
+    [0.1364, 0.686]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_ansi_wkl",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#cdcac0",
+      "alphaCap": "#353a3e",
+      "alphaLegend": "#ececec",
+      "modifierCap": "#5b6164",
+      "accentCap": "#4a3a8a"
+    }
+  },
+  "notes": "GDK Lab DK1-TKL (built as the study's 'GDK TK1' by the owner's decision), winkeyless TKL ANSI with English legends and an F13 key: the F-row in its own pocket of the case, Esc and four groups 0.25 u apart (F1-F4; F5-F8; F9-F12; F13 over the end of Backspace), then three keys over the nav block; the main block 15 u with a 2 u Backspace, 1.5 u Tab and \\, 1.75 u Caps Lock, 2.25 u Return and left Shift, 2.75 u right Shift; the bottom row 1.5 u Ctrl, a 1 u case blocker, 1.5 u Alt, 7 u space bar, 1.5 u Alt, a 1 u blocker, 1.5 u Ctrl (WKL). The six-key nav block is covered by one 3 x 2 u novelty cap (a mixer with three sliders); a stone-pattern badge with a mirror strip fills the case round the up arrow (the row above the arrows and the places beside the up arrow), so the arrows are an inverted T. ref qmk:tkl_ansi_wkl is the nearest: the F13 key and the novelty cap over the nav block are not in it. Dark grey alphas, digits, punctuation, F-keys and space bar; lighter grey modifiers (Tab, Shift, Ctrl, Alt, Backspace, \\); purple accents (Caps Lock, Return, F13, the three keys over the nav block, the four arrows) with white icons; Esc a dark logo novelty; white legends, shifted signs above the digits and punctuation, letters at the upper left. Profile looks Cherry (low, GMK-style caps), not certain from straight above; MX build from the kit (hot-swap or solder PCB, plate), not seen. Light silver anodised case, straight from above: no front face shows, the corners are the top face's, read on zoom crops. Busy desk round it (cutting mat, cork, boxes, a book; none touches the case).",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude); corners read on 4x zoom crops of each corner, agreeing with the checked mask's box within 2 px"
+}

@@ -1707,7 +1707,17 @@
    "board": "GDK TK1",
    "status": "missing",
    "gold": [],
-   "note": "From the SweClockers study (added 2026-11-02). Board not identified: the study row ('Mode/GDK TK1', 5 posts, 2017-2026) keeps no links, web searches find no product of that name, and SweClockers' search refuses automated requests. Nearest real product: the GDK Lab DK1-TKL (2025 group buy), not confirmed. Someone has to read the study's posts before a photo can be chosen."
+   "note": "From the SweClockers study (added 2026-11-02). The study row ('Mode/GDK TK1', 5 posts, 2017-2026) keeps no links and no product of that name was found; by the owner's decision (2026-11-02) it is covered by the GDK Lab DK1-TKL (2025 group buy). A private gold photo only (the Geekhack IC's first photo, also catalogue row CUS-04328, so training leaves it out).",
+   "private": [
+    "gdk-lab-dk1-tkl-geekhack"
+   ],
+   "references": [
+    {
+     "id": "gdk-lab-dk1-tkl-geekhack",
+     "iou": 0.9865,
+     "private": true
+    }
+   ]
   }
  ],
  "updated": "2026-11-02"
