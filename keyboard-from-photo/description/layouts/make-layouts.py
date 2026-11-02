@@ -198,6 +198,49 @@ def ortho_4x12():
     return rows_named(keys, {0: "R2", 1: "R3", 2: "R4", 3: "R4"})
 
 
+def mac(name, x, y, w, h, legend, role="modifier", **extra):
+    """An Apple key: the usual id (so patches, accents and the readers find it), with the legend Apple prints
+    on it, which the language tables do not replace (the names table holds the PC ones)."""
+    return {**k(name, x, y, w, h, role=role, **extra), "legend": {"main": legend}}
+
+
+# What Apple prints on the keys around the letters: ISO boards show symbols, US ones words (the gold photos
+# magic-keyboard-touch-id-swiss, magic-keyboard-us, apple-wireless-swedish-white). Option and command carry
+# their symbol only (both print it beside the word, which would not fit the legend at its size); control says
+# "ctrl", as Apple's Nordic boards did (the legend fonts have no ⌃).
+MAC_NAMES = {True: {"bksp": "⌫", "tab": "⇥", "caps": "⇪", "enter": "↩", "lshift": "⇧", "rshift": "⇧"},
+             False: {"bksp": "delete", "tab": "tab", "caps": "caps lock", "enter": "return", "lshift": "shift", "rshift": "shift"}}
+
+
+def apple(iso, laptop):
+    """Apple's chiclet boards since 2021, the Magic Keyboard with Touch ID and the MacBook Air and Pro: a 14.5 u
+    main block under a full-height function row (a 1.5 u esc, F1-F12, Touch ID), delete and tab 1.5 u, caps
+    1.75 u, the right shift 2.25 u, on ISO a return 1 u wide at the top and 0.75 u below; fn, control, option,
+    a 1.25 u command, a 5 u space bar, command, option and the arrows. Measured on the gold photo
+    magic-keyboard-touch-id-swiss (pitch 126.5 px; every row 14.5 u). The MacBooks' arrows are all half height
+    (an inverted T); the Magic Keyboard's left and right arrows are full height."""
+    names = MAC_NAMES[iso]
+    keys = [mac("esc", 0, 0, 1.5, 1, "esc")] + [k(f"K{n:02d}", 0.5 + n, 0, role="function") for n in range(1, 13)]
+    keys += [mac("touchid", 13.5, 0, 1, 1, "")]
+    keys += [k("E00", 0, 1)] + [k(f"E{n:02d}", n, 1) for n in range(1, 13)] + [mac("bksp", 13, 1, 1.5, 1, names["bksp"])]
+    keys += [mac("tab", 0, 2, 1.5, 1, names["tab"])] + [k(f"D{n:02d}", 1.5 + n - 1, 2) for n in range(1, 13)]
+    if iso:
+        keys.append(mac("enter", 13.75, 2, 0.75, 2, names["enter"], x2=-0.25, y2=0, w2=1, h2=1))
+    else:
+        keys.append(k("D13", 13.5, 2))
+    keys += [mac("caps", 0, 3, 1.75, 1, names["caps"])] + [k(f"C{n:02d}", 1.75 + n - 1, 3) for n in range(1, 12)]
+    keys.append(k("C12", 12.75, 3) if iso else mac("enter", 12.75, 3, 1.75, 1, names["enter"]))
+    keys += [mac("lshift", 0, 4, 1.25 if iso else 2.25, 1, names["lshift"])] + ([k("B00", 1.25, 4)] if iso else [])
+    keys += [k(f"B{n:02d}", 2.25 + n - 1, 4) for n in range(1, 11)] + [mac("rshift", 12.25, 4, 2.25, 1, names["rshift"])]
+    keys += [mac("fn", 0, 5, 1, 1, "fn"), mac("lctrl", 1, 5, 1, 1, "ctrl"), mac("lalt", 2, 5, 1, 1, "⌥"),
+             mac("lgui", 3, 5, 1.25, 1, "⌘"), k("A03", 4.25, 5, 5, role="space"),
+             mac("rgui", 9.25, 5, 1.25, 1, "⌘"), mac("ralt", 10.5, 5, 1, 1, "⌥")]
+    side = (5.5, 0.5) if laptop else (5, 1)                  # the left and right arrows: half height on the MacBooks
+    keys += [mac("left", 11.5, side[0], 1, side[1], "◀", role="nav"), mac("up", 12.5, 5, 1, 0.5, "▲", role="nav"),
+             mac("down", 12.5, 5.5, 1, 0.5, "▼", role="nav"), mac("right", 13.5, side[0], 1, side[1], "▶", role="nav")]
+    return rows_named(keys, {0: "R5", 1: "R1", 2: "R2", 3: "R3", 4: "R4", 5: "R4", 5.5: "R4"})
+
+
 LAYOUTS = {
     "qmk:fullsize_ansi": fullsize(False), "qmk:fullsize_iso": fullsize(True),
     "qmk:tkl_ansi": tkl(False), "qmk:tkl_iso": tkl(True), "qmk:tkl_ansi_wkl": tkl(False, wkl=True), "qmk:tkl_iso_wkl": tkl(True, wkl=True),
@@ -205,6 +248,8 @@ LAYOUTS = {
     "qmk:65_ansi": sixty_five(False), "qmk:65_iso": sixty_five(True),
     "qmk:65_ansi_blocker": sixty_five(False, True), "qmk:65_iso_blocker": sixty_five(True, True),
     "qmk:60_ansi": sixty(False), "qmk:60_iso": sixty(True), "qmk:60_hhkb": hhkb(), "qmk:ortho_4x12": ortho_4x12(),
+    "catalog:apple-magic-keyboard-ansi": apple(False, laptop=False), "catalog:apple-magic-keyboard-iso": apple(True, laptop=False),
+    "catalog:apple-macbook-ansi": apple(False, laptop=True), "catalog:apple-macbook-iso": apple(True, laptop=True),
 }
 
 

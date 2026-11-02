@@ -57,6 +57,7 @@ PRODUCT_STANDARD = {"catalog:ibm-model-m-101": "ansi", "catalog:leopold-fc660m":
 PRODUCT_SIZE = {"catalog:kbdfans-kbd75": "75"}                # the study draws a 60 % on its layout too
 LOOK_SIZE = {"full-plus": "100"}
 SIZES = ("100", "tkl", "75", "65", "60", "40")
+APPLE_LAYOUTS = ("catalog:apple-magic-keyboard-", "catalog:apple-macbook-")   # layouts.json's Apple boards (not the Apple II products)
 
 
 def _product_form(ref):
@@ -69,6 +70,8 @@ def _product_form(ref):
 
 
 def _size_rule(ref):
+    if ref.startswith(APPLE_LAYOUTS):                         # Apple's 14.5 u boards: no generic size, as gold answers them
+        return "other"
     if not ref.startswith("qmk:"):
         return _product_form(ref)["size"]
     for part, size in (("fullsize", "100"), ("tkl", "tkl"), ("75_", "75"), ("65_", "65"), ("60_", "60"), ("ortho_4x12", "40")):
@@ -78,6 +81,8 @@ def _size_rule(ref):
 
 
 def _standard_rule(ref):
+    if ref.startswith(APPLE_LAYOUTS):
+        return "iso" if ref.endswith("-iso") else "ansi"
     if not ref.startswith("qmk:"):
         return _product_form(ref)["standard"]
     return "iso" if "_iso" in ref else ("ansi" if "ortho" not in ref and "split" not in ref else "none")

@@ -87,7 +87,8 @@ training/
 ├── synth/             the synthetic photos
 │   ├── describe.py    seeded keyboard/1 descriptions (layout, language, colourway, case, profile, build, wear)
 │   │                  built to static GLBs (case, switches, caps) with the reader's labels and the case top's corners;
-│   │                  --variety keys: the second pass's boards, with every key's labels and cap top
+│   │                  --variety keys: the second pass's boards, with every key's labels and cap top; from
+│   │                  seed 342000, 5 % Apple boards (Magic Keyboard, MacBook) in Apple's look
 │   ├── legend_layouts.py how a board prints its legends (centred, top left, Apple, plain): a layout per key
 │   ├── catalog_layouts.py the owner's catalogue's QMK layouts (description/layouts/catalog-layouts.json) as boards:
 │   │                  a share of the unnamed boards when asked (describe.py --catalog-share, default 0), labelled
@@ -142,7 +143,8 @@ training/
 │   ├── catalog-labels-run.md  its first run: labels per head, the check against the 3D references, the rules
 │   └── check-real.py  which masks are clean (share, pieces, solidity, frame edges, the teacher's certainty, and
 │                      --second: the two teachers agree; the kind judge says keyboard), gold look-alikes left
-│                      out; writes the training set data/real/train
+│                      out; writes the training set data/real/train. --write-private-hashes / --private-hashes:
+│                      the private gold photos' hashes made on the Air, so it can run where those photos never go
 ├── reader/            the reader
 │   ├── vocab.json     the names it reads, one list per head (append only: a trained model depends on the order),
 │   │                  each layout's form size and standard, the build's mechanism: shared with the page and the builder

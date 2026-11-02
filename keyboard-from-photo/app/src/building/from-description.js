@@ -75,7 +75,8 @@ export function expand(kb, { layouts, legends, products }) {
   const table = legends.byLanguage[lang], names = legends.names;
   const base = [];
   for (const key of copy(layouts[ref])) {
-    const legend = table[key.iso ?? ""] || (has(names, key.id) ? { main: names[key.id] } : null);
+    // the language's legend at its position; else the layout's own (Apple's modifiers), else the shared name
+    const legend = table[key.iso ?? ""] || key.legend || (has(names, key.id) ? { main: names[key.id] } : null);
     if (legend && (legend.main || Object.keys(legend).length > 1)) key.legend = { ...legend };
     base.push(key);
   }

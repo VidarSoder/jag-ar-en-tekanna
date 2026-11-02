@@ -146,7 +146,11 @@
    "catalog:wooting-80he",
    "catalog:wooting-80he-iso",
    "catalog:wooting-two-he",
-   "catalog:wooting-two-he-iso"
+   "catalog:wooting-two-he-iso",
+   "catalog:apple-magic-keyboard-ansi",
+   "catalog:apple-magic-keyboard-iso",
+   "catalog:apple-macbook-ansi",
+   "catalog:apple-macbook-iso"
   ],
   "language": [
    "en-US",
@@ -867,6 +871,22 @@
   },
   "catalog:wooting-two-he-iso": {
    "size": "100",
+   "standard": "iso"
+  },
+  "catalog:apple-magic-keyboard-ansi": {
+   "size": "other",
+   "standard": "ansi"
+  },
+  "catalog:apple-magic-keyboard-iso": {
+   "size": "other",
+   "standard": "iso"
+  },
+  "catalog:apple-macbook-ansi": {
+   "size": "other",
+   "standard": "ansi"
+  },
+  "catalog:apple-macbook-iso": {
+   "size": "other",
    "standard": "iso"
   }
  }

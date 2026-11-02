@@ -18,7 +18,10 @@ default: languages and profiles drawn evenly, many more keys that differ from th
 per key what the key reader learns (key_labels): legends, colours, state and what is special, its place
 in the layout and its cap top in the GLB's metres, from the builder's own triangles. From seed 220000 a
 share of them carry what people put on their own boards (personalise.py: custom legends, icons,
-stickers, caps from other sets, artisans), all in the description and in the key labels.
+stickers, caps from other sets, artisans), all in the description and in the key labels. From seed 342000
+5 % of the unnamed boards are Apple's (the Magic Keyboard and the MacBooks' layouts, catalog:apple-*), in Apple's
+look: chiclet caps on scissors, aluminium, black caps on every MacBook, drawn from their own random stream so
+every other draw of a seed stays as it was.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --count 2000 [--start 0] [--jobs 8] [--variety keys] [--out <folder>] [--catalog-share 0.3]
 
@@ -149,6 +152,33 @@ PROFILE_SAID = {"ksa": "sa", "asa": "sa", "osa": "oem", "dcs": "cherry", "topre"
 BUILDS = {"choc-v1-plate-pcb": ("kailh-choc-v1", None)}
 
 
+APPLE = ["catalog:apple-magic-keyboard-ansi", "catalog:apple-magic-keyboard-iso", "catalog:apple-macbook-ansi", "catalog:apple-macbook-iso"]
+APPLE_FROM, APPLE_SHARE = 342000, 0.05
+# Apple's finishes (case, caps, legends): silver, space grey, midnight and starlight MacBooks, always with
+# black caps; the Magic Keyboard white on silver, or black caps on a black case.
+MACBOOK_CASES = ["#c9cbcd", "#7d7f82", "#2e3239", "#e3dccf"]
+MAGIC_LOOKS = [("#d9dadc", "#f6f6f6", "#3a3a3c"), ("#2b2b2d", "#1d1d1f", "#e8e8e8")]
+
+
+def apple_look(rand, ref):
+    """Colours and case for an Apple board: the MacBooks' keys sit in the deck (framed), the Magic Keyboard's
+    stand on a thin aluminium plate with a hairline border."""
+    if "macbook" in ref:
+        case, cap, legend = rand.choice(MACBOOK_CASES), "#1c1c1e", "#e6e6e6"
+        exposure, front, bezel_mm, sink = "framed", rand.uniform(9, 15), rand.uniform(6, 20), rand.uniform(0.3, 1.0)
+    else:
+        case, cap, legend = rand.choice(MAGIC_LOOKS)
+        exposure, front, bezel_mm, sink = "floating", rand.uniform(4, 6), rand.uniform(1.5, 3), rand.uniform(-1, 0)
+    colours = {"case": jitter(rand, case, 0.015), "alphaCap": jitter(rand, cap, 0.015), "modifierCap": jitter(rand, cap, 0.015),
+               "alphaLegend": legend, "modifierLegend": legend}
+    side = round(bezel_mm, 1)
+    shape = {"material": "aluminium", "finish": "anodised", "keyExposure": exposure,
+             "heightMm": {"front": round(front, 1), "back": round(front + (rand.uniform(4, 8) if "magic" in ref else rand.uniform(0, 1)), 1)},
+             "bezelMm": {"left": side, "right": side, "top": round(side + rand.uniform(0, 4), 1), "bottom": side},
+             "cornerRadiusMm": round(rand.uniform(3, 8), 1), "keySinkMm": round(sink, 1)}
+    return colours, shape
+
+
 def jitter(rand, hex_colour, by=0.035):
     return hexof([min(1, max(0, int(hex_colour[i:i + 2], 16) / 255 + rand.uniform(-by, by))) for i in (1, 3, 5)])
 
@@ -175,6 +205,10 @@ def describe(seed, variety="photo", before=False):
         ref = look["layout"]["isoRef"] if look["layout"].get("isoRef") in refs and rand.random() < 0.4 else look["layout"]["ref"]
     else:                                                     # a share on the owner's catalogue's layouts, when asked (catalog_layouts.py)
         ref = catalog_layouts.pick(seed, ref)
+    arand = random.Random(f"apple-{seed}")                    # its own stream: no other draw of the seed moves
+    apple = not look and seed >= APPLE_FROM and arand.random() < APPLE_SHARE
+    if apple:
+        ref = arand.choice(APPLE)
     product, catalog = ref in PRODUCTS, ref in catalog_layouts.LAYOUTS
     std = "none" if before and product else (catalog_layouts.form(ref)["standard"] if catalog else standard_of(ref))
     if std == "iso":
@@ -218,6 +252,12 @@ def describe(seed, variety="photo", before=False):
             "bezelMm": bezel(rand, floating),
             "cornerRadiusMm": round(rand.uniform(1, 9), 1),
             "keySinkMm": round(rand.uniform(-2, 0.5) if floating else rand.uniform(1.5, 4.5), 1)}
+    if apple:                                                 # Apple's own look over what was drawn
+        profile, build_kind, low = "chiclet", "scissor-membrane", True
+        mechanism = MECHANISM.get(build_kind)
+        colours, shape = apple_look(arand, ref)
+        c.update(colours)
+        case.update({"colour": c["case"], **shape})
     kb = {"schema": "keyboard/1", "id": f"synth-{seed}",
           "form": {"size": catalog_layouts.form(ref)["size"] if catalog else size_of(ref) if not product else "other",
                    "arrangement": catalog_layouts.form(ref)["arrangement"] if catalog else
@@ -238,7 +278,7 @@ def describe(seed, variety="photo", before=False):
         names = stock.get("accentKeys") if stock.get("accentCap") else []
     else:                                                     # Esc, Enter, the space bar or the arrows in an accent colour
         names = rand.choice([["esc"], ["esc", "enter"], ["enter"], ["space"], ["up", "down", "left", "right"]]) if rand.random() < 0.5 else []
-    if names:
+    if names and not apple:                                   # Apple boards come in one colour
         for k in keys:
             main = ((k.get("legend") or {}).get("main") or "").lower()
             if (k.get("id") in names) or main in names:

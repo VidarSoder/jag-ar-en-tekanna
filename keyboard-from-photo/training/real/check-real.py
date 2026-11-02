@@ -123,22 +123,37 @@ def main():
     parser.add_argument("--second")
     parser.add_argument("--reader", default="r3")
     parser.add_argument("--labels", type=Path)
+    parser.add_argument("--write-private-hashes", type=Path, help="write the private gold photos' hashes (JSON) here and stop: "
+                        "made where the photos are, so the check can run on a machine that never gets them")
+    parser.add_argument("--private-hashes", type=Path, help="the private gold photos' hashes from --write-private-hashes, "
+                        "used in place of the photos")
     args, _ = parser.parse_known_args()
     second = args.second
     if second:
         RANGES.update(SECOND[0])
         NEAR.update(SECOND[1])
+    gold = json.loads((GOLD / "gold.json").read_text())
+    if args.private_hashes:
+        made = json.loads(args.private_hashes.read_text())
+        if sorted(made) != sorted(e["id"] for e in gold.get("private", [])):
+            sys.exit(f"{args.private_hashes} does not hash every private gold entry: make it again with --write-private-hashes")
+        private_hashes = list(made.values())
+    else:
+        private = [e for e in gold.get("private", []) if (GOLD / e["photo"]).exists()]   # on the owner's Air only (eval/gold/private)
+        if len(private) < len(gold.get("private", [])):
+            sys.exit(f"only {len(private)} of {len(gold['private'])} private gold photos found (eval/gold/private): "
+                     "without them a private reference could reach training")
+        private_hashes = [dhash(Image.open(GOLD / e["photo"])) for e in private]
+        if args.write_private_hashes:
+            args.write_private_hashes.write_text(json.dumps({e["id"]: h for e, h in zip(private, private_hashes)}) + "\n")
+            print(f"{len(private_hashes)} private hashes written to {args.write_private_hashes}")
+            return
+    gold_hashes = [dhash(Image.open(GOLD / e["photo"])) for e in gold["keyboards"] + gold["wide"]] + private_hashes
     reader = args.reader
     net = load_run(PART / "training" / "runs" / reader)
     kinds = {}
     if (REAL / "kind.jsonl").exists():
         kinds = {r["id"]: r for r in map(json.loads, (REAL / "kind.jsonl").open())}
-    gold = json.loads((GOLD / "gold.json").read_text())
-    private = [e for e in gold.get("private", []) if (GOLD / e["photo"]).exists()]   # on this Mac only (eval/gold/private)
-    if len(private) < len(gold.get("private", [])):
-        sys.exit(f"only {len(private)} of {len(gold['private'])} private gold photos found (eval/gold/private): "
-                 "without them a private reference could reach training")
-    gold_hashes = [dhash(Image.open(GOLD / e["photo"])) for e in gold["keyboards"] + gold["wide"] + private]
     seen, rows = {}, []
     for d in ("photos", "masks"):
         (REAL / "train" / d).mkdir(parents=True, exist_ok=True)
