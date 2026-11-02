@@ -1,0 +1,637 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-02 (a private gold photo: no open licence, scored here only): the GDK Lab DK1-TKL (built as the SweClockers study's 'GDK TK1' by the owner's decision), a winkeyless TKL ANSI with English legends and an F13 key, straight from above on a busy desk. The F-row in its own pocket of the case, 0.25 u above the main block: Esc and four groups 0.25 u apart (F1-F4; F5-F8; F9-F12; F13, ending over Backspace's right end), then three purple novelty keys over the nav block. The main block 15 u: a 2 u BackSpace, 1.5 u Tab and backslash, 1.75 u Caps Lock, 2.25 u Return and left Shift, 2.75 u right Shift; the bottom row 1.5 u Ctrl, a 1 u case blocker, 1.5 u Alt, a 7 u space bar, 1.5 u Alt, a 1 u blocker, 1.5 u Ctrl. The six-key nav block is covered by one 3 x 2 u novelty cap (a black mixer panel with three copper slider knobs, drawn as a plain 3 x 2 u cap: the sliders are not drawn); the case's stone-pattern badge with a mirror strip fills the row above the arrows and the places beside the up arrow (drawn as case: no decals on a private board). Dark grey alphas, digits, punctuation, F-keys, Esc and space bar; lighter grey Tab, Shifts, Ctrls, Alts, BackSpace and backslash; purple Caps Lock, Return, F13, the three keys over the nav block and the arrows (white icons, drawn with the nearest characters the legend fonts have); Esc a logo novelty (drawn as a ring); white legends, shifted signs above the digits and punctuation, letters at the upper left (drawn centred).",
+ "blocks": {
+  "esc": [
+   0,
+   0.05
+  ],
+  "f1": [
+   1.25,
+   0.05
+  ],
+  "f5": [
+   5.5,
+   0.05
+  ],
+  "f9": [
+   9.75,
+   0.05
+  ],
+  "f13": [
+   14.0,
+   0.05
+  ],
+  "fnav": [
+   15.3,
+   0.05
+  ],
+  "main": [
+   0,
+   0.25
+  ],
+  "nav": [
+   15.3,
+   0.25
+  ],
+  "arrows": [
+   15.3,
+   0.25
+  ]
+ },
+ "guess": [
+  55.7,
+  1,
+  19.3
+ ],
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "f13",
+   0,
+   "F13:1"
+  ],
+  [
+   "fnav",
+   0,
+   "Nav1:1 | Nav2:1 | Nav3:1"
+  ],
+  [
+   "main",
+   1,
+   "`:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | -:1 | =:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | [:1 | ]:1 | \\:1.5"
+  ],
+  [
+   "main",
+   3,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | ;:1 | ':1 | Return:2.25"
+  ],
+  [
+   "main",
+   4,
+   "Shift:2.25 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | /:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5,
+   "Ctrl:1.5 | _:1 | Alt:1.5 | Space:7 | Right Alt:1.5 | _:1 | Right Ctrl:1.5"
+  ],
+  [
+   "nav",
+   1,
+   "Mixer:3x2"
+  ],
+  [
+   "arrows",
+   4,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5,
+   "Left:1 | Down:1 | Right:1"
+  ]
+ ],
+ "legends": {
+  "`": {
+   "main": "`",
+   "shift": "~",
+   "style": "stack"
+  },
+  "1": {
+   "main": "1",
+   "shift": "!",
+   "style": "stack"
+  },
+  "2": {
+   "main": "2",
+   "shift": "@",
+   "style": "stack"
+  },
+  "3": {
+   "main": "3",
+   "shift": "#",
+   "style": "stack"
+  },
+  "4": {
+   "main": "4",
+   "shift": "$",
+   "style": "stack"
+  },
+  "5": {
+   "main": "5",
+   "shift": "%",
+   "style": "stack"
+  },
+  "6": {
+   "main": "6",
+   "shift": "^",
+   "style": "stack"
+  },
+  "7": {
+   "main": "7",
+   "shift": "&",
+   "style": "stack"
+  },
+  "8": {
+   "main": "8",
+   "shift": "*",
+   "style": "stack"
+  },
+  "9": {
+   "main": "9",
+   "shift": "(",
+   "style": "stack"
+  },
+  "0": {
+   "main": "0",
+   "shift": ")",
+   "style": "stack"
+  },
+  "-": {
+   "main": "-",
+   "shift": "_",
+   "style": "stack"
+  },
+  "=": {
+   "main": "=",
+   "shift": "+",
+   "style": "stack"
+  },
+  "[": {
+   "main": "[",
+   "shift": "{",
+   "style": "stack"
+  },
+  "]": {
+   "main": "]",
+   "shift": "}",
+   "style": "stack"
+  },
+  "\\": {
+   "main": "\\",
+   "shift": "|",
+   "style": "stack"
+  },
+  ";": {
+   "main": ";",
+   "shift": ":",
+   "style": "stack"
+  },
+  "'": {
+   "main": "'",
+   "shift": "\"",
+   "style": "stack"
+  },
+  ",": {
+   "main": ",",
+   "shift": "<",
+   "style": "stack"
+  },
+  ".": {
+   "main": ".",
+   "shift": ">",
+   "style": "stack"
+  },
+  "/": {
+   "main": "/",
+   "shift": "?",
+   "style": "stack"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "Tab": {
+   "main": "Tab",
+   "style": "left-small"
+  },
+  "Caps Lock": {
+   "main": "Caps Lock",
+   "style": "left-small"
+  },
+  "Shift": {
+   "main": "Shift",
+   "style": "left-small"
+  },
+  "Right Shift": {
+   "main": "Shift",
+   "style": "left-small"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Right Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Backspace": {
+   "main": "BackSpace",
+   "style": "left-small"
+  },
+  "Return": {
+   "main": "Return",
+   "style": "left-small"
+  },
+  "Esc": {
+   "main": "◎",
+   "style": "small"
+  },
+  "F13": {
+   "main": "▧",
+   "style": "small"
+  },
+  "Nav1": {
+   "main": "⬢",
+   "style": "small"
+  },
+  "Nav2": {
+   "main": "⁙",
+   "style": "small"
+  },
+  "Nav3": {
+   "main": "✕✕",
+   "style": "small"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Left": {
+   "main": "↙",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Right": {
+   "main": "↘",
+   "style": "center"
+  }
+ },
+ "worn": {},
+ "legendColour": "#ececec",
+ "describe": {
+  "colours": {
+   "case": "#cdcac0",
+   "cap": "#353a3e",
+   "legend": "#ececec",
+   "keys": {
+    "Tab": "#5b6164",
+    "Shift": "#5b6164",
+    "Right Shift": "#5b6164",
+    "Ctrl": "#5b6164",
+    "Alt": "#5b6164",
+    "Right Alt": "#5b6164",
+    "Right Ctrl": "#5b6164",
+    "Backspace": "#5b6164",
+    "\\": "#5b6164",
+    "Caps Lock": "#4a3a8a",
+    "Return": "#4a3a8a",
+    "F13": "#4a3a8a",
+    "Nav1": "#4a3a8a",
+    "Nav2": "#4a3a8a",
+    "Nav3": "#4a3a8a",
+    "Up": "#4a3a8a",
+    "Left": "#4a3a8a",
+    "Down": "#4a3a8a",
+    "Right": "#4a3a8a",
+    "Mixer": "#1c1d1f"
+   }
+  },
+  "name": "GDK Lab DK1-TKL, winkeyless TKL ANSI with F13, light silver case, dark grey caps with purple accents and a mixer novelty over the nav block",
+  "features": {
+   "badge": {
+    "position": "top-right",
+    "colour": "#8f8d88"
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "description",
+    "build": "mx-plate-pcb",
+    "note": "A gasket-mounted MX kit (1.6 mm solder, 1.6 mm hot-swap or 1.2 mm flex-cut PCB; aluminium, FR4 or PC plate: the Geekhack IC thread and the vendors' pages); drawn with the MX build's plate and PCB (the gaskets and the daughterboard are not drawn)."
+   }
+  },
+  "frontHeightMm": 15.5,
+  "backHeightMm": 32.1,
+  "fitHeights": false,
+  "cornerRadiusMm": 1.0,
+  "keySinkMm": 3.0,
+  "cornersInCamera": true,
+  "form": {
+   "size": "tkl",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard"
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:tkl_ansi_wkl",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "7u-wkl",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "other",
+   "numpad": "none"
+  },
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "legends": {
+    "language": "en-US",
+    "os": "none",
+    "method": "unknown",
+    "placement": "top-left"
+   }
+  },
+  "case": {
+   "material": "mixed",
+   "finish": "anodised",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 1.0,
+   "heightMm": {
+    "front": 15.5,
+    "back": 32.1
+   }
+  },
+  "provenance": {
+   "/form": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "Built as the GDK Lab DK1-TKL by the owner's decision (2026-11-02); the SweClockers study's 'GDK TK1' was never identified (catalog/boards.json gdk-tk1 has no specs). The photo is the DK1-TKL interest-check thread's first photo (Geekhack topic 125188), a real studio photograph."
+   },
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.85,
+    "by": "claude",
+    "note": "Counted key by key: 80 caps (Esc, F1-F12, F13, three nav-row keys, 58 in the main block, the mixer cap, four arrows). A winkeyless TKL with F13 (the F-row Esc and four groups 0.25 u apart, F13 ending over BackSpace), three keys over the nav block; the six-key nav block is covered by one 3 x 2 u novelty cap (the mixer), so navCluster is 'other'; the arrows an inverted T with the case's badge round the up arrow. The F-row's places along x are the seam fit's for F1-F4, F5-F8, F9-F12 and the nav-row keys (each group sits in its own pocket of the case); Esc and F13 held where read by eye (left edge with the ` key, right edge with BackSpace's); the F-row's height read by eye (1.2 u above the number row) and held, and the mixer cap held where read (the seams inside its black panel mislead the fit). ref qmk:tkl_ansi_wkl is the nearest: F13 and the mixer cap are not in it."
+   },
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Low sculpted caps with GMK-style doubleshot-looking legends: Cherry profile by look; not certain from straight above. Drawn with the builder's Cherry rows. The kit ships without caps (aftermarket set)."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "White legends as printed: letters at the upper left (drawn centred), shifted signs above the digits and punctuation, modifier names at the left (Tab, Caps Lock, Shift, Ctrl, Alt, BackSpace, Return). The novelty icons (Esc's logo swirl, F13's stripes, the hexagon, dots and crosses over the nav block, the boxed diagonal arrows) are drawn with the nearest characters the legend fonts have: shapes approximate. The mixer cap's printed scales and its three copper slider knobs are not drawn."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.95,
+    "by": "claude",
+    "note": "US ANSI punctuation; no OS keys (winkeyless), so os 'none'."
+   },
+   "/case/material": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "ref": "Geekhack IC topic 125188; prototypist.net in-stock-dk1-tkl-keyboard-kit",
+    "note": "An anodised aluminium top over a full copper (or brass) bottom: 'mixed'. The top's colour read by eye (light silver; the vendors' anodised options include silver, titanium grey and gunmetal grey: which one this is is not stated)."
+   },
+   "/case/heightMm": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "prototypist.net in-stock-dk1-tkl-keyboard-kit; metakeebs.com gb-dk1-tkl-keyboard-kit",
+    "note": "Front height 15.5 mm and typing angle 7 degrees as the vendors state them (no other dimensions are published; catalog/boards.json gdk-tk1 has none). Back = 15.5 + depth x tan 7 degrees = 15.5 + 135 x 0.123 = 32.1 mm, taking the angle along the case top over the measured depth (assumed). Not fitted: a straight top-down photo shows no heights."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "No sourced size (no dimensions published; catalog/boards.json gdk-tk1 is empty): the key grid at the key pitch, 19.05 mm, plus a border per side (describe.bezelMm) read on the overlay's zoom crops so the case's edges sit on the checked mask's: the first build's border from the outline corners left the case about 4 px short on the left and 3 px low at the back, 2 px long on the right. The right border is the thinnest because the seam fit places the nav-row keys and the arrows about 0.15 u right of 15.25 u; on the photo the caps-to-edge borders left and right are about equal (7 px)."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "About 2 px at 56 px per 19.05 mm: nearly square corners."
+   },
+   "/case/keySinkMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "The caps sit in pockets of the top case (the F-row groups, Esc and the main block each in their own); how deep is not measurable from straight above (as the Keychron Q3 reference)."
+   },
+   "/features/badge": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "The stone-pattern badge with a mirror-polished strip fills the case round the up arrow (the row above the arrows and the places beside the up arrow); the WKL blockers beside both Alts are case. Recorded as a badge at the top right (the schema's nearest place); drawn as plain case: a private board has no decals."
+   },
+   "/case/decals": {
+    "source": "assumed",
+    "confidence": 1.0,
+    "by": "claude",
+    "note": "A private gold photo (no open licence): no decals, logos or printed text are taken from it; the model is built without the photo. The stone badge's pattern and the caps' novelty art are left out."
+   }
+  },
+  "bezelMm": {
+   "left": 3.9,
+   "top": 7.8,
+   "right": 0.95,
+   "bottom": 9.3
+  }
+ },
+ "fitAxes": {
+  "esc": "",
+  "f1": "x",
+  "f5": "x",
+  "f9": "x",
+  "f13": "",
+  "fnav": "x",
+  "nav": ""
+ }
+}

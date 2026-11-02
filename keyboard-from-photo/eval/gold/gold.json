@@ -6881,6 +6881,28 @@
    "private": "No open licence (oppi.li (personal blog, formerly peppe.rs)): scored here only, never committed, shown or trained on (README.md, Private photos).",
    "fixes": [],
    "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask checked by eye on zoom crops of every edge (both halves whole, no cable or desk object in it), no fix needed (claude)."
+  },
+  {
+   "id": "gdk-lab-dk1-tkl-geekhack",
+   "photo": "private/photos/gdk-lab-dk1-tkl-geekhack.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "tkl",
+    "ansi",
+    "custom",
+    "aftermarket-caps"
+   ],
+   "covers": "GDK TK1",
+   "title_sv": "GDK Lab DK1-TKL",
+   "source": "https://geekhack.org/index.php?topic=125188.0",
+   "image": "https://i.imgur.com/OA5VpOz.jpeg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (geekhack.org (imgur)): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "largest-component"
+   ],
+   "review": "2026-11-02: photo chosen and checked by eye (claude). 2026-11-02: mask fixed (largest-component: the teacher also took in the book in the bottom-right corner) and checked by eye on zoom crops (claude)."
   }
  ]
 }
