@@ -128,6 +128,11 @@ training/
 │   ├── relabel.py     new labels for photos already drawn, after a labelling fix in describe.py (same boards, checked)
 │   ├── mesh-boards.py the branded Sketchfab models judged good, as boards for make-synth.mjs --meshes (mask and,
 │   │                  where known, size only: which side is a mesh's back is not known)
+│   ├── cycles/        the path-traced share (look "cycles", docs/path-traced-photos.md): the same boards and scenes
+│   │   ├── draw.py    scene.js's seeded draws in Python (same streams, same order) and its camera's projection
+│   │   ├── render.py  Blender Cycles: each board's GLB in its drawn scene; linear passes for develop.py
+│   │   ├── develop.py the phone (phone-camera.js in torch) over Cycles' light; photo, mask, scenes.jsonl, key tops
+│   │   └── make-cycles.sh  continuous, in self-contained chunks of boards (each a keys-* set), resumable, backed up
 │   └── vendor/three@0.169.0/  three.js (MIT) and the loaders render.html uses
 ├── real/              real photos for training (the owner's lists in sources/: 7,710 openly licensed, then 863 more)
 │   ├── photo_lists.py the owner's lists and ours read as one (the later lists' repeats left out); fetch and check use it

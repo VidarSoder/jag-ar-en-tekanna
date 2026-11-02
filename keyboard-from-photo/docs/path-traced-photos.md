@@ -1,7 +1,7 @@
-# A path-traced share of the synthetic photos (plan only, 2026-10-31)
+# A path-traced share of the synthetic photos
 
-Not started: the GPU machines are shared, so this is a plan with a cost estimate for the keyboard
-session to schedule, never something to run on its own.
+Planned 2026-10-31; built and trialled 2026-11-02 (see "Built" and "The trial" at the end). The
+plan below is kept as it was written.
 
 ## Why
 
@@ -57,3 +57,86 @@ drawn (describe.py from their seeds), so nothing large travels.
 2. If it closes the gap to gold further than look v2 (Fréchet distance and AUC), render ~10,000
    (about a fifth of a training set) overnight, and fine-tune on look v2 plus the Cycles share
    against look v2 alone, scored on gold as the A/B check for v2 was.
+
+## Built (2026-11-02)
+
+`training/synth/cycles/`, aimed at the key finder (`purpose: "keys"`), look `"cycles"`:
+
+- `draw.py`: scene.js's seeded draws in Python: the same three streams (scene, camera, effects) from the
+  same seeds, in the same order, and three.js's camera (lookAt, roll, the shifted lens). What three.js
+  fakes and Cycles draws for real is still drawn, so the streams stay in step, then left unused: the
+  contact patch, the screen-space contact shadows, the shadow map's blur (it becomes the sun's angular size,
+  1.4° per texel of blur). Cycles' own choices (caps' subsurface glow 0.05–0.2 over 0.5–2 mm, a glossy
+  case's coat) come from a fourth stream.
+- `render.py` (Blender 5.2, `blender -b -P`): imports describe.py's GLB once per board, then per view the
+  room (lighting at its intensity; the camera sees the room, a plain colour, or nothing for a background
+  photo), the desk (table texture, plain sheet with relief, or a shadow catcher), the cable, the sun, the
+  things; caps and case get the drawn roughness, metalness, a fine object-space bump (grain, bead blast,
+  brushed streaks), subsurface glow and coat. 128 samples, adaptive (0.02), OpenImageDenoise, 6 bounces
+  (glossy and transmission 4), no caustics. Writes the linear passes (RGB, alpha, depth, object index: 1
+  the board, 2 what can stand in front of it, the shadow catcher) to `work/`, and checks Blender's camera
+  against the plan's projection (`render.cameraCheckPx`: under 0.5 px on every trial photo).
+- `develop.py` (torch, GPU when there is one): phone-camera.js's passes over the linear light: lens warp
+  and lateral colour, depth of field from Cycles' depth, motion blur, vignetting, auto exposure and white
+  balance, shot, read and chroma noise, ACES, contrast, saturation, sharpening, the reader's letterbox, the
+  JPEG quality. A background photo goes in behind with the shadow catcher. Mask and labels as make-synth
+  writes them: the case top's corners; every key's cap top (`keys[].top`), `seen` from an ID pass done in
+  numpy (cap tops with a depth test among themselves, hidden where Cycles saw a mug, cable or hand first),
+  `px`; `frame`, `matrices`. Each row also has `render` (device, samples, Blender, times per step).
+- `make-cycles.sh`: continuous, in chunks of boards (`c<first seed>/`: photos/, masks/, scenes.jsonl,
+  boards/, as the keys-* sets, so `train-finder.py --keys` reads a chunk, true cap colours and stickers
+  included, as they come from boards/). A chunk is finished by a `done` file; a restart skips finished
+  chunks and carries on in a half-drawn one; a chunk that hangs past `CHUNK_HOURS` is stopped, tried once
+  more, then marked `skipped`; with `BACKUP=<host:path>` each finished chunk is rsynced there (no --delete).
+- `check-port.py`: the same boards drawn by both renderers must agree in every scene choice and label.
+
+## The trial (2026-11-02)
+
+50 boards (seeds 900000–900049, describe.py --variety keys), two views each, 1024 px, in
+`training/data/cycles-trial/` (v2/: look v2 by make-synth.mjs; cycles/: this renderer). Sheets:
+`training/synth/review/look-v2-cycles.jpg` (the same scenes in both looks), `cycles-keys.jpg` (key-sheet.py
+on Cycles photos).
+
+**The port is exact.** check-port.py on the photos drawn so far (26): no scene choice differs from look v2's
+(desk, cable, things, every camera number, surfaces, every phone effect), the case corners and every key's
+cap top land within 0.00 px of look v2's, and `seen` differs by 0.0013 on average (no key by more than 0.1).
+Blender's camera agrees with the plan's projection within 0.5 px. So the key boxes are look v2's boxes, and
+cycles-keys.jpg shows them on their caps.
+
+**The look.** Side by side, Cycles gives what rasterising cannot: light bouncing between caps and into the
+gaps, darker gaps between keys, the room's soft shadows under the board and the things, a little glow in
+light caps. The difference is visible but not large at 1024 px: the scenes, colours and phone are the same.
+Not yet measured with realism.py against gold.
+
+**Speed: not measured yet on the 5070.** The 5070 (seekopp-gpu) stopped answering SSH at 22:00 the same
+evening, before the trial could run there. Blender 5.2.2 is installed there (`~/seetangent-gpu/tools/blender.sh`,
+user space: libSM/libICE unpacked from Ubuntu's debs into tools/blender-libs/). OptiX does not work under
+WSL there (the driver ships only a loader stub; NVIDIA's Linux libnvoptix fails to create a context), so
+Cycles runs on CUDA with OpenImageDenoise on the GPU; an empty 512 px scene at 64 samples took 0.5 s. The
+trial's Cycles side was drawn on the MacBook Air (Metal) instead: 4–16 s per 1024 px photo when it ran
+undisturbed (median 13.6 s), but the Air stalled during the run (photos from 200 to 1,000 s, and the CPU-only
+phone step once 424 s), so its times say nothing. Import is 0.1 s per board; develop.py about 1 s on the
+Air's CPU.
+
+## Next
+
+1. When the 5070 answers: copy the part there (tracked files and scenery, as make-many-pro.sh does), draw
+   the 50 trial boards with `--device CUDA` and record render times beside the key renders (CPU-bound,
+   GPU ~13 %); if a clean number is needed, stop the key renders for at most 10 minutes (kill -STOP, then
+   -CONT, check every part resumed).
+2. Then start the continuous run, detached on the 5070 (setsid nohup), through timelog, backing up to the Pro:
+
+       setsid nohup time-tracking/bin/timelog run --activity "keyboard-from-photo: Cycles key photos" -- \
+         env PY="env PYTHONPATH=$HOME/seetangent-gpu/pylib $HOME/seemugg-gpu/venv/bin/python" \
+         BLENDER=$HOME/seetangent-gpu/tools/blender.sh PATH=$HOME/seetangent-gpu/tools/node-v22.10.0-linux-x64/bin:$PATH \
+         BACKUP=vidarsoderquist@vidars-macbook-pro:/Volumes/SSD/seetangent/training-data/keys-cycles \
+         keyboard-from-photo/training/synth/cycles/make-cycles.sh $HOME/seetangent-gpu/keys-cycles/sets 900000 1000 100 \
+         > $HOME/seetangent-gpu/keys-cycles/make.log 2>&1 < /dev/null &
+
+   Seeds from 900000 (asked the key-finder session to confirm the range is free). Blender's process name
+   contains "blender", so r7's watcher waits for it.
+3. realism.py on both looks against gold; the A/B fine-tune of the key finder with and without the share.
+
+Recommendation until the 5070's numbers are in: a Cycles share of about a fifth of the key-finder's fake
+photos, at 1024 px (the finder's input, train-finder.py --input 1024; 2048 costs four times as much for detail
+it does not keep), 128 samples, with the key renders keeping the volume.
