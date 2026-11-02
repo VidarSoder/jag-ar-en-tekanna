@@ -119,5 +119,25 @@ class FinderVarietyTest(unittest.TestCase):
         self.assertEqual(a, self.v.finder_variety(self.v.FIRST_SEED + 7, {}, self.keys, set()))
 
 
+
+class LayoutMixTest(unittest.TestCase):
+    """layout_mix.py: from its first seed a share of boards is drawn on a layout of an even kind; earlier seeds
+    keep the layout describe.py drew."""
+
+    def setUp(self):
+        import layout_mix
+        self.m = layout_mix
+        self.pools = {"60": ["a60"], "65": ["a65"], "75": ["a75"], "tkl": ["atkl"], "100": ["a100"], "split": ["asplit"], "ortho": ["aortho"], "apple": ["aapple"]}
+
+    def test_earlier_seeds_unchanged(self):
+        for seed in range(self.m.FIRST_SEED - 200, self.m.FIRST_SEED):
+            self.assertEqual(self.m.mixed_ref(seed, "drawn", self.pools), "drawn")
+
+    def test_every_kind_and_the_share(self):
+        got = [self.m.mixed_ref(s, "drawn", self.pools) for s in range(self.m.FIRST_SEED, self.m.FIRST_SEED + 2000)]
+        self.assertAlmostEqual(sum(g != "drawn" for g in got) / len(got), self.m.SHARE, delta=0.04)
+        self.assertEqual({g for g in got if g != "drawn"}, {v[0] for v in self.pools.values()})
+
+
 if __name__ == "__main__":
     unittest.main()

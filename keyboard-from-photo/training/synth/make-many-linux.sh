@@ -1,0 +1,45 @@
+#!/bin/bash
+# Pass-2 photos on a Linux box with no display GPU (the RTX 5070's WSL): headless Chrome draws WebGL on SwiftShader,
+# on the CPU (about 10 s a 2048 px photo each), so several parts draw at once, each its own boards folder
+# (data/<name>-<part>/) and its own Chrome. Run from the part's copy on that box (this checkout's tracked files and
+# training/data/scenery), with node and Chrome in user space:
+#
+#   tools/: node-v22.10.0-linux-x64/ (nodejs.org), chrome-headless-shell-linux64/ (Chrome for Testing) and the
+#   libraries Ubuntu lacks there (apt-get download libnss3 libnspr4 libasound2t64; dpkg-deb -x into tools/root)
+#
+#   TOOLS=~/seetangent-gpu/tools PY=... keyboard-from-photo/training/synth/make-many-linux.sh <name> <first seed> <boards> [parts 4]
+#
+# Writes data/<name>-<i>/ (boards/, photos/, masks/, scenes.jsonl) and <name>.done (0, or the first failing part's code).
+# A restart carries on, as make-many.sh does. A chunk's drawing still going after 75 minutes (a hung Chrome) is stopped
+# and tried again, then skipped.
+cd "$(dirname "$0")/../../.."
+name=$1; first=$2; total=$3; parts=${4:-4}
+TOOLS=${TOOLS:-$HOME/seetangent-gpu/tools}
+PY=${PY:-python3}
+export PATH=$TOOLS/node-v22.10.0-linux-x64/bin:$PATH CHROME=$TOOLS/chrome.sh
+cat > $TOOLS/chrome.sh <<EOF
+#!/bin/bash
+export LD_LIBRARY_PATH=$TOOLS/root/usr/lib/x86_64-linux-gnu
+exec $TOOLS/chrome-headless-shell-linux64/chrome-headless-shell "\$@" --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader
+EOF
+chmod +x $TOOLS/chrome.sh
+rm -f $name.done
+each=$(( (total + parts - 1) / parts ))
+for ((i = 0; i < parts; i++)); do
+  (
+    start=$(( first + i * each )); n=$(( first + total - start < each ? first + total - start : each ))
+    out=keyboard-from-photo/training/data/$name-$i
+    for ((at = start; at < start + n; at += 100)); do   # chunks of 100 boards: the GLBs never pile up
+      m=$(( start + n - at < 100 ? start + n - at : 100 ))
+      $PY keyboard-from-photo/training/synth/describe.py --variety keys --start $at --count $m --jobs 2 --out $out | tail -1
+      for try in 1 2 3; do
+        timeout 4500 node keyboard-from-photo/training/synth/make-synth.mjs --views 2 --size 2048 --purpose keys --boards $out > /tmp/make-linux-$name-$i.log 2>&1 && break
+        echo "part $i: drawing failed (try $try): $(tail -1 /tmp/make-linux-$name-$i.log)"; sleep $(( 20 + i * 7 ))
+      done
+      tail -1 /tmp/make-linux-$name-$i.log
+    done
+  ) > $name-$i.log 2>&1 &
+done
+status=0
+for p in $(jobs -p); do wait $p || status=$?; done
+echo $status > $name.done

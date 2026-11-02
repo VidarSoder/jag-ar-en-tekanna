@@ -100,7 +100,7 @@ def draw(path, photo, found, truth, ignore, threshold, width=1400):
     for q in ignore:
         d.polygon([tuple(p * s) for p in q], outline=(128, 128, 128), width=1)
     from PIL import ImageFont
-    d.text((8, 8), font=ImageFont.load_default(size=22), text=f"hittade {row['found']} av {row['truth']}, påhittade {row['madeUp']}", fill=(255, 255, 255))
+    d.text((8, 8), font=ImageFont.truetype(str(PART / "app" / "src" / "building" / "data" / "fonts" / "NotoSans-SemiBold.ttf"), 22), text=f"hittade {row['found']} av {row['truth']}, påhittade {row['madeUp']}", fill=(255, 255, 255))
     path.parent.mkdir(parents=True, exist_ok=True)
     img.save(path, quality=85)
 

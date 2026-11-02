@@ -26,7 +26,13 @@ at 2048 px from two views into data/keys (on the SSD), and a sheet of them strai
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/key-sheet.py <photos folder> --out sheet.jpg
 
 From seed 600000 a share carry a cap theme over many keys and odd cap shapes, for the key finder
-(`finder_variety.py`; `keys/finder-variety.py <set>` counts what a set has). From seed 220000 a share of them carry
+(`finder_variety.py`; `keys/finder-variety.py <set>` counts what a set has); from 606000 printed icons
+(`printed_icons.py`); from 620000 layouts by kind and harder scenes (`layout_mix.py`, scene.js `finder: 2`).
+Many sets in a row, unattended (`keys-night-start.sh`, through timelog):
+
+    time-tracking/bin/timelog run --activity "keyboard-from-photo: key finder night renders (Pro)" -- \
+      keyboard-from-photo/training/synth/keys-night-start.sh pro keys-night /Volumes/SSD/seetangent/training-data/keys-night \
+      keys-g4:620000:3000 keys-g5:623000:3000 From seed 220000 a share of them carry
 what people put on their own boards (`personalise.py`), and a
 sheet of those keys as the key reader cuts them, with their labels:
 
@@ -107,6 +113,10 @@ training/
 │   │                  things lying on the keys and glossy caps under a hard light
 │   ├── printed_icons.py  from seed 606000: icons where real boards print them (Windows and Menu keys, a laptop's
 │   │                  F-row, multimedia keys) and retro pictures on a few caps, from the fonts' icons (icons.json)
+│   ├── layout_mix.py  from seed 620000: 45 % of unnamed boards on a layout drawn evenly by kind (60 %, 65 %, 75 %,
+│   │                  TKL, full-size, split, ortholinear, Apple); those boards say `finder: 2`, and scene.js then
+│   │                  also draws sun through blinds, coloured light, dim rooms, a flash on glossy caps, hands on the
+│   │                  keys, close-ups, far and low shots (`scene2` in the photo's facts)
 │   ├── render.html    the page headless Chrome draws in, with scene.js (look v2) or scene-v1.js (the look before)
 │   ├── scene.js       desk or background photo, room light, a hard light and its shadow, contact shadows, things on
 │   │                  the desk, a phone's framing and photo shapes; the exact mask; corners projected (look v2);
@@ -133,6 +143,11 @@ training/
 │   ├── make-many.sh   describe + draw in chunks, so the GLBs never pile up (PURPOSE=keys: the second pass's)
 │   ├── make-many-pro.sh  make-many.sh on the MacBook Pro, in a fresh copy, after its masking
 │   ├── make-many-copy.sh make-many.sh on this Mac into a fresh copy (another size, its own seeds)
+│   ├── make-many-linux.sh  pass-2 sets on a Linux box with no display GPU (the 5070's WSL: Chrome on SwiftShader),
+│   │                  several parts at once, each into data/<name>-<part>/
+│   ├── keys-night.sh  sets one after another, unattended, on the machine itself: hung chunks stopped and skipped,
+│   │                  a .done per set, a stop file (keys-night.stop) and a free-space floor
+│   ├── keys-night-start.sh  keys-night.sh on the Pro or the 5070 from this checkout (a fresh copy), waited for
 │   ├── relabel.py     new labels for photos already drawn, after a labelling fix in describe.py (same boards, checked)
 │   ├── mesh-boards.py the branded Sketchfab models judged good, as boards for make-synth.mjs --meshes (mask and,
 │   │                  where known, size only: which side is a mesh's back is not known)

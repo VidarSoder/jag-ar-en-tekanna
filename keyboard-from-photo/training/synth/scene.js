@@ -18,6 +18,9 @@
 // A board with `finder: true` (the key finder's boards, describe.py from seed 600000) also gets, from a fourth
 // stream of its own so the other three draw as they did: whole phone photos with the board small in them, things
 // lying on the keys (a hand, a phone, a notebook), and glossy caps under a hard light (glare).
+// A board with `finder: 2` (from seed 620000) also gets, from a fifth stream: sun through blinds, coloured light, a dim
+// room (a desk lamp, more noise), a phone's flash on glossy caps, hands resting on the keys, close-ups of part of the
+// board, far shots and low angles. `scene2` in the photo's facts says which.
 // scene-v1.js is the look before this one, unchanged.
 
 import * as THREE from "three";
@@ -84,7 +87,7 @@ export async function createScenes(canvas, scenery) {
     const keys = board.purpose === "keys";
     const base = board.seed * 7919 + view * 104729 + 17;
     const r = random(base), rc = random(base ^ 0x5bd1e995), rf = random(base ^ 0x27d4eb2f), rx = random(base ^ 0x68e31da4);
-    const finder = keys && !!board.finder;
+    const finder = keys && !!board.finder, finder2 = keys && board.finder >= 2, ry = random(base ^ 0x1b873593);
     const scene = new THREE.Scene();
     const { panorama, env } = await room(pick(r, scenery.rooms));
     scene.environment = env;
@@ -184,6 +187,52 @@ export async function createScenes(canvas, scenery) {
       surface.capRough = round(shine, 2);
       sun.intensity = between(rx, 2.5, 5);
     }
+    const light = finder2 ? weighted(ry, [["room", 34], ["blinds", 18], ["coloured", 16], ["dim", 15], ["flash", 17]]) : "room";
+    const lights = [];
+    if (light === "blinds") {                             // sun through blinds: stripes of hard light across the keys
+      const c = new OffscreenCanvas(256, 256), g = c.getContext("2d"), period = between(ry, 14, 40), open = between(ry, 0.35, 0.7);
+      g.fillStyle = "#000"; g.fillRect(0, 0, 256, 256);
+      g.translate(128, 128); g.rotate(between(ry, 0, Math.PI)); g.fillStyle = "#fff";
+      for (let y = -256; y < 256; y += period) g.fillRect(-256, y, 512, period * open);
+      const stripes = new THREE.CanvasTexture(c);
+      stripes.colorSpace = THREE.SRGBColorSpace;
+      const spot = new THREE.SpotLight(sun.color.clone(), between(ry, 3, 6), 0, Math.min(1.3, Math.atan(radius * 5)), between(ry, 0.6, 0.95), 0);
+      spot.position.copy(sun.position);
+      spot.map = stripes;
+      spot.castShadow = true;
+      spot.shadow.mapSize.set(2048, 2048);
+      spot.shadow.bias = -0.0005;
+      scene.add(spot, spot.target);
+      lights.push(spot);
+      sun.intensity *= between(ry, 0.1, 0.35);
+      scene.environmentIntensity *= between(ry, 0.35, 0.7);
+    } else if (light === "coloured") {                   // a coloured lamp or a gaming setup's glow
+      sun.color.setHSL(ry(), between(ry, 0.6, 1), 0.55);
+      if (ry() < 0.6) {
+        const glow = new THREE.PointLight(new THREE.Color().setHSL(ry(), between(ry, 0.7, 1), 0.55), between(ry, 0.3, 1.5), 0, 2);
+        glow.position.set(between(ry, -0.7, 0.7) * extent.x, between(ry, 0.05, 0.3), between(ry, -0.7, 0.7) * extent.z);
+        scene.add(glow);
+        lights.push(glow);
+      }
+      scene.environmentIntensity *= between(ry, 0.3, 0.8);
+    } else if (light === "dim") {                         // a dim room: little light, maybe a desk lamp; the phone turns up its gain
+      scene.environmentIntensity *= between(ry, 0.06, 0.25);
+      sun.intensity *= between(ry, 0.03, 0.25);
+      if (ry() < 0.6) {
+        const lamp = new THREE.PointLight(new THREE.Color().setHSL(between(ry, 0.06, 0.12), between(ry, 0.3, 0.8), 0.6), between(ry, 0.1, 0.5), 0, 2);
+        const a = between(ry, 0, Math.PI * 2);
+        lamp.position.set(Math.cos(a) * radius * 1.2, between(ry, 0.2, 0.5), Math.sin(a) * radius * 1.2);
+        lamp.castShadow = true;
+        scene.add(lamp);
+        lights.push(lamp);
+      }
+    } else if (light === "flash") {                       // the phone's flash (placed with the camera below) on glossy caps
+      const shine = between(ry, 0.05, 0.3);
+      keyboard.traverse((o) => { if (o.isMesh && o.material?.name === "keys") { o.material.roughness = shine; o.material.needsUpdate = true; } });
+      if (surface) surface.capRough = round(shine, 2);
+      scene.environmentIntensity *= between(ry, 0.2, 0.6);
+      sun.intensity *= between(ry, 0.1, 0.5);
+    }
 
     // Things on the desk: mugs, phones, notebooks, a hand-sized lump; some in front of the board.
     const things = [];
@@ -225,24 +274,53 @@ export async function createScenes(canvas, scenery) {
       }
     }
 
+    // Hands resting on the keys: a palm, four fingers toward the back and a thumb, the wrist off the front edge.
+    const hands = finder2 && ry() < 0.25 ? 1 + (ry() < 0.3 ? 1 : 0) : 0;
+    const handParts = [];
+    for (let h = 0; h < hands; h++) {
+      const skin = new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(between(ry, 0.03, 0.09), between(ry, 0.25, 0.6), between(ry, 0.2, 0.75)), roughness: between(ry, 0.45, 0.8) });
+      const hand = new THREE.Group(), w = between(ry, 0.075, 0.095), bone = (r, l, x, y, z, tilt = 0, turn = 0) => {
+        const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, l, 6, 12), skin);
+        m.rotation.set(Math.PI / 2 - tilt, 0, 0);
+        m.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), turn);
+        m.position.set(x, y, z);
+        m.castShadow = m.receiveShadow = true;
+        hand.add(m);
+        handParts.push(m);
+      };
+      bone(w * 0.42, w * 0.5, 0, 0.016, 0);                                  // the palm, flattened below
+      hand.children[0].scale.set(1.15, 1, 0.45);
+      for (let f = 0; f < 4; f++) bone(w * 0.1, w * between(ry, 0.5, 0.75), (f - 1.5) * w * 0.24, 0.008, -w * between(ry, 0.8, 1.05), between(ry, 0.05, 0.35), between(ry, -0.15, 0.15));
+      bone(w * 0.12, w * 0.5, w * 0.55 * (ry() < 0.5 ? 1 : -1), 0.008, -w * 0.2, 0.2, between(ry, 0.5, 0.9));
+      bone(w * 0.3, 0.25, 0, 0.03, w * 0.9 + 0.12, -0.15);                    // the forearm, toward the typist
+      hand.position.set(between(ry, -0.45, 0.45) * extent.x, extent.y, between(ry, -0.4, 0.45) * extent.z);
+      hand.rotation.y = gauss(ry) * 0.35;
+      holder.add(hand);
+    }
+
     // The camera: mostly from the typist's side; from above, at an angle, low, or side-on (cap profiles show).
     // Either a phone's whole photo (4:3 or 16:9, either way up), or a photo cropped round the board, as
     // most of the gold set's are: the board spans most of the width (median 92 %) and the photo's shape
     // follows the board's.
     let cropped = rc() < (keys ? 0.85 : 0.55);
     if (finder && rx() < 0.35) cropped = false;           // a whole phone photo, the board small in it
+    const framing = finder2 ? weighted(ry, [["usual", 60], ["close", 22], ["far", 18]]) : "usual";
+    if (framing === "far") cropped = false;
     let aspect = cropped ? 1 : weighted(rc, PHONE_ASPECTS);
     const longFov = rc() < 0.7 ? between(rc, 50, 72) : between(rc, 25, 50);
     const fov = cropped ? between(rc, 14, 45) : aspect >= 1 ? 2 * Math.atan(Math.tan((longFov * Math.PI) / 360) / aspect) * 180 / Math.PI : longFov;
     let elevation = keys ? weighted(rc, [[() => between(rc, 0.96, 1.52), 70], [() => between(rc, 0.52, 0.96), 30]])   // 55-87 deg, or 30-55
       : weighted(rc, [[() => between(rc, 1.3, 1.52), 30], [() => between(rc, 1.05, 1.3), 18], [() => between(rc, 0.55, 1.05), 28], [() => between(rc, 0.28, 0.55), 14], [() => between(rc, 0.1, 0.28), 10]]);
     if (finder && rx() < 0.15) elevation = between(rx, 0.35, 0.52);   // 20-30 deg: rows hide each other's fronts
+    const low = finder2 && ry() < 0.14;
+    if (low) elevation = between(ry, 0.2, 0.35);         // 11-20 deg
     const azimuth = rc() < (elevation < 0.28 ? 0.5 : 0.85) ? between(rc, -0.6, 0.6) : between(rc, -Math.PI, Math.PI);
     const roll = between(rc, -1, 1) * (rc() < 0.5 ? 0.03 : 0.12);   // a phone held not quite level
     // How much of the frame the board takes: a whole photo by its larger side; a crop by its height, then its width.
     // (Photos for reading keys keep the whole board in the photo.)
     let fill = cropped ? between(rc, 0.55, 0.97) : weighted(rc, [[() => between(rc, 0.85, 1.0), 35], [() => between(rc, 0.65, 0.85), 40], [() => between(rc, 0.45, 0.65), 17], [() => between(rc, 1.0, 1.1), keys ? 0 : 8]]);
     if (finder && !cropped) fill = between(rx, 0.45, 0.9);
+    if (framing === "far") fill = between(ry, 0.22, 0.45);
     const fillWidth = Math.min(keys ? 0.95 : 1.03, Math.max(0.75, 0.92 + gauss(rc) * 0.05));
     const camera = new THREE.PerspectiveCamera(fov, aspect, 0.02, 20);
     const target = new THREE.Vector3(0, extent.y * 0.4, 0);
@@ -274,15 +352,26 @@ export async function createScenes(canvas, scenery) {
       camera.aspect = aspect;
       camera.updateProjectionMatrix();
     }
+    if (framing === "close") {                            // a close-up: part of the board fills the photo
+      camera.fov = fov / between(ry, 1.5, 3.2);
+      camera.updateProjectionMatrix();
+    }
     const W = aspect >= 1 ? size : Math.round(size * aspect), H = aspect >= 1 ? Math.round(size / aspect) : size;
     place();
     // A crop, not a turn: the board moved off centre within the room the frame leaves (a shifted lens).
     const s = spans(), e = camera.projectionMatrix.elements;
     const to = [between(rc, -0.7, 0.7) * Math.max(0, 1 - s.x), between(rc, -0.7, 0.7) * Math.max(0, 1 - s.y)];
+    if (framing === "close") for (const [n, span] of [[0, s.x], [1, s.y]]) to[n] = between(ry, -1, 1) * Math.max(0, span - 0.7);
     e[8] += s.cx - to[0];
     e[9] += s.cy - to[1];
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     const focusAt = -target.clone().applyMatrix4(camera.matrixWorldInverse).z;
+    if (light === "flash") {
+      const flash = new THREE.PointLight(0xfff6ec, between(ry, 3, 9) * focusAt * focusAt, 0, 2);
+      flash.position.copy(camera.position);
+      scene.add(flash);
+      lights.push(flash);
+    }
 
     // What the phone does (phone-camera.js), all from the effects stream: lens, hand, sensor, processing.
     const iso = weighted(rf, [[() => 2 ** between(rf, 5.6, 7.6), 60], [() => 2 ** between(rf, 7.6, 9.6), 30], [() => 2 ** between(rf, 9.6, 11.6), 10]]);
@@ -309,6 +398,8 @@ export async function createScenes(canvas, scenery) {
       quality: rf() < 0.2 ? between(rf, 0.6, 0.82) : between(rf, 0.82, 0.97),
     };
     fx.k2 = fx.k1 * between(rf, -0.3, 0.3);
+    const gain = light === "dim" ? between(ry, 2, 6) : 1;  // a dim room's higher ISO: more noise
+    Object.assign(fx, { iso: fx.iso * gain, shot: fx.shot * gain, read: fx.read * gain * gain });
     if (keys) {                                           // tuned at 512 px: a larger photo is less shrunk from the phone's
       const grow = size / 512;                            // blur and blotches in pixels grow with it, noise less (from fewer pixels averaged)
       Object.assign(fx, { aperture: fx.aperture * grow, motion: fx.motion.map((m) => m * grow), blotch: fx.blotch * grow,
@@ -343,7 +434,7 @@ export async function createScenes(canvas, scenery) {
       if (under) under.visible = false;
       const materials = new Map();
       keyboard.traverse((o) => { if (o.isMesh) { materials.set(o, o.material); o.material = white; } });
-      for (const t of cable ? [...things, cable] : things) { materials.set(t, t.material); t.material = black; }
+      for (const t of [...things, ...handParts, ...(cable ? [cable] : [])]) { materials.set(t, t.material); t.material = black; }
       renderer.shadowMap.enabled = false;
       renderer.render(scene, camera);
       renderer.shadowMap.enabled = true;
@@ -374,7 +465,8 @@ export async function createScenes(canvas, scenery) {
       return [round((shot.frame.ox + u * W) / size, 5), round((shot.frame.oy + (1 - v) * H) / size, 5)];
     });
     const keyTops = keys ? seenKeys(board.keyTops ?? [], keyboard, scene, camera, fx, W, H, size, shot.frame) : null;
-    for (const t of things) { t.geometry.dispose(); t.material.dispose(); }
+    for (const t of [...things, ...handParts]) { t.geometry.dispose(); t.material.dispose(); }
+    for (const l of lights) { l.shadow?.map?.dispose(); l.map?.dispose(); }
     desk.geometry.dispose(); desk.material.dispose();
     for (const o of [under, cable]) if (o) { o.geometry.dispose(); o.material.normalMap?.dispose(); o.material.dispose(); }
     desk.material.normalMap?.dispose();
@@ -384,11 +476,12 @@ export async function createScenes(canvas, scenery) {
     return { jpg, png, meta: { look: "v2", area: area / (size * size), corners,
       camera: { fov: round(fov, 2), elevationDeg: round(elevation * 180 / Math.PI, 1), azimuthDeg: round(azimuth * 180 / Math.PI, 1), yawDeg: round(yaw * 180 / Math.PI, 1), aspect: round(aspect), fill: round(fill), cropped },
       ground, cable: !!cable, things: things.length, quality: round(fx.quality, 2), surface,
+      ...(finder2 ? { scene2: { light, hands, framing, low } } : {}),
       ...(keys ? { purpose: "keys", keys: keyTops, frame: [shot.frame.ox, shot.frame.oy, W, H],
         matrices: { model: keyboard.matrixWorld.elements.map((v) => round(v, 6)), view: camera.matrixWorldInverse.elements.map((v) => round(v, 6)),
           projection: camera.projectionMatrix.elements.map((v) => round(v, 6)), k: [round(fx.k1, 5), round(fx.k2, 5)] } } : {}),
       effects: { k1: round(fx.k1, 4), fringe: round(fx.fringe, 4), vignette: round(fx.vignette), aperturePx: round(fx.aperture, 2), motionPx: round(Math.hypot(...fx.motion), 2),
-        ao: [round(fx.aoRadius, 4), round(fx.aoStrength, 2)], iso: Math.round(iso), denoise: round(denoise, 2), sharpen: round(fx.sharpen, 2),
+        ao: [round(fx.aoRadius, 4), round(fx.aoStrength, 2)], iso: Math.round(fx.iso), denoise: round(denoise, 2), sharpen: round(fx.sharpen, 2),
         exposure: round(shot.exposure, 3), evBias: round(bias, 2), balance: shot.balance.map((b) => round(b)), contrast: round(fx.contrast), saturation: round(fx.saturation) } } };
   }
   // Each key's cap top in the photo, as shares of the square (back-left, back-right, front-right,
