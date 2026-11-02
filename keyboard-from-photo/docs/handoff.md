@@ -66,6 +66,62 @@ goes into a later run.
   10,000 by itself once the GPU is free of labelling jobs (`~/seetangent-gpu/r7-resume-when-free.sh`).
 - Open Images: 2,866 photos in the dataset list (38bcadd), fetching on the Pro. Openverse now requires an account.
 
+**2026-11-02, 17:00 (the key finder's night: about 100,000 new key photos; branch `claude/kb-key-finder`).**
+The key finder (`training/keys/finder.py`: every key's cap top in the whole photo, no layout) has two more heads:
+- **colour**: the cap's true colour and its legend's;
+- **sticker**: whether a sticker is on, its paper, its coverage, and text or picture.
+
+Both are learned from the board files, so sets A–G need no new drawing. First smoke run, f0-real (frozen body,
+768 px): held-out fakes recall 0.86, precision 0.99; the 117 references 0.82 / 0.96 (private 0.92 / 0.98). It is
+weakest on laptops, translucent caps and small boards in wide scenes. Set E stays paused on the Pro and r7 stays
+stopped on the 5070 at the owner's word: key renders first. Nobody but the owner resumes them.
+
+What runs (every run through timelog; each set has a `.done`):
+
+| Machine | Sets | Seeds | Photos | Where | Expected end |
+|---|---|---|---|---|---|
+| Pro | G (running) | 600000–605999 | 12,000 | `/Volumes/SSD/seetangent/keys-g` | ~17:15 |
+| Pro | G3, G4–G11 (`keys-night.sh`) | 608000–610999, 620000–643999 | 54,000 | `/Volumes/SSD/seetangent/training-data/keys-night/<set>` | ~23:30 |
+| 5070 | G2 (running, GPU) | 606000–607999 | 4,000 | `~/seetangent-gpu/keys-g2/…/data/keys-g2-{0..3}` | ~17:05 |
+| 5070 | x1–x8, 6 parts, GPU | 700000–715999 | 32,000 | `~/seetangent-gpu/keys-night/…/data/keys-x<n>-<part>` | ~21:00 |
+
+- **What's new in them.** From 606000: printed icons (Windows and Menu keys, laptop F-rows, multimedia and retro
+  pictures). From 620000:
+  - layouts drawn evenly by kind (60 %, 65 %, 75 %, TKL, full, split, ortho, Apple);
+  - sun through blinds, coloured light, dim rooms, flash on glossy caps;
+  - hands on the keys;
+  - close-ups, far and low shots;
+  - language stickers (Cyrillic, Greek, Swedish, Norwegian, German), in a corner on film or paper, or whole-cap.
+
+  Every earlier seed draws as before.
+- **The 5070 now draws on its GPU**, about 11× SwiftShader: ANGLE's GL on WSL's D3D12 (`GALLIUM_DRIVER=d3d12`,
+  `/usr/lib/wsl/lib`), set up in `make-many-linux.sh`. Each part builds its next 100 boards while it draws.
+- **1024 px copies for training**, about a third of the bytes (`keys/shrink-set.py`). Each night set gets its copy
+  as it ends, in `…/keys-night-1024/` on the Pro's SSD and in `~/seetangent-gpu/keys-night-1024/` on the 5070. The
+  old sets A–D, F and G go to `/Volumes/SSD/seetangent/training-data/keys-1024/`, and G2 to the 5070's
+  `keys-night-1024/` (`shrink-old-sets.sh`, session scratchpad).
+- **Colour and sticker labels written out** (`keys/key-labels.py`; the loader doesn't need them, they are for
+  checking). Each copy gets `key-labels.jsonl`, queued machine-side after the night and the copies.
+  - Pro: `~/seetangent/key-labels.done`.
+  - 5070: `~/seetangent-gpu/key-labels.done`.
+- **Seeds 800000–899999 are kept for the path-traced set** (`keys-cycles`, Blender on the 5070). The finder reads
+  its labels the same way, from its board files. Train it as a realism share.
+- Nothing waits on the Air. Its timelog followers only time the runs, so if the Air sleeps, those runs' wall
+  times in the time log stop short.
+- **To stop early:** `touch /Volumes/SSD/seetangent/training-data/keys-night/keys-night.stop` on the Pro stops it
+  after the current chunk. `touch ~/seetangent-gpu/keys-night/keys-night.stop` on the 5070 stops it after the
+  current set. Each loop ends with `keys-night.done` there.
+- **Logs:** `keys-night.log` in each machine's `keys-night` copy, `<set>.log` beside the sets, and `/tmp/kb-night-*.log`
+  on the Air.
+- **The full run (tomorrow night):** `keys/finder-cloud.sh <vast id> f1 [hours]` on a rented 4× RTX 5090. It:
+  - checks the machine;
+  - sends every `keys-*` 1024 px copy straight from the Pro and the 5070 (about 160k photos, ~27 GB);
+  - probes the batch and sets the steps to fit the hours;
+  - trains under torchrun, copying the run back every 10 minutes;
+  - scores the references here and deletes the box.
+
+  At $2.46/h for 4× 5090, 6 h is about $15 plus inbound data. Credit was $22.83.
+
 **2026-11-02, 09:15 (the SSD moved to the MacBook Pro; the Air moves).** Before the eject, set E's loop
 (`set-e-pro.sh`) and the night-photos queue (`pro-night-photos.sh`) were stopped on the Air; Spotlight held the
 SSD, so it was force-unmounted after `sync` with nothing of ours open. The judging on the Pro (mask-real, then
