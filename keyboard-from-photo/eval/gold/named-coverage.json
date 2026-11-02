@@ -1,5 +1,5 @@
 {
- "about": "Every board the goal names (docs/goal.md: tier 1, tier 2, Apple designs; ErgoDox from the study) -> the gold ids that show it. status: gold (at least one photo), partial (a close relative only, see note), missing (nothing usable found: the owner is asked for a photo of their own, nothing is dropped). Ids are in gold.json (keyboards or wide); some are waiting for their mask. Made by hand from gold.json; not regenerated. references: the hand-made 3D references (eval/references/boards/<id>) for those photos, with their IoU against the gold mask (gold at 0.93 or more). private: gold ids in gold.json's private set (photos with no open licence, scored here only, never committed, shown or trained on); status still counts only openly licensed photos. A reference with private: true is built for a private photo.",
+ "about": "Every board the goal names (docs/goal.md: tier 1, tier 2, Apple designs; ErgoDox and, as tier 2, 17 more boards from the SweClockers study, docs/sweclockers-study.md) -> the gold ids that show it. status: gold (at least one photo), partial (a close relative only, see note), missing (nothing usable found: the owner is asked for a photo of their own, nothing is dropped). Ids are in gold.json (keyboards or wide); some are waiting for their mask. Made by hand from gold.json; not regenerated. references: the hand-made 3D references (eval/references/boards/<id>) for those photos, with their IoU against the gold mask (gold at 0.93 or more). private: gold ids in gold.json's private set (photos with no open licence, scored here only, never committed, shown or trained on); status still counts only openly licensed photos. A reference with private: true is built for a private photo.",
  "made": "2026-10-31",
  "accepted_licences": "CC0, public domain, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA (never ND, never shop or press photos)",
  "boards": [
@@ -93,6 +93,13 @@
    "note": "Commons has only an audio file and a trade-show booth photo of Keychron products (Tokyo Game Show 2025, CC BY 4.0), not a V1 on its own",
    "private": [
     "keychron-v1-rtings"
+   ],
+   "references": [
+    {
+     "id": "keychron-v1-rtings",
+     "iou": 0.9911,
+     "private": true
+    }
    ]
   },
   {
@@ -137,6 +144,13 @@
    "note": "Commons has Logitech G Pro TKL, G512 X, G515 TKL and G910 but no G915",
    "private": [
     "logitech-g915-trustedreviews"
+   ],
+   "references": [
+    {
+     "id": "logitech-g915-trustedreviews",
+     "iou": 0.9922,
+     "private": true
+    }
    ]
   },
   {
@@ -181,6 +195,13 @@
    "note": "same as Wooting 60HE",
    "private": [
     "wooting-80he-rtings"
+   ],
+   "references": [
+    {
+     "id": "wooting-80he-rtings",
+     "iou": 0.9679,
+     "private": true
+    }
    ]
   },
   {
@@ -225,6 +246,13 @@
    "note": "no photo found",
    "private": [
     "monsgeek-m1-hlplanet"
+   ],
+   "references": [
+    {
+     "id": "monsgeek-m1-hlplanet",
+     "iou": 0.9959,
+     "private": true
+    }
    ]
   },
   {
@@ -345,6 +373,13 @@
    "note": "no photo found",
    "private": [
     "ducky-one-3-rtings"
+   ],
+   "references": [
+    {
+     "id": "ducky-one-3-rtings",
+     "iou": 0.9345,
+     "private": true
+    }
    ]
   },
   {
@@ -424,6 +459,11 @@
     {
      "id": "cooler-master-quickfire-ultimate",
      "iou": 0.9909
+    },
+    {
+     "id": "cooler-master-sk630-tomshardware",
+     "iou": 0.9866,
+     "private": true
     }
    ],
    "private": [
@@ -439,6 +479,13 @@
    "note": "no photo found",
    "private": [
     "logitech-g815-sypnotix"
+   ],
+   "references": [
+    {
+     "id": "logitech-g815-sypnotix",
+     "iou": 0.992,
+     "private": true
+    }
    ]
   },
   {
@@ -513,6 +560,13 @@
    "note": "no photo found",
    "private": [
     "kbdfans-kbd67-lite-cultists"
+   ],
+   "references": [
+    {
+     "id": "kbdfans-kbd67-lite-cultists",
+     "iou": 0.9825,
+     "private": true
+    }
    ]
   },
   {
@@ -524,6 +578,13 @@
    "note": "no photo found",
    "private": [
     "kbdfans-kbd75-keebtalk"
+   ],
+   "references": [
+    {
+     "id": "kbdfans-kbd75-keebtalk",
+     "iou": 0.9937,
+     "private": true
+    }
    ]
   },
   {
@@ -586,6 +647,13 @@
    "note": "Commons has Corsair K60 and K65 only; a Corsair K65 is in the wide photo razer-blackwidow-and-corsair-k65 (not scored, outside the mask)",
    "private": [
     "corsair-k70-rgb-pro-rtings"
+   ],
+   "references": [
+    {
+     "id": "corsair-k70-rgb-pro-rtings",
+     "iou": 0.9814,
+     "private": true
+    }
    ]
   },
   {
@@ -611,6 +679,13 @@
    "note": "no photo found",
    "private": [
     "kbdfans-tofu60-keebtalk"
+   ],
+   "references": [
+    {
+     "id": "kbdfans-tofu60-keebtalk",
+     "iou": 0.982,
+     "private": true
+    }
    ]
   },
   {
@@ -744,6 +819,13 @@
    "note": "no photo found",
    "private": [
     "qwertykeys-qk65-tinhte"
+   ],
+   "references": [
+    {
+     "id": "qwertykeys-qk65-tinhte",
+     "iou": 0.9781,
+     "private": true
+    }
    ]
   },
   {
@@ -755,6 +837,13 @@
    "note": "no photo found",
    "private": [
     "qwertykeys-qk75-milktooth"
+   ],
+   "references": [
+    {
+     "id": "qwertykeys-qk75-milktooth",
+     "iou": 0.9816,
+     "private": true
+    }
    ]
   },
   {
@@ -766,6 +855,13 @@
    "note": "no photo found",
    "private": [
     "qwertykeys-qk80-geektopia"
+   ],
+   "references": [
+    {
+     "id": "qwertykeys-qk80-geektopia",
+     "iou": 0.9958,
+     "private": true
+    }
    ]
   },
   {
@@ -839,6 +935,13 @@
    "note": "Flickr has Epomaker x Leobog Hi75 (CC BY-NC, kndynt2099), a different model; not used",
    "private": [
     "epomaker-th80-rtings"
+   ],
+   "references": [
+    {
+     "id": "epomaker-th80-rtings",
+     "iou": 0.9883,
+     "private": true
+    }
    ]
   },
   {
@@ -850,6 +953,13 @@
    "note": "Commons 'Moonlander' hits are guitars and lunar landers; no keyboard",
    "private": [
     "zsa-moonlander-tomsguide"
+   ],
+   "references": [
+    {
+     "id": "zsa-moonlander-tomsguide",
+     "iou": 0.9712,
+     "private": true
+    }
    ]
   },
   {
@@ -861,6 +971,13 @@
    "note": "no photo found",
    "private": [
     "zsa-voyager-pcgamer"
+   ],
+   "references": [
+    {
+     "id": "zsa-voyager-pcgamer",
+     "iou": 0.9856,
+     "private": true
+    }
    ]
   },
   {
@@ -872,6 +989,13 @@
    "note": "no photo found",
    "private": [
     "lily58-pro-fisenko"
+   ],
+   "references": [
+    {
+     "id": "lily58-pro-fisenko",
+     "iou": 0.9857,
+     "private": true
+    }
    ]
   },
   {
@@ -883,6 +1007,13 @@
    "note": "no photo found",
    "private": [
     "wobkey-crush80-tomshardware"
+   ],
+   "references": [
+    {
+     "id": "wobkey-crush80-tomshardware",
+     "iou": 0.9746,
+     "private": true
+    }
    ]
   },
   {
@@ -985,6 +1116,11 @@
     {
      "id": "macintosh-plus-keyboard",
      "iou": 0.9583
+    },
+    {
+     "id": "apple-m0110a-keebtalk",
+     "iou": 0.9853,
+     "private": true
     }
    ],
    "private": [
@@ -1293,7 +1429,286 @@
      "iou": 0.9783
     }
    ]
+  },
+  {
+   "tier": "2",
+   "board": "Vortex Pok3r",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "vortex-pok3r-pokde"
+   ],
+   "references": [
+    {
+     "id": "vortex-pok3r-pokde",
+     "iou": 0.9547,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Ducky Mini/Mecha",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "ducky-mecha-mini-rtings"
+   ],
+   "references": [
+    {
+     "id": "ducky-mecha-mini-rtings",
+     "iou": 0.9782,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Varmilo VA69",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "varmilo-va69-inet"
+   ],
+   "references": [
+    {
+     "id": "varmilo-va69-inet",
+     "iou": 0.9812,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Vortex Race 3/Tab 75",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "vortex-tab-75-mechkeys"
+   ],
+   "references": [
+    {
+     "id": "vortex-tab-75-mechkeys",
+     "iou": 0.9893,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Das Keyboard",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "das-keyboard-6-pro-digitaltrends"
+   ],
+   "references": [
+    {
+     "id": "das-keyboard-6-pro-digitaltrends",
+     "iou": 0.9801,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Varmilo VA108/VA109",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "varmilo-va109-inet"
+   ],
+   "references": [
+    {
+     "id": "varmilo-va109-inet",
+     "iou": 0.9823,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Corsair K95/K100",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "corsair-k100-rgb-tomshardware"
+   ],
+   "references": [
+    {
+     "id": "corsair-k100-rgb-tomshardware",
+     "iou": 0.9858,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "HyperX Alloy",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "hyperx-alloy-origins-techpowerup"
+   ],
+   "references": [
+    {
+     "id": "hyperx-alloy-origins-techpowerup",
+     "iou": 0.9911,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "NuPhy Air75/60/96",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "nuphy-air75-v2-trustedreviews"
+   ],
+   "references": [
+    {
+     "id": "nuphy-air75-v2-trustedreviews",
+     "iou": 0.9816,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Keychron Q1 Pro/Max",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "keychron-q1-max-kitguru"
+   ],
+   "references": [
+    {
+     "id": "keychron-q1-max-kitguru",
+     "iou": 0.9806,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Mode Envoy/Sonnet/Eighty",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "mode-sonnet-tomshardware"
+   ],
+   "references": [
+    {
+     "id": "mode-sonnet-tomshardware",
+     "iou": 0.9884,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Drop CTRL/ALT",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "drop-ctrl-v2-gamesradar"
+   ],
+   "references": [
+    {
+     "id": "drop-ctrl-v2-gamesradar",
+     "iou": 0.9864,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Sofle",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "sofle-v1-adamcik"
+   ],
+   "references": [
+    {
+     "id": "sofle-v1-adamcik",
+     "iou": 0.967,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Wooting Two HE",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "wooting-two-he-techpowerup"
+   ],
+   "references": [
+    {
+     "id": "wooting-two-he-techpowerup",
+     "iou": 0.9857,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Akko 5075",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "akko-5075b-plus-nextrift"
+   ],
+   "references": [
+    {
+     "id": "akko-5075b-plus-nextrift",
+     "iou": 0.961,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "Lotus58",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). No openly licensed photo searched for yet; a private gold photo only.",
+   "private": [
+    "lotus-58-oppi"
+   ],
+   "references": [
+    {
+     "id": "lotus-58-oppi",
+     "iou": 0.951,
+     "private": true
+    }
+   ]
+  },
+  {
+   "tier": "2",
+   "board": "GDK TK1",
+   "status": "missing",
+   "gold": [],
+   "note": "From the SweClockers study (added 2026-11-02). Board not identified: the study row ('Mode/GDK TK1', 5 posts, 2017-2026) keeps no links, web searches find no product of that name, and SweClockers' search refuses automated requests. Nearest real product: the GDK Lab DK1-TKL (2025 group buy), not confirmed. Someone has to read the study's posts before a photo can be chosen."
   }
  ],
- "updated": "2026-11-01"
+ "updated": "2026-11-02"
 }
