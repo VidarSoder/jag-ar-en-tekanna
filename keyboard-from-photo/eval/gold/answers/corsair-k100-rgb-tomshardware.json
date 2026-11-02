@@ -1,0 +1,40 @@
+{
+  "id": "corsair-k100-rgb-tomshardware",
+  "corners": [
+    [
+      0.1146,
+      0.3765
+    ],
+    [
+      0.8734,
+      0.3765
+    ],
+    [
+      0.9583,
+      0.7937
+    ],
+    [
+      0.0396,
+      0.7928
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#2c2c2e",
+      "alphaCap": "#1c1c1e",
+      "alphaLegend": "#e0e0e4",
+      "modifierCap": "#1c1c1e",
+      "accentCap": null
+    }
+  },
+  "notes": "Corsair K100 RGB, black, US ANSI full size (104 keys: @ on 2, \\ above a one-row Enter, long left Shift; standard 1.25 u bottom row with Fn in place of the right Win) plus the G1-G6 macro column at the left (110 keys; ref fullsize_ansi is the closest in the vocab), with the stop/previous/play/next media keys over the numpad, the mute button and the volume roller at the back right, and the iCUE control wheel between two buttons at the back left; no wrist rest. Seen from the front about 45 degrees above, on a bamboo desk. Corners: the case top's back corners are sharp and read on zoom crops (the control wheel stands over the back edge and is not a corner); the front corners are where the top face meets the short front face (a faint highlight), read to a few pixels. Profile oem and build mx-plate-pcb as they look (sculpted rows; floating caps over a flat brushed aluminium top; the review board has Corsair OPX optical-mechanical switches with MX-style stems). Colours as albedo: the black aluminium and black PBT caps read blue-grey in the purple room light; the double-shot legends are lit by the per-key RGB (amber, cyan, pink, white), read as their unlit pale white. The cable at the back is not part of the mask (an ignore box over its stub).",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude)"
+}

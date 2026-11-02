@@ -1,0 +1,1950 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "corsair-k100-rgb-tomshardware",
+  "name": "Corsair K100 RGB, black, US",
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard",
+   "keyCount": 110
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:fullsize_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "integrated"
+  },
+  "keys": [
+   {
+    "x": -1.45,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "G1",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": -1.45,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "G2",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": -1.45,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "G3",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": -1.45,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "G4",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": -1.45,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "G5",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": -1.45,
+    "y": 5.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "G6",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "ESC",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 1.667,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F1",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#7fe8e0"
+    }
+   },
+   {
+    "x": 2.667,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F2",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 3.667,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F3",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 4.667,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F4",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 6.333,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F5",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 7.333,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F6",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 8.333,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F7",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 9.333,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F8",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F9",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F10",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F11",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 14.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F12",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "`",
+     "shift": "~",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 1.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "1",
+     "shift": "!",
+     "layout": "stack"
+    },
+    "colour": {
+     "legend": "#7fe8e0"
+    }
+   },
+   {
+    "x": 2.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "2",
+     "shift": "@",
+     "layout": "stack"
+    },
+    "colour": {
+     "legend": "#7fe8e0"
+    }
+   },
+   {
+    "x": 3.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "3",
+     "shift": "#",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 4.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "4",
+     "shift": "$",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 5.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "5",
+     "shift": "%",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 6.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "6",
+     "shift": "^",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 7.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "7",
+     "shift": "&",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 8.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "8",
+     "shift": "*",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 9.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "9",
+     "shift": "(",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 10.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "0",
+     "shift": ")",
+     "layout": "stack"
+    }
+   },
+   {
+    "x": 11.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "-",
+     "shift": "_",
+     "layout": "stack"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 12.0,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "=",
+     "shift": "+",
+     "layout": "stack"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 13.0,
+    "y": 1.0,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "←"
+    },
+    "colour": {
+     "legend": "#e070e8"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 2.0,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "TAB",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 1.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "Q"
+    },
+    "colour": {
+     "legend": "#7fe8e0"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "W"
+    }
+   },
+   {
+    "x": 3.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "E"
+    }
+   },
+   {
+    "x": 4.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "R"
+    }
+   },
+   {
+    "x": 5.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "T"
+    }
+   },
+   {
+    "x": 6.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "Y"
+    }
+   },
+   {
+    "x": 7.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "U"
+    }
+   },
+   {
+    "x": 8.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "I"
+    }
+   },
+   {
+    "x": 9.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "O"
+    }
+   },
+   {
+    "x": 10.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "P"
+    }
+   },
+   {
+    "x": 11.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "[",
+     "shift": "{",
+     "layout": "stack"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 12.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "]",
+     "shift": "}",
+     "layout": "stack"
+    },
+    "colour": {
+     "legend": "#e070e8"
+    }
+   },
+   {
+    "x": 13.5,
+    "y": 2.0,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "\\",
+     "shift": "|",
+     "layout": "stack"
+    },
+    "colour": {
+     "legend": "#e070e8"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 3.0,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "CAPS",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 1.75,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "A"
+    },
+    "colour": {
+     "legend": "#7fe8e0"
+    }
+   },
+   {
+    "x": 2.75,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "S"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "D"
+    }
+   },
+   {
+    "x": 4.75,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "F"
+    }
+   },
+   {
+    "x": 5.75,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "G"
+    }
+   },
+   {
+    "x": 6.75,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "H"
+    }
+   },
+   {
+    "x": 7.75,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "J"
+    }
+   },
+   {
+    "x": 8.75,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "K"
+    }
+   },
+   {
+    "x": 9.75,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "L"
+    }
+   },
+   {
+    "x": 10.75,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ";",
+     "shift": ":",
+     "layout": "stack"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 11.75,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "'",
+     "shift": "\"",
+     "layout": "stack"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 12.75,
+    "y": 3.0,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "ENTER",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#e070e8"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 4.0,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "SHIFT",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 2.25,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Z"
+    }
+   },
+   {
+    "x": 3.25,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "X"
+    }
+   },
+   {
+    "x": 4.25,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "C"
+    }
+   },
+   {
+    "x": 5.25,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "V"
+    }
+   },
+   {
+    "x": 6.25,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "B"
+    }
+   },
+   {
+    "x": 7.25,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "N"
+    }
+   },
+   {
+    "x": 8.25,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "M"
+    }
+   },
+   {
+    "x": 9.25,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "layout": "stack"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 10.25,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "layout": "stack"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "layout": "stack"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 12.25,
+    "y": 4.0,
+    "w": 2.75,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "SHIFT",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#e070e8"
+    }
+   },
+   {
+    "x": 0.0,
+    "y": 5.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "CTRL",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 1.25,
+    "y": 5.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "⊞"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 2.5,
+    "y": 5.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "ALT",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 3.75,
+    "y": 5.0,
+    "w": 6.25,
+    "h": 1.0,
+    "profileRow": "R4"
+   },
+   {
+    "x": 10.0,
+    "y": 5.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "ALT",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 11.25,
+    "y": 5.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "FN",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#f0a860"
+    }
+   },
+   {
+    "x": 12.5,
+    "y": 5.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "▤"
+    }
+   },
+   {
+    "x": 13.75,
+    "y": 5.0,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "CTRL",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.25,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "PRTSC",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 16.25,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "SCRLK",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 17.25,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "PAUSE",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.25,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "INS",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 16.25,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "HOME",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 17.25,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "PG UP",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.25,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "DEL",
+     "layout": "small"
+    },
+    "colour": {
+     "legend": "#e070e8"
+    }
+   },
+   {
+    "x": 16.25,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "END",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 17.25,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "PG DN",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 16.25,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "˄",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 15.25,
+    "y": 5.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "˂",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 16.25,
+    "y": 5.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "˅",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 17.25,
+    "y": 5.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "˃",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 18.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "NUMLK",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 19.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "/"
+    }
+   },
+   {
+    "x": 20.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "*"
+    }
+   },
+   {
+    "x": 21.5,
+    "y": 1.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "-"
+    }
+   },
+   {
+    "x": 18.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "7",
+     "extra": [
+      "HOME"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 19.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "8",
+     "extra": [
+      "˄"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 20.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "9",
+     "extra": [
+      "PG UP"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 21.5,
+    "y": 2.0,
+    "w": 1.0,
+    "h": 2.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "+"
+    }
+   },
+   {
+    "x": 18.5,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "4",
+     "extra": [
+      "˂"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 19.5,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "5",
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 20.5,
+    "y": 3.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "6",
+     "extra": [
+      "˃"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 18.5,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "1",
+     "extra": [
+      "END"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 19.5,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "2",
+     "extra": [
+      "˅"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 20.5,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "3",
+     "extra": [
+      "PG DN"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 21.5,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 2.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "ENT",
+     "layout": "small"
+    }
+   },
+   {
+    "x": 18.5,
+    "y": 5.0,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "0",
+     "extra": [
+      "INS"
+     ],
+     "layout": "numpad"
+    }
+   },
+   {
+    "x": 20.5,
+    "y": 5.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "extra": [
+      "DEL"
+     ],
+     "layout": "numpad"
+    }
+   }
+  ],
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "pbt",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "double-shot",
+    "placement": "mixed"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#1c1c1e",
+     "legend": "#e6e6f0"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json corsair-k95-k100 (variant K100 RGB): CHERRY MX SPEED or CORSAIR OPX optical-mechanical switches (the Tom's Hardware review board is the OPX version); both have an MX-style housing and stem on an aluminium plate over a PCB, drawn as mx-plate-pcb. The switches are not visible in the photo."
+   },
+   "plate": {
+    "colour": "#2c2c2e"
+   }
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "button",
+     "x": -0.25,
+     "y": -1.43,
+     "w": 0.95,
+     "h": 0.5,
+     "label": "button left of the control wheel (profile / lighting)",
+     "colour": "#2a2a2c"
+    },
+    {
+     "kind": "knob",
+     "x": 1.26,
+     "y": -1.24,
+     "diameterMm": 28.0,
+     "label": "iCUE control wheel with a lit centre button, at the back left",
+     "colour": "#3a3a3c"
+    },
+    {
+     "kind": "button",
+     "x": 2.54,
+     "y": -1.43,
+     "w": 0.85,
+     "h": 0.5,
+     "label": "Windows lock button (lock icon)",
+     "colour": "#2a2a2c"
+    },
+    {
+     "kind": "button",
+     "x": 19.0,
+     "y": -0.16,
+     "w": 0.95,
+     "h": 0.7,
+     "label": "media: stop",
+     "colour": "#2a2a2c"
+    },
+    {
+     "kind": "button",
+     "x": 20.0,
+     "y": -0.16,
+     "w": 0.95,
+     "h": 0.7,
+     "label": "media: previous track",
+     "colour": "#2a2a2c"
+    },
+    {
+     "kind": "button",
+     "x": 21.0,
+     "y": -0.16,
+     "w": 0.95,
+     "h": 0.7,
+     "label": "media: play/pause",
+     "colour": "#2a2a2c"
+    },
+    {
+     "kind": "button",
+     "x": 22.0,
+     "y": -0.16,
+     "w": 0.95,
+     "h": 0.7,
+     "label": "media: next track",
+     "colour": "#2a2a2c"
+    },
+    {
+     "kind": "button",
+     "x": 19.03,
+     "y": -1.39,
+     "w": 1.0,
+     "h": 0.55,
+     "label": "media: mute",
+     "colour": "#2a2a2c"
+    },
+    {
+     "kind": "roller",
+     "x": 20.4,
+     "y": -1.18,
+     "w": 1.89,
+     "h": 0.55,
+     "diameterMm": null,
+     "orientation": "horizontal",
+     "label": "volume roller, knurled metal, axis left to right, in a recess of the back strip",
+     "colour": "#5a5a5e"
+    }
+   ],
+   "lighting": {
+    "type": "rgb",
+    "litInPhoto": true,
+    "extras": [
+     "logo",
+     "indicators"
+    ]
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "brushed",
+   "keyExposure": "floating",
+   "outline": "rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 2.0,
+   "colour": "#2c2c2e",
+   "footprintMm": {
+    "width": 474.5,
+    "depth": 158.2
+   },
+   "bezelMm": {
+    "left": 9.1,
+    "top": 0.1,
+    "right": 9.2,
+    "bottom": 6.2
+   },
+   "keySinkMm": -7.4,
+   "heightMm": {
+    "front": 16.0,
+    "back": 21.5
+   }
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/private/photos/corsair-k100-rgb-tomshardware.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "Sculpted rows as they look from the front (Corsair's PBT double-shot caps; the profile is not sourced): drawn as the builder's OEM-like rows."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.8,
+    "by": "claude",
+    "ref": "catalog/boards.json corsair-k95-k100",
+    "note": "PBT, double-shot legends 1.5 mm thick (boards.json corsair-k95-k100, variant K100 RGB)."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US punctuation (@ on 2, \" on ', | on \\ above a one-row Enter), English names (ESC, TAB, CAPS, SHIFT, CTRL, ALT, FN, PRTSC, SCRLK, PAUSE, NUMLK, ENT), G1 to G6 on the macro column."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.85,
+    "by": "claude",
+    "note": "Read key by key off the photo: 110 keys (104 of a US full size plus the G1-G6 macro column). Placed by 21 legend centres marked on zoom crops (keys.py anchors with anchorOffsetU: Corsair's legends sit in the back half of the cap top; held); a homography through 44 legend centres leaves 2.5 px rms. The F-row has 2/3 u gaps after Esc, F4 and F8 (so F12 ends flush with Backspace), nav 15.25 u, numpad 18.5 u, the G column 0.45 u left of the main block (its legends land at -0.9 to -0.98 u through the homography)."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Floating caps: MX-style switches on a plate level with the case top (6.6 mm housing above the plate + 0.8 mm seat)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/features": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Centres and sizes read on zoom crops of the photo and put into u through the fitted camera at their own heights (buttons on the case top, the roller's axis about 4 mm and the wheel's top about 8 mm above it, the media keys' bases on the case top: their lit front edges and the back of their tops put through the camera give footprints from about -0.55 to 0.23 u): the media keys stand over the numpad's four columns, a little behind the F-row; the control wheel is about 28 to 30 mm across (its outer ring at its top; drawn 28 mm, so it meets the case's back edge as in the photo), between a button left of it and the Windows lock button right of it; the mute button and the 1.9 u roller at the back right. Buttons are drawn as the builder's rounded buttons (the real ones are rectangular, the media keys low keys); the wheel as a plain knob (its lit ring, centre button and the side buttons' icons are not drawn). The Corsair sails logo on the glossy black insert behind the F-row and the lock lights are left out (a private photo: no decals)."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "ref": "catalog/boards.json corsair-k95-k100",
+    "note": "boards.json corsair-k95-k100 has no dimensions for the K100 RGB (null), so the size comes from the key pitch (19.05 mm) and the measured layout: the case top's four corners read on zoom crops (answers file) put on the case top through the fitted camera give the border round the key grid (layout.json describe.bezelMm: left 9.1, back 0.1 (the builder's grid reaches back to the control wheel, whose ring meets the case's back edge: 37.7 mm behind the F-row), right 9.2, front 6.2 mm, each the mean of its two corners), so about 474 x 158 mm."
+   },
+   "/case/heightMm": {
+    "source": "assumed",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "No sourced heights (boards.json corsair-k95-k100: null). Front 16 mm measured: the front face's visible height at both front corners through the fitted camera (15 to 16.5 mm). Back 21.5 mm assumed (the K70 RGB PRO sibling's, corsair-k70-rgb-pro-rtings): the back face is not seen from the front and the case's depth is not sourced, so the silhouette cannot part the back's height from the depth (left free, the fit drove the front to 29 mm and the front border to nothing)."
+   },
+   "/case/bezelMm": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read off the photo by eye against the key pitch (layout.json describe.bezelMm): the corners' fit is unreliable from this angle."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-11-02: a Corsair K100 RGB (the Tom's Hardware review board, Corsair OPX optical-mechanical switches), black, US ANSI, full size plus the G1-G6 macro column, without its wrist rest, seen from the front about 40 degrees above on a bamboo desk (tomshardware.com; private), its per-key RGB on. 110 keys counted: G1-G6 in a column 0.45 u left of the main block, one per row; Esc, then F1-F4, F5-F8, F9-F12 with 2/3 u gaps (F12 ends flush with Backspace), PrtSc/ScrLk/Pause over the nav block; ANSI main block (2 u Backspace with an arrow, 1.5 u \\, 2.25 u Enter, 2.25 u left Shift, 2.75 u right Shift); a standard 1.25 u bottom row (Ctrl, Win, Alt, 6.25 u space, Alt, Fn, Menu, Ctrl); the nav block 0.25 u right of the main block, inverted-T arrows; the numpad 0.25 u right of the nav block (2-row + and Enter, 2 u 0). Placed by 21 legend centres marked on zoom crops (anchors, anchorOffsetU 0.15 u: Corsair's legends sit in the back half of the cap top; held; a homography through 44 legend centres leaves 2.5 px rms). Corsair prints the shifted sign beside the unshifted one (1 !); the builder's stack style draws it above (the legend data is right). Off the grid: the stop/previous/play/next media keys over the numpad, the mute button and the volume roller at the back right, the iCUE control wheel between two buttons at the back left: features. The Corsair sails logo and the lock lights are left out (a private photo: no decals)."
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -1.9276902887139107,
+   -1.9801574803149606,
+   22.982939632545932,
+   6.3254593175853016
+  ],
+  "frontHeightMm": 16.0,
+  "backHeightMm": 21.5,
+  "cornerRadiusMm": 2.0,
+  "keySinkMm": -7.4
+ },
+ "legendColour": "#e6e6f0",
+ "legendDrawing": {
+  "0": {
+   "style": "small"
+  },
+  "1": {
+   "style": "small"
+  },
+  "2": {
+   "style": "small"
+  },
+  "3": {
+   "style": "small"
+  },
+  "4": {
+   "style": "small"
+  },
+  "5": {
+   "style": "small"
+  },
+  "6": {
+   "style": "small"
+  },
+  "7": {
+   "style": "small"
+  },
+  "8": {
+   "style": "small"
+  },
+  "9": {
+   "style": "small"
+  },
+  "10": {
+   "style": "small"
+  },
+  "11": {
+   "style": "small"
+  },
+  "12": {
+   "style": "small"
+  },
+  "13": {
+   "style": "small"
+  },
+  "14": {
+   "style": "small"
+  },
+  "15": {
+   "style": "small"
+  },
+  "16": {
+   "style": "small"
+  },
+  "17": {
+   "style": "small"
+  },
+  "18": {
+   "style": "small"
+  },
+  "19": {
+   "style": "stack"
+  },
+  "20": {
+   "style": "stack"
+  },
+  "21": {
+   "style": "stack"
+  },
+  "22": {
+   "style": "stack"
+  },
+  "23": {
+   "style": "stack"
+  },
+  "24": {
+   "style": "stack"
+  },
+  "25": {
+   "style": "stack"
+  },
+  "26": {
+   "style": "stack"
+  },
+  "27": {
+   "style": "stack"
+  },
+  "28": {
+   "style": "stack"
+  },
+  "29": {
+   "style": "stack"
+  },
+  "30": {
+   "style": "stack"
+  },
+  "31": {
+   "style": "stack"
+  },
+  "32": {
+   "style": "center"
+  },
+  "33": {
+   "style": "small"
+  },
+  "34": {
+   "style": "center"
+  },
+  "35": {
+   "style": "center"
+  },
+  "36": {
+   "style": "center"
+  },
+  "37": {
+   "style": "center"
+  },
+  "38": {
+   "style": "center"
+  },
+  "39": {
+   "style": "center"
+  },
+  "40": {
+   "style": "center"
+  },
+  "41": {
+   "style": "center"
+  },
+  "42": {
+   "style": "center"
+  },
+  "43": {
+   "style": "center"
+  },
+  "44": {
+   "style": "stack"
+  },
+  "45": {
+   "style": "stack"
+  },
+  "46": {
+   "style": "stack"
+  },
+  "47": {
+   "style": "small"
+  },
+  "48": {
+   "style": "center"
+  },
+  "49": {
+   "style": "center"
+  },
+  "50": {
+   "style": "center"
+  },
+  "51": {
+   "style": "center"
+  },
+  "52": {
+   "style": "center"
+  },
+  "53": {
+   "style": "center"
+  },
+  "54": {
+   "style": "center"
+  },
+  "55": {
+   "style": "center"
+  },
+  "56": {
+   "style": "center"
+  },
+  "57": {
+   "style": "stack"
+  },
+  "58": {
+   "style": "stack"
+  },
+  "59": {
+   "style": "small"
+  },
+  "60": {
+   "style": "small"
+  },
+  "61": {
+   "style": "center"
+  },
+  "62": {
+   "style": "center"
+  },
+  "63": {
+   "style": "center"
+  },
+  "64": {
+   "style": "center"
+  },
+  "65": {
+   "style": "center"
+  },
+  "66": {
+   "style": "center"
+  },
+  "67": {
+   "style": "center"
+  },
+  "68": {
+   "style": "stack"
+  },
+  "69": {
+   "style": "stack"
+  },
+  "70": {
+   "style": "stack"
+  },
+  "71": {
+   "style": "small"
+  },
+  "72": {
+   "style": "small"
+  },
+  "73": {
+   "style": "center"
+  },
+  "74": {
+   "style": "small"
+  },
+  "75": {
+   "style": "center"
+  },
+  "76": {
+   "style": "small"
+  },
+  "77": {
+   "style": "small"
+  },
+  "78": {
+   "style": "center"
+  },
+  "79": {
+   "style": "small"
+  },
+  "80": {
+   "style": "small"
+  },
+  "81": {
+   "style": "small"
+  },
+  "82": {
+   "style": "small"
+  },
+  "83": {
+   "style": "small"
+  },
+  "84": {
+   "style": "small"
+  },
+  "85": {
+   "style": "small"
+  },
+  "86": {
+   "style": "small"
+  },
+  "87": {
+   "style": "small"
+  },
+  "88": {
+   "style": "small"
+  },
+  "89": {
+   "style": "small"
+  },
+  "90": {
+   "style": "small"
+  },
+  "91": {
+   "style": "small"
+  },
+  "92": {
+   "style": "small"
+  },
+  "93": {
+   "style": "small"
+  },
+  "94": {
+   "style": "center"
+  },
+  "95": {
+   "style": "center"
+  },
+  "96": {
+   "style": "center"
+  },
+  "97": {
+   "style": "numpad"
+  },
+  "98": {
+   "style": "numpad"
+  },
+  "99": {
+   "style": "numpad"
+  },
+  "100": {
+   "style": "center"
+  },
+  "101": {
+   "style": "numpad"
+  },
+  "102": {
+   "style": "numpad"
+  },
+  "103": {
+   "style": "numpad"
+  },
+  "104": {
+   "style": "numpad"
+  },
+  "105": {
+   "style": "numpad"
+  },
+  "106": {
+   "style": "numpad"
+  },
+  "107": {
+   "style": "small"
+  },
+  "108": {
+   "style": "numpad"
+  },
+  "109": {
+   "style": "numpad"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 37.6,
+ "camera": {
+  "focalPx": 1607.95,
+  "rotvec": [
+   -0.656503,
+   0.002666,
+   -0.000822
+  ],
+  "translationMm": [
+   -239.756,
+   95.358,
+   444.694
+  ],
+  "k1": -0.00421,
+  "imagePx": [
+   1920,
+   1081
+  ],
+  "positionMm": [
+   240.9,
+   -195.9,
+   409.8
+  ]
+ }
+}

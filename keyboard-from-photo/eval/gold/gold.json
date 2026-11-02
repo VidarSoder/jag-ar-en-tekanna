@@ -6686,6 +6686,31 @@
    "private": "No open licence (techpowerup.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
    "fixes": [],
    "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask checked by eye on zoom crops of every edge and corner, no fix: the teacher's outline lies on the case's edges all round (default cable removal only) (claude)."
+  },
+  {
+   "id": "corsair-k100-rgb-tomshardware",
+   "photo": "private/photos/corsair-k100-rgb-tomshardware.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [
+    "fullsize"
+   ],
+   "covers": "Corsair K95/K100: Corsair K100 RGB, full size plus a G1-G6 macro column, iCUE wheel, media keys and volume roller, lit RGB, no wrist rest, angled from the front on a wooden desk",
+   "title_sv": "Corsair K100 RGB",
+   "source": "https://www.tomshardware.com/reviews/corsair-k100-rgb-gaming-keyboard",
+   "image": "https://cdn.mos.cms.futurecdn.net/zyUWgh2z3FDdxAJAjBg363.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (tomshardware.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask fixed (ignore box over the cable stub standing above the back edge behind F8/F9, cut out and not scored; the iCUE wheel standing over the back edge kept: part of the board) and checked by eye on zoom crops (claude).",
+   "ignore": [
+    [
+     0.4818,
+     0.3423,
+     0.5094,
+     0.3728
+    ]
+   ]
   }
  ]
 }
