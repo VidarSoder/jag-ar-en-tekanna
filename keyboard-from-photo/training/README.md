@@ -129,7 +129,9 @@ training/
 │   │                  where known, size only: which side is a mesh's back is not known)
 │   └── vendor/three@0.169.0/  three.js (MIT) and the loaders render.html uses
 ├── real/              real photos for training (the owner's lists in sources/: 7,710 openly licensed, then 863 more)
-│   ├── photo_lists.py the owner's lists read as one (the later lists' repeats left out); fetch and check use it
+│   ├── photo_lists.py the owner's lists and ours read as one (the later lists' repeats left out); fetch and check use it
+│   ├── find-dataset-photos.py  keyboard photos in public datasets (COCO, LVIS, Open Images, Openverse) with their
+│   │                  keyboard boxes, written by Codex: the list sources/keyboard-photos-datasets-2026-11-02.csv
 │   ├── fetch-real.py  downloads them politely onto the SSD (data/real), leaving out gold photos; retries failures
 │   ├── fetch-reference.py  the catalogue's 14,279 pictures onto the SSD (data/reference), fetched once: shop
 │   │                  and forum pictures, trained on but kept private (the owner, 2026-11-01): never committed,
@@ -171,6 +173,11 @@ training/
 │   ├── keyboard-catalog-2026-11-01.csv  the owner's catalogue of 20,067 keyboard models and keycap sets (specs,
 │   │                  sizes, layouts sold, a QMK folder for 3,402, one picture each: 225 free, the rest reference only)
 │   ├── keyboard-dataset-2026-11-01.md  the README that came with those two
+│   ├── keyboard-photos-datasets-2026-11-02.csv  our list from public datasets (find-dataset-photos.py), with each
+│   │                  keyboard's box; photos where it covers under 4 % are not fetched
+│   ├── shop-photos-2026-11-02.csv  the shops' product pictures of catalogue models (retail.py), saved on the SSD;
+│   │                  private like the catalogue's (only the links are here)
+│   ├── catalogue-photo-finds-2026-11-02.csv  more pictures of catalogue models (Commons, product pages); links only
 │   ├── backgrounds.json, scenery.json  the background photos, table surfaces and room panoramas behind the synthetic
 │   │                  boards (copied from mug-from-photo's sets, each with its source, licence and credit)
 │   ├── models3d.json  every downloaded 3D model and material: source, page, credit, licence, what it is

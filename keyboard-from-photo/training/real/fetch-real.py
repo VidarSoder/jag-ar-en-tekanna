@@ -37,6 +37,7 @@ PART = HERE.parents[1]
 GOLD = PART / "eval" / "gold" / "gold.json"
 OUT = PART / "training" / "data" / "real"
 REFERENCE = PART / "training" / "data" / "reference" / "photos"          # the catalogue's pictures, if already saved
+SHOPS = Path("/Volumes/SSD/seetangent/retail-photo-search/photos")         # the shops' pictures, saved by retail.py
 AGENT = "keyboard-from-photo/0.1 (training data for an open-source photo-to-3D keyboard tool; https://github.com/VidarSoder/jag-ar-en-tekanna)"
 LONGEST = 1600
 PACE = {"upload.wikimedia.org": 2.0, "staticflickr.com": 3.0}                         # seconds between requests to a host (default 1)
@@ -134,8 +135,9 @@ def main():
             started = time.time()
             name = file_id(row) + ".jpg"
             try:
-                kept = REFERENCE / (row["id"].removeprefix("catalog:") + ".jpg")
-                data = kept.read_bytes() if row["id"].startswith("catalog:") and kept.exists() else fetch(row["image_url"])   # saved by fetch-reference.py
+                kept = REFERENCE / (row["id"].removeprefix("catalog:") + ".jpg") if row["id"].startswith("catalog:") else \
+                    SHOPS / (row["id"].removeprefix("shop:") + ".jpg") if row["id"].startswith("shop:") else None
+                data = kept.read_bytes() if kept and kept.exists() else fetch(row["image_url"])   # saved by fetch-reference.py, retail.py
                 photo = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
                 photo.thumbnail((LONGEST, LONGEST), Image.LANCZOS)
                 photo.save(OUT / "photos" / name, quality=90)        # saved without EXIF

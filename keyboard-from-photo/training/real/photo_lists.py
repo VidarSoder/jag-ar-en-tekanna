@@ -6,6 +6,15 @@
   licensed; the rest are shop, retailer and forum pictures, which the owner allowed for training on
   2026-11-01 as long as they stay private: never committed, shown or used as test photos (their licence
   reads "none: private training only").
+- keyboard-photos-datasets-2026-11-02.csv: keyboard photos in public datasets (COCO 2017, LVIS v1, Open Images V7,
+  Openverse; find-dataset-photos.py, written by Codex), with each keyboard's box; a photo whose largest keyboard
+  covers under 4 % of it is left out (check-real.py's share check drops those anyway).
+- shop-photos-2026-11-02.csv: the shops' own product pictures of catalogue models (retail.py, written by Codex),
+  already saved on the SSD; private, as the catalogue's.
+- catalogue-photo-finds-2026-11-02.csv: more pictures of catalogue models found on Wikimedia Commons and product
+  pages (the catalogue photo search, written by Codex); private unless openly licensed.
+A shop or catalogue-find id carries its catalogue model ("shop:COM-00029-1", "catfind:COM-01660:wc:147610174"),
+so the pictures of the models held out for checking can be held out too.
 
 Each row comes back as {id, source, image_url, landing_page_url, licence, author}; an id, or in the later
 lists a photo (the same Commons file, Flickr photo or page) seen in an earlier list, is not repeated.
@@ -17,6 +26,7 @@ import re
 from pathlib import Path
 
 SOURCES = Path(__file__).resolve().parents[1] / "sources"
+MIN_BOX_SHARE = 0.04                                         # check-real.py's smallest keyboard share
 
 
 def _read(name):
@@ -49,4 +59,16 @@ def rows(keys_of=None):
                  "landing_page_url": page.group(0) if page else r["source_url"],
                  "licence": r["image_licence"] if r["image_usable_for_training"] == "TRUE" else "none: private training only", "author": ""},
                 by_page=False)                                      # several models can share one source page
+    for r in _read("keyboard-photos-datasets-2026-11-02.csv"):
+        if r["box_share"] and float(r["box_share"]) < MIN_BOX_SHARE:
+            continue
+        add({"id": r["id"], "source": r["source"], "image_url": r["image_url"], "landing_page_url": r["page_url"],
+             "licence": r["licence"], "author": r["author"]})
+    for r in _read("shop-photos-2026-11-02.csv"):
+        add({"id": r["id"], "source": r["host"], "image_url": r["image_url"], "landing_page_url": r["page_url"],
+             "licence": "none: private training only", "author": ""}, by_page=False)   # one product page, many pictures
+    for r in _read("catalogue-photo-finds-2026-11-02.csv"):
+        add({"id": f"catfind:{r['catalog_id']}:{r['id']}", "source": r["source"], "image_url": r["image_url"],
+             "landing_page_url": r["landing_page_url"], "licence": r["licence"] or "none: private training only",
+             "author": r["author"]})
     return out
