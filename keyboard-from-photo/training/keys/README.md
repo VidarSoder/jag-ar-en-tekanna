@@ -32,11 +32,23 @@ photo by hand, cut where the fit puts it): k1 reads 42 % of main legends that ar
 with one legend 55 %, keys with two legends 16 %), against 97 % on renders. The crops sit on their caps; the
 renders' legends were the gap (one large centred legend in one font on every key).
 
+**Real photos as training sets** (`training/real/pseudo-labels.py`, eval/end-to-end/README.md): where the
+aligner's marks and the layout step 1 named agree on a real photo, its confirmed keys become a pass-2 set in
+the same format (`keys/`), each key labelled only with what the layout and the key reader both say; a key's
+`shows` (the legends its cap shows) and `unsure` (heads left unlabelled: a legend they disagree on, pressed,
+worn, marks, colours) say so, and `train-keys.py` leaves the unsure heads out. Where they agree closely, every
+fitted key's centre marks the photo for the aligner (`aligner/`). Both trainers take several sets and
+`--share FOLDER=FRACTION` (as train-reader.py): a shared set is drawn that fraction of the time whatever its
+size, and is trained on only, never held out, so the held-out score keeps its meaning.
+
+    ... train-keys.py k4 --keys <keys-a> <keys-b> ... <real>/pseudo-r6-m11+a1+k3/keys --share <real>/pseudo-r6-m11+a1+k3/keys=0.1 --amp
+    ... train-aligner.py a2 --keys <keys-a> <real>/pseudo-r6-m11+a1+k3/aligner --share <real>/pseudo-r6-m11+a1+k3/aligner=0.1 --amp
+
 Needs `synth/straighten.py`, which comes with the look-v2 branch (`claude/wizardly-knuth-fdf4a3`).
 
     python3 keyboard-from-photo/training/keys/make-vocab.py <set folder>      # vocab.json, append only
     keyboard-from-photo/training/keys/train-on-gpu.sh train-keys.py k1 --keys keyboard-from-photo/training/data/keys-a [more sets] --amp
-    keyboard-from-photo/training/keys/train-on-gpu.sh train-aligner.py a1 --keys keyboard-from-photo/training/data/keys-a --amp
+    keyboard-from-photo/training/keys/train-on-gpu.sh train-aligner.py a1 --keys keyboard-from-photo/training/data/keys-a [more sets] --amp
     python keyboard-from-photo/training/keys/score-keys.py --keys <set folder> --reader k1 --find true corners ideal a1
     python keyboard-from-photo/training/keys/score-references.py --reader k1 [--sheet <out.jpg>]
 
@@ -49,6 +61,6 @@ Needs `synth/straighten.py`, which comes with the look-v2 branch (`claude/wizard
 | `train-aligner.py` | its training, scored end to end on held-out boards (fitted key centres against the cap tops) |
 | `keynet.py` | the network: a timm backbone (RepViT-M0.9 by default), one head per question |
 | `train-keys.py` | training, scored on held-out boards; runs go to `training/runs/<name>/` |
-| `train-on-gpu.sh` | either trainer on the RTX 5070 |
+| `train-on-gpu.sh` | either trainer on the RTX 5070; when the run ends well it is checked end to end on the reference boards (`eval/end-to-end/check-run.sh`, `E2E=0` skips it) |
 | `score-keys.py` | pass 2 end to end on a set's held-out photos, by how keys are found (true corners, misplaced ones, the fit on ideal marks, an aligner run) |
 | `score-references.py` | the key reader on the reference boards' real photos, keys where their hand fit puts them |

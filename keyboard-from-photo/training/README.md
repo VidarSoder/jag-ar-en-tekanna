@@ -140,9 +140,13 @@ training/
 │   ├── judge-kind.py  whether each photo shows one computer keyboard (SigLIP, zero-shot): data/real/kind.jsonl
 │   ├── catalog-labels.py  conservative class labels from catalogue facts, with provenance for each head
 │   ├── catalog-labels-run.md  its first run: labels per head, the check against the 3D references, the rules
-│   └── check-real.py  which masks are clean (share, pieces, solidity, frame edges, the teacher's certainty, and
+│   ├── check-real.py  which masks are clean (share, pieces, solidity, frame edges, the teacher's certainty, and
 │                      --second: the two teachers agree; the kind judge says keyboard), gold look-alikes left
 │                      out; writes the training set data/real/train
+│   └── pseudo-labels.py  the whole chain on every photo of data/real/train (eval/end-to-end/chain.py); where the
+│                      aligner's marks and the named layout agree, step 1's layout, size and standard, the key
+│                      reader's legends and the cap centres become labels: reader/, keys/ and aligner/ sets for the
+│                      trainers' --share, and a review list where they disagree
 ├── reader/            the reader
 │   ├── vocab.json     the names it reads, one list per head (append only: a trained model depends on the order),
 │   │                  each layout's form size and standard, the build's mechanism: shared with the page and the builder
@@ -154,13 +158,16 @@ training/
 │   │                  aren't drowned out when big render sets join)
 │   ├── fit-probe.py   which backbone and batch fit a GPU for training (the ConvNeXt teachers: never shipped)
 │   ├── soup.py        several runs from one start averaged into a new run (a weight soup), scored like any run
+│   ├── train-on-gpu.sh  train-reader.py on the RTX 5070; the run comes back and is checked end to end on the
+│   │                  reference boards (eval/end-to-end/check-run.sh, E2E=0 skips it)
 │   ├── read-photo.py  a photo -> reading -> keyboard/1 description (the builder's describe()) -> model.glb
 │   ├── export-js.py   a run -> app/models/reader/ (the page reads in the browser) and the JS tests' fixtures
 │   └── serve-reading.py  the same over HTTP on this machine (localhost:4822); the page no longer uses it, it reads
 │                      in the browser; launch.json "seetangent-reading"
 ├── keys/              the key reader (pass 2): each key's crop from the straightened board -> its legends, state,
 │                      marks and colours (own README)
-├── runs/<name>/       a training run: metrics.json, model.pt (best), model-last.pt, readings/
+├── runs/<name>/       a training run: metrics.json, model.pt (best), model-last.pt, readings/, end-to-end.json
+│                      (the whole chain's score with this run in it, eval/end-to-end)
 ├── sources/
 │   ├── real-photos.csv  the owner's list of real keyboard photos (2026-10-30), kept as given: link, licence,
 │   │                  author, source, brand, kind, confidence; every licence used (ND too: the owner's call)

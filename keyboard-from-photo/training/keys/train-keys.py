@@ -37,14 +37,20 @@ def rgb(h):
 
 def labels(key):
     """One key's targets; -1 (or weight 0) where the photo cannot show it: no legends, marks or colours
-    on a key without its cap."""
+    on a key without its cap. A real photo's key labelled by the chain (training/real/pseudo-labels.py)
+    says what its cap shows itself ("shows": main, shift) and what is not known ("unsure": legends, pressed,
+    worn, marks, cap, legendColour), which is left out as the cap-less key's are."""
     whole = key["state"] == "complete"
-    legends = [LEGEND.get(legend_of(key, k), LEGEND["?"]) if whole else -1 for k in LEGENDS]
-    classes = [VOCAB["state"].index(key["state"]), VOCAB["kind"].index(key["kind"]), int(key["pressed"]),
-               int(bool((key["legend"] or {}).get("worn"))) if whole and (key["legend"] or {}).get("main") else -1]
+    unsure = set(key.get("unsure") or ())
+    shows = key.get("shows")
+    shown = (lambda k: shows.get(k)) if shows is not None else (lambda k: legend_of(key, k))   # noqa: E731
+    legends = [LEGEND.get(shown(k), LEGEND["?"]) if whole and k not in unsure and (shows is None or k in shows) else -1 for k in LEGENDS]
+    classes = [VOCAB["state"].index(key["state"]), VOCAB["kind"].index(key["kind"]), int(key["pressed"]) if "pressed" not in unsure else -1,
+               int(bool((key["legend"] or {}).get("worn"))) if whole and (key["legend"] or {}).get("main") and "worn" not in unsure else -1]
     marks = [float(m in key["marks"]) for m in VOCAB["marks"]]
-    colours = [*(rgb(key["cap"]) if whole and key["cap"] else [0] * 3), *(rgb(key["legendColour"]) if whole and legend_of(key, "main") and key["legendColour"] else [0] * 3)]
-    weights = [float(whole), float(whole and bool(key["cap"])), float(whole and bool(legend_of(key, "main")) and bool(key["legendColour"]))]
+    ink = whole and bool(shown("main")) and bool(key["legendColour"]) and "legendColour" not in unsure
+    colours = [*(rgb(key["cap"]) if whole and key["cap"] else [0] * 3), *(rgb(key["legendColour"]) if ink else [0] * 3)]
+    weights = [float(whole and "marks" not in unsure), float(whole and bool(key["cap"]) and "cap" not in unsure), float(ink)]
     return legends, classes, marks, colours, weights
 
 
@@ -71,6 +77,15 @@ class Photos(Dataset):
                 x = (x + torch.randn_like(x) * rng.uniform(0.005, 0.03)).clamp(0, 1)
         legends, classes, marks, colours, weights = zip(*(labels(board["keys"][k]) for k, _ in cut))
         return x, torch.tensor(legends), torch.tensor(classes), torch.tensor(marks), torch.tensor(colours, dtype=torch.float32), torch.tensor(weights)
+
+
+def shared(weights, shares):
+    """The sets' row weights joined into one, each set in shares (index: fraction) drawn that fraction of the
+    time and the rest in proportion to their size (as train-reader.py's)."""
+    rest = 1 - sum(shares.values())
+    assert 0 < rest <= 1 and all(f > 0 for f in shares.values()), f"shares must be positive and sum below 1: {shares}"
+    free = sum(w.sum() for i, w in enumerate(weights) if i not in shares)
+    return np.concatenate([w * (shares[i] * free / rest / w.sum()) if i in shares else w for i, w in enumerate(weights)])
 
 
 def joined(batch):
@@ -132,20 +147,36 @@ def main():
     ap.add_argument("--device", default="auto")
     ap.add_argument("--seed", type=int, default=0, help="the run's seed: the same seed and arguments give the same run")
     ap.add_argument("--resume", action="store_true", help="carry on from the run's checkpoint.pt, if there is one")
+    ap.add_argument("--share", action="append", default=[], metavar="FOLDER=FRACTION",
+                    help="draw this --keys set's photos this fraction of the time, whatever the other sets' sizes (e.g. the real photos the "
+                         "chain labelled, training/real/pseudo-labels.py); a shared set is trained on only, not held out")
     a = ap.parse_args()
     torch.manual_seed(a.seed)
     random.seed(a.seed)
     np.random.seed(a.seed)
     device = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
-    train, held_by_set = [], []
-    for folder in map(Path, a.keys):
+    shares = {Path(f).resolve(): float(x) for f, x in (spec.rsplit("=", 1) for spec in a.share)}
+    assert set(shares) <= {Path(f).resolve() for f in a.keys}, f"--share names a folder that is not a --keys set: {a.share}"
+    train, held_by_set, set_of = [], [], []
+    for n, folder in enumerate(map(Path, a.keys)):
         rows = [{**json.loads(line), "folder": folder} for line in (folder / "scenes.jsonl").read_text().splitlines() if line.strip()]
         rows = [r for r in rows if (folder / "photos" / f"{r['id']}.jpg").exists() and r.get("corners") and r.get("keys")]
-        train += [r for r in rows if r["seed"] % HELD_OUT]
-        held_by_set.append([r for r in rows if not r["seed"] % HELD_OUT])
+        if folder.resolve() in shares:                       # a shared set: trained on only, so the held score keeps its meaning
+            mine = rows
+        else:
+            mine = [r for r in rows if r["seed"] % HELD_OUT]
+            held_by_set.append([r for r in rows if not r["seed"] % HELD_OUT])
+        train += mine
+        set_of += [n] * len(mine)
     held = [r for group in zip(*held_by_set) for r in group][:a.held]   # the sets in turn (a set's own look is scored too)
     print(f"{len(train)} training photos, {len(held)} held out; device {device}", flush=True)
-    loader = DataLoader(Photos(train, True, a.per_photo), batch_size=a.batch, shuffle=True, num_workers=a.workers,
+    sampler = None
+    if shares:
+        weight = shared([np.ones(set_of.count(n)) for n in range(len(a.keys))],
+                        {n: shares[Path(f).resolve()] for n, f in enumerate(a.keys) if Path(f).resolve() in shares})
+        sampler = torch.utils.data.WeightedRandomSampler(weight, len(train), generator=torch.Generator().manual_seed(a.seed))
+        print("drawn per set:", [round(float(weight[np.array(set_of) == n].sum() / weight.sum()), 4) for n in range(len(a.keys))], flush=True)
+    loader = DataLoader(Photos(train, True, a.per_photo), batch_size=a.batch, shuffle=sampler is None, sampler=sampler, num_workers=a.workers,
                         drop_last=True, persistent_workers=a.workers > 0, collate_fn=joined)
     held_loader = DataLoader(Photos(held, False, None), batch_size=2, num_workers=a.workers, collate_fn=joined)
     net = KeyNet(a.backbone).to(device)

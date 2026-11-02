@@ -1,0 +1,321 @@
+"""The whole chain on one photo, as the page will run it, with every key placed back on the photo:
+
+1. step 1, the reader (training/reader): the case top's four corners and the names (layout, size,
+   standard, language, ...) and colours, turned into keyboard/1 by the builder's describe();
+2. the description built by the one builder (building/builder.py): every key's cap top in mm;
+3. the camera recovered from the four corners (a pinhole through the photo's centre, its focal from the
+   corners' homography), so every built cap top is drawn back where the chain itself puts it, at its
+   height above the case top, and the built model's outline lands on the photo;
+4. optionally pass 2 (training/keys): the board straightened through the corners, the aligner's cap-top
+   marks, the layout fitted to them (aligner.fit, snap), and the key reader per key; each key's legend
+   read with confidence goes into the description (and its provenance says so).
+
+Everything is in photo pixels, so it can be compared with a reference board's hand fit (score.py) or, on
+a photo nobody labelled, with the aligner's marks alone (agreement()).
+"""
+
+import importlib.util
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+from PIL import Image
+from scipy.spatial.transform import Rotation
+
+HERE = Path(__file__).resolve().parent
+PART = HERE.parents[1]
+RUNS = PART / "training" / "runs"
+for p in ("building", "training/reader", "training/keys", "eval/references"):
+    if str(PART / p) not in sys.path:
+        sys.path.insert(0, str(PART / p))
+
+from aligner import LONG_SIDE, PITCH_MM, GAP_U, AlignNet, _apply, cap_boxes, fit, peaks, snap  # noqa: E402
+from viewing.camera import TOP_DOWN, Camera  # noqa: E402
+from keycrops import cut, straighten  # noqa: E402
+from keynet import VOCAB as KEY_VOCAB, KeyNet  # noqa: E402
+from model import load_run  # noqa: E402
+from viewing.render import rasterize  # noqa: E402
+
+
+def _module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+read_photo = _module("read_photo", PART / "training" / "reader" / "read-photo.py")
+
+SEEN_PARTS = ["case", "deck", "decal", "key:", "switch:", "stab:"]   # what a photo can show of a built board
+PAD = (LONG_SIDE, 768)                                         # the aligner's canvas (train-aligner.py)
+SURE = 0.9                                                     # a key reader's legend this sure goes into the description
+MATCH = 0.3                                                    # a key and a mark agree within this share of the pitch
+
+
+class Readers:
+    """The networks one chain runs: the step-1 reader, and optionally the aligner and the key reader."""
+
+    def __init__(self, reader, aligner=None, keys=None, device="cpu"):
+        self.name, self.device = reader, device
+        self.reader = load_run(RUNS / reader)
+        self.aligner = self.keys = None
+        if aligner:
+            self.aligner = AlignNet(pretrained=False)
+            self.aligner.load_state_dict(torch.load(RUNS / aligner / "model.pt", map_location="cpu"))
+            self.aligner.to(device).eval()
+        if keys:
+            import json
+            args = json.loads((RUNS / keys / "metrics.json").read_text())["args"]
+            self.keys = KeyNet(args.get("backbone", "repvit_m0_9"), pretrained=False)
+            self.keys.load_state_dict(torch.load(RUNS / keys / "model.pt", map_location="cpu"))
+            self.keys.to(device).eval()
+        self.label = reader + (f"+{aligner}" if aligner else "") + (f"+{keys}" if keys else "")
+
+
+def turned_centre(key):
+    """A layout key's centre (u): the middle of its rectangles' box, turned as the key is (r round rx, ry)."""
+    x, y, w, h = key.get("x", 0), key.get("y", 0), key.get("w", 1), key.get("h", 1)
+    xs, ys = [x, x + w], [y, y + h]
+    if "x2" in key:
+        xs += [x + key["x2"], x + key["x2"] + key.get("w2", w)]
+        ys += [y + key["y2"], y + key["y2"] + key.get("h2", h)]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    r = math.radians(key.get("r", 0))
+    if r:
+        rx, ry = key.get("rx", 0), key.get("ry", 0)
+        cx, cy = rx + (cx - rx) * math.cos(r) - (cy - ry) * math.sin(r), ry + (cx - rx) * math.sin(r) + (cy - ry) * math.cos(r)
+    return cx, cy
+
+
+def camera_from_corners(corners_px, case, size):
+    """The camera that puts the built case top's corners (mm: back-left, back-right, front-right, front-left
+    at the case's back and front heights) on the photo's: the corners' homography from the case top's own
+    plane, the focal from it (square pixels, the axis through the photo's centre: Zhang's two constraints),
+    held between half and four times the photo's long side (a photo from straight above cannot tell focal
+    from distance), then decomposed. Returns the Camera and the focal it found (None: held at its start)."""
+    W, D, fh, bh = case
+    o = np.array([0, 0, fh], float)
+    ex, ey = np.array([1, 0, 0], float), np.array([0, D, bh - fh], float)
+    depth = np.linalg.norm(ey)
+    ey /= depth
+    plane = np.array([[0, depth], [W, depth], [W, 0], [0, 0]], float)
+    w, h = size
+    pix = np.asarray(corners_px, float) - [w / 2, h / 2]
+    H = straighten.homography(plane, pix)
+    (h11, h12, _), (h21, h22, _), (h31, h32, _) = H
+    guesses = []
+    if abs(h31 * h32) > 1e-12:
+        guesses.append(-(h11 * h12 + h21 * h22) / (h31 * h32))
+    if abs(h31 ** 2 - h32 ** 2) > 1e-12:
+        guesses.append(-(h11 ** 2 + h21 ** 2 - h12 ** 2 - h22 ** 2) / (h31 ** 2 - h32 ** 2))
+    found = [math.sqrt(g) for g in guesses if g > 0]
+    lo, hi = 0.5 * max(w, h), 4.0 * max(w, h)
+    f = float(np.clip(np.median(found), lo, hi)) if found else 1.2 * max(w, h)
+    B = np.diag([1 / f, 1 / f, 1]) @ H
+    lam = 1 / np.linalg.norm(B[:, 0])
+    if B[2, 2] * lam < 0:                                    # the plane in front of the camera
+        lam = -lam
+    r1, r2, t = lam * B[:, 0], lam * B[:, 1], lam * B[:, 2]
+    R = np.c_[r1, r2, np.cross(r1, r2)]
+    u, _, vt = np.linalg.svd(R)
+    R = u @ vt                                               # plane frame -> camera, the nearest rotation
+    world = R @ np.array([ex, ey, np.cross(ex, ey)])         # world -> camera
+    if np.linalg.det(world) < 0:
+        world[:, 2] *= -1
+    t = t - world @ o
+    cam = Camera(f, Rotation.from_matrix(world @ TOP_DOWN).as_rotvec(), t, 0.0, size)
+    return cam, (f if found and lo < np.median(found) < hi else None)
+
+
+def cap_tops(built):
+    """Each built key's cap top: its centre (mm, at the top's height) and its four corners (back-left,
+    back-right, front-right, front-left), from the up-facing triangles in the key's upper half (as
+    synth/describe.py cap_tops); a key with no cap: its footprint at its highest point."""
+    tri, kid = built.points.reshape(-1, 3, 3), built.key_ids
+    normal = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    normal /= np.linalg.norm(normal, axis=1, keepdims=True) + 1e-12
+    out = {}
+    for k in built.parts["keys"]:
+        mine = kid == k["index"]
+        if not mine.any():
+            continue
+        z0, z1 = k["pivotMm"][2], tri[mine][..., 2].max()
+        up = mine & (normal[:, 2] > 0.6) & (tri[..., 2].mean(1) > z0 + 0.5 * (z1 - z0))
+        if up.sum() >= 2 and z1 - z0 > 3:
+            p = tri[up].reshape(-1, 3)
+            x0, y0, x1, y1, z = p[:, 0].min(), p[:, 1].min(), p[:, 0].max(), p[:, 1].max(), p[:, 2].mean()
+        else:
+            (cx, cy), (sx, sy) = k["pivotMm"][:2], k["sizeMm"]
+            x0, y0, x1, y1, z = cx - sx / 2, cy - sy / 2, cx + sx / 2, cy + sy / 2, z1
+        out[k["index"]] = np.array([[x0, y1, z], [x1, y1, z], [x1, y0, z], [x0, y0, z]])
+    return out
+
+
+def silhouette(built, cam, long_side=1024):
+    """The built model drawn through the camera: a mask at the photo's size shrunk to long_side."""
+    s = min(1.0, long_side / max(cam.W, cam.H))
+    small = Camera(cam.f * s, cam.rotvec, cam.t, cam.k1, (round(cam.W * s), round(cam.H * s)))
+    _, tri_id = rasterize(built.points, built.tris, small)
+    return tri_id >= 0
+
+
+def board_view(photo, corners_px, size_mm):
+    """The board straightened through the corners for the aligner, as train-aligner.board_view does: the
+    canvas, the case top's rect in it, px per mm, the homography (photo px -> board px)."""
+    size, rect = straighten.target(size_mm, LONG_SIDE)
+    shrink = min(1.0, PAD[1] / size[1])
+    if shrink < 1:
+        size, rect = straighten.target(size_mm, LONG_SIDE * shrink)
+    hu = straighten.homography(np.asarray(corners_px, float), rect)
+    back = np.linalg.inv(hu)
+    flat = photo.transform(size, Image.PERSPECTIVE, tuple((back / back[2, 2]).ravel()[:8]), Image.BILINEAR, fillcolor=(128, 128, 128))
+    canvas = Image.new("RGB", PAD, (128, 128, 128))
+    canvas.paste(flat, (0, 0))
+    return canvas, rect, (rect[1][0] - rect[0][0]) / size_mm[0], hu
+
+
+def agreement(marks, centres, pitch, tolerance=MATCH):
+    """How well the layout's fitted keys and the aligner's marks find each other (both board px): the
+    share of keys with a mark within tolerance of the pitch, the share of marks with a key, and their
+    mean (the per-photo agreement used without a reference)."""
+    marks, centres = np.asarray(marks, float), np.asarray(centres, float)
+    if not len(marks) or not len(centres):
+        return {"keysOnMarks": 0.0, "marksOnKeys": 0.0, "agreement": 0.0, "marks": int(len(marks))}
+    d = np.linalg.norm(centres[:, None] - marks[None], axis=-1)
+    keys_on = float((d.min(1) < tolerance * pitch).mean())
+    marks_on = float((d.min(0) < tolerance * pitch).mean())
+    return {"keysOnMarks": round(keys_on, 4), "marksOnKeys": round(marks_on, 4), "agreement": round((keys_on + marks_on) / 2, 4), "marks": int(len(marks))}
+
+
+def legend_words(net_out, i):
+    """The key reader's main and shift legend for crop i and how sure it is of each."""
+    out = {}
+    for which in ("main", "shift"):
+        p = torch.softmax(net_out["legends"][which][i], -1)
+        out[which] = (KEY_VOCAB["legend"][int(p.argmax())], float(p.max()))
+    return out
+
+
+def hexof(c):
+    return "#" + "".join(f"{round(float(v) * 255):02x}" for v in c)
+
+
+def run(photo, readers, builder, pass2=True, outline=True):
+    """The chain on a photo (PIL RGB). Returns a dict: reading (names, sureness, colours, corners in photo
+    px), description (keyboard/1, patched by pass 2 where it read a key with confidence), case (W, D,
+    front and back heights, mm), camera (and the focal found from the corners, or None), keys (per key of
+    the description: layout u box and centre, legends, cap colour, cap-top quad and centre in photo px as
+    the camera draws it, and with pass 2 the quad and centre where the aligner's fit puts it and what the
+    key reader read), silhouette (the built model's outline through that camera, a bool array at most
+    1024 px across) and, with pass 2, the marks' agreement with the layout. outline=False skips the mesh,
+    the cap tops through the camera and the silhouette (what a photo without a reference does not need)."""
+    w, h = photo.size
+    picked, sure, colours, corners = read_photo.read(readers.reader, photo)
+    corners_px = np.asarray(corners, float) * [w, h]
+    kb = read_photo.describe(builder, picked, colours, readers.name)
+    full, _ = builder.expand(kb)
+    built = builder.build(full, keep=SEEN_PARTS, parts=True, mesh=outline)
+    c = built.parts["case"]
+    case = (c["widthMm"], c["depthMm"], built.ref["case"]["frontHeightMm"], built.ref["case"]["backHeightMm"])
+    cam, found = camera_from_corners(corners_px, case, photo.size)
+    tops = cap_tops(built) if outline else {}
+    caps = {k["index"]: k["cap"] for k in built.parts["keys"]}
+    keys = []
+    for i, k in enumerate(full["keys"]):
+        legend = k.get("legend") or {}
+        entry = {"index": i, "u": [k.get("x", 0), k.get("y", 0), k.get("w", 1), k.get("h", 1)], "centreU": list(turned_centre(k)),
+                 "r": k.get("r", 0), "main": legend.get("main") or "", "shift": legend.get("shift") or "", "cap": caps.get(i),
+                 "layoutMain": legend.get("main") or "", "layoutShift": legend.get("shift") or "",
+                 "state": k.get("state", "complete"), "kind": k.get("kind", "key")}
+        if i in tops:
+            quad, depth = cam.project(tops[i])
+            centre, _ = cam.project(tops[i].mean(0)[None])
+            if (depth > 0).all() and np.isfinite(quad).all():       # corners that make no camera put keys behind it: no place
+                entry.update(quad=quad.round(2).tolist(), centre=centre[0].round(2).tolist())
+        keys.append(entry)
+    out = {"reading": {"picked": picked, "sure": sure, "colours": colours, "cornersPx": corners_px.round(2).tolist()},
+           "case": case, "camera": cam, "focalFound": found, "keys": keys, "silhouette": silhouette(built, cam) if outline else None}
+    if pass2 and readers.aligner is not None:
+        out.update(second_pass(photo, readers, corners_px, case, keys))
+        if readers.keys is not None:
+            out["description"] = patched(full, keys, readers.label)
+    out.setdefault("description", full)
+    return out
+
+
+def second_pass(photo, readers, corners_px, case, keys):
+    """Pass 2 on the chain's keys: the aligner's marks on the board straightened through step 1's corners,
+    the layout fitted to them and each key snapped to its mark; then each key cut where the fit puts it
+    and read. Fills each key's "fitQuad", "fitCentre", "onMark" and "read" in place; returns the marks'
+    agreement and the fit's share."""
+    canvas, rect, px_per_mm, hu = board_view(photo, corners_px, case[:2])
+    x = torch.from_numpy(np.asarray(canvas, np.float32) / 255).permute(2, 0, 1)[None].to(readers.device)
+    with torch.no_grad():
+        marks, _ = peaks(torch.sigmoid(readers.aligner(x))[0, 0].float().cpu())
+    pitch = PITCH_MM * px_per_mm
+    placed = [k for k in keys if k["state"] != "empty"]
+    u = [k["centreU"] for k in placed]
+    g, share = fit(marks, u, px_per_mm)
+    back = np.linalg.inv(hu)
+    if g is None:
+        return {"secondPass": {"fit": False, "share": 0.0, **agreement(marks, [], pitch)}, "marksPx": straighten.apply(back, marks).round(1).tolist() if len(marks) else []}
+    offsets = snap(g, u, marks, px_per_mm)
+    centres = _apply(g, u) + offsets
+    boxes = cap_boxes(g, [k["u"] for k in placed], offsets)
+    near = np.linalg.norm(centres[:, None] - np.asarray(marks)[None], axis=-1).min(1) < MATCH * pitch if len(marks) else np.zeros(len(placed), bool)
+    for k, (x0, y0, x1, y1), c, on in zip(placed, boxes, centres, near):
+        k["fitQuad"] = straighten.apply(back, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]).round(2).tolist()
+        k["fitCentre"] = straighten.apply(back, [c])[0].round(2).tolist()
+        k["onMark"] = bool(on)
+    if readers.keys is not None:
+        crops = cut(photo, back, list(enumerate(boxes)))
+        xs = torch.from_numpy(np.stack([np.asarray(c, np.float32) for _, c in crops]) / 255).permute(0, 3, 1, 2).to(readers.device)
+        with torch.no_grad():
+            got = readers.keys(xs)
+        state = torch.softmax(got["classes"]["state"], -1)
+        for n, k in enumerate(placed):
+            k["read"] = {**{which: [v, round(p, 3)] for which, (v, p) in legend_words(got, n).items()},
+                         "state": [KEY_VOCAB["state"][int(state[n].argmax())], round(float(state[n].max()), 3)],
+                         "cap": hexof(got["cap"][n]), "legendColour": hexof(got["legendColour"][n])}
+        out_crops = crops
+    else:
+        out_crops = None
+    return {"secondPass": {"fit": True, "share": round(share, 4), **agreement(marks, centres, pitch)},
+            "marksPx": straighten.apply(back, marks).round(1).tolist(), "crops": out_crops}
+
+
+def patched(full, keys, label):
+    """The description with each key's legend as the key reader read it, where it was sure (SURE) of a legend
+    in its vocabulary: "?" (outside it), a person's own print and blank are never written in, since on real
+    caps the reader calls printed keys blank too often (eval/end-to-end/README.md). A legend it read the same
+    as the layout's is marked seen; the others stay the layout's, assumed."""
+    import copy
+    kb = copy.deepcopy(full)
+    prov = kb.setdefault("provenance", {})
+    seen = written = 0
+    for k in keys:
+        got = k.get("read")
+        if not got:
+            continue
+        legend = dict(kb["keys"][k["index"]].get("legend") or {})
+        changed = confirmed = False
+        for which in ("main", "shift"):
+            value, p = got[which]
+            if value and value == (legend.get(which) or ""):
+                confirmed = True
+            elif p >= SURE and value and value not in ("?", "<custom>"):
+                legend[which] = value
+                changed = True
+        if changed:
+            kb["keys"][k["index"]]["legend"] = legend
+            k["main"], k["shift"] = legend.get("main") or "", legend.get("shift") or ""
+            written += 1
+        if changed or confirmed:
+            prov[f"/keys/{k['index']}/legend"] = {"source": "seen", "by": label,
+                                                 "note": "Read off the photo by the key reader (pass 2)." if changed else "The layout's legend, read the same off the photo by the key reader (pass 2)."}
+            seen += 1
+    prov.setdefault("/keys", {"source": "assumed", "by": label,
+                              "note": f"The layout library's keys; {seen} keys' legends seen in the photo by pass 2 ({written} of them written in from its reading)."})
+    return kb

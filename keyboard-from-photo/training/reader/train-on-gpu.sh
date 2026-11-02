@@ -3,7 +3,8 @@
 # run starts under nohup in ~/seetangent-gpu (so it outlives this Mac's connection), and this
 # script waits for it, so timelog sees the whole run. The data must be there already (rsync
 # training/data/<set> to ~/seetangent-gpu/keyboard-from-photo/training/data/). The run's folder
-# comes back to training/runs/<name>/ when it ends (without its checkpoint). It always passes
+# comes back to training/runs/<name>/ when it ends (without its checkpoint), and is checked end to end on the
+# reference boards (eval/end-to-end/check-run.sh; E2E=0 skips it). It always passes
 # --resume: after the box went down, the same command carries on from the run's last score.
 #
 #   nohup time-tracking/bin/timelog run --activity "keyboard-from-photo: reader <name>" -- \
@@ -18,4 +19,7 @@ until $SSH $BOX "test -f ~/seetangent-gpu/$name.done" 2> /dev/null; do sleep 300
 status=$($SSH $BOX "cat ~/seetangent-gpu/$name.done")
 rsync -a --exclude checkpoint.pt --exclude '*.tmp' $BOX:seetangent-gpu/keyboard-from-photo/training/runs/$name keyboard-from-photo/training/runs/
 $SSH $BOX "tail -3 ~/seetangent-gpu/$name.log"
+if [ "$status" = 0 ] && [ "${E2E:-1}" != 0 ]; then                # the run checked end to end on the references (E2E=0 skips it)
+  keyboard-from-photo/eval/end-to-end/check-run.sh reader $name || echo "the end-to-end check failed (the run itself is done)"
+fi
 exit $status

@@ -19,6 +19,29 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-02, 11:50 (the end-to-end check; real photos as training sets).** `eval/end-to-end/` (own README)
+puts a photo through the whole chain (step 1, describe(), build, pass 2 with a1 and k3), lays the built keyboard
+back on the photo through a camera recovered from the four corners, and scores it against every 3D reference
+board, key by key: found, made up, size, legends (and legends printed that the cap does not show), cap colour,
+outline. Over all 117 boards (65 public, 52 private) **r3+a1+k3: e2e 0.749, r6-m11+a1+k3: 0.751** (public 0.709
+vs 0.687, private 0.800 vs 0.832); about 600 made-up keys of 9,800 (step 1 alone: 2,400); legends right 0.665.
+r6-m11 loses the public boards on its **corners**: on 9 of them one corner lands far off (the soft-argmax mean
+falls between two peaks of the heat map where a corner is hidden or at the edge; once, the MacBook Air's lid
+corner taken for the keyboard's), pass 2 then finds nothing (agreement 0). Next to try: decode the corners
+around the peak, and a convex, mask-consistent sanity check (no retraining). k3's legend patching does not help
+yet (private: 0.718 vs the layout's own 0.755). The agreement of a1's marks with the fitted keys predicts the
+true F1 at r = 0.98, so it is trusted without a reference:
+- `check-photos.py <folder>`: any photos (no references) -> per photo the agreement, a verdict and a sheet.
+- `check-run.sh reader|aligner|keys <run>`: a run checked end to end (public on the Pro, private here), into
+  `training/runs/<run>/end-to-end.json`; both `train-on-gpu.sh` call it when a run ends (E2E=0 skips it).
+- `training/real/pseudo-labels.py judge|sets`: the 960 real/train photos judged by r6-m11+a1+k3 on the Pro
+  (54 min; 5 too like a gold photo left out, 11 failed): **reader set 365 photos, key set 664 photos / 47,370
+  keys, aligner set 274 photos, 194 to review** (`/Volumes/SSD/seetangent/real-photos/pseudo-r6-m11+a1+k3/`).
+  train-keys.py and train-aligner.py take several sets and `--share FOLDER=FRACTION` (as train-reader.py);
+  train-keys.py leaves out what a pseudo key is unsure of. Smoke runs on the Pro read all three sets
+  (drawn 0.7/0.3 with keys-c and ab-v2). No long training started: that waits for the owner's go (e.g. r7 or a
+  k4 with `--share <keys set>=0.3`); the ~12,000 photos being judged on the Pro go through `judge` next.
+
 **2026-11-02, 07:00 (the teacher is back).** t1-large-dinov3 finished its 150,000 steps at 06:00 (10.2 h on the
 rented 5090, deleted at 06:49). On gold it is the best reader we have on corners (0.038 vs r3's 0.060), standard
 (0.855) and split (0.987), the three questions r6 lost, with mask 0.908, colour 0.097, ref 0.863, build 0.486;

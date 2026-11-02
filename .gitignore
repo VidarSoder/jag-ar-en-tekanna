@@ -52,3 +52,5 @@ keyboard-from-photo/training/runs/smoke-*/
 keyboard-from-photo/eval/gold/private
 # keyboard-from-photo: reader previews (export-js.py --out reader-<name>), tried locally with ?reader=, never deployed
 keyboard-from-photo/app/models/reader-*/
+# keyboard-from-photo: the end-to-end check's per-board sheets (photos drawn over; made again by score.py)
+keyboard-from-photo/eval/end-to-end/sheets/
