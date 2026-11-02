@@ -359,7 +359,7 @@ function* interpretSteps({ fg, holes, data, W, Hh, trace, onFit, hint = null, ca
   // From a cut-out model that marks the opening (what is seen through the rim), the front edge is
   // the opening's lower edge on the axis, seen rather than searched for; in a view from the side
   // there is no opening, and the colour edge is looked for as before.
-  const front = (openingMask && openingFront(openingMask, W, Hh, axis, rimGuess))
+  const front = (openingMask && openingFront(openingMask, W, Hh, axis, rimGuess, observed.top + 0.5, observed.lowest))
     ?? (hint ? rimFront(toLab(data, W * Hh), m, W, Hh, { axis, top: observed.top + 0.5, rimR: rimGuess, tilts: [hint.tilt - span, hint.tilt + span] }) : null);
   if (front) observed.front = { ...front, rimR: rimGuess };
   if (trace) trace.observed = observed;
@@ -690,9 +690,15 @@ function borderClusters(lab, W, H, k = 4) {
 // The rim's front edge from the opening, in rim-edge.js's form ({ row, contrast }), or null
 // where the opening does not show clearly: too few pixels, or narrower than OPENING_WIDE of the
 // rim (a sliver, or mostly hidden). The row: the median, over the columns within a fifth of the
-// rim's radius of the axis, of the opening's lowest pixel (the lip's inner edge in front).
-const OPENING_WIDE = 0.45, OPENING_PIXELS = 150, OPENING_CONTRAST = 10;
-function openingFront(opening, W, Hh, axis, rimR) {
+// rim's radius of the axis, of the opening's lowest pixel (the lip's inner edge in front); and
+// halfWidth, half the opening's width: the rim's inside (body-fit.js holds the rim to it).
+const OPENING_WIDE = 0.45, OPENING_PIXELS = 150, OPENING_CONTRAST = 10, OPENING_HIGH = 0.4;
+function openingFront(given, W, Hh, axis, rimR, top, lowest) {
+  // Only its largest piece that starts in the mug's upper part, where the rim is: a speck the
+  // model marks elsewhere (a glint near the base on white-on-white, a bigger one under the
+  // sliver of opening on extra-espresso-cup-6) would be taken for the lip's lowest pixel.
+  const opening = upperPiece(given, W, Hh, top + OPENING_HIGH * (lowest - top));
+  if (!opening) return null;
   let count = 0, left = W, right = -1;
   for (let i = 0; i < W * Hh; i++) if (opening[i]) { count++; const x = i % W; if (x < left) left = x; if (x > right) right = x; }
   if (count < OPENING_PIXELS || right - left + 1 < OPENING_WIDE * 2 * rimR) return null;
@@ -701,7 +707,28 @@ function openingFront(opening, W, Hh, axis, rimR) {
     if (x < 0 || x >= W) continue;
     for (let y = Hh - 1; y >= 0; y--) if (opening[y * W + x]) { rows.push(y + 0.5); break; }
   }
-  return rows.length ? { row: median(rows), contrast: OPENING_CONTRAST, fromOpening: true } : null;
+  return rows.length ? { row: median(rows), contrast: OPENING_CONTRAST, fromOpening: true, halfWidth: (right - left + 1) / 2 } : null;
+}
+
+// The largest 4-connected piece of a mask whose highest pixel lies above row `above`, or null.
+function upperPiece(mask, W, H, above) {
+  const label = new Int32Array(W * H).fill(-1), stack = [];
+  let best = null;
+  for (let start = 0; start < W * H; start++) {
+    if (!mask[start] || label[start] >= 0) continue;
+    let area = 0, minY = H;
+    stack.push(start); label[start] = start;
+    while (stack.length) {
+      const i = stack.pop(), x = i % W;
+      area++; minY = Math.min(minY, (i - x) / W);
+      for (const j of [i - 1, i + 1, i - W, i + W]) {
+        if (j >= 0 && j < W * H && mask[j] && label[j] < 0 && Math.abs((j % W) - x) <= 1) { label[j] = start; stack.push(j); }
+      }
+    }
+    if (minY <= above && (!best || area > best.area)) best = { id: start, area };
+  }
+  if (!best) return null;
+  return Uint8Array.from(label, (l) => (l === best.id ? 1 : 0));
 }
 
 // The body's own axis: per row the widest run of cut-out pixels that are not handle, its middle,

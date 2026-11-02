@@ -7,6 +7,42 @@ true) first. Everything below is on `main` and pushed; the live site deploys fro
 
 ## Start here (2026-11-02)
 
+**Koppkik-9 (reading-r9c) ships with a fit that reads steep views (2026-11-02 morning).** The fit
+failed squat cups seen from 40-55 degrees for three reasons, each fixed in body-fit.js:
+- *Rows corrected the wrong slice.* Seen from above the rim's ellipse draws most of the side, but
+  `correctProfile` scaled the profile point at each row's own height, which drew nothing there, so
+  the points below the rim grew to the cap (extra-cup-and-saucer-3 at 44 degrees: profile 0.79 to
+  1.19, 6 % off). Now `drawOutline` can say which slice draws each row (`owner`), and each row's
+  ratio corrects that slice. Only where the steps are damped (above ~31 degrees) and only for the
+  free wall: on side views and straight walls it changed reads for no gain (a straight wall
+  through per-slice points tapered the HKliving tumbler from 49 degrees to 0.43; tape 0.65).
+- *The steps swung.* Base and rim rows follow the radii times sin, the height divides by cos, so
+  at 50+ degrees each correction overshot and fits collapsed or jumped 1.3-3.9 % between tilts
+  2 degrees apart. Radii now move DAMPING / tan(tilt) of the way (0.6) and the best of the last
+  four steps is kept: on top-down-sun the error now falls steadily to 0.8 % at 58 degrees.
+- *Eggs.* The outline alone can't tell an open cup from a rim pinched shut over a wide belly (an
+  egg's top is an ellipse too): both photos read with rims at 0.04-0.25 of the belly. Where the
+  cut-out model saw the opening, `openingFront` now also gives its half-width, and the
+  corrections may not close the rim below 0.85 of the rim it implies (OPEN_FLOOR; not held to it
+  exactly, the opening runs a few pixels over the lip). The opening is seen, not searched for
+  around the guess, so the outline search uses its front edge at every tilt and the window's
+  front search is skipped. `openingFront` takes only the largest piece of opening that starts in
+  the mug's upper 40 % (stray specks near the base had set the front on white-on-white and
+  extra-espresso-cup-6). FREE_TOP is 60.
+Scores, Koppkik-9 with this fit against Koppkik-8 as live (`ship/steep-r9c` vs `ship/r8-pull`):
+main 95.5 (95.7), YCB 96.9 (96.7), wide 89.5 (89.3), extra 70.4 (70.4), band 94.9 (95.2), refused
+25 of 29 (24), measured 0.080/0.087 (0.079/0.089), none stops reading; references read 28 of 30
+(27), tilt 4.4 degrees (5.1), IoU 88.3 (85.1), profile 7.4 % (7.4); on YCB the model alone: tilt
+1.1 degrees (2.4), profile 4.8 % (7.3). top-down-sun now reads at ~56 degrees (was 27.5, the
+opening says 57) and extra-cup-and-saucer-3 at ~41 as a cup, both with open rims. Two example
+flags, both explained: leach-stoneware 12.7 degrees (reference 14.9, was 20.7) and
+white-from-above 36.7 (reference 47.4, was 47). The old 47 came from a speck of "opening" at the
+base; the rim's own ellipse in the photo measures about 39 degrees (288 x 180 px), so the
+reference's perspective camera and the reader's tilt disagree there. Page read time is about the
+same or faster (fewer fits fall through to the second and third tries). Next: the looks (colours,
+print, handles), proposed as its own task: a "looks like the photo" score first, then a handle
+fit to the handle mask, then a de-lighting model trained on renders.
+
 **The learned tilt pulls the fit instead of fencing it (2026-11-02 night).** body-fit.js: with a
 hint, every tilt of the free grid (0-52 every 4 degrees) and every 2 degrees across the window is
 scored by its outline error times 1 + PULL·((tilt - hint)/sd)², sd half the window, PULL 0.5
@@ -43,8 +79,8 @@ inside of the rim in the silhouette), then ship r9c (or a cup-check-safe r9d). T
 `runs/reading-r9{a,b,c,d}`.
 
 **What is live:** the cut-out model **Koppsax-26** (`app/models/cutout`, run `v26-printed`,
-RepViT-M0.9, 5.3 MB float16), the reading model **Koppkik-8** (`app/models/reading`, run
-`reading-r8`, see below), and the reader with the loose-wall retry. Koppsax-26 is the average of two fine-tunes of `repvit-night` on the printed-cup scenes
+RepViT-M0.9, 5.3 MB float16), the reading model **Koppkik-9** (`app/models/reading`, run
+`reading-r9c`, from scratch with real-photo tilts; Koppkik-8 below), and the reader with the loose-wall retry. Koppsax-26 is the average of two fine-tunes of `repvit-night` on the printed-cup scenes
 (`average-steps.py --runs printed-best:60000 printed-last:60000`): `printed-best` went on from
 repvit-night's best checkpoint (step 161,250, `runs/repvit-night-best`, a copy), `printed-last`
 from its last (step 300,000), each 60,000 steps at lr 0.0002 with half the synthetic draws from

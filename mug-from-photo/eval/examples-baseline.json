@@ -1,80 +1,80 @@
 {
  "about": "The shipped reading of the page's example photos (eval/run-photos.mjs --record).",
- "made": "2026-11-02T04:01:20.010Z",
+ "made": "2026-11-02T09:59:54.516Z",
  "cutout": "v26-printed",
- "reading": "reading-r8",
+ "reading": "reading-r9c",
  "examples": {
   "white-tall-wood": {
    "status": "mug",
-   "tilt": 27,
-   "taper": 0.957,
-   "aspect": 0.792,
+   "tilt": 27.9,
+   "taper": 0.96,
+   "aspect": 0.793,
    "side": "right",
    "fitRms": 0.37
   },
   "print-dark-background": {
    "status": "mug",
-   "tilt": 30.8,
-   "taper": 0.853,
-   "aspect": 0.925,
+   "tilt": 26.5,
+   "taper": 0.834,
+   "aspect": 0.908,
    "side": "right",
-   "fitRms": 0.38
+   "fitRms": 0.58
   },
   "black-glossy-ladc": {
    "status": "mug",
-   "tilt": 20.1,
-   "taper": 0.963,
-   "aspect": 0.779,
+   "tilt": 18.8,
+   "taper": 0.944,
+   "aspect": 0.771,
    "side": "right",
-   "fitRms": 0.42
+   "fitRms": 0.46
   },
   "green-tumbler": {
    "status": "mug",
-   "tilt": 37.7,
-   "taper": 0.686,
-   "aspect": 0.67,
+   "tilt": 33.9,
+   "taper": 0.645,
+   "aspect": 0.693,
    "side": "none",
-   "fitRms": 0.48
+   "fitRms": 0.93
   },
   "navy-gold-print": {
    "status": "mug",
-   "tilt": 28.4,
-   "taper": 1.161,
-   "aspect": 0.949,
+   "tilt": 31.1,
+   "taper": 1.194,
+   "aspect": 0.985,
    "side": "right",
-   "fitRms": 0.47
+   "fitRms": 0.54
   },
   "leach-stoneware": {
    "status": "mug",
-   "tilt": 20.7,
-   "taper": 0.588,
-   "aspect": 1.249,
+   "tilt": 12.7,
+   "taper": 0.485,
+   "aspect": 1.159,
    "side": "right",
-   "fitRms": 1.81
+   "fitRms": 1.52
   },
   "brown-spatterware": {
    "status": "mug",
-   "tilt": 14.9,
-   "taper": 0.866,
-   "aspect": 1.275,
+   "tilt": 14,
+   "taper": 0.864,
+   "aspect": 1.261,
    "side": "left",
-   "fitRms": 0.97
+   "fitRms": 0.93
   },
   "white-from-above": {
    "status": "mug",
-   "tilt": 47,
-   "taper": 0.825,
-   "aspect": 1.041,
+   "tilt": 36.7,
+   "taper": 0.704,
+   "aspect": 0.991,
    "side": "right",
-   "fitRms": 0.71
+   "fitRms": 0.69
   },
   "diner-hard-shadow": {
    "status": "mug",
-   "tilt": 23.4,
-   "taper": 0.778,
-   "aspect": 0.92,
+   "tilt": 19.7,
+   "taper": 0.743,
+   "aspect": 0.887,
    "side": "right",
-   "fitRms": 1.06
+   "fitRms": 1.24
   }
  }
 }
