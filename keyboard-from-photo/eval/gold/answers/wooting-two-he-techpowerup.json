@@ -1,0 +1,40 @@
+{
+  "id": "wooting-two-he-techpowerup",
+  "corners": [
+    [
+      0.0268,
+      0.2135
+    ],
+    [
+      0.9688,
+      0.2115
+    ],
+    [
+      0.963,
+      0.8573
+    ],
+    [
+      0.0323,
+      0.8323
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#1e1e1f",
+      "alphaCap": "#36373a",
+      "alphaLegend": "#c4c4c4",
+      "modifierCap": "#36373a",
+      "accentCap": null
+    }
+  },
+  "notes": "Wooting Two HE, full-size ANSI US, 108 keys counted: the 104-key full-size layout plus four keys above the numpad (on this sample printed with a calculator ('Cal') and three speaker icons: mute, volume down, volume up). Gapped F-row, nav cluster, inverted-T arrows, numpad; bottom row Ctrl, Win, Alt, 6.25 u space, Alt, Fn, Menu, Ctrl. English legends, shine-through, unlit. Floating: the switches stand on a flat black top surface that runs to the case's edges (narrow side and back borders), with a wide plain front band below the bottom row that slopes down to the front edge (the Wooting mark embossed at its centre); the same review's angled and caps-off photos show the switch housings under the caps. Near top-down studio shot on white; the photo is published in greyscale (no colour information), so colours are the plastics' as known for this board (black case, dark grey double-shot PBT caps with translucent white legends), read from the grey values: the caps read lighter than the case. Corners where the outline's straight edges meet (lines fitted to the checked mask's edges); seen from above, the front band (a sloped lip, about 16 mm deep) is part of the top face's outline, so the front corners lie at its outer edge; the front edge falls about 24 px from left to right while the back edge is level (a slight perspective). Profile OEM-like as seen (no side view); Lekker Hall-effect switches with MX-style stems on a steel plate (maker).",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude); corners from the checked mask's edges"
+}

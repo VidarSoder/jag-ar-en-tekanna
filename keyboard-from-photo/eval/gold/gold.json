@@ -6792,6 +6792,25 @@
     "keep-box:0,0.108,1,1"
    ],
    "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask fixed (keep-box: the USB-C cable at the back right cut off at the case's back edge) and checked by eye on zoom crops, all four corners and edges (claude). 2026-11-02: view set to top: the 3D reference's camera fit puts the camera about 10 degrees off vertical (claude)"
+  },
+  {
+   "id": "wooting-two-he-techpowerup",
+   "photo": "private/photos/wooting-two-he-techpowerup.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [
+    "fullsize",
+    "ansi",
+    "hall-effect"
+   ],
+   "covers": "Wooting Two HE",
+   "title_sv": "Wooting Two HE",
+   "source": "https://www.techpowerup.com/review/wooting-two-he/3.html",
+   "image": "https://tpucdn.com/review/wooting-two-he/images/keyboard-11.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (techpowerup.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask checked by eye on the review sheet and zoom crops of the four corners, no fix: the teacher's outline lies on the case's edges all round (default cable removal only; no cable in the photo) (claude)."
   }
  ]
 }
