@@ -27,6 +27,15 @@ language (0.611) and size (0.757) are below r6. r6s2 (r6's seed-2 twin) is on th
 (`r7-after-r6s2.sh`, session scratchpad); the judging of the new photos on the Pro runs into the afternoon and
 goes into a later run.
 
+**2026-11-02, 08:30.** The 51 private references are merged (`0dd6b07`). Set E hung from 23:45 to 08:20 on a
+headless Chrome that stopped answering (make-synth.mjs at 0 % CPU); killing it lost one 500-seed chunk
+(335,500-335,999) and the loop went on; a watchdog for that is worth adding. **Not every set is trained on yet:**
+r7 uses synth512v2, meshes, real/train (960) and keys A-C, like r6, so the teacher is its only change. Set E
+(106,500), keys D and F (12,000 each), the ~12,000 newly judged real pictures and the shop pictures wait for the
+run after r7. ConcatDataset mixes by size, so that run needs a fixed share for the real photos (they would fall
+from ~1.3 % to ~0.4 % of what it sees). Sets D, E and F are being copied to the 5070 (`/tmp/kb-send-def.log`).
+k3 learned from A-C only: a k4 on A-D and F is due too.
+
 **2026-11-02, 04:20 (r6 not shipped).** r6-m11 (RepViT-M1.1 at 512) is better than the live r3 on 8 of
 the 11 gold questions (mask 0.908 vs 0.820, colour error 0.100 vs 0.127, language 0.712 vs 0.624, size 0.779
 vs 0.738, profile 0.275 vs 0.217, ref, build, exposure) but worse on three, so by the ratchet r3 stays live:
