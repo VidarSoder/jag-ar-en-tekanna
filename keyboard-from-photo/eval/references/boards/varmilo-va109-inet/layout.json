@@ -1,0 +1,898 @@
+{
+ "about": "Read off the photo by Claude, 2026-11-02: a Varmilo VEA109M Moonlight V2 (the VA109M's V2 revision; inet.se's studio photo of the MX Red version), straight from above on a light grey-white backdrop. Black case, light grey alphas, number row, F1-F4, F9-F12, media keys and numpad digits; dark grey modifiers, F5-F8, the print/scroll/pause group, the nav cluster, arrows and the numpad's operators; cyan Esc, ISO Enter, space bar and numpad Enter. Nordic ISO with Swedish legends, 109 keys: a full-size ISO board (F-row in groups of four, about 0.375 u closer to the number row than a standard 1 u gap) plus four media keys (music, mail, calculator, my computer) above the numpad. Every key group sits in its own window of the frame. Fitted by the case's outline corners (answers file).",
+ "blocks": {
+  "esc": [
+   0,
+   0
+  ],
+  "f1": [
+   2,
+   0
+  ],
+  "f5": [
+   6.5,
+   0
+  ],
+  "f9": [
+   11,
+   0
+  ],
+  "fnav": [
+   15.25,
+   0
+  ],
+  "f": [
+   18.5,
+   0
+  ],
+  "main": [
+   0,
+   0
+  ],
+  "nav": [
+   15.25,
+   0
+  ],
+  "arrows": [
+   15.25,
+   0
+  ],
+  "pad": [
+   18.5,
+   0
+  ]
+ },
+ "guess": [
+  43.5,
+  12,
+  12
+ ],
+ "corners": [
+  [
+   180,
+   295.5
+  ],
+  [
+   1180,
+   293
+  ],
+  [
+   1183.5,
+   595
+  ],
+  [
+   178.5,
+   596
+  ]
+ ],
+ "rows": [
+  [
+   "esc",
+   0,
+   "Esc:1"
+  ],
+  [
+   "f1",
+   0,
+   "F1:1 | F2:1 | F3:1 | F4:1"
+  ],
+  [
+   "f5",
+   0,
+   "F5:1 | F6:1 | F7:1 | F8:1"
+  ],
+  [
+   "f9",
+   0,
+   "F9:1 | F10:1 | F11:1 | F12:1"
+  ],
+  [
+   "fnav",
+   0,
+   "PrtSc:1 | ScrLk:1 | Pause:1"
+  ],
+  [
+   "f",
+   0,
+   "Media:1 | Mail:1 | Calculator:1 | My Computer:1"
+  ],
+  [
+   "main",
+   1.375,
+   "§:1 | 1:1 | 2:1 | 3:1 | 4:1 | 5:1 | 6:1 | 7:1 | 8:1 | 9:1 | 0:1 | +:1 | ´:1 | Backspace:2"
+  ],
+  [
+   "main",
+   2.375,
+   "Tab:1.5 | Q:1 | W:1 | E:1 | R:1 | T:1 | Y:1 | U:1 | I:1 | O:1 | P:1 | Å:1 | ¨:1 | Enter:iso"
+  ],
+  [
+   "main",
+   3.375,
+   "Caps Lock:1.75 | A:1 | S:1 | D:1 | F:1 | G:1 | H:1 | J:1 | K:1 | L:1 | Ö:1 | Ä:1 | ':1"
+  ],
+  [
+   "main",
+   4.375,
+   "Shift:1.25 | <:1 | Z:1 | X:1 | C:1 | V:1 | B:1 | N:1 | M:1 | ,:1 | .:1 | -:1 | Right Shift:2.75"
+  ],
+  [
+   "main",
+   5.375,
+   "Ctrl:1.25 | Win:1.25 | Alt:1.25 | Space:6.25 | Alt Gr:1.25 | Right Win:1.25 | Fn:1.25 | Right Ctrl:1.25"
+  ],
+  [
+   "nav",
+   1.375,
+   "Insert:1 | Home:1 | PgUp:1"
+  ],
+  [
+   "nav",
+   2.375,
+   "Delete:1 | End:1 | PgDn:1"
+  ],
+  [
+   "arrows",
+   4.375,
+   "_:1 | Up:1"
+  ],
+  [
+   "arrows",
+   5.375,
+   "Left:1 | Down:1 | Right:1"
+  ],
+  [
+   "pad",
+   1.375,
+   "Num Lock:1 | Pad /:1 | Pad *:1 | Pad -:1"
+  ],
+  [
+   "pad",
+   2.375,
+   "Pad 7:1 | Pad 8:1 | Pad 9:1 | Pad +:1x2"
+  ],
+  [
+   "pad",
+   3.375,
+   "Pad 4:1 | Pad 5:1 | Pad 6:1"
+  ],
+  [
+   "pad",
+   4.375,
+   "Pad 1:1 | Pad 2:1 | Pad 3:1 | Pad Enter:1x2"
+  ],
+  [
+   "pad",
+   5.375,
+   "Pad 0:2 | Pad .:1"
+  ]
+ ],
+ "legends": {
+  "1": {
+   "shift": "!",
+   "main": "1",
+   "style": "nordic"
+  },
+  "2": {
+   "shift": "\"",
+   "main": "2",
+   "style": "nordic",
+   "altgr": "@"
+  },
+  "3": {
+   "shift": "#",
+   "main": "3",
+   "style": "nordic",
+   "altgr": "£"
+  },
+  "4": {
+   "shift": "¤",
+   "main": "4",
+   "style": "nordic",
+   "altgr": "$"
+  },
+  "5": {
+   "shift": "%",
+   "main": "5",
+   "style": "nordic"
+  },
+  "6": {
+   "shift": "&",
+   "main": "6",
+   "style": "nordic"
+  },
+  "7": {
+   "shift": "/",
+   "main": "7",
+   "style": "nordic",
+   "altgr": "{"
+  },
+  "8": {
+   "shift": "(",
+   "main": "8",
+   "style": "nordic",
+   "altgr": "["
+  },
+  "9": {
+   "shift": ")",
+   "main": "9",
+   "style": "nordic",
+   "altgr": "]"
+  },
+  "0": {
+   "shift": "=",
+   "main": "0",
+   "style": "nordic",
+   "altgr": "}"
+  },
+  "+": {
+   "shift": "?",
+   "main": "+",
+   "style": "nordic",
+   "altgr": "\\"
+  },
+  "´": {
+   "shift": "` \\",
+   "main": "´",
+   "style": "nordic",
+   "altgr": "|"
+  },
+  "¨": {
+   "shift": "^",
+   "main": "¨",
+   "style": "nordic",
+   "altgr": "~"
+  },
+  "'": {
+   "shift": "*",
+   "main": "'",
+   "style": "nordic"
+  },
+  "<": {
+   "shift": ">",
+   "main": "<",
+   "style": "nordic",
+   "altgr": "|"
+  },
+  ",": {
+   "shift": ";",
+   "main": ",",
+   "style": "nordic"
+  },
+  ".": {
+   "shift": ":",
+   "main": ".",
+   "style": "nordic"
+  },
+  "-": {
+   "shift": "_",
+   "main": "-",
+   "style": "nordic"
+  },
+  "Q": {
+   "main": "Q",
+   "style": "center"
+  },
+  "W": {
+   "main": "W",
+   "style": "center"
+  },
+  "R": {
+   "main": "R",
+   "style": "center"
+  },
+  "T": {
+   "main": "T",
+   "style": "center"
+  },
+  "Y": {
+   "main": "Y",
+   "style": "center"
+  },
+  "U": {
+   "main": "U",
+   "style": "center"
+  },
+  "I": {
+   "main": "I",
+   "style": "center"
+  },
+  "O": {
+   "main": "O",
+   "style": "center"
+  },
+  "P": {
+   "main": "P",
+   "style": "center"
+  },
+  "Å": {
+   "main": "Å",
+   "style": "center"
+  },
+  "A": {
+   "main": "A",
+   "style": "center"
+  },
+  "S": {
+   "main": "S",
+   "style": "center"
+  },
+  "D": {
+   "main": "D",
+   "style": "center"
+  },
+  "F": {
+   "main": "F",
+   "style": "center"
+  },
+  "G": {
+   "main": "G",
+   "style": "center"
+  },
+  "H": {
+   "main": "H",
+   "style": "center"
+  },
+  "J": {
+   "main": "J",
+   "style": "center"
+  },
+  "K": {
+   "main": "K",
+   "style": "center"
+  },
+  "L": {
+   "main": "L",
+   "style": "center"
+  },
+  "Z": {
+   "main": "Z",
+   "style": "center"
+  },
+  "X": {
+   "main": "X",
+   "style": "center"
+  },
+  "C": {
+   "main": "C",
+   "style": "center"
+  },
+  "V": {
+   "main": "V",
+   "style": "center"
+  },
+  "B": {
+   "main": "B",
+   "style": "center"
+  },
+  "N": {
+   "main": "N",
+   "style": "center"
+  },
+  "M": {
+   "main": "M",
+   "style": "center"
+  },
+  "E": {
+   "main": "E",
+   "extra": [
+    "€"
+   ],
+   "style": "letter-altgr"
+  },
+  "Ö": {
+   "main": "Ö",
+   "extra": [
+    "",
+    "Ø Æ"
+   ],
+   "style": "corners"
+  },
+  "Ä": {
+   "main": "Ä",
+   "extra": [
+    "",
+    "Æ Ø"
+   ],
+   "style": "corners"
+  },
+  "§": {
+   "shift": "½",
+   "main": "§",
+   "altgr": "|",
+   "style": "nordic"
+  },
+  "Esc": {
+   "main": "Esc",
+   "style": "small"
+  },
+  "PrtSc": {
+   "main": "PrtSc",
+   "style": "small"
+  },
+  "ScrLk": {
+   "main": "Scroll\nLock",
+   "style": "small"
+  },
+  "Pause": {
+   "main": "Pause",
+   "style": "small"
+  },
+  "Insert": {
+   "main": "Insert",
+   "style": "small"
+  },
+  "Home": {
+   "main": "Home",
+   "style": "small"
+  },
+  "PgUp": {
+   "main": "PgUp",
+   "style": "small"
+  },
+  "Delete": {
+   "main": "Delete",
+   "style": "small"
+  },
+  "End": {
+   "main": "End",
+   "style": "small"
+  },
+  "PgDn": {
+   "main": "PgDn",
+   "style": "small"
+  },
+  "Num Lock": {
+   "main": "Num\nLock",
+   "style": "small"
+  },
+  "Pad Enter": {
+   "main": "Enter",
+   "style": "small"
+  },
+  "F1": {
+   "main": "F1",
+   "style": "small"
+  },
+  "F2": {
+   "main": "F2",
+   "style": "small"
+  },
+  "F3": {
+   "main": "F3",
+   "style": "small"
+  },
+  "F4": {
+   "main": "F4",
+   "style": "small"
+  },
+  "F5": {
+   "main": "F5",
+   "style": "small"
+  },
+  "F6": {
+   "main": "F6",
+   "style": "small"
+  },
+  "F7": {
+   "main": "F7",
+   "style": "small"
+  },
+  "F8": {
+   "main": "F8",
+   "style": "small"
+  },
+  "F9": {
+   "main": "F9",
+   "style": "small"
+  },
+  "F10": {
+   "main": "F10",
+   "style": "small"
+  },
+  "F11": {
+   "main": "F11",
+   "style": "small"
+  },
+  "F12": {
+   "main": "F12",
+   "style": "small"
+  },
+  "Caps Lock": {
+   "main": "CapsLock",
+   "style": "left-small"
+  },
+  "Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Win": {
+   "main": "Win",
+   "style": "left-small"
+  },
+  "Alt": {
+   "main": "Alt",
+   "style": "left-small"
+  },
+  "Alt Gr": {
+   "main": "Alt Gr",
+   "style": "left-small"
+  },
+  "Right Win": {
+   "main": "Win",
+   "style": "left-small"
+  },
+  "Fn": {
+   "main": "Fn",
+   "style": "left-small"
+  },
+  "Right Ctrl": {
+   "main": "Ctrl",
+   "style": "left-small"
+  },
+  "Shift": {
+   "main": "⇧",
+   "style": "left-small"
+  },
+  "Right Shift": {
+   "main": "⇧",
+   "style": "left-small"
+  },
+  "Tab": {
+   "main": "⇤\n⇥",
+   "style": "left-small"
+  },
+  "Backspace": {
+   "main": "←",
+   "style": "left"
+  },
+  "Enter": {
+   "main": "↵",
+   "style": "center"
+  },
+  "Up": {
+   "main": "↑",
+   "style": "center"
+  },
+  "Down": {
+   "main": "↓",
+   "style": "center"
+  },
+  "Left": {
+   "main": "←",
+   "style": "center"
+  },
+  "Right": {
+   "main": "→",
+   "style": "center"
+  },
+  "Pad /": {
+   "main": "/",
+   "style": "center"
+  },
+  "Pad *": {
+   "main": "*",
+   "style": "center"
+  },
+  "Pad -": {
+   "main": "−",
+   "style": "center"
+  },
+  "Pad +": {
+   "main": "+",
+   "style": "center"
+  },
+  "Pad 5": {
+   "main": "5",
+   "style": "center"
+  },
+  "Media": {
+   "main": "♫",
+   "style": "center"
+  },
+  "Mail": {
+   "main": "✉",
+   "style": "center"
+  },
+  "Calculator": {
+   "main": "🖩",
+   "style": "center"
+  },
+  "My Computer": {
+   "main": "🖳",
+   "style": "center"
+  },
+  "Pad 7": {
+   "main": "7",
+   "extra": [
+    "Home"
+   ],
+   "style": "numpad"
+  },
+  "Pad 8": {
+   "main": "8",
+   "extra": [
+    "↑"
+   ],
+   "style": "numpad"
+  },
+  "Pad 9": {
+   "main": "9",
+   "extra": [
+    "PgUp"
+   ],
+   "style": "numpad"
+  },
+  "Pad 4": {
+   "main": "4",
+   "extra": [
+    "←"
+   ],
+   "style": "numpad"
+  },
+  "Pad 6": {
+   "main": "6",
+   "extra": [
+    "→"
+   ],
+   "style": "numpad"
+  },
+  "Pad 1": {
+   "main": "1",
+   "extra": [
+    "End"
+   ],
+   "style": "numpad"
+  },
+  "Pad 2": {
+   "main": "2",
+   "extra": [
+    "↓"
+   ],
+   "style": "numpad"
+  },
+  "Pad 3": {
+   "main": "3",
+   "extra": [
+    "PgDn"
+   ],
+   "style": "numpad"
+  },
+  "Pad 0": {
+   "main": "0",
+   "extra": [
+    "Ins"
+   ],
+   "style": "numpad"
+  },
+  "Pad .": {
+   "main": ".",
+   "extra": [
+    "Del"
+   ],
+   "style": "numpad"
+  }
+ },
+ "legendColours": {
+  "Tab": "#d3d6dc",
+  "Caps Lock": "#d3d6dc",
+  "Shift": "#d3d6dc",
+  "Ctrl": "#d3d6dc",
+  "Win": "#d3d6dc",
+  "Alt": "#d3d6dc",
+  "Alt Gr": "#d3d6dc",
+  "Right Win": "#d3d6dc",
+  "Fn": "#d3d6dc",
+  "Right Ctrl": "#d3d6dc",
+  "Right Shift": "#d3d6dc",
+  "Backspace": "#d3d6dc",
+  "F5": "#d3d6dc",
+  "F6": "#d3d6dc",
+  "F7": "#d3d6dc",
+  "F8": "#d3d6dc",
+  "PrtSc": "#d3d6dc",
+  "ScrLk": "#d3d6dc",
+  "Pause": "#d3d6dc",
+  "Insert": "#d3d6dc",
+  "Home": "#d3d6dc",
+  "PgUp": "#d3d6dc",
+  "Delete": "#d3d6dc",
+  "End": "#d3d6dc",
+  "PgDn": "#d3d6dc",
+  "Up": "#d3d6dc",
+  "Left": "#d3d6dc",
+  "Down": "#d3d6dc",
+  "Right": "#d3d6dc",
+  "Num Lock": "#d3d6dc",
+  "Pad /": "#d3d6dc",
+  "Pad *": "#d3d6dc",
+  "Pad -": "#d3d6dc",
+  "Pad +": "#d3d6dc",
+  "Esc": "#f4f7f8",
+  "Enter": "#f4f7f8",
+  "Space": "#f4f7f8",
+  "Pad Enter": "#f4f7f8"
+ },
+ "states": {},
+ "worn": {},
+ "legendColour": "#2b2c30",
+ "describe": {
+  "name": "Varmilo VA109 (VEA109M Moonlight V2), black case, grey and cyan caps, Swedish legends",
+  "colours": {
+   "case": "#34363b",
+   "cap": "#c5c8cd",
+   "legend": "#2b2c30",
+   "keys": {
+    "Tab": "#6c7079",
+    "Caps Lock": "#6c7079",
+    "Shift": "#6c7079",
+    "Ctrl": "#6c7079",
+    "Win": "#6c7079",
+    "Alt": "#6c7079",
+    "Alt Gr": "#6c7079",
+    "Right Win": "#6c7079",
+    "Fn": "#6c7079",
+    "Right Ctrl": "#6c7079",
+    "Right Shift": "#6c7079",
+    "Backspace": "#6c7079",
+    "F5": "#6c7079",
+    "F6": "#6c7079",
+    "F7": "#6c7079",
+    "F8": "#6c7079",
+    "PrtSc": "#6c7079",
+    "ScrLk": "#6c7079",
+    "Pause": "#6c7079",
+    "Insert": "#6c7079",
+    "Home": "#6c7079",
+    "PgUp": "#6c7079",
+    "Delete": "#6c7079",
+    "End": "#6c7079",
+    "PgDn": "#6c7079",
+    "Up": "#6c7079",
+    "Left": "#6c7079",
+    "Down": "#6c7079",
+    "Right": "#6c7079",
+    "Num Lock": "#6c7079",
+    "Pad /": "#6c7079",
+    "Pad *": "#6c7079",
+    "Pad -": "#6c7079",
+    "Pad +": "#6c7079",
+    "Esc": "#7fdaee",
+    "Enter": "#7fdaee",
+    "Space": "#7fdaee",
+    "Pad Enter": "#7fdaee"
+   }
+  },
+  "features": {
+   "lighting": {
+    "type": "single-colour",
+    "litInPhoto": false
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "inet.se listing of this board (the photo's page): Cherry MX Red switches, white backlight; the switches are not seen."
+   }
+  },
+  "frontHeightMm": 15.6,
+  "backHeightMm": 26.2,
+  "cornerRadiusMm": 2.5,
+  "keySinkMm": 3.0,
+  "cornersInCamera": true,
+  "fitHeights": false,
+  "keepCase": true,
+  "caseSizeMm": [
+   442,
+   136
+  ],
+  "caseCentred": true,
+  "form": {
+   "size": "full-plus",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "high"
+  },
+  "layout": {
+   "standard": "iso",
+   "ref": "qmk:fullsize_iso",
+   "enter": "iso",
+   "leftShift": "iso",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "integrated"
+  },
+  "keycaps": {
+   "profile": "cherry",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "pbt",
+   "legends": {
+    "language": "sv-SE",
+    "os": "windows",
+    "method": "dye-sublimation",
+    "placement": "front-and-top"
+   }
+  },
+  "case": {
+   "material": "plastic",
+   "finish": "matte",
+   "keyExposure": "framed",
+   "outline": "rounded-rectangle",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 2.5,
+   "heightMm": {
+    "front": 15.6,
+    "back": 26.2
+   }
+  },
+  "provenance": {
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Every key read off the photo (109 keys, measured on zoom crops at about 43.5 px per u): a full-size ISO board, qmk:fullsize_iso key for key, plus four media keys (music, mail, calculator, my computer) over the numpad's columns in the F-row. Esc, a 1 u gap, F1-F4 at 2 u, F5-F8 at 6.5 u, F9-F12 at 11 u, PrtSc/Scroll Lock/Pause at 15.25 u, the media keys at 18.5 u; the F-row's caps start about 1.375 u above the number row's (a gap of about 0.375 u, not the usual 1 u). ISO Enter, 1.25 u left Shift with < > beside it, 2.75 u right Shift, bottom row 1.25 x 3, a 6.25 u space bar, Alt Gr, Win, Fn, Ctrl 1.25 each; nav cluster, inverted-T arrows, and a numpad with 2 u tall + and Enter and a 2 u 0. Each key group sits in its own window of the frame."
+   },
+   "/keycaps/profile": {
+    "source": "inferred",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "Varmilo's stock PBT caps, low and sculpted (close to Cherry profile). From straight above the sculpt cannot be checked; drawn with the builder's OEM-like rows."
+   },
+   "/keycaps/legends": {
+    "source": "seen",
+    "confidence": 0.8,
+    "by": "claude",
+    "note": "Nordic legends, dye-sublimated: dark grey on the light caps, light grey on the dark ones, white on the cyan Esc and Enters. Letters at the upper left (drawn centred), number and punctuation keys with shift top left, main bottom left and AltGr bottom right (@ £ $ { [ ] } \\ ~ |), € on E, Ö with Ø Æ and Ä with Æ Ø below, ½ § | on the key left of 1. Names in English (Esc, CapsLock, Ctrl, Win, Alt, Alt Gr, Fn, Insert, Home, PgUp, Delete, End, PgDn, PrtSc, Scroll Lock, Pause, Num Lock), icons on Tab, Backspace, Enter and both Shifts; the media keys' icons drawn with the nearest symbols the fonts have (a calculator and a computer may be left out where no font has them). Left out: the media functions printed small on the F-keys' front faces (the builder draws legends on cap tops only); no logos or printed text (the model is built without the private photo)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "Varmilo's Moonlight colourway: light grey alphas (#c5c8cd; sampled #c7cacf in the studio light), dark grey modifiers and groups (#6c7079; sampled #84898d-#878995), cyan Esc, Enter, space bar and numpad Enter (#7fdaee; sampled #9becff), set by eye (describe.colours.keys)."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "A black matte plastic case; reads #575658-#595a5d under the bright studio light, set darker (#34363b) for the plastic's own colour."
+   },
+   "/case/footprintMm": {
+    "source": "spec",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "catalog/boards.json varmilo-va108 (the Sea Melody 108, the current tri-mode version of the same case): 442 x 136 mm, held (caseSizeMm) and centred on the key grid (22.5 x 6.375 u at 19.05 mm: 428.6 x 121.4 mm). The photo's own page (inet.se, this VEA109M) gives 442 x 137 mm, which agrees within a millimetre."
+   },
+   "/case/heightMm": {
+    "source": "measured",
+    "confidence": 0.45,
+    "by": "claude",
+    "note": "Held, not fitted (a top view says nothing of heights). From a straight side view of the same case (gagadget.com's VA108M Sea Melody review, feet folded), scaled by its depth (1502 px for 137 mm): back wall 26.2 mm, front wall 15.6 mm, the F-row caps about 6.5 mm above the back rim, 32.7 mm overall, which matches the 33 mm high on this board's inet.se page (so that figure includes the caps). catalog/boards.json's 39 mm is for the taller tri-mode version and is not used."
+   },
+   "/case/keySinkMm": {
+    "source": "inferred",
+    "confidence": 0.3,
+    "by": "claude",
+    "note": "Framed: each key group sits in its own window, and the side view shows the caps standing only about 6.5 mm above the back rim and a little more at the front (the plate slopes less than the case's top); 3 mm assumed so the builder's OEM-like caps stand about that far above the rim."
+   },
+   "/case/cornerRadiusMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "note": "The case's corners are only slightly rounded on 8x zoom crops (about 5 px, 2-3 mm)."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "The listing is the MX Red version (Cherry MX switches, plate-mounted); the switches are not seen."
+   }
+  }
+ }
+}
