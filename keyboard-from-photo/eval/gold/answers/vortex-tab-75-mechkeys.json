@@ -1,0 +1,28 @@
+{
+  "id": "vortex-tab-75-mechkeys",
+  "corners": [
+    [0.0349, 0.2637],
+    [0.9604, 0.265],
+    [0.9604, 0.7415],
+    [0.0349, 0.7415]
+  ],
+  "reading": {
+    "ref": "qmk:75_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": null,
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#1c1c1e",
+      "alphaCap": "#dcdcd8",
+      "alphaLegend": "#1a1a1a",
+      "modifierCap": "#a4a6aa",
+      "accentCap": null
+    }
+  },
+  "notes": "Vortex Tab 75 (the shop's listing: Bluetooth, dye-sub PBT) in a black case, a retailer's studio photo cut out onto pure white with a faint shadow under the front, straight from above. 75 percent ANSI, 84 keys in the Race 3 arrangement: a flush top row of 16 1 u keys (Esc, F1-F12, Pn, Ins, DEL) with no gap above the number row; the number row with a 2 u Backspace and Home; Tab 1.5, backslash 1.5, PgUp; Caps Lock 1.75, a 2.25 u Enter, PgDn; Shift 2.25, a 1.75 u right Shift, Up, End; Ctrl, Win, Alt at 1.25 u, a 6.25 u blank space bar, Alt, Fn, Ctrl at 1 u, Left, Down, Right. ref qmk:75_ansi is the nearest in the vocab (84 keys; its top row in the library has 15 keys, this board 16). Light grey alphas, number row, F1-F4, F9-F12, grave, backslash and space bar; mid grey Esc, F5-F8, Pn, Ins, DEL, the nav column, the modifiers and arrows; black legends throughout, no accent caps. Profile null: from straight above the rows' heights cannot be seen (Race 3 sets are DSA-like by review snippets, not checked for this board). Build mx-plate-pcb: a Cherry MX board (the listing's switch options; switches not seen). Exposure framed: a black rim about 5 mm wide at the sides, 7 behind and 11 in front stands round the caps, with a dark gap inside it; not confirmed from the side (no side photo of this model was found). Colours are the plastic's own, read by eye (the photo reads them slightly cool). Corners: the case's top face where its straight edges meet (small rounded corners), from brightness profiles across each edge; a light strip about 11 px deep with the USB port's notch along the back edge (394-405 px) is the back face or a chamfer and is left out of the top face; no front or side face shows.",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude)"
+}
