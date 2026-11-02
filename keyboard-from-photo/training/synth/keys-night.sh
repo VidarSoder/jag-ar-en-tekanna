@@ -8,7 +8,7 @@
 #   points there); a chunk still drawing after 75 minutes is taken as hung (a headless Chrome that stopped
 #   answering, as set E's loop saw): it is stopped, said and skipped.
 # - Linux (the 5070's WSL, Chrome on its GPU through D3D12): make-many-linux.sh, PARTS parts at once, into
-#   data/<name>-<part>/ here (its drawing is stopped after 75 minutes a chunk of 100).
+#   data/<name>-<part>/ here (its drawing is stopped after 20 minutes a chunk of 100).
 #
 # Each set ends with <out folder>/<name>.done (0, or the failing step's code), and then gets a copy at 1024 px for
 # training in <out folder>-1024/<name> (or <name>-<part>; shrink-set.py), made while the next set draws. The loop

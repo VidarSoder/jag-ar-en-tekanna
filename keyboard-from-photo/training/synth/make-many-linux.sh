@@ -11,8 +11,8 @@
 #   TOOLS=~/seetangent-gpu/tools PY=... keyboard-from-photo/training/synth/make-many-linux.sh <name> <first seed> <boards> [parts 4]
 #
 # Writes data/<name>-<i>/ (boards/, photos/, masks/, scenes.jsonl) and <name>.done (0, or the first failing part's code).
-# A restart carries on, as make-many.sh does. A chunk's drawing still going after 75 minutes (a hung Chrome) is stopped
-# and tried again, then skipped.
+# A restart carries on, as make-many.sh does. A chunk's drawing still going after 20 minutes (a hung Chrome; 100
+# boards take about 4) is stopped and tried again, then skipped.
 cd "$(dirname "$0")/../../.."
 name=$1; first=$2; total=$3; parts=${4:-4}
 TOOLS=${TOOLS:-$HOME/seetangent-gpu/tools}
@@ -47,13 +47,13 @@ for ((i = 0; i < parts; i++)); do
       ahead=""
       if [ $(( at + 100 )) -lt $(( start + n )) ]; then describe $(( at + 100 )) & ahead=$!; fi
       for try in 1 2 3; do
-        timeout 4500 node keyboard-from-photo/training/synth/make-synth.mjs --views 2 --size 2048 --purpose keys --boards $out > /tmp/make-linux-$name-$i.log 2>&1 && break
+        timeout 1200 node keyboard-from-photo/training/synth/make-synth.mjs --views 2 --size 2048 --purpose keys --boards $out > /tmp/make-linux-$name-$i.log 2>&1 && break
         echo "part $i: drawing failed (try $try): $(tail -1 /tmp/make-linux-$name-$i.log)"; sleep $(( 20 + i * 7 ))
       done
       tail -1 /tmp/make-linux-$name-$i.log
       [ -n "$ahead" ] && wait $ahead
     done
-    node keyboard-from-photo/training/synth/make-synth.mjs --views 2 --size 2048 --purpose keys --boards $out > /tmp/make-linux-$name-$i.log 2>&1
+    timeout 1200 node keyboard-from-photo/training/synth/make-synth.mjs --views 2 --size 2048 --purpose keys --boards $out > /tmp/make-linux-$name-$i.log 2>&1
     tail -1 /tmp/make-linux-$name-$i.log                 # boards the last chunk's drawing started before they were written
   ) > $name-$i.log 2>&1 &
 done
