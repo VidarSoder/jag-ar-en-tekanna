@@ -25,7 +25,9 @@ at 2048 px from two views into data/keys (on the SSD), and a sheet of them strai
     PURPOSE=keys keyboard-from-photo/training/synth/make-many.sh 200000 6000
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/key-sheet.py <photos folder> --out sheet.jpg
 
-From seed 220000 a share of them carry what people put on their own boards (`personalise.py`), and a
+From seed 600000 a share carry a cap theme over many keys and odd cap shapes, for the key finder
+(`finder_variety.py`; `keys/finder-variety.py <set>` counts what a set has). From seed 220000 a share of them carry
+what people put on their own boards (`personalise.py`), and a
 sheet of those keys as the key reader cuts them, with their labels:
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/personal-sheet.py <set folder> --out sheet.jpg
@@ -99,6 +101,10 @@ training/
 │   ├── catalog-layouts-sheet.py  those boards, once make-synth.mjs drew them, tiled with names and forms
 │   ├── personalise.py what people put on their own boards (pass 2, from seed 220000): custom legends in other
 │   │                  typefaces, icons, stickers on caps and case, other sets' caps, artisans
+│   ├── finder_variety.py  for the key finder (pass 2, from seed 600000): a cap theme over many keys (custom prints,
+│   │                  icons, blank, rainbow, artisans, stickers, heavy wear), stepped Caps, split space bars, knobs;
+│   │                  its boards say `finder`, and scene.js then also draws whole phone photos with the board small,
+│   │                  things lying on the keys and glossy caps under a hard light
 │   ├── render.html    the page headless Chrome draws in, with scene.js (look v2) or scene-v1.js (the look before)
 │   ├── scene.js       desk or background photo, room light, a hard light and its shadow, contact shadows, things on
 │   │                  the desk, a phone's framing and photo shapes; the exact mask; corners projected (look v2);
@@ -166,7 +172,8 @@ training/
 │   └── serve-reading.py  the same over HTTP on this machine (localhost:4822); the page no longer uses it, it reads
 │                      in the browser; launch.json "seetangent-reading"
 ├── keys/              the key reader (pass 2): each key's crop from the straightened board -> its legends, state,
-│                      marks and colours (own README)
+│                      marks and colours; and the key finder: every key's cap top found in the whole photo, with
+│                      no layout from the library (own README)
 ├── runs/<name>/       a training run: metrics.json, model.pt (best), model-last.pt, readings/
 ├── sources/
 │   ├── real-photos.csv  the owner's list of real keyboard photos (2026-10-30), kept as given: link, licence,
@@ -200,7 +207,8 @@ training/
     ├── keys/          the same for the second pass (a link to the SSD): boards/ with per-key labels, glb/, photos/,
     │                  masks/, scenes.jsonl with every key's cap top (or a batch's own folder, --out: test-60/)
     ├── keys-a/, keys-b/, keys-c/  pass 2's sets A, B and C (links to the SSD), each as keys/ is (C from seed 212750
-    │                  with legend_layouts.py)
+    │                  with legend_layouts.py); set G (keys-g, seeds 600000+) carries the key finder's cap themes
+    │                  and odd shapes (synth/finder_variety.py)
     ├── meshes/        boards.json, photos/, masks/, scenes.jsonl: the branded models drawn (files/ links to them)
     ├── real/          a link to /Volumes/SSD/seetangent/real-photos: photos/, teacher/, masks/, fetched.jsonl,
     │                  checks.jsonl, train/ (the good ones, letterboxed, with scenes.jsonl for --extra)

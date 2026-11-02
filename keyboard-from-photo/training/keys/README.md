@@ -40,6 +40,33 @@ Needs `synth/straighten.py`, which comes with the look-v2 branch (`claude/wizard
     python keyboard-from-photo/training/keys/score-keys.py --keys <set folder> --reader k1 --find true corners ideal a1
     python keyboard-from-photo/training/keys/score-references.py --reader k1 [--sheet <out.jpg>]
 
+## The key finder (2026-11-02)
+
+The aligner places a layout from the library on the marks it finds, so a board outside the library gets the
+wrong keys (the Northgate OmniKey 101: a whole wrong bottom row, Esc off its key). The key finder (`finder.py`)
+finds every key's cap top in the **whole photo**, with no layout and no straightening: a backbone (by default the
+big teacher's ConvNeXt-Large DINOv3, taken from t1-large-dinov3) and a small feature pyramid give, at stride 4, a
+heat map of cap-top centres (CenterNet) and each centre's four corners; a key is a peak, its confidence the peak's
+height. It learns from the pass-2 sets (every cap top exact from the builder; keys under half visible are not
+judged) and from real photos' keys that are trusted (`finder-real-boxes.py`: the aligner's mark on the key, its
+main legend final in the settled labels, SAM 3's keycap outline agreeing where it has judged, not marked wrong by
+the owner; never a gold photo, by id or dhash). A real photo's list is partial, so only round its listed keys is
+anything judged. Set G (from seed 600000, `synth/finder_variety.py`) widens the caps: whole custom, icon, blank and
+rainbow sets, artisans, stickers, heavy wear, stepped Caps, split space bars, knobs, small boards in whole phone
+photos, things lying on the keys, glare.
+
+Scored (`score-finder.py`) by key recall, precision (made-up keys), box IoU and the share of photos with every
+key found and none made up, on held-out fake boards and on the 117 reference boards' gold photos (every key fitted
+by hand; keys under the gold entry's ignore boxes not judged; private boards reported only together). A found key
+matches a true one when its centre lies within half the true cap top's short side.
+
+    python3 keyboard-from-photo/training/keys/finder-variety.py <set> [<set> ...]          # what a set's caps and photos carry
+    python keyboard-from-photo/training/keys/finder-real-boxes.py --judged <judged.jsonl> --settled <labels-settled.jsonl> \
+        --photos <real-photos> --human <human-labels.jsonl> --private-hashes <private-gold-hashes.json> --out <real-photos>/finder-boxes.jsonl
+    keyboard-from-photo/training/keys/train-on-gpu.sh train-finder.py f1 --keys <sets> --real <finder-boxes.jsonl> --share real=0.1 \
+        --init keyboard-from-photo/training/runs/t1-large-dinov3/model.pt --amp
+    python keyboard-from-photo/training/keys/score-finder.py <run folder> --references [--sets <set>] [--sheets <folder>]
+
 | file | what |
 |---|---|
 | `vocab.json` | the legends seen at least 20 times, the states, kinds and marks; lists only grow at the end |
@@ -51,4 +78,9 @@ Needs `synth/straighten.py`, which comes with the look-v2 branch (`claude/wizard
 | `train-keys.py` | training, scored on held-out boards; runs go to `training/runs/<name>/` |
 | `train-on-gpu.sh` | either trainer on the RTX 5070 |
 | `score-keys.py` | pass 2 end to end on a set's held-out photos, by how keys are found (true corners, misplaced ones, the fit on ideal marks, an aligner run) |
+| `finder.py` | the key finder: the network, its training targets (heat and corners), decoding, matching and scores |
+| `train-finder.py` | its training on pass-2 sets and trusted real boxes, scored on held-out boards; `--resume`, torchrun for several GPUs, `--gpu-memory` for a test beside another run |
+| `score-finder.py` | a finder run on the reference boards' gold photos and sets' held-out photos; `--sheets` draws found, missed and made-up keys |
+| `finder-real-boxes.py` | the real photos' trusted key boxes for the finder (finder-boxes.jsonl) |
+| `finder-variety.py` | what a pass-2 set's boards, keys and photos carry, as shares (plain Python) |
 | `score-references.py` | the key reader on the reference boards' real photos, keys where their hand fit puts them |

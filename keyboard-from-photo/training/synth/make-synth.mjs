@@ -82,7 +82,7 @@ try {
     const board = MESHES ? listed.get(seed) : JSON.parse(readFileSync(join(BOARDS, "boards", `${seed}.json`), "utf8"));
     const facts = { seed, cornersGl: board.cornersGl, mesh: board.mesh, widthM: board.widthM, finish: board.keyboard?.case?.finish, split: !!board.labels?.split,
       glb: `/${relative(PART, join(BOARDS, "glb", `${seed}.glb`))}`,      // served from the part's folder: --boards must lie inside it
-      ...(FOR_KEYS ? { purpose: "keys", keyTops: (board.keys ?? []).filter((k) => k.top).map((k) => [k.index, k.top]) } : {}) };
+      ...(FOR_KEYS ? { purpose: "keys", keyTops: (board.keys ?? []).filter((k) => k.top).map((k) => [k.index, k.top]), finder: !!board.finder } : {}) };
     for (let v = 0; v < VIEWS; v++) {
       const file = join(OUT, "photos", `${name(seed, v)}.jpg`);
       if (existsSync(file)) continue;

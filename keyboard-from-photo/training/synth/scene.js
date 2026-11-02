@@ -15,6 +15,9 @@
 // reading its keys: mostly cropped round it, from above or at an angle (never low), every corner in the
 // photo; the effects measured in pixels grow with the photo's size; and every key's cap top (`keyTops`)
 // is projected into the photo with how much of it is visible (an ID pass over what can hide it).
+// A board with `finder: true` (the key finder's boards, describe.py from seed 600000) also gets, from a fourth
+// stream of its own so the other three draw as they did: whole phone photos with the board small in them, things
+// lying on the keys (a hand, a phone, a notebook), and glossy caps under a hard light (glare).
 // scene-v1.js is the look before this one, unchanged.
 
 import * as THREE from "three";
@@ -80,7 +83,8 @@ export async function createScenes(canvas, scenery) {
   async function draw(board, view, size) {
     const keys = board.purpose === "keys";
     const base = board.seed * 7919 + view * 104729 + 17;
-    const r = random(base), rc = random(base ^ 0x5bd1e995), rf = random(base ^ 0x27d4eb2f);
+    const r = random(base), rc = random(base ^ 0x5bd1e995), rf = random(base ^ 0x27d4eb2f), rx = random(base ^ 0x68e31da4);
+    const finder = keys && !!board.finder;
     const scene = new THREE.Scene();
     const { panorama, env } = await room(pick(r, scenery.rooms));
     scene.environment = env;
@@ -174,6 +178,12 @@ export async function createScenes(canvas, scenery) {
     sun.shadow.radius = between(r, 1, 6);
     sun.shadow.bias = -0.0005;
     scene.add(sun, sun.target);
+    if (surface && finder && rx() < 0.25) {               // glare: glossy caps under a hard light
+      const shine = between(rx, 0.04, 0.2);
+      keyboard.traverse((o) => { if (o.isMesh && o.material?.name === "keys") { o.material.roughness = shine; o.material.needsUpdate = true; } });
+      surface.capRough = round(shine, 2);
+      sun.intensity = between(rx, 2.5, 5);
+    }
 
     // Things on the desk: mugs, phones, notebooks, a hand-sized lump; some in front of the board.
     const things = [];
@@ -200,22 +210,39 @@ export async function createScenes(canvas, scenery) {
       scene.add(thing);
       things.push(thing);
     }
+    if (finder && rx() < 0.4) {                           // things lying on the keys: a hand, a phone or a notebook, a mug
+      for (let i = 0, n = 1 + Math.floor(rx() * 3); i < n; i++) {
+        const kind = pick(rx, ["lump", "lump", "slab", "slab", "mug"]);
+        const geometry = kind === "mug" ? new THREE.CylinderGeometry(0.04, 0.04, 0.09, 32) : kind === "slab" ? new THREE.BoxGeometry(between(rx, 0.06, 0.2), between(rx, 0.004, 0.015), between(rx, 0.1, 0.22)) : new THREE.SphereGeometry(between(rx, 0.03, 0.06), 24, 16);
+        const thing = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(rx(), between(rx, 0, 0.6), between(rx, 0.1, 0.85)), roughness: between(rx, 0.2, 0.9) }));
+        geometry.computeBoundingBox();
+        // on the board, in its own frame (the holder turns with it), resting on the caps; partly over an edge at times
+        thing.position.set(between(rx, -0.6, 0.6) * extent.x, extent.y - geometry.boundingBox.min.y, between(rx, -0.6, 0.6) * extent.z);
+        thing.rotation.y = between(rx, 0, Math.PI);
+        thing.castShadow = thing.receiveShadow = true;
+        holder.add(thing);
+        things.push(thing);
+      }
+    }
 
     // The camera: mostly from the typist's side; from above, at an angle, low, or side-on (cap profiles show).
     // Either a phone's whole photo (4:3 or 16:9, either way up), or a photo cropped round the board, as
     // most of the gold set's are: the board spans most of the width (median 92 %) and the photo's shape
     // follows the board's.
-    const cropped = rc() < (keys ? 0.85 : 0.55);
+    let cropped = rc() < (keys ? 0.85 : 0.55);
+    if (finder && rx() < 0.35) cropped = false;           // a whole phone photo, the board small in it
     let aspect = cropped ? 1 : weighted(rc, PHONE_ASPECTS);
     const longFov = rc() < 0.7 ? between(rc, 50, 72) : between(rc, 25, 50);
     const fov = cropped ? between(rc, 14, 45) : aspect >= 1 ? 2 * Math.atan(Math.tan((longFov * Math.PI) / 360) / aspect) * 180 / Math.PI : longFov;
-    const elevation = keys ? weighted(rc, [[() => between(rc, 0.96, 1.52), 70], [() => between(rc, 0.52, 0.96), 30]])   // 55-87 deg, or 30-55
+    let elevation = keys ? weighted(rc, [[() => between(rc, 0.96, 1.52), 70], [() => between(rc, 0.52, 0.96), 30]])   // 55-87 deg, or 30-55
       : weighted(rc, [[() => between(rc, 1.3, 1.52), 30], [() => between(rc, 1.05, 1.3), 18], [() => between(rc, 0.55, 1.05), 28], [() => between(rc, 0.28, 0.55), 14], [() => between(rc, 0.1, 0.28), 10]]);
+    if (finder && rx() < 0.15) elevation = between(rx, 0.35, 0.52);   // 20-30 deg: rows hide each other's fronts
     const azimuth = rc() < (elevation < 0.28 ? 0.5 : 0.85) ? between(rc, -0.6, 0.6) : between(rc, -Math.PI, Math.PI);
     const roll = between(rc, -1, 1) * (rc() < 0.5 ? 0.03 : 0.12);   // a phone held not quite level
     // How much of the frame the board takes: a whole photo by its larger side; a crop by its height, then its width.
     // (Photos for reading keys keep the whole board in the photo.)
-    const fill = cropped ? between(rc, 0.55, 0.97) : weighted(rc, [[() => between(rc, 0.85, 1.0), 35], [() => between(rc, 0.65, 0.85), 40], [() => between(rc, 0.45, 0.65), 17], [() => between(rc, 1.0, 1.1), keys ? 0 : 8]]);
+    let fill = cropped ? between(rc, 0.55, 0.97) : weighted(rc, [[() => between(rc, 0.85, 1.0), 35], [() => between(rc, 0.65, 0.85), 40], [() => between(rc, 0.45, 0.65), 17], [() => between(rc, 1.0, 1.1), keys ? 0 : 8]]);
+    if (finder && !cropped) fill = between(rx, 0.45, 0.9);
     const fillWidth = Math.min(keys ? 0.95 : 1.03, Math.max(0.75, 0.92 + gauss(rc) * 0.05));
     const camera = new THREE.PerspectiveCamera(fov, aspect, 0.02, 20);
     const target = new THREE.Vector3(0, extent.y * 0.4, 0);
@@ -356,7 +383,7 @@ export async function createScenes(canvas, scenery) {
     keyboard.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); for (const m of [o.material].flat()) { m.map?.dispose(); m.dispose(); } } });
     return { jpg, png, meta: { look: "v2", area: area / (size * size), corners,
       camera: { fov: round(fov, 2), elevationDeg: round(elevation * 180 / Math.PI, 1), azimuthDeg: round(azimuth * 180 / Math.PI, 1), yawDeg: round(yaw * 180 / Math.PI, 1), aspect: round(aspect), fill: round(fill), cropped },
-      ground, cable: !!cable, things: count, quality: round(fx.quality, 2), surface,
+      ground, cable: !!cable, things: things.length, quality: round(fx.quality, 2), surface,
       ...(keys ? { purpose: "keys", keys: keyTops, frame: [shot.frame.ox, shot.frame.oy, W, H],
         matrices: { model: keyboard.matrixWorld.elements.map((v) => round(v, 6)), view: camera.matrixWorldInverse.elements.map((v) => round(v, 6)),
           projection: camera.projectionMatrix.elements.map((v) => round(v, 6)), k: [round(fx.k1, 5), round(fx.k2, 5)] } } : {}),

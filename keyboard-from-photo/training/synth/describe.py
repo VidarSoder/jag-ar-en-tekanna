@@ -22,7 +22,9 @@ stickers, caps from other sets, artisans), all in the description and in the key
 5 % of the unnamed boards are Apple's (the Magic Keyboard and the MacBooks' layouts, catalog:apple-*), in Apple's
 look: chiclet caps on scissors, aluminium, black caps on every MacBook, drawn from their own random stream so
 every other draw of a seed stays as it was. From seed 380000, 8 % are the classic 101/102-key full-size boards (no
-Windows keys), the same way.
+Windows keys), the same way. From seed 600000 a share carries a cap theme over many keys (custom prints, icons,
+blank, rainbow, artisans, stickers, heavy wear) and odd cap shapes (stepped Caps, split space bars, knobs), for the
+key finder (finder_variety.py, its own stream).
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --count 2000 [--start 0] [--jobs 8] [--variety keys] [--out <folder>] [--catalog-share 0.3]
 
@@ -52,6 +54,7 @@ sys.path.insert(0, str(HERE.parent / "reader"))
 import catalog_layouts  # noqa: E402
 from builder import Builder  # noqa: E402
 from legend_layouts import legend_layouts  # noqa: E402
+from finder_variety import FIRST_SEED as FINDER_FROM, finder_variety  # noqa: E402
 from personalise import personalise  # noqa: E402
 from vocab import COLOURS, LOOKS, MECHANISM, VOCAB, model_name, size_of, standard_of  # noqa: E402
 
@@ -321,6 +324,8 @@ def describe(seed, variety="photo", before=False):
                                        PRODUCTS[ref]["pitchMm"] if product else 19.05)
         if decals:
             case["decals"] = decals
+        # and, from its first seed, cap themes and odd shapes for the key finder (finder_variety.py: its own stream)
+        personal += finder_variety(seed, kb, keys, {e.get("iso") or e.get("id") for e in used + personal})
     kb["keys"] = accents + used + legend_layouts(seed, keys)[1] + personal   # how its legends are printed (legend_layouts.py)
     if not kb["keys"]:                                       # the layout as it is
         del kb["keys"], kb["keysMode"]
@@ -496,7 +501,8 @@ def make(seed, variety="photo", out_dir=OUT):
         return f"{seed}: {type(err).__name__}: {err}"
     (out_dir / "glb" / f"{seed}.glb").write_bytes(data)
     out.write_text(json.dumps({"seed": seed, "keyboard": kb, "labels": labels, "cornersGl": to_gl(np.array(corners, float)).round(5).tolist(),
-                               "sizeMm": [round(W, 1), round(D, 1)], **({"variety": variety, "keys": keys} if keys else {})}, ensure_ascii=False))
+                               "sizeMm": [round(W, 1), round(D, 1)], **({"variety": variety, "keys": keys} if keys else {}),
+                               **({"finder": True} if keys and seed >= FINDER_FROM else {})}, ensure_ascii=False))   # scene.js: the finder's photos
     return None
 
 
