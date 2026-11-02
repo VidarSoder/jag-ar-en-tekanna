@@ -1,0 +1,40 @@
+{
+  "id": "das-keyboard-6-pro-digitaltrends",
+  "corners": [
+    [
+      0.0443,
+      0.3368
+    ],
+    [
+      0.9385,
+      0.2965
+    ],
+    [
+      0.9802,
+      0.6618
+    ],
+    [
+      0.0104,
+      0.6778
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#3c3f42",
+      "alphaCap": "#1c1d20",
+      "alphaLegend": "#e0e4e6",
+      "modifierCap": "#1c1d20",
+      "accentCap": null
+    }
+  },
+  "notes": "Das Keyboard 6 Professional, black, full size, US ANSI (104 keys: @ on 2, \\ above a one-row Enter, long left Shift; standard 1.25 u bottom row with the Das chevron on both Win keys and a Menu key), the sleep button, three indicator lights, a three-part backlight/play-pause/next bar and the large volume knob on the case's stepped back-right section; nearly from above and a little from the front, on a light wooden floor, its white backlight on. Corners: the top face where its straight edges meet (rounded corners); the back-right corner is the stepped section's, hidden under the knob and taken where the back and right edges meet; the back-left corner is on the main back edge, so the back edge between them is not straight (the step behind Pause). Front corners on the top edge of the front face (the face shows about 14 px below it). Profile oem and build mx-plate-pcb as they look (sculpted rows on Cherry MX switches, per boards.json). Exposure framed: an aluminium frame round the key area with the caps sunk in its well, not floating. Colours as albedo: the dark grey anodised top and black ABS caps (the caps' tops catch a grey sheen); the laser-etched shine-through legends are lit pale cyan-white by the backlight, read as their unlit pale white. The cable at the back is not part of the mask.",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude)"
+}

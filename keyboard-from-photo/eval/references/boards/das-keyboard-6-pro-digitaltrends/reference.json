@@ -1,0 +1,1897 @@
+{
+ "keyboard": {
+  "schema": "keyboard/1",
+  "id": "das-keyboard-6-pro-digitaltrends",
+  "name": "Das Keyboard 6 Professional, black, US",
+  "form": {
+   "size": "100",
+   "arrangement": "row-stagger",
+   "split": "unibody",
+   "height": "standard",
+   "keyCount": 104
+  },
+  "layout": {
+   "standard": "ansi",
+   "ref": "qmk:fullsize_ansi",
+   "enter": "ansi",
+   "leftShift": "ansi",
+   "rightShift": "2.75u",
+   "backspace": "2u",
+   "bottomRow": "6.25u",
+   "functionRow": "gapped",
+   "arrows": "inverted-t",
+   "navCluster": "full",
+   "numpad": "integrated"
+  },
+  "keys": [
+   {
+    "x": 0.02,
+    "y": -0.02,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "ESC",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 2.02,
+    "y": -0.02,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F1",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 3.02,
+    "y": -0.02,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F2",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 4.02,
+    "y": -0.02,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F3",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 5.02,
+    "y": -0.02,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F4",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 6.52,
+    "y": -0.02,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F5",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 7.52,
+    "y": -0.02,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F6",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 8.52,
+    "y": -0.02,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F7",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 9.52,
+    "y": -0.02,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F8",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 11.02,
+    "y": -0.02,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F9",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 12.02,
+    "y": -0.02,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F10",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 13.02,
+    "y": -0.02,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F11",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 14.02,
+    "y": -0.02,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "F12",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 0.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "`",
+     "shift": "~",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 1.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "1",
+     "shift": "!",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 2.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "2",
+     "shift": "@",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 3.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "3",
+     "shift": "#",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 4.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "4",
+     "shift": "$",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 5.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "5",
+     "shift": "%",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 6.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "6",
+     "shift": "^",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 7.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "7",
+     "shift": "&",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 8.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "8",
+     "shift": "*",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 9.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "9",
+     "shift": "(",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 10.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "0",
+     "shift": ")",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 11.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "-",
+     "shift": "_",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 12.0,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "=",
+     "shift": "+",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 13.0,
+    "y": 1.25,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "←"
+    },
+    "body": "main"
+   },
+   {
+    "x": 0.0,
+    "y": 2.25,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "↹"
+    },
+    "body": "main"
+   },
+   {
+    "x": 1.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Q"
+    },
+    "body": "main"
+   },
+   {
+    "x": 2.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "W"
+    },
+    "body": "main"
+   },
+   {
+    "x": 3.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "E"
+    },
+    "body": "main"
+   },
+   {
+    "x": 4.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "R"
+    },
+    "body": "main"
+   },
+   {
+    "x": 5.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "T"
+    },
+    "body": "main"
+   },
+   {
+    "x": 6.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "Y"
+    },
+    "body": "main"
+   },
+   {
+    "x": 7.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "U"
+    },
+    "body": "main"
+   },
+   {
+    "x": 8.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "I"
+    },
+    "body": "main"
+   },
+   {
+    "x": 9.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "O"
+    },
+    "body": "main"
+   },
+   {
+    "x": 10.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "P"
+    },
+    "body": "main"
+   },
+   {
+    "x": 11.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "[",
+     "shift": "{",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 12.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "]",
+     "shift": "}",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 13.5,
+    "y": 2.25,
+    "w": 1.5,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "\\",
+     "shift": "|",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 0.0,
+    "y": 3.25,
+    "w": 1.75,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "⇪"
+    },
+    "body": "main"
+   },
+   {
+    "x": 1.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "A"
+    },
+    "body": "main"
+   },
+   {
+    "x": 2.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "S"
+    },
+    "body": "main"
+   },
+   {
+    "x": 3.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "D"
+    },
+    "body": "main"
+   },
+   {
+    "x": 4.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "F"
+    },
+    "body": "main"
+   },
+   {
+    "x": 5.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "G"
+    },
+    "body": "main"
+   },
+   {
+    "x": 6.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "H"
+    },
+    "body": "main"
+   },
+   {
+    "x": 7.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "J"
+    },
+    "body": "main"
+   },
+   {
+    "x": 8.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "K"
+    },
+    "body": "main"
+   },
+   {
+    "x": 9.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "L"
+    },
+    "body": "main"
+   },
+   {
+    "x": 10.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": ";",
+     "shift": ":",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 11.75,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "'",
+     "shift": "\"",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 12.75,
+    "y": 3.25,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "↵"
+    },
+    "body": "main"
+   },
+   {
+    "x": 0.0,
+    "y": 4.25,
+    "w": 2.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "⇧"
+    },
+    "body": "main"
+   },
+   {
+    "x": 2.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "Z"
+    },
+    "body": "main"
+   },
+   {
+    "x": 3.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "X"
+    },
+    "body": "main"
+   },
+   {
+    "x": 4.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "C"
+    },
+    "body": "main"
+   },
+   {
+    "x": 5.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "V"
+    },
+    "body": "main"
+   },
+   {
+    "x": 6.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "B"
+    },
+    "body": "main",
+    "colour": {
+     "cap": "#252726"
+    }
+   },
+   {
+    "x": 7.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "N"
+    },
+    "body": "main"
+   },
+   {
+    "x": 8.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "M"
+    },
+    "body": "main",
+    "colour": {
+     "cap": "#252726"
+    }
+   },
+   {
+    "x": 9.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ",",
+     "shift": "<",
+     "layout": "stack"
+    },
+    "body": "main",
+    "colour": {
+     "cap": "#252726"
+    }
+   },
+   {
+    "x": 10.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "shift": ">",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 11.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "/",
+     "shift": "?",
+     "layout": "stack"
+    },
+    "body": "main"
+   },
+   {
+    "x": 12.25,
+    "y": 4.25,
+    "w": 2.75,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "⇧"
+    },
+    "body": "main"
+   },
+   {
+    "x": 0.0,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "CTRL",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 1.25,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "❯"
+    },
+    "body": "main"
+   },
+   {
+    "x": 2.5,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "ALT",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 3.75,
+    "y": 5.25,
+    "w": 6.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "▬"
+    },
+    "body": "main"
+   },
+   {
+    "x": 10.0,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "ALT",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 11.25,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "❯"
+    },
+    "body": "main"
+   },
+   {
+    "x": 12.5,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "▤"
+    },
+    "body": "main"
+   },
+   {
+    "x": 13.75,
+    "y": 5.25,
+    "w": 1.25,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "CTRL",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 15.25,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "PRT SC",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 16.25,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "SCR LK",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 17.25,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R5",
+    "legend": {
+     "main": "PAUSE",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 15.25,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "INS",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 16.25,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "HOME",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 17.25,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "PG ▲",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 15.25,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "DEL",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 16.25,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "END",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 17.25,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "PG ▼",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 16.25,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "▲"
+    },
+    "body": "main"
+   },
+   {
+    "x": 15.25,
+    "y": 5.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "◀"
+    },
+    "body": "main"
+   },
+   {
+    "x": 16.25,
+    "y": 5.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "▼"
+    },
+    "body": "main"
+   },
+   {
+    "x": 17.25,
+    "y": 5.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "▶"
+    },
+    "body": "main"
+   },
+   {
+    "x": 18.5,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "NUM",
+     "layout": "small"
+    },
+    "body": "main"
+   },
+   {
+    "x": 19.5,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "/"
+    },
+    "body": "main"
+   },
+   {
+    "x": 20.5,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "*"
+    },
+    "body": "main"
+   },
+   {
+    "x": 21.5,
+    "y": 1.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R1",
+    "legend": {
+     "main": "–"
+    },
+    "body": "main"
+   },
+   {
+    "x": 18.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "7",
+     "extra": [
+      "HOME"
+     ],
+     "layout": "numpad"
+    },
+    "body": "main"
+   },
+   {
+    "x": 19.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "8",
+     "extra": [
+      "▲"
+     ],
+     "layout": "numpad"
+    },
+    "body": "main"
+   },
+   {
+    "x": 20.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "9",
+     "extra": [
+      "PG UP"
+     ],
+     "layout": "numpad"
+    },
+    "body": "main"
+   },
+   {
+    "x": 21.5,
+    "y": 2.25,
+    "w": 1.0,
+    "h": 2.0,
+    "profileRow": "R2",
+    "legend": {
+     "main": "+"
+    },
+    "body": "main"
+   },
+   {
+    "x": 18.5,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "4",
+     "extra": [
+      "◀"
+     ],
+     "layout": "numpad"
+    },
+    "body": "main"
+   },
+   {
+    "x": 19.5,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "5",
+     "layout": "numpad"
+    },
+    "body": "main"
+   },
+   {
+    "x": 20.5,
+    "y": 3.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R3",
+    "legend": {
+     "main": "6",
+     "extra": [
+      "▶"
+     ],
+     "layout": "numpad"
+    },
+    "body": "main"
+   },
+   {
+    "x": 18.5,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "1",
+     "extra": [
+      "END"
+     ],
+     "layout": "numpad"
+    },
+    "body": "main"
+   },
+   {
+    "x": 19.5,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "2",
+     "extra": [
+      "▼"
+     ],
+     "layout": "numpad"
+    },
+    "body": "main"
+   },
+   {
+    "x": 20.5,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "3",
+     "extra": [
+      "PG DN"
+     ],
+     "layout": "numpad"
+    },
+    "body": "main"
+   },
+   {
+    "x": 21.5,
+    "y": 4.25,
+    "w": 1.0,
+    "h": 2.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "↵"
+    },
+    "body": "main"
+   },
+   {
+    "x": 18.5,
+    "y": 5.25,
+    "w": 2.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": "0",
+     "extra": [
+      "INS"
+     ],
+     "layout": "numpad"
+    },
+    "body": "main"
+   },
+   {
+    "x": 20.5,
+    "y": 5.25,
+    "w": 1.0,
+    "h": 1.0,
+    "profileRow": "R4",
+    "legend": {
+     "main": ".",
+     "extra": [
+      "DEL"
+     ],
+     "layout": "numpad"
+    },
+    "body": "main"
+   }
+  ],
+  "keycaps": {
+   "profile": "oem",
+   "sculpt": "sculpted",
+   "dish": "cylindrical",
+   "material": "abs",
+   "legends": {
+    "language": "en-US",
+    "os": "windows",
+    "method": "laser",
+    "placement": "mixed"
+   },
+   "colourway": {
+    "alpha": {
+     "cap": "#1c1d20",
+     "legend": "#c4e6f4"
+    }
+   }
+  },
+  "internals": {
+   "mechanism": "cherry-mx",
+   "resolution": {
+    "step": "catalogue",
+    "build": "mx-plate-pcb",
+    "note": "catalog/boards.json das-keyboard (variant Das Keyboard 6 Professional): Cherry MX2A Brown or Cherry MX Blue switches (which one is not visible): MX switches on a plate over a PCB."
+   },
+   "plate": {
+    "colour": "#232527"
+   }
+  },
+  "features": {
+   "controls": [
+    {
+     "kind": "knob",
+     "x": 22.12,
+     "y": 0.49,
+     "diameterMm": 28.0,
+     "label": "oversized aluminium volume knob (press to mute) at the back right corner, overhanging the case's right edge",
+     "colour": "#2a2c2f"
+    },
+    {
+     "kind": "button",
+     "x": 18.76,
+     "y": 0.04,
+     "w": 0.39,
+     "h": 0.39,
+     "label": "sleep button (moon icon)",
+     "colour": "#2a2c2f"
+    },
+    {
+     "kind": "button",
+     "x": 19.03,
+     "y": 0.8,
+     "w": 0.77,
+     "h": 0.4,
+     "label": "backlight brightness button (left part of a three-part bar)",
+     "colour": "#2a2c2f"
+    },
+    {
+     "kind": "button",
+     "x": 19.83,
+     "y": 0.82,
+     "w": 0.77,
+     "h": 0.4,
+     "label": "media: play/pause (middle of the bar)",
+     "colour": "#2a2c2f"
+    },
+    {
+     "kind": "button",
+     "x": 20.64,
+     "y": 0.84,
+     "w": 0.77,
+     "h": 0.4,
+     "label": "media: next track (right part of the bar)",
+     "colour": "#2a2c2f"
+    }
+   ],
+   "lighting": {
+    "type": "single-colour",
+    "litInPhoto": true,
+    "extras": [
+     "indicators"
+    ]
+   }
+  },
+  "case": {
+   "material": "aluminium",
+   "finish": "anodised",
+   "keyExposure": "recessed",
+   "outline": "polygon",
+   "sideProfile": "wedge",
+   "cornerRadiusMm": 4.0,
+   "colour": "#3c3f42",
+   "bezelMm": {
+    "left": 0.0,
+    "top": 0.0,
+    "right": 0.0,
+    "bottom": 0.0
+   },
+   "keySinkMm": 2.0,
+   "heightMm": {
+    "front": 10.0,
+    "back": 20.0
+   },
+   "footprintMm": {
+    "width": 446.0,
+    "depth": 144.5
+   }
+  },
+  "provenanceDefault": {
+   "source": "measured",
+   "by": "claude",
+   "ref": "eval/gold/private/photos/das-keyboard-6-pro-digitaltrends.jpg",
+   "note": "Key positions and sizes fitted to the photo (measuring/keys.py) from a layout read off it by eye; colours sampled from the photo."
+  },
+  "provenance": {
+   "/keycaps/profile": {
+    "source": "seen",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Sculpted rows of OEM-like height as they look from above; not sourced (boards.json gives no profile for the 6 Pro)."
+   },
+   "/keycaps/material": {
+    "source": "spec",
+    "confidence": 0.8,
+    "by": "claude",
+    "ref": "catalog/boards.json das-keyboard",
+    "note": "ABS caps with laser-etched, backlit (shine-through) legends: boards.json, variant Das Keyboard 6 Professional."
+   },
+   "/keycaps/legends/language": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "US punctuation (@ on 2, \" on ', | on \\ above a one-row Enter), English names (CTRL, ALT, PRT SC, PG UP)."
+   },
+   "/keycaps/colourway": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/colour": {
+    "source": "seen",
+    "by": "claude",
+    "note": "Read by eye against the photo (layout.json describe.colours): the photo's pixels mix in highlights and the room's light, which pull dark plastic lighter, light plastic darker and saturated colours greyer."
+   },
+   "/case/outline": {
+    "source": "measured",
+    "confidence": 0.7,
+    "by": "claude",
+    "note": "The top face's outline read by eye on zoom crops (layout.json bodies.main.outlinePx): straight back, front and sides, the back stepping about 9 mm further back from behind Pause to the right edge in an S-shaped ramp; the back-right corner is hidden under the knob and taken where the back and right edges meet. Drawn as a polygon: the case's 4 mm rounded corners are not drawn."
+   },
+   "/case/footprintMm": {
+    "source": "measured",
+    "confidence": 0.7,
+    "by": "claude",
+    "ref": "catalog/boards.json das-keyboard",
+    "note": "From the outline through the fitted camera: 446.0 mm wide, 135.5 mm deep at the main case and 144.5 mm at the stepped back-right section. boards.json, variant Das Keyboard 6 Professional, gives 444.5 x 134.9 mm (17.5 x 5.31 in): width within 0.3 %, and the main case's depth within 0.5 %, so the sourced depth is taken to leave out the stepped section (not stated on the page). The outline's size did not change between the heights tried (16/21 and 10/20 mm); it was not scaled to the sourced size."
+   },
+   "/case/heightMm": {
+    "source": "measured",
+    "confidence": 0.5,
+    "by": "claude",
+    "ref": "catalog/boards.json das-keyboard",
+    "note": "Back 20 mm: boards.json gives 29.7 mm high (35.0 mm with feet), not said whether with caps; a review's photo of the back (pcgamer.com, the two USB-C ports as a scale) shows the back face about 18-20 mm tall with the caps about 10 mm above it, so the 29.7 mm is taken as the overall height with caps. Front 10 mm: the front face shows 14 px below the top's front edge along its whole length, which the fitted camera gives for a 9-10 mm wall. The switch stack under the front row is tight at 10 mm; the base may be undercut, which the photo cannot show."
+   },
+   "/case/keySinkMm": {
+    "source": "assumed",
+    "confidence": 0.4,
+    "by": "claude",
+    "note": "The caps' skirts sit in the aluminium frame's well with the frame about level with their lower edge: 2 mm sunk, by eye."
+   },
+   "/features": {
+    "source": "measured",
+    "confidence": 0.6,
+    "by": "claude",
+    "note": "Centres read on zoom crops of the photo (photo px) and put into u through keys.py's fit (the key tops' plane; the controls stand on the case top a little lower, a small error this near vertical). The knob's top reads 1.6 u (30 mm) across from above and about 25 mm on a review's photo of the back (pcgamer.com), so 28 mm is taken; its height is the builder's default. The sleep button 0.39 u round; the three-part button bar drawn as three 0.77 x 0.4 u round-ended buttons. The three indicator lights (Num, Caps, Scroll) and the wordmark are left out."
+   },
+   "/layout": {
+    "source": "seen",
+    "confidence": 0.9,
+    "by": "claude",
+    "note": "Read key by key off the photo: 104 keys, a standard US ANSI full size. Placed by keys.py's seam search from the outline's corners (perspective on); the nav, arrows and numpad blocks held at the standard 15.25 and 18.5 u."
+   },
+   "/internals": {
+    "source": "spec",
+    "confidence": 0.6,
+    "by": "claude",
+    "ref": "catalog/boards.json das-keyboard",
+    "note": "Cherry MX2A Brown or Cherry MX Blue (boards.json, variant 6 Professional); which one is not visible."
+   },
+   "/case/bezelMm": {
+    "source": "inferred",
+    "by": "claude",
+    "note": "Not used: each body's case is its own outline (bodies[].shell.outlineMm)."
+   },
+   "/bodies": {
+    "source": "measured",
+    "by": "claude",
+    "note": "Each body's keys fitted on their own (measuring/keys.py); placements from a rigid fit of each body's layout onto its keys on the key plane (the reference body, main, where the layout draws it; rms {'main': 0.0} mm). Outlines: corners read by eye on the case's top face, put on it through the fitted camera."
+   }
+  },
+  "notes": "Read off the photo by Claude, 2026-11-02: a Das Keyboard 6 Professional, black, US ANSI, full size, seen nearly from above and a little from the front (the fitted camera about 27 degrees off vertical) on a light wooden floor, its white backlight on (the legends read pale cyan-white, blue light between the caps). 104 keys counted: Esc and three groups of four F-keys (1, 0.5 and 0.5 u gaps), the F-row 0.25 u above the number row; ANSI main block (2 u Backspace with an arrow, 1.5 u Tab and \\, 1.75 u Caps Lock, 2.25 u Enter and left Shift, 2.75 u right Shift); bottom row Ctrl, Win (the Das chevron), Alt at 1.25 u, a 6.25 u space bar, Alt, Win, Menu, Ctrl at 1.25 u; PrtSc/ScrLk/Pause and the nav block 0.25 u right of the main block, inverted-T arrows; the numpad 0.25 u right of the nav block (2-row + and Enter, 2 u 0). Fitted by the seam search with the outline's corners read by eye; the nav, arrow and numpad blocks held at their standard places (15.25 and 18.5 u: the seam search put them 0.1 to 0.2 u apart from each other, which a standard 104-key board does not do). The case's outline steps back behind the numpad (a raised-looking corner that holds the sleep button, three indicator lights, a three-part button bar and the volume knob): read as one body `main` with its top face's outline in photo px (outlinePx), the back-right corner extrapolated under the knob. The knob and the buttons are features (centres read on zoom crops, put into u through keys.py's fit); the indicator lights and the Das Keyboard wordmark on the back edge are left out (a private photo: no decals). Das prints the unshifted sign above the shifted one on the number row and punctuation; the builder's stack style draws shift above, so those keys show the two signs swapped (the legend data is right).",
+  "bodies": [
+   {
+    "id": "main",
+    "role": "main",
+    "shell": {
+     "outline": "polygon",
+     "outlineMm": [
+      [
+       -9.38,
+       -8.64
+      ],
+      [
+       329.05,
+       -7.27
+      ],
+      [
+       334.3,
+       -8.95
+      ],
+      [
+       339.69,
+       -12.43
+      ],
+      [
+       345.11,
+       -15.92
+      ],
+      [
+       349.88,
+       -17.63
+      ],
+      [
+       436.64,
+       -16.64
+      ],
+      [
+       434.96,
+       126.83
+      ],
+      [
+       -4.94,
+       126.89
+      ]
+     ],
+     "footprintMm": {
+      "width": 446.0,
+      "depth": 144.5
+     }
+    }
+   }
+  ]
+ },
+ "pitchMm": 19.05,
+ "case": {
+  "extentU": [
+   -0.4923884514435696,
+   -0.9254593175853018,
+   22.92073490813648,
+   6.660892388451443
+  ],
+  "frontHeightMm": 10.0,
+  "backHeightMm": 20.0,
+  "cornerRadiusMm": 4.0,
+  "keySinkMm": 2.0
+ },
+ "legendColour": "#c4e6f4",
+ "legendDrawing": {
+  "0": {
+   "style": "small"
+  },
+  "1": {
+   "style": "small"
+  },
+  "2": {
+   "style": "small"
+  },
+  "3": {
+   "style": "small"
+  },
+  "4": {
+   "style": "small"
+  },
+  "5": {
+   "style": "small"
+  },
+  "6": {
+   "style": "small"
+  },
+  "7": {
+   "style": "small"
+  },
+  "8": {
+   "style": "small"
+  },
+  "9": {
+   "style": "small"
+  },
+  "10": {
+   "style": "small"
+  },
+  "11": {
+   "style": "small"
+  },
+  "12": {
+   "style": "small"
+  },
+  "13": {
+   "style": "stack"
+  },
+  "14": {
+   "style": "stack"
+  },
+  "15": {
+   "style": "stack"
+  },
+  "16": {
+   "style": "stack"
+  },
+  "17": {
+   "style": "stack"
+  },
+  "18": {
+   "style": "stack"
+  },
+  "19": {
+   "style": "stack"
+  },
+  "20": {
+   "style": "stack"
+  },
+  "21": {
+   "style": "stack"
+  },
+  "22": {
+   "style": "stack"
+  },
+  "23": {
+   "style": "stack"
+  },
+  "24": {
+   "style": "stack"
+  },
+  "25": {
+   "style": "stack"
+  },
+  "26": {
+   "style": "center"
+  },
+  "27": {
+   "style": "center"
+  },
+  "28": {
+   "style": "center"
+  },
+  "29": {
+   "style": "center"
+  },
+  "30": {
+   "style": "center"
+  },
+  "31": {
+   "style": "center"
+  },
+  "32": {
+   "style": "center"
+  },
+  "33": {
+   "style": "center"
+  },
+  "34": {
+   "style": "center"
+  },
+  "35": {
+   "style": "center"
+  },
+  "36": {
+   "style": "center"
+  },
+  "37": {
+   "style": "center"
+  },
+  "38": {
+   "style": "stack"
+  },
+  "39": {
+   "style": "stack"
+  },
+  "40": {
+   "style": "stack"
+  },
+  "41": {
+   "style": "center"
+  },
+  "42": {
+   "style": "center"
+  },
+  "43": {
+   "style": "center"
+  },
+  "44": {
+   "style": "center"
+  },
+  "45": {
+   "style": "center"
+  },
+  "46": {
+   "style": "center"
+  },
+  "47": {
+   "style": "center"
+  },
+  "48": {
+   "style": "center"
+  },
+  "49": {
+   "style": "center"
+  },
+  "50": {
+   "style": "center"
+  },
+  "51": {
+   "style": "stack"
+  },
+  "52": {
+   "style": "stack"
+  },
+  "53": {
+   "style": "center"
+  },
+  "54": {
+   "style": "center"
+  },
+  "55": {
+   "style": "center"
+  },
+  "56": {
+   "style": "center"
+  },
+  "57": {
+   "style": "center"
+  },
+  "58": {
+   "style": "center"
+  },
+  "59": {
+   "style": "center"
+  },
+  "60": {
+   "style": "center"
+  },
+  "61": {
+   "style": "center"
+  },
+  "62": {
+   "style": "stack"
+  },
+  "63": {
+   "style": "stack"
+  },
+  "64": {
+   "style": "stack"
+  },
+  "65": {
+   "style": "center"
+  },
+  "66": {
+   "style": "small"
+  },
+  "67": {
+   "style": "center"
+  },
+  "68": {
+   "style": "small"
+  },
+  "69": {
+   "style": "center"
+  },
+  "70": {
+   "style": "small"
+  },
+  "71": {
+   "style": "center"
+  },
+  "72": {
+   "style": "center"
+  },
+  "73": {
+   "style": "small"
+  },
+  "74": {
+   "style": "small"
+  },
+  "75": {
+   "style": "small"
+  },
+  "76": {
+   "style": "small"
+  },
+  "77": {
+   "style": "small"
+  },
+  "78": {
+   "style": "small"
+  },
+  "79": {
+   "style": "small"
+  },
+  "80": {
+   "style": "small"
+  },
+  "81": {
+   "style": "small"
+  },
+  "82": {
+   "style": "small"
+  },
+  "83": {
+   "style": "center"
+  },
+  "84": {
+   "style": "center"
+  },
+  "85": {
+   "style": "center"
+  },
+  "86": {
+   "style": "center"
+  },
+  "87": {
+   "style": "small"
+  },
+  "88": {
+   "style": "center"
+  },
+  "89": {
+   "style": "center"
+  },
+  "90": {
+   "style": "center"
+  },
+  "91": {
+   "style": "numpad"
+  },
+  "92": {
+   "style": "numpad"
+  },
+  "93": {
+   "style": "numpad"
+  },
+  "94": {
+   "style": "center"
+  },
+  "95": {
+   "style": "numpad"
+  },
+  "96": {
+   "style": "numpad"
+  },
+  "97": {
+   "style": "numpad"
+  },
+  "98": {
+   "style": "numpad"
+  },
+  "99": {
+   "style": "numpad"
+  },
+  "100": {
+   "style": "numpad"
+  },
+  "101": {
+   "style": "center"
+  },
+  "102": {
+   "style": "numpad"
+  },
+  "103": {
+   "style": "numpad"
+  }
+ },
+ "keysFrom": "keys",
+ "cameraTiltDeg": 29.5,
+ "camera": {
+  "focalPx": 2565.47,
+  "rotvec": [
+   -0.513584,
+   0.034197,
+   -0.006859
+  ],
+  "translationMm": [
+   -228.493,
+   66.001,
+   621.453
+  ],
+  "k1": 0.00019,
+  "imagePx": [
+   1920,
+   1440
+  ],
+  "positionMm": [
+   248.6,
+   -247.4,
+   565.5
+  ]
+ }
+}
