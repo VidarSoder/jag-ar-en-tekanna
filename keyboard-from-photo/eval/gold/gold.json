@@ -6733,6 +6733,26 @@
     "convex-hull"
    ],
    "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask fixed (convex-hull: fills the teacher's bite out of the front edge under the left of the space bar, where the black case meets a dark patch of the mat) and checked by eye on zoom crops of every edge and corner (claude)."
+  },
+  {
+   "id": "mode-sonnet-tomshardware",
+   "photo": "private/photos/mode-sonnet-tomshardware.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [
+    "75",
+    "ansi"
+   ],
+   "covers": "Mode Envoy/Sonnet/Eighty",
+   "title_sv": "Mode Sonnet",
+   "source": "https://www.tomshardware.com/peripherals/mechanical-keyboards/mode-sonnet-custom-mechanical-keyboard-review-refined-elegance",
+   "image": "https://cdn.mos.cms.futurecdn.net/E4K8wLK37BbT8uhLNbcYwR.jpg",
+   "fetched": "2026-11-02",
+   "private": "No open licence (tomshardware.com): scored here only, never committed, shown or trained on (README.md, Private photos).",
+   "fixes": [
+    "keep-box:0,0.1555,1,1"
+   ],
+   "review": "2026-11-01: photo chosen and checked by eye (claude); mask not yet checked. 2026-11-02: mask fixed (keep-box cuts the cable plug that stands above the back edge at the top centre; the case top edge is at y 128-132 px) and checked by eye on zoom crops of every edge and corner (claude)."
   }
  ]
 }

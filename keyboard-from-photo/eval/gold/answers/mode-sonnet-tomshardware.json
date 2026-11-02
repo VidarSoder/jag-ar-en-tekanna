@@ -1,0 +1,28 @@
+{
+  "id": "mode-sonnet-tomshardware",
+  "corners": [
+    [0.1982, 0.1563],
+    [0.8304, 0.1606],
+    [0.8277, 0.8219],
+    [0.2006, 0.8221]
+  ],
+  "reading": {
+    "ref": "catalog:mode-sonnet",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "75",
+    "profile": "cherry",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#26304a",
+      "alphaCap": "#dcdbd2",
+      "alphaLegend": "#4a4d55",
+      "modifierCap": "#9c9ea4",
+      "accentCap": null
+    }
+  },
+  "notes": "Mode Sonnet (Tom's Hardware's review unit: navy aluminium top case, copper accent bar along the back of the top face, Mode Anthracite caps), straight from above on a walnut desk; the braided cable's plug stands above the back edge at the top centre (cut from the mask). 75 % ANSI with US legends, 80 keys: the F-row 0.25 u above the number row in groups with half a unit of case between them (Esc; F1-F4 from 1.5 u; F5-F8 from 6 u; F9-F12 from 10.5 u; Print at 15 u); a 2 u Backspace, Tab 1.5, \\ 1.5, Caps Lock 1.75, a 2.25 u Return, Shift 2.25 and a 1.75 u right Shift; a Del, PgUp, PgDn, End column at 15 u with Up beside End at 14 u; a Tsangan-style bottom row (Control 1.5, Mode 1, Alt 1.5, a 7 u space bar, Control 1.5), half a unit of case, then the arrows. ref catalog:mode-sonnet is the nearest (the same case and key places, but its bottom row is the 1.25 u blocker one and its legends are the firmware's Del/Home where this board has Print/Del). Two-tone caps: cream-white alphas, digits, F1-F4, F9-F12 and space bar with dark grey legends; mid grey modifiers, `, Esc, F5-F8, the nav column and the arrows with light legends. Cherry profile from Mode's Anthracite set (Mode's page; the review names the set), legends at the upper left of the tops. Build mx-plate-pcb from the review (MX-style long-pole switches over a plate, PCB). Colours are the plastic's own: the photo has a cool cast (the cream caps read grey-blue, the navy case reads lighter).",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude); corners from lines fitted to the checked mask's four edges (straight top view: the outline is the top face)"
+}
