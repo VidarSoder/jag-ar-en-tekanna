@@ -18,7 +18,7 @@ PRO=vidarsoderquist@vidars-macbook-pro
 SSD=/Volumes/SSD/seetangent
 GPU=vidar@seekopp-gpu
 # where the sets' 1024 px copies are: machine and folder whose keys-* folders are sets (photos/, scenes.jsonl, boards/),
-# or machine and one set's folder (named keys-*). SOURCES in the environment overrides it, e.g. to leave out a machine
+# or machine and one set's folder (one with a scenes.jsonl). SOURCES in the environment overrides it, e.g. to leave out a machine
 # that is offline, or a set still being copied.
 SOURCES=${SOURCES:-"$PRO:$SSD/training-data/keys-1024 $PRO:$SSD/training-data/keys-night-1024 $GPU:seetangent-gpu/keys-night-1024"}
 HB=/tmp/kb-finder-heartbeat.log
@@ -73,10 +73,11 @@ if [ "$($SSH $H 'test -f /root/kb/ready && echo yes || echo no' 2>/dev/null)" = 
     rsync -a --files-from=/tmp/finder-real.txt -e 'ssh -p $PORT' . root@$IP:$R/training/data/real-finder/" || { log "upload of the real photos failed"; exit 3; }
   for src in $SOURCES; do
     m=${src%%:*}; folder=${src#*:}
-    case $(basename $folder) in
-      keys-*) sets=$(basename $folder); folder=$(dirname $folder) ;;
-      *) sets=$($SSH $m "cd $folder 2>/dev/null && ls -d keys-*") ;;
-    esac
+    if $SSH $m "test -f $folder/scenes.jsonl"; then  # a set itself (a folder of sets can be named keys-* too)
+      sets=$(basename $folder); folder=$(dirname $folder)
+    else
+      sets=$($SSH $m "cd $folder 2>/dev/null && ls -d keys-*")
+    fi
     for s in $sets; do
       ok=0; for t in 1 2 3; do
         $SSH $m "cd $folder && rsync -a --partial -e 'ssh -p $PORT -o StrictHostKeyChecking=accept-new' $s root@$IP:$R/training/data/" && { ok=1; break; }
