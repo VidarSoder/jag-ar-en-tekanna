@@ -2,48 +2,90 @@
  "run": "r5c-m11",
  "summary": {
   "maskIoU": {
-   "mean": 0.9025,
-   "n": 302
+   "mean": 0.9115,
+   "n": 288
   },
   "cornerErr": {
-   "mean": 0.0714,
-   "n": 302
+   "mean": 0.0664,
+   "n": 288
   },
   "colourErr": {
-   "mean": 0.1144,
-   "n": 302
+   "mean": 0.1139,
+   "n": 288
   },
   "ref": {
    "mean": 0.7607,
    "n": 163
   },
   "language": {
-   "mean": 0.6526,
-   "n": 213
+   "mean": 0.6618,
+   "n": 204
   },
   "standard": {
-   "mean": 0.7682,
-   "n": 302
+   "mean": 0.7882,
+   "n": 288
   },
   "size": {
-   "mean": 0.7285,
-   "n": 302
+   "mean": 0.7431,
+   "n": 288
   },
   "profile": {
-   "mean": 0.3652,
-   "n": 230
+   "mean": 0.3694,
+   "n": 222
   },
   "build": {
-   "mean": 0.5,
-   "n": 200
+   "mean": 0.5051,
+   "n": 196
   },
   "exposure": {
-   "mean": 0.6656,
-   "n": 302
+   "mean": 0.6597,
+   "n": 288
   },
   "split": {
-   "mean": 0.9768,
-   "n": 302
+   "mean": 0.9757,
+   "n": 288
+  }
+ },
+ "laptops": {
+  "maskIoU": {
+   "mean": 0.7177,
+   "n": 14
+  },
+  "cornerErr": {
+   "mean": 0.1735,
+   "n": 14
+  },
+  "colourErr": {
+   "mean": 0.1262,
+   "n": 14
+  },
+  "language": {
+   "mean": 0.4444,
+   "n": 9
+  },
+  "standard": {
+   "mean": 0.3571,
+   "n": 14
+  },
+  "size": {
+   "mean": 0.4286,
+   "n": 14
+  },
+  "profile": {
+   "mean": 0.25,
+   "n": 8
+  },
+  "build": {
+   "mean": 0.25,
+   "n": 4
+  },
+  "exposure": {
+   "mean": 0.7857,
+   "n": 14
+  },
+  "split": {
+   "mean": 1.0,
+   "n": 14
   }
  },
  "photos": [
@@ -114,7 +156,8 @@
     "split": true
    },
    "cornerErr": 0.0109,
-   "colourErr": 0.1344
+   "colourErr": 0.1344,
+   "laptop": false
   },
   {
    "id": "hhkb-first-gen",
@@ -184,7 +227,8 @@
     "split": true
    },
    "cornerErr": 0.0155,
-   "colourErr": 0.0386
+   "colourErr": 0.0386,
+   "laptop": false
   },
   {
    "id": "redragon-tkl-german-caps",
@@ -254,7 +298,8 @@
     "split": true
    },
    "cornerErr": 0.0037,
-   "colourErr": 0.0578
+   "colourErr": 0.0578,
+   "laptop": false
   },
   {
    "id": "compact-black-bedsheet",
@@ -324,7 +369,8 @@
     "split": true
    },
    "cornerErr": 0.0089,
-   "colourErr": 0.067
+   "colourErr": 0.067,
+   "laptop": false
   },
   {
    "id": "sun-type7",
@@ -394,7 +440,8 @@
     "split": true
    },
    "cornerErr": 0.0066,
-   "colourErr": 0.0369
+   "colourErr": 0.0369,
+   "laptop": false
   },
   {
    "id": "unicomp-spacesaver-104",
@@ -463,7 +510,8 @@
     "split": true
    },
    "cornerErr": 0.0275,
-   "colourErr": 0.0304
+   "colourErr": 0.0304,
+   "laptop": false
   },
   {
    "id": "albert-60",
@@ -530,7 +578,8 @@
     "split": true
    },
    "cornerErr": 0.0812,
-   "colourErr": 0.1023
+   "colourErr": 0.1023,
+   "laptop": false
   },
   {
    "id": "magic-keyboard-us",
@@ -599,7 +648,8 @@
     "split": true
    },
    "cornerErr": 0.0054,
-   "colourErr": 0.1297
+   "colourErr": 0.1297,
+   "laptop": false
   },
   {
    "id": "magic-keyboard-uk",
@@ -668,7 +718,8 @@
     "split": true
    },
    "cornerErr": 0.012,
-   "colourErr": 0.0627
+   "colourErr": 0.0627,
+   "laptop": false
   },
   {
    "id": "magic-keyboard-arabic",
@@ -736,7 +787,8 @@
     "split": true
    },
    "cornerErr": 0.0031,
-   "colourErr": 0.084
+   "colourErr": 0.084,
+   "laptop": false
   },
   {
    "id": "magic-keyboard-numpad-zhuyin",
@@ -804,7 +856,8 @@
     "split": true
    },
    "cornerErr": 0.0022,
-   "colourErr": 0.049
+   "colourErr": 0.049,
+   "laptop": false
   },
   {
    "id": "magic-keyboard-touch-id-swiss",
@@ -872,7 +925,8 @@
     "split": true
    },
    "cornerErr": 0.0165,
-   "colourErr": 0.1768
+   "colourErr": 0.1768,
+   "laptop": false
   },
   {
    "id": "magic-keyboard-touch-id-numpad-black",
@@ -940,7 +994,8 @@
     "split": true
    },
    "cornerErr": 0.0096,
-   "colourErr": 0.0418
+   "colourErr": 0.0418,
+   "laptop": false
   },
   {
    "id": "magic-keyboard-imac-green",
@@ -1008,7 +1063,8 @@
     "split": true
    },
    "cornerErr": 0.0051,
-   "colourErr": 0.0673
+   "colourErr": 0.0673,
+   "laptop": false
   },
   {
    "id": "apple-wireless-keyboard-2007",
@@ -1077,7 +1133,8 @@
     "split": true
    },
    "cornerErr": 0.0152,
-   "colourErr": 0.0663
+   "colourErr": 0.0663,
+   "laptop": false
   },
   {
    "id": "apple-wireless-keyboard-german",
@@ -1146,7 +1203,8 @@
     "split": true
    },
    "cornerErr": 0.0191,
-   "colourErr": 0.1284
+   "colourErr": 0.1284,
+   "laptop": false
   },
   {
    "id": "apple-wireless-keyboard-korean",
@@ -1214,7 +1272,8 @@
     "split": true
    },
    "cornerErr": 0.01,
-   "colourErr": 0.0467
+   "colourErr": 0.0467,
+   "laptop": false
   },
   {
    "id": "apple-wireless-keyboard-checked-cloth",
@@ -1283,7 +1342,8 @@
     "split": true
    },
    "cornerErr": 0.0117,
-   "colourErr": 0.1082
+   "colourErr": 0.1082,
+   "laptop": false
   },
   {
    "id": "apple-keyboard-aluminium-numpad",
@@ -1352,7 +1412,8 @@
     "split": true
    },
    "cornerErr": 0.0083,
-   "colourErr": 0.1425
+   "colourErr": 0.1425,
+   "laptop": false
   },
   {
    "id": "apple-pro-keyboard",
@@ -1420,7 +1481,8 @@
     "split": true
    },
    "cornerErr": 0.0075,
-   "colourErr": 0.0536
+   "colourErr": 0.0536,
+   "laptop": false
   },
   {
    "id": "apple-keyboard-a1048",
@@ -1488,7 +1550,8 @@
     "split": true
    },
    "cornerErr": 0.0207,
-   "colourErr": 0.2016
+   "colourErr": 0.2016,
+   "laptop": false
   },
   {
    "id": "apple-extended-keyboard",
@@ -1557,7 +1620,8 @@
     "split": true
    },
    "cornerErr": 0.0021,
-   "colourErr": 0.0255
+   "colourErr": 0.0255,
+   "laptop": false
   },
   {
    "id": "apple-extended-keyboard-ii",
@@ -1626,7 +1690,8 @@
     "split": true
    },
    "cornerErr": 0.0084,
-   "colourErr": 0.0673
+   "colourErr": 0.0673,
+   "laptop": false
   },
   {
    "id": "apple-keyboard-m0116",
@@ -1695,7 +1760,8 @@
     "split": true
    },
    "cornerErr": 0.0125,
-   "colourErr": 0.1046
+   "colourErr": 0.1046,
+   "laptop": false
   },
   {
    "id": "macintosh-plus-keyboard",
@@ -1762,7 +1828,8 @@
     "split": true
    },
    "cornerErr": 0.011,
-   "colourErr": 0.0624
+   "colourErr": 0.0624,
+   "laptop": false
   },
   {
    "id": "imac-g3-keyboard",
@@ -1829,7 +1896,8 @@
     "split": true
    },
    "cornerErr": 0.0787,
-   "colourErr": 0.215
+   "colourErr": 0.215,
+   "laptop": false
   },
   {
    "id": "imac-g3-keyboard-italian",
@@ -1896,7 +1964,8 @@
     "split": true
    },
    "cornerErr": 0.064,
-   "colourErr": 0.2186
+   "colourErr": 0.2186,
+   "laptop": false
   },
   {
    "id": "powerbook-180c",
@@ -1964,7 +2033,8 @@
     "split": true
    },
    "cornerErr": 0.1691,
-   "colourErr": 0.0529
+   "colourErr": 0.0529,
+   "laptop": true
   },
   {
    "id": "powerbook-g3-pismo",
@@ -2033,7 +2103,8 @@
     "split": true
    },
    "cornerErr": 0.2546,
-   "colourErr": 0.1281
+   "colourErr": 0.1281,
+   "laptop": false
   },
   {
    "id": "keychron-k2-top",
@@ -2103,7 +2174,8 @@
     "split": true
    },
    "cornerErr": 0.0035,
-   "colourErr": 0.108
+   "colourErr": 0.108,
+   "laptop": false
   },
   {
    "id": "keychron-k2-angled",
@@ -2173,7 +2245,8 @@
     "split": true
    },
    "cornerErr": 0.0151,
-   "colourErr": 0.148
+   "colourErr": 0.148,
+   "laptop": false
   },
   {
    "id": "keychron-q6-wrist-rest",
@@ -2243,7 +2316,8 @@
     "split": true
    },
    "cornerErr": 0.005,
-   "colourErr": 0.1268
+   "colourErr": 0.1268,
+   "laptop": false
   },
   {
    "id": "keychron-k8-grey-wood",
@@ -2313,7 +2387,8 @@
     "split": true
    },
    "cornerErr": 0.0104,
-   "colourErr": 0.0795
+   "colourErr": 0.0795,
+   "laptop": false
   },
   {
    "id": "keychron-k8-lavender-desk",
@@ -2383,7 +2458,8 @@
     "split": true
    },
    "cornerErr": 0.0055,
-   "colourErr": 0.0781
+   "colourErr": 0.0781,
+   "laptop": false
   },
   {
    "id": "logitech-mx-keys-top",
@@ -2453,7 +2529,8 @@
     "split": true
    },
    "cornerErr": 0.0431,
-   "colourErr": 0.066
+   "colourErr": 0.066,
+   "laptop": false
   },
   {
    "id": "varmilo-va87m-green",
@@ -2523,7 +2600,8 @@
     "split": true
    },
    "cornerErr": 0.014,
-   "colourErr": 0.3007
+   "colourErr": 0.3007,
+   "laptop": false
   },
   {
    "id": "ibm-model-m-german",
@@ -2592,7 +2670,8 @@
     "split": true
    },
    "cornerErr": 0.013,
-   "colourErr": 0.0464
+   "colourErr": 0.0464,
+   "laptop": false
   },
   {
    "id": "ibm-model-m-uk",
@@ -2661,7 +2740,8 @@
     "split": true
    },
    "cornerErr": 0.0035,
-   "colourErr": 0.0435
+   "colourErr": 0.0435,
+   "laptop": false
   },
   {
    "id": "planck-ez-cyan",
@@ -2730,7 +2810,8 @@
     "split": true
    },
    "cornerErr": 0.0068,
-   "colourErr": 0.0627
+   "colourErr": 0.0627,
+   "laptop": false
   },
   {
    "id": "hhkb-pro-2-angled",
@@ -2800,7 +2881,8 @@
     "split": true
    },
    "cornerErr": 0.0148,
-   "colourErr": 0.0575
+   "colourErr": 0.0575,
+   "laptop": false
   },
   {
    "id": "ergodox-wood",
@@ -2868,7 +2950,8 @@
     "split": true
    },
    "cornerErr": 0.0101,
-   "colourErr": 0.2111
+   "colourErr": 0.2111,
+   "laptop": false
   },
   {
    "id": "leopold-fc660c-angled",
@@ -2936,7 +3019,8 @@
     "split": true
    },
    "cornerErr": 0.0036,
-   "colourErr": 0.2046
+   "colourErr": 0.2046,
+   "laptop": false
   },
   {
    "id": "leopold-fc660c-top",
@@ -3003,7 +3087,8 @@
     "split": true
    },
    "cornerErr": 0.0009,
-   "colourErr": 0.1546
+   "colourErr": 0.1546,
+   "laptop": false
   },
   {
    "id": "realforce-103-top",
@@ -3071,7 +3156,8 @@
     "split": true
    },
    "cornerErr": 0.0141,
-   "colourErr": 0.0775
+   "colourErr": 0.0775,
+   "laptop": false
   },
   {
    "id": "realforce-87u-orange",
@@ -3139,7 +3225,8 @@
     "split": true
    },
    "cornerErr": 0.006,
-   "colourErr": 0.1039
+   "colourErr": 0.1039,
+   "laptop": false
   },
   {
    "id": "cherry-g80-german",
@@ -3209,7 +3296,8 @@
     "split": true
    },
    "cornerErr": 0.0037,
-   "colourErr": 0.1039
+   "colourErr": 0.1039,
+   "laptop": false
   },
   {
    "id": "cherry-g80-us",
@@ -3279,7 +3367,8 @@
     "split": true
    },
    "cornerErr": 0.0079,
-   "colourErr": 0.1569
+   "colourErr": 0.1569,
+   "laptop": false
   },
   {
    "id": "razer-blackwidow-chroma-box",
@@ -3349,7 +3438,8 @@
     "split": true
    },
    "cornerErr": 0.0243,
-   "colourErr": 0.085
+   "colourErr": 0.085,
+   "laptop": false
   },
   {
    "id": "swedish-office-grey",
@@ -3419,7 +3509,8 @@
     "split": true
    },
    "cornerErr": 0.0042,
-   "colourErr": 0.0507
+   "colourErr": 0.0507,
+   "laptop": false
   },
   {
    "id": "apple-wireless-keyboard-swedish",
@@ -3488,7 +3579,8 @@
     "split": true
    },
    "cornerErr": 0.0152,
-   "colourErr": 0.1219
+   "colourErr": 0.1219,
+   "laptop": false
   },
   {
    "id": "logitech-k835-norwegian",
@@ -3557,7 +3649,8 @@
     "split": true
    },
    "cornerErr": 0.008,
-   "colourErr": 0.1268
+   "colourErr": 0.1268,
+   "laptop": false
   },
   {
    "id": "raspberry-pi-keyboard-norwegian",
@@ -3626,7 +3719,8 @@
     "split": true
    },
    "cornerErr": 0.018,
-   "colourErr": 0.1915
+   "colourErr": 0.1915,
+   "laptop": false
   },
   {
    "id": "apple-keyboard-ii-blue",
@@ -3695,7 +3789,8 @@
     "split": true
    },
    "cornerErr": 0.0252,
-   "colourErr": 0.1023
+   "colourErr": 0.1023,
+   "laptop": false
   },
   {
    "id": "apple-keyboard-ii-mitsumi",
@@ -3764,7 +3859,8 @@
     "split": true
    },
    "cornerErr": 0.033,
-   "colourErr": 0.1997
+   "colourErr": 0.1997,
+   "laptop": false
   },
   {
    "id": "appledesign-keyboard-nmb",
@@ -3832,7 +3928,8 @@
     "split": true
    },
    "cornerErr": 0.0076,
-   "colourErr": 0.2098
+   "colourErr": 0.2098,
+   "laptop": false
   },
   {
    "id": "apple-m0110-top",
@@ -3901,7 +3998,8 @@
     "split": true
    },
    "cornerErr": 0.014,
-   "colourErr": 0.1415
+   "colourErr": 0.1415,
+   "laptop": false
   },
   {
    "id": "cooler-master-quickfire-ultimate",
@@ -3971,7 +4069,8 @@
     "split": true
    },
    "cornerErr": 0.0062,
-   "colourErr": 0.0954
+   "colourErr": 0.0954,
+   "laptop": false
   },
   {
    "id": "filco-majestouch-105-top",
@@ -4039,7 +4138,8 @@
     "split": true
    },
    "cornerErr": 0.0087,
-   "colourErr": 0.0866
+   "colourErr": 0.0866,
+   "laptop": false
   },
   {
    "id": "hhkb-pro2-easel",
@@ -4108,7 +4208,8 @@
     "split": true
    },
    "cornerErr": 0.0193,
-   "colourErr": 0.0967
+   "colourErr": 0.0967,
+   "laptop": false
   },
   {
    "id": "hhkb-pro-jp-kana",
@@ -4176,7 +4277,8 @@
     "split": true
    },
    "cornerErr": 0.0055,
-   "colourErr": 0.148
+   "colourErr": 0.148,
+   "laptop": false
   },
   {
    "id": "planck-rev5-sa-keycaps",
@@ -4246,7 +4348,8 @@
     "split": true
    },
    "cornerErr": 0.0104,
-   "colourErr": 0.1906
+   "colourErr": 0.1906,
+   "laptop": false
   },
   {
    "id": "kmac-mini-dsa-red-cream",
@@ -4314,7 +4417,8 @@
     "split": true
    },
    "cornerErr": 0.0126,
-   "colourErr": 0.1545
+   "colourErr": 0.1545,
+   "laptop": false
   },
   {
    "id": "custom-96-red-case-green",
@@ -4383,7 +4487,8 @@
     "split": true
    },
    "cornerErr": 0.015,
-   "colourErr": 0.1072
+   "colourErr": 0.1072,
+   "laptop": false
   },
   {
    "id": "custom-60-blue-dsa",
@@ -4452,7 +4557,8 @@
     "split": true
    },
    "cornerErr": 0.0161,
-   "colourErr": 0.1524
+   "colourErr": 0.1524,
+   "laptop": false
   },
   {
    "id": "custom-65-red-white",
@@ -4521,7 +4627,8 @@
     "split": true
    },
    "cornerErr": 0.0033,
-   "colourErr": 0.1508
+   "colourErr": 0.1508,
+   "laptop": false
   },
   {
    "id": "custom-65-red-frame-cream",
@@ -4590,7 +4697,8 @@
     "split": true
    },
    "cornerErr": 0.0036,
-   "colourErr": 0.1895
+   "colourErr": 0.1895,
+   "laptop": false
   },
   {
    "id": "custom-60-silver-grey",
@@ -4660,7 +4768,8 @@
     "split": true
    },
    "cornerErr": 0.036,
-   "colourErr": 0.1582
+   "colourErr": 0.1582,
+   "laptop": false
   },
   {
    "id": "custom-60-purple-white",
@@ -4730,7 +4839,8 @@
     "split": true
    },
    "cornerErr": 0.0156,
-   "colourErr": 0.1004
+   "colourErr": 0.1004,
+   "laptop": false
   },
   {
    "id": "custom-60-white-case",
@@ -4800,7 +4910,8 @@
     "split": true
    },
    "cornerErr": 0.0034,
-   "colourErr": 0.0578
+   "colourErr": 0.0578,
+   "laptop": false
   },
   {
    "id": "custom-100-black-easel",
@@ -4870,7 +4981,8 @@
     "split": true
    },
    "cornerErr": 0.0127,
-   "colourErr": 0.0663
+   "colourErr": 0.0663,
+   "laptop": false
   },
   {
    "id": "custom-tkl-purple-brass",
@@ -4940,7 +5052,8 @@
     "split": true
    },
    "cornerErr": 0.0124,
-   "colourErr": 0.2069
+   "colourErr": 0.2069,
+   "laptop": false
   },
   {
    "id": "custom-65-dark-grey",
@@ -5006,7 +5119,8 @@
     "split": true
    },
    "cornerErr": 0.0111,
-   "colourErr": 0.1265
+   "colourErr": 0.1265,
+   "laptop": false
   },
   {
    "id": "custom-65-pink-white",
@@ -5076,7 +5190,8 @@
     "split": true
    },
    "cornerErr": 0.0099,
-   "colourErr": 0.1706
+   "colourErr": 0.1706,
+   "laptop": false
   },
   {
    "id": "custom-tkl-orange-white",
@@ -5146,7 +5261,8 @@
     "split": true
    },
    "cornerErr": 0.0026,
-   "colourErr": 0.1365
+   "colourErr": 0.1365,
+   "laptop": false
   },
   {
    "id": "custom-65-blue-white",
@@ -5215,7 +5331,8 @@
     "split": true
    },
    "cornerErr": 0.0145,
-   "colourErr": 0.233
+   "colourErr": 0.233,
+   "laptop": false
   },
   {
    "id": "custom-40-teal-ortholinear",
@@ -5284,7 +5401,8 @@
     "split": true
    },
    "cornerErr": 0.0073,
-   "colourErr": 0.2063
+   "colourErr": 0.2063,
+   "laptop": false
   },
   {
    "id": "custom-65-black-grey",
@@ -5353,7 +5471,8 @@
     "split": true
    },
    "cornerErr": 0.0073,
-   "colourErr": 0.0569
+   "colourErr": 0.0569,
+   "laptop": false
   },
   {
    "id": "custom-65-walnut-green",
@@ -5422,7 +5541,8 @@
     "split": true
    },
    "cornerErr": 0.0128,
-   "colourErr": 0.1414
+   "colourErr": 0.1414,
+   "laptop": false
   },
   {
    "id": "hhkb-pro2-dark-desk",
@@ -5492,7 +5612,8 @@
     "split": true
    },
    "cornerErr": 0.0182,
-   "colourErr": 0.0829
+   "colourErr": 0.0829,
+   "laptop": false
   },
   {
    "id": "hhkb-lite2-mac-white",
@@ -5561,7 +5682,8 @@
     "split": true
    },
    "cornerErr": 0.0182,
-   "colourErr": 0.0294
+   "colourErr": 0.0294,
+   "laptop": false
   },
   {
    "id": "hhkb-pro2-wood-desk",
@@ -5631,7 +5753,8 @@
     "split": true
    },
    "cornerErr": 0.0114,
-   "colourErr": 0.0673
+   "colourErr": 0.0673,
+   "laptop": false
   },
   {
    "id": "hhkb-pro-white-alphas-black",
@@ -5700,7 +5823,8 @@
     "split": true
    },
    "cornerErr": 0.0044,
-   "colourErr": 0.1258
+   "colourErr": 0.1258,
+   "laptop": false
   },
   {
    "id": "leopold-fc500r-cyrillic-iso",
@@ -5768,7 +5892,8 @@
     "split": true
    },
    "cornerErr": 0.0023,
-   "colourErr": 0.0422
+   "colourErr": 0.0422,
+   "laptop": false
   },
   {
    "id": "razer-arctosa-top",
@@ -5838,7 +5963,8 @@
     "split": true
    },
    "cornerErr": 0.0767,
-   "colourErr": 0.0686
+   "colourErr": 0.0686,
+   "laptop": false
   },
   {
    "id": "razer-ornata-chroma-top",
@@ -5908,7 +6034,8 @@
     "split": true
    },
    "cornerErr": 0.0196,
-   "colourErr": 0.1539
+   "colourErr": 0.1539,
+   "laptop": false
   },
   {
    "id": "logitech-g710-plus-desk",
@@ -5977,7 +6104,8 @@
     "split": true
    },
    "cornerErr": 0.4468,
-   "colourErr": 0.1239
+   "colourErr": 0.1239,
+   "laptop": false
   },
   {
    "id": "logitech-g-pro-tkl",
@@ -6047,7 +6175,8 @@
     "split": true
    },
    "cornerErr": 0.0171,
-   "colourErr": 0.0477
+   "colourErr": 0.0477,
+   "laptop": false
   },
   {
    "id": "logitech-g15-silver",
@@ -6117,7 +6246,8 @@
     "split": true
    },
    "cornerErr": 0.0282,
-   "colourErr": 0.2486
+   "colourErr": 0.2486,
+   "laptop": false
   },
   {
    "id": "logitech-g515-tkl",
@@ -6186,7 +6316,8 @@
     "split": true
    },
    "cornerErr": 0.0452,
-   "colourErr": 0.069
+   "colourErr": 0.069,
+   "laptop": false
   },
   {
    "id": "logitech-mechanical-angled",
@@ -6255,7 +6386,8 @@
     "split": true
    },
    "cornerErr": 0.0021,
-   "colourErr": 0.1101
+   "colourErr": 0.1101,
+   "laptop": false
   },
   {
    "id": "thermaltake-meka-g1",
@@ -6325,7 +6457,8 @@
     "split": true
    },
    "cornerErr": 0.0163,
-   "colourErr": 0.098
+   "colourErr": 0.098,
+   "laptop": false
   },
   {
    "id": "redragon-asura",
@@ -6394,7 +6527,8 @@
     "split": true
    },
    "cornerErr": 0.0756,
-   "colourErr": 0.1231
+   "colourErr": 0.1231,
+   "laptop": false
   },
   {
    "id": "acer-6312-tw-white",
@@ -6464,7 +6598,8 @@
     "split": true
    },
    "cornerErr": 0.0049,
-   "colourErr": 0.0569
+   "colourErr": 0.0569,
+   "laptop": false
   },
   {
    "id": "brazilian-abnt2-black",
@@ -6533,7 +6668,8 @@
     "split": true
    },
    "cornerErr": 0.0173,
-   "colourErr": 0.1614
+   "colourErr": 0.1614,
+   "laptop": false
   },
   {
    "id": "dell-gyiat101-cream",
@@ -6602,7 +6738,8 @@
     "split": true
    },
    "cornerErr": 0.0047,
-   "colourErr": 0.0922
+   "colourErr": 0.0922,
+   "laptop": false
   },
   {
    "id": "dell-kb522-wrist-rest",
@@ -6672,7 +6809,8 @@
     "split": true
    },
    "cornerErr": 0.0146,
-   "colourErr": 0.1987
+   "colourErr": 0.1987,
+   "laptop": false
   },
   {
    "id": "dell-kb522-russian",
@@ -6741,7 +6879,8 @@
     "split": true
    },
    "cornerErr": 0.0071,
-   "colourErr": 0.2163
+   "colourErr": 0.2163,
+   "laptop": false
   },
   {
    "id": "dell-l100-top",
@@ -6811,7 +6950,8 @@
     "split": true
    },
    "cornerErr": 0.006,
-   "colourErr": 0.0735
+   "colourErr": 0.0735,
+   "laptop": false
   },
   {
    "id": "dell-rt7d50-top",
@@ -6881,7 +7021,8 @@
     "split": true
    },
    "cornerErr": 0.0071,
-   "colourErr": 0.1268
+   "colourErr": 0.1268,
+   "laptop": false
   },
   {
    "id": "dell-sk-8115",
@@ -6951,7 +7092,8 @@
     "split": true
    },
    "cornerErr": 0.0063,
-   "colourErr": 0.0742
+   "colourErr": 0.0742,
+   "laptop": false
   },
   {
    "id": "silitek-kb216t-top",
@@ -7021,7 +7163,8 @@
     "split": true
    },
    "cornerErr": 0.0021,
-   "colourErr": 0.1719
+   "colourErr": 0.1719,
+   "laptop": false
   },
   {
    "id": "fujitsu-siemens-kbpc-s2-d",
@@ -7091,7 +7234,8 @@
     "split": true
    },
    "cornerErr": 0.0052,
-   "colourErr": 0.068
+   "colourErr": 0.068,
+   "laptop": false
   },
   {
    "id": "hp-slim-wireless-white",
@@ -7161,7 +7305,8 @@
     "split": true
    },
    "cornerErr": 0.0065,
-   "colourErr": 0.2229
+   "colourErr": 0.2229,
+   "laptop": false
   },
   {
    "id": "hp-2623a-terminal",
@@ -7229,7 +7374,8 @@
     "split": true
    },
    "cornerErr": 0.0067,
-   "colourErr": 0.0944
+   "colourErr": 0.0944,
+   "laptop": false
   },
   {
    "id": "lenovo-usb-white-bg",
@@ -7299,7 +7445,8 @@
     "split": true
    },
    "cornerErr": 0.0087,
-   "colourErr": 0.0899
+   "colourErr": 0.0899,
+   "laptop": false
   },
   {
    "id": "lenovo-usb-wood",
@@ -7369,7 +7516,8 @@
     "split": true
    },
    "cornerErr": 0.0681,
-   "colourErr": 0.1124
+   "colourErr": 0.1124,
+   "laptop": false
   },
   {
    "id": "lenovo-510-wireless",
@@ -7439,7 +7587,8 @@
     "split": true
    },
    "cornerErr": 0.0041,
-   "colourErr": 0.0673
+   "colourErr": 0.0673,
+   "laptop": false
   },
   {
    "id": "ibm-model-m2-swedish-finnish",
@@ -7508,7 +7657,8 @@
     "split": true
    },
    "cornerErr": 0.0087,
-   "colourErr": 0.0552
+   "colourErr": 0.0552,
+   "laptop": false
   },
   {
    "id": "silver-multimedia-danish",
@@ -7578,7 +7728,8 @@
     "split": true
    },
    "cornerErr": 0.0164,
-   "colourErr": 0.0931
+   "colourErr": 0.0931,
+   "laptop": false
   },
   {
    "id": "apple-wireless-swedish-white",
@@ -7647,7 +7798,8 @@
     "split": true
    },
    "cornerErr": 0.0158,
-   "colourErr": 0.1605
+   "colourErr": 0.1605,
+   "laptop": false
   },
   {
    "id": "corsair-vengeance-k65-desk",
@@ -7717,7 +7869,8 @@
     "split": true
    },
    "cornerErr": 0.0087,
-   "colourErr": 0.1451
+   "colourErr": 0.1451,
+   "laptop": false
   },
   {
    "id": "logitech-g810-white-bg",
@@ -7786,7 +7939,8 @@
     "split": true
    },
    "cornerErr": 0.0223,
-   "colourErr": 0.1036
+   "colourErr": 0.1036,
+   "laptop": false
   },
   {
    "id": "logitech-g910-white-bg",
@@ -7856,7 +8010,8 @@
     "split": true
    },
    "cornerErr": 0.1212,
-   "colourErr": 0.067
+   "colourErr": 0.067,
+   "laptop": false
   },
   {
    "id": "steelseries-6gv2-wood",
@@ -7925,7 +8080,8 @@
     "split": true
    },
    "cornerErr": 0.0031,
-   "colourErr": 0.0618
+   "colourErr": 0.0618,
+   "laptop": false
   },
   {
    "id": "cm-storm-novatouch-top",
@@ -7995,7 +8151,8 @@
     "split": true
    },
    "cornerErr": 0.0026,
-   "colourErr": 0.0938
+   "colourErr": 0.0938,
+   "laptop": false
   },
   {
    "id": "cm-storm-quickfire-xt-floor",
@@ -8065,7 +8222,8 @@
     "split": true
    },
    "cornerErr": 0.011,
-   "colourErr": 0.1098
+   "colourErr": 0.1098,
+   "laptop": false
   },
   {
    "id": "cooler-master-mech-expo",
@@ -8134,7 +8292,8 @@
     "split": true
    },
    "cornerErr": 0.013,
-   "colourErr": 0.1804
+   "colourErr": 0.1804,
+   "laptop": false
   },
   {
    "id": "roccat-ryos-mk-pro-film",
@@ -8203,7 +8362,8 @@
     "split": true
    },
    "cornerErr": 0.0696,
-   "colourErr": 0.1611
+   "colourErr": 0.1611,
+   "laptop": false
   },
   {
    "id": "logitech-g613-wood",
@@ -8272,7 +8432,8 @@
     "split": true
    },
    "cornerErr": 0.0125,
-   "colourErr": 0.2162
+   "colourErr": 0.2162,
+   "laptop": false
   },
   {
    "id": "ducky-dk1087-nordic",
@@ -8342,7 +8503,8 @@
     "split": true
    },
    "cornerErr": 0.0101,
-   "colourErr": 0.1124
+   "colourErr": 0.1124,
+   "laptop": false
   },
   {
    "id": "logitech-g110-in-box",
@@ -8411,7 +8573,8 @@
     "split": true
    },
    "cornerErr": 0.0222,
-   "colourErr": 0.1699
+   "colourErr": 0.1699,
+   "laptop": false
   },
   {
    "id": "ozone-strike-pro-top",
@@ -8480,7 +8643,8 @@
     "split": true
    },
    "cornerErr": 0.0061,
-   "colourErr": 0.0918
+   "colourErr": 0.0918,
+   "laptop": false
   },
   {
    "id": "ozone-strike-pro-orange-lit",
@@ -8549,7 +8713,8 @@
     "split": true
    },
    "cornerErr": 0.0088,
-   "colourErr": 0.0455
+   "colourErr": 0.0455,
+   "laptop": false
   },
   {
    "id": "cm-storm-quickfire-rapid-yellow-angled",
@@ -8618,7 +8783,8 @@
     "split": true
    },
    "cornerErr": 0.0066,
-   "colourErr": 0.1235
+   "colourErr": 0.1235,
+   "laptop": false
   },
   {
    "id": "cm-storm-quickfire-rapid-yellow-front",
@@ -8687,7 +8853,8 @@
     "split": true
    },
    "cornerErr": 0.0123,
-   "colourErr": 0.1258
+   "colourErr": 0.1258,
+   "laptop": false
   },
   {
    "id": "ducky-9087-white-keys-desk",
@@ -8756,7 +8923,8 @@
     "split": true
    },
    "cornerErr": 0.0187,
-   "colourErr": 0.1925
+   "colourErr": 0.1925,
+   "laptop": false
   },
   {
    "id": "logitech-g710-plus-white-bg",
@@ -8825,7 +8993,8 @@
     "split": true
    },
    "cornerErr": 0.3945,
-   "colourErr": 0.1801
+   "colourErr": 0.1801,
+   "laptop": false
   },
   {
    "id": "lenovo-g500s-keyboard-t6e1-ge-9666",
@@ -8894,7 +9063,8 @@
     "split": true
    },
    "cornerErr": 0.0085,
-   "colourErr": 0.0654
+   "colourErr": 0.0654,
+   "laptop": false
   },
   {
    "id": "lenovo-n20-chrome-keyboard-gs2-0-ge-49752",
@@ -8963,7 +9133,8 @@
     "split": true
    },
    "cornerErr": 0.0094,
-   "colourErr": 0.0954
+   "colourErr": 0.0954,
+   "laptop": false
   },
   {
    "id": "thinkpad-2009-usb-keyboard",
@@ -9031,7 +9202,8 @@
     "split": true
    },
    "cornerErr": 0.3511,
-   "colourErr": 0.0544
+   "colourErr": 0.0544,
+   "laptop": false
   },
   {
    "id": "thinkpad-trackpoint-keyboard-ii",
@@ -9100,7 +9272,8 @@
     "split": true
    },
    "cornerErr": 0.0077,
-   "colourErr": 0.1438
+   "colourErr": 0.1438,
+   "laptop": false
   },
   {
    "id": "thinkpad-usb-keyboard",
@@ -9168,7 +9341,8 @@
     "split": true
    },
    "cornerErr": 0.0085,
-   "colourErr": 0.1004
+   "colourErr": 0.1004,
+   "laptop": false
   },
   {
    "id": "logitech-bluetooth-illuminated-wireless-keyboa",
@@ -9237,7 +9411,8 @@
     "split": true
    },
    "cornerErr": 0.0148,
-   "colourErr": 0.1895
+   "colourErr": 0.1895,
+   "laptop": false
   },
   {
    "id": "logitech-mk320-computer-keyboard",
@@ -9307,7 +9482,8 @@
     "split": true
    },
    "cornerErr": 0.0373,
-   "colourErr": 0.1003
+   "colourErr": 0.1003,
+   "laptop": false
   },
   {
    "id": "twn-logitech-wireless-keyboard-k520r-20150621",
@@ -9376,7 +9552,8 @@
     "split": true
    },
    "cornerErr": 0.0427,
-   "colourErr": 0.1268
+   "colourErr": 0.1268,
+   "laptop": false
   },
   {
    "id": "logitech-k120-keyboard",
@@ -9446,7 +9623,8 @@
     "split": true
    },
    "cornerErr": 0.0201,
-   "colourErr": 0.0951
+   "colourErr": 0.0951,
+   "laptop": false
   },
   {
    "id": "logitech-k270-computer-keyboard",
@@ -9516,7 +9694,8 @@
     "split": true
    },
    "cornerErr": 0.0079,
-   "colourErr": 0.0641
+   "colourErr": 0.0641,
+   "laptop": false
   },
   {
    "id": "logitech-y-rj20-top",
@@ -9585,7 +9764,8 @@
     "split": true
    },
    "cornerErr": 0.0504,
-   "colourErr": 0.0699
+   "colourErr": 0.0699,
+   "laptop": false
   },
   {
    "id": "logitec-logitech-k480-bluetooth-keyboard",
@@ -9652,7 +9832,8 @@
     "split": true
    },
    "cornerErr": 0.3959,
-   "colourErr": 0.1046
+   "colourErr": 0.1046,
+   "laptop": false
   },
   {
    "id": "logitech-k400-plus-computer-keyboard",
@@ -9722,7 +9903,8 @@
     "split": true
    },
    "cornerErr": 0.0204,
-   "colourErr": 0.1141
+   "colourErr": 0.1141,
+   "laptop": false
   },
   {
    "id": "logitech-mx-3200-cordless-keyboard",
@@ -9791,7 +9973,8 @@
     "split": true
    },
    "cornerErr": 0.051,
-   "colourErr": 0.0768
+   "colourErr": 0.0768,
+   "laptop": false
   },
   {
    "id": "ms-digital-media-pro-keyboard-model-1031",
@@ -9860,7 +10043,8 @@
     "split": true
    },
    "cornerErr": 0.0478,
-   "colourErr": 0.1886
+   "colourErr": 0.1886,
+   "laptop": false
   },
   {
    "id": "microsoft-arc-wireless-computer-keyboard",
@@ -9928,7 +10112,8 @@
     "split": true
    },
    "cornerErr": 0.0543,
-   "colourErr": 0.0752
+   "colourErr": 0.0752,
+   "laptop": false
   },
   {
    "id": "microsoft-universal-foldable-keyboard",
@@ -9996,7 +10181,8 @@
     "split": false
    },
    "cornerErr": 0.0917,
-   "colourErr": 0.0788
+   "colourErr": 0.0788,
+   "laptop": false
   },
   {
    "id": "microsoft-wired-keyboard-200-5454",
@@ -10066,7 +10252,8 @@
     "split": true
    },
    "cornerErr": 0.0238,
-   "colourErr": 0.1395
+   "colourErr": 0.1395,
+   "laptop": false
   },
   {
    "id": "nec-a-vx-n8606-06-front",
@@ -10132,7 +10319,8 @@
     "split": true
    },
    "cornerErr": 0.0068,
-   "colourErr": 0.1
+   "colourErr": 0.1,
+   "laptop": false
   },
   {
    "id": "nec-apc-h412-front-view",
@@ -10201,7 +10389,8 @@
     "split": true
    },
    "cornerErr": 0.0134,
-   "colourErr": 0.0526
+   "colourErr": 0.0526,
+   "laptop": false
   },
   {
    "id": "nec-pc-8801mkii-front",
@@ -10267,7 +10456,8 @@
     "split": true
    },
    "cornerErr": 0.0194,
-   "colourErr": 0.0794
+   "colourErr": 0.0794,
+   "laptop": false
   },
   {
    "id": "next-adb-keyboard",
@@ -10335,7 +10525,8 @@
     "split": true
    },
    "cornerErr": 0.0034,
-   "colourErr": 0.159
+   "colourErr": 0.159,
+   "laptop": false
   },
   {
    "id": "ank-27-102-n-keyboard-front-olivetti",
@@ -10404,7 +10595,8 @@
     "split": true
    },
    "cornerErr": 0.0043,
-   "colourErr": 0.0353
+   "colourErr": 0.0353,
+   "laptop": false
   },
   {
    "id": "olivetti-ank-2463-front",
@@ -10471,7 +10663,8 @@
     "split": true
    },
    "cornerErr": 0.6245,
-   "colourErr": 0.0931
+   "colourErr": 0.0931,
+   "laptop": false
   },
   {
    "id": "olivetti-ank-25-101-front",
@@ -10540,7 +10733,8 @@
     "split": true
    },
    "cornerErr": 0.0109,
-   "colourErr": 0.0873
+   "colourErr": 0.0873,
+   "laptop": false
   },
   {
    "id": "siemens-tabs1200-front",
@@ -10607,7 +10801,8 @@
     "split": true
    },
    "cornerErr": 0.4168,
-   "colourErr": 0.1054
+   "colourErr": 0.1054,
+   "laptop": false
   },
   {
    "id": "5140-focus-front",
@@ -10677,7 +10872,8 @@
     "split": true
    },
    "cornerErr": 0.0037,
-   "colourErr": 0.1425
+   "colourErr": 0.1425,
+   "laptop": false
   },
   {
    "id": "zenith-zfa-161-416-keyboard-top",
@@ -10745,7 +10941,8 @@
     "split": true
    },
    "cornerErr": 0.003,
-   "colourErr": 0.0902
+   "colourErr": 0.0902,
+   "laptop": false
   },
   {
    "id": "keyboard-german-layout-lenovo-thinkpad-cs12bl",
@@ -10814,7 +11011,8 @@
     "split": true
    },
    "cornerErr": 0.0727,
-   "colourErr": 0.0846
+   "colourErr": 0.0846,
+   "laptop": false
   },
   {
    "id": "keyboard-cherry-stream-wireless-german-layout",
@@ -10884,7 +11082,8 @@
     "split": true
    },
    "cornerErr": 0.0111,
-   "colourErr": 0.1209
+   "colourErr": 0.1209,
+   "laptop": false
   },
   {
    "id": "cherry-keyboard-g83-6105rlnde-german-layout-59",
@@ -10954,7 +11153,8 @@
     "split": true
    },
    "cornerErr": 0.0064,
-   "colourErr": 0.0673
+   "colourErr": 0.0673,
+   "laptop": false
   },
   {
    "id": "cherry-kfn3-8358-keyboard-top",
@@ -11022,7 +11222,8 @@
     "split": true
    },
    "cornerErr": 0.0105,
-   "colourErr": 0.0598
+   "colourErr": 0.0598,
+   "laptop": false
   },
   {
    "id": "gravograph-g80-0832h-04-keyboard-front",
@@ -11089,7 +11290,8 @@
     "split": true
    },
    "cornerErr": 0.0032,
-   "colourErr": 0.0735
+   "colourErr": 0.0735,
+   "laptop": false
   },
   {
    "id": "chicony-keyboard-1",
@@ -11159,7 +11361,8 @@
     "split": true
    },
    "cornerErr": 0.0078,
-   "colourErr": 0.0232
+   "colourErr": 0.0232,
+   "laptop": false
   },
   {
    "id": "mitsumi-kpq-e99zc-12-uk-top",
@@ -11229,7 +11432,8 @@
     "split": true
    },
    "cornerErr": 0.0045,
-   "colourErr": 0.0601
+   "colourErr": 0.0601,
+   "laptop": false
   },
   {
    "id": "nmb-hi-tek-111942-rev-a-front-view",
@@ -11297,7 +11501,8 @@
     "split": true
    },
    "cornerErr": 0.0316,
-   "colourErr": 0.0886
+   "colourErr": 0.0886,
+   "laptop": false
   },
   {
    "id": "sweex-computer-keyboard-winschoten-2023-01",
@@ -11367,7 +11572,8 @@
     "split": true
    },
    "cornerErr": 0.0127,
-   "colourErr": 0.1529
+   "colourErr": 0.1529,
+   "laptop": false
   },
   {
    "id": "ibm-1389262-keyboard",
@@ -11435,7 +11641,8 @@
     "split": true
    },
    "cornerErr": 0.0544,
-   "colourErr": 0.0353
+   "colourErr": 0.0353,
+   "laptop": false
   },
   {
    "id": "ibm-6019284-kishsaver-front",
@@ -11503,7 +11710,8 @@
     "split": true
    },
    "cornerErr": 0.0906,
-   "colourErr": 0.0592
+   "colourErr": 0.0592,
+   "laptop": false
   },
   {
    "id": "ibm-ultranav-usb-keyboard",
@@ -11571,7 +11779,8 @@
     "split": true
    },
    "cornerErr": 0.1619,
-   "colourErr": 0.0952
+   "colourErr": 0.0952,
+   "laptop": false
   },
   {
    "id": "ibm-6052101-keyboard-front",
@@ -11639,7 +11848,8 @@
     "split": true
    },
    "cornerErr": 0.0541,
-   "colourErr": 0.0507
+   "colourErr": 0.0507,
+   "laptop": false
   },
   {
    "id": "ibm-3277-typewriter-keyboard-keyboard-top",
@@ -11706,7 +11916,8 @@
     "split": true
    },
    "cornerErr": 0.1562,
-   "colourErr": 0.2056
+   "colourErr": 0.2056,
+   "laptop": false
   },
   {
    "id": "ibm-6247440-keyboard-front",
@@ -11776,7 +11987,8 @@
     "split": true
    },
    "cornerErr": 0.0089,
-   "colourErr": 0.0497
+   "colourErr": 0.0497,
+   "laptop": false
   },
   {
    "id": "ibm-73x3832-unsaver-keyboard-front",
@@ -11844,7 +12056,8 @@
     "split": true
    },
    "cornerErr": 0.0245,
-   "colourErr": 0.0605
+   "colourErr": 0.0605,
+   "laptop": false
   },
   {
    "id": "ibm-industrial-xt-oak-keyboard-top",
@@ -11913,7 +12126,8 @@
     "split": true
    },
    "cornerErr": 0.0172,
-   "colourErr": 0.0961
+   "colourErr": 0.0961,
+   "laptop": false
   },
   {
    "id": "ibm-model-f-122-key-keyboard",
@@ -11981,7 +12195,8 @@
     "split": true
    },
    "cornerErr": 0.0335,
-   "colourErr": 0.0755
+   "colourErr": 0.0755,
+   "laptop": false
   },
   {
    "id": "blake-patterson-ibm-model-m-keyboard-space-sav",
@@ -12050,7 +12265,8 @@
     "split": true
    },
    "cornerErr": 0.0193,
-   "colourErr": 0.0212
+   "colourErr": 0.0212,
+   "laptop": false
   },
   {
    "id": "ibm-model-f-xt-keyboard-german-qwertz-layout-u",
@@ -12118,7 +12334,8 @@
     "split": true
    },
    "cornerErr": 0.0126,
-   "colourErr": 0.0337
+   "colourErr": 0.0337,
+   "laptop": false
   },
   {
    "id": "ibm-pc-model-f-type-1-top",
@@ -12186,7 +12403,8 @@
     "split": true
    },
    "cornerErr": 0.0307,
-   "colourErr": 0.051
+   "colourErr": 0.051,
+   "laptop": false
   },
   {
    "id": "ibm-industrial-model-m-space-saving-keyboard",
@@ -12255,7 +12473,8 @@
     "split": true
    },
    "cornerErr": 0.0247,
-   "colourErr": 0.0471
+   "colourErr": 0.0471,
+   "laptop": false
   },
   {
    "id": "ibm-model-m-1395622-keyboard",
@@ -12323,7 +12542,8 @@
     "split": true
    },
    "cornerErr": 0.0466,
-   "colourErr": 0.0324
+   "colourErr": 0.0324,
+   "laptop": false
   },
   {
    "id": "ibm-model-m-spanish-keyboard",
@@ -12391,7 +12611,8 @@
     "split": true
    },
    "cornerErr": 0.0146,
-   "colourErr": 0.0562
+   "colourErr": 0.0562,
+   "laptop": false
   },
   {
    "id": "ibm-model-m-keyboard-us-layout-with-101-keys",
@@ -12460,7 +12681,8 @@
     "split": true
    },
    "cornerErr": 0.0207,
-   "colourErr": 0.0954
+   "colourErr": 0.0954,
+   "laptop": false
   },
   {
    "id": "zenith-turbosport-386-keyboard-top",
@@ -12527,7 +12749,8 @@
     "split": true
    },
    "cornerErr": 0.0768,
-   "colourErr": 0.0464
+   "colourErr": 0.0464,
+   "laptop": true
   },
   {
    "id": "commodore-cdtv-keyboard-top",
@@ -12594,7 +12817,8 @@
     "split": true
    },
    "cornerErr": 0.0251,
-   "colourErr": 0.1386
+   "colourErr": 0.1386,
+   "laptop": false
   },
   {
    "id": "commodore-sx-64-keyboard-top-cover-removed",
@@ -12661,7 +12885,8 @@
     "split": true
    },
    "cornerErr": 0.0424,
-   "colourErr": 0.1048
+   "colourErr": 0.1048,
+   "laptop": false
   },
   {
    "id": "amiga-1000-mitsumi-keyboard-top",
@@ -12728,7 +12953,8 @@
     "split": true
    },
    "cornerErr": 0.0112,
-   "colourErr": 0.1709
+   "colourErr": 0.1709,
+   "laptop": false
   },
   {
    "id": "die-regeln-brechen-004-2022-12-15",
@@ -12797,7 +13023,8 @@
     "split": true
    },
    "cornerErr": 0.0423,
-   "colourErr": 0.1608
+   "colourErr": 0.1608,
+   "laptop": false
   },
   {
    "id": "lenovocanfrenc44501",
@@ -12865,7 +13092,8 @@
     "split": true
    },
    "cornerErr": 0.0276,
-   "colourErr": 0.1059
+   "colourErr": 0.1059,
+   "laptop": false
   },
   {
    "id": "logitech-k260-0006",
@@ -12935,7 +13163,8 @@
     "split": true
    },
    "cornerErr": 0.0065,
-   "colourErr": 0.1085
+   "colourErr": 0.1085,
+   "laptop": false
   },
   {
    "id": "logitech-k270-48918",
@@ -13005,7 +13234,8 @@
     "split": true
    },
    "cornerErr": 0.0056,
-   "colourErr": 0.0886
+   "colourErr": 0.0886,
+   "laptop": false
   },
   {
    "id": "logitech-k750-3466",
@@ -13075,7 +13305,8 @@
     "split": true
    },
    "cornerErr": 0.0057,
-   "colourErr": 0.1127
+   "colourErr": 0.1127,
+   "laptop": false
   },
   {
    "id": "logitech-k760-3471",
@@ -13144,7 +13375,8 @@
     "split": true
    },
    "cornerErr": 0.1496,
-   "colourErr": 0.0565
+   "colourErr": 0.0565,
+   "laptop": false
   },
   {
    "id": "cherry-g84-4400ppagb-01",
@@ -13214,7 +13446,8 @@
     "split": true
    },
    "cornerErr": 0.0064,
-   "colourErr": 0.0389
+   "colourErr": 0.0389,
+   "laptop": false
   },
   {
    "id": "cherry-jk-0210de-49763",
@@ -13284,7 +13517,8 @@
     "split": true
    },
    "cornerErr": 0.0117,
-   "colourErr": 0.2242
+   "colourErr": 0.2242,
+   "laptop": false
   },
   {
    "id": "cherry-kc-1000-2490",
@@ -13354,7 +13588,8 @@
     "split": true
    },
    "cornerErr": 0.0124,
-   "colourErr": 0.1493
+   "colourErr": 0.1493,
+   "laptop": false
   },
   {
    "id": "cherry-mx-3850-usb-3028",
@@ -13424,7 +13659,8 @@
     "split": true
    },
    "cornerErr": 0.0057,
-   "colourErr": 0.1712
+   "colourErr": 0.1712,
+   "laptop": false
   },
   {
    "id": "kbd-ibmjp",
@@ -13492,7 +13728,8 @@
     "split": true
    },
    "cornerErr": 0.0278,
-   "colourErr": 0.0627
+   "colourErr": 0.0627,
+   "laptop": false
   },
   {
    "id": "turkish-q-computer-keyboard",
@@ -13561,7 +13798,8 @@
     "split": true
    },
    "cornerErr": 0.0064,
-   "colourErr": 0.115
+   "colourErr": 0.115,
+   "laptop": false
   },
   {
    "id": "perixx-periboard-106m",
@@ -13631,7 +13869,8 @@
     "split": true
    },
    "cornerErr": 0.0052,
-   "colourErr": 0.0585
+   "colourErr": 0.0585,
+   "laptop": false
   },
   {
    "id": "tastatur-aufrollbar",
@@ -13700,7 +13939,8 @@
     "split": true
    },
    "cornerErr": 0.0313,
-   "colourErr": 0.2281
+   "colourErr": 0.2281,
+   "laptop": false
   },
   {
    "id": "kye-systems-genius-kb-06xe-0534",
@@ -13768,7 +14008,8 @@
     "split": true
    },
    "cornerErr": 0.024,
-   "colourErr": 0.0609
+   "colourErr": 0.0609,
+   "laptop": false
   },
   {
    "id": "sun-type-7-arabic",
@@ -13836,7 +14077,8 @@
     "split": true
    },
    "cornerErr": 0.0162,
-   "colourErr": 0.0346
+   "colourErr": 0.0346,
+   "laptop": false
   },
   {
    "id": "fujitsu-component-limited-fkb7628-801",
@@ -13903,7 +14145,8 @@
     "split": true
    },
    "cornerErr": 0.0198,
-   "colourErr": 0.0408
+   "colourErr": 0.0408,
+   "laptop": false
   },
   {
    "id": "klawiatura-maszynistki",
@@ -13972,7 +14215,8 @@
     "split": true
    },
    "cornerErr": 0.0132,
-   "colourErr": 0.0931
+   "colourErr": 0.0931,
+   "laptop": false
   },
   {
    "id": "fujitsu-siemens-kbpc-p2-start-d-s26381-k240-v9",
@@ -14042,7 +14286,8 @@
     "split": true
    },
    "cornerErr": 0.016,
-   "colourErr": 0.0415
+   "colourErr": 0.0415,
+   "laptop": false
   },
   {
    "id": "hama-k210-4462",
@@ -14112,7 +14357,8 @@
     "split": true
    },
    "cornerErr": 0.0333,
-   "colourErr": 0.0781
+   "colourErr": 0.0781,
+   "laptop": false
   },
   {
    "id": "hama-sl570-6215",
@@ -14182,7 +14428,8 @@
     "split": true
    },
    "cornerErr": 0.0145,
-   "colourErr": 0.167
+   "colourErr": 0.167,
+   "laptop": false
   },
   {
    "id": "amiga-2000-keyboard",
@@ -14250,7 +14497,8 @@
     "split": true
    },
    "cornerErr": 0.0222,
-   "colourErr": 0.0918
+   "colourErr": 0.0918,
+   "laptop": false
   },
   {
    "id": "dec-vt100-keyboard-top",
@@ -14317,7 +14565,8 @@
     "split": true
    },
    "cornerErr": 0.0392,
-   "colourErr": 0.0971
+   "colourErr": 0.0971,
+   "laptop": false
   },
   {
    "id": "hama-keyboard-rossano-0053",
@@ -14387,7 +14636,8 @@
     "split": true
    },
    "cornerErr": 0.0121,
-   "colourErr": 0.0435
+   "colourErr": 0.0435,
+   "laptop": false
   },
   {
    "id": "klawiatura-polski-214",
@@ -14455,7 +14705,8 @@
     "split": true
    },
    "cornerErr": 0.111,
-   "colourErr": 0.1095
+   "colourErr": 0.1095,
+   "laptop": false
   },
   {
    "id": "c64-brown-desk",
@@ -14523,7 +14774,8 @@
     "split": true
    },
    "cornerErr": 0.0463,
-   "colourErr": 0.1127
+   "colourErr": 0.1127,
+   "laptop": false
   },
   {
    "id": "c64-vintage-pink-wall",
@@ -14591,7 +14843,8 @@
     "split": true
    },
    "cornerErr": 0.0168,
-   "colourErr": 0.1304
+   "colourErr": 0.1304,
+   "laptop": false
   },
   {
    "id": "c64-on-carpet",
@@ -14659,7 +14912,8 @@
     "split": true
    },
    "cornerErr": 0.0138,
-   "colourErr": 0.148
+   "colourErr": 0.148,
+   "laptop": false
   },
   {
    "id": "c64-grey-whole",
@@ -14727,7 +14981,8 @@
     "split": true
    },
    "cornerErr": 0.0862,
-   "colourErr": 0.0971
+   "colourErr": 0.0971,
+   "laptop": false
   },
   {
    "id": "atari-st-book-open",
@@ -14795,7 +15050,8 @@
     "split": true
    },
    "cornerErr": 0.0246,
-   "colourErr": 0.099
+   "colourErr": 0.099,
+   "laptop": true
   },
   {
    "id": "sun-type-5-on-pc",
@@ -14864,7 +15120,8 @@
     "split": true
    },
    "cornerErr": 0.0348,
-   "colourErr": 0.0275
+   "colourErr": 0.0275,
+   "laptop": false
   },
   {
    "id": "ibm-model-m-space-saving-blue",
@@ -14933,7 +15190,8 @@
     "split": true
    },
    "cornerErr": 0.0181,
-   "colourErr": 0.0333
+   "colourErr": 0.0333,
+   "laptop": false
   },
   {
    "id": "ibm-model-m-1391401-wood",
@@ -15002,7 +15260,8 @@
     "split": true
    },
    "cornerErr": 0.2252,
-   "colourErr": 0.1039
+   "colourErr": 0.1039,
+   "laptop": false
   },
   {
    "id": "acrobat-486c-keyboard-german",
@@ -15069,7 +15328,8 @@
     "split": true
    },
    "cornerErr": 0.004,
-   "colourErr": 0.0686
+   "colourErr": 0.0686,
+   "laptop": true
   },
   {
    "id": "atreus-and-anne-pro-2",
@@ -15139,7 +15399,8 @@
     "split": true
    },
    "cornerErr": 0.1855,
-   "colourErr": 0.292
+   "colourErr": 0.292,
+   "laptop": false
   },
   {
    "id": "atreus-42-bamboo",
@@ -15208,7 +15469,8 @@
     "split": false
    },
    "cornerErr": 0.0082,
-   "colourErr": 0.1827
+   "colourErr": 0.1827,
+   "laptop": false
   },
   {
    "id": "prime-e-ergo",
@@ -15277,7 +15539,8 @@
     "split": false
    },
    "cornerErr": 0.0341,
-   "colourErr": 0.2484
+   "colourErr": 0.2484,
+   "laptop": false
   },
   {
    "id": "carry-i-pair",
@@ -15345,7 +15608,8 @@
     "split": true
    },
    "cornerErr": 0.2548,
-   "colourErr": 0.0536
+   "colourErr": 0.0536,
+   "laptop": false
   },
   {
    "id": "intel-ipds",
@@ -15413,7 +15677,8 @@
     "split": true
    },
    "cornerErr": 0.0104,
-   "colourErr": 0.0317
+   "colourErr": 0.0317,
+   "laptop": false
   },
   {
    "id": "juki-datum",
@@ -15480,7 +15745,8 @@
     "split": true
    },
    "cornerErr": 0.548,
-   "colourErr": 0.0748
+   "colourErr": 0.0748,
+   "laptop": false
   },
   {
    "id": "gen2-at",
@@ -15548,7 +15814,8 @@
     "split": true
    },
    "cornerErr": 0.0102,
-   "colourErr": 0.0484
+   "colourErr": 0.0484,
+   "laptop": false
   },
   {
    "id": "macbook-pro-thai",
@@ -15616,7 +15883,8 @@
     "split": true
    },
    "cornerErr": 0.2253,
-   "colourErr": 0.0951
+   "colourErr": 0.0951,
+   "laptop": false
   },
   {
    "id": "ok101-cyrillic-box",
@@ -15684,7 +15952,8 @@
     "split": true
    },
    "cornerErr": 0.0032,
-   "colourErr": 0.0804
+   "colourErr": 0.0804,
+   "laptop": false
   },
   {
    "id": "qtronix-trackball",
@@ -15753,7 +16022,8 @@
     "split": true
    },
    "cornerErr": 0.0251,
-   "colourErr": 0.068
+   "colourErr": 0.068,
+   "laptop": false
   },
   {
    "id": "rk68-low-angle",
@@ -15822,7 +16092,8 @@
     "split": true
    },
    "cornerErr": 0.084,
-   "colourErr": 0.0565
+   "colourErr": 0.0565,
+   "laptop": false
   },
   {
    "id": "sun-type7-and-type5",
@@ -15892,7 +16163,8 @@
     "split": true
    },
    "cornerErr": 0.3364,
-   "colourErr": 0.0458
+   "colourErr": 0.0458,
+   "laptop": false
   },
   {
    "id": "unitek-k260",
@@ -15960,7 +16232,8 @@
     "split": true
    },
    "cornerErr": 0.005,
-   "colourErr": 0.0624
+   "colourErr": 0.0624,
+   "laptop": false
   },
   {
    "id": "vds-kb620jv",
@@ -16027,7 +16300,8 @@
     "split": true
    },
    "cornerErr": 0.0032,
-   "colourErr": 0.0428
+   "colourErr": 0.0428,
+   "laptop": false
   },
   {
    "id": "apple-adjustable-keyboard",
@@ -16095,7 +16369,8 @@
     "split": false
    },
    "cornerErr": 0.0311,
-   "colourErr": 0.1294
+   "colourErr": 0.1294,
+   "laptop": false
   },
   {
    "id": "apple-keyboards-two-generations",
@@ -16164,7 +16439,8 @@
     "split": true
    },
    "cornerErr": 0.1268,
-   "colourErr": 0.1415
+   "colourErr": 0.1415,
+   "laptop": false
   },
   {
    "id": "lisa-2-museum",
@@ -16230,7 +16506,8 @@
     "split": true
    },
    "cornerErr": 0.1059,
-   "colourErr": 0.115
+   "colourErr": 0.115,
+   "laptop": false
   },
   {
    "id": "magic-keyboard-ipad-pro",
@@ -16298,7 +16575,8 @@
     "split": true
    },
    "cornerErr": 0.5092,
-   "colourErr": 0.1261
+   "colourErr": 0.1261,
+   "laptop": false
   },
   {
    "id": "ipad-magic-keyboard-store",
@@ -16366,7 +16644,8 @@
     "split": true
    },
    "cornerErr": 0.2681,
-   "colourErr": 0.1814
+   "colourErr": 0.1814,
+   "laptop": false
   },
   {
    "id": "kinesis-advantage-360",
@@ -16436,7 +16715,8 @@
     "split": true
    },
    "cornerErr": 0.0407,
-   "colourErr": 0.1013
+   "colourErr": 0.1013,
+   "laptop": false
   },
   {
    "id": "kinesis-advantage-kb500",
@@ -16506,7 +16786,8 @@
     "split": true
    },
    "cornerErr": 0.0771,
-   "colourErr": 0.0737
+   "colourErr": 0.0737,
+   "laptop": false
   },
   {
    "id": "apple-iie-bilby",
@@ -16576,7 +16857,8 @@
     "split": true
    },
    "cornerErr": 0.23,
-   "colourErr": 0.2203
+   "colourErr": 0.2203,
+   "laptop": false
   },
   {
    "id": "apple-iie-platinum-bilby",
@@ -16646,7 +16928,8 @@
     "split": true
    },
    "cornerErr": 0.0621,
-   "colourErr": 0.1915
+   "colourErr": 0.1915,
+   "laptop": false
   },
   {
    "id": "apple-ii-plus-bilby",
@@ -16714,7 +16997,8 @@
     "split": true
    },
    "cornerErr": 0.3326,
-   "colourErr": 0.3273
+   "colourErr": 0.3273,
+   "laptop": false
   },
   {
    "id": "apple-iic-plus-top",
@@ -16782,7 +17066,8 @@
     "split": true
    },
    "cornerErr": 0.2176,
-   "colourErr": 0.082
+   "colourErr": 0.082,
+   "laptop": false
   },
   {
    "id": "macbook-white-2006",
@@ -16851,7 +17136,8 @@
     "split": true
    },
    "cornerErr": 0.1298,
-   "colourErr": 0.1454
+   "colourErr": 0.1454,
+   "laptop": false
   },
   {
    "id": "macbook-black-2006",
@@ -16920,7 +17206,8 @@
     "split": true
    },
    "cornerErr": 0.0249,
-   "colourErr": 0.1516
+   "colourErr": 0.1516,
+   "laptop": false
   },
   {
    "id": "macbook-12-gold",
@@ -16987,7 +17274,8 @@
     "split": true
    },
    "cornerErr": 0.0128,
-   "colourErr": 0.1046
+   "colourErr": 0.1046,
+   "laptop": false
   },
   {
    "id": "corne-split-oled-wood",
@@ -17057,7 +17345,8 @@
     "split": false
    },
    "cornerErr": 0.2868,
-   "colourErr": 0.3173
+   "colourErr": 0.3173,
+   "laptop": false
   },
   {
    "id": "macbook-air-11-table",
@@ -17126,7 +17415,8 @@
     "split": true
    },
    "cornerErr": 0.0522,
-   "colourErr": 0.1569
+   "colourErr": 0.1569,
+   "laptop": false
   },
   {
    "id": "powerbook-g4-and-macbook-air",
@@ -17195,7 +17485,8 @@
     "split": true
    },
    "cornerErr": 0.3885,
-   "colourErr": 0.1353
+   "colourErr": 0.1353,
+   "laptop": false
   },
   {
    "id": "custom-split-ortho-white",
@@ -17265,7 +17556,8 @@
     "split": true
    },
    "cornerErr": 0.0074,
-   "colourErr": 0.1924
+   "colourErr": 0.1924,
+   "laptop": false
   },
   {
    "id": "leopold-fc660c-and-hhkb",
@@ -17332,7 +17624,8 @@
     "split": true
    },
    "cornerErr": 0.1175,
-   "colourErr": 0.1781
+   "colourErr": 0.1781,
+   "laptop": false
   },
   {
    "id": "razer-blackwidow-and-corsair-k65",
@@ -17402,7 +17695,8 @@
     "split": true
    },
    "cornerErr": 0.1014,
-   "colourErr": 0.1425
+   "colourErr": 0.1425,
+   "laptop": false
   },
   {
    "id": "corsair-k65-rgb-box",
@@ -17472,7 +17766,8 @@
     "split": true
    },
    "cornerErr": 0.0115,
-   "colourErr": 0.0859
+   "colourErr": 0.0859,
+   "laptop": false
   },
   {
    "id": "steelseries-apex-5-wrist-rest",
@@ -17542,7 +17837,8 @@
     "split": true
    },
    "cornerErr": 0.0795,
-   "colourErr": 0.0814
+   "colourErr": 0.0814,
+   "laptop": false
   },
   {
    "id": "cooler-master-quickfire-lit",
@@ -17612,7 +17908,8 @@
     "split": true
    },
    "cornerErr": 0.0075,
-   "colourErr": 0.1503
+   "colourErr": 0.1503,
+   "laptop": false
   },
   {
    "id": "razer-ornata-chroma-purple",
@@ -17682,7 +17979,8 @@
     "split": true
    },
    "cornerErr": 0.0066,
-   "colourErr": 0.1536
+   "colourErr": 0.1536,
+   "laptop": false
   },
   {
    "id": "razer-ornata-chroma-rainbow",
@@ -17752,7 +18050,8 @@
     "split": true
    },
    "cornerErr": 0.0075,
-   "colourErr": 0.0967
+   "colourErr": 0.0967,
+   "laptop": false
   },
   {
    "id": "fujitsu-n860-8282-rack",
@@ -17819,7 +18118,8 @@
     "split": true
    },
    "cornerErr": 0.5396,
-   "colourErr": 0.1997
+   "colourErr": 0.1997,
+   "laptop": false
   },
   {
    "id": "thinkpad-x220-norwegian-open",
@@ -17888,7 +18188,8 @@
     "split": true
    },
    "cornerErr": 0.075,
-   "colourErr": 0.052
+   "colourErr": 0.052,
+   "laptop": true
   },
   {
    "id": "ideapad-s10e-swedish-table",
@@ -17957,7 +18258,8 @@
     "split": true
    },
    "cornerErr": 0.2677,
-   "colourErr": 0.1137
+   "colourErr": 0.1137,
+   "laptop": true
   },
   {
    "id": "asus-chromebook-c201-nordic",
@@ -18025,7 +18327,8 @@
     "split": true
    },
    "cornerErr": 0.3634,
-   "colourErr": 0.1781
+   "colourErr": 0.1781,
+   "laptop": true
   },
   {
    "id": "toshiba-t2100-museum",
@@ -18091,7 +18394,8 @@
     "split": true
    },
    "cornerErr": 0.0256,
-   "colourErr": 0.2105
+   "colourErr": 0.2105,
+   "laptop": true
   },
   {
    "id": "corsair-k68-wet-wood-a",
@@ -18160,7 +18464,8 @@
     "split": true
    },
    "cornerErr": 0.4306,
-   "colourErr": 0.1359
+   "colourErr": 0.1359,
+   "laptop": false
   },
   {
    "id": "corsair-k68-wet-wood-b",
@@ -18229,7 +18534,8 @@
     "split": true
    },
    "cornerErr": 0.0934,
-   "colourErr": 0.1703
+   "colourErr": 0.1703,
+   "laptop": false
   },
   {
    "id": "corsair-k68-wet-wood-c",
@@ -18298,7 +18604,8 @@
     "split": true
    },
    "cornerErr": 0.082,
-   "colourErr": 0.4663
+   "colourErr": 0.4663,
+   "laptop": false
   },
   {
    "id": "steelseries-apex-7-tkl-desk",
@@ -18368,7 +18675,8 @@
     "split": true
    },
    "cornerErr": 0.0272,
-   "colourErr": 0.0719
+   "colourErr": 0.0719,
+   "laptop": false
   },
   {
    "id": "roccat-ryos-mk-pro-box",
@@ -18437,7 +18745,8 @@
     "split": true
    },
    "cornerErr": 0.0555,
-   "colourErr": 0.0778
+   "colourErr": 0.0778,
+   "laptop": false
   },
   {
    "id": "glorious-gmmk-parts",
@@ -18507,7 +18816,8 @@
     "split": true
    },
    "cornerErr": 0.0035,
-   "colourErr": 0.126
+   "colourErr": 0.126,
+   "laptop": false
   },
   {
    "id": "ducky-shine-3-yellow-desk",
@@ -18576,7 +18886,8 @@
     "split": true
    },
    "cornerErr": 0.0097,
-   "colourErr": 0.2458
+   "colourErr": 0.2458,
+   "laptop": false
   },
   {
    "id": "surface-pen-keyboard",
@@ -18645,7 +18956,8 @@
     "split": true
    },
    "cornerErr": 0.3764,
-   "colourErr": 0.1696
+   "colourErr": 0.1696,
+   "laptop": false
   },
   {
    "id": "nec-pc-8201a-top",
@@ -18713,7 +19025,8 @@
     "split": true
    },
    "cornerErr": 0.1742,
-   "colourErr": 0.1376
+   "colourErr": 0.1376,
+   "laptop": true
   },
   {
    "id": "keyboard-lx20-laptop",
@@ -18781,7 +19094,8 @@
     "split": true
    },
    "cornerErr": 0.0229,
-   "colourErr": 0.084
+   "colourErr": 0.084,
+   "laptop": false
   },
   {
    "id": "toshiba-dynabook-j-3100ss-laptop-computer-note",
@@ -18847,7 +19161,8 @@
     "split": true
    },
    "cornerErr": 0.2517,
-   "colourErr": 0.2703
+   "colourErr": 0.2703,
+   "laptop": true
   },
   {
    "id": "atari-xegs-with-keyboard-7949",
@@ -18915,7 +19230,8 @@
     "split": true
    },
    "cornerErr": 0.1897,
-   "colourErr": 0.0735
+   "colourErr": 0.0735,
+   "laptop": false
   },
   {
    "id": "stevnsfortet",
@@ -18981,7 +19297,8 @@
     "split": true
    },
    "cornerErr": 0.2907,
-   "colourErr": 0.0771
+   "colourErr": 0.0771,
+   "laptop": false
   },
   {
    "id": "amstrad-cpc464-keyboard",
@@ -19047,7 +19364,8 @@
     "split": true
    },
    "cornerErr": 0.1667,
-   "colourErr": 0.075
+   "colourErr": 0.075,
+   "laptop": false
   },
   {
    "id": "psion-series-3-azerty-en-fran-ais",
@@ -19113,7 +19431,8 @@
     "split": true
    },
    "cornerErr": 0.8865,
-   "colourErr": 0.1859
+   "colourErr": 0.1859,
+   "laptop": false
   },
   {
    "id": "amstrad-cpc-6128",
@@ -19179,7 +19498,8 @@
     "split": true
    },
    "cornerErr": 0.1385,
-   "colourErr": 0.0967
+   "colourErr": 0.0967,
+   "laptop": false
   },
   {
    "id": "lenovo-g500s-laptop-2905",
@@ -19248,7 +19568,8 @@
     "split": true
    },
    "cornerErr": 0.5768,
-   "colourErr": 0.2513
+   "colourErr": 0.2513,
+   "laptop": true
   },
   {
    "id": "bloomberg-terminal-keyboard",
@@ -19314,7 +19635,8 @@
     "split": true
    },
    "cornerErr": 0.0339,
-   "colourErr": 0.1263
+   "colourErr": 0.1263,
+   "laptop": false
   },
   {
    "id": "casio-pb-770-pocket-computer",
@@ -19381,7 +19703,8 @@
     "split": false
    },
    "cornerErr": 0.8245,
-   "colourErr": 0.2324
+   "colourErr": 0.2324,
+   "laptop": false
   },
   {
    "id": "abc-80-monitor-black-bg",
@@ -19448,7 +19771,8 @@
     "split": true
    },
    "cornerErr": 0.2422,
-   "colourErr": 0.1775
+   "colourErr": 0.1775,
+   "laptop": false
   },
   {
    "id": "abc-80-museum-white",
@@ -19514,7 +19838,8 @@
     "split": true
    },
    "cornerErr": 0.0387,
-   "colourErr": 0.0869
+   "colourErr": 0.0869,
+   "laptop": false
   },
   {
    "id": "metric-abc-80-trondheim",
@@ -19581,7 +19906,8 @@
     "split": true
    },
    "cornerErr": 0.132,
-   "colourErr": 0.1196
+   "colourErr": 0.1196,
+   "laptop": false
   },
   {
    "id": "luxor-abc-800-museum",
@@ -19647,7 +19973,8 @@
     "split": true
    },
    "cornerErr": 0.0529,
-   "colourErr": 0.0931
+   "colourErr": 0.0931,
+   "laptop": false
   },
   {
    "id": "luxor-abc-802-museum",
@@ -19713,7 +20040,8 @@
     "split": false
    },
    "cornerErr": 0.1149,
-   "colourErr": 0.1007
+   "colourErr": 0.1007,
+   "laptop": false
   },
   {
    "id": "luxor-abc-806-museum",
@@ -19779,7 +20107,8 @@
     "split": true
    },
    "cornerErr": 0.1646,
-   "colourErr": 0.1111
+   "colourErr": 0.1111,
+   "laptop": false
   },
   {
    "id": "luxor-abc-1600-museum",
@@ -19845,7 +20174,8 @@
     "split": true
    },
    "cornerErr": 0.0841,
-   "colourErr": 0.1056
+   "colourErr": 0.1056,
+   "laptop": false
   },
   {
    "id": "c64-museum-blue-case",
@@ -19913,7 +20243,8 @@
     "split": true
    },
    "cornerErr": 0.029,
-   "colourErr": 0.1703
+   "colourErr": 0.1703,
+   "laptop": false
   },
   {
    "id": "zx-spectrum-plus-128-white",
@@ -19980,7 +20311,8 @@
     "split": true
    },
    "cornerErr": 0.0295,
-   "colourErr": 0.1524
+   "colourErr": 0.1524,
+   "laptop": false
   },
   {
    "id": "zx-spectrum-plus-white",
@@ -20047,7 +20379,8 @@
     "split": true
    },
    "cornerErr": 0.0177,
-   "colourErr": 0.0461
+   "colourErr": 0.0461,
+   "laptop": false
   },
   {
    "id": "zx-spectrum-plus-2-desk",
@@ -20114,7 +20447,8 @@
     "split": true
    },
    "cornerErr": 0.0394,
-   "colourErr": 0.1629
+   "colourErr": 0.1629,
+   "laptop": false
   },
   {
    "id": "zx-spectrum-rubber-keys-white",
@@ -20181,7 +20515,8 @@
     "split": true
    },
    "cornerErr": 0.482,
-   "colourErr": 0.0818
+   "colourErr": 0.0818,
+   "laptop": false
   },
   {
    "id": "zx-spectrum-48k-white",
@@ -20248,7 +20583,8 @@
     "split": true
    },
    "cornerErr": 0.0148,
-   "colourErr": 0.0748
+   "colourErr": 0.0748,
+   "laptop": false
   },
   {
    "id": "zx-spectrum-museum-sign",
@@ -20315,7 +20651,8 @@
     "split": true
    },
    "cornerErr": 0.8639,
-   "colourErr": 0.0758
+   "colourErr": 0.0758,
+   "laptop": false
   },
   {
    "id": "ibm-model-m-usb-controller-desk",
@@ -20384,7 +20721,8 @@
     "split": true
    },
    "cornerErr": 0.0178,
-   "colourErr": 0.0961
+   "colourErr": 0.0961,
+   "laptop": false
   },
   {
    "id": "ibm-thinkpad-365e-open-helsinki",
@@ -20451,7 +20789,8 @@
     "split": true
    },
    "cornerErr": 0.3179,
-   "colourErr": 0.1196
+   "colourErr": 0.1196,
+   "laptop": true
   },
   {
    "id": "trs-80-model-100-museum",
@@ -20518,7 +20857,8 @@
     "split": true
    },
    "cornerErr": 0.0748,
-   "colourErr": 0.1114
+   "colourErr": 0.1114,
+   "laptop": true
   },
   {
    "id": "seven-s-terminal-computer",
@@ -20585,7 +20925,8 @@
     "split": true
    },
    "cornerErr": 0.0588,
-   "colourErr": 0.1799
+   "colourErr": 0.1799,
+   "laptop": false
   },
   {
    "id": "ericsson-pc-1984",
@@ -20651,7 +20992,8 @@
     "split": true
    },
    "cornerErr": 0.0265,
-   "colourErr": 0.0621
+   "colourErr": 0.0621,
+   "laptop": false
   },
   {
    "id": "data-general-one-model-2",
@@ -20717,7 +21059,8 @@
     "split": true
    },
    "cornerErr": 0.028,
-   "colourErr": 0.0559
+   "colourErr": 0.0559,
+   "laptop": true
   },
   {
    "id": "ibm-5150-museum-stockholm",
@@ -20783,7 +21126,8 @@
     "split": true
    },
    "cornerErr": 0.069,
-   "colourErr": 0.1458
+   "colourErr": 0.1458,
+   "laptop": false
   }
  ]
 }

@@ -9,7 +9,7 @@ Never used for training. What it must grow to, and which boards it must hold:
 ```
 eval/gold/
 ├── README.md
-├── gold.json             the entries: `keyboards` (main), `wide` (hard cases, scored apart), `private` (below), `removed` (and why)
+├── gold.json             the entries: `keyboards` (main), `wide` (hard cases, scored apart), `private` (below), `removed` (and why); a `laptop` tag scores a photo with the laptops, apart from both
 ├── photos/               the photos (EXIF stripped, longest side at most 1920 px)
 ├── teacher/              the teacher's raw masks (BiRefNet-lite), before fixes
 ├── masks/                the gold silhouettes (white = keyboard), after fixes, checked by eye

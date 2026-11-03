@@ -3,8 +3,12 @@ answers (eval/gold/answers/, read by eye), each name it reads, the case top's co
 colours. Gold is only scored here, never trained on.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/score-gold.py <run>
+    # an existing gold-scores.json summed again from its photos' rows (no model run), e.g. after a tag change
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/score-gold.py <run> --rows
 
 Writes training/runs/<run>/gold-scores.json: the totals and every photo's reading beside its answer.
+Laptops (gold tag "laptop") are scored apart, in "laptops": the app is for keyboards, a laptop's built-in one
+is a side case (the owner, 2026-11-03), so "summary" leaves them out. Runs scored before then counted them.
 """
 
 import json
@@ -48,12 +52,39 @@ def letterbox(im, fill, size):
     return out, (nw, nh, ox, oy)
 
 
+def summarise(rows, laptops):
+    """The means over the photos' rows: (the summary without the laptops, the laptops')."""
+    groups = {g: {"maskIoU": [], "cornerErr": [], "colourErr": [], **{k: [] for k in VOCAB}} for g in (False, True)}
+    for row in rows:
+        totals = groups[row["id"] in laptops]
+        totals["maskIoU"].append(row["maskIoU"])
+        for k, ok in row.get("right", {}).items():
+            totals[k].append(ok)
+        for k in ("cornerErr", "colourErr"):
+            if k in row:
+                totals[k].append(row[k])
+    return tuple({k: {"mean": round(float(np.mean(v)), 4), "n": len(v)} for k, v in groups[g].items() if v} for g in (False, True))
+
+
+def write(run, rows, laptops):
+    summary, lap = summarise(rows, laptops)
+    (HERE.parent / "runs" / run / "gold-scores.json").write_text(json.dumps({"run": run, "summary": summary, "laptops": lap, "photos": rows}, indent=1, ensure_ascii=False) + "\n")
+    for k, v in summary.items():
+        print(f"{k:10} {v['mean']:.3f}  (n {v['n']})" + (f"   laptops {lap[k]['mean']:.3f} (n {lap[k]['n']})" if k in lap else ""))
+
+
 def main():
     run = sys.argv[1]
+    gold = json.loads((GOLD / "gold.json").read_text())
+    laptops = {e["id"] for e in gold["keyboards"] + gold["wide"] if "laptop" in e.get("tags", [])}
+    if "--rows" in sys.argv:
+        rows = json.loads((HERE.parent / "runs" / run / "gold-scores.json").read_text())["photos"]
+        for row in rows:
+            row["laptop"] = row["id"] in laptops
+        return write(run, rows, laptops)
     net = load_run(HERE.parent / "runs" / run)
     size = net.input
-    gold = json.loads((GOLD / "gold.json").read_text())
-    rows, totals = [], {"maskIoU": [], "cornerErr": [], "colourErr": [], **{k: [] for k in VOCAB}}
+    rows = []
     for e in gold["keyboards"] + gold["wide"]:
         mask_file = GOLD / "masks" / f"{e['id']}.png"
         if not mask_file.exists():
@@ -65,8 +96,7 @@ def main():
         with torch.no_grad():
             out = net(x)
         p, m, k = out["mask"][0, 0].numpy() > 0, np.asarray(mask) > 127, np.asarray(keep) > 127
-        row = {"id": e["id"], "set": "keyboards" if e in gold["keyboards"] else "wide", "maskIoU": round(float((p & m & k).sum() / max(1, ((p | m) & k).sum())), 4)}
-        totals["maskIoU"].append(row["maskIoU"])
+        row = {"id": e["id"], "set": "keyboards" if e in gold["keyboards"] else "wide", "laptop": e["id"] in laptops, "maskIoU": round(float((p & m & k).sum() / max(1, ((p | m) & k).sum())), 4)}
         read = {k: VOCAB[k][int(v[0].argmax())] for k, v in out["names"].items()}
         corners = [[(float(cx) * size - ox) / nw, (float(cy) * size - oy) / nh] for cx, cy in out["corners"][0]]
         colours = {k: "#" + "".join(f"{round(float(c) * 255):02x}" for c in v) for k, v in zip(COLOURS, out["colours"][0])}
@@ -77,18 +107,11 @@ def main():
             want = answer["reading"]
             row["answer"] = want
             row["right"] = {k: read[k] == want[k] for k in VOCAB if want.get(k) is not None}
-            for k, ok in row["right"].items():
-                totals[k].append(ok)
             row["cornerErr"] = round(float(np.mean(np.linalg.norm(np.array(corners) - np.array(answer["corners"]), axis=1))), 4)
-            totals["cornerErr"].append(row["cornerErr"])
             errs = [np.abs(rgb(colours[k]) - rgb(want["colours"][k])).mean() for k in COLOURS if (want.get("colours") or {}).get(k)]
             row["colourErr"] = round(float(np.mean(errs)), 4)
-            totals["colourErr"].append(row["colourErr"])
         rows.append(row)
-    summary = {k: {"mean": round(float(np.mean(v)), 4), "n": len(v)} for k, v in totals.items() if v}
-    (HERE.parent / "runs" / run / "gold-scores.json").write_text(json.dumps({"run": run, "summary": summary, "photos": rows}, indent=1, ensure_ascii=False) + "\n")
-    for k, v in summary.items():
-        print(f"{k:10} {v['mean']:.3f}  (n {v['n']})")
+    write(run, rows, laptops)
 
 
 if __name__ == "__main__":
