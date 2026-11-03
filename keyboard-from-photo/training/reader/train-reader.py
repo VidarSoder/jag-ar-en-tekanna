@@ -18,14 +18,28 @@ Each rank draws its own share of the batches (DistributedSampler, or Distributed
 scores, prints and writes the run folder; with --resume every rank loads the same checkpoint. The
 weights are saved without DDP's wrapper, so a run carries on with one GPU or several either way.
 Without torchrun (no LOCAL_RANK in the environment) nothing of this happens: the run is as before.
+
+One model that knows it all (the owner's aim, 2026-11-02): with --keys the reader also gets the key finder's head
+(model.py KeyHead: every key's cap top, its true colours and its sticker) on the same backbone, and learns from
+pass-2 sets (every cap top, colour and sticker from the builder) in --key-share of the steps, at --key-input px
+(keys need the pixels). A step is one kind of batch, alike on every rank: a scene batch (the main set and the
+extras) teaches the first pass's heads; a key batch teaches the key head and, from the same view, the first pass's
+heads too (its mask, corners, names and colours), real key boxes (--key-real) only where keys are. Scored on both,
+the key head on each set's held-out boards as train-finder.py scores the finder.
+
+    torchrun --nproc_per_node=4 keyboard-from-photo/training/reader/train-reader.py --name t2 --from-run t1-large-dinov3 \
+        --backbone convnext_large_dinov3 --heads keyboard --input 512 --keys <sets> --key-input 1024 --key-batch 8 \
+        --key-share 0.5 --checkpointing --amp --lr-scale sqrt ...
 """
 
 import argparse
 import datetime
+import functools
 import json
 import math
 import os
 import random
+import sys
 import time
 from pathlib import Path
 
@@ -36,6 +50,11 @@ from PIL import Image, ImageDraw, ImageFilter
 from torch.utils.data import DataLoader, Dataset, Sampler
 
 from model import INPUT, ReaderNet, fit_vocab, load_run
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "keys"))
+from finder import colour_loss, focal, quad_loss, sticker_loss  # noqa: E402
+from finder_data import FakeBoards, RealBoxes, SplitWeightedSampler, set_rows  # noqa: E402
+from finder_data import score_held as score_keys  # noqa: E402
 
 SIZE = INPUT                                                  # this run's input (--input)
 from vocab import COLOURS, VOCAB
@@ -98,16 +117,32 @@ class Scenes(Dataset):
             if rand.random() < 0.3:
                 x = (x + torch.randn_like(x) * rand.uniform(0.005, 0.03)).clamp(0, 1)
         m = torch.from_numpy(np.asarray(mask, np.float32) / 255)[None]
-        lab = dict(row["labels"])                            # what a scene does not know is left out (-1, no colour)
-        if self.builder:                                     # a builder's board drawn before the named boards came was none of them
-            lab.setdefault("model", 0)
-        names = torch.tensor([lab.get(k, -1) for k in VOCAB], dtype=torch.long)
-        known = (lab.get("colours") or {})
-        colours = torch.tensor([rgb(known[k]) if known.get(k) else [0, 0, 0] for k in COLOURS], dtype=torch.float32)
-        weight = torch.tensor([float(bool(known.get(k))) for k in COLOURS])
-        weight[COLOURS.index("accentCap")] *= float(lab.get("accent", False))
+        names, colours, weight = labels_of(row, self.builder)
         inside = float(bool(row.get("corners")) and ((corners > -0.02) & (corners < 1.02)).all() and row["area"] > 0.02)
         return x, m, torch.from_numpy(corners.astype(np.float32)), torch.tensor(inside), names, colours, weight
+
+
+def labels_of(row, builder=False):
+    """A scene's names (vocab indices, -1 where not known) and colours with their weights."""
+    lab = dict(row.get("labels") or {})                      # what a scene does not know is left out (-1, no colour)
+    if builder:                                              # a builder's board drawn before the named boards came was none of them
+        lab.setdefault("model", 0)
+    names = torch.tensor([lab.get(k, -1) for k in VOCAB], dtype=torch.long)
+    known = (lab.get("colours") or {})
+    colours = torch.tensor([rgb(known[k]) if known.get(k) else [0, 0, 0] for k in COLOURS], dtype=torch.float32)
+    weight = torch.tensor([float(bool(known.get(k))) for k in COLOURS])
+    weight[COLOURS.index("accentCap")] *= float(lab.get("accent", False))
+    return names, colours, weight
+
+
+def key_step1(row, mask, corners, size):
+    """What the first pass learns from a key batch's view (finder_data.FakeBoards step1): its mask (and whether one
+    is known), the case top's corners as shares of the view, whether they are in it, the names and colours."""
+    m = torch.from_numpy(np.asarray(mask, np.float32) / 255)[None] if mask is not None else torch.zeros(1, size, size)
+    c = np.asarray(corners, np.float32) if corners is not None else np.full((4, 2), 0.5, np.float32)
+    inside = float(corners is not None and ((c > -0.02) & (c < 1.02)).all() and row.get("area", 0) > 0.02)
+    names, colours, weight = labels_of(row)
+    return m, torch.from_numpy(c), torch.tensor(inside), names, colours, weight, torch.tensor(float(mask is not None))
 
 
 def gold_entries():
@@ -141,11 +176,15 @@ def slim(row):
     return {k: row[k] for k in ("id", "seed", "labels", "corners", "area") if k in row}
 
 
-def losses(out, m, corners, inside, names, colours, weight):
+def losses(out, m, corners, inside, names, colours, weight, has_mask=None):
     logit = out["mask"]
     p = torch.sigmoid(logit)
     dice = 1 - (2 * (p * m).sum((1, 2, 3)) + 1) / (p.sum((1, 2, 3)) + m.sum((1, 2, 3)) + 1)
-    mask = F.binary_cross_entropy_with_logits(logit, m) + dice.mean()
+    if has_mask is None:
+        mask = F.binary_cross_entropy_with_logits(logit, m) + dice.mean()
+    else:                                                    # a key batch: real key photos have no mask here
+        per = F.binary_cross_entropy_with_logits(logit, m, reduction="none").mean((1, 2, 3)) + dice
+        mask = (per * has_mask).sum() / len(per)
     corner = ((out["corners"] - corners.clamp(0, 1)).abs().sum(-1).mean(-1) * inside).sum() / inside.sum().clamp(min=1)
     name = 0
     for j, k in enumerate(VOCAB):
@@ -156,6 +195,35 @@ def losses(out, m, corners, inside, names, colours, weight):
         name = name + (ce * keep).sum() / len(ce)
     colour = ((out["colours"] - colours).abs().sum(-1) * weight).sum() / weight.sum().clamp(min=1)
     return {"mask": mask, "corner": 5 * corner, "name": name, "colour": 3 * colour}
+
+
+def key_losses(keys, heat, quad, qw, hw, col, cw, st, sw, a):
+    """The key head's losses, as train-finder.py's: heat (focal), the corners, the colours and the sticker."""
+    k = {n: v.float() for n, v in keys.items()}
+    return {"keyHeat": a.key_weight * focal(k["heat"], heat, hw), "keyQuad": a.key_weight * a.quad_weight * quad_loss(k["quad"], quad, qw),
+            "keyColour": a.key_weight * a.key_colour_weight * colour_loss(k["colour"], col, cw),
+            "keySticker": a.key_weight * a.sticker_weight * sticker_loss(k["sticker"], st, sw)}
+
+
+class KeysOnly(torch.nn.Module):
+    """The one model as the finder's scoring wants it: heat, quad, colour, sticker."""
+
+    def __init__(self, net):
+        super().__init__()
+        self.net = net
+
+    def forward(self, x):
+        k = self.net(x)["keys"]
+        return k["heat"], k["quad"], k["colour"], k["sticker"]
+
+
+def endless(loader, sampler, epoch):
+    """A loader's batches without end, each pass a new order of draws (set_epoch where the sampler has it)."""
+    while True:
+        if hasattr(sampler, "set_epoch"):
+            sampler.set_epoch(epoch)
+        epoch += 1
+        yield from loader
 
 
 def teaching(out, taught, temperature=2.0):
@@ -305,6 +373,18 @@ def main():
     ap.add_argument("--share", action="append", default=[], metavar="FOLDER=FRACTION",
                     help="draw this --extra folder's photos this fraction of the time, whatever the other sets' sizes, e.g. "
                     "keyboard-from-photo/training/data/real/train=0.1; the other sets split the rest by size")
+    ap.add_argument("--keys", nargs="*", default=[], help="pass-2 sets (photos/, masks/, scenes.jsonl, boards/): the key head joins and learns from them")
+    ap.add_argument("--key-real", nargs="*", default=[], help="real photos' trusted key boxes (keys/finder-real-boxes.py's finder-boxes.jsonl)")
+    ap.add_argument("--key-real-share", type=float, default=0.1, help="the real key boxes' share of the key batches' draws")
+    ap.add_argument("--key-input", type=int, default=1024, help="the key batches' side in pixels")
+    ap.add_argument("--key-batch", type=int, default=8, help="the key batches' size (each GPU's)")
+    ap.add_argument("--key-share", type=float, default=0.5, help="the share of steps that are key batches")
+    ap.add_argument("--key-weight", type=float, default=1.0, help="the key head's losses against the first pass's")
+    ap.add_argument("--quad-weight", type=float, default=1.0)
+    ap.add_argument("--key-colour-weight", type=float, default=0.5)
+    ap.add_argument("--sticker-weight", type=float, default=0.5)
+    ap.add_argument("--key-held", type=int, default=100, help="held-out key photos per set")
+    ap.add_argument("--checkpointing", action="store_true", help="recompute the backbone's activations (less memory)")
     a = ap.parse_args()
     ddp = distributed()                                      # (rank, local rank, world) under torchrun, else None
     rank, world = (ddp[0], ddp[2]) if ddp else (0, 1)
@@ -366,7 +446,32 @@ def main():
         sampler = torch.utils.data.distributed.DistributedSampler(sets, num_replicas=world, rank=rank, shuffle=True, seed=a.seed)
     loader = DataLoader(sets, batch_size=a.batch, shuffle=sampler is None, sampler=sampler, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
     held_loader = DataLoader(Scenes(held, False), batch_size=32, num_workers=a.workers) if lead else None
-    net = ReaderNet(pretrained=not a.from_run, backbone=a.backbone, input=a.input, heads=a.heads).to(device)
+    key_loader = key_sampler = None
+    key_held = {}
+    if a.keys:                                               # the key sets: every 20th board held out, as the finder's
+        key_sets = []
+        for folder in a.keys:
+            rows = set_rows(folder)
+            assert not gold_ids & {r["id"] for r in rows}, f"gold photos among the key set {folder}"
+            key_sets.append(FakeBoards(folder, [r for r in rows if r["seed"] % HELD_OUT], a.key_input, True,
+                                       step1=functools.partial(key_step1, size=a.key_input)))
+            key_held[Path(folder).name] = FakeBoards(folder, [r for r in rows if not r["seed"] % HELD_OUT][:a.key_held], a.key_input, False)
+        real = []
+        for path in a.key_real:
+            real.append(RealBoxes(path, a.key_input))
+            real[-1].step1 = functools.partial(key_step1, size=a.key_input)
+        fake_n, real_n = sum(map(len, key_sets)), sum(map(len, real))
+        share = a.key_real_share if real_n else 0.0
+        key_weights = [(1 - share) / fake_n] * fake_n + ([share / real_n] * real_n if real_n else [])
+        key_data = torch.utils.data.ConcatDataset(key_sets + real)
+        key_sampler = SplitWeightedSampler(key_weights, len(key_data), rank, world, a.seed)
+        key_loader = DataLoader(key_data, batch_size=a.key_batch, sampler=key_sampler, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
+        if lead:
+            print(f"keys: {fake_n} fake photos in {len(key_sets)} sets, {real_n} real ({share:.0%} of key draws), "
+                  f"{sum(map(len, key_held.values()))} held out; {a.key_share:.0%} of steps at {a.key_input} px", flush=True)
+    net = ReaderNet(pretrained=not a.from_run, backbone=a.backbone, input=a.input, heads=a.heads, keys=bool(a.keys)).to(device)
+    if a.checkpointing:
+        net.checkpointing()
     if a.from_run:
         state, grown = fit_vocab(net, torch.load(RUNS / a.from_run / "model.pt", map_location=device))
         net.load_state_dict(state)
@@ -387,10 +492,11 @@ def main():
     out_dir = RUNS / a.name
     if lead:
         out_dir.mkdir(parents=True, exist_ok=True)
-    metrics = {"args": vars(a), "data": {"train": len(train), "extra": sum(len(e) for e in extra), "held": len(held), "gold": len(gold_ids)}, "history": []}
+    metrics = {"args": vars(a), "data": {"train": len(train), "extra": sum(len(e) for e in extra), "held": len(held), "gold": len(gold_ids),
+                                         **({"keys": len(key_loader.dataset), "keysHeld": {k: len(v) for k, v in key_held.items()}} if a.keys else {})}, "history": []}
     if ddp:
         metrics["distributed"] = {"world": world, "globalBatch": a.batch * world, "lr": lr}
-    best, step, started, running = -1, 0, time.time(), {}
+    best, step, started, running = float("-inf"), 0, time.time(), {}   # a first score below -1 (an untrained net) is still kept
     checkpoint = out_dir / "checkpoint.pt"
     if a.resume and checkpoint.exists():                   # a machine that went down: on from the last score
         saved = torch.load(checkpoint, map_location=device, weights_only=False)
@@ -409,52 +515,60 @@ def main():
             net, device_ids=[ddp[1]] if cuda else None, find_unused_parameters=False)
         torch.distributed.barrier()                          # everyone has read the checkpoint before rank 0 writes the next one
     first = step
-    epoch = step // max(1, len(loader))                      # a resumed run goes on to a new order of draws
+    scene_batches = endless(loader, sampler, step // max(1, len(loader)))   # a resumed run goes on to a new order of draws
+    key_batches = endless(key_loader, key_sampler, step // max(1, len(key_loader))) if a.keys else None
     while step < a.steps:
-        if ddp:
-            sampler.set_epoch(epoch)
-        epoch += 1
-        for x, m, corners, inside, names, colours, weight in loader:
-            x, m, corners, inside = x.to(device), m.to(device), corners.to(device), inside.to(device)
-            names, colours, weight = names.to(device), colours.to(device), weight.to(device)
-            with torch.autocast("cuda", dtype=torch.bfloat16, enabled=a.amp and cuda):
-                out = net(x)
-                if teacher is not None:
-                    with torch.no_grad():
-                        taught = teacher(x)
-            out = {k: ({n: t.float() for n, t in v.items()} if isinstance(v, dict) else v.float()) for k, v in out.items()}
-            parts = losses(out, m, corners, inside, names, colours, weight)
-            if teacher is not None:
-                taught = {k: ({n: t.float() for n, t in v.items()} if isinstance(v, dict) else v.float()) for k, v in taught.items()}
-                parts.update({k: a.teach * v for k, v in teaching(out, taught).items()})
-            loss = sum(parts.values())
-            opt.zero_grad(set_to_none=True)
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(net.parameters(), 5.0)
-            opt.step()
-            sched.step()
-            step += 1
-            for k, v in parts.items():
-                running[k] = 0.98 * running.get(k, v.item()) + 0.02 * v.item()
-            if step % 50 == 0 and lead:
-                print(f"step {step} {(time.time() - started) / (step - first):.2f} s/step " + " ".join(f"{k} {v:.3f}" for k, v in running.items()), flush=True)
-            if (step % a.every == 0 or step == a.steps) and lead:   # the others go on and wait at the next gradient
-                held_score = score_held(model, held_loader, device)
-                gold_iou = score_gold(model, gold, device)
-                score = gold_iou + held_score["refAcc"] + held_score["languageAcc"] - 2 * held_score["cornerErr"] - 2 * held_score["colourErr"]
-                metrics["history"].append({"step": step, "goldMaskIoU": gold_iou, **held_score, "score": round(score, 4), "minutes": round((time.time() - started) / 60, 1)})
-                print(json.dumps(metrics["history"][-1]), flush=True)
-                if score > best:
-                    best = score
-                    torch.save(model.state_dict(), out_dir / "model.pt")
-                    metrics["best"] = metrics["history"][-1]
-                torch.save(model.state_dict(), out_dir / "model-last.pt")
-                (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=1) + "\n")
-                torch.save({"net": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "step": step, "best": best,
-                            "bestRow": metrics.get("best"), "running": running, "history": metrics["history"]}, checkpoint.with_suffix(".tmp"))
-                checkpoint.with_suffix(".tmp").replace(checkpoint)  # whole or not at all, even if the machine stops mid-write
-            if step >= a.steps:
-                break
+        # this step's kind, alike on every rank: a key batch in --key-share of the steps, spread evenly
+        if a.keys and math.floor((step + 1) * a.key_share) > math.floor(step * a.key_share):
+            x, heat, quad, qw, hw, col, cw, st, sw, m, corners, inside, names, colours, weight, has_mask = (t.to(device, non_blocking=True) for t in next(key_batches))
+        else:
+            x, m, corners, inside, names, colours, weight = (t.to(device) for t in next(scene_batches))
+            heat = has_mask = None
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=a.amp and cuda):
+            out = net(x)
+            if teacher is not None and heat is None:
+                with torch.no_grad():
+                    taught = teacher(x)
+        out = {k: ({n: t.float() for n, t in v.items()} if isinstance(v, dict) else v.float()) for k, v in out.items()}
+        parts = losses(out, m, corners, inside, names, colours, weight, has_mask)
+        if heat is not None:
+            parts.update(key_losses(out["keys"], heat, quad, qw, hw, col, cw, st, sw, a))
+        if teacher is not None and heat is None:
+            taught = {k: ({n: t.float() for n, t in v.items()} if isinstance(v, dict) else v.float()) for k, v in taught.items()}
+            parts.update({k: a.teach * v for k, v in teaching(out, taught).items()})
+        loss = sum(parts.values())
+        if a.keys and heat is None:                          # the key head unused on a scene batch: a zero gradient, so DDP
+            loss = loss + 0 * sum(v.sum() for v in out["keys"].values())   # finds every parameter in every step
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(net.parameters(), 5.0)
+        opt.step()
+        sched.step()
+        step += 1
+        for k, v in parts.items():
+            running[k] = 0.98 * running.get(k, v.item()) + 0.02 * v.item()
+        if step % 50 == 0 and lead:
+            print(f"step {step} {(time.time() - started) / (step - first):.2f} s/step " + " ".join(f"{k} {v:.3f}" for k, v in running.items()), flush=True)
+        if (step % a.every == 0 or step == a.steps) and lead:   # the others go on and wait at the next gradient
+            held_score = score_held(model, held_loader, device)
+            gold_iou = score_gold(model, gold, device)
+            score = gold_iou + held_score["refAcc"] + held_score["languageAcc"] - 2 * held_score["cornerErr"] - 2 * held_score["colourErr"]
+            found = {}
+            if a.keys:                                   # the key head as the finder is scored: recall, precision, IoU, colours, stickers
+                found = score_keys(KeysOnly(model), key_held, device)
+                score += found["all"]["recall"] + found["all"]["precision"] + (found["all"]["iou"] or 0)
+            metrics["history"].append({"step": step, "goldMaskIoU": gold_iou, **held_score, **({"keys": found} if found else {}),
+                                       "score": round(score, 4), "minutes": round((time.time() - started) / 60, 1)})
+            print(json.dumps(metrics["history"][-1]), flush=True)
+            if score > best:
+                best = score
+                torch.save(model.state_dict(), out_dir / "model.pt")
+                metrics["best"] = metrics["history"][-1]
+            torch.save(model.state_dict(), out_dir / "model-last.pt")
+            (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=1) + "\n")
+            torch.save({"net": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "step": step, "best": best,
+                        "bestRow": metrics.get("best"), "running": running, "history": metrics["history"]}, checkpoint.with_suffix(".tmp"))
+            checkpoint.with_suffix(".tmp").replace(checkpoint)  # whole or not at all, even if the machine stops mid-write
     if ddp:
         torch.distributed.barrier()                          # rank 0 has written the last score
         torch.distributed.destroy_process_group()

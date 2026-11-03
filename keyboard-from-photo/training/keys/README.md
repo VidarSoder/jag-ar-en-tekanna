@@ -57,6 +57,10 @@ photos, things lying on the keys, glare. From seed 606000 printed icons; from 62
 drawn evenly by kind, harder light, hands, close, far and low shots, and language stickers; from 660000 the
 light people photograph boards in (a desk lamp, RGB backlight, a monitor, night, window light, a second light).
 
+The same head also sits on the big teacher itself (the one model, `reader/train-reader.py --keys`, model.py's
+KeyHead with the finder's names, so a finder run's head weights fit): the plan is one network for step 1 and every
+key, scored head by head against t1 and a separate finder (`reader/compare-heads.py`).
+
 Two more heads say what each found key looks like (2026-11-02): **colour**, the cap's true colour and its
 legend's, as the board was made (the cap under any sticker), set against the photo's own average inside the cap
 top to tell a lamp or the sun from a cap that really is another colour; and **sticker**, whether one is on the cap,

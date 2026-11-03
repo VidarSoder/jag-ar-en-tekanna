@@ -104,6 +104,29 @@ class EveryHeadLearnsTest(unittest.TestCase):
     def test_convnext(self):                           # the teachers' family (small has large's depths, 3-3-27-3)
         self.check("convnext_small", "keyboard")
 
+    def test_one_model_both_kinds_of_batch(self):
+        """With the key head (--keys): a scene batch (the key head's zero term, as the trainer adds it) and a key
+        batch with nothing known (a real photo's: no mask, no keys) both reach every parameter."""
+        torch.manual_seed(0)
+        net = ReaderNet(pretrained=False, backbone="repvit_m0_9", input=64, heads="keyboard", keys=True)
+        a = mock.Mock(key_weight=1.0, quad_weight=1.0, key_colour_weight=0.5, sticker_weight=0.5)
+        n, x = 2, torch.rand(2, 3, 64, 64)
+        m, corners, inside = torch.zeros(n, 1, 64, 64), torch.rand(n, 4, 2), torch.zeros(n)
+        names = torch.full((n, len(VOCAB)), -1, dtype=torch.long)
+        colours, weight = torch.zeros(n, len(COLOURS), 3), torch.zeros(n, len(COLOURS))
+        out = net(x)
+        loss = sum(train_reader.losses(out, m, corners, inside, names, colours, weight).values()) + 0 * sum(v.sum() for v in out["keys"].values())
+        loss.backward()
+        self.assertEqual([k for k, p in net.named_parameters() if p.grad is None], [])
+        net.zero_grad(set_to_none=True)
+        out = net(x)
+        h = 16
+        zeros = lambda c: torch.zeros(n, c, h, h)        # noqa: E731
+        parts = train_reader.losses(out, m, corners, inside, names, colours, weight, has_mask=torch.zeros(n))
+        parts.update(train_reader.key_losses(out["keys"], zeros(1), zeros(8), zeros(1), torch.ones(n, 1, h, h), zeros(6), zeros(2), zeros(8), zeros(2), a))
+        sum(parts.values()).backward()
+        self.assertEqual([k for k, p in net.named_parameters() if p.grad is None], [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -86,12 +86,12 @@ class FakeBoards(Dataset):
         return len(self.rows)
 
     def item(self, i, rng):
-        row = self.rows[i]
+        row = compact(self.rows[i])
         photo = Image.open(self.folder / "photos" / f"{row['id']}.jpg").convert("RGB")
         w, h = photo.size
-        tops = [(np.asarray(k["top"], float) * [w, h], k["seen"] >= SEEN) for k in row["keys"]]
+        tops = [(q.astype(float) * [w, h], seen >= SEEN) for q, seen in zip(row["tops"], row["seen"])]
         known = board_labels(self.folder, row["seed"])
-        labels = [known.get(k["i"], {"cap": None, "legend": None, "sticker": None}) for k in row["keys"] if k["seen"] >= SEEN] if known else None
+        labels = [known.get(int(k), {"cap": None, "legend": None, "sticker": None}) for k, seen in zip(row["index"], row["seen"]) if seen >= SEEN] if known else None
         return photo, [q for q, ok in tops if ok], [q for q, ok in tops if not ok], False, labels
 
     def __getitem__(self, i):
@@ -145,10 +145,21 @@ class RealBoxes(FakeBoards):
         return None, None                                     # its mask and corners are not known here
 
 
+def compact(row):
+    """A pass-2 scene row with its keys as three arrays (cap tops n x 4 x 2, seen, the board's key index) and only
+    what training reads: a list of dicts per key, in every data worker of every GPU, ran a machine out of memory."""
+    if "tops" in row:
+        return row
+    keys = row["keys"]
+    return {**{k: row[k] for k in ("id", "seed", "labels", "corners", "area") if k in row},
+            "tops": np.asarray([k["top"] for k in keys], np.float32).reshape(-1, 4, 2),
+            "seen": np.asarray([k["seen"] for k in keys], np.float32), "index": np.asarray([k["i"] for k in keys], np.int32)}
+
+
 def set_rows(folder):
     folder = Path(folder)
-    rows = [json.loads(line) for line in (folder / "scenes.jsonl").read_text().splitlines() if line.strip()]
-    return [r for r in rows if r.get("keys") and (folder / "photos" / f"{r['id']}.jpg").exists()]
+    rows = (json.loads(line) for line in (folder / "scenes.jsonl").read_text().splitlines() if line.strip())
+    return [compact(r) for r in rows if r.get("keys") and (folder / "photos" / f"{r['id']}.jpg").exists()]
 
 
 @torch.no_grad()

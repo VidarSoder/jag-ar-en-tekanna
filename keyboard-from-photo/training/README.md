@@ -75,6 +75,16 @@ many photos:
 `--workers` is per GPU too (4 x 8 data workers here: keep it under the machine's cores). torchrun
 sets OMP_NUM_THREADS=1 for each process.
 
+### One model that knows it all (t2)
+
+`train-reader.py --keys <pass-2 sets>` gives the reader the key finder's head on the same backbone (`model.py`
+KeyHead) and trains both: in `--key-share` of the steps (alike on every rank) a key batch at `--key-input` px (1024:
+keys need the pixels) teaches the key head and, from the same view, the first pass's heads (the set's masks,
+corners, names and colours); the other steps are the usual scene batches at `--input`. `--from-run t1-large-dinov3`
+starts from the big teacher, the key head fresh; `--checkpointing` keeps ConvNeXt-Large at 1024 px in memory; real
+key boxes join with `--key-real`. Scored on both (the key head as `keys/score-finder.py` scores a finder, which
+also takes such a run). `reader/compare-heads.py` sets it head by head against t1 and a separate finder.
+
 ### The synthetic photos' look (v2, 2026-10-31)
 
 Synthetic photos are drawn as a phone takes them (`synth/scene.js`, `phone-camera.js`,
@@ -217,7 +227,9 @@ training/
 │   ├── vocab.json     the names it reads, one list per head (append only: a trained model depends on the order),
 │   │                  each layout's form size and standard, the build's mechanism: shared with the page and the builder
 │   ├── vocab.py       reads vocab.json; --append adds new layouts, products and study boards at the end
-│   ├── model.py       MobileNetV3 encoder, a decoder for the mask and corner heat maps, heads for names and colours
+│   ├── model.py       MobileNetV3 encoder, a decoder for the mask and corner heat maps, heads for names and colours;
+│   │                  with keys=True the key finder's head too (KeyHead: every key's cap top, colours, sticker)
+│   ├── compare-heads.py  the one model against the separate ones, head by head (gold, reference boards' keys)
 │   ├── train-reader.py  training on the synthetic photos, scored on held-out boards and the gold masks
 │   │                  (--teacher <run>: also learn to match a bigger run's answers, distillation;
 │   │                  --share <extra folder>=<fraction>: draw that set a fixed share, so the real photos
