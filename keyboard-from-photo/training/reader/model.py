@@ -14,7 +14,11 @@ time and 16.9 MB in float16 against 10.5 at 512 px); TimmTaps below follows that
   the legends' language, standard, size, cap profile, build, keys framed or floating, split) and the
   colours (case, alpha cap and legend, modifier cap, accent cap; sRGB 0-1). With heads "keyboard"
   the pool is the whole photo's mean and the mean over the keyboard (weighted by the model's own
-  mask), as the mug part's reading head does on the cup: a desk round the board weighs less.
+  mask), as the mug part's reading head does on the cup: a desk round the board weighs less;
+- with keys (a timm backbone; the one model that knows it all, the owner's aim, 2026-11-02): every key's cap
+  top, from a small feature pyramid over the encoder's strides 4-32 (KeyHead, the key finder's head,
+  keys/finder.py): per cell at stride 4 a key centre's heat, its four corners, the cap's and legend's true
+  colours and its sticker. Further per-key heads (a key's legends, as k3 reads them) join KeyHead's dict.
 """
 
 import json
@@ -86,8 +90,33 @@ def soft_argmax(maps):
     return torch.stack([(p.sum(2) * xs).sum(-1), (p.sum(3) * ys).sum(-1)], -1)
 
 
+class KeyHead(nn.Module):
+    """The key finder's pyramid and heads (keys/finder.py's FinderNet without its backbone, the same names, so a
+    finder run's weights fit): from features at strides 4, 8, 16 and 32, at stride 4 heat (1), quad (8),
+    colour (6) and sticker (8). A head added later starts fresh on an older run (fit_vocab)."""
+
+    OUTPUTS = {"heat": 1, "quad": 8, "colour": 6, "sticker": 8}
+
+    def __init__(self, channels, width=128):
+        super().__init__()
+        self.lateral = nn.ModuleList(nn.Conv2d(c, width, 1) for c in channels)
+        self.smooth = nn.Sequential(nn.Conv2d(width, width, 3, padding=1), nn.GroupNorm(16, width), nn.ReLU(inplace=True),
+                                    nn.Conv2d(width, width, 3, padding=1), nn.GroupNorm(16, width), nn.ReLU(inplace=True))
+        for name, out in self.OUTPUTS.items():
+            self.add_module(name, nn.Sequential(nn.Conv2d(width, width, 3, padding=1), nn.ReLU(inplace=True), nn.Conv2d(width, out, 1)))
+        nn.init.constant_(self.heat[-1].bias, -4.6)           # most cells are not a key's centre (CenterNet's prior)
+        with torch.no_grad():
+            self.sticker[-1].bias[0] = -3.0                   # most caps carry no sticker
+
+    def forward(self, f4, f8, f16, f32):
+        f4, f8, f16, f32 = (l(f) for l, f in zip(self.lateral, (f4, f8, f16, f32)))
+        up = lambda a, b: b + F.interpolate(a, size=b.shape[-2:], mode="bilinear", align_corners=False)   # noqa: E731
+        y = self.smooth(up(up(up(f32, f16), f8), f4))
+        return {name: getattr(self, name)(y) for name in self.OUTPUTS}
+
+
 class ReaderNet(nn.Module):
-    def __init__(self, pretrained=True, backbone="mnv3l", input=INPUT, heads="mean"):
+    def __init__(self, pretrained=True, backbone="mnv3l", input=INPUT, heads="mean", keys=False):
         super().__init__()
         self.input, self.heads = input, heads
         self.taps = None
@@ -108,6 +137,11 @@ class ReaderNet(nn.Module):
         self.trunk = nn.Sequential(nn.Linear(c32 * (2 if heads == "keyboard" else 1), 512), nn.Hardswish(), nn.Dropout(0.2))
         self.names = nn.ModuleDict({k: nn.Linear(512, len(v)) for k, v in VOCAB.items()})
         self.colours = nn.Linear(512, 3 * len(COLOURS))
+        if keys:
+            assert self.taps is not None, "the key head needs a timm backbone"
+            self.keys = KeyHead((c4, c8, c16, c32))
+        else:
+            self.keys = None
         self.register_buffer("mean", torch.tensor(mean).view(1, 3, 1, 1))
         self.register_buffer("std", torch.tensor(std).view(1, 3, 1, 1))
 
@@ -134,16 +168,25 @@ class ReaderNet(nn.Module):
         return {"mask": F.interpolate(pix[:, :1], size=rgb.shape[-2:], mode="bilinear", align_corners=False),
                 "corners": soft_argmax(pix[:, 1:]),
                 "names": {k: head(g) for k, head in self.names.items()},
-                "colours": torch.sigmoid(self.colours(g)).view(-1, len(COLOURS), 3)}
+                "colours": torch.sigmoid(self.colours(g)).view(-1, len(COLOURS), 3),
+                **({"keys": self.keys(f4, f8, f16, f32)} if self.keys is not None else {})}
+
+    def checkpointing(self):
+        """Recompute the backbone's activations in the backward pass (less memory; timm backbones)."""
+        self.taps.body.set_grad_checkpointing(True)
 
 
 def fit_vocab(net, state):
     """A trained state on today's vocab, which may be longer (vocab.py only ever appends): each
     head's known rows are kept, a name it never learned gets weight 0 and bias -10 (never picked
-    until trained), and a head it never had starts fresh. Returns the heads that were padded or new."""
+    until trained), and a head it never had starts fresh, as does the key head (or one of its heads) on a run
+    trained without it. Returns the heads that were padded or new."""
     own = net.state_dict()
     grown = set()
     for key, value in own.items():
+        if key.startswith("keys.") and key not in state:
+            state[key] = value
+            grown.add(".".join(key.split(".")[:2]))
         if not key.startswith("names."):
             continue
         if key not in state:
@@ -161,7 +204,8 @@ def load_run(run, map_location="cpu"):
     """A trained run's reader (runs/<name>/), with the backbone it was trained with, on today's vocab."""
     run = Path(run)
     args = json.loads((run / "metrics.json").read_text())["args"]
-    net = ReaderNet(pretrained=False, backbone=args.get("backbone", "mnv3l"), input=args.get("input", INPUT), heads=args.get("heads", "mean"))
+    net = ReaderNet(pretrained=False, backbone=args.get("backbone", "mnv3l"), input=args.get("input", INPUT), heads=args.get("heads", "mean"),
+                    keys=bool(args.get("keys")))
     state, _ = fit_vocab(net, torch.load(run / "model.pt", map_location=map_location))
     net.load_state_dict(state)
     return net.eval()

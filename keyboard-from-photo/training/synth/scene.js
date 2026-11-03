@@ -21,6 +21,10 @@
 // A board with `finder: 2` (from seed 620000) also gets, from a fifth stream: sun through blinds, coloured light, a dim
 // room (a desk lamp, more noise), a phone's flash on glossy caps, hands resting on the keys, close-ups of part of the
 // board, far shots and low angles. `scene2` in the photo's facts says which.
+// A board with `finder: 3` (from seed 660000) is lit, from a sixth stream, the ways people photograph boards: a warm
+// desk lamp, a gaming board's RGB backlight in a dark room (legends and plate glowing, one colour or a wave), a
+// monitor's cool glow, night (a screen or a lamp, high ISO), sun through a window (a sharp patch, the frame's shadow),
+// the flash, blinds, coloured or dim light as level 2, often shiny caps and at times a second light; `scene2.added`.
 // scene-v1.js is the look before this one, unchanged.
 
 import * as THREE from "three";
@@ -187,7 +191,9 @@ export async function createScenes(canvas, scenery) {
       surface.capRough = round(shine, 2);
       sun.intensity = between(rx, 2.5, 5);
     }
-    const light = finder2 ? weighted(ry, [["room", 34], ["blinds", 18], ["coloured", 16], ["dim", 15], ["flash", 17]]) : "room";
+    const finder3 = keys && board.finder >= 3, rz = random(base ^ 0x2545f491);
+    const light = finder3 ? weighted(rz, [["room", 8], ["lamp", 14], ["rgb", 13], ["monitor", 12], ["night", 10], ["window", 13], ["flash", 12], ["blinds", 6], ["coloured", 6], ["dim", 6]])
+      : finder2 ? weighted(ry, [["room", 34], ["blinds", 18], ["coloured", 16], ["dim", 15], ["flash", 17]]) : "room";
     const lights = [];
     if (light === "blinds") {                             // sun through blinds: stripes of hard light across the keys
       const c = new OffscreenCanvas(256, 256), g = c.getContext("2d"), period = between(ry, 14, 40), open = between(ry, 0.35, 0.7);
@@ -232,6 +238,128 @@ export async function createScenes(canvas, scenery) {
       if (surface) surface.capRough = round(shine, 2);
       scene.environmentIntensity *= between(ry, 0.2, 0.6);
       sun.intensity *= between(ry, 0.1, 0.5);
+    }
+    // Level 3 (finder: 3): the light people really photograph their boards in, each from the sixth stream. Places
+    // are in the board's frame (its back toward -z, the typist at +z); a light's strength is the light it puts on
+    // the board's middle, so it holds against the room whatever its distance.
+    const added = [], centre3 = holder.localToWorld(new THREE.Vector3(0, extent.y, 0));
+    const aim = (l, x, y, z, strength) => {
+      l.position.copy(holder.localToWorld(new THREE.Vector3(x, y, z)));
+      l.intensity = strength * l.position.distanceToSquared(centre3);
+      if (l.target) { l.target.position.copy(holder.localToWorld(new THREE.Vector3(between(rz, -0.25, 0.25) * extent.x, 0, between(rz, -0.25, 0.25) * extent.z))); scene.add(l.target); }
+      scene.add(l);
+      lights.push(l);
+    };
+    const cookie = (paint) => {                          // a light's pattern (its map), black at the cone's edge
+      const c = new OffscreenCanvas(256, 256), g = c.getContext("2d");
+      g.fillStyle = "#000"; g.fillRect(0, 0, 256, 256);
+      g.translate(128, 128); g.rotate(between(rz, 0, Math.PI)); g.fillStyle = "#fff";
+      paint(g);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    };
+    const shadowed = (l, soft) => { l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -0.0005; l.shadow.radius = soft; };
+    const lamp = (strength) => {                          // a desk lamp: warm, close, to one side, shining down on the board
+      const l = new THREE.SpotLight(new THREE.Color().setHSL(between(rz, 0.06, 0.11), between(rz, 0.35, 0.85), 0.6), 1, 0, between(rz, 0.6, 1.1), between(rz, 0.3, 0.8), 2);
+      shadowed(l, between(rz, 1, 4));
+      const side = rz() < 0.5 ? -1 : 1;
+      aim(l, side * (extent.x / 2 + between(rz, 0.05, 0.3)), between(rz, 0.2, 0.5), between(rz, -0.6, 0.3) * extent.z, strength);
+      added.push("lamp");
+    };
+    const monitor = (strength) => {                       // a screen behind the board: cool, broad, soft, from the front and above
+      const l = new THREE.SpotLight(new THREE.Color().setHSL(between(rz, 0.56, 0.64), between(rz, 0.05, 0.45), 0.7), 1, 0, 1.2, 1, 2);
+      shadowed(l, between(rz, 6, 12));
+      aim(l, between(rz, -0.2, 0.2) * extent.x, between(rz, 0.15, 0.4), -extent.z / 2 - between(rz, 0.15, 0.45), strength);
+      added.push("monitor");
+    };
+    const windowLight = (strength) => {                   // sun through a window: a sharp bright patch with the frame's shadow
+      const panes = [1 + Math.floor(rz() * 2), 1 + Math.floor(rz() * 3)], pane = [between(rz, 35, 80), between(rz, 35, 90)], bar = between(rz, 3, 9);
+      const off = [between(rz, -45, 45), between(rz, -45, 45)];
+      const map = cookie((g) => {
+        for (let i = 0; i < panes[0]; i++) for (let j = 0; j < panes[1]; j++)
+          g.fillRect(off[0] + i * (pane[0] + bar) - (panes[0] * (pane[0] + bar)) / 2, off[1] + j * (pane[1] + bar) - (panes[1] * (pane[1] + bar)) / 2, pane[0], pane[1]);
+      });
+      const l = new THREE.SpotLight(new THREE.Color().setHSL(between(rz, 0.08, 0.14), between(rz, 0, 0.35), 1), 1, 0, Math.atan(radius * 1.5), 0, 0);
+      l.map = map;
+      shadowed(l, between(rz, 0.5, 1.5));
+      const up = between(rz, 0.35, 0.9), turn = between(rz, 0, Math.PI * 2);
+      l.position.set(Math.cos(turn) * Math.cos(up), Math.sin(up), Math.sin(turn) * Math.cos(up)).multiplyScalar(2);
+      l.intensity = strength;
+      scene.add(l, l.target);
+      lights.push(l);
+      added.push("window");
+    };
+    const glow = () => {                                  // a coloured lamp or LED strip near the board
+      const l = new THREE.PointLight(new THREE.Color().setHSL(rz(), between(rz, 0.7, 1), 0.55), 1, 0, 2);
+      const a = between(rz, 0, Math.PI * 2);
+      aim(l, Math.cos(a) * radius * between(rz, 0.8, 1.4), between(rz, 0.03, 0.3), Math.sin(a) * radius * between(rz, 0.8, 1.4), between(rz, 0.5, 2));
+      added.push("glow");
+    };
+    let gain3 = 1, evDark = 0;                            // a dark scene's noise, and the phone keeping it dark
+    if (light === "lamp") {
+      scene.environmentIntensity *= between(rz, 0.12, 0.45);
+      sun.intensity *= between(rz, 0.05, 0.3);
+      lamp(between(rz, 1.5, 4));
+      gain3 = between(rz, 1, 2.5);
+    } else if (light === "monitor" || light === "night") {   // a screen's glow in a dark room; at night, little else
+      const night = light === "night";
+      evDark = night ? between(rz, -1.4, -0.5) : between(rz, -0.7, 0);
+      scene.environmentIntensity *= night ? between(rz, 0.02, 0.08) : between(rz, 0.1, 0.4);
+      sun.intensity *= night ? between(rz, 0, 0.06) : between(rz, 0.05, 0.3);
+      if (!night || rz() < 0.65) monitor(between(rz, 0.8, 2.5)); else lamp(between(rz, 0.4, 1.5));
+      gain3 = night ? between(rz, 4, 10) : between(rz, 1.5, 3.5);
+    } else if (light === "window") {
+      scene.environmentIntensity *= between(rz, 0.4, 0.9);
+      sun.intensity *= between(rz, 0.05, 0.2);
+      sun.shadow.radius = between(rz, 0.5, 1.5);
+      windowLight(between(rz, 3, 7));
+    } else if (light === "rgb") {                         // a gaming board's backlight in a dark room: legends and the plate glow
+      evDark = between(rz, -1.4, -0.5);
+      scene.environmentIntensity *= between(rz, 0.03, 0.2);
+      sun.intensity *= between(rz, 0.02, 0.15);
+      const wave = rz() < 0.55, colour = new THREE.Color().setHSL(rz(), between(rz, 0.7, 1), 0.5), power = between(rz, 2, 6);
+      const phase = rz(), spread = between(rz, 1, 6);
+      keyboard.traverse((o) => {
+        if (!o.isMesh) return;
+        const m = o.material;
+        if (m?.name === "keys" && m.map) {
+          m.onBeforeCompile = (s) => {
+            Object.assign(s.uniforms, { rgbColour: { value: colour }, rgbWave: { value: new THREE.Vector3(phase, spread, wave ? 1 : 0) }, rgbPower: { value: power } });
+            s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vRgbAt;")
+              .replace("#include <project_vertex>", "#include <project_vertex>\nvRgbAt = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+            // light shines through the legends (where the atlas is brighter than just round it), little through the cap
+            s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vRgbAt; uniform vec3 rgbColour; uniform vec3 rgbWave; uniform float rgbPower;")
+              .replace("#include <emissivemap_fragment>", `{
+                vec2 px = 8.0 / vec2(textureSize(map, 0));
+                float l = dot(texture2D(map, vMapUv).rgb, vec3(0.3, 0.59, 0.11));
+                float around = 0.25 * dot(texture2D(map, vMapUv + vec2(px.x, 0.0)).rgb + texture2D(map, vMapUv - vec2(px.x, 0.0)).rgb
+                  + texture2D(map, vMapUv + vec2(0.0, px.y)).rgb + texture2D(map, vMapUv - vec2(0.0, px.y)).rgb, vec3(0.3, 0.59, 0.11));
+                float lit = clamp((l - around) * 4.0, 0.0, 1.0) + 0.015 * l;   // a legend's strokes, brighter than the cap round them
+                vec3 hue = clamp(abs(mod((rgbWave.x + rgbWave.y * (vRgbAt.x + 0.5 * vRgbAt.z)) * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
+                totalEmissiveRadiance = mix(rgbColour, hue, rgbWave.z) * lit * rgbPower;
+              }`);
+          };
+          m.customProgramCacheKey = () => "rgb-backlight";
+          m.needsUpdate = true;
+        } else if (m?.name === "deck") {                  // the plate between the keys
+          m.emissive = wave ? new THREE.Color().setHSL(phase, 1, 0.5) : colour.clone();
+          m.emissiveIntensity = power * between(rz, 0.03, 0.15);
+          m.needsUpdate = true;
+        }
+      });
+      gain3 = between(rz, 2, 5);
+      added.push(wave ? "rgb-wave" : "rgb");
+    }
+    if (finder3 && light !== "rgb" && light !== "night" && rz() < 0.3) {   // shiny caps: glare where a hard light catches them
+      const shine = between(rz, 0.03, 0.18);
+      keyboard.traverse((o) => { if (o.isMesh && o.material?.name === "keys") { o.material.roughness = shine; o.material.needsUpdate = true; } });
+      if (surface) surface.capRough = round(shine, 2);
+      added.push("glossy");
+    }
+    if (finder3 && light !== "flash" && rz() < 0.35) {    // several lights at once
+      const more = weighted(rz, [["lamp", 30], ["monitor", 25], ["window", 15], ["glow", 30]]);
+      if (!added.includes(more)) ({ lamp: () => lamp(between(rz, 0.5, 2)), monitor: () => monitor(between(rz, 0.4, 1.5)), window: () => windowLight(between(rz, 1.5, 4)), glow })[more]();
     }
 
     // Things on the desk: mugs, phones, notebooks, a hand-sized lump; some in front of the board.
@@ -398,14 +526,14 @@ export async function createScenes(canvas, scenery) {
       quality: rf() < 0.2 ? between(rf, 0.6, 0.82) : between(rf, 0.82, 0.97),
     };
     fx.k2 = fx.k1 * between(rf, -0.3, 0.3);
-    const gain = light === "dim" ? between(ry, 2, 6) : 1;  // a dim room's higher ISO: more noise
+    const gain = light === "dim" ? between(ry, 2, 6) : gain3;  // a dim or dark room's higher ISO: more noise
     Object.assign(fx, { iso: fx.iso * gain, shot: fx.shot * gain, read: fx.read * gain * gain });
     if (keys) {                                           // tuned at 512 px: a larger photo is less shrunk from the phone's
       const grow = size / 512;                            // blur and blotches in pixels grow with it, noise less (from fewer pixels averaged)
       Object.assign(fx, { aperture: fx.aperture * grow, motion: fx.motion.map((m) => m * grow), blotch: fx.blotch * grow,
         shot: fx.shot * grow ** (2 * NOISE_GROWTH), read: fx.read * grow ** (2 * NOISE_GROWTH) });
     }
-    const bias = Math.max(-1, Math.min(0.8, gauss(rf) * 0.4));   // the scene fooling auto exposure, or the user's tap
+    const bias = Math.max(-1, Math.min(0.8, gauss(rf) * 0.4)) + evDark;   // the scene fooling auto exposure, or the user's tap
     const awb = between(rf, 0.7, 1.0), warmth = gauss(rf) * 0.02 - 0.01, tint = gauss(rf) * 0.012;
     // Auto exposure (centre-weighted log average to a mid grey) and white balance (part of the cast removed).
     const expose = (cells) => {
@@ -476,7 +604,7 @@ export async function createScenes(canvas, scenery) {
     return { jpg, png, meta: { look: "v2", area: area / (size * size), corners,
       camera: { fov: round(fov, 2), elevationDeg: round(elevation * 180 / Math.PI, 1), azimuthDeg: round(azimuth * 180 / Math.PI, 1), yawDeg: round(yaw * 180 / Math.PI, 1), aspect: round(aspect), fill: round(fill), cropped },
       ground, cable: !!cable, things: things.length, quality: round(fx.quality, 2), surface,
-      ...(finder2 ? { scene2: { light, hands, framing, low } } : {}),
+      ...(finder2 ? { scene2: { light, hands, framing, low, ...(finder3 ? { added } : {}) } } : {}),
       ...(keys ? { purpose: "keys", keys: keyTops, frame: [shot.frame.ox, shot.frame.oy, W, H],
         matrices: { model: keyboard.matrixWorld.elements.map((v) => round(v, 6)), view: camera.matrixWorldInverse.elements.map((v) => round(v, 6)),
           projection: camera.projectionMatrix.elements.map((v) => round(v, 6)), k: [round(fx.k1, 5), round(fx.k2, 5)] } } : {}),

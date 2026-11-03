@@ -30,6 +30,8 @@ From seed 620000 45 % of the unnamed boards' layouts are drawn evenly by kind (6
 ortholinear, Apple: layout_mix.py, its own stream), and their scenes get hard light, hands, close-ups, far and low shots
 (scene.js, `finder: 2`); 22 % carry language stickers on their letter keys (Cyrillic, Greek, Swedish, Norwegian,
 German: in a corner on clear film or paper, or over the whole cap; language_stickers.py, its own stream).
+From seed 660000 the scenes are lit as people photograph boards (scene.js, `finder: 3`: a desk lamp, RGB backlight,
+a monitor's glow, night, window light, the flash, shiny caps, several lights at once).
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --count 2000 [--start 0] [--jobs 8] [--variety keys] [--out <folder>] [--catalog-share 0.3]
 
@@ -62,6 +64,7 @@ from legend_layouts import legend_layouts  # noqa: E402
 from finder_variety import FIRST_SEED as FINDER_FROM, finder_variety  # noqa: E402
 from language_stickers import language_stickers  # noqa: E402
 from layout_mix import FIRST_SEED as SCENES_FROM, kinds, mixed_ref  # noqa: E402
+LIGHTS_FROM = 660000          # scene.js level 3: the lights people photograph boards in
 from personalise import personalise  # noqa: E402
 from printed_icons import printed_icons  # noqa: E402
 from vocab import COLOURS, LOOKS, MECHANISM, VOCAB, model_name, size_of, standard_of  # noqa: E402
@@ -517,7 +520,7 @@ def make(seed, variety="photo", out_dir=OUT):
     (out_dir / "glb" / f"{seed}.glb").write_bytes(data)
     out.write_text(json.dumps({"seed": seed, "keyboard": kb, "labels": labels, "cornersGl": to_gl(np.array(corners, float)).round(5).tolist(),
                                "sizeMm": [round(W, 1), round(D, 1)], **({"variety": variety, "keys": keys} if keys else {}),
-                               **({"finder": 2 if seed >= SCENES_FROM else True} if keys and seed >= FINDER_FROM else {})}, ensure_ascii=False))   # scene.js: the finder's photos
+                               **({"finder": 3 if seed >= LIGHTS_FROM else 2 if seed >= SCENES_FROM else True} if keys and seed >= FINDER_FROM else {})}, ensure_ascii=False))   # scene.js: the finder's photos
     return None
 
 

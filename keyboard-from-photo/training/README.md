@@ -27,13 +27,16 @@ at 2048 px from two views into data/keys (on the SSD), and a sheet of them strai
 
 From seed 600000 a share carry a cap theme over many keys and odd cap shapes, for the key finder
 (`finder_variety.py`; `keys/finder-variety.py <set>` counts what a set has); from 606000 printed icons
-(`printed_icons.py`); from 620000 layouts by kind and harder scenes (`layout_mix.py`, scene.js `finder: 2`).
+(`printed_icons.py`); from 620000 layouts by kind and harder scenes (`layout_mix.py`, scene.js `finder: 2`);
+from 660000 the light people photograph boards in (scene.js `finder: 3`: a desk lamp, RGB backlight, a monitor's
+glow, night, window light, the flash, shiny caps, at times two lights; `scene2.added` says which).
 Many sets in a row, unattended (`keys-night-start.sh`, through timelog):
 
     time-tracking/bin/timelog run --activity "keyboard-from-photo: key finder night renders (Pro)" -- \
       keyboard-from-photo/training/synth/keys-night-start.sh pro keys-night /Volumes/SSD/seetangent/training-data/keys-night \
-      keys-g4:620000:3000 keys-g5:623000:3000 From seed 220000 a share of them carry
-what people put on their own boards (`personalise.py`), and a
+      keys-g4:620000:3000 keys-g5:623000:3000
+
+From seed 220000 a share of them carry what people put on their own boards (`personalise.py`), and a
 sheet of those keys as the key reader cuts them, with their labels:
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/personal-sheet.py <set folder> --out sheet.jpg
@@ -119,6 +122,7 @@ training/
 │   │                  TKL, full-size, split, ortholinear, Apple); those boards say `finder: 2`, and scene.js then
 │   │                  also draws sun through blinds, coloured light, dim rooms, a flash on glossy caps, hands on the
 │   │                  keys, close-ups, far and low shots (`scene2` in the photo's facts)
+│   │                  (from seed 660000 `finder: 3`: lamp, RGB backlight, monitor, night, window light; scene.js)
 │   ├── render.html    the page headless Chrome draws in, with scene.js (look v2) or scene-v1.js (the look before)
 │   ├── scene.js       desk or background photo, room light, a hard light and its shadow, contact shadows, things on
 │   │                  the desk, a phone's framing and photo shapes; the exact mask; corners projected (look v2);

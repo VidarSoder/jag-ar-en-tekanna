@@ -104,7 +104,7 @@ What runs (every run through timelog; each set has a `.done`):
   checking). Each copy gets `key-labels.jsonl`, queued machine-side after the night and the copies.
   - Pro: `~/seetangent/key-labels.done`.
   - 5070: `~/seetangent-gpu/key-labels.done`.
-- **Seeds 800000–899999 are kept for the path-traced set** (`keys-cycles`, Blender on the 5070). The finder reads
+- **Seeds 900000–999999 are the path-traced set's** (the Cycles session's pick; 800000–899999 stays unused) (`keys-cycles`, Blender on the 5070). The finder reads
   its labels the same way, from its board files. Train it as a realism share.
 - Nothing waits on the Air. Its timelog followers only time the runs, so if the Air sleeps, those runs' wall
   times in the time log stop short.
