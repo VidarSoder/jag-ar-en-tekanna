@@ -224,10 +224,19 @@ training/
 │   ├── judge-kind.py  whether each photo shows one computer keyboard (SigLIP, zero-shot): data/real/kind.jsonl
 │   ├── catalog-labels.py  conservative class labels from catalogue facts, with provenance for each head
 │   ├── catalog-labels-run.md  its first run: labels per head, the check against the 3D references, the rules
-│   └── check-real.py  which masks are clean (share, pieces, solidity, frame edges, the teacher's certainty, and
+│   ├── check-real.py  which masks are clean (share, pieces, solidity, frame edges, the teacher's certainty, and
 │                      --second: the two teachers agree; the kind judge says keyboard), gold look-alikes left
 │                      out; writes the training set data/real/train. --write-private-hashes / --private-hashes:
 │                      the private gold photos' hashes made on the Air, so it can run where those photos never go
+│   ├── read-step1.py  step 1 by several readers at once (t1-large-dinov3 and r6-m11), on the RTX 5070
+│   ├── pseudo-labels.py  real photos labelled by several witnesses (labelling/): the rest of the chain from
+│   │                  read-step1.py's readings (eval/end-to-end/chain.py), every field and legend with its
+│   │                  sources and a status; only what is confirmed becomes a label: reader/, keys/ and aligner/
+│   │                  sets for the trainers' --share, a review list where the witnesses disagree, and every
+│   │                  settled value kept for good (labels-settled.jsonl, complete.jsonl)
+│   └── labelling/     how a field or a legend is settled (own README): fields.py, legends.py, the independent
+│                      legend readers' benchmark (bench-readers.py), the changed caps' catch rate (catch-rate.py)
+│                      and the top rung, Claude reading the hard keys (claude-reads.py)
 ├── reader/            the reader
 │   ├── vocab.json     the names it reads, one list per head (append only: a trained model depends on the order),
 │   │                  each layout's form size and standard, the build's mechanism: shared with the page and the builder
@@ -242,6 +251,8 @@ training/
 │   │                  with DistributedDataParallel: see "Training on several GPUs" below)
 │   ├── fit-probe.py   which backbone and batch fit a GPU for training (the ConvNeXt teachers: never shipped)
 │   ├── soup.py        several runs from one start averaged into a new run (a weight soup), scored like any run
+│   ├── train-on-gpu.sh  train-reader.py on the RTX 5070; the run comes back and is checked end to end on the
+│   │                  reference boards (eval/end-to-end/check-run.sh, E2E=0 skips it)
 │   ├── read-photo.py  a photo -> reading -> keyboard/1 description (the builder's describe()) -> model.glb
 │   ├── export-js.py   a run -> app/models/reader/ (the page reads in the browser) and the JS tests' fixtures
 │   └── serve-reading.py  the same over HTTP on this machine (localhost:4822); the page no longer uses it, it reads
@@ -249,7 +260,8 @@ training/
 ├── keys/              the key reader (pass 2): each key's crop from the straightened board -> its legends, state,
 │                      marks and colours; and the key finder: every key's cap top found in the whole photo, with
 │                      no layout from the library (own README)
-├── runs/<name>/       a training run: metrics.json, model.pt (best), model-last.pt, readings/
+├── runs/<name>/       a training run: metrics.json, model.pt (best), model-last.pt, readings/, end-to-end.json
+│                      (the whole chain's score with this run in it, eval/end-to-end)
 ├── sources/
 │   ├── real-photos.csv  the owner's list of real keyboard photos (2026-10-30), kept as given: link, licence,
 │   │                  author, source, brand, kind, confidence; every licence used (ND too: the owner's call)

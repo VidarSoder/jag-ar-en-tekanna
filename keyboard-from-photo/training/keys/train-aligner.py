@@ -3,7 +3,7 @@ moved as the first pass moves them for most photos, and every visible cap top's 
 goes on held-out boards, end to end: the marks found, the layout fitted to them, and how far each key's
 fitted centre lies from its cap top (in key pitches).
 
-    python keyboard-from-photo/training/keys/train-aligner.py --name a1 --keys <set folder> [--steps 15000]
+    python keyboard-from-photo/training/keys/train-aligner.py --name a1 --keys <set folder> [<set folder> ...] [--share FOLDER=FRACTION] [--steps 15000]
 
 Writes training/runs/<name>/ as the readers do.
 """
@@ -51,6 +51,15 @@ def board_view(photo, row, board, rng, misplaced, wide=0.1):
     return canvas, centres, rect, px_per_mm, hu
 
 
+def shared(weights, shares):
+    """The sets' row weights joined into one, each set in shares (index: fraction) drawn that fraction of the
+    time and the rest in proportion to their size (as train-reader.py's)."""
+    rest = 1 - sum(shares.values())
+    assert 0 < rest <= 1 and all(f > 0 for f in shares.values()), f"shares must be positive and sum below 1: {shares}"
+    free = sum(w.sum() for i, w in enumerate(weights) if i not in shares)
+    return np.concatenate([w * (shares[i] * free / rest / w.sum()) if i in shares else w for i, w in enumerate(weights)])
+
+
 class Boards(Dataset):
     def __init__(self, rows, folder, train):
         self.rows, self.folder, self.train = rows, folder, train
@@ -60,9 +69,10 @@ class Boards(Dataset):
 
     def __getitem__(self, i):
         row = self.rows[i]
+        folder = row.get("folder", self.folder)               # each row with its set's folder when there are several
         rng = np.random.default_rng([torch.initial_seed() % 2**32, i] if self.train else [i])
-        photo = Image.open(self.folder / "photos" / f"{row['id']}.jpg").convert("RGB")
-        board = json.loads((self.folder / "boards" / f"{row['seed']}.json").read_text())
+        photo = Image.open(folder / "photos" / f"{row['id']}.jpg").convert("RGB")
+        board = json.loads((folder / "boards" / f"{row['seed']}.json").read_text())
         if self.train and rng.random() < 0.3:
             photo = photo.filter(ImageFilter.GaussianBlur(rng.uniform(0.3, 2.0)))
         canvas, centres, rect, px_per_mm, _ = board_view(photo, row, board, rng, 0.7 if self.train else 0.8)
@@ -83,8 +93,9 @@ def score_held(net, data, device):
         heat = torch.sigmoid(net(x[None].to(device)))[0, 0].float().cpu()
         marks, _ = peaks(heat)
         row = data.rows[i]
-        board = json.loads((data.folder / "boards" / f"{row['seed']}.json").read_text())
-        size = Image.open(data.folder / "photos" / f"{row['id']}.jpg").size           # the same draw as data[i] made
+        folder = row.get("folder", data.folder)
+        board = json.loads((folder / "boards" / f"{row['seed']}.json").read_text())
+        size = Image.open(folder / "photos" / f"{row['id']}.jpg").size                # the same draw as data[i] made
         _, centres, rect, px_per_mm, _ = board_view(Image.new("RGB", size), row, board, np.random.default_rng([i]), 0.8)
         keys = [k for k in board["keys"] if k["index"] in centres]
         u = [[k["u"][0] + k["u"][2] / 2, k["u"][1] + k["u"][3] / 2] for k in keys]
@@ -105,7 +116,10 @@ def score_held(net, data, device):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
-    ap.add_argument("--keys", required=True, help="the pass-2 set: photos/, boards/, scenes.jsonl")
+    ap.add_argument("--keys", required=True, nargs="+", help="the pass-2 sets: each photos/, boards/, scenes.jsonl")
+    ap.add_argument("--share", action="append", default=[], metavar="FOLDER=FRACTION",
+                    help="draw this --keys set's photos this fraction of the time, whatever the other sets' sizes (e.g. the real photos the "
+                         "chain labelled, training/real/pseudo-labels.py); a shared set is trained on only, not held out")
     ap.add_argument("--steps", type=int, default=15000)
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--lr", type=float, default=1e-3)
@@ -121,13 +135,29 @@ def main():
     random.seed(a.seed)
     np.random.seed(a.seed)
     device = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
-    folder = Path(a.keys)
-    rows = [json.loads(line) for line in (folder / "scenes.jsonl").read_text().splitlines() if line.strip()]
-    rows = [r for r in rows if (folder / "photos" / f"{r['id']}.jpg").exists() and r.get("corners") and r.get("keys")]
-    train = [r for r in rows if r["seed"] % HELD_OUT]
-    held = Boards([r for r in rows if not r["seed"] % HELD_OUT][:a.held], folder, False)
+    shares = {Path(f).resolve(): float(x) for f, x in (spec.rsplit("=", 1) for spec in a.share)}
+    assert set(shares) <= {Path(f).resolve() for f in a.keys}, f"--share names a folder that is not a --keys set: {a.share}"
+    train, held_by_set, set_of = [], [], []
+    for n, folder in enumerate(map(Path, a.keys)):
+        rows = [{**json.loads(line), "folder": folder} for line in (folder / "scenes.jsonl").read_text().splitlines() if line.strip()]
+        rows = [r for r in rows if (folder / "photos" / f"{r['id']}.jpg").exists() and r.get("corners") and r.get("keys")]
+        if folder.resolve() in shares:                       # a shared set: trained on only, so the held score keeps its meaning
+            mine = rows
+        else:
+            mine = [r for r in rows if r["seed"] % HELD_OUT]
+            held_by_set.append([r for r in rows if not r["seed"] % HELD_OUT])
+        train += mine
+        set_of += [n] * len(mine)
+    held = Boards([r for group in zip(*held_by_set) for r in group][:a.held], None, False)
     print(f"{len(train)} training photos, {len(held)} held out; device {device}", flush=True)
-    loader = DataLoader(Boards(train, folder, True), batch_size=a.batch, shuffle=True, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
+    sampler = None
+    if shares:
+        weight = shared([np.ones(set_of.count(n)) for n in range(len(a.keys))],
+                        {n: shares[Path(f).resolve()] for n, f in enumerate(a.keys) if Path(f).resolve() in shares})
+        sampler = torch.utils.data.WeightedRandomSampler(weight, len(train), generator=torch.Generator().manual_seed(a.seed))
+        print("drawn per set:", [round(float(weight[np.array(set_of) == n].sum() / weight.sum()), 4) for n in range(len(a.keys))], flush=True)
+    loader = DataLoader(Boards(train, None, True), batch_size=a.batch, shuffle=sampler is None, sampler=sampler, num_workers=a.workers,
+                        drop_last=True, persistent_workers=a.workers > 0)
     net = AlignNet().to(device)
     opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 500) * 0.5 * (1 + math.cos(math.pi * min(s, a.steps) / a.steps)))

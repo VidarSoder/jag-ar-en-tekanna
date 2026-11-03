@@ -1,7 +1,7 @@
 #!/bin/bash
 # train-keys.py or train-aligner.py on the RTX 5070, as reader/train-on-gpu.sh runs the reader: the key reader's code (and the
 # synth modules it loads, straighten.py and legend_layouts.py) goes there, the run starts under nohup, this script waits for
-# it and brings the run's folder back (without its checkpoint). The pass-2 set must be there already
+# it and brings the run's folder back (without its checkpoint), then checks it end to end (eval/end-to-end/check-run.sh). The pass-2 set must be there already
 # (rsync photos/, boards/, scenes.jsonl to ~/seetangent-gpu/keyboard-from-photo/training/data/<set>/).
 #
 #   nohup time-tracking/bin/timelog run --activity "keyboard-from-photo: key reader <name>" -- \
@@ -17,4 +17,7 @@ until $SSH $BOX "test -f ~/seetangent-gpu/$name.done" 2> /dev/null; do sleep 300
 status=$($SSH $BOX "cat ~/seetangent-gpu/$name.done")
 rsync -a --exclude checkpoint.pt --exclude '*.tmp' $BOX:seetangent-gpu/keyboard-from-photo/training/runs/$name keyboard-from-photo/training/runs/
 $SSH $BOX "tail -3 ~/seetangent-gpu/$name.log"
+if [ "$status" = 0 ] && [ "${E2E:-1}" != 0 ]; then                # the run checked end to end on the references (E2E=0 skips it)
+  keyboard-from-photo/eval/end-to-end/check-run.sh $([ "$script" = train-aligner.py ] && echo aligner || echo keys) $name || echo "the end-to-end check failed (the run itself is done)"
+fi
 exit $status

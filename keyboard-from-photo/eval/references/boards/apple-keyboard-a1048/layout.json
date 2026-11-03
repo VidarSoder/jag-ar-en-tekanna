@@ -460,10 +460,16 @@
   },
   "Command": {
    "main": "⌘",
+   "extra": [
+    ""
+   ],
    "style": "right-bottom"
   },
   "Right Command": {
    "main": "⌘",
+   "extra": [
+    ""
+   ],
    "style": "right-bottom"
   },
   "Page Up": {

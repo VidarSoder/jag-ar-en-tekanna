@@ -1,0 +1,145 @@
+# The end-to-end check: does the built keyboard look like the one in the photo?
+
+The owner's rule (2026-11-02): every photo's result is checked. When someone sends a photo, the 3D keyboard
+must look like the real one, and nothing may be made up: no key that is not there, no legend the cap does not
+show. The gold scores of each network (training/reader/score-gold.py, training/keys/score-references.py)
+check one step at a time; this checks the whole chain, as the page runs it, against the 3D reference boards
+(eval/references), where every real key has been fitted to its photo by hand.
+
+## How a photo is checked
+
+1. **The chain** (`chain.py`): step 1 (the reader, any run) reads the corners and the names; the builder's
+   `describe()` makes keyboard/1; the builder builds it. Optionally pass 2: the board straightened through
+   the corners, the aligner's cap-top marks (a1), the layout's keys fitted to them, and the key reader (k3)
+   per key; a legend k3 reads with 0.9 confidence or more is written into the description and marked seen
+   in its provenance (and a legend it reads the same as the layout's is marked seen too); everything else
+   stays the layout's, marked assumed. k3 never blanks a legend: on real caps it calls printed keys blank
+   at 0.99 too often (on the K2, "1", "3", "5", "A", "S", "L" all read blank).
+2. **Drawn back on the photo**: a camera is recovered from the four corners (a pinhole through the photo's
+   centre; its focal from the corners' homography, held between 0.5 and 4 times the photo's long side, as a
+   photo from straight above cannot tell it), so each built cap top lands where the chain puts it, at its
+   height above the case top (seen from 40 degrees up, a cap top stands most of a key behind the case top's
+   plane). With pass 2 the fitted keys are placed too.
+3. **Matched with the real keys**: each real key's cap top from its hand fit (`keys.json`), with its own
+   axes (photo px per key unit), so distances are in key units wherever the key is. One-to-one matching
+   (Hungarian) of key centres within half a key.
+
+Per board and per placing (`camera`: step 1 alone; `fit`: where pass 2 puts the keys; `aligned`: the camera
+placing moved by the homography that lays it best on the real keys, what the layout gets right whatever the
+corners did, a diagnosis only), `matching.compare` reports:
+
+| number | what |
+|---|---|
+| recall | real keys found |
+| precision, madeUp | chain keys on a real key; the number on none: **made-up keys** |
+| sizeRight, sizeErrU | matched keys whose width and height agree within 1/8 u; the mean differences |
+| legends | per real key that shows one, main and shift, "characters" (one printed character, exact) and "words" (without case, the signs printed beside them, and in one spelling: Ctrl = control, ⇧ Shift = shift); a missed key counts as wrong |
+| legendsInvented | legends the chain prints on a matched key whose cap shows no such legend anywhere (main, shift or the small extras: K2's F1 beside its icon is printed, so not invented) |
+| capColourErr | the built cap colour against the reference's (mean of RGB, 0-1); readCapColourErr: k3's own reading |
+| modelIoU, quadIoU | the built model rendered through the recovered camera, and the corners' quad, against the gold mask (ignore boxes left out) |
+| e2e | the headline: the mean of keys (F1), sizes right and legends right (both per real key) and modelIoU, each 0-1 |
+| agreement | without the reference: the share of fitted keys with an aligner mark within 0.3 of a key, and of marks with a key, averaged (what the pseudo-labels use) |
+
+A board whose reading the builder cannot take (describe() makes something that is not keyboard/1) counts as
+failed: every number 0, as the page would show its standard keyboard instead.
+
+## Running it
+
+After training, `check-run.sh reader|aligner|keys <run>` does all of the below for that run (the companions r3,
+a1, k3 unless READER, ALIGNER, KEYS say otherwise); `training/reader/train-on-gpu.sh` and
+`training/keys/train-on-gpu.sh` call it themselves when a run ends well. To check many photos without references
+(a new batch of real photos, a user's pictures):
+
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/eval/end-to-end/check-photos.py <folder> --reader r6-m11 --out <folder>
+
+By hand:
+
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/eval/end-to-end/score.py --reader r6-m11 --aligner a1 --keys k3 [--set public|private] [--boards id ...]
+    mug-from-photo/training/.venv/bin/python keyboard-from-photo/eval/end-to-end/score.py --merge <public part> <private part>
+
+About 5 s a board on the MacBook Pro (it holds a copy of the code in `~/seetangent/e2e`). The 52 private
+references' photos are on the owner's MacBook Air only (`eval/gold/private`): score them there with
+`--set private`, the rest on the Pro with `--set public`, and merge. Their sheets are drawn without the photo
+and nothing of theirs is committed. Run it through `time-tracking/bin/timelog run`.
+
+## Layout
+
+| file | what |
+|---|---|
+| `chain.py` | the chain on one photo: reading, description, build, the camera from the corners, cap tops and outline on the photo, pass 2 (marks, fit, key reader, the patched description), and `agreement` |
+| `matching.py` | keys matched one to one in key units; the numbers above |
+| `score.py` | the check on every reference board: `results/<label>.json` and `sheets/<label>/<id>.jpg` |
+| `check-photos.py` | the chain on any photos nobody labelled (a folder of them): per photo the agreement of the aligner's marks with the layout's keys, a verdict (agrees, review, failed) and a sheet (keys a mark confirmed green, keys none did magenta, marks no key took orange) |
+| `check-run.sh` | a finished run checked end to end: public boards on the Pro, private ones on the Air, merged, copied to `training/runs/<run>/end-to-end.json`; the `train-on-gpu.sh` scripts call it when a run ends (`E2E=0` skips it) |
+| `results/` | one summary per run (label: reader+aligner+key reader): totals over all, public and private boards, and every board's numbers |
+| `sheets/` | not in git: per board, the photo with the real keys (green found, orange missed), the made-up keys (magenta), wrong legends (the chain's, red), the corners and the built model's outline (cyan) |
+
+The same chain labels real photos for training: `training/real/pseudo-labels.py` (training/README.md).
+
+## Results
+
+2026-11-02, both readers with a1 and k3 and pass 2 (`results/r3+a1+k3.json`, `results/r6-m11+a1+k3.json`; "e2e
+fit" is the chain as the page runs it, "e2e camera" step 1 alone; legends right in brackets: the layout's own,
+without k3):
+
+| run | boards | e2e fit | e2e camera | recall | precision | made-up keys | size right | legends right (layout's own) | legends invented | cap colour err | modelIoU | agreement |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| r3+a1+k3 | public (65, 3 failed) | 0.709 | 0.569 | 0.789 | 0.808 | 383 | 0.731 | 0.623 (0.627) | 1294 of 5332 | 0.112 | 0.700 | 0.821 |
+| r3+a1+k3 | private (52, 3 failed) | 0.800 | 0.696 | 0.852 | 0.850 | 205 | 0.842 | 0.718 (0.755) | 793 of 4513 | 0.117 | 0.787 | 0.885 |
+| r3+a1+k3 | all (117, 6 failed) | 0.749 | 0.625 | 0.817 | 0.827 | 588 | 0.780 | 0.665 (0.683) | 2087 of 9845 | 0.114 | 0.738 | 0.849 |
+| r6-m11+a1+k3 | public (65, 1 failed) | 0.687 | 0.591 | 0.750 | 0.763 | 429 | 0.692 | 0.592 (0.573) | 1208 of 5122 | 0.090 | 0.721 | 0.755 |
+| r6-m11+a1+k3 | private (52, 4 failed) | 0.832 | 0.739 | 0.886 | 0.875 | 189 | 0.874 | 0.755 (0.790) | 772 of 4735 | 0.116 | 0.831 | 0.930 |
+| r6-m11+a1+k3 | all (117, 5 failed) | 0.751 | 0.657 | 0.811 | 0.813 | 618 | 0.773 | 0.665 (0.667) | 1980 of 9857 | 0.102 | 0.770 | 0.830 |
+
+- **The two readers tie over all boards** (0.751 and 0.749): r6-m11 is better on the private boards (0.832 vs
+  0.800) and on colour, and worse on the public ones (0.687 vs 0.709), all of it from its corners. On 9 public
+  boards (the Razer BlackWidow on its box, the MacBook Air 11, both Apple II, the Lisa 2, ...) one corner lands
+  far from the keyboard, the camera from the corners is nonsense, the straightened board shows no keys, a1
+  finds no marks, and pass 2 has nothing (agreement 0, e2e near 0) where r3 scores 0.7-0.9 with the same layout.
+- **Why the corners miss**: the reader's corner is the soft-argmax of its heat map, the mean over the whole map.
+  Where a corner is hidden or at the photo's edge, the map has two peaks and the mean falls between them (the
+  Razer's front-left corner: the map's peak is right, but holds 23 % of the mass; the mean sits near the
+  back-left). All 9 collapses have a corner more than 0.1 of the photo from its peak (r6-m11: 7 boards over
+  0.15, r3: 3). Different, rarer: a confident wrong corner (r6-m11 puts the MacBook's front-right on the lid's
+  top corner, 97 % of the mass), which needs laptops in training. The decode around the peak, tried below,
+  rescues the split maps; the confident wrong corners stay.
+- **Made-up keys**: about 600 of about 9,800 the chain builds (precision 0.81-0.83); half of them on ten boards,
+  mostly vintage, Apple and split boards read as another layout (an Apple IIc read as a TKL, a Voyager as a 4x12). Step 1 alone makes up four times as many
+  (2,420): pass 2's fit is what puts keys where the keys are.
+- **Legends**: k3's patching does not help yet; on the private boards it costs 3.5 points against the layout's
+  own legends (0.718 vs 0.755 for r3). It stays at 0.9 confidence and never blanks; a better k3 on real caps
+  (training/real/pseudo-labels.py) is the way up. About a fifth of the legends the chain prints (2,000 of 9,850) are
+  not on the cap: mostly the layout's legends on boards whose language or layout is wrong.
+- **Agreement predicts the score without a reference**: over the public boards, the agreement of a1's marks with
+  the fitted keys and the true F1 correlate 0.98 (r3) and 0.98 (r6-m11); boards at 0.8 or more have F1 0.97.
+  This is what lets the pseudo-labels trust a real photo, and check-photos.py judge any photo.
+
+### Step 1 from the teacher, and the corners decoded round the peak (2026-11-02)
+
+`score.py --step1` runs the chain from readings made elsewhere (training/real/read-step1.py on the RTX 5070),
+so the big teacher t1-large-dinov3 (too slow for the page) and the decodes can be scored without changing a
+run. `@peak` takes each corner as the mean of a small window round its heat map's peak in place of the
+soft-argmax; `@mask` takes the peak's corners only where their quad covers the reader's own mask better
+(labelling/fields.py `best_corners`). "Collapses": boards under 0.3. With a1 and k3, pass 2, e2e fit:
+
+| step 1 | public (65) | collapses | quad IoU | private (52) |
+|---|---|---|---|---|
+| r6-m11 | 0.687 | 12 | 0.789 | 0.832 |
+| r6-m11@peak | **0.721** | 8 | 0.830 | **0.835** |
+| r6-m11@mask | 0.706 | 9 | 0.831 | 0.833 |
+| t1-large-dinov3 | **0.737** | 7 | 0.839 | |
+| t1-large-dinov3@peak | 0.722 | 8 | 0.833 | |
+| t1-large-dinov3@mask | 0.732 | 7 | 0.841 | |
+| consensus (labelling/fields.py) | 0.737 | | | |
+
+- **The peak decode is worth 3.4 points to r6-m11 on the public boards and costs nothing on the private
+  ones**: it rescues the split heat maps (the Razer on its box 0.00 to 0.88, the Asus ROG 0.13 to 0.94, the Raspberry
+  Pi keyboard 0.01 to 0.46, the Apple IIc 0.15 to 0.35). Over all 117 boards r6-m11@peak comes to about 0.77, against 0.75 for r3 and for
+  r6-m11 as it decodes now. No retraining: it is a change to how the corners are read off the maps.
+- **The teacher does not need it**: its maps are rarely split, and where the peak moves a good corner it costs
+  a little (0.737 to 0.722). The mask-picked decode sits between for both.
+- **What is left are wrong objects**: r6-m11's other collapses (both Apple II, the Lisa 2, the MacBook Air 11,
+  the iPad Pro's Magic Keyboard) are confident outlines of the wrong thing (the computer's case, the lid) with
+  most of the mass at the peak. The teacher outlines the laptops right; built-in keyboards in the training
+  data (the real photos, the pseudo-labels) are the way to fix the small reader.
+

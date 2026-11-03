@@ -110,6 +110,8 @@ keyboard-from-photo/
     │                      photos/, teacher/, masks/, gold.json, make-masks.py, review-sheet.py, make-gallery.py)
     ├── references/        the 3D gold: our own model of each gold keyboard, measured from its photo and
     │                      scored against it (own README)
+    ├── end-to-end/        the whole chain scored on the references: the built keyboard put back on the photo, keys
+    │                      found and made up, sizes, legends, colours, outline (own README)
     └── teachers/          which offline mask teacher labels the real training photos, tried on gold (own README)
 ```
 
