@@ -32,6 +32,21 @@ State of the machines at 15:30:
 - 5070: unreachable since the evening of 2026-11-02 (ssh times out). G2 and x1–x8 stay there; r7 waits.
 - vast credit $17.44.
 
+**16:00: the Pro draws level 4, a real desk.** The owner asked for the Pro to draw "good things". The level-3 sets'
+sheets showed why: in about two photos of three something lay on the keys (capsule hands, balls, coloured slabs),
+and about a quarter were pasted onto a background photo, so boards floated (on table legs, before a standing marble
+slab). Level 4 (`finder: 4`, seeds ≥ 681000; scene.js, describe.py `DESK_FROM`):
+- always a table or a plain surface;
+- no hands and no balls;
+- a mug with a handle, a phone or a notebook, in their own colours; something on the keys in about 1 photo in 8;
+- close-ups keep the middle of the keys in view.
+
+Earlier seeds draw as before. A 24-board trial was checked by eye (`training-data/keys-trial4/`, not for training).
+l7 stopped at 5,000 photos (seeds 678000–680499; `.done` says 2) and gets its 1024 px copy. Then
+`keys-desk/` m1–m6 (681000–698999, 3,000 boards each, 36,000 photos) draw on the Pro (`/tmp/kb-desk-pro.log` on
+the Air), about 50 minutes a set, until about 22:30. **For t2:** take m1–m6's 1024 px copies (`keys-desk-1024/`)
+over l1–l7 where there is a choice. The l-sets and earlier have the old props, so they still teach occlusion.
+
 **t2, the one model (plan).** From t1-large-dinov3, the command above (scene batches at 512 px, key batches at
 1024 px, half the steps each), on a rented 4× RTX 5090.
 - Data, all from the Pro (about 50 GB; f1's uploads ran at 12–16 MB/s, so about 70 minutes):

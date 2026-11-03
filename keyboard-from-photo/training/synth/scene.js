@@ -25,10 +25,15 @@
 // desk lamp, a gaming board's RGB backlight in a dark room (legends and plate glowing, one colour or a wave), a
 // monitor's cool glow, night (a screen or a lamp, high ISO), sun through a window (a sharp patch, the frame's shadow),
 // the flash, blinds, coloured or dim light as level 2, often shiny caps and at times a second light; `scene2.added`.
+// A board with `finder: 4` (from seed 681000) keeps level 3's light but looks like a real desk (the owner, 2026-11-03,
+// on level 3's sheets): always on a table or a plain surface (no pasted background photo, where boards floated), no
+// capsule hands and no balls, and only what really lies about, in its own colours: a mug with a handle, a phone,
+// a notebook; something lies on the keys in about one photo in eight, not two in five; close-ups keep keys in view.
 // scene-v1.js is the look before this one, unchanged.
 
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { createCamera } from "./phone-camera.js";
 import { createSurfaces } from "./surfaces.js";
 
@@ -92,6 +97,7 @@ export async function createScenes(canvas, scenery) {
     const base = board.seed * 7919 + view * 104729 + 17;
     const r = random(base), rc = random(base ^ 0x5bd1e995), rf = random(base ^ 0x27d4eb2f), rx = random(base ^ 0x68e31da4);
     const finder = keys && !!board.finder, finder2 = keys && board.finder >= 2, ry = random(base ^ 0x1b873593);
+    const finder4 = keys && board.finder >= 4;
     const scene = new THREE.Scene();
     const { panorama, env } = await room(pick(r, scenery.rooms));
     scene.environment = env;
@@ -118,7 +124,9 @@ export async function createScenes(canvas, scenery) {
 
     // The desk: a table surface, a plain one (white paper, a grey desk, a dark mat, a coloured sheet, as
     // in many gold photos), or a background photo with only the shadows drawn over it.
-    const ground = weighted(r, [["table", 45], ["plain", 27], ["photo", 28]]), onDesk = ground !== "photo";
+    let ground = weighted(r, [["table", 45], ["plain", 27], ["photo", 28]]);
+    if (finder4 && ground === "photo") ground = r() < 0.6 ? "table" : "plain";
+    const onDesk = ground !== "photo";
     const desk = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), null);
     desk.rotation.x = -Math.PI / 2;
     desk.receiveShadow = true;
@@ -362,13 +370,38 @@ export async function createScenes(canvas, scenery) {
       if (!added.includes(more)) ({ lamp: () => lamp(between(rz, 0.5, 2)), monitor: () => monitor(between(rz, 0.4, 1.5)), window: () => windowLight(between(rz, 1.5, 4)), glow })[more]();
     }
 
+    // Level 4's things, as they really are: a mug with its handle, a phone (dark glass, a thin case), a notebook
+    // or paper (pale, kraft or a dark cover). One mesh each, so the mask and the clean-up treat them as before.
+    const prop = (kind, rand) => {
+      if (kind === "mug") {
+        const tall = between(rand, 0.08, 0.11), wide = between(rand, 0.036, 0.045);
+        const handle = new THREE.TorusGeometry(tall * 0.27, 0.006, 10, 24, Math.PI);
+        handle.rotateZ(-Math.PI / 2);
+        handle.translate(wide, 0, 0);
+        const geometry = mergeGeometries([new THREE.CylinderGeometry(wide, wide * 0.92, tall, 40).toNonIndexed(), handle.toNonIndexed()]);
+        const colour = weighted(rand, [[() => new THREE.Color().setHSL(0, 0, between(rand, 0.85, 0.97)), 45], [() => new THREE.Color().setHSL(0, 0, between(rand, 0.04, 0.15)), 20],
+          [() => new THREE.Color().setHSL(rand(), between(rand, 0.3, 0.7), between(rand, 0.35, 0.65)), 35]]);
+        return new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: colour, roughness: between(rand, 0.15, 0.45) }));
+      }
+      if (rand() < 0.45) {                                // a phone, screen up or down
+        const geometry = new THREE.BoxGeometry(between(rand, 0.068, 0.078), between(rand, 0.008, 0.011), between(rand, 0.14, 0.165));
+        return new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(rand(), between(rand, 0, 0.25), between(rand, 0.02, 0.2)),
+          roughness: between(rand, 0.08, 0.4), metalness: between(rand, 0, 0.4) }));
+      }
+      const a4 = rand() < 0.5, geometry = new THREE.BoxGeometry(a4 ? 0.21 : between(rand, 0.1, 0.16), between(rand, 0.0005, 0.012), a4 ? 0.297 : between(rand, 0.14, 0.22));
+      const colour = weighted(rand, [[() => new THREE.Color().setHSL(between(rand, 0.1, 0.15), between(rand, 0, 0.2), between(rand, 0.85, 0.97)), 55],
+        [() => new THREE.Color().setHSL(between(rand, 0.07, 0.1), between(rand, 0.3, 0.5), between(rand, 0.45, 0.65)), 15], [() => new THREE.Color().setHSL(rand(), between(rand, 0.2, 0.6), between(rand, 0.08, 0.5)), 30]]);
+      return new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: colour, roughness: between(rand, 0.6, 0.95) }));
+    };
+
     // Things on the desk: mugs, phones, notebooks, a hand-sized lump; some in front of the board.
     const things = [];
     const count = r() < 0.35 ? 1 + Math.floor(r() * 3) : 0;
     for (let i = 0; i < count; i++) {
-      const kind = pick(r, ["mug", "slab", "lump"]);
-      const geometry = kind === "mug" ? new THREE.CylinderGeometry(0.04, 0.04, 0.09, 32) : kind === "slab" ? new THREE.BoxGeometry(between(r, 0.07, 0.25), between(r, 0.005, 0.02), between(r, 0.12, 0.3)) : new THREE.SphereGeometry(between(r, 0.03, 0.06), 24, 16);
-      const thing = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(r(), between(r, 0, 0.7), between(r, 0.1, 0.85)), roughness: between(r, 0.2, 0.9) }));
+      const kind = pick(r, finder4 ? ["mug", "slab"] : ["mug", "slab", "lump"]);
+      const thing = finder4 ? prop(kind, r) : new THREE.Mesh(kind === "mug" ? new THREE.CylinderGeometry(0.04, 0.04, 0.09, 32) : kind === "slab" ? new THREE.BoxGeometry(between(r, 0.07, 0.25), between(r, 0.005, 0.02), between(r, 0.12, 0.3)) : new THREE.SphereGeometry(between(r, 0.03, 0.06), 24, 16),
+        new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(r(), between(r, 0, 0.7), between(r, 0.1, 0.85)), roughness: between(r, 0.2, 0.9) }));
+      const geometry = thing.geometry;
       const angle = between(r, 0, Math.PI * 2);
       let away = radius * between(r, 0.6, 1.3);
       geometry.computeBoundingBox();
@@ -387,11 +420,12 @@ export async function createScenes(canvas, scenery) {
       scene.add(thing);
       things.push(thing);
     }
-    if (finder && rx() < 0.4) {                           // things lying on the keys: a hand, a phone or a notebook, a mug
-      for (let i = 0, n = 1 + Math.floor(rx() * 3); i < n; i++) {
-        const kind = pick(rx, ["lump", "lump", "slab", "slab", "mug"]);
-        const geometry = kind === "mug" ? new THREE.CylinderGeometry(0.04, 0.04, 0.09, 32) : kind === "slab" ? new THREE.BoxGeometry(between(rx, 0.06, 0.2), between(rx, 0.004, 0.015), between(rx, 0.1, 0.22)) : new THREE.SphereGeometry(between(rx, 0.03, 0.06), 24, 16);
-        const thing = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(rx(), between(rx, 0, 0.6), between(rx, 0.1, 0.85)), roughness: between(rx, 0.2, 0.9) }));
+    if (finder && rx() < (finder4 ? 0.12 : 0.4)) {         // things lying on the keys: a hand, a phone or a notebook, a mug
+      for (let i = 0, n = finder4 ? 1 : 1 + Math.floor(rx() * 3); i < n; i++) {
+        const kind = finder4 ? "slab" : pick(rx, ["lump", "lump", "slab", "slab", "mug"]);
+        const thing = finder4 ? prop(kind, rx) : new THREE.Mesh(kind === "mug" ? new THREE.CylinderGeometry(0.04, 0.04, 0.09, 32) : kind === "slab" ? new THREE.BoxGeometry(between(rx, 0.06, 0.2), between(rx, 0.004, 0.015), between(rx, 0.1, 0.22)) : new THREE.SphereGeometry(between(rx, 0.03, 0.06), 24, 16),
+          new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(rx(), between(rx, 0, 0.6), between(rx, 0.1, 0.85)), roughness: between(rx, 0.2, 0.9) }));
+        const geometry = thing.geometry;
         geometry.computeBoundingBox();
         // on the board, in its own frame (the holder turns with it), resting on the caps; partly over an edge at times
         thing.position.set(between(rx, -0.6, 0.6) * extent.x, extent.y - geometry.boundingBox.min.y, between(rx, -0.6, 0.6) * extent.z);
@@ -403,7 +437,7 @@ export async function createScenes(canvas, scenery) {
     }
 
     // Hands resting on the keys: a palm, four fingers toward the back and a thumb, the wrist off the front edge.
-    const hands = finder2 && ry() < 0.25 ? 1 + (ry() < 0.3 ? 1 : 0) : 0;
+    const hands = finder2 && ry() < 0.25 && !finder4 ? 1 + (ry() < 0.3 ? 1 : 0) : 0;   // level 4: capsules don't pass for hands
     const handParts = [];
     for (let h = 0; h < hands; h++) {
       const skin = new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(between(ry, 0.03, 0.09), between(ry, 0.25, 0.6), between(ry, 0.2, 0.75)), roughness: between(ry, 0.45, 0.8) });
@@ -481,7 +515,7 @@ export async function createScenes(canvas, scenery) {
       camera.updateProjectionMatrix();
     }
     if (framing === "close") {                            // a close-up: part of the board fills the photo
-      camera.fov = fov / between(ry, 1.5, 3.2);
+      camera.fov = fov / (finder4 ? between(ry, 1.4, 2.4) : between(ry, 1.5, 3.2));   // level 4: keys still fill it
       camera.updateProjectionMatrix();
     }
     const W = aspect >= 1 ? size : Math.round(size * aspect), H = aspect >= 1 ? Math.round(size / aspect) : size;
@@ -489,7 +523,8 @@ export async function createScenes(canvas, scenery) {
     // A crop, not a turn: the board moved off centre within the room the frame leaves (a shifted lens).
     const s = spans(), e = camera.projectionMatrix.elements;
     const to = [between(rc, -0.7, 0.7) * Math.max(0, 1 - s.x), between(rc, -0.7, 0.7) * Math.max(0, 1 - s.y)];
-    if (framing === "close") for (const [n, span] of [[0, s.x], [1, s.y]]) to[n] = between(ry, -1, 1) * Math.max(0, span - 0.7);
+    // (level 4 keeps the middle of the keys in view, not a strip of the case's front edge)
+    if (framing === "close") for (const [n, span] of [[0, s.x], [1, s.y]]) to[n] = between(ry, -1, 1) * (finder4 ? 0.45 : 1) * Math.max(0, span - 0.7);
     e[8] += s.cx - to[0];
     e[9] += s.cy - to[1];
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();

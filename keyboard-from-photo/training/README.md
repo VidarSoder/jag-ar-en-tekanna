@@ -29,7 +29,8 @@ From seed 600000 a share carry a cap theme over many keys and odd cap shapes, fo
 (`finder_variety.py`; `keys/finder-variety.py <set>` counts what a set has); from 606000 printed icons
 (`printed_icons.py`); from 620000 layouts by kind and harder scenes (`layout_mix.py`, scene.js `finder: 2`);
 from 660000 the light people photograph boards in (scene.js `finder: 3`: a desk lamp, RGB backlight, a monitor's
-glow, night, window light, the flash, shiny caps, at times two lights; `scene2.added` says which).
+glow, night, window light, the flash, shiny caps, at times two lights; `scene2.added` says which); from 681000 a
+real desk (scene.js `finder: 4`: no pasted background photos, no capsule hands or balls; a mug, phone or notebook).
 Many sets in a row, unattended (`keys-night-start.sh`, through timelog):
 
     time-tracking/bin/timelog run --activity "keyboard-from-photo: key finder night renders (Pro)" -- \
@@ -167,6 +168,7 @@ training/
 │   │                  also draws sun through blinds, coloured light, dim rooms, a flash on glossy caps, hands on the
 │   │                  keys, close-ups, far and low shots (`scene2` in the photo's facts)
 │   │                  (from seed 660000 `finder: 3`: lamp, RGB backlight, monitor, night, window light; scene.js)
+│   │                  (from seed 681000 `finder: 4`: a real desk, no pasted photos, capsule hands or balls)
 │   ├── render.html    the page headless Chrome draws in, with scene.js (look v2) or scene-v1.js (the look before)
 │   ├── scene.js       desk or background photo, room light, a hard light and its shadow, contact shadows, things on
 │   │                  the desk, a phone's framing and photo shapes; the exact mask; corners projected (look v2);
