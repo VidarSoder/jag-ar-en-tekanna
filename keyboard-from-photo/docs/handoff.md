@@ -19,6 +19,29 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-03, 06:05 (the key finder f1 is trained).** The owner's go: train on the photos we had, done by 08:00,
+no need for fast. f1 trained 20,000 steps (batch 10, 1024 px, `--share real=0.1`, from t1-large-dinov3) on one
+rented RTX 5090 in France (vast 58892714, 01:25–05:41, deleted 06:00). Data: sets A–D, F, G and G3–G8, 101,147 fake
+photos (1024 px copies from the Pro's SSD) and 751 real photos' boxes. The 5070 was offline from about 20:45, so its
+sets (G2, x1–x8) are not in. Run: `training/runs/f1/` (ignored) and `/Volumes/SSD/seetangent/runs-keyboard/f1`.
+
+| key finder | held-out fakes (recall / precision / IoU) | 117 references (recall / precision / IoU) | public 65 | private 52 |
+|---|---|---|---|---|
+| f0-real (smoke, frozen body, 768 px) | 0.860 / 0.991 / 0.76 | 0.822 / 0.960 / 0.682 | 0.745 / 0.942 | 0.919 / 0.978 |
+| **f1** | 0.935 / 0.988 / 0.875 | **0.908 / 0.961 / 0.707** | **0.842 / 0.943** | **0.990 / 0.982** |
+
+f1's box fit on real photos (IoU 0.71, 43 % of boxes at IoU ≥ 0.75) is well below the fakes' (0.875): it finds the
+keys, its cap tops are looser on real photos. Cost: $5.39 for both boxes (credit $17.44 left).
+
+Met on the way:
+- `finder-cloud.sh` now takes `SOURCES` from the environment, and an entry can be one set (a folder with a
+  scenes.jsonl). The first try sent the keys-1024 folder as one set, and the probe then found no batch.
+- A 2× RTX 5090 box (vast 58887786, Finland) crashed in NCCL with "illegal memory access" at the first step.
+  Afterwards both GPUs read 100 % busy with no memory used. It was deleted. `NCCL_P2P_DISABLE=1` didn't get a
+  step in 10 minutes there either. Prefer one GPU, or test DDP for 50 steps before a long run.
+- The driver's launch ssh returned only when training ended, so the "started" line came at 05:41. The training
+  itself ran from 01:25. Not fixed yet.
+
 **2026-11-02, 07:00 (the teacher is back).** t1-large-dinov3 finished its 150,000 steps at 06:00 (10.2 h on the
 rented 5090, deleted at 06:49). On gold it is the best reader we have on corners (0.038 vs r3's 0.060), standard
 (0.855) and split (0.987), the three questions r6 lost, with mask 0.908, colour 0.097, ref 0.863, build 0.486;
