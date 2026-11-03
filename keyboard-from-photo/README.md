@@ -82,6 +82,8 @@ keyboard-from-photo/
 │   │                      key states, special caps and colour roles build right (through building/builder.py)
 │   ├── test_personalise.py   the personalise step: nothing before its first seed, valid boards, honest key labels
 │   ├── test_reader_shares.py   train-reader.py --share: a shared set gets its fraction, the rest split by size
+│   ├── test_reader_ddp.py   train-reader.py on several GPUs: the distributed weighted sampler deals one draw out
+│   │                      between the ranks and keeps the weights' shares; every head gets a gradient every step
 │   ├── personal-things.test.mjs   custom legends, icons, stickers, artisans and other sets' caps draw from keyboard/1
 │   ├── test_scenarios.py   seeded scenarios (missing, recoloured, swapped, marked, pressed caps; layouts with changes; every product layout) build as described
 │   ├── builder-in-javascript.test.mjs   the builder still builds each committed model (and the examples on the desk,

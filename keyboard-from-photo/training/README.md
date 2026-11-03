@@ -41,6 +41,40 @@ sheet of those keys as the key reader cuts them, with their labels:
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/personal-sheet.py <set folder> --out sheet.jpg
 
+### Training on several GPUs
+
+`train-reader.py` launched by `torchrun` trains with PyTorch's DistributedDataParallel, one process
+per GPU (nccl on CUDA, gloo with `--device cpu` for a test). Without torchrun it is the one-GPU
+trainer it always was: the same arguments and seed give the same weights, bit for bit.
+
+- `--batch` is each GPU's batch: 4 GPUs with `--batch 16` train on 64 photos a step. To see as many
+  photos as a one-GPU run, divide `--steps` and `--every` by the GPU count (warm-up stays 500 steps).
+- `--lr-scale` lets the learning rate follow the global batch: `sqrt` multiplies `--lr` by the square
+  root of the GPU count (the usual choice for AdamW), `linear` by the count; `none` (the default)
+  keeps `--lr`. The rate used is printed and kept in metrics.json (`distributed`).
+- Each rank draws its own share of the batches: shuffled through a `DistributedSampler`, or with
+  `--balance`/`--share` through `DistributedWeightedSampler` (one weighted draw per epoch, seeded by
+  the seed and the epoch, dealt out between the ranks without overlap: together they draw what one
+  GPU would). A `--teacher` runs on every GPU for its own batch.
+- Only rank 0 scores, prints and writes the run folder; the other ranks wait at the next gradient
+  while it scores. The weights are saved without DDP's `module.` prefix, so `--resume` carries a run
+  on with one GPU or several, either way (it keeps the checkpoint's learning rate).
+- Every head gets a gradient at every step, even from a batch with no known names, colours or
+  corners (`tests/test_reader_ddp.py`), so DDP runs without `find_unused_parameters`.
+- The printed losses are rank 0's own batches; the scores are the whole held-out and gold sets.
+
+On a rented machine with 4 GPUs, the data rsynced as for the 5070 (`reader/train-on-gpu.sh`), e.g. a
+ConvNeXt-Large teacher as t1-large-dinov3 was trained (batch 16 on one GPU, 150,000 steps), seeing as
+many photos:
+
+    torchrun --nproc_per_node=4 keyboard-from-photo/training/reader/train-reader.py --name t2-large \
+      --backbone convnext_large_dinov3 --heads keyboard --input 512 --amp --resume \
+      --batch 16 --lr 3e-4 --lr-scale sqrt --steps 37500 --every 1250 --workers 8 \
+      --synth keyboard-from-photo/training/data/synth512v2 --extra keyboard-from-photo/training/data/meshes ...
+
+`--workers` is per GPU too (4 x 8 data workers here: keep it under the machine's cores). torchrun
+sets OMP_NUM_THREADS=1 for each process.
+
 ### The synthetic photos' look (v2, 2026-10-31)
 
 Synthetic photos are drawn as a phone takes them (`synth/scene.js`, `phone-camera.js`,
@@ -187,7 +221,8 @@ training/
 │   ├── train-reader.py  training on the synthetic photos, scored on held-out boards and the gold masks
 │   │                  (--teacher <run>: also learn to match a bigger run's answers, distillation;
 │   │                  --share <extra folder>=<fraction>: draw that set a fixed share, so the real photos
-│   │                  aren't drowned out when big render sets join)
+│   │                  aren't drowned out when big render sets join; under torchrun, one process per GPU
+│   │                  with DistributedDataParallel: see "Training on several GPUs" below)
 │   ├── fit-probe.py   which backbone and batch fit a GPU for training (the ConvNeXt teachers: never shipped)
 │   ├── soup.py        several runs from one start averaged into a new run (a weight soup), scored like any run
 │   ├── read-photo.py  a photo -> reading -> keyboard/1 description (the builder's describe()) -> model.glb
