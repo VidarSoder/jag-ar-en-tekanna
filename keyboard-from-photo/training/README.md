@@ -211,6 +211,8 @@ training/
 │   ├── photo_lists.py the owner's lists and ours read as one (the later lists' repeats left out); fetch and check use it
 │   ├── box-check.py   is each key's box on its key? SigLIP so400m against descriptions of a whole key and of a missed box
 │   │                  (test: confirmed boxes against the same boxes moved half a key; run: every box in judged.jsonl)
+│   ├── box-check-sam3.py  the same question from SAM 3's keycap outlines (MLX, on the Pro): AUC 0.913 on the
+│   │                  40-photo test (SigLIP 0.84); the full run was started on 2026-11-02 and stopped, not finished
 │   ├── find-dataset-photos.py  keyboard photos in public datasets (COCO, LVIS, Open Images, Openverse) with their
 │   │                  keyboard boxes, written by Codex: the list sources/keyboard-photos-datasets-2026-11-02.csv
 │   ├── fetch-real.py  downloads them politely onto the SSD (data/real), leaving out gold photos; retries failures
