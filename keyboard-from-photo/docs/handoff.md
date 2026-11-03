@@ -19,6 +19,42 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-03, 15:45 (a new account's session; the t2 plan, waiting for the owner's go and credit).**
+The owner moved to another Claude account; this session took over from the notes above. Committed what the last
+one left loose (f1's and r6s2-m11's metrics, BiRefNet_HR's teacher scores, `box-check-sam3.py`: SAM 3's keycap
+outlines tell a key's box from one moved half a key at AUC 0.913 on the 40-photo test, SigLIP 0.84; its full run
+was started and stopped on 2026-11-02, not finished).
+
+State of the machines at 15:30:
+- Pro: Set E is done (`training-data/synth512e`, 298,499 photos at 512 px, 18 GB). keys-night draws the level-3
+  light sets into `training-data/keys-day/` (l1–l6 done with their 1024 px copies in `keys-day-1024/`, l7 drawing,
+  about 16:15). The Open Images fetch (`~/seetangent/fetch-real-oi.log`, 25 h) has 781 fetched and 1,133 failed.
+- 5070: unreachable since the evening of 2026-11-02 (ssh times out). G2 and x1–x8 stay there; r7 waits.
+- vast credit $17.44.
+
+**t2, the one model (plan).** From t1-large-dinov3, the command above (scene batches at 512 px, key batches at
+1024 px, half the steps each), on a rented 4× RTX 5090.
+- Data, all from the Pro (about 50 GB; f1's uploads ran at 12–16 MB/s, so about 70 minutes):
+  - scenes: `--synth synth512v2 --extra synth512e meshes real-train --share real-train=0.1` (Set E joins as an
+    extra, so it is most of the scene draws; the real photos keep a tenth);
+  - keys: `keys-1024/` (A–D, F, G), `keys-night-1024/` (G3–G11), `keys-day-1024/` (l1–l7, the level-3 light), about
+    165,000 photos; `--key-real finder-boxes.jsonl` (751 real photos' boxes). G2 and x1–x8 are left out while the
+    5070 is offline.
+- Time, from the probes so far: t1's scene steps took 0.25 s (batch 16, 512 px, one 5090), f1's key steps 0.75 s
+  (batch 10, 1024 px, checkpointing). Expect about 0.5 s a step on 4 GPUs, so 37,500 steps ≈ 5.5 h, plus the
+  upload, the probe and the scores: about 7.5 h.
+- Cost: the 4× RTX 5090 offers at 15:40 start at $1.87/h (Inner Mongolia, reliability 0.979, slow to send to) and
+  $2.14/h (California 54443074, reliability 0.997; New York 53422419), data in at $0.003/GB. About $16 for the run.
+  The runner stops at credit under $5, so **the credit needs topping up by about $20 first**.
+- Runner: not written yet. `keys/finder-cloud.sh` is the model for it (check the box, the machines send the data
+  straight to it, probe, torchrun, copy back every 10 minutes, fetch, score, delete). t2's runner sends the
+  reader's code and the scene sets too, probes `--key-batch` 8/6/4, and **runs 50 DDP steps on all four GPUs
+  before the long run** (the 2× 5090 box crashed in NCCL at step one on 2026-11-02); on a crash, delete and try
+  another host, or fall back to one GPU with fewer steps.
+- After: `score-gold.py t2`, `keys/score-finder.py runs/t2 --references`, `reader/compare-heads.py --one t2 --step1
+  t1-large-dinov3 --keys f1`. t2 is a teacher (labels, distillation), not a shipped model; if it is worse than t1
+  or f1 by more than 0.02 on any head, tell the owner with the numbers.
+
 **2026-11-03, 06:05 (the key finder f1 is trained).** The owner's go: train on the photos we had, done by 08:00,
 no need for fast. f1 trained 20,000 steps (batch 10, 1024 px, `--share real=0.1`, from t1-large-dinov3) on one
 rented RTX 5090 in France (vast 58892714, 01:25–05:41, deleted 06:00). Data: sets A–D, F, G and G3–G8, 101,147 fake
