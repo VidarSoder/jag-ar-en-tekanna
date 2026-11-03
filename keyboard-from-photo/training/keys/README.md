@@ -54,7 +54,12 @@ the owner; never a gold photo, by id or dhash). A real photo's list is partial, 
 anything judged. Set G (from seed 600000, `synth/finder_variety.py`) widens the caps: whole custom, icon, blank and
 rainbow sets, artisans, stickers, heavy wear, stepped Caps, split space bars, knobs, small boards in whole phone
 photos, things lying on the keys, glare. From seed 606000 printed icons; from 620000 (the night sets G4 on) layouts
-drawn evenly by kind, harder light, hands, close, far and low shots, and language stickers.
+drawn evenly by kind, harder light, hands, close, far and low shots, and language stickers; from 660000 the
+light people photograph boards in (a desk lamp, RGB backlight, a monitor, night, window light, a second light).
+
+The same head also sits on the big teacher itself (the one model, `reader/train-reader.py --keys`, model.py's
+KeyHead with the finder's names, so a finder run's head weights fit): the plan is one network for step 1 and every
+key, scored head by head against t1 and a separate finder (`reader/compare-heads.py`).
 
 Two more heads say what each found key looks like (2026-11-02): **colour**, the cap's true colour and its
 legend's, as the board was made (the cap under any sticker), set against the photo's own average inside the cap
@@ -87,6 +92,7 @@ matches a true one when its centre lies within half the true cap top's short sid
 | `train-on-gpu.sh` | either trainer on the RTX 5070 |
 | `score-keys.py` | pass 2 end to end on a set's held-out photos, by how keys are found (true corners, misplaced ones, the fit on ideal marks, an aligner run) |
 | `finder.py` | the key finder: the network, its training targets (heat and corners), decoding, matching and scores |
+| `finder_data.py` | the finder's data (pass-2 sets, real boxes, the view, the held-out score, the ranks' sampler), shared with the one model's trainer (`reader/train-reader.py --keys`) |
 | `train-finder.py` | its training on pass-2 sets and trusted real boxes, scored on held-out boards; `--resume`, torchrun for several GPUs, `--gpu-memory` for a test beside another run |
 | `score-finder.py` | a finder run on the reference boards' gold photos and sets' held-out photos; `--sheets` draws found, missed and made-up keys |
 | `finder-real-boxes.py` | the real photos' trusted key boxes for the finder (finder-boxes.jsonl) |

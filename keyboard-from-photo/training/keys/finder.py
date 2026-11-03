@@ -410,14 +410,14 @@ def sticker_summary(rows):
 
 
 def letterbox(photo, size, fill=GREY):
-    """A PIL photo padded to a square (centred, grey bars) and shrunk to size; returns it and the map
+    """A PIL photo (or mask, with its own fill) padded to a square (centred, grey bars) and shrunk to size; returns it and the map
     (scale, x offset, y offset) from photo px to input px."""
     from PIL import Image
     w, h = photo.size
     side = max(w, h)
     s = size / side
     ox, oy = (side - w) / 2 * s, (side - h) / 2 * s
-    canvas = Image.new("RGB", (size, size), fill)
+    canvas = Image.new(photo.mode, (size, size), fill)
     canvas.paste(photo.resize((max(1, round(w * s)), max(1, round(h * s))), Image.BILINEAR), (round(ox), round(oy)))
     return canvas, (s, round(ox), round(oy))
 

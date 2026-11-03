@@ -82,6 +82,50 @@ class FinderTest(unittest.TestCase):
         self.assertEqual(tuple(colour.shape), (1, 6, 32, 32))
         self.assertEqual(tuple(sticker.shape), (1, 8, 32, 32))
 
+    def test_step1_view_moves_with_the_photo(self):
+        """A key set's item for the one model: the mask and the case top's corners go through the same letterbox
+        and zoom as the photo (a bright box drawn where the mask is lands where the mask's view says)."""
+        import json
+        import tempfile
+
+        from finder_data import FakeBoards
+        from PIL import Image, ImageDraw
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            (folder / "photos").mkdir()
+            (folder / "masks").mkdir()
+            box = (120, 60, 330, 200)
+            photo, mask = Image.new("RGB", (400, 300), (20, 20, 20)), Image.new("L", (400, 300), 0)
+            ImageDraw.Draw(photo).rectangle(box, fill=(250, 250, 250))
+            ImageDraw.Draw(mask).rectangle(box, fill=255)
+            photo.save(folder / "photos" / "k1-0.jpg")
+            mask.save(folder / "masks" / "k1-0.png")
+            corners = [[box[0] / 400, box[1] / 300], [box[2] / 400, box[1] / 300], [box[2] / 400, box[3] / 300], [box[0] / 400, box[3] / 300]]
+            top = [[0.4, 0.3], [0.45, 0.3], [0.45, 0.36], [0.4, 0.36]]
+            row = {"id": "k1-0", "seed": 1, "corners": corners, "keys": [{"i": 0, "top": top, "seen": 1.0}]}
+            data = FakeBoards(folder, [row] * 6, 128, True, step1=lambda r, m, c: (np.asarray(m, np.float32) / 255, c))
+            for i in range(6):
+                torch.manual_seed(i)
+                item = data[i]
+                x, m, c = item[0], item[-2], item[-1]
+                bright = (x.mean(0).numpy() > 0.75)          # the bars are grey (0.5), the box near white
+                self.assertGreater((bright == (m > 0.5)).mean(), 0.97)
+                ys, xs = np.nonzero(m > 0.5)
+                if len(xs):
+                    self.assertLess(abs(xs.min() / 128 - max(0, c[:, 0].min())), 0.03)
+
+    def test_one_model_key_head(self):
+        """The reader with keys: the key head's outputs at stride 4, and a run trained without it loads, the key head new."""
+        from model import ReaderNet, fit_vocab
+        net = ReaderNet(pretrained=False, backbone="repvit_m0_9", input=128, heads="keyboard", keys=True)
+        out = net(torch.zeros(1, 3, 128, 128))
+        self.assertEqual({k: tuple(v.shape[1:]) for k, v in out["keys"].items()},
+                         {"heat": (1, 32, 32), "quad": (8, 32, 32), "colour": (6, 32, 32), "sticker": (8, 32, 32)})
+        old = ReaderNet(pretrained=False, backbone="repvit_m0_9", input=128, heads="keyboard").state_dict()
+        state, grown = fit_vocab(net, dict(old))
+        net.load_state_dict(state)
+        self.assertIn("keys.heat", grown)
+
     def test_colours_round_trip(self):
         keys = grid(4, 2)
         colours = [([0.9, 0.1, 0.2], [1.0, 1.0, 1.0]), (None, None), ([0.1, 0.2, 0.3], None)] + [([0.5, 0.5, 0.5], [0, 0, 0])] * 5

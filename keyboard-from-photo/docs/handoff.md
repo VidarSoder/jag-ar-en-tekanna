@@ -82,12 +82,65 @@ goes into a later run.
   credits. It reports exact usage, a request id and the model name, and three test calls are in the ledger
   (provider `cursor`). Each call carries about 17k tokens of Cursor's own prompt, so it only pays when many keys
   go in one call.
-- **Multi-GPU training** is built and tested on branch `worktree-agent-a468c60d1de46f674` (1bd9504), not merged.
+- **Multi-GPU training** is built and tested on branch `worktree-agent-a468c60d1de46f674` (1bd9504), merged into `claude/kb-key-finder` (not main).
   On 4 GPUs: `--batch 16` per GPU, `--steps 37500`, `--lr-scale sqrt`. The teacher's next round is planned for
   the night of 2026-11-03 on a rented 4× RTX 5090, after the data work.
 - The 5070 restarted at 11:12 (its friend's WSL memory change). r7 stopped at step 12,650 and resumes from
   10,000 by itself once the GPU is free of labelling jobs (`~/seetangent-gpu/r7-resume-when-free.sh`).
 - Open Images: 2,866 photos in the dataset list (38bcadd), fetching on the Pro. Openverse now requires an account.
+
+**2026-11-03, 03:00 (one model and real-world light; branch `claude/kb-key-finder`, multi-GPU branch merged into it).**
+- **One model.** The owner: "we should aim to have one single model that know's it all".
+  - `reader/model.py` has `KeyHead`: the finder's pyramid and heads (heat, quad, colour, sticker). The reader
+    takes it with `keys=True`. A t1 run loads with the key head started fresh (`fit_vocab`).
+  - `reader/train-reader.py --keys <sets>` mixes two kinds of step, the same kind on every rank:
+    - scene batches at `--input 512`;
+    - key batches at `--key-input 1024` in `--key-share` of the steps. They teach the key head and, from the
+      same view, mask, corners, names and colours (`keys/finder_data.py`, with `step1`).
+  - The key head gets a zero term on scene batches, so DDP needs no `find_unused_parameters`. The tests cover
+    both kinds of batch.
+  - Rows are kept compact (numpy per photo), so 4 GPUs × many workers don't run out of memory.
+  - Smoke-tested on CPU (repvit, test sets): it trains, scores the key head, saves, and `score-finder.py`
+    scores it.
+- **t2 command** (rental, 4× 5090), from t1:
+
+  ```
+  torchrun --nproc_per_node=4 keyboard-from-photo/training/reader/train-reader.py --name t2 --from-run t1-large-dinov3 \
+    --backbone convnext_large_dinov3 --heads keyboard --input 512 --amp --checkpointing --resume \
+    --batch 16 --lr 3e-4 --lr-scale sqrt --steps 37500 --every 1250 --workers 8 \
+    --synth .../synth512v2 --extra .../meshes .../real-train --share .../real-train=0.1 \
+    --keys <keys-1024 sets: A–G, G2–G11, X/L sets> --key-input 1024 --key-batch 8 --key-share 0.5 [--key-real finder-boxes.jsonl]
+  ```
+
+  - Probe `--key-batch` first (8/6/4 at 1024 with checkpointing, as finder-cloud.sh does).
+  - Set E joins as `--synth` or `--extra` once it is done.
+  - Then: `score-gold.py t2`, `keys/score-finder.py runs/t2 --references`, and
+    `reader/compare-heads.py --one t2 --step1 t1-large-dinov3 [--keys f1]`.
+    - It marks every head where t2 is worse than the separate model by more than 0.02. If t2 is clearly worse
+      anywhere, tell the owner with the numbers.
+  - No key legends yet (k3's job); KeyHead takes a new head for them later.
+- **Real-world light, level 3** (seeds ≥ 660000; `describe.py` writes `finder: 3`; scene.js, its own stream):
+  - the lights: warm desk lamp, RGB backlight, monitor glow, night, hard window light, plus flash, blinds,
+    coloured and dim as in level 2;
+    - RGB backlight: light through the legends (brighter than the cap round them) and the plate, one colour or a
+      rainbow wave, in a dark room the phone keeps dark;
+    - monitor glow: from behind the board;
+    - night: a monitor or a lamp, ISO ×4–10;
+    - hard window light: a sharp patch with the frame's shadow;
+  - shiny caps 30 %; a second light 35 %;
+  - `scene2.added` names the lights;
+  - level-2 seeds are unchanged.
+  - Checked by eye on two sheets. Window, lamp and RGB on dark caps look right. Light caps under RGB glow a little
+    (a trace on purpose).
+- **Seeds for the Cycles set are 900000–999999** (that session's pick; 800000–899999 stays unused).
+- **Not started: renders with the new light.**
+  - Pro: keys-night was on G11 (641000–643999, the last set) at 01:39. After it, Set E resumes (main session's
+    watcher) and the key-label pass runs.
+  - 5070: unreachable since 01:46. Its loop's x1–x8 (700000–715999) are ≥ 660000 but its code copy is older.
+    Before they start, copy the new `describe.py` and `scene.js` into `~/seetangent-gpu/keys-night/keyboard-from-photo/training/synth/`;
+    they then render in level-3 light with no other change.
+  - Otherwise, new sets from 660000 (`keys-l1:660000:3000 …`) via keys-night-start.sh. Choosing between those
+    and Set E is the main session's call.
 
 **2026-11-02, 17:00 (the key finder's night: about 100,000 new key photos; branch `claude/kb-key-finder`).**
 The key finder (`training/keys/finder.py`: every key's cap top in the whole photo, no layout) has two more heads:
@@ -127,7 +180,7 @@ What runs (every run through timelog; each set has a `.done`):
   checking). Each copy gets `key-labels.jsonl`, queued machine-side after the night and the copies.
   - Pro: `~/seetangent/key-labels.done`.
   - 5070: `~/seetangent-gpu/key-labels.done`.
-- **Seeds 800000–899999 are kept for the path-traced set** (`keys-cycles`, Blender on the 5070). The finder reads
+- **Seeds 900000–999999 are the path-traced set's** (the Cycles session's pick; 800000–899999 stays unused) (`keys-cycles`, Blender on the 5070). The finder reads
   its labels the same way, from its board files. Train it as a realism share.
 - Nothing waits on the Air. Its timelog followers only time the runs, so if the Air sleeps, those runs' wall
   times in the time log stop short.

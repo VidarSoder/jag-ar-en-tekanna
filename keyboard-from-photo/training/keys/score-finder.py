@@ -1,4 +1,4 @@
-"""Score a key finder run (finder.py) on real reference boards and fake held-out photos: key recall (true keys
+"""Score a key finder run (finder.py), or the one model's key head (a reader run trained with --keys), on real reference boards and fake held-out photos: key recall (true keys
 found), precision (found keys that are real), box IoU of the found cap tops, and the share of photos with every
 key found and none made up.
 
@@ -37,9 +37,26 @@ fitted = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fitted)
 
 
+class OneModel(torch.nn.Module):
+    """A reader run with the key head (reader/train-reader.py --keys), answering as a finder does."""
+
+    def __init__(self, net):
+        super().__init__()
+        self.net = net
+
+    def forward(self, x):
+        k = self.net(x)["keys"]
+        return k["heat"], k["quad"], k["colour"], k["sticker"]
+
+
 def load(run, device):
+    """A finder run, or a reader run with the key head (the one model): the net and its key input size."""
     run = Path(run)
     args = json.loads((run / "metrics.json").read_text())["args"]
+    if "keys" in args and "heads" in args:                    # the one model: its key batches' size
+        from model import load_run
+        assert args["keys"], f"{run}: a reader run without the key head"
+        return OneModel(load_run(run)).to(device).eval(), args.get("key_input", 1024)
     net = FinderNet(args.get("backbone", "convnext_large_dinov3"), pretrained=False)
     missing = net.load_state_dict(torch.load(run / "model.pt", map_location="cpu"), strict=False).missing_keys
     if any(not k.startswith(("colour.", "sticker.")) for k in missing):
