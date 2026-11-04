@@ -43,7 +43,26 @@ key by key later and those labels can be improved and trained on.
 - **The Pro draws `keys-ctl/` n1–n6** (716000–733999, 36,000 photos, level-4 desks with case controls), from 10:52,
   about 5.5 h (`/tmp/kb-ctl-pro.log` on the Air).
 - **For t2:** add `keys-desk-1024/` m1–m6 and `keys-ctl-1024/` n1–n6 to `--keys`. The anatomy heads train with
-  `--keys` by default. The t2 runner is still to write, and the credit ($17.44) still needs about $20 more.
+  `--keys` by default.
+
+**2026-11-04, 13:00 (the t2 runner is written: `training/reader/reader-cloud.sh`).** The owner: "write the runner".
+It never rents; with the owner's go and a box rented (4× RTX 5090, e.g. California 54443074 or New York 53422419 at
+about $2.14/h):
+
+    nohup time-tracking/bin/timelog run --activity "keyboard-from-photo: one model t2 (rented)" -- \
+      keyboard-from-photo/training/reader/reader-cloud.sh <vast id> t2 5.5 > /tmp/kb-reader-cloud.log 2>&1 &
+
+- Heartbeat in `/tmp/kb-reader-heartbeat.log` here and `/Volumes/SSD/seetangent/reader-heartbeat.log`; the run is
+  copied to `runs-keyboard/t2` every 10 minutes. Exit codes: 2 box rejected (and deleted), 3 upload failed,
+  4 no key batch fits, 5 box lost, 6 log stalled, 7 credit under $5, 8 torchrun fails on all GPUs (box kept, for a
+  look: another box, or one GPU with fewer steps). Run it again with the same id to carry on; each step leaves a
+  mark on the box (`/root/kb/ready`, `probe`, `nccl`, `steps`).
+- Key sets: only those whose 1024 px copy is finished (key-labels.jsonl written, no shrink running). `DRY=1 ... 0`
+  at 13:00: 29 sets (A–D, F, G, G3–G11, l1–l7, m1–m6, n1), 57 GB with the scene sets; n2–n6 join as they finish
+  (the Pro, until about 16:30), so start it after that for all 35.
+- Steps from the 4-GPU test's speed: at 0.5 s/step, 5.5 h gives 35,000 steps (`STEPS=37500` to keep the plan's).
+- Not run yet: the box-side parts (probe, torchrun test) were checked only with a stand-in trainer on this Mac.
+  The credit ($17.44) still needs about $20 more before the rent.
 
 **2026-11-03, 15:45 (a new account's session; the t2 plan, waiting for the owner's go and credit).**
 The owner moved to another Claude account; this session took over from the notes above. Committed what the last
@@ -87,7 +106,7 @@ over l1–l7 where there is a choice. The l-sets and earlier have the old props,
 - Cost: the 4× RTX 5090 offers at 15:40 start at $1.87/h (Inner Mongolia, reliability 0.979, slow to send to) and
   $2.14/h (California 54443074, reliability 0.997; New York 53422419), data in at $0.003/GB. About $16 for the run.
   The runner stops at credit under $5, so **the credit needs topping up by about $20 first**.
-- Runner: not written yet. `keys/finder-cloud.sh` is the model for it (check the box, the machines send the data
+- Runner: `reader/reader-cloud.sh` (written 2026-11-04, above). `keys/finder-cloud.sh` was the model for it (check the box, the machines send the data
   straight to it, probe, torchrun, copy back every 10 minutes, fetch, score, delete). t2's runner sends the
   reader's code and the scene sets too, probes `--key-batch` 8/6/4, and **runs 50 DDP steps on all four GPUs
   before the long run** (the 2× 5090 box crashed in NCCL at step one on 2026-11-02); on a crash, delete and try

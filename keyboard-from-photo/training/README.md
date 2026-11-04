@@ -87,6 +87,16 @@ starts from the big teacher, the key head fresh; `--checkpointing` keeps ConvNeX
 key boxes join with `--key-real`. Scored on both (the key head as `keys/score-finder.py` scores a finder, which
 also takes such a run). `reader/compare-heads.py` sets it head by head against t1 and a separate finder.
 
+On a rented box, `reader/reader-cloud.sh <vast id> [t2] [hours 5.5]` does all of it (it never rents; the id comes
+from the owner's go): checks the box (GPUs, 120 GB free, upload speed), sends the code and the public gold from
+this Mac and lets the MacBook Pro send t1's weights, the scene sets (synth512v2, synth512e, meshes, real-train) and
+every key set under `keys-1024`, `keys-night-1024`, `keys-day-1024`, `keys-desk-1024` and `keys-ctl-1024` whose copy is
+finished (its key-labels.jsonl written; `KEYSETS` overrides the folders), probes `--key-batch` 8/6/4 on one GPU,
+runs 150 steps under torchrun on every GPU (again with NCCL_P2P_DISABLE=1 if that fails), sets the steps from that
+speed (`STEPS` overrides), trains, copies the run to the SSD every 10 minutes, and at the end fetches it, deletes
+the box, scores gold and the references and runs compare-heads.py against t1 and f1. `DRY=1` checks the sets on
+the Pro and prints the sizes without touching a box.
+
 ### The synthetic photos' look (v2, 2026-10-31)
 
 Synthetic photos are drawn as a phone takes them (`synth/scene.js`, `phone-camera.js`,
@@ -261,6 +271,8 @@ training/
 │   ├── soup.py        several runs from one start averaged into a new run (a weight soup), scored like any run
 │   ├── train-on-gpu.sh  train-reader.py on the RTX 5070; the run comes back and is checked end to end on the
 │   │                  reference boards (eval/end-to-end/check-run.sh, E2E=0 skips it)
+│   ├── reader-cloud.sh  the one model (t2) on a rented multi-GPU vast.ai box: send, probe, torchrun test, train,
+│   │                  copy back, fetch, delete the box, score ("One model that knows it all" above)
 │   ├── read-photo.py  a photo -> reading -> keyboard/1 description (the builder's describe()) -> model.glb
 │   ├── export-js.py   a run -> app/models/reader/ (the page reads in the browser) and the JS tests' fixtures
 │   └── serve-reading.py  the same over HTTP on this machine (localhost:4822); the page no longer uses it, it reads
