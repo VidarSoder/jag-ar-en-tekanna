@@ -77,6 +77,17 @@ many photos:
 `--workers` is per GPU too (4 x 8 data workers here: keep it under the machine's cores). torchrun
 sets OMP_NUM_THREADS=1 for each process.
 
+### On a Mac (Apple GPU, `--device mps`)
+
+`--amp` is bfloat16 on CUDA and float16 with a GradScaler on an Apple GPU (a step whose gradients overflow is
+skipped and the scale lowered; the scale is kept in the checkpoint, so `--resume` carries it on). On an M3, one
+ConvNeXt-Large stage's training step took 146 ms in fp32, 100 ms in float16 and 116 ms in bfloat16, so float16 it
+is. A whole run gains less at small batches: ConvNeXt-Small (untrained, the t2 heads, batch 2 at 512 px and key
+batch 1 at 768 px, checkpointing, 2 workers) took 1.76 s/step in fp32 and 1.53 with `--amp` over 150 steps on the
+M3 (1.15x), every loss within about 1 % of fp32's, so float16 trains as fp32 does. ConvNeXt's 7x7 depthwise convolutions are slow on Apple GPUs (as long as the block's MLP, with about 1/30 of its
+arithmetic). A Mac with much memory (e.g. 128-256 GB) should leave out `--checkpointing`: the recompute only saves
+memory.
+
 ### One model that knows it all (t2)
 
 `train-reader.py --keys <pass-2 sets>` gives the reader the key finder's head on the same backbone (`model.py`

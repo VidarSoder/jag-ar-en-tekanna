@@ -364,7 +364,7 @@ def main():
     ap.add_argument("--every", type=int, default=1000, help="score every this many steps")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--from-run", help="start from this run's model.pt")
-    ap.add_argument("--amp", action="store_true", help="bfloat16 autocast (CUDA)")
+    ap.add_argument("--amp", action="store_true", help="16-bit autocast: bfloat16 on CUDA; float16 with a GradScaler on Apple GPUs (mps)")
     ap.add_argument("--teacher", help="a bigger run whose answers the student also learns to match (distillation)")
     ap.add_argument("--teach", type=float, default=1.0, help="the weight of the teacher's answers against the true ones")
     ap.add_argument("--device", default="auto")
@@ -410,6 +410,12 @@ def main():
     else:
         device = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
     cuda = torch.device(device).type == "cuda"
+    # --amp: bfloat16 on CUDA (no scaling needed); float16 on Apple GPUs, measured 1.46x a ConvNeXt stage's fp32 step on an
+    # M3 (bfloat16 there 1.26x), with a GradScaler so small gradients do not vanish. Off elsewhere (CPU).
+    mps = torch.device(device).type == "mps"
+    amp = dict(device_type="cuda" if cuda else "mps" if mps else "cpu", dtype=torch.bfloat16 if cuda else torch.float16,
+               enabled=a.amp and (cuda or mps))
+    scaler = torch.amp.GradScaler(amp["device_type"], enabled=a.amp and mps)
     rows = [slim(json.loads(line)) for line in (SYNTH / "scenes.jsonl").read_text().splitlines() if line.strip()]
     rows = [r for r in rows if (SYNTH / "photos" / f"{r['id']}.jpg").exists() and (SYNTH / "masks" / f"{r['id']}.png").exists()]
     gold = gold_set() if lead else None                      # the photos only where they are scored
@@ -507,6 +513,8 @@ def main():
         net.load_state_dict(saved["net"])
         opt.load_state_dict(saved["opt"])
         sched.load_state_dict(saved["sched"])
+        if saved.get("scaler"):                                 # a float16 run on an Apple GPU: its loss scale goes on too
+            scaler.load_state_dict(saved["scaler"])
         best, step, running = saved["best"], saved["step"], saved["running"]
         metrics["history"], metrics["resumed"] = saved["history"], metrics.get("resumed", []) + [step]
         if saved["bestRow"]:
@@ -529,7 +537,7 @@ def main():
         else:
             x, m, corners, inside, names, colours, weight = (t.to(device) for t in next(scene_batches))
             heat = has_mask = None
-        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=a.amp and cuda):
+        with torch.autocast(**amp):
             out = net(x)
             if teacher is not None and heat is None:
                 with torch.no_grad():
@@ -545,9 +553,11 @@ def main():
         if a.keys and heat is None:                          # the key head unused on a scene batch: a zero gradient, so DDP
             loss = loss + 0 * sum(v.sum() for v in out["keys"].values())   # finds every parameter in every step
         opt.zero_grad(set_to_none=True)
-        loss.backward()
+        scaler.scale(loss).backward()                        # without float16 (CUDA, CPU) the scaler passes everything through
+        scaler.unscale_(opt)
         torch.nn.utils.clip_grad_norm_(net.parameters(), 5.0)
-        opt.step()
+        scaler.step(opt)                                     # a step whose gradients overflowed is skipped, and the scale lowered
+        scaler.update()
         sched.step()
         step += 1
         for k, v in parts.items():
@@ -571,7 +581,7 @@ def main():
                 metrics["best"] = metrics["history"][-1]
             torch.save(model.state_dict(), out_dir / "model-last.pt")
             (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=1) + "\n")
-            torch.save({"net": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "step": step, "best": best,
+            torch.save({"net": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "scaler": scaler.state_dict(), "step": step, "best": best,
                         "bestRow": metrics.get("best"), "running": running, "history": metrics["history"]}, checkpoint.with_suffix(".tmp"))
             checkpoint.with_suffix(".tmp").replace(checkpoint)  # whole or not at all, even if the machine stops mid-write
     if ddp:
