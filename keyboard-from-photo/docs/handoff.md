@@ -62,7 +62,14 @@ about $2.14/h):
   (the Pro, until about 16:30), so start it after that for all 35.
 - Steps from the 4-GPU test's speed: at 0.5 s/step, 5.5 h gives 35,000 steps (`STEPS=37500` to keep the plan's).
 - Not run yet: the box-side parts (probe, torchrun test) were checked only with a stand-in trainer on this Mac.
-  The credit ($17.44) still needs about $20 more before the rent.
+  The credit ($17.44) is about $4 short of a 5.5 h 4× 5090 run with its upload; a $10 top-up leaves room.
+
+**2026-11-04, 17:15 (the Pro draws n7–n18).** n1–n6 finished at 16:15 (6,000 photos each, 0 skipped, 1024 px copies
+and key labels done); `DRY=1` then found 34 sets, 63 GB. The owner: render more while t2 waits. The Pro draws
+`keys-ctl/` n7–n18 (seeds 734000–769999, 3,000 boards each, 72,000 photos, the same level-4 desks with case
+controls), from 17:15, about 11 h (`/tmp/kb-ctl2-pro.log` on the Air; about 4.8 GB a set with its copy, 226 GB free
+at the start). They join t2's `--keys` on their own (`keys-ctl-1024` is in the runner's list). Seeds 770000–799999
+are free; 800000–999999 stay reserved.
 
 **2026-11-03, 15:45 (a new account's session; the t2 plan, waiting for the owner's go and credit).**
 The owner moved to another Claude account; this session took over from the notes above. Committed what the last
