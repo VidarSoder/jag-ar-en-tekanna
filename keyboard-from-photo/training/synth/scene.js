@@ -627,7 +627,10 @@ export async function createScenes(canvas, scenery) {
       const [u, v] = lens.unwarp([0.5 + 0.5 * p.x, 0.5 + 0.5 * p.y], fx, W / H);
       return [round((shot.frame.ox + u * W) / size, 5), round((shot.frame.oy + (1 - v) * H) / size, 5)];
     });
-    const keyTops = keys ? seenKeys(board.keyTops ?? [], keyboard, scene, camera, fx, W, H, size, shot.frame) : null;
+    // the case's controls (knobs, rollers, buttons: describe.py control_labels) go through the same ID pass, numbered on
+    // from the keys, and are said apart (`controls`), so what reads only keys never meets them
+    const seen = keys ? seenKeys([...(board.keyTops ?? []), ...(board.controlTops ?? [])], keyboard, scene, camera, fx, W, H, size, shot.frame) : null;
+    const keyTops = seen && seen.slice(0, (board.keyTops ?? []).length), controlTops = seen && seen.slice((board.keyTops ?? []).length);
     for (const t of [...things, ...handParts]) { t.geometry.dispose(); t.material.dispose(); }
     for (const l of lights) { l.shadow?.map?.dispose(); l.map?.dispose(); }
     desk.geometry.dispose(); desk.material.dispose();
@@ -640,7 +643,7 @@ export async function createScenes(canvas, scenery) {
       camera: { fov: round(fov, 2), elevationDeg: round(elevation * 180 / Math.PI, 1), azimuthDeg: round(azimuth * 180 / Math.PI, 1), yawDeg: round(yaw * 180 / Math.PI, 1), aspect: round(aspect), fill: round(fill), cropped },
       ground, cable: !!cable, things: things.length, quality: round(fx.quality, 2), surface,
       ...(finder2 ? { scene2: { light, hands, framing, low, ...(finder3 ? { added } : {}) } } : {}),
-      ...(keys ? { purpose: "keys", keys: keyTops, frame: [shot.frame.ox, shot.frame.oy, W, H],
+      ...(keys ? { purpose: "keys", keys: keyTops, ...(controlTops.length ? { controls: controlTops } : {}), frame: [shot.frame.ox, shot.frame.oy, W, H],
         matrices: { model: keyboard.matrixWorld.elements.map((v) => round(v, 6)), view: camera.matrixWorldInverse.elements.map((v) => round(v, 6)),
           projection: camera.projectionMatrix.elements.map((v) => round(v, 6)), k: [round(fx.k1, 5), round(fx.k2, 5)] } } : {}),
       effects: { k1: round(fx.k1, 4), fringe: round(fx.fringe, 4), vignette: round(fx.vignette), aperturePx: round(fx.aperture, 2), motionPx: round(Math.hypot(...fx.motion), 2),

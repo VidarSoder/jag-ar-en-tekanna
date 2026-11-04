@@ -70,10 +70,12 @@ class FakeBoards(Dataset):
     """A pass-2 set's photos (photos/, scenes.jsonl): every key at least SEEN visible is one to find, the
     others are not judged; each key's true colours and sticker from the set's boards/. With step1 (a function of the
     scene row, the view's mask or None, the case top's corners in the view as shares or None) its answer is added to
-    each item: what the first pass learns from the same view."""
+    each item: what the first pass learns from the same view. With anatomy each item also carries what each key is
+    (kind, state, role) and its place in the layout (finder.targets' anatomy), right after the sticker's.
+    The case's controls (knobs, rollers, buttons: the rows' "controls") are found as keys are."""
 
-    def __init__(self, folder, rows, size, train, step1=None):
-        self.folder, self.rows, self.size, self.train, self.step1 = Path(folder), rows, size, train, step1
+    def __init__(self, folder, rows, size, train, step1=None, anatomy=False):
+        self.folder, self.rows, self.size, self.train, self.step1, self.anatomy = Path(folder), rows, size, train, step1, anatomy
 
     def step1_of(self, i, w, h):
         """The photo's mask (PIL L, or None) and its case top's corners (photo px, or None)."""
@@ -91,7 +93,7 @@ class FakeBoards(Dataset):
         w, h = photo.size
         tops = [(q.astype(float) * [w, h], seen >= SEEN) for q, seen in zip(row["tops"], row["seen"])]
         known = board_labels(self.folder, row["seed"])
-        labels = [known.get(int(k), {"cap": None, "legend": None, "sticker": None}) for k, seen in zip(row["index"], row["seen"]) if seen >= SEEN] if known else None
+        labels = [known.get(int(k), {"cap": None, "legend": None, "sticker": None, "anatomy": None}) for k, seen in zip(row["index"], row["seen"]) if seen >= SEEN] if known else None
         return photo, [q for q, ok in tops if ok], [q for q, ok in tops if not ok], False, labels
 
     def __getitem__(self, i):
@@ -108,8 +110,10 @@ class FakeBoards(Dataset):
         found, cut, kept = split_in_view(quads[:len(keys)], self.size)
         ignore = cut + [q for q in quads[len(keys):]]
         mine = [labels[n] for n in kept] if labels else None
-        heat, quad, qw, hw, col, cw, st, sw = targets(found, self.size, ignore, [(l["cap"], l["legend"]) for l in mine] if mine else None,
-                                                     [l["sticker"] for l in mine] if mine else None)
+        made = targets(found, self.size, ignore, [(l["cap"], l["legend"]) for l in mine] if mine else None,
+                       [l["sticker"] for l in mine] if mine else None,
+                       ([l.get("anatomy") for l in mine] if mine else [None] * len(found)) if self.anatomy else None)
+        heat, quad, qw, hw, col, cw, st, sw = made[:8]
         if partial:                                           # only round the labelled keys is anything judged
             near = np.zeros_like(hw)
             for q in found:
@@ -122,6 +126,9 @@ class FakeBoards(Dataset):
         x = jitter(img, rng) if self.train else torch.from_numpy(np.asarray(img, np.float32) / 255).permute(2, 0, 1)
         out = (x, torch.from_numpy(heat)[None], torch.from_numpy(quad), torch.from_numpy(qw)[None], torch.from_numpy(hw)[None],
                torch.from_numpy(col), torch.from_numpy(cw), torch.from_numpy(st), torch.from_numpy(sw))
+        if self.anatomy:
+            an, aw, gr, gw = made[8:]
+            out += (torch.from_numpy(an), torch.from_numpy(aw)[None], torch.from_numpy(gr), torch.from_numpy(gw)[None])
         return out if self.step1 is None else out + tuple(self.step1(self.rows[i], seen if mask is not None else None, corners))
 
 
@@ -129,11 +136,11 @@ class RealBoxes(FakeBoards):
     """Real photos with the keys whose boxes are trusted (real-boxes.jsonl: photo path, the keys' cap tops as
     shares of the photo): a photo's list is partial, so only round its keys is anything judged."""
 
-    def __init__(self, path, size):
+    def __init__(self, path, size, anatomy=False):
         path = Path(path)
         self.base = path.parent
         rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
-        super().__init__(path.parent, [r for r in rows if r["keys"]], size, True)
+        super().__init__(path.parent, [r for r in rows if r["keys"]], size, True, anatomy=anatomy)
 
     def item(self, i, rng):
         row = self.rows[i]
@@ -150,7 +157,7 @@ def compact(row):
     what training reads: a list of dicts per key, in every data worker of every GPU, ran a machine out of memory."""
     if "tops" in row:
         return row
-    keys = row["keys"]
+    keys = row["keys"] + (row.get("controls") or [])            # the case's controls are found as keys are
     return {**{k: row[k] for k in ("id", "seed", "labels", "corners", "area") if k in row},
             "tops": np.asarray([k["top"] for k in keys], np.float32).reshape(-1, 4, 2),
             "seen": np.asarray([k["seen"] for k in keys], np.float32), "index": np.asarray([k["i"] for k in keys], np.int32)}
@@ -173,8 +180,9 @@ def score_held(net, sets, device, threshold=0.5):
             photo, keys, hidden, _, labels = data.item(i, None)
             img, quads = view(photo, keys + hidden, None, data.size, False)
             x = torch.from_numpy(np.asarray(img, np.float32) / 255).permute(2, 0, 1)[None].to(device)
-            heat, quad, colour, sticker = net(x)
-            rows.append(score_photo(decode(heat[0], quad[0], colour=colour[0], sticker=sticker[0]), quads[:len(keys)], quads[len(keys):], threshold, labels))
+            heat, quad, colour, sticker, *more = net(x)       # a net with the anatomy and grid heads gives them too
+            what = {"anatomy": more[0][0], "grid": more[1][0]} if more else {}
+            rows.append(score_photo(decode(heat[0], quad[0], colour=colour[0], sticker=sticker[0], **what), quads[:len(keys)], quads[len(keys):], threshold, labels))
         out[name] = summary(rows)
         every += rows
     out["all"] = summary(every)

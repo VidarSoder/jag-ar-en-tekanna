@@ -60,6 +60,7 @@ PART = HERE.parents[1]
 sys.path.insert(0, str(PART / "building"))
 sys.path.insert(0, str(HERE.parent / "reader"))
 import catalog_layouts  # noqa: E402
+from case_controls import case_controls  # noqa: E402
 from builder import Builder  # noqa: E402
 from legend_layouts import legend_layouts  # noqa: E402
 from finder_variety import FIRST_SEED as FINDER_FROM, finder_variety  # noqa: E402
@@ -346,6 +347,10 @@ def describe(seed, variety="photo", before=False):
         personal += printed_icons(seed, keys, {e.get("iso") or e.get("id") for e in used + personal})
         # and, from its first seed, language stickers over the letter keys (language_stickers.py: its own stream)
         personal += language_stickers(seed, keys, {e.get("iso") or e.get("id") for e in used + personal})
+        # and, from its first seed, knobs, dials, rollers and buttons on the case (case_controls.py: its own stream)
+        controls = case_controls(seed, keys, skip=product or apple or ref in SPLIT or (full.get("features") or {}).get("controls"))
+        if controls:
+            kb["features"] = {**(kb.get("features") or {}), "controls": controls}
     kb["keys"] = accents + used + legend_layouts(seed, keys)[1] + personal   # how its legends are printed (legend_layouts.py)
     if not kb["keys"]:                                       # the layout as it is
         del kb["keys"], kb["keysMode"]
@@ -420,6 +425,7 @@ def key_traits(rand, seed, kb, keys, lang, c):
 
 
 SEEN = ("case", "deck", "decal", "key:", "switch:", "stab:")
+DRAWN_CONTROLS = ("knob", "dial", "roller", "scroll-wheel", "button")   # what the builder draws (from-description.js controlsOf)
 
 
 def cap_tops(built, keys):
@@ -472,6 +478,44 @@ def missing_tops(built, layout_keys, tops):
     return out
 
 
+def control_labels(kb, built, first):
+    """Each control on the case (features.controls, as built: a product's own too) with its top in the GLB's metres,
+    numbered on from the keys (first), for the key finder to find and name: its place in the layout (u), its kind and
+    its top (back-left, back-right, front-right, front-left, as the keys'). The top is its footprint at the highest point
+    built there (a knob's face, a roller's crest); its place comes from the same affine map as missing_tops'."""
+    full = builder().expand(kb)[0]
+    controls = [c for c in (full.get("features") or {}).get("controls") or [] if c.get("kind") in DRAWN_CONTROLS and "x" in c and "y" in c]
+    parts = built.parts["keys"]
+    plain = [p for p in parts if not full["keys"][p["index"]].get("r")]
+    if not controls or len(plain) < 3 or getattr(built, "points", None) is None:
+        return []
+    u = np.array([[full["keys"][p["index"]].get("x", 0) + full["keys"][p["index"]].get("w", 1) / 2,
+                   full["keys"][p["index"]].get("y", 0) + full["keys"][p["index"]].get("h", 1) / 2, 1] for p in plain])
+    fit, *_ = np.linalg.lstsq(u, np.array([p["pivotMm"][:2] for p in plain]), rcond=None)
+    pitch = float(np.linalg.norm(fit[0]))                     # mm per u along x
+    centres = built.points.reshape(-1, 3, 3).mean(1)
+    out = []
+    for n, ctl in enumerate(controls):
+        d = ctl.get("diameterMm") or (30.0 if ctl["kind"] == "dial" else 18.0 if ctl["kind"] == "knob" else 16.0)
+        if ctl["kind"] in ("knob", "dial"):
+            sx = sy = d
+        elif ctl["kind"] in ("roller", "scroll-wheel"):
+            sx, sy = (ctl.get("w") or 1.0) * pitch * 0.9, d * 0.7
+        else:
+            sx = (ctl.get("w") or 0.5) * pitch
+            sy = ctl["h"] * pitch if ctl.get("h") else sx * 2 / 3
+        cx, cy = np.array([ctl["x"], ctl["y"], 1]) @ fit
+        x0, x1, y0, y1 = cx - sx / 2, cx + sx / 2, cy - sy / 2, cy + sy / 2
+        inside = (centres[:, 0] > x0) & (centres[:, 0] < x1) & (centres[:, 1] > y0) & (centres[:, 1] < y1)
+        if not inside.any():
+            continue
+        z = float(centres[inside, 2].max())
+        w, h = sx / pitch, sy / pitch
+        out.append({"index": first + n, "kind": "control", "control": ctl["kind"], "u": [round(ctl["x"] - w / 2, 3), round(ctl["y"] - h / 2, 3), round(w, 3), round(h, 3)],
+                    "role": None, "state": "complete", "top": to_gl(np.array([[x0, y1, z], [x1, y1, z], [x1, y0, z], [x0, y0, z]])).round(5).tolist()})
+    return out
+
+
 def key_labels(kb, built, tops):
     """What the key reader learns per key, from the description as built: legends, colours, state and what
     is special, its place in the layout (u) and its cap top in the GLB's metres (back-left, back-right,
@@ -517,11 +561,12 @@ def make(seed, variety="photo", out_dir=OUT):
         fh, bh = built.ref["case"]["frontHeightMm"], built.ref["case"]["backHeightMm"]
         corners = [[0, D, bh], [W, D, bh], [W, 0, fh], [0, 0, fh]]     # back-left, back-right, front-right, front-left
         keys = key_labels(kb, built, cap_tops(built, built.parts["keys"])) if variety == "keys" else None
+        controls = control_labels(kb, built, len(keys)) if keys else []
     except Exception as err:                                  # noqa: BLE001 - a seed the builder refuses is skipped and said
         return f"{seed}: {type(err).__name__}: {err}"
     (out_dir / "glb" / f"{seed}.glb").write_bytes(data)
     out.write_text(json.dumps({"seed": seed, "keyboard": kb, "labels": labels, "cornersGl": to_gl(np.array(corners, float)).round(5).tolist(),
-                               "sizeMm": [round(W, 1), round(D, 1)], **({"variety": variety, "keys": keys} if keys else {}),
+                               "sizeMm": [round(W, 1), round(D, 1)], **({"variety": variety, "keys": keys} if keys else {}), **({"controls": controls} if controls else {}),
                                **({"finder": 4 if seed >= DESK_FROM else 3 if seed >= LIGHTS_FROM else 2 if seed >= SCENES_FROM else True} if keys and seed >= FINDER_FROM else {})}, ensure_ascii=False))   # scene.js: the finder's photos
     return None
 

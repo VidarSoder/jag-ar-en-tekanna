@@ -46,7 +46,7 @@ class OneModel(torch.nn.Module):
 
     def forward(self, x):
         k = self.net(x)["keys"]
-        return k["heat"], k["quad"], k["colour"], k["sticker"]
+        return k["heat"], k["quad"], k["colour"], k["sticker"], *(k[n] for n in ("anatomy", "grid") if n in k)
 
 
 def load(run, device):
@@ -71,9 +71,10 @@ def find(net, size, photo, device, threshold=0.3):
     run without those heads)."""
     img, (s, ox, oy) = letterbox(photo, size)
     x = torch.from_numpy(np.asarray(img, np.float32) / 255).permute(2, 0, 1)[None].to(device)
-    heat, quad, colour, sticker = net(x)
+    heat, quad, colour, sticker, *more = net(x)               # the one model also says what each key is and where
     known = getattr(net, "colour_known", True)
-    found = decode(heat[0], quad[0], threshold, colour=colour[0] if known else None, sticker=sticker[0] if known else None)
+    found = decode(heat[0], quad[0], threshold, colour=colour[0] if known else None, sticker=sticker[0] if known else None,
+                   **({"anatomy": more[0][0], "grid": more[1][0]} if more else {}))
     return [((f[0] - [ox, oy]) / s, *f[1:]) for f in found]
 
 

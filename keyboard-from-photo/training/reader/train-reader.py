@@ -52,7 +52,7 @@ from torch.utils.data import DataLoader, Dataset, Sampler
 from model import INPUT, ReaderNet, fit_vocab, load_run
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "keys"))
-from finder import colour_loss, focal, quad_loss, sticker_loss  # noqa: E402
+from finder import ANATOMY, anatomy_loss, colour_loss, focal, quad_loss, sticker_loss  # noqa: E402
 from finder_data import FakeBoards, RealBoxes, SplitWeightedSampler, set_rows  # noqa: E402
 from finder_data import score_held as score_keys  # noqa: E402
 
@@ -197,16 +197,19 @@ def losses(out, m, corners, inside, names, colours, weight, has_mask=None):
     return {"mask": mask, "corner": 5 * corner, "name": name, "colour": 3 * colour}
 
 
-def key_losses(keys, heat, quad, qw, hw, col, cw, st, sw, a):
-    """The key head's losses, as train-finder.py's: heat (focal), the corners, the colours and the sticker."""
+def key_losses(keys, heat, quad, qw, hw, col, cw, st, sw, an, aw, gr, gw, a):
+    """The key head's losses, as train-finder.py's: heat (focal), the corners, the colours and the sticker; and what each
+    key is (kind, state, role) and its place in the layout (anatomy_loss)."""
     k = {n: v.float() for n, v in keys.items()}
+    assert k["anatomy"].shape[1] == ANATOMY
     return {"keyHeat": a.key_weight * focal(k["heat"], heat, hw), "keyQuad": a.key_weight * a.quad_weight * quad_loss(k["quad"], quad, qw),
             "keyColour": a.key_weight * a.key_colour_weight * colour_loss(k["colour"], col, cw),
-            "keySticker": a.key_weight * a.sticker_weight * sticker_loss(k["sticker"], st, sw)}
+            "keySticker": a.key_weight * a.sticker_weight * sticker_loss(k["sticker"], st, sw),
+            "keyAnatomy": a.key_weight * a.anatomy_weight * anatomy_loss(k["anatomy"], an, aw, k["grid"], gr, gw)}
 
 
 class KeysOnly(torch.nn.Module):
-    """The one model as the finder's scoring wants it: heat, quad, colour, sticker."""
+    """The one model as the finder's scoring wants it: heat, quad, colour, sticker, anatomy, grid."""
 
     def __init__(self, net):
         super().__init__()
@@ -214,7 +217,7 @@ class KeysOnly(torch.nn.Module):
 
     def forward(self, x):
         k = self.net(x)["keys"]
-        return k["heat"], k["quad"], k["colour"], k["sticker"]
+        return k["heat"], k["quad"], k["colour"], k["sticker"], k["anatomy"], k["grid"]
 
 
 def endless(loader, sampler, epoch):
@@ -382,6 +385,7 @@ def main():
     ap.add_argument("--key-weight", type=float, default=1.0, help="the key head's losses against the first pass's")
     ap.add_argument("--quad-weight", type=float, default=1.0)
     ap.add_argument("--key-colour-weight", type=float, default=0.5)
+    ap.add_argument("--anatomy-weight", type=float, default=1.0, help="what each key is (kind, state, role) and its place in the layout")
     ap.add_argument("--sticker-weight", type=float, default=0.5)
     ap.add_argument("--key-held", type=int, default=100, help="held-out key photos per set")
     ap.add_argument("--checkpointing", action="store_true", help="recompute the backbone's activations (less memory)")
@@ -454,11 +458,11 @@ def main():
             rows = set_rows(folder)
             assert not gold_ids & {r["id"] for r in rows}, f"gold photos among the key set {folder}"
             key_sets.append(FakeBoards(folder, [r for r in rows if r["seed"] % HELD_OUT], a.key_input, True,
-                                       step1=functools.partial(key_step1, size=a.key_input)))
+                                       step1=functools.partial(key_step1, size=a.key_input), anatomy=True))
             key_held[Path(folder).name] = FakeBoards(folder, [r for r in rows if not r["seed"] % HELD_OUT][:a.key_held], a.key_input, False)
         real = []
         for path in a.key_real:
-            real.append(RealBoxes(path, a.key_input))
+            real.append(RealBoxes(path, a.key_input, anatomy=True))   # no anatomy known: judged on nothing
             real[-1].step1 = functools.partial(key_step1, size=a.key_input)
         fake_n, real_n = sum(map(len, key_sets)), sum(map(len, real))
         share = a.key_real_share if real_n else 0.0
@@ -520,7 +524,8 @@ def main():
     while step < a.steps:
         # this step's kind, alike on every rank: a key batch in --key-share of the steps, spread evenly
         if a.keys and math.floor((step + 1) * a.key_share) > math.floor(step * a.key_share):
-            x, heat, quad, qw, hw, col, cw, st, sw, m, corners, inside, names, colours, weight, has_mask = (t.to(device, non_blocking=True) for t in next(key_batches))
+            x, heat, quad, qw, hw, col, cw, st, sw, an, aw, gr, gw, m, corners, inside, names, colours, weight, has_mask = (
+                t.to(device, non_blocking=True) for t in next(key_batches))
         else:
             x, m, corners, inside, names, colours, weight = (t.to(device) for t in next(scene_batches))
             heat = has_mask = None
@@ -532,7 +537,7 @@ def main():
         out = {k: ({n: t.float() for n, t in v.items()} if isinstance(v, dict) else v.float()) for k, v in out.items()}
         parts = losses(out, m, corners, inside, names, colours, weight, has_mask)
         if heat is not None:
-            parts.update(key_losses(out["keys"], heat, quad, qw, hw, col, cw, st, sw, a))
+            parts.update(key_losses(out["keys"], heat, quad, qw, hw, col, cw, st, sw, an, aw, gr, gw, a))
         if teacher is not None and heat is None:
             taught = {k: ({n: t.float() for n, t in v.items()} if isinstance(v, dict) else v.float()) for k, v in taught.items()}
             parts.update({k: a.teach * v for k, v in teaching(out, taught).items()})

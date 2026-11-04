@@ -17,7 +17,13 @@ with, per cell:
 - sticker, a head of its own (the owner: "one for color and one for sticker things"): whether a sticker is on the
   cap (a logit), its paper's colour, how much of the cap top it covers (a whole-cap sticker or a small one in a
   corner, as language stickers are), and what is on it (text, a picture, nothing). So a sticker is neither read
-  as the cap's colour nor as its printed legend.
+  as the cap's colour nor as its printed legend;
+- anatomy, what the thing found is (the owner, 2026-11-04: not only "here is a key" but "this is the knob in the Esc
+  place", "this cap is missing"): its kind (KINDS: a key, a knob or button in a key's place, or a control on the case:
+  knob, dial, roller, scroll wheel, button; the case's controls are found as keys are), its state (STATES: complete,
+  cap missing, switch missing, empty) and its role (ROLES, keyboard/1's); logits, a cross-entropy each;
+- grid: where it sits in its layout, keyboard/1's x, y, w, h in u (the key grid's top-left key at 0, 0), so a found key
+  maps onto the layout without a second model, and a teacher can label real photos key by key.
 
 A key is a peak of the heat map (3 x 3 local maximum above a threshold): its confidence is the peak, its cap
 top the quad there. Matching found keys to true ones (score_photo): a pair when the found centre lies within
@@ -44,6 +50,13 @@ GREY = (128, 128, 128)                                        # the letterbox's 
 COLOURS = 6                                                   # the cap's colour and its legend's, sRGB 0-1
 STICKER = 8                                                   # on (a logit), paper rgb, coverage, what is on it (3 logits)
 CONTENT = ("text", "icon", "plain")
+# keyboard/1's key kinds, then the case's controls the builder draws (describe.py control_labels; "case-button" is
+# features.controls' button, "button" a key's). The order is part of a trained model: append only.
+KINDS = ("key", "encoder", "button", "multiway", "touch", "blank", "decal", "knob", "dial", "roller", "scroll-wheel", "case-button")
+STATES = ("complete", "cap-missing", "switch-missing", "empty")
+ROLES = ("alpha", "modifier", "accent", "space", "function", "nav", "numpad", "macro", "media", "thumb", "system", "other")
+ANATOMY = len(KINDS) + len(STATES) + len(ROLES)               # kind, state and role logits, in that order
+GRID = 4                                                      # x, y, w, h in u
 
 
 def hex_rgb(h):
@@ -117,14 +130,24 @@ def short_side(quad):
     return float(min(sides[0] + sides[2], sides[1] + sides[3]) / 2)
 
 
-def targets(keys, size, ignore=(), colours=None, stickers=None):
+def anatomy_of(k):
+    """A board file's key or control (describe.py key_labels, control_labels) as the anatomy and grid heads learn it:
+    (kind, state, role) indices (-1: not known) and its u (x, y, w, h)."""
+    kind = ("case-button" if k["control"] == "button" else k["control"]) if k.get("kind") == "control" else k.get("kind", "key")
+    return ([KINDS.index(kind) if kind in KINDS else -1, STATES.index(k["state"]) if k.get("state") in STATES else -1,
+             ROLES.index(k["role"]) if k.get("role") in ROLES else -1], [float(v) for v in k["u"]] if k.get("u") else None)
+
+
+def targets(keys, size, ignore=(), colours=None, stickers=None, anatomy=None):
     """Training targets for one photo at `size` input px: heat (H x W), quad offsets (8 x H x W), the quad's
     weight per cell (H x W: the bump's height where this key owns the cell), the heat loss's weight (H x W:
     0 round keys that are hidden, cut off or not to be judged), colour (6 x H x W) and its weights (2 x H x W: the
     cap's, the legend's). keys: cap tops in input px (4 x 2); ignore: quads round which nothing is judged;
     colours: per key (cap rgb or None, legend rgb or None), or None for a photo with no colours known; stickers:
     per key a sticker label (board_labels) or None when not known, or None for the photo. Also returns sticker
-    (8 x H x W) and its weights (2 x H x W: whether there is one, and what it is like where there is one)."""
+    (8 x H x W) and its weights (2 x H x W: whether there is one, and what it is like where there is one). With anatomy
+    (per key anatomy_of's pair, or None when not known) also the kind, state and role per cell (3 x H x W, -1 where
+    not known), their weight (H x W) and the grid place (4 x H x W) and its weight (H x W)."""
     h = w = size // STRIDE
     heat = np.zeros((h, w), np.float32)
     quad = np.zeros((8, h, w), np.float32)
@@ -134,6 +157,10 @@ def targets(keys, size, ignore=(), colours=None, stickers=None):
     cw = np.zeros((2, h, w), np.float32)
     st = np.zeros((STICKER, h, w), np.float32)
     sw = np.zeros((2, h, w), np.float32)
+    an = np.full((3, h, w), -1, np.int64)
+    aw = np.zeros((h, w), np.float32)
+    gr = np.zeros((GRID, h, w), np.float32)
+    gw = np.zeros((h, w), np.float32)
     ys, xs = np.mgrid[0:h, 0:w]
     for q in ignore:
         q = np.asarray(q, float) / STRIDE
@@ -178,6 +205,18 @@ def targets(keys, size, ignore=(), colours=None, stickers=None):
             sw[0, y0:y1, x0:x1] = np.where(own, g, sw[0, y0:y1, x0:x1])
             if label["on"] and not label.get("clear"):
                 sw[1, y0:y1, x0:x1] = np.where(own, g, sw[1, y0:y1, x0:x1])
+        what = anatomy[n] if anatomy else None
+        aw[y0:y1, x0:x1] = np.where(mine, 0, aw[y0:y1, x0:x1])
+        gw[y0:y1, x0:x1] = np.where(mine, 0, gw[y0:y1, x0:x1])
+        an[here] = np.where(mine[None], -1, an[here])
+        if what is not None:
+            an[here] = np.where(own[None], np.asarray(what[0], np.int64)[:, None, None], an[here])
+            aw[y0:y1, x0:x1] = np.where(own, g, aw[y0:y1, x0:x1])
+            if what[1] is not None:
+                gr[here] = np.where(own[None], np.asarray(what[1], np.float32)[:, None, None], gr[here])
+                gw[y0:y1, x0:x1] = np.where(own, g, gw[y0:y1, x0:x1])
+    if anatomy is not None:
+        return heat, quad, qw, hw, col, cw, st, sw, an, aw, gr, gw
     return heat, quad, qw, hw, col, cw, st, sw
 
 
@@ -198,7 +237,8 @@ def board_labels(folder, seed):
     for a cap with nothing printed on it, or hidden under a whole-cap sticker) and sticker: {"on": False}, or on
     with paper rgb, ink rgb, cover (share of the top), content (text, icon, plain), what it says, and clear (film the
     cap shows through); details None when the board's patch for the key is not found by its ISO position or id.
-    {} when the set has no board files."""
+    Also each key's anatomy (anatomy_of), and the case's controls (the board file's "controls", numbered on from the
+    keys) with no colours and no sticker. {} when the set has no board files."""
     path = Path(folder) / "boards" / f"{seed}.json"
     if not path.exists():
         return {}
@@ -227,7 +267,9 @@ def board_labels(folder, seed):
         hidden = sticker and sticker["on"] and not sticker["clear"] and sticker["cover"] >= 0.6
         out[k["index"]] = {"cap": hex_rgb(k["cap"]) if k.get("cap") else None,
                            "legend": hex_rgb(k["legendColour"]) if printed and k.get("legendColour") and not hidden else None,
-                           "sticker": sticker}
+                           "sticker": sticker, "anatomy": anatomy_of(k)}
+    for c in board.get("controls") or []:
+        out[c["index"]] = {"cap": None, "legend": None, "sticker": {"on": False}, "anatomy": anatomy_of(c)}
     return out
 
 def focal(logits, target, weight):
@@ -260,11 +302,26 @@ def colour_loss(pred, target, weight):
     return (cap * weight[:, 0]).sum() / weight[:, 0].sum().clamp(min=1) + (legend * weight[:, 1]).sum() / weight[:, 1].sum().clamp(min=1)
 
 
+def anatomy_loss(pred, an, aw, grid, gr, gw):
+    """Kind, state and role (a cross-entropy each, where a key owns the cell and the label is known, weighted by its
+    bump) and the grid place (L1 in u, over x, y, w, h, at a tenth: a key half a key off weighs as a fair guess of its kind)."""
+    total, at = 0, 0
+    for part, n in enumerate((len(KINDS), len(STATES), len(ROLES))):
+        target = an[:, part]
+        ce = F.cross_entropy(pred[:, at:at + n], target.clamp(min=0), reduction="none")
+        w = aw * (target >= 0).float()
+        total = total + (ce * w).sum() / w.sum().clamp(min=1)
+        at += n
+    place = (grid - gr).abs().sum(1)
+    return total + 0.1 * (place * gw).sum() / gw.sum().clamp(min=1)
+
+
 @torch.no_grad()
-def decode(heat_logits, quad, threshold=0.3, top=600, colour=None, sticker=None):
-    """One photo's keys from the net's outputs (1 x H x W, 8 x H x W, and colour 6 x H x W, sticker 8 x H x W if
-    given): [(quad 4 x 2 in input px, confidence)], or with colour or sticker [(quad, confidence, {"cap": rgb,
-    "legend": rgb, "sticker": {"p", "rgb", "cover", "content"}})], most confident first."""
+def decode(heat_logits, quad, threshold=0.3, top=600, colour=None, sticker=None, anatomy=None, grid=None):
+    """One photo's keys from the net's outputs (1 x H x W, 8 x H x W, and colour 6 x H x W, sticker 8 x H x W,
+    anatomy ANATOMY x H x W, grid 4 x H x W if given): [(quad 4 x 2 in input px, confidence)], or with any of those
+    [(quad, confidence, {"cap": rgb, "legend": rgb, "sticker": {"p", "rgb", "cover", "content"}, "kind": (name, p),
+    "state": (name, p), "role": (name, p), "u": [x, y, w, h]})], most confident first."""
     h = torch.sigmoid(heat_logits.float())[None]
     keep = (h == F.max_pool2d(h, 3, 1, 1)) & (h > threshold)
     ys, xs = torch.nonzero(keep[0, 0], as_tuple=True)
@@ -274,7 +331,7 @@ def decode(heat_logits, quad, threshold=0.3, top=600, colour=None, sticker=None)
     off = quad.float()[:, ys, xs].T.reshape(-1, 4, 2) * QUAD_SCALE
     centres = torch.stack([xs, ys], 1).float()[:, None] * STRIDE + STRIDE / 2
     out = list(zip((centres + off).cpu().numpy(), scores.cpu().numpy().tolist()))
-    if colour is None and sticker is None:
+    if colour is None and sticker is None and anatomy is None:
         return out
     extras = [{} for _ in out]
     if colour is not None:
@@ -284,6 +341,16 @@ def decode(heat_logits, quad, threshold=0.3, top=600, colour=None, sticker=None)
         for e, v in zip(extras, sticker.float()[:, ys, xs].T.cpu()):
             e["sticker"] = {"p": float(torch.sigmoid(v[0])), "rgb": torch.sigmoid(v[1:4]).numpy(), "cover": float(torch.sigmoid(v[4])),
                             "content": CONTENT[int(v[5:].argmax())]}
+    if anatomy is not None:
+        for e, v in zip(extras, anatomy.float()[:, ys, xs].T.cpu()):
+            at = 0
+            for part, names in (("kind", KINDS), ("state", STATES), ("role", ROLES)):
+                p = torch.softmax(v[at:at + len(names)], 0)
+                e[part] = (names[int(p.argmax())], float(p.max()))
+                at += len(names)
+    if grid is not None:
+        for e, v in zip(extras, grid.float()[:, ys, xs].T.cpu().numpy()):
+            e["u"] = [round(float(x), 2) for x in v]
     return [(q, c, e) for (q, c), e in zip(out, extras)]
 
 
@@ -358,6 +425,7 @@ def score_photo(found, truth, ignore=(), threshold=0.5, labels=None):
     isz = np.array([short_side(q) for q in ignore])
     taken = np.zeros(len(truth), bool)
     ious, errs, made_up, cap_err, legend_err, stickers = [], [], 0, [], [], [0, 0, 0]   # stickers: right, made up, missed
+    calls = {"kind": [], "state": [], "role": [], "odd": [], "grid": []}   # per match: right or not; odd: a kind not "key"; grid: u error
     for q, _, extra in sorted(found, key=lambda f: -f[1]):
         c = q.mean(0)
         d = np.linalg.norm(tc - c, axis=1) / np.maximum(ts, 1e-6) if len(truth) else np.array([])
@@ -372,6 +440,15 @@ def score_photo(found, truth, ignore=(), threshold=0.5, labels=None):
                 for errors, part in ((cap_err, "cap"), (legend_err, "legend")):
                     if label[part] is not None:
                         errors.append(float(np.abs(np.asarray(label[part]) - extra[part]).mean() * 255))
+            if label and label.get("anatomy") and "kind" in extra:
+                said = (KINDS.index(extra["kind"][0]), STATES.index(extra["state"][0]), ROLES.index(extra["role"][0]))
+                for part, want, got in zip(("kind", "state", "role"), label["anatomy"][0], said):
+                    if want >= 0:
+                        calls[part].append(want == got)
+                if label["anatomy"][0][0] > 0:                # a knob, a button, a case control...: named right?
+                    calls["odd"].append(label["anatomy"][0][0] == said[0])
+            if label and label.get("anatomy") and label["anatomy"][1] and "u" in extra:
+                calls["grid"].append(float(np.abs(np.asarray(extra["u"][:2]) - label["anatomy"][1][:2]).max()))
             if label and label.get("sticker") is not None and "sticker" in extra:
                 on, said = label["sticker"]["on"], extra["sticker"]["p"] >= 0.5
                 if on or said:
@@ -381,7 +458,7 @@ def score_photo(found, truth, ignore=(), threshold=0.5, labels=None):
         else:
             made_up += 1
     return {"truth": len(truth), "found": int(taken.sum()), "madeUp": made_up, "ious": ious, "errs": errs, "capErr": cap_err, "legendErr": legend_err,
-            "stickers": stickers}
+            "stickers": stickers, "calls": calls}
 
 
 def summary(rows):
@@ -398,7 +475,19 @@ def summary(rows):
             "centreErr": round(float(np.median(errs)), 4) if len(errs) else None,
             "perfect": round(float(np.mean([r["found"] == r["truth"] and r["madeUp"] == 0 for r in rows])), 4) if rows else None,
             **{f"{k}Colour": round(float(np.median(v)), 1) for k in ("cap", "legend") if len(v := [e for r in rows for e in r.get(f"{k}Err", [])])},
-            **sticker_summary(rows)}
+            **sticker_summary(rows), **anatomy_summary(rows)}
+
+
+def anatomy_summary(rows):
+    """Kind, state and role right; odd: the share of keys that are not plain keys (knobs, buttons, the case's controls)
+    named right; grid: the median error of a key's place (u, the larger of x and y) and the share within half a key."""
+    calls = {k: [c for r in rows for c in (r.get("calls") or {}).get(k, [])] for k in ("kind", "state", "role", "odd", "grid")}
+    out = {f"{k}Acc": round(float(np.mean(calls[k])), 4) for k in ("kind", "state", "role") if calls[k]}
+    if calls["odd"]:
+        out.update(odd=len(calls["odd"]), oddAcc=round(float(np.mean(calls["odd"])), 4))
+    if calls["grid"]:
+        out.update(gridErr=round(float(np.median(calls["grid"])), 3), gridHalf=round(float(np.mean(np.asarray(calls["grid"]) <= 0.5)), 4))
+    return out
 
 
 def sticker_summary(rows):

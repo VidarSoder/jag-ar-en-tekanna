@@ -120,7 +120,8 @@ class FinderTest(unittest.TestCase):
         net = ReaderNet(pretrained=False, backbone="repvit_m0_9", input=128, heads="keyboard", keys=True)
         out = net(torch.zeros(1, 3, 128, 128))
         self.assertEqual({k: tuple(v.shape[1:]) for k, v in out["keys"].items()},
-                         {"heat": (1, 32, 32), "quad": (8, 32, 32), "colour": (6, 32, 32), "sticker": (8, 32, 32)})
+                         {"heat": (1, 32, 32), "quad": (8, 32, 32), "colour": (6, 32, 32), "sticker": (8, 32, 32),
+                          "anatomy": (self.f.ANATOMY, 32, 32), "grid": (4, 32, 32)})
         old = ReaderNet(pretrained=False, backbone="repvit_m0_9", input=128, heads="keyboard").state_dict()
         state, grown = fit_vocab(net, dict(old))
         net.load_state_dict(state)
@@ -161,6 +162,38 @@ class FinderTest(unittest.TestCase):
         row = self.f.score_photo(found, keys, labels=[{"cap": None, "legend": None, "sticker": s} for s in stickers])
         self.assertEqual(row["stickers"], [3, 0, 0])
         self.assertLess(float(self.f.sticker_loss(raw[None], torch.from_numpy(st)[None], torch.from_numpy(sw)[None])), 0.05)
+
+    def test_anatomy_round_trip(self):
+        """What each key is and where it sits: the targets decoded back name every key, a knob, a missing cap and a
+        case control right, an unknown key is not judged, and the loss is small on the true answer."""
+        keys = grid(3, 2)
+        f = self.f
+        what = [f.anatomy_of({"kind": "key", "state": "complete", "role": "alpha", "u": [0, 0, 1, 1]}),
+                f.anatomy_of({"kind": "encoder", "state": "complete", "role": "media", "u": [1, 0, 1, 1]}),
+                None,
+                f.anatomy_of({"kind": "key", "state": "cap-missing", "role": "modifier", "u": [0, 1, 1.25, 1]}),
+                f.anatomy_of({"kind": "control", "control": "button", "state": "complete", "role": None, "u": [1.25, 1, 0.5, 0.33]}),
+                f.anatomy_of({"kind": "control", "control": "roller", "state": "complete", "role": None, "u": [2, 1, 1.4, 0.6]})]
+        self.assertEqual(what[4][0], [f.KINDS.index("case-button"), 0, -1])
+        heat, quad, *_, an, aw, gr, gw = f.targets(keys, 1024, anatomy=what)
+        c = [(q.mean(0) / f.STRIDE).astype(int) for q in keys]
+        self.assertEqual([aw[y, x] for x, y in c], [1, 1, 0, 1, 1, 1])
+        logits = torch.zeros(f.ANATOMY, *an.shape[1:])
+        at = 0
+        for part, n in enumerate((len(f.KINDS), len(f.STATES), len(f.ROLES))):
+            logits[at:at + n] = torch.nn.functional.one_hot(torch.from_numpy(an[part]).clamp(min=0), n).permute(2, 0, 1) * 20
+            at += n
+        found = f.decode(torch.logit(torch.from_numpy(heat).clamp(1e-4, 1 - 1e-4))[None], torch.from_numpy(quad),
+                         anatomy=logits, grid=torch.from_numpy(gr))
+        kinds = sorted(e["kind"][0] for _, _, e in found)
+        self.assertEqual(kinds.count("encoder") + kinds.count("roller") + kinds.count("case-button") + kinds.count("key"), 6)
+        row = f.score_photo(found, keys, labels=[{"cap": None, "legend": None, "sticker": None, "anatomy": w} for w in what])
+        summary = f.anatomy_summary([row])
+        self.assertEqual((summary["kindAcc"], summary["stateAcc"], summary["roleAcc"], summary["oddAcc"], summary["odd"]), (1.0, 1.0, 1.0, 1.0, 3))
+        self.assertEqual(summary["gridErr"], 0.0)
+        loss = f.anatomy_loss(logits[None], torch.from_numpy(an)[None], torch.from_numpy(aw)[None],
+                              torch.from_numpy(gr)[None], torch.from_numpy(gr)[None], torch.from_numpy(gw)[None])
+        self.assertLess(float(loss), 1e-3)
 
     def test_sticker_cover(self):
         self.assertAlmostEqual(self.f.sticker_cover({"size": 1.0}, [0, 0, 1, 1]), 0.7)

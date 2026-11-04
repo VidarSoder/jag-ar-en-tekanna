@@ -80,6 +80,18 @@ its paper's colour, how much of the top it covers (a whole-cap sticker or a smal
 a picture is on it. Both are learned from the sets' board files (`finder.board_labels`), so every pass-2 set has
 them without being drawn again; `key-labels.py` writes them out per set with the measured average.
 
+Two more say what each found thing is and where it sits (2026-11-04, the one model's KeyHead; the owner: not only
+"here is a key" but "this is the knob in the Esc place", "this is Caps Lock", "this cap is missing", and knobs and
+other odd things recognisable): **anatomy**, its kind (`finder.KINDS`: a key; a knob, button, joystick, touch key,
+blank or decal in a key's place; or a control on the case: knob, dial, roller, scroll wheel, button), its state
+(complete, cap missing, switch missing, empty) and its role (keyboard/1's: alpha, modifier, function, nav...); and
+**grid**, its place in the layout (keyboard/1's x, y, w, h in u). Both come from the board files too, so every set
+has them. The case's controls are found as keys are: boards from seed 716000 carry them (`synth/case_controls.py`),
+their tops in the board file's `controls` and the scene rows' `controls` (apart from `keys`, so the key reader and
+the aligner never meet them). Scored as `kindAcc`, `stateAcc`, `roleAcc`, `oddAcc` (the things that are not plain
+keys, named right), `gridErr` (median u) and `gridHalf` (within half a key). The separate finder (train-finder.py)
+does not have them.
+
 Scored (`score-finder.py`) by key recall, precision (made-up keys), box IoU and the share of photos with every
 key found and none made up, on held-out fake boards and on the 117 reference boards' gold photos (every key fitted
 by hand; keys under the gold entry's ignore boxes not judged; private boards reported only together). A found key

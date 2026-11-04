@@ -19,6 +19,32 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-04, 11:00 (the one model says what each key is; knobs and rollers on the case).** The owner: the
+teacher must say not only "here is a key, this is its outline" but "this is the knob in the Esc place", "this is
+Caps Lock", "this cap is missing", and recognise knobs and other odd things, so that it can label the real photos
+key by key later and those labels can be improved and trained on.
+- **Two new heads on the one model's KeyHead** (`reader/model.py`; labels, loss, decoding and scores in
+  `keys/finder.py`, targets in `keys/finder_data.py` with `anatomy=True`):
+  - `anatomy`: what each found thing is (`finder.KINDS`: key, encoder, button, multiway, touch, blank, decal, and
+    the case's knob, dial, roller, scroll-wheel, case-button), its state (complete, cap-missing, switch-missing,
+    empty) and its role (keyboard/1's 12);
+  - `grid`: its place in the layout (x, y, w, h in u).
+  - Learned from the board files every set already has (no drawing again); real key boxes have neither (not judged).
+  - Scored as `kindAcc`, `stateAcc`, `roleAcc`, `oddAcc` (not-plain keys named right), `gridErr`, `gridHalf`.
+  - `train-reader.py --anatomy-weight` (default 1). Tests: `tests/test_key_finder.py` (anatomy round trip),
+    `tests/test_reader_ddp.py`. CPU smoke run on the control trial: trains, the new loss moves.
+  - The separate finder (`train-finder.py`, FinderNet) is unchanged.
+- **Case controls in the fake boards** from seed 716000 (`synth/case_controls.py`, its own stream; 55 % of boards that
+  are not products, Apple or split): a knob or dial top-right or top-left, a roller and media buttons in a strip
+  above the right end, a knob or scroll wheel left of the keys. `describe.py control_labels` writes their tops
+  (`controls` in the board file, numbered on from the keys); scene.js puts their visibility in the rows' `controls`,
+  apart from `keys`, so k3, the aligner and make-vocab never see them. Trial (`keys-trial4/keys-t5`, 40 boards)
+  checked by eye with the outlines drawn: every outline on its control.
+- **The Pro draws `keys-ctl/` n1–n6** (716000–733999, 36,000 photos, level-4 desks with case controls), from 10:52,
+  about 5.5 h (`/tmp/kb-ctl-pro.log` on the Air).
+- **For t2:** add `keys-desk-1024/` m1–m6 and `keys-ctl-1024/` n1–n6 to `--keys`. The anatomy heads train with
+  `--keys` by default. The t2 runner is still to write, and the credit ($17.44) still needs about $20 more.
+
 **2026-11-03, 15:45 (a new account's session; the t2 plan, waiting for the owner's go and credit).**
 The owner moved to another Claude account; this session took over from the notes above. Committed what the last
 one left loose (f1's and r6s2-m11's metrics, BiRefNet_HR's teacher scores, `box-check-sam3.py`: SAM 3's keycap

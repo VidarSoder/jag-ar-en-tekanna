@@ -93,9 +93,10 @@ def soft_argmax(maps):
 class KeyHead(nn.Module):
     """The key finder's pyramid and heads (keys/finder.py's FinderNet without its backbone, the same names, so a
     finder run's weights fit): from features at strides 4, 8, 16 and 32, at stride 4 heat (1), quad (8),
-    colour (6) and sticker (8). A head added later starts fresh on an older run (fit_vocab)."""
+    colour (6) and sticker (8), and what each found thing is, anatomy (28: finder.py's KINDS, STATES and ROLES) and
+    its place in the layout, grid (4: x, y, w, h in u). A head added later starts fresh on an older run (fit_vocab)."""
 
-    OUTPUTS = {"heat": 1, "quad": 8, "colour": 6, "sticker": 8}
+    OUTPUTS = {"heat": 1, "quad": 8, "colour": 6, "sticker": 8, "anatomy": 28, "grid": 4}
 
     def __init__(self, channels, width=128):
         super().__init__()

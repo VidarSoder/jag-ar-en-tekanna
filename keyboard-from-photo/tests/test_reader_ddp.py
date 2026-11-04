@@ -109,7 +109,7 @@ class EveryHeadLearnsTest(unittest.TestCase):
         batch with nothing known (a real photo's: no mask, no keys) both reach every parameter."""
         torch.manual_seed(0)
         net = ReaderNet(pretrained=False, backbone="repvit_m0_9", input=64, heads="keyboard", keys=True)
-        a = mock.Mock(key_weight=1.0, quad_weight=1.0, key_colour_weight=0.5, sticker_weight=0.5)
+        a = mock.Mock(key_weight=1.0, quad_weight=1.0, key_colour_weight=0.5, sticker_weight=0.5, anatomy_weight=1.0)
         n, x = 2, torch.rand(2, 3, 64, 64)
         m, corners, inside = torch.zeros(n, 1, 64, 64), torch.rand(n, 4, 2), torch.zeros(n)
         names = torch.full((n, len(VOCAB)), -1, dtype=torch.long)
@@ -123,7 +123,8 @@ class EveryHeadLearnsTest(unittest.TestCase):
         h = 16
         zeros = lambda c: torch.zeros(n, c, h, h)        # noqa: E731
         parts = train_reader.losses(out, m, corners, inside, names, colours, weight, has_mask=torch.zeros(n))
-        parts.update(train_reader.key_losses(out["keys"], zeros(1), zeros(8), zeros(1), torch.ones(n, 1, h, h), zeros(6), zeros(2), zeros(8), zeros(2), a))
+        parts.update(train_reader.key_losses(out["keys"], zeros(1), zeros(8), zeros(1), torch.ones(n, 1, h, h), zeros(6), zeros(2), zeros(8), zeros(2),
+                                                torch.full((n, 3, h, h), -1, dtype=torch.long), zeros(1), zeros(4), zeros(1), a))
         sum(parts.values()).backward()
         self.assertEqual([k for k, p in net.named_parameters() if p.grad is None], [])
 

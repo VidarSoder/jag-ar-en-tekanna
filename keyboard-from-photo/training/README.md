@@ -30,7 +30,8 @@ From seed 600000 a share carry a cap theme over many keys and odd cap shapes, fo
 (`printed_icons.py`); from 620000 layouts by kind and harder scenes (`layout_mix.py`, scene.js `finder: 2`);
 from 660000 the light people photograph boards in (scene.js `finder: 3`: a desk lamp, RGB backlight, a monitor's
 glow, night, window light, the flash, shiny caps, at times two lights; `scene2.added` says which); from 681000 a
-real desk (scene.js `finder: 4`: no pasted background photos, no capsule hands or balls; a mug, phone or notebook).
+real desk (scene.js `finder: 4`: no pasted background photos, no capsule hands or balls; a mug, phone or notebook);
+from 716000 knobs, dials, rollers, scroll wheels and buttons on the case (`case_controls.py`), their tops labelled.
 Many sets in a row, unattended (`keys-night-start.sh`, through timelog):
 
     time-tracking/bin/timelog run --activity "keyboard-from-photo: key finder night renders (Pro)" -- \
@@ -161,6 +162,9 @@ training/
 │   │                  things lying on the keys and glossy caps under a hard light
 │   ├── printed_icons.py  from seed 606000: icons where real boards print them (Windows and Menu keys, a laptop's
 │   │                  F-row, multimedia keys) and retro pictures on a few caps, from the fonts' icons (icons.json)
+│   ├── case_controls.py  from seed 716000: knobs, dials, rollers, scroll wheels and buttons on 55 % of boards' cases
+│   │                  (top-right, a strip above the right end, top-left, a left column); describe.py control_labels
+│   │                  writes their tops to the board file's `controls`, scene.js their visibility to the rows' `controls`
 │   ├── language_stickers.py  from seed 620000: language stickers on 22 % of boards' letter keys (Cyrillic,
 │   │                  Greek, Swedish, Norwegian, German), small in a corner on clear film or paper, or whole-cap
 │   ├── layout_mix.py  from seed 620000: 45 % of unnamed boards on a layout drawn evenly by kind (60 %, 65 %, 75 %,
