@@ -95,8 +95,8 @@ if [ -n "${DRY:-}" ]; then echo "$ENV train-reader.py --name $NAME --resume $ARG
 git -C $REPO push -q $H:$R main || { log "ALERT: push to the Studio failed (its work tree changed?)"; exit 3; }
 $SSH $H "mkdir -p ~/$T/logs ~/$R/keyboard-from-photo/training/runs/$FROM; test -L ~/$R/$D || ln -s ../../../keyboard-training/data ~/$R/$D"
 
-# 2. the data, from the Pro (only key sets whose 1024 px copy is whole: key labels written, no shrink running)
-$SSH $PRO "set -e; S=$H; send() { for t in 1 2 3; do rsync -a --partial \"\$1\" \"\$S:\$2\" && return 0; sleep 60; done; return 1; }
+# 2. the data, from the Pro (NO_SEND=1 skips it: nothing new to send, a resume within minutes) (only key sets whose 1024 px copy is whole: key labels written, no shrink running)
+[ -n "${NO_SEND:-}" ] || $SSH $PRO "set -e; S=$H; send() { for t in 1 2 3; do rsync -a --partial \"\$1\" \"\$S:\$2\" && return 0; sleep 60; done; return 1; }
   send $SSD/runs-keyboard/$FROM/model.pt $R/keyboard-from-photo/training/runs/$FROM/
   send $SSD/real-photos/finder-boxes.jsonl $T/data/real-finder/
   cd $SSD/real-photos && python3 -c \"import json; print('\\n'.join(json.loads(l)['photo'] for l in open('finder-boxes.jsonl')))\" > /tmp/studio-real.txt
@@ -117,7 +117,7 @@ launch() {
     < /dev/null > /dev/null 2>&1 &"
 }
 state=$($SSH $H "pgrep -f 'train-reade[r].py --name $NAME ' > /dev/null && echo running || { pgrep -f 'train-reade[r].py' > /dev/null && echo other || \
-  { test -f ~/$T/logs/$NAME.done && echo done || echo idle; }; }")
+  { test -f ~/$T/logs/$NAME.done && ! test -f ~/$T/logs/$NAME.stop && echo done || echo idle; }; }")   # stopped by hand: resume
 # one trainer at a time on the Studio: two at once (each capped at 180 GB) took nearly all 256 GB on 2026-11-05
 [ "$state" = other ] && { log "ALERT: another trainer is running on the Studio; not starting $NAME"; exit 2; }
 if [ "$state" = idle ]; then

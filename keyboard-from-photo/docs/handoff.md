@@ -64,6 +64,30 @@ about $2.14/h):
 - Not run yet: the box-side parts (probe, torchrun test) were checked only with a stand-in trainer on this Mac.
   The credit ($17.44) is about $4 short of a 5.5 h 4× 5090 run with its upload; a $10 top-up leaves room.
 
+**2026-11-05, 14:00 (t2 trains on the owner's Mac Studio; the 5070 path-traces named boards).**
+- **The Studio** (`vidar@vidars-mac-studio`, M5 Ultra 64-core GPU, 256 GB): everything in `~/Desktop/develop`
+  (`jag-ar-en-tekanna/`: this repository pushed from the Air, no commits there; `keyboard-training/`: uv, Python,
+  venv, data/, logs/, trials/, README.txt). It runs **Darkbloom** (a provider node, about 16 GB and 30 % of the GPU):
+  never stop or restart it. A trial at 64 + 32 without checkpointing, then two trainers at once, ran it out of
+  memory this morning (Darkbloom's watchdog restarted it); every run now caps GPU memory at 120 GB and refuses to
+  start beside another trainer.
+- **t2 started 13:57**: `reader-studio.sh t2` (bfloat16, 32 + 16 photos a step, lr 0.000424, 70,000 steps, a score
+  every 5,000, a checkpoint every 500 and on every stop), about 2.9 s/step, so about 58 h: done about Saturday
+  night. Heartbeat `/tmp/kb-reader-heartbeat-studio.log` and the SSD's `reader-heartbeat-studio.log`; the run is
+  copied to the SSD's `runs-keyboard/t2` every 10 minutes. Data: 46 key sets (306,000 photos, 24.6 million
+  labelled keys), synth512v2 + synth512e (328,000), meshes, real-train, 751 real key boxes.
+  - `reader-studio.sh stop` (the step ends, checkpoint written, about 2 minutes), `pause`/`continue`, `status`;
+    `NO_SEND=1 reader-studio.sh t2` resumes. Tested: stopped at step 154, resumed at 154.
+  - Trials (training README, "On a Mac"): bfloat16 beats float16 by 17 %; channels-last, torch 2.15, compile (also
+    with TORCHINDUCTOR_LAYOUT_OPTIMIZATION=0: 3.46), fused AdamW and batch 64 give nothing or slow it. Freezing two
+    stages would save 22 %; not used, the teacher's quality first.
+- **The 5070** is back and renders the path-traced set (`make-cycles.sh`, seeds from 900000, 600 chunks of 100
+  boards, `KB_NAMED_SHARE=0.7`: the named boards first) into `~/seetangent-gpu/keys-cycles-out/`, about 1,700
+  photos an hour (`run.log`, `make-cycles.log`; ends with `run.done`). Checked by eye (labels on their caps) and
+  through the trainer's loader. t2 itself does not fit its 12 GB (18 s/step, Windows spills to system memory).
+  To bring the renders into t2: copy finished chunks to the Studio's `data/` (named `keys-c9…`), then
+  `reader-studio.sh stop` and resume; the new sets join `--keys` at the restart.
+
 **2026-11-04, 17:15 (the Pro draws n7–n18).** n1–n6 finished at 16:15 (6,000 photos each, 0 skipped, 1024 px copies
 and key labels done); `DRY=1` then found 34 sets, 63 GB. The owner: render more while t2 waits. The Pro draws
 `keys-ctl/` n7–n18 (seeds 734000–769999, 3,000 boards each, 72,000 photos, the same level-4 desks with case
