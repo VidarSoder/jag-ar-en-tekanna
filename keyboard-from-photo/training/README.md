@@ -261,7 +261,8 @@ training/
 │   │   ├── draw.py    scene.js's seeded draws in Python (same streams, same order) and its camera's projection
 │   │   ├── render.py  Blender Cycles: each board's GLB in its drawn scene; linear passes for develop.py
 │   │   ├── develop.py the phone (phone-camera.js in torch) over Cycles' light; photo, mask, scenes.jsonl, key tops
-│   │   └── make-cycles.sh  continuous, in self-contained chunks of boards (each a keys-* set), resumable, backed up
+│   │   ├── make-cycles.sh  continuous, in self-contained chunks of boards (each a keys-* set), resumable, backed up
+│   │   └── keep-cycles.sh  the 5070's cron keeper: starts make-cycles.sh again over 900000–999999 if it stopped
 │   └── vendor/three@0.169.0/  three.js (MIT) and the loaders render.html uses
 ├── real/              real photos for training (the owner's lists in sources/: 7,710 openly licensed, then 863 more)
 │   ├── photo_lists.py the owner's lists and ours read as one (the later lists' repeats left out); fetch and check use it

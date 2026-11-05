@@ -87,6 +87,12 @@ about $2.14/h):
   through the trainer's loader. t2 itself does not fit its 12 GB (18 s/step, Windows spills to system memory).
   To bring the renders into t2: copy finished chunks to the Studio's `data/` (named `keys-c9…`), then
   `reader-studio.sh stop` and resume; the new sets join `--keys` at the restart.
+  **Kept running** (the owner: "keep the 5070 working"): `cycles/keep-cycles.sh` runs from the 5070's crontab
+  every 5 minutes; if `make-cycles.sh` is not running it starts it again over all 1,000 chunks (900000–999999),
+  so after the first run's 600 it goes on, and a crash or WSL restart loses at most one photo. It never starts a
+  second copy, stops at under 60 GB free, logs to `keys-cycles-out/keep.log`. To stop on purpose: `touch
+  ~/seetangent-gpu/keys-cycles-out/STOP`, then `pkill -f make-cycles.sh`. Cron runs only while WSL is up: after a
+  reboot of the PC, WSL must be opened once (nothing on the Windows side starts it).
 
 **2026-11-04, 17:15 (the Pro draws n7–n18).** n1–n6 finished at 16:15 (6,000 photos each, 0 skipped, 1024 px copies
 and key labels done); `DRY=1` then found 34 sets, 63 GB. The owner: render more while t2 waits. The Pro draws
