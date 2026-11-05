@@ -40,6 +40,7 @@ import math
 import os
 import random
 import re
+import signal
 import sys
 import time
 from pathlib import Path
@@ -395,6 +396,9 @@ def main():
     ap.add_argument("--channels-last", action="store_true", help="the network and its inputs in channels-last memory order")
     ap.add_argument("--freeze-stages", type=int, default=0, help="keep the timm backbone's stem and first N stages as loaded (no gradients)")
     ap.add_argument("--compile", action="store_true", help="torch.compile the network for training (scoring uses it as is)")
+    ap.add_argument("--fused-adamw", action="store_true", help="AdamW's fused kernel (one launch for every weight; CUDA and Apple GPUs)")
+    ap.add_argument("--save-every", type=int, default=0,
+                    help="also write checkpoint.pt every this many steps, between the scores (0: only at a score); SIGTERM writes one too")
     a = ap.parse_args()
     ddp = distributed()                                      # (rank, local rank, world) under torchrun, else None
     rank, world = (ddp[0], ddp[2]) if ddp else (0, 1)
@@ -513,7 +517,8 @@ def main():
     lr = a.lr * (LR_SCALES[a.lr_scale](world) if ddp else 1.0)
     if ddp and lead:
         print(f"learning rate {lr:g} (--lr {a.lr:g}, --lr-scale {a.lr_scale})", flush=True)
-    opt = torch.optim.AdamW([p for p in net.parameters() if p.requires_grad], lr=lr, weight_decay=1e-4)
+    opt = torch.optim.AdamW([p for p in net.parameters() if p.requires_grad], lr=lr, weight_decay=1e-4,
+                            **({"fused": True} if a.fused_adamw else {}))
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 500) * 0.5 * (1 + math.cos(math.pi * min(s, a.steps) / a.steps)))
     out_dir = RUNS / a.name
     if lead:
@@ -545,6 +550,26 @@ def main():
     if a.compile:
         net = torch.compile(net)
     first = step
+    window = []                                              # this window's losses, still on the GPU
+
+    def flush():                                             # the window's losses into the running means (one wait)
+        for names_, values in [(n, v.tolist()) for n, v in window]:
+            for k, v in zip(names_, values):
+                running[k] = 0.98 * running.get(k, v) + 0.02 * v
+        window.clear()
+
+    def save():                                              # whole or not at all, even if the machine stops mid-write
+        torch.save({"net": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "scaler": scaler.state_dict(), "step": step, "best": best,
+                    "bestRow": metrics.get("best"), "running": running, "history": metrics["history"]}, checkpoint.with_suffix(".tmp"))
+        checkpoint.with_suffix(".tmp").replace(checkpoint)
+
+    # SIGTERM (one process, not torchrun): finish the step, write the checkpoint, end with 0; `--resume` carries on
+    stop = False
+    if not ddp:
+        def stopping(signum, frame):
+            nonlocal stop
+            stop = True
+        signal.signal(signal.SIGTERM, stopping)
     scene_batches = endless(loader, sampler, step // max(1, len(loader)))   # a resumed run goes on to a new order of draws
     key_batches = endless(key_loader, key_sampler, step // max(1, len(key_loader))) if a.keys else None
     while step < a.steps:
@@ -580,12 +605,20 @@ def main():
         scaler.update()
         sched.step()
         step += 1
-        values = torch.stack([v.detach().float() for v in parts.values()]).tolist()   # one wait for the GPU, not one per loss
-        for k, v in zip(parts, values):
-            running[k] = 0.98 * running.get(k, v) + 0.02 * v
+        window.append((tuple(parts), torch.stack([v.detach().float() for v in parts.values()])))   # read back every 50 steps
+        scoring = (step % a.every == 0 or step == a.steps) and lead
+        saving = lead and (scoring or stop or (a.save_every and step % a.save_every == 0))
+        if step % 50 == 0 or saving:
+            flush()                                          # one wait for the GPU per 50 steps, not one per loss and step
         if step % 50 == 0 and lead:
             print(f"step {step} {(time.time() - started) / (step - first):.2f} s/step " + " ".join(f"{k} {v:.3f}" for k, v in running.items()), flush=True)
-        if (step % a.every == 0 or step == a.steps) and lead:   # the others go on and wait at the next gradient
+        if saving and not scoring:                           # a checkpoint without a score: little lost when the run stops
+            save()
+        if stop and not scoring:
+            if lead:
+                print(f"stopped at step {step} (signal); checkpoint saved, --resume carries on from here", flush=True)
+            break
+        if scoring:                                          # the others go on and wait at the next gradient
             held_score = score_held(model, held_loader, device)
             gold_iou = score_gold(model, gold, device)
             score = gold_iou + held_score["refAcc"] + held_score["languageAcc"] - 2 * held_score["cornerErr"] - 2 * held_score["colourErr"]
@@ -602,9 +635,10 @@ def main():
                 metrics["best"] = metrics["history"][-1]
             torch.save(model.state_dict(), out_dir / "model-last.pt")
             (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=1) + "\n")
-            torch.save({"net": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "scaler": scaler.state_dict(), "step": step, "best": best,
-                        "bestRow": metrics.get("best"), "running": running, "history": metrics["history"]}, checkpoint.with_suffix(".tmp"))
-            checkpoint.with_suffix(".tmp").replace(checkpoint)  # whole or not at all, even if the machine stops mid-write
+            save()
+            if stop:
+                print(f"stopped at step {step} (signal); checkpoint saved, --resume carries on from here", flush=True)
+                break
     if ddp:
         torch.distributed.barrier()                          # rank 0 has written the last score
         torch.distributed.destroy_process_group()

@@ -149,7 +149,9 @@ def colourway(rand):
 # its row's name, when its layout is one the builder has.
 NAMED = [(model_name(m["studyRow"]), b) for m in LOOKS for b in m["boards"]
          if b["layout"].get("ref") in VOCAB["ref"] and b.get("colourways")]
-NAMED_SHARE = 0.35
+# KB_NAMED_SHARE overrides it for a whole set (the path-traced set from 900000 draws 0.7: the reference boards first);
+# every set drawn without it keeps 0.35, so its seeds draw as before.
+NAMED_SHARE = float(os.environ.get("KB_NAMED_SHARE", "0.35"))
 # A look's cap profile -> the name the reader says for it (the builder draws the profile itself).
 GENERIC = {"100": "fullsize", "tkl": "tkl", "75": "75", "65": "65", "60": "60"}   # a size -> its generic layout's name
 

@@ -26,7 +26,18 @@
 # The settings come from the trials of 2026-11-05 (trials/ on the Studio, the training README); BATCH, KEY_BATCH,
 # WORKERS, FLAGS, STEPS, EVERY, LR and CAP in the environment override them. DRY=1 prints the command and stops.
 set -u
-NAME=${1:-t2}
+# commands (from this Mac; the name defaults to t2):
+#   reader-studio.sh [name]           start, or resume from the last checkpoint, and watch (as above)
+#   reader-studio.sh stop [name]      the trainer finishes its step, writes checkpoint.pt and ends; nothing is lost
+#                                     but the steps since then (none); the watcher, seeing logs/<name>.stop, ends
+#                                     without scoring. Start again with the first form: it resumes there.
+#   reader-studio.sh pause [name]     freeze it where it is (kill -STOP: the GPU is free, its memory stays held)
+#   reader-studio.sh continue [name]  let a paused run go on
+#   reader-studio.sh status [name]    the last step line, the last checkpoint's step, the GPU, Darkbloom
+case "${1:-}" in
+  stop|pause|continue|status) CMD=$1; NAME=${2:-t2} ;;
+  *) CMD=run; NAME=${1:-t2} ;;
+esac
 REPO=$(cd "$(dirname "$0")/../../.." && pwd)
 H=vidar@vidars-mac-studio
 PRO=vidarsoderquist@vidars-macbook-pro
@@ -44,17 +55,39 @@ FLAGS=${FLAGS:-"--amp-dtype bfloat16"}
 # as much training as the rented plan (35,000 steps of 64 scene photos and 32 key photos over 4 GPUs, half each),
 # at this batch: the key photos (1024 px) set the count
 STEPS=${STEPS:-$(( 35000 * 32 / KEY_BATCH ))}
-EVERY=${EVERY:-2500}
+EVERY=${EVERY:-5000}                                # a score (held-out, gold, keys) and model.pt
+SAVE_EVERY=${SAVE_EVERY:-500}                       # a checkpoint between scores (about 25 minutes)
 LR=${LR:-$(python3 -c "print(round(3e-4 * ($BATCH / 16) ** 0.5, 6))")}   # --lr-scale sqrt from the batch of 16
 CAP=${CAP:-0.5}                                     # of the GPU's recommended 240 GB: 120 GB; the trials peaked at 43-70 GB
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=60"
 HB=/tmp/kb-reader-heartbeat-studio.log
 log() { echo "$(date '+%m-%d %H:%M') $*" | tee -a $HB; $SSH $PRO "echo '$(date '+%m-%d %H:%M') $*' >> $SSD/reader-heartbeat-studio.log" 2>/dev/null; }
 
+RUN=$R/keyboard-from-photo/training/runs/$NAME
+TRAINER="train-reade[r].py --name $NAME "           # any process of the run (caffeinate, sh, python)
+PYRUN="^/Users/vidar/$T/venv/bin/python keyboard-from-photo/training/reader/train-reade[r].py --name $NAME "   # python itself
+case $CMD in
+  stop)
+    $SSH $H "touch ~/$T/logs/$NAME.stop; pkill -TERM -f '$PYRUN' || { echo 'no $NAME running'; exit 0; }
+      for i in \$(seq 1 180); do pgrep -f '$TRAINER' > /dev/null || break; sleep 5; done
+      pgrep -f '$TRAINER' > /dev/null && echo 'still running after 15 minutes' || grep -v '^\s*$' ~/$T/logs/$NAME.log | tail -1"
+    exit $? ;;
+  pause|continue)
+    sig=$([ $CMD = pause ] && echo STOP || echo CONT)
+    $SSH $H "p=\$(pgrep -f '$PYRUN') || { echo 'no $NAME running'; exit 1; }; kill -$sig \$p \$(pgrep -P \$p); echo '$NAME: ${CMD}d'"
+    exit $? ;;
+  status)
+    $SSH $H "grep '^step' ~/$T/logs/$NAME.log | tail -1 | cut -d' ' -f1-4; ls -l ~/$RUN/checkpoint.pt 2>/dev/null | awk '{print \"checkpoint written\", \$6, \$7, \$8}'; \
+      ps -o stat= -p \$(pgrep -f '$PYRUN' | head -1) 2>/dev/null | grep -q T && echo paused; pgrep -f '$TRAINER' > /dev/null && echo running || echo 'not running'; \
+      ioreg -r -d 1 -c IOAccelerator | grep -o '\"Device Utilization %\"=[0-9]*' | head -1 | sed 's/.*=/GPU /;s/\$/ %/'; \
+      pgrep -q -f 'darkbloom start' && echo 'darkbloom up' || echo 'darkbloom DOWN'"
+    exit 0 ;;
+esac
+
 ARGS="--from-run $FROM --backbone convnext_large_dinov3 --heads keyboard --input 512 --amp $FLAGS --lr $LR --workers $WORKERS --seed 1 \
   --synth $D/synth512v2 --extra $D/synth512e --extra $D/meshes --extra $D/real-train --share $D/real-train=0.1 \
   --keys KEYS --key-input 1024 --key-share 0.5 --key-held 30 --key-real $D/real-finder/finder-boxes.jsonl \
-  --batch $BATCH --key-batch $KEY_BATCH --steps $STEPS --every $EVERY"
+  --batch $BATCH --key-batch $KEY_BATCH --steps $STEPS --every $EVERY --save-every $SAVE_EVERY"
 ENV="PYTORCH_ENABLE_MPS_FALLBACK=0 PYTORCH_MPS_HIGH_WATERMARK_RATIO=$CAP PYTORCH_MPS_LOW_WATERMARK_RATIO=$(python3 -c "print(round(0.8 * $CAP, 2))")"
 if [ -n "${DRY:-}" ]; then echo "$ENV train-reader.py --name $NAME --resume $ARGS"; exit 0; fi
 
@@ -79,7 +112,7 @@ log "data on the Studio: $(echo $KEYS | wc -w | tr -d ' ') key sets, $($SSH $H "
 
 # 3. the run (never a second copy: only a clear "not running" launches)
 launch() {
-  ssh -n -o BatchMode=yes -o ConnectTimeout=20 $H "cd ~/$R && rm -f ~/$T/logs/$NAME.done && nohup caffeinate -i sh -c '$ENV ~/$T/venv/bin/python \
+  ssh -n -o BatchMode=yes -o ConnectTimeout=20 $H "cd ~/$R && rm -f ~/$T/logs/$NAME.done ~/$T/logs/$NAME.stop && nohup caffeinate -i sh -c '$ENV ~/$T/venv/bin/python \
     keyboard-from-photo/training/reader/train-reader.py --name $NAME --resume $ARGS >> ~/$T/logs/$NAME.log 2>&1; echo \$? > ~/$T/logs/$NAME.done' \
     < /dev/null > /dev/null 2>&1 &"
 }
@@ -110,6 +143,9 @@ while true; do
   step_now=${now%% s/step*}
   if [ "$step_now" = "$last" ]; then still=$((still + 1)); else still=0; fi
   last=$step_now
+  if $SSH $H "test -f ~/$T/logs/$NAME.stop" 2>/dev/null && ! $SSH $H "pgrep -f '$TRAINER' > /dev/null"; then
+    log "$NAME stopped by hand: $($SSH $H "grep -v '^\s*$' ~/$T/logs/$NAME.log | tail -1")"; exit 0
+  fi
   if $SSH $H "test -f ~/$T/logs/$NAME.done" 2>/dev/null; then
     status=$($SSH $H "cat ~/$T/logs/$NAME.done")
     if [ "$status" != 0 ]; then
