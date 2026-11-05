@@ -39,6 +39,7 @@ import json
 import math
 import os
 import random
+import re
 import sys
 import time
 from pathlib import Path
@@ -389,6 +390,11 @@ def main():
     ap.add_argument("--sticker-weight", type=float, default=0.5)
     ap.add_argument("--key-held", type=int, default=100, help="held-out key photos per set")
     ap.add_argument("--checkpointing", action="store_true", help="recompute the backbone's activations (less memory)")
+    ap.add_argument("--amp-dtype", default="auto", choices=("auto", "float16", "bfloat16"),
+                    help="--amp's 16-bit type: auto is bfloat16 on CUDA, float16 (with a GradScaler) on Apple GPUs; bfloat16 never scales")
+    ap.add_argument("--channels-last", action="store_true", help="the network and its inputs in channels-last memory order")
+    ap.add_argument("--freeze-stages", type=int, default=0, help="keep the timm backbone's stem and first N stages as loaded (no gradients)")
+    ap.add_argument("--compile", action="store_true", help="torch.compile the network for training (scoring uses it as is)")
     a = ap.parse_args()
     ddp = distributed()                                      # (rank, local rank, world) under torchrun, else None
     rank, world = (ddp[0], ddp[2]) if ddp else (0, 1)
@@ -413,9 +419,9 @@ def main():
     # --amp: bfloat16 on CUDA (no scaling needed); float16 on Apple GPUs, measured 1.46x a ConvNeXt stage's fp32 step on an
     # M3 (bfloat16 there 1.26x), with a GradScaler so small gradients do not vanish. Off elsewhere (CPU).
     mps = torch.device(device).type == "mps"
-    amp = dict(device_type="cuda" if cuda else "mps" if mps else "cpu", dtype=torch.bfloat16 if cuda else torch.float16,
-               enabled=a.amp and (cuda or mps))
-    scaler = torch.amp.GradScaler(amp["device_type"], enabled=a.amp and mps)
+    half = {"float16": torch.float16, "bfloat16": torch.bfloat16}.get(a.amp_dtype, torch.bfloat16 if cuda else torch.float16)
+    amp = dict(device_type="cuda" if cuda else "mps" if mps else "cpu", dtype=half, enabled=a.amp and (cuda or mps))
+    scaler = torch.amp.GradScaler(amp["device_type"], enabled=amp["enabled"] and half == torch.float16)
     rows = [slim(json.loads(line)) for line in (SYNTH / "scenes.jsonl").read_text().splitlines() if line.strip()]
     rows = [r for r in rows if (SYNTH / "photos" / f"{r['id']}.jpg").exists() and (SYNTH / "masks" / f"{r['id']}.png").exists()]
     gold = gold_set() if lead else None                      # the photos only where they are scored
@@ -487,6 +493,16 @@ def main():
         net.load_state_dict(state)
         if lead:
             print(f"from {a.from_run}; heads grown since: {grown}", flush=True)   # names the vocab gained since
+    if a.freeze_stages:                                      # the earliest features (edges, textures) kept as loaded
+        frozen = re.compile(r"taps\.body\.(stem|stages[._](" + "|".join(map(str, range(a.freeze_stages))) + r"))[._]")
+        held_still = [p for n, p in net.named_parameters() if frozen.match(n)]
+        assert held_still, "--freeze-stages: no stem or stage found (a timm ConvNeXt backbone is needed)"
+        for p in held_still:
+            p.requires_grad_(False)
+        if lead:
+            print(f"frozen: the stem and stages 0-{a.freeze_stages - 1}, {sum(p.numel() for p in held_still):,} weights", flush=True)
+    if a.channels_last:
+        net = net.to(memory_format=torch.channels_last)
     teacher = None
     if a.teacher:                                            # the teacher's answers on every training photo (distillation)
         teacher = load_run(RUNS / a.teacher, map_location=device).to(device).eval()
@@ -497,7 +513,7 @@ def main():
     lr = a.lr * (LR_SCALES[a.lr_scale](world) if ddp else 1.0)
     if ddp and lead:
         print(f"learning rate {lr:g} (--lr {a.lr:g}, --lr-scale {a.lr_scale})", flush=True)
-    opt = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-4)
+    opt = torch.optim.AdamW([p for p in net.parameters() if p.requires_grad], lr=lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 500) * 0.5 * (1 + math.cos(math.pi * min(s, a.steps) / a.steps)))
     out_dir = RUNS / a.name
     if lead:
@@ -526,6 +542,8 @@ def main():
         net = torch.nn.parallel.DistributedDataParallel(     # so no find_unused_parameters
             net, device_ids=[ddp[1]] if cuda else None, find_unused_parameters=False)
         torch.distributed.barrier()                          # everyone has read the checkpoint before rank 0 writes the next one
+    if a.compile:
+        net = torch.compile(net)
     first = step
     scene_batches = endless(loader, sampler, step // max(1, len(loader)))   # a resumed run goes on to a new order of draws
     key_batches = endless(key_loader, key_sampler, step // max(1, len(key_loader))) if a.keys else None
@@ -537,6 +555,8 @@ def main():
         else:
             x, m, corners, inside, names, colours, weight = (t.to(device) for t in next(scene_batches))
             heat = has_mask = None
+        if a.channels_last:
+            x = x.contiguous(memory_format=torch.channels_last)
         with torch.autocast(**amp):
             out = net(x)
             if teacher is not None and heat is None:
@@ -560,8 +580,9 @@ def main():
         scaler.update()
         sched.step()
         step += 1
-        for k, v in parts.items():
-            running[k] = 0.98 * running.get(k, v.item()) + 0.02 * v.item()
+        values = torch.stack([v.detach().float() for v in parts.values()]).tolist()   # one wait for the GPU, not one per loss
+        for k, v in zip(parts, values):
+            running[k] = 0.98 * running.get(k, v) + 0.02 * v
         if step % 50 == 0 and lead:
             print(f"step {step} {(time.time() - started) / (step - first):.2f} s/step " + " ".join(f"{k} {v:.3f}" for k, v in running.items()), flush=True)
         if (step % a.every == 0 or step == a.steps) and lead:   # the others go on and wait at the next gradient
