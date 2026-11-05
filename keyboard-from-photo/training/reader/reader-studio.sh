@@ -50,7 +50,9 @@ DEV=Desktop/develop
 R=$DEV/jag-ar-en-tekanna                            # paths relative to the Studio's home
 T=$DEV/keyboard-training
 D=keyboard-from-photo/training/data                 # relative to the repository, where everything runs
-BATCH=${BATCH:-32}; KEY_BATCH=${KEY_BATCH:-16}; WORKERS=${WORKERS:-12}
+# 6 loaders each for the scene and key batches: every loader holds all the sets' rows (about 2.2 GB); 12 each took
+# about 53 GB and left 0.3 GB free with 60 GB compressed on 2026-11-05
+BATCH=${BATCH:-32}; KEY_BATCH=${KEY_BATCH:-16}; WORKERS=${WORKERS:-6}
 FLAGS=${FLAGS:-"--amp-dtype bfloat16"}
 # as much training as the rented plan (35,000 steps of 64 scene photos and 32 key photos over 4 GPUs, half each),
 # at this batch: the key photos (1024 px) set the count
@@ -138,7 +140,9 @@ while true; do
   fi
   $SSH $PRO "mkdir -p $SAFE && rsync -a --partial-dir=.rsync-partial --timeout=300 --exclude '*.tmp' --exclude model-last.pt $H:$R/keyboard-from-photo/training/runs/$NAME/ $SAFE/" 2>/dev/null
   now=$($SSH $H "grep '^step' ~/$T/logs/$NAME.log | tail -1 | cut -d' ' -f1-4; ioreg -r -d 1 -c IOAccelerator | grep -o '\"Device Utilization %\"=[0-9]*' | head -1 | sed 's/.*=/GPU /;s/\$/ %/'; \
-    pgrep -q -f 'darkbloom start' && echo 'darkbloom up' || echo 'darkbloom DOWN'" 2>/dev/null | tr '\n' ' ')
+    pgrep -q -f 'darkbloom start' && echo 'darkbloom up' || echo 'darkbloom DOWN'; \
+    vm_stat | awk '/Pages free/ {f=\$3} /occupied by compressor/ {c=\$5} /Swapouts/ {s=\$2} END {printf \"free %.1f GB, compressed %.1f GB, swapouts %d\", f*16384/2^30, c*16384/2^30, s}'; \
+    sysctl -n vm.swapusage | awk '{print \", swap used\", \$6}'" 2>/dev/null | tr '\n' ' ')
   log "$NAME: $now"
   step_now=${now%% s/step*}
   if [ "$step_now" = "$last" ]; then still=$((still + 1)); else still=0; fi
