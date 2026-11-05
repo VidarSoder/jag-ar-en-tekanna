@@ -88,6 +88,35 @@ M3 (1.15x), every loss within about 1 % of fp32's, so float16 trains as fp32 doe
 arithmetic). A Mac with much memory (e.g. 128-256 GB) should leave out `--checkpointing`: the recompute only saves
 memory.
 
+**The Mac Studio (M5 Ultra, 64-core GPU, 256 GB), 2026-11-05.** t2's settings, 150 steps each from t1-large-dinov3
+(s/step over steps 50-150, beside Darkbloom, which keeps that GPU about 30 % busy; scene batch 32 at 512 px, no
+checkpointing, 12 workers):
+
+| key batch (1024 px) | settings | s/step | GPU memory peak |
+|---|---|---|---|
+| 8 | float16 (GradScaler) | 2.45 | 58 GB |
+| 8 | `--amp-dtype bfloat16` (the M5 has it natively; no scaler) | 2.03 | 70 GB |
+| 8 | bfloat16, `--channels-last` | 3.12 | 57 GB |
+| 8 | bfloat16, `--freeze-stages 2` | 1.59 | 43 GB |
+| 16 | bfloat16 | 2.92 | 107 GB |
+| 16 | bfloat16, torch 2.15.0 instead of 2.14.1 | 4.84 | 110 GB |
+| 16 | bfloat16, `--compile` (recompiles between the 512 and 1024 px batches) | 4.28 | 88 GB |
+| 16 | bfloat16, `--freeze-stages 2` | 2.27 | 84 GB |
+
+So: bfloat16, key batch 16 (per key photo the cheapest), torch 2.14.1, no channels-last, no compile. Freezing the
+stem and the first two stages (2.5 % of the weights, at the two highest resolutions; Detectron2's default freezes
+as much) saves 22 %. A batch of 64 + 32 without checkpointing needs more than 256 GB, and two trainers at once
+(each capped at 180 GB) took nearly all of it: on the Studio every run caps the GPU's memory
+(`PYTORCH_MPS_HIGH_WATERMARK_RATIO`, 0.5 of the recommended 240 GB) and starts only when no other trainer runs.
+The RTX 5070 (12 GB) runs t2 with checkpointing at batch 16 + key batch 4 at about 18 s/step: its memory is full
+(11.9 GB) and Windows spills into system memory, so t2 is not for that card.
+
+`reader/reader-studio.sh [t2]` runs it there (the Studio's layout: `~/Desktop/develop/jag-ar-en-tekanna`, this
+repository pushed from the Air, and `~/Desktop/develop/keyboard-training`: uv, Python, the venv, data/ and logs/):
+pushes the code, lets the Pro send what is missing, starts the run under caffeinate, watches it every 10 minutes
+(a heartbeat and a copy on the SSD), resumes a run that ended with an error from its checkpoint (3 times at most),
+and at the end fetches and scores it. As much training as the rented plan: 70,000 steps of 32 + 16 photos.
+
 ### One model that knows it all (t2)
 
 `train-reader.py --keys <pass-2 sets>` gives the reader the key finder's head on the same backbone (`model.py`
@@ -284,6 +313,8 @@ training/
 │   │                  reference boards (eval/end-to-end/check-run.sh, E2E=0 skips it)
 │   ├── reader-cloud.sh  the one model (t2) on a rented multi-GPU vast.ai box: send, probe, torchrun test, train,
 │   │                  copy back, fetch, delete the box, score ("One model that knows it all" above)
+│   ├── reader-studio.sh  the one model (t2) on the owner's Mac Studio: push, data from the Pro, a capped run
+│   │                  beside Darkbloom, heartbeat, copy to the SSD, resume, fetch, score ("On a Mac" above)
 │   ├── read-photo.py  a photo -> reading -> keyboard/1 description (the builder's describe()) -> model.glb
 │   ├── export-js.py   a run -> app/models/reader/ (the page reads in the browser) and the JS tests' fixtures
 │   └── serve-reading.py  the same over HTTP on this machine (localhost:4822); the page no longer uses it, it reads

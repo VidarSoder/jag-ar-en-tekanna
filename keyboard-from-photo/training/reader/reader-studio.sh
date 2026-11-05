@@ -1,0 +1,137 @@
+#!/bin/bash
+# The one model (t2: the reader with the key head, from t1-large-dinov3) on the owner's Mac Studio
+# (vidar@vidars-mac-studio: M5 Ultra, 64-core GPU, 256 GB), beside Darkbloom, which runs there all the time and is
+# never stopped or restarted by this work. On the Studio everything sits in ~/Desktop/develop:
+#   jag-ar-en-tekanna/   this repository (pushed from here; no commits there), runs in keyboard-from-photo/training/runs
+#   keyboard-training/   uv, Python, the venv, data/ (linked as the repository's keyboard-from-photo/training/data),
+#                        logs/ and trials/ (README.txt there)
+# Steps:
+#   1. push this checkout's main to the Studio's repository (its work tree follows: receive.denyCurrentBranch
+#      updateInstead);
+#   2. let the MacBook Pro send what is missing straight to the Studio: t1's weights, the real key boxes and their
+#      photos, the real training photos, the scene sets and every whole key set (rsync skips what is there);
+#   3. start the run under caffeinate (never beside another trainer), with the GPU memory capped (PYTORCH_MPS_HIGH_WATERMARK_RATIO=CAP of the
+#      recommended 240 GB) so an oversized batch fails with an error instead of pushing the Mac (and Darkbloom) into
+#      swap, as a batch of 64 + 32 without recomputing did on 2026-11-05;
+#   4. every 10 minutes: a heartbeat (the step line, the GPU, Darkbloom up or not) here and on the SSD, and the run
+#      copied to the SSD's runs-keyboard/ by the Pro; a run that ends with an error is resumed from its last
+#      checkpoint (3 times at most); a log that stands still for 30 minutes stops the watch for a look;
+#   5. when done: fetch the run to training/runs/ here, score gold, the key head on the references, and compare the
+#      heads with t1 and f1.
+# Restartable: a run already going is watched, not started again; a finished one is fetched and scored.
+#
+#   nohup time-tracking/bin/timelog run --activity "keyboard-from-photo: one model t2 (Studio)" -- \
+#     keyboard-from-photo/training/reader/reader-studio.sh [name t2] > /tmp/kb-reader-studio.log 2>&1 &
+#
+# The settings come from the trials of 2026-11-05 (trials/ on the Studio, the training README); BATCH, KEY_BATCH,
+# WORKERS, FLAGS, STEPS, EVERY, LR and CAP in the environment override them. DRY=1 prints the command and stops.
+set -u
+NAME=${1:-t2}
+REPO=$(cd "$(dirname "$0")/../../.." && pwd)
+H=vidar@vidars-mac-studio
+PRO=vidarsoderquist@vidars-macbook-pro
+SSD=/Volumes/SSD/seetangent
+DATA=$SSD/training-data
+FROM=t1-large-dinov3
+KEYSETS=${KEYSETS:-"keys-1024 keys-night-1024 keys-day-1024 keys-desk-1024 keys-ctl-1024"}
+SCENES="synth512v2 synth512e meshes"                # under $DATA; real-photos/train goes as real-train
+DEV=Desktop/develop
+R=$DEV/jag-ar-en-tekanna                            # paths relative to the Studio's home
+T=$DEV/keyboard-training
+D=keyboard-from-photo/training/data                 # relative to the repository, where everything runs
+BATCH=${BATCH:-32}; KEY_BATCH=${KEY_BATCH:-16}; WORKERS=${WORKERS:-12}
+FLAGS=${FLAGS:-"--amp-dtype bfloat16"}
+# as much training as the rented plan (35,000 steps of 64 scene photos and 32 key photos over 4 GPUs, half each),
+# at this batch: the key photos (1024 px) set the count
+STEPS=${STEPS:-$(( 35000 * 32 / KEY_BATCH ))}
+EVERY=${EVERY:-2500}
+LR=${LR:-$(python3 -c "print(round(3e-4 * ($BATCH / 16) ** 0.5, 6))")}   # --lr-scale sqrt from the batch of 16
+CAP=${CAP:-0.5}                                     # of the GPU's recommended 240 GB: 120 GB; the trials peaked at 43-70 GB
+SSH="ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=60"
+HB=/tmp/kb-reader-heartbeat-studio.log
+log() { echo "$(date '+%m-%d %H:%M') $*" | tee -a $HB; $SSH $PRO "echo '$(date '+%m-%d %H:%M') $*' >> $SSD/reader-heartbeat-studio.log" 2>/dev/null; }
+
+ARGS="--from-run $FROM --backbone convnext_large_dinov3 --heads keyboard --input 512 --amp $FLAGS --lr $LR --workers $WORKERS --seed 1 \
+  --synth $D/synth512v2 --extra $D/synth512e --extra $D/meshes --extra $D/real-train --share $D/real-train=0.1 \
+  --keys KEYS --key-input 1024 --key-share 0.5 --key-held 30 --key-real $D/real-finder/finder-boxes.jsonl \
+  --batch $BATCH --key-batch $KEY_BATCH --steps $STEPS --every $EVERY"
+ENV="PYTORCH_ENABLE_MPS_FALLBACK=0 PYTORCH_MPS_HIGH_WATERMARK_RATIO=$CAP PYTORCH_MPS_LOW_WATERMARK_RATIO=$(python3 -c "print(round(0.8 * $CAP, 2))")"
+if [ -n "${DRY:-}" ]; then echo "$ENV train-reader.py --name $NAME --resume $ARGS"; exit 0; fi
+
+# 1. the code
+git -C $REPO push -q $H:$R main || { log "ALERT: push to the Studio failed (its work tree changed?)"; exit 3; }
+$SSH $H "mkdir -p ~/$T/logs ~/$R/keyboard-from-photo/training/runs/$FROM; test -L ~/$R/$D || ln -s ../../../keyboard-training/data ~/$R/$D"
+
+# 2. the data, from the Pro (only key sets whose 1024 px copy is whole: key labels written, no shrink running)
+$SSH $PRO "set -e; S=$H; send() { for t in 1 2 3; do rsync -a --partial \"\$1\" \"\$S:\$2\" && return 0; sleep 60; done; return 1; }
+  send $SSD/runs-keyboard/$FROM/model.pt $R/keyboard-from-photo/training/runs/$FROM/
+  send $SSD/real-photos/finder-boxes.jsonl $T/data/real-finder/
+  cd $SSD/real-photos && python3 -c \"import json; print('\\n'.join(json.loads(l)['photo'] for l in open('finder-boxes.jsonl')))\" > /tmp/studio-real.txt
+  rsync -a --files-from=/tmp/studio-real.txt . \$S:$T/data/real-finder/
+  send $SSD/real-photos/train/ $T/data/real-train
+  for s in $SCENES; do send $DATA/\$s $T/data/; done
+  cd $DATA; for f in $KEYSETS; do for s in \$f/keys-*; do [ -f \$s/scenes.jsonl ] || continue
+    if [ -f \$s/key-labels.jsonl ] && ! pgrep -f \"(shrink-set|key-labels).py.*\$s\" > /dev/null; then send $DATA/\$s $T/data/; fi; done; done" \
+  || { log "ALERT: the Pro could not send the data"; exit 3; }
+KEYS=$($SSH $H "cd ~/$R && ls -d $D/keys-* | tr '\n' ' '")
+ARGS=${ARGS/--keys KEYS/--keys $KEYS}
+log "data on the Studio: $(echo $KEYS | wc -w | tr -d ' ') key sets, $($SSH $H "du -shL ~/$T/data | cut -f1")"
+
+# 3. the run (never a second copy: only a clear "not running" launches)
+launch() {
+  ssh -n -o BatchMode=yes -o ConnectTimeout=20 $H "cd ~/$R && rm -f ~/$T/logs/$NAME.done && nohup caffeinate -i sh -c '$ENV ~/$T/venv/bin/python \
+    keyboard-from-photo/training/reader/train-reader.py --name $NAME --resume $ARGS >> ~/$T/logs/$NAME.log 2>&1; echo \$? > ~/$T/logs/$NAME.done' \
+    < /dev/null > /dev/null 2>&1 &"
+}
+state=$($SSH $H "pgrep -f 'train-reade[r].py --name $NAME ' > /dev/null && echo running || { pgrep -f 'train-reade[r].py' > /dev/null && echo other || \
+  { test -f ~/$T/logs/$NAME.done && echo done || echo idle; }; }")
+# one trainer at a time on the Studio: two at once (each capped at 180 GB) took nearly all 256 GB on 2026-11-05
+[ "$state" = other ] && { log "ALERT: another trainer is running on the Studio; not starting $NAME"; exit 2; }
+if [ "$state" = idle ]; then
+  launch
+  log "started $NAME on the Studio: batch $BATCH + key batch $KEY_BATCH, $FLAGS, lr $LR, $STEPS steps, scored every $EVERY"
+fi
+
+# 4-5. watch, copy, resume, finish
+SAFE=$SSD/runs-keyboard/$NAME
+LOCAL=$REPO/keyboard-from-photo/training/runs/$NAME
+last=""; still=0; resumed=0
+while true; do
+  sleep 600
+  if ! $SSH $H true 2>/dev/null; then
+    log "the Studio does not answer; waiting"
+    for t in 1 2 3 4 5 6; do sleep 150; $SSH $H true 2>/dev/null && break; done
+    $SSH $H true 2>/dev/null || { log "ALERT: the Studio is unreachable; the last copy is in $SAFE"; exit 5; }
+  fi
+  $SSH $PRO "mkdir -p $SAFE && rsync -a --partial-dir=.rsync-partial --timeout=300 --exclude '*.tmp' --exclude model-last.pt $H:$R/keyboard-from-photo/training/runs/$NAME/ $SAFE/" 2>/dev/null
+  now=$($SSH $H "grep '^step' ~/$T/logs/$NAME.log | tail -1 | cut -d' ' -f1-4; ioreg -r -d 1 -c IOAccelerator | grep -o '\"Device Utilization %\"=[0-9]*' | head -1 | sed 's/.*=/GPU /;s/\$/ %/'; \
+    pgrep -q -f 'darkbloom start' && echo 'darkbloom up' || echo 'darkbloom DOWN'" 2>/dev/null | tr '\n' ' ')
+  log "$NAME: $now"
+  step_now=${now%% s/step*}
+  if [ "$step_now" = "$last" ]; then still=$((still + 1)); else still=0; fi
+  last=$step_now
+  if $SSH $H "test -f ~/$T/logs/$NAME.done" 2>/dev/null; then
+    status=$($SSH $H "cat ~/$T/logs/$NAME.done")
+    if [ "$status" != 0 ]; then
+      $SSH $H "grep -v '^\s*$' ~/$T/logs/$NAME.log | tail -3" | tee -a $HB
+      if [ $resumed -lt 3 ]; then
+        $SSH $H "pgrep -f 'train-reade[r].py' > /dev/null" && { log "ALERT: a trainer is still running after $NAME ended; not resuming"; exit 2; }
+        resumed=$((resumed + 1)); launch; log "$NAME ended with $status; resumed from its checkpoint ($resumed of 3)"; still=0; continue
+      fi
+      log "ALERT: $NAME ended with $status a fourth time; stopped for a look"; exit 4
+    fi
+    mkdir -p $LOCAL
+    rsync -a --exclude '*.tmp' --exclude checkpoint.pt --exclude model-last.pt $H:$R/keyboard-from-photo/training/runs/$NAME/ $LOCAL/ && \
+      $SSH $PRO "rsync -a --exclude '*.tmp' $H:$R/keyboard-from-photo/training/runs/$NAME/ $SAFE/"
+    log "$NAME done; fetched to $LOCAL and $SAFE"
+    PY=$REPO/mug-from-photo/training/.venv/bin/python
+    cd $REPO
+    time-tracking/bin/timelog run --activity "keyboard-from-photo: gold score $NAME" -- \
+      $PY keyboard-from-photo/training/reader/score-gold.py $NAME 2>&1 | tail -14 | tee -a $HB
+    time-tracking/bin/timelog run --activity "keyboard-from-photo: key head $NAME on the references" -- \
+      $PY keyboard-from-photo/training/keys/score-finder.py $LOCAL --references --gold $REPO/keyboard-from-photo/eval/gold 2>&1 | tail -3 | tee -a $HB
+    $PY keyboard-from-photo/training/reader/compare-heads.py --one $NAME --step1 $FROM --keys f1 2>&1 | tee -a $HB
+    exit 0
+  fi
+  [ $still -ge 3 ] && { log "ALERT: $NAME's log has not moved for 30 minutes"; exit 6; }
+done
