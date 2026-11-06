@@ -16,7 +16,7 @@ flock -n 9 2>/dev/null || { command -v flock > /dev/null && { echo "already runn
 fails=0
 while [ ! -f $D/PAUSE ] && [ ! -f $D/DONE ]; do
   echo "$(date '+%m-%d %H:%M') batch starts" >> $D/runner.log
-  caffeinate -i "$CLAUDE" -p "$(cat $BRIEF)" --permission-mode bypassPermissions --max-turns 600 >> $D/runner.log 2>&1
+  caffeinate -i "$CLAUDE" -p "$(cat $BRIEF)" --permission-mode bypassPermissions --max-turns 600 < /dev/null >> $D/runner.log 2>&1
   rc=$?
   echo "$(date '+%m-%d %H:%M') batch ended ($rc)" >> $D/runner.log
   if [ $rc -ne 0 ]; then
