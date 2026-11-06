@@ -108,6 +108,8 @@ about $2.14/h):
     (two macOS VMs, about 20 jobs from 01:30 to 08:07; the last at 07:53-08:07, when memory hit 0.1 GB free).
     The guard holds t2 at a checkpoint in a squeeze and starts it again when there is room; it resumes errors
     itself (the Air slept from 22:25 to 07:56, so its watcher could not). `reader-studio.sh status t2` shows it.
+  - **Paused by the owner at 09:38**: stopped at step 18,838 with a checkpoint (`reader-studio.sh stop t2`). To go
+    on: `NO_SEND=1 reader-studio.sh t2` (the guard starts with it). About 51,000 steps (44 h at 3.1 s/step) are left.
   - Shapes in training before this (604,499 photos): split 6 %, 40 % 3 %, ortholinear 4 %, Alice 963 photos,
     numpads 659. The gold set has only 5 split boards: more real split, Alice and numpad photos with answers are
     needed to measure the gain.
