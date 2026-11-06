@@ -107,7 +107,10 @@ So: bfloat16, key batch 16 (per key photo the cheapest), torch 2.14.1, no channe
 stem and the first two stages (2.5 % of the weights, at the two highest resolutions; Detectron2's default freezes
 as much) saves 22 %. A batch of 64 + 32 without checkpointing needs more than 256 GB, and two trainers at once
 (each capped at 180 GB) took nearly all of it: on the Studio every run caps the GPU's memory
-(`PYTORCH_MPS_HIGH_WATERMARK_RATIO`, 0.5 of the recommended 240 GB) and starts only when no other trainer runs.
+(`PYTORCH_MPS_HIGH_WATERMARK_RATIO`) and starts only when no other trainer runs. Since 2026-11-06 the owner's budget
+beside Darkbloom's Sandbox jobs is about 107 GB (a GPU cap of 85-90 GB, about 8 loaders): t2 runs at cap 0.36 (86 GB),
+4 loaders per batch and `--checkpointing`, which peaked at 83 GB for the whole run at 3.35 s/step (key batch 8 without
+checkpointing: 68 GB, 2.02 s/step, but half the key photos per step).
 The RTX 5070 (12 GB) runs t2 with checkpointing at batch 16 + key batch 4 at about 18 s/step: its memory is full
 (11.9 GB) and Windows spills into system memory, so t2 is not for that card.
 
@@ -119,7 +122,7 @@ and at the end fetches and scores it. As much training as the rented plan: 70,00
 On the Studio `reader/studio-memory-guard.sh` runs beside the run (the runner starts it), so the run keeps going
 while the Air sleeps: Darkbloom's sandbox VMs squeezed t2 into compressed memory on the night of 2026-11-05 (3.06 to
 3.7 s/step until a restart). Under 10 GB available with over 40 GB compressed for 5 minutes, it stops the run at a
-checkpoint (`logs/NAME.hold`) and starts it again from `logs/NAME.cmd` once 175 GB have been available for 15
+checkpoint (`logs/NAME.hold`) and starts it again from `logs/NAME.cmd` once 115 GB have been available for 15
 minutes (20 at least); an hour 25 % slower than the best one gets a clean restart (at most every 3 hours); a run that
 ended with an error is started again (3 times). It never touches Darkbloom. Its log: `logs/NAME.guard.log`.
 

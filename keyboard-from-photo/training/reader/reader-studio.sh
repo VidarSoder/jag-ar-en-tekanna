@@ -50,17 +50,19 @@ DEV=Desktop/develop
 R=$DEV/jag-ar-en-tekanna                            # paths relative to the Studio's home
 T=$DEV/keyboard-training
 D=keyboard-from-photo/training/data                 # relative to the repository, where everything runs
-# 6 loaders each for the scene and key batches: every loader holds all the sets' rows (about 2.2 GB); 12 each took
-# about 53 GB and left 0.3 GB free with 60 GB compressed on 2026-11-05
-BATCH=${BATCH:-32}; KEY_BATCH=${KEY_BATCH:-16}; WORKERS=${WORKERS:-6}
-FLAGS=${FLAGS:-"--amp-dtype bfloat16"}
+# The owner's budget beside Darkbloom's Sandbox jobs (2026-11-06): about 107 GB in all, a GPU cap of 85-90 GB and
+# about 8 loaders. So 4 loaders each for the scene and key batches (every loader holds all the sets' rows, about
+# 2.2 GB) and --checkpointing (activations recomputed in the backward pass): the fit test on 2026-11-06 peaked at
+# 83 GB for the whole run at 3.35 s/step (3.06 at 120 GB with 6 loaders each and no checkpointing)
+BATCH=${BATCH:-32}; KEY_BATCH=${KEY_BATCH:-16}; WORKERS=${WORKERS:-4}
+FLAGS=${FLAGS:-"--amp-dtype bfloat16 --checkpointing"}
 # as much training as the rented plan (35,000 steps of 64 scene photos and 32 key photos over 4 GPUs, half each),
 # at this batch: the key photos (1024 px) set the count
 STEPS=${STEPS:-$(( 35000 * 32 / KEY_BATCH ))}
 EVERY=${EVERY:-5000}                                # a score (held-out, gold, keys) and model.pt
 SAVE_EVERY=${SAVE_EVERY:-500}                       # a checkpoint between scores (about 25 minutes)
 LR=${LR:-$(python3 -c "print(round(3e-4 * ($BATCH / 16) ** 0.5, 6))")}   # --lr-scale sqrt from the batch of 16
-CAP=${CAP:-0.5}                                     # of the GPU's recommended 240 GB: 120 GB; the trials peaked at 43-70 GB
+CAP=${CAP:-0.36}                                    # of the GPU's recommended 240 GB: 86 GB (the owner's 85-90 GB)
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=60"
 HB=/tmp/kb-reader-heartbeat-studio.log
 log() { echo "$(date '+%m-%d %H:%M') $*" | tee -a $HB; $SSH $PRO "echo '$(date '+%m-%d %H:%M') $*' >> $SSD/reader-heartbeat-studio.log" 2>/dev/null; }

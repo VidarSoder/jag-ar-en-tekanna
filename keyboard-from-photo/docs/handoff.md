@@ -110,6 +110,24 @@ about $2.14/h):
     itself (the Air slept from 22:25 to 07:56, so its watcher could not). `reader-studio.sh status t2` shows it.
   - **Paused by the owner at 09:38**: stopped at step 18,838 with a checkpoint (`reader-studio.sh stop t2`). To go
     on: `NO_SEND=1 reader-studio.sh t2` (the guard starts with it). About 51,000 steps (44 h at 3.1 s/step) are left.
+  - **Rented instead (the owner, 10:00): t2 goes on on vast.ai, one box at a time** (`reader/reader-cloud-continue.sh
+    <id> trial|full`). Tried: Netherlands 59391983 (went offline while starting, $1.10), California 59395724 and
+    59396188 (1 MB/s from Sweden, deleted in minutes). **Bulgaria 59396881** (4× RTX 5090, $2.67/h, 9.6 MB/s from the
+    Pro): trained from 18,838 to **21,000** in about 20 minutes on the test slice (0.56 s/step against the Studio's
+    3.1; gold mask 0.904 at 20,000, the best yet), stopped at that checkpoint so the slice (3 key sets) is not
+    over-trained, copied to the SSD and the Studio; `full` sends the rest (about 72 GB, about 2 h) and trains on.
+    The rest at 0.56 s/step: about 7.5 h, so about $26 more with the upload; the credit needs a top-up, else the
+    runner stops under $3 at a checkpoint, copies it home and deletes the box. Next box if this one fails: the
+    datacenter tier (`datacenter=True`; the owner said yes). The Studio's t2 must stay stopped while the box trains.
+  - **The Pro renders keys-o1..o10** (seeds 770000-799999, 60,000 photos, the odd-shape lean) into
+    `training-data/keys-odd/` (copies in `keys-odd-1024/`), from about 11:25, about 9 h.
+  - **Back on the Studio (the owner, 12:00: "the only one that can handle it", smaller but efficient)**: the
+    Bulgarian box was deleted at 12:05 while it still uploaded (its GPUs idle; nothing past 21,000 there; $11.84
+    credit left). The owner's budget beside the Sandbox jobs is about 107 GB, so `reader-studio.sh` now runs cap
+    0.36 (86 GB), 4 loaders per batch and `--checkpointing`; the fit test (two throwaway 400-step runs) peaked at
+    83 GB at 3.35 s/step; key batch 8 without checkpointing: 68 GB at 2.02 s/step but half the key photos per step,
+    so the plan stays at 32 + 16. The guard resumes at 115 GB available (was 175). From 21,000: 49,000 steps,
+    about 46 h.
   - Shapes in training before this (604,499 photos): split 6 %, 40 % 3 %, ortholinear 4 %, Alice 963 photos,
     numpads 659. The gold set has only 5 split boards: more real split, Alice and numpad photos with answers are
     needed to measure the gain.

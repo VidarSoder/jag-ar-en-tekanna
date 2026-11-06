@@ -24,7 +24,7 @@ set -u
 NAME=${1:?name}
 T=${T:-$HOME/Desktop/develop/keyboard-training}; L=$T/logs; R=${R:-$HOME/Desktop/develop/jag-ar-en-tekanna}
 CHECK=${CHECK:-60}; LOW=${LOW:-10}; COMP=${COMP:-40}; SQUEEZE=${SQUEEZE:-5}
-HOLD=${HOLD:-20}; ROOM=${ROOM:-175}; ROOM_MIN=${ROOM_MIN:-15}; SLOW=${SLOW:-1.25}; SLOW_MIN=${SLOW_MIN:-30}
+HOLD=${HOLD:-20}; ROOM=${ROOM:-115}; ROOM_MIN=${ROOM_MIN:-15}; SLOW=${SLOW:-1.25}; SLOW_MIN=${SLOW_MIN:-30}
 TRAINER="train-reade[r].py --name $NAME "               # any process of this run
 ANY=${ANY:-"train-reade[r].py"}                          # any trainer at all
 PYRUN="^$T/venv/bin/python keyboard-from-photo/training/reader/$TRAINER"
