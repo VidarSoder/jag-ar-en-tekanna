@@ -322,6 +322,10 @@ training/
 │   │                  reference boards (eval/end-to-end/check-run.sh, E2E=0 skips it)
 │   ├── reader-cloud.sh  the one model (t2) on a rented multi-GPU vast.ai box: send, probe, torchrun test, train,
 │   │                  copy back, fetch, delete the box, score ("One model that knows it all" above)
+│   ├── reader-cloud-continue.sh  t2 carried on from the Studio's checkpoint on a rented box, one box at a time:
+│   │                  `trial` (a slice of the data, ~400 real steps, kept or deleted), `full` (the rest, to the end);
+│   │                  the Studio's plan split over the GPUs, checkpoints every 100/500 steps, copied to the SSD and
+│   │                  the Studio
 │   ├── reader-studio.sh  the one model (t2) on the owner's Mac Studio: push, data from the Pro, a capped run
 │   │                  beside Darkbloom, heartbeat, copy to the SSD, resume, fetch, score ("On a Mac" above)
 │   ├── studio-memory-guard.sh  on the Studio beside the run: stops it when memory is squeezed, starts it
