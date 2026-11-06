@@ -17,14 +17,16 @@ mask (train/masks/<id>.png, letterboxed to 512), writes
     PY=~/julhus-run/mlx-venv/bin/python; M=keyboard-from-photo/training/real/labelling/mask-fix.py
     HF_HOME=~/julhus-run/hf $PY $M sam <id> [--prompts keyboard cable hand] [--crop x0 y0 x1 y1]
     HF_HOME=~/julhus-run/hf $PY $M make <id> [--take keyboard:0 ...] [--minus cable ...] [--cut x0 y0 x1 y1 ...]
-                                       [--add x0 y0 x1 y1 ...] [--box x0 y0 x1 y1] [--detail x0 y0 x1 y1 ...]
+                                       [--add x0 y0 x1 y1 ...] [--add-poly x y x y x y ...] [--box x0 y0 x1 y1]
+                                       [--detail x0 y0 x1 y1 ...]
                                        [--no-fill] [--largest N]
     $PY $M look <id> x0 y0 x1 y1       # one box, the outline 1 px over the photo, scaled up (left the photo alone)
     $PY $M edges <id> [--trained]      # the edge sheet again (or the trained mask's, to judge it edge by edge)
 
 Boxes and crops are shares of the photo (0-1). A mask reference is prompt (all of that prompt's masks) or prompt:i.
 --cut and --add are boxes taken out of or put into the mask after SAM (for a sliver SAM will not part; say so in the
-review); --box gives SAM a box prompt round the case (the detector, with the text). SAM runs on a crop round the board
+review); --add-poly is a polygon put into the mask, for a thin part along an edge (a clear bottom plate, a lip) that SAM
+leaves out and a box cannot follow; --box gives SAM a box prompt round the case (the detector, with the text). SAM runs on a crop round the board
 (default: the trained mask's box and 12 % round it), so its 288-px masks cover the board, not the whole photo; results
 are cached per crop and prompt in cache/sam3/.
 """
@@ -280,6 +282,8 @@ def main():
             p.add_argument("--minus", nargs="*", default=[])
             p.add_argument("--cut", type=float, nargs=4, action="append", default=[])
             p.add_argument("--add", type=float, nargs=4, action="append", default=[])
+            p.add_argument("--add-poly", type=float, nargs="+", action="append", default=[],
+                           help="a polygon (x y pairs, shares) put into the mask: a thin part SAM leaves out that a box cannot follow")
             p.add_argument("--detail", type=float, nargs=4, action="append", default=[],
                            help="SAM again on this tighter crop (more pixels on an edge); inside it its masks replace the main ones")
             p.add_argument("--no-fill", action="store_true", help="keep holes (default: holes inside the board filled)")
@@ -354,6 +358,12 @@ def main():
     for b in a.add:
         x0, y0, x1, y1 = px_box(b, photo.size)
         new[y0:y1, x0:x1] = True
+    for poly in a.add_poly:
+        if len(poly) < 6 or len(poly) % 2:
+            sys.exit("--add-poly needs three or more x y pairs")
+        canvas = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(canvas).polygon([(poly[i] * W, poly[i + 1] * H) for i in range(0, len(poly), 2)], fill=255)
+        new |= np.asarray(canvas) > 127
     for b in a.cut:
         x0, y0, x1, y1 = px_box(b, photo.size)
         new[y0:y1, x0:x1] = False
@@ -369,7 +379,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     Image.fromarray(new.astype(np.uint8) * 255).save(out / f"{a.id}.png")
     recipe = {"id": a.id, "at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "model": MODEL, "res": RES,
-              "threshold": THRESHOLD, "crop": crop, "box": box, "take": a.take, "minus": a.minus, "detail": a.detail, "add": a.add, "cut": a.cut,
+              "threshold": THRESHOLD, "crop": crop, "box": box, "take": a.take, "minus": a.minus, "detail": a.detail, "add": a.add, "addPoly": a.add_poly, "cut": a.cut,
               "fill": not a.no_fill, "largest": a.largest, "size": [W, H], "area": round(float(new.mean()), 5),
               "scores": {p: [round(s, 3) for s, _ in got] for p, got in found.items()}, "note": a.note}
     (out / f"{a.id}.json").write_text(json.dumps(recipe, indent=1) + "\n")
