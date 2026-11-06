@@ -93,6 +93,20 @@ about $2.14/h):
   second copy, stops at under 60 GB free, logs to `keys-cycles-out/keep.log`. To stop on purpose: `touch
   ~/seetangent-gpu/keys-cycles-out/STOP`, then `pkill -f make-cycles.sh`. Cron runs only while WSL is up: after a
   reboot of the PC, WSL must be opened once (nothing on the Windows side starts it).
+- **2026-11-06 morning.** t2 slowed from 3.06 to 3.7 s/step from about step 13,000: overnight the Studio's memory
+  filled (free 0.1 GB, 93 GB compressed at 08:06, then 59 GB free again by 08:18; Darkbloom up throughout). Scores
+  at 5,000 / 10,000 / 15,000: gold mask 0.899 / 0.895 / 0.900, held-out ref 0.92 / 0.94 / 0.94, size 0.97.
+  - The 5070's first 160 chunks (900000-915999, 32,000 path-traced photos, 6.0 GB) merged into `keys-c9a` (hard
+    links on the 5070, `~/seetangent-gpu/keys-cycles-sets/`, key labels written), kept on the Pro's SSD under
+    `training-data/keys-cycles-1024/` (now in reader-studio.sh's KEYSETS) and sent to the Studio; t2 stopped and
+    resumed with it (key photos are drawn evenly by photo: about 9 % of the synthetic key draws).
+  - The owner: the 5070 should lean to unusual shapes. From seed 917000 (layout_mix.ODD_*): 80 % of the unnamed
+    boards are drawn from split, bowl, Alice, numpad/macropad, 40 %, grid and Apple layouts, and only half the boards
+    are named. Tested: seeds before 917000 draw byte for byte as before; 400 boards from 917000 are 47 % odd shapes
+    (12 % before), split 55, bowl 23, Alice 22, pads 21 (24, 6, 0, 0 before).
+  - Shapes in training before this (604,499 photos): split 6 %, 40 % 3 %, ortholinear 4 %, Alice 963 photos,
+    numpads 659. The gold set has only 5 split boards: more real split, Alice and numpad photos with answers are
+    needed to measure the gain.
 
 **2026-11-04, 17:15 (the Pro draws n7–n18).** n1–n6 finished at 16:15 (6,000 photos each, 0 skipped, 1024 px copies
 and key labels done); `DRY=1` then found 34 sets, 63 GB. The owner: render more while t2 waits. The Pro draws

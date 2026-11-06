@@ -222,6 +222,8 @@ training/
 │   │                  also draws sun through blinds, coloured light, dim rooms, a flash on glossy caps, hands on the
 │   │                  keys, close-ups, far and low shots (`scene2` in the photo's facts)
 │   │                  (from seed 660000 `finder: 3`: lamp, RGB backlight, monitor, night, window light; scene.js)
+│   │                  From seed 917000 (the path-traced set) 80 % of unnamed boards are odd shapes instead (split,
+│   │                  bowls, Alice, numpads/macropads, 40 %, grids, Apple) and half the boards are named, not 70 %
 │   │                  (from seed 681000 `finder: 4`: a real desk, no pasted photos, capsule hands or balls)
 │   ├── render.html    the page headless Chrome draws in, with scene.js (look v2) or scene-v1.js (the look before)
 │   ├── scene.js       desk or background photo, room light, a hard light and its shadow, contact shadows, things on

@@ -6,7 +6,8 @@
 # If make-cycles.sh is not running, it starts it again over the whole path-traced range (seeds 900000-999999:
 # 1,000 chunks of 100 boards) into ~/seetangent-gpu/keys-cycles-out; make-cycles.sh skips finished chunks and
 # carries on a half-drawn one from its last photo, so a crash, a WSL restart or a reboot of the PC loses at most
-# the photo being drawn. Named boards are drawn 70 % (KB_NAMED_SHARE). It never starts a second copy (flock), stops
+# the photo being drawn. Named boards are drawn 70 % (KB_NAMED_SHARE); from seed 917000 half, and 80 % of the rest
+# are unusual shapes (layout_mix.ODD_*). It never starts a second copy (flock), stops
 # starting when the range is done or under MIN_GB free, and starts nothing while ~/seetangent-gpu/keys-cycles-out/STOP
 # exists (to stop on purpose: touch that file, then pkill -f make-cycles.sh; remove it to go on). Log: keep.log there.
 set -u

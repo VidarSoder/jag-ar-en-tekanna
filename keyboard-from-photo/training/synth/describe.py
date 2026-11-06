@@ -28,7 +28,8 @@ key finder (finder_variety.py, its own stream); from seed 606000 also icons wher
 and Menu keys, a laptop's F-row, multimedia keys) and retro pictures (printed_icons.py, its own stream).
 From seed 620000 45 % of the unnamed boards' layouts are drawn evenly by kind (60 %, 65 %, 75 %, TKL, full-size, split,
 ortholinear, Apple: layout_mix.py, its own stream), and their scenes get hard light, hands, close-ups, far and low shots
-(scene.js, `finder: 2`); 22 % carry language stickers on their letter keys (Cyrillic, Greek, Swedish, Norwegian,
+(scene.js, `finder: 2`); from seed 917000 (the path-traced set) 80 % of the unnamed boards are odd shapes instead (split,
+bowls, Alice, numpads and macropads, 40 %, grids, Apple: layout_mix.ODD_*) and only half the boards are named; 22 % carry language stickers on their letter keys (Cyrillic, Greek, Swedish, Norwegian,
 German: in a corner on clear film or paper, or over the whole cap; language_stickers.py, its own stream).
 From seed 660000 the scenes are lit as people photograph boards (scene.js, `finder: 3`: a desk lamp, RGB backlight,
 a monitor's glow, night, window light, the flash, shiny caps, several lights at once). From seed 681000 they look like a
@@ -65,7 +66,7 @@ from builder import Builder  # noqa: E402
 from legend_layouts import legend_layouts  # noqa: E402
 from finder_variety import FIRST_SEED as FINDER_FROM, finder_variety  # noqa: E402
 from language_stickers import language_stickers  # noqa: E402
-from layout_mix import FIRST_SEED as SCENES_FROM, kinds, mixed_ref  # noqa: E402
+from layout_mix import FIRST_SEED as SCENES_FROM, ODD_FROM, ODD_NAMED_SHARE, kinds, mixed_ref, odd_kinds  # noqa: E402
 LIGHTS_FROM = 660000          # scene.js level 3: the lights people photograph boards in
 DESK_FROM = 681000            # scene.js level 4: a real desk (no pasted photos, capsule hands or balls)
 from personalise import personalise  # noqa: E402
@@ -150,7 +151,7 @@ def colourway(rand):
 NAMED = [(model_name(m["studyRow"]), b) for m in LOOKS for b in m["boards"]
          if b["layout"].get("ref") in VOCAB["ref"] and b.get("colourways")]
 # KB_NAMED_SHARE overrides it for a whole set (the path-traced set from 900000 draws 0.7: the reference boards first);
-# every set drawn without it keeps 0.35, so its seeds draw as before.
+# every set drawn without it keeps 0.35, so its seeds draw as before. From layout_mix.ODD_FROM it is ODD_NAMED_SHARE.
 NAMED_SHARE = float(os.environ.get("KB_NAMED_SHARE", "0.35"))
 # A look's cap profile -> the name the reader says for it (the builder draws the profile itself).
 GENERIC = {"100": "fullsize", "tkl": "tkl", "75": "75", "65": "65", "60": "60"}   # a size -> its generic layout's name
@@ -228,7 +229,8 @@ def describe(seed, variety="photo", before=False):
     # 10:12 sync); the 101/102-key ones never do (their own share below)
     pool = [r for r in refs if r not in standard_refs and r not in WKL_FULL and (seed >= APPLE_POOL_FROM or r not in APPLE)]
     ref = rand.choice(standard_refs) if rand.random() < 0.8 else rand.choice(pool)
-    named, look = rand.choice(NAMED) if rand.random() < NAMED_SHARE else ("none", None)
+    named_share = ODD_NAMED_SHARE if seed >= ODD_FROM else NAMED_SHARE   # from ODD_FROM fewer named, more odd shapes
+    named, look = rand.choice(NAMED) if rand.random() < named_share else ("none", None)
     if look:                                                  # a named board: its layout, sometimes its ISO version
         ref = look["layout"]["isoRef"] if look["layout"].get("isoRef") in refs and rand.random() < 0.4 else look["layout"]["ref"]
     else:                                                     # a share on the owner's catalogue's layouts, when asked (catalog_layouts.py)
@@ -241,8 +243,9 @@ def describe(seed, variety="photo", before=False):
     if not look and not apple and seed >= WKL_FROM and wrand.random() < WKL_SHARE:
         ref = wrand.choice(WKL_FULL)
     if not look:                                              # from its first seed, layouts drawn evenly by kind (layout_mix.py)
-        ref = mixed_ref(seed, ref, kinds(standard_refs, WKL_FULL, SPLIT, APPLE, size_of))
-        apple = apple or (seed >= SCENES_FROM and ref in APPLE)
+        ref = mixed_ref(seed, ref, kinds(standard_refs, WKL_FULL, SPLIT, APPLE, size_of),
+                        odd_kinds(sorted(set(refs) | set(catalog_layouts.LAYOUTS)), SPLIT, APPLE, size_of))
+        apple = ref in APPLE if seed >= ODD_FROM else apple or (seed >= SCENES_FROM and ref in APPLE)   # never Apple's look on a drawn-over layout
     product, catalog = ref in PRODUCTS, ref in catalog_layouts.LAYOUTS
     std = "none" if before and product else (catalog_layouts.form(ref)["standard"] if catalog else standard_of(ref))
     if std == "iso":
