@@ -82,7 +82,9 @@ case $CMD in
     $SSH $H "grep '^step' ~/$T/logs/$NAME.log | tail -1 | cut -d' ' -f1-4; ls -l ~/$RUN/checkpoint.pt 2>/dev/null | awk '{print \"checkpoint written\", \$6, \$7, \$8}'; \
       ps -o stat= -p \$(pgrep -f '$PYRUN' | head -1) 2>/dev/null | grep -q T && echo paused; pgrep -f '$TRAINER' > /dev/null && echo running || echo 'not running'; \
       ioreg -r -d 1 -c IOAccelerator | grep -o '\"Device Utilization %\"=[0-9]*' | head -1 | sed 's/.*=/GPU /;s/\$/ %/'; \
-      pgrep -q -f 'darkbloom start' && echo 'darkbloom up' || echo 'darkbloom DOWN'"
+      pgrep -q -f 'darkbloom start' && echo 'darkbloom up' || echo 'darkbloom DOWN'; \
+      test -f ~/$T/logs/$NAME.hold && echo \"held by the memory guard: \$(cat ~/$T/logs/$NAME.hold)\"; \
+      pgrep -f 'studio-memory-guar[d].sh $NAME' > /dev/null && echo \"guard up: \$(tail -1 ~/$T/logs/$NAME.guard.log)\" || echo 'guard DOWN'"
     exit 0 ;;
 esac
 
@@ -113,10 +115,21 @@ ARGS=${ARGS/--keys KEYS/--keys $KEYS}
 log "data on the Studio: $(echo $KEYS | wc -w | tr -d ' ') key sets, $($SSH $H "du -shL ~/$T/data | cut -f1")"
 
 # 3. the run (never a second copy: only a clear "not running" launches)
+# the launch command, kept on the Studio (logs/NAME.cmd) so studio-memory-guard.sh can start the run again itself
+write_cmd() {
+  $SSH $H "echo '$ENV /Users/vidar/$T/venv/bin/python keyboard-from-photo/training/reader/train-reader.py --name $NAME --resume $ARGS \
+    >> /Users/vidar/$T/logs/$NAME.log 2>&1; echo \$? > /Users/vidar/$T/logs/$NAME.done' > ~/$T/logs/$NAME.cmd"
+}
+GUARD="studio-memory-guar[d].sh $NAME"
+guard() {   # the memory guard beside the run (one per run; it ends with the run)
+  ssh -n -o BatchMode=yes -o ConnectTimeout=20 $H "pgrep -f '$GUARD' > /dev/null || { cd ~/$R && nohup keyboard-from-photo/training/reader/studio-memory-guard.sh $NAME \
+    < /dev/null > /dev/null 2>&1 & }"
+}
 launch() {
-  ssh -n -o BatchMode=yes -o ConnectTimeout=20 $H "cd ~/$R && rm -f ~/$T/logs/$NAME.done ~/$T/logs/$NAME.stop && nohup caffeinate -i sh -c '$ENV ~/$T/venv/bin/python \
-    keyboard-from-photo/training/reader/train-reader.py --name $NAME --resume $ARGS >> ~/$T/logs/$NAME.log 2>&1; echo \$? > ~/$T/logs/$NAME.done' \
+  write_cmd
+  ssh -n -o BatchMode=yes -o ConnectTimeout=20 $H "cd ~/$R && rm -f ~/$T/logs/$NAME.done ~/$T/logs/$NAME.stop ~/$T/logs/$NAME.hold && nohup caffeinate -i sh ~/$T/logs/$NAME.cmd \
     < /dev/null > /dev/null 2>&1 &"
+  guard
 }
 state=$($SSH $H "pgrep -f 'train-reade[r].py --name $NAME ' > /dev/null && echo running || { pgrep -f 'train-reade[r].py' > /dev/null && echo other || \
   { test -f ~/$T/logs/$NAME.done && ! test -f ~/$T/logs/$NAME.stop && echo done || echo idle; }; }")   # stopped by hand: resume
@@ -125,6 +138,8 @@ state=$($SSH $H "pgrep -f 'train-reade[r].py --name $NAME ' > /dev/null && echo 
 if [ "$state" = idle ]; then
   launch
   log "started $NAME on the Studio: batch $BATCH + key batch $KEY_BATCH, $FLAGS, lr $LR, $STEPS steps, scored every $EVERY"
+else
+  $SSH $H "test -f ~/$T/logs/$NAME.cmd" || write_cmd; guard   # watching a run already going: its guard too
 fi
 
 # 4-5. watch, copy, resume, finish
@@ -147,6 +162,9 @@ while true; do
   step_now=${now%% s/step*}
   if [ "$step_now" = "$last" ]; then still=$((still + 1)); else still=0; fi
   last=$step_now
+  if hold=$($SSH $H "cat ~/$T/logs/$NAME.hold" 2>/dev/null); then   # stopped by the memory guard: it starts it again
+    log "$NAME held by the memory guard ($hold): $($SSH $H "tail -1 ~/$T/logs/$NAME.guard.log")"; still=0; continue
+  fi
   if $SSH $H "test -f ~/$T/logs/$NAME.stop" 2>/dev/null && ! $SSH $H "pgrep -f '$TRAINER' > /dev/null"; then
     log "$NAME stopped by hand: $($SSH $H "grep -v '^\s*$' ~/$T/logs/$NAME.log | tail -1")"; exit 0
   fi
@@ -154,6 +172,7 @@ while true; do
     status=$($SSH $H "cat ~/$T/logs/$NAME.done")
     if [ "$status" != 0 ]; then
       $SSH $H "grep -v '^\s*$' ~/$T/logs/$NAME.log | tail -3" | tee -a $HB
+      if $SSH $H "pgrep -f '$GUARD' > /dev/null"; then log "$NAME ended with $status; its memory guard starts it again"; still=0; continue; fi
       if [ $resumed -lt 3 ]; then
         $SSH $H "pgrep -f 'train-reade[r].py' > /dev/null" && { log "ALERT: a trainer is still running after $NAME ended; not resuming"; exit 2; }
         resumed=$((resumed + 1)); launch; log "$NAME ended with $status; resumed from its checkpoint ($resumed of 3)"; still=0; continue
