@@ -75,6 +75,15 @@ while true; do
       stop_run "squeeze: $avail GB available, $comp GB compressed for $SQUEEZE min (step $s)"; squeeze=0; continue
     fi
     if [ -n "$s" ]; then                                  # the last hour's pace against the best hour's
+      # a run resumed from a checkpoint trained elsewhere (the rented box: 18,838 to 21,000 on 2026-11-06) jumps in
+      # the log, as does one started again further back: either starts the measuring over, or that jump reads as a
+      # best hour of 1.1 s/step and every honest hour after it as slow
+      if [ ${#samples[@]} -gt 0 ]; then
+        read tp sp <<< "${samples[${#samples[@]}-1]}"
+        if [ "$s" -lt "$sp" ] || { [ $((s - sp)) -gt 500 ] && [ $(( (s - sp) * 2 )) -gt $(( now - tp + CHECK )) ]; }; then
+          log "step $sp to $s in $((now - tp)) s: not training here at that pace; measuring the pace again"; samples=(); best=""; slow=0
+        fi
+      fi
       samples+=("$now $s"); [ ${#samples[@]} -gt $((3600 / CHECK + 1)) ] && samples=("${samples[@]:1}")
       read t0 s0 <<< "${samples[0]}"
       if [ $((now - t0)) -ge 3500 ] && [ "$s" -gt "$s0" ]; then
