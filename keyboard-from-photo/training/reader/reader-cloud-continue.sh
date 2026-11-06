@@ -9,8 +9,10 @@
 # The run is t2 itself with the Studio's plan (the same global batch, 32 scene + 16 key photos a step split over the
 # GPUs, the same learning rate and 70,000 steps), so the steps go on exactly where the Studio stopped and a checkpoint
 # from either machine carries on on the other. Checkpoints: every 100 steps in the trial, every 500 in the full run;
-# the Pro copies the run (checkpoint included) to the SSD's runs-keyboard/t2 every 10 minutes and when a run stops,
-# and the Studio gets the latest checkpoint whenever the rented run stops or ends.
+# the Pro copies the run (checkpoint included) to the SSD's runs-keyboard/t2 every 10 minutes; the Studio gets the
+# latest checkpoint every 30 minutes and whenever the rented run stops or ends, and each scored model (model.pt and
+# metrics.json, every 5,000 steps) goes to the Studio and this Mac's training/runs/t2 as soon as it is written (the
+# owner: "send things home that are done").
 # trial: a box that fails its checks or does not train is deleted (exit 2); a good one is kept, marked trial-ok (exit 0).
 # full: watches every 10 minutes; under $3 credit it copies the checkpoint back and deletes the box (exit 7); a box
 # lost or a log stalled for 20 minutes exits (5, 6) with the last checkpoint on the SSD.
@@ -24,7 +26,7 @@ STUDIO_RUN=Desktop/develop/jag-ar-en-tekanna/keyboard-from-photo/training/runs/$
 SSD=/Volumes/SSD/seetangent
 DATA=$SSD/training-data
 FROM=t1-large-dinov3
-KEYSETS=${KEYSETS:-"keys-1024 keys-night-1024 keys-day-1024 keys-desk-1024 keys-ctl-1024 keys-cycles-1024"}
+KEYSETS=${KEYSETS:-"keys-1024 keys-night-1024 keys-day-1024 keys-desk-1024 keys-ctl-1024 keys-cycles-1024 keys-odd-1024"}
 SLICE_KEYS="keys-ctl-1024/keys-n1 keys-ctl-1024/keys-n10 keys-night-1024/keys-g8"   # the trial's key sets
 TRIAL_STEPS=${TRIAL_STEPS:-400}
 HB=/tmp/kb-reader-heartbeat.log
@@ -68,6 +70,14 @@ back() {   # the box's run to the SSD (checkpoint included), then that checkpoin
     log "checkpoint (the last save before step $(saved_step)) on the SSD and the Studio"
   return 0
 }
+home() {   # a new score's model.pt and metrics.json (already on the SSD) to the Studio and this Mac
+  local m; m=$($SSH $PRO "stat -f %m $SSD/runs-keyboard/$NAME/model.pt" 2>/dev/null)
+  [ -n "$m" ] && [ "$m" != "${HOME_MODEL:-}" ] || return 0
+  $SSH $PRO "rsync -a $SSD/runs-keyboard/$NAME/model.pt $SSD/runs-keyboard/$NAME/metrics.json $STUDIO:$STUDIO_RUN/" 2>/dev/null && \
+    mkdir -p $REPO/keyboard-from-photo/training/runs/$NAME && \
+    rsync -a $PRO:$SSD/runs-keyboard/$NAME/model.pt $PRO:$SSD/runs-keyboard/$NAME/metrics.json $REPO/keyboard-from-photo/training/runs/$NAME/ && \
+    { HOME_MODEL=$m; log "scored model home (Studio, this Mac): $(python3 -c "import json; h=json.load(open('$REPO/keyboard-from-photo/training/runs/$NAME/metrics.json'))['history'][-1]; print('step', h['step'], 'gold mask', h.get('goldMaskIoU'), 'ref', h.get('refAcc'))" 2>/dev/null)"; }
+}
 saved_step() { $SSH $H "grep -E '^step [0-9]+ ' /root/kb/$NAME.log | tail -1 | awk '{print \$2}'" 2>/dev/null; }
 
 ARGS() {   # the Studio's plan, split over the GPUs; $1: --keys list, $2: scene sets, $3: save every
@@ -77,7 +87,7 @@ ARGS() {   # the Studio's plan, split over the GPUs; $1: --keys list, $2: scene 
     --batch $((32 / NGPU)) --key-batch $((16 / NGPU)) --steps 70000 --every 5000 --save-every $3"
 }
 launch() {   # $1: args; plain ssh, never retried (a resent launch starts a second run)
-  ssh -n -o BatchMode=yes -o ConnectTimeout=20 $H "cd /root/kb && rm -f $NAME.done && nohup sh -c '${NCCL:-NCCL_DEBUG=WARN} torchrun --nproc_per_node=$NGPU \
+  ssh -n -o BatchMode=yes -o ConnectTimeout=20 $H "cd /root/kb; rm -f $NAME.done; nohup sh -c '${NCCL:-NCCL_DEBUG=WARN} torchrun --nproc_per_node=$NGPU \
     $R/training/reader/train-reader.py --name $NAME --resume $1 >> $NAME.log 2>&1; echo \$? > $NAME.done' < /dev/null > /dev/null 2>&1 &"
 }
 stop_run() {   # under torchrun SIGTERM does not save: wait for the next checkpoint, then stop
@@ -85,23 +95,23 @@ stop_run() {   # under torchrun SIGTERM does not save: wait for the next checkpo
   for i in $(seq 1 120); do
     [ "$($SSH $H "stat -c %Y $R/training/runs/$NAME/checkpoint.pt" 2>/dev/null)" != "$before" ] && break; sleep 10
   done
-  sleep 20; $SSH $H "pkill -f 'train-reade[r].py --name $NAME '; pkill -f torchrun; sleep 15; pgrep -f 'train-reade[r].py' > /dev/null && pkill -9 -f 'train-reade[r].py'; true"
+  sleep 20; $SSH $H "pkill -f 'torchru[n]'; pkill -f 'train-reade[r].py'; sleep 15; pgrep -f 'train-reade[r].py' > /dev/null && pkill -9 -f 'train-reade[r].py'; true"
 }
 
 if [ $MODE = trial ]; then
   gpu=$($SSH $H 'nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | head -1' 2>/dev/null)
   free=$($SSH $H "df -BG --output=avail /root | tail -1 | tr -dc 0-9" 2>/dev/null)
-  t0=$(python3 -c "import time; print(time.time())")
-  dd if=/dev/zero bs=1048576 count=100 2>/dev/null | $SSH $H 'cat > /dev/null' 2>/dev/null
-  speed=$(python3 -c "import time; print(round(100 / (time.time() - $t0), 1))")
-  log "$H: ${NGPU}× $gpu, $CPUS CPUs, ${free} GB free, upload from here ${speed} MB/s"
   [ "${NGPU:-0}" -ge 2 ] && [ $((16 % NGPU)) = 0 ] || reject "$NGPU GPUs (the plan's batch splits over 2 or 4)"
   [ "${free:-0}" -ge 130 ] || reject "${free} GB free"
-  python3 -c "import sys; sys.exit(0 if $speed >= 8 else 1)" || reject "upload ${speed} MB/s"
-  $SSH $H "which rsync > /dev/null || { apt-get update -qq && apt-get install -y -qq rsync > /dev/null; }; pip install -q timm==1.0.30 scipy pillow jsonschema 2>&1 | tail -1; python -c 'import torch; print(torch.__version__, torch.cuda.get_device_name(0))'" | tee -a $HB
   key=$(ssh -o BatchMode=yes $PRO 'cat ~/.ssh/id_ed25519.pub 2>/dev/null || cat ~/.ssh/id_rsa.pub')
   [ -n "$key" ] || { log "ALERT: the Pro has no ssh key to send data with"; exit 3; }
-  $V attach ssh $ID "$key" > /dev/null; sleep 10
+  $V attach ssh $ID "$key" > /dev/null; sleep 15
+  # the Pro sends nearly all the data, so its upload to the box is what counts (200 MB)
+  speed=$($SSH $PRO "t0=\$(python3 -c 'import time; print(time.time())'); dd if=/dev/zero bs=1048576 count=200 2>/dev/null | \
+    ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -p $PORT root@$IP 'cat > /dev/null' && python3 -c \"import time; print(round(200 / (time.time() - \$t0), 1))\"" 2>/dev/null)
+  log "$H: ${NGPU}× $gpu, $CPUS CPUs, ${free} GB free, upload from the Pro ${speed:-?} MB/s"
+  python3 -c "import sys; sys.exit(0 if float('${speed:-0}') >= 8 else 1)" || reject "upload from the Pro ${speed:-?} MB/s"
+  $SSH $H "which rsync > /dev/null || { apt-get update -qq && apt-get install -y -qq rsync > /dev/null; }; pip install -q timm==1.0.30 scipy pillow jsonschema 2>&1 | tail -1; python -c 'import torch; print(torch.__version__, torch.cuda.get_device_name(0))'" | tee -a $HB
   $SSH $H "mkdir -p $R/training/runs/$FROM $R/training/runs/$NAME $R/training/data/real-finder $R/eval/gold"
   rsync -a --exclude __pycache__ --exclude '*.sh' $REPO/keyboard-from-photo/training/reader $REPO/keyboard-from-photo/training/keys $H:$R/training/
   rsync -a $REPO/keyboard-from-photo/catalog $REPO/keyboard-from-photo/description $H:$R/
@@ -138,7 +148,7 @@ if [ $MODE = trial ]; then
     resumed=$($SSH $H "grep -m1 '^resumed at step' /root/kb/$NAME.log | awk '{print \$4}'")
     if [ -n "$last" ] && [ "$resumed" = "$START" ] && [ $((last - START)) -ge $TRIAL_STEPS ]; then break; fi
     log "trial with $NCCL did not train: $($SSH $H "grep -v '^\s*$' /root/kb/$NAME.log | tail -2 | cut -c1-200" | tr '\n' ' ')"
-    $SSH $H "pkill -f torchrun; pkill -f 'train-reade[r].py'; sleep 10"; last=""
+    $SSH $H "pkill -f 'torchru[n]'; pkill -f 'train-reade[r].py'; sleep 10"; last=""
   done
   [ -n "$last" ] || { back studio; reject "no steps on $NGPU GPUs"; }
   pace=$(python3 -c "print(round(($t_last - $t_first) / max(1, $last - $first), 3))")
@@ -168,15 +178,16 @@ if [ "$state" = idle ]; then
   log "started $NAME on $H: $NGPU GPUs, all $(echo $KEYS | wc -w | tr -d ' ') key sets, checkpoint every 500 steps"
 fi
 LOCAL=$REPO/keyboard-from-photo/training/runs/$NAME
-last=""; still=0
+last=""; still=0; n=0
 while true; do
-  sleep 600
+  sleep 600; n=$((n + 1))
   if ! $SSH $H true 2>/dev/null; then
     log "$H does not answer; waiting"
     for t in 1 2 3 4 5 6; do sleep 150; $SSH $H true 2>/dev/null && break; done
     $SSH $H true 2>/dev/null || { log "ALERT: $H lost; the last checkpoint is on the SSD (runs-keyboard/$NAME)"; exit 5; }
   fi
-  back
+  if [ $((n % 3)) = 0 ]; then back studio; else back; fi
+  home
   now=$($SSH $H "grep -E '^step [0-9]+ ' /root/kb/$NAME.log | tail -1 | cut -d' ' -f1-4; nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader | tr '\n' ' '" 2>/dev/null | tr '\n' ' ')
   c=$(credit)
   log "$NAME: $now| credit \$$c"

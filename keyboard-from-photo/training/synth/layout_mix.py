@@ -18,12 +18,19 @@ WEIGHTS = {"60": 13, "65": 13, "75": 9, "tkl": 13, "100": 13, "split": 15, "orth
 # From ODD_FROM (the path-traced set on the 5070; the owner on 2026-11-06: more of the unusual shapes) ODD_SHARE of
 # the unnamed boards are drawn from the odd kinds by ODD_WEIGHTS (bowl: the Kinesis Advantage and the dactyls; pad:
 # numpads and macropads), and describe.py draws the named boards on ODD_NAMED_SHARE (not KB_NAMED_SHARE's 0.7), so more
-# boards are unnamed. Its own stream: every board before ODD_FROM draws as it did.
+# boards are unnamed. Its own stream: every board before ODD_FROM draws as it did. The same lean on the Pro's sets
+# keys-o1..o10 (seeds 770000-799999, never drawn before them): ODD_RANGES.
 ODD_FROM = 917000
+ODD_RANGES = ((770000, 800000), (ODD_FROM, 1000000))
 ODD_SHARE = 0.8
 ODD_NAMED_SHARE = 0.5
 ODD_WEIGHTS = {"split": 25, "bowl": 10, "alice": 15, "pad": 10, "40": 15, "ortho": 15, "apple": 10}
 BOWL = r"advantage|dactyl|glove80"
+
+
+def odd(seed):
+    """Whether this seed's board leans to the odd shapes (ODD_RANGES)."""
+    return any(a <= seed < b for a, b in ODD_RANGES)
 
 
 def kinds(standard_refs, wkl_full, split, apple, size_of):
@@ -64,7 +71,7 @@ def mixed_ref(seed, ref, pools, odd_pools=None):
     (odd_kinds()), the kind drawn by ODD_WEIGHTS."""
     if seed < FIRST_SEED:
         return ref
-    if odd_pools and seed >= ODD_FROM:
+    if odd_pools and odd(seed):
         orand = random.Random(f"odd mix {seed}")
         if orand.random() < ODD_SHARE:
             names = [k for k in ODD_WEIGHTS if odd_pools.get(k)]
