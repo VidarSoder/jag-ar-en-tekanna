@@ -68,6 +68,7 @@ them, and 3 more than the next, the caps decide.
 | `bench-readers.py` | which independent reader: every key of the public 3D references cut at its own shape and read by vision-language models (Florence-2, Qwen2.5-VL, Qwen3-VL), scored like training/keys/score-references.py |
 | `catch-rate.py` | does the ladder catch changed caps? Fake sets C, D and F (every changed cap labelled) through the ladder |
 | `claude-reads.py` | the top rung: items (key, row and board views), the sheets, the readers' prompt, the rule (`settle`: labels.jsonl with key-reader fields, third.txt, new-legends.jsonl), and the score against the references |
+| `photo-review.py` | reviews by eye (below): every training photo looked at by Claude in a Claude Code session, researched, and given board labels with evidence; `pull`, `next N` (sheets), `show`, `zoom`, `sample`, `add` (validates and appends), `stats`, `mirror` |
 
 The driver is `../pseudo-labels.py` (judge, then sets); step 1 comes from `../read-step1.py`.
 `eval/end-to-end/score.py --step1 <file> --reader consensus` scores the readings these rules run the chain
@@ -153,3 +154,42 @@ in `/Volumes/SSD/seetangent/real-photos/pseudo-t1+r6+a1+k3/labels-settled.jsonl`
 The open legends wait for a later round: k4 trained on the settled keys, or Claude (the owner decides;
 about 35,000 hard keys at 1,000-1,500 tokens each). The real set has since grown to 2,269 photos: step 1
 and the judge have not run on the new ones.
+
+## Reviews by eye (`photo-review.py`, from 2026-11-06)
+
+The owner's ask (2026-11-06): every real training photo looked at, researched and labelled clean. The bar is
+**zero wrong confirmed values**: a value the photo does not show, and no reliable product source states, is
+uncertain, never guessed. Claude (in a Claude Code session, its usage recorded by the hooks) looks at each
+photo's sheet itself; no photo leaves the machines (web research is text only).
+
+Data (git-ignored, private): `training/data/real-review/` holds a copy of real/train and the witnesses
+(`pull`), the full-size originals of the photos under review, the sheets (`sheets/<id>/`: overview.jpg with the
+mask and the t1/r6 corners drawn, crop-*.jpg at full size, neighbours.jpg with the nearest training and gold
+photos, summary.txt with every witness, the source and its catalogue row), and `reviews.jsonl`, mirrored to the
+SSD at `real-photos/claude-review/`. `progress.log` there has one line per batch; a file `PAUSE` there stops the
+work after the record in hand.
+
+`reviews.jsonl`: one line per review, never rewritten. A correction is a new line for the same id (its
+`supersedes` names the earlier line's `at`); the latest line counts. A line:
+
+| key | what |
+|---|---|
+| `id`, `format`, `at`, `reviewer`, `supersedes` | the photo (train/scenes.jsonl), the record format (1), when, who, which earlier line it replaces |
+| `usable` | `verdict` keep or drop, `why` (render, keycaps alone, duplicate, like a gold photo ...), `quality` {blur, crop, occlusion, boards, notes} |
+| `mask` | `verdict` good, small-error or bad, `what` is wrong |
+| `board` | `identified` confirmed, uncertain or unknown; `make`, `model`, `evidence` (URLs and what the photo shows) |
+| `fields` | every vocab name (ref, language, standard, size, profile, build, exposure, split, model): {value (a vocab class or null), status confirmed/uncertain/rejected, sources, why}; a board or name the vocab lacks goes in `text`, status uncertain, and in `vocabMissing` |
+| `colours`, `accent` | the five colours (the plastic's own colour by eye, `sample` for the photo's pixels) and whether there are accent caps; accentCap confirmed null on a board with none |
+| `corners` | a verdict on the t1 and r6 corner readings (fits, small-error, off, no-reading), overall and per reader; never coordinates |
+| `caps` | `kinds` (stock, custom-set, artisan, blank, other-language, stickers, worn, missing-caps, mixed, novelty) and notes; keys are a later pass |
+| `disagreements` | every field where a witness (t1, r6, the settled label, the scene's trained label, the catalogue) says otherwise: theirs, ours, why |
+
+`add` refuses a record that breaks the rules: a confirmed value not in vocab.json, a confirmed value whose
+sources are neither the photo nor a URL, a confirmed size or standard that contradicts a confirmed ref's form, a
+dropped photo that confirms anything, coordinates in `corners`, or a trained (scene or settled) label it differs
+from without a `disagreements` entry.
+
+The conventions the reviews follow (gold's, `eval/gold/README.md`, and vocab.py's): ref is the vocab layout the
+board is key for key (a near layout is uncertain, with the board in `text`); standard none and size other for
+split, ergonomic, ortholinear and odd vintage layouts; build mx-plate-pcb for discrete mechanical switches; a
+render (vendor hero shots, keycap-set renders, shop graphics) is dropped, and so is a picture not certainly a photo.
