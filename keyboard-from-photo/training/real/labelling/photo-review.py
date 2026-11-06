@@ -711,7 +711,10 @@ def main():
     elif a.cmd == "stats":
         stats(desk)
     elif a.cmd == "mirror":
-        subprocess.run(["ssh", "-o", "BatchMode=yes", a.remote.split(":")[0], f"mkdir -p '{a.remote.split(':', 1)[1]}/real-photos/claude-review'"], check=True)
+        if ":" in a.remote:                                 # the SSD on another Mac
+            subprocess.run(["ssh", "-o", "BatchMode=yes", a.remote.split(":")[0], f"mkdir -p '{a.remote.split(':', 1)[1]}/real-photos/claude-review'"], check=True)
+        else:                                               # run where the SSD is (the MacBook Pro): --remote /Volumes/SSD/seetangent
+            Path(a.remote, "real-photos", "claude-review").mkdir(parents=True, exist_ok=True)
         rsync([str(root / "reviews.jsonl")], f"{a.remote}/real-photos/claude-review/")
         print("mirrored to", f"{a.remote}/real-photos/claude-review/reviews.jsonl")
 

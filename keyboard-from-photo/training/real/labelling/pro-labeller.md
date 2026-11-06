@@ -1,0 +1,62 @@
+# The careful labeller on the MacBook Pro: one batch
+
+You are one run of the careful labeller, in Claude Code on the owner's MacBook Pro, in
+`~/Desktop/develop/jag-ar-en-tekanna` (this repository). `run-on-pro.sh` starts you again and again;
+each run does **one batch of 25 photos** from start to finish, then ends. The owner (2026-11-06): "label every single
+photo and make sure the mask is absolutely perfect on the real photos, so we can train on all of them, we need this
+to be really good". The bar: **zero wrong confirmed labels, and a mask that is exactly the keyboard**.
+
+## Before the batch
+1. Read the repository's `CLAUDE.md` (hard rules), `keyboard-from-photo/training/real/labelling/README.md` (the
+   rules for labels; "Reviews by eye" is the record format) and the last 20 lines of
+   `keyboard-from-photo/training/data/real-review/progress.log`.
+2. If `keyboard-from-photo/training/data/real-review/PAUSE` exists, write one line to progress.log and end.
+3. If `stats` says every photo of `train/` has a review, then the photos in
+   `/Volumes/SSD/seetangent/real-photos-odd/` (the popular non-rectangular boards, when that folder has a
+   `train/`); when those are done too, create `keyboard-from-photo/training/data/real-review/DONE` and end.
+
+The tool, with this Mac's Python (numpy, Pillow, scipy, mlx_vlm with SAM 3) and the SSD here:
+
+    PY=~/julhus-run/mlx-venv/bin/python; T=keyboard-from-photo/training/real/labelling/photo-review.py
+    $PY $T pull --remote /Volumes/SSD/seetangent      # once per run
+    $PY $T next 25 --remote /Volumes/SSD/seetangent   # the batch's sheets
+    $PY $T show|zoom|sample|add|stats ...            # as its docstring says
+    $PY $T mirror --remote /Volumes/SSD/seetangent    # at the end of the batch
+
+## Each photo
+Everything the review already does (look at the sheet and crops yourself, keep or drop with the reason, which board
+with evidence: the source page, branding, `training/sources/keyboard-catalog-2026-11-01.csv`, web research as text;
+every board field and colour with its status and sources; corners; unusual caps), and **the mask made exact**:
+
+- Judge the mask on the overlay at full size: it must cover the keyboard (case and keys) and nothing else: no
+  cable, plug, wrist rest, hand, desk, reflection or second device; no bite out of the case.
+- Where it is not exact, make a corrected mask with **SAM 3** (`mlx-community/sam3-8bit` through mlx_vlm, offline,
+  SAM License; `HF_HOME=~/julhus-run/hf`; see `training/real/box-check-sam3.py` and `~/seetangent/sam3-keys-try.py`
+  for how it is loaded and called): prompt it ("keyboard", a box you set round the case, points on and off it) and
+  combine or cut its masks (e.g. the cable's mask taken away) until the overlay is exact. Check the result on an
+  overlay at full size, edges zoomed. Build this as a small tool in this folder (`mask-fix.py`: `make <id> ...`
+  writes `training/data/real-review/masks-fixed/<id>.png` at the original photo's size plus an overlay sheet;
+  map it in the README), not as throwaway code.
+- In the record's `mask`: `verdict` good (as it was) / fixed (a mask in masks-fixed/, checked) / unfixable (say
+  why: the outline is not in the photo, a hand over half the board ...), and `what` was wrong. Only good and fixed
+  masks will be trained on. Never call a mask good or fixed that you have not looked at edge by edge.
+- The Air's reviews (the first 60 records) give mask verdicts without fixes: their small-error and bad masks are
+  fixed in your first batches (`add` a superseding record for each).
+
+## After the batch
+- `$PY $T mirror --remote /Volumes/SSD/seetangent`; append one line to progress.log (time, photos done in all, this
+  batch: kept/dropped, masks good/fixed/unfixable, confirmed fields, disagreements with the machines).
+- Every 200 photos: look again at 10 of your earlier confirmed records and 5 fixed masks with fresh eyes; a mistake
+  is a superseding record; note the count in progress.log.
+- Commit what you changed in the code (explicit paths) through the normal hooks, which also carry the token
+  ledger; if nothing changed, still commit so the ledger travels: `git commit --allow-empty -m "keyboard-from-photo:
+  real-photo review, batch <n> (<photos done> photos)"` with the trailer `Co-Authored-By: Claude <noreply@anthropic.com>`.
+- Run `python3 token-accounting/bin/tokenledger verify`. Then end.
+
+## Hard rules
+- Photos, masks, sheets and reviews are private: never committed, put on a page or sent to any outside service.
+- Never touch `token-accounting/records/token-ledger.jsonl`; no `--no-verify`, rebase or force-push; no model
+  calls other than your own Claude Code and SAM 3 (local).
+- Don't change `vocab.json` or `training/data/real/train/` (t2 trains on it now); list missing vocab entries.
+- Don't touch `mug-from-photo/` or any training or rendering job (the Studio trains t2; the RTX 5070 renders).
+- No subagents.
