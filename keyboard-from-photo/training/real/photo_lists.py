@@ -11,6 +11,8 @@
   covers under 4 % of it is left out (check-real.py's share check drops those anyway).
 - shop-photos-2026-11-02.csv: the shops' own product pictures of catalogue models (retail.py, written by Codex),
   already saved on the SSD; private, as the catalogue's.
+- odd-shape-photos-2026-11-06.csv (when there): photos of the popular boards that are not a rectangle (split,
+  bowls, Alice, curved), found by fetch-odd-shapes.py; shop pictures kept private.
 - catalogue-photo-finds-2026-11-02.csv: more pictures of catalogue models found on Wikimedia Commons and product
   pages (the catalogue photo search, written by Codex); private unless openly licensed.
 A shop or catalogue-find id carries its catalogue model ("shop:COM-00029-1", "catfind:COM-01660:wc:147610174"),
@@ -71,4 +73,10 @@ def rows(keys_of=None):
         add({"id": f"catfind:{r['catalog_id']}:{r['id']}", "source": r["source"], "image_url": r["image_url"],
              "landing_page_url": r["landing_page_url"], "licence": r["licence"] or "none: private training only",
              "author": r["author"]})
+    if (SOURCES / "odd-shape-photos-2026-11-06.csv").exists():   # fetch-odd-shapes.py: the boards that are not a rectangle
+        for r in _read("odd-shape-photos-2026-11-06.csv"):
+            shop = r["source"].startswith("shop:")
+            add({"id": r["id"], "source": r["source"], "image_url": r["image_url"], "landing_page_url": r["page_url"],
+                 "licence": r["licence"] if not shop else "none: private training only", "author": r["author"]},
+                by_page=not shop)                                       # a shop's product page holds many pictures
     return out

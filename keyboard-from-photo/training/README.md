@@ -284,6 +284,10 @@ training/
 │   ├── find-dataset-photos.py  keyboard photos in public datasets (COCO, LVIS, Open Images, Openverse) with their
 │   │                  keyboard boxes, written by Codex: the list sources/keyboard-photos-datasets-2026-11-02.csv
 │   ├── fetch-real.py  downloads them politely onto the SSD (data/real), leaving out gold photos; retries failures
+│   ├── fetch-odd-shapes.py  photos of the popular boards that are not a rectangle (sources/odd-shape-boards-*.csv:
+│   │                  split, bowls, Alice, curved) from Shopify shops, Commons and Openverse, on the Pro's SSD
+│   │                  (odd-shape-photo-search/); judged in their own folder (KB_REAL=real-photos-odd for judge-kind.py
+│   │                  and check-real.py), so real/train is not rewritten
 │   ├── fetch-reference.py  the catalogue's 14,279 pictures onto the SSD (data/reference), fetched once: shop
 │   │                  and forum pictures, trained on but kept private (the owner, 2026-11-01): never committed,
 │   │                  shown on a page or used as test photos; fetch-real.py copies them into data/real from here
@@ -356,6 +360,8 @@ training/
 │   ├── shop-photos-2026-11-02.csv  the shops' product pictures of catalogue models (retail.py), saved on the SSD;
 │   │                  private like the catalogue's (only the links are here)
 │   ├── catalogue-photo-finds-2026-11-02.csv  more pictures of catalogue models (Commons, product pages); links only
+│   ├── odd-shape-boards-2026-11-06.csv  the 35 popular non-rectangular boards fetch-odd-shapes.py searches for: kind,
+│   │                  a shop-title pattern and search words
 │   ├── backgrounds.json, scenery.json  the background photos, table surfaces and room panoramas behind the synthetic
 │   │                  boards (copied from mug-from-photo's sets, each with its source, licence and credit)
 │   ├── models3d.json  every downloaded 3D model and material: source, page, credit, licence, what it is

@@ -21,6 +21,7 @@ A rerun carries on where it stopped.
 """
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -29,7 +30,7 @@ import torch
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-REAL = HERE.parents[1] / "training" / "data" / "real"
+REAL = Path(os.environ["KB_REAL"]) if os.environ.get("KB_REAL") else HERE.parents[1] / "training" / "data" / "real"   # KB_REAL: another folder of photos (real-photos-odd)
 MODEL = "google/siglip-so400m-patch14-384"
 KINDS = {                                                    # kind -> description; the first three are keyboards
     "keyboard": "a photo of a computer keyboard",

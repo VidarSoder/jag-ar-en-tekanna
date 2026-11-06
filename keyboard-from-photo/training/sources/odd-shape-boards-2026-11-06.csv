@@ -1,0 +1,37 @@
+board,kind,title_regex,queries
+ZSA Moonlander,split,moonlander,ZSA Moonlander;Moonlander keyboard
+ZSA Voyager,split,\bvoyager\b,ZSA Voyager keyboard
+ErgoDox,split,ergodox,ErgoDox;ErgoDox EZ keyboard
+Corne,split,\bcorne\b|crkbd|helidox,Corne keyboard;crkbd keyboard
+Sofle,split,sofle,Sofle keyboard
+Lily58,split,lily ?58,Lily58 keyboard
+Kyria,split,kyria,Kyria keyboard
+Iris,split,\biris\b,Iris keyboard keebio
+Sweep and Ferris,split,ferris|\bsweep\b,Ferris Sweep keyboard
+Redox,split,\bredox\b,Redox keyboard
+Quefrency,split,quefrency,Quefrency keyboard
+Aurora (splitkb),split,\baurora\b,splitkb Aurora keyboard
+Kinesis Freestyle,split,freestyle,Kinesis Freestyle keyboard
+Dygma Raise,split,dygma.*raise|\braise ?2\b,Dygma Raise keyboard
+Dygma Defy,split,\bdefy\b,Dygma Defy keyboard
+Keyboardio Model 100,split,model ?100|model ?01|keyboardio,Keyboardio Model 100;Keyboardio Model 01
+Ultimate Hacking Keyboard,split,ultimate hacking|\buhk\b,Ultimate Hacking Keyboard
+Keychron Q11,split,keychron.*\bq11\b|\bq11\b,Keychron Q11
+Mistel Barocco,split,barocco,Mistel Barocco keyboard
+Goldtouch and Cloud Nine,split,goldtouch|cloud ?nine|c989,Goldtouch keyboard;Cloud Nine ergonomic keyboard
+Charybdis,split,charybdis,Charybdis keyboard
+Totem,split,\btotem\b,Totem split keyboard
+Piantor,split,piantor,Piantor keyboard
+Silakka54,split,silakka,Silakka54 keyboard
+Split keyboards (any),split,\bsplit\b,split keyboard;split mechanical keyboard;split ergonomic keyboard
+Kinesis Advantage,bowl,advantage|kinesis 360|kb ?360|kb ?600|kb ?500,Kinesis Advantage;Kinesis Advantage2;Kinesis Advantage 360;Kinesis contoured keyboard
+Glove80,bowl,glove ?80,Glove80 keyboard
+Dactyl Manuform,bowl,dactyl,Dactyl Manuform keyboard;Dactyl keyboard
+Maltron,bowl,maltron,Maltron keyboard
+Keychron Q8 and V8,alice,keychron.*\b(q8|v8)\b|\b(q8|v8) (max|pro)\b,Keychron Q8;Keychron V8
+Keychron Q10 and V10,alice,keychron.*\b(q10|v10)\b,Keychron Q10;Keychron V10
+TGR Alice and Alice clones,alice,\balice\b|arisu|bakeneko alice,TGR Alice keyboard;Alice layout keyboard;Arisu keyboard
+Microsoft Sculpt,curved,sculpt,Microsoft Sculpt Ergonomic Keyboard
+Microsoft Natural and Ergonomic,curved,natural ergonomic|natural keyboard|microsoft ergonomic,Microsoft Natural Ergonomic Keyboard 4000;Microsoft Natural Keyboard;Microsoft Ergonomic Keyboard
+Logitech ERGO K860 and Wave Keys,curved,k860|wave keys|ergo k|\bk350\b,Logitech ERGO K860;Logitech Wave Keys;Logitech K350
+X-Bows,curved,x-?bows,X-Bows keyboard

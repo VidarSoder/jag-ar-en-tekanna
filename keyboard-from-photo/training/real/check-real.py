@@ -35,6 +35,7 @@ no names).
 """
 
 import json
+import os
 import sys
 import argparse
 from pathlib import Path
@@ -51,7 +52,7 @@ sys.path.insert(0, str(PART / "training" / "reader"))
 from model import load_run  # noqa: E402
 import photo_lists  # noqa: E402  (this folder)
 
-REAL = PART / "training" / "data" / "real"
+REAL = Path(os.environ["KB_REAL"]) if os.environ.get("KB_REAL") else PART / "training" / "data" / "real"   # KB_REAL: another folder of photos (real-photos-odd)
 GOLD = PART / "eval" / "gold"
 SIDE = 512
 RANGES = {"share": (0.04, 0.92), "largest": (0.9, 1.01), "solidity": (0.8, 1.01), "edges": (0.0, 0.03), "unsure": (0.0, 0.06),
