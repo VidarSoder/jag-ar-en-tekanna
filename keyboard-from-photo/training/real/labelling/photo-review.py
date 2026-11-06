@@ -73,6 +73,8 @@ GOLD_BITS = 6                                                # pseudo-labels.py'
 NEAR_BITS = (8, 30)                                          # a training photo this close (of 64 bits, or of 256) is flagged as a possible duplicate
 TILE_W, TILE_H, OVERVIEW_W = 1100, 760, 1100
 HEX = re.compile(r"^#[0-9a-f]{6}$")
+LAYOUTS = PART / "description" / "layouts" / "catalog-layouts.json"
+VENDOR_GROUPS = ("shop-", "prisjakt", "catalog", "catfind")  # sources where vendor renders are common
 
 
 def jsonl(path):
@@ -407,6 +409,52 @@ def summary(desk, photo_id, photo):
     return lines
 
 
+def render_hint(desk, photo_id, photo):
+    """A hint, never a verdict: how flat and noiseless the background is (outside the mask, at 512 px). Shop renders
+    sit on one flat colour with no sensor noise; photos have grain, shadows and a room. The eye decides."""
+    small = photo.copy()
+    small.thumbnail((512, 512))
+    a = np.asarray(small.convert("L"), dtype=np.float32)
+    m = np.asarray(desk.mask_on(photo_id, small.size), dtype=np.float32) > 64
+    out = ~m
+    if out.sum() < 500:
+        return "  render hint: too little background to judge"
+    flat = float((np.abs(a[out] - np.median(a[out])) <= 6).mean())
+    lap = np.abs(4 * a[1:-1, 1:-1] - a[:-2, 1:-1] - a[2:, 1:-1] - a[1:-1, :-2] - a[1:-1, 2:])
+    calm = out[1:-1, 1:-1] & (lap < 12)                     # flat-ish background pixels only: grain, not edges
+    noise = float(np.median(lap[calm])) if calm.any() else 0.0
+    vendor = group_of(photo_id).startswith(VENDOR_GROUPS)
+    look = ("FLAT BACKDROP, NO GRAIN (a render or a cut-out)" if flat > 0.8 and noise < 0.5 else
+            "NO GRAIN (a render?)" if noise < 0.5 else "photo-like" if noise >= 1.5 else "unclear")
+    return (f"  render hint: {look} (background flat share {flat:.2f}, grain {noise:.2f}"
+            f"{', vendor source' if vendor else ''}); look before deciding")
+
+
+def catalogue_layouts(desk, photo_id):
+    """The QMK key arrays (description/layouts/catalog-layouts.json) of the source's catalogue board, row by row."""
+    m = re.match(r"(?:catalog|shop|catfind):([A-Z]{3}-\d+)", (desk.fetched.get(photo_id) or {}).get("id", ""))
+    if not m or not LAYOUTS.exists():
+        return []
+    if not hasattr(desk, "_layouts"):
+        desk._layouts = defaultdict(list)
+        for name, lay in json.loads(LAYOUTS.read_text())["layouts"].items():
+            for b in lay.get("boards", []):
+                desk._layouts[b["id"]].append((name, lay))
+    lines = []
+    for name, lay in desk._layouts.get(m.group(1), [])[:3]:
+        f = lay.get("form", {})
+        lines.append(f"  layout {name}: {f.get('keys')} keys, {f.get('standard')} {f.get('size')} {f.get('split')} "
+                     f"{f.get('arrangement')}, generic {f.get('generic')}")
+        rows = defaultdict(list)
+        for k in lay.get("keys", []):
+            rows[round(k["y"] * 2) / 2].append(k)
+        for y in sorted(rows):
+            ks = sorted(rows[y], key=lambda k: k["x"])
+            lines.append(f"    y{y:g}: " + " ".join((k.get("iso") or k.get("id") or "?") + (f"/{k['w']:g}" if k.get("w", 1) != 1 else "")
+                                                     for k in ks))
+    return lines
+
+
 def make_sheet(desk, photo_id):
     out = desk.root / "sheets" / photo_id
     out.mkdir(parents=True, exist_ok=True)
@@ -415,6 +463,12 @@ def make_sheet(desk, photo_id):
     tiles = crops(desk, photo_id, photo, out)
     near, gold_like = neighbours(desk, photo_id, photo, out)
     lines = summary(desk, photo_id, photo)
+    lines.append("## render or photo")
+    lines.append(render_hint(desk, photo_id, photo))
+    lay = catalogue_layouts(desk, photo_id)
+    if lay:
+        lines.append("## the catalogue board's QMK layouts (key/width in u)")
+        lines += lay
     lines.append("## duplicates and gold")
     lines += ["  " + x for x in near]
     if gold_like:

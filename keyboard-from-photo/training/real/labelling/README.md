@@ -68,7 +68,7 @@ them, and 3 more than the next, the caps decide.
 | `bench-readers.py` | which independent reader: every key of the public 3D references cut at its own shape and read by vision-language models (Florence-2, Qwen2.5-VL, Qwen3-VL), scored like training/keys/score-references.py |
 | `catch-rate.py` | does the ladder catch changed caps? Fake sets C, D and F (every changed cap labelled) through the ladder |
 | `claude-reads.py` | the top rung: items (key, row and board views), the sheets, the readers' prompt, the rule (`settle`: labels.jsonl with key-reader fields, third.txt, new-legends.jsonl), and the score against the references |
-| `photo-review.py` | reviews by eye (below): every training photo looked at by Claude in a Claude Code session, researched, and given board labels with evidence; `pull`, `next N` (sheets), `show`, `zoom`, `sample`, `add` (validates and appends), `stats`, `mirror` |
+| `photo-review.py` | reviews by eye (below): every training photo looked at by Claude in a Claude Code session, researched, and given board labels with evidence; `pull`, `next N` (sheets), `show`, `zoom`, `sample`, `add` (validates and appends), `stats`, `mirror`; each sheet has a render hint (flat backdrop, no sensor grain: a hint, the eye decides) and the source catalogue board's QMK key rows |
 
 The driver is `../pseudo-labels.py` (judge, then sets); step 1 comes from `../read-step1.py`.
 `eval/end-to-end/score.py --step1 <file> --reader consensus` scores the readings these rules run the chain
