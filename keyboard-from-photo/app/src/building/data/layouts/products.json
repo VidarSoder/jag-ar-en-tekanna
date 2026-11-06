@@ -113035,6 +113035,1162 @@
    ],
    "confidence": "high: switch centres detected on an orthographic maker render, +-0.02 u.",
    "notes": "Key centres measured from switch stem centroids on Wooting's orthographic ISO render https://wooting-website.ams3.cdn.digitaloceanspaces.com/products/keyboards/W2HE/w2he-prebuilt-ISO.webp (automatic blob detection of the stems; scale 92.58 px/u from the 13 number-row switches ` to =, rows are exactly 1.00 u apart). Positions agree with QMK fullsize_iso to within 0.01-0.02 u except: the F row sits 1.32 u above the number row (standard 1.25), so every row below it is 0.07 u lower; the nav cluster is 0.05 u and the numpad 0.07 u further right (gaps 0.30 and 0.27 u); F12 centre measured at 14.54 (+0.04, within error, kept standard). The four extra keys A1, A2, A3 and Mode are 1 u keys on the F-row line, one above each numpad column (centres 19.07-22.07 u, the numpad columns' centres). Origin = top-left of Esc. Labels follow the caps on the ANSI render: the nav top row prints Prt Sc, Pause, Scr Lk (Pause in the middle); the right bottom row is Alt, Menu, Fn, Ctrl; the left Win key prints a Wooting logo (label Win). ISO confirmed on the ISO render (ISO Enter stem at x 14.40 u, 1.47 u below the number-row centres = centre of the 1.25 x 2 part; 1.25 u left Shift plus extra key). Labels are UK ISO legends; Wooting sells ISO boards with legends for several languages including Nordic. Count: 109 keys (Wooting: 108-key ANSI full size, +1 for ISO). No knobs or extra buttons."
+  },
+  "catalog:hp-960-ergonomic": {
+   "name": "HP 960 Ergonomic Wireless Keyboard (7E755AA#ABA, US English), keyboard body without the separate numpad",
+   "pitchMm": 19.05,
+   "keys": [
+    {
+     "x": 0,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "modifier",
+     "legend": {
+      "main": "Esc"
+     }
+    },
+    {
+     "x": 1,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "function",
+     "legend": {
+      "main": "F1"
+     }
+    },
+    {
+     "x": 2,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "function",
+     "legend": {
+      "main": "F2"
+     }
+    },
+    {
+     "x": 3,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "function",
+     "legend": {
+      "main": "F3"
+     }
+    },
+    {
+     "x": 4,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "function",
+     "legend": {
+      "main": "F4"
+     }
+    },
+    {
+     "x": 5,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "function",
+     "legend": {
+      "main": "F5"
+     }
+    },
+    {
+     "x": 6,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "function",
+     "legend": {
+      "main": "F6"
+     }
+    },
+    {
+     "x": 0,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "`",
+      "shift": "~"
+     }
+    },
+    {
+     "x": 1,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "1",
+      "shift": "!"
+     }
+    },
+    {
+     "x": 2,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "2",
+      "shift": "@"
+     }
+    },
+    {
+     "x": 3,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "3",
+      "shift": "#"
+     }
+    },
+    {
+     "x": 4,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "4",
+      "shift": "$"
+     }
+    },
+    {
+     "x": 5,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "5",
+      "shift": "%"
+     }
+    },
+    {
+     "x": 6,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "6",
+      "shift": "^"
+     }
+    },
+    {
+     "x": 0,
+     "y": 1.85,
+     "w": 1.5,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "modifier",
+     "legend": {
+      "main": "Tab"
+     }
+    },
+    {
+     "x": 1.5,
+     "y": 1.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "Q"
+     }
+    },
+    {
+     "x": 2.5,
+     "y": 1.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "W"
+     }
+    },
+    {
+     "x": 3.5,
+     "y": 1.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "E"
+     }
+    },
+    {
+     "x": 4.5,
+     "y": 1.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "R"
+     }
+    },
+    {
+     "x": 5.5,
+     "y": 1.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "T"
+     }
+    },
+    {
+     "x": 0,
+     "y": 2.85,
+     "w": 1.75,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "modifier",
+     "legend": {
+      "main": "Caps Lock"
+     }
+    },
+    {
+     "x": 1.75,
+     "y": 2.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "A"
+     }
+    },
+    {
+     "x": 2.75,
+     "y": 2.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "S"
+     }
+    },
+    {
+     "x": 3.75,
+     "y": 2.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "D"
+     }
+    },
+    {
+     "x": 4.75,
+     "y": 2.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "F"
+     }
+    },
+    {
+     "x": 5.75,
+     "y": 2.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "G"
+     }
+    },
+    {
+     "x": 0,
+     "y": 3.85,
+     "w": 2.25,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "modifier",
+     "legend": {
+      "main": "Shift"
+     }
+    },
+    {
+     "x": 2.25,
+     "y": 3.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "Z"
+     }
+    },
+    {
+     "x": 3.25,
+     "y": 3.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "X"
+     }
+    },
+    {
+     "x": 4.25,
+     "y": 3.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "C"
+     }
+    },
+    {
+     "x": 5.25,
+     "y": 3.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "V"
+     }
+    },
+    {
+     "x": 6.25,
+     "y": 3.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "B"
+     }
+    },
+    {
+     "x": 0,
+     "y": 4.85,
+     "w": 1.25,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "modifier",
+     "legend": {
+      "main": "Ctrl"
+     }
+    },
+    {
+     "x": 1.25,
+     "y": 4.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "modifier",
+     "legend": {
+      "main": "Fn"
+     }
+    },
+    {
+     "x": 2.25,
+     "y": 4.85,
+     "w": 1,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "modifier",
+     "legend": {
+      "main": "Win"
+     }
+    },
+    {
+     "x": 3.25,
+     "y": 4.85,
+     "w": 1.25,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "modifier",
+     "legend": {
+      "main": "Alt"
+     }
+    },
+    {
+     "x": 4.5,
+     "y": 4.85,
+     "w": 2.5,
+     "h": 1,
+     "r": 7.0,
+     "rx": 7.25,
+     "ry": 5.85,
+     "role": "space"
+    },
+    {
+     "x": 8.8,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "function",
+     "legend": {
+      "main": "F7"
+     }
+    },
+    {
+     "x": 9.8,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "function",
+     "legend": {
+      "main": "F8"
+     }
+    },
+    {
+     "x": 10.8,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "function",
+     "legend": {
+      "main": "F9"
+     }
+    },
+    {
+     "x": 11.8,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "function",
+     "legend": {
+      "main": "F10"
+     }
+    },
+    {
+     "x": 12.8,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "function",
+     "legend": {
+      "main": "F11"
+     }
+    },
+    {
+     "x": 13.8,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "function",
+     "legend": {
+      "main": "F12"
+     }
+    },
+    {
+     "x": 8.8,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "7",
+      "shift": "&"
+     }
+    },
+    {
+     "x": 9.8,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "8",
+      "shift": "*"
+     }
+    },
+    {
+     "x": 10.8,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "9",
+      "shift": "("
+     }
+    },
+    {
+     "x": 11.8,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "0",
+      "shift": ")"
+     }
+    },
+    {
+     "x": 12.8,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "-",
+      "shift": "_"
+     }
+    },
+    {
+     "x": 13.8,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "=",
+      "shift": "+"
+     }
+    },
+    {
+     "x": 14.8,
+     "y": 0.85,
+     "w": 2,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "modifier",
+     "legend": {
+      "main": "Backspace"
+     }
+    },
+    {
+     "x": 8.3,
+     "y": 1.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "Y"
+     }
+    },
+    {
+     "x": 9.3,
+     "y": 1.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "U"
+     }
+    },
+    {
+     "x": 10.3,
+     "y": 1.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "I"
+     }
+    },
+    {
+     "x": 11.3,
+     "y": 1.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "O"
+     }
+    },
+    {
+     "x": 12.3,
+     "y": 1.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "P"
+     }
+    },
+    {
+     "x": 13.3,
+     "y": 1.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "[",
+      "shift": "{"
+     }
+    },
+    {
+     "x": 14.3,
+     "y": 1.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "]",
+      "shift": "}"
+     }
+    },
+    {
+     "x": 15.3,
+     "y": 1.85,
+     "w": 1.5,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "\\",
+      "shift": "|"
+     }
+    },
+    {
+     "x": 8.55,
+     "y": 2.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "H"
+     }
+    },
+    {
+     "x": 9.55,
+     "y": 2.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "J"
+     }
+    },
+    {
+     "x": 10.55,
+     "y": 2.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "K"
+     }
+    },
+    {
+     "x": 11.55,
+     "y": 2.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "L"
+     }
+    },
+    {
+     "x": 12.55,
+     "y": 2.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": ";",
+      "shift": ":"
+     }
+    },
+    {
+     "x": 13.55,
+     "y": 2.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "'",
+      "shift": "\""
+     }
+    },
+    {
+     "x": 14.55,
+     "y": 2.85,
+     "w": 2.25,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "modifier",
+     "legend": {
+      "main": "Enter"
+     }
+    },
+    {
+     "x": 9.05,
+     "y": 3.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "N"
+     }
+    },
+    {
+     "x": 10.05,
+     "y": 3.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "M"
+     }
+    },
+    {
+     "x": 11.05,
+     "y": 3.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": ",",
+      "shift": "<"
+     }
+    },
+    {
+     "x": 12.05,
+     "y": 3.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": ".",
+      "shift": ">"
+     }
+    },
+    {
+     "x": 13.05,
+     "y": 3.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "alpha",
+     "legend": {
+      "main": "/",
+      "shift": "?"
+     }
+    },
+    {
+     "x": 14.05,
+     "y": 3.85,
+     "w": 2.75,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "modifier",
+     "legend": {
+      "main": "Shift"
+     }
+    },
+    {
+     "x": 9.05,
+     "y": 4.85,
+     "w": 2,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "space"
+    },
+    {
+     "x": 11.05,
+     "y": 4.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "modifier",
+     "legend": {
+      "main": "Alt"
+     }
+    },
+    {
+     "x": 12.05,
+     "y": 4.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "modifier",
+     "legend": {
+      "main": "Copilot"
+     }
+    },
+    {
+     "x": 13.05,
+     "y": 4.85,
+     "w": 1,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "modifier",
+     "legend": {
+      "main": "Menu"
+     }
+    },
+    {
+     "x": 14.05,
+     "y": 4.85,
+     "w": 1.75,
+     "h": 1,
+     "r": -7.0,
+     "rx": 8.3,
+     "ry": 5.85,
+     "role": "modifier",
+     "legend": {
+      "main": "Ctrl"
+     }
+    },
+    {
+     "x": 17.1,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "role": "function",
+     "legend": {
+      "main": "PrtSc"
+     }
+    },
+    {
+     "x": 18.1,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "role": "function"
+    },
+    {
+     "x": 19.1,
+     "y": 0.0,
+     "w": 1,
+     "h": 0.75,
+     "role": "function"
+    },
+    {
+     "x": 17.1,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "role": "nav",
+     "legend": {
+      "main": "Ins"
+     }
+    },
+    {
+     "x": 18.1,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "role": "nav",
+     "legend": {
+      "main": "Home"
+     }
+    },
+    {
+     "x": 19.1,
+     "y": 0.85,
+     "w": 1,
+     "h": 1,
+     "role": "nav",
+     "legend": {
+      "main": "PgUp"
+     }
+    },
+    {
+     "x": 17.1,
+     "y": 1.85,
+     "w": 1,
+     "h": 1,
+     "role": "nav",
+     "legend": {
+      "main": "Del"
+     }
+    },
+    {
+     "x": 18.1,
+     "y": 1.85,
+     "w": 1,
+     "h": 1,
+     "role": "nav",
+     "legend": {
+      "main": "End"
+     }
+    },
+    {
+     "x": 19.1,
+     "y": 1.85,
+     "w": 1,
+     "h": 1,
+     "role": "nav",
+     "legend": {
+      "main": "PgDn"
+     }
+    },
+    {
+     "x": 18.1,
+     "y": 3.85,
+     "w": 1,
+     "h": 1,
+     "role": "nav",
+     "legend": {
+      "main": "↑"
+     }
+    },
+    {
+     "x": 17.1,
+     "y": 4.85,
+     "w": 1,
+     "h": 1,
+     "role": "nav",
+     "legend": {
+      "main": "←"
+     }
+    },
+    {
+     "x": 18.1,
+     "y": 4.85,
+     "w": 1,
+     "h": 1,
+     "role": "nav",
+     "legend": {
+      "main": "↓"
+     }
+    },
+    {
+     "x": 19.1,
+     "y": 4.85,
+     "w": 1,
+     "h": 1,
+     "role": "nav",
+     "legend": {
+      "main": "→"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://content.etilize.com/Manufacturer-Brochure/1082542259.pdf",
+     "what": "HP datasheet 7E755AA: split zones, scissor keys 2.0 mm, 20 programmable keys, Copilot key, separate wireless numpad; keyboard 398.77 x 233.57 x 39.2 mm incl. palm rest, 926 g; localisation codes incl. #ABA (US) and #UUW (Nordic)",
+     "licence": "manufacturer document, no licence stated"
+    },
+    {
+     "url": "https://www.hp.com/se-sv/products/accessories/product-details/2101703130",
+     "what": "HP Sweden product page: same specs",
+     "licence": "manufacturer page"
+    },
+    {
+     "url": "https://www.thurrott.com/?p=303233",
+     "what": "first impressions: a two-zone board in one case like the Microsoft Sculpt, separate numpad",
+     "licence": "press article"
+    },
+    {
+     "what": "a top-down shop picture of the US board shown by the owner (2026-11-06; not stored): rows, the split point (6/T/G/B left, 7/Y/H/N right), F-row as short keys, Esc + 6 F-keys left and 6 right, a 3-column block right of the right zone (3 short keys, Ins/Home/PgUp, Del/End/PgDn, inverted-T arrows), left bottom Ctrl/Fn/Win/Alt, right bottom Alt/Copilot/Menu/Ctrl, a space part under each zone",
+     "licence": "reference only"
+    }
+   ],
+   "confidence": "low: rows, legends and the split point read from one top-down shop picture; key widths are the standard ANSI ones (not measured), the splay (7 degrees each way round each zone's inner bottom corner) and the gap between the zones are estimated by eye, the F-keys' exact count on the right and the 2 unlabelled short keys beside PrtSc are not read. HP publishes no key count or layout drawing.",
+   "notes": "89 keys on the keyboard body. The separate wireless numpad (117.2 x 87.05 x 13.9 mm, 73 g) is another body and is not in this layout. The palm rest is part of the case (no keys). Left zone turned +7 degrees round (7.25, 5.85), right zone -7 degrees round (8.3, 5.85); the nav block is not turned. Space: one part per zone (as the picture shows two bars). A Nordic #UUW board would be ISO (tall Enter, < > left of Z): not drawn here, unverified. Same board as the HP 965 (7E756AA). Key span about 20 u (382 mm) inside the 398.77 mm body, with the gaps between the zones and before the nav block narrowed to fit it."
   }
  }
 }

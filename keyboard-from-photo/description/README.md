@@ -30,7 +30,7 @@ description/
 │   ├── make-products.py     writes products.json from sources/
 │   ├── products.json        product layouts: the keys of boards outside the standard layouts (split,
 │   │                        column-stagger, contoured, vintage, gaming, steno, and every SweClockers-study
-│   │                        board whose keys differ from a standard layout; 129 layouts), keyed by the
+│   │                        board whose keys differ from a standard layout; 130 layouts), keyed by the
 │   │                        layout.ref descriptions use, each with its legends, pitch, sources and confidence;
 │   │                        a knob in a key's place is a key of kind encoder, knobs, rollers and dials on the
 │   │                        case are the entry's controls (centre in u, diameterMm, source). Its order is kept

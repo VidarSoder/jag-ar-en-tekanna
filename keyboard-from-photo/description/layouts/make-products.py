@@ -89,6 +89,7 @@ RESEARCH = {
     "catalog:varmilo-va109": "varmilo-va109", "catalog:wobkey-crush80": "wobkey-crush80",
     "catalog:wooting-80he": "wooting-80he", "catalog:wooting-80he-iso": "wooting-80he-iso",
     "catalog:wooting-two-he": "wooting-two-he", "catalog:wooting-two-he-iso": "wooting-two-he-iso",
+    "catalog:hp-960-ergonomic": "hp-960-ergonomic",
 }
 KLE = {
     "kle:samples/symbolics-spacecadet": ("symbolics-spacecadet", "Symbolics Space-cadet"),
