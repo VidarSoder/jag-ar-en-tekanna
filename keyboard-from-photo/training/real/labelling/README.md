@@ -69,6 +69,7 @@ them, and 3 more than the next, the caps decide.
 | `catch-rate.py` | does the ladder catch changed caps? Fake sets C, D and F (every changed cap labelled) through the ladder |
 | `claude-reads.py` | the top rung: items (key, row and board views), the sheets, the readers' prompt, the rule (`settle`: labels.jsonl with key-reader fields, third.txt, new-legends.jsonl), and the score against the references |
 | `photo-review.py` | reviews by eye (below): every training photo looked at by Claude in a Claude Code session, researched, and given board labels with evidence; `pull`, `next N` (sheets), `show`, `zoom`, `sample`, `add` (validates and appends), `stats`, `mirror`; each sheet has a render hint (flat backdrop, no sensor grain: a hint, the eye decides) and the source catalogue board's QMK key rows |
+| `mask-fix.py` | a real photo's mask made exact: SAM 3 (local, mlx_vlm) on a crop round the board, its masks taken and cut (`--take`, `--minus`, `--cut`/`--add` boxes, `--detail` crops for more pixels on an edge), written to `real-review/masks-fixed/<id>.png` at the original's size with its recipe; `sam` (the candidates, numbered), `make`, `look` (one box at up to x6), `edges` (zooms covering the whole outline, 8 a page, to check edge by edge) |
 | `pro-labeller.md` | the brief for one run of the labeller on the MacBook Pro (Claude Code, headless): a batch of 25 photos reviewed as above, and each mask made exact (SAM 3 there, checked edge by edge: good / fixed / unfixable) |
 | `run-on-pro.sh` | runs that brief on the Pro again and again (`claude -p`, in the Pro's checkout so the hooks record its tokens) until `real-review/DONE`, or until `real-review/PAUSE` exists |
 
@@ -178,7 +179,7 @@ work after the record in hand.
 |---|---|
 | `id`, `format`, `at`, `reviewer`, `supersedes` | the photo (train/scenes.jsonl), the record format (1), when, who, which earlier line it replaces |
 | `usable` | `verdict` keep or drop, `why` (render, keycaps alone, duplicate, like a gold photo ...), `quality` {blur, crop, occlusion, boards, notes} |
-| `mask` | `verdict` good, small-error or bad, `what` is wrong |
+| `mask` | `verdict` good (as trained), fixed (a checked mask in `masks-fixed/`, `file`) or unfixable, `what` was wrong; only good and fixed masks train. The Air's first reviews used small-error / bad; each is superseded as its mask is fixed |
 | `board` | `identified` confirmed, uncertain or unknown; `make`, `model`, `evidence` (URLs and what the photo shows) |
 | `fields` | every vocab name (ref, language, standard, size, profile, build, exposure, split, model): {value (a vocab class or null), status confirmed/uncertain/rejected, sources, why}; a board or name the vocab lacks goes in `text`, status uncertain, and in `vocabMissing` |
 | `colours`, `accent` | the five colours (the plastic's own colour by eye, `sample` for the photo's pixels) and whether there are accent caps; accentCap confirmed null on a board with none |
