@@ -20,7 +20,8 @@ mask (train/masks/<id>.png, letterboxed to 512), writes
                                        [--add x0 y0 x1 y1 ...] [--add-sam x0 y0 x1 y1 prompt ...] [--add-poly x y x y x y ...] [--cut-poly x y x y x y ...] [--box x0 y0 x1 y1]
                                        [--detail x0 y0 x1 y1 ...]
                                        [--no-fill] [--largest N]
-    $PY $M look <id> x0 y0 x1 y1       # one box, the outline 1 px over the photo, scaled up (left the photo alone)
+    $PY $M look <id> x0 y0 x1 y1 [--auto|--trained]  # one box, the outline 1 px over the photo, scaled up (left the photo
+                                       # alone); the fixed mask, or mask-auto.py's, or the trained one
     $PY $M edges <id> [--trained]      # the edge sheet again (or the trained mask's, to judge it edge by edge)
 
 Boxes and crops are shares of the photo (0-1). A mask reference is prompt (all of that prompt's masks) or prompt:i.
@@ -297,6 +298,7 @@ def main():
     k.add_argument("id")
     k.add_argument("box", type=float, nargs=4)
     k.add_argument("--trained", action="store_true")
+    k.add_argument("--auto", action="store_true", help="mask-auto.py's mask (masks-auto/), to judge it before accept")
     e = sub.add_parser("edges")
     e.add_argument("id")
     e.add_argument("--trained", action="store_true")
@@ -316,7 +318,7 @@ def main():
             print(sheets / "mask-edges-*.jpg", n, "zooms")
         return
     if a.cmd == "look":                                      # one box of the photo, the outline drawn 1 px, scaled up
-        m = old if a.trained else np.asarray(Image.open(root / "masks-fixed" / f"{a.id}.png")) > 127
+        m = old if a.trained else np.asarray(Image.open(root / ("masks-auto" if a.auto else "masks-fixed") / f"{a.id}.png")) > 127
         x0, y0, x1, y1 = px_box(a.box, photo.size)
         part, mm = photo.crop((x0, y0, x1, y1)), m[y0:y1, x0:x1]
         up = max(1, min(6, 1100 // max(1, x1 - x0), 760 // max(1, y1 - y0)))
@@ -324,7 +326,7 @@ def main():
         a2 = np.asarray(big).copy()
         e = np.kron((mm & ~ndimage.binary_erosion(mm)).astype(np.uint8), np.ones((up, up), np.uint8)).astype(bool)
         a2[e] = (0, 255, 0)
-        out = sheets / f"look-{'trained-' if a.trained else ''}{a.box[0]:.3f}-{a.box[1]:.3f}-{a.box[2]:.3f}-{a.box[3]:.3f}.jpg"
+        out = sheets / f"look-{'trained-' if a.trained else 'auto-' if a.auto else ''}{a.box[0]:.3f}-{a.box[1]:.3f}-{a.box[2]:.3f}-{a.box[3]:.3f}.jpg"
         side = Image.new("RGB", (big.size[0] * 2 + 6, big.size[1]), (40, 40, 40))
         side.paste(big, (0, 0))
         side.paste(Image.fromarray(a2), (big.size[0] + 6, 0))
