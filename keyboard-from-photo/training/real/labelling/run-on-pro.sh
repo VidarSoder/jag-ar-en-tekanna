@@ -4,36 +4,43 @@
 # exists (the owner or the keyboard session pauses it; delete the file and start this again to go on). Runs in the
 # Pro's checkout (~/Desktop/develop/jag-ar-en-tekanna), whose hooks record every token in the ledger.
 #
-#   ssh vidarsoderquist@vidars-macbook-pro 'cd ~/Desktop/develop/jag-ar-en-tekanna && nohup \
-#     keyboard-from-photo/training/real/labelling/run-on-pro.sh > /dev/null 2>&1 &'
+#   ssh vidarsoderquist@vidars-macbook-pro 'cd ~/Desktop/develop/jag-ar-en-tekanna && nohup caffeinate -i \
+#     keyboard-from-photo/training/real/labelling/run-on-pro.sh > /dev/null 2>&1 < /dev/null &'
+#
+# It must keep going with nobody watching (the Air may be off for days): a usage limit is waited out, other failures
+# (the network, a crash) back off 5 min, then 30 min, then an hour at a time, and it never gives up on its own.
+# A second copy started by mistake exits (pid file); a copy started while a batch of an older copy still runs waits
+# for that batch to end, so the runner can be swapped without losing a batch.
 cd "$(dirname "$0")/../../../.." || exit 1
 D=keyboard-from-photo/training/data/real-review
 BRIEF=keyboard-from-photo/training/real/labelling/pro-labeller.md
 CLAUDE=${CLAUDE:-$HOME/.local/bin/claude}
+PIDS=/tmp/kb-pro-labeller.pid
 mkdir -p $D
-exec 9> /tmp/kb-pro-labeller.lock
-flock -n 9 2>/dev/null || { command -v flock > /dev/null && { echo "already running"; exit 0; }; }
+log() { echo "$(date '+%m-%d %H:%M') $*" >> $D/runner.log; }
+if [ -f $PIDS ] && kill -0 "$(cat $PIDS)" 2>/dev/null; then echo "already running ($(cat $PIDS))"; exit 0; fi
+echo $$ > $PIDS
+while pgrep -f "claude -p # The careful labeller" > /dev/null; do sleep 60; done   # an older runner's batch
 fails=0
 while [ ! -f $D/PAUSE ] && [ ! -f $D/DONE ]; do
-  echo "$(date '+%m-%d %H:%M') batch starts" >> $D/runner.log
+  log "batch starts"
   out=$(mktemp)
   caffeinate -i "$CLAUDE" -p "$(cat $BRIEF)" --permission-mode bypassPermissions --max-turns 600 < /dev/null > "$out" 2>&1
   rc=$?
   cat "$out" >> $D/runner.log
-  echo "$(date '+%m-%d %H:%M') batch ended ($rc)" >> $D/runner.log
+  log "batch ended ($rc)"
   if [ $rc -ne 0 ] && grep -qiE "hit your .*limit|usage limit|rate limit" "$out"; then
-    rm -f "$out"
-    echo "$(date '+%m-%d %H:%M') usage limit: waiting 30 min" >> $D/runner.log
-    sleep 1800                                          # a usage limit is not a failure: wait it out, however long
-    continue
+    rm -f "$out"; log "usage limit: waiting 30 min"; sleep 1800; continue     # not a failure: wait it out
   fi
   rm -f "$out"
   if [ $rc -ne 0 ]; then
     fails=$((fails + 1))
-    [ $fails -ge 5 ] && { echo "$(date '+%m-%d %H:%M') 5 failed batches in a row: stopped" >> $D/runner.log; exit 1; }
-    sleep 300                                           # the network or a usage limit: wait, then try again
+    if [ $fails -le 3 ]; then wait=300; elif [ $fails -le 6 ]; then wait=1800; else wait=3600; fi
+    log "failure $fails in a row: waiting $((wait / 60)) min"
+    sleep $wait
   else
     fails=0
   fi
 done
-echo "$(date '+%m-%d %H:%M') stopped: $(ls $D/PAUSE $D/DONE 2>/dev/null)" >> $D/runner.log
+log "stopped: $(ls $D/PAUSE $D/DONE 2>/dev/null)"
+rm -f $PIDS

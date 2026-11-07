@@ -119,6 +119,7 @@ repository pushed from the Air, and `~/Desktop/develop/keyboard-training`: uv, P
 pushes the code, lets the Pro send what is missing, starts the run under caffeinate, watches it every 10 minutes
 (a heartbeat and a copy on the SSD), resumes a run that ended with an error from its checkpoint (3 times at most),
 and at the end fetches and scores it. As much training as the rented plan: 70,000 steps of 32 + 16 photos.
+When the Air will be off, `reader/studio-copy-on-pro.sh NAME` on the Pro keeps the copy on the SSD current in its place.
 On the Studio `reader/studio-memory-guard.sh` runs beside the run (the runner starts it), so the run keeps going
 while the Air sleeps: Darkbloom's sandbox VMs squeezed t2 into compressed memory on the night of 2026-11-05 (3.06 to
 3.7 s/step until a restart). Under 10 GB available with over 40 GB compressed for 5 minutes, it stops the run at a
@@ -337,6 +338,8 @@ training/
 │   │                  beside Darkbloom, heartbeat, copy to the SSD, resume, fetch, score ("On a Mac" above)
 │   ├── studio-memory-guard.sh  on the Studio beside the run: stops it when memory is squeezed, starts it
 │   │                  again when there is room, restarts it when slow, resumes it after an error
+│   ├── studio-copy-on-pro.sh  on the Pro while the Air is off: copies the Studio run to the SSD every 10 min
+│   │                  and once more at its end (no starting or stopping; the Air watcher scores it later)
 │   ├── read-photo.py  a photo -> reading -> keyboard/1 description (the builder's describe()) -> model.glb
 │   ├── export-js.py   a run -> app/models/reader/ (the page reads in the browser) and the JS tests' fixtures
 │   └── serve-reading.py  the same over HTTP on this machine (localhost:4822); the page no longer uses it, it reads
