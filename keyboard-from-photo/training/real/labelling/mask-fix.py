@@ -344,6 +344,8 @@ def main():
     def combine(found):
         m = np.logical_or.reduce([pick(found, r) for r in a.take])
         for r in a.minus:
+            if not found.get(r.partition(":")[0]):       # nothing of it in this crop (a --detail crop away from the cable): nothing to take away
+                continue
             m &= ~pick(found, r)
         return m
     new = combine(found)
