@@ -9,6 +9,14 @@ labeller looks.
     HF_HOME=~/julhus-run/hf $PY $A run --ids fixed [--part 1/2]     # the photos with a mask fixed by eye
     HF_HOME=~/julhus-run/hf $PY $A run --ids train                   # real/train's photos (or a file of ids)
     $PY $A calibrate                                                  # auto against the eye: which agreement is exact
+    ... run|calibrate --recipe 2                     # recipe 2: SAM again on tiles along the edge (masks-auto-r2/)
+    HF_HOME=~/julhus-run/hf $PY $A sheet <id>       # the auto mask's sheets to judge (made now if the run has not)
+    $PY $A accept <id> --note "..."                  # judged exact edge by edge: it becomes masks-fixed/<id>.png
+
+The first calibration (2026-11-07, 241 photos fixed by eye): the auto mask was exact (99 % of its edge within 2 px of
+the eye's) on 87 %; agreement with BiRefNet and BEN2 proved exactness for only 15-25 % of photos (those models are 4-5
+px off at the edge themselves, and once all three made the same 190 px mistake). So every auto mask is still judged by
+eye, edge by edge (`sheet`, then `accept` or mask-fix.py), but the eye starts from a mask that is usually right.
 
 Writes, on the review desk (training/data/real-review/, git-ignored, private):
 - masks-auto/<id>.png   SAM's mask at the photo's size (0 / 255)
@@ -95,6 +103,65 @@ def auto_mask(pid, photo, ref):
     return m, info
 
 
+TILE = 420             # recipe 2: a tile's side on the photo in px before its overlap (SAM sees it at 1008, masks at 288)
+
+
+def auto_mask_tiles(pid, photo, ref):
+    """Recipe 2: recipe 1's mask, then SAM again on overlapping tiles along the board's edge, so each mask pixel covers
+    about 1.5 px of the photo instead of 3-4; inside each tile (a margin of its overlap kept) the tile's mask replaces
+    the whole one, when it agrees with it there (IoU 0.9 or more: SAM saw the same board, not a part of something else)."""
+    m1, info = auto_mask(pid, photo, ref)
+    if m1 is None:
+        return None, info
+    W, H = photo.size
+    ys, xs = np.nonzero(m1)
+    bx0, by0, bx1, by1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+    nx, ny = max(1, -(-(bx1 - bx0) // TILE)), max(1, -(-(by1 - by0) // TILE))
+    tw, th = (bx1 - bx0) / nx, (by1 - by0) / ny
+    ov = 0.25
+    e1 = edge(m1)
+    m = m1.copy()
+    used = skipped = 0
+    for j in range(ny):
+        for i in range(nx):
+            x0, x1 = bx0 + i * tw - ov * tw, bx0 + (i + 1) * tw + ov * tw
+            y0, y1 = by0 + j * th - ov * th, by0 + (j + 1) * th + ov * th
+            x0, y0, x1, y1 = max(0, int(x0)), max(0, int(y0)), min(W, int(x1)), min(H, int(y1))
+            if not e1[y0:y1, x0:x1].any():
+                continue
+            tile = (x0 / W, y0 / H, x1 / W, y1 / H)
+            found = mf.sam(DESK, pid, photo, tile, (TAKE,) + MINUS)
+            near = ndimage.binary_dilation(m1, iterations=8)
+            kb = [x for _, x in found.get(TAKE) or [] if x.any() and (x & near).sum() > 0.5 * x.sum()]
+            if not kb:
+                skipped += 1
+                continue
+            t = np.logical_or.reduce(kb)
+            for p in MINUS:
+                for _, x in found.get(p) or []:
+                    t &= ~x
+            mx_, my_ = round((x1 - x0) * ov / (1 + 2 * ov)), round((y1 - y0) * ov / (1 + 2 * ov))
+            ix0, iy0 = x0 + (mx_ if x0 > 0 else 0), y0 + (my_ if y0 > 0 else 0)
+            ix1, iy1 = x1 - (mx_ if x1 < W else 0), y1 - (my_ if y1 < H else 0)
+            a, b = t[iy0:iy1, ix0:ix1], m1[iy0:iy1, ix0:ix1]
+            union = (a | b).sum()
+            if union and (a & b).sum() / union < 0.9:
+                skipped += 1
+                continue
+            m[iy0:iy1, ix0:ix1] = a
+            used += 1
+    m = ndimage.binary_fill_holes(m)
+    lab, n = ndimage.label(m)
+    if n > 1:
+        sizes = ndimage.sum(m, lab, range(1, n + 1))
+        m = np.isin(lab, 1 + np.nonzero(sizes >= 0.1 * sizes.max())[0])
+    info = dict(info, tiles=used, tilesSkipped=skipped, area=round(float(m.mean()), 5))
+    return m, info
+
+
+RECIPES = {1: (auto_mask, "masks-auto"), 2: (auto_mask_tiles, "masks-auto-r2")}
+
+
 def reviews():
     last = {}
     for line in open(DESK / "reviews.jsonl"):
@@ -116,14 +183,15 @@ def run(a):
     ids = ids_for(a.ids)
     i, n = (int(x) for x in a.part.split("/"))
     ids = ids[i - 1::n]
-    out = DESK / "masks-auto"
+    make, folder = RECIPES[a.recipe]
+    out = DESK / folder
     out.mkdir(parents=True, exist_ok=True)
     log = DESK / "auto.jsonl"
     done = set()
     if log.exists():
         for line in open(log):
             r = json.loads(line)
-            if r.get("recipe") == RECIPE:
+            if r.get("recipe") == a.recipe:
                 done.add(r["id"])
     todo = [x for x in ids if x not in done]
     print(f"{len(ids)} photos, {len(todo)} to do", flush=True)
@@ -136,8 +204,8 @@ def run(a):
             continue
         photo = Image.open(src).convert("RGB")
         ref = binary(REAL / "masks" / f"{pid}.png", photo.size)
-        rec = {"id": pid, "recipe": RECIPE, "size": list(photo.size)}
-        m, info = auto_mask(pid, photo, ref)
+        rec = {"id": pid, "recipe": a.recipe, "size": list(photo.size)}
+        m, info = make(pid, photo, ref)
         rec.update(info)
         if m is not None:
             Image.fromarray(m.astype(np.uint8) * 255).save(out / f"{pid}.png")
@@ -154,9 +222,10 @@ def run(a):
 def calibrate(a):
     rev = reviews()
     auto = {}
+    folder = RECIPES[a.recipe][1]
     for line in open(DESK / "auto.jsonl"):
         r = json.loads(line)
-        if r.get("recipe") == RECIPE:
+        if r.get("recipe") == a.recipe:
             auto[r["id"]] = r
     rows = []
     for pid, r in auto.items():
@@ -165,7 +234,7 @@ def calibrate(a):
         eye = DESK / "masks-fixed" / f"{pid}.png"
         if not eye.exists():
             continue
-        m = binary(DESK / "masks-auto" / f"{pid}.png")
+        m = binary(DESK / folder / f"{pid}.png")
         g = agreement(m, binary(eye, m.shape[::-1]))
         recipe = json.loads((DESK / "masks-fixed" / f"{pid}.json").read_text()) if (DESK / "masks-fixed" / f"{pid}.json").exists() else {}
         handwork = any(recipe.get(k) for k in ("detail", "add", "addSam", "addPoly", "cut", "cutPoly"))
@@ -198,15 +267,96 @@ def calibrate(a):
                           f"({100 * len(take) / len(rows):3.0f} %), exact {sum(take)} ({100 * sum(take) / len(take):.1f} %)")
 
 
+def photo_of(pid):
+    for p in (DESK / "originals" / f"{pid}.jpg", REAL / "photos" / f"{pid}.jpg"):
+        if p.exists():
+            return Image.open(p).convert("RGB")
+    sys.exit(f"{pid}: no photo in originals/ or {REAL / 'photos'}")
+
+
+def auto_record(pid):
+    """This recipe's auto mask and its line in auto.jsonl, made now when the run has not reached the photo yet."""
+    rec = None
+    if (DESK / "auto.jsonl").exists():
+        for line in open(DESK / "auto.jsonl"):
+            r = json.loads(line)
+            if r["id"] == pid and r.get("recipe") == RECIPE:
+                rec = r
+    path = DESK / "masks-auto" / f"{pid}.png"
+    if rec and path.exists():
+        return binary(path), rec
+    photo = photo_of(pid)
+    ref = binary(REAL / "masks" / f"{pid}.png", photo.size)
+    m, info = auto_mask(pid, photo, ref)
+    rec = {"id": pid, "recipe": RECIPE, "size": list(photo.size), **info}
+    if m is not None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        Image.fromarray(m.astype(np.uint8) * 255).save(path)
+        rec["birefnet"] = agreement(m, ref)
+        ben = REAL / "masks-ben2" / f"{pid}.png"
+        rec["ben2"] = agreement(m, binary(ben, photo.size)) if ben.exists() else None
+    with open(DESK / "auto.jsonl", "a") as f:
+        f.write(json.dumps(rec) + "\n")
+    return m, rec
+
+
+def sheet(a):
+    """The auto mask to judge: its outline on the photo (and the change against the trained mask), the zooms along
+    the whole edge, and what the other models say."""
+    photo = photo_of(a.id)
+    m, rec = auto_record(a.id)
+    if m is None:
+        print(f"{a.id}: no auto mask ({rec.get('why')}): make one with mask-fix.py")
+        return
+    try:
+        old = mf.trained_mask(DESK, a.id, photo.size)
+    except FileNotFoundError:
+        old = binary(REAL / "masks" / f"{a.id}.png", photo.size)
+    sheets = DESK / "sheets" / a.id
+    sheets.mkdir(parents=True, exist_ok=True)
+    mf.fixed_sheet(photo, m, old, sheets / "mask-auto.jpg")
+    n = mf.edges_sheet(photo, m, sheets / "mask-auto-edges.jpg", "auto mask")
+    worst = max((r or {}).get("p99") or 0 for r in (rec.get("birefnet"), rec.get("ben2")))
+    print(f"{a.id}: SAM score {rec['score']}, {rec['pieces']} piece(s), cables taken away {rec['minus']['cable']}, hands {rec['minus']['hand']}")
+    for name in ("birefnet", "ben2"):
+        r = rec.get(name)
+        print(f"  {name}: " + (f"IoU {r['iou']}, edge distance p95 {r['p95']} px, p99 {r['p99']} px, max {r['max']} px" if r else "none"))
+    if worst > 15:
+        print(f"  the models disagree by {worst:.0f} px somewhere: find where (a cable, a hand, a missing part) before anything else")
+    print(sheets / "mask-auto.jpg")
+    print(sheets / "mask-auto-edges-*.jpg", n, "zooms")
+
+
+def accept(a):
+    """The auto mask, judged exact edge by edge, becomes the photo's fixed mask (masks-fixed/), with where it came from."""
+    m, rec = auto_record(a.id)
+    if m is None:
+        sys.exit(f"{a.id}: no auto mask")
+    out = DESK / "masks-fixed"
+    out.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(m.astype(np.uint8) * 255).save(out / f"{a.id}.png")
+    recipe = {"id": a.id, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "from": "mask-auto.py", "recipe": RECIPE,
+              "model": mf.MODEL, "take": [TAKE], "minus": list(MINUS), "auto": rec, "note": a.note}
+    (out / f"{a.id}.json").write_text(json.dumps(recipe, indent=1) + "\n")
+    print(out / f"{a.id}.png", f"area {m.mean():.4f}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--ids", default="fixed", help="fixed, train, or a file of ids")
     r.add_argument("--part", default="1/1")
-    sub.add_parser("calibrate")
+    r.add_argument("--recipe", type=int, default=RECIPE, choices=sorted(RECIPES))
+    k = sub.add_parser("calibrate")
+    k.add_argument("--recipe", type=int, default=RECIPE, choices=sorted(RECIPES))
+    s = sub.add_parser("sheet")
+    s.add_argument("id")
+    c = sub.add_parser("accept")
+    c.add_argument("id")
+    c.add_argument("--note", default="", help="what was checked (e.g. '19 edge zooms: on the case edge')")
     a = ap.parse_args()
-    {"run": run, "calibrate": calibrate}[a.cmd](a)
+    {"run": run, "calibrate": calibrate, "sheet": sheet, "accept": accept}[a.cmd](a)
 
 
 if __name__ == "__main__":

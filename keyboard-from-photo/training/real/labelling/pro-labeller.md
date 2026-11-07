@@ -35,6 +35,24 @@ language and colours. Confirm a field from text only when the source is about th
 contradicts it, and name the source. "Uncertain" is right only when you looked and found nothing certain; then say
 where you looked ("deskthority page has no switch type; two shop listings disagree"), never "the page was not read".
 
+**The mask matters most** (the owner, 2026-11-07: exact masks for training are the important part). Start every kept
+photo from the auto mask, not from scratch:
+
+    HF_HOME=~/julhus-run/hf $PY keyboard-from-photo/training/real/labelling/mask-auto.py sheet <id>
+
+It makes SAM 3's mask the way you would start one (keyboard, cables and hands taken away, holes filled), writes
+`sheets/<id>/mask-auto.jpg` and the zooms along its whole edge (`mask-auto-edges-*.jpg`), and prints how far BiRefNet
+and BEN2 are from it. On the 241 masks you fixed by eye the auto mask was exact 87 % of the time; where it was not, it
+was: a thin part left out or cut (a foot, a clear bottom plate, a lip, a knob), an edge a few px off along low contrast
+or blur, a cable or shadow kept, or a part of the board all three models missed (once 190 px: check the whole board is
+in, every half and block). So:
+
+- Look at every zoom of the auto mask's edge. Exact all round: `mask-auto.py accept <id> --note "<n> edge zooms: ..."`
+  (it becomes `masks-fixed/<id>.png`), verdict fixed, `what` "auto mask, checked edge by edge" plus anything you saw.
+- Not exact: fix it with `mask-fix.py` as below (it overwrites masks-fixed/), and say in `what` what the auto mask got
+  wrong (the next calibration learns from it).
+- When the models disagree by more than about 15 px, find where before anything else.
+
 - Judge the mask on the overlay at full size: it must cover the keyboard (case and keys) and nothing else: no
   cable, plug, wrist rest, hand, desk, reflection or second device; no bite out of the case.
 - Where it is not exact, make a corrected mask with **SAM 3** (`mlx-community/sam3-8bit` through mlx_vlm, offline,
