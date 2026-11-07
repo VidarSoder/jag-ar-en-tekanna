@@ -26,7 +26,20 @@ while true; do
   if ! $SSH $H true 2>/dev/null; then log "$NAME: the Studio does not answer; trying again in 10 min"; sleep 600; continue; fi
   # ended: done with 0, or neither the trainer nor its memory guard runs (a failure the guard restarts is not an end)
   if $SSH $H "test \"\$(cat ~/$T/logs/$NAME.done 2>/dev/null)\" = 0 || ! pgrep -f 'train-reade[r].py|studio-memory-guar[d]' > /dev/null"; then
-    copy && log "$NAME: ended ($($SSH $H "cat ~/$T/logs/$NAME.done 2>/dev/null || echo 'no trainer, no guard'")); last copy in $SAFE" && break
+    if copy; then
+      bad=""
+      for f in model.pt model-last.pt; do                # the weights checked byte for byte, not only by size and time
+        a=$($SSH $H "shasum -a 256 $R/keyboard-from-photo/training/runs/$NAME/$f 2>/dev/null" | cut -d' ' -f1)
+        b=$(shasum -a 256 $SAFE/$f 2>/dev/null | cut -d' ' -f1)
+        [ -n "$a" ] && [ "$a" = "$b" ] || bad="$bad $f"
+      done
+      if [ -z "$bad" ]; then
+        log "$NAME: ended ($($SSH $H "cat ~/$T/logs/$NAME.done 2>/dev/null || echo 'no trainer, no guard'")); last copy in $SAFE, model.pt and model-last.pt checked (sha-256); the Studio is free"
+        break
+      fi
+      log "$NAME: ended, but the copy of$bad differs from the Studio's: copying again"
+      rm -f $(for f in $bad; do echo $SAFE/$f; done)
+    fi
   else
     copy --exclude model-last.pt
     log "$NAME: $($SSH $H "grep '^step' ~/$T/logs/$NAME.log | tail -1 | cut -d' ' -f1-4") (copied)"
