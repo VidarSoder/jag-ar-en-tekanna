@@ -16,7 +16,7 @@ page or sent to any outside service):
 - reviews.jsonl one line per review, never rewritten: a correction is a new line for the same id, which supersedes
                 the earlier one (README "Reviews by eye" has the record format)
 
-    PY=mug-from-photo/training/.venv/bin/python
+    PY=~/julhus-run/mlx-venv/bin/python           # the Pro (needs numpy, Pillow; no torch)
     T=keyboard-from-photo/training/real/labelling/photo-review.py
     $PY $T pull                          # the witnesses and the training set from the SSD (rsync)
     $PY $T next 10 [--ids a b ...]       # sheets for the next unreviewed photos (a fixed order, spread over the sources)
@@ -32,7 +32,6 @@ import argparse
 import csv
 import datetime
 import hashlib
-import importlib.util
 import json
 import re
 import subprocess
@@ -52,9 +51,21 @@ import fields  # noqa: E402
 from photo_lists import SOURCES, rows as listed  # noqa: E402
 from vocab import COLOURS, DATA as VOCAB_DATA, VOCAB  # noqa: E402
 
-_spec = importlib.util.spec_from_file_location("pseudo_labels", REAL / "pseudo-labels.py")
-pseudo = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(pseudo)                             # its gold check (dhash within 6 bits) is the rule here too
+
+
+class pseudo:
+    """pseudo-labels.py's difference hash and gold check (dhash within 6 bits), the same rule; copied, not imported,
+    because that module needs torch (the chain) and the MacBook Pro's mlx venv, where the labeller runs, has none."""
+
+    @staticmethod
+    def dhash(photo, size=8):
+        g = np.asarray(photo.convert("L").resize((size + 1, size), Image.BILINEAR), np.int16)
+        return int("".join("1" if b else "0" for b in (g[:, 1:] > g[:, :-1]).ravel()), 2)
+
+    @staticmethod
+    def like_gold(photo, hashes):
+        h = pseudo.dhash(photo)
+        return min(bin(h ^ g).count("1") for g in hashes) <= 6
 
 DESK = PART / "training" / "data" / "real-review"
 REMOTE = "vidarsoderquist@vidars-macbook-pro:/Volumes/SSD/seetangent"
@@ -65,7 +76,8 @@ REVIEWER = "claude-opus-5-5 (Claude Code, by eye)"
 FORMAT = 1
 NAMES = tuple(VOCAB)                                         # ref, language, standard, size, profile, build, exposure, split, model
 STATUSES = ("confirmed", "uncertain", "rejected")
-MASK_VERDICTS = ("good", "small-error", "bad")
+MASK_VERDICTS = ("good", "fixed", "unfixable")                # from the Pro's labeller on (pro-labeller.md); only good and fixed train
+OLD_MASK_VERDICTS = ("small-error", "bad")                   # the Air's first reviews: a verdict without a fix (superseded as they are fixed)
 CORNER_VERDICTS = ("fits", "small-error", "off", "no-reading")
 CAP_KINDS = ("stock", "custom-set", "artisan", "blank", "other-language", "stickers", "worn", "missing-caps", "mixed", "novelty")
 WITNESSES = ("t1-large-dinov3", "r6-m11", "settled", "scene-label", "human", "catalogue", "kind", "check", "source")
@@ -312,7 +324,10 @@ def neighbours(desk, photo_id, photo, out):
     o8, o16 = dhash(photo, 8), dhash(photo, 16)
     gnear = sorted(((bits(o16, g["h"][1]), bits(o8, g["h"][0]), gid) for gid, g in gold.items()))[:3]
     tiles = [(desk.train_photo(i), f"train {i[:28]}  {b8}/64 {b16}/256") for b16, b8, i in near]
-    tiles += [(Image.open(PART / "eval" / "gold" / gold[g]["photo"]).convert("RGB"), f"GOLD {g[:28]}  {b8}/64 {b16}/256") for b16, b8, g in gnear]
+    for b16, b8, g in gnear:                                 # a private gold photo may be only a hash on this Mac: a grey tile
+        f = PART / "eval" / "gold" / gold[g]["photo"]
+        im = Image.open(f).convert("RGB") if f.exists() else Image.new("RGB", (300, 200), (90, 90, 90))
+        tiles.append((im, f"GOLD {g[:28]}  {b8}/64 {b16}/256" + ("" if f.exists() else " (no file here)")))
     side = 300
     sheet = Image.new("RGB", (side * 4, (side + 28) * 2), (40, 40, 40))
     d = ImageDraw.Draw(sheet)
@@ -538,6 +553,10 @@ def validate(desk, rec):
     mask = rec.get("mask") or {}
     if mask.get("verdict") not in MASK_VERDICTS or (mask.get("verdict") != "good" and not mask.get("what")):
         err(f"mask: verdict one of {MASK_VERDICTS}; what is wrong when not good")
+    if mask.get("verdict") == "fixed" and not (desk.root / "masks-fixed" / f"{pid}.png").exists():
+        err(f"mask: fixed, but there is no masks-fixed/{pid}.png (mask-fix.py make)")
+    if mask.get("verdict") == "good" and (desk.root / "masks-fixed" / f"{pid}.png").exists():
+        err(f"mask: good, but masks-fixed/{pid}.png exists: fixed, or remove the file")
     if usable.get("verdict") == "drop":
         if any(rec.get(k) for k in ("fields", "colours")) and any(
                 v.get("status") == "confirmed" for v in list((rec.get("fields") or {}).values()) + list((rec.get("colours") or {}).values())):
