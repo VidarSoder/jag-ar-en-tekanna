@@ -9,6 +9,7 @@ labeller looks.
     HF_HOME=~/julhus-run/hf $PY $A run --ids fixed [--part 1/2]     # the photos with a mask fixed by eye
     HF_HOME=~/julhus-run/hf $PY $A run --ids train                   # real/train's photos (or a file of ids)
     $PY $A calibrate                                                  # auto against the eye: which agreement is exact
+    ... run|calibrate --recipe 2                     # recipe 2: SAM again on tiles along the edge (masks-auto-r2/)
     HF_HOME=~/julhus-run/hf $PY $A sheet <id>       # the auto mask's sheets to judge (made now if the run has not)
     $PY $A accept <id> --note "..."                  # judged exact edge by edge: it becomes masks-fixed/<id>.png
 
@@ -102,6 +103,65 @@ def auto_mask(pid, photo, ref):
     return m, info
 
 
+TILE = 420             # recipe 2: a tile's side on the photo in px before its overlap (SAM sees it at 1008, masks at 288)
+
+
+def auto_mask_tiles(pid, photo, ref):
+    """Recipe 2: recipe 1's mask, then SAM again on overlapping tiles along the board's edge, so each mask pixel covers
+    about 1.5 px of the photo instead of 3-4; inside each tile (a margin of its overlap kept) the tile's mask replaces
+    the whole one, when it agrees with it there (IoU 0.9 or more: SAM saw the same board, not a part of something else)."""
+    m1, info = auto_mask(pid, photo, ref)
+    if m1 is None:
+        return None, info
+    W, H = photo.size
+    ys, xs = np.nonzero(m1)
+    bx0, by0, bx1, by1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+    nx, ny = max(1, -(-(bx1 - bx0) // TILE)), max(1, -(-(by1 - by0) // TILE))
+    tw, th = (bx1 - bx0) / nx, (by1 - by0) / ny
+    ov = 0.25
+    e1 = edge(m1)
+    m = m1.copy()
+    used = skipped = 0
+    for j in range(ny):
+        for i in range(nx):
+            x0, x1 = bx0 + i * tw - ov * tw, bx0 + (i + 1) * tw + ov * tw
+            y0, y1 = by0 + j * th - ov * th, by0 + (j + 1) * th + ov * th
+            x0, y0, x1, y1 = max(0, int(x0)), max(0, int(y0)), min(W, int(x1)), min(H, int(y1))
+            if not e1[y0:y1, x0:x1].any():
+                continue
+            tile = (x0 / W, y0 / H, x1 / W, y1 / H)
+            found = mf.sam(DESK, pid, photo, tile, (TAKE,) + MINUS)
+            near = ndimage.binary_dilation(m1, iterations=8)
+            kb = [x for _, x in found.get(TAKE) or [] if x.any() and (x & near).sum() > 0.5 * x.sum()]
+            if not kb:
+                skipped += 1
+                continue
+            t = np.logical_or.reduce(kb)
+            for p in MINUS:
+                for _, x in found.get(p) or []:
+                    t &= ~x
+            mx_, my_ = round((x1 - x0) * ov / (1 + 2 * ov)), round((y1 - y0) * ov / (1 + 2 * ov))
+            ix0, iy0 = x0 + (mx_ if x0 > 0 else 0), y0 + (my_ if y0 > 0 else 0)
+            ix1, iy1 = x1 - (mx_ if x1 < W else 0), y1 - (my_ if y1 < H else 0)
+            a, b = t[iy0:iy1, ix0:ix1], m1[iy0:iy1, ix0:ix1]
+            union = (a | b).sum()
+            if union and (a & b).sum() / union < 0.9:
+                skipped += 1
+                continue
+            m[iy0:iy1, ix0:ix1] = a
+            used += 1
+    m = ndimage.binary_fill_holes(m)
+    lab, n = ndimage.label(m)
+    if n > 1:
+        sizes = ndimage.sum(m, lab, range(1, n + 1))
+        m = np.isin(lab, 1 + np.nonzero(sizes >= 0.1 * sizes.max())[0])
+    info = dict(info, tiles=used, tilesSkipped=skipped, area=round(float(m.mean()), 5))
+    return m, info
+
+
+RECIPES = {1: (auto_mask, "masks-auto"), 2: (auto_mask_tiles, "masks-auto-r2")}
+
+
 def reviews():
     last = {}
     for line in open(DESK / "reviews.jsonl"):
@@ -123,14 +183,15 @@ def run(a):
     ids = ids_for(a.ids)
     i, n = (int(x) for x in a.part.split("/"))
     ids = ids[i - 1::n]
-    out = DESK / "masks-auto"
+    make, folder = RECIPES[a.recipe]
+    out = DESK / folder
     out.mkdir(parents=True, exist_ok=True)
     log = DESK / "auto.jsonl"
     done = set()
     if log.exists():
         for line in open(log):
             r = json.loads(line)
-            if r.get("recipe") == RECIPE:
+            if r.get("recipe") == a.recipe:
                 done.add(r["id"])
     todo = [x for x in ids if x not in done]
     print(f"{len(ids)} photos, {len(todo)} to do", flush=True)
@@ -143,8 +204,8 @@ def run(a):
             continue
         photo = Image.open(src).convert("RGB")
         ref = binary(REAL / "masks" / f"{pid}.png", photo.size)
-        rec = {"id": pid, "recipe": RECIPE, "size": list(photo.size)}
-        m, info = auto_mask(pid, photo, ref)
+        rec = {"id": pid, "recipe": a.recipe, "size": list(photo.size)}
+        m, info = make(pid, photo, ref)
         rec.update(info)
         if m is not None:
             Image.fromarray(m.astype(np.uint8) * 255).save(out / f"{pid}.png")
@@ -161,9 +222,10 @@ def run(a):
 def calibrate(a):
     rev = reviews()
     auto = {}
+    folder = RECIPES[a.recipe][1]
     for line in open(DESK / "auto.jsonl"):
         r = json.loads(line)
-        if r.get("recipe") == RECIPE:
+        if r.get("recipe") == a.recipe:
             auto[r["id"]] = r
     rows = []
     for pid, r in auto.items():
@@ -172,7 +234,7 @@ def calibrate(a):
         eye = DESK / "masks-fixed" / f"{pid}.png"
         if not eye.exists():
             continue
-        m = binary(DESK / "masks-auto" / f"{pid}.png")
+        m = binary(DESK / folder / f"{pid}.png")
         g = agreement(m, binary(eye, m.shape[::-1]))
         recipe = json.loads((DESK / "masks-fixed" / f"{pid}.json").read_text()) if (DESK / "masks-fixed" / f"{pid}.json").exists() else {}
         handwork = any(recipe.get(k) for k in ("detail", "add", "addSam", "addPoly", "cut", "cutPoly"))
@@ -285,7 +347,9 @@ def main():
     r = sub.add_parser("run")
     r.add_argument("--ids", default="fixed", help="fixed, train, or a file of ids")
     r.add_argument("--part", default="1/1")
-    sub.add_parser("calibrate")
+    r.add_argument("--recipe", type=int, default=RECIPE, choices=sorted(RECIPES))
+    k = sub.add_parser("calibrate")
+    k.add_argument("--recipe", type=int, default=RECIPE, choices=sorted(RECIPES))
     s = sub.add_parser("sheet")
     s.add_argument("id")
     c = sub.add_parser("accept")
