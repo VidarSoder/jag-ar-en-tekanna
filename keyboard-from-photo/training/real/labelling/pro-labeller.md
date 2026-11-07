@@ -26,7 +26,14 @@ The tool, with this Mac's Python (numpy, Pillow, scipy, mlx_vlm with SAM 3) and 
 ## Each photo
 Everything the review already does (look at the sheet and crops yourself, keep or drop with the reason, which board
 with evidence: the source page, branding, `training/sources/keyboard-catalog-2026-11-01.csv`, web research as text;
-every board field and colour with its status and sources; corners; unusual caps), and **the mask made exact**:
+every board field and colour with its status and sources; corners; unusual caps), and **the mask made exact**.
+
+**Research, don't settle for "uncertain".** A field the photo cannot show is often written down: once the board is
+named, read the photo's own source page (the wiki, shop or forum page in its record) and, when that is not enough,
+search the web for the board (as text, never sending the photo) for its switches and build, profile, layout, size,
+language and colours. Confirm a field from text only when the source is about this exact board and nothing in the photo
+contradicts it, and name the source. "Uncertain" is right only when you looked and found nothing certain; then say
+where you looked ("deskthority page has no switch type; two shop listings disagree"), never "the page was not read".
 
 - Judge the mask on the overlay at full size: it must cover the keyboard (case and keys) and nothing else: no
   cable, plug, wrist rest, hand, desk, reflection or second device; no bite out of the case.
