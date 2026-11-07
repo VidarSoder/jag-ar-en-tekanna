@@ -12,6 +12,7 @@ labeller looks.
     ... run|calibrate --recipe 2                     # recipe 2: SAM again on tiles along the edge (masks-auto-r2/)
     HF_HOME=~/julhus-run/hf $PY $A sheet <id>       # the auto mask's sheets to judge (made now if the run has not)
     $PY $A accept <id> --note "..."                  # judged exact edge by edge: it becomes masks-fixed/<id>.png
+    $PY $A accept <id> --cut-poly x y x y x y ...    # ... with a small edit the eye found (also --add-poly; shares)
 
 The first calibration (2026-11-07, 241 photos fixed by eye): the auto mask was exact (99 % of its edge within 2 px of
 the eye's) on 87 %; agreement with BiRefNet and BEN2 proved exactness for only 15-25 % of photos (those models are 4-5
@@ -35,7 +36,7 @@ import time
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 HERE = Path(__file__).resolve().parent
@@ -332,11 +333,20 @@ def accept(a):
     m, rec = auto_record(a.id)
     if m is None:
         sys.exit(f"{a.id}: no auto mask")
+    H, W = m.shape
+    for poly, keep in [(p, True) for p in a.add_poly] + [(p, False) for p in a.cut_poly]:
+        if len(poly) < 6 or len(poly) % 2:          # a small edit the eye found on an otherwise exact auto mask (a spur, a tab)
+            sys.exit("--add-poly / --cut-poly need three or more x y pairs (shares)")
+        canvas = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(canvas).polygon([(poly[i] * W, poly[i + 1] * H) for i in range(0, len(poly), 2)], fill=255)
+        inside = np.asarray(canvas) > 127
+        m = (m | inside) if keep else (m & ~inside)
     out = DESK / "masks-fixed"
     out.mkdir(parents=True, exist_ok=True)
     Image.fromarray(m.astype(np.uint8) * 255).save(out / f"{a.id}.png")
     recipe = {"id": a.id, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "from": "mask-auto.py", "recipe": RECIPE,
-              "model": mf.MODEL, "take": [TAKE], "minus": list(MINUS), "auto": rec, "note": a.note}
+              "model": mf.MODEL, "take": [TAKE], "minus": list(MINUS), "auto": rec, "note": a.note,
+              "addPoly": a.add_poly, "cutPoly": a.cut_poly}
     (out / f"{a.id}.json").write_text(json.dumps(recipe, indent=1) + "\n")
     print(out / f"{a.id}.png", f"area {m.mean():.4f}")
 
@@ -355,6 +365,10 @@ def main():
     c = sub.add_parser("accept")
     c.add_argument("id")
     c.add_argument("--note", default="", help="what was checked (e.g. '19 edge zooms: on the case edge')")
+    c.add_argument("--add-poly", type=float, nargs="+", action="append", default=[],
+                   help="a polygon x y x y ... (shares) put into the accepted mask: a thin part the auto mask left out")
+    c.add_argument("--cut-poly", type=float, nargs="+", action="append", default=[],
+                   help="a polygon x y x y ... (shares) taken out of the accepted mask: a spur or a sliver the auto mask kept")
     a = ap.parse_args()
     {"run": run, "calibrate": calibrate, "sheet": sheet, "accept": accept}[a.cmd](a)
 
