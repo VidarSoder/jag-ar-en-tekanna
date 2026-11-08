@@ -18,6 +18,11 @@ the eye's) on 87 %; agreement with BiRefNet and BEN2 proved exactness for only 1
 px off at the edge themselves, and once all three made the same 190 px mistake). So every auto mask is still judged by
 eye, edge by edge (`sheet`, then `accept` or mask-fix.py), but the eye starts from a mask that is usually right.
 
+Recipe 2 (SAM again on tiles along the edge) was tried on 2026-11-08 against the 297 masks made by hand: exact on 68 %
+(recipe 1: 87 %), closer to the eye's mask on 16 photos, further on 210, and on the 42 with hand work 16 exact against
+14. Its outline moves by 1-2 px from recipe 1's, below what masks made from SAM's own whole-crop masks can judge, and it
+costs about five times the time, so recipe 1 stays the labeller's start.
+
 Writes, on the review desk (training/data/real-review/, git-ignored, private):
 - masks-auto/<id>.png   SAM's mask at the photo's size (0 / 255)
 - auto.jsonl            one line a photo: SAM's score, pieces, and the agreement with BiRefNet and BEN2 (IoU; edge

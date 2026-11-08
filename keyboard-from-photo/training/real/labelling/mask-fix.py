@@ -19,6 +19,7 @@ mask (train/masks/<id>.png, letterboxed to 512), writes
     HF_HOME=~/julhus-run/hf $PY $M make <id> [--take keyboard:0 ...] [--minus cable ...] [--cut x0 y0 x1 y1 ...]
                                        [--add x0 y0 x1 y1 ...] [--add-sam x0 y0 x1 y1 prompt ...] [--add-poly x y x y x y ...] [--cut-poly x y x y x y ...] [--box x0 y0 x1 y1]
                                        [--detail x0 y0 x1 y1 ...]
+                                       [--hole-poly x y x y x y ...] [--white-backdrop level grow x0 y0 x1 y1 ...]
                                        [--no-fill] [--largest N]
     $PY $M look <id> x0 y0 x1 y1 [--auto|--trained]  # one box, the outline 1 px over the photo, scaled up (left the photo
                                        # alone); the fixed mask, or mask-auto.py's, or the trained one
@@ -27,7 +28,10 @@ mask (train/masks/<id>.png, letterboxed to 512), writes
 Boxes and crops are shares of the photo (0-1). A mask reference is prompt (all of that prompt's masks) or prompt:i.
 --cut and --add are boxes taken out of or put into the mask after SAM (for a sliver SAM will not part; say so in the
 review); --add-poly is a polygon put into the mask, for a thin part along an edge (a clear bottom plate, a lip) that SAM
-leaves out and a box cannot follow, --cut-poly one taken out (a slanted cast shadow); --box gives SAM a box prompt round the case (the detector, with the text). SAM runs on a crop round the board
+leaves out and a box cannot follow, --cut-poly one taken out (a slanted cast shadow), --hole-poly one taken out after
+the holes are filled (an object lying on the board inside its outline, such as a pen in its tray), --white-backdrop
+sets the outline by brightness inside a box where the backdrop is clipped white (vents and fins SAM cuts through; the
+mask grown a few px, the sweep's pixels taken out; never where a shadow lies); --box gives SAM a box prompt round the case (the detector, with the text). SAM runs on a crop round the board
 (default: the trained mask's box and 12 % round it), so its 288-px masks cover the board, not the whole photo; results
 are cached per crop and prompt in cache/sam3/.
 """
@@ -291,6 +295,11 @@ def main():
                            help="a polygon x y x y ... (shares) taken out of the mask after SAM")
             p.add_argument("--detail", type=float, nargs=4, action="append", default=[],
                            help="SAM again on this tighter crop (more pixels on an edge); inside it its masks replace the main ones")
+            p.add_argument("--hole-poly", type=float, nargs="+", action="append", default=[],
+                           help="a polygon x y x y ... (shares) taken out after the holes are filled: an object lying on the board (a pen in its tray)")
+            p.add_argument("--white-backdrop", type=float, nargs=6, action="append", default=[], metavar=("LEVEL", "GROW", "X0", "Y0", "X1", "Y1"),
+                           help="inside this box the backdrop is clipped white: the mask is grown GROW px and every pixel whose darkest "
+                                "channel is LEVEL or more taken out (the exact outline against a blown-out sweep; not where a shadow lies)")
             p.add_argument("--no-fill", action="store_true", help="keep holes (default: holes inside the board filled)")
             p.add_argument("--largest", type=int, default=0, help="keep only the N largest parts (0: all)")
             p.add_argument("--note", default="")
@@ -380,6 +389,17 @@ def main():
         canvas = Image.new("L", (W, H), 0)
         ImageDraw.Draw(canvas).polygon([(poly[i] * W, poly[i + 1] * H) for i in range(0, len(poly), 2)], fill=255)
         new |= np.asarray(canvas) > 127
+    if a.white_backdrop:
+        rgb = np.asarray(photo.convert("RGB"))
+    for level, grow, *b in a.white_backdrop:                 # a clipped white sweep: its pixels are the outline's outside, exactly
+        x0, y0, x1, y1 = px_box(tuple(b), photo.size)
+        grown = ndimage.binary_dilation(new, iterations=int(grow))
+        board = grown & (rgb.min(axis=2) < level)
+        lab, n = ndimage.label(board)                        # only what touches SAM's board, not a speck on the sweep
+        if n:
+            touch = np.unique(lab[new & board])
+            board = np.isin(lab, touch[touch > 0])
+        new[y0:y1, x0:x1] = board[y0:y1, x0:x1]
     for b in a.cut:
         x0, y0, x1, y1 = px_box(b, photo.size)
         new[y0:y1, x0:x1] = False
@@ -391,6 +411,12 @@ def main():
         new &= ~(np.asarray(canvas) > 127)
     if not a.no_fill:
         new = ndimage.binary_fill_holes(new)
+    for poly in a.hole_poly:                                 # an object lying on the board inside its outline: a hole the fill must not close
+        if len(poly) < 6 or len(poly) % 2:
+            sys.exit("--hole-poly needs three or more x y pairs")
+        canvas = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(canvas).polygon([(poly[i] * W, poly[i + 1] * H) for i in range(0, len(poly), 2)], fill=255)
+        new &= ~(np.asarray(canvas) > 127)
     if a.largest:
         lab, n = ndimage.label(new)
         if n > a.largest:
@@ -401,7 +427,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     Image.fromarray(new.astype(np.uint8) * 255).save(out / f"{a.id}.png")
     recipe = {"id": a.id, "at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "model": MODEL, "res": RES,
-              "threshold": THRESHOLD, "crop": crop, "box": box, "take": a.take, "minus": a.minus, "detail": a.detail, "add": a.add, "addSam": a.add_sam, "addPoly": a.add_poly, "cut": a.cut, "cutPoly": a.cut_poly,
+              "threshold": THRESHOLD, "crop": crop, "box": box, "take": a.take, "minus": a.minus, "detail": a.detail, "add": a.add, "addSam": a.add_sam, "addPoly": a.add_poly, "cut": a.cut, "cutPoly": a.cut_poly, "holePoly": a.hole_poly, "whiteBackdrop": a.white_backdrop,
               "fill": not a.no_fill, "largest": a.largest, "size": [W, H], "area": round(float(new.mean()), 5),
               "scores": {p: [round(s, 3) for s, _ in got] for p, got in found.items()}, "note": a.note}
     (out / f"{a.id}.json").write_text(json.dumps(recipe, indent=1) + "\n")
