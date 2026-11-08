@@ -19,6 +19,36 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-08, 20:00 (t2 is scored: better on language, profile and mask, clearly worse on layout and standard).**
+t2 finished its 70,000 steps at 12:25; the Air's `runs/t2/model.pt` matches the Studio's by sha-256. Scored with the
+three commands below (`runs/t2/gold-scores.json`, `finder-scores.json`, `compare-heads.json`). t2 against t1 on the
+same 301 gold photos (without laptops), and against f1 on the 117 references:
+
+| Head | t2 | Separate | Photos only t2 / only the other read right |
+|---|---|---|---|
+| Gold mask | 0.9291 | 0.9203 | |
+| Language | 0.6930 | 0.6186 | 31 / 15 |
+| Profile | 0.2650 | 0.2308 | 37 / 29 |
+| Reference (layout) | 0.7486 | 0.8629 | 8 / 28 |
+| Standard | 0.7176 | 0.8704 | 13 / 59 |
+| Build | 0.4615 | 0.5000 | 16 / 24 |
+| Size | 0.7708 | 0.7841 | 26 / 30 |
+| Keys, public: recall, perfect | 0.8348, 0.1385 | 0.8423, 0.1692 | |
+| Keys, private: recall, perfect | 0.9883, 0.4615 | 0.9904, 0.5000 | |
+
+- Of the 5 heads `compare-heads.py` marks worse (margin 0.02), **two are real: reference and standard**. "Perfect" is
+  2 photos on each key set (9 against 11 of 65, 24 against 26 of 52), and build is 16 against 24: within noise.
+- **Standard:** 40 of the 59 photos t2 lost are boards with no standard that it calls iso or ansi. It answers "none"
+  on 23 photos where the truth has 74 and t1 has 71. The rest are iso and ansi swapped (19); the same swap is 16 of
+  the 28 lost references. Size shows the same habit: 22 of its 30 losses are "other" read as a named size.
+  Not known why yet; held-out synthetic standard is 0.989, so the synthetic sets do not show it.
+- t2 is a teacher, not a shipped model, so nothing ships from this and r3 was not compared. Until t3: take reference
+  and standard from t1 when labelling, language and profile from t2. The gold mask has been flat since step 25,000
+  (held-out 0.9128 to 0.9139); t2 still trained on the old automatic masks.
+- At 20:00 the labeller is at 1,641 of 2,395 photos (853 exact masks, batch 62) and waits for the Pro account's weekly
+  Claude limit (resets 2026-11-09 19:00); the runner retries every 30 min and resumes by itself. Batches 46-62 are
+  committed on the Pro and not merged to the Air yet. Studio idle; the 5070 still renders.
+
 **2026-11-08, 09:30 (handoff report: the Air may be offline, the work runs on the Pro and the Studio).** Written
 so a new session (or another Claude account) can take over cold. The owner's wishes in force: the model's quality
 first; **exact masks on the real photos are the important part** (2026-11-07); "label every single photo"; the Air
