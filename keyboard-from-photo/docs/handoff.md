@@ -19,6 +19,107 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-08, 09:30 (handoff report: the Air may be offline, the work runs on the Pro and the Studio).** Written
+so a new session (or another Claude account) can take over cold. The owner's wishes in force: the model's quality
+first; **exact masks on the real photos are the important part** (2026-11-07); "label every single photo"; the Air
+may lose its internet, so nothing may depend on it.
+
+*What runs where (nothing needs the Air):*
+
+| Machine | Job | Where to look | How to stop |
+|---|---|---|---|
+| Studio (`vidar@vidars-mac-studio`) | t2 trains, step 66,350 of 70,000 at 08:52 (3.55 s/step, done about 12:30 on 11-08); its memory guard restarts it after a squeeze or crash | `~/Desktop/develop/keyboard-training/logs/t2.log`, `t2.guard.log` | `reader-studio.sh stop t2` (from the Air) or `touch ~/Desktop/develop/keyboard-training/logs/t2.stop` |
+| Pro (`vidarsoderquist@vidars-macbook-pro`) | the careful labeller, Claude Code headless, batches of 25 (`run-on-pro.sh`, brief `pro-labeller.md`) | `keyboard-from-photo/training/data/real-review/progress.log` and `runner.log` in the Pro's checkout `~/Desktop/develop/jag-ar-en-tekanna` | `touch .../real-review/PAUSE` (the batch ends first); start again: delete PAUSE, then the nohup line in run-on-pro.sh's header |
+| Pro | `reader/studio-copy-on-pro.sh t2`: copies t2 to `/Volumes/SSD/seetangent/runs-keyboard/t2` every 10 min; at the end copies once more, checks model.pt and model-last.pt by sha-256 against the Studio, logs "the Studio is free" and ends | `/Volumes/SSD/seetangent/reader-heartbeat-studio.log` (lines marked `[pro]`) | `kill $(cat /tmp/kb-studio-copy-t2.pid)` |
+| RTX 5070 (`seekopp-gpu`) | path-traced key sets (`keep-cycles.sh` from cron), the odd-shape lean | `~/seetangent-gpu/keys-cycles-out/run.log` | see 2026-11-05 below |
+
+When t2 ends the Studio is idle on its own (trainer and guard exit; nothing relaunches; Darkbloom keeps running and
+must never be touched). Still to do then, from the Air (the scoring the Air watcher would have done; its watcher died
+when the Air lost the Studio and is not needed until then):
+
+    rsync -a --exclude '*.tmp' --exclude checkpoint.pt --exclude model-last.pt \
+      vidar@vidars-mac-studio:Desktop/develop/jag-ar-en-tekanna/keyboard-from-photo/training/runs/t2/ keyboard-from-photo/training/runs/t2/
+    PY=mug-from-photo/training/.venv/bin/python
+    time-tracking/bin/timelog run --activity "keyboard-from-photo: gold score t2" -- $PY keyboard-from-photo/training/reader/score-gold.py t2
+    time-tracking/bin/timelog run --activity "keyboard-from-photo: key head t2 on the references" -- \
+      $PY keyboard-from-photo/training/keys/score-finder.py keyboard-from-photo/training/runs/t2 --references --gold keyboard-from-photo/eval/gold
+    $PY keyboard-from-photo/training/reader/compare-heads.py --one t2 --step1 t1-large-dinov3 --keys f1
+
+Do **not** restart `reader-studio.sh t2` for this: it launches training. t2's held-out scores (from `t2.log`):
+
+| Step | Gold mask | Synth mask | Ref | Language | Profile |
+|---|---|---|---|---|---|
+| 25,000 | 0.9128 | 0.9812 | 0.946 | 0.817 | 0.650 |
+| 30,000 | 0.9137 | 0.9816 | 0.953 | 0.823 | 0.65 |
+| 35,000 | 0.9115 | 0.9838 | 0.958 | 0.834 | 0.681 |
+| 40,000 | 0.9086 | 0.9845 | 0.965 | 0.821 | 0.682 |
+| 45,000 | 0.9131 | 0.9850 | 0.972 | 0.823 | 0.697 |
+
+*The real-photo review (the most important work now).* Goal: every real photo in `real/train` (2,395) reviewed by
+eye, kept or dropped, the board named with evidence, every field confirmed only with a source, and **an exact mask**
+for every kept photo; then the odd-shape photos. At 08:51 on 11-08: **1,216 photos reviewed (batch 45), 646 exact
+masks**, about half the photos kept (the drops are mostly shop cut-outs on white, keycap and group-buy renders).
+About 25 min a batch now; the Claude usage limit (5 hours) pauses it, and the runner waits that out by itself.
+- The records: `real-review/reviews.jsonl` (append-only; a later record of an id supersedes; format in
+  `real/labelling/README.md`, "Reviews by eye"), masks in `real-review/masks-fixed/<id>.png` with a recipe
+  `<id>.json`, sheets in `real-review/sheets/<id>/`. All private and git-ignored; `photo-review.py mirror` copies
+  them to `/Volumes/SSD/seetangent/` after each batch. The Air's copy holds only the first 70 records (and a PAUSE).
+- **How masks are made** (pro-labeller.md): `mask-auto.py sheet <id>` makes SAM 3's mask (keyboard, minus cables and
+  hands, holes filled), the edge zooms, and BiRefNet's and BEN2's distances; the labeller checks every zoom and
+  `accept`s it, or fixes it with `mask-fix.py` (SAM prompts, boxes, polygons, detail crops). 298 masks so far came
+  from accepted auto masks; the rest were made by hand.
+- **Checked by me**: three fixed masks edge by edge at full size (cable, shadow, lamp stem left out; tight on
+  the case), and a record's labels (confirmed only what is certain). One weakness found and fixed in the brief:
+  "uncertain: the page was not read". The labeller must now read the source page and search by board name first;
+  confirmed values per batch rose from about 100 to about 156.
+- **Auto-mask calibration** (`mask-auto.py calibrate`, 241 hand-made masks): the auto mask was exact (p99 edge
+  distance ≤ 2 px) on 87 %, but no rule on its agreement with BiRefNet and BEN2 proves exactness for more than
+  15-25 % of photos (once all three made the same 190 px mistake), so **every mask is still judged by eye**.
+  Recipe 2 (SAM again on edge tiles) was no better (68 % against 87 % on 297 hand-made masks) at five times the
+  time; recipe 1 stays. Auto masks of all 2,154 remaining train photos are made (`real-review/masks-auto/`,
+  `auto.jsonl`), so `sheet` is instant.
+- Missing from vocab.json, listed by the labeller (not changed while t2 trains; for t3): Japanese language
+  (ja-JP), the JIS standard, a Topre switch class, and layouts for about a dozen boards.
+- **Not used for training yet.** t2 trains on the old automatic masks. For t3: build a new real set from the
+  reviews (kept photos only, their masks-fixed masks, confirmed labels only, dropped photos out). Not written yet.
+
+*Odd-shape real photos* (the owner: popular non-rectangular boards are under-represented: about 45 of 966 real
+photos read, 0 confirmed split): `real/fetch-odd-shapes.py` with `sources/odd-shape-boards-2026-11-06.csv` (35
+boards) fetched 425 photos from Commons and Openverse to `/Volumes/SSD/seetangent/odd-shape-photo-search/`
+(ErgoDox 59, Corne 57, Natural 51, Q8/V8 47, Voyager 31 ...); shops answered 429 (rate limit by IP) and were left.
+Still to do: write `sources/odd-shape-photos-2026-11-06.csv`, set up `/Volumes/SSD/seetangent/real-photos-odd`,
+run judge-kind, mask-real, mask-second and check-real with `KB_REAL` pointing there, then the labeller reviews them
+(its brief already goes on to `real-photos-odd/` when `train/` is done).
+
+*Claude Code on the Pro (for switching accounts):* the CLI is `~/.local/bin/claude` (installed with the official
+installer; the desktop app's binary does not run over SSH). It is logged in on the Pro itself, separately from the
+Air's app. To change the account the labeller spends: on the Pro, `~/.local/bin/claude` then `/login` (or
+`/logout` first), in a terminal on the Pro; the runner picks it up at the next batch. Credentials are entered by
+the owner only. Every call is recorded by the Pro checkout's hooks in its own token ledger.
+
+*Keeping the two checkouts in step* (the Air: `~/personal/jag-ar-en-tekanna`; the Pro: its own checkout with
+`receive.denyCurrentBranch updateInstead`; both commit; integrate only with merge):
+- From the Pro to the Air: commit the Air's ledger and time log first (`git add time-tracking/records/time-log.jsonl
+  && git commit --allow-empty -m ...`: the pre-commit hook carries the ledger), then
+  `git fetch vidarsoderquist@vidars-macbook-pro:Desktop/develop/jag-ar-en-tekanna main:refs/remotes/pro/main` and
+  `git merge pro/main`. The ledger merges itself (its merge driver); the time log conflicts every time: keep every
+  line of both sides (base + ours' new lines + theirs' new lines; check each line is JSON), then commit.
+- From the Air to the Pro: a push fails while the Pro's tree is dirty, and the labeller keeps it dirty. So copy the
+  changed files to the Pro (a running script: copy to `<file>.new`, then `mv`), commit them there with explicit
+  paths, and merge back as above.
+- The ledger guard misreads some commands: `grep -n` or `head -n` in a command with `git commit` reads as
+  `commit -n`; `rm -f` with `git push` reads as a force-push; naming the ledger file is blocked. Split such commands.
+
+*Other sessions:* "Label all real keyboard photos (Claude review)" (`local_43b955f0-…`, on the Air) did the pilot
+and the first 70 reviews, then the owner's HP 960 Ergonomic product layout (c0a19d0); its review is paused (PAUSE
+on the Air's copy) since the Pro took over. "port-the-keyboard-builde…" (`local_4c656ef9-…`) is idle.
+
+*Next, in order:* (1) when t2 ends: the scoring above, then compare with r3/t1 and decide what ships (the ship rule
+in memory: better on average, no set more than 1 point worse); (2) keep the labeller going to the end of `train/`,
+merging the Pro's commits now and then; (3) the odd-shape photos through the pipeline; (4) the t3 real set from the
+reviews (exact masks, confirmed labels) and the vocab additions; (5) t3, with keys-o1..o10 and the 5070's newer
+chunks.
+
 **2026-11-04, 11:00 (the one model says what each key is; knobs and rollers on the case).** The owner: the
 teacher must say not only "here is a key, this is its outline" but "this is the knob in the Esc place", "this is
 Caps Lock", "this cap is missing", and recognise knobs and other odd things, so that it can label the real photos
