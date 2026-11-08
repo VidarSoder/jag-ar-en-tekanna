@@ -20,7 +20,7 @@ mask (train/masks/<id>.png, letterboxed to 512), writes
                                        [--add x0 y0 x1 y1 ...] [--add-sam x0 y0 x1 y1 prompt ...] [--add-poly x y x y x y ...] [--cut-poly x y x y x y ...] [--box x0 y0 x1 y1]
                                        [--detail x0 y0 x1 y1 ...]
                                        [--hole-poly x y x y x y ...] [--white-backdrop level grow x0 y0 x1 y1 ...]
-                                       [--no-fill] [--largest N]
+                                       [--no-fill] [--minus-last [--strand-level L]] [--largest N]
     $PY $M look <id> x0 y0 x1 y1 [--auto|--trained]  # one box, the outline 1 px over the photo, scaled up (left the photo
                                        # alone); the fixed mask, or mask-auto.py's, or the trained one
     $PY $M edges <id> [--trained]      # the edge sheet again (or the trained mask's, to judge it edge by edge)
@@ -301,6 +301,12 @@ def main():
                            help="inside this box the backdrop is clipped white: the mask is grown GROW px and every pixel whose darkest "
                                 "channel is LEVEL or more taken out (the exact outline against a blown-out sweep; not where a shadow lies)")
             p.add_argument("--no-fill", action="store_true", help="keep holes (default: holes inside the board filled)")
+            p.add_argument("--minus-last", action="store_true",
+                           help="take the --minus masks away again at the very end, after the polygons and the fill: thin cables or "
+                                "wires lying across the board, cut out along their strands even where a polygon adds the board under them")
+            p.add_argument("--strand-level", type=float, default=None,
+                           help="with --minus-last: cut only the pixels of the --minus masks darker than this grey (a dark wire "
+                                "over light caps: SAM's mask of a thin wire is wider than the wire)")
             p.add_argument("--largest", type=int, default=0, help="keep only the N largest parts (0: all)")
             p.add_argument("--note", default="")
     k = sub.add_parser("look")
@@ -364,6 +370,7 @@ def main():
             m &= ~pick(found, r)
         return m
     new = combine(found)
+    gone = np.logical_or.reduce([pick(found, r) for r in a.minus if found.get(r.partition(":")[0])] or [np.zeros_like(new)])
     for d in a.detail:                                       # a tighter crop's masks, inside it, keeping a 3 % margin of the main ones
         x0, y0, x1, y1 = px_box(d, photo.size)
         mx_, my_ = round((x1 - x0) * 0.03), round((y1 - y0) * 0.03)
@@ -417,6 +424,10 @@ def main():
         canvas = Image.new("L", (W, H), 0)
         ImageDraw.Draw(canvas).polygon([(poly[i] * W, poly[i + 1] * H) for i in range(0, len(poly), 2)], fill=255)
         new &= ~(np.asarray(canvas) > 127)
+    if a.minus_last:                                         # strands lying across the board: out, after everything that added
+        if a.strand_level is not None:                       # only the strand's own dark pixels, not SAM's halo round a thin wire
+            gone &= np.asarray(photo.convert("L")) < a.strand_level
+        new &= ~gone
     if a.largest:
         lab, n = ndimage.label(new)
         if n > a.largest:
@@ -428,7 +439,7 @@ def main():
     Image.fromarray(new.astype(np.uint8) * 255).save(out / f"{a.id}.png")
     recipe = {"id": a.id, "at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "model": MODEL, "res": RES,
               "threshold": THRESHOLD, "crop": crop, "box": box, "take": a.take, "minus": a.minus, "detail": a.detail, "add": a.add, "addSam": a.add_sam, "addPoly": a.add_poly, "cut": a.cut, "cutPoly": a.cut_poly, "holePoly": a.hole_poly, "whiteBackdrop": a.white_backdrop,
-              "fill": not a.no_fill, "largest": a.largest, "size": [W, H], "area": round(float(new.mean()), 5),
+              "fill": not a.no_fill, "minusLast": a.minus_last, "strandLevel": a.strand_level, "largest": a.largest, "size": [W, H], "area": round(float(new.mean()), 5),
               "scores": {p: [round(s, 3) for s, _ in got] for p, got in found.items()}, "note": a.note}
     (out / f"{a.id}.json").write_text(json.dumps(recipe, indent=1) + "\n")
     fixed_sheet(photo, new, old, sheets / "mask-fixed.jpg")
