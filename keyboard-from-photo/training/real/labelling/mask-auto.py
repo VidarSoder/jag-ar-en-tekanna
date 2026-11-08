@@ -359,6 +359,8 @@ def accept(a):
         ImageDraw.Draw(canvas).polygon([(poly[i] * W, poly[i + 1] * H) for i in range(0, len(poly), 2)], fill=255)
         inside = np.asarray(canvas) > 127
         m = (m | inside) if keep else (m & ~inside)
+    if a.add_poly:                                  # many small added polygons (a measured edge) can leave pinholes between them
+        m = ndimage.binary_fill_holes(m)
     for box in a.cut_backdrop:                      # backdrop seen through gaps (between caps) that the auto mask kept
         m = cut_backdrop(a.id, m, box, a.backdrop_tol)
     out = DESK / "masks-fixed"
