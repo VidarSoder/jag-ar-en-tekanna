@@ -351,6 +351,38 @@ def cut_backdrop(id, m, box, tol):
     return m & ~cut
 
 
+def set_dark(id, m, box):
+    """Inside a box (shares) drawn tight round a dark part of the board against a light backdrop (a laptop keyboard's
+    mounting tab on a white sweep), the mask is set by brightness: pixels darker than Otsu's threshold of the box are in,
+    lighter ones out, so the part is in to its own edge and the backdrop seen through its holes stays out."""
+    H, W = m.shape
+    grey = np.asarray(Image.open(DESK / "originals" / f"{id}.jpg").convert("L").resize((W, H)), np.float32)
+    x0, y0, x1, y1 = int(box[0] * W), int(box[1] * H), int(np.ceil(box[2] * W)), int(np.ceil(box[3] * H))
+    g = grey[y0:y1, x0:x1]
+    hist = np.bincount(g.astype(np.uint8).ravel(), minlength=256).astype(np.float64)
+    levels = np.arange(256)
+    best, t = -1.0, 128
+    for k in range(1, 256):                         # Otsu: the threshold that best splits the box's two brightnesses
+        w0, w1 = hist[:k].sum(), hist[k:].sum()
+        if w0 == 0 or w1 == 0:
+            continue
+        between = w0 * w1 * ((hist[:k] @ levels[:k]) / w0 - (hist[k:] @ levels[k:]) / w1) ** 2
+        if between > best:
+            best, t = between, k
+    m = m.copy()
+    before = m[y0:y1, x0:x1].copy()
+    part = g < t
+    holes, n = ndimage.label(ndimage.binary_fill_holes(part) & ~part)
+    sizes = ndimage.sum(np.ones_like(holes), holes, range(1, n + 1))
+    for k, s in enumerate(sizes, 1):                # a glint on the metal is not a hole: only enclosed light areas of 20 px or more stay out
+        if s < 20:
+            part[holes == k] = True
+    m[y0:y1, x0:x1] = part
+    print(f"  set by brightness in {box} (threshold {t}): {int((m[y0:y1, x0:x1] & ~before).sum())} px in, "
+          f"{int((before & ~m[y0:y1, x0:x1]).sum())} px out")
+    return m
+
+
 def accept(a):
     """The auto mask, judged exact edge by edge, becomes the photo's fixed mask (masks-fixed/), with where it came from."""
     m, rec = auto_record(a.id)
@@ -368,12 +400,14 @@ def accept(a):
         m = ndimage.binary_fill_holes(m)
     for box in a.cut_backdrop:                      # backdrop seen through gaps (between caps) that the auto mask kept
         m = cut_backdrop(a.id, m, box, a.backdrop_tol)
+    for box in a.set_dark:                          # a dark part with holes against a light backdrop, set by brightness
+        m = set_dark(a.id, m, box)
     out = DESK / "masks-fixed"
     out.mkdir(parents=True, exist_ok=True)
     Image.fromarray(m.astype(np.uint8) * 255).save(out / f"{a.id}.png")
     recipe = {"id": a.id, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "from": "mask-auto.py", "recipe": RECIPE,
               "model": mf.MODEL, "take": [TAKE], "minus": list(MINUS), "auto": rec, "note": a.note,
-              "addPoly": a.add_poly, "cutPoly": a.cut_poly, "cutBackdrop": a.cut_backdrop, "backdropTol": a.backdrop_tol}
+              "addPoly": a.add_poly, "cutPoly": a.cut_poly, "cutBackdrop": a.cut_backdrop, "backdropTol": a.backdrop_tol, "setDark": a.set_dark}
     (out / f"{a.id}.json").write_text(json.dumps(recipe, indent=1) + "\n")
     print(out / f"{a.id}.png", f"area {m.mean():.4f}")
 
@@ -399,6 +433,9 @@ def main():
     c.add_argument("--cut-backdrop", type=float, nargs=4, action="append", default=[], metavar=("X0", "Y0", "X1", "Y1"),
                    help="a box (shares) where the backdrop's colour seen through gaps the auto mask bridged is cut away")
     c.add_argument("--backdrop-tol", type=float, default=45.0, help="RGB distance to the backdrop's median for --cut-backdrop")
+    c.add_argument("--set-dark", type=float, nargs=4, action="append", default=[], metavar=("X0", "Y0", "X1", "Y1"),
+                   help="a box (shares) tight round a dark part against a light backdrop (a mounting tab with holes) where "
+                        "the mask is set by brightness: darker than Otsu's threshold in, lighter out")
     a = ap.parse_args()
     {"run": run, "calibrate": calibrate, "sheet": sheet, "accept": accept}[a.cmd](a)
 
