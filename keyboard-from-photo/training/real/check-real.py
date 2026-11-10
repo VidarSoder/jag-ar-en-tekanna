@@ -14,7 +14,8 @@ Per photo, from its mask and the teacher's soft alpha:
   mask trained on is cut to the second's (cables and plugs at the case off); and our own reader (--reader, a run that
   beats r3 on gold) must see roughly the same thing (IoU from 0.5, "reader"): the teachers outline
   the most prominent object, so a whole computer, a monitor or a toy on the keys can satisfy both of
-  them while the reader, which looks for a keyboard, does not agree. Without it, how well the teacher's mask
+  them while the reader, which looks for a keyboard, does not agree (when the second teacher is the reader run
+  itself, t3 since 2026-11-10, its mask is the reader's view and the measure is the agreement). Without it, how well the teacher's mask
   matches our own reader's (training/runs/<--reader>, IoU, both letterboxed), a weaker judge;
 - kind: with training/data/real/kind.jsonl (judge-kind.py), a photo the image-text judge does not
   see as one computer keyboard (a switch, a keycap, a piano, an underside, several boards) is bad,
@@ -159,7 +160,10 @@ def main():
             return
     gold_hashes = [dhash(Image.open(GOLD / e["photo"])) for e in gold["keyboards"] + gold["wide"]] + private_hashes
     reader = args.reader
-    net = load_run(PART / "training" / "runs" / reader)
+    # The reader run as the second teacher too (t3, 2026-11-10): its own mask (masks-<second>, mask-second.py) is what the
+    # reader sees, so the reader measure is that agreement, not the run read again here (on the CPU: hours for a big run).
+    same = bool(second) and reader == second
+    net = None if same else load_run(PART / "training" / "runs" / reader)
     kinds = {}
     if (REAL / "kind.jsonl").exists():
         kinds = {r["id"]: r for r in map(json.loads, (REAL / "kind.jsonl").open())}
@@ -196,7 +200,7 @@ def main():
         m = {**measures(mask, alpha), "agree": agree}
         v, why = verdict(m)
         if other:
-            m["reader"] = agreement(net, photo, mask)
+            m["reader"] = agree if same else agreement(net, photo, mask)
             if m["reader"] < READER:
                 v, why = "bad", why + ["reader"]
         if kinds:

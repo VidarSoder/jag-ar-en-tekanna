@@ -297,6 +297,9 @@ training/
 │   │                  repeats of the main set left out; judged in its own folder (real-photos-owner), then
 │   ├── merge-real-folder.py  merges a folder judged on its own into the main real photos (photos, masks, the judges'
 │   │                  rows, train/), so the labeller takes its photos without real/train being judged again
+│   ├── make-real-set.py  the one real set the trainer reads (REAL=<folder>): the reviewed set first (exact masks,
+│   │                  confirmed values), then every photo the two mask judges passed in judged folders (check-real.py's
+│   │                  train/), minus what the reviews dropped and repeats across folders; hard links, report.json
 │   ├── fetch-reference.py  the catalogue's 14,279 pictures onto the SSD (data/reference), fetched once: shop
 │   │                  and forum pictures, trained on but kept private (the owner, 2026-11-01): never committed,
 │   │                  shown on a page or used as test photos; fetch-real.py copies them into data/real from here
@@ -378,6 +381,8 @@ training/
 │   │                  name, the collection's own tags (hints, often wrong) and title; no photos, no licence (private)
 │   ├── odd-shape-boards-2026-11-06.csv  the 35 popular non-rectangular boards fetch-odd-shapes.py searches for: kind,
 │   │                  a shop-title pattern and search words
+│   ├── odd-shape-photos-2026-11-06.csv  the 455 photos fetch-odd-shapes.py found (id, source, links, licence, author,
+│   │                  board, kind, file, fetch status; shop pictures private, links only)
 │   ├── backgrounds.json, scenery.json  the background photos, table surfaces and room panoramas behind the synthetic
 │   │                  boards (copied from mug-from-photo's sets, each with its source, licence and credit)
 │   ├── models3d.json  every downloaded 3D model and material: source, page, credit, licence, what it is

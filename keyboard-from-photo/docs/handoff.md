@@ -19,6 +19,37 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-10, 18:00 (every real photo we have into training).** The owner: "make sure we get all the photos we have of
+real keyboards for training". Counted where they stood:
+- **Main real set** (Pro, `/Volumes/SSD/seetangent/real-photos`): 24,936 photos fetched (3,906 failed, 309 left out).
+  Only 2,395 ever reached `train/`. **12,972 were "unjudged" because BEN2 never made their second mask** (it did 7,854),
+  and **5,209 had no masks or kind at all** (2,013 wc, 1,252 COCO, 876 Open Images, 513 Deskthority, shops). Of the judged
+  ones, 1,831 were bad only on `agree` with BEN2; t3 is the better judge for those (calibration in mask-second.py).
+- **Odd-shape photos** (`odd-shape-photo-search/`, 425 fetched): never judged. Their list is now
+  `training/sources/odd-shape-photos-2026-11-06.csv` (photo_lists.py reads it: 455 rows).
+- **The owner's collection** (6,862): being judged (sections below).
+- **Reviewed:** 2,232 photos; `real-reviewed-3` remade on the Pro with the 181-name vocab: **1,174 photos with exact masks**
+  (1,049 dropped, 9 masks unfixable).
+
+What runs (Studio, queued behind the owner's check; Darkbloom untouched):
+- The Pro copied the main set (photos, lite masks and alphas, fetched and kind rows) and the odd photos to the Studio
+  (`keyboard-training/data/real-photos-main`, `real-photos-odd`; the Pro's `/tmp/kb-to-studio.sh` touches
+  `logs/more-copied`). The Pro's real-photos is unchanged, and the labeller's `train/` too.
+- `tools/owner-import/judge-more.sh`: per folder (odd, then main), lite masks where missing, t3's masks in two halves at
+  once (one process kept the GPU 37 % busy), the kind judge where missing, then check-real (t3 at 0.96, t3 as the reader,
+  from `kfp/`). Logs `logs/more-judges.log`, `logs/real-photos-*-{t3,t3-1,mask0,mask1,check}.log`; ends with
+  `more-judges.done`. The main set's t3 masks take about 6 hours.
+- `tools/owner-import/make-all-set.sh`: then `training/real/make-real-set.py` (new) builds **`real-all-1`** in the Studio
+  checkout's training/data: real-reviewed-3 first, then every photo the judges passed in the owner, odd and main folders,
+  minus what the reviews dropped and repeats across folders (hard links). It ends with `logs/all-set.done`;
+  `report.json` has the counts. Train with `REAL=real-all-1` (reader-studio.sh).
+- `check-real.py` change: when the reader run is also the second teacher (t3), its mask (masks-t3) is the reader's view,
+  so the reader measure is the agreement and t3 is not read again. Before, that meant loading t3 on the CPU, hours per
+  folder. The owner's check, not started yet, uses it too.
+- The Air follows it under timelog (all-set.done). **Then:** look at a sample of real-all-1's judged photos by eye, and
+  start t4 `--from-run t3` with REAL=real-all-1 and the new key sets (keys-s1..s8, from the Pro's SSD).
+- Not retried: the 3,906 failed fetches (mostly dead links).
+
 **2026-11-10, 17:00 (every shape and size: 27 community layouts; t3 end to end).** The owner: "add all keyboards with all
 shapes and sizes to make this amazing". Of the 1,144 reviewed real photos, 912 had no layout the vocab names.
 - **27 of QMK's community layouts joined the library and the vocab** (`description/layouts/make-layouts.py` COMMUNITY,
@@ -44,6 +75,12 @@ shapes and sizes to make this amazing". Of the 1,144 reviewed real photos, 912 h
   t3's readings of the real photos (pseudo-labels) and for a split-aware step 1.
 - **Tests:** node 128, test_scenarios, test_end_to_end, test_key_finder, test_personalise, test_reader_ddp/shares and
   test_catalog_labels pass.
+- **Renders running (17:00, pushed d835e61 first):** key-finder sets keys-s1..s8 (seeds 1,001,000-1,024,999, 3,000 boards
+  each, about 54 min a set, so done around midnight) on the Pro: `keys-night-start.sh pro keys-shapes
+  /Volumes/SSD/seetangent/training-data/keys-shapes ...` from the Air under timelog. The copy `~/seetangent/keys-shapes` was
+  seeded from `~/seetangent/keys-night`, so the slow relay only carried the changes; it matches d835e61. In the first 500
+  boards 24 % were on the new layouts and 8 % JIS; photos checked by eye. 1024 px copies go to `.../keys-shapes-1024/`.
+  To stop: `touch /Volumes/SSD/seetangent/training-data/keys-shapes/keys-night.stop` on the Pro.
 - **Next:** t4 `--from-run t3` grows the layout head to 181 automatically (`model.fit_vocab`). It needs renders from
   1,001,000 (JIS and community) on the Pro or the 5070, and the machines need this code first (not committed yet). Later:
   relabel the odd-range sets (seeds 770,000-799,999 and 917,000-999,999), whose catalogue Alice, grid and numpad boards
