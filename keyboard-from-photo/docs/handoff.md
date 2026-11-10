@@ -19,6 +19,98 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-10, 10:30 (t3 scored; the reviews audited; gold's layout answers out of date).**
+- **t3** (`runs/t3`, 12,000 steps, ended 09:11) on gold against t2-real-last: ref 0.794 (0.789), language 0.800 (0.786), standard
+  0.900 (0.897), size 0.884 (0.894), profile 0.410 (0.355), build 0.697 (0.678), exposure 0.721 (0.708), split 0.993 (0.980), mask
+  0.929 (0.928); keys public perfect 0.215 (f1 0.169), recall 0.836. Nothing clearly worse. t1 still leads ref (0.863).
+- **Gold's layout answers are out of date:** 15 of t3's 36 ref misses are gold `qmk:fullsize_ansi`/`fullsize_iso` read as the
+  `_wkl` form, and by eye 15 of those 16 boards *are* winkeyless (Model Ms, Olivettis, NEC APC, Dell GYIAT101, Mitsumi, Unitek;
+  `logitech-wireless-keyboard-k520r` is t3's own miss). Gold's rule ("104/105 keys is fullsize") predates the `_wkl` refs.
+  **Fixed (the owner's go, 10:40):** 16 answers corrected after a look at each zoomed bottom row (8 to `fullsize_iso_wkl`, 4 to
+  `fullsize_ansi_wkl`, 3 US Model Ms to `catalog:ibm-model-m-101`; the Dell GYIAT101 also iso -> ansi); the Space Savers'
+  `tkl_ansi_wkl` and the Logitech K270/K520 were right. `score-gold.py` now takes `catalog:ibm-model-m-101` and
+  `qmk:fullsize_ansi_wkl` as the same keys, and `--rows` judges stored readings against today's answers; every run was rescored
+  that way. Ref now: **t3 0.880**, t2-real-last 0.869, t1 0.777, r6 0.754, r3 0.743, t2 0.697. t3 against t1 + f1: better on every
+  gold head, nothing clearly worse in 21. Gold README states the rule. Still open: the reviews (training labels) use both names for
+  the Model M; map one to the other in `make-reviewed-set.py` before the next set.
+- **Review audit** (`training/real/labelling/audit-reviews.py`, run on the Pro into `real-review/audit/`): 2,016 reviewed, 1,083 kept.
+  By eye: all 27 mask flags, 5 duplicate pairs (all false: different boards), 6 label disagreements (the review right each time) and
+  20 random kept photos (all right). Found: one wrong keep (`webwit-nl-input-3b9e9f2e3e2a`, a numpad close-up kept as a 100 %
+  board), two small mask faults (a case slot left out, a bite at a cable), and 31 masks judged "good" on 11-06 without the edge check.
+  All 34 are in `real-review/audit/recheck.txt`, which `pro-labeller.md` (step 3, deployed) now does before new photos.
+
+**2026-11-09, 23:30 (t2-real scored: real labels work; t3 started on the Studio).**
+- **Tailscale on the Air** stuck after it slept at 17:05 (cannot reach the relay, "MagicSock ReceiveIPv4 is not running"); the
+  other machines and their links were fine. The Air reaches the Studio and the Pro on the home network as `<name>.local`, checked
+  against the known host keys (`HostKeyAlias`); the 5070 through the Pro. The watchers ran with an ssh wrapper on PATH (a
+  throwaway `-F` config in the session's scratchpad), nothing changed in `~/.ssh`. Quitting and opening Tailscale should fix it.
+- **t2-real on gold** (301 photos; `runs/t2-real`, and `runs/t2-real-last` for `model-last.pt`, step 4000; `model.pt` is step 3000):
+
+  | Head | t2-real-last | t2-real | t2 | t1 |
+  |---|---|---|---|---|
+  | Standard | 0.897 | 0.894 | 0.718 | 0.870 |
+  | Reference (layout) | 0.789 | 0.783 | 0.749 | 0.863 |
+  | Language | 0.786 | 0.767 | 0.693 | 0.619 |
+  | Size | 0.894 | 0.890 | 0.771 | 0.784 |
+  | Build | 0.678 | 0.692 | 0.462 | 0.500 |
+  | Profile | 0.355 | 0.325 | 0.265 | 0.231 |
+  | Gold mask | 0.928 | 0.927 | 0.929 | 0.920 |
+  | Keys public / private recall | 0.832 / 0.986 | 0.828 / 0.986 | 0.835 / 0.988 | f1 0.842 / 0.990 |
+
+  Standard now beats t1; layout is still t1's (8 points). Key "perfect" is 1-2 photos lower per set: noise. Step 4000 is
+  at least as good as 3000 everywhere, so more steps on the real photos still help. Gold is kept out of the real photos at
+  fetch (same source) and by `check-real.py` (dHash), so the score is fair.
+- **keys-c9b** is in the Studio's `data/` (134,400 photos, checked). The first `send-cycles.sh` ended at its last check: the Studio
+  side expanded `$d`/`$f` inside the ssh quotes and counted the wrong thing. Fixed (the count goes on stdin). The copy itself was right.
+- **real-reviewed-2:** `make-reviewed-set.py` again on the Pro with 1,791 reviewed ids: 957 photos (877 before), median mask IoU to the
+  old 0.988. On the SSD's `training-data/` and the Studio's `data/`, checked.
+- **t3** (started 23:21): `FROM=t2-real-last REAL=real-reviewed-2 KEY_REAL=finder-boxes-clean.jsonl REAL_SHARE=0.2 KEY_SHARE=0.25
+  STEPS=12000 EVERY=3000 LR=0.0001 NO_PUSH=1 NO_SEND=1 reader-studio.sh t3` (48 key sets with keys-c9b; `KEY_REAL` is new in
+  reader-studio.sh). Memory guard beside it; `studio-copy-on-pro.sh t3` copies it to the SSD. About 10.5 hours. Score it like t2-real
+  (if the Air's watcher was lost, run the same command again: a finished run is fetched and scored), and also its `model-last.pt`.
+  Then the next: keys-c9c (`send-cycles.sh keys-c9c 983200` once the render ends) and the review's newest photos.
+
+**2026-11-09, 17:10 (the owner left; everything below runs without the Air).**
+- **The review** runs through Cursor's CLI on the Pro (`ENGINE=cursor`, model `claude-opus-5-5-high`, `pro-labeller-cursor.md`), to
+  use up the owner's capped Cursor credits, then hands over to Claude Code by itself. Started from a Terminal on the Pro, because
+  the keychain is locked over ssh. First batch (25 photos, 16 kept) audited: 163 images read, 6.5 confirmed fields per kept photo
+  (Claude's last 250: 5.9), six masks checked by eye and right. Per run, usage goes to the Pro's ledger (`record-cursor-usage.py`); a run
+  Cursor cuts off has no usage to record, and the runner logs that and moves to Claude. Streams: `real-review/cursor-streams/`.
+- **t2-real:** the Studio's guard keeps it going; `studio-copy-on-pro.sh t2-real` copies it to the SSD. Its gold score needs the Air's
+  watcher (still running; it resumes when the Air wakes). If that was lost: `FROM=t2 REAL=real-reviewed REAL_SHARE=0.25 KEY_SHARE=0.25
+  STEPS=4000 EVERY=1000 LR=0.0001 NO_PUSH=1 NO_SEND=1 reader-studio.sh t2-real` (a finished run is fetched and scored, not restarted).
+  Decide with `compare-heads.json`: real labels worked if layout and standard near t1's 0.86 and 0.87 with language, profile and mask held.
+- **Do not edit `reader-studio.sh` while its watcher runs** (bash reads it as it goes); use a copy and `mv`.
+- **Real key boxes:** `training/keys/clean-real-boxes.py` with SAM 3 scores in `/Volumes/SSD/seetangent/real-photos/finder-boxes-sam3.jsonl`
+  makes `finder-boxes-clean.jsonl` beside the original, which is not changed. The rule keeps 63 % of good boxes and lets 3.9 % of boxes
+  moved half a key through. Done 17:15: 603 of 751 photos and 18,873 of 31,878 boxes kept, on the SSD and in the Studio's
+  `data/real-finder/` beside the unchanged original. The whole-photo cutoff is 90 %: at 50 % it dropped 233 photos whose red boxes were
+  mostly on their keys by eye (SAM 3 does not outline old, tightly packed caps well). Smaller shifts get through: the Key Paletto photo
+  (`wikimedia-commons-3cf51942f14d`) looked offset by eye yet only 11 % of its boxes failed. The next run takes the clean file by a new
+  `--key-real` path (t2-real keeps the original).
+- **The Air's checkout has uncommitted work** from this session (the two reader and labelling scripts above, `send-cycles.sh`, READMEs).
+
+**2026-11-09, 15:45 (t2-real: t2 fine-tuned on the reviewed real photos; the 5070's chunks on their way to the Studio).**
+The owner asked for some steps on the real photos, and for the 5070's renders on the Studio, without disturbing Darkbloom.
+- **The set:** `training/real/labelling/make-reviewed-set.py` (run on the Pro) made `real-reviewed`: the 877 photos of
+  batches 1-62 with a good or fixed mask, confirmed values only (standard: ansi 327, none 322, iso 93). On the SSD's
+  `training-data/` and the Studio's `data/`. Masks line up with the old frame (median IoU 0.988); the 13 under 0.8 are the
+  old masks being wrong (two checked by eye). The old `real-train` had labels on 708 of 2,269 rows and automatic masks.
+  When the review ends, run it again (a new folder or the same) for the rest.
+- **The run:** `FROM=t2 REAL=real-reviewed REAL_SHARE=0.25 KEY_SHARE=0.25 STEPS=4000 EVERY=1000 LR=0.0001 NO_PUSH=1
+  NO_SEND=1 reader-studio.sh t2-real`, started from the Air at about 15:38, with its memory guard, at 3.4 s/step and
+  82 GB. When it ends the Air's watcher (if awake) fetches and scores it and compares with t2 (`compare-heads.py --one
+  t2-real --step1 t2 --keys f1`); if the Air slept, run those by hand. Also score `model-last.pt`: `model.pt` is the
+  best by a score that is mostly synthetic, which may not be the best on real photos. The Studio's repository is
+  still at fac60b9: the trainer has not changed since, and this session's edits are not committed.
+- **The 5070's chunks:** `training/synth/cycles/send-cycles.sh keys-c9b 916000`, run on the Pro (log:
+  `/Volumes/SSD/seetangent/send-keys-c9b.log`), merges the finished chunks from seed 916000 (about 134,000 photos),
+  writes key labels on the 5070, copies through the Pro's SSD, and moves the set to the Studio's `data/keys-c9b` only
+  after counts and checksums agree. t2-real does not use it (its `--keys` were fixed at the start). The render ends
+  about midday on 11-10; send the rest as `keys-c9c` from the first seed c9b did not take (`keys-c9b/chunks.txt`).
+- **Before a run with keys-c9b:** the key rows grow by about 40 %, and every loader holds them all (3.7 GB each now), so
+  about 12 GB more over 8 loaders. Check that against the Studio's budget first (start small, the guard beside it).
+
 **2026-11-08, 20:00 (t2 is scored: better on language, profile and mask, clearly worse on layout and standard).**
 t2 finished its 70,000 steps at 12:25; the Air's `runs/t2/model.pt` matches the Studio's by sha-256. Scored with the
 three commands below (`runs/t2/gold-scores.json`, `finder-scores.json`, `compare-heads.json`). t2 against t1 on the

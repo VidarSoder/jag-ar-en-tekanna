@@ -19,7 +19,7 @@
     ]
   ],
   "reading": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": "en-GB",
     "standard": "iso",
     "size": "100",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "IBM Model M 1391406 (1996), UK ISO (pound sign on 3, not sign, tall Enter), 105 keys: qmk:fullsize_iso. Profile null: IBMs own cylindrical-dished caps have no name in the vocab. Build is the nearest the builder has to buckling springs over a membrane (rubber-dome-membrane, as in the Model M UK reference), identified from the product, not seen. Keys sit in deep deck openings: framed. Cream-white alphas, darker beige modifiers, nearly the same cream case. Sunlit on concrete with its cable, straight top view.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "IBM Model M 1391406 (1996), UK ISO (pound sign on 3, not sign, tall Enter), 105 keys: qmk:fullsize_iso. Profile null: IBMs own cylindrical-dished caps have no name in the vocab. Build is the nearest the builder has to buckling springs over a membrane (rubber-dome-membrane, as in the Model M UK reference), identified from the product, not seen. Keys sit in deep deck openings: framed. Cream-white alphas, darker beige modifiers, nearly the same cream case. Sunlit on concrete with its cable, straight top view. Corrected 2026-11-10: no Windows keys (Ctrl, a gap, Alt each side of the space bar), so qmk:fullsize_iso_wkl (it was qmk:fullsize_iso; gold's rule had no winkeyless forms when this was read).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: ref checked again on a zoomed bottom row, corrected to the winkeyless form (Claude)"
 }

@@ -3,7 +3,7 @@ answers (eval/gold/answers/, read by eye), each name it reads, the case top's co
 colours. Gold is only scored here, never trained on.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/score-gold.py <run>
-    # an existing gold-scores.json summed again from its photos' rows (no model run), e.g. after a tag change
+    # an existing gold-scores.json judged again against today's answers and summed (no model run), e.g. after an answer or tag change
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/score-gold.py <run> --rows
 
 Writes training/runs/<run>/gold-scores.json: the totals and every photo's reading beside its answer.
@@ -52,6 +52,21 @@ def letterbox(im, fill, size):
     return out, (nw, nh, ox, oy)
 
 
+# Layouts that are the same keys under two names: a reading of either is right for both (the Model M 101 is
+# qmk:fullsize_ansi_wkl key for key, with a wider gap under the F-row).
+SAME_KEYS = {"catalog:ibm-model-m-101": "qmk:fullsize_ansi_wkl"}
+
+
+def same(k, read, want):
+    if k == "ref":
+        return SAME_KEYS.get(read, read) == SAME_KEYS.get(want, want)
+    return read == want
+
+
+def judge(read, want):
+    return {k: same(k, read[k], want[k]) for k in VOCAB if want.get(k) is not None}
+
+
 def summarise(rows, laptops):
     """The means over the photos' rows: (the summary without the laptops, the laptops')."""
     groups = {g: {"maskIoU": [], "cornerErr": [], "colourErr": [], **{k: [] for k in VOCAB}} for g in (False, True)}
@@ -81,6 +96,10 @@ def main():
         rows = json.loads((HERE.parent / "runs" / run / "gold-scores.json").read_text())["photos"]
         for row in rows:
             row["laptop"] = row["id"] in laptops
+            answer_file = GOLD / "answers" / f"{row['id']}.json"
+            if "read" in row and answer_file.exists():               # judged again against today's answers
+                row["answer"] = json.loads(answer_file.read_text())["reading"]
+                row["right"] = judge(row["read"], row["answer"])
         return write(run, rows, laptops)
     net = load_run(HERE.parent / "runs" / run)
     size = net.input
@@ -106,7 +125,7 @@ def main():
             answer = json.loads(answer_file.read_text())
             want = answer["reading"]
             row["answer"] = want
-            row["right"] = {k: read[k] == want[k] for k in VOCAB if want.get(k) is not None}
+            row["right"] = judge(read, want)
             row["cornerErr"] = round(float(np.mean(np.linalg.norm(np.array(corners) - np.array(answer["corners"]), axis=1))), 4)
             errs = [np.abs(rgb(colours[k]) - rgb(want["colours"][k])).mean() for k in COLOURS if (want.get("colours") or {}).get(k)]
             row["colourErr"] = round(float(np.mean(errs)), 4)

@@ -19,7 +19,7 @@
     ]
   ],
   "reading": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "qmk:fullsize_ansi_wkl",
     "language": null,
     "standard": "ansi",
     "size": "100",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Vintage 101-key-style board still in its box with bubble wrap, Latin QWERTY legends in black with red Cyrillic legends (Russian: not one of the six, so language is null). Layout like optimus-6251: ANSI-length shifts, an ISO-shaped Enter, a 1u backspace beside a 1u backslash key, two blank keys on the bottom row; ansi by the shift length, qmk:fullsize_ansi closest. Two-tone: white alphas, grey modifiers, function and nav blocks. Profile oem is the nearest name; build is null (vintage board, mechanism not visible; the keys are under a clear protective film). The case outline is by eye on zoomed crops (the mask-derived top-left corner was 9 px off); the case is a bit wider at the front.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Vintage 101-key-style board still in its box with bubble wrap, Latin QWERTY legends in black with red Cyrillic legends (Russian: not one of the six, so language is null). Layout like optimus-6251: ANSI-length shifts, an ISO-shaped Enter, a 1u backspace beside a 1u backslash key, two blank keys on the bottom row; ansi by the shift length, qmk:fullsize_ansi closest. Two-tone: white alphas, grey modifiers, function and nav blocks. Profile oem is the nearest name; build is null (vintage board, mechanism not visible; the keys are under a clear protective film). The case outline is by eye on zoomed crops (the mask-derived top-left corner was 9 px off); the case is a bit wider at the front. Corrected 2026-11-10: no Windows keys (Ctrl, a gap, Alt each side of the space bar), so qmk:fullsize_ansi_wkl (it was qmk:fullsize_ansi; gold's rule had no winkeyless forms when this was read).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: ref checked again on a zoomed bottom row, corrected to the winkeyless form (Claude)"
 }

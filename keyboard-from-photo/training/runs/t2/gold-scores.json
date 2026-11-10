@@ -14,7 +14,7 @@
    "n": 301
   },
   "ref": {
-   "mean": 0.7486,
+   "mean": 0.6971,
    "n": 175
   },
   "language": {
@@ -22,7 +22,7 @@
    "n": 215
   },
   "standard": {
-   "mean": 0.7176,
+   "mean": 0.7209,
    "n": 301
   },
   "size": {
@@ -2645,7 +2645,7 @@
     "accentCap": "#4f73af"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": "de-DE",
     "standard": "iso",
     "size": "100",
@@ -2715,7 +2715,7 @@
     "accentCap": "#4b6bb0"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": "en-GB",
     "standard": "iso",
     "size": "100",
@@ -2732,7 +2732,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": true,
     "standard": true,
     "size": true,
@@ -6713,9 +6713,9 @@
     "accentCap": "#4f7db1"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_ansi_wkl",
     "language": null,
-    "standard": "iso",
+    "standard": "ansi",
     "size": "100",
     "profile": "oem",
     "build": "rubber-dome-membrane",
@@ -6731,7 +6731,7 @@
    },
    "right": {
     "ref": false,
-    "standard": false,
+    "standard": true,
     "size": true,
     "profile": false,
     "build": true,
@@ -7632,7 +7632,7 @@
     "accentCap": "#4d83af"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": "sv-SE",
     "standard": "iso",
     "size": "100",
@@ -10364,7 +10364,7 @@
     "accentCap": "#6381ac"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": "de-DE",
     "standard": "iso",
     "size": "100",
@@ -10570,7 +10570,7 @@
     "accentCap": "#4d77b0"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": "sv-SE",
     "standard": "iso",
     "size": "100",
@@ -10708,7 +10708,7 @@
     "accentCap": "#3f6fbc"
    },
    "answer": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "qmk:fullsize_ansi_wkl",
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
@@ -10725,7 +10725,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": true,
     "standard": true,
     "size": true,
@@ -11406,7 +11406,7 @@
     "accentCap": "#5d769d"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": "en-GB",
     "standard": "iso",
     "size": "100",
@@ -11423,7 +11423,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": false,
     "standard": true,
     "size": true,
@@ -11961,7 +11961,7 @@
     "accentCap": "#5176b3"
    },
    "answer": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "qmk:fullsize_ansi_wkl",
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
@@ -11978,7 +11978,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": true,
     "standard": true,
     "size": true,
@@ -12518,7 +12518,7 @@
     "accentCap": "#5677ae"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": null,
     "standard": "iso",
     "size": "100",
@@ -12587,7 +12587,7 @@
     "accentCap": "#496baf"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": null,
     "standard": "iso",
     "size": "100",
@@ -12656,7 +12656,7 @@
     "accentCap": "#6577a3"
    },
    "answer": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "catalog:ibm-model-m-101",
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
@@ -12673,7 +12673,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": true,
     "standard": true,
     "size": true,
@@ -15235,7 +15235,7 @@
     "accentCap": "#727b9c"
    },
    "answer": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "catalog:ibm-model-m-101",
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
@@ -15252,7 +15252,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": true,
     "standard": true,
     "size": true,
@@ -16777,7 +16777,7 @@
     "accentCap": "#6176a4"
    },
    "answer": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "qmk:fullsize_ansi_wkl",
     "language": null,
     "standard": "ansi",
     "size": "100",
@@ -16794,7 +16794,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "standard": true,
     "size": true,
     "profile": true,
@@ -17057,7 +17057,7 @@
     "accentCap": "#677fb2"
    },
    "answer": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "qmk:fullsize_ansi_wkl",
     "language": null,
     "standard": "ansi",
     "size": "100",
@@ -17074,7 +17074,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "standard": true,
     "size": true,
     "profile": true,
@@ -21545,7 +21545,7 @@
     "accentCap": "#5c6b99"
    },
    "answer": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "catalog:ibm-model-m-101",
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
@@ -21562,7 +21562,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": true,
     "standard": true,
     "size": true,

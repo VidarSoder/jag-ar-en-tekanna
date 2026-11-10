@@ -19,7 +19,7 @@
     ]
   ],
   "reading": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "qmk:fullsize_ansi_wkl",
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Olivetti ANK 25-101, US ANSI, 101 keys (no Windows keys) with a patterned top panel and a lock-light panel at the top right: qmk:fullsize_ansi is the closest (it has the three Windows-region keys). Grey case, light grey alphas, darker grey modifiers, blue-purple legends. Profile oem is a look; build null: not visible. Keys in recessed groups: framed. Straight top view on white.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Olivetti ANK 25-101, US ANSI, 101 keys (no Windows keys) with a patterned top panel and a lock-light panel at the top right: qmk:fullsize_ansi is the closest (it has the three Windows-region keys). Grey case, light grey alphas, darker grey modifiers, blue-purple legends. Profile oem is a look; build null: not visible. Keys in recessed groups: framed. Straight top view on white. Corrected 2026-11-10: no Windows keys (Ctrl, a gap, Alt each side of the space bar), so qmk:fullsize_ansi_wkl (it was qmk:fullsize_ansi; gold's rule had no winkeyless forms when this was read).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: ref checked again on a zoomed bottom row, corrected to the winkeyless form (Claude)"
 }

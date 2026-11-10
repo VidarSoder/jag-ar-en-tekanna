@@ -19,9 +19,9 @@
     ]
   ],
   "reading": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_ansi_wkl",
     "language": null,
-    "standard": "iso",
+    "standard": "ansi",
     "size": "100",
     "profile": "oem",
     "build": "rubber-dome-membrane",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Dell GYIAT101-102 in cream with Czech legends (e with caron, s, c, r, z, y with acute, QWERTZ), 102 keys ISO. Language null: Czech is not one of the six. The Dell logo is a decal on the case. Alphas near white, modifiers and keypad edge grey-olive; the case cream-yellow, lit warm. Keys sit in recessed openings in the deck: framed. Rubber-dome membrane and oem profile are cues for this AT-style board (not seen). Straight top view on dark wood.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Dell GYIAT101-102 in cream with Czech legends (e with caron, s, c, r, z, y with acute, QWERTZ), 102 keys ISO. Language null: Czech is not one of the six. The Dell logo is a decal on the case. Alphas near white, modifiers and keypad edge grey-olive; the case cream-yellow, lit warm. Keys sit in recessed openings in the deck: framed. Rubber-dome membrane and oem profile are cues for this AT-style board (not seen). Straight top view on dark wood. Corrected 2026-11-10: no Windows keys (Ctrl, a gap, Alt each side of the space bar), so qmk:fullsize_ansi_wkl (it was qmk:fullsize_iso; gold's rule had no winkeyless forms when this was read). The Enter is one row high and the left Shift long: ANSI shapes, so standard ansi (it was iso).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: ref checked again on a zoomed bottom row, corrected to the winkeyless form (Claude)"
 }

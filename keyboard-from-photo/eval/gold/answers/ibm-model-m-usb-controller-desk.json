@@ -19,7 +19,7 @@
     ]
   ],
   "reading": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "catalog:ibm-model-m-101",
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "IBM Model M with a USB controller (a Mac-style legend set: Command, Option, Control, Esc at the left of F1, no Windows keys) on a dark desk under two spot lights, with a blue-lit trackball at its left; the keyboard is turned about 17 degrees, the F row along the upper left edge. About 104 keys with a Mac modifier row and extra keys, so qmk:fullsize_ansi is only the closest; US legends (ANSI shapes, wide Return). The strong light from above overexposes the case top (it reads white) and the keys below the beam are in deep shadow, so the colours are rough: a light grey case and caps with darker grey modifier caps, dark legends. Profile null: IBMs own dished caps; rubber-dome membrane is the nearest the builder has to buckling springs (identified from the product, not seen). Keys in deep openings: framed. Quad is the keyboard case top; the black tray it sits on and the trackball are excluded.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "IBM Model M with a USB controller (a Mac-style legend set: Command, Option, Control, Esc at the left of F1, no Windows keys) on a dark desk under two spot lights, with a blue-lit trackball at its left; the keyboard is turned about 17 degrees, the F row along the upper left edge. About 104 keys with a Mac modifier row and extra keys, so qmk:fullsize_ansi is only the closest; US legends (ANSI shapes, wide Return). The strong light from above overexposes the case top (it reads white) and the keys below the beam are in deep shadow, so the colours are rough: a light grey case and caps with darker grey modifier caps, dark legends. Profile null: IBMs own dished caps; rubber-dome membrane is the nearest the builder has to buckling springs (identified from the product, not seen). Keys in deep openings: framed. Quad is the keyboard case top; the black tray it sits on and the trackball are excluded. Corrected 2026-11-10: no Windows keys (Ctrl, a gap, Alt each side of the space bar), so catalog:ibm-model-m-101 (it was qmk:fullsize_ansi; gold's rule had no winkeyless forms when this was read).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: ref checked again on a zoomed bottom row, corrected to the winkeyless form (Claude)"
 }

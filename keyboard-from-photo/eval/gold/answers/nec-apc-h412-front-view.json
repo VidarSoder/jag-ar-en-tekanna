@@ -19,7 +19,7 @@
     ]
   ],
   "reading": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": "de-DE",
     "standard": "iso",
     "size": "100",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "NEC APC-H412, German ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild), 102 keys with a lock-light panel at the top right: qmk:fullsize_iso. Light cream-grey case, off-white alphas, blue-grey modifier and function caps, dark legends. Keys sit in recessed groups: framed. Profile oem is a look; build null: not visible. Straight top view on wood, the cable at the back left is not part of the board.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "NEC APC-H412, German ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild), 102 keys with a lock-light panel at the top right: qmk:fullsize_iso. Light cream-grey case, off-white alphas, blue-grey modifier and function caps, dark legends. Keys sit in recessed groups: framed. Profile oem is a look; build null: not visible. Straight top view on wood, the cable at the back left is not part of the board. Corrected 2026-11-10: no Windows keys (Ctrl, a gap, Alt each side of the space bar), so qmk:fullsize_iso_wkl (it was qmk:fullsize_iso; gold's rule had no winkeyless forms when this was read).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: ref checked again on a zoomed bottom row, corrected to the winkeyless form (Claude)"
 }

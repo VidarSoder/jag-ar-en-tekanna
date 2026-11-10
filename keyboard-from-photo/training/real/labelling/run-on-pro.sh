@@ -15,16 +15,45 @@ cd "$(dirname "$0")/../../../.." || exit 1
 D=keyboard-from-photo/training/data/real-review
 BRIEF=keyboard-from-photo/training/real/labelling/pro-labeller.md
 CLAUDE=${CLAUDE:-$HOME/.local/bin/claude}
+# ENGINE=cursor: the batches run the same model through Cursor's CLI on the owner's Cursor credits, each run's exact
+# usage going to the ledger, until Cursor stops giving usable runs (credits gone, an error); then Claude Code takes over.
+# Cursor keeps its login in the keychain, which is locked over ssh: start this from a Terminal on the Pro itself.
+# REPLACE=1 takes over from a runner already going (a batch of its still in progress is waited for).
+ENGINE=${ENGINE:-claude}
+CURSOR=${CURSOR:-$HOME/.local/bin/cursor-agent}
+CURSOR_MODEL=${CURSOR_MODEL:-claude-opus-5-5-high}
+CURSOR_BRIEF=keyboard-from-photo/training/real/labelling/pro-labeller-cursor.md
+RECORD=keyboard-from-photo/training/real/labelling/record-cursor-usage.py
 PIDS=/tmp/kb-pro-labeller.pid
 mkdir -p $D
 log() { echo "$(date '+%m-%d %H:%M') $*" >> $D/runner.log; }
-if [ -f $PIDS ] && kill -0 "$(cat $PIDS)" 2>/dev/null; then echo "already running ($(cat $PIDS))"; exit 0; fi
+if [ -f $PIDS ] && kill -0 "$(cat $PIDS)" 2>/dev/null; then
+  if [ -z "${REPLACE:-}" ]; then echo "already running ($(cat $PIDS))"; exit 0; fi
+  old=$(cat $PIDS); waiting=$(pgrep -P "$old" sleep)
+  kill "$old"; [ -z "$waiting" ] || kill $waiting
+  while kill -0 "$old" 2>/dev/null; do sleep 1; done
+  log "runner $old replaced (engine $ENGINE)"
+fi
 echo $$ > $PIDS
-while pgrep -f "claude -p # The careful labeller" > /dev/null; do sleep 60; done   # an older runner's batch
+while pgrep -f "# The careful labeller|# This run is through Cursor" > /dev/null; do sleep 60; done   # an older runner's batch
 fails=0
 while [ ! -f $D/PAUSE ] && [ ! -f $D/DONE ]; do
-  log "batch starts"
+  log "batch starts ($ENGINE)"
   out=$(mktemp)
+  if [ "$ENGINE" = cursor ]; then
+    mkdir -p $D/cursor-streams
+    stream=$D/cursor-streams/$(date +%m%d-%H%M%S).jsonl
+    caffeinate -i "$CURSOR" -p "$(cat $CURSOR_BRIEF $BRIEF)" --model "$CURSOR_MODEL" --output-format stream-json --force --trust \
+      --workspace "$PWD" < /dev/null > "$stream" 2> "$out"
+    rc=$?
+    /usr/bin/python3 $RECORD "$stream" >> $D/runner.log 2>> "$out"
+    recorded=$?
+    if [ $rc -ne 0 ] || [ $recorded -ne 0 ]; then
+      log "Cursor stopped (exit $rc, usage $recorded): $(tail -3 "$out" | cut -c1-300); Claude Code takes over"
+      rm -f "$out"; ENGINE=claude; continue
+    fi
+    log "batch ended (cursor)"; rm -f "$out"; fails=0; continue
+  fi
   caffeinate -i "$CLAUDE" -p "$(cat $BRIEF)" --permission-mode bypassPermissions --max-turns 600 < /dev/null > "$out" 2>&1
   rc=$?
   cat "$out" >> $D/runner.log

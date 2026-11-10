@@ -97,7 +97,9 @@ keyboard's `keyboard/1` description (../../description/) with its provenance and
   outline's corners) is a start, not the answer. One quad per photo; with two boards, the main one
   (the one `covers` names) and a note.
 - `reading`: the names in `training/reader/vocab.py`. `ref` is the layout the board is (or is
-  closest to, key for key: a 104/105-key board is `fullsize`, an 87/88-key `tkl`), null when none
+  closest to, key for key: a 104/105-key board is `fullsize`, an 87/88-key `tkl`; with no Windows keys
+  (Ctrl, a gap, Alt each side of the space bar) the `_wkl` form, and a US IBM Model M 101 `catalog:ibm-model-m-101`,
+  which `score-gold.py` takes as the same keys as `qmk:fullsize_ansi_wkl`), null when none
   in the vocab fits (an Apple layout, a vintage terminal); `language` from the printed legends
   (null if they cannot be read or are not one of the six); `profile` and `build` as they look
   (`chiclet` + `scissor-membrane` for laptop-style keys; null when unsure); colours are the

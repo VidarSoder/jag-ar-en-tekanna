@@ -19,7 +19,7 @@
     ]
   ],
   "reading": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": null,
     "standard": "iso",
     "size": "100",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "IBM Model M with Spanish legends (N-tilde, Bloq Mayus, Intro, Supr, Imp Pant, upside-down question mark), ISO shapes (tall Return, short left shift): 105 keys, qmk:fullsize_iso. Language null (Spanish is not one of the six). Light grey case and caps, darker grey modifiers, dark legends, a blue-tinted IBM badge at the back left. Seen slightly from the front on a seamless grey background, so the front edge is a little wider than the back. Profile null: IBMs own dished caps, no vocab name. Rubber-dome membrane is the nearest the builder has to buckling springs on a membrane (identified from the product, not seen). Keys in a recessed opening: framed.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "IBM Model M with Spanish legends (N-tilde, Bloq Mayus, Intro, Supr, Imp Pant, upside-down question mark), ISO shapes (tall Return, short left shift): 105 keys, qmk:fullsize_iso. Language null (Spanish is not one of the six). Light grey case and caps, darker grey modifiers, dark legends, a blue-tinted IBM badge at the back left. Seen slightly from the front on a seamless grey background, so the front edge is a little wider than the back. Profile null: IBMs own dished caps, no vocab name. Rubber-dome membrane is the nearest the builder has to buckling springs on a membrane (identified from the product, not seen). Keys in a recessed opening: framed. Corrected 2026-11-10: no Windows keys (Ctrl, a gap, Alt each side of the space bar), so qmk:fullsize_iso_wkl (it was qmk:fullsize_iso; gold's rule had no winkeyless forms when this was read).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: ref checked again on a zoomed bottom row, corrected to the winkeyless form (Claude)"
 }

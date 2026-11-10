@@ -11,7 +11,12 @@ to be really good". The bar: **zero wrong confirmed labels, and a mask that is e
    rules for labels; "Reviews by eye" is the record format) and the last 20 lines of
    `keyboard-from-photo/training/data/real-review/progress.log`.
 2. If `keyboard-from-photo/training/data/real-review/PAUSE` exists, write one line to progress.log and end.
-3. If `stats` says every photo of `train/` has a review, then the photos in
+3. The audit's list comes before new photos: `keyboard-from-photo/training/data/real-review/audit/recheck.txt`
+   (`audit-reviews.py` and a look by eye; its first line gives when it was made), one id and what to look at per line.
+   Every id whose latest record is older than the list is reviewed again, up to 25 a batch (`next 25 --ids ...`):
+   a new record superseding the last, the mask redone edge by edge from the auto mask, every field looked at again.
+   Say in progress.log how many changed and what.
+4. If `stats` says every photo of `train/` has a review, then the photos in
    `/Volumes/SSD/seetangent/real-photos-odd/` (the popular non-rectangular boards, when that folder has a
    `train/`); when those are done too, create `keyboard-from-photo/training/data/real-review/DONE` and end.
 

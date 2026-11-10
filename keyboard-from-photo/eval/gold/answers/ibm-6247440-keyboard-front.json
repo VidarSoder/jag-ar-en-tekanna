@@ -19,7 +19,7 @@
     ]
   ],
   "reading": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "qmk:fullsize_ansi_wkl",
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "IBM 6247440 keyboard (a 101-key enhanced layout with an IBM disc logo at the back left and lock lights at the top right): US ANSI, Enter and Ctrl labels on the bottom-left key and Action Enter at the right of the space bar (3151-style), so qmk:fullsize_ansi is the closest, not key for key. Beige case, light caps, slightly darker modifiers, dark legends with green and blue second legends. Rubber-dome membrane is the nearest the builder has to buckling springs (identified from the product, not seen); profile oem is a look. Keys in recessed groups: framed. Straight top view on white.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "IBM 6247440 keyboard (a 101-key enhanced layout with an IBM disc logo at the back left and lock lights at the top right): US ANSI, Enter and Ctrl labels on the bottom-left key and Action Enter at the right of the space bar (3151-style), so qmk:fullsize_ansi is the closest, not key for key. Beige case, light caps, slightly darker modifiers, dark legends with green and blue second legends. Rubber-dome membrane is the nearest the builder has to buckling springs (identified from the product, not seen); profile oem is a look. Keys in recessed groups: framed. Straight top view on white. Corrected 2026-11-10: no Windows keys (Ctrl, a gap, Alt each side of the space bar), so qmk:fullsize_ansi_wkl (it was qmk:fullsize_ansi; gold's rule had no winkeyless forms when this was read).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: ref checked again on a zoomed bottom row, corrected to the winkeyless form (Claude)"
 }

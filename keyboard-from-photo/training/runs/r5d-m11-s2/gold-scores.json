@@ -14,7 +14,7 @@
    "n": 288
   },
   "ref": {
-   "mean": 0.8528,
+   "mean": 0.7607,
    "n": 163
   },
   "language": {
@@ -22,7 +22,7 @@
    "n": 204
   },
   "standard": {
-   "mean": 0.8125,
+   "mean": 0.816,
    "n": 288
   },
   "size": {
@@ -2644,7 +2644,7 @@
     "accentCap": "#718a5b"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": "de-DE",
     "standard": "iso",
     "size": "100",
@@ -2661,7 +2661,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": true,
     "standard": true,
     "size": true,
@@ -2714,7 +2714,7 @@
     "accentCap": "#7b844f"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": "en-GB",
     "standard": "iso",
     "size": "100",
@@ -2731,7 +2731,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": false,
     "standard": true,
     "size": true,
@@ -6712,9 +6712,9 @@
     "accentCap": "#ae8124"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_ansi_wkl",
     "language": null,
-    "standard": "iso",
+    "standard": "ansi",
     "size": "100",
     "profile": "oem",
     "build": "rubber-dome-membrane",
@@ -6730,7 +6730,7 @@
    },
    "right": {
     "ref": false,
-    "standard": false,
+    "standard": true,
     "size": true,
     "profile": false,
     "build": false,
@@ -7631,7 +7631,7 @@
     "accentCap": "#7a8469"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": "sv-SE",
     "standard": "iso",
     "size": "100",
@@ -7648,7 +7648,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": true,
     "standard": true,
     "size": true,
@@ -10363,7 +10363,7 @@
     "accentCap": "#a7774d"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": "de-DE",
     "standard": "iso",
     "size": "100",
@@ -10380,7 +10380,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": false,
     "standard": true,
     "size": true,
@@ -10569,7 +10569,7 @@
     "accentCap": "#78957f"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": "sv-SE",
     "standard": "iso",
     "size": "100",
@@ -10586,7 +10586,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": false,
     "standard": true,
     "size": true,
@@ -10707,7 +10707,7 @@
     "accentCap": "#95625d"
    },
    "answer": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "qmk:fullsize_ansi_wkl",
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
@@ -10724,7 +10724,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": true,
     "standard": true,
     "size": true,
@@ -11405,7 +11405,7 @@
     "accentCap": "#a69535"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": "en-GB",
     "standard": "iso",
     "size": "100",
@@ -11422,7 +11422,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": false,
     "standard": true,
     "size": true,
@@ -11960,7 +11960,7 @@
     "accentCap": "#bd6f1d"
    },
    "answer": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "qmk:fullsize_ansi_wkl",
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
@@ -11977,7 +11977,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": true,
     "standard": true,
     "size": true,
@@ -12517,7 +12517,7 @@
     "accentCap": "#b0842b"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": null,
     "standard": "iso",
     "size": "100",
@@ -12534,7 +12534,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "standard": true,
     "size": true,
     "build": false,
@@ -12586,7 +12586,7 @@
     "accentCap": "#429b76"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": null,
     "standard": "iso",
     "size": "100",
@@ -12603,7 +12603,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "standard": true,
     "size": true,
     "build": false,
@@ -12655,7 +12655,7 @@
     "accentCap": "#9a8d4b"
    },
    "answer": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "catalog:ibm-model-m-101",
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
@@ -12672,7 +12672,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": true,
     "standard": true,
     "size": true,
@@ -15234,7 +15234,7 @@
     "accentCap": "#a29051"
    },
    "answer": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "catalog:ibm-model-m-101",
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
@@ -15251,7 +15251,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": true,
     "standard": true,
     "size": true,
@@ -15927,7 +15927,7 @@
     "accentCap": "#8a8941"
    },
    "answer": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "qmk:fullsize_ansi_wkl",
     "language": null,
     "standard": "ansi",
     "size": "100",
@@ -15944,7 +15944,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "standard": true,
     "size": true,
     "profile": false,
@@ -16207,7 +16207,7 @@
     "accentCap": "#ab8d36"
    },
    "answer": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "qmk:fullsize_ansi_wkl",
     "language": null,
     "standard": "ansi",
     "size": "100",
@@ -16224,7 +16224,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "standard": true,
     "size": true,
     "profile": true,
@@ -20695,7 +20695,7 @@
     "accentCap": "#a89541"
    },
    "answer": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "catalog:ibm-model-m-101",
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
@@ -20712,7 +20712,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": true,
     "standard": true,
     "size": true,

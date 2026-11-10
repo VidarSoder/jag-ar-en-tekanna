@@ -19,7 +19,7 @@
     ]
   ],
   "reading": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_iso_wkl",
     "language": "sv-SE",
     "standard": "iso",
     "size": "100",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Olivetti ANK 27-102 N, Swedish/Finnish ISO (A-ring, A-umlaut, O-umlaut, section sign, currency sign on 4), 102 keys: qmk:fullsize_iso. Grey case, light grey alphas, darker grey modifiers, dark legends; an olivetti lock-light panel at the top right. Keys in recessed groups: framed. Profile oem is a look; build null: not visible. Straight top view on white, the coiled cable above is not part of the board.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Olivetti ANK 27-102 N, Swedish/Finnish ISO (A-ring, A-umlaut, O-umlaut, section sign, currency sign on 4), 102 keys: qmk:fullsize_iso. Grey case, light grey alphas, darker grey modifiers, dark legends; an olivetti lock-light panel at the top right. Keys in recessed groups: framed. Profile oem is a look; build null: not visible. Straight top view on white, the coiled cable above is not part of the board. Corrected 2026-11-10: no Windows keys (Ctrl, a gap, Alt each side of the space bar), so qmk:fullsize_iso_wkl (it was qmk:fullsize_iso; gold's rule had no winkeyless forms when this was read).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: ref checked again on a zoomed bottom row, corrected to the winkeyless form (Claude)"
 }

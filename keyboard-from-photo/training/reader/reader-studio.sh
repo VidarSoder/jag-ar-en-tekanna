@@ -43,7 +43,7 @@ H=vidar@vidars-mac-studio
 PRO=vidarsoderquist@vidars-macbook-pro
 SSD=/Volumes/SSD/seetangent
 DATA=$SSD/training-data
-FROM=t1-large-dinov3
+FROM=${FROM:-t1-large-dinov3}                       # the run to start from; REAL, REAL_SHARE and KEY_SHARE below override the real set and the mix, KEY_REAL the real key boxes' file (finder-boxes-clean.jsonl: clean-real-boxes.py)
 KEYSETS=${KEYSETS:-"keys-1024 keys-night-1024 keys-day-1024 keys-desk-1024 keys-ctl-1024 keys-cycles-1024"}   # keys-cycles-1024: the 5070's path-traced chunks merged (keys-c9a, ...)
 SCENES="synth512v2 synth512e meshes"                # under $DATA; real-photos/train goes as real-train
 DEV=Desktop/develop
@@ -91,14 +91,14 @@ case $CMD in
 esac
 
 ARGS="--from-run $FROM --backbone convnext_large_dinov3 --heads keyboard --input 512 --amp $FLAGS --lr $LR --workers $WORKERS --seed 1 \
-  --synth $D/synth512v2 --extra $D/synth512e --extra $D/meshes --extra $D/real-train --share $D/real-train=0.1 \
-  --keys KEYS --key-input 1024 --key-share 0.5 --key-held 30 --key-real $D/real-finder/finder-boxes.jsonl \
+  --synth $D/synth512v2 --extra $D/synth512e --extra $D/meshes --extra $D/${REAL:-real-train} --share $D/${REAL:-real-train}=${REAL_SHARE:-0.1} \
+  --keys KEYS --key-input 1024 --key-share ${KEY_SHARE:-0.5} --key-held 30 --key-real $D/real-finder/${KEY_REAL:-finder-boxes.jsonl} \
   --batch $BATCH --key-batch $KEY_BATCH --steps $STEPS --every $EVERY --save-every $SAVE_EVERY"
 ENV="PYTORCH_ENABLE_MPS_FALLBACK=0 PYTORCH_MPS_HIGH_WATERMARK_RATIO=$CAP PYTORCH_MPS_LOW_WATERMARK_RATIO=$(python3 -c "print(round(0.8 * $CAP, 2))")"
 if [ -n "${DRY:-}" ]; then echo "$ENV train-reader.py --name $NAME --resume $ARGS"; exit 0; fi
 
-# 1. the code
-git -C $REPO push -q $H:$R main || { log "ALERT: push to the Studio failed (its work tree changed?)"; exit 3; }
+# 1. the code (NO_PUSH=1 skips it: the Studio's trainer is already the one to run)
+[ -n "${NO_PUSH:-}" ] || git -C $REPO push -q $H:$R main || { log "ALERT: push to the Studio failed (its work tree changed?)"; exit 3; }
 $SSH $H "mkdir -p ~/$T/logs ~/$R/keyboard-from-photo/training/runs/$FROM; test -L ~/$R/$D || ln -s ../../../keyboard-training/data ~/$R/$D"
 
 # 2. the data, from the Pro (NO_SEND=1 skips it: nothing new to send, a resume within minutes) (only key sets whose 1024 px copy is whole: key labels written, no shrink running)
