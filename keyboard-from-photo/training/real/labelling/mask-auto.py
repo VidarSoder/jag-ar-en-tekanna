@@ -389,15 +389,18 @@ def accept(a):
     if m is None:
         sys.exit(f"{a.id}: no auto mask")
     H, W = m.shape
-    for poly, keep in [(p, True) for p in a.add_poly] + [(p, False) for p in a.cut_poly]:
+    def poly_mask(poly):
         if len(poly) < 6 or len(poly) % 2:          # a small edit the eye found on an otherwise exact auto mask (a spur, a tab)
             sys.exit("--add-poly / --cut-poly need three or more x y pairs (shares)")
         canvas = Image.new("L", (W, H), 0)
         ImageDraw.Draw(canvas).polygon([(poly[i] * W, poly[i + 1] * H) for i in range(0, len(poly), 2)], fill=255)
-        inside = np.asarray(canvas) > 127
-        m = (m | inside) if keep else (m & ~inside)
+        return np.asarray(canvas) > 127
+    for poly in a.add_poly:
+        m = m | poly_mask(poly)
     if a.add_poly:                                  # many small added polygons (a measured edge) can leave pinholes between them
         m = ndimage.binary_fill_holes(m)
+    for poly in a.cut_poly:                         # cut after the fill, so a hole cut inside the board (a tab's screw hole) stays
+        m = m & ~poly_mask(poly)
     for box in a.cut_backdrop:                      # backdrop seen through gaps (between caps) that the auto mask kept
         m = cut_backdrop(a.id, m, box, a.backdrop_tol)
     for box in a.set_dark:                          # a dark part with holes against a light backdrop, set by brightness
