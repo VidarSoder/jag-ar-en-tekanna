@@ -374,10 +374,15 @@ def main():
     for d in a.detail:                                       # a tighter crop's masks, inside it, keeping a 3 % margin of the main ones
         x0, y0, x1, y1 = px_box(d, photo.size)
         mx_, my_ = round((x1 - x0) * 0.03), round((y1 - y0) * 0.03)
-        fine = combine(sam(root, a.id, photo, tuple(d), prompts, None))
+        found_d = sam(root, a.id, photo, tuple(d), prompts, None)
+        fine = combine(found_d)
         ix0, iy0 = x0 + (mx_ if x0 > 0 else 0), y0 + (my_ if y0 > 0 else 0)
         ix1, iy1 = x1 - (mx_ if x1 < photo.size[0] else 0), y1 - (my_ if y1 < photo.size[1] else 0)
         new[iy0:iy1, ix0:ix1] = fine[iy0:iy1, ix0:ix1]
+        if a.minus:                                          # the strands --minus-last cuts, from the tighter crop too (a wire's
+            fine_gone = np.logical_or.reduce(                # outline is sharper there; give --minus as whole prompts, since the
+                [pick(found_d, r) for r in a.minus if found_d.get(r.partition(":")[0])] or [np.zeros_like(new)])  # crop numbers its masks anew)
+            gone[iy0:iy1, ix0:ix1] = fine_gone[iy0:iy1, ix0:ix1]
     W, H = photo.size
     for *b, prompt in a.add_sam:                             # a small part SAM finds only in a tight crop of its own (a foot, a knob)
         b = tuple(float(v) for v in b)
