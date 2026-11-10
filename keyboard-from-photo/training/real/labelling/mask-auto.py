@@ -395,6 +395,10 @@ def accept(a):
         canvas = Image.new("L", (W, H), 0)
         ImageDraw.Draw(canvas).polygon([(poly[i] * W, poly[i + 1] * H) for i in range(0, len(poly), 2)], fill=255)
         return np.asarray(canvas) > 127
+    for n, *box in a.grow:                          # a thin rim along a straight edge the auto mask stops short of (a clear plate)
+        x0, y0, x1, y1 = int(box[0] * W), int(box[1] * H), int(box[2] * W), int(box[3] * H)
+        grown = ndimage.binary_dilation(m, iterations=int(n))
+        m[y0:y1, x0:x1] = grown[y0:y1, x0:x1]
     for poly in a.add_poly:
         m = m | poly_mask(poly)
     if a.add_poly:                                  # many small added polygons (a measured edge) can leave pinholes between them
@@ -410,7 +414,7 @@ def accept(a):
     Image.fromarray(m.astype(np.uint8) * 255).save(out / f"{a.id}.png")
     recipe = {"id": a.id, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "from": "mask-auto.py", "recipe": RECIPE,
               "model": mf.MODEL, "take": [TAKE], "minus": list(MINUS), "auto": rec, "note": a.note,
-              "addPoly": a.add_poly, "cutPoly": a.cut_poly, "cutBackdrop": a.cut_backdrop, "backdropTol": a.backdrop_tol, "setDark": a.set_dark}
+              "addPoly": a.add_poly, "cutPoly": a.cut_poly, "cutBackdrop": a.cut_backdrop, "backdropTol": a.backdrop_tol, "setDark": a.set_dark, "grow": a.grow}
     (out / f"{a.id}.json").write_text(json.dumps(recipe, indent=1) + "\n")
     print(out / f"{a.id}.png", f"area {m.mean():.4f}")
 
@@ -439,6 +443,9 @@ def main():
     c.add_argument("--set-dark", type=float, nargs=4, action="append", default=[], metavar=("X0", "Y0", "X1", "Y1"),
                    help="a box (shares) tight round a dark part against a light backdrop (a mounting tab with holes) where "
                         "the mask is set by brightness: darker than Otsu's threshold in, lighter out")
+    c.add_argument("--grow", type=float, nargs=5, action="append", default=[], metavar=("N", "X0", "Y0", "X1", "Y1"),
+                   help="the mask grown N px inside a box (shares): a thin rim the auto mask stops a few px short of all along "
+                        "an edge, such as a clear acrylic plate under the case (measure N on a look before using it)")
     a = ap.parse_args()
     {"run": run, "calibrate": calibrate, "sheet": sheet, "accept": accept}[a.cmd](a)
 
