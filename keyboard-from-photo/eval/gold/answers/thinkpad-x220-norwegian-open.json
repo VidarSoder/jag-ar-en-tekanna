@@ -25,7 +25,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#1a1a1c",
@@ -35,6 +35,6 @@
       "accentCap": "#3e4468"
     }
   },
-  "notes": "Lenovo ThinkPad X220 open, seen straight from above with the lid and screen on top: Norwegian ISO keyboard (Ae Oe Aa, section sign, tall Enter) with a red TrackPoint, a power/volume strip above the F row and a touchpad below. The quad is the base only (hinge line to the front edge), the keyboard deck with the palm rest; the screen half is excluded though the gold mask covers the whole machine. Laptop-style island keys: no vocab layout fits, so ref null and size other. Black case and black caps with white legends, blue Fn-layer legends, Enter slightly bluish dark (accent). Profile chiclet and scissor-membrane are cues for an X220 (not seen). Caps stand in a flat deck: floating.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Lenovo ThinkPad X220 open, seen straight from above with the lid and screen on top: Norwegian ISO keyboard (Ae Oe Aa, section sign, tall Enter) with a red TrackPoint, a power/volume strip above the F row and a touchpad below. The quad is the base only (hinge line to the front edge), the keyboard deck with the palm rest; the screen half is excluded though the gold mask covers the whole machine. Laptop-style island keys: no vocab layout fits, so ref null and size other. Black case and black caps with white legends, blue Fn-layer legends, Enter slightly bluish dark (accent). Profile chiclet and scissor-membrane are cues for an X220 (not seen). Caps stand in a flat deck: floating. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

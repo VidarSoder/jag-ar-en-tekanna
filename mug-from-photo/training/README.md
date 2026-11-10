@@ -155,7 +155,9 @@ training/
 ├── models/                the teacher's weights (not in git)
 ├── runs/                  one folder per training run: metrics.json and scores (ycb.json, gold) in git; the weights
 │                          (model.pt, model-last.pt, model.onnx, steps/) only for shipped and earlier runs, the
-│                          rest local with a copy of every run on the SSD (/Volumes/SSD/seekopp/mug-runs)
+│                          rest local with a copy of every run on the SSD (/Volumes/SSD/seekopp/mug-runs); the Air's
+│                          untracked weights of older runs moved on 2026-11-10 to the SSD (on the MacBook Pro) at
+│                          /Volumes/SSD/jag-ar-en-tekanna-runs-archive/ under the same paths, checked by sha-256
 └── .venv/                 Python environment: torch, torchvision, transformers (the teacher), onnx (not in git)
 ```
 

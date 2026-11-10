@@ -2,20 +2,20 @@
   "id": "lily58-pro-fisenko",
   "corners": [
     [
-      0.0609,
-      0.3729
+      0.0533,
+      0.1749
     ],
     [
-      0.393,
-      0.2885
+      0.9744,
+      0.4165
     ],
     [
-      0.4,
-      0.5688
+      0.9348,
+      0.7304
     ],
     [
-      0.0703,
-      0.601
+      0.0512,
+      0.6116
     ]
   ],
   "reading": {
@@ -35,6 +35,6 @@
       "accentCap": "#d8432e"
     }
   },
-  "notes": "Lily58 Pro, both halves built (black PCB sandwich with clear bottom plates, Pro Micro and OLED under clear covers), on a blueprint desk mat, seen from the front right at an angle. Split board: the one quad is the main piece, the left half's PCB top: back-left under the Esc cap, back-right at the controller's back corner, front corners on the PCB's front edge above the bottom plate; the back edge is stepped with the column stagger. 58 keys counted (29 a half: four rows of six, the inner [ or ] key and four thumb keys). Legends in US: !1 @2 #3 $4 %5, ^6 &7 *8 (9 )0, ; : ' \" , < . > / ?, Esc, Tab, Ctrl, Alt, the Windows logo, LWR and RSE, arrow and Backspace icons. Profile null: tall sculpted caps with round dishes (MDA or KAT-like), not certain from the photo. Build mx-plate-pcb from the MX-style switches seen under the caps at the front. Caps float over the PCB: floating. Cream alphas, light grey modifiers (Tab, Shift, Ctrl, Alt, Windows, LWR, RSE, the bracket keys), two red accent caps (Esc and the right half's up-arrow thumb key).",
-  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+  "notes": "Lily58 Pro, both halves built (black PCB sandwich with clear bottom plates, Pro Micro and OLED under clear covers), on a blueprint desk mat, seen from the front right at an angle. Split board: the one quad is the main piece, the left half's PCB top: back-left under the Esc cap, back-right at the controller's back corner, front corners on the PCB's front edge above the bottom plate; the back edge is stepped with the column stagger. 58 keys counted (29 a half: four rows of six, the inner [ or ] key and four thumb keys). Legends in US: !1 @2 #3 $4 %5, ^6 &7 *8 (9 )0, ; : ' \" , < . > / ?, Esc, Tab, Ctrl, Alt, the Windows logo, LWR and RSE, arrow and Backspace icons. Profile null: tall sculpted caps with round dishes (MDA or KAT-like), not certain from the photo. Build mx-plate-pcb from the MX-style switches seen under the caps at the front. Caps float over the PCB: floating. Cream alphas, light grey modifiers (Tab, Shift, Ctrl, Alt, Windows, LWR, RSE, the bracket keys), two red accent caps (Esc and the right half's up-arrow thumb key). 2026-11-10 audit: corners redrawn (one quad round both halves, as the other split boards and the renders (the case's whole extent)).",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude); 2026-11-10: corners redrawn by eye on a 5 % grid (Claude)"
 }

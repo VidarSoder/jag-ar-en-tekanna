@@ -1,0 +1,40 @@
+{
+  "id": "hhkb-pro2-white-blank",
+  "corners": [
+    [
+      0.025,
+      0.163
+    ],
+    [
+      0.977,
+      0.166
+    ],
+    [
+      0.968,
+      0.826
+    ],
+    [
+      0.032,
+      0.814
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:60_hhkb",
+    "language": null,
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "topre",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e5e2da",
+      "alphaCap": "#e6e3dc",
+      "alphaLegend": "#e6e3dc",
+      "modifierCap": "#c4c3be",
+      "accentCap": null
+    }
+  },
+  "notes": "PFU Happy Hacking Keyboard Professional 2 in white with blank caps (no legends; the HHKB Professional 2 logo at the front right), the HHKB layout key for key: qmk:60_hhkb. Language null: no legends. Topre switches (from the product); profile oem for Topre's caps, as the gold rule says. The keys sit in the case behind a border: framed. White case and alphas, light grey modifiers (the photo's whites read darker under the light). Straight from above on an orange table. Caps are blank, so the legend colour is the cap colour (nothing printed), as for ergodox-wood.",
+  "review": "2026-11-10: read and checked by eye on zoomed crops; colours sampled from the photo and set toward the plastic's own colour by eye (Claude); corners drawn by eye on a 5 % grid (the top face; at an angle, the front corners on the front side's top edge) and checked on an overlay (Claude)"
+}

@@ -22,7 +22,8 @@ const BY_FORM = { "100|ansi": "qmk:fullsize_ansi", "100|iso": "qmk:fullsize_iso"
   "full-plus|iso": "qmk:fullsize_iso", "96|ansi": "qmk:fullsize_ansi", "96|iso": "qmk:fullsize_iso",
   "tkl|ansi": "qmk:tkl_ansi", "tkl|iso": "qmk:tkl_iso", "75|ansi": "qmk:75_ansi", "75|iso": "qmk:75_iso",
   "65|ansi": "qmk:65_ansi", "65|iso": "qmk:65_iso", "60|ansi": "qmk:60_ansi", "60|iso": "qmk:60_iso",
-  "60|hhkb": "qmk:60_hhkb", "40|ansi": "qmk:ortho_4x12", "40|ortholinear": "qmk:ortho_4x12" };
+  "60|hhkb": "qmk:60_hhkb", "40|ansi": "qmk:ortho_4x12", "40|ortholinear": "qmk:ortho_4x12",
+  "100|jis": "qmk:fullsize_jis", "full-plus|jis": "qmk:fullsize_jis", "tkl|jis": "qmk:tkl_jis" };
 
 // A description the builder cannot make a keyboard from, and why (in plain words).
 export class BuildError extends Error {}

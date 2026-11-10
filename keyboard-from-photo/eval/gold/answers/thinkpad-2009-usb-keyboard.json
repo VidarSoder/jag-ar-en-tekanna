@@ -20,8 +20,8 @@
   ],
   "reading": {
     "ref": null,
-    "language": null,
-    "standard": "none",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
@@ -35,6 +35,6 @@
       "accentCap": "#25327a"
     }
   },
-  "notes": "ThinkPad USB TrackPoint keyboard (SK-8845-style) with Japanese JIS legends (hankaku/zenkaku, kana on the alphas, yen sign, Henkan, Muhenkan, Kana): language null (Japanese), standard none (JIS is neither ANSI nor ISO), ref null, size other (a compact board with the pointing stick and two buttons below the keys). Black case and caps, white legends, the Enter key a dark blue (accent) and a few blue Fn legends. Quad is the whole case top (palm rest included, the cable at the back excluded). Chiclet profile and scissor-membrane build are cues for a ThinkPad board (not seen).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "ThinkPad USB TrackPoint keyboard (SK-8845-style) with Japanese JIS legends (hankaku/zenkaku, kana on the alphas, yen sign, Henkan, Muhenkan, Kana): language null (Japanese), standard none (JIS is neither ANSI nor ISO), ref null, size other (a compact board with the pointing stick and two buttons below the keys). Black case and caps, white legends, the Enter key a dark blue (accent) and a few blue Fn legends. Quad is the whole case top (palm rest included, the cable at the back excluded). Chiclet profile and scissor-membrane build are cues for a ThinkPad board (not seen). 2026-11-10 vocab: standard none -> jis (a JIS arrangement (half/full-width key, Henkan, Muhenkan, Kana, the tall Enter, ¥): the vocab names jis now); language null -> ja-JP (Japanese legends (kana, or JIS's Latin ones with ¥): the vocab names ja-JP now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), language, standard (Claude)"
 }

@@ -17,6 +17,7 @@
 //   fkey         main small above, extra[0] (an icon) below
 //   corners      main top left, extra[0] top right, extra[1] bottom left (combined Nordic caps: Ø Ö / Æ)
 //   letter-altgr a letter large, extra[0] (its AltGr sign) small at the lower right
+//   letter-kana  main at the upper left, altgr (its kana) at the lower right (Japanese letter keys)
 //   left-top     main small at the upper left, extra[0] below it (the Pi's labels)
 //   letter-numpad / nordic-numpad  a letter or a Nordic key with its numpad sign small and dim at the upper right
 //   logo         a mark drawn on the key: extra ["raspberry"] the Raspberry Pi berry
@@ -74,8 +75,8 @@ export function layoutAtlas(faces) {
 }
 
 // The three fonts (ArrayBuffers, in order of preference), read for drawing.
-export async function loadFonts(buffers) {
-  return buffers.map(readFont);
+export async function loadFonts(buffers, axes = null) {   // axes: a variable font's instance ({ wght: 500 })
+  return buffers.map((b) => readFont(b, axes));
 }
 
 // The custom caps' fonts, read for drawing: families { serif: ArrayBuffer, ... }, icons { solid, brands }
@@ -201,6 +202,9 @@ function drawCell(s, base, [x0, y0, x1, y1], capRgb, legend, style, colour, worn
   } else if (style === "letter-altgr") {
     put([cx, y0 + 0.40 * h], main, big, "mm");
     for (const e of extra.slice(0, 1)) put([x1 - 0.14 * u, y0 + 0.74 * h], e, small, "rm");
+  } else if (style === "letter-kana") {
+    put([x0 + 0.16 * u, y0 + 0.32 * h], main, mid, "lm");
+    put([x1 - 0.14 * u, y0 + 0.70 * h], legend.altgr ?? "", mid, "rm");
   } else if (style === "left-top") {
     put([x0 + 0.12 * u, y0 + 0.30 * h], main, small, "lm");
     for (const e of extra.slice(0, 1)) put([x0 + 0.12 * u, y0 + 0.30 * h + 1.15 * small], e, small, "lm");

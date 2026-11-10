@@ -5,7 +5,9 @@ t1-large-dinov3, which knows what a keyboard is. BEN2 and HR are cut-out models 
 it fails: on the 112 hand-fixed gold photos half of lite's wrong masks (33 of 64) agreed with BEN2's, among
 them whole museum computers outlined as the keyboard at 0.21 IoU; t1 is right on 31 of those 64 (mean IoU
 0.880 there, lite 0.825, BEN2 0.825, HR 0.854), and reads a photo in well under a second on the Pro, where
-BEN2 took 10 s. A run sees the photo letterboxed as check-real.py's reader does; its mask is cut back out of
+BEN2 took 10 s. Measured again on the audited gold (2026-11-10, 322 photos, lite right on 250, wrong on 72): t3 at an
+agreement of 0.96 keeps 78 % of lite's right masks and lets 1 wrong one through (0.95: 82 %, 4); BEN2 at 0.95 keeps 94 % but
+lets 34 of 65 wrong ones through, so t3 judges the owner's collection (check-real.py --second t3 --agree 0.96). A run sees the photo letterboxed as check-real.py's reader does; its mask is cut back out of
 the letterbox and scaled to the photo. Every mask gets mask-real.py's default clean-up.
 
 Writes training/data/real/teacher-<name>/<id>.png (soft) and masks-<name>/<id>.png. Carries on where

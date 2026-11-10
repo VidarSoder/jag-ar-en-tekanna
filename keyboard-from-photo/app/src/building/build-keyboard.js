@@ -29,21 +29,30 @@ export const FAMILY_FILES = { serif: "DMSerifDisplay-Regular.ttf", mono: "SpaceM
   condensed: "BebasNeue-Regular.ttf", script: "Pacifico-Regular.ttf", pixel: "PressStart2P-Regular.ttf",
   blackletter: "UnifrakturMaguntia-Book.ttf", hand: "GochiHand-Regular.ttf" };
 export const ICON_FILES = { solid: "fa-solid-900.ttf", brands: "fa-brands-400.ttf" };
+// Kana and the kanji Japanese boards print (英数, 変換 ...): a last fallback after the three, 9.6 MB, so the page
+// fetches it only for a board that needs it (a JIS layout, ja-JP legends, or Japanese in the description).
+export const JAPANESE_FILE = "NotoSansJP-VariableFont_wght.ttf";
+export const JAPANESE_AXES = { wght: 500 };                 // Medium: the file's default master is Thin
 
 // Whether a description names a typeface or an icon (so needs the extra fonts).
 const needsExtra = (description) => /"(font|icon)":/.test(JSON.stringify(description));
+// Whether a description's legends need the Japanese font.
+const needsJapanese = (description) => /_jis"|"ja(-JP)?"|[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/.test(JSON.stringify(description));
 
 // The kit from its raw parts: profiles and mechanisms (parsed JSON), the layout library's layouts,
 // legends and products (parsed, or products as a function that fetches them), fonts (ArrayBuffers
 // in FONT_FILES' order, or null), extra (the custom caps' fonts: { families, icons } of ArrayBuffers
 // by FAMILY_FILES' and ICON_FILES' names and names, icons.json parsed; or a function that fetches
-// them; or null: drawn in the three, icons left out), setting (setting.glb's bytes, or null).
-export async function makeKit({ profiles, mechanisms, layouts, legends, products = null, fonts = null, extra = null, setting = null }) {
+// them; or null: drawn in the three, icons left out), japanese (JAPANESE_FILE's bytes, or a function that fetches
+// them, or null: no kana drawn), setting (setting.glb's bytes, or null).
+export async function makeKit({ profiles, mechanisms, layouts, legends, products = null, fonts = null, extra = null, japanese = null, setting = null }) {
+  const read = fonts ? await loadFonts(fonts) : null;
+  if (read && japanese && typeof japanese !== "function") read.push(...await loadFonts([japanese], JAPANESE_AXES));
   return { profiles: profiles.profiles ?? profiles, internals: internalsOf(mechanisms),
     library: { layouts: layouts.layouts ?? layouts, legends, products: typeof products === "function" ? null : products?.layouts ?? products },
     fetchProducts: typeof products === "function" ? products : null,
-    fonts: fonts ? await loadFonts(fonts) : null, extra: extra && typeof extra !== "function" ? await loadExtra(extra) : null,
-    fetchExtra: typeof extra === "function" ? extra : null, setting };
+    fonts: read, extra: extra && typeof extra !== "function" ? await loadExtra(extra) : null,
+    fetchExtra: typeof extra === "function" ? extra : null, fetchJapanese: typeof japanese === "function" ? japanese : null, setting };
 }
 
 // The page's kit, fetched once, relative to the page (app/ and the built site alike).
@@ -67,7 +76,7 @@ export function loadKit(base = "") {
       .then(Object.fromEntries);
     const extra = async () => ({ families: await buffers(FAMILY_FILES), icons: await buffers(ICON_FILES), names: await get(`${data}fonts/icons.json`).then((r) => r.json()) });
     return makeKit({ profiles, mechanisms, layouts, legends, products: () => get(`${data}layouts/products.json`).then((r) => r.json()),
-      fonts, extra, setting: new Uint8Array(setting) });
+      fonts, extra, japanese: () => get(`${data}fonts/${JAPANESE_FILE}`).then((r) => r.arrayBuffer()), setting: new Uint8Array(setting) });
   })();
   pageKit.catch(() => { pageKit = null; });
   return pageKit;
@@ -90,6 +99,14 @@ export async function buildAll(description, kit, { caseFinish = null, photo = nu
   if (!own && ref != null && !Object.hasOwn(kit.library.layouts, ref) && !kit.library.products && kit.fetchProducts) {
     const products = await kit.fetchProducts();
     kit.library.products = products.layouts ?? products;
+  }
+  if (kit.fetchJapanese && kit.fonts && needsJapanese(description)) {
+    const fetching = kit.fetchJapanese;
+    kit.fetchJapanese = null;                                // fetched once
+    await fetching().then((b) => loadFonts([b], JAPANESE_AXES)).then((read) => kit.fonts.push(...read)).catch((err) => {   // not reached: no kana, tried again next build
+      console.warn("Japanese font:", err);
+      kit.fetchJapanese = fetching;
+    });
   }
   if (!kit.extra && kit.fetchExtra && kit.fonts && needsExtra(description)) {
     const fetching = kit.fetchExtra;

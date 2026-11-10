@@ -243,6 +243,51 @@ def apple(iso, laptop):
     return rows_named(keys, {0: "R5", 1: "R1", 2: "R2", 3: "R3", 4: "R4", 5: "R4", 5.5: "R4"})
 
 
+def jis_key(name, x, y, w, legend, role="modifier", **extra):
+    """A JIS board's own key: the usual id where there is one, with what Japanese boards print on it (the
+    language tables hold only the alphanumeric positions; the shared names table is English)."""
+    return {**k(name, x, y, w, role=role, **extra), "legend": {"main": legend}}
+
+
+def jis_main(x0=0.0, y0=0.0):
+    """The JIS (JIS X 6002, the 106/109-key PC board) alphanumeric block, 15 u wide like the others: 半角/全角
+    at E00, a 13th key on the number row (E13, ¥) beside a 1 u Backspace, the ISO-shaped Enter, a 2.25 u left
+    shift, a 13th key on the bottom letter row (B11, ろ) and a 1.75 u right shift; the bottom row Ctrl, Windows,
+    Alt, 無変換, a 4.5 u space bar, 変換, カタカナ/ひらがな, Alt, Menu, Ctrl (no right Windows key, as most
+    Japanese boards: Realforce R2/R3 JIS, Logitech K120 JP, Microsoft's JIS boards)."""
+    y = y0
+    keys = [jis_key("E00", x0, y, 1, "半角/全角", role="alpha")] + [k(f"E{n:02d}", x0 + n, y, role="alpha") for n in range(1, 14)]
+    keys.append(k("bksp", x0 + 14, y, 1.0, role="modifier"))
+    y += 1
+    keys += [k("tab", x0, y, 1.5, role="modifier")] + [k(f"D{n:02d}", x0 + 1.5 + n - 1, y, role="alpha") for n in range(1, 13)]
+    keys.append(k("enter", x0 + 13.75, y, 1.25, 2, role="modifier", x2=-0.25, y2=0, w2=1.5, h2=1))
+    y += 1
+    keys += [jis_key("caps", x0, y, 1.75, "英数")] + [k(f"C{n:02d}", x0 + 1.75 + n - 1, y, role="alpha") for n in range(1, 13)]
+    y += 1
+    keys += [k("lshift", x0, y, 2.25, role="modifier")] + [k(f"B{n:02d}", x0 + 2.25 + n - 1, y, role="alpha") for n in range(1, 12)]
+    keys.append(k("rshift", x0 + 13.25, y, 1.75, role="modifier"))
+    y += 1
+    x = x0
+    for name, w, legend in (("lctrl", 1.25, None), ("lgui", 1.0, None), ("lalt", 1.25, None), ("muhenkan", 1.25, "無変換")):
+        keys.append(jis_key(name, x, y, w, legend) if legend else k(name, x, y, w, role="modifier"))
+        x += w
+    keys.append(k("A03", x, y, 4.5, role="space"))
+    x += 4.5
+    for name, w, legend in (("henkan", 1.25, "変換"), ("kana", 1.25, "カタカナ\nひらがな"), ("ralt", 1.0, "Alt"), ("menu", 1.0, None), ("rctrl", 1.25, None)):
+        keys.append(jis_key(name, x, y, w, legend) if legend else k(name, x, y, w, role="modifier"))
+        x += w
+    return keys
+
+
+def jis_tkl():
+    keys = function_row(0) + jis_main(0, 1.25) + nav_block(15.25, 0, 1.25)
+    return rows_named(keys, {0: "R5", 1.25: "R1", 2.25: "R2", 3.25: "R3", 4.25: "R4", 5.25: "R4", 6.25: "R4"})
+
+
+def jis_fullsize():
+    return rows_named(jis_tkl() + numpad(18.5, 1.25), {0: "R5", 1.25: "R1", 2.25: "R2", 3.25: "R3", 4.25: "R4", 5.25: "R4", 6.25: "R4"})
+
+
 LAYOUTS = {
     "qmk:fullsize_ansi": fullsize(False), "qmk:fullsize_iso": fullsize(True),
     "qmk:fullsize_ansi_wkl": fullsize(False, wkl=True), "qmk:fullsize_iso_wkl": fullsize(True, wkl=True),
@@ -253,7 +298,47 @@ LAYOUTS = {
     "qmk:60_ansi": sixty(False), "qmk:60_iso": sixty(True), "qmk:60_hhkb": hhkb(), "qmk:ortho_4x12": ortho_4x12(),
     "catalog:apple-magic-keyboard-ansi": apple(False, laptop=False), "catalog:apple-magic-keyboard-iso": apple(True, laptop=False),
     "catalog:apple-macbook-ansi": apple(False, laptop=True), "catalog:apple-macbook-iso": apple(True, laptop=True),
+    # appended 2026-11-10: the Japanese boards (the qmk: prefix as the other standard arrays; vocab.py reads _jis)
+    "qmk:fullsize_jis": jis_fullsize(), "qmk:tkl_jis": jis_tkl(),
 }
+
+# Appended 2026-11-10 (the owner: "add all keyboards with all shapes and sizes"): QMK's community layouts that the most
+# boards in the owner's catalogue are made on and that no name above or product covers (a Corne's split_3x6_3 and a
+# Preonic's ortho_5x12 are products already). Each array is the one most of those boards share (catalog-layouts.json,
+# make-catalog-layouts.py: by its keys' places and sizes, boards counted), with a board's own layer key ("L1") made the
+# Fn key and its other own legends kept (F13, a split Backspace's "Bksp"); keys no standard place prints are blank.
+COMMUNITY = ["60_ansi_tsangan", "60_iso_tsangan", "60_ansi_wkl", "60_iso_wkl", "60_ansi_split_bs_rshift",
+             "60_ansi_tsangan_split_bs_rshift", "60_ansi_arrow", "64_ansi", "65_ansi_blocker_tsangan", "65_ansi_blocker_split_bs",
+             "tkl_ansi_tsangan", "tkl_iso_tsangan", "tkl_f13_ansi", "tkl_f13_iso", "tkl_f13_ansi_tsangan", "tkl_f13_iso_tsangan",
+             "tkl_nofrow_ansi", "tkl_nofrow_iso", "96_ansi", "96_iso", "alice", "alice_split_bs", "split_3x5_3", "planck_mit",
+             "ortho_5x15", "numpad_5x4", "numpad_6x4"]
+
+
+def community(name):
+    """The key array most of the catalogue's boards on QMK's community layout `name` share."""
+    import re
+    catalog = json.loads((HERE / "catalog-layouts.json").read_text())["layouts"]
+    shapes, first = {}, {}
+    for ref, entry in sorted(catalog.items()):
+        if not ref.endswith(f"/LAYOUT_{name}"):
+            continue
+        shape = tuple(sorted((round(q["x"], 2), round(q["y"], 2), round(q["w"], 2), round(q["h"], 2), round(q.get("r", 0), 1))
+                             for q in entry["keys"]))
+        shapes[shape] = shapes.get(shape, 0) + len(entry.get("boards") or [1])
+        first.setdefault(shape, entry["keys"])
+    if not shapes:
+        raise SystemExit(f"no catalogue board is on LAYOUT_{name}")
+    keys = [dict(q) for q in first[max(shapes, key=lambda s: (shapes[s], s))]]
+    fn = any(q.get("id") == "fn" for q in keys)
+    for q in keys:
+        if re.fullmatch(r"L\d+", (q.get("legend") or {}).get("main", "")):
+            del q["legend"]
+            if not fn:
+                q["id"], fn = "fn", True
+    return keys
+
+
+LAYOUTS.update({f"qmk:{name}": community(name) for name in COMMUNITY})
 
 
 # --- the legends -----------------------------------------------------------------------------
@@ -293,6 +378,17 @@ DA = {**SV, **table({"E00": "½ §", "E11": "+ ?", "E12": "´ ` |", "C10": "Æ",
 DE = table({"E00": "^ °", "E01": "1 !", "E02": "2 \" ²", "E03": "3 § ³", "E04": "4 $", "E05": "5 %", "E06": "6 &", "E07": "7 / {",
             "E08": "8 ( [", "E09": "9 ) ]", "E10": "0 = }", "E11": "ß ? \\", "E12": "´ `", "D11": "Ü", "D12": "+ * ~", "C10": "Ö", "C11": "Ä",
             "C12": "# '", "B00": "< > |", "B08": ", ;", "B09": ". :", "B10": "- _"})
+# Japanese (JIS X 6002): the ASCII legends with the kana of the JIS kana layout beside them (in the altgr place:
+# the cap's right half, where Japanese boards print them); E00 and the modifiers print in the layout (jis_key).
+JA_KANA = {"E01": "ぬ", "E02": "ふ", "E03": "あ", "E04": "う", "E05": "え", "E06": "お", "E07": "や", "E08": "ゆ", "E09": "よ", "E10": "わ",
+           "E11": "ほ", "E12": "へ", "E13": "ー", "D01": "た", "D02": "て", "D03": "い", "D04": "す", "D05": "か", "D06": "ん", "D07": "な",
+           "D08": "に", "D09": "ら", "D10": "せ", "D11": "゛", "D12": "゜", "C01": "ち", "C02": "と", "C03": "し", "C04": "は", "C05": "き",
+           "C06": "く", "C07": "ま", "C08": "の", "C09": "り", "C10": "れ", "C11": "け", "C12": "む", "B01": "つ", "B02": "さ", "B03": "そ",
+           "B04": "ひ", "B05": "こ", "B06": "み", "B07": "も", "B08": "ね", "B09": "る", "B10": "め", "B11": "ろ"}
+JA = table({"E01": "1 !", "E02": "2 \"", "E03": "3 #", "E04": "4 $", "E05": "5 %", "E06": "6 &", "E07": "7 '", "E08": "8 (", "E09": "9 )",
+            "E10": "0", "E11": "- =", "E12": "^ ~", "E13": "¥ |", "D11": "@ `", "D12": "[ {", "C10": "; +", "C11": ": *", "C12": "] }",
+            "B08": ", <", "B09": ". >", "B10": "/ ?", "B11": "\\ _"})
+JA = {iso: {**v, "altgr": JA_KANA[iso]} for iso, v in {**letters(), **JA}.items()}
 for t in (SV, NB, DA, DE):
     t["D03"] = {"main": "E", "altgr": "€"}
 SV["B07"] = NB["B07"] = DA["B07"] = {"main": "M", "altgr": "µ"}
@@ -306,14 +402,16 @@ FUNCTION = {f"K{n:02d}": {"main": f"F{n}"} for n in range(1, 13)}
 LEGENDS = {
     "en-US": {**letters(), **US, **FUNCTION}, "en-GB": {**letters(), **GB, **FUNCTION},
     "sv-SE": {**letters(), **SV, **FUNCTION}, "nb-NO": {**letters(), **NB, **FUNCTION}, "da-DK": {**letters(), **DA, **FUNCTION},
-    "de-DE": {**letters(qwertz=True), **DE, **FUNCTION},
+    "de-DE": {**letters(qwertz=True), **DE, **FUNCTION}, "ja-JP": {**JA, **FUNCTION},
 }
 ALIASES = {"sv": "sv-SE", "fi": "sv-SE", "fi-FI": "sv-SE", "nb": "nb-NO", "no": "nb-NO", "nn-NO": "nb-NO", "da": "da-DK", "de": "de-DE",
-           "en": "en-US", "nordic": "sv-SE"}
+           "en": "en-US", "nordic": "sv-SE", "ja": "ja-JP"}
 
 
 def main():
-    (HERE / "layouts.json").write_text(json.dumps({"about": "Standard key arrays for layout.ref (make-layouts.py).", "layouts": LAYOUTS},
+    (HERE / "layouts.json").write_text(json.dumps({"about": "Standard key arrays for layout.ref (make-layouts.py); community: the QMK "
+                                                            "community layouts among them taken from the catalogue's boards.",
+                                                   "community": COMMUNITY, "layouts": LAYOUTS},
                                                   indent=1, ensure_ascii=False) + "\n")
     (HERE / "legends.json").write_text(json.dumps({"about": "Legends per language at ISO positions, and the names on the other keys (make-layouts.py).",
                                                    "byLanguage": LEGENDS, "aliases": ALIASES, "names": NAMES}, indent=1, ensure_ascii=False) + "\n")

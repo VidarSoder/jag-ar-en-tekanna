@@ -8,6 +8,7 @@
 //   const s = surface(w, h, [128, 128, 128, 255]);
 //   s.fill(path, [r, g, b, a]);                 // path: contours of [x, y] points, non-zero
 //   const font = readFont(arrayBuffer);         // font.glyph(codePoint), font.path(glyph, size, x, y)
+//   const font = readFont(arrayBuffer, { wght: 500 });   // a variable font at that weight (its own fvar/avar/gvar)
 
 // --- the surface ----------------------------------------------------------------------------
 
@@ -170,8 +171,10 @@ export function stroke([ax, ay], [bx, by], width) {
 
 // --- TrueType glyphs ---------------------------------------------------------------------------
 
-// A TrueType font (glyf outlines) from its file: its characters, metrics and glyphs as paths.
-export function readFont(buffer) {
+// A TrueType font (glyf outlines) from its file: its characters, metrics and glyphs as paths. axes: a
+// variable font's instance by axis tag ({ wght: 500 }), drawn from the file's own variations (gvar), so the
+// file stays as downloaded; without it, or for a static font, the outlines as stored (a variable font's default).
+export function readFont(buffer, axes = null) {
   const v = new DataView(buffer);
   const tables = {};
   for (let i = 0, n = v.getUint16(4); i < n; i++) {
@@ -183,18 +186,30 @@ export function readFont(buffer) {
   const glyphCount = v.getUint16(tables.maxp + 4);
   const cmap = characterMap(v, tables.cmap);
   const loca = (g) => (longLoca ? v.getUint32(tables.loca + 4 * g) : 2 * v.getUint16(tables.loca + 2 * g));
-  const advance = (g) => v.getUint16(tables.hmtx + 4 * Math.min(g, hmetrics - 1));
-  const outlines = new Map();
+  const stored = (g) => v.getUint16(tables.hmtx + 4 * Math.min(g, hmetrics - 1));
+  const vary = variations(v, tables, axes);
+  const outlines = new Map(), advances = new Map();
   const outline = (g) => {
     if (outlines.has(g)) return outlines.get(g);
-    const result = g < glyphCount ? glyphContours(v, tables.glyf + loca(g), loca(g + 1) - loca(g), outline) : [];
+    const deltas = vary ? (n, ends, xs, ys) => {             // n points (4 phantom ones after them): their deltas
+      const d = vary(g, n, ends, xs, ys);
+      if (d) advances.set(g, d[0][n - 3] - d[0][n - 4]);      // phantom 2 (the advance) less phantom 1 (the origin)
+      return d;
+    } : null;
+    const result = g < glyphCount ? glyphContours(v, tables.glyf + loca(g), loca(g + 1) - loca(g), outline, deltas) : [];
     outlines.set(g, result);
     return result;
+  };
+  const advance = (g) => {
+    if (!vary) return stored(g);
+    outline(g);
+    return stored(g) + (advances.get(g) ?? 0);
   };
   return {
     upem, middle: (ascender + descender) / 2 / upem, chars: cmap,
     glyph: (cp) => cmap.get(cp) ?? 0,
     width: (g, size) => advance(g) * size / upem,
+    contours: (g) => outline(g),                            // in font units, y up: [[{ x, y, on }]]
     // The glyph's outline at `size` px, its origin (on the baseline) at x, y, y down, as a path.
     path(g, size, x, y) {
       const s = size / upem;
@@ -232,9 +247,13 @@ function characterMap(v, cmap) {
   return chars;
 }
 
-// A glyph's contours in font units, each a list of { x, y, on } (on: an on-curve point).
-function glyphContours(v, at, length, outline) {
-  if (length <= 0) return [];
+// A glyph's contours in font units, each a list of { x, y, on } (on: an on-curve point). deltas: a variable
+// font instance's (readFont's vary for this glyph), or null.
+function glyphContours(v, at, length, outline, deltas = null) {
+  if (length <= 0) {
+    deltas?.(4, [], [0, 0, 0, 0], [0, 0, 0, 0]);             // a blank glyph: only its advance varies
+    return [];
+  }
   const count = v.getInt16(at);
   if (count >= 0) {
     const ends = Array.from({ length: count }, (_, i) => v.getUint16(at + 10 + 2 * i));
@@ -256,6 +275,8 @@ function glyphContours(v, at, length, outline) {
         out.push(c);
       }
     }
+    const d = deltas?.(points + 4, ends, [...xs, 0, 0, 0, 0], [...ys, 0, 0, 0, 0]);
+    if (d) for (let i = 0; i < points; i++) { xs[i] += d[0][i]; ys[i] += d[1][i]; }
     const contours = [];
     let first = 0;
     for (const end of ends) {
@@ -264,7 +285,7 @@ function glyphContours(v, at, length, outline) {
     }
     return contours;
   }
-  const contours = [];
+  const parts = [];
   let p = at + 10, flags;
   do {
     flags = v.getUint16(p);
@@ -277,9 +298,160 @@ function glyphContours(v, at, length, outline) {
     const f2dot14 = () => { const n = v.getInt16(p) / 16384; p += 2; return n; };
     if (flags & 8) a = d = f2dot14();
     else if (flags & 0x40) { a = f2dot14(); d = f2dot14(); } else if (flags & 0x80) { a = f2dot14(); b = f2dot14(); c = f2dot14(); d = f2dot14(); }
-    for (const contour of outline(g)) contours.push(contour.map(({ x, y, on }) => ({ x: a * x + c * y + dx, y: b * x + d * y + dy, on })));
+    parts.push({ g, dx, dy, a, b, c, d });
   } while (flags & 0x20);
+  // a variable instance moves each component's offset (one point per component, no interpolation)
+  const moved = deltas?.(parts.length + 4, null, [...parts.map((q) => q.dx), 0, 0, 0, 0], [...parts.map((q) => q.dy), 0, 0, 0, 0]);
+  const contours = [];
+  parts.forEach(({ g, dx, dy, a, b, c, d }, i) => {
+    if (moved) { dx += moved[0][i]; dy += moved[1][i]; }
+    for (const contour of outline(g)) contours.push(contour.map(({ x, y, on }) => ({ x: a * x + c * y + dx, y: b * x + d * y + dy, on })));
+  });
   return contours;
+}
+
+// A variable font's instance (fvar axes, avar, gvar): a function (glyph, points, contour ends or null for a
+// composite, the points' x and y) -> [dx, dy] per point, or null when the font has no variations or the
+// instance is its default.
+function variations(v, tables, axes) {
+  if (!axes || tables.fvar == null || tables.gvar == null) return null;
+  const f = tables.fvar;
+  const axesAt = f + v.getUint16(f + 4), axisCount = v.getUint16(f + 8), axisSize = v.getUint16(f + 10);
+  const coords = [];
+  for (let i = 0; i < axisCount; i++) {                      // normalized to -1..1 round the default
+    const at = axesAt + i * axisSize;
+    const tag = String.fromCharCode(...[0, 1, 2, 3].map((k) => v.getUint8(at + k)));
+    const min = v.getInt32(at + 4) / 65536, def = v.getInt32(at + 8) / 65536, max = v.getInt32(at + 12) / 65536;
+    const want = Math.min(max, Math.max(min, axes[tag] ?? def));
+    coords.push(want < def ? (want - def) / (def - min) : want > def ? (want - def) / (max - def) : 0);
+  }
+  if (tables.avar != null) {                                 // the designer's mapping of each axis
+    let p = tables.avar + 8;
+    for (let i = 0; i < axisCount; i++) {
+      const n = v.getUint16(p);
+      const map = Array.from({ length: n }, (_, k) => [v.getInt16(p + 2 + 4 * k) / 16384, v.getInt16(p + 4 + 4 * k) / 16384]);
+      p += 2 + 4 * n;
+      const c = coords[i];
+      for (let k = 1; k < n; k++) {
+        if (c <= map[k][0]) {
+          const [a0, b0] = map[k - 1], [a1, b1] = map[k];
+          coords[i] = a1 === a0 ? b0 : b0 + (c - a0) * (b1 - b0) / (a1 - a0);
+          break;
+        }
+      }
+    }
+  }
+  if (coords.every((c) => c === 0)) return null;
+  const gv = tables.gvar;
+  const sharedAt = gv + v.getUint32(gv + 8), longOffsets = v.getUint16(gv + 14) & 1, dataAt = gv + v.getUint32(gv + 16);
+  const offset = (g) => (longOffsets ? v.getUint32(gv + 20 + 4 * g) : 2 * v.getUint16(gv + 20 + 2 * g));
+  const tuple = (p) => Array.from({ length: axisCount }, (_, i) => v.getInt16(p + 2 * i) / 16384);
+  const scalar = (peak, start, end) => {
+    let s = 1;
+    for (let i = 0; i < axisCount; i++) {
+      const pk = peak[i], c = coords[i];
+      if (pk === 0 || c === pk) continue;
+      if (start) {
+        if (c < start[i] || c > end[i]) return 0;
+        s *= c < pk ? (pk === start[i] ? 1 : (c - start[i]) / (pk - start[i])) : (pk === end[i] ? 1 : (end[i] - c) / (end[i] - pk));
+      } else {
+        if (c === 0 || c < Math.min(0, pk) || c > Math.max(0, pk)) return 0;
+        s *= c / pk;
+      }
+    }
+    return s;
+  };
+  const pointNumbers = (p) => {                             // packed point numbers: [numbers or null (all), next]
+    let n = v.getUint8(p++);
+    if (n & 0x80) n = ((n & 0x7f) << 8) | v.getUint8(p++);
+    if (n === 0) return [null, p];
+    const out = [];
+    let last = 0;
+    while (out.length < n) {
+      const control = v.getUint8(p++), words = control & 0x80;
+      for (let r = (control & 0x7f) + 1; r > 0 && out.length < n; r--) {
+        last += words ? v.getUint16(p) : v.getUint8(p);
+        p += words ? 2 : 1;
+        out.push(last);
+      }
+    }
+    return [out, p];
+  };
+  const packedDeltas = (p, n) => {
+    const out = [];
+    while (out.length < n) {
+      const control = v.getUint8(p++), count = (control & 0x3f) + 1;
+      for (let r = 0; r < count && out.length < n; r++) {
+        if (control & 0x80) out.push(0);
+        else if (control & 0x40) { out.push(v.getInt16(p)); p += 2; } else { out.push(v.getInt8(p)); p += 1; }
+      }
+    }
+    return [out, p];
+  };
+  return (g, n, ends, xs, ys) => {
+    const start = offset(g), stop = offset(g + 1);
+    if (stop <= start) return null;
+    const at = dataAt + start;
+    const header = v.getUint16(at), count = header & 0x0fff;
+    let data = at + v.getUint16(at + 2), shared = null;
+    if (header & 0x8000) [shared, data] = pointNumbers(data);
+    const dx = new Float64Array(n), dy = new Float64Array(n);
+    let h = at + 4;
+    for (let t = 0; t < count; t++) {
+      const size = v.getUint16(h), index = v.getUint16(h + 2);
+      h += 4;
+      let peak;
+      if (index & 0x8000) { peak = tuple(h); h += 2 * axisCount; } else peak = tuple(sharedAt + 2 * axisCount * (index & 0x0fff));
+      let lo = null, hi = null;
+      if (index & 0x4000) { lo = tuple(h); hi = tuple(h + 2 * axisCount); h += 4 * axisCount; }
+      const s = scalar(peak, lo, hi);
+      const next = data + size;
+      if (s !== 0) {
+        let points = shared, p = data;
+        if (index & 0x2000) [points, p] = pointNumbers(p);
+        const m = points ? points.length : n;
+        const [ddx, p2] = packedDeltas(p, m);
+        const [ddy] = packedDeltas(p2, m);
+        if (!points || !ends) {                              // every point given (or a composite's offsets): as they are
+          for (let k = 0; k < m; k++) {
+            const i = points ? points[k] : k;
+            if (i < n) { dx[i] += s * ddx[k]; dy[i] += s * ddy[k]; }
+          }
+        } else {                                             // some points: the others interpolated (IUP)
+          const tx = new Float64Array(n), ty = new Float64Array(n), touched = new Uint8Array(n);
+          points.forEach((i, k) => { if (i < n) { tx[i] = ddx[k]; ty[i] = ddy[k]; touched[i] = 1; } });
+          interpolateUntouched(ends, xs, tx, touched);
+          interpolateUntouched(ends, ys, ty, touched);
+          for (let i = 0; i < n; i++) { dx[i] += s * tx[i]; dy[i] += s * ty[i]; }
+        }
+      }
+      data = next;
+    }
+    return [dx, dy];
+  };
+}
+
+// gvar's interpolation of untouched points (IUP), along one coordinate: each untouched point of a contour
+// moves as its touched neighbours before and after it do, by where it lies between them.
+function interpolateUntouched(ends, pos, delta, touched) {
+  let first = 0;
+  for (const end of ends) {
+    const idx = [];
+    for (let i = first; i <= end; i++) if (touched[i]) idx.push(i);
+    if (idx.length && idx.length < end - first + 1) {
+      for (let k = 0; k < idx.length; k++) {
+        const a = idx[k], b = idx[(k + 1) % idx.length];
+        const len = end - first + 1;
+        for (let step = 1, i = a; step < ((b - a + len) % len || len); step++) {
+          i = i === end ? first : i + 1;
+          const [p1, p2, d1, d2] = pos[a] <= pos[b] ? [pos[a], pos[b], delta[a], delta[b]] : [pos[b], pos[a], delta[b], delta[a]];
+          const x = pos[i];
+          delta[i] = p1 === p2 ? (d1 === d2 ? d1 : 0) : x <= p1 ? d1 : x >= p2 ? d2 : d1 + (x - p1) * (d2 - d1) / (p2 - p1);
+        }
+      }
+    }
+    first = end + 1;
+  }
 }
 
 // A TrueType contour (quadratic, implied on-curve points between two off-curve ones) as straight

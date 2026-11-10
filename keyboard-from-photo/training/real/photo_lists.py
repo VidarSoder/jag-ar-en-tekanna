@@ -15,6 +15,8 @@
   bowls, Alice, curved), found by fetch-odd-shapes.py; shop pictures kept private.
 - catalogue-photo-finds-2026-11-02.csv: more pictures of catalogue models found on Wikimedia Commons and product
   pages (the catalogue photo search, written by Codex); private unless openly licensed.
+- owner-keyboard-dataset-2026-11-10.csv (when there): the owner's own photo collection, 7,031 photos with no pages or
+  licences (private training only); nothing to download (image_url is empty): import-owner-photos.py made its photos.
 A shop or catalogue-find id carries its catalogue model ("shop:COM-00029-1", "catfind:COM-01660:wc:147610174"),
 so the pictures of the models held out for checking can be held out too.
 
@@ -79,4 +81,8 @@ def rows(keys_of=None):
             add({"id": r["id"], "source": r["source"], "image_url": r["image_url"], "landing_page_url": r["page_url"],
                  "licence": r["licence"] if not shop else "none: private training only", "author": r["author"]},
                 by_page=not shop)                                       # a shop's product page holds many pictures
+    if (SOURCES / "owner-keyboard-dataset-2026-11-10.csv").exists():   # import-owner-photos.py: no links, private
+        for r in _read("owner-keyboard-dataset-2026-11-10.csv"):
+            add({"id": r["id"], "source": r["source"], "image_url": "", "landing_page_url": "", "licence": r["licence"],
+                 "author": ""}, by_page=False)
     return out

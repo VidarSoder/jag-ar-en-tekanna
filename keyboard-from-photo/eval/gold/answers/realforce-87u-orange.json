@@ -23,8 +23,8 @@
     "language": "en-US",
     "standard": "ansi",
     "size": "tkl",
-    "profile": null,
-    "build": null,
+    "profile": "oem",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Topre Realforce 87U, 87-key ANSI TKL, US legends. Black alphas with very dark, barely visible legends; orange modifiers (also Tab/Caps/Shifts/Enter/Backspace/arrows/nav block and every other F-key). The orange is the modifier colour, so accentCap is null (the odd orange F-keys and arrows are the same orange). Warm desk lighting makes everything read orange-brown, albedo estimated. Profile and build are null: Topre is not a name in the vocab. Angled photo with the F-row at the back: corners by eye on zoomed crops (the mask-derived corners overshoot into the air at the rounded corners); front corners on the top edge of the front lip.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Topre Realforce 87U, 87-key ANSI TKL, US legends. Black alphas with very dark, barely visible legends; orange modifiers (also Tab/Caps/Shifts/Enter/Backspace/arrows/nav block and every other F-key). The orange is the modifier colour, so accentCap is null (the odd orange F-keys and arrows are the same orange). Warm desk lighting makes everything read orange-brown, albedo estimated. Profile and build are null: Topre is not a name in the vocab. Angled photo with the F-row at the back: corners by eye on zoomed crops (the mask-derived corners overshoot into the air at the rounded corners); front corners on the top edge of the front lip. 2026-11-10 audit: build null -> rubber-dome-membrane (Topre switches are a rubber dome under a spring, so rubber-dome-membrane (the gold rule)); profile null -> oem (Topre caps are a sculpted OEM-like profile (the renders say oem for Topre)). 2026-11-10 vocab: build rubber-dome-membrane -> topre (Topre switches (from the product): the vocab names topre now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, build, profile corrected (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build (Claude)"
 }

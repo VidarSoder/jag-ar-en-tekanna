@@ -24,7 +24,7 @@
     "standard": "none",
     "size": "other",
     "profile": "oem",
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "IBM Model M part 1389262 (a 122-key terminal layout: Cmd1-Cmd24 on a raised back panel, a left block of function keys, a main block with US legends and the IBM badge at the back right), grey-beige case, light caps, darker grey modifiers; the legends are dark blue-black. Not a vocab layout: ref null, size other, standard none. Rubber-dome membrane would be a guess for the buckling springs, so build is null here; profile oem is a look. Keys in recessed groups: framed. Seen straight from above on a white bed sheet, slightly raised at the back, so the back edge is a little narrower than the front. The cable at the top is not part of the board.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "IBM Model M part 1389262 (a 122-key terminal layout: Cmd1-Cmd24 on a raised back panel, a left block of function keys, a main block with US legends and the IBM badge at the back right), grey-beige case, light caps, darker grey modifiers; the legends are dark blue-black. Not a vocab layout: ref null, size other, standard none. Rubber-dome membrane would be a guess for the buckling springs, so build is null here; profile oem is a look. Keys in recessed groups: framed. Seen straight from above on a white bed sheet, slightly raised at the back, so the back edge is a little narrower than the front. The cable at the top is not part of the board. 2026-11-10 vocab: build null -> buckling-spring (IBM Model F/M or Unicomp buckling springs (from the product): the vocab names buckling-spring now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build (Claude)"
 }

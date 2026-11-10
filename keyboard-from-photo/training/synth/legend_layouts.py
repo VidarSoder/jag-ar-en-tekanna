@@ -19,7 +19,18 @@ SCHEMES = {                                                   # per kind of key:
     "apple": ({"letter": "center", "two": "stack", "word": "left-bottom", "fkey": "small"}, 1.5),
     "plain": ({"letter": "center", "two": "center", "word": "center", "fkey": "center"}, 1),
 }
-DRAWS = {"stack": ("main", "shift"), "nordic": ("main", "shift", "altgr"), "nordic-numpad": ("main", "shift", "altgr")}   # else main only
+DRAWS = {"stack": ("main", "shift"), "nordic": ("main", "shift", "altgr"), "nordic-numpad": ("main", "shift", "altgr"),
+         "letter-kana": ("main", "altgr")}   # else main only
+KANA = re.compile(r"[\u3040-\u30ff]")                        # hiragana and katakana
+
+
+def kana_layout(legend):
+    """A Japanese key (its kana in the altgr place) prints as Japanese boards do, whatever the scheme: the
+    letter top left and the kana bottom right, or a digit and its shifted sign at the left with the kana at
+    the right (2026-11-10; only ja-JP legends carry kana, so other boards draw as before)."""
+    if not KANA.search(legend.get("altgr") or ""):
+        return None
+    return "nordic" if legend.get("shift") else "letter-kana"
 
 
 def drawn(layout, which):
@@ -51,5 +62,5 @@ def legend_layouts(seed, keys):
         if kind is None or (k.get("legend") or {}).get("layout") or k.get("r"):
             continue
         at = {"iso": k["iso"]} if k.get("iso") else {"id": k["id"]} if k.get("id") else {"at": [k["x"] + k.get("w", 1) / 2, k["y"] + k.get("h", 1) / 2]}
-        out.append({**at, "legend": {"layout": scheme[kind]}})
+        out.append({**at, "legend": {"layout": kana_layout(k.get("legend") or {}) or scheme[kind]}})
     return name, out

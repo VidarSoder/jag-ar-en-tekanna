@@ -114,6 +114,28 @@ without k3):
   the fitted keys and the true F1 correlate 0.98 (r3) and 0.98 (r6-m11); boards at 0.8 or more have F1 0.97.
   This is what lets the pseudo-labels trust a real photo, and check-photos.py judge any photo.
 
+### Step 1 from t3 (2026-11-10)
+
+t3 (the one-model teacher, `training/runs/t3`) read step 1 on all 117 reference photos on the Air (`read-step1.py
+--readers t3`, 47 s on MPS; the private photos never left the Air), then `score.py --step1 ... --reader t3` with a1 and k3,
+everything scored on the Air (`results/t3-step1+a1+k3.json`, `results/t3-step1@peak+a1+k3.json`). Fit e2e:
+
+| step 1 | all (117) | public (65) | private (52) | legendRight | made-up keys | size right | collapses (<0.3) |
+|---|---|---|---|---|---|---|---|
+| r3 | 0.749 | 0.709 | 0.800 | 0.665 | 588 | 0.842 | 15 |
+| r6-m11 | 0.751 | 0.687 | 0.832 | 0.665 | 618 | 0.831 | 16 |
+| **t3** | **0.803** | **0.770** | **0.845** | 0.708 | 629 | 0.896 | 7 |
+| t3@peak | 0.800 | 0.768 | 0.839 | 0.696 | 633 | 0.897 | |
+
+- **Five points over the best small reader**, most on the public photos (+8): the wrong-object collapses are gone (the
+  Apple II, IIc, Lisa 2, MacBook Air 11, the Razer on its box, the Raspberry Pi board all from about 0 to 0.5-0.9).
+- **Every collapse left is a split board** (Corne, ErgoDox, Kinesis Advantage, Lily58, Sofle, Moonlander, Voyager): one
+  quad cannot hold two halves; step 1 for splits is the next structural gap.
+- 16 boards lose more than 0.02 against r6-m11, 11 more than 0.05; the largest: ducky-shine-3-yellow-desk 0.96 -> 0.55,
+  filco-majestouch-105-top 0.90 -> 0.70, ibook-g3-clamshell-blue 0.54 -> 0.33. t3 is a judge (never shipped), so the ratchet
+  does not apply to it; these boards are what a small model taught by t3 must not lose.
+- The peak decode does not help t3 (as for t1).
+
 ### Step 1 from the teacher, and the corners decoded round the peak (2026-11-02)
 
 `score.py --step1` runs the chain from readings made elsewhere (training/real/read-step1.py on the RTX 5070),

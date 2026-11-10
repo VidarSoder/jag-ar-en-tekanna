@@ -25,7 +25,7 @@
     "size": "other",
     "profile": "low-profile",
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#25272c",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Microsoft Universal Foldable Keyboard unfolded: two dark halves joined by a hinge gap, US ANSI legends (Esc, Option/Cmd labels for Apple, Android and Windows icons at the top right), compact layout of about 70 keys: ref null, size other. The halves are a fold, not an ergonomic split, so unibody. Flat black caps on a rubberised deck, standing proud: floating; low-profile for the flat caps; build null (not visible). Dark on dark so the colours are close; the cap and case colour is a very dark blue-grey. Straight top view on brown paper with a SealedAir print; the print is not part of the board.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Microsoft Universal Foldable Keyboard unfolded: two dark halves joined by a hinge gap, US ANSI legends (Esc, Option/Cmd labels for Apple, Android and Windows icons at the top right), compact layout of about 70 keys: ref null, size other. The halves are a fold, not an ergonomic split, so unibody. Flat black caps on a rubberised deck, standing proud: floating; low-profile for the flat caps; build null (not visible). Dark on dark so the colours are close; the cap and case colour is a very dark blue-grey. Straight top view on brown paper with a SealedAir print; the print is not part of the board. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

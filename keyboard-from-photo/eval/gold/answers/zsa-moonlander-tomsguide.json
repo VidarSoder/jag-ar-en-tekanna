@@ -2,20 +2,20 @@
   "id": "zsa-moonlander-tomsguide",
   "corners": [
     [
-      0.1814,
-      0.2377
+      0.1494,
+      0.2064
     ],
     [
-      0.4064,
-      0.1826
+      0.9038,
+      0.1652
     ],
     [
-      0.4245,
-      0.5333
+      0.8413,
+      0.8797
     ],
     [
-      0.1969,
-      0.5796
+      0.2274,
+      0.8992
     ]
   ],
   "reading": {
@@ -35,6 +35,6 @@
       "accentCap": "#d8301c"
     }
   },
-  "notes": "ZSA Moonlander, white, two halves apart on a wooden desk, nearly from above. Split board: the one quad is the main piece, the left half's keyed case (its top face from the back edge to where the wing joins at the front); the wing (palm rest, part of the case) and the turned thumb module are left out of the quad, and its front-right corner, hidden under the thumb module, is where the case's right and front edges meet when extended. 72 keys counted (36 a half: rows of 7, 7, 7, 6 and 5, the red thumb key and three thumb keys on the module). Legends: letters, digits and US symbols (; : , < . > ? / [ { ] }), arrows; the outer and inner columns' modifiers carry only a short bar. Language en-US from the symbols. Profile null: uniform-height caps with steep sides (ZSA's uniform profile), not clearly one of the reader's profiles. Build mx-plate-pcb: ZSA's hot-swap MX switches (catalog/boards.json zsa-split), switches not seen. Caps stand over a flat white top with no rim: floating. Legends shine through, lit pink on the left and cyan to blue on the right by the RGB; alphaLegend is the translucent legend plastic's own near-white, not the light. The red thumb key is the accent. The tenting legs (folded) and the cable plugs are not part of the mask.",
-  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+  "notes": "ZSA Moonlander, white, two halves apart on a wooden desk, nearly from above. Split board: the one quad is the main piece, the left half's keyed case (its top face from the back edge to where the wing joins at the front); the wing (palm rest, part of the case) and the turned thumb module are left out of the quad, and its front-right corner, hidden under the thumb module, is where the case's right and front edges meet when extended. 72 keys counted (36 a half: rows of 7, 7, 7, 6 and 5, the red thumb key and three thumb keys on the module). Legends: letters, digits and US symbols (; : , < . > ? / [ { ] }), arrows; the outer and inner columns' modifiers carry only a short bar. Language en-US from the symbols. Profile null: uniform-height caps with steep sides (ZSA's uniform profile), not clearly one of the reader's profiles. Build mx-plate-pcb: ZSA's hot-swap MX switches (catalog/boards.json zsa-split), switches not seen. Caps stand over a flat white top with no rim: floating. Legends shine through, lit pink on the left and cyan to blue on the right by the RGB; alphaLegend is the translucent legend plastic's own near-white, not the light. The red thumb key is the accent. The tenting legs (folded) and the cable plugs are not part of the mask. 2026-11-10 audit: corners redrawn (one quad round both halves, as the other split boards and the renders (the case's whole extent)).",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude); 2026-11-10: corners redrawn by eye on a 5 % grid (Claude)"
 }

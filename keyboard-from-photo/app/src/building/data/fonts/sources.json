@@ -157,6 +157,20 @@
    "licenceFile": "licences/fontawesome-free-LICENSE.txt",
    "bytes": 210792,
    "sha256": "808443ae6c8204395add8543da8a90a60b9376fb0f87ed8e8ea37d109596d805"
+  },
+  {
+   "file": "NotoSansJP-VariableFont_wght.ttf",
+   "title": "Noto Sans JP (variable, drawn at weight 500)",
+   "family": "sans",
+   "credit": "The Noto Project Authors",
+   "pageUrl": "https://github.com/notofonts/noto-cjk",
+   "sourceUrl": "https://raw.githubusercontent.com/google/fonts/6c1dbe27dcf7d817d4b62cec033ba77fa8e2a5ec/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf",
+   "fetched": "2026-11-10",
+   "note": "The kana and kanji of Japanese (JIS) boards. Fetched by the page only for a description that needs it (build-keyboard.js needsJapanese). The file's default master is Thin; raster.js readFont draws it at wght 500 from its own variations, so the file stays as downloaded.",
+   "licence": "OFL-1.1",
+   "licenceFile": "licences/noto-OFL.txt",
+   "bytes": 9589900,
+   "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
   }
  ]
 }

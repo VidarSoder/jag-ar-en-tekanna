@@ -19,9 +19,9 @@
     ]
   ],
   "reading": {
-    "ref": null,
-    "language": null,
-    "standard": "none",
+    "ref": "qmk:fullsize_jis",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "100",
     "profile": "oem",
     "build": "rubber-dome-membrane",
@@ -35,6 +35,6 @@
       "accentCap": "#4a5a98"
     }
   },
-  "notes": "IBM full-size keyboard with Japanese JIS legends (hankaku/zenkaku, kana on the alphas, Muhenkan, Henkan, Katakana-Hiragana): language null (Japanese), standard none (JIS is neither ANSI nor ISO), ref null (a 109-key JIS layout). Black case with a built-in wrist rest (part of the case, so the quad runs to its front edge) and the IBM logo and three lock lights at the back right; the back-left of the case is lower than the right (a step at the top). Black caps, white legends, the Enter and numpad Enter keys blue-purple (accent). The yellow cast is the wood desk and the flash; colours are corrected to neutral dark. Rubber-dome membrane and oem profile are cues for an office board (not seen). Keys in a recessed deck: framed.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "IBM full-size keyboard with Japanese JIS legends (hankaku/zenkaku, kana on the alphas, Muhenkan, Henkan, Katakana-Hiragana): language null (Japanese), standard none (JIS is neither ANSI nor ISO), ref null (a 109-key JIS layout). Black case with a built-in wrist rest (part of the case, so the quad runs to its front edge) and the IBM logo and three lock lights at the back right; the back-left of the case is lower than the right (a step at the top). Black caps, white legends, the Enter and numpad Enter keys blue-purple (accent). The yellow cast is the wood desk and the flash; colours are corrected to neutral dark. Rubber-dome membrane and oem profile are cues for an office board (not seen). Keys in a recessed deck: framed. 2026-11-10 vocab: standard none -> jis (a JIS arrangement (half/full-width key, Henkan, Muhenkan, Kana, the tall Enter, ¥): the vocab names jis now); ref null -> qmk:fullsize_jis (the library's full-size JIS layout (Filco key for key; the IBM adds a right Win key, so closest)); language null -> ja-JP (Japanese legends (kana, or JIS's Latin ones with ¥): the vocab names ja-JP now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), language, ref, standard (Claude)"
 }

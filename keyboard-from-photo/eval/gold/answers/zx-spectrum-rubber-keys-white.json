@@ -25,7 +25,7 @@
     "size": "40",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#222326",
@@ -35,6 +35,6 @@
       "accentCap": "#c8302a"
     }
   },
-  "notes": "Sinclair ZX Spectrum (the 1982 rubber-key model) on white, seen from above at about 25 degrees: 40 rubber keys in four rows of ten, with keyword legends printed around each key in white, green, red and other colours, the rainbow stripe at the front right and the ZX Spectrum badge at the back left. Not a vocab layout: ref null, size 40 as the nearest form, standard none, language en-GB (English keywords). Black case with blue-grey rubber keys and white legends; the red SYMBOL SHIFT key is the accent. The quad is the whole case top (back edge to the front edge, the front slope below the keys excluded). Profile null: soft rubber keys with no vocab name; build null: not visible (a membrane under the rubber is the product, not seen). Caps stand on a flat top with a shallow ridge: floating.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Sinclair ZX Spectrum (the 1982 rubber-key model) on white, seen from above at about 25 degrees: 40 rubber keys in four rows of ten, with keyword legends printed around each key in white, green, red and other colours, the rainbow stripe at the front right and the ZX Spectrum badge at the back left. Not a vocab layout: ref null, size 40 as the nearest form, standard none, language en-GB (English keywords). Black case with blue-grey rubber keys and white legends; the red SYMBOL SHIFT key is the accent. The quad is the whole case top (back edge to the front edge, the front slope below the keys excluded). Profile null: soft rubber keys with no vocab name; build null: not visible (a membrane under the rubber is the product, not seen). Caps stand on a flat top with a shallow ridge: floating. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

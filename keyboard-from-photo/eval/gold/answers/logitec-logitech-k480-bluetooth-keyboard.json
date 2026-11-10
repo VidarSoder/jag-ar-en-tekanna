@@ -25,7 +25,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#1c1d1f",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Logitech K480 Bluetooth multi-device keyboard, US ANSI legends, about 80 keys (function row, arrows, no numpad), so ref null and size other. Black case with a yellow-green device cradle along the top (a case part, not a cap, so accentCap is null) and a rotary device selector at the left. The keys are large rounded caps standing on a flat plate: floating. Profile null: the round chiclet-like caps have no name in the vocab; build null: not visible and not sure. Straight top view on pale wood. Rounded case corners, so the quad uses the sides and edges extended to meet.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Logitech K480 Bluetooth multi-device keyboard, US ANSI legends, about 80 keys (function row, arrows, no numpad), so ref null and size other. Black case with a yellow-green device cradle along the top (a case part, not a cap, so accentCap is null) and a rotary device selector at the left. The keys are large rounded caps standing on a flat plate: floating. Profile null: the round chiclet-like caps have no name in the vocab; build null: not visible and not sure. Straight top view on pale wood. Rounded case corners, so the quad uses the sides and edges extended to meet. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

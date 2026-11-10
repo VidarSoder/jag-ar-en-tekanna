@@ -23,8 +23,8 @@
     "language": "en-US",
     "standard": "ansi",
     "size": "65",
-    "profile": null,
-    "build": null,
+    "profile": "oem",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Leopold FC660C, 66 keys: ANSI, 2u Backspace and an Insert/Delete column at the right, 1.75u right shift with an up arrow, Ctrl-Win-Alt-space-Alt-Ctrl-Fn and arrows on the bottom row, legends English with small secondary Fn legends (en-US). qmk:65_ansi is the closest ref (it has two more keys, PgUp/PgDn, where this board has a blank). Profile and build are null: Topre caps and electrostatic-capacitive switches are not names in the vocab, and neither shows from outside. Photographed from the front and above at a slight angle on a wooden table: the case is wider at the front (perspective), corners read on zoomed crops, the front-left corner is 4 px from the frame edge. Keys sit in a case opening with a thick rim: framed. Two-tone: slightly lighter alphas, black modifiers; the photo (blue cast, overexposed) makes the dark plastic read blue-grey and lighter, albedo estimated as near-black neutral greys.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Leopold FC660C, 66 keys: ANSI, 2u Backspace and an Insert/Delete column at the right, 1.75u right shift with an up arrow, Ctrl-Win-Alt-space-Alt-Ctrl-Fn and arrows on the bottom row, legends English with small secondary Fn legends (en-US). qmk:65_ansi is the closest ref (it has two more keys, PgUp/PgDn, where this board has a blank). Profile and build are null: Topre caps and electrostatic-capacitive switches are not names in the vocab, and neither shows from outside. Photographed from the front and above at a slight angle on a wooden table: the case is wider at the front (perspective), corners read on zoomed crops, the front-left corner is 4 px from the frame edge. Keys sit in a case opening with a thick rim: framed. Two-tone: slightly lighter alphas, black modifiers; the photo (blue cast, overexposed) makes the dark plastic read blue-grey and lighter, albedo estimated as near-black neutral greys. 2026-11-10 audit: build null -> rubber-dome-membrane (Topre switches are a rubber dome under a spring, so rubber-dome-membrane (the gold rule)); profile null -> oem (Topre caps are a sculpted OEM-like profile (the renders say oem for Topre)). 2026-11-10 vocab: build rubber-dome-membrane -> topre (Topre switches (from the product): the vocab names topre now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, build, profile corrected (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build (Claude)"
 }

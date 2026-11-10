@@ -2,90 +2,90 @@
  "run": "r5c-m11",
  "summary": {
   "maskIoU": {
-   "mean": 0.9115,
-   "n": 288
+   "mean": 0.9125,
+   "n": 284
   },
   "cornerErr": {
-   "mean": 0.0664,
-   "n": 288
+   "mean": 0.0659,
+   "n": 284
   },
   "colourErr": {
-   "mean": 0.1139,
-   "n": 288
+   "mean": 0.1147,
+   "n": 284
   },
   "ref": {
-   "mean": 0.681,
-   "n": 163
+   "mean": 0.6894,
+   "n": 161
   },
   "language": {
-   "mean": 0.6618,
-   "n": 204
+   "mean": 0.6683,
+   "n": 199
   },
   "standard": {
-   "mean": 0.7917,
-   "n": 288
+   "mean": 0.7958,
+   "n": 284
   },
   "size": {
-   "mean": 0.7431,
-   "n": 288
+   "mean": 0.757,
+   "n": 284
   },
   "profile": {
-   "mean": 0.3694,
-   "n": 222
+   "mean": 0.3661,
+   "n": 224
   },
   "build": {
-   "mean": 0.5051,
-   "n": 196
+   "mean": 0.5241,
+   "n": 187
   },
   "exposure": {
-   "mean": 0.6597,
-   "n": 288
+   "mean": 0.7852,
+   "n": 284
   },
   "split": {
-   "mean": 0.9757,
-   "n": 288
+   "mean": 0.9754,
+   "n": 284
   }
  },
  "laptops": {
   "maskIoU": {
-   "mean": 0.7177,
-   "n": 14
+   "mean": 0.7106,
+   "n": 12
   },
   "cornerErr": {
-   "mean": 0.1735,
-   "n": 14
+   "mean": 0.1928,
+   "n": 12
   },
   "colourErr": {
-   "mean": 0.1262,
-   "n": 14
+   "mean": 0.1215,
+   "n": 12
   },
   "language": {
-   "mean": 0.4444,
-   "n": 9
+   "mean": 0.5,
+   "n": 8
   },
   "standard": {
-   "mean": 0.3571,
-   "n": 14
+   "mean": 0.3333,
+   "n": 12
   },
   "size": {
-   "mean": 0.4286,
-   "n": 14
+   "mean": 0.5833,
+   "n": 12
   },
   "profile": {
-   "mean": 0.25,
-   "n": 8
+   "mean": 0.2857,
+   "n": 7
   },
   "build": {
    "mean": 0.25,
    "n": 4
   },
   "exposure": {
-   "mean": 0.7857,
-   "n": 14
+   "mean": 1.0,
+   "n": 12
   },
   "split": {
    "mean": 1.0,
-   "n": 14
+   "n": 12
   }
  },
  "photos": [
@@ -786,7 +786,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0031,
+   "cornerErr": 0.0032,
    "colourErr": 0.084,
    "laptop": false
   },
@@ -971,7 +971,7 @@
    "answer": {
     "ref": null,
     "language": null,
-    "standard": "iso",
+    "standard": "none",
     "size": "100",
     "profile": "chiclet",
     "build": "scissor-membrane",
@@ -986,7 +986,7 @@
     }
    },
    "right": {
-    "standard": true,
+    "standard": false,
     "size": true,
     "profile": true,
     "build": true,
@@ -1040,7 +1040,7 @@
    "answer": {
     "ref": null,
     "language": null,
-    "standard": "iso",
+    "standard": "none",
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
@@ -1689,7 +1689,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0084,
+   "cornerErr": 0.0085,
    "colourErr": 0.0673,
    "laptop": false
   },
@@ -1875,7 +1875,7 @@
     "ref": null,
     "language": null,
     "standard": "iso",
-    "size": "100",
+    "size": "other",
     "profile": "low-profile",
     "build": null,
     "exposure": "floating",
@@ -1890,7 +1890,7 @@
    },
    "right": {
     "standard": true,
-    "size": false,
+    "size": true,
     "profile": false,
     "exposure": false,
     "split": true
@@ -2295,7 +2295,7 @@
     "size": "100",
     "profile": "oem",
     "build": "mx-plate-pcb",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#16171a",
@@ -2312,7 +2312,7 @@
     "size": false,
     "profile": true,
     "build": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.005,
@@ -2508,7 +2508,7 @@
     "size": "100",
     "profile": "low-profile",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#404043",
@@ -2525,7 +2525,7 @@
     "size": true,
     "profile": false,
     "build": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0431,
@@ -2649,7 +2649,7 @@
     "standard": "iso",
     "size": "100",
     "profile": null,
-    "build": "rubber-dome-membrane",
+    "build": null,
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -2665,7 +2665,6 @@
     "language": true,
     "standard": true,
     "size": true,
-    "build": false,
     "exposure": true,
     "split": true
    },
@@ -2719,7 +2718,7 @@
     "standard": "iso",
     "size": "100",
     "profile": null,
-    "build": "rubber-dome-membrane",
+    "build": null,
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -2735,7 +2734,6 @@
     "language": false,
     "standard": true,
     "size": true,
-    "build": false,
     "exposure": true,
     "split": true
    },
@@ -2998,8 +2996,8 @@
     "language": "en-US",
     "standard": "ansi",
     "size": "65",
-    "profile": null,
-    "build": null,
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -3015,6 +3013,8 @@
     "language": true,
     "standard": true,
     "size": true,
+    "profile": false,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -3067,8 +3067,8 @@
     "language": null,
     "standard": "ansi",
     "size": "65",
-    "profile": null,
-    "build": null,
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -3083,6 +3083,8 @@
     "ref": true,
     "standard": true,
     "size": true,
+    "profile": false,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -3135,8 +3137,8 @@
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
-    "profile": null,
-    "build": null,
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -3152,6 +3154,8 @@
     "language": true,
     "standard": true,
     "size": true,
+    "profile": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -3204,8 +3208,8 @@
     "language": "en-US",
     "standard": "ansi",
     "size": "tkl",
-    "profile": null,
-    "build": null,
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -3221,6 +3225,8 @@
     "language": true,
     "standard": true,
     "size": true,
+    "profile": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -3437,7 +3443,7 @@
     "exposure": false,
     "split": true
    },
-   "cornerErr": 0.0243,
+   "cornerErr": 0.0242,
    "colourErr": 0.085,
    "laptop": false
   },
@@ -3648,7 +3654,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.008,
+   "cornerErr": 0.0079,
    "colourErr": 0.1268,
    "laptop": false
   },
@@ -3788,7 +3794,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0252,
+   "cornerErr": 0.0253,
    "colourErr": 0.1023,
    "laptop": false
   },
@@ -4115,7 +4121,7 @@
    "answer": {
     "ref": null,
     "language": null,
-    "standard": "iso",
+    "standard": "none",
     "size": "100",
     "profile": "oem",
     "build": "mx-plate-pcb",
@@ -4347,7 +4353,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0104,
+   "cornerErr": 0.0103,
    "colourErr": 0.1906,
    "laptop": false
   },
@@ -4394,7 +4400,7 @@
    "answer": {
     "ref": null,
     "language": null,
-    "standard": "none",
+    "standard": "ansi",
     "size": "other",
     "profile": "dsa",
     "build": "mx-plate-pcb",
@@ -4409,7 +4415,7 @@
     }
    },
    "right": {
-    "standard": true,
+    "standard": false,
     "size": true,
     "profile": false,
     "build": false,
@@ -4462,7 +4468,7 @@
    },
    "answer": {
     "ref": null,
-    "language": "en-GB",
+    "language": null,
     "standard": "ansi",
     "size": "other",
     "profile": "cherry",
@@ -4478,7 +4484,6 @@
     }
    },
    "right": {
-    "language": false,
     "standard": false,
     "size": true,
     "profile": false,
@@ -4696,7 +4701,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0036,
+   "cornerErr": 0.0037,
    "colourErr": 0.1895,
    "laptop": false
   },
@@ -4980,7 +4985,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0127,
+   "cornerErr": 0.0128,
    "colourErr": 0.0663,
    "laptop": false
   },
@@ -5118,7 +5123,7 @@
     "exposure": false,
     "split": true
    },
-   "cornerErr": 0.0111,
+   "cornerErr": 0.0112,
    "colourErr": 0.1265,
    "laptop": false
   },
@@ -5400,7 +5405,7 @@
     "exposure": false,
     "split": true
    },
-   "cornerErr": 0.0073,
+   "cornerErr": 0.0074,
    "colourErr": 0.2063,
    "laptop": false
   },
@@ -5613,76 +5618,6 @@
    },
    "cornerErr": 0.0182,
    "colourErr": 0.0829,
-   "laptop": false
-  },
-  {
-   "id": "hhkb-lite2-mac-white",
-   "set": "keyboards",
-   "maskIoU": 0.9619,
-   "read": {
-    "ref": "qmk:75_ansi",
-    "language": "en-US",
-    "standard": "ansi",
-    "size": "75",
-    "profile": "oem",
-    "build": "mx-plate-pcb",
-    "exposure": "framed",
-    "split": "unibody",
-    "model": "none"
-   },
-   "corners": [
-    [
-     0.032,
-     0.2141
-    ],
-    [
-     0.9785,
-     0.2156
-    ],
-    [
-     0.994,
-     0.7328
-    ],
-    [
-     0.0061,
-     0.6915
-    ]
-   ],
-   "colours": {
-    "case": "#e2e1e5",
-    "alphaCap": "#dcdbde",
-    "alphaLegend": "#353536",
-    "modifierCap": "#d8d3d9",
-    "accentCap": "#ad7a50"
-   },
-   "answer": {
-    "ref": null,
-    "language": "en-US",
-    "standard": "ansi",
-    "size": "65",
-    "profile": "oem",
-    "build": "rubber-dome-membrane",
-    "exposure": "framed",
-    "split": "unibody",
-    "colours": {
-     "case": "#dedcd7",
-     "alphaCap": "#e4e2de",
-     "alphaLegend": "#3b3b3e",
-     "modifierCap": "#e4e2de",
-     "accentCap": null
-    }
-   },
-   "right": {
-    "language": true,
-    "standard": true,
-    "size": false,
-    "profile": true,
-    "build": false,
-    "exposure": true,
-    "split": true
-   },
-   "cornerErr": 0.0182,
-   "colourErr": 0.0294,
    "laptop": false
   },
   {
@@ -5962,7 +5897,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0767,
+   "cornerErr": 0.0768,
    "colourErr": 0.0686,
    "laptop": false
   },
@@ -6103,7 +6038,7 @@
     "exposure": false,
     "split": true
    },
-   "cornerErr": 0.4468,
+   "cornerErr": 0.4469,
    "colourErr": 0.1239,
    "laptop": false
   },
@@ -7065,9 +7000,9 @@
     "accentCap": "#a1834e"
    },
    "answer": {
-    "ref": "qmk:fullsize_iso",
-    "language": "en-GB",
-    "standard": "iso",
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
     "size": "100",
     "profile": "oem",
     "build": "rubber-dome-membrane",
@@ -7082,9 +7017,9 @@
     }
    },
    "right": {
-    "ref": false,
-    "language": false,
-    "standard": false,
+    "ref": true,
+    "language": true,
+    "standard": true,
     "size": true,
     "profile": true,
     "build": false,
@@ -7284,7 +7219,7 @@
     "size": "100",
     "profile": "low-profile",
     "build": "rubber-dome-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#1c1b1b",
@@ -7301,7 +7236,7 @@
     "size": false,
     "profile": false,
     "build": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0065,
@@ -7566,7 +7501,7 @@
     "size": "100",
     "profile": "low-profile",
     "build": "rubber-dome-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#2a2b2d",
@@ -7583,7 +7518,7 @@
     "size": true,
     "profile": false,
     "build": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0041,
@@ -7636,7 +7571,7 @@
     "standard": "iso",
     "size": "100",
     "profile": null,
-    "build": "rubber-dome-membrane",
+    "build": null,
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -7652,7 +7587,6 @@
     "language": true,
     "standard": true,
     "size": true,
-    "build": false,
     "exposure": true,
     "split": true
    },
@@ -8342,7 +8276,7 @@
     "size": "100",
     "profile": "oem",
     "build": "mx-plate-pcb",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#1f2022",
@@ -8358,7 +8292,7 @@
     "size": true,
     "profile": false,
     "build": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0696,
@@ -8553,7 +8487,7 @@
     "size": "100",
     "profile": "oem",
     "build": "rubber-dome-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#2a2c30",
@@ -8569,10 +8503,10 @@
     "size": true,
     "profile": false,
     "build": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0222,
+   "cornerErr": 0.0223,
    "colourErr": 0.1699,
    "laptop": false
   },
@@ -8992,7 +8926,7 @@
     "exposure": false,
     "split": true
    },
-   "cornerErr": 0.3945,
+   "cornerErr": 0.3946,
    "colourErr": 0.1801,
    "laptop": false
   },
@@ -9040,7 +8974,7 @@
     "ref": null,
     "language": "de-DE",
     "standard": "iso",
-    "size": "100",
+    "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
     "exposure": "framed",
@@ -9056,7 +8990,7 @@
    "right": {
     "language": false,
     "standard": false,
-    "size": false,
+    "size": true,
     "profile": true,
     "build": true,
     "exposure": true,
@@ -9319,7 +9253,7 @@
     "ref": null,
     "language": null,
     "standard": "iso",
-    "size": "100",
+    "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
     "exposure": "framed",
@@ -9334,7 +9268,7 @@
    },
    "right": {
     "standard": true,
-    "size": true,
+    "size": false,
     "profile": false,
     "build": false,
     "exposure": true,
@@ -9391,7 +9325,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#3a3534",
@@ -9407,7 +9341,7 @@
     "size": false,
     "profile": false,
     "build": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0148,
@@ -9551,7 +9485,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0427,
+   "cornerErr": 0.0428,
    "colourErr": 0.1268,
    "laptop": false
   },
@@ -9814,7 +9748,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#1c1d1f",
@@ -9828,10 +9762,10 @@
     "language": true,
     "standard": false,
     "size": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
-   "cornerErr": 0.3959,
+   "cornerErr": 0.3958,
    "colourErr": 0.1046,
    "laptop": false
   },
@@ -9882,7 +9816,7 @@
     "size": "other",
     "profile": "low-profile",
     "build": "rubber-dome-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#2b2b2d",
@@ -9899,7 +9833,7 @@
     "size": true,
     "profile": false,
     "build": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0204,
@@ -10042,7 +9976,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0478,
+   "cornerErr": 0.0479,
    "colourErr": 0.1886,
    "laptop": false
   },
@@ -10093,7 +10027,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#0d1016",
@@ -10108,7 +10042,7 @@
     "standard": true,
     "size": false,
     "profile": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0543,
@@ -10162,7 +10096,7 @@
     "size": "other",
     "profile": "low-profile",
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#25272c",
@@ -10177,7 +10111,7 @@
     "standard": false,
     "size": true,
     "profile": false,
-    "exposure": false,
+    "exposure": true,
     "split": false
    },
    "cornerErr": 0.0917,
@@ -10524,7 +10458,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0034,
+   "cornerErr": 0.0035,
    "colourErr": 0.159,
    "laptop": false
   },
@@ -10783,7 +10717,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#d8d0b4",
@@ -10797,7 +10731,7 @@
     "language": true,
     "standard": true,
     "size": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.4168,
@@ -10940,7 +10874,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.003,
+   "cornerErr": 0.0031,
    "colourErr": 0.0902,
    "laptop": false
   },
@@ -10991,7 +10925,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
-    "exposure": "framed",
+    "exposure": "floating",
     "split": "unibody",
     "colours": {
      "case": "#18181a",
@@ -11007,7 +10941,7 @@
     "size": false,
     "profile": false,
     "build": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0727,
@@ -11431,7 +11365,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0045,
+   "cornerErr": 0.0044,
    "colourErr": 0.0601,
    "laptop": false
   },
@@ -11757,7 +11691,7 @@
     "ref": null,
     "language": null,
     "standard": "none",
-    "size": "100",
+    "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
     "exposure": "framed",
@@ -11772,7 +11706,7 @@
    },
    "right": {
     "standard": true,
-    "size": false,
+    "size": true,
     "profile": false,
     "build": false,
     "exposure": true,
@@ -11965,7 +11899,7 @@
     "standard": "ansi",
     "size": "100",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": null,
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -11982,7 +11916,6 @@
     "standard": true,
     "size": true,
     "profile": true,
-    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12244,7 +12177,7 @@
     "standard": "ansi",
     "size": "tkl",
     "profile": null,
-    "build": "rubber-dome-membrane",
+    "build": null,
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -12260,7 +12193,6 @@
     "language": true,
     "standard": true,
     "size": true,
-    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12452,7 +12384,7 @@
     "standard": "ansi",
     "size": "tkl",
     "profile": null,
-    "build": "rubber-dome-membrane",
+    "build": null,
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -12468,7 +12400,6 @@
     "language": true,
     "standard": true,
     "size": true,
-    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12522,7 +12453,7 @@
     "standard": "iso",
     "size": "100",
     "profile": null,
-    "build": "rubber-dome-membrane",
+    "build": null,
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -12537,7 +12468,6 @@
     "ref": false,
     "standard": true,
     "size": true,
-    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12591,7 +12521,7 @@
     "standard": "iso",
     "size": "100",
     "profile": null,
-    "build": "rubber-dome-membrane",
+    "build": null,
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -12606,7 +12536,6 @@
     "ref": false,
     "standard": true,
     "size": true,
-    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12660,7 +12589,7 @@
     "standard": "ansi",
     "size": "100",
     "profile": null,
-    "build": "rubber-dome-membrane",
+    "build": null,
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -12676,7 +12605,6 @@
     "language": true,
     "standard": true,
     "size": true,
-    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12748,7 +12676,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0768,
+   "cornerErr": 0.0602,
    "colourErr": 0.0464,
    "laptop": true
   },
@@ -13284,7 +13212,7 @@
     "size": "100",
     "profile": "low-profile",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#c8cacb",
@@ -13301,7 +13229,7 @@
     "size": true,
     "profile": true,
     "build": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0057,
@@ -13496,7 +13424,7 @@
     "size": "100",
     "profile": "low-profile",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#8e8d88",
@@ -13513,7 +13441,7 @@
     "size": true,
     "profile": false,
     "build": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0117,
@@ -13778,7 +13706,7 @@
     "size": "100",
     "profile": "low-profile",
     "build": "rubber-dome-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#1c1c1e",
@@ -13794,10 +13722,10 @@
     "size": true,
     "profile": false,
     "build": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0064,
+   "cornerErr": 0.0065,
    "colourErr": 0.115,
    "laptop": false
   },
@@ -13985,7 +13913,7 @@
    "answer": {
     "ref": null,
     "language": null,
-    "standard": "iso",
+    "standard": "ansi",
     "size": "100",
     "profile": "oem",
     "build": "rubber-dome-membrane",
@@ -14000,14 +13928,14 @@
     }
    },
    "right": {
-    "standard": false,
+    "standard": true,
     "size": true,
     "profile": true,
     "build": true,
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.024,
+   "cornerErr": 0.0368,
    "colourErr": 0.0609,
    "laptop": false
   },
@@ -14407,7 +14335,7 @@
     "size": "100",
     "profile": "low-profile",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#1d1d1f",
@@ -14424,80 +14352,11 @@
     "size": true,
     "profile": false,
     "build": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0145,
    "colourErr": 0.167,
-   "laptop": false
-  },
-  {
-   "id": "amiga-2000-keyboard",
-   "set": "keyboards",
-   "maskIoU": 0.8999,
-   "read": {
-    "ref": "qmk:fullsize_ansi",
-    "language": "en-US",
-    "standard": "ansi",
-    "size": "100",
-    "profile": "oem",
-    "build": "mx-plate-pcb",
-    "exposure": "framed",
-    "split": "unibody",
-    "model": "varmilo-va108-va109-full"
-   },
-   "corners": [
-    [
-     0.0061,
-     0.2178
-    ],
-    [
-     0.994,
-     0.2439
-    ],
-    [
-     0.9358,
-     0.659
-    ],
-    [
-     0.0175,
-     0.6648
-    ]
-   ],
-   "colours": {
-    "case": "#d3cfd0",
-    "alphaCap": "#dad5d6",
-    "alphaLegend": "#585957",
-    "modifierCap": "#9f9ba8",
-    "accentCap": "#9d636a"
-   },
-   "answer": {
-    "ref": null,
-    "language": "en-US",
-    "standard": "ansi",
-    "size": "100",
-    "profile": "oem",
-    "build": null,
-    "exposure": "framed",
-    "split": "unibody",
-    "colours": {
-     "case": "#e1dac0",
-     "alphaCap": "#e6e2d4",
-     "alphaLegend": "#3a3434",
-     "modifierCap": "#cfcab8",
-     "accentCap": null
-    }
-   },
-   "right": {
-    "language": true,
-    "standard": true,
-    "size": true,
-    "profile": true,
-    "exposure": true,
-    "split": true
-   },
-   "cornerErr": 0.0222,
-   "colourErr": 0.0918,
    "laptop": false
   },
   {
@@ -14755,7 +14614,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#cfcab7",
@@ -14770,10 +14629,10 @@
     "language": false,
     "standard": true,
     "size": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0463,
+   "cornerErr": 0.0462,
    "colourErr": 0.1127,
    "laptop": false
   },
@@ -14819,12 +14678,12 @@
    },
    "answer": {
     "ref": "catalog:commodore-64",
-    "language": "en-GB",
+    "language": null,
     "standard": "none",
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#8b8c82",
@@ -14836,10 +14695,9 @@
    },
    "right": {
     "ref": true,
-    "language": false,
     "standard": true,
     "size": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0168,
@@ -14893,7 +14751,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#d4cfbc",
@@ -14908,7 +14766,7 @@
     "language": false,
     "standard": true,
     "size": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0138,
@@ -14962,7 +14820,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#c9bf9f",
@@ -14977,81 +14835,12 @@
     "language": false,
     "standard": true,
     "size": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0862,
    "colourErr": 0.0971,
    "laptop": false
-  },
-  {
-   "id": "atari-st-book-open",
-   "set": "keyboards",
-   "maskIoU": 0.8178,
-   "read": {
-    "ref": "qmk:75_iso",
-    "language": "sv-SE",
-    "standard": "iso",
-    "size": "75",
-    "profile": "chiclet",
-    "build": "scissor-membrane",
-    "exposure": "framed",
-    "split": "unibody",
-    "model": "none"
-   },
-   "corners": [
-    [
-     0.0515,
-     0.3185
-    ],
-    [
-     0.965,
-     0.3403
-    ],
-    [
-     0.9723,
-     0.8329
-    ],
-    [
-     0.0442,
-     0.8325
-    ]
-   ],
-   "colours": {
-    "case": "#545355",
-    "alphaCap": "#c6c9c8",
-    "alphaLegend": "#4f504e",
-    "modifierCap": "#bdbfc0",
-    "accentCap": "#8b6c4a"
-   },
-   "answer": {
-    "ref": null,
-    "language": "de-DE",
-    "standard": "iso",
-    "size": "other",
-    "profile": "low-profile",
-    "build": null,
-    "exposure": "framed",
-    "split": "unibody",
-    "colours": {
-     "case": "#1d1d1f",
-     "alphaCap": "#d0d0d0",
-     "alphaLegend": "#3a3a3a",
-     "modifierCap": "#d0d0d0",
-     "accentCap": null
-    }
-   },
-   "right": {
-    "language": false,
-    "standard": true,
-    "size": false,
-    "profile": false,
-    "exposure": true,
-    "split": true
-   },
-   "cornerErr": 0.0246,
-   "colourErr": 0.099,
-   "laptop": true
   },
   {
    "id": "sun-type-5-on-pc",
@@ -15124,76 +14913,6 @@
    "laptop": false
   },
   {
-   "id": "ibm-model-m-space-saving-blue",
-   "set": "keyboards",
-   "maskIoU": 0.8282,
-   "read": {
-    "ref": "qmk:tkl_ansi_wkl",
-    "language": "en-US",
-    "standard": "ansi",
-    "size": "tkl",
-    "profile": "sa",
-    "build": "mx-plate-pcb",
-    "exposure": "framed",
-    "split": "unibody",
-    "model": "none"
-   },
-   "corners": [
-    [
-     0.0059,
-     0.1219
-    ],
-    [
-     0.9805,
-     0.1202
-    ],
-    [
-     0.9938,
-     0.8191
-    ],
-    [
-     0.0059,
-     0.7837
-    ]
-   ],
-   "colours": {
-    "case": "#c8c7cb",
-    "alphaCap": "#cec9c2",
-    "alphaLegend": "#3b3a39",
-    "modifierCap": "#a99c9e",
-    "accentCap": "#98803f"
-   },
-   "answer": {
-    "ref": "qmk:tkl_ansi_wkl",
-    "language": "en-US",
-    "standard": "ansi",
-    "size": "tkl",
-    "profile": null,
-    "build": "rubber-dome-membrane",
-    "exposure": "framed",
-    "split": "unibody",
-    "colours": {
-     "case": "#cfc9c0",
-     "alphaCap": "#d8d2c8",
-     "alphaLegend": "#2f2f3a",
-     "modifierCap": "#b5ada2",
-     "accentCap": null
-    }
-   },
-   "right": {
-    "ref": true,
-    "language": true,
-    "standard": true,
-    "size": true,
-    "build": false,
-    "exposure": true,
-    "split": true
-   },
-   "cornerErr": 0.0181,
-   "colourErr": 0.0333,
-   "laptop": false
-  },
-  {
    "id": "ibm-model-m-1391401-wood",
    "set": "keyboards",
    "maskIoU": 0.9917,
@@ -15239,7 +14958,7 @@
     "standard": "ansi",
     "size": "100",
     "profile": null,
-    "build": "rubber-dome-membrane",
+    "build": null,
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -15255,11 +14974,10 @@
     "language": true,
     "standard": true,
     "size": true,
-    "build": false,
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.2252,
+   "cornerErr": 0.0128,
    "colourErr": 0.1039,
    "laptop": false
   },
@@ -15327,7 +15045,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.004,
+   "cornerErr": 0.0041,
    "colourErr": 0.0686,
    "laptop": true
   },
@@ -15449,7 +15167,7 @@
     "size": "40",
     "profile": "dsa",
     "build": "mx-plate-pcb",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#b98a4c",
@@ -15465,7 +15183,7 @@
     "size": false,
     "profile": false,
     "build": true,
-    "exposure": true,
+    "exposure": false,
     "split": false
    },
    "cornerErr": 0.0082,
@@ -16162,7 +15880,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.3364,
+   "cornerErr": 0.3363,
    "colourErr": 0.0458,
    "laptop": false
   },
@@ -16552,7 +16270,7 @@
    "answer": {
     "ref": null,
     "language": null,
-    "standard": "iso",
+    "standard": "none",
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
@@ -16567,14 +16285,14 @@
     }
    },
    "right": {
-    "standard": false,
+    "standard": true,
     "size": false,
     "profile": false,
     "build": false,
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.5092,
+   "cornerErr": 0.5099,
    "colourErr": 0.1261,
    "laptop": false
   },
@@ -16625,7 +16343,7 @@
     "size": "other",
     "profile": "low-profile",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#e6e3dc",
@@ -16640,7 +16358,7 @@
     "size": true,
     "profile": true,
     "build": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.2681,
@@ -17116,7 +16834,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#f0f0ee",
@@ -17132,10 +16850,10 @@
     "size": false,
     "profile": false,
     "build": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
-   "cornerErr": 0.1298,
+   "cornerErr": 0.1297,
    "colourErr": 0.1454,
    "laptop": false
   },
@@ -17186,7 +16904,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#212123",
@@ -17202,7 +16920,7 @@
     "size": false,
     "profile": false,
     "build": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0249,
@@ -17256,7 +16974,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#d8b484",
@@ -17270,10 +16988,10 @@
     "standard": true,
     "size": false,
     "profile": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0128,
+   "cornerErr": 0.0127,
    "colourErr": 0.1046,
    "laptop": false
   },
@@ -17395,7 +17113,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#d2d0cc",
@@ -17411,7 +17129,7 @@
     "size": false,
     "profile": false,
     "build": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0522,
@@ -17604,8 +17322,8 @@
     "language": null,
     "standard": "ansi",
     "size": "65",
-    "profile": null,
-    "build": null,
+    "profile": "oem",
+    "build": "rubber-dome-membrane",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -17620,6 +17338,8 @@
     "ref": false,
     "standard": true,
     "size": false,
+    "profile": true,
+    "build": false,
     "exposure": false,
     "split": true
    },
@@ -17836,7 +17556,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0795,
+   "cornerErr": 0.0909,
    "colourErr": 0.0814,
    "laptop": false
   },
@@ -18117,7 +17837,7 @@
     "exposure": false,
     "split": true
    },
-   "cornerErr": 0.5396,
+   "cornerErr": 0.5381,
    "colourErr": 0.1997,
    "laptop": false
   },
@@ -18168,7 +17888,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#1a1a1c",
@@ -18184,7 +17904,7 @@
     "size": true,
     "profile": false,
     "build": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.075,
@@ -18238,7 +17958,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#18181a",
@@ -18254,7 +17974,7 @@
     "size": false,
     "profile": false,
     "build": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.2677,
@@ -18308,7 +18028,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#c6c1b4",
@@ -18323,78 +18043,11 @@
     "size": true,
     "profile": false,
     "build": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.3634,
    "colourErr": 0.1781,
-   "laptop": true
-  },
-  {
-   "id": "toshiba-t2100-museum",
-   "set": "wide",
-   "maskIoU": 0.7026,
-   "read": {
-    "ref": "qmk:75_ansi",
-    "language": "en-US",
-    "standard": "ansi",
-    "size": "75",
-    "profile": "oem",
-    "build": "mx-plate-pcb",
-    "exposure": "framed",
-    "split": "unibody",
-    "model": "none"
-   },
-   "corners": [
-    [
-     0.2877,
-     0.7163
-    ],
-    [
-     0.7092,
-     0.6438
-    ],
-    [
-     0.8096,
-     0.7603
-    ],
-    [
-     0.3232,
-     0.8548
-    ]
-   ],
-   "colours": {
-    "case": "#919093",
-    "alphaCap": "#c2beb7",
-    "alphaLegend": "#4d4f4f",
-    "modifierCap": "#85817a",
-    "accentCap": "#a6662c"
-   },
-   "answer": {
-    "ref": null,
-    "language": null,
-    "standard": "iso",
-    "size": "other",
-    "profile": null,
-    "build": null,
-    "exposure": "framed",
-    "split": "unibody",
-    "colours": {
-     "case": "#4a4a46",
-     "alphaCap": "#8e8c80",
-     "alphaLegend": "#2a2a30",
-     "modifierCap": "#4a4a46",
-     "accentCap": null
-    }
-   },
-   "right": {
-    "standard": false,
-    "size": false,
-    "exposure": true,
-    "split": true
-   },
-   "cornerErr": 0.0256,
-   "colourErr": 0.2105,
    "laptop": true
   },
   {
@@ -18674,78 +18327,8 @@
     "exposure": false,
     "split": true
    },
-   "cornerErr": 0.0272,
+   "cornerErr": 0.0148,
    "colourErr": 0.0719,
-   "laptop": false
-  },
-  {
-   "id": "roccat-ryos-mk-pro-box",
-   "set": "wide",
-   "maskIoU": 0.6623,
-   "read": {
-    "ref": "catalog:corsair-k100",
-    "language": "en-US",
-    "standard": "none",
-    "size": "other",
-    "profile": "oem",
-    "build": "mx-plate-pcb",
-    "exposure": "framed",
-    "split": "unibody",
-    "model": "none"
-   },
-   "corners": [
-    [
-     0.1106,
-     0.3132
-    ],
-    [
-     0.938,
-     0.2758
-    ],
-    [
-     0.9783,
-     0.6496
-    ],
-    [
-     0.0239,
-     0.6314
-    ]
-   ],
-   "colours": {
-    "case": "#434244",
-    "alphaCap": "#3f3c3e",
-    "alphaLegend": "#c5c6c6",
-    "modifierCap": "#434343",
-    "accentCap": "#6a747f"
-   },
-   "answer": {
-    "ref": "qmk:fullsize_ansi",
-    "language": null,
-    "standard": "ansi",
-    "size": "100",
-    "profile": "oem",
-    "build": "mx-plate-pcb",
-    "exposure": "floating",
-    "split": "unibody",
-    "colours": {
-     "case": "#1c1d1f",
-     "alphaCap": "#2b2c2f",
-     "alphaLegend": "#c8c8c8",
-     "modifierCap": "#2b2c2f",
-     "accentCap": null
-    }
-   },
-   "right": {
-    "ref": false,
-    "standard": false,
-    "size": false,
-    "profile": true,
-    "build": true,
-    "exposure": false,
-    "split": true
-   },
-   "cornerErr": 0.0555,
-   "colourErr": 0.0778,
    "laptop": false
   },
   {
@@ -18936,7 +18519,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#2f4d85",
@@ -18952,7 +18535,7 @@
     "size": false,
     "profile": false,
     "build": false,
-    "exposure": true,
+    "exposure": false,
     "split": true
    },
    "cornerErr": 0.3764,
@@ -19024,7 +18607,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.1742,
+   "cornerErr": 0.1419,
    "colourErr": 0.1376,
    "laptop": true
   },
@@ -19072,7 +18655,7 @@
     "ref": null,
     "language": "en-US",
     "standard": "ansi",
-    "size": "other",
+    "size": "75",
     "profile": "oem",
     "build": null,
     "exposure": "floating",
@@ -19088,7 +18671,7 @@
    "right": {
     "language": true,
     "standard": true,
-    "size": false,
+    "size": true,
     "profile": false,
     "exposure": true,
     "split": true
@@ -19160,7 +18743,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.2517,
+   "cornerErr": 0.2425,
    "colourErr": 0.2703,
    "laptop": true
   },
@@ -19229,7 +18812,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.1897,
+   "cornerErr": 0.1778,
    "colourErr": 0.0735,
    "laptop": false
   },
@@ -19280,7 +18863,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#b4b3a8",
@@ -19293,7 +18876,7 @@
    "right": {
     "standard": true,
     "size": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.2907,
@@ -19363,7 +18946,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.1667,
+   "cornerErr": 0.1668,
    "colourErr": 0.075,
    "laptop": false
   },
@@ -19414,7 +18997,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#2a2f36",
@@ -19427,7 +19010,7 @@
    "right": {
     "standard": true,
     "size": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.8865,
@@ -19545,7 +19128,7 @@
     "ref": null,
     "language": "de-DE",
     "standard": "iso",
-    "size": "100",
+    "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
     "exposure": "framed",
@@ -19561,13 +19144,13 @@
    "right": {
     "language": false,
     "standard": false,
-    "size": false,
+    "size": true,
     "profile": true,
     "build": true,
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.5768,
+   "cornerErr": 0.5695,
    "colourErr": 0.2513,
    "laptop": true
   },
@@ -19634,7 +19217,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0339,
+   "cornerErr": 0.0113,
    "colourErr": 0.1263,
    "laptop": false
   },
@@ -19685,7 +19268,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#b6b9ba",
@@ -19699,10 +19282,10 @@
     "language": true,
     "standard": true,
     "size": true,
-    "exposure": false,
+    "exposure": true,
     "split": false
    },
-   "cornerErr": 0.8245,
+   "cornerErr": 0.7841,
    "colourErr": 0.2324,
    "laptop": false
   },
@@ -19956,7 +19539,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#bdb097",
@@ -19969,10 +19552,10 @@
    "right": {
     "standard": true,
     "size": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0529,
+   "cornerErr": 0.0528,
    "colourErr": 0.0931,
    "laptop": false
   },
@@ -20023,7 +19606,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#a89a80",
@@ -20036,7 +19619,7 @@
    "right": {
     "standard": true,
     "size": true,
-    "exposure": false,
+    "exposure": true,
     "split": false
    },
    "cornerErr": 0.1149,
@@ -20090,7 +19673,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#b4a68c",
@@ -20103,7 +19686,7 @@
    "right": {
     "standard": false,
     "size": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.1646,
@@ -20157,7 +19740,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#bfb49c",
@@ -20170,7 +19753,7 @@
    "right": {
     "standard": false,
     "size": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0841,
@@ -20224,7 +19807,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#b8b3a6",
@@ -20239,7 +19822,7 @@
     "language": false,
     "standard": true,
     "size": true,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.029,
@@ -20293,7 +19876,7 @@
     "size": "40",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#2a2c30",
@@ -20307,10 +19890,10 @@
     "language": false,
     "standard": true,
     "size": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0295,
+   "cornerErr": 0.0294,
    "colourErr": 0.1524,
    "laptop": false
   },
@@ -20361,7 +19944,7 @@
     "size": "40",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#2a2c30",
@@ -20375,7 +19958,7 @@
     "language": false,
     "standard": true,
     "size": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0177,
@@ -20429,7 +20012,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#38393b",
@@ -20443,7 +20026,7 @@
     "language": false,
     "standard": false,
     "size": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0394,
@@ -20497,7 +20080,7 @@
     "size": "40",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#222326",
@@ -20511,7 +20094,7 @@
     "language": false,
     "standard": true,
     "size": true,
-    "exposure": true,
+    "exposure": false,
     "split": true
    },
    "cornerErr": 0.482,
@@ -20565,7 +20148,7 @@
     "size": "40",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#222326",
@@ -20579,7 +20162,7 @@
     "language": false,
     "standard": true,
     "size": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.0148,
@@ -20633,7 +20216,7 @@
     "size": "40",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
      "case": "#222326",
@@ -20647,7 +20230,7 @@
     "language": false,
     "standard": true,
     "size": false,
-    "exposure": false,
+    "exposure": true,
     "split": true
    },
    "cornerErr": 0.8639,
@@ -20700,7 +20283,7 @@
     "standard": "ansi",
     "size": "100",
     "profile": null,
-    "build": "rubber-dome-membrane",
+    "build": null,
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -20716,7 +20299,6 @@
     "language": true,
     "standard": true,
     "size": true,
-    "build": false,
     "exposure": true,
     "split": true
    },
@@ -20924,7 +20506,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0588,
+   "cornerErr": 0.0248,
    "colourErr": 0.1799,
    "laptop": false
   },

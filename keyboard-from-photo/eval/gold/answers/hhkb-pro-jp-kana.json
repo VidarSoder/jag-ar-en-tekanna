@@ -20,11 +20,11 @@
   ],
   "reading": {
     "ref": null,
-    "language": null,
-    "standard": "none",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "60",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -35,6 +35,6 @@
       "accentCap": "#e8a0b4"
     }
   },
-  "notes": "HHKB Professional with Japanese (JIS) kana legends and a bottom row of Windows keys, Henkan and Kana keys, a second Tab at the right of the Q row and a Print Screen key: not key for key the vocab HHKB layout, so ref is null and standard none (JIS is neither ANSI nor ISO). Language null: Japanese is not one of the six. Alphas are ivory, modifiers grey, the space bar is an accent pink. Topre switches: build is the builder nearest to Topre (rubber-dome-membrane), identified from the product, not seen. Profile oem is the nearest name for the Topre-style caps (look only). Caps stand in a raised cream rim: framed. Photo is a straight top view on black, slightly warm.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "HHKB Professional with Japanese (JIS) kana legends and a bottom row of Windows keys, Henkan and Kana keys, a second Tab at the right of the Q row and a Print Screen key: not key for key the vocab HHKB layout, so ref is null and standard none (JIS is neither ANSI nor ISO). Language null: Japanese is not one of the six. Alphas are ivory, modifiers grey, the space bar is an accent pink. Topre switches: build is the builder nearest to Topre (rubber-dome-membrane), identified from the product, not seen. Profile oem is the nearest name for the Topre-style caps (look only). Caps stand in a raised cream rim: framed. Photo is a straight top view on black, slightly warm. 2026-11-10 vocab: standard none -> jis (a JIS arrangement (half/full-width key, Henkan, Muhenkan, Kana, the tall Enter, ¥): the vocab names jis now); language null -> ja-JP (Japanese legends (kana, or JIS's Latin ones with ¥): the vocab names ja-JP now); build rubber-dome-membrane -> topre (Topre switches (from the product): the vocab names topre now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build, language, standard (Claude)"
 }

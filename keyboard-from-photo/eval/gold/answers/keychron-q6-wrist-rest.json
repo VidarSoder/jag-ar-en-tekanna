@@ -25,7 +25,7 @@
     "size": "100",
     "profile": "oem",
     "build": "mx-plate-pcb",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#16171a",
@@ -35,6 +35,6 @@
       "accentCap": "#e4e23a"
     }
   },
-  "notes": "Keychron Q6, German ISO (Ae Oe Ue, ss, tall Enter) with a knob top right: ~108 keys, closest layout qmk:fullsize_iso. Alphas dark navy, modifiers teal, F row, numpad and nav caps a slate blue, and the yellow Esc and Enter are the accent. Black aluminium case with a thin rim and caps standing proud: floating. Profile oem is the nearest name (look only). The wooden wrist rest below and the cutting mat are not part of the board; corners on the case only. Photo is a straight top view.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Keychron Q6, German ISO (Ae Oe Ue, ss, tall Enter) with a knob top right: ~108 keys, closest layout qmk:fullsize_iso. Alphas dark navy, modifiers teal, F row, numpad and nav caps a slate blue, and the yellow Esc and Enter are the accent. Black aluminium case with a thin rim and caps standing proud: floating. Profile oem is the nearest name (look only). The wooden wrist rest below and the cutting mat are not part of the board; corners on the case only. Photo is a straight top view. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

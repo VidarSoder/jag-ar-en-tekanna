@@ -22,7 +22,7 @@
     "ref": null,
     "language": null,
     "standard": "iso",
-    "size": "100",
+    "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
     "exposure": "framed",
@@ -35,6 +35,6 @@
       "accentCap": "#2a3a80"
     }
   },
-  "notes": "ThinkPad USB keyboard with UltraNav (TrackPoint, touchpad and buttons below the keys), Spanish layout (N-tilde, C-cedilla, Bloq Mayus, Intro, Supr, AvPag) with a numeric block and a separate arrow cluster, 100 percent form but not key for key a vocab layout: ref null. Language null (Spanish is not one of the six). Seen at about 30 degrees from the front-left on white; the big palm rest and touchpad below the keys are part of the case and included in the quad. The Enter and numpad Enter keys are dark blue (accent). Chiclet and scissor-membrane are cues (not seen).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "ThinkPad USB keyboard with UltraNav (TrackPoint, touchpad and buttons below the keys), Spanish layout (N-tilde, C-cedilla, Bloq Mayus, Intro, Supr, AvPag) with a numeric block and a separate arrow cluster, 100 percent form but not key for key a vocab layout: ref null. Language null (Spanish is not one of the six). Seen at about 30 degrees from the front-left on white; the big palm rest and touchpad below the keys are part of the case and included in the quad. The Enter and numpad Enter keys are dark blue (accent). Chiclet and scissor-membrane are cues (not seen). 2026-11-10 audit: size 100 -> other (a ThinkPad layout with a TrackPoint is no named size).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, size corrected (Claude)"
 }

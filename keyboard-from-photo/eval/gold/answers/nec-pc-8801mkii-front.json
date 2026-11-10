@@ -20,7 +20,7 @@
   ],
   "reading": {
     "ref": null,
-    "language": null,
+    "language": "ja-JP",
     "standard": "none",
     "size": "other",
     "profile": null,
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "NEC PC-8801mkII keyboard with kana legends, five f-keys, a separate numeric block and an arrow row at the right, a NEC PC-8801mkII badge: not a vocab layout, ref null, size other, standard none, language null (Japanese). Cream case, cream-yellow alphas and numpad (lit warm), dark grey-olive modifier and function caps, dark legends. Seen at about 25 degrees on a wooden floor, the F-key row along the upper edge; the front corners are on the top edge of the front lip. Profile and build null: not visible. Keys in a recessed deck: framed. The cable at the top right is not part of the board.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "NEC PC-8801mkII keyboard with kana legends, five f-keys, a separate numeric block and an arrow row at the right, a NEC PC-8801mkII badge: not a vocab layout, ref null, size other, standard none, language null (Japanese). Cream case, cream-yellow alphas and numpad (lit warm), dark grey-olive modifier and function caps, dark legends. Seen at about 25 degrees on a wooden floor, the F-key row along the upper edge; the front corners are on the top edge of the front lip. Profile and build null: not visible. Keys in a recessed deck: framed. The cable at the top right is not part of the board. 2026-11-10 vocab: language null -> ja-JP (Japanese legends (kana, or JIS's Latin ones with ¥): the vocab names ja-JP now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), language (Claude)"
 }

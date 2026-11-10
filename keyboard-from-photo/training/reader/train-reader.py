@@ -59,7 +59,7 @@ from finder_data import FakeBoards, RealBoxes, SplitWeightedSampler, set_rows  #
 from finder_data import score_held as score_keys  # noqa: E402
 
 SIZE = INPUT                                                  # this run's input (--input)
-from vocab import COLOURS, VOCAB
+from vocab import COLOURS, REAL_BUILD, VOCAB
 
 HERE = Path(__file__).resolve().parent
 PART = HERE.parents[1]
@@ -129,6 +129,8 @@ def labels_of(row, builder=False):
     lab = dict(row.get("labels") or {})                      # what a scene does not know is left out (-1, no colour)
     if builder:                                              # a builder's board drawn before the named boards came was none of them
         lab.setdefault("model", 0)
+    if lab.get("model") in REAL_BUILD and "build" in lab:    # a Topre or buckling-spring board drawn with MX stems: its real build (vocab.py)
+        lab["build"] = REAL_BUILD[lab["model"]]
     names = torch.tensor([lab.get(k, -1) for k in VOCAB], dtype=torch.long)
     known = (lab.get("colours") or {})
     colours = torch.tensor([rgb(known[k]) if known.get(k) else [0, 0, 0] for k in COLOURS], dtype=torch.float32)

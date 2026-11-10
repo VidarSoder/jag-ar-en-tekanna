@@ -25,7 +25,7 @@
     "size": "100",
     "profile": "low-profile",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#8e8d88",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Cherry JK-0210DE USB keyboard, German QWERTZ ISO (Ae Oe Ue, ss, esc strg alt gr in lower case), full size with numpad and a row of shortcut keys at the right of the F row: qmk:fullsize_iso. Brushed silver top plate inside a thin black rim; the case colour is the silver plate (the rim is black). Black caps with white legends; a black ink-like smear over the Enter and arrow area is wear, not a different colour. The caps stand proud of a flat plate: floating. Slim caps and scissor-membrane are cues for this Cherry slim board (not seen). The cable at the top right is not part of the board. Straight top view on white.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Cherry JK-0210DE USB keyboard, German QWERTZ ISO (Ae Oe Ue, ss, esc strg alt gr in lower case), full size with numpad and a row of shortcut keys at the right of the F row: qmk:fullsize_iso. Brushed silver top plate inside a thin black rim; the case colour is the silver plate (the rim is black). Black caps with white legends; a black ink-like smear over the Enter and arrow area is wear, not a different colour. The caps stand proud of a flat plate: floating. Slim caps and scissor-membrane are cues for this Cherry slim board (not seen). The cable at the top right is not part of the board. Straight top view on white. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

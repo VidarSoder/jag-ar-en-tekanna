@@ -24,7 +24,7 @@
     "standard": "ansi",
     "size": "100",
     "profile": null,
-    "build": "rubber-dome-membrane",
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "IBM Model M 1391401 with the US layout and 101 keys (no Windows keys): qmk:fullsize_ansi is the closest (it has the extra Windows-region keys). Lit from above on a black background and a little overexposed, so the light grey case and caps read near white; colours are corrected to a light grey-beige. Darker grey modifier caps, dark legends, an IBM badge at the back left, three lock lights at the top right (the Num Lock light is on). Photo is slightly rotated (the back edge higher at the left) and cut close at the top. Profile null: IBMs own dished caps, no vocab name. Rubber-dome membrane is the nearest the builder has to buckling springs on a membrane (identified from the product, not seen). Keys in a recessed opening: framed. Corrected 2026-11-10: no Windows keys (Ctrl, a gap, Alt each side of the space bar), so catalog:ibm-model-m-101 (it was qmk:fullsize_ansi; gold's rule had no winkeyless forms when this was read).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: ref checked again on a zoomed bottom row, corrected to the winkeyless form (Claude)"
+  "notes": "IBM Model M 1391401 with the US layout and 101 keys (no Windows keys): qmk:fullsize_ansi is the closest (it has the extra Windows-region keys). Lit from above on a black background and a little overexposed, so the light grey case and caps read near white; colours are corrected to a light grey-beige. Darker grey modifier caps, dark legends, an IBM badge at the back left, three lock lights at the top right (the Num Lock light is on). Photo is slightly rotated (the back edge higher at the left) and cut close at the top. Profile null: IBMs own dished caps, no vocab name. Rubber-dome membrane is the nearest the builder has to buckling springs on a membrane (identified from the product, not seen). Keys in a recessed opening: framed. Corrected 2026-11-10: no Windows keys (Ctrl, a gap, Alt each side of the space bar), so catalog:ibm-model-m-101 (it was qmk:fullsize_ansi; gold's rule had no winkeyless forms when this was read). 2026-11-10 audit: build rubber-dome-membrane -> null (buckling spring is none of the vocab's builds, so null (the gold rule)). 2026-11-10 vocab: build null -> buckling-spring (IBM Model F/M or Unicomp buckling springs (from the product): the vocab names buckling-spring now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: ref checked again on a zoomed bottom row, corrected to the winkeyless form (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, build corrected (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build (Claude)"
 }

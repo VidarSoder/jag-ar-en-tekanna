@@ -19,6 +19,111 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-10, 17:00 (every shape and size: 27 community layouts; t3 end to end).** The owner: "add all keyboards with all
+shapes and sizes to make this amazing". Of the 1,144 reviewed real photos, 912 had no layout the vocab names.
+- **27 of QMK's community layouts joined the library and the vocab** (`description/layouts/make-layouts.py` COMMUNITY,
+  refs 155-181, appended): tsangan, winkeyless, split Backspace/right Shift, arrow and F13 variants of 60/65/TKL; TKL without
+  an F-row; 64-key; 96 % ANSI/ISO; Alice and Alice split-Backspace; split_3x5_3; planck_mit; ortho_5x15; numpad_5x4/6x4.
+  Each array is the one most catalogue boards on that layout share (catalog-layouts.json, boards counted), its layer key made
+  Fn. Not added, because a product name covers the shape already: split_3x6_3 (catalog:corne) and ortho_5x12
+  (catalog:olkb-preonic). Forms: `vocab.py COMMUNITY_FORM` (Alice, numpads, grids: standard none; TKL without F-row and 96 %:
+  size other; planck_mit 40; 64_ansi 60). The app's copy of layouts.json was updated; 476 KB, was 256 KB.
+- **Renders:** from seed **1,001,000** half the unnamed, non-Apple boards are drawn on one of them (describe.py `COMMUNITY`,
+  own stream, before the JIS draw). **Checked:** 1,080 seed draws from 0 to 1,001,000, both varieties, with and without
+  `--catalog-share`, made the same boards as the code before the change. Only labels moved, on catalogue boards whose QMK
+  layout the vocab now names (`catalog_layouts.community_ref`: LAYOUT_ortho_4x12 is qmk:ortho_4x12, LAYOUT_alice_split_bs
+  is qmk:alice_split_bs, and so on). Those rows had no layout label before; form.generic still wins where it names a standard
+  layout from the keys. One board on each new layout built and drawn (`training/data/community-check/`); they look right.
+  The JIS render set should start at 1,001,000 too (1,000,000-1,000,999 has no community boards).
+- **Gold:** planck-ez-cyan is now qmk:planck_mit (2 u space), custom-96-red-case-green is qmk:96_ansi. The ASUS ROG Strix 96
+  stays null (its own arrow cluster beside the numpad). check-answers: 374 of 374, 0 problems.
+- **t3 end to end** (`eval/end-to-end/README.md`, "Step 1 from t3"): t3's step 1 with a1 and k3 scores **0.803** over the
+  117 boards, against r6-m11's 0.751 and r3's 0.749. Public 0.770 against 0.687, private 0.845 against 0.832; collapses
+  went from 16 to 7, and **all 7 are split boards**. 11 boards lose more than 0.05 (ducky-shine-3 0.96 to 0.55 is the
+  worst). So t3 as a pass-1 teacher is worth about five points to the chain: the case for teaching the small reader from
+  t3's readings of the real photos (pseudo-labels) and for a split-aware step 1.
+- **Tests:** node 128, test_scenarios, test_end_to_end, test_key_finder, test_personalise, test_reader_ddp/shares and
+  test_catalog_labels pass.
+- **Next:** t4 `--from-run t3` grows the layout head to 181 automatically (`model.fit_vocab`). It needs renders from
+  1,001,000 (JIS and community) on the Pro or the 5070, and the machines need this code first (not committed yet). Later:
+  relabel the odd-range sets (seeds 770,000-799,999 and 917,000-999,999), whose catalogue Alice, grid and numpad boards
+  would gain layout labels. relabel.py replaces only ref, standard and size, and the boards stay the same.
+  Hand-built arrays for shapes QMK has no community layout for (122-key terminals, Apple Extended, big-ass Enter) are a
+  separate job. Each needs sourced geometry, like the products in `sources/research/`.
+
+**2026-11-10, 14:20 (the owner's own photo collection joins the real photos).** The owner gave a folder of 7,031 keyboard
+photos (`~/Desktop/keyboard_dataset` on the Air: `images/number_<n>.jpg`, `dataset.json` with community tags such as
+`layout:split`, `brand:hhkb`, `switches:topre`). Real desk photos, many splits, ergo and Topre boards. No source pages or
+licences, so private training only (never committed, shown or gold). Checked: no gold photo among them (a 64-bit hash and
+then a 256-bit one; the closest pair, 26 of 256 bits, is two different boards). The tags are often wrong, so they are
+hints for the review, never labels.
+- Originals kept as given: `/Volumes/SSD/seetangent/owner-keyboard-dataset/` (and the Studio's `keyboard-training/data/`).
+- `training/real/import-owner-photos.py` made `real-photos-owner` on the Studio (`keyboard-training/data/`): 6,862 photos,
+  169 left out as repeats of the main set (check-real's rule against the Pro's 24,936). The list:
+  `training/sources/owner-keyboard-dataset-2026-11-10.csv`.
+- **t3 is the second mask judge, not BEN2** (the owner, 14:25: "use t3"). Measured on the audited gold (322 photos; lite's mask
+  right on 250, wrong on 72): t3 at agreement 0.96 keeps 78 % of the right ones and lets 1 wrong one through; BEN2 at 0.95 keeps
+  94 % but lets 34 of 65 wrong ones through. So the main set's `train/` (judged with BEN2) likely holds wrong lite masks (if gold is a guide, about half of lite's wrong ones passed): train
+  only on reviewed sets (`REAL=real-reviewed-*`), never the default `real-train`, until it is judged again with t3.
+- **Judges running on the Studio** (`keyboard-training/tools/owner-import/judge-owner-3.sh`, nohup; log
+  `keyboard-training/logs/owner-judges.log`, ends with `owner-judges.done`): BiRefNet-lite (two parts) and t3 side by side,
+  then SigLIP's kind; `check-owner.sh` then runs `check-real.py --second t3 --agree 0.96 --reader t3 --private-hashes` from a
+  copy of today's code (`tools/owner-import/kfp/`, so the checkout stays clean; `owner-check.done`). It runs in
+  `keyboard-training/venv-judges` (the training venv's packages through a .pth, plus transformers, kornia, einops,
+  sentencepiece; the training venv untouched). Darkbloom untouched.
+- **Photos the judges disagree on go to review, not out** (the owner: the photos a model still gets wrong teach the most):
+  `merge-real-folder.py` puts doubtful photos, and bad ones whose only reasons are `agree`/`reader`, in
+  `real-photos/review-only/` (never `train/`, which the trainer reads by default); `photo-review.py pull` puts them on the desk
+  with `train/`'s photos, marked review-only; a review gives each its exact mask. Not one keyboard, cut off, too small, gold or a
+  repeat stays out.
+- The owner's list is in `photo_lists.py` (check-real judges only listed photos); `fetch-real.py` skips rows with no link.
+- **Then:** the Pro pulls the folder to `/Volumes/SSD/seetangent/real-photos-owner` (the Studio cannot ssh to the Pro: no
+  host key, and ~/.ssh is left alone; the Pro reaches the Studio over the LAN, the Air reaches the Pro only by a slow relay
+  today), `training/real/merge-real-folder.py` adds it to `real-photos` (its train/ photos join train/, unreviewed; ids
+  cannot clash), and the labeller goes on into them. `photo-review.py` shows their tags as hints, `pro-labeller.md` says
+  how to treat them; both need copying to the Pro's checkout first.
+
+**2026-11-10, evening (gold audited; the vocab names JIS, Topre and buckling springs; JIS renders from seed 1,000,000).**
+- **Gold audit** (`eval/gold/audit-gold.py`, new: files, mask, corners, answers, near duplicates, and the answers every trained reader
+  disputes; changes nothing): every flag looked at by eye. 88 answers corrected (`2026-11-10 audit` in their notes: layouts,
+  standards, sizes, exposure by the renders' rule, corners refitted), 6 masks fixed, 6 entries moved to `removed` (cut off by the
+  frame, or not checkable: amiga-2000-keyboard, atari-st-book-open, hhkb-lite2-mac-white, ibm-model-m-space-saving-blue,
+  roccat-ryos-mk-pro-box, toshiba-t2100-museum). The rules it settled are in `eval/gold/README.md` ("Rules the answers follow").
+  Two conventions are open for the owner: a wrist rest that is part of the case (apple-adjustable-keyboard, dell-kb522) and the
+  deck quad on computers with the keyboard in the case (Apple II, Pasopia 7: corners on the deck, the mask on the whole computer, so
+  the audit flags them as "quad covers N % of the mask").
+- **t3 rescored on the audited gold** (old summaries in the session's scratchpad only): maskIoU 0.929 -> 0.932, ref 0.880 -> 0.890,
+  language 0.800 -> 0.809, size 0.884 -> 0.906, exposure 0.721 -> 0.862, build 0.697 -> 0.699, profile 0.410 -> 0.403, cornerErr 0.035.
+  These are before the vocab change below; the next run is scored on the new names.
+- **The vocab gained names** (appended, so old runs load; `model.fit_vocab` grows the heads for `train-reader.py --from-run`):
+  standard `jis`, build `topre` and `buckling-spring`, language `ja-JP`, refs `qmk:fullsize_jis`, `qmk:tkl_jis`,
+  `catalog:hp-960-ergonomic`. `vocab.REAL_BUILD` maps the named looks whose real build is now in the vocab (HHKB and Realforce ->
+  topre, IBM Model M -> buckling-spring): `describe.py` labels new renders with it and `train-reader.py labels_of` remaps old rows,
+  so the existing renders of those looks teach the new names without a re-render.
+- **Gold answers on the new names:** 49 relabelled (`2026-11-10 vocab` in their notes): 9 JIS boards, 18 ja-JP, 14 Topre, 18 buckling
+  spring. 11 new open photos for them (Commons, CC0/CC BY/CC BY-SA: Model F AT, Model M 1390572/1394204/71G4622/PS2, HHKB Pro 2 blank,
+  HHKB Hybrid Type-S, Realforce 91UBK JIS, Elecom TK-FBM119 JIS, Logitech K855 JIS, Toshiba Pasopia 7), teacher masks with cut-hull
+  fixes, answers and corners read by eye. Two more were dropped (a readable product key; a cut-off case). Gold: 236 keyboards + 86 wide,
+  every one answered, `check-answers.py` 0 problems. Answers now name 12 JIS boards, 22 ja-JP, 17 Topre, 23 buckling spring.
+- **JIS boards render** (`description/layouts/make-layouts.py`: JIS TKL and full-size with ja-JP legends, kana in the `altgr` slot;
+  the builder's new legend layout `letter-kana` puts the kana at the lower right). From seed 1,000,000 15 % of the unnamed, non-Apple
+  boards are JIS (`describe.py`, its own random stream; the new refs are kept out of the older pools, and 1,238 old seeds were checked
+  to draw byte for byte as before).
+- **Variable fonts in the builder** (`raster.js readFont(buffer, axes)`: fvar, avar, gvar deltas with IUP, phantom-point advances;
+  0.00 error against fontTools' instancer on 32 glyphs). Noto Sans JP is drawn at weight 500 (`build-keyboard.js JAPANESE_AXES`);
+  the file stays as downloaded (its default master is Thin). Credited in `licenser.html` and `sources.json`.
+- **Checked end to end on the Air:** 80 boards from seed 1,000,000 described and drawn (`training/data/jis-check/`, `make-synth.mjs`;
+  on Node 20 it needs `node --experimental-websocket`). 5 are JIS (qmk:fullsize_jis / tkl_jis, ja-JP, jis), and the one Model M is
+  labelled buckling-spring. The kana show beside the letters in the photos.
+- **Tests:** node (128), test_scenarios, test_end_to_end, test_key_finder, test_personalise, test_reader_ddp/shares, test_catalog_labels
+  pass. `test_descriptions_build.py` fails on all 117 references, **at HEAD too**: their `model.glb` files are from 2026-10-30 and
+  later builder commits changed the bytes. Today's builder makes the same bytes as HEAD's (checked on swedish-office-grey and
+  logitech-k835-norwegian), so the font and legend work changes nothing on non-Japanese boards. Rebuilding the models
+  (`eval/references`) after a look at what changed is a task of its own.
+- **Next:** the render machines need this code first (commit, then bring the Pro's checkout and the 5070 in step). Then render a set
+  from seed 1,000,000 (JIS and the relabelled looks), then t4 `--from-run t3` with the grown heads, scored
+  on the new gold; `make-vocab.py` for the key reader once a JIS key set exists.
+
 **2026-11-10, 10:30 (t3 scored; the reviews audited; gold's layout answers out of date).**
 - **t3** (`runs/t3`, 12,000 steps, ended 09:11) on gold against t2-real-last: ref 0.794 (0.789), language 0.800 (0.786), standard
   0.900 (0.897), size 0.884 (0.894), profile 0.410 (0.355), build 0.697 (0.678), exposure 0.721 (0.708), split 0.993 (0.980), mask

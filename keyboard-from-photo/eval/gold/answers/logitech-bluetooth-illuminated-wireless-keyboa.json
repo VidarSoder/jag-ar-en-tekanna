@@ -25,7 +25,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#3a3534",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Logitech K810 Bluetooth Illuminated Keyboard, US ANSI legends (wide Enter, 2.25u-style shifts, Fn key), compact board with a function row and arrows but no numpad or nav block, so ref null and size other. Seen at about 20 degrees from the front on white, F row along the back; the back strip of the deck is black and the rest a brown-grey, so the case colour is the brown-grey. Black chiclet keys with white legends standing proud of a flat deck: floating. Scissor-membrane is a cue for this slim board (not seen). Corners on the top face; the white backdrop is slightly out of focus at the right end.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Logitech K810 Bluetooth Illuminated Keyboard, US ANSI legends (wide Enter, 2.25u-style shifts, Fn key), compact board with a function row and arrows but no numpad or nav block, so ref null and size other. Seen at about 20 degrees from the front on white, F row along the back; the back strip of the deck is black and the rest a brown-grey, so the case colour is the brown-grey. Black chiclet keys with white legends standing proud of a flat deck: floating. Scissor-membrane is a cue for this slim board (not seen). Corners on the top face; the white backdrop is slightly out of focus at the right end. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

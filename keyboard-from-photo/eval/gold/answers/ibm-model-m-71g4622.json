@@ -1,0 +1,40 @@
+{
+  "id": "ibm-model-m-71g4622",
+  "corners": [
+    [
+      0.094,
+      0.288
+    ],
+    [
+      0.918,
+      0.29
+    ],
+    [
+      0.95,
+      0.745
+    ],
+    [
+      0.07,
+      0.76
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso_wkl",
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": null,
+    "build": "buckling-spring",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#a9aeae",
+      "alphaCap": "#bfc4c7",
+      "alphaLegend": "#2b2b2b",
+      "modifierCap": "#858784",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Model M 71G4622 with Dutch ISO legends (§ @ on the key left of 1, _ on 7, ' on 0, [ ] on the key beside the left shift, ± +, tall Enter, Alt Gr): 102 keys, no Windows keys, so qmk:fullsize_iso_wkl. Language null: Dutch is not one of the vocab's languages. Buckling springs (IBM Model M, from the product). Profile null (IBM's own caps). Framed. Light grey case and caps with a cool cast from the window light, darker grey modifiers. Seen from the front on a wooden desk, its cable to the back.",
+  "review": "2026-11-10: read and checked by eye on zoomed crops; colours sampled from the photo and set toward the plastic's own colour by eye (Claude); corners drawn by eye on a 5 % grid (the top face; at an angle, the front corners on the front side's top edge) and checked on an overlay (Claude)"
+}

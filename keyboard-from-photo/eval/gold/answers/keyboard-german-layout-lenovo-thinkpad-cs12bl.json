@@ -25,7 +25,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
-    "exposure": "framed",
+    "exposure": "floating",
     "split": "unibody",
     "colours": {
       "case": "#18181a",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Lenovo ThinkPad keyboard module (T430-style, no case): German QWERTZ ISO (Ae Oe Ue, ss, Strg, Pos1, Ende, Einfg, Druck) with a red TrackPoint and its buttons below, a power/volume strip across the top, black island keys in a black frame, no numpad: ref null, size other. The quad is the module body (the bottom right has a notch for the arrows, down to about 0.87, and the TrackPoint buttons stick out below to about 0.94: both are outside the quad). The red TrackPoint nub is not a cap, so accentCap is null. Black case and caps, white legends. Chiclet and scissor-membrane are cues (not seen). Straight top view on white.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Lenovo ThinkPad keyboard module (T430-style, no case): German QWERTZ ISO (Ae Oe Ue, ss, Strg, Pos1, Ende, Einfg, Druck) with a red TrackPoint and its buttons below, a power/volume strip across the top, black island keys in a black frame, no numpad: ref null, size other. The quad is the module body (the bottom right has a notch for the arrows, down to about 0.87, and the TrackPoint buttons stick out below to about 0.94: both are outside the quad). The red TrackPoint nub is not a cap, so accentCap is null. Black case and caps, white legends. Chiclet and scissor-membrane are cues (not seen). Straight top view on white. 2026-11-10 audit: exposure framed -> floating (a bare laptop keyboard module: the keys stand on a plate with no rim round them).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

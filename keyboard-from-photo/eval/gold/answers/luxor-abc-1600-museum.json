@@ -25,7 +25,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#bfb49c",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Luxor ABC 1600 workstation (a Datum-branded system box with an ABC 815 monitor on a stand and a floppy unit at the right), museum photo (plate 44260): the keyboard is a separate flat slab in front, with a main block, a function row above it, an orange cursor block with a round pad, and a numeric block. The quad is the slab top. Legends are not readable, so language null. Ref null, size other, standard none. Taupe slab, cream alpha caps, orange modifier caps. Profile null; build null: not visible. Caps stand on the flat slab: floating. The slab is rotated a little (its left end nearer the camera) and the front corners are approximate by about 0.02.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Luxor ABC 1600 workstation (a Datum-branded system box with an ABC 815 monitor on a stand and a floppy unit at the right), museum photo (plate 44260): the keyboard is a separate flat slab in front, with a main block, a function row above it, an orange cursor block with a round pad, and a numeric block. The quad is the slab top. Legends are not readable, so language null. Ref null, size other, standard none. Taupe slab, cream alpha caps, orange modifier caps. Profile null; build null: not visible. Caps stand on the flat slab: floating. The slab is rotated a little (its left end nearer the camera) and the front corners are approximate by about 0.02. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

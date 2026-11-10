@@ -25,7 +25,7 @@
     "size": "40",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#222326",
@@ -35,6 +35,6 @@
       "accentCap": "#c8302a"
     }
   },
-  "notes": "Sinclair ZX Spectrum 48K (rubber keys) on white, seen from above at about 35 degrees, the long side along the upper right is the back: 40 rubber keys in four rows of ten with the keyword legends, and the rainbow stripe at the front right. Not a vocab layout: ref null, size 40 as the nearest form, standard none, language en-GB (English keywords). Black case, blue-grey rubber keys with white legends, the red SYMBOL SHIFT key as the accent. The quad is the case top; the case has rounded corners and the back-right corner is a little uncertain (about 0.02). Profile null; build null: not visible. Caps stand on a flat top: floating.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Sinclair ZX Spectrum 48K (rubber keys) on white, seen from above at about 35 degrees, the long side along the upper right is the back: 40 rubber keys in four rows of ten with the keyword legends, and the rainbow stripe at the front right. Not a vocab layout: ref null, size 40 as the nearest form, standard none, language en-GB (English keywords). Black case, blue-grey rubber keys with white legends, the red SYMBOL SHIFT key as the accent. The quad is the case top; the case has rounded corners and the back-right corner is a little uncertain (about 0.02). Profile null; build null: not visible. Caps stand on a flat top: floating. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

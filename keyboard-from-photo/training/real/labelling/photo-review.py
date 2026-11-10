@@ -72,6 +72,7 @@ REMOTE = "vidarsoderquist@vidars-macbook-pro:/Volumes/SSD/seetangent"
 WITNESS_FILES = {"real-photos/fetched.jsonl", "real-photos/kind.jsonl", "real-photos/checks.jsonl", "real-photos/step1-t1+r6.jsonl",
                  "real-photos/human-labels.jsonl", "real-photos/finder-boxes.jsonl",
                  "real-photos/pseudo-t1+r6+a1+k3/labels-settled.jsonl", "catalog-labels.jsonl"}
+OWNER_LIST = "owner-keyboard-dataset-2026-11-10.csv"           # the owner's collection, merged into real-photos on 2026-11-10
 REVIEWER = "claude-opus-5-5 (Claude Code, by eye)"
 FORMAT = 1
 NAMES = tuple(VOCAB)                                         # ref, language, standard, size, profile, build, exposure, split, model
@@ -143,6 +144,10 @@ class Desk:
                 for r in csv.DictReader((SOURCES / name).open(newline="", encoding="utf-8")):
                     key = f"catfind:{r['catalog_id']}:{r['id']}" if "catalog_id" in r else r["id"]
                     extra[key] = {k: r.get(k, "") for k in (title, "brand", "model", "query") if r.get(k)}
+            if (SOURCES / OWNER_LIST).exists():   # the owner's own collection (import-owner-photos.py): no page, no licence
+                for r in csv.DictReader((SOURCES / OWNER_LIST).open(newline="", encoding="utf-8")):
+                    extra[r["id"]] = {"source": r["source"], "licence": r["licence"], "title": r["title"],
+                                      "tags (the collection's own, often wrong: hints only)": r["tags"]}
             self._models = {r["id"]: r for r in csv.DictReader((SOURCES / "keyboard-catalog-2026-11-01.csv").open(newline="", encoding="utf-8"))}
             self._extra = extra
         row = dict(self._listed.get(f["id"], {"id": f["id"]}))
@@ -374,6 +379,8 @@ def summary(desk, photo_id, photo):
     s = desk.scenes[photo_id]
     lines = [f"# {photo_id}   (group {group_of(photo_id)})", f"original {photo.size[0]} x {photo.size[1]} px; mask area {s.get('area')}"]
     lines.append(f"scene labels now (trained on): {json.dumps(decode_labels(s.get('labels')), ensure_ascii=False) or '{}'}")
+    if s.get("reviewOnly"):
+        lines.append(f"review only (not in train/; the judges did not pass it: {s['reviewOnly']}): the mask shown is lite's, unchecked")
     src = desk.source(photo_id)
     lines.append("## source")
     lines += [f"  {k}: {v}" for k, v in src.items() if k != "catalogueModel"]
@@ -496,6 +503,28 @@ def make_sheet(desk, photo_id):
 
 def rsync(sources, dest):
     subprocess.run(["rsync", "-a", "-e", "ssh -o BatchMode=yes", *sources, str(dest)], check=True)
+
+
+def pull_review_only(root, remote):
+    """real-photos/review-only/ (merge-real-folder.py: photos the judges did not pass only because the teachers or the
+    reader disagree, kept out of train/, which the trainer reads) put on the desk with train/'s photos: the same 512 px
+    photo and mask, and their scenes rows (with `reviewOnly`, why) after train/'s. The trainer never sees them; a review
+    gives each its exact mask, and make-reviewed-set.py takes the kept ones as it takes train/'s."""
+    extra = root / "review-only"
+    extra.mkdir(exist_ok=True)
+    got = subprocess.run(["rsync", "-a", "-e", "ssh -o BatchMode=yes", f"{remote}/real-photos/review-only/", str(extra)],
+                         capture_output=True)
+    if got.returncode != 0 or not (extra / "scenes.jsonl").exists():
+        return                                                # none yet
+    for d in ("photos", "masks"):
+        rsync([f"{extra / d}/"], root / "train" / d)
+    scenes = root / "train" / "scenes.jsonl"
+    have = {r["id"] for r in jsonl(scenes)}
+    add = [r for r in jsonl(extra / "scenes.jsonl") if r["id"] not in have]
+    if add:
+        with scenes.open("a") as f:
+            f.write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in add))
+    print(f"review-only: {len(add)} more photos on the desk")
 
 
 def fetch_originals(desk, ids, remote):
@@ -697,6 +726,7 @@ def main():
         (root / "witness").mkdir(parents=True, exist_ok=True)
         rsync([f"{a.remote}/{f}" for f in sorted(WITNESS_FILES)], root / "witness")
         rsync([f"{a.remote}/real-photos/train/"], root / "train")
+        pull_review_only(root, a.remote)
         return
     desk = Desk(root)
     if a.cmd == "next":

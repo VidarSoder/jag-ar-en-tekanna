@@ -32,6 +32,8 @@ from 660000 the light people photograph boards in (scene.js `finder: 3`: a desk 
 glow, night, window light, the flash, shiny caps, at times two lights; `scene2.added` says which); from 681000 a
 real desk (scene.js `finder: 4`: no pasted background photos, no capsule hands or balls; a mug, phone or notebook);
 from 716000 knobs, dials, rollers, scroll wheels and buttons on the case (`case_controls.py`), their tops labelled.
+From 1000000 15 % JIS boards; from 1001000 half the unnamed, non-Apple boards on one of QMK's community layouts the
+vocab gained on 2026-11-10 (describe.py `COMMUNITY`, description/layouts/make-layouts.py).
 Many sets in a row, unattended (`keys-night-start.sh`, through timelog):
 
     time-tracking/bin/timelog run --activity "keyboard-from-photo: key finder night renders (Pro)" -- \
@@ -290,6 +292,11 @@ training/
 │   │                  split, bowls, Alice, curved) from Shopify shops, Commons and Openverse, on the Pro's SSD
 │   │                  (odd-shape-photo-search/); judged in their own folder (KB_REAL=real-photos-odd for judge-kind.py
 │   │                  and check-real.py), so real/train is not rewritten
+│   ├── import-owner-photos.py  the owner's own photo collection (7,031 photos with community tags, no pages or
+│   │                  licences: private training only) made into a real-photo folder as fetch-real.py saves photos,
+│   │                  repeats of the main set left out; judged in its own folder (real-photos-owner), then
+│   ├── merge-real-folder.py  merges a folder judged on its own into the main real photos (photos, masks, the judges'
+│   │                  rows, train/), so the labeller takes its photos without real/train being judged again
 │   ├── fetch-reference.py  the catalogue's 14,279 pictures onto the SSD (data/reference), fetched once: shop
 │   │                  and forum pictures, trained on but kept private (the owner, 2026-11-01): never committed,
 │   │                  shown on a page or used as test photos; fetch-real.py copies them into data/real from here
@@ -349,7 +356,10 @@ training/
 │                      marks and colours; and the key finder: every key's cap top found in the whole photo, with
 │                      no layout from the library (own README)
 ├── runs/<name>/       a training run: metrics.json, model.pt (best), model-last.pt, readings/, end-to-end.json
-│                      (the whole chain's score with this run in it, eval/end-to-end)
+│                      (the whole chain's score with this run in it, eval/end-to-end). The Air's untracked weights
+│                      of older runs (all but t3) moved on 2026-11-10 to the SSD (on the MacBook Pro) at
+│                      /Volumes/SSD/jag-ar-en-tekanna-runs-archive/ under the same paths, checked by sha-256;
+│                      the Studio runs are also in /Volumes/SSD/seetangent/runs-keyboard/
 ├── sources/
 │   ├── real-photos.csv  the owner's list of real keyboard photos (2026-10-30), kept as given: link, licence,
 │   │                  author, source, brand, kind, confidence; every licence used (ND too: the owner's call)
@@ -364,6 +374,8 @@ training/
 │   ├── shop-photos-2026-11-02.csv  the shops' product pictures of catalogue models (retail.py), saved on the SSD;
 │   │                  private like the catalogue's (only the links are here)
 │   ├── catalogue-photo-finds-2026-11-02.csv  more pictures of catalogue models (Commons, product pages); links only
+│   ├── owner-keyboard-dataset-2026-11-10.csv  the owner's collection (import-owner-photos.py): each photo's id, file
+│   │                  name, the collection's own tags (hints, often wrong) and title; no photos, no licence (private)
 │   ├── odd-shape-boards-2026-11-06.csv  the 35 popular non-rectangular boards fetch-odd-shapes.py searches for: kind,
 │   │                  a shop-title pattern and search words
 │   ├── backgrounds.json, scenery.json  the background photos, table surfaces and room panoramas behind the synthetic

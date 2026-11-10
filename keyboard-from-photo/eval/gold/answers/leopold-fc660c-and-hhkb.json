@@ -23,8 +23,8 @@
     "language": null,
     "standard": "ansi",
     "size": "65",
-    "profile": null,
-    "build": null,
+    "profile": "oem",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Two black boards in one photo, and the gold mask covers both. The answer is the Leopold FC660C (the one the entry names first; it is the one BEHIND, at the top of the photo: the covers text says the Leopold is 'in front of' the Happy Hacking Keyboard, which is wrong, the HHKB Professional 2 lies in front of it and covers its lower right). Corners: back-left, back-right and front-left are read on zoomed crops; the front-right corner is hidden behind the HHKB and is extrapolated from the right edge's direction and the front edge parallel to the back, so it carries a few pixels of error. Reading: Leopold 66-key (Insert/Delete column at the right, arrow cluster), qmk:65_ansi closest; the caps are blank (no legends can be read at all on this photo), so language is null; ANSI is read from the shapes (long left shift, 1.75u right shift with an up arrow). Profile and build null: Topre caps/switches are not names in the vocab. Keys in a case with a deep rim: framed. Black case and caps (dark plastic reads grey in the photo), legends not visible: alphaLegend is a guess at the printed grey, so low confidence. The second board (HHKB Pro 2, 60%, hhkb layout) is not scored.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Two black boards in one photo, and the gold mask covers both. The answer is the Leopold FC660C (the one the entry names first; it is the one BEHIND, at the top of the photo: the covers text says the Leopold is 'in front of' the Happy Hacking Keyboard, which is wrong, the HHKB Professional 2 lies in front of it and covers its lower right). Corners: back-left, back-right and front-left are read on zoomed crops; the front-right corner is hidden behind the HHKB and is extrapolated from the right edge's direction and the front edge parallel to the back, so it carries a few pixels of error. Reading: Leopold 66-key (Insert/Delete column at the right, arrow cluster), qmk:65_ansi closest; the caps are blank (no legends can be read at all on this photo), so language is null; ANSI is read from the shapes (long left shift, 1.75u right shift with an up arrow). Profile and build null: Topre caps/switches are not names in the vocab. Keys in a case with a deep rim: framed. Black case and caps (dark plastic reads grey in the photo), legends not visible: alphaLegend is a guess at the printed grey, so low confidence. The second board (HHKB Pro 2, 60%, hhkb layout) is not scored. 2026-11-10 audit: build null -> rubber-dome-membrane (Topre switches are a rubber dome under a spring, so rubber-dome-membrane (the gold rule)); profile null -> oem (Topre caps are a sculpted OEM-like profile (the renders say oem for Topre)). 2026-11-10 vocab: build rubber-dome-membrane -> topre (Topre switches (from the product): the vocab names topre now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, build, profile corrected (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build (Claude)"
 }

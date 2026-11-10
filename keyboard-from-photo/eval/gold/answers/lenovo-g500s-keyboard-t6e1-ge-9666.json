@@ -22,7 +22,7 @@
     "ref": null,
     "language": "de-DE",
     "standard": "iso",
-    "size": "100",
+    "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
     "exposure": "framed",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Lenovo G500s laptop keyboard module (no case): German QWERTZ ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild) with a numeric block, black island keys in a black frame, white legends and orange Fn-layer legends. About 105 keys but a laptop layout (the nav keys sit in the F row, the arrows are an inverted T beside the numpad), so ref is null and size 100 is the nearest. Quad is the whole module (frame included) on white. Chiclet and scissor-membrane are cues for a laptop keyboard (not seen).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Lenovo G500s laptop keyboard module (no case): German QWERTZ ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild) with a numeric block, black island keys in a black frame, white legends and orange Fn-layer legends. About 105 keys but a laptop layout (the nav keys sit in the F row, the arrows are an inverted T beside the numpad), so ref is null and size 100 is the nearest. Quad is the whole module (frame included) on white. Chiclet and scissor-membrane are cues for a laptop keyboard (not seen). 2026-11-10 audit: size 100 -> other (a laptop layout is no named size).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, size corrected (Claude)"
 }

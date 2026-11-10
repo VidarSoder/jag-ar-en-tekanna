@@ -2,20 +2,20 @@
   "id": "fujitsu-n860-8282-rack",
   "corners": [
     [
-      0.04,
-      0.215
+      0.036,
+      0.2
     ],
     [
-      0.925,
-      0.205
+      0.956,
+      0.188
     ],
     [
-      0.99,
-      0.795
+      0.994,
+      0.769
     ],
     [
       0.007,
-      0.795
+      0.771
     ]
   ],
   "reading": {
@@ -35,6 +35,6 @@
       "accentCap": "#d4d4d0"
     }
   },
-  "notes": "Fujitsu N860-8282, a bare rack-mounted keyboard module (a word-processing terminal keyboard) on its circuit board: a black front panel with dark charcoal main caps (Q-row letters, a numbers row with the pound sign on 6, large symbol keys for Return and Tab) and two blocks of light grey function caps (RECORD, PLAY, EOF, HOME, RESET on the left; NEW FILE, WORD SEARCH, CHAR, LINE on the right). The gold entry says kana legends, but the legends I can read are all Latin, so language is en-GB only from the pound sign and is low confidence. No vocab layout fits: ref null, size other, standard none, profile and build null (blocky dished caps; no mechanism is visible). Quad is the black front panel (the green circuit board and connectors below and above it are excluded); the panel looks wider at the front because of the camera angle. Keys sit in recessed groups: framed.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Fujitsu N860-8282, a bare rack-mounted keyboard module (a word-processing terminal keyboard) on its circuit board: a black front panel with dark charcoal main caps (Q-row letters, a numbers row with the pound sign on 6, large symbol keys for Return and Tab) and two blocks of light grey function caps (RECORD, PLAY, EOF, HOME, RESET on the left; NEW FILE, WORD SEARCH, CHAR, LINE on the right). The gold entry says kana legends, but the legends I can read are all Latin, so language is en-GB only from the pound sign and is low confidence. No vocab layout fits: ref null, size other, standard none, profile and build null (blocky dished caps; no mechanism is visible). Quad is the black front panel (the green circuit board and connectors below and above it are excluded); the panel looks wider at the front because of the camera angle. Keys sit in recessed groups: framed. 2026-11-10 audit: corners redrawn (the back-right corner sat up in the wires; redrawn on the black panel's top face).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: corners redrawn by eye on a 5 % grid (Claude)"
 }

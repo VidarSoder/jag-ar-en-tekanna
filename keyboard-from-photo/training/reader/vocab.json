@@ -152,7 +152,37 @@
    "catalog:apple-macbook-ansi",
    "catalog:apple-macbook-iso",
    "qmk:fullsize_ansi_wkl",
-   "qmk:fullsize_iso_wkl"
+   "qmk:fullsize_iso_wkl",
+   "qmk:fullsize_jis",
+   "qmk:tkl_jis",
+   "catalog:hp-960-ergonomic",
+   "qmk:60_ansi_tsangan",
+   "qmk:60_iso_tsangan",
+   "qmk:60_ansi_wkl",
+   "qmk:60_iso_wkl",
+   "qmk:60_ansi_split_bs_rshift",
+   "qmk:60_ansi_tsangan_split_bs_rshift",
+   "qmk:60_ansi_arrow",
+   "qmk:64_ansi",
+   "qmk:65_ansi_blocker_tsangan",
+   "qmk:65_ansi_blocker_split_bs",
+   "qmk:tkl_ansi_tsangan",
+   "qmk:tkl_iso_tsangan",
+   "qmk:tkl_f13_ansi",
+   "qmk:tkl_f13_iso",
+   "qmk:tkl_f13_ansi_tsangan",
+   "qmk:tkl_f13_iso_tsangan",
+   "qmk:tkl_nofrow_ansi",
+   "qmk:tkl_nofrow_iso",
+   "qmk:96_ansi",
+   "qmk:96_iso",
+   "qmk:alice",
+   "qmk:alice_split_bs",
+   "qmk:split_3x5_3",
+   "qmk:planck_mit",
+   "qmk:ortho_5x15",
+   "qmk:numpad_5x4",
+   "qmk:numpad_6x4"
   ],
   "language": [
    "en-US",
@@ -160,12 +190,14 @@
    "sv-SE",
    "nb-NO",
    "da-DK",
-   "de-DE"
+   "de-DE",
+   "ja-JP"
   ],
   "standard": [
    "ansi",
    "iso",
-   "none"
+   "none",
+   "jis"
   ],
   "size": [
    "100",
@@ -190,7 +222,9 @@
   "build": [
    "mx-plate-pcb",
    "rubber-dome-membrane",
-   "scissor-membrane"
+   "scissor-membrane",
+   "topre",
+   "buckling-spring"
   ],
   "exposure": [
    "framed",
@@ -292,7 +326,9 @@
  "mechanism": {
   "mx-plate-pcb": "cherry-mx",
   "rubber-dome-membrane": "rubber-dome-membrane",
-  "scissor-membrane": "scissor"
+  "scissor-membrane": "scissor",
+  "topre": "topre",
+  "buckling-spring": "ibm-model-m"
  },
  "refForm": {
   "qmk:fullsize_ansi": {
@@ -898,6 +934,126 @@
   "qmk:fullsize_iso_wkl": {
    "size": "100",
    "standard": "iso"
+  },
+  "qmk:fullsize_jis": {
+   "size": "100",
+   "standard": "jis"
+  },
+  "qmk:tkl_jis": {
+   "size": "tkl",
+   "standard": "jis"
+  },
+  "catalog:hp-960-ergonomic": {
+   "size": "other",
+   "standard": "none"
+  },
+  "qmk:60_ansi_tsangan": {
+   "size": "60",
+   "standard": "ansi"
+  },
+  "qmk:60_iso_tsangan": {
+   "size": "60",
+   "standard": "iso"
+  },
+  "qmk:60_ansi_wkl": {
+   "size": "60",
+   "standard": "ansi"
+  },
+  "qmk:60_iso_wkl": {
+   "size": "60",
+   "standard": "iso"
+  },
+  "qmk:60_ansi_split_bs_rshift": {
+   "size": "60",
+   "standard": "ansi"
+  },
+  "qmk:60_ansi_tsangan_split_bs_rshift": {
+   "size": "60",
+   "standard": "ansi"
+  },
+  "qmk:60_ansi_arrow": {
+   "size": "60",
+   "standard": "ansi"
+  },
+  "qmk:64_ansi": {
+   "size": "60",
+   "standard": "ansi"
+  },
+  "qmk:65_ansi_blocker_tsangan": {
+   "size": "65",
+   "standard": "ansi"
+  },
+  "qmk:65_ansi_blocker_split_bs": {
+   "size": "65",
+   "standard": "ansi"
+  },
+  "qmk:tkl_ansi_tsangan": {
+   "size": "tkl",
+   "standard": "ansi"
+  },
+  "qmk:tkl_iso_tsangan": {
+   "size": "tkl",
+   "standard": "iso"
+  },
+  "qmk:tkl_f13_ansi": {
+   "size": "tkl",
+   "standard": "ansi"
+  },
+  "qmk:tkl_f13_iso": {
+   "size": "tkl",
+   "standard": "iso"
+  },
+  "qmk:tkl_f13_ansi_tsangan": {
+   "size": "tkl",
+   "standard": "ansi"
+  },
+  "qmk:tkl_f13_iso_tsangan": {
+   "size": "tkl",
+   "standard": "iso"
+  },
+  "qmk:tkl_nofrow_ansi": {
+   "size": "other",
+   "standard": "ansi"
+  },
+  "qmk:tkl_nofrow_iso": {
+   "size": "other",
+   "standard": "iso"
+  },
+  "qmk:96_ansi": {
+   "size": "other",
+   "standard": "ansi"
+  },
+  "qmk:96_iso": {
+   "size": "other",
+   "standard": "iso"
+  },
+  "qmk:alice": {
+   "size": "other",
+   "standard": "none"
+  },
+  "qmk:alice_split_bs": {
+   "size": "other",
+   "standard": "none"
+  },
+  "qmk:split_3x5_3": {
+   "size": "other",
+   "standard": "none"
+  },
+  "qmk:planck_mit": {
+   "size": "40",
+   "standard": "none"
+  },
+  "qmk:ortho_5x15": {
+   "size": "other",
+   "standard": "none"
+  },
+  "qmk:numpad_5x4": {
+   "size": "other",
+   "standard": "none"
+  },
+  "qmk:numpad_6x4": {
+   "size": "other",
+   "standard": "none"
   }
  }
 }

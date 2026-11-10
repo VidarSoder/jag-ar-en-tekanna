@@ -3,7 +3,8 @@ answers (eval/gold/answers/, read by eye), each name it reads, the case top's co
 colours. Gold is only scored here, never trained on.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/score-gold.py <run>
-    # an existing gold-scores.json judged again against today's answers and summed (no model run), e.g. after an answer or tag change
+    # an existing gold-scores.json judged again against today's answers and corners and summed (no model run), e.g. after
+    # an answer or tag change; entries since removed drop out; a changed mask needs the full run for its maskIoU
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/reader/score-gold.py <run> --rows
 
 Writes training/runs/<run>/gold-scores.json: the totals and every photo's reading beside its answer.
@@ -93,13 +94,18 @@ def main():
     gold = json.loads((GOLD / "gold.json").read_text())
     laptops = {e["id"] for e in gold["keyboards"] + gold["wide"] if "laptop" in e.get("tags", [])}
     if "--rows" in sys.argv:
-        rows = json.loads((HERE.parent / "runs" / run / "gold-scores.json").read_text())["photos"]
+        scored_ids = {e["id"] for e in gold["keyboards"] + gold["wide"]}
+        rows = [r for r in json.loads((HERE.parent / "runs" / run / "gold-scores.json").read_text())["photos"]
+                if r["id"] in scored_ids]                            # an entry since removed from gold drops out
         for row in rows:
             row["laptop"] = row["id"] in laptops
             answer_file = GOLD / "answers" / f"{row['id']}.json"
             if "read" in row and answer_file.exists():               # judged again against today's answers
-                row["answer"] = json.loads(answer_file.read_text())["reading"]
+                answer = json.loads(answer_file.read_text())
+                row["answer"] = answer["reading"]
                 row["right"] = judge(row["read"], row["answer"])
+                if row.get("corners"):                               # against today's corners; maskIoU needs a model run
+                    row["cornerErr"] = round(float(np.mean(np.linalg.norm(np.array(row["corners"]) - np.array(answer["corners"]), axis=1))), 4)
         return write(run, rows, laptops)
     net = load_run(HERE.parent / "runs" / run)
     size = net.input

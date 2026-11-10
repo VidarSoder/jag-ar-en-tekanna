@@ -23,8 +23,8 @@
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
-    "profile": null,
-    "build": null,
+    "profile": "oem",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Topre Realforce 103 (the 'R' Force logo plate at the top right), black case, mid-grey caps with dark-grey legends, ANSI, 103 keys (no Win key pair on the right of the space: the bottom row ends Alt, Menu, Ctrl); qmk:fullsize_ansi is the closest ref (a key less). English legends (en-US). Colours as the reference board's corrected values, one cap colour for alphas and modifiers (they look the same shade). Profile and build are null: Topre caps/switches are not names in the vocab. Keys sit in recessed blocks cut into the case top: framed. Photo is level and top-down: the case is a near rectangle, rounded corners (radius about 18 px), corners read on zoomed crops; the mask-derived front corners were 25 px off to the left and are corrected here.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Topre Realforce 103 (the 'R' Force logo plate at the top right), black case, mid-grey caps with dark-grey legends, ANSI, 103 keys (no Win key pair on the right of the space: the bottom row ends Alt, Menu, Ctrl); qmk:fullsize_ansi is the closest ref (a key less). English legends (en-US). Colours as the reference board's corrected values, one cap colour for alphas and modifiers (they look the same shade). Profile and build are null: Topre caps/switches are not names in the vocab. Keys sit in recessed blocks cut into the case top: framed. Photo is level and top-down: the case is a near rectangle, rounded corners (radius about 18 px), corners read on zoomed crops; the mask-derived front corners were 25 px off to the left and are corrected here. 2026-11-10 audit: build null -> rubber-dome-membrane (Topre switches are a rubber dome under a spring, so rubber-dome-membrane (the gold rule)); profile null -> oem (Topre caps are a sculpted OEM-like profile (the renders say oem for Topre)). 2026-11-10 vocab: build rubber-dome-membrane -> topre (Topre switches (from the product): the vocab names topre now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, build, profile corrected (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build (Claude)"
 }

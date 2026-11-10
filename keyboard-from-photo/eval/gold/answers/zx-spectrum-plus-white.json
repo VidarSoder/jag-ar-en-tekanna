@@ -25,7 +25,7 @@
     "size": "40",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#2a2c30",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Sinclair ZX Spectrum+ on white, seen from above at about 20 degrees: moulded plastic keys with the Spectrum keyword legends (40 keys in four rows of ten plus Break and Symbol Shift, with an added Delete, Extend Mode and Graph key row that the Spectrum+ has), the rainbow stripe at the front right and the case label ZX Spectrum+ at the back left. Not a vocab layout: ref null, size 40 as the nearest form, standard none, language en-GB (English keywords). Dark grey-black case and caps with white legends; the photo is blue-cast, so the black reads blue-grey. Profile null; build null: not visible. Caps stand proud of a flat top with no rim: floating.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Sinclair ZX Spectrum+ on white, seen from above at about 20 degrees: moulded plastic keys with the Spectrum keyword legends (40 keys in four rows of ten plus Break and Symbol Shift, with an added Delete, Extend Mode and Graph key row that the Spectrum+ has), the rainbow stripe at the front right and the case label ZX Spectrum+ at the back left. Not a vocab layout: ref null, size 40 as the nearest form, standard none, language en-GB (English keywords). Dark grey-black case and caps with white legends; the photo is blue-cast, so the black reads blue-grey. Profile null; build null: not visible. Caps stand proud of a flat top with no rim: floating. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

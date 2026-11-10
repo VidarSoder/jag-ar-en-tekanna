@@ -19,9 +19,9 @@
     ]
   ],
   "reading": {
-    "ref": null,
-    "language": null,
-    "standard": "iso",
+    "ref": "qmk:fullsize_jis",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "100",
     "profile": "oem",
     "build": "mx-plate-pcb",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Filco Majestouch full size with Japanese (JIS) legends: half/full-width key, Kana, yen sign, L-shaped Enter, short right shift, 109 keys. Language null (Japanese is not one of the six). Standard iso is the nearest (tall Enter) but JIS adds Muhenkan, Henkan and Kana keys, so ref is null (closest qmk:fullsize_iso, not key for key). Black case and caps, cream-grey legends, FILCO badge at the back right. Keys in a flat deck inside a raised rim: framed. Profile oem and the MX-type build are product knowledge and look (switches not seen). Taken slightly from the front: the front edge is a little wider than the back.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Filco Majestouch full size with Japanese (JIS) legends: half/full-width key, Kana, yen sign, L-shaped Enter, short right shift, 109 keys. Language null (Japanese is not one of the six). Standard iso is the nearest (tall Enter) but JIS adds Muhenkan, Henkan and Kana keys, so ref is null (closest qmk:fullsize_iso, not key for key). Black case and caps, cream-grey legends, FILCO badge at the back right. Keys in a flat deck inside a raised rim: framed. Profile oem and the MX-type build are product knowledge and look (switches not seen). Taken slightly from the front: the front edge is a little wider than the back. 2026-11-10 audit: standard iso -> none (a JIS board, and every JIS board is standard none). 2026-11-10 vocab: standard none -> jis (a JIS arrangement (half/full-width key, Henkan, Muhenkan, Kana, the tall Enter, ¥): the vocab names jis now); ref null -> qmk:fullsize_jis (the library's full-size JIS layout (Filco key for key; the IBM adds a right Win key, so closest)); language null -> ja-JP (Japanese legends (kana, or JIS's Latin ones with ¥): the vocab names ja-JP now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, standard corrected (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), language, ref, standard (Claude)"
 }

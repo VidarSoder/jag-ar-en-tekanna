@@ -24,7 +24,7 @@
     "standard": "ansi",
     "size": "60",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Original PFU Happy Hacking Keyboard (Topre). Build is the builder nearest to Topre (rubber-dome-membrane, as in the HHKB Pro 2 reference), identified from the product, not seen. Profile oem is the nearest name for the Topre-style sculpted caps, uncertain. Layout is the HHKB layout (Del at backspace, Fn at right shift, Happy Hacking key at bottom right). Alphas cream, modifiers a greyer beige; legends dark grey.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Original PFU Happy Hacking Keyboard (Topre). Build is the builder nearest to Topre (rubber-dome-membrane, as in the HHKB Pro 2 reference), identified from the product, not seen. Profile oem is the nearest name for the Topre-style sculpted caps, uncertain. Layout is the HHKB layout (Del at backspace, Fn at right shift, Happy Hacking key at bottom right). Alphas cream, modifiers a greyer beige; legends dark grey. 2026-11-10 vocab: build rubber-dome-membrane -> topre (Topre switches (from the product): the vocab names topre now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build (Claude)"
 }

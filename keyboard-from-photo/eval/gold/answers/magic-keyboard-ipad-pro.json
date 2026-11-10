@@ -2,26 +2,26 @@
   "id": "magic-keyboard-ipad-pro",
   "corners": [
     [
-      0.2047,
-      0.0964
+      0.209,
+      0.076
     ],
     [
-      0.7958,
-      0.0964
+      0.798,
+      0.076
     ],
     [
-      0.9646,
-      0.9017
+      0.973,
+      0.893
     ],
     [
-      0.0365,
-      0.9017
+      0.036,
+      0.893
     ]
   ],
   "reading": {
     "ref": null,
-    "language": null,
-    "standard": "iso",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Magic Keyboard for iPad Pro 11-inch, Japanese (JIS) legends with kana, so language is null; the tall two-row Return gives iso as the nearest standard; compact layout with trackpad, no qmk ref (ref null, size other). The answer is the base's top face seen from the front: a trapezoid with big rounded front corners, back edge where the base emerges from the hinge under the iPad (the iPad and hinge are above y=98 and not outlined); the mask's top corners sit up in the iPad, so they were not used. Scissor-membrane is the known build of this class (not visible); the keys are flat chiclets in a bezelled recess: framed. Colours: dark grey body, black caps, white legends.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Magic Keyboard for iPad Pro 11-inch, Japanese (JIS) legends with kana, so language is null; the tall two-row Return gives iso as the nearest standard; compact layout with trackpad, no qmk ref (ref null, size other). The answer is the base's top face seen from the front: a trapezoid with big rounded front corners, back edge where the base emerges from the hinge under the iPad (the iPad and hinge are above y=98 and not outlined); the mask's top corners sit up in the iPad, so they were not used. Scissor-membrane is the known build of this class (not visible); the keys are flat chiclets in a bezelled recess: framed. Colours: dark grey body, black caps, white legends. 2026-11-10 audit: standard iso -> none (kana legends: a JIS board, standard none). 2026-11-10 audit: corners redrawn (the back corners sat on the iPad; redrawn on the deck, where its straight edges meet). 2026-11-10 vocab: standard none -> jis (a JIS arrangement (half/full-width key, Henkan, Muhenkan, Kana, the tall Enter, ¥): the vocab names jis now); language null -> ja-JP (Japanese legends (kana, or JIS's Latin ones with ¥): the vocab names ja-JP now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, standard corrected (Claude); 2026-11-10: corners redrawn by eye on a 5 % grid (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), language, standard (Claude)"
 }

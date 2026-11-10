@@ -25,7 +25,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#2f4d85",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Microsoft Surface Pro Signature Keyboard (with a pen slot) in sapphire blue Alcantara, US ANSI legends: a compact laptop-style layout (function row with media and Home/End/PgUp/PgDn/Del, a bottom row with a Copilot key and inverted arrows), a large glass touchpad and a fabric palm rest below the keys, ref null, size other. Quad is the whole fabric cover top (pen slot, keys, touchpad and palm rest); the narrow flap with the connector above it and the Slim Pen are excluded. Caps and fabric are the same sapphire blue (the caps a little lighter in this photo), light blue-white legends. Caps are flat chiclet keys standing on a flat fabric deck: floating. Scissor-membrane is a cue for this slim cover (not seen).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Microsoft Surface Pro Signature Keyboard (with a pen slot) in sapphire blue Alcantara, US ANSI legends: a compact laptop-style layout (function row with media and Home/End/PgUp/PgDn/Del, a bottom row with a Copilot key and inverted arrows), a large glass touchpad and a fabric palm rest below the keys, ref null, size other. Quad is the whole fabric cover top (pen slot, keys, touchpad and palm rest); the narrow flap with the connector above it and the Slim Pen are excluded. Caps and fabric are the same sapphire blue (the caps a little lighter in this photo), light blue-white legends. Caps are flat chiclet keys standing on a flat fabric deck: floating. Scissor-membrane is a cue for this slim cover (not seen). 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

@@ -22,7 +22,7 @@
     "ref": null,
     "language": null,
     "standard": "iso",
-    "size": "100",
+    "size": "other",
     "profile": "low-profile",
     "build": null,
     "exposure": "floating",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Apple USB Keyboard (iMac G3, 1998) with Polish legends (Pomoc, Cyfry, z-dot, l-stroke, e/a-ogonek, QWERTZ order). Language null: Polish is not one of the six. ISO shapes (tall Return), about 108 keys with function row and numpad, so ref null (Apple layout). Case is translucent ice-blue plastic; back strip is narrower than the front body (notches at both ends), so the quad is the circumscribing rectangle with the back edge along the vent strip; the photo is slightly tilted. Graphite caps with cream legends. Profile low-profile is the nearest name for the short flat caps (look only); build null, mechanism not visible. Caps stand on a flat translucent deck with no real rim, so floating.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Apple USB Keyboard (iMac G3, 1998) with Polish legends (Pomoc, Cyfry, z-dot, l-stroke, e/a-ogonek, QWERTZ order). Language null: Polish is not one of the six. ISO shapes (tall Return), about 108 keys with function row and numpad, so ref null (Apple layout). Case is translucent ice-blue plastic; back strip is narrower than the front body (notches at both ends), so the quad is the circumscribing rectangle with the back edge along the vent strip; the photo is slightly tilted. Graphite caps with cream legends. Profile low-profile is the nearest name for the short flat caps (look only); build null, mechanism not visible. Caps stand on a flat translucent deck with no real rim, so floating. 2026-11-10 audit: size 100 -> other (an Apple USB layout with a function row and keypad but no nav cluster is no named size).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, size corrected (Claude)"
 }

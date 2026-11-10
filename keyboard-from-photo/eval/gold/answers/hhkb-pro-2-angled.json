@@ -24,7 +24,7 @@
     "standard": "ansi",
     "size": "60",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "HHKB Professional 2 (charcoal, US), HHKB layout (60_hhkb): Esc, backslash and tilde where backspace would be, Fn at right shift. Topre switches: build is the builder nearest to Topre (rubber-dome-membrane, as in the HHKB Pro 2 reference), identified from the product, not seen. Profile oem is the nearest name for the Topre-style caps (look only). Legends are printed dark on dark caps, hard to read; one colour for all caps. Lit from the front with a flash, so caps read lighter than the plastic. Back-left corner is partly hidden by a paper leaflet.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "HHKB Professional 2 (charcoal, US), HHKB layout (60_hhkb): Esc, backslash and tilde where backspace would be, Fn at right shift. Topre switches: build is the builder nearest to Topre (rubber-dome-membrane, as in the HHKB Pro 2 reference), identified from the product, not seen. Profile oem is the nearest name for the Topre-style caps (look only). Legends are printed dark on dark caps, hard to read; one colour for all caps. Lit from the front with a flash, so caps read lighter than the plastic. Back-left corner is partly hidden by a paper leaflet. 2026-11-10 vocab: build rubber-dome-membrane -> topre (Topre switches (from the product): the vocab names topre now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build (Claude)"
 }

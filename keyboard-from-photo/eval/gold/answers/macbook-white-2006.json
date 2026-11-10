@@ -25,7 +25,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#f0f0ee",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "White polycarbonate MacBook (2006) open at an angle, base's top face: back edge along the hinge (from the left end near the ports to the far right), front corners at the top edge of the thin front side. The mask-derived corners lie on the lid and are wrong here, so they were not used. US ANSI (long left shift, one-row return, fn/ctrl/option/cmd bottom row) with very faint grey legends, so en-US is by the English words and shapes, not by punctuation; compact laptop layout, no qmk ref (ref null, size other). Flat-topped island keys on scissors (chiclet + scissor-membrane, the known build of this class); keys stand in holes of a flat deck: floating. White caps on a white case, legends light grey.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "White polycarbonate MacBook (2006) open at an angle, base's top face: back edge along the hinge (from the left end near the ports to the far right), front corners at the top edge of the thin front side. The mask-derived corners lie on the lid and are wrong here, so they were not used. US ANSI (long left shift, one-row return, fn/ctrl/option/cmd bottom row) with very faint grey legends, so en-US is by the English words and shapes, not by punctuation; compact laptop layout, no qmk ref (ref null, size other). Flat-topped island keys on scissors (chiclet + scissor-membrane, the known build of this class); keys stand in holes of a flat deck: floating. White caps on a white case, legends light grey. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

@@ -20,7 +20,7 @@
   ],
   "reading": {
     "ref": "qmk:65_ansi",
-    "language": null,
+    "language": "ja-JP",
     "standard": "ansi",
     "size": "65",
     "profile": "dsa",
@@ -35,6 +35,6 @@
       "accentCap": "#f0524c"
     }
   },
-  "notes": "Custom 65 percent board (arrow cluster plus a right column) with Japanese hiragana legends on the alphas and neon icon legends on the modifiers, so language is null (Japanese is not one of the six). ANSI shapes (wide Return/backslash row, 2.25u left shift). Photo is heavily saturated: the dark navy caps read pure blue and the light case reads blue-white; colours are my estimate of the plastic (dark navy caps, silver-white aluminium case, coral-red arrow keys as accents), uncertain. Profile dsa from the flat uniform rows (look only); MX-type build is a cue, not seen. Keys sit in a rim of the case: framed.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Custom 65 percent board (arrow cluster plus a right column) with Japanese hiragana legends on the alphas and neon icon legends on the modifiers, so language is null (Japanese is not one of the six). ANSI shapes (wide Return/backslash row, 2.25u left shift). Photo is heavily saturated: the dark navy caps read pure blue and the light case reads blue-white; colours are my estimate of the plastic (dark navy caps, silver-white aluminium case, coral-red arrow keys as accents), uncertain. Profile dsa from the flat uniform rows (look only); MX-type build is a cue, not seen. Keys sit in a rim of the case: framed. 2026-11-10 vocab: language null -> ja-JP (Japanese legends (kana, or JIS's Latin ones with ¥): the vocab names ja-JP now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), language (Claude)"
 }

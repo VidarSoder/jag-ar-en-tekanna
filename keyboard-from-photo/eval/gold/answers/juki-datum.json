@@ -20,7 +20,7 @@
   ],
   "reading": {
     "ref": null,
-    "language": null,
+    "language": "ja-JP",
     "standard": "none",
     "size": "other",
     "profile": "oem",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Juki DATUM FK201 data-entry keyboard (Japanese): a very wide case with toggles and a slot above the keys, ten PF keys, a left block of 12 keys, a main block with JIS kana legends, and a right block of 12 keys with arrows; no vocab layout fits: ref null, size other, standard none. Language null (Japanese kana/kanji legends). Cream case and cream-grey alpha caps; function, shift and block keys a mid blue-grey; dark blue-grey legends. The case front is a shallow arc: the quad uses the straight left and right edges and ends at the start of the curve (about 0.82 of the height), so the bulge below the front corners (to about 0.89) is outside it. Back is the toggle-switch side. Profile oem is the nearest name for the dished sculpted caps (look only). Build null: mechanism not visible. Keys in recessed groups: framed. Straight top view on a white cloth.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Juki DATUM FK201 data-entry keyboard (Japanese): a very wide case with toggles and a slot above the keys, ten PF keys, a left block of 12 keys, a main block with JIS kana legends, and a right block of 12 keys with arrows; no vocab layout fits: ref null, size other, standard none. Language null (Japanese kana/kanji legends). Cream case and cream-grey alpha caps; function, shift and block keys a mid blue-grey; dark blue-grey legends. The case front is a shallow arc: the quad uses the straight left and right edges and ends at the start of the curve (about 0.82 of the height), so the bulge below the front corners (to about 0.89) is outside it. Back is the toggle-switch side. Profile oem is the nearest name for the dished sculpted caps (look only). Build null: mechanism not visible. Keys in recessed groups: framed. Straight top view on a white cloth. 2026-11-10 vocab: language null -> ja-JP (Japanese legends (kana, or JIS's Latin ones with ¥): the vocab names ja-JP now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), language (Claude)"
 }

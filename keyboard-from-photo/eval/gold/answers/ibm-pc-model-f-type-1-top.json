@@ -24,7 +24,7 @@
     "standard": "none",
     "size": "other",
     "profile": null,
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "IBM PC Model F Type 1 keyboard (83 keys): F1-F10 in two columns at the left, a main block with US legends, a numpad merged at the right; catalog:ibm-model-f-xt. Cream case, light caps, darker grey modifiers and function keys, dark legends, IBM Personal Computer badge at the back left. Standard none (Return and shift shapes are neither ANSI nor ISO). Profile null: Model F caps are IBMs own shape; build null: not visible (buckling springs, no build in the vocab). Keys in a recessed opening: framed. The case has a raised ledge at the back; the quad is the whole top face. The coiled and straight cables are not part of the board.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "IBM PC Model F Type 1 keyboard (83 keys): F1-F10 in two columns at the left, a main block with US legends, a numpad merged at the right; catalog:ibm-model-f-xt. Cream case, light caps, darker grey modifiers and function keys, dark legends, IBM Personal Computer badge at the back left. Standard none (Return and shift shapes are neither ANSI nor ISO). Profile null: Model F caps are IBMs own shape; build null: not visible (buckling springs, no build in the vocab). Keys in a recessed opening: framed. The case has a raised ledge at the back; the quad is the whole top face. The coiled and straight cables are not part of the board. 2026-11-10 vocab: build null -> buckling-spring (IBM Model F/M or Unicomp buckling springs (from the product): the vocab names buckling-spring now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build (Claude)"
 }

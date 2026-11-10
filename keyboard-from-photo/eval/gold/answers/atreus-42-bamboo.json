@@ -25,7 +25,7 @@
     "size": "40",
     "profile": "dsa",
     "build": "mx-plate-pcb",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#b98a4c",
@@ -35,6 +35,6 @@
       "accentCap": "#2fa8d8"
     }
   },
-  "notes": "Atreus 42 (44 key positions: three rows of five-key columns per hand angled like a hand, a bottom row of seven keys each side with the number row on it) in one bamboo case with a V-shaped notch at the top and bottom between the halves, so unibody. No layout in the vocab fits: ref null, size 40 (a 40 percent form), standard none. The quad is the outer envelope of the case (the case has no straight edges); it is rotated a little, with the right side nearer the camera, and the back is the Q-row side. Legends are English with shifted symbols and layer words (Tab, Insert, Delete, PgUp); language en-US. White caps with grey legends, a few dark-grey modifiers hidden here; cyan caps at the bottom are the accent. Caps stand proud of a flat bamboo plate with openings: floating. Profile dsa from the flat uniform rows (look only); MX-type build is a cue, not seen. The red cable at the back is not part of the board. Photo is warm and yellow, so the bamboo colour is corrected a little lighter than the lit pixels.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Atreus 42 (44 key positions: three rows of five-key columns per hand angled like a hand, a bottom row of seven keys each side with the number row on it) in one bamboo case with a V-shaped notch at the top and bottom between the halves, so unibody. No layout in the vocab fits: ref null, size 40 (a 40 percent form), standard none. The quad is the outer envelope of the case (the case has no straight edges); it is rotated a little, with the right side nearer the camera, and the back is the Q-row side. Legends are English with shifted symbols and layer words (Tab, Insert, Delete, PgUp); language en-US. White caps with grey legends, a few dark-grey modifiers hidden here; cyan caps at the bottom are the accent. Caps stand proud of a flat bamboo plate with openings: floating. Profile dsa from the flat uniform rows (look only); MX-type build is a cue, not seen. The red cable at the back is not part of the board. Photo is warm and yellow, so the bamboo colour is corrected a little lighter than the lit pixels. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

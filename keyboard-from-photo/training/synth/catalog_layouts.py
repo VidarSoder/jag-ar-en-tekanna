@@ -11,7 +11,9 @@ profile, wear) is drawn as it would be. Named boards (catalog/looks.json) are ne
 What a catalogue board is labelled with: its standard from its keys (ISO Enter, the key by left Shift);
 its size only where its keys and the catalogue or QMK's layout name agree; its layout as the standard
 layout gold would name it (form.generic) where there is one, else no layout label (the reader's layout
-names stay the vocab's; a missing label is left out of training).
+names stay the vocab's; a missing label is left out of training). From 2026-11-10 a board whose QMK layout is one the
+vocab names (community_ref: the community layouts make-layouts.py takes from this file, a Planck's ortho_4x12) is labelled
+with that layout and its form (describe.py).
 """
 
 import json
@@ -40,6 +42,14 @@ def pick(seed, ref):
 
 def form(ref):
     return LAYOUTS[ref]["form"]
+
+
+def community_ref(ref):
+    """The vocab's name of QMK's community layout a catalogue board's layout is ("qmk:keyboards/x/LAYOUT_60_ansi_tsangan"
+    -> "qmk:60_ansi_tsangan"): from 2026-11-10 describe.py labels a board with it where the vocab has the name and it is
+    one of make-layouts.py COMMUNITY (over form.generic's nearest standard layout) or form.generic names none (a Planck's
+    ortho_4x12); where form.generic names a standard layout from the keys, that name stays."""
+    return "qmk:" + ref.rsplit("/LAYOUT_", 1)[1] if "/LAYOUT_" in ref else None
 
 
 def labels(ref):

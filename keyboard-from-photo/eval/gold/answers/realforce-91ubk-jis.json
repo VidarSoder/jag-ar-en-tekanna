@@ -1,0 +1,40 @@
+{
+  "id": "realforce-91ubk-jis",
+  "corners": [
+    [
+      0.012,
+      0.231
+    ],
+    [
+      0.977,
+      0.232
+    ],
+    [
+      0.986,
+      0.822
+    ],
+    [
+      0.017,
+      0.82
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_jis",
+    "language": "ja-JP",
+    "standard": "jis",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "topre",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#262728",
+      "alphaCap": "#2f3232",
+      "alphaLegend": "#6b6b6b",
+      "modifierCap": "#2b2d2e",
+      "accentCap": null
+    }
+  },
+  "notes": "Topre Realforce 91UBK: a JIS tenkeyless (E/J half/full-width key, ¥ beside Backspace, @ beside P, tall Enter, a short right shift with the \\ _ key, 無変換 and 変換 icons and KANA each side of the space bar, a Windows and a menu key): qmk:tkl_jis key for key. JIS's Latin legends only (no kana printed): language ja-JP. Topre switches (from the product); profile oem. Framed. Black case and caps, dark grey legends. Straight from above on a light wooden table; a white label at the top left.",
+  "review": "2026-11-10: read and checked by eye on zoomed crops; colours sampled from the photo and set toward the plastic's own colour by eye (Claude); corners drawn by eye on a 5 % grid (the top face; at an angle, the front corners on the front side's top edge) and checked on an overlay (Claude)"
+}

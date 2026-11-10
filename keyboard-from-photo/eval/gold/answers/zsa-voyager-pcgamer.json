@@ -2,20 +2,20 @@
   "id": "zsa-voyager-pcgamer",
   "corners": [
     [
-      0.0729,
-      0.4083
+      0.0719,
+      0.1481
     ],
     [
-      0.3396,
-      0.188
+      0.9458,
+      0.1481
     ],
     [
-      0.5266,
-      0.5907
+      0.9458,
+      0.7426
     ],
     [
-      0.1547,
-      0.7296
+      0.0719,
+      0.7426
     ]
   ],
   "reading": {
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "ZSA Voyager, black, the two halves side by side (inner thumb keys almost touching) on a dark mousepad, seen from the front at a steep angle; low contrast. Split board: the one quad is the main piece, the left half: back-left at the outer column's back corner, back-right at the top of the inner (5 T G B) column, front-right at the inner thumb piece's front corner, front-left at the outer column's front corner (front corners on the top edge of the front side); the half's back and front edges are stepped with the column stagger, so the quad only bounds it. 52 keys counted (26 a half: four rows of six and two thumb keys). Legends: letters, digits and US punctuation on the right (; , . / '), dots on the outer column; language en-US from the punctuation, thinly read. Low-profile caps on Kailh Choc low-profile switches (catalog/boards.json zsa-split: Voyager); build mx-plate-pcb is the vocab's mechanical switch-on-plate build, the closest to a Choc board. Caps float over the thin black case. Legends shine through, lit by RGB (pink, red, yellow, cyan); alphaLegend is the translucent legend's own near-white. Dark grey caps read lighter in the photo; the albedo is darker.",
-  "review": "2026-11-01: read and checked by eye on zoomed crops (claude)"
+  "notes": "ZSA Voyager, black, the two halves side by side (inner thumb keys almost touching) on a dark mousepad, seen from the front at a steep angle; low contrast. Split board: the one quad is the main piece, the left half: back-left at the outer column's back corner, back-right at the top of the inner (5 T G B) column, front-right at the inner thumb piece's front corner, front-left at the outer column's front corner (front corners on the top edge of the front side); the half's back and front edges are stepped with the column stagger, so the quad only bounds it. 52 keys counted (26 a half: four rows of six and two thumb keys). Legends: letters, digits and US punctuation on the right (; , . / '), dots on the outer column; language en-US from the punctuation, thinly read. Low-profile caps on Kailh Choc low-profile switches (catalog/boards.json zsa-split: Voyager); build mx-plate-pcb is the vocab's mechanical switch-on-plate build, the closest to a Choc board. Caps float over the thin black case. Legends shine through, lit by RGB (pink, red, yellow, cyan); alphaLegend is the translucent legend's own near-white. Dark grey caps read lighter in the photo; the albedo is darker. 2026-11-10 audit: corners redrawn (one quad round both halves (the halves splay in a V, so the box round them), as the other split boards).",
+  "review": "2026-11-01: read and checked by eye on zoomed crops (claude); 2026-11-10: corners redrawn by eye on a 5 % grid (Claude)"
 }

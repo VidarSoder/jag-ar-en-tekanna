@@ -25,7 +25,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#d8d0b4",
@@ -35,6 +35,6 @@
       "accentCap": "#d98a2a"
     }
   },
-  "notes": "Siemens TABS1200 telex and text-processing keyboard, German QWERTZ (Ae Oe Ue, ss) with round keys on tall stems, telex and text-editing function groups above and around the letters, and big rubber-like control keys: not a vocab layout, ref null, size other, standard none. Cream case and cream round caps with dark legends; the Zurueck, Info and Weiter keys are orange (accent). Profile null: round caps with no name in the vocab; build null: not visible. The round caps stand on a flat deck: floating. Quad is the whole case top (the case is deeper at the back). Straight top view on white.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Siemens TABS1200 telex and text-processing keyboard, German QWERTZ (Ae Oe Ue, ss) with round keys on tall stems, telex and text-editing function groups above and around the letters, and big rubber-like control keys: not a vocab layout, ref null, size other, standard none. Cream case and cream round caps with dark legends; the Zurueck, Info and Weiter keys are orange (accent). Profile null: round caps with no name in the vocab; build null: not visible. The round caps stand on a flat deck: floating. Quad is the whole case top (the case is deeper at the back). Straight top view on white. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

@@ -21,7 +21,7 @@
   "reading": {
     "ref": null,
     "language": null,
-    "standard": "none",
+    "standard": "ansi",
     "size": "other",
     "profile": "dsa",
     "build": "mx-plate-pcb",
@@ -35,6 +35,6 @@
       "accentCap": "#5aa3b4"
     }
   },
-  "notes": "KMAC mini (the card in the photo says so) with DSA Drifter caps: 65 percent main block plus two extra columns of 1u keys at the left and four skull artisan keys at the right edge, so ref null and size other. Legends are pixel glyphs, not letters: language null, standard none. Alphas cream, modifiers red, space bar and arrow keys cyan as accent. Champagne aluminium plate with openings around the keys: framed. Profile dsa and Cherry-type switches come from the card (DSA Drifter, Cherry Tactile Grey), the switches are not seen. Photo is a show-table shot on black; the card below and a card above are not part of the board.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "KMAC mini (the card in the photo says so) with DSA Drifter caps: 65 percent main block plus two extra columns of 1u keys at the left and four skull artisan keys at the right edge, so ref null and size other. Legends are pixel glyphs, not letters: language null, standard none. Alphas cream, modifiers red, space bar and arrow keys cyan as accent. Champagne aluminium plate with openings around the keys: framed. Profile dsa and Cherry-type switches come from the card (DSA Drifter, Cherry Tactile Grey), the switches are not seen. Photo is a show-table shot on black; the card below and a card above are not part of the board. 2026-11-10 audit: standard none -> ansi (wide one-row Enter and a long left shift).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, standard corrected (Claude)"
 }

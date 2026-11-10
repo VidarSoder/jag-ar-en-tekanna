@@ -1,0 +1,40 @@
+{
+  "id": "ibm-1394204-keyboard-carpet",
+  "corners": [
+    [
+      0.069,
+      0.157
+    ],
+    [
+      0.906,
+      0.141
+    ],
+    [
+      0.964,
+      0.594
+    ],
+    [
+      0.026,
+      0.622
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_ansi_wkl",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": null,
+    "build": "buckling-spring",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#b2afaa",
+      "alphaCap": "#b8b3ad",
+      "alphaLegend": "#2b2b2b",
+      "modifierCap": "#938f86",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Model M 1394204 with the 3270 legends (F13-F24 over F1-F12, SetUp/Attn, Ident/Print, Help, Pause/Clear, Dup, FldMk, PA1-PA3, ErEOF, ¢ on 6, a New Line key) on the enhanced 101-key frame: a one-row New Line (Enter) with the backslash above it, a long left shift, Reset/Ctrl and Alt each side of the space bar, no Windows keys, so qmk:fullsize_ansi_wkl is the closest (not key for key: Enter at the right of the space bar and the numpad's labels differ). US legends. Buckling springs (IBM Model M, from the product). Profile null (IBM's own caps). Framed. A blank panel where the lock lights go. Seen at a slight angle on a carpet.",
+  "review": "2026-11-10: read and checked by eye on zoomed crops; colours sampled from the photo and set toward the plastic's own colour by eye (Claude); corners drawn by eye on a 5 % grid (the top face; at an angle, the front corners on the front side's top edge) and checked on an overlay (Claude)"
+}

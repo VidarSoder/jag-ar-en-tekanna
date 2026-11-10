@@ -34,6 +34,15 @@ German: in a corner on clear film or paper, or over the whole cap; language_stic
 From seed 660000 the scenes are lit as people photograph boards (scene.js, `finder: 3`: a desk lamp, RGB backlight,
 a monitor's glow, night, window light, the flash, shiny caps, several lights at once). From seed 681000 they look like a
 real desk (`finder: 4`): no pasted background photos, no capsule hands or balls, a real mug, phone or notebook at times.
+From seed 1000000 15 % of the boards that are neither named nor Apple's are Japanese (JIS: qmk:fullsize_jis,
+qmk:tkl_jis) with ja-JP legends, kana beside the letters (legend layout letter-kana), from their own random stream;
+the refs added to the vocab then (LATE) stay out of the other pools, so every older seed draws as before. From seed
+1001000 half the boards that are neither named nor Apple's are drawn on one of QMK's community layouts the vocab gained
+that day (COMMUNITY: tsangan, winkeyless, split Backspace, arrow and F13 variants, TKLs without an F-row, 96 %, Alice, a
+36-key split, the Planck with a 2 u space, a 5x15 grid, numpads; make-layouts.py takes each from the catalogue's boards),
+evenly, from their own stream; a catalogue board on one of them is labelled with it. A named
+look whose real build the vocab knows (an HHKB or Realforce is topre, a Model M buckling-spring: vocab.REAL_BUILD)
+is labelled with it, though it is built with its stand-in mechanism.
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --count 2000 [--start 0] [--jobs 8] [--variety keys] [--out <folder>] [--catalog-share 0.3]
 
@@ -71,7 +80,7 @@ LIGHTS_FROM = 660000          # scene.js level 3: the lights people photograph b
 DESK_FROM = 681000            # scene.js level 4: a real desk (no pasted photos, capsule hands or balls)
 from personalise import personalise  # noqa: E402
 from printed_icons import printed_icons  # noqa: E402
-from vocab import COLOURS, LOOKS, MECHANISM, VOCAB, model_name, size_of, standard_of  # noqa: E402
+from vocab import COLOURS, LOOKS, MECHANISM, REAL_BUILD, VOCAB, model_name, size_of, standard_of  # noqa: E402
 
 OUT = HERE.parent / "data" / "synth"
 PRODUCTS = json.loads((PART / "description" / "layouts" / "products.json").read_text())["layouts"]
@@ -93,7 +102,8 @@ SCHEMA = Draft202012Validator(json.loads((PART / "description" / "keyboard-1.sch
 # The product layouts that are two halves (each its own case); every other board is one piece.
 SPLIT = {"catalog:dactyl-manuform-4x5", "catalog:dygma-defy", "catalog:glove80", "catalog:keyboardio-model-100",
          "catalog:kinesis-advantage-360", "catalog:kinesis-freestyle2", "catalog:kyria", "catalog:lily58", "catalog:lotus58",
-         "catalog:sofle", "catalog:zsa-moonlander", "catalog:zsa-voyager", "kle:preset/ErgoDox", "qmk:split_3x5_2"} | catalog_layouts.SPLIT
+         "catalog:sofle", "catalog:zsa-moonlander", "catalog:zsa-voyager", "kle:preset/ErgoDox", "qmk:split_3x5_2",
+         "qmk:split_3x5_3"} | catalog_layouts.SPLIT
 MARKS = ["stain", "dirt", "scratch", "shine", "sticker", "discoloration"]
 # How often each kind of board is drawn: the standard layouts are what people own.
 LANGUAGE_WEIGHT = {"en-US": 4, "en-GB": 1, "sv-SE": 3, "nb-NO": 1, "da-DK": 1, "de-DE": 2}
@@ -180,6 +190,20 @@ APPLE_FROM, APPLE_SHARE = 342000, 0.05
 WKL_FULL = ["qmk:fullsize_ansi_wkl", "qmk:fullsize_iso_wkl"]
 WKL_FROM, WKL_SHARE = 380000, 0.08
 APPLE_POOL_FROM = 340500
+# Japanese (JIS) boards, from seed JIS_FROM (2026-11-10; never drawn before): JIS_SHARE of the unnamed, non-Apple boards
+# are drawn on one of JIS with ja-JP legends (kana beside the letters), from their own random stream. The layouts the
+# vocab gained with them (LATE) stay out of the seed's other pools, so every seed before JIS_FROM draws as it did.
+JIS = ["qmk:fullsize_jis", "qmk:tkl_jis"]
+JIS_FROM, JIS_SHARE = 1000000, 0.15
+# QMK's community layouts the vocab gained the same day (make-layouts.py COMMUNITY: tsangan, winkeyless, split Backspace,
+# arrow and F13 variants of the standard sizes, TKLs without an F-row, 96 %, Alice, a 36-key split, the Planck with a
+# 2 u space, a 5x15 grid, numpads): from COMMUNITY_FROM (after the JIS check's seeds 1000000-1000079) COMMUNITY_SHARE of
+# the unnamed, non-Apple boards are drawn on one of them, evenly, from their own random stream (before the JIS draw, so
+# JIS keeps its share). In LATE, so no earlier seed's pools change.
+COMMUNITY = [r for r in VOCAB["ref"] if r.startswith("qmk:") and r.split(":", 1)[1] in json.loads(
+    (PART / "description" / "layouts" / "layouts.json").read_text())["community"]]
+COMMUNITY_FROM, COMMUNITY_SHARE = 1001000, 0.5
+LATE = set(JIS) | {"catalog:hp-960-ergonomic"} | set(COMMUNITY)
 # Apple's finishes (case, caps, legends): silver, space grey, midnight and starlight MacBooks, always with
 # black caps; the Magic Keyboard white on silver, or black caps on a black case.
 MACBOOK_CASES = ["#c9cbcd", "#7d7f82", "#2e3239", "#e3dccf"]
@@ -223,7 +247,7 @@ def describe(seed, variety="photo", before=False):
     made then again."""
     rand = random.Random(seed)
     even = variety == "keys"
-    refs = VOCAB["ref"]
+    refs = [r for r in VOCAB["ref"] if r not in LATE]
     standard_refs = [r for r in refs if r.startswith("qmk:") and r != "qmk:split_3x5_2" and r not in WKL_FULL]
     # the product pool as each seed was drawn: Apple's layouts joined it from seed 340500 (set E's chunks after the 2026-11-02
     # 10:12 sync); the 101/102-key ones never do (their own share below)
@@ -246,12 +270,20 @@ def describe(seed, variety="photo", before=False):
         ref = mixed_ref(seed, ref, kinds(standard_refs, WKL_FULL, SPLIT, APPLE, size_of),
                         odd_kinds(sorted(set(refs) | set(catalog_layouts.LAYOUTS)), SPLIT, APPLE, size_of))
         apple = ref in APPLE if odd(seed) else apple or (seed >= SCENES_FROM and ref in APPLE)   # never Apple's look on a drawn-over layout
+    crand = random.Random(f"community-{seed}")
+    if not look and not apple and seed >= COMMUNITY_FROM and crand.random() < COMMUNITY_SHARE:
+        ref = crand.choice(COMMUNITY)
+    jrand = random.Random(f"jis-{seed}")
+    if not look and not apple and seed >= JIS_FROM and jrand.random() < JIS_SHARE:
+        ref = jrand.choice(JIS)
     product, catalog = ref in PRODUCTS, ref in catalog_layouts.LAYOUTS
     std = "none" if before and product else (catalog_layouts.form(ref)["standard"] if catalog else standard_of(ref))
     if std == "iso":
         lang = rand.choices(["en-GB", "sv-SE", "nb-NO", "da-DK", "de-DE"], [1] * 5 if even else [2, 4, 1, 1, 2])[0]
     elif std == "ansi":
         lang = "en-US"
+    elif std == "jis":
+        lang = "ja-JP"
     else:
         lang = "en-US"
     c = colourway(rand)
@@ -363,11 +395,15 @@ def describe(seed, variety="photo", before=False):
     if errors:
         raise ValueError(f"seed {seed}: not keyboard/1: {errors[:3]}")
     said_ref, said_std, said_size = catalog_layouts.labels(ref) if catalog else named_labels(ref)
+    macro = catalog_layouts.community_ref(ref) if catalog else None
+    if macro in VOCAB["ref"] and (macro in COMMUNITY or not catalog_layouts.form(ref)["generic"]):
+        said_ref, said_std, said_size = macro, standard_of(macro), size_of(macro)   # a catalogue board on a layout the vocab names
     labels = {**({"ref": VOCAB["ref"].index(said_ref)} if said_ref in VOCAB["ref"] else {}),   # a catalogue board may have neither
               "language": VOCAB["language"].index(lang), "standard": VOCAB["standard"].index(said_std),
               **({"size": VOCAB["size"].index(said_size)} if said_size in VOCAB["size"] else {}),
               "profile": VOCAB["profile"].index(PROFILE_SAID.get(profile, profile)), "model": VOCAB["model"].index(named),
-              **({"build": VOCAB["build"].index(build_kind)} if build_kind in VOCAB["build"] else {}), "exposure": VOCAB["exposure"].index(case["keyExposure"]),
+              # a named Topre or buckling-spring board is drawn with MX stems but labelled what it is (vocab.REAL_BUILD)
+              **({"build": REAL_BUILD.get(VOCAB["model"].index(named), VOCAB["build"].index(build_kind))} if build_kind in VOCAB["build"] else {}), "exposure": VOCAB["exposure"].index(case["keyExposure"]),
               "split": int(ref in SPLIT),
               "colours": {k: c[k] for k in COLOURS}, "accent": bool(accents)}
     return kb, labels

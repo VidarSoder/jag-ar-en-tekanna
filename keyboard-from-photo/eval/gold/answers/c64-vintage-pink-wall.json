@@ -20,12 +20,12 @@
   ],
   "reading": {
     "ref": "catalog:commodore-64",
-    "language": "en-GB",
+    "language": null,
     "standard": "none",
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#8b8c82",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Commodore 64 (the original breadbin case, which shows a grey-green cast on this pink-lit photo) with black keys and cream legends, photographed from the left at about 25 degrees: the badge and a POWER light are at the back, the long side is the back (vents). The Commodore 64 is a keyboard computer, so the quad is the whole case top face (vent strip, badge and keys together), as the gold mask outlines it. 66 keys with a pound sign and UK legends: catalog:commodore-64 (the catalog layout), standard none. Profile null: the C64 caps have no vocab name; build null: the mechanism is not visible. Caps stand on a flat top with no raised rim: floating. The case colour is a rough read: the photo is tinted by a pink wall; the breadbin plastic is a beige-grey.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Commodore 64 (the original breadbin case, which shows a grey-green cast on this pink-lit photo) with black keys and cream legends, photographed from the left at about 25 degrees: the badge and a POWER light are at the back, the long side is the back (vents). The Commodore 64 is a keyboard computer, so the quad is the whole case top face (vent strip, badge and keys together), as the gold mask outlines it. 66 keys with a pound sign and UK legends: catalog:commodore-64 (the catalog layout), standard none. Profile null: the C64 caps have no vocab name; build null: the mechanism is not visible. Caps stand on a flat top with no raised rim: floating. The case colour is a rough read: the photo is tinted by a pink wall; the breadbin plastic is a beige-grey. 2026-11-10 audit: language en-GB -> null (the US and UK Commodore 64 keyboards print the same legends); exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure, language corrected (Claude)"
 }

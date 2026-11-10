@@ -33,6 +33,11 @@ Everything the review already does (look at the sheet and crops yourself, keep o
 with evidence: the source page, branding, `training/sources/keyboard-catalog-2026-11-01.csv`, web research as text;
 every board field and colour with its status and sources; corners; unusual caps), and **the mask made exact**.
 
+Photos named `owner-keyboard-dataset-*` are the owner's own collection (merged into `train/` on 2026-11-10): no source
+page and no licence, so they are private (never shown, never sent anywhere, never gold). Their summary carries the
+collection's tags: hints for the research, often wrong (a full-size board tagged 40 %), never a source to confirm from.
+Name the board from the photo itself, then research it as text like any other.
+
 **Research, don't settle for "uncertain".** A field the photo cannot show is often written down: once the board is
 named, read the photo's own source page (the wiki, shop or forum page in its record) and, when that is not enough,
 search the web for the board (as text, never sending the photo) for its switches and build, profile, layout, size,

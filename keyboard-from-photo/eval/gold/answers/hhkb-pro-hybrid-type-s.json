@@ -1,0 +1,40 @@
+{
+  "id": "hhkb-pro-hybrid-type-s",
+  "corners": [
+    [
+      0.008,
+      0.075
+    ],
+    [
+      0.986,
+      0.075
+    ],
+    [
+      0.985,
+      0.975
+    ],
+    [
+      0.008,
+      0.972
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:60_hhkb",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "topre",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#303236",
+      "alphaCap": "#3a3b3e",
+      "alphaLegend": "#6a6b6e",
+      "modifierCap": "#3a3b3e",
+      "accentCap": null
+    }
+  },
+  "notes": "PFU HHKB Professional Hybrid Type-S in charcoal (the HHKB Professional HYBRID and Type-S marks on the case top), US legends printed dark grey on the caps (Mac Opt/Alt and ◇ keys), the HHKB layout: qmk:60_hhkb. Topre switches (from the product); profile oem for Topre's caps. Framed. The battery hump behind the case is part of the board (in the mask, behind the quad). Close and straight from above on a white surface.",
+  "review": "2026-11-10: read and checked by eye on zoomed crops; colours sampled from the photo and set toward the plastic's own colour by eye (Claude); corners drawn by eye on a 5 % grid (the top face; at an angle, the front corners on the front side's top edge) and checked on an overlay (Claude)"
+}

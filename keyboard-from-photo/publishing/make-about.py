@@ -287,7 +287,7 @@ def licences(made):
     <table>
       <tr><th>Vad</th><th>Licens</th><th></th></tr>
       <tr><th scope="row">Instrument Serif<small>Rubrikernas typsnitt</small></th><td>SIL Open Font License 1.1</td><td><a href="https://github.com/Instrument/instrument-serif" rel="noopener" target="_blank">Källa</a></td></tr>
-      <tr><th scope="row">Noto Sans, Noto Sans Symbols 2, Noto Sans Math<small>Trycket på tangenterna</small></th><td>SIL Open Font License 1.1</td><td><a href="https://github.com/notofonts" rel="noopener" target="_blank">Källa</a></td></tr>
+      <tr><th scope="row">Noto Sans, Noto Sans Symbols 2, Noto Sans Math, Noto Sans JP<small>Trycket på tangenterna (Noto Sans JP: japanska tecken)</small></th><td>SIL Open Font License 1.1</td><td><a href="https://github.com/notofonts" rel="noopener" target="_blank">Källa</a></td></tr>
       <tr><th scope="row">DM Serif Display, Space Mono, Varela Round, Bebas Neue, Pacifico, Press Start 2P, UnifrakturMaguntia, Gochi Hand<small>Egna tryck på tangenter</small></th><td>SIL Open Font License 1.1</td><td><a href="https://github.com/google/fonts" rel="noopener" target="_blank">Källa</a></td></tr>
       <tr><th scope="row">Font Awesome Free 6.7.2, Fonticons<small>Ikoner på tangenter och klistermärken</small></th><td>SIL Open Font License 1.1 (typsnitten), CC BY 4.0 (ikonerna)</td><td><a href="https://fontawesome.com" rel="noopener" target="_blank">Källa</a></td></tr>
       <tr><th scope="row">model-viewer 3.5.0<small>Visar 3D-modellen (med three.js, MIT)</small></th><td>Apache 2.0</td><td><a href="https://github.com/google/model-viewer" rel="noopener" target="_blank">Källa</a></td></tr>

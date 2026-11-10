@@ -25,7 +25,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#18181a",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Lenovo IdeaPad S10e netbook, open on a wooden table, seen from the front: Swedish ISO keys (Aa Ae Oe, tall Enter) with glossy black caps, white legends and cyan Fn-layer legends. Quad is the base only (the hinge strip to the front edge, keyboard deck plus palm rest and touchpad); the screen is excluded, though the gold mask covers the whole machine. 10-inch netbook layout (no numpad, small F row): no vocab layout fits, ref null, size other. Black glossy case. Chiclet caps and scissor-membrane are cues for a netbook (not seen). Caps stand in a flat deck: floating. The base looks wider at the front because of the camera angle.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Lenovo IdeaPad S10e netbook, open on a wooden table, seen from the front: Swedish ISO keys (Aa Ae Oe, tall Enter) with glossy black caps, white legends and cyan Fn-layer legends. Quad is the base only (the hinge strip to the front edge, keyboard deck plus palm rest and touchpad); the screen is excluded, though the gold mask covers the whole machine. 10-inch netbook layout (no numpad, small F row): no vocab layout fits, ref null, size other. Black glossy case. Chiclet caps and scissor-membrane are cues for a netbook (not seen). Caps stand in a flat deck: floating. The base looks wider at the front because of the camera angle. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

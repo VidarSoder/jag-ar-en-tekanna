@@ -36,13 +36,30 @@ def model_name(row):
     return "-".join("".join(c if c.isalnum() else " " for c in row.lower()).split())
 
 
+def _real_builds():
+    """{model index: build index} for the named boards whose real build is one the vocab names (HHKB and
+    Realforce: topre; the IBM Model M: buckling-spring). Renders draw them as their drawAs (Cherry MX
+    stems) and labelled them so until 2026-11-10; the label is what the board is, so describe.py labels
+    them so from then and train-reader.py reads the older rows' build label through this map."""
+    out = {}
+    for m in LOOKS:
+        real = {b["build"].get("real") for b in m["boards"]}
+        drawn = {b["build"].get("drawAs") for b in m["boards"]}
+        if len(real) == 1 and (r := real.pop()) in VOCAB["build"] and r not in drawn and model_name(m["studyRow"]) in VOCAB["model"]:
+            out[VOCAB["model"].index(model_name(m["studyRow"]))] = VOCAB["build"].index(r)
+    return out
+
+
+REAL_BUILD = _real_builds()
+
+
 def size_of(ref):
     """The form size a layout in the vocab is (products are 'other')."""
     return DATA["refForm"][ref]["size"]
 
 
 def standard_of(ref):
-    """The standard a layout in the vocab follows: iso, ansi or none."""
+    """The standard a layout in the vocab follows: iso, ansi, jis or none."""
     return DATA["refForm"][ref]["standard"]
 
 
@@ -69,7 +86,20 @@ def _product_form(ref):
     return {"size": size if size in SIZES and standard != "none" else "other", "standard": standard}
 
 
+# QMK's community layouts appended 2026-11-10 (make-layouts.py COMMUNITY) whose form the rules below would get wrong,
+# as gold answers them: a TKL with no F-row is no TKL; a 64-key board is 15 u wide, a 60 % (make-catalog-layouts.py's
+# rule); a Planck with a 2 u space is a 40 %; split Backspace is not a split board; Alice boards, numpads and
+# ortholinear grids follow no standard (gold's prime-e-ergo, planck-ez-cyan).
+COMMUNITY_FORM = {"qmk:tkl_nofrow_ansi": ("other", "ansi"), "qmk:tkl_nofrow_iso": ("other", "iso"), "qmk:planck_mit": ("40", "none"),
+                  "qmk:60_ansi_split_bs_rshift": ("60", "ansi"), "qmk:60_ansi_tsangan_split_bs_rshift": ("60", "ansi"),
+                  "qmk:65_ansi_blocker_split_bs": ("65", "ansi"), "qmk:64_ansi": ("60", "ansi"), "qmk:alice": ("other", "none"), "qmk:alice_split_bs": ("other", "none"),
+                  "qmk:split_3x5_3": ("other", "none"), "qmk:ortho_5x15": ("other", "none"),
+                  "qmk:numpad_5x4": ("other", "none"), "qmk:numpad_6x4": ("other", "none")}
+
+
 def _size_rule(ref):
+    if ref in COMMUNITY_FORM:
+        return COMMUNITY_FORM[ref][0]
     if ref.startswith(APPLE_LAYOUTS):                         # Apple's 14.5 u boards: no generic size, as gold answers them
         return "other"
     if not ref.startswith("qmk:"):
@@ -81,10 +111,14 @@ def _size_rule(ref):
 
 
 def _standard_rule(ref):
+    if ref in COMMUNITY_FORM:
+        return COMMUNITY_FORM[ref][1]
     if ref.startswith(APPLE_LAYOUTS):
         return "iso" if ref.endswith("-iso") else "ansi"
     if not ref.startswith("qmk:"):
         return _product_form(ref)["standard"]
+    if "_jis" in ref:                                        # appended 2026-11-10: the Japanese boards
+        return "jis"
     return "iso" if "_iso" in ref else ("ansi" if "ortho" not in ref and "split" not in ref else "none")
 
 

@@ -20,8 +20,8 @@
   ],
   "reading": {
     "ref": null,
-    "language": null,
-    "standard": "iso",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Apple Magic Keyboard with Touch ID in iMac green (the Touch ID key is the fingerprint/lock key at the top right), Japanese (JIS) legends with kana, so language is null; JIS has the tall Return, so iso is the nearest standard. No qmk ref for Apple's compact layout (ref null, size other). Seen at an angle on a white desk, F-row at the back. The mask-derived corners failed, so corners are set by eye on zoomed crops: the case's corners are strongly rounded, so each is the meeting point of the straight edges (outside the visible round), within about 5 px. Case colour is the tinted aluminium: pale mint in the light, darker grey-green in shade, albedo estimated; caps are white, legends dark grey. Build is the known scissor-membrane of this class (not visible).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Apple Magic Keyboard with Touch ID in iMac green (the Touch ID key is the fingerprint/lock key at the top right), Japanese (JIS) legends with kana, so language is null; JIS has the tall Return, so iso is the nearest standard. No qmk ref for Apple's compact layout (ref null, size other). Seen at an angle on a white desk, F-row at the back. The mask-derived corners failed, so corners are set by eye on zoomed crops: the case's corners are strongly rounded, so each is the meeting point of the straight edges (outside the visible round), within about 5 px. Case colour is the tinted aluminium: pale mint in the light, darker grey-green in shade, albedo estimated; caps are white, legends dark grey. Build is the known scissor-membrane of this class (not visible). 2026-11-10 audit: standard iso -> none (kana legends, 英数/かな keys: a JIS board, standard none). 2026-11-10 vocab: standard none -> jis (a JIS arrangement (half/full-width key, Henkan, Muhenkan, Kana, the tall Enter, ¥): the vocab names jis now); language null -> ja-JP (Japanese legends (kana, or JIS's Latin ones with ¥): the vocab names ja-JP now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, standard corrected (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), language, standard (Claude)"
 }

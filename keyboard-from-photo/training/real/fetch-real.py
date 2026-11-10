@@ -121,6 +121,8 @@ def main():
     for row in rows:
         if row["id"] in done:
             continue
+        if not row["image_url"]:                              # nothing to download: the owner's collection (import-owner-photos.py)
+            continue
         if (keys_of(row["landing_page_url"]) | keys_of(row["image_url"])) & gold:
             record(row, "left-out", "in the gold set (same source)")
             continue

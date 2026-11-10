@@ -25,7 +25,7 @@
     "size": "other",
     "profile": "chiclet",
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#0d1016",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Microsoft Arc keyboard (wireless), US ANSI, compact (about 80 keys with a function row on small keys, Home/End/PgUp/PgDn, one arrow cluster key), so ref null and size other. The case is a curved, trapezoid black glossy slab (the Microsoft mark under the keys); keys are flat chiclet caps in dark blue-grey with light legends standing on the flat deck: floating. Build null: not visible. The case is wider at the front than at the back and its edges are curved, so the quad is the extended edges; it is a straight top view on white.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Microsoft Arc keyboard (wireless), US ANSI, compact (about 80 keys with a function row on small keys, Home/End/PgUp/PgDn, one arrow cluster key), so ref null and size other. The case is a curved, trapezoid black glossy slab (the Microsoft mark under the keys); keys are flat chiclet caps in dark blue-grey with light legends standing on the flat deck: floating. Build null: not visible. The case is wider at the front than at the back and its edges are curved, so the quad is the extended edges; it is a straight top view on white. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

@@ -25,7 +25,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#a89a80",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Luxor ABC 802 in a museum photo on white (plate 41474), with a swivel monitor and a floppy-drive unit behind: the keyboard here is a separate flat slab in front, with a main block, an orange function block and a numeric block (about 80 keys). The quad is the slab top (back edge at the Luxor name, front edge at the lip). Legends are not readable, so language null. Ref null, size other, standard none. Grey-beige (taupe) slab, cream alpha caps, orange modifier and function caps; some residue of a sticker at the back left. Profile null; build null: not visible. Caps stand on the flat slab with no rim: floating. The slab is turned a little (its right end nearer the camera).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Luxor ABC 802 in a museum photo on white (plate 41474), with a swivel monitor and a floppy-drive unit behind: the keyboard here is a separate flat slab in front, with a main block, an orange function block and a numeric block (about 80 keys). The quad is the slab top (back edge at the Luxor name, front edge at the lip). Legends are not readable, so language null. Ref null, size other, standard none. Grey-beige (taupe) slab, cream alpha caps, orange modifier and function caps; some residue of a sticker at the back left. Profile null; build null: not visible. Caps stand on the flat slab with no rim: floating. The slab is turned a little (its right end nearer the camera). 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

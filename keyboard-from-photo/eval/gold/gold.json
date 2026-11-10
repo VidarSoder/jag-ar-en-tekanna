@@ -1243,8 +1243,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(31008008287).jpg",
    "license": "CC BY 2.0",
    "credit": "Patrick Breen",
-   "fixes": [],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending",
+   "fixes": [
+    "polygon:0.030,0.069,0.966,0.064,0.971,0.880,0.027,0.888"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable and holes removed. Corners and the keyboard/1 annotation: pending; 2026-11-10: mask fixed (the teacher lost the case's bottom-right corner under the arrow keys; outline drawn by eye: the straight case seen from above) and checked on a review sheet (Claude)",
    "title_sv": "TKL med vitt hölje och orange accenttangenter"
   },
   {
@@ -1330,25 +1332,6 @@
    ],
    "review": "2026-10-30: mask from the teacher (run on the MacBook Pro) checked on a review sheet (Claude); fixes: convex-hull. Corners and the answers: pending",
    "title_sv": "Happy Hacking Keyboard Professional 2 med blå tangenter, på ett mörkt skrivbord"
-  },
-  {
-   "id": "hhkb-lite2-mac-white",
-   "photo": "photos/hhkb-lite2-mac-white.jpg",
-   "background": "plain",
-   "view": "top",
-   "tags": [
-    "hhkb",
-    "pfu"
-   ],
-   "covers": "Happy Hacking Keyboard Lite 2 for Mac, white/light-grey case and keys, 66 keys (the HHKB block plus arrows), Mac modifier legends, top view",
-   "source": "https://www.flickr.com/photos/96652705@N00/4095316728",
-   "license": "CC BY-NC-SA 2.0",
-   "credit": "Andytn",
-   "fixes": [
-    "convex-hull"
-   ],
-   "review": "2026-10-30: mask from the teacher (run on the MacBook Pro) checked on a review sheet (Claude); fixes: convex-hull. Corners and the answers: pending",
-   "title_sv": "Happy Hacking Keyboard Lite 2 för Mac, vitt, ovanifrån"
   },
   {
    "id": "hhkb-pro2-wood-desk",
@@ -3522,9 +3505,9 @@
    "license": "CC BY-SA 4.0",
    "credit": "Raimond Spekking",
    "fixes": [
-    "keep-box:0.0,0.43,1.0,1.0"
+    "keep-box:0.0,0.37,1.0,1.0"
    ],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); USB cable above the case cut away (keep-box). Corners and the keyboard/1 annotation: pending"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); USB cable above the case cut away (keep-box). Corners and the keyboard/1 annotation: pending; 2026-11-10: mask fixed (the box that drops the cable cut off the case's back edge; lowered to above the case) and checked on a review sheet (Claude)"
   },
   {
    "id": "sun-type-7-arabic",
@@ -3632,26 +3615,6 @@
     "convex-hull"
    ],
    "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable remnant at the back edge removed by filling the convex case (convex-hull). Corners and the keyboard/1 annotation: pending"
-  },
-  {
-   "id": "amiga-2000-keyboard",
-   "photo": "photos/amiga-2000-keyboard.jpg",
-   "background": "busy",
-   "view": "angled",
-   "tags": [
-    "commodore",
-    "vintage",
-    "amiga"
-   ],
-   "covers": "Amiga 2000 keyboard, cream with grey keys, coiled cable, standing on a black table in front of a monitor",
-   "title_sv": "Amiga 2000-tangentbord, krämvitt, på ett svart bord",
-   "source": "https://commons.wikimedia.org/wiki/File:Amiga_2000_Keyboard_(480616946).jpg",
-   "license": "CC BY 2.0",
-   "credit": "Bill Bradford from Houston, TX, USA",
-   "fixes": [
-    "keep-box:0.0,0.215,1.0,0.64"
-   ],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the table below and the cable above cut away (keep-box). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "dec-vt100-keyboard-top",
@@ -3782,27 +3745,6 @@
    "review": "2026-10-30: mask checked against the photo on review sheets (Claude); cable bumps behind and beside the case cut away (keep-box, convex-hull). Corners and the keyboard/1 annotation: pending"
   },
   {
-   "id": "atari-st-book-open",
-   "photo": "photos/atari-st-book-open.jpg",
-   "background": "plain",
-   "view": "top",
-   "tags": [
-    "atari",
-    "vintage",
-    "german",
-    "laptop"
-   ],
-   "covers": "Atari ST Book open with a German layout (Ä Ö Ü), white keys on a black base with a trackball at the top right, on white",
-   "title_sv": "Atari ST Book, uppfälld, tyskt tangentbord, på vit bakgrund",
-   "source": "https://www.flickr.com/photos/92393283@N00/5393292497/",
-   "license": "CC BY-SA 2.0",
-   "credit": "Thomas Conté",
-   "fixes": [
-    "convex-hull"
-   ],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the notch at the left of the base filled (convex-hull). Corners and the keyboard/1 annotation: pending"
-  },
-  {
    "id": "sun-type-5-on-pc",
    "photo": "photos/sun-type-5-on-pc.jpg",
    "background": "busy",
@@ -3821,25 +3763,6 @@
     "convex-hull"
    ],
    "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the computers below and the cable cut away, the case filled (keep-box, convex-hull). Corners and the keyboard/1 annotation: pending"
-  },
-  {
-   "id": "ibm-model-m-space-saving-blue",
-   "photo": "photos/ibm-model-m-space-saving-blue.jpg",
-   "background": "plain",
-   "view": "top",
-   "tags": [
-    "ibm",
-    "vintage"
-   ],
-   "covers": "IBM Model M Space Saving (tenkeyless), light grey with a small round logo badge top left, on a blue-white background",
-   "title_sv": "IBM Model M Space Saving, grått, på blå-vit bakgrund",
-   "source": "https://www.flickr.com/photos/74762807@N00/8293517964/",
-   "license": "CC BY-NC-SA 2.0",
-   "credit": "Jeff Jackowski",
-   "fixes": [
-    "convex-hull"
-   ],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the keys the teacher left out filled in (convex-hull). Corners and the keyboard/1 annotation: pending"
   },
   {
    "id": "ibm-model-m-1391401-wood",
@@ -4142,6 +4065,150 @@
    "credit": "Hanlin Chen (iFixit)",
    "fixes": [],
    "review": "2026-10-31: mask checked against the photo on review sheets (Claude); teacher mask follows the case's outline; nothing to fix. Corners and the reading are in answers/<id>.json (read on grid sheets)."
+  },
+  {
+   "id": "ibm-1390572-5250-keyboard",
+   "photo": "photos/ibm-1390572-5250-keyboard.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [],
+   "covers": "IBM Model M 1390572, the 5250 terminal layout (122 keys, a block of 24 F-keys above): buckling spring",
+   "title_sv": "IBM Model M 1390572 (5250-terminal), knäckfjäder",
+   "source": "https://commons.wikimedia.org/wiki/File:IBM_1390572_keyboard_01.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "James R. Maynard III",
+   "fixes": [
+    "polygon:0.087,0.918,0.087,0.884,0.091,0.833,0.137,0.246,0.141,0.230,0.144,0.226,0.278,0.223,0.557,0.223,0.843,0.225,0.882,0.227,0.887,0.230,0.889,0.234,0.892,0.249,0.912,0.469,0.939,0.767,0.950,0.894,0.950,0.900,0.948,0.915,0.945,0.919,0.943,0.921,0.933,0.922,0.134,0.927,0.093,0.927,0.089,0.925"
+   ],
+   "review": "2026-11-10: added for the vocab's new names (jis, ja-JP, topre, buckling-spring) (Claude); mask, corners and answers below; 2026-11-10: mask fixed: the teacher's mask with its coiled cable cut off at the case's back edge (y 0.222), as a polygon (Claude)"
+  },
+  {
+   "id": "ibm-1394204-keyboard-carpet",
+   "photo": "photos/ibm-1394204-keyboard-carpet.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [],
+   "covers": "IBM Model M 1394204 on a carpet: buckling spring, a blank panel where the lock lights go",
+   "title_sv": "IBM Model M 1394204 på en matta, knäckfjäder",
+   "source": "https://commons.wikimedia.org/wiki/File:IBM_1394204_keyboard.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "James R. Maynard III",
+   "fixes": [],
+   "review": "2026-11-10: added for the vocab's new names (jis, ja-JP, topre, buckling-spring) (Claude); mask, corners and answers below"
+  },
+  {
+   "id": "ibm-model-m-71g4622",
+   "photo": "photos/ibm-model-m-71g4622.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [],
+   "covers": "IBM Model M 71G4622 on a wooden desk, its cable to the back: buckling spring, ISO",
+   "title_sv": "IBM Model M 71G4622 på ett skrivbord, knäckfjäder",
+   "source": "https://commons.wikimedia.org/wiki/File:IBM_Model_M_71G4622.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Xxmarijnw",
+   "fixes": [],
+   "review": "2026-11-10: added for the vocab's new names (jis, ja-JP, topre, buckling-spring) (Claude); mask, corners and answers below"
+  },
+  {
+   "id": "ibm-model-f-at-keyboard",
+   "photo": "photos/ibm-model-f-at-keyboard.jpg",
+   "background": "busy",
+   "view": "top",
+   "tags": [],
+   "covers": "IBM Model F AT (84 keys: F-keys in two columns at the left, the numpad with Esc): buckling spring",
+   "title_sv": "IBM Model F AT-tangentbord, knäckfjäder",
+   "source": "https://commons.wikimedia.org/wiki/File:AT_keyboard.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "Jleedev",
+   "fixes": [],
+   "review": "2026-11-10: added for the vocab's new names (jis, ja-JP, topre, buckling-spring) (Claude); mask, corners and answers below"
+  },
+  {
+   "id": "ibm-model-m-ps2-with-mouse",
+   "photo": "photos/ibm-model-m-ps2-with-mouse.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [],
+   "covers": "IBM Model M with its PS/2 mouse beside it, seen low from the front left: buckling spring",
+   "title_sv": "IBM Model M med PS/2-mus, knäckfjäder",
+   "source": "https://commons.wikimedia.org/wiki/File:IBM_Model_M_keyboard_%28PS-2%29_and_mouse.jpg",
+   "license": "CC BY 4.0",
+   "credit": "Källvik, Göran",
+   "fixes": [
+    "polygon:0.777,0.613,0.150,0.781,0.144,0.782,0.138,0.782,0.135,0.780,0.133,0.773,0.130,0.681,0.123,0.473,0.121,0.425,0.122,0.419,0.129,0.413,0.158,0.407,0.676,0.306,0.683,0.305,0.686,0.306,0.690,0.314,0.720,0.400,0.768,0.537,0.773,0.551,0.784,0.585,0.785,0.591,0.786,0.601,0.785,0.604,0.782,0.611"
+   ],
+   "review": "2026-11-10: added for the vocab's new names (jis, ja-JP, topre, buckling-spring) (Claude); mask, corners and answers below; 2026-11-10: mask fixed: the teacher's mask cut at the case's back edge (the coiled cable) and its right side (the mouse and its cable), as a polygon (Claude)"
+  },
+  {
+   "id": "hhkb-pro2-white-blank",
+   "photo": "photos/hhkb-pro2-white-blank.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "HHKB Professional 2 in white with blank caps on orange: Topre, no legends",
+   "title_sv": "HHKB Professional 2, vit med tomma tangenter, Topre",
+   "source": "https://commons.wikimedia.org/wiki/File:Happy_Hacking_Keyboard_Professional_2.jpg",
+   "license": "CC BY 3.0",
+   "credit": "Aon fi",
+   "fixes": [],
+   "review": "2026-11-10: added for the vocab's new names (jis, ja-JP, topre, buckling-spring) (Claude); mask, corners and answers below"
+  },
+  {
+   "id": "hhkb-pro-hybrid-type-s",
+   "photo": "photos/hhkb-pro-hybrid-type-s.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "HHKB Professional Hybrid Type-S in charcoal, close and straight from above: Topre, dark legends on dark caps",
+   "title_sv": "HHKB Professional Hybrid Type-S, Topre",
+   "source": "https://commons.wikimedia.org/wiki/File:HHKB_Pro_Hybrid_Type-S.jpg",
+   "license": "CC0",
+   "credit": "WikiLinuz",
+   "fixes": [],
+   "review": "2026-11-10: added for the vocab's new names (jis, ja-JP, topre, buckling-spring) (Claude); mask, corners and answers below"
+  },
+  {
+   "id": "realforce-91ubk-jis",
+   "photo": "photos/realforce-91ubk-jis.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "Topre Realforce 91UBK: a JIS tenkeyless with Topre switches, black with dark legends",
+   "title_sv": "Topre Realforce 91UBK, japansk TKL",
+   "source": "https://commons.wikimedia.org/wiki/File:Realforce91ubk.jpg",
+   "license": "Public domain",
+   "credit": "Tr-909",
+   "fixes": [],
+   "review": "2026-11-10: added for the vocab's new names (jis, ja-JP, topre, buckling-spring) (Claude); mask, corners and answers below"
+  },
+  {
+   "id": "elecom-tk-fbm119-jis",
+   "photo": "photos/elecom-tk-fbm119-jis.jpg",
+   "background": "plain",
+   "view": "angled",
+   "tags": [],
+   "covers": "Elecom TK-FBM119KBK, a compact JIS office board with kana legends, at an angle on a glossy desk",
+   "title_sv": "Elecom TK-FBM119KBK, japansk kompakt kontorstangentbord",
+   "source": "https://commons.wikimedia.org/wiki/File:Elecom_Wireless_Compact_Keyboard_TK-FBM119KBK.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "KKPCW",
+   "fixes": [],
+   "review": "2026-11-10: added for the vocab's new names (jis, ja-JP, topre, buckling-spring) (Claude); mask, corners and answers below"
+  },
+  {
+   "id": "toshiba-pasopia-7",
+   "photo": "photos/toshiba-pasopia-7.jpg",
+   "background": "plain",
+   "view": "top",
+   "tags": [],
+   "covers": "Toshiba Pasopia 7 (1983), a home computer with its keyboard in a red deck: kana legends, an odd vintage Japanese layout",
+   "title_sv": "Toshiba Pasopia 7, japansk hemdator",
+   "source": "https://commons.wikimedia.org/wiki/File:Pasopia7kbd.jpg",
+   "license": "CC0",
+   "credit": "Yagshi",
+   "fixes": [],
+   "review": "2026-11-10: added for the vocab's new names (jis, ja-JP, topre, buckling-spring) (Claude); mask, corners and answers below"
   }
  ],
  "wide": [
@@ -4219,9 +4286,10 @@
    "license": "Public domain",
    "credit": "Snuci",
    "fixes": [
+    "keep-box:0.0,0.052,1.0,1.0",
     "convex-hull"
    ],
-   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending",
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed; bites the teacher took out of the case's edge filled (convex-hull). Corners and the keyboard/1 annotation: pending; 2026-11-10: mask fixed (a strap behind the case pulled the hull up into the background; cut at the case's back edge first) and checked on a review sheet (Claude)",
    "title_sv": "Intel iPDS, svart terminaltangentbord"
   },
   {
@@ -4420,8 +4488,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Magic_Keyboard_for_iPad_Pro_-_1.jpg",
    "license": "CC BY-SA 4.0",
    "credit": "KKPCW",
-   "fixes": [],
-   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending",
+   "fixes": [
+    "keep-box:0.0,0.076,1.0,1.0"
+   ],
+   "review": "2026-10-29: mask checked against the photo on review sheets (Claude); cable removed. Corners and the keyboard/1 annotation: pending; 2026-11-10: mask fixed (the mask took in the iPad and its stand arm; cut at the deck's back edge) and checked on a review sheet (Claude)",
    "title_sv": "Magic Keyboard för iPad Pro"
   },
   {
@@ -4843,9 +4913,9 @@
    "license": "Public domain",
    "credit": "Chyros",
    "fixes": [
-    "convex-hull"
+    "polygon:0.036,0.200,0.956,0.188,0.994,0.769,0.936,0.775,0.936,0.888,0.068,0.888,0.068,0.775,0.007,0.771"
    ],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the board's ragged back edge filled (convex-hull). Corners and the keyboard/1 annotation: pending"
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the board's ragged back edge filled (convex-hull). Corners and the keyboard/1 annotation: pending; 2026-11-10: mask fixed (the hull took in wires and table; outline drawn by eye: the black panel and the circuit board in front of it, without the connectors and wires behind) and checked on a review sheet (Claude)"
   },
   {
    "id": "thinkpad-x220-norwegian-open",
@@ -4898,25 +4968,6 @@
    "source": "https://commons.wikimedia.org/wiki/File:ASUS_Chromebook_C201_(PICT6638k).jpg",
    "license": "CC BY-SA 4.0",
    "credit": "Per A.J. Andersson",
-   "fixes": [],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); laptop mask covers the whole open laptop. Corners and the keyboard/1 annotation: pending"
-  },
-  {
-   "id": "toshiba-t2100-museum",
-   "photo": "photos/toshiba-t2100-museum.jpg",
-   "background": "plain",
-   "view": "angled",
-   "tags": [
-    "toshiba",
-    "laptop",
-    "vintage",
-    "nordic"
-   ],
-   "covers": "Toshiba T2100 portable computer (1980s) with plasma screen and Swedish key legends, dark grey case with grey keys, museum photo on white with an inventory tag",
-   "title_sv": "Toshiba T2100, bärbar dator från 1980-talet, svenska tangenttecken",
-   "source": "https://commons.wikimedia.org/wiki/File:Toshiba_T2100_laptop_(1).jpg",
-   "license": "CC BY-SA 4.0",
-   "credit": "Höijerts, Åke",
    "fixes": [],
    "review": "2026-10-30: mask checked against the photo on review sheets (Claude); laptop mask covers the whole open laptop. Corners and the keyboard/1 annotation: pending"
   },
@@ -5006,28 +5057,6 @@
    ],
    "review": "2026-10-30: mask checked against the photo on review sheets (Claude). 2026-10-31: the earlier keep-box (0.115,0.58,0.81,0.86) cut the case across the bottom row and reached over the mouse mat at the right; the teacher runs the dark case into the wrist rest and the desk, so the case's outline was drawn by eye on a brightened 1 percent grid (polygon): back edge at y 0.587, front edge where the case meets the wrist rest at y 0.886, right edge at x 0.748 (the wrist rest starts at y 0.889 and reaches x 0.752). Corners and the reading are in answers/<id>.json.",
    "title_sv": "SteelSeries Apex 7 TKL med färgat ljus på skrivbord"
-  },
-  {
-   "id": "roccat-ryos-mk-pro-box",
-   "photo": "photos/roccat-ryos-mk-pro-box.jpg",
-   "background": "busy",
-   "view": "top",
-   "tags": [
-    "gaming",
-    "roccat",
-    "ryos-mk-pro",
-    "in-box",
-    "dark"
-   ],
-   "covers": "Roccat Ryos MK Pro lying in its open box under a protective film, dark photo, big front rest with three buttons",
-   "source": "https://www.flickr.com/photos/davispuh/11947234505/",
-   "license": "CC BY 2.0",
-   "credit": "Dāvis Mosāns",
-   "fixes": [
-    "keep-box:0.0,0.30,1.0,0.715"
-   ],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the box front and tabs below the front rest boxed out (keep-box). Corners and the keyboard/1 annotation: pending",
-   "title_sv": "Roccat Ryos MK Pro i sin öppna kartong"
   },
   {
    "id": "glorious-gmmk-parts",
@@ -5423,8 +5452,10 @@
    "source": "https://commons.wikimedia.org/wiki/File:Metric_ABC_80_Trondheim.jpg",
    "license": "CC BY-SA 3.0",
    "credit": "User:Arj",
-   "fixes": [],
-   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending"
+   "fixes": [
+    "polygon:0.230,0.188,0.814,0.190,0.829,0.262,0.850,0.286,0.871,0.424,0.893,0.633,0.913,0.786,0.916,0.843,0.904,0.867,0.870,0.881,0.071,0.890,0.039,0.862,0.043,0.729,0.061,0.538,0.086,0.367,0.107,0.295,0.125,0.280,0.215,0.285,0.220,0.205"
+   ],
+   "review": "2026-10-30: mask checked against the photo on review sheets (Claude); the whole object's silhouette kept (laptop, computer or terminal with its screen). Corners and the keyboard/1 annotation: pending; 2026-11-10: mask fixed (the teacher took in the cables piled behind; outline drawn by eye on a 2.5 % grid) and checked on a review sheet (Claude)"
   },
   {
    "id": "luxor-abc-800-museum",
@@ -5831,6 +5862,30 @@
     "polygon:0.209,0.664,0.252,0.670,0.302,0.665,0.52,0.634,0.58,0.625,0.651,0.617,0.690,0.610,0.700,0.596,0.708,0.592,0.765,0.610,0.826,0.638,0.866,0.670,0.903,0.703,0.943,0.748,0.962,0.788,0.968,0.823,0.934,0.853,0.857,0.879,0.734,0.902,0.611,0.915,0.52,0.934,0.428,0.947,0.335,0.944,0.258,0.921,0.222,0.892,0.191,0.853,0.169,0.807,0.163,0.768,0.166,0.732,0.182,0.693"
    ],
    "review": "2026-10-31: mask checked against the photo on review sheets (Claude). 2026-10-31: the mask is now the base only, as for the other laptops scored against their base: cut along the lower edge of the hinge slot (from (0.252,0.670) to (0.651,0.617), read on a 1 percent grid), leaving out the lid, the screen and the lid's two blue hinge barrels; the base's rounded shell is kept with its blue rim down to the table, and the raised back-right corner of the base behind the right hinge (to (0.708,0.592)). Drawn by eye (polygon), since no fix cuts along a slanted line. Corners and the reading are in answers/<id>.json (the base's top face)."
+  },
+  {
+   "id": "logitech-k855-jis-store",
+   "photo": "photos/logitech-k855-jis-store.jpg",
+   "background": "busy",
+   "view": "angled",
+   "tags": [],
+   "covers": "Logitech Signature K855 on a shop display among price tags, a 見本 (sample) sticker on the space bar: JIS, kana legends",
+   "title_sv": "Logitech Signature K855 i en butik, japansk layout",
+   "source": "https://commons.wikimedia.org/wiki/File:Logitech_SIGNATURE_K855BG.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Kyu3a",
+   "fixes": [
+    "polygon:0.022,0.635,0.027,0.576,0.125,0.312,0.147,0.254,0.150,0.249,0.162,0.250,0.748,0.342,0.868,0.362,0.880,0.365,0.890,0.369,0.901,0.384,0.906,0.403,0.930,0.698,0.942,0.844,0.943,0.874,0.939,0.888,0.934,0.894,0.921,0.900,0.910,0.900,0.857,0.887,0.058,0.669,0.039,0.662,0.027,0.651,0.022,0.643"
+   ],
+   "review": "2026-11-10: added for the vocab's new names (jis, ja-JP, topre, buckling-spring) (Claude); mask, corners and answers below; 2026-11-10: mask fixed: the teacher's mask cut along the board's back (the tablet stand behind it), as a polygon; the strip where the stand meets the F-row caps is an ignore box (Claude)",
+   "ignore": [
+    [
+     0.12,
+     0.21,
+     0.62,
+     0.31
+    ]
+   ]
   }
  ],
  "removed": {
@@ -5870,7 +5925,15 @@
   "thinkpad-t430-frontal": "2026-10-30: the teacher's outline includes the bench's reflection and shadow at the base, so the silhouette is not clean",
   "c64-breadbin-beige-cohen": "2026-10-30: the dark function keys at the right are lost by the teacher and the case runs into the frame's right edge, so no clean outline can be told",
   "c64-museum-glass": "2026-10-30: dusty glass in front of the case hides its right end, which runs into the frame, so no clean outline can be told",
-  "ducky-one-3-white-rgb": "2026-10-31: the iFixit guide image (800x600, grey studio sweep with the backlight in a rainbow, file passed through an online compressor) looks like a shop or press photo, not the author's own, so it is not used"
+  "ducky-one-3-white-rgb": "2026-10-31: the iFixit guide image (800x600, grey studio sweep with the backlight in a rainbow, file passed through an online compressor) looks like a shop or press photo, not the author's own, so it is not used",
+  "toshiba-t2100-museum": "2026-11-10 audit: the keys' standard cannot be read at this size and was a guess; the mask (whole laptop, lid open) and the corners cannot be checked against each other",
+  "amiga-2000-keyboard": "2026-11-10 audit: the case's left end runs off the frame, so the outline cannot be checked",
+  "ibm-model-m-space-saving-blue": "2026-11-10 audit: the case's left edge runs off the frame, so the outline cannot be checked",
+  "hhkb-lite2-mac-white": "2026-11-10 audit: the front-right of the case runs off the frame, and the mask took in the cable behind it",
+  "roccat-ryos-mk-pro-box": "2026-11-10 audit: the board lies in its box tray, whose sides hide the case's ends; a gold corner was outside the photo",
+  "atari-st-book-open": "2026-11-10 audit: the deck runs off the top of the frame, so the outline and the back corners cannot be checked",
+  "lg-gram-13z990-jis": "2026-11-10: the photo shows a readable software product key on a sticker; not copied into gold (another JIS laptop photo would do)",
+  "unicomp-classic-101": "2026-11-10: the case runs off the top of the photo (cut off)"
  },
  "private": [
   {

@@ -25,7 +25,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#b8b3a6",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Commodore 64 (the museum card reads 1982) in a lit museum case with a blue back wall, seen from the front and above: a beige case with dark brown-grey keys and cream legends, a rainbow badge and a POWER light at the back. The quad is the top face of the case: its front edge is where the top meets the deep rounded front slope (about 0.5 of the height); the slope below it, to 0.65, is excluded, as is the information card. 66 keys with US legends (the dollar sign is the C64 layout): catalog:commodore-64, standard none. The blue case light tints the beige a little. Profile null: the C64 caps have no vocab name; build null: not visible. Caps stand on a flat top with no raised rim: floating. Glass reflections are not part of the board.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Commodore 64 (the museum card reads 1982) in a lit museum case with a blue back wall, seen from the front and above: a beige case with dark brown-grey keys and cream legends, a rainbow badge and a POWER light at the back. The quad is the top face of the case: its front edge is where the top meets the deep rounded front slope (about 0.5 of the height); the slope below it, to 0.65, is excluded, as is the information card. 66 keys with US legends (the dollar sign is the C64 layout): catalog:commodore-64, standard none. The blue case light tints the beige a little. Profile null: the C64 caps have no vocab name; build null: not visible. Caps stand on a flat top with no raised rim: floating. Glass reflections are not part of the board. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

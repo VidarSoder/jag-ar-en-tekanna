@@ -2,26 +2,26 @@
   "id": "toshiba-dynabook-j-3100ss-laptop-computer-note",
   "corners": [
     [
-      0.255,
-      0.625
+      0.218,
+      0.515
     ],
     [
-      0.84,
-      0.625
+      0.79,
+      0.515
     ],
     [
-      0.877,
+      0.868,
       0.925
     ],
     [
-      0.178,
+      0.148,
       0.925
     ]
   ],
   "reading": {
     "ref": null,
-    "language": null,
-    "standard": "none",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "other",
     "profile": null,
     "build": null,
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Toshiba Dynabook J-3100SS (1980s laptop) open on a white table, seen from the front: dark brown-grey case with TOSHIBA and DynaBook badges, a status-light strip and a row of blank soft-key labels above the function keys; Japanese JIS legends (kana and kanji, the Kanji and Kana keys): language null, standard none, ref null, size other. Quad is the base deck only (from the blank soft-key strip to the front edge); the screen half above is excluded though the gold mask covers the whole machine. Warm orange light: the caps (light grey in life) look beige-brown here and are corrected towards light grey. Legends are dark. Profile and build null: not visible. Keys in a recessed deck: framed.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Toshiba Dynabook J-3100SS (1980s laptop) open on a white table, seen from the front: dark brown-grey case with TOSHIBA and DynaBook badges, a status-light strip and a row of blank soft-key labels above the function keys; Japanese JIS legends (kana and kanji, the Kanji and Kana keys): language null, standard none, ref null, size other. Quad is the base deck only (from the blank soft-key strip to the front edge); the screen half above is excluded though the gold mask covers the whole machine. Warm orange light: the caps (light grey in life) look beige-brown here and are corrected towards light grey. Legends are dark. Profile and build null: not visible. Keys in a recessed deck: framed. 2026-11-10 audit: corners redrawn (the quad cut through the left keys; redrawn on the base's whole top face, hinge to front edge, as the other laptops). 2026-11-10 vocab: standard none -> jis (a JIS arrangement (half/full-width key, Henkan, Muhenkan, Kana, the tall Enter, ¥): the vocab names jis now); language null -> ja-JP (Japanese legends (kana, or JIS's Latin ones with ¥): the vocab names ja-JP now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: corners redrawn by eye on a 5 % grid (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), language, standard (Claude)"
 }

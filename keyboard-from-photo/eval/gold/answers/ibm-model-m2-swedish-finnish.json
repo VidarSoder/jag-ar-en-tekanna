@@ -24,7 +24,7 @@
     "standard": "iso",
     "size": "100",
     "profile": null,
-    "build": "rubber-dome-membrane",
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "IBM Model M2 for Sweden and Finland, ISO with Swedish legends (A-ring, A-umlaut, O-umlaut, section sign, currency sign on 4), 105 keys, lock-light panel and IBM badge at the top right: qmk:fullsize_iso. Light grey case, light caps, darker grey modifier caps; dark legends. The photo is dim with a green-grey cast, so colours are corrected towards a warm light grey. Keys sit in deep openings: framed. Profile null: the Model M caps have IBMs own dished shape, no name in the vocab. Rubber-dome membrane is the nearest the builder has to buckling springs on a membrane (identified from the product, not seen). Straight top view on wood. Corrected 2026-11-10: no Windows keys (Ctrl, a gap, Alt each side of the space bar), so qmk:fullsize_iso_wkl (it was qmk:fullsize_iso; gold's rule had no winkeyless forms when this was read).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: ref checked again on a zoomed bottom row, corrected to the winkeyless form (Claude)"
+  "notes": "IBM Model M2 for Sweden and Finland, ISO with Swedish legends (A-ring, A-umlaut, O-umlaut, section sign, currency sign on 4), 105 keys, lock-light panel and IBM badge at the top right: qmk:fullsize_iso. Light grey case, light caps, darker grey modifier caps; dark legends. The photo is dim with a green-grey cast, so colours are corrected towards a warm light grey. Keys sit in deep openings: framed. Profile null: the Model M caps have IBMs own dished shape, no name in the vocab. Rubber-dome membrane is the nearest the builder has to buckling springs on a membrane (identified from the product, not seen). Straight top view on wood. Corrected 2026-11-10: no Windows keys (Ctrl, a gap, Alt each side of the space bar), so qmk:fullsize_iso_wkl (it was qmk:fullsize_iso; gold's rule had no winkeyless forms when this was read). 2026-11-10 audit: build rubber-dome-membrane -> null (buckling spring is none of the vocab's builds, so null (the gold rule)). 2026-11-10 vocab: build null -> buckling-spring (IBM Model F/M or Unicomp buckling springs (from the product): the vocab names buckling-spring now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: ref checked again on a zoomed bottom row, corrected to the winkeyless form (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, build corrected (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build (Claude)"
 }

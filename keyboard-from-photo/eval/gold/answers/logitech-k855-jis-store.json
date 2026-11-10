@@ -1,0 +1,40 @@
+{
+  "id": "logitech-k855-jis-store",
+  "corners": [
+    [
+      0.14,
+      0.262
+    ],
+    [
+      0.905,
+      0.36
+    ],
+    [
+      0.94,
+      0.88
+    ],
+    [
+      0.025,
+      0.64
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:tkl_jis",
+    "language": "ja-JP",
+    "standard": "jis",
+    "size": "tkl",
+    "profile": null,
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+      "case": "#93a9c9",
+      "alphaCap": "#8fa3bb",
+      "alphaLegend": "#f0f0f0",
+      "modifierCap": "#4a5f7a",
+      "accentCap": "#e0601c"
+    }
+  },
+  "notes": "Logitech Signature K855 (Japanese model) on a shop display: kana beside the letters, 半角/全角 on the top-left key, 英数 on Caps Lock, 無変換/英数, 変換/かな, カタカナ/ひらがな/ローマ字, ¥, a tall Enter, the F-row on the number row's back, a nav block and arrows: a JIS tenkeyless, qmk:tkl_jis key for key with Fn where the menu key goes. A 見本 (sample) sticker on the space bar. Cherry-MX-style switches on a plate (floating keys over the light blue aluminium top): mx-plate-pcb, floating. Profile null: Logitech's rounded caps have no name in the vocab. Light blue-grey alphas, dark blue modifiers, orange Esc, Enter and space bar (accent). A tablet stand behind it touches the F-row in the photo: that strip is an ignore box.",
+  "review": "2026-11-10: read and checked by eye on zoomed crops; colours sampled from the photo and set toward the plastic's own colour by eye (Claude); corners drawn by eye on a 5 % grid (the top face; at an angle, the front corners on the front side's top edge) and checked on an overlay (Claude)"
+}

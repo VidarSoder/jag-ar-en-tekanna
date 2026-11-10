@@ -2,26 +2,26 @@
   "id": "kye-systems-genius-kb-06xe-0534",
   "corners": [
     [
-      0.085,
-      0.395
+      0.0798,
+      0.3734
     ],
     [
-      0.935,
-      0.398
+      0.9245,
+      0.3752
     ],
     [
-      0.972,
-      0.905
+      0.9917,
+      0.9172
     ],
     [
-      0.03,
-      0.903
+      0.007,
+      0.9104
     ]
   ],
   "reading": {
     "ref": null,
     "language": null,
-    "standard": "iso",
+    "standard": "ansi",
     "size": "100",
     "profile": "oem",
     "build": "rubber-dome-membrane",
@@ -35,6 +35,6 @@
       "accentCap": "#7a72a0"
     }
   },
-  "notes": "KYE Systems Genius KB-06XE, cream full-size board with Latin legends in black and a second set of Cyrillic (Ukrainian) legends in red plus editing shortcuts printed under some keys (Undo, Cut, Copy, Paste, Bold). Language null (Ukrainian is not one of the six). Full size with numpad; the key at the right of the Q row and the Enter key shapes look ISO but there is no extra key beside the left shift, so the standard iso is a judgement, not firm. ref null (a non-standard cap set). Aged cream plastic, caps and case nearly the same colour, with a purple-grey moon key (an accent). The red print is the second (Cyrillic) legend, not a cap colour; the only odd-coloured cap is the purple-grey moon key, which is the accent. Rubber-dome membrane and oem profile are cues (not seen). Keys sit in a raised rim: framed. Seen slightly from the front: the front edge is wider than the back. The loosely looped USB cable above is not part of the board. Photo on black.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "KYE Systems Genius KB-06XE, cream full-size board with Latin legends in black and a second set of Cyrillic (Ukrainian) legends in red plus editing shortcuts printed under some keys (Undo, Cut, Copy, Paste, Bold). Language null (Ukrainian is not one of the six). Full size with numpad; the key at the right of the Q row and the Enter key shapes look ISO but there is no extra key beside the left shift, so the standard iso is a judgement, not firm. ref null (a non-standard cap set). Aged cream plastic, caps and case nearly the same colour, with a purple-grey moon key (an accent). The red print is the second (Cyrillic) legend, not a cap colour; the only odd-coloured cap is the purple-grey moon key, which is the accent. Rubber-dome membrane and oem profile are cues (not seen). Keys sit in a raised rim: framed. Seen slightly from the front: the front edge is wider than the back. The loosely looped USB cable above is not part of the board. Photo on black. 2026-11-10 audit: standard iso -> ansi (a big one-row Enter and a long left shift: ANSI). 2026-11-10 audit: corners redrawn (the back edge cut through the F-row; redrawn on the case outline with the fixed mask).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, standard corrected (Claude); 2026-11-10: corners redrawn by eye on a 5 % grid (Claude)"
 }

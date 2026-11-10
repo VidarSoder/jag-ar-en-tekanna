@@ -29,7 +29,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildAll, FAMILY_FILES, FONT_FILES, ICON_FILES, makeKit } from "../app/src/building/build-keyboard.js";
+import { buildAll, FAMILY_FILES, FONT_FILES, ICON_FILES, JAPANESE_FILE, makeKit } from "../app/src/building/build-keyboard.js";
 import { expand, keyColours, keyGrid, toRef } from "../app/src/building/from-description.js";
 import { INTERNALS } from "../app/src/building/glb.js";
 import { mergeSetting } from "../app/src/building/merge-setting.js";
@@ -48,7 +48,7 @@ const FONTS = join(PART, "app", "src", "building", "data", "fonts");
 const kit = await makeKit({
   profiles: json(join(PART, "description", "keycap-profiles.json")), mechanisms: json(join(PART, "description", "mechanisms.json")),
   layouts: { ...json(join(LAYOUTS, "layouts.json")).layouts, ...Object.fromEntries(catalog) }, legends: json(join(LAYOUTS, "legends.json")), products: json(join(LAYOUTS, "products.json")),
-  fonts: FONT_FILES.map((f) => bytes(join(FONTS, f))),
+  fonts: FONT_FILES.map((f) => bytes(join(FONTS, f))), japanese: bytes(join(FONTS, JAPANESE_FILE)),
   extra: { families: Object.fromEntries(Object.entries(FAMILY_FILES).map(([k, f]) => [k, bytes(join(FONTS, f))])),
     icons: Object.fromEntries(Object.entries(ICON_FILES).map(([k, f]) => [k, bytes(join(FONTS, f))])), names: json(join(FONTS, "icons.json")) },
   setting: new Uint8Array(readFileSync(join(PART, "app", "scene", "setting.glb"))),

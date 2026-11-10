@@ -19,7 +19,7 @@
     ]
   ],
   "reading": {
-    "ref": "qmk:ortho_4x12",
+    "ref": "qmk:planck_mit",
     "language": "en-US",
     "standard": "none",
     "size": "40",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "ZSA Planck EZ: ortholinear 4x12 with a 2u space in the middle of the bottom row, 47 keys; qmk:ortho_4x12. QWERTY English legends with ZSA's own symbols (en-US), no ANSI/ISO shapes, so standard none, size 40. Profile is null: uniform-row dished caps whose shape cannot be told (DSA vs XDA) from straight above. Build mx-plate-pcb is inferred from the product (hot-swap MX-compatible switches), not visible; the caps stand proud of a plate in a thin black frame, so floating. All caps are one near-black colour with white legends (the photo lifts the black to dark blue-grey). Corners read on zoomed crops: the case is black with rounded corners on a cyan cloth; where the straight edges meet.",
+  "notes": "ZSA Planck EZ: ortholinear 4x12 with a 2u space in the middle of the bottom row, 47 keys; qmk:planck_mit (2026-11-10: the vocab gained QMK's planck_mit, the 4x12 grid with a 2u space; ortho_4x12 before). QWERTY English legends with ZSA's own symbols (en-US), no ANSI/ISO shapes, so standard none, size 40. Profile is null: uniform-row dished caps whose shape cannot be told (DSA vs XDA) from straight above. Build mx-plate-pcb is inferred from the product (hot-swap MX-compatible switches), not visible; the caps stand proud of a plate in a thin black frame, so floating. All caps are one near-black colour with white legends (the photo lifts the black to dark blue-grey). Corners read on zoomed crops: the case is black with rounded corners on a cyan cloth; where the straight edges meet.",
   "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
 }

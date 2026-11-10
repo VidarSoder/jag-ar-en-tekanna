@@ -24,7 +24,7 @@
     "standard": "none",
     "size": "other",
     "profile": "oem",
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "IBM Model F 122-key keyboard for the 3179 display station: a raised back panel carrying PF1-PF24 in two rows (the back panel is narrower at the left), a left function block, a main block with US legends and two right blocks, IBM badge. Not a vocab layout: ref null, size other, standard none. Beige case, light alphas, grey modifiers, dark legends. Profile oem is a look; build null: not visible (a buckling-spring board has no build in the vocab). Keys in recessed groups: framed. Seen straight from above on a blue cloth, the long cable is not part of the board; the right end of the case runs close to the frame edge.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "IBM Model F 122-key keyboard for the 3179 display station: a raised back panel carrying PF1-PF24 in two rows (the back panel is narrower at the left), a left function block, a main block with US legends and two right blocks, IBM badge. Not a vocab layout: ref null, size other, standard none. Beige case, light alphas, grey modifiers, dark legends. Profile oem is a look; build null: not visible (a buckling-spring board has no build in the vocab). Keys in recessed groups: framed. Seen straight from above on a blue cloth, the long cable is not part of the board; the right end of the case runs close to the frame edge. 2026-11-10 vocab: build null -> buckling-spring (IBM Model F/M or Unicomp buckling springs (from the product): the vocab names buckling-spring now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build (Claude)"
 }

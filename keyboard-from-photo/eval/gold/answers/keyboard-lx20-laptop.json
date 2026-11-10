@@ -22,7 +22,7 @@
     "ref": null,
     "language": "en-US",
     "standard": "ansi",
-    "size": "other",
+    "size": "75",
     "profile": "oem",
     "build": null,
     "exposure": "floating",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Bare keyboard of an LX20 laptop on a workbench, with a flat flex cable at the top left and the base case cut away below it: US ANSI legends, 84 keys (F1-F10, Prt Sc, Num Lock, Scroll Lock, Sys Req, Home, PgUp, PgDn, End and four arrows, no numpad): ref null, size other. Cream alphas and tan modifier and function keys on a black board with no case round them: floating. Quad is the key area on its board (the base case below is excluded). Profile oem is a look; build null: not visible (a flat membrane or switch sheet below). Photo on a dirty workbench, the yellow-white caps are aged, the plastic is a little lighter and less yellow than it looks.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Bare keyboard of an LX20 laptop on a workbench, with a flat flex cable at the top left and the base case cut away below it: US ANSI legends, 84 keys (F1-F10, Prt Sc, Num Lock, Scroll Lock, Sys Req, Home, PgUp, PgDn, End and four arrows, no numpad): ref null, size other. Cream alphas and tan modifier and function keys on a black board with no case round them: floating. Quad is the key area on its board (the base case below is excluded). Profile oem is a look; build null: not visible (a flat membrane or switch sheet below). Photo on a dirty workbench, the yellow-white caps are aged, the plastic is a little lighter and less yellow than it looks. 2026-11-10 audit: size other -> 75 (function row on top and the nav keys in a column at the right: a 75 % layout).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, size corrected (Claude)"
 }

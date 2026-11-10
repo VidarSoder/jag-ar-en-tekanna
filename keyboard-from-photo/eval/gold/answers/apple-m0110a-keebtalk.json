@@ -1,14 +1,26 @@
 {
   "id": "apple-m0110a-keebtalk",
   "corners": [
-    [0.0354, 0.2028],
-    [0.9661, 0.2028],
-    [0.963, 0.7481],
-    [0.0375, 0.75]
+    [
+      0.0354,
+      0.2028
+    ],
+    [
+      0.9661,
+      0.2028
+    ],
+    [
+      0.963,
+      0.7481
+    ],
+    [
+      0.0375,
+      0.75
+    ]
   ],
   "reading": {
     "ref": null,
-    "language": null,
+    "language": "ja-JP",
     "standard": "none",
     "size": "other",
     "profile": "oem",
@@ -23,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Apple Macintosh Plus keyboard M0110A, the Japanese-market version (M0110A J): katakana printed at the lower right of every letter, number and punctuation key beside the US Latin legends (Q タ, A チ, 1 ヌ, 0 ワ ヲ, - ホ), a カナ key in the Caps Lock place and a ¥ | key left of the arrows. Language null: Japanese is not one of the six (the legends would be ja-JP). 78 keys: a 60-key main block (1.5 u Backspace; the Return an inverted L, 1 u above and 1.75 u below; 2.25 u left Shift, 1.25 u right Shift with the up arrow beside it; Option 1.5, the command key 2, a 7 u space, then ¥ and three arrows) and an 18-key keypad (Clear = / *, 7 8 9 -, 4 5 6 +, 1 2 3 and a 2 u tall Enter, a 2 u 0 and the point). No F row, so ref null, size other, standard none (an Apple layout of its own, neither ANSI nor ISO nor JIS). Seen from above and a little in front: the corners are the case's top face; its front edge is where the darker, textured front face starts (about 6 % of the photo's height above the outline's bottom). Alps switches in the real board; mx-plate-pcb is the builder fallback for Alps, not seen. Profile oem is the nearest name (Apple's own sculpted caps, look only). Keys in a recessed well of the case: framed. The photo has a strong warm cast: colours corrected towards a yellowed beige case and warm-grey caps; the space bar is yellowed much more than the other caps (not in the colours).",
-  "review": "2026-11-02: read and checked by eye on zoomed crops (claude)"
+  "notes": "Apple Macintosh Plus keyboard M0110A, the Japanese-market version (M0110A J): katakana printed at the lower right of every letter, number and punctuation key beside the US Latin legends (Q タ, A チ, 1 ヌ, 0 ワ ヲ, - ホ), a カナ key in the Caps Lock place and a ¥ | key left of the arrows. Language null: Japanese is not one of the six (the legends would be ja-JP). 78 keys: a 60-key main block (1.5 u Backspace; the Return an inverted L, 1 u above and 1.75 u below; 2.25 u left Shift, 1.25 u right Shift with the up arrow beside it; Option 1.5, the command key 2, a 7 u space, then ¥ and three arrows) and an 18-key keypad (Clear = / *, 7 8 9 -, 4 5 6 +, 1 2 3 and a 2 u tall Enter, a 2 u 0 and the point). No F row, so ref null, size other, standard none (an Apple layout of its own, neither ANSI nor ISO nor JIS). Seen from above and a little in front: the corners are the case's top face; its front edge is where the darker, textured front face starts (about 6 % of the photo's height above the outline's bottom). Alps switches in the real board; mx-plate-pcb is the builder fallback for Alps, not seen. Profile oem is the nearest name (Apple's own sculpted caps, look only). Keys in a recessed well of the case: framed. The photo has a strong warm cast: colours corrected towards a yellowed beige case and warm-grey caps; the space bar is yellowed much more than the other caps (not in the colours). 2026-11-10 vocab: language null -> ja-JP (Japanese legends (kana, or JIS's Latin ones with ¥): the vocab names ja-JP now).",
+  "review": "2026-11-02: read and checked by eye on zoomed crops (claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), language (Claude)"
 }

@@ -25,7 +25,7 @@
     "size": "100",
     "profile": "oem",
     "build": "mx-plate-pcb",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#1f2022",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Roccat Ryos MK Pro under its protective film on a parquet floor, seen from the front-left at an angle: full-size ANSI-like board (wide shift and Enter) with M1-M5 macro keys at the left, a media cluster at the right and a large integrated wrist rest in front with three buttons (T1-T3). Language null: the film glints and the legends cannot be read. Quad covers the case top including the integrated rest (part of the case here); the clear film and the sloping outline make the front corners approximate (about 0.03). Black case and caps. Caps stand proud of a flat plate with only a thin lip: floating. Cherry MX-type switches are the product (not seen); oem profile is a look. The cable and the leaflet are not part of the board.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Roccat Ryos MK Pro under its protective film on a parquet floor, seen from the front-left at an angle: full-size ANSI-like board (wide shift and Enter) with M1-M5 macro keys at the left, a media cluster at the right and a large integrated wrist rest in front with three buttons (T1-T3). Language null: the film glints and the legends cannot be read. Quad covers the case top including the integrated rest (part of the case here); the clear film and the sloping outline make the front corners approximate (about 0.03). Black case and caps. Caps stand proud of a flat plate with only a thin lip: floating. Cherry MX-type switches are the product (not seen); oem profile is a look. The cable and the leaflet are not part of the board. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

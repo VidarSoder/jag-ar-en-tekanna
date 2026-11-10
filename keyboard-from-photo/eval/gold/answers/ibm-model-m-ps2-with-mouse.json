@@ -1,0 +1,40 @@
+{
+  "id": "ibm-model-m-ps2-with-mouse",
+  "corners": [
+    [
+      0.121,
+      0.414
+    ],
+    [
+      0.686,
+      0.305
+    ],
+    [
+      0.785,
+      0.594
+    ],
+    [
+      0.133,
+      0.765
+    ]
+  ],
+  "reading": {
+    "ref": "qmk:fullsize_iso_wkl",
+    "language": "sv-SE",
+    "standard": "iso",
+    "size": "100",
+    "profile": null,
+    "build": "buckling-spring",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#d5cebe",
+      "alphaCap": "#dbd5c2",
+      "alphaLegend": "#2b2b2b",
+      "modifierCap": "#a9a597",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Model M (PS/2) with Swedish ISO legends (½ § left of 1, £ on 3, ¤ on 4, Å Ö Ä, tall Enter, Alt Gr), 102 keys and no Windows keys: qmk:fullsize_iso_wkl. Its PS/2 mouse and coiled cable lie beside it (left out of the mask). Buckling springs (IBM Model M, from the product). Profile null (IBM's own caps). Framed. Cream case and alphas, grey modifiers. Seen low from the front left on a grey studio backdrop (a museum photo).",
+  "review": "2026-11-10: read and checked by eye on zoomed crops; colours sampled from the photo and set toward the plastic's own colour by eye (Claude); corners drawn by eye on a 5 % grid (the top face; at an angle, the front corners on the front side's top edge) and checked on an overlay (Claude)"
+}

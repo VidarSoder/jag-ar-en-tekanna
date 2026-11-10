@@ -24,7 +24,7 @@
     "standard": "iso",
     "size": "100",
     "profile": null,
-    "build": "rubber-dome-membrane",
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "IBM Model M 1391403, German ISO (Ae Oe Ue, ss, Strg, Entf, Bild), 105 keys with the lock-light panel top right: qmk:fullsize_iso. Profile null: the Model M caps are IBMs own cylindrical-dished shape, which the vocab has no name for. Build is the nearest the builder has to buckling springs over a membrane (rubber-dome-membrane, as in the Model M UK reference), identified from the product, not seen. Keys sit in deep openings of the deck: framed. Alphas cream-white, modifiers a darker beige; the case is nearly the same cream. Straight top view, studio white, slight drop shadow. Corrected 2026-11-10: no Windows keys (Ctrl, a gap, Alt each side of the space bar), so qmk:fullsize_iso_wkl (it was qmk:fullsize_iso; gold's rule had no winkeyless forms when this was read).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: ref checked again on a zoomed bottom row, corrected to the winkeyless form (Claude)"
+  "notes": "IBM Model M 1391403, German ISO (Ae Oe Ue, ss, Strg, Entf, Bild), 105 keys with the lock-light panel top right: qmk:fullsize_iso. Profile null: the Model M caps are IBMs own cylindrical-dished shape, which the vocab has no name for. Build is the nearest the builder has to buckling springs over a membrane (rubber-dome-membrane, as in the Model M UK reference), identified from the product, not seen. Keys sit in deep openings of the deck: framed. Alphas cream-white, modifiers a darker beige; the case is nearly the same cream. Straight top view, studio white, slight drop shadow. Corrected 2026-11-10: no Windows keys (Ctrl, a gap, Alt each side of the space bar), so qmk:fullsize_iso_wkl (it was qmk:fullsize_iso; gold's rule had no winkeyless forms when this was read). 2026-11-10 audit: build rubber-dome-membrane -> null (buckling spring is none of the vocab's builds, so null (the gold rule)). 2026-11-10 vocab: build null -> buckling-spring (IBM Model F/M or Unicomp buckling springs (from the product): the vocab names buckling-spring now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: ref checked again on a zoomed bottom row, corrected to the winkeyless form (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, build corrected (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build (Claude)"
 }

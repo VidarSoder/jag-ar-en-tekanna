@@ -19,9 +19,9 @@
     ]
   ],
   "reading": {
-    "ref": "qmk:fullsize_iso",
-    "language": "en-GB",
-    "standard": "iso",
+    "ref": "qmk:fullsize_ansi",
+    "language": "en-US",
+    "standard": "ansi",
     "size": "100",
     "profile": "oem",
     "build": "rubber-dome-membrane",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Dell SK-8115, UK ISO (pound sign on 3, euro on 4, tall Enter), 105 keys: qmk:fullsize_iso. Black case and caps with pale grey legends (the exposure is dim and warm, so the caps read brownish). Raised back section round the DELL logo and a small front bump under the space bar are not covered exactly by the quad (main body only). Keys in a recessed deck: framed. Rubber-dome membrane and oem profile are cues (not seen). Cable with ferrite core is not part of the board.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Dell SK-8115, UK ISO (pound sign on 3, euro on 4, tall Enter), 105 keys: qmk:fullsize_iso. Black case and caps with pale grey legends (the exposure is dim and warm, so the caps read brownish). Raised back section round the DELL logo and a small front bump under the space bar are not covered exactly by the quad (main body only). Keys in a recessed deck: framed. Rubber-dome membrane and oem profile are cues (not seen). Cable with ferrite core is not part of the board. 2026-11-10 audit: ref qmk:fullsize_iso -> qmk:fullsize_ansi (a one-row Enter and a long left shift on the zoomed photo: ANSI); language en-GB -> en-US (US legends (no pound sign, no key beside the left shift)); standard iso -> ansi (as above).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, language, ref, standard corrected (Claude)"
 }

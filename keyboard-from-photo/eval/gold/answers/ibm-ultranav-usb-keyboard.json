@@ -20,9 +20,9 @@
   ],
   "reading": {
     "ref": null,
-    "language": null,
-    "standard": "none",
-    "size": "100",
+    "language": "ja-JP",
+    "standard": "jis",
+    "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
     "exposure": "framed",
@@ -35,6 +35,6 @@
       "accentCap": "#2a3a80"
     }
   },
-  "notes": "IBM UltraNav USB keyboard (Japanese JIS legends: hankaku/zenkaku, kana on the alphas, Henkan, Muhenkan, Kana) with a TrackPoint, a touchpad and buttons below the keys and a separate numeric block; seen at about 25 degrees on white, rotated, the F row along the upper-left edge. Language null (Japanese), standard none (JIS), ref null; size 100 is the nearest (full size with numpad). Quad is the case top including the palm rest and touchpad notch. Black case and caps, white legends; the two Enter keys are dark blue (accent). The long USB cable is not part of the board. Chiclet profile and scissor-membrane build are cues for a ThinkPad-style board (not seen).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "IBM UltraNav USB keyboard (Japanese JIS legends: hankaku/zenkaku, kana on the alphas, Henkan, Muhenkan, Kana) with a TrackPoint, a touchpad and buttons below the keys and a separate numeric block; seen at about 25 degrees on white, rotated, the F row along the upper-left edge. Language null (Japanese), standard none (JIS), ref null; size 100 is the nearest (full size with numpad). Quad is the case top including the palm rest and touchpad notch. Black case and caps, white legends; the two Enter keys are dark blue (accent). The long USB cable is not part of the board. Chiclet profile and scissor-membrane build are cues for a ThinkPad-style board (not seen). 2026-11-10 audit: size 100 -> other (a ThinkPad layout with a TrackPoint is no named size). 2026-11-10 vocab: standard none -> jis (a JIS arrangement (half/full-width key, Henkan, Muhenkan, Kana, the tall Enter, ¥): the vocab names jis now); language null -> ja-JP (Japanese legends (kana, or JIS's Latin ones with ¥): the vocab names ja-JP now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, size corrected (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), language, standard (Claude)"
 }

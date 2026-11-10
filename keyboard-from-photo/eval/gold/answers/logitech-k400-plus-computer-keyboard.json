@@ -25,7 +25,7 @@
     "size": "other",
     "profile": "low-profile",
     "build": "rubber-dome-membrane",
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#2b2b2d",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Logitech K400 Plus wireless touch keyboard (catalog layout: US ANSI, 85 keys with a touchpad at the right), black on an orange cloth that tints the photo warm: colours are corrected to neutral dark grey. The yellow button and the touchpad stripe are case parts, not caps (accentCap null). Caps stand on a flat plate: floating. Low-profile and rubber-dome membrane are cues for this slim board (not seen). Straight top view; rounded corners, quad uses the extended edges.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Logitech K400 Plus wireless touch keyboard (catalog layout: US ANSI, 85 keys with a touchpad at the right), black on an orange cloth that tints the photo warm: colours are corrected to neutral dark grey. The yellow button and the touchpad stripe are case parts, not caps (accentCap null). Caps stand on a flat plate: floating. Low-profile and rubber-dome membrane are cues for this slim board (not seen). Straight top view; rounded corners, quad uses the extended edges. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

@@ -24,7 +24,7 @@
     "standard": "ansi",
     "size": "60",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "HHKB Professional 2 in white with blank caps on a wooden easel, seen straight on (the board stands upright, so its front is the photo plane; back is the top). Language null: no legends are printed, so nothing says which language; the legend colour is set to the cap colour because nothing is printed. HHKB layout (60_hhkb), ANSI-style shapes. White alphas, blue-grey modifier caps. Topre switches: build is the builder nearest to Topre (rubber-dome-membrane), identified from the product, not seen. Profile oem is the nearest name for the Topre-style caps (look only). Keys sit inside a raised rim: framed.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "HHKB Professional 2 in white with blank caps on a wooden easel, seen straight on (the board stands upright, so its front is the photo plane; back is the top). Language null: no legends are printed, so nothing says which language; the legend colour is set to the cap colour because nothing is printed. HHKB layout (60_hhkb), ANSI-style shapes. White alphas, blue-grey modifier caps. Topre switches: build is the builder nearest to Topre (rubber-dome-membrane), identified from the product, not seen. Profile oem is the nearest name for the Topre-style caps (look only). Keys sit inside a raised rim: framed. 2026-11-10 vocab: build rubber-dome-membrane -> topre (Topre switches (from the product): the vocab names topre now).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build (Claude)"
 }

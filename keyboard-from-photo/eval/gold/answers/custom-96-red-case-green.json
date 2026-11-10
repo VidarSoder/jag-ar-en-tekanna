@@ -19,8 +19,8 @@
     ]
   ],
   "reading": {
-    "ref": null,
-    "language": "en-GB",
+    "ref": "qmk:96_ansi",
+    "language": null,
     "standard": "ansi",
     "size": "other",
     "profile": "cherry",
@@ -35,6 +35,6 @@
       "accentCap": "#7a1f27"
     }
   },
-  "notes": "Custom 96 percent board (about 100 keys with the numpad squeezed against the main block, no gaps), red anodised case, GMK-style green and cream set with maroon accents (Esc, the mountain Return key, WASD arrows). Legends show the pound sign on 3 but ANSI shapes (wide Return, 2.25u left shift), so language en-GB and standard ansi; the 96 percent layout is not one of the vocab layouts: ref null, size other. Cream alphas with green legends, green modifiers, maroon accents. Profile cherry from the sculpted caps (look only); build mx-plate-pcb is what such custom boards use (switches not seen). Keys sit in a raised red rim: framed. The grey carry case above and the cable are not part of the board.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Custom 96 percent board (about 100 keys with the numpad squeezed against the main block, no gaps), red anodised case, GMK-style green and cream set with maroon accents (Esc, the mountain Return key, WASD arrows). Legends show the pound sign on 3 but ANSI shapes (wide Return, 2.25u left shift), so language en-GB and standard ansi; the 96 percent layout: ref qmk:96_ansi (2026-11-10: the vocab gained QMK's 96_ansi; ref null before), size other. Cream alphas with green legends, green modifiers, maroon accents. Profile cherry from the sculpted caps (look only); build mx-plate-pcb is what such custom boards use (switches not seen). Keys sit in a raised red rim: framed. The grey carry case above and the cable are not part of the board. 2026-11-10 audit: language en-GB -> null (US primary legends with UK secondaries: not one language).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, language corrected (Claude)"
 }

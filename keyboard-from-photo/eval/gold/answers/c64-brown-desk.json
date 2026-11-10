@@ -25,7 +25,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#cfcab7",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Commodore 64C in a beige case with grey-beige keys on a brown desk with cables and a monitor stand behind it, seen from the front slightly from above. The Commodore 64 is a keyboard computer, so the quad is the whole case top face (vent strip, badge and keys together), as the gold mask outlines it. 66 keys with a pound sign and UK legends: catalog:commodore-64 (the catalog layout), standard none. Profile null: the C64 caps have no vocab name; build null: the mechanism is not visible. Caps stand on a flat top with no raised rim: floating. Case and caps are close; the f1-f8 block is a little darker (modifier colour). The front corners are approximate by about 0.02.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Commodore 64C in a beige case with grey-beige keys on a brown desk with cables and a monitor stand behind it, seen from the front slightly from above. The Commodore 64 is a keyboard computer, so the quad is the whole case top face (vent strip, badge and keys together), as the gold mask outlines it. 66 keys with a pound sign and UK legends: catalog:commodore-64 (the catalog layout), standard none. Profile null: the C64 caps have no vocab name; build null: the mechanism is not visible. Caps stand on a flat top with no raised rim: floating. Case and caps are close; the f1-f8 block is a little darker (modifier colour). The front corners are approximate by about 0.02. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
 }

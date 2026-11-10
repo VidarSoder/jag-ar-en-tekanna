@@ -2,20 +2,20 @@
   "id": "casio-pb-770-pocket-computer",
   "corners": [
     [
-      0.055,
-      0.232
+      0.0933,
+      0.2818
     ],
     [
-      0.955,
-      0.145
+      0.8647,
+      0.2051
     ],
     [
-      0.995,
-      0.62
+      0.979,
+      0.6078
     ],
     [
-      0.065,
-      0.805
+      0.062,
+      0.8301
     ]
   ],
   "reading": {
@@ -25,7 +25,7 @@
     "size": "other",
     "profile": null,
     "build": null,
-    "exposure": "floating",
+    "exposure": "framed",
     "split": "unibody",
     "colours": {
       "case": "#b6b9ba",
@@ -35,6 +35,6 @@
       "accentCap": "#d03a30"
     }
   },
-  "notes": "Casio PB-770 pocket computer lying on its soft case, seen from above at a slight turn (the right end higher in the frame): a long silver-grey body with an LCD at the back left, a QWERTY block with BASIC keywords printed under the keys, and a separate numeric block at the right. The quad is the whole top face (the LCD included: keys and display lie in one flat plane); not a vocab layout: ref null, size other, standard none, language en-US from the English legends. Small black rubber-like caps stand on a flat silver plate with no rim: floating. The SHIFT and F keys are light grey (modifier colour), CAPS and SPC black like the alphas, and the BRK key is red (accent). Profile null (small flat caps); build null: not visible.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Casio PB-770 pocket computer lying on its soft case, seen from above at a slight turn (the right end higher in the frame): a long silver-grey body with an LCD at the back left, a QWERTY block with BASIC keywords printed under the keys, and a separate numeric block at the right. The quad is the whole top face (the LCD included: keys and display lie in one flat plane); not a vocab layout: ref null, size other, standard none, language en-US from the English legends. Small black rubber-like caps stand on a flat silver plate with no rim: floating. The SHIFT and F keys are light grey (modifier colour), CAPS and SPC black like the alphas, and the BRK key is red (accent). Profile null (small flat caps); build null: not visible. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)). 2026-11-10 audit: corners redrawn (the back edge lay above the case, in the pouch; redrawn on the case outline).",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude); 2026-11-10: corners redrawn by eye on a 5 % grid (Claude)"
 }

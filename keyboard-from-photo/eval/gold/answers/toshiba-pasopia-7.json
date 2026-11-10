@@ -1,0 +1,40 @@
+{
+  "id": "toshiba-pasopia-7",
+  "corners": [
+    [
+      0.025,
+      0.435
+    ],
+    [
+      0.98,
+      0.435
+    ],
+    [
+      0.98,
+      0.9
+    ],
+    [
+      0.025,
+      0.9
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "ja-JP",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#6b3130",
+      "alphaCap": "#dedfda",
+      "alphaLegend": "#222222",
+      "modifierCap": "#8d8e88",
+      "accentCap": "#3e8a4a"
+    }
+  },
+  "notes": "Toshiba Pasopia 7 (PA7007, 1983), a home computer with its keyboard in the case: katakana beside the Latin legends in the JIS kana assignment (Q タ, A チ, 1 ヌ), a カナ key, a GRAPH key in green, PF1-PF8 and a red STOP key, a separate numpad with RETURN: an odd vintage layout, so ref null, size other, standard none, language ja-JP. Profile and build null (not seen). Keys sunk into a dark red deck behind a cream frame: framed; case colour is the red deck the keys sit in. The corners are the keyboard deck's (the cream frame round the red panel), not the vent and the badge strip behind it; the mask covers the whole computer. Straight from above on a wooden floor.",
+  "review": "2026-11-10: read and checked by eye on zoomed crops; colours sampled from the photo and set toward the plastic's own colour by eye (Claude); corners drawn by eye on a 5 % grid (the top face; at an angle, the front corners on the front side's top edge) and checked on an overlay (Claude)"
+}

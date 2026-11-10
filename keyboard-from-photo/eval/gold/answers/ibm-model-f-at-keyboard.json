@@ -1,0 +1,40 @@
+{
+  "id": "ibm-model-f-at-keyboard",
+  "corners": [
+    [
+      0.03,
+      0.198
+    ],
+    [
+      0.958,
+      0.212
+    ],
+    [
+      0.97,
+      0.945
+    ],
+    [
+      0.022,
+      0.935
+    ]
+  ],
+  "reading": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": "buckling-spring",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+      "case": "#e2dfd6",
+      "alphaCap": "#e1dfdb",
+      "alphaLegend": "#2b2b2b",
+      "modifierCap": "#a19e95",
+      "accentCap": null
+    }
+  },
+  "notes": "IBM Model F AT keyboard (84 keys): F1-F10 in two columns at the left, a main block with US legends and a large Enter, Caps Lock at the right of the space bar, a numpad with Esc, Num Lock, Scroll Lock and SysReq above it, three lock lights in a panel at the top right and an IBM Personal Computer AT badge at the top left. Not a vocab layout: ref null, size other, standard none (as the other Model F answers). Buckling springs over capacitive pads (Model F, from the product). Profile null (IBM's own caps). Framed. Off-white case (overexposed in the photo), light caps, grey modifiers. Straight from above on a wooden table, its cable behind.",
+  "review": "2026-11-10: read and checked by eye on zoomed crops; colours sampled from the photo and set toward the plastic's own colour by eye (Claude); corners drawn by eye on a 5 % grid (the top face; at an angle, the front corners on the front side's top edge) and checked on an overlay (Claude)"
+}
