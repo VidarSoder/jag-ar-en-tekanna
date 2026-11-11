@@ -23,10 +23,10 @@ to be really good". The bar: **zero wrong confirmed labels, and a mask that is e
 The tool, with this Mac's Python (numpy, Pillow, scipy, mlx_vlm with SAM 3) and the SSD here:
 
     PY=~/julhus-run/mlx-venv/bin/python; T=keyboard-from-photo/training/real/labelling/photo-review.py
-    $PY $T pull --remote /Volumes/SSD/seetangent      # once per run
-    $PY $T next 25 --remote /Volumes/SSD/seetangent   # the batch's sheets
+    $PY $T --remote /Volumes/SSD/seetangent pull      # once per run
+    $PY $T --remote /Volumes/SSD/seetangent next 25   # the batch's sheets
     $PY $T show|zoom|sample|add|stats ...            # as its docstring says
-    $PY $T mirror --remote /Volumes/SSD/seetangent    # at the end of the batch
+    $PY $T --remote /Volumes/SSD/seetangent mirror    # at the end of the batch
 
 ## Each photo
 Everything the review already does (look at the sheet and crops yourself, keep or drop with the reason, which board
@@ -86,7 +86,7 @@ in, every half and block). So:
   fixed in your first batches (`add` a superseding record for each).
 
 ## After the batch
-- `$PY $T mirror --remote /Volumes/SSD/seetangent`; append one line to progress.log (time, photos done in all, this
+- `$PY $T --remote /Volumes/SSD/seetangent mirror`; append one line to progress.log (time, photos done in all, this
   batch: kept/dropped, masks good/fixed/unfixable, confirmed fields, disagreements with the machines).
 - Every 200 photos: look again at 10 of your earlier confirmed records and 5 fixed masks with fresh eyes; a mistake
   is a superseding record; note the count in progress.log.
