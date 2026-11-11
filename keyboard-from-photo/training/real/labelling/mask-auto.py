@@ -64,6 +64,13 @@ def binary(path, size=None):
     return np.asarray(m) > 127
 
 
+def lite_mask(pid, size):
+    """BiRefNet-lite's mask at the photo's size: real-photos/masks/ when it has the photo, else the 512 px one on the
+    desk (train/masks/, letterboxed), which is where review-only photos (merge-real-folder.py) bring theirs."""
+    full = REAL / "masks" / f"{pid}.png"
+    return binary(full, size) if full.exists() else mf.trained_mask(DESK, pid, size)
+
+
 def edge(m):
     return m & ~ndimage.binary_erosion(m, border_value=0)
 
@@ -293,7 +300,7 @@ def auto_record(pid):
     if rec and path.exists():
         return binary(path), rec
     photo = photo_of(pid)
-    ref = binary(REAL / "masks" / f"{pid}.png", photo.size)
+    ref = lite_mask(pid, photo.size)
     m, info = auto_mask(pid, photo, ref)
     rec = {"id": pid, "recipe": RECIPE, "size": list(photo.size), **info}
     if m is not None:
@@ -318,7 +325,7 @@ def sheet(a):
     try:
         old = mf.trained_mask(DESK, a.id, photo.size)
     except FileNotFoundError:
-        old = binary(REAL / "masks" / f"{a.id}.png", photo.size)
+        old = lite_mask(a.id, photo.size)
     sheets = DESK / "sheets" / a.id
     sheets.mkdir(parents=True, exist_ok=True)
     mf.fixed_sheet(photo, m, old, sheets / "mask-auto.jpg")
