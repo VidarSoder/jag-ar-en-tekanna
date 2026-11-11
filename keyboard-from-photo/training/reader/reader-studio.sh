@@ -43,6 +43,9 @@ H=vidar@vidars-mac-studio
 PRO=vidarsoderquist@vidars-macbook-pro
 SSD=/Volumes/SSD/seetangent
 DATA=$SSD/training-data
+# MASKS=<folder> (MASK_SHARE, default 0.1): a second real set of mask-only photos (no labels) drawn on its own share, so
+# it does not thin out the labelled REAL set (t4, 2026-11-11: one set of 1,139 labelled + 1,772 mask-only photos at
+# 0.2 cut labelled real draws from 20 % to 8 % and lost language, build and profile on gold)
 FROM=${FROM:-t1-large-dinov3}                       # the run to start from; REAL, REAL_SHARE and KEY_SHARE below override the real set and the mix, KEY_REAL the real key boxes' file (finder-boxes-clean.jsonl: clean-real-boxes.py)
 KEYSETS=${KEYSETS:-"keys-1024 keys-night-1024 keys-day-1024 keys-desk-1024 keys-ctl-1024 keys-cycles-1024"}   # keys-cycles-1024: the 5070's path-traced chunks merged (keys-c9a, ...)
 SCENES="synth512v2 synth512e meshes"                # under $DATA; real-photos/train goes as real-train
@@ -92,6 +95,7 @@ esac
 
 ARGS="--from-run $FROM --backbone convnext_large_dinov3 --heads keyboard --input 512 --amp $FLAGS --lr $LR --workers $WORKERS --seed 1 \
   --synth $D/synth512v2 --extra $D/synth512e --extra $D/meshes --extra $D/${REAL:-real-train} --share $D/${REAL:-real-train}=${REAL_SHARE:-0.1} \
+  ${MASKS:+--extra $D/$MASKS --share $D/$MASKS=${MASK_SHARE:-0.1}} \
   --keys KEYS --key-input 1024 --key-share ${KEY_SHARE:-0.5} --key-held 30 --key-real $D/real-finder/${KEY_REAL:-finder-boxes.jsonl} \
   --batch $BATCH --key-batch $KEY_BATCH --steps $STEPS --every $EVERY --save-every $SAVE_EVERY"
 ENV="PYTORCH_ENABLE_MPS_FALLBACK=0 PYTORCH_MPS_HIGH_WATERMARK_RATIO=$CAP PYTORCH_MPS_LOW_WATERMARK_RATIO=$(python3 -c "print(round(0.8 * $CAP, 2))")"

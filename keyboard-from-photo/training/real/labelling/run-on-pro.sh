@@ -4,8 +4,10 @@
 # exists (the owner or the keyboard session pauses it; delete the file and start this again to go on). Runs in the
 # Pro's checkout (~/Desktop/develop/jag-ar-en-tekanna), whose hooks record every token in the ledger.
 #
-#   ssh vidarsoderquist@vidars-macbook-pro 'cd ~/Desktop/develop/jag-ar-en-tekanna && nohup caffeinate -i \
-#     keyboard-from-photo/training/real/labelling/run-on-pro.sh > /dev/null 2>&1 < /dev/null &'
+# Start it from a Terminal on the Pro itself (Claude Code and Cursor keep their logins in the keychain, which is locked
+# over ssh: started over ssh, every batch fails "Not logged in", and the runner now stops on that):
+#   cd ~/Desktop/develop/jag-ar-en-tekanna && nohup caffeinate -i \
+#     keyboard-from-photo/training/real/labelling/run-on-pro.sh > /dev/null 2>&1 < /dev/null &
 #
 # It must keep going with nobody watching (the Air may be off for days): a usage limit is waited out, other failures
 # (the network, a crash) back off 5 min, then 30 min, then an hour at a time, and it never gives up on its own.
@@ -60,6 +62,9 @@ while [ ! -f $D/PAUSE ] && [ ! -f $D/DONE ]; do
   log "batch ended ($rc)"
   if [ $rc -ne 0 ] && grep -qiE "hit your .*limit|usage limit|rate limit" "$out"; then
     rm -f "$out"; log "usage limit: waiting 30 min"; sleep 1800; continue     # not a failure: wait it out
+  fi
+  if [ $rc -ne 0 ] && grep -q "Not logged in" "$out"; then   # started over ssh: the keychain with the login is locked
+    rm -f "$out"; log "Claude Code is not logged in (started over ssh?): start this from a Terminal on the Pro itself"; exit 1
   fi
   rm -f "$out"
   if [ $rc -ne 0 ]; then

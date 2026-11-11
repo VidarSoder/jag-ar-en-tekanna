@@ -19,6 +19,38 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-11, 11:45 (the goal from here: more photos reviewed by eye).** The owner agreed: profile (0.40 on gold),
+build (0.70) and language (0.81) need real labels, and the review by eye is the bottleneck, so the desk must never run
+dry and the models retrain on each new reviewed set. Done:
+- **The desk filled** (Pro, `real-photos`): the owner's judged collection merged (`merge-real-folder.py`, from
+  `/Volumes/SSD/seetangent/real-photos-owner`, copied from the Studio): 1,347 good into train/ (3,743 there now), 1,204
+  doubtful or disagreeing into review-only/. The main photos t3 passed or doubted that the desk did not have:
+  `merge-real-folder.py --rejudged` (new) from `real-photos-main-t3` (only those 2,551 photos and masks, from the
+  Studio): 505 good, 2,046 doubtful or disagreeing. review-only/ holds 4,172 (417 odd + 1,204 owner + 2,551 main).
+  About 5,600 photos wait; the desk takes train/ first (quick: masks both teachers agree on), then review-only/.
+- **The labeller must be started from a Terminal on the Pro.** Restarted over ssh at 10:27, every batch failed "Not
+  logged in" (Claude Code's login is in the keychain, locked over ssh, as Cursor's is). That runner was stopped;
+  run-on-pro.sh now stops with that message instead of retrying, and its header says how to start it.
+- **Next, in order:** (1) t5's gold score (about 21:00): if it beats t3, it is the live step 1 and the label-share
+  fix holds; if not, look at the heads again before more data. (2) Every 500 or so new reviews: make-reviewed-set.py
+  again on the Pro (`real-reviewed-4`, ...), copy it to the Studio, and train the next model from the best one with
+  REAL=<it> at 0.2 and MASKS=real-judged-<n> at 0.1 (rebuild real-judged-<n> without the newly reviewed ids). (3) The
+  main set's photos t3 failed on its own kind judge (split boards called "several") deserve a look, as the odd ones did.
+
+**2026-11-11, 10:50 (t4 lost labels; t5 started; the Pro merged).** t4 (from t3, REAL=real-all-1 at 0.2) on gold
+against t3: mask 0.935 (0.932), ref 0.880 (0.890), standard 0.886 (0.906), size 0.903 (0.906), and clearly worse on
+language 0.744 (0.810), build 0.615 (0.699), profile 0.381 (0.403); keys level (public recall 0.841 / 0.842). t3 stays.
+Why, most likely: only 1,139 of real-all-1's 2,911 photos have labels, so labelled real draws fell from 20 % to about
+8 % (language, build and profile lean most on real labels). **t5** tests that: reader-studio.sh has `MASKS=<folder>`
+(`MASK_SHARE`, default 0.1) now, a mask-only set on its own share; `real-judged-1` (Studio data/, make-real-set.py
+without --reviewed: 1,939 judged photos no review has seen). Running: `NO_PUSH=1 NO_SEND=1 FROM=t3 REAL=real-reviewed-3
+MASKS=real-judged-1 MASK_SHARE=0.1 KEY_REAL=finder-boxes-clean.jsonl REAL_SHARE=0.2 KEY_SHARE=0.25 STEPS=12000 EVERY=3000
+LR=0.0001 reader-studio.sh t5` (NO_PUSH: the Studio's trainer code is unchanged since 2c3f78b, and its untracked
+runs/t4/metrics.json would block the push; move it aside first, as on 2026-11-11, when a push is needed). About 10 h.
+The Pro's checkout is merged with main (b07c3be; its old uncommitted copies in `pro-archive/before-merge-2026-11-11/`)
+and the labeller runs again with the 417 odd photos on its desk (it had run 42 empty batches: its old photo-review.py
+could not pull review-only/).
+
 **2026-11-10, 22:50 (real-all-1 built; t4 queued).** The main set judged with t3 (22:21): 2,473 good, 716 doubtful,
 16,225 bad (mostly t3 and lite under 0.96 agreement: 980 on that alone, 505 with the reader), 1,293 like a gold photo
 (dHash within 4 bits: shop photos on white match loosely; kept out to be safe), 4,227 repeats. **real-all-1** (Studio
