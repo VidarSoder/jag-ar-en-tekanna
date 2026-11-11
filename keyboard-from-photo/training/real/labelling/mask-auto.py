@@ -12,6 +12,8 @@ labeller looks.
     ... run|calibrate --recipe 2                     # recipe 2: SAM again on tiles along the edge (masks-auto-r2/)
     HF_HOME=~/julhus-run/hf $PY $A sheet <id>       # the auto mask's sheets to judge (made now if the run has not)
     $PY $A accept <id> --note "..."                  # judged exact edge by edge: it becomes masks-fixed/<id>.png
+    $PY $A accept <id> --cut-poly x y x y x y ...    # ... with a small edit the eye found (also --add-poly; shares)
+    $PY $A accept <id> --cut-backdrop x0 y0 x1 y1    # ... the backdrop seen through gaps between caps cut away in a box
 
 The first calibration (2026-11-07, 241 photos fixed by eye): the auto mask was exact (99 % of its edge within 2 px of
 the eye's) on 87 %; agreement with BiRefNet and BEN2 proved exactness for only 15-25 % of photos (those models are 4-5
@@ -40,7 +42,7 @@ import time
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 HERE = Path(__file__).resolve().parent
@@ -332,16 +334,87 @@ def sheet(a):
     print(sheets / "mask-auto-edges-*.jpg", n, "zooms")
 
 
+def cut_backdrop(id, m, box, tol):
+    """Inside a box (shares), the mask's pixels the colour of the backdrop (the median of the box's pixels outside the
+    mask, within tol in RGB) that reach the outside through such pixels: the backdrop seen through a gap between caps
+    that the auto mask bridged. Pixels of that colour enclosed by the board (a cap of the backdrop's colour) stay."""
+    H, W = m.shape
+    im = np.asarray(Image.open(DESK / "originals" / f"{id}.jpg").convert("RGB")).astype(np.float32)
+    x0, y0, x1, y1 = int(box[0] * W), int(box[1] * H), int(np.ceil(box[2] * W)), int(np.ceil(box[3] * H))
+    inbox = np.zeros_like(m)
+    inbox[y0:y1, x0:x1] = True
+    bg = np.median(im[inbox & ~m], axis=0)
+    near = np.linalg.norm(im - bg, axis=2) < tol
+    reach = ndimage.binary_propagation(inbox & ~m, mask=inbox & (~m | near))
+    cut = reach & m
+    print(f"  backdrop {bg.round().astype(int).tolist()} in {box}: {int(cut.sum())} px cut")
+    return m & ~cut
+
+
+def set_dark(id, m, box):
+    """Inside a box (shares) drawn tight round a dark part of the board against a light backdrop (a laptop keyboard's
+    mounting tab on a white sweep), the mask is set by brightness: pixels darker than Otsu's threshold of the box are in,
+    lighter ones out, so the part is in to its own edge and the backdrop seen through its holes stays out."""
+    H, W = m.shape
+    grey = np.asarray(Image.open(DESK / "originals" / f"{id}.jpg").convert("L").resize((W, H)), np.float32)
+    x0, y0, x1, y1 = int(box[0] * W), int(box[1] * H), int(np.ceil(box[2] * W)), int(np.ceil(box[3] * H))
+    g = grey[y0:y1, x0:x1]
+    hist = np.bincount(g.astype(np.uint8).ravel(), minlength=256).astype(np.float64)
+    levels = np.arange(256)
+    best, t = -1.0, 128
+    for k in range(1, 256):                         # Otsu: the threshold that best splits the box's two brightnesses
+        w0, w1 = hist[:k].sum(), hist[k:].sum()
+        if w0 == 0 or w1 == 0:
+            continue
+        between = w0 * w1 * ((hist[:k] @ levels[:k]) / w0 - (hist[k:] @ levels[k:]) / w1) ** 2
+        if between > best:
+            best, t = between, k
+    m = m.copy()
+    before = m[y0:y1, x0:x1].copy()
+    part = g < t
+    holes, n = ndimage.label(ndimage.binary_fill_holes(part) & ~part)
+    sizes = ndimage.sum(np.ones_like(holes), holes, range(1, n + 1))
+    for k, s in enumerate(sizes, 1):                # a glint on the metal is not a hole: only enclosed light areas of 20 px or more stay out
+        if s < 20:
+            part[holes == k] = True
+    m[y0:y1, x0:x1] = part
+    print(f"  set by brightness in {box} (threshold {t}): {int((m[y0:y1, x0:x1] & ~before).sum())} px in, "
+          f"{int((before & ~m[y0:y1, x0:x1]).sum())} px out")
+    return m
+
+
 def accept(a):
     """The auto mask, judged exact edge by edge, becomes the photo's fixed mask (masks-fixed/), with where it came from."""
     m, rec = auto_record(a.id)
     if m is None:
         sys.exit(f"{a.id}: no auto mask")
+    H, W = m.shape
+    def poly_mask(poly):
+        if len(poly) < 6 or len(poly) % 2:          # a small edit the eye found on an otherwise exact auto mask (a spur, a tab)
+            sys.exit("--add-poly / --cut-poly need three or more x y pairs (shares)")
+        canvas = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(canvas).polygon([(poly[i] * W, poly[i + 1] * H) for i in range(0, len(poly), 2)], fill=255)
+        return np.asarray(canvas) > 127
+    for n, *box in a.grow:                          # a thin rim along a straight edge the auto mask stops short of (a clear plate)
+        x0, y0, x1, y1 = int(box[0] * W), int(box[1] * H), int(box[2] * W), int(box[3] * H)
+        grown = ndimage.binary_dilation(m, iterations=int(n))
+        m[y0:y1, x0:x1] = grown[y0:y1, x0:x1]
+    for poly in a.add_poly:
+        m = m | poly_mask(poly)
+    if a.add_poly:                                  # many small added polygons (a measured edge) can leave pinholes between them
+        m = ndimage.binary_fill_holes(m)
+    for poly in a.cut_poly:                         # cut after the fill, so a hole cut inside the board (a tab's screw hole) stays
+        m = m & ~poly_mask(poly)
+    for box in a.cut_backdrop:                      # backdrop seen through gaps (between caps) that the auto mask kept
+        m = cut_backdrop(a.id, m, box, a.backdrop_tol)
+    for box in a.set_dark:                          # a dark part with holes against a light backdrop, set by brightness
+        m = set_dark(a.id, m, box)
     out = DESK / "masks-fixed"
     out.mkdir(parents=True, exist_ok=True)
     Image.fromarray(m.astype(np.uint8) * 255).save(out / f"{a.id}.png")
     recipe = {"id": a.id, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "from": "mask-auto.py", "recipe": RECIPE,
-              "model": mf.MODEL, "take": [TAKE], "minus": list(MINUS), "auto": rec, "note": a.note}
+              "model": mf.MODEL, "take": [TAKE], "minus": list(MINUS), "auto": rec, "note": a.note,
+              "addPoly": a.add_poly, "cutPoly": a.cut_poly, "cutBackdrop": a.cut_backdrop, "backdropTol": a.backdrop_tol, "setDark": a.set_dark, "grow": a.grow}
     (out / f"{a.id}.json").write_text(json.dumps(recipe, indent=1) + "\n")
     print(out / f"{a.id}.png", f"area {m.mean():.4f}")
 
@@ -360,6 +433,19 @@ def main():
     c = sub.add_parser("accept")
     c.add_argument("id")
     c.add_argument("--note", default="", help="what was checked (e.g. '19 edge zooms: on the case edge')")
+    c.add_argument("--add-poly", type=float, nargs="+", action="append", default=[],
+                   help="a polygon x y x y ... (shares) put into the accepted mask: a thin part the auto mask left out")
+    c.add_argument("--cut-poly", type=float, nargs="+", action="append", default=[],
+                   help="a polygon x y x y ... (shares) taken out of the accepted mask: a spur or a sliver the auto mask kept")
+    c.add_argument("--cut-backdrop", type=float, nargs=4, action="append", default=[], metavar=("X0", "Y0", "X1", "Y1"),
+                   help="a box (shares) where the backdrop's colour seen through gaps the auto mask bridged is cut away")
+    c.add_argument("--backdrop-tol", type=float, default=45.0, help="RGB distance to the backdrop's median for --cut-backdrop")
+    c.add_argument("--set-dark", type=float, nargs=4, action="append", default=[], metavar=("X0", "Y0", "X1", "Y1"),
+                   help="a box (shares) tight round a dark part against a light backdrop (a mounting tab with holes) where "
+                        "the mask is set by brightness: darker than Otsu's threshold in, lighter out")
+    c.add_argument("--grow", type=float, nargs=5, action="append", default=[], metavar=("N", "X0", "Y0", "X1", "Y1"),
+                   help="the mask grown N px inside a box (shares): a thin rim the auto mask stops a few px short of all along "
+                        "an edge, such as a clear acrylic plate under the case (measure N on a look before using it)")
     a = ap.parse_args()
     {"run": run, "calibrate": calibrate, "sheet": sheet, "accept": accept}[a.cmd](a)
 
