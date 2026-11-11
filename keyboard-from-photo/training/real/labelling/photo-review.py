@@ -425,8 +425,12 @@ def summary(desk, photo_id, photo):
     else:
         lines.append("  not settled")
     if desk.human.get(photo_id):
-        lines.append(f"## the owner's own labels: {len(desk.human[photo_id])} keys")
-        lines += [f"  key {h['key']}: {h.get('main')!r} / {h.get('shift')!r}  {h.get('comment', '')}" for h in desk.human[photo_id]]
+        lines.append(f"## the owner's own labels: {len(desk.human[photo_id])}")
+        for h in desk.human[photo_id]:
+            if "key" in h:
+                lines.append(f"  key {h['key']}: {h.get('main')!r} / {h.get('shift')!r}  {h.get('comment', '')}")
+            else:                                          # a board field (owner corrections, 2026-11-02 on)
+                lines.append(f"  field {h.get('field')}: {h.get('value')!r} ({h.get('status')}; {h.get('source', '')})  {h.get('note', '')}")
     lines.append(f"## real key boxes (finder-boxes.jsonl): {desk.boxes.get(photo_id, 'none')}")
     return lines
 
