@@ -396,6 +396,13 @@ def accept(a):
     if m is None:
         sys.exit(f"{a.id}: no auto mask")
     H, W = m.shape
+    for x, y in a.drop_piece:                       # a second device the auto mask kept as a separate piece (a macropad beside the board)
+        pieces, _ = ndimage.label(m)
+        k = pieces[min(int(y * H), H - 1), min(int(x * W), W - 1)]
+        if k == 0:
+            sys.exit(f"--drop-piece {x} {y}: not on the mask")
+        print(f"  dropped the piece at {x} {y}: {int((pieces == k).sum())} px")
+        m = m & (pieces != k)
     def poly_mask(poly):
         if len(poly) < 6 or len(poly) % 2:          # a small edit the eye found on an otherwise exact auto mask (a spur, a tab)
             sys.exit("--add-poly / --cut-poly need three or more x y pairs (shares)")
@@ -421,7 +428,8 @@ def accept(a):
     Image.fromarray(m.astype(np.uint8) * 255).save(out / f"{a.id}.png")
     recipe = {"id": a.id, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "from": "mask-auto.py", "recipe": RECIPE,
               "model": mf.MODEL, "take": [TAKE], "minus": list(MINUS), "auto": rec, "note": a.note,
-              "addPoly": a.add_poly, "cutPoly": a.cut_poly, "cutBackdrop": a.cut_backdrop, "backdropTol": a.backdrop_tol, "setDark": a.set_dark, "grow": a.grow}
+              "addPoly": a.add_poly, "cutPoly": a.cut_poly, "cutBackdrop": a.cut_backdrop, "backdropTol": a.backdrop_tol, "setDark": a.set_dark, "grow": a.grow,
+              "dropPiece": a.drop_piece}
     (out / f"{a.id}.json").write_text(json.dumps(recipe, indent=1) + "\n")
     print(out / f"{a.id}.png", f"area {m.mean():.4f}")
 
@@ -453,6 +461,9 @@ def main():
     c.add_argument("--grow", type=float, nargs=5, action="append", default=[], metavar=("N", "X0", "Y0", "X1", "Y1"),
                    help="the mask grown N px inside a box (shares): a thin rim the auto mask stops a few px short of all along "
                         "an edge, such as a clear acrylic plate under the case (measure N on a look before using it)")
+    c.add_argument("--drop-piece", type=float, nargs=2, action="append", default=[], metavar=("X", "Y"),
+                   help="a point (shares) on a separate piece of the auto mask that is not the board (a macropad, a second "
+                        "device beside it): that whole piece is taken out first")
     a = ap.parse_args()
     {"run": run, "calibrate": calibrate, "sheet": sheet, "accept": accept}[a.cmd](a)
 
