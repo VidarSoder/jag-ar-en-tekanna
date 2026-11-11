@@ -16,9 +16,9 @@ to be really good". The bar: **zero wrong confirmed labels, and a mask that is e
    Every id whose latest record is older than the list is reviewed again, up to 25 a batch (`next 25 --ids ...`):
    a new record superseding the last, the mask redone edge by edge from the auto mask, every field looked at again.
    Say in progress.log how many changed and what.
-4. If `stats` says every photo of `train/` has a review, then the photos in
-   `/Volumes/SSD/seetangent/real-photos-odd/` (the popular non-rectangular boards, when that folder has a
-   `train/`); when those are done too, create `keyboard-from-photo/training/data/real-review/DONE` and end.
+4. Run `pull` first: it brings `real-photos/review-only/` onto the desk with `train/` (the photos the judges could not
+   settle, the odd shapes among them since 2026-11-10). If `stats` then says every photo has a review, create
+   `keyboard-from-photo/training/data/real-review/DONE` and end (the runner stops: no empty batches).
 
 The tool, with this Mac's Python (numpy, Pillow, scipy, mlx_vlm with SAM 3) and the SSD here:
 
@@ -37,6 +37,13 @@ Photos named `owner-keyboard-dataset-*` are the owner's own collection (merged i
 page and no licence, so they are private (never shown, never sent anywhere, never gold). Their summary carries the
 collection's tags: hints for the research, often wrong (a full-size board tagged 40 %), never a source to confirm from.
 Name the board from the photo itself, then research it as text like any other.
+
+Photos named `odd-*` are the odd shapes (`training/sources/odd-shape-photos-2026-11-06.csv`: split, ortho, Alice,
+40 %, numpads, 122-key terminals ...), put on the desk on 2026-11-10 from `review-only/` whatever the judges said
+(415 of 425 judged bad). Their `reviewOnly` reasons are the judges failing on shapes they never learned, not evidence:
+the kind judge calls a split board's two halves "several" and an ortho or Alice board "piano" or "label", and t3 and
+lite disagree on them. Judge each by eye like any other photo: the two halves of one split board are one keyboard (the
+mask covers both, nothing between); drop it only for what you see (really two boards, a keyboard on a laptop, a render).
 
 **Research, don't settle for "uncertain".** A field the photo cannot show is often written down: once the board is
 named, read the photo's own source page (the wiki, shop or forum page in its record) and, when that is not enough,

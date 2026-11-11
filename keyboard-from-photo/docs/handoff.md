@@ -19,6 +19,29 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-10, 22:50 (real-all-1 built; t4 queued).** The main set judged with t3 (22:21): 2,473 good, 716 doubtful,
+16,225 bad (mostly t3 and lite under 0.96 agreement: 980 on that alone, 505 with the reader), 1,293 like a gold photo
+(dHash within 4 bits: shop photos on white match loosely; kept out to be safe), 4,227 repeats. **real-all-1** (Studio
+`data/real-all-1`): 2,911 photos = 1,139 reviewed (exact masks, values) + 1,323 owner + 448 main + 1 odd judged (mask
+only); left out 911 dropped and 6 unfixable by review, 255 repeats. Most of the main set's good photos were already
+reviewed, so few new. Two random sheets of 24 judged photos by eye: about 22 of 24 right each (wrong: a mouse inside a
+combo's mask, an on-screen keyboard graphic, a flat render). **t4** waits on the Air (caffeinate) for keys-s8's 1024 px
+copy, then `FROM=t3 REAL=real-all-1 KEY_REAL=finder-boxes-clean.jsonl REAL_SHARE=0.2 KEY_SHARE=0.25 STEPS=12000
+EVERY=3000 LR=0.0001 KEYSETS='... keys-cycles-1024 keys-shapes-1024' reader-studio.sh t4` (pushes 2c3f78b to the Studio:
+the 181-name vocab). Started 00:16 on 2026-11-11 (the first push failed: four untracked `runs/*/metrics.json` on the Studio, identical to the committed ones, moved to `keyboard-training/logs/untracked-before-push-2026-11-11/`): 56 key sets (493,507 photos), heads grown (build, language, ref, standard), 3.9 s/step, so about 13 hours. If the Air's watcher is lost, the same command again watches or scores it. Score it end to end
+against t3 (0.803) and on gold; the ratchet decides.
+
+**2026-11-10, 19:10 (the Studio's judges fixed; the odd shapes to the review desk).** judge-kind failed on the Studio
+at 17:32 (protobuf missing from venv-judges; installed). The owner's collection was judged again from its kind step
+(`tools/owner-import/finish-owner.sh`): 1,347 of 6,862 good, into its train/. judge-more.sh and make-all-set.sh were
+restarted (each step skips what is done); the main set's t3 masks run until about 00:30, real-all-1 about 02:00. The
+odd shapes came out 1 good of 425 (415 bad: the kind judge calls split boards "several", ortho and Alice boards "piano"
+or "label"; t3 never saw those shapes), so they went to the Pro's review desk whatever the judges said:
+`merge-real-folder.py --review-all` (new) from `/Volumes/SSD/seetangent/real-photos-odd-judged` into real-photos (417 in
+review-only/, 1 in train/). pro-labeller.md tells the reviewer the odd photos' reasons are not evidence; the Pro's
+checkout gets that paragraph on its next pull. The kind judge's "several" will also cost the main set its split boards:
+look at the main set's split photos when it is judged.
+
 **2026-11-10, 18:00 (every real photo we have into training).** The owner: "make sure we get all the photos we have of
 real keyboards for training". Counted where they stood:
 - **Main real set** (Pro, `/Volumes/SSD/seetangent/real-photos`): 24,936 photos fetched (3,906 failed, 309 left out).

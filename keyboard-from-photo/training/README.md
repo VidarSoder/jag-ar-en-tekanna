@@ -296,7 +296,8 @@ training/
 │   │                  licences: private training only) made into a real-photo folder as fetch-real.py saves photos,
 │   │                  repeats of the main set left out; judged in its own folder (real-photos-owner), then
 │   ├── merge-real-folder.py  merges a folder judged on its own into the main real photos (photos, masks, the judges'
-│   │                  rows, train/), so the labeller takes its photos without real/train being judged again
+│   │                  rows, train/), so the labeller takes its photos without real/train being judged again;
+│   │                  --review-all sends all its doubtful and bad photos to review-only/ (the odd shapes)
 │   ├── make-real-set.py  the one real set the trainer reads (REAL=<folder>): the reviewed set first (exact masks,
 │   │                  confirmed values), then every photo the two mask judges passed in judged folders (check-real.py's
 │   │                  train/), minus what the reviews dropped and repeats across folders; hard links, report.json

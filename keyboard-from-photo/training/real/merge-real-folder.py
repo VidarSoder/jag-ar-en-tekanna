@@ -12,6 +12,9 @@ review, don't throw them away). They go to review-only/ in the main set (512 px 
 check-real.py writes train/, and a scenes row saying why), never to train/, which the trainer reads by default;
 photo-review.py's pull puts them on the review desk with train/'s photos, and a review gives each one its exact mask.
 Photos failing anything else (not one keyboard, cut off by the frame, too small, in pieces, gold, a repeat) stay out.
+--review-all sends every doubtful or bad photo to review-only/, for a folder whose judges cannot be trusted on its
+pictures: the odd shapes (2026-11-10: 415 of 425 judged bad, the kind judge calling split boards "several" and ortho and
+Alice boards "piano" or "label", t3 never having seen those shapes), which a reviewer settles by eye.
 
 Copies photos/, masks/, teacher/, masks-<second>/, teacher-<second>/ and train/photos, train/masks; appends its rows
 of fetched.jsonl, kind.jsonl, checks.jsonl and train/scenes.jsonl (each file written whole to a temporary name and
@@ -19,7 +22,7 @@ moved into place, as the labeller syncs train/ while it works). Stops, changing 
 already in the main set. Says what it would do with --dry-run.
 
     python3 keyboard-from-photo/training/real/merge-real-folder.py /Volumes/SSD/seetangent/real-photos-owner \
-        /Volumes/SSD/seetangent/real-photos [--second t3] [--dry-run]
+        /Volumes/SSD/seetangent/real-photos [--second t3] [--review-all] [--dry-run]
 """
 
 import argparse
@@ -46,8 +49,11 @@ def letterbox(im, fill, side=SIDE):
     return out
 
 
-def for_review(row):
-    """A check row whose photo goes to review-only/: doubtful, or bad only because the judges disagree."""
+def for_review(row, everything=False):
+    """A check row whose photo goes to review-only/: doubtful, or bad only because the judges disagree (with everything:
+    any doubtful or bad photo; good ones join train/, gold, repeats and unjudged ones stay out)."""
+    if everything:
+        return row.get("verdict") in ("doubtful", "bad")
     return row.get("verdict") == "doubtful" or (row.get("verdict") == "bad" and row.get("why") and set(row["why"]) <= DISAGREE)
 
 
@@ -65,6 +71,7 @@ def main():
     ap.add_argument("folder", type=Path)
     ap.add_argument("main", type=Path)
     ap.add_argument("--second", default="t3")
+    ap.add_argument("--review-all", action="store_true", help="every doubtful or bad photo to review-only/")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     dirs = ["photos", "masks", "teacher", f"masks-{a.second}", f"teacher-{a.second}", "train/photos", "train/masks"]
@@ -88,7 +95,7 @@ def main():
         appends[name] = rows
         print(f"{name}: {len(rows)} rows to append")
     checks = jsonl(a.folder / "checks.jsonl")
-    review = [r for r in checks if for_review(r) and not (a.main / "review-only" / "photos" / f"{r['id']}.jpg").exists()]
+    review = [r for r in checks if for_review(r, a.review_all) and not (a.main / "review-only" / "photos" / f"{r['id']}.jpg").exists()]
     print(f"review-only: {len(review)} photos (of {len(checks)} judged; {sum(r.get('verdict') == 'good' for r in checks)} good)")
     if a.dry_run:
         return
