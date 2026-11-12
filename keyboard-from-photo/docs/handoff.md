@@ -19,6 +19,70 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-11, 23:30 (no training until the data is right).** The owner: "perhaps we can wait with training, until we have
+fixed and made sure all our indata is perfect". t6 (from t5 with real-reviewed-4) was stopped at step 163 (checkpoint kept, not
+to be resumed: its data had the faults below). **No teacher trains until every item here is done.**
+- **t5 scored** (gold, finder, end to end). On gold scored on the same 322 photos (t3 and r3 were scored again: gold had grown
+  311 -> 322 and gained labels, so the old summaries were not comparable; `eval/scoreboard.py` now says so when runs differ),
+  t5 against t3: mask 0.936 (0.934), layout 0.874 (0.863), size 0.909 (0.906), build 0.650 (0.620), standard and language
+  equal, profile 0.406 (0.410), exposure 0.851 (0.867). End to end 0.819 (t3 0.813), legends 0.697 (0.708). Mixed: not the
+  proof the owner asked for.
+- **Split boards never built** (all six: Corne, ErgoDox, Lily58, Sofle, Moonlander, Voyager): `app/src/reading/describe.js`
+  wrote `form.split: "split"` without the `split` section keyboard/1 then requires, so the schema check threw. Fixed (`split: {}`);
+  the end-to-end results for t3 and t5 are scored again with it (0 failures). They build now but score badly (fit e2e 0.06-0.59:
+  pass 2 fits one rectangle, so the halves' keys land in the gap): split boards need their own fit (an open task).
+- **Gold photos were in training.** `training/real/gold-leak.py` (new; hash, pixel correlation and a fine hash, run on the Air):
+  8 of the 11 photos gold gained on 2026-11-10 (Commons: Realforce 91UBK JIS, Elecom JIS, Model M 71G4622/PS2/1394204, Model F
+  AT, both HHKBs) were already in the real pool, judged before they were gold. They are in real-reviewed-3 (t4 and t5 trained on
+  it), real-reviewed-4 (now renamed `real-reviewed-4-has-gold` on the Studio and the SSD) and 5 of them in the real key boxes.
+  Without those 8, t5 against t3 is as above (the leak moved the means little). real-judged-1 and review-only/ are clean.
+  The list: `training/data/real-review/audit/gold-leaks.txt` on the Pro; `make-reviewed-set.py --leave-out <it>` (new) keeps
+  them out. Run gold-leak.py over every set before training it, and whenever gold grows.
+- **The mask-only set is dirty.** Of real-judged-1's 1,939 photos (t4 and t5: 10 % of draws), the 143 the review has seen since:
+  58 dropped (41 %: Prisjakt and other shop renders, duplicates), and 83 of the 85 kept needed their auto mask fixed. Unreviewed
+  photos are not trained on any more: real photos = reviewed sets only (no MASKS=).
+- **The reviews themselves:** `audit-reviews.py` flags 256 of the 1,396 kept photos (about 200 confirmed values both readers read
+  otherwise, 22 near duplicates, 10 kept with a render-like reason, 17 masks at the frame edge, 5 with holes or in pieces).
+  They are the labeller's `audit/recheck.txt` now (made 2026-11-11 22:50, before new photos; the old list kept as
+  `recheck-2026-11-10.txt`); about 11 batches.
+- **Key boxes:** `real-finder/finder-boxes-clean-2.jsonl` on the Studio: 589 of 603 (without the 5 gold photos and 9 the review
+  dropped: cut-outs on white, a render, a part of a board); the left-out ids in `leave-out-2026-11-11.txt` beside it.
+- **Gold:** `audit-gold.py --runs t5,t4,t3`: 487 flags on 251 photos (427 answers all three dispute, 42 corners, 13 masks at the
+  frame, 5 answer contradictions: apple-keyboard-ii-mitsumi en-GB on ANSI, logitech-k270-computer-keyboard en-US on ISO,
+  ibm-model-f-xt German ISO vs its catalog none, cherry-g84-4400ppagb-01 ISO vs catalog ANSI, apple-iie-bilby ANSI vs catalog
+  none). Most disputes were looked at on 2026-11-10 and the teachers are wrong (Topre, buckling spring, the renders' exposure
+  rule); the ones on photos added since, and the 5 contradictions, still need a look by eye.
+- **Not audited yet:** the synthetic sets (labels by construction; profile is the weakest head at 0.40 and 110 of the gold
+  disputes, so check that renders and gold mean the same by each profile name).
+- **The Studio rebooted at 21:55** (not us; Darkbloom came back as the Sandbox agent, the owner had switched it at 20:26 and
+  paused its relay at 21:35). Its Tailscale did not come back (the Pro cannot reach it either): reach it as
+  `vidars-mac-studio.local` (memory: LAN fallback); the owner restarts Tailscale. reader-studio.sh's Darkbloom check now
+  knows the Sandbox agent.
+- **Then, in order:** the recheck batches done; the gold contradictions and new disputes looked at; profile names checked
+  across renders and gold; real-reviewed-5 with `--leave-out`, gold-leak.py on it (0); then the next teacher from t5 (or t3:
+  decide on the clean comparison) with REAL=real-reviewed-5 at 0.2, no MASKS, KEY_REAL=finder-boxes-clean-2.jsonl.
+
+**2026-11-11, 12:30 (the teacher first, proven).** The owner: "let's make sure the big model is actually insanely good
+... we must prove that it beats it 100%"; r7 (the student) waits until the owner says the teacher is good enough.
+`eval/scoreboard.py` (new) puts every t-run and the live r3 side by side against the game plan's targets
+(`eval/scoreboard.md`); run it after every scored run. Where it stands (t3, the best teacher):
+- **Beats r3 on every pass 1 measure**, by far: mask 0.932 (0.839), layout 0.890 (0.746), size 0.906 (0.771),
+  standard 0.906 (0.849), language 0.809 (0.648), build 0.699 (0.472), profile 0.403 (0.212); built board 0.803 (0.749).
+- **Does not beat the live key finder f1**: keys found 0.836 / 0.986 (f1 0.842 / 0.990); every key right on public
+  references 0.215 (f1 0.169) is better. The key head must clearly pass f1 before the teacher can teach keys.
+- **Targets met:** mask mean only. Short: corners 0.035 (≤ 0.03), layout, size, standard about 0.90 (≥ 0.95),
+  24 gold photos with a mask under 0.75 (target none), legends on the built board 0.708 (≥ 0.99: pass 2, k3 and a1,
+  not the teacher's step 1).
+- **The 24 bad masks:** 17 from the wide set; computers with a keyboard built in (Seven-S terminal, IBM 5150, Luxor
+  ABC 800/806/1600, Apple IIc), laptops and tablet keyboards gold does not mark as laptops (MacBooks, PowerBooks,
+  iPad Magic Keyboard, Surface), a wrist rest, split pairs (ErgoDox, an Atreus beside an Anne Pro 2).
+- **Levers, in order:** (1) labelled real photos from the review (running; language, build, profile, and the names);
+  (2) the label-share fix (t5, tonight); (3) the new layouts (t5 has them); (4) the teacher is not bound to the
+  browser: step 1 at 768 px instead of 512 (language and profile are a few pixels at 512: pass 1 reads them 69 % and
+  34 % even on renders), tried on equal terms against 512 after t5, with a fit test first for the Studio's 86 GB cap;
+  (5) the bad-mask kinds above as training data (built-in, laptop, wrist rest, split), real and rendered; (6) the key
+  head against f1: more real key boxes (603 now).
+
 **2026-11-11, 11:45 (the goal from here: more photos reviewed by eye).** The owner agreed: profile (0.40 on gold),
 build (0.70) and language (0.81) need real labels, and the review by eye is the bottleneck, so the desk must never run
 dry and the models retrain on each new reviewed set. Done:

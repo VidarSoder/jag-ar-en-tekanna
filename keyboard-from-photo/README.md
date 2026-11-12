@@ -112,7 +112,10 @@ keyboard-from-photo/
     │                      scored against it (own README)
     ├── end-to-end/        the whole chain scored on the references: the built keyboard put back on the photo, keys
     │                      found and made up, sizes, legends, colours, outline (own README)
-    └── teachers/          which offline mask teacher labels the real training photos, tried on gold (own README)
+    ├── teachers/          which offline mask teacher labels the real training photos, tried on gold (own README)
+    ├── scoreboard.py      every big teacher run and the live r3 side by side on gold and the references, against
+    │                      the game plan's targets (from the runs' own scores)
+    └── scoreboard.md      what it last wrote
 ```
 
 Add folders as the work needs them, grouped by responsibility as in mug-from-photo (`app/`,

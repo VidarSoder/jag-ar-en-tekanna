@@ -2,48 +2,48 @@
  "run": "t3",
  "summary": {
   "maskIoU": {
-   "mean": 0.9324,
-   "n": 297
+   "mean": 0.9342,
+   "n": 308
   },
   "cornerErr": {
-   "mean": 0.0348,
-   "n": 297
+   "mean": 0.0345,
+   "n": 308
   },
   "colourErr": {
-   "mean": 0.0974,
-   "n": 297
+   "mean": 0.0976,
+   "n": 308
   },
   "ref": {
-   "mean": 0.8902,
-   "n": 173
+   "mean": 0.8634,
+   "n": 183
   },
   "language": {
-   "mean": 0.8095,
-   "n": 210
+   "mean": 0.7436,
+   "n": 234
   },
   "standard": {
-   "mean": 0.9057,
-   "n": 297
+   "mean": 0.8994,
+   "n": 308
   },
   "size": {
-   "mean": 0.9057,
-   "n": 297
+   "mean": 0.9058,
+   "n": 308
   },
   "profile": {
-   "mean": 0.4025,
-   "n": 236
+   "mean": 0.41,
+   "n": 239
   },
   "build": {
-   "mean": 0.6985,
-   "n": 199
+   "mean": 0.6195,
+   "n": 226
   },
   "exposure": {
-   "mean": 0.862,
-   "n": 297
+   "mean": 0.8669,
+   "n": 308
   },
   "split": {
-   "mean": 0.9933,
-   "n": 297
+   "mean": 0.9935,
+   "n": 308
   }
  },
  "laptops": {
@@ -60,8 +60,8 @@
    "n": 14
   },
   "language": {
-   "mean": 0.6,
-   "n": 10
+   "mean": 0.5455,
+   "n": 11
   },
   "standard": {
    "mean": 0.5714,
@@ -206,7 +206,7 @@
     "standard": "ansi",
     "size": "60",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -490,7 +490,7 @@
     "standard": "ansi",
     "size": "100",
     "profile": "oem",
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -507,6 +507,7 @@
     "standard": true,
     "size": true,
     "profile": false,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -519,7 +520,7 @@
    "laptop": false,
    "maskIoU": 0.4176,
    "read": {
-    "ref": "catalog:apple-iie",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "none",
     "size": "other",
@@ -971,8 +972,8 @@
    },
    "answer": {
     "ref": null,
-    "language": null,
-    "standard": "none",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "100",
     "profile": "chiclet",
     "build": "scissor-membrane",
@@ -987,6 +988,7 @@
     }
    },
    "right": {
+    "language": false,
     "standard": false,
     "size": true,
     "profile": false,
@@ -1040,8 +1042,8 @@
    },
    "answer": {
     "ref": null,
-    "language": null,
-    "standard": "none",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
@@ -1056,6 +1058,7 @@
     }
    },
    "right": {
+    "language": false,
     "standard": false,
     "size": true,
     "profile": true,
@@ -1699,7 +1702,7 @@
    "laptop": false,
    "maskIoU": 0.9895,
    "read": {
-    "ref": "catalog:ibm-model-f-at",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "none",
     "size": "other",
@@ -1837,7 +1840,7 @@
    "laptop": false,
    "maskIoU": 0.909,
    "read": {
-    "ref": "qmk:fullsize_iso",
+    "ref": "qmk:fullsize_jis",
     "language": "de-DE",
     "standard": "iso",
     "size": "other",
@@ -2650,7 +2653,7 @@
     "standard": "iso",
     "size": "100",
     "profile": null,
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -2666,6 +2669,7 @@
     "language": true,
     "standard": true,
     "size": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -2719,7 +2723,7 @@
     "standard": "iso",
     "size": "100",
     "profile": null,
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -2735,6 +2739,7 @@
     "language": false,
     "standard": true,
     "size": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -2783,7 +2788,7 @@
     "accentCap": "#c07c4c"
    },
    "answer": {
-    "ref": "qmk:ortho_4x12",
+    "ref": "qmk:planck_mit",
     "language": "en-US",
     "standard": "none",
     "size": "40",
@@ -2800,7 +2805,7 @@
     }
    },
    "right": {
-    "ref": true,
+    "ref": false,
     "language": true,
     "standard": true,
     "size": false,
@@ -2858,7 +2863,7 @@
     "standard": "ansi",
     "size": "60",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -2998,7 +3003,7 @@
     "standard": "ansi",
     "size": "65",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -3069,7 +3074,7 @@
     "standard": "ansi",
     "size": "65",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -3139,7 +3144,7 @@
     "standard": "ansi",
     "size": "100",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -3210,7 +3215,7 @@
     "standard": "ansi",
     "size": "tkl",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -3734,7 +3739,7 @@
    "laptop": false,
    "maskIoU": 0.9833,
    "read": {
-    "ref": "catalog:apple-iie-platinum",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "none",
     "size": "other",
@@ -4120,9 +4125,9 @@
     "accentCap": "#777c9b"
    },
    "answer": {
-    "ref": null,
-    "language": null,
-    "standard": "none",
+    "ref": "qmk:fullsize_jis",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "100",
     "profile": "oem",
     "build": "mx-plate-pcb",
@@ -4137,6 +4142,8 @@
     }
    },
    "right": {
+    "ref": false,
+    "language": false,
     "standard": false,
     "size": true,
     "profile": true,
@@ -4194,7 +4201,7 @@
     "standard": "ansi",
     "size": "60",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -4260,11 +4267,11 @@
    },
    "answer": {
     "ref": null,
-    "language": null,
-    "standard": "none",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "60",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -4276,6 +4283,7 @@
     }
    },
    "right": {
+    "language": false,
     "standard": false,
     "size": true,
     "profile": false,
@@ -4468,7 +4476,7 @@
     "accentCap": "#ca5f3f"
    },
    "answer": {
-    "ref": null,
+    "ref": "qmk:96_ansi",
     "language": null,
     "standard": "ansi",
     "size": "other",
@@ -4485,6 +4493,7 @@
     }
    },
    "right": {
+    "ref": false,
     "standard": true,
     "size": true,
     "profile": true,
@@ -4538,7 +4547,7 @@
    },
    "answer": {
     "ref": "qmk:65_ansi",
-    "language": null,
+    "language": "ja-JP",
     "standard": "ansi",
     "size": "65",
     "profile": "dsa",
@@ -4555,6 +4564,7 @@
    },
    "right": {
     "ref": false,
+    "language": false,
     "standard": true,
     "size": true,
     "profile": false,
@@ -4965,7 +4975,7 @@
     "standard": "ansi",
     "size": "100",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -5275,7 +5285,7 @@
    "laptop": false,
    "maskIoU": 0.9442,
    "read": {
-    "ref": "catalog:nuphy-air96-v2",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "ansi",
     "size": "other",
@@ -5596,7 +5606,7 @@
     "standard": "ansi",
     "size": "60",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -5667,7 +5677,7 @@
     "standard": "ansi",
     "size": "60",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -5738,7 +5748,7 @@
     "standard": "ansi",
     "size": "60",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -7249,7 +7259,7 @@
    "laptop": false,
    "maskIoU": 0.9822,
    "read": {
-    "ref": "catalog:ibm-model-f-at",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "none",
     "size": "other",
@@ -7572,7 +7582,7 @@
     "standard": "iso",
     "size": "100",
     "profile": null,
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -7588,6 +7598,7 @@
     "language": true,
     "standard": true,
     "size": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -8064,7 +8075,7 @@
     "standard": "ansi",
     "size": "tkl",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -9113,8 +9124,8 @@
    },
    "answer": {
     "ref": null,
-    "language": null,
-    "standard": "none",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
@@ -9129,6 +9140,7 @@
     }
    },
    "right": {
+    "language": false,
     "standard": false,
     "size": true,
     "profile": true,
@@ -9775,7 +9787,7 @@
    "laptop": false,
    "maskIoU": 0.9951,
    "read": {
-    "ref": "catalog:apple-macbook-ansi",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "ansi",
     "size": "other",
@@ -10195,7 +10207,7 @@
    "laptop": false,
    "maskIoU": 0.9797,
    "read": {
-    "ref": "catalog:ibm-model-f-xt",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "none",
     "size": "other",
@@ -10232,7 +10244,7 @@
    },
    "answer": {
     "ref": null,
-    "language": null,
+    "language": "ja-JP",
     "standard": "none",
     "size": "other",
     "profile": null,
@@ -10248,6 +10260,7 @@
     }
    },
    "right": {
+    "language": false,
     "standard": true,
     "size": true,
     "exposure": true,
@@ -10332,7 +10345,7 @@
    "laptop": false,
    "maskIoU": 0.9934,
    "read": {
-    "ref": "catalog:ibm-model-f-xt",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "none",
     "size": "other",
@@ -10369,7 +10382,7 @@
    },
    "answer": {
     "ref": null,
-    "language": null,
+    "language": "ja-JP",
     "standard": "none",
     "size": "other",
     "profile": null,
@@ -10385,6 +10398,7 @@
     }
    },
    "right": {
+    "language": false,
     "standard": true,
     "size": true,
     "exposure": true,
@@ -10676,7 +10690,7 @@
    "laptop": false,
    "maskIoU": 0.9934,
    "read": {
-    "ref": "catalog:commodore-64",
+    "ref": "qmk:fullsize_jis",
     "language": "de-DE",
     "standard": "none",
     "size": "other",
@@ -11165,7 +11179,7 @@
    "laptop": false,
    "maskIoU": 0.9856,
    "read": {
-    "ref": "qmk:fullsize_iso_wkl",
+    "ref": "qmk:fullsize_jis",
     "language": "en-GB",
     "standard": "none",
     "size": "other",
@@ -11556,7 +11570,7 @@
     "standard": "none",
     "size": "other",
     "profile": "oem",
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -11572,6 +11586,7 @@
     "standard": true,
     "size": true,
     "profile": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -11690,8 +11705,8 @@
    },
    "answer": {
     "ref": null,
-    "language": null,
-    "standard": "none",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
@@ -11706,6 +11721,7 @@
     }
    },
    "right": {
+    "language": false,
     "standard": false,
     "size": true,
     "profile": true,
@@ -11900,7 +11916,7 @@
     "standard": "ansi",
     "size": "100",
     "profile": "oem",
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -11917,6 +11933,7 @@
     "standard": true,
     "size": true,
     "profile": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12039,7 +12056,7 @@
     "standard": "none",
     "size": "other",
     "profile": "oem",
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -12056,6 +12073,7 @@
     "standard": true,
     "size": true,
     "profile": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12109,7 +12127,7 @@
     "standard": "none",
     "size": "other",
     "profile": "oem",
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -12125,6 +12143,7 @@
     "standard": true,
     "size": true,
     "profile": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12178,7 +12197,7 @@
     "standard": "ansi",
     "size": "tkl",
     "profile": null,
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -12194,6 +12213,7 @@
     "language": true,
     "standard": true,
     "size": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12247,7 +12267,7 @@
     "standard": "iso",
     "size": "other",
     "profile": null,
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -12263,6 +12283,7 @@
     "language": false,
     "standard": false,
     "size": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12316,7 +12337,7 @@
     "standard": "none",
     "size": "other",
     "profile": null,
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -12332,6 +12353,7 @@
     "language": false,
     "standard": true,
     "size": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12385,7 +12407,7 @@
     "standard": "ansi",
     "size": "tkl",
     "profile": null,
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -12401,6 +12423,7 @@
     "language": true,
     "standard": true,
     "size": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12454,7 +12477,7 @@
     "standard": "iso",
     "size": "100",
     "profile": null,
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -12469,6 +12492,7 @@
     "ref": true,
     "standard": true,
     "size": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12522,7 +12546,7 @@
     "standard": "iso",
     "size": "100",
     "profile": null,
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -12537,6 +12561,7 @@
     "ref": false,
     "standard": true,
     "size": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12590,7 +12615,7 @@
     "standard": "ansi",
     "size": "100",
     "profile": null,
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -12606,6 +12631,7 @@
     "language": true,
     "standard": true,
     "size": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -12686,7 +12712,7 @@
    "laptop": false,
    "maskIoU": 0.9869,
    "read": {
-    "ref": "qmk:fullsize_ansi",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "ansi",
     "size": "other",
@@ -13632,9 +13658,9 @@
     "accentCap": "#3673b4"
    },
    "answer": {
-    "ref": null,
-    "language": null,
-    "standard": "none",
+    "ref": "qmk:fullsize_jis",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "100",
     "profile": "oem",
     "build": "rubber-dome-membrane",
@@ -13649,6 +13675,8 @@
     }
    },
    "right": {
+    "ref": false,
+    "language": false,
     "standard": false,
     "size": true,
     "profile": false,
@@ -14014,7 +14042,7 @@
    "laptop": false,
    "maskIoU": 0.9927,
    "read": {
-    "ref": "catalog:apple-macbook-ansi",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "none",
     "size": "other",
@@ -14051,7 +14079,7 @@
    },
    "answer": {
     "ref": null,
-    "language": null,
+    "language": "ja-JP",
     "standard": "none",
     "size": "other",
     "profile": "low-profile",
@@ -14067,6 +14095,7 @@
     }
    },
    "right": {
+    "language": false,
     "standard": true,
     "size": true,
     "profile": false,
@@ -14365,7 +14394,7 @@
    "laptop": false,
    "maskIoU": 0.9077,
    "read": {
-    "ref": "catalog:ibm-model-f-xt",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "none",
     "size": "other",
@@ -14504,7 +14533,7 @@
    "laptop": false,
    "maskIoU": 0.9516,
    "read": {
-    "ref": "catalog:ibm-model-f-at",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "ansi",
     "size": "other",
@@ -14959,7 +14988,7 @@
     "standard": "ansi",
     "size": "100",
     "profile": null,
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -14975,6 +15004,7 @@
     "language": true,
     "standard": true,
     "size": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -15305,7 +15335,7 @@
    },
    "answer": {
     "ref": "catalog:glorious-gmmk-pro",
-    "language": null,
+    "language": "ja-JP",
     "standard": "ansi",
     "size": "75",
     "profile": "xda",
@@ -15322,6 +15352,7 @@
    },
    "right": {
     "ref": false,
+    "language": false,
     "standard": true,
     "size": true,
     "profile": false,
@@ -15899,6 +15930,701 @@
    "colourErr": 0.0601
   },
   {
+   "id": "ibm-1390572-5250-keyboard",
+   "set": "keyboards",
+   "laptop": false,
+   "maskIoU": 0.9804,
+   "read": {
+    "ref": "catalog:ibm-model-f-xt",
+    "language": "en-GB",
+    "standard": "none",
+    "size": "other",
+    "profile": "low-profile",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "ibm-model-m"
+   },
+   "corners": [
+    [
+     0.1364,
+     0.2268
+    ],
+    [
+     0.8913,
+     0.2261
+    ],
+    [
+     0.9522,
+     0.9099
+    ],
+    [
+     0.0851,
+     0.9069
+    ]
+   ],
+   "colours": {
+    "case": "#a19f99",
+    "alphaCap": "#bab5ac",
+    "alphaLegend": "#2f2c25",
+    "modifierCap": "#88857e",
+    "accentCap": "#a67756"
+   },
+   "answer": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": "buckling-spring",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#c6c0b2",
+     "alphaCap": "#cdc6be",
+     "alphaLegend": "#2b2b2b",
+     "modifierCap": "#837d72",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "language": false,
+    "standard": true,
+    "size": true,
+    "build": false,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0113,
+   "colourErr": 0.0605
+  },
+  {
+   "id": "ibm-1394204-keyboard-carpet",
+   "set": "keyboards",
+   "laptop": false,
+   "maskIoU": 0.9938,
+   "read": {
+    "ref": "catalog:ibm-model-m-101",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "ibm-model-m"
+   },
+   "corners": [
+    [
+     0.0674,
+     0.1568
+    ],
+    [
+     0.9089,
+     0.1418
+    ],
+    [
+     0.9686,
+     0.6091
+    ],
+    [
+     0.019,
+     0.6357
+    ]
+   ],
+   "colours": {
+    "case": "#95978f",
+    "alphaCap": "#cdcac1",
+    "alphaLegend": "#2c2a22",
+    "modifierCap": "#7d7b6e",
+    "accentCap": "#5b845d"
+   },
+   "answer": {
+    "ref": "qmk:fullsize_ansi_wkl",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "100",
+    "profile": null,
+    "build": "buckling-spring",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#b2afaa",
+     "alphaCap": "#b8b3ad",
+     "alphaLegend": "#2b2b2b",
+     "modifierCap": "#938f86",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "ref": true,
+    "language": true,
+    "standard": true,
+    "size": true,
+    "build": false,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0089,
+   "colourErr": 0.0722
+  },
+  {
+   "id": "ibm-model-m-71g4622",
+   "set": "keyboards",
+   "laptop": false,
+   "maskIoU": 0.9955,
+   "read": {
+    "ref": "qmk:fullsize_iso_wkl",
+    "language": "en-GB",
+    "standard": "iso",
+    "size": "100",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "ibm-model-m"
+   },
+   "corners": [
+    [
+     0.0945,
+     0.2915
+    ],
+    [
+     0.9187,
+     0.2933
+    ],
+    [
+     0.954,
+     0.758
+    ],
+    [
+     0.0683,
+     0.779
+    ]
+   ],
+   "colours": {
+    "case": "#b8bab1",
+    "alphaCap": "#d0d0c9",
+    "alphaLegend": "#252420",
+    "modifierCap": "#8d9187",
+    "accentCap": "#656a6c"
+   },
+   "answer": {
+    "ref": "qmk:fullsize_iso_wkl",
+    "language": null,
+    "standard": "iso",
+    "size": "100",
+    "profile": null,
+    "build": "buckling-spring",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#a9aeae",
+     "alphaCap": "#bfc4c7",
+     "alphaLegend": "#2b2b2b",
+     "modifierCap": "#858784",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "ref": true,
+    "standard": true,
+    "size": true,
+    "build": false,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0099,
+   "colourErr": 0.0346
+  },
+  {
+   "id": "ibm-model-f-at-keyboard",
+   "set": "keyboards",
+   "laptop": false,
+   "maskIoU": 0.989,
+   "read": {
+    "ref": "catalog:ibm-model-f-at",
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "mt3",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.0501,
+     0.1998
+    ],
+    [
+     0.9545,
+     0.2194
+    ],
+    [
+     0.9927,
+     0.9361
+    ],
+    [
+     0.0142,
+     0.9263
+    ]
+   ],
+   "colours": {
+    "case": "#c2bdb3",
+    "alphaCap": "#bebab0",
+    "alphaLegend": "#2e3330",
+    "modifierCap": "#8c877e",
+    "accentCap": "#94718e"
+   },
+   "answer": {
+    "ref": null,
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": "buckling-spring",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#e2dfd6",
+     "alphaCap": "#e1dfdb",
+     "alphaLegend": "#2b2b2b",
+     "modifierCap": "#a19e95",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "language": true,
+    "standard": true,
+    "size": true,
+    "build": false,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0161,
+   "colourErr": 0.0977
+  },
+  {
+   "id": "ibm-model-m-ps2-with-mouse",
+   "set": "keyboards",
+   "laptop": false,
+   "maskIoU": 0.9798,
+   "read": {
+    "ref": "qmk:fullsize_iso_wkl",
+    "language": "sv-SE",
+    "standard": "iso",
+    "size": "100",
+    "profile": "low-profile",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.1162,
+     0.4181
+    ],
+    [
+     0.6883,
+     0.3061
+    ],
+    [
+     0.787,
+     0.5956
+    ],
+    [
+     0.1326,
+     0.7671
+    ]
+   ],
+   "colours": {
+    "case": "#dad8d5",
+    "alphaCap": "#d9d6d1",
+    "alphaLegend": "#292826",
+    "modifierCap": "#9d968f",
+    "accentCap": "#875e4b"
+   },
+   "answer": {
+    "ref": "qmk:fullsize_iso_wkl",
+    "language": "sv-SE",
+    "standard": "iso",
+    "size": "100",
+    "profile": null,
+    "build": "buckling-spring",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#d5cebe",
+     "alphaCap": "#dbd5c2",
+     "alphaLegend": "#2b2b2b",
+     "modifierCap": "#a9a597",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "ref": true,
+    "language": true,
+    "standard": true,
+    "size": true,
+    "build": false,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0034,
+   "colourErr": 0.033
+  },
+  {
+   "id": "hhkb-pro2-white-blank",
+   "set": "keyboards",
+   "laptop": false,
+   "maskIoU": 0.9682,
+   "read": {
+    "ref": "qmk:60_hhkb",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "hhkb"
+   },
+   "corners": [
+    [
+     0.0247,
+     0.1702
+    ],
+    [
+     0.9771,
+     0.1715
+    ],
+    [
+     0.9668,
+     0.8278
+    ],
+    [
+     0.0319,
+     0.8151
+    ]
+   ],
+   "colours": {
+    "case": "#c2c3c3",
+    "alphaCap": "#d6cfcb",
+    "alphaLegend": "#989ca4",
+    "modifierCap": "#bbbbbc",
+    "accentCap": "#3b72b2"
+   },
+   "answer": {
+    "ref": "qmk:60_hhkb",
+    "language": null,
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "topre",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#e5e2da",
+     "alphaCap": "#e6e3dc",
+     "alphaLegend": "#e6e3dc",
+     "modifierCap": "#c4c3be",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "ref": true,
+    "standard": true,
+    "size": true,
+    "profile": true,
+    "build": false,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.004,
+   "colourErr": 0.1196
+  },
+  {
+   "id": "hhkb-pro-hybrid-type-s",
+   "set": "keyboards",
+   "laptop": false,
+   "maskIoU": 0.9827,
+   "read": {
+    "ref": "qmk:60_hhkb",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "hhkb"
+   },
+   "corners": [
+    [
+     0.0083,
+     0.0761
+    ],
+    [
+     0.987,
+     0.0756
+    ],
+    [
+     0.9864,
+     0.9797
+    ],
+    [
+     0.007,
+     0.9491
+    ]
+   ],
+   "colours": {
+    "case": "#8a9193",
+    "alphaCap": "#a2a5a5",
+    "alphaLegend": "#7c7885",
+    "modifierCap": "#798996",
+    "accentCap": "#1a6cad"
+   },
+   "answer": {
+    "ref": "qmk:60_hhkb",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "60",
+    "profile": "oem",
+    "build": "topre",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#303236",
+     "alphaCap": "#3a3b3e",
+     "alphaLegend": "#6a6b6e",
+     "modifierCap": "#3a3b3e",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "ref": true,
+    "language": true,
+    "standard": true,
+    "size": true,
+    "profile": true,
+    "build": false,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0075,
+   "colourErr": 0.2856
+  },
+  {
+   "id": "realforce-91ubk-jis",
+   "set": "keyboards",
+   "laptop": false,
+   "maskIoU": 0.9943,
+   "read": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.0251,
+     0.2357
+    ],
+    [
+     0.9773,
+     0.2368
+    ],
+    [
+     0.9885,
+     0.8018
+    ],
+    [
+     0.0157,
+     0.8084
+    ]
+   ],
+   "colours": {
+    "case": "#3b3738",
+    "alphaCap": "#2a282a",
+    "alphaLegend": "#777572",
+    "modifierCap": "#292729",
+    "accentCap": "#b88a8d"
+   },
+   "answer": {
+    "ref": "qmk:tkl_jis",
+    "language": "ja-JP",
+    "standard": "jis",
+    "size": "tkl",
+    "profile": "oem",
+    "build": "topre",
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#262728",
+     "alphaCap": "#2f3232",
+     "alphaLegend": "#6b6b6b",
+     "modifierCap": "#2b2d2e",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "ref": false,
+    "language": false,
+    "standard": false,
+    "size": true,
+    "profile": true,
+    "build": false,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0127,
+   "colourErr": 0.0386
+  },
+  {
+   "id": "elecom-tk-fbm119-jis",
+   "set": "keyboards",
+   "laptop": false,
+   "maskIoU": 0.987,
+   "read": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "dsa",
+    "build": "rubber-dome-membrane",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.1267,
+     0.1596
+    ],
+    [
+     0.9101,
+     0.2253
+    ],
+    [
+     0.9397,
+     0.8337
+    ],
+    [
+     0.0161,
+     0.6437
+    ]
+   ],
+   "colours": {
+    "case": "#373939",
+    "alphaCap": "#434342",
+    "alphaLegend": "#d8d9d7",
+    "modifierCap": "#393d3c",
+    "accentCap": "#866782"
+   },
+   "answer": {
+    "ref": null,
+    "language": "ja-JP",
+    "standard": "jis",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#26282d",
+     "alphaCap": "#22242a",
+     "alphaLegend": "#e6e6e6",
+     "modifierCap": "#22242a",
+     "accentCap": null
+    }
+   },
+   "right": {
+    "language": false,
+    "standard": false,
+    "size": false,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0143,
+   "colourErr": 0.0791
+  },
+  {
+   "id": "toshiba-pasopia-7",
+   "set": "keyboards",
+   "laptop": false,
+   "maskIoU": 0.9799,
+   "read": {
+    "ref": "qmk:fullsize_jis",
+    "language": "en-US",
+    "standard": "none",
+    "size": "other",
+    "profile": "mt3",
+    "build": "mx-plate-pcb",
+    "exposure": "framed",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.0354,
+     0.0797
+    ],
+    [
+     0.9683,
+     0.0895
+    ],
+    [
+     0.9599,
+     0.893
+    ],
+    [
+     0.0336,
+     0.899
+    ]
+   ],
+   "colours": {
+    "case": "#aeaa99",
+    "alphaCap": "#bab8a9",
+    "alphaLegend": "#262521",
+    "modifierCap": "#5c5b51",
+    "accentCap": "#95526e"
+   },
+   "answer": {
+    "ref": null,
+    "language": "ja-JP",
+    "standard": "none",
+    "size": "other",
+    "profile": null,
+    "build": null,
+    "exposure": "framed",
+    "split": "unibody",
+    "colours": {
+     "case": "#6b3130",
+     "alphaCap": "#dedfda",
+     "alphaLegend": "#222222",
+     "modifierCap": "#8d8e88",
+     "accentCap": "#3e8a4a"
+    }
+   },
+   "right": {
+    "language": false,
+    "standard": true,
+    "size": true,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.1828,
+   "colourErr": 0.1984
+  },
+  {
    "id": "atreus-and-anne-pro-2",
    "set": "wide",
    "laptop": false,
@@ -16184,7 +16910,7 @@
    "laptop": false,
    "maskIoU": 0.986,
    "read": {
-    "ref": "catalog:commodore-64",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "none",
     "size": "other",
@@ -16253,7 +16979,7 @@
    "laptop": false,
    "maskIoU": 0.9479,
    "read": {
-    "ref": "catalog:ibm-model-f-xt",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "none",
     "size": "other",
@@ -16290,7 +17016,7 @@
    },
    "answer": {
     "ref": null,
-    "language": null,
+    "language": "ja-JP",
     "standard": "none",
     "size": "other",
     "profile": "oem",
@@ -16306,6 +17032,7 @@
     }
    },
    "right": {
+    "language": false,
     "standard": true,
     "size": true,
     "profile": false,
@@ -16528,7 +17255,7 @@
    "laptop": false,
    "maskIoU": 0.9883,
    "read": {
-    "ref": "catalog:drop-shift-v2",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "ansi",
     "size": "other",
@@ -16808,7 +17535,7 @@
    "laptop": false,
    "maskIoU": 0.9569,
    "read": {
-    "ref": "catalog:apple-ii-plus",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "none",
     "size": "other",
@@ -16845,7 +17572,7 @@
    },
    "answer": {
     "ref": null,
-    "language": null,
+    "language": "ja-JP",
     "standard": "none",
     "size": "other",
     "profile": "oem",
@@ -16861,6 +17588,7 @@
     }
    },
    "right": {
+    "language": false,
     "standard": true,
     "size": true,
     "profile": false,
@@ -17119,8 +17847,8 @@
    },
    "answer": {
     "ref": null,
-    "language": null,
-    "standard": "none",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "other",
     "profile": "chiclet",
     "build": "scissor-membrane",
@@ -17135,6 +17863,7 @@
     }
    },
    "right": {
+    "language": false,
     "standard": false,
     "size": true,
     "profile": true,
@@ -18173,7 +18902,7 @@
     "standard": "ansi",
     "size": "65",
     "profile": "oem",
-    "build": "rubber-dome-membrane",
+    "build": "topre",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -18628,7 +19357,7 @@
    "laptop": false,
    "maskIoU": 0.8457,
    "read": {
-    "ref": "catalog:commodore-64",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "none",
     "size": "other",
@@ -18696,7 +19425,7 @@
    "laptop": true,
    "maskIoU": 0.4925,
    "read": {
-    "ref": "catalog:logitech-k400-plus",
+    "ref": "qmk:fullsize_jis",
     "language": "en-GB",
     "standard": "none",
     "size": "other",
@@ -19572,8 +20301,8 @@
    },
    "answer": {
     "ref": null,
-    "language": null,
-    "standard": "none",
+    "language": "ja-JP",
+    "standard": "jis",
     "size": "other",
     "profile": null,
     "build": null,
@@ -19588,6 +20317,7 @@
     }
    },
    "right": {
+    "language": false,
     "standard": false,
     "size": false,
     "exposure": true,
@@ -19671,7 +20401,7 @@
    "laptop": false,
    "maskIoU": 0.763,
    "read": {
-    "ref": "catalog:ibm-model-f-xt",
+    "ref": "qmk:fullsize_jis",
     "language": "de-DE",
     "standard": "none",
     "size": "other",
@@ -19738,7 +20468,7 @@
    "laptop": false,
    "maskIoU": 0.9757,
    "read": {
-    "ref": "catalog:ibm-model-f-at",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "ansi",
     "size": "other",
@@ -19872,7 +20602,7 @@
    "laptop": false,
    "maskIoU": 0.993,
    "read": {
-    "ref": "catalog:ibm-model-f-at",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "none",
     "size": "other",
@@ -20076,7 +20806,7 @@
    "laptop": false,
    "maskIoU": 0.9315,
    "read": {
-    "ref": "qmk:ortho_4x12",
+    "ref": "qmk:fullsize_jis",
     "language": "de-DE",
     "standard": "none",
     "size": "other",
@@ -20684,7 +21414,7 @@
    "laptop": false,
    "maskIoU": 0.9672,
    "read": {
-    "ref": "qmk:65_iso",
+    "ref": "qmk:fullsize_jis",
     "language": "nb-NO",
     "standard": "none",
     "size": "other",
@@ -20752,7 +21482,7 @@
    "laptop": false,
    "maskIoU": 0.9932,
    "read": {
-    "ref": "catalog:apple-iie",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "none",
     "size": "other",
@@ -20956,7 +21686,7 @@
    "laptop": false,
    "maskIoU": 0.993,
    "read": {
-    "ref": "catalog:apple-ii-plus",
+    "ref": "qmk:fullsize_jis",
     "language": "en-US",
     "standard": "none",
     "size": "other",
@@ -21024,7 +21754,7 @@
    "laptop": false,
    "maskIoU": 0.9692,
    "read": {
-    "ref": "qmk:ortho_4x12",
+    "ref": "qmk:fullsize_jis",
     "language": "de-DE",
     "standard": "none",
     "size": "other",
@@ -21133,7 +21863,7 @@
     "standard": "ansi",
     "size": "100",
     "profile": null,
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -21149,6 +21879,7 @@
     "language": true,
     "standard": true,
     "size": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -21540,7 +22271,7 @@
     "standard": "none",
     "size": "other",
     "profile": null,
-    "build": null,
+    "build": "buckling-spring",
     "exposure": "framed",
     "split": "unibody",
     "colours": {
@@ -21554,6 +22285,7 @@
    "right": {
     "standard": true,
     "size": true,
+    "build": false,
     "exposure": true,
     "split": true
    },
@@ -21768,6 +22500,76 @@
    },
    "cornerErr": 0.0581,
    "colourErr": 0.0729
+  },
+  {
+   "id": "logitech-k855-jis-store",
+   "set": "wide",
+   "laptop": false,
+   "maskIoU": 0.9711,
+   "read": {
+    "ref": "qmk:tkl_ansi",
+    "language": "en-US",
+    "standard": "ansi",
+    "size": "tkl",
+    "profile": "low-profile",
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "model": "none"
+   },
+   "corners": [
+    [
+     0.1497,
+     0.2557
+    ],
+    [
+     0.9034,
+     0.3737
+    ],
+    [
+     0.9452,
+     0.8934
+    ],
+    [
+     0.0234,
+     0.6497
+    ]
+   ],
+   "colours": {
+    "case": "#909392",
+    "alphaCap": "#7c7e7d",
+    "alphaLegend": "#d1d5d3",
+    "modifierCap": "#636b73",
+    "accentCap": "#d15738"
+   },
+   "answer": {
+    "ref": "qmk:tkl_jis",
+    "language": "ja-JP",
+    "standard": "jis",
+    "size": "tkl",
+    "profile": null,
+    "build": "mx-plate-pcb",
+    "exposure": "floating",
+    "split": "unibody",
+    "colours": {
+     "case": "#93a9c9",
+     "alphaCap": "#8fa3bb",
+     "alphaLegend": "#f0f0f0",
+     "modifierCap": "#4a5f7a",
+     "accentCap": "#e0601c"
+    }
+   },
+   "right": {
+    "ref": false,
+    "language": false,
+    "standard": false,
+    "size": true,
+    "build": true,
+    "exposure": true,
+    "split": true
+   },
+   "cornerErr": 0.0124,
+   "colourErr": 0.0996
   }
  ]
 }

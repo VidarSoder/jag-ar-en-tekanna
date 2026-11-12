@@ -302,6 +302,9 @@ training/
 │   ├── make-real-set.py  the one real set the trainer reads (REAL=<folder>): the reviewed set first (exact masks,
 │   │                  confirmed values), then every photo the two mask judges passed in judged folders (check-real.py's
 │   │                  train/), minus what the reviews dropped and repeats across folders; hard links, report.json
+│   ├── gold-leak.py   is any training photo a gold picture (gold grows, so a photo judged before it joined gold got
+│   │                  through)? hash, then pixel correlation; run on the Air over every set before training;
+│   │                  --ids-out for make-reviewed-set.py --leave-out
 │   ├── fetch-reference.py  the catalogue's 14,279 pictures onto the SSD (data/reference), fetched once: shop
 │   │                  and forum pictures, trained on but kept private (the owner, 2026-11-01): never committed,
 │   │                  shown on a page or used as test photos; fetch-real.py copies them into data/real from here

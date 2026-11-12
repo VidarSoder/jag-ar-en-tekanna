@@ -87,7 +87,7 @@ case $CMD in
     $SSH $H "grep '^step' ~/$T/logs/$NAME.log | tail -1 | cut -d' ' -f1-4; ls -l ~/$RUN/checkpoint.pt 2>/dev/null | awk '{print \"checkpoint written\", \$6, \$7, \$8}'; \
       ps -o stat= -p \$(pgrep -f '$PYRUN' | head -1) 2>/dev/null | grep -q T && echo paused; pgrep -f '$TRAINER' > /dev/null && echo running || echo 'not running'; \
       ioreg -r -d 1 -c IOAccelerator | grep -o '\"Device Utilization %\"=[0-9]*' | head -1 | sed 's/.*=/GPU /;s/\$/ %/'; \
-      pgrep -q -f 'darkbloom start' && echo 'darkbloom up' || echo 'darkbloom DOWN'; \
+      pgrep -q -f 'darkbloom start|darkbloom-sandbox agent' && echo 'darkbloom up' || echo 'darkbloom DOWN'; \
       test -f ~/$T/logs/$NAME.hold && echo \"held by the memory guard: \$(cat ~/$T/logs/$NAME.hold)\"; \
       pgrep -f 'studio-memory-guar[d].sh $NAME' > /dev/null && echo \"guard up: \$(tail -1 ~/$T/logs/$NAME.guard.log)\" || echo 'guard DOWN'"
     exit 0 ;;
@@ -161,7 +161,7 @@ while true; do
   fi
   $SSH $PRO "mkdir -p $SAFE && rsync -a --partial-dir=.rsync-partial --timeout=300 --exclude '*.tmp' --exclude model-last.pt $H:$R/keyboard-from-photo/training/runs/$NAME/ $SAFE/" 2>/dev/null
   now=$($SSH $H "grep '^step' ~/$T/logs/$NAME.log | tail -1 | cut -d' ' -f1-4; ioreg -r -d 1 -c IOAccelerator | grep -o '\"Device Utilization %\"=[0-9]*' | head -1 | sed 's/.*=/GPU /;s/\$/ %/'; \
-    pgrep -q -f 'darkbloom start' && echo 'darkbloom up' || echo 'darkbloom DOWN'; \
+    pgrep -q -f 'darkbloom start|darkbloom-sandbox agent' && echo 'darkbloom up' || echo 'darkbloom DOWN'; \
     vm_stat | awk '/Pages free/ {f=\$3} /occupied by compressor/ {c=\$5} /Swapouts/ {s=\$2} END {printf \"free %.1f GB, compressed %.1f GB, swapouts %d\", f*16384/2^30, c*16384/2^30, s}'; \
     sysctl -n vm.swapusage | awk '{print \", swap used\", \$6}'" 2>/dev/null | tr '\n' ' ')
   log "$NAME: $now"
