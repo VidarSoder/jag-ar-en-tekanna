@@ -35,8 +35,20 @@ the history.
   Fixed: elecom-tk-fbm119-jis ref null -> qmk:tkl_jis, size other -> tkl (the JIS tenkeyless key for key plus one Fn key).
 - t3, t4, t5 and r3 judged again against the fixed answers (`score-gold.py <run> --rows`); the scoreboard moved by at
   most 0.01. t1 and t2 still stand on the older 311 photos.
-- **Next on the checklist:** profile names across renders and gold; the synthetic sets' audit; real-reviewed-5 with
-  `--leave-out audit/gold-leaks.txt` once the labeller's current pass is in, then gold-leak.py on it (must be 0).
+- **Renders' labels against their pictures** (ce360f0): renders pick the build at random under the same caps, and the
+  builder has no geometry for xda, kat, low-profile or chiclet, so it draws them as OEM caps (building/model.js). The
+  trainer (`labels_of`) now keeps a render's build only on a named product and leaves out those four profile labels;
+  real photos keep all theirs. 184,000 of 328,000 render build labels go. OEM and Cherry are one profile name
+  (vocab.SAME_PROFILE) in training and judging. Gold: 22 laptop-style answers low-profile -> chiclet (its own rule;
+  the definitions are in gold's README). t5's profile on gold: 0.40 -> 0.64 from the judge and gold alone.
+  To do later: geometry for chiclet and low-profile caps in the builder, then renders that show them.
+- **real-reviewed-5** (Pro SSD and Studio data/): 1,445 photos from 2,864 reviewed ids (1,383 dropped, 28 masks unfixable,
+  8 gold copies left out). gold-leak.py: 0 on it and 0 on the key boxes' 589 photos (all 374 gold photos, private ones too).
+- **t7 is training** (started 2026-11-12, 09:40, Studio, about 9.6 h at 2.87 s/step): `NO_SEND=1 FROM=t5 REAL=real-reviewed-5
+  KEY_REAL=finder-boxes-clean-2.jsonl REAL_SHARE=0.2 KEY_SHARE=0.25 STEPS=12000 EVERY=3000 LR=0.0001 reader-studio.sh t7`
+  (no MASKS). The watcher on the Air scores it when done. Judge it against t5 on the same gold photos, leaving out the
+  8 leaked ones (t5 trained on them), and end to end. The Studio's untracked `runs/t4|t5/metrics.json` were moved to
+  `metrics.json.studio` (identical to git's) so the push could land.
 - **Heavy checks off the Air:** `tokenledger verify-history` took 16 GB on the Air; run it on the Pro or Studio (push the
   Air's main to a side ref there, `verify-history --rev refs/air/main`).
 
