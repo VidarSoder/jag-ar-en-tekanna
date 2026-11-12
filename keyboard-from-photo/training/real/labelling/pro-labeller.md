@@ -45,6 +45,16 @@ the kind judge calls a split board's two halves "several" and an ortho or Alice 
 lite disagree on them. Judge each by eye like any other photo: the two halves of one split board are one keyboard (the
 mask covers both, nothing between); drop it only for what you see (really two boards, a keyboard on a laptop, a render).
 
+**The vocab has JIS, ja-JP, Topre and buckling spring** (since 2026-11-10, `vocab.json`; gold's rules in
+`eval/gold/README.md`). Records before that, and some after that copied them, say "the vocab has no JIS" or "not a vocab
+build": that is out of date and never a precedent. A board in the JIS arrangement (the tall Enter, ¥, 半角/全角, 無変換,
+変換, かな keys), a laptop or Apple's JIS boards too, is standard `jis`; only odd vintage Japanese layouts (PC-98, NEC
+PC-8801, terminals, thumb-shift, data entry) stay `none`. Japanese legends are language `ja-JP`: kana, or JIS's own Latin
+ones (¥, @ beside P), also kana sub-legends on a custom set over an ANSI board. Build `topre` for Topre and Novatouch
+boards (HHKB Professional, Realforce, Leopold FC660C; electro-capacitive clones like Niz and Noppoo are not Topre:
+leave them uncertain), `buckling-spring` for IBM Model F and M (M2 too) and Unicomp, confirmed from the product.
+The recheck list of 2026-11-12, 23:39, holds the kept records written as if these were missing.
+
 **Research, don't settle for "uncertain".** A field the photo cannot show is often written down: once the board is
 named, read the photo's own source page (the wiki, shop or forum page in its record) and, when that is not enough,
 search the web for the board (as text, never sending the photo) for its switches and build, profile, layout, size,
