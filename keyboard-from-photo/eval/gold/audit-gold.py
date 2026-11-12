@@ -13,7 +13,7 @@ Checks:
 - corners: four points inside the photo, in order (back-left, back-right, front-right, front-left
   turn one way round), the quad mostly on the mask and covering most of it.
 - answers: every name is in the vocab; size and standard agree with the ref's form; language and
-  standard agree (en-US is ANSI; de, fr, sv, nb, en-GB are ISO, unless noted; a JIS board is ja-JP);
+  standard agree (en-US is ANSI; de, fr, sv, nb, en-GB are ISO, except the boards in MIXED_LEGENDS; a JIS board is ja-JP);
   colours are #rrggbb.
 - duplicates: two entries whose photos are near the same (difference hash).
 - disputes: a field where the runs all read the same value and gold says another; a mask the best
@@ -36,6 +36,11 @@ RUNS = PART / "training" / "runs"
 FIELDS = ("ref", "language", "standard", "size", "profile", "build", "exposure", "split")
 SAME_KEYS = {"catalog:ibm-model-m-101": "qmk:fullsize_ansi_wkl"}
 ISO_LANGS = ("de-DE", "fr-FR", "sv-SE", "nb-NO", "en-GB")
+# Boards whose legends really are another region's than their arrangement, checked on the photo (2026-11-12)
+MIXED_LEGENDS = {
+    "apple-keyboard-ii-mitsumi": "UK legends (pound on 3) on Apple's ANSI shapes: wide Return, long left shift",
+    "logitech-k270-computer-keyboard": "US-International legends (@ on 2, euro on 5) on ISO shapes: tall Enter, short left shift",
+}
 
 
 def dhash(path, n=16):
@@ -141,9 +146,11 @@ def answer_checks(answer):
             why.append(f"size {size}, but {ref} is {form['size']}")
         if std and form["standard"] != std:
             why.append(f"standard {std}, but {ref} is {form['standard']}")
-    if lang == "en-US" and std == "iso":
+    if answer.get("id") in MIXED_LEGENDS:
+        pass
+    elif lang == "en-US" and std == "iso":
         why.append("en-US legends on an ISO board")
-    if lang in ISO_LANGS and std == "ansi":
+    elif lang in ISO_LANGS and std == "ansi":
         why.append(f"{lang} legends on an ANSI board")
     if std == "jis" and lang not in (None, "ja-JP"):
         why.append(f"{lang} legends on a JIS board")

@@ -19,7 +19,7 @@
     ]
   ],
   "reading": {
-    "ref": "catalog:cherry-g84-4400",
+    "ref": null,
     "language": "en-GB",
     "standard": "iso",
     "size": "other",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Cherry ML4400 (G84-4400PPAGB/01), compact UK ISO with a trackball and two buttons at the right, a lock-light strip, coiled cable in plastic wrap beside it: catalog:cherry-g84-4400 (the catalog layout is US ANSI 85 keys, so here the UK ISO variant is not key for key; the pound sign on 3, euro on 4, tall Enter and the not-sign key show). White-grey case, near-white alphas, slightly darker modifier and function caps, dark legends. Seen at about 15 degrees on tarmac from the front-left, the F row along the upper edge. Cherry profile and MX-type switches are the product (switches not seen). Keys in a recessed deck: framed. The cables are not part of the board.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Cherry ML4400 (G84-4400PPAGB/01), compact UK ISO with a trackball and two buttons at the right, a lock-light strip, coiled cable in plastic wrap beside it: catalog:cherry-g84-4400 (the catalog layout is US ANSI 85 keys, so here the UK ISO variant is not key for key; the pound sign on 3, euro on 4, tall Enter and the not-sign key show). White-grey case, near-white alphas, slightly darker modifier and function caps, dark legends. Seen at about 15 degrees on tarmac from the front-left, the F row along the upper edge. Cherry profile and MX-type switches are the product (switches not seen). Keys in a recessed deck: framed. The cables are not part of the board. 2026-11-12: ref catalog:cherry-g84-4400 -> null: that layout is the US ANSI board (83 keys) and this is the UK ISO one (tall Enter, short left shift with the \\\\ | key), so the layout would build the wrong keys; no vocab layout is the ISO G84-4400 (to add: catalog:cherry-g84-4400-iso, like catalog:apple-magic-keyboard-iso). Size other and standard iso stay.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-12: standard checked against the photo and the catalog layout (Claude, the gold audit's form contradictions)"
 }

@@ -14,7 +14,7 @@
    "n": 308
   },
   "ref": {
-   "mean": 0.7104,
+   "mean": 0.7049,
    "n": 183
   },
   "language": {
@@ -22,11 +22,11 @@
    "n": 234
   },
   "standard": {
-   "mean": 0.8409,
+   "mean": 0.8474,
    "n": 308
   },
   "size": {
-   "mean": 0.776,
+   "mean": 0.7792,
    "n": 308
   },
   "profile": {
@@ -579,7 +579,7 @@
     "exposure": false,
     "split": true
    },
-   "cornerErr": 0.0114,
+   "cornerErr": 0.0113,
    "colourErr": 0.0683
   },
   {
@@ -649,7 +649,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0061,
+   "cornerErr": 0.0062,
    "colourErr": 0.1683
   },
   {
@@ -1345,7 +1345,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0127,
+   "cornerErr": 0.0128,
    "colourErr": 0.1072
   },
   {
@@ -1415,7 +1415,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0103,
+   "cornerErr": 0.0104,
    "colourErr": 0.1327
   },
   {
@@ -2461,7 +2461,7 @@
     "exposure": false,
     "split": true
    },
-   "cornerErr": 0.0036,
+   "cornerErr": 0.0035,
    "colourErr": 0.2036
   },
   {
@@ -4572,7 +4572,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0402,
+   "cornerErr": 0.0403,
    "colourErr": 0.2737
   },
   {
@@ -5067,7 +5067,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0156,
+   "cornerErr": 0.0155,
    "colourErr": 0.184
   },
   {
@@ -5486,7 +5486,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0601,
+   "cornerErr": 0.0602,
    "colourErr": 0.1284
   },
   {
@@ -5556,7 +5556,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0251,
+   "cornerErr": 0.025,
    "colourErr": 0.0983
   },
   {
@@ -6472,7 +6472,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0709,
+   "cornerErr": 0.071,
    "colourErr": 0.1762
   },
   {
@@ -6683,7 +6683,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0099,
+   "cornerErr": 0.01,
    "colourErr": 0.1261
   },
   {
@@ -6895,7 +6895,7 @@
     "exposure": false,
     "split": true
    },
-   "cornerErr": 0.0039,
+   "cornerErr": 0.004,
    "colourErr": 0.0333
   },
   {
@@ -7532,7 +7532,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0131,
+   "cornerErr": 0.0132,
    "colourErr": 0.5239
   },
   {
@@ -8518,7 +8518,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.2051,
+   "cornerErr": 0.205,
    "colourErr": 0.6016
   },
   {
@@ -9357,7 +9357,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0134,
+   "cornerErr": 0.0135,
    "colourErr": 0.0788
   },
   {
@@ -9778,7 +9778,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.1217,
+   "cornerErr": 0.1218,
    "colourErr": 0.1405
   },
   {
@@ -9849,7 +9849,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0623,
+   "cornerErr": 0.0624,
    "colourErr": 0.0657
   },
   {
@@ -10198,7 +10198,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0239,
+   "cornerErr": 0.024,
    "colourErr": 0.0873
   },
   {
@@ -10473,7 +10473,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0023,
+   "cornerErr": 0.0022,
    "colourErr": 0.0931
   },
   {
@@ -10889,7 +10889,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0698,
+   "cornerErr": 0.0697,
    "colourErr": 0.1252
   },
   {
@@ -11937,7 +11937,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0099,
+   "cornerErr": 0.0098,
    "colourErr": 0.0562
   },
   {
@@ -12217,7 +12217,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0189,
+   "cornerErr": 0.0188,
    "colourErr": 0.0595
   },
   {
@@ -12264,7 +12264,7 @@
    "answer": {
     "ref": "catalog:ibm-model-f-xt",
     "language": "de-DE",
-    "standard": "iso",
+    "standard": "none",
     "size": "other",
     "profile": null,
     "build": "buckling-spring",
@@ -12281,7 +12281,7 @@
    "right": {
     "ref": true,
     "language": false,
-    "standard": false,
+    "standard": true,
     "size": true,
     "build": false,
     "exposure": true,
@@ -13046,7 +13046,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0301,
+   "cornerErr": 0.03,
    "colourErr": 0.0575
   },
   {
@@ -13374,7 +13374,7 @@
     "accentCap": "#a98132"
    },
    "answer": {
-    "ref": "catalog:cherry-g84-4400",
+    "ref": null,
     "language": "en-GB",
     "standard": "iso",
     "size": "other",
@@ -13391,7 +13391,6 @@
     }
    },
    "right": {
-    "ref": true,
     "language": false,
     "standard": true,
     "size": true,
@@ -13613,7 +13612,7 @@
     "exposure": false,
     "split": true
    },
-   "cornerErr": 0.0058,
+   "cornerErr": 0.0057,
    "colourErr": 0.1533
   },
   {
@@ -13754,7 +13753,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0159,
+   "cornerErr": 0.0158,
    "colourErr": 0.2461
   },
   {
@@ -13895,7 +13894,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0356,
+   "cornerErr": 0.0357,
    "colourErr": 0.1578
   },
   {
@@ -14172,7 +14171,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0159,
+   "cornerErr": 0.0158,
    "colourErr": 0.0461
   },
   {
@@ -14799,7 +14798,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0852,
+   "cornerErr": 0.0853,
    "colourErr": 0.0827
   },
   {
@@ -15715,7 +15714,7 @@
     "exposure": false,
     "split": true
    },
-   "cornerErr": 0.0205,
+   "cornerErr": 0.0206,
    "colourErr": 0.2353
   },
   {
@@ -16134,7 +16133,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0122,
+   "cornerErr": 0.0123,
    "colourErr": 0.0549
   },
   {
@@ -16203,7 +16202,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0286,
+   "cornerErr": 0.0287,
    "colourErr": 0.0399
   },
   {
@@ -16273,7 +16272,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0363,
+   "cornerErr": 0.0364,
    "colourErr": 0.0369
   },
   {
@@ -16530,10 +16529,10 @@
     "accentCap": "#82764c"
    },
    "answer": {
-    "ref": null,
+    "ref": "qmk:tkl_jis",
     "language": "ja-JP",
     "standard": "jis",
-    "size": "other",
+    "size": "tkl",
     "profile": null,
     "build": null,
     "exposure": "framed",
@@ -16547,9 +16546,10 @@
     }
    },
    "right": {
+    "ref": false,
     "language": false,
     "standard": false,
-    "size": false,
+    "size": true,
     "exposure": true,
     "split": true
    },
@@ -16762,7 +16762,7 @@
     "exposure": false,
     "split": true
    },
-   "cornerErr": 0.0151,
+   "cornerErr": 0.0152,
    "colourErr": 0.1822
   },
   {
@@ -18129,7 +18129,7 @@
    "answer": {
     "ref": "catalog:apple-iie",
     "language": "en-US",
-    "standard": "ansi",
+    "standard": "none",
     "size": "other",
     "profile": "oem",
     "build": "mx-plate-pcb",
@@ -18146,7 +18146,7 @@
    "right": {
     "ref": false,
     "language": false,
-    "standard": false,
+    "standard": true,
     "size": true,
     "profile": false,
     "build": true,
@@ -18570,7 +18570,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0939,
+   "cornerErr": 0.094,
    "colourErr": 0.0709
   },
   {
@@ -18711,7 +18711,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0488,
+   "cornerErr": 0.0489,
    "colourErr": 0.0595
   },
   {
@@ -19277,7 +19277,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0031,
+   "cornerErr": 0.0032,
    "colourErr": 0.2363
   },
   {
@@ -19486,7 +19486,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0797,
+   "cornerErr": 0.0796,
    "colourErr": 0.1895
   },
   {
@@ -19695,7 +19695,7 @@
     "exposure": false,
     "split": true
    },
-   "cornerErr": 0.0529,
+   "cornerErr": 0.0528,
    "colourErr": 0.2307
   },
   {
@@ -20392,7 +20392,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0278,
+   "cornerErr": 0.0279,
    "colourErr": 0.0673
   },
   {
@@ -20593,7 +20593,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.1246,
+   "cornerErr": 0.1247,
    "colourErr": 0.1578
   },
   {
@@ -20933,7 +20933,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.1295,
+   "cornerErr": 0.1294,
    "colourErr": 0.1199
   },
   {
@@ -22289,7 +22289,7 @@
     "exposure": true,
     "split": true
    },
-   "cornerErr": 0.0296,
+   "cornerErr": 0.0297,
    "colourErr": 0.0546
   },
   {

@@ -19,6 +19,27 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-12, 10:00 (data checklist: rechecks and gold answers done).** Still no training (memory: data before training).
+- **Rechecks done:** the Pro's labeller re-reviewed all 256 ids in `real-review/audit/recheck.txt` overnight: 4 dropped,
+  71 with a field changed (build 37, exposure 27, language 13, standard 13, model 6, split 5, ref 5, size 5, profile 4),
+  every mask checked edge by edge again. It has gone on to unreviewed photos (about 420 reviews since 22:34).
+- **Gold's 5 form contradictions** (checked on the photos and the layout library):
+  - Right as they were: apple-keyboard-ii-mitsumi (UK legends on Apple's ANSI shapes) and logitech-k270-computer-keyboard
+    (US-International legends on ISO). audit-gold.py now lists them in `MIXED_LEGENDS` instead of flagging them.
+  - Fixed: ibm-model-f-xt-keyboard-german standard iso -> none (the XT catalog layout already has the key left of Z and the
+    two-row Enter, so the German board is key for key the same, like ibm-pc-model-f-type-1-top); apple-iie-bilby
+    standard ansi -> none (like the other Apple II entries); cherry-g84-4400ppagb-01 ref -> null (the catalog layout is the
+    US ANSI board, this is the UK ISO one; to add: `catalog:cherry-g84-4400-iso`).
+- **Disputes on the 11 photos added on 10 Nov:** the build ones (buckling spring, Topre) are the teachers' fault, as
+  settled on 10 Nov; ibm-1390572-5250 en-US, logitech-k855-jis ja-JP and toshiba-pasopia-7's deck corners are right.
+  Fixed: elecom-tk-fbm119-jis ref null -> qmk:tkl_jis, size other -> tkl (the JIS tenkeyless key for key plus one Fn key).
+- t3, t4, t5 and r3 judged again against the fixed answers (`score-gold.py <run> --rows`); the scoreboard moved by at
+  most 0.01. t1 and t2 still stand on the older 311 photos.
+- **Next on the checklist:** profile names across renders and gold; the synthetic sets' audit; real-reviewed-5 with
+  `--leave-out audit/gold-leaks.txt` once the labeller's current pass is in, then gold-leak.py on it (must be 0).
+- **Heavy checks off the Air:** `tokenledger verify-history` took 16 GB on the Air; run it on the Pro or Studio (push the
+  Air's main to a side ref there, `verify-history --rev refs/air/main`).
+
 **2026-11-11, 23:30 (no training until the data is right).** The owner: "perhaps we can wait with training, until we have
 fixed and made sure all our indata is perfect". t6 (from t5 with real-reviewed-4) was stopped at step 163 (checkpoint kept, not
 to be resumed: its data had the faults below). **No teacher trains until every item here is done.**
