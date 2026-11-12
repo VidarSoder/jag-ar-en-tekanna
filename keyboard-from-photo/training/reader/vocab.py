@@ -52,6 +52,29 @@ def _real_builds():
 
 REAL_BUILD = _real_builds()
 
+# Profiles a photo cannot tell apart are one name, in training and in judging (2026-11-12). OEM and Cherry caps
+# differ by a millimetre or two of height: gold, read by eye on zoomed crops, says oem 143 times and cherry 15, the
+# teachers read cherry on 41 of gold's oem photos, and even on renders profile was right only 72 % of the time (t5).
+# Cherry stays in the vocab (the head's shape and the builder's drawing are unchanged); the reader learns to say oem.
+SAME_PROFILE = {"cherry": "oem"}
+SAME_PROFILE_I = {VOCAB["profile"].index(a): VOCAB["profile"].index(b) for a, b in SAME_PROFILE.items()}
+
+
+def build_seen(lab):
+    """Whether a render's picture shows its build. Renders pick mx-plate-pcb or rubber-dome-membrane (or scissor
+    under low caps) at random beneath the same caps (synth/describe.py), so that label is noise to the reader; a
+    named product's build is what the product is, learnt from the board. Real photos' builds come from the product
+    and are always kept (2026-11-12)."""
+    return lab.get("model", 0) != 0
+
+
+# The profiles the builder can draw: one without geometry (keycap-profiles.json basis "unknown") is drawn as OEM caps
+# (building/model.js), so a render labelled xda, kat, low-profile or chiclet shows OEM caps; its profile label is
+# left out (2026-11-12). Those names are learnt from real photos.
+_CAPS = json.loads((PART / "app" / "src" / "building" / "data" / "keycap-profiles.json").read_text())
+_CAPS = _CAPS.get("profiles", _CAPS)
+DRAWN_PROFILE_I = {i for i, p in enumerate(VOCAB["profile"]) if (_CAPS.get(p) or {}).get("basis", "unknown") != "unknown"}
+
 
 def size_of(ref):
     """The form size a layout in the vocab is (products are 'other')."""

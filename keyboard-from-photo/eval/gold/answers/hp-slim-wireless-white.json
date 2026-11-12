@@ -23,7 +23,7 @@
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
-    "profile": "low-profile",
+    "profile": "chiclet",
     "build": "rubber-dome-membrane",
     "exposure": "framed",
     "split": "unibody",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "HP slim wireless keyboard (HEWLETT-PACKARD at the back, media keys on the F row), US ANSI, 104-ish keys with a numpad: qmk:fullsize_ansi. Black glossy deck and caps; legends are pale grey and the glossy deck reflects a flash, so the plastic is darker than the lit pixels. Keys are flat low caps standing on a flat deck with no rim: floating. The board is turned a few degrees (the right end lower). Low-profile and rubber-dome membrane are cues for a slim office board (not seen). On white, the photo is overexposed at the centre. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
+  "notes": "HP slim wireless keyboard (HEWLETT-PACKARD at the back, media keys on the F row), US ANSI, 104-ish keys with a numpad: qmk:fullsize_ansi. Black glossy deck and caps; legends are pale grey and the glossy deck reflects a flash, so the plastic is darker than the lit pixels. Keys are flat low caps standing on a flat deck with no rim: floating. The board is turned a few degrees (the right end lower). Low-profile and rubber-dome membrane are cues for a slim office board (not seen). On white, the photo is overexposed at the centre. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)). 2026-11-12: profile low-profile -> chiclet: flat, thin, square laptop-style keys (the rule above: chiclet for laptop-style keys, as the renders draw it); low-profile is kept for low sculpted caps and low mechanical caps.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude); 2026-11-12: profile checked on a zoomed sheet of every low-profile answer (Claude)"
 }

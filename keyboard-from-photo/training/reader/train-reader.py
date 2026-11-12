@@ -59,7 +59,7 @@ from finder_data import FakeBoards, RealBoxes, SplitWeightedSampler, set_rows  #
 from finder_data import score_held as score_keys  # noqa: E402
 
 SIZE = INPUT                                                  # this run's input (--input)
-from vocab import COLOURS, REAL_BUILD, VOCAB
+from vocab import COLOURS, DRAWN_PROFILE_I, REAL_BUILD, SAME_PROFILE_I, VOCAB, build_seen
 
 HERE = Path(__file__).resolve().parent
 PART = HERE.parents[1]
@@ -131,6 +131,12 @@ def labels_of(row, builder=False):
         lab.setdefault("model", 0)
     if lab.get("model") in REAL_BUILD and "build" in lab:    # a Topre or buckling-spring board drawn with MX stems: its real build (vocab.py)
         lab["build"] = REAL_BUILD[lab["model"]]
+    if "camera" in row and not build_seen(lab):              # a render whose build its picture does not show (vocab.py)
+        lab.pop("build", None)
+    if "camera" in row and lab.get("profile", -1) not in DRAWN_PROFILE_I:   # drawn as OEM caps, not as labelled (vocab.py)
+        lab.pop("profile", None)
+    if "profile" in lab:                                     # names a photo cannot tell apart are one name (vocab.SAME_PROFILE)
+        lab["profile"] = SAME_PROFILE_I.get(lab["profile"], lab["profile"])
     names = torch.tensor([lab.get(k, -1) for k in VOCAB], dtype=torch.long)
     known = (lab.get("colours") or {})
     colours = torch.tensor([rgb(known[k]) if known.get(k) else [0, 0, 0] for k in COLOURS], dtype=torch.float32)

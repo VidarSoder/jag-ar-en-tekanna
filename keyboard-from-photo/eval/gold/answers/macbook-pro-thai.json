@@ -23,7 +23,7 @@
     "language": null,
     "standard": "ansi",
     "size": "other",
-    "profile": "low-profile",
+    "profile": "chiclet",
     "build": "scissor-membrane",
     "exposure": "framed",
     "split": "unibody",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "2006 MacBook Pro top case (aluminium) from above, with Thai Kedmanee legends: language is null (not one of the six). ANSI shapes (long left shift, one-row Return), full function row with eject, speaker grilles and a power button; no qmk ref for the laptop layout (ref null, size other). The answer is the whole top case (speaker grilles, keys, palm rest, trackpad), edge to edge, as in the mask; front corners at the inner edge of the dark front bevel. Profile low-profile is the nearest name for the flat laptop caps; scissor-membrane is the known build of this class (not visible). Keys sit in a recessed well in the deck: framed. Colours: silver aluminium (the photo makes it bluish-grey in tungsten light), caps a slightly warmer light grey, dark-grey legends.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "2006 MacBook Pro top case (aluminium) from above, with Thai Kedmanee legends: language is null (not one of the six). ANSI shapes (long left shift, one-row Return), full function row with eject, speaker grilles and a power button; no qmk ref for the laptop layout (ref null, size other). The answer is the whole top case (speaker grilles, keys, palm rest, trackpad), edge to edge, as in the mask; front corners at the inner edge of the dark front bevel. Profile low-profile is the nearest name for the flat laptop caps; scissor-membrane is the known build of this class (not visible). Keys sit in a recessed well in the deck: framed. Colours: silver aluminium (the photo makes it bluish-grey in tungsten light), caps a slightly warmer light grey, dark-grey legends. 2026-11-12: profile low-profile -> chiclet: flat, thin, square laptop-style keys (the rule above: chiclet for laptop-style keys, as the renders draw it); low-profile is kept for low sculpted caps and low mechanical caps.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-12: profile checked on a zoomed sheet of every low-profile answer (Claude)"
 }

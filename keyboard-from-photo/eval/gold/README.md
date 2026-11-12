@@ -129,6 +129,10 @@ Rules the answers follow (settled in the 2026-11-10 audit, so like boards get li
 - `corners` on a laptop: the base's top face, hinge to front edge. On a computer with the keyboard in
   its case (Apple II, ABC 80, NEC PC-8201): the deck round the keys, not the lid or screen; the mask
   still covers the whole computer.
+- `profile` (settled 2026-11-12, as the renders draw it): `chiclet` for flat, thin, square laptop-style keys
+  (laptops, Apple's and Logitech's slim boards, slim scissor and membrane boards with flat caps); `low-profile` for low
+  sculpted caps (office boards, the iMac G3) and low mechanical caps (Keychron K3, Logitech G515). `oem` and `cherry`
+  are judged as one name (training/reader/vocab.py SAME_PROFILE): a photo cannot tell their millimetre of height apart.
 - A detachable wrist rest is not the keyboard: the quad leaves it out (steelseries-apex-5-wrist-rest).
 
 ## Making an entry
