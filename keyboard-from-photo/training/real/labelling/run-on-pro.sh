@@ -1,5 +1,5 @@
 #!/bin/bash
-# The careful labeller on the MacBook Pro (pro-labeller.md): Claude Code, headless, one batch of 25 photos a run,
+# The careful labeller on the MacBook Pro (pro-labeller.md): Claude Code, headless, one batch of 12 photos a run,
 # again and again until every real photo is reviewed and its mask exact (real-review/DONE), or until real-review/PAUSE
 # exists (the owner or the keyboard session pauses it; delete the file and start this again to go on). Runs in the
 # Pro's checkout (~/Desktop/develop/jag-ar-en-tekanna), whose hooks record every token in the ledger.
