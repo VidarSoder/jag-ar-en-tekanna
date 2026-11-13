@@ -55,7 +55,7 @@ def keys(a):
     runs = PART / "training" / "runs"
     args = json.loads((runs / a.keys / "metrics.json").read_text())["args"]
     net = KeyNet(args.get("backbone", "repvit_m0_9"), pretrained=False)
-    net.load_state_dict(torch.load(runs / a.keys / "model.pt", map_location="cpu"))
+    net.load(torch.load(runs / a.keys / "model.pt", map_location="cpu"))
     net.eval()
     out = Path(a.out)
     (out / "crops").mkdir(parents=True, exist_ok=True)

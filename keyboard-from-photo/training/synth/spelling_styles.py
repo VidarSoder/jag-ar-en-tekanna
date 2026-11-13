@@ -11,7 +11,10 @@ style, each choice weighted as the references print it:
 - the nav keys' spellings (Del / Delete, Ins / Insert, PgUp / Page Up on two lines, PrtSc / Print Screen, ...);
 - the arrows as arrows (←), triangles (◀), carets (‹ ˄) or heavy arrows (⬅);
 - the minus key's dash as an en dash (–), as IBM and Das Keyboard print it;
-- a media F-row: each F key's icon as its main legend and its number small (☼ ☀ ⧉ ▦ ◡ ◠ ⏪ ⏯ ⏩ 🔇 🔉 🔊).
+- a media F-row: each F key's icon as its main legend and its number small (☼ ☀ ⧉ ▦ ◡ ◠ ⏪ ⏯ ⏩ 🔇 🔉 🔊);
+- from NUMPAD_FROM, the numpad's second functions: the digit large and Home, ↑, PgUp, ←, →, End, ↓, PgDn, Ins and
+  Del small below it (the builder's "numpad" layout), spelled in the board's style. k4 (2026-11-13) read numpad 9 as
+  PgUp, 1 as End, . as Del on the references: no render had printed them.
 
 Every sign is a character the builder's legend fonts have (Noto Sans, Noto Sans Symbols 2, Noto Sans Math; checked
 against their character maps on 2026-11-13: ⌃ and ⎋ are missing and not used), so what the cap shows is what its
@@ -26,6 +29,10 @@ import random
 import re
 
 FIRST_SEED = 1_300_000
+NUMPAD_FROM = 1_306_000                          # after keys-sp1 (1,300,000-1,305,999): its boards redraw as they were
+NUMPAD_SHARE = 0.75                              # of styled boards with a numpad: 0.56 of all (gold: 14 of the 25 numpads print them)
+NUMPAD_NAV = {"kp7": "home", "kp8": "up", "kp9": "pgup", "kp4": "left", "kp6": "right", "kp1": "end", "kp2": "down",
+              "kp3": "pgdn", "kp0": "ins", "kpdot": "del"}
 SHARE = 0.75                                     # of the key reader's boards; the others keep the layout's spelling
 
 
@@ -149,6 +156,14 @@ def spelling_styles(seed, keys, taken):
             continue
         new, layout = got
         out.append({**at(k), "legend": {"main": new, **({"layout": layout} if layout else {})}})
+    if seed >= NUMPAD_FROM and random.Random(f"numpad styles {seed}").random() < NUMPAD_SHARE:   # its own stream
+        for k in free:
+            nav = NUMPAD_NAV.get(k.get("id") or "")
+            main = (k.get("legend") or {}).get("main") or ""
+            if nav is None or not main:
+                continue
+            small = (recased(nav.title(), s["case"]) if nav in ("home", "end") else spelt(nav, nav, s)[0]).replace("\n", " ")
+            out.append({**at(k), "legend": {"main": main, "layout": "numpad", "extra": [small]}})
     if len(fkeys) == 12 and rand.random() < MEDIA_SHARE:                     # a media F-row: the icon above, the number small
         row, layout = rand.choice(MEDIA_ROWS), rand.choice(["fkey-apple", "fkey-apple", "fkey"])
         for n, k in sorted(fkeys.items()):

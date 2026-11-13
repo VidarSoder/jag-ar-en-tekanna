@@ -35,7 +35,8 @@ from 716000 knobs, dials, rollers, scroll wheels and buttons on the case (`case_
 From 1000000 15 % JIS boards; from 1001000 half the unnamed, non-Apple boards on one of QMK's community layouts the
 vocab gained on 2026-11-10 (describe.py `COMMUNITY`, description/layouts/make-layouts.py). From 1300000 75 % of the
 key reader's boards spell their keys as one of the families real boards print (`spelling_styles.py`: CTRL / ctrl,
-⇧ ↵ ⇥ ⇪ alone or with the word, Apple's words, nav keys' spellings, arrows as triangles or carets, a media F-row).
+⇧ ↵ ⇥ ⇪ alone or with the word, Apple's words, nav keys' spellings, arrows as triangles or carets, a media F-row). From
+1306000 the numpad prints its second functions (Home, PgUp, End, ... small below the digit) on 56 % of numpads.
 Many sets in a row, unattended (`keys-night-start.sh`, through timelog):
 
     time-tracking/bin/timelog run --activity "keyboard-from-photo: key finder night renders (Pro)" -- \

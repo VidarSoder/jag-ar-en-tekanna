@@ -3,7 +3,7 @@ describe.py --variety keys and make-many.sh PURPOSE=keys): each photo straighten
 out (keycrops.py), every key labelled by the builder. Scored as it goes on held-out boards, straightened
 through misplaced corners as often as in training (a fixed draw, so scores compare).
 
-    python keyboard-from-photo/training/keys/train-keys.py --name k1 --keys <set folder> [<set folder> ...] [--steps 20000]
+    python keyboard-from-photo/training/keys/train-keys.py --name k1 --keys <set folder> [<set folder> ...] [--steps 20000] [--init k3]
 
 Writes training/runs/<name>/ as the reader does: model.pt (best score), model-last.pt, metrics.json,
 checkpoint.pt (for --resume).
@@ -22,7 +22,7 @@ import torch.nn.functional as F
 from PIL import Image, ImageFilter
 from torch.utils.data import DataLoader, Dataset
 
-from keycrops import LEGENDS, crops, legend_of
+from keycrops import LEGENDS, SEEN, crops, legend_of
 from keynet import CLASSES, CROP, VOCAB, KeyNet
 
 HERE = Path(__file__).resolve().parent
@@ -75,7 +75,8 @@ class Photos(Dataset):
             x = (x * rng.uniform(0.85, 1.15) + rng.uniform(-0.05, 0.05)).clamp(0, 1)
             if rng.random() < 0.3:
                 x = (x + torch.randn_like(x) * rng.uniform(0.005, 0.03)).clamp(0, 1)
-        legends, classes, marks, colours, weights = zip(*(labels(board["keys"][k]) for k, _ in cut))
+        by_index = {key.get("index", n): key for n, key in enumerate(board["keys"])}   # a real set's board lists its confirmed keys only
+        legends, classes, marks, colours, weights = zip(*(labels(by_index[k]) for k, _ in cut))
         return x, torch.tensor(legends), torch.tensor(classes), torch.tensor(marks), torch.tensor(colours, dtype=torch.float32), torch.tensor(weights)
 
 
@@ -147,6 +148,8 @@ def main():
     ap.add_argument("--device", default="auto")
     ap.add_argument("--seed", type=int, default=0, help="the run's seed: the same seed and arguments give the same run")
     ap.add_argument("--resume", action="store_true", help="carry on from the run's checkpoint.pt, if there is one")
+    ap.add_argument("--init", help="start from this run's model.pt (e.g. k3): its heads keep what they learned, the legends added to "
+                                   "vocab.json since start fresh (KeyNet.load)")
     ap.add_argument("--share", action="append", default=[], metavar="FOLDER=FRACTION",
                     help="draw this --keys set's photos this fraction of the time, whatever the other sets' sizes (e.g. the real photos the "
                          "chain labelled, training/real/pseudo-labels.py); a shared set is trained on only, not held out")
@@ -160,7 +163,8 @@ def main():
     train, held_by_set, set_of = [], [], []
     for n, folder in enumerate(map(Path, a.keys)):
         rows = [{**json.loads(line), "folder": folder} for line in (folder / "scenes.jsonl").read_text().splitlines() if line.strip()]
-        rows = [r for r in rows if (folder / "photos" / f"{r['id']}.jpg").exists() and r.get("corners") and r.get("keys")]
+        rows = [r for r in rows if (folder / "photos" / f"{r['id']}.jpg").exists() and r.get("corners")
+                and any(k["seen"] >= SEEN for k in r.get("keys") or ())]    # a photo with no key in view (13 of keys D and sp1's) has nothing to cut
         if folder.resolve() in shares:                       # a shared set: trained on only, so the held score keeps its meaning
             mine = rows
         else:
@@ -179,7 +183,11 @@ def main():
     loader = DataLoader(Photos(train, True, a.per_photo), batch_size=a.batch, shuffle=sampler is None, sampler=sampler, num_workers=a.workers,
                         drop_last=True, persistent_workers=a.workers > 0, collate_fn=joined)
     held_loader = DataLoader(Photos(held, False, None), batch_size=2, num_workers=a.workers, collate_fn=joined)
-    net = KeyNet(a.backbone).to(device)
+    net = KeyNet(a.backbone)
+    if a.init:
+        net.load(torch.load(RUNS / a.init / "model.pt", map_location="cpu"), new="fresh")
+        print(f"started from {a.init}", flush=True)
+    net = net.to(device)
     opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 500) * 0.5 * (1 + math.cos(math.pi * min(s, a.steps) / a.steps)))
     out_dir = RUNS / a.name

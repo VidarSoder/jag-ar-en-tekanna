@@ -46,6 +46,26 @@ size, and is trained on only, never held out, so the held-out score keeps its me
 
 Needs `synth/straighten.py`, which comes with the look-v2 branch (`claude/wizardly-knuth-fdf4a3`).
 
+A real set's board file lists its confirmed keys only, each with its layout `index` (the scene rows' `i`), so the
+trainer looks a cut key up by `index`, never by its place in the list (a synthetic board's index is its place).
+
+**Spellings (2026-11-13).** From seed 1,300,000 the key renders spell their keys as real boards do
+(`synth/spelling_styles.py`: CTRL / ctrl, control and option, ⇧ ↵ ⇥ ⇪ alone or with the word, the nav keys' many
+spellings, arrows as triangles or carets, a media F-row). `make-vocab.py` over keys-sp1 (12,000 photos) and sets D
+and F grew the legend list from 198 to 412 (the JIS kana and Apple's ⌘ ⌥ came in with them, and `<custom>`, which k3
+never had). A run made on a shorter list still loads (`KeyNet.load`): its rows fill the first ones, and the rest are
+never chosen, so k3 read through today's vocab says what it always said. `train-keys.py --init k3` starts a run from
+k3 with the new legends' rows fresh.
+
+    ... train-keys.py k4 --init k3 --keys <keys-c> <keys-d> <keys-f> <keys-sp1-0..3> <real-keys-settled> --share <real-keys-settled>=0.1 --lr 0.0005 --steps 30000
+
+`real-keys-settled` is `pseudo-t1+r6+a1+k3/keys` (586 photos, 40,834 keys) less the 6 photos gold-leak.py found to
+be gold pictures (2026-11-13; its `gold-leaks.txt`).
+
+`score-references.py` scores all 117 references where the private gold is (the owner's Macs, the 5070), private
+boards reported only as a group. Words are compared without case or spacing, characters exactly; a legend outside
+the vocab is counted apart, so a run is compared with another on the same vocab.
+
     python3 keyboard-from-photo/training/keys/make-vocab.py <set folder>      # vocab.json, append only
     keyboard-from-photo/training/keys/train-on-gpu.sh train-keys.py k1 --keys keyboard-from-photo/training/data/keys-a [more sets] --amp
     keyboard-from-photo/training/keys/train-on-gpu.sh train-aligner.py a1 --keys keyboard-from-photo/training/data/keys-a [more sets] --amp

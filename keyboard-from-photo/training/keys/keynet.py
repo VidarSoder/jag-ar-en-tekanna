@@ -39,6 +39,25 @@ class KeyNet(nn.Module):
         self.marks = nn.Linear(width, len(VOCAB["marks"]))
         self.colours = nn.Sequential(nn.Linear(width, 128), nn.ReLU(inplace=True), nn.Linear(128, 6))
 
+    def load(self, state, new="never"):
+        """A run's weights. vocab.json's lists only grow at the end, so a run made before they grew has shorter legend and
+        marks heads: their rows fill the first rows here. The rows it never had are, with new="never", never chosen (k3
+        read through today's vocab says what it always said) or, with new="fresh", left as made (a run started from it
+        learns them)."""
+        own = self.state_dict()
+        for name, value in state.items():
+            if name in own and value.shape != own[name].shape:
+                assert value.shape[1:] == own[name].shape[1:] and value.shape[0] < own[name].shape[0], f"{name}: {tuple(value.shape)} -> {tuple(own[name].shape)}"
+                grown = own[name].clone()
+                if new == "never":
+                    grown.zero_()
+                    if name.endswith(".bias"):
+                        grown.fill_(-1e4)
+                grown[:value.shape[0]] = value
+                state = {**state, name: grown}
+        self.load_state_dict(state)
+        return self
+
     def forward(self, x):
         f = self.body((x - self.mean) / self.std)
         c = torch.sigmoid(self.colours(f))

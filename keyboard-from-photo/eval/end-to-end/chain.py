@@ -74,7 +74,7 @@ class Readers:
             import json
             args = json.loads((RUNS / keys / "metrics.json").read_text())["args"]
             self.keys = KeyNet(args.get("backbone", "repvit_m0_9"), pretrained=False)
-            self.keys.load_state_dict(torch.load(RUNS / keys / "model.pt", map_location="cpu"))
+            self.keys.load(torch.load(RUNS / keys / "model.pt", map_location="cpu"))
             self.keys.to(device).eval()
         self.label = reader + (f"+{aligner}" if aligner else "") + (f"+{keys}" if keys else "")
         if device != "cpu":                       # a GPU (the RTX 5070): the chain's code stays on the CPU around it
