@@ -59,6 +59,32 @@ REAL_BUILD = _real_builds()
 SAME_PROFILE = {"cherry": "oem"}
 SAME_PROFILE_I = {VOCAB["profile"].index(a): VOCAB["profile"].index(b) for a, b in SAME_PROFILE.items()}
 
+# The colour of a part as a class by eye, with an anchor value (2026-11-13). Gold's colours are the plastic's own
+# colour judged by eye (eval/gold/README.md); a photo's pixels are lit, so dark caps sample about 0.11 lighter and
+# light caps about 0.09 darker. On gold's 65 public references a sampled pixel is 0.114-0.119 off gold, t8's colour
+# 0.092, the class by eye plus its anchor 0.058 (0.032-0.048 per board slot, coloured parts from the pixels). The
+# classes and anchors come from gold's own 1,589 colours: lightness is the mean of the sRGB channels, chroma max minus
+# min, warm a hue of 20-75 degrees. A neutral part is its anchor; a coloured one keeps hue and chroma from `sample`
+# with its lightness by eye. Off-white is white; cream only when visibly warm.
+COLOUR_ANCHORS = {"black": "#202224", "dark-grey": "#3a3b3e", "mid-grey": "#737375", "light-grey": "#c4c4be",
+                  "white": "#e8e7e6", "beige": "#d0c9b0", "cream": "#e4dccc"}
+COLOUR_CLASSES = tuple(COLOUR_ANCHORS) + ("coloured",)
+
+
+def colour_class(hex_):
+    """The class a #rrggbb colour falls in by the rules above (for renders' true colours and for checking records)."""
+    r, g, b = (int(hex_[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    light, chroma = (r + g + b) / 3, max(r, g, b) - min(r, g, b)
+    if chroma < 0.06:
+        return next(c for c, top in (("black", 0.20), ("dark-grey", 0.35), ("mid-grey", 0.60), ("light-grey", 0.82),
+                                     ("white", 2)) if light < top)
+    if chroma <= 0.22:
+        import colorsys
+        hue = colorsys.rgb_to_hsv(r, g, b)[0] * 360
+        if 20 <= hue <= 75 and light >= 0.55:
+            return "cream" if light >= 0.82 else "beige"
+    return "coloured"
+
 
 def build_seen(lab):
     """Whether a render's picture shows its build. Renders pick mx-plate-pcb or rubber-dome-membrane (or scissor

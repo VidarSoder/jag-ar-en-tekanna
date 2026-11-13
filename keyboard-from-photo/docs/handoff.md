@@ -29,10 +29,14 @@ the history.
   0.711 -> 0.749, build 0.712 -> 0.735, standard 0.906 -> 0.922, exposure +0.010, language +0.009; ref -0.006, size
   -0.003, colourErr +0.004; key head level (public recall 0.837, precision 0.937). End to end, auto on all 117:
   0.842 -> 0.833 (public 0.803 -> 0.779, private 0.892 -> 0.900); 16 boards worse by over 0.02, 15 better. The
-  public drop is mostly macbook-white-2006 (0.81 -> 0.02: t8's outline collapsed there, modelIoU 0.65 -> 0.10),
-  magic-keyboard-ipad-pro and apple-keyboard-m0116 (refs misread: 60_iso_wkl, alice_split_bs) and ducky-shine-3
-  (the key head found 11 % of the keys, 65 % with t7). So t8 is not a clear step: before t9, look at why its
-  corners fail on the white MacBook and why the key head lost the Ducky.
+  public drop is mostly macbook-white-2006 (0.81 -> 0.02), magic-keyboard-ipad-pro and apple-keyboard-m0116
+  (refs misread: 60_iso_wkl, alice_split_bs) and ducky-shine-3. Corrected after a review the same evening: the
+  MacBook's mask is fine (gold maskIoU 0.928 -> 0.912); one corner's decode jumped ((0.61, 0.47) -> (0.54, 0.82)),
+  twisting the quad. The key head did not lose the Ducky (it finds 101 of 104 keys, t7 102): the 11 % is
+  `foundShare`, the found keys that matched the layout after being laid through bad corners (pitch 11.8 mm). Both
+  are decode and consistency faults the chain should guard against (the quad's convexity and agreement with the
+  mask; the frame from the keys when the pitch is implausible), not training faults. Paired on gold, t8 differs
+  from t7 only on profile (12 boards won, 2 lost); end to end -0.009 with a standard error of 0.009.
 - **The labeller** does 12 photos a batch in 12-13 minutes (about 55 an hour, from about 18): it commits only every
   12 hours (a commit plus the `verify-history` CLAUDE.md asks for took 20 minutes a batch). 3,752 of 7,789 reviewed,
   1,930 kept, 1,893 exact masks. Real labels are thin where a user's own board shows: colours confirmed on 2-14 %

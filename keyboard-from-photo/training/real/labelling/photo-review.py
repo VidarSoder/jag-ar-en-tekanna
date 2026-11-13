@@ -49,7 +49,7 @@ PART = HERE.parents[2]
 sys.path[:0] = [str(HERE), str(REAL), str(PART / "training" / "reader")]
 import fields  # noqa: E402
 from photo_lists import SOURCES, rows as listed  # noqa: E402
-from vocab import COLOURS, DATA as VOCAB_DATA, VOCAB  # noqa: E402
+from vocab import COLOUR_ANCHORS, COLOUR_CLASSES, COLOURS, DATA as VOCAB_DATA, VOCAB  # noqa: E402
 
 
 
@@ -636,6 +636,12 @@ def validate(desk, rec):
         if v["status"] == "confirmed" and ((not HEX.match(str(v.get("value"))) and not no_accent) or not sources_ok(v.get("sources"))
                                            or not from_eye_or_product(v["sources"])):
             err(f"colours.{name}: a confirmed colour is #rrggbb with 'photo...' sources (accentCap: null on a board with no accent)")
+        elif v["status"] == "confirmed" and not no_accent:          # since 2026-11-13: the class by eye, then its anchor
+            cls = v.get("class")
+            if cls not in COLOUR_CLASSES:
+                err(f"colours.{name}: a confirmed colour names its class by eye ({', '.join(COLOUR_CLASSES)})")
+            elif cls != "coloured" and v.get("value") != COLOUR_ANCHORS[cls]:
+                err(f"colours.{name}: a {cls} part is its anchor {COLOUR_ANCHORS[cls]}, not the photo's pixels")
     accent = rec.get("accent") or {}
     if accent.get("status") not in STATUSES or (accent.get("status") == "confirmed" and not isinstance(accent.get("value"), bool)):
         err("accent: {value true/false, status, sources}")

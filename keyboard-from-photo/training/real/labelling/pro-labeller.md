@@ -65,6 +65,38 @@ language and colours. Confirm a field from text only when the source is about th
 contradicts it, and name the source. "Uncertain" is right only when you looked and found nothing certain; then say
 where you looked ("deskthority page has no switch type; two shop listings disagree"), never "the page was not read".
 
+**Colours: the class by eye, then its anchor** (since 2026-11-13). Gold's colours are the plastic's own colour as the
+eye judges it, not the photo's pixels: a photo makes dark plastic lighter (about +0.11) and light plastic darker
+(about -0.09), so a sampled pixel is further from gold (0.114) than the model already is (0.092), while the class by
+eye with its anchor is 0.058. So for each of the five parts (case, alphaCap, alphaLegend, modifierCap, accentCap) name
+its class by eye and write the class's anchor as the value; no sampling needed, which is why "by eye only; not
+sampled" is no longer a reason to leave a colour uncertain:
+
+| class | what you see | value (the anchor) |
+|---|---|---|
+| `black` | black plastic, also a dark one the light greys | `#202224` |
+| `dark-grey` | charcoal, gunmetal, space grey | `#3a3b3e` |
+| `mid-grey` | plain mid grey | `#737375` |
+| `light-grey` | light grey, silver, Apple's aluminium | `#c4c4be` |
+| `white` | white, off-white that is not visibly warm | `#e8e7e6` |
+| `beige` | the warm beige or tan of vintage boards | `#d0c9b0` |
+| `cream` | a visibly warm very light colour (cream, ivory) | `#e4dccc` |
+| `coloured` | any real colour (red, lilac, navy, green, yellow, a coloured case) | hue and chroma from `sample` on an evenly lit part, its lightness corrected by eye (darker if it is dark plastic in light, lighter if light plastic in shade) |
+
+Write `{"class": ..., "value": ..., "status": "confirmed", "sources": ["photo"], "why": ...}`; `add` refuses a
+confirmed colour without a class, or a neutral one whose value is not its anchor. Legends are thin: judge their class
+by eye on a zoom; it is the print's own colour, unlit (a backlit legend: the colour of the unlit print, and the light
+in `caps.notes`). A translucent or frosted part: the class of the body as it reads unlit, and say translucent in
+`why`. Leave a part uncertain only when you cannot see it (hidden, too small, too dark to tell black from dark grey).
+
+**Profile by eye** (since 2026-11-13, as gold reads it, eval/gold/README.md): `chiclet` for flat, thin, square
+laptop-style keys (laptops, Apple's and Logitech's slim boards, slim scissor and membrane boards with flat caps);
+`low-profile` for low sculpted caps (office boards, the iMac G3) and low mechanical caps (Keychron K3, Logitech
+G515); `oem` for the common sculpted mechanical caps (`cherry` is judged as `oem`: a photo cannot tell them apart);
+`sa`, `dsa`, `xda`, `kat`, `mt3` only when their shape is plain to see (tall spherical SA, uniform flat DSA/XDA) or
+the source names the set. Confirm with `sources: ["photo"]` and say what you saw; leave it uncertain when the caps are
+too small or turned to judge.
+
 **The mask matters most** (the owner, 2026-11-07: exact masks for training are the important part). Start every kept
 photo from the auto mask, not from scratch:
 

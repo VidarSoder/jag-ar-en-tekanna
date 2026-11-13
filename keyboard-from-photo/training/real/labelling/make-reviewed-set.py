@@ -59,6 +59,10 @@ def labels_of(review, lists, tally):
     if colours:
         labels["colours"] = colours
         tally["colours"]["photos"] += 1
+    classes = {k: c["class"] for k, c in (review.get("colours") or {}).items()     # the class by eye (since 2026-11-13)
+               if k in colours and c.get("class")}
+    if classes:
+        labels["colourClasses"] = classes
     accent = review.get("accent") or {}
     if accent.get("status") == "confirmed" and accent.get("value") is not None:
         labels["accent"] = bool(accent["value"])
