@@ -253,16 +253,30 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
     key reader read), silhouette (the built model's outline through that camera, a bool array at most
     1024 px across) and, with pass 2, the marks' agreement with the layout. outline=False skips the mesh,
     the cap tops through the camera and the silhouette (what a photo without a reference does not need).
+    The corners are step 1's unless its quad is twisted or far off its own case mask (frames.broken): then the
+    peak-decoded ones or the mask's own quad, the first that passes the mask check and fits the mask better
+    (reading's cornersFrom says which).
     reading: step 1 read elsewhere (training/real/read-step1.py; picked, sure, colours, corners as shares of
     the photo), in place of readers' own reader. free: also the free key array (free_keys.py, docs/free-shapes.md
     stage A) from the step-1 run's key head, as out["free"] (its description, keys, case, camera and silhouette,
     or why it could not be made), when the run has one and outline is on."""
     w, h = photo.size
+    seen = None                                              # what step 1's pixel head saw besides its corners (frames.read)
     if reading is None:
-        picked, sure, colours, corners = read_photo.read(readers.reader, photo)
+        import frames
+        picked, sure, colours, corners, seen = frames.read(readers, photo, read_photo.read)
     else:
         picked, sure, colours, corners = (reading[k] for k in ("picked", "sure", "colours", "corners"))
     corners_px = np.asarray(corners, float) * [w, h]
+    corners_from, guard = "step 1", None
+    if seen is not None:                                     # step 1's quad checked against its own case mask (frames.py)
+        guard = frames.quad_check(corners_px, photo.size, seen)
+        if frames.broken(guard):                             # a twisted or stray quad: the peak-decoded corners, or the mask's own
+            for name, alt in (("peak", np.asarray(seen["cornersPeak"]) * [w, h]), ("mask", frames.mask_quad(corners_px, photo.size, seen))):
+                check = None if alt is None else frames.quad_check(alt, photo.size, seen)
+                if check and check["holds"] and check["iou"] > guard["iou"]:
+                    corners_px, corners_from = np.asarray(alt, float), name
+                    break
     kb = read_photo.describe(builder, picked, colours, readers.name)
     full, _ = builder.expand(kb)
     built = builder.build(full, keep=SEEN_PARTS, parts=True, mesh=outline)
@@ -272,7 +286,10 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
     tops = cap_tops(built) if outline else {}
     caps = {k["index"]: k["cap"] for k in built.parts["keys"]}
     keys = key_entries(full, caps, tops, cam)
-    out = {"reading": {"picked": picked, "sure": sure, "colours": colours, "cornersPx": corners_px.round(2).tolist()},
+    out = {"reading": {"picked": picked, "sure": sure, "colours": colours, "cornersPx": corners_px.round(2).tolist(),
+                       "cornersFrom": corners_from,
+                       **({"cornersStep1Px": (np.asarray(corners, float) * [w, h]).round(2).tolist(), "guard": guard,
+                           "cornersPeakPx": (np.asarray(seen["cornersPeak"]) * [w, h]).round(2).tolist(), "peakMass": seen["peakMass"]} if seen else {})},
            "case": case, "camera": cam, "focalFound": found, "keys": keys, "silhouette": silhouette(built, cam) if outline else None}
     if pass2 and readers.aligner is not None:
         out.update(second_pass(photo, readers, corners_px, case, keys))
@@ -280,7 +297,8 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=Fa
             out["description"] = patched(full, keys, readers.label)
     out.setdefault("description", full)
     if free and outline and readers.key_input:
-        out["free"] = free_pass(photo, readers, builder, out["description"], keys, case, cam, tops, corners_px)
+        out["free"] = free_pass(photo, readers, builder, out["description"], keys, case, cam, tops, corners_px, seen,
+                                trusted=guard is None or guard["holds"] or corners_from != "step 1")
     return out
 
 
@@ -303,36 +321,68 @@ def key_entries(full, caps, tops, cam):
     return keys
 
 
-def free_pass(photo, readers, builder, description, keys, case, cam, tops, corners_px):
+def free_pass(photo, readers, builder, description, keys, case, cam, tops, corners_px, seen=None, trusted=True):
     """The free key array (free_keys.py) on the photo: found by the step-1 run's key head, written as keyboard/1,
     built, and drawn back through a camera from the same corners on the free board's own case. Returns its
-    description, how it was made, its keys (as run()'s), case, camera and silhouette; or {"failed": why}."""
+    description, how it was made, its keys (as run()'s), case, camera and silhouette; or {"failed": why}.
+    The keys are laid through step 1's frame when it holds, else through the best of the candidate frames
+    (frames.py: step 1's corners, the peak-decoded ones, the mask's quad, a frame from the keys); seen: what step 1's
+    pixel head saw (frames.read), None when read elsewhere; trusted: False when the chain's corners failed the mask
+    check and nothing replaced them, so the layout's fit through them is not kept (how["library"])."""
     import free_keys
+    import frames
     found = free_keys.find(readers, photo)
     if not found:
         return {"failed": "the key head found no keys"}
-    plane = free_keys.cap_plane(tops)
-    frame = "step 1"
-    if not free_keys.convex(corners_px) or free_keys.lay(found, cam, plane) < free_keys.FRAME_SHARE:
-        # step 1's corners cannot hold the keys (a twisted quad, a split board): a frame from the keys themselves,
-        # the cap tops as high above the case top as step 1's built ones
-        p = np.concatenate(list(tops.values()))
-        fh, bh = case[2], case[3]
-        lift = float(np.median(p[:, 2] - (fh + (bh - fh) * p[:, 1] / case[1])))
-        corners_px, (W, D) = free_keys.corners_from_keys(found)
-        case = (W, D, fh, bh)
-        cam, _ = camera_from_corners(corners_px, case, photo.size)
-        plane = (0.0, (bh - fh) / D, fh + lift)
-        keys = [{k: v for k, v in key.items() if k not in ("centre", "quad", "fitCentre", "fitQuad", "onMark")} for key in keys]
-        free_keys.lay(found, cam, plane)
-        frame = "keys"
+    head_found = len(found)
+    corners_hold = seen is None or frames.quad_check(corners_px, photo.size, seen)["holds"]
+    if corners_hold:
+        found = frames.on_case(found, corners_px)          # not another keyboard's keys beside this one
+    p = np.concatenate(list(tops.values()))
+    fh, bh = case[2], case[3]
+    lift = float(np.median(p[:, 2] - (fh + (bh - fh) * p[:, 1] / case[1])))   # the cap tops above the case top
+
+    def frame(name, corners, size_mm, plane=None):
+        c = (float(size_mm[0]), float(size_mm[1]), fh, bh)
+        cam_, _ = camera_from_corners(corners, c, photo.size)
+        pl = plane or (0.0, (bh - fh) / c[1], fh + lift)
+        f = {"name": name, "corners": np.asarray(corners, float), "case": c, "cam": cam_, "plane": pl,
+             **frames.laid(found, cam_, pl)}
+        if seen is not None and name != "keys":
+            f["guard"] = frames.quad_check(corners, photo.size, seen)
+        return f
+
+    step = frame("step 1", corners_px, case[:2], free_keys.cap_plane(tops))
+    tried = [step]
+    chosen = step
+    if not frames.holds(step):
+        if seen is not None:
+            tried.append(frame("peak", np.asarray(seen["cornersPeak"]) * photo.size, case[:2]))
+            mq = frames.mask_quad(corners_px, photo.size, seen)
+            if mq is not None:
+                tried.append(frame("mask", mq, case[:2]))
+        kc, size = free_keys.corners_from_keys(found)
+        tried.append(frame("keys", kc, size))
+        chosen = frames.best(tried)
+    free_keys.lay(found, chosen["cam"], chosen["plane"])      # the keys as the chosen frame lays them
+    if chosen is not step:
+        corners_px, case, cam, plane = chosen["corners"], chosen["case"], chosen["cam"], chosen["plane"]
+        if chosen["name"] != "step 1":                        # step 1's placings are where step 1's corners put them
+            keys = [{k: v for k, v in key.items() if k not in ("centre", "quad", "fitCentre", "fitQuad", "onMark")} for key in keys]
+    else:
+        plane = step["plane"]
     read_legend = (lambda quads: read_quads(photo, readers, corners_px, case, quads)) if readers.keys is not None else None
     made = free_keys.free_description(description, keys, readers, found, case, cam, plane, photo, read_legend,
                                       refit=lambda centres, placed: refit(centres, placed, corners_px, case))
     if made is None:
         return {"failed": "no keys on the board"}
     kb, how = made
-    how["frame"] = frame
+    how["frame"] = chosen["name"]
+    how["frames"] = [{k: f[k] for k in ("name", "share", "pitch", "spread", "guard") if k in f} for f in tried]
+    if not trusted and how["library"]:                       # the layout's fit went through corners the mask rejects
+        how["library"], how["libraryWhy"] = False, "the corners failed the mask check"
+    how["offCase"] = head_found - len(found)
+    how["caseMm"] = [round(case[0], 1), round(case[1], 1)]
     errors = sorted(e.message for e in read_photo.SCHEMA.iter_errors(kb))
     if errors:
         print("free keys: not keyboard/1:", errors[:3], flush=True)

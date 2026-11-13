@@ -76,7 +76,8 @@ and nothing of theirs is committed. Run it through `time-tracking/bin/timelog ru
 | file | what |
 |---|---|
 | `chain.py` | the chain on one photo: reading, description, build, the camera from the corners, cap tops and outline on the photo, pass 2 (marks, fit, key reader, the patched description), and `agreement` |
-| `free_keys.py` | the free key array: the key head's cap tops laid on the board (through step 1's corners, or a frame made from the keys where those cannot hold them), sized from the pitch measured on the keys, matched to the layout's keys for their legends and rows, written as keyboard/1 (`keysMode: complete`) |
+| `free_keys.py` | the free key array: the key head's cap tops laid on the board (through the frame `frames.py` picks), sized from the pitch measured on the keys, matched to the layout's keys for their legends and rows, written as keyboard/1 (`keysMode: complete`) |
+| `frames.py` | the frame the free key array is laid in: step 1's corners when they hold (a quad its case mask allows, most keys laid sanely, a plausible pitch), else the best of step 1's, the peak-decoded corners, the mask's quad and a frame from the keys, chosen by the keys laid sanely, the mask and the pitch's evenness across the board; step 1's corners swapped for a candidate that passes the mask check, and no layout fit kept through corners that fail it; clusters of found keys outside step 1's quad (another keyboard beside it) are left out |
 | `matching.py` | keys matched one to one in key units; the numbers above |
 | `score.py` | the check on every reference board: `results/<label>.json` and `sheets/<label>/<id>.jpg` |
 | `check-photos.py` | the chain on any photos nobody labelled (a folder of them): per photo the agreement of the aligner's marks with the layout's keys, a verdict (agrees, review, failed) and a sheet (keys a mark confirmed green, keys none did magenta, marks no key took orange) |

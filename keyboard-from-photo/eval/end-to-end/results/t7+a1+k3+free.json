@@ -1,7 +1,7 @@
 {
  "label": "t7+a1+k3+free",
- "made": "2026-11-13 16:57",
- "seconds": 773,
+ "made": "2026-11-13 18:43",
+ "seconds": 601,
  "summary": {
   "all": {
    "boards": 117,
@@ -87,53 +87,53 @@
    },
    "free": {
     "boards": 117,
-    "e2e": 0.817,
-    "recall": 0.9107,
-    "precision": 0.9763,
-    "f1": 0.9288,
-    "sizeRight": 0.8573,
-    "sizeRightOfRef": 0.8035,
-    "legendRight": 0.6913,
-    "inventedShare": 0.2655,
-    "capColourErr": 0.1003,
-    "modelIoU": 0.8382,
-    "madeUpKeys": 215,
+    "e2e": 0.8245,
+    "recall": 0.9147,
+    "precision": 0.9799,
+    "f1": 0.9323,
+    "sizeRight": 0.8694,
+    "sizeRightOfRef": 0.8171,
+    "legendRight": 0.7013,
+    "inventedShare": 0.2503,
+    "capColourErr": 0.1,
+    "modelIoU": 0.8414,
+    "madeUpKeys": 174,
     "refKeys": 9698,
-    "chainKeys": 9150,
-    "legendsInvented": 2087,
-    "legendsPrinted": 10305,
+    "chainKeys": 9137,
+    "legendsInvented": 2002,
+    "legendsPrinted": 10307,
     "legends": {
-     "main characters": 0.7109,
-     "main words": 0.6527,
-     "shift characters": 0.7725,
+     "main characters": 0.7194,
+     "main words": 0.654,
+     "shift characters": 0.7843,
      "shift words": 0.0
     },
-    "boardsWithMadeUpKeys": 37
+    "boardsWithMadeUpKeys": 36
    },
    "auto": {
     "boards": 117,
-    "e2e": 0.8421,
-    "recall": 0.9437,
-    "precision": 0.9583,
-    "f1": 0.9483,
-    "sizeRight": 0.9008,
-    "sizeRightOfRef": 0.8605,
-    "legendRight": 0.7235,
-    "inventedShare": 0.2493,
-    "capColourErr": 0.1005,
-    "modelIoU": 0.8312,
-    "madeUpKeys": 391,
+    "e2e": 0.8491,
+    "recall": 0.9476,
+    "precision": 0.9622,
+    "f1": 0.9518,
+    "sizeRight": 0.9107,
+    "sizeRightOfRef": 0.872,
+    "legendRight": 0.7347,
+    "inventedShare": 0.2327,
+    "capColourErr": 0.1003,
+    "modelIoU": 0.8333,
+    "madeUpKeys": 349,
     "refKeys": 9698,
-    "chainKeys": 9583,
-    "legendsInvented": 2164,
-    "legendsPrinted": 10722,
+    "chainKeys": 9569,
+    "legendsInvented": 2065,
+    "legendsPrinted": 10726,
     "legends": {
-     "main characters": 0.7415,
-     "main words": 0.6584,
-     "shift characters": 0.8089,
+     "main characters": 0.7512,
+     "main words": 0.6606,
+     "shift characters": 0.8226,
      "shift words": 0.0476
     },
-    "boardsWithMadeUpKeys": 57
+    "boardsWithMadeUpKeys": 56
    },
    "agreement": 0.88,
    "readCapColourErr": 0.1419
@@ -222,53 +222,53 @@
    },
    "free": {
     "boards": 65,
-    "e2e": 0.7573,
-    "recall": 0.8531,
-    "precision": 0.9687,
-    "f1": 0.8853,
-    "sizeRight": 0.7987,
-    "sizeRightOfRef": 0.7144,
-    "legendRight": 0.62,
-    "inventedShare": 0.3077,
-    "capColourErr": 0.0901,
-    "modelIoU": 0.8041,
-    "madeUpKeys": 151,
+    "e2e": 0.7672,
+    "recall": 0.8602,
+    "precision": 0.9753,
+    "f1": 0.8915,
+    "sizeRight": 0.8093,
+    "sizeRightOfRef": 0.7281,
+    "legendRight": 0.6333,
+    "inventedShare": 0.289,
+    "capColourErr": 0.0898,
+    "modelIoU": 0.8104,
+    "madeUpKeys": 110,
     "refKeys": 5423,
-    "chainKeys": 4878,
-    "legendsInvented": 1220,
-    "legendsPrinted": 5382,
+    "chainKeys": 4865,
+    "legendsInvented": 1180,
+    "legendsPrinted": 5407,
     "legends": {
-     "main characters": 0.6479,
-     "main words": 0.5955,
-     "shift characters": 0.6827,
+     "main characters": 0.6585,
+     "main words": 0.5988,
+     "shift characters": 0.6993,
      "shift words": 0.0
     },
-    "boardsWithMadeUpKeys": 17
+    "boardsWithMadeUpKeys": 16
    },
    "auto": {
     "boards": 65,
-    "e2e": 0.8025,
-    "recall": 0.9152,
-    "precision": 0.9479,
-    "f1": 0.9271,
-    "sizeRight": 0.8645,
-    "sizeRightOfRef": 0.8075,
-    "legendRight": 0.675,
-    "inventedShare": 0.2768,
-    "capColourErr": 0.0908,
-    "modelIoU": 0.7974,
-    "madeUpKeys": 264,
+    "e2e": 0.8114,
+    "recall": 0.9227,
+    "precision": 0.9551,
+    "f1": 0.9338,
+    "sizeRight": 0.8712,
+    "sizeRightOfRef": 0.8179,
+    "legendRight": 0.6907,
+    "inventedShare": 0.2557,
+    "capColourErr": 0.0905,
+    "modelIoU": 0.8004,
+    "madeUpKeys": 221,
     "refKeys": 5423,
-    "chainKeys": 5270,
-    "legendsInvented": 1282,
-    "legendsPrinted": 5768,
+    "chainKeys": 5257,
+    "legendsInvented": 1228,
+    "legendsPrinted": 5796,
     "legends": {
-     "main characters": 0.6995,
-     "main words": 0.608,
-     "shift characters": 0.7415,
+     "main characters": 0.7122,
+     "main words": 0.6139,
+     "shift characters": 0.7614,
      "shift words": 0.0526
     },
-    "boardsWithMadeUpKeys": 32
+    "boardsWithMadeUpKeys": 31
    },
    "agreement": 0.8575,
    "readCapColourErr": 0.1425
@@ -357,50 +357,50 @@
    },
    "free": {
     "boards": 52,
-    "e2e": 0.8916,
+    "e2e": 0.8962,
     "recall": 0.9827,
     "precision": 0.9857,
     "f1": 0.9832,
-    "sizeRight": 0.9304,
-    "sizeRightOfRef": 0.915,
-    "legendRight": 0.7797,
-    "inventedShare": 0.2127,
-    "capColourErr": 0.113,
-    "modelIoU": 0.8809,
+    "sizeRight": 0.9444,
+    "sizeRightOfRef": 0.9284,
+    "legendRight": 0.7856,
+    "inventedShare": 0.2018,
+    "capColourErr": 0.1127,
+    "modelIoU": 0.8802,
     "madeUpKeys": 64,
     "refKeys": 4275,
     "chainKeys": 4272,
-    "legendsInvented": 867,
-    "legendsPrinted": 4923,
+    "legendsInvented": 822,
+    "legendsPrinted": 4900,
     "legends": {
-     "main characters": 0.7932,
-     "main words": 0.7149,
-     "shift characters": 0.8819,
+     "main characters": 0.7989,
+     "main words": 0.714,
+     "shift characters": 0.888,
      "shift words": 0.0
     },
     "boardsWithMadeUpKeys": 20
    },
    "auto": {
     "boards": 52,
-    "e2e": 0.8915,
-    "recall": 0.9793,
-    "precision": 0.9714,
-    "f1": 0.9748,
-    "sizeRight": 0.946,
-    "sizeRightOfRef": 0.9268,
-    "legendRight": 0.7837,
-    "inventedShare": 0.2148,
-    "capColourErr": 0.1127,
-    "modelIoU": 0.8736,
-    "madeUpKeys": 127,
+    "e2e": 0.8962,
+    "recall": 0.9786,
+    "precision": 0.9711,
+    "f1": 0.9743,
+    "sizeRight": 0.96,
+    "sizeRightOfRef": 0.9396,
+    "legendRight": 0.7893,
+    "inventedShare": 0.204,
+    "capColourErr": 0.1124,
+    "modelIoU": 0.8745,
+    "madeUpKeys": 128,
     "refKeys": 4275,
-    "chainKeys": 4313,
-    "legendsInvented": 882,
-    "legendsPrinted": 4954,
+    "chainKeys": 4312,
+    "legendsInvented": 837,
+    "legendsPrinted": 4930,
     "legends": {
-     "main characters": 0.7962,
-     "main words": 0.7131,
-     "shift characters": 0.891,
+     "main characters": 0.802,
+     "main words": 0.7113,
+     "shift characters": 0.8971,
      "shift words": 0.0
     },
     "boardsWithMadeUpKeys": 25
@@ -673,6 +673,22 @@
      "modelIoU": 0.9451
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.005,
+     "area": 1.002,
+     "iou": 0.991,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8916,
@@ -700,7 +716,30 @@
      -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.1,
+       17.9
+      ],
+      "spread": 0.0293,
+      "guard": {
+       "convex": true,
+       "outside": 0.005,
+       "area": 1.002,
+       "iou": 0.991,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.0851
   },
@@ -1208,17 +1247,17 @@
       ]
      },
      "legendRight": 0.0123,
-     "legendsInvented": 33,
-     "legendsPrinted": 34,
-     "inventedShare": 0.9706,
-     "capColourErr": 0.1782,
+     "legendsInvented": 1,
+     "legendsPrinted": 2,
+     "inventedShare": 0.5,
+     "capColourErr": 0.1647,
      "missedLabels": [
       "Cmd",
       "Space"
      ],
      "madeUpLegends": [],
-     "e2e": 0.584,
-     "modelIoU": 0.4349
+     "e2e": 0.6159,
+     "modelIoU": 0.5627
     },
     "auto": {
      "refKeys": 63,
@@ -1249,18 +1288,34 @@
       ]
      },
      "legendRight": 0.0123,
-     "legendsInvented": 33,
-     "legendsPrinted": 34,
-     "inventedShare": 0.9706,
-     "capColourErr": 0.1782,
+     "legendsInvented": 1,
+     "legendsPrinted": 2,
+     "inventedShare": 0.5,
+     "capColourErr": 0.1647,
      "missedLabels": [
       "Cmd",
       "Space"
      ],
      "madeUpLegends": [],
-     "e2e": 0.584,
-     "modelIoU": 0.4349
+     "e2e": 0.6159,
+     "modelIoU": 0.5627
     }
+   },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.126,
+     "area": 0.903,
+     "iou": 0.709,
+     "holds": false
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
    },
    "secondPass": {
     "fit": true,
@@ -1273,23 +1328,87 @@
    "keysRead": 111,
    "free": {
     "found": 61,
-    "matched": 31,
+    "matched": 1,
     "kept": 0,
-    "new": 30,
+    "new": 60,
     "keys": 61,
-    "layoutFrom": "fitCentre",
-    "foundShare": 0.5082,
-    "layoutShare": 0.2793,
+    "layoutFrom": "refitCentre",
+    "foundShare": 0.0164,
+    "layoutShare": 0.009,
     "pitchMm": [
-     29.18,
-     32.36
+     18.65,
+     18.89
     ],
     "shiftMm": [
      0.0,
-     15.07
+     -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "keys",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       29.18,
+       32.36
+      ],
+      "spread": 0.0934,
+      "guard": {
+       "convex": true,
+       "outside": 0.126,
+       "area": 0.903,
+       "iou": 0.709,
+       "holds": false
+      }
+     },
+     {
+      "name": "peak",
+      "share": 1.0,
+      "pitch": [
+       29.18,
+       32.32
+      ],
+      "spread": 0.0942,
+      "guard": {
+       "convex": true,
+       "outside": 0.126,
+       "area": 0.903,
+       "iou": 0.709,
+       "holds": false
+      }
+     },
+     {
+      "name": "mask",
+      "share": 0.623,
+      "pitch": [
+       27.38,
+       36.69
+      ],
+      "spread": 0.1264,
+      "guard": {
+       "convex": true,
+       "outside": 0.015,
+       "area": 0.688,
+       "iou": 0.671,
+       "holds": true
+      }
+     },
+     {
+      "name": "keys",
+      "share": 1.0,
+      "pitch": [
+       18.65,
+       18.89
+      ],
+      "spread": 0.0285
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     340.3,
+     135.7
+    ]
    },
    "readCapColourErr": 0.1354
   },
@@ -1665,6 +1784,22 @@
      "modelIoU": 0.7632
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.015,
+     "area": 1.015,
+     "iou": 0.985,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     0.9914,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9109,
@@ -1692,7 +1827,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       17.34,
+       17.51
+      ],
+      "spread": 0.0412,
+      "guard": {
+       "convex": true,
+       "outside": 0.015,
+       "area": 1.015,
+       "iou": 0.985,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.1198
   },
@@ -2167,6 +2325,22 @@
      "modelIoU": 0.7389
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.012,
+     "area": 0.989,
+     "iou": 0.966,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.619,
@@ -2194,7 +2368,30 @@
      0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       17.87,
+       18.45
+      ],
+      "spread": 0.1024,
+      "guard": {
+       "convex": true,
+       "outside": 0.012,
+       "area": 0.989,
+       "iou": 0.966,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0779
   },
@@ -2634,6 +2831,22 @@
      "modelIoU": 0.7212
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.006,
+     "area": 0.81,
+     "iou": 0.801,
+     "holds": true
+    },
+    "peakMass": [
+     0.9949,
+     0.9715,
+     0.9996,
+     0.9999
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.6923,
@@ -2661,7 +2874,30 @@
      0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 0.9231,
+      "pitch": [
+       7.55,
+       5.99
+      ],
+      "spread": 0.0,
+      "guard": {
+       "convex": true,
+       "outside": 0.006,
+       "area": 0.81,
+       "iou": 0.801,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     273.2,
+     111.2
+    ]
    },
    "readCapColourErr": 0.0451
   },
@@ -3082,6 +3318,22 @@
      "modelIoU": 0.3642
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.0,
+     "area": 0.792,
+     "iou": 0.792,
+     "holds": true
+    },
+    "peakMass": [
+     0.9651,
+     0.7211,
+     0.9995,
+     0.9961
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8846,
@@ -3109,7 +3361,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       16.0,
+       16.0
+      ],
+      "spread": 0.0,
+      "guard": {
+       "convex": true,
+       "outside": 0.0,
+       "area": 0.792,
+       "iou": 0.792,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     273.2,
+     111.2
+    ]
    },
    "readCapColourErr": 0.0602
   },
@@ -3438,6 +3713,22 @@
      "modelIoU": 0.6718
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.044,
+     "area": 0.901,
+     "iou": 0.829,
+     "holds": true
+    },
+    "peakMass": [
+     0.6379,
+     0.9935,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8308,
@@ -3465,7 +3756,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       14.73,
+       12.82
+      ],
+      "spread": 0.2599,
+      "guard": {
+       "convex": true,
+       "outside": 0.044,
+       "area": 0.901,
+       "iou": 0.829,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     292.2,
+     136.0
+    ]
    },
    "readCapColourErr": 0.0574
   },
@@ -3998,6 +4312,22 @@
      "modelIoU": 0.7993
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.032,
+     "area": 0.777,
+     "iou": 0.734,
+     "holds": true
+    },
+    "peakMass": [
+     0.9889,
+     0.1416,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.4394,
@@ -4025,7 +4355,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       7.96,
+       7.96
+      ],
+      "spread": 0.0,
+      "guard": {
+       "convex": true,
+       "outside": 0.032,
+       "area": 0.777,
+       "iou": 0.734,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     377.9,
+     111.2
+    ]
    },
    "readCapColourErr": 0.1546
   },
@@ -4354,6 +4707,22 @@
      "modelIoU": 0.8736
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.015,
+     "area": 0.987,
+     "iou": 0.958,
+     "holds": true
+    },
+    "peakMass": [
+     0.9988,
+     0.9999,
+     0.9999,
+     0.9999
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8558,
@@ -4381,7 +4750,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.3,
+       19.05
+      ],
+      "spread": 0.0603,
+      "guard": {
+       "convex": true,
+       "outside": 0.015,
+       "area": 0.987,
+       "iou": 0.958,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.4282
   },
@@ -4816,6 +5208,22 @@
      "modelIoU": 0.7303
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.004,
+     "area": 0.987,
+     "iou": 0.98,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.7619,
@@ -4843,7 +5251,30 @@
      0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.5,
+       19.62
+      ],
+      "spread": 0.0383,
+      "guard": {
+       "convex": true,
+       "outside": 0.004,
+       "area": 0.987,
+       "iou": 0.98,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.1492
   },
@@ -5154,6 +5585,22 @@
      "modelIoU": 0.8471
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.011,
+     "area": 0.873,
+     "iou": 0.856,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9054,
@@ -5181,7 +5628,30 @@
      -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       16.97,
+       17.8
+      ],
+      "spread": 0.039,
+      "guard": {
+       "convex": true,
+       "outside": 0.011,
+       "area": 0.873,
+       "iou": 0.856,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     358.9,
+     111.2
+    ]
    },
    "readCapColourErr": 0.0959
   },
@@ -5558,6 +6028,22 @@
      "modelIoU": 0.9014
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.012,
+     "area": 1.011,
+     "iou": 0.987,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9054,
@@ -5585,7 +6071,30 @@
      0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       16.25,
+       16.25
+      ],
+      "spread": 0.012,
+      "guard": {
+       "convex": true,
+       "outside": 0.012,
+       "area": 1.011,
+       "iou": 0.987,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     358.9,
+     111.2
+    ]
    },
    "readCapColourErr": 0.0739
   },
@@ -5905,6 +6414,22 @@
      "modelIoU": 0.8275
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.009,
+     "area": 0.975,
+     "iou": 0.958,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     0.9997,
+     0.9997
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9167,
@@ -5932,7 +6457,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       17.06,
+       16.69
+      ],
+      "spread": 0.0084,
+      "guard": {
+       "convex": true,
+       "outside": 0.009,
+       "area": 0.975,
+       "iou": 0.958,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     301.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.1456
   },
@@ -6289,6 +6837,22 @@
      "modelIoU": 0.7916
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.005,
+     "area": 1.003,
+     "iou": 0.993,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.7831,
@@ -6316,7 +6880,30 @@
      -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       20.35,
+       19.89
+      ],
+      "spread": 0.0369,
+      "guard": {
+       "convex": true,
+       "outside": 0.005,
+       "area": 1.003,
+       "iou": 0.993,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     416.1,
+     111.2
+    ]
    },
    "readCapColourErr": 0.1908
   },
@@ -6697,6 +7284,22 @@
      "modelIoU": 0.8924
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.015,
+     "area": 0.993,
+     "iou": 0.963,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8381,
@@ -6724,7 +7327,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.42,
+       19.8
+      ],
+      "spread": 0.0952,
+      "guard": {
+       "convex": true,
+       "outside": 0.015,
+       "area": 0.993,
+       "iou": 0.963,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.3018
   },
@@ -7040,6 +7666,22 @@
      "modelIoU": 0.8614
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.009,
+     "area": 0.975,
+     "iou": 0.957,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.9996,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8987,
@@ -7067,7 +7709,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.4,
+       17.65
+      ],
+      "spread": 0.0556,
+      "guard": {
+       "convex": true,
+       "outside": 0.009,
+       "area": 0.975,
+       "iou": 0.957,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     292.2,
+     130.3
+    ]
    },
    "readCapColourErr": 0.0938
   },
@@ -7368,6 +8033,22 @@
      "modelIoU": 0.8152
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.005,
+     "area": 0.993,
+     "iou": 0.983,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9429,
@@ -7395,7 +8076,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.01,
+       17.86
+      ],
+      "spread": 0.0408,
+      "guard": {
+       "convex": true,
+       "outside": 0.005,
+       "area": 0.993,
+       "iou": 0.983,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.2547
   },
@@ -7643,6 +8347,22 @@
      "modelIoU": 0.9684
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.013,
+     "area": 0.903,
+     "iou": 0.882,
+     "holds": true
+    },
+    "peakMass": [
+     0.9996,
+     0.9997,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.988,
@@ -7670,7 +8390,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.22,
+       19.22
+      ],
+      "spread": 0.029,
+      "guard": {
+       "convex": true,
+       "outside": 0.013,
+       "area": 0.903,
+       "iou": 0.882,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.1011
   },
@@ -8042,6 +8785,22 @@
      "modelIoU": 0.8222
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.069,
+     "area": 1.013,
+     "iou": 0.881,
+     "holds": true
+    },
+    "peakMass": [
+     0.7723,
+     0.9799,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9398,
@@ -8069,7 +8828,30 @@
      -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       15.66,
+       16.27
+      ],
+      "spread": 0.0956,
+      "guard": {
+       "convex": true,
+       "outside": 0.069,
+       "area": 1.013,
+       "iou": 0.881,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.0811
   },
@@ -8381,99 +9163,41 @@
     "free": {
      "refKeys": 61,
      "chainKeys": 101,
-     "matched": 31,
-     "recall": 0.5082,
-     "precision": 0.3069,
-     "f1": 0.3827,
-     "madeUp": 70,
-     "sizeRight": 0.4194,
-     "sizeRightOfRef": 0.2131,
+     "matched": 60,
+     "recall": 0.9836,
+     "precision": 0.5941,
+     "f1": 0.7407,
+     "madeUp": 41,
+     "sizeRight": 1.0,
+     "sizeRightOfRef": 0.9836,
      "sizeErrU": [
-      0.6935,
-      0.1048
+      0.0,
+      0.0
      ],
      "legends": {
       "main characters": [
-       3,
+       45,
        49
       ],
       "main words": [
-       0,
+       4,
        10
       ],
       "shift characters": [
-       0,
+       20,
        20
       ]
      },
-     "legendRight": 0.038,
-     "legendsInvented": 22,
-     "legendsPrinted": 25,
-     "inventedShare": 0.88,
-     "capColourErr": 0.141,
+     "legendRight": 0.8734,
+     "legendsInvented": 11,
+     "legendsPrinted": 80,
+     "inventedShare": 0.1375,
+     "capColourErr": 0.1367,
      "missedLabels": [
-      "Esc",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "W",
-      "E",
-      "R",
-      "]",
-      "S",
-      "D",
-      "F",
-      "G",
-      "H",
-      "J",
-      "K",
-      "C",
-      "V",
-      "B",
-      "N",
-      "M",
-      ",",
-      "Space",
-      "Right Alt",
-      "Fn",
-      "Fn2",
-      "Right Ctrl"
+      "Esc"
      ],
      "madeUpLegends": [
       "(blank)",
-      "reset",
-      "80/40",
-      "4",
-      "6",
-      "7",
-      "8",
-      "9",
-      "0",
-      "-",
-      "=",
-      "delete",
-      "tab",
-      "W",
-      "E",
-      "T",
-      "Y",
-      "U",
-      "[",
-      "F",
-      "S",
-      "S",
-      "(blank)",
-      "N",
-      "B",
-      "V",
-      "/",
-      "C",
-      "(blank)",
-      "solid apple",
       "(blank)",
       "(blank)",
       "(blank)",
@@ -8492,7 +9216,6 @@
       "(blank)",
       "(blank)",
       "(blank)",
-      "Enter",
       "(blank)",
       "(blank)",
       "(blank)",
@@ -8511,109 +9234,52 @@
       "(blank)",
       "(blank)",
       "(blank)",
-      "Z",
+      "(blank)",
+      "(blank)",
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.2352,
-     "modelIoU": 0.307
+     "e2e": 0.7421,
+     "modelIoU": 0.3707
     },
     "auto": {
      "refKeys": 61,
      "chainKeys": 101,
-     "matched": 31,
-     "recall": 0.5082,
-     "precision": 0.3069,
-     "f1": 0.3827,
-     "madeUp": 70,
-     "sizeRight": 0.4194,
-     "sizeRightOfRef": 0.2131,
+     "matched": 60,
+     "recall": 0.9836,
+     "precision": 0.5941,
+     "f1": 0.7407,
+     "madeUp": 41,
+     "sizeRight": 1.0,
+     "sizeRightOfRef": 0.9836,
      "sizeErrU": [
-      0.6935,
-      0.1048
+      0.0,
+      0.0
      ],
      "legends": {
       "main characters": [
-       3,
+       45,
        49
       ],
       "main words": [
-       0,
+       4,
        10
       ],
       "shift characters": [
-       0,
+       20,
        20
       ]
      },
-     "legendRight": 0.038,
-     "legendsInvented": 22,
-     "legendsPrinted": 25,
-     "inventedShare": 0.88,
-     "capColourErr": 0.141,
+     "legendRight": 0.8734,
+     "legendsInvented": 11,
+     "legendsPrinted": 80,
+     "inventedShare": 0.1375,
+     "capColourErr": 0.1367,
      "missedLabels": [
-      "Esc",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "W",
-      "E",
-      "R",
-      "]",
-      "S",
-      "D",
-      "F",
-      "G",
-      "H",
-      "J",
-      "K",
-      "C",
-      "V",
-      "B",
-      "N",
-      "M",
-      ",",
-      "Space",
-      "Right Alt",
-      "Fn",
-      "Fn2",
-      "Right Ctrl"
+      "Esc"
      ],
      "madeUpLegends": [
       "(blank)",
-      "reset",
-      "80/40",
-      "4",
-      "6",
-      "7",
-      "8",
-      "9",
-      "0",
-      "-",
-      "=",
-      "delete",
-      "tab",
-      "W",
-      "E",
-      "T",
-      "Y",
-      "U",
-      "[",
-      "F",
-      "S",
-      "S",
-      "(blank)",
-      "N",
-      "B",
-      "V",
-      "/",
-      "C",
-      "(blank)",
-      "solid apple",
       "(blank)",
       "(blank)",
       "(blank)",
@@ -8632,7 +9298,6 @@
       "(blank)",
       "(blank)",
       "(blank)",
-      "Enter",
       "(blank)",
       "(blank)",
       "(blank)",
@@ -8651,13 +9316,30 @@
       "(blank)",
       "(blank)",
       "(blank)",
-      "Z",
+      "(blank)",
+      "(blank)",
       "(blank)",
       "(blank)"
      ],
-     "e2e": 0.2352,
-     "modelIoU": 0.307
+     "e2e": 0.7421,
+     "modelIoU": 0.3707
     }
+   },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.264,
+     "area": 0.876,
+     "iou": 0.524,
+     "holds": false
+    },
+    "peakMass": [
+     0.9979,
+     0.9768,
+     0.8969,
+     0.9928
+    ]
    },
    "secondPass": {
     "fit": true,
@@ -8670,23 +9352,87 @@
    "keysRead": 65,
    "free": {
     "found": 101,
-    "matched": 45,
+    "matched": 60,
     "kept": 0,
-    "new": 56,
+    "new": 41,
     "keys": 101,
-    "layoutFrom": "fitCentre",
-    "foundShare": 0.4455,
-    "layoutShare": 0.6923,
+    "layoutFrom": "refitCentre",
+    "foundShare": 0.5941,
+    "layoutShare": 0.9231,
     "pitchMm": [
-     12.74,
-     11.04
+     17.9,
+     16.94
     ],
     "shiftMm": [
-     -0.0,
-     88.24
+     0.0,
+     0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "keys",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       12.74,
+       11.04
+      ],
+      "spread": 0.2754,
+      "guard": {
+       "convex": true,
+       "outside": 0.264,
+       "area": 0.876,
+       "iou": 0.524,
+       "holds": false
+      }
+     },
+     {
+      "name": "peak",
+      "share": 1.0,
+      "pitch": [
+       11.97,
+       9.93
+      ],
+      "spread": 0.2461,
+      "guard": {
+       "convex": true,
+       "outside": 0.258,
+       "area": 0.902,
+       "iou": 0.544,
+       "holds": false
+      }
+     },
+     {
+      "name": "mask",
+      "share": 1.0,
+      "pitch": [
+       19.44,
+       17.36
+      ],
+      "spread": 0.2961,
+      "guard": {
+       "convex": true,
+       "outside": 0.205,
+       "area": 1.162,
+       "iou": 0.746,
+       "holds": false
+      }
+     },
+     {
+      "name": "keys",
+      "share": 1.0,
+      "pitch": [
+       17.9,
+       16.94
+      ],
+      "spread": 0.1485
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     290.6,
+     222.2
+    ]
    },
    "readCapColourErr": 0.5295
   },
@@ -9064,6 +9810,22 @@
      "modelIoU": 0.736
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.004,
+     "area": 0.996,
+     "iou": 0.987,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9429,
@@ -9091,7 +9853,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.12,
+       18.07
+      ],
+      "spread": 0.0207,
+      "guard": {
+       "convex": true,
+       "outside": 0.004,
+       "area": 0.996,
+       "iou": 0.987,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0744
   },
@@ -9361,6 +10146,22 @@
      "modelIoU": 0.8677
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.005,
+     "area": 0.995,
+     "iou": 0.984,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.9999,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9904,
@@ -9388,7 +10189,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.83,
+       18.98
+      ],
+      "spread": 0.0305,
+      "guard": {
+       "convex": true,
+       "outside": 0.005,
+       "area": 0.995,
+       "iou": 0.984,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.071
   },
@@ -9622,6 +10446,22 @@
      "modelIoU": 0.9133
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.011,
+     "area": 0.961,
+     "iou": 0.94,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -9649,7 +10489,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.86,
+       19.47
+      ],
+      "spread": 0.0402,
+      "guard": {
+       "convex": true,
+       "outside": 0.011,
+       "area": 0.961,
+       "iou": 0.94,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     363.7,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0622
   },
@@ -10071,6 +10934,22 @@
      "modelIoU": 0.6661
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.727,
+     "area": 0.318,
+     "iou": 0.071,
+     "holds": false
+    },
+    "peakMass": [
+     0.9979,
+     0.6816,
+     0.9999,
+     0.9605
+    ]
+   },
    "secondPass": {
     "fit": false,
     "share": 0.0,
@@ -10098,7 +10977,71 @@
      -0.0
     ],
     "library": false,
-    "frame": "keys"
+    "frame": "keys",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 0.1,
+      "pitch": [
+       11.85,
+       11.85
+      ],
+      "spread": 0.0,
+      "guard": {
+       "convex": true,
+       "outside": 0.727,
+       "area": 0.318,
+       "iou": 0.071,
+       "holds": false
+      }
+     },
+     {
+      "name": "peak",
+      "share": 0.6667,
+      "pitch": [
+       8.27,
+       7.96
+      ],
+      "spread": 0.0,
+      "guard": {
+       "convex": false,
+       "outside": 0.767,
+       "area": 0.009,
+       "iou": 0.002,
+       "holds": false
+      }
+     },
+     {
+      "name": "mask",
+      "share": 0.8,
+      "pitch": [
+       36.48,
+       45.38
+      ],
+      "spread": 0.1023,
+      "guard": {
+       "convex": true,
+       "outside": 0.331,
+       "area": 1.139,
+       "iou": 0.554,
+       "holds": false
+      }
+     },
+     {
+      "name": "keys",
+      "share": 1.0,
+      "pitch": [
+       18.78,
+       18.99
+      ],
+      "spread": 0.0349
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     238.6,
+     196.0
+    ]
    },
    "readCapColourErr": null
   },
@@ -10504,6 +11447,22 @@
      "modelIoU": 0.7349
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.012,
+     "area": 0.979,
+     "iou": 0.955,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -10531,7 +11490,30 @@
      0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 0.991,
+      "pitch": [
+       18.35,
+       18.35
+      ],
+      "spread": 0.0077,
+      "guard": {
+       "convex": true,
+       "outside": 0.012,
+       "area": 0.979,
+       "iou": 0.955,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0458
   },
@@ -10775,6 +11757,22 @@
      "modelIoU": 0.8193
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.07,
+     "area": 1.014,
+     "iou": 0.88,
+     "holds": true
+    },
+    "peakMass": [
+     0.9549,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9885,
@@ -10802,7 +11800,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.65,
+       19.63
+      ],
+      "spread": 0.0825,
+      "guard": {
+       "convex": true,
+       "outside": 0.07,
+       "area": 1.014,
+       "iou": 0.88,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     363.7,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0632
   },
@@ -11157,6 +12178,22 @@
      "modelIoU": 0.5284
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.019,
+     "area": 0.885,
+     "iou": 0.854,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     0.9976,
+     0.6795
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9808,
@@ -11184,7 +12221,30 @@
      22.1
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.96,
+       15.75
+      ],
+      "spread": 0.1915,
+      "guard": {
+       "convex": true,
+       "outside": 0.019,
+       "area": 0.885,
+       "iou": 0.854,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0818
   },
@@ -11460,6 +12520,22 @@
      "modelIoU": 0.9401
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.023,
+     "area": 0.994,
+     "iou": 0.949,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -11487,7 +12563,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.22,
+       18.48
+      ],
+      "spread": 0.0819,
+      "guard": {
+       "convex": true,
+       "outside": 0.023,
+       "area": 0.994,
+       "iou": 0.949,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.054
   },
@@ -11721,6 +12820,22 @@
      "modelIoU": 0.9878
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.004,
+     "area": 0.989,
+     "iou": 0.981,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -11748,7 +12863,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.77,
+       18.52
+      ],
+      "spread": 0.0251,
+      "guard": {
+       "convex": true,
+       "outside": 0.004,
+       "area": 0.989,
+       "iou": 0.981,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     363.7,
+     135.1
+    ]
    },
    "readCapColourErr": 0.3071
   },
@@ -12016,6 +13154,22 @@
      "modelIoU": 0.8714
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.012,
+     "area": 0.967,
+     "iou": 0.945,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -12043,7 +13197,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.86,
+       21.99
+      ],
+      "spread": 0.086,
+      "guard": {
+       "convex": true,
+       "outside": 0.012,
+       "area": 0.967,
+       "iou": 0.945,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     301.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.0425
   },
@@ -12277,6 +13454,22 @@
      "modelIoU": 0.9477
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.011,
+     "area": 0.983,
+     "iou": 0.962,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9672,
@@ -12304,7 +13497,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.38,
+       19.55
+      ],
+      "spread": 0.0385,
+      "guard": {
+       "convex": true,
+       "outside": 0.011,
+       "area": 0.983,
+       "iou": 0.962,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     301.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.1816
   },
@@ -12546,6 +13762,22 @@
      "modelIoU": 0.9445
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.009,
+     "area": 1.001,
+     "iou": 0.984,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     0.9999
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9853,
@@ -12573,7 +13805,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.88,
+       19.98
+      ],
+      "spread": 0.0039,
+      "guard": {
+       "convex": true,
+       "outside": 0.009,
+       "area": 1.001,
+       "iou": 0.984,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.3778
   },
@@ -12934,6 +14189,22 @@
      "modelIoU": 0.8921
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.009,
+     "area": 0.965,
+     "iou": 0.949,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.9991,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -12961,7 +14232,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.25,
+       21.97
+      ],
+      "spread": 0.086,
+      "guard": {
+       "convex": true,
+       "outside": 0.009,
+       "area": 0.965,
+       "iou": 0.949,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.1656
   },
@@ -13577,12 +14871,12 @@
     },
     "free": {
      "refKeys": 104,
-     "chainKeys": 108,
+     "chainKeys": 106,
      "matched": 89,
      "recall": 0.8558,
-     "precision": 0.8241,
-     "f1": 0.8396,
-     "madeUp": 19,
+     "precision": 0.8396,
+     "f1": 0.8476,
+     "madeUp": 17,
      "sizeRight": 0.4944,
      "sizeRightOfRef": 0.4231,
      "sizeErrU": [
@@ -13629,21 +14923,19 @@
       "(blank)",
       "(blank)",
       "*",
-      "(blank)",
-      "7",
-      "(blank)"
+      "7"
      ],
-     "e2e": 0.625,
-     "modelIoU": 0.3977
+     "e2e": 0.652,
+     "modelIoU": 0.4897
     },
     "auto": {
      "refKeys": 104,
-     "chainKeys": 108,
+     "chainKeys": 106,
      "matched": 89,
      "recall": 0.8558,
-     "precision": 0.8241,
-     "f1": 0.8396,
-     "madeUp": 19,
+     "precision": 0.8396,
+     "f1": 0.8476,
+     "madeUp": 17,
      "sizeRight": 0.4944,
      "sizeRightOfRef": 0.4231,
      "sizeErrU": [
@@ -13690,13 +14982,27 @@
       "(blank)",
       "(blank)",
       "*",
-      "(blank)",
-      "7",
-      "(blank)"
+      "7"
      ],
-     "e2e": 0.625,
-     "modelIoU": 0.3977
+     "e2e": 0.652,
+     "modelIoU": 0.4897
     }
+   },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.102,
+     "area": 0.801,
+     "iou": 0.664,
+     "holds": true
+    },
+    "peakMass": [
+     0.5974,
+     0.9993,
+     1.0,
+     0.992
+    ]
    },
    "secondPass": {
     "fit": true,
@@ -13708,24 +15014,47 @@
    },
    "keysRead": 104,
    "free": {
-    "found": 108,
+    "found": 106,
     "matched": 70,
     "kept": 0,
-    "new": 38,
-    "keys": 108,
+    "new": 36,
+    "keys": 106,
     "layoutFrom": "refitCentre",
-    "foundShare": 0.6481,
+    "foundShare": 0.6604,
     "layoutShare": 0.6731,
     "pitchMm": [
      14.32,
      18.65
     ],
     "shiftMm": [
-     317.58,
+     0.0,
      -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       14.32,
+       18.65
+      ],
+      "spread": 0.1536,
+      "guard": {
+       "convex": true,
+       "outside": 0.102,
+       "area": 0.801,
+       "iou": 0.664,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 2,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.3333
   },
@@ -13959,6 +15288,22 @@
      "modelIoU": 0.9819
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.013,
+     "area": 0.988,
+     "iou": 0.963,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.9601,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -13986,7 +15331,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.32,
+       19.15
+      ],
+      "spread": 0.0132,
+      "guard": {
+       "convex": true,
+       "outside": 0.013,
+       "area": 0.988,
+       "iou": 0.963,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     301.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.1085
   },
@@ -14266,6 +15634,22 @@
      "modelIoU": 0.9654
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.012,
+     "area": 0.871,
+     "iou": 0.852,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.9994,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8434,
@@ -14293,7 +15677,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.78,
+       19.28
+      ],
+      "spread": 0.1397,
+      "guard": {
+       "convex": true,
+       "outside": 0.012,
+       "area": 0.871,
+       "iou": 0.852,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.1545
   },
@@ -14665,8 +16072,8 @@
      ],
      "legends": {},
      "legendRight": null,
-     "legendsInvented": 39,
-     "legendsPrinted": 39,
+     "legendsInvented": 41,
+     "legendsPrinted": 41,
      "inventedShare": 1.0,
      "capColourErr": 0.1124,
      "missedLabels": [
@@ -14703,8 +16110,8 @@
       "RT6"
      ],
      "madeUpLegends": [],
-     "e2e": 0.6358,
-     "modelIoU": 0.4897
+     "e2e": 0.6023,
+     "modelIoU": 0.3558
     },
     "auto": {
      "refKeys": 76,
@@ -14722,8 +16129,8 @@
      ],
      "legends": {},
      "legendRight": null,
-     "legendsInvented": 39,
-     "legendsPrinted": 39,
+     "legendsInvented": 41,
+     "legendsPrinted": 41,
      "inventedShare": 1.0,
      "capColourErr": 0.1124,
      "missedLabels": [
@@ -14760,9 +16167,25 @@
       "RT6"
      ],
      "madeUpLegends": [],
-     "e2e": 0.6358,
-     "modelIoU": 0.4897
+     "e2e": 0.6023,
+     "modelIoU": 0.3558
     }
+   },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.359,
+     "area": 1.18,
+     "iou": 0.531,
+     "holds": false
+    },
+    "peakMass": [
+     0.9938,
+     0.9999,
+     0.3925,
+     0.6096
+    ]
    },
    "secondPass": {
     "fit": true,
@@ -14775,23 +16198,87 @@
    "keysRead": 76,
    "free": {
     "found": 45,
-    "matched": 32,
+    "matched": 33,
     "kept": 0,
-    "new": 13,
+    "new": 12,
     "keys": 45,
-    "layoutFrom": "fitCentre",
-    "foundShare": 0.7111,
-    "layoutShare": 0.4211,
+    "layoutFrom": "refitCentre",
+    "foundShare": 0.7333,
+    "layoutShare": 0.4342,
     "pitchMm": [
-     17.43,
-     19.62
+     19.34,
+     17.81
     ],
     "shiftMm": [
      -0.0,
-     0.0
+     -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "keys",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       17.43,
+       19.62
+      ],
+      "spread": 0.0254,
+      "guard": {
+       "convex": true,
+       "outside": 0.359,
+       "area": 1.18,
+       "iou": 0.531,
+       "holds": false
+      }
+     },
+     {
+      "name": "peak",
+      "share": 1.0,
+      "pitch": [
+       15.25,
+       16.27
+      ],
+      "spread": 0.0605,
+      "guard": {
+       "convex": true,
+       "outside": 0.3,
+       "area": 1.175,
+       "iou": 0.609,
+       "holds": false
+      }
+     },
+     {
+      "name": "mask",
+      "share": 0.0222,
+      "pitch": [
+       4.89,
+       4.89
+      ],
+      "spread": 0.0,
+      "guard": {
+       "convex": true,
+       "outside": 0.367,
+       "area": 1.044,
+       "iou": 0.478,
+       "holds": false
+      }
+     },
+     {
+      "name": "keys",
+      "share": 1.0,
+      "pitch": [
+       19.34,
+       17.81
+      ],
+      "spread": 0.0442
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     409.9,
+     143.0
+    ]
    },
    "readCapColourErr": 0.0753
   },
@@ -15079,6 +16566,22 @@
      "modelIoU": 0.9802
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.01,
+     "area": 0.972,
+     "iou": 0.953,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.7885,
@@ -15106,7 +16609,30 @@
      0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.41,
+       19.25
+      ],
+      "spread": 0.0239,
+      "guard": {
+       "convex": true,
+       "outside": 0.01,
+       "area": 0.972,
+       "iou": 0.953,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0543
   },
@@ -15396,6 +16922,22 @@
      "modelIoU": 0.971
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.03,
+     "area": 1.028,
+     "iou": 0.967,
+     "holds": true
+    },
+    "peakMass": [
+     0.9999,
+     1.0,
+     0.9853,
+     0.9999
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8966,
@@ -15423,7 +16965,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.65,
+       19.51
+      ],
+      "spread": 0.016,
+      "guard": {
+       "convex": true,
+       "outside": 0.03,
+       "area": 1.028,
+       "iou": 0.967,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     363.7,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0664
   },
@@ -15727,6 +17292,22 @@
      "modelIoU": 0.8846
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.009,
+     "area": 1.007,
+     "iou": 0.988,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9157,
@@ -15754,7 +17335,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.76,
+       18.92
+      ],
+      "spread": 0.0165,
+      "guard": {
+       "convex": true,
+       "outside": 0.009,
+       "area": 1.007,
+       "iou": 0.988,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.1288
   },
@@ -15959,12 +17563,12 @@
     },
     "free": {
      "refKeys": 104,
-     "chainKeys": 108,
+     "chainKeys": 104,
      "matched": 104,
      "recall": 1.0,
-     "precision": 0.963,
-     "f1": 0.9811,
-     "madeUp": 4,
+     "precision": 1.0,
+     "f1": 1.0,
+     "madeUp": 0,
      "sizeRight": 0.9808,
      "sizeRightOfRef": 0.9808,
      "sizeErrU": [
@@ -15991,14 +17595,9 @@
      "inventedShare": 0.1148,
      "capColourErr": 0.0999,
      "missedLabels": [],
-     "madeUpLegends": [
-      "V",
-      "(blank)",
-      "N",
-      "(blank)"
-     ],
-     "e2e": 0.9012,
-     "modelIoU": 0.7431
+     "madeUpLegends": [],
+     "e2e": 0.9592,
+     "modelIoU": 0.9561
     },
     "auto": {
      "refKeys": 104,
@@ -16039,6 +17638,22 @@
      "modelIoU": 0.9587
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.008,
+     "area": 0.989,
+     "iou": 0.972,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9615,
@@ -16049,24 +17664,47 @@
    },
    "keysRead": 104,
    "free": {
-    "found": 103,
+    "found": 99,
     "matched": 99,
     "kept": 5,
-    "new": 4,
-    "keys": 108,
+    "new": 0,
+    "keys": 104,
     "layoutFrom": "fitCentre",
-    "foundShare": 0.9612,
+    "foundShare": 1.0,
     "layoutShare": 0.9519,
     "pitchMm": [
-     19.76,
+     19.77,
      20.95
     ],
     "shiftMm": [
      -0.0,
-     40.03
+     0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.77,
+       20.95
+      ],
+      "spread": 0.0175,
+      "guard": {
+       "convex": true,
+       "outside": 0.008,
+       "area": 0.989,
+       "iou": 0.972,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 4,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.1041
   },
@@ -16315,6 +17953,22 @@
      "modelIoU": 0.9814
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.03,
+     "area": 1.014,
+     "iou": 0.955,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     0.9998,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9036,
@@ -16342,7 +17996,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.88,
+       19.09
+      ],
+      "spread": 0.0191,
+      "guard": {
+       "convex": true,
+       "outside": 0.03,
+       "area": 1.014,
+       "iou": 0.955,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.2442
   },
@@ -16576,6 +18253,22 @@
      "modelIoU": 0.9524
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.012,
+     "area": 0.943,
+     "iou": 0.922,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -16603,7 +18296,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.48,
+       19.8
+      ],
+      "spread": 0.0648,
+      "guard": {
+       "convex": true,
+       "outside": 0.012,
+       "area": 0.943,
+       "iou": 0.922,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     301.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.1103
   },
@@ -16837,6 +18553,22 @@
      "modelIoU": 0.9826
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.004,
+     "area": 0.998,
+     "iou": 0.99,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -16864,7 +18596,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.43,
+       19.59
+      ],
+      "spread": 0.0151,
+      "guard": {
+       "convex": true,
+       "outside": 0.004,
+       "area": 0.998,
+       "iou": 0.99,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.1136
   },
@@ -17246,6 +19001,22 @@
      "modelIoU": 0.7174
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.004,
+     "area": 0.996,
+     "iou": 0.988,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9706,
@@ -17273,7 +19044,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       17.29,
+       17.21
+      ],
+      "spread": 0.0451,
+      "guard": {
+       "convex": true,
+       "outside": 0.004,
+       "area": 0.996,
+       "iou": 0.988,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.1755
   },
@@ -17857,6 +19651,22 @@
      "modelIoU": 0.2172
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.105,
+     "area": 0.893,
+     "iou": 0.73,
+     "holds": true
+    },
+    "peakMass": [
+     0.996,
+     0.626,
+     0.9834,
+     0.8227
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.6557,
@@ -17884,7 +19694,30 @@
      12.27
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       10.46,
+       10.46
+      ],
+      "spread": 0.0,
+      "guard": {
+       "convex": true,
+       "outside": 0.105,
+       "area": 0.893,
+       "iou": 0.73,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     301.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.2533
   },
@@ -18475,17 +20308,17 @@
     },
     "free": {
      "refKeys": 82,
-     "chainKeys": 39,
-     "matched": 39,
-     "recall": 0.4756,
+     "chainKeys": 38,
+     "matched": 38,
+     "recall": 0.4634,
      "precision": 1.0,
-     "f1": 0.6446,
+     "f1": 0.6333,
      "madeUp": 0,
-     "sizeRight": 0.5128,
+     "sizeRight": 0.5263,
      "sizeRightOfRef": 0.2439,
      "sizeErrU": [
-      0.1923,
-      0.0192
+      0.1711,
+      0.0132
      ],
      "legends": {
       "main words": [
@@ -18505,7 +20338,7 @@
      "legendsInvented": 34,
      "legendsPrinted": 37,
      "inventedShare": 0.9189,
-     "capColourErr": 0.0638,
+     "capColourErr": 0.0636,
      "missedLabels": [
       "Esc",
       "Blank Esc",
@@ -18529,6 +20362,7 @@
       "Delete",
       "Tab",
       "]",
+      "\\",
       "Caps Lock",
       "H",
       "J",
@@ -18552,22 +20386,22 @@
       "Down"
      ],
      "madeUpLegends": [],
-     "e2e": 0.3861,
-     "modelIoU": 0.6237
+     "e2e": 0.3831,
+     "modelIoU": 0.6231
     },
     "auto": {
      "refKeys": 82,
-     "chainKeys": 39,
-     "matched": 39,
-     "recall": 0.4756,
+     "chainKeys": 38,
+     "matched": 38,
+     "recall": 0.4634,
      "precision": 1.0,
-     "f1": 0.6446,
+     "f1": 0.6333,
      "madeUp": 0,
-     "sizeRight": 0.5128,
+     "sizeRight": 0.5263,
      "sizeRightOfRef": 0.2439,
      "sizeErrU": [
-      0.1923,
-      0.0192
+      0.1711,
+      0.0132
      ],
      "legends": {
       "main words": [
@@ -18587,7 +20421,7 @@
      "legendsInvented": 34,
      "legendsPrinted": 37,
      "inventedShare": 0.9189,
-     "capColourErr": 0.0638,
+     "capColourErr": 0.0636,
      "missedLabels": [
       "Esc",
       "Blank Esc",
@@ -18611,6 +20445,7 @@
       "Delete",
       "Tab",
       "]",
+      "\\",
       "Caps Lock",
       "H",
       "J",
@@ -18634,9 +20469,25 @@
       "Down"
      ],
      "madeUpLegends": [],
-     "e2e": 0.3861,
-     "modelIoU": 0.6237
+     "e2e": 0.3831,
+     "modelIoU": 0.6231
     }
+   },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.005,
+     "area": 0.734,
+     "iou": 0.727,
+     "holds": true
+    },
+    "peakMass": [
+     0.999,
+     0.623,
+     0.9955,
+     0.9998
+    ]
    },
    "secondPass": {
     "fit": true,
@@ -18648,14 +20499,14 @@
    },
    "keysRead": 78,
    "free": {
-    "found": 39,
-    "matched": 28,
+    "found": 38,
+    "matched": 27,
     "kept": 0,
     "new": 11,
-    "keys": 39,
+    "keys": 38,
     "layoutFrom": "refitCentre",
-    "foundShare": 0.7179,
-    "layoutShare": 0.359,
+    "foundShare": 0.7105,
+    "layoutShare": 0.3462,
     "pitchMm": [
      16.88,
      17.25
@@ -18665,7 +20516,30 @@
      0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       16.88,
+       17.25
+      ],
+      "spread": 0.1024,
+      "guard": {
+       "convex": true,
+       "outside": 0.005,
+       "area": 0.734,
+       "iou": 0.727,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 1,
+    "caseMm": [
+     292.2,
+     130.3
+    ]
    },
    "readCapColourErr": 0.5634
   },
@@ -19081,6 +20955,22 @@
      "modelIoU": 0.8877
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.009,
+     "area": 0.893,
+     "iou": 0.878,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8861,
@@ -19108,7 +20998,30 @@
      0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       14.75,
+       14.43
+      ],
+      "spread": 0.0081,
+      "guard": {
+       "convex": true,
+       "outside": 0.009,
+       "area": 0.893,
+       "iou": 0.878,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     292.2,
+     130.3
+    ]
    },
    "readCapColourErr": 0.0507
   },
@@ -19342,6 +21255,22 @@
      "modelIoU": 0.989
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.019,
+     "area": 1.018,
+     "iou": 0.981,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -19369,7 +21298,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.62,
+       19.27
+      ],
+      "spread": 0.0242,
+      "guard": {
+       "convex": true,
+       "outside": 0.019,
+       "area": 1.018,
+       "iou": 0.981,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.1204
   },
@@ -19611,6 +21563,22 @@
      "modelIoU": 0.957
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.006,
+     "area": 0.97,
+     "iou": 0.959,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9759,
@@ -19638,7 +21606,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.25,
+       19.18
+      ],
+      "spread": 0.028,
+      "guard": {
+       "convex": true,
+       "outside": 0.006,
+       "area": 0.97,
+       "iou": 0.959,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.0492
   },
@@ -20071,6 +22062,22 @@
      "modelIoU": 0.5465
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.085,
+     "area": 1.086,
+     "iou": 0.91,
+     "holds": true
+    },
+    "peakMass": [
+     0.9869,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.59,
@@ -20098,7 +22105,30 @@
      0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.14,
+       16.61
+      ],
+      "spread": 0.1591,
+      "guard": {
+       "convex": true,
+       "outside": 0.085,
+       "area": 1.086,
+       "iou": 0.91,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     377.9,
+     130.3
+    ]
    },
    "readCapColourErr": 0.0669
   },
@@ -20340,6 +22370,22 @@
      "modelIoU": 0.9537
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.011,
+     "area": 1.01,
+     "iou": 0.988,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -20367,7 +22413,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.69,
+       19.64
+      ],
+      "spread": 0.0093,
+      "guard": {
+       "convex": true,
+       "outside": 0.011,
+       "area": 1.01,
+       "iou": 0.988,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.1895
   },
@@ -20640,6 +22709,22 @@
      "modelIoU": 0.8589
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.003,
+     "area": 0.96,
+     "iou": 0.954,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.9982,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -20667,7 +22752,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       20.02,
+       18.65
+      ],
+      "spread": 0.0081,
+      "guard": {
+       "convex": true,
+       "outside": 0.003,
+       "area": 0.96,
+       "iou": 0.954,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.145
   },
@@ -20961,6 +23069,22 @@
      "modelIoU": 0.8345
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.006,
+     "area": 0.973,
+     "iou": 0.962,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -20988,7 +23112,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.55,
+       23.54
+      ],
+      "spread": 0.0345,
+      "guard": {
+       "convex": true,
+       "outside": 0.006,
+       "area": 0.973,
+       "iou": 0.962,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     363.7,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0891
   },
@@ -21294,6 +23441,22 @@
      "modelIoU": 0.9031
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.013,
+     "area": 1.009,
+     "iou": 0.983,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9036,
@@ -21321,7 +23484,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.17,
+       19.11
+      ],
+      "spread": 0.0127,
+      "guard": {
+       "convex": true,
+       "outside": 0.013,
+       "area": 1.009,
+       "iou": 0.983,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.1062
   },
@@ -21607,6 +23793,22 @@
      "modelIoU": 0.9113
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.009,
+     "area": 1.009,
+     "iou": 0.991,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9157,
@@ -21634,7 +23836,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.16,
+       19.24
+      ],
+      "spread": 0.0576,
+      "guard": {
+       "convex": true,
+       "outside": 0.009,
+       "area": 1.009,
+       "iou": 0.991,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.1049
   },
@@ -21882,6 +24107,22 @@
      "modelIoU": 0.9357
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.021,
+     "area": 1.021,
+     "iou": 0.979,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9853,
@@ -21909,7 +24150,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.54,
+       18.32
+      ],
+      "spread": 0.005,
+      "guard": {
+       "convex": true,
+       "outside": 0.021,
+       "area": 1.021,
+       "iou": 0.979,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.1363
   },
@@ -22161,6 +24425,22 @@
      "modelIoU": 0.992
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.006,
+     "area": 1.002,
+     "iou": 0.99,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9885,
@@ -22188,7 +24468,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.32,
+       19.23
+      ],
+      "spread": 0.0288,
+      "guard": {
+       "convex": true,
+       "outside": 0.006,
+       "area": 1.002,
+       "iou": 0.99,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     363.7,
+     135.1
+    ]
    },
    "readCapColourErr": 0.1338
   },
@@ -22436,6 +24739,22 @@
      "modelIoU": 0.9364
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.016,
+     "area": 1.016,
+     "iou": 0.984,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     0.9849
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9596,
@@ -22463,7 +24782,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.07,
+       19.12
+      ],
+      "spread": 0.0969,
+      "guard": {
+       "convex": true,
+       "outside": 0.016,
+       "area": 1.016,
+       "iou": 0.984,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     382.7,
+     135.1
+    ]
    },
    "readCapColourErr": 0.1606
   },
@@ -22727,6 +25069,22 @@
      "modelIoU": 0.9856
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.005,
+     "area": 0.998,
+     "iou": 0.989,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.9999,
+     0.9999,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9714,
@@ -22754,7 +25112,30 @@
      -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.12,
+       19.02
+      ],
+      "spread": 0.0704,
+      "guard": {
+       "convex": true,
+       "outside": 0.005,
+       "area": 0.998,
+       "iou": 0.989,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0761
   },
@@ -23024,6 +25405,22 @@
      "modelIoU": 0.9326
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.002,
+     "area": 0.924,
+     "iou": 0.92,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8795,
@@ -23051,7 +25448,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.78,
+       18.86
+      ],
+      "spread": 0.1346,
+      "guard": {
+       "convex": true,
+       "outside": 0.002,
+       "area": 0.924,
+       "iou": 0.92,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.1146
   },
@@ -23727,6 +26147,22 @@
      "modelIoU": 0.8536
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.02,
+     "area": 0.964,
+     "iou": 0.927,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     0.9653
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -23754,7 +26190,30 @@
      -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       13.8,
+       14.35
+      ],
+      "spread": 0.0622,
+      "guard": {
+       "convex": true,
+       "outside": 0.02,
+       "area": 0.964,
+       "iou": 0.927,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     311.3,
+     187.4
+    ]
    },
    "readCapColourErr": 0.3163
   },
@@ -24000,6 +26459,22 @@
      "modelIoU": 0.9435
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.01,
+     "area": 1.006,
+     "iou": 0.987,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9706,
@@ -24027,7 +26502,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.07,
+       18.91
+      ],
+      "spread": 0.0113,
+      "guard": {
+       "convex": true,
+       "outside": 0.01,
+       "area": 1.006,
+       "iou": 0.987,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.0507
   },
@@ -24356,19 +26854,19 @@
      "precision": 1.0,
      "f1": 0.9913,
      "madeUp": 0,
-     "sizeRight": 0.4737,
-     "sizeRightOfRef": 0.4655,
+     "sizeRight": 0.9298,
+     "sizeRightOfRef": 0.9138,
      "sizeErrU": [
-      0.2939,
-      0.0395
+      0.0088,
+      0.0132
      ],
      "legends": {
       "main words": [
-       1,
+       0,
        7
       ],
       "main characters": [
-       6,
+       0,
        50
       ],
       "shift characters": [
@@ -24376,17 +26874,17 @@
        18
       ]
      },
-     "legendRight": 0.1067,
-     "legendsInvented": 42,
-     "legendsPrinted": 50,
-     "inventedShare": 0.84,
-     "capColourErr": 0.0915,
+     "legendRight": 0.0133,
+     "legendsInvented": 43,
+     "legendsPrinted": 44,
+     "inventedShare": 0.9773,
+     "capColourErr": 0.0769,
      "missedLabels": [
       "LBRC"
      ],
      "madeUpLegends": [],
-     "e2e": 0.5386,
-     "modelIoU": 0.5908
+     "e2e": 0.6221,
+     "modelIoU": 0.57
     },
     "auto": {
      "refKeys": 58,
@@ -24396,19 +26894,19 @@
      "precision": 1.0,
      "f1": 0.9913,
      "madeUp": 0,
-     "sizeRight": 0.4737,
-     "sizeRightOfRef": 0.4655,
+     "sizeRight": 0.9298,
+     "sizeRightOfRef": 0.9138,
      "sizeErrU": [
-      0.2939,
-      0.0395
+      0.0088,
+      0.0132
      ],
      "legends": {
       "main words": [
-       1,
+       0,
        7
       ],
       "main characters": [
-       6,
+       0,
        50
       ],
       "shift characters": [
@@ -24416,18 +26914,34 @@
        18
       ]
      },
-     "legendRight": 0.1067,
-     "legendsInvented": 42,
-     "legendsPrinted": 50,
-     "inventedShare": 0.84,
-     "capColourErr": 0.0915,
+     "legendRight": 0.0133,
+     "legendsInvented": 43,
+     "legendsPrinted": 44,
+     "inventedShare": 0.9773,
+     "capColourErr": 0.0769,
      "missedLabels": [
       "LBRC"
      ],
      "madeUpLegends": [],
-     "e2e": 0.5386,
-     "modelIoU": 0.5908
+     "e2e": 0.6221,
+     "modelIoU": 0.57
     }
+   },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.417,
+     "area": 1.336,
+     "iou": 0.5,
+     "holds": false
+    },
+    "peakMass": [
+     0.9831,
+     0.998,
+     0.9996,
+     0.7067
+    ]
    },
    "secondPass": {
     "fit": true,
@@ -24444,19 +26958,83 @@
     "kept": 0,
     "new": 24,
     "keys": 57,
-    "layoutFrom": "fitCentre",
+    "layoutFrom": "refitCentre",
     "foundShare": 0.5789,
     "layoutShare": 0.55,
     "pitchMm": [
-     12.38,
-     13.0
+     19.47,
+     15.22
     ],
     "shiftMm": [
      -0.0,
-     0.0
+     -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "keys",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       12.38,
+       13.0
+      ],
+      "spread": 0.3368,
+      "guard": {
+       "convex": true,
+       "outside": 0.417,
+       "area": 1.336,
+       "iou": 0.5,
+       "holds": false
+      }
+     },
+     {
+      "name": "peak",
+      "share": 1.0,
+      "pitch": [
+       11.34,
+       13.15
+      ],
+      "spread": 0.2078,
+      "guard": {
+       "convex": true,
+       "outside": 0.447,
+       "area": 1.425,
+       "iou": 0.481,
+       "holds": false
+      }
+     },
+     {
+      "name": "mask",
+      "share": 0.8596,
+      "pitch": [
+       34.3,
+       41.8
+      ],
+      "spread": 0.1156,
+      "guard": {
+       "convex": true,
+       "outside": 0.325,
+       "area": 1.187,
+       "iou": 0.578,
+       "holds": false
+      }
+     },
+     {
+      "name": "keys",
+      "share": 1.0,
+      "pitch": [
+       19.47,
+       15.22
+      ],
+      "spread": 0.0786
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     372.6,
+     149.3
+    ]
    },
    "readCapColourErr": 0.1366
   },
@@ -24778,27 +27356,31 @@
     },
     "free": {
      "refKeys": 76,
-     "chainKeys": 56,
+     "chainKeys": 50,
      "matched": 42,
      "recall": 0.5526,
-     "precision": 0.75,
-     "f1": 0.6364,
-     "madeUp": 14,
-     "sizeRight": 0.2143,
-     "sizeRightOfRef": 0.1184,
+     "precision": 0.84,
+     "f1": 0.6667,
+     "madeUp": 8,
+     "sizeRight": 0.119,
+     "sizeRightOfRef": 0.0658,
      "sizeErrU": [
-      0.1964,
-      0.1071
+      0.244,
+      0.1131
      ],
      "legends": {},
      "legendRight": null,
-     "legendsInvented": 36,
-     "legendsPrinted": 36,
+     "legendsInvented": 37,
+     "legendsPrinted": 37,
      "inventedShare": 1.0,
-     "capColourErr": 0.1617,
+     "capColourErr": 0.1609,
      "missedLabels": [
+      "1",
+      "2",
+      "5",
+      "6",
+      "0",
       "-",
-      "=",
       "Backspace",
       "Y",
       "]",
@@ -24806,10 +27388,6 @@
       "Caps Lock",
       "S",
       "D",
-      "F",
-      "G",
-      "H",
-      "J",
       "L",
       ";",
       "'",
@@ -24833,47 +27411,45 @@
       "Pad 2"
      ],
      "madeUpLegends": [
-      "\\",
-      "(blank)",
+      "8",
       "I",
       "Y",
       "(blank)",
-      "K",
-      "J",
       ";",
       "H",
-      "G",
       "(blank)",
-      "RETURN",
-      "(blank)",
-      "(blank)"
+      "←"
      ],
-     "e2e": 0.541,
-     "modelIoU": 0.7727
+     "e2e": 0.5703,
+     "modelIoU": 0.8821
     },
     "auto": {
      "refKeys": 76,
-     "chainKeys": 56,
+     "chainKeys": 50,
      "matched": 42,
      "recall": 0.5526,
-     "precision": 0.75,
-     "f1": 0.6364,
-     "madeUp": 14,
-     "sizeRight": 0.2143,
-     "sizeRightOfRef": 0.1184,
+     "precision": 0.84,
+     "f1": 0.6667,
+     "madeUp": 8,
+     "sizeRight": 0.119,
+     "sizeRightOfRef": 0.0658,
      "sizeErrU": [
-      0.1964,
-      0.1071
+      0.244,
+      0.1131
      ],
      "legends": {},
      "legendRight": null,
-     "legendsInvented": 36,
-     "legendsPrinted": 36,
+     "legendsInvented": 37,
+     "legendsPrinted": 37,
      "inventedShare": 1.0,
-     "capColourErr": 0.1617,
+     "capColourErr": 0.1609,
      "missedLabels": [
+      "1",
+      "2",
+      "5",
+      "6",
+      "0",
       "-",
-      "=",
       "Backspace",
       "Y",
       "]",
@@ -24881,10 +27457,6 @@
       "Caps Lock",
       "S",
       "D",
-      "F",
-      "G",
-      "H",
-      "J",
       "L",
       ";",
       "'",
@@ -24908,24 +27480,34 @@
       "Pad 2"
      ],
      "madeUpLegends": [
-      "\\",
-      "(blank)",
+      "8",
       "I",
       "Y",
       "(blank)",
-      "K",
-      "J",
       ";",
       "H",
-      "G",
       "(blank)",
-      "RETURN",
-      "(blank)",
-      "(blank)"
+      "←"
      ],
-     "e2e": 0.541,
-     "modelIoU": 0.7727
+     "e2e": 0.5703,
+     "modelIoU": 0.8821
     }
+   },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.004,
+     "area": 0.485,
+     "iou": 0.482,
+     "holds": true
+    },
+    "peakMass": [
+     0.9957,
+     0.9975,
+     0.9981,
+     0.9999
+    ]
    },
    "secondPass": {
     "fit": true,
@@ -24937,24 +27519,47 @@
    },
    "keysRead": 74,
    "free": {
-    "found": 56,
-    "matched": 32,
+    "found": 50,
+    "matched": 36,
     "kept": 0,
-    "new": 24,
-    "keys": 56,
-    "layoutFrom": "fitCentre",
-    "foundShare": 0.5714,
-    "layoutShare": 0.4324,
+    "new": 14,
+    "keys": 50,
+    "layoutFrom": "refitCentre",
+    "foundShare": 0.72,
+    "layoutShare": 0.4865,
     "pitchMm": [
-     14.68,
-     14.81
+     14.34,
+     14.71
     ],
     "shiftMm": [
      -0.0,
-     0.0
+     -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       14.34,
+       14.71
+      ],
+      "spread": 0.0334,
+      "guard": {
+       "convex": true,
+       "outside": 0.004,
+       "area": 0.485,
+       "iou": 0.482,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 6,
+    "caseMm": [
+     358.9,
+     111.2
+    ]
    },
    "readCapColourErr": 0.1623
   },
@@ -25196,6 +27801,22 @@
      "modelIoU": 0.979
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.003,
+     "area": 0.997,
+     "iou": 0.992,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -25223,7 +27844,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.41,
+       19.26
+      ],
+      "spread": 0.019,
+      "guard": {
+       "convex": true,
+       "outside": 0.003,
+       "area": 0.997,
+       "iou": 0.992,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.2011
   },
@@ -25630,6 +28274,22 @@
      "modelIoU": 0.6148
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.05,
+     "area": 0.954,
+     "iou": 0.865,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     0.9999,
+     0.9207
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9904,
@@ -25657,7 +28317,30 @@
      -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       16.94,
+       16.81
+      ],
+      "spread": 0.1571,
+      "guard": {
+       "convex": true,
+       "outside": 0.05,
+       "area": 0.954,
+       "iou": 0.865,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.62
   },
@@ -25895,6 +28578,22 @@
      "modelIoU": 0.9063
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.011,
+     "area": 1.002,
+     "iou": 0.98,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.9999,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -25922,7 +28621,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.95,
+       18.82
+      ],
+      "spread": 0.0286,
+      "guard": {
+       "convex": true,
+       "outside": 0.011,
+       "area": 1.002,
+       "iou": 0.98,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     363.7,
+     135.1
+    ]
    },
    "readCapColourErr": 0.2618
   },
@@ -26267,6 +28989,22 @@
      "modelIoU": 0.9087
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.006,
+     "area": 0.983,
+     "iou": 0.971,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9905,
@@ -26294,7 +29032,30 @@
      0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.05,
+       18.53
+      ],
+      "spread": 0.0348,
+      "guard": {
+       "convex": true,
+       "outside": 0.006,
+       "area": 0.983,
+       "iou": 0.971,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.1019
   },
@@ -26564,6 +29325,22 @@
      "modelIoU": 0.9427
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.002,
+     "area": 0.938,
+     "iou": 0.934,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9659,
@@ -26591,7 +29368,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.96,
+       20.09
+      ],
+      "spread": 0.0597,
+      "guard": {
+       "convex": true,
+       "outside": 0.002,
+       "area": 0.938,
+       "iou": 0.934,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     363.7,
+     135.1
+    ]
    },
    "readCapColourErr": 0.1237
   },
@@ -26888,6 +29688,22 @@
      "modelIoU": 0.8413
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.002,
+     "area": 0.926,
+     "iou": 0.923,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.9994,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8077,
@@ -26915,7 +29731,30 @@
      0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.66,
+       20.94
+      ],
+      "spread": 0.0472,
+      "guard": {
+       "convex": true,
+       "outside": 0.002,
+       "area": 0.926,
+       "iou": 0.923,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0216
   },
@@ -27177,6 +30016,22 @@
      "modelIoU": 0.9776
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.003,
+     "area": 0.996,
+     "iou": 0.989,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9615,
@@ -27204,7 +30059,30 @@
      -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.6,
+       19.61
+      ],
+      "spread": 0.0278,
+      "guard": {
+       "convex": true,
+       "outside": 0.003,
+       "area": 0.996,
+       "iou": 0.989,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0614
   },
@@ -27476,10 +30354,10 @@
      ],
      "legends": {},
      "legendRight": null,
-     "legendsInvented": 36,
-     "legendsPrinted": 36,
+     "legendsInvented": 28,
+     "legendsPrinted": 28,
      "inventedShare": 1.0,
-     "capColourErr": 0.047,
+     "capColourErr": 0.0429,
      "missedLabels": [
       "LIN",
       "LBIG",
@@ -27488,8 +30366,8 @@
       "RBIG"
      ],
      "madeUpLegends": [],
-     "e2e": 0.8348,
-     "modelIoU": 0.5153
+     "e2e": 0.8697,
+     "modelIoU": 0.655
     },
     "auto": {
      "refKeys": 58,
@@ -27507,10 +30385,10 @@
      ],
      "legends": {},
      "legendRight": null,
-     "legendsInvented": 36,
-     "legendsPrinted": 36,
+     "legendsInvented": 28,
+     "legendsPrinted": 28,
      "inventedShare": 1.0,
-     "capColourErr": 0.047,
+     "capColourErr": 0.0429,
      "missedLabels": [
       "LIN",
       "LBIG",
@@ -27519,9 +30397,25 @@
       "RBIG"
      ],
      "madeUpLegends": [],
-     "e2e": 0.8348,
-     "modelIoU": 0.5153
+     "e2e": 0.8697,
+     "modelIoU": 0.655
     }
+   },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.156,
+     "area": 1.18,
+     "iou": 0.842,
+     "holds": false
+    },
+    "peakMass": [
+     0.9826,
+     1.0,
+     1.0,
+     0.9999
+    ]
    },
    "secondPass": {
     "fit": true,
@@ -27534,23 +30428,87 @@
    "keysRead": 56,
    "free": {
     "found": 53,
-    "matched": 36,
+    "matched": 27,
     "kept": 0,
-    "new": 17,
+    "new": 26,
     "keys": 53,
     "layoutFrom": "refitCentre",
-    "foundShare": 0.6792,
-    "layoutShare": 0.6429,
+    "foundShare": 0.5094,
+    "layoutShare": 0.4821,
     "pitchMm": [
-     16.07,
-     16.01
+     19.65,
+     19.48
     ],
     "shiftMm": [
-     -0.0,
-     0.0
+     0.0,
+     -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "keys",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       16.07,
+       16.01
+      ],
+      "spread": 0.0115,
+      "guard": {
+       "convex": true,
+       "outside": 0.156,
+       "area": 1.18,
+       "iou": 0.842,
+       "holds": false
+      }
+     },
+     {
+      "name": "peak",
+      "share": 1.0,
+      "pitch": [
+       16.04,
+       15.98
+      ],
+      "spread": 0.0124,
+      "guard": {
+       "convex": true,
+       "outside": 0.156,
+       "area": 1.18,
+       "iou": 0.842,
+       "holds": false
+      }
+     },
+     {
+      "name": "mask",
+      "share": 1.0,
+      "pitch": [
+       16.02,
+       15.93
+      ],
+      "spread": 0.0102,
+      "guard": {
+       "convex": true,
+       "outside": 0.149,
+       "area": 1.127,
+       "iou": 0.822,
+       "holds": false
+      }
+     },
+     {
+      "name": "keys",
+      "share": 1.0,
+      "pitch": [
+       19.65,
+       19.48
+      ],
+      "spread": 0.0222
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     277.9,
+     139.6
+    ]
    },
    "readCapColourErr": 0.0539
   },
@@ -27910,6 +30868,22 @@
      "modelIoU": 0.9297
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.02,
+     "area": 0.996,
+     "iou": 0.956,
+     "holds": true
+    },
+    "peakMass": [
+     0.9996,
+     0.9994,
+     0.9997,
+     0.989
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8354,
@@ -27937,7 +30911,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       13.55,
+       12.34
+      ],
+      "spread": 0.0,
+      "guard": {
+       "convex": true,
+       "outside": 0.02,
+       "area": 0.996,
+       "iou": 0.956,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     292.2,
+     130.3
+    ]
    },
    "readCapColourErr": 0.0581
   },
@@ -28378,6 +31375,22 @@
      "modelIoU": 0.5183
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.034,
+     "area": 0.961,
+     "iou": 0.899,
+     "holds": true
+    },
+    "peakMass": [
+     0.9663,
+     0.9933,
+     0.994,
+     0.9999
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8667,
@@ -28405,7 +31418,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 0.9818,
+      "pitch": [
+       16.52,
+       9.94
+      ],
+      "spread": 0.0699,
+      "guard": {
+       "convex": true,
+       "outside": 0.034,
+       "area": 0.961,
+       "iou": 0.899,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     301.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.1207
   },
@@ -28670,11 +31706,11 @@
      "precision": 1.0,
      "f1": 0.961,
      "madeUp": 0,
-     "sizeRight": 0.5405,
-     "sizeRightOfRef": 0.5,
+     "sizeRight": 0.7297,
+     "sizeRightOfRef": 0.675,
      "sizeErrU": [
-      0.1057,
-      0.0926
+      0.0338,
+      0.0892
      ],
      "legends": {
       "main words": [
@@ -28682,7 +31718,7 @@
        13
       ],
       "main characters": [
-       49,
+       48,
        64
       ],
       "shift characters": [
@@ -28690,10 +31726,10 @@
        21
       ]
      },
-     "legendRight": 0.7755,
+     "legendRight": 0.7653,
      "legendsInvented": 3,
-     "legendsPrinted": 91,
-     "inventedShare": 0.033,
+     "legendsPrinted": 90,
+     "inventedShare": 0.0333,
      "capColourErr": 0.1816,
      "missedLabels": [
       "F2",
@@ -28704,63 +31740,70 @@
       "Left"
      ],
      "madeUpLegends": [],
-     "e2e": 0.6864,
-     "modelIoU": 0.509
+     "e2e": 0.7121,
+     "modelIoU": 0.447
     },
     "auto": {
      "refKeys": 80,
-     "chainKeys": 78,
-     "matched": 72,
-     "recall": 0.9,
-     "precision": 0.9231,
-     "f1": 0.9114,
-     "madeUp": 6,
-     "sizeRight": 0.7917,
-     "sizeRightOfRef": 0.7125,
+     "chainKeys": 74,
+     "matched": 74,
+     "recall": 0.925,
+     "precision": 1.0,
+     "f1": 0.961,
+     "madeUp": 0,
+     "sizeRight": 0.7297,
+     "sizeRightOfRef": 0.675,
      "sizeErrU": [
-      0.0298,
-      0.0951
+      0.0338,
+      0.0892
      ],
      "legends": {
       "main words": [
-       4,
+       7,
        13
       ],
       "main characters": [
-       41,
+       48,
        64
       ],
       "shift characters": [
-       16,
+       20,
        21
       ]
      },
-     "legendRight": 0.6224,
-     "legendsInvented": 17,
-     "legendsPrinted": 88,
-     "inventedShare": 0.1932,
-     "capColourErr": 0.1819,
+     "legendRight": 0.7653,
+     "legendsInvented": 3,
+     "legendsPrinted": 90,
+     "inventedShare": 0.0333,
+     "capColourErr": 0.1816,
      "missedLabels": [
-      "Esc",
-      "`",
-      "Tab",
-      "Q",
-      "Right Shift",
+      "F2",
+      "Command",
+      "Right Option",
       "Blank Left",
-      "Up",
+      "Blank Right",
       "Left"
      ],
-     "madeUpLegends": [
-      "F4",
-      "3",
-      "tab",
-      "Q",
-      "▼",
-      "▶"
-     ],
-     "e2e": 0.6888,
-     "modelIoU": 0.509
+     "madeUpLegends": [],
+     "e2e": 0.7121,
+     "modelIoU": 0.447
     }
+   },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.18,
+     "area": 1.177,
+     "iou": 0.796,
+     "holds": false
+    },
+    "peakMass": [
+     0.9936,
+     0.9957,
+     0.5622,
+     0.9998
+    ]
    },
    "secondPass": {
     "fit": true,
@@ -28773,23 +31816,88 @@
    "keysRead": 78,
    "free": {
     "found": 74,
-    "matched": 74,
+    "matched": 73,
     "kept": 0,
-    "new": 0,
+    "new": 1,
     "keys": 74,
     "layoutFrom": "refitCentre",
-    "foundShare": 1.0,
-    "layoutShare": 0.9487,
+    "foundShare": 0.9865,
+    "layoutShare": 0.9359,
     "pitchMm": [
-     17.43,
-     15.34
+     18.91,
+     18.16
     ],
     "shiftMm": [
-     0.0,
-     -0.0
+     -0.0,
+     0.0
     ],
-    "library": true,
-    "frame": "step 1"
+    "library": false,
+    "frame": "keys",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       17.43,
+       15.34
+      ],
+      "spread": 0.2092,
+      "guard": {
+       "convex": true,
+       "outside": 0.18,
+       "area": 1.177,
+       "iou": 0.796,
+       "holds": false
+      }
+     },
+     {
+      "name": "peak",
+      "share": 1.0,
+      "pitch": [
+       17.18,
+       14.44
+      ],
+      "spread": 0.2248,
+      "guard": {
+       "convex": true,
+       "outside": 0.185,
+       "area": 1.193,
+       "iou": 0.798,
+       "holds": false
+      }
+     },
+     {
+      "name": "mask",
+      "share": 1.0,
+      "pitch": [
+       17.9,
+       15.19
+      ],
+      "spread": 0.1219,
+      "guard": {
+       "convex": true,
+       "outside": 0.079,
+       "area": 1.065,
+       "iou": 0.905,
+       "holds": true
+      }
+     },
+     {
+      "name": "keys",
+      "share": 1.0,
+      "pitch": [
+       18.91,
+       18.16
+      ],
+      "spread": 0.0595
+     }
+    ],
+    "libraryWhy": "the corners failed the mask check",
+    "offCase": 0,
+    "caseMm": [
+     299.4,
+     129.4
+    ]
    },
    "readCapColourErr": 0.1814
   },
@@ -29227,6 +32335,22 @@
      "modelIoU": 0.6507
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.001,
+     "area": 0.772,
+     "iou": 0.771,
+     "holds": true
+    },
+    "peakMass": [
+     0.9853,
+     0.9238,
+     0.9786,
+     0.8942
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.7821,
@@ -29254,7 +32378,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.45,
+       19.45
+      ],
+      "spread": 0.0,
+      "guard": {
+       "convex": true,
+       "outside": 0.001,
+       "area": 0.772,
+       "iou": 0.771,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     292.2,
+     130.3
+    ]
    },
    "readCapColourErr": 0.1264
   },
@@ -29625,6 +32772,22 @@
      "modelIoU": 0.8116
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.006,
+     "area": 0.842,
+     "iou": 0.833,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     0.9998,
+     0.9704
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9153,
@@ -29652,7 +32815,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       17.35,
+       18.22
+      ],
+      "spread": 0.0353,
+      "guard": {
+       "convex": true,
+       "outside": 0.006,
+       "area": 0.842,
+       "iou": 0.833,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     301.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.1843
   },
@@ -30091,6 +33277,22 @@
      "modelIoU": 0.7535
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.013,
+     "area": 0.974,
+     "iou": 0.95,
+     "holds": true
+    },
+    "peakMass": [
+     0.9995,
+     0.9901,
+     0.9979,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.7089,
@@ -30118,7 +33320,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       20.78,
+       20.76
+      ],
+      "spread": 0.0564,
+      "guard": {
+       "convex": true,
+       "outside": 0.013,
+       "area": 0.974,
+       "iou": 0.95,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     292.2,
+     130.3
+    ]
    },
    "readCapColourErr": 0.0602
   },
@@ -30352,6 +33577,22 @@
      "modelIoU": 0.9636
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.006,
+     "area": 1.001,
+     "iou": 0.99,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -30379,7 +33620,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.86,
+       19.23
+      ],
+      "spread": 0.0096,
+      "guard": {
+       "convex": true,
+       "outside": 0.006,
+       "area": 1.001,
+       "iou": 0.99,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     292.2,
+     130.3
+    ]
    },
    "readCapColourErr": 0.1481
   },
@@ -30623,6 +33887,22 @@
      "modelIoU": 0.9453
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.008,
+     "area": 0.811,
+     "iou": 0.8,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -30650,7 +33930,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.18,
+       19.68
+      ],
+      "spread": 0.0973,
+      "guard": {
+       "convex": true,
+       "outside": 0.008,
+       "area": 0.811,
+       "iou": 0.8,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.0468
   },
@@ -30907,6 +34210,22 @@
      "modelIoU": 0.9348
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.005,
+     "area": 0.939,
+     "iou": 0.93,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8916,
@@ -30934,7 +34253,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.04,
+       18.41
+      ],
+      "spread": 0.0119,
+      "guard": {
+       "convex": true,
+       "outside": 0.005,
+       "area": 0.939,
+       "iou": 0.93,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.403
   },
@@ -31346,6 +34688,22 @@
      "modelIoU": 0.8921
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.008,
+     "area": 1.002,
+     "iou": 0.986,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8462,
@@ -31373,7 +34731,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.85,
+       19.61
+      ],
+      "spread": 0.011,
+      "guard": {
+       "convex": true,
+       "outside": 0.008,
+       "area": 1.002,
+       "iou": 0.986,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0861
   },
@@ -31662,6 +35043,22 @@
      "modelIoU": 0.8865
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.02,
+     "area": 1.02,
+     "iou": 0.979,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8434,
@@ -31689,7 +35086,30 @@
      -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.7,
+       19.48
+      ],
+      "spread": 0.0102,
+      "guard": {
+       "convex": true,
+       "outside": 0.02,
+       "area": 1.02,
+       "iou": 0.979,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.1241
   },
@@ -31877,6 +35297,22 @@
      "modelIoU": 0.9629
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.004,
+     "area": 0.974,
+     "iou": 0.966,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8916,
@@ -31904,7 +35340,30 @@
      0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.1,
+       17.68
+      ],
+      "spread": 0.0557,
+      "guard": {
+       "convex": true,
+       "outside": 0.004,
+       "area": 0.974,
+       "iou": 0.966,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.1158
   },
@@ -32146,6 +35605,22 @@
      "modelIoU": 0.9161
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.009,
+     "area": 0.991,
+     "iou": 0.973,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -32173,7 +35648,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.96,
+       20.64
+      ],
+      "spread": 0.016,
+      "guard": {
+       "convex": true,
+       "outside": 0.009,
+       "area": 0.991,
+       "iou": 0.973,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.0538
   },
@@ -32425,6 +35923,22 @@
      "modelIoU": 0.9559
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.002,
+     "area": 0.976,
+     "iou": 0.972,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9519,
@@ -32452,7 +35966,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.78,
+       21.12
+      ],
+      "spread": 0.0144,
+      "guard": {
+       "convex": true,
+       "outside": 0.002,
+       "area": 0.976,
+       "iou": 0.972,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0493
   },
@@ -32707,6 +36244,22 @@
      "modelIoU": 0.9058
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.064,
+     "area": 1.049,
+     "iou": 0.919,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.9998,
+     0.9977,
+     0.6588
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9583,
@@ -32734,7 +36287,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       20.13,
+       20.13
+      ],
+      "spread": 0.0994,
+      "guard": {
+       "convex": true,
+       "outside": 0.064,
+       "area": 1.049,
+       "iou": 0.919,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     244.6,
+     92.2
+    ]
    },
    "readCapColourErr": 0.0329
   },
@@ -33137,6 +36713,22 @@
      "modelIoU": 0.7467
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.007,
+     "area": 0.729,
+     "iou": 0.719,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.997,
+     0.9654,
+     0.9996
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.6167,
@@ -33164,7 +36756,30 @@
      -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       15.04,
+       12.66
+      ],
+      "spread": 0.2112,
+      "guard": {
+       "convex": true,
+       "outside": 0.007,
+       "area": 0.729,
+       "iou": 0.719,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     301.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.0392
   },
@@ -33398,6 +37013,22 @@
      "modelIoU": 0.9741
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.011,
+     "area": 1.009,
+     "iou": 0.987,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -33425,7 +37056,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       20.03,
+       19.92
+      ],
+      "spread": 0.0355,
+      "guard": {
+       "convex": true,
+       "outside": 0.011,
+       "area": 1.009,
+       "iou": 0.987,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.0402
   },
@@ -33687,6 +37341,22 @@
      "modelIoU": 0.9411
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.006,
+     "area": 0.998,
+     "iou": 0.987,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8916,
@@ -33714,7 +37384,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.15,
+       19.09
+      ],
+      "spread": 0.0076,
+      "guard": {
+       "convex": true,
+       "outside": 0.006,
+       "area": 0.998,
+       "iou": 0.987,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.1008
   },
@@ -33972,6 +37665,22 @@
      "modelIoU": 0.9531
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.001,
+     "area": 0.945,
+     "iou": 0.942,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     0.9999,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9403,
@@ -33999,7 +37708,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.31,
+       18.6
+      ],
+      "spread": 0.0219,
+      "guard": {
+       "convex": true,
+       "outside": 0.001,
+       "area": 0.945,
+       "iou": 0.942,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.0756
   },
@@ -34323,6 +38055,22 @@
      "modelIoU": 0.9396
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.005,
+     "area": 0.943,
+     "iou": 0.934,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.9649,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.8434,
@@ -34350,7 +38098,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.94,
+       18.99
+      ],
+      "spread": 0.1296,
+      "guard": {
+       "convex": true,
+       "outside": 0.005,
+       "area": 0.943,
+       "iou": 0.934,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.0698
   },
@@ -34586,6 +38357,22 @@
      "modelIoU": 0.9807
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.002,
+     "area": 0.981,
+     "iou": 0.977,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9885,
@@ -34613,7 +38400,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.39,
+       19.58
+      ],
+      "spread": 0.0415,
+      "guard": {
+       "convex": true,
+       "outside": 0.002,
+       "area": 0.981,
+       "iou": 0.977,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     363.7,
+     135.1
+    ]
    },
    "readCapColourErr": 0.2043
   },
@@ -34850,6 +38660,22 @@
      "modelIoU": 0.9345
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.005,
+     "area": 0.809,
+     "iou": 0.802,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.9999,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9494,
@@ -34877,7 +38703,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.35,
+       18.59
+      ],
+      "spread": 0.053,
+      "guard": {
+       "convex": true,
+       "outside": 0.005,
+       "area": 0.809,
+       "iou": 0.802,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     292.2,
+     130.3
+    ]
    },
    "readCapColourErr": 0.0574
   },
@@ -35246,6 +39095,22 @@
      "modelIoU": 0.8581
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.027,
+     "area": 0.926,
+     "iou": 0.878,
+     "holds": true
+    },
+    "peakMass": [
+     0.8663,
+     1.0,
+     1.0,
+     0.3224
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9423,
@@ -35273,7 +39138,30 @@
      -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       17.68,
+       18.13
+      ],
+      "spread": 0.1017,
+      "guard": {
+       "convex": true,
+       "outside": 0.027,
+       "area": 0.926,
+       "iou": 0.878,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0637
   },
@@ -35514,6 +39402,22 @@
      "modelIoU": 0.9263
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.014,
+     "area": 1.01,
+     "iou": 0.981,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -35541,7 +39445,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.59,
+       19.64
+      ],
+      "spread": 0.0119,
+      "guard": {
+       "convex": true,
+       "outside": 0.014,
+       "area": 1.01,
+       "iou": 0.981,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0661
   },
@@ -35779,6 +39706,22 @@
      "modelIoU": 0.9771
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.004,
+     "area": 0.977,
+     "iou": 0.97,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.9994,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -35806,7 +39749,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.54,
+       19.3
+      ],
+      "spread": 0.0989,
+      "guard": {
+       "convex": true,
+       "outside": 0.004,
+       "area": 0.977,
+       "iou": 0.97,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     363.7,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0508
   },
@@ -36093,6 +40059,22 @@
      "modelIoU": 0.7897
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.004,
+     "area": 0.978,
+     "iou": 0.971,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9808,
@@ -36120,7 +40102,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.03,
+       19.91
+      ],
+      "spread": 0.0181,
+      "guard": {
+       "convex": true,
+       "outside": 0.004,
+       "area": 0.978,
+       "iou": 0.971,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.1166
   },
@@ -36373,19 +40378,19 @@
       "Enter",
       "(blank)"
      ],
-     "e2e": 0.8448,
-     "modelIoU": 0.8176
+     "e2e": 0.8172,
+     "modelIoU": 0.7071
     },
     "auto": {
      "refKeys": 58,
-     "chainKeys": 60,
-     "matched": 58,
-     "recall": 1.0,
-     "precision": 0.9667,
-     "f1": 0.9831,
-     "madeUp": 2,
+     "chainKeys": 59,
+     "matched": 56,
+     "recall": 0.9655,
+     "precision": 0.9492,
+     "f1": 0.9573,
+     "madeUp": 3,
      "sizeRight": 1.0,
-     "sizeRightOfRef": 1.0,
+     "sizeRightOfRef": 0.9655,
      "sizeErrU": [
       0.0,
       0.0
@@ -36396,7 +40401,7 @@
        49
       ],
       "main words": [
-       3,
+       2,
        6
       ],
       "shift characters": [
@@ -36404,19 +40409,39 @@
        17
       ]
      },
-     "legendRight": 0.6528,
+     "legendRight": 0.6389,
      "legendsInvented": 25,
-     "legendsPrinted": 72,
-     "inventedShare": 0.3472,
-     "capColourErr": 0.0396,
-     "missedLabels": [],
+     "legendsPrinted": 71,
+     "inventedShare": 0.3521,
+     "capColourErr": 0.0403,
+     "missedLabels": [
+      "ENT",
+      "BIG"
+     ],
      "madeUpLegends": [
-      "Mute",
+      "(blank)",
+      "Enter",
       "(blank)"
      ],
-     "e2e": 0.8427,
-     "modelIoU": 0.7351
+     "e2e": 0.8172,
+     "modelIoU": 0.7071
     }
+   },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.203,
+     "area": 1.133,
+     "iou": 0.734,
+     "holds": false
+    },
+    "peakMass": [
+     0.9996,
+     1.0,
+     0.6804,
+     0.5011
+    ]
    },
    "secondPass": {
     "fit": true,
@@ -36433,19 +40458,84 @@
     "kept": 0,
     "new": 0,
     "keys": 59,
-    "layoutFrom": "fitCentre",
+    "layoutFrom": "refitCentre",
     "foundShare": 1.0,
     "layoutShare": 0.9833,
     "pitchMm": [
-     20.66,
-     21.64
+     19.01,
+     18.78
     ],
     "shiftMm": [
      -0.0,
-     16.56
+     0.0
     ],
-    "library": true,
-    "frame": "step 1"
+    "library": false,
+    "frame": "keys",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       20.66,
+       21.64
+      ],
+      "spread": 0.0253,
+      "guard": {
+       "convex": true,
+       "outside": 0.203,
+       "area": 1.133,
+       "iou": 0.734,
+       "holds": false
+      }
+     },
+     {
+      "name": "peak",
+      "share": 1.0,
+      "pitch": [
+       20.42,
+       24.77
+      ],
+      "spread": 0.0387,
+      "guard": {
+       "convex": true,
+       "outside": 0.189,
+       "area": 0.999,
+       "iou": 0.681,
+       "holds": false
+      }
+     },
+     {
+      "name": "mask",
+      "share": 1.0,
+      "pitch": [
+       23.37,
+       20.52
+      ],
+      "spread": 0.4611,
+      "guard": {
+       "convex": true,
+       "outside": 0.193,
+       "area": 0.997,
+       "iou": 0.674,
+       "holds": false
+      }
+     },
+     {
+      "name": "keys",
+      "share": 1.0,
+      "pitch": [
+       19.01,
+       18.78
+      ],
+      "spread": 0.0143
+     }
+    ],
+    "libraryWhy": "the corners failed the mask check",
+    "offCase": 0,
+    "caseMm": [
+     336.4,
+     122.4
+    ]
    },
    "readCapColourErr": 0.094
   },
@@ -36704,6 +40794,22 @@
      "modelIoU": 0.9513
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.013,
+     "area": 0.997,
+     "iou": 0.972,
+     "holds": true
+    },
+    "peakMass": [
+     0.9998,
+     0.9994,
+     0.9974,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9655,
@@ -36731,7 +40837,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       20.06,
+       20.41
+      ],
+      "spread": 0.0163,
+      "guard": {
+       "convex": true,
+       "outside": 0.013,
+       "area": 0.997,
+       "iou": 0.972,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     363.7,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0358
   },
@@ -37085,6 +41214,22 @@
      "modelIoU": 0.6098
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.017,
+     "area": 0.796,
+     "iou": 0.772,
+     "holds": true
+    },
+    "peakMass": [
+     0.9999,
+     1.0,
+     0.9817,
+     0.9997
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9904,
@@ -37112,7 +41257,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       15.53,
+       16.79
+      ],
+      "spread": 0.2148,
+      "guard": {
+       "convex": true,
+       "outside": 0.017,
+       "area": 0.796,
+       "iou": 0.772,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.158
   },
@@ -37362,6 +41530,22 @@
      "modelIoU": 0.9143
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.003,
+     "area": 0.942,
+     "iou": 0.936,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -37389,7 +41573,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.1,
+       17.88
+      ],
+      "spread": 0.0236,
+      "guard": {
+       "convex": true,
+       "outside": 0.003,
+       "area": 0.942,
+       "iou": 0.936,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.1874
   },
@@ -37623,6 +41830,22 @@
      "modelIoU": 0.9696
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.007,
+     "area": 1.004,
+     "iou": 0.99,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -37650,7 +41873,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       20.0,
+       19.83
+      ],
+      "spread": 0.0101,
+      "guard": {
+       "convex": true,
+       "outside": 0.007,
+       "area": 1.004,
+       "iou": 0.99,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.0678
   },
@@ -37884,6 +42130,22 @@
      "modelIoU": 0.9546
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.023,
+     "area": 0.956,
+     "iou": 0.914,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.9999,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -37911,7 +42173,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.55,
+       19.37
+      ],
+      "spread": 0.0279,
+      "guard": {
+       "convex": true,
+       "outside": 0.023,
+       "area": 0.956,
+       "iou": 0.914,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.0568
   },
@@ -38145,6 +42430,22 @@
      "modelIoU": 0.9586
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.001,
+     "area": 0.896,
+     "iou": 0.894,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -38172,7 +42473,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.36,
+       19.97
+      ],
+      "spread": 0.0657,
+      "guard": {
+       "convex": true,
+       "outside": 0.001,
+       "area": 0.896,
+       "iou": 0.894,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.4949
   },
@@ -38446,6 +42770,22 @@
      "modelIoU": 0.9505
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.014,
+     "area": 1.014,
+     "iou": 0.986,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -38473,7 +42813,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.51,
+       19.75
+      ],
+      "spread": 0.0219,
+      "guard": {
+       "convex": true,
+       "outside": 0.014,
+       "area": 1.014,
+       "iou": 0.986,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.0641
   },
@@ -38788,6 +43151,22 @@
      "modelIoU": 0.8831
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.022,
+     "area": 1.022,
+     "iou": 0.978,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9412,
@@ -38815,7 +43194,30 @@
      -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       18.22,
+       18.04
+      ],
+      "spread": 0.0422,
+      "guard": {
+       "convex": true,
+       "outside": 0.022,
+       "area": 1.022,
+       "iou": 0.978,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.0733
   },
@@ -39249,6 +43651,22 @@
      "modelIoU": 0.7393
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.001,
+     "area": 0.881,
+     "iou": 0.879,
+     "holds": true
+    },
+    "peakMass": [
+     0.9999,
+     0.998,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -39276,7 +43694,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.38,
+       19.61
+      ],
+      "spread": 0.0959,
+      "guard": {
+       "convex": true,
+       "outside": 0.001,
+       "area": 0.881,
+       "iou": 0.879,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     363.7,
+     135.1
+    ]
    },
    "readCapColourErr": 0.3986
   },
@@ -39526,6 +43967,22 @@
      "modelIoU": 0.9492
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.009,
+     "area": 1.001,
+     "iou": 0.983,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     0.9999,
+     0.9995,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9836,
@@ -39553,7 +44010,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       20.5,
+       21.12
+      ],
+      "spread": 0.018,
+      "guard": {
+       "convex": true,
+       "outside": 0.009,
+       "area": 1.001,
+       "iou": 0.983,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     301.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.0508
   },
@@ -39795,6 +44275,22 @@
      "modelIoU": 0.9679
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.008,
+     "area": 1.003,
+     "iou": 0.987,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -39822,7 +44318,30 @@
      -0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.43,
+       19.05
+      ],
+      "spread": 0.0279,
+      "guard": {
+       "convex": true,
+       "outside": 0.008,
+       "area": 1.003,
+       "iou": 0.987,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     320.8,
+     130.3
+    ]
    },
    "readCapColourErr": 0.049
   },
@@ -40064,6 +44583,22 @@
      "modelIoU": 0.9339
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.013,
+     "area": 1.013,
+     "iou": 0.987,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9885,
@@ -40091,7 +44626,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.89,
+       19.82
+      ],
+      "spread": 0.0324,
+      "guard": {
+       "convex": true,
+       "outside": 0.013,
+       "area": 1.013,
+       "iou": 0.987,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     363.7,
+     135.1
+    ]
    },
    "readCapColourErr": 0.187
   },
@@ -40325,6 +44883,22 @@
      "modelIoU": 0.9463
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.015,
+     "area": 0.899,
+     "iou": 0.874,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     0.9999,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -40352,7 +44926,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.54,
+       19.98
+      ],
+      "spread": 0.0304,
+      "guard": {
+       "convex": true,
+       "outside": 0.015,
+       "area": 0.899,
+       "iou": 0.874,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     301.8,
+     111.2
+    ]
    },
    "readCapColourErr": 0.048
   },
@@ -40716,6 +45313,22 @@
      "modelIoU": 0.8792
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.008,
+     "area": 0.983,
+     "iou": 0.968,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 0.9195,
@@ -40743,7 +45356,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       20.13,
+       20.76
+      ],
+      "spread": 0.0636,
+      "guard": {
+       "convex": true,
+       "outside": 0.008,
+       "area": 0.983,
+       "iou": 0.968,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     363.7,
+     135.1
+    ]
    },
    "readCapColourErr": 0.105
   },
@@ -41096,6 +45732,22 @@
      "modelIoU": 0.8964
     }
    },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.005,
+     "area": 0.993,
+     "iou": 0.983,
+     "holds": true
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
    "secondPass": {
     "fit": true,
     "share": 1.0,
@@ -41123,7 +45775,30 @@
      0.0
     ],
     "library": true,
-    "frame": "step 1"
+    "frame": "step 1",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       19.14,
+       19.37
+      ],
+      "spread": 0.0364,
+      "guard": {
+       "convex": true,
+       "outside": 0.005,
+       "area": 0.993,
+       "iou": 0.983,
+       "holds": true
+      }
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     444.6,
+     135.1
+    ]
    },
    "readCapColourErr": 0.1148
   },
@@ -41534,19 +46209,19 @@
      ],
      "legends": {
       "main characters": [
-       0,
+       22,
        70
       ],
       "shift characters": [
-       0,
+       6,
        6
       ]
      },
-     "legendRight": 0.0,
-     "legendsInvented": 48,
-     "legendsPrinted": 48,
-     "inventedShare": 1.0,
-     "capColourErr": 0.1922,
+     "legendRight": 0.3684,
+     "legendsInvented": 17,
+     "legendsPrinted": 45,
+     "inventedShare": 0.3778,
+     "capColourErr": 0.1952,
      "missedLabels": [
       "LRED",
       "LT1",
@@ -41559,8 +46234,8 @@
       "RT3"
      ],
      "madeUpLegends": [],
-     "e2e": 0.5821,
-     "modelIoU": 0.5202
+     "e2e": 0.6674,
+     "modelIoU": 0.4928
     },
     "auto": {
      "refKeys": 72,
@@ -41578,19 +46253,19 @@
      ],
      "legends": {
       "main characters": [
-       0,
+       22,
        70
       ],
       "shift characters": [
-       0,
+       6,
        6
       ]
      },
-     "legendRight": 0.0,
-     "legendsInvented": 48,
-     "legendsPrinted": 48,
-     "inventedShare": 1.0,
-     "capColourErr": 0.1922,
+     "legendRight": 0.3684,
+     "legendsInvented": 17,
+     "legendsPrinted": 45,
+     "inventedShare": 0.3778,
+     "capColourErr": 0.1952,
      "missedLabels": [
       "LRED",
       "LT1",
@@ -41603,9 +46278,25 @@
       "RT3"
      ],
      "madeUpLegends": [],
-     "e2e": 0.5821,
-     "modelIoU": 0.5202
+     "e2e": 0.6674,
+     "modelIoU": 0.4928
     }
+   },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.371,
+     "area": 1.448,
+     "iou": 0.592,
+     "holds": false
+    },
+    "peakMass": [
+     1.0,
+     1.0,
+     0.9795,
+     0.8809
+    ]
    },
    "secondPass": {
     "fit": true,
@@ -41618,23 +46309,87 @@
    "keysRead": 72,
    "free": {
     "found": 63,
-    "matched": 34,
+    "matched": 31,
     "kept": 0,
-    "new": 29,
+    "new": 32,
     "keys": 63,
     "layoutFrom": "refitCentre",
-    "foundShare": 0.5397,
-    "layoutShare": 0.4722,
+    "foundShare": 0.4921,
+    "layoutShare": 0.4306,
     "pitchMm": [
-     14.5,
-     16.98
+     20.14,
+     21.31
     ],
     "shiftMm": [
-     2.25,
+     0.0,
      0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "keys",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       14.5,
+       16.98
+      ],
+      "spread": 0.0554,
+      "guard": {
+       "convex": true,
+       "outside": 0.371,
+       "area": 1.448,
+       "iou": 0.592,
+       "holds": false
+      }
+     },
+     {
+      "name": "peak",
+      "share": 1.0,
+      "pitch": [
+       14.39,
+       15.42
+      ],
+      "spread": 0.0317,
+      "guard": {
+       "convex": true,
+       "outside": 0.374,
+       "area": 1.451,
+       "iou": 0.589,
+       "holds": false
+      }
+     },
+     {
+      "name": "mask",
+      "share": 1.0,
+      "pitch": [
+       14.26,
+       17.27
+      ],
+      "spread": 0.2505,
+      "guard": {
+       "convex": true,
+       "outside": 0.383,
+       "area": 1.244,
+       "iou": 0.52,
+       "holds": false
+      }
+     },
+     {
+      "name": "keys",
+      "share": 1.0,
+      "pitch": [
+       20.14,
+       21.31
+      ],
+      "spread": 0.0189
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     500.6,
+     130.5
+    ]
    },
    "readCapColourErr": 0.6224
   },
@@ -41967,22 +46722,22 @@
      "precision": 0.9412,
      "f1": 0.932,
      "madeUp": 3,
-     "sizeRight": 0.6042,
-     "sizeRightOfRef": 0.5577,
+     "sizeRight": 0.875,
+     "sizeRightOfRef": 0.8077,
      "sizeErrU": [
-      0.0365,
-      0.125
+      0.0,
+      0.0312
      ],
      "legends": {
       "main characters": [
-       2,
+       3,
        52
       ]
      },
-     "legendRight": 0.0385,
-     "legendsInvented": 22,
-     "legendsPrinted": 24,
-     "inventedShare": 0.9167,
+     "legendRight": 0.0577,
+     "legendsInvented": 15,
+     "legendsPrinted": 18,
+     "inventedShare": 0.8333,
      "capColourErr": 0.1135,
      "missedLabels": [
       "LT2",
@@ -41991,12 +46746,12 @@
       "RT2"
      ],
      "madeUpLegends": [
-      "(blank)",
-      "(blank)",
-      "(blank)"
+      "Tab ↹",
+      "Del",
+      "Enter ↵"
      ],
-     "e2e": 0.4919,
-     "modelIoU": 0.4395
+     "e2e": 0.5548,
+     "modelIoU": 0.4219
     },
     "auto": {
      "refKeys": 52,
@@ -42006,22 +46761,22 @@
      "precision": 0.9412,
      "f1": 0.932,
      "madeUp": 3,
-     "sizeRight": 0.6042,
-     "sizeRightOfRef": 0.5577,
+     "sizeRight": 0.875,
+     "sizeRightOfRef": 0.8077,
      "sizeErrU": [
-      0.0365,
-      0.125
+      0.0,
+      0.0312
      ],
      "legends": {
       "main characters": [
-       2,
+       3,
        52
       ]
      },
-     "legendRight": 0.0385,
-     "legendsInvented": 22,
-     "legendsPrinted": 24,
-     "inventedShare": 0.9167,
+     "legendRight": 0.0577,
+     "legendsInvented": 15,
+     "legendsPrinted": 18,
+     "inventedShare": 0.8333,
      "capColourErr": 0.1135,
      "missedLabels": [
       "LT2",
@@ -42030,13 +46785,29 @@
       "RT2"
      ],
      "madeUpLegends": [
-      "(blank)",
-      "(blank)",
-      "(blank)"
+      "Tab ↹",
+      "Del",
+      "Enter ↵"
      ],
-     "e2e": 0.4919,
-     "modelIoU": 0.4395
+     "e2e": 0.5548,
+     "modelIoU": 0.4219
     }
+   },
+   "corners": {
+    "cornersFrom": "step 1",
+    "guard": {
+     "convex": true,
+     "outside": 0.269,
+     "area": 1.014,
+     "iou": 0.582,
+     "holds": false
+    },
+    "peakMass": [
+     0.7104,
+     0.9988,
+     0.9966,
+     1.0
+    ]
    },
    "secondPass": {
     "fit": true,
@@ -42049,23 +46820,87 @@
    "keysRead": 36,
    "free": {
     "found": 51,
-    "matched": 21,
+    "matched": 18,
     "kept": 0,
-    "new": 30,
+    "new": 33,
     "keys": 51,
     "layoutFrom": "refitCentre",
-    "foundShare": 0.4118,
-    "layoutShare": 0.5833,
+    "foundShare": 0.3529,
+    "layoutShare": 0.5,
     "pitchMm": [
-     15.67,
-     17.57
+     20.27,
+     16.03
     ],
     "shiftMm": [
-     7.16,
-     0.0
+     0.0,
+     -0.0
     ],
     "library": false,
-    "frame": "step 1"
+    "frame": "keys",
+    "frames": [
+     {
+      "name": "step 1",
+      "share": 1.0,
+      "pitch": [
+       15.67,
+       17.57
+      ],
+      "spread": 0.1743,
+      "guard": {
+       "convex": true,
+       "outside": 0.269,
+       "area": 1.014,
+       "iou": 0.582,
+       "holds": false
+      }
+     },
+     {
+      "name": "peak",
+      "share": 1.0,
+      "pitch": [
+       16.66,
+       18.36
+      ],
+      "spread": 0.2113,
+      "guard": {
+       "convex": true,
+       "outside": 0.272,
+       "area": 0.97,
+       "iou": 0.558,
+       "holds": false
+      }
+     },
+     {
+      "name": "mask",
+      "share": 0.7843,
+      "pitch": [
+       21.77,
+       20.78
+      ],
+      "spread": 0.1317,
+      "guard": {
+       "convex": true,
+       "outside": 0.203,
+       "area": 0.819,
+       "iou": 0.56,
+       "holds": false
+      }
+     },
+     {
+      "name": "keys",
+      "share": 1.0,
+      "pitch": [
+       20.27,
+       16.03
+      ],
+      "spread": 0.065
+     }
+    ],
+    "offCase": 0,
+    "caseMm": [
+     350.7,
+     145.9
+    ]
    },
    "readCapColourErr": 0.1292
   }

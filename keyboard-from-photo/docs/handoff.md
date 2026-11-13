@@ -19,6 +19,35 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-13, 20:30 (the chain checks step 1's corners against its own mask; the key reader's vocab gap measured).**
+- **Corner guards** (`eval/end-to-end/frames.py`, used by `chain.py`): step 1's pixel head now also gives the
+  peak-decoded corners and the case mask (`frames.read`). Step 1's quad is checked against the mask (convex, at most
+  0.12 of it outside, area 0.30-1.15 of the mask, the reviewer's numbers). When the quad is twisted, or off the mask
+  and under 0.6 IoU with it, the chain swaps it for the peak-decoded corners or the mask's own quad (diameter plus the
+  farthest point each side), the first that passes and fits the mask better (only macbook-white-2006 on t8: quadIoU
+  0.06 -> 0.87). When the corners fail and nothing replaces them, the layout's fit through them is not kept
+  (`how.library` false, `libraryWhy`). The free key array is laid through step 1's frame when that holds, else the
+  best of step 1's, the peak's, the mask's and the keys' own frame (keys laid sanely, the mask, the pitch's evenness
+  across the board). Clusters of found keys outside step 1's quad (another keyboard) go, only through a quad that passes.
+- **End to end, all 117 boards on the 5070, auto:** t8 0.833 -> 0.845 (public 0.779 -> 0.798, private 0.900 ->
+  0.903; under 0.6: 15 -> 13; Ducky boards 0.811 -> 0.871; atreus +0.61, macbook-white +0.38, ducky-shine-3 +0.30).
+  t7 0.842 -> 0.849 (public 0.803 -> 0.811; under 0.6: 13 -> 9). Worst losses: ergodox-wood -0.03 (both),
+  macbook-pro-thai -0.03 (t8), sofle -0.03 (t7). t7 stays ahead of t8 by 0.004.
+- **Against the reviewer's finish line:** overall >= 0.86 not met (0.845); boards under 0.6 <= 8 not met (13);
+  the MacBooks' mean >= 0.75 not met (0.617: macbook-white's key head finds 9-12 of 78 keys on t7 and t8, its fit is
+  0.41 now); Ducky >= 0.85 met; no board losing over 0.02 nearly (three at 0.025-0.034).
+- **Tried and dropped: rescaling a frame to 19.05 mm a key.** The reviewer's diagnosis was that an implausible pitch
+  causes the bad boards. It is a symptom: the free board is drawn back through the same camera, so a wrong case size
+  costs nothing, and rescaling moves the camera (t8 0.833 -> 0.826; corsair-k100 0.90 -> 0.43, its sizes 0.97 -> 0.05;
+  apple-wireless-swedish 0.86 -> 0.27). The 29 implausible-pitch boards are the hard ones (laptops, vintage, splits).
+- **k4 prep, measured:** the key vocab spells 83.7 % of the references' 11,325 printed legends exactly; 7.3 % are the
+  same legend spelled otherwise (CTRL, esc, option, return), 9.0 % glyphs it lacks (⇧ – ↵ ☼ 🔉 🔊 ▲◀▶▼ ⏪⏯⏩ ⇪ ⇥ ⏏).
+  The renders print each layout's own spelling and the settled real keys are layout and k3 agreeing, so appending to
+  vocab.json alone teaches nothing. Next: a per-board spelling style in the renders (as `legend_layouts.py` draws its
+  schemes: word case, symbol-only modifiers, Apple's words, media and arrow glyphs), a key render set with it, then
+  the vocab and k4.
+- The Pro labeller names each confirmed colour's class (3,817 of 7,789 reviewed, 1,964 kept at 18:00).
+
 **2026-11-13, 17:30 (t8 scored; end to end on the RTX 5070, all 117 boards; the labeller at 55 photos an hour).**
 - **The 5070 scores end to end** (`check-run.sh`, `E2E_HOST=pro` for the old way): every board, the 52 private
   too (the owner trusts the box with them), the networks on CUDA in fp32 (`score.py --device`), about 7 s a board:

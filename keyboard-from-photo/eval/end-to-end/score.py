@@ -157,7 +157,8 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
                "quadIoU": mask_iou(np.asarray(quad.resize(got["silhouette"].shape[::-1])) > 127, gold_mask, hidden)}
     row = {"id": id_, "private": private, "reading": got["reading"]["picked"], "sure": got["reading"]["sure"],
            "reference": {k: json.loads((folder / "reference.json").read_text())["keyboard"].get("layout", {}).get(k) for k in ("ref", "standard")},
-           "focalFound": got["focalFound"] is not None, **outline, "placings": {}}
+           "focalFound": got["focalFound"] is not None, **outline, "placings": {},
+           **({"corners": {k: got["reading"][k] for k in ("cornersFrom", "guard", "peakMass") if k in got["reading"]}} if "guard" in got["reading"] else {})}
     if "secondPass" in got:
         row["secondPass"] = got["secondPass"]
         reads = [k for k in keys if k.get("read")]
