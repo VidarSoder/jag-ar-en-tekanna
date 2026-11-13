@@ -60,9 +60,15 @@ By hand:
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/eval/end-to-end/score.py --reader r6-m11 --aligner a1 --keys k3 [--set public|private] [--boards id ...]
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/eval/end-to-end/score.py --merge <public part> <private part>
 
-About 5 s a board on the MacBook Pro (it holds a copy of the code in `~/seetangent/e2e`). The 52 private
-references' photos are on the owner's MacBook Air only (`eval/gold/private`): score them there with
-`--set private`, the rest on the Pro with `--set public`, and merge. Their sheets are drawn without the photo
+Since 2026-11-13 `check-run.sh` scores every board, the 52 private ones too, on the RTX 5070 (`seekopp-gpu`: a
+copy of the code and the gold in `~/seetangent-gpu/e2e`, the private gold synced to it each run; the owner trusts
+the box with it). The networks run on CUDA in full fp32 (`score.py --device`, default cuda where there is one):
+about 7 s a board, 65 public boards in 7.5 minutes against 30 on the Pro, and the Pro's memory stays the
+labeller's. `E2E_HOST=pro` scores the public boards on the MacBook Pro as before (`~/seetangent/e2e`, on the CPU)
+and, with `PRIVATE=1`, the private ones on the Air (whose own copy is `eval/gold/private`, the only original).
+t7 on both: free and auto the same to 0.0001; camera, fit and aligned differ on 5 boards, by up to 0.14 on
+apple-adjustable, whose pass-2 fit flips (share 1.0 on the Pro, 0.20 on the 5070) on float noise. So compare runs
+scored on the same machine. Their sheets are drawn without the photo
 and nothing of theirs is committed. Run it through `time-tracking/bin/timelog run`.
 
 ## Layout
@@ -74,7 +80,7 @@ and nothing of theirs is committed. Run it through `time-tracking/bin/timelog ru
 | `matching.py` | keys matched one to one in key units; the numbers above |
 | `score.py` | the check on every reference board: `results/<label>.json` and `sheets/<label>/<id>.jpg` |
 | `check-photos.py` | the chain on any photos nobody labelled (a folder of them): per photo the agreement of the aligner's marks with the layout's keys, a verdict (agrees, review, failed) and a sheet (keys a mark confirmed green, keys none did magenta, marks no key took orange) |
-| `check-run.sh` | a finished run checked end to end: public boards on the Pro, private ones on the Air, merged, copied to `training/runs/<run>/end-to-end.json`; the `train-on-gpu.sh` scripts call it when a run ends (`E2E=0` skips it) |
+| `check-run.sh` | a finished run checked end to end: every board on the 5070 (`E2E_HOST=pro`: public ones on the Pro, private ones on the Air), merged, copied to `training/runs/<run>/end-to-end.json`; the `train-on-gpu.sh` scripts call it when a run ends (`E2E=0` skips it) |
 | `results/` | one summary per run (label: reader+aligner+key reader): totals over all, public and private boards, and every board's numbers |
 | `sheets/` | not in git: per board, the photo with the real keys (green found, orange missed), the made-up keys (magenta), wrong legends (the chain's, red), the corners and the built model's outline (cyan) |
 

@@ -77,6 +77,36 @@ class Readers:
             self.keys.load_state_dict(torch.load(RUNS / keys / "model.pt", map_location="cpu"))
             self.keys.to(device).eval()
         self.label = reader + (f"+{aligner}" if aligner else "") + (f"+{keys}" if keys else "")
+        if device != "cpu":                       # a GPU (the RTX 5070): the chain's code stays on the CPU around it
+            torch.backends.cudnn.allow_tf32 = False           # full fp32, so the scores match a CPU's
+            torch.set_float32_matmul_precision("highest")
+            self.reader, self.aligner, self.keys = (None if m is None else OnDevice(m, device)
+                                                    for m in (self.reader, self.aligner, self.keys))
+
+
+def on_cpu(x):
+    """A network's outputs (tensors in dicts, lists and tuples) moved to the CPU."""
+    if torch.is_tensor(x):
+        return x.cpu()
+    if isinstance(x, dict):
+        return {k: on_cpu(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return type(x)(on_cpu(v) for v in x)
+    return x
+
+
+class OnDevice:
+    """A network run on a GPU as if it were on the CPU: its input moved there, its outputs brought back;
+    everything else (net.input, ...) is the network's own."""
+
+    def __init__(self, net, device):
+        self.net, self.device = net.to(device).eval(), device
+
+    def __call__(self, x):
+        return on_cpu(self.net(x.to(self.device)))
+
+    def __getattr__(self, name):
+        return getattr(self.net, name)
 
 
 def turned_centre(key):

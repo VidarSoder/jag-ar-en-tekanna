@@ -19,6 +19,25 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-13, 17:30 (t8 scored; end to end on the RTX 5070, all 117 boards; the labeller at 55 photos an hour).**
+- **The 5070 scores end to end** (`check-run.sh`, `E2E_HOST=pro` for the old way): every board, the 52 private
+  too (the owner trusts the box with them), the networks on CUDA in fp32 (`score.py --device`), about 7 s a board:
+  117 boards in 13 minutes (the Pro took 30 for 65). t7 on both machines: free and auto equal to 0.0001; 5 boards
+  differ on camera/fit/aligned, apple-adjustable by 0.14 (its pass-2 fit flips on float noise). Compare runs scored
+  on the same machine; t7's results here are now the 5070's.
+- **t8 against t7** (both from t7's weights onward; t8: real-reviewed-6, synth512f, two stages frozen). Gold: profile
+  0.711 -> 0.749, build 0.712 -> 0.735, standard 0.906 -> 0.922, exposure +0.010, language +0.009; ref -0.006, size
+  -0.003, colourErr +0.004; key head level (public recall 0.837, precision 0.937). End to end, auto on all 117:
+  0.842 -> 0.833 (public 0.803 -> 0.779, private 0.892 -> 0.900); 16 boards worse by over 0.02, 15 better. The
+  public drop is mostly macbook-white-2006 (0.81 -> 0.02: t8's outline collapsed there, modelIoU 0.65 -> 0.10),
+  magic-keyboard-ipad-pro and apple-keyboard-m0116 (refs misread: 60_iso_wkl, alice_split_bs) and ducky-shine-3
+  (the key head found 11 % of the keys, 65 % with t7). So t8 is not a clear step: before t9, look at why its
+  corners fail on the white MacBook and why the key head lost the Ducky.
+- **The labeller** does 12 photos a batch in 12-13 minutes (about 55 an hour, from about 18): it commits only every
+  12 hours (a commit plus the `verify-history` CLAUDE.md asks for took 20 minutes a batch). 3,752 of 7,789 reviewed,
+  1,930 kept, 1,893 exact masks. Real labels are thin where a user's own board shows: colours confirmed on 2-14 %
+  of kept photos (case 14 %, alpha caps 13 %, legends 2 %), no per-key labels yet, profile 6 %.
+
 **2026-11-13, 14:00 (stage A of free shapes: free key arrays in the chain; t9's memory knob and bf16 LayerNorm).**
 - **Free key arrays** ([free-shapes.md](free-shapes.md) stage A, `eval/end-to-end/free_keys.py`, `score.py --free`,
   `check-run.sh` with `FREE=1`): the keys t7's own key head finds become the board, laid on it through step 1's

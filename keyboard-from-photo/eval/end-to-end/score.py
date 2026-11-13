@@ -282,6 +282,7 @@ def main():
     ap.add_argument("--no-sheets", action="store_true")
     ap.add_argument("--free", action="store_true", help="also the free key array from the step-1 run's key head (placings free, auto)")
     ap.add_argument("--set", choices=("all", "public", "private"), default="all", help="which boards (the private ones only where their photos are)")
+    ap.add_argument("--device", help="where the networks run: cpu, or cuda (the RTX 5070; check-run.sh); default cuda where there is one")
     ap.add_argument("--out", help="the summary file (default results/<label>.json)")
     ap.add_argument("--step1", help="step 1 read elsewhere (training/real/read-step1.py's file, by photo id): --reader names which "
                     "reader's reading to take, or 'consensus' for the fields the pseudo-labels settle on (training/real/labelling); "
@@ -306,7 +307,8 @@ def main():
             readings = {k: {**v, "corners": v["cornersPeak"]} for k, v in readings.items()}
         elif decode == "mask":
             readings = {k: {**v, "corners": fields.best_corners(v)} for k, v in readings.items()}
-    readers = chain.Readers(a.reader, a.aligner, a.keys, load_reader=readings is None)
+    device = a.device or ("cuda" if chain.torch.cuda.is_available() else "cpu")
+    readers = chain.Readers(a.reader, a.aligner, a.keys, device=device, load_reader=readings is None)
     if a.free:
         readers.label += "+free"
     sheet_dir = None if a.no_sheets else HERE / "sheets" / readers.label
