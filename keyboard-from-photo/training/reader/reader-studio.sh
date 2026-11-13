@@ -49,6 +49,8 @@ DATA=$SSD/training-data
 FROM=${FROM:-t1-large-dinov3}                       # the run to start from; REAL, REAL_SHARE and KEY_SHARE below override the real set and the mix, KEY_REAL the real key boxes' file (finder-boxes-clean.jsonl: clean-real-boxes.py)
 KEYSETS=${KEYSETS:-"keys-1024 keys-night-1024 keys-day-1024 keys-desk-1024 keys-ctl-1024 keys-cycles-1024"}   # keys-cycles-1024: the 5070's path-traced chunks merged (keys-c9a, ...)
 SCENES="synth512v2 synth512e meshes"                # under $DATA; real-photos/train goes as real-train
+# EXTRA: more scene sets already in the Studio's data/ (names, space-separated: EXTRA="synth512f"), each an --extra
+# that joins the synthetic draws by its size
 DEV=Desktop/develop
 R=$DEV/jag-ar-en-tekanna                            # paths relative to the Studio's home
 T=$DEV/keyboard-training
@@ -96,6 +98,7 @@ esac
 ARGS="--from-run $FROM --backbone convnext_large_dinov3 --heads keyboard --input 512 --amp $FLAGS --lr $LR --workers $WORKERS --seed 1 \
   --synth $D/synth512v2 --extra $D/synth512e --extra $D/meshes --extra $D/${REAL:-real-train} --share $D/${REAL:-real-train}=${REAL_SHARE:-0.1} \
   ${MASKS:+--extra $D/$MASKS --share $D/$MASKS=${MASK_SHARE:-0.1}} \
+  $(for e in ${EXTRA:-}; do printf -- '--extra %s ' $D/$e; done) \
   --keys KEYS --key-input 1024 --key-share ${KEY_SHARE:-0.5} --key-held 30 --key-real $D/real-finder/${KEY_REAL:-finder-boxes.jsonl} \
   --batch $BATCH --key-batch $KEY_BATCH --steps $STEPS --every $EVERY --save-every $SAVE_EVERY"
 ENV="PYTORCH_ENABLE_MPS_FALLBACK=0 PYTORCH_MPS_HIGH_WATERMARK_RATIO=$CAP PYTORCH_MPS_LOW_WATERMARK_RATIO=$(python3 -c "print(round(0.8 * $CAP, 2))")"
@@ -191,10 +194,15 @@ while true; do
     log "$NAME done; fetched to $LOCAL and $SAFE"
     PY=$REPO/mug-from-photo/training/.venv/bin/python
     cd $REPO
-    time-tracking/bin/timelog run --activity "keyboard-from-photo: gold score $NAME" -- \
-      $PY keyboard-from-photo/training/reader/score-gold.py $NAME 2>&1 | tail -14 | tee -a $HB
-    time-tracking/bin/timelog run --activity "keyboard-from-photo: key head $NAME on the references" -- \
-      $PY keyboard-from-photo/training/keys/score-finder.py $LOCAL --references --gold $REPO/keyboard-from-photo/eval/gold 2>&1 | tail -3 | tee -a $HB
+    # the scores run on the Studio, not here: the owner's Air runs out of memory with the model loaded (2026-11-12).
+    # gold.json's photos are all public and in the Studio's checkout; the key head's private boards live only on the
+    # Air, so they are left out (score-finder skips a board whose photo is missing).
+    SPY="~/$T/venv/bin/python"; RUNS=keyboard-from-photo/training/runs
+    time-tracking/bin/timelog run --activity "keyboard-from-photo: gold score $NAME (Studio)" -- \
+      $SSH $H "cd ~/$R && $SPY keyboard-from-photo/training/reader/score-gold.py $NAME" 2>&1 | tail -14 | tee -a $HB
+    time-tracking/bin/timelog run --activity "keyboard-from-photo: key head $NAME on the references (Studio)" -- \
+      $SSH $H "cd ~/$R && $SPY keyboard-from-photo/training/keys/score-finder.py $RUNS/$NAME --references --gold keyboard-from-photo/eval/gold" 2>&1 | tail -3 | tee -a $HB
+    rsync -a $H:$R/$RUNS/$NAME/gold-scores.json $H:$R/$RUNS/$NAME/finder-scores.json $LOCAL/
     $PY keyboard-from-photo/training/reader/compare-heads.py --one $NAME --step1 $FROM --keys f1 2>&1 | tee -a $HB
     exit 0
   fi

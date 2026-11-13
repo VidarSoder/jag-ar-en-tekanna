@@ -19,6 +19,68 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-13, 09:45 (t8 starts: real-reviewed-6, synth512f, the first stages frozen; nothing heavy on the Air).**
+- **The owner (2026-11-12, 23:50): the Air keeps running out of memory; use the Pro, the Studio or the 5070.** It was
+  the end-to-end check scoring the private boards on the Air (and, at 20:00, reader-studio.sh scoring gold there).
+  Now: `check-run.sh` scores the private boards on the Air only with `PRIVATE=1`, and copies `app/src/building/` to
+  the Pro too (the Pro's copy was old: cli.mjs failed on `JAPANESE_FILE`, so t7's first check there scored nothing);
+  `reader-studio.sh` scores gold and the key head on the Studio (gold.json is all public; the key head's private
+  boards are skipped) and only compares heads here. gold-leak.py (Pillow hashes, 73 MB) still runs on the Air, where
+  the private gold is.
+- **The rechecks are done** (batch 202): **real-reviewed-6** (Pro SSD `training-data/`, Studio data/): 1,749 photos
+  from 3,507 reviewed ids; JIS 34 (real-reviewed-5: 4), ja-JP 113, Topre 32, buckling spring 60. gold-leak.py: 0 of
+  1,749 against all 374 gold photos. The Pro's make-reviewed-set.py lacks `--leave-out` (it came after its checkout);
+  the Air's copy ran from /tmp there.
+- **synth512f done**: 90,000 photos (30,000 boards x 3 views; the earlier "120,000" was wrong), merged on the 5070 into
+  `data/synth512f` (hard links), checked on a sheet of 16 with mask edges (masks exact, an occluding puck cut out),
+  JIS 8.7 %, Topre 594, buckling spring 513; streamed to the Studio's data/ through the Air (tar, nothing kept here).
+- **The quiet benchmark** (studio-speed.md): the bf16 LayerNorm is 8 % faster on the blocks with the same outputs;
+  compiled MLX 1.53x today's trainer on whole blocks, so no port now. The trainer has no LayerNorm switch yet, so t8
+  runs without it.
+- **The end-to-end check on the Pro used a copy from 2 Nov**: check-run.sh sent `building/`, `eval/end-to-end/`,
+  `training/reader/` and `training/keys/` but never `app/src/building/` (cli.mjs failed outright), `description/`
+  (cli.mjs's layout library and the keyboard/1 schema) or `catalog/`. So t7's 09:15 check failed 11 of 65 public boards
+  (Apple catalog layouts "not in the library", splits "not keyboard/1"): 0.655, not comparable. It sends all three now;
+  t5 and t7 are scored again with it, t5 too because its 11 Nov result came from an older chain.
+- **t7 end to end ties t5** (65 public boards, same code, 10:00): fit 0.757 (0.765), aligned 0.772 (0.773); legends
+  0.667 (0.638), recall 0.827 (0.856), made-up keys 702 (566). 6 boards gain over 0.05, 10 lose. The three collapses are
+  pass 2's fit, not the reading: kinesis-advantage-kb500 0.53 -> 0.01 and ducky-shine-3-yellow-desk 0.35 -> 0.01 read the
+  same layout with as good corners (the reader's mask a little worse: model IoU 0.90 -> 0.85, 0.82 -> 0.65);
+  apple-adjustable-keyboard reads catalog:apple-m1242 (its own model) and still fits 0.01. **A chain bug:** a reading
+  with split "split" builds a description keyboard/1 rejects (corne-split-oled-wood fails with t7, which reads it
+  right; t5 read it unibody and built; ergodox-wood fails with both). So the teacher is not proven better end to end
+  yet: the next levers are the split description and why the fit collapses on a slightly different mask.
+- **Data moved to the SSD (Pro, 09:50):** the 20 data folders in the Pro's `~/seetangent` (24 GB: keys-*, set-e,
+  judge, real, hf, fetch, review, label-examples) are in `/Volumes/SSD/seetangent/pro-internal/`, each linked back
+  (`~/seetangent/data-to-ssd.sh`, its log beside it); the Pro's disk 18 -> 42 GB free. Left inside: `e2e` and `pylib`
+  (the end-to-end check's) and the labeller's desk `training/data/real-review` (6.9 GB). **The owner: wait until the
+  labeller is done**, then move real-review to the SSD (linked back) and copy what came of it to the other computers:
+  the last real-reviewed-<n> to the Studio's data/, the reviews mirrored as always.
+- **t8** (Studio): `FROM=t7 REAL=real-reviewed-6 EXTRA=synth512f KEY_REAL=finder-boxes-clean-2.jsonl REAL_SHARE=0.2
+  KEY_SHARE=0.25 STEPS=12000 EVERY=3000 LR=0.0001 FLAGS="--amp-dtype bfloat16 --freeze-stages 2" NO_SEND=1
+  reader-studio.sh t8` (`EXTRA` is new: scene sets already in the Studio's data/). Judge it against t7 on gold, end
+  to end on the public boards, and its step time against t7's 2.92 s.
+
+**2026-11-12, 23:45 (t7 scored; the reviews' missing JIS, ja-JP, Topre and buckling-spring labels to recheck).**
+- **t7 against t5 on gold**, the same 314 photos (the 8 leaked ones left out): profile 0.645 (0.441), build 0.707
+  (0.653), exposure 0.876 (0.854), language 0.745 (0.736), ref 0.869 (0.864), split 0.990 (0.981), size 0.905 (0.905),
+  mask 0.924 (0.925), masks under 0.75: 25 (28); standard 0.885 (0.901): 8 worse, 5 better, mostly laptops and
+  shop photos read `none` (real-reviewed-5 is 35 % size other / standard none, all by the convention: XT, terminals,
+  keypads, ergonomic and custom odd boards; gold 19 %). compare-heads: no head clearly worse. t7 is the best teacher.
+  End to end: running (`check-run.sh reader t7`, 23:45).
+- **The labeller wrote "the vocab has no JIS" on and on** (also "not a vocab build" for Topre and buckling spring),
+  copying records from before 2026-11-10, 4 times today. 157 kept records (103 JIS / ja-JP, among them kana
+  sub-legends on custom sets, which gold calls ja-JP; 54 Topre / buckling spring) are `real-review/audit/recheck.txt`
+  now (made 23:39; the old list is `recheck-2026-11-11.txt`), and `pro-labeller.md` says the vocab has them, with
+  gold's rules (Pro commit 57caf20; the Air's copy is the same: drop the Air's working change before merging pro/main).
+  About 4 hours of batches. This fills most of the JIS (4) and ja-JP (14) hole in real-reviewed-5.
+- **The 5070 rebooted** (back 23:33) and renders again: 81,517 of 120,000 synth512f photos, done about 01:45.
+- **The night, in order:** the quiet-GPU block-bench (running, 23:45: three rounds, torch, torch --ln-bf16, compiled
+  MLX, torch bf16 weights; `--ln-error` first) -> studio-speed.md. When the rechecks are done (`progress.log`, about
+  04:00): `real-reviewed-6` (`make-reviewed-set.py --leave-out audit/gold-leaks.txt`), gold-leak check (0), to the
+  Studio. synth512f merged, checked by eye, to the Studio. Then t8 from t7 with REAL=real-reviewed-6, synth512f as an
+  extra, `--freeze-stages 2`, no `--checkpointing` (and the bf16 LayerNorm if the benchmark holds).
+
 **2026-11-12, 10:00 (data checklist: rechecks and gold answers done).** Still no training (memory: data before training).
 - **Rechecks done:** the Pro's labeller re-reviewed all 256 ids in `real-review/audit/recheck.txt` overnight: 4 dropped,
   71 with a field changed (build 37, exposure 27, language 13, standard 13, model 6, split 5, ref 5, size 5, profile 4),
@@ -49,6 +111,29 @@ the history.
   (no MASKS). The watcher on the Air scores it when done. Judge it against t5 on the same gold photos, leaving out the
   8 leaked ones (t5 trained on them), and end to end. The Studio's untracked `runs/t4|t5/metrics.json` were moved to
   `metrics.json.studio` (identical to git's) so the push could land.
+- **Data holes t7 cannot fill** (real-reviewed-5 / renders / gold): JIS 4 / 0 / 12 and ja-JP 14 / 0 / 20 (the training
+  renders, seeds 300,000-399,999, predate the JIS boards that describe.py draws from seed 1,000,000), Topre 8, low-profile
+  9, chiclet 48, scissor 32.
+- **The 5070 is back** (2026-11-12 11:40). Its cron job finished the path-traced key range (900,000-999,999). It now draws
+  **synth512f**: 30,000 boards, 90,000 reader photos at 512 px from seed 1,100,000 at 26a25bf (`PURPOSE=photo`
+  make-many-linux.sh, 4 parts, `~/seetangent-gpu/render-p1`, needs `PYTHONPATH=~/seetangent-gpu/pylib` for jsonschema;
+  log `synth512f.log` there, parts in `keyboard-from-photo/training/data/synth512f-0..3`). A test of 40 boards: 17 % JIS
+  with kana. When done: merge the parts, copy to the Studio, and add it as an `--extra` for the next teacher.
+  The box went offline about 13:00 (tailnet: last seen 12:58), about an hour in. A restart carries on: in that folder,
+  `PYTHONPATH=~/seetangent-gpu/pylib PURPOSE=photo PY=~/seemugg-gpu/venv/bin/python nohup
+  keyboard-from-photo/training/synth/make-many-linux.sh synth512f 1100000 30000 4 > synth512f.log 2>&1 &`.
+  It rebooted and came back at 14:04 with 9,056 photos done; restarted, about 5 photos/s, done about 19:00-19:45.
+  Offline again since about 16:40 (Tailscale: last seen); a watcher on the Air restarts the render when it is back
+  (it continues where it stopped). If it is not back when t7 is scored, t8 starts without synth512f.
+- **Studio speed (2026-11-12, 16:30; [studio-speed.md](studio-speed.md)):** small block benchmarks beside t7
+  (`training/speed/block-bench.py`, MLX in `keyboard-training/venv-mlx`). Torch's matmul uses the neural accelerators;
+  its LayerNorm (permute + fp32 under autocast) is about 28 % of the blocks' time. The owner: wait for tonight. **Tonight,
+  in the gap after t7 ends and before t8 starts** (no trainer running; Darkbloom stays): block-bench batch 32, three
+  rounds, torch and compiled MLX (settles the whole-block ratio); then the bf16 LayerNorm try (timed, checked against
+  fp32). Then start t8 with `--freeze-stages 2`, no `--checkpointing`, if the plan's step 1 still holds.
+- **The labeller (Pro) keeps reviewing** (17:30: batch 187, 3,139 of 7,789 reviewed, about 40 an hour, about half
+  kept; 275 since real-reviewed-5). Before t8 starts: make `real-reviewed-6` on the Pro (`make-reviewed-set.py
+  --leave-out audit/gold-leaks.txt`), gold-leak check (0), copy it to the Studio, and train t8 on it.
 - **Heavy checks off the Air:** `tokenledger verify-history` took 16 GB on the Air; run it on the Pro or Studio (push the
   Air's main to a side ref there, `verify-history --rev refs/air/main`).
 

@@ -360,6 +360,8 @@ training/
 │   ├── export-js.py   a run -> app/models/reader/ (the page reads in the browser) and the JS tests' fixtures
 │   └── serve-reading.py  the same over HTTP on this machine (localhost:4822); the page no longer uses it, it reads
 │                      in the browser; launch.json "seetangent-reading"
+├── speed/             training speed trials on Apple GPUs (block-bench.py: torch vs MLX, a ConvNeXt block's parts);
+│                      findings and plan in ../docs/studio-speed.md
 ├── keys/              the key reader (pass 2): each key's crop from the straightened board -> its legends, state,
 │                      marks and colours; and the key finder: every key's cap top found in the whole photo, with
 │                      no layout from the library (own README)

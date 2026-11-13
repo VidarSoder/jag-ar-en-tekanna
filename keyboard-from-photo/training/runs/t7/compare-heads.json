@@ -1,0 +1,155 @@
+{
+ "one": "t7",
+ "step1": "t5",
+ "keys": "f1",
+ "margin": 0.02,
+ "heads": [
+  {
+   "where": "gold",
+   "head": "maskIoU",
+   "one": 0.938,
+   "separate": 0.9365,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "cornerErr",
+   "one": 0.032,
+   "separate": 0.0354,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "colourErr",
+   "one": 0.0981,
+   "separate": 0.0996,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "ref",
+   "one": 0.8798,
+   "separate": 0.8743,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "language",
+   "one": 0.7564,
+   "separate": 0.7436,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "standard",
+   "one": 0.9058,
+   "separate": 0.9058,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "size",
+   "one": 0.9123,
+   "separate": 0.9123,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "profile",
+   "one": 0.7113,
+   "separate": 0.6444,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "build",
+   "one": 0.7124,
+   "separate": 0.6504,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "exposure",
+   "one": 0.8734,
+   "separate": 0.8506,
+   "clearlyWorse": false
+  },
+  {
+   "where": "gold",
+   "head": "split",
+   "one": 0.9903,
+   "separate": 0.9805,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys public",
+   "head": "recall",
+   "one": 0.8359,
+   "separate": 0.8423,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys public",
+   "head": "precision",
+   "one": 0.9358,
+   "separate": 0.9428,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys public",
+   "head": "iou",
+   "one": 0.6816,
+   "separate": 0.6758,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys public",
+   "head": "perfect",
+   "one": 0.2154,
+   "separate": 0.1692,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys public",
+   "head": "centreErr",
+   "one": 0.1533,
+   "separate": 0.1494,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys private",
+   "head": "recall",
+   "one": 0.9822,
+   "separate": 0.9904,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys private",
+   "head": "precision",
+   "one": 0.9861,
+   "separate": 0.9817,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys private",
+   "head": "iou",
+   "one": 0.7257,
+   "separate": 0.7399,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys private",
+   "head": "perfect",
+   "one": 0.4808,
+   "separate": 0.5,
+   "clearlyWorse": false
+  },
+  {
+   "where": "keys private",
+   "head": "centreErr",
+   "one": 0.1175,
+   "separate": 0.1077,
+   "clearlyWorse": false
+  }
+ ]
+}

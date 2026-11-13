@@ -195,6 +195,12 @@ APPLE_POOL_FROM = 340500
 # vocab gained with them (LATE) stay out of the seed's other pools, so every seed before JIS_FROM draws as it did.
 JIS = ["qmk:fullsize_jis", "qmk:tkl_jis"]
 JIS_FROM, JIS_SHARE = 1000000, 0.15
+# The language lean (2026-11-13, from t7's gold misses: ja-JP read as en-US/en-GB/de-DE 15 times, en-US and en-GB swapped
+# 12, JIS read as ISO/ANSI 10): from LEAN_FROM, JIS_LEAN of the unnamed, non-Apple boards are JIS and an ISO board's
+# language leans to en-GB (ISO_LEAN: en-GB 3 of 11, was 2 of 10; Swedish, the app's first audience, keeps 4). Same draws
+# as before, other weights: no earlier seed moves.
+LEAN_FROM, JIS_LEAN = 1200000, 0.30
+ISO_LEAN = [3, 4, 1, 1, 2]                                    # en-GB, sv-SE, nb-NO, da-DK, de-DE
 # QMK's community layouts the vocab gained the same day (make-layouts.py COMMUNITY: tsangan, winkeyless, split Backspace,
 # arrow and F13 variants of the standard sizes, TKLs without an F-row, 96 %, Alice, a 36-key split, the Planck with a
 # 2 u space, a 5x15 grid, numpads): from COMMUNITY_FROM (after the JIS check's seeds 1000000-1000079) COMMUNITY_SHARE of
@@ -274,12 +280,12 @@ def describe(seed, variety="photo", before=False):
     if not look and not apple and seed >= COMMUNITY_FROM and crand.random() < COMMUNITY_SHARE:
         ref = crand.choice(COMMUNITY)
     jrand = random.Random(f"jis-{seed}")
-    if not look and not apple and seed >= JIS_FROM and jrand.random() < JIS_SHARE:
+    if not look and not apple and seed >= JIS_FROM and jrand.random() < (JIS_LEAN if seed >= LEAN_FROM else JIS_SHARE):
         ref = jrand.choice(JIS)
     product, catalog = ref in PRODUCTS, ref in catalog_layouts.LAYOUTS
     std = "none" if before and product else (catalog_layouts.form(ref)["standard"] if catalog else standard_of(ref))
     if std == "iso":
-        lang = rand.choices(["en-GB", "sv-SE", "nb-NO", "da-DK", "de-DE"], [1] * 5 if even else [2, 4, 1, 1, 2])[0]
+        lang = rand.choices(["en-GB", "sv-SE", "nb-NO", "da-DK", "de-DE"], [1] * 5 if even else ISO_LEAN if seed >= LEAN_FROM else [2, 4, 1, 1, 2])[0]
     elif std == "ansi":
         lang = "en-US"
     elif std == "jis":

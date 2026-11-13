@@ -40,6 +40,7 @@ keyboard-from-photo/
 │   │                      the 50-board trial (exact port, labels checked), how the continuous run on the 5070 starts
 │   ├── pass-two-renders.md  the plan (not run) for the second pass's 2048 px renders: per-key labels, straightening
 │   │                      and pass 1's corner error applied at crop time, the runs and their cost
+│   ├── studio-speed.md    how to make training on the Mac Studio faster: where a step's time goes, what was found, the plan
 │   ├── goal.md            what the gold set must hold before anything is built; the named boards
 │   ├── sweclockers-study.md  the owner's study of what Swedish keyboard owners use: the priorities
 │   ├── taxonomy.md        how keyboards are categorised (form, layout, keys, keycaps, switches, case), with sources
