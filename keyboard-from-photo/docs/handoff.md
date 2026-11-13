@@ -19,6 +19,46 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-13, 14:00 (stage A of free shapes: free key arrays in the chain; t9's memory knob and bf16 LayerNorm).**
+- **Free key arrays** ([free-shapes.md](free-shapes.md) stage A, `eval/end-to-end/free_keys.py`, `score.py --free`,
+  `check-run.sh` with `FREE=1`): the keys t7's own key head finds become the board, laid on it through step 1's
+  corners (or a frame made from the keys where those cannot hold them: corne), sized from the pitch measured on the
+  keys, their legends and rows from the layout keys they match. `auto` keeps today's layout where it explains the photo
+  or the head plainly missed keys (`free_keys.library`), else the free keys. On the 65 public references (t7+a1+k3):
+  e2e 0.765 -> 0.803, keys found 0.836 -> 0.915, precision 0.850 -> 0.948, made-up keys 733 -> 264, sizes and legends
+  as before (measured by `FREE=1 check-run.sh reader t7`: `results/t7+a1+k3+free.json`, `runs/t7/end-to-end-free.json`).
+  Biggest gains: corne 0.01 -> 0.61, apple-adjustable 0.10 -> 0.58, ducky-shine-3 0.17 -> 0.62, kinesis
+  0.22 -> 0.45, ibook-g4 0.14 -> 0.39, apple-extended-ii 0.52 -> 0.78, filco 0.71 -> 0.87. Worse by more than 0.02:
+  atreus-and-anne-pro-2 (two boards in one photo: stage B) -0.29, lisa-2-museum -0.10, powerbook-180c -0.035. The rule's
+  thresholds were picked on these same boards: the private boards (on the Air only) or new references are the
+  check it has not seen. Free alone (0.757) loses sizes and legends where the head misses keys (white MacBooks,
+  vintage boards). Next in stage A: one description from both (the layout's keys the head missed kept, the found keys
+  the layout lacks added), the page's own chain (JS), Kinesis sizes (+0.2 u: its sculpted caps).
+- **The split bug**: `check-run.sh` never copied `app/src/reading/` to the Pro, whose `describe.js` was from 2 Nov
+  (before the split fix): every split reading failed there. It is copied now; corne and ergodox build.
+- **The Pro labeller does batches of 12** (pro-labeller.md, committed on the Pro as 76950ce5; merge pro/main here):
+  every photo's sheets stay in its context, about 12 k tokens each, so a batch of 25 grew to about 310 k and often
+  compacted; 12 read about half the tokens per photo. Its weekly limit is what stops it (hit 9 Nov with 8.5 h left),
+  so fewer tokens per photo is more photos a week. progress.log lines now start with `date`'s time (the model's own
+  were hours off). 3,632 of 7,789 photos reviewed at 13:00, about 30 an hour.
+- **t9's memory: one knob** (the owner: easy to choose a faster run or one that takes less GPU and RAM):
+  `reader-studio.sh MEM=large|medium|small|tiny` ([studio-speed.md](studio-speed.md) "Memory sizes"). New in the
+  trainer: `--accum N` (each step's batches in N parts, the same learning), `--shared-rows` (on: the rows in one
+  mapped file for every data worker, `training/reader/row_store.py`; 29 % less worker memory on the 5070 with spawned
+  workers), `--ln-bf16` (the blocks' LayerNorm in bf16, 8 % faster blocks on the Studio; on the 5070 the same outputs
+  and losses). large is the default and t9 runs with `--ln-bf16`; the caps of medium, small and tiny are estimates
+  until a run of each shows its peak. No bigger size is faster: the Studio's GPU is already full (the owner asked).
+- **The t8 watcher was restarted at 13:13** (same settings, `NO_PUSH=1`): editing `reader-studio.sh` under a running
+  watcher would have made bash read the rest of the script (fetching and scoring t8) at shifted offsets. Its log:
+  the scratchpad's `kb-reader-studio-t8.log`, as before.
+
+**2026-11-13, 11:30 (the plan for free shapes).** The owner: the model must "create new shapes in a good manner ... to
+really fix all kind of keyboards". [free-shapes.md](free-shapes.md) is the plan: the reader writes the board's
+geometry (keys, bodies, outlines, curved wells) into keyboard/1 instead of choosing a layout from the list; the library
+becomes a prior. Stages: A free key arrays from the found keys in the chain (no training; first, with the split fix),
+D procedural layouts in the factory with a held-out family, B body slots in the teacher, C clusters and curvature in
+the builder and reader. Nothing of it is built yet.
+
 **2026-11-13, 09:45 (t8 starts: real-reviewed-6, synth512f, the first stages frozen; nothing heavy on the Air).**
 - **The owner (2026-11-12, 23:50): the Air keeps running out of memory; use the Pro, the Studio or the 5070.** It was
   the end-to-end check scoring the private boards on the Air (and, at 20:00, reader-studio.sh scoring gold there).
@@ -56,6 +96,14 @@ the history.
   (the end-to-end check's) and the labeller's desk `training/data/real-review` (6.9 GB). **The owner: wait until the
   labeller is done**, then move real-review to the SSD (linked back) and copy what came of it to the other computers:
   the last real-reviewed-<n> to the Studio's data/, the reviews mirrored as always.
+- **synth512g on the 5070** (started 11:34, about 6 hours; it had stood idle since synth512f ended at 00:33): 30,000
+  boards, 90,000 photos at 512 px from seed 1,200,000, with the **language lean** in describe.py (from t7's gold misses:
+  JIS 30 % of the unnamed boards, was 15 %; ISO languages en-GB 3, sv-SE 4, nb-NO 1, da-DK 1, de-DE 2; no odd-shape lean,
+  as more standard-none boards would feed t7's ansi -> none misses). Checked on the 5070 that seeds before 1,200,000
+  describe the same; on 600 seeds ja-JP 17 % (9.5), en-GB 26 % of ISO (20). First 198 photos checked on a sheet: masks
+  exact. Kept going by cron (`render-p1/keep-512g.sh` every 10 minutes, after a reboot too; log keep-512g.log, the run's
+  synth512g.log). When done: merge as synth512f (hard links into `data/synth512g`), a sheet, stream to the Studio through
+  the Air, and add it to t9's EXTRA.
 - **t8** (Studio): `FROM=t7 REAL=real-reviewed-6 EXTRA=synth512f KEY_REAL=finder-boxes-clean-2.jsonl REAL_SHARE=0.2
   KEY_SHARE=0.25 STEPS=12000 EVERY=3000 LR=0.0001 FLAGS="--amp-dtype bfloat16 --freeze-stages 2" NO_SEND=1
   reader-studio.sh t8` (`EXTRA` is new: scene sets already in the Studio's data/). Judge it against t7 on gold, end
@@ -1630,6 +1678,10 @@ https://kopp-e2j.pages.dev after it deploys. Never edit `mug-from-photo/` yourse
 GPU work on the MacBook Pro.
 
 ## Rules and gotchas met so far
+
+- Never edit a shell script that a watcher is running from (`reader-studio.sh`, `check-run.sh`): bash reads it as it
+  goes, so the rest runs from shifted offsets. Stop the watcher (only the watcher here; the run on the other Mac goes
+  on), edit, start it again with the same settings (`NO_PUSH=1 NO_SEND=1` while the run is going).
 
 - Keychron's hardware design files (`training/sources/models3d.json`, `trainingOnly`) are for
   training only: never commit, show or ship them or anything made from them. Gold photos never go

@@ -23,8 +23,9 @@
 #   nohup time-tracking/bin/timelog run --activity "keyboard-from-photo: one model t2 (Studio)" -- \
 #     keyboard-from-photo/training/reader/reader-studio.sh [name t2] > /tmp/kb-reader-studio.log 2>&1 &
 #
-# The settings come from the trials of 2026-11-05 (trials/ on the Studio, the training README); BATCH, KEY_BATCH,
-# WORKERS, FLAGS, STEPS, EVERY, LR and CAP in the environment override them. DRY=1 prints the command and stops.
+# MEM=large|medium|small|tiny (below) picks how much memory the run takes against how fast it goes; BATCH, KEY_BATCH,
+# WORKERS, ACCUM, RECOMPUTE, FLAGS, STEPS, EVERY, LR, CAP and ROOM in the environment override single settings.
+# DRY=1 prints the command and stops.
 set -u
 # commands (from this Mac; the name defaults to t2):
 #   reader-studio.sh [name]           start, or resume from the last checkpoint, and watch (as above)
@@ -55,19 +56,41 @@ DEV=Desktop/develop
 R=$DEV/jag-ar-en-tekanna                            # paths relative to the Studio's home
 T=$DEV/keyboard-training
 D=keyboard-from-photo/training/data                 # relative to the repository, where everything runs
-# The owner's budget beside Darkbloom's Sandbox jobs (2026-11-06): about 107 GB in all, a GPU cap of 85-90 GB and
-# about 8 loaders. So 4 loaders each for the scene and key batches (every loader holds all the sets' rows, about
-# 2.2 GB) and --checkpointing (activations recomputed in the backward pass): the fit test on 2026-11-06 peaked at
-# 83 GB for the whole run at 3.35 s/step (3.06 at 120 GB with 6 loaders each and no checkpointing)
-BATCH=${BATCH:-32}; KEY_BATCH=${KEY_BATCH:-16}; WORKERS=${WORKERS:-4}
-FLAGS=${FLAGS:-"--amp-dtype bfloat16 --checkpointing"}
+# MEM: how much of the Studio a run takes, one knob. Every size learns the same (each update sees BATCH + KEY_BATCH
+# photos: --accum draws them in parts and adds the gradients), only the speed and the memory differ:
+#   large   fastest. t8's settings (2026-11-13): no recompute, 4 loaders each for the scene and key batches, the GPU
+#           capped at 0.36 of its recommended 240 GB (86 GB; the batches peaked at 84): the trainer 96 GB, about
+#           117 GB in all with the loaders (before the shared rows), 2.04 s a step. Over the owner's 107 GB budget
+#           beside Darkbloom's Sandbox jobs (2026-11-06) when all three run; the memory guard holds the run then.
+#   medium  the batches in 2 parts (--accum 2): about half the activations, the cap at 0.24 (58 GB)
+#   small   in 4 parts, 3 loaders each, the cap at 0.15 (36 GB)
+#   tiny    small, plus recomputing the activations in the backward pass (--checkpointing: 1.45x slower, measured
+#           2026-11-05), 2 loaders each, the cap at 0.12 (29 GB)
+# medium, small and tiny's caps are estimates until a run of each has shown its peak (the guard's log has it): a cap
+# too low ends the run with an MPS out-of-memory error at its first key batch, never pushes the Mac into swap.
+# ACCUM, WORKERS, CAP, RECOMPUTE (1: --checkpointing) and ROOM (GB available before the guard starts a held run)
+# override a size's own.
+MEM=${MEM:-large}
+case $MEM in
+  large)  M_ACCUM=1; M_WORKERS=4; M_CAP=0.36; M_RECOMPUTE=0; M_ROOM=115 ;;
+  medium) M_ACCUM=2; M_WORKERS=4; M_CAP=0.24; M_RECOMPUTE=0; M_ROOM=85 ;;
+  small)  M_ACCUM=4; M_WORKERS=3; M_CAP=0.15; M_RECOMPUTE=0; M_ROOM=60 ;;
+  tiny)   M_ACCUM=4; M_WORKERS=2; M_CAP=0.12; M_RECOMPUTE=1; M_ROOM=50 ;;
+  *) echo "MEM is large, medium, small or tiny, not $MEM"; exit 2 ;;
+esac
+BATCH=${BATCH:-32}; KEY_BATCH=${KEY_BATCH:-16}; WORKERS=${WORKERS:-$M_WORKERS}; ACCUM=${ACCUM:-$M_ACCUM}
+RECOMPUTE=${RECOMPUTE:-$M_RECOMPUTE}; ROOM=${ROOM:-$M_ROOM}
+# the first two stages frozen (2.5 % of the weights, 22 % faster) and the blocks' LayerNorm in bf16 (8 % faster
+# blocks, the same outputs): docs/studio-speed.md. FLAGS replaces these
+FLAGS=${FLAGS:-"--amp-dtype bfloat16 --freeze-stages 2 --ln-bf16"}
+FLAGS="$FLAGS --accum $ACCUM$([ "$RECOMPUTE" = 1 ] && echo ' --checkpointing')"
 # as much training as the rented plan (35,000 steps of 64 scene photos and 32 key photos over 4 GPUs, half each),
 # at this batch: the key photos (1024 px) set the count
 STEPS=${STEPS:-$(( 35000 * 32 / KEY_BATCH ))}
 EVERY=${EVERY:-5000}                                # a score (held-out, gold, keys) and model.pt
 SAVE_EVERY=${SAVE_EVERY:-500}                       # a checkpoint between scores (about 25 minutes)
 LR=${LR:-$(python3 -c "print(round(3e-4 * ($BATCH / 16) ** 0.5, 6))")}   # --lr-scale sqrt from the batch of 16
-CAP=${CAP:-0.36}                                    # of the GPU's recommended 240 GB: 86 GB (the owner's 85-90 GB)
+CAP=${CAP:-$M_CAP}                                  # of the GPU's recommended 240 GB (MEM above)
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=60"
 HB=/tmp/kb-reader-heartbeat-studio.log
 log() { echo "$(date '+%m-%d %H:%M') $*" | tee -a $HB; $SSH $PRO "echo '$(date '+%m-%d %H:%M') $*' >> $SSD/reader-heartbeat-studio.log" 2>/dev/null; }
@@ -131,7 +154,7 @@ write_cmd() {
 }
 GUARD="studio-memory-guar[d].sh $NAME"
 guard() {   # the memory guard beside the run (one per run; it ends with the run)
-  ssh -n -o BatchMode=yes -o ConnectTimeout=20 $H "pgrep -f '$GUARD' > /dev/null || { cd ~/$R && nohup keyboard-from-photo/training/reader/studio-memory-guard.sh $NAME \
+  ssh -n -o BatchMode=yes -o ConnectTimeout=20 $H "pgrep -f '$GUARD' > /dev/null || { cd ~/$R && ROOM=$ROOM nohup keyboard-from-photo/training/reader/studio-memory-guard.sh $NAME \
     < /dev/null > /dev/null 2>&1 & }"
 }
 launch() {
@@ -146,7 +169,7 @@ state=$($SSH $H "pgrep -f 'train-reade[r].py --name $NAME ' > /dev/null && echo 
 [ "$state" = other ] && { log "ALERT: another trainer is running on the Studio; not starting $NAME"; exit 2; }
 if [ "$state" = idle ]; then
   launch
-  log "started $NAME on the Studio: batch $BATCH + key batch $KEY_BATCH, $FLAGS, lr $LR, $STEPS steps, scored every $EVERY"
+  log "started $NAME on the Studio (MEM=$MEM): batch $BATCH + key batch $KEY_BATCH, $FLAGS, cap $CAP, lr $LR, $STEPS steps, scored every $EVERY"
 else
   $SSH $H "test -f ~/$T/logs/$NAME.cmd" || write_cmd; guard   # watching a run already going: its guard too
 fi

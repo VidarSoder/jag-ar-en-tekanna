@@ -60,6 +60,11 @@ class Readers:
     def __init__(self, reader, aligner=None, keys=None, device="cpu", load_reader=True):
         self.name, self.device = reader, device
         self.reader = load_run(RUNS / reader) if load_reader else None   # None: step 1 read elsewhere (run's reading=)
+        self.key_input = None                                    # the key head's input size, when the run has one (free keys)
+        if self.reader is not None:
+            import json
+            args = json.loads((RUNS / reader / "metrics.json").read_text())["args"]
+            self.key_input = args.get("key_input", 1024) if args.get("keys") else None
         self.aligner = self.keys = None
         if aligner:
             self.aligner = AlignNet(pretrained=False)
@@ -161,14 +166,21 @@ def silhouette(built, cam, long_side=1024):
     return tri_id >= 0
 
 
-def board_view(photo, corners_px, size_mm):
-    """The board straightened through the corners for the aligner, as train-aligner.board_view does: the
-    canvas, the case top's rect in it, px per mm, the homography (photo px -> board px)."""
+def board_frame(corners_px, size_mm):
+    """The straightened board's frame (board_view's, without the picture): its size, the case top's rect in it, px
+    per mm, the homography (photo px -> board px)."""
     size, rect = straighten.target(size_mm, LONG_SIDE)
     shrink = min(1.0, PAD[1] / size[1])
     if shrink < 1:
         size, rect = straighten.target(size_mm, LONG_SIDE * shrink)
     hu = straighten.homography(np.asarray(corners_px, float), rect)
+    return size, rect, (rect[1][0] - rect[0][0]) / size_mm[0], hu
+
+
+def board_view(photo, corners_px, size_mm):
+    """The board straightened through the corners for the aligner, as train-aligner.board_view does: the
+    canvas, the case top's rect in it, px per mm, the homography (photo px -> board px)."""
+    size, rect, _, hu = board_frame(corners_px, size_mm)
     back = np.linalg.inv(hu)
     flat = photo.transform(size, Image.PERSPECTIVE, tuple((back / back[2, 2]).ravel()[:8]), Image.BILINEAR, fillcolor=(128, 128, 128))
     canvas = Image.new("RGB", PAD, (128, 128, 128))
@@ -202,7 +214,7 @@ def hexof(c):
     return "#" + "".join(f"{round(float(v) * 255):02x}" for v in c)
 
 
-def run(photo, readers, builder, pass2=True, outline=True, reading=None):
+def run(photo, readers, builder, pass2=True, outline=True, reading=None, free=False):
     """The chain on a photo (PIL RGB). Returns a dict: reading (names, sureness, colours, corners in photo
     px), description (keyboard/1, patched by pass 2 where it read a key with confidence), case (W, D,
     front and back heights, mm), camera (and the focal found from the corners, or None), keys (per key of
@@ -212,7 +224,9 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None):
     1024 px across) and, with pass 2, the marks' agreement with the layout. outline=False skips the mesh,
     the cap tops through the camera and the silhouette (what a photo without a reference does not need).
     reading: step 1 read elsewhere (training/real/read-step1.py; picked, sure, colours, corners as shares of
-    the photo), in place of readers' own reader."""
+    the photo), in place of readers' own reader. free: also the free key array (free_keys.py, docs/free-shapes.md
+    stage A) from the step-1 run's key head, as out["free"] (its description, keys, case, camera and silhouette,
+    or why it could not be made), when the run has one and outline is on."""
     w, h = photo.size
     if reading is None:
         picked, sure, colours, corners = read_photo.read(readers.reader, photo)
@@ -227,6 +241,22 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None):
     cam, found = camera_from_corners(corners_px, case, photo.size)
     tops = cap_tops(built) if outline else {}
     caps = {k["index"]: k["cap"] for k in built.parts["keys"]}
+    keys = key_entries(full, caps, tops, cam)
+    out = {"reading": {"picked": picked, "sure": sure, "colours": colours, "cornersPx": corners_px.round(2).tolist()},
+           "case": case, "camera": cam, "focalFound": found, "keys": keys, "silhouette": silhouette(built, cam) if outline else None}
+    if pass2 and readers.aligner is not None:
+        out.update(second_pass(photo, readers, corners_px, case, keys))
+        if readers.keys is not None:
+            out["description"] = patched(full, keys, readers.label)
+    out.setdefault("description", full)
+    if free and outline and readers.key_input:
+        out["free"] = free_pass(photo, readers, builder, out["description"], keys, case, cam, tops, corners_px)
+    return out
+
+
+def key_entries(full, caps, tops, cam):
+    """Per key of an expanded description: its u box and centre, legends, cap colour, and its cap top's quad and
+    centre on the photo where the camera draws it."""
     keys = []
     for i, k in enumerate(full["keys"]):
         legend = k.get("legend") or {}
@@ -240,13 +270,91 @@ def run(photo, readers, builder, pass2=True, outline=True, reading=None):
             if (depth > 0).all() and np.isfinite(quad).all():       # corners that make no camera put keys behind it: no place
                 entry.update(quad=quad.round(2).tolist(), centre=centre[0].round(2).tolist())
         keys.append(entry)
-    out = {"reading": {"picked": picked, "sure": sure, "colours": colours, "cornersPx": corners_px.round(2).tolist()},
-           "case": case, "camera": cam, "focalFound": found, "keys": keys, "silhouette": silhouette(built, cam) if outline else None}
-    if pass2 and readers.aligner is not None:
-        out.update(second_pass(photo, readers, corners_px, case, keys))
-        if readers.keys is not None:
-            out["description"] = patched(full, keys, readers.label)
-    out.setdefault("description", full)
+    return keys
+
+
+def free_pass(photo, readers, builder, description, keys, case, cam, tops, corners_px):
+    """The free key array (free_keys.py) on the photo: found by the step-1 run's key head, written as keyboard/1,
+    built, and drawn back through a camera from the same corners on the free board's own case. Returns its
+    description, how it was made, its keys (as run()'s), case, camera and silhouette; or {"failed": why}."""
+    import free_keys
+    found = free_keys.find(readers, photo)
+    if not found:
+        return {"failed": "the key head found no keys"}
+    plane = free_keys.cap_plane(tops)
+    frame = "step 1"
+    if not free_keys.convex(corners_px) or free_keys.lay(found, cam, plane) < free_keys.FRAME_SHARE:
+        # step 1's corners cannot hold the keys (a twisted quad, a split board): a frame from the keys themselves,
+        # the cap tops as high above the case top as step 1's built ones
+        p = np.concatenate(list(tops.values()))
+        fh, bh = case[2], case[3]
+        lift = float(np.median(p[:, 2] - (fh + (bh - fh) * p[:, 1] / case[1])))
+        corners_px, (W, D) = free_keys.corners_from_keys(found)
+        case = (W, D, fh, bh)
+        cam, _ = camera_from_corners(corners_px, case, photo.size)
+        plane = (0.0, (bh - fh) / D, fh + lift)
+        keys = [{k: v for k, v in key.items() if k not in ("centre", "quad", "fitCentre", "fitQuad", "onMark")} for key in keys]
+        free_keys.lay(found, cam, plane)
+        frame = "keys"
+    read_legend = (lambda quads: read_quads(photo, readers, corners_px, case, quads)) if readers.keys is not None else None
+    made = free_keys.free_description(description, keys, readers, found, case, cam, plane, photo, read_legend,
+                                      refit=lambda centres, placed: refit(centres, placed, corners_px, case))
+    if made is None:
+        return {"failed": "no keys on the board"}
+    kb, how = made
+    how["frame"] = frame
+    errors = sorted(e.message for e in read_photo.SCHEMA.iter_errors(kb))
+    if errors:
+        print("free keys: not keyboard/1:", errors[:3], flush=True)
+        return {"failed": "the free description is not keyboard/1", "how": how}
+    full, _ = builder.expand(kb)
+    built = builder.build(full, keep=SEEN_PARTS, parts=True, mesh=True)
+    c = built.parts["case"]
+    case2 = (c["widthMm"], c["depthMm"], built.ref["case"]["frontHeightMm"], built.ref["case"]["backHeightMm"])
+    sx, sy = how["shiftMm"]                                  # step 1's camera, the free board moved back by the case's growth
+    cam2 = Camera(cam.f, cam.rotvec, cam.t - cam.R @ np.array([sx, sy, 0.0]), cam.k1, photo.size)
+    caps = {k["index"]: k["cap"] for k in built.parts["keys"]}
+    return {"description": full, "how": how, "keys": key_entries(full, caps, cap_tops(built), cam2), "case": case2,
+            "camera": cam2, "silhouette": silhouette(built, cam2)}
+
+
+def refit(centres, placed, corners_px, case):
+    """The layout's keys (run()'s entries) laid on the found keys' centres (photo px) as pass 2 lays them on the
+    aligner's marks (aligner.fit, snap, on the board straightened through step 1's corners): per key its centre and
+    cap-top quad in photo px, or None when the fit fails."""
+    if len(centres) < 4 or not placed:
+        return None
+    _, rect, px_per_mm, hu = board_frame(corners_px, case[:2])
+    marks = straighten.apply(hu, np.asarray(centres, float))
+    u = [k["centreU"] for k in placed]
+    g, _ = fit(marks, u, px_per_mm)
+    if g is None:
+        return None
+    offsets = snap(g, u, marks, px_per_mm)
+    at = _apply(g, u) + offsets
+    boxes = cap_boxes(g, [k["u"] for k in placed], offsets)
+    back = np.linalg.inv(hu)
+    return [(straighten.apply(back, [c])[0], straighten.apply(back, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]))
+            for c, (x0, y0, x1, y1) in zip(at, boxes)]
+
+
+def read_quads(photo, readers, corners_px, case, quads):
+    """The key reader on cap tops given as photo quads: per quad (main, shift), each only where it is sure (SURE)
+    and in its vocabulary (as patched() writes legends in), or None when it is sure of neither."""
+    _, _, _, hu = board_frame(corners_px, case[:2])
+    boxes = []
+    for q in quads:
+        b = straighten.apply(hu, np.asarray(q, float))
+        boxes.append((float(b[:, 0].min()), float(b[:, 1].min()), float(b[:, 0].max()), float(b[:, 1].max())))
+    crops = cut(photo, np.linalg.inv(hu), list(enumerate(boxes)))
+    xs = torch.from_numpy(np.stack([np.asarray(c, np.float32) for _, c in crops]) / 255).permute(0, 3, 1, 2).to(readers.device)
+    with torch.no_grad():
+        got = readers.keys(xs)
+    out = []
+    for n in range(len(quads)):
+        words = legend_words(got, n)
+        sure = {w: v for w, (v, p) in words.items() if p >= SURE and v and v not in ("?", "<custom>")}
+        out.append((sure.get("main", ""), sure.get("shift", "")) if sure else None)
     return out
 
 

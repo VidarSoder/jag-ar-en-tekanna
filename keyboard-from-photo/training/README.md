@@ -121,6 +121,10 @@ repository pushed from the Air, and `~/Desktop/develop/keyboard-training`: uv, P
 pushes the code, lets the Pro send what is missing, starts the run under caffeinate, watches it every 10 minutes
 (a heartbeat and a copy on the SSD), resumes a run that ended with an error from its checkpoint (3 times at most),
 and at the end fetches and scores it. As much training as the rented plan: 70,000 steps of 32 + 16 photos.
+`MEM=large|medium|small|tiny` picks how much of the Studio a run takes against how fast it goes, the learning the same
+(each update sees 32 + 16 photos; `train-reader.py --accum N` draws them in N parts and adds the gradients): large is
+t8's fastest setting (about 117 GB, 2.04 s a step), medium halves the activations, small quarters them, tiny also
+recomputes them (1.45x slower). The sizes and their estimated caps are in the script's header.
 When the Air will be off, `reader/studio-copy-on-pro.sh NAME` on the Pro keeps the copy on the SSD current in its place.
 On the Studio `reader/studio-memory-guard.sh` runs beside the run (the runner starts it), so the run keeps going
 while the Air sleeps: Darkbloom's sandbox VMs squeezed t2 into compressed memory on the night of 2026-11-05 (3.06 to
@@ -336,10 +340,14 @@ training/
 │   │                  with keys=True the key finder's head too (KeyHead: every key's cap top, colours, sticker)
 │   ├── compare-heads.py  the one model against the separate ones, head by head (gold, reference boards' keys)
 │   ├── train-reader.py  training on the synthetic photos, scored on held-out boards and the gold masks
-│   │                  (--teacher <run>: also learn to match a bigger run's answers, distillation;
+│   │                  (--accum N: each step's batches in N parts, the same learning in less memory;
+│   │                  --ln-bf16: the ConvNeXt blocks' LayerNorm in bf16, 8 % faster blocks on the Studio;
+│   │                  --shared-rows (on): the rows in one mapped file for every data worker, row_store.py;
+│   │                  --teacher <run>: also learn to match a bigger run's answers, distillation;
 │   │                  --share <extra folder>=<fraction>: draw that set a fixed share, so the real photos
 │   │                  aren't drowned out when big render sets join; under torchrun, one process per GPU
 │   │                  with DistributedDataParallel: see "Training on several GPUs" below)
+│   ├── row_store.py   rows every data worker reads from one mapped file, not a copy each (spawned workers)
 │   ├── fit-probe.py   which backbone and batch fit a GPU for training (the ConvNeXt teachers: never shipped)
 │   ├── soup.py        several runs from one start averaged into a new run (a weight soup), scored like any run
 │   ├── train-on-gpu.sh  train-reader.py on the RTX 5070; the run comes back and is checked end to end on the

@@ -14,7 +14,11 @@ Per board, three placings of the chain's keys are scored:
 - camera: where step 1 alone puts them (the built cap tops through the camera from its four corners);
 - fit: where pass 2 puts them (the aligner's marks and the layout fitted to them), with --aligner;
 - aligned: the camera or fit placing moved by the homography that lays it best on the real keys, whichever
-  finds the most (what the layout gets right whatever placed it; a diagnosis, not the chain's output).
+  finds the most (what the layout gets right whatever placed it; a diagnosis, not the chain's output);
+- free, with --free: the free key array (free_keys.py, docs/free-shapes.md stage A): the keys the step-1 run's key
+  head finds, built as their own board and drawn back through the camera on its case; where it cannot be made, the
+  fit placing (as the page would fall back);
+- auto, with --free: the layout's (fit) where it explains the found keys (free_keys.LIBRARY_SHARE), else free.
 The headline per placing, "e2e", is the mean of four shares, each 0-1: keys (F1 of found and made up),
 sizes right and legends right (both per real key, a missed key counting as wrong), and the built model's
 outline (IoU with the gold mask). Made-up keys and invented legends are reported beside it.
@@ -116,7 +120,7 @@ def e2e(m, outline):
     return round(float(np.mean(parts)), 4)
 
 
-def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None):
+def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None, free=False):
     id_ = folder.name
     entry, private = gold_entry(id_)
     if (which == "public" and private) or (which == "private" and not private):
@@ -130,14 +134,14 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
     hidden = hidden_of(entry, photo.size)
     ref = reference_keys(folder, builder)
     try:
-        got = chain.run(photo, readers, builder, pass2, reading=None if readings is None else readings[id_])
+        got = chain.run(photo, readers, builder, pass2, reading=None if readings is None else readings[id_], free=free)
     except Exception as err:                                  # noqa: BLE001 - the page would show its standard keyboard: nothing of this board
         m, _ = matching.compare(ref, [], [])
         m["e2e"] = 0.0
         why = f"{type(err).__name__}: {err}"[:300]
         print(f"{id_}: the chain failed: {why}", flush=True)
         return {"id": id_, "private": private, "failed": why, "modelIoU": 0.0, "quadIoU": 0.0,
-                "placings": {how: m for how in (("camera", "fit", "aligned") if pass2 else ("camera", "aligned"))}}
+                "placings": {how: m for how in (("camera", "fit", "aligned") if pass2 else ("camera", "aligned")) + (("free", "auto") if free else ())}}
     keys = got["keys"]
     centres = {"camera": [k.get("centre") for k in keys]}
     if "secondPass" in got:
@@ -158,18 +162,30 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
         row["secondPass"] = got["secondPass"]
         reads = [k for k in keys if k.get("read")]
         row["keysRead"] = len(reads)
+    placed = {how: (keys, cs, outline["modelIoU"]) for how, cs in centres.items()}
+    if free:
+        fr = got.get("free") or {"failed": "no key head"}
+        base = "fit" if "fit" in placed else "camera"
+        if "keys" in fr:
+            placed["free"] = (fr["keys"], [k.get("centre") for k in fr["keys"]], mask_iou(fr["silhouette"], gold_mask, hidden))
+            row["free"] = fr["how"]
+        else:
+            placed["free"] = placed[base]
+            row["free"] = {"failed": fr["failed"], **({"how": fr["how"]} if "how" in fr else {})}
+        placed["auto"] = placed[base] if row["free"].get("library", True) else placed["free"]
     drawn = None
-    for how, cs in centres.items():
-        chain_keys = [{"w": k["u"][2], "h": k["u"][3], "main": k["main"], "shift": k["shift"], "cap": k["cap"], "centre": c} for k, c in zip(keys, cs)]
+    for how, (ks, cs, iou) in placed.items():
+        chain_keys = [{"w": k["u"][2], "h": k["u"][3], "main": k["main"], "shift": k["shift"], "cap": k["cap"], "centre": c} for k, c in zip(ks, cs)]
         pairs = matching.match(ref_c, ref_ax, cs)
         m, made_up = matching.compare(ref, chain_keys, pairs)
-        m["e2e"] = e2e(m, outline["modelIoU"])
+        m["e2e"] = e2e(m, iou)
+        m["modelIoU"] = iou
         if readers.keys is not None and how == "fit":           # the layout's own legends, before pass 2 patched them
             plain, _ = matching.compare(ref, [{**c, "main": k["layoutMain"], "shift": k["layoutShift"]} for c, k in zip(chain_keys, keys)], pairs)
             m["layoutLegends"] = {f: plain[f] for f in ("legendRight", "legendsInvented", "legendsPrinted", "inventedShare")}
         row["placings"][how] = m
-        if how == ("fit" if "fit" in centres else "camera"):
-            drawn = (how, pairs, made_up)
+        if how == ("free" if "free" in placed else "fit" if "fit" in centres else "camera"):
+            drawn = (how, pairs, made_up, ks)
     if "secondPass" in got and readers.keys is not None:   # the key reader's colours, as read (not built)
         pairs = matching.match(ref_c, ref_ax, centres["fit"])
         errs = [float(np.abs(matching.rgb(keys[c]["read"]["cap"]) - matching.rgb(ref[r]["cap"])).mean()) for r, c in pairs if keys[c].get("read")]
@@ -182,7 +198,9 @@ def board(folder, readers, builder, sheet_dir, pass2, which="all", readings=None
 def draw_sheet(path, photo, size, ref, keys, got, drawn, row, width=1400):
     """The photo (none for a private board) with the real keys (green found, orange missed), the made-up
     keys (magenta), wrong legends (the chain's in red) and the built model's outline (cyan)."""
-    how, pairs, made_up = drawn
+    how, pairs, made_up, keys = drawn
+    if how == "free" and "keys" in (got.get("free") or {}):
+        got = {**got, "silhouette": got["free"]["silhouette"]}
     s = width / size[0]
     canvas = (photo.copy() if photo else Image.new("RGB", size, (60, 60, 64))).resize((width, round(size[1] * s)))
     over = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
@@ -192,7 +210,7 @@ def draw_sheet(path, photo, size, ref, keys, got, drawn, row, width=1400):
     over.paste((40, 220, 255, 255), mask=Image.fromarray((edge * 255).astype(np.uint8)))
     got_ref = {r: c for r, c in pairs}
     pt = lambda q: [tuple(np.asarray(p) * s) for p in q]   # noqa: E731
-    key = "fitQuad" if how == "fit" else "quad"
+    key = "fitQuad" if how == "fit" else "quad"            # free: its own built keys through its camera
     for i in made_up:
         if keys[i].get(key):
             d.polygon(pt(keys[i][key]), outline=(255, 40, 255, 255), fill=(255, 40, 255, 60), width=2)
@@ -227,7 +245,7 @@ def totals(rows):
         return {}
     out = {"boards": len(rows), "failed": sum(bool(r.get("failed")) for r in rows), "modelIoU": round(float(np.mean([r["modelIoU"] for r in rows])), 4),
            "quadIoU": round(float(np.mean([r["quadIoU"] for r in rows])), 4)}
-    for how in ("camera", "fit", "aligned"):
+    for how in ("camera", "fit", "aligned", "free", "auto"):
         ms = [r["placings"][how] for r in rows if how in r["placings"]]
         if not ms:
             continue
@@ -239,7 +257,7 @@ def totals(rows):
                 legends[k][0] += r
                 legends[k][1] += n
         layout = [m["layoutLegends"] for m in ms if "layoutLegends" in m]
-        out[how] = {"boards": len(ms), **{k: mean(k) for k in ("e2e", "recall", "precision", "f1", "sizeRight", "sizeRightOfRef", "legendRight", "inventedShare", "capColourErr")},
+        out[how] = {"boards": len(ms), **{k: mean(k) for k in ("e2e", "recall", "precision", "f1", "sizeRight", "sizeRightOfRef", "legendRight", "inventedShare", "capColourErr", "modelIoU")},
                     **({"layoutLegendRight": round(float(np.mean([v["legendRight"] for v in layout if v["legendRight"] is not None])), 4),
                         "layoutLegendsInvented": sum(v["legendsInvented"] for v in layout)} if layout else {}),
                     "madeUpKeys": sum(m["madeUp"] for m in ms), "refKeys": sum(m["refKeys"] for m in ms), "chainKeys": sum(m["chainKeys"] for m in ms),
@@ -262,6 +280,7 @@ def main():
     ap.add_argument("--keys", help="pass 2's key reader run, e.g. k3")
     ap.add_argument("--boards", nargs="*", help="only these reference ids")
     ap.add_argument("--no-sheets", action="store_true")
+    ap.add_argument("--free", action="store_true", help="also the free key array from the step-1 run's key head (placings free, auto)")
     ap.add_argument("--set", choices=("all", "public", "private"), default="all", help="which boards (the private ones only where their photos are)")
     ap.add_argument("--out", help="the summary file (default results/<label>.json)")
     ap.add_argument("--step1", help="step 1 read elsewhere (training/real/read-step1.py's file, by photo id): --reader names which "
@@ -288,19 +307,21 @@ def main():
         elif decode == "mask":
             readings = {k: {**v, "corners": fields.best_corners(v)} for k, v in readings.items()}
     readers = chain.Readers(a.reader, a.aligner, a.keys, load_reader=readings is None)
+    if a.free:
+        readers.label += "+free"
     sheet_dir = None if a.no_sheets else HERE / "sheets" / readers.label
     rows, started = [], time.time()
     with Builder() as builder:
         for folder in sorted((REFS / "boards").iterdir()):
             if a.boards and folder.name not in a.boards:
                 continue
-            row = board(folder, readers, builder, sheet_dir, bool(a.aligner), a.set, readings)
+            row = board(folder, readers, builder, sheet_dir, bool(a.aligner), a.set, readings, a.free)
             if row is None:
                 continue
             rows.append(row)
             if row.get("failed"):
                 continue
-            how = "fit" if "fit" in row["placings"] else "camera"
+            how = "free" if "free" in row["placings"] else "fit" if "fit" in row["placings"] else "camera"
             m = row["placings"][how]
             print(f"{row['id']:42} {how:6} e2e {m['e2e']:.3f} found {m['matched']:3}/{m['refKeys']:3} madeUp {m['madeUp']:3} "
                   f"size {m['sizeRight']:.2f} legends {m['legendRight'] if m['legendRight'] is not None else '-'} outline {row['modelIoU']:.3f}", flush=True)
@@ -314,7 +335,7 @@ def write(out, label, rows, seconds):
                                "summary": summary, "boards": rows}, indent=1, ensure_ascii=False) + "\n")
     for group, s in summary.items():
         if s:
-            print(group, json.dumps({how: {k: s[how][k] for k in ("e2e", "recall", "precision", "sizeRight", "legendRight", "madeUpKeys", "legendsInvented")} for how in ("camera", "fit", "aligned") if how in s},
+            print(group, json.dumps({how: {k: s[how][k] for k in ("e2e", "recall", "precision", "sizeRight", "legendRight", "madeUpKeys", "legendsInvented")} for how in ("camera", "fit", "aligned", "free", "auto") if how in s},
                                     ensure_ascii=False), "outline", s["modelIoU"])
 
 if __name__ == "__main__":

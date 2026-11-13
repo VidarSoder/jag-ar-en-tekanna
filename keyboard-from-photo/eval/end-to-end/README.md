@@ -26,7 +26,9 @@ check one step at a time; this checks the whole chain, as the page runs it, agai
 
 Per board and per placing (`camera`: step 1 alone; `fit`: where pass 2 puts the keys; `aligned`: the camera
 placing moved by the homography that lays it best on the real keys, what the layout gets right whatever the
-corners did, a diagnosis only), `matching.compare` reports:
+corners did, a diagnosis only; with `--free`, `free`: the free key array, the keys the step-1 run's key head finds
+built as their own board (`free_keys.py`, [docs/free-shapes.md](../../docs/free-shapes.md) stage A), and `auto`:
+the layout's fit where it explains the found keys, else free), `matching.compare` reports:
 
 | number | what |
 |---|---|
@@ -46,7 +48,8 @@ failed: every number 0, as the page would show its standard keyboard instead.
 ## Running it
 
 After training, `check-run.sh reader|aligner|keys <run>` does all of the below for that run (the companions r3,
-a1, k3 unless READER, ALIGNER, KEYS say otherwise); `training/reader/train-on-gpu.sh` and
+a1, k3 unless READER, ALIGNER, KEYS say otherwise; `FREE=1` adds the free key array, label `+free`, written to
+`training/runs/<run>/end-to-end-free.json`); `training/reader/train-on-gpu.sh` and
 `training/keys/train-on-gpu.sh` call it themselves when a run ends well. To check many photos without references
 (a new batch of real photos, a user's pictures):
 
@@ -67,6 +70,7 @@ and nothing of theirs is committed. Run it through `time-tracking/bin/timelog ru
 | file | what |
 |---|---|
 | `chain.py` | the chain on one photo: reading, description, build, the camera from the corners, cap tops and outline on the photo, pass 2 (marks, fit, key reader, the patched description), and `agreement` |
+| `free_keys.py` | the free key array: the key head's cap tops laid on the board (through step 1's corners, or a frame made from the keys where those cannot hold them), sized from the pitch measured on the keys, matched to the layout's keys for their legends and rows, written as keyboard/1 (`keysMode: complete`) |
 | `matching.py` | keys matched one to one in key units; the numbers above |
 | `score.py` | the check on every reference board: `results/<label>.json` and `sheets/<label>/<id>.jpg` |
 | `check-photos.py` | the chain on any photos nobody labelled (a folder of them): per photo the agreement of the aligner's marks with the layout's keys, a verdict (agrees, review, failed) and a sheet (keys a mark confirmed green, keys none did magenta, marks no key took orange) |

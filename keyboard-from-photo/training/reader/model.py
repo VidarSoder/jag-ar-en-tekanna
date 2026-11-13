@@ -201,6 +201,39 @@ def fit_vocab(net, state):
     return state, sorted(grown)
 
 
+class LayerNormBf16(nn.LayerNorm):
+    """A LayerNorm that runs in bfloat16 under autocast, which otherwise runs layer_norm in float32: the input and the
+    weights are cast to bf16 and autocast is off inside. Its output is bf16, as the Linear after it takes anyway.
+    Outside autocast it is nn.LayerNorm. The same weights (weight, bias) as nn.LayerNorm, so runs load either way."""
+
+    def forward(self, x):
+        if not torch.is_autocast_enabled(x.device.type):    # outside autocast (scoring in float32): a plain LayerNorm
+            return super().forward(x)
+        with torch.autocast(device_type=x.device.type, enabled=False):
+            return F.layer_norm(x.to(torch.bfloat16), self.normalized_shape, self.weight.to(torch.bfloat16),
+                                self.bias.to(torch.bfloat16), self.eps)
+
+
+def bf16_layernorms(net):
+    """Each timm ConvNeXt block's LayerNorm (over the channels, after its permute) swapped for LayerNormBf16, weights
+    kept: the blocks 8 % faster on the Mac Studio in bf16 autocast, the outputs the same (docs/studio-speed.md,
+    training/speed/block-bench.py --ln-error). The stem's and downsamples' LayerNorm2d stay as they are. Call before
+    freezing or making the optimizer (the swap makes new parameters). Returns how many were swapped."""
+    from timm.layers import LayerNorm2d
+    from timm.models.convnext import ConvNeXtBlock
+    swapped = 0
+    for m in net.modules():
+        if isinstance(m, ConvNeXtBlock) and not m.use_conv_mlp and isinstance(m.norm, nn.LayerNorm) and not isinstance(m.norm, LayerNorm2d):
+            old = m.norm
+            new = LayerNormBf16(old.normalized_shape, eps=old.eps, elementwise_affine=True).to(old.weight.device, old.weight.dtype)
+            new.load_state_dict(old.state_dict())
+            new.weight.requires_grad_(old.weight.requires_grad)
+            new.bias.requires_grad_(old.bias.requires_grad)
+            m.norm = new
+            swapped += 1
+    return swapped
+
+
 def load_run(run, map_location="cpu"):
     """A trained run's reader (runs/<name>/), with the backbone it was trained with, on today's vocab."""
     run = Path(run)

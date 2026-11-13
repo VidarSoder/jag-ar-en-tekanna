@@ -41,6 +41,8 @@ keyboard-from-photo/
 │   ├── pass-two-renders.md  the plan (not run) for the second pass's 2048 px renders: per-key labels, straightening
 │   │                      and pass 1's corner error applied at crop time, the runs and their cost
 │   ├── studio-speed.md    how to make training on the Mac Studio faster: where a step's time goes, what was found, the plan
+│   ├── free-shapes.md     the plan for reading any keyboard's geometry (free key arrays, bodies, curved wells) instead of
+│   │                      choosing a layout from the list
 │   ├── goal.md            what the gold set must hold before anything is built; the named boards
 │   ├── sweclockers-study.md  the owner's study of what Swedish keyboard owners use: the priorities
 │   ├── taxonomy.md        how keyboards are categorised (form, layout, keys, keycaps, switches, case), with sources
@@ -83,6 +85,8 @@ keyboard-from-photo/
 │   ├── test_descriptions_build.py   descriptions alone (with the photo) rebuild the models byte for byte; sparse ones,
 │   │                      key states, special caps and colour roles build right (through building/builder.py)
 │   ├── test_personalise.py   the personalise step: nothing before its first seed, valid boards, honest key labels
+│   ├── test_free_keys.py   the free key array's geometry (eval/end-to-end/free_keys.py): cap tops on the board and back,
+│   │                      sizes snapped, rows, the pitch measured on turned or staggered keys, a frame made from the keys
 │   ├── test_reader_shares.py   train-reader.py --share: a shared set gets its fraction, the rest split by size
 │   ├── test_reader_ddp.py   train-reader.py on several GPUs: the distributed weighted sampler deals one draw out
 │   │                      between the ranks and keeps the weights' shares; every head gets a gradient every step

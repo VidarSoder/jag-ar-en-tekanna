@@ -117,8 +117,12 @@ No trainer running, Darkbloom as always; three rounds, batch 32 at 512 px, the f
    - b. A Metal kernel (`torch.mps.compile_shader`, an autograd Function) that normalizes over the channels of the
      NCHW tensor in place of permute + LayerNorm, forward and backward, its statistics in fp32.
    - Either is timed with block-bench first, then 150 training steps.
-   - 2a measured with the GPU quiet: 8 % on the blocks, the same outputs (above). Next: a trainer switch for it,
-     150 training steps timed.
+   - 2a measured with the GPU quiet: 8 % on the blocks, the same outputs (above).
+   - 2a in the trainer (2026-11-13): `train-reader.py --ln-bf16` swaps each ConvNeXt block's LayerNorm for one in
+     bf16 (`model.bf16_layernorms`; the stem's and downsamples' LayerNorm2d stay), the weights' names unchanged, plain
+     LayerNorm outside autocast (scoring). On the 5070 (ConvNeXt-Small with the key head, 256 px): output and gradients
+     off fp32 by 0.40 % and 0.74 %, as autocast's own; 60 training steps the same losses. On in reader-studio.sh from t9;
+     t9's step time against t8's 2.04 s is the measure.
 3. **The same benchmark with the GPU quiet**: done 2026-11-12. Compiled MLX is 1.53x today's trainer on whole blocks
    and 1.42x torch with the bf16 LayerNorm, so no port for now: steps 1-2 first, then a whole training step timed in
    both before any port is weighed again.
@@ -132,3 +136,29 @@ No trainer running, Darkbloom as always; three rounds, batch 32 at 512 px, the f
    gold like any change of recipe.
 
 Darkbloom's share of the GPU stays as it is: it is the owner's, and the plan works around it.
+
+## Memory sizes: one knob (2026-11-13)
+
+The owner: make it easy to choose a bigger, faster run or a slower one that takes less GPU and RAM. Three changes:
+
+- **`train-reader.py --accum N`**: each step's 32 + 16 photos drawn in N parts, their gradients added before the
+  update. ConvNeXt has no batch statistics, so the parts add up to the whole: the same learning, the same learning
+  rate and steps, in about 1/N of the activations (they are most of the GPU's 84 GB). Tried on the 5070 (MobileNetV3
+  at 384 px, 60 steps): the same losses with N = 1, 2 and 4.
+- **`--shared-rows`** (on by default): macOS spawns every data worker, and each unpickled its own copy of every set's
+  rows (t8's 8 workers: 1.7-5 GB each). `row_store.py` writes the rows once to a mapped file the workers share. Tried
+  on the 5070 with spawned workers (6, about 135,000 rows): 2.7 GB in all against 3.8 GB (PSS), the first steps no
+  longer waiting for the copies; the Studio's sets are 5-10x bigger.
+- **`reader-studio.sh MEM=large|medium|small|tiny`** sets the parts, loaders, GPU cap, recompute and the memory
+  guard's resume threshold together:
+
+  | MEM | --accum | loaders | GPU cap | recompute | expected |
+  |---|---|---|---|---|---|
+  | large | 1 | 4 + 4 | 0.36 (86 GB) | no | t8: 2.04 s a step, about 117 GB before the shared rows |
+  | medium | 2 | 4 + 4 | 0.24 (58 GB) | no | a little slower, about 70-80 GB |
+  | small | 4 | 3 + 3 | 0.15 (36 GB) | no | slower again, about 45-55 GB |
+  | tiny | 4 | 2 + 2 | 0.12 (29 GB) | yes (1.45x) | the least memory |
+
+  The caps below large are estimates: the first run of each size shows its peak in the guard's log, and a cap too
+  low ends the run with an MPS out-of-memory error, never swap. Then the table gets the measured numbers.
+
