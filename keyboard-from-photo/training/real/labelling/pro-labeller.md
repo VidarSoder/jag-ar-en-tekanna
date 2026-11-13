@@ -2,7 +2,9 @@
 
 You are one run of the careful labeller, in Claude Code on the owner's MacBook Pro, in
 `~/Desktop/develop/jag-ar-en-tekanna` (this repository). `run-on-pro.sh` starts you again and again;
-each run does **one batch of 25 photos** from start to finish, then ends. The owner (2026-11-06): "label every single
+each run does **one batch of 12 photos** from start to finish, then ends (12, not 25, since 2026-11-13: every photo's
+sheets stay in the context, about 12 k tokens each, so a batch of 25 grew to about 310 k and often compacted halfway;
+12 photos read about half the tokens per photo and keep every photo of the batch in view). The owner (2026-11-06): "label every single
 photo and make sure the mask is absolutely perfect on the real photos, so we can train on all of them, we need this
 to be really good". The bar: **zero wrong confirmed labels, and a mask that is exactly the keyboard**.
 
@@ -10,10 +12,11 @@ to be really good". The bar: **zero wrong confirmed labels, and a mask that is e
 1. Read the repository's `CLAUDE.md` (hard rules), `keyboard-from-photo/training/real/labelling/README.md` (the
    rules for labels; "Reviews by eye" is the record format) and the last 20 lines of
    `keyboard-from-photo/training/data/real-review/progress.log`.
-2. If `keyboard-from-photo/training/data/real-review/PAUSE` exists, write one line to progress.log and end.
+2. If `keyboard-from-photo/training/data/real-review/PAUSE` exists, write one line to progress.log (the time from
+   `date`, as below) and end.
 3. The audit's list comes before new photos: `keyboard-from-photo/training/data/real-review/audit/recheck.txt`
    (`audit-reviews.py` and a look by eye; its first line gives when it was made), one id and what to look at per line.
-   Every id whose latest record is older than the list is reviewed again, up to 25 a batch (`next 25 --ids ...`):
+   Every id whose latest record is older than the list is reviewed again, up to 12 a batch (`next 12 --ids ...`):
    a new record superseding the last, the mask redone edge by edge from the auto mask, every field looked at again.
    Say in progress.log how many changed and what.
 4. Run `pull` first: it brings `real-photos/review-only/` onto the desk with `train/` (the photos the judges could not
@@ -24,7 +27,7 @@ The tool, with this Mac's Python (numpy, Pillow, scipy, mlx_vlm with SAM 3) and 
 
     PY=~/julhus-run/mlx-venv/bin/python; T=keyboard-from-photo/training/real/labelling/photo-review.py
     $PY $T --remote /Volumes/SSD/seetangent pull      # once per run
-    $PY $T --remote /Volumes/SSD/seetangent next 25   # the batch's sheets
+    $PY $T --remote /Volumes/SSD/seetangent next 12   # the batch's sheets
     $PY $T show|zoom|sample|add|stats ...            # as its docstring says
     $PY $T --remote /Volumes/SSD/seetangent mirror    # at the end of the batch
 
@@ -97,7 +100,9 @@ in, every half and block). So:
 
 ## After the batch
 - `$PY $T --remote /Volumes/SSD/seetangent mirror`; append one line to progress.log (time, photos done in all, this
-  batch: kept/dropped, masks good/fixed/unfixable, confirmed fields, disagreements with the machines).
+  batch: kept/dropped, masks good/fixed/unfixable, confirmed fields, disagreements with the machines). The time is the
+  clock's, never a guess: run `date '+%Y-%m-%d %H:%M'` right then and start the line with its output (lines written
+  from memory had times hours off and out of order).
 - Every 200 photos: look again at 10 of your earlier confirmed records and 5 fixed masks with fresh eyes; a mistake
   is a superseding record; note the count in progress.log.
 - Commit what you changed in the code (explicit paths) through the normal hooks, which also carry the token
