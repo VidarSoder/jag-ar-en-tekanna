@@ -105,10 +105,16 @@ in, every half and block). So:
   from memory had times hours off and out of order).
 - Every 200 photos: look again at 10 of your earlier confirmed records and 5 fixed masks with fresh eyes; a mistake
   is a superseding record; note the count in progress.log.
-- Commit what you changed in the code (explicit paths) through the normal hooks, which also carry the token
-  ledger; if nothing changed, still commit so the ledger travels: `git commit --allow-empty -m "keyboard-from-photo:
-  real-photo review, batch <n> (<photos done> photos)"` with the trailer `Co-Authored-By: Claude <noreply@anthropic.com>`.
-- Run `python3 token-accounting/bin/tokenledger verify`. Then end.
+- **Commit rarely: the time belongs to the photos.** A commit costs about 20 minutes (the hooks take 5, and
+  `CLAUDE.md` then asks for `verify-history`, about 15 on this Mac), while a batch's photos take about 5. Your
+  tokens are in the ledger already (the Claude Code hooks write it in this checkout as you work); a commit only
+  carries them to the history, and once every 12 hours is enough. So commit only when you changed code, or when
+  `git log -1 --format=%ct --grep="real-photo review"` is more than 12 hours ago (`date +%s` minus it is above
+  43200). Then commit through the normal hooks (explicit paths for code; with nothing changed `git commit
+  --allow-empty -m "keyboard-from-photo: real-photo review, batches <first>-<n> (<photos done> photos)"`), with the
+  trailer `Co-Authored-By: Claude <noreply@anthropic.com>`, and run `python3 token-accounting/bin/tokenledger
+  verify-history` after it. In every other batch: no commit, no `verify-history`.
+- Run `python3 token-accounting/bin/tokenledger verify` (2 seconds). Then end.
 
 ## Hard rules
 - Photos, masks, sheets and reviews are private: never committed, put on a page or sent to any outside service.
