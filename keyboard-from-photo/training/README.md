@@ -33,7 +33,9 @@ glow, night, window light, the flash, shiny caps, at times two lights; `scene2.a
 real desk (scene.js `finder: 4`: no pasted background photos, no capsule hands or balls; a mug, phone or notebook);
 from 716000 knobs, dials, rollers, scroll wheels and buttons on the case (`case_controls.py`), their tops labelled.
 From 1000000 15 % JIS boards; from 1001000 half the unnamed, non-Apple boards on one of QMK's community layouts the
-vocab gained on 2026-11-10 (describe.py `COMMUNITY`, description/layouts/make-layouts.py).
+vocab gained on 2026-11-10 (describe.py `COMMUNITY`, description/layouts/make-layouts.py). From 1300000 75 % of the
+key reader's boards spell their keys as one of the families real boards print (`spelling_styles.py`: CTRL / ctrl,
+⇧ ↵ ⇥ ⇪ alone or with the word, Apple's words, nav keys' spellings, arrows as triangles or carets, a media F-row).
 Many sets in a row, unattended (`keys-night-start.sh`, through timelog):
 
     time-tracking/bin/timelog run --activity "keyboard-from-photo: key finder night renders (Pro)" -- \
@@ -228,6 +230,8 @@ training/
 │   │                  things lying on the keys and glossy caps under a hard light
 │   ├── printed_icons.py  from seed 606000: icons where real boards print them (Windows and Menu keys, a laptop's
 │   │                  F-row, multimedia keys) and retro pictures on a few caps, from the fonts' icons (icons.json)
+│   ├── spelling_styles.py  from seed 1300000: how a key reader's board spells its keys (word case, ⇧ ↵ ⇥ ⇪ alone or
+│   │                  with the word, Apple's words, nav keys, arrows, a media F-row), weighted as gold's references
 │   ├── case_controls.py  from seed 716000: knobs, dials, rollers, scroll wheels and buttons on 55 % of boards' cases
 │   │                  (top-right, a strip above the right end, top-left, a left column); describe.py control_labels
 │   │                  writes their tops to the board file's `controls`, scene.js their visibility to the rows' `controls`

@@ -42,7 +42,9 @@ that day (COMMUNITY: tsangan, winkeyless, split Backspace, arrow and F13 variant
 36-key split, the Planck with a 2 u space, a 5x15 grid, numpads; make-layouts.py takes each from the catalogue's boards),
 evenly, from their own stream; a catalogue board on one of them is labelled with it. A named
 look whose real build the vocab knows (an HHKB or Realforce is topre, a Model M buckling-spring: vocab.REAL_BUILD)
-is labelled with it, though it is built with its stand-in mechanism.
+is labelled with it, though it is built with its stand-in mechanism. From seed 1300000 75 % of pass 2's boards spell
+their keys in one of the families real boards print (word case, ⇧ ↵ ⇥ ⇪ alone or with the word, Apple's words, the nav
+keys' spellings, arrows as triangles or carets, a media F-row: spelling_styles.py, its own stream).
 
     mug-from-photo/training/.venv/bin/python keyboard-from-photo/training/synth/describe.py --count 2000 [--start 0] [--jobs 8] [--variety keys] [--out <folder>] [--catalog-share 0.3]
 
@@ -73,6 +75,7 @@ import catalog_layouts  # noqa: E402
 from case_controls import case_controls  # noqa: E402
 from builder import Builder  # noqa: E402
 from legend_layouts import legend_layouts  # noqa: E402
+from spelling_styles import spelling_styles  # noqa: E402
 from finder_variety import FIRST_SEED as FINDER_FROM, finder_variety  # noqa: E402
 from language_stickers import language_stickers  # noqa: E402
 from layout_mix import FIRST_SEED as SCENES_FROM, ODD_NAMED_SHARE, kinds, mixed_ref, odd, odd_kinds  # noqa: E402
@@ -391,6 +394,10 @@ def describe(seed, variety="photo", before=False):
         # and, from its first seed, language stickers over the letter keys (language_stickers.py: its own stream)
         personal += language_stickers(seed, keys, {e.get("iso") or e.get("id") for e in used + personal})
         # and, from its first seed, knobs, dials, rollers and buttons on the case (case_controls.py: its own stream)
+        # and, from its first seed, how the board spells its keys (spelling_styles.py: its own stream)
+        # (a key another patch only marked, pressed or coloured still takes it; one whose legend or cap was replaced not)
+        personal += spelling_styles(seed, keys, {e.get("iso") or e.get("id") for e in used + personal
+                                                 if any(f in e for f in ("legend", "stickers", "custom", "capSwap", "artisan", "state"))})
         controls = case_controls(seed, keys, skip=product or apple or ref in SPLIT or (full.get("features") or {}).get("controls"))
         if controls:
             kb["features"] = {**(kb.get("features") or {}), "controls": controls}
