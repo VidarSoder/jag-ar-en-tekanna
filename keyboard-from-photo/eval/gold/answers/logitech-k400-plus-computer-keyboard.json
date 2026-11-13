@@ -23,7 +23,7 @@
     "language": "en-US",
     "standard": "ansi",
     "size": "other",
-    "profile": "low-profile",
+    "profile": "chiclet",
     "build": "rubber-dome-membrane",
     "exposure": "framed",
     "split": "unibody",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Logitech K400 Plus wireless touch keyboard (catalog layout: US ANSI, 85 keys with a touchpad at the right), black on an orange cloth that tints the photo warm: colours are corrected to neutral dark grey. The yellow button and the touchpad stripe are case parts, not caps (accentCap null). Caps stand on a flat plate: floating. Low-profile and rubber-dome membrane are cues for this slim board (not seen). Straight top view; rounded corners, quad uses the extended edges. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
+  "notes": "Logitech K400 Plus wireless touch keyboard (catalog layout: US ANSI, 85 keys with a touchpad at the right), black on an orange cloth that tints the photo warm: colours are corrected to neutral dark grey. The yellow button and the touchpad stripe are case parts, not caps (accentCap null). Caps stand on a flat plate: floating. Low-profile and rubber-dome membrane are cues for this slim board (not seen). Straight top view; rounded corners, quad uses the extended edges. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)). 2026-11-12: profile low-profile -> chiclet: flat, thin, square laptop-style keys (the rule above: chiclet for laptop-style keys, as the renders draw it); low-profile is kept for low sculpted caps and low mechanical caps.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude); 2026-11-12: profile checked on a zoomed sheet of every low-profile answer (Claude)"
 }

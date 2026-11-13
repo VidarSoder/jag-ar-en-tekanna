@@ -23,7 +23,7 @@
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
-    "profile": "low-profile",
+    "profile": "chiclet",
     "build": "rubber-dome-membrane",
     "exposure": "framed",
     "split": "unibody",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Lenovo 510 wireless keyboard, US ANSI, 104-ish keys with media functions on the F row (Esc/FnLock, mute and volume on F1-F4), matte black, Lenovo logo at the back right. Quad is the whole case top (the palm-rest area in front of the Ctrl row is part of it); the board is slightly tilted in the photo. Flat low caps standing on a flat deck with no rim: floating. Dark grey, lit softly so the plastic reads a little lighter than it is. Low-profile and rubber-dome membrane are cues for a slim wireless board (not seen). 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
+  "notes": "Lenovo 510 wireless keyboard, US ANSI, 104-ish keys with media functions on the F row (Esc/FnLock, mute and volume on F1-F4), matte black, Lenovo logo at the back right. Quad is the whole case top (the palm-rest area in front of the Ctrl row is part of it); the board is slightly tilted in the photo. Flat low caps standing on a flat deck with no rim: floating. Dark grey, lit softly so the plastic reads a little lighter than it is. Low-profile and rubber-dome membrane are cues for a slim wireless board (not seen). 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)). 2026-11-12: profile low-profile -> chiclet: flat, thin, square laptop-style keys (the rule above: chiclet for laptop-style keys, as the renders draw it); low-profile is kept for low sculpted caps and low mechanical caps.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude); 2026-11-12: profile checked on a zoomed sheet of every low-profile answer (Claude)"
 }

@@ -23,7 +23,7 @@
     "language": "en-GB",
     "standard": "iso",
     "size": "100",
-    "profile": "low-profile",
+    "profile": "chiclet",
     "build": "rubber-dome-membrane",
     "exposure": "framed",
     "split": "unibody",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Dell KB216 (Silitek KB216t), UK ISO (pound sign on 3, euro on 4, tall Enter), 105 keys plus media keys on the F row: qmk:fullsize_iso. Slim black full-size board with flat low caps, white legends, blue Fn-layer legends. The case is a wedge seen from the front, wider at the front than at the back; quad is the top face. Profile low-profile is the nearest name for the flat caps; rubber-dome membrane is a cue (not seen). Keys sit in a flat deck with openings: framed. The USB cable looped above is not part of the board.",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude)"
+  "notes": "Dell KB216 (Silitek KB216t), UK ISO (pound sign on 3, euro on 4, tall Enter), 105 keys plus media keys on the F row: qmk:fullsize_iso. Slim black full-size board with flat low caps, white legends, blue Fn-layer legends. The case is a wedge seen from the front, wider at the front than at the back; quad is the top face. Profile low-profile is the nearest name for the flat caps; rubber-dome membrane is a cue (not seen). Keys sit in a flat deck with openings: framed. The USB cable looped above is not part of the board. 2026-11-12: profile low-profile -> chiclet: flat, thin, square laptop-style keys (the rule above: chiclet for laptop-style keys, as the renders draw it); low-profile is kept for low sculpted caps and low mechanical caps.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-12: profile checked on a zoomed sheet of every low-profile answer (Claude)"
 }

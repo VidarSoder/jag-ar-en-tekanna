@@ -1,13 +1,23 @@
 #!/bin/bash
-# A finished run checked end to end on every reference board (score.py), from this Mac (the owner's Air): the
-# public boards on the MacBook Pro (~5 s a board, in ~/seetangent/e2e), the private ones here (their photos never
-# leave this Mac), the two halves merged into results/<label>.json and copied to training/runs/<run>/end-to-end.json.
+# A finished run checked end to end on every reference board (score.py), from this Mac (the owner's Air): every
+# board, the 52 private ones too, on the RTX 5070 (seekopp-gpu, the networks on CUDA, in ~/seetangent-gpu/e2e; since
+# 2026-11-13: the Pro's memory stays the labeller's, and the owner trusts the box with the private gold: "we can send
+# thigns to his box"), or with E2E_HOST=pro the public ones on the MacBook Pro (~/seetangent/e2e, on the CPU) and the
+# private ones here with PRIVATE=1 (the Air runs out of memory); merged into results/<label>.json and copied to
+# training/runs/<run>/end-to-end.json. Private photos and sheets are never committed (only the numbers are).
 # The run takes its place in the live chain: a reader run is read with a1 and k3, an aligner run with r3 and k3, a
-# key reader run with r3 and a1 (READER, ALIGNER, KEYS override the companions). The train-on-gpu.sh scripts call it
+# key reader run with r3 and a1 (READER, ALIGNER, KEYS override the companions). FREE=1 also scores the free key
+# array from the reader's key head (placings free and auto; label +free). The train-on-gpu.sh scripts call it
 # when a run ends (E2E=0 skips it).
 #
 #   keyboard-from-photo/eval/end-to-end/check-run.sh reader|aligner|keys <run>
-PRO=vidarsoderquist@vidars-macbook-pro
+case ${E2E_HOST:-gpu} in      # where the public boards are scored: its ssh name, folder (from its home), python, PATH
+  gpu) HOST=seekopp-gpu; BASE=seetangent-gpu/e2e; RPY='~/seemugg-gpu/venv/bin/python'; SET=all
+       RENV='PATH=$HOME/seetangent-gpu/tools/node-v22.10.0-linux-x64/bin:$PATH OMP_NUM_THREADS=4' ;;
+  pro) HOST=vidarsoderquist@vidars-macbook-pro; BASE=seetangent/e2e; RPY='~/seemugg/venv/bin/python'; SET=public
+       RENV='PATH=$HOME/.nvm/versions/node/v22.10.0/bin:$PATH PYTHONPATH=$HOME/seetangent/pylib OMP_NUM_THREADS=4' ;;
+  *) echo "E2E_HOST is gpu or pro"; exit 2 ;;
+esac
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=20"
 cd "$(dirname "$0")/../../.."
 MAIN=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)        # the main checkout, which holds the venv in a worktree too
@@ -19,29 +29,37 @@ case $kind in
   *) echo "usage: check-run.sh reader|aligner|keys <run>"; exit 2 ;;
 esac
 label=$READER+$ALIGNER+$KEYS
+FREEARG=""
+if [ "${FREE:-0}" = 1 ]; then FREEARG="--free"; label=$label+free; fi   # also the free key array (docs/free-shapes.md)
 PART=keyboard-from-photo
-REMOTE=seetangent/e2e/$PART
-# the code (no data) and the three runs' weights to the Pro
-rsync -a --exclude __pycache__ $PART/eval/end-to-end/ $PRO:$REMOTE/eval/end-to-end/ --exclude sheets --exclude results
-rsync -a --exclude __pycache__ $PART/building/ $PRO:$REMOTE/building/
-rsync -a --exclude __pycache__ $PART/training/reader/ $PRO:$REMOTE/training/reader/ --exclude readings
-rsync -a --exclude __pycache__ $PART/training/keys/ $PRO:$REMOTE/training/keys/
+REMOTE=$BASE/$PART
+# the code (no data) and the three runs' weights to the scoring machine
+rsync -a --exclude __pycache__ $PART/eval/end-to-end/ $HOST:$REMOTE/eval/end-to-end/ --exclude sheets --exclude results
+rsync -a --exclude __pycache__ $PART/building/ $HOST:$REMOTE/building/
+rsync -a $PART/app/src/building/ $HOST:$REMOTE/app/src/building/      # the builder cli.mjs calls
+rsync -a $PART/app/src/reading/ $HOST:$REMOTE/app/src/reading/        # its describe() (a copy from 2 Nov failed every split reading)
+rsync -a --exclude __pycache__ $PART/description/ $HOST:$REMOTE/description/   # its layout library, profiles, the schema
+rsync -a --exclude __pycache__ $PART/catalog/ $HOST:$REMOTE/catalog/
+rsync -a --exclude __pycache__ $PART/training/reader/ $HOST:$REMOTE/training/reader/ --exclude readings
+rsync -a --exclude __pycache__ $PART/training/keys/ $HOST:$REMOTE/training/keys/
+[ $SET = public ] || rsync -aL $PART/eval/gold/private/ $HOST:$REMOTE/eval/gold/private/ || exit 1   # the private gold too
 for r in $READER $ALIGNER $KEYS; do
-  $SSH $PRO "mkdir -p $REMOTE/training/runs/$r"
-  rsync -aL $PART/training/runs/$r/model.pt $PART/training/runs/$r/metrics.json $PRO:$REMOTE/training/runs/$r/ || exit 1
+  $SSH $HOST "mkdir -p $REMOTE/training/runs/$r"
+  rsync -aL $PART/training/runs/$r/model.pt $PART/training/runs/$r/metrics.json $HOST:$REMOTE/training/runs/$r/ || exit 1
 done
-# the public boards on the Pro, under nohup (it outlives a dropped connection)
-$SSH $PRO "cd ~/seetangent/e2e && rm -f check-$label.done && nohup sh -c 'export PATH=~/.nvm/versions/node/v22.10.0/bin:\$PATH PYTHONPATH=~/seetangent/pylib OMP_NUM_THREADS=4; \
-  nice -n 10 ~/seemugg/venv/bin/python -u $PART/eval/end-to-end/score.py --reader $READER --aligner $ALIGNER --keys $KEYS --set public \
+# the boards there, under nohup (it outlives a dropped connection)
+$SSH $HOST "cd ~/$BASE && rm -f check-$label.done && nohup sh -c 'export $RENV; \
+  nice -n 10 $RPY -u $PART/eval/end-to-end/score.py --reader $READER --aligner $ALIGNER --keys $KEYS $FREEARG --set $SET \
   --out results-public-$label.json > check-$label.log 2>&1; echo \$? > check-$label.done' > /dev/null 2>&1 &"
-# the private boards here, meanwhile
+# with E2E_HOST=pro, the private boards here, meanwhile, only with PRIVATE=1: the owner (2026-11-12) wants nothing
+# heavy on the Air
 tmp=$(mktemp -d)
-if [ -d $PART/eval/gold/private/photos ]; then
-  nice $PY $PART/eval/end-to-end/score.py --reader $READER --aligner $ALIGNER --keys $KEYS --set private --out $tmp/private.json || exit 1
+if [ $SET = public ] && [ "${PRIVATE:-0}" = 1 ] && [ -d $PART/eval/gold/private/photos ]; then
+  nice $PY $PART/eval/end-to-end/score.py --reader $READER --aligner $ALIGNER --keys $KEYS $FREEARG --set private --out $tmp/private.json || exit 1
 fi
-until $SSH $PRO "test -f ~/seetangent/e2e/check-$label.done" 2> /dev/null; do sleep 60; done
-[ "$($SSH $PRO "cat ~/seetangent/e2e/check-$label.done")" = 0 ] || { $SSH $PRO "tail -5 ~/seetangent/e2e/check-$label.log"; exit 1; }
-scp -q $PRO:seetangent/e2e/results-public-$label.json $tmp/public.json || exit 1
+until $SSH $HOST "test -f ~/$BASE/check-$label.done" 2> /dev/null; do sleep 60; done
+[ "$($SSH $HOST "cat ~/$BASE/check-$label.done")" = 0 ] || { $SSH $HOST "tail -5 ~/$BASE/check-$label.log"; exit 1; }
+scp -q $HOST:$BASE/results-public-$label.json $tmp/public.json || exit 1
 $PY $PART/eval/end-to-end/score.py --merge $tmp/public.json $(ls $tmp/private.json 2>/dev/null) || exit 1
-cp $PART/eval/end-to-end/results/$label.json $PART/training/runs/$run/end-to-end.json
+cp $PART/eval/end-to-end/results/$label.json $PART/training/runs/$run/end-to-end${FREEARG:+-free}.json
 rm -rf $tmp

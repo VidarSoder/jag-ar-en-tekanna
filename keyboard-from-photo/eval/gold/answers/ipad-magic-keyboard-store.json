@@ -23,7 +23,7 @@
     "language": null,
     "standard": "ansi",
     "size": "other",
-    "profile": "low-profile",
+    "profile": "chiclet",
     "build": "scissor-membrane",
     "exposure": "framed",
     "split": "unibody",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Magic Keyboard folio for iPad (A16, white) on a store table with the iPad standing behind it. A compact key block with a function row of small icon keys, a glass trackpad and a wide palm-rest area below: the quad covers the whole folio top face (keys, trackpad and palm rest), back edge at the hinge, as the gold mask outlines it. Language null: the caps carry Latin letters but the left shift row has a Chinese input toggle (zhong/ying), and the bracket and punctuation keys are Chinese-layout, not one of the six. Standard ansi from the wide left shift and short Return; no vocab layout fits, ref null, size other. White caps with grey legends, lit warm by the shop lights (colours corrected from the cream cast). Caps are flat low keys on a flat plate with no rim: floating; profile low-profile for the short flat caps. Scissor-membrane is the product build, not seen. The iPad, pencil and other displays are not part of the board. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
+  "notes": "Magic Keyboard folio for iPad (A16, white) on a store table with the iPad standing behind it. A compact key block with a function row of small icon keys, a glass trackpad and a wide palm-rest area below: the quad covers the whole folio top face (keys, trackpad and palm rest), back edge at the hinge, as the gold mask outlines it. Language null: the caps carry Latin letters but the left shift row has a Chinese input toggle (zhong/ying), and the bracket and punctuation keys are Chinese-layout, not one of the six. Standard ansi from the wide left shift and short Return; no vocab layout fits, ref null, size other. White caps with grey legends, lit warm by the shop lights (colours corrected from the cream cast). Caps are flat low keys on a flat plate with no rim: floating; profile low-profile for the short flat caps. Scissor-membrane is the product build, not seen. The iPad, pencil and other displays are not part of the board. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)). 2026-11-12: profile low-profile -> chiclet: flat, thin, square laptop-style keys (the rule above: chiclet for laptop-style keys, as the renders draw it); low-profile is kept for low sculpted caps and low mechanical caps.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude); 2026-11-12: profile checked on a zoomed sheet of every low-profile answer (Claude)"
 }

@@ -12,6 +12,9 @@ export function describe(picked, colours, vocab, run) {
     schema: "keyboard/1", name: "Läst från fotot",
     form: { size, arrangement: ref.includes("ortho") ? "ortholinear" : std !== "none" ? "row-stagger" : "unknown",
       split: picked.split, height: ["low-profile", "chiclet"].includes(picked.profile) ? "low-profile" : "standard" },
+    // keyboard/1 needs a split (or bodies) section on a split board; the reader names no gap, splay or tent, so it
+    // stays empty and the layout's own halves are built as drawn (without it every split board failed the schema)
+    ...(picked.split === "split" ? { split: {} } : {}),
     layout: { standard: std, ref },
     keycaps: { profile: picked.profile, legends: { language: std !== "none" ? picked.language : "en-US" },
       colourway: { alpha: { cap: colours.alphaCap, legend: colours.alphaLegend },

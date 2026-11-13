@@ -21,7 +21,7 @@ import torch
 from PIL import Image
 
 from model import load_run
-from vocab import COLOURS, VOCAB
+from vocab import COLOURS, SAME_PROFILE, VOCAB
 
 HERE = Path(__file__).resolve().parent
 PART = HERE.parents[1]
@@ -61,6 +61,8 @@ SAME_KEYS = {"catalog:ibm-model-m-101": "qmk:fullsize_ansi_wkl"}
 def same(k, read, want):
     if k == "ref":
         return SAME_KEYS.get(read, read) == SAME_KEYS.get(want, want)
+    if k == "profile":                                       # names a photo cannot tell apart (vocab.SAME_PROFILE)
+        return SAME_PROFILE.get(read, read) == SAME_PROFILE.get(want, want)
     return read == want
 
 

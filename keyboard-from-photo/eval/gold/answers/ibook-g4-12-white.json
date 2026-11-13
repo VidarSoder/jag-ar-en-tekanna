@@ -23,7 +23,7 @@
     "language": "en-US",
     "standard": "ansi",
     "size": "other",
-    "profile": "low-profile",
+    "profile": "chiclet",
     "build": "scissor-membrane",
     "exposure": "framed",
     "split": "unibody",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "iBook G4 12-inch, white, open at an angle on a cut-out white background, seen from the front right: the answer is the base's top face, back edge along the hinge from the upper-left corner to the right corner, front edge (latch side) from the left corner to the lowest corner; the lid is excluded. US ANSI shapes (long left shift, one-row return, enter key beside the arrows), compact laptop layout: ref null, size other. White low laptop keys on scissors in a recessed well: low-profile, scissor-membrane, framed. White caps on a white case, grey legends.",
-  "review": "2026-10-31: read and checked by eye on zoomed crops (Claude)"
+  "notes": "iBook G4 12-inch, white, open at an angle on a cut-out white background, seen from the front right: the answer is the base's top face, back edge along the hinge from the upper-left corner to the right corner, front edge (latch side) from the left corner to the lowest corner; the lid is excluded. US ANSI shapes (long left shift, one-row return, enter key beside the arrows), compact laptop layout: ref null, size other. White low laptop keys on scissors in a recessed well: low-profile, scissor-membrane, framed. White caps on a white case, grey legends. 2026-11-12: profile low-profile -> chiclet: flat, thin, square laptop-style keys (the rule above: chiclet for laptop-style keys, as the renders draw it); low-profile is kept for low sculpted caps and low mechanical caps.",
+  "review": "2026-10-31: read and checked by eye on zoomed crops (Claude); 2026-11-12: profile checked on a zoomed sheet of every low-profile answer (Claude)"
 }

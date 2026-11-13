@@ -23,7 +23,7 @@
     "language": "en-US",
     "standard": "ansi",
     "size": "100",
-    "profile": "low-profile",
+    "profile": "chiclet",
     "build": "scissor-membrane",
     "exposure": "framed",
     "split": "unibody",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Logitech MX Keys: US ANSI full-size with numpad plus extra function-row keys (emoji, dictation, mic and camera, three Easy-Switch keys), backlit so the legends read white; qmk:fullsize_ansi is the closest ref, not key for key. The case is a graphite wedge with a raised strip at the back (the Logi logo): its top edge is at y 34, narrower than the body and with rounded corners, so the back corners are virtual (the straight side edges carried up to the strip's top edge), a few px of error; the mask-derived corners (y 29 and 30) were on the carpet and not used. Front corners at the highlight edge. Build scissor-membrane is the known mechanism of the MX Keys (not visible); low-profile caps stand proud of a flat deck: floating. One cap colour, near-black. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
+  "notes": "Logitech MX Keys: US ANSI full-size with numpad plus extra function-row keys (emoji, dictation, mic and camera, three Easy-Switch keys), backlit so the legends read white; qmk:fullsize_ansi is the closest ref, not key for key. The case is a graphite wedge with a raised strip at the back (the Logi logo): its top edge is at y 34, narrower than the body and with rounded corners, so the back corners are virtual (the straight side edges carried up to the strip's top edge), a few px of error; the mask-derived corners (y 29 and 30) were on the carpet and not used. Front corners at the highlight edge. Build scissor-membrane is the known mechanism of the MX Keys (not visible); low-profile caps stand proud of a flat deck: floating. One cap colour, near-black. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)). 2026-11-12: profile low-profile -> chiclet: flat, thin, square laptop-style keys (the rule above: chiclet for laptop-style keys, as the renders draw it); low-profile is kept for low sculpted caps and low mechanical caps.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude); 2026-11-12: profile checked on a zoomed sheet of every low-profile answer (Claude)"
 }

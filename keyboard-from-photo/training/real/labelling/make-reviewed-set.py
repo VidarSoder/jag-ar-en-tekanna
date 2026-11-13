@@ -2,7 +2,11 @@
 only the values a reviewer confirmed. Anything else (dropped photos, unfixable masks, uncertain values, photos not
 reviewed yet) stays out.
 
-    python make-reviewed-set.py --desk <training/data/real-review> --vocab <training/reader/vocab.json> --out <folder>
+    python make-reviewed-set.py --desk <training/data/real-review> --vocab <training/reader/vocab.json> --out <folder> \
+        [--leave-out <gold-leaks.txt>]
+
+Before training on it, run training/real/gold-leak.py over the set on the Air (where the private gold is): a photo
+that is a gold picture goes in --leave-out and the set is made again.
 
 Writes the set train-reader.py reads as an --extra: photos/ (the review desk's 512 px letterboxed copies, as they
 are), masks/ (a fixed mask put in the same letterbox, 0 / 255; a mask judged good is the desk's own), scenes.jsonl
@@ -55,6 +59,10 @@ def labels_of(review, lists, tally):
     if colours:
         labels["colours"] = colours
         tally["colours"]["photos"] += 1
+    classes = {k: c["class"] for k, c in (review.get("colours") or {}).items()     # the class by eye (since 2026-11-13)
+               if k in colours and c.get("class")}
+    if classes:
+        labels["colourClasses"] = classes
     accent = review.get("accent") or {}
     if accent.get("status") == "confirmed" and accent.get("value") is not None:
         labels["accent"] = bool(accent["value"])
@@ -66,7 +74,11 @@ def main():
     ap.add_argument("--desk", type=Path, required=True, help="the review desk (reviews.jsonl, train/, masks-fixed/)")
     ap.add_argument("--vocab", type=Path, required=True, help="the reader's vocab.json")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--leave-out", type=Path, action="append", default=[],
+                    help="a file of ids (the first word of each line) never to put in the set: gold-leak.py --ids-out's gold "
+                         "pictures, made on the Air where the private gold is; may be given more than once")
     a = ap.parse_args()
+    never = {line.split()[0] for f in a.leave_out for line in f.read_text().splitlines() if line.strip() and not line.startswith("#")}
 
     lists = json.loads(a.vocab.read_text())["lists"]
     seeds = {}
@@ -82,6 +94,9 @@ def main():
     left_out = collections.Counter()
     rows, ious = [], {}
     for pid, review in sorted(reviews.items()):
+        if pid in never:
+            left_out["the same picture as a gold photo (--leave-out)"] += 1
+            continue
         verdict = (review.get("mask") or {}).get("verdict")
         if (review.get("usable") or {}).get("verdict") != "keep":
             left_out["dropped"] += 1

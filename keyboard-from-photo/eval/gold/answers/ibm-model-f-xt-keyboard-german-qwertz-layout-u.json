@@ -21,7 +21,7 @@
   "reading": {
     "ref": "catalog:ibm-model-f-xt",
     "language": "de-DE",
-    "standard": "iso",
+    "standard": "none",
     "size": "other",
     "profile": null,
     "build": "buckling-spring",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "IBM Model F XT keyboard with German QWERTZ legends (Ue, Oe, Ae, ss, the < > key beside the left shift): the XT layout (F1-F10 in two columns, a main block and a merged numpad, 83-84 keys), so ref catalog:ibm-model-f-xt (the catalog layout is the US one; the German board differs by the extra ISO key and a taller Enter, so not key for key). Light grey-white case and caps, with darker grey modifier and keypad edge keys; dark legends. A black USB converter cable at the top is not part of the board. Profile null: the Model F caps are IBMs own shape; build null: not visible (buckling-spring board, no build in the vocab). Keys in a recessed opening: framed. Seen on black cloth; the case sides slant, wider at the front. 2026-11-10 vocab: build null -> buckling-spring (IBM Model F/M or Unicomp buckling springs (from the product): the vocab names buckling-spring now).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build (Claude)"
+  "notes": "IBM Model F XT keyboard with German QWERTZ legends (Ue, Oe, Ae, ss, the < > key beside the left shift): the XT layout (F1-F10 in two columns, a main block and a merged numpad, 83-84 keys), so ref catalog:ibm-model-f-xt (the catalog layout is the US one, and the German board is key for key the same: the XT already has a key left of Z and a two-row Enter; only the legends differ). Light grey-white case and caps, with darker grey modifier and keypad edge keys; dark legends. A black USB converter cable at the top is not part of the board. Profile null: the Model F caps are IBMs own shape; build null: not visible (buckling-spring board, no build in the vocab). Keys in a recessed opening: framed. Seen on black cloth; the case sides slant, wider at the front. 2026-11-10 vocab: build null -> buckling-spring (IBM Model F/M or Unicomp buckling springs (from the product): the vocab names buckling-spring now). 2026-11-12: standard iso -> none, as catalog:ibm-model-f-xt and ibm-pc-model-f-type-1-top: the XT (1981) predates ISO 9995 and its arrangement is its own.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), build (Claude); 2026-11-12: standard checked against the photo and the catalog layout (Claude, the gold audit's form contradictions)"
 }

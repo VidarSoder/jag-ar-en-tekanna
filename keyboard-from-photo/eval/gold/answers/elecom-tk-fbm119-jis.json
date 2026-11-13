@@ -19,10 +19,10 @@
     ]
   ],
   "reading": {
-    "ref": null,
+    "ref": "qmk:tkl_jis",
     "language": "ja-JP",
     "standard": "jis",
-    "size": "other",
+    "size": "tkl",
     "profile": null,
     "build": null,
     "exposure": "framed",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Elecom TK-FBM119KBK, a compact wireless JIS office board: kana beside the letters, 英数 on Caps Lock, 無変換, 変換 and カタカナ/ひらがな keys, a tall Enter, ¥; F-row with blue media legends, a compact nav block (Insert, Home, Page Up, Delete, End, Page Down) above the arrows and no numpad: no vocab layout, ref null, size other. Profile and build null: thin flat caps, but the photo does not show whether the keys are scissor or membrane. The keys sit inside a raised rim: framed. Black case and caps, white legends. At an angle on a glossy desk.",
-  "review": "2026-11-10: read and checked by eye on zoomed crops; colours sampled from the photo and set toward the plastic's own colour by eye (Claude); corners drawn by eye on a 5 % grid (the top face; at an angle, the front corners on the front side's top edge) and checked on an overlay (Claude)"
+  "notes": "Elecom TK-FBM119KBK, a compact wireless JIS office board: kana beside the letters, \u82f1\u6570 on Caps Lock, \u7121\u5909\u63db, \u5909\u63db and \u30ab\u30bf\u30ab\u30ca/\u3072\u3089\u304c\u306a keys, a tall Enter, \u00a5; F-row with blue media legends, a compact nav block (Insert, Home, Page Up, Delete, End, Page Down) above the arrows and no numpad: no vocab layout, ref null, size other. Profile and build null: thin flat caps, but the photo does not show whether the keys are scissor or membrane. The keys sit inside a raised rim: framed. Black case and caps, white legends. At an angle on a glossy desk. 2026-11-12: ref null -> qmk:tkl_jis and size other -> tkl: compared key by key with the layout library, the board is the JIS tenkeyless (F-row in groups of four, PrtSc/ScrLk/Pause, the six-key nav block, inverted-T arrows, a 15-key number row with \u00a5, the tall Enter) plus one Fn key in the bottom row beside Menu; the closest layout when a board adds a key, as qmk:fullsize_jis is for full-size JIS boards. Its case is compact, its layout is not.",
+  "review": "2026-11-10: read and checked by eye on zoomed crops; colours sampled from the photo and set toward the plastic's own colour by eye (Claude); corners drawn by eye on a 5 % grid (the top face; at an angle, the front corners on the front side's top edge) and checked on an overlay (Claude); 2026-11-12: layout and size checked key by key against qmk:tkl_jis (Claude, the gold audit's disputes)"
 }

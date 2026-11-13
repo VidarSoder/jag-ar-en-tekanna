@@ -33,6 +33,7 @@ the key head on each set's held-out boards as train-finder.py scores the finder.
 """
 
 import argparse
+import contextlib
 import datetime
 import functools
 import json
@@ -51,7 +52,8 @@ import torch.nn.functional as F
 from PIL import Image, ImageDraw, ImageFilter
 from torch.utils.data import DataLoader, Dataset, Sampler
 
-from model import INPUT, ReaderNet, fit_vocab, load_run
+from model import INPUT, ReaderNet, bf16_layernorms, fit_vocab, load_run
+from row_store import RowStore
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "keys"))
 from finder import ANATOMY, anatomy_loss, colour_loss, focal, quad_loss, sticker_loss  # noqa: E402
@@ -59,7 +61,7 @@ from finder_data import FakeBoards, RealBoxes, SplitWeightedSampler, set_rows  #
 from finder_data import score_held as score_keys  # noqa: E402
 
 SIZE = INPUT                                                  # this run's input (--input)
-from vocab import COLOURS, REAL_BUILD, VOCAB
+from vocab import COLOURS, DRAWN_PROFILE_I, REAL_BUILD, SAME_PROFILE_I, VOCAB, build_seen
 
 HERE = Path(__file__).resolve().parent
 PART = HERE.parents[1]
@@ -131,6 +133,12 @@ def labels_of(row, builder=False):
         lab.setdefault("model", 0)
     if lab.get("model") in REAL_BUILD and "build" in lab:    # a Topre or buckling-spring board drawn with MX stems: its real build (vocab.py)
         lab["build"] = REAL_BUILD[lab["model"]]
+    if "camera" in row and not build_seen(lab):              # a render whose build its picture does not show (vocab.py)
+        lab.pop("build", None)
+    if "camera" in row and lab.get("profile", -1) not in DRAWN_PROFILE_I:   # drawn as OEM caps, not as labelled (vocab.py)
+        lab.pop("profile", None)
+    if "profile" in lab:                                     # names a photo cannot tell apart are one name (vocab.SAME_PROFILE)
+        lab["profile"] = SAME_PROFILE_I.get(lab["profile"], lab["profile"])
     names = torch.tensor([lab.get(k, -1) for k in VOCAB], dtype=torch.long)
     known = (lab.get("colours") or {})
     colours = torch.tensor([rgb(known[k]) if known.get(k) else [0, 0, 0] for k in COLOURS], dtype=torch.float32)
@@ -399,9 +407,20 @@ def main():
     ap.add_argument("--freeze-stages", type=int, default=0, help="keep the timm backbone's stem and first N stages as loaded (no gradients)")
     ap.add_argument("--compile", action="store_true", help="torch.compile the network for training (scoring uses it as is)")
     ap.add_argument("--fused-adamw", action="store_true", help="AdamW's fused kernel (one launch for every weight; CUDA and Apple GPUs)")
+    ap.add_argument("--ln-bf16", action="store_true",
+                    help="the ConvNeXt blocks' LayerNorm in bfloat16 under --amp-dtype bfloat16 (autocast runs it in float32): "
+                    "8 %% faster blocks on the Mac Studio, the same outputs (docs/studio-speed.md); the weights load either way")
+    ap.add_argument("--accum", type=int, default=1,
+                    help="each step's batches (--batch, --key-batch) drawn in this many parts, their gradients added before the "
+                    "update: the same learning in about 1/N of the activations' memory, a little slower (the network has no "
+                    "batch statistics, so the parts add up to the whole)")
+    ap.add_argument("--shared-rows", action=argparse.BooleanOptionalAction, default=True,
+                    help="the training rows in one mapped file every data worker reads (row_store.py) instead of a copy each")
+    ap.add_argument("--rows-dir", help="where --shared-rows writes them (default: a new temporary folder, removed at the end)")
     ap.add_argument("--save-every", type=int, default=0,
                     help="also write checkpoint.pt every this many steps, between the scores (0: only at a score); SIGTERM writes one too")
     a = ap.parse_args()
+    assert a.accum >= 1 and a.batch % a.accum == 0 and a.key_batch % a.accum == 0, "--accum must divide --batch and --key-batch"
     ddp = distributed()                                      # (rank, local rank, world) under torchrun, else None
     rank, world = (ddp[0], ddp[2]) if ddp else (0, 1)
     lead = rank == 0                                         # the one process that scores, prints and writes
@@ -446,7 +465,17 @@ def main():
         print(f"{len(train)} training photos, {len(held)} held out, {len(gold_ids)} gold; device {device}", flush=True)
     if ddp and lead:
         print(f"torchrun: {world} processes ({'nccl' if cuda else 'gloo'}), batch {a.batch} each, {a.batch * world} in all", flush=True)
-    sets = torch.utils.data.ConcatDataset([Scenes(train, True), *extra])
+    rows_dir = None
+    if a.shared_rows:                                        # one copy of the rows for every data worker (row_store.py)
+        import atexit
+        import shutil
+        import tempfile
+        rows_dir = Path(a.rows_dir) if a.rows_dir else Path(tempfile.mkdtemp(prefix=f"reader-rows-{a.name}-"))
+        if not a.rows_dir:
+            atexit.register(shutil.rmtree, rows_dir, True)
+        for n, e in enumerate(extra):
+            e.rows = RowStore.write(e.rows, rows_dir / f"r{rank}-extra-{n}")
+    sets = torch.utils.data.ConcatDataset([Scenes(RowStore.write(train, rows_dir / f"r{rank}-main") if rows_dir else train, True), *extra])
     sampler, shares = None, {}
     for spec in a.share:                                     # index into sets: the main set is 0, the extras follow
         folder, fraction = spec.rsplit("=", 1)
@@ -466,7 +495,7 @@ def main():
             print(f"drawn per set (main, then extras): {drawn}", flush=True)
     elif ddp:                                                # shuffled, each rank its own part
         sampler = torch.utils.data.distributed.DistributedSampler(sets, num_replicas=world, rank=rank, shuffle=True, seed=a.seed)
-    loader = DataLoader(sets, batch_size=a.batch, shuffle=sampler is None, sampler=sampler, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
+    loader = DataLoader(sets, batch_size=a.batch // a.accum, shuffle=sampler is None, sampler=sampler, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
     held_loader = DataLoader(Scenes(held, False), batch_size=32, num_workers=a.workers) if lead else None
     key_loader = key_sampler = None
     key_held = {}
@@ -475,7 +504,10 @@ def main():
         for folder in a.keys:
             rows = set_rows(folder)
             assert not gold_ids & {r["id"] for r in rows}, f"gold photos among the key set {folder}"
-            key_sets.append(FakeBoards(folder, [r for r in rows if r["seed"] % HELD_OUT], a.key_input, True,
+            kept = [r for r in rows if r["seed"] % HELD_OUT]
+            if rows_dir:
+                kept = RowStore.write(kept, rows_dir / f"r{rank}-keys-{len(key_sets)}")
+            key_sets.append(FakeBoards(folder, kept, a.key_input, True,
                                        step1=functools.partial(key_step1, size=a.key_input), anatomy=True))
             key_held[Path(folder).name] = FakeBoards(folder, [r for r in rows if not r["seed"] % HELD_OUT][:a.key_held], a.key_input, False)
         real = []
@@ -487,11 +519,17 @@ def main():
         key_weights = [(1 - share) / fake_n] * fake_n + ([share / real_n] * real_n if real_n else [])
         key_data = torch.utils.data.ConcatDataset(key_sets + real)
         key_sampler = SplitWeightedSampler(key_weights, len(key_data), rank, world, a.seed)
-        key_loader = DataLoader(key_data, batch_size=a.key_batch, sampler=key_sampler, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
+        key_loader = DataLoader(key_data, batch_size=a.key_batch // a.accum, sampler=key_sampler, num_workers=a.workers, drop_last=True, persistent_workers=a.workers > 0)
         if lead:
             print(f"keys: {fake_n} fake photos in {len(key_sets)} sets, {real_n} real ({share:.0%} of key draws), "
                   f"{sum(map(len, key_held.values()))} held out; {a.key_share:.0%} of steps at {a.key_input} px", flush=True)
     net = ReaderNet(pretrained=not a.from_run, backbone=a.backbone, input=a.input, heads=a.heads, keys=bool(a.keys)).to(device)
+    if a.ln_bf16:                                            # before the freeze and the optimizer: the swap makes new weights
+        assert amp["enabled"] and half == torch.bfloat16, "--ln-bf16 needs --amp with bfloat16"
+        n = bf16_layernorms(net)
+        assert n, "--ln-bf16: no ConvNeXt block found (a timm ConvNeXt backbone is needed)"
+        if lead:
+            print(f"bf16 LayerNorm in {n} ConvNeXt blocks", flush=True)
     if a.checkpointing:
         net.checkpointing()
     if a.from_run:
@@ -572,35 +610,45 @@ def main():
             nonlocal stop
             stop = True
         signal.signal(signal.SIGTERM, stopping)
-    scene_batches = endless(loader, sampler, step // max(1, len(loader)))   # a resumed run goes on to a new order of draws
-    key_batches = endless(key_loader, key_sampler, step // max(1, len(key_loader))) if a.keys else None
+    per_epoch = lambda dl: max(1, len(dl) // a.accum)        # noqa: E731 - steps in one pass over a loader's draws
+    scene_batches = endless(loader, sampler, step // per_epoch(loader))   # a resumed run goes on to a new order of draws
+    key_batches = endless(key_loader, key_sampler, step // per_epoch(key_loader)) if a.keys else None
     while step < a.steps:
         # this step's kind, alike on every rank: a key batch in --key-share of the steps, spread evenly
-        if a.keys and math.floor((step + 1) * a.key_share) > math.floor(step * a.key_share):
-            x, heat, quad, qw, hw, col, cw, st, sw, an, aw, gr, gw, m, corners, inside, names, colours, weight, has_mask = (
-                t.to(device, non_blocking=True) for t in next(key_batches))
-        else:
-            x, m, corners, inside, names, colours, weight = (t.to(device) for t in next(scene_batches))
-            heat = has_mask = None
-        if a.channels_last:
-            x = x.contiguous(memory_format=torch.channels_last)
-        with torch.autocast(**amp):
-            out = net(x)
-            if teacher is not None and heat is None:
-                with torch.no_grad():
-                    taught = teacher(x)
-        out = {k: ({n: t.float() for n, t in v.items()} if isinstance(v, dict) else v.float()) for k, v in out.items()}
-        parts = losses(out, m, corners, inside, names, colours, weight, has_mask)
-        if heat is not None:
-            parts.update(key_losses(out["keys"], heat, quad, qw, hw, col, cw, st, sw, an, aw, gr, gw, a))
-        if teacher is not None and heat is None:
-            taught = {k: ({n: t.float() for n, t in v.items()} if isinstance(v, dict) else v.float()) for k, v in taught.items()}
-            parts.update({k: a.teach * v for k, v in teaching(out, taught).items()})
-        loss = sum(parts.values())
-        if a.keys and heat is None:                          # the key head unused on a scene batch: a zero gradient, so DDP
-            loss = loss + 0 * sum(v.sum() for v in out["keys"].values())   # finds every parameter in every step
+        keyed = a.keys and math.floor((step + 1) * a.key_share) > math.floor(step * a.key_share)
         opt.zero_grad(set_to_none=True)
-        scaler.scale(loss).backward()                        # without float16 (CUDA, CPU) the scaler passes everything through
+        summed = {}
+        for part in range(a.accum):                          # --accum: the step's batch in parts, their gradients added up
+            if keyed:
+                x, heat, quad, qw, hw, col, cw, st, sw, an, aw, gr, gw, m, corners, inside, names, colours, weight, has_mask = (
+                    t.to(device, non_blocking=True) for t in next(key_batches))
+            else:
+                x, m, corners, inside, names, colours, weight = (t.to(device) for t in next(scene_batches))
+                heat = has_mask = None
+            if a.channels_last:
+                x = x.contiguous(memory_format=torch.channels_last)
+            last = part == a.accum - 1
+            with (net.no_sync() if ddp and not last else contextlib.nullcontext()):   # DDP shares the gradients once, after the last part
+                with torch.autocast(**amp):
+                    out = net(x)
+                    if teacher is not None and heat is None:
+                        with torch.no_grad():
+                            taught = teacher(x)
+                out = {k: ({n: t.float() for n, t in v.items()} if isinstance(v, dict) else v.float()) for k, v in out.items()}
+                parts = losses(out, m, corners, inside, names, colours, weight, has_mask)
+                if heat is not None:
+                    parts.update(key_losses(out["keys"], heat, quad, qw, hw, col, cw, st, sw, an, aw, gr, gw, a))
+                if teacher is not None and heat is None:
+                    taught = {k: ({n: t.float() for n, t in v.items()} if isinstance(v, dict) else v.float()) for k, v in taught.items()}
+                    parts.update({k: a.teach * v for k, v in teaching(out, taught).items()})
+                loss = sum(parts.values())
+                if a.keys and heat is None:                  # the key head unused on a scene batch: a zero gradient, so DDP
+                    loss = loss + 0 * sum(v.sum() for v in out["keys"].values())   # finds every parameter in every step
+                scaler.scale(loss / a.accum).backward()      # without float16 (CUDA, CPU) the scaler passes everything through
+            for k, v in parts.items():                       # the step's losses: the parts' mean
+                summed[k] = summed.get(k, 0) + v.detach().float() / a.accum
+            del out, loss
+        parts = summed
         scaler.unscale_(opt)
         torch.nn.utils.clip_grad_norm_(net.parameters(), 5.0)
         scaler.step(opt)                                     # a step whose gradients overflowed is skipped, and the scale lowered

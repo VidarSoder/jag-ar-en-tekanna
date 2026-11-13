@@ -52,6 +52,55 @@ def _real_builds():
 
 REAL_BUILD = _real_builds()
 
+# Profiles a photo cannot tell apart are one name, in training and in judging (2026-11-12). OEM and Cherry caps
+# differ by a millimetre or two of height: gold, read by eye on zoomed crops, says oem 143 times and cherry 15, the
+# teachers read cherry on 41 of gold's oem photos, and even on renders profile was right only 72 % of the time (t5).
+# Cherry stays in the vocab (the head's shape and the builder's drawing are unchanged); the reader learns to say oem.
+SAME_PROFILE = {"cherry": "oem"}
+SAME_PROFILE_I = {VOCAB["profile"].index(a): VOCAB["profile"].index(b) for a, b in SAME_PROFILE.items()}
+
+# The colour of a part as a class by eye, with an anchor value (2026-11-13). Gold's colours are the plastic's own
+# colour judged by eye (eval/gold/README.md); a photo's pixels are lit, so dark caps sample about 0.11 lighter and
+# light caps about 0.09 darker. On gold's 65 public references a sampled pixel is 0.114-0.119 off gold, t8's colour
+# 0.092, the class by eye plus its anchor 0.058 (0.032-0.048 per board slot, coloured parts from the pixels). The
+# classes and anchors come from gold's own 1,589 colours: lightness is the mean of the sRGB channels, chroma max minus
+# min, warm a hue of 20-75 degrees. A neutral part is its anchor; a coloured one keeps hue and chroma from `sample`
+# with its lightness by eye. Off-white is white; cream only when visibly warm.
+COLOUR_ANCHORS = {"black": "#202224", "dark-grey": "#3a3b3e", "mid-grey": "#737375", "light-grey": "#c4c4be",
+                  "white": "#e8e7e6", "beige": "#d0c9b0", "cream": "#e4dccc"}
+COLOUR_CLASSES = tuple(COLOUR_ANCHORS) + ("coloured",)
+
+
+def colour_class(hex_):
+    """The class a #rrggbb colour falls in by the rules above (for renders' true colours and for checking records)."""
+    r, g, b = (int(hex_[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    light, chroma = (r + g + b) / 3, max(r, g, b) - min(r, g, b)
+    if chroma < 0.06:
+        return next(c for c, top in (("black", 0.20), ("dark-grey", 0.35), ("mid-grey", 0.60), ("light-grey", 0.82),
+                                     ("white", 2)) if light < top)
+    if chroma <= 0.22:
+        import colorsys
+        hue = colorsys.rgb_to_hsv(r, g, b)[0] * 360
+        if 20 <= hue <= 75 and light >= 0.55:
+            return "cream" if light >= 0.82 else "beige"
+    return "coloured"
+
+
+def build_seen(lab):
+    """Whether a render's picture shows its build. Renders pick mx-plate-pcb or rubber-dome-membrane (or scissor
+    under low caps) at random beneath the same caps (synth/describe.py), so that label is noise to the reader; a
+    named product's build is what the product is, learnt from the board. Real photos' builds come from the product
+    and are always kept (2026-11-12)."""
+    return lab.get("model", 0) != 0
+
+
+# The profiles the builder can draw: one without geometry (keycap-profiles.json basis "unknown") is drawn as OEM caps
+# (building/model.js), so a render labelled xda, kat, low-profile or chiclet shows OEM caps; its profile label is
+# left out (2026-11-12). Those names are learnt from real photos.
+_CAPS = json.loads((PART / "app" / "src" / "building" / "data" / "keycap-profiles.json").read_text())
+_CAPS = _CAPS.get("profiles", _CAPS)
+DRAWN_PROFILE_I = {i for i, p in enumerate(VOCAB["profile"]) if (_CAPS.get(p) or {}).get("basis", "unknown") != "unknown"}
+
 
 def size_of(ref):
     """The form size a layout in the vocab is (products are 'other')."""

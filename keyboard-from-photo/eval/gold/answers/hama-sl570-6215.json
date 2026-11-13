@@ -23,7 +23,7 @@
     "language": "de-DE",
     "standard": "iso",
     "size": "100",
-    "profile": "low-profile",
+    "profile": "chiclet",
     "build": "scissor-membrane",
     "exposure": "framed",
     "split": "unibody",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Hama SL570 slimline keyboard, German QWERTZ ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild, Druck), full size with numpad, media keys at the right of the Num lock row, three orange status lights at the back left and an orange side edge: qmk:fullsize_iso. Seen from the front-left at about 25 degrees (the F row runs from the upper left to the lower right; back-left is the left end of the back edge). Black slim case, black flat caps with white legends. Quad is the top face (the orange side edge on the right end is excluded). Caps stand on a flat deck with no rim: floating. Low-profile and scissor-membrane are cues for a slimline board (not seen). Two caps at the front left are missing, showing the white clips below. The USB cable and the clear acrylic board are not part of the keyboard. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude)"
+  "notes": "Hama SL570 slimline keyboard, German QWERTZ ISO (Ae Oe Ue, ss, Strg, Einfg, Entf, Bild, Druck), full size with numpad, media keys at the right of the Num lock row, three orange status lights at the back left and an orange side edge: qmk:fullsize_iso. Seen from the front-left at about 25 degrees (the F row runs from the upper left to the lower right; back-left is the left end of the back edge). Black slim case, black flat caps with white legends. Quad is the top face (the orange side edge on the right end is excluded). Caps stand on a flat deck with no rim: floating. Low-profile and scissor-membrane are cues for a slimline board (not seen). Two caps at the front left are missing, showing the white clips below. The USB cable and the clear acrylic board are not part of the keyboard. 2026-11-10 audit: exposure floating -> framed (the keys sit in a case or deck behind a border wider than a hairline (the renders' rule)). 2026-11-12: profile low-profile -> chiclet: flat, thin, square laptop-style keys (the rule above: chiclet for laptop-style keys, as the renders draw it); low-profile is kept for low sculpted caps and low mechanical caps.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: audited against the trained readers' disputes and the gold rules, exposure corrected (Claude); 2026-11-12: profile checked on a zoomed sheet of every low-profile answer (Claude)"
 }

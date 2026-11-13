@@ -23,7 +23,7 @@
     "language": "ja-JP",
     "standard": "none",
     "size": "other",
-    "profile": "low-profile",
+    "profile": "chiclet",
     "build": null,
     "exposure": "framed",
     "split": "unibody",
@@ -35,6 +35,6 @@
       "accentCap": null
     }
   },
-  "notes": "Fujitsu Component Limited FKB7628-801 (ThumbTouch), a Japanese thumb-shift keyboard: white case with a ThumbTouch badge and two lock lights at the back, a function row, kana legends (hiragana) beside the Latin letters, two wide thumb keys (oya-yubi hidari/migi) and Henkan/Muhenkan beside the space, arrows in the bottom right: a compact 86-key board, not a vocab layout, ref null, size other, standard none (Thumb-shift layout, neither ANSI nor ISO), language null (Japanese). White case and white caps with a slight blue cast, dark grey legends. Profile low-profile is the nearest name for the flat low caps (look only); build null: not visible. Keys sit in a raised edge: framed. The white USB cable above is not part of the board. Photo on a white textured sheet. 2026-11-10 vocab: language null -> ja-JP (Japanese legends (kana, or JIS's Latin ones with ¥): the vocab names ja-JP now).",
-  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), language (Claude)"
+  "notes": "Fujitsu Component Limited FKB7628-801 (ThumbTouch), a Japanese thumb-shift keyboard: white case with a ThumbTouch badge and two lock lights at the back, a function row, kana legends (hiragana) beside the Latin letters, two wide thumb keys (oya-yubi hidari/migi) and Henkan/Muhenkan beside the space, arrows in the bottom right: a compact 86-key board, not a vocab layout, ref null, size other, standard none (Thumb-shift layout, neither ANSI nor ISO), language null (Japanese). White case and white caps with a slight blue cast, dark grey legends. Profile low-profile is the nearest name for the flat low caps (look only); build null: not visible. Keys sit in a raised edge: framed. The white USB cable above is not part of the board. Photo on a white textured sheet. 2026-11-10 vocab: language null -> ja-JP (Japanese legends (kana, or JIS's Latin ones with \u00a5): the vocab names ja-JP now). 2026-11-12: profile low-profile -> chiclet: flat, thin, square laptop-style keys (the rule above: chiclet for laptop-style keys, as the renders draw it); low-profile is kept for low sculpted caps and low mechanical caps.",
+  "review": "2026-10-30: read and checked by eye on zoomed crops (Claude); 2026-11-10: relabelled for the vocab's new names (jis, ja-JP, topre, buckling-spring), language (Claude); 2026-11-12: profile checked on a zoomed sheet of every low-profile answer (Claude)"
 }
