@@ -19,6 +19,24 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-13, 21:00 (the key reader's boards spell their keys as real boards do; keys-sp1 renders on the 5070).**
+- **`training/synth/spelling_styles.py`** (from seed 1,300,000, 75 % of pass 2's boards, its own stream): one spelling
+  style a board, each choice weighted as gold's 117 references print it: word case (Ctrl / CTRL / ctrl), Apple's words
+  (control, option, return, delete), Shift / Enter / Tab / Caps as a word, a sign alone (⇧ ↵ ⇥ ⇪ ↩ ⏎ ↹) or both
+  (⇧ Shift, ↵ Enter), Backspace as ⟵ / word / ← word, nav spellings (Del / Delete, Page Up on two lines, Print Screen,
+  Scroll Lock, Num Lock), arrows as ← ◀ ‹ ⬅ ◁, the minus key's en dash, and a media F-row (☼ ☀ ⧉ ▦ ◡ ◠ ⏪ ⏯ ⏩ 🔇 🔉 🔊,
+  the F number small; 60 % of styled boards with F1-F12). Every sign is in the legend fonts (fontTools on their
+  character maps; ⌃ and ⎋ are not, and are not used). Keys another patch only marked, pressed or coloured take the
+  style; those whose legend or cap was replaced do not. Checked: the builder's atlas draws every new legend (media
+  row, control, option, ↵), and 400 described boards hold 30 new spellings at 20 or more each (make-vocab.py's bar);
+  exact vocab coverage of their legends 0.914 (the old sets' about 1.0).
+- **keys-sp1 renders** on the 5070 (`~/seetangent-gpu/render-p1`, make-many-linux.sh, 6,000 boards from seed
+  1,300,000, 12,000 key photos at 2048 px, 4 parts, at 6092835; `keys-sp1.done`). synth512g finished there before
+  (30,000 boards, 90,000 reader photos, seeds 1,200,000-1,229,999): not brought home yet.
+- **Next for k4:** bring keys-sp1 home, `keys/make-vocab.py <keys-sp1 parts>` (appends; the JIS legends and Apple's
+  ⌘ ⌥, which the vocab also lacks, come in with them), then train k4 from k3 with the old sets plus keys-sp1 and the
+  settled real keys, and score it on the references (main characters >= 0.80, words >= 0.70: the reviewer's line).
+
 **2026-11-13, 20:30 (the chain checks step 1's corners against its own mask; the key reader's vocab gap measured).**
 - **Corner guards** (`eval/end-to-end/frames.py`, used by `chain.py`): step 1's pixel head now also gives the
   peak-decoded corners and the case mask (`frames.read`). Step 1's quad is checked against the mask (convex, at most
