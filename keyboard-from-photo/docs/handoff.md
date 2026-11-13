@@ -19,6 +19,32 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-14, 00:30 (k4: the key reader on the new spellings; end to end with t7).**
+- **k4** (`training/runs/k4`, 6c9e1f3): from k3 (`train-keys.py --init`) on keys C, D, F, keys-sp1 and
+  `real-keys-settled` at 0.1, 30,000 steps on the 5070 (84 min). vocab.json 198 -> 412 legends (keys-sp1, D, F).
+  `real-keys-settled` is `pseudo-t1+r6+a1+k3/keys` (5070 `training/data/real-keys-settled`) less 6 gold pictures
+  gold-leak.py found in it (wikimedia copies of the IBM 71G4622, Realforce 91UBK, HHKB Hybrid Type-S and Pro2 white,
+  IBM 1394204, Elecom TK-FBM119); no run had trained on it, since its boards list confirmed keys only and the
+  trainer indexed them by place (now by `index`).
+- **On the 117 references** (hand-fit crops, vocab 412, `score-references.py`, private boards as a group): main
+  characters **0.560 -> 0.763**, words **0.466 -> 0.660**, shift 0.868 -> 0.914 (public 0.732 / 0.569, private
+  0.802 / 0.754). The reviewer's line (0.80 / 0.70) is not met. What it still gets wrong: numpad digits read as their
+  second function (9 -> PgUp, 1 -> End: no render printed them), the media row's icons read as the F number,
+  library spellings kept where the cap prints another (shift -> ⇧ Shift, Tab -> Tab ↹, control / option -> Ctrl),
+  blank caps read `<custom>`, I read as nothing, 0 / O. 405 printed legends are still outside the vocab (Apple's
+  logo, ⏏, ●, Code, ⇩, F14-F16, ↖ ↘ ⇞ ⇟).
+- **End to end, t7+a1+k4+free** (all 117, 5070, auto): **0.849 -> 0.857** (public 0.811 -> 0.819, private 0.896 ->
+  0.904), legends right 0.735 -> 0.766, legends invented 2,065 -> 1,860; 14 boards better by over 0.02, 2 worse:
+  apple-extended-keyboard-ii and filco-majestouch-105-top (-0.057 each; legends 0.51 -> 0.28, 0.54 -> 0.31). On both
+  the free placing sits a key off along whole rows (the chain's key at the reference's W reads Q, and k3 has some
+  of these pairs too), and k4 writes in, sure, the cap that is really under it; through the hand fit k4 reads both
+  far better (27 -> 57 of 79 characters, 50 -> 57 of 71). A geometry fault of the free pass, not the reader's.
+- **Next: keys-sp2** (queued on the 5070 after the e2e check: 6,000 boards from seed 1,306,000, where the numpad
+  prints its second functions on 56 % of numpads; keys-sp1's boards redraw identically, 40 of 40 checked), then
+  k5 from k4 with the styled sets drawn more (sp1 + sp2 about 0.4, the old sets keep teaching the library's
+  spelling). keys-sp1 and synth512g are on the Pro SSD (`training-data/keys-sp1`, `training-data/synth512g`:
+  89,994 photos, 6 never drawn in part 2).
+
 **2026-11-13, 21:00 (the key reader's boards spell their keys as real boards do; keys-sp1 renders on the 5070).**
 - **`training/synth/spelling_styles.py`** (from seed 1,300,000, 75 % of pass 2's boards, its own stream): one spelling
   style a board, each choice weighted as gold's 117 references print it: word case (Ctrl / CTRL / ctrl), Apple's words
