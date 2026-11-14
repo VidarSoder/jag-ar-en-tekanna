@@ -126,7 +126,7 @@ pushes the code, lets the Pro send what is missing, starts the run under caffein
 and at the end fetches and scores it. As much training as the rented plan: 70,000 steps of 32 + 16 photos.
 `MEM=large|medium|small|tiny` picks how much of the Studio a run takes against how fast it goes, the learning the same
 (each update sees 32 + 16 photos; `train-reader.py --accum N` draws them in N parts and adds the gradients): large is
-t8's fastest setting (about 117 GB, 2.04 s a step), medium halves the activations, small quarters them, tiny also
+t8's fastest setting (about 117 GB, 2.04 s a step), medium (the default since t9 ran out of memory at large) halves the activations at the same 2.0 s a step, small quarters them, tiny also
 recomputes them (1.45x slower). The sizes and their estimated caps are in the script's header.
 When the Air will be off, `reader/studio-copy-on-pro.sh NAME` on the Pro keeps the copy on the SSD current in its place.
 On the Studio `reader/studio-memory-guard.sh` runs beside the run (the runner starts it), so the run keeps going

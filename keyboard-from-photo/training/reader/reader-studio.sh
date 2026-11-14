@@ -62,15 +62,17 @@ D=keyboard-from-photo/training/data                 # relative to the repository
 #           capped at 0.36 of its recommended 240 GB (86 GB; the batches peaked at 84): the trainer 96 GB, about
 #           117 GB in all with the loaders (before the shared rows), 2.04 s a step. Over the owner's 107 GB budget
 #           beside Darkbloom's Sandbox jobs (2026-11-06) when all three run; the memory guard holds the run then.
-#   medium  the batches in 2 parts (--accum 2): about half the activations, the cap at 0.24 (58 GB)
+#           t9 (2026-11-14) ran out of MPS memory four times at large (77 GB of the 86 GB cap, on synth512g's draws).
+#   medium  the default: the batches in 2 parts (--accum 2), about half the activations, the cap at 0.24 (58 GB);
+#           measured on t9's last 1,500 steps: 2.00 s a step, as fast as large, never out of memory
 #   small   in 4 parts, 3 loaders each, the cap at 0.15 (36 GB)
 #   tiny    small, plus recomputing the activations in the backward pass (--checkpointing: 1.45x slower, measured
 #           2026-11-05), 2 loaders each, the cap at 0.12 (29 GB)
-# medium, small and tiny's caps are estimates until a run of each has shown its peak (the guard's log has it): a cap
+# small and tiny's caps are estimates until a run of each has shown its peak (the guard's log has it): a cap
 # too low ends the run with an MPS out-of-memory error at its first key batch, never pushes the Mac into swap.
 # ACCUM, WORKERS, CAP, RECOMPUTE (1: --checkpointing) and ROOM (GB available before the guard starts a held run)
 # override a size's own.
-MEM=${MEM:-large}
+MEM=${MEM:-medium}
 case $MEM in
   large)  M_ACCUM=1; M_WORKERS=4; M_CAP=0.36; M_RECOMPUTE=0; M_ROOM=115 ;;
   medium) M_ACCUM=2; M_WORKERS=4; M_CAP=0.24; M_RECOMPUTE=0; M_ROOM=85 ;;

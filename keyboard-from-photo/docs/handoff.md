@@ -19,6 +19,30 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-14, 22:30 (t9 loses to t7: synth512g's JIS lean overshot; t10 from t7 with synth512h).**
+- **t9 ran out of GPU memory four times** at MEM=large (MPS 77 GB of the 86 GB cap, steps 4,750, 8,450, 10,650; the
+  watcher stops after the fourth). Resumed from step 10,500 at **MEM=medium** (`--accum 2`, cap 0.24): **2.00 s a
+  step, as fast as large**, no more ends, the trainer's process about 81-87 GB as before. Runs go at medium from now.
+- **t9 against t7 on gold** (`runs/t9/gold-scores.json`): profile 0.711 -> 0.778, build 0.712 -> 0.774, size 0.912
+  -> 0.925, colour error 0.098 -> 0.092; **language 0.756 -> 0.727**, ref 0.880 -> 0.869. Laptops (14 photos):
+  outline 0.649 -> 0.669, profile and build far up, language 0.55 -> 0.27. Key head on the public references level
+  (made up 311 -> 302; private not scored on the Studio, the end-to-end check covers it).
+- **End to end** (`t9+a1+k5+free`, 5070, auto): **0.866 -> 0.858** (public 0.831 -> 0.813, private 0.910 -> 0.915;
+  14 boards worse by over 0.02, 10 better). The losses are readings, not corners: t9 reads ja-JP on 10 of the 117
+  boards (t7: 1), and on gold on **71 of 322 photos where 20 are Japanese (39 false; t7 6 false, 15 missed)**. Its
+  worst boards (ducky-shine-3 -0.41, magic-keyboard-ipad-pro -0.32, ibook-g4 -0.30, apple-iic-plus -0.17) take
+  another layout or a JIS one. **t7 stays the teacher.**
+- **Cause: synth512g's language lean** (describe.py, from seed 1,200,000: 30 % of unnamed non-Apple boards JIS,
+  about a quarter of synth512g's boards). **Fix**: `describe.jis_share`, from seed 1,500,000 JIS_CALM 0.12 (about 9 % of
+  all boards; earlier seeds draw as before). synth512h (1,400,000+) has the lean too, but its decks take 31 % of the
+  boards: 1,781 of 19,800 are JIS (9 %, gold has 20 of 245 with a language), so it stays.
+- **synth512h checked** (a sheet of part 2's laptops and computers: corners on the deck's and case's edge, palm rests
+  and trackpads, the computers' deep cases): 4,578 laptops, 1,577 computers, 13,645 standalone of 19,800 boards.
+  Streamed 5070 -> Air -> Studio `data/synth512h/synth512h-0..3` and the Pro SSD `training-data/synth512h`.
+- **t10** (Studio, MEM=medium): `FROM=t7 REAL=real-reviewed-7 EXTRA="synth512f synth512h/synth512h-0 .. -3"`, the
+  rest as t9 (no synth512g). Judge it on gold head by head against t7 (language above all, and laptops on their own),
+  then end to end (`FREE=1 KEYS=k5 check-run.sh reader t10`).
+
 **2026-11-14, 18:00 (where the points go; the free placing reads its own keys: 0.858 -> 0.866; laptop decks render).**
 - **Where e2e's points go** (t7+a1+k5, 117 boards, auto): legends 5.5 of the 14.2 missing points, the built model's
   outline 4.4, sizes 2.2, keys 1.2. The median board is 0.909; the bottom 24 average 0.63 and hold 5.8 points. By

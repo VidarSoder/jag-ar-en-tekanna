@@ -155,10 +155,11 @@ The owner: make it easy to choose a bigger, faster run or a slower one that take
   | MEM | --accum | loaders | GPU cap | recompute | expected |
   |---|---|---|---|---|---|
   | large | 1 | 4 + 4 | 0.36 (86 GB) | no | t8: 2.04 s a step, about 117 GB before the shared rows |
-  | medium | 2 | 4 + 4 | 0.24 (58 GB) | no | a little slower, about 70-80 GB |
+  | medium | 2 | 4 + 4 | 0.24 (58 GB) | no | measured (t9's last 1,500 steps, 2026-11-14): 2.00 s a step, as fast as large; never out of memory |
   | small | 4 | 3 + 3 | 0.15 (36 GB) | no | slower again, about 45-55 GB |
   | tiny | 4 | 2 + 2 | 0.12 (29 GB) | yes (1.45x) | the least memory |
 
-  The caps below large are estimates: the first run of each size shows its peak in the guard's log, and a cap too
+  t9 at large ran out of MPS memory four times in 12,000 steps (77 GB allocated of the 86 GB cap); medium is as fast
+  and is reader-studio.sh's default from t10. The caps below medium are estimates: the first run of each size shows its peak in the guard's log, and a cap too
   low ends the run with an MPS out-of-memory error, never swap. Then the table gets the measured numbers.
 

@@ -1,0 +1,433 @@
+{
+ "threshold": 0.5,
+ "references": {
+  "public": {
+   "photos": 65,
+   "keys": 5423,
+   "recall": 0.8364,
+   "precision": 0.9376,
+   "madeUp": 302,
+   "iou": 0.6809,
+   "iou50": 0.8986,
+   "iou75": 0.3419,
+   "centreErr": 0.1529,
+   "perfect": 0.1846
+  },
+  "private": {
+   "photos": 0,
+   "keys": 0,
+   "recall": 0.0,
+   "precision": 0.0,
+   "madeUp": 0,
+   "iou": null,
+   "iou50": null,
+   "iou75": null,
+   "centreErr": null,
+   "perfect": null
+  },
+  "all": {
+   "photos": 65,
+   "keys": 5423,
+   "recall": 0.8364,
+   "precision": 0.9376,
+   "madeUp": 302,
+   "iou": 0.6809,
+   "iou50": 0.8986,
+   "iou75": 0.3419,
+   "centreErr": 0.1529,
+   "perfect": 0.1846
+  },
+  "boards": {
+   "apple-adjustable-keyboard": {
+    "truth": 63,
+    "found": 60,
+    "madeUp": 0,
+    "iou": 0.667
+   },
+   "apple-extended-keyboard": {
+    "truth": 105,
+    "found": 99,
+    "madeUp": 0,
+    "iou": 0.573
+   },
+   "apple-extended-keyboard-ii": {
+    "truth": 106,
+    "found": 100,
+    "madeUp": 1,
+    "iou": 0.667
+   },
+   "apple-ii-1977-chm": {
+    "truth": 52,
+    "found": 45,
+    "madeUp": 1,
+    "iou": 0.605
+   },
+   "apple-ii-plus-bilby": {
+    "truth": 52,
+    "found": 4,
+    "madeUp": 0,
+    "iou": 0.699
+   },
+   "apple-iic-plus-top": {
+    "truth": 63,
+    "found": 58,
+    "madeUp": 3,
+    "iou": 0.515
+   },
+   "apple-iie-bilby": {
+    "truth": 63,
+    "found": 22,
+    "madeUp": 0,
+    "iou": 0.714
+   },
+   "apple-keyboard-a1048": {
+    "truth": 109,
+    "found": 97,
+    "madeUp": 2,
+    "iou": 0.614
+   },
+   "apple-keyboard-aluminium-numpad": {
+    "truth": 110,
+    "found": 84,
+    "madeUp": 14,
+    "iou": 0.721
+   },
+   "apple-keyboard-ii-blue": {
+    "truth": 81,
+    "found": 77,
+    "madeUp": 0,
+    "iou": 0.73
+   },
+   "apple-keyboard-m0116": {
+    "truth": 81,
+    "found": 77,
+    "madeUp": 0,
+    "iou": 0.646
+   },
+   "apple-m0110-top": {
+    "truth": 58,
+    "found": 57,
+    "madeUp": 0,
+    "iou": 0.792
+   },
+   "apple-pro-keyboard": {
+    "truth": 110,
+    "found": 103,
+    "madeUp": 0,
+    "iou": 0.656
+   },
+   "apple-wireless-keyboard-swedish": {
+    "truth": 79,
+    "found": 41,
+    "madeUp": 3,
+    "iou": 0.66
+   },
+   "appledesign-keyboard-nmb": {
+    "truth": 106,
+    "found": 103,
+    "madeUp": 0,
+    "iou": 0.651
+   },
+   "asus-rog-azoth-75-grey": {
+    "truth": 81,
+    "found": 80,
+    "madeUp": 0,
+    "iou": 0.619
+   },
+   "asus-rog-strix-scope-ii-96-expo": {
+    "truth": 99,
+    "found": 98,
+    "madeUp": 0,
+    "iou": 0.725
+   },
+   "atreus-and-anne-pro-2": {
+    "truth": 61,
+    "found": 60,
+    "madeUp": 41,
+    "iou": 0.692
+   },
+   "cherry-g80-german": {
+    "truth": 105,
+    "found": 101,
+    "madeUp": 1,
+    "iou": 0.585
+   },
+   "cooler-master-quickfire-ultimate": {
+    "truth": 104,
+    "found": 102,
+    "madeUp": 2,
+    "iou": 0.711
+   },
+   "corne-split-oled-wood": {
+    "truth": 42,
+    "found": 39,
+    "madeUp": 0,
+    "iou": 0.724
+   },
+   "corsair-k65-rgb-box": {
+    "truth": 87,
+    "found": 85,
+    "madeUp": 2,
+    "iou": 0.755
+   },
+   "ducky-one-2-mini-purple": {
+    "truth": 61,
+    "found": 58,
+    "madeUp": 2,
+    "iou": 0.756
+   },
+   "ducky-one-2-sf-white-desk": {
+    "truth": 67,
+    "found": 66,
+    "madeUp": 1,
+    "iou": 0.622
+   },
+   "ducky-shine-3-yellow-desk": {
+    "truth": 104,
+    "found": 102,
+    "madeUp": 6,
+    "iou": 0.69
+   },
+   "ergodox-wood": {
+    "truth": 76,
+    "found": 64,
+    "madeUp": 0,
+    "iou": 0.671
+   },
+   "filco-majestouch-105-top": {
+    "truth": 108,
+    "found": 108,
+    "madeUp": 0,
+    "iou": 0.757
+   },
+   "glorious-gmmk-parts": {
+    "truth": 104,
+    "found": 97,
+    "madeUp": 5,
+    "iou": 0.682
+   },
+   "glorious-gmmk-pro-honey-caps": {
+    "truth": 82,
+    "found": 82,
+    "madeUp": 0,
+    "iou": 0.784
+   },
+   "hhkb-pro-2-angled": {
+    "truth": 60,
+    "found": 60,
+    "madeUp": 0,
+    "iou": 0.701
+   },
+   "ibm-model-m-uk": {
+    "truth": 102,
+    "found": 101,
+    "madeUp": 0,
+    "iou": 0.682
+   },
+   "ibook-g3-clamshell-blue": {
+    "truth": 77,
+    "found": 10,
+    "madeUp": 1,
+    "iou": 0.521
+   },
+   "ibook-g4-12-white": {
+    "truth": 82,
+    "found": 37,
+    "madeUp": 0,
+    "iou": 0.655
+   },
+   "imac-g3-keyboard": {
+    "truth": 103,
+    "found": 81,
+    "madeUp": 9,
+    "iou": 0.696
+   },
+   "keychron-k2-top": {
+    "truth": 84,
+    "found": 84,
+    "madeUp": 0,
+    "iou": 0.746
+   },
+   "keychron-k3-v2-white": {
+    "truth": 84,
+    "found": 82,
+    "madeUp": 0,
+    "iou": 0.633
+   },
+   "keychron-k8-grey-wood": {
+    "truth": 87,
+    "found": 87,
+    "madeUp": 0,
+    "iou": 0.737
+   },
+   "keychron-q6-wrist-rest": {
+    "truth": 109,
+    "found": 109,
+    "madeUp": 1,
+    "iou": 0.722
+   },
+   "kinesis-advantage-kb500": {
+    "truth": 86,
+    "found": 50,
+    "madeUp": 4,
+    "iou": 0.505
+   },
+   "leopold-fc660c-top": {
+    "truth": 66,
+    "found": 66,
+    "madeUp": 0,
+    "iou": 0.739
+   },
+   "lisa-2-museum": {
+    "truth": 76,
+    "found": 11,
+    "madeUp": 38,
+    "iou": 0.523
+   },
+   "logitech-k835-norwegian": {
+    "truth": 85,
+    "found": 85,
+    "madeUp": 0,
+    "iou": 0.77
+   },
+   "logitech-mx-keys-top": {
+    "truth": 109,
+    "found": 65,
+    "madeUp": 45,
+    "iou": 0.361
+   },
+   "macbook-12-gold": {
+    "truth": 79,
+    "found": 43,
+    "madeUp": 3,
+    "iou": 0.709
+   },
+   "macbook-air-11-table": {
+    "truth": 78,
+    "found": 51,
+    "madeUp": 7,
+    "iou": 0.649
+   },
+   "macbook-pro-thai": {
+    "truth": 80,
+    "found": 70,
+    "madeUp": 4,
+    "iou": 0.7
+   },
+   "macbook-white-2006": {
+    "truth": 78,
+    "found": 7,
+    "madeUp": 0,
+    "iou": 0.744
+   },
+   "macintosh-plus-keyboard": {
+    "truth": 58,
+    "found": 21,
+    "madeUp": 7,
+    "iou": 0.617
+   },
+   "magic-keyboard-ipad-pro": {
+    "truth": 66,
+    "found": 25,
+    "madeUp": 2,
+    "iou": 0.571
+   },
+   "magic-keyboard-us": {
+    "truth": 78,
+    "found": 67,
+    "madeUp": 0,
+    "iou": 0.771
+   },
+   "office-black-100": {
+    "truth": 104,
+    "found": 103,
+    "madeUp": 0,
+    "iou": 0.735
+   },
+   "planck-ez-cyan": {
+    "truth": 47,
+    "found": 46,
+    "madeUp": 0,
+    "iou": 0.623
+   },
+   "powerbook-180c": {
+    "truth": 63,
+    "found": 57,
+    "madeUp": 0,
+    "iou": 0.668
+   },
+   "raspberry-pi-keyboard-norwegian": {
+    "truth": 79,
+    "found": 52,
+    "madeUp": 15,
+    "iou": 0.74
+   },
+   "razer-blackwidow-chroma-box": {
+    "truth": 109,
+    "found": 104,
+    "madeUp": 2,
+    "iou": 0.743
+   },
+   "razer-huntsman-elite-german": {
+    "truth": 105,
+    "found": 104,
+    "madeUp": 2,
+    "iou": 0.762
+   },
+   "razer-huntsman-te-white": {
+    "truth": 87,
+    "found": 81,
+    "madeUp": 4,
+    "iou": 0.664
+   },
+   "realforce-103-top": {
+    "truth": 103,
+    "found": 103,
+    "madeUp": 0,
+    "iou": 0.762
+   },
+   "steelseries-apex-7-tkl-desk": {
+    "truth": 84,
+    "found": 77,
+    "madeUp": 7,
+    "iou": 0.437
+   },
+   "steelseries-apex-pro-wrist-rest": {
+    "truth": 104,
+    "found": 104,
+    "madeUp": 0,
+    "iou": 0.781
+   },
+   "swedish-office-grey": {
+    "truth": 108,
+    "found": 108,
+    "madeUp": 0,
+    "iou": 0.704
+   },
+   "tofu65-black-white-alphas": {
+    "truth": 68,
+    "found": 68,
+    "madeUp": 0,
+    "iou": 0.581
+   },
+   "tofu65-silver-white-caps": {
+    "truth": 68,
+    "found": 68,
+    "madeUp": 0,
+    "iou": 0.657
+   },
+   "varmilo-va87m-green": {
+    "truth": 87,
+    "found": 20,
+    "madeUp": 67,
+    "iou": 0.334
+   },
+   "wooting-60he-black-mat": {
+    "truth": 61,
+    "found": 60,
+    "madeUp": 0,
+    "iou": 0.812
+   }
+  }
+ }
+}

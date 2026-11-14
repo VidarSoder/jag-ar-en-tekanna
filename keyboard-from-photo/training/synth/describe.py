@@ -91,6 +91,11 @@ PRODUCTS = json.loads((PART / "description" / "layouts" / "products.json").read_
 BUILDER = None                                               # this process's builder (one Node process each)
 
 
+def jis_share(seed):
+    """The share of a seed's unnamed, non-Apple boards drawn as JIS."""
+    return JIS_CALM if seed >= JIS_CALM_FROM else JIS_LEAN if seed >= LEAN_FROM else JIS_SHARE
+
+
 def builder():
     global BUILDER
     if BUILDER is None:
@@ -204,6 +209,11 @@ JIS_FROM, JIS_SHARE = 1000000, 0.15
 # language leans to en-GB (ISO_LEAN: en-GB 3 of 11, was 2 of 10; Swedish, the app's first audience, keeps 4). Same draws
 # as before, other weights: no earlier seed moves.
 LEAN_FROM, JIS_LEAN = 1200000, 0.30
+# The lean overshot (2026-11-14): t9, trained with synth512g (seeds 1,200,000-1,229,999, about a quarter of its boards
+# JIS), read ja-JP on 71 of gold's 322 photos where 20 are Japanese (39 false; t7: 6 false, 15 missed) and lost end to
+# end (0.866 -> 0.858). From JIS_CALM_FROM, JIS_CALM of the unnamed, non-Apple boards are JIS (about 9 % of all boards,
+# as synth512h has and gold's 20 of 245 with a language); same draw, another weight.
+JIS_CALM_FROM, JIS_CALM = 1500000, 0.12
 ISO_LEAN = [3, 4, 1, 1, 2]                                    # en-GB, sv-SE, nb-NO, da-DK, de-DE
 # QMK's community layouts the vocab gained the same day (make-layouts.py COMMUNITY: tsangan, winkeyless, split Backspace,
 # arrow and F13 variants of the standard sizes, TKLs without an F-row, 96 %, Alice, a 36-key split, the Planck with a
@@ -284,7 +294,7 @@ def describe(seed, variety="photo", before=False):
     if not look and not apple and seed >= COMMUNITY_FROM and crand.random() < COMMUNITY_SHARE:
         ref = crand.choice(COMMUNITY)
     jrand = random.Random(f"jis-{seed}")
-    if not look and not apple and seed >= JIS_FROM and jrand.random() < (JIS_LEAN if seed >= LEAN_FROM else JIS_SHARE):
+    if not look and not apple and seed >= JIS_FROM and jrand.random() < jis_share(seed):
         ref = jrand.choice(JIS)
     deck = laptop_decks.drawn(seed, look)                    # a laptop's deck or a home computer (its own stream, from its seed)
     if deck:
