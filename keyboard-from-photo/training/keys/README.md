@@ -59,6 +59,12 @@ k3 with the new legends' rows fresh.
 
     ... train-keys.py k4 --init k3 --keys <keys-c> <keys-d> <keys-f> <keys-sp1-0..3> <real-keys-settled> --share <real-keys-settled>=0.1 --lr 0.0005 --steps 30000
 
+k5 (2026-11-14) is k4 carried on with keys-sp2 (seeds 1,306,000-1,311,999: the numpad's second functions printed
+small under the digits, `NUMPAD_FROM`), the styled sets drawn about 0.36 of the time. On the 5070 (23 GB) eight
+workers over twelve sets ran out of memory at step 29,000: `--workers 4` (it resumed from its checkpoint).
+
+    ... train-keys.py k5 --init k4 --keys <as k4> <keys-sp2-0..3> <real-keys-settled> --share <real-keys-settled>=0.1 --lr 0.0005 --steps 30000 --workers 4
+
 `real-keys-settled` is `pseudo-t1+r6+a1+k3/keys` (586 photos, 40,834 keys) less the 6 photos gold-leak.py found to
 be gold pictures (2026-11-13; its `gold-leaks.txt`).
 

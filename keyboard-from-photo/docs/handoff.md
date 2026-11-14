@@ -19,6 +19,27 @@ targets). The owner's priorities today: the model before the site (no deploy wor
 accurate (the ratchet, gameplan section 7). The newest state first; the dated sections below are
 the history.
 
+**2026-11-14, 12:30 (t9 trains on the Studio; k5, the key reader with numpad second functions).**
+- **t9** (Studio, started 11:22, 12,000 steps at about 1.94 s, about 6.5 h; watcher log in the session scratchpad
+  `kb-reader-studio-t9.log`): `FROM=t7 REAL=real-reviewed-7 EXTRA="synth512f synth512g/synth512g-0 .. -3"
+  KEY_REAL=finder-boxes-clean-2.jsonl REAL_SHARE=0.2 KEY_SHARE=0.25 STEPS=12000 EVERY=3000 LR=0.0001 NO_SEND=1
+  reader-studio.sh t9` (FLAGS default: bf16 LayerNorm, two stages frozen). As t8, with the new data: **real-reviewed-7**
+  (Pro SSD `training-data/`, Studio data/; `make-reviewed-set.py --leave-out audit/gold-leaks.txt` at batch 276, 4,394
+  of 7,789 reviewed: 2,189 photos, real-reviewed-6 had 1,749; gold-leak.py 0 of 2,189 against all 374 gold photos)
+  and **synth512g** (90,000 photos with the language lean, its four parts as extras: 14 % of draws). The Studio's
+  checkout was at 26a25bf (12 Nov): the push failed on untracked t7/t8 metrics files, byte-identical to the committed
+  ones, which were removed so the push could land. The Studio had been idle since t8 ended (13 Nov): the owner asked.
+  Judge t9 against t7 on gold head by head, then end to end (`FREE=1 check-run.sh reader t9 KEYS=k5`).
+- **k5** (`training/runs/k5`): k4 carried on with **keys-sp2** (12,000 photos, seeds 1,306,000-1,311,999; the numpad
+  prints its second functions on 391 of the first part's 1,500 boards; on the Pro SSD `training-data/keys-sp2`),
+  styled sets about 0.36 of draws, 30,000 steps (out of memory at step 29,000 with 8 workers: resumed with 4). vocab
+  412 -> 413 (⇥ TAB). On the 117 references, both on vocab 413: main characters **0.763 -> 0.787** (public 0.732 ->
+  0.760, private 0.802 -> 0.822), words 0.660 -> 0.669 (public 0.569 -> 0.565, private 0.754 -> 0.778), shift 0.914 ->
+  0.924. The reviewer's line (0.80 / 0.70) still not met. End to end, t7+a1+k5+free, auto: **0.857 -> 0.858**, legends
+  right 0.766 -> 0.772, legends invented 1,860 -> 1,820; no board moved by more than 0.02. k5 is the key reader now.
+- **Next for the key reader:** the legends outside the vocab (405 main: Apple's logo, ⏏, ●, F13-F16, ↖ ↘ ⇞ ⇟), and
+  the free placing's one-key row offset (apple-extended-ii, filco-105), which costs more legends than the reader does.
+
 **2026-11-14, 00:30 (k4: the key reader on the new spellings; end to end with t7).**
 - **k4** (`training/runs/k4`, 6c9e1f3): from k3 (`train-keys.py --init`) on keys C, D, F, keys-sp1 and
   `real-keys-settled` at 0.1, 30,000 steps on the 5070 (84 min). vocab.json 198 -> 412 legends (keys-sp1, D, F).
